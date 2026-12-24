@@ -1,10 +1,10 @@
 import { z } from "zod";
 
-import { resolveRequestOrigin } from "@/core/config/environment";
+import { resolveRequestOrigin } from "@/core/config/request-origin";
 import { env } from "@/env";
 import { errorReportingEnabled } from "@/core/errors/reporting-provider";
 import { requestAddress } from "@/core/network/request-address";
-import { safeErrorPath, safeIdentifier, scrubErrorText } from "@/core/observability/error-report";
+import { safeErrorPath, safeIdentifier, scrubErrorText } from "@/core/observability/error-text";
 import { publishServerError } from "@/core/observability/publish-error";
 import { requestErrorContext } from "@/features/auth/request-context";
 

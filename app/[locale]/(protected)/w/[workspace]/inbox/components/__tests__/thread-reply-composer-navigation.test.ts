@@ -24,10 +24,13 @@ vi.mock("@/core/stores/root-store.provider", () => ({
     userStore: { can: () => false },
     threadComposeStore: {
       form: { threadId: "" },
+      belongsTo: () => false,
+      collapse: vi.fn(),
       initialize: harness.initialize,
       initializeNewThread: harness.initializeNewThread,
     },
     connectedAccountsStore: {},
+    recordWorkspaceStore: {},
   }),
 }));
 
@@ -57,9 +60,9 @@ function render(newThreadTarget: NewThreadTarget | null = target) {
   );
 }
 
-function sentCallback(): (threadId: string | null) => void {
+function sentCallback(): (threadId: string | null) => boolean {
   const input = harness.initializeNewThread.mock.calls.at(-1)?.[0] as
-    | { onSent?: (threadId: string | null) => void }
+    | { onSent?: (threadId: string | null) => boolean }
     | undefined;
   if (!input?.onSent) throw new Error("Expected a draft-send completion callback");
   return input.onSent;
@@ -81,8 +84,8 @@ describe("ThreadReplyComposer draft-send navigation", () => {
   it("replaces a consumed draft route with its canonical thread and preserves the latest filters", () => {
     render();
     window.history.replaceState({}, "", `/en/inbox?threadId=${SOURCE_THREAD_ID}&state=closed`);
-    sentCallback()(SENT_THREAD_ID);
 
+    expect(sentCallback()(SENT_THREAD_ID)).toBe(true);
     expect(harness.replace).toHaveBeenCalledExactlyOnceWith(`/inbox?threadId=${SENT_THREAD_ID}&state=closed`, {
       scroll: false,
     });
@@ -106,7 +109,7 @@ describe("ThreadReplyComposer draft-send navigation", () => {
     (href) => {
       render();
       window.history.replaceState({}, "", href);
-      sentCallback()(SENT_THREAD_ID);
+      expect(sentCallback()(SENT_THREAD_ID)).toBe(false);
       expect(harness.replace).not.toHaveBeenCalled();
     },
   );
@@ -116,7 +119,7 @@ describe("ThreadReplyComposer draft-send navigation", () => {
     const onSent = sentCallback();
     act(() => root?.unmount());
     root = null;
-    onSent(SENT_THREAD_ID);
+    expect(onSent(SENT_THREAD_ID)).toBe(false);
     expect(harness.replace).not.toHaveBeenCalled();
   });
 

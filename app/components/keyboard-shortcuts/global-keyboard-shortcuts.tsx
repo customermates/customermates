@@ -14,7 +14,7 @@ import {
 } from "@/components/keyboard/shortcut-registry";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useRouter } from "@/i18n/navigation";
-import { stripLocalePrefix } from "@/i18n/locale-registry";
+import { stripLocalePrefix } from "@/i18n/locale-paths";
 import { stripWorkspacePrefix } from "@/core/navigation/workspace-paths";
 
 const PENDING_GO_TOAST_ID = "keyboard-shortcut-pending-go";

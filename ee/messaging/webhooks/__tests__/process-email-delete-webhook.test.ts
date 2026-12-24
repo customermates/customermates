@@ -16,7 +16,7 @@ vi.mock("@/prisma/db", () => MOCK_PRISMA_DB_MODULE);
 
 import { ProcessEmailDeleteWebhookInteractor } from "../email/process-email-delete-webhook.interactor";
 import { UnipileRequestError } from "../../unipile-request-error";
-import { DeferredWebhookError } from "@/core/errors/app-errors";
+import { DeferredWebhookError } from "@/core/errors/deferred-webhook-error";
 
 const account = {
   id: "acc-1",

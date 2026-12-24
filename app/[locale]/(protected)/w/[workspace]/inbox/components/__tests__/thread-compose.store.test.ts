@@ -126,15 +126,17 @@ function makeHarness(initialMessages: MessagingMessageDto[] = []) {
     refresh: vi.fn(() => Promise.resolve()),
   };
   const threads = { refreshInBackground: vi.fn() };
+  const guard = new NavigationGuardController();
   const rootStore = {
     userStore: { user: { id: "compose-owner", companyId: "company" } },
     connectedAccountsStore: { items: [] },
     localeStore: { getTranslation: (key: string) => key },
     messagingThreadDetailStore: detail,
     messagingThreadsStore: threads,
+    navigationGuard: guard,
   } as unknown as RootStore;
 
-  return { detail, threads, store: new ThreadComposeStore(rootStore) };
+  return { detail, guard, threads, store: new ThreadComposeStore(rootStore) };
 }
 
 const failure = {
@@ -484,41 +486,31 @@ describe("ThreadComposeStore draft lifecycle", () => {
     expect(isObservableArray(input?.bcc)).toBe(false);
   });
 
-  it.each([
-    {
-      label: "email",
-      provider: MessagingProvider.google,
-      action: actions.sendEmailAction,
-    },
-    {
-      label: "chat",
-      provider: MessagingProvider.linkedin,
-      action: actions.sendChatMessageAction,
-    },
-  ])("retains the draft id when a failed $label send is retried", async ({ provider, action }) => {
-    const draft = message({ provider });
-    const sent = message({ provider, isDraft: false });
-    action.mockResolvedValueOnce(failure).mockResolvedValueOnce({ ok: true, data: sentResult(sent) });
+  it("retains the draft id when a failed email send is retried", async () => {
+    const draft = message({ provider: MessagingProvider.google });
+    const sent = message({ provider: MessagingProvider.google, isDraft: false });
+    actions.sendEmailAction.mockResolvedValueOnce(failure).mockResolvedValueOnce({ ok: true, data: sentResult(sent) });
     const { detail, store } = makeHarness([draft]);
     store.initialize({
-      provider,
+      provider: MessagingProvider.google,
       threadId: THREAD_ID,
       defaultRecipients: [RECIPIENT],
     });
     store.loadDraft(draft);
 
     await store.send();
+    expect(store.form.body).toBe("");
     await store.retrySend(DRAFT_ID);
 
-    expect(action).toHaveBeenCalledTimes(2);
-    expect(action).toHaveBeenNthCalledWith(
+    expect(actions.sendEmailAction).toHaveBeenCalledTimes(2);
+    expect(actions.sendEmailAction).toHaveBeenNthCalledWith(
       1,
       expect.objectContaining({
         draftMessageId: DRAFT_ID,
         draftRevision: DRAFT_REVISION,
       }),
     );
-    expect(action).toHaveBeenNthCalledWith(
+    expect(actions.sendEmailAction).toHaveBeenNthCalledWith(
       2,
       expect.objectContaining({
         draftMessageId: DRAFT_ID,
@@ -1071,14 +1063,14 @@ describe("ThreadComposeStore background delivery", () => {
       const { detail, store } = makeHarness();
       store.initialize({ provider, threadId: THREAD_ID, defaultRecipients: [RECIPIENT] });
       store.onChange("body", "First message");
-      const submissionVersion = store.submissionVersion;
+      const cursorVersion = store.cursorVersion;
 
       const sending = store.send();
       await store.send();
       expect(sendAction).toHaveBeenCalledOnce();
       expect(store.isLoading).toBe(false);
       expect(store.hasUnsavedChanges).toBe(false);
-      expect(store.submissionVersion).toBe(submissionVersion + 1);
+      expect(store.cursorVersion).toBe(cursorVersion + 1);
       expect(toast.info).toHaveBeenCalledWith(
         "Inbox.compose.sendStarted",
         expect.objectContaining({
@@ -1295,6 +1287,1302 @@ describe("ThreadComposeStore background delivery", () => {
       action: undefined,
       description: undefined,
     });
+  });
+});
+
+describe("ThreadComposeStore message field", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  function openReply(provider: MessagingProvider = MessagingProvider.linkedin) {
+    const harness = makeHarness();
+    harness.store.initialize({ provider, threadId: THREAD_ID, defaultRecipients: [RECIPIENT] });
+    harness.store.expand();
+    return harness;
+  }
+
+  function openDraftConversation(provider: MessagingProvider, leads = true) {
+    const harness = makeHarness();
+    harness.detail.thread = {
+      id: DRAFT_THREAD_ID,
+      connectedAccountId: ACCOUNT_ID,
+      unipileThreadId: "draft_synthetic",
+    };
+    const onSent = vi.fn(() => leads);
+    harness.store.initializeNewThread({
+      replyThreadId: DRAFT_THREAD_ID,
+      provider,
+      connectedAccountId: ACCOUNT_ID,
+      recipients: [{ identifier: RECIPIENT, displayName: null }],
+      draftThreadId: DRAFT_THREAD_ID,
+      onSent,
+    });
+    return { ...harness, onSent };
+  }
+
+  it("stays open and empty after a chat message and closes after an email", async () => {
+    actions.sendChatMessageAction.mockResolvedValue({ ok: true, data: sentResult(null) });
+    actions.sendEmailAction.mockResolvedValue({ ok: true, data: sentResult(null) });
+    const chat = openReply().store;
+    const email = openReply(MessagingProvider.google).store;
+    chat.onChange("body", "Chat message");
+    email.onChange("body", "Email reply");
+
+    const sending = [chat.send(), email.send()];
+
+    expect(chat.isOpen).toBe(true);
+    expect(chat.form.body).toBe("");
+    expect(email.isOpen).toBe(false);
+    await Promise.all(sending);
+    expect(chat.isOpen).toBe(true);
+    expect(email.isOpen).toBe(false);
+  });
+
+  it("stays open after the first message of a chat and closes after the first email", async () => {
+    actions.startChatAction.mockResolvedValue({ ok: true, data: chatStarted(null) });
+    actions.sendEmailAction.mockResolvedValue({ ok: true, data: sentResult(null) });
+    const chat = openDraftConversation(MessagingProvider.linkedin).store;
+    const email = openDraftConversation(MessagingProvider.google).store;
+    chat.onChange("body", "First chat message");
+    email.onChange("subject", "First subject");
+    email.onChange("body", "First email");
+
+    await Promise.all([chat.send(), email.send()]);
+
+    expect(chat.isOpen).toBe(true);
+    expect(email.isOpen).toBe(false);
+  });
+
+  it("is open for whatever it still holds and closes with its composer", () => {
+    const draft = message({ provider: MessagingProvider.linkedin });
+    const { store } = openReply();
+    store.collapse();
+    expect(store.isOpen).toBe(false);
+
+    store.onChange("body", "Typed");
+    expect(store.isOpen).toBe(true);
+    store.onChange("body", "");
+    store.addAttachments([{ name: "proof.txt", size: 5 } as File]);
+    expect(store.isOpen).toBe(true);
+    store.removeAttachment(0);
+    expect(store.isOpen).toBe(false);
+    store.setIsLoading(true);
+    expect(store.isOpen).toBe(true);
+    store.setIsLoading(false);
+    store.loadDraft(draft);
+    store.onChange("body", "");
+    expect(store.isOpen).toBe(true);
+  });
+
+  it("starts closed in every conversation that is opened", () => {
+    const { store } = openReply();
+
+    store.initialize({ provider: MessagingProvider.linkedin, threadId: OTHER_THREAD_ID });
+    expect(store.isOpen).toBe(false);
+    store.expand();
+    store.initializeNewThread({
+      provider: MessagingProvider.linkedin,
+      connectedAccountId: ACCOUNT_ID,
+      recipients: [{ identifier: RECIPIENT, displayName: null }],
+    });
+    expect(store.isOpen).toBe(false);
+    store.expand();
+    store.discardNewThread();
+    expect(store.isOpen).toBe(false);
+  });
+
+  it("sends a message that is only a file once when sending is asked for twice", async () => {
+    attachmentInputs.toAttachmentInput.mockResolvedValue({});
+    actions.sendChatMessageAction.mockResolvedValue({ ok: true, data: sentResult(null) });
+    const { store } = openReply();
+    store.addAttachments([{ name: "proof.txt", size: 5 } as File]);
+
+    await Promise.all([store.send(), store.send()]);
+
+    expect(actions.sendChatMessageAction).toHaveBeenCalledOnce();
+  });
+
+  it("holds nothing unsaved and saves no draft while it is open and empty", async () => {
+    actions.sendChatMessageAction.mockResolvedValue({ ok: true, data: sentResult(null) });
+    const { store } = openReply();
+    expect(store.hasUnsavedChanges).toBe(false);
+    store.onChange("body", "Chat message");
+    await store.send();
+
+    await store.saveDraft();
+
+    expect(store.isOpen).toBe(true);
+    expect(store.hasUnsavedChanges).toBe(false);
+    expect(actions.saveDraftAction).not.toHaveBeenCalled();
+    expect(store.getPendingMessages(THREAD_ID)).toEqual([]);
+  });
+
+  it("asks for the cursor when a draft is opened and when saving one has unlocked the field", async () => {
+    const draft = message({ provider: MessagingProvider.linkedin });
+    actions.saveDraftAction.mockResolvedValue({ ok: true, data: draft });
+    const { store } = openReply();
+    const asked = store.cursorVersion;
+
+    store.loadDraft(draft);
+    expect(store.cursorVersion).toBe(asked + 1);
+
+    await store.saveDraft();
+    expect(store.cursorVersion).toBe(asked + 2);
+  });
+
+  const coldDraft = (provider: MessagingProvider = MessagingProvider.linkedin) =>
+    message({ provider, messagingThreadId: DRAFT_THREAD_ID });
+
+  it.each([
+    { label: "the first chat message", start: (store: ThreadComposeStore) => typeAndSend(store, "First message") },
+    { label: "a saved draft", start: (store: ThreadComposeStore) => store.sendDraft(coldDraft()) },
+  ])("keeps what was typed on the way to the conversation $label started", async ({ start }) => {
+    actions.startChatAction.mockResolvedValue({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+    const { onSent, store } = openDraftConversation(MessagingProvider.linkedin);
+    await start(store);
+    expect(onSent).toHaveBeenCalledExactlyOnceWith(OTHER_THREAD_ID);
+    const file = { name: "proof.txt", size: 5 } as File;
+    store.expand();
+    store.onChange("body", "Second message");
+    store.addAttachments([file]);
+    store.collapse();
+
+    store.initialize({ provider: MessagingProvider.linkedin, threadId: OTHER_THREAD_ID });
+
+    expect(store.form).toMatchObject({ threadId: OTHER_THREAD_ID, body: "Second message" });
+    expect(store.attachments).toEqual([file]);
+    expect(store.hasUnsavedChanges).toBe(true);
+    actions.sendChatMessageAction.mockResolvedValue({ ok: true, data: sentResult(null) });
+    await store.send();
+    expect(actions.sendChatMessageAction).toHaveBeenCalledWith(
+      expect.objectContaining({ threadId: OTHER_THREAD_ID, text: "Second message" }),
+    );
+  });
+
+  it("opens no field that was closed while a saved draft was sent", async () => {
+    actions.startChatAction.mockResolvedValue({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+    const { store } = openDraftConversation(MessagingProvider.linkedin);
+    await store.sendDraft(coldDraft());
+
+    store.initialize({ provider: MessagingProvider.linkedin, threadId: OTHER_THREAD_ID });
+
+    expect(store.isOpen).toBe(false);
+  });
+
+  it("opens the empty field of the conversation the first chat message started", async () => {
+    actions.startChatAction.mockResolvedValue({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+    const { store } = openDraftConversation(MessagingProvider.linkedin);
+    store.onChange("body", "First message");
+    await store.send();
+    store.collapse();
+
+    store.initialize({ provider: MessagingProvider.linkedin, threadId: OTHER_THREAD_ID });
+
+    expect(store.isOpen).toBe(true);
+    expect(store.hasUnsavedChanges).toBe(false);
+    store.initialize({ provider: MessagingProvider.linkedin, threadId: OTHER_THREAD_ID });
+    expect(store.isOpen).toBe(false);
+  });
+
+  it.each([
+    { label: "another conversation is opened", threadId: THREAD_ID },
+    { label: "nobody is led to the new conversation", leads: false },
+    { label: "the first message was an email", provider: MessagingProvider.google },
+  ])(
+    "starts closed and empty when $label",
+    async ({ leads = true, provider = MessagingProvider.linkedin, threadId = OTHER_THREAD_ID }) => {
+      actions.startChatAction.mockResolvedValue({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+      actions.sendEmailAction.mockResolvedValue({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+      const { onSent, store } = openDraftConversation(provider, leads);
+      store.onChange("subject", "First subject");
+      store.onChange("body", "First message");
+      await store.send();
+      expect(onSent).toHaveBeenCalledOnce();
+      store.onChange("body", "Typed on the way");
+
+      store.initialize({ provider, threadId });
+
+      expect(store.form.body).toBe("");
+      expect(store.isOpen).toBe(false);
+    },
+  );
+
+  function typeAndSend(store: ThreadComposeStore, body: string) {
+    store.onChange("body", body);
+    return store.send();
+  }
+
+  it("sends the second message of a new chat to the conversation the first one is still starting", async () => {
+    const first = deferred<{ ok: true; data: ReturnType<typeof chatStarted> }>();
+    const second = deferred<{ ok: true; data: SentResult }>();
+    actions.startChatAction.mockReturnValueOnce(first.promise);
+    actions.sendChatMessageAction.mockReturnValueOnce(second.promise);
+    const { onSent, store } = openDraftConversation(MessagingProvider.linkedin);
+
+    const sending = [typeAndSend(store, "First message"), typeAndSend(store, "Second message")];
+    first.resolve({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+    await vi.waitFor(() => expect(actions.sendChatMessageAction).toHaveBeenCalledOnce());
+
+    expect(onSent).toHaveBeenCalledExactlyOnceWith(OTHER_THREAD_ID);
+    expect(store.getPendingMessages(OTHER_THREAD_ID)).toEqual([
+      expect.objectContaining({ bodyText: "Second message" }),
+    ]);
+    second.resolve({ ok: true, data: sentResult(null) });
+    await Promise.all(sending);
+    expect(actions.startChatAction).toHaveBeenCalledOnce();
+    expect(actions.sendChatMessageAction).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ threadId: OTHER_THREAD_ID, text: "Second message" }),
+    );
+  });
+
+  it.each([
+    { label: "a typed message", sendDraft: false },
+    { label: "a saved draft", sendDraft: true },
+  ])(
+    "sends what was typed meanwhile to the conversation that $label has started and leads there",
+    async ({ sendDraft }) => {
+      const started = deferred<{ ok: true; data: ReturnType<typeof chatStarted> }>();
+      actions.startChatAction.mockReturnValueOnce(started.promise);
+      actions.sendChatMessageAction.mockResolvedValue({
+        ok: true,
+        data: { ...sentResult(null), threadId: OTHER_THREAD_ID },
+      });
+      const { onSent, store } = openDraftConversation(MessagingProvider.linkedin);
+      const sending = sendDraft ? store.sendDraft(coldDraft()) : typeAndSend(store, "First message");
+      store.onChange("body", "Second message");
+      started.resolve({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+      await sending;
+      expect(onSent).not.toHaveBeenCalled();
+
+      await store.send();
+
+      expect(actions.startChatAction).toHaveBeenCalledOnce();
+      expect(actions.sendChatMessageAction).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({ threadId: OTHER_THREAD_ID, text: "Second message" }),
+      );
+      expect(onSent).toHaveBeenCalledExactlyOnceWith(OTHER_THREAD_ID);
+    },
+  );
+
+  const outcomeUnknown = { ...failure, code: "unipileSendOutcomeUnknown" };
+
+  it.each([
+    { label: "sent", answer: { ok: true as const, data: sentResult(null) }, status: undefined },
+    { label: "failed", answer: outcomeUnknown, status: "failed" },
+  ])(
+    "shows every message of a new chat until its page moves on, and the second one as $label",
+    async ({ answer, status }) => {
+      const first = deferred<{ ok: true; data: ReturnType<typeof chatStarted> }>();
+      const second = deferred<typeof answer>();
+      actions.startChatAction.mockReturnValueOnce(first.promise);
+      actions.sendChatMessageAction.mockReturnValueOnce(second.promise);
+      const { detail, store } = openDraftConversation(MessagingProvider.linkedin);
+      const shown = () => detail.messages.map(({ id, bodyText }) => [bodyText, detail.messageStatus[id]]);
+
+      const sending = [typeAndSend(store, "First message"), typeAndSend(store, "Second message")];
+      store.onChange("body", "Third message");
+      expect(shown()).toEqual([
+        ["First message", "sending"],
+        ["Second message", "sending"],
+      ]);
+
+      first.resolve({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+      await sending[0];
+      expect(shown()).toEqual([
+        ["First message", undefined],
+        ["Second message", "sending"],
+      ]);
+
+      second.resolve(answer);
+      await sending[1];
+      expect(shown()).toEqual([
+        ["First message", undefined],
+        ["Second message", status],
+      ]);
+    },
+  );
+
+  it("shows a second message that was not sent although no chat has started", async () => {
+    actions.startChatAction.mockResolvedValue(outcomeUnknown);
+    const { detail, store } = openDraftConversation(MessagingProvider.linkedin);
+
+    await Promise.all(["First message", "Second message"].map((text) => typeAndSend(store, text)));
+
+    expect(detail.messages.map(({ id, bodyText }) => [bodyText, detail.messageStatus[id]])).toEqual([
+      ["First message", "failed"],
+      ["Second message", "failed"],
+    ]);
+    expect(store.getPendingMessages(DRAFT_THREAD_ID)).toHaveLength(2);
+  });
+
+  it("starts the chat with the second message when the first one was refused, and only then", async () => {
+    actions.startChatAction
+      .mockResolvedValueOnce(failure)
+      .mockResolvedValueOnce({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+    actions.sendChatMessageAction
+      .mockResolvedValueOnce(failure)
+      .mockResolvedValueOnce({ ok: true, data: sentResult(null) });
+    const { store } = openDraftConversation(MessagingProvider.linkedin);
+
+    await Promise.all(["First", "Second", "Third", "Fourth"].map((text) => typeAndSend(store, text)));
+
+    expect(actions.startChatAction.mock.calls.map(([sent]) => sent.text)).toEqual(["First", "Second"]);
+    expect(actions.sendChatMessageAction.mock.calls.map(([sent]) => [sent.threadId, sent.text])).toEqual([
+      [OTHER_THREAD_ID, "Third"],
+      [OTHER_THREAD_ID, "Fourth"],
+    ]);
+  });
+
+  it.each([
+    {
+      label: "another sender",
+      change: (store: ThreadComposeStore) => store.setNewThreadAccount(OTHER_ACCOUNT_ID),
+      sent: { connectedAccountId: OTHER_ACCOUNT_ID },
+    },
+    {
+      label: "an InMail",
+      change: (store: ThreadComposeStore) => {
+        store.onChange("linkedinProduct", "sales_navigator");
+        store.onChange("subject", "Second subject");
+      },
+      sent: { linkedinProduct: "sales_navigator", inmailSubject: "Second subject" },
+    },
+  ])("starts a chat of its own for $label", async ({ change, sent }) => {
+    actions.startChatAction.mockResolvedValue({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+    const { store } = openDraftConversation(MessagingProvider.linkedin, false);
+    await typeAndSend(store, "First message");
+
+    change(store);
+    await typeAndSend(store, "Second message");
+
+    expect(actions.startChatAction).toHaveBeenCalledTimes(2);
+    expect(actions.startChatAction).toHaveBeenLastCalledWith(expect.objectContaining(sent));
+    expect(actions.sendChatMessageAction).not.toHaveBeenCalled();
+  });
+});
+
+describe("ThreadComposeStore text of a chat message that was not sent", () => {
+  const BACK = "Inbox.compose.textRestored";
+  const KEPT = "Inbox.compose.textKept";
+  const refusal = (code?: string, retryable = false) => ({
+    ok: false as const,
+    error: { errors: ["Synthetic refusal"] },
+    ...(code ? { code } : {}),
+    ...(retryable ? { retryable } : {}),
+  });
+  const proof = { name: "proof.txt", size: 5 } as File;
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    for (const action of Object.values(actions)) action.mockReset();
+    attachmentInputs.toAttachmentInput.mockReset().mockResolvedValue({});
+  });
+
+  function sendChat(answer: Promise<unknown>) {
+    const harness = makeHarness();
+    actions.sendChatMessageAction.mockReturnValueOnce(answer);
+    harness.store.initialize({
+      provider: MessagingProvider.linkedin,
+      threadId: THREAD_ID,
+      defaultRecipients: [RECIPIENT],
+    });
+    harness.store.onChange("body", "Chat message");
+    harness.store.addAttachments([proof]);
+    const sending = harness.store.send();
+    return { ...harness, sending, messageId: harness.store.getPendingMessages(THREAD_ID)[0].id };
+  }
+
+  it.each([
+    ["an answer without a code", refusal()],
+    ["a refusal by the provider", refusal("unipileProviderRejected")],
+    ["a rate limit", refusal("unipileRateLimit", true)],
+  ])("is back in the empty field after %s", async (_label, result) => {
+    const answer = deferred<typeof result>();
+    const { detail, messageId, sending, store } = sendChat(answer.promise);
+    const asked = store.cursorVersion;
+    expect(store.form.body).toBe("");
+
+    answer.resolve(result);
+    await sending;
+
+    expect(store.form).toMatchObject({ threadId: THREAD_ID, body: "Chat message", recipients: [RECIPIENT] });
+    expect(store.attachments).toEqual([proof]);
+    expect(store.cursorVersion).toBe(asked + 1);
+    expect(store.getDeliveryStatus(messageId)).toBeUndefined();
+    expect(store.pendingAttachments).toEqual({});
+    expect(detail.messages).toEqual([]);
+    expect(toast.dismiss).toHaveBeenCalledWith(expect.stringMatching(new RegExp(`^send:${messageId}:`)));
+    expect(toastZodErrorTree).toHaveBeenCalledExactlyOnceWith(
+      result.error,
+      expect.objectContaining({ action: undefined, description: BACK, duration: Infinity }),
+    );
+  });
+
+  it("goes out once more from the field and takes the notice along", async () => {
+    const { sending, store } = sendChat(Promise.resolve(refusal("unipileRateLimit", true)));
+    await sending;
+    const notice = vi.mocked(toastZodErrorTree).mock.calls[0][1]?.id;
+    actions.sendChatMessageAction.mockResolvedValueOnce({ ok: true, data: sentResult(null) });
+
+    await store.send();
+
+    expect(toast.dismiss).toHaveBeenCalledWith(notice);
+    expect(actions.sendChatMessageAction).toHaveBeenCalledTimes(2);
+    expect(actions.sendChatMessageAction).toHaveBeenLastCalledWith(
+      expect.objectContaining({ threadId: THREAD_ID, text: "Chat message" }),
+    );
+    expect(store.form.body).toBe("");
+  });
+
+  const DRAFT_CONVERSATION = {
+    replyThreadId: DRAFT_THREAD_ID,
+    provider: MessagingProvider.linkedin,
+    connectedAccountId: ACCOUNT_ID,
+    recipients: [{ identifier: RECIPIENT, displayName: null }],
+    draftThreadId: DRAFT_THREAD_ID,
+  };
+  const nextPages = [
+    {
+      label: "another conversation",
+      open: (store: ThreadComposeStore) =>
+        store.initialize({ provider: MessagingProvider.linkedin, threadId: OTHER_THREAD_ID }),
+    },
+    {
+      label: "a conversation that holds only a draft",
+      open: (store: ThreadComposeStore) => store.initializeNewThread(DRAFT_CONVERSATION),
+    },
+  ];
+  const lastNoticeId = () => vi.mocked(toastZodErrorTree).mock.calls.at(-1)?.[1]?.id;
+
+  it.each(nextPages)("waits in its own conversation when $label opens right after it came back", async ({ open }) => {
+    const result = refusal("unipileProviderRejected");
+    const { sending, store } = sendChat(Promise.resolve(result));
+    await sending;
+    const notice = lastNoticeId();
+    store.onChange("body", "Chat message, changed");
+
+    open(store);
+
+    expect(store.form.body).toBe("");
+    expect(store.attachments).toEqual([]);
+    expect(store.hasUnsavedChanges).toBe(false);
+    const [kept, ...others] = store.getPendingMessages(THREAD_ID);
+    expect(others).toEqual([]);
+    expect(kept).toMatchObject({ bodyText: "Chat message, changed", isDraft: false });
+    expect(store.pendingAttachments).toEqual({ [kept.id]: [proof] });
+    expect(store.getDeliveryStatus(kept.id)).toBe("failed");
+    expect(store.canEditRefused(kept.id)).toBe(true);
+    expect(toast.dismiss).toHaveBeenCalledWith(notice);
+    expect(toastZodErrorTree).toHaveBeenCalledTimes(2);
+    expect(toastZodErrorTree).toHaveBeenLastCalledWith(
+      result.error,
+      expect.objectContaining({ action: undefined, description: KEPT, duration: Infinity }),
+    );
+  });
+
+  it("keeps saying that it was not sent until somebody takes it up again", async () => {
+    const { sending, store } = sendChat(Promise.resolve(refusal()));
+    await sending;
+    nextPages[0].open(store);
+    const notice = lastNoticeId();
+    const [kept] = store.getPendingMessages(THREAD_ID);
+
+    nextPages[1].open(store);
+    store.initialize({ provider: MessagingProvider.linkedin, threadId: THREAD_ID, defaultRecipients: [RECIPIENT] });
+    expect(toast.dismiss).not.toHaveBeenCalledWith(notice);
+
+    store.editRefused(kept.id);
+    expect(toast.dismiss).toHaveBeenCalledWith(notice);
+    expect(store.form).toMatchObject({ threadId: THREAD_ID, body: "Chat message" });
+    expect(store.attachments).toEqual([proof]);
+    expect(store.getPendingMessages(THREAD_ID)).toEqual([]);
+  });
+
+  it.each(nextPages)("is gone when somebody has agreed to lose it and $label opens", async ({ open }) => {
+    const { sending, store } = sendChat(Promise.resolve(refusal()));
+    await sending;
+    const guard = new NavigationGuardController();
+    guard.register(store);
+
+    expect(guard.tryNavigate(() => open(store))).toBe(false);
+    guard.confirm();
+
+    expect(store.form.body).toBe("");
+    expect(store.getPendingMessages(THREAD_ID)).toEqual([]);
+    expect(toast.dismiss).toHaveBeenCalledWith(lastNoticeId());
+    expect(toastZodErrorTree).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    {
+      label: "was sent after all",
+      settle: (store: ThreadComposeStore) => {
+        actions.sendChatMessageAction.mockResolvedValueOnce({ ok: true, data: sentResult(null) });
+        return store.send();
+      },
+    },
+    {
+      label: "was saved as a draft",
+      settle: (store: ThreadComposeStore) => {
+        actions.saveDraftAction.mockResolvedValueOnce({
+          ok: true,
+          data: message({ provider: MessagingProvider.linkedin, bodyText: "Chat message" }),
+        });
+        store.removeAttachment(0);
+        return store.saveDraft();
+      },
+    },
+  ])("is not offered a second time when it $label before another conversation opens", async ({ settle }) => {
+    const { sending, store } = sendChat(Promise.resolve(refusal()));
+    await sending;
+    await settle(store);
+    store.onChange("body", "Typed later");
+
+    nextPages[0].open(store);
+
+    expect(store.getPendingMessages(THREAD_ID)).toEqual([]);
+    expect(toastZodErrorTree).toHaveBeenCalledOnce();
+  });
+
+  it("waits above the field when somebody opens a saved draft in its place", async () => {
+    const { detail, sending, store } = sendChat(Promise.resolve(refusal()));
+    await sending;
+
+    store.loadDraft(message({ provider: MessagingProvider.linkedin }));
+
+    expect(store.form.body).toBe("Prepared reply");
+    expect(detail.messages).toEqual([expect.objectContaining({ bodyText: "Chat message" })]);
+    expect(store.canEditRefused(detail.messages[0].id)).toBe(true);
+  });
+
+  it("stays in the field on the way to the conversation that an earlier message has started", async () => {
+    const { store } = makeHarness();
+    actions.startChatAction.mockResolvedValueOnce({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+    actions.sendChatMessageAction.mockResolvedValueOnce(refusal());
+    store.initializeNewThread({ ...DRAFT_CONVERSATION, onSent: () => true });
+    for (const text of ["First message", "Second message"]) {
+      store.onChange("body", text);
+      await store.send();
+    }
+
+    store.initialize({ provider: MessagingProvider.linkedin, threadId: OTHER_THREAD_ID });
+
+    expect(store.form).toMatchObject({ threadId: OTHER_THREAD_ID, body: "Second message" });
+    expect(store.getPendingMessages(OTHER_THREAD_ID)).toEqual([]);
+    expect(toast.dismiss).not.toHaveBeenCalledWith(lastNoticeId());
+
+    store.initialize({ provider: MessagingProvider.linkedin, threadId: THREAD_ID });
+
+    expect(store.getPendingMessages(OTHER_THREAD_ID)).toEqual([
+      expect.objectContaining({ bodyText: "Second message" }),
+    ]);
+  });
+
+  async function sendChangedDraft() {
+    const draft = message({ provider: MessagingProvider.linkedin });
+    const result = refusal("draftChanged");
+    actions.sendChatMessageAction.mockResolvedValueOnce(result);
+    const { store } = makeHarness([draft]);
+    store.initialize({ provider: MessagingProvider.linkedin, threadId: THREAD_ID, defaultRecipients: [RECIPIENT] });
+    store.loadDraft(draft);
+    await store.send();
+    expect(store.draftConflict).toBe(true);
+    expect(toastZodErrorTree).not.toHaveBeenCalled();
+    return { draft, result, store };
+  }
+
+  it("is given up when somebody chooses the latest version of its draft", async () => {
+    const { draft, store } = await sendChangedDraft();
+    actions.getMessagingThreadAction.mockResolvedValueOnce(threadDetail([{ ...draft, bodyText: "Latest version" }]));
+
+    await store.resolveDraftConflict("latest");
+
+    expect(store.form.body).toBe("Latest version");
+    expect(store.getPendingMessages(THREAD_ID)).toEqual([]);
+  });
+
+  it("says that a changed draft was not sent when its page is left before a version was chosen", async () => {
+    const { result, store } = await sendChangedDraft();
+
+    nextPages[0].open(store);
+
+    const [kept] = store.getPendingMessages(THREAD_ID);
+    expect(kept).toMatchObject({ bodyText: "Prepared reply" });
+    expect(kept.id).not.toBe(DRAFT_ID);
+    expect(toastZodErrorTree).toHaveBeenCalledExactlyOnceWith(
+      result.error,
+      expect.objectContaining({ description: KEPT }),
+    );
+  });
+
+  it("is back in the field when one of its files cannot be read", async () => {
+    const unreadable = new Error("Synthetic unreadable file");
+    attachmentInputs.toAttachmentInput.mockRejectedValueOnce(unreadable);
+    const { sending, store } = sendChat(Promise.resolve({ ok: true, data: sentResult(null) }));
+
+    await sending;
+
+    expect(actions.sendChatMessageAction).not.toHaveBeenCalled();
+    expect(store.form.body).toBe("Chat message");
+    expect(store.attachments).toEqual([proof]);
+    expect(errors.reportApplicationError).toHaveBeenCalledExactlyOnceWith(
+      unreadable,
+      expect.objectContaining({ action: undefined, description: BACK }),
+    );
+
+    nextPages[0].open(store);
+
+    expect(errors.reportApplicationError).toHaveBeenCalledOnce();
+    expect(toast.error).toHaveBeenCalledExactlyOnceWith(
+      "ErrorCard.unexpectedError",
+      expect.objectContaining({ description: KEPT }),
+    );
+  });
+
+  const waysToGoOn = [
+    { label: "has written on", goOn: (store: ThreadComposeStore) => store.onChange("body", "Next message") },
+    { label: "has added a file", goOn: (store: ThreadComposeStore) => store.addAttachments([proof]) },
+    {
+      label: "has emptied a draft",
+      goOn: (store: ThreadComposeStore) => {
+        store.loadDraft(message({ provider: MessagingProvider.linkedin }));
+        store.onChange("body", "");
+      },
+    },
+    {
+      label: "is in another conversation",
+      goOn: (store: ThreadComposeStore) =>
+        store.initialize({ provider: MessagingProvider.linkedin, threadId: OTHER_THREAD_ID }),
+    },
+    { label: "has left the page", goOn: (store: ThreadComposeStore) => store.collapse() },
+  ];
+
+  async function refuseAfter(goOn: (store: ThreadComposeStore) => void, result: ReturnType<typeof refusal>) {
+    const answer = deferred<typeof result>();
+    const harness = sendChat(answer.promise);
+    const { sending, store } = harness;
+    goOn(store);
+    const left = { form: { ...store.form }, files: [...store.attachments], draft: store.editingDraftId };
+    answer.resolve(result);
+    await sending;
+    expect({ form: store.form, files: store.attachments, draft: store.editingDraftId }).toEqual(left);
+    return harness;
+  }
+
+  it.each(waysToGoOn)(
+    "stays with the failed message, ready to be tried again, when somebody $label",
+    async ({ goOn }) => {
+      const result = refusal("unipileRateLimit", true);
+
+      const { messageId, store } = await refuseAfter(goOn, result);
+
+      expect(store.getDeliveryStatus(messageId)).toBe("failed");
+      expect(store.canRetry(messageId)).toBe(true);
+      expect(toastZodErrorTree).toHaveBeenCalledExactlyOnceWith(
+        result.error,
+        expect.objectContaining({
+          action: expect.objectContaining({ label: "Inbox.compose.retry" }),
+          description: undefined,
+        }),
+      );
+    },
+  );
+
+  it.each(waysToGoOn)(
+    "stays with the failed message, ready to be edited, when trying again is of no use and somebody $label",
+    async ({ goOn }) => {
+      const result = refusal("unipileProviderRejected");
+
+      const { store } = await refuseAfter(goOn, result);
+
+      const [kept, ...others] = store.getPendingMessages(THREAD_ID);
+      expect(others).toEqual([]);
+      expect(kept).toMatchObject({ bodyText: "Chat message" });
+      expect(store.canRetry(kept.id)).toBe(false);
+      expect(store.canEditRefused(kept.id)).toBe(true);
+      expect(store.pendingAttachments).toEqual({ [kept.id]: [proof] });
+      expect(toastZodErrorTree).toHaveBeenCalledExactlyOnceWith(
+        result.error,
+        expect.objectContaining({ action: undefined, description: KEPT, duration: Infinity }),
+      );
+    },
+  );
+
+  it.each([
+    ["the provider gave no clear answer", () => Promise.resolve(refusal("unipileSendOutcomeUnknown"))],
+    ["the provider took too long", () => Promise.resolve(refusal("unipileRequestTimeout"))],
+    ["the connection broke", () => Promise.reject(new TypeError("Failed to fetch"))],
+  ])("does not come back when the message may have been sent because %s", async (_label, answer) => {
+    const { messageId, sending, store } = sendChat(answer());
+
+    await sending;
+
+    expect(store.form.body).toBe("");
+    expect(store.attachments).toEqual([]);
+    expect(store.getDeliveryStatus(messageId)).toBe("failed");
+    expect(store.canRetry(messageId)).toBe(false);
+    const notices = [...vi.mocked(toastZodErrorTree).mock.calls, ...errors.reportApplicationError.mock.calls];
+    expect(notices).toEqual([[expect.anything(), expect.not.objectContaining({ description: BACK })]]);
+  });
+
+  it("brings the draft it came from back too, which is then used up by the next try", async () => {
+    const draft = message({ provider: MessagingProvider.linkedin });
+    actions.sendChatMessageAction
+      .mockResolvedValueOnce(refusal())
+      .mockResolvedValueOnce({ ok: true, data: sentResult(null) });
+    const { detail, store } = makeHarness([draft]);
+    store.initialize({ provider: MessagingProvider.linkedin, threadId: THREAD_ID, defaultRecipients: [RECIPIENT] });
+    store.loadDraft(draft);
+
+    await store.send();
+    expect(store.form.body).toBe("Prepared reply");
+    expect(store.editingDraftId).toBe(DRAFT_ID);
+    expect(detail.messages).toEqual([]);
+    await store.send();
+
+    expect(actions.sendChatMessageAction).toHaveBeenCalledTimes(2);
+    for (const [sent] of actions.sendChatMessageAction.mock.calls)
+      expect(sent).toMatchObject({ draftMessageId: DRAFT_ID, draftRevision: DRAFT_REVISION });
+  });
+
+  it("brings everything back that the first message of a new chat was sent with", async () => {
+    const draft = message({ provider: MessagingProvider.linkedin, messagingThreadId: DRAFT_THREAD_ID });
+    const { store } = makeHarness([draft]);
+    store.initializeNewThread({
+      provider: MessagingProvider.linkedin,
+      connectedAccountId: ACCOUNT_ID,
+      recipients: [{ identifier: RECIPIENT, displayName: null }],
+      draftThreadId: DRAFT_THREAD_ID,
+    });
+    store.loadDraft(draft);
+    const inmail = { linkedinProduct: "recruiter", subject: "Synthetic subject", inmailSignature: "Signature" };
+    for (const [field, value] of Object.entries(inmail)) store.onChange(field, value);
+    actions.startChatAction.mockResolvedValueOnce(refusal("linkedinInboxUnavailable"));
+
+    await store.send();
+
+    expect(store.form).toMatchObject({ body: "Prepared reply", ...inmail });
+    expect(store.editingDraftId).toBe(DRAFT_ID);
+    expect(store.newThreadTarget).toMatchObject({ connectedAccountId: ACCOUNT_ID, draftThreadId: DRAFT_THREAD_ID });
+    expect(store.getPendingMessages(DRAFT_THREAD_ID)).toEqual([]);
+  });
+
+  function pressEdit() {
+    const options = vi.mocked(toastZodErrorTree).mock.calls.at(-1)?.[1];
+    const action = options?.action as { label: string; onClick: (event: ReactMouseEvent) => void };
+    const preventDefault = vi.fn();
+    action.onClick({ preventDefault } as unknown as ReactMouseEvent);
+    return { id: options?.id, preventDefault };
+  }
+
+  describe("written on a record, so without a conversation to wait in", () => {
+    const REFUSED = refusal("unipileProviderRejected");
+    const EDIT = "Inbox.compose.draftEdit";
+    const KEPT_HERE = "Inbox.compose.textKeptHere";
+
+    async function sendFromRecord(opens: boolean, provider: MessagingProvider = MessagingProvider.linkedin) {
+      const onRestore = vi.fn(() => opens);
+      const harness = makeHarness();
+      harness.store.initializeNewThread({
+        sourceContextKey: "record:1",
+        provider,
+        connectedAccountId: ACCOUNT_ID,
+        recipients: [{ identifier: RECIPIENT, displayName: null }],
+        onDone: () => harness.store.collapse(),
+        onRestore,
+      });
+      harness.store.onChange("subject", "Synthetic subject");
+      harness.store.onChange("body", "First message");
+      harness.store.addAttachments([proof]);
+      const action = provider === MessagingProvider.google ? actions.sendEmailAction : actions.startChatAction;
+      action.mockResolvedValue(REFUSED);
+      await harness.store.send();
+      return { ...harness, onRestore };
+    }
+
+    it("opens on the record again while its page still shows it", async () => {
+      const { onRestore, store } = await sendFromRecord(true);
+
+      expect(onRestore).toHaveBeenCalledOnce();
+      expect(store.form.body).toBe("First message");
+      expect(store.sourceContextKey).toBe("record:1");
+      expect(store.isDetachedNewThread).toBe(false);
+      expect(toastZodErrorTree).toHaveBeenCalledExactlyOnceWith(
+        REFUSED.error,
+        expect.objectContaining({ action: undefined, description: BACK }),
+      );
+    });
+
+    it.each([MessagingProvider.linkedin, MessagingProvider.google])(
+      "opens in a sheet from its notice once the record has moved on (%s)",
+      async (provider) => {
+        const { store } = await sendFromRecord(false, provider);
+        expect(store.form.body).toBe("");
+        expect(store.isDetachedNewThread).toBe(false);
+        expect(toastZodErrorTree).toHaveBeenCalledExactlyOnceWith(
+          REFUSED.error,
+          expect.objectContaining({
+            action: expect.objectContaining({ label: EDIT }),
+            description: KEPT_HERE,
+            duration: Infinity,
+          }),
+        );
+
+        const { id, preventDefault } = pressEdit();
+
+        expect(preventDefault).toHaveBeenCalledOnce();
+        expect(toast.dismiss).toHaveBeenCalledWith(id);
+        expect(store.isDetachedNewThread).toBe(true);
+        expect(store.sourceContextKey).toBe("record:1");
+        expect(store.newThreadTarget).toMatchObject({ connectedAccountId: ACCOUNT_ID });
+        expect(store.form).toMatchObject({
+          provider,
+          recipients: [RECIPIENT],
+          subject: "Synthetic subject",
+          body: "First message",
+        });
+        expect(store.attachments).toEqual([proof]);
+        expect(store.getPendingMessages("")).toEqual([]);
+      },
+    );
+
+    it("opens once when somebody presses twice", async () => {
+      const { guard, store } = await sendFromRecord(false);
+      guard.register(store);
+
+      pressEdit();
+      pressEdit();
+
+      expect(guard.isPending).toBe(false);
+      expect(store.form.body).toBe("First message");
+    });
+
+    it("stays in reach when it is refused once more from the sheet", async () => {
+      const { store } = await sendFromRecord(false);
+      pressEdit();
+      store.onChange("body", "First message, changed");
+
+      await store.send();
+
+      expect(store.form.body).toBe("");
+      expect(store.isDetachedNewThread).toBe(false);
+      pressEdit();
+      expect(store.form.body).toBe("First message, changed");
+      expect(store.isDetachedNewThread).toBe(true);
+    });
+
+    it("stays in reach when somebody starts a message on another record", async () => {
+      const { store } = await sendFromRecord(true);
+
+      store.initializeNewThread({
+        sourceContextKey: "record:2",
+        provider: MessagingProvider.linkedin,
+        connectedAccountId: OTHER_ACCOUNT_ID,
+        recipients: [{ identifier: "other@example.com", displayName: null }],
+      });
+      expect(store.form.body).toBe("");
+      pressEdit();
+
+      expect(store.form).toMatchObject({ recipients: [RECIPIENT], body: "First message" });
+      expect(store.newThreadTarget).toMatchObject({ connectedAccountId: ACCOUNT_ID });
+      expect(store.isDetachedNewThread).toBe(true);
+    });
+
+    it("asks before it takes the place of something that is being written", async () => {
+      const { guard, store } = await sendFromRecord(false);
+      store.initialize({ provider: MessagingProvider.linkedin, threadId: THREAD_ID, defaultRecipients: [RECIPIENT] });
+      guard.register(store);
+      store.onChange("body", "Something else");
+
+      const { id } = pressEdit();
+
+      expect(guard.isPending).toBe(true);
+      expect(store.form.body).toBe("Something else");
+      expect(toast.dismiss).not.toHaveBeenCalledWith(id);
+      guard.confirm();
+      expect(store.form.body).toBe("First message");
+      expect(toast.dismiss).toHaveBeenCalledWith(id);
+    });
+
+    it.each([
+      ["while only its notice is there", false],
+      ["while it is back in its field", true],
+    ])("waits for whoever wrote it when somebody else signs in %s", async (_, opens) => {
+      const { store } = await sendFromRecord(opens);
+      const { userStore } = store.rootStore;
+      const author = userStore.user;
+      userStore.user = { id: "other-actor" } as typeof author;
+      store.initialize({ provider: MessagingProvider.linkedin, threadId: THREAD_ID, defaultRecipients: [RECIPIENT] });
+
+      pressEdit();
+      expect(store.newThreadTarget).toBeNull();
+      expect(store.form.body).toBe("");
+
+      userStore.user = author;
+      pressEdit();
+      expect(store.form.body).toBe("First message");
+      expect(store.isDetachedNewThread).toBe(true);
+    });
+  });
+
+  it("can be edited in its conversation only by whoever wrote it", async () => {
+    const { store } = await refuseAfter(
+      (current) => current.onChange("body", "Next message"),
+      refusal("unipileProviderRejected"),
+    );
+    const [kept] = store.getPendingMessages(THREAD_ID);
+    store.rootStore.userStore.user = { id: "other-actor" } as typeof store.rootStore.userStore.user;
+
+    expect(store.canEditRefused(kept.id)).toBe(false);
+    store.editRefused(kept.id);
+
+    expect(store.form.body).toBe("Next message");
+    expect(store.getPendingMessages(THREAD_ID)).toEqual([kept]);
+  });
+
+  it("goes back to its saved draft when somebody edits it after leaving, so that it cannot go out twice", async () => {
+    const draft = message({ provider: MessagingProvider.linkedin });
+    actions.sendChatMessageAction.mockResolvedValue(refusal("unipileProviderRejected"));
+    const { detail, store } = makeHarness([draft]);
+    const openConversation = () =>
+      store.initialize({ provider: MessagingProvider.linkedin, threadId: THREAD_ID, defaultRecipients: [RECIPIENT] });
+    openConversation();
+    store.loadDraft(draft);
+    await store.send();
+    store.onChange("body", "Prepared reply, changed");
+    nextPages[0].open(store);
+    openConversation();
+    expect(store.getPendingMessages(THREAD_ID)).toEqual([
+      expect.objectContaining({ id: DRAFT_ID, bodyText: "Prepared reply, changed", isDraft: false }),
+    ]);
+    expect(store.canEditRefused(DRAFT_ID)).toBe(true);
+
+    store.editRefused(DRAFT_ID);
+    await store.send();
+
+    expect(actions.sendChatMessageAction).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        text: "Prepared reply, changed",
+        draftMessageId: DRAFT_ID,
+        draftRevision: DRAFT_REVISION,
+      }),
+    );
+    expect(detail.messages.filter(({ id }) => id === DRAFT_ID)).toEqual([]);
+  });
+
+  it.each([
+    { code: "draftRecipientsChanged", place: "in the place of its draft", draftId: DRAFT_ID },
+    { code: "draftSendInProgress", place: "in the place of its draft", draftId: DRAFT_ID },
+    { code: "draftSendOutcomeUnknown", place: "in the place of its draft", draftId: DRAFT_ID },
+    { code: "draftChanged", place: "beside its draft", draftId: null },
+    { code: "draftMessageNotFound", place: "without a draft", draftId: null },
+    { code: "draftTargetMismatch", place: "without a draft", draftId: null },
+    { code: "draftAlreadySent", place: "without a draft", draftId: null },
+  ])("stands $place when somebody has written on before the answer $code", async ({ code, draftId }) => {
+    const answer = deferred<ReturnType<typeof refusal>>();
+    actions.sendChatMessageAction.mockReturnValueOnce(answer.promise);
+    const draft = message({ provider: MessagingProvider.linkedin });
+    const { store } = makeHarness([draft]);
+    store.initialize({ provider: MessagingProvider.linkedin, threadId: THREAD_ID, defaultRecipients: [RECIPIENT] });
+    store.loadDraft(draft);
+    const sending = store.send();
+    store.onChange("body", "Next message");
+    answer.resolve(refusal(code));
+    await sending;
+
+    expect(store.form.body).toBe("Next message");
+    const [kept, ...others] = store.getPendingMessages(THREAD_ID);
+    expect(others).toEqual([]);
+    expect(kept).toMatchObject({ bodyText: "Prepared reply", isDraft: false });
+    expect(kept.id === DRAFT_ID).toBe(draftId === DRAFT_ID);
+    store.editRefused(kept.id);
+    expect(store.form.body).toBe("Prepared reply");
+    expect(store.editingDraftId).toBe(draftId);
+  });
+
+  it.each(
+    ["draftMessageNotFound", "draftTargetMismatch", "draftAlreadySent"].flatMap((code) => [
+      { code, left: "before" },
+      { code, left: "after" },
+    ]),
+  )(
+    "opens in a sheet when its conversation held only a lost draft and somebody left $left the answer $code",
+    async ({ code, left }) => {
+      const answer = deferred<ReturnType<typeof refusal>>();
+      actions.startChatAction.mockReturnValueOnce(answer.promise);
+      const draft = message({ provider: MessagingProvider.linkedin, messagingThreadId: DRAFT_THREAD_ID });
+      const { guard, store } = makeHarness([draft]);
+      guard.register(store);
+      nextPages[1].open(store);
+      store.loadDraft(draft);
+      const sending = store.send();
+      if (left === "before") nextPages[0].open(store);
+      answer.resolve(refusal(code));
+      await sending;
+      if (left === "after") nextPages[0].open(store);
+      expect(store.form.body).toBe("");
+      expect(store.getPendingMessages(DRAFT_THREAD_ID)).toEqual([]);
+
+      pressEdit();
+
+      expect(store.isDetachedNewThread).toBe(true);
+      expect(store.form).toMatchObject({ body: "Prepared reply", recipients: [RECIPIENT] });
+      expect(store.newThreadTarget).toMatchObject({ connectedAccountId: ACCOUNT_ID, draftThreadId: undefined });
+      expect(store.editingDraftId).toBeNull();
+      guard.tryNavigate(vi.fn());
+      guard.confirm();
+      expect(store.newThreadTarget).toBeNull();
+    },
+  );
+
+  describe("in a conversation that is gone because its only draft was lost", () => {
+    async function openLostConversation(loseDraft: (store: ThreadComposeStore) => Promise<void>) {
+      const draft = message({ provider: MessagingProvider.linkedin, messagingThreadId: DRAFT_THREAD_ID });
+      const { store } = makeHarness([draft]);
+      nextPages[1].open(store);
+      store.loadDraft(draft);
+      await loseDraft(store);
+      expect(store.form.body).toBe("Prepared reply");
+      expect(store.newThreadTarget?.draftThreadId).toBeUndefined();
+      return store;
+    }
+
+    async function loseWhileSending(store: ThreadComposeStore) {
+      actions.startChatAction.mockResolvedValueOnce(refusal("draftMessageNotFound"));
+      await store.send();
+    }
+
+    function expectInSheet(store: ThreadComposeStore) {
+      expect(store.form.body).toBe("");
+      expect(store.getPendingMessages(DRAFT_THREAD_ID)).toEqual([]);
+      pressEdit();
+      expect(store.isDetachedNewThread).toBe(true);
+      expect(store.form).toMatchObject({ body: "Prepared reply", recipients: [RECIPIENT] });
+    }
+
+    it.each(["before", "after"])(
+      "opens in a sheet when it is refused once more and somebody left %s that answer",
+      async (left) => {
+        const store = await openLostConversation(loseWhileSending);
+        const answer = deferred<ReturnType<typeof refusal>>();
+        actions.startChatAction.mockReturnValueOnce(answer.promise);
+        const sending = store.send();
+        if (left === "before") nextPages[0].open(store);
+        answer.resolve(refusal("unipileProviderRejected"));
+        await sending;
+        if (left === "after") nextPages[0].open(store);
+
+        expectInSheet(store);
+      },
+    );
+
+    it("opens in a sheet when the draft was found to be gone while it was saved", async () => {
+      const store = await openLostConversation(async (current) => {
+        actions.startChatAction.mockResolvedValueOnce(refusal("unipileProviderRejected"));
+        await current.send();
+        actions.saveDraftAction.mockResolvedValueOnce(refusal("threadNotFound"));
+        await current.saveDraft();
+      });
+      nextPages[0].open(store);
+
+      expectInSheet(store);
+    });
+  });
+
+  it.each([
+    {
+      label: "with the files of its draft",
+      code: "unipileProviderRejected",
+      files: [DRAFT_FILE],
+      sent: { draftMessageId: DRAFT_ID, fileIds: [DRAFT_FILE.fileId] },
+    },
+    { label: "without the files of a draft that has changed", code: "draftChanged", files: [], sent: {} },
+    { label: "without the files of a draft that is gone", code: "draftMessageNotFound", files: [], sent: {} },
+  ])("is kept as a mail $label and goes out like that", async ({ code, files, sent }) => {
+    const answer = deferred<ReturnType<typeof refusal>>();
+    actions.sendEmailAction
+      .mockReturnValueOnce(answer.promise)
+      .mockResolvedValueOnce({ ok: true, data: sentResult(null) });
+    const draft = message({ provider: MessagingProvider.google, attachmentsMeta: [DRAFT_FILE] });
+    const { store } = makeHarness([draft]);
+    store.initialize({ provider: MessagingProvider.google, threadId: THREAD_ID, defaultRecipients: [RECIPIENT] });
+    store.loadDraft(draft);
+    const sending = store.send();
+    store.onChange("body", "Something else");
+    answer.resolve(refusal(code));
+    await sending;
+    const [kept] = store.getPendingMessages(THREAD_ID);
+    expect(kept.attachmentsMeta).toEqual(files);
+
+    store.editRefused(kept.id);
+    expect(store.draftFiles).toEqual(files);
+    await store.send();
+
+    const { body, draftMessageId, fileIds } = actions.sendEmailAction.mock.lastCall?.[0] ?? {};
+    expect({ body, draftMessageId, fileIds }).toEqual({ body: "Prepared reply", ...sent });
+  });
+
+  describe("beside another one that somebody edits in the same conversation", () => {
+    async function keepFirst() {
+      const harness = await refuseAfter(
+        (store) => store.onChange("body", "Second message"),
+        refusal("unipileProviderRejected"),
+      );
+      return { ...harness, first: harness.store.getPendingMessages(THREAD_ID)[0] };
+    }
+
+    it("goes from the field back into the conversation", async () => {
+      const { first, store } = await keepFirst();
+      actions.sendChatMessageAction.mockResolvedValueOnce(refusal("unipileProviderRejected"));
+      await store.send();
+      expect(store.form.body).toBe("Second message");
+
+      store.editRefused(first.id);
+
+      expect(store.form.body).toBe("Chat message");
+      expect(store.getPendingMessages(THREAD_ID)).toEqual([expect.objectContaining({ bodyText: "Second message" })]);
+    });
+
+    it("stays in the field while it is being saved", async () => {
+      const { first, store } = await keepFirst();
+      const saved = deferred<{ ok: true; data: MessagingMessageDto }>();
+      actions.saveDraftAction.mockReturnValueOnce(saved.promise);
+      const saving = store.saveDraft();
+
+      store.editRefused(first.id);
+
+      expect(store.form.body).toBe("Second message");
+      expect(store.getPendingMessages(THREAD_ID)).toEqual([first]);
+      saved.resolve({ ok: true, data: message({ provider: MessagingProvider.linkedin }) });
+      await saving;
+    });
+
+    it("takes the question about its changed draft along", async () => {
+      const { first, store } = await keepFirst();
+      store.loadDraft(message({ provider: MessagingProvider.linkedin }));
+      actions.sendChatMessageAction.mockResolvedValueOnce(refusal("draftChanged"));
+      await store.send();
+      expect(store.draftConflict).toBe(true);
+
+      store.editRefused(first.id);
+      expect(store.draftConflict).toBe(false);
+      actions.sendChatMessageAction.mockResolvedValueOnce({ ok: true, data: sentResult(null) });
+      await store.send();
+
+      expect(actions.sendChatMessageAction).toHaveBeenLastCalledWith(expect.objectContaining({ text: "Chat message" }));
+    });
+
+    it("is in the field when somebody agrees to lose the first one, although that one came from a record", async () => {
+      actions.startChatAction.mockResolvedValue(refusal("unipileProviderRejected"));
+      const { guard, store } = makeHarness();
+      guard.register(store);
+      store.initializeNewThread({ ...DRAFT_CONVERSATION, sourceContextKey: "record:1", onRestore: () => false });
+      store.onChange("body", "First message");
+      await store.send();
+      nextPages[1].open(store);
+      store.onChange("body", "Second message");
+      await store.send();
+      nextPages[0].open(store);
+      nextPages[1].open(store);
+      const [first, second] = store.getPendingMessages(DRAFT_THREAD_ID);
+      store.editRefused(first.id);
+      expect(store.form.body).toBe("First message");
+
+      guard.tryNavigate(() => store.editRefused(second.id));
+      guard.confirm();
+
+      expect(store.form.body).toBe("Second message");
+      expect(store.newThreadTarget).toMatchObject({ connectedAccountId: ACCOUNT_ID });
+    });
+  });
+
+  it("can be edited in its conversation when it was a mail, with everything it was written with", async () => {
+    const result = refusal("unipileProviderRejected");
+    actions.sendEmailAction.mockResolvedValueOnce(result);
+    const { store } = makeHarness();
+    const mail = { recipients: [RECIPIENT], cc: ["copy@example.com"], subject: "Re: Synthetic subject" };
+    store.initialize({
+      provider: MessagingProvider.google,
+      threadId: THREAD_ID,
+      defaultSubject: "Synthetic subject",
+      defaultRecipients: mail.recipients,
+      defaultCc: mail.cc,
+    });
+    store.onChange("body", "Mail text");
+    store.addAttachments([proof]);
+
+    await store.send();
+
+    expect(store.isOpen).toBe(false);
+    expect(toastZodErrorTree).toHaveBeenCalledExactlyOnceWith(
+      result.error,
+      expect.objectContaining({ action: undefined, description: KEPT }),
+    );
+    const [kept] = store.getPendingMessages(THREAD_ID);
+    expect(store.canEditRefused(kept.id)).toBe(true);
+    store.editRefused(kept.id);
+    expect(store.isOpen).toBe(true);
+    expect(store.showCcBcc).toBe(true);
+    expect(store.form).toMatchObject({ threadId: THREAD_ID, body: "Mail text", ...mail });
+    expect(store.attachments).toEqual([proof]);
+  });
+
+  it("is still an InMail when somebody edits it after leaving", async () => {
+    const inmail = { linkedinProduct: "recruiter", subject: "Synthetic subject", inmailSignature: "Signature" };
+    actions.startChatAction.mockResolvedValue(refusal("unipileProviderRejected"));
+    const { store } = makeHarness();
+    nextPages[1].open(store);
+    store.onChange("body", "First message");
+    for (const [field, value] of Object.entries(inmail)) store.onChange(field, value);
+    await store.send();
+    nextPages[0].open(store);
+    nextPages[1].open(store);
+    const [kept] = store.getPendingMessages(DRAFT_THREAD_ID);
+
+    store.editRefused(kept.id);
+    expect(store.form).toMatchObject({ body: "First message", ...inmail });
+    await store.send();
+
+    expect(actions.startChatAction).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        text: "First message",
+        linkedinProduct: "recruiter",
+        inmailSubject: "Synthetic subject",
+        inmailSignature: "Signature",
+      }),
+    );
+  });
+
+  it("keeps its notice while somebody sends a saved draft of the same conversation", async () => {
+    const { sending, store } = sendChat(Promise.resolve(refusal()));
+    await sending;
+    const notice = lastNoticeId();
+    actions.sendChatMessageAction.mockResolvedValueOnce({ ok: true, data: sentResult(null) });
+
+    await store.sendDraft(message({ provider: MessagingProvider.linkedin }));
+
+    expect(store.form.body).toBe("Chat message");
+    expect(toast.dismiss).not.toHaveBeenCalledWith(notice);
+  });
+
+  it.each([
+    { label: "says so for a refused draft of a chat", provider: MessagingProvider.linkedin, description: BACK },
+    { label: "stays quiet for one of an email", provider: MessagingProvider.google, description: undefined },
+  ])("$label", async ({ provider, description }) => {
+    const draft = message({ provider });
+    const action = provider === MessagingProvider.google ? actions.sendEmailAction : actions.sendChatMessageAction;
+    const { store } = makeHarness([draft]);
+    store.initialize({ provider, threadId: THREAD_ID, defaultRecipients: [RECIPIENT] });
+    store.loadDraft(draft);
+    const result = refusal("draftMessageNotFound");
+    action.mockResolvedValueOnce(result);
+
+    await store.send();
+
+    expect(store.form.body).toBe("Prepared reply");
+    expect(toastZodErrorTree).toHaveBeenCalledExactlyOnceWith(
+      result.error,
+      expect.objectContaining({ action: undefined, description }),
+    );
   });
 });
 
@@ -1884,6 +3172,7 @@ describe("ThreadComposeStore draft refusals", () => {
       expect(store.getPendingMessages(DRAFT_THREAD_ID)).toEqual(
         reopened ? [] : [expect.objectContaining({ bodyText: "Edited new email" })],
       );
+      expect(store.detachNewThread("record-channels")).toBe(reopened);
     },
   );
 

@@ -908,7 +908,7 @@
         "toolLimit": "Stopped at the tool call limit"
       },
       "label": "Transcript of the run",
-      "modelFallback": "The default model {saved} of this key is no longer offered. This run used {used}.",
+      "modelFallback": "The model {saved} is no longer offered. This run used {used}.",
       "restricted": "Only the owner of this run and admins can see its steps and result.",
       "result": "Result of {name}",
       "resultFailed": "{name} did not complete",
@@ -2579,17 +2579,6 @@
         "updated": "Task updated (legacy)"
       }
     },
-    "limits": {
-      "listTooLong": "Keep at most {maximum, plural, one {one entry} other {# entries}}.",
-      "listTooShort": "Add at least {minimum, plural, one {one entry} other {# entries}}.",
-      "numberNotAbove": "Enter a number greater than {minimum, number}.",
-      "numberNotBelow": "Enter a number less than {maximum, number}.",
-      "numberTooLarge": "Enter {maximum, number} or less.",
-      "numberTooSmall": "Enter {minimum, number} or more.",
-      "textTooLong": "Use at most {maximum, plural, one {one character} other {# characters}}.",
-      "textTooShort": "Use at least {minimum, plural, one {one character} other {# characters}}.",
-      "wholeNumber": "Enter a whole number."
-    },
     "locales": {
       "de": "German",
       "en": "English",
@@ -3791,9 +3780,13 @@
       "sendAs": "Send as",
       "sendInBackground": "You can keep working. We’ll notify you when it’s sent.",
       "sendMyDraft": "Send mine",
+      "sendOffline": "You are offline. The message was not sent.",
       "sendOutcomeUnknown": "It may have been sent. Check the conversation before sending it again.",
       "sendStarted": "Sending message",
       "subjectPlaceholder": "Subject",
+      "textKept": "Your message is still in its conversation, where you can edit it.",
+      "textKeptHere": "Your message is not saved anywhere else.",
+      "textRestored": "Your message is back in the message field.",
       "toLabel": "To",
       "typeMessage": "Type a message...",
       "unnamed": "Unnamed",
@@ -7101,6 +7094,18 @@
   "UserSettingsForm": {
     "displayLanguageHint": "Controls the UI language: labels, buttons, etc.",
     "formattingLocaleHint": "Controls how numbers, dates, and currencies are formatted."
+  },
+  "Validation": {
+    "numberNotAbove": "Enter a number greater than {min, number}.",
+    "numberNotBelow": "Enter a number less than {max, number}.",
+    "numberTooLarge": "Enter {max, number} or less.",
+    "numberTooSmall": "Enter {min, number} or more.",
+    "textLength": "Use exactly {length, plural, one {one character} other {# characters}}.",
+    "textTooLong": "Use at most {max, plural, one {one character} other {# characters}}.",
+    "textTooShort": "Use at least {min, plural, one {one character} other {# characters}}.",
+    "tooFewEntries": "Add at least {min, plural, one {one entry} other {# entries}}.",
+    "tooManyEntries": "Keep at most {max, plural, one {one entry} other {# entries}}.",
+    "wholeNumberExpected": "Enter a whole number."
   },
   "VerifyEmail": {
     "expiry": "The code is valid for {minutes} minutes. Enter it in the browser where you signed up.",

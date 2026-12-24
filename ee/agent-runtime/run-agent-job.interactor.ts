@@ -219,14 +219,14 @@ export class RunAgentJobInteractor extends AuthenticatedInteractor<RunAgentJobDa
     } catch {
       return { ok: false, error: "keyUnreadable" };
     }
-    const { modelId, retiredDefault } = chooseAgentProviderModel(provider, requested, sealed.defaultModel);
+    const { modelId, retired } = chooseAgentProviderModel(provider, requested, sealed.defaultModel);
     return {
       ok: true,
       model: this.createModel(provider, apiKey, modelId),
       mate: null,
       keyId: sealed.id,
       anthropicCache: provider === "anthropic",
-      note: retiredDefault ? await this.modelFallbackNote(retiredDefault, modelId) : null,
+      note: retired ? await this.modelFallbackNote(retired, modelId) : null,
     };
   }
 

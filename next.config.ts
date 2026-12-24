@@ -10,11 +10,15 @@ import { createMDX } from "fumadocs-mdx/next";
 import { withWorkflow } from "workflow/next";
 
 import { env } from "@/env";
-import { frameAncestorsPolicy, fullyQualifiedHostAliases } from "@/core/config/environment";
+import { frameAncestorsPolicy } from "@/core/config/environment";
+import { fullyQualifiedHostAliases } from "@/core/config/request-origin";
+import { PAGE_HEADERS } from "@/core/config/page-headers";
 import { PUBLIC_FORM_FRAME_POLICY, PUBLIC_FORM_FRAME_SOURCE } from "@/core/config/public-form-frame";
 import { IMAGE_SOURCE_REPORT_HEADERS } from "@/core/config/image-source-report";
-import { permanentAliasRedirects, retiredAppRouteRedirects } from "@/core/seo/route-aliases";
+import { permanentAliasRedirects } from "@/core/seo/permanent-redirects";
+import { PERMANENT_ROUTE_ALIASES, retiredAppRouteRedirects } from "@/core/seo/route-aliases";
 import { recordFileParserPackages } from "@/features/record-file-index/record-file-parser-packages";
+import { CONTENT_LOCALES } from "@/i18n/locale-registry";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
@@ -154,7 +158,10 @@ const nextConfig: NextConfig = {
   // PERMANENT_ROUTE_ALIASES, which the sitemap and its test read from the same declaration; the app
   // entries send the URLs of the pre-record-model app to their current pages.
   redirects() {
-    return Promise.resolve([...permanentAliasRedirects(), ...retiredAppRouteRedirects()]);
+    return Promise.resolve([
+      ...permanentAliasRedirects(PERMANENT_ROUTE_ALIASES, CONTENT_LOCALES),
+      ...retiredAppRouteRedirects(),
+    ]);
   },
 
   rewrites() {
@@ -174,6 +181,7 @@ const nextConfig: NextConfig = {
           ...IMAGE_SOURCE_REPORT_HEADERS,
         ],
       },
+      { source: "/:path((?!api/).*)", headers: [...PAGE_HEADERS] },
       {
         source: PUBLIC_FORM_FRAME_SOURCE,
         headers: [

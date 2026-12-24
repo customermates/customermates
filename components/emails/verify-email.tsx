@@ -1,3 +1,5 @@
+import { Text } from "@react-email/components";
+
 import enMessages from "@/i18n/locales/en.json";
 import { EmailLayout, type EmailLayoutSharedProps } from "@/components/emails/base/email-layout";
 import { EmailSection } from "@/components/emails/base/email-section";
@@ -19,14 +21,12 @@ export default function VerifyEmail({ code, subject, title, intro, expiry, secur
       <EmailText>{intro}</EmailText>
 
       <EmailSection>
-        <EmailText className="m-0 font-mono text-3xl leading-10 font-semibold tracking-widest text-default-900">
-          {code}
-        </EmailText>
+        <Text className="m-0 font-mono text-3xl leading-10 font-semibold tracking-widest text-default-900">{code}</Text>
       </EmailSection>
 
-      <EmailText className="text-sm text-default-700">{expiry}</EmailText>
+      <EmailText muted>{expiry}</EmailText>
 
-      <EmailText className="text-sm text-default-700">{securityNotice}</EmailText>
+      <EmailText muted>{securityNotice}</EmailText>
     </EmailLayout>
   );
 }

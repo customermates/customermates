@@ -24,8 +24,9 @@ import { CustomErrorCode } from "@/core/validation/validation.types";
 
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { sectionEmbeddingAvailableSql } from "@/core/retrieval/section-search-sql";
+import { BULK_WRITE_TRANSACTION } from "@/core/decorators/bulk-write-transaction";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
-import { BULK_WRITE_TRANSACTION, Transaction } from "@/core/decorators/transaction.decorator";
+import { Transaction } from "@/core/decorators/transaction.decorator";
 
 import { RECORD_FILE_PURGED_AT } from "./record-file-purge.repo";
 

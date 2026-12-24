@@ -10,12 +10,8 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
-import {
-  failAuthorization,
-  failConflict,
-  failNotFound,
-  unwoundFailure,
-} from "@/core/validation/interactor-failure-server";
+import { failAuthorization, failConflict, failNotFound } from "@/core/validation/interactor-failure-server";
+import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { recordRequestHash } from "@/features/records/record-request-hash";
 import { MutateThreadRecordsSchema, ThreadRecordMutationResultSchema } from "./thread-records.schema";

@@ -4,8 +4,9 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { SendContactInquirySchema } from "@/features/contact/send-contact-inquiry.schema";
-import { REGISTERED_LOCALES } from "@/i18n/locale-registry";
-import { createErrorHandler } from "@/core/validation/validation.utils";
+import { getTranslator } from "@/i18n/get-translator";
+import { DEFAULT_LOCALE, REGISTERED_LOCALES } from "@/i18n/locale-registry";
+import { zodParseContext } from "@/core/validation/zod-parse-context";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { REPO_ROOT } from "./walk";
 
@@ -21,17 +22,14 @@ function source(path: string) {
 }
 
 describe("contact privacy acknowledgement", () => {
-  it("requires acknowledgement at the server validation boundary", () => {
+  it("requires acknowledgement at the server validation boundary", async () => {
+    const t = await getTranslator(DEFAULT_LOCALE);
     const rejected = SendContactInquirySchema.safeParse(
       {
         ...validInquiry,
         privacyAcknowledged: false,
       },
-      {
-        error: createErrorHandler({
-          [CustomErrorCode.privacyAcknowledgementRequired]: "Privacy acknowledgement is required",
-        }),
-      },
+      zodParseContext(t),
     );
 
     expect(rejected.success).toBe(false);
@@ -39,7 +37,7 @@ describe("contact privacy acknowledgement", () => {
       expect(rejected.error.issues).toEqual([
         expect.objectContaining({
           code: "custom",
-          message: "Privacy acknowledgement is required",
+          message: t("Common.errors.privacyAcknowledgementRequired"),
           params: { error: CustomErrorCode.privacyAcknowledgementRequired },
           path: ["privacyAcknowledged"],
         }),

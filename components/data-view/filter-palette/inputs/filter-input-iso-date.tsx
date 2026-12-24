@@ -9,7 +9,7 @@ import { useTranslations } from "next-intl";
 import { useAppForm } from "@/components/forms/form-context";
 import { FormLabel } from "@/components/forms/form-label";
 import { InputClearButton } from "@/components/forms/input-clear-button";
-import { DATE_PRESETS, localTimeValue, parseIsoDate, toLocalIso } from "@/components/forms/iso-date-values";
+import { DATE_PRESETS, fromLocalIso, localTimeValue, toLocalIso } from "@/components/forms/iso-date-values";
 import { TimeInput } from "@/components/forms/time-input";
 import { Button } from "@/components/ui/button";
 import { Calendar, focusCalendarDay } from "@/components/ui/calendar";
@@ -32,8 +32,8 @@ export const FilterInputIsoDate = observer(({ id, isValidFilter, granularity = "
   const intlStore = useHydratedIntlStore();
   const raw = store?.getValue(id);
   const isoValue = typeof raw === "string" ? raw : undefined;
-  const parsed = parseIsoDate(isoValue);
   const dateOnly = granularity === "day";
+  const parsed = fromLocalIso(isoValue, dateOnly);
 
   const [currentMonth, setCurrentMonth] = useState<Date>(() => startOfMonth(parsed ?? new Date()));
 

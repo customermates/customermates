@@ -9,7 +9,8 @@ import { z } from "zod";
 
 import { Resource } from "@/generated/prisma";
 
-import { fail, failNotFound, unwoundFailure } from "@/core/validation/interactor-failure-server";
+import { fail, failNotFound } from "@/core/validation/interactor-failure-server";
+import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { isInteractorFailure } from "@/core/validation/validation.utils";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";

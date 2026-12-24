@@ -1,4 +1,5 @@
-import { failAuthorization, failConflict, unwoundFailure } from "@/core/validation/interactor-failure-server";
+import { failAuthorization, failConflict } from "@/core/validation/interactor-failure-server";
+import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { canSubscribeToWebhookEvent, type WebhookMemberAccessReader } from "./webhook-event-access";
 import { UNLIMITED_PLAN_LIMITS, type PlanLimitsService } from "@/ee/subscription/plan-limits.service";
 import type { UpsertWebhookRepo } from "./upsert-webhook.repo";

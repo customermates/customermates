@@ -2,7 +2,8 @@ import { join, relative } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, UI_DIRECTORIES, readSourceText, walkFiles } from "./walk";
+import { UI_DIRECTORIES } from "./scan-directories";
+import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, readSourceText, walkFiles } from "./walk";
 
 const SHARED_COMPONENT = "components/ui/item-actions.tsx";
 

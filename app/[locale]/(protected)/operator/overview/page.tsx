@@ -12,7 +12,7 @@ import {
   getGetOperatorUserSummaryInteractor,
 } from "@/core/di";
 import { appErrorDetails } from "@/core/errors/app-errors";
-import { formatLocalizedNumber } from "@/core/stores/intl-number";
+import { formatLocalizedNumber } from "@/core/utils/localized-number";
 import { appLocaleOrDefault, formattingTagFor } from "@/i18n/locale-registry";
 import { unwrapPage } from "@/core/validation/next/unwrap-page";
 

@@ -12,6 +12,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import type { EmailSettings } from "@/ee/messaging/email-settings";
 
 import { FOCUS_FRAME_CLASS } from "@/components/ui/focus-line";
+import { focusLost } from "@/components/ui/late-focus";
 import { cn } from "@/core/utils/cn";
 import { EMAIL_FONT_STACK, EmailLinkStyle, normalizeEmailLinkUrl } from "@/ee/messaging/email-settings";
 import { EMAIL_STYLES } from "@/ee/messaging/email-styles";
@@ -61,6 +62,7 @@ export const EmailMarkdownEditor = forwardRef<EmailMarkdownEditorHandle, Props>(
   ref,
 ) {
   const isSettingContentRef = useRef(false);
+  const focusOnceReadyRef = useRef(false);
   const editor = useEditor({
     immediatelyRender: false,
     editable: !disabled,
@@ -102,11 +104,20 @@ export const EmailMarkdownEditor = forwardRef<EmailMarkdownEditorHandle, Props>(
   useImperativeHandle(
     ref,
     () => ({
-      focus: () => editor?.chain().focus().run(),
+      focus: () => {
+        if (editor) editor.commands.focus();
+        else focusOnceReadyRef.current = true;
+      },
       insertText: (text: string) => editor?.chain().focus().insertContent(text).run(),
     }),
     [editor],
   );
+
+  useEffect(() => {
+    if (!editor || !focusOnceReadyRef.current) return;
+    focusOnceReadyRef.current = false;
+    if (focusLost(editor.view.dom)) editor.commands.focus("end");
+  }, [editor]);
 
   useEffect(() => {
     if (!editor) return;

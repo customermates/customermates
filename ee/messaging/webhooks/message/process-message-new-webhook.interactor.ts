@@ -14,7 +14,7 @@ import { DomainEvent } from "@/features/event/domain-events";
 import { synchronizeInboundAvatar } from "../../ingest/inbound-avatar";
 import { isExcludedChatId, normalizeChatMessage } from "../../chat-normalize";
 import { UnipileMessageSchema } from "../../unipile.schema";
-import { UnmappableWebhookPayloadError } from "@/core/errors/app-errors";
+import { UnmappableWebhookPayloadError } from "@/core/errors/unmappable-webhook-payload-error";
 
 const Schema = z.object({
   type: z.enum(["message.new", "message.update"]),

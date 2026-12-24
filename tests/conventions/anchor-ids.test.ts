@@ -13,7 +13,8 @@ import {
 import { AGENT_UI_TARGETS } from "@/ee/agent-chat/ui-targets";
 import { recordUiTargets } from "@/ee/agent-chat/record-ui-targets";
 
-import { REPO_ROOT, UI_DIRECTORIES, walkFiles } from "./walk";
+import { UI_DIRECTORIES } from "./scan-directories";
+import { REPO_ROOT, walkFiles } from "./walk";
 
 const LITERAL_ID_PATTERN =
   /\b(?:id|inputId|anchorId)=["']([a-z][a-z0-9]*(?:-[a-z0-9]+)+)["']|\b(?:composerId|fallbackFocusId|usageId|anchorId):\s*["']([a-z][a-z0-9]*(?:-[a-z0-9]+)+)["']/g;

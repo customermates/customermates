@@ -6,9 +6,10 @@ import { describe, expect, it } from "vitest";
 import { clientGraph, reachedBy, routeSources } from "./client-graph";
 import { parseSource, readSourceText, REPO_ROOT, REPO_SCAN_TIMEOUT_MS } from "./walk";
 
-// The sign-in page shows one form and is often the first page of a visit, so it has its own small store.
-// The store of the signed-in app would bring every dialog, list and chart store with it, and shared code is
-// typed against that store: a read of something only the big one has compiles and fails in the browser.
+// The sign-in page, the sign-up page and the page for the code show one form each, and the first two are often the first
+// page of a visit, so they share a small store. The store of the signed-in app would bring every dialog, list and chart
+// store with it, and shared code is typed against that store: a read of something only the big one has compiles and
+// fails in the browser.
 const ENTRY_STORE = join("app", "stores", "entry.store.ts");
 
 const FORBIDDEN = [
@@ -20,7 +21,7 @@ const FORBIDDEN = [
 // Asked only by a form that belongs to a resource with permissions; a signed-out form has none.
 const NOT_READ_WHEN_SIGNED_OUT = [`${join("core", "base", "base-form.store.ts")}: userStore`];
 
-// What `prefetchOnIntent` may say on a link that waits: itself, or what the sign-in form knows about its page.
+// What `prefetchOnIntent` may say on a link that waits: itself, or what a form knows about its page.
 const WAITING = [undefined, "{true}", "{linksWait}"];
 
 const entries = [...routeSources("app", { deep: false }), ...routeSources("app/[locale]/(entry)")];
@@ -82,9 +83,9 @@ function fetchesInView(element: ts.JsxOpeningLikeElement, source: ts.SourceFile)
   return element.tagName.getText(source) !== "a" && !waits && attributes.get("prefetch") !== "{false}";
 }
 
-// The other pages for a login that a link names in its `href`, itself or through the variables of its file, and that
-// Next fetches as soon as the link is in view. An address in an object is reported too, because nothing says there
-// which link will use it.
+// The pages for a login outside this group that a link names in its `href`, itself or through the variables of its
+// file, and that Next fetches as soon as the link is in view. An address in an object is reported too, because nothing
+// says there which link will use it.
 function authPagesFetchedInView(source: ts.SourceFile): string[] {
   const values = new Map<string, ts.Expression[]>();
   const addresses: ts.Node[] = [];
@@ -102,7 +103,8 @@ function authPagesFetchedInView(source: ts.SourceFile): string[] {
   const found = new Set<string>();
   const followed = new Set<string>();
   const read = (node: ts.Node) => {
-    if (ts.isStringLiteralLike(node) && /^\/auth\/(?!signin\b)/u.test(node.text)) found.add(node.text);
+    if (ts.isStringLiteralLike(node) && /^\/auth\/(?!(?:signin|signup|verify-email)\b)/u.test(node.text))
+      found.add(node.text);
     if (ts.isIdentifier(node) && !followed.has(node.text)) {
       followed.add(node.text);
       values.get(node.text)?.forEach(read);
@@ -113,10 +115,12 @@ function authPagesFetchedInView(source: ts.SourceFile): string[] {
   return [...found];
 }
 
-describe("sign-in page client graph", () => {
-  it("walks the page and its store", () => {
+describe("client graph of the sign-in page, the sign-up page and the page for the code", () => {
+  it("walks the three pages and their store", () => {
     expect(graph.files).toContain(ENTRY_STORE);
     expect(graph.files).toContain(join("app", "[locale]", "(entry)", "auth", "signin", "sign-in-form.tsx"));
+    expect(graph.files).toContain(join("app", "[locale]", "(entry)", "auth", "signup", "sign-up-form.tsx"));
+    expect(graph.files).toContain(join("app", "[locale]", "(entry)", "auth", "verify-email", "verify-email-card.tsx"));
   });
 
   it.each(FORBIDDEN)("keeps $id out of the browser bundle", ({ id, reason }) => {
@@ -150,7 +154,7 @@ describe("sign-in page client graph", () => {
       );
 
       expect([...members]).toContain("signInStore");
-      expect([...new Set(missing)], "add the store to EntryStore, or do not read it on the sign-in page").toEqual(
+      expect([...new Set(missing)], "add the store to EntryStore, or do not read it on these pages").toEqual(
         NOT_READ_WHEN_SIGNED_OUT,
       );
     },
@@ -158,7 +162,7 @@ describe("sign-in page client graph", () => {
   );
 
   // Next fetches the scripts of every link in view. The other pages for a login mount the big store, so one such
-  // link brings all that the small store leaves out while the sign-in page itself is still loading.
+  // link brings all that the small store leaves out while the form itself is still loading.
   it("fetches the other pages for a login when somebody reaches for their link or the page has come to rest", () => {
     const fetched = [...graph.files].flatMap((file) =>
       authPagesFetchedInView(sourceOf(file)).map((page) => `${file}: ${page}`),
@@ -168,23 +172,25 @@ describe("sign-in page client graph", () => {
   });
 
   it.each([
-    ['<AppLink href="/auth/signup" />', true],
-    ['<AppLink prefetch={true} href="/auth/signup" />', true],
-    ['<AppLink href={intent ? withIntent("/auth/signup", intent) : "/auth/signup"} />', true],
-    ['const cta = { href: "/auth/signup" };', true],
-    ['const path = withCampaign("/auth/signup"); <AppLink href={path} />;', true],
-    ['const page = "/auth/signup"; const path = withCampaign(page); <AppLink href={path} />;', true],
-    ['<AppLink href="/auth/signup" prefetchOnIntent={false} />', true],
-    ['<AppLink href="/auth/signup" prefetchOnIntent={pageRests} />', true],
-    ['<AppLink prefetchOnIntent href="/auth/signup" />', false],
-    ['<AppLink href="/auth/signup" prefetchOnIntent={true} />', false],
-    ['<AppLink href="/auth/signup" prefetchOnIntent={linksWait} />', false],
-    ['const path = withCampaign("/auth/signup"); <AppLink prefetchOnIntent href={path} />;', false],
-    ['<AppLink href="/auth/signup" prefetch={false} />', false],
-    ['<a href="/auth/signup" />', false],
+    ['<AppLink href="/auth/reset" />', true],
+    ['<AppLink prefetch={true} href="/auth/reset" />', true],
+    ['<AppLink href={intent ? withIntent("/auth/reset", intent) : "/auth/reset"} />', true],
+    ['const cta = { href: "/auth/reset" };', true],
+    ['const path = withCampaign("/auth/reset"); <AppLink href={path} />;', true],
+    ['const page = "/auth/reset"; const path = withCampaign(page); <AppLink href={path} />;', true],
+    ['<AppLink href="/auth/reset" prefetchOnIntent={false} />', true],
+    ['<AppLink href="/auth/reset" prefetchOnIntent={pageRests} />', true],
+    ['<AppLink prefetchOnIntent href="/auth/reset" />', false],
+    ['<AppLink href="/auth/reset" prefetchOnIntent={true} />', false],
+    ['<AppLink href="/auth/reset" prefetchOnIntent={linksWait} />', false],
+    ['const path = withCampaign("/auth/reset"); <AppLink prefetchOnIntent href={path} />;', false],
+    ['<AppLink href="/auth/reset" prefetch={false} />', false],
+    ['<a href="/auth/reset" />', false],
     ['<AppLink href="/auth/signin" />', false],
-    ['pathname !== "/auth/signup";', false],
+    ['<AppLink href="/auth/signup" />', false],
+    ['<AppLink href="/auth/verify-email" />', false],
+    ['pathname !== "/auth/reset";', false],
   ])("judges %s", (text, fetched) => {
-    expect(authPagesFetchedInView(probe(text))).toEqual(fetched ? ["/auth/signup"] : []);
+    expect(authPagesFetchedInView(probe(text))).toEqual(fetched ? ["/auth/reset"] : []);
   });
 });

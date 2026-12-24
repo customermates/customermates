@@ -1,5 +1,4 @@
 import {
-  normalizeBaseUrl,
   resolveAppMode,
   resolveAuthAllowedHosts,
   resolveBaseUrl,
@@ -9,10 +8,10 @@ import {
   resolveOperatorEmail,
   resolveOptionalHttpUrl,
   resolvePostalCodeDataUrl,
-  resolveStrictBoolean,
   resolveSwitch,
   resolveTrustedProxyHops,
 } from "@/core/config/environment";
+import { normalizeBaseUrl, resolveStrictBoolean } from "@/core/config/request-origin";
 
 const BASE_URL = resolveBaseUrl(process.env);
 const oauthProxyUrl = process.env.OAUTH_PROXY_URL?.trim();
@@ -21,8 +20,8 @@ if (Boolean(oauthProxyUrl) !== Boolean(oauthProxySecret))
   throw new Error("OAUTH_PROXY_URL and OAUTH_PROXY_SECRET must be configured together");
 
 export const env = {
-  DATABASE_URL: process.env.DATABASE_URL as string,
-  BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET as string,
+  DATABASE_URL: process.env.DATABASE_URL?.trim() ?? "",
+  BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET ?? "",
   SECRET_BOX_KEY: process.env.SECRET_BOX_KEY?.trim() || undefined,
   BASE_URL,
   AUTH_ALLOWED_HOSTS: resolveAuthAllowedHosts(process.env, BASE_URL),

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import { DeferredWebhookError } from "@/core/errors/app-errors";
+import { DeferredWebhookError } from "@/core/errors/deferred-webhook-error";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import type { BackgroundTaskService } from "@/core/utils/background-task.service";
 import { channelClass } from "./record-identity-provider";

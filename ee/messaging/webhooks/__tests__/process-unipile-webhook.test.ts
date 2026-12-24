@@ -19,9 +19,9 @@ import { z } from "zod";
 import * as ErrorReporter from "@/core/observability/server";
 
 import { ProcessUnipileWebhookInteractor } from "../process-unipile-webhook.interactor";
-import { UnmappableWebhookPayloadError } from "@/core/errors/app-errors";
 import { UnipileRequestError } from "../../unipile-request-error";
-import { DeferredWebhookError } from "@/core/errors/app-errors";
+import { DeferredWebhookError } from "@/core/errors/deferred-webhook-error";
+import { UnmappableWebhookPayloadError } from "@/core/errors/unmappable-webhook-payload-error";
 
 const EVENT_ID = "11111111-1111-4111-8111-111111111111";
 

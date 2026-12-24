@@ -6,7 +6,7 @@ import { PlanPausedCard } from "./plan-paused-card";
 import { CenteredCardPage } from "@/components/shared/centered-card-page";
 import { getGetPlanPauseStateInteractor } from "@/core/di";
 import { requireAccountState } from "@/features/auth/next/require";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 import { NOINDEX_NOFOLLOW_METADATA } from "@/core/seo/noindex-metadata";
 
 export const metadata = NOINDEX_NOFOLLOW_METADATA;

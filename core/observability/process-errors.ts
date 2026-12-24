@@ -1,10 +1,10 @@
 import type * as ServerReporter from "./server";
 
 type Reporter = Pick<typeof ServerReporter, "captureException">;
-const state = globalThis as typeof globalThis & { __customermatesProcessErrors?: () => void };
+const state = globalThis as typeof globalThis & { __processErrorHandlers?: () => void };
 
 export function installProcessErrorHandlers(reporter: Reporter, exitOnFatal = true): () => void {
-  if (state.__customermatesProcessErrors) return state.__customermatesProcessErrors;
+  if (state.__processErrorHandlers) return state.__processErrorHandlers;
   const capture = (error: unknown, event: string) => {
     try {
       reporter.captureException(error, { tags: { processEvent: event } });
@@ -31,8 +31,8 @@ export function installProcessErrorHandlers(reporter: Reporter, exitOnFatal = tr
   const dispose = () => {
     process.off("uncaughtException", uncaught);
     process.off("unhandledRejection", rejection);
-    delete state.__customermatesProcessErrors;
+    delete state.__processErrorHandlers;
   };
-  state.__customermatesProcessErrors = dispose;
+  state.__processErrorHandlers = dispose;
   return dispose;
 }

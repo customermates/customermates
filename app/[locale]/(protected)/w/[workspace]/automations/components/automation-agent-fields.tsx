@@ -11,6 +11,7 @@ import { ownKeyModelRequired } from "./automation-draft";
 import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/core/utils/cn";
+import { offeredModel } from "@/features/automation-rules/agent-runtime-availability";
 import { AGENT_RUNTIMES, AUTOMATION_AGENT_PROMPT_MAX_CHARS } from "@/features/automation-rules/automation-rule.schema";
 import { RECORD_NAME_TOKEN, RULE_NAME_TOKEN } from "@/features/automation-rules/automation-template";
 import { IntlLink } from "@/i18n/navigation";
@@ -75,6 +76,7 @@ export function AutomationAgentFields({
   const option = runtimes[effect.runtime];
   const ownerRunner = effect.runtime === "runner" && !ownRule;
   const modelRequired = ownKeyModelRequired(runtimes);
+  const model = offeredModel(option.models, effect.model)?.id ?? effect.model;
   const choose = (runtime: AgentRuntimeKind) => onChange({ ...effect, runtime, model: "", runnerId: "" });
 
   return (
@@ -138,8 +140,8 @@ export function AutomationAgentFields({
             ]}
             label={t("Automations.agent.model")}
             placeholder={t("AutomationRules.builder.choose")}
-            value={effect.model || (modelRequired ? "" : DEFAULT_CHOICE)}
-            onChange={(model) => onChange({ ...effect, model: model === DEFAULT_CHOICE ? "" : model })}
+            value={model || (modelRequired ? "" : DEFAULT_CHOICE)}
+            onChange={(chosen) => onChange({ ...effect, model: chosen === DEFAULT_CHOICE ? "" : chosen })}
           />
         </Labeled>
       )}

@@ -21,7 +21,7 @@ import {
   formatLocalizedNumber,
   parseLocalizedNumber,
   parseLocalizedNumberToCanonical,
-} from "./intl-number";
+} from "@/core/utils/localized-number";
 import { agentCreditDisplay, formatAllowanceSharePct, type AgentCreditDisplay } from "@/core/commercial/agent-credits";
 
 const TIMEAGO_LOCALES = { de, en, es, fr, it, pt, pl, nl } satisfies Record<AppLocale, Parameters<typeof register>[1]>;

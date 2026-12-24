@@ -4,7 +4,7 @@ import type { DeleteRoleData } from "./role-management.schema";
 import type { Validated } from "@/core/validation/validation.utils";
 import { DeleteRoleSchema } from "./role-management.schema";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
-import { unwoundFailure } from "@/core/validation/interactor-failure-server";
+import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { resolveRequestOrigin } from "@/core/config/environment";
+import { resolveRequestOrigin } from "@/core/config/request-origin";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { env } from "@/env";
 

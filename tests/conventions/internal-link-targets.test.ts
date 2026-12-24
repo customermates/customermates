@@ -13,8 +13,10 @@ import {
   selectFooterSlugs,
 } from "@/app/components/footer/footer-selection";
 import { ROUTE_SOURCE_MAP } from "@/core/fumadocs/route-source-map";
-import { HUB_PAGE_PARAM, HUB_PAGE_SEGMENT, hubPageCount, resolveHubPageSegment } from "@/core/seo/hub-pagination";
+import { HUB_PAGE_PARAM, hubPageCount, resolveHubPageSegment } from "@/core/seo/hub-pagination";
+import { HUB_PAGE_SEGMENT } from "@/core/seo/hub-pagination.config";
 import { LANDING_HUBS } from "@/core/seo/landing-hubs";
+import { routingLocaleFromUrlSegment } from "@/i18n/locale-paths";
 import {
   CONTENT_LOCALES,
   DEFAULT_LOCALE,
@@ -24,7 +26,6 @@ import {
   isContentLocale,
   isMarketingLocale,
   isMarketingPathPublished,
-  routingLocaleFromUrlSegment,
 } from "@/i18n/locale-registry";
 import { PUBLIC_ROUTES, isMarketingPathname } from "@/i18n/routing";
 
@@ -85,7 +86,7 @@ const CODE_BACKED_ROUTE_FILES = {
   "/auth/pending": "app/[locale]/(public)/auth/pending/page.tsx",
   "/auth/paused": "app/[locale]/(public)/auth/paused/page.tsx",
   "/auth/error": "app/[locale]/(public)/auth/error/page.tsx",
-  "/auth/verify-email": "app/[locale]/(public)/auth/verify-email/page.tsx",
+  "/auth/verify-email": "app/[locale]/(entry)/auth/verify-email/page.tsx",
   "/auth/invitation": "app/[locale]/(public)/auth/invitation/page.tsx",
   "/invitation/:token": "app/[locale]/(public)/invitation/[token]/route.ts",
   "/p/:token": "app/[locale]/(public)/p/[token]/page.tsx",

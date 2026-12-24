@@ -5,6 +5,18 @@ description: "Gedateerde lijst van wat Customermates heeft opgeleverd: weergaven
 
 Deze pagina toont gedateerde, opgeleverde wijzigingen met links naar hun bron, de nieuwste eerst; de volledige geschiedenis staat in de [GitHub-repository](https://github.com/customermates/customermates).
 
+## 24 december 2026: nieuwe OpenAI-modellen voor agents op je eigen sleutel [#2026-12-24-own-key-models]
+
+Een agentstap op je eigen OpenAI-sleutel draait op GPT-6.1 Terra (de standaard), GPT-6.2 Sol of GPT-6 Luna, en je betaalt de prijs die OpenAI voor het model rekent. Ze vervangen GPT-5, GPT-5 mini en GPT-5 nano, die OpenAI op 11 december 2026 heeft uitgeschakeld, en GPT-4.1 en GPT-4.1 mini, die op 14 januari 2027 stoppen. Op een Anthropic-sleutel vervangt Claude Sonnet 5.5 het model Claude Sonnet 4.5. Een stap die nog een oud model noemt, draait op de opvolger, en het transcript van de uitvoering vermeldt dat. Zie [welke modellen je kunt gebruiken](/docs/app-agents#which-models-can-i-use).
+
+Opgeleverd in [pull request 461](https://github.com/customermates/customermates/pull/461).
+
+## 24 december 2026: datums ten westen van UTC [#2026-12-24-dates-west-of-utc]
+
+In tijdzones ten westen van UTC, zoals New York of São Paulo, tonen en bewaren datumbereiken en datumfilters nu de dag die je hebt gekozen in plaats van de dag ervoor.
+
+Opgeleverd in [pull request 461](https://github.com/customermates/customermates/pull/461).
+
 ## 20 december 2026: boekingspagina's met een eigen weergave en beschikbaarheid [#2026-12-20-booking-pages]
 
 Elke boekingspagina kan kiezen welke naam en afbeelding ze toont (de host, de werkruimte, allebei, je eigen tekst of niets; het logo van de werkruimte, de foto van de host, een geüploade afbeelding, initialen of niets), een eigen accentkleur en of ze de duur van de afspraak en de videoaanbieder toont. Dezelfde naam en afbeelding staan op de bevestiging, op de pagina waar bezoekers annuleren of verzetten en in elke e-mail over de boeking. Een pagina kan worden beperkt met **Boekbaar vanaf**, **Boekbaar tot en met** en geblokkeerde datums, en elke agenda van haar hosts kan buiten de conflictcontrole worden gelaten, bijvoorbeeld een geabonneerde agenda met weeknummers. Vlak voordat een boeking of verplaatsing wordt opgeslagen, wordt de Google- of Microsoft-agenda van de host rechtstreeks gevraagd of de tijd nog vrij is. Bezoekers kunnen hun tijdzone kiezen, en de pagina staat gecentreerd zoals de inlogpagina, scrolt op een telefoon in plaats van tijden af te snijden en heeft een eigen indeling voor telefoon, tablet en computer. De MCP-tool `manage_booking_links` toont, verplaatst en annuleert nu ook komende boekingen, en `manage_forms` leest en wijzigt het logo en de accentkleur van de werkruimte. Zie [hoe een boekingspagina eruitziet](/docs/app-calendar#booking-page-appearance) en [wanneer er geboekt kan worden](/docs/app-calendar#booking-page-availability).

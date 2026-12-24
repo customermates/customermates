@@ -138,7 +138,6 @@ vi.mock("@/app/[locale]/(static)/blog/blog-post-card", async () => {
 import { HubPagination } from "@/components/marketing/hub-pagination";
 import { FOOTER_RENDERED_COLLECTION_SIZE, selectFooterSlugs } from "@/app/components/footer/footer-selection";
 import {
-  HUB_PAGE_SEGMENT,
   hubPageCount,
   hubPageHref,
   hubPageRoute,
@@ -149,6 +148,7 @@ import {
   paginateLocalizedHubPages,
   resolveHubPageSegment,
 } from "@/core/seo/hub-pagination";
+import { HUB_PAGE_SEGMENT } from "@/core/seo/hub-pagination.config";
 import { LANDING_HUBS } from "@/core/seo/landing-hubs";
 import { isRetiredRoutePath } from "@/core/seo/route-aliases";
 import {
@@ -159,10 +159,10 @@ import {
   ROUTING_LOCALES,
   type ContentLocale,
   type RoutingLocale,
-  buildLocalePath,
   isMarketingLocale,
   isMarketingPathPublished,
 } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 import { HUB_PAGE_ROUTES, PUBLIC_ROUTES, isNoindexPublicRoute } from "@/i18n/routing";
 
 const NOT_FOUND_DOCUMENT_TITLES = Object.fromEntries(

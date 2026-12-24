@@ -12,7 +12,8 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
-import { fail, failAuthorization, failConflict, unwoundFailure } from "@/core/validation/interactor-failure-server";
+import { fail, failAuthorization, failConflict } from "@/core/validation/interactor-failure-server";
+import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { workspaceLeaveRefusal } from "./member-removal-refusal";
 

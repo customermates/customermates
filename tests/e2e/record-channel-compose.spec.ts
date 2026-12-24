@@ -10,7 +10,7 @@ import { expectBlockedEmailScripts } from "./browser-diagnostics";
 import { test, expect, collectPageErrors } from "./fixtures";
 import { postOk } from "./api";
 import { openRecordDetails } from "./record-rows";
-import { e2eAppMode } from "./workspace-switching";
+import { e2eAppMode, expectHydrated } from "./workspace-switching";
 
 test("opens a list-qualified inbox and preserves, saves, edits and sends channel drafts locally", async ({
   page,
@@ -122,6 +122,7 @@ test("opens a list-qualified inbox and preserves, saves, edits and sends channel
     await expect(page.locator("#sidebar-trigger")).toHaveAttribute("aria-disabled", "false");
   };
   const activateCompose = async (button: Locator) => {
+    await expectHydrated(button);
     if (testInfo.project.name === "webkit") await button.press("Enter");
     else if (testInfo.project.name === "mobile") await button.tap();
     else await button.click();

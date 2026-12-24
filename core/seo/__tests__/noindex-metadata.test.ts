@@ -23,7 +23,7 @@ describe("non-indexable account routes", () => {
     "app/[locale]/(public)/auth/error/page.tsx",
     "app/[locale]/(public)/auth/mcp-consent/page.tsx",
     "app/[locale]/(public)/auth/pending/page.tsx",
-    "app/[locale]/(public)/auth/verify-email/page.tsx",
+    "app/[locale]/(entry)/auth/verify-email/page.tsx",
   ])("exports explicit noindex metadata from %s", (path) => {
     expect(readFileSync(join(process.cwd(), path), "utf8")).toContain(
       "export const metadata = NOINDEX_NOFOLLOW_METADATA",

@@ -2,21 +2,18 @@ import { readFileSync } from "node:fs";
 import { basename, join, relative } from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { isCsrfOriginAllowed } from "next/dist/server/app-render/csrf-protection";
 
 import {
-  fullyQualifiedHostAliases,
-  normalizeBaseUrl,
+  frameAncestorsPolicy,
   resolveAppMode,
   resolveAuthAllowedHosts,
   resolveBaseUrl,
   resolveOperatorEmail,
   resolveOptionalBigInt,
-  resolveRequestOrigin,
-  resolveStrictBoolean,
   resolveSwitch,
   resolveVercelBranchOrigin,
 } from "@/core/config/environment";
+import { resolveRequestOrigin } from "@/core/config/request-origin";
 import { CONTENT_LOCALES } from "@/i18n/locale-registry";
 
 import { REPO_ROOT, walkFiles } from "./walk";
@@ -52,12 +49,6 @@ describe("environment configuration", () => {
       "old@example.com",
     );
     expect(resolveOperatorEmail({})).toBe("");
-  });
-
-  it("normalizes configured public URLs to origins", () => {
-    expect(normalizeBaseUrl("https://crm.example.com/")).toBe("https://crm.example.com");
-    expect(() => normalizeBaseUrl("https://crm.example.com/path")).toThrow("must be an origin");
-    expect(() => normalizeBaseUrl("ftp://crm.example.com")).toThrow("must use http or https");
   });
 
   it("uses localhost only for local development or a self-hosted image build", () => {
@@ -138,22 +129,6 @@ describe("environment configuration", () => {
     expect(allowedHosts).not.toContain("*.vercel.app");
   });
 
-  it("lets Server Actions through from the fully qualified form of an allowed host and nothing else", () => {
-    const allowedOrigins = fullyQualifiedHostAliases([
-      "customermates.com",
-      "*.customermates.com",
-      "localhost:3000",
-      "127.0.0.1:3000",
-      "example.org.",
-    ]);
-
-    expect(allowedOrigins).toEqual(["customermates.com."]);
-    expect(isCsrfOriginAllowed("customermates.com.", [])).toBe(false);
-    expect(isCsrfOriginAllowed("customermates.com.", allowedOrigins)).toBe(true);
-    expect(isCsrfOriginAllowed("evil.com.", allowedOrigins)).toBe(false);
-    expect(isCsrfOriginAllowed("customermates.com.evil.com", allowedOrigins)).toBe(false);
-  });
-
   it("keeps live-data credentials ephemeral and restores fail-closed", () => {
     const template = readFileSync(new URL("../../.env.cloud.template", import.meta.url), "utf8");
     const useLiveData = readFileSync(new URL("../../scripts/use-live-data.sh", import.meta.url), "utf8");
@@ -188,37 +163,27 @@ describe("environment configuration", () => {
     expect(useLiveData).not.toContain("dumps/");
   });
 
-  it("preserves validated request and vanity origins in redirects", () => {
-    const fallback = "https://customermates-git-feat-inbox-customermates.vercel.app";
-    const allowedHosts = [
-      "customermates-git-feat-inbox-customermates.vercel.app",
-      "*.customermates.com",
-      "customermates-a1b2c3-customermates.vercel.app",
-    ];
+  it("keeps the origin of a branch domain in redirects of a Preview", () => {
+    const baseUrl = resolveBaseUrl(previewEnvironment);
+    const allowedHosts = resolveAuthAllowedHosts(previewEnvironment, baseUrl);
 
-    expect(resolveRequestOrigin("https://feat-inbox.customermates.com/en/dashboard", allowedHosts, fallback)).toBe(
+    for (const origin of [
       "https://feat-inbox.customermates.com",
-    );
-    expect(
-      resolveRequestOrigin(
-        "https://customermates-a1b2c3-customermates.vercel.app/en/dashboard",
-        allowedHosts,
-        fallback,
-      ),
-    ).toBe("https://customermates-a1b2c3-customermates.vercel.app");
-    expect(resolveRequestOrigin("https://attacker.example/en/dashboard", allowedHosts, fallback)).toBe(fallback);
-    expect(resolveRequestOrigin("http://feat-inbox.customermates.com/en/dashboard", allowedHosts, fallback)).toBe(
-      fallback,
-    );
+      "https://customermates-a1b2c3-customermates.vercel.app",
+    ])
+      expect(resolveRequestOrigin(`${origin}/en/dashboard`, allowedHosts, baseUrl)).toBe(origin);
+    expect(resolveRequestOrigin("https://attacker.example/en/dashboard", allowedHosts, baseUrl)).toBe(baseUrl);
   });
 
   it("allows only Production and its branch domains to frame Demo builds", () => {
     const config = readFileSync(new URL("../../next.config.ts", import.meta.url), "utf8");
     const policy = readFileSync(new URL("../../core/config/environment.ts", import.meta.url), "utf8");
     expect(config).toContain("frameAncestorsPolicy(env.APP_MODE)");
-    expect(policy).toContain('appMode === "demo"');
-    expect(policy).toContain(`? "frame-ancestors 'self' https://customermates.com https://*.customermates.com"`);
-    expect(policy).toContain(`: "frame-ancestors 'self'"`);
+    expect(frameAncestorsPolicy("demo")).toBe(
+      "frame-ancestors 'self' https://customermates.com https://*.customermates.com",
+    );
+    expect(frameAncestorsPolicy("cloud")).toBe("frame-ancestors 'self'");
+    expect(frameAncestorsPolicy("self-hosted")).toBe("frame-ancestors 'self'");
     for (const source of [config, policy]) {
       expect(source).not.toContain("test.customermates.com");
       expect(source).not.toContain("frame-ancestors *");
@@ -331,17 +296,6 @@ describe("hosted-AI control configuration", () => {
       expect(() => resolveOptionalBigInt("HOSTED_AI_MONTHLY_SPEND_CAP_MICROCENTS", invalid)).toThrow(
         /whole number of microcents/,
       );
-  });
-
-  it("treats an unset provider pause as not paused and rejects anything but the two literals", () => {
-    for (const absent of [undefined, "", "   "])
-      expect(resolveStrictBoolean("HOSTED_AI_PROVIDER_WORK_PAUSED", absent)).toBe(false);
-
-    expect(resolveStrictBoolean("HOSTED_AI_PROVIDER_WORK_PAUSED", "true")).toBe(true);
-    expect(resolveStrictBoolean("HOSTED_AI_PROVIDER_WORK_PAUSED", "false")).toBe(false);
-
-    for (const invalid of ["TRUE", "1", "yes", "on"])
-      expect(() => resolveStrictBoolean("HOSTED_AI_PROVIDER_WORK_PAUSED", invalid)).toThrow(/"true" or "false"/);
   });
 
   it("ships hosted Mate's docs re-rank and web search on, with no switch to leave them off", () => {

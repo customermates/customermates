@@ -13,18 +13,13 @@ import { z } from "zod";
 import { Status } from "@/generated/prisma";
 
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
+import { BULK_WRITE_TRANSACTION } from "@/core/decorators/bulk-write-transaction";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
-import { BULK_WRITE_TRANSACTION } from "@/core/decorators/transaction.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
-import {
-  fail,
-  failAuthorization,
-  failConflict,
-  failUnavailable,
-  unwoundFailure,
-} from "@/core/validation/interactor-failure-server";
+import { fail, failAuthorization, failConflict, failUnavailable } from "@/core/validation/interactor-failure-server";
+import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { logAuditEvent } from "@/core/utils/audit-log";
 import { env } from "@/env";

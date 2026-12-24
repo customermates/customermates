@@ -9,7 +9,8 @@ vi.mock("next-intl/server", () => ({
 }));
 
 const { failureUnwindCause, unwindFailure, unwindInteractorFailure } = await import("../failure-unwind");
-const { failConflict, unwoundFailure } = await import("../interactor-failure-server");
+const { failConflict } = await import("../interactor-failure-server");
+const { unwoundFailure } = await import("../unwound-failure");
 const { CustomErrorCode } = await import("../validation.types");
 const { interactorFailureStatus, serializeInteractorFailure } = await import("../validation.utils");
 
@@ -28,9 +29,12 @@ describe("failure unwind", () => {
   });
 
   it.each([
+    ["authentication", CustomErrorCode.notAuthenticated, 401],
     ["authorization", CustomErrorCode.permissionDenied, 403],
     ["conflict", CustomErrorCode.recordSchemaChanged, 409],
     ["not_found", CustomErrorCode.roleNotFound, 404],
+    ["rate_limit", CustomErrorCode.tooManyRequests, 429],
+    ["unavailable", CustomErrorCode.contactInquiryNotDelivered, 422],
     ["validation", CustomErrorCode.recordValueInvalid, 400],
   ] as const)("converts a %s unwind into the same failure the helpers return", async (kind, code, status) => {
     const failure = await unwoundFailure(unwindFailure(code, kind, ["fields", 0]));

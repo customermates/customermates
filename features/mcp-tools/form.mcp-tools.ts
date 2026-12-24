@@ -63,6 +63,9 @@ const ManageFormsOutputSchema = z
     "list returns items; get, create, update and disable return the form with its public url and embedSnippet; fields returns the fields a form can use and the people lists it can link to; brand and save_brand return the workspace brand.",
   );
 
+export const FORM_PLAN_DESCRIPTION =
+  "Free plan forms accept a monthly number of submissions and show a Made with Customermates badge; paid plans and self-hosted workspaces have neither.";
+
 export const manageFormsTool = {
   name: "manage_forms",
   title: "Manage public forms",
@@ -71,7 +74,7 @@ export const manageFormsTool = {
     "Each list has at most one form. Submissions create a record in that list as the member who last turned the form on, with the form named as its source in the record's activity; a submission from an email address that already has a record in the list creates no second record, and its answers are kept; an optional linked person is found or created by email (one person per email). " +
     "action fields lists the fields a form can use (input fields of type text, formatted text, number, currency, yes/no, date, single or multiple choice, link and contact details) and the people lists it can link to. " +
     "action create requires typeId, name and config. action update requires id and replaces config when given; the earlier config is overwritten permanently. action disable turns the form off at once; the same link works again after update with enabled true. " +
-    "Free plan forms accept a monthly number of submissions and show a Made with Customermates badge; paid plans and self-hosted workspaces have neither. A workspace administrator can turn public links and forms off in the workspace settings. " +
+    `${FORM_PLAN_DESCRIPTION} A workspace administrator can turn public links and forms off in the workspace settings. ` +
     "Each get, create and update result carries url, the public link, and embedSnippet, an iframe to paste into a web page. Visitors see only the questions in config.fields, not other fields of the record. " +
     "action brand returns the workspace logo and accent colour that public forms, booking pages and their emails show; action save_brand changes them (administrators): accentColor as #rrggbb and logo as base64 PNG, JPEG or WebP of at most 512 KB, null removes either.",
   annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },

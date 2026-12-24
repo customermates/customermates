@@ -1,6 +1,6 @@
 import { parseMarkdownToJSON } from "@/components/editor/editor.utils";
 import { isWorkspaceSlugSegment } from "@/core/navigation/workspace-paths";
-import { routingLocaleFromUrlSegment } from "@/i18n/locale-registry";
+import { routingLocaleFromUrlSegment } from "@/i18n/locale-paths";
 
 import { isWikiTargetInWorkspace, parseWikiPageHref, UUID_SOURCE } from "./wiki-links";
 const RECORD_PATH_PATTERN = new RegExp(

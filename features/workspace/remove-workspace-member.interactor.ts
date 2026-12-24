@@ -21,13 +21,8 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
-import {
-  fail,
-  failAuthorization,
-  failConflict,
-  failNotFound,
-  unwoundFailure,
-} from "@/core/validation/interactor-failure-server";
+import { fail, failAuthorization, failConflict, failNotFound } from "@/core/validation/interactor-failure-server";
+import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { roleExceedsCaller } from "@/features/role/role-ceiling";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { getTranslator } from "@/i18n/get-translator";

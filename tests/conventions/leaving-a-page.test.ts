@@ -5,7 +5,8 @@ import { describe, expect, it } from "vitest";
 
 import type { ModuleGraph } from "./module-graph";
 import { fixtureGraph, isTestFile, repositoryGraph, runtimeSpecifiers } from "./module-graph";
-import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, UI_DIRECTORIES, readSourceText, walkFiles } from "./walk";
+import { UI_DIRECTORIES } from "./scan-directories";
+import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, readSourceText, walkFiles } from "./walk";
 
 const SCANNED_DIRECTORIES = [...UI_DIRECTORIES, "core", "hooks", "i18n"];
 const WAYS_OUT = new Set(["assign", "reload", "replace"]);

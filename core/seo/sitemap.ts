@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import type { MarketingLocale } from "@/i18n/locale-registry";
 
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 
 import { buildAlternateLanguages } from "./alternates";
 

@@ -24,6 +24,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | No comments in application code. The reason belongs into the commit, the pull request or `docs/engineering/`. | `features/webhook/get-webhooks.interactor.ts` | `no-comments` |
 | An exception is a named entry, with a reason, in the test that makes it. The lists only shrink. | `tests/conventions/exception-registry.ts` | `exception-membership` |
 | A script lies in `scripts/<area>/`, starts from `package.json` as `area:verb` and shares helpers through `scripts/lib/`. | `scripts/verify/verify.mjs` | review |
+| A file on the list `shared-files.json` is kept equal in several repositories. A change for all of them is recorded there and taken over on the other side; a change for this product alone goes into a file of its own. | `scripts/shared/files.mjs` | `shared-files` |
 
 ## The path of a request
 
@@ -59,7 +60,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | A click that starts work goes through `runUserAction`, so a failure is always seen. | `core/errors/report-application-error.ts` | `user-action-boundary` |
 | After a server action the app leaves a page through `leavePage` or `reloadPage`, never through `window.location`. The browser cuts off what is still on its way, and while the next page is coming that is no error. Only the public form keeps `window.location`: its answer carries no page, and "back" has to show that it was sent. | `core/browser/leaving-page.ts` | `leaving-a-page` |
 | A public page ships no Zod, no database code and only the texts it uses. Of the public pages only the docs ship a store library, for their sidebar. | `i18n/message-scopes.ts` | `marketing-client-graph`, `message-scopes` |
-| The sign-in page has a small store of its own and only its own texts. | `app/stores/entry.store.ts` | `entry-client-graph`, `message-scopes` |
+| The sign-in page, the sign-up page and the page for the code share a small store and get only their own texts. | `app/stores/entry.store.ts` | `entry-client-graph`, `message-scopes` |
 | A page that mounts neither the app shell nor a shell of the public pages hands out its own texts in its layout. | `app/[locale]/(protected)/connect-agent/layout.tsx` | `message-scopes` |
 | Work that can wait until a page is loaded and quiet goes through `whenPageRests`. The function it returns calls the work off when the component leaves. | `core/utils/when-page-rests.ts` | review |
 | Loading, empty, filtered empty and error are one switch over a named page state. The skeleton has the shape of the page. | `components/page-state/page-state.tsx` | `page-state-contract` |
@@ -76,13 +77,16 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 
 | Rule | Copy | Checked by |
 | --- | --- | --- |
-| Server code reads a setting from `env`, which checks it when the app starts. The edition is `env.APP_MODE`. | `env.ts` | `env-config` |
-| The support address stands in one file. | `core/config/brand.ts` | `support-address` |
+| Server code reads a setting from `env`, which refuses a value of the wrong form. What a production server cannot run without is checked when it starts, in `core/config/start-refusal.ts`, and not when it is built. The edition is `env.APP_MODE`. | `env.ts` | `env-config` |
+| Our name, domain and addresses stand in one file, and everything else imports them from there. | `core/config/brand.ts` | `site-config-single-source` |
 | A secret is sealed with a binding and compared in constant time. | `core/security/secret-box.ts` | review |
 | Milliseconds come from one file. A date without a reader's time zone names its zone. | `core/utils/date.ts` | `hydration-safe-intl` |
-| A number a person types is read by one function, which knows the notation of the reader and answers "no number" instead of guessing or taking 0. A cell of an imported table has its own, `features/data-transfer/spreadsheet/spreadsheet-values.ts`. | `core/stores/intl-number.ts` | review |
+| A number a person types is read by one function, which knows the notation of the reader and answers "no number" instead of guessing or taking 0. Where nobody knows the notation (answers to a form, a booking or a webhook, pasted field options), the first comma is the decimal point, `commaAsDecimalPoint` in the same file. A cell of an imported table has its own, `features/data-transfer/spreadsheet/spreadsheet-values.ts`. | `core/utils/localized-number.ts` | `single-number-reader` |
 | Texts stand in the message files, one word per action, complete in every language. | `i18n/locales/en.json` | `i18n-parity`, `i18n-key-resolution`, `ui-wording` |
+| The locale in an address is put in and taken out by one file, never by hand. | `i18n/locale-paths.ts` | `locale-registry` |
+| An address that goes for good gets a line in the list of retired routes and leads to its successor for ever. | `core/seo/route-aliases.ts` | `sitemap-membership`, `sitemap-reachability` |
 | A mail is a template with example data, listed in the preview inventory. | `components/emails/booking-email.tsx` | review |
+| `EmailService` sends every mail and words the sender; how it leaves the server is a transport, which a test replaces by a plain object. Only a production server with a key gets the one that sends. | `features/email/resend-mail.transport.ts` | review |
 | Scheduled and long work is a workflow in the registry, started through `BackgroundTaskService` after the commit. Each step may run twice. | `workflows/deliver-webhook.ts` | `di-boundaries`, `workflow-sandbox-imports` |
 | An unexpected error goes to `captureException`, an event to `logRuntimeEvent`. Both remove personal data. `console` stands only in the files that the test names. | `core/observability/server.ts` | `runtime-console`, `error-report-paths` |
 | What a plan includes stands in the plan catalogue, and an interactor asks the entitlement service for it. A page may ask for the free plan to choose what it shows. | `ee/subscription/entitlement.service.ts` | `hosted-ai-pricing-contract` |
@@ -99,6 +103,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | An interactor test runs the real decorators. Only the user, the environment and the ports are replaced, ports by plain objects. | `tests/helpers/interactor-test-setup.ts` | review |
 | A repository test runs against PostgreSQL. Its data is invented and lives in a workspace of its own. | `features/webhook/__tests__/webhook-deliveries-by-webhook.database.test.ts` | `database-test-suffix` |
 | A convention test reads the code through `walk.ts` and `module-graph.ts`, has a small example that must fail, and an exception list that only shrinks. | `tests/conventions/dependency-direction.test.ts` | `exception-membership` |
+| How a rule of several repositories finds a violation stands in `tests/conventions/rules/`, with its small examples in `__tests__/`. The folders, names and exceptions of this product stay in the convention test that calls it. | `tests/conventions/rules/interactor-contract.ts` | `interactor-error-contract` |
 | A browser test describes one journey, `<journey>.spec.ts`; steps used twice are functions beside it. It runs against a production build and cannot reach the outside. | `tests/e2e/record-filters.spec.ts` | `e2e-durations` |
 | A repaired mistake brings a test that fails without the repair. What else a change must bring is the table "Minimum proof per change". | `docs/engineering/making-a-product-change.md` | review |
 | A test checks behaviour. It does not repeat the class names or the code of a component. | `components/forms/__tests__/form-field-errors.test.ts` | review |

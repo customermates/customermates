@@ -5,17 +5,17 @@ import { redactAnalyticsUrl } from "../analytics-redaction";
 describe("redactAnalyticsUrl", () => {
   it("replaces an access token in the path and drops query and fragment", () => {
     const token = "a".repeat(64);
-    expect(redactAnalyticsUrl(`https://example.com/en/book/manage/${token}?x=1#top`)).toBe(
-      "https://example.com/en/book/manage/token",
+    expect(redactAnalyticsUrl(`https://example.com/access/${token}/invoice?x=1#top`)).toBe(
+      "https://example.com/access/token/invoice",
     );
-    expect(redactAnalyticsUrl("https://example.com/en/contact?topic=CbhL3c5RJUputU_DjTW9GhQP")).toBe(
-      "https://example.com/en/contact",
+    expect(redactAnalyticsUrl("https://example.com/buy/plan?intent=CbhL3c5RJUputU_DjTW9GhQP")).toBe(
+      "https://example.com/buy/plan",
     );
   });
 
   it("replaces tokens with mixed characters", () => {
-    expect(redactAnalyticsUrl("https://example.com/en/p/Ab3dEfGh1jKlMnOpQrStUv9x")).toBe(
-      "https://example.com/en/p/token",
+    expect(redactAnalyticsUrl("https://example.com/reminder/stop/Ab3dEfGh1jKlMnOpQrStUv9x")).toBe(
+      "https://example.com/reminder/stop/token",
     );
   });
 
@@ -27,7 +27,7 @@ describe("redactAnalyticsUrl", () => {
   });
 
   it("still strips the query when the value is no full address", () => {
-    expect(redactAnalyticsUrl("/en/contact?topic=abc")).toBe("/en/contact");
+    expect(redactAnalyticsUrl("/buy/plan?intent=abc")).toBe("/buy/plan");
   });
 
   it("keeps only the parameters it is asked to keep", () => {

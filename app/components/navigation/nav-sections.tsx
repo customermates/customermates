@@ -236,7 +236,7 @@ function SortableNavItem({
     style: { transform: CSS.Translate.toString(sortable.transform), transition: sortable.transition },
     "data-sidebar-item": item.key,
     onClickCapture: (event: React.MouseEvent) => {
-      if (!dropsClick()) return;
+      if (!dropsClick() || !event.currentTarget.contains(event.target as Node)) return;
       event.preventDefault();
       event.stopPropagation();
     },

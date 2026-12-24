@@ -908,7 +908,7 @@
         "toolLimit": "Zatrzymano po przekroczeniu limitu wywołań narzędzi"
       },
       "label": "Zapis uruchomienia",
-      "modelFallback": "Domyślny model {saved} tego klucza nie jest już oferowany. To uruchomienie użyło modelu {used}.",
+      "modelFallback": "Model {saved} nie jest już oferowany. To uruchomienie użyło modelu {used}.",
       "restricted": "Kroki i wynik tego uruchomienia widzą tylko jego właściciel i administratorzy.",
       "result": "Wynik: {name}",
       "resultFailed": "{name} nie zakończyło się",
@@ -2579,17 +2579,6 @@
         "updated": "Zadanie zaktualizowane (starsza wersja)"
       }
     },
-    "limits": {
-      "listTooLong": "Zostaw najwyżej {maximum, plural, one {jedną pozycję} few {# pozycje} many {# pozycji} other {# pozycji}}.",
-      "listTooShort": "Dodaj co najmniej {minimum, plural, one {jedną pozycję} few {# pozycje} many {# pozycji} other {# pozycji}}.",
-      "numberNotAbove": "Wpisz liczbę większą niż {minimum, number}.",
-      "numberNotBelow": "Wpisz liczbę mniejszą niż {maximum, number}.",
-      "numberTooLarge": "Wpisz {maximum, number} lub mniej.",
-      "numberTooSmall": "Wpisz {minimum, number} lub więcej.",
-      "textTooLong": "Użyj najwyżej {maximum, plural, one {jednego znaku} few {# znaków} many {# znaków} other {# znaków}}.",
-      "textTooShort": "Użyj co najmniej {minimum, plural, one {jednego znaku} few {# znaków} many {# znaków} other {# znaków}}.",
-      "wholeNumber": "Wpisz liczbę całkowitą."
-    },
     "locales": {
       "de": "Niemiecki",
       "en": "Angielski",
@@ -3791,9 +3780,13 @@
       "sendAs": "Wyślij jako",
       "sendInBackground": "Możesz pracować dalej. Powiadomimy Cię, gdy wiadomość zostanie wysłana.",
       "sendMyDraft": "Wyślij moją",
+      "sendOffline": "Jesteś offline. Wiadomość nie została wysłana.",
       "sendOutcomeUnknown": "Wiadomość mogła zostać wysłana. Sprawdź rozmowę, zanim wyślesz ją ponownie.",
       "sendStarted": "Wysyłanie wiadomości",
       "subjectPlaceholder": "Temat",
+      "textKept": "Twoja wiadomość pozostała w rozmowie. Tam możesz ją edytować.",
+      "textKeptHere": "Twoja wiadomość nie jest zapisana nigdzie indziej.",
+      "textRestored": "Twoja wiadomość jest z powrotem w polu wiadomości.",
       "toLabel": "Do",
       "typeMessage": "Wpisz wiadomość...",
       "unnamed": "Bez nazwy",
@@ -7101,6 +7094,18 @@
   "UserSettingsForm": {
     "displayLanguageHint": "Określa język interfejsu: etykiety, przyciski itp.",
     "formattingLocaleHint": "Określa format liczb, dat i walut."
+  },
+  "Validation": {
+    "numberNotAbove": "Wpisz liczbę większą niż {min, number}.",
+    "numberNotBelow": "Wpisz liczbę mniejszą niż {max, number}.",
+    "numberTooLarge": "Wpisz {max, number} lub mniej.",
+    "numberTooSmall": "Wpisz {min, number} lub więcej.",
+    "textLength": "Użyj dokładnie {length, plural, one {jednego znaku} few {# znaków} many {# znaków} other {# znaków}}.",
+    "textTooLong": "Użyj najwyżej {max, plural, one {jednego znaku} few {# znaków} many {# znaków} other {# znaków}}.",
+    "textTooShort": "Użyj co najmniej {min, plural, one {jednego znaku} few {# znaków} many {# znaków} other {# znaków}}.",
+    "tooFewEntries": "Dodaj co najmniej {min, plural, one {jedną pozycję} few {# pozycje} many {# pozycji} other {# pozycji}}.",
+    "tooManyEntries": "Zostaw najwyżej {max, plural, one {jedną pozycję} few {# pozycje} many {# pozycji} other {# pozycji}}.",
+    "wholeNumberExpected": "Wpisz liczbę całkowitą."
   },
   "VerifyEmail": {
     "expiry": "Kod jest ważny przez {minutes} minut. Wpisz go w przeglądarce, w której się zarejestrowałeś.",

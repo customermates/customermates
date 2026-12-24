@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 vi.mock("@/components/modal/app-modal", () => ({ AppModal: () => null }));
-vi.mock("@/app/[locale]/(public)/auth/verify-email/email-code-form", () => ({ EmailCodeForm: () => null }));
+vi.mock("@/app/components/auth/email-code-form", () => ({ EmailCodeForm: () => null }));
 
 import { VerifyEmailAction } from "../verify-email-action";
 

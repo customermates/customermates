@@ -1,10 +1,16 @@
 import type { PropsWithChildren } from "react";
 
 import { Text } from "@react-email/components";
-import { cn } from "@/core/utils/cn";
 
-type Props = PropsWithChildren<{ className?: string }>;
+import { EmailLines } from "./email-lines";
+import { EMAIL_MUTED_TEXT, EMAIL_TEXT } from "./email-tokens";
 
-export function EmailText({ className, children }: Props) {
-  return <Text className={cn("text-base leading-6 text-default-900", className)}>{children}</Text>;
+type Props = PropsWithChildren<{ muted?: boolean; preLine?: boolean; strong?: boolean }>;
+
+export function EmailText({ muted, preLine, strong, children }: Props) {
+  return (
+    <Text style={{ ...(muted ? EMAIL_MUTED_TEXT : EMAIL_TEXT), fontWeight: strong ? 600 : undefined }}>
+      {preLine ? <EmailLines>{children}</EmailLines> : children}
+    </Text>
+  );
 }

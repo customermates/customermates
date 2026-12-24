@@ -32,11 +32,13 @@ vi.mock("next-intl/server", () => ({
     return createTranslator({ locale: "en", messages, namespace: namespace as never });
   },
 }));
-vi.mock("@/features/email/email.service", () => ({
-  EmailService: class {
-    send(args: { to: string; subject: string }) {
-      sentEmails({ to: args.to, subject: args.subject });
-      return Promise.resolve(true);
+vi.mock("@/features/email/log-mail.transport", () => ({
+  LogMailTransport: class {
+    readonly kind = "log";
+
+    send(mail: { to: string; subject: string }) {
+      sentEmails({ to: mail.to, subject: mail.subject });
+      return Promise.resolve({ ok: true });
     }
   },
 }));

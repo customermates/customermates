@@ -6,8 +6,13 @@ export const localProviderKey = "e2e-local-provider-no-network";
 export const localWebhookSecret = "e2e-local-unipile-webhook-secret";
 export const responseLostAfterAcceptance = "[response lost after acceptance]";
 export const sentCopyUnavailable = "[sent copy unavailable]";
+export const chatMessageRefused = "[chat message refused]";
 const emails = new Map();
 const syntheticEmail = (value) => typeof value === "string" && /^[^@\s]+@[^@\s]+\.test$/.test(value);
+// The numbers 555-0100 to 555-0199 of every North American area code belong to nobody.
+const syntheticNumber = (value) => typeof value === "string" && /^\+1\d{3}55501\d{2}$/.test(value);
+const responseLost = () =>
+  Response.json({ type: "api/proxy_timeout", status: 504, title: "Gateway timeout" }, { status: 504 });
 
 function recordAcceptedEmail(entry) {
   const file = process.env.CRM_E2E_EMAIL_LEDGER;
@@ -16,27 +21,36 @@ function recordAcceptedEmail(entry) {
   appendFileSync(file, `${JSON.stringify(entry)}\n`);
 }
 
-function removedAccountsFile(providerDirectory) {
-  if (!providerDirectory) throw new Error("The local account removal requires the run's provider directory");
+function runFile(providerDirectory, name) {
+  if (!providerDirectory) throw new Error("The local provider requires the run's provider directory");
   const directory = join(providerDirectory, "unipile");
   mkdirSync(directory, { recursive: true });
-  return join(directory, "removed-accounts.jsonl");
+  return join(directory, name);
 }
 
-export function readRemovedAccounts(providerDirectory) {
-  const file = removedAccountsFile(providerDirectory);
+function readEntries(providerDirectory, name) {
+  const file = runFile(providerDirectory, name);
   if (!existsSync(file)) return [];
   return readFileSync(file, "utf8")
     .split("\n")
     .filter(Boolean)
-    .map((line) => JSON.parse(line).accountId);
+    .map((line) => JSON.parse(line));
+}
+
+function appendEntry(name, entry) {
+  appendFileSync(runFile(process.env.CRM_E2E_PROVIDER_DIRECTORY, name), `${JSON.stringify(entry)}\n`);
+}
+
+export function readRemovedAccounts(providerDirectory) {
+  return readEntries(providerDirectory, "removed-accounts.jsonl").map(({ accountId }) => accountId);
+}
+
+export function readAcceptedChatMessages(providerDirectory) {
+  return readEntries(providerDirectory, "accepted-chat-messages.jsonl");
 }
 
 function removeAccount(accountId) {
-  appendFileSync(
-    removedAccountsFile(process.env.CRM_E2E_PROVIDER_DIRECTORY),
-    `${JSON.stringify({ accountId, removedAt: new Date().toISOString() })}\n`,
-  );
+  appendEntry("removed-accounts.jsonl", { accountId, removedAt: new Date().toISOString() });
   return Promise.resolve(Response.json({ object: "AccountDeleted" }));
 }
 
@@ -86,6 +100,15 @@ export function localEmailRequest(input, init) {
       return removeAccount(removal[1]);
     return null;
   }
+  const chat = url.pathname.match(
+    /^\/v2\/(e2e_local_[a-f0-9-]{36})\/chats\/(?:(e2e_chat_[a-f0-9-]{36})\/messages\/)?send$/,
+  );
+  if (chat && !url.search && !url.username && !url.password) {
+    const request = new Request(input, init);
+    if (request.method === "POST" && request.headers.get("X-API-KEY") === localProviderKey)
+      return sendChatMessage(request, chat[1], chat[2]);
+    return null;
+  }
   const path = url.pathname.match(/^\/v2\/(e2e_local_[a-f0-9-]{36})\/emails\/(send|e2e_email_[a-f0-9-]{36})$/);
   if (!path || url.username || url.password) return null;
   const request = new Request(input, init);
@@ -131,7 +154,35 @@ async function sendEmail(request, accountId) {
   };
   emails.set(`${accountId}:${id}`, email);
   recordAcceptedEmail({ accountId, id, subject: body.subject, email });
-  if (body.subject.includes(responseLostAfterAcceptance))
-    return Response.json({ type: "api/proxy_timeout", status: 504, title: "Gateway timeout" }, { status: 504 });
+  if (body.subject.includes(responseLostAfterAcceptance)) return responseLost();
   return Response.json({ id, message_id: id });
+}
+
+// A message to the given chat, or without one the first message of a new chat.
+async function sendChatMessage(request, accountId, chatId) {
+  const body = await request.json();
+  const recipients = chatId ? [] : [body.users_ids].flat();
+  if (
+    typeof body.text !== "string" ||
+    !body.text.trim() ||
+    body.attachments?.length ||
+    !recipients.every(syntheticNumber) ||
+    (!chatId && !recipients.length)
+  )
+    throw new Error("Local chat transport accepts synthetic chat messages without attachments only");
+  if (body.text.includes(chatMessageRefused))
+    return Response.json(
+      { type: "provider/unprocessable_entity", status: 422, title: "Unprocessable entity" },
+      { status: 422 },
+    );
+  const message = {
+    accountId,
+    chatId: chatId ?? `e2e_chat_${randomUUID()}`,
+    id: `e2e_chat_message_${randomUUID()}`,
+    recipients,
+    text: body.text,
+  };
+  appendEntry("accepted-chat-messages.jsonl", message);
+  if (body.text.includes(responseLostAfterAcceptance)) return responseLost();
+  return Response.json({ ...(chatId ? {} : { chat_id: message.chatId }), message_id: message.id });
 }

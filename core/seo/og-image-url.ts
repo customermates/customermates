@@ -1,15 +1,18 @@
+import { BRAND_NAME } from "@/core/config/brand";
+
 export const OG_IMAGE_PATH = "/og/image.png";
 export const OG_TITLE_MAX_LENGTH = 120;
 export const OG_DESCRIPTION_MAX_LENGTH = 240;
-export const OG_DEFAULT_TITLE = "Customermates";
 
 export type OgImageText = { title: string; description?: string };
 
 export function normalizeOgText(value: string | null | undefined, maxLength: number): string | undefined {
   const text = (value ?? "")
     .normalize("NFC")
-    .replace(/[\p{Cc}\p{Cf}]/gu, " ")
-    .replace(/\s+/gu, " ")
+    .replace(/\u202f/gu, "\u00a0")
+    .replace(/\p{Cf}/gu, "")
+    .replace(/\p{Cc}/gu, " ")
+    .replace(/[^\S\u00a0]+/gu, " ")
     .trim();
   if (!text) return undefined;
   const characters = Array.from(text);
@@ -23,7 +26,7 @@ export function normalizeOgText(value: string | null | undefined, maxLength: num
 export function ogImageText(title: string | null | undefined, description?: string | null): OgImageText {
   const normalizedDescription = normalizeOgText(description, OG_DESCRIPTION_MAX_LENGTH);
   return {
-    title: normalizeOgText(title, OG_TITLE_MAX_LENGTH) ?? OG_DEFAULT_TITLE,
+    title: normalizeOgText(title, OG_TITLE_MAX_LENGTH) ?? BRAND_NAME,
     ...(normalizedDescription ? { description: normalizedDescription } : {}),
   };
 }

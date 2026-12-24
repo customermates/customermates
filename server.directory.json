@@ -3,11 +3,19 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "authentication": {
-        "anonymousDiscovery": ["initialize", "tools/list"],
+        "anonymousDiscovery": [
+          "initialize",
+          "notifications/initialized",
+          "ping",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources/templates/list"
+        ],
         "documentation": "https://customermates.com/en/docs/mcp#directory-edition",
         "methods": ["OAuth", "API key"]
       },
-      "edition": "Directory edition of the Customermates MCP server: no chat or social tools, email only to contacts and thread participants already in the workspace (at most 10 recipients), and a preview with a confirmation token before a webhook is created or its url changed, a view is published publicly or an account is disconnected.",
+      "edition": "Directory edition of the Customermates MCP server: no chat or social tools, email only to contacts and thread participants already in the workspace (at most 10 recipients), and a preview with a confirmation token before an action that reaches outside the workspace or runs unattended: creating or changing a webhook, publishing a view or changing a public one, switching on, changing or running a routine or a live rule, inviting a team member or a meeting guest who is not a contact, and disconnecting an account.",
       "licensing": "Customermates is source-available: first-party files outside ee/ are under the Sustainable Use License 1.0; files under ee/ use the Customermates Enterprise License 1.1 (see LICENSING.md in the repository).",
       "scope": "Customermates is a source-available CRM: with this connector Claude reads and changes CRM records, searches the company Knowledge Base, sends email from a connected Gmail, Outlook or IMAP account only to contacts and thread participants already in the workspace (at most 10 recipients per email, anything else is saved as a draft), and administers the team, roles, routines and webhooks; it does not send chat messages, publish social posts or send connection requests.",
       "serverCard": "https://customermates.com/.well-known/mcp/directory/server-card.json"

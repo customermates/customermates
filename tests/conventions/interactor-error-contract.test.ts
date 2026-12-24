@@ -4,9 +4,11 @@ import { relative } from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
-import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
+import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, isTestPath, repoFiles, walkFiles } from "./walk";
 import { errorClasses, introducedErrorClasses, type SourceFile } from "./error-subclass-introduction";
 import { listBaseFiles, readBaseSource } from "./review-base";
+import { problemsOf } from "./rules/finding";
+import { interactorDecoratorFindings, thrownFailureFindings } from "./rules/interactor-contract";
 
 const SOURCE_ROOTS = ["core", "features", "ee"];
 const ACCESS_ERROR_CONSTRUCTORS = new Set([
@@ -58,68 +60,7 @@ function parse(path: string) {
   );
 }
 
-function decoratorName(modifier: ts.ModifierLike): string | null {
-  if (!ts.isDecorator(modifier)) return null;
-  const expression = ts.isCallExpression(modifier.expression)
-    ? modifier.expression.expression
-    : modifier.expression;
-  return ts.isIdentifier(expression) ? expression.text : null;
-}
-
-function hasDecorator(
-  node: ts.Node & { modifiers?: ts.NodeArray<ts.ModifierLike> },
-  name: string,
-) {
-  return (
-    node.modifiers?.some((modifier) => decoratorName(modifier) === name) ??
-    false
-  );
-}
-
-function isPlainInvariantThrow(node: ts.ThrowStatement) {
-  return (
-    ts.isNewExpression(node.expression) &&
-    ts.isIdentifier(node.expression.expression) &&
-    node.expression.expression.text === "Error"
-  );
-}
-
-function isUnwoundFailure(node: ts.ThrowStatement) {
-  return (
-    ts.isCallExpression(node.expression) &&
-    ts.isIdentifier(node.expression.expression) &&
-    node.expression.expression.text === "unwindFailure"
-  );
-}
-
-function isParameterRethrow(node: ts.ThrowStatement) {
-  if (!ts.isIdentifier(node.expression)) return false;
-  let parent: ts.Node | undefined = node.parent;
-  while (parent && !ts.isFunctionLike(parent)) parent = parent.parent;
-  return Boolean(
-    parent?.parameters.some(
-      (parameter) => ts.isIdentifier(parameter.name) && parameter.name.text === (node.expression as ts.Identifier).text,
-    ),
-  );
-}
-
-function isCatchRethrow(node: ts.ThrowStatement) {
-  if (!ts.isIdentifier(node.expression)) return false;
-  let parent: ts.Node | undefined = node.parent;
-  while (parent) {
-    if (ts.isCatchClause(parent)) {
-      const declaration = parent.variableDeclaration;
-      return Boolean(
-        declaration &&
-          ts.isIdentifier(declaration.name) &&
-          declaration.name.text === node.expression.text,
-      );
-    }
-    if (ts.isClassDeclaration(parent)) return false;
-    parent = parent.parent;
-  }
-  return false;
-}
+const interactorFiles = () => repoFiles(SOURCE_ROOTS, /\.interactor\.ts$/).filter((file) => !isTestPath(file));
 
 function accessErrorSourceFiles() {
   return ACCESS_ERROR_ROOTS.flatMap((root) =>
@@ -159,86 +100,14 @@ describe("interactor error contract", () => {
   }, REPO_SCAN_TIMEOUT_MS);
 
   it("requires tenant interactors to return expected failures instead of throwing them", () => {
-    const violations: string[] = [];
-    for (const path of sourceFiles().filter((file) =>
-      file.endsWith(".interactor.ts"),
-    )) {
-      const file = parse(path);
-      const visit = (node: ts.Node) => {
-        if (
-          ts.isClassDeclaration(node) &&
-          hasDecorator(node, "TenantInteractor")
-        ) {
-          const scanClass = (child: ts.Node) => {
-            if (ts.isThrowStatement(child) && !isCatchRethrow(child) && !isPlainInvariantThrow(child)) {
-              const line =
-                file.getLineAndCharacterOfPosition(child.getStart(file)).line +
-                1;
-              violations.push(`${relative(REPO_ROOT, path)}:${line}`);
-            }
-            ts.forEachChild(child, scanClass);
-          };
-          node.members.forEach(scanClass);
-          return;
-        }
-        ts.forEachChild(node, visit);
-      };
-      visit(file);
-      const declaresTenantInteractor = file.statements.some(
-        (statement) => ts.isClassDeclaration(statement) && hasDecorator(statement, "TenantInteractor"),
-      );
-      if (!declaresTenantInteractor) continue;
-      const scanModuleFunction = (child: ts.Node) => {
-        if (
-          ts.isThrowStatement(child) &&
-          !isCatchRethrow(child) &&
-          !isPlainInvariantThrow(child) &&
-          !isUnwoundFailure(child) &&
-          !isParameterRethrow(child)
-        ) {
-          const line = file.getLineAndCharacterOfPosition(child.getStart(file)).line + 1;
-          violations.push(`${relative(REPO_ROOT, path)}:${line}`);
-        }
-        ts.forEachChild(child, scanModuleFunction);
-      };
-      for (const statement of file.statements) {
-        if (ts.isFunctionDeclaration(statement)) scanModuleFunction(statement);
-        if (ts.isVariableStatement(statement))
-          for (const declaration of statement.declarationList.declarations)
-            if (declaration.initializer && ts.isFunctionLike(declaration.initializer))
-              scanModuleFunction(declaration.initializer);
-      }
-    }
-    expect(violations).toEqual([]);
+    const files = interactorFiles();
+    const rule = { entryDecorators: ["TenantInteractor"], helpers: ["unwindFailure"] };
+    expect(files).not.toEqual([]);
+    expect(problemsOf(files.flatMap((file) => thrownFailureFindings(file, rule)))).toEqual([]);
   });
 
-  it("runs output validation inside explicit transactions", () => {
-    const violations: string[] = [];
-    for (const path of sourceFiles().filter((file) =>
-      file.endsWith(".interactor.ts"),
-    )) {
-      const file = parse(path);
-      const visit = (node: ts.Node) => {
-        if (ts.isMethodDeclaration(node)) {
-          const decorators = node.modifiers?.filter(ts.isDecorator) ?? [];
-          const names = decorators.map(decoratorName);
-          const transactionIndex = names.indexOf("Transaction");
-          const outputIndex = names.indexOf("ValidateOutput");
-          if (
-            transactionIndex >= 0 &&
-            outputIndex >= 0 &&
-            transactionIndex > outputIndex
-          ) {
-            const line =
-              file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1;
-            violations.push(`${relative(REPO_ROOT, path)}:${line}`);
-          }
-        }
-        ts.forEachChild(node, visit);
-      };
-      visit(file);
-    }
-    expect(violations).toEqual([]);
+  it("runs output validation inside explicit transactions and never mixes @Validate with @Enforce", () => {
+    expect(problemsOf(interactorFiles().flatMap((file) => interactorDecoratorFindings(file)))).toEqual([]);
   });
 
   it("classifies every id validator's not-found code as not_found", async () => {

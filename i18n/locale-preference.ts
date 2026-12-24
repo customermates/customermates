@@ -1,13 +1,7 @@
 import type { AppLocale, ContentLocale } from "./locale-registry";
 
-import {
-  DEFAULT_LOCALE,
-  appLocaleFromLanguageTag,
-  appLocaleOrDefault,
-  buildLocalePath,
-  isAppLocale,
-  stripLocalePrefix,
-} from "./locale-registry";
+import { DEFAULT_LOCALE, appLocaleFromLanguageTag, appLocaleOrDefault, isAppLocale } from "./locale-registry";
+import { buildLocalePath, stripLocalePrefix } from "./locale-paths";
 
 export const APP_LOCALE_COOKIE_NAME = "APP_LOCALE";
 export const CONTENT_LOCALE_COOKIE_NAME = "CONTENT_LOCALE";

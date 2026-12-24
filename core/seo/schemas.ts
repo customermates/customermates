@@ -1,8 +1,8 @@
 import { env } from "@/env";
 import { COMMERCIAL_OFFERS } from "@/core/commercial/plan-catalog";
-import { BRAND_NAME } from "@/core/seo/branded-title";
+import { BRAND_NAME } from "@/core/config/brand";
 import { ogImagePath } from "@/core/seo/og-image-url";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 
 export const WEBSITE_ALTERNATE_NAME = "Customermates CRM";
 const ORGANIZATION_LOGO = `${env.BASE_URL}/images/light/customermates-square.svg`;

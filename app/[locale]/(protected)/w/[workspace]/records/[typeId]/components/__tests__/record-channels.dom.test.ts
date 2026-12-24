@@ -15,11 +15,16 @@ vi.mock("../contact-compose-popover", () => ({
   ContactComposePopover: () =>
     context.composeBody ? createElement("input", { "aria-label": "Local compose body" }) : null,
 }));
+const inbox = vi.hoisted(() => ({ startChatAction: vi.fn() }));
+const toast = vi.hoisted(() => ({ dismiss: vi.fn(), error: vi.fn(), info: vi.fn(), success: vi.fn() }));
+vi.mock("@/app/[locale]/(protected)/w/[workspace]/inbox/actions", () => inbox);
+vi.mock("sonner", () => ({ toast }));
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/records/actions", () => ({}));
 vi.mock("@/app/actions", () => ({}));
 vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
 import { RecordChannels } from "../record-channels";
+import { ThreadComposeStore } from "@/app/[locale]/(protected)/w/[workspace]/inbox/components/thread-compose.store";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { RecordDetailPersonalization } from "../record-detail-personalization";
 import { EntityDetailFields } from "@/components/entity-detail/entity-detail-fields";
@@ -224,6 +229,68 @@ describe("record channel compose request ownership", () => {
     expect(input.onRestore?.()).toBe(false);
   });
 
+  it("takes no message back once its page is gone, because nobody would see it there", async () => {
+    const h = await harness();
+    await h.start();
+    await h.finish();
+    const input = h.root.threadComposeStore.initializeNewThread.mock.calls[0][0];
+    act(() => input.onDone?.());
+
+    act(() => h.view.unmount());
+    roots.delete(h.view);
+
+    expect(input.onRestore?.()).toBe(false);
+  });
+
+  it("takes a message back after somebody asked for another channel and stayed with this one", async () => {
+    const h = await harness();
+    await h.start();
+    await h.finish();
+    const input = h.root.threadComposeStore.initializeNewThread.mock.calls[0][0];
+    h.root.threadComposeStore.hasUnsavedChanges = true;
+    h.root.navigationGuard.tryNavigate.mockImplementation(() => undefined);
+    await h.start(1);
+    act(() => input.onDone?.());
+
+    let reopened: boolean | undefined;
+    act(() => {
+      reopened = input.onRestore?.();
+    });
+
+    expect(reopened).toBe(true);
+  });
+
+  it.each([
+    { label: "leaves somebody alone who writes in another field of the page", closing: false },
+    { label: "does not mistake the field of the popover that is just closing for another one", closing: true },
+  ])("$label when a message comes back", async ({ closing }) => {
+    const h = await harness();
+    const trigger = h.container.querySelector<HTMLButtonElement>('[aria-label="EntityChannels.ariaStartThread"]');
+    if (!trigger) throw new Error("Missing channel compose button");
+    await h.start();
+    await h.finish();
+    const input = h.root.threadComposeStore.initializeNewThread.mock.calls[0][0];
+    await act(async () => {
+      input.onDone?.();
+      await Promise.resolve();
+    });
+    const surface = document.createElement("div");
+    surface.dataset.state = closing ? "closed" : "open";
+    const field = document.createElement("textarea");
+    surface.append(field);
+    document.body.append(surface);
+    act(() => field.focus());
+
+    let reopened: boolean | undefined;
+    await act(async () => {
+      reopened = input.onRestore?.();
+      await Promise.resolve();
+    });
+
+    expect(reopened).toBe(closing);
+    expect(trigger.getAttribute("aria-expanded")).toBe(String(closing));
+  });
+
   it("guards detached drafts even when permission or sender loss leaves no mounted compose form", () => {
     const guard = new NavigationGuardController();
     const discard = vi.fn();
@@ -369,5 +436,139 @@ describe("record channel compose request ownership", () => {
     h.root.userStore.can.mockReturnValue(false);
     await h.finish();
     expect(h.root.threadComposeStore.initializeNewThread).not.toHaveBeenCalled();
+  });
+});
+
+describe("record channels and the one message they share", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  function sharedHarness() {
+    const guard = new NavigationGuardController();
+    const root = {
+      appMode: "cloud",
+      userStore: { user: { id: "actor" }, can: () => true, canAccess: () => true },
+      connectedAccountsStore: {
+        items: [],
+        ensureLoaded: () => Promise.resolve(),
+        usableSendersFor: () => [{ id: "account" }],
+      },
+      localeStore: { getTranslation: (key: string) => key },
+      messagingThreadDetailStore: { messages: [], removeMessageById: vi.fn() },
+      messagingThreadsStore: { refreshInBackground: vi.fn() },
+      navigationGuard: guard,
+    } as unknown as RootStore;
+    const compose = new ThreadComposeStore(root);
+    context.root = Object.assign(root, { threadComposeStore: compose });
+    guard.register(compose);
+    const container = document.createElement("div");
+    document.body.append(container);
+    const view = createRoot(container);
+    roots.add(view);
+    const show = (...people: string[]) =>
+      act(async () => {
+        const channels = people.map((person) =>
+          createElement(RecordChannels, {
+            key: person,
+            label: person,
+            action: "open",
+            recordChannels: {
+              contextKey: person,
+              captureContext: () => () => true,
+              canCompose: () => true,
+              channels: [{ provider: "linkedin", value: person, messagingId: person }],
+              canEdit: false,
+              remove: vi.fn(),
+              addControl: null,
+            },
+          }),
+        );
+        view.render(
+          createElement(TooltipProvider, null, ...channels, createElement(RecordComposeRecovery, { key: "sheet" })),
+        );
+        await Promise.resolve();
+      });
+    const trigger = (person: string) => {
+      const button = container.querySelector<HTMLButtonElement>(
+        `[data-record-channel-key="linkedin:${person}"] [aria-label="EntityChannels.ariaStartThread"]`,
+      );
+      if (!button) throw new Error("Missing channel compose button");
+      return button;
+    };
+    const write = async (person: string, body: string) => {
+      await act(async () => {
+        trigger(person).click();
+        await Promise.resolve();
+      });
+      act(() => compose.onChange("body", body));
+    };
+    const isWriting = (person: string) => trigger(person).getAttribute("aria-expanded") === "true";
+    const sheet = () => document.querySelector('[data-slot="sheet-content"]');
+    return { compose, guard, isWriting, sheet, show, trigger, write };
+  }
+
+  it("closes the field of the record on the page when a refused message to somebody else is edited", async () => {
+    const { compose, guard, isWriting, sheet, show, write } = sharedHarness();
+    await show("first");
+    await write("first", "For the first");
+    await show("second");
+    inbox.startChatAction.mockResolvedValueOnce({
+      ok: false,
+      code: "unipileProviderRejected",
+      error: { errors: ["Synthetic refusal"] },
+    });
+    await act(() => compose.send());
+    await write("second", "For the second");
+    expect(isWriting("second")).toBe(true);
+
+    act(() => {
+      toast.error.mock.lastCall?.[1].action.onClick({ preventDefault: vi.fn() });
+    });
+    act(() => guard.confirm());
+
+    expect(sheet()).not.toBeNull();
+    expect(compose.form).toMatchObject({ body: "For the first", recipients: ["first"] });
+    expect(isWriting("second")).toBe(false);
+    inbox.startChatAction.mockResolvedValueOnce({
+      ok: true,
+      data: { threadId: "thread", messageId: null, repeated: false },
+    });
+    await act(() => compose.send());
+    expect(inbox.startChatAction).toHaveBeenLastCalledWith(
+      expect.objectContaining({ attendeeIdentifiers: ["first"], text: "For the first" }),
+    );
+    expect(sheet()).toBeNull();
+    expect(isWriting("second")).toBe(false);
+  });
+
+  it("closes the field of a record when a message to another one takes its place", async () => {
+    const { compose, guard, isWriting, show, trigger, write } = sharedHarness();
+    await show("first", "second");
+    await write("first", "For the first");
+
+    await act(async () => {
+      trigger("second").click();
+      await Promise.resolve();
+    });
+    expect(isWriting("first")).toBe(true);
+    act(() => guard.confirm());
+
+    expect(isWriting("first")).toBe(false);
+    expect(isWriting("second")).toBe(true);
+    expect(compose.form).toMatchObject({ body: "", recipients: ["second"] });
+  });
+
+  it("closes the field of a record when somebody agrees to give its text up", async () => {
+    const { compose, guard, isWriting, show, write } = sharedHarness();
+    await show("first");
+    await write("first", "For the first");
+
+    act(() => {
+      guard.tryNavigate(vi.fn());
+    });
+    expect(isWriting("first")).toBe(true);
+    act(() => guard.confirm());
+
+    expect(compose.newThreadTarget).toBeNull();
+    expect(isWriting("first")).toBe(false);
   });
 });

@@ -8,15 +8,8 @@ import NextLink from "next/link";
 import { useLocale } from "next-intl";
 
 import { IntlLink, usePathname } from "@/i18n/navigation";
-import {
-  DEFAULT_LOCALE,
-  buildLocalePath,
-  isContentLocale,
-  isMarketingLocale,
-  isMarketingPathPublished,
-  routingLocaleFromPathname,
-  stripLocalePrefix,
-} from "@/i18n/locale-registry";
+import { DEFAULT_LOCALE, isContentLocale, isMarketingLocale, isMarketingPathPublished } from "@/i18n/locale-registry";
+import { buildLocalePath, routingLocaleFromPathname, stripLocalePrefix } from "@/i18n/locale-paths";
 import { isContentPathname, isMarketingPathname, isPublicPathname } from "@/i18n/routing";
 import { leavesContentTree } from "@/i18n/content-links";
 import { cn } from "@/core/utils/cn";

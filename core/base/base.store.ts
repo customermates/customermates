@@ -1,14 +1,8 @@
 import type { RootStore } from "../stores/root.store";
 
-import { toast } from "sonner";
-
 import { hasWorkspaceChanged } from "../errors/workspace-changed-notice";
 
-type ToastOptions = {
-  values?: Record<string, unknown>;
-  descriptionKey?: string;
-  action?: { labelKey: string; href: string };
-};
+import { showToast, type ToastOptions } from "./store-toasts";
 
 export abstract class BaseStore {
   constructor(public readonly rootStore: RootStore) {}
@@ -16,22 +10,11 @@ export abstract class BaseStore {
   protected t = (key: string, values?: Record<string, unknown>): string =>
     this.rootStore.localeStore.getTranslation(key, values);
 
-  private toastData = (options?: ToastOptions) => {
-    const action = options?.action;
-    return {
-      description: options?.descriptionKey ? this.t(options.descriptionKey) : undefined,
-      action: action
-        ? { label: this.t(action.labelKey), onClick: () => window.open(action.href, "_blank", "noopener,noreferrer") }
-        : undefined,
-    };
-  };
-
   protected toastSuccess = (key: string, options?: ToastOptions): void => {
-    toast.success(this.t(key, options?.values), this.toastData(options));
+    showToast("success", this.t, key, options);
   };
 
   protected toastError = (key: string, options?: ToastOptions): void => {
-    if (hasWorkspaceChanged()) return;
-    toast.error(this.t(key, options?.values), this.toastData(options));
+    if (!hasWorkspaceChanged()) showToast("error", this.t, key, options);
   };
 }

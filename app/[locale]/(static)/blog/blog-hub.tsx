@@ -22,8 +22,8 @@ import {
   contentLocaleOrDefault,
   formattingTagFor,
   isMarketingPathPublished,
-  stripLocalePrefix,
 } from "@/i18n/locale-registry";
+import { stripLocalePrefix } from "@/i18n/locale-paths";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbListSchema } from "@/core/seo/schemas";
 

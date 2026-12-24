@@ -1,4 +1,4 @@
-import { unwoundFailure } from "@/core/validation/interactor-failure-server";
+import { unwoundFailure } from "@/core/validation/unwound-failure";
 import type { DeleteWebhookRepo } from "./delete-webhook.repo";
 import type { WebhookDto } from "./webhook.schema";
 import type { EventService } from "@/features/event/event.service";

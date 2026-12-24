@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 
 import { ForbiddenError, isExpectedError } from "../app-errors";
-import { WORKSPACE_CHANGED_DIGEST, isWorkspaceChangedError, isWorkspaceChangedFailure } from "../workspace-changed";
+import { isReportableError } from "../reportable-error";
+import {
+  WORKSPACE_CHANGED_DIGEST,
+  isWorkspaceChangedError,
+  isWorkspaceChangedFailure,
+  markWorkspaceChanged,
+} from "../workspace-changed";
 import { WorkspaceChangedError } from "../workspace-changed-error";
 
 const REDACTED_MESSAGE =
@@ -25,6 +31,10 @@ describe("WorkspaceChangedError", () => {
     expect(isWorkspaceChangedError(redacted)).toBe(true);
     expect(isWorkspaceChangedError(Object.assign(new Error(REDACTED_MESSAGE), { digest: "301885173" }))).toBe(false);
     expect(isWorkspaceChangedError(null)).toBe(false);
+  });
+
+  it("is not reported as a fault of the application", () => {
+    expect(isReportableError(markWorkspaceChanged(new Error("redacted")))).toBe(false);
   });
 
   it("is recognised in a structured REST failure that a browser fetch received", () => {

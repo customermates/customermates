@@ -8,7 +8,7 @@ import {
   workspaceLocalePath,
 } from "@/core/navigation/workspace-paths";
 import { env } from "@/env";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 import { requireAccess } from "@/features/auth/next/require";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
 

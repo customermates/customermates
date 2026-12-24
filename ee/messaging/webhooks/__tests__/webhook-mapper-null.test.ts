@@ -17,7 +17,7 @@ vi.mock("@/prisma/db", () => MOCK_PRISMA_DB_MODULE);
 import { ProcessMessageNewWebhookInteractor } from "../message/process-message-new-webhook.interactor";
 import { ProcessEmailNewWebhookInteractor } from "../email/process-email-new-webhook.interactor";
 import { ProcessCalendarEventUpsertWebhookInteractor } from "../calendar/process-calendar-event-upsert-webhook.interactor";
-import { UnmappableWebhookPayloadError } from "@/core/errors/app-errors";
+import { UnmappableWebhookPayloadError } from "@/core/errors/unmappable-webhook-payload-error";
 
 const isUnmappable = (err: unknown) => err instanceof UnmappableWebhookPayloadError;
 

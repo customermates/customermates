@@ -228,8 +228,9 @@ export function CalendarDrag({
 
   const editOf = (event: DragMoveEvent | DragEndEvent): CalendarEdit | null => {
     const data = dataOf(event);
-    if (!data || !event.over) return null;
-    const days = calendarDayDifference(grabDay.current ?? data.day, String(event.over.id));
+    const reached = event.collisions?.[0];
+    if (!data || !reached) return null;
+    const days = calendarDayDifference(grabDay.current ?? data.day, String(reached.id));
     const minutes = pixelsPerMinute ? Math.round(event.delta.y / pixelsPerMinute / MINUTE_STEP) * MINUTE_STEP : 0;
     return { edge: data.edge, days, minutes };
   };
@@ -320,8 +321,7 @@ export function CalendarDrag({
         onDragCancel={cancel}
         onDragEnd={(event) => runUserAction(() => drop(event))}
         onDragMove={(event) => {
-          const data = dataOf(event);
-          if (data) show(data.recordId, editOf(event));
+          if (dragged.current) show(dragged.current.recordId, editOf(event));
         }}
         onDragStart={start}
       >

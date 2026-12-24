@@ -25,7 +25,7 @@ export default function CompanyInvite({ inviteLink, subject, preview, intro, cta
         <EmailButton href={inviteLink}>{cta}</EmailButton>
       </EmailSection>
 
-      <EmailText className="text-sm text-default-700">
+      <EmailText muted>
         {fallback}
 
         <EmailLink href={inviteLink}>{inviteLink}</EmailLink>

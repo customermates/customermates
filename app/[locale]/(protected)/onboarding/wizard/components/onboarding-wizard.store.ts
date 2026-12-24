@@ -19,7 +19,7 @@ import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { serializedFailureErrorTree } from "@/core/validation/validation.utils";
 import { readOnboardingWizardProgress } from "@/features/onboarding-wizard/onboarding-wizard-progress.schema";
 import { reportApplicationError } from "@/core/errors/report-application-error";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 import { parseOnboardingPlaybook, type OnboardingPlaybook } from "@/features/onboarding-funnel/onboarding-playbook";
 
 import { persistedWizardStep, wizardBackFloor, wizardSteps, type WizardStep } from "./onboarding-wizard-flow";

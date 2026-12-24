@@ -5,10 +5,8 @@ import {
   findSolution,
   solutionDataLocaleForUiLocale,
 } from "@/core/solutions/solution-catalog";
-import { PUBLIC_DEMO_ORIGIN } from "@/core/marketing/public-demo-origin";
+import { PUBLIC_DEMO_ORIGIN } from "@/core/config/brand";
 import { appLocaleOrDefault } from "@/i18n/locale-registry";
-
-export { PUBLIC_DEMO_ORIGIN };
 
 export function externalLinkRel(href: string): string {
   return href.startsWith(`${PUBLIC_DEMO_ORIGIN}/`) ? "nofollow noopener noreferrer" : "noopener noreferrer";

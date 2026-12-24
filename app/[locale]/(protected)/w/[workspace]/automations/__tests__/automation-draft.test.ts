@@ -1025,7 +1025,7 @@ describe("references that are no longer available", () => {
     model: MODEL,
     webhooks: [{ id: WEBHOOK, subscribed: true }],
     runtimes: {
-      ownKey: { available: true, models: [{ id: "m-1" }] },
+      ownKey: { available: true, models: [{ id: "m-1", replaces: ["m-0"] }] },
       runner: { reason: null, runners: [{ id: RUNNER }] },
     },
     ...overrides,
@@ -1046,6 +1046,11 @@ describe("references that are no longer available", () => {
     });
 
     expect(unavailableOf(rule)).toEqual([]);
+  });
+
+  it("finds nothing on a step whose model was replaced by another one", () => {
+    const effects: AutomationRuleDto["effects"] = [{ kind: "agent", runtime: "ownKey", prompt: "Check", model: "m-0" }];
+    expect(unavailableOf(stored({ effects }))).toEqual([]);
   });
 
   it("names a deleted list, field and option on the card that uses it and refuses to save", () => {

@@ -6,8 +6,9 @@
  * designated test inboxes: the addresses must match the hashes hard-coded in tests/e2e/live/live-allowlist.mjs,
  * and that guard, loaded into the server, refuses every other recipient, account, host and provider write. The two
  * fixture accounts are found by identity before every run, and a test inbox whose account is gone or not running is
- * connected again with its own credentials, waiting for the initial sync (tests/e2e/live/fixture-accounts.mjs). That
- * also happens with --preflight, which otherwise stops after this step.
+ * connected again with its own credentials; the receiver's initial sync has to be complete and is started again once
+ * when it hangs (tests/e2e/live/fixture-accounts.mjs). That also happens with --preflight, which otherwise stops
+ * after this step.
  *
  *   yarn verify:live            # fetches the four secrets through `workspace secret run --only ...`
  *   yarn verify:live --grep 'PDF draft' --no-backfill   # only the attachment journey, without read-only backfill

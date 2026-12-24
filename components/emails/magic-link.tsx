@@ -34,11 +34,11 @@ export default function MagicLinkEmail({
         <EmailButton href={url}>{cta}</EmailButton>
       </EmailSection>
 
-      <EmailText className="text-sm text-default-700">{expiry}</EmailText>
+      <EmailText muted>{expiry}</EmailText>
 
-      <EmailText className="text-sm text-default-700">{securityNotice}</EmailText>
+      <EmailText muted>{securityNotice}</EmailText>
 
-      <EmailText className="text-sm text-default-700">
+      <EmailText muted>
         {fallback}
 
         <EmailLink href={url}>{url}</EmailLink>

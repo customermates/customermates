@@ -1,102 +1,53 @@
-import * as ErrorReporter from "@/core/observability/server";
-
-import { getTransactionClient, transactionStorage } from "./transaction-context";
+import { transactionStorage } from "./transaction-context";
+import { DEFAULT_TRANSACTION_TIMEOUT_MS, runClientTransaction } from "./transaction-core";
 import { tenantStorage } from "./tenant-context";
 
-import { prisma, type AppPrismaClient } from "@/prisma/db";
 import { Prisma } from "@/generated/prisma";
-import { isInteractorFailure, type InteractorOutcome } from "@/core/validation/validation.utils";
 
-const DEFAULT_TRANSACTION_TIMEOUT_MS = 5000;
 export const INTERACTIVE_COMPANY_LOCK_WAIT_MS = 5000;
 
-class InteractorFailureRollback extends Error {
-  constructor(public readonly failure: Extract<InteractorOutcome<never>, { ok: false }>) {
-    super("Rolling back an expected interactor failure.");
-  }
+type TransactionOptions = {
+  companyId?: string;
+  timeout?: number;
+  maxWait?: number;
+  readOnly?: boolean;
+  companyLockWait?: number;
+  lockCompany?: false;
+};
+
+function companyToLock({ companyId, readOnly, lockCompany }: TransactionOptions): string | undefined {
+  if (readOnly || lockCompany === false) return undefined;
+  if (companyId) return companyId;
+
+  const tenant = tenantStorage.getStore();
+  return tenant?.bypass ? undefined : tenant?.user?.companyId;
 }
 
-export async function runInTransaction<T>(
-  fn: () => Promise<T>,
-  options?: {
-    companyId?: string;
-    timeout?: number;
-    maxWait?: number;
-    readOnly?: boolean;
-    companyLockWait?: number;
-    lockCompany?: false;
-  },
-): Promise<T> {
-  const client = getTransactionClient<AppPrismaClient>() ?? prisma;
-  if (!client.$transaction) return await fn();
+export async function runInTransaction<T>(fn: () => Promise<T>, options: TransactionOptions = {}): Promise<T> {
+  const { timeout, maxWait, readOnly } = options;
+  const lockedCompanyId = companyToLock(options);
+  const lockTimeout = timeout ?? DEFAULT_TRANSACTION_TIMEOUT_MS;
+  const companyLockWait = Math.min(lockTimeout, options.companyLockWait ?? INTERACTIVE_COMPANY_LOCK_WAIT_MS);
 
-  const txStore: { value: ReturnType<typeof transactionStorage.getStore> } = {
-    value: undefined,
-  };
-
-  const transactionOptions =
-    options?.timeout || options?.maxWait || options?.readOnly
-      ? {
-          timeout: options.timeout,
-          maxWait: options.maxWait,
-          ...(options.readOnly ? { isolationLevel: "RepeatableRead" as const } : {}),
-        }
-      : undefined;
-
-  const lockTimeout = String(options?.timeout ?? DEFAULT_TRANSACTION_TIMEOUT_MS);
-  const companyLockWait = String(
-    Math.min(Number(lockTimeout), options?.companyLockWait ?? INTERACTIVE_COMPANY_LOCK_WAIT_MS),
-  );
-  let result: T;
-  try {
-    result = await client.$transaction(async (tx: any) => {
-      const store = tenantStorage.getStore();
-      const companyId = options?.companyId ?? (store?.bypass || !store?.user ? undefined : store.user.companyId);
-      if (options?.readOnly) await tx.$executeRaw`SET TRANSACTION READ ONLY`;
-      const locksCompany = !options?.readOnly && options?.lockCompany !== false && Boolean(companyId);
-      await tx.$executeRaw`SELECT set_config('lock_timeout', ${locksCompany ? companyLockWait : lockTimeout}, true), set_config('jit', 'off', true)`;
-      if (locksCompany) {
-        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${companyId}, 0))`;
+  return await runClientTransaction(
+    {
+      timeout,
+      maxWait,
+      lockTimeout: lockedCompanyId ? companyLockWait : lockTimeout,
+      isolationLevel: readOnly ? "RepeatableRead" : undefined,
+    },
+    async (client) => {
+      if (readOnly) await client.$executeRaw`SET TRANSACTION READ ONLY`;
+      if (lockedCompanyId) {
+        await client.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${lockedCompanyId}, 0))`;
         if (companyLockWait !== lockTimeout)
-          await tx.$executeRaw`SELECT set_config('lock_timeout', ${lockTimeout}, true)`;
+          await client.$executeRaw`SELECT set_config('lock_timeout', ${String(lockTimeout)}, true)`;
       }
 
-      return await transactionStorage.run(
-        {
-          client: tx,
-          afterCommit: [],
-          eventWakeups: new Set(),
-          reads: options?.readOnly ? new Map() : undefined,
-        },
-        async () => {
-          const callResult = await fn();
-          if (isInteractorFailure(callResult)) throw new InteractorFailureRollback(callResult);
-
-          txStore.value = transactionStorage.getStore();
-
-          return callResult;
-        },
-      );
-    }, transactionOptions);
-  } catch (error) {
-    if (error instanceof InteractorFailureRollback) return error.failure as T;
-    throw error;
-  }
-
-  const afterCommit = txStore.value?.afterCommit;
-  if (afterCommit?.length) {
-    await Promise.all(
-      afterCommit.map((commitFn) =>
-        commitFn().catch((err: unknown) => {
-          ErrorReporter.captureException(err, {
-            tags: { kind: "afterCommit-failure" },
-          });
-        }),
-      ),
-    );
-  }
-
-  return result;
+      return { client, afterCommit: [], eventWakeups: new Set(), reads: readOnly ? new Map() : undefined };
+    },
+    fn,
+  );
 }
 
 let savepointSequence = 0;

@@ -210,6 +210,18 @@ describe("enqueueing an agent job from an automation", () => {
     });
   });
 
+  it("starts a step whose model was replaced and keeps the name the step was saved with", async () => {
+    const models = [{ id: "gpt-6.1-terra", label: "GPT-6.1 Terra", replaces: ["gpt-5-mini"] }];
+    source.availability.mockResolvedValue(
+      availability({ ownKey: { available: true, reason: null, models, runners: [] } }),
+    );
+
+    const outcome = await enqueue({ ...fresh(), model: "gpt-5-mini" });
+
+    expect(outcome.ok && repo.jobs.get(outcome.jobId)?.model).toBe("gpt-5-mini");
+    expect(await enqueue({ ...fresh(), model: "gpt-5" })).toEqual({ ok: false, reason: "agentModelUnavailable" });
+  });
+
   it("only queues for the workspace and the owner it runs as", async () => {
     expect(await enqueue({ ...fresh(), companyId: "00000000-0000-4000-8000-0000000000ff" })).toEqual({
       ok: false,

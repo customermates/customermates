@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { z } from "zod";
 
+import { getTranslator } from "@/i18n/get-translator";
 import { APP_LOCALES } from "@/i18n/locale-registry";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { createErrorHandler, serializeInteractorFailure } from "@/core/validation/validation.utils";
+import { serializeInteractorFailure } from "@/core/validation/validation.utils";
+import { zodParseContext } from "@/core/validation/zod-parse-context";
 
 import {
   CreateAgentCreditAdjustmentSchema,
@@ -100,9 +100,8 @@ describe("operator input contracts", () => {
     ).toBe(false);
   });
 
-  it.each(APP_LOCALES)("returns localized credit adjustment failures in %s", (locale) => {
-    const messages = JSON.parse(readFileSync(join(process.cwd(), "i18n/locales", `${locale}.json`), "utf8"));
-    const errors = messages.Common.errors;
+  it.each(APP_LOCALES)("returns localized credit adjustment failures in %s", async (locale) => {
+    const t = await getTranslator(locale);
     const base = {
       companyId: operationId,
       userId: operationId,
@@ -118,15 +117,12 @@ describe("operator input contracts", () => {
     ] as const;
 
     for (const [input, field, code] of cases) {
-      const result = CreateAgentCreditAdjustmentSchema.safeParse(
-        { ...base, ...input },
-        { error: createErrorHandler(errors) },
-      );
+      const result = CreateAgentCreditAdjustmentSchema.safeParse({ ...base, ...input }, zodParseContext(t));
       expect(result.success).toBe(false);
       if (result.success) throw new Error("Expected invalid adjustment.");
       expect(serializeInteractorFailure(result.error)).toEqual({
         kind: "validation",
-        issues: [{ code: "custom", path: [field], customCode: code, message: errors[code] }],
+        issues: [{ code: "custom", path: [field], customCode: code, message: t.raw(`Common.errors.${code}`) }],
       });
     }
   });

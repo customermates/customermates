@@ -13,7 +13,8 @@ import { AppLink } from "@/components/shared/app-link";
 import { AppChip } from "@/components/chip/app-chip";
 import { Footer } from "@/app/components/footer/footer";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
-import { formattingTagFor, stripLocalePrefix } from "@/i18n/locale-registry";
+import { formattingTagFor } from "@/i18n/locale-registry";
+import { stripLocalePrefix } from "@/i18n/locale-paths";
 import { enableStaticLocale } from "@/i18n/static-locale";
 import { localizedSlugParams } from "@/core/fumadocs/static-params";
 

@@ -1,8 +1,8 @@
-import { getTranslations } from "next-intl/server";
-
 import type { CustomErrorCode } from "./validation.types";
-import { failureUnwindCause } from "./failure-unwind";
-import { createZodError, type InteractorFailure, type InteractorFailureKind } from "./validation.utils";
+
+import { failureTranslator } from "./failure-translator";
+import { fillPlaceholders } from "./fill-placeholders";
+import { createZodError, type InteractorFailure, type InteractorFailureKind } from "./interactor-outcome";
 
 type FailureValues = Record<string, string | number>;
 type FailurePath = Array<string | number>;
@@ -15,16 +15,19 @@ async function interactorFailure(
   path: FailurePath,
   values: FailureValues,
 ): Promise<InteractorFailure> {
-  const t = await getTranslations("Common.errors");
-  let message = t.raw(code) as string;
-  if (ICU_ARGUMENT.test(message)) message = t(code, values);
-  else for (const [key, value] of Object.entries(values)) message = message.replaceAll(`{${key}}`, String(value));
+  const t = await failureTranslator();
+  const text = t.raw(code) as string;
+  const message = ICU_ARGUMENT.test(text) ? t(code, values) : fillPlaceholders(text, values);
 
   return { ok: false, error: createZodError(message, path, { ...values, error: code, ...(kind ? { kind } : {}) }) };
 }
 
 export function fail(code: CustomErrorCode, path: FailurePath = [], values: FailureValues = {}) {
   return interactorFailure(null, code, path, values);
+}
+
+export function failAuthentication(code: CustomErrorCode, path: FailurePath = [], values: FailureValues = {}) {
+  return interactorFailure("authentication", code, path, values);
 }
 
 export function failNotFound(code: CustomErrorCode, path: FailurePath = [], values: FailureValues = {}) {
@@ -45,23 +48,4 @@ export function failUnavailable(code: CustomErrorCode, path: FailurePath = [], v
 
 export function failAuthorization(code: CustomErrorCode, path: FailurePath = [], values: FailureValues = {}) {
   return interactorFailure("authorization", code, path, values);
-}
-
-export function unwoundFailure(error: unknown): Promise<InteractorFailure> {
-  const cause = failureUnwindCause(error);
-  if (!cause) throw error;
-  switch (cause.failureKind) {
-    case "authorization":
-      return failAuthorization(cause.code, cause.path, cause.values);
-    case "conflict":
-      return failConflict(cause.code, cause.path, cause.values);
-    case "not_found":
-      return failNotFound(cause.code, cause.path, cause.values);
-    case "rate_limit":
-      return failRateLimit(cause.code, cause.path, cause.values);
-    case "unavailable":
-      return failUnavailable(cause.code, cause.path, cause.values);
-    default:
-      return fail(cause.code, cause.path, cause.values);
-  }
 }

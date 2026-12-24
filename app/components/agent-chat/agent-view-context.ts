@@ -1,5 +1,5 @@
 import type { DataViewProposal } from "@/core/data-view/data-view-proposal.schema";
-import { stripLocalePrefix } from "@/i18n/locale-registry";
+import { stripLocalePrefix } from "@/i18n/locale-paths";
 import { dataViewPath, isRecordTimelinePath } from "@/core/data-view/data-view-paths";
 import { SURFACE, type DataViewSurfaceKey } from "@/core/data-view/data-view-keys";
 import { SurfaceKeySchema, ViewKeySchema } from "@/core/data-view/data-view-state.schema";

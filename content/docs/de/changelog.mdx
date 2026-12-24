@@ -5,6 +5,18 @@ description: "Datierte Liste ausgelieferter Änderungen: geteilte Ansichten, CSV
 
 Diese Seite listet datierte, ausgelieferte Änderungen mit Links zu ihrer Quelle, die neueste zuerst, und die vollständige Historie steht im [GitHub-Repository](https://github.com/customermates/customermates).
 
+## 24. Dezember 2026: Neue OpenAI-Modelle für Agenten mit Ihrem eigenen Schlüssel [#2026-12-24-own-key-models]
+
+Ein Agent-Schritt mit Ihrem eigenen OpenAI-Schlüssel läuft auf GPT-6.1 Terra (dem Standard), GPT-6.2 Sol oder GPT-6 Luna, und Sie zahlen dafür den Preis von OpenAI. Diese Modelle ersetzen GPT-5, GPT-5 mini und GPT-5 nano, die OpenAI am 11. Dezember 2026 abgeschaltet hat, sowie GPT-4.1 und GPT-4.1 mini, die am 14. Januar 2027 enden. Mit einem Anthropic-Schlüssel ersetzt Claude Sonnet 5.5 das Modell Claude Sonnet 4.5. Ein Schritt, der noch ein altes Modell nennt, läuft auf dessen Nachfolger, und das Protokoll des Laufs vermerkt das. Siehe [welche Modelle Sie verwenden können](/docs/app-agents#which-models-can-i-use).
+
+Quelle: [Pull Request 461](https://github.com/customermates/customermates/pull/461).
+
+## 24. Dezember 2026: Datumsangaben westlich von UTC [#2026-12-24-dates-west-of-utc]
+
+In Zeitzonen westlich von UTC, zum Beispiel in New York oder São Paulo, zeigen und speichern Datumsbereiche und Datumsfilter jetzt den Tag, den Sie gewählt haben, und nicht mehr den Tag davor.
+
+Quelle: [Pull Request 461](https://github.com/customermates/customermates/pull/461).
+
 ## 20. Dezember 2026: Buchungsseiten mit eigener Darstellung und Verfügbarkeit [#2026-12-20-booking-pages]
 
 Jede Buchungsseite kann wählen, welchen Namen und welches Bild sie zeigt (Gastgeber, Workspace, beides, einen eigenen Text oder nichts; das Workspace-Logo, das Foto des Gastgebers, ein hochgeladenes Bild, Initialen oder nichts), eine eigene Akzentfarbe und ob sie die Dauer des Termins und den Videoanbieter zeigt. Derselbe Name und dasselbe Bild erscheinen auf der Bestätigung, auf der Seite, auf der Besucher absagen oder verschieben, und in jeder E-Mail zur Buchung. Eine Seite lässt sich mit **Buchbar ab**, **Buchbar bis** und gesperrten Tagen begrenzen, und jeder Kalender ihrer Gastgeber kann von der Konfliktprüfung ausgenommen werden, zum Beispiel ein abonnierter Kalender mit Kalenderwochen. Unmittelbar bevor eine Buchung oder Verschiebung gespeichert wird, wird der Google- oder Microsoft-Kalender des Gastgebers direkt gefragt, ob die Zeit noch frei ist. Besucher können ihre Zeitzone wählen, und die Seite steht mittig wie die Anmeldeseite, scrollt auf dem Smartphone, statt Zeiten abzuschneiden, und hat ein eigenes Layout für Smartphone, Tablet und Computer. Das MCP-Tool `manage_booking_links` listet, verschiebt und storniert jetzt auch anstehende Buchungen, und `manage_forms` liest und ändert Logo und Akzentfarbe des Workspace. Siehe [wie eine Buchungsseite aussieht](/docs/app-calendar#booking-page-appearance) und [wann gebucht werden kann](/docs/app-calendar#booking-page-availability).

@@ -1,6 +1,6 @@
 import type { PublicFormFieldError, PublicFormView } from "@/features/public-form/public-form.schema";
 
-import { parseLocalizedNumberToCanonical } from "@/core/stores/intl-number";
+import { parseLocalizedNumberToCanonical } from "@/core/utils/localized-number";
 import { appLocaleOrDefault, formattingTagFor } from "@/i18n/locale-registry";
 
 export type FormValue = string | string[] | boolean;

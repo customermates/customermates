@@ -908,7 +908,7 @@
         "toolLimit": "Am Limit der Werkzeugaufrufe gestoppt"
       },
       "label": "Protokoll des Laufs",
-      "modelFallback": "Das Standardmodell {saved} dieses Schlüssels wird nicht mehr angeboten. Dieser Lauf hat {used} verwendet.",
+      "modelFallback": "Das Modell {saved} wird nicht mehr angeboten. Dieser Lauf hat {used} verwendet.",
       "restricted": "Nur die Person, der dieser Lauf gehört, und Admins sehen seine Schritte und sein Ergebnis.",
       "result": "Ergebnis von {name}",
       "resultFailed": "{name} wurde nicht abgeschlossen",
@@ -2579,17 +2579,6 @@
         "updated": "Aufgabe aktualisiert (veraltet)"
       }
     },
-    "limits": {
-      "listTooLong": "Behalte höchstens {maximum, plural, one {einen Eintrag} other {# Einträge}}.",
-      "listTooShort": "Füge mindestens {minimum, plural, one {einen Eintrag} other {# Einträge}} hinzu.",
-      "numberNotAbove": "Gib eine Zahl über {minimum, number} ein.",
-      "numberNotBelow": "Gib eine Zahl unter {maximum, number} ein.",
-      "numberTooLarge": "Gib höchstens {maximum, number} ein.",
-      "numberTooSmall": "Gib mindestens {minimum, number} ein.",
-      "textTooLong": "Verwende höchstens {maximum, plural, one {ein Zeichen} other {# Zeichen}}.",
-      "textTooShort": "Verwende mindestens {minimum, plural, one {ein Zeichen} other {# Zeichen}}.",
-      "wholeNumber": "Gib eine ganze Zahl ein."
-    },
     "locales": {
       "de": "Deutsch",
       "en": "Englisch",
@@ -3791,9 +3780,13 @@
       "sendAs": "Senden als",
       "sendInBackground": "Du kannst weiterarbeiten. Wir benachrichtigen dich, sobald die Nachricht gesendet wurde.",
       "sendMyDraft": "Meine Version senden",
+      "sendOffline": "Du bist offline. Die Nachricht wurde nicht gesendet.",
       "sendOutcomeUnknown": "Sie wurde möglicherweise gesendet. Prüfe die Unterhaltung, bevor du sie erneut sendest.",
       "sendStarted": "Nachricht wird gesendet",
       "subjectPlaceholder": "Betreff",
+      "textKept": "Deine Nachricht steht noch in ihrer Unterhaltung. Dort kannst du sie bearbeiten.",
+      "textKeptHere": "Deine Nachricht ist sonst nirgends gespeichert.",
+      "textRestored": "Deine Nachricht steht wieder im Eingabefeld.",
       "toLabel": "An",
       "typeMessage": "Nachricht eingeben…",
       "unnamed": "Unbenannt",
@@ -7101,6 +7094,18 @@
   "UserSettingsForm": {
     "displayLanguageHint": "Steuert die UI-Sprache: Beschriftungen, Schaltflächen, etc.",
     "formattingLocaleHint": "Steuert, wie Zahlen, Daten und Währungen formatiert werden."
+  },
+  "Validation": {
+    "numberNotAbove": "Gib eine Zahl über {min, number} ein.",
+    "numberNotBelow": "Gib eine Zahl unter {max, number} ein.",
+    "numberTooLarge": "Gib höchstens {max, number} ein.",
+    "numberTooSmall": "Gib mindestens {min, number} ein.",
+    "textLength": "Verwende genau {length, plural, one {ein Zeichen} other {# Zeichen}}.",
+    "textTooLong": "Verwende höchstens {max, plural, one {ein Zeichen} other {# Zeichen}}.",
+    "textTooShort": "Verwende mindestens {min, plural, one {ein Zeichen} other {# Zeichen}}.",
+    "tooFewEntries": "Füge mindestens {min, plural, one {einen Eintrag} other {# Einträge}} hinzu.",
+    "tooManyEntries": "Behalte höchstens {max, plural, one {einen Eintrag} other {# Einträge}}.",
+    "wholeNumberExpected": "Gib eine ganze Zahl ein."
   },
   "VerifyEmail": {
     "expiry": "Der Code gilt {minutes} Minuten. Gib ihn in dem Browser ein, in dem du dich registriert hast.",

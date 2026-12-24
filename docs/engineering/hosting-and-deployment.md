@@ -57,6 +57,8 @@ A Vercel custom environment (`demo`, branch matcher `demo/nightly-only`, so a me
 
 `next.config.ts` sends `X-Content-Type-Options: nosniff` on pages, API routes and static assets. Record-file content keeps its own response policy in `features/record-files/record-file-response.ts`, which already supplies `nosniff`, the correct content type and the file-specific frame and sandbox policy. Preserve the existing frame-ancestors rules.
 
+Pages also carry `core/config/page-headers.ts`: `Referrer-Policy: strict-origin-when-cross-origin`, which every current browser does by itself, and a `Permissions-Policy` that closes the camera and leaves the microphone and the location to our own pages only. The microphone stays open to them because a dictation extension asks for it in the name of the page. API routes do not get these two, because some send a stricter referrer policy of their own; a public form sends `no-referrer`.
+
 ### Troubleshooting and logs
 
 - `patch_failed` at install after a cache restore: verify the preview's branch, commit, package version and committed patch (`patches/`), then retry the same commit once without cache: `POST /v13/deployments?forceNew=1` with `name` and the existing `deploymentId`, omitting `withCache`. Confirm the new deployment matches the intended ref and SHA with `target: null`. If it still fails, fix the patch or dependency in a product change.
@@ -84,7 +86,7 @@ File-field content is not in these databases on Vercel: a database backup or bra
 
 The command sequence for a new worktree is in [Making a product change](./making-a-product-change.md), step 3.
 
-- `yarn db:provision` (dependency-free, run before install) validates a local Docker Unix socket, derives a stable container and volume from the canonical worktree path, picks a free loopback port, waits for PostgreSQL 17, and prints `DATABASE_URL` and `DIRECT_URL`. Reruns are idempotent and start a stopped container. Concurrent worktrees get separate resources. It refuses remote Docker endpoints and drifted resources.
+- `yarn db:provision` (dependency-free, run before install) validates a local Docker Unix socket, derives a stable container and volume from the canonical worktree path, picks a free loopback port, waits for PostgreSQL 17, and prints `DATABASE_URL` and `DIRECT_URL`. Reruns are idempotent and start a stopped container. Concurrent worktrees get separate resources. It refuses remote Docker endpoints and drifted resources. Name, labels, version and image stand in `scripts/lib/dev-database.config.mjs`; a change there leaves the local databases behind that exist already.
 - `yarn db:provision --recreate` deletes and recreates the worktree's container and volume. `--destroy` removes them when the worktree is retired.
 - `yarn db:reset` resets Prisma, migrates, installs the synthetic seed and resets and bootstraps the workflow schemas. It is destructive and first checks that the database URL is local. Prisma refuses it for an AI agent: an agent runs it only after the user consents to that exact command and its data loss, passing their wording as `PRISMA_USER_CONSENT_FOR_DANGEROUS_AI_ACTION`.
 - `yarn dev:become <email>` mints a signed local session for any account in the local database (localhost only, refused under `APP_MODE=demo`); it only creates the `AuthSession` row. Sign out before switching users in one browser.
@@ -116,9 +118,9 @@ The app reports its own errors as structured lines in the runtime logs. Never su
 
 ### Capture
 
-- Server: `core/observability/server.ts`, called from `instrumentation.ts` (`onRequestError`), `core/observability/process-errors.ts` (uncaught exceptions) and `workflows/capture-failure.ts` (workflow steps). Server code is not minified, so frames show the real function names.
-- Browser: `instrumentation-client.ts` posts to `/api/observability/errors`, which adds the signed-in user and workspace from the session. Errors with a render `digest` are left to the server report; the digest joins the two. Browser frames are minified.
-- Identity is an opaque user id and the `companyId` (from `runWithTenant`, the request session or the workflow payload), never an email. Messages and URLs are scrubbed of emails, query strings, tokens and secrets; cookies, bodies and headers are never included. A new route whose path ends in a link token gets its last fixed part named in `core/observability/shortened-paths.ts` (`error-report-paths.test.ts`).
+- Server: `core/observability/server.ts`, called from `core/observability/register-server-reporting.ts` (failed requests and uncaught exceptions; `instrumentation.ts` hooks both in and names the user of a failed request) and `workflows/capture-failure.ts` (workflow steps). Server code is not minified, so frames show the real function names.
+- Browser: `core/observability/install-browser-handlers.ts`, called from `instrumentation-client.ts`, listens for uncaught errors. `core/observability/browser.ts` posts them to `/api/observability/errors`, which adds the signed-in user and workspace from the session. Errors with a render `digest` are left to the server report; the digest joins the two. Browser frames are minified.
+- Identity is an opaque user id and the `companyId` (from `runWithTenant`, the request session or the workflow payload), never an email. Messages and URLs are scrubbed of emails, query strings, tokens and secrets; cookies, bodies and headers are never included. A new route whose path ends in a link token gets the path before it named in `core/observability/shortened-paths.ts` (`error-report-paths.test.ts`); one part is enough when no other page has it.
 
 ### Image source reports
 

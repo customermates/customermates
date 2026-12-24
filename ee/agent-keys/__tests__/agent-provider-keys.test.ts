@@ -35,7 +35,7 @@ import { openSecret, sealSecret, SecretBoxError } from "@/core/security/secret-b
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { AgentOwnKeyPlan } from "../agent-own-key-plan";
 import { agentProviderKeyBinding } from "../agent-provider-key-binding";
-import { agentStepProvider, chooseAgentProviderModel } from "../agent-provider-models";
+import { agentProviderModels, agentStepProvider, chooseAgentProviderModel } from "../agent-provider-models";
 import { DeleteAgentProviderKeyInteractor } from "../delete-agent-provider-key.interactor";
 import { FetchAgentProviderKeyValidator } from "../fetch-agent-provider-key-validator";
 import { GetAgentProviderKeysInteractor } from "../get-agent-provider-keys.interactor";
@@ -108,10 +108,10 @@ describe("saving a provider key", () => {
 
   it("replaces the key of a provider instead of keeping two", async () => {
     await save({ provider: "openai", label: "First", apiKey: "sk-first-key-1111" });
-    await save({ provider: "openai", label: "Second", apiKey: "sk-second-key-2222", defaultModel: "gpt-5" });
+    await save({ provider: "openai", label: "Second", apiKey: "sk-second-key-2222", defaultModel: "gpt-6-luna" });
 
     expect(repo.rows.size).toBe(1);
-    expect([...repo.rows.values()][0]).toMatchObject({ label: "Second", keyLast4: "2222", defaultModel: "gpt-5" });
+    expect([...repo.rows.values()][0]).toMatchObject({ label: "Second", keyLast4: "2222", defaultModel: "gpt-6-luna" });
   });
 
   it("refuses a key the provider rejects and stores nothing", async () => {
@@ -133,7 +133,7 @@ describe("saving a provider key", () => {
   });
 
   it("refuses a default model the provider list does not contain", async () => {
-    const result = await save({ provider: "anthropic", label: "Test", apiKey: PLAIN_KEY, defaultModel: "gpt-5" });
+    const result = await save({ provider: "anthropic", label: "Test", apiKey: PLAIN_KEY, defaultModel: "gpt-6-luna" });
 
     expect(result.ok).toBe(false);
     expect(issueOf(result as never)).toEqual({
@@ -141,6 +141,18 @@ describe("saving a provider key", () => {
       error: CustomErrorCode.agentProviderModelInvalid,
     });
     expect(check).not.toHaveBeenCalled();
+  });
+
+  it("stores the model that replaced an ended default model", async () => {
+    const result = await save({
+      provider: "openai",
+      label: "Test",
+      apiKey: "sk-openai-key-4444",
+      defaultModel: "gpt-5-mini",
+    });
+
+    expect(result.ok).toBe(true);
+    expect([...repo.rows.values()][0]).toMatchObject({ defaultModel: "gpt-6.1-terra" });
   });
 
   it("is a paid-plan feature: Free is refused before the provider is called", async () => {
@@ -369,8 +381,8 @@ describe("a key the provider does not let list its models", () => {
 
 describe("choosing the provider and model of an agent step", () => {
   it("takes the provider of the step's model and refuses a model no list or no key offers", () => {
-    expect(agentStepProvider(["anthropic", "openai"], "gpt-5")).toEqual({ ok: true, provider: "openai" });
-    expect(agentStepProvider(["anthropic"], "gpt-5")).toEqual({ ok: false, reason: "noKey" });
+    expect(agentStepProvider(["anthropic", "openai"], "gpt-6-luna")).toEqual({ ok: true, provider: "openai" });
+    expect(agentStepProvider(["anthropic"], "gpt-6-luna")).toEqual({ ok: false, reason: "noKey" });
     expect(agentStepProvider(["anthropic", "openai"], "mystery-1")).toEqual({ ok: false, reason: "modelUnavailable" });
     expect(agentStepProvider([], "mystery-1")).toEqual({ ok: false, reason: "modelUnavailable" });
   });
@@ -383,17 +395,36 @@ describe("choosing the provider and model of an agent step", () => {
   });
 
   it("uses the step's model, then the key's default while it is still offered, then the provider's default", () => {
-    expect(chooseAgentProviderModel("openai", "gpt-5", "gpt-4.1")).toEqual({ modelId: "gpt-5", retiredDefault: null });
-    expect(chooseAgentProviderModel("openai", null, "gpt-4.1")).toEqual({ modelId: "gpt-4.1", retiredDefault: null });
-    expect(chooseAgentProviderModel("openai", null, null)).toEqual({ modelId: "gpt-5-mini", retiredDefault: null });
+    expect(chooseAgentProviderModel("openai", "gpt-6.2-sol", "gpt-6-luna")).toEqual({
+      modelId: "gpt-6.2-sol",
+      retired: null,
+    });
+    expect(chooseAgentProviderModel("openai", null, "gpt-6-luna")).toEqual({ modelId: "gpt-6-luna", retired: null });
+    expect(chooseAgentProviderModel("openai", null, null)).toEqual({ modelId: "gpt-6.1-terra", retired: null });
     expect(chooseAgentProviderModel("openai", null, "gpt-4-turbo")).toEqual({
-      modelId: "gpt-5-mini",
-      retiredDefault: "gpt-4-turbo",
+      modelId: "gpt-6.1-terra",
+      retired: "gpt-4-turbo",
     });
-    expect(chooseAgentProviderModel("anthropic", null, "gpt-5")).toEqual({
+    expect(chooseAgentProviderModel("anthropic", null, "gpt-6-luna")).toEqual({
       modelId: "claude-sonnet-5-5",
-      retiredDefault: "gpt-5",
+      retired: "gpt-6-luna",
     });
+  });
+
+  it.each([
+    ["anthropic", "claude-sonnet-4-5", "claude-sonnet-5-5"],
+    ["openai", "gpt-5", "gpt-6.2-sol"],
+    ["openai", "gpt-5-mini", "gpt-6.1-terra"],
+    ["openai", "gpt-5-nano", "gpt-6-luna"],
+    ["openai", "gpt-4.1", "gpt-6-luna"],
+    ["openai", "gpt-4.1-mini", "gpt-6-luna"],
+  ] as const)("moves a %s step or key from the ended %s to %s", (provider, ended, successor) => {
+    const offered = agentProviderModels(provider).map(({ id }) => id);
+    expect(offered).not.toContain(ended);
+    expect(agentStepProvider([provider], ended)).toEqual({ ok: true, provider });
+    expect(chooseAgentProviderModel(provider, ended, null)).toEqual({ modelId: successor, retired: ended });
+    expect(chooseAgentProviderModel(provider, null, ended)).toEqual({ modelId: successor, retired: ended });
+    expect(offered).toContain(successor);
   });
 });
 

@@ -20,9 +20,7 @@ const RETIRED_IMAGE_SOURCES = [
   "open-launch.com/api/badge",
 ];
 
-const OWN_IMAGE_HOSTS = new Set(["customermates.com"]);
-
-const ABSOLUTE_IMAGE_URL = /https?:\/\/([^/"'`\s)]+)\/[^"'`\s)]*\.(?:png|svg|webp|jpe?g|gif|avif)\b/g;
+const ABSOLUTE_IMAGE_URL = /https?:\/\/[^/"'`\s)]+\/[^"'`\s)]*\.(?:png|svg|webp|jpe?g|gif|avif)\b/g;
 
 function runtimeFiles() {
   return RUNTIME_DIRECTORIES.flatMap((dir) =>
@@ -43,9 +41,7 @@ describe("public images", () => {
         const text = readFileSync(path, "utf8");
         const file = relative(REPO_ROOT, path);
         for (const source of RETIRED_IMAGE_SOURCES) if (text.includes(source)) offenders.push(`${file}: ${source}`);
-        for (const [url, host] of text.matchAll(ABSOLUTE_IMAGE_URL)) {
-          if (!OWN_IMAGE_HOSTS.has(host)) offenders.push(`${file}: ${url}`);
-        }
+        for (const [url] of text.matchAll(ABSOLUTE_IMAGE_URL)) offenders.push(`${file}: ${url}`);
       }
 
       expect(offenders).toEqual([]);

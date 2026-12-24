@@ -21,11 +21,11 @@ Een agent op je eigen sleutel kost wat de aanbieder voor de aanroepen rekent, op
 
 De lijst per aanbieder wordt bijgehouden door Customermates en toont de modellen van de aanbieders waarvoor je een sleutel hebt toegevoegd:
 
-- **Anthropic:** Claude Sonnet 5.5 (de standaard), Claude Opus 5.5, Claude Haiku 5.5, Claude Sonnet 4.5 en Claude Haiku 4.5.
-- **OpenAI:** GPT-5 mini (de standaard), GPT-5, GPT-5 nano, GPT-4.1 en GPT-4.1 mini.
+- **Anthropic:** Claude Sonnet 5.5 (de standaard), Claude Opus 5.5, Claude Haiku 5.5 en Claude Haiku 4.5.
+- **OpenAI:** GPT-6.1 Terra (de standaard), GPT-6.2 Sol en GPT-6 Luna.
 - **Google:** Gemini 2.5 Flash (de standaard), Gemini 2.5 Pro en Gemini 2.5 Flash-Lite.
 
-Een stap die zonder model wordt opgeslagen, houdt vanaf dat moment het standaardmodel van de enige sleutel van een aanbieder in de werkruimte. Met meerdere sleutels heeft de stap een model nodig, zodat het verwijderen van een sleutel nooit een stap naar een andere aanbieder verplaatst. Als het standaardmodel van een sleutel niet meer wordt aangeboden, gebruikt de uitvoering het standaardmodel van de aanbieder en meldt ze dat in het transcript. Customermates vraagt nooit om een Claude Pro- of Max-login: de runtime met eigen sleutel werkt alleen met een API-sleutel uit de console van de aanbieder.
+Een stap die zonder model wordt opgeslagen, houdt vanaf dat moment het standaardmodel van de enige sleutel van een aanbieder in de werkruimte. Met meerdere sleutels heeft de stap een model nodig, zodat het verwijderen van een sleutel nooit een stap naar een andere aanbieder verplaatst. Als het model van een stap of een sleutel niet meer wordt aangeboden, gebruikt de uitvoering de opvolger en meldt ze dat in het transcript. Customermates vraagt nooit om een Claude Pro- of Max-login: de runtime met eigen sleutel werkt alleen met een API-sleutel uit de console van de aanbieder.
 
 ## Wat mag een agentstap doen? [#what-may-an-agent-step-do]
 

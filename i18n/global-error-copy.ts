@@ -1,6 +1,7 @@
 import type { AppLocale } from "./locale-registry";
 
-import { DEFAULT_LOCALE, appLocaleFromLanguageTag, isAppLocale, routingLocaleFromPathname } from "./locale-registry";
+import { DEFAULT_LOCALE, appLocaleFromLanguageTag, isAppLocale } from "./locale-registry";
+import { routingLocaleFromPathname } from "./locale-paths";
 
 export type GlobalErrorCopy = {
   backLabel: string;

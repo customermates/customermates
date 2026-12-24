@@ -1,25 +1,10 @@
-import { readFileSync } from "node:fs";
-import { join, relative } from "node:path";
-
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
-import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
+import { APPLICATION_DIRECTORIES } from "./scan-directories";
+import { parseSource, readSourceText, REPO_SCAN_TIMEOUT_MS, repoFiles } from "./walk";
 
-const SCANNED_DIRECTORIES = [
-  "app",
-  "components",
-  "features",
-  "ee",
-  "core",
-  "workflows",
-  "i18n",
-  "constants",
-  "hooks",
-  "packages",
-];
-const FILE_ALLOWLIST = new Set(["core/di.ts"]);
-const ALLOWED_DIRECTIVE = /^\s*(eslint-|@ts-|prettier-)/;
+const TOOL_DIRECTIVE = /^\s*(eslint-|@ts-|prettier-)/;
 const TRIPLE_SLASH_REFERENCE = /^\/\/\/\s*<reference/;
 
 function commentRangesOf(source: ts.SourceFile, text: string) {
@@ -32,11 +17,7 @@ function commentRangesOf(source: ts.SourceFile, text: string) {
       return;
     }
     const pos = node.getFullStart();
-    const candidates = [
-      ...(ts.getLeadingCommentRanges(text, pos) ?? []),
-      ...(ts.getTrailingCommentRanges(text, pos) ?? []),
-    ];
-    for (const range of candidates) {
+    for (const range of [...(ts.getLeadingCommentRanges(text, pos) ?? []), ...(ts.getTrailingCommentRanges(text, pos) ?? [])]) {
       if (seen.has(range.pos)) continue;
       seen.add(range.pos);
       ranges.push(range);
@@ -46,52 +27,42 @@ function commentRangesOf(source: ts.SourceFile, text: string) {
   return ranges;
 }
 
-function isAllowedComment(raw: string) {
+function speaksToATool(raw: string) {
   if (TRIPLE_SLASH_REFERENCE.test(raw)) return true;
-  const inner = raw.replace(/^\/\/+/, "").replace(/^\/\*+/, "");
-  return ALLOWED_DIRECTIVE.test(inner);
+  return TOOL_DIRECTIVE.test(raw.replace(/^\/\/+/, "").replace(/^\/\*+/, ""));
 }
 
-function commentLines() {
+function commentLines(): string[] {
   const violations: string[] = [];
-  const paths = SCANNED_DIRECTORIES.flatMap((dir) =>
-    walkFiles(join(REPO_ROOT, dir), (path) => /\.(ts|tsx)$/.test(path)),
-  );
-  for (const path of paths) {
-    const file = relative(REPO_ROOT, path);
-    if (FILE_ALLOWLIST.has(file)) continue;
-    const text = readFileSync(path, "utf8");
+  for (const file of repoFiles(APPLICATION_DIRECTORIES, /\.(ts|tsx)$/)) {
+    const text = readSourceText(file);
     if (!text.includes("//") && !text.includes("/*")) continue;
-    const kind = path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
-    const source = ts.createSourceFile(path, text, ts.ScriptTarget.Latest, true, kind);
+    const source = parseSource(file, text);
     for (const range of commentRangesOf(source, text)) {
       const raw = text.slice(range.pos, range.end);
-      if (isAllowedComment(raw)) continue;
-      const startLine = ts.getLineAndCharacterOfPosition(source, range.pos).line;
-      const endLine = ts.getLineAndCharacterOfPosition(source, range.end).line;
-      for (let line = startLine; line <= endLine; line++) {
-        const lineStart = source.getPositionOfLineAndCharacter(line, 0);
-        const lineBreak = text.indexOf("\n", lineStart);
-        const lineText = text.slice(lineStart, lineBreak === -1 ? text.length : lineBreak).trim();
-        violations.push(`${file}:${line + 1}: ${lineText}`);
-      }
+      if (speaksToATool(raw)) continue;
+      violations.push(`${file}:${source.getLineAndCharacterOfPosition(range.pos).line + 1}: ${raw.split("\n")[0]}`);
     }
   }
   return violations;
 }
 
 describe("no code comments", () => {
-  it("app code contains no comment lines", () => {
-    const violations = commentLines();
-
-    expect(violations, violations.join("\n")).toEqual([]);
-  }, REPO_SCAN_TIMEOUT_MS);
+  it(
+    "application code contains no comment lines",
+    () => {
+      const violations = commentLines();
+      expect(violations, violations.join("\n")).toEqual([]);
+    },
+    REPO_SCAN_TIMEOUT_MS,
+  );
 
   it("detects comments in synthetic sources", () => {
     const text = 'const a = 1; // note\nconst b = "https://x.y//z";\nconst r = /https?:\\/\\//;\n{/* jsx */}\n';
     const source = ts.createSourceFile("probe.tsx", text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-    const raws = commentRangesOf(source, text).map((range) => text.slice(range.pos, range.end));
-
-    expect(raws).toEqual(["// note", "/* jsx */"]);
+    expect(commentRangesOf(source, text).map((range) => text.slice(range.pos, range.end))).toEqual([
+      "// note",
+      "/* jsx */",
+    ]);
   });
 });

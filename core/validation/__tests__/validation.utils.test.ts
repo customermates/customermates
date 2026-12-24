@@ -1,10 +1,8 @@
-import type { $ZodRawIssue } from "zod/v4/core";
-
 import { describe, expect, it } from "vitest";
 
 import { WORKSPACE_CHANGED_DIGEST } from "@/core/errors/workspace-changed";
 
-import { createErrorHandler, serializedFailureErrorTree, zx } from "../validation.utils";
+import { serializedFailureErrorTree, zx } from "../validation.utils";
 import { CustomErrorCode } from "../validation.types";
 
 describe("serializedFailureErrorTree", () => {
@@ -24,26 +22,6 @@ describe("serializedFailureErrorTree", () => {
     });
 
     expect(tree).not.toHaveProperty("digest");
-  });
-});
-
-describe("createErrorHandler", () => {
-  it("interpolates every occurrence of a repeated placeholder", () => {
-    const handler = createErrorHandler({
-      [CustomErrorCode.recordValueInvalid]: "Expected {actualType}; received {actualType}.",
-    });
-
-    const message = handler({
-      code: "custom",
-      input: undefined,
-      path: [],
-      params: {
-        actualType: "text",
-        error: CustomErrorCode.recordValueInvalid,
-      },
-    } as $ZodRawIssue);
-
-    expect(message).toBe("Expected text; received text.");
   });
 });
 

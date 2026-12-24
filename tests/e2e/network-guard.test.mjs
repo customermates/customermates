@@ -5,12 +5,15 @@ import { existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import http from "node:http";
-import https from "node:https";
-import net from "node:net";
 
 import { localAgentKeyPrefix, readAgentProviderChecks } from "./local-agent-provider.mjs";
-import { readRemovedAccounts, responseLostAfterAcceptance, sentCopyUnavailable } from "./local-email-provider.mjs";
+import {
+  chatMessageRefused,
+  readAcceptedChatMessages,
+  readRemovedAccounts,
+  responseLostAfterAcceptance,
+  sentCopyUnavailable,
+} from "./local-email-provider.mjs";
 
 Object.assign(process.env, {
   CRM_LOCAL_TEST_TRANSPORT: "true",
@@ -21,44 +24,22 @@ Object.assign(process.env, {
 });
 await import("./network-guard.mjs");
 
-test("blocks external fetch, HTTP, HTTPS, TCP, and credentials disguised as a loopback host", () => {
-  for (const request of [
-    () => fetch("https://example.invalid/private"),
-    () => fetch(new Request("http://example.invalid/private")),
-    () => fetch("https://127.0.0.1@example.invalid/private"),
-    () => http.get("http://example.invalid"),
-    () => https.request({ hostname: "example.invalid" }),
-    () => net.connect({ host: "example.invalid", port: 443 }),
-    () => new net.Socket().connect(443, "example.invalid"),
-  ])
-    assert.throws(request, /blocked a non-loopback connection/);
-});
-
-test("allows actual loopback requests", async () => {
-  const server = http.createServer((_request, response) => response.end("local"));
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  try {
-    const address = server.address();
-    assert(address && typeof address === "object");
-    const response = await fetch(`http://127.0.0.1:${address.port}`);
-    assert.equal(await response.text(), "local");
-  } finally {
-    await new Promise((resolve, reject) => server.close((error) => (error ? reject(error) : resolve())));
-  }
-});
-
 test("fails closed when an inherited environment is not isolated", () => {
   const guard = fileURLToPath(new URL("./network-guard.mjs", import.meta.url));
   for (const change of [
     { CRM_LOCAL_TEST_TRANSPORT: "false" },
+    { BASE_URL: "https://example.invalid" },
     { DATABASE_URL: "postgresql://postgres:postgres@example.invalid/crm_e2e" },
     { DATABASE_URL: "postgresql://postgres:postgres@127.0.0.1:22038/customermates" },
+    { DIRECT_URL: "postgresql://postgres:postgres@example.invalid/crm_e2e" },
+    { WORKFLOW_LOCAL_BASE_URL: "https://example.invalid" },
   ]) {
     const result = spawnSync(process.execPath, ["--import", guard, "--eval", "process.exit(0)"], {
       env: { ...process.env, ...change },
       encoding: "utf8",
     });
-    assert.notEqual(result.status, 0);
+    assert.notEqual(result.status, 0, Object.keys(change).join());
+    assert.match(result.stderr, /test transport/);
   }
 });
 
@@ -146,6 +127,55 @@ test("records accepted synthetic mail only in the ledger the run names and fakes
   } finally {
     delete process.env.UNIPILE_API_KEY;
     delete process.env.CRM_E2E_EMAIL_LEDGER;
+  }
+});
+
+test("accepts synthetic chat messages only, records them and fakes a refused one and a lost answer", async () => {
+  process.env.UNIPILE_API_KEY = "e2e-local-provider-no-network";
+  const providerDirectory = mkdtempSync(join(tmpdir(), "crm-e2e-provider-"));
+  process.env.CRM_E2E_PROVIDER_DIRECTORY = providerDirectory;
+  const account = "e2e_local_00000000-0000-4000-8000-000000000004";
+  const chatId = "e2e_chat_00000000-0000-4000-8000-000000000005";
+  const headers = { "X-API-KEY": process.env.UNIPILE_API_KEY, "Content-Type": "application/json" };
+  const post = (path, body, init = {}) =>
+    fetch(`https://api.unipile.com/v2/${path}`, { method: "POST", headers, body: JSON.stringify(body), ...init });
+  const reply = (text) => post(`${account}/chats/${chatId}/messages/send`, { text });
+  const start = (users_ids, text = "Hello") => post(`${account}/chats/send`, { text, users_ids });
+  const accepted = () =>
+    readAcceptedChatMessages(providerDirectory).map(({ chatId, recipients, text }) => ({ chatId, recipients, text }));
+  try {
+    assert.deepEqual(accepted(), []);
+    assert.match((await (await reply("Reply")).json()).message_id, /^e2e_chat_message_/);
+    const started = await (await start(["+12025550101"])).json();
+    assert.match(started.chat_id, /^e2e_chat_[a-f0-9-]{36}$/);
+    assert.match(started.message_id, /^e2e_chat_message_/);
+
+    const refused = await reply(`Not this one ${chatMessageRefused}`);
+    assert.equal(refused.status, 422);
+    assert.equal((await refused.json()).type, "provider/unprocessable_entity");
+    const lost = await reply(`Perhaps this one ${responseLostAfterAcceptance}`);
+    assert.equal(lost.status, 504);
+    const messages = [
+      { chatId, recipients: [], text: "Reply" },
+      { chatId: started.chat_id, recipients: ["+12025550101"], text: "Hello" },
+      { chatId, recipients: [], text: `Perhaps this one ${responseLostAfterAcceptance}` },
+    ];
+    assert.deepEqual(accepted(), messages);
+
+    for (const request of [
+      () => post(`real-account/chats/${chatId}/messages/send`, { text: "Reply" }),
+      () => post(`${account}/chats/real-chat/messages/send`, { text: "Reply" }),
+      () => post(`${account}/chats/${chatId}/messages/send?external=true`, { text: "Reply" }),
+      () => post(`${account}/chats/${chatId}/messages/send`, { text: "Reply" }, { headers: {} }),
+      () => post(`${account}/chats/${chatId}`, { text: "Reply" }),
+    ])
+      assert.throws(request, /blocked a non-loopback connection/);
+    for (const request of [() => reply(" "), () => start([]), () => start(["+12025550101", "+442079460100"])])
+      await assert.rejects(request, /synthetic chat messages/);
+    assert.deepEqual(accepted(), messages);
+  } finally {
+    delete process.env.UNIPILE_API_KEY;
+    delete process.env.CRM_E2E_PROVIDER_DIRECTORY;
   }
 });
 

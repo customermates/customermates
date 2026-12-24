@@ -6,6 +6,7 @@ vi.mock("@/app/[locale]/(public)/auth/actions", () => ({
   continueWithMicrosoftAction: vi.fn(),
   requestMagicLinkAction: vi.fn(),
   signInWithEmailAction: vi.fn(),
+  signUpWithEmailAction: vi.fn(),
 }));
 
 import { EntryStore } from "../entry.store";
@@ -18,12 +19,10 @@ describe("EntryStore", () => {
     expect(store.localeStore.locale).toBe("de");
   });
 
-  it("keeps the sign-in form usable without anyone signed in", () => {
-    const { signInStore } = new EntryStore("cloud", "en");
+  it.each(["signInStore", "signUpStore"] as const)("keeps the form of %s usable without anyone signed in", (form) => {
+    const { canAccess, isReadOnly, isDisabled } = new EntryStore("cloud", "en")[form];
 
-    expect(signInStore.canAccess).toBe(true);
-    expect(signInStore.isReadOnly).toBe(false);
-    expect(signInStore.isDisabled).toBe(false);
+    expect({ canAccess, isReadOnly, isDisabled }).toEqual({ canAccess: true, isReadOnly: false, isDisabled: false });
   });
 
   it("gives its own stores the words of the page", () => {

@@ -1,10 +1,8 @@
+import { HUB_PAGE_SEGMENT, HUB_PAGE_SIZE } from "./hub-pagination.config";
+
 import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
 
-const HUB_PAGE_SIZE = 24;
-
 export const HUB_PAGE_PARAM = "page";
-
-export const HUB_PAGE_SEGMENT = "page";
 
 type HubPage<T> = {
   items: T[];

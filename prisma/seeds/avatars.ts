@@ -1,4 +1,6 @@
-export const SYNTHETIC_AVATAR_ORIGIN = "https://customermates.com";
+import { CLOUD_ORIGIN } from "@/core/config/brand";
+
+export const SYNTHETIC_AVATAR_ORIGIN = CLOUD_ORIGIN;
 
 const SYNTHETIC_AVATAR_BASE_URL = `${SYNTHETIC_AVATAR_ORIGIN}/demo/avatars/people`;
 

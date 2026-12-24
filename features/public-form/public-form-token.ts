@@ -1,5 +1,5 @@
 import { idOfSignedToken, signedIdToken } from "@/core/utils/signed-id";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 
 const PURPOSE = "public-form-link";
 

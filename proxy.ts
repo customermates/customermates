@@ -3,20 +3,22 @@ import createMiddleware from "next-intl/middleware";
 
 import {
   DEFAULT_LOCALE,
-  buildLocalePath,
   isAppLocale,
   isContentLocale,
   isMarketingPathPublished,
   isPartialMarketingLocale,
+} from "./i18n/locale-registry";
+import {
+  buildLocalePath,
   routingLocaleFromPathname,
   routingLocaleFromUrlSegment,
   stripLocalePrefix,
-} from "./i18n/locale-registry";
+} from "./i18n/locale-paths";
 import { APP_LOCALE_COOKIE_NAME, CONTENT_LOCALE_COOKIE_NAME } from "./i18n/locale-preference";
 import { appRouting, contentRouting, isContentPage, isProtectedPage, isPublicPage } from "./i18n/routing";
 import { env } from "./env";
 import { auth } from "./features/auth/better-auth";
-import { resolveRequestOrigin } from "./core/config/environment";
+import { resolveRequestOrigin } from "./core/config/request-origin";
 import { malformedRequestPathResponse } from "./core/api/request-path-error";
 import { sessionWriteRefusal } from "./core/api/session-write-origin";
 import { markerInputRefusal } from "./core/api/untrusted-marker-input";

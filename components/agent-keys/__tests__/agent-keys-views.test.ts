@@ -99,6 +99,12 @@ describe("AgentKeysCard", () => {
     expect(markup).not.toMatch(/sk-|keyCiphertext|v1\./);
   });
 
+  it("names the model a key runs on, also when the saved one was replaced", () => {
+    const markup = renderKeys([{ ...KEY, provider: "openai", defaultModel: "gpt-5-mini" }]);
+    expect(markup).toContain("gpt-6.1-terra");
+    expect(markup).not.toContain("gpt-5-mini");
+  });
+
   it("notes on a key the provider would not let it check, and on no other key", () => {
     const unverified = renderKeys([{ ...KEY, validatedAt: null }]);
     expect(unverified).toContain("data-agent-key-unverified");

@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 
+import { BRAND_DOMAIN } from "@/core/config/brand";
 import { cn } from "@/core/utils/cn";
 
 type Badge = {
@@ -63,7 +64,7 @@ const BADGES: Badge[] = [
     name: "startup-fame",
     platform: "Startup Fame",
     kind: "featured",
-    href: "https://startupfa.me/s/customermates?utm_source=customermates.com",
+    href: `https://startupfa.me/s/customermates?utm_source=${BRAND_DOMAIN}`,
     light: "/images/light/startup-fame-badge.webp",
     dark: "/images/dark/startup-fame-badge.webp",
     width: 171,

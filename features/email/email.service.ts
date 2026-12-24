@@ -1,22 +1,14 @@
-import type React from "react";
+import type { MailTransport, OutgoingMail } from "./mail-transport";
 
+import { BRAND_NAME } from "@/core/config/brand";
 import * as ErrorReporter from "@/core/observability/server";
-import { Resend } from "resend";
-
 import { env } from "@/env";
 
-type SendArgs = {
-  to: string;
-  subject: string;
-  react: React.ReactElement<Record<string, unknown>>;
+type SendArgs = Omit<OutgoingMail, "from"> & {
   from?: string;
-  replyTo?: string;
-  deduplicationKey?: string;
   kind?: string;
   subjectIsPrivate?: boolean;
 };
-
-type SendFailure = { name: string; message: string };
 
 const SENDER_NAME_MAX_CHARS = 120;
 
@@ -26,7 +18,7 @@ export const SENDER_NOT_CONFIGURED_MESSAGE =
 let senderNotConfiguredReported = false;
 
 function defaultSender(): string {
-  return `Customermates <${env.RESEND_OPERATOR_EMAIL}>`;
+  return `${BRAND_NAME} <${env.RESEND_OPERATOR_EMAIL}>`;
 }
 
 export function senderNamed(displayName: string): string {
@@ -40,9 +32,7 @@ export function senderNamed(displayName: string): string {
   return name ? `"${name}" <${env.RESEND_OPERATOR_EMAIL}>` : defaultSender();
 }
 
-export const EMAIL_SEND_TIMEOUT_MS = 10_000;
-
-function log(message: string, details: Record<string, unknown>) {
+export function logMail(message: string, details: Record<string, unknown>): void {
   console.log(`[EmailService] ${message}`, details);
 }
 
@@ -53,33 +43,23 @@ function describedEmail(args: SendArgs): Record<string, unknown> {
 }
 
 export class EmailService {
+  constructor(private readonly transport: MailTransport | null) {}
+
   isConfigured(): boolean {
-    return env.NODE_ENV !== "production" || Boolean(env.RESEND_API_KEY);
+    return this.transport !== null;
   }
 
   logUnsentConfirmationCode(args: { to: string; code: string; minutes: number }): void {
-    log(`No RESEND_API_KEY is set, so no email goes out. Confirmation code for ${args.to}: ${args.code}`, {
+    logMail(`No RESEND_API_KEY is set, so no email goes out. Confirmation code for ${args.to}: ${args.code}`, {
       validForMinutes: args.minutes,
     });
   }
 
   async send(args: SendArgs): Promise<boolean> {
-    if (env.NODE_ENV !== "production") {
-      log("EMAIL (local only)", {
-        from: args.from ?? defaultSender(),
-        to: args.to,
-        subject: args.subject,
-        ...(args.replyTo ? { replyTo: args.replyTo } : {}),
-        props: args.react.props,
-      });
+    if (!this.transport) throw new Error("RESEND_API_KEY is not configured");
 
-      return true;
-    }
-
-    if (!env.RESEND_API_KEY) throw new Error("RESEND_API_KEY is not configured");
-
-    if (!env.RESEND_OPERATOR_EMAIL) {
-      log("Email not sent", { ...describedEmail(args), reason: SENDER_NOT_CONFIGURED_MESSAGE });
+    if (this.transport.kind !== "log" && !env.RESEND_OPERATOR_EMAIL) {
+      logMail("Email not sent", { ...describedEmail(args), reason: SENDER_NOT_CONFIGURED_MESSAGE });
       if (!senderNotConfiguredReported) {
         senderNotConfiguredReported = true;
         ErrorReporter.captureException(new Error(SENDER_NOT_CONFIGURED_MESSAGE));
@@ -87,36 +67,19 @@ export class EmailService {
       return false;
     }
 
-    const resend = new Resend(env.RESEND_API_KEY);
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const timedOut = new Promise<{ error: SendFailure }>((resolve) => {
-      timer = setTimeout(
-        () => resolve({ error: { name: "timeout", message: `no answer within ${EMAIL_SEND_TIMEOUT_MS} ms` } }),
-        EMAIL_SEND_TIMEOUT_MS,
-      );
+    const result = await this.transport.send({
+      from: args.from ?? defaultSender(),
+      to: args.to,
+      subject: args.subject,
+      react: args.react,
+      replyTo: args.replyTo,
+      deduplicationKey: args.deduplicationKey,
     });
+    if (result.ok) return true;
 
-    const { error } = await Promise.race([
-      resend.emails.send(
-        {
-          from: args.from ?? defaultSender(),
-          to: args.to,
-          subject: args.subject,
-          react: args.react,
-          ...(args.replyTo ? { replyTo: args.replyTo } : {}),
-        },
-        args.deduplicationKey ? { headers: { "Idempotency-Key": args.deduplicationKey } } : undefined,
-      ),
-      timedOut,
-    ]).finally(() => clearTimeout(timer));
-
-    if (error) {
-      const described = describedEmail(args);
-      log("Email not sent", { ...described, reason: `${error.name}: ${error.message}` });
-      ErrorReporter.captureException(new Error(`Resend rejected an email: ${error.name}`), { extra: described });
-      return false;
-    }
-
-    return true;
+    const described = describedEmail(args);
+    logMail("Email not sent", { ...described, reason: `${result.failure.name}: ${result.failure.message}` });
+    ErrorReporter.captureException(new Error(`Resend rejected an email: ${result.failure.name}`), { extra: described });
+    return false;
   }
 }

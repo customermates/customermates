@@ -1,8 +1,8 @@
-import type { ElementType, ReactElement } from "react";
+import type { ReactElement } from "react";
 import type { EmailLayoutSharedProps } from "../base/email-layout";
 import type { AppLocale } from "@/i18n/locale-registry";
 
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { extname, join, relative, sep } from "node:path";
 
 import { render } from "@react-email/render";
@@ -43,14 +43,12 @@ import ptMessages from "@/i18n/locales/pt.json";
 import { APP_LOCALES, DEFAULT_LOCALE, formattingTagFor } from "@/i18n/locale-registry";
 import { LEGAL_DOCUMENT_VERSIONS, type LegalDocument } from "@/constants/legal-documents";
 import { walkFiles } from "@/tests/conventions/walk";
+import { LINE_BY_STYLE_ALONE, renderPreview, templateFiles } from "@/tests/helpers/email-templates";
 
 const ROOT = process.cwd();
+const TEMPLATE_FILES = templateFiles(["components/emails"]);
 const PREVIEW_BASE_URL = "https://preview.example.test";
 const PREVIEW_FIRST_NAME = "Sofia";
-
-type PreviewTemplate = ElementType & {
-  PreviewProps?: Record<string, unknown>;
-};
 
 type PreviewDefinition = {
   audience: "operator-english" | "recipient-localized";
@@ -59,7 +57,6 @@ type PreviewDefinition = {
   render: (locale: AppLocale) => ReactElement;
   sendSite: string;
   sourcePath: string;
-  template: PreviewTemplate;
   templatePath: string;
 };
 
@@ -121,25 +118,6 @@ function legalDocuments(locale: AppLocale, documents: readonly LegalDocument[]) 
   }));
 }
 
-function localizedInactivation(
-  template: PreviewTemplate,
-  locale: AppLocale,
-  copy: typeof enMessages.SubscriptionInactivationNotice,
-): ReactElement {
-  return createElement(template, {
-    ...previewLayoutProps(locale),
-    greeting: withFirstName(copy.greeting),
-    body: copy.body,
-    cta: copy.cta,
-    dismiss: copy.dismiss,
-    scheduleFallback: copy.scheduleFallback,
-    signoff: copy.signoff,
-    subject: copy.subject,
-    title: copy.title,
-    href: `${PREVIEW_BASE_URL}/contact`,
-  });
-}
-
 const EMAIL_PREVIEW_CASES = [
   {
     key: "verify-email",
@@ -147,7 +125,6 @@ const EMAIL_PREVIEW_CASES = [
     audience: "recipient-localized",
     sourcePath: "features/auth/auth.service.ts",
     templatePath: "components/emails/verify-email.tsx",
-    template: VerifyEmail,
     expectedText: (locale) => catalog(locale).VerifyEmail.title,
     render: (locale) => {
       const copy = catalog(locale).VerifyEmail;
@@ -166,7 +143,6 @@ const EMAIL_PREVIEW_CASES = [
     audience: "recipient-localized",
     sourcePath: "features/auth/auth.service.ts",
     templatePath: "components/emails/magic-link.tsx",
-    template: MagicLinkEmail,
     expectedText: (locale) => catalog(locale).MagicLinkEmail.subject,
     render: (locale) => {
       const copy = catalog(locale).MagicLinkEmail;
@@ -183,7 +159,6 @@ const EMAIL_PREVIEW_CASES = [
     audience: "recipient-localized",
     sourcePath: "features/auth/auth.service.ts",
     templatePath: "components/emails/account-access-revoked.tsx",
-    template: AccountAccessRevoked,
     expectedText: (locale) => catalog(locale).AccountAccessRevoked.title,
     render: (locale) => {
       const copy = catalog(locale).AccountAccessRevoked;
@@ -200,7 +175,6 @@ const EMAIL_PREVIEW_CASES = [
     audience: "recipient-localized",
     sourcePath: "features/auth/auth.service.ts",
     templatePath: "components/emails/reset-password.tsx",
-    template: ResetPassword,
     expectedText: (locale) => catalog(locale).ResetPassword.subject,
     render: (locale) => {
       const copy = catalog(locale).ResetPassword;
@@ -217,7 +191,6 @@ const EMAIL_PREVIEW_CASES = [
     audience: "operator-english",
     sourcePath: "features/auth/auth.service.ts",
     templatePath: "components/emails/new-user-notification.tsx",
-    template: NewUserNotification,
     expectedText: () => "New user registration",
     render: (locale) =>
       createElement(NewUserNotification, {
@@ -232,7 +205,6 @@ const EMAIL_PREVIEW_CASES = [
     audience: "operator-english",
     sourcePath: "ee/subscription/process-lemon-squeezy-webhook.interactor.ts",
     templatePath: "components/emails/billing-webhook-alert.tsx",
-    template: BillingWebhookAlert,
     expectedText: () => "Second subscription for a workspace",
     render: (locale) =>
       createElement(BillingWebhookAlert, {
@@ -251,7 +223,6 @@ const EMAIL_PREVIEW_CASES = [
     audience: "recipient-localized",
     sourcePath: "features/company/invite-users-by-email.interactor.ts",
     templatePath: "components/emails/company-invite.tsx",
-    template: CompanyInvite,
     expectedText: (locale) => catalog(locale).CompanyInvite.subject,
     render: (locale) => {
       const copy = catalog(locale).CompanyInvite;
@@ -272,7 +243,6 @@ const EMAIL_PREVIEW_CASES = [
     audience: "operator-english",
     sourcePath: "features/contact/send-contact-inquiry.interactor.ts",
     templatePath: "components/emails/contact-inquiry.tsx",
-    template: ContactInquiry,
     expectedText: () => "New contact inquiry",
     render: (locale) =>
       createElement(ContactInquiry, {
@@ -289,7 +259,6 @@ const EMAIL_PREVIEW_CASES = [
     audience: "operator-english",
     sourcePath: "features/feedback/feedback.creator.ts",
     templatePath: "components/emails/feedback.tsx",
-    template: Feedback,
     expectedText: () => "General Feedback",
     render: (locale) =>
       createElement(Feedback, {
@@ -306,7 +275,6 @@ const EMAIL_PREVIEW_CASES = [
     audience: "recipient-localized",
     sourcePath: "ee/lifecycle/send-welcome-and-demo.interactor.ts",
     templatePath: "components/emails/trial-welcome.tsx",
-    template: TrialWelcome,
     expectedText: (locale) => catalog(locale).TrialWelcome.title,
     render: (locale) => {
       const copy = catalog(locale).TrialWelcome;
@@ -323,7 +291,6 @@ const EMAIL_PREVIEW_CASES = [
     audience: "recipient-localized",
     sourcePath: "ee/lifecycle/send-trial-extension-offer.interactor.ts",
     templatePath: "components/emails/trial-expired-offer.tsx",
-    template: TrialExpiredOffer,
     expectedText: (locale) => catalog(locale).TrialExpiredOffer.title,
     render: (locale) => {
       const copy = catalog(locale).TrialExpiredOffer;
@@ -341,10 +308,16 @@ const EMAIL_PREVIEW_CASES = [
     audience: "recipient-localized",
     sourcePath: "ee/lifecycle/deactivate-users-after-subscription-grace-period.interactor.ts",
     templatePath: "components/emails/subscription-inactivation-notice.tsx",
-    template: SubscriptionInactivationNotice,
     expectedText: (locale) => catalog(locale).SubscriptionInactivationNotice.title,
-    render: (locale) =>
-      localizedInactivation(SubscriptionInactivationNotice, locale, catalog(locale).SubscriptionInactivationNotice),
+    render: (locale) => {
+      const copy = catalog(locale).SubscriptionInactivationNotice;
+      return createElement(SubscriptionInactivationNotice, {
+        ...previewLayoutProps(locale),
+        ...copy,
+        greeting: withFirstName(copy.greeting),
+        href: `${PREVIEW_BASE_URL}/contact`,
+      });
+    },
   },
   {
     key: "plan-pause-notice",
@@ -352,7 +325,6 @@ const EMAIL_PREVIEW_CASES = [
     audience: "recipient-localized",
     sourcePath: "ee/subscription/sync-free-plan-pauses.interactor.ts",
     templatePath: "components/emails/plan-pause-notice.tsx",
-    template: PlanPauseNotice,
     expectedText: (locale) => catalog(locale).PlanPauseNotice.title,
     render: (locale) => {
       const copy = catalog(locale).PlanPauseNotice;
@@ -372,7 +344,6 @@ const EMAIL_PREVIEW_CASES = [
     audience: "recipient-localized",
     sourcePath: "ee/messaging/connect/delete-accounts-for-plan.interactor.ts",
     templatePath: "components/emails/accounts-removed-notice.tsx",
-    template: AccountsRemovedNotice,
     expectedText: (locale) => catalog(locale).AccountsRemovedNotice.title,
     render: (locale) => {
       const messages = catalog(locale);
@@ -393,7 +364,6 @@ const EMAIL_PREVIEW_CASES = [
     audience: "recipient-localized",
     sourcePath: "features/workspace/remove-workspace-member.interactor.ts",
     templatePath: "components/emails/workspace-removal-notice.tsx",
-    template: WorkspaceRemovalNotice,
     expectedText: (locale) => catalog(locale).WorkspaceRemovalNotice.title,
     render: (locale) => {
       const copy = catalog(locale).WorkspaceRemovalNotice;
@@ -414,7 +384,6 @@ const EMAIL_PREVIEW_CASES = [
     audience: "recipient-localized",
     sourcePath: "features/notifications/email-notification-mailer.ts",
     templatePath: "components/emails/notification-email.tsx",
-    template: NotificationEmail,
     expectedText: (locale) => catalog(locale).NotificationEmail.title,
     render: (locale) => {
       const copy = catalog(locale).NotificationEmail;
@@ -445,7 +414,6 @@ const EMAIL_PREVIEW_CASES = [
     audience: "recipient-localized",
     sourcePath: "ee/calendar/booking-mailer.ts",
     templatePath: "components/emails/booking-email.tsx",
-    template: BookingEmail,
     expectedText: (locale) => catalog(locale).BookingEmail.confirmedTitle,
     render: (locale) => {
       const copy = catalog(locale).BookingEmail;
@@ -475,7 +443,6 @@ const EMAIL_PREVIEW_CASES = [
     audience: "recipient-localized",
     sourcePath: "ee/lifecycle/send-legal-document-notices.interactor.ts",
     templatePath: "components/emails/legal-document-notice-contract.tsx",
-    template: LegalDocumentNoticeContract,
     expectedText: (locale) => catalog(locale).LegalDocumentNotice.contractTitle,
     render: (locale) => {
       const copy = catalog(locale).LegalDocumentNotice;
@@ -503,7 +470,6 @@ const EMAIL_PREVIEW_CASES = [
     audience: "recipient-localized",
     sourcePath: "ee/lifecycle/send-legal-document-notices.interactor.ts",
     templatePath: "components/emails/legal-document-notice-information.tsx",
-    template: LegalDocumentNoticeInformation,
     expectedText: (locale) => catalog(locale).LegalDocumentNotice.informationTitle,
     render: (locale) => {
       const copy = catalog(locale).LegalDocumentNotice;
@@ -534,13 +500,6 @@ function productionEmailSends(): string[] {
     .flatMap((path) =>
       [...readFileSync(path, "utf8").matchAll(/\bemailService\.send\s*\(/g)].map(() => relative(ROOT, path)),
     )
-    .sort();
-}
-
-function topLevelTemplates(): string[] {
-  return readdirSync(join(ROOT, "components/emails"))
-    .filter((name) => name.endsWith(".tsx"))
-    .map((name) => `components/emails/${name}`)
     .sort();
 }
 
@@ -578,7 +537,7 @@ describe("transactional email preview inventory", () => {
     expect(new Set(EMAIL_PREVIEW_CASES.map(({ key }) => key)).size).toBe(19);
     expect(new Set(EMAIL_PREVIEW_CASES.map(({ sendSite }) => sendSite)).size).toBe(18);
     expect(new Set(EMAIL_PREVIEW_CASES.map(({ templatePath }) => templatePath)).size).toBe(19);
-    expect(EMAIL_PREVIEW_CASES.map(({ templatePath }) => templatePath).sort()).toEqual(topLevelTemplates());
+    expect(EMAIL_PREVIEW_CASES.map(({ templatePath }) => templatePath).sort()).toEqual(TEMPLATE_FILES);
   });
 
   it("pins every template to an existing send source that imports it", () => {
@@ -620,14 +579,10 @@ describe("transactional email preview inventory", () => {
     );
   });
 
-  it.each(EMAIL_PREVIEW_CASES)("renders the $templatePath template from its real PreviewProps", async (definition) => {
-    expect(definition.template.PreviewProps, definition.templatePath).toBeDefined();
+  it.each(TEMPLATE_FILES)("renders the %s template from its real PreviewProps", async (file) => {
+    const actual = await renderPreview(file);
 
-    const actual = await render(
-      createElement(definition.template as PreviewTemplate, definition.template.PreviewProps ?? {}),
-    );
-
-    expect(actual, definition.templatePath).toMatch(/<html[^>]*\blang="en"/i);
+    expect(actual).toMatch(/<html[^>]*\blang="en"/i);
     expect(actual).toContain("/static/customermates-icon.svg");
     expect(actual).not.toContain("/images/email/customermates-icon@2x.png");
     expect(actual).not.toMatch(/\{(?:firstName|inviterName|accounts|plan|deadline|workspace)\}/);
@@ -651,6 +606,7 @@ describe("transactional email preview rendering", () => {
       expect(html).not.toContain("/images/email/customermates-icon@2x.png");
       expect(html).not.toMatch(/\{(?:firstName|inviterName|accounts|plan|deadline|workspace)\}/);
       expect(html).not.toContain("jane@example.com");
+      expect(html, "without its style this line runs into its neighbour").not.toMatch(LINE_BY_STYLE_ALONE);
       expect(plainText.toLocaleLowerCase()).toContain(definition.expectedText(locale).toLocaleLowerCase());
 
       if (definition.sendSite === "legal-document-notice") {

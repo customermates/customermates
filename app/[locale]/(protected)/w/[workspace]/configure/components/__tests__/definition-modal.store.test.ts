@@ -389,9 +389,9 @@ describe("field decimal display formatting", () => {
 
 describe("configuration form validation feedback", () => {
   it.each([
-    ["-1", "Common.limits.numberTooSmall"],
-    ["31", "Common.limits.numberTooLarge"],
-    ["1.5", "Common.limits.wholeNumber"],
+    ["-1", "Validation.numberTooSmall"],
+    ["31", "Validation.numberTooLarge"],
+    ["1.5", "Validation.wholeNumberExpected"],
     ["invalid", "Common.errors.mustNotBeBlank"],
   ])(
     "retains invalid precision %s and says so at its field without sending it or reporting an application failure",
@@ -433,7 +433,7 @@ describe("configuration form validation feedback", () => {
     const store = newField();
     store.onChange("label", tooLong);
     await store.onSubmit();
-    expect(store.getError("label")).toEqual(["Common.limits.textTooLong"]);
+    expect(store.getError("label")).toEqual(["Validation.textTooLong"]);
     expect(previewRecordConfigurationAction).not.toHaveBeenCalled();
   });
 
@@ -490,7 +490,7 @@ describe("configuration form validation feedback", () => {
     vi.mocked(toastZodErrorTree).mockClear();
     store.onChange("choices.options.0.label", "Open");
     expect(store.getError("choices.options.0.label")).toBeUndefined();
-    expect(store.getError("label")).toEqual(["Common.limits.textTooLong"]);
+    expect(store.getError("label")).toEqual(["Validation.textTooLong"]);
     store.onChange("label", "Stage");
     expect(store.error).toBeUndefined();
     expect(toastZodErrorTree).not.toHaveBeenCalled();
@@ -503,13 +503,13 @@ describe("configuration form validation feedback", () => {
     store.edit(model, stage.typeId, stage);
     store.onChange("label", tooLong);
     await store.onSubmit();
-    expect(store.getError("label")).toEqual(["Common.limits.textTooLong"]);
+    expect(store.getError("label")).toEqual(["Validation.textTooLong"]);
     store.rebaseDraft({
       ...model,
       revision: model.revision + 1,
       fields: model.fields.map((field) => (field.id === stage.id ? { ...field, label: "Phase" } : field)),
     });
-    expect(store.getError("label")).toEqual(["Common.limits.textTooLong"]);
+    expect(store.getError("label")).toEqual(["Validation.textTooLong"]);
     store.resolveConflicts("latest");
     expect(store.form.label).toBe("Phase");
     expect(store.error).toBeUndefined();
@@ -551,8 +551,8 @@ describe("configuration form validation feedback", () => {
     store.onChange("name", tooLong);
     store.onChange("pluralName", tooLong);
     await store.onSubmit();
-    expect(store.getError("name")).toEqual(["Common.limits.textTooLong"]);
-    expect(store.getError("pluralName")).toEqual(["Common.limits.textTooLong"]);
+    expect(store.getError("name")).toEqual(["Validation.textTooLong"]);
+    expect(store.getError("pluralName")).toEqual(["Validation.textTooLong"]);
     expect(previewRecordConfigurationAction).not.toHaveBeenCalled();
   });
 
@@ -565,7 +565,7 @@ describe("configuration form validation feedback", () => {
     store.onChange("targetLabel", tooLong);
     await store.onSubmit();
     expect(store.getError("sourceLabel")).toBeUndefined();
-    expect(store.getError("targetLabel")).toEqual(["Common.limits.textTooLong"]);
+    expect(store.getError("targetLabel")).toEqual(["Validation.textTooLong"]);
     expect(previewRecordConfigurationAction).not.toHaveBeenCalled();
   });
 
@@ -579,13 +579,13 @@ describe("configuration form validation feedback", () => {
     store.onChange("path", [{ relationId: relation.id, direction: "outgoing" }]);
     store.onChange("sourceLabel", tooLong);
     await store.onSubmit();
-    expect(store.getError("sourceLabel")).toEqual(["Common.limits.textTooLong"]);
+    expect(store.getError("sourceLabel")).toEqual(["Validation.textTooLong"]);
     expect(previewRecordConfigurationAction).not.toHaveBeenCalled();
   });
 
   it.each([
     ["", "Common.errors.mustNotBeBlank"],
-    ["a".repeat(65), "Common.limits.textTooLong"],
+    ["a".repeat(65), "Validation.textTooLong"],
   ])("says at the name of an option column what is wrong with %j", (key, words) => {
     const column = new AttributeColumnStore(newField("select"));
     column.start();

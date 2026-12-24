@@ -3,6 +3,8 @@ import type { RecordIdentityInput } from "./record-identity.schema";
 
 import { z } from "zod";
 
+import { commaAsDecimalPoint } from "@/core/utils/localized-number";
+
 import { normalizeChannelValue } from "./channel-value";
 
 export const ANSWER_LIMITS = { maxAnswerChars: 5_000, maxRichTextChars: 10_000 } as const;
@@ -165,7 +167,7 @@ export function convertField(
     }
     case "number":
     case "currency": {
-      const text = textOf(raw).replace(",", ".");
+      const text = commaAsDecimalPoint(textOf(raw));
       if (!text) return { kind: "skip" };
       if (!DECIMAL.test(text) || text.length > 40) return { kind: "error", error: "invalid" };
       const currency = field.valueType === "currency" ? (field.format?.currency ?? null) : null;

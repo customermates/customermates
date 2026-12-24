@@ -135,9 +135,12 @@ export function decideMissingDraftSend(
   return "outcome_unknown";
 }
 
-export function providerSendOutcome(code: CustomErrorCode): ProviderSendOutcome {
-  if (code === CustomErrorCode.unipileSendUnconfirmed) return "accepted";
-  if (code === CustomErrorCode.unipileSendOutcomeUnknown || code === CustomErrorCode.unipileRequestTimeout)
-    return "unknown";
-  return "rejected";
+const PROVIDER_SEND_OUTCOMES: ReadonlyMap<string, ProviderSendOutcome> = new Map<string, ProviderSendOutcome>([
+  [CustomErrorCode.unipileSendUnconfirmed, "accepted"],
+  [CustomErrorCode.unipileSendOutcomeUnknown, "unknown"],
+  [CustomErrorCode.unipileRequestTimeout, "unknown"],
+]);
+
+export function providerSendOutcome(code: string): ProviderSendOutcome {
+  return PROVIDER_SEND_OUTCOMES.get(code) ?? "rejected";
 }

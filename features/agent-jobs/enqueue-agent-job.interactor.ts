@@ -13,6 +13,7 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { failAuthorization, failUnavailable } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { offeredModel } from "@/features/automation-rules/agent-runtime-availability";
 
 import { composeAgentJobPrompt } from "./agent-job-prompt";
 import {
@@ -90,7 +91,7 @@ export class EnqueueAgentJobInteractor
   private async refusal(data: EnqueueAgentJobData): Promise<string | null> {
     const option = (await this.availability.availability())[data.runtime];
     if (!option.available) return `agentRuntimeUnavailable:${option.reason ?? "notConfigured"}`;
-    if (data.runtime === "ownKey" && data.model && !option.models.some((model) => model.id === data.model))
+    if (data.runtime === "ownKey" && data.model && !offeredModel(option.models, data.model))
       return "agentModelUnavailable";
     if (data.runtime === "runner" && data.runnerId && !option.runners.some((runner) => runner.id === data.runnerId))
       return "agentRunnerUnavailable";

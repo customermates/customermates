@@ -908,7 +908,7 @@
         "toolLimit": "Interrompida no limite de chamadas de ferramentas"
       },
       "label": "Transcrição da execução",
-      "modelFallback": "O modelo padrão {saved} desta chave não é mais oferecido. Esta execução usou {used}.",
+      "modelFallback": "O modelo {saved} não é mais oferecido. Esta execução usou {used}.",
       "restricted": "Somente o proprietário desta execução e os administradores veem as etapas e o resultado dela.",
       "result": "Resultado de {name}",
       "resultFailed": "{name} não foi concluído",
@@ -2579,17 +2579,6 @@
         "updated": "Tarefa atualizada (legado)"
       }
     },
-    "limits": {
-      "listTooLong": "Mantenha no máximo {maximum, plural, one {um item} other {# itens}}.",
-      "listTooShort": "Adicione pelo menos {minimum, plural, one {um item} other {# itens}}.",
-      "numberNotAbove": "Digite um número maior que {minimum, number}.",
-      "numberNotBelow": "Digite um número menor que {maximum, number}.",
-      "numberTooLarge": "Digite {maximum, number} ou menos.",
-      "numberTooSmall": "Digite {minimum, number} ou mais.",
-      "textTooLong": "Use no máximo {maximum, plural, one {um caractere} other {# caracteres}}.",
-      "textTooShort": "Use pelo menos {minimum, plural, one {um caractere} other {# caracteres}}.",
-      "wholeNumber": "Digite um número inteiro."
-    },
     "locales": {
       "de": "Alemão",
       "en": "Inglês",
@@ -3791,9 +3780,13 @@
       "sendAs": "Enviar como",
       "sendInBackground": "Você pode continuar trabalhando. Avisaremos quando a mensagem for enviada.",
       "sendMyDraft": "Enviar o meu",
+      "sendOffline": "Você está sem conexão. A mensagem não foi enviada.",
       "sendOutcomeUnknown": "Pode ter sido enviado. Confira a conversa antes de enviar de novo.",
       "sendStarted": "Enviando mensagem",
       "subjectPlaceholder": "Assunto",
+      "textKept": "Sua mensagem continua na conversa, onde você pode editá-la.",
+      "textKeptHere": "Sua mensagem não está salva em nenhum outro lugar.",
+      "textRestored": "Sua mensagem está de volta no campo de mensagem.",
       "toLabel": "Para",
       "typeMessage": "Digite uma mensagem...",
       "unnamed": "Sem nome",
@@ -7101,6 +7094,18 @@
   "UserSettingsForm": {
     "displayLanguageHint": "Define o idioma da interface: rótulos, botões etc.",
     "formattingLocaleHint": "Define como números, datas e moedas são formatados."
+  },
+  "Validation": {
+    "numberNotAbove": "Digite um número maior que {min, number}.",
+    "numberNotBelow": "Digite um número menor que {max, number}.",
+    "numberTooLarge": "Digite {max, number} ou menos.",
+    "numberTooSmall": "Digite {min, number} ou mais.",
+    "textLength": "Use exatamente {length, plural, one {um caractere} other {# caracteres}}.",
+    "textTooLong": "Use no máximo {max, plural, one {um caractere} other {# caracteres}}.",
+    "textTooShort": "Use pelo menos {min, plural, one {um caractere} other {# caracteres}}.",
+    "tooFewEntries": "Adicione pelo menos {min, plural, one {um item} other {# itens}}.",
+    "tooManyEntries": "Mantenha no máximo {max, plural, one {um item} other {# itens}}.",
+    "wholeNumberExpected": "Digite um número inteiro."
   },
   "VerifyEmail": {
     "expiry": "O código vale por {minutes} minutos. Digite-o no navegador em que você se cadastrou.",

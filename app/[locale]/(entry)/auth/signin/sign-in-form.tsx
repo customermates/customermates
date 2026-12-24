@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
 import { Suspense, useEffect, useState } from "react";
 
+import { useMoveOnWhenSignedIn } from "../../use-move-on-when-signed-in";
 import { AuthMethodActions, AuthMethodTabs } from "./auth-method-tabs";
 import { usePageRests } from "./use-page-rests";
 
@@ -54,6 +55,8 @@ const SignInFormContent = observer((props: Props) => {
   useEffect(() => {
     if (signInStore.form.callbackURL !== callbackURL) signInStore.onInitOrRefresh({ callbackURL });
   }, [callbackURL, signInStore]);
+
+  useMoveOnWhenSignedIn(signInStore);
 
   return (
     <AppForm store={signInStore}>

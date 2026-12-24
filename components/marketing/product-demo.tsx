@@ -1,13 +1,8 @@
 import { useLocale } from "next-intl";
 
 import { type BrowserFramePoster, BrowserFrame } from "./browser-frame";
-import {
-  DEMO_RECORD_LIST_PATHS,
-  PUBLIC_DEMO_ORIGIN,
-  demoWorkspacePath,
-  demoWorkspaceSlug,
-  localProductDemoSrc,
-} from "./product-demo-src";
+import { DEMO_RECORD_LIST_PATHS, demoWorkspacePath, demoWorkspaceSlug, localProductDemoSrc } from "./product-demo-src";
+import { PUBLIC_DEMO_ORIGIN } from "@/core/config/brand";
 import { cn } from "@/core/utils/cn";
 import { env } from "@/env";
 import { type ContentLocale, appLocaleOrDefault, contentLocaleOrDefault } from "@/i18n/locale-registry";

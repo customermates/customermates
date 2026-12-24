@@ -9,7 +9,7 @@ import { AppLink } from "@/components/shared/app-link";
 import { dataViewNavigationHref, dataViewNavigationRanges } from "@/core/data-view/data-view-links";
 import { AI_MANAGEABLE_DATA_VIEW_SURFACE_KEYS } from "@/core/data-view/ai-manageable-surfaces";
 import { DATA_VIEW_PATHS } from "@/core/data-view/data-view-paths";
-import { stripLocalePrefix } from "@/i18n/locale-registry";
+import { stripLocalePrefix } from "@/i18n/locale-paths";
 import { stripWorkspacePrefix } from "@/core/navigation/workspace-paths";
 
 type MarkdownNode = {

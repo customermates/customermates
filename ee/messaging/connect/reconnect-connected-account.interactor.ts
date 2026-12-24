@@ -13,7 +13,7 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { Validate } from "@/core/decorators/validate.decorator";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { UserAccessor } from "@/core/base/user-accessor";
-import { resolveRequestOrigin } from "@/core/config/environment";
+import { resolveRequestOrigin } from "@/core/config/request-origin";
 import { redirectTo } from "@/core/auth/auth-outcome";
 import { signHostedAuthState } from "../webhook-signature";
 import { fail, failNotFound } from "@/core/validation/interactor-failure-server";

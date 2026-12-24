@@ -1,5 +1,5 @@
 import { runInTransaction } from "@/core/decorators/transaction-runner";
-import { unwoundFailure } from "@/core/validation/interactor-failure-server";
+import { unwoundFailure } from "@/core/validation/unwound-failure";
 import type { GetMessagingThreadsRepo } from "./get-messaging-threads.repo";
 import type { DataViewStateRepo } from "@/core/data-view/data-view-state.repo";
 import type { QueryParamsPrecheckInteractor } from "@/core/base/query-params-precheck.interactor";

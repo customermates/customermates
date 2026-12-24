@@ -24,7 +24,7 @@ import {
   preserveAdClickInHref,
   removeAdClickFromHref,
 } from "@/features/acquisition/ad-click-url";
-import { stripLocalePrefix } from "@/i18n/locale-registry";
+import { stripLocalePrefix } from "@/i18n/locale-paths";
 import { isAdLandingPathname, isContentPathname } from "@/i18n/routing";
 import { useConsentBarKeepClear } from "./consent-bar-keep-clear";
 import { OPEN_PRIVACY_CHOICES_EVENT } from "./privacy-choices-event";

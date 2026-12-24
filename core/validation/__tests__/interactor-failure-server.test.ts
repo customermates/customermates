@@ -1,63 +1,75 @@
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("next-intl/server", async () => {
+vi.mock("../failure-translator", async () => {
   const { createTranslator } = await import("next-intl");
-  const messages = (await import("@/i18n/locales/en.json")).default;
-  return {
-    getTranslations: (namespace: string) =>
-      Promise.resolve(createTranslator({ locale: "en", messages, namespace: namespace as "Common" })),
+  const { CustomErrorCode } = await import("../validation.types");
+  const messages = {
+    [CustomErrorCode.permissionDenied]: "Not allowed.",
+    [CustomErrorCode.mustNotBeBlank]: "{field} is empty. Give {field} a value.",
+    [CustomErrorCode.serviceBusy]: "{count, plural, one {One person waits} other {# people wait}} for {place}.",
   };
+  return { failureTranslator: () => Promise.resolve(createTranslator({ locale: "en", messages })) };
 });
 
-import { fail, failConflict } from "../interactor-failure-server";
+import {
+  fail,
+  failAuthentication,
+  failAuthorization,
+  failConflict,
+  failNotFound,
+  failRateLimit,
+  failUnavailable,
+} from "../interactor-failure-server";
+import { interactorFailureKind } from "../interactor-outcome";
 import { CustomErrorCode } from "../validation.types";
 
-async function messageOf(failure: ReturnType<typeof fail>) {
-  const result = await failure;
-  return result.error.issues[0]?.message ?? "";
-}
+const { mustNotBeBlank, permissionDenied, serviceBusy } = CustomErrorCode;
 
-describe("failure messages", () => {
+describe("a failure", () => {
   it.each([
-    [1, "one person"],
-    [3, "3 people"],
-  ])("formats the plural in the Free member limit for a limit of %i", async (limit, people) => {
-    const message = await messageOf(
-      failConflict(CustomErrorCode.planMemberLimitReached, ["status"], { limit, price: "€12" }),
-    );
+    [failAuthentication, "authentication"],
+    [failAuthorization, "authorization"],
+    [failNotFound, "not_found"],
+    [failConflict, "conflict"],
+    [failRateLimit, "rate_limit"],
+    [failUnavailable, "unavailable"],
+  ])("made with $name has the kind %s, whatever its code says", async (make, kind) => {
+    const { ok, error } = await make(mustNotBeBlank);
 
-    expect(message).toBe(
-      `The Free plan includes ${people} per workspace, counting pending join requests. Teams start on Starter (€12 per user per month).`,
-    );
+    expect(ok).toBe(false);
+    expect(interactorFailureKind(error)).toBe(kind);
   });
 
-  it("keeps the stored values next to the formatted message", async () => {
-    const result = await failConflict(CustomErrorCode.planMemberLimitReached, ["status"], { limit: 1, price: "€12" });
+  it("takes its kind from the code when nobody names one", async () => {
+    expect(interactorFailureKind((await fail(permissionDenied)).error)).toBe("authorization");
+    expect(interactorFailureKind((await fail(mustNotBeBlank)).error)).toBe("validation");
+  });
 
-    expect(result.error.issues[0]).toMatchObject({
-      path: ["status"],
-      params: { limit: 1, price: "€12", error: CustomErrorCode.planMemberLimitReached, kind: "conflict" },
-    });
+  it("says in words what is wrong and keeps the values beside them", async () => {
+    const { error } = await failConflict(mustNotBeBlank, ["fields", 0], { field: "Name" });
+
+    expect(error.issues).toEqual([
+      {
+        code: "custom",
+        path: ["fields", 0],
+        message: "Name is empty. Give Name a value.",
+        params: { error: mustNotBeBlank, field: "Name", kind: "conflict" },
+      },
+    ]);
+  });
+
+  it.each(["US$$ $& price", "{place}"])("repeats the value %s as it is", async (field) => {
+    const { error } = await fail(mustNotBeBlank, [], { field, place: "a table" });
+
+    expect(error.issues[0]?.message).toBe(`${field} is empty. Give ${field} a value.`);
   });
 
   it.each([
-    [1, "One existing record has no value in Stage."],
-    [4, "4 existing records have no value in Stage."],
-  ])("formats the count of records without a value for %i records", async (count, start) => {
-    const message = await messageOf(
-      fail(CustomErrorCode.recordFieldRequiredMissingValues, [], { field: "Stage", count }),
-    );
+    [1, "One person waits for a table."],
+    [3, "3 people wait for a table."],
+  ])("counts %i in the right form", async (count, message) => {
+    const { error } = await fail(serviceBusy, [], { count, place: "a table" });
 
-    expect(message.startsWith(start)).toBe(true);
-    expect(message).not.toContain("{");
-  });
-
-  it("still fills simple placeholders", async () => {
-    expect(await messageOf(fail(CustomErrorCode.recordValueRequired, [], { field: "Name" }))).toBe(
-      "Name needs a value.",
-    );
-    expect(await messageOf(fail(CustomErrorCode.recordImportTooLarge, [], { records: 100, links: 500 }))).toBe(
-      "One import can hold at most 100 records and 500 links. Split the document into several imports.",
-    );
+    expect(error.issues[0]?.message).toBe(message);
   });
 });

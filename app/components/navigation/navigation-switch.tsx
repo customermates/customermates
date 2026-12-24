@@ -13,7 +13,7 @@ import type { WorkspaceSummary } from "@/features/workspace/workspace.schema";
 
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useTransition } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 
 import { TopBarActionsProvider } from "../topbar-actions-context";
 
@@ -34,6 +34,7 @@ import { PlanPausedBanner } from "@/app/components/upsell/plan-paused-banner";
 import { PaymentFailedBanner } from "@/app/components/upsell/payment-failed-banner";
 import { Resource } from "@/generated/prisma";
 import { sidebarUserCanAccess } from "./sidebar-user";
+import { useRefreshOnTabReturn } from "@/hooks/use-refresh-on-tab-return";
 import { WorkspaceUnavailableDialog } from "@/app/components/workspaces/workspace-unavailable-dialog";
 
 const AppSidebar = dynamic(() => import("../app-sidebar").then((mod) => ({ default: mod.AppSidebar })));
@@ -107,17 +108,11 @@ export function NavigationSwitch({
     isRegistered,
   });
   const rootStore = useRootStore();
-  const { userStore, subscriptionStore, navigationGuard, workspacesStore } = rootStore;
+  const { userStore, subscriptionStore, workspacesStore } = rootStore;
   const accountAllowed = currentAccountState === "allowed";
   const protectedEnhancementsAllowed = accountAllowed && shellMode === "app";
   const identifiedUser = accountAllowed ? appUser : null;
-  const [refreshPending, startRefresh] = useTransition();
-  const refreshInFlight = useRef(false);
   const serverRenderedPathname = useRef<string | null>(pathname);
-
-  useEffect(() => {
-    refreshInFlight.current = refreshPending;
-  }, [refreshPending]);
 
   useEffect(() => {
     if (serverRenderedPathname.current !== pathname) serverRenderedPathname.current = null;
@@ -128,23 +123,7 @@ export function NavigationSwitch({
     clearSessionHintDocumentAttribute();
   }, []);
 
-  useEffect(() => {
-    let active = true;
-    const handleVisibilityChange = () => {
-      if (document.visibilityState !== "visible") return;
-      navigationGuard.requestRouteRefreshWhenSafe(() => {
-        if (!active || document.visibilityState !== "visible" || refreshInFlight.current) return;
-        refreshInFlight.current = true;
-        startRefresh(() => router.refresh());
-      });
-    };
-
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    return () => {
-      active = false;
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-    };
-  }, [navigationGuard, router, startRefresh]);
+  useRefreshOnTabReturn();
 
   useLayoutEffect(() => {
     userStore.setUser(identifiedUser);

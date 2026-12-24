@@ -168,6 +168,8 @@ export type AssetLocale = (typeof LOCALE_REGISTRY)[LocaleCode]["assetLocale"];
 
 export const DEFAULT_LOCALE: AppLocale & ContentLocale & FormattingLocale = "en";
 
+export const LOCALE_PREFIX: "always" | "as-needed" = "always";
+
 export function isLocaleCode(value: unknown): value is LocaleCode {
   return typeof value === "string" && Object.prototype.hasOwnProperty.call(LOCALE_REGISTRY, value);
 }
@@ -307,24 +309,4 @@ function localeFromLanguageTag<Locale extends LocaleCode>(value: string, locales
 
 export function appLocaleFromLanguageTag(value: string): AppLocale | null {
   return localeFromLanguageTag(value, APP_LOCALES);
-}
-
-export function routingLocaleFromUrlSegment(value: string): RoutingLocale | null {
-  return ROUTING_LOCALES.find((locale) => locale.toLowerCase() === value.toLowerCase()) ?? null;
-}
-
-export function routingLocaleFromPathname(pathname: string): RoutingLocale | null {
-  const firstSegment = pathname.split("/")[1];
-  return firstSegment ? routingLocaleFromUrlSegment(firstSegment) : null;
-}
-
-export function stripLocalePrefix(pathname: string): string {
-  const locale = routingLocaleFromPathname(pathname);
-  if (locale === null) return pathname;
-  const remainder = pathname.slice(locale.length + 1);
-  return remainder === "" ? "/" : remainder;
-}
-
-export function buildLocalePath(locale: string, routePath: string): string {
-  return routePath === "/" ? `/${locale}` : `/${locale}${routePath}`;
 }

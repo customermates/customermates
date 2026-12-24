@@ -5,6 +5,7 @@ import type {
   AutomationBuilderModel,
   AutomationBuilderRelationship,
 } from "./automation-builder-model";
+import type { OfferedModel } from "@/features/automation-rules/agent-runtime-availability";
 import type {
   AgentRuntimeKind,
   AutomationCondition,
@@ -16,6 +17,7 @@ import type {
 
 import equal from "fast-deep-equal/es6";
 
+import { offeredModel } from "@/features/automation-rules/agent-runtime-availability";
 import {
   AGENT_RUNTIMES,
   AUTOMATION_AGENT_PROMPT_MAX_CHARS,
@@ -126,7 +128,7 @@ export type DraftReferences = {
   model: AutomationBuilderModel;
   webhooks: readonly { id: string; subscribed: boolean }[] | null;
   runtimes: {
-    ownKey: { available: boolean; models: readonly { id: string }[]; defaultModel?: string | null };
+    ownKey: { available: boolean; models: readonly OfferedModel[]; defaultModel?: string | null };
     runner: { reason: string | null; runners: readonly { id: string }[] };
   };
   viewerIsOwner?: boolean;
@@ -627,7 +629,7 @@ function effectUnavailable(
     if (effect.runtime === "runner" && effect.runnerId && runtimes.runner.reason !== "notConfigured")
       return runtimes.runner.runners.some((runner) => runner.id === effect.runnerId) ? null : "runner";
     if (effect.runtime === "ownKey" && effect.model && runtimes.ownKey.available)
-      return runtimes.ownKey.models.some((item) => item.id === effect.model) ? null : "model";
+      return offeredModel(runtimes.ownKey.models, effect.model) ? null : "model";
     return null;
   }
   if (effect.kind === "setField") {

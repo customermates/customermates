@@ -2,18 +2,20 @@ import { existsSync, readdirSync } from "node:fs";
 import { extname, join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { HUB_PAGE_SEGMENT, hubPageCount, resolveHubPageSegment } from "@/core/seo/hub-pagination";
+import { hubPageCount, resolveHubPageSegment } from "@/core/seo/hub-pagination";
+import { HUB_PAGE_SEGMENT } from "@/core/seo/hub-pagination.config";
 import { LANDING_HUBS } from "@/core/seo/landing-hubs";
+import { permanentAliasRedirects } from "@/core/seo/permanent-redirects";
 import {
   DELETED_ROUTE_PATHS,
   DUPLICATE_ROUTE_PATHS,
   PERMANENT_ROUTE_ALIASES,
   RETIRED_ROUTE_PATHS,
   isRetiredRoutePath,
-  permanentAliasRedirects,
   retiredAppRouteRedirects,
 } from "@/core/seo/route-aliases";
-import { APP_LOCALES, CONTENT_LOCALES, DEFAULT_LOCALE, buildLocalePath } from "@/i18n/locale-registry";
+import { APP_LOCALES, CONTENT_LOCALES, DEFAULT_LOCALE } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 import { PUBLIC_ROUTES, isProtectedPathname } from "@/i18n/routing";
 
 const REPO_ROOT = resolve(__dirname, "../../..");
@@ -122,7 +124,7 @@ describe("permanent route aliases", () => {
   });
 
   it("emits a permanent redirect per content locale plus a locale-less entry", () => {
-    const redirects = permanentAliasRedirects();
+    const redirects = permanentAliasRedirects(PERMANENT_ROUTE_ALIASES, CONTENT_LOCALES);
     expect(redirects).toHaveLength(RETIRED_ROUTE_PATHS.length * (CONTENT_LOCALES.length + 1));
 
     for (const redirect of redirects) {

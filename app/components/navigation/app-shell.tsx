@@ -30,6 +30,7 @@ import { resolveRequestAccountState } from "@/features/auth/next/resolve-account
 import { isAgentChatAvailable } from "@/ee/agent-chat/agent-availability";
 import { RootStoreProvider } from "@/app/stores/root-store.provider";
 import { DEFAULT_LOCALE, isRoutingLocale } from "@/i18n/locale-registry";
+import { TIME_ZONE } from "@/i18n/time-zone";
 import { unwrapValidated } from "@/core/validation/validation.utils";
 import { ForbiddenError } from "@/core/errors/app-errors";
 import { type PermissionRole, rolePermits } from "@/core/base/permission.service";
@@ -119,7 +120,7 @@ export async function AppShell({ children, displayLanguage }: Props) {
   const appUser = accountAllowed ? account.user : null;
 
   return (
-    <NextIntlClientProvider locale={displayLanguage} messages={messages} timeZone="UTC">
+    <NextIntlClientProvider locale={displayLanguage} messages={messages} timeZone={TIME_ZONE}>
       <RootStoreProvider
         agentChatEnabled={isAgentChatAvailable()}
         appMode={env.APP_MODE}

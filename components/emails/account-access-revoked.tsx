@@ -38,7 +38,7 @@ export default function AccountAccessRevoked({
         <EmailButton href={href ?? FORGOT_PASSWORD_HREF}>{cta}</EmailButton>
       </EmailSection>
 
-      <EmailText className="text-sm text-default-700">{signoff}</EmailText>
+      <EmailText muted>{signoff}</EmailText>
     </EmailLayout>
   );
 }

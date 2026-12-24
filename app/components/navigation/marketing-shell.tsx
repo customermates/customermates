@@ -5,6 +5,7 @@ import type { AppMode } from "@/core/config/environment";
 
 import dynamic from "next/dynamic";
 
+import { accountStateForPath } from "./account-state-for-path";
 import { PublicScrollport } from "./public-scrollport";
 import { useMarketingAccountState } from "./use-marketing-account-state";
 import { useOnboardingIntentFromLocation } from "./use-onboarding-intent-from-location";
@@ -33,7 +34,7 @@ export function MarketingShell({ account: knownAccount, appMode, children, githu
 
   return (
     <PublicScrollport
-      accountState={accountState}
+      accountState={accountStateForPath({ accountState, pathname, isRegistered: false, isInactiveError: false })}
       appMode={appMode}
       githubStars={githubStars}
       hasValidSession={accountState !== "unauthenticated"}

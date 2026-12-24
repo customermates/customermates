@@ -3,7 +3,8 @@ import { join, relative } from "node:path";
 import postcss, { type Rule } from "postcss";
 import { describe, expect, it } from "vitest";
 
-import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, UI_DIRECTORIES, readSourceText, walkFiles } from "./walk";
+import { UI_DIRECTORIES } from "./scan-directories";
+import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, readSourceText, walkFiles } from "./walk";
 
 const MARKS = "components/ui/focus-line.ts";
 const STYLE_SHEET = "styles/globals.css";

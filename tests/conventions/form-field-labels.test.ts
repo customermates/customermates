@@ -5,7 +5,8 @@ import { describe, expect, it } from "vitest";
 
 import messages from "@/i18n/locales/en.json";
 
-import { parseSource, readSourceText, REPO_ROOT, UI_DIRECTORIES, walkFiles } from "./walk";
+import { UI_DIRECTORIES } from "./scan-directories";
+import { parseSource, readSourceText, REPO_ROOT, walkFiles } from "./walk";
 
 const FORMS_DIRECTORY = join(REPO_ROOT, "components", "forms");
 const LABEL_FROM_MESSAGES = "useResolvedFieldLabel(id, label)";

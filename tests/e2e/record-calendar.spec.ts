@@ -10,6 +10,7 @@ import { appPath } from "./app-paths";
 import { expect, test } from "./demo-seed";
 import { desktopOnly } from "./fixtures";
 import { smallTargets } from "./layout-checks";
+import { switchTabAndReturn } from "./tabs";
 
 const SALES = findSolution("sales-pipeline");
 const SALES_COMPANY_ID = SALES.companyIds.en;
@@ -171,17 +172,11 @@ test("a calendar view switches between month, week and agenda and opens a record
   expect(errors).toEqual([]);
 });
 
-/** What the browser does when the user switches to another tab and back: the page turns hidden, then visible. */
 async function returnToTab(page: Page) {
   const refreshed = page.waitForResponse((response) =>
     response.request().headers()["rsc"] === "1" && new URL(response.url()).pathname === new URL(page.url()).pathname,
   );
-  await page.evaluate(() => {
-    for (const state of ["hidden", "visible"]) {
-      Object.defineProperty(document, "visibilityState", { configurable: true, get: () => state });
-      document.dispatchEvent(new Event("visibilitychange"));
-    }
-  });
+  await switchTabAndReturn(page);
   await refreshed;
 }
 

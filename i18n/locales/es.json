@@ -908,7 +908,7 @@
         "toolLimit": "Detenida en el límite de llamadas a herramientas"
       },
       "label": "Transcripción de la ejecución",
-      "modelFallback": "El modelo predeterminado {saved} de esta clave ya no se ofrece. Esta ejecución usó {used}.",
+      "modelFallback": "El modelo {saved} ya no se ofrece. Esta ejecución usó {used}.",
       "restricted": "Solo el propietario de esta ejecución y los administradores ven sus pasos y su resultado.",
       "result": "Resultado de {name}",
       "resultFailed": "{name} no se completó",
@@ -2579,17 +2579,6 @@
         "updated": "Tarea actualizada (heredado)"
       }
     },
-    "limits": {
-      "listTooLong": "Deja como máximo {maximum, plural, one {una entrada} other {# entradas}}.",
-      "listTooShort": "Añade al menos {minimum, plural, one {una entrada} other {# entradas}}.",
-      "numberNotAbove": "Introduce un número mayor que {minimum, number}.",
-      "numberNotBelow": "Introduce un número menor que {maximum, number}.",
-      "numberTooLarge": "Introduce {maximum, number} o menos.",
-      "numberTooSmall": "Introduce {minimum, number} o más.",
-      "textTooLong": "Usa como máximo {maximum, plural, one {un carácter} other {# caracteres}}.",
-      "textTooShort": "Usa al menos {minimum, plural, one {un carácter} other {# caracteres}}.",
-      "wholeNumber": "Introduce un número entero."
-    },
     "locales": {
       "de": "Alemán",
       "en": "Inglés",
@@ -3791,9 +3780,13 @@
       "sendAs": "Enviar como",
       "sendInBackground": "Puedes seguir trabajando. Te avisaremos cuando se haya enviado el mensaje.",
       "sendMyDraft": "Enviar la mía",
+      "sendOffline": "No tienes conexión. El mensaje no se ha enviado.",
       "sendOutcomeUnknown": "Puede que se haya enviado. Revisa la conversación antes de volver a enviarlo.",
       "sendStarted": "Enviando mensaje",
       "subjectPlaceholder": "Asunto",
+      "textKept": "Tu mensaje sigue en su conversación, donde puedes editarlo.",
+      "textKeptHere": "Tu mensaje no está guardado en ningún otro sitio.",
+      "textRestored": "Tu mensaje está de nuevo en el campo de mensaje.",
       "toLabel": "Para",
       "typeMessage": "Escribe un mensaje...",
       "unnamed": "Sin nombre",
@@ -7101,6 +7094,18 @@
   "UserSettingsForm": {
     "displayLanguageHint": "Define el idioma de la interfaz: etiquetas, botones, etc.",
     "formattingLocaleHint": "Define el formato de los números, las fechas y las monedas."
+  },
+  "Validation": {
+    "numberNotAbove": "Introduce un número mayor que {min, number}.",
+    "numberNotBelow": "Introduce un número menor que {max, number}.",
+    "numberTooLarge": "Introduce {max, number} o menos.",
+    "numberTooSmall": "Introduce {min, number} o más.",
+    "textLength": "Usa exactamente {length, plural, one {un carácter} other {# caracteres}}.",
+    "textTooLong": "Usa como máximo {max, plural, one {un carácter} other {# caracteres}}.",
+    "textTooShort": "Usa al menos {min, plural, one {un carácter} other {# caracteres}}.",
+    "tooFewEntries": "Añade al menos {min, plural, one {una entrada} other {# entradas}}.",
+    "tooManyEntries": "Deja como máximo {max, plural, one {una entrada} other {# entradas}}.",
+    "wholeNumberExpected": "Introduce un número entero."
   },
   "VerifyEmail": {
     "expiry": "El código es válido durante {minutes} minutos. Introdúcelo en el navegador donde te registraste.",

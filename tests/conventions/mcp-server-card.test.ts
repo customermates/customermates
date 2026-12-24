@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
+import { resolveDerivedToken } from "@/core/content/derived-tokens";
 import { buildMcpServerCard } from "@/features/mcp-tools/server-card";
 import {
   MCP_GET_STARTED_PROMPT_INFO,
@@ -47,11 +48,14 @@ describe("public MCP server card", () => {
     });
   });
 
-  it("keeps the checked-in public card current with every registered tool", async () => {
-    const { ALL_MCP_TOOLS } = await import("@/features/mcp-tools/tool-registry");
+  it("keeps the checked-in public card current with every tool the cloud offers", async () => {
+    const { ALL_MCP_TOOLS, cloudMcpTools, countMcpTools } = await import("@/features/mcp-tools/tool-registry");
     const stored = JSON.parse(readFileSync(join(REPO_ROOT, "public/.well-known/mcp/server-card.json"), "utf8"));
 
-    expect(stored, "Public metadata drifted; run yarn mcp:generate-card").toEqual(buildMcpServerCard(ALL_MCP_TOOLS));
+    expect(countMcpTools(stored.tools)).toBe(Number(resolveDerivedToken("mcp.tools.cloud")));
+    expect(stored, "Public metadata drifted; run yarn mcp:generate-card").toEqual(
+      buildMcpServerCard(cloudMcpTools(ALL_MCP_TOOLS)),
+    );
   }, 120_000);
 
   it("keeps the registry manifest on the same remote endpoint and icon as the server", () => {

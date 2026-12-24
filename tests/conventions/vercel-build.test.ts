@@ -1,9 +1,15 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { REPO_ROOT } from "./walk";
+
+vi.mock("dotenv/config", () => ({}));
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 describe("Vercel build safety", () => {
   it("rebuilds a preview database only after a recorded failed migration, over the direct endpoint", () => {
@@ -106,8 +112,28 @@ describe("Vercel build safety", () => {
   it("keeps migration connection configuration provider-neutral", () => {
     const prismaConfig = readFileSync(join(REPO_ROOT, "prisma.config.ts"), "utf8");
 
-    expect(prismaConfig).toContain('process.env.DIRECT_URL?.trim() || env("DATABASE_URL")');
+    expect(prismaConfig).toContain("process.env.DIRECT_URL?.trim() || process.env.DATABASE_URL?.trim()");
     expect(prismaConfig).not.toContain("DATABASE_URL_UNPOOLED");
+  });
+
+  it.each([
+    ["no address", {}, undefined],
+    ["the address of the app", { DATABASE_URL: "postgresql://app" }, { url: "postgresql://app" }],
+    [
+      "the direct address before the one of the app",
+      { DATABASE_URL: "postgresql://app", DIRECT_URL: "postgresql://direct" },
+      { url: "postgresql://direct" },
+    ],
+    ["empty addresses", { DATABASE_URL: " ", DIRECT_URL: "" }, undefined],
+  ])("gives Prisma a database only when there is one, so the client is generated without: %s", async (_, set, datasource) => {
+    vi.resetModules();
+    vi.stubEnv("DATABASE_URL", undefined);
+    vi.stubEnv("DIRECT_URL", undefined);
+    for (const [name, value] of Object.entries(set)) vi.stubEnv(name, value);
+
+    const { default: config } = await import("../../prisma.config");
+
+    expect(config.datasource).toEqual(datasource);
   });
 
   it("uses the same safe build command for every Vercel deployment", () => {

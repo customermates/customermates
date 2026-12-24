@@ -1,5 +1,5 @@
 import { WORKSPACE_LANDING_PATH, absoluteWorkspaceUrl } from "@/core/navigation/workspace-paths";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 
 export function workspaceReturnUrl(
   baseUrl: string,

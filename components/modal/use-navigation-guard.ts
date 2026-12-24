@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 import type { BaseFormStore } from "@/core/base/base-form.store";
 
-import { stripLocalePrefix } from "@/i18n/locale-registry";
+import { stripLocalePrefix } from "@/i18n/locale-paths";
 import { useRouter } from "@/i18n/navigation";
 import { useRootStore } from "@/core/stores/root-store.provider";
 

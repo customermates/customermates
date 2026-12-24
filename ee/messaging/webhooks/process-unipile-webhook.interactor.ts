@@ -8,7 +8,8 @@ import { WEBHOOK_REPROCESS_MAX_ATTEMPTS, type WebhookEventRepo } from "./webhook
 import type { UnipileWebhookEnvelope } from "../unipile.schema";
 
 import { UnipileWebhookEnvelopeSchema } from "../unipile.schema";
-import { DeferredWebhookError, UnmappableWebhookPayloadError } from "@/core/errors/app-errors";
+import { DeferredWebhookError } from "@/core/errors/deferred-webhook-error";
+import { UnmappableWebhookPayloadError } from "@/core/errors/unmappable-webhook-payload-error";
 import {
   isUnipileDisconnectedAccount,
   isUnipileProviderUnprocessable,

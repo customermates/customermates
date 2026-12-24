@@ -34,10 +34,7 @@ vi.mock("next-intl", () => ({
 }));
 vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams() }));
 vi.mock("@/app/stores/entry-store.provider", () => ({
-  useEntryStore: () => ({ appMode: "cloud", signInStore: authStore }),
-}));
-vi.mock("@/core/stores/root-store.provider", () => ({
-  useRootStore: () => ({ appMode: "cloud", signUpStore: authStore }),
+  useEntryStore: () => ({ appMode: "cloud", signInStore: authStore, signUpStore: authStore }),
 }));
 vi.mock("@/components/shared/app-image", () => ({ AppImage: () => null }));
 vi.mock("@/components/forms/form-context", () => ({ AppForm: passthrough }));
@@ -53,9 +50,10 @@ vi.mock("@/components/shared/alert", () => ({ Alert: passthrough }));
 vi.mock("@/components/shared/reveal", () => ({ Reveal: passthrough }));
 vi.mock("@/components/ui/separator", () => ({ Separator: () => null }));
 vi.mock("@/app/[locale]/(public)/auth/social-error-toast", () => ({ SocialErrorToast: () => null }));
+vi.mock("../../../use-move-on-when-signed-in", () => ({ useMoveOnWhenSignedIn: () => undefined }));
 
 import { SignInForm } from "../sign-in-form";
-import { SignUpForm } from "@/app/[locale]/(public)/auth/signup/sign-up-form";
+import { SignUpForm } from "../../signup/sign-up-form";
 
 const socialProviders = { google: false, microsoft: false };
 const inviterName = "Invite Admin";

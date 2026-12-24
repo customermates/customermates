@@ -33,7 +33,7 @@ export default function NewUserNotification({ user, provider, signup, company, u
       ))}
 
       {usersHref ? (
-        <EmailText className="mt-6">
+        <EmailText>
           <EmailLink href={usersHref}>{usersHref}</EmailLink>
         </EmailText>
       ) : null}

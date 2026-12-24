@@ -16,7 +16,7 @@ describe("deployment skew", () => {
   it("recognizes a code chunk of the previous deployment that the new one no longer serves", () => {
     const webpack = Object.assign(
       new Error(
-        "Loading chunk 8065 failed.\n(error: https://customermates.com/_next/static/chunks/8065-f4904e725ec685ec.js)",
+        "Loading chunk 8065 failed.\n(error: https://example.com/_next/static/chunks/8065-f4904e725ec685ec.js)",
       ),
       { name: "ChunkLoadError" },
     );
@@ -31,8 +31,8 @@ describe("deployment skew", () => {
   });
 
   it("recognizes the previous deployment's webpack runtime requiring a module the new chunks do not define", () => {
-    const runtime = "https://customermates.com/_next/static/chunks/webpack-9aa8008e3f7c251c.js";
-    const page = "https://customermates.com/_next/static/chunks/app/settings/page-8315f6165089b5ba.js";
+    const runtime = "https://example.com/_next/static/chunks/webpack-9aa8008e3f7c251c.js";
+    const page = "https://example.com/_next/static/chunks/app/settings/page-8315f6165089b5ba.js";
     const chrome = Object.assign(new TypeError("Cannot read properties of undefined (reading 'call')"), {
       stack: `TypeError: Cannot read properties of undefined (reading 'call')\n    at b (${runtime}:1:161)\n    at 9408 (${page}:1:443)`,
     });

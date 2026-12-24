@@ -40,7 +40,7 @@ export default function AccountsRemovedNotice({
         <EmailButton href={href}>{cta}</EmailButton>
       </EmailSection>
 
-      <EmailText className="whitespace-pre-line">{signoff}</EmailText>
+      <EmailText preLine>{signoff}</EmailText>
     </EmailLayout>
   );
 }

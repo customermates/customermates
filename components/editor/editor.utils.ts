@@ -95,6 +95,18 @@ function normalizeCheckboxItem(tokens: MdToken[], item: ListItemSpan, converted:
   }
 }
 
+function keepBlankAfterEmptyCheckbox(state: MdState) {
+  for (const span of collectListSpans(state.tokens)) {
+    const items = span.items.map((item) => {
+      const text = state.tokens[item.open + 2];
+      return { ...item, text, carriesCheckbox: /^\[[ xX]\]( |$)/.test(text.content) };
+    });
+    if (!isRepresentableTaskList(state.tokens, { ...span, items })) continue;
+
+    for (const { text } of items) if (text.content.length === 3) text.content += " ";
+  }
+}
+
 function rewriteTaskListTokens(state: MdState) {
   for (const span of collectListSpans(state.tokens)) {
     const converted = isRepresentableTaskList(state.tokens, span);
@@ -139,6 +151,7 @@ function wrapTableCellContentInParagraphs(state: MdState) {
 
 function createMarkdownParser() {
   const md = markdownit({ html: false }).use(taskListsPlugin);
+  md.core.ruler.before("github-task-lists", "keep_blank_after_empty_checkbox", keepBlankAfterEmptyCheckbox);
   md.core.ruler.push("rewrite_task_list_tokens", rewriteTaskListTokens);
   md.core.ruler.push("wrap_table_cell_content", wrapTableCellContentInParagraphs);
 
@@ -190,6 +203,12 @@ export function parseMarkdownToJSON(markdown: string): object {
   return doc.toJSON();
 }
 
+function beginsNewLine(parent: Node, breakIndex: number): boolean {
+  return parent.content.content
+    .slice(breakIndex + 1)
+    .some((node) => (node.isText ? node.text?.trim() : node.type.name !== "hardBreak"));
+}
+
 const markdownSerializer = new MarkdownSerializer(
   {
     blockquote: (state, node) => {
@@ -234,8 +253,8 @@ const markdownSerializer = new MarkdownSerializer(
       state.renderInline(node);
       state.closeBlock(node);
     },
-    hardBreak: (state) => {
-      state.write("\\\n");
+    hardBreak: (state, _node, parent, index) => {
+      if (beginsNewLine(parent, index)) state.write(parent.type.name === "heading" ? " " : "\\\n");
     },
     text: (state, node) => {
       state.text(node.text ?? "");
@@ -306,6 +325,7 @@ const markdownSerializer = new MarkdownSerializer(
       close: (_state, mark) => `](${mark.attrs.href as string})`,
     },
   },
+  { hardBreakNodeName: "hardBreak" },
 );
 
 export function serializeJSONToMarkdown(json: object): string {
@@ -346,12 +366,13 @@ export function hasMarkdownBlockStructure(json: object): boolean {
 function visibleContent(node: Node): unknown[] {
   const parts: unknown[] = [];
 
-  node.forEach((child) => {
+  node.forEach((child, _offset, index) => {
     if (child.isText) {
       const marks = child.marks.map((mark) => mark.type.name).join(" ");
       for (const word of child.text?.split(/\s+/u) ?? []) if (word) parts.push([word, marks]);
       return;
     }
+    if (child.type.name === "hardBreak" && !beginsNewLine(node, index)) return;
 
     const content = visibleContent(child);
     if (child.type.name !== "paragraph") parts.push([child.type.name, child.attrs, content]);

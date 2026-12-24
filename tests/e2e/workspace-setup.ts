@@ -48,12 +48,13 @@ export async function completeSetupStepInDatabase(page: Page) {
   const client = new Client({ connectionString: localE2eEnvironment().databaseUrl });
   await client.connect();
   try {
+    // Saving the choice of the job opens the step again; the page starts the setup only once that is done.
     await expect
       .poll(
         async () =>
           (
             await client.query(
-              'SELECT 1 FROM "CompanyFunnelEvent" e WHERE e.type=\'jobSelected\' AND e."companyId"=COALESCE((SELECT id FROM "Company" WHERE slug=$2),(SELECT a."companyId" FROM "AuthSession" s JOIN "AuthUser" a ON a.id=s."userId" WHERE s.token=$1)) LIMIT 1',
+              'SELECT 1 FROM "WorkspaceSetup" w WHERE w."companyId"=COALESCE((SELECT id FROM "Company" WHERE slug=$2),(SELECT a."companyId" FROM "AuthSession" s JOIN "AuthUser" a ON a.id=s."userId" WHERE s.token=$1))',
               [token, slugInUrl(page.url())],
             )
           ).rowCount,

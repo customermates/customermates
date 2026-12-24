@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { LATEST_PROTOCOL_VERSION } from "@modelcontextprotocol/sdk/types.js";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
@@ -71,6 +74,7 @@ import {
   ACCOUNT_TOOL_CALLS_PER_MINUTE,
   ANONYMOUS_DISCOVERY_MESSAGES_PER_MINUTE,
   createMcpRoute,
+  PUBLIC_DISCOVERY_METHODS,
   readMcpToolCall,
 } from "../mcp-route-utils";
 
@@ -759,6 +763,17 @@ describe("anonymous MCP discovery", () => {
     expect(apiKeys.authorize).not.toHaveBeenCalled();
     expect(executed).not.toHaveBeenCalled();
   });
+
+  it.each(["server.json", "server.directory.json"])(
+    "names in %s every request it serves without a sign-in, so not server/discover, which it only declines",
+    (file) => {
+      const manifest = JSON.parse(readFileSync(join(process.cwd(), file), "utf8"));
+
+      expect(
+        manifest._meta["io.modelcontextprotocol.registry/publisher-provided"].authentication.anonymousDiscovery,
+      ).toEqual([...PUBLIC_DISCOVERY_METHODS].filter((method) => method !== "server/discover"));
+    },
+  );
 
   it.each([
     ["a tool call", { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "discoverable", arguments: {} } }],

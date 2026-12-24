@@ -16,6 +16,8 @@ test("public discovery matches the authenticated MCP definitions without grantin
   expect(card.authentication).toEqual({ required: true, schemes: ["oauth2", "apiKey"] });
   expect(card.tools.length).toBeGreaterThan(0);
   expect(card.tools.every((tool: Record<string, unknown>) => !("execute" in tool))).toBe(true);
+  // The card lists what the cloud offers; only a self-hosted server with an address service adds the address search.
+  const listed = (tools: { name: string }[]) => tools.filter(({ name }) => name !== "lookup_address");
 
   const anonymous = new Client({ name: "anonymous-discovery", version: "1.0.0" });
   try {
@@ -23,7 +25,7 @@ test("public discovery matches the authenticated MCP definitions without grantin
     expect(anonymous.getServerVersion()).toEqual(card.serverInfo);
     const { tools } = await anonymous.listTools();
     expect(tools.length).toBeGreaterThan(0);
-    for (const tool of tools) expect(card.tools.find((definition: { name: string }) => definition.name === tool.name)).toEqual(tool);
+    for (const tool of listed(tools)) expect(card.tools.find((definition: { name: string }) => definition.name === tool.name)).toEqual(tool);
   } finally {
     await anonymous.close();
   }
@@ -50,7 +52,7 @@ test("public discovery matches the authenticated MCP definitions without grantin
     );
     expect(client.getServerVersion()).toEqual(card.serverInfo);
     const { tools } = await client.listTools();
-    for (const tool of tools) expect(card.tools.find((definition: { name: string }) => definition.name === tool.name)).toEqual(tool);
+    for (const tool of listed(tools)) expect(card.tools.find((definition: { name: string }) => definition.name === tool.name)).toEqual(tool);
     expect((await client.listPrompts()).prompts).toEqual(card.prompts);
   } finally {
     await client.close();

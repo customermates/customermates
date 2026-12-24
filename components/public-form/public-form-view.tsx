@@ -11,6 +11,7 @@ import { useState } from "react";
 import { CircleCheck, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { focusFirstInvalidField } from "@/components/forms/focus-first-invalid-field";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { CenteredCardPage } from "@/components/shared/centered-card-page";
 import { Button } from "@/components/ui/button";
@@ -115,7 +116,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
 
   const locked = sending || (!onSubmit && !demo);
 
-  const submit = async () => {
+  const submit = async (answers: HTMLFormElement) => {
     if (locked) return;
     const missing = missingFormValues(form, values, { email, consent });
     setErrors(missing);
@@ -145,8 +146,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
         if (result.redirectUrl) leave(result.redirectUrl, embedded);
       } else if (result.status === "invalid") {
         setErrors(result.errors);
-        const first = Object.keys(result.errors)[0];
-        if (first) focusAnswer(first);
+        focusFirstInvalidField(answers);
       } else setPhase({ kind: "blocked" });
     } catch (error) {
       captureApplicationError(error);
@@ -252,7 +252,8 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
             className="flex flex-col gap-5"
             onSubmit={(event) => {
               event.preventDefault();
-              runUserAction(() => submit());
+              const answers = event.currentTarget;
+              runUserAction(() => submit(answers));
             }}
           >
             {errorKeys.length > 0 ? (

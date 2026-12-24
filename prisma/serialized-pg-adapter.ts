@@ -1,5 +1,7 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 
+import { withExplicitSslMode } from "@/core/utils/connection-string";
+
 type Driver = Awaited<ReturnType<PrismaPg["connect"]>>;
 type Transaction = Awaited<ReturnType<Driver["startTransaction"]>>;
 
@@ -19,7 +21,7 @@ export function serializeTransaction(transaction: Transaction): Transaction {
 }
 
 export function serializedPgAdapter(connectionString: string) {
-  const factory = new PrismaPg({ connectionString });
+  const factory = new PrismaPg({ connectionString: withExplicitSslMode(connectionString) });
   const connect = factory.connect.bind(factory);
   factory.connect = async () => {
     const driver = await connect();

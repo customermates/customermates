@@ -1,6 +1,7 @@
 import { errorDigest } from "@/core/errors/error-digest";
 import { errorReportingEnabled } from "@/core/errors/reporting-provider";
 import { isReportableError } from "@/core/errors/reportable-error";
+import { MINUTE_MS } from "@/core/utils/date";
 
 import { errorReport } from "./error-report";
 import { createErrorQueue } from "./error-queue";
@@ -8,7 +9,7 @@ import type { CaptureContext } from "./capture-context";
 import type { ErrorReport } from "./error-report";
 
 const reported = new WeakSet<object>();
-const queue = createErrorQueue(publishBrowserError, 60_000);
+const queue = createErrorQueue(publishBrowserError, MINUTE_MS);
 
 export async function publishBrowserError(report: ErrorReport): Promise<void> {
   const response = await fetch("/api/observability/errors", {

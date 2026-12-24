@@ -1,29 +1,17 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
 import type { ReactElement } from "react";
 
-const mockEnv = vi.hoisted(() => ({
-  NODE_ENV: "production" as "production" | "test",
-  RESEND_API_KEY: "test-key" as string | undefined,
-  RESEND_OPERATOR_EMAIL: "mail@customermates.com",
-}));
-const resendSend = vi.hoisted(() => vi.fn());
-const resendConstructor = vi.hoisted(() => vi.fn());
+import type { MailTransport, MailTransportResult, OutgoingMail } from "../mail-transport";
+
+const mockEnv = vi.hoisted(() => ({ RESEND_OPERATOR_EMAIL: "" }));
 const captureException = vi.hoisted(() => vi.fn());
 
 vi.mock("@/env", () => ({ env: mockEnv }));
 vi.mock("@/core/observability/server", () => ({ captureException }));
-vi.mock("resend", () => ({
-  Resend: class {
-    emails = { send: resendSend };
 
-    constructor(apiKey: string) {
-      resendConstructor(apiKey);
-    }
-  },
-}));
-
-import { EMAIL_SEND_TIMEOUT_MS, EmailService, SENDER_NOT_CONFIGURED_MESSAGE } from "../email.service";
+import { SUPPORT_EMAIL } from "@/core/config/brand";
+import { EmailService, senderNamed, SENDER_NOT_CONFIGURED_MESSAGE } from "../email.service";
 
 const email: Parameters<EmailService["send"]>[0] = {
   to: "recipient@example.com",
@@ -31,33 +19,82 @@ const email: Parameters<EmailService["send"]>[0] = {
   react: createElement("div", null, "Legal update") as unknown as ReactElement<Record<string, unknown>>,
 };
 
+function transportThatAnswers(result: MailTransportResult = { ok: true }, kind: MailTransport["kind"] = "resend") {
+  const send = vi.fn((_mail: OutgoingMail) => Promise.resolve(result));
+  return { kind, send };
+}
+
 describe("EmailService", () => {
+  let consoleLog: ReturnType<typeof vi.spyOn>;
+
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.useRealTimers();
-    mockEnv.NODE_ENV = "production";
-    mockEnv.RESEND_API_KEY = "test-key";
-    mockEnv.RESEND_OPERATOR_EMAIL = "mail@customermates.com";
+    mockEnv.RESEND_OPERATOR_EMAIL = SUPPORT_EMAIL;
+    consoleLog = vi.spyOn(console, "log").mockImplementation(() => {});
   });
 
-  it("writes an unsent confirmation code with its address to the app log for the operator", () => {
-    const consoleLog = vi.spyOn(console, "log").mockImplementation(() => {});
+  afterEach(() => consoleLog.mockRestore());
 
-    new EmailService().logUnsentConfirmationCode({ to: "max@example.com", code: "482913", minutes: 15 });
+  it("writes an unsent confirmation code with its address to the app log for the operator", () => {
+    new EmailService(null).logUnsentConfirmationCode({ to: "max@example.com", code: "482913", minutes: 15 });
 
     expect(consoleLog).toHaveBeenCalledExactlyOnceWith(
       "[EmailService] No RESEND_API_KEY is set, so no email goes out. Confirmation code for max@example.com: 482913",
       { validForMinutes: 15 },
     );
-    expect(resendSend).not.toHaveBeenCalled();
-    consoleLog.mockRestore();
   });
 
-  it("logs the kind and the recipient domain, never the subject, when a mail with a private subject is rejected", async () => {
-    const consoleLog = vi.spyOn(console, "log").mockImplementation(() => {});
-    resendSend.mockResolvedValue({ data: null, error: { name: "validation_error", message: "Invalid sender" } });
+  it("hands the mail to the transport with our own sender", async () => {
+    const transport = transportThatAnswers();
 
-    const sent = await new EmailService().send({
+    await expect(new EmailService(transport).send(email)).resolves.toBe(true);
+    expect(transport.send).toHaveBeenCalledExactlyOnceWith({
+      ...email,
+      from: `Customermates <${SUPPORT_EMAIL}>`,
+      replyTo: undefined,
+      deduplicationKey: undefined,
+    });
+    expect(consoleLog).not.toHaveBeenCalled();
+  });
+
+  it("passes on a sender of its own, the address for answers and the key against a second delivery", async () => {
+    const transport = transportThatAnswers();
+    const more = {
+      from: senderNamed("Mia Wagner"),
+      replyTo: "mia@example.com",
+      deduplicationKey: "company-invite/abc",
+    };
+
+    await expect(new EmailService(transport).send({ ...email, ...more })).resolves.toBe(true);
+    expect(transport.send).toHaveBeenCalledExactlyOnceWith({ ...email, ...more });
+    expect(more.from).toBe(`"Mia Wagner" <${SUPPORT_EMAIL}>`);
+  });
+
+  it("returns false and logs the reason when the mail is refused", async () => {
+    const transport = transportThatAnswers({
+      ok: false,
+      failure: { name: "invalid_api_Key", message: "API key is invalid" },
+    });
+
+    await expect(new EmailService(transport).send(email)).resolves.toBe(false);
+    expect(consoleLog).toHaveBeenCalledExactlyOnceWith("[EmailService] Email not sent", {
+      subject: "Legal update",
+      recipientDomain: "example.com",
+      reason: "invalid_api_Key: API key is invalid",
+    });
+    expect(captureException).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ message: "Resend rejected an email: invalid_api_Key" }),
+      { extra: { subject: "Legal update", recipientDomain: "example.com" } },
+    );
+  });
+
+  it("logs the kind and the recipient domain, never the subject, when a mail with a private subject is refused", async () => {
+    const transport = transportThatAnswers({
+      ok: false,
+      failure: { name: "validation_error", message: "Invalid sender" },
+    });
+
+    const sent = await new EmailService(transport).send({
       ...email,
       subject: "402179 is your Customermates confirmation code",
       kind: "verification-code",
@@ -74,17 +111,16 @@ describe("EmailService", () => {
       extra: { kind: "verification-code", recipientDomain: "example.com" },
     });
     expect(JSON.stringify([consoleLog.mock.calls, captureException.mock.calls])).not.toContain("402179");
-    consoleLog.mockRestore();
   });
 
   it("does not call the provider without a sender address, reports the missing variable once and fails the send", async () => {
-    const consoleLog = vi.spyOn(console, "log").mockImplementation(() => {});
+    const transport = transportThatAnswers();
     mockEnv.RESEND_OPERATOR_EMAIL = "";
 
-    await expect(new EmailService().send(email)).resolves.toBe(false);
-    await expect(new EmailService().send(email)).resolves.toBe(false);
+    await expect(new EmailService(transport).send(email)).resolves.toBe(false);
+    await expect(new EmailService(transport).send(email)).resolves.toBe(false);
 
-    expect(resendSend).not.toHaveBeenCalled();
+    expect(transport.send).not.toHaveBeenCalled();
     expect(SENDER_NOT_CONFIGURED_MESSAGE).toContain("RESEND_OPERATOR_EMAIL");
     expect(captureException).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({ message: SENDER_NOT_CONFIGURED_MESSAGE }),
@@ -94,109 +130,29 @@ describe("EmailService", () => {
       recipientDomain: "example.com",
       reason: SENDER_NOT_CONFIGURED_MESSAGE,
     });
-    consoleLog.mockRestore();
   });
 
-  it("returns true when the provider accepts the email without exposing provider metadata", async () => {
-    vi.useFakeTimers();
-    resendSend.mockResolvedValue({ data: { id: "message-123" }, error: null });
+  it("only writes mails to the log without a sender address", async () => {
+    const transport = transportThatAnswers({ ok: true }, "log");
+    mockEnv.RESEND_OPERATOR_EMAIL = "";
 
-    await expect(new EmailService().send(email)).resolves.toBe(true);
-    expect(vi.getTimerCount()).toBe(0);
-    expect(resendConstructor).toHaveBeenCalledWith("test-key");
-    expect(resendSend).toHaveBeenCalledWith(
-      expect.objectContaining({
-        from: "Customermates <mail@customermates.com>",
-        react: email.react,
-        subject: email.subject,
-        to: email.to,
-      }),
-      undefined,
-    );
+    await expect(new EmailService(transport).send(email)).resolves.toBe(true);
+    expect(transport.send).toHaveBeenCalledOnce();
   });
 
-  it("sends the deduplication key as Resend's Idempotency-Key, so sending again does not deliver twice", async () => {
-    resendSend.mockResolvedValue({ data: { id: "message-123" }, error: null });
-
-    await expect(new EmailService().send({ ...email, deduplicationKey: "company-invite/abc" })).resolves.toBe(true);
-    expect(resendSend).toHaveBeenCalledWith(expect.objectContaining({ to: email.to }), {
-      headers: { "Idempotency-Key": "company-invite/abc" },
-    });
-  });
-
-  it("returns false and logs the reason when the provider rejects the email", async () => {
-    const consoleLog = vi.spyOn(console, "log").mockImplementation(() => {});
-    resendSend.mockResolvedValue({
-      data: null,
-      error: { name: "invalid_api_Key", message: "API key is invalid" },
-    });
-
-    await expect(new EmailService().send(email)).resolves.toBe(false);
-    expect(consoleLog).toHaveBeenCalledExactlyOnceWith("[EmailService] Email not sent", {
-      subject: "Legal update",
-      recipientDomain: "example.com",
-      reason: "invalid_api_Key: API key is invalid",
-    });
-    consoleLog.mockRestore();
-  });
-
-  it("gives up and logs when the provider does not answer in time", async () => {
-    vi.useFakeTimers();
-    const consoleLog = vi.spyOn(console, "log").mockImplementation(() => {});
-    resendSend.mockReturnValue(new Promise(() => {}));
-
-    const sent = new EmailService().send(email);
-    await vi.advanceTimersByTimeAsync(EMAIL_SEND_TIMEOUT_MS);
-
-    await expect(sent).resolves.toBe(false);
-    expect(consoleLog).toHaveBeenCalledExactlyOnceWith("[EmailService] Email not sent", {
-      subject: "Legal update",
-      recipientDomain: "example.com",
-      reason: `timeout: no answer within ${EMAIL_SEND_TIMEOUT_MS} ms`,
-    });
-    expect(vi.getTimerCount()).toBe(0);
-    consoleLog.mockRestore();
-  });
-
-  it("does not require a provider message ID", async () => {
-    resendSend.mockResolvedValue({ data: {}, error: null });
-
-    await expect(new EmailService().send(email)).resolves.toBe(true);
-  });
-
-  it("returns simulated acceptance locally without calling Resend", async () => {
-    mockEnv.NODE_ENV = "test";
-    const consoleSpy = vi.spyOn(console, "log").mockImplementation(() => {});
-
-    await expect(new EmailService().send(email)).resolves.toBe(true);
-    expect(resendSend).not.toHaveBeenCalled();
-    consoleSpy.mockRestore();
-  });
-
-  it("fails closed in production when the Resend API key is absent", async () => {
-    mockEnv.RESEND_API_KEY = undefined;
-
-    await expect(new EmailService().send(email)).rejects.toThrow("RESEND_API_KEY is not configured");
-    expect(resendSend).not.toHaveBeenCalled();
+  it("fails closed when no transport is configured", async () => {
+    await expect(new EmailService(null).send(email)).rejects.toThrow("RESEND_API_KEY is not configured");
   });
 
   it("says whether a mail provider is configured, so callers that can do without mail need not try", () => {
-    expect(new EmailService().isConfigured()).toBe(true);
-
-    mockEnv.RESEND_API_KEY = undefined;
-    expect(new EmailService().isConfigured()).toBe(false);
-
-    mockEnv.RESEND_API_KEY = "";
-    expect(new EmailService().isConfigured()).toBe(false);
-
-    mockEnv.NODE_ENV = "test";
-    expect(new EmailService().isConfigured()).toBe(true);
+    expect(new EmailService(transportThatAnswers()).isConfigured()).toBe(true);
+    expect(new EmailService(null).isConfigured()).toBe(false);
   });
 
-  it("preserves unexpected provider exceptions", async () => {
+  it("preserves unexpected exceptions of the transport", async () => {
     const failure = new TypeError("email rendering failed");
-    resendSend.mockRejectedValue(failure);
+    const transport = { kind: "resend" as const, send: () => Promise.reject(failure) };
 
-    await expect(new EmailService().send(email)).rejects.toBe(failure);
+    await expect(new EmailService(transport).send(email)).rejects.toBe(failure);
   });
 });

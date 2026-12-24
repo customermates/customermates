@@ -3,7 +3,15 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "authentication": {
-        "anonymousDiscovery": ["initialize", "tools/list"],
+        "anonymousDiscovery": [
+          "initialize",
+          "notifications/initialized",
+          "ping",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources/templates/list"
+        ],
         "documentation": "https://customermates.com/en/docs/mcp",
         "methods": ["OAuth", "API key"]
       },

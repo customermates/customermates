@@ -18,7 +18,7 @@ import { buildEmailMessage } from "../../unipile.mappers";
 import { UnipileEmailSchema, type UnipileEmail } from "../../unipile.schema";
 import { isUnipileTransientError } from "../../messaging.service";
 import { UnipileRequestError } from "../../unipile-request-error";
-import { UnmappableWebhookPayloadError } from "@/core/errors/app-errors";
+import { UnmappableWebhookPayloadError } from "@/core/errors/unmappable-webhook-payload-error";
 
 export const EMAIL_BODY_FETCH_TIMEOUT_MS = 15_000;
 

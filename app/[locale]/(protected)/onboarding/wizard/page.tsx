@@ -2,7 +2,7 @@ import { Status } from "@/generated/prisma";
 import { redirect } from "next/navigation";
 import { appRedirectHref } from "@/features/auth/next/app-redirect";
 import { workspaceLocalePath } from "@/core/navigation/workspace-paths";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 import { getLocale } from "next-intl/server";
 
 import { OnboardingWizard } from "./components/onboarding-wizard";

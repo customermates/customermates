@@ -21,6 +21,11 @@ import { reportApplicationError } from "@/core/errors/report-application-error";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { onboardingIntentFromPath, pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
 
+function isOwnAddress(href: string): boolean {
+  const { origin } = window.location;
+  return URL.canParse(href, origin) && new URL(href, origin).origin === origin;
+}
+
 export class SignInStore extends BaseFormStore<EmailSignInData> {
   showPassword = false;
   readonly methods = new AuthMethodState();
@@ -70,6 +75,11 @@ export class SignInStore extends BaseFormStore<EmailSignInData> {
     );
     this.entryRequest = request;
   };
+
+  get destination(): string {
+    const { callbackURL } = this.form;
+    return callbackURL && isOwnAddress(callbackURL) ? callbackURL : "/";
+  }
 
   requestMagicLink = async () => {
     if (this.isLoading) return;

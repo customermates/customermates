@@ -2,6 +2,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 
 import { CONNECT_AGENT_PAGE_MESSAGES, pickMessages } from "@/i18n/message-scopes";
+import { TIME_ZONE } from "@/i18n/time-zone";
 
 type Props = {
   children: React.ReactNode;
@@ -16,7 +17,7 @@ export default async function ConnectAgentLayout({ children, params }: Props) {
     <NextIntlClientProvider
       locale={locale}
       messages={pickMessages(await getMessages(), CONNECT_AGENT_PAGE_MESSAGES)}
-      timeZone="UTC"
+      timeZone={TIME_ZONE}
     >
       {children}
     </NextIntlClientProvider>

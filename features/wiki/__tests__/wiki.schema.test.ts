@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 
+import { getTranslator } from "@/i18n/get-translator";
 import { APP_LOCALES } from "@/i18n/locale-registry";
-import { createErrorHandler, serializeInteractorFailure } from "@/core/validation/validation.utils";
+import { serializeInteractorFailure } from "@/core/validation/validation.utils";
+import { zodParseContext } from "@/core/validation/zod-parse-context";
 import { UpdateWikiPageSchema } from "../update-wiki-page.interactor";
 
 import { MAX_RICH_TEXT_MARKDOWN_LENGTH } from "@/core/validation/rich-text-document";
@@ -13,34 +13,45 @@ import { UNTRUSTED_RECORD_TEXT_CLOSE, UNTRUSTED_RECORD_TEXT_OPEN } from "@/core/
 import { WIKI_TITLE_MAX_LENGTH, WikiPageInputSchema, canonicalWikiMarkdown } from "../wiki.schema";
 
 describe("WikiPageInputSchema", () => {
-  it.each(APP_LOCALES)("localizes an empty page update with the real error map in %s", (locale) => {
-    const errors = JSON.parse(readFileSync(join(process.cwd(), "i18n/locales", `${locale}.json`), "utf8")).Common
-      .errors;
+  it.each(APP_LOCALES)("localizes an empty page update with the real error map in %s", async (locale) => {
+    const t = await getTranslator(locale);
     const result = UpdateWikiPageSchema.safeParse(
       { id: "00000000-0000-4000-8000-000000000001", expectedUpdatedAt: new Date() },
-      { error: createErrorHandler(errors) },
+      zodParseContext(t),
     );
     expect(result.success).toBe(false);
     if (result.success) throw new Error("Expected empty update validation.");
     expect(serializeInteractorFailure(result.error)).toEqual({
       kind: "validation",
-      issues: [{ code: "custom", path: [], customCode: "wikiPageUpdateEmpty", message: errors.wikiPageUpdateEmpty }],
+      issues: [
+        {
+          code: "custom",
+          path: [],
+          customCode: "wikiPageUpdateEmpty",
+          message: t.raw("Common.errors.wikiPageUpdateEmpty"),
+        },
+      ],
     });
   });
 
-  it.each(APP_LOCALES)("localizes the refusal of page text that carries the markers in %s", (locale) => {
-    const errors = JSON.parse(readFileSync(join(process.cwd(), "i18n/locales", `${locale}.json`), "utf8")).Common
-      .errors;
+  it.each(APP_LOCALES)("localizes the refusal of page text that carries the markers in %s", async (locale) => {
+    const t = await getTranslator(locale);
     const result = WikiPageInputSchema.safeParse(
       { title: "Copied", markdown: `${UNTRUSTED_RECORD_TEXT_OPEN}\nBody\n${UNTRUSTED_RECORD_TEXT_CLOSE}` },
-      { error: createErrorHandler(errors) },
+      zodParseContext(t),
     );
     expect(result.success).toBe(false);
     if (result.success) throw new Error("Expected marked text to be refused.");
-    expect(errors.wikiMarkedText).toEqual(expect.any(String));
     expect(serializeInteractorFailure(result.error)).toEqual({
       kind: "validation",
-      issues: [{ code: "custom", path: ["markdown"], customCode: "wikiMarkedText", message: errors.wikiMarkedText }],
+      issues: [
+        {
+          code: "custom",
+          path: ["markdown"],
+          customCode: "wikiMarkedText",
+          message: t.raw("Common.errors.wikiMarkedText"),
+        },
+      ],
     });
   });
 

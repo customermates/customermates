@@ -63,6 +63,10 @@ export function toLocalIso(date: Date, dateOnly: boolean): string {
   return date.toISOString();
 }
 
+export function fromLocalIso(value: string | undefined, dateOnly: boolean): Date | undefined {
+  return (dateOnly ? parseLocalDay(value) : undefined) ?? parseIsoDate(value);
+}
+
 export function localTimeValue(date: Date): string {
   const h = String(date.getHours()).padStart(2, "0");
   const m = String(date.getMinutes()).padStart(2, "0");

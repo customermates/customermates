@@ -14,7 +14,7 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { Validate } from "@/core/decorators/validate.decorator";
 import { fuseFullTextAndSemantic } from "@/core/retrieval/retrieval-pipeline";
 import { RetrievalStopwatch } from "@/core/retrieval/retrieval-stopwatch";
-import { unwoundFailure } from "@/core/validation/interactor-failure-server";
+import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { recordSearchHit } from "@/features/records/search-records.interactor";
 import { wikiPlainText } from "@/features/wiki/wiki-content";
 import { wikiSectionSnippet } from "@/features/wiki/wiki-section-snippet";

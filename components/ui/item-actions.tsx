@@ -8,7 +8,7 @@ import { cloneElement, createContext, useCallback, useContext, useLayoutEffect, 
 
 import { cn } from "@/core/utils/cn";
 import { useTouchInput } from "@/hooks/use-touch-input";
-import { stripLocalePrefix } from "@/i18n/locale-registry";
+import { stripLocalePrefix } from "@/i18n/locale-paths";
 import { IntlLink } from "@/i18n/navigation";
 
 import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from "./context-menu";

@@ -360,6 +360,33 @@ describe("task list markdown", () => {
     expect(roundTrip(once)).toBe(once);
   });
 
+  it.each([
+    ["at the end", "- [x] one\n\n- [ ] "],
+    ["between two others", "- [x] one\n\n- [x] \n\n- [ ] two"],
+    ["on its own", "- [ ] "],
+  ])("keeps every checkbox when an item %s is empty", (_place, markdown) => {
+    expect(topLevelTypes(markdown)).toEqual(["taskList"]);
+    expect(roundTrip(markdown)).toBe(markdown);
+  });
+
+  it("leaves brackets somebody typed into a bullet list as text", () => {
+    expect(topLevelTypes("- \\[ \\]")).toEqual(["bulletList"]);
+    expect(roundTrip("- \\[ \\]")).toBe("- \\[ \\]");
+  });
+
+  it.each([
+    ["numbered", "1. [x]\n2. [ ]\n3. [X]", "[x] [ ] [X]"],
+    ["mixed with a bullet", "- bullet\n- [x]", "bullet [x]"],
+    ["followed by a bullet list", "- [x] \n\n- bullet", "[x] bullet"],
+    ["holding another list", "- [ ]\n  - one\n  - two", "[ ] one two"],
+  ])("keeps a checkbox without words as text where the list cannot be a check list: %s", (_list, markdown, words) => {
+    const saved = roundTrip(markdown);
+
+    expect(flatten(parseMarkdownToJSON(markdown) as never)).toBe(words);
+    expect(flatten(parseMarkdownToJSON(saved) as never)).toBe(words);
+    expect(roundTrip(saved)).toBe(saved);
+  });
+
   it("keeps every word when one list mixes a bullet with a checkbox", () => {
     const doc = parseMarkdownToJSON("- bullet\n- [x] task") as { content: Array<{ type: string }> };
 
@@ -406,18 +433,50 @@ describe("task list markdown", () => {
   });
 });
 
-describe("sameApartFromBlanks", () => {
-  const text = (value: string, ...marks: object[]) => ({
-    type: "text",
-    text: value,
-    ...(marks.length ? { marks } : {}),
-  });
-  const paragraph = (...content: object[]) => ({ type: "paragraph", content });
-  const written = (...content: object[]) => ({ type: "doc", content });
-  const stored = (document: object) => parseMarkdownToJSON(serializeJSONToMarkdown(document));
+const text = (value: string, ...marks: object[]) => ({
+  type: "text",
+  text: value,
+  ...(marks.length ? { marks } : {}),
+});
+const lineBreak = (...marks: object[]) => ({ type: "hardBreak", ...(marks.length ? { marks } : {}) });
+const paragraph = (...content: object[]) => ({ type: "paragraph", content });
+const heading = (...content: object[]) => ({ type: "heading", attrs: { level: 2 }, content });
+const written = (...content: object[]) => ({ type: "doc", content });
+const stored = (document: object) => parseMarkdownToJSON(serializeJSONToMarkdown(document));
 
+describe("line break markdown", () => {
+  it.each([
+    ["at the end of a paragraph", paragraph(text("One"), lineBreak()), "One"],
+    ["twice at the end of a paragraph", paragraph(text("One"), lineBreak(), lineBreak()), "One"],
+    ["with only a blank after it", paragraph(text("One"), lineBreak(), text(" ")), "One "],
+    ["at the end of a heading", heading(text("One"), lineBreak()), "## One"],
+  ])("leaves no backslash behind for a break %s", (_place, block, markdown) => {
+    expect(serializeJSONToMarkdown(written(block, paragraph(text("Two"))))).toBe(`${markdown}\n\nTwo`);
+  });
+
+  it("keeps a break between two words, also beside other breaks", () => {
+    const document = written(paragraph(lineBreak(), text("One"), lineBreak(), lineBreak(), text("Two")));
+
+    expect(stored(document)).toEqual(document);
+  });
+
+  it("ends bold text before a break that ends it", () => {
+    const bold = { type: "bold" };
+
+    expect(stored(written(paragraph(text("One", bold), lineBreak(bold), text("Two"))))).toEqual(
+      written(paragraph(text("One", bold), lineBreak(), text("Two"))),
+    );
+  });
+
+  it("writes a heading with a break in one line, because Markdown ends a heading with its line", () => {
+    expect(stored(written(heading(text("One"), lineBreak(), text("Two"))))).toEqual(written(heading(text("One Two"))));
+  });
+});
+
+describe("sameApartFromBlanks", () => {
   it.each([
     ["a blank at the end", written(paragraph(text("One ")))],
+    ["a line break at the end", written(paragraph(text("One"), lineBreak()), paragraph(text("Two")))],
     ["an empty paragraph", written(paragraph(text("One")), { type: "paragraph" }, paragraph(text("Two")))],
     ["a blank inside bold text", written(paragraph(text("Note: ", { type: "bold" }), text("two")))],
     [
@@ -476,6 +535,7 @@ describe("sameApartFromBlanks", () => {
     ["another heading level", "# One", "## One"],
     ["another checkbox", "- [ ] One", "- [x] One"],
     ["other formatting", "One **two**", "One two"],
+    ["a line break between two words", "One\\\ntwo", "One two"],
   ])("tells %s apart", (_case, left, right) => {
     expect(sameApartFromBlanks(parseMarkdownToJSON(left), parseMarkdownToJSON(right))).toBe(false);
   });

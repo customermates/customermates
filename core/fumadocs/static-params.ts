@@ -1,4 +1,5 @@
-import { isMarketingLocale, isMarketingPathPublished, stripLocalePrefix } from "@/i18n/locale-registry";
+import { isMarketingLocale, isMarketingPathPublished } from "@/i18n/locale-registry";
+import { stripLocalePrefix } from "@/i18n/locale-paths";
 
 type SlugSource = {
   getPages: (locale: string) => readonly { slugs: string[]; url: string }[];
