@@ -5,7 +5,8 @@
    sparkle in ink with a label, never by a colour. Signal colours carry state only. */
 
 :root,
-.light {
+.light,
+.dark {
   --mk-ink: var(--foreground);
   --mk-muted: var(--muted-foreground);
   --mk-agent: var(--foreground);
