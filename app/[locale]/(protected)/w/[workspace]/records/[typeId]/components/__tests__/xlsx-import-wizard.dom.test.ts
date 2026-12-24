@@ -597,7 +597,8 @@ describe("spreadsheet import links", () => {
     const store = await previewCompanies({ ...companyPorts(["Acme"]), importRecords } as never);
     act(() => checkbox()?.click());
     await finish(store);
-    const { typeId, records, links } = importRecords.mock.calls.at(-1)![0].document;
+    const [[{ document: imported }]] = importRecords.mock.calls.slice(-1);
+    const { typeId, records, links } = imported;
     expect([typeId, records.length]).toEqual([CONTACT, 5]);
     expect(links.map(({ source }) => source.recordId)).toEqual(records.slice(0, 3).map(({ ref }) => ref.recordId));
     expect(store.createdInLists).toEqual([{ label: "Companies", count: 1 }]);
