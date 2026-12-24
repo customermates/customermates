@@ -7,7 +7,7 @@
     "title": "Nie masz dostępu do tego rekordu"
   },
   "AccountAccessRevoked": {
-    "body": "Właśnie nastąpiło logowanie bez hasła, a to potwierdziło, że ten adres e-mail należy do ciebie. Dotąd nigdy nie był potwierdzony, więc nie mogliśmy mieć pewności, kto założył to konto. Dla bezpieczeństwa usunęliśmy stare hasło oraz wszystko inne, co mogłoby otworzyć konto, na przykład połączone aplikacje lub klucze. Twoje dane pozostały nietknięte i możesz logować się dalej dokładnie tak, jak przed chwilą.",
+    "body": "Właśnie nastąpiło logowanie bez hasła, a to potwierdziło, że ten adres e-mail należy do Ciebie. Dotąd nigdy nie był potwierdzony, więc nie mogliśmy mieć pewności, kto założył to konto. Dla bezpieczeństwa usunęliśmy stare hasło oraz wszystko inne, co mogłoby otworzyć konto, na przykład połączone aplikacje lub klucze. Twoje dane pozostały nietknięte i możesz logować się dalej dokładnie tak, jak przed chwilą.",
     "cta": "Ustaw nowe hasło",
     "greeting": "Cześć,",
     "signoff": "Przycisk powyżej jest potrzebny tylko wtedy, gdy wolisz logować się hasłem. Jeśli to logowanie nie było Twoje, skontaktuj się z nami od razu.",
@@ -22,7 +22,7 @@
     "workspaceDeleted": "Przestrzeń robocza usunięta"
   },
   "AccountsRemovedNotice": {
-    "body": "Twój plan zmienił się na {plan}, więc usunąłem poniższe połączone konta, żeby zmieścić się w limicie planu: {accounts}. Wszystkie Twoje wiadomości i kontakty nadal tu są. Możesz je ponownie połączyć w dowolnej chwili na stronie połączonych kont.",
+    "body": "Twój plan zmienił się na {plan}, więc usunąłem poniższe połączone konta, żeby zmieścić się w limicie planu: {accounts}. Wszystkie Twoje wiadomości i kontakty nadal tu są. Możesz je ponownie połączyć w dowolnej chwili w sekcji Ustawienia › Połączenia.",
     "cta": "Zobacz połączone konta",
     "greeting": "Cześć {firstName},",
     "signoff": "Pozdrawiam,\nBen",
@@ -197,7 +197,7 @@
           "setField": "ustaw wartość pola"
         },
         "trigger": {
-          "bookingChanged": "zostanie anulowana lub przełożona rezerwacja",
+          "bookingChanged": "rezerwacja zostanie anulowana lub zmieni się jej termin",
           "dateReached": "nadejdzie określona data",
           "fieldChanged": "zmieni się pole",
           "formSubmitted": "zostanie wysłany formularz",
@@ -565,7 +565,7 @@
     "greeting": {
       "headline": "Cześć, jestem Mate",
       "subtitle": "Zapytaj mnie o cokolwiek w Twojej przestrzeni roboczej albo powiedz, co mam zrobić, a się tym zajmę.",
-      "support": "Jeśli coś się nie uda, mogę wysłać naszemu zespołowi e-mailem ostatnią rozmowę, a zespół odpowie ci e-mailem."
+      "support": "Jeśli coś się nie uda, mogę wysłać naszemu zespołowi e-mailem ostatnią rozmowę, a zespół odpowie Ci e-mailem."
     },
     "openSavedView": "Otwórz zapisany widok",
     "placeholder": "Zapytaj swój CRM…",
@@ -1007,7 +1007,7 @@
     "expiresIn": "Wygasa za",
     "expiresInPlaceholder": "Nigdy nie wygasa",
     "keyCreated": "Klucz API został utworzony",
-    "keyWarning": "Skopiuj ten klucz teraz. Nie będzie można go zobaczyć ponownie. Używaj go ostrożnie, ponieważ w razie jego utraty inne osoby mogłyby podszyć się pod ciebie.",
+    "keyWarning": "Skopiuj ten klucz teraz. Nie będzie można go zobaczyć ponownie. Używaj go ostrożnie, ponieważ w razie jego utraty inne osoby mogłyby podszyć się pod Ciebie.",
     "newTitle": "Nowy klucz API",
     "quickDescription": "Wybierz AI, z którego korzystasz, a pokażemy tylko konfigurację, której potrzebuje.",
     "quickTitle": "Szybkie połączenia",
@@ -1024,7 +1024,7 @@
   },
   "AuthMethods": {
     "magicLink": {
-      "hint": "Wyślemy ci e-mailem link, który cię zaloguje. Działa jeden raz i wygasa po 15 minutach.",
+      "hint": "Wyślemy Ci e-mailem link, który Cię zaloguje. Działa jeden raz i wygasa po 15 minutach.",
       "resend": "Wyślij link ponownie",
       "resendIn": "Wyślij ponownie za {seconds} s",
       "sentBody": "Wysłaliśmy link na adres {email}. Otwórz go na tym urządzeniu, aby kontynuować.",
@@ -1077,7 +1077,7 @@
     "userInfoIsMissing": "Dostawca nie zwrócił Twojego profilu. Spróbuj ponownie."
   },
   "AutomationRules": {
-    "active": "Włącz lub wyłącz {name}",
+    "active": "Włącz lub wyłącz: {name}",
     "automate": "Zautomatyzuj tę listę",
     "builder": {
       "after": "po",
@@ -1088,8 +1088,8 @@
       "body": "Szczegóły (opcjonalnie)",
       "bookingChange": "Zmiana",
       "bookingChangeAny": "Dowolna zmiana",
-      "bookingChangeCancelled": "Anulowana",
-      "bookingChangeRescheduled": "Przełożona",
+      "bookingChangeCancelled": "Anulowanie",
+      "bookingChangeRescheduled": "Zmiana terminu",
       "boolean": {
         "false": "Nie",
         "true": "Tak"
@@ -1162,7 +1162,7 @@
       "planPaused": "Wyłączona, bo plan pozwala na mniej aktywnych automatyzacji. Włączy się ponownie, gdy plan na to pozwoli."
     },
     "effect": {
-      "agent": "Poprosić agenta",
+      "agent": "Poproś agenta",
       "callWebhook": "Wywołaj webhook",
       "createRecord": "Utwórz rekord",
       "notify": "Powiadom",
@@ -1213,27 +1213,27 @@
       "ruleChanged": "Automatyzacja została zmieniona po tym, jak to zdarzenie ją uruchomiło.",
       "ruleDisabled": "Automatyzacja była wyłączona."
     },
-    "remindBefore": "Przypomnij mi o {field}",
+    "remindBefore": "Przypomnij mi: {field}",
     "status": {
-      "applied": "Zakończona",
+      "applied": "Zakończone",
       "failed": "Niepowodzenie",
       "queued": "W kolejce",
       "running": "W toku",
-      "skipped": "Pominięta"
+      "skipped": "Pominięte"
     },
     "summary": {
-      "bookingChanged": "{change, select, cancelled {Gdy rezerwacja zostanie anulowana} rescheduled {Gdy rezerwacja zostanie przełożona} other {Gdy rezerwacja zostanie anulowana lub przełożona}}",
-      "dateReached": "{direction, select, before {{days, plural, =0 {W dniu daty {field} w {list}} one {# dzień przed {field} w {list}} few {# dni przed {field} w {list}} many {# dni przed {field} w {list}} other {# dnia przed {field} w {list}}}} other {{days, plural, =0 {W dniu daty {field} w {list}} one {# dzień po {field} w {list}} few {# dni po {field} w {list}} many {# dni po {field} w {list}} other {# dnia po {field} w {list}}}}}",
-      "fieldChanged": "Gdy zmieni się {field} w {list}",
+      "bookingChanged": "{change, select, cancelled {Gdy rezerwacja zostanie anulowana} rescheduled {Gdy zmieni się termin rezerwacji} other {Gdy rezerwacja zostanie anulowana lub zmieni się jej termin}}",
+      "dateReached": "{direction, select, before {{days, plural, =0 {W dniu z pola {field} na liście {list}} one {# dzień przed datą z pola {field} na liście {list}} few {# dni przed datą z pola {field} na liście {list}} many {# dni przed datą z pola {field} na liście {list}} other {# dnia przed datą z pola {field} na liście {list}}}} other {{days, plural, =0 {W dniu z pola {field} na liście {list}} one {# dzień po dacie z pola {field} na liście {list}} few {# dni po dacie z pola {field} na liście {list}} many {# dni po dacie z pola {field} na liście {list}} other {# dnia po dacie z pola {field} na liście {list}}}}}",
+      "fieldChanged": "Gdy na liście {list} zmieni się pole {field}",
       "formSubmitted": "Gdy formularz zostanie wysłany",
       "messageReceived": "Gdy nadejdzie wiadomość",
-      "recordCreated": "Gdy w {list} powstanie rekord",
-      "recordUpdated": "Gdy rekord w {list} zostanie zmieniony",
+      "recordCreated": "Gdy na liście {list} powstanie rekord",
+      "recordUpdated": "Gdy rekord na liście {list} zostanie zmieniony",
       "schedule": "{schedule} ({timezone})",
       "webhookReceived": "Gdy przychodzący webhook dostarczy dane"
     },
     "trigger": {
-      "bookingChanged": "Rezerwacja zostaje anulowana lub przełożona",
+      "bookingChanged": "Rezerwacja zostaje anulowana lub zmienia się jej termin",
       "dateReached": "Nadchodzi data",
       "fieldChanged": "Zmienia się pole",
       "formSubmitted": "Zostaje wysłany formularz",
@@ -1258,13 +1258,13 @@
         "noRunner": "Nie masz jeszcze gotowego runnera. Runnery są osobiste: każdy członek dodaje własny.",
         "notConfigured": "Ten sposób uruchamiania agenta nie jest jeszcze skonfigurowany.",
         "plan": "Twój plan nie obejmuje tego sposobu uruchamiania agenta.",
-        "selfHosted": "Mate jest funkcją chmury i nie jest dostępna, jeśli sam hostujesz Customermates."
+        "selfHosted": "Mate to funkcja chmury i nie jest dostępny, gdy hostujesz Customermates samodzielnie."
       },
       "runner": "Runner",
-      "runnerOffline": "{name} (niedostępny)",
+      "runnerOffline": "{name} (offline)",
       "runtime": {
         "mate": "Mate",
-        "ownKey": "Twój własny klucz",
+        "ownKey": "Twój klucz dostawcy",
         "runner": "Twój własny runner"
       },
       "runtimeHint": {
@@ -1299,7 +1299,7 @@
       "addHere": "Dodaj tutaj krok",
       "addStep": "Dodaj krok",
       "agentPlaceholder": "Napisz, co ma zrobić agent",
-      "agentStep": "Zapytaj agenta",
+      "agentStep": "Poproś agenta",
       "chooseEvents": "Wybierz zdarzenia, które ją uruchamiają",
       "closeStep": "Zamknij krok",
       "copyName": "{name} (kopia)",
@@ -1307,8 +1307,8 @@
       "duplicateAutomation": "Duplikuj automatyzację",
       "label": "Kroki automatyzacji",
       "moreSteps": "Więcej kroków",
-      "moveDown": "Przenieś w dół",
-      "moveUp": "Przenieś w górę",
+      "moveDown": "Przesuń w dół",
+      "moveUp": "Przesuń w górę",
       "noOwner": "Brak właściciela",
       "replay": {
         "back": "Wróć do edycji",
@@ -1321,8 +1321,8 @@
       "runsOn": "Działa na",
       "runtime": {
         "free": "Bezpłatnie · stałe kroki",
-        "mate": "Mate · agent AI",
-        "ownKey": "Własny klucz AI · agent",
+        "mate": "Mate · agent",
+        "ownKey": "Klucz dostawcy · agent",
         "runner": "Własny runner · agent"
       },
       "settingsTab": "Ustawienia",
@@ -1396,15 +1396,15 @@
     },
     "recipes": {
       "answerEnquiries": {
-        "description": "Gdy zostanie wysłany formularz, poproś agenta o przygotowanie odpowiedzi w Twoim tonie i powiadomienie Cię do sprawdzenia.",
+        "description": "Gdy zostanie wysłany formularz, Twój agent przygotuje odpowiedź w Twoim tonie, a Ty dostaniesz powiadomienie, aby ją sprawdzić.",
         "effects": {
-          "agent": "Przygotuj odpowiedź dla {record} w moim tonie. Odpowiedz na zadane pytanie, pisz krótko i życzliwie i zapisz ją jako szkic do sprawdzenia. Niczego nie wysyłaj.",
-          "notify": "Sprawdź odpowiedź dla {record}"
+          "agent": "Przygotuj odpowiedź w moim tonie dla: {record}. Odpowiedz na zadane pytanie, pisz krótko i życzliwie i zapisz ją jako szkic do sprawdzenia. Niczego nie wysyłaj.",
+          "notify": "Sprawdź odpowiedź: {record}"
         },
         "title": "Odpowiadanie na nowe zapytania"
       },
       "bookingCancelled": {
-        "description": "Gdy rezerwacja zostanie anulowana, powiadom siebie, by móc się odezwać lub zwolnić termin.",
+        "description": "Gdy rezerwacja zostanie anulowana, dostaniesz powiadomienie i możesz się odezwać lub zwolnić termin.",
         "effects": {
           "notify": "Rezerwacja anulowana: {record}"
         },
@@ -1413,15 +1413,15 @@
       "chaseDocuments": {
         "description": "7 dni po dacie prośby utwórz zadanie przypomnienia o dokumentach i powiadom właściciela.",
         "effects": {
-          "action": "Przypomnij o dokumentach dla {record}",
+          "action": "Przypomnij o dokumentach: {record}",
           "notify": "Wciąż brakuje dokumentów: {record}"
         },
         "title": "Przypominanie o brakujących dokumentach"
       },
       "followUpAfterOffer": {
-        "description": "Gdy zmieni się etap, utwórz zadanie kontaktowe na za 3 dni i powiadom właściciela.",
+        "description": "Gdy zmieni się etap, utwórz zadanie ponownego kontaktu z terminem za 3 dni i powiadom właściciela.",
         "effects": {
-          "action": "Skontaktuj się w sprawie {record}",
+          "action": "Skontaktuj się ponownie: {record}",
           "notify": "Oferta wysłana: {record}"
         },
         "title": "Kontakt po ofercie"
@@ -1435,16 +1435,16 @@
         "title": "Przypomnienie przed odnowieniem"
       },
       "weeklyReview": {
-        "description": "W każdy poniedziałek o 8:00 poproś Mate o listę klientów bez terminowego następnego kroku i powiadom siebie.",
+        "description": "W każdy poniedziałek o 8:00 Mate wypisze klientów bez następnego kroku z datą, a Ty dostaniesz powiadomienie.",
         "effects": {
-          "agent": "Wypisz klientów, którzy nie mają terminowego następnego kroku. Przy każdym podaj klienta, ostatni kontakt i proponowany następny krok. Powiadom mnie tą listą."
+          "agent": "Wypisz klientów, którzy nie mają następnego kroku z datą. Przy każdym podaj klienta, ostatni kontakt i proponowany następny krok. Wyślij mi powiadomienie z tą listą."
         },
         "title": "Przegląd tygodnia"
       },
       "welcomeSubmission": {
         "description": "Gdy zostanie wysłany formularz, utwórz zadanie powitalne na jutro i powiadom właściciela.",
         "effects": {
-          "action": "Powitaj {record}",
+          "action": "Powitaj: {record}",
           "notify": "Nowe zgłoszenie: {record}"
         },
         "title": "Powitanie po wysłaniu formularza"
@@ -1452,7 +1452,7 @@
       "wonOrLostReason": {
         "description": "Gdy etap zostanie ustawiony bez powodu, poproś właściciela o dodanie powodu.",
         "effects": {
-          "notify": "Dodaj powód do {record}"
+          "notify": "Dodaj powód: {record}"
         },
         "title": "Powód wygranej lub przegranej"
       }
@@ -1474,31 +1474,31 @@
       "runner": "Własny runner"
     },
     "sentence": {
-      "aField": "pole",
-      "aList": "listę",
+      "aField": "…",
+      "aList": "…",
       "effect": {
-        "agent": "poprosić Twojego agenta, aby {prompt}",
+        "agent": "poprosić Twojego agenta: „{prompt}”",
         "callWebhook": "wywołać webhook",
-        "createRecord": "utworzyć element w {list}",
+        "createRecord": "utworzyć rekord na liście {list}",
         "notifyAssignees": "powiadomić przypisane osoby",
         "notifyBoth": "powiadomić właściciela i przypisane osoby",
         "notifyMembers": "powiadomić wybranych członków",
         "notifyOwner": "powiadomić właściciela",
-        "setField": "ustawić {field}"
+        "setField": "ustawić pole {field}"
       },
       "if": "jeśli {condition}",
       "otherTrigger": "Gdy wydarzy się coś innego",
-      "routineEvent": "Gdy {event}, poprosić Mate, aby {prompt}",
-      "routineSchedule": "{schedule}, poprosić Mate, aby {prompt}",
-      "somethingForYou": "coś dla Ciebie zrobił"
+      "routineEvent": "Po zdarzeniu „{event}” poprosić Mate: „{prompt}”",
+      "routineSchedule": "{schedule}, poprosić Mate: „{prompt}”",
+      "somethingForYou": "…"
     },
     "start": {
       "refusal": {
-        "credits": "Twoje kredyty Mate na ten okres się wyczerpały. Wybierz recepturę lub zacznij od zera.",
+        "credits": "Twoje kredyty AI na ten okres się wyczerpały. Wybierz recepturę lub zacznij od zera.",
         "invalid": "Szkic nie pasował do Twojej przestrzeni roboczej. Spróbuj podać nazwę listy lub pola.",
-        "rateLimited": "W ostatniej godzinie dużo komponowałeś. Spróbuj ponownie za chwilę albo wybierz recepturę.",
-        "unavailable": "Mate jest teraz niedostępna. Wybierz recepturę lub zacznij od zera.",
-        "unclear": "Mate nie zrozumiała, co ma się stać. Powiedz, co ją uruchamia i co ma zrobić.",
+        "rateLimited": "W ostatniej godzinie powstało już wiele takich szkiców. Spróbuj ponownie za chwilę albo wybierz recepturę.",
+        "unavailable": "Mate jest teraz niedostępny. Wybierz recepturę lub zacznij od zera.",
+        "unclear": "Mate nie zrozumiał, co ma się stać. Powiedz, co uruchamia automatyzację i co ma ona zrobić.",
         "unsupported": "Automatyzacja jeszcze tego nie potrafi. Opisz to jako wyzwalacz i dokładne kroki."
       }
     },
@@ -1531,7 +1531,7 @@
       "image": {
         "hostPhoto": "Zdjęcie gospodarza",
         "initials": "Inicjały",
-        "none": "Brak",
+        "none": "Bez obrazu",
         "uploaded": "Przesłany obraz",
         "workspaceLogo": "Logo przestrzeni roboczej"
       },
@@ -1540,11 +1540,11 @@
         "custom": "Własny tekst",
         "host": "Gospodarz",
         "hostAndWorkspace": "Gospodarz · przestrzeń robocza",
-        "none": "Brak",
+        "none": "Bez nazwy",
         "workspace": "Przestrzeń robocza"
       },
       "nameShown": "Wyświetlana nazwa",
-      "showDuration": "Czas trwania spotkania",
+      "showDuration": "Długość spotkania",
       "showOnPage": "Pokaż na stronie",
       "showVideo": "Dostawca wideo",
       "showVideoOff": "(tylko z linkiem do wideorozmowy)",
@@ -1557,7 +1557,7 @@
       "blocked": "Zablokowane dni",
       "blockedAdd": "Dodaj dzień",
       "blockedHint": "Pojedyncze dni bez terminów, na przykład święta.",
-      "blockedRemove": "Usuń {date}",
+      "blockedRemove": "Usuń: {date}",
       "calendars": "Sprawdzaj konflikty w tych kalendarzach",
       "calendarsHint": "Zajęty czas w zaznaczonym kalendarzu ukrywa terminy na tej stronie. Kalendarz zsynchronizowany później też jest sprawdzany.",
       "from": "Rezerwacje od",
@@ -1600,25 +1600,25 @@
     },
     "hostActions": {
       "cancelConfirm": "Anuluj rezerwację",
-      "cancelled": "Rezerwacja anulowana. Osoba {name} dostanie e-mail.",
+      "cancelled": "Rezerwacja anulowana. {name} dostanie e-mail.",
       "cancelReason": "Powód dla osoby {name} (opcjonalnie)",
-      "cancelText": "Spotkanie zostanie usunięte z kalendarza, a osoba {name} dostanie e-mail.",
+      "cancelText": "Spotkanie zostanie usunięte z kalendarza, a {name} dostanie e-mail.",
       "cancelTitle": "Anulować rezerwację: {name}?",
       "keep": "Zachowaj rezerwację",
       "loadFailed": "Nie udało się wczytać wolnych terminów.",
       "menu": "Działania dla rezerwacji: {name}",
       "noSlots": "Ta strona nie ma innych wolnych terminów.",
       "reschedule": "Zmień termin",
-      "rescheduleConfirm": "Przenieś rezerwację",
-      "rescheduled": "Rezerwacja przeniesiona. Osoba {name} dostanie e-mail.",
+      "rescheduleConfirm": "Zmień termin rezerwacji",
+      "rescheduled": "Termin rezerwacji zmieniony. {name} dostanie e-mail.",
       "rescheduleTitle": "Nowy termin: {name}"
     },
     "hostNotice": {
       "body": "{page}, {when}.",
-      "bookedTitle": "Spotkanie zarezerwowane przez {name}",
-      "cancelledTitle": "Spotkanie anulowane przez {name}",
+      "bookedTitle": "Spotkanie zarezerwowane przez: {name}",
+      "cancelledTitle": "Spotkanie odwołane przez: {name}",
       "reason": "Powód: {reason}",
-      "rescheduledTitle": "Spotkanie przełożone przez {name}"
+      "rescheduledTitle": "Termin spotkania zmieniony przez: {name}"
     },
     "minutes": "{minutes} min",
     "new": "Nowa strona rezerwacji",
@@ -1626,7 +1626,7 @@
     "noCalendar": "Kalendarz tej strony już nie istnieje, na przykład dlatego, że jego konto zostało rozłączone. Odwiedzający widzą stronę jako niedostępną, dopóki nie zostanie wybrany kalendarz. Dokonane już rezerwacje pozostają.",
     "notice": "{hours, plural, =0 {Bez minimalnego wyprzedzenia} one {# godzina wcześniej} few {# godziny wcześniej} many {# godzin wcześniej} other {# godziny wcześniej}}",
     "open": "Otwórz stronę",
-    "pageActions": "Działania dla {title}",
+    "pageActions": "Działania dla: {title}",
     "pagePreviewHint": "Tak odwiedzający widzą tę stronę. Terminy wynikają z Twoich godzin pracy; zajęte terminy w Twoim kalendarzu liczą się dopiero na opublikowanej stronie.",
     "pagePreviewLabel": "Podgląd",
     "pagePreviewTitle": "Twoja strona rezerwacji",
@@ -1637,7 +1637,7 @@
     "panelYours": "Twoje strony rezerwacji",
     "paused": "Wstrzymana",
     "placeInPerson": "Na miejscu",
-    "placeVideo": "Rozmowa wideo",
+    "placeVideo": "Wideorozmowa",
     "removeQuestion": "Usuń pytanie",
     "roundRobin": "Udostępnij tę stronę współpracownikom (round robin)",
     "roundRobinHint": "Termin jest oferowany, gdy co najmniej jeden gospodarz jest wolny. Każda rezerwacja trafia do wolnego gospodarza z najmniejszą liczbą nadchodzących rezerwacji, do jego połączonego kalendarza. Ty również zawsze jesteś gospodarzem.",
@@ -1725,7 +1725,7 @@
         "telegram": "Połącz Telegram",
         "whatsapp": "Połącz WhatsApp"
       },
-      "connectChannel": "Połącz kanał",
+      "connectChannel": "Połącz konto",
       "switchWorkspace": "Przełącz przestrzeń roboczą…",
       "themeDark": "Przełącz na ciemny motyw",
       "themeLight": "Przełącz na jasny motyw",
@@ -1777,7 +1777,7 @@
           "openai": "ChatGPT, Codex, OpenAI, MCP, konektor, AI"
         },
         "channels": {
-          "connect": "połącz e-mail, dodaj konto, LinkedIn, WhatsApp",
+          "connect": "połącz kanał, połącz e-mail, dodaj konto, LinkedIn, WhatsApp",
           "facebook": "Messenger, czat na Facebooku, strony na Facebooku, Meta, social media",
           "google": "Kalendarz Google, Google Calendar, Gmail, Google Workspace, e-mail, kalendarz",
           "imap": "e-mail, serwer poczty, własna domena, skrzynka",
@@ -1896,7 +1896,7 @@
       "contact": {
         "columnLabel": "Lejek sprzedaży",
         "options": {
-          "contact": "Kontakt",
+          "contact": "Nawiązano kontakt",
           "inProgress": "W toku",
           "lost": "Utracony",
           "new": "Nowy",
@@ -1957,7 +1957,7 @@
       "addressLookupUnavailable": "Wyszukiwanie adresów jest teraz niedostępne. Wpisz adres samodzielnie lub spróbuj ponownie później.",
       "agentApprovalUnavailable": "Ta prośba o zatwierdzenie jest niedostępna lub wygasła.",
       "agentConversationNotFound": "Nie znaleziono tej rozmowy lub nie masz już do niej dostępu.",
-      "agentJobClosed": "To zadanie jest już zakończone, wygasło lub zostało anulowane.",
+      "agentJobClosed": "To uruchomienie jest już zakończone, wygasło lub zostało anulowane.",
       "agentJobCursorInvalid": "Ten link do strony uruchomień agenta jest już nieważny. Wczytaj uruchomienia ponownie i spróbuj jeszcze raz.",
       "agentJobNotFound": "Nie znaleziono ID tego uruchomienia agenta lub nie masz do niego dostępu.",
       "agentLimitReached": "Zostało za mało kredytów AI, aby rozpocząć kolejną prośbę.",
@@ -1982,7 +1982,7 @@
       "automationRuleEditNotOwner": "Tylko właściciel automatyzacji może ją zmienić lub włączyć.",
       "automationRuleInvalid": "Ta automatyzacja nie pasuje do przestrzeni roboczej: brakuje listy, pola lub relacji, których używa, albo nie pasują do jej wyzwalacza lub działań.",
       "automationRuleLimitReached": "Twój plan obejmuje {limit} aktywnych automatyzacji. Przejdź na wyższy plan (od {price} za użytkownika miesięcznie) lub wyłącz inną automatyzację.",
-      "automationRuleNotFound": "Nie znaleziono automatyzacji o tym ID albo brak do niej dostępu.",
+      "automationRuleNotFound": "Nie znaleziono ID automatyzacji lub brak do niej dostępu.",
       "automationRuleOwnerIneligible": "Właściciel automatyzacji musi być aktywnym członkiem tej przestrzeni roboczej.",
       "automationRuleRunCursorInvalid": "Ten link do strony historii uruchomień jest już nieważny. Wczytaj historię ponownie i spróbuj jeszcze raz.",
       "billingPortalUnavailable": "Portal rozliczeń jest niedostępny dla tej przestrzeni roboczej. Skontaktuj się z pomocą techniczną, aby wprowadzić zmiany.",
@@ -2112,7 +2112,7 @@
       "recordDateRangeInvalid": "Wpisz prawidłowy zakres, w którym koniec nie jest przed początkiem.",
       "recordDependencies": "Najpierw zaktualizuj zależne pola, widoki, widżety lub powiązania.",
       "recordExportTooLarge": "Jeden eksport może zawierać najwyżej {records} rekordów i {links} powiązań. Przefiltruj listę albo eksportuj ją strona po stronie.",
-      "recordFieldRequiredMissingValues": "{count, plural, one {Jeden istniejący rekord nie ma} few {# istniejące rekordy nie mają} many {# istniejących rekordów nie ma} other {# istniejącego rekordu nie ma}} wartości w polu {field}. Najpierw uzupełnij te rekordy albo pozostaw pole jako opcjonalne.",
+      "recordFieldRequiredMissingValues": "{count, plural, one {Jeden istniejący rekord nie ma} few {# istniejące rekordy nie mają} many {# istniejących rekordów nie ma} other {# istniejącego rekordu nie ma}} wartości w polu {field}. Najpierw uzupełnij brakujące wartości albo pozostaw pole jako opcjonalne.",
       "recordFileAlreadyUploaded": "Ten plik został już przesłany. Rozpocznij nowe przesyłanie, aby zmienić jego zawartość.",
       "recordFileContentInvalid": "Wyślij zawartość pliku jako base64.",
       "recordFileLinkInvalid": "Ten link do pliku jest nieprawidłowy lub wygasł. Otwórz plik ponownie, aby uzyskać nowy link.",
@@ -2150,7 +2150,7 @@
       "recordWritePaused": "Przestrzeń robocza aktualizuje swój model danych. Twój szkic został zachowany; spróbuj ponownie po zakończeniu aktualizacji.",
       "roleAccessPresetInUse": "Ta rola jest używana w zestawie dostępu. Zaktualizuj ten zestaw, zanim usuniesz rolę.",
       "roleAssignedCannotDelete": "Roli przypisanej do członków nie można usunąć.",
-      "roleExceedsOwnPermissions": "Możesz nadawać, przypisywać i zarządzać tylko tymi uprawnieniami i dostępem do rekordów, które ma Twoja rola. Rolę administratora może przypisać tylko administrator.",
+      "roleExceedsOwnPermissions": "Możesz nadawać, przypisywać i zmieniać tylko te uprawnienia i dostęp do rekordów, które ma Twoja rola. Rolę administratora może przypisać tylko administrator.",
       "roleNameTaken": "Rola o tej nazwie już istnieje.",
       "roleNotFound": "Nie znaleziono ID roli lub brak do niej dostępu.",
       "roleSelfEditForbidden": "Nie możesz zmieniać uprawnień roli przypisanej do Ciebie.",
@@ -2267,7 +2267,7 @@
       "workspaceLimitReached": "Limit przestrzeni roboczych, które możesz utworzyć, to {limit}. Skontaktuj się z pomocą techniczną, jeśli potrzebujesz więcej.",
       "workspaceMemberLastAdmin": "Ten członek jest jedynym aktywnym administratorem tej przestrzeni roboczej. Zanim go usuniesz, nadaj rolę administratora innemu aktywnemu członkowi.",
       "workspaceMemberLeft": "Ten członek opuścił przestrzeń roboczą. Może poprosić o ponowne dołączenie przez link zaproszenia, a administrator musi zatwierdzić tę prośbę.",
-      "workspaceMemberPlatformOperator": "To jedyne aktywne konto ostatniego operatora platformy Customermates, więc nie może ono opuścić przestrzeni ani zostać tutaj usunięte. Skontaktuj się z pomocą techniczną Customermates.",
+      "workspaceMemberPlatformOperator": "To jedyne aktywne konto ostatniego operatora platformy Customermates, więc nie może ono opuścić przestrzeni roboczej ani zostać tutaj usunięte. Skontaktuj się z pomocą techniczną Customermates.",
       "workspaceMemberRemoveSelf": "Nie możesz usunąć siebie z przestrzeni roboczej. Zamiast tego ją opuść.",
       "workspaceNotFound": "Nie znaleziono tej przestrzeni roboczej lub nie jesteś jej członkiem.",
       "workspacePlanRequired": "Klucze API i połączenia MCP wymagają aktywnego planu dla tej przestrzeni roboczej. Wybierz plan, aby z nich korzystać.",
@@ -2398,7 +2398,7 @@
       "fields": {
         "adProvider": "Dostawca reklam",
         "auditSource": "Źródło",
-        "automationKind": "Rodzaj",
+        "automationKind": "Typ",
         "automationRunsOn": "Działa na",
         "automationStatus": "Status",
         "calendarId": "Kalendarz",
@@ -2409,7 +2409,7 @@
         "event": "Zdarzenie",
         "firstName": "Imię",
         "isPlatformOperator": "Operator platformy",
-        "lastActiveAt": "Ostatnio aktywny",
+        "lastActiveAt": "Ostatnia aktywność",
         "lastMessageAt": "Ostatnia aktywność",
         "lastMessageDirection": "Ostatnia wiadomość",
         "lastMessageSentAt": "Data ostatniej wiadomości",
@@ -2453,10 +2453,10 @@
         "isNull": "jest puste",
         "lt": "<",
         "lte": "≤",
-        "notEquals": "Nie równa się",
+        "notEquals": "nie równa się",
         "notIn": "nie jest jednym z",
         "notInLastDays": "starsze niż",
-        "startsWith": "Zaczyna się od"
+        "startsWith": "zaczyna się od"
       },
       "palette": {
         "activeGroup": "Aktywne filtry",
@@ -2669,7 +2669,7 @@
         "isSystemRole": "Rola systemowa",
         "lastActiveAt": "Ostatnia aktywność",
         "lastName": "Nazwisko",
-        "lastRequest": "Ostatnio użyto",
+        "lastRequest": "Ostatnie użycie",
         "lastRunAt": "Ostatnie uruchomienie",
         "members": "Członkowie",
         "name": "Nazwa",
@@ -2731,12 +2731,12 @@
   "CompanyInvite": {
     "cta": "Zaakceptuj zaproszenie",
     "fallback": "Jeśli przycisk nie działa, skopiuj i wklej ten link do przeglądarki: ",
-    "intro": "{inviterName} zaprasza cię do swojego zespołu w Customermates. Kliknij przycisk poniżej, aby zaakceptować zaproszenie i utworzyć konto.",
-    "introNamed": "{inviterName} zaprasza cię do dołączenia do {workspace} w Customermates. Kliknij przycisk poniżej, aby zaakceptować zaproszenie i zalogować się lub utworzyć konto.",
-    "preview": "{inviterName} zaprasza cię do swojego zespołu w Customermates",
-    "previewNamed": "{inviterName} zaprasza cię do {workspace} w Customermates",
+    "intro": "{inviterName} zaprasza Cię do swojego zespołu w Customermates. Kliknij przycisk poniżej, aby zaakceptować zaproszenie i utworzyć konto.",
+    "introNamed": "{inviterName} zaprasza Cię do przestrzeni roboczej {workspace} w Customermates. Kliknij przycisk poniżej, aby zaakceptować zaproszenie i zalogować się lub utworzyć konto.",
+    "preview": "{inviterName} zaprasza Cię do swojego zespołu w Customermates",
+    "previewNamed": "{inviterName} zaprasza Cię do przestrzeni roboczej {workspace} w Customermates",
     "subject": "Dołącz do swojego zespołu w Customermates",
-    "subjectNamed": "Dołącz do {workspace} w Customermates"
+    "subjectNamed": "Dołącz do przestrzeni roboczej {workspace} w Customermates"
   },
   "CompanyInviteModal": {
     "description": "Udostępnij ten link osobom, które chcesz zaprosić do tej przestrzeni roboczej.",
@@ -2767,11 +2767,11 @@
     },
     "checkpointToastDescription": "Nie udało się ukończyć weryfikacji bezpieczeństwa. Rozpocznij połączenie od nowa, a jeśli problem będzie się powtarzał, skontaktuj się z pomocą techniczną.",
     "checkpointToastTitle": "Weryfikacja nie powiodła się",
-    "connectAccount": "Połącz kanał",
+    "connectAccount": "Połącz konto",
     "connectedAt": "Połączono",
     "connectedNote": "Połączone",
     "connectedToastDescription": "Importujemy Twoją historię w tle. Może to potrwać kilka minut, możesz w tym czasie pracować dalej.",
-    "connectedToastTitle": "Kanał połączony",
+    "connectedToastTitle": "Konto połączone",
     "disconnect": "Rozłącz",
     "disconnectedToastDescription": "To konto nie jest już połączone u dostawcy. Połącz je ponownie, używając aktualnych danych logowania.",
     "disconnectedToastTitle": "Konto rozłączone",
@@ -2827,7 +2827,7 @@
     "expiredLinkToastDescription": "Ten link do połączenia wygasł. Wygeneruj nowy na tej stronie i spróbuj ponownie.",
     "expiredLinkToastTitle": "Link wygasł",
     "failedToastDescription": "Coś poszło nie tak. Spróbuj ponownie lub skontaktuj się z pomocą techniczną, jeśli problem się powtarza.",
-    "failedToastTitle": "Nie udało się połączyć kanału",
+    "failedToastTitle": "Konto nie zostało połączone",
     "folderHidden": "Ukryty",
     "folders": "Foldery",
     "foldersShown": "{shown} z {total} zsynchronizowanych",
@@ -2883,7 +2883,7 @@
       "foldersCount": "Foldery {shown}/{total}",
       "label": "Sekcje konta"
     },
-    "title": "Kanały",
+    "title": "Połączenia",
     "upgradeToBusinessForMoreAccounts": "Osiągnięto liczbę połączonych kont wliczoną w plan Pro. Przejdź na plan Business, aby połączyć więcej.",
     "upsellDialogTitle": "Przejdź na wyższy plan, aby połączyć więcej kont",
     "visibility": "Widoczność",
@@ -2919,11 +2919,11 @@
     "filters": {
       "all": "Wszystkie",
       "apps": "Aplikacje AI",
-      "inbox": "Skrzynka",
+      "inbox": "Skrzynka odbiorcza",
       "keys": "Klucze API"
     },
     "inbox": {
-      "actions": "Opcje dla {name}",
+      "actions": "Opcje: {name}",
       "capabilities": {
         "calendar": "Kalendarz",
         "email": "E-mail",
@@ -2935,12 +2935,12 @@
       "description": "Skrzynki pocztowe, komunikatory i kalendarze, z których czytają Twoja skrzynka odbiorcza i kalendarz. Prywatne, dopóki ich nie udostępnisz.",
       "empty": "Nie połączono jeszcze żadnego konta. Połącz e-mail, kalendarz lub komunikator, aby wypełnić skrzynkę odbiorczą.",
       "privacyNote": "Łącząc konto, upoważniasz nas do przetwarzania jego wiadomości, kontaktów i kalendarza w Twoim imieniu. Zobacz: <dataPrivacyLink>Polityka prywatności</dataPrivacyLink>, <subprocessorsLink>Podprocesorzy</subprocessorsLink> i <termsOfServiceLink>Regulamin</termsOfServiceLink>.",
-      "sharedBy": "udostępnione przez {name}",
+      "sharedBy": "udostępnia {name}",
       "synced": "zsynchronizowano {time}",
       "title": "Skrzynka i kalendarz"
     },
     "keys": {
-      "actions": "Opcje dla {name}",
+      "actions": "Opcje: {name}",
       "columns": {
         "expires": "Wygasa",
         "key": "Klucz",
@@ -2983,7 +2983,7 @@
       "founderName": "Benjamin Wagner",
       "founderNote": "Twoja wiadomość trafia bezpośrednio do mnie. Napisz, z czego korzystasz dziś i w którym miejscu proces się zacina.",
       "founderRole": "Założyciel Customermates",
-      "messagePlaceholder": "Nad czym pracujesz i jak mogę ci pomóc?",
+      "messagePlaceholder": "Nad czym pracujesz i jak mogę Ci pomóc?",
       "privacyAcknowledgement": "Potwierdzam zapoznanie się z <dataPrivacyLink>Polityką prywatności</dataPrivacyLink>.",
       "privacyAcknowledgementRequired": "Potwierdź zapoznanie się z Polityką prywatności.",
       "submit": "Wyślij wiadomość",
@@ -3002,7 +3002,7 @@
         "title": "Szybka odpowiedź"
       },
       "personal": {
-        "body": "Wyślij mi konfigurację, z której korzystasz dziś. Powiem ci, co pasuje od razu i w których przypadkach uczciwą odpowiedzią jest osobna integracja.",
+        "body": "Wyślij mi konfigurację, z której korzystasz dziś. Powiem Ci, co pasuje od razu i w których przypadkach uczciwą odpowiedzią jest osobna integracja.",
         "title": "Omówmy Twój przepływ pracy"
       }
     },
@@ -3083,7 +3083,7 @@
       "danger": {
         "deleteLabel": "Usuń widżet {name}"
       },
-      "editTitle": "Edytuj {name}",
+      "editTitle": "Edytuj „{name}”",
       "kind": {
         "activityTimelineDescription": "Śledź zmiany rekordów, wiadomości oraz aktywność konta i kalendarza w kolejności chronologicznej.",
         "change": "Wybierz inny widżet",
@@ -3164,7 +3164,7 @@
         "filtersLabel": "{count, plural, =0 {Filtry, brak aktywnych} =1 {Filtry, 1 aktywny} few {Filtry, # aktywne} many {Filtry, # aktywnych} other {Filtry, # aktywnego}}"
       },
       "templates": {
-        "by": "Udostępnione przez {name}",
+        "by": "Udostępnia {name}",
         "description": "Użyj konfiguracji udostępnionej w Twojej przestrzeni roboczej i dostosuj ją do siebie.",
         "title": "Zacznij od szablonu"
       }
@@ -3207,7 +3207,7 @@
         "postalCodeRegionMismatch": "{field}: kod pocztowy należy do innego regionu ({expected}).",
         "regionUnknown": "{field}: region nie jest jednym z regionów tego kraju."
       },
-      "assignedTo": "Przypisany do",
+      "assignedTo": "Przypisano do",
       "column": "Kolumna {name}",
       "create": "Nowe rekordy",
       "created": "{count, plural, one {Utworzono # rekord} few {Utworzono # rekordy} many {Utworzono # rekordów} other {Utworzono # rekordu}}",
@@ -3295,7 +3295,7 @@
     "boardMoveTarget": "Przenieś rekord do: {group}.",
     "boardPickedUp": "Rekord podniesiony.",
     "calendar": {
-      "colorField": "Kolor według",
+      "colorField": "Koloruj według",
       "createOn": "Nowy rekord w dniu {date}",
       "dateField": "Pole daty",
       "emptyRange": "W tym okresie nic nie zaplanowano.",
@@ -3345,7 +3345,7 @@
       "hidden": "Ukryty na Twoich kartach",
       "hide": "Ukryj na moich kartach",
       "link": "Link",
-      "linkPrivate": "Tylko ty możesz otworzyć ten link, dopóki nie udostępnisz widoku.",
+      "linkPrivate": "Tylko Ty możesz otworzyć ten link, dopóki nie udostępnisz widoku.",
       "linkShared": "Współpracownicy, którzy mogą zobaczyć ten widok, otwierają go tym linkiem. Pozostali zobaczą, że nie jest im udostępniony.",
       "menu": "Udostępnij",
       "menuItem": "Udostępnij…",
@@ -3372,7 +3372,7 @@
         "saveToCreate": "Zapisz, aby utworzyć link.",
         "workspaceDisabled": "Linki publiczne są wyłączone dla tej przestrzeni roboczej w sekcji Ustawienia › Ogólne."
       },
-      "readOnly": "Udostępniony przez {name} · tylko do odczytu",
+      "readOnly": "Udostępnia {name} · tylko do odczytu",
       "roles": "Wybrane role",
       "rolesDescription": "Widzą go tylko członkowie z tymi rolami.",
       "rolesLabel": "Role",
@@ -3380,7 +3380,7 @@
       "savedRoles": "Udostępniono wybranym rolom",
       "savedWorkspace": "Udostępniono wszystkim w tej przestrzeni roboczej",
       "saveViewFirst": "Zapisz bieżące filtry jako widok, aby je udostępnić",
-      "sharedBy": "Udostępniony przez {name}",
+      "sharedBy": "Udostępnia {name}",
       "thisView": "Udostępnij ten widok",
       "title": "Udostępnij „{name}”",
       "withEveryone": "Wszystkim · tylko {name} może go edytować",
@@ -3391,7 +3391,7 @@
     "summaries": "Podsumowania",
     "views": {
       "activityCount": "{count, plural, one {# aktywność} few {# aktywności} many {# aktywności} other {# aktywności}}",
-      "aiLabel": "Zapytaj Mate o {name}",
+      "aiLabel": "Zapytaj Mate: {name}",
       "all": "Wszystkie",
       "allTab": {
         "activity": "Cała aktywność",
@@ -3418,7 +3418,7 @@
       "duplicate": "Duplikuj jako nowy widok",
       "duplicateName": "{name} (kopia)",
       "editTitle": "Edytuj widok",
-      "linkCopied": "Link skopiowany",
+      "linkCopied": "Skopiowano link",
       "menu": "Działania widoku",
       "modified": "Niezapisane zmiany",
       "moveLeft": "Przesuń w lewo",
@@ -3610,15 +3610,15 @@
     "fieldDropped": "Umieszczono pole {field}.",
     "fieldMoved": "Przeniesiono pole {field} do: {target}.",
     "fieldPickedUp": "Podniesiono pole {field}.",
-    "hideField": "Ukryj {field} w szczegółach",
+    "hideField": "Ukryj pole {field} w szczegółach",
     "overview": "Przegląd",
     "panelSwitcher": "Panele szczegółów",
     "personalize": "Dostosuj",
-    "pinField": "Przypnij {field} do przeglądu",
+    "pinField": "Przypnij pole {field} do przeglądu",
     "pinMore": "Przypnij lub odepnij pola",
     "reorderInstructions": "Naciśnij Spację lub Enter, aby podnieść pole. Użyj klawiszy strzałek, aby je przenieść, Spacji lub Enter, aby je upuścić, i Escape, aby anulować.",
-    "showField": "Pokaż {field} w szczegółach",
-    "unpinField": "Odepnij {field} od przeglądu"
+    "showField": "Pokaż pole {field} w szczegółach",
+    "unpinField": "Odepnij pole {field} od przeglądu"
   },
   "EntityTimeline": {
     "detailDescription": "Szczegóły aktywności i kontekst powiązanego rekordu.",
@@ -3641,7 +3641,7 @@
     "demoModeError": "W trybie demo zapisywanie, usuwanie i zmiana danych są niedostępne. <link>Zacznij teraz za darmo</link>, aby uzyskać dostęp do wszystkich funkcji.",
     "invalidInviteLink": "Link zaproszenia, którego użyto, jest nieprawidłowy lub mógł zostać zmieniony. Skontaktuj się z administratorem, aby poprosić o nowy, prawidłowy link zaproszenia i kontynuować rejestrację.",
     "invalidOnboardingIntent": "Ten link do wdrożenia jest nieprawidłowy. Wróć do wdrożenia lub otwórz ponownie oryginalny link zaproszenia.",
-    "inviteLinkExpired": "Link z zaproszeniem, którego próbowano użyć, wygasł i nie można już z niego korzystać. Skontaktuj się z administratorem i poproś o wygenerowanie nowego linku, aby dokończyć konfigurację konta.",
+    "inviteLinkExpired": "Link zaproszenia, którego próbowano użyć, wygasł i nie można już z niego korzystać. Poproś administratora o nowy link zaproszenia, aby dokończyć konfigurację konta.",
     "newVersion": "Dostępna jest nowa wersja Customermates. Odśwież stronę i spróbuj ponownie.",
     "onboardingSessionExpired": "Ta sesja wdrożenia wygasła. Otwórz ponownie oryginalny link zaproszenia lub ponownie wybierz sposób rozpoczęcia.",
     "reload": "Odśwież",
@@ -3659,7 +3659,7 @@
   },
   "feedback": {
     "general": {
-      "description": "Twoja opinia pomaga nam się doskonalić. Podziel się pomysłami, zgłoś problemy lub napisz, co działa dobrze, żebyśmy mogli zbudować lepszy produkt dla ciebie",
+      "description": "Twoja opinia pomaga nam się doskonalić. Podziel się pomysłami, zgłoś problemy lub napisz, co działa dobrze, żebyśmy mogli zbudować lepszy produkt dla Ciebie.",
       "title": "Podziel się opinią"
     },
     "success": "Opinia otrzymana. Oficjalnie należysz już do ekipy, która buduje produkt."
@@ -3748,7 +3748,7 @@
     "subtitle": "Administrator tej przestrzeni roboczej może go ponownie aktywować",
     "supportBody": "Dostęp wszystkich członków tej przestrzeni roboczej jest dezaktywowany, także wszystkich administratorów, na przykład dlatego, że jej subskrypcja wygasła. Nikt nie może odnowić subskrypcji ani ponownie aktywować członków z poziomu przestrzeni roboczej. Skontaktuj się z naszym zespołem pomocy technicznej, aby przywrócić dostęp, a następnie odśwież tę stronę.",
     "supportSubtitle": "Tylko nasz zespół pomocy technicznej może go przywrócić",
-    "title": "Twój dostęp do {workspace} jest nieaktywny"
+    "title": "Twój dostęp do przestrzeni roboczej {workspace} jest nieaktywny"
   },
   "Inbox": {
     "attachmentCount": "{count, plural, one {# załącznik:} few {# załączniki:} many {# załączników:} other {# załącznika:}}",
@@ -3826,18 +3826,18 @@
     },
     "edited": "(edytowano)",
     "emailActions": "Działania dla e-maila",
-    "emptyState": "Brak wiadomości. Połącz kanał w swoim profilu, aby zacząć je otrzymywać.",
+    "emptyState": "Brak wiadomości. Połącz konto w sekcji Ustawienia › Połączenia, aby zacząć je otrzymywać.",
     "folders": {
       "messageLocations": "Foldery i etykiety e-maila",
       "messageOptions": "Opcje folderu: {folders}",
       "moveConversation": "Przenieś rozmowę do folderu…",
-      "moved": "Przeniesiono do {folder}.",
-      "movedHidden": "Przeniesiono do {folder}. Nie jest już widoczne w Twojej skrzynce odbiorczej.",
+      "moved": "Przeniesiono do folderu {folder}.",
+      "movedHidden": "Przeniesiono do folderu {folder}. Nie jest już widoczne w Twojej skrzynce odbiorczej.",
       "moveMessage": "Przenieś ten e-mail do…",
-      "moveNothing": "Nie ma nic do przeniesienia do {folder}.",
-      "movePartial": "Przeniesiono część tej rozmowy do {folder}. Nie udało się przenieść wiadomości: {failed}.",
-      "moveRateLimited": "Przenoszenie do {folder} zatrzymano, ponieważ dostawca ogranicza liczbę zapytań. Spróbuj z resztą ponownie {retryAfter, select, later {później} other {{retryAfter}}}.",
-      "moveStopped": "Przeniesiono e-maile do {folder}: {moved}, po czym zatrzymano: {reason}"
+      "moveNothing": "Nie ma nic do przeniesienia do folderu {folder}.",
+      "movePartial": "Przeniesiono część tej rozmowy do folderu {folder}. Nie udało się przenieść wiadomości: {failed}.",
+      "moveRateLimited": "Przenoszenie do folderu {folder} zatrzymano, ponieważ dostawca ogranicza liczbę zapytań. Spróbuj z resztą ponownie {retryAfter, select, later {później} other {{retryAfter}}}.",
+      "moveStopped": "Przeniesiono e-maile do folderu {folder}: {moved}, po czym zatrzymano: {reason}"
     },
     "groupThread": "Grupa ({count, plural, one {# członek} few {# członków} many {# członków} other {# członka}})",
     "hideQuotedText": "Ukryj cytowany tekst",
@@ -3969,12 +3969,12 @@
     "urlAfterSave": "Tajny adres pojawi się po zapisaniu."
   },
   "InvitationCard": {
-    "inviter": "Zaproszenie od {inviterName}",
-    "joinAction": "Dalej",
+    "inviter": "Zaproszenie od: {inviterName}",
+    "joinAction": "Kontynuuj",
     "joinBody": "Przejdź dalej, aby skonfigurować profil i poprosić o dostęp. Administrator musi Cię zatwierdzić, zanim dołączysz.",
     "joinSubtitle": "Zalogowano jako {email}",
     "joinTitle": "Przyjmij zaproszenie",
-    "joinTitleNamed": "Dołącz do {workspace}"
+    "joinTitleNamed": "Dołącz do przestrzeni roboczej {workspace}"
   },
   "JoinWorkspace": {
     "backAction": "Wróć do wyboru",
@@ -4112,7 +4112,7 @@
     "expiry": "Link działa jeden raz i wygasa za 15 minut.",
     "fallback": "Jeśli powyższy przycisk nie działa, skopiuj i wklej ten link do przeglądarki: ",
     "intro": "Użyj przycisku poniżej, aby zalogować się do Customermates.",
-    "securityNotice": "Jeśli ta prośba nie pochodzi od ciebie, możesz bezpiecznie zignorować tę wiadomość.",
+    "securityNotice": "Jeśli ta prośba nie pochodzi od Ciebie, możesz bezpiecznie zignorować tę wiadomość.",
     "subject": "Twój link do logowania w Customermates"
   },
   "MassActions": {
@@ -4146,15 +4146,15 @@
     "subtitle": "{client} chce połączyć się z Twoim kontem."
   },
   "McpConsentWorkspace": {
-    "accountHint": "{client} wybiera przestrzeń roboczą przy każdym żądaniu. Jeśli opuścisz przestrzeń roboczą lub zostaniesz z niej usunięty, {client} straci do niej dostęp.",
+    "accountHint": "{client} wybiera przestrzeń roboczą przy każdym żądaniu. Jeśli opuścisz przestrzeń roboczą lub ktoś Cię z niej usunie, {client} straci do niej dostęp.",
     "accountTitle": "Zezwól {client} na korzystanie z Twojego konta Customermates",
     "fixed": {
-      "hint": "Ten starszy adres URL połączenia ma dostęp tylko do {workspace}. Połączenia dodane w sekcji Ustawienia › Połączenia mają dostęp do wszystkich Twoich przestrzeni roboczych.",
+      "hint": "Ten starszy adres URL połączenia ma dostęp tylko do przestrzeni roboczej {workspace}. Połączenia dodane w sekcji Ustawienia › Połączenia mają dostęp do wszystkich Twoich przestrzeni roboczych.",
       "notMember": "Ten adres URL MCP należy do przestrzeni roboczej, której nie jesteś członkiem. Zaloguj się na konto, którego tam używasz, albo połącz się ponownie, używając adresu URL z sekcji Ustawienia › Połączenia.",
       "unavailable": {
-        "inactive": "Twój dostęp do {workspace} jest dezaktywowany. Poproś administratora o jego ponowną aktywację.",
-        "pending": "Twoja prośba o dołączenie do {workspace} nadal czeka na zatwierdzenie. Połącz się ponownie, gdy administrator ją zatwierdzi.",
-        "permission": "Twoja rola w {workspace} nie pozwala na połączenia MCP. Połączenie przez MCP wymaga dostępu do odczytu „Wszystkie” w sekcji API i webhooki. Poproś administratora o jego przyznanie.",
+        "inactive": "Twój dostęp do przestrzeni roboczej {workspace} jest dezaktywowany. Poproś administratora o jego ponowną aktywację.",
+        "pending": "Twoja prośba o dołączenie do przestrzeni roboczej {workspace} nadal czeka na zatwierdzenie. Połącz się ponownie, gdy administrator ją zatwierdzi.",
+        "permission": "Twoja rola w przestrzeni roboczej {workspace} nie pozwala na połączenia MCP. Połączenie przez MCP wymaga dostępu do odczytu „Wszystkie” w sekcji API i webhooki. Poproś administratora o jego przyznanie.",
         "plan": "{workspace} nie ma aktywnej subskrypcji. Połącz się ponownie, gdy pojawi się plan.",
         "terms": "Zaktualizowany regulamin musi zostać zaakceptowany, zanim połączysz {workspace}. Otwórz Customermates, zaakceptuj go, a potem połącz się ponownie."
       }
@@ -4163,7 +4163,7 @@
     "noneAvailable": "Żadnej z Twoich przestrzeni roboczych nie można teraz używać przez MCP. Powód widać przy każdej z nich.",
     "termsForNewWorkspaces": "Aby {client} mógł tworzyć dla Ciebie nowe przestrzenie robocze, zaakceptuj regulamin. Możesz zatwierdzić bez tego; {client} będzie wtedy działać tylko w Twoich istniejących przestrzeniach roboczych.",
     "title": "Połącz {client} z tą przestrzenią roboczą",
-    "titleNamed": "Połącz {client} z {workspace}",
+    "titleNamed": "Połącz {client} z przestrzenią roboczą {workspace}",
     "unavailable": {
       "inactive": "Twój dostęp jest dezaktywowany",
       "permission": "Twoja rola nie ma dostępu do API",
@@ -4176,10 +4176,10 @@
     "action": "Usuń z przestrzeni roboczej",
     "blocked": {
       "lastAdmin": "{name} jest jedynym aktywnym administratorem tej przestrzeni roboczej. Najpierw nadaj rolę administratora innemu aktywnemu członkowi.",
-      "platformOperator": "To jedyne aktywne konto ostatniego operatora platformy Customermates, więc nie można go tutaj usunąć ani opuścić. Skontaktuj się z pomocą techniczną Customermates."
+      "platformOperator": "To jedyne aktywne konto ostatniego operatora platformy Customermates, więc nie może ono opuścić przestrzeni roboczej ani zostać tutaj usunięte. Skontaktuj się z pomocą techniczną Customermates."
     },
     "confirmDescription": "{name} straci dostęp do tej przestrzeni roboczej na każdym urządzeniu.",
-    "confirmTitle": "Usunąć {name} z {workspace}?",
+    "confirmTitle": "Usunąć osobę {name} z przestrzeni roboczej {workspace}?",
     "consequences": {
       "channels": "Skrzynki pocztowe i konta LinkedIn połączone tu przez tę osobę zostaną rozłączone.",
       "credentials": "Klucze API i połączenia MCP tej osoby dla tej przestrzeni roboczej przestaną działać.",
@@ -4317,7 +4317,7 @@
     "groups": {
       "earlier": "Wcześniej",
       "thisWeek": "W tym tygodniu",
-      "today": "Dziś"
+      "today": "Dzisiaj"
     },
     "kindHelp": {
       "dueToday": "Przypomnienia o datach, które nadchodzą dziś.",
@@ -4333,7 +4333,7 @@
     "markRead": "Oznacz jako przeczytane",
     "pageFilters": {
       "all": "Wszystkie",
-      "dueToday": "Na dziś",
+      "dueToday": "Termin dziś",
       "replyReceived": "Odpowiedzi",
       "ruleAlert": "Alerty",
       "unread": "Nieprzeczytane"
@@ -4355,9 +4355,9 @@
     "seeAll": "Zobacz wszystkie powiadomienia",
     "settings": "Ustawienia powiadomień",
     "turnOff": {
-      "body": "{email} nie będzie już otrzymywać e-maili „{kind}” z {workspace}. Można je ponownie włączyć w sekcji Profil i preferencje.",
+      "body": "{email} nie będzie już otrzymywać e-maili „{kind}” z przestrzeni roboczej {workspace}. Można je ponownie włączyć w sekcji Profil i preferencje.",
       "confirm": "Wyłącz e-maile",
-      "doneBody": "{email} nie otrzymuje już e-maili „{kind}” z {workspace}. Zaloguj się, aby włączyć je ponownie w sekcji Profil i preferencje.",
+      "doneBody": "{email} nie otrzymuje już e-maili „{kind}” z przestrzeni roboczej {workspace}. Zaloguj się, aby włączyć je ponownie w sekcji Profil i preferencje.",
       "doneTitle": "Te e-maile są wyłączone",
       "expiredBody": "Linki w e-mailach z powiadomieniami działają przez 30 dni. Otwórz link z nowszego e-maila albo zaloguj się i zmień swoje e-maile w sekcji Profil i preferencje.",
       "expiredTitle": "Ten link wygasł",
@@ -4386,7 +4386,7 @@
   },
   "OnboardingForm": {
     "agreeToTerms": "Mam upoważnienie do działania w imieniu klienta biznesowego i akceptuję <termsOfServiceLink>Regulamin</termsOfServiceLink> oraz <dpaLink>DPA</dpaLink>. Potwierdzam zapoznanie się z <dataPrivacyLink>Polityką prywatności</dataPrivacyLink>.",
-    "invitationFrom": "Zaproszenie od {inviterName}",
+    "invitationFrom": "Zaproszenie od: {inviterName}",
     "invitedAgreeToTerms": "Zobowiązuję się przestrzegać <termsOfServiceLink>Regulaminu</termsOfServiceLink> i potwierdzam zapoznanie się z <dpaLink>DPA</dpaLink> oraz <dataPrivacyLink>Polityką prywatności</dataPrivacyLink>."
   },
   "OnboardingPlaybooks": {
@@ -4410,7 +4410,7 @@
       "followUps": "Pominięty follow-up to często stracony projekt. Każde otwarte zapytanie ma kolejny krok i termin.\n\n## Kroki\n1. Odpowiadaj na nowe zapytanie w ciągu 1 dnia roboczego, nawet jeśli tylko po to, by napisać, kiedy przyjdzie wycena.\n2. Wyślij wycenę w obiecanym przeze mnie terminie.\n3. Odezwij się 3 dni robocze po wycenie z jednym krótkim pytaniem.\n4. Napisz jeszcze raz po 7 dniach roboczych i zaproponuj rozmowę lub mniejszy pierwszy krok.\n5. Po trzeciej wiadomości bez odpowiedzi przestań pisać i zapisz kolejny krok za 30 dni.\n6. Gdy projekt się kończy, poproś o opinię i ustaw kontakt w sprawie przyszłej współpracy.",
       "label": "Freelancerzy",
       "salesPlaybook": "## Jak zdobywam zlecenia\nPraca pochodzi z poleceń, od dawnych klientów, z platform i z LinkedIn. Klienci chcą szybko wiedzieć, czy dam radę wykonać zlecenie, kiedy i mniej więcej za ile.\n\n## Odpowiedź na zapytanie o projekt\n1. Odpowiedz szybko i osobiście, wspominając jeden szczegół z ich wiadomości.\n2. Zapytaj o to, czego potrzebuję do wyceny: zakres, termin, przedział budżetu i sposób współpracy.\n3. Napisz, kiedy mam wolne terminy, i zaproponuj krótką rozmowę, jeśli zakres jest niejasny.\n4. Wyślij wycenę tylko dla jasnego zakresu. Przy luźnym pytaniu podaj moją stawkę dzienną lub przedział i napisz, od czego zależy, używając wyłącznie potwierdzonych przeze mnie stawek.\n\n## Po wycenie\n- Powtórz, co jest w cenie, a co nie.\n- Nazwij kolejny krok: rozmowę, podpis lub datę rozpoczęcia.\n- Gdy klient milknie, stosuj zasady follow-upów.\n\n## Granice\n- Żadnej darmowej pracy poza krótką rozmową.\n- Żadnych zobowiązań co do terminów, zanim projekt zostanie potwierdzony.",
-      "toneOfVoice": "## Jak brzmię\nOsobiście, bezpośrednio i rzetelnie. Piszę jako ja, w pierwszej osobie.\n\n## Zasady\n- Krótkie wiadomości, jeden temat w każdej.\n- Zachowuj formalny ton, dopóki klient nie przejdzie na imiona, potem rób to samo.\n- Bądź konkretny w sprawie dostępności, ceny i kolejnych kroków.\n- Przyjaźnie, ale bez akapitów pogawędki przed przejściem do sedna.\n- Bez emoji w pierwszej wiadomości; potem dopasuj się do klienta."
+      "toneOfVoice": "## Jak brzmię\nOsobiście, bezpośrednio i rzetelnie. Piszę jako ja, w pierwszej osobie.\n\n## Zasady\n- Krótkie wiadomości, jeden temat w każdej.\n- Zachowuj formalny ton, dopóki klient nie przejdzie na imiona, potem rób to samo.\n- Pisz konkretnie o dostępności, cenie i kolejnych krokach.\n- Przyjaźnie, ale bez akapitów pogawędki przed przejściem do sedna.\n- Bez emoji w pierwszej wiadomości; potem dopasuj się do klienta."
     },
     "guide": {
       "intro": "Ta przestrzeń robocza powstała na bazie playbooka „{playbook}”. Mate czyta te strony, zanim napisze szkic odpowiedzi lub zaproponuje kolejny krok. Edytuj je, aż zabrzmią jak Ty: Twoje usługi, Twoje ceny i Twój sposób pisania."
@@ -4433,7 +4433,7 @@
     "ai": {
       "app": {
         "grok": {
-          "botSteps": "Grok Bot: w Connect apps wybierz Add a custom connector, następnie Remote HTTPS, i wklej URL jako Server URL. Dodaj nagłówek HTTP x-api-key ze standardowym kluczem API ze strony Klucze API.",
+          "botSteps": "Grok Bot: w Connect apps wybierz Add a custom connector, następnie Remote HTTPS, i wklej URL jako Server URL. Dodaj nagłówek HTTP x-api-key ze standardowym kluczem API z sekcji Ustawienia › Połączenia.",
           "description": "Czat Grok loguje się do Customermates przez OAuth, więc klucz API nie jest potrzebny.",
           "steps": "Otwórz grok.com/connectors, kliknij New Connector, wybierz Custom i wklej URL. Zaloguj się do Customermates i zatwierdź dostęp. W Grok Business lub Enterprise najpierw administrator zespołu dodaje konektor w konsoli xAI.",
           "title": "Dodaj Customermates jako własny konektor w Grok"
@@ -4473,7 +4473,7 @@
         "claudeButton": "Dodaj do Claude",
         "claudeDescription": "Otwórz w Claude okno własnego konektora z wypełnionymi danymi, a potem zaloguj się do Customermates i zatwierdź dostęp.",
         "claudeTitle": "Połącz swoje konto Claude",
-        "externalNote": "Ta konfiguracja odbywa się w nowej karcie lub w Twojej AI. Customermates nie weryfikuje automatycznie połączenia zewnętrznego. <guide>Przeczytaj pełny przewodnik konfiguracji</guide>.",
+        "externalNote": "Ta konfiguracja odbywa się w nowej karcie lub w Twoim AI. Customermates nie weryfikuje automatycznie połączenia zewnętrznego. <guide>Przeczytaj pełny przewodnik konfiguracji</guide>.",
         "urlLabel": "Adres URL serwera MCP",
         "workspaceNote": "Jedno połączenie obejmuje wszystkie Twoje przestrzenie robocze: {client} wybiera przestrzeń roboczą przy każdym żądaniu i na Twoją prośbę może utworzyć nową."
       },
@@ -4491,7 +4491,7 @@
           "cursor": "W Cursor otwórz Settings → Tools & MCP → Add new MCP server, a potem wklej:",
           "gemini": "Dodaj to do ~/.gemini/settings.json (scal z mcpServers, jeśli już istnieje):"
         },
-        "keyNote": "Skopiuj tę konfigurację teraz. Klucz API jest pokazywany raz i można go później unieważnić w swoim profilu. <guide>Przeczytaj pełny przewodnik konfiguracji</guide>.",
+        "keyNote": "Skopiuj tę konfigurację teraz. Klucz API jest pokazywany raz. Możesz go później usunąć w sekcji Ustawienia › Połączenia. <guide>Przeczytaj pełny przewodnik konfiguracji</guide>.",
         "label": "Połącz Customermates z {tool}"
       },
       "local": {
@@ -4641,7 +4641,7 @@
       "writesTitle": "Trzy strony Bazy wiedzy, gotowe do edycji"
     },
     "profile": {
-      "discovery": "Jak nas znalazłeś? (opcjonalnie)",
+      "discovery": "Skąd o nas wiesz? (opcjonalnie)",
       "languageFromBrowser": "{language} · z Twojej przeglądarki",
       "teamSize": {
         "label": "Ile osób będzie korzystać z tej przestrzeni roboczej?",
@@ -4792,7 +4792,7 @@
       "ofCap": "{percent}% miesięcznego limitu {cap}"
     },
     "users": {
-      "description": "{active} aktywnych, {pending} oczekuje na autoryzację",
+      "description": "{active} aktywnych, {pending} czeka na zatwierdzenie",
       "label": "Użytkownicy"
     },
     "workspaces": {
@@ -5111,7 +5111,7 @@
     "cancel": "Anuluj rezerwację",
     "cancelledText": "Rezerwacja została anulowana, a zaproszenie do kalendarza wycofane.",
     "cancelReason": "Powód (opcjonalnie)",
-    "changesOff": "Aby zmienić tę rezerwację, skontaktuj się z {host}.",
+    "changesOff": "Aby zmienić tę rezerwację, skontaktuj się z gospodarzem ({host}).",
     "confirm": "Potwierdź rezerwację",
     "confirmedText": "Zaproszenie do kalendarza otrzymasz e-mailem.",
     "confirmedTitle": "Rezerwacja potwierdzona",
@@ -5141,13 +5141,13 @@
     },
     "rateLimited": "Zbyt wiele żądań. Spróbuj ponownie za kilka minut.",
     "reschedule": "Zmień termin",
-    "rescheduleConfirm": "Przenieś na ten termin",
-    "rescheduledText": "Rezerwacja została przeniesiona. Otrzymasz zaktualizowane zaproszenie do kalendarza.",
+    "rescheduleConfirm": "Zmień na ten termin",
+    "rescheduledText": "Termin rezerwacji został zmieniony. Otrzymasz zaktualizowane zaproszenie do kalendarza.",
     "rescheduleTitle": "Wybierz nowy termin",
     "retry": "Spróbuj ponownie",
     "stateCancelled": "Ta rezerwacja została anulowana.",
-    "stateCancelledByHost": "Ta rezerwacja została anulowana przez organizatora ({host}).",
-    "stateCancelledByHostReason": "Ta rezerwacja została anulowana przez organizatora ({host}). Powód: {reason}",
+    "stateCancelledByHost": "Ta rezerwacja została anulowana przez gospodarza ({host}).",
+    "stateCancelledByHostReason": "Ta rezerwacja została anulowana przez gospodarza ({host}). Powód: {reason}",
     "statePast": "To spotkanie już się odbyło.",
     "timeZone": "Godziny wyświetlane w strefie {timeZone}",
     "timeZoneChange": "Strefa czasowa {timeZone}, zmień",
@@ -5155,7 +5155,7 @@
     "timeZoneSearch": "Szukaj stref czasowych",
     "unavailable": "Ta strona rezerwacji jest niedostępna.",
     "video": "Wideorozmowa",
-    "with": "Z {host}"
+    "with": "Gospodarz: {host}"
   },
   "PublicForm": {
     "afterSubmit": {
@@ -5272,7 +5272,7 @@
     },
     "errors": {
       "consent": "Wyraź zgodę, aby kontynuować.",
-      "email": "Podaj prawidłowy adres e-mail.",
+      "email": "Wpisz prawidłowy adres e-mail.",
       "invalid": "Sprawdź tę odpowiedź.",
       "required": "To pole jest wymagane.",
       "summaryCount": "{count, plural, one {# odpowiedź wymaga Twojej uwagi.} few {# odpowiedzi wymagają Twojej uwagi.} many {# odpowiedzi wymaga Twojej uwagi.} other {# odpowiedzi wymaga Twojej uwagi.}}"
@@ -5293,7 +5293,7 @@
     "unavailableTitle": "Formularz niedostępny"
   },
   "PublicLink": {
-    "byline": "Udostępnione przez {workspace}",
+    "byline": "Udostępnia {workspace}",
     "bylineListWithoutWorkspace": "Udostępniona lista",
     "bylineWithoutWorkspace": "Udostępniony pulpit",
     "empty": "Ten pulpit nie ma jeszcze wykresów.",
@@ -5354,7 +5354,7 @@
     },
     "monthFailed": "Nie udało się wczytać tego miesiąca.",
     "moreOverdue": "{count, plural, one {Jeszcze # rekord po terminie} few {Jeszcze # rekordy po terminie} many {Jeszcze # rekordów po terminie} other {Jeszcze # rekordu po terminie}}",
-    "nextDays": "{count, plural, one {Dziś} few {Następne # dni} many {Następne # dni} other {Następne # dnia}}",
+    "nextDays": "{count, plural, one {Dzisiaj} few {Następne # dni} many {Następne # dni} other {Następne # dnia}}",
     "nextMonth": "Pokaż następny miesiąc",
     "noDateField": "Lista {list} nie ma jeszcze pola typu Data, Data i godzina, Zakres dat lub Zakres daty i godziny. Dodaj takie pole w sekcji Model danych albo wybierz inną listę.",
     "noUpcoming": "{count, plural, one {Dziś nie ma rekordów.} few {W ciągu najbliższych # dni nie ma rekordów.} many {W ciągu najbliższych # dni nie ma rekordów.} other {W ciągu najbliższych # dnia nie ma rekordów.}}",
@@ -5374,7 +5374,7 @@
     "attribution": "Dane mapy: Natural Earth",
     "cluster": "{count, plural, one {# rekord, przybliż} few {# rekordy, przybliż} many {# rekordów, przybliż} other {# rekordu, przybliż}}",
     "colorBy": "Koloruj według",
-    "colorSummary": "kolorowane według {field}",
+    "colorSummary": "kolorowane według pola {field}",
     "detailField": "Pole szczegółów",
     "failed": "Nie udało się wczytać mapy.",
     "label": "Mapa: {name}",
@@ -5386,7 +5386,7 @@
     "point": "{name}, {address}",
     "postcodePrecision": "Umieszczono w środku obszaru jego kodu pocztowego",
     "sizeBy": "Rozmiar według",
-    "sizeSummary": "rozmiar według {field}",
+    "sizeSummary": "rozmiar według pola {field}",
     "truncated": "{count, plural, one {Wyświetlono pierwszy # rekord z lokalizacją.} few {Wyświetlono pierwsze # rekordy z lokalizacją.} many {Wyświetlono pierwszych # rekordów z lokalizacją.} other {Wyświetlono pierwszych # rekordu z lokalizacją.}}",
     "unavailable": "Ta mapa jest niedostępna. Sprawdź jej konfigurację lub dostęp.",
     "withoutLocation": "{count, plural, one {# rekord bez lokalizacji} few {# rekordy bez lokalizacji} many {# rekordów bez lokalizacji} other {# rekordu bez lokalizacji}}"
@@ -5648,11 +5648,11 @@
       "blockedMessage": "Element {name} nie może zostać usunięty, dopóki inne części Twojej konfiguracji nadal z niego korzystają.",
       "blockers": {
         "calculation": "Obliczenie {source} korzysta z: {target}.",
-        "parentAccess": "{source} otrzymuje dostęp przez: {target}.",
+        "parentAccess": "Lista {source} otrzymuje dostęp przez relację {target}.",
         "requiresRestore": "Najpierw przywróć: {target}. Należy do tego: {source}.",
         "routine": "Automatyzacja {source} reaguje na zmiany: {target}.",
         "rule": "Automatyzacja {source} reaguje na zmiany: {target}.",
-        "snapshotTrigger": "{source} zapisuje swoją wartość, gdy zmienia się: {target}.",
+        "snapshotTrigger": "Pole {source} zapisuje swoją wartość, gdy zmienia się pole {target}.",
         "webhook": "Webhook {source} wysyła zmiany dotyczące: {target}.",
         "widget": "Widżet {source} mierzy: {target}."
       },
@@ -5745,7 +5745,7 @@
     "fieldTabs": {
       "calculation": "Obliczenie"
     },
-    "fileAddedBy": "Dodane przez {name}",
+    "fileAddedBy": "Dodane przez: {name}",
     "fileAddRow": "{mode, select, many {Dodaj pliki lub upuść je tutaj} other {Dodaj plik lub upuść go tutaj}}",
     "fileCancelUpload": "Anuluj przesyłanie: {name}",
     "fileDimensions": "{width} × {height}",
@@ -6161,7 +6161,7 @@
     "attribution": "Rekord może pojawić się w kilku grupach. Suma grup może przekraczać sumę całkowitą.",
     "contributingCount": "{count, plural, one {# rekord składowy} few {# rekordy składowe} many {# rekordów składowych} other {# rekordu składowego}}",
     "contributingRecords": "Zaznaczenie na wykresie",
-    "dataTitle": "Dane dla {name}",
+    "dataTitle": "Dane: {name}",
     "funnelClosedStage": "{label}: {value}, etap utracony pokazany poza lejkiem.",
     "funnelTooltip": "{value} ({conversion} z poprzedniego kroku)",
     "group": "Grupuj według",
@@ -6291,7 +6291,7 @@
           "filtersWithDeletion": "Skonfigurowane filtry dotyczą utworzonych i zaktualizowanych rekordów. Usunięte rekordy korzystają ze swojej migawki z chwili usunięcia i pomijają te filtry.",
           "ownerAccess": "Właściciel automatyzacji musi nadal być aktywny i mieć dostęp do połączonego konta lub rekordu.",
           "paused": "Włącz i zapisz tę automatyzację, zanim wywołasz zdarzenie.",
-          "suppression": "Zdarzenia wywołane przez zaplanowaną automatyzację nie uruchamiają zaplanowanych automatyzacji.",
+          "suppression": "Zdarzenia wywołane przez zaplanowane automatyzacje nie uruchamiają zaplanowanych automatyzacji.",
           "unsaved": "Najpierw zapisz te zmiany. Do tego czasu zdarzenia korzystają z ostatnio zapisanej konfiguracji.",
           "watchedFields": "W przypadku zdarzeń aktualizacji co najmniej jedno obserwowane pole musi rzeczywiście się zmienić: {fields}."
         },
@@ -6375,10 +6375,10 @@
   },
   "RoutineRunStatus": {
     "blocked": "Zablokowane",
-    "failed": "Nieudane",
+    "failed": "Niepowodzenie",
     "partial": "Częściowe",
     "queued": "W kolejce",
-    "running": "W trakcie",
+    "running": "W toku",
     "skipped": "Pominięte",
     "succeeded": "Zakończone sukcesem"
   },
@@ -6430,9 +6430,9 @@
     "wednesday": "Środa"
   },
   "Runners": {
-    "actions": "Opcje dla {name}",
+    "actions": "Opcje: {name}",
     "add": "Dodaj runnera",
-    "addDescription": "Podaj maszynę, na której będzie działać runner. Token otrzymasz tylko raz; runner używa go do pobierania Twoich zadań agenta w tej przestrzeni roboczej.",
+    "addDescription": "Podaj maszynę, na której będzie działać runner. Token otrzymasz tylko raz; runner używa go do pobierania Twoich uruchomień agenta w tej przestrzeni roboczej.",
     "addTitle": "Dodaj runnera",
     "clientNames": {
       "claude": "Claude Code",
@@ -6440,29 +6440,29 @@
       "gemini": "Gemini CLI"
     },
     "computersTitle": "Twoje komputery",
-    "description": "Runner uruchamia Twoje kroki agenta z Twoim własnym Claude Code, Codex lub Gemini CLI na Twojej maszynie. Pobiera zadania automatyzacji, których jesteś właścicielem, uruchamia CLI, w którym masz aktywne logowanie, i odsyła wynik. Customermates nigdy nie otrzymuje Twojego logowania do CLI.",
+    "description": "Runner uruchamia Twoje kroki agenta z Twoim własnym Claude Code, Codex lub Gemini CLI na Twojej maszynie. Pobiera uruchomienia Twoich automatyzacji, uruchamia CLI, w którym masz aktywne logowanie, i odsyła wynik. Customermates nigdy nie otrzymuje Twojego logowania do CLI.",
     "dockerDescription": "Uruchamia tego samego runnera w kontenerze. Zamontuj folder logowania swojego CLI, aby pozostało zalogowane. W systemie macOS Claude Code przechowuje logowanie w Pęku kluczy: przekaż tam jego klucz API lub token w zmiennej.",
     "dockerTitle": "Uruchom w Dockerze",
     "empty": "Nie masz jeszcze żadnego runnera. Dodaj go, aby uruchamiać kroki agenta we własnym CLI.",
     "installDescription": "Wymaga Node 24 oraz Claude Code, Codex lub Gemini CLI, zalogowanego na tej maszynie.",
     "installTitle": "Uruchom z Node",
-    "jobMinutes": "Limit czasu na zadanie",
-    "jobMinutesDescription": "Jak długo jedno zadanie może działać, zanim runner je zatrzyma, od 10 do 120 minut. Zadania czekające za długim zadaniem również czekają dłużej, zanim zakończą się przekroczeniem czasu.",
-    "jobMinutesFor": "Limit czasu na zadanie na {name}",
-    "jobMinutesMeta": "do {minutes} min na zadanie",
+    "jobMinutes": "Limit czasu na uruchomienie",
+    "jobMinutesDescription": "Jak długo może trwać jedno uruchomienie, zanim runner je zatrzyma, od 10 do 120 minut. Uruchomienia, które czekają za długim uruchomieniem, również czekają dłużej, zanim zakończą się przekroczeniem czasu.",
+    "jobMinutesFor": "Limit czasu na uruchomienie: {name}",
+    "jobMinutesMeta": "do {minutes} min na uruchomienie",
     "jobMinutesValue": "{minutes} min",
     "noClients": "Nie znaleziono CLI",
     "offline": {
-      "body": "Twoje zadania agenta czekają, a w ciągu ostatnich 10 minut nie połączył się żaden Twój runner, który mógłby je podjąć. Uruchom runnera lub sprawdź maszynę, na której działa. Zadanie, które czeka dłużej niż 15 minut, kończy się przekroczeniem czasu.",
+      "body": "Twoje uruchomienia agenta czekają, a w ciągu ostatnich 10 minut nie połączył się żaden Twój runner, który mógłby je podjąć. Uruchom runnera lub sprawdź maszynę, na której działa. Uruchomienie, które czeka dłużej niż 15 minut, kończy się przekroczeniem czasu.",
       "title": "Twój runner jest offline"
     },
     "offlineSince": "Offline od {date}",
     "owner": "Dodany przez",
     "revoke": "Unieważnij",
-    "revokeDescription": "{name} nie może już pobierać zadań, a zadania, które wykonuje lub które na niego czekają, kończą się jako anulowane. Tej operacji nie można cofnąć. Dodaj nowego runnera, aby ponownie połączyć maszynę.",
+    "revokeDescription": "{name} nie może już pobierać uruchomień, a te, które wykonuje lub które na niego czekają, kończą się jako anulowane. Tej operacji nie można cofnąć. Dodaj nowego runnera, aby ponownie połączyć maszynę.",
     "revokeTitle": "Unieważnić tego runnera?",
     "sending": "Zezwalaj na wysyłanie",
-    "sendingFor": "Zezwalaj na wysyłanie na {name}",
+    "sendingFor": "Zezwalaj na wysyłanie: {name}",
     "sendingOffMeta": "wysyłanie wyłączone",
     "startCommand": "Polecenie startowe",
     "startCommandCopied": "Skopiowano polecenie startowe. Odczytuje token runnera z CUSTOMERMATES_RUNNER_TOKEN.",
@@ -6476,7 +6476,7 @@
     "toastRevoked": "Runner unieważniony",
     "tokenCreated": "Runner dodany. Skopiuj token teraz, jest pokazywany tylko raz.",
     "tokenLabel": "Token runnera",
-    "tokenWarning": "Każdy, kto ma ten token, może pobierać Twoje zadania runnera w tej przestrzeni roboczej. Unieważnij runnera, jeśli token wycieknie.",
+    "tokenWarning": "Każdy, kto ma ten token, może pobierać Twoje uruchomienia dla runnera w tej przestrzeni roboczej. Unieważnij runnera, jeśli token wycieknie.",
     "withheld": "Twoja rola nie widzi runnerów, więc żaden nie jest tutaj wymieniony."
   },
   "ScheduleMeeting": {
@@ -6491,7 +6491,7 @@
     "cancelConfirmTitle": "Odwołać to spotkanie?",
     "cancelDone": "Spotkanie odwołane",
     "created": "Spotkanie zaplanowane",
-    "defaultTitle": "Spotkanie z {name}",
+    "defaultTitle": "Spotkanie: {name}",
     "duration": "{minutes} min",
     "editTitle": "Edytuj spotkanie",
     "eventLoadFailed": "Nie udało się wczytać spotkania. Zamknij to okno i spróbuj ponownie.",
@@ -6576,7 +6576,7 @@
     "sectionActions": "Opcje: {section}",
     "sectionDeleted": "Sekcja usunięta",
     "sectionName": "Nazwa sekcji",
-    "show": "Pokaż {item}",
+    "show": "Pokaż: {item}",
     "title": "Dostosuj pasek boczny",
     "topLevel": "Najwyższy poziom"
   },
@@ -6635,7 +6635,7 @@
     }
   },
   "SourceBadge": {
-    "aiLabel": "Zbudowany wokół Twojej AI",
+    "aiLabel": "Zbudowany wokół Twojego AI",
     "label": "Kod źródłowy dostępny"
   },
   "StructuredData": {
@@ -6808,8 +6808,8 @@
     "hubCtaAction": "Nie wiesz, który szablon wybrać?",
     "hubCtaDescription": "Zacznij darmowy okres próbny, połącz agenta i opisz swoją pracę. Zaproponuje konfigurację, a Ty zatwierdzisz ją, zanim cokolwiek zostanie zapisane.",
     "hubEyebrow": "Darmowe szablony CRM dla agentów AI",
-    "hubLede": "Gotowe konfiguracje do Twojej pracy. Skopiuj jedną do Claude, ChatGPT lub Codex, a zbuduje Twoje listy, etapy i działania następcze do zatwierdzenia.",
-    "hubMetaDescription": "Gotowe szablony CRM do bazy klientów, lejka sprzedaży i nie tylko. Skopiuj jeden do Claude, ChatGPT lub Codex, a zbuduje listy i działania następcze.",
+    "hubLede": "Gotowe konfiguracje do Twojej pracy. Skopiuj jedną do Claude, ChatGPT lub Codex, a zbuduje Twoje listy, etapy i follow-upy do zatwierdzenia.",
+    "hubMetaDescription": "Gotowe szablony CRM do bazy klientów, lejka sprzedaży i nie tylko. Skopiuj jeden do Claude, ChatGPT lub Codex, a zbuduje listy i follow-upy.",
     "hubMetaTitle": "Darmowe szablony CRM dla agentów AI",
     "hubSteps": {
       "approve": "Zatwierdź plan",
@@ -6826,7 +6826,7 @@
     "pairedBody": "Ten szablon wspiera naszą stronę: {name}.",
     "pairedLink": "Więcej: {name}",
     "pairedTitle": "Część szerszego rozwiązania",
-    "promptLead": "Jeden prompt dla Claude, ChatGPT lub Codex. Tworzy listy, widoki, pulpit i karty rekordów dla całego zespołu, a po Twojej zgodzie wypełnia je danymi z połączonej poczty i LinkedIna.",
+    "promptLead": "Jeden prompt dla Claude, ChatGPT lub Codex. Tworzy listy, widoki, pulpit i karty rekordów dla całego zespołu, a po Twojej zgodzie wypełnia je danymi z połączonej poczty i LinkedIn.",
     "promptOwnInstance": "Masz własną instancję? Ten sam prompt działa też tam.",
     "promptTitle": "Prompt",
     "proofLead": "Skopiuj tę konfigurację do swojego agenta AI, a zbuduje ją w Twoim CRM do zatwierdzenia.",
@@ -6834,7 +6834,7 @@
     "proofSetsUp": "Tworzy",
     "proofTitle": "Zacznij od gotowego szablonu",
     "relatedTitle": "Więcej szablonów z tego obszaru",
-    "routineLead": "Szablon odtwarza stały tryb pracy, który ta praca już ma, żeby działała dalej po konfiguracji.",
+    "routineLead": "Szablon odtwarza automatyzację, którą ta praca już ma, żeby działała dalej po konfiguracji.",
     "ruleAgent": "Działa przez Twojego agenta",
     "ruleDueAfter": "{days, plural, one {Termin po # dniu} few {Termin po # dniach} many {Termin po # dniach} other {Termin po # dnia}}",
     "ruleDueSame": "Termin tego samego dnia",
@@ -6846,9 +6846,9 @@
     "sourcesLead": "Praktyka stojąca za tym szablonem pochodzi z tych stron.",
     "sourcesTitle": "Źródła",
     "stagesTitle": "Etapy",
-    "startFree": "Zacznij za darmo",
+    "startFree": "Rozpocznij bezpłatny okres próbny",
     "step1Body": "Ten szablon będzie gotowy w Twojej nowej przestrzeni roboczej w około minutę.",
-    "step1Link": "Zacznij za darmo",
+    "step1Link": "Rozpocznij bezpłatny okres próbny",
     "step1Title": "Zacznij za darmo",
     "step2Body": "Skopiuj poniższy prompt do Claude, ChatGPT lub Codex, połączonego z Twoją przestrzenią roboczą. Najpierw czyta Twoją przestrzeń oraz połączoną pocztę i LinkedIn, a potem prostymi słowami proponuje konfigurację.",
     "step2Title": "Wklej prompt do agenta AI",
@@ -6857,7 +6857,7 @@
     "stepsTitle": "Jak to działa",
     "switchKit": {
       "checked": "Kroki eksportu sprawdzono {date}.",
-      "cta": "Zacznij za darmo",
+      "cta": "Rozpocznij bezpłatny okres próbny",
       "exportLabel": "Jak wyeksportować",
       "movesLabel": "Co zostaje przeniesione",
       "note": "Twój agent nigdy nie zmienia narzędzia, które opuszczasz. Czyta Twój eksport, pokazuje dopasowanie kolumn, czeka na Twoje potwierdzenie i importuje jedną listę naraz. Import czyta pliki .xlsx i CSV do 10 MB oraz pięć tysięcy wierszy na arkusz, a plan Free mieści [[commercial.limit.free.maxRecords]] rekordów.",
@@ -6929,7 +6929,7 @@
     "deletedPermanently": "Usunięto trwale",
     "deletePermanently": "Usuń trwale",
     "deletePermanentlyManyTitle": "Trwale usunąć {count, plural, one {# element} few {# elementy} many {# elementów} other {# elementu}}?",
-    "deletePermanentlyTitle": "Trwale usunąć {name}?",
+    "deletePermanentlyTitle": "Trwale usunąć „{name}”?",
     "deletionPartlyFailed": "Nie udało się usunąć niektórych elementów i pozostają one w Koszu. Wszystko inne zostało usunięte trwale.",
     "deletionPending": "Niektóre elementy są nadal usuwane w tle. Pozostają w Koszu, dopóki to się nie zakończy.",
     "empty": "Opróżnij kosz",
@@ -6963,7 +6963,7 @@
       "listDeleted": "{count, plural, one {# element pozostaje w Koszu, ponieważ jego lista jest w Koszu. Najpierw przywróć listę.} few {# elementy pozostają w Koszu, ponieważ ich lista jest w Koszu. Najpierw przywróć listę.} many {# elementów pozostaje w Koszu, ponieważ ich lista jest w Koszu. Najpierw przywróć listę.} other {# elementów pozostaje w Koszu, ponieważ ich lista jest w Koszu. Najpierw przywróć listę.}}",
       "nameTaken": "{count, plural, one {# element pozostaje w Koszu, ponieważ inny element używa teraz jego nazwy lub miejsca.} few {# elementy pozostają w Koszu, ponieważ inny element używa teraz ich nazwy lub miejsca.} many {# elementów pozostaje w Koszu, ponieważ inny element używa teraz ich nazwy lub miejsca.} other {# elementów pozostaje w Koszu, ponieważ inny element używa teraz ich nazwy lub miejsca.}}",
       "notFound": "{count, plural, one {# element już nie istnieje i opuścił Kosz.} few {# elementy już nie istnieją i opuściły Kosz.} many {# elementów już nie istnieje i opuściło Kosz.} other {# elementów już nie istnieje i opuściło Kosz.}}",
-      "operationPending": "{count, plural, one {# element pozostaje w Koszu, dopóki przywracanie kończy się w tle. Przywróć go ponownie po zakończeniu.} few {# elementy pozostają w Koszu, dopóki przywracanie kończy się w tle. Przywróć je ponownie po zakończeniu.} many {# elementów pozostaje w Koszu, dopóki przywracanie kończy się w tle. Przywróć je ponownie po zakończeniu.} other {# elementów pozostaje w Koszu, dopóki przywracanie kończy się w tle. Przywróć je ponownie po zakończeniu.}}",
+      "operationPending": "{count, plural, one {# element pozostaje w Koszu, dopóki przywracanie nie zakończy się w tle. Potem spróbuj ponownie.} few {# elementy pozostają w Koszu, dopóki przywracanie nie zakończy się w tle. Potem spróbuj ponownie.} many {# elementów pozostaje w Koszu, dopóki przywracanie nie zakończy się w tle. Potem spróbuj ponownie.} other {# elementu pozostaje w Koszu, dopóki przywracanie nie zakończy się w tle. Potem spróbuj ponownie.}}",
       "parentDeleted": "{count, plural, one {# element pozostaje w Koszu, ponieważ to, do czego należy, jest w Koszu. Najpierw to przywróć.} few {# elementy pozostają w Koszu, ponieważ to, do czego należą, jest w Koszu. Najpierw to przywróć.} many {# elementów pozostaje w Koszu, ponieważ to, do czego należą, jest w Koszu. Najpierw to przywróć.} other {# elementów pozostaje w Koszu, ponieważ to, do czego należą, jest w Koszu. Najpierw to przywróć.}}",
       "requiresRestore": "{count, plural, one {# element pozostaje w Koszu, ponieważ coś, czego potrzebuje, jest w Koszu. Najpierw to przywróć.} few {# elementy pozostają w Koszu, ponieważ coś, czego potrzebują, jest w Koszu. Najpierw to przywróć.} many {# elementów pozostaje w Koszu, ponieważ coś, czego potrzebują, jest w Koszu. Najpierw to przywróć.} other {# elementów pozostaje w Koszu, ponieważ coś, czego potrzebują, jest w Koszu. Najpierw to przywróć.}}",
       "routineLimitReached": "{count, plural, one {# zaplanowana automatyzacja pozostaje w Koszu, ponieważ właściciel ma już wszystkie zaplanowane automatyzacje, które obejmuje jego plan.} few {# zaplanowane automatyzacje pozostają w Koszu, ponieważ właściciel ma już wszystkie zaplanowane automatyzacje, które obejmuje jego plan.} many {# zaplanowanych automatyzacji pozostaje w Koszu, ponieważ właściciel ma już wszystkie zaplanowane automatyzacje, które obejmuje jego plan.} other {# zaplanowanych automatyzacji pozostaje w Koszu, ponieważ właściciel ma już wszystkie zaplanowane automatyzacje, które obejmuje jego plan.}}"
@@ -6988,7 +6988,7 @@
     "title": "Propozycja przedłużenia okresu próbnego"
   },
   "TrialWelcome": {
-    "body": "Miło, że jesteś z nami. Jestem Ben, założyciel Customermates, i chętnie pomogę ci szybko zacząć oraz ułatwić pierwsze kroki konfiguracji.",
+    "body": "Miło, że jesteś z nami. Jestem Ben, założyciel Customermates, i chętnie pomogę Ci szybko zacząć oraz ułatwić pierwsze kroki konfiguracji.",
     "dismiss": "Jeśli masz pytania lub chcesz indywidualnego wprowadzenia, po prostu odpowiedz na ten e-mail. Trafi prosto do mojej skrzynki odbiorczej.",
     "greeting": "Cześć {firstName},",
     "planNote": "Twój okres próbny obejmuje wszystko z planu Pro, więc od razu możesz wypróbować pełną obsługę wiadomości.",
@@ -7103,18 +7103,18 @@
     "formattingLocaleHint": "Określa format liczb, dat i walut."
   },
   "VerifyEmail": {
-    "expiry": "Kod jest ważny przez {minutes} minut. Wpisz go w przeglądarce, w której się zarejestrowałeś.",
+    "expiry": "Kod jest ważny przez {minutes} minut. Wpisz go w przeglądarce użytej do rejestracji.",
     "intro": "Wpisz ten kod w Customermates, aby potwierdzić swój adres e-mail:",
-    "securityNotice": "Jeśli ta prośba nie pochodzi od ciebie, możesz bezpiecznie zignorować i usunąć tę wiadomość.",
-    "subject": "{code} to twój kod potwierdzający Customermates",
+    "securityNotice": "Jeśli ta prośba nie pochodzi od Ciebie, możesz bezpiecznie zignorować i usunąć tę wiadomość.",
+    "subject": "{code} to Twój kod potwierdzający Customermates",
     "title": "Potwierdź swój adres e-mail"
   },
   "VerifyEmailCard": {
     "body": "Wpisz 6-cyfrowy kod, który wysłaliśmy na <strong>{email}</strong>. Nie masz ważnego kodu? Wyślij nowy.",
     "existingAccountNote": "Jeśli ten adres ma już konto, zamiast kodu wysłaliśmy link do logowania.",
-    "invitationFrom": "Zaproszenie od {inviterName}",
+    "invitationFrom": "Zaproszenie od: {inviterName}",
     "retiredLink": "Adresy e-mail potwierdza się teraz kodem zamiast linkiem. Wyślij nowy kod i wpisz go tutaj.",
-    "retiredLinkSignedOut": "Adresy e-mail potwierdza się teraz kodem zamiast linkiem. Zaloguj się, a potem wpisz kod, który ci wyślemy.",
+    "retiredLinkSignedOut": "Adresy e-mail potwierdza się teraz kodem zamiast linkiem. Zaloguj się, a potem wpisz kod, który Ci wyślemy.",
     "signedOutBody": "Zaloguj się na swoje konto, aby otrzymać nowy kod potwierdzający.",
     "subtitle": "Potwierdź swój adres e-mail, aby kontynuować.",
     "title": "Potwierdzenie adresu e-mail"
@@ -7235,7 +7235,7 @@
       "approve": "Zatwierdź",
       "approved": "Propozycja zatwierdzona",
       "back": "Wszystkie propozycje",
-      "current": "Obecna",
+      "current": "Bieżąca",
       "deleteNotice": "Zatwierdzenie trwale usuwa tę stronę.",
       "description": "Zmiany zasugerowane przez Mate podczas uruchamiania automatyzacji. Baza wiedzy zmienia się tylko po zatwierdzeniu propozycji.",
       "empty": "Żadne propozycje nie czekają na sprawdzenie.",
@@ -7322,7 +7322,7 @@
         "heading": "Do uzupełnienia przez Twój zespół",
         "losses": "Gdzie lepiej sprawdza się {competitor}",
         "offer": "Co oferuje {competitor} i w jakiej cenie",
-        "response": "Jak odpowiadamy, gdy potencjalny klient wspomina o {competitor}",
+        "response": "Jak odpowiadamy, gdy potencjalny klient wspomina konkurenta {competitor}",
         "wins": "Gdzie klienci wybierają nas zamiast {competitor}"
       },
       "gapsHeading": "Luki do potwierdzenia",
@@ -7379,13 +7379,13 @@
       "action": "Dołącz do przestrzeni roboczej",
       "body": "Administrator zatwierdza Twoją prośbę, zanim uzyskasz dostęp. Twoje pozostałe przestrzenie robocze pozostają bez zmian.",
       "title": "Dołącz do tej przestrzeni roboczej",
-      "titleNamed": "Dołącz do {workspace}"
+      "titleNamed": "Dołącz do przestrzeni roboczej {workspace}"
     },
     "member": {
       "action": "Otwórz przestrzeń roboczą",
       "body": "Otwórz ją, aby kontynuować pracę.",
       "title": "Już należysz do tej przestrzeni roboczej",
-      "titleNamed": "Już należysz do {workspace}"
+      "titleNamed": "Już należysz do przestrzeni roboczej {workspace}"
     },
     "otherAccount": "Użyj innego konta",
     "pending": {
@@ -7408,12 +7408,12 @@
     "workspaceNamePlaceholder": "np. Acme Sales"
   },
   "WorkspaceRemovalNotice": {
-    "body": "Usunięto cię z przestrzeni roboczej „{workspace}” w Customermates. Twój dostęp wygasł, a Twoje klucze API i połączenia MCP dla tej przestrzeni roboczej przestały działać.",
+    "body": "Usunięto Cię z przestrzeni roboczej „{workspace}” w Customermates. Twój dostęp wygasł, a Twoje klucze API i połączenia MCP dla tej przestrzeni roboczej przestały działać.",
     "cta": "Zaloguj się",
     "greeting": "Cześć {firstName},",
     "otherWorkspaces": "Twoje konto i pozostałe przestrzenie robocze pozostają bez zmian, więc możesz logować się jak zwykle.",
-    "rejoin": "Jeśli potrzebujesz ponownie dostępu, możesz poprosić o dołączenie do „{workspace}” przez link zaproszenia. Administrator musi zatwierdzić Twoją prośbę.",
-    "subject": "Usunięto cię z „{workspace}”",
+    "rejoin": "Jeśli potrzebujesz ponownie dostępu, możesz poprosić o dołączenie do przestrzeni roboczej „{workspace}” przez link zaproszenia. Administrator musi zatwierdzić Twoją prośbę.",
+    "subject": "Usunięto Cię z przestrzeni roboczej „{workspace}”",
     "title": "Dostęp do przestrzeni roboczej wygasł"
   },
   "Workspaces": {
@@ -7439,15 +7439,15 @@
     "dangerZone": "Strefa zagrożenia",
     "delete": "Usuń przestrzeń roboczą",
     "deleteBlocked": {
-      "billingActive": "Ta przestrzeń robocza ma nadal subskrypcję, która może być rozliczana lub wznowiona. Anuluj ją i poczekaj na jej zakończenie albo skontaktuj się z pomocą techniczną.",
-      "checkoutPending": "Trwa realizacja płatności dla tej przestrzeni roboczej. Anuluj ją lub poczekaj na zakończenie, a następnie usuń przestrzeń roboczą.",
-      "invoiced": "Przestrzenie robocze w planie fakturowanym są zamykane przez pomoc techniczną. Skontaktuj się z pomocą techniczną, aby usunąć tę przestrzeń roboczą.",
+      "billingActive": "Ta przestrzeń robocza nadal ma subskrypcję, która może zostać rozliczona lub wznowiona. Anuluj ją i poczekaj, aż się zakończy, lub skontaktuj się z pomocą techniczną.",
+      "checkoutPending": "Trwa płatność dla tej przestrzeni roboczej. Anuluj ją lub poczekaj na jej zakończenie, a potem usuń przestrzeń roboczą.",
+      "invoiced": "Przestrzenie robocze w planie rozliczanym fakturą są zamykane przez pomoc techniczną. Skontaktuj się z pomocą techniczną, aby usunąć tę przestrzeń roboczą.",
       "notAdmin": "Tylko administrator może usunąć tę przestrzeń roboczą.",
       "notCreator": "Tylko administrator, który utworzył tę przestrzeń roboczą, może ją usunąć.",
-      "platformOperator": "Usunięcie tej przestrzeni roboczej pozostawiłoby platformę Customermates bez operatora platformy z aktywnym kontem, więc nie można jej tutaj usunąć. Skontaktuj się z pomocą techniczną Customermates."
+      "platformOperator": "Usunięcie tej przestrzeni roboczej sprawiłoby, że żaden operator platformy Customermates nie miałby aktywnego konta, więc nie można jej tutaj usunąć. Skontaktuj się z pomocą techniczną Customermates."
     },
     "deleteConfirmDescription": "To trwale usuwa jej rekordy, Bazę wiedzy, automatyzacje, webhooki i połączone konta. Każdy członek traci dostęp, a jego klucze API i połączenia MCP dla niej przestają działać. Tej operacji nie można cofnąć.",
-    "deleteConfirmTitle": "Usunąć {name}?",
+    "deleteConfirmTitle": "Usunąć „{name}”?",
     "deleteDescription": "Trwale usuń tę przestrzeń roboczą i wszystko, co w niej jest, dla wszystkich członków.",
     "fallbackName": "Przestrzeń robocza",
     "firstPlan": {
@@ -7457,10 +7457,10 @@
     },
     "leave": "Opuść przestrzeń roboczą",
     "leaveConfirmDescription": "Tracisz dostęp do jej rekordów, Bazy wiedzy i połączeń, a Twoje klucze API i połączenia MCP dla niej przestają działać. Aby wrócić, możesz poprosić o ponowne dołączenie przez link zaproszenia, a administrator musi zatwierdzić Twoją prośbę.",
-    "leaveConfirmTitle": "Opuścić {name}?",
+    "leaveConfirmTitle": "Opuścić „{name}”?",
     "leaveDescription": "Usuń siebie z tej przestrzeni roboczej. Twoje pozostałe przestrzenie robocze pozostają bez zmian.",
     "leaveInactiveConfirmDescription": "Twój dostęp do tej przestrzeni roboczej jest dezaktywowany, a administrator tej przestrzeni roboczej może go ponownie aktywować. Opuszczenie jest ostateczne: późniejsza ponowna aktywacja nie przywróci Ci dostępu. Twoje klucze API i połączenia MCP dla niej zostają usunięte. Aby wrócić, możesz poprosić o ponowne dołączenie przez link zaproszenia, a administrator musi zatwierdzić Twoją prośbę.",
-    "leaveNamed": "Opuść {name}",
+    "leaveNamed": "Opuść: {name}",
     "leaveNoAdminConfirmDescription": "Subskrypcja tej przestrzeni roboczej wygasła, a dostęp wszystkich członków został dezaktywowany. Tylko nasz zespół pomocy technicznej może go przywrócić. Opuszczenie jest ostateczne: przywrócony dostęp nie obejmie Ciebie. Twoje klucze API i połączenia MCP dla niej zostają usunięte. Do powrotu potrzebny jest link zaproszenia i administrator, który zatwierdzi Twoją prośbę, a ta przestrzeń robocza nie ma obecnie żadnego aktywnego administratora.",
     "leavePausedConfirmDescription": "Twój dostęp jest tylko wstrzymany i wraca, gdy tylko ta przestrzeń robocza wybierze płatny plan. Opuszczenie jest ostateczne: późniejsze przejście na płatny plan nie przywróci Ci dostępu. Twoje klucze API i połączenia MCP dla niej zostają usunięte. Aby wrócić, możesz poprosić o ponowne dołączenie przez link zaproszenia, a administrator musi zatwierdzić Twoją prośbę.",
     "leaveShort": "Opuść",
@@ -7483,7 +7483,7 @@
     "slugLabel": "Adres URL przestrzeni roboczej",
     "slugReadOnly": "Linki do tej przestrzeni roboczej używają {path}. Tylko członkowie, którzy mogą zarządzać przestrzenią roboczą, mogą go zmienić.",
     "switch": "Przełącz",
-    "switchTo": "Przełącz na {name}",
+    "switchTo": "Przełącz na: {name}",
     "unavailable": {
       "description": "Została usunięta, jej adres URL się zmienił lub Twój dostęp został cofnięty. Przejdź do pulpitu, aby kontynuować.",
       "open": "Przejdź do pulpitu",
@@ -7540,11 +7540,11 @@
       "contactSupport": "Skontaktuj się z pomocą techniczną",
       "dependency": "Ta część czeka na wcześniejszą część, która się nie zakończyła.",
       "error": "W tej części coś poszło nie tak.",
-      "generation": "Tym razem AI nie wygenerowała użytecznego wyniku.",
+      "generation": "Tym razem AI nie wygenerowało użytecznego wyniku.",
       "invalidPlan": "Plan nie pasował do Twojej przestrzeni roboczej.",
       "permission": "Twoja rola nie pozwala na tę zmianę.",
       "schemaChanged": "Twoja przestrzeń robocza zmieniła się, gdy ta część była w toku.",
-      "spendCap": "Budżet konfiguracji tej przestrzeni roboczej został wykorzystany, dlatego ta część została zatrzymana. Wszystko, co zostało ukończone do tej pory, zostaje zachowane. Napisz do nas, a pomożemy ci dokończyć konfigurację.",
+      "spendCap": "Budżet konfiguracji tej przestrzeni roboczej został wykorzystany, dlatego ta część została zatrzymana. Wszystko, co zostało ukończone do tej pory, zostaje zachowane. Napisz do nas, a pomożemy Ci dokończyć konfigurację.",
       "supportSubject": "Budżet konfiguracji przestrzeni roboczej"
     },
     "interview": {
@@ -7554,7 +7554,7 @@
       "entryLabel": "Wpis {index}",
       "followUpsSubtitle": "Niektóre odpowiedzi mogą oznaczać więcej niż jedno. Te pytania to rozstrzygną.",
       "followUpsTitle": "Jeszcze kilka szczegółów",
-      "optionalPlaceholder": "Zostaw puste, jeśli nic nie przychodzi ci do głowy",
+      "optionalPlaceholder": "Zostaw puste, jeśli nic nie przychodzi Ci do głowy",
       "pickOne": "Wybierz jedną odpowiedź, aby kontynuować",
       "rangeFrom": "Od",
       "rangeTo": "Do",
@@ -7654,7 +7654,7 @@
         "label": "Co chcesz śledzić?"
       },
       "teamSize": {
-        "label": "Tylko ty czy zespół?"
+        "label": "Tylko Ty czy zespół?"
       },
       "workWith": {
         "label": "Z kim pracujesz?"
@@ -7664,8 +7664,8 @@
       "contracts": ["Wdrożenie", "Aktywna", "Do odnowienia", "Odnowiona", "Zakończona"],
       "deals": ["Nowe zapytanie", "Nawiązano kontakt", "Oferta wysłana", "Wygrana", "Przegrana"],
       "dealsClients": ["Zapytanie", "Pierwsza rozmowa", "Propozycja wysłana", "Wygrana", "Przegrana"],
-      "hiring": ["Aplikacja", "Rozmowa kwalifikacyjna", "Oferta", "Zatrudniony", "Odrzucony"],
-      "investors": ["Nawiązano kontakt", "Pierwsze spotkanie", "Weryfikacja", "Zobowiązał się", "Zrezygnował"],
+      "hiring": ["Aplikacja", "Rozmowa kwalifikacyjna", "Oferta", "Zatrudnienie", "Odrzucenie"],
+      "investors": ["Nawiązano kontakt", "Pierwsze spotkanie", "Weryfikacja", "Zobowiązanie", "Rezygnacja"],
       "marketing": ["Pomysł", "W toku", "Gotowe", "Opublikowane"],
       "orders": ["Nowe", "Potwierdzone", "Wysłane", "Opłacone"],
       "partners": ["Nawiązano kontakt", "W rozmowach", "Aktywny", "Wstrzymany"],
