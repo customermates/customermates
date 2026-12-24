@@ -250,7 +250,7 @@ test("configures lookup, rollup, snapshot and manual values, then builds a weigh
     await expect(dialog).not.toBeVisible();
   });
 
-  await test.step("switch Deal Value to manual, retain its result, and continue weighting the entered amount", async () => {
+  await test.step("switch Deal value to manual, retain its result, and continue weighting the entered amount", async () => {
     await followConfigureLink(page);
     await openConfigureRow(page, "Fields", "Value");
     await chooseValueSource(page, "Entered manually");

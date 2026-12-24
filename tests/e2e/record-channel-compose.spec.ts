@@ -216,7 +216,7 @@ test("opens a list-qualified inbox and preserves, saves, edits and sends channel
   await expect(page.getByRole("button", { name: "👍", exact: true })).not.toBeVisible();
   const draftText = await body.innerText();
   await body.press("Escape");
-  const guard = page.getByRole("alertdialog", { name: "Unsaved Changes", exact: true });
+  const guard = page.getByRole("alertdialog", { name: "Unsaved changes", exact: true });
   await expect(guard).toBeVisible();
   await guard.getByRole("button", { name: "Cancel", exact: true }).click();
   await expect(body).toHaveText(draftText);

@@ -45,7 +45,7 @@ test("moves a board card with the keyboard and restores relationship and date gr
   const recordId = created.rows[0].id as string;
   await chooseTopBarAction(page, "Appearance");
   await page.locator("#records-layout-board").click();
-  await page.getByRole("combobox", { name: "Group By", exact: true }).click();
+  await page.getByRole("combobox", { name: "Group by", exact: true }).click();
   await page.getByRole("option", { name: "Stage", exact: true }).click();
   await closeAppearance();
   const card = page.locator(`[data-item-id="${recordId}"]`);
@@ -82,7 +82,7 @@ test("moves a board card with the keyboard and restores relationship and date gr
   await expect.poll(() => pending.size).toBe(0);
   await card.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
   await chooseTopBarAction(page, "Appearance");
-  await page.getByRole("combobox", { name: "Group By", exact: true }).click();
+  await page.getByRole("combobox", { name: "Group by", exact: true }).click();
   await page.getByRole("option", { name: "Organizations", exact: true }).click();
   await closeAppearance();
   await expect(page.locator('[data-slot="kanban-root"]')).toContainText("Example organization");
@@ -103,7 +103,7 @@ test("moves a board card with the keyboard and restores relationship and date gr
   await expect(page.locator('[data-slot="kanban-root"]')).toContainText("Example organization");
   await expect(card).toBeVisible();
   await chooseTopBarAction(page, "Appearance");
-  await page.getByRole("combobox", { name: "Group By", exact: true }).click();
+  await page.getByRole("combobox", { name: "Group by", exact: true }).click();
   await page.getByRole("option", { name: "Created at · Month", exact: true }).click();
   await closeAppearance();
   await expect(page).toHaveURL(/groupBy=system%3AcreatedAt%3Amonth/);

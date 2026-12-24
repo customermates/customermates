@@ -677,7 +677,7 @@ test("board columns keep a one-line header, one fixed width and collapse into st
   await expect(page.locator("#records-add")).toBeEnabled();
   await chooseTopBarAction(page, "Appearance");
   await page.locator("#records-layout-board").click();
-  await page.getByRole("combobox", { name: "Group By", exact: true }).click();
+  await page.getByRole("combobox", { name: "Group by", exact: true }).click();
   await page.getByRole("option", { name: "Stage", exact: true }).click();
   if (testInfo.project.name === "mobile") await page.locator('[data-slot="drawer-close"]').click();
   else await page.keyboard.press("Escape");

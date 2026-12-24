@@ -1894,7 +1894,7 @@
     },
     "defaultData": {
       "contact": {
-        "columnLabel": "Vertriebsphase",
+        "columnLabel": "Vertriebspipeline",
         "options": {
           "contact": "Kontaktiert",
           "inProgress": "In Bearbeitung",
@@ -2602,8 +2602,8 @@
       "system": "System"
     },
     "navigationGuard": {
-      "message": "Du hast nicht gespeicherte Änderungen. Möchtest du diese Seite wirklich verlassen? Deine Änderungen gehen verloren.",
-      "title": "Nicht gespeicherte Änderungen"
+      "message": "Du hast ungespeicherte Änderungen. Möchtest du diese Seite wirklich verlassen? Deine Änderungen gehen verloren.",
+      "title": "Ungespeicherte Änderungen"
     },
     "never": "Nie",
     "none": "Keine",
@@ -3470,7 +3470,7 @@
     "viewAsMarkdown": "Als Markdown ansehen"
   },
   "DocsSidebar": {
-    "apiKeys": "API-Keys",
+    "apiKeys": "API-Schlüssel",
     "appAgents": "Agenten",
     "appAssistant": "Assistent",
     "appAutomations": "Automatisierungen",
@@ -3495,7 +3495,7 @@
     "connectConnector": "Custom Connector",
     "connectYourAi": "KI verbinden",
     "filterSyntax": "Filter-Syntax",
-    "getStarted": "Einstieg",
+    "getStarted": "Erste Schritte",
     "gettingStarted": "Erste Schritte",
     "goBack": "Zurück",
     "integrations": "Integrationen",

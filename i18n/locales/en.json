@@ -1894,10 +1894,10 @@
     },
     "defaultData": {
       "contact": {
-        "columnLabel": "Sales Pipeline",
+        "columnLabel": "Sales pipeline",
         "options": {
           "contact": "Contact",
-          "inProgress": "In Progress",
+          "inProgress": "In progress",
           "lost": "Lost",
           "new": "New",
           "qualified": "Qualified",
@@ -1922,8 +1922,8 @@
           "archived": "Archived",
           "blocked": "Blocked",
           "done": "Done",
-          "inProgress": "In Progress",
-          "onHold": "On Hold",
+          "inProgress": "In progress",
+          "onHold": "On hold",
           "open": "Open"
         }
       }
@@ -2281,67 +2281,67 @@
     "events": {
       "automation": {
         "rule": {
-          "fired": "Automation Rule Fired"
+          "fired": "Automation rule fired"
         }
       },
       "booking": {
-        "changed": "Booking Changed"
+        "changed": "Booking changed"
       },
       "connected_account": {
-        "created": "Account Connected",
-        "deleted": "Account Disconnected",
-        "reconnected": "Account Reconnected",
-        "resynced": "Account Resynced",
-        "updated": "Account Visibility Changed"
+        "created": "Account connected",
+        "deleted": "Account disconnected",
+        "reconnected": "Account reconnected",
+        "resynced": "Account resynced",
+        "updated": "Account visibility changed"
       },
       "form": {
-        "submitted": "Form Submitted"
+        "submitted": "Form submitted"
       },
       "legal": {
-        "documents_accepted": "Legal Documents Accepted",
-        "notice_sent": "Legal Notice Sent"
+        "documents_accepted": "Legal documents accepted",
+        "notice_sent": "Legal notice sent"
       },
       "messaging": {
         "calendar": {
-          "changed": "Calendar Changed"
+          "changed": "Calendar changed"
         },
         "calendar_event": {
-          "changed": "Calendar Event Changed"
+          "changed": "Calendar event changed"
         },
         "chat": {
-          "deleted": "Chat Deleted",
-          "updated": "Chat Updated"
+          "deleted": "Chat deleted",
+          "updated": "Chat updated"
         },
         "email": {
-          "deleted": "Email Deleted",
-          "received": "Email Received"
+          "deleted": "Email deleted",
+          "received": "Email received"
         },
         "message": {
-          "deleted": "Message Deleted",
-          "reaction": "Message Reaction",
-          "received": "Message Received",
-          "updated": "Message Updated"
+          "deleted": "Message deleted",
+          "reaction": "Message reaction",
+          "received": "Message received",
+          "updated": "Message updated"
         },
         "relation": {
-          "created": "Relation Created"
+          "created": "Relation created"
         }
       },
       "operator": {
         "billing_usage": {
-          "read": "Billing Usage Viewed"
+          "read": "Billing usage viewed"
         },
         "users": {
-          "detail": "Member Account Viewed"
+          "detail": "Member account viewed"
         },
         "workspace": {
-          "read": "Workspace Viewed"
+          "read": "Workspace viewed"
         }
       },
       "public_link": {
-        "allowed": "Public Links Allowed",
-        "blocked": "Public Links Turned Off",
-        "created": "Public Link Created",
-        "revoked": "Public Link Revoked"
+        "allowed": "Public links allowed",
+        "blocked": "Public links turned off",
+        "created": "Public link created",
+        "revoked": "Public link revoked"
       },
       "record": {
         "created": "Record created",
@@ -2358,36 +2358,36 @@
         "updated": "Data model changed"
       },
       "records": {
-        "exported": "Records Exported"
+        "exported": "Records exported"
       },
       "role": {
-        "created": "Role Created",
-        "deleted": "Role Deleted",
-        "updated": "Role Updated"
+        "created": "Role created",
+        "deleted": "Role deleted",
+        "updated": "Role updated"
       },
       "routine": {
-        "created": "Scheduled Automation Created",
-        "deleted": "Scheduled Automation Moved to Trash",
-        "deletedPermanently": "Scheduled Automation Deleted Permanently",
-        "restored": "Scheduled Automation Restored",
-        "updated": "Scheduled Automation Updated"
+        "created": "Scheduled automation created",
+        "deleted": "Scheduled automation moved to Trash",
+        "deletedPermanently": "Scheduled automation deleted permanently",
+        "restored": "Scheduled automation restored",
+        "updated": "Scheduled automation updated"
       },
       "user": {
-        "registered": "User Registered",
-        "updated": "User Updated"
+        "registered": "User registered",
+        "updated": "User updated"
       },
       "webhook": {
-        "created": "Webhook Created",
-        "deleted": "Webhook Deleted",
-        "received": "Webhook Received",
-        "updated": "Webhook Updated"
+        "created": "Webhook created",
+        "deleted": "Webhook deleted",
+        "received": "Webhook received",
+        "updated": "Webhook updated"
       },
       "wiki_page": {
-        "created": "Knowledge Base Page Created",
-        "deleted": "Knowledge Base Page Moved to Trash",
-        "deletedPermanently": "Knowledge Base Page Deleted Permanently",
-        "restored": "Knowledge Base Page Restored",
-        "updated": "Knowledge Base Page Updated"
+        "created": "Knowledge Base page created",
+        "deleted": "Knowledge Base page moved to Trash",
+        "deletedPermanently": "Knowledge Base page deleted permanently",
+        "restored": "Knowledge Base page restored",
+        "updated": "Knowledge Base page updated"
       }
     },
     "filters": {
@@ -2506,13 +2506,13 @@
       "bodyTemplate": "Body template",
       "changedFields": "Changed fields",
       "company": "Company",
-      "confirmEmail": "Confirm Email",
-      "confirmPassword": "Confirm Password",
+      "confirmEmail": "Confirm email",
+      "confirmPassword": "Confirm password",
       "country": "Country",
       "datePlaceholder": "Pick a date",
       "dateRangePlaceholder": "Pick a range",
       "description": "Description",
-      "displayLanguage": "Display Language",
+      "displayLanguage": "Display language",
       "displayOptions": {
         "reverseXAxis": "Reverse X-axis",
         "reverseYAxis": "Reverse Y-axis",
@@ -2527,10 +2527,10 @@
       "enabled": "Active",
       "events": "Events",
       "feedback": "Feedback",
-      "firstName": "First Name",
-      "formattingLocale": "Formatting Locale",
+      "firstName": "First name",
+      "formattingLocale": "Formatting locale",
       "headers": "Custom headers",
-      "lastName": "Last Name",
+      "lastName": "Last name",
       "message": "Message",
       "name": "Name",
       "password": "Password",
@@ -2603,7 +2603,7 @@
     },
     "navigationGuard": {
       "message": "You have unsaved changes. Are you sure you want to leave this page? Your changes will be lost.",
-      "title": "Unsaved Changes"
+      "title": "Unsaved changes"
     },
     "never": "Never",
     "none": "None",
@@ -2664,11 +2664,11 @@
         "event": "Event",
         "events": "Events",
         "expiresAt": "Expires at",
-        "firstName": "First Name",
+        "firstName": "First name",
         "firstValue": "First value",
         "isSystemRole": "System role",
         "lastActiveAt": "Last active",
-        "lastName": "Last Name",
+        "lastName": "Last name",
         "lastRequest": "Last used",
         "lastRunAt": "Last run",
         "members": "Members",
@@ -2685,22 +2685,22 @@
         "signupSource": "Signup",
         "source": "Source",
         "status": "Status",
-        "statusCode": "Status Code",
+        "statusCode": "Status code",
         "subscription": "Subscription",
         "tags": "Tags",
         "target": "Target",
-        "totalQuantity": "Service Quantity",
-        "totalValue": "Deal Value",
+        "totalQuantity": "Service quantity",
+        "totalValue": "Deal value",
         "trialEnd": "Trial ends",
         "trigger": "Trigger",
         "type": "Type",
         "updatedAt": "Updated at",
         "url": "URL",
-        "weightedValue": "Weighted Value",
+        "weightedValue": "Weighted value",
         "workspace": "Workspace"
       },
       "fields": "Fields",
-      "groupBy": "Group By",
+      "groupBy": "Group by",
       "layout": "Layout",
       "layouts": {
         "board": "Board",
@@ -2872,7 +2872,7 @@
       "permissions": "Permission issue",
       "stopped": "Stopped"
     },
-    "subTypeBoth": "Email & Calendar",
+    "subTypeBoth": "Email & calendar",
     "subTypeCalendar": "Calendar",
     "subTypeEmail": "Email",
     "syncing": "Syncing in background",
@@ -3059,15 +3059,15 @@
     },
     "displayTypes": {
       "areaChart": "Area over time",
-      "doughnutChart": "Doughnut Chart",
+      "doughnutChart": "Doughnut chart",
       "funnelChart": "Funnel",
-      "horizontalBarChart": "Horizontal Bar Chart",
-      "horizontalBarChartWithLabels": "Horizontal Bar Chart with Labels",
+      "horizontalBarChart": "Horizontal bar chart",
+      "horizontalBarChartWithLabels": "Horizontal bar chart with labels",
       "number": "Number",
-      "radarChart": "Radar Chart",
+      "radarChart": "Radar chart",
       "rankedTable": "Ranked table",
-      "verticalBarChart": "Vertical Bar Chart",
-      "verticalBarChartWithLabels": "Vertical Bar Chart with Labels"
+      "verticalBarChart": "Vertical bar chart",
+      "verticalBarChartWithLabels": "Vertical bar chart with labels"
     },
     "mainView": "Main",
     "widgetEditor": {
@@ -3450,9 +3450,9 @@
     "connectToCursor": "Connect to Cursor",
     "connectToVsCode": "Connect to VS Code",
     "copyFailed": "Failed to copy.",
-    "copyMcpCommand": "Copy MCP Command",
-    "copyMcpConfig": "Copy MCP Config",
-    "copyPage": "Copy Page",
+    "copyMcpCommand": "Copy MCP command",
+    "copyMcpConfig": "Copy MCP config",
+    "copyPage": "Copy page",
     "englishOnlyAlert": "The technical API endpoint documentation is only available in English. This is because API documentation requires precise technical terminology and consistency with industry standards.",
     "liveDataAlert": "Performing operations in the API playground will affect your live data.",
     "markdownCopied": "Copied page to clipboard.",
@@ -3470,7 +3470,7 @@
     "viewAsMarkdown": "View as Markdown"
   },
   "DocsSidebar": {
-    "apiKeys": "API Keys",
+    "apiKeys": "API keys",
     "appAgents": "Agents",
     "appAssistant": "Assistant",
     "appAutomations": "Automations",
@@ -3479,24 +3479,24 @@
     "appDashboard": "Dashboard",
     "appGuide": "App guide",
     "appInbox": "Inbox",
-    "appOnboarding": "Onboarding Wizard",
+    "appOnboarding": "Onboarding wizard",
     "appProfile": "Profile",
     "appRecords": "Records",
     "appRoutines": "Routines",
     "appRunners": "Runners",
-    "appSearch": "Global Search",
+    "appSearch": "Global search",
     "appTrash": "Trash",
     "appWorkspaces": "Workspaces",
-    "architectureSecurity": "Architecture & Security",
+    "architectureSecurity": "Architecture & security",
     "changelog": "Changelog",
     "compareEditions": "Compare editions",
-    "concepts": "Core Concepts",
+    "concepts": "Core concepts",
     "connectCli": "CLI & editors",
     "connectConnector": "Custom connector",
     "connectYourAi": "Connect your AI",
-    "filterSyntax": "Filter Syntax",
-    "getStarted": "Get Started",
-    "gettingStarted": "Getting Started",
+    "filterSyntax": "Filter syntax",
+    "getStarted": "Get started",
+    "gettingStarted": "Getting started",
     "goBack": "Go back",
     "integrations": "Integrations",
     "introduction": "Introduction",
@@ -3509,16 +3509,16 @@
     "openapi": "OpenAPI 3.1.0",
     "quickstart": "Quickstart",
     "releases": "Releases",
-    "selfHosting": "Self-Hosting",
+    "selfHosting": "Self-hosting",
     "webhooks": "Webhooks"
   },
   "Editor": {
-    "blockQuote": "Block Quote",
+    "blockQuote": "Block quote",
     "bold": "Bold",
-    "bulletList": "Bullet List",
+    "bulletList": "Bullet list",
     "code": "Code",
-    "codeBlock": "Code Block",
-    "confirm": "Apply Link",
+    "codeBlock": "Code block",
+    "confirm": "Apply link",
     "divider": "Divider",
     "formatting": "Formatting",
     "heading": "Heading",
@@ -3531,10 +3531,10 @@
     "link": "Link",
     "loadRemoteImage": "Load image from {host}",
     "noResults": "No results",
-    "normalText": "Normal Text",
-    "numberedList": "Numbered List",
+    "normalText": "Normal text",
+    "numberedList": "Numbered list",
     "placeholder": "Type / for commands…",
-    "removeLink": "Remove Link",
+    "removeLink": "Remove link",
     "strikethrough": "Strikethrough",
     "table": "Table",
     "tableAddColumn": "Add column",
@@ -3542,7 +3542,7 @@
     "tableDelete": "Delete table",
     "tableDeleteColumn": "Delete column",
     "tableDeleteRow": "Delete row",
-    "taskList": "Task List",
+    "taskList": "Task list",
     "underline": "Underline",
     "urlPlaceholder": "Enter URL…"
   },
@@ -3660,7 +3660,7 @@
   "feedback": {
     "general": {
       "description": "Your feedback helps us improve. Share ideas, report issues, or tell us what's working well so we can build a better product for you.",
-      "title": "Share Your Feedback"
+      "title": "Share your feedback"
     },
     "success": "Feedback received. You're officially part of the build crew."
   },
@@ -4198,7 +4198,7 @@
   },
   "NavigationBar": {
     "addPickerTitle": "Create new…",
-    "affiliate": "Affiliate Program",
+    "affiliate": "Affiliate program",
     "automations": "Automations",
     "dashboard": "Dashboard",
     "data": "Data",
@@ -4213,7 +4213,7 @@
     "public": {
       "agenciesAndVas": "Agencies and VAs",
       "agenticCrm": "Agentic CRM",
-      "aiAgents": "AI Agents",
+      "aiAgents": "AI agents",
       "allFeatures": "All features",
       "allIntegrations": "All integrations",
       "allTeams": "All teams",
@@ -4695,7 +4695,7 @@
   "OperatorAudit": {
     "emptyBody": "Adjust the search or filters to widen the log.",
     "emptyTitle": "No audit events match these filters",
-    "navigation": "Audit Log",
+    "navigation": "Audit log",
     "values": {
       "action": {
         "adConversionExportRead": "Ad conversions exported",
@@ -6587,7 +6587,7 @@
     "inviteSubtitle": "{inviterName} invited you to join a workspace. Sign in to review the invitation.",
     "inviteSubtitleNamed": "{inviterName} invited you to join {workspace}. Sign in to review the invitation.",
     "rememberMe": "Remember me",
-    "signInCta": "Sign In",
+    "signInCta": "Sign in",
     "signInTitle": "Sign in to your account",
     "switchToSignUp": "New to Customermates? <registerLink>Create an account →</registerLink>"
   },
@@ -6601,7 +6601,7 @@
     "inviteTitle": "Accept Company Invitation",
     "signUpCta": "Create account",
     "switchToSignIn": "Already have an account? <signInLink>Sign in →</signInLink>",
-    "title": "Create a Customermates Account"
+    "title": "Create a Customermates account"
   },
   "SolutionStage": {
     "alt": "{area} in the example workspace, using demo data",
@@ -6640,7 +6640,7 @@
   },
   "StructuredData": {
     "breadcrumb": {
-      "allFeatures": "All Features",
+      "allFeatures": "All features",
       "blog": "Blog",
       "compare": "Compare",
       "features": "Features",
@@ -6750,13 +6750,13 @@
   },
   "SubscriptionExpiredView": {
     "administratorRequiredDescription": "A company administrator must restore the subscription. Retry after they have done so, or contact our support team for help.",
-    "contactSupportCta": "Contact Support",
+    "contactSupportCta": "Contact support",
     "manualEnterpriseBillingDescription": "Your enterprise workspace is billed manually. Contact our support team to restore access, then retry.",
     "retry": "Retry",
     "selfServiceCheckoutDescription": "Your workspace no longer has an active subscription. Choose a plan to continue using Customermates, or contact our support team if you have any questions.",
     "subtitle": "Workspace access is paused",
-    "supportEmailSubject": "Subscription Inquiry",
-    "title": "Subscription Required"
+    "supportEmailSubject": "Subscription inquiry",
+    "title": "Subscription required"
   },
   "SubscriptionInactivationNotice": {
     "body": "Your account is now inactive because your subscription has been unpaid or expired for more than 3 days. If you want to continue, I can help you restore access quickly.",
@@ -7095,7 +7095,7 @@
     "language": "Language",
     "menu": "Personal menu",
     "sendFeedback": "Send feedback",
-    "signOut": "Sign Out",
+    "signOut": "Sign out",
     "theme": "Theme"
   },
   "UserSettingsForm": {
@@ -7124,7 +7124,7 @@
     "emptyTitle": "No deliveries yet"
   },
   "WebhookDeliveryModal": {
-    "createdAt": "Created At",
+    "createdAt": "Created at",
     "deliveryStatus": {
       "failed": "Failed",
       "pending": "Pending",
@@ -7135,8 +7135,8 @@
     "event": "Event",
     "eventPayload": "Event payload",
     "resend": "Resend",
-    "responseMessage": "Response Message",
-    "statusCode": "Status Code",
+    "responseMessage": "Response message",
+    "statusCode": "Status code",
     "title": "Event details",
     "url": "URL"
   },

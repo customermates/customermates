@@ -120,7 +120,7 @@ test("the personal menu holds profile, theme, language, docs, feedback and custo
   await page.waitForLoadState("networkidle");
 
   let menu = await openMenu(page, "#nav-personal-menu");
-  for (const item of ["Profile & preferences", "Documentation", "Send feedback", "Customize sidebar", "Sign Out"])
+  for (const item of ["Profile & preferences", "Documentation", "Send feedback", "Customize sidebar", "Sign out"])
     await expect(menu.getByRole("menuitem", { name: item, exact: true })).toBeVisible();
   await menu.getByRole("menuitem", { name: /^Keyboard shortcuts/ }).click();
   await expect(page.getByRole("dialog", { name: "Keyboard shortcuts" })).toBeVisible();
@@ -144,7 +144,7 @@ test("the personal menu holds profile, theme, language, docs, feedback and custo
 
   menu = await openMenu(page, "#nav-personal-menu");
   await menu.getByRole("menuitem", { name: "Send feedback", exact: true }).click();
-  const feedback = page.getByRole("dialog", { name: "Share Your Feedback" });
+  const feedback = page.getByRole("dialog", { name: "Share your feedback" });
   await expect(feedback).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(feedback).toHaveCount(0);

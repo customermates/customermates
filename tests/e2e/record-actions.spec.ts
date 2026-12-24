@@ -300,7 +300,7 @@ test("record tables edit cells in place, open linked chips and offer row actions
   await expect(page.locator('[data-slot="group-header-row"]')).toHaveCount(0);
   await expect(page.getByRole("columnheader", { name: "Stage", exact: false })).toBeVisible();
   await page.getByRole("button", { name: "Appearance", exact: true }).click();
-  await page.getByRole("combobox", { name: "Group By", exact: true }).click();
+  await page.getByRole("combobox", { name: "Group by", exact: true }).click();
   await page.getByRole("option", { name: "None", exact: true }).click();
   await page.keyboard.press("Escape");
   await row.getByRole("button", { name: "Edit Stage", exact: true }).click();

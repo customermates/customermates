@@ -37,7 +37,7 @@ People who register join with status **Waiting for approval** and no role, and s
 
 ### How do I approve, edit, deactivate or remove a member? [#how-do-i-approve-deactivate-or-edit-a-member]
 
-In [Members](app:settings/members), click the member's row to open the dialog with the member's name: **Email** (read-only), **First Name**, **Last Name** and **Role** (required), **Avatar URL** (optional, a publicly accessible image) and **Status**.
+In [Members](app:settings/members), click the member's row to open the dialog with the member's name: **Email** (read-only), **First name**, **Last name** and **Role** (required), **Avatar URL** (optional, a publicly accessible image) and **Status**.
 
 - **Approve:** choose a **Role**, set **Status** to **Active** and click **Save**. The member can sign in right away and counts as a billed seat.
 - **Deactivate:** set **Status** to **Inactive**. That blocks their access to this workspace (they see **Your access to … is inactive** with the workspace name, while their other workspaces stay reachable from the workspace menu), their API keys and MCP connections for it, removes their seat from billing, pauses their routines, and the daily job deletes their connected messaging accounts. Setting **Active** again reactivates them. **Waiting for approval** cannot be chosen; only an invitation sets it.
@@ -115,7 +115,7 @@ The app sets **Trial** when a login creates its first Cloud workspace. Every add
 | **Trial** | [[commercial.trial.days]] days with Pro features; everything works until **Trial ends** |
 | **Active** | Paid; everything the plan includes works |
 | **Past Due**, **Cancelled** | Pages stay open, but the Inbox and messaging, connecting channels, shared accounts and the hosted assistant are refused, and the Mate allowance drops to 0 |
-| **Unpaid**, **Expired** | Every page shows **Subscription Required** |
+| **Unpaid**, **Expired** | Every page shows **Subscription required** |
 
 A trial past its end date without a checkout counts as expired. Refused channel actions show "Connecting channels requires an active subscription or a trial that hasn't expired."
 
@@ -156,7 +156,7 @@ A seat is a member with status **Active**; **Waiting for approval** and **Inacti
 
 ### What happens when the trial ends or a payment fails? [#what-happens-when-the-trial-ends-or-a-payment-fails]
 
-While the status is **Unpaid** or **Expired**, every page shows **Subscription Required** ("Workspace access is paused"). Roles with **Company** **Edit** get the plan picker to start a new checkout (Enterprise: a manual billing note), which shows "Payment is being processed" after a checkout just as Billing does; everyone else sees "A company administrator must restore the subscription". **Contact Support** emails support, **Retry** reloads. Once the subscription is usable again, you land on Billing.
+While the status is **Unpaid** or **Expired**, every page shows **Subscription required** ("Workspace access is paused"). Roles with **Company** **Edit** get the plan picker to start a new checkout (Enterprise: a manual billing note), which shows "Payment is being processed" after a checkout just as Billing does; everyone else sees "A company administrator must restore the subscription". **Contact support** emails support, **Retry** reloads. Once the subscription is usable again, you land on Billing.
 
 When the trial ends without checkout, or a paid plan bought after the trial expires, the workspace that had the trial moves to the Free plan instead of being paused, and nothing is deleted. Free keeps [[commercial.limit.free.maxMembers]] active person: the member who created the workspace, otherwise the member whose email pays for it, otherwise the earliest admin. Every other active member shows **Paused (Free plan)** on [Members](app:settings/members) and gets one email. A paused member cannot open the workspace and sees "This workspace is on Free" with the name of the person to ask, while their records and history stay and their other workspaces remain reachable. Open invitation links and join requests are cancelled, routines show **Paused, Free plan**, existing webhooks stop sending, and connected accounts are removed, because Free has no inbox. Existing data above a Free limit stays; only adding more is refused. On Free, Billing shows the usage against the limits (people, records, file storage and the API limits) and how many people are paused, and admins see a banner such as "2 people are paused. Choose Starter to bring them back." An admin can give the active seat to a paused admin with **Hand over the active seat** in that member's **More actions** menu, which pauses the admin who does it; to hand it to someone without the **Admin** role, give them the role first. As soon as the workspace chooses any paid plan, every paused member is active again, routines resume and webhooks deliver again. Members an admin set to **Inactive** stay inactive.
 
@@ -192,7 +192,7 @@ Click [New webhook](app:settings/webhooks?focus=add), or a row to edit. The dial
 
 ### Where do I see webhook deliveries? [#deliveries-tab]
 
-[Webhook log](app:settings/webhook-deliveries), below **Webhooks** and **Incoming webhooks** in the settings navigation, lists one row per delivery, newest first, with **URL**, **Event**, **Element**, **Status**, **Status Code** and **Created at**. Click a row for **Event details**: status (**Pending**, **Sending**, **Delivered** or **Failed**), status code, response message and payload. A record event's payload is read again with your current access: values you cannot read appear as restricted, and the payload stays empty when you cannot read the record. **Resend** (delivered or failed deliveries, **API & Webhooks** **Create**) creates a new delivery with the webhook's current URL, secret, headers and body template. A record event is read again with the webhook owner's current access, and only that owner or an administrator can resend it; details are on [Webhooks](/docs/webhooks#how-do-i-resend-a-delivery).
+[Webhook log](app:settings/webhook-deliveries), below **Webhooks** and **Incoming webhooks** in the settings navigation, lists one row per delivery, newest first, with **URL**, **Event**, **Element**, **Status**, **Status code** and **Created at**. Click a row for **Event details**: status (**Pending**, **Sending**, **Delivered** or **Failed**), status code, response message and payload. A record event's payload is read again with your current access: values you cannot read appear as restricted, and the payload stays empty when you cannot read the record. **Resend** (delivered or failed deliveries, **API & Webhooks** **Create**) creates a new delivery with the webhook's current URL, secret, headers and body template. A record event is read again with the webhook owner's current access, and only that owner or an administrator can resend it; details are on [Webhooks](/docs/webhooks#how-do-i-resend-a-delivery).
 
 ## Where is the currency set? [#where-is-the-currency-set]
 

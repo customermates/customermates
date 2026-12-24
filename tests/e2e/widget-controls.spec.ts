@@ -249,7 +249,7 @@ test("preserves widget previews and accessible draft confirmations across respon
   await expect(recordDrawer).toHaveCount(0);
   await page.getByRole("link", { name: "Dashboard", exact: true }).click();
   const preview = page.locator('[data-widget-editor="split"] svg.recharts-surface');
-  const guard = page.getByRole("alertdialog", { name: "Unsaved Changes", exact: true });
+  const guard = page.getByRole("alertdialog", { name: "Unsaved changes", exact: true });
   for (const [initialWidth, changedWidth, surface] of [
     [1100, 600, "dialog"],
     [600, 1100, "drawer"],

@@ -856,7 +856,7 @@ describeDatabase("documentation retrieval exact regression contracts", () => {
         "app-profile",
         "which setting decides the number and date format",
         "| Field | Rules and effect |",
-        `| [Formatting Locale](${APP}${workspaceEntryHref("/settings/profile?focus=control%3Asettings-profile-formatting-locale")}) | The same choices; how numbers, dates and amounts are written`,
+        `| [Formatting locale](${APP}${workspaceEntryHref("/settings/profile?focus=control%3Asettings-profile-formatting-locale")}) | The same choices; how numbers, dates and amounts are written`,
       ],
       ["app-routines", "what is the default schedule of a routine", null, "The default is every day at 09:00."],
     ] as const) {
