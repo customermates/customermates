@@ -313,7 +313,7 @@ export function SectionPatterns() {
         name="Proof rail"
         when="A small set of independently verified facts"
       >
-        <MarketingSection className="border-y border-border">
+        <MarketingSection className="border-y border-border py-0">
           <div className="grid grid-cols-2 lg:grid-cols-5">
             {METRICS.map((metric, index) => (
               <div
