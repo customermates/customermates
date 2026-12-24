@@ -37,7 +37,7 @@ function CellValue({ align = "center", value }: { align?: "center" | "start"; va
     return (
       <Icon
         className={cn(
-          "size-[1.125rem]",
+          "size-4.5",
           align === "center" && "mx-auto",
           value ? "text-foreground" : "text-muted-foreground/70",
         )}
@@ -129,7 +129,7 @@ export function ResponsiveComparisonTable({ header, columns, sections }: Respons
         <thead className="sticky! top-[var(--table-sticky-top,0px)] z-[27]">
           <tr>
             <th
-              className={`min-w-[150px] bg-card px-3 py-5 align-middle text-base font-semibold break-words hyphens-auto lg:px-6 ${stickyHeaderEdge}`}
+              className={`min-w-37.5 bg-card px-3 py-5 align-middle text-base font-semibold break-words hyphens-auto lg:px-6 ${stickyHeaderEdge}`}
               scope="col"
             >
               {header}
@@ -140,7 +140,7 @@ export function ResponsiveComparisonTable({ header, columns, sections }: Respons
                 <th
                   key={column.key}
                   className={cn(
-                    "h-px min-w-[130px] bg-card p-0 text-center align-middle text-base font-semibold break-words hyphens-auto",
+                    "h-px min-w-32.5 bg-card p-0 text-center align-middle text-base font-semibold break-words hyphens-auto",
                     stickyHeaderEdge,
                   )}
                   data-comparison-featured=""
@@ -154,7 +154,7 @@ export function ResponsiveComparisonTable({ header, columns, sections }: Respons
                 <th
                   key={column.key}
                   className={cn(
-                    "min-w-[130px] bg-card px-2 py-5 text-center align-middle text-base font-semibold break-words hyphens-auto lg:px-4",
+                    "min-w-32.5 bg-card px-2 py-5 text-center align-middle text-base font-semibold break-words hyphens-auto lg:px-4",
                     stickyHeaderEdge,
                   )}
                   scope="col"
@@ -194,7 +194,7 @@ export function ResponsiveComparisonTable({ header, columns, sections }: Respons
                 return (
                   <tr key={rowIndex}>
                     <th
-                      className="min-w-[150px] border-t border-border px-3 py-3.5 text-left text-sm font-normal text-muted-foreground break-words hyphens-auto lg:px-6"
+                      className="min-w-37.5 border-t border-border px-3 py-3.5 text-left text-sm font-normal text-muted-foreground break-words hyphens-auto lg:px-6"
                       scope="row"
                     >
                       {row.label}
@@ -207,7 +207,7 @@ export function ResponsiveComparisonTable({ header, columns, sections }: Respons
                         <td
                           key={valueIndex}
                           className={cn(
-                            "min-w-[130px] border-t border-border px-2 py-3.5 text-center align-middle lg:px-4",
+                            "min-w-32.5 border-t border-border px-2 py-3.5 text-center align-middle lg:px-4",
                             featured && FEATURED_CELL,
                             featured &&
                               lastRow &&

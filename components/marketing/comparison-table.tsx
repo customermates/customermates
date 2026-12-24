@@ -35,7 +35,7 @@ export function ComparisonTable({ competitor2Name, competitorName, eyebrow, sect
       header: (
         <ThemedImage
           alt={BRAND_NAME}
-          className="mx-auto h-auto w-full max-w-[130px]"
+          className="mx-auto h-auto w-full max-w-32.5"
           height={27}
           src="customermates.svg"
           width={150}

@@ -37,7 +37,7 @@ export function TemplateCopyPrompt({ labels, prompt }: Props) {
         <textarea
           readOnly
           aria-label={labels.promptLabel}
-          className="block h-[28rem] w-full resize-none rounded-lg border border-border bg-muted p-4 text-left font-mono text-xs leading-relaxed text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+          className="block h-112 w-full resize-none rounded-lg border border-border bg-muted p-4 text-left font-mono text-xs leading-relaxed text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
           value={prompt}
         />
       </div>

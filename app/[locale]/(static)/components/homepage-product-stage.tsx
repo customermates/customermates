@@ -406,7 +406,7 @@ export function HomepageProductStage({
           data-homepage-stage-frame
           className={cn(
             "relative mx-auto origin-[50%_0%] transition-transform duration-200 ease-out will-change-transform motion-reduce:transition-none sm:max-w-none lg:[transform:rotateX(var(--stage-tilt,0deg))_scale(var(--stage-scale,1))]",
-            phoneCaptures && "max-w-[19rem]",
+            phoneCaptures && "max-w-76",
           )}
           data-homepage-stage-live={liveReady ? "ready" : live ? "loading" : "idle"}
         >

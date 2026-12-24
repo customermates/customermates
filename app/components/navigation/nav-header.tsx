@@ -61,7 +61,7 @@ export function NavHeader({
       ) : (
         <ThemedImage
           alt={logoAlt}
-          className="size-4 shrink-0 rounded-[4px]"
+          className="size-4 shrink-0 rounded-sm"
           height={16}
           loading="eager"
           src="customermates-square.svg"

@@ -118,7 +118,7 @@ export function PatternMediaSlot({ aspect, collapse, crop, placementRole }: Patt
 function IconChip({ icon: Icon }: { icon: typeof Inbox }) {
   return (
     <span className="flex size-10 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-      <Icon className="size-[18px]" strokeWidth={1.75} />
+      <Icon className="size-4.5" strokeWidth={1.75} />
     </span>
   );
 }

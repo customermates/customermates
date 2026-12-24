@@ -200,11 +200,11 @@ const RecordEditorBody = observer(function RecordEditorBody({
           </AppCardHeader>
 
           {detailLayout && (
-            <RecordDetailLayoutStatus {...detailLayout} className="mt-[1.375rem] mr-2 min-h-8 min-w-0 justify-end" />
+            <RecordDetailLayoutStatus {...detailLayout} className="mt-5.5 mr-2 min-h-8 min-w-0 justify-end" />
           )}
 
           <RecordHeaderActions
-            className="mt-[1.375rem]"
+            className="mt-5.5"
             deletion={deletion}
             layout={detailLayout}
             name={name}

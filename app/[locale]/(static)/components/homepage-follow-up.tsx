@@ -58,7 +58,7 @@ function SayItOnce({ prompt, t0 }: { prompt: HomepageFollowUpContent["prompt"]; 
 
   return (
     <figure className="homepage-spotlight text-left">
-      <blockquote className="homepage-spotlight-body min-h-[5.25rem] text-[0.9375rem] leading-7 text-foreground">
+      <blockquote className="homepage-spotlight-body min-h-21 text-[0.9375rem] leading-7 text-foreground">
         {words.map((word, index) => (
           <span key={`${word}-${index}`} className="hfu-at" style={at(t0 + index * WORD_STEP)}>
             {`${word} `}
@@ -269,7 +269,7 @@ export function HomepageFollowUp({ followUp }: { followUp: HomepageFollowUpConte
 
       <SectionHeader description={followUp.description} eyebrow={followUp.eyebrow} title={followUp.title} />
 
-      <div className="mx-auto mt-12 max-w-[76rem]">
+      <div className="mx-auto mt-12 max-w-304">
         <div aria-label={followUp.label} className="mk-stage homepage-desk-stage" role="group">
           <InView
             amount={0.3}

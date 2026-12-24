@@ -109,7 +109,7 @@ export const markdownBaseComponents: Pick<
   th: ({ className, children, ...props }) => (
     <th
       className={cn(
-        "min-w-[130px] bg-card px-6 py-3 text-left text-x-sm font-semibold text-foreground align-top",
+        "min-w-32.5 bg-card px-6 py-3 text-left text-x-sm font-semibold text-foreground align-top",
         className,
       )}
       {...props}
@@ -119,7 +119,7 @@ export const markdownBaseComponents: Pick<
   ),
   td: ({ className, children, ...props }) => (
     <td
-      className={cn("min-w-[130px] px-6 py-3 text-x-sm text-foreground align-top border-t border-border", className)}
+      className={cn("min-w-32.5 px-6 py-3 text-x-sm text-foreground align-top border-t border-border", className)}
       {...props}
     >
       {children}

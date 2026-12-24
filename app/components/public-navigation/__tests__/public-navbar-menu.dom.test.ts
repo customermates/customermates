@@ -189,7 +189,7 @@ describe("PublicNavbarMenu", () => {
     expect(icon.classList.contains("text-primary")).toBe(false);
     expect(icon.classList.contains("text-muted-foreground")).toBe(true);
     expect(icon.querySelector("svg")?.getAttribute("stroke-width")).toBe("1.75");
-    expect(link.classList.contains("h-[30px]")).toBe(true);
+    expect(link.classList.contains("h-7.5")).toBe(true);
     expect(icon.querySelector("svg")).not.toBeNull();
     expect(link.querySelector("[data-public-nav-mark]")).toBeNull();
     expect(link.textContent).toContain("Self-hosted");

@@ -100,7 +100,7 @@ export const NavUser = observer(
     const name = memberName(user ?? {});
     const email = user?.email ?? "";
     const notVerified = emailVerified === false && (
-      <AppChip className="h-[16px] px-1 text-[10px]" variant="warning">
+      <AppChip className="h-4 px-1 text-[10px]" variant="warning">
         {labels.notVerified}
       </AppChip>
     );

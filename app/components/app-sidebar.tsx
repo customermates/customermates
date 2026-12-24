@@ -391,7 +391,7 @@ const FullAppSidebar = observer(
       t,
     );
     const planChipNode = planChip ? (
-      <AppChip className="h-[16px] px-1 text-[10px]" variant={planChip.variant}>
+      <AppChip className="h-4 px-1 text-[10px]" variant={planChip.variant}>
         {planChip.label}
       </AppChip>
     ) : undefined;

@@ -285,7 +285,7 @@ describe("public acquisition UI contract", () => {
 
   it("keeps the blog header text-led and delegates social imagery to the generated OG schema", () => {
     const blog = source("app/[locale]/(static)/blog/[slug]/page.tsx");
-    const heading = blog.indexOf('<h1 className="mk-display m-0 max-w-[48rem]">');
+    const heading = blog.indexOf('<h1 className="mk-display m-0 max-w-3xl">');
     const timestamp = blog.indexOf("<time", heading);
 
     expect(heading).toBeGreaterThan(-1);

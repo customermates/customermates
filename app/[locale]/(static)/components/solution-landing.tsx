@@ -61,7 +61,7 @@ export function SolutionLanding({ landing, locale, solutionId, useCases }: Props
       <MarketingSection className="mk-section w-full" id="follow-up">
         <SectionHeader description={followUp.description} eyebrow={followUp.eyebrow} title={followUp.title} />
 
-        <div className="mx-auto mt-12 max-w-[68rem]">
+        <div className="mx-auto mt-12 max-w-272">
           <HomepageFollowUpDesk desk={followUp.desk} />
         </div>
       </MarketingSection>

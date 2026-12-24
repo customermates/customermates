@@ -48,7 +48,7 @@ export function FooterContent({
             <AppLink aria-label={`${t("Common.imageAlt.logo")} ${t("UserAvatar.home")}`} href="/">
               <ThemedImage
                 alt={t("Common.imageAlt.logo")}
-                className="h-[18px] w-auto"
+                className="h-4.5 w-auto"
                 height={23}
                 src="customermates.svg"
                 width={229}

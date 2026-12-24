@@ -86,7 +86,7 @@ export function PublicNavbar({
       <AppLink aria-label={`${logoAlt} ${homeLabel}`} href="/" onNavigate={closeMenu}>
         <ThemedImage
           alt=""
-          className="h-[18px] w-auto object-contain select-none"
+          className="h-4.5 w-auto object-contain select-none"
           height={23}
           loading="eager"
           src="customermates.svg"
@@ -256,7 +256,7 @@ export function PublicNavbar({
 
   return (
     <div className="border-b border-border">
-      <MarketingContainer className="grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-6 xl:h-14 xl:max-w-[75rem] xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-6">
+      <MarketingContainer className="grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-6 xl:h-14 xl:max-w-300 xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-6">
         <div className="hidden justify-self-start xl:flex">{renderHomeButton()}</div>
 
         <PublicNavbarMenu

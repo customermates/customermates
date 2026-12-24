@@ -24,7 +24,7 @@ export function ConfigureNode({ dashed = false, className, ...props }: Component
   return (
     <div
       className={cn(
-        "w-[22rem] rounded-xl border border-border text-card-foreground",
+        "w-88 rounded-xl border border-border text-card-foreground",
         dashed ? "border-dashed bg-card/80" : "bg-card shadow-sm",
         className,
       )}

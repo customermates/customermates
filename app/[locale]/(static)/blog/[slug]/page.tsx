@@ -143,7 +143,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
 
               <div className="mt-8 max-w-5xl">
                 <div>
-                  <h1 className="mk-display m-0 max-w-[48rem]">
+                  <h1 className="mk-display m-0 max-w-3xl">
                     <HeadingText text={hero.title} />
                   </h1>
 
@@ -192,7 +192,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                   {tags.length > 0 ? (
                     <div className="mt-5 flex flex-wrap gap-2">
                       {tags.map((tag: string) => (
-                        <Badge key={tag} className="h-[22px] rounded-md px-1.5 py-0.5 text-micro" variant="secondary">
+                        <Badge key={tag} className="h-5.5 rounded-md px-1.5 py-0.5 text-micro" variant="secondary">
                           {tag}
                         </Badge>
                       ))}

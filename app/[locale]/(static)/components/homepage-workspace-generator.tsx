@@ -41,7 +41,7 @@ export async function HomepageWorkspacePrompt({
   const t = await getTranslations("HomepageWorkspacePrompt");
 
   return (
-    <div data-homepage-prompt className="mx-auto mt-10 max-w-[48rem]">
+    <div data-homepage-prompt className="mx-auto mt-10 max-w-3xl">
       <figure data-homepage-composer className="homepage-spotlight">
         <figcaption className="sr-only">{promptLabel}</figcaption>
 

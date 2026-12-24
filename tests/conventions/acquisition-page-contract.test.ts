@@ -262,7 +262,7 @@ describe("approved acquisition page contract", () => {
     );
     expect(source).toContain("showOpenSourceBadge = true");
     expect(source).toContain(
-      'showOpenSourceBadge ? <AiBadge className="mk-hero-chip mb-[24px]" /> : null',
+      'showOpenSourceBadge ? <AiBadge className="mk-hero-chip mb-6" /> : null',
     );
   });
 

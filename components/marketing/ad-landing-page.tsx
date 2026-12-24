@@ -74,7 +74,7 @@ function LandingCapture({ alt, capture, slug }: { alt: string; capture: AdLandin
         <img
           {...phone}
           alt={alt}
-          className="block h-auto w-full max-sm:max-h-[26rem] max-sm:object-cover max-sm:object-top"
+          className="block h-auto w-full max-sm:max-h-104 max-sm:object-cover max-sm:object-top"
           data-ad-landing-capture={`${slug}:${capture}`}
           decoding="async"
           fetchPriority="high"
@@ -188,7 +188,7 @@ export function AdLandingPageView({ locale, slug }: Props) {
 
           <figure className="min-w-0">
             <ProductWindow
-              className={cn("mx-auto max-sm:max-w-[22rem]", PORTRAIT_CAPTURES.has(page.capture) && "max-w-[26rem]")}
+              className={cn("mx-auto max-sm:max-w-88", PORTRAIT_CAPTURES.has(page.capture) && "max-w-104")}
             >
               <LandingCapture alt={page.captureAlt} capture={page.capture} slug={slug} />
             </ProductWindow>
@@ -223,10 +223,10 @@ export function AdLandingPageView({ locale, slug }: Props) {
 
       <MarketingSection className="relative isolate overflow-hidden border-b-0">
         <div
-          className="mk-card-raised relative mx-auto max-w-[48rem] px-6 py-12 text-center sm:px-12 sm:py-16"
+          className="mk-card-raised relative mx-auto max-w-3xl px-6 py-12 text-center sm:px-12 sm:py-16"
           data-ad-landing-cta=""
         >
-          <h2 className="mk-display mx-auto max-w-[36rem] text-balance">{page.ctaTitle}</h2>
+          <h2 className="mk-display mx-auto max-w-xl text-balance">{page.ctaTitle}</h2>
 
           <p className="mk-lede mx-auto mt-4">{AD_LANDING_CTA_DESCRIPTION}</p>
 

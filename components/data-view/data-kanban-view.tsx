@@ -240,7 +240,7 @@ function KanbanColumnLabel({
   if (color) {
     return (
       <AppChip
-        className={vertical ? "h-auto w-[22px] px-0.5 py-1.5" : undefined}
+        className={vertical ? "h-auto w-5.5 px-0.5 py-1.5" : undefined}
         data-kanban-column-label=""
         size="sm"
         variant={color}

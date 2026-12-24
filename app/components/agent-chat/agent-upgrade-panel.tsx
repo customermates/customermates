@@ -33,7 +33,7 @@ export function AgentUpgradePanel({ plan, onClose }: Props) {
       {...surface}
       aria-label={title}
       className={cn(
-        "fixed flex max-h-[calc(100dvh-2rem)] w-[400px] max-w-[calc(100dvw-2rem)] flex-col gap-4 overflow-y-auto rounded-2xl border bg-card p-5",
+        "fixed flex max-h-[calc(100dvh-2rem)] w-100 max-w-[calc(100dvw-2rem)] flex-col gap-4 overflow-y-auto rounded-2xl border bg-card p-5",
         OVERLAY_RAISED_PANEL_LAYER_CLASS,
         "shadow-2xl shadow-scrim/25 dark:shadow-scrim/80 dark:ring-1 dark:ring-border",
       )}

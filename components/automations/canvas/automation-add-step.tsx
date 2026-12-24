@@ -148,7 +148,7 @@ export function AutomationAddStep({
       <PopoverContent
         align="center"
         aria-label={t("Automations.palette.title")}
-        className="max-h-(--radix-popover-content-available-height) w-[34rem] max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain border-0 bg-transparent p-0 shadow-none"
+        className="max-h-(--radix-popover-content-available-height) w-136 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain border-0 bg-transparent p-0 shadow-none"
         side={isMobile ? "bottom" : "right"}
         sideOffset={isMobile ? 8 : 14}
         onClick={(event) => event.stopPropagation()}

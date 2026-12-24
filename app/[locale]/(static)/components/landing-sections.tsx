@@ -66,13 +66,7 @@ function LandingCaptureWindow({ alt, capture, locale }: { alt: string; capture: 
   const mobileName = MOBILE_CAPTURES[capture];
 
   return (
-    <div
-      className={cn(
-        "mx-auto w-full",
-        isPortrait(capture, locale) && "max-w-[26rem]",
-        mobileName && "max-sm:max-w-[19rem]",
-      )}
-    >
+    <div className={cn("mx-auto w-full", isPortrait(capture, locale) && "max-w-104", mobileName && "max-sm:max-w-76")}>
       <ProductWindow className={mobileName ? "max-sm:rounded-[1.6rem]" : undefined}>
         <HomepageCaptureImage
           alt={alt}
@@ -171,7 +165,7 @@ export function LandingSteps({
     <MarketingSection className="mk-section w-full" id={id}>
       <SectionHeader description={steps.description} eyebrow={eyebrow} title={title} />
 
-      <ol className={cn("mx-auto mt-12 grid max-w-[68rem] gap-4", columns)} data-landing-steps="">
+      <ol className={cn("mx-auto mt-12 grid max-w-272 gap-4", columns)} data-landing-steps="">
         {steps.items.map((step, index) => (
           <li key={step.title} data-reveal className="mk-card p-6 sm:p-7">
             <span className="text-sm font-medium text-muted-foreground tabular-nums">
@@ -262,7 +256,7 @@ export async function CompareReasons({ reasons }: { reasons: CompareSections["re
     <MarketingSection className="mk-section w-full" id="why-switch">
       <SectionHeader eyebrow={t("reasonsEyebrow")} title={t("reasonsTitle")} />
 
-      <ul className="mx-auto mt-12 grid max-w-[68rem] gap-4 md:grid-cols-3" data-compare-reasons="">
+      <ul className="mx-auto mt-12 grid max-w-272 gap-4 md:grid-cols-3" data-compare-reasons="">
         {reasons.map((reason) => (
           <li key={reason.title} data-reveal className="mk-card p-6 sm:p-7">
             <h3 className="text-lg font-semibold tracking-tight text-balance text-foreground">{reason.title}</h3>

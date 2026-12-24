@@ -110,18 +110,18 @@ function TableSkeleton({
 }) {
   const hasSelection = variant === "contact" || variant === "entity";
   const hasIdentity = variant === "contact" || variant === "member";
-  const rowHeight = variant === "member" ? "h-[3.25rem]" : "h-10";
+  const rowHeight = variant === "member" ? "h-13" : "h-10";
   const columns = hasSelection
     ? "grid-cols-[2.5rem_minmax(12rem,2fr)_repeat(3,minmax(7rem,1fr))]"
     : "grid-cols-[minmax(12rem,2fr)_repeat(3,minmax(7rem,1fr))]";
 
   return (
     <div className={cn("h-full min-h-0 overflow-auto", className)} data-skeleton-scroll-owner="table">
-      <div className="min-w-[48rem]">
+      <div className="min-w-192">
         <div className={cn("grid h-8 items-center border-b", columns)}>
           {hasSelection && (
             <div className="px-3">
-              <Shape animated={animated} className="size-4 rounded-[4px]" />
+              <Shape animated={animated} className="size-4 rounded-sm" />
             </div>
           )}
 
@@ -140,7 +140,7 @@ function TableSkeleton({
           >
             {hasSelection && (
               <div className="px-3">
-                <Shape animated={animated} className="size-4 rounded-[4px]" />
+                <Shape animated={animated} className="size-4 rounded-sm" />
               </div>
             )}
 

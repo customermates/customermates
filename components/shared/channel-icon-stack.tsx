@@ -88,7 +88,7 @@ export const ChannelIconStack = observer(function ChannelIconStack({
               <div className="flex w-full min-w-0 flex-col items-start space-y-0">
                 <span className="text-muted-foreground text-micro font-medium">{providerLabel}</span>
 
-                <span className="max-w-[18rem] truncate text-sm font-medium">{primaryLabel}</span>
+                <span className="max-w-2xs truncate text-sm font-medium">{primaryLabel}</span>
               </div>
             </StackDropdownItem>
 

@@ -44,7 +44,7 @@ function StackCard({ bubble, children, description, icon, id, index, plan, title
 
         <h3 className="mt-5 text-2xl font-semibold tracking-tight text-foreground lg:text-3xl">{title}</h3>
 
-        <p className="mk-body mt-3 max-w-[30rem]">{description}</p>
+        <p className="mk-body mt-3 max-w-120">{description}</p>
       </div>
 
       <div aria-hidden className="homepage-stack-shot">

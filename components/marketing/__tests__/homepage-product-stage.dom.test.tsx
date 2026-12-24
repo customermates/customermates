@@ -544,7 +544,7 @@ it("shows solution posters full width and opens each solution tab in its own wor
   const host = render(solutionTabs);
 
   expect(host.querySelector("[data-solution-stage-capture=calendar]")).not.toBeNull();
-  expect(frame(host).className).not.toContain("max-w-[19rem]");
+  expect(frame(host).className).not.toContain("max-w-76");
   expect(activeIframe(host)?.getAttribute("src")).toBe(
     "https://demo.example/en/w/consultants/calendar?agentChat=closed",
   );

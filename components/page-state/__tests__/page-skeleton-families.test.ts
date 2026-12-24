@@ -56,7 +56,7 @@ describe("page skeleton families", () => {
     expect(detail).toContain("data-entity-detail-skeleton-summary");
     expect(detail).toContain('data-summary-variant="chip-row"');
     expect(detail).toContain("flex flex-wrap items-center gap-1");
-    expect(detail).toContain("h-[22px] rounded-md");
+    expect(detail).toContain("h-5.5 rounded-md");
     expect(detail).not.toContain("rounded-md border border-border/60 bg-card/40 px-3 py-2");
     expect(count(detail, "data-summary-panel-divider")).toBe(0);
     expect(count(detail, 'data-summary-overflow="true"')).toBe(0);

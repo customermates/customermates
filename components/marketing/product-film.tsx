@@ -16,7 +16,7 @@ export async function ProductFilm() {
 
   return (
     <section data-product-film aria-label={t("title")} className="w-full px-4 sm:px-8" id="film">
-      <div className="homepage-film-frame mx-auto max-w-[72rem]">
+      <div className="homepage-film-frame mx-auto max-w-6xl">
         <div className="homepage-film">
           <div className="relative aspect-video w-full">
             {posters.map(({ className, props, theme }) => (

@@ -32,7 +32,7 @@ type CardProps = { animated: boolean; group: number; rows: number; className?: s
 function SkeletonNodeCard({ animated, group, rows, className, style }: CardProps) {
   return (
     <div
-      className={cn("w-[22rem] rounded-xl border border-border bg-card shadow-sm", className)}
+      className={cn("w-88 rounded-xl border border-border bg-card shadow-sm", className)}
       data-configure-graph-skeleton-node=""
       data-skeleton-group={Math.min(group, 3)}
       style={style}
@@ -127,7 +127,7 @@ export function ConfigureGraphSkeleton({ animated = true, className }: { animate
 
             <SkeletonNodeCard
               animated={animated}
-              className="w-full max-w-[22rem]"
+              className="w-full max-w-88"
               group={index}
               rows={Math.min(node.rows, 3)}
             />

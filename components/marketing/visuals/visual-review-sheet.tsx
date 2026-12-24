@@ -7,8 +7,8 @@ import { assetLocaleFor, contentLocaleOrDefault } from "@/i18n/locale-registry";
 
 const REVIEW_PLACEMENT_LAYOUTS: Record<VisualPlacement, string> = {
   wide: "grid gap-4",
-  split: "grid max-w-[87rem] gap-4 lg:grid-cols-2",
-  narrow: "grid max-w-[50rem] gap-4 sm:grid-cols-2",
+  split: "grid max-w-348 gap-4 lg:grid-cols-2",
+  narrow: "grid max-w-200 gap-4 sm:grid-cols-2",
 };
 
 const REVIEW_COPY = {

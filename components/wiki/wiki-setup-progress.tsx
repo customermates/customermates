@@ -191,7 +191,7 @@ export function WikiSetupProgress({ state }: { state: WikiHomepageSetupState }) 
                 </div>
 
                 {pages.length > 0 ? (
-                  <ul className="max-h-32 space-y-1.5 overflow-y-auto pl-[1.375rem]">
+                  <ul className="max-h-32 space-y-1.5 overflow-y-auto pl-5.5">
                     {pages.map((page) => (
                       <li
                         key={page.url}
@@ -223,7 +223,7 @@ export function WikiSetupProgress({ state }: { state: WikiHomepageSetupState }) 
             </div>
 
             {topics.length > 0 ? (
-              <ul className="max-h-32 space-y-1.5 overflow-y-auto pl-[1.375rem]">
+              <ul className="max-h-32 space-y-1.5 overflow-y-auto pl-5.5">
                 {topics.map((topic) => (
                   <li
                     key={topic.title}

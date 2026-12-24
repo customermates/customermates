@@ -21,7 +21,7 @@ export function HomepageWorkspaceTabs({ label, labels, panels }: Props) {
     <div>
       <div
         aria-label={label}
-        className="mx-auto grid max-w-[24rem] grid-cols-2 gap-2 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center"
+        className="mx-auto grid max-w-sm grid-cols-2 gap-2 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center"
         role="tablist"
       >
         {labels.map((name, index) => (

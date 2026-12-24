@@ -148,7 +148,7 @@ export async function TemplateDetail({ locale, slug, visibility }: Props) {
       <TemplatePairedSection demoHref={paired.demoHref} pairedHref={paired.href} pairedName={paired.name} />
 
       <MarketingSection className="mk-section-tight" headerAlign="start" id="faq" title={t("faqTitle")}>
-        <div className="max-w-[48rem]">
+        <div className="max-w-3xl">
           <Faq>
             {page.faq.map((entry) => (
               <FaqItem key={entry.question} question={entry.question}>

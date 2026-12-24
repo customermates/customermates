@@ -126,7 +126,7 @@ function PublicNavLinkMark({ mark }: { mark: PublicNavMark }) {
 
   if (mark.kind === "channel") icon = <ProviderMark decorative provider={mark.provider} size={15} />;
 
-  if (mark.kind === "agent") icon = <AiClientLogo className="size-[15px]" provider={mark.provider} />;
+  if (mark.kind === "agent") icon = <AiClientLogo className="size-3.75" provider={mark.provider} />;
 
   return (
     <span
@@ -155,7 +155,7 @@ function PublicNavLinkIcon({ icon: LinkIcon }: { icon: LucideIcon }) {
       className="grid size-5 shrink-0 place-items-center text-muted-foreground transition-colors duration-150 group-hover/link:text-subdued group-focus-visible/link:text-subdued group-aria-[current=page]/link:text-subdued motion-reduce:transition-none"
       data-public-nav-icon="true"
     >
-      <LinkIcon className="size-[15px]" strokeWidth={1.75} />
+      <LinkIcon className="size-3.75" strokeWidth={1.75} />
     </span>
   );
 }
@@ -258,7 +258,7 @@ export function PublicNavbarMenu({ ariaLabel, groups, onNavigate, pathname, pric
         aria-current={linkActive ? "page" : undefined}
         className={cn(
           "group/link flex gap-2 rounded-md px-2 text-[13px] leading-none transition-colors duration-150 hover:bg-foreground/[0.05] hover:text-foreground focus-visible:bg-foreground/[0.05] focus-visible:text-foreground motion-reduce:transition-none",
-          tall ? "h-9 items-center" : "h-[30px] items-center",
+          tall ? "h-9 items-center" : "h-7.5 items-center",
           linkActive ? "bg-foreground/[0.05] text-foreground" : "text-subdued",
           FOCUS_EDGE_CLASS,
         )}
@@ -370,7 +370,7 @@ export function PublicNavbarMenu({ ariaLabel, groups, onNavigate, pathname, pric
 
     return (
       <div
-        className="hidden w-[19rem] shrink-0 flex-col gap-2 rounded-xl bg-foreground/[0.025] p-1.5 pb-2.5 xl:flex"
+        className="hidden w-76 shrink-0 flex-col gap-2 rounded-xl bg-foreground/[0.025] p-1.5 pb-2.5 xl:flex"
         data-public-nav-preview={link.href}
       >
         <div aria-hidden className="relative aspect-[16/10] overflow-hidden rounded-lg border border-border bg-sidebar">

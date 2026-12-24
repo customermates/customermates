@@ -93,7 +93,7 @@ function CalendarMonthIllustration({ className }: { className?: string }) {
           <span
             key={index}
             className={cn(
-              "aspect-square rounded-[2px]",
+              "aspect-square rounded-xs",
               level === 0 && CALENDAR_HEAT_EMPTY_CLASS,
               index === 11 && "ring-1 ring-ring",
             )}
