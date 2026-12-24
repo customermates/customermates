@@ -999,6 +999,7 @@
     "prompt": "Leggi {url}, collega Customermates all'indirizzo {mcp} e configuralo per la mia attività. Usa il mio spazio di lavoro esistente, se ne ho già uno.",
     "sidebarDismiss": "Nascondi",
     "stepAgent": "Collega il tuo agente IA",
+    "stepContacts": "Aggiungi i tuoi contatti",
     "stepInbox": "Collega la tua casella di posta",
     "stepPlan": "Scegli un piano"
   },

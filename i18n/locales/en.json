@@ -999,6 +999,7 @@
     "prompt": "Read {url}, connect Customermates at {mcp} and set it up for my business. Use my existing workspace if I have one.",
     "sidebarDismiss": "Hide",
     "stepAgent": "Connect your AI agent",
+    "stepContacts": "Add your contacts",
     "stepInbox": "Connect your inbox",
     "stepPlan": "Pick a plan"
   },
