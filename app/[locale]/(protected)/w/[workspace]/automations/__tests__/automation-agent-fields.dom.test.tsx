@@ -254,6 +254,13 @@ describe("the Ask an agent card", () => {
     expect(container.textContent).toContain("Automations.agent.runnerOffline:Office");
   });
 
+  it("shows the model that replaced the one a step was saved with", () => {
+    const models = [{ id: "m-2", label: "Model two", replaces: ["m-1"] }];
+    render({ ...blankAgentEffect("ownKey"), model: "m-1" }, runtimes({ ownKey: { ...AVAILABLE, models } }));
+
+    expect(container.querySelector("[data-select]")?.getAttribute("data-select")).toBe("m-2");
+  });
+
   it("offers the default model of the key only when the workspace has one key", () => {
     const models = [
       { id: "m-1", label: "Model one" },

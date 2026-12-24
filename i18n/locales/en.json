@@ -908,7 +908,7 @@
         "toolLimit": "Stopped at the tool call limit"
       },
       "label": "Transcript of the run",
-      "modelFallback": "The default model {saved} of this key is no longer offered. This run used {used}.",
+      "modelFallback": "The model {saved} is no longer offered. This run used {used}.",
       "restricted": "Only the owner of this run and admins can see its steps and result.",
       "result": "Result of {name}",
       "resultFailed": "{name} did not complete",

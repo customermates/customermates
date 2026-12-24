@@ -3,6 +3,8 @@ import type { AutomationEffect } from "./automation-rule.schema";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
+import { offeredModel } from "./agent-runtime-availability";
+
 type AgentEffect = Extract<AutomationEffect, { kind: "agent" }>;
 
 export type StepReferenceIssue = { path: string[]; code: CustomErrorCode; reason: string };
@@ -22,7 +24,8 @@ function ownKeyStep(effect: AgentEffect, runtimes: AgentRuntimeAvailability, pat
   const option = runtimes.ownKey;
   if (!option.available) return effect;
   if (effect.model) {
-    if (option.models.some((model) => model.id === effect.model)) return effect;
+    const offered = offeredModel(option.models, effect.model);
+    if (offered) return { ...effect, model: offered.id };
     return {
       path: [...path, "model"],
       code: CustomErrorCode.agentProviderModelInvalid,

@@ -908,7 +908,7 @@
         "toolLimit": "Zatrzymano po przekroczeniu limitu wywołań narzędzi"
       },
       "label": "Zapis uruchomienia",
-      "modelFallback": "Domyślny model {saved} tego klucza nie jest już oferowany. To uruchomienie użyło modelu {used}.",
+      "modelFallback": "Model {saved} nie jest już oferowany. To uruchomienie użyło modelu {used}.",
       "restricted": "Kroki i wynik tego uruchomienia widzą tylko jego właściciel i administratorzy.",
       "result": "Wynik: {name}",
       "resultFailed": "{name} nie zakończyło się",

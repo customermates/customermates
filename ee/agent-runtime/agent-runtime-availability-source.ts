@@ -47,7 +47,9 @@ export class AgentRuntimeAvailabilityAdapter implements AgentRuntimeAvailability
     if (!(await this.ownKeyPlan.allowed())) return { available: false, reason: "plan", models: [], runners: [] };
     const keys = await this.keys.findAll();
     if (keys.length === 0) return { available: false, reason: "noKey", models: [], runners: [] };
-    const models = keys.flatMap((key) => agentProviderModels(key.provider).map(({ id, label }) => ({ id, label })));
+    const models = keys.flatMap((key) =>
+      agentProviderModels(key.provider).map(({ id, label, replaces }) => ({ id, label, replaces })),
+    );
     const step = agentStepProvider(
       keys.map((key) => key.provider),
       null,

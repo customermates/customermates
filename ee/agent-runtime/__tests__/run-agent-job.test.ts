@@ -37,8 +37,10 @@ import { runWithTenant } from "@/core/decorators/tenant-context";
 import { sealSecret } from "@/core/security/secret-box";
 import { FakeAgentJobRepo } from "@/features/agent-jobs/__tests__/fake-agent-job-repo";
 import { AGENT_JOB_MAX_HOSTED_RUNNING_PER_WORKSPACE } from "@/features/agent-jobs/agent-job.schema";
+import { EnqueueAgentJobInteractor } from "@/features/agent-jobs/enqueue-agent-job.interactor";
 import { FakeAgentProviderKeyRepo } from "@/ee/agent-keys/__tests__/fake-agent-provider-key-repo";
 import { agentProviderKeyBinding } from "@/ee/agent-keys/agent-provider-key-binding";
+import { AgentRuntimeAvailabilityAdapter } from "../agent-runtime-availability-source";
 import { RunAgentJobInteractor } from "../run-agent-job.interactor";
 
 const NOW = new Date("2026-11-17T12:00:00.000Z");
@@ -258,7 +260,7 @@ describe("running an agent job on the workspace's own key", () => {
       validatedAt: NOW,
     });
     await run(jobs.add({ runtime: "ownKey", model: null }).id);
-    expect(createModel).toHaveBeenLastCalledWith("openai", "sk-openai-key-1111", "gpt-5-mini");
+    expect(createModel).toHaveBeenLastCalledWith("openai", "sk-openai-key-1111", "gpt-6.1-terra");
     expect(loop.mock.calls[1][0].anthropicCache).toBeUndefined();
   });
 
@@ -273,8 +275,8 @@ describe("running an agent job on the workspace's own key", () => {
       validatedAt: NOW,
     });
 
-    await run(jobs.add({ runtime: "ownKey", model: "gpt-5" }).id);
-    expect(createModel).toHaveBeenLastCalledWith("openai", "sk-openai-key-1111", "gpt-5");
+    await run(jobs.add({ runtime: "ownKey", model: "gpt-6-luna" }).id);
+    expect(createModel).toHaveBeenLastCalledWith("openai", "sk-openai-key-1111", "gpt-6-luna");
 
     const unpinned = jobs.add({ runtime: "ownKey", model: null });
     expect(await run(unpinned.id)).toEqual({ ok: true, data: { status: "failed" } });
@@ -303,8 +305,54 @@ describe("running an agent job on the workspace's own key", () => {
     expect(transcript.map((event) => event.type)).toEqual(["message", "message", "finish"]);
     expect(transcript[1]).toMatchObject({
       role: "assistant",
-      text: "The default model claude-3-opus-20240229 of this key is no longer offered. This run used claude-sonnet-5-5.",
+      text: "The model claude-3-opus-20240229 is no longer offered. This run used claude-sonnet-5-5.",
     });
+  });
+
+  it.each([
+    ["gpt-5-mini", "gpt-6.1-terra"],
+    ["gpt-4.1", "gpt-6-luna"],
+  ])("starts a step saved with %s, runs it on the model that replaces it, and says so", async (saved, successor) => {
+    const { jobs, keys, ownKeyPlan, createModel, tasks, run } = await world();
+    await keys.upsert({
+      provider: "openai",
+      label: "OpenAI",
+      keyCiphertext: sealSecret("sk-openai-key-1111", agentProviderKeyBinding(COMPANY, "openai")),
+      keyLast4: "1111",
+      defaultModel: null,
+      validatedAt: NOW,
+    });
+    const runtimes = new AgentRuntimeAvailabilityAdapter(
+      "cloud",
+      () => true,
+      { plan: () => Promise.resolve({ plan: "pro" }) },
+      ownKeyPlan,
+      keys,
+      { listRunners: () => Promise.resolve([]) },
+      () => OWNER,
+    );
+    const runId = "00000000-0000-4000-8000-0000000000a1";
+    const started = await runWithTenant(mockUser, () =>
+      new EnqueueAgentJobInteractor(jobs, runtimes, tasks).enqueue({
+        companyId: COMPANY,
+        runId,
+        ownerUserId: OWNER,
+        runtime: "ownKey",
+        prompt: "Summarise the deal",
+        promptUntrusted: false,
+        model: saved,
+        runnerId: null,
+        recordRef: null,
+        idempotencyKey: `rule:${runId}:0`,
+      }),
+    );
+    const jobId = started.ok ? started.jobId : started.reason;
+
+    expect(await run(jobId)).toEqual({ ok: true, data: { status: "succeeded" } });
+    expect(createModel).toHaveBeenLastCalledWith("openai", "sk-openai-key-1111", successor);
+    expect(jobs.events.get(jobId)).toContainEqual(
+      expect.objectContaining({ text: `The model ${saved} is no longer offered. This run used ${successor}.` }),
+    );
   });
 
   it("does not open the key when the plan no longer includes running agents on an own key", async () => {
@@ -323,7 +371,7 @@ describe("running an agent job on the workspace's own key", () => {
   it("fails a job that names a model no key can run, or has no key at all, before any provider call", async () => {
     const { jobs, keys, createModel, loop, run } = await world();
     const unknownModel = jobs.add({ runtime: "ownKey", model: "mystery-1" });
-    const noOpenAiKey = jobs.add({ runtime: "ownKey", model: "gpt-5" });
+    const noOpenAiKey = jobs.add({ runtime: "ownKey", model: "gpt-6-luna" });
 
     expect(await run(unknownModel.id)).toEqual({ ok: true, data: { status: "failed" } });
     expect(await run(noOpenAiKey.id)).toEqual({ ok: true, data: { status: "failed" } });

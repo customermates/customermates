@@ -908,7 +908,7 @@
         "toolLimit": "Interrompida no limite de chamadas de ferramentas"
       },
       "label": "Transcrição da execução",
-      "modelFallback": "O modelo padrão {saved} desta chave não é mais oferecido. Esta execução usou {used}.",
+      "modelFallback": "O modelo {saved} não é mais oferecido. Esta execução usou {used}.",
       "restricted": "Somente o proprietário desta execução e os administradores veem as etapas e o resultado dela.",
       "result": "Resultado de {name}",
       "resultFailed": "{name} não foi concluído",

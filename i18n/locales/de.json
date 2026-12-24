@@ -908,7 +908,7 @@
         "toolLimit": "Am Limit der Werkzeugaufrufe gestoppt"
       },
       "label": "Protokoll des Laufs",
-      "modelFallback": "Das Standardmodell {saved} dieses Schlüssels wird nicht mehr angeboten. Dieser Lauf hat {used} verwendet.",
+      "modelFallback": "Das Modell {saved} wird nicht mehr angeboten. Dieser Lauf hat {used} verwendet.",
       "restricted": "Nur die Person, der dieser Lauf gehört, und Admins sehen seine Schritte und sein Ergebnis.",
       "result": "Ergebnis von {name}",
       "resultFailed": "{name} wurde nicht abgeschlossen",

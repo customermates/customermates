@@ -20,6 +20,7 @@ import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confi
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
+import { chooseAgentProviderModel } from "@/ee/agent-keys/agent-provider-models";
 
 import { agentProviderLabel } from "./agent-labels";
 
@@ -93,7 +94,7 @@ export const AgentKeysCard = observer(({ planAllowed }: Props) => {
               <span className="truncate text-xs text-muted-foreground">
                 {[
                   t("AgentKeys.endsIn", { last4: key.last4 }),
-                  key.defaultModel,
+                  key.defaultModel && chooseAgentProviderModel(key.provider, null, key.defaultModel).modelId,
                   t("AgentsPage.keyChecked", {
                     date: key.validatedAt
                       ? intlStore.formatNumericalShortDateTime(new Date(key.validatedAt))

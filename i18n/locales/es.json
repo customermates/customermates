@@ -908,7 +908,7 @@
         "toolLimit": "Detenida en el límite de llamadas a herramientas"
       },
       "label": "Transcripción de la ejecución",
-      "modelFallback": "El modelo predeterminado {saved} de esta clave ya no se ofrece. Esta ejecución usó {used}.",
+      "modelFallback": "El modelo {saved} ya no se ofrece. Esta ejecución usó {used}.",
       "restricted": "Solo el propietario de esta ejecución y los administradores ven sus pasos y su resultado.",
       "result": "Resultado de {name}",
       "resultFailed": "{name} no se completó",

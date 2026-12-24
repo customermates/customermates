@@ -285,7 +285,7 @@ describe("saving a step that names a model, a runner or a webhook", () => {
   const OTHER_RUNNER = "88888888-8888-4888-8888-999999999999";
   const WEBHOOK = "66666666-6666-4666-8666-666666666666";
   const SONNET = { id: "claude-sonnet-5-5", label: "Claude Sonnet 5.5" };
-  const GPT = { id: "gpt-5-mini", label: "GPT-5 mini" };
+  const GPT = { id: "gpt-6.1-terra", label: "GPT-6.1 Terra", replaces: ["gpt-5-mini"] };
   const none = { available: false, reason: "notConfigured" as const, models: [], runners: [] };
   const oneKey = { available: true, reason: null, models: [SONNET], runners: [], defaultModel: SONNET.id };
   const twoKeys = { available: true, reason: null, models: [SONNET, GPT], runners: [], defaultModel: null };
@@ -375,6 +375,11 @@ describe("saving a step that names a model, a runner or a webhook", () => {
       reason: "agentModelUnavailable",
     });
     expect(repo.rules.size).toBe(0);
+  });
+
+  it("saves a step that names a replaced model with the model that replaces it", async () => {
+    const result = await saveSteps([ask({ runtime: "ownKey", model: GPT.replaces[0] })], source(twoKeys));
+    expect(result.ok && result.data.effects[0]).toMatchObject({ model: GPT.id });
   });
 
   it("leaves an own-key step as it is while the workspace has no key to run it on", async () => {

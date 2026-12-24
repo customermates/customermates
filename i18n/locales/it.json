@@ -908,7 +908,7 @@
         "toolLimit": "Interrotta al limite di chiamate agli strumenti"
       },
       "label": "Trascrizione dell’esecuzione",
-      "modelFallback": "Il modello predefinito {saved} di questa chiave non è più offerto. Questa esecuzione ha usato {used}.",
+      "modelFallback": "Il modello {saved} non è più offerto. Questa esecuzione ha usato {used}.",
       "restricted": "Solo il proprietario di questa esecuzione e gli amministratori vedono i suoi passaggi e il suo risultato.",
       "result": "Risultato di {name}",
       "resultFailed": "{name} non è stato completato",
