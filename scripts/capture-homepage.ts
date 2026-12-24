@@ -14,7 +14,7 @@ import {
   type CaptureViewport,
 } from "./lib/capture-page";
 import { captureRevision } from "./lib/capture-revision";
-import { isLoopbackBaseUrl, workerCount } from "./lib/capture-solutions-options";
+import { isLoopbackBaseUrl, valueAfter, workerCount } from "./lib/capture-solutions-options";
 
 import { DEMO_DEFAULT_RECORD_TYPE_IDS } from "@/components/marketing/product-demo-src";
 import { findSolution, solutionDataLocaleForUiLocale } from "@/core/solutions/solution-catalog";
@@ -88,14 +88,6 @@ const LABELS = {
   firstName: ["vorname", "first name", "nombre", "voornaam", "imię", "nome"],
   jobTitle: ["position", "job title", "cargo", "functie", "stanowisko", "cargo"],
   lastName: ["nachname", "last name", "apellidos", "achternaam", "nazwisko", "sobrenome"],
-  lastRun: [
-    "letzter lauf",
-    "last run",
-    "última ejecución",
-    "laatste uitvoering",
-    "ostatnie uruchomienie",
-    "última execução",
-  ],
   next: ["weiter", "next", "siguiente", "volgende", "dalej", "próximo"],
   sendDraft: [
     "entwurf senden",
@@ -302,6 +294,14 @@ async function openAgenda(page: Page): Promise<void> {
   await page.waitForTimeout(800);
 }
 
+// the story's own view of its contacts: company, job title and role in the decision, without the columns that repeat the name
+async function openPeopleView(page: Page, locale: AssetLocale): Promise<void> {
+  const { views } = solutionContent(SOLUTION_DEFINITIONS[SOLUTION.id], solutionDataLocaleForUiLocale(locale));
+  const { name } = views.find((view) => view.key === "allContacts")!;
+  await page.locator("main").getByText(name, { exact: true }).first().click();
+  await settle(page);
+}
+
 async function showContactColumns(page: Page): Promise<void> {
   await page.locator("#records-display-options").click();
   for (const name of ["firstName", "lastName", "contactDetails", "jobTitle", "decisionRole"] as const)
@@ -436,6 +436,12 @@ const SHOTS: Shot[] = [
     prepare: (page) => openRow(page, PARTNER_ROW),
     route: records("contacts"),
     viewport: PHONE,
+  },
+  {
+    name: "homepage-contacts",
+    prepare: openPeopleView,
+    route: records("contacts"),
+    viewport: DESKTOP,
   },
   {
     name: "homepage-pipeline",
@@ -639,24 +645,6 @@ const SHOTS: Shot[] = [
     viewport: DESKTOP,
     within: (page) => page.locator("#wiki-document-panel"),
   },
-  {
-    // the automations section: the list header and the whole table of automations
-    // header cells and rows up to the Last run column, cut on that column's edge, so the table reads at the section width
-    clip: async (page) => {
-      const headers = page.locator("main table thead th");
-      const labels = await headers.allInnerTexts();
-      const lastRun = label("lastRun");
-      const end = labels.findIndex((text) => lastRun.test(text));
-      const keep = end > 0 ? end : labels.length;
-      return Array.from({ length: keep }, (_, index) =>
-        page.locator(`main table tr > :nth-child(${index + 1})`),
-      ).flatMap((cells) => [cells.first(), cells.last()]);
-    },
-    gutter: 0,
-    name: "homepage-routines-table",
-    route: route("automations"),
-    viewport: DESKTOP,
-  },
 ];
 
 // a still never shows a loading skeleton or a toast; toasts dismiss themselves (switching a view in demo mode raises one)
@@ -756,7 +744,7 @@ function writeLists(captured: Map<string, Captured>, revision: string): void {
 
 function argValue(flag: string): string | undefined {
   const index = process.argv.indexOf(flag);
-  return index > 0 ? process.argv[index + 1] : undefined;
+  return index > 0 ? valueAfter(process.argv, index, flag) : undefined;
 }
 
 async function main(): Promise<void> {
