@@ -103,7 +103,7 @@ const PlanDrafting = observer(function PlanDrafting() {
     <p className="flex items-center gap-2 text-sm text-muted-foreground" id="setup-plan-drafting" role="status">
       <ButtonSpinner className="size-4 shrink-0" />
 
-      <span>{`${t("WorkspaceSetup.plan.planningTitle")} · ${remaining}`}</span>
+      <span>{remaining}</span>
     </p>
   );
 });
@@ -201,11 +201,7 @@ export const SetupPlanReview = observer(function SetupPlanReview() {
       {stage === "planning" ? <PlanDrafting /> : null}
 
       {stage === "planFailed" ? (
-        <Alert
-          description={failureMessage(store.setup?.plan.error ?? null)}
-          title={t("WorkspaceSetup.plan.failedTitle")}
-          variant="destructive"
-        />
+        <Alert description={failureMessage(store.setup?.plan.error ?? null)} variant="destructive" />
       ) : null}
     </section>
   );

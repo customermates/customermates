@@ -49,7 +49,13 @@ export function useSetupHeading(): SetupHeading {
     case "build":
       return { title: t("WorkspaceSetup.build.title"), subtitle: null, question: null };
     case "planning":
+      return {
+        title: t("WorkspaceSetup.plan.planningTitle"),
+        subtitle: t("WorkspaceSetup.plan.subtitle"),
+        question: null,
+      };
     case "planFailed":
+      return { title: t("WorkspaceSetup.plan.failedTitle"), subtitle: null, question: null };
     case "plan":
       return { title: t("WorkspaceSetup.plan.title"), subtitle: t("WorkspaceSetup.plan.subtitle"), question: null };
     case "start":

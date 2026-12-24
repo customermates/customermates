@@ -4636,7 +4636,7 @@
       },
       "emailCount": "{current} of {max} emails · separate with a comma or press Enter",
       "emailPlaceholder": "colleague@example.com",
-      "linkDescription": "Anyone with this link can join your team. The link is valid for 7 days.",
+      "linkDescription": "Anyone with this link can ask to join your team. The link is valid for 7 days.",
       "linkFailed": "Could not create the invite link.",
       "loadingLink": "Generating link…",
       "send": "Send invitations",
@@ -4694,7 +4694,7 @@
         "title": "Opening your workspace"
       },
       "invite": {
-        "subtitle": "Share the link or invite by email. You can do this later.",
+        "subtitle": "Share the link or invite by email, now or later. You approve each person before they get access.",
         "title": "Bring your team in"
       },
       "playbook": {
