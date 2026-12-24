@@ -57,6 +57,8 @@ const RULE_PARAMETER_CONSTANTS: Readonly<Record<string, string>> = {
     "applicability: iframe, svg and its title element need a title attribute or element, it is not a tooltip",
   "exception-membership.ts#REVIEWED_EXCEPTION_ALLOWLIST":
     "the reviewed-addition ledger of this check; the pipeline allowlist count rejects its growth",
+  "public-vocabulary.test.ts#APP_TYPE_EXEMPT_PLACES":
+    "applicability: the documentation and the card inside the app show the type of the app, not the one of the public pages",
   "raw-sql-tenancy.test.ts#ALLOWLIST_CEILING": "a size ceiling, not a member list",
   "walk.ts#SKIPPED_NAMES": "dependencies, build output and run artifacts that are not repository sources",
   "walk.ts#SKIPPED_PATHS": "generated routes and folders at the root that are not repository sources",

@@ -443,6 +443,7 @@ const TITLE_PROP_COMPONENTS = new Set([
   "RowText",
   "ScopedRecordsSheet",
   "ScopedRecordsSheetFrame",
+  "SectionHeader",
   "SettingRow",
   "SettingsPanel",
   "Step",
