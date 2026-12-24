@@ -4,7 +4,8 @@ import { join, relative } from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
-import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, UI_DIRECTORIES, walkFiles } from "./walk";
+import { UI_DIRECTORIES } from "./scan-directories";
+import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 
 const SCANNED_DIRECTORIES = [...UI_DIRECTORIES, "core"];
 const LIFECYCLE_HANDLER_NAMES = new Set([

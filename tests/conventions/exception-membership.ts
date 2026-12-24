@@ -60,7 +60,8 @@ const RULE_PARAMETER_CONSTANTS: Readonly<Record<string, string>> = {
     "the reviewed-addition ledger of this check; the pipeline allowlist count rejects its growth",
   "no-comments.test.ts#ALLOWED_DIRECTIVE": "applicability: lint, TypeScript and Prettier directives are not comments",
   "raw-sql-tenancy.test.ts#ALLOWLIST_CEILING": "a size ceiling, not a member list",
-  "walk.ts#SKIPPED_DIRECTORIES": "dependencies, build output and run artifacts that are not repository sources",
+  "walk.ts#SKIPPED_NAMES": "dependencies, build output and run artifacts that are not repository sources",
+  "walk.ts#SKIPPED_PATHS": "generated routes and folders at the root that are not repository sources",
 };
 
 const RAW_SQL_REASON_IN_TEST = "unresolved C06: the reason is the entry's value in raw-sql-tenancy.test.ts";

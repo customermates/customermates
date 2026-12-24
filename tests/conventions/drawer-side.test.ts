@@ -3,7 +3,8 @@ import { join, relative } from "path";
 import ts from "typescript";
 import { describe, it, expect } from "vitest";
 
-import { REPO_ROOT, UI_DIRECTORIES, parseSource, readSourceText, walkFiles } from "./walk";
+import { UI_DIRECTORIES } from "./scan-directories";
+import { REPO_ROOT, parseSource, readSourceText, walkFiles } from "./walk";
 
 function sideAttributes(file: string, tagName: string) {
   const source = parseSource(file, readSourceText(file));
