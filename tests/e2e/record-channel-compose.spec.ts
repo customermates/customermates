@@ -209,7 +209,7 @@ test("opens a list-qualified inbox and preserves, saves, edits and sends channel
   await activateCompose(start());
   await expect(popover).toBeVisible();
   await popover.getByPlaceholder("Subject", { exact: true }).fill("Discarded subject");
-  const body = popover.getByRole("textbox", { name: "Write a reply...", exact: true });
+  const body = popover.getByRole("textbox", { name: "Write a reply…", exact: true });
   await body.fill("Keep this draft");
   await popover.getByRole("button", { name: "Insert emoji", exact: true }).click();
   await page.getByRole("button", { name: "👍", exact: true }).click();
@@ -217,7 +217,7 @@ test("opens a list-qualified inbox and preserves, saves, edits and sends channel
   await expect(page.getByRole("button", { name: "👍", exact: true })).not.toBeVisible();
   const draftText = await body.innerText();
   await body.press("Escape");
-  const guard = page.getByRole("alertdialog", { name: "Unsaved Changes", exact: true });
+  const guard = page.getByRole("alertdialog", { name: "Unsaved changes", exact: true });
   await expect(guard).toBeVisible();
   await guard.getByRole("button", { name: "Cancel", exact: true }).click();
   await expect(body).toHaveText(draftText);
@@ -451,7 +451,7 @@ test("opens a list-qualified inbox and preserves, saves, edits and sends channel
   await page.locator(`[data-thread-id="${draft.messagingThreadId}"]`).click();
   const conversation = page.getByRole("region", { name: "Conversation", exact: true });
   await conversation.getByRole("button", { name: "Edit", exact: true }).click();
-  const reply = page.getByRole("textbox", { name: "Write a reply...", exact: true });
+  const reply = page.getByRole("textbox", { name: "Write a reply…", exact: true });
   await expect(reply).toHaveText("Draft belonging to the first company");
   await reply.fill("Updated first company draft");
   await page.getByRole("button", { name: "More send options", exact: true }).click();
@@ -561,12 +561,12 @@ test("opens a list-qualified inbox and preserves, saves, edits and sends channel
   await openInbox();
   await page.locator(`[data-thread-id="${threadIds[0]}"]`).click();
   const settingsControl = page
-    .getByRole("button", { name: "Thread settings", exact: true })
+    .getByRole("button", { name: "Conversation settings", exact: true })
     .and(page.locator('[data-slot="badge"]'));
   if (testInfo.project.name === "mobile") await settingsControl.click();
   else await settingsControl.press("Enter");
   await page
-    .getByRole("dialog", { name: "Thread settings", exact: true })
+    .getByRole("dialog", { name: "Conversation settings", exact: true })
     .getByRole("button", { name: "Open record: Channel company 1", exact: true })
     .click();
   await drawer.getByRole("link", { name: "Open page", exact: true }).click();

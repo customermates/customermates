@@ -425,8 +425,8 @@ test("an occurrence of a repeating meeting changes alone or with the whole serie
     await occurrence.click();
     let editor = page.getByRole("dialog", { name: "Edit meeting" });
     const scope = editor.locator("[data-meeting-scope]");
-    await expect(scope.getByRole("radio", { name: "This event" })).toBeChecked();
-    await expect(scope.getByRole("radio", { name: "All events" })).not.toBeChecked();
+    await expect(scope.getByRole("radio", { name: "This meeting" })).toBeChecked();
+    await expect(scope.getByRole("radio", { name: "All meetings" })).not.toBeChecked();
     await expect(scope.getByText("This and following", { exact: false })).toHaveCount(0);
     await editor.getByRole("textbox", { name: /^Title/u }).fill("Pipeline review (customer visit)");
     await settled(page);
@@ -441,7 +441,7 @@ test("an occurrence of a repeating meeting changes alone or with the whole serie
 
     await occurrence.click();
     editor = page.getByRole("dialog", { name: "Edit meeting" });
-    await editor.locator("[data-meeting-scope]").getByRole("radio", { name: "All events" }).click();
+    await editor.locator("[data-meeting-scope]").getByRole("radio", { name: "All meetings" }).click();
     await editor.getByRole("textbox", { name: /^Title/u }).fill("Weekly pipeline sync");
     await editor.locator("#schedule-meeting-modal-save").click();
     await expect(editor).toHaveCount(0);

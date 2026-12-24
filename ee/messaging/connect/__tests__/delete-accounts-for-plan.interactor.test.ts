@@ -163,7 +163,7 @@ describe("DeleteAccountsForPlanInteractor", () => {
     const germanHtml = await render(emailService.send.mock.calls[1][0].react);
     expect(englishHtml).toContain("Email (Inbox)");
     expect(germanHtml).toContain("E-Mail (Inbox)");
-    expect(germanHtml).toContain("Dein Plan wurde auf Starter umgestellt");
+    expect(germanHtml).toContain("Dein Tarif wurde auf Starter umgestellt");
     expect(germanHtml).not.toContain("mail (Inbox)");
     expect(englishHtml).toContain(`${MOCK_ENV_MODULE.env.BASE_URL}/w/acme/settings/connections`);
   });

@@ -284,7 +284,7 @@ test("deleting the login's only workspace blocks its other tab, stops its polls 
   expect(errors).toEqual([]);
 });
 
-test("after deleting the only workspace the onboarding page shows Sign Out and signing out drops the session hint", async ({
+test("after deleting the only workspace the onboarding page shows Sign out and signing out drops the session hint", async ({
   context,
   page,
   database,

@@ -142,7 +142,7 @@ test("edits a draft in the inbox and sends the edited text once", async ({ page,
   const draft = await saveDraft(page, accountId, `${marker} edited draft`, `${marker} first version`);
   await page.goto(`/en/inbox?threadId=${draft.messagingThreadId}`);
   await page.locator("[data-message-actions]").getByRole("button", { name: "Edit", exact: true }).click();
-  const editor = page.locator("form:has(#inbox-reply-send)").getByRole("textbox", { name: "Write a reply...", exact: true });
+  const editor = page.locator("form:has(#inbox-reply-send)").getByRole("textbox", { name: "Write a reply…", exact: true });
   await expect(editor).toContainText("first version");
   await editor.fill(`${marker} edited version`);
   await page.locator("#inbox-reply-send").click();

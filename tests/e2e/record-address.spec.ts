@@ -171,7 +171,7 @@ function addressChoice(address: Locator, label: string) {
 
 async function chooseOption(page: Page, address: Locator, label: string, option: string) {
   await addressChoice(address, label).click();
-  await page.getByPlaceholder("Search...", { exact: true }).fill(option);
+  await page.getByPlaceholder("Search…", { exact: true }).fill(option);
   await page.getByRole("option", { name: new RegExp(`(^|\\s)${option}$`) }).click();
 }
 

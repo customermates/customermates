@@ -88,6 +88,20 @@ const REVIEWED_EXCEPTION_ALLOWLIST: Readonly<Record<string, string>> = {
     "unresolved C09: Dutch uses the English loanword or unit (record, filter, tone of voice)",
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: fr:AgentChat.activity.counted.messages":
     "unresolved C09: French spells the plural count of conversations exactly as English does",
+  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: fr:DataView.views.conversationCount":
+    "unresolved C09: French spells the plural count of conversations exactly as English does",
+  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: it:DocsSidebar.selfHosting":
+    "unresolved C09: Italian uses the English word self-hosting",
+  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: pt:Automations.agent.runnerOffline":
+    "unresolved C09: Portuguese, Polish and Dutch use the English words offline and agent",
+  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: pl:Automations.agent.runnerOffline":
+    "unresolved C09: Portuguese, Polish and Dutch use the English words offline and agent",
+  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: pl:Automations.canvas.runtime.mate":
+    "unresolved C09: Portuguese, Polish and Dutch use the English words offline and agent",
+  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:Automations.agent.runnerOffline":
+    "unresolved C09: Portuguese, Polish and Dutch use the English words offline and agent",
+  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:Automations.canvas.runtime.mate":
+    "unresolved C09: Portuguese, Polish and Dutch use the English words offline and agent",
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:Common.filters.palette.appliedCount":
     "unresolved C09: Dutch uses the English loanword or unit (record, filter, tone of voice)",
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:ConnectedAccountsCard.channels.linkedinClassic":
@@ -275,7 +289,7 @@ const REVIEWED_EXCEPTION_ALLOWLIST: Readonly<Record<string, string>> = {
     "unresolved C08: German-only homonym the other locales do not distinguish",
   "ui-wording.test.ts#GERMAN_TERM_EXEMPTIONS: Contact":
     "unresolved C08: German-only homonym the other locales do not distinguish",
-  "ui-wording.test.ts#GERMAN_TERM_EXEMPTIONS: Layout":
+  "ui-wording.test.ts#GERMAN_TERM_EXEMPTIONS: Event":
     "unresolved C08: German-only homonym the other locales do not distinguish",
   "ui-wording.test.ts#GERMAN_TERM_EXEMPTIONS: Number":
     "unresolved C08: German-only homonym the other locales do not distinguish",

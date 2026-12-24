@@ -159,7 +159,7 @@ test("edits duplicate embedded items, live and saved prices, and weighted totals
   await openRecords("deal");
   await expect(page.getByRole("columnheader", { name: "Offered services", exact: false })).toBeVisible();
   await page.getByRole("button", { name: "Appearance", exact: true }).click();
-  await page.getByRole("combobox", { name: "Group By", exact: true }).click();
+  await page.getByRole("combobox", { name: "Group by", exact: true }).click();
   await page.getByRole("option", { name: "Offered services", exact: true }).click();
   if (testInfo.project.name === "mobile") await page.locator('[data-slot="drawer-close"]').click();
   else {

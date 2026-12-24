@@ -226,7 +226,7 @@ describe("agent experience contract", () => {
         "Dashboard-Widgets wurden geprüft",
         "Dashboard-Widget wurde erstellt · Private widget",
         "Dashboard-Widget wurde aktualisiert · Private widget",
-        "Dashboard-Widget wurde entfernt",
+        "Dashboard-Widget wurde gelöscht",
         "Profil wurde aktualisiert",
       ],
       en: [
@@ -234,7 +234,7 @@ describe("agent experience contract", () => {
         "Reviewed dashboard widgets",
         "Created a dashboard widget · Private widget",
         "Updated a dashboard widget · Private widget",
-        "Removed a dashboard widget",
+        "Deleted a dashboard widget",
         "Updated your profile",
       ],
       es: [
@@ -298,7 +298,7 @@ describe("agent experience contract", () => {
   it("summarizes mixed activity groups with the truthful localized result counts", () => {
     const statuses = ["done", "done", "done", "done", "done", "done", "error"] as const;
     const expected = {
-      de: "6 Arbeitsschritte abgeschlossen · 1 Arbeitsschritt benötigt Aufmerksamkeit",
+      de: "6 Schritte abgeschlossen · 1 Schritt benötigt Aufmerksamkeit",
       en: "6 steps completed · 1 step needs attention",
       es: "6 pasos completados · 1 paso requiere atención",
       fr: "6 étapes terminées · 1 étape nécessite votre attention",
@@ -367,9 +367,9 @@ describe("agent experience contract", () => {
         "Kontaktanfrage von Grace Hopper annehmen",
         "Kontaktanfrage mit Linus Torvalds zurückziehen oder ablehnen",
         "Margaret Hamilton zur Sales-Navigator-Liste Priority Leads hinzufügen",
-        "Einen Post über das verbundene Konto veröffentlichen · Vorschau: We shipped it.",
-        "Einen Post über das verbundene Konto erneut teilen",
-        "Einen Post über das verbundene Konto kommentieren · Vorschau: Congratulations!",
+        "Einen Beitrag über das verbundene Konto veröffentlichen · Vorschau: We shipped it.",
+        "Einen Beitrag über das verbundene Konto erneut teilen",
+        "Einen Beitrag über das verbundene Konto kommentieren · Vorschau: Congratulations!",
       ],
       es: [
         "Enviar una solicitud de conexión a Ada Lovelace · Vista previa: Let's connect.",

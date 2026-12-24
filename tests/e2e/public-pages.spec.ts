@@ -149,13 +149,13 @@ test.describe("public navbar", () => {
       await page.setViewportSize({ width: 1440, height: 900 });
       const header = page.locator("[data-public-scrollport] > header");
       const actions = header.locator("[data-public-nav-actions]");
-      const login = actions.getByRole("link", { name: "Login", exact: true });
+      const login = actions.getByRole("link", { name: "Sign in", exact: true });
       const trial = header.locator("[data-public-nav-trial]");
 
       await page.goto(publicPath("/auth/signin"));
       await expect(header.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
       await expect(actions).toHaveCount(0);
-      await expect(header.getByRole("link", { name: "Login", exact: true })).toHaveCount(0);
+      await expect(header.getByRole("link", { name: "Sign in", exact: true })).toHaveCount(0);
       await expect(trial).toHaveCount(0);
 
       await page.goto(publicPath("/"));

@@ -39,7 +39,7 @@ describe("toastZodErrorTree", () => {
 
     expect(result).toBe(true);
     expect(toast.error).toHaveBeenCalledWith("Die E-Mail-Adressen stimmen nicht überein.");
-    expect(toast.error).not.toHaveBeenCalledWith(expect.stringContaining("Confirm Email"));
+    expect(toast.error).not.toHaveBeenCalledWith(expect.stringContaining("Confirm email"));
     expect(toast.error).not.toHaveBeenCalledWith(expect.stringContaining("confirmEmail"));
   });
 

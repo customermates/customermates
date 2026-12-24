@@ -613,14 +613,14 @@ describe("initial channel errors and existing channel recovery evidence", () => 
     {
       locale: "en" as const,
       query: "Error connecting my Gmail channel",
-      setupAction: "Click Connect channel and pick an entry",
-      errorAction: "On any other error, start again from Connect channel.",
+      setupAction: "Click Connect account and pick an entry",
+      errorAction: "On any other error, start again from Connect account.",
     },
     {
       locale: "de" as const,
       query: "Fehler beim Verbinden des Gmail-Kanals",
-      setupAction: "Klicken Sie auf Kanal verbinden und wählen Sie einen Eintrag",
-      errorAction: "Bei jedem anderen Fehler beginnen Sie erneut mit Kanal verbinden.",
+      setupAction: "Klicken Sie auf Konto verbinden und wählen Sie einen Eintrag",
+      errorAction: "Bei jedem anderen Fehler beginnen Sie erneut mit Konto verbinden.",
     },
   ])(
     "keeps the setup action and its initial error recovery in $locale",
@@ -740,15 +740,15 @@ describe("canonical webhook secret permissions", () => {
     {
       locale: "en" as const,
       query: "Who can see saved webhook secrets?",
-      visibility: "Read access All plus Edit: Edit webhooks and see saved Secret and Custom headers values.",
-      readOnly: "A saved Secret and each Custom headers value appear as ********",
+      visibility: "Read access All plus Edit: Edit webhooks and see saved Signing secret and Custom headers values.",
+      readOnly: "A saved Signing secret and each Custom headers value appear as ********",
     },
     {
       locale: "de" as const,
       query: "Wer kann gespeicherte Webhook-Secrets sehen?",
       visibility:
-        "Lesen Alle plus Bearbeiten: Webhooks bearbeiten und gespeicherte Werte von Secret und Eigene Header sehen.",
-      readOnly: "Ein gespeichertes Secret und jeder Wert unter Eigene Header erscheinen als ********",
+        "Lesen Alle plus Bearbeiten: Webhooks bearbeiten und gespeicherte Werte von Signaturgeheimnis und Eigene Header sehen.",
+      readOnly: "Ein gespeichertes Signaturgeheimnis und jeder Wert unter Eigene Header erscheinen als ********",
     },
   ])("keeps the complete $locale grant and read-only boundary", ({ locale, query, visibility, readOnly }) => {
     const section = docsCorpusSections("docs", locale).find(
@@ -1020,12 +1020,10 @@ describe("matching opening instructions in a full classifier pool", () => {
     }));
     const [question] = docsRankSpec(candidates, "docs", "Wie erstelle ich einen API-Schlüssel?").questions;
     const evidence = optionEvidence(question.options.s0);
-    expect(evidence).toContain(
-      "Öffnen Sie in den Einstellungen API-Schlüssel & Konnektoren und klicken Sie auf Neuer API-Schlüssel.",
-    );
-    expect(evidence).toContain("klicken Sie auf API-Key erstellen");
+    expect(evidence).toContain("Öffnen Sie in den Einstellungen Verbindungen und klicken Sie auf Neuer API-Schlüssel.");
+    expect(evidence).toContain("klicken Sie auf API-Schlüssel erstellen");
     expect(evidence.indexOf("Öffnen Sie in den Einstellungen")).toBeLessThan(
-      evidence.indexOf("klicken Sie auf API-Key erstellen"),
+      evidence.indexOf("klicken Sie auf API-Schlüssel erstellen"),
     );
     expect(evidence).not.toContain("http://localhost:4000");
     expect(Object.keys(question.options)).toHaveLength(121);

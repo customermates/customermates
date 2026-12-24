@@ -3,6 +3,14 @@ import { describe, expect, it } from "vitest";
 import { MCP_TOOL_GROUPS } from "@/features/mcp-tools/tool-registry";
 
 import { LOCALE_REGISTRY } from "@/i18n/locale-registry";
+import de from "@/i18n/locales/de.json";
+import en from "@/i18n/locales/en.json";
+import es from "@/i18n/locales/es.json";
+import fr from "@/i18n/locales/fr.json";
+import it_ from "@/i18n/locales/it.json";
+import nl from "@/i18n/locales/nl.json";
+import pl from "@/i18n/locales/pl.json";
+import pt from "@/i18n/locales/pt.json";
 
 import {
   AGENT_CORE_TOOLSETS,
@@ -101,6 +109,17 @@ describe("toolsetsForRequest", () => {
     ])
       expect(toolsetsForRequest({ text, pageRoute: null }).has("data-transfer")).toBe(true);
     expect(toolsetsForRequest({ text: "Find the Cursor provider", pageRoute: null }).has("data-transfer")).toBe(false);
+  });
+  it("finds the tools of a page by the name the page has in every interface language", () => {
+    for (const [locale, messages] of Object.entries({ de, en, es, fr, it: it_, nl, pl, pt })) {
+      const { automations, dashboard, inbox } = messages.NavigationBar;
+      for (const [name, toolset] of [
+        [automations, "routines"],
+        [dashboard, "widgets"],
+        [inbox, "messaging"],
+      ] as const)
+        expect([...toolsetsForRequest({ text: name, pageRoute: null })], `${locale}: ${name}`).toContain(toolset);
+    }
   });
   it("loads record configuration tools for stable contexts regardless of route or label", () => {
     for (const reference of [

@@ -23,7 +23,7 @@ for (const { title, discard } of [
   await openRecordDetails(page, "Back guard service");
   await drawer.getByRole("textbox", { name: "Name", exact: false }).fill("Back guard draft");
   await page.evaluate(() => history.back());
-  const guard = page.getByRole("alertdialog", { name: "Unsaved Changes", exact: true });
+  const guard = page.getByRole("alertdialog", { name: "Unsaved changes", exact: true });
   await expect(guard).toBeVisible();
   await guard.getByRole("button", { name: "Cancel", exact: true }).click();
   await expect(drawer.getByRole("textbox", { name: "Name", exact: false })).toHaveValue("Back guard draft");
