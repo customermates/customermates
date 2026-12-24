@@ -17,7 +17,7 @@ sections:
       - title: "Ajoutez la routine"
         description: "Ouvrez Routines, cliquez sur Nouvelle automatisation et nommez-la « Contrôle du pipeline du lundi »."
       - title: "Définissez le déclencheur"
-        description: "Choisissez Selon un planning, puis Répétition : Chaque semaine, lundi, 08:00."
+        description: "Choisissez Selon une planification, puis Répétition : Chaque semaine, lundi, 08:00."
       - title: "Collez la consigne"
         description: "Collez votre consigne avec les noms de vos propres étapes, et enregistrez."
       - title: "Testez une fois"
@@ -96,7 +96,7 @@ Les changements d’étape montrent les deux voies. Une routine sur **Enregistre
 
 Les routines n’existent que dans Customermates Cloud. Une routine se compose d’un nom, d’une consigne de 5 000 caractères au plus et d’un déclencheur. Quand le déclencheur se produit, Mate démarre une nouvelle conversation avec cette consigne et travaille seul, en tant que propriétaire de la routine : il voit ce que voit le propriétaire et dépense ses crédits. Les changements faits par une routine ne déclenchent jamais d’autres routines, elles ne peuvent donc pas boucler. Le [guide des routines](/docs/app-routines) couvre chaque option.
 
-- **Selon un planning :** toutes les 15 ou 30 minutes, toutes les heures, chaque jour, chaque semaine ou chaque mois. Mate peut aussi définir un planning cron personnalisé, par exemple en semaine à 09:00.
+- **Selon une planification :** toutes les 15 ou 30 minutes, toutes les heures, chaque jour, chaque semaine ou chaque mois. Mate peut aussi définir un planning cron personnalisé, par exemple en semaine à 09:00.
 - **Quand quelque chose change :** n’importe quel évènement d’enregistrement sur n’importe quelle liste, des contacts, organisations, affaires, services et tâches à vos propres listes, plus les évènements de la boîte de réception à l’exception des e-mails et conversations supprimés et des suppressions définitives. **Champs modifiés** restreint un déclencheur de mise à jour à des champs comme l’**Étape** de l’affaire, et **Filtres d’enregistrement** à des enregistrements comme les affaires qui vous sont assignées.
 
 | Limite | Valeur actuelle |
@@ -116,8 +116,8 @@ Les tâches n’ont pas d’échéance intégrée. Une automatisation sur un cha
 
 <Steps>
   <Step title="Ajoutez le champ date">Dans **Modèle de données**, ajoutez à **Affaires** un champ de type **Date** nommé « Prochain contact » et renseignez-le sur les affaires que vous voulez relancer.</Step>
-  <Step title="Ajoutez la routine">Ouvrez **Routines**, cliquez sur **Nouvelle automatisation** et nommez-la « Relances ».</Step>
-  <Step title="Définissez le déclencheur">Choisissez **Selon un planning**, puis **Répétition** : **Chaque jour**, 08:00. Seulement en semaine ? Demandez à Mate de définir un planning personnalisé.</Step>
+  <Step title="Ajoutez la routine">Ouvrez **Automatisations**, cliquez sur **Nouvelle automatisation** et nommez-la « Relances ».</Step>
+  <Step title="Définissez le déclencheur">Choisissez **Selon une planification**, puis **Répétition** : **Chaque jour**, 08:00. Seulement en semaine ? Demandez à Mate de définir un planning personnalisé.</Step>
   <Step title="Collez la consigne">Utilisez le texte ci-dessous avec les noms de vos propres étapes, et enregistrez.</Step>
   <Step title="Testez une fois">Cliquez sur **Tester le déclencheur**. C’est une vraie exécution, qui crée de vraies tâches : vérifiez ensuite la liste des tâches. **Détails de l’exécution** indique en tant que qui l’exécution a tourné et la part de l’allocation Mate mensuelle du propriétaire utilisée ; le propriétaire peut en plus ouvrir la transcription complète.</Step>
 </Steps>
@@ -135,7 +135,7 @@ Utilisation des crédits : un planning quotidien représente 30 ou 31 exécutio
 Cela exige la [boîte de réception unifiée](/features/unified-inbox), qui commence avec Pro.
 
 <Steps>
-  <Step title="Connectez une messagerie">Connectez Gmail, Outlook ou IMAP sous **Paramètres › Canaux et agendas**.</Step>
+  <Step title="Connectez une messagerie">Connectez Gmail, Outlook ou IMAP sous **Paramètres › Connexions**.</Step>
   <Step title="Ajoutez la routine">Choisissez **Quand quelque chose change** et l’évènement **E-mail reçu**. Pour WhatsApp ou LinkedIn, choisissez **Message reçu**.</Step>
   <Step title="Collez la consigne">Utilisez le texte ci-dessous et enregistrez.</Step>
   <Step title="Relisez les brouillons">Dans la boîte de réception, réglez le filtre **Brouillon** sur **en a au moins un**. Modifiez un brouillon et cliquez sur **Envoyer le brouillon**, ou abandonnez-le.</Step>
@@ -153,9 +153,9 @@ Customermates envoie un POST JSON pour chacun des [[derived.webhooks.events.tota
 
 <Steps>
   <Step title="Ajoutez le déclencheur dans n8n">Ajoutez un nœud Webhook et copiez son URL. Avec le nœud communautaire, en version 2 ou ultérieure, un nœud Customermates Trigger crée l’abonnement pour vous à l’activation du workflow ; vous pouvez alors sauter l’étape suivante.</Step>
-  <Step title="Abonnez-vous dans Customermates">Sous **Paramètres › Webhooks**, cliquez sur **Nouveau webhook**, collez l’URL, choisissez **Enregistrement créé**, la liste **Affaires** sous **Enregistrements de** et définissez un **Secret**.</Step>
+  <Step title="Abonnez-vous dans Customermates">Sous **Paramètres › Webhooks**, cliquez sur **Nouveau webhook**, collez l’URL, choisissez **Enregistrement créé**, la liste **Affaires** sous **Enregistrements de** et définissez un **Secret de signature**.</Step>
   <Step title="Vérifiez et dédupliquez">Contrôlez l’en-tête `X-Webhook-Signature`, une signature HMAC-SHA256 du corps brut de la requête. Les livraisons peuvent arriver dans le désordre ou en double : dédupliquez donc sur l’`id` de l’évènement.</Step>
-  <Step title="Lisez l’affaire">Créez une clé API sous **Paramètres › Clés API et connecteurs** et stockez-la dans n8n comme identifiant Header Auth nommé `x-api-key`. Un nœud HTTP Request appelle ensuite `POST /api/v1/records/read` avec le `typeId` et le `recordId` de `data.record.ref`.</Step>
+  <Step title="Lisez l’affaire">Créez une clé API sous **Paramètres › Connexions** et stockez-la dans n8n comme identifiant Header Auth nommé `x-api-key`. Un nœud HTTP Request appelle ensuite `POST /api/v1/records/read` avec le `typeId` et le `recordId` de `data.record.ref`.</Step>
   <Step title="Publiez dans le canal">Utilisez le nœud Slack de n8n, ou un nœud HTTP Request vers l’URL du webhook entrant du canal, avec le nom, la valeur et le propriétaire de l’affaire. Customermates n’a pas d’intégration Slack native ; pour publier dans Slack, passez par n8n.</Step>
   <Step title="Activez le workflow">Les attentes, les plannings, les journaux et les limites d’exécution relèvent de n8n. Customermates garde les enregistrements et le journal des livraisons.</Step>
 </Steps>
@@ -171,7 +171,7 @@ Les livraisons sont retentées automatiquement en cas de délai dépassé ou d�
 Le serveur MCP donne aux clients IA comme Claude ou ChatGPT [[derived.mcp.tools.total]] outils sur les mêmes données, avec toutes les formules et en auto-hébergement. Votre propre fournisseur d’IA facture l’usage du modèle. C’est la voie pour les mises à jour que vous demandez en langage courant, par exemple le compte rendu d’un appel.
 
 <Steps>
-  <Step title="Connectez le client">Claude et ChatGPT se connectent par un connecteur personnalisé avec OAuth, sans clé à gérer. Les clients en ligne de commande et les éditeurs utilisent une clé API de **Paramètres › Clés API et connecteurs**. La configuration par client figure dans la [référence MCP](/docs/mcp).</Step>
+  <Step title="Connectez le client">Claude et ChatGPT se connectent par un connecteur personnalisé avec OAuth, sans clé à gérer. Les clients en ligne de commande et les éditeurs utilisent une clé API de **Paramètres › Connexions**. La configuration par client figure dans la [référence MCP](/docs/mcp).</Step>
   <Step title="Restreignez les outils">Ajoutez si vous le souhaitez `?toolsets=records` à l’URL du point de terminaison : le client ne voit alors que les outils d’enregistrements, plus `search` et `fetch`.</Step>
   <Step title="Demandez la mise à jour">Dites au client ce qui s’est passé, par exemple avec la requête ci-dessous. Il retrouve les identifiants de la liste et des champs, trouve l’affaire, lit sa version actuelle et écrit la modification avec `mutate_crm_record`.</Step>
   <Step title="Vérifiez le résultat">Ouvrez l’historique d’activité de l’affaire. Les changements faits via MCP comptent comme ceux faits dans l’application : un webhook abonné reçoit un évènement `record.updated` et des routines sur évènement peuvent s’y déclencher.</Step>
