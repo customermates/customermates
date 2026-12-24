@@ -18,6 +18,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | The ending says what is inside: `.schema.ts`, `.service.ts`, `.store.ts`, `.listener.ts`, `.openapi.ts`, `.mcp-tools.ts`. | `features/webhook/webhook-owner-access.listener.ts` | `openapi-colocation` |
 | A page folder holds `page.tsx`, `actions.ts` and `components/` with the view, its skeleton, its column hook and its store. Only what a second area uses moves up to `components/<area>/`. | `app/[locale]/(protected)/w/[workspace]/records/[typeId]/page.tsx` | review |
 | `components/ui` holds the primitives, `components/forms` the fields that bind to a store, `components/shared` small parts without a business word. A primitive is never rebuilt elsewhere. | `components/ui/button.tsx` | `design-system`, `design-unification` |
+| A server action lives in `actions.ts` in the nearest folder of `app` that all callers share; a second noun gets `<noun>-actions.ts` in the same folder. A store or component below `components/` takes its actions from the root store, one object per area. | `app/stores/root.store.ts` | `dependency-direction` |
 | A hook used in more than one area lives in `hooks/`, a hook of one area beside its component. Only one that `core` itself needs lives in `core`. | `hooks/use-media-query.ts` | review |
 | Named exports, and only what another file imports. `default` is left to files Next.js reads. | `features/webhook/webhook-headers.ts` | review |
 | A new file stays below 500 lines and a function below 150. A longer one gives its reason in the pull request. | `features/webhook/prisma-webhook.repository.ts` | review |
@@ -112,7 +113,6 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 
 | Question | Copy | Not for new code |
 | --- | --- | --- |
-| Where does a server action live? | `actions.ts` in the nearest folder that all callers share; a second noun gets `<noun>-actions.ts` in the same folder | An action below `components/` |
 | One OpenAPI file per operation or per feature? | One `<feature>.openapi.ts` per feature | One file per operation |
 | Where do tests live? | Beside the code; `tests/` holds conventions, browser tests and helpers | `tests/<area>/__tests__/` |
 | How is a change decorated? | `@Write` | `@Validate`, `@Transaction` and `@ValidateOutput` by hand, because their order can be wrong |

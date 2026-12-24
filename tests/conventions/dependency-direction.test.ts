@@ -12,7 +12,7 @@ import {
   moduleReferences,
   repositoryGraph,
 } from "./module-graph";
-import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
+import { hasDirective, REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 
 const RULE = "import/no-restricted-paths";
 const ESLINT_CONFIG = ".eslintrc.json";
@@ -222,6 +222,13 @@ describe("dependency direction", () => {
   it("keeps the layers free of JavaScript modules, which ESLint does not lint", () => {
     const unlinted = Object.keys(FORBIDDEN_SOURCES).flatMap((layer) => layerModules(layer).filter(isUnlintedSource));
     expect(unlinted, `write these modules in TypeScript (${LINTED_EXTENSIONS.join(", ")})`).toEqual([]);
+  });
+
+  it("keeps the server actions in app, from where the root store hands them to a lower layer", () => {
+    const isServerAction = (file: string) => hasDirective(file, "use server");
+    const below = Object.keys(FORBIDDEN_SOURCES).flatMap((layer) => layerModules(layer).filter(isServerAction));
+    expect(isServerAction("app/actions.ts")).toBe(true);
+    expect(below, "move the actions beside the page and hand them over in app/stores/root.store.ts").toEqual([]);
   });
 
   it("names the composition root once and lets it reach only features and ee", () => {
