@@ -28,7 +28,7 @@ import { reportApplicationError, runUserAction } from "@/core/errors/report-appl
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { DRAFT_REFUSAL_CODES } from "@/ee/messaging/draft-send";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
-import { formatBytes } from "@/core/utils/format-bytes";
+import { fileSizeLabel } from "@/core/utils/format-bytes";
 
 import { MAX_ATTACHMENTS_BYTES, toAttachmentInput } from "./attachment-input";
 import { sendSavedDraft } from "./send-saved-draft";
@@ -252,7 +252,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     const total = [...this.attachments, ...files].reduce((sum, file) => sum + file.size, 0);
     if (total > MAX_ATTACHMENTS_BYTES) {
       this.toastError("Inbox.compose.attachTooLarge", {
-        values: { max: formatBytes(MAX_ATTACHMENTS_BYTES) },
+        values: { max: fileSizeLabel(MAX_ATTACHMENTS_BYTES, this.rootStore.localeStore.locale) },
       });
       return;
     }

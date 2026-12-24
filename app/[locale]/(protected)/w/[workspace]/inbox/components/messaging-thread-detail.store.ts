@@ -9,6 +9,7 @@ import { Action, Resource } from "@/generated/prisma";
 
 import { getMessagingThreadAction, updateThreadAction, resyncThreadAction, moveEmailThreadAction } from "../actions";
 import { isDraftThreadId } from "@/ee/messaging/provider";
+import { RETRY_AFTER_LATER } from "@/ee/messaging/retry-after";
 import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { MESSAGING_RATE_LIMITS_DOCS_PATH } from "./lazy-media";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
@@ -362,7 +363,7 @@ export class MessagingThreadDetailStore extends BaseStore {
     }
   };
 
-  private toastRateLimited = (retryAfter: string | undefined) => {
+  private toastRateLimited = (retryAfter = RETRY_AFTER_LATER) => {
     this.toastError("Inbox.rateLimited", {
       values: { retryAfter },
       action: {
