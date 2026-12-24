@@ -1762,7 +1762,6 @@
     "scripts/__tests__/style-layers.test.ts": 181,
     "scripts/__tests__/style-sources.test.ts": 89,
     "scripts/__tests__/third-party-licenses.test.ts": 18,
-    "scripts/__tests__/use-live-data.test.ts": 603,
     "scripts/__tests__/vercel-ignore-build.test.ts": 133,
     "scripts/agent-e2e/__tests__/agent-e2e.test.ts": 17,
     "scripts/lib/__tests__/capture-solutions-options.test.ts": 11,

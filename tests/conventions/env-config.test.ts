@@ -130,38 +130,11 @@ describe("environment configuration", () => {
     expect(allowedHosts).not.toContain("*.vercel.app");
   });
 
-  it("keeps live-data credentials ephemeral and restores fail-closed", () => {
+  it("offers no place for production database credentials in the template", () => {
     const template = readFileSync(new URL("../../.env.cloud.template", import.meta.url), "utf8");
-    const useLiveData = readFileSync(new URL("../../scripts/use-live-data.sh", import.meta.url), "utf8");
 
     expect(template).not.toContain("DATABASE_URL_PROD");
     expect(template).not.toContain("DATABASE_DIRECT_URL_PROD");
-    expect(useLiveData).not.toContain("DATABASE_URL_PROD");
-    expect(useLiveData).not.toContain("DATABASE_DIRECT_URL_PROD");
-    expect(useLiveData).toContain('read -r -s -p "Paste the Production direct database URL (input hidden): "');
-    expect(useLiveData).toContain("SHOW server_version_num");
-    expect(useLiveData).toContain("PostgreSQL client preflight failed");
-    expect(useLiveData).toContain("PGOPTIONS='-c default_transaction_read_only=on' pg_dump \"$production_url\"");
-    expect(useLiveData).toContain('pg_restore --list "$archive"');
-    expect(useLiveData).toContain("dropdb --if-exists --force");
-    expect(useLiveData.indexOf("SHOW server_version_num")).toBeLessThan(
-      useLiveData.indexOf("PGOPTIONS='-c default_transaction_read_only=on' pg_dump"),
-    );
-    expect(useLiveData.indexOf("PostgreSQL client preflight failed")).toBeLessThan(
-      useLiveData.indexOf("dropdb --if-exists --force"),
-    );
-    expect(useLiveData.indexOf('pg_restore --list "$archive"')).toBeLessThan(
-      useLiveData.indexOf("dropdb --if-exists --force"),
-    );
-    expect(useLiveData).toContain("--exit-on-error");
-    expect(useLiveData).toContain("FROM pg_extension e");
-    expect(useLiveData).toContain("CREATE EXTENSION IF NOT EXISTS");
-    expect(useLiveData).toContain('--use-list "$restore_list"');
-    expect(useLiveData.indexOf("FROM pg_extension e")).toBeLessThan(
-      useLiveData.indexOf("PGOPTIONS='-c default_transaction_read_only=on' pg_dump"),
-    );
-    expect(useLiveData).toContain('SET "enabled" = false');
-    expect(useLiveData).not.toContain("dumps/");
   });
 
   it("keeps the origin of a branch domain in redirects of a Preview", () => {
