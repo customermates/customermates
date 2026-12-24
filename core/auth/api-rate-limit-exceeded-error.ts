@@ -1,3 +1,5 @@
+import { hasBrand } from "@/core/errors/error-brand";
+
 const API_RATE_LIMIT_EXCEEDED_BRAND = Symbol.for("customermates.apiRateLimitExceeded");
 
 export type ApiRateLimitWindow = "minute" | "day";
@@ -41,10 +43,6 @@ export class ApiRateLimitExceededError extends Error {
   }
 
   static [Symbol.hasInstance](value: unknown): value is ApiRateLimitExceededError {
-    return (
-      typeof value === "object" &&
-      value !== null &&
-      (value as Record<symbol, unknown>)[API_RATE_LIMIT_EXCEEDED_BRAND] === true
-    );
+    return hasBrand(value, API_RATE_LIMIT_EXCEEDED_BRAND);
   }
 }

@@ -1,4 +1,5 @@
 import { ForbiddenError } from "@/core/errors/app-errors";
+import { hasBrand } from "@/core/errors/error-brand";
 
 const WORKSPACE_PLAN_REQUIRED_BRAND = Symbol.for("customermates.workspacePlanRequired");
 
@@ -12,10 +13,6 @@ export class WorkspacePlanRequiredError extends ForbiddenError {
   }
 
   static [Symbol.hasInstance](value: unknown): value is WorkspacePlanRequiredError {
-    return (
-      typeof value === "object" &&
-      value !== null &&
-      (value as Record<symbol, unknown>)[WORKSPACE_PLAN_REQUIRED_BRAND] === true
-    );
+    return hasBrand(value, WORKSPACE_PLAN_REQUIRED_BRAND);
   }
 }

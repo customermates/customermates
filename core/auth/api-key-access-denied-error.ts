@@ -1,4 +1,5 @@
 import { ForbiddenError } from "@/core/errors/app-errors";
+import { hasBrand } from "@/core/errors/error-brand";
 
 const API_KEY_ACCESS_DENIED_BRAND = Symbol.for("customermates.apiKeyAccessDenied");
 
@@ -12,10 +13,6 @@ export class ApiKeyAccessDeniedError extends ForbiddenError {
   }
 
   static [Symbol.hasInstance](value: unknown): value is ApiKeyAccessDeniedError {
-    return (
-      typeof value === "object" &&
-      value !== null &&
-      (value as Record<symbol, unknown>)[API_KEY_ACCESS_DENIED_BRAND] === true
-    );
+    return hasBrand(value, API_KEY_ACCESS_DENIED_BRAND);
   }
 }

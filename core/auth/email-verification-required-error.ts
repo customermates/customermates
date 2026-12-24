@@ -1,4 +1,5 @@
 import { AppErrorCode, ForbiddenError } from "@/core/errors/app-errors";
+import { hasBrand } from "@/core/errors/error-brand";
 
 const EMAIL_VERIFICATION_REQUIRED_BRAND = Symbol.for("customermates.emailVerificationRequired");
 
@@ -12,10 +13,6 @@ export class EmailVerificationRequiredError extends ForbiddenError {
   }
 
   static [Symbol.hasInstance](value: unknown): value is EmailVerificationRequiredError {
-    return (
-      typeof value === "object" &&
-      value !== null &&
-      (value as Record<symbol, unknown>)[EMAIL_VERIFICATION_REQUIRED_BRAND] === true
-    );
+    return hasBrand(value, EMAIL_VERIFICATION_REQUIRED_BRAND);
   }
 }
