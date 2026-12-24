@@ -1,4 +1,4 @@
-import type { Redirect } from "@/core/auth/auth-outcome";
+import type { ActionOutcome } from "@/core/auth/auth-outcome";
 import type { RouteGuardService } from "@/features/auth/route-guard.service";
 import type { OnboardingFunnelRepo } from "./onboarding-funnel.repo";
 
@@ -13,7 +13,7 @@ export class RecordChannelSkippedInteractor {
     private readonly routeGuardService: RouteGuardService,
   ) {}
 
-  async invoke(): Promise<{ ok: true; data: { recorded: boolean } } | Redirect> {
+  async invoke(): ActionOutcome<{ recorded: boolean }> {
     const resolution = await this.routeGuardService.resolveAccountState();
     if (resolution.state !== "onboarding") return redirectTo(accountStateRedirect(resolution.state) ?? "/");
     const user = resolution.user;

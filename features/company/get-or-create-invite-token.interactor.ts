@@ -1,3 +1,4 @@
+import type { Validated } from "@/core/validation/validation.utils";
 import { nanoid } from "nanoid";
 import { z } from "zod";
 import { Resource } from "@/generated/prisma";
@@ -28,7 +29,7 @@ export class GetOrCreateInviteTokenInteractor extends AuthenticatedInteractor<
 
   @Transaction
   @ValidateOutput(OutputSchema)
-  async invoke(): Promise<{ ok: true; data: { token: string; expiresAt: Date } }> {
+  async invoke(): Validated<{ token: string; expiresAt: Date }> {
     const existingToken = await this.repo.findUnexpiredToken();
 
     if (existingToken)

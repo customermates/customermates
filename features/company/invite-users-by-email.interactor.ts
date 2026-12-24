@@ -61,6 +61,7 @@ export class InviteUsersByEmailInteractor extends AuthenticatedInteractor<
 
     const user = this.user;
     const tokenResult = await this.getOrCreateInviteToken.invoke();
+    if (!tokenResult.ok) return tokenResult;
 
     const inviteLink = await invitationLink(tokenResult.data.token);
     const inviterName = memberName(user);

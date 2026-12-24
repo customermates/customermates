@@ -1,3 +1,4 @@
+import type { Validated } from "@/core/validation/validation.utils";
 import { Resource } from "@/generated/prisma";
 
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
@@ -10,7 +11,7 @@ export class AbandonCheckoutInteractor extends AuthenticatedInteractor<void, nul
     super();
   }
 
-  async invoke(): Promise<{ ok: true; data: null }> {
+  async invoke(): Validated<null> {
     await this.repo.clearCheckoutStart();
 
     return { ok: true, data: null };

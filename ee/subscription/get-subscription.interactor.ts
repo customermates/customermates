@@ -1,3 +1,4 @@
+import type { Validated } from "@/core/validation/validation.utils";
 import { z } from "zod";
 import {
   Resource,
@@ -58,7 +59,7 @@ export class GetSubscriptionInteractor extends AuthenticatedInteractor<void, Sub
   }
 
   @ValidateOutput(OutputSchema)
-  async invoke(): Promise<{ ok: true; data: SubscriptionDto }> {
+  async invoke(): Validated<SubscriptionDto> {
     const [subscription, activeUsers] = await Promise.all([
       this.repo.getSubscriptionOrThrow(),
       this.userRepo.countActiveUsers(),

@@ -1,3 +1,4 @@
+import type { Validated } from "@/core/validation/validation.utils";
 import type { RecordWidgetDto } from "@/features/widget/record-widget.schema";
 import type { WidgetDto } from "@/features/widget/widget.schema";
 import type { PublicLinkLookup, PublicLinkLookupRepo } from "./public-link-lookup.repo";
@@ -16,7 +17,7 @@ import { isPublishableSurface } from "./public-link-surface";
 import { publicLinkIdFromToken } from "./public-link-token";
 
 export type WidgetReader = {
-  invoke(data: { viewId: string }): Promise<{ ok: true; data: { items: WidgetDto[]; activeViewKey: string } }>;
+  invoke(data: { viewId: string }): Validated<{ items: WidgetDto[]; activeViewKey: string }>;
 };
 
 export const PUBLIC_LINK_UNAVAILABLE = { status: "unavailable" } as const;
@@ -91,7 +92,7 @@ export class PublicLinkAccess {
     const cached = this.chartCache.get(link.id);
     if (cached && cached.until > now) return cached.charts;
     const result = await this.widgets.invoke({ viewId: link.viewId });
-    if (result.data.activeViewKey !== link.viewId) return null;
+    if (!result.ok || result.data.activeViewKey !== link.viewId) return null;
     const charts = result.data.items.filter((widget): widget is RecordWidgetDto => widget.kind === "chart");
     const loaded = {
       charts: charts.map((widget) => ({ key: publicWidgetKey(link.id, widget.id), widget })),

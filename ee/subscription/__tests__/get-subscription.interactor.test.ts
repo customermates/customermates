@@ -1,7 +1,10 @@
+import type { TenantUser } from "@/features/user/user.schema";
+
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Action, Resource } from "@/generated/prisma";
 
+import { unwrapValidated } from "@/core/validation/validation.utils";
 import { createMockUser, createMockUserWithPermissions } from "@/tests/helpers/mock-user";
 import {
   MOCK_ENV_MODULE,
@@ -35,13 +38,14 @@ function subscriptionRow(overrides: Record<string, unknown> = {}) {
   };
 }
 
-function makeSubscription(overrides: Record<string, unknown> = {}) {
+function readSubscription(member: TenantUser, overrides: Record<string, unknown> = {}) {
   const repo = { getSubscriptionOrThrow: vi.fn().mockResolvedValue(subscriptionRow(overrides)) };
   const userRepo = { countActiveUsers: vi.fn().mockResolvedValue(3) };
 
   const pauses = { countPlanPausedMembersUnscoped: vi.fn().mockResolvedValue(0) };
 
-  return new GetSubscriptionInteractor(repo as never, userRepo as never, pauses);
+  const interactor = new GetSubscriptionInteractor(repo as never, userRepo as never, pauses);
+  return unwrapValidated(runWithTenant(member, () => interactor.invoke()));
 }
 
 const readOnlyMember = () => ({
@@ -66,54 +70,53 @@ beforeEach(() => vi.clearAllMocks());
 
 describe("GetSubscriptionInteractor", () => {
   it("reports the plan and seats to a member who may only read the company", async () => {
-    const result = await runWithTenant(readOnlyMember(), () => makeSubscription().invoke());
+    const subscription = await readSubscription(readOnlyMember());
 
-    expect(result.data).toMatchObject({ plan: "pro", status: "active", activeUsers: 3, hasActiveSubscription: true });
+    expect(subscription).toMatchObject({ plan: "pro", status: "active", activeUsers: 3, hasActiveSubscription: true });
   });
 
   it("says a billing portal exists without reaching the billing provider", async () => {
-    const result = await runWithTenant(readOnlyMember(), () => makeSubscription().invoke());
+    const subscription = await readSubscription(readOnlyMember());
 
-    expect(result.data.hasBillingPortal).toBe(true);
-    expect(result.data).not.toHaveProperty("customerPortalUrl");
+    expect(subscription.hasBillingPortal).toBe(true);
+    expect(subscription).not.toHaveProperty("customerPortalUrl");
   });
 
   it("reports no billing portal for an enterprise plan, which is contracted rather than self-serve", async () => {
-    const result = await runWithTenant(billingManager(), () => makeSubscription({ plan: "enterprise" }).invoke());
+    const subscription = await readSubscription(billingManager(), { plan: "enterprise" });
 
-    expect(result.data.hasBillingPortal).toBe(false);
+    expect(subscription.hasBillingPortal).toBe(false);
   });
 
   it("reports no billing portal when the workspace has no billing subscription", async () => {
-    const result = await runWithTenant(billingManager(), () => makeSubscription({ lemonSqueezyId: null }).invoke());
+    const subscription = await readSubscription(billingManager(), { lemonSqueezyId: null });
 
-    expect(result.data.hasBillingPortal).toBe(false);
+    expect(subscription.hasBillingPortal).toBe(false);
   });
 
   it("reports no checkout when the workspace has not started one", async () => {
-    const result = await runWithTenant(readOnlyMember(), () =>
-      makeSubscription({ lemonSqueezyId: null, checkoutStartedAt: null }).invoke(),
-    );
+    const subscription = await readSubscription(readOnlyMember(), { lemonSqueezyId: null, checkoutStartedAt: null });
 
-    expect(result.data.checkout).toBe("none");
+    expect(subscription.checkout).toBe("none");
   });
 
   it("reports a checkout started minutes ago as pending to every member who can read the company", async () => {
     const startedAt = new Date(Date.now() - 5 * 60_000);
 
     for (const member of [readOnlyMember(), billingManager()]) {
-      const result = await runWithTenant(member, () =>
-        makeSubscription({ lemonSqueezyId: null, checkoutStartedAt: startedAt }).invoke(),
-      );
-      expect(result.data.checkout).toBe("pending");
+      const subscription = await readSubscription(member, { lemonSqueezyId: null, checkoutStartedAt: startedAt });
+      expect(subscription.checkout).toBe("pending");
     }
   });
 
   it("reports a checkout started more than fifteen minutes ago as overdue", async () => {
-    const result = await runWithTenant(billingManager(), () =>
-      makeSubscription({ lemonSqueezyId: null, checkoutStartedAt: new Date(Date.now() - 16 * 60_000) }).invoke(),
-    );
+    const startedAt = new Date(Date.now() - 16 * 60_000);
 
-    expect(result.data.checkout).toBe("overdue");
+    const subscription = await readSubscription(billingManager(), {
+      lemonSqueezyId: null,
+      checkoutStartedAt: startedAt,
+    });
+
+    expect(subscription.checkout).toBe("overdue");
   });
 });

@@ -66,7 +66,7 @@ async function loadSetupProgress(role: PermissionRole | null): Promise<SetupProg
 
   try {
     const [agentConnected, inboxConnected] = await Promise.all([
-      isConnected(Resource.api, async () => (await getGetConnectedAppsInteractor().invoke()).data),
+      isConnected(Resource.api, () => unwrapValidated(getGetConnectedAppsInteractor().invoke())),
       isConnected(Resource.inboxMessages, () => unwrapValidated(getGetMyConnectedAccountsInteractor().invoke())),
     ]);
     return { agentConnected, inboxConnected };
@@ -95,19 +95,19 @@ export async function AppShell({ children, displayLanguage }: Props) {
         KEYBOARD_P13N_ID,
         (await unwrapValidated(getGetP13nInteractor().invoke({ p13nId: KEYBOARD_P13N_ID })))?.settings,
       ),
-    subscription: async () => (await getGetSubscriptionInteractor().invoke()).data,
+    subscription: () => unwrapValidated(getGetSubscriptionInteractor().invoke()),
     setupProgress: async () => {
       const { user } = account;
       if (env.APP_MODE === "demo" || !user) return null;
       return cookiesStore.has(getStartedDismissedCookieName(user.companyId)) ? null : loadSetupProgress(user.role);
     },
-    pendingMemberCount: () => unlessForbidden(async () => (await getCountPendingMembersInteractor().invoke()).data, 0),
+    pendingMemberCount: () => unlessForbidden(() => unwrapValidated(getCountPendingMembersInteractor().invoke()), 0),
     unreadThreadCount: () =>
       unlessForbidden(async () => {
         const result = await getGetUnreadThreadCountInteractor().invoke();
         return result.ok ? result.data : 0;
       }, 0),
-    channelsNeedingActionCount: async () => (await getCountChannelsNeedingActionInteractor().invoke()).data,
+    channelsNeedingActionCount: () => unwrapValidated(getCountChannelsNeedingActionInteractor().invoke()),
     workspaces: async () => {
       const workspaces = (await getListMyWorkspacesInteractor().invoke()).data;
       return env.APP_MODE === "demo" ? demoWorkspacesForUiLocale(workspaces, displayLanguage) : workspaces;

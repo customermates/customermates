@@ -1,3 +1,4 @@
+import type { Validated } from "@/core/validation/validation.utils";
 import { z } from "zod";
 import { Status, Theme } from "@/generated/prisma";
 
@@ -34,7 +35,7 @@ export type UserDetails = z.infer<typeof UserDetailsDtoSchema>;
 export class GetUserDetailsInteractor extends AuthenticatedInteractor<void, UserDetails> {
   @ValidateOutput(UserDetailsDtoSchema)
   // eslint-disable-next-line @typescript-eslint/require-await
-  async invoke(): Promise<{ ok: true; data: UserDetails }> {
+  async invoke(): Validated<UserDetails> {
     const {
       id,
       firstName,

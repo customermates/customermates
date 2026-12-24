@@ -7,6 +7,7 @@ import { NextRequest } from "next/server";
 import { Client } from "pg";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { unwrapValidated } from "@/core/validation/validation.utils";
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 import {
   type LemonSqueezySubscriptionEventName,
@@ -79,7 +80,7 @@ describeDatabase("a pending checkout of a workspace on PostgreSQL", { timeout: 1
 
   async function checkoutState(member: Member) {
     const { getGetSubscriptionInteractor } = await import("@/core/di");
-    return (await as(member, () => getGetSubscriptionInteractor().invoke())).data.checkout;
+    return (await unwrapValidated(as(member, () => getGetSubscriptionInteractor().invoke()))).checkout;
   }
 
   async function abandon(member: Member) {

@@ -1,3 +1,4 @@
+import type { Validated } from "@/core/validation/validation.utils";
 import type { GetCompanyRepo } from "./get-company.repo";
 import { Resource } from "@/generated/prisma";
 import { z } from "zod";
@@ -21,7 +22,7 @@ export class GetCompanyInteractor extends AuthenticatedInteractor<void, CompanyD
     super();
   }
   @ValidateOutput(CompanySchema)
-  async invoke(): Promise<{ ok: true; data: CompanyDto }> {
+  async invoke(): Validated<CompanyDto> {
     return { ok: true, data: await this.repo.findCompanyOrThrow() };
   }
 }

@@ -7,6 +7,7 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 
 import { PermissionService } from "@/core/base/permission.service";
 import { ViewMode } from "@/core/base/base-query-builder";
+import { unwrapValidated } from "@/core/validation/validation.utils";
 import { addCalendarDays } from "@/features/record-calendar/calendar-date";
 import { zonedDate } from "@/features/record-calendar/zoned-time";
 import { calendarEditChanges } from "@/features/record-calendar/calendar-entries";
@@ -857,20 +858,21 @@ describeDatabase("widgets on a shared dashboard view on PostgreSQL", () => {
       );
     const ownerWidget = await saveMap(board.id);
     if (!ownerWidget.ok) throw new Error(JSON.stringify(ownerWidget));
-    const points = (result: Awaited<ReturnType<typeof getWidgets.invoke>>) =>
-      result.data.items.map((item) => (item.kind === "map" ? names(item.data?.points ?? []) : item.kind));
+    const readBoard = (as = f.admin) => unwrapValidated(f.run(() => getWidgets.invoke({ viewId: board.id }), as));
+    const points = (dashboard: Awaited<ReturnType<typeof readBoard>>) =>
+      dashboard.items.map((item) => (item.kind === "map" ? names(item.data?.points ?? []) : item.kind));
 
-    expect((await f.run(() => getWidgets.invoke({ viewId: board.id }), f.member)).data.items).toEqual([]);
+    expect((await readBoard(f.member)).items).toEqual([]);
 
     const shared = await f.run(() =>
       new ShareDataViewInteractor(views).invoke({ id: board.id, visibility: "workspace", roleIds: [] }),
     );
     expect(shared.ok).toBe(true);
-    const memberBoard = await f.run(() => getWidgets.invoke({ viewId: board.id }), f.member);
-    expect(memberBoard.data.activeViewKey).toBe(board.id);
+    const memberBoard = await readBoard(f.member);
+    expect(memberBoard.activeViewKey).toBe(board.id);
     expect(points(memberBoard)).toEqual([["Mine"]]);
-    expect(points(await f.run(() => getWidgets.invoke({ viewId: board.id }), colleague))).toEqual([[]]);
-    expect(points(await f.run(() => getWidgets.invoke({ viewId: board.id })))).toEqual([["Mine", "Theirs"]]);
+    expect(points(await readBoard(colleague))).toEqual([[]]);
+    expect(points(await readBoard())).toEqual([["Mine", "Theirs"]]);
 
     const refused = await saveMap(board.id, f.member);
     expect(refused).toMatchObject({ ok: false });
@@ -888,13 +890,13 @@ describeDatabase("widgets on a shared dashboard view on PostgreSQL", () => {
     expect(stored.viewId).toBeNull();
 
     await runWithoutTenant(() => prisma.widget.update({ where: { id: placed.data.id }, data: { viewId: board.id } }));
-    expect(points(await f.run(() => getWidgets.invoke({ viewId: board.id }), colleague))).toEqual([[]]);
-    expect(points(await f.run(() => getWidgets.invoke({ viewId: board.id })))).toEqual([["Mine", "Theirs"]]);
+    expect(points(await readBoard(colleague))).toEqual([[]]);
+    expect(points(await readBoard())).toEqual([["Mine", "Theirs"]]);
 
     await f.run(() => new ShareDataViewInteractor(views).invoke({ id: board.id, visibility: "private", roleIds: [] }));
-    const after = await f.run(() => getWidgets.invoke({ viewId: board.id }), f.member);
-    expect(after.data.activeViewKey).not.toBe(board.id);
-    expect(after.data.items).toEqual([]);
+    const after = await readBoard(f.member);
+    expect(after.activeViewKey).not.toBe(board.id);
+    expect(after.items).toEqual([]);
   });
 });
 

@@ -7,6 +7,7 @@ import { CenteredCardPage } from "@/components/shared/centered-card-page";
 import { CLOUD_TRIAL } from "@/core/commercial/plan-catalog";
 import { getGetTrialEligibilityInteractor } from "@/core/di";
 import { NOINDEX_NOFOLLOW_METADATA } from "@/core/seo/noindex-metadata";
+import { unwrapPage } from "@/core/validation/next/unwrap-page";
 import { requireAccountState } from "@/features/auth/next/require";
 import {
   ONBOARDING_INTENT_QUERY_PARAM,
@@ -44,11 +45,11 @@ export default async function OnboardingPage({ searchParams }: Props) {
   if (activeIntent)
     redirect(buildLocalePath(locale, pathWithOnboardingIntent("/onboarding/wizard", activeIntent.intent)));
   if (sessionUser.companyId) redirect(buildLocalePath(locale, "/onboarding/wizard"));
-  const trial = await getGetTrialEligibilityInteractor().invoke();
+  const trial = await unwrapPage(getGetTrialEligibilityInteractor().invoke());
 
   return (
     <CenteredCardPage className="animate-page-result-in motion-reduce:animate-none">
-      <OnboardingChoiceCard trialDays={trial.data.eligible ? CLOUD_TRIAL.days : null} />
+      <OnboardingChoiceCard trialDays={trial.eligible ? CLOUD_TRIAL.days : null} />
     </CenteredCardPage>
   );
 }

@@ -1,3 +1,4 @@
+import type { Validated } from "@/core/validation/validation.utils";
 import type { OnboardingFunnelRepo } from "./onboarding-funnel.repo";
 import type { OnboardingJob } from "./onboarding-job";
 import type { OnboardingPlaybook } from "./onboarding-playbook";
@@ -20,7 +21,7 @@ export type OnboardingJobChoiceView = {
 export class GetOnboardingJobChoiceInteractor {
   constructor(private readonly repo: OnboardingFunnelRepo) {}
 
-  async invoke(): Promise<{ ok: true; data: OnboardingJobChoiceView }> {
+  async invoke(): Validated<OnboardingJobChoiceView> {
     const { signupLandingPath, ...choice } = await this.repo.findOnboardingJobChoice();
     return {
       ok: true as const,
