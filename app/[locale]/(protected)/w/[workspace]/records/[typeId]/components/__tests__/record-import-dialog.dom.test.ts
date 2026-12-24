@@ -1,7 +1,11 @@
 import { act, createElement, useState, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { IntlStore } from "@/core/stores/intl.store";
+import { model } from "@/features/data-transfer/import/xlsx/__tests__/xlsx-fixture";
 import { RecordExportSchema } from "@/features/data-transfer/record-transfer.schema";
+
+const harness = vi.hoisted(() => ({ intlStore: {} as unknown }));
 
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn() } }));
@@ -9,7 +13,9 @@ vi.mock("@/core/errors/report-application-error", () => ({
   runUserAction: (run: () => Promise<void>) => void run(),
   reportApplicationError: vi.fn(),
 }));
-vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({ intlStore: {}, navigationGuard: {} }) }));
+vi.mock("@/core/stores/root-store.provider", () => ({
+  useRootStore: () => ({ intlStore: harness.intlStore, navigationGuard: {} }),
+}));
 vi.mock("../../../actions", () => ({ importRecordsAction: (...args: unknown[]) => importMock(...args) }));
 vi.mock("../xlsx-import-ports", () => ({ xlsxImportPorts: () => ({}) }));
 vi.mock("@/components/modal/app-modal", async () => {
@@ -90,6 +96,24 @@ async function select(name: string, contents: Promise<string>) {
     await Promise.resolve();
   });
 }
+const settle = () => act(() => new Promise<void>((resolve) => setTimeout(resolve, 0)));
+async function selectTable(name: string, contents: string) {
+  const input = container.querySelector('input[type="file"]') as HTMLInputElement;
+  const file = new File(["fixture"], name, { type: "text/csv" });
+  Object.defineProperty(file, "arrayBuffer", {
+    value: () => Promise.resolve(new TextEncoder().encode(contents).buffer),
+  });
+  Object.defineProperty(input, "files", { configurable: true, value: [file] });
+  act(() => void input.dispatchEvent(new Event("change", { bubbles: true })));
+  await vi.waitFor(async () => {
+    await settle();
+    expect(button("DataTransfer.xlsxImport.next").disabled).toBe(false);
+  });
+}
+async function advance() {
+  act(() => button("DataTransfer.xlsxImport.next").click());
+  await settle();
+}
 beforeEach(() => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
   importMock.mockReset();
@@ -138,5 +162,44 @@ describe("record import selection ownership", () => {
     expect(container.textContent).not.toContain("Earlier.json");
     expect(button("DataTransfer.recordImport.submit").disabled).toBe(true);
     expect(importMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("numbers and dates of an imported table", () => {
+  afterEach(() => {
+    harness.intlStore = {};
+  });
+
+  it.each([
+    { notation: "de", hours: "1.500", start: "3. Apr. 2026" },
+    { notation: "en", hours: "1.5", start: "Mar 4, 2026" },
+  ])("reads them in the $notation notation of the person, not in the language of the app", async (person) => {
+    const intlStore = new IntlStore({
+      userStore: { user: { formattingLocale: person.notation } },
+      localeStore: { locale: "en" },
+    } as never);
+    intlStore.markClientHydrated();
+    harness.intlStore = intlStore;
+    act(() => root.unmount());
+    root = createRoot(container);
+    act(() =>
+      root.render(
+        createElement(RecordImportDialog, {
+          open: true,
+          onOpenChange: vi.fn(),
+          typeId,
+          schemaRevision: model.revision,
+          model,
+          onImported,
+        }),
+      ),
+    );
+
+    await selectTable("projects.csv", "Name;Hours;Start date\nAtlas;1.500;03/04/2026");
+    await advance();
+    await advance();
+
+    const cells = [...container.querySelectorAll("tbody td")].map((cell) => cell.textContent);
+    expect(cells.slice(1)).toEqual(["Atlas", person.hours, person.start]);
   });
 });
