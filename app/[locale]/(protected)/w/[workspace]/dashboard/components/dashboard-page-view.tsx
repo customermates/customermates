@@ -20,6 +20,7 @@ import "@/styles/react-grid-layout.css";
 import { AgentStarterActions } from "@/app/components/agent-chat/suggested-questions";
 import { useSetTopBarActions } from "@/app/components/topbar-actions-context";
 import { TopBarPrimaryButton } from "@/components/shared/top-bar-action-buttons";
+import { useModalRegistration } from "@/components/modal/use-modal-registration";
 import { PageState } from "@/components/page-state/page-state";
 import { connectDataViewUrlSync } from "@/components/data-view/data-view-url-sync";
 import { DataViewViewsRail } from "@/components/data-view/views/data-view-views-rail";
@@ -41,6 +42,7 @@ import {
   WIDGET_INTERACTIVE_SELECTOR,
 } from "./widget-interaction";
 import { WidgetModal } from "./widget-modal";
+import { WidgetModalStore } from "./widget-modal.store";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 import type { FocusKind } from "@/components/focus/focus-href";
 import { useFocusTarget } from "@/components/focus/focus-target";
@@ -69,7 +71,12 @@ function layoutGeometry(layout: Layout) {
 }
 
 const DashboardPageViewContent = observer(function DashboardPageView({ dashboard, recordTypes }: Props) {
-  const { widgetModalStore, widgetsStore, recordWorkspaceStore } = useRootStore();
+  const root = useRootStore();
+  const { widgetsStore, recordWorkspaceStore } = root;
+  const [widgetModalStore] = useState(() => new WidgetModalStore(root, recordTypes));
+
+  useModalRegistration(widgetModalStore);
+  useEffect(() => widgetModalStore.connect(), [widgetModalStore]);
   const { items, layouts } = widgetsStore;
   const accent = useMemo(() => dashboardAccent(items), [items]);
   const readOnlyView = widgetsStore.isActiveViewShared;
@@ -83,12 +90,16 @@ const DashboardPageViewContent = observer(function DashboardPageView({ dashboard
       setData((current) => ({ selection, open: true, opening: (current?.opening ?? 0) + 1 })),
     [],
   );
+  const editWidget = useCallback(
+    (id: string) => runUserAction(() => openWidgetEditor(widgetModalStore, id)),
+    [widgetModalStore],
+  );
   const inspectWidget = useCallback(
     (id: string, group: RecordContributionGroup | null = null, label: string | null = null) => {
       const widget = widgetsStore.items.find((item) => item.id === id);
       if (!widget || !isRecordWidget(widget)) {
         if (widgetsStore.isActiveViewShared) return;
-        return runUserAction(() => openWidgetEditor(widgetModalStore, id));
+        return editWidget(id);
       }
       openData({
         kind: "measure",
@@ -98,7 +109,7 @@ const DashboardPageViewContent = observer(function DashboardPageView({ dashboard
         opener: document.activeElement instanceof HTMLElement ? document.activeElement : null,
       });
     },
-    [widgetsStore, widgetModalStore, openData],
+    [widgetsStore, editWidget, openData],
   );
   const inspectCalendarDay = useCallback(
     (id: string, date: CalendarDate, label: string, opener: HTMLElement) => {
@@ -194,7 +205,7 @@ const DashboardPageViewContent = observer(function DashboardPageView({ dashboard
   useFocusTarget(
     WIDGET_FOCUS_KINDS,
     (target) => {
-      if (!widgetsStore.isActiveViewShared) runUserAction(() => openWidgetEditor(widgetModalStore, target.id));
+      if (!widgetsStore.isActiveViewShared) editWidget(target.id);
       return true;
     },
     pageState === "content",
@@ -310,6 +321,7 @@ const DashboardPageViewContent = observer(function DashboardPageView({ dashboard
               <WidgetCard
                 readOnly={readOnlyView}
                 widget={widget}
+                onEdit={() => editWidget(widget.id)}
                 onInspect={
                   isRecordWidget(widget) ? (group, label) => inspectWidget(widget.id, group, label) : undefined
                 }
@@ -335,6 +347,7 @@ const DashboardPageViewContent = observer(function DashboardPageView({ dashboard
           readOnly={readOnlyView}
           selection={data.selection}
           onClose={() => setData((current) => current && { ...current, open: false })}
+          onEdit={() => editWidget(data.selection.widget.id)}
           onSelect={(group, label) =>
             setData((current) =>
               current?.selection.kind === "measure"
@@ -369,7 +382,7 @@ const DashboardPageViewContent = observer(function DashboardPageView({ dashboard
         {body}
       </div>
 
-      <WidgetModal />
+      <WidgetModal store={widgetModalStore} />
     </DashboardAccentContext.Provider>
   );
 });

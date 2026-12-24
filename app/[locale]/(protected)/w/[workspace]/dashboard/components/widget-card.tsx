@@ -13,7 +13,6 @@ import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { IconButton } from "@/components/ui/icon-button";
 import { ITEM_REVEAL_CLASS, ITEM_REVEAL_GROUP_CLASS, ItemActions } from "@/components/ui/item-actions";
-import { runUserAction } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { cn } from "@/core/utils/cn";
@@ -29,10 +28,11 @@ import { RecordCalendarWidgetCard } from "./record-calendar-widget-card";
 import { recordPageHref } from "./widget-card-frame";
 import { RecordMapWidgetCard } from "./record-map-widget-card";
 import { RecordWidgetCard } from "./record-widget-card";
-import { WIDGET_INTERACTIVE_ATTRIBUTE, openWidgetEditor } from "./widget-interaction";
+import { WIDGET_INTERACTIVE_ATTRIBUTE } from "./widget-interaction";
 
 type Props = {
   widget: WidgetDto;
+  onEdit: () => void;
   onInspect?: (group: RecordContributionGroup | null, label: string | null) => void;
   onInspectDay?: CalendarDaySelect;
   readOnly?: boolean;
@@ -46,9 +46,9 @@ export async function readCalendarWindow(id: string, window: CalendarWidgetWindo
   return { data: result.data.data, fields: result.data.fields };
 }
 
-export const WidgetCard = observer(({ widget, onInspect, onInspectDay, readOnly = false }: Props) => {
+export const WidgetCard = observer(({ widget, onEdit, onInspect, onInspectDay, readOnly = false }: Props) => {
   const t = useTranslations();
-  const { widgetModalStore, recordWorkspaceStore } = useRootStore();
+  const { recordWorkspaceStore } = useRootStore();
   const listLabels = (typeId: string) => recordWorkspaceStore.navigation?.types.find((type) => type.id === typeId);
   const card = isRecordActivityWidget(widget) ? (
     <RecordActivityWidgetCard widget={widget} />
@@ -80,7 +80,6 @@ export const WidgetCard = observer(({ widget, onInspect, onInspectDay, readOnly 
     <RecordWidgetCard {...widget} listLabels={listLabels(widget.measure.source.typeId)} onInspectGroup={onInspect} />
   ) : null;
 
-  const edit = () => runUserAction(() => openWidgetEditor(widgetModalStore, widget.id));
   const menu = (
     <>
       {onInspect && (
@@ -92,7 +91,7 @@ export const WidgetCard = observer(({ widget, onInspect, onInspectDay, readOnly 
       )}
 
       {!readOnly && (
-        <DropdownMenuItem onSelect={edit}>
+        <DropdownMenuItem onSelect={onEdit}>
           <Pencil aria-hidden className="size-4" />
 
           {t("Dashboard.widgetEditor.editTitle", { name: widget.name })}
@@ -116,7 +115,7 @@ export const WidgetCard = observer(({ widget, onInspect, onInspectDay, readOnly 
             )}
             data-slot="widget-card-open"
             type="button"
-            onClick={() => (onInspect ? onInspect(null, null) : edit())}
+            onClick={() => (onInspect ? onInspect(null, null) : onEdit())}
           />
         )}
 
@@ -129,7 +128,7 @@ export const WidgetCard = observer(({ widget, onInspect, onInspectDay, readOnly 
               icon={Pencil}
               iconClassName="size-3.5"
               label={t("Dashboard.widgetEditor.editTitle", { name: widget.name })}
-              onClick={edit}
+              onClick={onEdit}
             />
           </div>
         )}

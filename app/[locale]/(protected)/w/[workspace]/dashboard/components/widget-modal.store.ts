@@ -101,7 +101,7 @@ function chartDisplayDefaults(): NonNullable<RecordWidgetForm["displayOptions"]>
 }
 
 export class WidgetModalStore extends BaseModalStore<WidgetModalForm> {
-  public recordTypes: DiscoveredRecordTypes | null = null;
+  public recordTypes: DiscoveredRecordTypes | null;
   private recordSubmission: { payload: string; key: string } | null = null;
   public companyWideWidgets: CompanyWidget[] = [];
   public expandedSection: WidgetModalSection = "config";
@@ -124,22 +124,28 @@ export class WidgetModalStore extends BaseModalStore<WidgetModalForm> {
   private recordPreviewRequest = 0;
   private scopeRecordsRequest = 0;
 
-  constructor(rootStore: RootStore) {
-    super(rootStore, {
-      kind: "chart",
-      name: "",
-      isTemplate: false,
-      expectedRevision: 0,
-      idempotencyKey: crypto.randomUUID(),
-      displayOptions: chartDisplayDefaults(),
-      measure: {
-        source: { typeId: "", filters: [], relationships: [] },
-        aggregation: "count",
-        valueFieldId: null,
-        groupBy: null,
-        groupLimit: 100,
+  constructor(rootStore: RootStore, recordTypes: DiscoveredRecordTypes | null = null) {
+    super(
+      rootStore,
+      {
+        kind: "chart",
+        name: "",
+        isTemplate: false,
+        expectedRevision: 0,
+        idempotencyKey: crypto.randomUUID(),
+        displayOptions: chartDisplayDefaults(),
+        measure: {
+          source: { typeId: "", filters: [], relationships: [] },
+          aggregation: "count",
+          valueFieldId: null,
+          groupBy: null,
+          groupLimit: 100,
+        },
       },
-    });
+      undefined,
+      { register: false },
+    );
+    this.recordTypes = recordTypes;
 
     makeObservable(this, {
       recordTypes: observable.ref,
@@ -179,83 +185,89 @@ export class WidgetModalStore extends BaseModalStore<WidgetModalForm> {
       mapAddressFieldMissing: computed,
       previewGeometry: computed,
     });
-
-    reaction(
-      () => (isRecordWidgetForm(this.form) ? this.form.measure.source.typeId : undefined),
-      (typeId, previous) => {
-        if (this.skipReactions || !previous || !typeId || typeId === previous || !isRecordWidgetForm(this.form)) return;
-        runInAction(() => {
-          if (!isRecordWidgetForm(this.form)) return;
-          this.form.measure = {
-            ...this.form.measure,
-            source: { typeId, filters: [], relationships: [] },
-            aggregation: "count",
-            valueFieldId: null,
-            groupBy: null,
-          };
-        });
-      },
-    );
-    reaction(
-      () => this.isOpen,
-      (isOpen) => {
-        if (!isOpen) runInAction(() => this.advanceSession());
-      },
-    );
-    reaction(
-      () => {
-        const form = this.form;
-        return isRecordCalendarWidgetForm(form)
-          ? form.calendarQuery.source.typeId
-          : isRecordMapWidgetForm(form)
-            ? form.mapQuery.source.typeId
-            : undefined;
-      },
-      (typeId, previous) => {
-        if (this.skipReactions || !previous || !typeId || typeId === previous) return;
-        runInAction(() => this.resetSourceFields(typeId));
-      },
-    );
-    reaction(
-      () => (this.isOpen ? (recordWidgetSourceTypeId(this.form) ?? null) : null),
-      (typeId) => {
-        if (typeId) void this.loadRecordModel();
-        else {
-          runInAction(() => {
-            this.recordModelRequest += 1;
-            this.recordModel = undefined;
-          });
-        }
-      },
-    );
-    reaction(
-      () => [this.recordModel, this.isOpen, this.form, this.recordQueryKey],
-      () => {
-        if (!this.skipReactions) runInAction(() => this.applyFieldDefaults());
-      },
-      { equals: comparer.shallow },
-    );
-    reaction(
-      () => [this.form, this.recordQueryKey, this.recordModel?.revision, this.isOpen],
-      () =>
-        runInAction(() => {
-          this.recordPreviewRequest += 1;
-          this.recordPreviewLoading = false;
-          this.recordPreviewFailed = false;
-        }),
-      { equals: comparer.shallow },
-    );
-    reaction(
-      () =>
-        this.isOpen && isRecordActivityWidgetForm(this.form)
-          ? JSON.stringify(this.form.activityQuery.scope.records)
-          : null,
-      (key) => {
-        if (key && isRecordActivityWidgetForm(this.form))
-          void this.loadScopeRecords(this.form.activityQuery.scope.records);
-      },
-    );
   }
+
+  connect = (): (() => void) => {
+    const disposers = [
+      reaction(
+        () => (isRecordWidgetForm(this.form) ? this.form.measure.source.typeId : undefined),
+        (typeId, previous) => {
+          if (this.skipReactions || !previous || !typeId || typeId === previous || !isRecordWidgetForm(this.form))
+            return;
+          runInAction(() => {
+            if (!isRecordWidgetForm(this.form)) return;
+            this.form.measure = {
+              ...this.form.measure,
+              source: { typeId, filters: [], relationships: [] },
+              aggregation: "count",
+              valueFieldId: null,
+              groupBy: null,
+            };
+          });
+        },
+      ),
+      reaction(
+        () => this.isOpen,
+        (isOpen) => {
+          if (!isOpen) runInAction(() => this.advanceSession());
+        },
+      ),
+      reaction(
+        () => {
+          const form = this.form;
+          return isRecordCalendarWidgetForm(form)
+            ? form.calendarQuery.source.typeId
+            : isRecordMapWidgetForm(form)
+              ? form.mapQuery.source.typeId
+              : undefined;
+        },
+        (typeId, previous) => {
+          if (this.skipReactions || !previous || !typeId || typeId === previous) return;
+          runInAction(() => this.resetSourceFields(typeId));
+        },
+      ),
+      reaction(
+        () => (this.isOpen ? (recordWidgetSourceTypeId(this.form) ?? null) : null),
+        (typeId) => {
+          if (typeId) void this.loadRecordModel();
+          else {
+            runInAction(() => {
+              this.recordModelRequest += 1;
+              this.recordModel = undefined;
+            });
+          }
+        },
+      ),
+      reaction(
+        () => [this.recordModel, this.isOpen, this.form, this.recordQueryKey],
+        () => {
+          if (!this.skipReactions) runInAction(() => this.applyFieldDefaults());
+        },
+        { equals: comparer.shallow },
+      ),
+      reaction(
+        () => [this.form, this.recordQueryKey, this.recordModel?.revision, this.isOpen],
+        () =>
+          runInAction(() => {
+            this.recordPreviewRequest += 1;
+            this.recordPreviewLoading = false;
+            this.recordPreviewFailed = false;
+          }),
+        { equals: comparer.shallow },
+      ),
+      reaction(
+        () =>
+          this.isOpen && isRecordActivityWidgetForm(this.form)
+            ? JSON.stringify(this.form.activityQuery.scope.records)
+            : null,
+        (key) => {
+          if (key && isRecordActivityWidgetForm(this.form))
+            void this.loadScopeRecords(this.form.activityQuery.scope.records);
+        },
+      ),
+    ];
+    return () => disposers.forEach((dispose) => dispose());
+  };
 
   get recordQueryKey() {
     const form = this.form;

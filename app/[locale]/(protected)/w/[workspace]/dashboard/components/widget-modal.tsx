@@ -1,5 +1,7 @@
 "use client";
 
+import type { WidgetModalStore } from "./widget-modal.store";
+
 import { useEffect } from "react";
 import { RecordActivityWidgetEditor } from "./record-activity-widget-editor";
 
@@ -28,7 +30,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getChartColors, getChartTextColors } from "@/constants/chart-colors";
-import { useRootStore } from "@/core/stores/root-store.provider";
 import { useRecordAiAction } from "@/app/components/agent-chat/record-ai-action";
 import { ChartColor } from "@/features/widget/widget.schema";
 import { DisplayType, widgetUsesGroupColors } from "@/features/widget/widget.schema";
@@ -45,6 +46,10 @@ import { WidgetDisplayTypePicker } from "./widget-display-type-picker";
 import { WIDGET_EDITOR_GRID_CLASS } from "./widget-editor-layout";
 import { WidgetStarterPicker } from "./widget-starter-picker";
 import { cn } from "@/core/utils/cn";
+
+type Props = {
+  store: WidgetModalStore;
+};
 
 function WidgetModalSkeleton() {
   const t = useTranslations();
@@ -68,24 +73,23 @@ function WidgetModalSkeleton() {
   );
 }
 
-export const WidgetModal = observer(() => {
+export const WidgetModal = observer(({ store }: Props) => {
   const t = useTranslations();
-  const { widgetModalStore } = useRootStore();
   const { showTrashConfirmation } = useDeleteConfirmation();
-  const { form, canManage, isDisabled, companyWideWidgets } = widgetModalStore;
+  const { form, canManage, isDisabled, companyWideWidgets } = store;
   const saveWidget = () => {
     const active = document.activeElement;
     if (active instanceof HTMLElement && active.closest("[data-widget-editor]")) active.blur();
-    return widgetModalStore.onSubmit();
+    return store.onSubmit();
   };
   const askAction = useRecordAiAction({
     context: { reference: { kind: "widget", widgetId: form.id ?? "" }, label: form.name },
-    active: widgetModalStore.isOpen && Boolean(form.id),
+    active: store.isOpen && Boolean(form.id),
   });
   const chartColors = getChartColors();
   const isCreate = !form.id;
   const canDeleteWidget = !isCreate && canManage && Boolean(form.id);
-  const isChooseStep = isCreate && widgetModalStore.creationStep === "choose";
+  const isChooseStep = isCreate && store.creationStep === "choose";
   const dialogTitle = isChooseStep
     ? t("Dashboard.widgetEditor.kind.title")
     : isCreate
@@ -100,15 +104,15 @@ export const WidgetModal = observer(() => {
         disabled: isDisabled,
         onClick: () =>
           showTrashConfirmation(
-            () => widgetModalStore.delete(),
+            () => store.delete(),
             form.name,
             undefined,
-            () => widgetModalStore.rootStore.widgetsStore.refresh(),
+            () => store.rootStore.widgetsStore.refresh(),
           ),
       }
     : null;
   const backAction: AppModalActionProps | null =
-    isCreate && widgetModalStore.creationStep === "configure"
+    isCreate && store.creationStep === "configure"
       ? {
           id: "widget-kind-back",
           kind: "navigate",
@@ -125,27 +129,15 @@ export const WidgetModal = observer(() => {
   ];
 
   useEffect(() => {
-    if (
-      !widgetModalStore.isOpen ||
-      widgetModalStore.isHydrating ||
-      isChooseStep ||
-      widgetModalStore.expandedSection === "config"
-    )
-      return;
+    if (!store.isOpen || store.isHydrating || isChooseStep || store.expandedSection === "config") return;
     const frame = requestAnimationFrame(() => {
-      const id = widgetModalStore.expandedSection === "display" ? "widget-config-appearance" : "widget-config-filters";
+      const id = store.expandedSection === "display" ? "widget-config-appearance" : "widget-config-filters";
       const section = document.getElementById(id);
       section?.scrollIntoView({ block: "start" });
       section?.querySelector<HTMLElement>("input, button, [tabindex='0']")?.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
-  }, [
-    widgetModalStore,
-    widgetModalStore.isOpen,
-    widgetModalStore.isHydrating,
-    widgetModalStore.expandedSection,
-    isChooseStep,
-  ]);
+  }, [store, store.isOpen, store.isHydrating, store.expandedSection, isChooseStep]);
 
   function goBackToKindStep() {
     const selectedCard = isRecordWidgetForm(form)
@@ -153,7 +145,7 @@ export const WidgetModal = observer(() => {
       : isRecordCalendarWidgetForm(form)
         ? `widget-kind-calendar-${form.calendarQuery.layout}`
         : `widget-kind-${form.kind}`;
-    widgetModalStore.setCreationStep("choose");
+    store.setCreationStep("choose");
     requestAnimationFrame(() => document.getElementById(selectedCard)?.focus());
   }
   function renderDataSettings() {
@@ -171,33 +163,16 @@ export const WidgetModal = observer(() => {
     const nameField = <FormInput required id="name" label={t("Common.inputs.name")} />;
     if (form.kind === WidgetKind.calendar) {
       return (
-        <RecordCalendarWidgetEditor
-          appearance={appearance}
-          section="all"
-          settingsHeader={nameField}
-          store={widgetModalStore}
-        />
+        <RecordCalendarWidgetEditor appearance={appearance} section="all" settingsHeader={nameField} store={store} />
       );
     }
-    if (form.kind === WidgetKind.map) {
-      return (
-        <RecordMapWidgetEditor
-          appearance={appearance}
-          section="all"
-          settingsHeader={nameField}
-          store={widgetModalStore}
-        />
-      );
-    }
+    if (form.kind === WidgetKind.map)
+      return <RecordMapWidgetEditor appearance={appearance} section="all" settingsHeader={nameField} store={store} />;
+
     return form.kind === WidgetKind.chart ? (
-      <RecordWidgetEditor appearance={appearance} section="all" settingsHeader={nameField} store={widgetModalStore} />
+      <RecordWidgetEditor appearance={appearance} section="all" settingsHeader={nameField} store={store} />
     ) : (
-      <RecordActivityWidgetEditor
-        appearance={appearance()}
-        section="all"
-        settingsHeader={nameField}
-        store={widgetModalStore}
-      />
+      <RecordActivityWidgetEditor appearance={appearance()} section="all" settingsHeader={nameField} store={store} />
     );
   }
 
@@ -278,7 +253,7 @@ export const WidgetModal = observer(() => {
                   disabled={isDisabled}
                   onCheckedChange={(checked) => {
                     if (singleColor) {
-                      if (checked) widgetModalStore.onChange("displayOptions.barColors", [key as ChartColor]);
+                      if (checked) store.onChange("displayOptions.barColors", [key as ChartColor]);
                       return;
                     }
                     const current = form.displayOptions?.barColors ?? [];
@@ -286,7 +261,7 @@ export const WidgetModal = observer(() => {
                       ? [...current, key as ChartColor]
                       : current.filter((colorKey) => colorKey !== (key as ChartColor));
                     if (next.length === 0) return;
-                    widgetModalStore.onChange("displayOptions.barColors", next);
+                    store.onChange("displayOptions.barColors", next);
                   }}
                   onSelect={(event) => event.preventDefault()}
                 >
@@ -325,7 +300,7 @@ export const WidgetModal = observer(() => {
           disabled={isDisabled}
           unavailable={unavailable}
           value={displayType}
-          onValueChange={(next) => widgetModalStore.onChange("displayOptions.displayType", next)}
+          onValueChange={(next) => store.onChange("displayOptions.displayType", next)}
         />
 
         {groupColorsApply() && (
@@ -386,15 +361,15 @@ export const WidgetModal = observer(() => {
     <AppModal
       actions={modalActions}
       description={
-        isCreate && widgetModalStore.creationStep === "choose"
+        isCreate && store.creationStep === "choose"
           ? t("Dashboard.widgetEditor.steps.chooseDescription")
           : t("Dashboard.widgetEditor.steps.configureDescription")
       }
       size={isChooseStep ? "3xl" : "5xl"}
-      store={widgetModalStore}
+      store={store}
       title={dialogTitle}
     >
-      <AppForm store={widgetModalStore} onSubmit={saveWidget}>
+      <AppForm store={store} onSubmit={saveWidget}>
         <AppCard className="relative">
           <AppCardHeader>
             <h2 className="min-w-0 break-words text-base font-semibold">{dialogTitle}</h2>
@@ -406,21 +381,21 @@ export const WidgetModal = observer(() => {
               isChooseStep ? "md:flex-initial" : "md:min-h-96 [scrollbar-gutter:stable]",
             )}
           >
-            {widgetModalStore.isHydrating ? (
+            {store.isHydrating ? (
               <WidgetModalSkeleton />
             ) : isChooseStep ? (
               <div className="mx-auto w-full max-w-3xl">
                 <WidgetStarterPicker
-                  availableKinds={widgetModalStore.availableKinds}
+                  availableKinds={store.availableKinds}
                   disabled={isDisabled}
                   templates={companyWideWidgets}
                   onSelectKind={(kind, choice) =>
-                    widgetModalStore.startFromKind(kind, {
+                    store.startFromKind(kind, {
                       activityName: t("Dashboard.activityWidget.title"),
                       ...choice,
                     })
                   }
-                  onSelectTemplate={(id) => runUserAction(() => widgetModalStore.loadTemplate(id))}
+                  onSelectTemplate={(id) => runUserAction(() => store.loadTemplate(id))}
                 />
               </div>
             ) : (
@@ -429,12 +404,7 @@ export const WidgetModal = observer(() => {
           </AppCardBody>
 
           {!isChooseStep && (
-            <UnsavedChangesBar
-              anchorScope="widget-modal"
-              creating={isCreate}
-              store={widgetModalStore}
-              onSave={saveWidget}
-            />
+            <UnsavedChangesBar anchorScope="widget-modal" creating={isCreate} store={store} onSave={saveWidget} />
           )}
         </AppCard>
       </AppForm>

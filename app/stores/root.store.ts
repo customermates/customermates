@@ -20,7 +20,6 @@ import { WebhookDeliveriesStore } from "@/app/[locale]/(protected)/w/[workspace]
 import { WebhookModalStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhook-modal.store";
 import { WebhooksStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhooks.store";
 import { WorkspaceGeneralStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/general/workspace-general.store";
-import { WidgetModalStore } from "@/app/[locale]/(protected)/w/[workspace]/dashboard/components/widget-modal.store";
 import { WidgetsStore } from "@/app/[locale]/(protected)/w/[workspace]/dashboard/components/widgets.store";
 import { MessagingThreadDetailStore } from "@/app/[locale]/(protected)/w/[workspace]/inbox/components/messaging-thread-detail.store";
 import { MessagingThreadsStore } from "@/app/[locale]/(protected)/w/[workspace]/inbox/components/messaging-threads.store";
@@ -277,7 +276,6 @@ export class RootStore {
   private _incomingWebhookModalStore?: IncomingWebhookModalStore;
   private _routineModalStore?: RoutineModalStore;
   private _routineRunChatStore?: AgentChatStore;
-  private _widgetModalStore?: WidgetModalStore;
   private _feedbackModalStore?: FeedbackModalStore;
   private _timelineDetailModalStore?: TimelineDetailModalStore;
   private _agentChatStore?: AgentChatStore;
@@ -483,10 +481,6 @@ export class RootStore {
 
   get deleteConfirmationModalStore() {
     return (this._deleteConfirmationModalStore ??= new DeleteConfirmationModalStore(this));
-  }
-
-  get widgetModalStore() {
-    return (this._widgetModalStore ??= new WidgetModalStore(this));
   }
 
   get globalSearchModalStore() {
