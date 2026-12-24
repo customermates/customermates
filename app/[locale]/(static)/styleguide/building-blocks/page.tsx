@@ -196,7 +196,7 @@ export default async function BuildingBlocksPage({ params }: StaticLocaleProps) 
 
       <MarketingSection
         description="One card language: white on the grey page, a hairline ring, and depth only when it means something."
-        eyebrow="styles/marketing.css"
+        eyebrow="styles/vocabulary.css · styles/marketing.css"
         id="cards"
         title="Cards. Paper on paper."
       >
@@ -290,7 +290,7 @@ export default async function BuildingBlocksPage({ params }: StaticLocaleProps) 
 
       <MarketingSection
         description="Text links carry an arrow that nudges two pixels on hover. Icon tiles hold a single 16 px Lucide icon at 1.75 stroke."
-        eyebrow="styles/marketing.css"
+        eyebrow="styles/vocabulary.css · styles/marketing.css"
         id="links"
         title="Links and icon tiles"
       >

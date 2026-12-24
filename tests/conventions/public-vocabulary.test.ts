@@ -103,7 +103,9 @@ function hasRule(name: string): boolean {
 }
 
 function sizeOf(name: string, width: number): string {
-  const rule = styles.match(new RegExp(`\\n\\.${name} \\{[^}]*?font-size: ([^;]+);`, "u"))?.[1] ?? "";
+  const stated = styles.match(new RegExp(`\\n\\.${name} \\{[^}]*?font-size: ([^;]+);`, "u"))?.[1] ?? "";
+  const token = stated.match(/^var\((--[\w-]+)\)$/u)?.[1];
+  const rule = token ? (styles.match(new RegExp(`${token}: ([^;]+);`, "u"))?.[1] ?? "") : stated;
   const fluid = rule.match(/^clamp\(([\d.]+)rem, ([\d.]+)rem \+ ([\d.]+)vw, ([\d.]+)rem\)$/u);
   const [smallest, start, growth, largest] = (fluid?.slice(1) ?? []).map(Number);
   const pixels = fluid

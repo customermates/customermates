@@ -1,0 +1,348 @@
+:root,
+.light,
+.dark {
+  --mk-ink: var(--foreground);
+  --mk-muted: var(--muted-foreground);
+  --mk-hairline: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --mk-hairline-strong: color-mix(in oklab, var(--foreground) 16%, transparent);
+  --mk-wash: color-mix(in oklab, var(--foreground) 3.5%, transparent);
+  --mk-shadow-ring: 0 0 0 1px var(--mk-hairline);
+  --mk-shadow-sm: 0 0 0 1px var(--mk-hairline), 0 1px 2px rgb(0 0 0 / 0.04);
+  --mk-shadow-md: 0 0 0 1px var(--mk-hairline), 0 14px 34px -20px rgb(0 0 0 / 0.32);
+  --mk-shadow-hover: 0 0 0 1px var(--mk-hairline-strong), 0 22px 48px -28px rgb(0 0 0 / 0.4);
+}
+
+.dark {
+  --mk-hairline: color-mix(in oklab, var(--foreground) 10%, transparent);
+  --mk-hairline-strong: color-mix(in oklab, var(--foreground) 20%, transparent);
+  --mk-wash: color-mix(in oklab, var(--foreground) 4%, transparent);
+  --mk-shadow-sm: 0 0 0 1px var(--mk-hairline), 0 1px 2px rgb(0 0 0 / 0.3);
+  --mk-shadow-md: 0 0 0 1px var(--mk-hairline), 0 14px 34px -20px rgb(0 0 0 / 0.7);
+  --mk-shadow-hover: 0 0 0 1px var(--mk-hairline-strong), 0 22px 48px -28px rgb(0 0 0 / 0.75);
+}
+
+:root {
+  --mk-radius-sm: calc(var(--radius) * 1.25);
+  --mk-radius-md: calc(var(--radius) * 1.75);
+  --mk-radius-lg: calc(var(--radius) * 2.5);
+  --mk-radius-xl: calc(var(--radius) * 3.5);
+  --mk-radius-pill: 999px;
+
+  --mk-ease: cubic-bezier(0.2, 0, 0, 1);
+  --mk-ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+  --mk-duration-fast: 150ms;
+  --mk-duration: 240ms;
+  --mk-lift: -2px;
+
+  --mk-section-space: clamp(5rem, 3.6rem + 5.6vw, 8.5rem);
+  --mk-header-gap: clamp(2.5rem, 2rem + 2vw, 4rem);
+  --mk-measure: 40rem;
+
+  --mk-heading-weight: 600;
+  --mk-hero-size: clamp(2.5rem, 1.55rem + 3.8vw, 4.5rem);
+  --mk-hero-leading: 1.04;
+  --mk-hero-tracking: -0.042em;
+  --mk-display-size: clamp(2rem, 1.55rem + 1.8vw, 3rem);
+  --mk-display-leading: 1.08;
+  --mk-display-tracking: -0.034em;
+  --mk-heading-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  --mk-heading-leading: 1.12;
+  --mk-heading-tracking: -0.03em;
+  --mk-title-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
+  --mk-title-leading: 1.25;
+  --mk-title-tracking: -0.018em;
+  --mk-body-size: 0.9375rem;
+  --mk-figure-size: clamp(2.5rem, 2.1rem + 1.6vw, 3.25rem);
+  --mk-figure-sm-size: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);
+  --mk-figure-leading: 1;
+  --mk-figure-tracking: -0.03em;
+
+  --mk-button-height: 2.5rem;
+  --mk-button-size: 0.875rem;
+  --mk-button-weight: 500;
+  --mk-button-lg-height: 2.875rem;
+  --mk-button-lg-size: 0.9375rem;
+  --mk-button-lg-radius: calc(var(--radius) * 1.5);
+}
+
+@media (width < 40rem) {
+  :root {
+    --mk-button-lg-height: 3rem;
+  }
+}
+
+.mk-hero,
+.mk-display,
+.mk-heading,
+.mk-title {
+  font-family: var(--font-display, inherit);
+  font-weight: var(--mk-heading-weight);
+  color: var(--mk-ink);
+}
+
+.mk-hero {
+  font-size: var(--mk-hero-size);
+  line-height: var(--mk-hero-leading);
+  letter-spacing: var(--mk-hero-tracking);
+  text-wrap: balance;
+}
+
+.mk-display {
+  font-size: var(--mk-display-size);
+  line-height: var(--mk-display-leading);
+  letter-spacing: var(--mk-display-tracking);
+  text-wrap: balance;
+}
+
+.mk-heading {
+  font-size: var(--mk-heading-size);
+  line-height: var(--mk-heading-leading);
+  letter-spacing: var(--mk-heading-tracking);
+  text-wrap: balance;
+}
+
+.mk-title {
+  font-size: var(--mk-title-size);
+  line-height: var(--mk-title-leading);
+  letter-spacing: var(--mk-title-tracking);
+}
+
+.mk-lede {
+  max-width: var(--mk-measure);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.6;
+  letter-spacing: -0.008em;
+  color: var(--mk-muted);
+  text-wrap: pretty;
+}
+
+.mk-body {
+  font-size: var(--mk-body-size);
+  line-height: 1.6;
+  color: var(--mk-muted);
+}
+
+.mk-eyebrow {
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  color: var(--mk-muted);
+}
+
+.mk-caption {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--mk-muted);
+}
+
+.mk-quiet {
+  color: var(--mk-muted);
+}
+
+.mk-figure,
+.mk-figure-sm {
+  font-family: var(--font-display, inherit);
+  font-weight: var(--mk-heading-weight);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--mk-figure-leading);
+  letter-spacing: var(--mk-figure-tracking);
+  overflow-wrap: anywhere;
+  color: var(--mk-figure, var(--mk-ink));
+}
+
+.mk-figure {
+  font-size: min(var(--mk-figure-size), 16cqi);
+}
+
+.mk-figure-sm {
+  font-size: var(--mk-figure-sm-size);
+}
+
+.mk-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: var(--mk-button-height);
+  padding: 0 1.125rem;
+  border-radius: var(--mk-radius-sm);
+  font-size: var(--mk-button-size);
+  font-weight: var(--mk-button-weight);
+  white-space: nowrap;
+}
+
+.mk-button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.mk-button svg {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+}
+
+.mk-button-sm {
+  height: 2.125rem;
+  padding: 0 0.875rem;
+  font-size: 0.8125rem;
+}
+
+.mk-button-lg {
+  height: auto;
+  min-height: var(--mk-button-lg-height);
+  padding: 0.5rem 1.375rem;
+  border-radius: var(--mk-button-lg-radius);
+  font-size: var(--mk-button-lg-size);
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  white-space: normal;
+}
+
+.mk-button-primary {
+  color: var(--mk-button-primary-ink, var(--primary-foreground));
+  background: var(--mk-button-primary, var(--primary));
+}
+
+.mk-button-primary:hover {
+  color: var(--mk-button-primary-hover-ink, var(--mk-button-primary-ink, var(--primary-foreground)));
+  background: var(
+    --mk-button-primary-hover,
+    color-mix(in oklab, var(--mk-button-primary, var(--primary)) 84%, var(--background))
+  );
+}
+
+.mk-button-secondary {
+  color: var(--foreground);
+  background: var(--mk-button-secondary, var(--card));
+  box-shadow: var(--mk-button-secondary-line, var(--mk-shadow-sm));
+}
+
+.mk-button-secondary:hover {
+  color: var(--mk-button-secondary-hover-ink, var(--foreground));
+  background: var(--mk-button-secondary-hover, var(--mk-button-secondary, var(--card)));
+  box-shadow: var(
+    --mk-button-secondary-hover-line,
+    0 0 0 1px var(--mk-hairline-strong),
+    0 6px 16px -10px rgb(0 0 0 / 0.3)
+  );
+}
+
+.mk-button-ghost {
+  color: var(--foreground);
+}
+
+.mk-button-ghost:hover {
+  background: var(--mk-wash);
+}
+
+.mk-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--mk-button-size);
+  font-weight: var(--mk-button-weight);
+  color: var(--foreground);
+  text-decoration: var(--mk-link-line, none);
+  text-underline-offset: 4px;
+}
+
+.mk-link:hover {
+  color: var(--mk-link-hover-ink, var(--foreground));
+  background: var(--mk-link-hover, none);
+  text-decoration: var(--mk-link-hover-line, underline);
+}
+
+.mk-link svg {
+  flex-shrink: 0;
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.mk-card,
+.mk-card-raised {
+  border-radius: var(--mk-radius-lg);
+  background: var(--card);
+}
+
+.mk-card {
+  box-shadow: var(--mk-shadow-ring);
+}
+
+.mk-card-raised {
+  box-shadow: var(--mk-shadow-md);
+}
+
+.mk-card-interactive:is(:hover, :focus-visible, :has(:focus-visible)) {
+  box-shadow: var(--mk-shadow-hover);
+}
+
+.mk-section {
+  padding-block: var(--mk-section-space);
+}
+
+.mk-section-tight {
+  padding-block: calc(var(--mk-section-space) * 0.6);
+}
+
+.mk-header {
+  margin-inline: auto;
+  max-width: 52rem;
+  text-align: center;
+}
+
+.mk-header[data-align="start"] {
+  margin-inline: 0;
+  text-align: left;
+}
+
+.mk-header :is(h1, h2, h3) > .mk-quiet {
+  display: inline-block;
+}
+
+.mk-header .mk-lede {
+  margin-inline: auto;
+}
+
+.mk-header[data-align="start"] .mk-lede {
+  margin-inline: 0;
+}
+
+.mk-header + * {
+  margin-top: var(--mk-header-gap);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mk-button {
+    transition:
+      background-color var(--mk-duration) var(--mk-ease),
+      box-shadow var(--mk-duration) var(--mk-ease),
+      color var(--mk-duration) var(--mk-ease),
+      transform var(--mk-duration-fast) var(--mk-ease);
+  }
+
+  .mk-button:active {
+    transform: scale(0.98);
+  }
+
+  :is(.mk-button, .mk-link) svg {
+    transition: transform var(--mk-duration) var(--mk-ease);
+  }
+
+  .mk-button:hover svg[data-mk-arrow],
+  .mk-link:hover svg,
+  .group:hover .mk-link svg {
+    transform: translateX(2px);
+  }
+
+  .mk-card-interactive {
+    transition:
+      box-shadow var(--mk-duration) var(--mk-ease-emphasized),
+      transform var(--mk-duration) var(--mk-ease-emphasized);
+  }
+
+  .mk-card-interactive:is(:hover, :focus-visible, :has(:focus-visible)) {
+    transform: translateY(var(--mk-lift));
+  }
+}

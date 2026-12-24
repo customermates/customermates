@@ -21,6 +21,7 @@ const ISOLATED_MARKETING_COMPONENTS = [
 ].map((path) => join(REPO_ROOT, path));
 
 const GLOBALS_CSS = join(REPO_ROOT, "styles", "globals.css");
+const VOCABULARY_CSS = join(REPO_ROOT, "styles", "vocabulary.css");
 const MARKETING_CSS = join(REPO_ROOT, "styles", "marketing.css");
 
 const RULES = [
@@ -130,15 +131,32 @@ describe("marketing navigation breakpoint", () => {
 
 describe("order of the style sheets", () => {
   it("keeps the classes of the public pages below the utilities, so a utility beside one of them works", () => {
-    expect(readFileSync(GLOBALS_CSS, "utf8")).toContain('@import "./marketing.css" layer(components);');
-    expect(readFileSync(MARKETING_CSS, "utf8")).not.toContain("@layer");
+    expect(readFileSync(GLOBALS_CSS, "utf8")).toContain(
+      '\n@import "./vocabulary.css" layer(components);\n@import "./marketing.css" layer(components);\n',
+    );
+    for (const sheet of [VOCABULARY_CSS, MARKETING_CSS]) expect(readFileSync(sheet, "utf8")).not.toContain("@layer");
+  });
+
+  it("draws a class of the shared sheet only there", () => {
+    const selectorsIn = (sheet: string) => {
+      const found = new Set<string>();
+      postcss.parse(readFileSync(sheet, "utf8")).walkRules((rule) => {
+        for (const selector of rule.selectors) if (/^\.(?:marketing|mk)-/u.test(selector)) found.add(selector);
+      });
+
+      return found;
+    };
+    const shared = selectorsIn(VOCABULARY_CSS);
+
+    expect(shared).toContain(".mk-card");
+    expect([...selectorsIn(MARKETING_CSS)].filter((selector) => shared.has(selector))).toEqual([]);
   });
 });
 
 describe("tokens of the public pages", () => {
   const declaredFor = (theme: string) => {
     const tokens = new Map<string, string>();
-    for (const sheet of [GLOBALS_CSS, MARKETING_CSS])
+    for (const sheet of [GLOBALS_CSS, VOCABULARY_CSS, MARKETING_CSS])
       postcss.parse(readFileSync(sheet, "utf8")).walkRules((rule) => {
         if (!rule.selectors.includes(theme)) return;
         rule.walkDecls(/^--/u, ({ prop, value }) => {
@@ -185,10 +203,10 @@ describe("style-guide CSS isolation", () => {
   });
 
   it("declares the two display sizes of the public pages once", () => {
-    const marketing = readFileSync(MARKETING_CSS, "utf8");
+    const sheets = [GLOBALS_CSS, VOCABULARY_CSS, MARKETING_CSS].map((sheet) => readFileSync(sheet, "utf8")).join("\n");
 
-    expect(marketing).toMatch(/\.mk-hero\s*\{[\s\S]*?font-size:\s*clamp\(2\.5rem, 1\.55rem \+ 3\.8vw, 4\.5rem\);/u);
-    expect(marketing).toMatch(/\.mk-display\s*\{[\s\S]*?font-size:\s*clamp\(2rem, 1\.55rem \+ 1\.8vw, 3rem\);/u);
-    expect(readFileSync(GLOBALS_CSS, "utf8")).not.toMatch(/font-size:\s*clamp\(2rem, 1\.55rem \+ 1\.8vw, 3rem\);/u);
+    expect(sheets.match(/--mk-hero-size: clamp\(2\.5rem, 1\.55rem \+ 3\.8vw, 4\.5rem\);/gu)).toHaveLength(1);
+    expect(sheets.match(/--mk-display-size: clamp\(2rem, 1\.55rem \+ 1\.8vw, 3rem\);/gu)).toHaveLength(1);
+    expect(sheets).not.toMatch(/font-size:\s*clamp\((?:2\.5rem, 1\.55rem|2rem, 1\.55rem)/u);
   });
 });

@@ -2,18 +2,19 @@
    Baseline: Attio (type, buttons, product framing), Linear (density, motion restraint, editorial headers)
    and Apple (scale, whitespace, frosted chrome, scroll-driven reveals). The full guide lives at /styleguide.
    One rule above all: ink on paper. No accent tint anywhere; an agent moment is marked by the Mate mark or a
-   sparkle in ink with a label, never by a colour. Signal colours carry state only. */
+   sparkle in ink with a label, never by a colour. Signal colours carry state only.
+   Type, buttons, links, cards, sections and the headers of the sections stand in vocabulary.css, which several
+   repositories keep equal. This sheet comes after it and holds what Customermates alone has: first the values
+   it sets for the shared classes, then its own tokens and classes. */
 
 :root,
 .light,
 .dark {
-  --mk-ink: var(--foreground);
-  --mk-muted: var(--muted-foreground);
-  --mk-agent: var(--foreground);
+  --mk-button-primary: var(--foreground);
+  --mk-button-primary-ink: var(--background);
+  --mk-link-hover-line: none;
 
-  --mk-hairline: color-mix(in oklab, var(--foreground) 8%, transparent);
-  --mk-hairline-strong: color-mix(in oklab, var(--foreground) 16%, transparent);
-  --mk-wash: color-mix(in oklab, var(--foreground) 3.5%, transparent);
+  --mk-agent: var(--foreground);
   --mk-glow-warm: oklch(0.86 0.1 55 / 0.38);
   --mk-glow-cool: oklch(0.84 0.09 245 / 0.38);
   --mk-glow-mint: oklch(0.9 0.07 165 / 0.25);
@@ -32,34 +33,11 @@
   --mk-particle-blue: oklch(0.62 0.19 260);
   --mk-particle-amber: oklch(0.77 0.16 70);
   --mk-particle-clay: oklch(0.67 0.13 40);
-
-  --mk-radius-sm: 0.625rem;
-  --mk-radius-md: 0.875rem;
-  --mk-radius-lg: 1.25rem;
-  --mk-radius-xl: 1.75rem;
-  --mk-radius-pill: 999px;
-
-  --mk-shadow-ring: 0 0 0 1px var(--mk-hairline);
-  --mk-shadow-sm: 0 0 0 1px var(--mk-hairline), 0 1px 2px rgb(0 0 0 / 0.04);
-  --mk-shadow-md: 0 0 0 1px var(--mk-hairline), 0 14px 34px -20px rgb(0 0 0 / 0.32);
   --mk-shadow-lg: 0 0 0 1px var(--mk-hairline), 0 34px 80px -40px rgb(0 0 0 / 0.45);
-  --mk-shadow-hover: 0 0 0 1px var(--mk-hairline-strong), 0 22px 48px -28px rgb(0 0 0 / 0.4);
-
-  --mk-ease: cubic-bezier(0.2, 0, 0, 1);
-  --mk-ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
-  --mk-duration-fast: 150ms;
-  --mk-duration: 240ms;
   --mk-duration-slow: 600ms;
-
-  --mk-section-space: clamp(5rem, 3.6rem + 5.6vw, 8.5rem);
-  --mk-header-gap: clamp(2.5rem, 2rem + 2vw, 4rem);
-  --mk-measure: 40rem;
 }
 
 .dark {
-  --mk-hairline: color-mix(in oklab, var(--foreground) 10%, transparent);
-  --mk-hairline-strong: color-mix(in oklab, var(--foreground) 20%, transparent);
-  --mk-wash: color-mix(in oklab, var(--foreground) 4%, transparent);
   --mk-glow-warm: oklch(0.55 0.12 50 / 0.28);
   --mk-glow-cool: oklch(0.5 0.12 250 / 0.32);
   --mk-glow-mint: oklch(0.55 0.08 165 / 0.15);
@@ -77,56 +55,7 @@
   --mk-particle-blue: oklch(0.7 0.16 260);
   --mk-particle-amber: oklch(0.8 0.15 75);
   --mk-particle-clay: oklch(0.72 0.12 40);
-  --mk-shadow-sm: 0 0 0 1px var(--mk-hairline), 0 1px 2px rgb(0 0 0 / 0.3);
-  --mk-shadow-md: 0 0 0 1px var(--mk-hairline), 0 14px 34px -20px rgb(0 0 0 / 0.7);
   --mk-shadow-lg: 0 0 0 1px var(--mk-hairline), 0 34px 80px -40px rgb(0 0 0 / 0.8);
-  --mk-shadow-hover: 0 0 0 1px var(--mk-hairline-strong), 0 22px 48px -28px rgb(0 0 0 / 0.75);
-}
-
-/* Type. Two weights (400 body, 600 display), negative tracking that grows with size, grey for the second clause. */
-
-.mk-hero {
-  font-size: clamp(2.5rem, 1.55rem + 3.8vw, 4.5rem);
-  line-height: 1.04;
-  letter-spacing: -0.042em;
-  font-weight: 600;
-  text-wrap: balance;
-  color: var(--mk-ink);
-}
-
-.mk-display {
-  font-size: clamp(2rem, 1.55rem + 1.8vw, 3rem);
-  line-height: 1.08;
-  letter-spacing: -0.034em;
-  font-weight: 600;
-  text-wrap: balance;
-  color: var(--mk-ink);
-}
-
-.mk-heading {
-  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-  font-weight: 600;
-  text-wrap: balance;
-  color: var(--mk-ink);
-}
-
-.mk-title {
-  font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
-  line-height: 1.25;
-  letter-spacing: -0.018em;
-  font-weight: 600;
-  color: var(--mk-ink);
-}
-
-.mk-lede {
-  max-width: var(--mk-measure);
-  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-  line-height: 1.6;
-  letter-spacing: -0.008em;
-  color: var(--mk-muted);
-  text-wrap: pretty;
 }
 
 /* On a phone the landing hero fits heading, lede, main button and its price line on the first screen,
@@ -144,139 +73,7 @@
   }
 }
 
-.mk-body {
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--mk-muted);
-}
-
-.mk-eyebrow {
-  font-size: 0.875rem;
-  line-height: 1.5rem;
-  font-weight: 500;
-  color: var(--mk-muted);
-}
-
-.mk-caption {
-  font-size: 0.8125rem;
-  line-height: 1.25rem;
-  color: var(--mk-muted);
-}
-
-.mk-quiet {
-  color: var(--mk-muted);
-}
-
-/* Buttons. Ink is the only filled colour; Apple-size touch targets on phones. */
-
-.mk-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  height: 2.5rem;
-  padding: 0 1.125rem;
-  border-radius: var(--mk-radius-sm);
-  font-size: 0.875rem;
-  font-weight: 500;
-  white-space: nowrap;
-  transition:
-    background-color var(--mk-duration) var(--mk-ease),
-    box-shadow var(--mk-duration) var(--mk-ease),
-    color var(--mk-duration) var(--mk-ease),
-    transform var(--mk-duration-fast) var(--mk-ease);
-}
-
-.mk-button:active {
-  transform: scale(0.98);
-}
-
-.mk-button:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-}
-
-.mk-button svg {
-  width: 1rem;
-  height: 1rem;
-  transition: transform var(--mk-duration) var(--mk-ease);
-}
-
-.mk-button:hover svg[data-mk-arrow] {
-  transform: translateX(2px);
-}
-
-.mk-button-sm {
-  height: 2.125rem;
-  padding: 0 0.875rem;
-  font-size: 0.8125rem;
-}
-
-.mk-button-lg {
-  height: 2.875rem;
-  padding: 0 1.375rem;
-  border-radius: 0.75rem;
-  font-size: 0.9375rem;
-}
-
-.mk-button-primary {
-  color: var(--background);
-  background: var(--foreground);
-}
-
-.mk-button-primary:hover {
-  background: color-mix(in oklab, var(--foreground) 84%, var(--background));
-}
-
-.mk-button-secondary {
-  color: var(--foreground);
-  background: var(--card);
-  box-shadow: var(--mk-shadow-sm);
-}
-
-.mk-button-secondary:hover {
-  box-shadow: 0 0 0 1px var(--mk-hairline-strong), 0 6px 16px -10px rgb(0 0 0 / 0.3);
-}
-
-.mk-button-ghost {
-  color: var(--foreground);
-}
-
-.mk-button-ghost:hover {
-  background: var(--mk-wash);
-}
-
-@media (max-width: 39.99rem) {
-  .mk-button-lg {
-    height: 3rem;
-  }
-}
-
-/* Surfaces. One card language: paper on paper, a hairline ring, and a lift on hover only when it is a link. */
-
-.mk-card {
-  border-radius: var(--mk-radius-lg);
-  background: var(--card);
-  box-shadow: var(--mk-shadow-ring);
-}
-
-.mk-card-raised {
-  border-radius: var(--mk-radius-lg);
-  background: var(--card);
-  box-shadow: var(--mk-shadow-md);
-}
-
-.mk-card-interactive {
-  transition:
-    box-shadow var(--mk-duration) var(--mk-ease-emphasized),
-    transform var(--mk-duration) var(--mk-ease-emphasized);
-}
-
-.mk-card-interactive:hover,
-.mk-card-interactive:has(:focus-visible) {
-  transform: translateY(-2px);
-  box-shadow: var(--mk-shadow-hover);
-}
+/* A card whose link covers it shows the keyboard's mark around the whole card, not around the link. */
 
 .mk-card-interactive :focus-visible {
   outline: none;
@@ -386,27 +183,6 @@ button.mk-chip[aria-pressed="true"]:hover {
   box-shadow: var(--mk-shadow-ring);
 }
 
-.mk-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--foreground);
-  text-underline-offset: 4px;
-}
-
-.mk-link svg {
-  width: 0.875rem;
-  height: 0.875rem;
-  transition: transform var(--mk-duration) var(--mk-ease);
-}
-
-.mk-link:hover svg,
-.group:hover .mk-link svg {
-  transform: translateX(2px);
-}
-
 /* Layout */
 
 .marketing-container {
@@ -446,42 +222,12 @@ button.mk-chip[aria-pressed="true"]:hover {
 
 .marketing-section {
   width: 100%;
+}
+
+/* The height of a section weighs nothing, so mk-section-tight beside it wins although it stands in the sheet before. */
+
+:where(.marketing-section) {
   padding-block: var(--mk-section-space);
-}
-
-.mk-section {
-  padding-block: var(--mk-section-space);
-}
-
-.mk-section-tight {
-  padding-block: calc(var(--mk-section-space) * 0.6);
-}
-
-.mk-header {
-  margin-inline: auto;
-  max-width: 52rem;
-  text-align: center;
-}
-
-.mk-header[data-align="start"] {
-  margin-inline: 0;
-  text-align: left;
-}
-
-.mk-header > :is(h1, h2, h3) > .mk-quiet {
-  display: inline-block;
-}
-
-.mk-header > .mk-lede {
-  margin-inline: auto;
-}
-
-.mk-header[data-align="start"] > .mk-lede {
-  margin-inline: 0;
-}
-
-.mk-header + * {
-  margin-top: var(--mk-header-gap);
 }
 
 /* Motion. Hero content rises once on load; everything below rises as it scrolls in. CSS only, so nothing
