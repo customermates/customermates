@@ -94,7 +94,7 @@ export class AutomationCreatePaletteStore {
       this.refusal = null;
     });
     try {
-      const result = await composeAutomationAction({ sentence });
+      const result = await composeAutomationAction({ sentence, timezone: session.context.timezone });
       if (generation !== this.generation || !this.isOpen) return "stale";
       if (!result.ok) {
         if (!notifyIfWorkspaceChanged(result.failure)) toastZodErrorTree(serializedFailureErrorTree(result.failure));
