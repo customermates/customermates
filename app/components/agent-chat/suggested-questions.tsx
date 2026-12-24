@@ -72,13 +72,14 @@ const AvailableAgentStarterActions = observer(function AvailableAgentStarterActi
       ? canSetupWorkspace
       : (pageId === "routines" && userStore.can(Resource.routines, Action.create)) ||
         (pageId === "wiki" && userStore.can(Resource.wiki, Action.create));
+  const counts = store.counts;
   let state = explicitState;
   if (!state) {
-    const counts = store.counts;
     if (!counts) return null;
     state = agentPageState(pageId, counts);
   }
-  const actions = agentPageActions(pageId, state, t, { canCreate });
+  const onlyExamples = counts?.records === true && !counts.ownRecords;
+  const actions = agentPageActions(pageId, state, t, { canCreate, onlyExamples });
 
   const choose = (prompt: string) => {
     store.openWithDraft(prompt);

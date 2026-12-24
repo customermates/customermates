@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 import type { Locator, Page } from "@playwright/test";
 import type { Client } from "pg";
 
@@ -150,6 +152,37 @@ test("the setup checklist arrives with the page and stays away once it was hidde
   await page.reload();
   await openSidebar(page);
   await expect(checklist).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test("the setup checklist starts with the contacts and opens their import", async ({ page, database, companyId }) => {
+  const errors = collectPageErrors(page);
+  const contactId = presetId(companyId, "contact");
+  const step = page.locator("[data-get-started-card]").getByRole("link", { name: "Add your contacts", exact: true });
+  const importDialog = page.getByRole("dialog").filter({ hasText: "Import records" });
+  await page.goto(companyPath(companyId, "/dashboard"));
+  await page.waitForLoadState("networkidle");
+  await openSidebar(page);
+  await step.click();
+  await expect(importDialog).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`/records/${contactId}$`));
+
+  await page.keyboard.press("Escape");
+  await expect(importDialog).toHaveCount(0);
+  await page.getByRole("button", { name: "Add from file", exact: true }).click();
+  await expect(importDialog).toBeVisible();
+
+  await database.query('INSERT INTO "CrmRecord" ("companyId","typeId",id,"updatedAt") VALUES ($1,$2,$3,NOW())', [
+    companyId,
+    contactId,
+    randomUUID(),
+  ]);
+  await page.goto(companyPath(companyId, "/dashboard"));
+  await page.waitForLoadState("networkidle");
+  await openSidebar(page);
+  await step.click();
+  await expect(page).toHaveURL(new RegExp(`/records/${contactId}$`));
+  await expect(importDialog).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 

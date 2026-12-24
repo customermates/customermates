@@ -161,6 +161,7 @@ export const domTestFiles = [
   "app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/__tests__/record-name-heading.dom.test.ts",
   "app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/__tests__/record-inline-assignees.dom.test.tsx",
   "app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/__tests__/record-inline-field.dom.test.tsx",
+  "app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/__tests__/use-import-request.dom.test.tsx",
   "components/editor/__tests__/editor-link-picker.test.ts",
   "app/**/onboarding/wizard/components/setup/__tests__/*.dom.test.ts",
   "app/**/onboarding/wizard/components/__tests__/*.dom.test.ts",

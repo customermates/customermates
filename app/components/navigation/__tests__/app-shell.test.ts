@@ -14,6 +14,7 @@ const state = vi.hoisted(() => ({
   countPendingMembers: vi.fn(),
   connectedApps: vi.fn(),
   connectedAccounts: vi.fn(),
+  contactsStep: vi.fn(),
   captureException: vi.fn(),
 }));
 
@@ -29,6 +30,7 @@ vi.mock("@/core/di", () => ({
   getCountPendingMembersInteractor: () => ({ invoke: state.countPendingMembers }),
   getGetConnectedAppsInteractor: () => ({ invoke: state.connectedApps }),
   getGetMyConnectedAccountsInteractor: () => ({ invoke: state.connectedAccounts }),
+  getGetContactsStepInteractor: () => ({ invoke: state.contactsStep }),
   getGetSubscriptionInteractor: vi.fn(),
   getGetUnreadThreadCountInteractor: vi.fn(),
   getCountChannelsNeedingActionInteractor: vi.fn(),
@@ -119,13 +121,20 @@ describe("AppShell setup checklist", () => {
     state.captureException.mockReset();
     state.connectedApps.mockReset().mockResolvedValue({ ok: true, data: [] });
     state.connectedAccounts.mockReset().mockResolvedValue({ ok: true, data: [] });
+    state.contactsStep.mockReset().mockResolvedValue({ ok: true, data: null });
   });
 
   it("brings along which steps are done", async () => {
+    const contacts = { typeId: "contacts", added: false };
+    state.contactsStep.mockResolvedValue({ ok: true, data: contacts });
     state.connectedAccounts.mockResolvedValue({ ok: true, data: [{}] });
     await renderShell();
 
-    await expect(state.loaders?.setupProgress()).resolves.toEqual({ agentConnected: false, inboxConnected: true });
+    await expect(state.loaders?.setupProgress()).resolves.toEqual({
+      contacts,
+      agentConnected: false,
+      inboxConnected: true,
+    });
   });
 
   it("asks for nothing in a workspace whose checklist was hidden", async () => {
@@ -135,13 +144,17 @@ describe("AppShell setup checklist", () => {
     await expect(state.loaders?.setupProgress()).resolves.toBeNull();
     expect(state.connectedApps).not.toHaveBeenCalled();
     expect(state.connectedAccounts).not.toHaveBeenCalled();
+    expect(state.contactsStep).not.toHaveBeenCalled();
   });
 
   it("keeps the checklist of a workspace when another one was hidden", async () => {
     state.cookies = ["get_started_dismissed_company-2"];
     await renderShell();
 
-    await expect(state.loaders?.setupProgress()).resolves.toEqual({ agentConnected: false, inboxConnected: false });
+    await expect(state.loaders?.setupProgress()).resolves.toMatchObject({
+      agentConnected: false,
+      inboxConnected: false,
+    });
   });
 
   it("asks for nothing on the demo, which shows no checklist", async () => {
@@ -157,7 +170,7 @@ describe("AppShell setup checklist", () => {
     state.connectedAccounts.mockResolvedValue({ ok: true, data: [{}] });
     await renderShell();
 
-    await expect(state.loaders?.setupProgress()).resolves.toEqual({ agentConnected: null, inboxConnected: true });
+    await expect(state.loaders?.setupProgress()).resolves.toMatchObject({ agentConnected: null, inboxConnected: true });
     expect(state.captureException).not.toHaveBeenCalled();
   });
 
@@ -174,7 +187,10 @@ describe("AppShell setup checklist", () => {
     };
     await renderShell();
 
-    await expect(state.loaders?.setupProgress()).resolves.toEqual({ agentConnected: null, inboxConnected: false });
+    await expect(state.loaders?.setupProgress()).resolves.toMatchObject({
+      agentConnected: null,
+      inboxConnected: false,
+    });
     expect(state.connectedApps).not.toHaveBeenCalled();
   });
 

@@ -167,6 +167,7 @@ export function hasSuccessfulAgentMutation(parts: readonly AgentMessagePart[]) {
 
 export const AgentDataCountsSchema = z.object({
   records: z.boolean(),
+  ownRecords: z.boolean(),
   routines: z.boolean(),
   wiki: z.boolean(),
   widgets: z.boolean(),
@@ -174,6 +175,10 @@ export const AgentDataCountsSchema = z.object({
 });
 
 export type AgentDataCounts = Data<typeof AgentDataCountsSchema>;
+
+export const ContactsStepSchema = z.object({ typeId: z.uuid(), added: z.boolean() });
+
+export type ContactsStep = Data<typeof ContactsStepSchema>;
 
 export const AgentConversationSummarySchema = z.object({
   id: z.string(),

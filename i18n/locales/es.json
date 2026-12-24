@@ -998,6 +998,7 @@
     "prompt": "Lee {url}, conecta Customermates en {mcp} y configúralo para mi negocio. Usa mi espacio de trabajo existente si ya tengo uno.",
     "sidebarDismiss": "Ocultar",
     "stepAgent": "Conecta tu agente de IA",
+    "stepContacts": "Añade tus contactos",
     "stepInbox": "Conecta tu bandeja de entrada",
     "stepPlan": "Elige un plan"
   },

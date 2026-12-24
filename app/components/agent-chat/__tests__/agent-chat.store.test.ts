@@ -62,6 +62,7 @@ const CONFIG = {
   },
   counts: {
     records: false,
+    ownRecords: false,
     routines: false,
     wiki: false,
     widgets: false,

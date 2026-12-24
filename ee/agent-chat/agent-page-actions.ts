@@ -12,6 +12,7 @@ type PageState = "empty" | "data";
 
 type AgentPageCapabilities = {
   canCreate?: boolean;
+  onlyExamples?: boolean;
 };
 
 export const WIKI_WEBSITE_SETUP_ACTION_ID = "first-wiki-page";
@@ -42,6 +43,8 @@ const PAGE_ACTION_IDS: Record<SupportedPage, Record<PageState, readonly string[]
     data: ["default-record-overview", "default-needs-attention", "default-tour"],
   },
 };
+
+const NEEDS_OWN_RECORDS = new Set(["next-actions", "default-needs-attention"]);
 
 const READ_ONLY_ACTION_IDS = ["explain", "relationships", "tour"] as const;
 
@@ -76,7 +79,11 @@ export function agentPageActions(
   const readOnly = readOnlyAgentPageActions(page, t);
   const writeGated = page === "dashboard" || page === "routines" || page === "wiki";
   if (writeGated && capabilities.canCreate === false) return readOnly;
-  return PAGE_ACTION_IDS[page][state].map((id) => suggestionAction(page, state, id, t));
+  return PAGE_ACTION_IDS[page][state].map((id) =>
+    capabilities.onlyExamples && NEEDS_OWN_RECORDS.has(id)
+      ? suggestionAction("default", "empty", "default-import", t)
+      : suggestionAction(page, state, id, t),
+  );
 }
 
 function readOnlyAgentPageActions(page: SupportedPage, t: AgentTranslator): AgentPageAction[] {

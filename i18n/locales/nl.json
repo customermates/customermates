@@ -998,6 +998,7 @@
     "prompt": "Lees {url}, koppel Customermates via {mcp} en richt het in voor mijn bedrijf. Gebruik mijn bestaande werkruimte als ik er al een heb.",
     "sidebarDismiss": "Verbergen",
     "stepAgent": "Koppel je AI-agent",
+    "stepContacts": "Voeg je contactpersonen toe",
     "stepInbox": "Koppel je inbox",
     "stepPlan": "Kies een abonnement"
   },
