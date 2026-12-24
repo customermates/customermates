@@ -1,68 +1,67 @@
+import type { Action } from "@/generated/prisma";
 import type { ConfigurationChange } from "@/features/records/configuration.schema";
 import type { CalculatedValue, RecordRef, RecordScalar } from "@/features/records/record-model.schema";
 import type { MutateRecordInput, RecordMutation } from "@/features/records/record-query.schema";
 
 import { randomUUID } from "node:crypto";
 
+import { PermissionService } from "@/core/base/permission.service";
+import { runWithTenant, runWithoutTenant } from "@/core/decorators/tenant-context";
+import { runInTransaction } from "@/core/decorators/transaction-runner";
+import { getWebhookPauseNotifier } from "@/core/di";
+import { PrismaBillingUsageRepo } from "@/features/billing-usage/prisma-billing-usage.repository";
+import { ApplyRecordConfigurationInteractor } from "@/features/records/apply-record-configuration.interactor";
+import { RecordConfigurationService } from "@/features/records/configuration.service";
+import { GetRecordInteractor } from "@/features/records/get-record.interactor";
+import { MutateRecordInteractor } from "@/features/records/mutate-record.interactor";
+import { PreviewRecordConfigurationInteractor } from "@/features/records/preview-record-configuration.interactor";
+import { RecordAccessPolicy } from "@/features/records/record-access";
+import { RecordCalculationService } from "@/features/records/record-calculation.service";
+import { RecordConfigurationWriter } from "@/features/records/record-configuration-writer";
+import { decodeRecordValue } from "@/features/records/record-storage";
+import { RecordTrashService } from "@/features/records/record-trash.service";
+import { RecordWriteService } from "@/features/records/record-write.service";
+import { PrismaUserRepo } from "@/features/user/prisma-user.repository";
+import { prisma } from "@/prisma/db";
 import { createMockUser } from "@/tests/helpers/mock-user";
+import { createTestRecordOperationService, createTestRecordRepo } from "@/tests/helpers/record-repository";
 
-import { agencyPlan } from "./setup-plan-fixtures";
+import { compileSetupRecordModel } from "../setup-model-compiler";
+import { SetupPlanSchema } from "../setup-plan.schema";
 import { SETUP_LABELS } from "./setup-harness";
+import { agencyPlan } from "./setup-plan-fixtures";
 
 type Fields = Array<[key: string, value: RecordScalar | null]>;
 type Link = { relationId: string; direction: "outgoing" | "incoming"; record: RecordRef };
+type Update = Omit<Extract<RecordMutation, { action: "update" }>, "action" | "ref" | "expectedVersion" | "fields">;
 
-/**
- * A workspace as the guided setup builds it, with offerings, deals and line items. Callers mock `@/env` and
- * `next-intl/server` the way the record database tests do.
- */
-export async function createLinePriceWorkspace(
-  adjust: (change: ConfigurationChange) => ConfigurationChange = (change) => change,
-) {
-  const { prisma } = await import("@/prisma/db");
-  const { runWithTenant, runWithoutTenant } = await import("@/core/decorators/tenant-context");
-  const { runInTransaction } = await import("@/core/decorators/transaction-runner");
-  const { PermissionService } = await import("@/core/base/permission.service");
-  const { createTestRecordOperationService, createTestRecordRepo } = await import("@/tests/helpers/record-repository");
-  const { PrismaUserRepo } = await import("@/features/user/prisma-user.repository");
-  const { PrismaBillingUsageRepo } = await import("@/features/billing-usage/prisma-billing-usage.repository");
-  const { RecordAccessPolicy } = await import("@/features/records/record-access");
-  const { RecordCalculationService } = await import("@/features/records/record-calculation.service");
-  const { RecordConfigurationService } = await import("@/features/records/configuration.service");
-  const { RecordConfigurationWriter } = await import("@/features/records/record-configuration-writer");
-  const { ApplyRecordConfigurationInteractor } = await import(
-    "@/features/records/apply-record-configuration.interactor"
-  );
-  const { PreviewRecordConfigurationInteractor } = await import(
-    "@/features/records/preview-record-configuration.interactor"
-  );
-  const { RecordWriteService } = await import("@/features/records/record-write.service");
-  const { RecordTrashService } = await import("@/features/records/record-trash.service");
-  const { MutateRecordInteractor } = await import("@/features/records/mutate-record.interactor");
-  const { decodeRecordValue } = await import("@/features/records/record-storage");
-  const { getWebhookPauseNotifier } = await import("@/core/di");
-  const { SetupPlanSchema } = await import("../setup-plan.schema");
-  const { compileSetupRecordModel } = await import("../setup-model-compiler");
-
-  const seed = await runWithoutTenant(async () => {
+async function seedCompany() {
+  return runWithoutTenant(async () => {
     const company = await prisma.company.create({ data: {} });
-    const role = await prisma.userRole.create({
-      data: { companyId: company.id, name: "Administrator", isSystemRole: true },
-    });
-    const user = await prisma.user.create({
-      data: {
-        companyId: company.id,
-        roleId: role.id,
-        firstName: "Ada",
-        lastName: "Owner",
-        email: `${randomUUID()}@example.test`,
-        status: "active",
-      },
-    });
-    return { company, role, user };
+    const user = async (name: string, isSystemRole: boolean) => {
+      const role = await prisma.userRole.create({ data: { companyId: company.id, name, isSystemRole } });
+      const row = await prisma.user.create({
+        data: {
+          companyId: company.id,
+          roleId: role.id,
+          firstName: name,
+          lastName: "Test",
+          email: `${randomUUID()}@example.test`,
+          status: "active",
+        },
+      });
+      return createMockUser({ ...row, role: { ...role, permissions: [] } });
+    };
+    return {
+      companyId: company.id,
+      admin: await user("Administrator", true),
+      member: await user("Member", false),
+    };
   });
-  const admin = createMockUser({ ...seed.user, role: { ...seed.role, permissions: [] } });
-  const run = <T>(fn: () => Promise<T>) => runWithTenant(admin, fn);
+}
+
+async function openCompany() {
+  const seed = await seedCompany();
   const repo = createTestRecordRepo();
   const policy = new RecordAccessPolicy(
     new PrismaUserRepo(new PermissionService(), new PrismaBillingUsageRepo()),
@@ -71,26 +70,37 @@ export async function createLinePriceWorkspace(
   const configurations = new RecordConfigurationService(repo);
   const calculations = new RecordCalculationService(repo);
   const background = { dispatch: () => Promise.resolve() };
-  const apply = new ApplyRecordConfigurationInteractor(
+  return {
+    ...seed,
     repo,
-    policy,
-    configurations,
-    new RecordConfigurationWriter(repo, calculations, getWebhookPauseNotifier()),
-    background,
-  );
-  const preview = new PreviewRecordConfigurationInteractor(repo, policy, configurations);
-  const mutate = new MutateRecordInteractor(
-    repo,
-    policy,
-    new RecordWriteService(repo, policy, calculations),
-    background,
-    new RecordTrashService(repo, calculations),
-  );
-  const worker = createTestRecordOperationService(repo, policy, configurations, getWebhookPauseNotifier());
+    run: <T>(fn: () => Promise<T>) => runWithTenant(seed.admin, fn),
+    read: new GetRecordInteractor(repo, policy),
+    preview: new PreviewRecordConfigurationInteractor(repo, policy, configurations),
+    apply: new ApplyRecordConfigurationInteractor(
+      repo,
+      policy,
+      configurations,
+      new RecordConfigurationWriter(repo, calculations, getWebhookPauseNotifier()),
+      background,
+    ),
+    mutate: new MutateRecordInteractor(
+      repo,
+      policy,
+      new RecordWriteService(repo, policy, calculations),
+      background,
+      new RecordTrashService(repo, calculations),
+    ),
+    worker: createTestRecordOperationService(repo, policy, configurations, getWebhookPauseNotifier()),
+  };
+}
 
+async function setUpWorkspace(adjust: (change: ConfigurationChange) => ConfigurationChange) {
+  const company = await openCompany();
+  const { run, repo, preview, apply, mutate, worker } = company;
+  const model = () => run(() => repo.getModel());
   const compiled = compileSetupRecordModel(SetupPlanSchema.parse(agencyPlan), {
     setupId: randomUUID(),
-    model: await run(() => repo.getModel()),
+    model: await model(),
     labels: SETUP_LABELS,
   });
   if (!compiled.ok) throw new Error(JSON.stringify(compiled.issues));
@@ -106,14 +116,16 @@ export async function createLinePriceWorkspace(
     if (!found) throw new Error(`Unknown reference ${reference}`);
     return found;
   };
-  const model = () => run(() => repo.getModel());
   const request = async (mutation: RecordMutation): Promise<MutateRecordInput> => ({
     expectedRevision: (await model()).revision,
     idempotencyKey: randomUUID(),
     mutation,
   });
-
-  const setupTypes = (await model()).types;
+  const change = async (operations: ConfigurationChange["operations"]): Promise<ConfigurationChange> => ({
+    expectedRevision: (await model()).revision,
+    idempotencyKey: randomUUID(),
+    operations,
+  });
   let staged = 0;
   const finish = async (result: { status: string; operationId?: string }) => {
     if (result.status !== "pending" || !result.operationId) return;
@@ -123,37 +135,55 @@ export async function createLinePriceWorkspace(
     const operation = await run(() => repo.getOperation(operationId));
     if (operation?.state !== "completed") throw new Error(`Operation ended as ${operation?.state}`);
   };
-  const send = async (mutation: RecordMutation) => {
-    const input = await request(mutation);
-    const result = await run(() => mutate.invoke(input));
-    if (!result.ok) throw new Error(JSON.stringify(result.error));
-    await finish(result.data);
-    return result.data;
+  return {
+    ...company,
+    id,
+    model,
+    request,
+    stagedWrites: () => staged,
+    send: async (mutation: RecordMutation) => {
+      const input = await request(mutation);
+      const result = await run(() => mutate.invoke(input));
+      if (!result.ok) throw new Error(JSON.stringify(result.error));
+      await finish(result.data);
+      return result.data;
+    },
+    issues: async (operations: ConfigurationChange["operations"]) => {
+      const input = await change(operations);
+      const result = await run(() => preview.invoke(input));
+      if (!result.ok) throw new Error(JSON.stringify(result.error));
+      return result.data.issues;
+    },
+    configure: async (operations: ConfigurationChange["operations"]) => {
+      const input = await change(operations);
+      const result = await run(() => apply.invoke(input));
+      if (!result.ok) throw new Error(JSON.stringify(result.error));
+      await finish(result.data);
+    },
   };
-  const issues = async (operations: ConfigurationChange["operations"]) => {
-    const change = { expectedRevision: (await model()).revision, idempotencyKey: randomUUID(), operations };
-    const result = await run(() => preview.invoke(change));
-    if (!result.ok) throw new Error(JSON.stringify(result.error));
-    return result.data.issues;
-  };
-  const configure = async (operations: ConfigurationChange["operations"]) => {
-    const change = { expectedRevision: (await model()).revision, idempotencyKey: randomUUID(), operations };
-    const result = await run(() => apply.invoke(change));
-    if (!result.ok) throw new Error(JSON.stringify(result.error));
-    await finish(result.data);
-  };
+}
 
+/**
+ * A workspace as the guided setup builds it, with offerings, deals and line items. Callers mock `@/env` and
+ * `next-intl/server` the way the record database tests do.
+ */
+export async function createLinePriceWorkspace(
+  adjust: (change: ConfigurationChange) => ConfigurationChange = (change) => change,
+) {
+  const workspace = await setUpWorkspace(adjust);
+  const { companyId, run, repo, id, model, send } = workspace;
+  const setupTypes = (await model()).types;
   const fieldsOf = (fields: Fields) => fields.map(([key, value]) => ({ fieldId: id(`$field.${key}`), value }));
   const nameField = (list: string) => {
     const field = setupTypes.find((type) => type.id === id(`$list.${list}`))?.primaryFieldId;
     if (!field) throw new Error(`No name field in ${list}`);
     return field;
   };
-  const creation = (list: string, fields: Fields = [], links: Link[] = []): RecordMutation => ({
-    action: "create",
+  const creation = (list: string, fields: Fields = [], links: Link[] = []) => ({
+    action: "create" as const,
     typeId: id(`$list.${list}`),
     fields: [
-      { fieldId: nameField(list), value: { kind: "text", value: `${list} ${randomUUID()}` } },
+      { fieldId: nameField(list), value: { kind: "text" as const, value: `${list} ${randomUUID()}` } },
       ...fieldsOf(fields),
     ],
     links,
@@ -173,7 +203,6 @@ export async function createLinePriceWorkspace(
     if (!row) throw new Error("Missing record");
     return row;
   };
-  const exists = async (ref: RecordRef) => (await run(() => repo.getRecordCompanyWide(ref))) !== null;
   const result = async (ref: RecordRef, key: string): Promise<CalculatedValue> => {
     const field = (await model()).fields.find((candidate) => candidate.id === id(`$field.${key}`));
     if (!field) throw new Error(`Unknown field ${key}`);
@@ -182,11 +211,9 @@ export async function createLinePriceWorkspace(
       field,
     );
   };
-  const amount = async (ref: RecordRef, key: string) => {
-    const value = await result(ref, key);
-    return value.state === "value" && value.value.kind === "decimal" ? Number(value.value.value) : value.state;
-  };
-  type Update = Omit<Extract<RecordMutation, { action: "update" }>, "action" | "ref" | "expectedVersion" | "fields">;
+  const shown = (value: CalculatedValue) =>
+    value.state === "value" && value.value.kind === "decimal" ? Number(value.value.value) : value.state;
+  const amount = async (ref: RecordRef, key: string) => shown(await result(ref, key));
   const changeOf = async (ref: RecordRef, fields: Fields, rest: Partial<Update> = {}): Promise<RecordMutation> => ({
     action: "update",
     ref,
@@ -199,29 +226,18 @@ export async function createLinePriceWorkspace(
 
   const euro = (value: string): RecordScalar => ({ kind: "decimal", value, currency: "EUR" });
   const number = (value: string): RecordScalar => ({ kind: "decimal", value, currency: null });
-  const offeringLink = (record: RecordRef): Link => ({
-    relationId: id("$rel.lineItemOffering"),
+  const outgoing = (relation: string, record: RecordRef): Link => ({
+    relationId: id(`$rel.${relation}`),
     direction: "outgoing",
     record,
   });
-  const dealLink = (record: RecordRef): Link => ({
-    relationId: id("$rel.lineItemDeal"),
-    direction: "outgoing",
-    record,
-  });
+  const offeringLink = (record: RecordRef) => outgoing("lineItemOffering", record);
+  const dealLink = (record: RecordRef) => outgoing("lineItemDeal", record);
+  const change = (action: "link" | "unlink", record: RecordRef) => ({ action, ...offeringLink(record) });
 
   return {
-    companyId: seed.company.id,
-    admin,
+    ...workspace,
     as: runWithTenant,
-    run,
-    repo,
-    id,
-    model,
-    request,
-    send,
-    issues,
-    configure,
     creation,
     created,
     create,
@@ -229,15 +245,26 @@ export async function createLinePriceWorkspace(
     nameField,
     update,
     stored,
-    exists,
+    exists: async (ref: RecordRef) => (await run(() => repo.getRecordCompanyWide(ref))) !== null,
     result,
     amount,
     euro,
     number,
     offeringLink,
     dealLink,
+    change,
     transaction: <T>(fn: () => Promise<T>) => run(() => runInTransaction(fn, { timeout: 120_000 })),
-    stagedWrites: () => staged,
+    grantMember: (list: string, actions: Action[]) => {
+      const roleId = workspace.member.roleId;
+      if (!roleId) throw new Error("The member has no role");
+      return run(() => runInTransaction(() => repo.setGrants(id(`$list.${list}`), [{ roleId, actions }])));
+    },
+    memberSees: async (ref: RecordRef, key: string) => {
+      const record = await runWithTenant(workspace.member, () => workspace.read.invoke(ref));
+      if (!record.ok) throw new Error(JSON.stringify(record.error));
+      const value = record.data.fields.find((field) => field.fieldId === id(`$field.${key}`))?.result;
+      return value ? shown(value) : null;
+    },
     offering: (price: string | null) => create("service", price === null ? [] : [["service.price", euro(price)]]),
     reprice: (offering: RecordRef, price: string) => update(offering, [["service.price", euro(price)]]),
     line: (deal: RecordRef, fields: Fields = [], offering?: RecordRef) =>
@@ -247,14 +274,11 @@ export async function createLinePriceWorkspace(
         [dealLink(deal), ...(offering ? [offeringLink(offering)] : [])],
       ),
     swap: (from: RecordRef | null, to: RecordRef) => ({
-      linkChanges: [
-        ...(from ? [{ action: "unlink" as const, ...offeringLink(from) }] : []),
-        { action: "link" as const, ...offeringLink(to) },
-      ],
+      linkChanges: [...(from ? [change("unlink", from)] : []), change("link", to)],
     }),
     unitPrice: (line: RecordRef) => amount(line, "lineItem.effectivePrice"),
     dealValue: (deal: RecordRef) => amount(deal, "deal.value"),
-    cleanup: () => runWithoutTenant(() => prisma.company.deleteMany({ where: { id: seed.company.id } })),
+    cleanup: () => runWithoutTenant(() => prisma.company.deleteMany({ where: { id: companyId } })),
   };
 }
 

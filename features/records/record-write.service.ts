@@ -474,7 +474,7 @@ export class RecordWriteService {
     const changedFields = new Set<string>();
     const captures = new Map<string, Set<string>>();
     const assigned = new Map<string, Set<string>>();
-    const unlinked = new Set<string>();
+    const linkStates = new Map<string, CalculationLinkChange & { before: boolean; after: boolean }>();
     const deleted = new Set<string>();
     const fresh = new Set<string>();
     const addressIssues: FieldAddressIssues[] = [];
@@ -551,11 +551,12 @@ export class RecordWriteService {
       const existing = await this.records.linkedRecordsCompanyWide(source, relationId, "outgoing", limit + 1);
       const contains = existing.some((ref) => recordReferenceKey(ref) === recordReferenceKey(target));
       const linkKey = [relationId, recordReferenceKey(source), recordReferenceKey(target)].join(":");
+      const before = linkStates.get(linkKey)?.before ?? contains;
+      linkStates.set(linkKey, { relationId, source, target, before, after: !remove });
       if (remove) {
         if (contains) {
           await this.records.unlink(relationId, source, target);
           links.push({ relationId, source, target });
-          unlinked.add(linkKey);
         }
       } else if (!contains) {
         if (relation.sourceCardinality === "one" && existing.length)
@@ -567,10 +568,6 @@ export class RecordWriteService {
           reject(CustomErrorCode.recordRelationConflict, "conflict");
         await this.records.link(relationId, source, target);
         links.push({ relationId, source, target });
-        if (!unlinked.has(linkKey)) {
-          captureLinked(source, relationId, "outgoing");
-          captureLinked(target, relationId, "incoming");
-        }
       }
       addSeed(source, false);
       addSeed(target, false);
@@ -827,6 +824,11 @@ export class RecordWriteService {
         );
       }
     } else await link(mutation.relationId, mutation.source, mutation.target, mutation.action === "unlink");
+    for (const { relationId, source, target, before, after } of linkStates.values()) {
+      if (before || !after) continue;
+      captureLinked(source, relationId, "outgoing");
+      captureLinked(target, relationId, "incoming");
+    }
 
     const recalculated = options.skipCalculations
       ? { complete: true, changed: [] }
