@@ -17,7 +17,7 @@ import { classifyAttachment, PREVIEW_KIND_LABEL } from "@/ee/messaging/attachmen
 import { getProviderIcon } from "@/ee/messaging/provider-icon";
 import { participantAvatar, isUnipileUnsupportedBody, messageSenderName } from "@/ee/messaging/thread-display";
 
-import { messagePreview } from "../message-preview";
+import { messagePreview } from "@/features/messaging/message-preview";
 import {
   auditCategory,
   IdentityAvatar,

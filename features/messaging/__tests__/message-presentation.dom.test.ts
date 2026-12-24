@@ -83,8 +83,8 @@ vi.mock("@/components/ui/tooltip", () => ({
   TooltipTrigger: ({ children }: { children: ReactNode }) => children,
   TooltipContent: () => null,
 }));
-vi.mock("../activities/audit-detail", () => ({ AuditDetail: () => null }));
-vi.mock("../activities/activities-row", () => ({
+vi.mock("@/components/activities/audit-detail", () => ({ AuditDetail: () => null }));
+vi.mock("@/components/activities/activities-row", () => ({
   DetailHeader: ({ title }: { title: string }) => createElement("h2", {}, title),
   IdentityAvatar: () => null,
   TypeBadge: () => null,
@@ -95,7 +95,7 @@ vi.mock("@/app/[locale]/(protected)/w/[workspace]/inbox/components/message-attac
 
 import { MessageItem } from "@/app/[locale]/(protected)/w/[workspace]/inbox/components/message-item";
 import { EmailMessageHeader } from "@/app/[locale]/(protected)/w/[workspace]/inbox/components/email-message-header";
-import { MessageDetail, TimelineDetailModal } from "../activities/activities-detail-modal";
+import { MessageDetail, TimelineDetailModal } from "@/components/activities/activities-detail-modal";
 import { hasLoadableRemoteImages, MessageBody } from "../message-body";
 import { MessageSurface } from "../message-surface";
 import { defaultEmailSettings } from "@/ee/messaging/email-settings";

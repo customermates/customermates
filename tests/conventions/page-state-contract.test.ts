@@ -64,7 +64,7 @@ const pureSkeletons = [
   "app/[locale]/(protected)/w/[workspace]/dashboard/components/dashboard-page-skeleton.tsx",
   "app/[locale]/(protected)/w/[workspace]/dashboard/components/widget-skeletons.tsx",
   "app/[locale]/(protected)/w/[workspace]/inbox/components/inbox-page-skeleton.tsx",
-  "features/messaging/activities/activity-timeline-skeleton.tsx",
+  "components/activities/activity-timeline-skeleton.tsx",
 ] as const;
 
 const featureSkeletons = [

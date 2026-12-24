@@ -73,7 +73,7 @@ import { getProviderIcon } from "@/ee/messaging/provider-icon";
 import { OPERATOR_AUDIT_SOURCE } from "@/ee/operator/operator-lists.schema";
 import { AD_PROVIDER_ORDER, adProviderDisplayName } from "@/core/acquisition/ad-provider-registry";
 import { DomainEvent } from "@/features/event/domain-events";
-import { useActivityQuery } from "@/features/messaging/activities/activity-query-context";
+import { useActivityQuery } from "@/components/activities/activity-query-context";
 import { eventLabel } from "@/features/event/event-label";
 import { actionData } from "@/core/utils/action-data";
 import { memberName } from "@/core/utils/member-name";

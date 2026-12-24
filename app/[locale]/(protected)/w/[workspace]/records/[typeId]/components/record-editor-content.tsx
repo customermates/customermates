@@ -26,7 +26,7 @@ import { RecordDetailChipRow } from "./record-detail-chip-row";
 import { RecordEditorActions, RecordHeaderActions, RecordPageActions } from "./record-editor-actions";
 import { EntityDetailPanels, type EntityDetailPanelLayout } from "@/components/entity-detail/entity-detail-panels";
 import { useRecordEditorDeletion } from "./use-record-deletion";
-import { RecordActivitiesPanel } from "@/features/messaging/activities/record-activities-panel";
+import { RecordActivitiesPanel } from "@/components/activities/record-activities-panel";
 import { recordDisplayName } from "@/features/records/record-display-name";
 
 const RecordEditorRecovery = observer(function RecordEditorRecovery({ store }: { store: RecordEditorStore }) {

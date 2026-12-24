@@ -27,7 +27,7 @@ vi.mock("../../utils/toast-zod-error-tree", () => ({ toastZodErrorTree }));
 
 import { ALL_VIEW_KEY, SURFACE } from "@/core/data-view/data-view-keys";
 import { FilterOperatorKey, ViewMode } from "../base-query-builder";
-import { RecordActivityViewsStore } from "@/features/messaging/activities/record-activity-views.store";
+import { RecordActivityViewsStore } from "@/components/activities/record-activity-views.store";
 import {
   forgetOtherViewQueryDrafts,
   rememberViewProposal,

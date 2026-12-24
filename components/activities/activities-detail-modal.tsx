@@ -22,7 +22,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { AppModal, type AppModalActions } from "@/components/modal/app-modal";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
-import { EmailFrame } from "../email-frame";
+import { EmailFrame } from "@/features/messaging/email-frame";
 import { Button } from "@/components/ui/button";
 import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { participantAvatar, messageSenderName } from "@/ee/messaging/thread-display";
@@ -32,8 +32,8 @@ import { AuditDetail } from "./audit-detail";
 import { RecordAuditDetail } from "./record-audit-detail";
 import { calendarEventTitle } from "./activity-labels";
 import { DetailHeader, IdentityAvatar, TypeBadge } from "./activities-row";
-import { hasLoadableRemoteImages, MessageBody } from "../message-body";
-import { MessageSurface } from "../message-surface";
+import { hasLoadableRemoteImages, MessageBody } from "@/features/messaging/message-body";
+import { MessageSurface } from "@/features/messaging/message-surface";
 import { eventLabel } from "@/features/event/event-label";
 
 const RESPONSE_LABEL_KEYS: Record<string, string> = {

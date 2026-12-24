@@ -94,7 +94,7 @@ vi.mock("@/components/data-view/views/view-picker", () => ({
 vi.mock("@/app/components/agent-chat/agent-chat", () => ({
   AgentChat: () => "agent-chat",
 }));
-vi.mock("@/features/messaging/activities/activities-detail-modal", () => ({
+vi.mock("@/components/activities/activities-detail-modal", () => ({
   TimelineDetailModal: () => "timeline-detail-modal",
 }));
 vi.mock("@/app/components/workspaces/create-workspace-modal", () => ({
