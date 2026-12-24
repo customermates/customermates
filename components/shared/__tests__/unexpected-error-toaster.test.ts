@@ -24,6 +24,7 @@ vi.mock("@/components/shared/app-link", () => ({
 }));
 
 import { UnexpectedErrorToaster } from "../unexpected-error-toaster";
+import { watchLeavingPage } from "@/core/browser/leaving-page";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 
 let root: ReactRoot | undefined;
@@ -122,5 +123,35 @@ describe("UnexpectedErrorToaster demo warning", () => {
     (info.mock.calls[0]?.[1] as { action: { onClick: () => void } }).action.onClick();
     expect(reload).toHaveBeenCalledOnce();
     expect(captureException).not.toHaveBeenCalled();
+  });
+});
+
+describe("UnexpectedErrorToaster while the page is being left", () => {
+  const cutOff = new TypeError("Load failed");
+  const waysToTheToaster = {
+    reported: () => reportApplicationError(cutOff),
+    unhandled: () =>
+      window.dispatchEvent(Object.assign(new Event("unhandledrejection"), { reason: cutOff }) as PromiseRejectionEvent),
+  };
+  let stopWatching: () => void;
+
+  beforeEach(() => {
+    stopWatching = watchLeavingPage();
+    container = document.createElement("div");
+    document.body.append(container);
+    root = createRoot(container);
+    act(() => root?.render(createElement(UnexpectedErrorToaster)));
+  });
+
+  afterEach(() => stopWatching());
+
+  it.each(Object.entries(waysToTheToaster))("keeps quiet about a request that was cut off, %s", (_way, fail) => {
+    window.dispatchEvent(new Event("beforeunload"));
+    fail();
+    expect(warning).not.toHaveBeenCalled();
+
+    window.dispatchEvent(new Event("pointerdown"));
+    fail();
+    expect(warning).toHaveBeenCalledExactlyOnceWith("ErrorCard.transportInterrupted");
   });
 });

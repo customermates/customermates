@@ -12,6 +12,7 @@ import { clickHydrated, expectHydrated } from "./workspace-switching";
 import { completeSetupStepInDatabase, openQuestionsOfNewWorkspace } from "./workspace-setup";
 import { openOnboardingAsNewLogin } from "./onboarding-login";
 import { secondUser } from "./second-user";
+import { leaveOnASlowLine } from "./slow-line";
 import { appPath, appUrlPattern, workspaceSlugOf } from "./app-paths";
 
 cloudOnly("The guided workspace setup runs in the cloud only");
@@ -320,6 +321,26 @@ test("starting empty as a team shows the invitations first", async ({ page, data
   await expect(heading(page, steps.channel.title)).toBeVisible();
   await clickHydrated(page.locator("#onboarding-channel-skip"));
   await expect(page).toHaveURL(appUrlPattern(await workspaceSlugOf(database, companyId), "/dashboard$"));
+  await dashboardLoaded(page);
+  expect(errors).toEqual([]);
+});
+
+test("after the last step on a slow line the setup stays until the workspace is there", async ({
+  page,
+  database,
+  workspace,
+}) => {
+  const errors = collectPageErrors(page);
+  const companyId = await openWorkspaceWithTeam(page, database, workspace, uniqueWorkspaceName("Slow Line"), "solo");
+  await startEmpty(page);
+  await expect(heading(page, steps.channel.title)).toBeVisible();
+  const expectOldPageStayed = await leaveOnASlowLine(page, {
+    file: "app/[locale]/(protected)/onboarding/wizard/actions.ts",
+    name: "completeOnboardingWizardAction",
+  });
+  await clickHydrated(page.locator("#onboarding-channel-skip"));
+  await expect(page).toHaveURL(appUrlPattern(await workspaceSlugOf(database, companyId), "/dashboard$"));
+  await expectOldPageStayed();
   await dashboardLoaded(page);
   expect(errors).toEqual([]);
 });

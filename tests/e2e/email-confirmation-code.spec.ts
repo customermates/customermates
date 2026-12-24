@@ -7,6 +7,7 @@ import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { expect, test } from "./fixtures";
 import { openOnboardingAsNewLogin } from "./onboarding-login";
 import { submitSignUpForm } from "./sign-up-form";
+import { leaveOnASlowLine } from "./slow-line";
 import { sentEmailsTo } from "./transactional-mail";
 import { anonymous } from "./view-sharing-helpers";
 import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
@@ -101,6 +102,27 @@ test.describe("email confirmation code", () => {
       await continueToTheWizard(page);
       expect(await isVerified(database, owner.email)).toBe(true);
       expect(await hasSession(page)).toBe(true);
+      expect(owner.errors).toEqual([]);
+    } finally {
+      await owner.close();
+    }
+  });
+
+  test("after the right code on a slow line its page stays until the next one is there", async ({
+    browser,
+  }, testInfo) => {
+    test.setTimeout(120_000);
+    const owner = await signUpWithPassword(browser, testInfo, "code-slow-line");
+    try {
+      const { page } = owner;
+      const right = await mailedCode(owner.email);
+      const expectOldPageStayed = await leaveOnASlowLine(page, {
+        file: "app/[locale]/(public)/auth/actions.ts",
+        name: "verifyEmailCodeAction",
+      });
+      await enterCode(page, right);
+      await continueToTheWizard(page);
+      await expectOldPageStayed();
       expect(owner.errors).toEqual([]);
     } finally {
       await owner.close();

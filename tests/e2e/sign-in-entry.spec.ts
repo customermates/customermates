@@ -11,6 +11,7 @@ import polishMessages from "../../i18n/locales/pl.json" with { type: "json" };
 import { appPath, appUrlPattern, companyPath, publicPath, publicUrlPattern, recordRedirects } from "./app-paths";
 import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
+import { leaveOnASlowLine } from "./slow-line";
 import { emailLinks, sentEmailsTo } from "./transactional-mail";
 import { anonymous } from "./view-sharing-helpers";
 import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
@@ -181,6 +182,31 @@ test("signing in from a link to a protected page returns to that page", async ({
     await submitPassword(page, email, password, englishMessages.SignInForm.signInCta);
     await expect(page).toHaveURL(/\/automations/);
     await page.waitForLoadState("domcontentloaded");
+    expect(visitor.errors).toEqual([]);
+  } finally {
+    await visitor.close();
+  }
+});
+
+test("after signing in on a slow line the sign-in page stays until the app is there", async ({
+  browser,
+  database,
+  workspace,
+}, testInfo) => {
+  const email = await loginEmail(database, workspace.authUserId);
+  const password = await seedPassword(database, workspace.authUserId);
+
+  const visitor = await anonymous(browser, testInfo);
+  try {
+    const { page } = visitor;
+    await page.goto(publicPath("/auth/signin"));
+    const expectOldPageStayed = await leaveOnASlowLine(page, {
+      file: "app/[locale]/(public)/auth/actions.ts",
+      name: "signInWithEmailAction",
+    });
+    await submitPassword(page, email, password, englishMessages.SignInForm.signInCta);
+    await expect(page).toHaveURL(appUrlPattern(workspace.slug, "/dashboard$"));
+    await expectOldPageStayed();
     expect(visitor.errors).toEqual([]);
   } finally {
     await visitor.close();

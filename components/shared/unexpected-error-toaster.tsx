@@ -5,6 +5,7 @@ import { toast, type ExternalToast } from "sonner";
 import { useTranslations } from "next-intl";
 
 import { AppLink } from "@/components/shared/app-link";
+import { isLeavingPage } from "@/core/browser/leaving-page";
 import { registerApplicationErrorHandler, isDemoEnvironment } from "@/core/errors/report-application-error";
 import { hasWorkspaceChanged, notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { isClientTransportError } from "@/core/errors/client-transport-error";
@@ -42,7 +43,7 @@ function useApplicationErrorHandler(): (error: unknown, options?: ExternalToast)
         return;
       }
       if (isClientTransportError(error)) {
-        toast.warning(t("ErrorCard.transportInterrupted"), ...(options ? [options] : []));
+        if (!isLeavingPage()) toast.warning(t("ErrorCard.transportInterrupted"), ...(options ? [options] : []));
         return;
       }
       if (isDemoEnvironment()) {
@@ -68,39 +69,23 @@ export function UnexpectedErrorToaster() {
   const handleApplicationError = useApplicationErrorHandler();
 
   useEffect(() => {
-    let navigatingAway = false;
-    const markNavigating = () => {
-      navigatingAway = true;
-    };
-    const clearNavigating = () => {
-      navigatingAway = false;
-    };
-
     function handlePromise(e: PromiseRejectionEvent) {
-      if (navigatingAway) return;
-      handleApplicationError(e.reason);
+      if (!isLeavingPage()) handleApplicationError(e.reason);
     }
 
     function handleErrorEvent(e: ErrorEvent) {
-      if (navigatingAway) return;
-      handleApplicationError(e.error || e.message);
+      if (!isLeavingPage()) handleApplicationError(e.error || e.message);
     }
 
     const unregister = registerApplicationErrorHandler(handleApplicationError);
 
     window.addEventListener("unhandledrejection", handlePromise);
     window.addEventListener("error", handleErrorEvent);
-    window.addEventListener("beforeunload", markNavigating);
-    window.addEventListener("pagehide", markNavigating);
-    window.addEventListener("pageshow", clearNavigating);
 
     return () => {
       unregister();
       window.removeEventListener("unhandledrejection", handlePromise);
       window.removeEventListener("error", handleErrorEvent);
-      window.removeEventListener("beforeunload", markNavigating);
-      window.removeEventListener("pagehide", markNavigating);
-      window.removeEventListener("pageshow", clearNavigating);
     };
   }, [handleApplicationError]);
 

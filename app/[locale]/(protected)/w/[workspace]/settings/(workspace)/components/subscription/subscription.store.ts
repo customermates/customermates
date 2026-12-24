@@ -12,6 +12,7 @@ import {
   getSubscriptionAction,
   getBillingPortalUrlAction,
 } from "../../actions";
+import { leavePage } from "@/core/browser/leaving-page";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 
@@ -54,7 +55,7 @@ export class SubscriptionStore extends BaseStore {
         await this.reloadSubscription();
         return;
       }
-      window.location.assign(res.data.url);
+      leavePage(res.data.url);
     });
   };
 
@@ -76,7 +77,7 @@ export class SubscriptionStore extends BaseStore {
         toastZodErrorTree(res.error);
         return;
       }
-      window.location.assign(res.data.url);
+      leavePage(res.data.url);
     });
   };
 

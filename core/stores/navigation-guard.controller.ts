@@ -2,6 +2,8 @@ import { makeObservable, observable, computed, action, when, type IReactionDispo
 
 import type { BaseFormStore } from "../base/base-form.store";
 
+import { leavePage } from "../browser/leaving-page";
+
 export type NavigationGuardState = Pick<
   BaseFormStore,
   "withUnsavedChangesGuard" | "hasUnsavedChanges" | "isLoading"
@@ -98,7 +100,7 @@ export class NavigationGuardController {
   navigateDocument = (href: string): void => {
     this.leavingDocument.set(true);
     this.pendingNavigation = null;
-    window.location.assign(href);
+    leavePage(href);
   };
 
   requestRouteRefreshWhenSafe = (refresh: () => void): void => {

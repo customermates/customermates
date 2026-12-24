@@ -6,6 +6,7 @@ import { latin } from "./fonts";
 import { useEffect, useState } from "react";
 
 import { ErrorPageView } from "@/components/shared/error-page-view";
+import { useNextPage } from "@/core/browser/leaving-page";
 import { captureError } from "@/core/errors/client-reporter";
 import { errorReportingEnabled } from "@/core/errors/reporting-provider";
 import { defaultGlobalErrorFallback, globalErrorFallback } from "@/i18n/global-error-copy";
@@ -16,6 +17,7 @@ type Props = {
 };
 
 export default function GlobalError({ error, reset }: Props) {
+  useNextPage();
   const [fallback, setFallback] = useState(defaultGlobalErrorFallback);
 
   useEffect(() => setFallback(globalErrorFallback()), []);

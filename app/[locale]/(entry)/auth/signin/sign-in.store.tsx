@@ -16,6 +16,7 @@ import {
   signInWithEmailAction,
 } from "@/app/[locale]/(public)/auth/actions";
 import { BaseFormStore } from "@/core/base/base-form.store";
+import { leavePage } from "@/core/browser/leaving-page";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { onboardingIntentFromPath, pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
@@ -101,7 +102,7 @@ export class SignInStore extends BaseFormStore<EmailSignInData> {
       const res = await signInWithEmailAction(toJS(this.form));
 
       if (res.ok) {
-        window.location.assign(res.data.url);
+        leavePage(res.data.url);
         isNavigating = true;
       } else this.setError(res.error);
     } finally {

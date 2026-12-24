@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useLocale } from "next-intl";
 
+import { leavePage } from "@/core/browser/leaving-page";
 import { appLocaleCookieUpdate, appLocaleReconciliationTarget, browserAppLocale } from "@/i18n/locale-preference";
 import { usePathname, useWorkspaceSlug } from "@/i18n/navigation";
 import { withWorkspaceHref } from "@/core/navigation/workspace-paths";
@@ -31,7 +32,7 @@ export function AppLocalePreferenceSync({ displayLanguage }: Props) {
     if (target) {
       const targetUrl = new URL(window.location.href);
       targetUrl.pathname = target;
-      window.location.replace(targetUrl);
+      leavePage(targetUrl, { replace: true });
     }
   }, [currentLocale, displayLanguage, pathname]);
 
