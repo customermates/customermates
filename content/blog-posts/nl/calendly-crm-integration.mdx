@@ -100,7 +100,7 @@ Dit werkt in elk Customermates-abonnement en op een zelf gehoste installatie. Je
 
 <Steps>
 <Step title="Maak een API-sleutel aan">
-Open in Customermates **Instellingen › API-sleutels & connectoren**, klik op **Nieuwe API-sleutel** en kies **Standaard API-sleutel**. De sleutel werkt met jouw rechten. Bewaar hem in n8n als Header Auth-credential met de headernaam `x-api-key`. Zie [API-sleutels](/docs/api-keys).
+Open in Customermates **Instellingen › Koppelingen**, klik op **Nieuwe API-sleutel** en kies **Standaard API-sleutel**. De sleutel werkt met jouw rechten. Bewaar hem in n8n als Header Auth-credential met de headernaam `x-api-key`. Zie [API-sleutels](/docs/api-keys).
 </Step>
 <Step title="Bereid de dealvelden voor">
 Open Deals in het **Datamodel** en voeg een optie "Gesprek ingepland" en een optie "Geannuleerd" toe aan het veld **Fase**, dat een veld van het type **Enkele keuze** is. Voeg een veld **Datum en tijd** "Afspraak" toe, een veld **Enkele keuze** "Leadbron" met één optie per afspraaktype en een veld **Tekst** "Calendly-boeking". `POST /api/v1/model/discover` vindt de type-ID's van Contactpersonen en Deals, en `POST /api/v1/model/read` geeft de schemarevisie en de ID's van velden, opties en relaties die de API verwacht. Die ID's blijven geldig wanneer iemand een lijst of veld hernoemt.
@@ -123,7 +123,7 @@ Customermates blokkeert geen tweede contactpersoon met hetzelfde adres, omdat é
 
 ### Route 2: de agenda, bij Pro en hoger in Customermates Cloud
 
-Staat Calendly ingesteld om **Calendar Invitations** te versturen, dan maakt de Google- of Outlook-agenda van de host de afspraak aan en voegt hij de genodigde toe als gast. Koppel diezelfde account in Customermates onder **Instellingen › Kanalen & agenda's** met **Kanaal koppelen**, en de afspraak komt binnen zonder workflowtool. Agenda-afspraken verschijnen in een [activiteitentijdlijn](/docs/app-dashboard), en op het record van een contactpersoon van wie het e-mailadres overeenkomt met een gast. Customermates leest de agenda alleen. Het boekt of wijzigt nooit afspraken. Hoe een gekoppelde mailbox werkt, staat in de gids over [Gmail CRM-integratie](/blog/gmail-crm-integration).
+Staat Calendly ingesteld om **Calendar Invitations** te versturen, dan maakt de Google- of Outlook-agenda van de host de afspraak aan en voegt hij de genodigde toe als gast. Koppel diezelfde account in Customermates onder **Instellingen › Koppelingen** met **Account koppelen**, en de afspraak komt binnen zonder workflowtool. Agenda-afspraken verschijnen in een [activiteitentijdlijn](/docs/app-dashboard), en op het record van een contactpersoon van wie het e-mailadres overeenkomt met een gast. Customermates leest de agenda alleen. Het boekt of wijzigt nooit afspraken. Hoe een gekoppelde mailbox werkt, staat in de gids over [Gmail CRM-integratie](/blog/gmail-crm-integration).
 
 Om boekingen om te zetten in records kan een routine de agenda doorzoeken. Routines draaien alleen in Customermates Cloud en gebruiken gehoste AI-credits uit het maandtegoed van de eigenaar. Kies **Volgens schema**, stel **Herhaalt** in op **Elk uur** en geef haar instructies zoals deze:
 

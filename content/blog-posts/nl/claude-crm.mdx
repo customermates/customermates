@@ -126,7 +126,7 @@ De stappen zijn hetzelfde voor elk CRM met een remote MCP-server; de gerangschik
 
 ### Claude Code, ook voor Pipedrive
 
-Claude Code voegt remote MCP-servers toe vanuit de terminal. Maak voor Customermates een sleutel onder **Instellingen › API-sleutels & connectoren** (**Nieuwe API-sleutel**, dan **Standaard API-sleutel**; de sleutel wordt één keer getoond) en voer uit:
+Claude Code voegt remote MCP-servers toe vanuit de terminal. Maak voor Customermates een sleutel onder **Instellingen › Koppelingen** (**Nieuwe API-sleutel**, dan **Standaard API-sleutel**; de sleutel wordt één keer getoond) en voer uit:
 
 ```bash
 claude mcp add --transport http customermates https://<your-customermates-address>/api/v1/mcp \
@@ -147,7 +147,7 @@ Customermates koppelt als custom connector, en dat werkt in elk Claude-abonnemen
 
 <Steps>
   <Step title="Kopieer de URL">
-    Open in Customermates **Instellingen › API-sleutels & connectoren**, klik op **Nieuwe API-sleutel**, kies **Claude** onder **Snelle koppelingen** en dan **Claude-account**. Het venster toont de URL met een kopieerknop. Koppelen vraagt **Leestoegang Alle** op de rij **API en webhooks** van je rol, zoals ook de pagina over [API-sleutels](/docs/api-keys) beschrijft; de ingebouwde Admin-rol heeft die.
+    Open in Customermates **Instellingen › Koppelingen**, klik op **Nieuwe API-sleutel**, kies **Claude** onder **Snelle koppelingen** en dan **Claude-account**. Het venster toont de URL met een kopieerknop. Koppelen vraagt **Leestoegang Alle** op de rij **API en webhooks** van je rol, zoals ook de pagina over [API-sleutels](/docs/api-keys) beschrijft; de ingebouwde Admin-rol heeft die.
   </Step>
   <Step title="Voeg de connector toe in Claude">
     Open **Customize › Connectors**, klik op **+**, kies **Add custom connector**, geef hem een naam en plak de URL. Laat de authenticatie op OAuth staan: er is geen sleutel om te kopiëren. De knop **Toevoegen aan Claude** in hetzelfde venster opent het formulier van Claude met de URL al ingevuld (alleen Claude web en Team).

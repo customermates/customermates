@@ -115,8 +115,8 @@ Dit is de test van elke CRM-inrichting: iemand schrijft "wat bewaar je over mij?
   <Step title="Leg het verzoek vast en bevestig wie vraagt">Noteer de datum waarop je het ontving: de termijn van één maand uit art. 12 lid 3 begint dan. Bevestig de identiteit in verhouding tot de gegevens, zonder meer te verzamelen dan daarvoor nodig is.</Step>
   <Step title="Vind elk record">Druk op Cmd of Ctrl en K. Globaal zoeken doorzoekt elke lijst die je kunt lezen en vindt een contactpersoon via elk e-mailadres of telefoonnummer in diens Contactgegevens; zoek ook op de naam, en open gekoppelde organisaties en deals. Gesprekken vallen niet onder deze zoekopdracht: de Inbox, beschikbaar vanaf Pro met een gekoppeld account, heeft een eigen zoekfunctie.</Step>
   <Step title="Verzamel de gegevens">Filter elke lijst op de persoon en kies dan Exporteren als Excel of Exporteren als JSON bij Meer acties. De export bevat wat de lijst met je filters toont, tot 5.000 records, en alleen velden die je rol kan lezen. Customermates heeft geen export van een heel account, dus herhaal dit per lijst waarin de persoon voorkomt, en voeg toe wat in je e-mail, spreadsheets en andere tools staat.</Step>
-  <Step title="Corrigeer wat niet klopt">Bewerk de waarde ter plekke. Dat beantwoordt een verzoek tot rectificatie onder art. 16; het Activiteitenlog registreert de wijziging met de vorige waarde, wie haar maakte en wanneer.</Step>
-  <Step title="Wis en controleer dan de kopieën">Verwijderen verplaatst het record naar de Prullenbak en uit lijsten, zoeken, widgets en exports. Open de Prullenbak en kies Permanent verwijderen om het nu te wissen, waarbij ook de veldwaarden van het record uit de geschiedenis verdwijnen; anders verdwijnt het na 30 dagen vanzelf. Berichten in een gekoppelde inbox zijn kopieën van berichten in je e-mail- of berichtenaccount, dus het origineel vraagt om dezelfde beslissing. Vraag hoe je aanbieder met back-ups omgaat: de verwerkersovereenkomst van Customermates noemt hooguit 90 dagen voor de verwijderingen die ze dekt (sectie 11).</Step>
+  <Step title="Corrigeer wat niet klopt">Bewerk de waarde ter plekke. Dat beantwoordt een verzoek tot rectificatie onder art. 16; het Auditlog registreert de wijziging met de vorige waarde, wie haar maakte en wanneer.</Step>
+  <Step title="Wis en controleer dan de kopieën">Verwijderen verplaatst het record naar de Prullenbak en uit lijsten, zoeken, widgets en exports. Open de Prullenbak en kies Definitief verwijderen om het nu te wissen, waarbij ook de veldwaarden van het record uit de geschiedenis verdwijnen; anders verdwijnt het na 30 dagen vanzelf. Berichten in een gekoppelde inbox zijn kopieën van berichten in je e-mail- of berichtenaccount, dus het origineel vraagt om dezelfde beslissing. Vraag hoe je aanbieder met back-ups omgaat: de verwerkersovereenkomst van Customermates noemt hooguit 90 dagen voor de verwijderingen die ze dekt (sectie 11).</Step>
   <Step title="Antwoord en leg vast wat je deed">Antwoord binnen de maand en bewaar een notitie van het verzoek, de beslissing en de datum, zodat je het later kunt aantonen (art. 5 lid 2). Voeg bij een bezwaar tegen marketing (art. 21 lid 3) een veld Ja of nee toe, zoals Bezwaar tegen marketing, en laat die records weg uit elke mailinglijst.</Step>
 </Steps>
 
@@ -149,14 +149,14 @@ Geboden, volgens de productdocumentatie en de juridische pagina's:
 - de [verwerkersovereenkomst](/dpa) en de [lijst met subverwerkers](/subprocessors) voor de beheerde cloud, met het hierboven beschreven wijzigingsproces;
 - rollen per lijst, een deactiveringsschakelaar voor leden en scheiding van tenants per bedrijfsaccount;
 - globaal zoeken op e-mailadres of telefoonnummer, correctie ter plekke, export naar Excel en JSON per lijst en een Prullenbak met permanent verwijderen;
-- een Activiteitenlog voor wijzigingen aan CRM-records en werkruimteconfiguratie, leesbaar voor rollen die toegang hebben; en
+- een Auditlog voor wijzigingen aan CRM-records en werkruimteconfiguratie, leesbaar voor rollen die toegang hebben; en
 - een Community Edition onder de Sustainable Use License (source-available) die je kunt [zelf hosten](/features/self-hosted).
 
 Niet geboden, dus vraag er elders naar als je het nodig hebt:
 
 - Customermates heeft geen nalevingscertificering en geen contractuele garantie dat alle gegevens in één regio blijven;
 - het heeft geen machtigingen op veldniveau en geen export van een heel account in één stap;
-- het Activiteitenlog dekt geen aanmeldingen, API-sleutels of inboxinhoud en heeft geen exportknop.
+- het Auditlog dekt geen aanmeldingen, API-sleutels of inboxinhoud en heeft geen exportknop.
 
 Zelf hosten verandert wie verantwoordelijk is. De Community Edition draait met Docker en PostgreSQL op je eigen infrastructuur, en de verwerkersovereenkomst dekt alleen de beheerde dienst: jij kiest de hosting en de aanbieders en je hebt je eigen art. 28-contracten en doorgiftewaarborgen. TLS en versleuteling in rust moet je zelf instellen. Zelf hosten gebruikt de functies van Starter, zonder de inbox en zonder Mate, en het is niet air-gapped: de eerste adresinvoer voor een land downloadt het openbare postcodebestand van dat land van GeoNames, tenzij je `POSTAL_CODE_DATA_URL` op `off` of op een mirror zet. De [gids voor zelf hosten](/docs/self-hosting) bevat de details en de [pagina over zelf gehost CRM en de licentie](/features/self-hosted) legt de licentiegrens uit.
 
