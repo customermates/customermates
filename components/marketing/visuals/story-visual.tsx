@@ -249,7 +249,7 @@ function RecordAnchor({
 
   return (
     <div
-      className="relative product-card rounded-card p-[8%]"
+      className="relative product-card rounded-(--mk-radius-lg) p-[8%]"
       data-accent-target="customer-record"
       data-detail-density={DETAIL_DENSITY[placement]}
     >
@@ -257,7 +257,7 @@ function RecordAnchor({
         <PersonAvatar fluid className="size-[22%]" person={person} size={52} />
 
         <div className="min-w-0 flex-1 pt-[2%]">
-          {label && placement !== "narrow" ? <p className="text-meta leading-tight">{label}</p> : null}
+          {label && placement !== "narrow" ? <p className="mk-caption">{label}</p> : null}
 
           <p
             className={cn(
@@ -343,7 +343,7 @@ function DraftArtifact({
 
   return (
     <div
-      className={cn("product-card rounded-card p-[7%]", placement === "narrow" && "pb-[25%]")}
+      className={cn("product-card rounded-(--mk-radius-lg) p-[7%]", placement === "narrow" && "pb-[25%]")}
       data-detail-density={DETAIL_DENSITY[placement]}
     >
       <div className="border-b border-border pb-[5%]">
@@ -455,7 +455,7 @@ function QuietRecordCard({
   if (!showFixture || !fixtures?.record || !fixtures.status) {
     return (
       <div
-        className="rounded-card border border-border bg-card/65 p-3"
+        className="rounded-(--mk-radius-lg) border border-border bg-card/65 p-3"
         data-detail-density={DETAIL_DENSITY[placement]}
         data-visual-subject={subject.id}
       >
@@ -531,12 +531,12 @@ function SignalArtifact({
 
   return (
     <div
-      className="relative product-card rounded-card p-[8%]"
+      className="relative product-card rounded-(--mk-radius-lg) p-[8%]"
       data-detail-density={DETAIL_DENSITY[placement]}
       data-native-record={record}
     >
       <div className="flex items-center justify-between gap-4">
-        {label ? <p className="text-meta">{label}</p> : null}
+        {label ? <p className="mk-caption">{label}</p> : null}
 
         {status ? (
           <NativeStatusBadge locale={locale} status={status} />

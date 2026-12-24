@@ -18,9 +18,9 @@ export function PatternHeader({ columns, id, name, when }: PatternSpec) {
         </div>
 
         <div className="flex flex-col gap-1 lg:flex-row lg:items-baseline lg:gap-8">
-          <span className="text-meta lg:text-right">{when}</span>
+          <span className="mk-caption lg:text-right">{when}</span>
 
-          <code className="text-meta shrink-0 font-mono">{columns}</code>
+          <code className="mk-caption shrink-0 font-mono">{columns}</code>
         </div>
       </div>
     </MarketingContainer>
