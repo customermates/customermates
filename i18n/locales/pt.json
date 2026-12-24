@@ -51,7 +51,7 @@
       "deletePermanently": "Excluído permanentemente",
       "disabledReason": "Motivo da desativação",
       "effectiveAt": "Válido a partir de",
-      "isNewCompany": "Primeiro usuário no espaço de trabalho",
+      "isNewCompany": "Primeiro membro do espaço de trabalho",
       "leftAt": "Saiu do espaço de trabalho",
       "markdown": "Markdown",
       "prompt": "Instruções",
@@ -218,9 +218,9 @@
         },
         "customFields": {
           "read": {
-            "done": "Campos personalizados revisados",
-            "error": "Não foi possível revisar os campos personalizados",
-            "running": "Revisando campos personalizados"
+            "done": "Campos revisados",
+            "error": "Não foi possível revisar os campos",
+            "running": "Revisando os campos"
           }
         },
         "docs": {
@@ -1396,7 +1396,7 @@
     },
     "recipes": {
       "answerEnquiries": {
-        "description": "Quando um formulário é enviado, peça ao seu agente que redija uma resposta no seu tom e avise você para revisar.",
+        "description": "Quando um formulário é enviado, pedir ao seu agente que redija uma resposta no seu tom e avisar você para revisá-la.",
         "effects": {
           "agent": "Redija uma resposta para {record} no meu tom. Responda à pergunta feita, seja breve e simpático e salve como rascunho para revisão. Não envie nada.",
           "notify": "Revisar a resposta para {record}"
@@ -1404,14 +1404,14 @@
         "title": "Responder a novas consultas"
       },
       "bookingCancelled": {
-        "description": "Quando um agendamento é cancelado, avisar você para fazer o acompanhamento ou liberar o horário.",
+        "description": "Quando um agendamento é cancelado, avisar você para fazer o follow-up ou liberar o horário.",
         "effects": {
           "notify": "Agendamento cancelado: {record}"
         },
         "title": "Me avisar quando um agendamento for cancelado"
       },
       "chaseDocuments": {
-        "description": "7 dias após uma data de solicitação, criar uma tarefa para cobrar os documentos e avisar a pessoa responsável.",
+        "description": "7 dias após uma data de solicitação, criar uma tarefa para cobrar os documentos e avisar o proprietário.",
         "effects": {
           "action": "Cobrar os documentos de {record}",
           "notify": "Ainda faltam documentos: {record}"
@@ -1419,7 +1419,7 @@
         "title": "Cobrar documentos que faltam"
       },
       "followUpAfterOffer": {
-        "description": "Quando a etapa muda, criar uma tarefa de acompanhamento para daqui a 3 dias e avisar a pessoa responsável.",
+        "description": "Quando a etapa muda, criar uma tarefa de follow-up para daqui a 3 dias e avisar o proprietário.",
         "effects": {
           "action": "Acompanhar {record}",
           "notify": "Proposta enviada: {record}"
@@ -1427,7 +1427,7 @@
         "title": "Acompanhar depois de uma proposta"
       },
       "remindBeforeRenewal": {
-        "description": "30 dias antes do fim de um contrato, criar uma tarefa de renovação e avisar a pessoa responsável.",
+        "description": "30 dias antes do fim de um contrato, criar uma tarefa de renovação e avisar o proprietário.",
         "effects": {
           "action": "Renovação: {record}",
           "notify": "Renovação chegando: {record}"
@@ -1442,7 +1442,7 @@
         "title": "Revisão semanal"
       },
       "welcomeSubmission": {
-        "description": "Quando um formulário é enviado, criar uma tarefa de boas-vindas para amanhã e avisar a pessoa responsável.",
+        "description": "Quando um formulário é enviado, criar uma tarefa de boas-vindas para amanhã e avisar o proprietário.",
         "effects": {
           "action": "Dar as boas-vindas a {record}",
           "notify": "Novo envio: {record}"
@@ -1450,7 +1450,7 @@
         "title": "Dar boas-vindas a um envio de formulário"
       },
       "wonOrLostReason": {
-        "description": "Quando a etapa é definida sem um motivo, avisar a pessoa responsável para adicionar um.",
+        "description": "Quando a etapa é definida sem um motivo, avisar o proprietário para adicionar um.",
         "effects": {
           "notify": "Adicionar um motivo a {record}"
         },
@@ -1479,11 +1479,11 @@
       "effect": {
         "agent": "pedir ao seu agente que {prompt}",
         "callWebhook": "chamar um webhook",
-        "createRecord": "criar um item em {list}",
+        "createRecord": "criar um registro em {list}",
         "notifyAssignees": "avisar as pessoas atribuídas",
-        "notifyBoth": "avisar a pessoa responsável e as pessoas atribuídas",
-        "notifyMembers": "notificar os membros escolhidos",
-        "notifyOwner": "avisar a pessoa responsável",
+        "notifyBoth": "avisar o proprietário e as pessoas atribuídas",
+        "notifyMembers": "avisar os membros escolhidos",
+        "notifyOwner": "avisar o proprietário",
         "setField": "definir {field}"
       },
       "if": "se {condition}",
@@ -2079,7 +2079,7 @@
       "notesExceedsMaxLength": "O conteúdo das notas excede o tamanho máximo.",
       "notesInvalidFormat": "Formato de notas inválido. Deve ser JSON válido do Tiptap ou texto em markdown.",
       "notificationPauseDateInvalid": "A pausa deve terminar em um dia depois de hoje e dentro de um ano.",
-      "operatorAllowanceMissing": "Este espaço de trabalho ainda não tem uma franquia Enterprise contratada, então os créditos não podem ser corrigidos. Defina primeiro a franquia na lista Espaços de trabalho.",
+      "operatorAllowanceMissing": "Este espaço de trabalho ainda não tem uma cota Enterprise contratada, então os créditos não podem ser corrigidos. Defina primeiro a cota na lista Espaços de trabalho.",
       "operatorConflict": "Essa alteração foi recusada. O registro pode ter mudado desde que a lista foi carregada, ou o espaço de trabalho pode não permitir isso agora. Recarregue e verifique o estado atual.",
       "operatorConnectedAccountsActive": "Este espaço de trabalho ainda tem contas de mensagens conectadas. Desconecte-as primeiro para liberar as contas do provedor e depois exclua o espaço de trabalho.",
       "operatorCreditNonzero": "Informe um ajuste de créditos maior ou menor que zero.",
@@ -2142,29 +2142,29 @@
       "recordSchemaChanged": "O modelo de dados mudou. Atualize e tente novamente.",
       "recordSublistNested": "Uma sublista não pode ter sublistas próprias. Vincule a lista à lista principal da sublista.",
       "recordTransactionEnded": "A alteração demorou demais e não foi salva. Tente uma alteração menor ou entre em contato com o suporte.",
-      "recordTypeNotFound": "Este tipo de registro não está disponível.",
+      "recordTypeNotFound": "Esta lista não está disponível.",
       "recordValueInvalid": "Revise os valores destacados do registro.",
       "recordValueRequired": "{field} precisa de um valor.",
       "recordValueTypeMismatch": "Este valor não corresponde ao tipo do campo.",
       "recordVersionChanged": "Este registro mudou. Atualize antes de salvar novamente.",
       "recordWritePaused": "O espaço de trabalho está atualizando seu modelo de dados. Seu rascunho foi preservado; tente novamente quando a atualização terminar.",
       "roleAccessPresetInUse": "Esta função é usada por uma predefinição de acesso. Atualize a predefinição antes de excluir a função.",
-      "roleAssignedCannotDelete": "Uma função atribuída a usuários não pode ser excluída.",
+      "roleAssignedCannotDelete": "Uma função atribuída a membros não pode ser excluída.",
       "roleExceedsOwnPermissions": "Você só pode conceder, atribuir ou gerenciar permissões e acessos a registros que a sua própria função tem. Somente um administrador pode atribuir a função de administrador.",
       "roleNameTaken": "Já existe uma função com este nome.",
       "roleNotFound": "ID da função não encontrado ou inacessível.",
       "roleSelfEditForbidden": "Você não pode alterar as permissões da função atribuída a você.",
       "roleSystemImmutable": "Funções do sistema não podem ser editadas.",
-      "roleSystemRequired": "Pelo menos um usuário deve ser administrador do sistema.",
-      "routineAdminRequired": "Somente um administrador da empresa pode pausar ou excluir automações agendadas.",
+      "roleSystemRequired": "Pelo menos um membro deve ser administrador.",
+      "routineAdminRequired": "Somente um administrador pode pausar ou excluir automações agendadas.",
       "routineAiWorkPaused": "O trabalho de IA está pausado pela Customermates. Administradores do espaço de trabalho não podem retomá-lo; tente novamente depois que a Customermates retomar o serviço.",
       "routineDeleteHasRunningRun": "Aguarde a execução ativa terminar antes de excluir esta automação.",
       "routineEditNotOwner": "Somente o proprietário da automação pode alterar a configuração ou a ativação dela.",
       "routineLimitReached": "Seu plano inclui {limit} automações agendadas por usuário. Faça upgrade do plano para um limite maior.",
       "routineNotFound": "ID da automação não encontrado ou inacessível.",
-      "routineOwnerIneligible": "O proprietário da automação deve ser um membro ativo desta empresa.",
+      "routineOwnerIneligible": "O proprietário da automação deve ser um membro ativo deste espaço de trabalho.",
       "routineRunCursorInvalid": "Esse link de página do histórico de execuções não é mais válido. Recarregue o histórico e tente novamente.",
-      "routineRunNotOwner": "Somente quem é dono desta automação pode executá-la, porque ela consome os créditos de IA dessa pessoa.",
+      "routineRunNotOwner": "Somente o proprietário desta automação pode executá-la, porque ela consome os créditos de IA dele.",
       "routineRunNowRequiresSchedule": "Somente automações agendadas podem ser testadas manualmente.",
       "routineScheduleInvalid": "Esse agendamento não é uma expressão cron válida.",
       "routineScheduleRequired": "Escolha um agendamento ou uma data única para esta automação.",
@@ -2207,8 +2207,8 @@
       "unipileServiceUnavailable": "O serviço de mensagens está temporariamente indisponível. Tente novamente em instantes.",
       "unipileUnknown": "Algo deu errado entre o Customermates e o provedor. Tentar novamente sem alterações provavelmente não vai ajudar; entre em contato com o suporte se continuar acontecendo.",
       "untrustedMarkerInInput": "Este valor contém um marcador de conteúdo não confiável copiado de um resultado de ferramenta. Envie o valor sem os marcadores.",
-      "userInactive": "Sua conta de usuário está inativa. Entre em contato com um administrador do espaço de trabalho.",
-      "userNotFound": "ID do usuário não encontrado ou inacessível.",
+      "userInactive": "Sua conta está inativa. Entre em contato com um administrador do espaço de trabalho.",
+      "userNotFound": "ID do membro não encontrado ou inacessível.",
       "userPlatformOperatorStatusForbidden": "Esta é a única conta ativa do último operador de plataforma da Customermates, então ela não pode ser desativada aqui. Entre em contato com o suporte da Customermates.",
       "userRoleRequired": "Este membro ainda não tem função. Escolha uma função junto com a alteração.",
       "userSelfAdminUpdateForbidden": "Você não pode atualizar sua própria conta pela administração da equipe.",
@@ -2373,8 +2373,8 @@
         "updated": "Automação agendada atualizada"
       },
       "user": {
-        "registered": "Usuário cadastrado",
-        "updated": "Usuário atualizado"
+        "registered": "Membro cadastrado",
+        "updated": "Membro atualizado"
       },
       "webhook": {
         "created": "Webhook criado",
@@ -2739,13 +2739,13 @@
     "subjectNamed": "Entre em {workspace} no Customermates"
   },
   "CompanyInviteModal": {
-    "description": "Compartilhe este link com os usuários que você quer convidar para a sua empresa.",
+    "description": "Compartilhe este link com as pessoas que você quer convidar para o seu espaço de trabalho.",
     "expiresAt": "Expira em {date}.",
     "generating": "Criando o link…",
     "label": "Link de convite"
   },
   "CompanyUserModal": {
-    "activeUserWarning": "Você pode editar sua própria conta de usuário nas suas <settingsLink>configurações</settingsLink>."
+    "activeUserWarning": "Você pode editar sua própria conta nas suas <settingsLink>configurações</settingsLink>."
   },
   "ComparePage": {
     "alternativeTitle": "Alternativa ao {competitor}"
@@ -3403,7 +3403,7 @@
         "members": "Todos os membros",
         "records": "Tudo em {list}",
         "roles": "Todas as funções",
-        "users": "Todos os usuários",
+        "users": "Todos os membros",
         "webhooks": "Todos os webhooks",
         "workspaces": "Todos os espaços de trabalho"
       },
@@ -4870,7 +4870,7 @@
       "noneShort": "Sem plano",
       "position": "{remaining} de {limit}",
       "remaining": "Restantes",
-      "setAllowance": "Definir cota do espaço",
+      "setAllowance": "Definir a cota do espaço de trabalho",
       "title": "Posição atual de créditos",
       "unavailableDescription": "O espaço de trabalho precisa de um direito de uso válido e de uma âncora de créditos antes que os créditos possam ser corrigidos ou redefinidos."
     },
@@ -4939,7 +4939,7 @@
       "jobs": {
         "agent": "Agente de IA próprio",
         "followup": "Follow-up",
-        "workspace": "Configuração do espaço"
+        "workspace": "Configuração do espaço de trabalho"
       }
     },
     "stats": {
@@ -5165,7 +5165,7 @@
       "notify": "Avisar {who}",
       "paused": "Pausada",
       "person": "Encontrar ou criar a pessoa em {list}",
-      "recipientAssignees": "os responsáveis",
+      "recipientAssignees": "as pessoas atribuídas",
       "recipientMembers": "{count, plural, one {# membro} other {# membros}}",
       "rules": "{count, plural, one {# automação reage a este formulário:} other {# automações reagem a este formulário:}}",
       "title": "Quando o formulário é enviado"
@@ -5330,15 +5330,15 @@
   },
   "RecordActivityWidgets": {
     "after": "De",
-    "allRecords": "Deixe os registros vazios para incluir todos os registros acessíveis deste tipo.",
+    "allRecords": "Deixe os registros vazios para incluir todos os registros acessíveis desta lista.",
     "before": "Até",
     "filterKinds": {
       "provider": "Provedor"
     },
     "records": "Registros",
     "savedFilters": "Filtros de escopo salvos",
-    "scopeHelp": "Deixe o escopo vazio para ver toda a atividade acessível. Os tipos e registros selecionados são combinados; todos os filtros adicionais precisam corresponder.",
-    "types": "Tipos de registro"
+    "scopeHelp": "Deixe o escopo vazio para ver toda a atividade acessível. As listas e os registros selecionados são combinados; todos os filtros adicionais precisam corresponder.",
+    "types": "Listas"
   },
   "RecordCalendarWidgets": {
     "amountColumn": "Coluna de valor",
@@ -6055,7 +6055,7 @@
     "resume": "Retomar",
     "retry": "Tentar novamente",
     "returnToDraft": "Voltar para rascunho",
-    "saveBeforeEmbedded": "Salve este registro antes de alterar os itens vinculados.",
+    "saveBeforeEmbedded": "Salve este registro antes de alterar os registros vinculados.",
     "savingDetailLayout": "Salvando layout…",
     "setDefaultValue": "Definir um valor padrão",
     "showInNavigation": "Mostrar na navegação",
@@ -6202,7 +6202,7 @@
     "signedChart": "Valores negativos são exibidos em uma lista. Escolha um gráfico de barras para representá-los.",
     "source": "Registros de",
     "unavailable": "Esta medida está indisponível. Revise a configuração ou o acesso dela.",
-    "unavailableMember": "Usuário indisponível",
+    "unavailableMember": "Membro indisponível",
     "unplacedGroups": "Alguns registros são restritos ou não puderam ser calculados e não são exibidos.",
     "value": "Campo de valor",
     "viewData": "Ver dados",
@@ -6237,8 +6237,8 @@
     "readAll": "Todos",
     "readNone": "Nenhum",
     "readOwn": "Atribuídos",
-    "recordTypes": "Tipos de registro",
-    "recordTypesHint": "Novos tipos começam sem acesso. Itens incorporados herdam o acesso do registro pai.",
+    "recordTypes": "Listas",
+    "recordTypesHint": "Novas listas começam sem acesso. Os registros de uma sublista herdam o acesso do registro principal.",
     "resourceHeader": "Recurso",
     "resources": {
       "activityLog": "Registro de auditoria",
@@ -6248,7 +6248,7 @@
       "inboxMessages": "Mensagens da caixa de entrada",
       "publicLinks": "Links públicos",
       "routines": "Automações",
-      "users": "Usuários e funções",
+      "users": "Membros e funções",
       "wiki": "Base de conhecimento"
     },
     "systemAlert": "Esta é uma função do sistema e não pode ser editada nem excluída.",
@@ -6262,7 +6262,7 @@
     "system": "Sistema"
   },
   "RoutineAdministration": {
-    "help": "Como administrador da empresa, você pode pausar ou excluir esta automação, mas não pode editá-la, testá-la nem executá-la.",
+    "help": "Como administrador, você pode pausar ou excluir esta automação, mas não pode editá-la, testá-la nem executá-la.",
     "pause": "Pausar automação",
     "pauseConfirmation": "Pausar “{name}”? As execuções na fila serão ignoradas.",
     "pauseTitle": "Pausar automação",
@@ -6309,10 +6309,10 @@
     },
     "never": "Nunca",
     "owner": "Proprietário",
-    "ownerOnlyEdit": "Esta automação é somente leitura para você. Ela só é executada como {owner}, que pode editá-la ou pausá-la. Administradores da empresa só podem pausá-la ou excluí-la.",
+    "ownerOnlyEdit": "Esta automação é somente leitura para você. Ela só é executada como {owner}, que pode editá-la ou pausá-la. Os administradores só podem pausá-la ou excluí-la.",
     "ownerPermissionReadOnly": "Sua função permite ver esta automação e suas execuções, mas não alterá-la nem testá-la.",
     "ownerUnavailable": "Proprietário indisponível",
-    "ownerUnavailableReadOnly": "Esta automação não tem um proprietário disponível, por isso permanece pausada e somente leitura. Um administrador da empresa pode excluí-la.",
+    "ownerUnavailableReadOnly": "Esta automação não tem um proprietário disponível, por isso permanece pausada e somente leitura. Um administrador pode excluí-la.",
     "ranAs": "Executada como {owner}",
     "readOnlyTitle": "Acesso somente leitura",
     "reviewWikiProposals": "Revisar",
@@ -6598,7 +6598,7 @@
     "buttonLabel": "Cadastrar-se com {provider}",
     "inviteSubtitle": "{inviterName} convidou você para entrar em um espaço de trabalho no Customermates. Escolha como quer criar sua conta.",
     "inviteSubtitleNamed": "{inviterName} convidou você para entrar em {workspace} no Customermates. Escolha como quer criar sua conta.",
-    "inviteTitle": "Aceitar convite da empresa",
+    "inviteTitle": "Aceitar o convite para o espaço de trabalho",
     "signUpCta": "Criar conta",
     "switchToSignIn": "Já tem uma conta? <signInLink>Entrar →</signInLink>",
     "title": "Crie uma conta no Customermates"
@@ -6850,7 +6850,7 @@
     "step1Body": "Este modelo fica pronto no seu novo espaço de trabalho em cerca de um minuto.",
     "step1Link": "Teste grátis",
     "step1Title": "Comece grátis",
-    "step2Body": "Copie o prompt abaixo no Claude, no ChatGPT ou no Codex, conectado ao seu espaço de trabalho. Ele lê primeiro o seu espaço e o seu e-mail e LinkedIn conectados, e depois propõe a configuração em palavras simples.",
+    "step2Body": "Copie o prompt abaixo no Claude, no ChatGPT ou no Codex, conectado ao seu espaço de trabalho. Ele lê primeiro o seu espaço de trabalho e o seu e-mail e LinkedIn conectados, e depois propõe a configuração em palavras simples.",
     "step2Title": "Cole o prompt no seu agente de IA",
     "step3Body": "Nada é escrito até você dizer sim. O agente mostra os contatos encontrados antes de adicioná-los, não cria registros de exemplo, não envia nada e, no fim, diz o que existe.",
     "step3Title": "Aprove o plano",
@@ -6877,7 +6877,7 @@
         },
         "clickup": {
           "export": "Use Export Items nas configurações do espaço de trabalho para obter um CSV de todas as tarefas, ou exporte uma visualização de lista ou tabela em CSV ou Excel. Os nomes dos menus mudam, então confira no aplicativo atual.",
-          "moves": "Os nomes das tarefas viram nomes de negócios ou de empresas, conforme o tipo de item de CRM, que o agente usa para dividir uma exportação em várias listas. Os muitos status se reduzem às quatro a seis etapas da sua entrevista.",
+          "moves": "Os nomes das tarefas viram nomes de negócios ou de organizações, conforme o tipo de item de CRM, que o agente usa para dividir uma exportação em várias listas. Os muitos status se reduzem às quatro a seis etapas da sua entrevista.",
           "name": "ClickUp",
           "replaces": "Uma lista de CRM com muitos status e campos personalizados para nome do contato, e-mail, etapa de venda e serviço.",
           "stays": "Visualizações, painéis, automações, documentos, controle de tempo, dependências e gráficos de Gantt não são levados."
@@ -7141,9 +7141,9 @@
     "url": "URL"
   },
   "WebhookModal": {
-    "allAccessibleTypes": "Todos os tipos acessíveis",
+    "allAccessibleTypes": "Todas as listas acessíveis",
     "bodyTemplateDescription": "Modelo JSON opcional para o corpo da requisição, para destinatários que esperam um formato fixo. Deixe em branco para enviar o envelope de evento padrão.",
-    "currentUser": "Usuário atual",
+    "currentUser": "Membro atual",
     "disabled": "Desativado",
     "enabled": "Ativado",
     "headersDescription": "Cabeçalhos opcionais enviados em cada entrega, um por linha no formato Nome: valor. Use-os para destinatários que exigem a própria autenticação. Não é possível substituir o Content-Type nem o cabeçalho de assinatura.",

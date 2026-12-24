@@ -51,7 +51,7 @@
       "deletePermanently": "Eliminado definitivamente",
       "disabledReason": "Motivo de desactivación",
       "effectiveAt": "Vigente desde",
-      "isNewCompany": "Primera persona del espacio",
+      "isNewCompany": "Primer miembro del espacio de trabajo",
       "leftAt": "Salió del espacio de trabajo",
       "markdown": "Markdown",
       "prompt": "Instrucciones",
@@ -1396,7 +1396,7 @@
     },
     "recipes": {
       "answerEnquiries": {
-        "description": "Cuando se envía un formulario, pide a tu agente que redacte una respuesta con tu tono y te avise para revisarla.",
+        "description": "Cuando se envía un formulario, pedir a tu agente que redacte una respuesta con tu tono y avisarte para que la revises.",
         "effects": {
           "agent": "Redacta una respuesta a {record} con mi tono. Contesta a lo que ha preguntado, sé breve y amable, y guárdala como borrador para revisar. No envíes nada.",
           "notify": "Revisar la respuesta a {record}"
@@ -1404,14 +1404,14 @@
         "title": "Responder a las nuevas consultas"
       },
       "bookingCancelled": {
-        "description": "Cuando se cancela una reserva, avisarte para que puedas dar seguimiento o liberar el horario.",
+        "description": "Cuando se cancela una reserva, avisarte para que puedas hacer seguimiento o liberar el horario.",
         "effects": {
           "notify": "Reserva cancelada: {record}"
         },
         "title": "Avisarme cuando se cancele una reserva"
       },
       "chaseDocuments": {
-        "description": "7 días después de una fecha de solicitud, crear una tarea para reclamar los documentos y avisar a la persona responsable.",
+        "description": "7 días después de una fecha de solicitud, crear una tarea para reclamar los documentos y avisar al propietario.",
         "effects": {
           "action": "Reclamar los documentos de {record}",
           "notify": "Aún faltan documentos: {record}"
@@ -1419,7 +1419,7 @@
         "title": "Reclamar documentos que faltan"
       },
       "followUpAfterOffer": {
-        "description": "Cuando cambia la fase, crear una tarea de seguimiento para dentro de 3 días y avisar a la persona responsable.",
+        "description": "Cuando cambia la etapa, crear una tarea de seguimiento para dentro de 3 días y avisar al propietario.",
         "effects": {
           "action": "Dar seguimiento a {record}",
           "notify": "Oferta enviada: {record}"
@@ -1427,7 +1427,7 @@
         "title": "Dar seguimiento tras una oferta"
       },
       "remindBeforeRenewal": {
-        "description": "30 días antes de que termine un contrato, crear una tarea de renovación y avisar a la persona responsable.",
+        "description": "30 días antes de que termine un contrato, crear una tarea de renovación y avisar al propietario.",
         "effects": {
           "action": "Renovación: {record}",
           "notify": "Se acerca una renovación: {record}"
@@ -1442,7 +1442,7 @@
         "title": "Revisión semanal"
       },
       "welcomeSubmission": {
-        "description": "Cuando se envía un formulario, crear una tarea de bienvenida para mañana y avisar a la persona responsable.",
+        "description": "Cuando se envía un formulario, crear una tarea de bienvenida para mañana y avisar al propietario.",
         "effects": {
           "action": "Dar la bienvenida a {record}",
           "notify": "Nuevo envío: {record}"
@@ -1450,7 +1450,7 @@
         "title": "Dar la bienvenida a un envío de formulario"
       },
       "wonOrLostReason": {
-        "description": "Cuando se fija la fase sin un motivo, avisar a la persona responsable para que lo añada.",
+        "description": "Cuando se establece la etapa sin un motivo, avisar al propietario para que lo añada.",
         "effects": {
           "notify": "Añadir un motivo a {record}"
         },
@@ -1479,11 +1479,11 @@
       "effect": {
         "agent": "pedir a tu agente que {prompt}",
         "callWebhook": "llamar a un webhook",
-        "createRecord": "crear un elemento en {list}",
+        "createRecord": "crear un registro en {list}",
         "notifyAssignees": "avisar a las personas asignadas",
-        "notifyBoth": "avisar a la persona responsable y a las asignadas",
+        "notifyBoth": "avisar al propietario y a las personas asignadas",
         "notifyMembers": "avisar a los miembros elegidos",
-        "notifyOwner": "avisar a la persona responsable",
+        "notifyOwner": "avisar al propietario",
         "setField": "establecer {field}"
       },
       "if": "si {condition}",
@@ -1939,18 +1939,18 @@
     "details": "Detalles",
     "email": "Correo electrónico",
     "emptyState": {
-      "body": "Empieza añadiendo tu primer elemento «{singular}».",
+      "body": "Empieza añadiendo tu primer registro de {singular}.",
       "clearFilters": "Borrar filtros",
       "dashboardBody": "Los widgets aparecerán aquí a medida que añadas datos.",
       "dashboardNoListsBody": "Tu espacio de trabajo aún no tiene listas. Crea una lista para empezar a añadir registros y widgets.",
       "dashboardTitle": "Aún no hay nada que mostrar",
-      "filteredBody": "Ningún elemento «{plural}» coincide con tus filtros.",
+      "filteredBody": "Ningún registro de {plural} coincide con tus filtros.",
       "filteredTitle": "No hay coincidencias",
       "genericFilteredBody": "Ningún resultado coincide con tus filtros.",
       "genericTitle": "Aún no hay nada aquí",
-      "readOnlyBody": "No tienes permiso para añadir elementos «{plural}».",
-      "readOnlyTitle": "Aún no hay elementos «{plural}»",
-      "title": "Aún no hay elementos «{plural}»"
+      "readOnlyBody": "No tienes permiso para añadir registros en {plural}.",
+      "readOnlyTitle": "Aún no hay registros en {plural}",
+      "title": "Aún no hay registros en {plural}"
     },
     "errors": {
       "addressLookupRateLimited": "Demasiadas búsquedas de direcciones en poco tiempo. Espera unos segundos y vuelve a intentarlo.",
@@ -2079,7 +2079,7 @@
       "notesExceedsMaxLength": "El contenido de las notas supera la longitud máxima.",
       "notesInvalidFormat": "Formato de notas no válido. Debe ser JSON de Tiptap válido o texto markdown.",
       "notificationPauseDateInvalid": "La pausa debe terminar en un día posterior a hoy y dentro de un año.",
-      "operatorAllowanceMissing": "Este espacio de trabajo aún no tiene un cupo Enterprise contratado, por lo que no se pueden corregir los créditos. Define primero el cupo en la lista de espacios de trabajo.",
+      "operatorAllowanceMissing": "Este espacio de trabajo aún no tiene una asignación Enterprise contratada, por lo que no se pueden corregir los créditos. Define primero la asignación en la lista de espacios de trabajo.",
       "operatorConflict": "El cambio fue rechazado. Puede que el registro haya cambiado desde que se cargó la lista, o que el espacio de trabajo no lo permita ahora mismo. Recarga y revisa el estado actual.",
       "operatorConnectedAccountsActive": "Este espacio de trabajo todavía tiene cuentas de mensajería conectadas. Desconéctalas primero para liberar las cuentas del proveedor y elimina después el espacio de trabajo.",
       "operatorCreditNonzero": "Introduce un ajuste de créditos mayor o menor que cero.",
@@ -2142,29 +2142,29 @@
       "recordSchemaChanged": "El modelo de datos ha cambiado. Actualiza la página e inténtalo de nuevo.",
       "recordSublistNested": "Una sublista no puede tener sublistas propias. Vincula la lista con la lista principal de la sublista.",
       "recordTransactionEnded": "El cambio tardó demasiado y no se guardó. Prueba con un cambio más pequeño o contacta con soporte.",
-      "recordTypeNotFound": "Este tipo de registro no está disponible.",
+      "recordTypeNotFound": "Esta lista no está disponible.",
       "recordValueInvalid": "Revisa los valores resaltados del registro.",
       "recordValueRequired": "{field} necesita un valor.",
       "recordValueTypeMismatch": "Este valor no coincide con el tipo del campo.",
       "recordVersionChanged": "Este registro ha cambiado. Actualízalo antes de guardar.",
       "recordWritePaused": "El modelo de datos se está actualizando. Tu borrador se conserva; inténtalo cuando termine.",
       "roleAccessPresetInUse": "Una plantilla de acceso utiliza este rol. Actualiza la plantilla antes de eliminar el rol.",
-      "roleAssignedCannotDelete": "No se puede eliminar un rol asignado a usuarios.",
+      "roleAssignedCannotDelete": "No se puede eliminar un rol asignado a miembros.",
       "roleExceedsOwnPermissions": "Solo puedes conceder, asignar o gestionar permisos y accesos a registros que tenga tu propio rol. Solo un administrador puede asignar el rol de administrador.",
       "roleNameTaken": "Ya existe un rol con este nombre.",
       "roleNotFound": "ID de rol no encontrado o no accesible.",
       "roleSelfEditForbidden": "No puedes cambiar los permisos del rol que tienes asignado.",
       "roleSystemImmutable": "Los roles del sistema no se pueden editar.",
-      "roleSystemRequired": "Al menos un usuario debe ser administrador del sistema.",
-      "routineAdminRequired": "Solo un administrador de la empresa puede pausar o eliminar automatizaciones.",
+      "roleSystemRequired": "Al menos un miembro debe ser administrador.",
+      "routineAdminRequired": "Solo un administrador puede pausar o eliminar automatizaciones programadas.",
       "routineAiWorkPaused": "Customermates ha pausado el trabajo de IA. Los administradores del espacio de trabajo no pueden reanudarlo. Vuelve a intentarlo cuando Customermates lo reactive.",
       "routineDeleteHasRunningRun": "Espera a que termine la ejecución activa antes de eliminar esta automatización.",
       "routineEditNotOwner": "Solo el propietario puede cambiar la configuración o activación de esta automatización.",
       "routineLimitReached": "Tu plan incluye {limit} automatizaciones programadas por usuario. Cambia de plan para obtener un límite mayor.",
       "routineNotFound": "ID de automatización no encontrado o no accesible.",
-      "routineOwnerIneligible": "El propietario de la automatización debe ser un miembro activo de esta empresa.",
+      "routineOwnerIneligible": "El propietario de la automatización debe ser un miembro activo de este espacio de trabajo.",
       "routineRunCursorInvalid": "Ese enlace de página del historial de ejecuciones ya no es válido. Vuelve a cargar el historial e inténtalo de nuevo.",
-      "routineRunNotOwner": "Solo quien posee esta automatización puede ejecutarla, porque consume sus créditos de IA.",
+      "routineRunNotOwner": "Solo el propietario de esta automatización puede ejecutarla, porque consume sus créditos de IA.",
       "routineRunNowRequiresSchedule": "Solo las automatizaciones programadas se pueden probar manualmente.",
       "routineScheduleInvalid": "Esa programación no es una expresión cron válida.",
       "routineScheduleRequired": "Elige una programación o una fecha única para esta automatización.",
@@ -2207,8 +2207,8 @@
       "unipileServiceUnavailable": "El servicio de mensajería no está disponible temporalmente. Inténtalo de nuevo en breve.",
       "unipileUnknown": "Algo falló entre Customermates y el proveedor. Reintentarlo sin cambios probablemente no ayudará; contacta con soporte si vuelve a ocurrir.",
       "untrustedMarkerInInput": "Este valor contiene un marcador de contenido no fiable copiado de un resultado de herramienta. Envía el valor sin los marcadores.",
-      "userInactive": "Tu cuenta de usuario está inactiva. Contacta con un administrador del espacio de trabajo.",
-      "userNotFound": "ID de usuario no encontrado o no accesible.",
+      "userInactive": "Tu cuenta está inactiva. Contacta con un administrador del espacio de trabajo.",
+      "userNotFound": "ID de miembro no encontrado o no accesible.",
       "userPlatformOperatorStatusForbidden": "Esta es la única cuenta activa del último operador de plataforma de Customermates, así que no se puede desactivar aquí. Contacta con el soporte de Customermates.",
       "userRoleRequired": "Este miembro aún no tiene un rol. Elige un rol junto con el cambio.",
       "userSelfAdminUpdateForbidden": "No puedes actualizar tu propia cuenta desde la administración del equipo.",
@@ -2373,8 +2373,8 @@
         "updated": "Automatización actualizada"
       },
       "user": {
-        "registered": "Usuario registrado",
-        "updated": "Usuario actualizado"
+        "registered": "Miembro registrado",
+        "updated": "Miembro actualizado"
       },
       "webhook": {
         "created": "Webhook creado",
@@ -2739,7 +2739,7 @@
     "subjectNamed": "Únete a {workspace} en Customermates"
   },
   "CompanyInviteModal": {
-    "description": "Comparte este enlace con los usuarios que quieras invitar a tu empresa.",
+    "description": "Comparte este enlace con las personas que quieras invitar a tu espacio de trabajo.",
     "expiresAt": "Caduca el {date}.",
     "generating": "Creando el enlace…",
     "label": "Enlace de invitación"
@@ -3403,7 +3403,7 @@
         "members": "Todos los miembros",
         "records": "Todos: {list}",
         "roles": "Todos los roles",
-        "users": "Todos los usuarios",
+        "users": "Todos los miembros",
         "webhooks": "Todos los webhooks",
         "workspaces": "Todos los espacios de trabajo"
       },
@@ -3738,7 +3738,7 @@
     }
   },
   "HomepageWorkspacePrompt": {
-    "live": "Espacio en vivo, explóralo",
+    "live": "Espacio de trabajo en vivo, explóralo",
     "send": "Enviar",
     "sendTo": "Enviar a"
   },
@@ -4413,7 +4413,7 @@
       "toneOfVoice": "## Cómo sueno\nPersonal, directo y fiable. Escribo como yo, en primera persona.\n\n## Reglas\n- Mensajes cortos, un tema cada uno.\n- Tratar de usted hasta que el cliente tutee, y entonces hacer lo mismo.\n- Ser concreto con la disponibilidad, el precio y los siguientes pasos.\n- Cercano, pero sin párrafos de charla antes de ir al grano.\n- Sin emojis en un primer mensaje; después, adaptarse al cliente."
     },
     "guide": {
-      "intro": "Este espacio empezó con el playbook {playbook}. Mate lee estas páginas antes de redactar una respuesta o proponer un siguiente paso. Edítalas hasta que suenen a ti: tus servicios, tus precios y tu forma de escribir."
+      "intro": "Este espacio de trabajo empezó con el playbook {playbook}. Mate lee estas páginas antes de redactar una respuesta o proponer un siguiente paso. Edítalas hasta que suenen a ti: tus servicios, tus precios y tu forma de escribir."
     },
     "pages": {
       "followUps": "Reglas de seguimiento",
@@ -4770,12 +4770,12 @@
       "withoutColumnCount": "Conversiones de Google excluidas de este archivo: {count}. Su clic llevaba un identificador gbraid o wbraid, para el que la plantilla de carga de Google no tiene columna. «Enviar a Google Ads» las notifica."
     },
     "growth": {
-      "description": "Junto a {workspaces} espacios nuevos",
+      "description": "Junto a {workspaces} espacios de trabajo nuevos",
       "label": "Usuarios nuevos en 30 días"
     },
     "navigation": "Resumen",
     "operators": {
-      "description": "Cuentas con acceso entre espacios",
+      "description": "Cuentas con acceso entre espacios de trabajo",
       "label": "Operadores de plataforma"
     },
     "reserved": {
@@ -4863,14 +4863,14 @@
     },
     "credits": {
       "adjustments": "Correcciones manuales",
-      "allowanceMissingDescription": "El espacio de trabajo no tiene un cupo Enterprise contratado, por lo que aquí se rechaza cualquier corrección de créditos. Define primero el cupo del espacio de trabajo.",
+      "allowanceMissingDescription": "El espacio de trabajo no tiene una asignación Enterprise contratada, por lo que aquí se rechaza cualquier corrección de créditos. Define primero la asignación del espacio de trabajo.",
       "allowanceMissingShort": "Sin definir",
       "base": "Asignación base",
       "committed": "Usados y reservados",
       "noneShort": "Sin plan",
       "position": "{remaining} de {limit}",
       "remaining": "Restantes",
-      "setAllowance": "Definir cupo del espacio",
+      "setAllowance": "Definir la asignación del espacio de trabajo",
       "title": "Posición de créditos actual",
       "unavailableDescription": "El espacio de trabajo necesita una autorización válida y un punto de anclaje de créditos antes de poder corregirlos o restablecerlos."
     },
@@ -4905,7 +4905,7 @@
       "label": "Créditos por usuario",
       "notSet": "Sin definir",
       "title": "Asignación Enterprise",
-      "warningDescription": "La asignación se concede por usuario en todo el espacio y afecta al periodo actual."
+      "warningDescription": "La asignación se concede por usuario en todo el espacio de trabajo y afecta al periodo actual."
     },
     "delete": {
       "action": "Eliminar espacio de trabajo",
@@ -4914,9 +4914,9 @@
       "warningDescription": "Al eliminar {name} se borran de forma permanente el espacio de trabajo y {members, plural, =1 {su única cuenta de miembro} other {todas sus # cuentas de miembro}}, junto con sus contactos, negocios, mensajes, credenciales de acceso y registros de facturación. Las cifras de uso mensuales se conservan para la facturación, sin nombres, direcciones de correo electrónico ni identificadores de cuenta. Esta acción no se puede deshacer."
     },
     "emptyBody": "Ajusta la búsqueda o los filtros para ampliar la lista.",
-    "emptyTitle": "Ningún espacio coincide con estos filtros",
+    "emptyTitle": "Ningún espacio de trabajo coincide con estos filtros",
     "fileStorage": {
-      "description": "El almacenamiento que cada usuario activo añade al almacenamiento de archivos compartido del espacio. Sin valor, cada usuario añade {size} GB.",
+      "description": "El almacenamiento que cada usuario activo añade al almacenamiento de archivos compartido del espacio de trabajo. Sin valor, cada usuario añade {size} GB.",
       "label": "Almacenamiento de archivos por usuario (GB)",
       "title": "Almacenamiento de archivos Enterprise"
     },
@@ -4939,7 +4939,7 @@
       "jobs": {
         "agent": "Agente de IA propio",
         "followup": "Seguimiento",
-        "workspace": "Configurar espacio"
+        "workspace": "Configuración del espacio de trabajo"
       }
     },
     "stats": {
@@ -4952,7 +4952,7 @@
       "never": "Nunca",
       "records": "Registros",
       "threads": "Conversaciones",
-      "title": "Estadísticas del espacio"
+      "title": "Estadísticas del espacio de trabajo"
     },
     "tags": {
       "description": "Agrupa espacios de trabajo por distribuidor o responsable de cuenta. Las etiquetas aparecen en la lista de usuarios y se pueden filtrar en ambas listas.",
@@ -5102,7 +5102,7 @@
     "title": "Uso del plan Free"
   },
   "ProductFilm": {
-    "caption": "Cada conversación con clientes por email, LinkedIn y WhatsApp en un solo lugar. Mate configura tu espacio y redacta el seguimiento, tú lo revisas y lo envías. Funciona con Claude, ChatGPT o cualquier agente que hable MCP.",
+    "caption": "Cada conversación con clientes por correo, LinkedIn y WhatsApp en un solo lugar. Mate configura tu espacio de trabajo y redacta el seguimiento, tú lo revisas y lo envías. Funciona con Claude, ChatGPT o cualquier agente que hable MCP.",
     "play": "Reproducir el vídeo",
     "title": "Vídeo de producto de Customermates"
   },
@@ -5165,7 +5165,7 @@
       "notify": "Avisar a {who}",
       "paused": "En pausa",
       "person": "Buscar o crear la persona en {list}",
-      "recipientAssignees": "los responsables asignados",
+      "recipientAssignees": "las personas asignadas",
       "recipientMembers": "{count, plural, one {# miembro} other {# miembros}}",
       "rules": "{count, plural, one {# automatización reacciona a este formulario:} other {# automatizaciones reaccionan a este formulario:}}",
       "title": "Una vez enviado el formulario"
@@ -5330,15 +5330,15 @@
   },
   "RecordActivityWidgets": {
     "after": "Desde",
-    "allRecords": "Sin selección se incluyen todos los registros accesibles de este tipo.",
+    "allRecords": "Sin selección se incluyen todos los registros accesibles de esta lista.",
     "before": "Hasta",
     "filterKinds": {
       "provider": "Proveedor"
     },
     "records": "Registros",
     "savedFilters": "Filtros de alcance guardados",
-    "scopeHelp": "Sin selección se muestran todas las actividades accesibles. Los tipos y registros seleccionados se combinan; todos los filtros adicionales deben coincidir.",
-    "types": "Tipos de registro"
+    "scopeHelp": "Sin selección se muestran todas las actividades accesibles. Las listas y los registros seleccionados se combinan; todos los filtros adicionales deben coincidir.",
+    "types": "Listas"
   },
   "RecordCalendarWidgets": {
     "amountColumn": "Columna de importe",
@@ -6055,7 +6055,7 @@
     "resume": "Reanudar",
     "retry": "Reintentar",
     "returnToDraft": "Volver al borrador",
-    "saveBeforeEmbedded": "Guarda este registro antes de modificar los elementos vinculados.",
+    "saveBeforeEmbedded": "Guarda este registro antes de modificar los registros vinculados.",
     "savingDetailLayout": "Guardando diseño…",
     "setDefaultValue": "Definir un valor predeterminado",
     "showInNavigation": "Mostrar en la navegación",
@@ -6202,7 +6202,7 @@
     "signedChart": "Los valores negativos se muestran en una lista. Elige un gráfico de barras para representarlos.",
     "source": "Registros de",
     "unavailable": "Esta medida no está disponible. Revisa su configuración o los permisos.",
-    "unavailableMember": "Usuario no disponible",
+    "unavailableMember": "Miembro no disponible",
     "unplacedGroups": "Algunos registros están restringidos o no se pudieron calcular y no se muestran.",
     "value": "Campo de valor",
     "viewData": "Ver datos",
@@ -6237,8 +6237,8 @@
     "readAll": "Todos",
     "readNone": "Ninguno",
     "readOwn": "Asignados",
-    "recordTypes": "Tipos de registro",
-    "recordTypesHint": "Los tipos nuevos empiezan sin acceso. Los elementos integrados heredan el acceso de su registro principal.",
+    "recordTypes": "Listas",
+    "recordTypesHint": "Las listas nuevas empiezan sin acceso. Los registros de una sublista heredan el acceso de su registro principal.",
     "resourceHeader": "Recurso",
     "resources": {
       "activityLog": "Registro de auditoría",
@@ -6248,7 +6248,7 @@
       "inboxMessages": "Mensajes de la bandeja de entrada",
       "publicLinks": "Enlaces públicos",
       "routines": "Automatizaciones",
-      "users": "Usuarios y roles",
+      "users": "Miembros y roles",
       "wiki": "Base de conocimientos"
     },
     "systemAlert": "Este es un rol del sistema y no se puede editar ni eliminar.",
@@ -6262,7 +6262,7 @@
     "system": "Sistema"
   },
   "RoutineAdministration": {
-    "help": "Como administrador de la empresa, puedes pausar o eliminar esta automatización, pero no editarla, probarla ni ejecutarla.",
+    "help": "Como administrador, puedes pausar o eliminar esta automatización, pero no editarla, probarla ni ejecutarla.",
     "pause": "Pausar automatización",
     "pauseConfirmation": "¿Pausar «{name}»? Las ejecuciones en cola se omitirán.",
     "pauseTitle": "Pausar automatización",
@@ -6309,10 +6309,10 @@
     },
     "never": "Nunca",
     "owner": "Propietario",
-    "ownerOnlyEdit": "Esta automatización es de solo lectura para ti. Solo se ejecuta como {owner}, quien puede editarla o pausarla. Los administradores de la empresa solo pueden pausarla o eliminarla.",
+    "ownerOnlyEdit": "Esta automatización es de solo lectura para ti. Solo se ejecuta como {owner}, quien puede editarla o pausarla. Los administradores solo pueden pausarla o eliminarla.",
     "ownerPermissionReadOnly": "Tu rol te permite ver esta automatización y sus ejecuciones, pero no modificarla ni probarla.",
     "ownerUnavailable": "Propietario no disponible",
-    "ownerUnavailableReadOnly": "Esta automatización ya no tiene un propietario disponible, por lo que permanece en pausa y en modo de solo lectura. Un administrador de la empresa puede eliminarla.",
+    "ownerUnavailableReadOnly": "Esta automatización ya no tiene un propietario disponible, por lo que permanece en pausa y en modo de solo lectura. Un administrador puede eliminarla.",
     "ranAs": "Ejecutada como {owner}",
     "readOnlyTitle": "Acceso de solo lectura",
     "reviewWikiProposals": "Revisar",
@@ -6598,7 +6598,7 @@
     "buttonLabel": "Regístrate con {provider}",
     "inviteSubtitle": "{inviterName} te ha invitado a unirte a un espacio de trabajo en Customermates. Elige cómo quieres crear tu cuenta.",
     "inviteSubtitleNamed": "{inviterName} te ha invitado a unirte a {workspace} en Customermates. Elige cómo quieres crear tu cuenta.",
-    "inviteTitle": "Aceptar la invitación de la empresa",
+    "inviteTitle": "Aceptar la invitación al espacio de trabajo",
     "signUpCta": "Crear una cuenta",
     "switchToSignIn": "¿Ya tienes una cuenta? <signInLink>Inicia sesión →</signInLink>",
     "title": "Crea una cuenta de Customermates"
@@ -6611,7 +6611,7 @@
       "calendar": "Las fechas de tus registros en un solo calendario",
       "clientOverview": "Cada cliente con su estado y responsable de un vistazo",
       "clients": "Cada cliente con el trabajo que haces para él",
-      "dashboard": "Widgets creados a partir de las listas y campos del espacio",
+      "dashboard": "Widgets creados a partir de las listas y los campos del espacio de trabajo",
       "engagements": "Cada proyecto activo en un solo tablero",
       "inbox": "Las conversaciones junto a sus registros, en Cloud desde Pro",
       "knowledge": "Playbooks y tu forma de trabajar, como un mapa de páginas enlazadas",
@@ -6850,7 +6850,7 @@
     "step1Body": "Esta plantilla queda lista en tu nuevo espacio de trabajo en más o menos un minuto.",
     "step1Link": "Prueba gratuita",
     "step1Title": "Empieza gratis",
-    "step2Body": "Copia el prompt de abajo en Claude, ChatGPT o Codex, conectado a tu espacio de trabajo. Primero lee tu espacio y tu correo y LinkedIn conectados, y después propone la configuración con palabras sencillas.",
+    "step2Body": "Copia el prompt de abajo en Claude, ChatGPT o Codex, conectado a tu espacio de trabajo. Primero lee tu espacio de trabajo y tu correo y LinkedIn conectados, y después propone la configuración con palabras sencillas.",
     "step2Title": "Pega el prompt en tu agente de IA",
     "step3Body": "No se escribe nada hasta que digas que sí. El agente te enseña los contactos que ha encontrado antes de añadirlos, no crea registros de ejemplo, no envía nada y al terminar te dice qué existe.",
     "step3Title": "Aprueba el plan",
@@ -6877,7 +6877,7 @@
         },
         "clickup": {
           "export": "Usa Export Items en los ajustes del espacio de trabajo para obtener un CSV de todas las tareas, o exporta una vista de lista o tabla en CSV o Excel. Los nombres de los menús cambian, así que compruébalos en la aplicación actual.",
-          "moves": "Los nombres de las tareas pasan a ser nombres de oportunidades o de empresas, según el tipo de elemento CRM, que el agente usa para dividir una exportación en varias listas. Los muchos estados se reducen a las cuatro o seis etapas de tu entrevista.",
+          "moves": "Los nombres de las tareas pasan a ser nombres de oportunidades o de organizaciones, según el tipo de elemento CRM, que el agente usa para dividir una exportación en varias listas. Los muchos estados se reducen a las cuatro o seis etapas de tu entrevista.",
           "name": "ClickUp",
           "replaces": "Una lista CRM con muchos estados y campos personalizados para nombre del contacto, correo, etapa de venta y servicio.",
           "stays": "Las vistas, paneles, automatizaciones, documentos, control de tiempo, dependencias y diagramas de Gantt no se trasladan."
@@ -6907,7 +6907,7 @@
           "export": "Cada miembro de un tablero puede exportarlo a JSON, que incluye también los comentarios más recientes. El CSV requiere un espacio de trabajo Premium y omite los comentarios. Ninguno de los dos formatos se puede volver a importar en Trello.",
           "moves": "Los nombres de las listas pasan a ser opciones de etapa, los nombres de las tarjetas nombres de oportunidades, las etiquetas opciones, las fechas de vencimiento fechas del siguiente paso, las descripciones notas y los miembros miembros del equipo. Tu agente pregunta primero qué es una tarjeta: una persona, una empresa o una oportunidad.",
           "name": "Trello",
-          "replaces": "Un tablero donde las listas son etapas y las tarjetas son contactos u oportunidades.",
+          "replaces": "Un tablero donde las listas son etapas y las tarjetas son leads u oportunidades.",
           "stays": "Las automatizaciones de Butler, los power-ups, las imágenes de portada y las tarjetas plantilla no se trasladan."
         }
       }
@@ -7141,9 +7141,9 @@
     "url": "URL"
   },
   "WebhookModal": {
-    "allAccessibleTypes": "Todos los tipos accesibles",
+    "allAccessibleTypes": "Todas las listas accesibles",
     "bodyTemplateDescription": "Plantilla JSON opcional para el cuerpo de la petición, para receptores que esperan una forma fija. Déjala vacía para enviar el sobre de evento estándar.",
-    "currentUser": "Usuario actual",
+    "currentUser": "Miembro actual",
     "disabled": "Desactivado",
     "enabled": "Activado",
     "headersDescription": "Cabeceras opcionales enviadas en cada entrega, una por línea como Nombre: valor. Úsalas para receptores que exigen su propia autenticación. Content-Type y la cabecera de firma no se pueden sobrescribir.",
@@ -7154,7 +7154,7 @@
     "pausedOwnerInactive": "Este webhook se pausó porque su propietario ya no es un miembro activo de este espacio de trabajo. Vuelve a activarlo para hacerte cargo: las entregas seguirán entonces tu acceso.",
     "pausedTriggerFieldDeleted": "Este webhook se pausó porque se eliminó el campo que lo disparaba. Elige un nuevo disparador y vuelve a activarlo.",
     "recordOwner": "Miembro cuyos permisos se usan",
-    "recordOwnerHelp": "Los envíos usan los permisos actuales de este miembro. Solo un administrador puede elegir otro miembro. Los filtros se evalúan al cambiar el registro, no al eliminarlo.",
+    "recordOwnerHelp": "Las entregas de registros usan los permisos actuales de este miembro. Solo un administrador puede elegir otro propietario. Los filtros se evalúan al cambiar el registro, no al eliminarlo.",
     "secretDescription": "Secreto opcional que se usa para generar una firma HMAC-SHA256 enviada en la cabecera X-Webhook-Signature. Para verificarla, calcula el hash del cuerpo de la solicitud con este secreto usando HMAC-SHA256 y compáralo con el valor de la cabecera.",
     "title": "Webhook",
     "urlDescription": "La URL del endpoint a la que se enviarán los eventos de webhook mediante solicitudes POST."
@@ -7508,7 +7508,7 @@
       "completedBody": "Todo está listo.",
       "completedTitle": "Tu espacio de trabajo está listo",
       "eyebrow": "Mate está construyendo",
-      "failedBody": "Todo lo terminado se conserva. Reintenta la parte que no terminó para completar tu espacio.",
+      "failedBody": "Todo lo terminado se conserva. Reintenta la parte que no terminó para completar tu espacio de trabajo.",
       "failedTitle": "Una parte de la configuración no terminó",
       "keepsRunning": "Puedes continuar mientras se completa la construcción.",
       "phases": {
@@ -7544,8 +7544,8 @@
       "invalidPlan": "El plan no encajaba con tu espacio de trabajo.",
       "permission": "Tu rol no permite este cambio.",
       "schemaChanged": "Tu espacio de trabajo cambió mientras se ejecutaba esta parte.",
-      "spendCap": "Se agotó el presupuesto de configuración de este espacio, así que esta parte se detuvo. Todo lo terminado se conserva. Escríbenos y te ayudaremos a terminar la configuración.",
-      "supportSubject": "Presupuesto de configuración del espacio"
+      "spendCap": "Se agotó el presupuesto de configuración de este espacio de trabajo, así que esta parte se detuvo. Todo lo terminado se conserva. Escríbenos y te ayudaremos a terminar la configuración.",
+      "supportSubject": "Presupuesto de configuración del espacio de trabajo"
     },
     "interview": {
       "addEntry": "Añadir una entrada",
@@ -7600,7 +7600,7 @@
       }
     },
     "plan": {
-      "build": "Construir mi espacio",
+      "build": "Construir mi espacio de trabajo",
       "changeNamed": "Cambiar {item}",
       "eyebrow": "Plan de Mate",
       "failedTitle": "No se pudo preparar el plan",
