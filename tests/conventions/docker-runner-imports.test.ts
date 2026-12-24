@@ -147,6 +147,19 @@ describe("Docker runner stage", () => {
     expect(readable).toBeGreaterThan(context);
   });
 
+  it("leaves the preview tool for the email templates out of the image", () => {
+    const [, builder = ""] = source("Dockerfile").split(/^FROM\s+\S+\s+AS\s+builder\s*$/imu);
+    const lines = builder.split(/^FROM\s/imu)[0].split("\n");
+    const build = lines.indexOf("RUN yarn build");
+    const removal = lines.indexOf("RUN rm -rf node_modules/@react-email/preview-server node_modules/react-email");
+    const { dependencies } = JSON.parse(source("package.json")) as { dependencies: Record<string, string> };
+
+    expect(build).toBeGreaterThanOrEqual(0);
+    expect(removal).toBeGreaterThan(build);
+    expect(Object.keys(dependencies)).not.toContain("react-email");
+    expect(Object.keys(dependencies)).not.toContain("@react-email/preview-server");
+  });
+
   it("lets the node user write what the app writes at run time", () => {
     expect(stage).toMatch(/^COPY\s+--from=builder\s+--chown=node:node\s+\/app\/\.next\s+\.\/\.next\s*$/mu);
     expect(stage).toMatch(/^RUN\s+chown\s+node:node\s+\/app\s*$/mu);
@@ -194,6 +207,16 @@ describe("Docker runner stage", () => {
 
     expect(readFileSync(fumadocsNext, "utf8")).toMatch(/process\.env\._FUMADOCS_MDX !== ["']1["']/u);
     expect(stage).toMatch(/^ENV\s+_FUMADOCS_MDX=1\s*$/mu);
+  });
+
+  // The workflow set-up loads dotenv, which writes a random line about its own products into every start log.
+  it("keeps the messages of dotenv out of the start log", () => {
+    const requireFromSetup = createRequire(
+      createRequire(join(REPO_ROOT, "package.json")).resolve("@workflow/world-postgres"),
+    );
+
+    expect(readFileSync(requireFromSetup.resolve("dotenv"), "utf8")).toContain("DOTENV_CONFIG_QUIET");
+    expect(stage).toMatch(/^ENV\s+DOTENV_CONFIG_QUIET=true\s*$/mu);
   });
 
   // The browser suite and the page crawl start the same production server. Without the guard the content plugin reads

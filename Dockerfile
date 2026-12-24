@@ -21,6 +21,9 @@ RUN find /app -path /app/node_modules -prune -o -exec chmod a+rX {} +
 # The image ships the packages installed for its own platform, so its licence inventory is generated from them here.
 RUN node scripts/licenses/third-party-licenses.mjs
 RUN yarn build
+# The preview tool for the email templates runs on a developer's machine only. It is 520 MB on disk and 150 MB of every
+# download.
+RUN rm -rf node_modules/@react-email/preview-server node_modules/react-email
 
 FROM base AS runner
 ENV APP_MODE=self-hosted
@@ -28,6 +31,7 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV CHECKPOINT_DISABLE=1
 ENV NPM_CONFIG_UPDATE_NOTIFIER=false
+ENV DOTENV_CONFIG_QUIET=true
 ENV _FUMADOCS_MDX=1
 COPY --from=builder /app/package.json ./package.json
 COPY --from=builder /app/yarn.lock ./yarn.lock
