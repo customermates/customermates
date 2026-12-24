@@ -140,9 +140,7 @@ describe("public acquisition UI contract", () => {
       "app/[locale]/(static)/n8n-crm/components/automation-benefits.tsx",
     ]) {
       const section = source(route);
-      expect(section, route).toContain(
-        "rounded-card border border-border bg-card",
-      );
+      expect(section, route).toContain("rounded-(--mk-radius-lg) border border-border bg-card");
       expect(section, route).not.toContain("grid border-y border-border");
     }
   });

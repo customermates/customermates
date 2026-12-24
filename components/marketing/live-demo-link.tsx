@@ -23,7 +23,7 @@ export function LiveDemoLink({ className, href, label }: Props) {
     >
       <span
         className={cn(
-          "glass-surface inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-foreground shadow-md",
+          "mk-glass inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-foreground shadow-md",
           FOCUS_GROUP_CLASS,
         )}
       >

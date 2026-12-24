@@ -27,7 +27,7 @@ export function ArticleOffer({
       className="not-prose my-10 rounded-xl border border-border-strong bg-background p-5 sm:p-6"
       data-article-offer=""
     >
-      <p className="text-eyebrow">{BRAND_NAME}</p>
+      <p className="mk-eyebrow leading-5">{BRAND_NAME}</p>
 
       <p className="mt-2 text-lg font-semibold tracking-tight text-balance text-foreground">{action}</p>
 
