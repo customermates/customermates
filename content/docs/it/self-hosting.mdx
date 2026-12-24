@@ -230,10 +230,11 @@ docker compose pull
 docker compose up -d --remove-orphans
 ```
 
-**Aggiornamento dalla v1.7.0 o da una versione precedente:** dalla v1.7.1 il container dell’app esegue da solo le sue [attività pianificate](#scheduled-jobs). Se finora nulla le ha chiamate sul tuo server, il primo avvio le recupera in pochi minuti, e ciò che elimina torna solo con il backup:
+**Aggiornamento dalla v1.7.0 o da una versione precedente:** dalla v1.7.1 il container dell’app esegue da solo le sue [attività pianificate](#scheduled-jobs). Se finora nulla le ha chiamate sul tuo server, aggiorna direttamente alla v1.12.0 o successiva, perché ciò che fa il primo avvio dipende dalla versione:
 
-- Elimina definitivamente gli elementi che sono nel [Cestino](/docs/app-trash) da più di 30 giorni, i file rimossi dai record più di 30 giorni fa, i caricamenti mai salvati, le chiamate webhook ricevute più di 30 giorni fa, oltre alle notifiche e alle esecuzioni delle automazioni più vecchie di 90 giorni. Ripristina prima dell’aggiornamento ciò che vuoi conservare.
-- Esegue le automazioni per data degli ultimi 7 giorni, invia le chiamate webhook ancora in attesa e, se l’e-mail è configurata, e-mail sulle notifiche recenti non lette.
+- **Dalla v1.12.0 il passato resta intatto.** Ciò che ora è nel [Cestino](/docs/app-trash) resta per altri 30 giorni da quell’avvio, e così i file rimossi dai record e i caricamenti mai salvati. Se nel Cestino c’è qualcosa, il log dell’app indica il giorno a partire dal quale viene eliminato. Le automazioni per data che hai già cominciano con le date successive a quell’avvio.
+- **Le versioni precedenti, a partire dalla v1.7.1, recuperano il passato in pochi minuti.** Eliminano definitivamente gli elementi che sono nel Cestino da più di 30 giorni, i file rimossi dai record più di 30 giorni fa e i caricamenti mai salvati, ed eseguono le automazioni per data degli ultimi 7 giorni. Ciò che eliminano torna solo con il backup, quindi ripristina ciò che vuoi conservare prima di aggiornare a una di queste.
+- Ogni versione elimina le chiamate webhook ricevute più di 30 giorni fa, oltre alle notifiche e alle esecuzioni delle automazioni più vecchie di 90 giorni. Invia inoltre le chiamate webhook ancora in attesa e, se l’e-mail è configurata, e-mail sulle notifiche recenti non lette.
 
 Per controllare prima ed eseguire le attività più tardi, scarica il `docker-compose.yml` attuale come sopra, imposta `SELF_HOSTED_SCHEDULER=off` nel `.env` e aggiorna; quando vuoi farle partire, rimuovi la riga ed esegui `docker compose up -d`. Se un crontab sul tuo server chiama `/api/cron/...`, rimuovi quelle righe. Se nel `.env` c’è ancora `RESEND_API_KEY="XXX"` e non hai una chiave, cambiala in `RESEND_API_KEY=`. L’app non parte con un `BETTER_AUTH_SECRET` più corto di 32 caratteri; uno nuovo disconnette tutti, e le chiavi salvate dei fornitori di IA vanno inserite di nuovo.
 

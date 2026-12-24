@@ -230,10 +230,11 @@ docker compose pull
 docker compose up -d --remove-orphans
 ```
 
-**Updating from v1.7.0 or older:** since v1.7.1 the app container runs its [scheduled jobs](#scheduled-jobs) by itself. If nothing has called them on your server so far, the first start makes up for them within a few minutes, and what it deletes comes back only with the backup:
+**Updating from v1.7.0 or older:** since v1.7.1 the app container runs its [scheduled jobs](#scheduled-jobs) by itself. If nothing has called them on your server so far, update straight to v1.12.0 or later, because what the first start does depends on the version:
 
-- It permanently deletes items that have been in [Trash](/docs/app-trash) for more than 30 days, files removed from records more than 30 days ago, uploads that were never saved, received webhook calls older than 30 days, and notifications and automation runs older than 90 days. Restore what you want to keep before you update.
-- It runs date automations for dates reached in the last 7 days, sends webhook calls that were still waiting and, with email set up, sends emails about recent unread notifications.
+- **v1.12.0 and later leave the past alone.** What is in [Trash](/docs/app-trash) now stays for 30 more days from that start, and so do files removed from records and uploads that were never saved. If something is in Trash, the app log names the day from which it is deleted. Date automations you already have begin with dates from that start on.
+- **Earlier versions from v1.7.1 on make up for the past within a few minutes.** They permanently delete items that have been in Trash for more than 30 days, files removed from records more than 30 days ago and uploads that were never saved, and they run date automations for dates reached in the last 7 days. What they delete comes back only with the backup, so restore what you want to keep before you update to one of them.
+- Every version deletes received webhook calls older than 30 days, and notifications and automation runs older than 90 days. It also sends webhook calls that were still waiting and, with email set up, emails about recent unread notifications.
 
 To look first and run the jobs later, download the current `docker-compose.yml` as above, set `SELF_HOSTED_SCHEDULER=off` in `.env` and update; when you are ready, remove the line and run `docker compose up -d`. If a crontab on your server calls `/api/cron/...`, remove those lines. If `.env` still says `RESEND_API_KEY="XXX"` and you have no key, change it to `RESEND_API_KEY=`. The app does not start with a `BETTER_AUTH_SECRET` shorter than 32 characters; a new one signs everyone out, and saved AI provider keys have to be entered again.
 

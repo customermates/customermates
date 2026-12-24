@@ -230,10 +230,11 @@ docker compose pull
 docker compose up -d --remove-orphans
 ```
 
-**Aktualizacja z wersji v1.7.0 lub starszej:** od v1.7.1 kontener aplikacji sam uruchamia swoje [zaplanowane zadania](#scheduled-jobs). Jeśli dotąd nic ich na Twoim serwerze nie wywoływało, pierwsze uruchomienie nadrabia je w ciągu kilku minut, a to, co usunie, wraca tylko z kopii zapasowej:
+**Aktualizacja z wersji v1.7.0 lub starszej:** od v1.7.1 kontener aplikacji sam uruchamia swoje [zaplanowane zadania](#scheduled-jobs). Jeśli dotąd nic ich na Twoim serwerze nie wywoływało, zaktualizuj od razu do v1.12.0 lub nowszej, bo to, co robi pierwsze uruchomienie, zależy od wersji:
 
-- Usuwa na stałe elementy, które są w [Koszu](/docs/app-trash) dłużej niż 30 dni, pliki usunięte z rekordów ponad 30 dni temu, przesłane pliki, których nigdy nie zapisano, odebrane wywołania webhooków starsze niż 30 dni oraz powiadomienia i uruchomienia automatyzacji starsze niż 90 dni. Przed aktualizacją przywróć to, co chcesz zachować.
-- Uruchamia automatyzacje według daty z ostatnich 7 dni, wysyła wywołania webhooków, które jeszcze czekały, a jeśli e-mail jest skonfigurowany, także e-maile o niedawnych nieprzeczytanych powiadomieniach.
+- **Od v1.12.0 przeszłość pozostaje nietknięta.** To, co jest teraz w [Koszu](/docs/app-trash), zostaje jeszcze przez 30 dni od tego uruchomienia, podobnie jak pliki usunięte z rekordów i przesłane pliki, których nigdy nie zapisano. Jeśli coś jest w Koszu, log aplikacji podaje dzień, od którego zostanie to usunięte. Automatyzacje według daty, które już masz, zaczynają od dat po tym uruchomieniu.
+- **Wcześniejsze wersje, począwszy od v1.7.1, nadrabiają zaległości w ciągu kilku minut.** Usuwają na stałe elementy, które są w Koszu dłużej niż 30 dni, pliki usunięte z rekordów ponad 30 dni temu oraz przesłane pliki, których nigdy nie zapisano, i uruchamiają automatyzacje według daty z ostatnich 7 dni. To, co usuną, wraca tylko z kopii zapasowej, więc przed aktualizacją do jednej z nich przywróć to, co chcesz zachować.
+- Każda wersja usuwa odebrane wywołania webhooków starsze niż 30 dni oraz powiadomienia i uruchomienia automatyzacji starsze niż 90 dni. Wysyła też wywołania webhooków, które jeszcze czekały, a jeśli e-mail jest skonfigurowany, także e-maile o niedawnych nieprzeczytanych powiadomieniach.
 
 Aby najpierw sprawdzić, a zadania uruchomić później, pobierz aktualny plik `docker-compose.yml` jak wyżej, ustaw w `.env` `SELF_HOSTED_SCHEDULER=off` i wykonaj aktualizację; gdy wszystko będzie gotowe, usuń ten wiersz i uruchom `docker compose up -d`. Jeśli crontab na Twoim serwerze wywołuje `/api/cron/...`, usuń te wiersze. Jeśli w `.env` nadal jest `RESEND_API_KEY="XXX"`, a nie masz klucza, zmień to na `RESEND_API_KEY=`. Aplikacja nie uruchamia się z `BETTER_AUTH_SECRET` krótszym niż 32 znaki; nowy wylogowuje wszystkich, a zapisane klucze dostawców AI trzeba wpisać ponownie.
 

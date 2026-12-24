@@ -230,10 +230,11 @@ docker compose pull
 docker compose up -d --remove-orphans
 ```
 
-**Updaten vanaf v1.7.0 of ouder:** sinds v1.7.1 voert de app-container zijn [geplande taken](#scheduled-jobs) zelf uit. Als niets ze tot nu toe op je server heeft aangeroepen, haalt de eerste start ze binnen een paar minuten in, en wat hij verwijdert komt alleen met de back-up terug:
+**Updaten vanaf v1.7.0 of ouder:** sinds v1.7.1 voert de app-container zijn [geplande taken](#scheduled-jobs) zelf uit. Als niets ze tot nu toe op je server heeft aangeroepen, update dan meteen naar v1.12.0 of nieuwer, want wat de eerste start doet, hangt af van de versie:
 
-- Hij verwijdert definitief items die langer dan 30 dagen in de [Prullenbak](/docs/app-trash) staan, bestanden die meer dan 30 dagen geleden uit records zijn verwijderd, uploads die nooit zijn opgeslagen, ontvangen webhookaanroepen van meer dan 30 dagen oud, en meldingen en uitvoeringen van automatiseringen van meer dan 90 dagen oud. Herstel vóór de update wat je wilt houden.
-- Hij voert datumautomatiseringen van de laatste 7 dagen uit, verstuurt webhookaanroepen die nog wachtten en, als e-mail is ingesteld, e-mails over recente ongelezen meldingen.
+- **Vanaf v1.12.0 blijft het verleden met rust.** Wat nu in de [Prullenbak](/docs/app-trash) staat, blijft vanaf die start nog 30 dagen bewaard, net als bestanden die uit records zijn verwijderd en uploads die nooit zijn opgeslagen. Staat er iets in de Prullenbak, dan noemt het applog de dag vanaf wanneer het wordt verwijderd. Datumautomatiseringen die je al hebt, beginnen met datums vanaf die start.
+- **Eerdere versies vanaf v1.7.1 halen het verleden binnen een paar minuten in.** Ze verwijderen definitief items die langer dan 30 dagen in de Prullenbak staan, bestanden die meer dan 30 dagen geleden uit records zijn verwijderd en uploads die nooit zijn opgeslagen, en ze voeren datumautomatiseringen van de laatste 7 dagen uit. Wat ze verwijderen, komt alleen met de back-up terug. Herstel dus wat je wilt houden voordat je naar een van deze versies updatet.
+- Elke versie verwijdert ontvangen webhookaanroepen van meer dan 30 dagen oud, en meldingen en uitvoeringen van automatiseringen van meer dan 90 dagen oud. Ook verstuurt ze webhookaanroepen die nog wachtten en, als e-mail is ingesteld, e-mails over recente ongelezen meldingen.
 
 Wil je eerst kijken en de taken later laten draaien, download dan het huidige `docker-compose.yml` zoals hierboven, zet `SELF_HOSTED_SCHEDULER=off` in `.env` en voer de update uit; als je zover bent, verwijder je de regel en voer je `docker compose up -d` uit. Roept een crontab op je server `/api/cron/...` aan, verwijder die regels dan. Staat er in `.env` nog `RESEND_API_KEY="XXX"` en heb je geen sleutel, maak er dan `RESEND_API_KEY=` van. De app start niet met een `BETTER_AUTH_SECRET` van minder dan 32 tekens; een nieuwe meldt iedereen af, en opgeslagen sleutels van AI-aanbieders moeten opnieuw worden ingevoerd.
 
