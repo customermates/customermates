@@ -93,12 +93,12 @@
           "manage": "Aprobar este cambio de rol"
         },
         "routines": {
-          "configure": "Listo para pausar o ejecutar la automatización",
-          "delete": "Listo para mover la automatización y su historial a la Papelera"
+          "configure": "Listo para pausar o ejecutar la automatización programada",
+          "delete": "Listo para mover la automatización programada y su historial a la papelera"
         },
         "rules": {
-          "create": "Listo para crear la regla de automatización",
-          "manage": "Listo para cambiar una regla de automatización"
+          "create": "Listo para crear la automatización",
+          "manage": "Listo para cambiar una automatización"
         },
         "support": {
           "escalate": "Listo para enviar tu solicitud al soporte por correo"
@@ -135,16 +135,16 @@
         "recordsDeletePermanent": "Esta acción no se puede deshacer.",
         "roleDelete": "Eliminar el rol seleccionado",
         "roleSave": "Guardar el rol y su acceso a registros",
-        "routineDelete": "Mover la automatización seleccionada y su historial a la Papelera, donde puedes restaurarla durante 30 días",
-        "routinePause": "Pausar la automatización seleccionada",
-        "routineRun": "Ejecutar ahora la automatización seleccionada",
-        "ruleDelete": "Eliminar de forma permanente la regla seleccionada y su historial de ejecuciones",
-        "ruleDisable": "Desactivar la regla seleccionada",
+        "routineDelete": "Mover la automatización programada seleccionada y su historial de ejecuciones a la papelera, donde puedes restaurarla durante 30 días",
+        "routinePause": "Pausar la automatización programada seleccionada",
+        "routineRun": "Ejecutar ahora la automatización programada seleccionada",
+        "ruleDelete": "Eliminar definitivamente la automatización seleccionada y su historial de ejecuciones",
+        "ruleDisable": "Desactivar la automatización seleccionada",
         "ruleDraft": "Guardada como borrador, sin activar",
-        "ruleEnable": "Activar la regla seleccionada",
+        "ruleEnable": "Activar la automatización seleccionada",
         "ruleLive": "Se activa de inmediato",
         "ruleSummary": "Cuando {when}, entonces {then}",
-        "ruleUpdate": "Cambiar la regla seleccionada",
+        "ruleUpdate": "Cambiar la automatización seleccionada",
         "salesListSave": "Añadir el prospecto seleccionado a una lista de Sales Navigator",
         "salesListSaveTarget": "Añadir {target} a la lista {list} de Sales Navigator",
         "socialAccept": "Aceptar la solicitud de conexión seleccionada",
@@ -205,7 +205,7 @@
           "recordCreated": "se crea un registro",
           "recordUpdated": "se actualiza un registro",
           "schedule": "llega la hora programada",
-          "webhookReceived": "se recibe un webhook"
+          "webhookReceived": "llega un webhook"
         }
       },
       "state": {
@@ -364,36 +364,36 @@
             "running": "Cambiando la programación de la automatización"
           },
           "create": {
-            "done": "Automatización creada",
-            "error": "No se pudo crear la automatización",
-            "running": "Creando una automatización"
+            "done": "Automatización programada creada",
+            "error": "No se pudo crear la automatización programada",
+            "running": "Creando una automatización programada"
           },
           "delete": {
-            "done": "Automatización eliminada",
-            "error": "No se pudo eliminar la automatización",
-            "running": "Eliminando la automatización"
+            "done": "Automatización programada eliminada",
+            "error": "No se pudo eliminar la automatización programada",
+            "running": "Eliminando la automatización programada"
           },
           "read": {
-            "done": "Automatizaciones consultadas",
-            "error": "No se pudieron consultar las automatizaciones",
-            "running": "Consultando automatizaciones"
+            "done": "Automatizaciones programadas consultadas",
+            "error": "No se pudieron consultar las automatizaciones programadas",
+            "running": "Consultando las automatizaciones programadas"
           },
           "update": {
-            "done": "Automatización actualizada",
-            "error": "No se pudo actualizar la automatización",
-            "running": "Actualizando la automatización"
+            "done": "Automatización programada actualizada",
+            "error": "No se pudo actualizar la automatización programada",
+            "running": "Actualizando la automatización programada"
           }
         },
         "rules": {
           "create": {
-            "done": "Regla de automatización creada",
-            "error": "No se pudo crear la regla de automatización",
-            "running": "Creando la regla de automatización"
+            "done": "Automatización creada",
+            "error": "No se pudo crear la automatización",
+            "running": "Creando la automatización"
           },
           "manage": {
-            "done": "Regla de automatización cambiada",
-            "error": "No se pudo cambiar la regla de automatización",
-            "running": "Cambiando la regla de automatización"
+            "done": "Automatización cambiada",
+            "error": "No se pudo cambiar la automatización",
+            "running": "Cambiando la automatización"
           }
         },
         "support": {
@@ -715,30 +715,30 @@
         "routines": {
           "data": {
             "create-routine": {
-              "label": "Crear una automatización",
-              "prompt": "Usa mi base de conocimientos y las automatizaciones existentes para decidir qué automatizar. Pregunta solo si el desencadenante o la acción no están claros y luego créala."
+              "label": "Crear una automatización programada",
+              "prompt": "Usa mi base de conocimientos y las automatizaciones programadas existentes para decidir qué automatizar. Pregunta solo si el disparador o la acción no están claros y luego créala."
             },
             "routine-health": {
-              "label": "Revisar mis automatizaciones",
-              "prompt": "Revisa mis automatizaciones y señala solapamientos, carencias, automatizaciones pausadas y ejecuciones fallidas recientes. No hagas ningún cambio."
+              "label": "Revisar mis automatizaciones programadas",
+              "prompt": "Revisa mis automatizaciones programadas y señala solapamientos, carencias, automatizaciones pausadas y ejecuciones fallidas recientes. No hagas ningún cambio."
             },
             "routines-tour-data": {
-              "label": "Explicar mis automatizaciones",
-              "prompt": "Explica qué hace cada una de mis automatizaciones, cuándo se ejecuta y a qué registros o mensajes puede afectar."
+              "label": "Explicar mis automatizaciones programadas",
+              "prompt": "Explica qué hace cada una de mis automatizaciones programadas, cuándo se ejecuta y a qué registros o mensajes puede afectar."
             }
           },
           "empty": {
             "first-routine": {
-              "label": "Crear mi primera automatización",
-              "prompt": "Usa mi base de conocimientos y el espacio de trabajo para proponer una primera automatización útil. Pregunta solo si el desencadenante o la acción no están claros y luego créala."
+              "label": "Crear mi primera automatización programada",
+              "prompt": "Usa mi base de conocimientos y el espacio de trabajo para proponer una primera automatización programada útil. Pregunta solo si el disparador o la acción no están claros y luego créala."
             },
             "routine-ideas": {
-              "label": "Sugerir automatizaciones útiles",
-              "prompt": "Revisa mi espacio de trabajo y sugiere tres automatizaciones útiles para tareas recurrentes. No crees nada todavía."
+              "label": "Sugerir automatizaciones programadas útiles",
+              "prompt": "Revisa mi espacio de trabajo y sugiere tres automatizaciones programadas útiles para tareas recurrentes. No crees nada todavía."
             },
             "routines-tour": {
-              "label": "Aprender cómo funcionan",
-              "prompt": "Guíame por la página Automatizaciones y explica las programaciones, los eventos desencadenantes, las pruebas, los créditos y el historial de ejecuciones. No hagas ningún cambio."
+              "label": "Conocer las automatizaciones programadas",
+              "prompt": "Guíame por la página Automatizaciones y explica las programaciones, los disparadores por evento, las pruebas, los créditos y el historial de ejecuciones. No hagas ningún cambio."
             }
           }
         },
@@ -1125,8 +1125,8 @@
       "notificationKind": "Aparece en la campana como",
       "operator": "Condición",
       "placeholders": "En los títulos y detalles, {recordName} se sustituye por el nombre del registro y {ruleName} por el nombre de esta automatización.",
-      "schedule": "Horario",
-      "scheduleCustom": "Personalizado (cron)",
+      "schedule": "Programación",
+      "scheduleCustom": "Personalizada (cron)",
       "scheduleSummary": "{schedule} ({timezone}). Cada ejecución empieza sin registro.",
       "timezone": "Zona horaria",
       "title": "Título",
@@ -1159,14 +1159,14 @@
       "disabledByUser": "Desactivada.",
       "ownerInactive": "Desactivada porque su propietario ya no es un miembro activo.",
       "ownerMissing": "Desactivada porque no tiene propietario.",
-      "planPaused": "Desactivada porque el plan permite menos reglas activas. Se activa de nuevo cuando el plan lo permite."
+      "planPaused": "Desactivada porque el plan permite menos automatizaciones activas. Se activa de nuevo cuando el plan lo permite."
     },
     "effect": {
       "agent": "Pedírselo a un agente",
       "callWebhook": "Llamar a un webhook",
       "createRecord": "Crear un registro",
-      "notify": "Notificar",
-      "setField": "Fijar un campo"
+      "notify": "Avisar",
+      "setField": "Establecer un campo"
     },
     "emptyBody": "Recuerda antes de que se cierre una oportunidad, crea una tarea de seguimiento cuando cambie un registro o avisa a tu equipo cuando llegue un formulario.",
     "emptyTitle": "Aún no hay automatizaciones",
@@ -1313,7 +1313,7 @@
       "replay": {
         "back": "Volver a editar",
         "changed": "La automatización cambió después de esta ejecución, así que algunos pasos no se pudieron asociar.",
-        "notRecorded": "Sin registro",
+        "notRecorded": "No registrado",
         "show": "Ver en el lienzo",
         "showing": "Ejecución de {time}"
       },
@@ -1346,7 +1346,7 @@
         "paused": "En pausa"
       }
     },
-    "neverRun": "Todavía no se ha ejecutado",
+    "neverRun": "Aún no se ha ejecutado",
     "palette": {
       "agent": {
         "hint": "Dale una tarea a un agente con palabras sencillas",
@@ -1421,10 +1421,10 @@
       "followUpAfterOffer": {
         "description": "Cuando cambia la etapa, crear una tarea de seguimiento para dentro de 3 días y avisar al propietario.",
         "effects": {
-          "action": "Dar seguimiento a {record}",
+          "action": "Hacer seguimiento de {record}",
           "notify": "Oferta enviada: {record}"
         },
-        "title": "Dar seguimiento tras una oferta"
+        "title": "Hacer seguimiento tras una oferta"
       },
       "remindBeforeRenewal": {
         "description": "30 días antes de que termine un contrato, crear una tarea de renovación y avisar al propietario.",
@@ -1506,7 +1506,7 @@
       "event": "Con un evento",
       "label": "Cómo empieza",
       "replacesEventVersion": "Al guardar, esta versión sustituye a la automatización que se activa por un evento. Cancelar la deja como estaba.",
-      "schedule": "Con un horario"
+      "schedule": "Según una programación"
     },
     "truncated": "Esta lista contiene como máximo {rules} automatizaciones y {routines} automatizaciones programadas, y tu espacio de trabajo tiene más. Las que no aparecen siguen funcionando.",
     "unavailable": {
@@ -1764,7 +1764,7 @@
         "inbox": "mensajes, correo, email, conversaciones, chats, bandeja unificada, mensajes directos, mensajes de LinkedIn, WhatsApp",
         "knowledgeBase": "wiki, notas, páginas, artículos, documentación, playbook, manual, procedimientos, información de la empresa",
         "notifications": "avisos, campana, recordatorios, sin leer, marcar como leído, novedades",
-        "routines": "automatizaciones, programaciones, tareas recurrentes, flujos de trabajo, disparadores, reglas de automatización",
+        "routines": "rutinas, automatizaciones, programaciones, tareas recurrentes, flujos de trabajo, disparadores, reglas de automatización",
         "settings": "preferencias, opciones, cuenta, espacio de trabajo",
         "trash": "elementos eliminados, papelera, restaurar, deshacer eliminación"
       },
@@ -1957,7 +1957,7 @@
       "addressLookupUnavailable": "La búsqueda de direcciones no está disponible en este momento. Escribe la dirección manualmente o vuelve a intentarlo más tarde.",
       "agentApprovalUnavailable": "Esta solicitud de aprobación no está disponible o ha caducado.",
       "agentConversationNotFound": "No se encontró esta conversación o ya no es accesible.",
-      "agentJobClosed": "Esta tarea ya ha terminado, ha caducado o se ha cancelado.",
+      "agentJobClosed": "Esta ejecución ya ha terminado, ha caducado o se ha cancelado.",
       "agentJobCursorInvalid": "Ese enlace de página de las ejecuciones del agente ya no es válido. Vuelve a cargar las ejecuciones e inténtalo de nuevo.",
       "agentJobNotFound": "No se encontró el ID de esta ejecución del agente o no es accesible.",
       "agentLimitReached": "No quedan suficientes créditos de IA para iniciar otra solicitud.",
@@ -2169,7 +2169,7 @@
       "routineScheduleInvalid": "Esa programación no es una expresión cron válida.",
       "routineScheduleRequired": "Elige una programación o una fecha única para esta automatización.",
       "routineScheduleTooFrequent": "Esta programación se ejecuta con demasiada frecuencia. Las automatizaciones programadas pueden ejecutarse como máximo cada 15 minutos.",
-      "routinesCloudOnly": "Las rutinas solo están disponibles en Customermates Cloud. En una instancia autoalojada, usa automatizaciones o conecta un cliente de IA a través del servidor MCP.",
+      "routinesCloudOnly": "Las automatizaciones programadas solo están disponibles en Customermates Cloud. En una instancia autoalojada, usa las demás automatizaciones o conecta un cliente de IA a través del servidor MCP.",
       "routinesRequireCloud": "Las automatizaciones programadas se ejecutan en Customermates Cloud. Una instancia autoalojada no puede ejecutarlas.",
       "routinesRequirePlan": "Las automatizaciones programadas no están incluidas en el plan Free. Cámbiate a Starter ({price} por usuario y mes) para usarlas.",
       "routineTestRequiresEnabled": "Activa la automatización antes de probarla.",
@@ -2281,7 +2281,7 @@
     "events": {
       "automation": {
         "rule": {
-          "fired": "Regla de automatización activada"
+          "fired": "Automatización ejecutada"
         }
       },
       "booking": {
@@ -2366,11 +2366,11 @@
         "updated": "Rol actualizado"
       },
       "routine": {
-        "created": "Automatización creada",
-        "deleted": "Automatización movida a la papelera",
-        "deletedPermanently": "Automatización eliminada definitivamente",
-        "restored": "Automatización restaurada",
-        "updated": "Automatización actualizada"
+        "created": "Automatización programada creada",
+        "deleted": "Automatización programada movida a la papelera",
+        "deletedPermanently": "Automatización programada eliminada definitivamente",
+        "restored": "Automatización programada restaurada",
+        "updated": "Automatización programada actualizada"
       },
       "user": {
         "registered": "Miembro registrado",
@@ -3482,7 +3482,7 @@
     "appOnboarding": "Asistente de configuración",
     "appProfile": "Perfil",
     "appRecords": "Registros",
-    "appRoutines": "Rutinas",
+    "appRoutines": "Automatizaciones programadas",
     "appRunners": "Runners",
     "appSearch": "Búsqueda global",
     "appTrash": "Papelera",
@@ -4009,7 +4009,7 @@
       "goInbox": "Bandeja de entrada",
       "goKnowledgeBase": "Base de conocimientos",
       "goList": "Listas según su posición en tu barra lateral",
-      "goRoutines": "Rutinas",
+      "goRoutines": "Automatizaciones",
       "goSettings": "Ajustes",
       "goWorkspaces": "Cambiar de espacio de trabajo",
       "openFilters": "Abrir los filtros de una lista",
@@ -4276,7 +4276,7 @@
       "templates": "Plantillas",
       "whatsappCrm": "CRM para WhatsApp"
     },
-    "routines": "Rutinas",
+    "routines": "Automatizaciones programadas",
     "search": "Buscar",
     "settings": "Ajustes",
     "trash": "Papelera",
@@ -5159,7 +5159,7 @@
   },
   "PublicForm": {
     "afterSubmit": {
-      "add": "Añadir una automatización",
+      "add": "Nueva automatización",
       "createRecord": "Crear un registro en {list}",
       "noRules": "Ninguna automatización reacciona todavía a este formulario.",
       "notify": "Avisar a {who}",
@@ -5651,7 +5651,7 @@
         "parentAccess": "{source} obtiene su acceso a través de {target}.",
         "requiresRestore": "Restaura primero {target}, {source} pertenece a él.",
         "routine": "La automatización {source} reacciona a {target}.",
-        "rule": "La regla de automatización {source} reacciona a {target}.",
+        "rule": "La automatización {source} reacciona a {target}.",
         "snapshotTrigger": "{source} guarda su valor cuando cambia {target}.",
         "webhook": "El webhook {source} envía cambios de {target}.",
         "widget": "El widget {source} mide {target}."
@@ -6330,7 +6330,7 @@
     "testTriggerStarted": "Ejecución de prueba iniciada.",
     "testTriggerWarning": "Ejecuta esta automatización ahora. Usará tus créditos de IA y puede realizar las acciones indicadas en sus instrucciones.",
     "transcriptOwnerOnly": "Solo {owner}, que ejecutó esta automatización, puede abrir la transcripción completa.",
-    "trigger": "Activador",
+    "trigger": "Disparador",
     "triggerChangedFields": "Campos modificados",
     "triggerChangedFieldsMore": "y más",
     "triggerRecord": "Registro",
@@ -6378,7 +6378,7 @@
     "failed": "Fallida",
     "partial": "Parcial",
     "queued": "En cola",
-    "running": "En ejecución",
+    "running": "En curso",
     "skipped": "Omitida",
     "succeeded": "Correcta"
   },
@@ -6418,7 +6418,7 @@
   },
   "RoutineTriggerKind": {
     "event": "Cuando algo cambia",
-    "schedule": "Según un horario"
+    "schedule": "Según una programación"
   },
   "RoutineWeekday": {
     "friday": "Viernes",
@@ -6607,7 +6607,7 @@
     "alt": "{area} en el espacio de trabajo de ejemplo, con datos de demostración",
     "captions": {
       "agents": "Dónde se ejecutan los pasos de agente: Mate, tu propia clave o tu propio ordenador",
-      "automations": "Automatizaciones y rutinas que se ejecutan solas",
+      "automations": "Automatizaciones que se ejecutan solas",
       "calendar": "Las fechas de tus registros en un solo calendario",
       "clientOverview": "Cada cliente con su estado y responsable de un vistazo",
       "clients": "Cada cliente con el trabajo que haces para él",
@@ -6838,7 +6838,7 @@
     "ruleAgent": "Se ejecuta con tu agente",
     "ruleDueAfter": "{days, plural, one {Vence a los # día} other {Vence a los # días}}",
     "ruleDueSame": "Vence el mismo día",
-    "ruleEngine": "Regla de automatización",
+    "ruleEngine": "Automatización",
     "rulesTitle": "Reglas de seguimiento",
     "searchLabel": "Buscar plantillas",
     "searchPlaceholder": "Buscar por tarea o profesión",

@@ -45,7 +45,7 @@
       "changedDocuments": "Documentos alterados",
       "country": "País",
       "createType": "Novo tipo",
-      "cronExpression": "Agendamento",
+      "cronExpression": "Programação",
       "debounceSeconds": "Tempo de espera",
       "delete": "Movido para a lixeira",
       "deletePermanently": "Excluído permanentemente",
@@ -93,12 +93,12 @@
           "manage": "Aprove esta alteração de função"
         },
         "routines": {
-          "configure": "Pronto para pausar ou executar a automação",
-          "delete": "Pronto para mover a automação e o histórico dela para a Lixeira"
+          "configure": "Pronto para pausar ou executar a automação agendada",
+          "delete": "Pronto para mover a automação agendada e o histórico dela para a lixeira"
         },
         "rules": {
-          "create": "Pronto para criar a regra de automação",
-          "manage": "Pronto para alterar uma regra de automação"
+          "create": "Pronto para criar a automação",
+          "manage": "Pronto para alterar uma automação"
         },
         "support": {
           "escalate": "Pronto para enviar sua solicitação por e-mail ao suporte"
@@ -135,16 +135,16 @@
         "recordsDeletePermanent": "Esta ação não pode ser desfeita.",
         "roleDelete": "Excluir a função selecionada",
         "roleSave": "Salvar a função e o acesso dela aos registros",
-        "routineDelete": "Mover a automação selecionada e o histórico de execuções dela para a Lixeira, de onde você pode restaurá-la por 30 dias",
-        "routinePause": "Pausar a automação selecionada",
-        "routineRun": "Executar a automação selecionada agora",
-        "ruleDelete": "Excluir permanentemente a regra selecionada e seu histórico de execuções",
-        "ruleDisable": "Desativar a regra selecionada",
+        "routineDelete": "Mover a automação agendada selecionada e o histórico de execuções dela para a lixeira, de onde você pode restaurá-la por 30 dias",
+        "routinePause": "Pausar a automação agendada selecionada",
+        "routineRun": "Executar a automação agendada selecionada agora",
+        "ruleDelete": "Excluir permanentemente a automação selecionada e o histórico de execuções dela",
+        "ruleDisable": "Desativar a automação selecionada",
         "ruleDraft": "Salva como rascunho, sem ativar",
-        "ruleEnable": "Ativar a regra selecionada",
+        "ruleEnable": "Ativar a automação selecionada",
         "ruleLive": "Entra em vigor na hora",
         "ruleSummary": "Quando {when}, então {then}",
-        "ruleUpdate": "Alterar a regra selecionada",
+        "ruleUpdate": "Alterar a automação selecionada",
         "salesListSave": "Adicionar o prospect selecionado a uma lista do Sales Navigator",
         "salesListSaveTarget": "Adicionar {target} à lista {list} do Sales Navigator",
         "socialAccept": "Aceitar a solicitação de conexão selecionada",
@@ -204,7 +204,7 @@
           "messageReceived": "uma mensagem chega",
           "recordCreated": "um registro é criado",
           "recordUpdated": "um registro é atualizado",
-          "schedule": "chega a hora agendada",
+          "schedule": "chega o horário programado",
           "webhookReceived": "um webhook é recebido"
         }
       },
@@ -359,41 +359,41 @@
         },
         "routines": {
           "configure": {
-            "done": "Agenda da automação alterada",
-            "error": "Não foi possível alterar a agenda da automação",
-            "running": "Alterando a agenda da automação"
+            "done": "Programação da automação alterada",
+            "error": "Não foi possível alterar a programação da automação",
+            "running": "Alterando a programação da automação"
           },
           "create": {
-            "done": "Automação criada",
-            "error": "Não foi possível criar a automação",
-            "running": "Criando uma automação"
+            "done": "Automação agendada criada",
+            "error": "Não foi possível criar a automação agendada",
+            "running": "Criando uma automação agendada"
           },
           "delete": {
-            "done": "Automação removida",
-            "error": "Não foi possível remover a automação",
-            "running": "Removendo a automação"
+            "done": "Automação agendada excluída",
+            "error": "Não foi possível excluir a automação agendada",
+            "running": "Excluindo a automação agendada"
           },
           "read": {
-            "done": "Automações lidas",
-            "error": "Não foi possível ler as automações",
-            "running": "Lendo automações"
+            "done": "Automações agendadas lidas",
+            "error": "Não foi possível ler as automações agendadas",
+            "running": "Lendo as automações agendadas"
           },
           "update": {
-            "done": "Automação atualizada",
-            "error": "Não foi possível atualizar a automação",
-            "running": "Atualizando a automação"
+            "done": "Automação agendada atualizada",
+            "error": "Não foi possível atualizar a automação agendada",
+            "running": "Atualizando a automação agendada"
           }
         },
         "rules": {
           "create": {
-            "done": "Regra de automação criada",
-            "error": "Não foi possível criar a regra de automação",
-            "running": "Criando a regra de automação"
+            "done": "Automação criada",
+            "error": "Não foi possível criar a automação",
+            "running": "Criando a automação"
           },
           "manage": {
-            "done": "Regra de automação alterada",
-            "error": "Não foi possível alterar a regra de automação",
-            "running": "Alterando a regra de automação"
+            "done": "Automação alterada",
+            "error": "Não foi possível alterar a automação",
+            "running": "Alterando a automação"
           }
         },
         "support": {
@@ -460,9 +460,9 @@
             "running": "Criando um widget do painel"
           },
           "delete": {
-            "done": "Widget do painel removido",
-            "error": "Não foi possível remover o widget do painel",
-            "running": "Removendo um widget do painel"
+            "done": "Widget do painel excluído",
+            "error": "Não foi possível excluir o widget do painel",
+            "running": "Excluindo um widget do painel"
           },
           "read": {
             "done": "Widgets do painel revisados",
@@ -715,30 +715,30 @@
         "routines": {
           "data": {
             "create-routine": {
-              "label": "Criar uma automação",
-              "prompt": "Use minha Base de conhecimento e minhas automações existentes para identificar o que automatizar. Pergunte apenas se o gatilho ou a ação não estiverem claros e depois crie a automação."
+              "label": "Criar uma automação agendada",
+              "prompt": "Use minha base de conhecimento e minhas automações agendadas existentes para identificar o que automatizar. Pergunte apenas se o gatilho ou a ação não estiverem claros e depois crie a automação."
             },
             "routine-health": {
-              "label": "Revisar minhas automações",
-              "prompt": "Revise minhas automações e aponte sobreposições, lacunas, automações pausadas e execuções recentes que falharam. Não faça nenhuma alteração."
+              "label": "Revisar minhas automações agendadas",
+              "prompt": "Revise minhas automações agendadas e aponte sobreposições, lacunas, automações pausadas e execuções recentes que falharam. Não faça nenhuma alteração."
             },
             "routines-tour-data": {
-              "label": "Explicar minhas automações",
-              "prompt": "Explique o que cada uma das minhas automações faz, quando ela é executada e quais registros ou mensagens ela pode afetar."
+              "label": "Explicar minhas automações agendadas",
+              "prompt": "Explique o que cada uma das minhas automações agendadas faz, quando ela é executada e quais registros ou mensagens ela pode afetar."
             }
           },
           "empty": {
             "first-routine": {
-              "label": "Criar minha primeira automação",
-              "prompt": "Use minha Base de conhecimento e meu espaço de trabalho para sugerir uma primeira automação útil. Pergunte apenas se o gatilho ou a ação não estiverem claros e depois crie a automação."
+              "label": "Criar minha primeira automação agendada",
+              "prompt": "Use minha base de conhecimento e meu espaço de trabalho para sugerir uma primeira automação agendada útil. Pergunte apenas se o gatilho ou a ação não estiverem claros e depois crie a automação."
             },
             "routine-ideas": {
-              "label": "Sugerir automações úteis",
-              "prompt": "Analise meu espaço de trabalho e sugira três automações úteis para tarefas recorrentes. Não crie nada ainda."
+              "label": "Sugerir automações agendadas úteis",
+              "prompt": "Analise meu espaço de trabalho e sugira três automações agendadas úteis para tarefas recorrentes. Não crie nada ainda."
             },
             "routines-tour": {
-              "label": "Aprender como as automações funcionam",
-              "prompt": "Mostre a página Automações e explique agendas, gatilhos de eventos, testes, créditos e histórico de execuções. Não faça nenhuma alteração."
+              "label": "Conhecer as automações agendadas",
+              "prompt": "Mostre a página Automações e explique programações, gatilhos de eventos, testes, créditos e histórico de execuções. Não faça nenhuma alteração."
             }
           }
         },
@@ -928,7 +928,7 @@
       "labelPlaceholder": "Produção",
       "provider": "Provedor"
     },
-    "keysDescription": "Sua própria chave de API da Anthropic, OpenAI ou Google. As etapas de agente configuradas com a sua chave rodam nela e o provedor cobra de você diretamente.",
+    "keysDescription": "Sua própria chave de API da Anthropic, OpenAI ou Google. As etapas de agente configuradas com a sua chave são executadas com ela, e o provedor cobra de você diretamente.",
     "keysEmpty": "Ainda não há chave de provedor.",
     "keysTitle": "Chaves de provedor",
     "modalTitle": "Adicionar uma chave de provedor",
@@ -972,13 +972,13 @@
     "mate": {
       "description": "O agente hospedado pelo Customermates. As execuções dele usam os créditos de IA do seu espaço de trabalho.",
       "notInPlan": "Seu plano ainda não inclui o Mate.",
-      "ready": "O Mate está pronto para os passos de agente das suas automações.",
+      "ready": "O Mate está pronto para as etapas de agente das suas automações.",
       "seePlans": "Ver planos",
-      "selfHosted": "O Mate roda na nuvem do Customermates, por isso não faz parte de uma instância auto-hospedada.",
+      "selfHosted": "O Mate funciona na nuvem do Customermates, por isso não faz parte de uma instância auto-hospedada.",
       "usage": "Plano e créditos"
     },
     "onlineCount": "Online: {count}",
-    "title": "Onde os passos de agente rodam"
+    "title": "Onde as etapas de agente são executadas"
   },
   "AgentStart": {
     "connect": {
@@ -1125,8 +1125,8 @@
       "notificationKind": "Aparece no sino como",
       "operator": "Condição",
       "placeholders": "Em títulos e detalhes, {recordName} é substituído pelo nome do registro e {ruleName} pelo nome desta automação.",
-      "schedule": "Agendamento",
-      "scheduleCustom": "Personalizado (cron)",
+      "schedule": "Programação",
+      "scheduleCustom": "Personalizada (cron)",
       "scheduleSummary": "{schedule} ({timezone}). Cada execução começa sem registro.",
       "timezone": "Fuso horário",
       "title": "Título",
@@ -1145,7 +1145,7 @@
       "agentModelUnavailable": "O modelo escolhido não está mais disponível.",
       "agentNoRunner": "O proprietário da automação não tinha nenhum runner pronto.",
       "agentRunnerUnavailable": "O runner escolhido não está mais disponível.",
-      "noRecipients": "Não havia ninguém para notificar.",
+      "noRecipients": "Não havia ninguém para avisar.",
       "previousEffectFailed": "Uma etapa anterior falhou, então esta não foi executada.",
       "recordMissing": "O registro não existe mais ou não pode ser lido pelo proprietário.",
       "ruleInvalid": "A automação não é mais válida. Abra-a, confira as etapas e salve-a de novo.",
@@ -1159,13 +1159,13 @@
       "disabledByUser": "Desativada.",
       "ownerInactive": "Desativada porque o proprietário não é mais um membro ativo.",
       "ownerMissing": "Desativada porque não tem proprietário.",
-      "planPaused": "Desativada porque o plano permite menos regras ativas. Ela é ativada de novo quando o plano permitir."
+      "planPaused": "Desativada porque o plano permite menos automações ativas. Ela é ativada de novo quando o plano permitir."
     },
     "effect": {
       "agent": "Pedir a um agente",
       "callWebhook": "Chamar um webhook",
       "createRecord": "Criar um registro",
-      "notify": "Notificar",
+      "notify": "Avisar",
       "setField": "Definir um campo"
     },
     "emptyBody": "Lembre-se antes de um negócio fechar, crie uma tarefa de acompanhamento quando um registro mudar ou avise sua equipe quando chegar um formulário.",
@@ -1268,11 +1268,11 @@
         "runner": "Seu próprio runner"
       },
       "runtimeHint": {
-        "mate": "Executa no Customermates e usa créditos de IA.",
-        "ownKey": "Executa com a sua própria chave de provedor.",
-        "runner": "Executa em uma máquina que você controla."
+        "mate": "É executado no Customermates e usa créditos de IA.",
+        "ownKey": "É executado com a sua própria chave de provedor.",
+        "runner": "É executado em uma máquina que você controla."
       },
-      "runtimeLabel": "Onde o agente executa",
+      "runtimeLabel": "Onde o agente é executado",
       "unavailable": "Ainda não disponível"
     },
     "builder": {
@@ -1282,7 +1282,7 @@
       "if": "Se",
       "needsStep": "Adicione pelo menos uma etapa que faça algo.",
       "panesLabel": "Execuções e configurações",
-      "paused": "Em pausa",
+      "paused": "Pausada",
       "readOnlyAdminPause": "Como administrador, você ainda pode pausá-la com o interruptor.",
       "readOnlyNoOwner": "Esta automação não tem mais proprietário, então ninguém pode alterá-la.",
       "readOnlyOwner": "Somente o proprietário, {owner}, pode alterar esta automação.",
@@ -1296,45 +1296,45 @@
       "when": "Quando"
     },
     "canvas": {
-      "addHere": "Adicionar um passo aqui",
-      "addStep": "Adicionar passo",
+      "addHere": "Adicionar uma etapa aqui",
+      "addStep": "Adicionar etapa",
       "agentPlaceholder": "Escreva o que o agente deve fazer",
       "agentStep": "Pedir ao agente",
       "chooseEvents": "Escolha os eventos que a iniciam",
-      "closeStep": "Fechar passo",
+      "closeStep": "Fechar etapa",
       "copyName": "{name} (cópia)",
-      "duplicate": "Duplicar passo",
+      "duplicate": "Duplicar etapa",
       "duplicateAutomation": "Duplicar automação",
-      "label": "Passos da automação",
-      "moreSteps": "Mais passos",
+      "label": "Etapas da automação",
+      "moreSteps": "Mais etapas",
       "moveDown": "Mover para baixo",
       "moveUp": "Mover para cima",
       "noOwner": "Sem proprietário",
       "replay": {
         "back": "Voltar à edição",
-        "changed": "A automação mudou depois desta execução, por isso alguns passos não puderam ser associados.",
-        "notRecorded": "Sem registro",
+        "changed": "A automação mudou depois desta execução, por isso algumas etapas não puderam ser associadas.",
+        "notRecorded": "Não registrado",
         "show": "Mostrar na tela",
         "showing": "Execução de {time}"
       },
-      "runsAs": "Executa como {name}",
-      "runsOn": "Executa em",
+      "runsAs": "É executada como {name}",
+      "runsOn": "É executada em",
       "runtime": {
-        "free": "Grátis · passos fixos",
+        "free": "Grátis · etapas fixas",
         "mate": "Mate · agente",
         "ownKey": "Chave de IA própria · agente",
         "runner": "Runner próprio · agente"
       },
       "settingsTab": "Configurações",
-      "stepActions": "Ações do passo",
+      "stepActions": "Ações da etapa",
       "then": "Depois…"
     },
     "columns": {
       "enabled": "Ativa",
       "runs30d": "Execuções, 30 dias",
-      "runsOn": "Executa em",
+      "runsOn": "É executada em",
       "starts": "Começa",
-      "steps": "Passos"
+      "steps": "Etapas"
     },
     "filters": {
       "kind": {
@@ -1343,7 +1343,7 @@
       },
       "status": {
         "active": "Ativa",
-        "paused": "Em pausa"
+        "paused": "Pausada"
       }
     },
     "neverRun": "Ainda não executada",
@@ -1421,10 +1421,10 @@
       "followUpAfterOffer": {
         "description": "Quando a etapa muda, criar uma tarefa de follow-up para daqui a 3 dias e avisar o proprietário.",
         "effects": {
-          "action": "Acompanhar {record}",
+          "action": "Fazer follow-up de {record}",
           "notify": "Proposta enviada: {record}"
         },
-        "title": "Acompanhar depois de uma proposta"
+        "title": "Fazer follow-up depois de uma proposta"
       },
       "remindBeforeRenewal": {
         "description": "30 dias antes do fim de um contrato, criar uma tarefa de renovação e avisar o proprietário.",
@@ -1506,7 +1506,7 @@
       "event": "Em um evento",
       "label": "Como começa",
       "replacesEventVersion": "Ao salvar, esta versão substitui a automação iniciada por um evento. Cancelar a mantém como estava.",
-      "schedule": "Com agendamento"
+      "schedule": "Em uma programação"
     },
     "truncated": "Esta lista comporta no máximo {rules} automações e {routines} automações agendadas, e seu espaço de trabalho tem mais. As que não aparecem continuam sendo executadas.",
     "unavailable": {
@@ -1764,7 +1764,7 @@
         "inbox": "mensagens, e-mail, conversas, chats, caixa de entrada unificada, mensagens diretas, mensagens do LinkedIn, WhatsApp",
         "knowledgeBase": "wiki, notas, páginas, artigos, docs, playbook, manual, procedimentos, informações da empresa",
         "notifications": "avisos, sino, lembretes, não lidas, marcar como lida, novidades",
-        "routines": "automações, agendamentos, tarefas recorrentes, fluxos de trabalho, gatilhos, regras de automação",
+        "routines": "rotinas, automações, programações, agendamentos, tarefas recorrentes, fluxos de trabalho, gatilhos, regras de automação",
         "settings": "preferências, opções, conta, espaço de trabalho",
         "trash": "itens excluídos, lixeira, restaurar, desfazer exclusão"
       },
@@ -1957,7 +1957,7 @@
       "addressLookupUnavailable": "A busca de endereço não está disponível no momento. Digite o endereço manualmente ou tente novamente mais tarde.",
       "agentApprovalUnavailable": "Esta solicitação de aprovação não está disponível ou expirou.",
       "agentConversationNotFound": "Esta conversa não foi encontrada ou não está mais acessível.",
-      "agentJobClosed": "Esta tarefa já terminou, expirou ou foi cancelada.",
+      "agentJobClosed": "Esta execução já terminou, expirou ou foi cancelada.",
       "agentJobCursorInvalid": "Esse link de página das execuções do agente não é mais válido. Recarregue as execuções e tente novamente.",
       "agentJobNotFound": "O ID desta execução do agente não foi encontrado ou não está acessível.",
       "agentLimitReached": "Não há créditos de IA suficientes para iniciar outra solicitação.",
@@ -1980,7 +1980,7 @@
       "apiRateLimitReached": "Este espaço de trabalho atingiu o limite de solicitações de API e MCP do plano Free. Aguarde e tente novamente, ou faça upgrade para o Starter para remover o limite.",
       "automationRuleAdminRequired": "Somente o proprietário de uma automação ou um administrador pode desativá-la ou excluí-la.",
       "automationRuleEditNotOwner": "Somente o proprietário de uma automação pode alterá-la ou ativá-la.",
-      "automationRuleInvalid": "Esta automação não combina com o espaço de trabalho: uma lista, um campo ou uma relação que ela usa está faltando ou não combina com o gatilho ou as ações.",
+      "automationRuleInvalid": "Esta automação não combina com o espaço de trabalho: uma lista, um campo ou um relacionamento que ela usa está faltando ou não combina com o gatilho ou as ações.",
       "automationRuleLimitReached": "Seu plano inclui {limit} automações ativas. Faça upgrade do plano (a partir de {price} por usuário por mês) ou desative outra automação.",
       "automationRuleNotFound": "ID da automação não encontrado ou inacessível.",
       "automationRuleOwnerIneligible": "O proprietário de uma automação precisa ser um membro ativo deste espaço de trabalho.",
@@ -2166,11 +2166,11 @@
       "routineRunCursorInvalid": "Esse link de página do histórico de execuções não é mais válido. Recarregue o histórico e tente novamente.",
       "routineRunNotOwner": "Somente o proprietário desta automação pode executá-la, porque ela consome os créditos de IA dele.",
       "routineRunNowRequiresSchedule": "Somente automações agendadas podem ser testadas manualmente.",
-      "routineScheduleInvalid": "Esse agendamento não é uma expressão cron válida.",
-      "routineScheduleRequired": "Escolha um agendamento ou uma data única para esta automação.",
-      "routineScheduleTooFrequent": "Este agendamento roda com frequência demais. As automações agendadas podem rodar no máximo uma vez a cada 15 minutos.",
-      "routinesCloudOnly": "As rotinas estão disponíveis apenas no Customermates Cloud. Em uma instância auto-hospedada, use automações ou conecte um cliente de IA pelo servidor MCP.",
-      "routinesRequireCloud": "As automações agendadas rodam no Customermates Cloud. Uma instância auto-hospedada não consegue executá-las.",
+      "routineScheduleInvalid": "Essa programação não é uma expressão cron válida.",
+      "routineScheduleRequired": "Escolha uma programação ou uma data única para esta automação.",
+      "routineScheduleTooFrequent": "Esta programação é executada com frequência demais. As automações agendadas podem ser executadas no máximo uma vez a cada 15 minutos.",
+      "routinesCloudOnly": "As automações agendadas estão disponíveis apenas no Customermates Cloud. Em uma instância auto-hospedada, use as demais automações ou conecte um cliente de IA pelo servidor MCP.",
+      "routinesRequireCloud": "As automações agendadas são executadas no Customermates Cloud. Uma instância auto-hospedada não consegue executá-las.",
       "routinesRequirePlan": "As automações agendadas não estão incluídas no plano Free. Faça upgrade para o Starter ({price} por usuário por mês) para usá-las.",
       "routineTestRequiresEnabled": "Ative a automação antes de testá-la.",
       "routineTimeZoneInvalid": "Esse fuso horário não é compatível.",
@@ -2281,7 +2281,7 @@
     "events": {
       "automation": {
         "rule": {
-          "fired": "Regra de automação acionada"
+          "fired": "Automação executada"
         }
       },
       "booking": {
@@ -2399,7 +2399,7 @@
         "adProvider": "Provedor de anúncios",
         "auditSource": "Origem",
         "automationKind": "Tipo",
-        "automationRunsOn": "Executa em",
+        "automationRunsOn": "É executada em",
         "automationStatus": "Status",
         "calendarId": "Calendário",
         "connectedAccountId": "Canal",
@@ -2649,7 +2649,7 @@
         "action": "Ação",
         "actor": "Autor",
         "adProvider": "Provedor de anúncios",
-        "allowance": "Franquia",
+        "allowance": "Cota",
         "amount": "Valor",
         "avatarUrl": "Avatar",
         "channels": "Dados de contato",
@@ -3482,7 +3482,7 @@
     "appOnboarding": "Assistente de onboarding",
     "appProfile": "Perfil",
     "appRecords": "Registros",
-    "appRoutines": "Rotinas",
+    "appRoutines": "Automações agendadas",
     "appRunners": "Runners",
     "appSearch": "Busca global",
     "appTrash": "Lixeira",
@@ -4009,7 +4009,7 @@
       "goInbox": "Caixa de entrada",
       "goKnowledgeBase": "Base de conhecimento",
       "goList": "Listas pela posição na sua barra lateral",
-      "goRoutines": "Rotinas",
+      "goRoutines": "Automações",
       "goSettings": "Configurações",
       "goWorkspaces": "Trocar de espaço de trabalho",
       "openFilters": "Abrir os filtros de uma lista",
@@ -4276,7 +4276,7 @@
       "templates": "Modelos",
       "whatsappCrm": "CRM para WhatsApp"
     },
-    "routines": "Rotinas",
+    "routines": "Automações agendadas",
     "search": "Pesquisar",
     "settings": "Configurações",
     "trash": "Lixeira",
@@ -5159,7 +5159,7 @@
   },
   "PublicForm": {
     "afterSubmit": {
-      "add": "Adicionar uma automação",
+      "add": "Nova automação",
       "createRecord": "Criar um registro em {list}",
       "noRules": "Nenhuma automação reage a este formulário ainda.",
       "notify": "Avisar {who}",
@@ -5651,7 +5651,7 @@
         "parentAccess": "{source} recebe o acesso por meio de {target}.",
         "requiresRestore": "Restaure {target} primeiro, pois {source} pertence a ele.",
         "routine": "A automação {source} reage a {target}.",
-        "rule": "A regra de automação {source} reage a {target}.",
+        "rule": "A automação {source} reage a {target}.",
         "snapshotTrigger": "{source} salva o valor quando {target} muda.",
         "webhook": "O webhook {source} envia as alterações de {target}.",
         "widget": "O widget {source} mede {target}."
@@ -6375,10 +6375,10 @@
   },
   "RoutineRunStatus": {
     "blocked": "Bloqueada",
-    "failed": "Com falha",
+    "failed": "Falhou",
     "partial": "Parcial",
     "queued": "Na fila",
-    "running": "Em execução",
+    "running": "Em andamento",
     "skipped": "Ignorada",
     "succeeded": "Bem-sucedida"
   },
@@ -6606,8 +6606,8 @@
   "SolutionStage": {
     "alt": "{area} no espaço de trabalho de exemplo, com dados de demonstração",
     "captions": {
-      "agents": "Onde as etapas de agente rodam: Mate, sua própria chave ou seu próprio computador",
-      "automations": "Automações e rotinas que rodam sozinhas",
+      "agents": "Onde as etapas de agente são executadas: Mate, sua própria chave ou seu próprio computador",
+      "automations": "Automações que funcionam sozinhas",
       "calendar": "As datas dos seus registros em um só calendário",
       "clientOverview": "Cada cliente com status e responsável à primeira vista",
       "clients": "Cada cliente com o trabalho que você faz para ele",
@@ -6834,12 +6834,12 @@
     "proofSetsUp": "Cria",
     "proofTitle": "Comece com um modelo pronto",
     "relatedTitle": "Mais modelos desta área",
-    "routineLead": "O modelo monta o ritmo que este trabalho já tem, para que ele continue depois da configuração.",
-    "ruleAgent": "Roda pelo seu agente",
+    "routineLead": "O modelo monta a automação que este trabalho já tem, para que ela continue funcionando depois da configuração.",
+    "ruleAgent": "É executada pelo seu agente",
     "ruleDueAfter": "{days, plural, one {Vence após # dia} other {Vence após # dias}}",
     "ruleDueSame": "Vence no mesmo dia",
-    "ruleEngine": "Regra de automação",
-    "rulesTitle": "Regras de acompanhamento",
+    "ruleEngine": "Automação",
+    "rulesTitle": "Regras de follow-up",
     "searchLabel": "Buscar modelos",
     "searchPlaceholder": "Buscar por tarefa ou profissão",
     "sourceChecked": "Verificado em {date}",
