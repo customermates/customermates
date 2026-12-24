@@ -3,11 +3,11 @@ title: "Bezpieczeństwo CRM: izolacja najemców i dziennik aktywności"
 description: "Budowa Customermates, izolacja danych przestrzeni roboczych, uwierzytelnianie kluczami API i MCP OAuth, dziennik aktywności i zgłaszanie luk bezpieczeństwa."
 ---
 
-Każda firma jest odizolowanym najemcą we wspólnej bazie PostgreSQL. Każdy rekord należy do jednej firmy, klucze API i połączenia OAuth działają jako użytkownik, który je utworzył lub autoryzował, a agenci AI widzą tylko to, co może zobaczyć ten użytkownik. Jedno logowanie może należeć do kilku przestrzeni roboczych, a każda sesja, klucz API i połączenie OAuth działa dokładnie w jednej z nich; zobacz [Przestrzenie robocze](/docs/app-workspaces).
+Każda firma jest odizolowanym najemcą we wspólnej bazie PostgreSQL. Każdy rekord należy do jednej firmy, klucze API i połączenia OAuth działają jako użytkownik, który je utworzył lub autoryzował, a agenci AI widzą tylko to, co może zobaczyć ten użytkownik. Jedno logowanie może należeć do kilku przestrzeni roboczych: każda sesja i każdy klucz API działa dokładnie w jednej z nich, a połączenie OAuth obejmuje wszystkie przestrzenie robocze konta i każde wywołanie działa w jednej z nich; zobacz [Przestrzenie robocze](/docs/app-workspaces).
 
 ## Jaki jest stos technologiczny? [#what-is-the-stack]
 
-- **Next.js 16** (App Router, Turbopack): aplikacja webowa, REST API i endpoint MCP.
+- **Next.js 16** (App Router): aplikacja webowa, REST API i endpoint MCP.
 - **PostgreSQL**: główny magazyn danych. JSONB przechowuje opcje i formaty pól, notatki, ustawienia widoków i widżetów, nagłówki webhooków, ładunki dostarczeń webhooków i wpisy audytu.
 - **Prisma**: ORM i migracje.
 - **better-auth**: sesje, logowanie przez Google i Microsoft, klucze API, MCP OAuth.
@@ -20,7 +20,7 @@ Każda firma jest odizolowanym najemcą we wspólnej bazie PostgreSQL. Każdy re
 Wszystkie firmy współdzielą jedną bazę danych, a każdy rekord niesie identyfikator swojej firmy. Izolacja jest egzekwowana w trzech warstwach:
 
 1. **Interactors**: każda operacja biznesowa działa jako zalogowany użytkownik i filtruje dane według firmy tego użytkownika.
-2. **Query guard**: rozszerzenie Prisma zgłasza błąd, gdy zapytanie do tabeli przestrzeni roboczej nie ma w filtrze identyfikatora bieżącej firmy lub wskazuje inną firmę, a także gdy nowy wiersz niesie identyfikator innej firmy. Wyjątkiem są tylko tabele uwierzytelniania (tożsamości logowania, konta logowania, sesje, tokeny weryfikacyjne, klucze API oraz klienci, tokeny i zgody MCP OAuth), a kilka wyraźnie oznaczonych operacji systemowych omija tę ochronę.
+2. **Query guard**: rozszerzenie Prisma zgłasza błąd, gdy zapytanie do tabeli przestrzeni roboczej nie ma w filtrze identyfikatora bieżącej firmy lub wskazuje inną firmę, a także gdy nowy wiersz niesie identyfikator innej firmy. Wyjątkiem są tylko tabele uwierzytelniania (tożsamości logowania, konta logowania, sesje, tokeny weryfikacyjne, klucze API oraz klienci, tokeny i zgody MCP OAuth). Operacje, które działają bez zalogowanego użytkownika lub w wielu przestrzeniach roboczych, takie jak rejestracja, synchronizacja wiadomości, zaplanowane zadania i konsola operatora, są wyraźnie oznaczone i omijają tę ochronę.
 3. **`@TenantInteractor`**: ustala aktywnego użytkownika, odrzuca nieaktywnych członków, sprawdza uprawnienie roli i otwiera kontekst najemcy, który odczytuje query guard.
 
 Instancja self-hosted może obsługiwać kilka przestrzeni roboczych obok siebie z taką samą izolacją. Odczyty między najemcami nie są możliwe przez publiczny interfejs. W zarządzanej chmurze konsola operatora dostawcy może czytać dane między najemcami na potrzeby wsparcia; jest ograniczona do konta operatora z listy dozwolonych, odmawia załadowania poza trybem chmury i zapisuje każdy odczyt i zapis w osobnym dzienniku wewnętrznym. Wdrożenie self-hosted nie ma takiej konsoli. Hostowany asystent Mate działa w tym samym zakresie: może czytać i zmieniać tylko to, co może pytający użytkownik.
@@ -29,9 +29,9 @@ Instancja self-hosted może obsługiwać kilka przestrzeni roboczych obok siebie
 
 Na trzy sposoby, które kończą się tym samym kontekstem użytkownika i firmy:
 
-- **Ciasteczko sesji** (przeglądarka): podpisane, http-only, `Secure` przy HTTPS. Ludzie logują się adresem e-mail i hasłem albo przez Google lub Microsoft, gdy instancja ma skonfigurowanych tych dostawców. Nowe konto można używać przez 24 godziny, zanim trzeba potwierdzić jego adres e-mail. Każde żądanie sprawdza sesję w bazie danych, więc po wylogowaniu lub unieważnieniu sesji ciasteczko przestaje działać natychmiast, a status **Nieaktywny** natychmiast blokuje przestrzeń roboczą, w której został ustawiony. Sesja przechowuje także wybraną przestrzeń roboczą, więc inna przeglądarka może pracować w innej przestrzeni roboczej.
+- **Ciasteczko sesji** (przeglądarka): podpisane, http-only, `Secure` przy HTTPS. Ludzie logują się adresem e-mail i hasłem, linkiem wysłanym e-mailem albo przez Google lub Microsoft, gdy instancja ma skonfigurowanych tych dostawców. Adresem e-mail i hasłem można się zalogować dopiero po potwierdzeniu adresu 6-cyfrowym kodem. Każde żądanie sprawdza sesję w bazie danych, więc po wylogowaniu lub unieważnieniu sesji ciasteczko przestaje działać natychmiast, a status **Nieaktywny** natychmiast blokuje przestrzeń roboczą, w której został ustawiony. Sesja przechowuje także wybraną przestrzeń roboczą, więc inna przeglądarka może pracować w innej przestrzeni roboczej.
 - **Klucz API**: 64-znakowy token złożony z liter ASCII (`a-z`, `A-Z`), wydawany przez wtyczkę kluczy API better-auth, przechowywany wyłącznie jako hash, powiązany z użytkownikiem i przestrzenią roboczą, w której został utworzony, opcjonalnie z datą wygaśnięcia. Wysyłany w nagłówku `x-api-key`. Zobacz [Klucze API](/docs/api-keys).
-- **OAuth 2.1** (MCP): zdalni klienci MCP autoryzują się przez better-auth z PKCE i wysyłają token Bearer zamiast klucza API. Tokeny dostępu ważne są godzinę, tokeny odświeżania trzydzieści dni. Połączenie jest powiązane z przestrzenią roboczą wybraną na ekranie zgody, tak samo jak tokeny, które odświeża.
+- **OAuth 2.1** (MCP): zdalni klienci MCP autoryzują się przez better-auth z PKCE i wysyłają token Bearer zamiast klucza API. Tokeny dostępu ważne są godzinę, tokeny odświeżania trzydzieści dni. Połączenie obejmuje wszystkie przestrzenie robocze konta; każde wywołanie działa w jednej z nich, z rolą, którą użytkownik ma w tej przestrzeni.
 
 ## Czy Customermates obsługuje SSO lub SAML? [#does-customermates-support-sso-or-saml]
 
@@ -43,7 +43,7 @@ Rola w sekcji [Role](app:settings/roles) przyznaje **Tworzenie**, **Edycja**, **
 
 ## Jak zatrzymać klucze API byłego członka? [#how-do-i-stop-the-api-keys-of-a-former-member]
 
-Uprawnienie **API i webhooki** kontroluje strony [Klucze API i konektory](app:settings/api-keys), [Webhooki](app:settings/webhooks) i [Dziennik webhooków](app:settings/webhook-deliveries) oraz stojące za nimi operacje na kluczach i webhookach. Połączenia MCP i wywołania REST, z kluczem lub tokenem OAuth, wymagają też uprawnienia **Dostęp do odczytu** **Wszystkie** w tym wierszu; zalogowane korzystanie z aplikacji webowej nie. Każde wywołanie jest sprawdzane względem uprawnień właściciela do rekordów, których dotyka. Odebranie uprawnienia **API i webhooki** roli ukrywa więc klucze jej członków i zatrzymuje je zarówno dla MCP, jak i REST.
+Uprawnienie **API i webhooki** kontroluje sekcje **Klucze API** i **Aplikacje AI** na stronie [Połączenia](app:settings/connections), strony [Webhooki](app:settings/webhooks) i [Dziennik webhooków](app:settings/webhook-deliveries) oraz stojące za nimi operacje na kluczach i webhookach. Połączenia MCP i wywołania REST, z kluczem lub tokenem OAuth, wymagają też uprawnienia **Dostęp do odczytu** **Wszystkie** w tym wierszu; zalogowane korzystanie z aplikacji webowej nie. Każde wywołanie jest sprawdzane względem uprawnień właściciela do rekordów, których dotyka. Odebranie uprawnienia **API i webhooki** roli ukrywa więc klucze jej członków i zatrzymuje je zarówno dla MCP, jak i REST.
 
 Aby zatrzymać klucze członka, otwórz go w sekcji [Członkowie](app:settings/members), ustaw **Status** na **Nieaktywny** i kliknij **Zapisz**. Wymaga to uprawnień **Edycja** i **Dostęp do odczytu** **Wszystkie** w wierszu **Użytkownicy i role**; nie możesz dezaktywować samego siebie, a ostatniego aktywnego członka z rolą **Administrator** nie można dezaktywować. Każde wywołanie z kluczami nieaktywnego członka, które odczytuje lub zmienia dane przestrzeni roboczej, jest odrzucane. Nikt nie może wyświetlić ani usunąć kluczy innego członka.
 
@@ -95,11 +95,11 @@ Webhookami zarządzasz w sekcji [Webhooki](app:settings/webhooks); zobacz [Webho
 
 ## Co zapisuje dziennik aktywności? [#what-does-the-audit-log-record]
 
-[Dziennik audytu](app:settings/activity) to dziennik aktywności przestrzeni roboczej. Każda zmiana jest w nim zapisywana wraz z autorem, rodzajem, dotkniętym elementem i ładunkiem, w tej samej transakcji co sama zmiana. Zmiany rekordów niosą poprzednie i bieżące wartości na poziomie pól; aktualizacje ról, webhooków, rutyn i połączonych kont niosą różnicę na poziomie pól, a utworzenia, usunięcia i zapisy członków niosą migawkę. Zmiany konfiguracji modelu danych i dostępu do rekordów według ról są przechowywane razem z rewizją konfiguracji, którą wywołały. Rejestracje użytkowników, eksporty rekordów i zaakceptowane dokumenty prawne są również zapisywane. Autor zmiany jest zachowany nawet po usunięciu użytkownika, a zmiany automatyczne są zapisywane jako systemowe lub jako właściciel rutyny. Nieudany zapis nie zostawia wpisu. Dziennik aktywności jest wliczony w każdy plan chmurowy i tak samo dostępny w edycji self-hosted.
+[Dziennik audytu](app:settings/activity) to dziennik aktywności przestrzeni roboczej. Zmiany rekordów, członków, ról, webhooków, stron Bazy wiedzy, rutyn, połączonych kont i publicznych linków są w nim zapisywane wraz z autorem, rodzajem, dotkniętym elementem i ładunkiem, w tej samej transakcji co sama zmiana. Zmiany rekordów niosą poprzednie i bieżące wartości na poziomie pól; aktualizacje ról, webhooków, rutyn i połączonych kont niosą różnicę na poziomie pól, a utworzenia, usunięcia i zapisy członków niosą migawkę. Zmiany konfiguracji modelu danych i dostępu do rekordów według ról są przechowywane razem z rewizją konfiguracji, którą wywołały. Rejestracje użytkowników, eksporty rekordów i zaakceptowane dokumenty prawne są również zapisywane. Autor zmiany jest zachowany nawet po usunięciu użytkownika, a zmiany automatyczne są zapisywane jako systemowe lub jako właściciel rutyny. Nieudany zapis nie zostawia wpisu. Dziennik aktywności jest wliczony w każdy plan chmurowy i tak samo dostępny w edycji self-hosted.
 
 ## Czego nie ma w dzienniku aktywności? [#what-is-not-in-the-audit-log]
 
-Zdarzenia wiadomości nie są częścią dziennika aktywności; są przechowywane tylko jako wpisy dostarczeń, dopóki webhook lub rutyna zdarzeniowa je subskrybuje. Zdarzenia uwierzytelniania, takie jak logowania, cykl życia kluczy API, zmiany subskrypcji, zapisane widoki, widżety, rozmowy agentów i działania operatora dostawcy, również nie są zapisywane. Sekrety webhooków i wartości nagłówków są redagowane we wpisach webhooków. Wpis zapisany przez proces automatyczny, na przykład usunięcie połączonego konta po zakończeniu okresu próbnego, wskazuje użytkownika, którego dotyczył, a nie osobę, która go wykonała.
+Zdarzenia wiadomości nie są częścią dziennika aktywności; są przechowywane tylko jako wpisy dostarczeń, dopóki webhook lub rutyna zdarzeniowa je subskrybuje. Zdarzenia uwierzytelniania, takie jak logowania, cykl życia kluczy API, zmiany subskrypcji, zapisane widoki, widżety, rozmowy agentów i działania operatora dostawcy, również nie są zapisywane. To samo dotyczy zmian w automatyzacjach, publicznych formularzach, przychodzących webhookach i stronach rezerwacji, zaproszeń wysyłanych e-mailem oraz nazwy, adresu i logo przestrzeni roboczej. Sekrety webhooków i wartości nagłówków są redagowane we wpisach webhooków. Wpis zapisany przez proces automatyczny, na przykład usunięcie połączonego konta po zakończeniu okresu próbnego, wskazuje użytkownika, którego dotyczył, a nie osobę, która go wykonała.
 
 ## Kto może czytać dziennik aktywności i gdzie? [#who-can-read-the-audit-log-and-where]
 
@@ -107,7 +107,7 @@ Otwórz [Dziennik audytu](app:settings/activity); zobacz [Dziennik audytu](/docs
 
 ## Jak długo przechowywane są wpisy dziennika aktywności i czy mogę je wyeksportować? [#how-long-are-audit-entries-kept-and-can-i-export-them]
 
-Wpisy nie są usuwane automatycznie; są przechowywane, dopóki istnieje przestrzeń robocza. [Dziennik audytu](app:settings/activity) nie ma akcji eksportu. Oś czasu aktywności, jej endpoint REST i jej narzędzie MCP zwracają te same wpisy przy tym samym uprawnieniu.
+Wpisy nie są usuwane automatycznie; są przechowywane, dopóki istnieje przestrzeń robocza. Gdy rekord zostaje usunięty na stałe, wartości jego pól są wymazywane z jego wpisów. [Dziennik audytu](app:settings/activity) nie ma akcji eksportu. Oś czasu aktywności, jej endpoint REST i jej narzędzie MCP zwracają te same wpisy przy tym samym uprawnieniu.
 
 ## Gdzie zgłosić lukę w zabezpieczeniach? [#where-do-i-report-a-vulnerability]
 
