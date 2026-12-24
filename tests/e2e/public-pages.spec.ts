@@ -807,12 +807,14 @@ test.describe("tables in a text", () => {
       await page.setViewportSize({ width: 390, height: 844 });
       for (const path of ["/for/financial-advisors", "/features/sales", "/blog/lead-generation"]) {
         await page.goto(publicPath(path));
-        const whole = await page.locator("main table").evaluateAll(
-          (tables) =>
-            tables
-              .filter((table) => table.querySelectorAll("thead th").length === 3)
-              .filter((table) => table.getBoundingClientRect().width <= table.parentElement!.clientWidth + 1).length,
-        );
+        const whole = await page
+          .locator("main table")
+          .evaluateAll(
+            (tables) =>
+              tables
+                .filter((table) => table.querySelectorAll("thead th").length === 3)
+                .filter((table) => table.getBoundingClientRect().width <= table.parentElement!.clientWidth + 1).length,
+          );
         expect(whole, path).toBeGreaterThan(0);
       }
       expect(visitor.errors).toEqual([]);
