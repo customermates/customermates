@@ -19,7 +19,9 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { toast } from "sonner";
 import { useLocale, useTranslations } from "next-intl";
 
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Icon } from "@/components/shared/icon";
+import { cn } from "@/core/utils/cn";
 import { copyToClipboard } from "@/core/utils/clipboard";
 import { runUserAction } from "@/core/errors/report-application-error";
 
@@ -89,8 +91,10 @@ export function DocsPageActions({ markdownUrl, mcpUrl }: DocsPageActionsProps) {
     toast.success(successMessage);
   }
 
-  const rowClassName =
-    "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-foreground transition-colors hover:bg-accent";
+  const rowClassName = cn(
+    "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-foreground transition-colors hover:bg-accent",
+    FOCUS_EDGE_CLASS,
+  );
 
   return (
     <div className="flex items-stretch">

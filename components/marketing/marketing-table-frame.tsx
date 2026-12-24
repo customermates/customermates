@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 
 import { useEffect, useRef, useState } from "react";
 
+import { FOCUS_FRAME_CLASS, FOCUS_IN_FRAME_CLASS } from "@/components/ui/focus-line";
 import { cn } from "@/core/utils/cn";
 
 type Props = {
@@ -38,10 +39,14 @@ export function MarketingTableFrame({ className, children }: Props) {
   }, []);
 
   return (
-    <div className={cn("relative overflow-clip rounded-xl border border-border bg-card", className)}>
+    <div className={cn("relative overflow-clip rounded-xl border border-border bg-card", FOCUS_FRAME_CLASS, className)}>
       <div
         ref={scrollRef}
-        className={cn("relative", overflowing ? "overflow-x-auto" : "overflow-x-clip")}
+        className={cn(
+          "relative [&_tbody_:focus-visible]:scroll-mt-[calc(max(var(--table-sticky-top,0px),0px)+5rem)]",
+          FOCUS_IN_FRAME_CLASS,
+          overflowing ? "overflow-x-auto" : "overflow-x-clip",
+        )}
         style={overflowing ? ({ "--table-sticky-top": "0px" } as CSSProperties) : undefined}
       >
         {children}
