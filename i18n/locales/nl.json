@@ -22,7 +22,7 @@
     "workspaceDeleted": "Werkruimte verwijderd"
   },
   "AccountsRemovedNotice": {
-    "body": "Je abonnement is gewijzigd naar {plan}, dus ik heb de volgende gekoppelde accounts verwijderd om binnen de limiet van je abonnement te blijven: {accounts}. Je berichten en contactpersonen staan er nog allemaal. Je kunt altijd opnieuw koppelen via de pagina met je gekoppelde accounts.",
+    "body": "Je abonnement is gewijzigd naar {plan}, dus ik heb de volgende gekoppelde accounts verwijderd om binnen de limiet van je abonnement te blijven: {accounts}. Je berichten en contactpersonen staan er nog allemaal. Je kunt altijd opnieuw koppelen onder Instellingen › Koppelingen.",
     "cta": "Gekoppelde accounts bekijken",
     "greeting": "Hoi {firstName},",
     "signoff": "Met vriendelijke groet,\nBen",
@@ -1531,7 +1531,7 @@
       "image": {
         "hostPhoto": "Foto van de host",
         "initials": "Initialen",
-        "none": "Geen",
+        "none": "Geen afbeelding",
         "uploaded": "Geüploade afbeelding",
         "workspaceLogo": "Logo van de werkruimte"
       },
@@ -1540,7 +1540,7 @@
         "custom": "Eigen tekst",
         "host": "Host",
         "hostAndWorkspace": "Host · werkruimte",
-        "none": "Geen",
+        "none": "Geen naam",
         "workspace": "Werkruimte"
       },
       "nameShown": "Getoonde naam",
@@ -1548,7 +1548,7 @@
       "showOnPage": "Tonen op de pagina",
       "showVideo": "Videodienst",
       "showVideoOff": "(alleen met een videolink)",
-      "title": "Weergave",
+      "title": "Uiterlijk",
       "upload": "Afbeelding uploaden",
       "uploadEmpty": "Geen afbeelding",
       "uploadLabel": "Afbeelding van de pagina"
@@ -1725,7 +1725,7 @@
         "telegram": "Telegram koppelen",
         "whatsapp": "WhatsApp koppelen"
       },
-      "connectChannel": "Kanaal koppelen",
+      "connectChannel": "Account koppelen",
       "switchWorkspace": "Van werkruimte wisselen…",
       "themeDark": "Overschakelen naar donker thema",
       "themeLight": "Overschakelen naar licht thema",
@@ -1777,7 +1777,7 @@
           "openai": "ChatGPT, Codex, OpenAI, MCP, connector, koppeling, AI"
         },
         "channels": {
-          "connect": "e-mail koppelen, account toevoegen, LinkedIn, WhatsApp",
+          "connect": "kanaal koppelen, e-mail koppelen, account toevoegen, LinkedIn, WhatsApp",
           "facebook": "Messenger, Facebook-chat, Facebook-pagina's, Meta, socials",
           "google": "Google Agenda, Google Calendar, Gmail, Google Workspace, e-mail, agenda",
           "imap": "e-mail, mailserver, eigen domein, mailbox",
@@ -1956,7 +1956,7 @@
       "addressLookupRateLimited": "Te veel adreszoekopdrachten in korte tijd. Wacht een paar seconden en probeer het opnieuw.",
       "addressLookupUnavailable": "Adres zoeken is momenteel niet beschikbaar. Voer het adres zelf in of probeer het later opnieuw.",
       "agentApprovalUnavailable": "Dit goedkeuringsverzoek is niet beschikbaar of verlopen.",
-      "agentConversationNotFound": "Dit gesprek is niet gevonden of niet meer toegankelijk.",
+      "agentConversationNotFound": "Deze chat is niet gevonden of niet meer toegankelijk.",
       "agentJobClosed": "Deze uitvoering is al afgerond, verlopen of geannuleerd.",
       "agentJobCursorInvalid": "Die paginalink voor de agentuitvoeringen is niet meer geldig. Laad de uitvoeringen opnieuw en probeer het nogmaals.",
       "agentJobNotFound": "De ID van deze agentuitvoering is niet gevonden of niet toegankelijk.",
@@ -1972,7 +1972,7 @@
       "agentRunnerNotFound": "Deze runner is niet gevonden in deze werkruimte.",
       "agentRuntimeUnavailable": "Deze manier om agents uit te voeren is nu niet beschikbaar voor deze werkruimte.",
       "agentServiceUnavailable": "Gehoste AI is tijdelijk niet beschikbaar. Probeer het later opnieuw.",
-      "agentTurnAlreadyRunning": "Er loopt al een ander verzoek aan Mate.",
+      "agentTurnAlreadyRunning": "Mate werkt nog aan een ander verzoek. Wacht tot dat klaar is.",
       "apiKeyMaxExpiration": "De verlooptermijn van een API-sleutel mag niet meer dan 365 dagen zijn.",
       "apiKeyMinExpiration": "De verlooptermijn van een API-sleutel moet minstens 1 dag zijn.",
       "apiKeyNameLength": "Namen van API-sleutels moeten tussen 1 en 255 tekens lang zijn.",
@@ -2005,11 +2005,11 @@
       "calendarEventChangeUnsupported": "Deze wijziging past niet bij de afspraak. Afspraken voor de hele dag krijgen datums, afspraken met tijd krijgen tijden, en alleen een exemplaar van een terugkerende afspraak kan voor alle exemplaren worden gewijzigd.",
       "calendarEventNotFound": "ID van agenda-afspraak niet gevonden of niet toegankelijk.",
       "calendarExportIncomplete": "Deze periode heeft meer items dan in één export passen. Kies een kortere periode of strengere bronfilters.",
-      "calendarNeedsReconnect": "Koppel je Google- of Microsoft-account opnieuw onder Kanalen & agenda's om agendawijzigingen toe te staan en probeer het daarna opnieuw.",
+      "calendarNeedsReconnect": "Koppel je Google- of Microsoft-account opnieuw onder Instellingen › Koppelingen om agendawijzigingen toe te staan en probeer het daarna opnieuw.",
       "calendarNotFound": "Agenda-ID niet gevonden of niet toegankelijk.",
       "calendarSubscriptionLimitReached": "Je kunt maximaal {limit} agenda-abonnementen hebben. Trek er een in om een nieuwe te maken.",
       "calendarSubscriptionNotFound": "Dit agenda-abonnement bestaat niet meer.",
-      "calendarWriteUnavailable": "Er is geen gekoppelde Google- of Microsoft-agenda die kan worden gewijzigd. Koppel eerst een agenda onder Kanalen & agenda's.",
+      "calendarWriteUnavailable": "Er is geen gekoppelde Google- of Microsoft-agenda die kan worden gewijzigd. Koppel eerst een agenda onder Instellingen › Koppelingen.",
       "channelAlreadyLinked": "Dit telefoonnummer, e-mailadres of profiel is al gekoppeld aan een ander record.",
       "chatThreadRequired": "Dit is een e-mailgesprek. Stuur een e-mail om erop te antwoorden in plaats van een chatbericht.",
       "connectedAccountEmailChangeRequired": "Geef een handtekening, e-mailinstellingen of beide mee.",
@@ -2112,7 +2112,7 @@
       "recordDateRangeInvalid": "Voer een geldige periode in waarvan het einde niet vóór het begin ligt.",
       "recordDependencies": "Werk eerst de afhankelijke velden, weergaven, widgets of koppelingen bij.",
       "recordExportTooLarge": "Een export kan hoogstens {records} records en {links} koppelingen bevatten. Filter de lijst of exporteer hem pagina voor pagina.",
-      "recordFieldRequiredMissingValues": "{count, plural, one {Eén bestaand record heeft} other {# bestaande records hebben}} geen waarde in {field}. Vul die records eerst in of laat het veld optioneel.",
+      "recordFieldRequiredMissingValues": "{count, plural, one {Eén bestaand record heeft} other {# bestaande records hebben}} geen waarde in {field}. Vul eerst de ontbrekende waarden in of laat het veld optioneel.",
       "recordFileAlreadyUploaded": "Dit bestand is al geüpload. Start een nieuwe upload om de inhoud te wijzigen.",
       "recordFileContentInvalid": "Verstuur de bestandsinhoud als base64.",
       "recordFileLinkInvalid": "Deze bestandslink is ongeldig of verlopen. Open het bestand opnieuw om een nieuwe link te krijgen.",
@@ -2453,10 +2453,10 @@
         "isNull": "is leeg",
         "lt": "<",
         "lte": "≤",
-        "notEquals": "Is niet gelijk aan",
+        "notEquals": "is niet gelijk aan",
         "notIn": "is niet een van",
         "notInLastDays": "ouder dan",
-        "startsWith": "Begint met"
+        "startsWith": "begint met"
       },
       "palette": {
         "activeGroup": "Actieve filters",
@@ -2767,16 +2767,16 @@
     },
     "checkpointToastDescription": "De beveiligingscontrole kon niet worden voltooid. Start de koppeling opnieuw en neem contact op met support als het probleem blijft bestaan.",
     "checkpointToastTitle": "Verificatie mislukt",
-    "connectAccount": "Kanaal koppelen",
+    "connectAccount": "Account koppelen",
     "connectedAt": "Gekoppeld",
     "connectedNote": "Gekoppeld",
     "connectedToastDescription": "Je geschiedenis wordt op de achtergrond geïmporteerd. Dit kan een paar minuten duren, je kunt gewoon doorwerken.",
-    "connectedToastTitle": "Kanaal gekoppeld",
+    "connectedToastTitle": "Account gekoppeld",
     "disconnect": "Ontkoppelen",
     "disconnectedToastDescription": "Dit account is bij de aanbieder niet meer gekoppeld. Koppel het opnieuw met je huidige inloggegevens.",
     "disconnectedToastTitle": "Account ontkoppeld",
     "emailAppearanceDescription": "Geldt voor elke e-mail die vanuit dit account wordt opgesteld.",
-    "emailAppearanceTitle": "Weergave",
+    "emailAppearanceTitle": "Uiterlijk",
     "emailDivider": "Scheidingslijn",
     "emailDividers": {
       "line": "Dunne lijn",
@@ -2808,7 +2808,7 @@
       "small": "Klein"
     },
     "emailLogoUrl": "Logo-URL",
-    "emailPreviewDescription": "De weergave geldt voor de hele e-mail; de handtekening wordt eronder toegevoegd.",
+    "emailPreviewDescription": "Het uiterlijk geldt voor de hele e-mail; de handtekening wordt eronder toegevoegd.",
     "emailPreviewLink": "Voorbeeldlink",
     "emailPreviewSample": "Zo ziet je e-mailtekst eruit.",
     "emailPreviewTitle": "Voorbeeld",
@@ -2827,7 +2827,7 @@
     "expiredLinkToastDescription": "Deze koppelingslink is verlopen. Maak op deze pagina een nieuwe aan en probeer het opnieuw.",
     "expiredLinkToastTitle": "Link verlopen",
     "failedToastDescription": "Er is iets misgegaan. Probeer het opnieuw of neem contact op met support als het probleem blijft bestaan.",
-    "failedToastTitle": "Kanaal koppelen mislukt",
+    "failedToastTitle": "Account niet gekoppeld",
     "folderHidden": "Verborgen",
     "folders": "Mappen",
     "foldersShown": "{shown} van {total} gesynchroniseerd",
@@ -2869,7 +2869,7 @@
       "deleted": "Verwijderd",
       "error": "Fout",
       "ok": "Gekoppeld",
-      "permissions": "Probleem met machtigingen",
+      "permissions": "Probleem met rechten",
       "stopped": "Gestopt"
     },
     "subTypeBoth": "E-mail & agenda",
@@ -2883,7 +2883,7 @@
       "foldersCount": "Mappen {shown}/{total}",
       "label": "Accountonderdelen"
     },
-    "title": "Kanalen",
+    "title": "Koppelingen",
     "upgradeToBusinessForMoreAccounts": "Je hebt het aantal gekoppelde accounts bereikt dat in het Pro-abonnement is inbegrepen. Upgrade naar Business om er meer te koppelen.",
     "upsellDialogTitle": "Upgrade om meer accounts te koppelen",
     "visibility": "Zichtbaarheid",
@@ -3338,8 +3338,8 @@
     "selectGroup": "Groep {group} selecteren",
     "selectRow": "Rij {id} selecteren",
     "share": {
-      "descriptionDashboard": "Teamgenoten zien dezelfde widgets en dezelfde indeling. Elk getal wordt berekend met hun eigen toegang, zodat niemand records ziet die hun rol verbergt.",
-      "descriptionList": "Teamgenoten zien jouw filters, kolommen en indeling. Iedereen ziet alleen de records en velden die de eigen rol toestaat.",
+      "descriptionDashboard": "Teamgenoten zien dezelfde widgets en dezelfde lay-out. Elk getal wordt berekend met hun eigen toegang, zodat niemand records ziet die hun rol verbergt.",
+      "descriptionList": "Teamgenoten zien jouw filters, kolommen en lay-out. Iedereen ziet alleen de records en velden die de eigen rol toestaat.",
       "duplicateToEdit": "Dupliceren om te bewerken",
       "duplicateToEditLabel": "{name} dupliceren om je eigen kopie te bewerken",
       "hidden": "Verborgen in je tabbladen",
@@ -3354,7 +3354,7 @@
       "privateDescription": "Privé. Niemand anders ziet deze weergave.",
       "public": {
         "chip": "Openbare link actief",
-        "createdCopied": "Openbare link gemaakt en gekopieerd",
+        "createdCopied": "Openbare link aangemaakt en gekopieerd",
         "expiresLabel": "Laatste dag dat de link werkt (UTC)",
         "expiryCleared": "Einddatum verwijderd",
         "expirySet": "Einddatum opgeslagen",
@@ -3367,10 +3367,10 @@
         "optionDescriptionDashboard": "Openbaar, zonder inloggen: iedereen met de link ziet de grafieken en de records erachter. Iedereen in deze werkruimte ziet hem ook.",
         "optionDescriptionList": "Openbaar, zonder inloggen: iedereen met de link ziet deze tabel met de zichtbare kolommen. Iedereen in deze werkruimte ziet hem ook.",
         "permissionDenied": "Je rol mag geen weergaven via een openbare link publiceren. Vraag het aan een beheerder.",
-        "published": "Openbare link gemaakt",
+        "published": "Openbare link aangemaakt",
         "revoked": "Openbare link uitgeschakeld",
-        "saveToCreate": "Sla op om de link te maken.",
-        "workspaceDisabled": "Openbare links zijn voor deze werkruimte uitgeschakeld onder Instellingen, Algemeen."
+        "saveToCreate": "Sla op om de link aan te maken.",
+        "workspaceDisabled": "Openbare links zijn voor deze werkruimte uitgeschakeld onder Instellingen › Algemeen."
       },
       "readOnly": "Gedeeld door {name} · alleen-lezen",
       "roles": "Geselecteerde rollen",
@@ -3379,7 +3379,7 @@
       "savedPrivate": "De weergave is weer privé",
       "savedRoles": "Gedeeld met de geselecteerde rollen",
       "savedWorkspace": "Gedeeld met iedereen in deze werkruimte",
-      "saveViewFirst": "Bewaar de huidige filters als weergave om ze te delen",
+      "saveViewFirst": "Sla de huidige filters op als weergave om ze te delen",
       "sharedBy": "Gedeeld door {name}",
       "thisView": "Deze weergave delen",
       "title": "“{name}” delen",
@@ -3636,12 +3636,12 @@
     "viaCredential": "via {name}"
   },
   "ErrorCard": {
-    "contactSupport": "Probeer het opnieuw. Blijft het probleem bestaan, neem dan contact op met de support.",
+    "contactSupport": "Probeer het opnieuw. Blijft het probleem bestaan, neem dan contact op met support.",
     "ctaLabel": "Terug naar home",
     "demoModeError": "Opslaan, verwijderen en gegevens wijzigen is niet beschikbaar in de demomodus. <link>Begin nu gratis</link> om alle functies te gebruiken.",
-    "invalidInviteLink": "De uitnodigingslink die je hebt gebruikt is ongeldig of mogelijk aangepast. Neem contact op met je beheerder om een nieuwe, geldige uitnodigingslink aan te vragen, zodat je je registratie kunt voortzetten.",
+    "invalidInviteLink": "De uitnodigingslink die je hebt gebruikt is ongeldig of mogelijk aangepast. Vraag een beheerder om een nieuwe uitnodigingslink, zodat je je registratie kunt voortzetten.",
     "invalidOnboardingIntent": "Deze onboardinglink is ongeldig. Ga terug naar de onboarding of open de oorspronkelijke uitnodigingslink opnieuw.",
-    "inviteLinkExpired": "De uitnodigingslink die je wilde gebruiken is verlopen en kan niet meer worden gebruikt. Neem contact op met je beheerder en vraag om een nieuwe uitnodigingslink, zodat je de inrichting van je account kunt afronden.",
+    "inviteLinkExpired": "De uitnodigingslink die je wilde gebruiken is verlopen en kan niet meer worden gebruikt. Vraag een beheerder om een nieuwe uitnodigingslink, zodat je de inrichting van je account kunt afronden.",
     "newVersion": "Er is een nieuwe versie van Customermates beschikbaar. Laad de pagina opnieuw en probeer het dan nog een keer.",
     "onboardingSessionExpired": "Deze onboardingsessie is verlopen. Open de oorspronkelijke uitnodigingslink opnieuw of kies opnieuw hoe je wilt beginnen.",
     "reload": "Opnieuw laden",
@@ -3754,7 +3754,7 @@
     "attachmentCount": "{count, plural, one {# bijlage:} other {# bijlagen:}}",
     "attachmentFile": "Bestand",
     "attachmentImage": "Afbeelding",
-    "attachmentLinkedinPost": "LinkedIn-bericht",
+    "attachmentLinkedinPost": "LinkedIn-post",
     "attachmentSticker": "Sticker",
     "attachmentUnavailable": "Bijlage niet beschikbaar",
     "attachmentUnknown": "Niet ondersteund",
@@ -3806,8 +3806,8 @@
     "dateYesterday": "Gisteren",
     "draftReview": {
       "attachments": "{count, plural, one {# bijlage} other {# bijlagen}}",
-      "discard": "Concept verwijderen",
-      "doneBody": "Verzonden: {sent}. Bewaard voor later: {kept}.",
+      "discard": "Concept weggooien",
+      "doneBody": "Verstuurd: {sent}. Bewaard voor later: {kept}.",
       "doneTitle": "Alle concepten bekeken",
       "draftBadge": "Concept",
       "earlier": "Eerder in dit gesprek",
@@ -3826,7 +3826,7 @@
     },
     "edited": "(bewerkt)",
     "emailActions": "E-mailacties",
-    "emptyState": "Nog geen berichten. Koppel een kanaal in je profiel om berichten te ontvangen.",
+    "emptyState": "Nog geen berichten. Koppel een account onder Instellingen › Koppelingen om berichten te ontvangen.",
     "folders": {
       "messageLocations": "E-mailmappen en labels",
       "messageOptions": "Mapopties: {folders}",
@@ -3865,14 +3865,14 @@
     "previewFile": "📄 Bijlage",
     "previewGif": "🎞️ GIF",
     "previewPhoto": "📷 Foto",
-    "previewPost": "🔗 Heeft een bericht gedeeld",
+    "previewPost": "🔗 Heeft een post gedeeld",
     "previewSticker": "Sticker",
     "previewUnsupported": "💬 Niet-ondersteund bericht",
     "previewVideo": "🎥 Video",
     "previewVoice": "🎙️ Spraakbericht",
     "rateLimited": "Dit kanaal heeft zijn limiet bereikt. Je kunt het {retryAfter, select, later {later} other {{retryAfter}}} opnieuw proberen.",
     "refreshDone": "Inbox vernieuwd.",
-    "refreshNeedsReconnect": "{count, plural, one {# kanaal moet} other {# kanalen moeten}} opnieuw worden gekoppeld voordat het kan synchroniseren. Open Kanalen & agenda's om opnieuw te koppelen.",
+    "refreshNeedsReconnect": "{count, plural, one {# kanaal moet opnieuw worden gekoppeld voordat het kan synchroniseren} other {# kanalen moeten opnieuw worden gekoppeld voordat ze kunnen synchroniseren}}. Open Instellingen › Koppelingen om opnieuw te koppelen.",
     "refreshPartial": "{count, plural, one {# kanaal kon} other {# kanalen konden}} niet worden vernieuwd. De inbox toont wat eerder is gesynchroniseerd.",
     "refreshRateLimited": "Sommige kanalen hebben hun limiet bereikt. Probeer het over een paar minuten opnieuw.",
     "resyncThread": "Gesprek opnieuw synchroniseren",
@@ -3886,15 +3886,15 @@
       "people": "Personen",
       "title": "Gespreksinstellingen",
       "tooltip": "Zichtbaarheid en personen beheren",
-      "visibilityHint": "Privégesprekken zijn alleen voor jou zichtbaar. Met Delen met CRM wordt alleen dit gesprek zichtbaar voor je hele team.",
+      "visibilityHint": "Privégesprekken zijn alleen voor jou zichtbaar. Als je met het team deelt, wordt alleen dit gesprek zichtbaar voor je hele team.",
       "visibilityTitle": "Delen met team"
     },
-    "shareToCrmActive": "Gedeeld met CRM, zichtbaar voor je hele team",
+    "shareToCrmActive": "Gedeeld, zichtbaar voor je hele team",
     "shareToCrmPermissionDenied": "Je Inbox-rechten zijn gewijzigd. Je kunt de zichtbaarheid van dit gesprek niet meer wijzigen.",
     "shareToCrmPrivate": "Privégesprek",
     "shareToCrmPrivateToast": "Gesprek is nu privé",
     "shareToCrmShared": "Gedeeld gesprek",
-    "shareToCrmSharedToast": "Gedeeld met CRM",
+    "shareToCrmSharedToast": "Gesprek is nu gedeeld met je team",
     "shareToCrmUpdateFailed": "De zichtbaarheid kon niet worden bijgewerkt",
     "shareToCrmViaAccount": "Dit account wordt gedeeld met je team, dus alle gesprekken ervan zijn zichtbaar",
     "showQuotedText": "Geciteerde tekst tonen",
@@ -4049,7 +4049,7 @@
     "stepsEyebrow": "Zo werkt het",
     "stepsTitle": "{name} in {count} stappen.",
     "switch": {
-      "connectDescription": "Koppel vanaf Pro LinkedIn, Gmail, Outlook of WhatsApp via Instellingen, Kanalen & agenda's. Elk gesprek verschijnt bij de gekoppelde contactpersoon.",
+      "connectDescription": "Koppel vanaf Pro LinkedIn, Gmail, Outlook of WhatsApp onder Instellingen › Koppelingen. Elk gesprek verschijnt bij de gekoppelde contactpersoon.",
       "connectTitle": "Koppel LinkedIn en e-mail",
       "eyebrow": "Overstappen",
       "importDescription": "Exporteer contactpersonen en deals uit je huidige CRM als Excel of CSV en gebruik dan Toevoegen uit bestand, één lijst per keer.",
@@ -4433,10 +4433,10 @@
     "ai": {
       "app": {
         "grok": {
-          "botSteps": "Grok Bot: kies onder Connect apps de optie Add a custom connector, daarna Remote HTTPS, en plak de URL als Server URL. Voeg de HTTP-header x-api-key toe met een standaard API-sleutel van de pagina API-sleutels.",
+          "botSteps": "Grok Bot: kies onder Connect apps de optie Add a custom connector, daarna Remote HTTPS, en plak de URL als Server URL. Voeg de HTTP-header x-api-key toe met een standaard API-sleutel uit Instellingen › Koppelingen.",
           "description": "Grok-chat logt met OAuth in bij Customermates, dus een API-sleutel is niet nodig.",
           "steps": "Open grok.com/connectors, klik op New Connector, kies Custom en plak de URL. Log in bij Customermates en keur de toegang goed. Bij Grok Business of Enterprise voegt eerst een teambeheerder de connector toe in de xAI-console.",
-          "title": "Customermates als aangepaste connector toevoegen in Grok"
+          "title": "Customermates als eigen connector toevoegen in Grok"
         },
         "langdock": {
           "description": "Langdock logt met OAuth in bij Customermates, dus een API-sleutel is niet nodig.",
@@ -4477,10 +4477,10 @@
         "urlLabel": "URL van de MCP-server",
         "workspaceNote": "Eén verbinding dekt al je werkruimtes: {client} kiest per verzoek de werkruimte en kan op jouw verzoek een nieuwe aanmaken."
       },
-      "createKey": "API-sleutel maken",
+      "createKey": "API-sleutel aanmaken",
       "createKeyIntro": "Genereer een API-sleutel voor deze agent. De sleutel wordt één keer getoond en is verwerkt in het installatiefragment hieronder.",
       "errors": {
-        "createFailed": "De API-sleutel kon niet worden gemaakt. Probeer het opnieuw."
+        "createFailed": "De API-sleutel kon niet worden aangemaakt. Probeer het opnieuw."
       },
       "install": {
         "expiryNote": "Deze API-sleutel verloopt op {date}. Maak vóór die tijd een nieuwe aan om {tool} gekoppeld te houden.",
@@ -4491,7 +4491,7 @@
           "cursor": "Open in Cursor Settings → Tools & MCP → Add new MCP server en plak dit:",
           "gemini": "Voeg dit toe aan ~/.gemini/settings.json (voeg het samen met mcpServers als dat al bestaat):"
         },
-        "keyNote": "Kopieer deze configuratie nu. De API-sleutel wordt één keer getoond en kun je later via je profiel intrekken. <guide>Lees de volledige installatiehandleiding</guide>.",
+        "keyNote": "Kopieer deze configuratie nu. De API-sleutel wordt één keer getoond. Je kunt hem later verwijderen onder Instellingen › Koppelingen. <guide>Lees de volledige installatiehandleiding</guide>.",
         "label": "Koppel Customermates aan {tool}"
       },
       "local": {
@@ -5683,7 +5683,7 @@
         "dependency": "{subject} is afhankelijk van deze wijziging. Werk dat eerst bij.",
         "detailLayout": "Persoonlijke recordlay-outs gebruiken {subject} nog.",
         "existingValues": "Sommige bestaande waarden van {subject} passen niet bij de wijziging.",
-        "existingValuesDetail": "{count, plural, one {# record heeft een waarde} other {# records hebben waarden}} in {subject} die niet bij de wijziging passen, bijvoorbeeld {examples}. Corrigeer of wis ze eerst.",
+        "existingValuesDetail": "Waarden van {subject} passen in {count, plural, one {# record} other {# records}} niet bij de wijziging, bijvoorbeeld {examples}. Corrigeer of wis ze eerst.",
         "readAll": "{subject} bevat nog records die je niet kunt zien. Alleen iemand die alle records ervan kan lezen, of een beheerder, kan het definitief verwijderen.",
         "recordNameField": "{subject} is de recordnaam en moet daarom een tekstveld met één waarde blijven. Kies eerst een andere recordnaam onder Algemeen.",
         "savedView": "Opgeslagen weergaven of persoonlijke lay-outs gebruiken {subject} nog.",
@@ -6483,8 +6483,8 @@
     "action": "Afspraak plannen",
     "attendeesPlaceholder": "Voeg een e-mailadres toe en druk op Enter",
     "blocked": {
-      "needsReconnect": "Je Google- of Microsoft-account moet opnieuw worden gekoppeld onder Kanalen & agenda's voordat er afspraken kunnen worden gemaakt.",
-      "noCalendar": "Koppel een Google- of Microsoft-agenda onder Kanalen & agenda's om afspraken te plannen."
+      "needsReconnect": "Je Google- of Microsoft-account moet opnieuw worden gekoppeld onder Instellingen › Koppelingen voordat er afspraken kunnen worden aangemaakt.",
+      "noCalendar": "Koppel een Google- of Microsoft-agenda onder Instellingen › Koppelingen om afspraken te plannen."
     },
     "cancelAction": "Afspraak annuleren",
     "cancelConfirmDescription": "Google of Outlook annuleert de afspraak voor alle deelnemers en stuurt hun een melding. Dit kan niet ongedaan worden gemaakt.",
@@ -6918,22 +6918,22 @@
     "worksWith": "Werkt met Claude, ChatGPT, Codex"
   },
   "Trash": {
-    "bannerDeleted": "Verwijderd op {date}. {count, plural, =0 {Wordt vandaag permanent verwijderd} one {Wordt over # dag permanent verwijderd} other {Wordt over # dagen permanent verwijderd}}.",
+    "bannerDeleted": "Verwijderd op {date}. {count, plural, =0 {Wordt vandaag definitief verwijderd} one {Wordt over # dag definitief verwijderd} other {Wordt over # dagen definitief verwijderd}}.",
     "columns": {
       "deletedAt": "Verwijderd op",
       "deletedBy": "Verwijderd door",
-      "expiresAt": "Permanent verwijderd",
+      "expiresAt": "Definitief verwijderd",
       "kind": "Soort"
     },
-    "daysLeft": "{count, plural, =0 {Wordt vandaag permanent verwijderd} one {Wordt over # dag permanent verwijderd} other {Wordt over # dagen permanent verwijderd}}",
-    "deletedPermanently": "Permanent verwijderd",
-    "deletePermanently": "Permanent verwijderen",
-    "deletePermanentlyManyTitle": "{count, plural, one {# item} other {# items}} permanent verwijderen?",
-    "deletePermanentlyTitle": "{name} permanent verwijderen?",
-    "deletionPartlyFailed": "Sommige items konden niet worden verwijderd en blijven in de prullenbak. Al het andere is permanent verwijderd.",
+    "daysLeft": "{count, plural, =0 {Wordt vandaag definitief verwijderd} one {Wordt over # dag definitief verwijderd} other {Wordt over # dagen definitief verwijderd}}",
+    "deletedPermanently": "Definitief verwijderd",
+    "deletePermanently": "Definitief verwijderen",
+    "deletePermanentlyManyTitle": "{count, plural, one {# item} other {# items}} definitief verwijderen?",
+    "deletePermanentlyTitle": "{name} definitief verwijderen?",
+    "deletionPartlyFailed": "Sommige items konden niet worden verwijderd en blijven in de prullenbak. Al het andere is definitief verwijderd.",
     "deletionPending": "Sommige items worden nog op de achtergrond verwijderd. Ze blijven in de prullenbak totdat dat klaar is.",
     "empty": "Prullenbak legen",
-    "emptyBody": "Verwijderde items blijven hier 30 dagen staan en worden daarna permanent verwijderd.",
+    "emptyBody": "Verwijderde items blijven hier 30 dagen staan en worden daarna definitief verwijderd.",
     "emptyConfirmation": "prullenbak legen",
     "emptyTitle": "Prullenbak legen?",
     "emptyTitleState": "De prullenbak is leeg",
@@ -6954,23 +6954,23 @@
     "movesToTrash": "Het gaat naar de prullenbak, waar je het 30 dagen kunt herstellen.",
     "moving": "{count, plural, one {# item naar de prullenbak verplaatsen…} other {# items naar de prullenbak verplaatsen…}}",
     "permanentIrreversible": "Dit kan niet ongedaan worden gemaakt.",
-    "permanentMessage": "{count, plural, one {Dit item wordt} other {Deze # items worden}} permanent verwijderd.",
+    "permanentMessage": "{count, plural, one {Dit item wordt} other {Deze # items worden}} definitief verwijderd.",
     "permanentRecords": "{list}: {count, plural, one {# record} other {# records}}",
-    "permanentViewWidgets": "Bij een dashboardweergave worden ook de bijbehorende widgets permanent verwijderd.",
+    "permanentViewWidgets": "Bij een dashboardweergave worden ook de bijbehorende widgets definitief verwijderd.",
     "restore": "Herstellen",
     "restoreBlocked": {
-      "incompatible": "{count, plural, one {# item blijft} other {# items blijven}} in de prullenbak omdat ze niet meer passen bij de huidige inrichting of gegevens.",
-      "listDeleted": "{count, plural, one {# item blijft} other {# items blijven}} in de prullenbak omdat de lijst waar ze bij horen in de prullenbak staat. Herstel eerst de lijst.",
-      "nameTaken": "{count, plural, one {# item blijft} other {# items blijven}} in de prullenbak omdat een ander item nu hun naam of plek gebruikt.",
+      "incompatible": "{count, plural, one {# item blijft in de prullenbak omdat het niet meer past} other {# items blijven in de prullenbak omdat ze niet meer passen}} bij de huidige inrichting of gegevens.",
+      "listDeleted": "{count, plural, one {# item blijft in de prullenbak omdat de lijst waar het bij hoort} other {# items blijven in de prullenbak omdat de lijst waar ze bij horen}} in de prullenbak staat. Herstel eerst de lijst.",
+      "nameTaken": "{count, plural, one {# item blijft in de prullenbak omdat een ander item nu dezelfde naam of plek gebruikt} other {# items blijven in de prullenbak omdat een ander item nu hun naam of plek gebruikt}}.",
       "notFound": "{count, plural, one {# item bestaat niet meer en is uit de prullenbak verdwenen} other {# items bestaan niet meer en zijn uit de prullenbak verdwenen}}.",
-      "operationPending": "{count, plural, one {# item blijft} other {# items blijven}} in de prullenbak terwijl het herstel op de achtergrond wordt afgerond. Herstel ze opnieuw wanneer het klaar is.",
-      "parentDeleted": "{count, plural, one {# item blijft} other {# items blijven}} in de prullenbak omdat het item waar ze bij horen in de prullenbak staat. Herstel dat eerst.",
-      "requiresRestore": "{count, plural, one {# item blijft} other {# items blijven}} in de prullenbak omdat iets wat ze nodig hebben in de prullenbak staat. Herstel dat eerst.",
+      "operationPending": "{count, plural, one {# item blijft} other {# items blijven}} in de prullenbak terwijl het herstel op de achtergrond wordt afgerond. Probeer het opnieuw wanneer het klaar is.",
+      "parentDeleted": "{count, plural, one {# item blijft in de prullenbak omdat het item waar het bij hoort} other {# items blijven in de prullenbak omdat het item waar ze bij horen}} in de prullenbak staat. Herstel dat eerst.",
+      "requiresRestore": "{count, plural, one {# item blijft in de prullenbak omdat iets wat het nodig heeft} other {# items blijven in de prullenbak omdat iets wat ze nodig hebben}} in de prullenbak staat. Herstel dat eerst.",
       "routineLimitReached": "{count, plural, one {# geplande automatisering blijft} other {# geplande automatiseringen blijven}} in de prullenbak omdat de eigenaar al alle geplande automatiseringen heeft die het abonnement bevat."
     },
     "restored": "{count, plural, one {# item hersteld} other {# items hersteld}}",
     "restoredInBackground": "Hersteld",
-    "restoredWithDroppedLinks": "Hersteld. {count, plural, one {# koppeling kon} other {# koppelingen konden}} niet worden hersteld omdat het gekoppelde record permanent is verwijderd.",
+    "restoredWithDroppedLinks": "Hersteld. {count, plural, one {# koppeling kon} other {# koppelingen konden}} niet worden hersteld omdat het gekoppelde record definitief is verwijderd.",
     "restoredWithDroppedViewReferences": "Hersteld met wijzigingen: {filters} filters, {columns} kolommen, {sorts} sorteringen en {groupings} groeperingen verwijderd omdat de gebruikte velden in de prullenbak staan.",
     "restoreFailed": "Herstellen mislukt. Het item staat nog in de prullenbak.",
     "restoring": "Herstellen…",
