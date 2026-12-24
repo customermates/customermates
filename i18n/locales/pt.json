@@ -1,7 +1,7 @@
 {
   "AccessDeniedPage": {
     "body": "Este registro existe, mas sua função não permite que você o leia. Peça acesso a um administrador do espaço de trabalho.",
-    "ctaLabel": "Voltar para o início",
+    "ctaLabel": "Voltar ao início",
     "documentTitle": "Sem acesso | Customermates",
     "subtitle": "Sua função não pode abri-lo",
     "title": "Você não tem acesso a este registro"
@@ -151,11 +151,11 @@
         "socialAcceptTarget": "Aceitar a solicitação de conexão de {target}",
         "socialCancel": "Retirar ou recusar a solicitação de conexão selecionada",
         "socialCancelTarget": "Retirar ou recusar a solicitação de conexão envolvendo {target}",
-        "socialComment": "Comentar um post a partir da conta conectada",
+        "socialComment": "Comentar uma publicação a partir da conta conectada",
         "socialInvite": "Enviar uma solicitação de conexão a partir da conta conectada",
         "socialInviteTarget": "Enviar uma solicitação de conexão para {target}",
-        "socialPublish": "Publicar um post a partir da conta conectada",
-        "socialRepost": "Repostar um post a partir da conta conectada",
+        "socialPublish": "Criar uma publicação a partir da conta conectada",
+        "socialRepost": "Compartilhar novamente uma publicação a partir da conta conectada",
         "teamInvite": "Enviar e-mails de convite para as pessoas selecionadas",
         "teamInviteTarget": "Enviar convites por e-mail ({count}) para: {target}",
         "teamRemove": "Remover o membro da equipe selecionado deste espaço de trabalho",
@@ -198,7 +198,7 @@
         },
         "trigger": {
           "bookingChanged": "um agendamento é cancelado ou reagendado",
-          "dateReached": "uma data é atingida",
+          "dateReached": "uma data é alcançada",
           "fieldChanged": "um campo muda",
           "formSubmitted": "um formulário é enviado",
           "messageReceived": "uma mensagem chega",
@@ -644,7 +644,7 @@
             },
             "setup": {
               "label": "Configurar meu espaço de trabalho",
-              "prompt": "Configure meu espaço de trabalho a partir da minha base de conhecimento e dos fatos já existentes no CRM. Configure campos, visualizações e ajustes úteis sem adicionar registros de exemplo. Não transforme estudos de caso ou depoimentos públicos em contatos, organizações ou negócios, nem invente preços, orçamentos ou etapas atuais de negócios. Pergunte apenas as decisões que estiverem faltando."
+              "prompt": "Configure meu espaço de trabalho a partir da minha base de conhecimento e dos fatos já existentes no CRM. Crie campos, visualizações e configurações úteis sem adicionar registros de exemplo. Não transforme estudos de caso ou depoimentos públicos em contatos, organizações ou negócios, nem invente preços, orçamentos ou etapas atuais de negócios. Pergunte apenas as decisões que estiverem faltando."
             },
             "tour": {
               "label": "Mostrar o app",
@@ -678,7 +678,7 @@
             },
             "default-setup": {
               "label": "Ajudar a configurar meu CRM",
-              "prompt": "Configure meu CRM a partir da minha base de conhecimento e dos fatos já existentes no espaço de trabalho. Configure campos, visualizações e ajustes úteis sem adicionar registros de exemplo. Não transforme estudos de caso ou depoimentos públicos em contatos, organizações ou negócios, nem invente preços, orçamentos ou etapas atuais de negócios. Pergunte apenas as decisões que estiverem faltando."
+              "prompt": "Configure meu CRM a partir da minha base de conhecimento e dos fatos já existentes no espaço de trabalho. Crie campos, visualizações e configurações úteis sem adicionar registros de exemplo. Não transforme estudos de caso ou depoimentos públicos em contatos, organizações ou negócios, nem invente preços, orçamentos ou etapas atuais de negócios. Pergunte apenas as decisões que estiverem faltando."
             }
           }
         },
@@ -1147,7 +1147,7 @@
       "agentRunnerUnavailable": "O runner escolhido não está mais disponível.",
       "noRecipients": "Não havia ninguém para avisar.",
       "previousEffectFailed": "Uma etapa anterior falhou, então esta não foi executada.",
-      "recordMissing": "O registro não existe mais ou não pode ser lido pelo proprietário.",
+      "recordMissing": "O registro não existe mais ou o proprietário não pode lê-lo.",
       "ruleInvalid": "A automação não é mais válida. Abra-a, confira as etapas e salve-a de novo.",
       "runAbandoned": "A execução não pôde ser iniciada em 30 minutos e foi abandonada.",
       "unexpectedError": "Algo deu errado do nosso lado.",
@@ -1168,7 +1168,7 @@
       "notify": "Avisar",
       "setField": "Definir um campo"
     },
-    "emptyBody": "Lembre-se antes de um negócio fechar, crie uma tarefa de acompanhamento quando um registro mudar ou avise sua equipe quando chegar um formulário.",
+    "emptyBody": "Lembre-se antes de um negócio fechar, crie uma tarefa de follow-up quando um registro mudar ou avise sua equipe quando chegar um formulário.",
     "emptyTitle": "Ainda não há automações",
     "history": {
       "empty": "Ainda não há execuções",
@@ -1258,10 +1258,10 @@
         "noRunner": "Você ainda não tem nenhum runner pronto. Os runners são pessoais: cada membro adiciona o seu.",
         "notConfigured": "Esta forma de executar um agente ainda não está configurada.",
         "plan": "Seu plano não inclui esta forma de executar um agente.",
-        "selfHosted": "O Mate é um recurso da nuvem e não está disponível se você hospeda o Customermates por conta própria."
+        "selfHosted": "O Mate é uma funcionalidade da nuvem e não está disponível se você hospeda o Customermates por conta própria."
       },
       "runner": "Runner",
-      "runnerOffline": "{name} (desconectado)",
+      "runnerOffline": "{name} (offline)",
       "runtime": {
         "mate": "Mate",
         "ownKey": "Sua própria chave",
@@ -1365,7 +1365,7 @@
         "hint": "Uma tarefa, um cliente, um negócio ou um contato",
         "title": "Criar um registro"
       },
-      "empty": "Nenhuma etapa corresponde à sua busca.",
+      "empty": "Nenhuma etapa corresponde à sua pesquisa.",
       "groups": {
         "agent": "Agente",
         "condition": "Condição",
@@ -1377,7 +1377,7 @@
         "hint": "Sino e e-mail, como cada pessoa configurou",
         "title": "Avisar alguém"
       },
-      "search": "Buscar etapas",
+      "search": "Pesquisar etapas",
       "setField": {
         "hint": "Alterar um valor do registro",
         "title": "Definir um campo"
@@ -1389,9 +1389,9 @@
       "incomplete": "Complete o gatilho para ver o que esta automação faria.",
       "note": "Com base nos seus registros atuais. Nada foi alterado.",
       "record": "Abrir um registro correspondente",
-      "title": "Prévia",
-      "truncated": "Esta prévia verificou apenas uma parte dos registros envolvidos, então o número real pode ser maior.",
-      "unsupported": "Há prévia para lembretes em uma data. Os outros gatilhos agem quando algo acontece, então ainda não há nada para olhar para trás.",
+      "title": "Pré-visualização",
+      "truncated": "Esta pré-visualização verificou apenas uma parte dos registros envolvidos, então o número real pode ser maior.",
+      "unsupported": "Há pré-visualização para lembretes em uma data. Os outros gatilhos agem quando algo acontece, então ainda não há nada para mostrar.",
       "wouldRun": "{count, plural, =0 {Não teria sido executada} one {Teria sido executada # vez} other {Teria sido executada # vezes}} nos últimos {days} dias"
     },
     "recipes": {
@@ -1496,7 +1496,7 @@
       "refusal": {
         "credits": "Seus créditos de IA acabaram neste período. Escolha uma receita ou comece do zero.",
         "invalid": "O rascunho não combinou com o seu espaço de trabalho. Tente indicar a lista ou o campo.",
-        "rateLimited": "Você compôs bastante na última hora. Tente de novo daqui a pouco ou escolha uma receita.",
+        "rateLimited": "Você compôs bastante na última hora. Tente novamente daqui a pouco ou escolha uma receita.",
         "unavailable": "O Mate não está disponível agora. Escolha uma receita ou comece do zero.",
         "unclear": "O Mate não entendeu o que deve acontecer. Diga o que a dispara e o que ela deve fazer.",
         "unsupported": "Uma automação ainda não consegue fazer isso. Descreva-a como um gatilho e etapas exatas."
@@ -1686,7 +1686,7 @@
     "rescheduledTitle": "Agendamento reagendado"
   },
   "BrowserFrame": {
-    "open": "Abrir em uma nova guia"
+    "open": "Abrir em nova aba"
   },
   "CheckoutPending": {
     "abandon": "Não terminei de pagar",
@@ -1953,8 +1953,8 @@
       "title": "Ainda não há {plural}"
     },
     "errors": {
-      "addressLookupRateLimited": "Muitas buscas de endereço em pouco tempo. Aguarde alguns segundos e tente novamente.",
-      "addressLookupUnavailable": "A busca de endereço não está disponível no momento. Digite o endereço manualmente ou tente novamente mais tarde.",
+      "addressLookupRateLimited": "Muitas pesquisas de endereço em pouco tempo. Aguarde alguns segundos e tente novamente.",
+      "addressLookupUnavailable": "A pesquisa de endereço não está disponível no momento. Digite o endereço manualmente ou tente novamente mais tarde.",
       "agentApprovalUnavailable": "Esta solicitação de aprovação não está disponível ou expirou.",
       "agentConversationNotFound": "Este chat não foi encontrado ou não está mais acessível.",
       "agentJobClosed": "Esta execução já terminou, expirou ou foi cancelada.",
@@ -2020,7 +2020,7 @@
       "dataViewNameMismatch": "O nome não corresponde a esta visualização salva. Leia a visualização e confirme o nome exato antes de excluí-la.",
       "dataViewNotFound": "Esta visualização salva não foi encontrada.",
       "dataViewUpdateEmpty": "Informe um nome ou pelo menos uma configuração da visualização para atualizar.",
-      "demoMode": "Esta ação não está disponível no modo de demonstração. Entre para acessar todos os recursos.",
+      "demoMode": "Esta ação não está disponível no modo de demonstração. Entre para acessar todas as funcionalidades.",
       "disposableEmail": "Endereços de e-mail temporários não podem iniciar um teste. Use seu e-mail profissional ou pessoal.",
       "draftAlreadySent": "Este rascunho já foi enviado.",
       "draftChanged": "Este rascunho mudou depois que você o abriu.",
@@ -2239,12 +2239,12 @@
       "wikiEditSectionNotFound": "A página não tem uma seção com esta âncora. O sumário da página indica as âncoras das seções.",
       "wikiEditTextAmbiguous": "O texto a substituir aparece mais de uma vez. Inclua mais do texto ao redor para que corresponda a um só lugar.",
       "wikiEditTextNotFound": "O texto a substituir não está na página. Copie-o exatamente de uma leitura recente da página.",
-      "wikiGuideExists": "Esta base de conhecimento já tem um Guia de operação. Atualize o guia existente.",
+      "wikiGuideExists": "Esta base de conhecimento já tem um guia operacional. Atualize o guia existente.",
       "wikiMarkedText": "O texto de uma página da base de conhecimento não pode conter as linhas de marcação de conteúdo não confiável que os resultados de ferramentas colocam em volta do texto. Remova essas linhas de marcação e envie apenas o texto da página.",
       "wikiNotEmpty": "Esta ação exige uma base de conhecimento vazia.",
       "wikiPageConflict": "Esta página da base de conhecimento mudou depois que você a abriu. Recarregue-a e tente novamente.",
       "wikiPageNotFound": "Página da base de conhecimento não encontrada ou inacessível.",
-      "wikiPagePinned": "O Guia de operação permanece em primeiro lugar. Mova outra página.",
+      "wikiPagePinned": "O guia operacional permanece em primeiro lugar. Mova outra página.",
       "wikiPageUpdateEmpty": "Informe pelo menos um campo para atualizar a página.",
       "wikiProcedureNeedsSteps": "Um procedimento precisa de etapas numeradas.",
       "wikiProposalNotFound": "Esta proposta não existe mais.",
@@ -2408,7 +2408,7 @@
         "emailFolder": "Pasta de e-mail",
         "event": "Evento",
         "firstName": "Nome",
-        "isPlatformOperator": "Operador de plataforma",
+        "isPlatformOperator": "Operador da plataforma",
         "lastActiveAt": "Última atividade",
         "lastMessageAt": "Última atividade",
         "lastMessageDirection": "Última mensagem",
@@ -2476,7 +2476,7 @@
         "limitReached": "Você pode aplicar até {count} filtros.",
         "removeFilter": "Remover filtro",
         "searchContains": "{field} contém “{text}”",
-        "searchOrAddFilter": "Buscar ou adicionar filtro…",
+        "searchOrAddFilter": "Pesquisar ou adicionar filtro…",
         "title": "Filtros"
       },
       "searchFields": {
@@ -2712,7 +2712,7 @@
       "paginationRange": "{from}-{to} de {total}",
       "previousPage": "Página anterior",
       "rowsPerPage": "Linhas por página",
-      "search": "Buscar…"
+      "search": "Pesquisar…"
     },
     "themes": {
       "dark": "Escuro",
@@ -2765,13 +2765,13 @@
       "linkedinRecruiter": "LinkedIn (Classic e Recruiter)",
       "linkedinSalesNavigator": "LinkedIn (Classic e Sales Navigator)"
     },
-    "checkpointToastDescription": "Não foi possível concluir a verificação de segurança. Inicie a conexão novamente e fale com o suporte se o problema continuar.",
+    "checkpointToastDescription": "Não foi possível concluir a verificação de segurança. Inicie a conexão novamente e entre em contato com o suporte se o problema continuar.",
     "checkpointToastTitle": "Falha na verificação",
     "connectAccount": "Conectar conta",
     "connectedAt": "Conectada",
     "connectedNote": "Conectado",
     "connectedToastDescription": "Estamos importando seu histórico em segundo plano. Isso pode levar alguns minutos, e você pode continuar trabalhando.",
-    "connectedToastTitle": "Canal conectado",
+    "connectedToastTitle": "Conta conectada",
     "disconnect": "Desconectar",
     "disconnectedToastDescription": "Esta conta não está mais conectada no provedor. Reconecte-a com seus dados de login atuais.",
     "disconnectedToastTitle": "Conta desconectada",
@@ -2824,17 +2824,17 @@
       "comfortable": "Confortável",
       "compact": "Compacto"
     },
-    "expiredLinkToastDescription": "Este link de conexão expirou. Gere um novo nesta página e tente de novo.",
+    "expiredLinkToastDescription": "Este link de conexão expirou. Gere um novo nesta página e tente novamente.",
     "expiredLinkToastTitle": "Link expirado",
-    "failedToastDescription": "Algo deu errado. Tente de novo ou fale com o suporte se o problema continuar.",
-    "failedToastTitle": "Falha ao conectar o canal",
+    "failedToastDescription": "Algo deu errado. Tente novamente ou entre em contato com o suporte se o problema continuar.",
+    "failedToastTitle": "Não foi possível conectar a conta",
     "folderHidden": "Oculta",
     "folders": "Pastas",
     "foldersShown": "{shown} de {total} sincronizadas",
     "foldersUpdateFailed": "Não foi possível atualizar as pastas",
     "folderSynced": "Sincronizada",
     "folderToggleLabel": "Sincronizar a pasta {folder}",
-    "invalidCredentialsToastDescription": "Os dados de login não foram aceitos. Verifique suas credenciais e tente de novo.",
+    "invalidCredentialsToastDescription": "Os dados de login não foram aceitos. Verifique suas credenciais e tente novamente.",
     "invalidCredentialsToastTitle": "Credenciais inválidas",
     "lastSynced": "Última importação do histórico",
     "messagingRequiresCloud": "As mensagens estão disponíveis no Customermates Cloud (plano Pro ou superior).",
@@ -2847,7 +2847,7 @@
     "providerReasonUnavailable": "O provedor não indicou um motivo.",
     "reactivate": "Reativar",
     "resync": "Ressincronizar",
-    "resyncFailedDescription": "Não foi possível iniciar a ressincronização. Tente de novo ou fale com o suporte.",
+    "resyncFailedDescription": "Não foi possível iniciar a ressincronização. Tente novamente ou entre em contato com o suporte.",
     "resyncFailedTitle": "Falha na ressincronização",
     "resyncStartedDescription": "Estamos reimportando o histórico em segundo plano. Isso costuma levar de 1 a 3 minutos.",
     "resyncStartedTitle": "Ressincronização iniciada",
@@ -2889,7 +2889,7 @@
     "visibility": "Visibilidade",
     "visibilityPrivate": "Privada",
     "visibilityShared": "Compartilhada",
-    "visibilityUpdateFailed": "Não foi possível atualizar a visibilidade. Tente de novo."
+    "visibilityUpdateFailed": "Não foi possível atualizar a visibilidade. Tente novamente."
   },
   "ConnectedApps": {
     "disconnectAccountDescription": "{name} perde o acesso a toda a sua conta, em todos os espaços de trabalho, imediatamente. Para usá-lo de novo, conecte-o outra vez e aprove o acesso.",
@@ -3036,7 +3036,7 @@
     "noTemplates": "Nenhum modelo corresponde. Continue digitando ou comece em branco.",
     "or": "Ou",
     "quoted": "“{text}”",
-    "searchPlaceholder": "Buscar modelos",
+    "searchPlaceholder": "Pesquisar modelos",
     "templates": "Modelos"
   },
   "Dashboard": {
@@ -3243,7 +3243,7 @@
         "unknownOption": "“{value}” não é uma opção deste campo.",
         "unknownRecord": "Nenhum registro vinculado tem o nome “{value}”."
       },
-      "lookupFailed": "Não foi possível carregar os registros existentes. Feche a janela e tente de novo.",
+      "lookupFailed": "Não foi possível carregar os registros existentes. Feche a janela e tente novamente.",
       "mappingHint": "Escolha o campo que cada coluna preenche. As colunas que você ignorar não serão importadas.",
       "matchBy": "Encontrar registros existentes por",
       "matchHint": "Linhas sem registro correspondente são ignoradas. Células vazias mantêm o valor atual.",
@@ -3285,7 +3285,7 @@
     "addToGroup": "Adicionar a {group}",
     "board": {
       "chooseField": "Agrupar por campo",
-      "createField": "Criar um campo de seleção única",
+      "createField": "Criar um campo de escolha única",
       "promptBody": "Escolha um campo para agrupar. Cada valor vira uma coluna no quadro.",
       "promptTitle": "Escolha como agrupar este quadro"
     },
@@ -3313,7 +3313,7 @@
       "movableEntry": "registro que pode ser movido",
       "moveRequested": "Movimentação para {date} solicitada.",
       "moveTarget": "Mover registro para {date}.",
-      "nextMonth": "Mês seguinte",
+      "nextMonth": "Próximo mês",
       "nextWeek": "Próxima semana",
       "previousMonth": "Mês anterior",
       "previousWeek": "Semana anterior",
@@ -3428,7 +3428,7 @@
       "namePlaceholder": "Nome da visualização",
       "nameRequired": "Informe um nome para a visualização.",
       "pickerEmpty": "Nenhuma visualização encontrada",
-      "pickerPlaceholder": "Buscar uma visualização…",
+      "pickerPlaceholder": "Pesquisar uma visualização…",
       "pickerTitle": "Trocar de visualização",
       "railLabel": "Visualizações salvas",
       "recordCount": "{count, plural, one {# registro} other {# registros}}",
@@ -3437,7 +3437,7 @@
     }
   },
   "DemoSignup": {
-    "cta": "Crie seu próprio workspace"
+    "cta": "Crie seu próprio espaço de trabalho"
   },
   "Diagrams": {
     "noData": "Nenhum dado disponível",
@@ -3484,7 +3484,7 @@
     "appRecords": "Registros",
     "appRoutines": "Automações agendadas",
     "appRunners": "Runners",
-    "appSearch": "Busca global",
+    "appSearch": "Pesquisa global",
     "appTrash": "Lixeira",
     "appWorkspaces": "Espaços de trabalho",
     "architectureSecurity": "Arquitetura e segurança",
@@ -3579,10 +3579,10 @@
       "addAs": "Adicionar “{value}” como {provider}",
       "addAsLabel": "Adicionar como",
       "noResults": "Nenhuma correspondência encontrada.",
-      "searching": "Buscando…",
+      "searching": "Pesquisando…",
       "searchPlaceholder": "Busque ou cole um e-mail, número de telefone ou conta de rede social…",
       "sourceConversations": "Das suas conversas",
-      "sourceLookup": "Encontrado pela busca",
+      "sourceLookup": "Encontrado pela pesquisa",
       "trigger": "Adicionar telefone, e-mail ou perfil"
     },
     "ariaStartThread": "Escrever mensagem de {provider}",
@@ -3638,7 +3638,7 @@
   "ErrorCard": {
     "contactSupport": "Tente novamente. Se o problema continuar, entre em contato com o suporte.",
     "ctaLabel": "Voltar ao início",
-    "demoModeError": "No modo de demonstração, não é possível salvar, excluir nem alterar dados. <link>Comece grátis agora</link> para acessar todos os recursos.",
+    "demoModeError": "No modo de demonstração, não é possível salvar, excluir nem alterar dados. <link>Comece grátis agora</link> para acessar todas as funcionalidades.",
     "invalidInviteLink": "O link de convite que você usou não é válido ou pode ter sido alterado. Entre em contato com seu administrador para solicitar um novo link de convite válido e continuar com o seu cadastro.",
     "invalidOnboardingIntent": "Este link de onboarding não é válido. Volte ao onboarding ou abra novamente o link de convite original.",
     "inviteLinkExpired": "O link de convite que você tentou usar expirou e não pode mais ser utilizado. Entre em contato com seu administrador e peça que ele gere um novo link de convite para você concluir a configuração da sua conta.",
@@ -3722,9 +3722,9 @@
     "hintAskMate": "Perguntar ao Mate",
     "hintNavigate": "Navegar",
     "hintOpen": "Abrir",
-    "loading": "Buscando…",
+    "loading": "Pesquisando…",
     "noResults": "Nenhum resultado encontrado",
-    "placeholder": "Buscar…",
+    "placeholder": "Pesquisar…",
     "staleItem": "Este item não existe mais e foi removido dos seus itens recentes."
   },
   "HomepageIntegrations": {
@@ -4001,7 +4001,7 @@
   },
   "KeyboardShortcuts": {
     "actions": {
-      "add": "Criar um registro ou uma lista",
+      "add": "Novo registro ou nova lista",
       "askMate": "Perguntar ao Mate",
       "close": "Fechar o diálogo ou painel lateral do topo",
       "goConfigure": "Modelo de dados",
@@ -4563,8 +4563,8 @@
     "channel": {
       "addAnother": "Adicione outro canal se seus clientes também escrevem para você em outro lugar.",
       "captions": {
-        "google": "Sua caixa do Google",
-        "imap": "Qualquer outra caixa de entrada",
+        "google": "Sua caixa de e-mail do Google",
+        "imap": "Qualquer outra caixa de e-mail",
         "linkedin": "Mensagens e contatos, privados por padrão",
         "outlook": "Microsoft 365 ou Outlook.com"
       },
@@ -4577,8 +4577,8 @@
       "linkedinPlan": {
         "hint": {
           "linkedin": "Mensagens, contatos e convites.",
-          "linkedin_recruiter": "Além disso, busca de candidatos e suas mensagens do Recruiter.",
-          "linkedin_sales_navigator": "Além disso, busca de leads e empresas e suas listas do Sales Navigator."
+          "linkedin_recruiter": "Além disso, pesquisa de candidatos e suas mensagens do Recruiter.",
+          "linkedin_sales_navigator": "Além disso, pesquisa de leads e empresas e suas listas do Sales Navigator."
         },
         "label": "Qual LinkedIn você usa?"
       },
@@ -4671,7 +4671,7 @@
     },
     "steps": {
       "channel": {
-        "subtitle": "Suas conversas ficam junto de cada cliente, prontas para rascunhos e acompanhamentos. Nada é enviado sem você, e você pode pular esta etapa.",
+        "subtitle": "Suas conversas ficam junto de cada cliente, prontas para rascunhos e follow-ups. Nada é enviado sem você, e você pode pular esta etapa.",
         "title": "Conecte o canal por onde seus clientes escrevem para você"
       },
       "finish": {
@@ -4693,7 +4693,7 @@
     }
   },
   "OperatorAudit": {
-    "emptyBody": "Ajuste a busca ou os filtros para ampliar o registro.",
+    "emptyBody": "Ajuste a pesquisa ou os filtros para ampliar o registro.",
     "emptyTitle": "Nenhum evento de auditoria corresponde a estes filtros",
     "navigation": "Registro de auditoria",
     "values": {
@@ -4874,7 +4874,7 @@
       "title": "Posição atual de créditos",
       "unavailableDescription": "O espaço de trabalho precisa de um direito de uso válido e de uma âncora de créditos antes que os créditos possam ser corrigidos ou redefinidos."
     },
-    "emptyBody": "Ajuste a busca ou os filtros para ampliar o diretório.",
+    "emptyBody": "Ajuste a pesquisa ou os filtros para ampliar o diretório.",
     "emptyTitle": "Nenhum usuário corresponde a estes filtros",
     "modal": {
       "access": "Acesso",
@@ -4913,7 +4913,7 @@
       "reasonLabel": "Motivo",
       "warningDescription": "Excluir {name} remove permanentemente o espaço de trabalho e {members, plural, =1 {sua única conta de membro} other {todas as # contas de membros}}, junto com contatos, negócios, mensagens, credenciais de acesso e registros de cobrança. As contagens de uso mensal são mantidas para fins de cobrança, sem nomes, endereços de e-mail ou identificadores de conta. Esta ação não pode ser desfeita."
     },
-    "emptyBody": "Ajuste a busca ou os filtros para ampliar a lista.",
+    "emptyBody": "Ajuste a pesquisa ou os filtros para ampliar a lista.",
     "emptyTitle": "Nenhum espaço de trabalho corresponde a estes filtros",
     "fileStorage": {
       "description": "O armazenamento que cada usuário ativo adiciona ao armazenamento de arquivos compartilhado do espaço de trabalho. Sem um valor, cada usuário adiciona {size} GB.",
@@ -5116,7 +5116,7 @@
     "confirmedText": "Você receberá um convite de calendário por e-mail.",
     "confirmedTitle": "Agendamento confirmado",
     "email": "E-mail",
-    "honeypot": "Deixe este campo em branco",
+    "honeypot": "Deixe este campo vazio",
     "joinLink": "Entrar na videochamada",
     "keep": "Manter agendamento",
     "loadFailed": "Não foi possível carregar os horários disponíveis. Recarregue a página para tentar novamente.",
@@ -5152,7 +5152,7 @@
     "timeZone": "Horários exibidos em {timeZone}",
     "timeZoneChange": "Fuso horário {timeZone}, alterar",
     "timeZoneNone": "Nenhum fuso horário encontrado.",
-    "timeZoneSearch": "Buscar fusos horários",
+    "timeZoneSearch": "Pesquisar fusos horários",
     "unavailable": "Esta página de agendamento não está disponível.",
     "video": "Videochamada",
     "with": "Com {host}"
@@ -5219,7 +5219,7 @@
       "personNameField": "Campo para o nome",
       "personOff": "Desativado · as respostas não são vinculadas a uma pessoa",
       "personRelationship": "Relacionamento",
-      "personSummary": "Encontra ou cria a pessoa em {list} pelo email",
+      "personSummary": "Encontra ou cria a pessoa em {list} pelo e-mail",
       "personUnavailable": "Para vincular os envios a uma pessoa, adicione uma lista com dados de contato e um relacionamento com esta lista.",
       "previewHint": "É assim que os visitantes veem a página.",
       "privacyUrl": "Link para o seu aviso de privacidade",
@@ -5306,7 +5306,7 @@
         "share": "Compartilhe com um link como este"
       },
       "body": "Crie um espaço de trabalho no Customermates para baixar {count, plural, =0 {listas como esta} one {este registro} other {estes # registros}} em Excel ou JSON.",
-      "cta": "Iniciar teste",
+      "cta": "Começar teste grátis",
       "label": "Exportar",
       "title": "Baixar esta lista"
     },
@@ -5349,14 +5349,14 @@
     "itemLabel": "{name}, {date}",
     "layout": "Layout",
     "layouts": {
-      "month": "Visão do mês",
+      "month": "Visão geral do mês",
       "upcoming": "Próximos"
     },
     "monthFailed": "Não foi possível carregar este mês.",
     "moreOverdue": "{count, plural, one {# registro atrasado a mais} other {# registros atrasados a mais}}",
     "nextDays": "{count, plural, one {Hoje} other {Próximos # dias}}",
     "nextMonth": "Mostrar o próximo mês",
-    "noDateField": "{list} ainda não tem um campo de Data, Data e hora, Intervalo de datas ou Intervalo de data e hora. Adicione um em Modelo de dados ou escolha outra lista.",
+    "noDateField": "{list} ainda não tem um campo de Data, Data e hora, Período de datas ou Período de data e hora. Adicione um em Modelo de dados ou escolha outra lista.",
     "noUpcoming": "{count, plural, one {Nenhum registro hoje.} other {Nenhum registro nos próximos # dias.}}",
     "overdue": "Atrasados",
     "overdueBy": "{count, plural, one {Atrasado há # dia} other {Atrasado há # dias}}",
@@ -5373,7 +5373,7 @@
     "addressField": "Campo de endereço",
     "attribution": "Dados do mapa: Natural Earth",
     "cluster": "{count, plural, one {# registro, aproxime} other {# registros, aproxime}}",
-    "colorBy": "Colorir por",
+    "colorBy": "Cor por",
     "colorSummary": "colorido por {field}",
     "detailField": "Campo de detalhe",
     "failed": "Não foi possível carregar o mapa.",
@@ -5384,7 +5384,7 @@
     "noPoints": "Ainda não há registros com localização.",
     "openRecord": "Abrir registro",
     "point": "{name}, {address}",
-    "postcodePrecision": "Posicionado no centro do seu CEP",
+    "postcodePrecision": "Posicionado no centro do código postal",
     "sizeBy": "Tamanho por",
     "sizeSummary": "tamanho por {field}",
     "truncated": "{count, plural, other {Mostrando os primeiros # registros com localização.}}",
@@ -5770,7 +5770,7 @@
       "unsupported": "Baixe este arquivo para abri-lo em um aplicativo compatível."
     },
     "filePreviewRow": "Linha",
-    "filePreviewSheets": "Planilhas",
+    "filePreviewSheets": "Abas",
     "filePreviewTruncated": "Apenas parte deste arquivo está sendo exibida. Baixe-o para ver o arquivo completo.",
     "filePreviewUnavailable": "A pré-visualização de PDF não está disponível neste navegador",
     "filePreviewUnavailableDescription": "Baixe o arquivo para abri-lo no seu aplicativo de PDF.",
@@ -5938,7 +5938,7 @@
     "member": "Membro",
     "missing": "Sem valor",
     "moreActions": "Mais ações para {name}",
-    "moreRecords": "+{count} a mais",
+    "moreRecords": "+{count} mais",
     "multipleValues": "Permitir vários valores",
     "name": "Nome",
     "nameRequired": "Informe um nome.",
@@ -6187,7 +6187,7 @@
     "numberContextAverageList": "{count, number} {label} · média {average}",
     "numberRecords": "{count, plural, one {registro} other {registros}}",
     "overall": "Total geral: {value}",
-    "previewFailed": "Não foi possível carregar a prévia. Tente novamente.",
+    "previewFailed": "Não foi possível carregar a pré-visualização. Tente novamente.",
     "quarterLabel": "T{quarter} {year}",
     "ranked": {
       "group": "Grupo",
@@ -6198,7 +6198,7 @@
     },
     "relatedAny": "Pelo menos um registro vinculado acessível corresponde",
     "relatedNone": "Nenhum registro vinculado acessível corresponde",
-    "search": "Buscar registros",
+    "search": "Pesquisar registros",
     "signedChart": "Valores negativos são exibidos em uma lista. Escolha um gráfico de barras para representá-los.",
     "source": "Registros de",
     "unavailable": "Esta medida está indisponível. Revise a configuração ou o acesso dela.",
@@ -6252,7 +6252,7 @@
       "wiki": "Base de conhecimento"
     },
     "systemAlert": "Esta é uma função do sistema e não pode ser editada nem excluída.",
-    "systemDescription": "Acesso total a todos os recursos e configurações. Não pode ser modificada nem excluída.",
+    "systemDescription": "Acesso total a todas as funcionalidades e configurações. Não pode ser modificada nem excluída.",
     "systemName": "Administrador",
     "title": "Função",
     "workspacePermissions": "Espaço de trabalho"
@@ -6367,7 +6367,7 @@
     "ownerPaused": "O proprietário pausou a automação",
     "ownerUnavailable": "O proprietário da automação não está mais disponível",
     "planPaused": "O espaço de trabalho passou para o plano Free",
-    "platformPaused": "O Customermates pausou o trabalho de IA; os administradores do espaço de trabalho não podem retomá-lo",
+    "platformPaused": "A Customermates pausou o trabalho de IA; os administradores do espaço de trabalho não podem retomá-lo",
     "routineDisabled": "A automação foi pausada",
     "startAbandoned": "A execução foi interrompida antes de começar",
     "startFailed": "Não foi possível iniciar a execução",
@@ -6502,7 +6502,7 @@
       "description": "Descrição",
       "duration": "Duração",
       "firstDay": "Primeiro dia",
-      "followUp": "Criar uma tarefa de acompanhamento em",
+      "followUp": "Criar uma tarefa de follow-up em",
       "followUpDate": "Salvar o início da reunião em",
       "lastDay": "Último dia",
       "location": "Local",
@@ -6512,14 +6512,14 @@
       "title": "Título",
       "videoLink": "Adicionar um link de videochamada"
     },
-    "followUpNone": "Sem acompanhamento",
+    "followUpNone": "Sem follow-up",
     "freeSlots": "Horários livres ({timeZone})",
     "keepMeeting": "Manter reunião",
     "loadFailed": "Não foi possível carregar as opções do calendário. Feche esta janela e tente novamente.",
     "microsoftSendsUpdates": "A Microsoft envia as alterações aos participantes.",
     "newMeeting": "Nova reunião",
     "noFreeSlots": "Nenhum horário livre neste dia. Você ainda pode digitar um horário de início.",
-    "partial": "A reunião foi criada, mas a vinculação ou a criação da tarefa de acompanhamento não foi concluída.",
+    "partial": "A reunião foi criada, mas a vinculação ou a criação da tarefa de follow-up não foi concluída.",
     "scope": {
       "label": "Quais eventos",
       "occurrence": "Este evento",
@@ -6569,10 +6569,10 @@
     "newSection": "Nova seção",
     "newSectionName": "Nova seção",
     "rename": "Renomear",
-    "reset": "Restaurar padrão",
-    "resetDone": "Barra lateral restaurada ao padrão",
+    "reset": "Redefinir para o padrão",
+    "resetDone": "Barra lateral redefinida para o padrão",
     "resetMessage": "Suas seções pessoais, a ordem e os itens ocultos voltam ao padrão. As barras laterais de outras pessoas não são afetadas.",
-    "resetTitle": "Restaurar a barra lateral ao padrão?",
+    "resetTitle": "Redefinir a barra lateral para o padrão?",
     "sectionActions": "Opções de {section}",
     "sectionDeleted": "Seção excluída",
     "sectionName": "Nome da seção",
@@ -6749,7 +6749,7 @@
     "trialEnds": "O teste termina em"
   },
   "SubscriptionExpiredView": {
-    "administratorRequiredDescription": "Um administrador da empresa precisa restabelecer a assinatura. Tente novamente depois que isso for feito ou entre em contato com nossa equipe de suporte para obter ajuda.",
+    "administratorRequiredDescription": "Um administrador precisa restabelecer a assinatura. Tente novamente depois que isso for feito ou entre em contato com nossa equipe de suporte para obter ajuda.",
     "contactSupportCta": "Falar com o suporte",
     "manualEnterpriseBillingDescription": "Seu espaço de trabalho Enterprise é faturado manualmente. Entre em contato com nossa equipe de suporte para restabelecer o acesso e tente novamente.",
     "retry": "Tentar novamente",
@@ -6808,8 +6808,8 @@
     "hubCtaAction": "Não sabe qual modelo escolher?",
     "hubCtaDescription": "Comece um teste gratuito, conecte o seu agente e descreva o seu trabalho. Ele propõe uma configuração e você a aprova antes de qualquer coisa ser escrita.",
     "hubEyebrow": "Modelos de CRM gratuitos para agentes de IA",
-    "hubLede": "Configurações prontas para o seu trabalho. Copie uma no Claude, no ChatGPT ou no Codex e ele monta suas listas, etapas e acompanhamentos para você aprovar.",
-    "hubMetaDescription": "Modelos de CRM prontos para cadastro de clientes, funil de vendas e mais. Copie um no Claude, no ChatGPT ou no Codex e ele monta listas e acompanhamentos.",
+    "hubLede": "Configurações prontas para o seu trabalho. Copie uma no Claude, no ChatGPT ou no Codex e ele monta suas listas, etapas e follow-ups para você aprovar.",
+    "hubMetaDescription": "Modelos de CRM prontos para cadastro de clientes, funil de vendas e mais. Copie um no Claude, no ChatGPT ou no Codex e ele monta suas listas e seus follow-ups.",
     "hubMetaTitle": "Modelos de CRM gratuitos para agentes de IA",
     "hubSteps": {
       "approve": "Aprove o plano",
@@ -6822,7 +6822,7 @@
     "limitsLead": "Conheça os limites antes de começar.",
     "limitsTitle": "O que o modelo não faz",
     "moreFields": "+{count} mais",
-    "noResults": "Nenhum modelo corresponde. Limpe a busca ou escolha outra área.",
+    "noResults": "Nenhum modelo corresponde. Limpe a pesquisa ou escolha outra área.",
     "pairedBody": "Este modelo acompanha a nossa página sobre {name}.",
     "pairedLink": "Saiba mais sobre {name}",
     "pairedTitle": "Parte de uma solução maior",
@@ -6840,15 +6840,15 @@
     "ruleDueSame": "Vence no mesmo dia",
     "ruleEngine": "Automação",
     "rulesTitle": "Regras de follow-up",
-    "searchLabel": "Buscar modelos",
-    "searchPlaceholder": "Buscar por tarefa ou profissão",
+    "searchLabel": "Pesquisar modelos",
+    "searchPlaceholder": "Pesquisar por trabalho ou profissão",
     "sourceChecked": "Verificado em {date}",
     "sourcesLead": "A prática por trás deste modelo vem destas páginas.",
     "sourcesTitle": "Fontes",
     "stagesTitle": "Etapas",
-    "startFree": "Teste grátis",
+    "startFree": "Começar teste grátis",
     "step1Body": "Este modelo fica pronto no seu novo espaço de trabalho em cerca de um minuto.",
-    "step1Link": "Teste grátis",
+    "step1Link": "Começar teste grátis",
     "step1Title": "Comece grátis",
     "step2Body": "Copie o prompt abaixo no Claude, no ChatGPT ou no Codex, conectado ao seu espaço de trabalho. Ele lê primeiro o seu espaço de trabalho e o seu e-mail e LinkedIn conectados, e depois propõe a configuração em palavras simples.",
     "step2Title": "Cole o prompt no seu agente de IA",
@@ -6857,7 +6857,7 @@
     "stepsTitle": "Como funciona",
     "switchKit": {
       "checked": "Passos de exportação verificados em {date}.",
-      "cta": "Teste grátis",
+      "cta": "Começar teste grátis",
       "exportLabel": "Como exportar",
       "movesLabel": "O que é levado",
       "note": "O seu agente nunca altera a ferramenta que você deixa. Ele lê a sua exportação, mostra como as colunas se correspondem, espera a sua confirmação e importa uma lista de cada vez. A importação lê arquivos .xlsx e CSV de até 10 MB e cinco mil linhas por planilha, e o plano Free comporta [[commercial.limit.free.maxRecords]] registros.",
@@ -6870,7 +6870,7 @@
       "tools": {
         "airtable": {
           "export": "Abra o menu da visualização e escolha Download CSV. Cada tabela é baixada separadamente, e os filtros da visualização limitam as linhas. Os campos de anexo são exportados como links que expiram em cerca de duas horas, então baixe os arquivos logo.",
-          "moves": "Um CSV por tabela vira uma lista. A seleção única vira um campo de escolha, os colaboradores viram membros da equipe e as colunas de registros vinculados viram relações que o agente cria depois da importação. As colunas de fórmula e de rollup chegam como valores.",
+          "moves": "Um CSV por tabela vira uma lista. A seleção única vira um campo de escolha, os colaboradores viram membros da equipe e as colunas de registros vinculados viram relacionamentos que o agente cria depois da importação. As colunas de fórmula e de rollup chegam como valores.",
           "name": "Airtable",
           "replaces": "Uma base como um CRM de vendas com contas, contatos, interações e oportunidades.",
           "stays": "Visualizações, interfaces, automações, formulários, fórmulas como lógica e os próprios arquivos anexos não são levados."
@@ -7111,7 +7111,7 @@
   },
   "VerifyEmailCard": {
     "body": "Digite o código de 6 dígitos que enviamos para <strong>{email}</strong>. Não tem um código válido? Envie um novo.",
-    "existingAccountNote": "Se este endereço já tiver uma conta, enviamos um link de acesso em vez de um código.",
+    "existingAccountNote": "Se este endereço já tiver uma conta, enviamos um link de login em vez de um código.",
     "invitationFrom": "Convite de {inviterName}",
     "retiredLink": "Agora os endereços de e-mail são confirmados com um código em vez de um link. Envie um novo código e digite-o aqui.",
     "retiredLinkSignedOut": "Agora os endereços de e-mail são confirmados com um código em vez de um link. Faça login e digite o código que enviaremos.",
@@ -7196,7 +7196,7 @@
       "search": "Encontrar uma página",
       "syncing": "Os links ainda estão sendo lidos. Recarregue a página para ver todos.",
       "truncated": "Mostrando as primeiras {count} páginas. Pesquise e pressione Enter para abrir qualquer outra página.",
-      "unpin": "Soltar a fixação"
+      "unpin": "Desafixar"
     },
     "kind": {
       "guide": "Guia operacional",
@@ -7270,7 +7270,7 @@
     },
     "view": {
       "fullPage": "Página inteira",
-      "label": "Vista da base de conhecimento",
+      "label": "Visualização da base de conhecimento",
       "map": "Mapa",
       "pages": "Páginas",
       "showOnMap": "Mostrar no mapa"
@@ -7409,7 +7409,7 @@
   },
   "WorkspaceRemovalNotice": {
     "body": "Seu acesso ao espaço de trabalho “{workspace}” no Customermates foi removido. Seu acesso terminou, e suas chaves de API e conexões MCP para este espaço de trabalho não funcionam mais.",
-    "cta": "Fazer login",
+    "cta": "Entrar",
     "greeting": "Olá, {firstName},",
     "otherWorkspaces": "Sua conta e seus outros espaços de trabalho não mudam, então você pode continuar fazendo login normalmente.",
     "rejoin": "Se precisar de acesso novamente, você pode pedir para entrar em “{workspace}” de novo com um link de convite. Um administrador precisa aprovar sua solicitação.",
