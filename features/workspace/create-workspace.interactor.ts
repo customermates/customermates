@@ -21,7 +21,8 @@ import { SystemInteractor } from "@/core/decorators/system-interactor.decorator"
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { runAfterResponse } from "@/core/utils/after-response";
-import { fail, failAuthorization, unwoundFailure } from "@/core/validation/interactor-failure-server";
+import { fail, failAuthorization } from "@/core/validation/interactor-failure-server";
+import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { TeamSizeSchema, type TeamSize } from "@/features/onboarding-funnel/team-size";
 import { isBusinessEmail } from "@/features/acquisition/business-email";

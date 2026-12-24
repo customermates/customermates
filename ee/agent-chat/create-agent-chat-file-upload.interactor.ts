@@ -11,7 +11,7 @@ import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { INTERACTIVE_COMPANY_LOCK_WAIT_MS, runInTransaction } from "@/core/decorators/transaction-runner";
-import { unwoundFailure } from "@/core/validation/interactor-failure-server";
+import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { CreateChatFileUploadSchema } from "@/features/record-files/record-file.schema";
 import { recordFileUploadTarget } from "@/features/record-files/record-file-upload-target";
 

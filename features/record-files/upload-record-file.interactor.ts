@@ -13,7 +13,8 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { Validate } from "@/core/decorators/validate.decorator";
 import { INTERACTIVE_COMPANY_LOCK_WAIT_MS, runInTransaction } from "@/core/decorators/transaction-runner";
 import { streamOfBytes } from "@/core/storage/read-capped-stream";
-import { fail, failNotFound, unwoundFailure } from "@/core/validation/interactor-failure-server";
+import { fail, failNotFound } from "@/core/validation/interactor-failure-server";
+import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { RECORD_FILE_INLINE_UPLOAD_MAX_BYTES, UploadRecordFileSchema } from "./record-file.schema";
 import { decodeRecordFileContent } from "./record-file-content";

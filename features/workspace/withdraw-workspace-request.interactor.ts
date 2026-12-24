@@ -11,7 +11,8 @@ import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
-import { failAuthorization, failNotFound, unwoundFailure } from "@/core/validation/interactor-failure-server";
+import { failAuthorization, failNotFound } from "@/core/validation/interactor-failure-server";
+import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
 const Schema = z.object({ companyId: z.uuid() });

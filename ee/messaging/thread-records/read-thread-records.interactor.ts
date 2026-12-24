@@ -11,12 +11,8 @@ import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator"
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
-import {
-  failAuthorization,
-  failConflict,
-  failNotFound,
-  unwoundFailure,
-} from "@/core/validation/interactor-failure-server";
+import { failAuthorization, failConflict, failNotFound } from "@/core/validation/interactor-failure-server";
+import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { recordSearchHit } from "@/features/records/search-records.interactor";
 import { ReadThreadRecordsSchema, ThreadRecordsResultSchema } from "./thread-records.schema";

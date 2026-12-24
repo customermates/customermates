@@ -26,7 +26,8 @@ import { GetQueryParamsSchema } from "@/core/base/base-get.schema";
 import { recordSurfaceKey } from "@/core/data-view/data-view-keys";
 import { selectActiveViewKey } from "@/core/base/base-get.interactor";
 import { resolveDataViewState } from "@/core/data-view/resolve-data-view-state";
-import { fail, failNotFound, unwoundFailure } from "@/core/validation/interactor-failure-server";
+import { fail, failNotFound } from "@/core/validation/interactor-failure-server";
+import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import {
   presentationQuery,

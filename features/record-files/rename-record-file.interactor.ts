@@ -9,13 +9,8 @@ import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { INTERACTIVE_COMPANY_LOCK_WAIT_MS, runInTransaction } from "@/core/decorators/transaction-runner";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";
-import {
-  fail,
-  failAuthorization,
-  failConflict,
-  failNotFound,
-  unwoundFailure,
-} from "@/core/validation/interactor-failure-server";
+import { fail, failAuthorization, failConflict, failNotFound } from "@/core/validation/interactor-failure-server";
+import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { RecordJournal } from "@/features/records/record-journal";
 import { recordCauseBy } from "@/features/records/record-event-cause";

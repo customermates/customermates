@@ -4,7 +4,7 @@ import type { RoleManagementService } from "./role-management.service";
 import type { RoleEditorContext } from "./role-management.schema";
 import { GetRoleEditorSchema, RoleEditorContextSchema } from "./role-management.schema";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
-import { unwoundFailure } from "@/core/validation/interactor-failure-server";
+import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";

@@ -9,7 +9,8 @@ vi.mock("next-intl/server", () => ({
 }));
 
 const { failureUnwindCause, unwindFailure, unwindInteractorFailure } = await import("../failure-unwind");
-const { failConflict, unwoundFailure } = await import("../interactor-failure-server");
+const { failConflict } = await import("../interactor-failure-server");
+const { unwoundFailure } = await import("../unwound-failure");
 const { CustomErrorCode } = await import("../validation.types");
 const { interactorFailureStatus, serializeInteractorFailure } = await import("../validation.utils");
 

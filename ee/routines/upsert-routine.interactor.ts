@@ -14,7 +14,8 @@ import { effectivePlanId, getEntitlements } from "@/ee/subscription/entitlements
 import { upgradeOfferValues } from "@/ee/subscription/plan-upgrade-offer";
 import { FREE_PLAN_ID, FREE_PLAN_UPGRADE_PLAN } from "@/core/commercial/plan-catalog";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { failAuthorization, failConflict, unwoundFailure } from "@/core/validation/interactor-failure-server";
+import { failAuthorization, failConflict } from "@/core/validation/interactor-failure-server";
+import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Write } from "@/core/decorators/write.decorator";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";

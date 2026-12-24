@@ -6,7 +6,7 @@ import type { RecordFileDetails, RecordFileUploadRepo } from "@/features/records
 import { UserAccessor } from "@/core/base/user-accessor";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { unwindFailure } from "@/core/validation/failure-unwind";
-import { unwoundFailure } from "@/core/validation/interactor-failure-server";
+import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
 function missing(): Error {
