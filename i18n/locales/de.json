@@ -4613,7 +4613,7 @@
       },
       "emailCount": "{current} von {max} E-Mails · mit Komma oder Enter trennen",
       "emailPlaceholder": "kollegin@beispiel.de",
-      "linkDescription": "Jede Person mit diesem Link kann deinem Team beitreten. Der Link ist 7 Tage gültig.",
+      "linkDescription": "Jede Person mit diesem Link kann den Beitritt zu deinem Team anfragen. Der Link ist 7 Tage gültig.",
       "linkFailed": "Einladungslink konnte nicht erstellt werden.",
       "loadingLink": "Link wird generiert…",
       "send": "Einladungen senden",
@@ -4671,7 +4671,7 @@
         "title": "Dein Workspace wird geöffnet"
       },
       "invite": {
-        "subtitle": "Teile den Link oder lade per E-Mail ein. Das geht auch später.",
+        "subtitle": "Teile den Link oder lade per E-Mail ein, jetzt oder später. Du gibst jede Person frei, bevor sie Zugriff bekommt.",
         "title": "Hol dein Team dazu"
       },
       "playbook": {

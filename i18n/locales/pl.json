@@ -4613,7 +4613,7 @@
       },
       "emailCount": "{current} z {max} adresów e-mail · oddziel przecinkiem lub naciśnij Enter",
       "emailPlaceholder": "kolega@example.com",
-      "linkDescription": "Każdy, kto ma ten link, może dołączyć do Twojego zespołu. Link jest ważny przez 7 dni.",
+      "linkDescription": "Każdy, kto ma ten link, może poprosić o dołączenie do Twojego zespołu. Link jest ważny przez 7 dni.",
       "linkFailed": "Nie udało się utworzyć linku z zaproszeniem.",
       "loadingLink": "Generowanie linku…",
       "send": "Wyślij zaproszenia",
@@ -4671,7 +4671,7 @@
         "title": "Otwieramy Twoją przestrzeń roboczą"
       },
       "invite": {
-        "subtitle": "Udostępnij link lub zaproś przez e-mail. Możesz to zrobić także później.",
+        "subtitle": "Udostępnij link lub zaproś przez e-mail, teraz lub później. Zatwierdzasz każdą osobę, zanim uzyska dostęp.",
         "title": "Zaproś swój zespół"
       },
       "playbook": {

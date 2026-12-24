@@ -4613,7 +4613,7 @@
       },
       "emailCount": "{current} de {max} e-mails · separe com vírgula ou pressione Enter",
       "emailPlaceholder": "colega@exemplo.com",
-      "linkDescription": "Qualquer pessoa com este link pode entrar na sua equipe. O link é válido por 7 dias.",
+      "linkDescription": "Qualquer pessoa com este link pode pedir para entrar na sua equipe. O link é válido por 7 dias.",
       "linkFailed": "Não foi possível criar o link de convite.",
       "loadingLink": "Gerando link…",
       "send": "Enviar convites",
@@ -4671,7 +4671,7 @@
         "title": "Abrindo seu espaço de trabalho"
       },
       "invite": {
-        "subtitle": "Compartilhe o link ou convide por e-mail. Você também pode fazer isso depois.",
+        "subtitle": "Compartilhe o link ou convide por e-mail, agora ou depois. Você aprova cada pessoa antes de ela ter acesso.",
         "title": "Traga sua equipe"
       },
       "playbook": {

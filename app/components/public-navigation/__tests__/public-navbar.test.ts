@@ -7,12 +7,14 @@ import { describe, expect, it, vi } from "vitest";
 
 type PublicNavbarModel = typeof PublicNavbarModelModule;
 
+const navigation = vi.hoisted(() => ({ pathname: "/" }));
+
 vi.mock("next-intl", () => ({
   useLocale: () => "en",
   useTranslations: () => (key: string, values?: { count?: number }) =>
     values?.count === undefined ? key : `${key}:${values.count}`,
 }));
-vi.mock("@/i18n/navigation", () => ({ usePathname: () => "/" }));
+vi.mock("@/i18n/navigation", () => ({ usePathname: () => navigation.pathname }));
 vi.mock("@/components/shared/app-link", () => ({
   AppLink: ({
     appearance: _appearance,
@@ -49,7 +51,8 @@ vi.mock("../public-navbar-model", async (importOriginal) => ({
 
 import { PublicNavbar } from "../public-navbar";
 
-function render(githubStars?: number | null) {
+function render(githubStars?: number | null, pathname = "/") {
+  navigation.pathname = pathname;
   return renderToStaticMarkup(
     createElement(PublicNavbar, {
       accountState: "unauthenticated",
@@ -95,6 +98,17 @@ describe("PublicNavbar", () => {
       /href="\/auth\/signup".*sm:hidden">Common\.actions\.startTrialShort<.*max-sm:hidden">Common\.actions\.startTrial</,
     );
   });
+
+  it.each(["/auth/signup", "/auth/verify-email"])(
+    "offers Login but no second trial to somebody who is signing up on %s",
+    (pathname) => {
+      const html = render(1234, pathname);
+
+      expect(html).toContain("Common.actions.signIn");
+      expect(html).not.toContain("data-public-nav-trial");
+      expect(html).not.toContain("data-header-trial");
+    },
+  );
 
   it("labels the GitHub icon without a count when the star count is unavailable", () => {
     const right = desktopRight(render(null));

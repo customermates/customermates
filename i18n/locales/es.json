@@ -4613,7 +4613,7 @@
       },
       "emailCount": "{current} de {max} correos · sepáralos con una coma o pulsa Intro",
       "emailPlaceholder": "companero@ejemplo.com",
-      "linkDescription": "Cualquiera que tenga este enlace puede unirse a tu equipo. El enlace es válido durante 7 días.",
+      "linkDescription": "Cualquiera que tenga este enlace puede pedir unirse a tu equipo. El enlace es válido durante 7 días.",
       "linkFailed": "No se pudo crear el enlace de invitación.",
       "loadingLink": "Generando el enlace…",
       "send": "Enviar las invitaciones",
@@ -4671,7 +4671,7 @@
         "title": "Abriendo tu espacio de trabajo"
       },
       "invite": {
-        "subtitle": "Comparte el enlace o invita por correo. También puedes hacerlo más tarde.",
+        "subtitle": "Comparte el enlace o invita por correo, ahora o más tarde. Tú apruebas a cada persona antes de que obtenga acceso.",
         "title": "Suma a tu equipo"
       },
       "playbook": {
