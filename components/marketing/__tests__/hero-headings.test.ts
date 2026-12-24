@@ -73,6 +73,7 @@ describe("hero headings", () => {
     );
 
     expect(headingText(html)).toBe("Follow up on every client conversation.");
+    expect(html.slice(0, html.indexOf("<h1"))).toContain('data-consent-keep-clear=""');
     expect(html).toContain('href="#film"');
     expect(html).toContain("Start free with Sales leads");
     expect(html).toContain("job=followup&amp;template=sales-pipeline");
