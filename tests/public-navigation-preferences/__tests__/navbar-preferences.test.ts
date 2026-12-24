@@ -81,7 +81,7 @@ describe("public navigation preferences", () => {
     // Language, theme, GitHub, Login and the trial button sit in one evenly spaced row.
     expect(navbar).toContain('className="hidden items-center gap-1 justify-self-end xl:flex"');
     expect(navbar).toContain('className="flex items-center gap-1 [[data-session-hint]_&]:hidden"');
-    expect(navbar).toContain('className="col-span-3 flex w-full items-center justify-between xl:hidden"');
+    expect(navbar).toContain('className="col-span-3 flex w-full items-center justify-between gap-3 xl:hidden"');
     expect(navbar).toContain('<MarketingContainer className="flex flex-col gap-3 py-4">');
     expect(navbar).not.toContain("border-y");
     expect(navbar).not.toContain("github.com/customermates/customermates");

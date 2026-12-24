@@ -296,7 +296,7 @@ export function PublicNavbar({
           )}
         </div>
 
-        <div className="col-span-3 flex w-full items-center justify-between xl:hidden">
+        <div className="col-span-3 flex w-full items-center justify-between gap-3 xl:hidden">
           {renderHomeButton()}
 
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
