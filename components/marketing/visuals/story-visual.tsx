@@ -394,7 +394,7 @@ function HumanAction({
     >
       <PersonIdentity className="max-w-28" person={person} size={28} />
 
-      <span className="flex items-center gap-1.5 rounded-lg bg-foreground px-2.5 py-2 text-xs font-medium text-foreground-foreground">
+      <span className="flex items-center gap-1.5 rounded-lg bg-foreground px-2.5 py-2 text-xs font-medium text-background">
         <span>{label}</span>
 
         <Send aria-hidden="true" className="size-3.5" />
