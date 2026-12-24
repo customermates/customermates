@@ -1777,6 +1777,11 @@ export class PrismaRecordRepo
         where: { companyId, record: { is: { companyId, trashItemId: { in: ids }, deletedAt: { not: null } } } },
         select: { identityId: true },
       });
+      await this.prisma.$executeRaw(Prisma.sql`DELETE FROM "RecordValueDependency" dependency
+        USING "CrmRecord" purged
+        WHERE purged."companyId" = ${companyId} AND purged."deletedAt" IS NOT NULL
+          AND purged."trashItemId" IN (${Prisma.join(ids)}) AND dependency."companyId" = purged."companyId"
+          AND dependency."sourceTypeId" = purged."typeId" AND dependency."sourceId" = purged.id`);
       await this.prisma.crmRecord.deleteMany({
         where: { companyId, trashItemId: { in: ids }, deletedAt: { not: null } },
       });

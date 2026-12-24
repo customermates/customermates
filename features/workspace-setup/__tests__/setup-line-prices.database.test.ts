@@ -158,8 +158,17 @@ describeDatabase("unit price of the line items a guided setup creates", { timeou
 
     await w.update(line, [], w.swap(offering, offering));
     expect(await w.unitPrice(line)).toBe(100);
-    await w.update(line, [], { linkChanges: [{ action: "unlink", ...w.offeringLink(offering) }] });
+    const other = await w.offering("500");
+    const undone = [
+      [w.change("link", other), w.change("unlink", other)],
+      [w.change("unlink", offering), w.change("link", other), w.change("unlink", other), w.change("link", offering)],
+    ];
+    await w.update(line, [], { linkChanges: undone[1] });
+    expect(await w.unitPrice(line)).toBe(100);
+    await w.update(line, [], { linkChanges: [w.change("unlink", offering)] });
     expect([await w.unitPrice(line), await w.dealValue(deal)]).toEqual([100, 200]);
+    await w.update(line, [], { linkChanges: undone[0] });
+    expect(await w.unitPrice(line)).toBe(100);
   });
 
   it("saves the price for a link made from the offering, alone or for several lines at once", async () => {
@@ -192,10 +201,11 @@ describeDatabase("unit price of the line items a guided setup creates", { timeou
     expect(await w.amount(offering, "service.price")).toBe("missing");
     expect([await w.unitPrice(line), await w.amount(line, "lineItem.amount")]).toEqual(["missing", "missing"]);
 
-    const priced = await w.line(deal, [], await w.offering("100"));
-    expect(await w.unitPrice(priced)).toBe(100);
-    await w.update(priced, [], { linkChanges: [{ action: "unlink", ...w.offeringLink(offering) }] });
-    expect(await w.unitPrice(priced)).toBe(100);
+    const priced = await w.offering("100");
+    const swapped = await w.line(deal, [], priced);
+    expect(await w.unitPrice(swapped)).toBe(100);
+    await w.update(swapped, [], w.swap(priced, offering));
+    expect(await w.unitPrice(swapped)).toBe("missing");
   });
 
   it("saves the price in the currency of the offering and adds up only one currency", async () => {
@@ -211,11 +221,21 @@ describeDatabase("unit price of the line items a guided setup creates", { timeou
   });
 
   it("keeps the line and its price when the offering is deleted, restored and deleted for good", async () => {
-    const offering = await w.offering("100");
+    await w.grantMember("deal", ["readAll"]);
+    await w.grantMember("service", ["readOwn"]);
+    const [offering, hidden] = [await w.offering("100"), await w.offering("300")];
+    await w.update(offering, [], { assignedUserIds: [w.member.id] });
     const deal = await w.create("deal");
     const line = await w.line(deal, [], offering);
+    const secret = await w.line(await w.create("deal"), [], hidden);
+    expect(await w.memberSees(secret, UNIT_PRICE)).toBe("restricted");
     await w.reprice(offering, "120");
-    const kept = async () => [await w.exists(line), await w.unitPrice(line), await w.dealValue(deal)];
+    const kept = async () => {
+      expect(await w.memberSees(line, UNIT_PRICE)).toBe(100);
+      expect(await w.memberSees(deal, "deal.value")).toBe(200);
+      return [await w.exists(line), await w.unitPrice(line), await w.dealValue(deal)];
+    };
+    expect(await kept()).toEqual([true, 100, 200]);
     const remove = async () => {
       const deleted = await w.send({
         action: "delete",
@@ -277,7 +297,22 @@ describeDatabase("unit price of the line items a guided setup creates", { timeou
     const refused = field("Own", "whenLinked", true);
     expect(await w.issues([refused])).toEqual([{ code: "snapshot_reads_no_link", fieldId: refused.field.id }]);
     await expect(w.configure([refused])).rejects.toThrow("recordConfigurationInvalid");
-    await w.configure([field("On creation", "create", false), field("On request", "explicit", true)]);
+    const onChange = field("On change", "whenChanged", false);
+    await w.configure([
+      field("On creation", "create", false),
+      field("On request", "explicit", true),
+      {
+        ...onChange,
+        field: {
+          ...onChange.field,
+          behavior: {
+            ...onChange.field.behavior,
+            triggerFieldId: w.id("$field.lineItem.quantity"),
+            triggerValue: w.number("5"),
+          },
+        },
+      },
+    ]);
     const line = await w.line(await w.create("deal"), [], await w.offering("100"));
     expect(await w.unitPrice(line)).toBe(100);
   });
@@ -335,6 +370,22 @@ describeDatabase("unit prices beyond the synchronous limit", { timeout: 300_000 
     expect([Number(today?.decimalValue), await w.unitPrice(line)]).toEqual([120, 100]);
     expect([await w.unitPrice(empty), await w.unitPrice(typed)]).toEqual([120, 120]);
     expect([await w.dealValue(deal), await w.dealValue(next)]).toEqual([MANY * 100, 480]);
+
+    const other = await w.offering("500");
+    const incoming = (action: "link" | "unlink") => ({ action, relationId, direction: "incoming" as const });
+    await w.update(empty, [], { linkChanges: [w.change("unlink", offering)] });
+    await w.update(typed, [], { linkChanges: [w.change("unlink", offering)] });
+    await w.update(offering, [["service.price", w.euro("130")]], {
+      linkChanges: [{ ...incoming("unlink"), record: line }],
+    });
+    await w.update(other, [], { linkChanges: [{ ...incoming("link"), record: line }] });
+    expect([await w.unitPrice(line), await w.unitPrice(empty)]).toEqual([500, 120]);
+    expect(await w.dealValue(deal)).toBe((MANY - 1) * 100 + 500);
+    const staged = w.stagedWrites();
+    await w.send({ action: "delete", ref: offering, expectedVersion: (await w.stored(offering)).version });
+    expect(w.stagedWrites()).toBe(staged + 1);
+    expect(await w.exists(line)).toBe(true);
+    expect(await w.dealValue(deal)).toBe((MANY - 1) * 100 + 500);
   });
 
   it("keeps the prices of a workspace whose live unit price is switched to the saved one", async () => {

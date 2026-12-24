@@ -169,7 +169,7 @@ export function configurationSchemaWithExpression<T extends z.ZodType>(expressio
     })
     .strict()
     .describe(
-      "Input allows only kind and optional defaultValue. Formula, lookup and rollup require expression. Snapshot requires expression and capture; only snapshots allow override and trigger settings. Capture whenLinked saves on creation and again when a record the expression reads is linked; a value sent in the same write wins. Fields irrelevant to the kind are omitted.",
+      "Input allows only kind and optional defaultValue. Formula, lookup and rollup require expression. Snapshot requires expression and capture; only snapshots allow override and trigger settings. Capture whenLinked saves on creation and again when a record is linked through a relationship the expression itself follows from this record; a value sent in the same write wins. Fields irrelevant to the kind are omitted.",
     )
     .transform((value, context) => {
       const parsed = ValidatedBehaviorSchema.safeParse(value);
