@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 
 import { marketingTabTarget, useMarketingTabs } from "@/components/marketing/use-marketing-tabs";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { cn } from "@/core/utils/cn";
 
 import { HomepageCaptureImage } from "./homepage-capture-image";
@@ -407,13 +408,12 @@ export function HomepageProductStage({
                   key={tabKey(tab)}
                   aria-labelledby={tabId(index)}
                   className={cn(
-                    "transition-opacity duration-300 ease-out focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none",
+                    "transition-opacity duration-300 ease-out motion-reduce:transition-none",
                     index === activeIndex ? "relative opacity-100" : "pointer-events-none absolute inset-0 opacity-0",
                   )}
                   id={panelId(index)}
                   inert={index !== activeIndex}
                   role="tabpanel"
-                  tabIndex={index === activeIndex ? 0 : -1}
                 >
                   {index === activeIndex || loadedTabs.has(index) ? (
                     isSolutionStageTab(tab) ? (
@@ -450,7 +450,6 @@ export function HomepageProductStage({
                     key={tabKey(tab)}
                     className="z-10"
                     data-homepage-stage-iframe={index === activeIndex ? "active" : "standby"}
-                    inert={index !== activeIndex}
                     ready={liveShown.has(index)}
                     shown={index === activeIndex && liveShown.has(index)}
                     src={liveSrcFor(tab)}
@@ -459,7 +458,6 @@ export function HomepageProductStage({
                       transform: `scale(${liveScale})`,
                       width: liveWidth,
                     }}
-                    tabIndex={index === activeIndex ? 0 : -1}
                     title={`${liveCopy.prompt}: ${tab.label}`}
                     onReady={() => revealLive(index)}
                   />
@@ -489,7 +487,8 @@ export function HomepageProductStage({
               aria-selected={isActive}
               className={cn(
                 !hasPhonePoster(tab) && "max-sm:hidden",
-                "relative isolate inline-flex shrink-0 snap-start items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium max-sm:gap-1.5 max-sm:px-2.5 max-sm:text-[0.8125rem] text-muted-foreground transition-colors duration-300 hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+                "relative isolate inline-flex shrink-0 snap-start items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium max-sm:gap-1.5 max-sm:px-2.5 max-sm:text-[0.8125rem] text-muted-foreground transition-colors duration-300 hover:text-foreground",
+                FOCUS_EDGE_CLASS,
                 isActive && "text-foreground",
               )}
               data-homepage-stage-tab={tabKey(tab)}
