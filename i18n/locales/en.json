@@ -2580,14 +2580,14 @@
       }
     },
     "locales": {
-      "de": "German",
+      "de": "Deutsch",
       "en": "English",
-      "es": "Spanish",
-      "fr": "French",
-      "it": "Italian",
-      "nl": "Dutch",
-      "pl": "Polish",
-      "pt": "Portuguese",
+      "es": "Español",
+      "fr": "Français",
+      "it": "Italiano",
+      "nl": "Nederlands",
+      "pl": "Polski",
+      "pt": "Português",
       "system": "System"
     },
     "navigationGuard": {

@@ -26,6 +26,7 @@ import {
   isMarketingPathPublished,
   isRoutingLocale,
   marketingLocalesForPath,
+  ownLanguageNameFor,
   partialMarketingPaths,
   validationTagFor,
 } from "@/i18n/locale-registry";
@@ -91,6 +92,23 @@ describe("locale registry", () => {
     }
 
     expect(problems, `language labels missing:\n${problems.join("\n")}`).toEqual([]);
+  });
+
+  it("names every language in the language itself, whatever language the page is in", () => {
+    expect(["en", "de", "fr", "pl", "sv"].map(ownLanguageNameFor)).toEqual([
+      "English",
+      "Deutsch",
+      "Français",
+      "Polski",
+      "Svenska",
+    ]);
+
+    const languages = [...new Set([...ROUTING_LOCALES, ...FORMATTING_LOCALES])];
+    const ownNames = Object.fromEntries(languages.map((language) => [language, ownLanguageNameFor(language)]));
+    for (const bundleLocale of ROUTING_LOCALES) {
+      const messages = localeMessages(bundleLocale) as { Common: { locales: Record<string, string> } };
+      expect(messages.Common.locales, `${bundleLocale}.json`).toMatchObject(ownNames);
+    }
   });
 
   it("keeps every app locale representable in the persisted display-language column", () => {

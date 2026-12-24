@@ -162,7 +162,7 @@ test("the personal menu holds profile, theme, language, docs, feedback and custo
 
   menu = await openMenu(page, "#nav-personal-menu");
   await menu.getByRole("menuitem", { name: /^Language/ }).click();
-  await page.getByRole("menuitemradio", { name: "German", exact: true }).click();
+  await page.getByRole("menuitemradio", { name: "Deutsch", exact: true }).click();
   await expect(page).toHaveURL(appUrlPattern(workspace.slug, "/settings/profile$", "de"));
   await expect
     .poll(

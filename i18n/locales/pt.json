@@ -2580,13 +2580,13 @@
       }
     },
     "locales": {
-      "de": "Alemão",
-      "en": "Inglês",
-      "es": "Espanhol",
-      "fr": "Francês",
+      "de": "Deutsch",
+      "en": "English",
+      "es": "Español",
+      "fr": "Français",
       "it": "Italiano",
-      "nl": "Holandês",
-      "pl": "Polonês",
+      "nl": "Nederlands",
+      "pl": "Polski",
       "pt": "Português",
       "system": "Sistema"
     },

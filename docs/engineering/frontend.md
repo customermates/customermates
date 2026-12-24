@@ -140,7 +140,7 @@ Each registry row also names an `assetLocale`: the locale whose screenshots, dem
 Adding a locale capability:
 
 1. Add one registry row with only the capabilities being shipped, including its `assetLocale`.
-2. Every routing locale needs a complete bundle, a `Common.locales` label in every bundle, and green registry, parity, key-resolution and audit checks.
+2. Every routing locale needs a complete bundle, a `Common.locales` label in every bundle (the name in the language itself, "Deutsch", the same everywhere), and green registry, parity, key-resolution and audit checks.
 3. An app locale also needs the Prisma `Locale` enum migration, validation, timeago and DayPicker adapters (`components/ui/calendar-locales.ts`), `i18n/global-error-copy.ts`, and audit glossary stems.
 4. A formatting locale needs a formatting tag, the enum migration, and date, time, number, parsing and collation coverage.
 5. A content locale needs matching MDX in every `content/` collection (except the articles `CONTENT_LOCALES_BY_PATH` limits to other locales), generated OpenAPI and raw-docs outputs, and the legal pages in `content/legal/` translated from the binding German originals, each with a line under the H1 saying the German version is binding, plus an independent sentence-by-sentence fidelity review recorded in the pull request.

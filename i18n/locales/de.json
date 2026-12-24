@@ -2581,13 +2581,13 @@
     },
     "locales": {
       "de": "Deutsch",
-      "en": "Englisch",
-      "es": "Spanisch",
-      "fr": "Französisch",
-      "it": "Italienisch",
-      "nl": "Niederländisch",
-      "pl": "Polnisch",
-      "pt": "Portugiesisch",
+      "en": "English",
+      "es": "Español",
+      "fr": "Français",
+      "it": "Italiano",
+      "nl": "Nederlands",
+      "pl": "Polski",
+      "pt": "Português",
       "system": "System"
     },
     "navigationGuard": {
