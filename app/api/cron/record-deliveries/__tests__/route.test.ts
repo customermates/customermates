@@ -145,6 +145,19 @@ describe("record delivery recovery cron", () => {
     expect(sweepRules).toHaveBeenCalledExactlyOnceWith(undefined, datesFrom);
   });
 
+  it("leaves out only the date-reached rules when a self-hosted instance cannot say since when its jobs run", async () => {
+    mockEnv.APP_MODE = "self-hosted";
+    beginScheduledJobs.mockRejectedValueOnce(new Error("the database is away"));
+
+    await expect(GET(request("Bearer test-cron-secret"))).rejects.toThrow(
+      "Sweeps failed: automationRules (the database is away)",
+    );
+    expect(sweepRules).not.toHaveBeenCalled();
+    expect(invoke).toHaveBeenCalledTimes(1);
+    expect(sweepFiles).toHaveBeenCalledTimes(1);
+    expect(sweepAgentJobs).toHaveBeenCalledTimes(1);
+  });
+
   it("restarts stalled file indexing on self-hosted instances too", async () => {
     mockEnv.APP_MODE = "self-hosted";
     await expect((await GET(request("Bearer test-cron-secret"))).json()).resolves.toMatchObject({

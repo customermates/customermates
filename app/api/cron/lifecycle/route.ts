@@ -36,7 +36,7 @@ export const maxDuration = 300;
 
 type LifecycleStep = [name: string, run: () => Promise<unknown>];
 
-function concurrentSteps(keepRemovedFiles: boolean): LifecycleStep[] {
+function concurrentSteps(keepRemovedFiles: Promise<boolean>): LifecycleStep[] {
   const retention: LifecycleStep[] = [
     ["expireAdAttribution", () => getExpireAdAttributionInteractor().invoke()],
     ["pruneRoutineRuns", () => getPruneRoutineRunsInteractor().invoke()],
@@ -49,10 +49,10 @@ function concurrentSteps(keepRemovedFiles: boolean): LifecycleStep[] {
     ["sendNotificationDigest", () => getSendNotificationDigestInteractor().invoke()],
     ["pruneDraftSends", () => getPruneDraftSendsInteractor().invoke()],
     ["pruneInboundEvents", () => getPruneInboundEventsInteractor().invoke()],
-    ["purgeExpiredTrash", () => getPurgeExpiredTrashInteractor().invoke()],
+    ["purgeExpiredTrash", () => keepRemovedFiles.then(() => getPurgeExpiredTrashInteractor().invoke())],
     [
       "purgeExpiredRecordFiles",
-      () => (keepRemovedFiles ? Promise.resolve() : getPurgeExpiredRecordFilesInteractor().invoke()),
+      () => keepRemovedFiles.then((keep) => (keep ? undefined : getPurgeExpiredRecordFilesInteractor().invoke())),
     ],
     ["normalizePhoneIdentities", () => getNormalizePhoneIdentitiesInteractor().invoke()],
     ["pruneWikiKnowledgeGaps", () => getPruneWikiKnowledgeGapsInteractor().invoke()],
@@ -121,7 +121,12 @@ export async function GET(req: Request) {
   if (env.VERCEL_ENV === "preview") return Response.json({ skipped: "preview-environment" });
 
   const keepRemovedFiles =
-    env.APP_MODE !== "cloud" && (await getBeginScheduledJobsInteractor().invoke()).keepRemovedFiles;
+    env.APP_MODE === "cloud"
+      ? Promise.resolve(false)
+      : getBeginScheduledJobsInteractor()
+          .invoke()
+          .then((start) => start.keepRemovedFiles);
+  await Promise.allSettled([keepRemovedFiles]);
   const failures = await failedSteps(concurrentSteps(keepRemovedFiles));
   if (env.APP_MODE === "cloud") {
     const sequential: LifecycleStep[] = [
