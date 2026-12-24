@@ -84,7 +84,7 @@ const ASPECT_CLASS: Record<PatternMediaSlotProps["aspect"], string> = {
   "4:3": "aspect-[4/3]",
 };
 
-export function PatternMediaSlot({ aspect, collapse, crop, placementRole }: PatternMediaSlotProps) {
+function PatternMediaSlot({ aspect, collapse, crop, placementRole }: PatternMediaSlotProps) {
   const details = [
     ["Aspect", aspect],
     ["Role", placementRole],

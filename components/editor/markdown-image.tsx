@@ -15,7 +15,7 @@ import {
 
 const subscribeToNothing = () => () => {};
 
-export function MarkdownImage({ src, alt }: ComponentProps<"img"> & ExtraProps) {
+function MarkdownImage({ src, alt }: ComponentProps<"img"> & ExtraProps) {
   const t = useTranslations();
   const origin = useSyncExternalStore(subscribeToNothing, currentOrigin, () => null);
   const [loaded, setLoaded] = useState(false);

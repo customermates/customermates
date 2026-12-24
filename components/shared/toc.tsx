@@ -15,7 +15,7 @@ type Props = {
   layout?: "article" | "default";
 };
 
-export function TocItems({ items, className }: { items: TOCItemType[]; className?: string }) {
+function TocItems({ items, className }: { items: TOCItemType[]; className?: string }) {
   return (
     <FumaToc.TOCProvider toc={items}>
       <FumaToc.TOCScrollArea

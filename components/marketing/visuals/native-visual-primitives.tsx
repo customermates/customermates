@@ -6,20 +6,16 @@ import { AiClientLogo } from "@/components/ai-connection/ai-client-logo";
 import { cn } from "@/core/utils/cn";
 import type { MarketingLocale } from "@/i18n/locale-registry";
 
-import { assetLocaleFor, contentLocaleOrDefault } from "@/i18n/locale-registry";
-
 import {
   VISUAL_AGENT_PROVIDER_FIXTURES,
   VISUAL_AUTOMATION_PROVIDER_FIXTURES,
   VISUAL_PERSON_FIXTURES,
   VISUAL_PROVIDER_FIXTURES,
-  VISUAL_RECORD_FIXTURES,
   VISUAL_STATUS_FIXTURES,
   type VisualAgentProviderFixtureId,
   type VisualAutomationProviderFixtureId,
   type VisualPersonFixtureId,
   type VisualProviderFixtureId,
-  type VisualRecordFixtureId,
   type VisualStatusFixtureId,
 } from "./native-fixtures";
 
@@ -258,32 +254,6 @@ export function NativeStatusBadge({
       data-variant={fixture.variant}
     >
       {STATUS_LABELS[locale][status]}
-    </span>
-  );
-}
-
-export function NativeRecordIdentity({
-  locale = "en",
-  record,
-  statusLabel,
-}: {
-  locale?: MarketingLocale;
-  record: VisualRecordFixtureId;
-  statusLabel?: string;
-}) {
-  const fixture = VISUAL_RECORD_FIXTURES[record];
-
-  return (
-    <span className="flex min-w-0 flex-col items-start gap-2" data-native-record={record}>
-      <span className="text-xs leading-snug font-medium">
-        {fixture.localizedName[assetLocaleFor(contentLocaleOrDefault(locale))]}
-      </span>
-
-      <span className="flex flex-wrap items-center gap-2">
-        {statusLabel ? <span className="text-[10px] text-muted-foreground">{statusLabel}</span> : null}
-
-        <NativeStatusBadge locale={locale} status={fixture.status} />
-      </span>
     </span>
   );
 }

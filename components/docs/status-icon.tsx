@@ -8,7 +8,7 @@ type Props = {
   status: "available" | "partial" | "unavailable";
 };
 
-export function StatusIcon({ label, status }: Props) {
+function StatusIcon({ label, status }: Props) {
   if (status === "available")
     return <Icon aria-label={label} className="inline-block align-middle text-primary" icon={Check} size="sm" />;
 

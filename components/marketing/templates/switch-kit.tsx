@@ -22,7 +22,7 @@ type ToolCopy = { export: string; moves: string; name: string; replaces: string;
 
 type BlockProps = { heading?: "h2" | "h3"; locale: string; tool: SwitchKitTool };
 
-export async function SwitchKitBlock({ heading = "h2", locale, tool }: BlockProps) {
+async function SwitchKitBlock({ heading = "h2", locale, tool }: BlockProps) {
   const t = await getTranslations("TemplatePages.switchKit");
   const Heading = heading;
   const copy = (t.raw("tools") as Record<SwitchKitTool, ToolCopy>)[tool];
