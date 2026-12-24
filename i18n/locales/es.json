@@ -3542,6 +3542,7 @@
     "errors": {
       "expired": "Ese código ha caducado. Envía uno nuevo.",
       "invalid": "Ese código no es correcto. Revisa el correo más reciente e inténtalo de nuevo.",
+      "invalidServerLog": "Ese código no es correcto. Usa el código más reciente del registro de la aplicación.",
       "signedOut": "Tu sesión ha terminado. Vuelve a iniciar sesión para confirmar tu dirección de correo.",
       "tooManyAttempts": "Demasiados intentos fallidos. Envía un código nuevo."
     },
@@ -3551,6 +3552,7 @@
     "resend": "Enviar un código nuevo",
     "resendIn": "Código nuevo en {seconds} s",
     "sent": "Hemos enviado un código nuevo a {email}.",
+    "sentToServerLog": "Hay un código nuevo en el registro de la aplicación.",
     "submit": "Confirmar"
   },
   "EmailLayout": {
@@ -7116,7 +7118,9 @@
   },
   "VerifyEmailCard": {
     "body": "Introduce el código de 6 dígitos que enviamos a <strong>{email}</strong>. ¿No tienes un código válido? Envía uno nuevo.",
+    "bodyServerLog": "Este servidor no tiene configurado el envío de correo. El código de 6 dígitos para <strong>{email}</strong> está en el registro de la aplicación, donde puede leerlo quien administra el servidor:",
     "existingAccountNote": "Si esta dirección ya tiene una cuenta, te enviamos un enlace de inicio de sesión en lugar de un código.",
+    "existingAccountNoteServerLog": "Si esta dirección ya tiene una cuenta, el registro no muestra ningún código nuevo. En ese caso, inicia sesión.",
     "invitationFrom": "Invitación de {inviterName}",
     "retiredLink": "Las direcciones de correo ahora se confirman con un código en lugar de un enlace. Envía un código nuevo e introdúcelo aquí.",
     "retiredLinkSignedOut": "Las direcciones de correo ahora se confirman con un código en lugar de un enlace. Inicia sesión e introduce el código que te enviamos.",

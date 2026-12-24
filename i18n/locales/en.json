@@ -3542,6 +3542,7 @@
     "errors": {
       "expired": "That code has expired. Send a new one.",
       "invalid": "That code is not correct. Check the latest email and try again.",
+      "invalidServerLog": "That code is not correct. Use the newest code in the app log.",
       "signedOut": "Your session has ended. Sign in again to confirm your email address.",
       "tooManyAttempts": "Too many wrong tries. Send a new code."
     },
@@ -3551,6 +3552,7 @@
     "resend": "Send a new code",
     "resendIn": "New code in {seconds} s",
     "sent": "We sent a new code to {email}.",
+    "sentToServerLog": "A new code is in the app log.",
     "submit": "Confirm"
   },
   "EmailLayout": {
@@ -7116,7 +7118,9 @@
   },
   "VerifyEmailCard": {
     "body": "Enter the 6-digit code we emailed to <strong>{email}</strong>. No valid code at hand? Send a new one.",
+    "bodyServerLog": "This server has no email set up. The 6-digit code for <strong>{email}</strong> is in the app log, where the person who runs the server can read it:",
     "existingAccountNote": "If this address already has an account, we emailed a sign-in link instead of a code.",
+    "existingAccountNoteServerLog": "If this address already has an account, the log shows no new code. Sign in instead.",
     "invitationFrom": "Invitation from {inviterName}",
     "retiredLink": "Email addresses are now confirmed with a code instead of a link. Send a new code and enter it here.",
     "retiredLinkSignedOut": "Email addresses are now confirmed with a code instead of a link. Sign in, then enter the code we email you.",

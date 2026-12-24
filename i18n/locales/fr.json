@@ -3542,6 +3542,7 @@
     "errors": {
       "expired": "Ce code a expiré. Demandez-en un nouveau.",
       "invalid": "Ce code n’est pas correct. Vérifiez le dernier e-mail et réessayez.",
+      "invalidServerLog": "Ce code n’est pas correct. Utilisez le code le plus récent du journal de l’application.",
       "signedOut": "Votre session a pris fin. Reconnectez-vous pour confirmer votre adresse e-mail.",
       "tooManyAttempts": "Trop d’essais incorrects. Demandez un nouveau code."
     },
@@ -3551,6 +3552,7 @@
     "resend": "Envoyer un nouveau code",
     "resendIn": "Nouveau code dans {seconds} s",
     "sent": "Nous avons envoyé un nouveau code à {email}.",
+    "sentToServerLog": "Un nouveau code figure dans le journal de l’application.",
     "submit": "Confirmer"
   },
   "EmailLayout": {
@@ -7116,7 +7118,9 @@
   },
   "VerifyEmailCard": {
     "body": "Saisissez le code à 6 chiffres envoyé à <strong>{email}</strong>. Pas de code valide sous la main ? Demandez-en un nouveau.",
+    "bodyServerLog": "L’envoi d’e-mails n’est pas configuré sur ce serveur. Le code à 6 chiffres pour <strong>{email}</strong> figure dans le journal de l’application. La personne qui gère le serveur peut l’y lire avec cette commande.",
     "existingAccountNote": "Si cette adresse a déjà un compte, nous avons envoyé un lien de connexion au lieu d’un code.",
+    "existingAccountNoteServerLog": "Si cette adresse a déjà un compte, le journal n’affiche aucun nouveau code. Dans ce cas, connectez-vous.",
     "invitationFrom": "Invitation de {inviterName}",
     "retiredLink": "Les adresses e-mail se confirment désormais avec un code et non plus avec un lien. Demandez un nouveau code et saisissez-le ici.",
     "retiredLinkSignedOut": "Les adresses e-mail se confirment désormais avec un code et non plus avec un lien. Connectez-vous, puis saisissez le code que nous vous envoyons.",

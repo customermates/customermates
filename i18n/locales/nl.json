@@ -3542,6 +3542,7 @@
     "errors": {
       "expired": "Die code is verlopen. Vraag een nieuwe aan.",
       "invalid": "Die code klopt niet. Controleer de nieuwste e-mail en probeer het opnieuw.",
+      "invalidServerLog": "Die code klopt niet. Gebruik de nieuwste code uit het applog.",
       "signedOut": "Je sessie is verlopen. Log opnieuw in om je e-mailadres te bevestigen.",
       "tooManyAttempts": "Te veel onjuiste pogingen. Vraag een nieuwe code aan."
     },
@@ -3551,6 +3552,7 @@
     "resend": "Nieuwe code sturen",
     "resendIn": "Nieuwe code over {seconds} s",
     "sent": "We hebben een nieuwe code naar {email} gestuurd.",
+    "sentToServerLog": "Er staat een nieuwe code in het applog.",
     "submit": "Bevestigen"
   },
   "EmailLayout": {
@@ -7116,7 +7118,9 @@
   },
   "VerifyEmailCard": {
     "body": "Voer de 6-cijferige code in die we naar <strong>{email}</strong> hebben gestuurd. Geen geldige code bij de hand? Vraag een nieuwe aan.",
+    "bodyServerLog": "Op deze server is geen e-mail ingesteld. De 6-cijferige code voor <strong>{email}</strong> staat in het applog, waar degene die de server beheert hem kan lezen:",
     "existingAccountNote": "Heeft dit adres al een account, dan hebben we in plaats van een code een inloglink gestuurd.",
+    "existingAccountNoteServerLog": "Heeft dit adres al een account, dan staat er geen nieuwe code in het log. Log dan in.",
     "invitationFrom": "Uitnodiging van {inviterName}",
     "retiredLink": "E-mailadressen worden nu bevestigd met een code in plaats van een link. Vraag een nieuwe code aan en voer hem hier in.",
     "retiredLinkSignedOut": "E-mailadressen worden nu bevestigd met een code in plaats van een link. Log in en voer daarna de code in die we je sturen.",

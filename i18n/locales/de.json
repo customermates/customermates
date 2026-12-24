@@ -3542,6 +3542,7 @@
     "errors": {
       "expired": "Dieser Code ist abgelaufen. Fordere einen neuen an.",
       "invalid": "Dieser Code stimmt nicht. Prüfe die neueste E-Mail und versuche es erneut.",
+      "invalidServerLog": "Dieser Code stimmt nicht. Nimm den neuesten Code aus dem Log der App.",
       "signedOut": "Deine Sitzung ist abgelaufen. Melde dich erneut an, um deine E-Mail-Adresse zu bestätigen.",
       "tooManyAttempts": "Zu viele falsche Versuche. Fordere einen neuen Code an."
     },
@@ -3551,6 +3552,7 @@
     "resend": "Neuen Code senden",
     "resendIn": "Neuer Code in {seconds} s",
     "sent": "Wir haben einen neuen Code an {email} geschickt.",
+    "sentToServerLog": "Ein neuer Code steht im Log der App.",
     "submit": "Bestätigen"
   },
   "EmailLayout": {
@@ -7116,7 +7118,9 @@
   },
   "VerifyEmailCard": {
     "body": "Gib den 6-stelligen Code ein, den wir an <strong>{email}</strong> geschickt haben. Kein gültiger Code zur Hand? Fordere einen neuen an.",
+    "bodyServerLog": "Auf diesem Server ist kein E-Mail-Versand eingerichtet. Der 6-stellige Code für <strong>{email}</strong> steht im Log der App, wo ihn die Person lesen kann, die den Server betreibt:",
     "existingAccountNote": "Hat diese Adresse schon ein Konto, haben wir statt eines Codes einen Anmeldelink geschickt.",
+    "existingAccountNoteServerLog": "Hat diese Adresse schon ein Konto, steht im Log kein neuer Code. Melde dich dann an.",
     "invitationFrom": "Einladung von {inviterName}",
     "retiredLink": "E-Mail-Adressen werden jetzt mit einem Code statt mit einem Link bestätigt. Fordere einen neuen Code an und gib ihn hier ein.",
     "retiredLinkSignedOut": "E-Mail-Adressen werden jetzt mit einem Code statt mit einem Link bestätigt. Melde dich an und gib dann den Code ein, den wir dir schicken.",

@@ -3542,6 +3542,7 @@
     "errors": {
       "expired": "Il codice è scaduto. Richiedine uno nuovo.",
       "invalid": "Il codice non è corretto. Controlla l'e-mail più recente e riprova.",
+      "invalidServerLog": "Il codice non è corretto. Usa il codice più recente nel log dell'app.",
       "signedOut": "La tua sessione è terminata. Accedi di nuovo per confermare il tuo indirizzo e-mail.",
       "tooManyAttempts": "Troppi tentativi errati. Richiedi un nuovo codice."
     },
@@ -3551,6 +3552,7 @@
     "resend": "Invia un nuovo codice",
     "resendIn": "Nuovo codice tra {seconds} s",
     "sent": "Abbiamo inviato un nuovo codice a {email}.",
+    "sentToServerLog": "Un nuovo codice si trova nel log dell'app.",
     "submit": "Conferma"
   },
   "EmailLayout": {
@@ -7116,7 +7118,9 @@
   },
   "VerifyEmailCard": {
     "body": "Inserisci il codice a 6 cifre che abbiamo inviato a <strong>{email}</strong>. Non hai un codice valido? Richiedine uno nuovo.",
+    "bodyServerLog": "Su questo server l'invio di e-mail non è configurato. Il codice a 6 cifre per <strong>{email}</strong> si trova nel log dell'app, dove può leggerlo chi gestisce il server:",
     "existingAccountNote": "Se questo indirizzo ha già un account, abbiamo inviato un link di accesso invece di un codice.",
+    "existingAccountNoteServerLog": "Se questo indirizzo ha già un account, il log non mostra alcun nuovo codice. In tal caso, accedi.",
     "invitationFrom": "Invito da {inviterName}",
     "retiredLink": "Ora gli indirizzi e-mail si confermano con un codice invece che con un link. Richiedi un nuovo codice e inseriscilo qui.",
     "retiredLinkSignedOut": "Ora gli indirizzi e-mail si confermano con un codice invece che con un link. Accedi e poi inserisci il codice che ti inviamo.",

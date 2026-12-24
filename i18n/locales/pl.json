@@ -3542,6 +3542,7 @@
     "errors": {
       "expired": "Ten kod wygasł. Wyślij nowy.",
       "invalid": "Ten kod jest nieprawidłowy. Sprawdź najnowszą wiadomość i spróbuj ponownie.",
+      "invalidServerLog": "Ten kod jest nieprawidłowy. Użyj najnowszego kodu z logu aplikacji.",
       "signedOut": "Twoja sesja wygasła. Zaloguj się ponownie, aby potwierdzić adres e-mail.",
       "tooManyAttempts": "Zbyt wiele błędnych prób. Wyślij nowy kod."
     },
@@ -3551,6 +3552,7 @@
     "resend": "Wyślij nowy kod",
     "resendIn": "Nowy kod za {seconds} s",
     "sent": "Wysłaliśmy nowy kod na {email}.",
+    "sentToServerLog": "Nowy kod znajduje się w logu aplikacji.",
     "submit": "Potwierdź"
   },
   "EmailLayout": {
@@ -7116,7 +7118,9 @@
   },
   "VerifyEmailCard": {
     "body": "Wpisz 6-cyfrowy kod, który wysłaliśmy na <strong>{email}</strong>. Nie masz ważnego kodu? Wyślij nowy.",
+    "bodyServerLog": "Na tym serwerze nie skonfigurowano wysyłki e-maili. 6-cyfrowy kod dla adresu <strong>{email}</strong> znajduje się w logu aplikacji, gdzie może go odczytać osoba zarządzająca serwerem:",
     "existingAccountNote": "Jeśli ten adres ma już konto, zamiast kodu wysłaliśmy link do logowania.",
+    "existingAccountNoteServerLog": "Jeśli ten adres ma już konto, w logu nie ma nowego kodu. W takim razie zaloguj się.",
     "invitationFrom": "Zaproszenie od {inviterName}",
     "retiredLink": "Adresy e-mail potwierdza się teraz kodem zamiast linkiem. Wyślij nowy kod i wpisz go tutaj.",
     "retiredLinkSignedOut": "Adresy e-mail potwierdza się teraz kodem zamiast linkiem. Zaloguj się, a potem wpisz kod, który ci wyślemy.",

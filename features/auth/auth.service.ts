@@ -593,8 +593,12 @@ export class AuthService {
     return forgetPendingSignup();
   }
 
+  writesConfirmationCodesToLog(): boolean {
+    return env.APP_MODE === "self-hosted" && !this.emailService.isConfigured();
+  }
+
   async sendVerificationCodeEmail(args: { to: string; code: string }): Promise<void> {
-    if (env.APP_MODE === "self-hosted" && !this.emailService.isConfigured()) {
+    if (this.writesConfirmationCodesToLog()) {
       this.emailService.logUnsentConfirmationCode({ ...args, minutes: EMAIL_CODE_EXPIRES_IN_MINUTES });
       return;
     }

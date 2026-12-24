@@ -218,6 +218,7 @@ describe("AuthService", () => {
 
       expect(mocks.send).not.toHaveBeenCalled();
       expect(logUnsentConfirmationCode).toHaveBeenCalledWith({ to: "max@example.com", code: "482913", minutes: 15 });
+      expect(unconfigured.writesConfirmationCodesToLog()).toBe(true);
     });
 
     it("never logs a code in the cloud, even without a mail provider", async () => {
@@ -228,6 +229,7 @@ describe("AuthService", () => {
         "The verification email was rejected by the mail provider",
       );
       expect(logUnsentConfirmationCode).not.toHaveBeenCalled();
+      expect(unconfigured.writesConfirmationCodesToLog()).toBe(false);
     });
 
     it("emails the code on a self-hosted instance with a mail provider", async () => {
@@ -238,6 +240,7 @@ describe("AuthService", () => {
 
       expect(mocks.send).toHaveBeenCalledTimes(1);
       expect(logUnsentConfirmationCode).not.toHaveBeenCalled();
+      expect(unconfigured.writesConfirmationCodesToLog()).toBe(false);
     });
   });
 
