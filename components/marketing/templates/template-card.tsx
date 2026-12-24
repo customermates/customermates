@@ -12,12 +12,12 @@ export type TemplateCardData = {
 };
 
 type Props = {
-  copyLabel: string;
   data: TemplateCardData;
+  openLabel: string;
   worksWith: string;
 };
 
-export function TemplateCard({ copyLabel, data, worksWith }: Props) {
+export function TemplateCard({ data, openLabel, worksWith }: Props) {
   return (
     <li data-template-card={data.slug} data-template-family={data.family}>
       <LinkCard
@@ -27,7 +27,7 @@ export function TemplateCard({ copyLabel, data, worksWith }: Props) {
             <span>{worksWith}</span>
 
             <span className="inline-flex items-center gap-1 font-medium text-foreground">
-              {copyLabel}
+              {openLabel}
 
               <ArrowRight
                 aria-hidden

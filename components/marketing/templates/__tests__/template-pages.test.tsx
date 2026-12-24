@@ -67,11 +67,19 @@ vi.mock("../template-copy-button", () => ({
   ),
 }));
 vi.mock("../template-gallery", () => ({
-  TemplateGallery: ({ items }: { items: { slug: string; name: string; href: string }[] }) => (
+  TemplateGallery: ({
+    items,
+    labels,
+  }: {
+    items: { slug: string; name: string; href: string }[];
+    labels: { open: string };
+  }) => (
     <ul data-gallery="">
       {items.map((item) => (
         <li key={item.slug} data-slug={item.slug}>
           <a href={item.href}>{item.name}</a>
+
+          {labels.open}
         </li>
       ))}
     </ul>
@@ -119,6 +127,14 @@ describe("the templates hub", () => {
     expect(html).toContain('"@type":"ItemList"');
     expect(html).toContain('"@type":"BreadcrumbList"');
     expect(html).toContain("/auth/signup");
+  });
+
+  it("says on a card what a click does: it opens the template and copies nothing", async () => {
+    state.index = publish("client-tracker", "en", "indexed");
+
+    const html = await renderAsync(await TemplatesHub({ locale: "en" }));
+
+    expect(/<li data-slug="client-tracker">.*?<\/li>/su.exec(html)?.[0]).toContain("Open the template");
   });
 });
 
@@ -205,6 +221,16 @@ describe("a template page", () => {
 
   it("emits no HowTo data, which Google no longer documents or shows", async () => {
     expect(await detail()).not.toContain('"@type":"HowTo"');
+  });
+
+  it("says on the card of a related template that a click opens it, not that it copies a prompt", async () => {
+    state.index = publish("creative-bookings", "en", "indexed", publish("client-tracker", "en", "indexed"));
+
+    const card = /<li data-template-card="creative-bookings".*?<\/li>/su.exec(await detail())?.[0];
+
+    expect(card).toContain('href="/templates/creative-bookings"');
+    expect(card).toContain("Open the template");
+    expect(card).not.toContain("Copy prompt");
   });
 
   it("offers no related templates on a noindex page", async () => {
