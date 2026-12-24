@@ -474,6 +474,13 @@ test.describe("public pages on a narrow phone", () => {
     try {
       const { page } = visitor;
       const field = page.locator('[data-template-gallery] input[type="search"]');
+      await page.setViewportSize({ width: 1440, height: 900 });
+      for (const locale of ["en", "nl", "pl"]) {
+        await page.goto(publicPath("/templates", locale));
+        const foot = page.locator("[data-template-card] .mk-caption").last();
+        expect((await foot.boundingBox())!.height, `${locale}: one line on a wide screen`).toBeLessThan(40);
+      }
+
       await page.setViewportSize({ width: 320, height: 568 });
       for (const locale of ["en", "de", "fr", "it", "es", "pt", "pl", "nl"]) {
         await page.goto(publicPath("/templates", locale));

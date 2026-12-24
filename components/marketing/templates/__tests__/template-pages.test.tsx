@@ -134,7 +134,7 @@ describe("the templates hub", () => {
 
     const html = await renderAsync(await TemplatesHub({ locale: "en" }));
 
-    expect(/<li data-slug="client-tracker">.*?<\/li>/su.exec(html)?.[0]).toContain("Open the template");
+    expect(/<li data-slug="client-tracker">.*?<\/li>/su.exec(html)?.[0]).toContain("Open template");
   });
 });
 
@@ -229,7 +229,7 @@ describe("a template page", () => {
     const card = /<li data-template-card="creative-bookings".*?<\/li>/su.exec(await detail())?.[0];
 
     expect(card).toContain('href="/templates/creative-bookings"');
-    expect(card).toContain("Open the template");
+    expect(card).toContain("Open template");
     expect(card).not.toContain("Copy prompt");
   });
 

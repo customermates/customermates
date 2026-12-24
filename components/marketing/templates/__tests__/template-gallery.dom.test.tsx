@@ -17,7 +17,7 @@ const LABELS = {
   all: "All",
   filterLabel: "Filter by area",
   noResults: "No template matches.",
-  open: "Open the template",
+  open: "Open template",
   searchLabel: "Search templates",
   searchPlaceholder: "Search by job or profession",
   worksWith: "Works with Claude",
