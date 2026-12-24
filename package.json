@@ -259,7 +259,7 @@
     "test:e2e:matrix": "node scripts/verify/e2e.mjs",
     "test:live:backfill": "vitest run --config tests/e2e/live/vitest.live.config.ts tests/e2e/live/email-backfill.live.test.ts",
     "test:migrations": "node scripts/verify/migrations.mjs",
-    "test:network-guard": "node --test tests/e2e/network-guard.test.mjs",
+    "test:network-guard": "node --test tests/e2e/network-guard-core.test.mjs tests/e2e/network-guard.test.mjs",
     "test:shards": "node scripts/verify/vitest.mjs",
     "test:watch": "vitest",
     "typecheck": "fumadocs-mdx core/fumadocs/source.config.ts && node --max-old-space-size=9216 node_modules/typescript/bin/tsc --noEmit",
