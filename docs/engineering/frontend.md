@@ -39,7 +39,7 @@ Not-found has three entry points: root `app/not-found.tsx` (reads nothing from t
 
 ### Marketing client bundle
 
-Marketing pages must not load the CRM runtime (`marketing-client-graph.test.ts`; docs pages still load MobX via `DocsSidebar`). The pages of the `(entry)` group keep MobX for their forms but load neither the root store nor Zod nor the Prisma enums (`entry-client-graph.test.ts`). `message-scopes.test.ts` reads the message keys out of the browser files of both groups: a text that a component uses and the scope omits fails there, and so does an entry nobody uses. Rules the tests do not spell out:
+Marketing pages must not load the CRM runtime (`static-client-graph.test.ts`; docs pages still load MobX via `DocsSidebar`). The pages of the `(entry)` group keep MobX for their forms but load neither the root store nor Zod nor the Prisma enums (`entry-client-graph.test.ts`). `message-scopes.test.ts` reads the message keys out of the browser files of both groups: a text that a component uses and the scope omits fails there, and so does an entry nobody uses. Rules the tests do not spell out:
 
 - Import enums and store types with `import type`; one value import of a Prisma enum ships the client to the browser.
 - Keep components on the server unless they hold state or handlers (`useTranslations` and `useLocale` work on the server).
