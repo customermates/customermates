@@ -702,6 +702,41 @@ test.describe("long addresses and code names", () => {
   });
 });
 
+test.describe("prompts and code in a text", () => {
+  test("on a phone a prompt wraps beside its copy button, and code scrolls and fades out where it is cut", async ({
+    browser,
+  }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      const prompts = page.locator('main figure[data-language="text"]');
+      const code = page.locator('main figure[data-language="json"]').first().getByRole("region");
+      for (const width of [390, 320]) {
+        await page.setViewportSize({ width, height: 844 });
+        for (const path of ["/for/real-estate", "/features/sales", "/docs/webhooks"]) {
+          await page.goto(publicPath(path));
+          await expect(prompts.first().locator("code")).toHaveCSS("font-size", "14px");
+          const cut = await prompts.evaluateAll((boxes) =>
+            boxes
+              .filter((box) => {
+                const button = box.querySelector("button")!.getBoundingClientRect();
+                const lines = [...box.querySelectorAll(".line > span")].flatMap((text) => [...text.getClientRects()]);
+                return lines.some((line) => line.right > button.left);
+              })
+              .map((box) => box.textContent),
+          );
+          expect(cut, `${path} at ${width}`).toEqual([]);
+        }
+        expect(await code.evaluate((box) => box.scrollWidth - box.clientWidth)).toBeGreaterThan(0);
+        await expect(code).toHaveCSS("mask-image", /to right/);
+      }
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+});
+
 test.describe("pricing comparison table", () => {
   test("keeps the featured header cell square and opaque so pinned rows never show past its rounded frame", async ({
     browser,
