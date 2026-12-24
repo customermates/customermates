@@ -20,7 +20,6 @@ import {
   type SolutionStageCaptures,
   type SolutionStagePhoneCaptures,
   checkSolutionStageCaptures,
-  checkSolutionStagePhoneCaptures,
 } from "@/core/solutions/solution-stage";
 import { solutionNavRouteForPlanItem, solutionTargetPath } from "@/scripts/lib/solution-nav-routes";
 
@@ -54,7 +53,7 @@ describe("solution stage captures", () => {
       provenance as SolutionCaptureProvenance,
       { allowPlaceholders: true, navRoute: solutionNavRouteForPlanItem, readFile: readFacts },
     );
-    const result = checkSolutionStageCaptures(captures, {
+    const result = checkSolutionStageCaptures("desktop", captures, captures.routes, {
       baseBytes: main.totalBytes,
       readFile: readFacts,
       requireAll: false,
@@ -68,8 +67,12 @@ describe("solution stage captures", () => {
       provenance as SolutionCaptureProvenance,
       { allowPlaceholders: true, navRoute: solutionNavRouteForPlanItem, readFile: readFacts },
     );
-    const desktop = checkSolutionStageCaptures(captures, { baseBytes: 0, readFile: readFacts, requireAll: false });
-    const result = checkSolutionStagePhoneCaptures(phone as SolutionStagePhoneCaptures, captures.routes, {
+    const desktop = checkSolutionStageCaptures("desktop", captures, captures.routes, {
+      baseBytes: 0,
+      readFile: readFacts,
+      requireAll: false,
+    });
+    const result = checkSolutionStageCaptures("phone", phone as SolutionStagePhoneCaptures, captures.routes, {
       baseBytes: main.totalBytes + desktop.totalBytes,
       readFile: readFacts,
       requireAll: true,

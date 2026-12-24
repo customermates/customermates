@@ -19,7 +19,6 @@ import {
   SOLUTION_STAGE_MAIN_CAPTURE_TAB,
   type SolutionStageCaptures,
   type SolutionStagePhoneCaptures,
-  solutionStagePhonePoster,
   solutionStagePoster,
   solutionStageRoute,
 } from "@/core/solutions/solution-stage";
@@ -148,12 +147,17 @@ export async function SolutionProductStage({
     const label = tabLabel(t, tab.id);
     const area = TAB_AREAS[tab.id];
     const phonePoster =
-      solutionStagePhonePoster(solutionStagePhoneCaptures as SolutionStagePhoneCaptures, solutionId, tab.id, locale) ??
-      undefined;
+      solutionStagePoster(
+        "phone",
+        solutionStagePhoneCaptures as SolutionStagePhoneCaptures,
+        solutionId,
+        tab.id,
+        locale,
+      ) ?? undefined;
     const poster =
       tab.id === SOLUTION_STAGE_MAIN_CAPTURE_TAB
         ? fallbackPoster
-        : (solutionStagePoster(captures, solutionId, tab.id, locale) ?? fallbackPoster);
+        : (solutionStagePoster("desktop", captures, solutionId, tab.id, locale) ?? fallbackPoster);
 
     return [
       {
