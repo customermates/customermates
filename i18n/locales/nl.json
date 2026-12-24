@@ -3809,7 +3809,7 @@
       "emptyBody": "Concepten van jou, Mate of je eigen AI-agent wachten hier tot je ze verstuurt.",
       "emptyTitle": "Geen concepten in afwachting",
       "from": "vanaf {account}",
-      "hint": "Veeg naar rechts of druk op → om te versturen. Veeg naar links of druk op ← om het voor later te bewaren. Druk op E om te bewerken.",
+      "hint": "Veeg naar rechts of druk op {sendKeys} om te versturen. Veeg naar links of druk op ← om het voor later te bewaren. Druk op E om te bewerken.",
       "keep": "Bewaren",
       "loadFailed": "Je concepten konden niet worden geladen.",
       "newConversation": "Nieuw gesprek",

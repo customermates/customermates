@@ -3809,7 +3809,7 @@
       "emptyBody": "Szkice zapisane przez Ciebie, Mate lub Twojego agenta AI czekają tutaj, aż je wyślesz.",
       "emptyTitle": "Brak oczekujących szkiców",
       "from": "z konta {account}",
-      "hint": "Przesuń w prawo lub naciśnij →, aby wysłać. Przesuń w lewo lub naciśnij ←, aby zostawić na później. Naciśnij E, aby edytować.",
+      "hint": "Przesuń w prawo lub naciśnij {sendKeys}, aby wysłać. Przesuń w lewo lub naciśnij ←, aby zostawić na później. Naciśnij E, aby edytować.",
       "keep": "Zostaw",
       "loadFailed": "Nie udało się wczytać szkiców.",
       "newConversation": "Nowa rozmowa",

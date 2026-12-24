@@ -125,6 +125,13 @@ test("reviews saved drafts one by one: send, keep for later, edit and send", asy
   await expect(deck.getByText("1 draft left")).toBeVisible();
 
   await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("e");
+  await expect(editor, "the right arrow leaves the draft where it is").toHaveValue("First draft prepared by an agent");
+  await deck.getByRole("button", { name: "Cancel", exact: true }).click();
+  await expect(deck.getByText("1 draft left")).toBeVisible();
+  expect(acceptedEmails(subjects.first)).toHaveLength(0);
+
+  await page.keyboard.press("ControlOrMeta+Enter");
   await expect(deck.locator("[data-draft-review-done]")).toBeVisible();
   await expect(deck.getByText("All drafts reviewed")).toBeVisible();
   await expect(deck.getByText("Sent: 2. Kept for later: 1.")).toBeVisible();

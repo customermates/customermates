@@ -3809,7 +3809,7 @@
       "emptyBody": "Os rascunhos salvos por você, pelo Mate ou pelo seu agente de IA esperam aqui até você enviá-los.",
       "emptyTitle": "Nenhum rascunho pendente",
       "from": "de {account}",
-      "hint": "Deslize para a direita ou pressione → para enviar. Deslize para a esquerda ou pressione ← para guardar para depois. Pressione E para editar.",
+      "hint": "Deslize para a direita ou pressione {sendKeys} para enviar. Deslize para a esquerda ou pressione ← para guardar para depois. Pressione E para editar.",
       "keep": "Guardar",
       "loadFailed": "Não foi possível carregar seus rascunhos.",
       "newConversation": "Nova conversa",

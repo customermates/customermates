@@ -3809,7 +3809,7 @@
       "emptyBody": "Drafts saved by you, Mate or your own AI agent wait here until you send them.",
       "emptyTitle": "No drafts waiting",
       "from": "from {account}",
-      "hint": "Swipe right or press → to send. Swipe left or press ← to keep it for later. Press E to edit.",
+      "hint": "Swipe right or press {sendKeys} to send. Swipe left or press ← to keep it for later. Press E to edit.",
       "keep": "Keep",
       "loadFailed": "Your drafts could not be loaded.",
       "newConversation": "New conversation",

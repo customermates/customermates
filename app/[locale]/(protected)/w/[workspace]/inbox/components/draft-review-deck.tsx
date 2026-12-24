@@ -15,6 +15,8 @@ import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { AppCardHeader } from "@/components/card/app-card-header";
 import { FormFooterActions } from "@/components/forms/form-footer-actions";
+import { ShortcutKeys, ShortcutTooltip, useKeyboardPlatform } from "@/components/keyboard/shortcut-keys";
+import { shortcutKeyLabels } from "@/components/keyboard/shortcut-registry";
 import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -34,7 +36,7 @@ import { deriveThreadDisplay, messageSenderName } from "@/ee/messaging/thread-di
 import { MessageSurface } from "@/features/messaging/message-surface";
 import { MessageText } from "@/features/messaging/message-text";
 
-import { deckShortcutAllowed } from "./draft-review-shortcuts";
+import { draftDecision } from "./draft-review-shortcuts";
 
 const SWIPE_DISTANCE = 110;
 const SWIPE_VELOCITY = 700;
@@ -355,6 +357,7 @@ const CardStack = observer(function CardStack({ item }: { item: ReviewDraft }) {
 function RoundAction({
   children,
   label,
+  shortcut,
   onClick,
   size = "lg",
   variant = "secondary",
@@ -362,6 +365,7 @@ function RoundAction({
 }: {
   children: ReactNode;
   label: string;
+  shortcut?: ReactNode;
   onClick: () => void;
   size?: "sm" | "lg";
   variant?: "default" | "secondary" | "ghostDestructive";
@@ -381,7 +385,7 @@ function RoundAction({
         </Button>
       </TooltipTrigger>
 
-      <TooltipContent>{label}</TooltipContent>
+      <TooltipContent>{shortcut ? <ShortcutTooltip label={label} shortcut={shortcut} /> : label}</TooltipContent>
     </Tooltip>
   );
 }
@@ -409,6 +413,7 @@ const DecisionButtons = observer(function DecisionButtons() {
       <RoundAction
         disabled={!store.canSend}
         label={t("Inbox.draftReview.send")}
+        shortcut={<ShortcutKeys id="save" />}
         variant="default"
         onClick={() => runUserAction(() => store.send())}
       >
@@ -492,6 +497,7 @@ const DraftQueue = observer(function DraftQueue() {
 
 export const DraftReviewDeck = observer(function DraftReviewDeck() {
   const t = useTranslations();
+  const platform = useKeyboardPlatform();
   const { draftReviewStore: store } = useRootStore();
   const item = store.current;
   const isOpen = store.isOpen;
@@ -499,17 +505,13 @@ export const DraftReviewDeck = observer(function DraftReviewDeck() {
   useEffect(() => {
     if (!isOpen) return;
     function onKeyDown(event: KeyboardEvent) {
-      if (store.editing || store.busy || !store.current || !deckShortcutAllowed(event)) return;
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        runUserAction(() => store.send());
-      } else if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        store.keep();
-      } else if (event.key.toLowerCase() === "e") {
-        event.preventDefault();
-        store.startEdit();
-      }
+      if (store.editing || store.busy || !store.current) return;
+      const decision = draftDecision(event);
+      if (!decision) return;
+      event.preventDefault();
+      if (decision === "send") runUserAction(() => store.send());
+      else if (decision === "keep") store.keep();
+      else store.startEdit();
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -564,7 +566,7 @@ export const DraftReviewDeck = observer(function DraftReviewDeck() {
                     <DecisionButtons />
 
                     <p className="text-muted-foreground text-center text-xs max-sm:hidden short:hidden">
-                      {t("Inbox.draftReview.hint")}
+                      {t("Inbox.draftReview.hint", { sendKeys: shortcutKeyLabels("save", platform).join(" ") })}
                     </p>
                   </div>
                 )}

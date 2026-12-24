@@ -48,3 +48,13 @@ export function ShortcutKeys({ id, className }: { id: ShortcutId; className?: st
     </span>
   );
 }
+
+export function ShortcutTooltip({ label, shortcut }: { label: string; shortcut: React.ReactNode }) {
+  return (
+    <span className="flex items-center gap-2">
+      {label}
+
+      {shortcut}
+    </span>
+  );
+}

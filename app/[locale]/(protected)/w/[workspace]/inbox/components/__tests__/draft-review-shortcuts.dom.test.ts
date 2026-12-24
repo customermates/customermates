@@ -1,15 +1,18 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { deckShortcutAllowed } from "../draft-review-shortcuts";
+import { draftDecision } from "../draft-review-shortcuts";
+
+const KEEP = { key: "ArrowLeft" };
+const SEND = { key: "Enter", ctrlKey: true };
 
 function mount(html: string) {
   document.body.innerHTML = html;
 }
 
-function press(target: Element | null, init: KeyboardEventInit = {}) {
-  const event = new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true, ...init });
-  (target ?? document.body).dispatchEvent(event);
-  return event;
+function decide(target: string | null, init: KeyboardEventInit) {
+  const event = new KeyboardEvent("keydown", { bubbles: true, cancelable: true, ...init });
+  ((target && document.querySelector(target)) || document.body).dispatchEvent(event);
+  return draftDecision(event);
 }
 
 const DECK = `
@@ -23,25 +26,44 @@ const DECK = `
 
 describe("draft review keyboard shortcuts", () => {
   afterEach(() => {
+    vi.restoreAllMocks();
     document.body.innerHTML = "";
+  });
+
+  it("keeps with the left arrow, edits with E and sends only with Ctrl or Cmd and Enter", () => {
+    mount(DECK);
+
+    expect(decide("#send", KEEP)).toBe("keep");
+    expect(decide("#send", { key: "e" })).toBe("edit");
+    expect(decide("#send", SEND)).toBe("send");
+    for (const key of ["ArrowRight", "ArrowUp", "Enter", "s"]) expect(decide("#send", { key }), key).toBeNull();
+
+    vi.spyOn(navigator, "platform", "get").mockReturnValue("MacIntel");
+    expect(decide("#send", { key: "Enter", metaKey: true })).toBe("send");
+    expect(decide("#send", SEND)).toBeNull();
   });
 
   it("acts on a key pressed inside the review or with nothing focused", () => {
     mount(DECK);
 
-    expect(deckShortcutAllowed(press(document.querySelector("#send")))).toBe(true);
-    expect(deckShortcutAllowed(press(document.querySelector("#close")))).toBe(true);
-    expect(deckShortcutAllowed(press(null))).toBe(true);
+    for (const target of ["#send", "#close", null]) {
+      expect(decide(target, KEEP)).toBe("keep");
+      expect(decide(target, SEND)).toBe("send");
+    }
   });
 
-  it("stays out of the way while the user types, holds a key down or uses a modifier", () => {
+  it("stays out of the way while the user types, holds a key down or uses another modifier", () => {
     mount(DECK);
 
-    expect(deckShortcutAllowed(press(document.querySelector("#editor")))).toBe(false);
-    expect(deckShortcutAllowed(press(document.querySelector("#send"), { repeat: true }))).toBe(false);
-    for (const modifier of ["metaKey", "ctrlKey", "altKey", "shiftKey"] as const)
-      expect(deckShortcutAllowed(press(document.querySelector("#send"), { [modifier]: true }))).toBe(false);
-    expect(deckShortcutAllowed(press(document.querySelector("#send"), { isComposing: true }))).toBe(false);
+    for (const press of [KEEP, SEND]) {
+      expect(decide("#editor", press)).toBeNull();
+      expect(decide("#send", { ...press, repeat: true })).toBeNull();
+      expect(decide("#send", { ...press, isComposing: true })).toBeNull();
+      expect(decide("#send", { ...press, altKey: true })).toBeNull();
+      expect(decide("#send", { ...press, shiftKey: true })).toBeNull();
+      expect(decide("#send", { ...press, metaKey: true })).toBeNull();
+    }
+    expect(decide("#send", { ...KEEP, ctrlKey: true })).toBeNull();
   });
 
   it("never sends from a key pressed in the assistant panel or elsewhere on the page", () => {
@@ -49,9 +71,9 @@ describe("draft review keyboard shortcuts", () => {
       <div role="dialog" data-agent-surface="" data-state="open"><button id="assistant">Ask</button></div>
       <main><button id="page">Page</button></main>`);
 
-    expect(deckShortcutAllowed(press(document.querySelector("#assistant")))).toBe(false);
-    expect(deckShortcutAllowed(press(document.querySelector("#page")))).toBe(false);
-    expect(deckShortcutAllowed(press(document.querySelector("#send")))).toBe(true);
+    expect(decide("#assistant", SEND)).toBeNull();
+    expect(decide("#page", SEND)).toBeNull();
+    expect(decide("#send", SEND)).toBe("send");
   });
 
   it("waits while a confirmation, a menu or another dialog is open on top", () => {
@@ -61,17 +83,17 @@ describe("draft review keyboard shortcuts", () => {
       '<div role="dialog" data-state="open"></div>',
     ]) {
       mount(`${DECK}${layer}`);
-      expect(deckShortcutAllowed(press(document.querySelector("#send")))).toBe(false);
+      expect(decide("#send", SEND)).toBeNull();
     }
 
     mount(`${DECK}<div role="dialog" data-state="closed"></div>`);
-    expect(deckShortcutAllowed(press(document.querySelector("#send")))).toBe(true);
+    expect(decide("#send", SEND)).toBe("send");
   });
 
   it("does nothing when the review is not open", () => {
     mount("<main><button id='page'>Page</button></main>");
 
-    expect(deckShortcutAllowed(press(document.querySelector("#page")))).toBe(false);
-    expect(deckShortcutAllowed(press(null))).toBe(false);
+    expect(decide("#page", SEND)).toBeNull();
+    expect(decide(null, SEND)).toBeNull();
   });
 });

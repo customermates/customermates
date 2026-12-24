@@ -3809,7 +3809,7 @@
       "emptyBody": "Los borradores guardados por ti, por Mate o por tu propio agente de IA esperan aquí hasta que los envíes.",
       "emptyTitle": "No hay borradores pendientes",
       "from": "desde {account}",
-      "hint": "Desliza a la derecha o pulsa → para enviar. Desliza a la izquierda o pulsa ← para guardarlo para después. Pulsa E para editar.",
+      "hint": "Desliza a la derecha o pulsa {sendKeys} para enviar. Desliza a la izquierda o pulsa ← para guardarlo para después. Pulsa E para editar.",
       "keep": "Guardar",
       "loadFailed": "No se pudieron cargar tus borradores.",
       "newConversation": "Conversación nueva",

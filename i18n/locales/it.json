@@ -3809,7 +3809,7 @@
       "emptyBody": "Le bozze salvate da te, da Mate o dal tuo agente IA aspettano qui finché non le invii.",
       "emptyTitle": "Nessuna bozza in attesa",
       "from": "da {account}",
-      "hint": "Scorri a destra o premi → per inviare. Scorri a sinistra o premi ← per tenerla per dopo. Premi E per modificare.",
+      "hint": "Scorri a destra o premi {sendKeys} per inviare. Scorri a sinistra o premi ← per tenerla per dopo. Premi E per modificare.",
       "keep": "Tieni",
       "loadFailed": "Non è stato possibile caricare le bozze.",
       "newConversation": "Nuova conversazione",
