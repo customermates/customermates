@@ -55,6 +55,7 @@ import { getProviderIcon } from "@/ee/messaging/provider-icon";
 import { cn } from "@/core/utils/cn";
 import { highlightFocusTarget } from "@/components/focus/focus-target";
 import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
+import { useRootStore } from "@/core/stores/root-store.provider";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { upsertP13nAction } from "@/app/actions";
 import { CONFIGURE_GRAPH_P13N_ID } from "@/features/p13n/p13n-settings.schema";
@@ -608,6 +609,7 @@ function ConfigureGraphCanvas({
 }: Props) {
   const saved = layout && Object.keys(layout.positions).length ? layout.positions : null;
   const t = useTranslations();
+  const { appMode } = useRootStore();
   const { resolvedTheme } = useTheme();
   const locale = useLocale();
   const connectPrompt = accounts.state !== "unavailable";
@@ -820,9 +822,9 @@ function ConfigureGraphCanvas({
   const persistLayout = useCallback(
     async (next: ConfigureGraphLayout | null) => {
       onLayoutChange(next);
-      await saveGraphLayout(next);
+      if (appMode !== "demo") await saveGraphLayout(next);
     },
-    [onLayoutChange],
+    [appMode, onLayoutChange],
   );
   const keepLayout = () =>
     runUserAction(async () => {

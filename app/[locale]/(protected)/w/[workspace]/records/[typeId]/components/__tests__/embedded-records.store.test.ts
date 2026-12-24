@@ -75,13 +75,19 @@ const WORKSPACE_CHANGED = {
   error: { errors: [], digest: "CUSTOMERMATES_WORKSPACE_CHANGED" },
 };
 
-function createStore(onChanged = async () => {}) {
+function createStore(onChanged = async () => {}, appMode: RootStore["appMode"] = "self-hosted") {
   const presentation = embeddedPresentation(editor, id("lineItem"), {
     "system:createdAt": "Created at",
     "system:updatedAt": "Updated at",
     "system:assignedTo": "Assigned to",
   });
-  const store = new EmbeddedRecordsStore(root, presentation, id("lineItem.deal"), () => true, onChanged);
+  const store = new EmbeddedRecordsStore(
+    { ...root, appMode } as RootStore,
+    presentation,
+    id("lineItem.deal"),
+    () => true,
+    onChanged,
+  );
   store.setParent({ typeId: id("deal"), recordId: randomUUID() });
   return store;
 }
@@ -178,6 +184,14 @@ describe("sub-list columns", () => {
     });
     expect(store.columnChoice).toBeNull();
     expect(store.visibleColumns.map((column) => column.uid)).toEqual([...ownFields, serviceColumnId]);
+  });
+
+  it("keeps the choice in the shared demo without asking the server, which would refuse", async () => {
+    const store = createStore(undefined, "demo");
+    await store.refresh();
+    await store.setColumnChoice([id("lineItem.quantity")]);
+    expect(p13n.upsertP13nAction).not.toHaveBeenCalled();
+    expect(store.visibleColumns.map((column) => column.uid)).toEqual([id("lineItem.quantity")]);
   });
 
   it("rolls the choice back when it cannot be saved", async () => {

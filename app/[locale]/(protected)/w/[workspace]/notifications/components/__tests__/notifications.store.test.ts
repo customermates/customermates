@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { RootStore } from "@/core/stores/root.store";
 import type { NotificationDto, NotificationInbox } from "@/features/notifications/notification.schema";
 
 const harness = vi.hoisted(() => ({
@@ -38,8 +39,12 @@ function inbox(overrides: Partial<NotificationInbox> = {}): NotificationInbox {
   return { items: [NEWEST, MIDDLE], unreadCount: 1, nextBefore: MIDDLE.createdAt, ...overrides };
 }
 
+function createStore(appMode: RootStore["appMode"] = "self-hosted") {
+  return new NotificationsStore({ appMode } as RootStore);
+}
+
 function hydrated(overrides: Partial<NotificationInbox> = {}) {
-  const store = new NotificationsStore();
+  const store = createStore();
   store.hydrate(inbox(overrides));
   return store;
 }
@@ -53,9 +58,33 @@ afterEach(() => {
 });
 
 describe("NotificationsStore", () => {
-  it("marks read in the shared demo without asking the server, which would refuse", async () => {
+  it("keeps what was marked read in the shared demo when the server sends its page again", async () => {
+    const store = createStore("demo");
+    store.hydrate(inbox({ unreadCount: 3 }));
+    await store.markRead([NEWEST.id]);
+    harness.getNotificationsAction.mockResolvedValue({ ok: true, data: inbox({ unreadCount: 3 }) });
+
+    await store.refreshNewest();
+    expect(store.items[0].read).toBe(true);
+    expect(store.unreadCount).toBe(2);
+
+    await store.markAllRead();
+    await store.refreshUnreadCount();
+    expect(store.unreadCount).toBe(0);
+  });
+
+  it("asks the server on a self-hosted address that has demo in its name", async () => {
     vi.stubGlobal("window", { location: { hostname: "demo.customermates.test" } });
-    const store = hydrated({ unreadCount: 3 });
+    harness.markNotificationsReadAction.mockResolvedValue({ ok: true, data: { marked: 1 } });
+
+    await hydrated().markRead([NEWEST.id]);
+
+    expect(harness.markNotificationsReadAction).toHaveBeenCalledWith({ ids: [NEWEST.id] });
+  });
+
+  it("marks read in the shared demo without asking the server, which would refuse", async () => {
+    const store = createStore("demo");
+    store.hydrate(inbox({ unreadCount: 3 }));
 
     await store.markRead([NEWEST.id, MIDDLE.id]);
 
@@ -159,7 +188,7 @@ describe("NotificationsStore", () => {
   });
 
   it("reads only the unread count for the sidebar badge", async () => {
-    const store = new NotificationsStore();
+    const store = createStore();
     harness.getNotificationsAction.mockResolvedValue({ ok: true, data: inbox({ unreadCount: 7 }) });
 
     await store.refreshUnreadCount();
@@ -171,7 +200,7 @@ describe("NotificationsStore", () => {
   });
 
   it("counts as loaded once the bell panel fetched the newest page", async () => {
-    const store = new NotificationsStore();
+    const store = createStore();
     harness.getNotificationsAction.mockResolvedValue({ ok: true, data: inbox({ items: [NEWEST] }) });
     expect(store.hasLoaded).toBe(false);
 
