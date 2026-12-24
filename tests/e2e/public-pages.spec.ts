@@ -467,6 +467,38 @@ test.describe("page changes on the public site", () => {
       await visitor.close();
     }
   });
+
+  test("on a phone the page list of the docs closes on choosing, and back leads to where one was reading", async ({
+    browser,
+  }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      const column = page.locator("#scroll-container");
+      const list = page.locator('[data-mobile="true"]');
+      const title = page.getByRole("heading", { level: 1 });
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(publicPath("/docs/webhooks"));
+      const webhooks = await title.innerText();
+      await column.locator("h2").nth(6).scrollIntoViewIfNeeded();
+      const leftAt = await column.evaluate((element) => element.scrollTop);
+      expect(leftAt).toBeGreaterThan(1000);
+
+      await clickHydrated(page.locator("#sidebar-trigger"));
+      await list.locator(`a[href="${publicPath("/docs/mcp")}"]`).click();
+      await expect(page).toHaveURL(publicUrlPattern("/docs/mcp$"));
+      await expect(list).toHaveCount(0);
+      await expect(title).not.toHaveText(webhooks);
+      await expect(title).toBeInViewport({ ratio: 1 });
+
+      await page.goBack();
+      await expect(title).toHaveText(webhooks);
+      await expect.poll(() => column.evaluate((element) => element.scrollTop)).toBeCloseTo(leftAt, 0);
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
 });
 
 test.describe("documentation", () => {
