@@ -43,6 +43,7 @@ export const ENTRY_PAGE_MESSAGES = [
   "NavigationBar.pricing",
   "NavigationBar.public",
   "SignInForm",
+  "SignUpForm",
   "UserAvatar.home",
   "UserAvatar.signOut",
 ] as const;

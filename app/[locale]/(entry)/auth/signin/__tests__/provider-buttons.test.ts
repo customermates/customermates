@@ -31,10 +31,7 @@ vi.mock("next-intl", () => ({
 }));
 vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams() }));
 vi.mock("@/app/stores/entry-store.provider", () => ({
-  useEntryStore: () => ({ appMode: "self-hosted", signInStore: authStore }),
-}));
-vi.mock("@/core/stores/root-store.provider", () => ({
-  useRootStore: () => ({ appMode: "self-hosted", signUpStore: authStore }),
+  useEntryStore: () => ({ appMode: "self-hosted", signInStore: authStore, signUpStore: authStore }),
 }));
 vi.mock("@/components/shared/app-image", () => ({
   AppImage: ({ alt }: { alt: string }) => createElement("img", { alt, "data-provider-icon": "" }),
@@ -52,6 +49,8 @@ vi.mock("@/components/shared/alert", () => ({ Alert: passthrough }));
 vi.mock("@/components/shared/reveal", () => ({ Reveal: passthrough }));
 vi.mock("@/components/ui/separator", () => ({ Separator: () => null }));
 vi.mock("@/app/[locale]/(public)/auth/social-error-toast", () => ({ SocialErrorToast: () => null }));
+vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({}) }));
+vi.mock("../../../use-move-on-when-signed-in", () => ({ useMoveOnWhenSignedIn: () => undefined }));
 
 import { SignInForm } from "../sign-in-form";
 import { SignUpForm } from "../../signup/sign-up-form";

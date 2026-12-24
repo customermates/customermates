@@ -26,7 +26,7 @@ vi.mock("@/features/company/next/onboarding-intent", () => ({
   resolveOnboardingIntent: mocks.resolveOnboardingIntent,
 }));
 vi.mock("@/components/shared/centered-card-page", () => ({ CenteredCardPage: "centered-card-page" }));
-vi.mock("@/app/[locale]/(entry)/auth/signup/sign-up-form", () => ({ SignUpForm: "sign-up-form" }));
+vi.mock("../sign-up-form", () => ({ SignUpForm: "sign-up-form" }));
 
 import SignUpPage from "../page";
 

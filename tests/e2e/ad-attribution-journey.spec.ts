@@ -10,6 +10,7 @@ import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { changeProviderSubscription, deliverSubscriptionWebhook, startProviderSubscription } from "./lemonsqueezy";
 import { localE2eEnvironment } from "./local-environment";
 import { submitSignUpForm } from "./sign-up-form";
+import { switchTabAndReturn } from "./tabs";
 import { removeBrowserWorkspace } from "./workspace";
 import { clickHydrated, expectHydrated } from "./workspace-switching";
 
@@ -405,6 +406,9 @@ test("the campaign of an ad visit survives Pricing, a language change and the si
       await clickHydrated(page.locator('main a[href^="/en/auth/signup?"]'));
       await expect(page).toHaveURL(/\/en\/auth\/signup\?/);
       expect(campaign()).toEqual(utm);
+      await expectHydrated(page.locator("#email"));
+      // Coming back to this tab must not turn the signup page itself into the page the visitor came from.
+      await switchTabAndReturn(page);
       await submitSignUpForm(page, {
         email: visitor.email,
         password: "Ad-Visitor-Passw0rd!26",

@@ -49,6 +49,7 @@ export const domTestFiles = [
   "app/[locale]/(entry)/__tests__/waiting-tab.dom.test.tsx",
   "app/[locale]/(entry)/auth/signin/__tests__/auth-method-tabs.dom.test.tsx",
   "app/[locale]/(entry)/auth/signin/__tests__/sign-in-links.dom.test.tsx",
+  "app/[locale]/(entry)/auth/signup/__tests__/sign-up-next-page.dom.test.tsx",
   "app/[locale]/(static)/contact/__tests__/contact-form.test.ts",
   "app/[locale]/(static)/docs/components/__tests__/docs-topbar.dom.test.ts",
   "app/[locale]/(static)/components/__tests__/homepage-viewport-video.dom.test.tsx",

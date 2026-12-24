@@ -123,6 +123,38 @@ describe("SignUpStore social continuation", () => {
   });
 });
 
+describe("SignUpStore password sign-up", () => {
+  it("stays busy while the page for the code opens", async () => {
+    authActions.signUpWithEmailAction.mockImplementation(() => Promise.resolve().then(() => redirect("/en/next")));
+    const store = new SignUpStore(rootStore);
+
+    await store.onSubmit();
+
+    expect(store.isLoading).toBe(true);
+  });
+
+  it("takes another try after a mistake", async () => {
+    const error = { errors: [], properties: { email: { errors: ["Invalid email"] } } };
+    authActions.signUpWithEmailAction.mockResolvedValue({ ok: false, error });
+    const store = new SignUpStore(rootStore);
+
+    await store.onSubmit();
+
+    expect(store.error).toEqual(error);
+    expect(store.isLoading).toBe(false);
+  });
+
+  it("takes another try after the line broke off, and says so", async () => {
+    const lineBroke = new TypeError("Failed to fetch");
+    authActions.signUpWithEmailAction.mockRejectedValue(lineBroke);
+    const store = new SignUpStore(rootStore);
+
+    await expect(store.onSubmit()).rejects.toBe(lineBroke);
+
+    expect(store.isLoading).toBe(false);
+  });
+});
+
 describe("SignUpStore signup journey", () => {
   const journey = {
     job: "followup" as const,

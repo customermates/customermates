@@ -4,7 +4,8 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
 
-import { SignUpForm } from "@/app/[locale]/(entry)/auth/signup/sign-up-form";
+import { SignUpForm } from "./sign-up-form";
+
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { requireUnauthenticated } from "@/features/auth/next/require";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
@@ -15,6 +16,8 @@ import { resolveOnboardingIntent } from "@/features/company/next/onboarding-inte
 import { buildLocalePath } from "@/i18n/locale-paths";
 import { signupRequestFromRequest } from "@/features/acquisition/signup-source";
 import { env } from "@/env";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;

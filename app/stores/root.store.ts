@@ -53,7 +53,6 @@ import { SubscriptionExpiredStore } from "@/app/[locale]/(protected)/w/[workspac
 import { ForgotPasswordStore } from "@/app/[locale]/(public)/auth/forgot-password/forgot-password.store";
 import { McpConsentStore } from "@/app/[locale]/(public)/auth/mcp-consent/mcp-consent.store";
 import { ResetPasswordStore } from "@/app/[locale]/(public)/auth/reset-password/reset-password.store";
-import { SignUpStore } from "@/app/[locale]/(entry)/auth/signup/sign-up.store";
 import { GlobalSearchModalStore } from "@/app/components/command-palette/global-search-modal.store";
 import { LayoutStore } from "@/components/layout/layout.store";
 import { DeleteConfirmationModalStore } from "@/components/modal/delete-confirmation-modal.store";
@@ -142,7 +141,6 @@ export class RootStore {
   private _workspaceSetupStore?: WorkspaceSetupStore;
   private _resetPasswordStore?: ResetPasswordStore;
   private _wikiPageStore?: WikiPageStore;
-  private _signUpStore?: SignUpStore;
   private _subscriptionStore?: SubscriptionStore;
   private _subscriptionExpiredStore?: SubscriptionExpiredStore;
   private _legalUpdateStore?: LegalUpdateStore;
@@ -324,10 +322,6 @@ export class RootStore {
 
   get agentUiControlStore() {
     return (this._agentUiControlStore ??= new AgentUiControlStore(this));
-  }
-
-  get signUpStore() {
-    return (this._signUpStore ??= new SignUpStore(this));
   }
 
   get sidebarLayoutStore() {

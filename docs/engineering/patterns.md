@@ -60,7 +60,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | A click that starts work goes through `runUserAction`, so a failure is always seen. | `core/errors/report-application-error.ts` | `user-action-boundary` |
 | After a server action the app leaves a page through `leavePage` or `reloadPage`, never through `window.location`. The browser cuts off what is still on its way, and while the next page is coming that is no error. Only the public form keeps `window.location`: its answer carries no page, and "back" has to show that it was sent. | `core/browser/leaving-page.ts` | `leaving-a-page` |
 | A public page ships no Zod, no database code and only the texts it uses. Of the public pages only the docs ship a store library, for their sidebar. | `i18n/message-scopes.ts` | `marketing-client-graph`, `message-scopes` |
-| The sign-in page has a small store of its own and only its own texts. | `app/stores/entry.store.ts` | `entry-client-graph`, `message-scopes` |
+| The sign-in and the sign-up page share a small store and get only their own texts. | `app/stores/entry.store.ts` | `entry-client-graph`, `message-scopes` |
 | A page that mounts neither the app shell nor a shell of the public pages hands out its own texts in its layout. | `app/[locale]/(protected)/connect-agent/layout.tsx` | `message-scopes` |
 | Work that can wait until a page is loaded and quiet goes through `whenPageRests`. The function it returns calls the work off when the component leaves. | `core/utils/when-page-rests.ts` | review |
 | Loading, empty, filtered empty and error are one switch over a named page state. The skeleton has the shape of the page. | `components/page-state/page-state.tsx` | `page-state-contract` |

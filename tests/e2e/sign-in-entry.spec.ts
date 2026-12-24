@@ -111,6 +111,19 @@ async function holdLoadEvent(page: Page) {
   return release;
 }
 
+async function expectFetchedAfterLoading(page: Page, nextPage: string) {
+  const fetches = () =>
+    page.evaluate((path) => {
+      const [{ loadEventStart }] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+      return performance
+        .getEntriesByType("resource")
+        .filter(({ name }) => new URL(name).pathname.endsWith(path))
+        .map(({ startTime }) => (loadEventStart > 0 && startTime >= loadEventStart ? "afterwards" : "too early"));
+    }, nextPage);
+  await expect.poll(fetches).toContain("afterwards");
+  expect(await fetches()).not.toContain("too early");
+}
+
 test("the sign-in page loads first, and then the sign-up page behind its link", async ({ browser }, testInfo) => {
   test.skip(e2eAppMode() === "demo", "Demo mode has no sign-up");
   const visitor = await anonymous(browser, testInfo);
@@ -122,20 +135,28 @@ test("the sign-in page loads first, and then the sign-up page behind its link", 
     expect(await page.evaluate(() => document.readyState)).not.toBe("complete");
     finishLoading();
 
-    const signUpFetches = () =>
-      page.evaluate(() => {
-        const [{ loadEventStart }] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
-        return performance
-          .getEntriesByType("resource")
-          .filter(({ name }) => new URL(name).pathname.endsWith("/auth/signup"))
-          .map(({ startTime }) => (loadEventStart > 0 && startTime >= loadEventStart ? "afterwards" : "too early"));
-      });
-    await expect.poll(signUpFetches).toContain("afterwards");
-    expect(await signUpFetches()).not.toContain("too early");
-
+    await expectFetchedAfterLoading(page, "/auth/signup");
     await page.locator('form a[href$="/auth/signup"]').click();
     await expect(page).toHaveURL(publicUrlPattern("/auth/signup$"));
     await expect(page.locator("#email")).toBeVisible();
+    expect(visitor.errors).toEqual([]);
+  } finally {
+    await visitor.close();
+  }
+});
+
+test("the sign-up page loads first, and then the page for the code that follows it", async ({ browser }, testInfo) => {
+  test.skip(e2eAppMode() === "demo", "Demo mode has no sign-up");
+  const visitor = await anonymous(browser, testInfo);
+  try {
+    const { page } = visitor;
+    const finishLoading = await holdLoadEvent(page);
+    await page.goto(publicPath("/auth/signup"), { waitUntil: "commit" });
+    await expectHydrated(page.locator("#email"));
+    expect(await page.evaluate(() => document.readyState)).not.toBe("complete");
+    finishLoading();
+
+    await expectFetchedAfterLoading(page, "/auth/verify-email");
     expect(visitor.errors).toEqual([]);
   } finally {
     await visitor.close();
@@ -269,6 +290,48 @@ for (const { waitsWith, address, goesOnTo, shows } of WAITING_TABS) {
     }
   });
 }
+
+test("the link of a new account takes the waiting sign-up page along, and a form opened after that keeps what is typed", async ({
+  browser,
+  database,
+}, testInfo) => {
+  cloudOnly("Only the cloud server of the browser tests keeps the mails it sends");
+  const { magicLink, tabs } = englishMessages.AuthMethods;
+  const email = `waiting-tab-${randomUUID()}@onboarding.test`;
+  const visitor = await anonymous(browser, testInfo);
+  try {
+    const { page } = visitor;
+    const address = page.locator("#email");
+    await page.goto(publicPath("/auth/signup"));
+    await clickHydrated(page.getByRole("tab", { name: tabs.magicLink, exact: true }));
+    await address.fill(email);
+    await page.getByRole("button", { name: magicLink.signUpCta, exact: true }).click();
+    await expect(page.locator("[data-email-sent]")).toBeVisible();
+
+    const tabFromTheMail = await page.context().newPage();
+    await tabFromTheMail.goto(await linkFromMail(email, englishMessages.MagicLinkEmail.subject));
+    await expect(tabFromTheMail).toHaveURL(publicUrlPattern("/onboarding$"));
+    await switchTabAndReturn(page);
+    await expect(page).toHaveURL(publicUrlPattern("/onboarding$"));
+    await expect(
+      page.getByRole("group", { name: englishMessages.OnboardingChoice.optionsLabel, exact: true }),
+    ).toBeVisible();
+
+    const anotherAccount = `another-account-${randomUUID()}@onboarding.test`;
+    await page.goto(publicPath("/auth/signin"));
+    await clickHydrated(page.getByRole("tab", { name: tabs.password, exact: true }));
+    await address.fill(anotherAccount);
+    await switchTabAndReturn(page);
+    await page.locator("#password").fill(strongPassword());
+    await page.getByRole("button", { name: englishMessages.SignInForm.signInCta, exact: true }).click();
+    await expect(page.getByText(englishMessages.Common.errors.invalidCredentials, { exact: true })).toBeVisible();
+    await expect(address).toHaveValue(anotherAccount);
+    expect(visitor.errors).toEqual([]);
+  } finally {
+    await visitor.close();
+    await database.query('DELETE FROM "AuthUser" WHERE email=$1', [email]);
+  }
+});
 
 test("on a phone in German the sign-in page names a mistake, and the link from the mail signs in once", async ({
   browser,

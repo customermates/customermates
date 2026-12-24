@@ -23,7 +23,7 @@ vi.mock("@/components/shared/unexpected-error-toaster", () => ({ UnexpectedError
 vi.mock("@/components/ui/sonner", () => ({ Toaster: () => null }));
 vi.mock("@/i18n/navigation", () => ({
   usePathname: () => "/auth/signin",
-  useRouter: () => ({ push: vi.fn() }),
+  useRouter: () => ({ prefetch: vi.fn(), push: vi.fn() }),
   IntlLink: ({ children }: { children: ReactNode }) => children,
 }));
 vi.mock("next-intl", () => {
@@ -40,6 +40,7 @@ import { EntryStoreProvider, useEntryStore } from "@/app/stores/entry-store.prov
 import { expiredSessionHintCookie, sessionHintCookie } from "@/features/auth/session-hint";
 
 import { SignInEntryForm } from "../auth/signin/sign-in-entry-form";
+import { SignUpForm } from "../auth/signup/sign-up-form";
 import { EntryShell } from "../entry-shell";
 
 const NO_PROVIDERS = { google: false, microsoft: false };
@@ -70,6 +71,10 @@ async function open(form: ReactNode) {
 async function openSignIn(entry: SignInEntry = {}) {
   resolveSignInEntryAction.mockResolvedValue(entry);
   await open(<SignInEntryForm socialProviders={NO_PROVIDERS} />);
+}
+
+async function openSignUp(invitationIntent?: string) {
+  await open(<SignUpForm invitationIntent={invitationIntent} socialProviders={NO_PROVIDERS} />);
 }
 
 function switchTo(state: DocumentVisibilityState) {
@@ -144,10 +149,26 @@ describe("a tab that waits with the sign-in form", () => {
   });
 });
 
+describe("a tab that waits with the sign-up form", () => {
+  it.each([
+    ["the setup of the new account", undefined, "/onboarding"],
+    ["the invitation", "signed.intent", "/auth/invitation?intent=signed.intent"],
+  ])("goes on to %s once somebody has signed in in another tab", async (_, invitationIntent, destination) => {
+    await openSignUp(invitationIntent);
+
+    comeBack({ signedIn: true });
+
+    expect(page.leavePage).toHaveBeenCalledExactlyOnceWith(destination, { replace: true });
+  });
+});
+
 describe("a form that a visitor opens while signed in, to use another account", () => {
-  it("keeps what is typed into the sign-in form each time they come back to the tab", async () => {
+  it.each([
+    ["sign-in", openSignIn],
+    ["sign-up", openSignUp],
+  ])("keeps what is typed into the %s form each time they come back to the tab", async (_, openForm) => {
     document.cookie = sessionHintCookie();
-    await openSignIn();
+    await openForm();
 
     comeBack({ signedIn: true });
     comeBack({ signedIn: true });

@@ -4,9 +4,12 @@ import { useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
 
+import { useMoveOnWhenSignedIn } from "../../use-move-on-when-signed-in";
 import { AuthMethodActions, AuthMethodTabs } from "../signin/auth-method-tabs";
+import { usePageRests } from "../signin/use-page-rests";
 
 import { SocialErrorToast } from "@/app/[locale]/(public)/auth/social-error-toast";
+import { useEntryStore } from "@/app/stores/entry-store.provider";
 import { CONSENT_KEEP_CLEAR } from "@/components/acquisition/consent-keep-clear";
 import { usePathWithVisitCampaign } from "@/components/acquisition/visit-campaign";
 import { AppLink } from "@/components/shared/app-link";
@@ -14,7 +17,6 @@ import { LEGAL_DOCUMENT_LINKS } from "@/components/shared/legal-document-links";
 import { AppForm } from "@/components/forms/form-context";
 import { FormInput } from "@/components/forms/form-input";
 import { PasswordInput } from "@/components/forms/password-input";
-import { useRootStore } from "@/core/stores/root-store.provider";
 import { Alert } from "@/components/shared/alert";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
@@ -23,6 +25,7 @@ import { CardHeroHeader } from "@/components/card/card-hero-header";
 import { Reveal } from "@/components/shared/reveal";
 import { pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
+import { useRouter } from "@/i18n/navigation";
 import type { SignupRequest } from "@/features/acquisition/signup-source";
 
 type Props = {
@@ -34,7 +37,9 @@ type Props = {
 
 const SignUpFormContent = observer(({ invitationIntent, inviterName, socialProviders, workspaceName }: Props) => {
   const t = useTranslations();
-  const { signUpStore, appMode } = useRootStore();
+  const router = useRouter();
+  const { signUpStore, appMode } = useEntryStore();
+  const pageRests = usePageRests();
   useState(() => {
     signUpStore.onInitOrRefresh({ onboardingIntent: invitationIntent });
     signUpStore.setWithUnsavedChangesGuard(false);
@@ -50,6 +55,12 @@ const SignUpFormContent = observer(({ invitationIntent, inviterName, socialProvi
     if (signUpStore.form.onboardingIntent !== invitationIntent)
       signUpStore.onInitOrRefresh({ onboardingIntent: invitationIntent });
   }, [invitationIntent, signUpStore]);
+
+  useEffect(() => {
+    if (pageRests) router.prefetch("/auth/verify-email");
+  }, [pageRests, router]);
+
+  useMoveOnWhenSignedIn(signUpStore);
 
   return (
     <AppForm store={signUpStore}>
@@ -133,7 +144,7 @@ const SignUpFormContent = observer(({ invitationIntent, inviterName, socialProvi
 });
 
 function SignUpFormWithJourney({ signupJourney, ...props }: Props & { signupJourney?: SignupRequest }) {
-  const { signUpStore } = useRootStore();
+  const { signUpStore } = useEntryStore();
   useState(() => {
     if (signupJourney) signUpStore.setSignupJourney(signupJourney);
   });

@@ -50,7 +50,7 @@ export class SignUpStore extends BaseFormStore<EmailSignUpData> {
     this.showPassword = !this.showPassword;
   };
 
-  private get destination(): string {
+  get destination(): string {
     return this.form.onboardingIntent
       ? pathWithOnboardingIntent("/auth/invitation", this.form.onboardingIntent)
       : "/onboarding";
@@ -79,6 +79,7 @@ export class SignUpStore extends BaseFormStore<EmailSignUpData> {
     event?.preventDefault();
     if (this.methods.method === "magicLink") return this.requestMagicLink();
     this.setIsLoading(true);
+    let isNavigating = false;
 
     try {
       const journey = this.journeyForAction;
@@ -87,8 +88,11 @@ export class SignUpStore extends BaseFormStore<EmailSignUpData> {
         : await signUpWithEmailAction(toJS(this.form));
 
       if (!res.ok) this.setError(res.error);
+    } catch (error) {
+      if (!isRedirectError(error)) throw error;
+      isNavigating = true;
     } finally {
-      this.setIsLoading(false);
+      if (!isNavigating) this.setIsLoading(false);
     }
   };
 
