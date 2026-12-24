@@ -1,6 +1,5 @@
 import { randomUUID } from "node:crypto";
 
-import ExcelJS from "exceljs";
 import { afterAll, describe, expect, it, vi } from "vitest";
 
 import type { RecordRef } from "@/features/records/record-model.schema";
@@ -37,7 +36,6 @@ const { GetRecordInteractor } = await import("@/features/records/get-record.inte
 const { RecordQuerySchema } = await import("@/features/records/record-query.schema");
 const { ImportRecordsInteractor } = await import("@/features/data-transfer/import/import-records.interactor");
 const { ImportSpreadsheetInteractor } = await import("../import-spreadsheet.interactor");
-const { readSpreadsheet } = await import("../read-spreadsheet");
 const { ImportSpreadsheetSchema } = await import("../spreadsheet.schema");
 const { spreadsheetRecordId } = await import("../spreadsheet-conversion");
 const { createCrmPreset, presetId } = await import("@/features/records/crm-preset");
@@ -110,18 +108,14 @@ async function fixture(useAliasForName = false) {
   return { id, run, spreadsheet, list, record };
 }
 
-async function table(bytes: Uint8Array): Promise<SpreadsheetTable> {
-  const result = await readSpreadsheet(bytes);
-  if (!result.ok) throw new Error(result.code);
-  return result.table;
+function table(headers: string[], ...rows: Array<Array<string | null>>): SpreadsheetTable {
+  return { sheetName: "Sheet", headers, rows: rows.map((cells, index) => ({ rowNumber: index + 2, cells })) };
 }
 
 describeDatabase("ImportSpreadsheetInteractor", () => {
   it("matches imported relationships using the configured display name instead of the original Name field", async () => {
     const f = await fixture(true);
-    const organizations = await table(
-      new TextEncoder().encode("Name,Alias\nOriginal legal name,Matching display name\n"),
-    );
+    const organizations = table(["Name", "Alias"], ["Original legal name", "Matching display name"]);
     const created = await f.run(() =>
       f.spreadsheet.invoke(
         ImportSpreadsheetSchema.parse({
@@ -139,7 +133,7 @@ describeDatabase("ImportSpreadsheetInteractor", () => {
       ),
     );
     expect(created.ok, JSON.stringify(created)).toBe(true);
-    const contacts = await table(new TextEncoder().encode("First,Company\nAlice,Matching display name\n"));
+    const contacts = table(["First", "Company"], ["Alice", "Matching display name"]);
     const imported = await f.run(() =>
       f.spreadsheet.invoke(
         ImportSpreadsheetSchema.parse({
@@ -170,8 +164,11 @@ describeDatabase("ImportSpreadsheetInteractor", () => {
 
   it("imports a converted sheet into a preset workspace through the record importer", async () => {
     const f = await fixture();
-    const organizations = await table(
-      new TextEncoder().encode("Firma;Notizen\nAlpha GmbH;Erster Kontakt\nBeta AG;\n;nur Notiz\n"),
+    const organizations = table(
+      ["Firma", "Notizen"],
+      ["Alpha GmbH", "Erster Kontakt"],
+      ["Beta AG", null],
+      [null, "nur Notiz"],
     );
     const organizationKey = randomUUID();
     const organizationImport = ImportSpreadsheetSchema.parse({
@@ -214,13 +211,12 @@ describeDatabase("ImportSpreadsheetInteractor", () => {
     );
     expect([...names.keys()].sort()).toEqual(["Alpha GmbH", "Beta AG"]);
 
-    const workbook = new ExcelJS.Workbook();
-    const sheet = workbook.addWorksheet("Kontakte");
-    sheet.addRow(["Vorname", "Nachname", "E-Mail", "Firma"]);
-    sheet.addRow(["Ada", "Lovelace", "ada@example.test", "Alpha GmbH; Beta AG"]);
-    sheet.addRow(["Grace", "Hopper", null, "Gamma"]);
-    sheet.addRow(["Alan", "Turing", "n/a", null]);
-    const contacts = await table(new Uint8Array(await workbook.xlsx.writeBuffer()));
+    const contacts = table(
+      ["Vorname", "Nachname", "E-Mail", "Firma"],
+      ["Ada", "Lovelace", "ada@example.test", "Alpha GmbH; Beta AG"],
+      ["Grace", "Hopper", null, "Gamma"],
+      ["Alan", "Turing", "n/a", null],
+    );
     const result = await f.run(() =>
       f.spreadsheet.invoke(
         ImportSpreadsheetSchema.parse({
@@ -273,7 +269,7 @@ describeDatabase("ImportSpreadsheetInteractor", () => {
 
   it("splits a full-name column so the contact's formula name reads the whole name", async () => {
     const f = await fixture();
-    const people = await table(new TextEncoder().encode("Name\nAda Lovelace\nUrsula von der Leyen\nCher\n"));
+    const people = table(["Name"], ["Ada Lovelace"], ["Ursula von der Leyen"], ["Cher"]);
     const result = await f.run(() =>
       f.spreadsheet.invoke(
         ImportSpreadsheetSchema.parse({

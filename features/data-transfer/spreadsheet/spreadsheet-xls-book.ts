@@ -2,7 +2,7 @@ import * as XLSX from "xlsx";
 
 import { isLegacyWorkbook } from "./spreadsheet-signature";
 
-export type XlsBook = { sheetNames: string[]; hidden: (name: string) => boolean; rows: (name: string) => unknown[][] };
+export type XlsBook = { sheetNames: string[]; rows: (name: string) => unknown[][] };
 
 export function readXlsBook(bytes: Uint8Array): XlsBook | null {
   let book: XLSX.WorkBook;
@@ -14,7 +14,6 @@ export function readXlsBook(bytes: Uint8Array): XlsBook | null {
   }
   return {
     sheetNames: book.SheetNames,
-    hidden: (name) => Boolean(book.Workbook?.Sheets?.[book.SheetNames.indexOf(name)]?.Hidden),
     rows: (name) => {
       const sheet = book.Sheets[name];
       if (!sheet) return [];
