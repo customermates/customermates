@@ -5532,6 +5532,7 @@
       "missing": {
         "average": "Elige qué valor promediar.",
         "input": "Elige un valor para empezar.",
+        "linked": "Usa un valor de un registro vinculado o elige otra forma de actualizar.",
         "max": "Elige de qué valor tomar el mayor.",
         "min": "Elige de qué valor tomar el menor.",
         "mismatch": "Estos valores no encajan.",
@@ -5576,6 +5577,7 @@
         "savedOnRequest": "Se guarda cuando alguien lo pide.",
         "savedWhenChanged": "Se guarda cuando cambia {field}.",
         "savedWhenChangedTo": "Se guarda cuando {field} cambia a {value}.",
+        "savedWhenLinked": "Se guarda al elegir un registro vinculado y se mantiene hasta que se elige otro.",
         "sum": "{field} suma {value} de todos los {list} vinculados.",
         "throughList": "{list} de {via}",
         "typeOver": "Se puede escribir encima."
@@ -5619,7 +5621,8 @@
         "create": "Se guarda al crear el registro",
         "explicit": "Se guarda bajo petición",
         "live": "Siempre actualizado",
-        "whenChanged": "Se guarda cuando cambia un campo"
+        "whenChanged": "Se guarda cuando cambia un campo",
+        "whenLinked": "Se guarda al elegir un registro vinculado"
       },
       "updates": "Actualización"
     },
@@ -6165,7 +6168,8 @@
       "savedOnCreate": "Se guarda al crear {list}",
       "savedOnRequest": "Se guarda bajo petición",
       "savedWhenChanged": "Se guarda cuando cambia {field}",
-      "savedWhenChangedTo": "Se guarda cuando {field} cambia a {value}"
+      "savedWhenChangedTo": "Se guarda cuando {field} cambia a {value}",
+      "savedWhenLinked": "Se guarda al elegir un registro vinculado"
     },
     "valueType": "Tipo de valor",
     "yes": "Sí"

@@ -345,9 +345,16 @@ export class ImportRecordsInteractor extends AuthenticatedInteractor<ImportMarke
             existing.some((target) => target.typeId === link.target.typeId && target.recordId === link.target.recordId)
           )
             continue;
-          writes.push(
-            await writer.apply({ action: "link", ...link }, model, policy, undefined, { skipCalculations: true }),
-          );
+          const write = await writer.apply({ action: "link", ...link }, model, policy, undefined, {
+            skipCalculations: true,
+          });
+          writes.push({
+            ...write,
+            captures: write.captures.map(({ ref, fieldIds }) => {
+              const assigned = new Set(assignments.get(recordKey(ref))?.map(({ fieldId }) => fieldId));
+              return { ref, fieldIds: fieldIds.filter((fieldId) => !assigned.has(fieldId)) };
+            }),
+          });
           linked += 1;
         }
         let unlinked = 0;

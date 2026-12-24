@@ -28,6 +28,7 @@ import { parseMarkdownToJSON, serializeJSONToMarkdown } from "@/components/edito
 import { normalizeRecordScalar, sameRecordResult } from "./record-value-normalization";
 import { valueResult } from "./calculation";
 import { decodeRecordValue } from "./record-storage";
+import { expressionOwnLinks } from "./record-model-validation";
 import type { CalculationLinkChange, RecordCalculationService } from "./record-calculation.service";
 import { SYNCHRONOUS_RECORD_LIMIT } from "./record-calculation.service";
 import { recordReferenceKey } from "./record-reference-key";
@@ -472,6 +473,8 @@ export class RecordWriteService {
     const links: CalculationLinkChange[] = [];
     const changedFields = new Set<string>();
     const captures = new Map<string, Set<string>>();
+    const assigned = new Map<string, Set<string>>();
+    const unlinked = new Set<string>();
     const deleted = new Set<string>();
     const fresh = new Set<string>();
     const addressIssues: FieldAddressIssues[] = [];
@@ -517,6 +520,22 @@ export class RecordWriteService {
       if (!policy.allowed(ref.typeId, action)) reject(CustomErrorCode.permissionDenied, "authorization");
       return row;
     };
+    const captureLinked = (ref: RecordRef, relationId: string, direction: "outgoing" | "incoming") => {
+      const key = recordReferenceKey(ref);
+      for (const field of fields.values()) {
+        if (
+          field.typeId !== ref.typeId ||
+          field.behavior.kind !== "snapshot" ||
+          field.behavior.capture !== "whenLinked" ||
+          assigned.get(key)?.has(field.id) ||
+          !expressionOwnLinks(field.behavior.expression).some(
+            (own) => own.relationId === relationId && own.direction === direction,
+          )
+        )
+          continue;
+        captures.set(key, (captures.get(key) ?? new Set<string>()).add(field.id));
+      }
+    };
     const link = async (relationId: string, source: RecordRef, target: RecordRef, remove = false) => {
       const relation = model.relationships.find((candidate) => candidate.id === relationId && !candidate.archived);
       if (!relation || relation.sourceTypeId !== source.typeId || relation.targetTypeId !== target.typeId)
@@ -531,10 +550,12 @@ export class RecordWriteService {
       }
       const existing = await this.records.linkedRecordsCompanyWide(source, relationId, "outgoing", limit + 1);
       const contains = existing.some((ref) => recordReferenceKey(ref) === recordReferenceKey(target));
+      const linkKey = [relationId, recordReferenceKey(source), recordReferenceKey(target)].join(":");
       if (remove) {
         if (contains) {
           await this.records.unlink(relationId, source, target);
           links.push({ relationId, source, target });
+          unlinked.add(linkKey);
         }
       } else if (!contains) {
         if (relation.sourceCardinality === "one" && existing.length)
@@ -546,6 +567,10 @@ export class RecordWriteService {
           reject(CustomErrorCode.recordRelationConflict, "conflict");
         await this.records.link(relationId, source, target);
         links.push({ relationId, source, target });
+        if (!unlinked.has(linkKey)) {
+          captureLinked(source, relationId, "outgoing");
+          captureLinked(target, relationId, "incoming");
+        }
       }
       addSeed(source, false);
       addSeed(target, false);
@@ -624,7 +649,7 @@ export class RecordWriteService {
       const capture = new Set<string>();
       for (const field of fields.values()) {
         if (field.typeId !== ref.typeId || field.behavior.kind !== "snapshot" || supplied.has(field.id)) continue;
-        if (create && field.behavior.capture === "create") capture.add(field.id);
+        if (create && ["create", "whenLinked"].includes(field.behavior.capture)) capture.add(field.id);
         if (
           field.behavior.capture === "whenChanged" &&
           field.behavior.triggerFieldId &&
@@ -646,6 +671,7 @@ export class RecordWriteService {
         }
       }
       captures.set(recordReferenceKey(ref), capture);
+      assigned.set(recordReferenceKey(ref), new Set(supplied.keys()));
     };
 
     if (mutation.action === "create") {

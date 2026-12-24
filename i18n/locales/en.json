@@ -5532,6 +5532,7 @@
       "missing": {
         "average": "Pick which value to average.",
         "input": "Pick a value to start with.",
+        "linked": "Use a value from a linked record, or pick another way to update.",
         "max": "Pick which value to find the largest of.",
         "min": "Pick which value to find the smallest of.",
         "mismatch": "These values don't fit together.",
@@ -5576,6 +5577,7 @@
         "savedOnRequest": "It is saved when someone asks for it.",
         "savedWhenChanged": "It is saved when {field} changes.",
         "savedWhenChangedTo": "It is saved when {field} changes to {value}.",
+        "savedWhenLinked": "It is saved when a linked record is chosen and stays until another one is chosen.",
         "sum": "{field} adds up the {value} of all linked {list}.",
         "throughList": "{list} of the {via}",
         "typeOver": "People can type over it."
@@ -5619,7 +5621,8 @@
         "create": "Saved when the record is created",
         "explicit": "Saved on request",
         "live": "Always up to date",
-        "whenChanged": "Saved when a field changes"
+        "whenChanged": "Saved when a field changes",
+        "whenLinked": "Saved when a linked record is chosen"
       },
       "updates": "Updates"
     },
@@ -6165,7 +6168,8 @@
       "savedOnCreate": "Saved when the {list} is created",
       "savedOnRequest": "Saved on request",
       "savedWhenChanged": "Saved when {field} changes",
-      "savedWhenChangedTo": "Saved when {field} changes to {value}"
+      "savedWhenChangedTo": "Saved when {field} changes to {value}",
+      "savedWhenLinked": "Saved when a linked record is chosen"
     },
     "valueType": "Value type",
     "yes": "Yes"
