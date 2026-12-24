@@ -973,7 +973,7 @@
       "description": "The agent hosted by Customermates. Its runs use your workspace's AI credits.",
       "notInPlan": "Your plan does not include Mate yet.",
       "ready": "Mate is ready for the agent steps of your automations.",
-      "seePlans": "See plans",
+      "seePlans": "View plans",
       "selfHosted": "Mate runs in the Customermates cloud, so it is not part of a self-hosted instance.",
       "usage": "Plan and credits"
     },
@@ -1609,8 +1609,8 @@
       "menu": "Actions for the booking with {name}",
       "noSlots": "This page has no other free times.",
       "reschedule": "Reschedule",
-      "rescheduleConfirm": "Move booking",
-      "rescheduled": "Booking moved. {name} gets an email.",
+      "rescheduleConfirm": "Reschedule booking",
+      "rescheduled": "Booking rescheduled. {name} gets an email.",
       "rescheduleTitle": "New time for {name}"
     },
     "hostNotice": {
@@ -1618,7 +1618,7 @@
       "bookedTitle": "{name} booked a meeting",
       "cancelledTitle": "{name} cancelled a meeting",
       "reason": "Reason: {reason}",
-      "rescheduledTitle": "{name} moved a meeting"
+      "rescheduledTitle": "{name} rescheduled a meeting"
     },
     "minutes": "{minutes} min",
     "new": "New booking page",
@@ -1847,7 +1847,7 @@
       "save": "Save",
       "showLess": "Show less",
       "showMore": "Show more",
-      "signIn": "Login",
+      "signIn": "Sign in",
       "startTrial": "Start free trial",
       "startTrialShort": "Try free"
     },
@@ -5306,7 +5306,7 @@
         "share": "Share them with a link like this one"
       },
       "body": "Create a Customermates workspace to download {count, plural, =0 {lists like this one} one {this record} other {these # records}} as Excel or JSON.",
-      "cta": "Start trial",
+      "cta": "Start free trial",
       "label": "Export",
       "title": "Download this list"
     },

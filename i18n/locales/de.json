@@ -1834,7 +1834,7 @@
       "copy": "In die Zwischenablage kopieren",
       "delete": "Löschen",
       "discard": "Verwerfen",
-      "expand": "Aufklappen",
+      "expand": "Ausklappen",
       "jumpToLatest": "Zu den neuesten Nachrichten",
       "loadMore": "Mehr laden",
       "moreActions": "Weitere Aktionen",
@@ -1847,7 +1847,7 @@
       "save": "Speichern",
       "showLess": "Weniger anzeigen",
       "showMore": "Mehr anzeigen",
-      "signIn": "Login",
+      "signIn": "Anmelden",
       "startTrial": "Kostenlos testen",
       "startTrialShort": "Testen"
     },
@@ -1994,7 +1994,7 @@
       "bookingHostWithoutCalendar": "Dieses Mitglied hat keinen verbundenen Kalender und kann nicht Gastgeber einer Buchungsseite sein.",
       "bookingHoursInvalid": "Das Ende muss nach dem Beginn liegen.",
       "bookingImageRequired": "Lade ein Bild hoch oder wähle bei „Bild“ eine andere Option.",
-      "bookingLinkHasUpcomingBookings": "Diese Buchungsseite hat noch anstehende Buchungen ({count}). Pausiere sie stattdessen mit dem Schalter oder sage diese Buchungen zuerst ab.",
+      "bookingLinkHasUpcomingBookings": "Diese Buchungsseite hat noch anstehende Buchungen ({count}). Pausiere sie stattdessen mit dem Schalter oder storniere diese Buchungen zuerst.",
       "bookingLinkLimitReached": "Du kannst höchstens {limit} Buchungsseiten haben. Lösche eine, um eine neue zu erstellen.",
       "bookingLinkNotFound": "Buchungsseiten-ID nicht gefunden oder nicht zugänglich.",
       "bookingListInvalid": "Diese Liste oder dieses Feld kann nicht für Buchungen verwendet werden.",
@@ -5306,7 +5306,7 @@
         "share": "Per Link teilen, so wie diese Liste"
       },
       "body": "Leg einen Customermates-Workspace an, um {count, plural, =0 {Listen wie diese} one {diesen Datensatz} other {diese # Datensätze}} als Excel oder JSON herunterzuladen.",
-      "cta": "Testphase starten",
+      "cta": "Kostenlos testen",
       "label": "Exportieren",
       "title": "Diese Liste herunterladen"
     },
