@@ -32,6 +32,7 @@ import { createPortal } from "react-dom";
 
 import { useCalendarEntryDateLabel } from "@/components/records/calendar-entry-tooltip";
 import { useRecordValueFormat } from "@/components/records/record-value";
+import { lateFocus } from "@/components/ui/late-focus";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
@@ -281,6 +282,7 @@ export function CalendarDrag({
       if (data) show(data.recordId, null);
       return;
     }
+    const moveFocus = lateFocus();
     show(data.recordId, edit);
     try {
       const outcome = await store.moveCalendarRecord(item.record, edit);
@@ -288,11 +290,8 @@ export function CalendarDrag({
     } finally {
       show(data.recordId, null);
     }
-    if (event.activatorEvent instanceof KeyboardEvent) {
-      requestAnimationFrame(() =>
-        document.querySelector<HTMLElement>(`[data-calendar-entry="${CSS.escape(data.recordId)}"]`)?.focus(),
-      );
-    }
+    if (event.activatorEvent instanceof KeyboardEvent)
+      moveFocus(() => document.querySelector<HTMLElement>(`[data-calendar-entry="${CSS.escape(data.recordId)}"]`));
   }
 
   const activeItem = active && byId.get(active.recordId);

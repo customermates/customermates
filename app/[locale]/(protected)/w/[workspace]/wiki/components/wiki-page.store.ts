@@ -9,7 +9,7 @@ import { Action, Resource } from "@/generated/prisma";
 import { BaseFormStore } from "@/core/base/base-form.store";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { serializedFailureErrorTree } from "@/core/validation/validation.utils";
-import { parseMarkdownToJSON, serializeJSONToMarkdown } from "@/components/editor/editor.utils";
+import { parseMarkdownToJSON, sameApartFromBlanks, serializeJSONToMarkdown } from "@/components/editor/editor.utils";
 
 import { createWikiPagesAction, deleteWikiPageAction, getWikiPageAction, updateWikiPageAction } from "../actions";
 
@@ -48,20 +48,19 @@ function pageForm(page: WikiPageDto | null): WikiPageForm {
       };
 }
 
+type PreviousSelection = { requestedPageId?: string; previousPageId: string | null };
+
 export class WikiPageStore extends BaseFormStore<WikiPageForm> {
   editorDocument: object;
   creating = false;
   conflict = false;
   unavailable = false;
+  private isSaving = false;
   private receivedPageId: string | null;
   private receivedRequestedPageId?: string;
   private receivedServerSnapshot = false;
   private viewGeneration = 0;
-  private pendingMutationSelection: {
-    requestedPageId?: string;
-    previousPageId: string | null;
-    pageId: string | null;
-  } | null = null;
+  private pendingMutationSelection: (PreviousSelection & { pageId: string | null }) | null = null;
 
   constructor(
     rootStore: RootStore,
@@ -71,10 +70,13 @@ export class WikiPageStore extends BaseFormStore<WikiPageForm> {
     super(rootStore, pageForm(page), Resource.wiki);
     this.editorDocument = parseMarkdownToJSON(page?.markdown ?? "");
     this.receivedPageId = page?.id ?? null;
-    makeObservable<this, "pendingMutationSelection" | "completeMutation">(this, {
+    makeObservable<this, "isSaving" | "pendingMutationSelection" | "completeMutation" | "completeSave">(this, {
+      isSaving: observable,
       pendingMutationSelection: observable.ref,
       completeMutation: action,
+      completeSave: action,
       awaitingSelection: computed,
+      takesText: computed,
       editorDocument: observable.ref,
       creating: observable,
       conflict: observable,
@@ -87,6 +89,7 @@ export class WikiPageStore extends BaseFormStore<WikiPageForm> {
       startCreate: action,
       onEditorChange: action,
       resetDocument: action,
+      setIsSaving: action,
       setConflict: action,
       setUnavailable: action,
       reload: action,
@@ -111,16 +114,31 @@ export class WikiPageStore extends BaseFormStore<WikiPageForm> {
     return this.pendingMutationSelection !== null;
   }
 
-  private completeMutation = (
-    page: WikiPageDto | null,
-    previousSelection?: { requestedPageId?: string; previousPageId: string | null },
-  ) => {
+  get takesText(): boolean {
+    return this.isLoading ? this.isSaving && this.allows(Action.update) : this.canManage;
+  }
+
+  setIsSaving = (isSaving: boolean) => {
+    this.isSaving = isSaving;
+    this.setIsLoading(isSaving);
+  };
+
+  private completeMutation = (page: WikiPageDto | null, previousSelection?: PreviousSelection) => {
     this.load(page);
     if (previousSelection) {
       this.pendingMutationSelection = { ...previousSelection, pageId: page?.id ?? null };
       this.setIsLoading(true);
+      this.isSaving = page !== null;
     }
     this.onChanged(page?.id ?? null);
+  };
+
+  private completeSave = (page: WikiPageDto, sentMarkdown: string, previousSelection?: PreviousSelection) => {
+    const written = this.editorDocument;
+    const hasNewerText = this.form.markdown !== sentMarkdown;
+    this.completeMutation(page, previousSelection);
+    if (hasNewerText) this.onEditorChange(written);
+    else if (sameApartFromBlanks(written, this.editorDocument)) this.editorDocument = written;
   };
 
   showRestored = (pageId: string) => {
@@ -138,7 +156,7 @@ export class WikiPageStore extends BaseFormStore<WikiPageForm> {
         requestedPageId !== pending.requestedPageId && requestedPageId !== (pending.pageId ?? undefined);
       if (!acknowledged && !anotherSelection) return;
       this.pendingMutationSelection = null;
-      this.setIsLoading(false);
+      this.setIsSaving(false);
     }
     const selectionChanged = this.receivedServerSnapshot && this.receivedRequestedPageId !== requestedPageId;
     this.receivedServerSnapshot = true;
@@ -186,6 +204,7 @@ export class WikiPageStore extends BaseFormStore<WikiPageForm> {
     this.creating = false;
     this.conflict = false;
     this.unavailable = false;
+    this.isSaving = false;
     this.onInitOrRefresh(pageForm(page));
     this.editorDocument = parseMarkdownToJSON(this.form.markdown);
   };
@@ -203,7 +222,7 @@ export class WikiPageStore extends BaseFormStore<WikiPageForm> {
   };
 
   onEditorChange = (document: object) => {
-    if (!this.canManage || this.isLoading) return;
+    if (!this.takesText) return;
     this.editorDocument = document;
     this.onChange("markdown", serializeJSONToMarkdown(document));
   };
@@ -246,7 +265,8 @@ export class WikiPageStore extends BaseFormStore<WikiPageForm> {
     const generation = this.viewGeneration;
     const previousSelection = { requestedPageId: this.receivedRequestedPageId, previousPageId: this.form.id };
     const creating = this.form.id === null;
-    this.setIsLoading(true);
+    const sentMarkdown = this.form.markdown;
+    this.setIsSaving(true);
     const whenToUse = this.form.kind === "procedure" && this.form.whenToUse.trim() ? this.form.whenToUse : undefined;
     try {
       const result = this.form.id
@@ -293,9 +313,9 @@ export class WikiPageStore extends BaseFormStore<WikiPageForm> {
       }
 
       const page = Array.isArray(result.data) ? result.data[0] : result.data;
-      this.completeMutation(page, creating ? previousSelection : undefined);
+      this.completeSave(page, sentMarkdown, creating ? previousSelection : undefined);
     } finally {
-      if (generation === this.viewGeneration) this.setIsLoading(false);
+      if (generation === this.viewGeneration) this.setIsSaving(false);
     }
   };
 

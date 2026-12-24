@@ -48,6 +48,7 @@ import { useDataViewItemLayout } from "@/components/data-view/data-view-item-lay
 import { recordDisplayName } from "@/features/records/record-display-name";
 import { cn } from "@/core/utils/cn";
 import { ITEM_REVEAL_CLASS } from "@/components/ui/item-actions";
+import { focusLost } from "@/components/ui/late-focus";
 import { CLICK_ACTION_VALUE_TYPES } from "@/features/records/record-model-validation";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { actionData } from "@/core/utils/action-data";
@@ -196,7 +197,7 @@ function nextEditTarget(from: HTMLElement | null, backwards: boolean) {
   const selector = `:is([data-row-id="${CSS.escape(rowId)}"], [data-item-id="${CSS.escape(rowId)}"]) [data-inline-edit="${CSS.escape(id)}"]`;
   return () => {
     const target = scope.querySelector<HTMLElement>(selector);
-    if (!target) return;
+    if (!target || !focusLost(target)) return;
     if (target.hasAttribute("data-edit-in-place")) target.click();
     else target.focus();
   };
@@ -422,6 +423,7 @@ const InPlaceFieldInput = observer(function InPlaceFieldInput({
         if (event.key === "Escape") {
           event.preventDefault();
           event.stopPropagation();
+          if (store.isLoading) return;
           store.resetForm();
           onDone();
         } else if (
@@ -431,7 +433,7 @@ const InPlaceFieldInput = observer(function InPlaceFieldInput({
         ) {
           event.preventDefault();
           event.stopPropagation();
-          commit();
+          if (!store.isLoading) commit();
         } else if (event.key === "Tab") {
           event.preventDefault();
           commit(nextEditTarget(container.current, event.shiftKey) ?? undefined);

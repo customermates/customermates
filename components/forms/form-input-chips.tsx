@@ -15,7 +15,7 @@ import { cn } from "@/core/utils/cn";
 import { fieldDescribedBy } from "./field-ids";
 import { useAppForm } from "./form-context";
 import { FormFieldNotes } from "./form-field-notes";
-import { useFormFieldItemErrors, useResolvedFieldLabel } from "./use-form-field";
+import { useFormFieldItemErrors, useResolvedFieldLabel, useTextFieldLock } from "./use-form-field";
 
 type SharedProps = {
   id: string;
@@ -73,6 +73,7 @@ export const FormInputChips = observer(
     const fieldValue = controlledValue ?? storeValue;
     const isDisabled = Boolean(disabled) || Boolean(store?.isLoading);
     const isReadOnly = !isDisabled && (Boolean(readOnly) || Boolean(store?.isReadOnly));
+    const textLock = useTextFieldLock({ disabled, readOnly });
     const labelId = `${id}-label`;
     const domId = inputId ?? id;
     const hasInteractiveChips = isReadOnly && Boolean(onChipClick) && !isDisabled;
@@ -230,9 +231,10 @@ export const FormInputChips = observer(
               aria-invalid={hasError}
               aria-labelledby={ariaLabelledBy}
               className="flex-1 min-w-24 border-0 bg-transparent px-1 py-0.5 text-base outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed md:text-sm"
-              disabled={isDisabled}
+              disabled={textLock.isDisabled}
               id={domId}
               placeholder={placeholder}
+              readOnly={textLock.isReadOnly}
               value={inputValue}
               onBlur={commitInput}
               onChange={(e) => handleInputChange(e.target.value)}

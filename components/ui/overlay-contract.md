@@ -41,6 +41,7 @@ Choose an overlay by what the interaction is, not by how much room is left.
 - A menu item that opens another overlay or hands off to Mate defers that step to the menu's close with `useAfterOverlayClose`: `defer(run)` in `onSelect`, and the hook's `onCloseAutoFocus` on the menu content runs it once and keeps focus from returning to the trigger (pass `{ keepFocus: false }` to let it return).
 - Controlled overlays without a primitive trigger use `useOverlayFocusReturn`. Custom navigation lifecycles reuse `overlay-focus-target` rather than duplicating element, stable-ID, visibility, or remount logic.
 - Always provide a stable focus fallback when an opener can unmount. Never return focus into an inert or closing overlay.
+- The content of every modal surface attaches `letFocusMoveOn` from [`overlay-focus-move.ts`](overlay-focus-move.ts). A browser leaves one field before it arrives in the next, and the focus trap takes the focus onto the surface when something inside disappears in between, such as a long text that folds up. Without `letFocusMoveOn` that click or Tab is lost, and with it whatever is typed next. For a place inside it, a surface that holds the focus itself counts as a lost focus (`focusLost` in [`late-focus.ts`](late-focus.ts)), like the page outside an overlay.
 - Import raw `radix-ui` overlay roots and `cmdk` only inside `components/ui/*`; all other code composes these wrappers.
 
 Preferred patterns:

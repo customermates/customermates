@@ -230,6 +230,30 @@ describe("AgentChat panel", () => {
       if (getClientRects) Object.defineProperty(Element.prototype, "getClientRects", getClientRects);
     }
   });
+
+  it("leaves the cursor in the field of the page somebody writes in when the panel closes", async () => {
+    renderPanel([
+      createElement("button", { key: "assistant", id: "nav-assistant", type: "button" }),
+      createElement("textarea", { key: "note", id: "note" }),
+    ]);
+    const note = document.getElementById("note");
+    act(() => note?.focus());
+
+    setPanelOpen(false);
+    await nextFrame();
+
+    expect(document.activeElement).toBe(note);
+  });
+
+  it("moves the focus out of the closing panel to the button that opens it", async () => {
+    renderPanel([createElement("button", { key: "assistant", id: "nav-assistant", type: "button" })]);
+    act(() => document.getElementById("agent-composer")?.focus());
+
+    setPanelOpen(false);
+    await nextFrame();
+
+    expect(document.activeElement).toBe(document.getElementById("nav-assistant"));
+  });
 });
 
 function InviteContent() {

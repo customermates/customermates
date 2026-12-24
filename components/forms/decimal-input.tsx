@@ -18,10 +18,11 @@ export const DecimalInput = observer(function DecimalInput({ value, onValueChang
   const formatted = intlStore.formatDecimalForEditing(value);
   const [focused, setFocused] = useState(false);
   const [text, setText] = useState(formatted);
+  const editing = focused && !readOnly;
 
   useEffect(() => {
-    if (!focused) setText(formatted);
-  }, [formatted, focused]);
+    if (!editing) setText(formatted);
+  }, [formatted, editing]);
 
   return (
     <Input
@@ -36,9 +37,7 @@ export const DecimalInput = observer(function DecimalInput({ value, onValueChang
         setText(event.target.value);
         onValueChange(intlStore.parseNumberToCanonical(next) ?? next);
       }}
-      onFocus={() => {
-        if (!readOnly) setFocused(true);
-      }}
+      onFocus={() => setFocused(true)}
     />
   );
 });

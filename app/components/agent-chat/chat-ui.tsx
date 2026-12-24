@@ -70,16 +70,16 @@ export function chatUiCopy(t: ChatTranslator) {
   };
 }
 
+type AgentComposerTargets = Pick<AgentChatUiTargets, "composerId" | "fallbackFocusId">;
+
+export function agentComposerElement({ composerId, fallbackFocusId }: AgentComposerTargets) {
+  return document.getElementById(composerId) ?? document.getElementById(fallbackFocusId);
+}
+
 export function focusAgentComposer(
-  targets: Pick<AgentChatUiTargets, "composerId" | "fallbackFocusId"> = {
-    composerId: "agent-composer",
-    fallbackFocusId: "agent-panel-dialog",
-  },
+  targets: AgentComposerTargets = { composerId: "agent-composer", fallbackFocusId: "agent-panel-dialog" },
 ) {
-  requestAnimationFrame(() => {
-    const target = document.getElementById(targets.composerId) ?? document.getElementById(targets.fallbackFocusId);
-    target?.focus();
-  });
+  requestAnimationFrame(() => agentComposerElement(targets)?.focus());
 }
 
 export const ItemTime = observer(function ItemTime({ at }: { at?: Date }) {

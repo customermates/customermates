@@ -23,6 +23,8 @@ vi.mock("@/core/utils/toast-zod-error-tree", () => ({
   toastZodErrorTree: actions.toast,
 }));
 
+import { parseMarkdownToJSON } from "@/components/editor/editor.utils";
+
 import { WikiPageStore } from "../wiki-page.store";
 
 function rootStore(canManage = true): RootStore {
@@ -32,6 +34,22 @@ function rootStore(canManage = true): RootStore {
       can: vi.fn().mockReturnValue(canManage),
     },
   } as unknown as RootStore;
+}
+
+function heldBack(action: ReturnType<typeof vi.fn>) {
+  let finish!: (value: unknown) => void;
+  action.mockReturnValueOnce(
+    new Promise((resolve) => {
+      finish = resolve;
+    }),
+  );
+  return finish;
+}
+
+function write(store: WikiPageStore, markdown: string) {
+  const document = parseMarkdownToJSON(markdown);
+  store.onEditorChange(document);
+  return document;
 }
 
 const page = {
@@ -619,5 +637,151 @@ describe("Wiki document editing", () => {
       warn.mockRestore();
       dispose();
     }
+  });
+
+  describe("writing on while a page is being saved", () => {
+    const saved = { ...page, markdown: "Overview, first", updatedAt: new Date("2026-09-11T00:00:00.000Z") };
+
+    it("keeps the newer text as an unsaved change and saves it with the new version", async () => {
+      const finish = heldBack(actions.update);
+      const store = new WikiPageStore(rootStore(), page, vi.fn());
+      write(store, "Overview, first");
+      const saving = store.onSubmit();
+      expect(store.isLoading).toBe(true);
+      expect(store.takesText).toBe(true);
+
+      const newer = write(store, "Overview, first, second");
+      finish({ ok: true, data: saved });
+      await saving;
+
+      expect(actions.update).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ markdown: "Overview, first" }));
+      expect(store.isLoading).toBe(false);
+      expect(store.editorDocument).toBe(newer);
+      expect(store.form.markdown).toBe("Overview, first, second");
+      expect(store.savedState.markdown).toBe("Overview, first");
+      expect(store.hasUnsavedChanges).toBe(true);
+
+      await store.onSubmit();
+
+      expect(actions.update).toHaveBeenLastCalledWith(
+        expect.objectContaining({ expectedUpdatedAt: saved.updatedAt, markdown: "Overview, first, second" }),
+      );
+    });
+
+    it("keeps the text through the first save, until the saved page is open", async () => {
+      const created = { ...saved, id: "10000000-0000-4000-8000-000000000002" };
+      const finish = heldBack(actions.create);
+      const store = new WikiPageStore(rootStore(), null, vi.fn());
+      store.initializeServerPage(null);
+      store.startCreate();
+      store.onChange("title", created.title);
+      write(store, "Overview, first");
+      const saving = store.onSubmit();
+      write(store, "Overview, first, second");
+      finish({ ok: true, data: [created] });
+      await saving;
+
+      expect(store.awaitingSelection).toBe(true);
+      expect(store.takesText).toBe(true);
+      const newer = write(store, "Overview, first, second, third");
+      store.receiveServerPage(created, created.id);
+
+      expect(store.isLoading).toBe(false);
+      expect(store.form).toMatchObject({ id: created.id, markdown: "Overview, first, second, third" });
+      expect(store.editorDocument).toBe(newer);
+      expect(store.hasUnsavedChanges).toBe(true);
+    });
+
+    it.each(["update", "create"] as const)(
+      "opens the saved page before the newer text counts as unsaved: %s",
+      async (operation) => {
+        const finish = heldBack(actions[operation]);
+        const unsaved: boolean[] = [];
+        const store: WikiPageStore = new WikiPageStore(rootStore(), operation === "update" ? page : null, () =>
+          unsaved.push(store.hasUnsavedChanges),
+        );
+        if (operation === "create") store.startCreate("Company Overview");
+        write(store, "Overview, first");
+        const saving = store.onSubmit();
+        write(store, "Overview, first, second");
+        finish({ ok: true, data: operation === "update" ? saved : [saved] });
+        await saving;
+
+        expect(unsaved).toEqual([false]);
+        expect(store.hasUnsavedChanges).toBe(true);
+      },
+    );
+
+    it("leaves the document as it was written when the server stored exactly that", async () => {
+      const store = new WikiPageStore(rootStore(), page, vi.fn());
+      const written = {
+        type: "doc",
+        content: [{ type: "paragraph", content: [{ type: "text", text: "Overview, first" }] }, { type: "paragraph" }],
+      };
+      store.onEditorChange(written);
+      actions.update.mockResolvedValue({ ok: true, data: saved });
+      await store.onSubmit();
+
+      expect(store.editorDocument).toBe(written);
+      expect(store.hasUnsavedChanges).toBe(false);
+    });
+
+    it("shows the text of the server when it stored something else", async () => {
+      const store = new WikiPageStore(rootStore(), page, vi.fn());
+      write(store, "Overview, first");
+      actions.update.mockResolvedValue({ ok: true, data: { ...saved, markdown: "Overview, shortened" } });
+      await store.onSubmit();
+
+      expect(store.editorDocument).toEqual(parseMarkdownToJSON("Overview, shortened"));
+      expect(store.hasUnsavedChanges).toBe(false);
+    });
+
+    it("keeps everything that was written when saving fails", async () => {
+      const finish = heldBack(actions.update);
+      const store = new WikiPageStore(rootStore(), page, vi.fn());
+      write(store, "Overview, first");
+      const saving = store.onSubmit();
+      const newer = write(store, "Overview, first, second");
+      finish({
+        ok: false,
+        failure: { kind: "validation", issues: [{ code: "custom", path: [], message: "Validation failed" }] },
+      });
+      await saving;
+
+      expect(store.takesText).toBe(true);
+      expect(store.editorDocument).toBe(newer);
+      expect(store.form).toMatchObject({ markdown: "Overview, first, second", updatedAt: page.updatedAt });
+      expect(store.hasUnsavedChanges).toBe(true);
+    });
+
+    it.each(["reload", "delete", "markVerified"] as const)("takes no text during a %s", async (operation) => {
+      const action = { reload: actions.get, delete: actions.delete, markVerified: actions.update }[operation];
+      const finish = heldBack(action);
+      const store = new WikiPageStore(rootStore(), page, vi.fn());
+      const running = store[operation]();
+
+      expect(store.takesText).toBe(false);
+      write(store, "Written too late");
+      expect(store.form.markdown).toBe(page.markdown);
+
+      finish({ ok: true, data: latest });
+      await running;
+    });
+
+    it("takes no text during the first save from somebody who may not change pages", async () => {
+      const finish = heldBack(actions.create);
+      const root = rootStore();
+      root.userStore.can = vi.fn((_resource: unknown, action: unknown) => action === "create");
+      const store = new WikiPageStore(root, null, vi.fn());
+      store.startCreate("Company Overview");
+      expect(store.takesText).toBe(true);
+      const saving = store.onSubmit();
+
+      expect(store.takesText).toBe(false);
+
+      finish({ ok: true, data: [saved] });
+      await saving;
+      expect(store.takesText).toBe(false);
+    });
   });
 });

@@ -610,12 +610,20 @@ describe("AccountSignature shared form", () => {
           finish = resolve;
         }),
     );
-    const { container, store, modal } = mountSignature();
+    const settings = defaultEmailSettings();
+    settings.signature.enabled = true;
+    const { container, store, modal } = mountSignature(settings);
     const fontSize = field<HTMLInputElement>(container, "settings.appearance.fontSize");
     setValue(fontSize, "14");
     await click(saveButton(container));
     expect(store.isLoading).toBe(true);
-    expect(fontSize.disabled).toBe(true);
+    const controls = container.querySelectorAll<HTMLInputElement>(
+      "fieldset input, fieldset textarea, fieldset select, fieldset button",
+    );
+    expect(controls.length).toBeGreaterThan(8);
+    expect([...controls].filter((control) => !control.disabled && !control.readOnly)).toEqual([]);
+    expect(fontSize.readOnly).toBe(true);
+    expect(fontSize.closest("fieldset")?.disabled).toBe(false);
     expect(saveButton(container).disabled).toBe(true);
     await act(async () => {
       finish?.({

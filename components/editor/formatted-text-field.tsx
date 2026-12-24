@@ -6,6 +6,7 @@ import { ChevronDown } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { FOCUS_FRAME_CLASS, FOCUS_LINE_CLASS, FOCUS_OPENER_CLASS } from "@/components/ui/focus-line";
+import { focusLost } from "@/components/ui/late-focus";
 import { cn } from "@/core/utils/cn";
 
 import { Editor } from "./editor";
@@ -67,7 +68,7 @@ export function FormattedTextField({
   }, [collapsed, data]);
 
   useEffect(() => {
-    if (!isEditing) return;
+    if (!editing) return;
     const finishOutside = (event: PointerEvent) => {
       if (!(event.target instanceof Node) || rootRef.current?.contains(event.target)) return;
       if (event.target instanceof Element && event.target.closest(EDITOR_MENU)) return;
@@ -87,7 +88,19 @@ export function FormattedTextField({
       document.removeEventListener("pointerdown", finishOutside);
       window.removeEventListener("keydown", finishOnEscape, true);
     };
-  }, [isEditing]);
+  }, [editing]);
+
+  useEffect(() => {
+    if (!editing || !readOnly) return;
+    const finishElsewhere = () => {
+      const root = rootRef.current;
+      if (!focusLost(root) && !root?.contains(document.activeElement)) setEditing(false);
+    };
+    document.addEventListener("focusin", finishElsewhere, true);
+    return () => {
+      requestAnimationFrame(() => document.removeEventListener("focusin", finishElsewhere, true));
+    };
+  }, [editing, readOnly]);
 
   const finishOnBlur = (event: FocusEvent<HTMLDivElement>) => {
     const next = event.relatedTarget;

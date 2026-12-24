@@ -1,4 +1,4 @@
-import type { Request } from "@playwright/test";
+import type { Page, Request } from "@playwright/test";
 
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -24,4 +24,17 @@ export function serverActionIds(filename: string, exportedName: string): Readonl
 export function invokesServerAction(request: Request, ids: ReadonlySet<string>) {
   const id = request.headers()["next-action"];
   return id !== undefined && ids.has(id);
+}
+
+/** Holds these server actions back until the returned function is called, so that a test can act while they run. */
+export async function holdServerActions(page: Page, ids: ReadonlySet<string>) {
+  let release!: () => void;
+  const released = new Promise<void>((done) => {
+    release = done;
+  });
+  await page.route("**/*", async (route) => {
+    if (invokesServerAction(route.request(), ids)) await released;
+    await route.fallback();
+  });
+  return release;
 }

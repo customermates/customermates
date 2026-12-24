@@ -1,6 +1,11 @@
 import { describe, it, expect } from "vitest";
 
-import { hasMarkdownBlockStructure, parseMarkdownToJSON, serializeJSONToMarkdown } from "../editor.utils";
+import {
+  hasMarkdownBlockStructure,
+  parseMarkdownToJSON,
+  sameApartFromBlanks,
+  serializeJSONToMarkdown,
+} from "../editor.utils";
 
 const roundTrip = (markdown: string) => serializeJSONToMarkdown(parseMarkdownToJSON(markdown));
 
@@ -398,5 +403,80 @@ describe("task list markdown", () => {
 
     expect(doc.content.map((node) => node.type)).toEqual(["taskList"]);
     expect(flatten(doc)).toBe("one more text");
+  });
+});
+
+describe("sameApartFromBlanks", () => {
+  const text = (value: string, ...marks: object[]) => ({
+    type: "text",
+    text: value,
+    ...(marks.length ? { marks } : {}),
+  });
+  const paragraph = (...content: object[]) => ({ type: "paragraph", content });
+  const written = (...content: object[]) => ({ type: "doc", content });
+  const stored = (document: object) => parseMarkdownToJSON(serializeJSONToMarkdown(document));
+
+  it.each([
+    ["a blank at the end", written(paragraph(text("One ")))],
+    ["an empty paragraph", written(paragraph(text("One")), { type: "paragraph" }, paragraph(text("Two")))],
+    ["a blank inside bold text", written(paragraph(text("Note: ", { type: "bold" }), text("two")))],
+    [
+      "a list the editor calls tight",
+      written({
+        type: "bulletList",
+        attrs: { tight: true },
+        content: [{ type: "listItem", content: [paragraph(text("One"))] }],
+      }),
+    ],
+    [
+      "a link that opens in a new tab",
+      written(paragraph(text("One", { type: "link", attrs: { href: "https://example.com", target: "_blank" } }))),
+    ],
+  ])("takes the stored text for the written one with %s", (_case, document) => {
+    expect(stored(document)).not.toEqual(document);
+    expect(sameApartFromBlanks(document, stored(document))).toBe(true);
+  });
+
+  it.each([
+    ["an underline", written(paragraph(text("One", { type: "underline" })))],
+    [
+      "a table without a header",
+      written({
+        type: "table",
+        content: [{ type: "tableRow", content: [{ type: "tableCell", content: [paragraph(text("One"))] }] }],
+      }),
+    ],
+    [
+      "two paragraphs in a cell of a table",
+      written({
+        type: "table",
+        content: [
+          { type: "tableRow", content: [{ type: "tableHeader", content: [paragraph(text("Open"))] }] },
+          {
+            type: "tableRow",
+            content: [{ type: "tableCell", content: [paragraph(text("One")), paragraph(text("Two"))] }],
+          },
+        ],
+      }),
+    ],
+    [
+      "a list item that begins with an empty line",
+      written({
+        type: "bulletList",
+        content: [{ type: "listItem", content: [{ type: "paragraph" }, paragraph(text("One"))] }],
+      }),
+    ],
+  ])("notices what Markdown cannot hold: %s", (_case, document) => {
+    expect(sameApartFromBlanks(document, stored(document))).toBe(false);
+  });
+
+  it.each([
+    ["another word", "One two", "One three"],
+    ["a word less", "One two", "One"],
+    ["another heading level", "# One", "## One"],
+    ["another checkbox", "- [ ] One", "- [x] One"],
+    ["other formatting", "One **two**", "One two"],
+  ])("tells %s apart", (_case, left, right) => {
+    expect(sameApartFromBlanks(parseMarkdownToJSON(left), parseMarkdownToJSON(right))).toBe(false);
   });
 });

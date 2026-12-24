@@ -3,7 +3,7 @@
 import type { FormEvent, FormHTMLAttributes, ReactNode } from "react";
 import type { BaseFormStore } from "@/core/base/base-form.store";
 
-import { createContext, useContext } from "react";
+import { createContext, useContext, useRef } from "react";
 import { observer } from "mobx-react-lite";
 
 import { useNavigationGuard } from "@/components/modal/use-navigation-guard";
@@ -12,7 +12,7 @@ import { runUserAction } from "@/core/errors/report-application-error";
 
 import { focusFirstInvalidField } from "./focus-first-invalid-field";
 
-type AppFormProps = Omit<FormHTMLAttributes<HTMLFormElement>, "onSubmit"> & {
+type AppFormProps = Omit<FormHTMLAttributes<HTMLFormElement>, "onInput" | "onSubmit"> & {
   store: BaseFormStore;
   children: ReactNode;
   onSubmit?: (event: FormEvent<HTMLFormElement>) => void | Promise<void>;
@@ -31,6 +31,7 @@ export function useAppForm<T extends object = object>(): BaseFormStore<T> | null
 
 export const AppForm = observer(({ store, onSubmit, className, children, ...props }: AppFormProps) => {
   const handleSubmit = onSubmit ?? store.onSubmit;
+  const wroteOn = useRef(false);
 
   return (
     <AppFormProvider store={store}>
@@ -38,14 +39,18 @@ export const AppForm = observer(({ store, onSubmit, className, children, ...prop
         noValidate
         {...props}
         className={cn("contents", className)}
+        onInput={() => {
+          wroteOn.current = true;
+        }}
         onSubmit={(event) => {
           if (event.target !== event.currentTarget) return;
           event.preventDefault();
-          if (!handleSubmit) return;
+          if (!handleSubmit || store.isLoading) return;
           const formElement = event.currentTarget;
+          wroteOn.current = false;
           runUserAction(async () => {
             await handleSubmit(event);
-            if (store.error) focusFirstInvalidField(formElement);
+            if (store.error && !wroteOn.current) focusFirstInvalidField(formElement);
           });
         }}
       >

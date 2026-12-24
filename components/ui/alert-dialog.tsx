@@ -5,6 +5,7 @@ import { AlertDialog as AlertDialogPrimitive } from "radix-ui";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/core/utils/cn";
+import { letFocusMoveOn } from "./overlay-focus-move";
 
 function AlertDialog({ ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Root>) {
   return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />;
@@ -41,6 +42,7 @@ function AlertDialogContent({
       <AlertDialogOverlay className={overlayClassName} />
 
       <AlertDialogPrimitive.Content
+        ref={letFocusMoveOn}
         className={cn(
           "group/alert-dialog-content fixed top-[50%] left-[50%] z-50 grid max-h-(--overlay-block-budget) w-full max-w-[calc(100%-2rem)] translate-[-50%] gap-4 overflow-y-auto overscroll-contain rounded-lg border border-border-strong bg-card p-6 shadow-lg duration-200 outline-none data-[size=sm]:max-w-xs data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none! data-[size=default]:sm:max-w-lg",
           className,

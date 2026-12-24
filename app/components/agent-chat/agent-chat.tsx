@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { MateOrb } from "@/components/mate/mate-orb";
 import { useFileDrop } from "@/components/shared/use-file-drop";
 import { assistantSurfaceProps, claimEscapeForAssistant } from "@/components/modal/assistant-surface";
+import { focusLost } from "@/components/ui/late-focus";
 import { OVERLAY_RAISED_PANEL_LAYER_CLASS, OVERLAY_SCROLL_REGION } from "@/components/ui/overlay-contract";
 import {
   captureOverlayFocusTarget,
@@ -104,11 +105,13 @@ export const AgentChat = observer(function AgentChat() {
         ? "nav-assistant"
         : null;
     if (!targetId) return;
+    const opening = store.isOpen && !wasOpen;
     const closing = !store.isOpen;
     const pageOverlayFocus = closing ? pageOverlayFocusRef.current : null;
     if (closing) pageOverlayFocusRef.current = null;
     requestAnimationFrame(() => {
-      if (closing && document.activeElement?.closest(PAGE_OVERLAY_SELECTOR)) return;
+      const inPanel = Boolean(document.activeElement?.closest("#agent-panel-dialog"));
+      if (!opening && !inPanel && !focusLost()) return;
       if (focusOverlayTarget(pageOverlayFocus)) return;
       const target =
         document.getElementById(targetId) ??

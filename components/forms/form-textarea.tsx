@@ -17,7 +17,7 @@ import { fieldDescribedBy } from "./field-ids";
 import { FLUSH_CONTROL_CLASS } from "./flush-control";
 import { useAppForm } from "./form-context";
 import { FormFieldNotes } from "./form-field-notes";
-import { useFormFieldErrors, useResolvedFieldLabel } from "./use-form-field";
+import { useFormFieldErrors, useResolvedFieldLabel, useTextFieldLock } from "./use-form-field";
 
 type Props = Omit<ComponentProps<"textarea">, "value" | "onChange" | "id" | "disabled" | "readOnly"> & {
   id: string;
@@ -57,8 +57,7 @@ export const FormTextarea = observer(
     const resolvedLabel = useResolvedFieldLabel(id, label);
     const value = (store?.getValue(id) as string | undefined) ?? "";
     const { hasError, message } = useFormFieldErrors(id, error);
-    const isDisabled = Boolean(disabled || store?.isLoading);
-    const isReadOnly = !isDisabled && Boolean(readOnly || store?.isReadOnly);
+    const { isDisabled, isLocked, isReadOnly } = useTextFieldLock({ disabled, readOnly });
     const domId = inputId ?? id;
     const [expanded, setExpanded] = useState(false);
     const [editing, setEditing] = useState(false);
@@ -67,7 +66,7 @@ export const FormTextarea = observer(
     const control = useRef<HTMLTextAreaElement>(null);
     const preview = useRef<HTMLButtonElement>(null);
     const returnFocus = useRef(false);
-    const isEditing = editing && !isDisabled && !isReadOnly;
+    const isEditing = editing && !isDisabled;
     const showPreview = collapsible && overflowing && !isEditing && !expanded && !hasError;
 
     useEffect(() => {
@@ -162,7 +161,7 @@ export const FormTextarea = observer(
                 props.onBlur?.(event);
               }}
               onFocus={(event) => {
-                if (collapsible && !isDisabled && !isReadOnly) setEditing(true);
+                if (collapsible && !isLocked) setEditing(true);
                 props.onFocus?.(event);
               }}
               onKeyDownCapture={(event) => {

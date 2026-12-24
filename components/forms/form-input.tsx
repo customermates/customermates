@@ -13,7 +13,7 @@ import { fieldDescribedBy } from "./field-ids";
 import { FLUSH_CONTROL_CLASS } from "./flush-control";
 import { useAppForm } from "./form-context";
 import { FormFieldNotes } from "./form-field-notes";
-import { useFormFieldErrors, useResolvedFieldLabel } from "./use-form-field";
+import { useFormFieldErrors, useResolvedFieldLabel, useTextFieldLock } from "./use-form-field";
 
 type Props = Omit<ComponentProps<"input">, "value" | "onChange" | "id"> & {
   id: string;
@@ -56,8 +56,7 @@ export const FormInput = observer(
     const resolvedLabel = useResolvedFieldLabel(id, label);
     const value = (store?.getValue(id) as string | number | undefined) ?? "";
     const { hasError, message } = useFormFieldErrors(id, error);
-    const isDisabled = Boolean(disabled || store?.isLoading);
-    const isReadOnly = !isDisabled && Boolean(readOnly || store?.isReadOnly);
+    const { isDisabled, isReadOnly } = useTextFieldLock({ disabled, readOnly });
     const domId = inputId ?? id;
 
     return (

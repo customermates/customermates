@@ -10,6 +10,7 @@ vi.mock("next-intl", () => ({
 }));
 
 import { FormattedTextField } from "../formatted-text-field";
+import { assistantSurfaceProps } from "@/components/modal/assistant-surface";
 
 const roots = new Set<Root>();
 
@@ -304,5 +305,80 @@ describe("FormattedTextField", () => {
     expect(field.querySelector("[data-formatting-toolbar]")).toBeNull();
     expect(field.querySelector("button[aria-label='RecordModel.editValue']")).toBeNull();
     expect(area(field).className).not.toContain("cursor-text");
+  });
+
+  describe("that is locked while its record is saved", () => {
+    async function saveWhileEditing(meanwhile: () => void, rightAfter: () => void = () => undefined) {
+      const host = document.createElement("div");
+      document.body.append(host);
+      const root = createRoot(host);
+      roots.add(root);
+      const show = (readOnly: boolean) =>
+        act(async () => {
+          root.render(createElement(FormattedTextField, { data: DOCUMENT, label: "Notes", readOnly }));
+          await Promise.resolve();
+        });
+      const nextFrame = () => act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
+      await show(false);
+      const field = host.querySelector<HTMLElement>("[data-formatted-text-field]");
+      if (!field) throw new Error("Missing formatted text field");
+      await dispatch(area(field), new MouseEvent("click", { bubbles: true }));
+      await nextFrame();
+      expect(document.activeElement).toBe(editorElement(field));
+
+      await show(true);
+      expect(field.dataset.state).toBe("display");
+      act(() => editorElement(field).blur());
+      act(meanwhile);
+      await show(false);
+      act(rightAfter);
+      await nextFrame();
+      return field;
+    }
+
+    it.each([
+      ["while the record is saved", (goOn: () => void) => saveWhileEditing(goOn)],
+      ["right after the answer", (goOn: () => void) => saveWhileEditing(() => undefined, goOn)],
+    ])("leaves the cursor in the field somebody has gone on to %s", async (_when, save) => {
+      const next = document.createElement("input");
+      document.body.append(next);
+
+      const field = await save(() => next.focus());
+
+      expect(document.activeElement).toBe(next);
+      expect(field.dataset.state).toBe("display");
+    });
+
+    it("leaves the cursor in a message to Mate", async () => {
+      const host = document.createElement("div");
+      document.body.append(host);
+      const root = createRoot(host);
+      roots.add(root);
+      act(() => root.render(createElement("div", assistantSurfaceProps(), createElement("textarea"))));
+      const message = host.querySelector("textarea");
+
+      const field = await saveWhileEditing(() => message?.focus());
+
+      expect(document.activeElement).toBe(message);
+      expect(field.dataset.state).toBe("display");
+    });
+
+    it("stays closed after a click on a place that takes no focus", async () => {
+      const beside = document.createElement("p");
+      document.body.append(beside);
+
+      const field = await saveWhileEditing(() => {
+        beside.dispatchEvent(new MouseEvent("pointerdown", { bubbles: true }));
+      });
+
+      expect(field.dataset.state).toBe("display");
+    });
+
+    it("goes on with the text when nobody has left it", async () => {
+      const field = await saveWhileEditing(() => undefined);
+
+      expect(document.activeElement).toBe(editorElement(field));
+      expect(field.dataset.state).toBe("editing");
+    });
   });
 });

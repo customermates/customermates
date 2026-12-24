@@ -342,3 +342,26 @@ export function hasMarkdownBlockStructure(json: object): boolean {
 
   return found;
 }
+
+function visibleContent(node: Node): unknown[] {
+  const parts: unknown[] = [];
+
+  node.forEach((child) => {
+    if (child.isText) {
+      const marks = child.marks.map((mark) => mark.type.name).join(" ");
+      for (const word of child.text?.split(/\s+/u) ?? []) if (word) parts.push([word, marks]);
+      return;
+    }
+
+    const content = visibleContent(child);
+    if (child.type.name !== "paragraph") parts.push([child.type.name, child.attrs, content]);
+    else if (content.length > 0) parts.push([content]);
+  });
+
+  return parts;
+}
+
+export function sameApartFromBlanks(left: object, right: object): boolean {
+  const [before, after] = [left, right].map((json) => visibleContent(Node.fromJSON(editorSchema, json)));
+  return JSON.stringify(before) === JSON.stringify(after);
+}

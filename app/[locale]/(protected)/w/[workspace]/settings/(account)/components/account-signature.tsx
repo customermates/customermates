@@ -48,7 +48,7 @@ export const AccountSignature = observer(({ account, store }: Props) => {
   return (
     <AppForm id={ACCOUNT_EMAIL_FORM_ID} store={store}>
       <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(17rem,0.9fr)]">
-        <fieldset className="flex min-w-0 flex-col gap-6" disabled={isDisabled}>
+        <fieldset className="flex min-w-0 flex-col gap-6" disabled={store.isReadOnly}>
           <section aria-labelledby="email-appearance-heading" className="flex flex-col gap-3">
             <div>
               <h3 className="text-sm font-medium" id="email-appearance-heading">

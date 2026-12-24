@@ -14,6 +14,7 @@ import {
   OVERLAY_SCROLL_REGION,
   isSheetHandoff,
 } from "./overlay-contract";
+import { letFocusMoveOn } from "./overlay-focus-move";
 
 const SHEET_HANDOFF_CLASS = "data-[state=closed]:animate-none! data-[state=open]:animate-none!";
 
@@ -66,6 +67,7 @@ function SheetContent({
       <SheetOverlay className={cn(handoff && SHEET_HANDOFF_CLASS, overlayClassName)} />
 
       <SheetPrimitive.Content
+        ref={letFocusMoveOn}
         className={cn(
           "fixed z-50 flex flex-col gap-4 overflow-hidden bg-card shadow-lg outline-none transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:animate-in data-[state=open]:duration-500 motion-reduce:animate-none!",
           side === "right" &&

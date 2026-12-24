@@ -1,5 +1,7 @@
 import { useTranslations } from "next-intl";
 
+import { useTouchInput } from "@/hooks/use-touch-input";
+
 import { useAppForm } from "./form-context";
 
 export function useFormFieldErrors(id: string, ownError?: string) {
@@ -17,6 +19,15 @@ export function useFormFieldItemErrors(id: string, itemCount: number) {
     hasError: Boolean(message),
     message: message || undefined,
   };
+}
+
+export function useTextFieldLock({ disabled, readOnly }: { disabled?: boolean; readOnly?: boolean }) {
+  const store = useAppForm();
+  const touchInput = useTouchInput();
+  const isSaving = Boolean(store?.isLoading);
+  const isDisabled = Boolean(disabled || (isSaving && touchInput));
+  const isLocked = isDisabled || Boolean(readOnly || store?.isReadOnly);
+  return { isDisabled, isLocked, isReadOnly: !isDisabled && (isLocked || isSaving) };
 }
 
 export function useResolvedFieldLabel(id: string, label: string | null | undefined) {

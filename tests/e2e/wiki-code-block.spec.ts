@@ -7,7 +7,8 @@ import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { appPath } from "./app-paths";
 import { mintApiKey } from "./api-key";
 import { localE2eEnvironment } from "./local-environment";
-import { test, expect } from "./fixtures";
+import { test, expect, desktopOnly } from "./fixtures";
+import { holdServerActions, serverActionIds } from "./server-actions";
 
 const Page = z.object({ id: z.uuid(), markdown: z.string() });
 
@@ -208,4 +209,52 @@ test("guards a draft in the page sheet and saves a new page through the shared b
   } finally {
     await api.dispose();
   }
+});
+
+test("takes text at the cursor while a page is being saved and after it", async ({ page, database, workspace }) => {
+  desktopOnly("A touch device locks the text while a page is being saved, so that its keyboard closes.");
+  const actions = "app/[locale]/(protected)/w/[workspace]/wiki/actions.ts";
+  const saves = new Set([
+    ...serverActionIds(actions, "createWikiPagesAction"),
+    ...serverActionIds(actions, "updateWikiPageAction"),
+  ]);
+  const stored = async () => {
+    const pages = await database.query<{ markdown: string }>(
+      'SELECT markdown FROM "WikiPage" WHERE "companyId"=$1 AND title=$2',
+      [workspace.companyId, "Opening hours"],
+    );
+    return pages.rows.map(({ markdown }) => markdown);
+  };
+  await page.goto(appPath(workspace.slug, "/wiki"));
+  await page.locator("header").getByRole("button", { name: englishMessages.Wiki.newPage, exact: true }).click();
+  const title = page.getByRole("textbox", { name: englishMessages.Wiki.pageTitle, exact: true });
+  const bar = page.locator('[data-slot="unsaved-changes-bar"]');
+  const text = page.locator(".tiptap");
+  const firstLine = text.locator("p").first();
+  await title.fill("Opening hours");
+  await text.click();
+  await page.keyboard.type("Open daily");
+  await page.keyboard.press("Enter");
+  await page.keyboard.type("- Monday");
+  await caretToEnd(firstLine);
+
+  const release = await holdServerActions(page, saves);
+  await page.keyboard.press("ControlOrMeta+Enter");
+  await expect(title).not.toBeEditable();
+  await page.keyboard.type(" from nine");
+  await expect(firstLine).toHaveText("Open daily from nine");
+  release();
+  await expect(page).toHaveURL(/[?&]page=/);
+  await expect(title).toBeEditable();
+  expect(await stored()).toEqual(["Open daily\n\n- Monday"]);
+  await page.keyboard.type(" to five");
+  await expect(firstLine).toHaveText("Open daily from nine to five");
+  await expect(page.getByRole("alertdialog")).toHaveCount(0);
+
+  await page.keyboard.press("ControlOrMeta+Enter");
+  await expect(bar).toHaveCount(0);
+  expect(await stored()).toEqual(["Open daily from nine to five\n\n- Monday"]);
+  await page.keyboard.type(" in winter");
+  await expect(firstLine).toHaveText("Open daily from nine to five in winter");
+  await expect(text.locator("li")).toHaveText("Monday");
 });

@@ -5,7 +5,7 @@ import type { RecordScalar } from "@/features/records/record-model.schema";
 import messages from "@/i18n/locales/en.json";
 import { createCrmPreset, presetId } from "@/features/records/crm-preset";
 
-const state = vi.hoisted(() => ({ disabled: false }));
+const state = vi.hoisted(() => ({ isLoading: false, isReadOnly: false }));
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string, values?: Record<string, string | number>) => {
     const text = key
@@ -23,7 +23,7 @@ vi.mock("@/core/stores/root-store.provider", async () => {
   return { useRootStore: () => ({ intlStore }) };
 });
 vi.mock("@/components/forms/form-context", () => ({
-  useAppForm: () => ({ isDisabled: state.disabled, getError: () => undefined }),
+  useAppForm: () => ({ ...state, isDisabled: state.isLoading || state.isReadOnly, getError: () => undefined }),
 }));
 vi.mock("@/components/forms/form-select", async () => {
   const React = await import("react");
@@ -123,7 +123,7 @@ async function choose(domId: string, value: string) {
 }
 beforeEach(() => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  state.disabled = false;
+  Object.assign(state, { isLoading: false, isReadOnly: false });
 });
 afterEach(() => {
   if (root) act(() => root.unmount());
@@ -156,11 +156,23 @@ describe("calculation fixed value", () => {
     });
     expect(latest).toEqual({ kind: "decimal", value: "12500", currency: "EUR" });
   });
-  it("locks every control while the form is disabled", () => {
-    state.disabled = true;
+  it("locks every control for somebody who may only look", () => {
+    state.isReadOnly = true;
     mount(createElement(Harness, { typeId: id("deal"), initial: { kind: "text", value: "draft" } }));
     for (const control of container.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input,select"))
       expect(control.disabled).toBe(true);
+  });
+  it.each<[string, RecordScalar]>([
+    ["a text", { kind: "text", value: "draft" }],
+    ["several values", { kind: "textList", value: ["draft", "final"] }],
+    ["a number", { kind: "decimal", value: "100.125", currency: null }],
+  ])("keeps the cursor in %s while the form is saved", (_name, initial) => {
+    state.isLoading = true;
+    mount(createElement(Harness, { typeId: id("deal"), initial }));
+    const input = document.getElementById("value.value.value") as HTMLInputElement | HTMLTextAreaElement;
+    expect(input.disabled).toBe(false);
+    expect(input.readOnly).toBe(true);
+    expect((document.getElementById("value.literalKind") as HTMLSelectElement).disabled).toBe(true);
   });
 });
 

@@ -291,6 +291,36 @@ describe("record calendar view", () => {
     expect(store.moveCalendarRecord).toHaveBeenCalledWith(expect.objectContaining({ id: "r" }), move(2));
   });
 
+  it.each([
+    { name: "keeps the focus on an entry moved with the keyboard", goesOn: false },
+    { name: "leaves the focus in a field somebody has gone on to while the move is saved", goesOn: true },
+  ])("$name", async ({ goesOn }) => {
+    vi.stubGlobal("CSS", { escape: (value: string) => value });
+    vi.stubGlobal("ResizeObserver", function ResizeObserver() {
+      return { observe: () => undefined, unobserve: () => undefined, disconnect: () => undefined };
+    });
+    let settle: (value: { saved: boolean }) => void = () => undefined;
+    const store = rangeStore("2026-10-05", "2026-10-06", {
+      moveCalendarRecord: vi.fn(() => new Promise<{ saved: boolean }>((resolve) => (settle = resolve))),
+    });
+    const { host } = render(store);
+    const elsewhere = document.createElement("input");
+    document.body.append(elsewhere);
+    const entry = () => must(host.querySelector<HTMLElement>('[data-calendar-entry="r"]'));
+    act(() => entry().focus());
+    await drag(new KeyboardEvent("keydown", { code: "Space" }), "2026-10-05", "2026-10-07");
+    if (goesOn) act(() => elsewhere.focus());
+    else act(() => (document.activeElement as HTMLElement).blur());
+
+    await act(async () => {
+      settle({ saved: true });
+      await Promise.resolve();
+    });
+    await act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
+
+    expect(document.activeElement).toBe(goesOn ? elsewhere : entry());
+  });
+
   it("resizes a range from either edge, previews the new dates and saves even after the dragged segment re-rendered", async () => {
     let settle: (value: { saved: boolean }) => void = () => undefined;
     const store = rangeStore("2026-10-05", "2026-10-07", {

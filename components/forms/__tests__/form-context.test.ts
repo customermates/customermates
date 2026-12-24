@@ -35,6 +35,7 @@ afterEach(() => {
   container?.remove();
   root = undefined;
   container = undefined;
+  vi.unstubAllGlobals();
 });
 
 describe("AppForm submission boundary", () => {
@@ -112,5 +113,79 @@ describe("AppForm submission boundary", () => {
     expect(onSubmit).toHaveBeenCalledTimes(1);
     expect(captureException).not.toHaveBeenCalled();
     unregister();
+  });
+
+  it("saves once when the form is submitted again while it is being saved", () => {
+    const store = { isLoading: false } as unknown as BaseFormStore;
+    const onSubmit = vi.fn(() => {
+      store.isLoading = true;
+    });
+    container = document.createElement("div");
+    document.body.append(container);
+    root = createRoot(container);
+    act(() => root?.render(createElement(TestAppForm, { store, onSubmit })));
+    const form = container.querySelector("form");
+    const submit = () => {
+      const event = new Event("submit", { bubbles: true, cancelable: true });
+      act(() => {
+        form?.dispatchEvent(event);
+      });
+      return event;
+    };
+
+    submit();
+    expect(submit().defaultPrevented).toBe(true);
+    expect(onSubmit).toHaveBeenCalledOnce();
+
+    store.isLoading = false;
+    submit();
+    expect(onSubmit).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    { name: "moves the cursor to the field with the mistake when saving fails", writesOn: false, focused: "title" },
+    { name: "leaves the cursor in a text somebody goes on writing meanwhile", writesOn: true, focused: "text" },
+  ])("$name", async ({ writesOn, focused }) => {
+    const scrollIntoView = vi.fn();
+    vi.stubGlobal("requestAnimationFrame", (draw: () => void) => draw());
+    HTMLElement.prototype.scrollIntoView = scrollIntoView;
+    const store = {} as BaseFormStore;
+    let fail!: () => void;
+    const onSubmit = () =>
+      new Promise<void>((resolve) => {
+        fail = () => {
+          store.error = { errors: ["Enter a title"] };
+          resolve();
+        };
+      });
+    container = document.createElement("div");
+    document.body.append(container);
+    root = createRoot(container);
+    act(() =>
+      root?.render(
+        createElement(
+          TestAppForm,
+          { store, onSubmit },
+          createElement("input", { "aria-invalid": "true", id: "title" }),
+          createElement("textarea", { id: "text" }),
+        ),
+      ),
+    );
+    const text = container.querySelector("textarea");
+    const send = (type: string, target?: Element | null) =>
+      act(() => {
+        target?.dispatchEvent(new Event(type, { bubbles: true, cancelable: true }));
+      });
+    text?.focus();
+    send("input", text);
+    send("submit", container.querySelector("form"));
+    if (writesOn) send("input", text);
+    await act(async () => {
+      fail();
+      await Promise.resolve();
+    });
+
+    expect(document.activeElement?.id).toBe(focused);
+    expect(scrollIntoView).toHaveBeenCalledTimes(writesOn ? 0 : 1);
   });
 });

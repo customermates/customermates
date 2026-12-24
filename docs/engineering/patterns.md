@@ -52,6 +52,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | A server file renders an observed component through `serverRenderedClient`, never directly. Otherwise a refresh throws away what the visitor typed. | `core/utils/server-rendered-client.ts` | `server-rendered-client-roots` |
 | State with more than one field lives in a store beside its component, on `BaseStore`, `BaseFormStore`, `BaseModalStore` or `BaseDataViewStore`, with an explicit `makeObservable` list. What can be calculated is a getter. | `app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhook-modal.store.ts` | review |
 | A form is a store plus fields from `components/forms`, bound by `id`. Each field finds its own mistakes in the error tree, also inside lists and nested objects, shows them in words below and names them in `aria-describedby`. | `app/[locale]/(entry)/auth/signin/sign-in.store.tsx` | `form-footer-actions`, `form-field-labels` |
+| While a form is being saved its text fields are read-only and keep the cursor. On a touch device they are locked, so that the keyboard closes. | `components/forms/use-form-field.ts` | review |
 | Filters, sorting, page and view stand in the address and pass through one pair of functions. | `core/utils/get-params.ts` | `data-view-surface-registry` |
 | A change shown before the server agrees keeps the old value and puts it back, with a message, when the answer is no. | `app/components/keyboard-shortcuts/keyboard-shortcuts.store.ts` | review |
 | The server page delivers the first data. A later request takes a number, and an answer with an old number is dropped. | `app/[locale]/(protected)/w/[workspace]/inbox/components/thread-records.store.ts` | `technical-id-loading-contract` |
@@ -69,6 +70,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | A cell of a list stays the same component while the list is open. A new cell function throws away the control in it, with the focus and with a click that has begun. So what a column hook gets from outside is stable, and state that changes per row is read inside the cell. | `app/[locale]/(protected)/w/[workspace]/automations/components/automation-switch.tsx` | `design-system` for functions written into the call, otherwise review |
 | A settings page is one column, `SettingsPage`. Its sections have no width of their own. | `components/shared/settings-page.tsx` | `settings-area-and-contact-values` |
 | The mark that shows where the keyboard is comes from one file, never from a component's own classes. | `components/ui/focus-line.ts` | `focus-mark`, `control-contrast` |
+| A focus set after a frame or an answer goes through `lateFocus`, after a removal through `useFocusAfterRemoval`. It moves only if nobody has gone on to another place meanwhile, so whoever writes keeps the cursor. | `components/ui/late-focus.ts` | review |
 
 ## Everywhere
 

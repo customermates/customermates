@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/modal/confirm-dialog";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { ItemActions, ItemActionsTrigger } from "@/components/ui/item-actions";
+import { lateFocus } from "@/components/ui/late-focus";
 import { OVERLAY_SCROLL_REGION, OVERLAY_TOPMOST_LAYER_CLASS } from "@/components/ui/overlay-contract";
 import { cn } from "@/core/utils/cn";
 
@@ -70,31 +71,30 @@ export const ConversationHistory = observer(function ConversationHistory() {
   const historyActionsDisabled = historyLocked(store);
 
   const archive = async (conversationId: string, index: number) => {
+    const moveFocus = lateFocus();
     const neighbor = store.conversations[index + 1] ?? store.conversations[index - 1] ?? null;
     const archived = await store.archiveConversation(conversationId);
     if (!archived) return;
-    requestAnimationFrame(() => {
+    moveFocus(() => {
       const archivedStillVisible = store.conversations.some((conversation) => conversation.id === conversationId);
-      const target = store.isHistoryOpen
+      return store.isHistoryOpen
         ? (document.getElementById(`agent-history-${archivedStillVisible ? conversationId : (neighbor?.id ?? "")}`) ??
-          document.getElementById("agent-history-back"))
+            document.getElementById("agent-history-back"))
         : (document.getElementById("agent-composer") ?? document.getElementById("agent-panel-dialog"));
-      target?.focus();
     });
   };
 
   const loadMoreActive = async () => {
+    const moveFocus = lateFocus();
     const priorIds = new Set(store.conversations.map((conversation) => conversation.id));
     await store.loadMoreConversations("active");
     const firstAdded = store.conversations.find((conversation) => !priorIds.has(conversation.id));
-    requestAnimationFrame(() => {
-      const target = firstAdded ? document.getElementById(`agent-history-${firstAdded.id}`) : null;
-      (
-        target ??
+    moveFocus(
+      () =>
+        (firstAdded ? document.getElementById(`agent-history-${firstAdded.id}`) : null) ??
         document.getElementById("agent-load-more-active") ??
-        document.getElementById("agent-history-back")
-      )?.focus();
-    });
+        document.getElementById("agent-history-back"),
+    );
   };
 
   if (store.conversations.length === 0) {
@@ -275,26 +275,27 @@ const ArchivedConversationList = observer(function ArchivedConversationList() {
     const deleted = await store.deleteArchivedConversation(deleteCandidate.id);
     setDeletePending(false);
     if (deleted) {
+      const moveFocus = lateFocus();
       setDeleteCandidate(null);
-      requestAnimationFrame(() => {
-        const target = focusId ? document.getElementById(`agent-archived-${focusId}`) : null;
-        (target ?? document.getElementById("agent-history-back"))?.focus();
-      });
+      moveFocus(
+        () =>
+          (focusId ? document.getElementById(`agent-archived-${focusId}`) : null) ??
+          document.getElementById("agent-history-back"),
+      );
     }
   };
 
   const loadMoreArchived = async () => {
+    const moveFocus = lateFocus();
     const priorIds = new Set(conversations.map((conversation) => conversation.id));
     await store.loadMoreConversations("archived");
     const firstAdded = store.archivedConversations.find((conversation) => !priorIds.has(conversation.id));
-    requestAnimationFrame(() => {
-      const target = firstAdded ? document.getElementById(`agent-archived-${firstAdded.id}`) : null;
-      (
-        target ??
+    moveFocus(
+      () =>
+        (firstAdded ? document.getElementById(`agent-archived-${firstAdded.id}`) : null) ??
         document.getElementById("agent-load-more-archived") ??
-        document.getElementById("agent-archive-summary")
-      )?.focus();
-    });
+        document.getElementById("agent-archive-summary"),
+    );
   };
 
   return (

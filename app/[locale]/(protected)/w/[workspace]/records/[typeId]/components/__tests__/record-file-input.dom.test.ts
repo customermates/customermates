@@ -481,6 +481,29 @@ describe("RecordFileInput", () => {
     expect(view.menuItem('RecordModel.fileRename {"name":"Signed.pdf"}')).toBeNull();
   });
 
+  it("puts the cursor back on the file after renaming, but not when somebody has gone on to another field", async () => {
+    const view = render();
+    const otherField = document.createElement("input");
+    document.body.append(otherField);
+    const nameInput = () => view.host.querySelector<HTMLInputElement>("[data-record-file-name-input]");
+    const rename = () => act(() => view.menuItem('RecordModel.fileRename {"name":"Offer.pdf"}')?.click());
+    const nextFrame = () => act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
+
+    rename();
+    act(() => {
+      nameInput()?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+    });
+    await nextFrame();
+    expect(document.activeElement).toBe(view.row("Offer.pdf")?.querySelector("[data-record-file-name]"));
+
+    rename();
+    expect(document.activeElement).toBe(nameInput());
+    act(() => otherField.focus());
+    await nextFrame();
+    expect(nameInput()).toBeNull();
+    expect(document.activeElement).toBe(otherField);
+  });
+
   it("describes each file with its page count, size, uploader and age", () => {
     const uploader = "22222222-2222-4222-8222-222222222222";
     const view = render({

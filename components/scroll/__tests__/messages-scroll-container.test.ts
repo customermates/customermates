@@ -122,6 +122,45 @@ describe("MessagesScrollContainer latest-item following", () => {
     expect(container.querySelector('[aria-label="Jump to latest"]')).not.toBeNull();
   });
 
+  it.each([
+    { name: "moves the focus to the messages once the button for older ones is gone", goesOn: false },
+    { name: "leaves the focus in a field somebody has gone on to while older messages load", goesOn: true },
+  ])("$name", async ({ goesOn }) => {
+    let loaded: () => void = () => undefined;
+    const loading = new Promise<void>((resolve) => (loaded = resolve));
+    const reply = document.createElement("textarea");
+    document.body.append(reply);
+    const renderOlder = (onTopReach?: () => Promise<void>) =>
+      act(() =>
+        root.render(
+          jsx(MessagesScrollContainer, {
+            loadOlderLabel: "Load older messages",
+            scrollKey: "conversation-1",
+            onTopReach,
+            children: jsx("div", { children: "Messages" }),
+          }),
+        ),
+      );
+    renderOlder(() => loading);
+    const button = container.querySelector("button");
+    act(() => {
+      button?.focus();
+      button?.click();
+    });
+    if (goesOn) act(() => reply.focus());
+
+    renderOlder(undefined);
+    await act(async () => {
+      loaded();
+      await loading;
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    });
+
+    expect(document.activeElement).toBe(goesOn ? reply : container.querySelector('[role="region"]'));
+    reply.remove();
+  });
+
   it("delegates following and scroll tracking to an external scroll owner", () => {
     const scrollContainerRef = createRef<HTMLDivElement>();
     const renderExternal = (latestItemKey: string, content: string) => {
