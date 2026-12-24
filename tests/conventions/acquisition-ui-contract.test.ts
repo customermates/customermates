@@ -95,13 +95,12 @@ describe("public acquisition UI contract", () => {
   });
 
   it("leaves only a small space between the head of a page and the section right below it", () => {
-    for (const path of [
-      "components/marketing/hub-grid.tsx",
-      "components/marketing/post-grid-shell.tsx",
-      "components/marketing/templates/template-hub.tsx",
-    ])
-      expect(source(path), path).toMatch(/<MarketingSection [^>]*spaceTop="small"/u);
+    for (const path of ["components/marketing/hub-grid.tsx", "components/marketing/post-grid-shell.tsx"])
+      expect(source(path), path).toContain('spaceTop={shortTitle ? undefined : "small"}');
 
+    expect(source("components/marketing/templates/template-hub.tsx")).toMatch(
+      /<MarketingSection [^>]*spaceTop="small"/u,
+    );
     expect(source("components/marketing/faq-section.tsx")).toContain('spaceTop={showHeader ? undefined : "none"}');
     expect(source("app/[locale]/(static)/contact/page.tsx")).toMatch(/<MarketingSection [^>]*spaceTop="none"/u);
   });

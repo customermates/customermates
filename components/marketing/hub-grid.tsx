@@ -22,6 +22,7 @@ type Props = {
   hero: Hero;
   items: HubGridItem[];
   resultsTitle?: string;
+  shortTitle?: string;
 };
 
 export function HubGridCards({ heading, items }: { heading: "h2" | "h3"; items: HubGridItem[] }) {
@@ -32,15 +33,20 @@ export function HubGridCards({ heading, items }: { heading: "h2" | "h3"; items: 
   ));
 }
 
-export function HubGrid({ groups = [], hero, items, resultsTitle }: Props) {
+export function HubGrid({ groups = [], hero, items, resultsTitle, shortTitle }: Props) {
   const visibleGroups = groups.filter((group) => group.items.length > 0);
   const cardHeading = visibleGroups.length > 0 || resultsTitle ? "h3" : "h2";
 
   return (
     <div className="flex w-full flex-col items-center">
-      <LandingHero hero={hero} />
+      {shortTitle ? null : <LandingHero hero={hero} />}
 
-      <MarketingSection className="mk-section-tight" spaceTop="small">
+      <MarketingSection
+        className="mk-section-tight"
+        headingAs="h1"
+        spaceTop={shortTitle ? undefined : "small"}
+        title={shortTitle}
+      >
         {visibleGroups.map((group) => (
           <section key={group.id} aria-labelledby={`hub-group-${group.id}`} className="mb-14" data-hub-group={group.id}>
             <h2 className="mk-eyebrow mb-4" id={`hub-group-${group.id}`}>

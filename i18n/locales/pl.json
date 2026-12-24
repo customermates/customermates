@@ -2615,6 +2615,7 @@
       "updated": "Zaktualizowano"
     },
     "pageNumber": "Strona {page}",
+    "pageTitle": "{title}, strona {page}",
     "providers": {
       "facebook": "Messenger",
       "google": "Gmail",
