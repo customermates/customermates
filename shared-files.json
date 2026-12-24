@@ -138,6 +138,7 @@
   "tests/conventions/rules/or-throw-names.ts": "53d08664198f2a768df0aacc33d0b88ed461b0afb5d50f85921077071ed3ce0a",
   "tests/conventions/rules/prisma-writes.ts": "ef85641d8ca7e650d3ae5385d3c3032054e77c63b87f15bff84b7146bf6ffdd3",
   "tests/conventions/rules/route-classification.ts": "29e0f3f5e6bc2b5f78b4a13fc3fb8e8a449b5afb62f8c8682f8c1aafc2f650c0",
+  "tests/conventions/runtime-version.test.ts": "48fe48b3bd904f93f32b5b59a516ab99d912202df03bcd20d6dde7514311313a",
   "tests/conventions/shared-files.test.ts": "bb69513223258220842b5d19b89134a0bb3358a4d42ced874a20b2d24d1ee4e0",
   "tests/conventions/test-runner-coverage.test.ts": "f9d129b4a27ad7ec4c1329d1e55ca740c2d5667d5ef7f4e0999aeebae4a03236",
   "tests/conventions/walk.test.ts": "78c8f1ac71b84a29bc668bb2975fc8807ffc41deb2615627d020eda85c54dce9",
