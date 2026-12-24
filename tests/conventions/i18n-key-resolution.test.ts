@@ -51,7 +51,7 @@ import {
 import { ROUTING_LOCALES } from "@/i18n/locale-registry";
 import { PLAN_IDS } from "@/core/commercial/plan-catalog";
 import { SHORTCUTS, SHORTCUT_GROUPS } from "@/components/keyboard/shortcut-registry";
-import { STATIC_COMMANDS } from "@/components/keyboard/command-registry";
+import { STATIC_COMMANDS } from "@/core/navigation/command-registry";
 import { WIKI_PAGE_KINDS } from "@/features/wiki/wiki.schema";
 import { TRASH_KINDS } from "@/features/trash/trash.schema";
 
@@ -898,7 +898,7 @@ export const DYNAMIC_KEY_SITES = [
   "app/components/agent-chat/agent-chat-items.tsx :: t :: AgentChat.approval.${item.resolution}",
   "app/components/agent-chat/credit-blocked-notice.tsx :: t :: AgentChat.credits.blocked.${reason}",
   "app/components/agent-chat/usage-ring.tsx :: t :: Subscription.planNames.${usage.plan}",
-  "components/keyboard/command-registry.ts :: t :: CommandPalette.synonyms.${id}",
+  "core/navigation/command-registry.ts :: t :: CommandPalette.synonyms.${id}",
   "app/components/keyboard-shortcuts/keyboard-shortcuts-dialog.tsx :: t :: KeyboardShortcuts.actions.${entry.id}",
   "app/components/keyboard-shortcuts/keyboard-shortcuts-dialog.tsx :: t :: KeyboardShortcuts.groups.${group}",
   "app/components/navigation/plan-subtitle.ts :: t :: Subscription.planNames.${plan}",

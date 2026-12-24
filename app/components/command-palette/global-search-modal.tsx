@@ -1,7 +1,7 @@
 "use client";
 
 import type { RecordSearchHit } from "@/features/records/record-search.schema";
-import type { CommandActionId, CommandEnvironment } from "@/components/keyboard/command-registry";
+import type { CommandActionId, CommandEnvironment } from "@/core/navigation/command-registry";
 import type { CommandIcon } from "./command-icons";
 import type { ListGroup } from "./command-palette-search";
 import type { PaletteEntry, PaletteRecordContext, PaletteTranslator } from "./palette-entries";
@@ -29,7 +29,7 @@ import {
 } from "@/components/ui/command";
 import { initialsFor } from "@/core/utils/initials";
 import { Action, Resource } from "@/generated/prisma";
-import { connectedChannels } from "@/components/keyboard/connect-intent";
+import { connectedChannels } from "@/core/navigation/connect-intent";
 import { PaletteHint } from "@/components/keyboard/palette-hint";
 import { workspaceListName } from "@/app/components/workspaces/workspace-identity";
 import { cn } from "@/core/utils/cn";

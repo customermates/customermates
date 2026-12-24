@@ -26,7 +26,7 @@ import { RETRIEVAL_RELEVANCE_FLOOR, withinDeadline } from "@/core/retrieval/retr
 import { failAuthorization } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { sha256Hex } from "@/core/utils/hmac";
-import { commandAvailable, STATIC_COMMANDS } from "@/components/keyboard/command-registry";
+import { commandAvailable, STATIC_COMMANDS } from "@/core/navigation/command-registry";
 import { appLinkHrefs, appLinkPath, parseAppLink } from "@/features/docs/app-links";
 import { docsCorpus, docsCorpusSection } from "@/features/mcp-tools/docs-corpus";
 import { DEFAULT_LOCALE, isContentLocale } from "@/i18n/locale-registry";

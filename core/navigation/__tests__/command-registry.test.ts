@@ -7,8 +7,8 @@ import { Action, Resource } from "@/generated/prisma";
 import { CONTENT_LOCALES } from "@/i18n/locale-registry";
 import { findAgentUiTarget } from "@/ee/agent-chat/ui-targets";
 import { commandAvailable, STATIC_COMMANDS, staticCommand, type CommandEnvironment } from "../command-registry";
-import { SETTINGS_SECTIONS } from "@/app/components/navigation/settings-sections";
-import { settingsHref } from "@/core/navigation/settings-routes";
+import { SETTINGS_SECTIONS } from "../settings-sections";
+import { settingsHref } from "../settings-routes";
 
 const LOCALES = CONTENT_LOCALES;
 

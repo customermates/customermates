@@ -1,5 +1,5 @@
 import type { ShortcutId } from "@/components/keyboard/shortcut-registry";
-import type { CommandActionId, CommandEnvironment, StaticCommandId } from "@/components/keyboard/command-registry";
+import type { CommandActionId, CommandEnvironment, StaticCommandId } from "@/core/navigation/command-registry";
 import type { RecordNavigation } from "@/features/records/record-navigation.schema";
 import type { CommandCatalog } from "@/features/command-palette/command-catalog.schema";
 import type { RecordFieldView, RecordRelationship } from "@/features/records/record-model.schema";
@@ -9,14 +9,9 @@ import type { PaletteCandidate } from "./command-palette-search";
 
 import { ArrowLeftRight, Layers, Link2, ListChecks, Plus, SquarePen, Trash2, UserRoundCheck } from "lucide-react";
 
-import {
-  commandAvailable,
-  commandSynonyms,
-  STATIC_COMMANDS,
-  staticCommand,
-} from "@/components/keyboard/command-registry";
+import { commandAvailable, commandSynonyms, STATIC_COMMANDS, staticCommand } from "@/core/navigation/command-registry";
 import { recordTypeIcon } from "@/components/records/record-type-icon";
-import { CONNECT_INTENT_PARAM } from "@/components/keyboard/connect-intent";
+import { CONNECT_INTENT_PARAM } from "@/core/navigation/connect-intent";
 import { focusHref } from "@/components/focus/focus-href";
 import { isRecordFieldWritable } from "@/features/records/record-input-value";
 import { COMMAND_ICONS } from "./command-icons";

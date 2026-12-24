@@ -37,6 +37,8 @@ import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdow
 import { AppLink } from "@/components/shared/app-link";
 import { recordNavigationKey } from "@/features/records/record-navigation.schema";
 import { workspaceDisplayName } from "@/features/workspace/workspace-display-name";
+import { SETTINGS_SECTIONS, type SettingsSection, visibleSubroutes } from "@/core/navigation/settings-sections";
+import { SETTINGS_ENTRY_HREF, settingsHref } from "@/core/navigation/settings-routes";
 import { assistantEntryVisible } from "./navigation/assistant-entry-visibility";
 import { recordTypeIcon } from "@/components/records/record-type-icon";
 import { WorkspaceSwitcherItems } from "@/app/components/workspaces/workspace-switcher-items";
@@ -48,8 +50,6 @@ import { NavBadge } from "./navigation/nav-main";
 import { resolvePlanChip } from "./navigation/plan-subtitle";
 import { OPERATOR_SUBROUTES } from "./navigation/operator-sections";
 import { SETTINGS_ICONS } from "./navigation/settings-icons";
-import { SETTINGS_SECTIONS, type SettingsSection, visibleSubroutes } from "./navigation/settings-sections";
-import { SETTINGS_ENTRY_HREF, settingsHref } from "@/core/navigation/settings-routes";
 import { AreaNav, type AreaNavGroup } from "./navigation/area-nav";
 import { NavSections, useResolvedSidebar } from "./navigation/nav-sections";
 import { shortcutDestinations } from "./navigation/shortcut-destinations";

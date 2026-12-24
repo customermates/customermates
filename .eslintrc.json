@@ -212,7 +212,6 @@
         "components/data-view/views/use-view-ai.ts",
         "components/data-view/views/view-actions.ts",
         "components/incoming-webhook/incoming-webhooks-page-view.tsx",
-        "components/keyboard/command-registry.ts",
         "components/marketing/templates/template-detail.tsx",
         "components/marketing/templates/template-hub.tsx",
         "components/public-form/public-form-actions-adapter.ts",
@@ -230,12 +229,7 @@
       }
     },
     {
-      "files": [
-        "features/command-palette/search-catalog-corpus.ts",
-        "features/command-palette/search-command-catalog.interactor.ts",
-        "features/docs/app-links.ts",
-        "features/messaging/message-body.tsx"
-      ],
+      "files": ["features/docs/app-links.ts", "features/messaging/message-body.tsx"],
       "rules": {
         "import/no-restricted-paths": [
           "error",
@@ -252,29 +246,7 @@
       }
     },
     {
-      "files": ["ee/agent-chat/ui-anchors.ts", "ee/agent-chat/ui-targets.ts"],
-      "rules": {
-        "import/no-restricted-paths": [
-          "error",
-          {
-            "zones": [
-              {
-                "except": ["./emails"],
-                "from": "./components",
-                "message": "ee/ must not import from components/, except the mail templates in components/emails. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
-                "target": "./ee"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "files": [
-        "ee/command-resolver/resolve-command.interactor.ts",
-        "ee/messaging/provider-icon.ts",
-        "ee/workspace-setup/workspace-setup-wire.ts"
-      ],
+      "files": ["ee/messaging/provider-icon.ts", "ee/workspace-setup/workspace-setup-wire.ts"],
       "rules": {
         "import/no-restricted-paths": [
           "error",

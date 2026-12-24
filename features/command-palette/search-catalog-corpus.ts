@@ -1,7 +1,7 @@
 import type { RecordModel } from "@/features/records/record-model.schema";
 import type { RecordViewName } from "./command-catalog.repo";
 
-import { commandSynonyms, STATIC_COMMANDS, staticCommand } from "@/components/keyboard/command-registry";
+import { commandSynonyms, STATIC_COMMANDS, staticCommand } from "@/core/navigation/command-registry";
 import { getTranslator } from "@/i18n/get-translator";
 import { APP_LOCALES, type AppLocale } from "@/i18n/locale-registry";
 import { sha256Hex } from "@/core/utils/hmac";

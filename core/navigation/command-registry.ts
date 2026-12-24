@@ -1,10 +1,10 @@
 import type { AppMode } from "@/core/config/environment";
 
 import { Action, Resource } from "@/generated/prisma";
-import { SETTINGS_SECTIONS } from "@/app/components/navigation/settings-sections";
-import { type SettingsSlug, settingsHref } from "@/core/navigation/settings-routes";
 
 import { CONNECT_INTENT_AI_CLIENTS, CONNECT_INTENT_CHANNELS, connectIntentHref } from "./connect-intent";
+import { type SettingsSlug, settingsHref } from "./settings-routes";
+import { SETTINGS_SECTIONS } from "./settings-sections";
 
 type CommandKind = "page" | "setting" | "action";
 

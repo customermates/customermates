@@ -12,7 +12,7 @@ import { useLayoutEffect, useState } from "react";
 import { Action, Resource } from "@/generated/prisma";
 
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { CONNECT_INTENT_AI_CLIENTS, CONNECT_INTENT_CHANNELS } from "@/components/keyboard/connect-intent";
+import { CONNECT_INTENT_AI_CLIENTS, CONNECT_INTENT_CHANNELS } from "@/core/navigation/connect-intent";
 import { useConnectIntent } from "@/components/keyboard/use-connect-intent";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";

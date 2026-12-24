@@ -77,7 +77,7 @@ const { SearchCommandCatalogInteractor, COMMAND_SEARCH_EMBEDDING_WAIT_MS } = awa
 );
 const { SearchCatalogIndexService } = await import("@/ee/wiki-retrieval/search-catalog-index.service");
 const { staticSearchCatalog } = await import("../search-catalog-corpus");
-const { STATIC_COMMANDS } = await import("@/components/keyboard/command-registry");
+const { STATIC_COMMANDS } = await import("@/core/navigation/command-registry");
 const { APP_LOCALES } = await import("@/i18n/locale-registry");
 
 const describeDatabase = getLocalDatabaseTestUrl() ? describe : describe.skip;

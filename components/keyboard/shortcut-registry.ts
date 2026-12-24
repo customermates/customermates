@@ -1,5 +1,6 @@
+import type { CommandLevelId } from "@/core/navigation/command-registry";
+
 import type { KeyChord, KeyPress, KeyboardPlatform } from "./key-matching";
-import type { CommandLevelId } from "./command-registry";
 
 import { chordLabel, chordMatches, detectKeyboardPlatform } from "./key-matching";
 

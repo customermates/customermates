@@ -1,6 +1,6 @@
 import { Resource } from "@/generated/prisma";
 
-import { SETTINGS_SECTIONS, type SettingsSection } from "@/app/components/navigation/settings-sections";
+import { SETTINGS_SECTIONS, type SettingsSection } from "@/core/navigation/settings-sections";
 import { type SettingsSlug, settingsHref, WEBHOOK_DELIVERIES_HREF } from "@/core/navigation/settings-routes";
 
 export type AnchorPage = {

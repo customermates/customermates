@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import type { AiConnectionProvider } from "@/components/ai-connection/ai-connection.store";
-import type { StaticCommandId } from "@/components/keyboard/command-registry";
+import type { StaticCommandId } from "@/core/navigation/command-registry";
 
 import {
   ArrowLeftRight,

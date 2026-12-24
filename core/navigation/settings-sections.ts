@@ -1,7 +1,7 @@
 import { Resource } from "@/generated/prisma";
 
-import type { SettingsSlug } from "@/core/navigation/settings-routes";
 import type { AppMode } from "@/core/config/environment";
+import type { SettingsSlug } from "./settings-routes";
 
 export type SettingsSection = "account" | "workspace";
 
