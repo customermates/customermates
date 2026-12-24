@@ -153,6 +153,8 @@ const RETIRED_TERMS: Readonly<Record<string, RegExp>> = {
   "activity-connection": /\bactivity connections?\b|\bAktivitätsverbindung\w*/i,
   "archive-configuration":
     /\barchiv(?:e|es|ing) (?:a |the |this )?(?:list|field|relationship)s?\b|\barchived (?:fields|relationships)\b|\b(?:Liste|Feld|Beziehung)\w* archiv\w*/i,
+  "connections-page":
+    /\bChannels & calendars\b|\bAPI keys & connectors\b|\bKanäle & Kalender\b|\bAPI-Schlüssel & Konnektoren\b/i,
 };
 
 type TextUnit = { file: string; text: string };
@@ -191,12 +193,16 @@ describe("rules 30, 33, 43, 50 and 51: retired UI names leave messages and docs"
         file: "b",
         text: "Öffne Mein Unternehmen und klicke auf Änderungen speichern.",
       },
+      { file: "c", text: "Connect it under Channels & calendars." },
+      { file: "d", text: "Verbinde es unter API-Schlüssel & Konnektoren." },
     ];
     expect(retiredTermViolations(units)).toEqual([
       "a#archive-configuration",
       "a#my-profile",
       "b#my-company",
       "b#save-changes",
+      "c#connections-page",
+      "d#connections-page",
     ]);
   });
 });

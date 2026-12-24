@@ -21,13 +21,13 @@ Add a custom connector:
 - **Claude** (web, desktop, mobile): **Customize → Connectors → Add → Add custom connector**.
 - **ChatGPT**: **Plugins → + → Add custom MCP server**, with **Authentication** set to OAuth.
 
-Paste the MCP URL, which Customermates shows with a copy button in the onboarding step **Connect the AI you already use** and under [API keys & connectors](app:settings/api-keys), sign in, and click **Approve** on the consent screen. It is the address you open Customermates at followed by `/api/v1/mcp`, and one connector covers all your workspaces: your AI names the workspace on each call. Full steps: [Connect with a custom connector](/docs/connect-custom-connector#the-url).
+Paste the MCP URL, which Customermates shows with a copy button in the onboarding step **Connect the AI you already use** and under [Connections](app:settings/api-keys), sign in, and click **Approve** on the consent screen. It is the address you open Customermates at followed by `/api/v1/mcp`, and one connector covers all your workspaces: your AI names the workspace on each call. Full steps: [Connect with a custom connector](/docs/connect-custom-connector#the-url).
 
 On connect the server briefs the client on its tools and your workspace. In clients that support MCP prompts, such as Claude, the built-in `get-started` prompt adds a personal start: your name, your role and a first summary of your workspace.
 
 ## How do I connect a CLI or editor? [#how-do-i-connect-a-cli-or-editor]
 
-Open [API keys & connectors](app:settings/api-keys), click [New API key](app:settings/api-keys?focus=generate) and choose **Standard API key**, or pick your client under **Quick connections** to get the key together with its setup snippet. Copy the key now: it is shown only once. Creating a key needs **Create** on the **API & Webhooks** row of your role; the **Admin** role has it. Details: [API keys](/docs/api-keys). Then follow your client's steps:
+Open [Connections](app:settings/api-keys), click [New API key](app:settings/api-keys?focus=generate) and choose **Standard API key**, or pick your client under **Quick connections** to get the key together with its setup snippet. Copy the key now: it is shown only once. Creating a key needs **Create** on the **API & Webhooks** row of your role; the **Admin** role has it. Details: [API keys](/docs/api-keys). Then follow your client's steps:
 
 - [Claude Code](/docs/connect-cli#claude-code): one terminal command
 - [Cursor](/docs/connect-cli#cursor): Settings UI, two clicks

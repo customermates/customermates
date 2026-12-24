@@ -164,7 +164,7 @@ Ein Workspace ohne Testphase, dessen bezahlter Tarif abgelaufen ist, ein Workspa
 
 ### Was passiert mit verbundenen Konten bei einem Tarifwechsel? [#what-happens-to-connected-accounts-when-the-plan-changes]
 
-Meldet Lemon Squeezy einen anderen Tarif, entfernt Customermates bei jedem Nutzer die neuesten verbundenen Konten über dem neuen Kontingent. Starter enthält [[commercial.entitlement.starter.includedAccountsPerUser]] pro Nutzer, also wird jedes Konto entfernt; der erste Checkout aus der Testphase gilt als Wechsel von Pro. Mitglieder mit der Rolle **Admin** erhalten eine E-Mail mit den entfernten Konten; die übrigen bleiben unter [Kanäle & Kalender](app:settings/channels). Routinen über dem Kontingent bleiben erhalten, weil das Kontingent nur beim Anlegen einer Routine gilt. Hat der neue Tarif keine geteilten Konten (alles unterhalb von Business), wird jeder mit dem Workspace geteilte Kanal für seinen Besitzer wieder **Privat**, und ein späteres Upgrade teilt ihn nicht erneut.
+Meldet Lemon Squeezy einen anderen Tarif, entfernt Customermates bei jedem Nutzer die neuesten verbundenen Konten über dem neuen Kontingent. Starter enthält [[commercial.entitlement.starter.includedAccountsPerUser]] pro Nutzer, also wird jedes Konto entfernt; der erste Checkout aus der Testphase gilt als Wechsel von Pro. Mitglieder mit der Rolle **Admin** erhalten eine E-Mail mit den entfernten Konten; die übrigen bleiben unter [Verbindungen](app:settings/channels). Routinen über dem Kontingent bleiben erhalten, weil das Kontingent nur beim Anlegen einer Routine gilt. Hat der neue Tarif keine geteilten Konten (alles unterhalb von Business), wird jeder mit dem Workspace geteilte Kanal für seinen Besitzer wieder **Privat**, und ein späteres Upgrade teilt ihn nicht erneut.
 
 ### Was ist bei Enterprise anders? [#how-does-an-enterprise-workspace-differ]
 
@@ -172,7 +172,7 @@ Enterprise wird mit Customermates eingerichtet und per Rechnung abgerechnet. Abr
 
 ### Wohin führen die Upgrade-Buttons? [#where-do-upgrade-buttons-lead]
 
-Bei Starter zeigen der [Posteingang](app:inbox) und [Kanäle & Kalender](app:settings/channels) **Upgrade nötig, um Messaging freizuschalten** mit **Tarif upgraden**. Am Kontenlimit sehen Pro-Nutzer **Upgrade, um mehr Konten zu verbinden** mit **Tarife ansehen**, ebenso der Nutzungshinweis des gehosteten Assistenten. Alle öffnen [Abrechnung](app:settings/billing), wo nur Rollen mit **Unternehmen** **Bearbeiten** handeln können.
+Bei Starter zeigen der [Posteingang](app:inbox) und [Verbindungen](app:settings/channels) **Upgrade nötig, um Messaging freizuschalten** mit **Tarif upgraden**. Am Kontenlimit sehen Pro-Nutzer **Upgrade, um mehr Konten zu verbinden** mit **Tarife ansehen**, ebenso der Nutzungshinweis des gehosteten Assistenten. Alle öffnen [Abrechnung](app:settings/billing), wo nur Rollen mit **Unternehmen** **Bearbeiten** handeln können.
 
 ## Audit-Log: Wo finde ich den Änderungsverlauf? [#activity-tab]
 

@@ -22,7 +22,7 @@
     "workspaceDeleted": "Workspace deleted"
   },
   "AccountsRemovedNotice": {
-    "body": "Your plan changed to {plan}, so I removed the following connected account(s) to stay within your plan's limit: {accounts}. Your messages and contacts are all still there. Reconnect anytime from your connected accounts page.",
+    "body": "Your plan changed to {plan}, so I removed connected accounts to stay within your plan's limit: {accounts}. Your messages and contacts are all still there. Reconnect anytime under Settings › Connections.",
     "cta": "View connected accounts",
     "greeting": "Hi {firstName},",
     "signoff": "Best regards,\nBen",
@@ -1246,10 +1246,10 @@
   "Automations": {
     "agent": {
       "anyRunner": "Any online runner",
-      "askAdmin": "An administrator can set this up under Settings, Agents.",
+      "askAdmin": "An administrator can set this up under Settings › Agents.",
       "defaultModel": "Default model of the key",
       "model": "Model",
-      "openSettings": "Open Settings, Agents",
+      "openSettings": "Open Settings › Agents",
       "ownerRunner": "Runs on a runner of the automation's owner. Runners are personal, so yours are not listed here.",
       "prompt": "What should the agent do?",
       "promptPlaceholder": "For example: Draft a short, friendly reply and save it for review.",
@@ -1725,7 +1725,7 @@
         "telegram": "Connect Telegram",
         "whatsapp": "Connect WhatsApp"
       },
-      "connectChannel": "Connect a channel",
+      "connectChannel": "Connect account",
       "switchWorkspace": "Switch workspace…",
       "themeDark": "Switch to dark theme",
       "themeLight": "Switch to light theme",
@@ -1777,7 +1777,7 @@
           "openai": "ChatGPT, Codex, OpenAI, MCP, connector, AI"
         },
         "channels": {
-          "connect": "connect email, add account, LinkedIn, WhatsApp",
+          "connect": "connect channel, connect email, add account, LinkedIn, WhatsApp",
           "facebook": "Messenger, Facebook chat, Facebook Pages, Meta, social",
           "google": "Google Calendar, Gmail, Google Workspace, email, calendar",
           "imap": "email, mail server, custom domain, mailbox",
@@ -2005,11 +2005,11 @@
       "calendarEventChangeUnsupported": "This change does not fit the event. All-day events take dates, timed events take times, and only an occurrence of a repeating event can be changed for all occurrences.",
       "calendarEventNotFound": "Calendar event ID not found or not accessible.",
       "calendarExportIncomplete": "This period has more entries than one export can include. Choose a shorter period or narrower source filters.",
-      "calendarNeedsReconnect": "Reconnect your Google or Microsoft account under Channels & calendars to allow calendar changes, then try again.",
+      "calendarNeedsReconnect": "Reconnect your Google or Microsoft account under Settings › Connections to allow calendar changes, then try again.",
       "calendarNotFound": "Calendar ID not found or not accessible.",
       "calendarSubscriptionLimitReached": "You can have up to {limit} calendar subscriptions. Revoke one to create another.",
       "calendarSubscriptionNotFound": "This calendar subscription no longer exists.",
-      "calendarWriteUnavailable": "No connected Google or Microsoft calendar can be changed. Connect a calendar under Channels & calendars first.",
+      "calendarWriteUnavailable": "No connected Google or Microsoft calendar can be changed. Connect a calendar under Settings › Connections first.",
       "channelAlreadyLinked": "This phone number, email address or profile is already linked to another record.",
       "chatThreadRequired": "This is an email thread. Send an email to reply to it instead of a chat message.",
       "connectedAccountEmailChangeRequired": "Pass a signature, email settings or both.",
@@ -2192,7 +2192,7 @@
       "trashChanged": "Trash changed in the meantime. Review what will be deleted and try again.",
       "trashItemNotFound": "This item is no longer in Trash.",
       "unipileAccountRestricted": "The provider has restricted this channel. Reconnecting won't fix it; resolve the restriction with the provider first.",
-      "unipileDisconnectedAccount": "The channel is disconnected. Its owner needs to reconnect it under Channels & calendars before it can be used again.",
+      "unipileDisconnectedAccount": "The channel is disconnected. Its owner needs to reconnect it under Settings › Connections before it can be used again.",
       "unipileFeatureUnavailable": "This is not available on this channel. Retrying will not help; the team has been notified.",
       "unipileInvalidRequest": "The provider rejected the request as invalid. Check the identifiers and parameters.",
       "unipileMessagingUnavailable": "Email is unavailable for this account. Choose a connected email channel; calendar access is separate.",
@@ -2767,11 +2767,11 @@
     },
     "checkpointToastDescription": "The security verification could not be completed. Start the connection again, and contact support if it keeps happening.",
     "checkpointToastTitle": "Verification failed",
-    "connectAccount": "Connect channel",
+    "connectAccount": "Connect account",
     "connectedAt": "Connected",
     "connectedNote": "Connected",
     "connectedToastDescription": "Importing your history in the background. This can take a few minutes, feel free to keep working.",
-    "connectedToastTitle": "Channel connected",
+    "connectedToastTitle": "Account connected",
     "disconnect": "Disconnect",
     "disconnectedToastDescription": "This account is no longer connected at the provider. Reconnect it with your current login details.",
     "disconnectedToastTitle": "Account disconnected",
@@ -2827,7 +2827,7 @@
     "expiredLinkToastDescription": "This connection link has expired. Generate a new one from this page and try again.",
     "expiredLinkToastTitle": "Link expired",
     "failedToastDescription": "Something went wrong. Try again or contact support if it keeps happening.",
-    "failedToastTitle": "Channel connection failed",
+    "failedToastTitle": "Account not connected",
     "folderHidden": "Hidden",
     "folders": "Folders",
     "foldersShown": "{shown} of {total} synced",
@@ -2883,7 +2883,7 @@
       "foldersCount": "Folders {shown}/{total}",
       "label": "Account sections"
     },
-    "title": "Channels",
+    "title": "Connections",
     "upgradeToBusinessForMoreAccounts": "You've reached your included connected accounts for the Pro plan. Upgrade to Business to connect more.",
     "upsellDialogTitle": "Upgrade to connect more accounts",
     "visibility": "Visibility",
@@ -3370,7 +3370,7 @@
         "published": "Public link created",
         "revoked": "Public link turned off",
         "saveToCreate": "Save to create the link.",
-        "workspaceDisabled": "Public links are turned off for this workspace in Settings, General."
+        "workspaceDisabled": "Public links are turned off for this workspace in Settings › General."
       },
       "readOnly": "Shared by {name} · read-only",
       "roles": "Selected roles",
@@ -3588,7 +3588,7 @@
     "ariaStartThread": "Compose {provider} message",
     "ariaUnlink": "Unlink {provider}",
     "compose": {
-      "noAccount": "No usable {provider} account is connected. Connect one under Settings › Channels & calendars."
+      "noAccount": "No usable {provider} account is connected. Connect one under Settings › Connections."
     },
     "emptyHint": "No contact details yet. Phone numbers, email addresses and social profiles that match messages to this record.",
     "groups": {
@@ -3826,7 +3826,7 @@
     },
     "edited": "(edited)",
     "emailActions": "Email actions",
-    "emptyState": "No messages yet. Connect a channel in your profile to start receiving messages.",
+    "emptyState": "No messages yet. Connect an account under Settings › Connections to start receiving messages.",
     "folders": {
       "messageLocations": "Email folders and labels",
       "messageOptions": "Folder options: {folders}",
@@ -3872,7 +3872,7 @@
     "previewVoice": "🎙️ Voice message",
     "rateLimited": "This channel hit its rate limit. You can try again {retryAfter, select, later {later} other {{retryAfter}}}.",
     "refreshDone": "Inbox refreshed.",
-    "refreshNeedsReconnect": "{count, plural, one {# channel needs} other {# channels need}} reconnecting before it can sync. Open Channels & calendars to reconnect.",
+    "refreshNeedsReconnect": "{count, plural, one {# channel needs} other {# channels need}} reconnecting before it can sync. Open Settings › Connections to reconnect.",
     "refreshPartial": "{count, plural, one {# channel} other {# channels}} couldn't be refreshed. The inbox shows what was synced before.",
     "refreshRateLimited": "Some channels hit their rate limit. Try again in a few minutes.",
     "resyncThread": "Resync thread",
@@ -4049,7 +4049,7 @@
     "stepsEyebrow": "How it works",
     "stepsTitle": "{name} in {count} steps.",
     "switch": {
-      "connectDescription": "From Pro, connect LinkedIn, Gmail, Outlook or WhatsApp under Settings, Channels & calendars. Each conversation shows on the linked contact.",
+      "connectDescription": "From Pro, connect LinkedIn, Gmail, Outlook or WhatsApp under Settings › Connections. Each conversation shows on the linked contact.",
       "connectTitle": "Connect LinkedIn and email",
       "eyebrow": "Switching over",
       "importDescription": "Export contacts and deals from your current CRM as Excel or CSV, then use Add from file, one list at a time.",
@@ -4149,8 +4149,8 @@
     "accountHint": "{client} chooses the workspace for each request. If you leave a workspace or are removed from it, {client} loses access to it.",
     "accountTitle": "Allow {client} to use your Customermates account",
     "fixed": {
-      "hint": "This older connection URL only reaches {workspace}. Connections added from Settings → API keys & connectors reach all your workspaces.",
-      "notMember": "This MCP URL belongs to a workspace you are not a member of. Sign in with the account you use there, or connect again with the URL from Settings → API keys & connectors.",
+      "hint": "This older connection URL only reaches {workspace}. Connections added from Settings › Connections reach all your workspaces.",
+      "notMember": "This MCP URL belongs to a workspace you are not a member of. Sign in with the account you use there, or connect again with the URL from Settings › Connections.",
       "unavailable": {
         "inactive": "Your access to {workspace} is deactivated. Ask a workspace administrator to reactivate it.",
         "pending": "Your request to join {workspace} is still waiting for approval. Connect again once an administrator has approved it.",
@@ -4433,7 +4433,7 @@
     "ai": {
       "app": {
         "grok": {
-          "botSteps": "Grok Bot: under Connect apps, choose Add a custom connector, pick Remote HTTPS and paste the URL as the Server URL. Add the HTTP header x-api-key with a standard API key from the API keys page.",
+          "botSteps": "Grok Bot: under Connect apps, choose Add a custom connector, pick Remote HTTPS and paste the URL as the Server URL. Add the HTTP header x-api-key with a standard API key from Settings › Connections.",
           "description": "Grok chat signs in to Customermates with OAuth, so no API key is needed.",
           "steps": "Open grok.com/connectors, click New Connector, choose Custom and paste the URL. Sign in to Customermates and approve access. On Grok Business or Enterprise, a team admin adds the connector in the xAI console first.",
           "title": "Add Customermates as a custom connector in Grok"
@@ -4491,7 +4491,7 @@
           "cursor": "In Cursor, open Settings → Tools & MCP → Add new MCP server, then paste:",
           "gemini": "Add this to ~/.gemini/settings.json (merge into mcpServers if it already exists):"
         },
-        "keyNote": "Copy this setup now. The API key is shown once and can be revoked later from your profile. <guide>Read the full setup guide</guide>.",
+        "keyNote": "Copy this setup now. The API key is shown once. You can delete it later under Settings › Connections. <guide>Read the full setup guide</guide>.",
         "label": "Connect Customermates to {tool}"
       },
       "local": {
@@ -6483,8 +6483,8 @@
     "action": "Schedule meeting",
     "attendeesPlaceholder": "Add an email address and press Enter",
     "blocked": {
-      "needsReconnect": "Your Google or Microsoft account needs to be reconnected under Channels & calendars before meetings can be created.",
-      "noCalendar": "Connect a Google or Microsoft calendar under Channels & calendars to schedule meetings."
+      "needsReconnect": "Your Google or Microsoft account needs to be reconnected under Settings › Connections before meetings can be created.",
+      "noCalendar": "Connect a Google or Microsoft calendar under Settings › Connections to schedule meetings."
     },
     "cancelAction": "Cancel meeting",
     "cancelConfirmDescription": "Google or Outlook cancels the meeting for every attendee and tells them. This cannot be undone.",

@@ -30,7 +30,7 @@ Customermates is source-available (fair-code), not open source in the OSI sense.
 
 Every self-hosted installation uses the Starter feature set. These cloud-only features stay off, even if you also pay for a cloud plan: connected messaging accounts (email, LinkedIn, WhatsApp, Instagram, Telegram, Messenger), the unified Inbox, connected calendars and their events, scheduling meetings and booking pages, the hosted assistant Mate with its hosted AI credits, Routines, which Mate runs, and the AI workspace setup in onboarding, so a new workspace starts with no lists. External AI clients still work through MCP with your own AI provider. Enterprise SSO (SAML) and white-labeling are not implemented in either deployment model.
 
-The app hides what does not apply: the sidebar shows no Inbox or Routines, but Automations does show, Settings has no Billing or Channels & calendars page, and the role editor hides the **Inbox messages** row and names the Routines row **Automations**. Opening one of those pages by URL returns you to the Dashboard.
+The app hides what does not apply: the sidebar shows no Inbox or Routines, but Automations does show, Settings has no Billing page, Connections has no **Inbox & calendar**, and the role editor hides the **Inbox messages** row and names the Routines row **Automations**. Opening one of those pages by URL returns you to the Dashboard.
 
 Everything else works as in the cloud: lists and views, Excel import and export, Data model, dashboard widgets, members and roles, the Activity log, REST, webhooks and MCP.
 
@@ -162,7 +162,7 @@ In `.env`, remove the `#` in front of the lines for the providers you use, fill 
 
 The MCP endpoint is `<BASE_URL>/api/v1/mcp`, for example `https://crm.example.com/api/v1/mcp`. There are two ways to authenticate:
 
-- **API key** in the `x-api-key` header, for clients that run on your machine: Claude Code, Claude Desktop, Codex, Cursor and Gemini CLI. Create the key with [New API key](app:settings/api-keys?focus=generate) on [API keys & connectors](app:settings/api-keys); **Quick connections** there shows the setup snippet with the address you opened the app under. The client only has to reach the URL, so a local network address works. See [Connect CLI and editor clients](/docs/connect-cli).
+- **API key** in the `x-api-key` header, for clients that run on your machine: Claude Code, Claude Desktop, Codex, Cursor and Gemini CLI. Create the key with [New API key](app:settings/api-keys?focus=generate) on [Connections](app:settings/api-keys); **Quick connections** there shows the setup snippet with the address you opened the app under. The client only has to reach the URL, so a local network address works. See [Connect CLI and editor clients](/docs/connect-cli).
 - **OAuth sign-in**, for clients that connect from their provider's cloud, such as a Claude custom connector. These need a `BASE_URL` that is reachable from the internet over HTTPS. See [Connect Claude and ChatGPT](/docs/connect-custom-connector).
 
 The hosted in-app Assistant is cloud-only: Mate is not available on self-hosted instances. External MCP uses your own AI provider. Enterprise SSO and white-labeling are not implemented in either deployment model.

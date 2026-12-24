@@ -613,14 +613,14 @@ describe("initial channel errors and existing channel recovery evidence", () => 
     {
       locale: "en" as const,
       query: "Error connecting my Gmail channel",
-      setupAction: "Click Connect channel and pick an entry",
-      errorAction: "On any other error, start again from Connect channel.",
+      setupAction: "Click Connect account and pick an entry",
+      errorAction: "On any other error, start again from Connect account.",
     },
     {
       locale: "de" as const,
       query: "Fehler beim Verbinden des Gmail-Kanals",
-      setupAction: "Klicken Sie auf Kanal verbinden und wählen Sie einen Eintrag",
-      errorAction: "Bei jedem anderen Fehler beginnen Sie erneut mit Kanal verbinden.",
+      setupAction: "Klicken Sie auf Konto verbinden und wählen Sie einen Eintrag",
+      errorAction: "Bei jedem anderen Fehler beginnen Sie erneut mit Konto verbinden.",
     },
   ])(
     "keeps the setup action and its initial error recovery in $locale",
@@ -1021,7 +1021,7 @@ describe("matching opening instructions in a full classifier pool", () => {
     const [question] = docsRankSpec(candidates, "docs", "Wie erstelle ich einen API-Schlüssel?").questions;
     const evidence = optionEvidence(question.options.s0);
     expect(evidence).toContain(
-      "Öffnen Sie in den Einstellungen API-Schlüssel & Konnektoren und klicken Sie auf Neuer API-Schlüssel.",
+      "Öffnen Sie in den Einstellungen Verbindungen und klicken Sie auf Neuer API-Schlüssel.",
     );
     expect(evidence).toContain("klicken Sie auf API-Key erstellen");
     expect(evidence.indexOf("Öffnen Sie in den Einstellungen")).toBeLessThan(

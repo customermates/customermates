@@ -22,7 +22,7 @@
     "workspaceDeleted": "Workspace gelöscht"
   },
   "AccountsRemovedNotice": {
-    "body": "Dein Plan wurde auf {plan} umgestellt. Um das Limit deines Plans einzuhalten, habe ich die erforderliche Anzahl verbundener Konten entfernt: {accounts}. Deine Nachrichten und Kontakte sind weiterhin vorhanden. Du kannst die Konten jederzeit auf der Seite „Verbundene Konten“ erneut verbinden.",
+    "body": "Dein Tarif wurde auf {plan} umgestellt. Um das Limit deines Tarifs einzuhalten, habe ich verbundene Konten entfernt: {accounts}. Deine Nachrichten und Kontakte sind weiterhin vorhanden. Du kannst die Konten jederzeit unter Einstellungen › Verbindungen neu verbinden.",
     "cta": "Verbundene Konten ansehen",
     "greeting": "Hallo {firstName},",
     "signoff": "Viele Grüße\nBen",
@@ -1246,10 +1246,10 @@
   "Automations": {
     "agent": {
       "anyRunner": "Beliebiger verfügbarer Runner",
-      "askAdmin": "Ein Admin kann das unter Einstellungen, Agenten einrichten.",
+      "askAdmin": "Ein Admin kann das unter Einstellungen › Agenten einrichten.",
       "defaultModel": "Standardmodell des Schlüssels",
       "model": "Modell",
-      "openSettings": "Einstellungen, Agenten öffnen",
+      "openSettings": "Einstellungen › Agenten öffnen",
       "ownerRunner": "Läuft auf einem Runner der Person, der diese Automatisierung gehört. Runner sind persönlich, deine werden hier deshalb nicht aufgeführt.",
       "prompt": "Was soll der Agent tun?",
       "promptPlaceholder": "Zum Beispiel: Verfasse eine kurze, freundliche Antwort und speichere sie zur Prüfung.",
@@ -1725,7 +1725,7 @@
         "telegram": "Telegram verbinden",
         "whatsapp": "WhatsApp verbinden"
       },
-      "connectChannel": "Kanal verbinden",
+      "connectChannel": "Konto verbinden",
       "switchWorkspace": "Workspace wechseln…",
       "themeDark": "Dunkle Darstellung verwenden",
       "themeLight": "Helle Darstellung verwenden",
@@ -1777,7 +1777,7 @@
           "openai": "ChatGPT, Codex, OpenAI, MCP, Konnektor, KI"
         },
         "channels": {
-          "connect": "E-Mail verbinden, Konto hinzufügen, LinkedIn, WhatsApp",
+          "connect": "Kanal verbinden, E-Mail verbinden, Konto hinzufügen, LinkedIn, WhatsApp",
           "facebook": "Messenger, Facebook-Chat, Facebook-Seiten, Meta, Social",
           "google": "Google Kalender, Google Calendar, Gmail, Google Workspace, E-Mail, Kalender",
           "imap": "E-Mail, Mailserver, eigene Domain, Postfach",
@@ -2005,11 +2005,11 @@
       "calendarEventChangeUnsupported": "Diese Änderung passt nicht zum Termin. Ganztägige Termine bekommen Daten, Termine mit Uhrzeit bekommen Zeiten, und nur ein Termin aus einer Serie lässt sich für alle Termine der Serie ändern.",
       "calendarEventNotFound": "Kalenderereignis-ID nicht gefunden oder nicht zugänglich.",
       "calendarExportIncomplete": "Dieser Zeitraum enthält mehr Einträge, als ein Export aufnehmen kann. Wähle einen kürzeren Zeitraum oder engere Filter für die Datumsquellen.",
-      "calendarNeedsReconnect": "Verbinde dein Google- oder Microsoft-Konto unter Kanäle & Kalender erneut, um Kalenderänderungen zu erlauben, und versuche es dann noch einmal.",
+      "calendarNeedsReconnect": "Verbinde dein Google- oder Microsoft-Konto unter Einstellungen › Verbindungen neu, um Kalenderänderungen zu erlauben, und versuche es dann erneut.",
       "calendarNotFound": "Kalender-ID nicht gefunden oder nicht zugänglich.",
       "calendarSubscriptionLimitReached": "Du kannst bis zu {limit} Kalenderabonnements haben. Widerrufe eines, um ein neues zu erstellen.",
       "calendarSubscriptionNotFound": "Dieses Kalenderabonnement gibt es nicht mehr.",
-      "calendarWriteUnavailable": "Kein verbundener Google- oder Microsoft-Kalender kann geändert werden. Verbinde zuerst unter Kanäle & Kalender einen Kalender.",
+      "calendarWriteUnavailable": "Kein verbundener Google- oder Microsoft-Kalender kann geändert werden. Verbinde zuerst unter Einstellungen › Verbindungen einen Kalender.",
       "channelAlreadyLinked": "Diese Telefonnummer, E-Mail-Adresse oder dieses Profil ist bereits mit einem anderen Datensatz verknüpft.",
       "chatThreadRequired": "Dies ist ein E-Mail-Verlauf. Antworte darauf mit einer E-Mail statt mit einer Chatnachricht.",
       "connectedAccountEmailChangeRequired": "Übergib eine Signatur, E-Mail-Einstellungen oder beides.",
@@ -2192,7 +2192,7 @@
       "trashChanged": "Der Papierkorb hat sich zwischenzeitlich geändert. Prüfe, was gelöscht wird, und versuche es erneut.",
       "trashItemNotFound": "Dieses Element ist nicht mehr im Papierkorb.",
       "unipileAccountRestricted": "Der Anbieter hat diesen Kanal eingeschränkt. Neu verbinden behebt das nicht; kläre die Einschränkung zuerst mit dem Anbieter.",
-      "unipileDisconnectedAccount": "Der Kanal ist getrennt. Die Person, der er gehört, muss ihn unter Kanäle & Kalender neu verbinden, bevor er wieder nutzbar ist.",
+      "unipileDisconnectedAccount": "Der Kanal ist getrennt. Die Person, der er gehört, muss ihn unter Einstellungen › Verbindungen neu verbinden, bevor er wieder nutzbar ist.",
       "unipileFeatureUnavailable": "Das ist auf diesem Kanal nicht verfügbar. Ein erneuter Versuch hilft nicht; das Team wurde benachrichtigt.",
       "unipileInvalidRequest": "Der Anbieter hat die Anfrage als ungültig abgelehnt. Bitte Kennungen und Parameter prüfen.",
       "unipileMessagingUnavailable": "E-Mail ist für dieses Konto nicht verfügbar. Wähle einen verbundenen E-Mail-Kanal; der Kalenderzugriff ist davon unabhängig.",
@@ -2767,11 +2767,11 @@
     },
     "checkpointToastDescription": "Die Sicherheitsüberprüfung konnte nicht abgeschlossen werden. Starte die Verbindung erneut und kontaktiere den Support, falls das Problem bestehen bleibt.",
     "checkpointToastTitle": "Verifizierung fehlgeschlagen",
-    "connectAccount": "Kanal verbinden",
+    "connectAccount": "Konto verbinden",
     "connectedAt": "Verbunden",
     "connectedNote": "Verbunden",
     "connectedToastDescription": "Dein Verlauf wird im Hintergrund importiert. Das kann ein paar Minuten dauern. Du kannst in der Zwischenzeit weiterarbeiten.",
-    "connectedToastTitle": "Kanal verbunden",
+    "connectedToastTitle": "Konto verbunden",
     "disconnect": "Trennen",
     "disconnectedToastDescription": "Dieses Konto ist beim Anbieter nicht mehr verbunden. Verbinde es mit deinen aktuellen Anmeldedaten neu.",
     "disconnectedToastTitle": "Konto getrennt",
@@ -2827,7 +2827,7 @@
     "expiredLinkToastDescription": "Dieser Verbindungslink ist abgelaufen. Erstelle auf dieser Seite einen neuen und versuche es erneut.",
     "expiredLinkToastTitle": "Link abgelaufen",
     "failedToastDescription": "Da ist etwas schiefgelaufen. Versuche es erneut oder kontaktiere den Support, wenn das Problem bestehen bleibt.",
-    "failedToastTitle": "Kanalverbindung fehlgeschlagen",
+    "failedToastTitle": "Konto nicht verbunden",
     "folderHidden": "Ausgeblendet",
     "folders": "Ordner",
     "foldersShown": "{shown} von {total} synchronisiert",
@@ -2883,7 +2883,7 @@
       "foldersCount": "Ordner {shown}/{total}",
       "label": "Kontobereiche"
     },
-    "title": "Kanäle",
+    "title": "Verbindungen",
     "upgradeToBusinessForMoreAccounts": "Du hast die im Pro-Tarif enthaltenen verbundenen Konten erreicht. Wechsle zu Business, um weitere zu verbinden.",
     "upsellDialogTitle": "Upgrade, um mehr Konten zu verbinden",
     "visibility": "Sichtbarkeit",
@@ -3370,7 +3370,7 @@
         "published": "Öffentlicher Link erstellt",
         "revoked": "Öffentlicher Link deaktiviert",
         "saveToCreate": "Speichere, um den Link zu erstellen.",
-        "workspaceDisabled": "Öffentliche Links sind für diesen Workspace unter Einstellungen, Allgemein ausgeschaltet."
+        "workspaceDisabled": "Öffentliche Links sind für diesen Workspace unter Einstellungen › Allgemein ausgeschaltet."
       },
       "readOnly": "Geteilt von {name} · nur lesen",
       "roles": "Ausgewählte Rollen",
@@ -3588,7 +3588,7 @@
     "ariaStartThread": "{provider}-Nachricht verfassen",
     "ariaUnlink": "{provider} entfernen",
     "compose": {
-      "noAccount": "Kein nutzbares {provider} Konto verbunden. Verbinde eines unter Einstellungen › Kanäle & Kalender."
+      "noAccount": "Kein nutzbares {provider}-Konto verbunden. Verbinde eines unter Einstellungen › Verbindungen."
     },
     "emptyHint": "Noch keine Kontaktdaten. Telefonnummern, E-Mail-Adressen und Social-Media-Profile, über die Nachrichten diesem Datensatz zugeordnet werden.",
     "groups": {
@@ -3826,7 +3826,7 @@
     },
     "edited": "(bearbeitet)",
     "emailActions": "E-Mail-Aktionen",
-    "emptyState": "Noch keine Nachrichten. Verbinde einen Kanal im Profil, um Nachrichten zu empfangen.",
+    "emptyState": "Noch keine Nachrichten. Verbinde unter Einstellungen › Verbindungen ein Konto, um Nachrichten zu empfangen.",
     "folders": {
       "messageLocations": "E-Mail-Ordner und Labels",
       "messageOptions": "Ordneroptionen: {folders}",
@@ -3872,7 +3872,7 @@
     "previewVoice": "🎙️ Sprachnachricht",
     "rateLimited": "Das Rate-Limit dieses Kanals wurde erreicht. Du kannst es {retryAfter, select, later {später} other {{retryAfter}}} erneut versuchen.",
     "refreshDone": "Posteingang aktualisiert.",
-    "refreshNeedsReconnect": "{count, plural, one {# Kanal muss} other {# Kanäle müssen}} neu verbunden werden, bevor synchronisiert werden kann. Öffne Kanäle & Kalender, um sie neu zu verbinden.",
+    "refreshNeedsReconnect": "{count, plural, one {# Kanal muss} other {# Kanäle müssen}} neu verbunden werden, bevor synchronisiert werden kann. Öffne dafür Einstellungen › Verbindungen.",
     "refreshPartial": "{count, plural, one {# Kanal konnte} other {# Kanäle konnten}} nicht aktualisiert werden. Der Posteingang zeigt den zuletzt synchronisierten Stand.",
     "refreshRateLimited": "Einige Kanäle haben ihr Rate-Limit erreicht. Bitte in ein paar Minuten erneut versuchen.",
     "resyncThread": "Konversation neu synchronisieren",
@@ -4049,7 +4049,7 @@
     "stepsEyebrow": "So funktioniert es",
     "stepsTitle": "{name} in {count} Schritten.",
     "switch": {
-      "connectDescription": "Ab Pro verbinden Sie LinkedIn, Gmail, Outlook oder WhatsApp unter Einstellungen, Kanäle & Kalender. Jede Unterhaltung erscheint beim verknüpften Kontakt.",
+      "connectDescription": "Ab Pro verbinden Sie LinkedIn, Gmail, Outlook oder WhatsApp unter Einstellungen › Verbindungen. Jede Unterhaltung erscheint beim verknüpften Kontakt.",
       "connectTitle": "LinkedIn und E-Mail verbinden",
       "eyebrow": "Der Wechsel",
       "importDescription": "Exportieren Sie Kontakte und Deals aus Ihrem bisherigen CRM als Excel oder CSV und nutzen Sie Aus Datei hinzufügen, eine Liste nach der anderen.",
@@ -4149,8 +4149,8 @@
     "accountHint": "{client} wählt für jede Anfrage den Workspace. Wenn du einen Workspace verlässt oder daraus entfernt wirst, verliert {client} den Zugriff darauf.",
     "accountTitle": "{client} den Zugriff auf dein Customermates-Konto erlauben",
     "fixed": {
-      "hint": "Diese ältere Verbindungs-URL erreicht nur {workspace}. Verbindungen, die du unter Einstellungen → API-Schlüssel & Konnektoren hinzufügst, erreichen alle deine Workspaces.",
-      "notMember": "Diese MCP-URL gehört zu einem Workspace, in dem du kein Mitglied bist. Melde dich mit dem Konto an, das du dort nutzt, oder verbinde erneut mit der URL unter Einstellungen → API-Schlüssel & Konnektoren.",
+      "hint": "Diese ältere Verbindungs-URL erreicht nur {workspace}. Verbindungen, die du unter Einstellungen › Verbindungen hinzufügst, erreichen alle deine Workspaces.",
+      "notMember": "Diese MCP-URL gehört zu einem Workspace, in dem du kein Mitglied bist. Melde dich mit dem Konto an, das du dort nutzt, oder verbinde erneut mit der URL unter Einstellungen › Verbindungen.",
       "unavailable": {
         "inactive": "Dein Zugriff auf {workspace} ist deaktiviert. Bitte eine Person mit Admin-Rechten, ihn wieder zu aktivieren.",
         "pending": "Deine Anfrage für {workspace} wartet noch auf Genehmigung. Verbinde erneut, sobald eine Person mit Admin-Rechten sie genehmigt hat.",
@@ -4433,7 +4433,7 @@
     "ai": {
       "app": {
         "grok": {
-          "botSteps": "Grok Bot: Wähle unter Connect apps die Option Add a custom connector, dann Remote HTTPS, und füge die URL als Server URL ein. Lege den HTTP-Header x-api-key mit einem Standard-API-Schlüssel von der Seite API-Schlüssel an.",
+          "botSteps": "Grok Bot: Wähle unter Connect apps die Option Add a custom connector, dann Remote HTTPS, und füge die URL als Server URL ein. Lege den HTTP-Header x-api-key mit einem Standard-API-Schlüssel aus Einstellungen › Verbindungen an.",
           "description": "Grok im Chat meldet sich per OAuth bei Customermates an, ein API-Schlüssel ist nicht nötig.",
           "steps": "Öffne grok.com/connectors, klicke auf New Connector, wähle Custom und füge die URL ein. Melde dich bei Customermates an und bestätige den Zugriff. Bei Grok Business oder Enterprise legt zuerst ein Team-Admin den Connector in der xAI-Konsole an.",
           "title": "Customermates als Custom Connector in Grok hinzufügen"
@@ -4491,7 +4491,7 @@
           "cursor": "In Cursor: Settings → Tools & MCP → Add new MCP server öffnen und einfügen:",
           "gemini": "Zu ~/.gemini/settings.json hinzufügen (gibt es mcpServers schon, dort ergänzen):"
         },
-        "keyNote": "Kopiere diese Einrichtung jetzt. Der API-Key wird nur einmal angezeigt und kann später in deinem Profil widerrufen werden. <guide>Vollständige Anleitung lesen</guide>.",
+        "keyNote": "Kopiere diese Einrichtung jetzt. Der API-Schlüssel wird nur einmal angezeigt. Löschen kannst du ihn später unter Einstellungen › Verbindungen. <guide>Vollständige Anleitung lesen</guide>.",
         "label": "Customermates mit {tool} verbinden"
       },
       "local": {
@@ -6483,8 +6483,8 @@
     "action": "Termin planen",
     "attendeesPlaceholder": "E-Mail-Adresse eingeben und Enter drücken",
     "blocked": {
-      "needsReconnect": "Dein Google- oder Microsoft-Konto muss unter Kanäle & Kalender neu verbunden werden, bevor Termine angelegt werden können.",
-      "noCalendar": "Verbinde unter Kanäle & Kalender einen Google- oder Microsoft-Kalender, um Termine zu planen."
+      "needsReconnect": "Dein Google- oder Microsoft-Konto muss unter Einstellungen › Verbindungen neu verbunden werden, bevor Termine angelegt werden können.",
+      "noCalendar": "Verbinde unter Einstellungen › Verbindungen einen Google- oder Microsoft-Kalender, um Termine zu planen."
     },
     "cancelAction": "Termin absagen",
     "cancelConfirmDescription": "Google oder Outlook sagt den Termin für alle Teilnehmenden ab und benachrichtigt sie. Das lässt sich nicht rückgängig machen.",

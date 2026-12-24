@@ -66,7 +66,7 @@ test("settings live in one area reached from the workspace menu, with Back to th
       "nav-settings-incoming-webhooks",
       "nav-settings-webhook-deliveries",
     ]);
-    // Channels & calendars and API keys & connectors are one page, Connections, in both editions.
+    // The channels and the API keys are on one page, Connections, in both editions.
     for (const merged of ["#nav-settings-channels", "#nav-settings-api-keys"])
       await expect(page.locator(merged)).toHaveCount(0);
     const accountItems = await page
