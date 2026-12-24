@@ -11,7 +11,7 @@ export const PUBLIC_TOKEN_ROUTES = [
 
 const BASE64URL_NANOID_AND_HEX_TOKEN_ALPHABET = "A-Za-z0-9_-";
 
-const SENTENCE_PUNCTUATION_PASTED_INTO_LINKS = ".,;:!?)\\]}>'\"*`~…–—”’»›）」』】〉》。，、！？；：\\u00a0\\u200b";
+const SENTENCE_PUNCTUATION_PASTED_INTO_LINKS = ".,;:!?)\\]}>'\"*`~…–—“”‘’«»‹›）」』】〉》。，、！？；：\\u00a0\\u200b";
 
 const PREFIXES = PUBLIC_TOKEN_ROUTES.map((route) => escapeRegExp(route.replace("/:token", "")))
   .sort((a, b) => b.length - a.length)
