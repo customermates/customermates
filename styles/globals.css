@@ -93,8 +93,6 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --radius-card: calc(var(--radius) + 12px);
-  --radius-panel: calc(var(--radius) + 16px);
   --breakpoint-nav: 56rem;
   --container-marketing: 80rem;
   --container-live-preview: 84rem;
@@ -480,7 +478,6 @@
   --marketing-gutter: 1.25rem;
   --marketing-gutter-lg: 2rem;
   --marketing-column-gap: 0.5rem;
-  --marketing-duration: 200ms;
   --marketing-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --background: #f6f6f8;
   --foreground: #000000;
@@ -1014,19 +1011,6 @@ path:focus {
     @apply relative text-muted-foreground;
   }
 
-  .marketing-transition {
-    transition-property:
-      color, background-color, border-color, opacity, transform;
-    transition-duration: var(--marketing-duration);
-    transition-timing-function: var(--marketing-ease);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .marketing-transition {
-      transition: none;
-    }
-  }
-
   .text-display {
     @apply text-balance;
     font-size: clamp(2.5rem, 1.55rem + 3.8vw, 4.5rem);
@@ -1038,34 +1022,8 @@ path:focus {
     overflow-wrap: break-word;
   }
 
-  .text-hero {
-    @apply text-balance;
-    font-size: clamp(2.5rem, 1.55rem + 3.8vw, 4.5rem);
-    line-height: 1.04;
-    letter-spacing: -0.042em;
-    font-weight: 600;
-    color: var(--foreground);
-    hyphens: auto;
-    overflow-wrap: break-word;
-  }
-
-  .text-display-sm {
-    @apply text-balance;
-    font-size: clamp(2rem, 1.55rem + 1.8vw, 3rem);
-    line-height: 1.08;
-    letter-spacing: -0.034em;
-    font-weight: 600;
-    color: var(--foreground);
-    hyphens: auto;
-    overflow-wrap: break-word;
-  }
-
   .text-display-gradient {
     color: var(--foreground);
-  }
-
-  :is(.text-display, .text-display-sm, .text-hero, .text-display-gradient) .text-muted-foreground {
-    color: var(--muted-foreground);
   }
 
   .text-lede {
@@ -1079,10 +1037,6 @@ path:focus {
 
   .text-eyebrow {
     @apply text-sm font-medium text-muted-foreground;
-  }
-
-  .text-meta {
-    @apply text-xs leading-relaxed text-muted-foreground;
   }
 
   .interactive-surface {
