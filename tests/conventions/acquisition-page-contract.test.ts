@@ -223,7 +223,7 @@ describe("approved acquisition page contract", () => {
       "app/[locale]/(static)/for/page.tsx",
       "app/[locale]/(static)/compare/page.tsx",
       "components/marketing/related-pages.tsx",
-      "components/marketing/post-card.tsx",
+      "components/marketing/link-card.tsx",
       "app/[locale]/(static)/blog/blog-post-card.tsx",
     ]) {
       const source = readFileSync(join(REPO_ROOT, route), "utf8");

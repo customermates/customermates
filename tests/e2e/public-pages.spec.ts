@@ -489,6 +489,32 @@ test.describe("live demo in the docs", () => {
   });
 });
 
+test.describe("card that leads to another page", () => {
+  test("opens it from its text and from its foot, not only from its title", async ({ browser }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      for (const [path, cards] of [
+        ["/templates", "[data-template-card]"],
+        ["/blog", "[data-hub-results] > article"],
+      ]) {
+        for (const spot of ["text", "foot"]) {
+          await page.goto(publicPath(path));
+          const card = page.locator(cards).first();
+          const target = await card.getByRole("link").getAttribute("href");
+          await card.scrollIntoViewIfNeeded();
+          const box = (await card.boundingBox())!;
+          await card.click({ position: { x: 60, y: spot === "text" ? box.height / 2 : box.height - 32 } });
+          await expect(page, `${path}, a click on the ${spot}`).toHaveURL(new RegExp(`${target}$`));
+        }
+      }
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+});
+
 test.describe("blog post", () => {
   test("offers the trial once, right before its first section", async ({ browser }, testInfo) => {
     const visitor = await anonymous(browser, testInfo);

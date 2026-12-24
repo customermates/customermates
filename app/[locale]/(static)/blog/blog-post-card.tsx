@@ -1,7 +1,7 @@
 import type { BlogPost } from "@/core/fumadocs/schemas/blog-posts";
 import type { ContentLocale } from "@/i18n/locale-registry";
 
-import { PostCard } from "@/components/marketing/post-card";
+import { LinkCard } from "@/components/marketing/link-card";
 import { PostCardDate } from "@/components/marketing/post-card-date";
 import { TagList } from "@/components/marketing/tag-list";
 
@@ -15,14 +15,20 @@ type Props = BlogPost & {
 
 export function BlogPostCard({ author, date, description, featured, locale, tags, title, url }: Props) {
   return (
-    <PostCard
-      bottom={tags.length > 0 ? <TagList tags={tags} /> : null}
-      description={description}
-      featured={featured}
+    <LinkCard
+      foot={tags.length > 0 ? <TagList tags={tags} /> : null}
+      heading="h2"
       href={url}
+      meta={
+        <div className="flex items-center justify-between gap-2">
+          <span className="truncate">{author}</span>
+
+          <PostCardDate date={String(date)} locale={locale} />
+        </div>
+      }
+      size={featured ? "lg" : "default"}
+      text={description}
       title={title}
-      topLeft={<span className="truncate">{author}</span>}
-      topRight={<PostCardDate date={String(date)} locale={locale} />}
     />
   );
 }
