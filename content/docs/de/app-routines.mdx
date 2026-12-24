@@ -1,9 +1,9 @@
 ---
-title: "Routinen: Geplante und ereignisgesteuerte Assistenzläufe"
+title: "Routinen: Geplante und ereignisgesteuerte Läufe von Mate"
 description: "Routinen führen Mate nach Zeitplan oder bei Datensatzänderungen aus, mit dem Mate-Kontingent des Eigentümers, Limits, Laufstatus und Freigaben."
 ---
 
-Eine Routine ist eine gespeicherte Anweisung plus ein Auslöser. Greift der Auslöser, öffnet Customermates eine neue Assistenten-Unterhaltung, sendet Ihre Anweisung und lässt Mate selbstständig arbeiten. Routinen gibt es nur in Customermates Cloud, weil sie das monatliche Mate-Kontingent des Eigentümers nutzen. Um eine geplante Anweisung stattdessen mit Ihrem eigenen Anbieter-Schlüssel oder Ihrem eigenen Runner auszuführen, nutzen Sie eine [Automatisierung nach Zeitplan](/docs/app-automations#on-a-schedule) mit einem Schritt **Agenten fragen**.
+Eine Routine ist eine gespeicherte Anweisung plus ein Auslöser. Greift der Auslöser, öffnet Customermates einen neuen Chat mit Mate, sendet Ihre Anweisung und lässt Mate selbstständig arbeiten. Routinen gibt es nur in Customermates Cloud, weil sie das monatliche Mate-Kontingent des Eigentümers nutzen. Um eine geplante Anweisung stattdessen mit Ihrem eigenen Anbieter-Schlüssel oder Ihrem eigenen Runner auszuführen, nutzen Sie eine [Automatisierung nach Zeitplan](/docs/app-automations#on-a-schedule) mit einem Schritt **Agenten fragen**.
 
 Wer Routinen sieht, richtet sich nach der Zeile **Routinen und Automatisierungen** der jeweiligen Rolle unter [Rollen](app:settings/roles): **Lesen** mit **Alle** zeigt jede Routine im Workspace, **Zugewiesen** nur die eigenen, und **Keine** blendet [Routinen](app:automations) aus. Anlegen erfordert **Erstellen**, eigene Routinen bearbeiten **Bearbeiten**. Alle, die eine Routine sehen, sehen die Zusammenfassungen ihrer Läufe; das vollständige Transkript bleibt bei der Person, unter deren Identität der Lauf ausgeführt wurde.
 
@@ -72,7 +72,7 @@ Mate erfährt vor Ihren Anweisungen, was passiert ist: das Ereignis, die Art des
 | **Erfolgreich** | Der Lauf hat seine Anweisung abgeschlossen |
 | **Teilweise** | Vorzeitig gestoppt, etwa an der Obergrenze pro Lauf oder weil eine Richtlinie eine Aktion abgelehnt hat |
 | **Fehlgeschlagen** | Endete mit einem Fehler oder ohne verwertbares Ergebnis |
-| **Übersprungen** | Wartete, ist aber nicht gestartet: Die Routine war pausiert, die Stundenobergrenze war erreicht, der Datensatz passte nicht mehr zu den Filtern oder zum Zugriff des Eigentümers, der Auslöser wurde geändert, der Lauf wurde gestoppt oder der Assistent war mit einem anderen Lauf beschäftigt |
+| **Übersprungen** | Wartete, ist aber nicht gestartet: Die Routine war pausiert, die Stundenobergrenze war erreicht, der Datensatz passte nicht mehr zu den Filtern oder zum Zugriff des Eigentümers, der Auslöser wurde geändert, der Lauf wurde gestoppt oder Mate war mit einem anderen Lauf beschäftigt |
 | **Blockiert** | Mate konnte nicht starten, weil Customermates die KI-Arbeit pausiert hat, das Kontingent des Eigentümers aufgebraucht ist, der Eigentümer inaktiv ist oder eine andere Startprüfung fehlschlug. Der Lauf enthält einen `error`-Grund wie `platformPaused` oder `agentLimitReached`. Admins des Workspace können eine Customermates-Pause nicht aufheben. Sie können eine einzelne Routine pausieren; dafür steht `adminPaused`. |
 
 Ein Lauf, der an seiner Obergrenze von 10 % eines Starter-Kontingents pro Lauf stoppt, nennt das in seiner Zusammenfassung und in **Details zum Lauf**; diese Obergrenze ist vom monatlichen Kontingent des Eigentümers getrennt. Der Lauf stoppt vor einer Modellrunde, wenn der bereits gezählte Verbrauch plus das, was diese Runde höchstens kosten kann, reserviert wie unter [Abrechnung einer Anfrage](/docs/app-assistant#credits) beschrieben, diese Obergrenze überschreiten würde.
