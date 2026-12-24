@@ -144,6 +144,16 @@
   }
 }
 
+/* On the narrowest phones and on a low screen, such as a phone held sideways, the largest title steps down on every
+   page: a long word stays inside the margins, and the title leaves room for what follows it. */
+@media (width < 22.5rem), (height < 30rem) {
+  .mk-hero {
+    font-size: 2rem;
+    line-height: 1.08;
+    letter-spacing: -0.034em;
+  }
+}
+
 /* The closing card is narrower than the page. On the narrowest phones its heading steps down too, so that a long word
    fits. */
 @media (width < 22.5rem) {
