@@ -4,8 +4,6 @@ export const WEBHOOK_INBOUND_SOURCE = MessagingInboundEventSource.webhook;
 export const WEBHOOK_REPROCESS_MAX_ATTEMPTS = 10;
 export const WEBHOOK_REPROCESS_MAX_AGE_DAYS = 30;
 export const INBOUND_EVENT_RETENTION_DAYS = 30;
-export const INBOUND_EVENT_PRUNE_BATCH_LIMIT = 1_000;
-export const INBOUND_EVENT_PRUNE_MAX_BATCHES = 20;
 
 type InboundEventRow = Pick<MessagingInboundEvent, "id" | "payload" | "processed" | "receivedAt">;
 
