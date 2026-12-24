@@ -1,5 +1,6 @@
-import { createHash, createHmac, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 
+import { constantTimeEqual } from "@/core/security/constant-time-equal";
 import { MINUTE_MS } from "@/core/utils/date";
 
 export const CONFIRMATION_TOKEN_TTL_MS = 15 * MINUTE_MS;
@@ -69,8 +70,6 @@ export function checkConfirmationToken(
   if (!encodedExpiry || !provided || rest.length > 0) return "malformed";
   const expiresAt = Number.parseInt(encodedExpiry, 36);
   if (!Number.isSafeInteger(expiresAt) || expiresAt.toString(36) !== encodedExpiry) return "malformed";
-  const expected = new TextEncoder().encode(signature(secret, subject, expiresAt));
-  const actual = new TextEncoder().encode(provided);
-  if (expected.length !== actual.length || !timingSafeEqual(expected, actual)) return "mismatch";
+  if (!constantTimeEqual(provided, signature(secret, subject, expiresAt))) return "mismatch";
   return expiresAt < now ? "expired" : "valid";
 }
