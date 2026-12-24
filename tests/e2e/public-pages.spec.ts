@@ -293,6 +293,57 @@ test.describe("short facts under the buttons of a page", () => {
   });
 });
 
+function mainButtons(page: Page) {
+  return page.locator("main .mk-button").filter({ visible: true });
+}
+
+/** Main buttons whose text leaves them at the side or whose arrow has lost its size. */
+function cutButtons(page: Page) {
+  return mainButtons(page).evaluateAll((buttons) =>
+    buttons
+      .filter((button) => {
+        const { left, right } = button.getBoundingClientRect();
+        const content = document.createRange();
+        content.selectNodeContents(button);
+        const { left: start, right: end } = content.getBoundingClientRect();
+        const arrow = button.querySelector("svg[data-mk-arrow]")?.getBoundingClientRect().width ?? 16;
+        return start < left + 1 || end > right - 1 || arrow < 16;
+      })
+      .map((button) => button.textContent),
+  );
+}
+
+test.describe("public pages on a narrow phone", () => {
+  test.skip(e2eAppMode() === "self-hosted", "A self-hosted root opens the sign-in page instead of the home page");
+
+  test("show the whole text of every main button and an arrow of full size, in long languages too", async ({
+    browser,
+  }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      await page.setViewportSize({ width: 320, height: 568 });
+      for (const locale of ["de", "es", "nl", "pl"]) {
+        for (const path of ["/", "/pricing", "/blog/outlook-crm-integration"]) {
+          await page.goto(publicPath(path, locale));
+          expect(await mainButtons(page).count(), `${locale} ${path}`).toBeGreaterThan(1);
+          expect(await cutButtons(page), `${locale} ${path}`).toEqual([]);
+        }
+      }
+
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(publicPath("/pricing", "pl"));
+      const heights = await mainButtons(page).evaluateAll((buttons) =>
+        buttons.map((button) => (button as HTMLElement).offsetHeight),
+      );
+      expect([...new Set(heights)].sort(), "one line each on a wide screen").toEqual([40, 46]);
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+});
+
 test.describe("public pages with the keyboard", () => {
   test.skip(e2eAppMode() === "self-hosted", "A self-hosted root opens the sign-in page instead of the home page");
 
