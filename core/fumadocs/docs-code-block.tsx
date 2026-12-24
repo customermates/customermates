@@ -47,7 +47,14 @@ function CodeCopyButton({ className }: { className?: string }) {
   );
 }
 
-export function DocsCodeBlock(props: ComponentProps<"pre">) {
+const CUT_CODE_FADE_CLASS = "max-md:mask-r-from-[calc(100%-var(--padding-right))] focus-visible:mask-none";
+
+const PLAIN_TEXT_CLASS =
+  "max-md:w-auto max-md:whitespace-pre-wrap max-md:[--padding-right:calc(var(--spacing)*10)] max-md:*:text-sm!";
+
+type Props = ComponentProps<"pre"> & { "data-language"?: string };
+
+export function DocsCodeBlock(props: Props) {
   const renderActions = ({ className }: { className?: string; children?: ReactNode }) => (
     <CodeCopyButton className={className} />
   );
@@ -57,9 +64,9 @@ export function DocsCodeBlock(props: ComponentProps<"pre">) {
       {...props}
       Actions={renderActions}
       allowCopy={false}
-      viewportProps={{ className: cn("rounded-[inherit]", FOCUS_EDGE_CLASS) }}
+      viewportProps={{ className: cn("rounded-[inherit]", CUT_CODE_FADE_CLASS, FOCUS_EDGE_CLASS) }}
     >
-      <Pre>{props.children}</Pre>
+      <Pre className={props["data-language"] === "text" ? PLAIN_TEXT_CLASS : undefined}>{props.children}</Pre>
     </CodeBlock>
   );
 }
