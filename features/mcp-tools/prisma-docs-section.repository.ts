@@ -13,12 +13,8 @@ import type { SectionCorpusSql } from "@/core/retrieval/section-search-sql";
 import { Prisma } from "@/generated/prisma";
 
 import { textSearchConfigFor, typoCandidates } from "@/core/retrieval/full-text-query";
-import {
-  rankedSectionsSql,
-  sectionEmbeddingAvailableSql,
-  sectionTypoCorrectionsSql,
-  semanticSectionsSql,
-} from "@/core/retrieval/section-search-sql";
+import { rankedSectionsSql, sectionTypoCorrectionsSql, semanticSectionsSql } from "@/core/retrieval/section-search-sql";
+import { semanticIndexAvailable } from "@/core/retrieval/semantic-index-available";
 import { prisma } from "@/prisma/db";
 import { runWithoutTenant } from "@/core/decorators/tenant-context";
 
@@ -31,7 +27,6 @@ const DOCS_ROW_COLUMNS = ["source", "slug", "sectionOrder", "partOrdinal", "anch
 const syncedBuilds = new Map<string, Promise<void>>();
 const completeBuilds = new Set<string>();
 const completeSemanticIndexes = new Set<string>();
-let embeddingColumn: Promise<boolean> | undefined;
 
 function scopeFilter(scope: DocsScope) {
   return Prisma.sql`s."buildHash" = ${scope.buildHash} AND s."locale" = ${scope.locale}
@@ -70,14 +65,7 @@ function partColumns(parts: readonly DocsSectionPart[]) {
 
 export class PrismaDocsSectionRepo extends DocsSectionRepo {
   async semanticIndexAvailable() {
-    embeddingColumn ??= prisma
-      .$queryRaw<Array<{ available: boolean }>>(sectionEmbeddingAvailableSql("DocsSection"))
-      .then((rows) => rows[0]?.available === true)
-      .catch((error: unknown) => {
-        embeddingColumn = undefined;
-        throw error;
-      });
-    return embeddingColumn;
+    return semanticIndexAvailable(prisma, "DocsSection");
   }
 
   async semanticIndexComplete(scope: DocsScope, version: string) {
