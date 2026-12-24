@@ -213,7 +213,7 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
         id="families"
         title="Three honest outcomes"
       >
-        <div className="marketing-grid mt-12 gap-y-4">
+        <div className="marketing-grid gap-y-4">
           {FAMILY_COPY.map((family, index) => (
             <article
               key={family.kind}
@@ -234,7 +234,7 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
         id="machine-contract"
         title="A brief an agent can trust"
       >
-        <div className="mt-12 overflow-hidden rounded-card border border-border bg-card">
+        <div className="overflow-hidden rounded-card border border-border bg-card">
           <ul className="divide-y divide-border">
             {CONTRACT_ROWS.map(([label, description]) => (
               <li key={label} className="grid gap-2 px-5 py-4 md:grid-cols-[10rem_1fr] md:items-baseline">
@@ -355,7 +355,7 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
         id="connection-geometry"
         title="Connections meet cleanly"
       >
-        <div className="marketing-grid mt-12 items-center gap-y-8">
+        <div className="marketing-grid items-center gap-y-8">
           <div className="col-span-12 lg:col-span-7">
             <VisualArtboard aria-label="Three sources merge into one focal record" className="aspect-[8/5]">
               <svg aria-hidden className="absolute inset-0 size-full" preserveAspectRatio="none" viewBox="0 0 800 500">
@@ -412,7 +412,7 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
         id="goldens"
         title="Three calibrated goldens"
       >
-        <div className="mt-14 space-y-20">
+        <div className="space-y-20">
           {GOLDEN_ORDER.map((pathway) => {
             const brief = getGoldenVisualBrief(pathway, locale);
 
@@ -440,7 +440,7 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
         id="responsive-benchmark"
         title="One benchmark, three responsive placements"
       >
-        <div className="mt-14 grid items-end gap-4 lg:grid-cols-12">
+        <div className="grid items-end gap-4 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="text-meta mb-3">wide</p>
 
@@ -475,7 +475,7 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
         id="profile-heroes"
         title="Profile heroes follow one recipe"
       >
-        <div className="mt-12 overflow-hidden rounded-card border border-border bg-card">
+        <div className="overflow-hidden rounded-card border border-border bg-card">
           <ul className="divide-y divide-border">
             {PROFILE_HERO_ROWS.map(([label, description]) => (
               <li key={label} className="grid gap-2 px-5 py-4 md:grid-cols-[10rem_1fr] md:items-baseline">
@@ -524,7 +524,7 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
         id="product-stills"
         title="Product stills show one task"
       >
-        <div className="mt-12 overflow-hidden rounded-card border border-border bg-card">
+        <div className="overflow-hidden rounded-card border border-border bg-card">
           <ul className="divide-y divide-border">
             {PRODUCT_STILL_ROWS.map(([label, description]) => (
               <li key={label} className="grid gap-2 px-5 py-4 md:grid-cols-[10rem_1fr] md:items-baseline">
@@ -542,7 +542,7 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
         id="failures"
         title="Fail closed"
       >
-        <div className="marketing-grid mt-12 gap-y-4">
+        <div className="marketing-grid gap-y-4">
           {FAILURES.map(([title, explanation]) => (
             <article key={title} className="col-span-12 rounded-card border border-border bg-card p-6 md:col-span-6">
               <h3 className="font-medium">{title}</h3>

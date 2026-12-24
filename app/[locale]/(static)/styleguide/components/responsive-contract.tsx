@@ -93,7 +93,7 @@ export function ResponsiveContract() {
         description="Twelve columns at every width, with the gutter stepping instead of the count. A two-up, three-up or four-up row is a span change, so rows stay optically aligned with the rows above them."
         title="The grid"
       >
-        <div className="mt-14 lg:mt-16">
+        <div>
           <GridReadout />
         </div>
 
@@ -106,7 +106,7 @@ export function ResponsiveContract() {
         description="Five boundaries, and nothing else. A layout that needs a sixth is the wrong layout."
         title="What changes, and where"
       >
-        <div className="mt-14 overflow-x-auto rounded-card border border-border bg-card lg:mt-16">
+        <div className="overflow-x-auto rounded-card border border-border bg-card">
           <table className="w-full min-w-[42rem] border-collapse text-sm">
             <thead>
               <tr className="border-b border-border">
@@ -150,7 +150,7 @@ export function ResponsiveContract() {
         description="Neither display size is a round number. Both are straight lines fitted through measured points, so the headline keeps moving across phone and tablet widths instead of sitting on its minimum."
         title="The type ladder across widths"
       >
-        <div className="mt-14 overflow-x-auto rounded-card border border-border bg-card lg:mt-16">
+        <div className="overflow-x-auto rounded-card border border-border bg-card">
           <table className="w-full min-w-[36rem] border-collapse text-sm">
             <thead>
               <tr className="border-b border-border">
@@ -190,7 +190,7 @@ export function ResponsiveContract() {
         description="Every pattern collapses at a stated width. A pattern with no entry here has not been checked, which is the same as being broken."
         title="Where each pattern collapses"
       >
-        <div className="mt-14 overflow-hidden rounded-card border border-border bg-card lg:mt-16">
+        <div className="overflow-hidden rounded-card border border-border bg-card">
           <ul className="divide-y divide-border">
             {COLLAPSE.map((row) => (
               <li key={row.pattern} className="flex flex-col gap-1 px-5 py-4 md:flex-row md:items-baseline md:gap-6">

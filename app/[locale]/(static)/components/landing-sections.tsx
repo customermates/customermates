@@ -171,7 +171,7 @@ export function LandingSteps({
     <MarketingSection className="mk-section w-full" id={id}>
       <SectionHeader description={steps.description} eyebrow={eyebrow} title={title} />
 
-      <ol className={cn("mx-auto mt-12 grid max-w-[68rem] gap-4", columns)} data-landing-steps="">
+      <ol className={cn("mx-auto grid max-w-[68rem] gap-4", columns)} data-landing-steps="">
         {steps.items.map((step, index) => (
           <li key={step.title} data-reveal className="mk-card p-6 sm:p-7">
             <span className="text-sm font-medium text-muted-foreground tabular-nums">
@@ -222,7 +222,7 @@ export async function LandingHighlights({
             title={highlights.title}
           />
 
-          <ul className="mt-10 grid gap-0 border-t border-border" data-landing-highlights="">
+          <ul className="grid gap-0 border-t border-border" data-landing-highlights="">
             {highlights.items.map((item) => (
               <li key={item.title} data-reveal className="flex gap-4 border-b border-border py-5">
                 <Check aria-hidden className="mt-1 size-4 shrink-0 text-foreground" />
@@ -262,7 +262,7 @@ export async function CompareReasons({ reasons }: { reasons: CompareSections["re
     <MarketingSection className="mk-section w-full" id="why-switch">
       <SectionHeader eyebrow={t("reasonsEyebrow")} title={t("reasonsTitle")} />
 
-      <ul className="mx-auto mt-12 grid max-w-[68rem] gap-4 md:grid-cols-3" data-compare-reasons="">
+      <ul className="mx-auto grid max-w-[68rem] gap-4 md:grid-cols-3" data-compare-reasons="">
         {reasons.map((reason) => (
           <li key={reason.title} data-reveal className="mk-card p-6 sm:p-7">
             <h3 className="text-lg font-semibold tracking-tight text-balance text-foreground">{reason.title}</h3>

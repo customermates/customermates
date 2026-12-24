@@ -269,7 +269,7 @@ export function HomepageFollowUp({ followUp }: { followUp: HomepageFollowUpConte
 
       <SectionHeader description={followUp.description} eyebrow={followUp.eyebrow} title={followUp.title} />
 
-      <div className="mx-auto mt-12 max-w-[76rem]">
+      <div className="mx-auto max-w-[76rem]">
         <div aria-label={followUp.label} className="mk-stage homepage-desk-stage" role="group">
           <InView
             amount={0.3}

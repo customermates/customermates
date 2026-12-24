@@ -174,7 +174,7 @@ export function SectionPatterns() {
           description="Email, LinkedIn, WhatsApp, Instagram and Telegram arrive in one surface, each message already attached to the contact and the deal it concerns."
           title="Every conversation lands on the record it belongs to"
         >
-          <div className="marketing-grid mt-14 gap-y-4 lg:mt-16">
+          <div className="marketing-grid gap-y-4">
             <div className="col-span-12 md:col-span-6">
               <MediaCard
                 body="Threads from supported channels, each linked to the record it belongs to."
@@ -216,7 +216,7 @@ export function SectionPatterns() {
           description="Four things change on day one."
           title="A CRM that stops asking you to maintain it"
         >
-          <div className="marketing-grid mt-14 gap-y-4 lg:mt-16">
+          <div className="marketing-grid gap-y-4">
             {CAPABILITIES.map((item) => (
               <article
                 key={item.title}
@@ -313,7 +313,7 @@ export function SectionPatterns() {
         name="Proof rail"
         when="A small set of independently verified facts"
       >
-        <MarketingSection className="border-y border-border py-0">
+        <MarketingSection className="border-y border-border">
           <div className="grid grid-cols-2 lg:grid-cols-5">
             {METRICS.map((metric, index) => (
               <div
@@ -345,7 +345,7 @@ export function SectionPatterns() {
           description="The system settles everything on the left. Everything on the right is still yours."
           title="What is decided once, and what is not"
         >
-          <div className="marketing-grid mt-14 gap-y-4 lg:mt-16">
+          <div className="marketing-grid gap-y-4">
             <div className="col-span-12 overflow-hidden rounded-card border border-border bg-card md:col-span-6">
               <div className="bg-foreground px-7 py-5">
                 <h3 className="m-0 font-medium text-background">Decided by the system</h3>
@@ -419,7 +419,7 @@ export function SectionPatterns() {
         when="Steps that only make sense in order"
       >
         <MarketingSection description="Three steps, once." title="How the connection is set up">
-          <Steps data-step-progress className="mt-14 mb-0 max-w-3xl lg:mt-16">
+          <Steps data-step-progress className="mt-(--mk-header-gap) mb-0 max-w-3xl">
             {STEPS.map((step, index) => (
               <Step key={step.title} id={`S-08-step-${index + 1}`} title={step.title}>
                 <p>{step.body}</p>

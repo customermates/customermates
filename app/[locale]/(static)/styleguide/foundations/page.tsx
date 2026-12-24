@@ -251,7 +251,7 @@ export default async function FoundationsPage({ params }: StaticLocaleProps) {
         id="surfaces"
         title="Surfaces"
       >
-        <div className="marketing-grid mt-14 gap-y-4 lg:mt-16">
+        <div className="marketing-grid gap-y-4">
           <div className="col-span-12 lg:col-span-6">
             <TokenTable rows={SURFACES} />
           </div>
@@ -275,7 +275,7 @@ export default async function FoundationsPage({ params }: StaticLocaleProps) {
         id="edges-washes"
         title="Edges and washes"
       >
-        <div className="marketing-grid mt-14 gap-y-4 lg:mt-16">
+        <div className="marketing-grid gap-y-4">
           <div className="col-span-12 lg:col-span-6">
             <TokenTable rows={EDGES} />
           </div>
@@ -291,7 +291,7 @@ export default async function FoundationsPage({ params }: StaticLocaleProps) {
         id="signals"
         title="Ink and signal colours"
       >
-        <div className="mt-14 lg:mt-16">
+        <div>
           <TokenTable rows={ACCENTS} />
         </div>
       </MarketingSection>
@@ -301,13 +301,13 @@ export default async function FoundationsPage({ params }: StaticLocaleProps) {
         id="typography"
         title="Type scale"
       >
-        <div className="mt-14 lg:mt-16">
+        <div>
           <TypeTable rows={TYPE_ROLES} />
         </div>
       </MarketingSection>
 
       <MarketingSection description="Stated once and read everywhere." id="geometry" title="Geometry">
-        <div className="mt-14 overflow-hidden rounded-card border border-border bg-card lg:mt-16">
+        <div className="overflow-hidden rounded-card border border-border bg-card">
           <ul className="divide-y divide-border">
             {GEOMETRY.map((row) => (
               <li key={row.label} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 px-5 py-3">
@@ -381,7 +381,7 @@ export default async function FoundationsPage({ params }: StaticLocaleProps) {
         id="glass"
         title="Glass and floating surfaces"
       >
-        <div className="mt-14 grid gap-10 lg:mt-16 lg:grid-cols-2">
+        <div className="grid gap-10 lg:grid-cols-2">
           <div className="relative isolate flex min-h-64 flex-col items-center justify-center gap-6 overflow-hidden rounded-card border border-border bg-sidebar p-8">
             <div
               aria-hidden
@@ -422,7 +422,7 @@ export default async function FoundationsPage({ params }: StaticLocaleProps) {
         id="product-framing"
         title="Product framing"
       >
-        <div className="mt-14 grid gap-10 lg:mt-16 lg:grid-cols-2">
+        <div className="grid gap-10 lg:grid-cols-2">
           <ProductPanel className="h-80">
             <ProductWindow className="absolute top-8 left-8 w-[115%]">
               <div className="grid aspect-[16/10] grid-cols-[22%_1fr] gap-3 p-3">
@@ -460,7 +460,7 @@ export default async function FoundationsPage({ params }: StaticLocaleProps) {
         id="motion-rules"
         title="Motion"
       >
-        <div className="mt-14 grid gap-10 lg:mt-16 lg:grid-cols-2">
+        <div className="grid gap-10 lg:grid-cols-2">
           <Steps data-step-progress className="my-0">
             <Step title="Sign in">
               <p>The line fills as the sequence scrolls past.</p>
@@ -496,7 +496,7 @@ export default async function FoundationsPage({ params }: StaticLocaleProps) {
         id="prohibitions"
         title="What the system forbids"
       >
-        <div className="mt-14 overflow-hidden rounded-card border border-border bg-card lg:mt-16">
+        <div className="overflow-hidden rounded-card border border-border bg-card">
           <ul className="divide-y divide-border">
             {FORBIDDEN.map(([rule, reason]) => (
               <li key={rule} className="flex flex-col gap-2 px-6 py-4 lg:flex-row lg:items-baseline lg:gap-6">
