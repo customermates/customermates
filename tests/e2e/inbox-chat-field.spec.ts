@@ -404,10 +404,10 @@ test("sends a reply to its own conversation after a message was written from a r
   await page.locator("#inbox-reply-input").fill("Written from the record");
   await sendButton(page).click();
   await expect(messageSent(page)).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(record).not.toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(settings).not.toBeVisible();
+  for (const overlay of [record, settings]) {
+    await overlay.getByRole("button", { name: "Close", exact: true }).click();
+    await expect(overlay).not.toBeVisible();
+  }
 
   await openField(page);
   await page.keyboard.type("Written in the conversation");
