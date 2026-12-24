@@ -9,7 +9,7 @@ import { cn } from "@/core/utils/cn";
 
 const LONG_TEXT_CLASS = "max-w-[59ch] text-base/7";
 
-const CELL_CLASS = "min-w-24 px-3 py-3 align-top text-foreground md:min-w-[130px] md:px-6";
+const CELL_CLASS = "min-w-24 p-3 align-top text-foreground md:min-w-[130px] md:px-6";
 
 export const markdownBaseComponents: Pick<
   MDXComponents,
