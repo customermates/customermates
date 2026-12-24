@@ -95,7 +95,7 @@ Ja en nee. "Server" beschrijft de rol in het protocol, niet een machine in een d
 | Grootste risico | Draait code op je machine met jouw rechten | Handelt in je account met jouw rechten |
 | Voorbeelden | De referentie-bestandssysteemserver | De gehoste server van Sentry, de server van HubSpot op mcp.hubspot.com, het Customermates-endpoint |
 
-Voor bedrijfsdata zijn remote servers de norm geworden: niets te installeren, één plek om bij te werken en inloggen per gebruiker. De aangepaste connectoren van Claude zijn bijvoorbeeld remote MCP servers, terwijl lokale servers apart in Claude Desktop worden ingesteld.
+Voor bedrijfsdata zijn remote servers de norm geworden: niets te installeren, één plek om bij te werken en inloggen per gebruiker. Eigen connectoren die je aan Claude toevoegt, zijn bijvoorbeeld remote MCP servers, terwijl lokale servers apart in Claude Desktop worden ingesteld.
 
 ## MCP server vs API: wat verandert er?
 
@@ -115,7 +115,7 @@ Gebruik de API wanneer je de exacte bewerking kent, bijvoorbeeld een nachtelijke
 
 Ja. Gecontroleerd op 30 oktober 2026:
 
-- **Claude:** aangepaste connectoren zijn remote MCP servers. Het helpcentrum van Anthropic noemt ze voor de pakketten Free (één connector), Pro, Max, Team en Enterprise, op claude.ai, Claude Desktop en de mobiele apps. Claude Desktop kan ook lokale servers draaien vanuit zijn configuratiebestand, en Claude Code verbindt met beide. De [gids over Claude connectors](/blog/claude-connectors) vergelijkt connectors uit de directory met eigen connectors.
+- **Claude:** eigen connectoren zijn remote MCP servers. Het helpcentrum van Anthropic noemt ze voor de pakketten Free (één connector), Pro, Max, Team en Enterprise, op claude.ai, Claude Desktop en de mobiele apps. Claude Desktop kan ook lokale servers draaien vanuit zijn configuratiebestand, en Claude Code verbindt met beide. De [gids over Claude connectors](/blog/claude-connectors) vergelijkt connectors uit de directory met eigen connectors.
 - **ChatGPT:** ChatGPT verbindt via HTTPS met aangepaste remote MCP servers. De ontwikkelaarsdocumentatie van OpenAI beschrijft het toevoegen van zo'n server als aangepaste MCP server; welke pakketten ze mogen toevoegen, en hoe de functie heet, is al meerdere keren veranderd, dus kijk op de actuele OpenAI-pagina voor jouw pakket. De API van OpenAI accepteert ook remote MCP servers als tool en vraagt standaard om goedkeuring voordat data met zo'n server wordt gedeeld.
 - **Cursor, VS Code, Gemini CLI, Codex:** alle werken als MCP-host. De MCP-documentatie zelf gebruikt VS Code als voorbeeldhost.
 
@@ -150,7 +150,7 @@ Een eigen server bouwen is overzichtelijker dan het klinkt, zeker voor één of 
 3. **Schrijf de tool met een SDK.** De SDK regelt het protocol, dus ook `tools/list`, en jij schrijft de functie zelf. In Python kan de SDK de tooldefinitie afleiden uit typehints en docstrings.
 4. **Let op je logging bij stdio.** Een stdio-server mag naar standaarduitvoer alleen protocolberichten schrijven. Log naar standaardfout (stderr) of naar een bestand, anders raakt de client in de war.
 5. **Test eerst zonder AI.** De MCP Inspector, het testprogramma van het project, laat je de tools oplijsten en met eigen invoer aanroepen. Zo zie je of de beschrijvingen en schema's kloppen.
-6. **Test daarna in een echte client.** Voeg de server toe aan Claude Desktop (lokaal) of als aangepaste connector (remote) en stel een vraag waarvoor het model de tool moet kiezen.
+6. **Test daarna in een echte client.** Voeg de server toe aan Claude Desktop (lokaal) of als eigen connector (remote) en stel een vraag waarvoor het model de tool moet kiezen.
 7. **Beveilig voordat je deelt.** Controleer invoer, begin met alleen-lezen tools en houd geheimen buiten de code. De beveiligingschecklist verderop geldt ook voor jouw eigen server.
 
 Wil je geen code schrijven? Dan is de server van de leverancier van het systeem meestal de snelste route.
@@ -161,7 +161,7 @@ De meeste uitleg stopt bij een weertool. Zo ziet een productieserver voor klantd
 
 **Het endpoint.** Customermates draait een remote server op `/api/v1/mcp` op het adres dat je voor de app gebruikt. Eén URL dekt je hele account en elke tool heeft een optioneel argument `workspace`, dus één verbinding bedient al je werkruimtes. Hij spreekt Streamable HTTP. Het endpoint hoort bij elk Cloud-pakket en bij zelf gehoste installaties; host je de Community Edition zelf, dan is het nog steeds een remote server, alleen op je eigen infrastructuur.
 
-**Verbinden.** In Claude en ChatGPT voeg je de URL toe als aangepaste connector, log je in en geef je toegang ([instellen van een aangepaste connector](/docs/connect-custom-connector)). Claude Code, Codex, Cursor en Gemini CLI verbinden met een API-sleutel in de `x-api-key`-header ([CLI-installatie](/docs/connect-cli)). In beide gevallen handelt de client als precies één gebruiker: een API-sleutel in de werkruimte waarin hij is aangemaakt, een OAuth-verbinding in de werkruimte die elke aanroep noemt, en voor verbinden is leestoegang tot API en webhooks nodig in de rol van die gebruiker.
+**Verbinden.** In Claude en ChatGPT voeg je de URL toe als eigen connector, log je in en geef je toegang ([instellen van een eigen connector](/docs/connect-custom-connector)). Claude Code, Codex, Cursor en Gemini CLI verbinden met een API-sleutel in de `x-api-key`-header ([CLI-installatie](/docs/connect-cli)). In beide gevallen handelt de client als precies één gebruiker: een API-sleutel in de werkruimte waarin hij is aangemaakt, een OAuth-verbinding in de werkruimte die elke aanroep noemt, en voor verbinden is leestoegang tot API en webhooks nodig in de rol van die gebruiker.
 
 **Wat hij aanbiedt.** Alle drie de primitieven:
 
@@ -246,4 +246,4 @@ Het protocol is gratis en open. Of een bepaalde server geld kost, hangt af van d
 </FaqItem>
 </Faq>
 
-Bronnen: gecontroleerd op 30 oktober 2026 aan de hand van de [MCP-specificatie](https://modelcontextprotocol.io/specification/latest), het [overzicht van de MCP-architectuur](https://modelcontextprotocol.io/docs/learn/architecture), de [best practices voor MCP-beveiliging](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices), [de MCP-aankondiging van Anthropic](https://www.anthropic.com/news/model-context-protocol), [de gids van Anthropic over aangepaste connectoren met remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), [de gids van OpenAI over het verbinden van een MCP server in ChatGPT](https://developers.openai.com/plugins/deploy/connect-chatgpt) en [de MCP servers-gids van OpenAI voor de API](https://developers.openai.com/api/docs/guides/tools-connectors-mcp).
+Bronnen: gecontroleerd op 30 oktober 2026 aan de hand van de [MCP-specificatie](https://modelcontextprotocol.io/specification/latest), het [overzicht van de MCP-architectuur](https://modelcontextprotocol.io/docs/learn/architecture), de [best practices voor MCP-beveiliging](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices), [de MCP-aankondiging van Anthropic](https://www.anthropic.com/news/model-context-protocol), [de gids van Anthropic over eigen connectoren met remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), [de gids van OpenAI over het verbinden van een MCP server in ChatGPT](https://developers.openai.com/plugins/deploy/connect-chatgpt) en [de MCP servers-gids van OpenAI voor de API](https://developers.openai.com/api/docs/guides/tools-connectors-mcp).

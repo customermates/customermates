@@ -6,7 +6,7 @@ description: "Customermates udostępnia natywny endpoint MCP pod /api/v1/mcp, dz
 
 Customermates udostępnia jeden endpoint MCP pod adresem `<BASE_URL>/api/v1/mcp`, gdzie `<BASE_URL>` to adres, pod którym otwierasz Customermates. Jedno połączenie obejmuje całe Twoje konto: każde narzędzie ma opcjonalny argument `workspace`, więc ten sam adres obsługuje każdą przestrzeń roboczą, do której należysz ([wybór przestrzeni roboczej](#choosing-the-workspace)). Podłączony klient automatycznie wykrywa narzędzia CRM. Dwa sposoby połączenia:
 
-- **Konektor niestandardowy (OAuth):** dla Claude (przeglądarka, aplikacja na komputer, aplikacja mobilna) i ChatGPT. Wklej adres URL, zaloguj się, zatwierdź; nie ma klucza do zarządzania. Zobacz [Połącz przez konektor niestandardowy](/docs/connect-custom-connector).
+- **Własny konektor (OAuth):** dla Claude (przeglądarka, aplikacja na komputer, aplikacja mobilna) i ChatGPT. Wklej adres URL, zaloguj się, zatwierdź; nie ma klucza do zarządzania. Zobacz [Połącz przez własny konektor](/docs/connect-custom-connector).
 - **Klucz API:** dla klientów CLI i edytorów (Claude Code, Codex, Cursor, Gemini CLI) oraz surowego HTTP. Wyślij 64-znakowy klucz w nagłówku `x-api-key` lub w pliku konfiguracji.
 
 Instrukcje krok po kroku dla poszczególnych klientów: [Claude Desktop](/docs/connect-custom-connector#claude), [ChatGPT](/docs/connect-custom-connector#chatgpt), [Claude Code](/docs/connect-cli#claude-code), [Codex](/docs/connect-cli#codex), [Cursor](/docs/connect-cli#cursor), [Gemini](/docs/connect-cli#gemini-cli). Ta strona jest opisem protokołu. Dopiero zaczynasz z MCP? Zacznij od [wyjaśnienia, czym jest serwer MCP](/blog/what-is-an-mcp-server). Co ten serwer daje zespołowi, bez szczegółów protokołu, pokazuje strona [CRM dla Claude](/features/claude-crm), a [porównanie 33 serwerów MCP w CRM](/blog/crm-mcp-servers) zestawia go z innymi.
@@ -26,7 +26,7 @@ x-api-key: <your-64-character-key>
 
 Endpoint obsługuje Model Context Protocol (wariant streamable HTTP). `tools/list` zwraca każde narzędzie wraz z jego JSON Schema; `tools/call` wywołuje narzędzie po nazwie. Każde żądanie musi wysyłać `Accept: application/json, text/event-stream`, w przeciwnym razie endpoint zwraca `406 Not Acceptable`. Instrukcje dla klientów ustawiają to za Ciebie; wywołujący przez surowe HTTP, tacy jak curl lub skrypty, dodają nagłówek sami.
 
-Klucz API to 64 litery (a-z, A-Z) i niesie uprawnienia użytkownika, który go utworzył; nie ma zawężania uprawnień dla pojedynczego klucza. Klienci z konektorem niestandardowym (Claude, ChatGPT) używają zamiast tego OAuth i sami uzyskują oraz odświeżają token bearer, zobacz [Połącz przez konektor niestandardowy](/docs/connect-custom-connector). Klucz działa w przestrzeni roboczej, w której został utworzony. Połączenie OAuth działa dla całego Twojego konta, w przestrzeni roboczej wskazanej przez każde wywołanie ([wybór przestrzeni roboczej](#choosing-the-workspace), [której przestrzeni roboczej używa połączenie](/docs/app-workspaces#which-workspace-do-api-keys-and-connections-use)).
+Klucz API to 64 litery (a-z, A-Z) i niesie uprawnienia użytkownika, który go utworzył; nie ma zawężania uprawnień dla pojedynczego klucza. Klienci łączący się przez własny konektor (Claude, ChatGPT) używają zamiast tego OAuth i sami uzyskują oraz odświeżają token bearer, zobacz [Połącz przez własny konektor](/docs/connect-custom-connector). Klucz działa w przestrzeni roboczej, w której został utworzony. Połączenie OAuth działa dla całego Twojego konta, w przestrzeni roboczej wskazanej przez każde wywołanie ([wybór przestrzeni roboczej](#choosing-the-workspace), [której przestrzeni roboczej używa połączenie](/docs/app-workspaces#which-workspace-do-api-keys-and-connections-use)).
 
 Konektory dodane wcześniej z własnym adresem przestrzeni roboczej, `<BASE_URL>/api/v1/mcp/w/<WORKSPACE_ID>`, nadal działają i pozostają przypisane do tej przestrzeni: token OAuth innej przestrzeni roboczej dostaje HTTP `401` z `error="invalid_token"`, a klucz API innej przestrzeni roboczej dostaje `403` z `error: workspace_mismatch`. Połączenia zatwierdzone, zanim pojawiły się połączenia obejmujące całe konto, również pozostają przypisane do wybranej wtedy przestrzeni roboczej. Aby takie połączenie mogło wybierać spośród wszystkich Twoich przestrzeni roboczych, usuń konektor i połącz go ponownie.
 
@@ -66,7 +66,7 @@ Poproś klienta o wylistowanie narzędzi; wśród nich powinno być `get_workspa
 
 | Klient | Metoda | Instrukcja |
 | --- | --- | --- |
-| Claude w przeglądarce i aplikacji mobilnej | Konektor niestandardowy (OAuth) | [Połącz przez konektor niestandardowy](/docs/connect-custom-connector) |
+| Claude w przeglądarce i aplikacji mobilnej | Własny konektor (OAuth) | [Połącz przez własny konektor](/docs/connect-custom-connector) |
 | Claude Desktop | Konektor (OAuth) lub klucz w konfiguracji | [Połącz Claude Desktop](/docs/connect-custom-connector#claude) |
 | ChatGPT | Konektor (OAuth) lub nagłówek z kluczem | [Połącz ChatGPT](/docs/connect-custom-connector#chatgpt) |
 | Claude Code | Klucz API | [Połącz Claude Code](/docs/connect-cli#claude-code) |
@@ -896,6 +896,6 @@ Oba istnieją obok siebie: MCP dla klientów AI, którzy sami odkrywają i wywo�
 
 ## Dalej [#next]
 
-- [Konektor niestandardowy](/docs/connect-custom-connector): pełna konfiguracja na jednej stronie.
+- [Własny konektor](/docs/connect-custom-connector): pełna konfiguracja na jednej stronie.
 - [Składnia filtrów](/docs/filter-syntax): każdy operator, z przykładami.
 - [Webhooki](/docs/webhooks): druga połowa pętli agentowej.

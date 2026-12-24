@@ -185,7 +185,7 @@ Wil je zien wat Claude met een gekoppeld CRM doet? De gids [Claude als CRM](/blo
 
 Heb je nog niet voor Salesforce gekozen, dan is er een ander model: een CRM waarvan de MCP-server onderdeel van het product is. Customermates is er een. Het is een source-available, AI-native CRM voor kleine teams met klantcontact en biedt één MCP-endpoint op `/api/v1/mcp` in elk cloudpakket en op zelf gehoste installaties. Een verbonden client vindt tot [[derived.mcp.tools.total]] tools voor contactpersonen, organisaties, deals, diensten, taken en je eigen lijsten, het datamodel, opgeslagen weergaven, dashboards, routines en webhooks. Vanaf Pro, in Customermates Cloud, omvatten ze de gecombineerde inbox voor e-mail, LinkedIn, WhatsApp, Instagram en Telegram. Hoe andere aanbieders ervoor staan, zie je in [CRM MCP-servers vergeleken](/blog/crm-mcp-servers).
 
-De verbinding werkt op twee manieren, zoals de [MCP-documentatie](/docs/mcp) beschrijft. Claude en ChatGPT verbinden als aangepaste connector: plak de URL, log in, geef toegang. Claude Code, Codex, Cursor en Gemini CLI gebruiken een [API-sleutel](/docs/api-keys) die de rechten van de maker overneemt. Wil je maar een deel van de tools tonen, voeg dan `?toolsets=` toe aan de endpoint-URL, bijvoorbeeld `?toolsets=records`.
+De verbinding werkt op twee manieren, zoals de [MCP-documentatie](/docs/mcp) beschrijft. Claude en ChatGPT verbinden als eigen connector: plak de URL, log in, geef toegang. Claude Code, Codex, Cursor en Gemini CLI gebruiken een [API-sleutel](/docs/api-keys) die de rechten van de maker overneemt. Wil je maar een deel van de tools tonen, voeg dan `?toolsets=` toe aan de endpoint-URL, bijvoorbeeld `?toolsets=records`.
 
 | Vraag | Salesforce Hosted MCP Servers | Customermates MCP |
 | --- | --- | --- |
@@ -236,7 +236,7 @@ Nee. Volgens de melding van Salesforce bereikte hij op 2 november 2026 het einde
 </FaqItem>
 
 <FaqItem question="Hoe zet ik Salesforce MCP aan?">
-Een systeembeheerder zet in Setup onder API Catalog, dan MCP Servers, een server aan, maakt een External Client App met de scopes mcp_api en refresh_token en op JWT gebaseerde toegangstokens en voegt de callback-URL van de client toe. Daarna voegen gebruikers de server-URL als aangepaste connector toe in hun AI-client en loggen ze in met OAuth.
+Een systeembeheerder zet in Setup onder API Catalog, dan MCP Servers, een server aan, maakt een External Client App met de scopes mcp_api en refresh_token en op JWT gebaseerde toegangstokens en voegt de callback-URL van de client toe. Daarna voegen gebruikers de server-URL als eigen connector toe in hun AI-client en loggen ze in met OAuth.
 </FaqItem>
 
 <FaqItem question="Welke Salesforce-edities ondersteunen gehoste MCP-servers?">
