@@ -154,18 +154,30 @@ describeDatabase("unit price of a line item, by the way it is written", { timeou
       links: [...lines.map(toDeal), ...lines.map((ref) => toOffering(ref))],
     });
     await w.reprice(offering, "120");
-    expect(await Promise.all(lines.map((ref) => w.unitPrice(ref)))).toEqual([100, 100, 80]);
-    expect(await w.dealValue(deal)).toBe(560);
+    expect(await Promise.all(lines.map((ref) => w.unitPrice(ref)))).toEqual([100, "missing", 80]);
+    expect(await w.dealValue(deal)).toBe(360);
 
     const other = await w.offering("500");
     const swapped = [plain, priced];
-    for (const ref of swapped)
-      await w.update(ref, [], { linkChanges: [{ action: "unlink", ...w.offeringLink(offering) }] });
+    for (const ref of swapped) await w.update(ref, [], { linkChanges: [w.change("unlink", offering)] });
     await imported("update", {
       records: [dealRow, { ref: plain, fields: lineFields }, { ref: priced, fields: [...lineFields, own("85")] }],
       links: [...swapped.map(toDeal), ...swapped.map((ref) => toOffering(ref, other))],
     });
-    expect(await Promise.all(lines.map((ref) => w.unitPrice(ref)))).toEqual([500, 100, 85]);
+    expect(await Promise.all(lines.map((ref) => w.unitPrice(ref)))).toEqual([500, "missing", 85]);
+
+    const unreadable = { fieldId: price, result: { state: "restricted" } };
+    await w.update(priced, [], { linkChanges: [w.change("unlink", other)] });
+    await imported("update", {
+      records: [
+        dealRow,
+        { ref: plain, fields: [...lineFields, unreadable] },
+        { ref: priced, fields: [...lineFields, unreadable] },
+      ],
+      links: [...swapped.map(toDeal), toOffering(priced, other)],
+      unlinks: [toOffering(priced, other)],
+    });
+    expect(await Promise.all(lines.map((ref) => w.unitPrice(ref)))).toEqual([500, "missing", 85]);
   });
 
   it("a public form saves a value that is taken when its link is made", async () => {
