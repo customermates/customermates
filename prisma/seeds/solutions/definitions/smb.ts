@@ -897,7 +897,7 @@ const en = {
     willowSetup:
       "Options drafted by ChatGPT from Megan's message:\nOption A: network setup plus two on-site days ($4,700), shop and office in one go before the opening.\nOption B: network setup plus one on-site day ($3,950), the office laptop follows after the opening.\nThe card terminals come from her payment provider, we only connect them.\nBoth options need the keys to the shop by the end of March.",
     james:
-      "Merged by Codex (script run on the CSV export of the old address book):\nThe duplicate contact James Finch (duplicate) was moved to Trash.\nEmail and mobile number were identical, so nothing was overwritten.\nDeals and conversations stay linked to this record.",
+      "Partner at the firm, signs the network proposal.\nWants a second access point for the meeting room, the signal there was weak during the walkthrough.\nThe installation takes one day, best on a Friday so the office is not disturbed. Grace coordinates the date.\nMerged by Codex: the duplicate contact had the same email and mobile number.",
     invoiceQuestion:
       "Created by Claude from Daniel's email about the last invoice:\nHe cannot place the on-site day on the 3rd.\nBlocked until Laura confirms in the invoicing tool what the day was for.\nA reply draft is waiting in the Inbox.",
   },
@@ -1700,7 +1700,7 @@ const de: Strings = {
     willowSetup:
       "Varianten entworfen von ChatGPT nach der Nachricht von Melanie Hoffmann:\nVariante A: Netzwerkeinrichtung plus zwei Einsatztage (4.700 €), Filiale und Büro in einem Zug vor der Eröffnung.\nVariante B: Netzwerkeinrichtung plus ein Einsatztag (3.950 €), der Büro-Laptop folgt nach der Eröffnung.\nDie Kartenterminals kommen vom Zahlungsanbieter, wir verbinden sie nur.\nBeide Varianten brauchen die Schlüssel der Filiale bis Ende März.",
     james:
-      "Zusammengeführt von Codex (Skriptlauf auf dem CSV-Export des alten Adressbuchs):\nDer doppelte Kontakt Jakob Fink (Duplikat) wurde in den Papierkorb verschoben.\nE-Mail und Handynummer waren identisch, es wurde nichts überschrieben.\nDeals und Gespräche bleiben mit diesem Datensatz verknüpft.",
+      "Partner der Kanzlei, unterschreibt das Netzwerkangebot.\nWünscht einen zweiten Access Point für den Besprechungsraum, dort war das Signal bei der Begehung schwach.\nDie Installation dauert einen Tag, am besten an einem Freitag, damit der Kanzleibetrieb nicht gestört wird. Den Termin stimmt Frau Mahler ab.\nZusammengeführt von Codex: Der doppelte Kontakt hatte dieselbe E-Mail und Handynummer.",
     invoiceQuestion:
       "Angelegt von Claude aus der E-Mail von Daniel Richter zur letzten Rechnung:\nEr kann den Einsatztag am 3. nicht zuordnen.\nBlockiert, bis Laura im Rechnungsprogramm bestätigt, wofür der Tag war.\nEin Antwortentwurf liegt im Posteingang.",
   },

@@ -807,7 +807,7 @@ export const es: Strings = {
     willowSetup:
       "Opciones redactadas por ChatGPT a partir del mensaje de Marina:\nOpción A: configuración de la red más dos jornadas en las instalaciones (4.700 €), tienda y oficina de una vez antes de la apertura.\nOpción B: configuración de la red más una jornada en las instalaciones (3.950 €), el portátil de la oficina va después de la apertura.\nLos datáfonos los facilita su proveedor de pagos; nosotros solo los conectamos.\nAmbas opciones necesitan las llaves de la tienda a finales de marzo.",
     james:
-      "Fusionado por Codex (ejecución de un script sobre la exportación CSV de la antigua libreta de direcciones):\nEl contacto duplicado Jaime Ferrer (duplicado) se movió a la papelera.\nEl correo y el número de móvil eran idénticos, así que no se sobrescribió nada.\nLas oportunidades y las conversaciones siguen vinculadas a este registro.",
+      "Socio del despacho, firma la propuesta de red.\nQuiere un segundo punto de acceso para la sala de reuniones: la señal allí era débil durante la visita.\nLa instalación lleva un día, mejor un viernes para no interrumpir la actividad del despacho. Gloria coordina la fecha.\nFusionado por Codex: el contacto duplicado tenía el mismo correo y número de móvil.",
     invoiceQuestion:
       "Creada por Claude a partir del correo de Daniel sobre la última factura:\nNo sabe a qué corresponde la jornada en las instalaciones del día 3.\nBloqueada hasta que Laura confirme en la herramienta de facturación para qué fue esa jornada.\nHay un borrador de respuesta esperando en la Bandeja de entrada.",
   },

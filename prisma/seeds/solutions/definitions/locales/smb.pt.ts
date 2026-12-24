@@ -797,7 +797,7 @@ export const pt: Strings = {
     willowSetup:
       "Opções redigidas pelo ChatGPT a partir da mensagem da Mariana:\nOpção A: instalação de rede mais duas diárias no local (R$ 4.700), loja e escritório de uma vez antes da inauguração.\nOpção B: instalação de rede mais uma diária no local (R$ 3.950), o notebook do escritório fica para depois da inauguração.\nAs maquininhas de cartão vêm da operadora de pagamento dela, nós apenas as conectamos.\nAs duas opções precisam das chaves da loja até o fim de março.",
     james:
-      "Mesclado pelo Codex (script executado na exportação CSV da antiga agenda de contatos):\nO contato duplicado João Fonseca (duplicado) foi movido para a Lixeira.\nE-mail e celular eram idênticos, então nada foi sobrescrito.\nOs negócios e as conversas continuam vinculados a este registro.",
+      "Sócio do escritório, assina a proposta de rede.\nQuer um segundo ponto de acesso para a sala de reuniões: o sinal lá estava fraco durante a visita.\nA instalação leva um dia, de preferência numa sexta-feira para não atrapalhar o expediente. A Gabriela combina a data.\nMesclado pelo Codex: o contato duplicado tinha o mesmo e-mail e celular.",
     invoiceQuestion:
       "Criada pelo Claude a partir do e-mail do André sobre a última nota fiscal:\nEle não consegue identificar a diária no local do dia 3.\nBloqueada até a Laura confirmar, no sistema de faturamento, do que se tratava o dia.\nUm rascunho de resposta aguarda na Caixa de entrada.",
   },

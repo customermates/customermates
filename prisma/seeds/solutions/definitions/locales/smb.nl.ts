@@ -794,7 +794,7 @@ export const nl: Strings = {
     willowSetup:
       "Opties opgesteld door ChatGPT op basis van het bericht van Meike:\nOptie A: netwerkinrichting plus twee dagen op locatie (€ 4.700), winkel en kantoor in één keer voor de opening.\nOptie B: netwerkinrichting plus één dag op locatie (€ 3.950), de kantoorlaptop volgt na de opening.\nDe betaalterminals komen van haar betaalprovider, wij sluiten ze alleen aan.\nVoor beide opties hebben we eind maart de sleutels van de winkel nodig.",
     james:
-      "Samengevoegd door Codex (scriptrun op de CSV-export van het oude adresboek):\nHet dubbele contact Jeroen Fennema (dubbel) is naar de prullenbak verplaatst.\nE-mailadres en mobiel nummer waren identiek, dus er is niets overschreven.\nDeals en gesprekken blijven aan dit record gekoppeld.",
+      "Partner van het kantoor, tekent de netwerkofferte.\nWil een tweede access point voor de vergaderruimte, het signaal daar was zwak tijdens de rondgang.\nDe installatie duurt één dag, het liefst op een vrijdag, zodat het kantoor er geen last van heeft. Gwen regelt de datum.\nSamengevoegd door Codex: het dubbele contact had hetzelfde e-mailadres en mobiele nummer.",
     invoiceQuestion:
       "Aangemaakt door Claude op basis van de e-mail van Daniel over de laatste factuur:\nHij kan de dag op locatie op de 3e niet plaatsen.\nGeblokkeerd totdat Laura in het factureringsprogramma bevestigt waar de dag voor was.\nEen conceptantwoord staat klaar in de Inbox.",
   },
