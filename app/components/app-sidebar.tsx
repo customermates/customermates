@@ -36,9 +36,9 @@ import { Sidebar, SidebarContent, SidebarFooter, SidebarResizeHandle, useSidebar
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { AppLink } from "@/components/shared/app-link";
 import { recordNavigationKey } from "@/features/records/record-navigation.schema";
+import { workspaceDisplayName } from "@/features/workspace/workspace-display-name";
 import { assistantEntryVisible } from "./navigation/assistant-entry-visibility";
 import { recordTypeIcon } from "@/components/records/record-type-icon";
-import { workspaceDisplayName } from "@/app/components/workspaces/workspace-identity";
 import { WorkspaceSwitcherItems } from "@/app/components/workspaces/workspace-switcher-items";
 import { NotificationBell } from "@/app/components/notifications/notification-bell";
 

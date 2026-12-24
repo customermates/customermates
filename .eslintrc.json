@@ -228,12 +228,6 @@
       }
     },
     {
-      "files": ["features/workspace/remove-workspace-member.interactor.ts"],
-      "rules": {
-        "import/no-restricted-paths": "off"
-      }
-    },
-    {
       "files": [
         "features/auth/auth.service.ts",
         "features/command-palette/search-catalog-corpus.ts",
@@ -250,7 +244,8 @@
         "features/wiki/wiki-content.ts",
         "features/wiki/wiki-link-targets.ts",
         "features/wiki/wiki-markdown-links.ts",
-        "features/wiki/wiki.schema.ts"
+        "features/wiki/wiki.schema.ts",
+        "features/workspace/remove-workspace-member.interactor.ts"
       ],
       "rules": {
         "import/no-restricted-paths": [

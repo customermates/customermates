@@ -7,7 +7,6 @@ import { Status } from "@/generated/prisma";
 
 import { supportMailHref } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/support-mail-href";
 import { LeaveInactiveWorkspaceDialog } from "@/app/components/workspaces/leave-inactive-workspace-dialog";
-import { workspaceDisplayName } from "@/app/components/workspaces/workspace-identity";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
@@ -15,6 +14,7 @@ import { CardHeroHeader } from "@/components/card/card-hero-header";
 import { Button } from "@/components/ui/button";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
+import { workspaceDisplayName } from "@/features/workspace/workspace-display-name";
 
 const InactiveCardContent = observer(() => {
   const t = useTranslations();

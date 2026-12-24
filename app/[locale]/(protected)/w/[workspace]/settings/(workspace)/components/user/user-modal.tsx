@@ -23,9 +23,9 @@ import { useRootStore } from "@/core/stores/root-store.provider";
 import { AppLink } from "@/components/shared/app-link";
 import { Alert } from "@/components/shared/alert";
 import { roleDisplayName } from "@/features/role/role-display-name";
+import { workspaceDisplayName } from "@/features/workspace/workspace-display-name";
 import { settingsHref } from "@/core/navigation/settings-routes";
 import { memberNameOrEmail } from "@/core/utils/member-name";
-import { workspaceDisplayName } from "@/app/components/workspaces/workspace-identity";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 
 function memberRemovalBlocker(
