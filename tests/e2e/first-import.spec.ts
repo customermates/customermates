@@ -1,14 +1,15 @@
 import { randomUUID } from "node:crypto";
+import { readFile } from "node:fs/promises";
 
 import type { Locator, Page } from "@playwright/test";
 import type { Client } from "pg";
+import type { TemplateBundle } from "../../core/templates/template-spec.schema";
 
 import ExcelJS from "exceljs";
 
 import germanMessages from "../../i18n/locales/de.json" with { type: "json" };
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { compileTemplate } from "../../core/templates/compile-template";
-import { loadTemplateBundle } from "../../core/templates/template-bundle-loader";
 import { compileSetupRecordModel } from "../../features/workspace-setup/setup-model-compiler";
 import { SetupPlanSchema } from "../../features/workspace-setup/setup-plan.schema";
 import {
@@ -89,8 +90,7 @@ const test = base.extend<{ language: Language; lists: SetupLists }>({
   },
   lists: async ({ page, database, workspace, language }, use) => {
     await database.query('UPDATE "User" SET "displayLanguage"=$1 WHERE id=$2', [language, workspace.userId]);
-    const template = await loadTemplateBundle("client-tracker");
-    if (!template) throw new Error("The client tracker template is missing");
+    const template: TemplateBundle = JSON.parse(await readFile("core/templates/bundles/client-tracker.json", "utf8"));
     const { plan } = compileTemplate(template.spec, template.text[language]);
     const { RecordModel, WorkspaceSetup, Common } = LANGUAGES[language].messages;
     const compiled = compileSetupRecordModel(SetupPlanSchema.parse(plan), {
