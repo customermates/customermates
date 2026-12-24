@@ -8,7 +8,6 @@ import type {
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { getWikiHomepageSetupStateAction } from "@/app/[locale]/(protected)/w/[workspace]/wiki/actions";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { hasWorkspaceChanged, notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { isClientTransportError } from "@/core/errors/client-transport-error";
@@ -40,7 +39,7 @@ function wikiSetupRouteSignature(state: WikiHomepageSetupState) {
 
 export function useLiveWikiSetupState(serverState: WikiHomepageSetupState): WikiHomepageSetupState {
   const router = useRouter();
-  const { navigationGuard } = useRootStore();
+  const { navigationGuard, wikiActions } = useRootStore();
   const serverSignature = JSON.stringify(serverState);
   const serverRouteSignature = wikiSetupRouteSignature(serverState);
   const [polled, setPolled] = useState<{ base: string; state: WikiHomepageSetupState } | null>(null);
@@ -71,7 +70,7 @@ export function useLiveWikiSetupState(serverState: WikiHomepageSetupState): Wiki
       if (document.visibilityState !== "visible" || pending) return;
       pending = true;
       try {
-        const result = await getWikiHomepageSetupStateAction();
+        const result = await wikiActions.getWikiHomepageSetupStateAction();
         reportedFailure = false;
         if (notifyIfWorkspaceChanged(result) || !active || !result.ok) return;
         const nextSignature = JSON.stringify(result.data);
@@ -104,6 +103,6 @@ export function useLiveWikiSetupState(serverState: WikiHomepageSetupState): Wiki
       active = false;
       globalThis.clearInterval(interval);
     };
-  }, [navigationGuard, router, state.status]);
+  }, [navigationGuard, router, state.status, wikiActions]);
   return state;
 }

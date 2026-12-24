@@ -6,20 +6,25 @@ import { NavigationGuardController } from "@/core/stores/navigation-guard.contro
 import type { RootStore } from "@/core/stores/root.store";
 import { WikiPageStore } from "@/app/[locale]/(protected)/w/[workspace]/wiki/components/wiki-page.store";
 
-const harness = vi.hoisted(() => ({
-  refresh: vi.fn(),
-  getState: vi.fn(),
-  report: vi.fn(),
-  rootStore: {} as Record<string, unknown>,
-}));
+const harness = vi.hoisted(() => {
+  const getState = vi.fn();
+  return {
+    refresh: vi.fn(),
+    getState,
+    report: vi.fn(),
+    rootStore: {} as Record<string, unknown>,
+    wikiActions: { getWikiHomepageSetupStateAction: getState },
+  };
+});
 vi.mock("@/core/errors/report-application-error", () => ({
   reportApplicationError: harness.report,
   runUserAction: vi.fn(),
 }));
 vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({ refresh: harness.refresh }) }));
-vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => harness.rootStore }));
+vi.mock("@/core/stores/root-store.provider", () => ({
+  useRootStore: () => ({ ...harness.rootStore, wikiActions: harness.wikiActions }),
+}));
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/wiki/actions", () => ({
-  getWikiHomepageSetupStateAction: harness.getState,
   createWikiPagesAction: vi.fn(),
   deleteWikiPageAction: vi.fn(),
   getWikiPageAction: vi.fn(),

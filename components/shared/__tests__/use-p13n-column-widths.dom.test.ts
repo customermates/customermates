@@ -5,13 +5,12 @@ import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({
-  report: vi.fn(),
-  toast: vi.fn(),
-  upsert: vi.fn(),
-}));
+const mocks = vi.hoisted(() => {
+  const upsert = vi.fn();
+  return { report: vi.fn(), toast: vi.fn(), upsert, rootStore: { p13nActions: { upsertP13nAction: upsert } } };
+});
 
-vi.mock("@/app/actions", () => ({ upsertP13nAction: mocks.upsert }));
+vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => mocks.rootStore }));
 vi.mock("@/core/errors/report-application-error", () => ({
   reportApplicationError: mocks.report,
 }));

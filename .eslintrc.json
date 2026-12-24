@@ -205,7 +205,6 @@
     },
     {
       "files": [
-        "components/ai-connection/ai-connection.store.ts",
         "components/data-view/filter-palette/inputs/use-filter-select-items.tsx",
         "components/data-view/views/use-view-ai.ts",
         "components/incoming-webhook/incoming-webhooks-page-view.tsx",
@@ -214,9 +213,7 @@
         "components/records/record-activity-filters.tsx",
         "components/records/record-compose-recovery.tsx",
         "components/records/scoped-records-sheet.tsx",
-        "components/records/workspace-record-editor.tsx",
-        "components/shared/p13n-persistence-channel.ts",
-        "components/wiki/wiki-homepage-setup.tsx"
+        "components/records/workspace-record-editor.tsx"
       ],
       "rules": {
         "import/no-restricted-paths": "off"
