@@ -1,8 +1,6 @@
-import type { RootStore } from "@/core/stores/root.store";
 import type { TableColumn } from "@/core/base/base-data-view.store";
 import type { GetQueryParams } from "@/core/base/base-get.schema";
 import type {
-  CorrectOperatorSubscriptionSnapshotData,
   CreateAgentCreditAdjustmentData,
   ResetOperatorUserCreditsData,
   UpdateOperatorUserPlatformAccessData,
@@ -10,34 +8,18 @@ import type {
 } from "@/ee/operator/operator.schema";
 import type { OperatorUserRowDto } from "@/ee/operator/operator-lists.schema";
 
-import { action, makeObservable } from "mobx";
-
 import { getOperatorUsersAction } from "../../actions";
 import {
-  correctOperatorSubscriptionSnapshotAction,
   createOperatorUserCreditAdjustmentAction,
   resetOperatorUserCreditsAction,
   updateOperatorUserPlatformAccessAction,
   updateOperatorUserStatusAction,
 } from "../../users/actions";
+import { OperatorListStore } from "../operator-list.store";
 
-import { BaseDataViewStore } from "@/core/base/base-data-view.store";
 import { actionData } from "@/core/utils/action-data";
-import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 
-export class OperatorUsersStore extends BaseDataViewStore<OperatorUserRowDto> {
-  constructor(rootStore: RootStore) {
-    super(rootStore);
-
-    makeObservable(this, {
-      updateStatus: action,
-      updatePlatformAccess: action,
-      correctSubscription: action,
-      applyCreditCorrection: action,
-      resetCredits: action,
-    });
-  }
-
+export class OperatorUsersStore extends OperatorListStore<OperatorUserRowDto> {
   get columnsDefinition(): TableColumn[] {
     return [
       { uid: "name" },
@@ -55,70 +37,17 @@ export class OperatorUsersStore extends BaseDataViewStore<OperatorUserRowDto> {
     ];
   }
 
-  updateStatus = async (data: UpdateOperatorUserStatusData): Promise<boolean> => {
-    return this.rootStore.loadingOverlayStore.withLoading(async () => {
-      const res = await updateOperatorUserStatusAction(data);
-      if (!res.ok) {
-        toastZodErrorTree(res.error);
-        return false;
-      }
+  updateStatus = (data: UpdateOperatorUserStatusData): Promise<boolean> =>
+    this.runUpdate(() => updateOperatorUserStatusAction(data));
 
-      await this.refresh();
-      return true;
-    });
-  };
+  updatePlatformAccess = (data: UpdateOperatorUserPlatformAccessData): Promise<boolean> =>
+    this.runUpdate(() => updateOperatorUserPlatformAccessAction(data));
 
-  updatePlatformAccess = async (data: UpdateOperatorUserPlatformAccessData): Promise<boolean> => {
-    return this.rootStore.loadingOverlayStore.withLoading(async () => {
-      const res = await updateOperatorUserPlatformAccessAction(data);
-      if (!res.ok) {
-        toastZodErrorTree(res.error);
-        return false;
-      }
+  applyCreditCorrection = (data: CreateAgentCreditAdjustmentData): Promise<boolean> =>
+    this.runUpdate(() => createOperatorUserCreditAdjustmentAction(data));
 
-      await this.refresh();
-      return true;
-    });
-  };
-
-  correctSubscription = async (data: CorrectOperatorSubscriptionSnapshotData): Promise<boolean> => {
-    return this.rootStore.loadingOverlayStore.withLoading(async () => {
-      const res = await correctOperatorSubscriptionSnapshotAction(data);
-      if (!res.ok) {
-        toastZodErrorTree(res.error);
-        return false;
-      }
-
-      await this.refresh();
-      return true;
-    });
-  };
-
-  applyCreditCorrection = async (data: CreateAgentCreditAdjustmentData): Promise<boolean> => {
-    return this.rootStore.loadingOverlayStore.withLoading(async () => {
-      const res = await createOperatorUserCreditAdjustmentAction(data);
-      if (!res.ok) {
-        toastZodErrorTree(res.error);
-        return false;
-      }
-
-      await this.refresh();
-      return true;
-    });
-  };
-
-  resetCredits = async (data: ResetOperatorUserCreditsData): Promise<boolean> => {
-    return this.rootStore.loadingOverlayStore.withLoading(async () => {
-      const res = await resetOperatorUserCreditsAction(data);
-      if (!res.ok) {
-        toastZodErrorTree(res.error);
-        return false;
-      }
-
-      await this.refresh();
-      return true;
-    });
-  };
+  resetCredits = (data: ResetOperatorUserCreditsData): Promise<boolean> =>
+    this.runUpdate(() => resetOperatorUserCreditsAction(data));
 
   protected async refreshAction(params?: GetQueryParams) {
     return actionData(getOperatorUsersAction(params));

@@ -10,6 +10,7 @@ import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
 import { adProviderDisplayName, isAdProvider } from "@/core/acquisition/ad-provider-registry";
 import { AppChip } from "@/components/chip/app-chip";
+import { OperatorPlanCell, OperatorSubscriptionStatusCell } from "../operator-subscription-cells";
 import { OperatorTagsCell } from "../tags/operator-tags-cell";
 import { USER_STATUS_COLORS_MAP } from "@/constants/user-statuses";
 import { SUBSCRIPTION_STATUS_COLOR_MAP } from "@/constants/subscription-statuses";
@@ -56,26 +57,12 @@ export function useOperatorUserColumns(): ColumnDef<OperatorUserRowDto>[] {
       {
         id: "plan",
         header: t("Common.table.columns.plan"),
-        cell: ({ row }) =>
-          row.original.plan ? (
-            <AppChip size="sm" variant="secondary">
-              {t(`Subscription.planNames.${row.original.plan}`)}
-            </AppChip>
-          ) : (
-            <span className="text-sm text-muted-foreground">{t("OperatorUsers.values.noSubscription")}</span>
-          ),
+        cell: ({ row }) => <OperatorPlanCell plan={row.original.plan} />,
       },
       {
         id: "subscription",
         header: t("Common.table.columns.subscription"),
-        cell: ({ row }) =>
-          row.original.subscriptionStatus ? (
-            <AppChip size="sm" variant={SUBSCRIPTION_STATUS_COLOR_MAP[row.original.subscriptionStatus]}>
-              {t(`Subscription.status.${row.original.subscriptionStatus}`)}
-            </AppChip>
-          ) : (
-            <span className="text-sm text-muted-foreground">{t("OperatorUsers.values.noSubscription")}</span>
-          ),
+        cell: ({ row }) => <OperatorSubscriptionStatusCell status={row.original.subscriptionStatus} />,
       },
       {
         id: "operator",

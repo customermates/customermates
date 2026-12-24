@@ -195,7 +195,7 @@ function rowMenuItemLabels(source: SourceFile) {
   return labels;
 }
 
-const TABLE_TAG = "DataViewContent";
+const TABLE_TAGS = new Set(["DataViewContent", "OperatorListPage"]);
 
 const DELETE_CAPABILITY = /\bdelete[A-Z]\w*|\buseDeleteConfirmation\b|["'`]Common\.actions\.delete["'`]/;
 
@@ -217,7 +217,8 @@ function tablesWithoutRowMenuFindings(sources: SourceFile[], surfaces: SourceFil
   for (const source of sources) {
     if (source.file.startsWith(ROW_MENU_PLUMBING) || !surfaceOffersDeletion(source, surfaces)) continue;
     visit(source.ast, (node) => {
-      if (tagNameOf(node) !== TABLE_TAG || !(ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node))) return;
+      if ((!ts.isJsxElement(node) && !ts.isJsxSelfClosingElement(node)) || !TABLE_TAGS.has(tagNameOf(node) ?? ""))
+        return;
       const hasRowMenu = attributesOf(node).properties.some(
         (property) => ts.isJsxAttribute(property) && property.name.getText(source.ast) === "rowActions",
       );
