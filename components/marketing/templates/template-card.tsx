@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 
-import { AppLink } from "@/components/shared/app-link";
+import { LinkCard } from "@/components/marketing/link-card";
 
 export type TemplateCardData = {
   family: string;
@@ -19,36 +19,29 @@ type Props = {
 
 export function TemplateCard({ copyLabel, data, worksWith }: Props) {
   return (
-    <li
-      className="mk-card mk-card-interactive group flex"
-      data-template-card={data.slug}
-      data-template-family={data.family}
-    >
-      <div className="relative flex size-full flex-col p-6">
-        <p className="mk-eyebrow">{data.familyLabel}</p>
+    <li data-template-card={data.slug} data-template-family={data.family}>
+      <LinkCard
+        wholeText
+        foot={
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+            <span>{worksWith}</span>
 
-        <h3 className="mt-2 text-lg leading-snug font-semibold text-balance">
-          <AppLink
-            appearance="unstyled"
-            className="text-foreground after:absolute after:inset-0 after:content-['']"
-            href={data.href}
-          >
-            {data.name}
-          </AppLink>
-        </h3>
+            <span className="inline-flex items-center gap-1 font-medium text-foreground">
+              {copyLabel}
 
-        <p className="mt-3 flex-1 text-sm leading-6 text-subdued">{data.summary}</p>
-
-        <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4 text-xs text-subdued">
-          <span className="min-w-0">{worksWith}</span>
-
-          <span className="inline-flex shrink-0 items-center gap-1 font-medium text-foreground">
-            {copyLabel}
-
-            <ArrowRight aria-hidden className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-          </span>
-        </div>
-      </div>
+              <ArrowRight
+                aria-hidden
+                className="size-3.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+              />
+            </span>
+          </div>
+        }
+        heading="h3"
+        href={data.href}
+        meta={data.familyLabel}
+        text={data.summary}
+        title={data.name}
+      />
     </li>
   );
 }

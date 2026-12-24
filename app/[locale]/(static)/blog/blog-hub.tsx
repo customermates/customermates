@@ -97,7 +97,7 @@ export async function renderBlogHub(rawLocale: string, pageNumber: number) {
           const featured = paginated.page === 1 && index === 0;
 
           return (
-            <div key={post.url} className={featured ? "min-w-0 sm:col-span-2 lg:col-span-2" : "min-w-0"}>
+            <article key={post.url} className={featured ? "min-w-0 sm:col-span-2 lg:col-span-2" : "min-w-0"}>
               <BlogPostCard
                 {...post.data.blogPost}
                 description={post.data.description}
@@ -106,7 +106,7 @@ export async function renderBlogHub(rawLocale: string, pageNumber: number) {
                 title={post.data.title}
                 url={`/blog/${slug}`}
               />
-            </div>
+            </article>
           );
         })}
       </PostGridShell>
