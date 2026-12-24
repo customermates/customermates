@@ -7,6 +7,8 @@ import { MarketingTableFrame } from "@/components/marketing/marketing-table-fram
 import { DocsCodeBlock } from "./docs-code-block";
 import { cn } from "@/core/utils/cn";
 
+const LONG_TEXT_CLASS = "max-w-[59ch] text-base/7";
+
 export const markdownBaseComponents: Pick<
   MDXComponents,
   | "h1"
@@ -16,7 +18,8 @@ export const markdownBaseComponents: Pick<
   | "h5"
   | "h6"
   | "p"
-  | "li"
+  | "ul"
+  | "ol"
   | "a"
   | "blockquote"
   | "code"
@@ -59,14 +62,19 @@ export const markdownBaseComponents: Pick<
     </h6>
   ),
   p: ({ className, children, ...props }) => (
-    <p className={cn("text-x-md", className)} {...props}>
+    <p className={cn(LONG_TEXT_CLASS, className)} {...props}>
       {children}
     </p>
   ),
-  li: ({ className, children, ...props }) => (
-    <li className={cn("text-x-md", className)} {...props}>
+  ul: ({ className, children, ...props }) => (
+    <ul className={cn(LONG_TEXT_CLASS, className)} {...props}>
       {children}
-    </li>
+    </ul>
+  ),
+  ol: ({ className, children, ...props }) => (
+    <ol className={cn(LONG_TEXT_CLASS, className)} {...props}>
+      {children}
+    </ol>
   ),
   a: ({ className, children, ...props }) => (
     <AppLink inheritSize appearance="inline" className={className} {...(props as ComponentProps<typeof AppLink>)}>
