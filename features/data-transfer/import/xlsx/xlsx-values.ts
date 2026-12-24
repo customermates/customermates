@@ -34,6 +34,7 @@ export type XlsxIssueCode =
   | "invalidBoolean"
   | "invalidUrl"
   | "invalidChannel"
+  | "invalidPhone"
   | "invalidValue"
   | "unknownOption"
   | "unknownMember"
@@ -80,6 +81,12 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ISO_TIME_WITH_OFFSET = /^\d{4}-\d{2}-\d{2}[T ].*(?:Z|[+-]\d{2}:?\d{2})$/i;
 
 const NUMBER_CELL_DECIMALS = 10;
+
+const PHONE_NUMBER = /^\(?\+?[\d\s\-–().\/]{6,}(?:(?:ext|x|#)[\s.]*\d+)?$/i;
+
+const PHONE_COUNTRY_CODE = /^\(?(?:\+|00)/;
+
+const GERMAN_PHONE_WITHOUT_PLUS = /^49(?:[\s\-–.\/]*\d){9,}$/;
 
 const TRUE_WORDS = ["true", "yes", "y", "1", "x", "ja", "j", "oui", "si", "wahr", "vrai", "vero", "verdadero"];
 
@@ -324,15 +331,36 @@ export function parseXlsxFieldCell(
   }
 }
 
-export function parseXlsxChannelsCell(cell: XlsxCell, region: string | null): XlsxParsed<RecordIdentityInput[]> {
+type XlsxLeftOutPhone = { value: string; country?: string };
+
+type XlsxChannels = {
+  identities: RecordIdentityInput[];
+  shown: string;
+  leftOut: XlsxLeftOutPhone[];
+  phonesWithoutCountry: number;
+};
+
+export function parseXlsxChannelsCell(cell: XlsxCell, region: string | null): XlsxParsed<XlsxChannels> {
   const text = xlsxCellText(cell);
-  if (!text) return ok([]);
   const identities: RecordIdentityInput[] = [];
+  const shown: string[] = [];
+  const leftOut: XlsxLeftOutPhone[] = [];
+  let phonesWithoutCountry = 0;
   for (const part of splitXlsxList(text)) {
-    const providers = inferChannelProviders(part, region);
-    const value = providers.length === 1 ? normalizeChannelValue(providers[0], part, region) : null;
-    if (!value) return issue("invalidChannel", part);
+    const isPhone = PHONE_NUMBER.test(part);
+    const needsCountry = isPhone && !PHONE_COUNTRY_CODE.test(part);
+    if (needsCountry) phonesWithoutCountry += 1;
+    const providers = isPhone ? (["phone"] as const) : inferChannelProviders(part, region);
+    const lostPlus = region === "de" && GERMAN_PHONE_WITHOUT_PLUS.test(part);
+    const written = lostPlus ? `+${part}` : part.replace(/^\(\+/, "+(");
+    const value = providers.length === 1 ? normalizeChannelValue(providers[0], written, region) : null;
+    if (!value) {
+      if (!isPhone) return issue("invalidChannel", part);
+      leftOut.push({ value: part, ...(needsCountry && region ? { country: region } : {}) });
+      continue;
+    }
     const provider = providers[0];
+    shown.push(isPhone ? value : part);
     if (
       !identities.some(
         (identity) => identity.value === value && channelClass(identity.provider) === channelClass(provider),
@@ -340,7 +368,9 @@ export function parseXlsxChannelsCell(cell: XlsxCell, region: string | null): Xl
     )
       identities.push({ provider, value });
   }
-  return identities.length > 100 ? issue("tooManyValues", text) : ok(identities);
+  return identities.length > 100
+    ? issue("tooManyValues", text)
+    : ok({ identities, shown: shown.join(", "), leftOut, phonesWithoutCountry });
 }
 
 export type XlsxLeftOutLink = { code: XlsxIssueCode; value: string; reason?: string; newName?: true };

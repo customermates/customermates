@@ -6,16 +6,25 @@ import { NavigationGuardController } from "@/core/stores/navigation-guard.contro
 import { model } from "@/features/data-transfer/import/xlsx/__tests__/xlsx-fixture";
 import { RecordExportSchema } from "@/features/data-transfer/record-transfer.schema";
 
-const harness = vi.hoisted(() => ({ intlStore: {} as unknown, navigationGuard: null as unknown }));
+const harness = vi.hoisted(() => ({
+  intlStore: {} as unknown,
+  navigationGuard: null as unknown,
+  user: null as unknown,
+}));
 
-vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
+vi.mock("next-intl", () => ({ useLocale: () => "en", useTranslations: () => (key: string) => key }));
+vi.mock("@/components/shared/use-navigate-to-href", () => ({ useNavigateToHref: () => vi.fn() }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn() } }));
 vi.mock("@/core/errors/report-application-error", () => ({
   runUserAction: (run: () => Promise<void>) => void run(),
   reportApplicationError: vi.fn(),
 }));
 vi.mock("@/core/stores/root-store.provider", () => ({
-  useRootStore: () => ({ intlStore: harness.intlStore, navigationGuard: harness.navigationGuard }),
+  useRootStore: () => ({
+    intlStore: harness.intlStore,
+    navigationGuard: harness.navigationGuard,
+    userStore: { user: harness.user },
+  }),
 }));
 vi.mock("../../../actions", () => ({ importRecordsAction: (...args: unknown[]) => importMock(...args) }));
 vi.mock("../xlsx-import-ports", () => ({ xlsxImportPorts: () => ({}) }));
@@ -216,16 +225,12 @@ describe("a refresh of the page during an import", () => {
 describe("numbers and dates of an imported table", () => {
   afterEach(() => {
     harness.intlStore = {};
+    harness.user = null;
   });
 
-  it.each([
-    { notation: "de", hours: "1.500", start: "3. Apr. 2026" },
-    { notation: "en", hours: "1.5", start: "Mar 4, 2026" },
-  ])("reads them in the $notation notation of the person, not in the language of the app", async (person) => {
-    const intlStore = new IntlStore({
-      userStore: { user: { formattingLocale: person.notation } },
-      localeStore: { locale: "en" },
-    } as never);
+  function openFor(notation: string) {
+    harness.user = { formattingLocale: notation };
+    const intlStore = new IntlStore({ userStore: { user: harness.user }, localeStore: { locale: "en" } } as never);
     intlStore.markClientHydrated();
     harness.intlStore = intlStore;
     act(() => root.unmount());
@@ -242,12 +247,36 @@ describe("numbers and dates of an imported table", () => {
         }),
       ),
     );
+  }
 
-    await selectTable("projects.csv", "Name;Hours;Start date\nAtlas;1.500;03/04/2026");
+  async function previewCells(table: string) {
+    await selectTable("projects.csv", table);
     await advance();
     await advance();
+    return [...container.querySelectorAll("tbody td")].slice(1).map((cell) => cell.textContent);
+  }
 
-    const cells = [...container.querySelectorAll("tbody td")].map((cell) => cell.textContent);
-    expect(cells.slice(1)).toEqual(["Atlas", person.hours, person.start]);
+  it.each([
+    { notation: "de", hours: "1.500", start: "3. Apr. 2026" },
+    { notation: "en", hours: "1.5", start: "Mar 4, 2026" },
+  ])("reads them in the $notation notation of the person, not in the language of the app", async (person) => {
+    openFor(person.notation);
+    const cells = await previewCells("Name;Hours;Start date\nAtlas;1.500;03/04/2026");
+    expect(cells).toEqual(["Atlas", person.hours, person.start]);
   });
+
+  it.each([
+    { languages: ["de-DE", "de"], notation: "en", phone: "+493023125000" },
+    { languages: ["de", "en-US", "en"], notation: "de", phone: "+493023125000" },
+    { languages: ["de", "en-US", "en"], notation: "system", phone: "030 23125000" },
+  ])(
+    "reads phone numbers for the country of the browser $languages, then of the number format $notation",
+    async ({ languages, notation, phone }) => {
+      const browser = vi.spyOn(window.navigator, "languages", "get").mockReturnValue(languages);
+      openFor(notation);
+      expect(await previewCells("Name;Phone\nAtlas;030 23125000")).toEqual(["Atlas", phone]);
+      expect(button("DataTransfer.xlsxImport.next").disabled).toBe(!phone.startsWith("+"));
+      browser.mockRestore();
+    },
+  );
 });

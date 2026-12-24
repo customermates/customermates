@@ -22,9 +22,11 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { FormFooterActions } from "@/components/forms/form-footer-actions";
 import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
 import { useRouteRefreshHold } from "@/components/modal/use-route-refresh-hold";
+import { browserCountry } from "@/constants/countries";
+import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
-import { appLocaleFromLanguageTag, DEFAULT_LOCALE } from "@/i18n/locale-registry";
+import { appLocaleFromLanguageTag, countryCodeFor, DEFAULT_LOCALE, isFormattingLocale } from "@/i18n/locale-registry";
 import { importRecordsAction } from "../../actions";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardHeader } from "@/components/card/app-card-header";
@@ -56,6 +58,7 @@ export const RecordImportDialog = observer(function RecordImportDialog({
 }) {
   const t = useTranslations();
   const intlStore = useHydratedIntlStore();
+  const numberFormat = useRootStore().userStore.user?.formattingLocale;
   const xlsxText = useXlsxImportText();
   const describeIssue = xlsxText.issue;
   const describeWarning = (warning: RecordWriteWarning) =>
@@ -93,6 +96,8 @@ export const RecordImportDialog = observer(function RecordImportDialog({
           },
           xlsxImportPorts(t("DataTransfer.recordImport.failed"), t("ErrorCard.transportInterrupted")),
           appLocaleFromLanguageTag(intlStore.formattingLocale) ?? DEFAULT_LOCALE,
+          browserCountry(globalThis.navigator?.languages ?? []) ??
+            (isFormattingLocale(numberFormat) ? countryCodeFor(numberFormat).toLowerCase() : null),
         )
       : null,
   );

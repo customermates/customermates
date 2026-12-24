@@ -63,6 +63,7 @@ export type XlsxIssue = {
   code: XlsxIssueCode;
   value?: string;
   reason?: string;
+  country?: string;
 };
 
 export type XlsxNote = XlsxIssue & { newRecordTypeId?: string };
@@ -122,8 +123,11 @@ export type ParsedRow = {
   assignedUserIds: string[] | null;
   recordId: string | null;
   identities: RecordIdentityInput[];
+  channelTexts: Map<number, string>;
+  phonesWithoutCountry: number;
   halfNames: Set<string>;
   issues: XlsxIssue[];
+  notes: XlsxNote[];
 };
 
 const MISSING: CalculatedValue = { state: "missing" };
@@ -209,8 +213,11 @@ export function parseXlsxRows(input: XlsxPlanInput): ParsedRow[] {
       assignedUserIds: null,
       recordId: null,
       identities: [],
+      channelTexts: new Map(),
+      phonesWithoutCountry: 0,
       halfNames: new Set(),
       issues: [],
+      notes: [],
     };
     const ranges = new Map<string, { start: string | null; end: string | null }>();
     const addresses = new Map<string, Partial<Record<RecordAddressPart, string | null>>>();
@@ -299,11 +306,16 @@ export function parseXlsxRows(input: XlsxPlanInput): ParsedRow[] {
         else report(result.code, result.value);
       } else if (target.kind === "channels") {
         const result = parseXlsxChannelsCell(cell, input.region ?? null);
-        if (!result.ok) report(result.code, result.value);
-        else {
-          const known = new Set(parsed.identities.map(identityKey));
-          parsed.identities.push(...result.value.filter((identity) => !known.has(identityKey(identity))));
+        if (!result.ok) {
+          report(result.code, result.value);
+          return;
         }
+        const { identities, shown, leftOut, phonesWithoutCountry } = result.value;
+        const known = new Set(parsed.identities.map(identityKey));
+        parsed.identities.push(...identities.filter((identity) => !known.has(identityKey(identity))));
+        parsed.channelTexts.set(column, shown);
+        parsed.phonesWithoutCountry += phonesWithoutCountry;
+        parsed.notes.push(...leftOut.map((phone) => ({ ...cellIssue("invalidPhone"), ...phone })));
       }
     });
     for (const [fieldId, range] of ranges) {
@@ -411,8 +423,8 @@ function scalarOf(result: CalculatedValue | undefined): RecordScalar | null {
   return result?.state === "value" ? result.value : null;
 }
 
-export function xlsxLinkNotes(links: ParsedLink[]): XlsxNote[] {
-  return links.flatMap(({ notes }) => notes);
+export function xlsxRowNotes(row: ParsedRow, links = row.links): XlsxNote[] {
+  return [...row.notes, ...links.flatMap(({ notes }) => notes)];
 }
 
 function linksOf(links: ParsedLink[], ref: RecordRef): RecordExportLink[] {
@@ -468,7 +480,7 @@ export function planXlsxImport(
       record,
       links: linksOf(links, record.ref),
       issues: [],
-      notes: xlsxLinkNotes(links),
+      notes: xlsxRowNotes(row, links),
       skipped: null,
     });
     const rowIssue = (code: XlsxIssueCode, column: string | null): XlsxIssue => ({

@@ -3224,6 +3224,8 @@
         "invalidChannel": "„{value}” nie jest adresem e-mail, numerem telefonu ani linkiem do profilu.",
         "invalidDate": "„{value}” nie jest datą.",
         "invalidNumber": "„{value}” nie jest liczbą.",
+        "invalidPhone": "„{value}” nie jest prawidłowym numerem telefonu, dlatego zostaje pominięte.",
+        "invalidPhoneIn": "„{value}” nie jest prawidłowym numerem telefonu (kraj: {country}), dlatego zostaje pominięte.",
         "invalidRecordId": "„{value}” nie jest ID rekordu.",
         "invalidUrl": "„{value}” nie jest adresem internetowym zaczynającym się od http:// lub https://.",
         "invalidValue": "„{value}” nie jest prawidłową wartością.",
@@ -3254,6 +3256,7 @@
       "noMatchColumn": "Przypisz ID rekordu albo pole tekstowe, URL lub liczbowe, aby dopasować istniejące rekordy.",
       "notInList": "{count, plural, one {# nazwy z twojego pliku nie ma} few {# nazw z twojego pliku nie ma} many {# nazw z twojego pliku nie ma} other {# nazwy z twojego pliku nie ma}} jeszcze na liście {list}: {names}.",
       "other": "Więcej",
+      "phoneCountry": "Kraj {count, plural, one {# numeru telefonu} few {# numerów telefonu} many {# numerów telefonu} other {# numeru telefonu}} bez numeru kierunkowego kraju",
       "previewHint": "{count, plural, =0 {W pierwszych {rows} wierszach nie ma problemów.} one {# z pierwszych {rows} wierszy ma problem.} few {# z pierwszych {rows} wierszy ma problemy.} many {# z pierwszych {rows} wierszy ma problemy.} other {# z pierwszych {rows} wierszy ma problemy.}} Wiersze z problemami nie są importowane.",
       "problems": {
         "empty": "Skoroszyt nie zawiera arkusza z wierszem nagłówka i danymi.",

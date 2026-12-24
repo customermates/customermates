@@ -5,10 +5,14 @@ import type { RecordWriteWarning } from "@/features/records/record-query.schema"
 import type { XlsxFileProblem } from "@/features/data-transfer/import/xlsx/xlsx-workbook";
 import type { XlsxWizardStep } from "./xlsx-import-wizard.store";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+
+import { countryLabelForLocale } from "@/constants/countries";
+import { appLocaleOrDefault } from "@/i18n/locale-registry";
 
 export function useXlsxImportText() {
   const t = useTranslations();
+  const locale = appLocaleOrDefault(useLocale());
 
   const issue = (entry: XlsxIssue): string => {
     const values = { value: entry.value ?? "", reason: entry.reason ?? "" };
@@ -27,6 +31,13 @@ export function useXlsxImportText() {
         return t("DataTransfer.xlsxImport.issues.invalidUrl", values);
       case "invalidChannel":
         return t("DataTransfer.xlsxImport.issues.invalidChannel", values);
+      case "invalidPhone":
+        return entry.country
+          ? t("DataTransfer.xlsxImport.issues.invalidPhoneIn", {
+              ...values,
+              country: countryLabelForLocale(entry.country, locale),
+            })
+          : t("DataTransfer.xlsxImport.issues.invalidPhone", values);
       case "invalidValue":
         return t("DataTransfer.xlsxImport.issues.invalidValue", values);
       case "unknownOption":

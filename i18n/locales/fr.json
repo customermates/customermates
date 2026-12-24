@@ -3224,6 +3224,8 @@
         "invalidChannel": "« {value} » n’est ni une adresse e-mail, ni un numéro de téléphone, ni un lien de profil.",
         "invalidDate": "« {value} » n’est pas une date.",
         "invalidNumber": "« {value} » n’est pas un nombre.",
+        "invalidPhone": "«\u00a0{value}\u00a0» n’est pas un numéro de téléphone valide, il est donc laissé de côté.",
+        "invalidPhoneIn": "«\u00a0{value}\u00a0» n’est pas un numéro de téléphone valide (pays\u00a0: {country}), il est donc laissé de côté.",
         "invalidRecordId": "« {value} » n’est pas un ID de fiche.",
         "invalidUrl": "« {value} » n’est pas une adresse web commençant par http:// ou https://.",
         "invalidValue": "« {value} » n’est pas une valeur valide.",
@@ -3254,6 +3256,7 @@
       "noMatchColumn": "Associez l’ID de la fiche ou un champ texte, URL ou nombre pour retrouver les fiches existantes.",
       "notInList": "{count, plural, one {# nom de votre fichier n’est pas encore} other {# noms de votre fichier ne sont pas encore}} dans {list} : {names}.",
       "other": "Autres",
+      "phoneCountry": "Pays de {count, plural, one {# numéro de téléphone} other {# numéros de téléphone}} sans indicatif de pays",
       "previewHint": "{count, plural, =0 {Les {rows} premières lignes ne posent aucun problème.} one {# des {rows} premières lignes pose un problème.} other {# des {rows} premières lignes posent problème.}} Les lignes en erreur ne sont pas importées.",
       "problems": {
         "empty": "Le classeur n’a aucune feuille avec une ligne d’en-tête et des données.",

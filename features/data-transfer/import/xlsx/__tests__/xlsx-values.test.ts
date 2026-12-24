@@ -318,27 +318,61 @@ describe("xlsx value parsing", () => {
     expect(parseXlsxFieldCell("example.test", fields.website, null)).toMatchObject({ ok: false, code: "invalidUrl" });
   });
 
-  it("reads phone numbers, emails and profile links of a Channels column with the importer's country", () => {
+  it("reads phone numbers, emails and profile links of a Channels column with the chosen country", () => {
     expect(parseXlsxChannelsCell("0621 123456; 0049 (170) 123-4567\nada@example.test, +49 621 123456", "de")).toEqual({
       ok: true,
-      value: [
-        { provider: "phone", value: "+49621123456" },
-        { provider: "phone", value: "+491701234567" },
-        { provider: "mail", value: "ada@example.test" },
-      ],
+      value: {
+        identities: [
+          { provider: "phone", value: "+49621123456" },
+          { provider: "phone", value: "+491701234567" },
+          { provider: "mail", value: "ada@example.test" },
+        ],
+        shown: "+49621123456, +491701234567, ada@example.test, +49621123456",
+        leftOut: [],
+        phonesWithoutCountry: 1,
+      },
     });
-    expect(parseXlsxChannelsCell("https://www.linkedin.com/in/ada", null)).toEqual({
+    const link = "https://www.linkedin.com/in/ada";
+    const nothing = { identities: [], shown: "", leftOut: [], phonesWithoutCountry: 0 };
+    expect(parseXlsxChannelsCell(link, null)).toEqual({
       ok: true,
-      value: [{ provider: "linkedin", value: "ada" }],
+      value: { ...nothing, identities: [{ provider: "linkedin", value: "ada" }], shown: link },
     });
-    expect(parseXlsxChannelsCell(null, "de")).toEqual({ ok: true, value: [] });
-    expect(parseXlsxChannelsCell("0621 123456", null)).toEqual({
-      ok: false,
-      code: "invalidChannel",
-      value: "0621 123456",
-    });
-    expect(parseXlsxChannelsCell("+49 621 123456 ext. 7", "de")).toMatchObject({ ok: false, code: "invalidChannel" });
+    expect(parseXlsxChannelsCell(null, "de")).toEqual({ ok: true, value: nothing });
     expect(parseXlsxChannelsCell("@ada", "de")).toEqual({ ok: false, code: "invalidChannel", value: "@ada" });
+  });
+
+  it.each([
+    ["0621 123456", "de", "+49621123456"],
+    ["020 7946 0000", "gb", "+442079460000"],
+    ["(415) 555-0132", "us", "+14155550132"],
+    [491711234567, "de", "+491711234567"],
+    ["49 171 1234567", "de", "+491711234567"],
+    ["04912 34567", "de", "+49491234567"],
+    ["+49 171 1234567", "us", "+491711234567"],
+    ["(+49) 171 1234567", "us", "+491711234567"],
+    ["0049 171 1234567", null, "+491711234567"],
+  ])("reads the phone number %s for the country %s", (cell, country, value) => {
+    expect(parseXlsxChannelsCell(cell, country)).toMatchObject({
+      value: { identities: [{ provider: "phone", value }], shown: value, leftOut: [] },
+    });
+  });
+
+  it.each([
+    ["0621 123456", null, [{ value: "0621 123456" }], 1],
+    ["0621 123456", "us", [{ value: "0621 123456", country: "us" }], 1],
+    ["0621 123456 ext. 7", "de", [{ value: "0621 123456 ext. 7", country: "de" }], 1],
+    ["+49 621 123456 ext. 7", "de", [{ value: "+49 621 123456 ext. 7" }], 0],
+  ])("leaves the phone number %s out for the country %s and names it", (cell, country, leftOut, count) => {
+    expect(parseXlsxChannelsCell(`${cell}; ada@example.test`, country)).toEqual({
+      ok: true,
+      value: {
+        identities: [{ provider: "mail", value: "ada@example.test" }],
+        shown: "ada@example.test",
+        leftOut,
+        phonesWithoutCountry: count,
+      },
+    });
   });
 
   it("imports formatted text as plain paragraphs", () => {

@@ -6,6 +6,7 @@ import type { XlsxImportWizardStore, XlsxPreviewValue } from "./xlsx-import-wiza
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
+import { FormAutocompleteCountry } from "@/components/forms/form-autocomplete-country";
 import { RecordValue, useRecordValueFormat } from "@/components/records/record-value";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -153,6 +154,21 @@ const XlsxUnknownRecords = observer(function XlsxUnknownRecords({ store }: { sto
   });
 });
 
+const XlsxPhoneCountry = observer(function XlsxPhoneCountry({ store }: { store: XlsxImportWizardStore }) {
+  const t = useTranslations();
+  const count = store.phonesWithoutCountry;
+  if (!count) return null;
+  return (
+    <FormAutocompleteCountry
+      required
+      id="xlsx-import-phone-country"
+      label={t("DataTransfer.xlsxImport.phoneCountry", { count })}
+      value={store.phoneCountry ?? ""}
+      onValueChange={(country) => store.setPhoneCountry(typeof country === "string" ? country : null)}
+    />
+  );
+});
+
 const XlsxTimeZones = observer(function XlsxTimeZones({ store }: { store: XlsxImportWizardStore }) {
   const t = useTranslations();
   const intlStore = useHydratedIntlStore();
@@ -249,6 +265,8 @@ export const XlsxImportWizard = observer(function XlsxImportWizard({ store }: { 
 
           <XlsxUnknownRecords store={store} />
 
+          <XlsxPhoneCountry store={store} />
+
           {(problems > 0 || !store.missingFields.length) && (
             <p className="text-sm text-muted-foreground">
               {t("DataTransfer.xlsxImport.previewHint", { count: problems, rows: previewRows.length })}
@@ -275,9 +293,9 @@ export const XlsxImportWizard = observer(function XlsxImportWizard({ store }: { 
             </TableHeader>
 
             <TableBody>
-              {previewRows.map(({ row, issues, notes, values }) => (
-                <TableRow key={row.sheetRow} data-invalid={issues.length > 0 ? "true" : undefined}>
-                  <TableCell className="text-muted-foreground">{row.sheetRow}</TableCell>
+              {previewRows.map(({ sheetRow, cells, issues, notes, values }) => (
+                <TableRow key={sheetRow} data-invalid={issues.length > 0 ? "true" : undefined}>
+                  <TableCell className="text-muted-foreground">{sheetRow}</TableCell>
 
                   {store.mapping.map((key, column) => {
                     if (key === XLSX_SKIP_KEY) return null;
@@ -285,7 +303,7 @@ export const XlsxImportWizard = observer(function XlsxImportWizard({ store }: { 
                     return (
                       <TableCell key={column} className="max-w-60 align-top">
                         <span className="line-clamp-2 break-words">
-                          <XlsxPreviewText cell={row.cells[column] ?? null} preview={issue ? null : values[column]} />
+                          <XlsxPreviewText cell={cells[column]} preview={issue ? null : values[column]} />
                         </span>
 
                         {issue && <span className="block text-xs text-destructive">{describe(issue)}</span>}

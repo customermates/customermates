@@ -26,17 +26,17 @@ import { XLSX_SKIP_KEY } from "@/features/data-transfer/import/xlsx/xlsx-mapping
 const harness = vi.hoisted(() => ({ intlStore: null as unknown }));
 
 vi.mock("next-intl", () => ({
+  useLocale: () => "en",
   useTranslations:
     () =>
-    (
-      key: string,
-      { value, fields, columns, names, name, count, list, timeZone }: Record<string, string | number | undefined> = {},
-    ) => {
+    (key: string, values: Record<string, string | number | undefined> = {}) => {
+      const { value, fields, columns, names, name, count, list, timeZone, country } = values;
       const shown = value ?? fields ?? columns ?? names ?? name ?? count;
-      return [key, shown, list, timeZone].filter((part) => part !== undefined).join(":");
+      return [key, shown, list, timeZone, country].filter((part) => part !== undefined).join(":");
     },
 }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({ intlStore: harness.intlStore }) }));
+vi.mock("@/components/shared/use-navigate-to-href", () => ({ useNavigateToHref: () => vi.fn() }));
 
 import { XlsxImportWizard } from "../xlsx-import-wizard";
 import { XlsxImportWizardStore } from "../xlsx-import-wizard.store";
@@ -85,6 +85,7 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root.unmount());
   container.remove();
+  vi.unstubAllGlobals();
 });
 
 describe("spreadsheet import preview", () => {
@@ -143,8 +144,13 @@ describe("spreadsheet import preview", () => {
   });
 });
 
-async function mapColumns(header: string, rows: string, ports: Partial<XlsxWizardPorts> = {}) {
-  const store = new XlsxImportWizardStore(contactModel(), CONTACT, labels, ports as XlsxWizardPorts, "en");
+async function mapColumns(
+  header: string,
+  rows: string,
+  ports: Partial<XlsxWizardPorts> = {},
+  country: string | null = null,
+) {
+  const store = new XlsxImportWizardStore(contactModel(), CONTACT, labels, ports as XlsxWizardPorts, "en", country);
   const csv = new TextEncoder().encode(`${header}\n${rows}`).buffer as ArrayBuffer;
   await store.load("contacts.csv", Promise.resolve(csv));
   await store.advance(String);
@@ -154,6 +160,104 @@ async function mapColumns(header: string, rows: string, ports: Partial<XlsxWizar
 const nameKey = `field:${contactFields.name.id}`;
 
 const advance = (store: XlsxImportWizardStore) => act(() => store.advance(String));
+
+const describeNote = ({ code, value, reason }: { code: string; value?: string; reason?: string }) =>
+  [code, value, reason].filter(Boolean).join(": ");
+
+async function finish(store: XlsxImportWizardStore) {
+  await advance(store);
+  await act(() => store.advance(describeNote));
+}
+
+function acceptRecords({ document, mode }: ImportRecordsInput) {
+  const count = document.records.length;
+  const data = { linked: 0, schemaRevision: model.revision };
+  return Promise.resolve({
+    ok: true,
+    data: mode === "create" ? { created: count, updated: 0, ...data } : { created: 0, updated: count, ...data },
+  });
+}
+
+describe("spreadsheet import phone numbers", () => {
+  const picker = () => container.querySelector<HTMLElement>("#xlsx-import-phone-country");
+
+  async function previewNumbers(rows: string, country: string | null, header = "Name;Phone") {
+    const importRecords = vi.fn(acceptRecords);
+    const store = await mapColumns(header, rows, { importRecords } as never, country);
+    render(store);
+    await advance(store);
+    return { store, importRecords };
+  }
+
+  it("shows every number as it will be stored for the country, which the person can change", async () => {
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    );
+    Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { configurable: true, value: vi.fn() });
+    const rows = "Ada;(415) 555-0132\nBob;0049 171 1234567, bob@example.test\nCleo;";
+    const { store, importRecords } = await previewNumbers(rows, "de");
+    expect(container.textContent).toContain("DataTransfer.xlsxImport.phoneCountry:1");
+    expect(picker()?.textContent).toContain("Germany");
+    expect(tableCells().map(([, phone]) => phone)).toEqual(["+494155550132", "+491711234567, bob@example.test", ""]);
+
+    act(() => picker()?.click());
+    const option = [...document.querySelectorAll<HTMLElement>("[cmdk-item]")].find((item) =>
+      item.textContent?.includes("United States"),
+    );
+    act(() => option?.click());
+    expect(picker()?.textContent).toContain("United States");
+    expect(tableCells().map(([, phone]) => phone)).toEqual(["+14155550132", "+491711234567, bob@example.test", ""]);
+
+    await finish(store);
+    const [{ document: imported }] = importRecords.mock.calls[0];
+    expect(imported.records.map(({ identities }) => identities?.map(({ value }) => value))).toEqual([
+      ["+14155550132"],
+      ["+491711234567", "bob@example.test"],
+      undefined,
+    ]);
+    expect(store.summary).toMatchObject({ created: 3, failed: [], warned: [] });
+  });
+
+  it("asks for the country when it is not known", async () => {
+    const { store } = await previewNumbers("Ada;030 23125000", null);
+    expect(picker()?.textContent).toContain("Common.ariaLabels.selectOption");
+    expect(tableCells()).toEqual([["Ada", "030 23125000"]]);
+    expect(store.canAdvance).toBe(false);
+    act(() => store.setPhoneCountry("de"));
+    expect(tableCells()).toEqual([["Ada", "+493023125000"]]);
+    expect(store.canAdvance).toBe(true);
+  });
+
+  it("brings in a row without the number that is not valid in the country and names it", async () => {
+    const { store, importRecords } = await previewNumbers("Ada;030 23125000, ada@example.test", "us");
+    const note = "DataTransfer.xlsxImport.issues.invalidPhoneIn:030 23125000:United States";
+    expect(tableCells()).toEqual([["Ada", `ada@example.test${note}`]]);
+    expect(container.textContent).toContain("DataTransfer.xlsxImport.previewHint:0");
+
+    await finish(store);
+    const [record] = importRecords.mock.calls[0][0].document.records;
+    expect(record.identities?.map(({ value }) => value)).toEqual(["ada@example.test"]);
+    expect(store.summary).toMatchObject({
+      created: 1,
+      failed: [],
+      warned: [{ sheetRow: 2, reasons: ["invalidPhone: 030 23125000"] }],
+    });
+  });
+
+  it.each([
+    ["every number has a country code", "Name;Phone", "Ada;+49 30 23125000\nBob;0044 20 7946 0000"],
+    ["no column holds phone numbers", "Name;Email", "Ada;ada@example.test"],
+  ])("does not ask for a country when %s", async (_, header, rows) => {
+    const { store } = await previewNumbers(rows, null, header);
+    expect(picker()).toBeNull();
+    expect(store.canAdvance).toBe(true);
+  });
+});
 
 describe("spreadsheet import columns", () => {
   it("joins a first and a last name that are both put into the name field by hand", async () => {
@@ -360,34 +464,21 @@ describe("spreadsheet import links", () => {
     return {
       listChoices: () => Promise.resolve({ ok: true, data: { records, total: records.length } }),
       readList: () => Promise.resolve({ label: "Companies", nameFieldId }),
-      importRecords: vi.fn(({ document, mode }: ImportRecordsInput) => {
-        const count = document.records.length;
-        const data = { linked: 0, schemaRevision: model.revision };
-        return Promise.resolve({
-          ok: true,
-          data: mode === "create" ? { created: count, updated: 0, ...data } : { created: 0, updated: count, ...data },
-        });
-      }),
+      importRecords: vi.fn(acceptRecords),
     };
   }
 
   const checkbox = () => container.querySelector<HTMLButtonElement>("#xlsx-import-create-companies");
   const shownNames = () => container.querySelector("#xlsx-import-create-companies-names")?.textContent;
-  const describeNote = ({ code, value }: { code: string; value?: string }) => `${code}: ${value}`;
   const unknown = "Initech and Umbrella:Companies";
   const rows = "Ada;Initech\nBob; INITECH\nCleo;acme\nDan;Umbrella\nEve;";
 
-  async function previewCompanies(ports: ReturnType<typeof companyPorts>) {
-    const store = await mapColumns("Name;Company", rows, ports as never);
+  async function previewCompanies(ports: ReturnType<typeof companyPorts>, table = rows) {
+    const store = await mapColumns("Name;Company", table, ports as never);
     expect(store.mapping).toEqual([nameKey, `relationship:${CONTACT_COMPANY}`]);
     render(store);
     await advance(store);
     return store;
-  }
-
-  async function finish(store: XlsxImportWizardStore) {
-    await advance(store);
-    await act(() => store.advance(describeNote));
   }
 
   it("links a row only to the record whose title is written the same", async () => {
@@ -496,6 +587,47 @@ describe("spreadsheet import links", () => {
     expect(importRecords).toHaveBeenCalledOnce();
     expect(store.summary?.created).toBe(0);
     expect(store.summary?.failed.map(({ reasons }) => reasons)).toEqual(Array(5).fill(["Lists changed."]));
+  });
+
+  it("links the rows to the companies it could create and names the one that was refused", async () => {
+    const refusal = { ok: false, message: "This name is too long.", fatal: false };
+    const importRecords = vi.fn((request: ImportRecordsInput) =>
+      JSON.stringify(request.document.records).includes("Umbrella") ? Promise.resolve(refusal) : acceptRecords(request),
+    );
+    const store = await previewCompanies({ ...companyPorts(["Acme"]), importRecords } as never);
+    act(() => checkbox()?.click());
+    await finish(store);
+    const { typeId, records, links } = importRecords.mock.calls.at(-1)![0].document;
+    expect([typeId, records.length]).toEqual([CONTACT, 5]);
+    expect(links.map(({ source }) => source.recordId)).toEqual(records.slice(0, 3).map(({ ref }) => ref.recordId));
+    expect(store.createdInLists).toEqual([{ label: "Companies", count: 1 }]);
+    expect(store.summary).toEqual({
+      created: 5,
+      updated: 0,
+      skipped: 0,
+      failed: [],
+      warned: [{ sheetRow: 5, reasons: ["recordNotCreated: Umbrella: This name is too long."] }],
+    });
+  });
+
+  it("imports no row when creating the companies stops half way and counts those it created", async () => {
+    const importRecords = vi
+      .fn<(request: ImportRecordsInput) => Promise<unknown>>()
+      .mockImplementationOnce(acceptRecords)
+      .mockResolvedValue({ ok: false, message: "The limit of the plan is reached.", fatal: true });
+    const table = Array.from({ length: 101 }, (_, index) => `Person ${index};Company ${index}`).join("\n");
+    const store = await previewCompanies({ ...companyPorts(["Acme"]), importRecords } as never, table);
+    act(() => checkbox()?.click());
+    await finish(store);
+    expect(importRecords.mock.calls.map(([{ document }]) => [document.typeId, document.records.length])).toEqual([
+      [COMPANY, 100],
+      [COMPANY, 1],
+    ]);
+    expect([store.summary?.created, store.summary?.failed.length]).toEqual([0, 101]);
+    expect(store.summary?.stopped).toBe("The limit of the plan is reached.");
+    expect(container.querySelector('[data-testid="xlsx-import-summary"]')?.textContent).toContain(
+      "DataTransfer.xlsxImport.createdIn:100:Companies",
+    );
   });
 
   it("reads the companies of existing records and keeps them", async () => {

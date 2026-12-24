@@ -43,9 +43,9 @@ import {
   parseXlsxRows,
   planXlsxImport,
   runXlsxImport,
-  xlsxLinkNotes,
   xlsxMissingFields,
   xlsxRequiredIssues,
+  xlsxRowNotes,
 } from "@/features/data-transfer/import/xlsx/xlsx-import-plan";
 import { createXlsxLinkedRecords, xlsxNewNames } from "@/features/data-transfer/import/xlsx/xlsx-linked-records";
 import { xlsxTimeZones } from "@/features/data-transfer/import/xlsx/xlsx-time-zone";
@@ -111,6 +111,7 @@ export class XlsxImportWizardStore {
   summary: XlsxImportSummary | null = null;
   createdInLists: Array<{ label: string; count: number }> = [];
   failure: "lookup" | null = null;
+  phoneCountry: string | null;
   private lists = new Map<string, XlsxLinkedList>();
   private createsIn: string[] = [];
   private existing: XlsxExisting | null = null;
@@ -122,9 +123,10 @@ export class XlsxImportWizardStore {
     private labels: XlsxTargetLabels,
     private ports: XlsxWizardPorts,
     private locale: SpreadsheetLocale,
-    private region: string | null = null,
+    private likelyPhoneCountry: string | null = null,
     readonly timeZone: string = browserTimeZone(),
   ) {
+    this.phoneCountry = likelyPhoneCountry;
     makeObservable<XlsxImportWizardStore, "model" | "existing" | "lists" | "createsIn" | "checkedRows">(this, {
       step: observable,
       fileName: observable,
@@ -142,6 +144,7 @@ export class XlsxImportWizardStore {
       summary: observable.ref,
       createdInLists: observable.ref,
       failure: observable,
+      phoneCountry: observable,
       model: observable.ref,
       existing: observable.ref,
       lists: observable.ref,
@@ -153,6 +156,7 @@ export class XlsxImportWizardStore {
       checkedRows: computed,
       previewRows: computed,
       unknownRecords: computed,
+      phonesWithoutCountry: computed,
       missingFields: computed,
       leftOutColumns: computed,
       foreignRecordIds: computed,
@@ -165,6 +169,7 @@ export class XlsxImportWizardStore {
       setTarget: action,
       setMatchKey: action,
       setCreatesIn: action,
+      setPhoneCountry: action,
       back: action,
     });
   }
@@ -213,19 +218,41 @@ export class XlsxImportWizardStore {
         ...parsed.issues,
         ...(this.updatesRecords ? [] : missingValues(parsed).filter((issue) => issue.columnIndex !== undefined)),
       ],
-      notes: xlsxLinkNotes(parsed.links),
+      notes: xlsxRowNotes(parsed),
       values: parsed.values,
+      channelTexts: parsed.channelTexts,
+      phonesWithoutCountry: parsed.phonesWithoutCountry,
     }));
   }
 
   get previewRows() {
     const columns = this.mapping.map((key) => this.previewTarget(key));
-    return this.checkedRows.slice(0, XLSX_PREVIEW_ROWS).map(({ row, issues, notes, values }) => ({
-      row,
+    return this.checkedRows.slice(0, XLSX_PREVIEW_ROWS).map(({ row, issues, notes, values, channelTexts }) => ({
+      sheetRow: row.sheetRow,
+      cells: columns.map((_, column) => channelTexts.get(column) || (row.cells[column] ?? null)),
       issues,
-      notes: notes.filter(({ newRecordTypeId }) => !newRecordTypeId || !this.createsIn.includes(newRecordTypeId)),
+      notes: notes.filter(({ code, newRecordTypeId }) =>
+        newRecordTypeId
+          ? !this.createsIn.includes(newRecordTypeId)
+          : code !== "invalidPhone" || !this.needsPhoneCountry,
+      ),
       values: columns.map((read) => (read ? read(values) : null)),
     }));
+  }
+
+  get phonesWithoutCountry(): number {
+    return this.checkedRows.reduce(
+      (count, { issues, phonesWithoutCountry }) => count + (issues.length ? 0 : phonesWithoutCountry),
+      0,
+    );
+  }
+
+  private get needsPhoneCountry(): boolean {
+    return !this.phoneCountry && this.phonesWithoutCountry > 0;
+  }
+
+  setPhoneCountry(country: string | null) {
+    this.phoneCountry = country;
   }
 
   get unknownRecords() {
@@ -264,7 +291,7 @@ export class XlsxImportWizardStore {
       lookups,
       locale: this.locale,
       timeZone: this.timeZone,
-      region: this.region,
+      region: this.phoneCountry,
     };
   }
 
@@ -326,7 +353,7 @@ export class XlsxImportWizardStore {
       case "mapping":
         return this.duplicates.length === 0 && this.mapping.some((key) => key !== XLSX_SKIP_KEY);
       case "preview":
-        return Boolean(this.lookups);
+        return Boolean(this.lookups) && !this.needsPhoneCountry;
       case "mode":
         return this.mode === "create"
           ? this.missingFields.length === 0
@@ -354,6 +381,7 @@ export class XlsxImportWizardStore {
     this.summary = null;
     this.createdInLists = [];
     this.failure = null;
+    this.phoneCountry = this.likelyPhoneCountry;
   }
 
   private clearLookups() {

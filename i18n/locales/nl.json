@@ -3224,6 +3224,8 @@
         "invalidChannel": "“{value}” is geen e-mailadres, telefoonnummer of profiellink.",
         "invalidDate": "“{value}” is geen datum.",
         "invalidNumber": "“{value}” is geen getal.",
+        "invalidPhone": "“{value}” is geen geldig telefoonnummer, dus het wordt weggelaten.",
+        "invalidPhoneIn": "“{value}” is geen geldig telefoonnummer (land: {country}), dus het wordt weggelaten.",
         "invalidRecordId": "“{value}” is geen record-ID.",
         "invalidUrl": "“{value}” is geen webadres dat begint met http:// of https://.",
         "invalidValue": "“{value}” is geen geldige waarde.",
@@ -3254,6 +3256,7 @@
       "noMatchColumn": "Wijs de record-ID of een tekst-, URL- of getalveld toe om bestaande records te vergelijken.",
       "notInList": "{count, plural, one {# naam uit je bestand staat} other {# namen uit je bestand staan}} nog niet in {list}: {names}.",
       "other": "Meer",
+      "phoneCountry": "Land van {count, plural, one {# telefoonnummer} other {# telefoonnummers}} zonder landcode",
       "previewHint": "{count, plural, =0 {De eerste {rows} rijen hebben geen problemen.} one {# van de eerste {rows} rijen heeft een probleem.} other {# van de eerste {rows} rijen hebben problemen.}} Rijen met problemen worden niet geïmporteerd.",
       "problems": {
         "empty": "De werkmap heeft geen blad met een koptekstrij en gegevens.",

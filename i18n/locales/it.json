@@ -3224,6 +3224,8 @@
         "invalidChannel": "«{value}» non è un indirizzo email, un numero di telefono né un link a un profilo.",
         "invalidDate": "«{value}» non è una data.",
         "invalidNumber": "«{value}» non è un numero.",
+        "invalidPhone": "«{value}» non è un numero di telefono valido, quindi viene tralasciato.",
+        "invalidPhoneIn": "«{value}» non è un numero di telefono valido (paese: {country}), quindi viene tralasciato.",
         "invalidRecordId": "«{value}» non è un ID record.",
         "invalidUrl": "«{value}» non è un indirizzo web che inizia con http:// o https://.",
         "invalidValue": "«{value}» non è un valore valido.",
@@ -3254,6 +3256,7 @@
       "noMatchColumn": "Abbina l'ID record o un campo di testo, URL o numero per trovare i record esistenti.",
       "notInList": "{count, plural, one {# nome del tuo file non è ancora} other {# nomi del tuo file non sono ancora}} in {list}: {names}.",
       "other": "Altro",
+      "phoneCountry": "Paese di {count, plural, one {# numero di telefono} other {# numeri di telefono}} senza prefisso internazionale",
       "previewHint": "{count, plural, =0 {Le prime {rows} righe non hanno problemi.} one {# delle prime {rows} righe ha un problema.} other {# delle prime {rows} righe hanno problemi.}} Le righe con problemi non vengono importate.",
       "problems": {
         "empty": "La cartella di lavoro non ha fogli con riga di intestazione e dati.",

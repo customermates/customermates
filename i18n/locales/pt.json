@@ -3224,6 +3224,8 @@
         "invalidChannel": "“{value}” não é um endereço de e-mail, um número de telefone nem um link de perfil.",
         "invalidDate": "“{value}” não é uma data.",
         "invalidNumber": "“{value}” não é um número.",
+        "invalidPhone": "“{value}” não é um número de telefone válido, então fica de fora.",
+        "invalidPhoneIn": "“{value}” não é um número de telefone válido (país: {country}), então fica de fora.",
         "invalidRecordId": "“{value}” não é um ID de registro.",
         "invalidUrl": "“{value}” não é um endereço web que começa com http:// ou https://.",
         "invalidValue": "“{value}” não é um valor válido.",
@@ -3254,6 +3256,7 @@
       "noMatchColumn": "Associe o ID do registro ou um campo de texto, URL ou número para encontrar registros existentes.",
       "notInList": "{count, plural, one {# nome do seu arquivo ainda não está} other {# nomes do seu arquivo ainda não estão}} em {list}: {names}.",
       "other": "Mais",
+      "phoneCountry": "País de {count, plural, one {# número de telefone} other {# números de telefone}} sem código do país",
       "previewHint": "{count, plural, =0 {As primeiras {rows} linhas não têm problemas.} one {# das primeiras {rows} linhas tem um problema.} other {# das primeiras {rows} linhas têm problemas.}} Linhas com problemas não são importadas.",
       "problems": {
         "empty": "A pasta de trabalho não tem nenhuma planilha com linha de cabeçalho e dados.",

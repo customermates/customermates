@@ -538,6 +538,12 @@ describe("xlsx import planning", () => {
       expect.objectContaining({ provider: "phone", value: "+49621123456" }),
     ]);
     expect(update(existing, ["Atlas", ""]).record?.identities).toEqual([whatsapp]);
+    const value = "0621 123456 ext. 7";
+    const unreadable = update(existing, ["Atlas", value]);
+    expect(unreadable.record?.identities).toEqual([whatsapp]);
+    expect(unreadable.notes).toEqual([
+      { sheetRow: 2, column: "Phone", columnIndex: 1, code: "invalidPhone", value, country: "de" },
+    ]);
     expect(update({ ...existing, identities: undefined }, ["Atlas", "0621 123456"])).toMatchObject({
       record: null,
       issues: [{ code: "lookupUnavailable", column: "Phone", value: "Phone" }],
