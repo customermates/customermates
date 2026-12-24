@@ -13,6 +13,7 @@ import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardHeader } from "@/components/card/app-card-header";
 import { ClickableChip } from "@/components/chip/clickable-chip";
 import { OverlappingStack } from "@/components/shared/overlapping-stack";
+import { TOP_BAR_LABEL_CLASS } from "@/components/shared/top-bar-label";
 import { AppModal } from "@/components/modal/app-modal";
 import { Avatar } from "@/components/ui/avatar";
 import { Switch } from "@/components/ui/switch";
@@ -96,7 +97,7 @@ export const ThreadSettings = observer(
           variant="outline"
           onClick={() => threadParticipantsStore.setOpen(true)}
         >
-          <span className="hidden sm:inline">
+          <span className={TOP_BAR_LABEL_CLASS}>
             {isShared ? t("Inbox.shareToCrmShared") : t("Inbox.shareToCrmPrivate")}
           </span>
         </ClickableChip>

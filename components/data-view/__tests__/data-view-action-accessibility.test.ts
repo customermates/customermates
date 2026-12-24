@@ -87,6 +87,6 @@ describe("data-view action accessibility", () => {
     );
 
     expect(html).toContain('aria-label="Add routine"');
-    expect(html).toMatch(/<span class="hidden [^"]*sm:inline">Add routine<\/span>/);
+    expect(html).toMatch(/<span class="[^"]*@max-\[40rem\]\/topbar:hidden">Add routine<\/span>/);
   });
 });

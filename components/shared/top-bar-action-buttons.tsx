@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 
 import { orderAppModalActions, type AppModalActionProps } from "@/components/modal/app-modal-action";
 import { menuAnchors } from "@/components/shared/top-bar-anchor";
+import { TOP_BAR_LABEL_CLASS } from "@/components/shared/top-bar-label";
 import {
   TopBarCount,
   TopBarMark,
@@ -20,6 +21,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { runUserAction } from "@/core/errors/report-application-error";
+import { cn } from "@/core/utils/cn";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { IntlLink } from "@/i18n/navigation";
 
@@ -173,7 +175,7 @@ export function TopBarPrimaryButton({
     <>
       {leading ?? <Icon aria-hidden className="size-3.5" />}
 
-      <span className="hidden max-w-64 truncate sm:inline">{label}</span>
+      <span className={cn("max-w-64 truncate", TOP_BAR_LABEL_CLASS)}>{label}</span>
 
       {count ? <TopBarCount count={count} /> : null}
     </>
@@ -261,7 +263,7 @@ export function TopBarMenuButton({
         >
           <ActiveIcon aria-hidden className={busy ? "size-4 animate-spin" : primary ? "size-3.5" : "size-4"} />
 
-          {primary && <span className="hidden sm:inline">{label}</span>}
+          {primary && <span className={TOP_BAR_LABEL_CLASS}>{label}</span>}
 
           {marked && <TopBarMark className="absolute -right-0.5 -top-0.5" />}
         </Button>
