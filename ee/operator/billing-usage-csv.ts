@@ -22,7 +22,7 @@ const COLUMNS = [
 ] as const;
 
 function csvCell(raw: string): string {
-  const value = /^[=+@\t\r]/.test(raw) ? `'${raw}` : raw;
+  const value = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
   return /[",\n\r]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value;
 }
 
