@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { BRAND_ICON_URL } from "@/core/config/brand";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
 export enum SignatureTemplate {
@@ -41,7 +42,7 @@ export const EMAIL_FONT_STACK: Record<EmailFontFamily, string> = {
   [EmailFontFamily.monospace]: "'Courier New',Courier,monospace",
 };
 
-export const SIGNATURE_LOGO_URL = "https://customermates.com/images/email/customermates-icon@2x.png";
+export const SIGNATURE_LOGO_URL = BRAND_ICON_URL;
 export const DEFAULT_LINK_HEX = "#7161e8";
 
 const EMAIL_FONT_SIZE_MIN = 10;

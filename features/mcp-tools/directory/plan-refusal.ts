@@ -1,7 +1,8 @@
+import { CLOUD_ORIGIN } from "@/core/config/brand";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { CONNECTED_ACCOUNT_LIMIT_ENTITLEMENT } from "@/ee/messaging/connect/connected-account-limit";
 
-export const DIRECTORY_PRICING_URL = "https://customermates.com/en/pricing";
+export const DIRECTORY_PRICING_URL = `${CLOUD_ORIGIN}/en/pricing`;
 
 const NEUTRAL_PLAN_MESSAGES: Partial<Record<string, string>> = {
   [CustomErrorCode.planMemberLimitReached]: "The workspace's current plan does not allow more members.",

@@ -41,6 +41,7 @@ COPY --from=builder /app/THIRD_PARTY_NOTICES.md ./THIRD_PARTY_NOTICES.md
 COPY --from=builder /app/tsconfig.json ./tsconfig.json
 COPY --from=builder /app/next.config.ts ./next.config.ts
 COPY --from=builder /app/env.ts ./env.ts
+COPY --from=builder /app/core/config/brand.ts ./core/config/brand.ts
 COPY --from=builder /app/core/config/environment.ts ./core/config/environment.ts
 COPY --from=builder /app/core/config/page-headers.ts ./core/config/page-headers.ts
 COPY --from=builder /app/core/config/public-form-frame.ts ./core/config/public-form-frame.ts

@@ -1,15 +1,16 @@
+import { BRAND_ICON_URL, BRAND_NAME } from "@/core/config/brand";
 import packageInfo from "@/package.json";
 
 import { DIRECTORY_EMAIL_RECIPIENT_LIMIT } from "./directory/recipient-limit";
 
 export const MCP_SERVER_ICON = {
-  src: "https://customermates.com/images/email/customermates-icon@2x.png",
+  src: BRAND_ICON_URL,
   mimeType: "image/png",
   sizes: ["160x160"],
 };
 
 export const MCP_SERVER_INFO = {
-  name: "Customermates",
+  name: BRAND_NAME,
   version: packageInfo.version,
   icons: [MCP_SERVER_ICON],
 };

@@ -90,7 +90,7 @@ const DETAIL_BUDGET = [
 const PROFILE_HERO_ROWS = [
   [
     "Source",
-    "a product-proof capture of the public demo at demo.customermates.com in the dark theme, Mate panel closed, no hover or focus state",
+    "a product-proof capture of the public demo in the dark theme, Mate panel closed, no hover or focus state",
   ],
   [
     "Devices",

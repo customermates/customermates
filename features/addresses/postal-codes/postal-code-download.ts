@@ -1,8 +1,10 @@
 import type { ProviderFileResult } from "../address-lookup-request";
 
+import { productUserAgent } from "@/core/config/brand";
+
 import { requestProviderFile } from "../address-lookup-request";
 
-const POSTAL_CODE_USER_AGENT = "Customermates/1.0 (+https://customermates.com/docs/self-hosting; postal codes)";
+const POSTAL_CODE_USER_AGENT = productUserAgent("self-hosting", "postal codes");
 
 const CONTENT_TYPES = new Set([
   "application/zip",

@@ -78,7 +78,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | Rule | Copy | Checked by |
 | --- | --- | --- |
 | Server code reads a setting from `env`, which checks it when the app starts. The edition is `env.APP_MODE`. | `env.ts` | `env-config` |
-| The support address stands in one file. | `core/config/brand.ts` | `support-address` |
+| Our name, domain and addresses stand in one file, and everything else imports them from there. | `core/config/brand.ts` | `site-config-single-source` |
 | A secret is sealed with a binding and compared in constant time. | `core/security/secret-box.ts` | review |
 | Milliseconds come from one file. A date without a reader's time zone names its zone. | `core/utils/date.ts` | `hydration-safe-intl` |
 | A number a person types is read by one function, which knows the notation of the reader and answers "no number" instead of guessing or taking 0. A cell of an imported table has its own, `features/data-transfer/spreadsheet/spreadsheet-values.ts`. | `core/stores/intl-number.ts` | review |

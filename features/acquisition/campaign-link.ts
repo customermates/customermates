@@ -1,5 +1,5 @@
 import { SIGNIN_PATH, SIGNUP_FROM_QUERY_PARAM, SIGNUP_PATH } from "@/core/acquisition/signup-link";
-import { PUBLIC_DEMO_ORIGIN } from "@/core/marketing/public-demo-origin";
+import { PUBLIC_DEMO_ORIGIN } from "@/core/config/brand";
 
 import { CAMPAIGN_QUERY_PARAMS, isCampaignValue } from "./campaign-query-params";
 

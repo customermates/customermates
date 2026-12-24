@@ -5,7 +5,9 @@ import { toast, type ExternalToast } from "sonner";
 import { useTranslations } from "next-intl";
 
 import { AppLink } from "@/components/shared/app-link";
+import { SIGNIN_PATH } from "@/core/acquisition/signup-link";
 import { isLeavingPage } from "@/core/browser/leaving-page";
+import { CLOUD_ORIGIN } from "@/core/config/brand";
 import { registerApplicationErrorHandler, isDemoEnvironment } from "@/core/errors/report-application-error";
 import { hasWorkspaceChanged, notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { isClientTransportError } from "@/core/errors/client-transport-error";
@@ -50,7 +52,7 @@ function useApplicationErrorHandler(): (error: unknown, options?: ExternalToast)
         toast.warning(
           t.rich("ErrorCard.demoModeError", {
             link: (chunks) => (
-              <AppLink external appearance="inline" href="https://customermates.com/auth/signin">
+              <AppLink external appearance="inline" href={`${CLOUD_ORIGIN}${SIGNIN_PATH}`}>
                 {chunks}
               </AppLink>
             ),

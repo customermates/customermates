@@ -16,7 +16,8 @@ import {
   Users,
 } from "lucide-react";
 
-import { PUBLIC_DEMO_ORIGIN, demoWorkspacePath } from "@/components/marketing/product-demo-src";
+import { demoWorkspacePath } from "@/components/marketing/product-demo-src";
+import { PUBLIC_DEMO_ORIGIN } from "@/core/config/brand";
 import solutionCaptureManifest from "@/core/solutions/solution-capture-manifest.json";
 import { type SolutionCaptureManifest, solutionCapturePair } from "@/core/solutions/solution-captures";
 import {

@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { isCsrfOriginAllowed } from "next/dist/server/app-render/csrf-protection";
 
 import {
+  frameAncestorsPolicy,
   fullyQualifiedHostAliases,
   normalizeBaseUrl,
   resolveAppMode,
@@ -216,9 +217,11 @@ describe("environment configuration", () => {
     const config = readFileSync(new URL("../../next.config.ts", import.meta.url), "utf8");
     const policy = readFileSync(new URL("../../core/config/environment.ts", import.meta.url), "utf8");
     expect(config).toContain("frameAncestorsPolicy(env.APP_MODE)");
-    expect(policy).toContain('appMode === "demo"');
-    expect(policy).toContain(`? "frame-ancestors 'self' https://customermates.com https://*.customermates.com"`);
-    expect(policy).toContain(`: "frame-ancestors 'self'"`);
+    expect(frameAncestorsPolicy("demo")).toBe(
+      "frame-ancestors 'self' https://customermates.com https://*.customermates.com",
+    );
+    expect(frameAncestorsPolicy("cloud")).toBe("frame-ancestors 'self'");
+    expect(frameAncestorsPolicy("self-hosted")).toBe("frame-ancestors 'self'");
     for (const source of [config, policy]) {
       expect(source).not.toContain("test.customermates.com");
       expect(source).not.toContain("frame-ancestors *");

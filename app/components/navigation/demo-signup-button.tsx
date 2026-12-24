@@ -5,8 +5,9 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { CLOUD_ORIGIN } from "@/core/config/brand";
 import { withCampaignParams } from "@/features/acquisition/campaign-link";
-import { CLOUD_ORIGIN, cloudMateSignupUrl } from "@/features/onboarding-templates/cloud-signup-url";
+import { cloudMateSignupUrl } from "@/features/onboarding-templates/cloud-signup-url";
 
 let firstDemoUrl: string | null = null;
 

@@ -1,10 +1,12 @@
 import type { AddressLookupOutcome, AddressLookupProvider, AddressLookupQuery } from "./address-lookup-provider";
 import type { ProviderJsonResult } from "./address-lookup-request";
 
+import { productUserAgent } from "@/core/config/brand";
+
 import { requestProviderJson } from "./address-lookup-request";
 import { PHOTON_PROVIDER_ID, photonMatches } from "./photon-address-mapping";
 
-const ADDRESS_LOOKUP_USER_AGENT = "Customermates/1.0 (+https://customermates.com/docs/app-records; address lookup)";
+const ADDRESS_LOOKUP_USER_AGENT = productUserAgent("app-records", "address lookup");
 const OPENSTREETMAP_ATTRIBUTION = "© OpenStreetMap contributors";
 
 const MAX_FETCHED_RESULTS = 15;

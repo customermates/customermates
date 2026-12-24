@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { productUserAgent } from "@/core/config/brand";
 import { parsePublicPageUrl } from "@/features/wiki/wiki-homepage";
 
 import { crawlPathCategory, isSkippedCrawlPath } from "./website-url-vocabulary";
@@ -7,8 +8,7 @@ import { crawlPathCategory, isSkippedCrawlPath } from "./website-url-vocabulary"
 export { isExternalHelpHost } from "./website-url-vocabulary";
 
 const WIKI_CRAWL_USER_AGENT_TOKEN = "customermates";
-export const WIKI_CRAWL_USER_AGENT =
-  "Customermates/1.0 (+https://customermates.com/docs/app-assistant; website import)";
+export const WIKI_CRAWL_USER_AGENT = productUserAgent("app-assistant", "website import");
 export const WIKI_CRAWL_MAX_PAGES = 40;
 export const WIKI_CRAWL_MAX_SITEMAP_URLS = 5_000;
 const WIKI_CRAWL_MAX_CRAWL_DELAY_MS = 10_000;

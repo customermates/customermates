@@ -1,3 +1,5 @@
+import { BRAND_DOMAIN, CLOUD_ORIGIN } from "./brand";
+
 export type AppMode = "cloud" | "demo" | "self-hosted";
 export type Environment = Readonly<Record<string, string | undefined>>;
 
@@ -138,7 +140,7 @@ export function resolveAppMode(source: Environment): AppMode {
 
 export function frameAncestorsPolicy(appMode: AppMode): string {
   return appMode === "demo"
-    ? "frame-ancestors 'self' https://customermates.com https://*.customermates.com"
+    ? `frame-ancestors 'self' ${CLOUD_ORIGIN} https://*.${BRAND_DOMAIN}`
     : "frame-ancestors 'self'";
 }
 
