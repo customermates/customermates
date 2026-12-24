@@ -54,7 +54,7 @@ export async function TemplatesHub({ locale }: { locale: string }) {
           <ol className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
             {steps.map((step, index) => (
               <li key={step} className="flex items-center gap-2">
-                <span className="mk-icon-tile text-xs">{index + 1}</span>
+                <span className="mk-icon-tile size-6 text-xs">{index + 1}</span>
 
                 {step}
               </li>
