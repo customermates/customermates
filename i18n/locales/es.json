@@ -1138,7 +1138,7 @@
       "toValue": "Al valor (opcional)",
       "value": "Valor"
     },
-    "deleteMessage": "¿Eliminar «{name}» y su historial? Esta acción no se puede deshacer.",
+    "deleteMessage": "¿Eliminar «{name}» y su historial de ejecuciones? Esta acción no se puede deshacer.",
     "deleteTitle": "Eliminar automatización",
     "detail": {
       "agentJobRefused": "No se pudo iniciar el agente.",
@@ -1168,7 +1168,7 @@
       "notify": "Avisar",
       "setField": "Establecer un campo"
     },
-    "emptyBody": "Recuerda antes de que se cierre una oportunidad, crea una tarea de seguimiento cuando cambie un registro o avisa a tu equipo cuando llegue un formulario.",
+    "emptyBody": "Recibe un recordatorio antes de que se cierre una oportunidad, crea una tarea de seguimiento cuando cambie un registro o avisa a tu equipo cuando llegue un formulario.",
     "emptyTitle": "Aún no hay automatizaciones",
     "history": {
       "empty": "Aún no hay ejecuciones",

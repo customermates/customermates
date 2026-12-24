@@ -1138,7 +1138,7 @@
       "toValue": "Para o valor (opcional)",
       "value": "Valor"
     },
-    "deleteMessage": "Excluir “{name}” e o histórico dela? Esta ação não pode ser desfeita.",
+    "deleteMessage": "Excluir “{name}” e o histórico de execuções dela? Esta ação não pode ser desfeita.",
     "deleteTitle": "Excluir automação",
     "detail": {
       "agentJobRefused": "Não foi possível iniciar o agente.",
@@ -1168,7 +1168,7 @@
       "notify": "Avisar",
       "setField": "Definir um campo"
     },
-    "emptyBody": "Lembre-se antes de um negócio fechar, crie uma tarefa de follow-up quando um registro mudar ou avise sua equipe quando chegar um formulário.",
+    "emptyBody": "Receba um lembrete antes de um negócio fechar, crie uma tarefa de follow-up quando um registro mudar ou avise sua equipe quando chegar um formulário.",
     "emptyTitle": "Ainda não há automações",
     "history": {
       "empty": "Ainda não há execuções",
