@@ -658,13 +658,13 @@ export function ProductDemo({ hostedBoundary = false, path, presentation = "arti
         )}
       >
         <span className="block max-w-2xl">
-          <span className="text-eyebrow block">{copy.eyebrow}</span>
+          <span className="mk-eyebrow block leading-5">{copy.eyebrow}</span>
 
           <span className="mt-2 block text-sm leading-6 text-muted-foreground">{disclosure}</span>
         </span>
 
         <span className="block">
-          <span className="text-meta block">{copy.guideLabel}</span>
+          <span className="mk-caption block">{copy.guideLabel}</span>
 
           <span className="mt-2 grid gap-1.5">
             {copy.guidedTasks[path].map((task, index) => (
