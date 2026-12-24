@@ -8,6 +8,7 @@ export type SolutionStageTab = {
   area?: HomepageStageArea;
   caption: string;
   demoPath: string;
+  hasOwnPoster: boolean;
   icon: SolutionStageTabId;
   id: string;
   kind: "solution";

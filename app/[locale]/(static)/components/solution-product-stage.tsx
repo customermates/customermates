@@ -150,10 +150,10 @@ export async function SolutionProductStage({
     const phonePoster =
       solutionStagePhonePoster(solutionStagePhoneCaptures as SolutionStagePhoneCaptures, solutionId, tab.id, locale) ??
       undefined;
-    const poster =
+    const ownPoster =
       tab.id === SOLUTION_STAGE_MAIN_CAPTURE_TAB
         ? fallbackPoster
-        : (solutionStagePoster(captures, solutionId, tab.id, locale) ?? fallbackPoster);
+        : solutionStagePoster(captures, solutionId, tab.id, locale);
 
     return [
       {
@@ -161,12 +161,13 @@ export async function SolutionProductStage({
         area,
         caption: tabCaption(t, tab.id),
         demoPath,
+        hasOwnPoster: ownPoster !== null,
         icon: tab.id,
         id: tab.id,
         kind: "solution",
         label,
         phonePoster,
-        poster,
+        poster: ownPoster ?? fallbackPoster,
       },
     ];
   });

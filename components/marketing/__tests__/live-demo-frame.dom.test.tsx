@@ -89,7 +89,7 @@ describe("LiveDemoFrame", () => {
     expect(onReady).not.toHaveBeenCalled();
 
     say(DEMO_READY_MESSAGE, frame.contentWindow);
-    expect(onReady).toHaveBeenCalledOnce();
+    expect(onReady).toHaveBeenCalledExactlyOnceWith(frame);
   });
 
   it("lets the pointer through to the picture until the demo is shown", () => {
@@ -125,7 +125,7 @@ describe("LiveDemoFrame", () => {
 
     scrollIntoView(true);
     wait(LIVE_DEMO_PATIENCE_MS);
-    expect(onReady).toHaveBeenCalledOnce();
+    expect(onReady).toHaveBeenCalledExactlyOnceWith(frame);
   });
 
   it("starts to wait again when the demo loads another page", () => {
@@ -143,7 +143,7 @@ describe("LiveDemoFrame", () => {
     expect(onReady).toHaveBeenCalledOnce();
   });
 
-  it("stops waiting once the demo is ready", () => {
+  it("stops waiting and listening once the demo is ready", () => {
     const frame = render();
     finishLoading(frame);
     scrollIntoView(true);
@@ -151,6 +151,8 @@ describe("LiveDemoFrame", () => {
     render(true);
     wait(LIVE_DEMO_PATIENCE_MS);
     expect(observers.size).toBe(0);
+
+    say(DEMO_READY_MESSAGE, frame.contentWindow);
     expect(onReady).not.toHaveBeenCalled();
   });
 });

@@ -1,17 +1,11 @@
 import type { ProductStageTab } from "@/app/[locale]/(static)/components/solution-stage-tab";
 import type { HomepageStageTab } from "@/core/fumadocs/schemas/homepage";
-import type * as ReactDOM from "react-dom";
 
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vitest";
 
 const motionState = vi.hoisted(() => ({ isInView: true, shouldAnimate: true, shouldReduceMotion: false }));
-const resourceHints = vi.hoisted(() => ({ preconnect: vi.fn() }));
-vi.mock("react-dom", async (importOriginal) => ({
-  ...(await importOriginal<typeof ReactDOM>()),
-  preconnect: resourceHints.preconnect,
-}));
 vi.mock("@/app/[locale]/(static)/components/homepage-motion", () => ({
   useHomepageMotion: () => ({ ref: { current: null }, ...motionState }),
 }));
@@ -63,7 +57,6 @@ afterEach(() => {
   motionState.isInView = true;
   motionState.shouldAnimate = true;
   motionState.shouldReduceMotion = false;
-  resourceHints.preconnect.mockReset();
 });
 
 function render(stageTabs: ProductStageTab[] = tabs, embed?: boolean) {
@@ -245,17 +238,18 @@ it("wires tabs to panels, keeps inactive panels inert, and renders a chosen pane
 
 function keyboardStops(host: HTMLElement) {
   return Array.from(host.querySelectorAll<HTMLElement>("*")).filter(
-    (element) => element.tabIndex >= 0 && !element.closest("[inert]"),
+    (element) => element.tabIndex >= 0 && !element.closest("[inert]") && !element.classList.contains("lg:hidden"),
   );
 }
 
-it("gives the keyboard the demo once it is shown and the chosen tab, but never a picture", () => {
+it("gives the keyboard the demo or the button that opens it, and the chosen tab, but never a picture", () => {
   vi.useFakeTimers();
   stubWideViewport(true);
   const host = render();
   const [tab] = tabButtons(host);
-  expect(keyboardStops(host)).toEqual([tab]);
+  expect(keyboardStops(host)).toEqual([demoButton(host), tab]);
 
+  startDemo(host);
   announceReady(activeIframe(host));
   expect(keyboardStops(host)).toEqual([activeIframe(host), tab]);
 
@@ -296,6 +290,14 @@ function activeIframe(host: HTMLElement) {
   return host.querySelector<HTMLIFrameElement>('iframe[data-homepage-stage-iframe="active"]');
 }
 
+function demoButton(host: HTMLElement) {
+  return host.querySelector<HTMLButtonElement>("[data-live-demo-button]");
+}
+
+function startDemo(host: HTMLElement) {
+  act(() => demoButton(host)?.click());
+}
+
 function announceReady(iframe: HTMLIFrameElement | null) {
   act(() => {
     window.dispatchEvent(new MessageEvent("message", { data: DEMO_READY_MESSAGE, source: iframe?.contentWindow }));
@@ -308,18 +310,71 @@ function frame(host: HTMLElement) {
   return element;
 }
 
-it("goes live on a wide viewport right after the page loads, before the stage is scrolled into view", () => {
+it("loads nothing of the demo before a visitor starts it, while the pictures go on changing", () => {
   vi.useFakeTimers();
   stubWideViewport(true);
-  motionState.isInView = false;
-  motionState.shouldAnimate = false;
   const host = render();
 
-  expect(activeIframe(host)?.getAttribute("src")).toBe(
+  for (const label of ["Customers", "Pipeline", "Dashboard"]) {
+    advance(PRODUCT_STAGE_INTERVAL_MS);
+    expect(selectedLabel(host)).toContain(label);
+  }
+
+  expect(host.querySelector("iframe")).toBeNull();
+  expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("idle");
+});
+
+it("opens the demo in place of the picture a visitor clicks", () => {
+  vi.useFakeTimers();
+  stubWideViewport(true);
+  const host = render();
+  expect(demoButton(host)?.textContent).toBe("Try it live");
+  expect(demoButton(host)?.hasAttribute("aria-busy")).toBe(false);
+
+  startDemo(host);
+  const inbox = activeIframe(host);
+  expect(inbox?.getAttribute("src")).toBe(
     "https://demo.example/en/w/small-business/inbox?threadId=latest&agentChat=closed",
   );
+  expect(inbox?.getAttribute("title")).toBe("Try it live: Inbox");
   expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("loading");
-  expect(resourceHints.preconnect).toHaveBeenCalledWith("https://demo.example");
+  expect(demoButton(host)?.getAttribute("aria-busy")).toBe("true");
+
+  startDemo(host);
+  advance(PRODUCT_STAGE_INTERVAL_MS * 2);
+  expect(selectedLabel(host)).toContain("Inbox");
+  expect(activeIframe(host)).toBe(inbox);
+
+  announceReady(inbox);
+  expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("ready");
+  expect(demoButton(host)).toBeNull();
+});
+
+it("hands the keyboard from the button to the demo it opened", () => {
+  vi.useFakeTimers();
+  stubWideViewport(true);
+  const host = render();
+
+  act(() => demoButton(host)?.focus());
+  startDemo(host);
+  expect(document.activeElement).toBe(demoButton(host));
+
+  announceReady(activeIframe(host));
+  expect(document.activeElement).toBe(activeIframe(host));
+});
+
+it("opens the demo of the area a visitor reaches with an arrow key and leaves the keyboard there", () => {
+  vi.useFakeTimers();
+  stubWideViewport(true);
+  const host = render();
+
+  press(tabButtons(host)[0], "ArrowRight");
+  expect(activeIframe(host)?.getAttribute("src")).toBe(
+    `https://demo.example/en/w/small-business${DEMO_RECORD_LIST_PATHS.contacts}?agentChat=closed`,
+  );
+
+  announceReady(activeIframe(host));
+  expect(document.activeElement).toBe(tabButtons(host)[1]);
 });
 
 it("keeps the static captures and never contacts the hosted demo on a self-hosted instance", () => {
@@ -330,76 +385,32 @@ it("keeps the static captures and never contacts the hosted demo on a self-hoste
   act(() => tabButtons(host)[2].click());
 
   expect(selectedLabel(host)).toContain("Pipeline");
-  expect(host.querySelector("iframe")).toBeNull();
+  expect(host.querySelector("iframe, [data-live-demo-link], [data-live-demo-button]")).toBeNull();
   expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("idle");
-  expect(resourceHints.preconnect).not.toHaveBeenCalled();
 });
 
-it("shows every tab as its own live iframe, keeps rotating and loads the next area once the shown one has loaded", () => {
+it("keeps an opened area behind the next one and stops loading an area a visitor leaves early", () => {
   vi.useFakeTimers();
-  vi.stubGlobal(
-    "IntersectionObserver",
-    class {
-      disconnect() {}
-      observe() {}
-    },
-  );
   stubWideViewport(true);
   const host = render();
-
+  startDemo(host);
   const inbox = activeIframe(host);
-  expect(inbox?.getAttribute("title")).toBe("Try it live: Inbox");
-  expect(host.querySelectorAll("iframe")).toHaveLength(1);
-  expect(host.textContent).not.toContain("Try it live");
-
-  act(() => {
-    inbox?.dispatchEvent(new Event("load"));
-  });
-  expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("loading");
-  expect(host.querySelector('iframe[data-homepage-stage-iframe="standby"]')?.getAttribute("src")).toBe(
-    `https://demo.example/en/w/small-business${DEMO_RECORD_LIST_PATHS.contacts}?agentChat=closed`,
-  );
   announceReady(inbox);
+
+  act(() => tabButtons(host)[1].click());
+  const customers = activeIframe(host);
+  expect(Array.from(host.querySelectorAll("iframe"))).toEqual([inbox, customers]);
+  expect(inbox?.hasAttribute("inert")).toBe(true);
+
+  act(() => tabButtons(host)[2].click());
+  const pipeline = activeIframe(host);
+  expect(Array.from(host.querySelectorAll("iframe"))).toEqual([inbox, pipeline]);
+  announceReady(pipeline);
+  expect(pipeline?.hasAttribute("inert")).toBe(false);
+
+  act(() => tabButtons(host)[0].click());
+  expect(activeIframe(host)).toBe(inbox);
   expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("ready");
-  expect(progress(host)).toBe("running");
-  expect(host.querySelectorAll("iframe")).toHaveLength(2);
-
-  advance(PRODUCT_STAGE_INTERVAL_MS);
-  expect(selectedLabel(host)).toContain("Customers");
-  expect(activeIframe(host)?.getAttribute("src")).toBe(
-    `https://demo.example/en/w/small-business${DEMO_RECORD_LIST_PATHS.contacts}?agentChat=closed`,
-  );
-  announceReady(activeIframe(host));
-  expect(activeIframe(host)?.hasAttribute("inert")).toBe(false);
-  expect(host.querySelector('iframe[data-homepage-stage-iframe="standby"]')?.hasAttribute("inert")).toBe(true);
-});
-
-it("keeps rotating when a live iframe takes focus by itself, and stops when a visitor clicks into it", () => {
-  vi.useFakeTimers();
-  stubWideViewport(true);
-  const host = render();
-  const stage = host.querySelector<HTMLElement>('[data-homepage-section="product-stage"]');
-
-  if (!stage) throw new Error("stage missing");
-
-  announceReady(activeIframe(host));
-  act(() => {
-    activeIframe(host)?.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
-  });
-  advance(PRODUCT_STAGE_INTERVAL_MS);
-  expect(selectedLabel(host)).toContain("Customers");
-
-  act(() => {
-    stage.dispatchEvent(new MouseEvent("mouseover", { bubbles: true, relatedTarget: document.body }));
-  });
-  act(() => {
-    activeIframe(host)?.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
-  });
-  act(() => {
-    stage.dispatchEvent(new MouseEvent("mouseout", { bubbles: true, relatedTarget: document.body }));
-  });
-  advance(PRODUCT_STAGE_INTERVAL_MS * 2);
-  expect(selectedLabel(host)).toContain("Customers");
 });
 
 it("stops rotating on the live area a visitor picks", () => {
@@ -407,7 +418,6 @@ it("stops rotating on the live area a visitor picks", () => {
   stubWideViewport(true);
   const host = render();
 
-  announceReady(activeIframe(host));
   act(() => tabButtons(host)[2].click());
   expect(activeIframe(host)?.getAttribute("src")).toBe(
     `https://demo.example/en/w/small-business${DEMO_RECORD_LIST_PATHS.deals}?agentChat=closed`,
@@ -474,6 +484,9 @@ it("links the picture to the live demo wherever the demo does not open in place"
   expect(link?.href).toBe("https://demo.example/en/w/small-business/inbox?threadId=latest&agentChat=closed");
   expect(link?.target).toBe("_blank");
   expect([...(link?.classList ?? [])]).toEqual(expect.arrayContaining(["lg:hidden", "lg:noscript:flex"]));
+  expect([...(demoButton(host)?.classList ?? [])]).toEqual(
+    expect.arrayContaining(["max-lg:hidden", "noscript:hidden"]),
+  );
 });
 
 it("returns to the pictures when the window gets narrow, and starts over when it gets wide again", () => {
@@ -495,6 +508,7 @@ it("returns to the pictures when the window gets narrow, and starts over when it
     });
   };
   const host = render();
+  startDemo(host);
   announceReady(activeIframe(host));
   expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("ready");
 
@@ -524,9 +538,7 @@ it("opens from a product-demo hash on load and ignores unrelated hashes", () => 
   const unrelated = render();
 
   expect(selectedLabel(unrelated)).toContain("Inbox");
-  expect(activeIframe(unrelated)?.getAttribute("src")).toBe(
-    "https://demo.example/en/w/small-business/inbox?threadId=latest&agentChat=closed",
-  );
+  expect(unrelated.querySelector("iframe")).toBeNull();
   window.history.replaceState(null, "", "#");
 });
 
@@ -543,7 +555,6 @@ it("opens the live data model focused on the deals list", () => {
     },
   ]);
 
-  announceReady(activeIframe(host));
   act(() => tabButtons(host)[5]?.click());
 
   expect(selectedLabel(host)).toContain("Data model");
@@ -564,6 +575,7 @@ const solutionTabs: ProductStageTab[] = [
     alt: "Calendar, using demo data",
     caption: "Calendar caption",
     demoPath: "/en/w/consultants/calendar",
+    hasOwnPoster: true,
     icon: "calendar",
     id: "calendar",
     kind: "solution",
@@ -575,6 +587,7 @@ const solutionTabs: ProductStageTab[] = [
     area: "pipeline",
     caption: "Engagements caption",
     demoPath: "/en/w/consultants/records/a?view=b",
+    hasOwnPoster: true,
     icon: "engagements",
     id: "engagements",
     kind: "solution",
@@ -583,6 +596,35 @@ const solutionTabs: ProductStageTab[] = [
   },
 ];
 
+it("changes by itself only between the areas that have a picture of their own", () => {
+  vi.useFakeTimers();
+  const [calendar, engagements] = solutionTabs;
+  const host = render([
+    calendar,
+    {
+      alt: "Knowledge Base, using demo data",
+      caption: "Knowledge Base caption",
+      demoPath: "/en/w/consultants/wiki",
+      hasOwnPoster: false,
+      icon: "knowledge",
+      id: "knowledge",
+      kind: "solution",
+      label: "Knowledge Base",
+      poster,
+    },
+    engagements,
+  ]);
+  expect(host.querySelector("[data-solution-stage-capture=engagements]")).not.toBeNull();
+
+  advance(PRODUCT_STAGE_INTERVAL_MS);
+  expect(selectedLabel(host)).toContain("Engagements");
+  advance(PRODUCT_STAGE_INTERVAL_MS);
+  expect(selectedLabel(host)).toContain("Calendar");
+
+  act(() => tabButtons(host)[1].click());
+  expect(selectedLabel(host)).toContain("Knowledge Base");
+});
+
 it("shows solution posters full width and opens each solution tab in its own workspace", () => {
   vi.useFakeTimers();
   stubWideViewport(true);
@@ -590,11 +632,11 @@ it("shows solution posters full width and opens each solution tab in its own wor
 
   expect(host.querySelector("[data-solution-stage-capture=calendar]")).not.toBeNull();
   expect(frame(host).className).not.toContain("max-w-[19rem]");
+  startDemo(host);
   expect(activeIframe(host)?.getAttribute("src")).toBe(
     "https://demo.example/en/w/consultants/calendar?agentChat=closed",
   );
   act(() => tabButtons(host)[1].click());
-  announceReady(host.querySelectorAll<HTMLIFrameElement>("iframe")[1] ?? null);
   expect(activeIframe(host)?.getAttribute("src")).toBe(
     "https://demo.example/en/w/consultants/records/a?view=b&agentChat=closed",
   );

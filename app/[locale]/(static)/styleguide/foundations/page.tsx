@@ -154,7 +154,7 @@ const DEPTH = [
 const SURFACE_RULES = [
   [
     "mk-glass",
-    "A small control that floats over a picture: the tabs of the live stage and the link on a still of the demo.",
+    "A small control that floats over a picture: the tabs of the live stage and what opens the demo from a still.",
   ],
   [
     "Secondary actions",
@@ -204,7 +204,7 @@ const MOTION_RULES = [
   ["Press", "Buttons scale to 98 per cent for 150ms."],
   [
     "Live stage",
-    "From 64rem, one live demo iframe per tab after hydration with the next tab preloaded; 6s rotation with a progress ring, stopped by any visitor action.",
+    "The stills change every 6s with a progress ring until any visitor action stops them. From 64rem a click on the still or on a tab loads the live demo of that tab and lays it over the still once it is ready.",
   ],
   [
     "Restraint",
