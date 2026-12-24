@@ -50,7 +50,7 @@ const ResponsiveGridLayout = dynamic(
     import("react-grid-layout/legacy").then(
       ({ Responsive, WidthProvider }) => WidthProvider(Responsive) as ComponentType<any>,
     ),
-  { ssr: false },
+  { ssr: false, loading: () => <DashboardPageSkeleton /> },
 );
 
 type Props = {
