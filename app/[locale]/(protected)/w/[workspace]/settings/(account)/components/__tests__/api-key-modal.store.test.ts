@@ -47,6 +47,20 @@ describe("ApiKeyModalStore add wizard", () => {
     expect(store.aiConnectionStore.credentials).toEqual({});
   });
 
+  it("goes straight to an app that was picked and stays about apps on the way back", () => {
+    const store = makeStore();
+    store.connectApp("claude");
+
+    expect(store.isOpen).toBe(true);
+    expect(store.aiConnectionStore.route).toEqual({ screen: "claude" });
+
+    store.aiConnectionStore.backToProviders();
+    expect(store.purpose).toBe("app");
+
+    store.add();
+    expect(store.purpose).toBe("key");
+  });
+
   it("preserves the standard API-key form and returns cleanly to all options", () => {
     const store = makeStore();
     store.add();
