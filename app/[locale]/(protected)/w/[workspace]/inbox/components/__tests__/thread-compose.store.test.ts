@@ -1491,6 +1491,111 @@ describe("ThreadComposeStore message field", () => {
       expect(store.isOpen).toBe(false);
     },
   );
+
+  function typeAndSend(store: ThreadComposeStore, body: string) {
+    store.onChange("body", body);
+    return store.send();
+  }
+
+  it("sends the second message of a new chat to the conversation the first one is still starting", async () => {
+    const first = deferred<{ ok: true; data: ReturnType<typeof chatStarted> }>();
+    const second = deferred<{ ok: true; data: SentResult }>();
+    actions.startChatAction.mockReturnValueOnce(first.promise);
+    actions.sendChatMessageAction.mockReturnValueOnce(second.promise);
+    const { onSent, store } = openDraftConversation(MessagingProvider.linkedin);
+
+    const sending = [typeAndSend(store, "First message"), typeAndSend(store, "Second message")];
+    first.resolve({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+    await vi.waitFor(() => expect(actions.sendChatMessageAction).toHaveBeenCalledOnce());
+
+    expect(onSent).toHaveBeenCalledExactlyOnceWith(OTHER_THREAD_ID);
+    expect(store.getPendingMessages(OTHER_THREAD_ID)).toEqual([
+      expect.objectContaining({ bodyText: "Second message" }),
+    ]);
+    second.resolve({ ok: true, data: sentResult(null) });
+    await Promise.all(sending);
+    expect(actions.startChatAction).toHaveBeenCalledOnce();
+    expect(actions.sendChatMessageAction).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ threadId: OTHER_THREAD_ID, text: "Second message" }),
+    );
+  });
+
+  it.each([
+    { label: "a typed message", sendDraft: false },
+    { label: "a saved draft", sendDraft: true },
+  ])(
+    "sends what was typed meanwhile to the conversation that $label has started and leads there",
+    async ({ sendDraft }) => {
+      const started = deferred<{ ok: true; data: ReturnType<typeof chatStarted> }>();
+      actions.startChatAction.mockReturnValueOnce(started.promise);
+      actions.sendChatMessageAction.mockResolvedValue({
+        ok: true,
+        data: { ...sentResult(null), threadId: OTHER_THREAD_ID },
+      });
+      const { detail, onSent, store } = openDraftConversation(MessagingProvider.linkedin);
+      detail.thread = { id: DRAFT_THREAD_ID, connectedAccountId: ACCOUNT_ID, unipileThreadId: "draft_synthetic" };
+      const sending = sendDraft
+        ? store.sendDraft(message({ provider: MessagingProvider.linkedin, messagingThreadId: DRAFT_THREAD_ID }))
+        : typeAndSend(store, "First message");
+      store.onChange("body", "Second message");
+      started.resolve({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+      await sending;
+      expect(onSent).not.toHaveBeenCalled();
+
+      await store.send();
+
+      expect(actions.startChatAction).toHaveBeenCalledOnce();
+      expect(actions.sendChatMessageAction).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({ threadId: OTHER_THREAD_ID, text: "Second message" }),
+      );
+      expect(onSent).toHaveBeenCalledExactlyOnceWith(OTHER_THREAD_ID);
+    },
+  );
+
+  it("starts the chat with the second message when the first one was refused, and only then", async () => {
+    actions.startChatAction
+      .mockResolvedValueOnce(failure)
+      .mockResolvedValueOnce({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+    actions.sendChatMessageAction
+      .mockResolvedValueOnce(failure)
+      .mockResolvedValueOnce({ ok: true, data: sentResult(null) });
+    const { store } = openDraftConversation(MessagingProvider.linkedin);
+
+    await Promise.all(["First", "Second", "Third", "Fourth"].map((text) => typeAndSend(store, text)));
+
+    expect(actions.startChatAction.mock.calls.map(([sent]) => sent.text)).toEqual(["First", "Second"]);
+    expect(actions.sendChatMessageAction.mock.calls.map(([sent]) => [sent.threadId, sent.text])).toEqual([
+      [OTHER_THREAD_ID, "Third"],
+      [OTHER_THREAD_ID, "Fourth"],
+    ]);
+  });
+
+  it.each([
+    {
+      label: "another sender",
+      change: (store: ThreadComposeStore) => store.setNewThreadAccount(OTHER_ACCOUNT_ID),
+      sent: { connectedAccountId: OTHER_ACCOUNT_ID },
+    },
+    {
+      label: "an InMail",
+      change: (store: ThreadComposeStore) => {
+        store.onChange("linkedinProduct", "sales_navigator");
+        store.onChange("subject", "Second subject");
+      },
+      sent: { linkedinProduct: "sales_navigator", inmailSubject: "Second subject" },
+    },
+  ])("starts a chat of its own for $label", async ({ change, sent }) => {
+    actions.startChatAction.mockResolvedValue({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+    const { store } = openDraftConversation(MessagingProvider.linkedin, false);
+    await typeAndSend(store, "First message");
+
+    change(store);
+    await typeAndSend(store, "Second message");
+
+    expect(actions.startChatAction).toHaveBeenCalledTimes(2);
+    expect(actions.startChatAction).toHaveBeenLastCalledWith(expect.objectContaining(sent));
+    expect(actions.sendChatMessageAction).not.toHaveBeenCalled();
+  });
 });
 
 describe("ThreadComposeStore sent notices", () => {

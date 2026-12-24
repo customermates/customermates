@@ -68,6 +68,8 @@ type PendingDelivery = {
   refused?: boolean;
 };
 
+type NewChat = { threadId: string | null; sending?: Promise<void> };
+
 type DraftFile = MessagingMessageDto["attachmentsMeta"][number];
 
 type ComposedSnapshot = {
@@ -119,6 +121,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
   private onNewThreadSent: ((threadId: string | null) => boolean) | null = null;
   private onNewThreadRestore: (() => boolean) | null = null;
   private continuedThreadId: string | null = null;
+  private newChat: NewChat = { threadId: null };
   private composeGeneration = 0;
 
   constructor(rootStore: RootStore) {
@@ -420,6 +423,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     if (this.isLoading) return;
     if (this.newThreadTarget?.draftThreadId) return;
     if (this.newThreadTarget) this.newThreadTarget = { ...this.newThreadTarget, connectedAccountId };
+    this.newChat = { threadId: null };
     this.form.linkedinProduct = "classic";
     this.form.inmailSignature = "";
   };
@@ -455,6 +459,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     this.onNewThreadSent = init.onSent ?? null;
     this.onNewThreadRestore = init.onRestore ?? null;
     this.continuedThreadId = null;
+    this.newChat = { threadId: null };
     this.isExpanded = false;
     this.newThreadTarget = {
       connectedAccountId: init.connectedAccountId,
@@ -891,6 +896,8 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     const onSent = this.onNewThreadSent;
     const onRestore = this.onNewThreadRestore;
     const source = { contextKey: this.sourceContextKey, actorId: this.sourceActorId };
+    const chat = this.newChat;
+    const earlier = chat.sending;
     const editing =
       this.editingDraftId && this.editingDraftRevision
         ? { id: this.editingDraftId, revision: this.editingDraftRevision }
@@ -947,47 +954,54 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
               source,
             })
         : undefined,
-      send: (attachments) =>
-        snapshot.isEmail
-          ? sendEmailAction({
-              connectedAccountId: target.connectedAccountId,
-              to: snapshot.recipients.map((identifier) => ({
-                identifier,
-                display_name:
-                  target.recipients.find((recipient) => recipient.identifier === identifier)?.displayName ?? undefined,
-              })),
-              cc: snapshot.cc.length ? snapshot.cc : undefined,
-              bcc: snapshot.bcc.length ? snapshot.bcc : undefined,
-              subject: snapshot.subject.trim(),
-              body: snapshot.body,
-              bodyFormat: "markdown",
-              attachments,
-              ...(editing ? { fileIds: fileIdsOf(snapshot.draftFiles) } : {}),
-              ...draftBinding,
-            })
-          : startChatAction({
-              connectedAccountId: target.connectedAccountId,
-              attendeeIdentifiers: snapshot.recipients,
-              text: snapshot.body,
-              attachments,
-              ...draftBinding,
-              ...(snapshot.isLinkedin && snapshot.linkedinProduct !== "classic"
-                ? {
-                    linkedinProduct: snapshot.linkedinProduct,
-                    inmailSubject: snapshot.subject.trim() || undefined,
-                    inmailSignature:
-                      snapshot.linkedinProduct === "recruiter"
-                        ? snapshot.inmailSignature.trim() || undefined
-                        : undefined,
-                  }
-                : {}),
-            }),
+      send: async (attachments) => {
+        if (snapshot.isEmail) {
+          return sendEmailAction({
+            connectedAccountId: target.connectedAccountId,
+            to: snapshot.recipients.map((identifier) => ({
+              identifier,
+              display_name:
+                target.recipients.find((recipient) => recipient.identifier === identifier)?.displayName ?? undefined,
+            })),
+            cc: snapshot.cc.length ? snapshot.cc : undefined,
+            bcc: snapshot.bcc.length ? snapshot.bcc : undefined,
+            subject: snapshot.subject.trim(),
+            body: snapshot.body,
+            bodyFormat: "markdown",
+            attachments,
+            ...(editing ? { fileIds: fileIdsOf(snapshot.draftFiles) } : {}),
+            ...draftBinding,
+          });
+        }
+        await earlier;
+        if (chat.threadId && !editing && snapshot.linkedinProduct === "classic") {
+          message.messagingThreadId = chat.threadId;
+          return sendChatMessageAction({ threadId: chat.threadId, text: snapshot.body, attachments });
+        }
+        return startChatAction({
+          connectedAccountId: target.connectedAccountId,
+          attendeeIdentifiers: snapshot.recipients,
+          text: snapshot.body,
+          attachments,
+          ...draftBinding,
+          ...(snapshot.isLinkedin && snapshot.linkedinProduct !== "classic"
+            ? {
+                linkedinProduct: snapshot.linkedinProduct,
+                inmailSubject: snapshot.subject.trim() || undefined,
+                inmailSignature:
+                  snapshot.linkedinProduct === "recruiter" ? snapshot.inmailSignature.trim() || undefined : undefined,
+              }
+            : {}),
+        });
+      },
       onSent: (threadId) => {
+        chat.threadId = threadId ?? chat.threadId;
         if (generation !== this.composeGeneration || this.hasUnsavedChanges || this.hasComposedContent) return;
         if (this.newThreadTarget?.connectedAccountId !== target.connectedAccountId) return;
         if (onSent?.(threadId) && !snapshot.isEmail) this.continuedThreadId = threadId;
       },
     });
+    chat.sending = sending;
     onDone?.();
     return sending;
   };
@@ -1012,9 +1026,12 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
         : detail.thread?.id === draft.messagingThreadId
           ? [...this.form.recipients]
           : [];
-    if (newThread && this.newThreadTarget?.draftThreadId === draft.messagingThreadId)
+    let chat: NewChat = { threadId: null };
+    if (newThread && this.newThreadTarget?.draftThreadId === draft.messagingThreadId) {
       this.newThreadTarget = { ...this.newThreadTarget, draftThreadId: undefined };
-    return this.deliver({
+      chat = this.newChat;
+    }
+    chat.sending = this.deliver({
       message: { ...draft, isDraft: false, draftRevision: null },
       files: [],
       status: "sending",
@@ -1025,12 +1042,14 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
       send: (attachments) => sendSavedDraft(saved, { newThread, recipients, attachments }),
       onSent: newThread
         ? (threadId) => {
+            chat.threadId = threadId ?? chat.threadId;
             if (generation !== this.composeGeneration || this.hasUnsavedChanges || this.hasComposedContent) return;
             if (this.newThreadTarget?.connectedAccountId !== draft.connectedAccountId) return;
             onSent?.(threadId);
           }
         : undefined,
     });
+    return chat.sending;
   };
 
   saveDraft = async (): Promise<void> => {
