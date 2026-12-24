@@ -64,7 +64,7 @@ Ja. Fügen Sie den Connector genauso hinzu, aber authentifizieren Sie sich per H
 
 <Steps>
 <Step title="Key anlegen">
-Öffnen Sie in Customermates [Verbindungen](app:settings/api-keys), klicken Sie auf **Neuer API-Schlüssel** und wählen Sie **Standard-API-Key**. Der 64-Zeichen-Key wird **einmal** angezeigt, also sofort kopieren. Zum Anlegen eines Keys braucht Ihre Rolle **Erstellen** in der Zeile **API & Webhooks**, und die Seite selbst braucht **Lesen** **Alle** in dieser Zeile; die eingebaute Rolle **Admin** hat beides. Siehe [API-Keys](/docs/api-keys).
+Öffnen Sie in Customermates [Verbindungen](app:settings/api-keys), klicken Sie auf **Neuer API-Schlüssel** und wählen Sie **Standard-API-Schlüssel**. Der 64-Zeichen-Key wird **einmal** angezeigt, also sofort kopieren. Zum Anlegen eines Keys braucht Ihre Rolle **Erstellen** in der Zeile **API & Webhooks**, und die Seite selbst braucht **Lesen** **Alle** in dieser Zeile; die eingebaute Rolle **Admin** hat beides. Siehe [API-Keys](/docs/api-keys).
 </Step>
 <Step title="Per Header authentifizieren">
 Im Connector-Formular **Authentication: Header**, **Header name: `x-api-key`**, **Header value:** Ihr Key.
@@ -157,7 +157,7 @@ Bei ChatGPT nennt OpenAI für eigene MCP-Server die Tarife Business, Enterprise 
 
 **Grok-Chat:** Öffnen Sie [grok.com/connectors](https://grok.com/connectors), klicken Sie auf **New Connector**, wählen Sie **Custom** und fügen Sie die URL ein ([welche URL](#the-url)). Grok öffnet ein Customermates-Fenster: anmelden und auf **Freigeben** klicken. Bei Grok Business und Enterprise legt ein Team-Admin den Connector zuerst in der xAI-Konsole an.
 
-**Grok Bot:** Wählen Sie unter **Connect apps** die Option **Add a custom connector**, geben Sie den Namen Customermates ein, wählen Sie den Typ **Remote HTTPS** und fügen Sie die URL als **Server URL** ein. Legen Sie den HTTP-Header `x-api-key` mit einem Standard-API-Key an ([API-Keys](/docs/api-keys)) und wählen Sie **Add plugin**. Wenn Sie das lieber mögen, kann Grok Bot Customermates auch über seinen Browser bedienen.
+**Grok Bot:** Wählen Sie unter **Connect apps** die Option **Add a custom connector**, geben Sie den Namen Customermates ein, wählen Sie den Typ **Remote HTTPS** und fügen Sie die URL als **Server URL** ein. Legen Sie den HTTP-Header `x-api-key` mit einem Standard-API-Schlüssel an ([API-Keys](/docs/api-keys)) und wählen Sie **Add plugin**. Wenn Sie das lieber mögen, kann Grok Bot Customermates auch über seinen Browser bedienen.
 
 In Customermates zeigt [Verbindungen](app:settings/api-keys) → **Neuer API-Schlüssel** → **Grok** die URL mit Kopier-Button. Quellen: die offizielle [Grok-Konnektor-Anleitung](https://docs.grok.com/grok/connectors) und [Grok-Bot-Anleitung](https://docs.grok.com/grok-bot/computer-and-apps), geprüft am 24. November 2026.
 

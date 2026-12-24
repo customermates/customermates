@@ -19,7 +19,7 @@ Open [Webhooks](app:settings/webhooks), click [New webhook](app:settings/webhook
 | **URL** | Required. An HTTP or HTTPS endpoint with a valid host and no username or password receives a `POST` for every subscribed event. A URL without a scheme is saved with `https://` in front. International hostnames and paths are saved in their ASCII URL form. Other URL schemes, such as `mailto:` and `tel:`, are refused. |
 | **Description** | Optional, up to 500 characters. Shown in the list. |
 | **Events** | Required. One or more events from the [catalog](#which-events-exist). |
-| **Secret** | Optional, 1 to 256 characters. Signs every delivery (see [How do I verify the signature?](#how-do-i-verify-the-signature)). |
+| **Signing secret** | Optional, 1 to 256 characters. Signs every delivery (see [How do I verify the signature?](#how-do-i-verify-the-signature)). |
 | **Custom headers** | Optional. One `Name: value` per line (see [Custom headers and body templates](#custom-headers-and-body-templates)). |
 | **Body template** | Optional JSON document that replaces the standard envelope. |
 | **Enabled** | On by default. A disabled webhook receives nothing and keeps its configuration, so you can pause it without deleting it. |
@@ -34,7 +34,7 @@ Through MCP, use `manage_webhooks` with `action: "create"`, plus `url`, `events[
 
 ## Which records trigger a webhook, and whose access does a delivery use? [#record-event-sources]
 
-When you pick a record event, the dialog shows the record source: choose the list under **Records from** (or **All accessible types**), then optionally **Changed fields**, **Search records** and **Record filters** on fields and relationships. Deliveries use the record access of the **Record access owner**, by default the member who creates the webhook; only an administrator can choose another owner. Older migrated webhooks can keep several sources, shown as chips.
+When you pick a record event, the dialog shows the record source: choose the list under **Records from** (or **All accessible lists**), then optionally **Changed fields**, **Search records** and **Record filters** on fields and relationships. Deliveries use the record access of the **Record access owner**, by default the member who creates the webhook; only an administrator can choose another owner. Older migrated webhooks can keep several sources, shown as chips.
 
 Through MCP, record subscriptions in `manage_webhooks` also need `expectedSchemaRevision` from `get_record_model`. `recordTrigger` holds a query with stable type and field IDs and optional `changedFieldIds`; `null` selects all accessible types. `recordOwnerUserId` optionally sets the delivery owner. On update, omit these settings to keep them; changing the trigger or owner requires the current schema revision. A webhook that follows several lists uses `recordSources` instead of `recordTrigger`: up to 50 sources, each with its own `query`, `changedFieldIds` and `events`; the two cannot be combined, and `null` clears the sources. The REST API takes the same settings.
 
@@ -67,9 +67,9 @@ Access comes from the **API & Webhooks** row of a role in [Roles](app:settings/r
 | Role setting on **API & Webhooks** | What members with that role can do |
 | --- | --- |
 | **Read access** **None** (the default for a new role) | Webhooks are hidden; opening the page directly leads to the Dashboard. |
-| **Read access** **All**, no checkbox ticked | Open Webhooks and its deliveries, open every webhook read-only and open **Event details** for every delivery. A saved **Secret** and each **Custom headers** value appear as `********`; header names stay visible. |
+| **Read access** **All**, no checkbox ticked | Open Webhooks and its deliveries, open every webhook read-only and open **Event details** for every delivery. A saved **Signing secret** and each **Custom headers** value appear as `********`; header names stay visible. |
 | **Read access** **All** plus **Create** | Add webhooks and resend deliveries. |
-| **Read access** **All** plus **Edit** | Edit webhooks and see saved **Secret** and **Custom headers** values. |
+| **Read access** **All** plus **Edit** | Edit webhooks and see saved **Signing secret** and **Custom headers** values. |
 | **Read access** **All** plus **Delete** | Delete webhooks. |
 
 The same row also controls [API keys](app:settings/api-keys), so a role that may create or delete its own API keys may also create or delete every webhook in the workspace. The **Admin** role can do everything. Webhooks work on every paid Cloud plan, during the trial and when self-hosted, but not on the Free plan ([details](#webhooks-on-the-free-plan)). The same permissions apply to `manage_webhooks` through MCP and in Mate, where deleting a webhook or resending a delivery asks for your approval first. Each event also needs read access to the data it sends: record events, form submissions and incoming webhook calls need read access to at least one list, messaging and booking events need **Read access** on **Inbox messages**, and rule events need it on **Automations**, both to create a webhook and to change one, and the dialog offers only those events.
@@ -150,7 +150,7 @@ Placeholders are `{{event}}`, `{{id}}`, `{{timestamp}}`, `{{companyId}}`, `{{act
 
 The template may be up to 8,192 characters, must produce a JSON object and is checked when you save. A delivery whose template fails to render, or whose rendered body exceeds 131,072 characters, is recorded as failed without being sent and is not retried. The signature is computed over the body actually sent, so verify it against the rendered body.
 
-**Removing a secret or a template.** The dialog rejects saving **Secret** or **Body template** empty once set. Update the webhook through `manage_webhooks` or `PATCH /api/v1/webhooks/{id}` with `secret: null` or `bodyTemplate: null`, or delete and recreate it.
+**Removing a secret or a template.** The dialog rejects saving **Signing secret** or **Body template** empty once set. Update the webhook through `manage_webhooks` or `PATCH /api/v1/webhooks/{id}` with `secret: null` or `bodyTemplate: null`, or delete and recreate it.
 
 Deliveries are recorded with the event payload, not the rendered body, so **Event details** shows the event that fired rather than the exact bytes sent.
 
@@ -221,7 +221,7 @@ A receiver that needs neither its own authentication nor a fixed body needs neit
 
 ## How do I verify the signature? [#how-do-i-verify-the-signature]
 
-If the webhook has a **Secret**, every request includes:
+If the webhook has a **Signing secret**, every request includes:
 
 ```
 X-Webhook-Signature: <hex>

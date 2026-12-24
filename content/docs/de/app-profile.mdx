@@ -7,7 +7,7 @@ description: "Ihre persönlichen Customermates-Einstellungen: Name, Sprache, For
 
 Der Bereich Konto in den Einstellungen hat drei Seiten: [Profil & Einstellungen](app:settings/profile) (Name, Avatar, Sprache, Formate, Darstellung, E-Mails zu Benachrichtigungen), [Workspaces](app:settings/workspaces) (die Workspaces, zu denen Sie gehören) und [Verbindungen](app:settings/channels) (die Konten, die den [Posteingang](/docs/app-inbox) speisen, Ihre KI-Apps und die [API-Schlüssel](app:settings/api-keys) für MCP- und REST-Clients). Klicken Sie unten in der Seitenleiste auf Ihren Avatar und wählen Sie **Profil & Einstellungen**, oder wählen Sie **Einstellungen** im Workspace-Menü (der Name des Workspace oben in der Seitenleiste) oder drücken Sie G, dann S; jeder Weg öffnet Profil & Einstellungen, und die Einstellungsnavigation listet die übrigen Seiten. **Zurück** oben in dieser Navigation führt dorthin, wo Sie waren. Änderungen hier betreffen nur Sie, außer bei einem Kanal, den Sie mit dem Workspace teilen. Ihr Profil ist in jedem Workspace gleich, zu dem Sie gehören, während Kanäle und API-Keys zu dem Workspace gehören, in dem Sie sie verbunden oder erstellt haben; siehe [Workspaces](/docs/app-workspaces#what-is-the-same-in-every-workspace).
 
-Profil & Einstellungen sieht jedes Mitglied. Unter Verbindungen braucht **Posteingang & Kalender** **Lesen** **Alle** in der Zeile **Inbox-Nachrichten** Ihrer Rolle und gibt es nur in Customermates Cloud; **KI-Apps** und **API-Schlüssel** brauchen **Lesen** **Alle** bei **API & Webhooks**. Eine neue benutzerdefinierte Rolle startet in beiden Zeilen mit **Keine**; Rollen bearbeiten Sie unter [Rollen](app:settings/roles), siehe [App-Guide, Unternehmen](/docs/app-company).
+Profil & Einstellungen sieht jedes Mitglied. Unter Verbindungen braucht **Posteingang & Kalender** **Lesen** **Alle** in der Zeile **Nachrichten im Posteingang** Ihrer Rolle und gibt es nur in Customermates Cloud; **KI-Apps** und **API-Schlüssel** brauchen **Lesen** **Alle** bei **API & Webhooks**. Eine neue benutzerdefinierte Rolle startet in beiden Zeilen mit **Keine**; Rollen bearbeiten Sie unter [Rollen](app:settings/roles), siehe [App-Guide, Unternehmen](/docs/app-company).
 
 ## Profil & Einstellungen [#settings-tab]
 
@@ -45,7 +45,7 @@ Die Karte **E-Mails zu Benachrichtigungen** unter [Profil & Einstellungen](app:s
 
 [API-Schlüssel](app:settings/api-keys) auf der Seite Verbindungen listet nur Ihre eigenen Keys des aktuellen Workspace, und jeder Key handelt nur in dem Workspace, in dem er erstellt wurde. Klicken Sie auf [Neuer API-Schlüssel](app:settings/api-keys?focus=generate) (braucht **Erstellen** bei **API & Webhooks**) und wählen Sie einen von zwei Wegen:
 
-- **Standard-API-Key**: ein **Name** und optional ein Datum unter **Läuft ab**, 1 bis 365 Tage voraus (Standard **Läuft nie ab**). Der Key wird einmal angezeigt, kopieren Sie ihn sofort.
+- **Standard-API-Schlüssel**: ein **Name** und optional ein Datum unter **Läuft ab**, 1 bis 365 Tage voraus (Standard **Läuft nie ab**). Der Key wird einmal angezeigt, kopieren Sie ihn sofort.
 - **Schnellverbindungen**: Kacheln für **Claude**, **ChatGPT & Codex**, **Cursor** und **Gemini**. Lokale Einrichtungen (Claude Code oder Desktop, Codex, Cursor, Gemini) erstellen einen nach dem Client benannten Key, der nach 365 Tagen abläuft, und zeigen den Einrichtungsausschnitt mit eingetragenem Key. Die Methoden Claude-Konto und ChatGPT-App nutzen den gehosteten Konnektor und erstellen keinen Key.
 
 Eine Key-Karte zeigt **Erstellt am**, **Läuft ab** und **Zuletzt verwendet**; öffnen Sie sie, um den Key mit **Löschen** zu entfernen (braucht **Löschen**), er funktioniert dann sofort nicht mehr. Zum Rotieren erstellen Sie einen neuen Key, aktualisieren den Client und löschen den alten. Ohne **Lesen** **Alle** auf **API & Webhooks** in der Rolle oder bei **Inaktiv** unter [Mitglieder](app:settings/members) funktionieren Keys weder für MCP noch für REST. Alle Regeln: [API-Keys](/docs/api-keys).
@@ -58,7 +58,7 @@ Ein hier verbundener Kanal, zum Beispiel WhatsApp, bringt seine Unterhaltungen i
 
 ### Wer kann Konten verbinden? [#who-can-use-channels]
 
-**Posteingang & Kalender** zu sehen braucht **Lesen** **Alle** bei **Inbox-Nachrichten**; verbinden braucht **Erstellen**, ändern, reaktivieren oder neu synchronisieren **Bearbeiten**, trennen **Löschen**. Der Tarif muss Messaging enthalten (Pro, Business, Max, Enterprise oder eine Testphase); in Starter zeigt die Seite **Tarif upgraden**, das [Abrechnung](app:settings/billing) öffnet. Jede Aktion außer dem Trennen braucht außerdem ein aktives Abonnement oder eine laufende Testphase. Bei Self-Hosted-Installationen fehlt **Posteingang & Kalender**.
+**Posteingang & Kalender** zu sehen braucht **Lesen** **Alle** bei **Nachrichten im Posteingang**; verbinden braucht **Erstellen**, ändern, reaktivieren oder neu synchronisieren **Bearbeiten**, trennen **Löschen**. Der Tarif muss Messaging enthalten (Pro, Business, Max, Enterprise oder eine Testphase); in Starter zeigt die Seite **Tarif upgraden**, das [Abrechnung](app:settings/billing) öffnet. Jede Aktion außer dem Trennen braucht außerdem ein aktives Abonnement oder eine laufende Testphase. Bei Self-Hosted-Installationen fehlt **Posteingang & Kalender**.
 
 ### Wie verbinde ich einen Kanal? [#how-do-i-connect-a-channel]
 
@@ -90,7 +90,7 @@ Pro Mitglied: Starter [[commercial.entitlement.starter.includedAccountsPerUser]]
 
 ### Wie teile ich einen Kanal mit Teammitgliedern oder halte ihn privat? [#private-or-shared]
 
-Ein neuer Kanal, etwa ein E-Mail-Postfach, ist **Privat**. Der Eigentümer stellt **Sichtbarkeit** auf dem Tab **Details** auf **Geteilt**; dann sieht ihn mit allen Unterhaltungen jedes Mitglied mit Lesezugriff bei **Inbox-Nachrichten**, und Mitglieder mit **Erstellen** können darüber antworten. Teilen braucht den Business-, Max- oder Enterprise-Tarif, **Bearbeiten** bei **Inbox-Nachrichten** und ein aktives Abonnement. Teammitglieder können Details und Ordner eines geteilten Kanals öffnen, ihn aber nicht ändern. Wechselt der Workspace auf einen Tarif unterhalb von Business, wird jeder geteilte Kanal wieder **Privat**, und sein Eigentümer muss **Sichtbarkeit** nach einem Upgrade erneut auf **Geteilt** stellen. Einzelne Unterhaltungen lassen sich im [Posteingang](/docs/app-inbox) teilen.
+Ein neuer Kanal, etwa ein E-Mail-Postfach, ist **Privat**. Der Eigentümer stellt **Sichtbarkeit** auf dem Tab **Details** auf **Geteilt**; dann sieht ihn mit allen Unterhaltungen jedes Mitglied mit Lesezugriff bei **Nachrichten im Posteingang**, und Mitglieder mit **Erstellen** können darüber antworten. Teilen braucht den Business-, Max- oder Enterprise-Tarif, **Bearbeiten** bei **Nachrichten im Posteingang** und ein aktives Abonnement. Teammitglieder können Details und Ordner eines geteilten Kanals öffnen, ihn aber nicht ändern. Wechselt der Workspace auf einen Tarif unterhalb von Business, wird jeder geteilte Kanal wieder **Privat**, und sein Eigentümer muss **Sichtbarkeit** nach einem Upgrade erneut auf **Geteilt** stellen. Einzelne Unterhaltungen lassen sich im [Posteingang](/docs/app-inbox) teilen.
 
 ### Was steuert der Tab Ordner? [#what-does-the-folders-tab-control]
 
@@ -117,7 +117,7 @@ Die Darstellung gilt für E-Mails in Klartext oder Markdown, also alles, was Sie
 - **Neu synchronisieren** (bei **Verbunden**, **Wird verbunden**): importiert den Verlauf erneut, meist in 1 bis 3 Minuten.
 - **Trennen**: entfernt nach Bestätigung das Konto und löscht dauerhaft die daraus importierten Unterhaltungen, Nachrichten, Kalender und Ereignisse, bei einem geteilten Kanal auch für Teammitglieder.
 
-**Reaktivieren** und **Neu synchronisieren** brauchen **Bearbeiten** bei **Inbox-Nachrichten**, **Trennen** braucht **Löschen**.
+**Reaktivieren** und **Neu synchronisieren** brauchen **Bearbeiten** bei **Nachrichten im Posteingang**, **Trennen** braucht **Löschen**.
 
 ## Für Agents [#tips-for-agents]
 

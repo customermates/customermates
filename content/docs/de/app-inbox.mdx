@@ -14,13 +14,13 @@ Alle vier Bedingungen müssen erfüllt sein:
 - **Customermates Cloud.** Self-Hosted-Installationen haben keinen Posteingang: Der Seitenleisten-Eintrag ist ausgeblendet, und wer ihn öffnet, landet auf dem Dashboard.
 - **Ein Tarif mit Messaging:** Pro, Business, Max, Enterprise oder eine Testphase. Im Starter-Tarif bleibt der Posteingang in der Seitenleiste, zeigt aber **Upgrade nötig, um Messaging freizuschalten**, und **Tarif upgraden** öffnet [Abrechnung](app:settings/billing).
 - **Ein nutzbares Abonnement:** der Status **Aktiv** oder eine noch nicht abgelaufene Testphase. Solange der Status **Überfällig** oder **Gekündigt** ist, ist der Posteingang ebenso gesperrt.
-- **Ihre Rolle:** **Inbox-Nachrichten** mit **Lesen** auf **Alle**. Bei **Keine** ist der Seitenleisten-Eintrag ausgeblendet, und wer den Posteingang öffnet, landet auf dem Dashboard. Die Rolle **Admin** hat immer Zugriff.
+- **Ihre Rolle:** **Nachrichten im Posteingang** mit **Lesen** auf **Alle**. Bei **Keine** ist der Seitenleisten-Eintrag ausgeblendet, und wer den Posteingang öffnet, landet auf dem Dashboard. Die Rolle **Admin** hat immer Zugriff.
 
 Solange Tarif oder Abonnement den Posteingang sperren, bleibt der Upgrade-Hinweis sichtbar und die Aktualisierung von Unterhaltungen und Ungelesen-Zähler im Hintergrund hält an. Sobald der Zugriff zurückkehrt, lädt ein erneutes Öffnen des Posteingangs die Unterhaltungen wieder. Private Unterhaltungen behalten ihre Sichtbarkeitseinstellungen.
 
 ## Brauche ich einen verbundenen Kanal? [#do-i-need-a-connected-channel]
 
-Nicht zum Öffnen des Posteingangs: Ohne eigenen Kanal sehen Sie trotzdem, was Teammitglieder teilen. Um über Ihre eigenen Konten zu senden und zu empfangen, brauchen Sie einen. Ein leerer Posteingang zeigt **Noch nichts vorhanden**; Mitglieder mit **Erstellen** bei **Inbox-Nachrichten** erhalten darunter einen Button **Konto verbinden** (ist Mate verfügbar, erscheinen dort stattdessen Startvorschläge). Ein E-Mail-, LinkedIn-, WhatsApp-, Instagram-, Telegram- oder Messenger-Konto fügen Sie mit [Konto verbinden](app:settings/channels?focus=connect) hinzu, siehe [Wie verbinde ich einen Kanal?](/docs/app-profile#how-do-i-connect-a-channel). Kanäle pro Mitglied: Pro [[commercial.entitlement.pro.includedAccountsPerUser]], Business [[commercial.entitlement.business.includedAccountsPerUser]], Enterprise [[commercial.entitlement.enterprise.includedAccountsPerUser]]; eine Testphase zählt als Pro.
+Nicht zum Öffnen des Posteingangs: Ohne eigenen Kanal sehen Sie trotzdem, was Teammitglieder teilen. Um über Ihre eigenen Konten zu senden und zu empfangen, brauchen Sie einen. Ein leerer Posteingang zeigt **Noch nichts vorhanden**; Mitglieder mit **Erstellen** bei **Nachrichten im Posteingang** erhalten darunter einen Button **Konto verbinden** (ist Mate verfügbar, erscheinen dort stattdessen Startvorschläge). Ein E-Mail-, LinkedIn-, WhatsApp-, Instagram-, Telegram- oder Messenger-Konto fügen Sie mit [Konto verbinden](app:settings/channels?focus=connect) hinzu, siehe [Wie verbinde ich einen Kanal?](/docs/app-profile#how-do-i-connect-a-channel). Kanäle pro Mitglied: Pro [[commercial.entitlement.pro.includedAccountsPerUser]], Business [[commercial.entitlement.business.includedAccountsPerUser]], Enterprise [[commercial.entitlement.enterprise.includedAccountsPerUser]]; eine Testphase zählt als Pro.
 
 ## Welche Unterhaltungen sehe ich, und sieht ein Admin meine privaten Chats? [#which-conversations-do-i-see]
 
@@ -30,17 +30,17 @@ Bei E-Mail-Konten erscheinen nur Ordner, die auf dem Tab **Ordner** des Kontos u
 
 ## Welche Berechtigungen braucht der Posteingang? [#which-permissions-does-the-inbox-need]
 
-Rollen bearbeiten Sie unter [Rollen](app:settings/roles). Der Posteingang nutzt die Zeile **Inbox-Nachrichten**: **Erstellen**, **Bearbeiten**, **Löschen** sowie **Lesen** mit **Keine** oder **Alle**.
+Rollen bearbeiten Sie unter [Rollen](app:settings/roles). Der Posteingang nutzt die Zeile **Nachrichten im Posteingang**: **Erstellen**, **Bearbeiten**, **Löschen** sowie **Lesen** mit **Keine** oder **Alle**.
 
-| Um das zu tun                                                                                                                                           | braucht die Rolle                                                                     |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Den Posteingang sehen und Unterhaltungen lesen                                                                                                          | **Inbox-Nachrichten**: **Lesen** **Alle**                                             |
-| Antworten, Entwürfe speichern oder senden, eine Unterhaltung von einem Kontakt aus starten                                                              | **Inbox-Nachrichten**: **Erstellen**                                                  |
-| Einen Entwurf verwerfen                                                                                                                                 | **Inbox-Nachrichten**: **Löschen**                                                    |
-| Den Status ändern, eine E-Mail verschieben, **Aktualisieren**, **Unterhaltung neu synchronisieren**, ältere Nachrichten laden, eine Unterhaltung teilen | **Inbox-Nachrichten**: **Bearbeiten**                                                 |
-| Die Adresse eines Teilnehmers einem Datensatz zuordnen oder daraus einen Datensatz erstellen                                                            | Lese- und Änderungsrecht für diesen Datensatz; Erstellrecht für einen neuen Datensatz |
-| Einen Datensatz nur mit dieser Unterhaltung verknüpfen                                                                                                  | **Inbox-Nachrichten**: **Bearbeiten**, sowie Lese- und Änderungsrecht am Datensatz    |
-| Einer Liste ein Feld Kontaktdaten hinzufügen                                                                                                            | **Datenmodell**                                                                       |
+| Um das zu tun                                                                                                                                           | braucht die Rolle                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Den Posteingang sehen und Unterhaltungen lesen                                                                                                          | **Nachrichten im Posteingang**: **Lesen** **Alle**                                          |
+| Antworten, Entwürfe speichern oder senden, eine Unterhaltung von einem Kontakt aus starten                                                              | **Nachrichten im Posteingang**: **Erstellen**                                               |
+| Einen Entwurf verwerfen                                                                                                                                 | **Nachrichten im Posteingang**: **Löschen**                                                 |
+| Den Status ändern, eine E-Mail verschieben, **Aktualisieren**, **Unterhaltung neu synchronisieren**, ältere Nachrichten laden, eine Unterhaltung teilen | **Nachrichten im Posteingang**: **Bearbeiten**                                              |
+| Die Adresse eines Teilnehmers einem Datensatz zuordnen oder daraus einen Datensatz erstellen                                                            | Lese- und Änderungsrecht für diesen Datensatz; Erstellrecht für einen neuen Datensatz       |
+| Einen Datensatz nur mit dieser Unterhaltung verknüpfen                                                                                                  | **Nachrichten im Posteingang**: **Bearbeiten**, sowie Lese- und Änderungsrecht am Datensatz |
+| Einer Liste ein Feld Kontaktdaten hinzufügen                                                                                                            | **Datenmodell**                                                                             |
 
 Ohne **Erstellen** ist das Antwortfeld ausgeblendet. Ohne **Bearbeiten** ist das Verschieben ausgeblendet, der Status ist ein schreibgeschützter Chip, und eine ungelesene Unterhaltung bleibt beim Öffnen **Ungelesen**. Eine einzelne Unterhaltung zu teilen setzt außerdem voraus, dass Ihnen ihr Kanal gehört.
 
@@ -60,7 +60,7 @@ Die Ansichtsleiste beginnt mit **Alle Unterhaltungen**, danach folgen Ihre gespe
 
 Klicken Sie ihre Zeile an. Die Adresse im Browser zeigt dann auf diese Unterhaltung, sodass Sie sie als Lesezeichen speichern oder an ein Teammitglied schicken können, das sie sehen darf; eine Adresse, die Sie nicht öffnen dürfen, führt zurück zum Posteingang. Die Unterhaltungen eines Datensatzes finden Sie, indem Sie ihn im Filter **Verknüpfte Datensätze** wählen: Die Zuordnung nutzt die Kontaktdaten des Datensatzes und prüft weiterhin Ihren Zugriff auf jede Unterhaltung. Mate öffnet keine einzelne Unterhaltung für Sie: Mate öffnet den Posteingang und nennt die Unterhaltung beim Namen.
 
-Mit **Bearbeiten** bei **Inbox-Nachrichten** lädt Scrollen bis zum Anfang einer Unterhaltung ältere Nachrichten vom Anbieter, einmal pro Unterhaltung, bis Sie neu laden. **Unterhaltung neu synchronisieren** in der Kopfleiste lädt die ganze Unterhaltung erneut.
+Mit **Bearbeiten** bei **Nachrichten im Posteingang** lädt Scrollen bis zum Anfang einer Unterhaltung ältere Nachrichten vom Anbieter, einmal pro Unterhaltung, bis Sie neu laden. **Unterhaltung neu synchronisieren** in der Kopfleiste lädt die ganze Unterhaltung erneut.
 
 ## Was steht in der Kopfleiste einer Unterhaltung? [#what-is-in-the-conversation-header]
 
@@ -115,7 +115,7 @@ Schlägt das Senden fehl, erscheint **Erneut versuchen** nur, wenn ein neuer Ver
 
 ## Wie starte ich eine neue Unterhaltung oder schreibe einem Kontakt eine neue E-Mail? [#how-do-i-start-a-new-conversation]
 
-Der Posteingang hat keinen Button für eine neue Unterhaltung. Öffnen Sie den Datensatz der Person, zum Beispiel in Ihrer Kontaktliste, und klicken Sie in seinen Kontaktdaten auf das Symbol **Neue Nachricht** neben einer E-Mail-Adresse oder einem Handle. Können mehrere Ihrer Kanäle senden, wählen Sie einen unter **Von**; bei LinkedIn mit Sales Navigator oder Recruiter wählt **Senden als** zwischen **Classic**, **Sales Navigator InMail** und **Recruiter InMail**. Nach **Senden** wird die Nachricht im Hintergrund versendet (**Nachricht wird gesendet**, dann **Nachricht gesendet.**). Das erfordert Customermates Cloud und **Erstellen** bei **Inbox-Nachrichten**.
+Der Posteingang hat keinen Button für eine neue Unterhaltung. Öffnen Sie den Datensatz der Person, zum Beispiel in Ihrer Kontaktliste, und klicken Sie in seinen Kontaktdaten auf das Symbol **Neue Nachricht** neben einer E-Mail-Adresse oder einem Handle. Können mehrere Ihrer Kanäle senden, wählen Sie einen unter **Von**; bei LinkedIn mit Sales Navigator oder Recruiter wählt **Senden als** zwischen **Classic**, **Sales Navigator InMail** und **Recruiter InMail**. Nach **Senden** wird die Nachricht im Hintergrund versendet (**Nachricht wird gesendet**, dann **Nachricht gesendet.**). Das erfordert Customermates Cloud und **Erstellen** bei **Nachrichten im Posteingang**.
 
 ## Wie funktionieren Entwürfe und Anhänge? [#how-do-drafts-and-attachments-work]
 
