@@ -223,13 +223,13 @@ test.describe("public navbar", () => {
       const logo = header.locator('img[src*="customermates.svg"]').filter({ visible: true });
       const trial = header.locator("[data-header-trial]");
       await page.setViewportSize({ width: 320, height: 568 });
-      for (const locale of ["en", "pl"]) {
-        await page.goto(publicPath("/pricing", locale));
+      for (const address of [publicPath("/pricing"), publicPath("/pricing", "pl")]) {
+        await page.goto(address);
         await expect(trial).toBeVisible();
         const [left, right] = [(await logo.boundingBox())!, (await trial.boundingBox())!];
-        expect(right.x - left.x - left.width, locale).toBeGreaterThanOrEqual(8);
+        expect(right.x - left.x - left.width, address).toBeGreaterThanOrEqual(8);
         await expect(logo).toHaveCSS("object-fit", "contain");
-        expect(await header.evaluate((element) => element.scrollWidth - element.clientWidth), locale).toBe(0);
+        expect(await header.evaluate((element) => element.scrollWidth - element.clientWidth), address).toBe(0);
       }
       expect(visitor.errors).toEqual([]);
     } finally {
@@ -886,6 +886,7 @@ test.describe("live demo in the docs", () => {
       const frame = preview.locator("iframe");
       const demo = frame.contentFrame().getByRole("main");
       const openDocs = async (width: number) => {
+        await page.goto("about:blank");
         await page.setViewportSize({ width, height: 844 });
         await page.goto(publicPath("/docs"));
         await expectHydrated(page.getByRole("main").locator("header a").first());
