@@ -4,7 +4,7 @@ heading: "Ontvang CRM-gebeurtenissen via webhooks"
 description: Abonneer je op CRM-gebeurtenissen, controleer handtekeningen, bekijk mislukte bezorgingen en lees de volledige gebeurtenissencatalogus op één plek.
 ---
 
-Customermates stuurt een JSON-POST naar je endpoint zodra gegevens veranderen waarop je bent geabonneerd. Jij kiest de gebeurtenissen en de URL. Met een secret wordt elke bezorging ondertekend met HMAC-SHA256 over de ruwe body van het verzoek. Mislukte bezorgingen worden automatisch opnieuw geprobeerd en kunnen met de hand opnieuw worden verstuurd. De gebeurtenissencatalogus staat aan het eind van deze pagina.
+Customermates stuurt een JSON-POST naar je endpoint zodra gegevens veranderen waarop je bent geabonneerd. Jij kiest de gebeurtenissen en de URL. Met een ondertekeningsgeheim wordt elke bezorging ondertekend met HMAC-SHA256 over de ruwe body van het verzoek. Mislukte bezorgingen worden automatisch opnieuw geprobeerd en kunnen met de hand opnieuw worden verstuurd. De gebeurtenissencatalogus staat aan het eind van deze pagina.
 
 ## Waar dienen webhooks voor? [#what-are-webhooks-for]
 
@@ -72,7 +72,7 @@ Toegang komt van de rij **API en webhooks** van een rol in [Rollen](app:settings
 | **Leestoegang** **Alle** plus **Bewerken** | Webhooks bewerken en opgeslagen waarden van **Ondertekeningsgeheim** en **Aangepaste headers** zien. |
 | **Leestoegang** **Alle** plus **Verwijderen** | Webhooks verwijderen. |
 
-Dezelfde rij bepaalt ook [Koppelingen](app:settings/api-keys), dus een rol die zijn eigen API-sleutels mag aanmaken of verwijderen, mag ook elke webhook in de werkruimte aanmaken of verwijderen. De rol **Beheerder** kan alles. Webhooks werken in elk betaald Cloud-abonnement, tijdens de proefperiode en bij zelf hosten, maar niet in het Free-abonnement ([details](#webhooks-on-the-free-plan)). Dezelfde rechten gelden voor `manage_webhooks` via MCP en in Mate, waar het verwijderen van een webhook of het opnieuw versturen van een bezorging eerst om je goedkeuring vraagt. Elke gebeurtenis vraagt ook leestoegang tot de gegevens die ze verstuurt: recordgebeurtenissen, formulierinzendingen en aanroepen van inkomende webhooks vragen leestoegang tot minstens één lijst, berichten- en boekingsgebeurtenissen **Leestoegang** op **Inboxberichten** en regelgebeurtenissen op **Automatiseringen**, zowel om een webhook aan te maken als om hem te wijzigen, en het venster biedt alleen die gebeurtenissen aan.
+Dezelfde rij bepaalt ook de [API-sleutels](app:settings/api-keys), dus een rol die zijn eigen API-sleutels mag aanmaken of verwijderen, mag ook elke webhook in de werkruimte aanmaken of verwijderen. De rol **Beheerder** kan alles. Webhooks werken in elk betaald Cloud-abonnement, tijdens de proefperiode en bij zelf hosten, maar niet in het Free-abonnement ([details](#webhooks-on-the-free-plan)). Dezelfde rechten gelden voor `manage_webhooks` via MCP en in Mate, waar het verwijderen van een webhook of het opnieuw versturen van een bezorging eerst om je goedkeuring vraagt. Elke gebeurtenis vraagt ook leestoegang tot de gegevens die ze verstuurt: recordgebeurtenissen, formulierinzendingen en aanroepen van inkomende webhooks vragen leestoegang tot minstens één lijst, berichten- en boekingsgebeurtenissen **Leestoegang** op **Inboxberichten** en automatiseringsgebeurtenissen op **Automatiseringen**, zowel om een webhook aan te maken als om hem te wijzigen, en het venster biedt alleen die gebeurtenissen aan.
 
 ## Hoe ziet de payload eruit? [#what-does-the-payload-look-like]
 
@@ -138,7 +138,7 @@ Twee optionele instellingen dekken ontvangers die de standaardbezorging niet acc
 
 **Aangepaste headers** worden bij elke bezorging meegestuurd, voor endpoints met hun eigen authenticatie. Voer ze in per regel als `Naam: waarde` (een regel zonder dubbele punt wordt genegeerd, een leeg veld verwijdert alle headers), of geef een `headers`-object mee via MCP en de API. Zeven namen zijn gereserveerd en worden geweigerd: `Connection`, `Content-Length`, `Content-Type`, `Host`, `Transfer-Encoding`, `X-Webhook-Signature` en `X-Customermates-Delivery-Id`. Namen moeten geldige HTTP-tokens zijn, waarden Latin-1-tekst zonder regeleinden. Een webhook mag maximaal 20 headers hebben, namen tot 128 tekens, waarden tot 2.048 tekens, in totaal 8.192 tekens. Een webhook met headers moet HTTPS gebruiken; gewone HTTP wordt alleen geaccepteerd voor `localhost`, `127.0.0.1` en `::1` wanneer privébestemmingen zijn toegestaan.
 
-De REST API en MCP geven nooit headerwaarden of de secret terug; ze melden `headerNames` en `hasSecret`. Het dialoogvenster toont de waarden alleen aan de rol **Beheerder** en rollen met **Bewerken** op **API en webhooks**, met de secret gemaskeerd tot je op het oogpictogram klikt. Een API- of MCP-update die `headers` weglaat, behoudt de opgeslagen waarden; `null` wist ze.
+De REST API en MCP geven nooit headerwaarden of het ondertekeningsgeheim terug; ze melden `headerNames` en `hasSecret`. Het dialoogvenster toont de waarden alleen aan de rol **Beheerder** en rollen met **Bewerken** op **API en webhooks**, met het ondertekeningsgeheim gemaskeerd tot je op het oogpictogram klikt. Een API- of MCP-update die `headers` weglaat, behoudt de opgeslagen waarden; `null` wist ze.
 
 **Een bodysjabloon** vervangt de standaardenvelop voor endpoints die een vaste structuur verwachten. Schrijf een JSON-document met plaatshouders:
 
@@ -150,13 +150,13 @@ Plaatshouders zijn `{{event}}`, `{{id}}`, `{{timestamp}}`, `{{companyId}}`, `{{a
 
 Het sjabloon mag maximaal 8.192 tekens lang zijn, moet een JSON-object opleveren en wordt bij het opslaan gecontroleerd. Een bezorging waarvan het sjabloon niet kan worden gerenderd, of waarvan de gerenderde body meer dan 131.072 tekens bevat, wordt als mislukt vastgelegd zonder te worden verstuurd en wordt niet opnieuw geprobeerd. De handtekening wordt berekend over de body die daadwerkelijk is verstuurd, dus controleer hem tegen de gerenderde body.
 
-**Een secret of een sjabloon verwijderen.** Het dialoogvenster weigert het opslaan van een leeg veld **Ondertekeningsgeheim** of **Bodysjabloon** zodra dat is ingesteld. Werk de webhook bij via `manage_webhooks` of `PATCH /api/v1/webhooks/{id}` met `secret: null` of `bodyTemplate: null`, of verwijder hem en maak hem opnieuw aan.
+**Een ondertekeningsgeheim of een sjabloon verwijderen.** Het dialoogvenster weigert het opslaan van een leeg veld **Ondertekeningsgeheim** of **Bodysjabloon** zodra dat is ingesteld. Werk de webhook bij via `manage_webhooks` of `PATCH /api/v1/webhooks/{id}` met `secret: null` of `bodyTemplate: null`, of verwijder hem en maak hem opnieuw aan.
 
 Bezorgingen worden vastgelegd met de gebeurtenispayload, niet met de gerenderde body, dus **Details van gebeurtenis** toont de gebeurtenis die afging in plaats van de exacte verstuurde bytes.
 
 ## Hoe stuur ik naar Slack, Discord of n8n? [#how-do-i-send-to-slack-discord-or-n8n]
 
-Elk recept geeft de URL, aangepaste headers en het bodysjabloon om in te vullen na een klik op [Nieuwe webhook](app:settings/webhooks?focus=add) in Webhooks. Stel in elk geval een secret in; een ontvanger die hem niet kan controleren, negeert de header.
+Elk recept geeft de URL, aangepaste headers en het bodysjabloon om in te vullen na een klik op [Nieuwe webhook](app:settings/webhooks?focus=add) in Webhooks. Stel in elk geval een ondertekeningsgeheim in; een ontvanger die het niet kan controleren, negeert de header.
 
 ### Claude Code-routines [#claude-code-routines]
 
@@ -256,7 +256,7 @@ Klik op een rij om **Details van gebeurtenis** te openen: de status (**In afwach
 
 ## Hoe verstuur ik een bezorging opnieuw? [#how-do-i-resend-a-delivery]
 
-Om opnieuw te versturen, klik je bovenaan **Details van gebeurtenis** op **Opnieuw versturen**. De knop verschijnt zodra de bezorging **Bezorgd** of **Mislukt** is, voor rollen met **Aanmaken** op **API en webhooks**; gebruik via MCP `manage_webhooks` met `action: "resend_delivery"` en het bezorg-id, en via REST `POST /api/v1/webhooks/{id}/deliveries/{deliveryId}/resend`. Opnieuw versturen maakt een nieuw bezorgingsrecord met de huidige URL, secret, headers en het sjabloon van de webhook; het origineel blijft ongewijzigd. Een berichtgebeurtenis wordt opnieuw verstuurd vanuit zijn opgeslagen gebeurtenis. Een recordgebeurtenis wordt opnieuw gelezen met de huidige toegang van de webhookeigenaar, alleen die eigenaar of een beheerder kan hem opnieuw versturen, en het opnieuw versturen wordt geweigerd als de recordbronnen van de webhook zijn gewijzigd sinds de oorspronkelijke bezorging. De webhook moet nog bestaan, ingeschakeld zijn en op de gebeurtenis geabonneerd zijn; bezorgingen van uitgefaseerde typespecifieke gebeurtenissen kunnen niet opnieuw worden verstuurd. De pagina's Webhooks en Webhooklog tonen zo'n gebeurtenis met **(verouderd)**, bijvoorbeeld **Contactpersoon aangemaakt (verouderd)**.
+Om opnieuw te versturen, klik je bovenaan **Details van gebeurtenis** op **Opnieuw versturen**. De knop verschijnt zodra de bezorging **Bezorgd** of **Mislukt** is, voor rollen met **Aanmaken** op **API en webhooks**; gebruik via MCP `manage_webhooks` met `action: "resend_delivery"` en het bezorg-id, en via REST `POST /api/v1/webhooks/{id}/deliveries/{deliveryId}/resend`. Opnieuw versturen maakt een nieuw bezorgingsrecord met de huidige URL, het ondertekeningsgeheim, de headers en het sjabloon van de webhook; het origineel blijft ongewijzigd. Een berichtgebeurtenis wordt opnieuw verstuurd vanuit zijn opgeslagen gebeurtenis. Een recordgebeurtenis wordt opnieuw gelezen met de huidige toegang van de webhookeigenaar, alleen die eigenaar of een beheerder kan hem opnieuw versturen, en het opnieuw versturen wordt geweigerd als de recordbronnen van de webhook zijn gewijzigd sinds de oorspronkelijke bezorging. De webhook moet nog bestaan, ingeschakeld zijn en op de gebeurtenis geabonneerd zijn; bezorgingen van uitgefaseerde typespecifieke gebeurtenissen kunnen niet opnieuw worden verstuurd. De pagina's Webhooks en Webhooklog tonen zo'n gebeurtenis met **(verouderd)**, bijvoorbeeld **Contactpersoon aangemaakt (verouderd)**.
 
 ## Zijn bezorgingen geordend, en komen ze in de juiste volgorde aan? [#are-deliveries-ordered]
 
@@ -281,7 +281,7 @@ De waarde van een veld van het type Opgemaakte tekst is in payloads een `richTex
 
 ## Welke gebeurtenissen bestaan er? [#which-events-exist]
 
-Een webhook kan zich abonneren op [[derived.webhooks.events.total]] gebeurtenissen: [[derived.webhooks.events.records]] recordgebeurtenissen, [[derived.webhooks.events.messaging]] berichtgebeurtenissen en [[derived.webhooks.events.other]] gebeurtenissen van formulieren, boekingspagina's, inkomende webhooks en automatiseringsregels. Selecteer voor een CRM-webhook **Record aangemaakt**, **Record bijgewerkt**, **Record naar prullenbak verplaatst**, **Record hersteld** of **Record definitief verwijderd** (`record.created`, `record.updated`, `record.deleted`, `record.restored`, `record.deletedPermanently`) en stel zijn [recordbron](#record-event-sources) in; dit geldt ook voor lijsten die je zelf hebt gemaakt. Alle gebruiken de [standaardenvelop](#what-does-the-payload-look-like). Routines kunnen door dezelfde gebeurtenissen worden geactiveerd, behalve **Record definitief verwijderd** (`record.deletedPermanently`), **E-mail verwijderd** (`messaging.email.deleted`) en **Chat verwijderd** (`messaging.chat.deleted`); **Bericht verwijderd** (`messaging.message.deleted`) activeert wel routines. Zie [Routines](/docs/app-routines#how-do-event-triggers-work).
+Een webhook kan zich abonneren op [[derived.webhooks.events.total]] gebeurtenissen: [[derived.webhooks.events.records]] recordgebeurtenissen, [[derived.webhooks.events.messaging]] berichtgebeurtenissen en [[derived.webhooks.events.other]] gebeurtenissen van formulieren, boekingspagina's, inkomende webhooks en automatiseringen. Selecteer voor een CRM-webhook **Record aangemaakt**, **Record bijgewerkt**, **Record naar prullenbak verplaatst**, **Record hersteld** of **Record definitief verwijderd** (`record.created`, `record.updated`, `record.deleted`, `record.restored`, `record.deletedPermanently`) en stel zijn [recordbron](#record-event-sources) in; dit geldt ook voor lijsten die je zelf hebt gemaakt. Alle gebruiken de [standaardenvelop](#what-does-the-payload-look-like). Routines kunnen door dezelfde gebeurtenissen worden geactiveerd, behalve **Record definitief verwijderd** (`record.deletedPermanently`), **E-mail verwijderd** (`messaging.email.deleted`) en **Chat verwijderd** (`messaging.chat.deleted`); **Bericht verwijderd** (`messaging.message.deleted`) activeert wel routines. Zie [Routines](/docs/app-routines#how-do-event-triggers-work).
 
 ### Recordgebeurtenissen [#record-events]
 
@@ -331,18 +331,18 @@ Berichtgebeurtenissen gaan af bij inkomende provideractiviteit op gekoppelde acc
 | `messaging.calendar_event.changed` | Een agenda-afspraak verandert |
 | `messaging.relation.created` | Een nieuwe providerrelatie wordt aangemaakt |
 
-### Gebeurtenissen van formulieren, boekingspagina's, inkomende webhooks en automatiseringsregels [#other-events]
+### Gebeurtenissen van formulieren, boekingspagina's, inkomende webhooks en automatiseringen [#other-events]
 
-Deze gebeurtenissen gebruiken de [standaardenvelop](#what-does-the-payload-look-like). Customermates bewaart er een alleen zolang een webhook erop is geabonneerd of een automatiseringsregel hem gebruikt, en routines kunnen er niet door worden gestart.
+Deze gebeurtenissen gebruiken de [standaardenvelop](#what-does-the-payload-look-like). Customermates bewaart er een alleen zolang een webhook erop is geabonneerd of een automatisering hem gebruikt, en routines kunnen er niet door worden gestart.
 
 | Gebeurtenis | Wanneer hij afgaat | `data` |
 | --- | --- | --- |
 | `form.submitted` | Een openbaar formulier of boekingspagina ontvangt een inzending | `source`, `formId`, `formName`, `typeId`, `submissionId`, `outcome`, `recordId`, `personRecordId` en de `answers` per veldlabel |
 | `webhook.received` | Een [inkomende webhook](#incoming-webhooks) maakt een record aan of werkt het bij | `webhookId`, `webhookName`, `typeId`, `deliveryId`, `outcome` en `recordId` |
 | `booking.changed` | Een boeking via een boekingspagina wordt geannuleerd of verplaatst | `bookingId`, `bookingLinkId`, `bookingLinkName`, `change` (`cancelled` of `rescheduled`), `by` (`invitee` of `host`), `typeId`, `recordId`, `personRecordId`, `hostUserId` en de `answers`: de `name` en `email` van de bezoeker, `startsAt`, `endsAt` en `timeZone` (na een verplaatsing de nieuwe tijd), `previousStartsAt` na een verplaatsing, een `reason` als er een is opgegeven en de antwoorden van de bezoeker per veldlabel |
-| `automation.rule.fired` | Een automatiseringsregel met het effect **Een webhook aanroepen** gaat af | `ruleId`, `ruleName`, `runId`, `trigger`, `firedAt` en het `record` dat de regel startte |
+| `automation.rule.fired` | Een automatisering met de stap **Een webhook aanroepen** start | `ruleId`, `ruleName`, `runId`, `trigger`, `firedAt` en het `record` dat de automatisering startte |
 
-Bij alle behalve `automation.rule.fired` is `actorId` `null`. `automation.rule.fired` bereikt alleen de webhook die de regel noemt, en alleen als die webhook de gebeurtenis heeft geselecteerd; `actorId` is de eigenaar van de regel. Een aflevering wordt net als elke andere vastgelegd, met nieuwe pogingen en opnieuw verzenden.
+Bij alle behalve `automation.rule.fired` is `actorId` `null`. `automation.rule.fired` bereikt alleen de webhook die de automatisering noemt, en alleen als die webhook de gebeurtenis heeft geselecteerd; `actorId` is de eigenaar van de automatisering. Een bezorging ervan staat net als elke andere in het **Webhooklog**, met nieuwe pogingen en opnieuw versturen.
 
 ## Hoe ontvang ik gegevens uit andere tools met een inkomende webhook? [#incoming-webhooks]
 

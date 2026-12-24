@@ -111,7 +111,7 @@ Maak een webhook aan onder **Instellingen → Webhooks → Nieuwe webhook**, pla
 
 Dit zijn de details die ertoe doen als je erop bouwt:
 
-- **Handtekeningen.** Stel een geheime sleutel in en elke levering bevat een HMAC-SHA256-handtekening over de body van het verzoek, zodat de ontvanger vervalste aanroepen kan weigeren.
+- **Handtekeningen.** Stel een ondertekeningsgeheim in en elke levering bevat een HMAC-SHA256-handtekening over de body van het verzoek, zodat de ontvanger vervalste aanroepen kan weigeren.
 - **Nieuwe pogingen.** Time-outs, netwerkfouten, 5xx-antwoorden en 408, 425 en 429 worden automatisch opnieuw geprobeerd, tot in totaal 10 pogingen. Andere 4xx-antwoorden niet.
 - **Leveringslog.** **Instellingen → Webhooklog** toont elke levering met statuscode en payload, en je kunt er een opnieuw versturen.
 - **Eigen headers en bodysjablonen.** Met headers authenticeer je je bij de ontvanger. Een bodysjabloon vervangt de standaard JSON-envelop door de vorm die de ontvanger verwacht, met plaatsaanduidingen zoals `{{event}}` en `{{data.record.ref.recordId}}`.
