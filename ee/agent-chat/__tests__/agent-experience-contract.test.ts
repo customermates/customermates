@@ -190,7 +190,7 @@ describe("agent experience contract", () => {
         "Éléments d’interface disponibles vérifiés",
       ],
       it: [
-        "Dettagli dell’area di lavoro controllati",
+        "Dettagli dello spazio di lavoro controllati",
         "Documentazione consultata · webhook signatures",
         "Guida pertinente consultata",
         "Comandi disponibili controllati",
@@ -222,7 +222,7 @@ describe("agent experience contract", () => {
     });
     const expectedDoneLabels = {
       de: [
-        "Benutzerdefinierte Felder wurden geprüft",
+        "Felder wurden geprüft",
         "Dashboard-Widgets wurden geprüft",
         "Dashboard-Widget wurde erstellt · Private widget",
         "Dashboard-Widget wurde aktualisiert · Private widget",
@@ -230,7 +230,7 @@ describe("agent experience contract", () => {
         "Profil wurde aktualisiert",
       ],
       en: [
-        "Reviewed custom fields",
+        "Reviewed fields",
         "Reviewed dashboard widgets",
         "Created a dashboard widget · Private widget",
         "Updated a dashboard widget · Private widget",
@@ -238,7 +238,7 @@ describe("agent experience contract", () => {
         "Updated your profile",
       ],
       es: [
-        "Campos personalizados revisados",
+        "Campos revisados",
         "Widgets del panel revisados",
         "Widget del panel creado · Private widget",
         "Widget del panel actualizado · Private widget",
@@ -246,7 +246,7 @@ describe("agent experience contract", () => {
         "Perfil actualizado",
       ],
       fr: [
-        "Champs personnalisés vérifiés",
+        "Champs vérifiés",
         "Widgets du tableau de bord vérifiés",
         "Widget du tableau de bord créé · Private widget",
         "Widget du tableau de bord mis à jour · Private widget",
@@ -254,11 +254,11 @@ describe("agent experience contract", () => {
         "Profil mis à jour",
       ],
       it: [
-        "Campi personalizzati controllati",
+        "Campi controllati",
         "Widget della dashboard controllati",
         "Widget della dashboard creato · Private widget",
         "Widget della dashboard aggiornato · Private widget",
-        "Widget della dashboard rimosso",
+        "Widget della dashboard eliminato",
         "Profilo aggiornato",
       ],
     } as const;
@@ -393,10 +393,10 @@ describe("agent experience contract", () => {
         "Inviare una richiesta di collegamento a Ada Lovelace · Anteprima: Let's connect.",
         "Accettare la richiesta di collegamento di Grace Hopper",
         "Ritirare o rifiutare la richiesta di collegamento relativa a Linus Torvalds",
-        "Aggiungere Margaret Hamilton all'elenco Sales Navigator Priority Leads",
-        "Pubblicare un post dall'account collegato · Anteprima: We shipped it.",
-        "Ricondividere un post dall'account collegato",
-        "Commentare un post dall'account collegato · Anteprima: Congratulations!",
+        "Aggiungere Margaret Hamilton all’elenco Sales Navigator Priority Leads",
+        "Pubblicare un post dall’account collegato · Anteprima: We shipped it.",
+        "Ricondividere un post dall’account collegato",
+        "Commentare un post dall’account collegato · Anteprima: Congratulations!",
       ],
     } as const;
 
