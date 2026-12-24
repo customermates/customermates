@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { FormFooterActions } from "@/components/forms/form-footer-actions";
 import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
+import { useRouteRefreshHold } from "@/components/modal/use-route-refresh-hold";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { appLocaleFromLanguageTag, DEFAULT_LOCALE } from "@/i18n/locale-registry";
@@ -68,6 +69,7 @@ export const RecordImportDialog = observer(function RecordImportDialog({
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [format, setFormat] = useState<"json" | "xlsx">("json");
+  useRouteRefreshHold(fileName !== "");
   const [wizard] = useState(() =>
     model
       ? new XlsxImportWizardStore(

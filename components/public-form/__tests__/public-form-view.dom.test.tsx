@@ -19,6 +19,10 @@ vi.mock("@/core/errors/report-application-error", () => ({
   reportApplicationError: vi.fn(),
 }));
 
+import type { RootStore } from "@/core/stores/root.store";
+
+import { NavigationGuardController } from "@/core/stores/navigation-guard.controller";
+import { RootStoreContext } from "@/core/stores/root-store.provider";
 import { type AnswerField, coerceAnswers } from "@/features/records/record-value-coercion";
 
 import { PublicFormView } from "../public-form-view";
@@ -52,10 +56,12 @@ const FORM: PublicFormModel = {
 
 let container: HTMLDivElement;
 let root: Root;
+let navigationGuard: NavigationGuardController;
 
 async function renderView(props: Partial<Parameters<typeof PublicFormView>[0]> = {}) {
+  const view = createElement(PublicFormView, { form: FORM, token: "t", locale: "en", embedded: false, ...props });
   await act(async () => {
-    root.render(createElement(PublicFormView, { form: FORM, token: "t", locale: "en", embedded: false, ...props }));
+    root.render(createElement(RootStoreContext.Provider, { value: { navigationGuard } as RootStore }, view));
     await Promise.resolve();
   });
 }
@@ -69,6 +75,7 @@ beforeEach(() => {
     unobserve() {}
     disconnect() {}
   };
+  navigationGuard = new NavigationGuardController();
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
@@ -77,6 +84,49 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root.unmount());
   container.remove();
+});
+
+describe("a refresh of the page while a visitor fills in the form", () => {
+  const refreshed = () => {
+    const refresh = vi.fn();
+    act(() => navigationGuard.requestRouteRefreshWhenSafe(refresh));
+    return refresh.mock.calls.length > 0;
+  };
+
+  function enter(id: string, value: string) {
+    act(() => {
+      const input = container.querySelector<HTMLInputElement>(`#${id}`);
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, value);
+      input?.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+
+  it("goes through as long as nothing is typed", async () => {
+    await renderView({ demo: true });
+
+    expect(refreshed()).toBe(true);
+  });
+
+  it.each(["public-form-email", `public-form-field-${NAME_FIELD}`])("waits once %s is typed", async (id) => {
+    await renderView({ demo: true });
+    enter(id, "Vera Visitor");
+
+    expect(refreshed()).toBe(false);
+  });
+
+  it("leaves the thank-you on the page", async () => {
+    const onSubmit = () => Promise.resolve({ status: "submitted" as const, message: "Thank you", redirectUrl: null });
+    await renderView({ form: { ...FORM, consent: null }, onSubmit });
+    enter("public-form-email", "vera.visitor@synthetic.test");
+    enter(`public-form-field-${NAME_FIELD}`, "Vera Visitor");
+    await act(async () => {
+      container.querySelector("form")?.requestSubmit();
+      await Promise.resolve();
+    });
+
+    expect(container.querySelector("#public-form-sent-message")?.textContent).toBe("Thank you");
+    expect(refreshed()).toBe(false);
+  });
 });
 
 describe("PublicFormView page", () => {

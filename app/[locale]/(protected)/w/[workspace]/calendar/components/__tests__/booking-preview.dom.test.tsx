@@ -43,6 +43,7 @@ vi.mock("@/core/errors/report-application-error", () => ({
 
 import { BookingPreview } from "../booking/booking-preview";
 import { PublicBookingView } from "@/app/[locale]/(public)/book/[token]/public-booking-view";
+import { NavigationGuardController } from "@/core/stores/navigation-guard.controller";
 import { DEFAULT_WORKING_HOURS } from "@/ee/calendar/working-hours";
 
 import { READY_SETUP, bookingForm } from "./booking-fixtures";
@@ -197,9 +198,12 @@ describe("PublicBookingView on the live page", () => {
     return { startsAt, endsAt: new Date(Date.parse(startsAt) + 30 * 60_000).toISOString() };
   };
   const settle = () => act(() => new Promise<void>((resolve) => setTimeout(resolve, 0)));
+  let navigationGuard: NavigationGuardController;
 
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-11-10T09:00:00.000Z") });
+    navigationGuard = new NavigationGuardController();
+    harness.rootStore = { navigationGuard };
   });
 
   afterEach(() => {
@@ -398,6 +402,39 @@ describe("PublicBookingView on the live page", () => {
 
     expect(container.querySelector("[data-booking-confirmed]")).not.toBeNull();
     expect(container.querySelector("[data-booking-manage-link]")).toBeNull();
+  });
+
+  it("holds a refresh of the page from the chosen time to the confirmation", async () => {
+    const refreshed = () => {
+      const refresh = vi.fn();
+      act(() => navigationGuard.requestRouteRefreshWhenSafe(refresh));
+      return refresh.mock.calls.length > 0;
+    };
+    harness.readSlots.mockResolvedValue({ status: "available", timeZone: "UTC", slots: [slotIn(2)], nextFrom: null });
+    harness.submit.mockResolvedValue({
+      status: "booked",
+      startsAt: slotIn(2).startsAt,
+      endsAt: slotIn(2).endsAt,
+      conferenceUrl: null,
+      title: "Intro call",
+      hostName: "Test User",
+      manageUrl: null,
+      successMessage: null,
+    });
+    await renderLive();
+    expect(refreshed()).toBe(true);
+
+    act(() => slotButtons()[0].click());
+    expect(refreshed()).toBe(false);
+
+    enter(VISITOR);
+    act(() => container.querySelector<HTMLButtonElement>("[data-booking-back]")?.click());
+    expect(refreshed()).toBe(false);
+
+    act(() => slotButtons()[0].click());
+    await book();
+    expect(container.querySelector("[data-booking-confirmed]")).not.toBeNull();
+    expect(refreshed()).toBe(false);
   });
 
   describe("an amount a visitor types", () => {

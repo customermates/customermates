@@ -405,6 +405,7 @@ export class AgentChatStore extends BaseStore {
       isAwaitingAssistantResponse: computed,
       isContinuingAfterApproval: computed,
       hasPendingComposerUploads: computed,
+      hasUnsentMessage: computed,
       canApplyRouteReload: computed,
       canInterrupt: computed,
       hasPendingRouteReload: computed,
@@ -507,6 +508,16 @@ export class AgentChatStore extends BaseStore {
       this.streamStatus === "working" &&
       latestItem?.kind === "approval" &&
       latestItem.resolution !== null
+    );
+  }
+
+  get hasUnsentMessage() {
+    const latestItem = this.items.at(-1);
+    return Boolean(
+      this.composerDraft.trim() ||
+        this.queuedPrompt ||
+        (this.isWorking && !this.activeTurnAdmissionConfirmed) ||
+        (latestItem?.kind === "turn_error" && !latestItem.retry),
     );
   }
 

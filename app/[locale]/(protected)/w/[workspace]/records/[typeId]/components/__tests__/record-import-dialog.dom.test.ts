@@ -2,10 +2,11 @@ import { act, createElement, useState, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { IntlStore } from "@/core/stores/intl.store";
+import { NavigationGuardController } from "@/core/stores/navigation-guard.controller";
 import { model } from "@/features/data-transfer/import/xlsx/__tests__/xlsx-fixture";
 import { RecordExportSchema } from "@/features/data-transfer/record-transfer.schema";
 
-const harness = vi.hoisted(() => ({ intlStore: {} as unknown }));
+const harness = vi.hoisted(() => ({ intlStore: {} as unknown, navigationGuard: null as unknown }));
 
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn() } }));
@@ -14,7 +15,7 @@ vi.mock("@/core/errors/report-application-error", () => ({
   reportApplicationError: vi.fn(),
 }));
 vi.mock("@/core/stores/root-store.provider", () => ({
-  useRootStore: () => ({ intlStore: harness.intlStore, navigationGuard: {} }),
+  useRootStore: () => ({ intlStore: harness.intlStore, navigationGuard: harness.navigationGuard }),
 }));
 vi.mock("../../../actions", () => ({ importRecordsAction: (...args: unknown[]) => importMock(...args) }));
 vi.mock("../xlsx-import-ports", () => ({ xlsxImportPorts: () => ({}) }));
@@ -39,6 +40,7 @@ import { RecordImportDialog } from "../record-import-dialog";
 const typeId = "10000000-0000-4000-8000-000000000001";
 let root: Root;
 let container: HTMLElement;
+let navigationGuard: NavigationGuardController;
 const importMock = vi.hoisted(() => vi.fn());
 const onImported = vi.fn();
 function deferred<T>() {
@@ -120,6 +122,8 @@ beforeEach(() => {
   importMock.mockResolvedValue({ ok: true, data: { created: 1, updated: 0 } });
   onImported.mockReset();
   onImported.mockResolvedValue(undefined);
+  navigationGuard = new NavigationGuardController();
+  harness.navigationGuard = navigationGuard;
   container = window.document.createElement("div");
   window.document.body.append(container);
   root = createRoot(container);
@@ -162,6 +166,50 @@ describe("record import selection ownership", () => {
     expect(container.textContent).not.toContain("Earlier.json");
     expect(button("DataTransfer.recordImport.submit").disabled).toBe(true);
     expect(importMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("a refresh of the page during an import", () => {
+  it("waits until a running import is finished", async () => {
+    const refresh = vi.fn();
+    const running = deferred<{ ok: true; data: { created: number; updated: number } }>();
+    importMock.mockReturnValue(running.promise);
+    await select("Contacts.json", Promise.resolve(JSON.stringify(document("10000000-0000-4000-8000-000000000002"))));
+    act(() => button("DataTransfer.recordImport.submit").click());
+    act(() => navigationGuard.requestRouteRefreshWhenSafe(refresh));
+    expect(importMock).toHaveBeenCalledOnce();
+    expect(refresh).not.toHaveBeenCalled();
+
+    await act(async () => {
+      running.resolve({ ok: true, data: { created: 1, updated: 0 } });
+      await running.promise;
+    });
+    expect(refresh).toHaveBeenCalledOnce();
+  });
+
+  it("waits until the window with the columns of a table is closed", async () => {
+    const refresh = vi.fn();
+    act(() => root.unmount());
+    root = createRoot(container);
+    act(() =>
+      root.render(
+        createElement(RecordImportDialog, {
+          open: true,
+          onOpenChange: vi.fn(),
+          typeId,
+          schemaRevision: model.revision,
+          model,
+          onImported,
+        }),
+      ),
+    );
+    await selectTable("projects.csv", "Name\nAtlas");
+    await advance();
+    act(() => navigationGuard.requestRouteRefreshWhenSafe(refresh));
+    expect(refresh).not.toHaveBeenCalled();
+
+    act(() => button("Close").click());
+    expect(refresh).toHaveBeenCalledOnce();
   });
 });
 

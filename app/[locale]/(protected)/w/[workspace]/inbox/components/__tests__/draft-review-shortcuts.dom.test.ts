@@ -1,5 +1,15 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { act, createElement } from "react";
+import { createRoot } from "react-dom/client";
+import { observable, runInAction } from "mobx";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
+const harness = vi.hoisted(() => ({ rootStore: {} as Record<string, unknown> }));
+vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
+vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => harness.rootStore }));
+vi.mock("@/components/modal/app-modal", () => ({ AppModal: () => null, AppModalTitle: () => null }));
+
+import { NavigationGuardController } from "@/core/stores/navigation-guard.controller";
+import { DraftReviewDeck } from "../draft-review-deck";
 import { deckShortcutAllowed } from "../draft-review-shortcuts";
 
 function mount(html: string) {
@@ -73,5 +83,24 @@ describe("draft review keyboard shortcuts", () => {
 
     expect(deckShortcutAllowed(press(document.querySelector("#page")))).toBe(false);
     expect(deckShortcutAllowed(press(null))).toBe(false);
+  });
+});
+
+describe("a refresh of the page during the draft review", () => {
+  it("waits until a changed draft is saved or given up", () => {
+    Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
+    const navigationGuard = new NavigationGuardController();
+    const draftReviewStore = observable({ isOpen: true, status: "ready", current: null, editDirty: true });
+    const refresh = vi.fn();
+    const root = createRoot(document.createElement("div"));
+    harness.rootStore = { navigationGuard, draftReviewStore };
+    act(() => root.render(createElement(DraftReviewDeck)));
+
+    act(() => navigationGuard.requestRouteRefreshWhenSafe(refresh));
+    expect(refresh).not.toHaveBeenCalled();
+
+    act(() => runInAction(() => void (draftReviewStore.editDirty = false)));
+    expect(refresh).toHaveBeenCalledOnce();
+    act(() => root.unmount());
   });
 });
