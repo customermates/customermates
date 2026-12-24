@@ -146,7 +146,7 @@ Creditgebruik: een dagelijks schema betekent 30 of 31 uitvoeringen per maand en 
 Hiervoor heb je de [gecombineerde inbox](/features/unified-inbox) nodig, die vanaf Pro beschikbaar is.
 
 <Steps>
-  <Step title="Koppel een mailbox">Koppel Gmail, Outlook of IMAP onder **Instellingen › Kanalen & agenda's**.</Step>
+  <Step title="Koppel een mailbox">Koppel Gmail, Outlook of IMAP onder **Instellingen › Koppelingen**.</Step>
   <Step title="Voeg de routine toe">Kies **Wanneer er iets verandert** en de gebeurtenis **E-mail ontvangen**. Kies **Bericht ontvangen** voor WhatsApp of LinkedIn.</Step>
   <Step title="Plak de instructie">Gebruik de tekst hieronder en sla op.</Step>
   <Step title="Bekijk de concepten">Zet in de inbox het filter **Concept** op **heeft er enkele**. Bewerk een concept en klik op **Concept versturen**, of gooi het weg.</Step>
@@ -164,9 +164,9 @@ Customermates stuurt een JSON-POST voor elk van de [[derived.webhooks.events.tot
 
 <Steps>
   <Step title="Voeg de trigger toe in n8n">Voeg een Webhook-node toe en kopieer de URL. Met de communitynode, versie 2 of hoger, maakt een Customermates Trigger-node het abonnement voor je aan wanneer je de workflow activeert, en kun je de volgende stap overslaan.</Step>
-  <Step title="Abonneer je in Customermates">Klik onder **Instellingen › Webhooks** op **Nieuwe webhook**, plak de URL, kies **Record aangemaakt**, kies **Deals** bij **Records uit** en stel een **Secret** in.</Step>
+  <Step title="Abonneer je in Customermates">Klik onder **Instellingen › Webhooks** op **Nieuwe webhook**, plak de URL, kies **Record aangemaakt**, kies **Deals** bij **Records uit** en stel een **Ondertekeningsgeheim** in.</Step>
   <Step title="Verifieer en ontdubbel">Controleer de header `X-Webhook-Signature`, een HMAC-SHA256 van de ruwe body. Leveringen kunnen in een andere volgorde of dubbel binnenkomen, dus ontdubbel op de `id` van de gebeurtenis.</Step>
-  <Step title="Lees de deal">Maak onder **Instellingen › API-sleutels & connectoren** een API-sleutel aan en bewaar hem in n8n als een Header Auth-credential met de naam `x-api-key`. Een HTTP Request-node roept daarna `POST /api/v1/records/read` aan met de `typeId` en `recordId` uit `data.record.ref`.</Step>
+  <Step title="Lees de deal">Maak onder **Instellingen › Koppelingen** een API-sleutel aan en bewaar hem in n8n als een Header Auth-credential met de naam `x-api-key`. Een HTTP Request-node roept daarna `POST /api/v1/records/read` aan met de `typeId` en `recordId` uit `data.record.ref`.</Step>
   <Step title="Post naar het kanaal">Gebruik de Slack-node van n8n, of een HTTP Request-node naar de inkomende webhook-URL van het kanaal, met de naam, de waarde en de eigenaar van de deal. Customermates heeft geen native Slack-integratie, dus n8n is de route.</Step>
   <Step title="Activeer de workflow">Wachttijden, schema's, logs en uitvoeringslimieten horen bij n8n. Customermates houdt de records en het leveringslog bij.</Step>
 </Steps>
@@ -182,7 +182,7 @@ Leveringen worden bij time-outs en serverfouten automatisch opnieuw geprobeerd, 
 De MCP-server geeft AI-clients zoals Claude of ChatGPT maximaal [[derived.mcp.tools.total]] tools op dezelfde data, in elk abonnement en bij zelf hosten. Je eigen AI-aanbieder factureert het modelgebruik. Dit is de route voor updates waar je in gewone taal om vraagt, zoals het uitwerken van een gesprek.
 
 <Steps>
-  <Step title="Koppel de client">Claude en ChatGPT koppelen via een eigen connector met OAuth, dus er is geen sleutel om te beheren. CLI- en editorclients gebruiken een API-sleutel uit **Instellingen › API-sleutels & connectoren**. De installatie per client staat in de [MCP-referentie](/docs/mcp).</Step>
+  <Step title="Koppel de client">Claude en ChatGPT koppelen via een eigen connector met OAuth, dus er is geen sleutel om te beheren. CLI- en editorclients gebruiken een API-sleutel uit **Instellingen › Koppelingen**. De installatie per client staat in de [MCP-referentie](/docs/mcp).</Step>
   <Step title="Beperk de tools">Voeg eventueel `?toolsets=records` toe aan de endpoint-URL, zodat de client alleen de recordtools plus `search` en `fetch` ziet.</Step>
   <Step title="Vraag om de update">Vertel de client wat er is gebeurd, bijvoorbeeld met de prompt hieronder. Hij zoekt de lijst- en veld-ID's op, vindt de deal, leest de huidige versie en schrijft de wijziging met `mutate_crm_record`.</Step>
   <Step title="Controleer het resultaat">Open de activiteitengeschiedenis van de deal. Wijzigingen via MCP tellen net als wijzigingen in de app: een geabonneerde webhook ontvangt een `record.updated`-gebeurtenis en gebeurtenisroutines kunnen erop triggeren.</Step>

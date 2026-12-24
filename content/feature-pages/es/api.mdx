@@ -15,7 +15,7 @@ sections:
   steps:
     items:
       - title: "Crea una clave"
-        description: "Abre Ajustes → Claves de API y conectores, pulsa Nueva clave de API, elige Clave de API estándar, ponle un nombre como ERP sync, production y copia la clave. Se muestra una sola vez."
+        description: "Abre Ajustes › Conexiones, pulsa Nueva clave de API, elige Clave de API estándar, ponle un nombre como ERP sync, production y copia la clave. Se muestra una sola vez."
       - title: "Lee el esquema"
         description: "Descarga /api/v1/openapi desde la dirección de tu espacio de trabajo e impórtalo en Postman, Insomnia o un generador de clientes."
       - title: "Consulta"
@@ -105,7 +105,7 @@ Las entregas no tienen un orden estricto. Dos actualizaciones del mismo contacto
 ## Cómo hacer tu primera llamada a la API
 
 <Steps>
-  <Step title="Crea una clave">Abre **Ajustes → Claves de API y conectores**, pulsa **Nueva clave de API**, elige **Clave de API estándar**, ponle un nombre como `ERP sync, production` y copia la clave. Se muestra una sola vez. La [guía de claves de API](/docs/api-keys) trata la caducidad y la rotación.</Step>
+  <Step title="Crea una clave">Abre **Ajustes › Conexiones**, pulsa **Nueva clave de API**, elige **Clave de API estándar**, ponle un nombre como `ERP sync, production` y copia la clave. Se muestra una sola vez. La [guía de claves de API](/docs/api-keys) trata la caducidad y la rotación.</Step>
   <Step title="Lee el esquema">Descarga `/api/v1/openapi` desde la dirección de tu espacio de trabajo e impórtalo en Postman, Insomnia o un generador de clientes. Después envía `POST /api/v1/model/discover` con `{"search":"deal"}` para obtener el `typeId` de tus oportunidades, y `POST /api/v1/model/read` con `{"typeIds":["<deal-type-id>"]}` para ver sus campos, las opciones de etapa y la `revision` del esquema.</Step>
   <Step title="Consulta">Envía `POST /api/v1/records/query` con la cabecera `x-api-key` y un cuerpo como `{"typeId":"<deal-type-id>","filters":[{"fieldId":"system:updatedAt","operator":"inLastDays","value":{"kind":"decimal","value":"7","currency":null}}],"page":1,"pageSize":25}` para listar las oportunidades modificadas en la última semana.</Step>
   <Step title="Escribe">Mueve una oportunidad a otra etapa con `POST /api/v1/records/mutate` y `{"expectedRevision":<revision>,"idempotencyKey":"move-acme-to-demo","mutation":{"action":"update","ref":{"typeId":"<deal-type-id>","recordId":"<deal-id>"},"expectedVersion":<version>,"fields":[{"fieldId":"<stage-field-id>","value":{"kind":"select","value":"<option-id>"}}]}}`. Si tu usuario puede hacerlo en la app, la clave puede hacerlo por la API.</Step>

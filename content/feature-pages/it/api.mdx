@@ -15,7 +15,7 @@ sections:
   steps:
     items:
       - title: "Crea una chiave"
-        description: "Apri Impostazioni → Chiavi API e connettori, premi Nuova chiave API, scegli Chiave API standard, dalle un nome come ERP sync, produzione e copia la chiave. Viene mostrata una sola volta."
+        description: "Apri Impostazioni → Connessioni, premi Nuova chiave API, scegli Chiave API standard, dalle un nome come ERP sync, produzione e copia la chiave. Viene mostrata una sola volta."
       - title: "Leggi lo schema"
         description: "Scarica /api/v1/openapi dall’indirizzo del tuo workspace e importalo in Postman, Insomnia o in un generatore di client."
       - title: "Interroga"
@@ -105,7 +105,7 @@ Le consegne non sono rigorosamente ordinate. Due aggiornamenti dello stesso cont
 ## Come fare la tua prima chiamata API
 
 <Steps>
-  <Step title="Crea una chiave">Apri **Impostazioni → Chiavi API e connettori**, premi **Nuova chiave API**, scegli **Chiave API standard**, dalle un nome come `ERP sync, produzione` e copia la chiave. Viene mostrata una sola volta. La [guida alle chiavi API](/docs/api-keys) tratta scadenza e rotazione.</Step>
+  <Step title="Crea una chiave">Apri **Impostazioni → Connessioni**, premi **Nuova chiave API**, scegli **Chiave API standard**, dalle un nome come `ERP sync, produzione` e copia la chiave. Viene mostrata una sola volta. La [guida alle chiavi API](/docs/api-keys) tratta scadenza e rotazione.</Step>
   <Step title="Leggi lo schema">Scarica `/api/v1/openapi` dall’indirizzo del tuo workspace e importalo in Postman, Insomnia o in un generatore di client. Poi invia `POST /api/v1/model/discover` con `{"search":"deal"}` per ottenere il `typeId` delle tue trattative, e `POST /api/v1/model/read` con `{"typeIds":["<deal-type-id>"]}` per vederne i campi, le opzioni della fase e la `revision` dello schema.</Step>
   <Step title="Interroga">Invia `POST /api/v1/records/query` con l’intestazione `x-api-key` e un corpo come `{"typeId":"<deal-type-id>","filters":[{"fieldId":"system:updatedAt","operator":"inLastDays","value":{"kind":"decimal","value":"7","currency":null}}],"page":1,"pageSize":25}` per elencare le trattative modificate nell’ultima settimana.</Step>
   <Step title="Scrivi">Sposta una trattativa in un’altra fase con `POST /api/v1/records/mutate` e `{"expectedRevision":<revision>,"idempotencyKey":"move-acme-to-demo","mutation":{"action":"update","ref":{"typeId":"<deal-type-id>","recordId":"<deal-id>"},"expectedVersion":<version>,"fields":[{"fieldId":"<stage-field-id>","value":{"kind":"select","value":"<option-id>"}}]}}`. Se il tuo utente può farlo nell’app, la chiave può farlo tramite l’API.</Step>

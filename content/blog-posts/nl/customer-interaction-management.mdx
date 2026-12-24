@@ -132,7 +132,7 @@ Veel bedrijven combineren twee rijen. De koppeling telt zwaarder dan het merk: e
 
 Het bureau heeft twee oprichters, twee projectleiders en een salesleider. Klanten schrijven per e-mail, WhatsApp en LinkedIn. De opzet hieronder draait in Customermates Cloud op het Pro-abonnement, omdat de [gezamenlijke inbox](/features/unified-inbox) Pro of hoger vraagt; Starter heeft geen inbox. Het draait in deze opzet om opvolging: klantgesprekken staan op het klantrecord als de contactgegevens overeenkomen of je ze koppelt, Mate of je eigen AI-agent schrijft het antwoord als concept, en jij leest na en verstuurt, zodat je alles kunt beantwoorden wat een klant schreef.
 
-**Kanalen.** Iedereen koppelt het eigen account onder **Instellingen › Kanalen & agenda's**. De inbox neemt Gmail, Outlook of IMAP voor e-mail, plus LinkedIn, WhatsApp, Instagram en Telegram. Pro bevat [[commercial.entitlement.pro.includedAccountsPerUser]] gekoppeld account per gebruiker, dus het bureau verdeelt ze: de twee projectleiders en één oprichter koppelen hun mailbox, de andere oprichter koppelt het WhatsApp-nummer dat klanten gebruiken en de salesleider koppelt LinkedIn. Wie tegelijk een mailbox en een berichtenaccount nodig heeft, heeft Business nodig, met [[commercial.entitlement.business.includedAccountsPerUser]] per gebruiker. Een nieuw kanaal is privé voor de eigenaar. Een afzonderlijk gesprek kun je met het team delen via **Gespreksinstellingen**; een heel account met iedereen delen vraagt Business.
+**Kanalen.** Iedereen koppelt het eigen account onder **Instellingen › Koppelingen**. De inbox neemt Gmail, Outlook of IMAP voor e-mail, plus LinkedIn, WhatsApp, Instagram en Telegram. Pro bevat [[commercial.entitlement.pro.includedAccountsPerUser]] gekoppeld account per gebruiker, dus het bureau verdeelt ze: de twee projectleiders en één oprichter koppelen hun mailbox, de andere oprichter koppelt het WhatsApp-nummer dat klanten gebruiken en de salesleider koppelt LinkedIn. Wie tegelijk een mailbox en een berichtenaccount nodig heeft, heeft Business nodig, met [[commercial.entitlement.business.includedAccountsPerUser]] per gebruiker. Een nieuw kanaal is privé voor de eigenaar. Een afzonderlijk gesprek kun je met het team delen via **Gespreksinstellingen**; een heel account met iedereen delen vraagt Business.
 
 **Koppelen.** In **Gespreksinstellingen** wordt elke deelnemer aan een contactpersoon gekoppeld of als nieuwe aangemaakt. Het adres of de handle wordt dan aan de contactpersoon toegevoegd, zodat elk later gesprek met die persoon op dezelfde contactpersoon terechtkomt. Het blok **Contactgegevens** van de contactpersoon heeft een link die in de inbox alle gesprekken met die contactpersoon opent. Contactpersonen zijn gekoppeld aan organisaties en deals, dus de projectleider ziet de deal en de toegewezen gebruikers op hetzelfde record. De basis van het recordmodel staat op de pagina over [relatiebeheer](/features/contact-management).
 
@@ -142,16 +142,16 @@ Het bureau heeft twee oprichters, twee projectleiders en een salesleider. Klante
 
 | Weergave | Filters | Antwoordt op |
 | --- | --- | --- |
-| Wacht op ons | Toestand is Open, Laatste bericht is Ontvangen, Datum laatste bericht ouder dan 2 dagen | Wacht er iets op ons? |
+| Wacht op ons | Status is Open, Laatste bericht is Ontvangen, Datum laatste bericht ouder dan 2 dagen | Wacht er iets op ons? |
 | Niet-gekoppelde personen | Deelnemers niet volledig gekoppeld | Welke gesprekken staan nog niet op een klantrecord? |
 
-**Eén routine (alleen Customermates Cloud, gebruikt gehoste AI-tegoeden).** Een routine laat Mate, de assistent in de app, draaien op een schema of bij een gebeurtenis. De salesleider maakt er een met de gebeurtenis "e-mail ontvangen" en deze opdracht:
+**Eén routine (alleen Customermates Cloud, gebruikt gehoste AI-credits).** Een routine laat Mate, de assistent in de app, draaien op een schema of bij een gebeurtenis. De salesleider maakt er een met de gebeurtenis "e-mail ontvangen" en deze opdracht:
 
 > Als er een nieuwe e-mail binnenkomt van een contactpersoon die aan een openstaande deal is gekoppeld, lees dan het gesprek en de deal en sla een antwoord op als concept in het gesprek. Verstuur niets. Voeg één regel toe aan de dealnotities met een samenvatting van wat de klant vroeg.
 
 De opdracht zegt bewust "concept". Mate kan berichten versturen zonder nieuwe goedkeuring als het daarom wordt gevraagd, en een routine draait als haar eigenaar met de kanalen van die eigenaar, dus hij ziet alleen e-mails die op de eigen of gedeelde kanalen van de salesleider binnenkomen. Routines hebben ook limieten voor runs en tegoeden, en e-mails die binnenkomen terwijl een run bezig is of na de limiet per uur starten geen run, dus de routine helpt maar vervangt de weekcheck niet. De [documentatie over routines](/docs/app-routines) noemt de limieten.
 
-**Wat het kost.** Vijf gebruikers op Pro komen op [[commercial.price.pro.monthly.seats.5]] per maand; op Business, met gedeelde accounts en meer gekoppelde accounts, op [[commercial.price.business.monthly.seats.5]]. Beide bevatten maandelijkse gehoste AI-tegoeden per actieve gebruiker, zie [prijzen](/pricing). Facturering is maandelijks.
+**Wat het kost.** Vijf gebruikers op Pro komen op [[commercial.price.pro.monthly.seats.5]] per maand; op Business, met gedeelde accounts en meer gekoppelde accounts, op [[commercial.price.business.monthly.seats.5]]. Beide bevatten maandelijkse gehoste AI-credits per actieve gebruiker, zie [prijzen](/pricing). Facturering is maandelijks.
 
 Heb je liever je eigen AI-client, dan kunnen Claude, ChatGPT en andere MCP-clients via de [MCP-server](/docs/mcp) gesprekken lezen, concepten opslaan en records bijwerken. De MCP-server dwingt geen bevestiging af vóór het versturen; of de client eerst vraagt, hangt van de client af.
 
@@ -220,7 +220,7 @@ De meesten gebruiken een CRM met een inbox die hun e-mail- en berichtenaccounts 
 </FaqItem>
 
 <FaqItem question="Kan AI klantinteracties afhandelen?">
-AI kan een gesprek lezen, samenvatten en een antwoord als concept opstellen. Houd bij klantgesprekken een persoon die het concept nakijkt en op verzenden drukt, tenzij het om een routinezaak gaat. In Customermates Cloud schrijft Mate antwoorden als concept en draait routines met gehoste AI-tegoeden; externe AI-clients koppelen via MCP.
+AI kan een gesprek lezen, samenvatten en een antwoord als concept opstellen. Houd bij klantgesprekken een persoon die het concept nakijkt en op verzenden drukt, tenzij het om een routinezaak gaat. In Customermates Cloud schrijft Mate antwoorden als concept en draait routines met gehoste AI-credits; externe AI-clients koppelen via MCP.
 </FaqItem>
 </Faq>
 

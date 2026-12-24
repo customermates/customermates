@@ -86,7 +86,7 @@ Dla firmy doradczej, agencji albo założyciela, który dostaje kilkadziesiąt z
 ## Jak leady trafiają do Customermates
 
 - **Ręcznie.** **Utwórz: Kontakt** na liście kontaktów, kilka pól, gotowe.
-- **Z rozmowy (Pro i wyższe).** Gdy nieznany adres pisze na Twoją podłączoną skrzynkę odbiorczą, otwórz **Ustawienia wątku**, kliknij **Powiąż** obok osoby i wybierz **Utwórz „…”**. Każda późniejsza wiadomość z tego adresu pojawia się przy nowym kontakcie. Zobacz [wspólną skrzynkę odbiorczą](/features/unified-inbox).
+- **Z rozmowy (Pro i wyższe).** Gdy nieznany adres pisze na Twoją podłączoną skrzynkę odbiorczą, otwórz **Ustawienia rozmowy**, kliknij **Powiąż** obok osoby i wybierz **Utwórz „…”**. Każda późniejsza wiadomość z tego adresu pojawia się przy nowym kontakcie. Zobacz [wspólną skrzynkę odbiorczą](/features/unified-inbox).
 - **Z arkusza.** Zapisz listę jako skoroszyt .xlsx i użyj **Więcej działań › Dodaj z pliku**. Najpierw importuj organizacje, potem kontakty. Lista leadów kupiona od zewnętrznej agencji lead generation albo zbudowana przez nią trafia tą samą drogą.
 - **Z formularza na stronie, którego już używasz.** Twoje narzędzie do formularzy albo osobny [workflow n8n](/features/workflow-automation) wywołuje REST API i tworzy kontakt z wartością źródła. Customermates ma też własne publiczne formularze z linkiem lub kodem do osadzenia, które od razu tworzą rekord.
 - **Z Twojego klienta AI.** Claude, ChatGPT lub inny klient MCP może tworzyć kontakty z wklejonej stopki e-maila albo listy z wydarzenia, korzystając z [[derived.mcp.tools.total]] dostępnych narzędzi.
@@ -105,7 +105,7 @@ Nadaj każdemu etapowi szansy sprzedaży wagę, na przykład 10, 20, 40, 60 i 80
 
 Na pulpicie wykres z kontaktami pogrupowanymi według pola **Źródło** pokazuje, ile leadów przyniósł każdy kanał. Ten sam wykres dla szans sprzedaży, z polem Źródło przy szansach sprzedaży i sumą pola **Wartość**, pokazuje, które kanały przynoszą pieniądze. Wykres **Lejek** pokazuje bieżące rekordy według etapu z konwersją między krokami; konwersja w czasie nie jest śledzona, więc wyeksportuj listę do Excela, jeśli jej potrzebujesz.
 
-Żeby śledzić leady w innych systemach na bieżąco, webhooki uruchamiają się na `record.created` i `record.updated` dla list Kontakty i Szanse sprzedaży, wśród [[derived.webhooks.events.total]] zdarzeń. Powiadomienie na Slacku o nowym leadzie wysyłasz przez n8n albo własny punkt końcowy; nie ma natywnej integracji ze Slackiem. Każda zmiana leada trafia do jego historii, którą mogą zobaczyć role z prawem odczytu zasobu **Dziennik aktywności**.
+Żeby śledzić leady w innych systemach na bieżąco, webhooki uruchamiają się na `record.created` i `record.updated` dla list Kontakty i Szanse sprzedaży, wśród [[derived.webhooks.events.total]] zdarzeń. Powiadomienie na Slacku o nowym leadzie wysyłasz przez n8n albo własny punkt końcowy; nie ma natywnej integracji ze Slackiem. Każda zmiana leada trafia do jego historii, którą mogą zobaczyć role z prawem odczytu zasobu **Dziennik audytu**.
 
 ## Mate i rutyny przy nowych leadach (Customermates Cloud)
 

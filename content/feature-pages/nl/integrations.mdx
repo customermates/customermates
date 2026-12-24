@@ -111,7 +111,7 @@ Maak een webhook aan onder **Instellingen → Webhooks → Nieuwe webhook**, pla
 
 Dit zijn de details die ertoe doen als je erop bouwt:
 
-- **Handtekeningen.** Stel een geheime sleutel in en elke levering bevat een HMAC-SHA256-handtekening over de body van het verzoek, zodat de ontvanger vervalste aanroepen kan weigeren.
+- **Handtekeningen.** Stel een ondertekeningsgeheim in en elke levering bevat een HMAC-SHA256-handtekening over de body van het verzoek, zodat de ontvanger vervalste aanroepen kan weigeren.
 - **Nieuwe pogingen.** Time-outs, netwerkfouten, 5xx-antwoorden en 408, 425 en 429 worden automatisch opnieuw geprobeerd, tot in totaal 10 pogingen. Andere 4xx-antwoorden niet.
 - **Leveringslog.** **Instellingen → Webhooklog** toont elke levering met statuscode en payload, en je kunt er een opnieuw versturen.
 - **Eigen headers en bodysjablonen.** Met headers authenticeer je je bij de ontvanger. Een bodysjabloon vervangt de standaard JSON-envelop door de vorm die de ontvanger verwacht, met plaatsaanduidingen zoals `{{event}}` en `{{data.record.ref.recordId}}`.
@@ -127,7 +127,7 @@ Een API-sleutel erft de rechten van de gebruiker die hem heeft aangemaakt. Er is
 
 ## MCP voor AI-clients
 
-MCP (Model Context Protocol) is een [open standaard om AI-toepassingen met externe systemen te verbinden](https://modelcontextprotocol.io/docs/getting-started/intro). Customermates draait één MCP-eindpunt op `/api/v1/mcp` met [[derived.mcp.tools.total]] tools. Claude en ChatGPT verbinden als aangepaste connector met OAuth-aanmelding, zoals beschreven in [Claude en ChatGPT koppelen](/docs/connect-custom-connector). Claude Code, Codex, Cursor en Gemini CLI verbinden met een API-sleutel.
+MCP (Model Context Protocol) is een [open standaard om AI-toepassingen met externe systemen te verbinden](https://modelcontextprotocol.io/docs/getting-started/intro). Customermates draait één MCP-eindpunt op `/api/v1/mcp` met [[derived.mcp.tools.total]] tools. Claude en ChatGPT verbinden als eigen connector met OAuth-aanmelding, zoals beschreven in [Claude en ChatGPT koppelen](/docs/connect-custom-connector). Claude Code, Codex, Cursor en Gemini CLI verbinden met een API-sleutel.
 
 De client en het model zijn van jou. Je AI-aanbieder rekent het gebruik van zijn eigen model af. Semantisch zoeken in de cloud via MCP kan nog steeds meetellen voor het gebruik van Mate; gewone CRM-recordaanroepen gebruiken het model van je client niet op de server van Customermates. Tools voor berichten, agenda en social media vereisen een Cloud-abonnement met inbox. De [MCP-referentie](/docs/mcp) somt elke tool op.
 

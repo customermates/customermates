@@ -17,7 +17,7 @@ sections:
       - title: "Añade la rutina"
         description: "Abre Rutinas, haz clic en Nueva automatización y llámala «Revisión del pipeline del lunes»."
       - title: "Define el disparador"
-        description: "Elige Según un horario y después Se repite: Cada semana, lunes, 08:00."
+        description: "Elige Según una programación y después Se repite: Cada semana, lunes, 08:00."
       - title: "Pega la instrucción"
         description: "Pega tu instrucción con los nombres de tus propias etapas y guarda."
       - title: "Pruébala una vez"
@@ -109,7 +109,7 @@ Los cambios de etapa muestran ambos caminos. Una rutina en **Registro actualizad
 
 Las rutinas existen solo en Customermates Cloud. Una rutina es un nombre, una instrucción de hasta 5.000 caracteres y un disparador. Cuando se activa el disparador, Mate inicia una conversación nueva con esa instrucción y trabaja por su cuenta, como propietario de la rutina: ve lo que ve el propietario y gasta los créditos del propietario. Los cambios que hace una rutina nunca activan otras rutinas, así que no pueden entrar en bucle. La [guía de rutinas](/docs/app-routines) cubre todas las opciones.
 
-- **Según un horario:** cada 15 o 30 minutos, cada hora, cada día, cada semana o cada mes. Mate también puede fijar un horario cron personalizado, por ejemplo los días laborables a las 09:00.
+- **Según una programación:** cada 15 o 30 minutos, cada hora, cada día, cada semana o cada mes. Mate también puede fijar un horario cron personalizado, por ejemplo los días laborables a las 09:00.
 - **Cuando algo cambia:** cualquier evento de registro en cualquier lista, desde contactos, organizaciones, oportunidades, servicios y tareas hasta tus propias listas, más los eventos de la bandeja de entrada salvo los emails y chats eliminados y las eliminaciones permanentes. **Campos modificados** limita un disparador de actualización a campos como la **Etapa** de la oportunidad, y **Filtros de registro** a registros como las oportunidades asignadas a ti.
 
 | Límite | Valor actual |
@@ -129,8 +129,8 @@ Las tareas no tienen fecha de vencimiento integrada. Una automatización sobre u
 
 <Steps>
   <Step title="Añade el campo de fecha">En **Modelo de datos**, añade a **Oportunidades** un campo de tipo **Fecha** llamado «Próximo contacto» y fíjalo en las oportunidades a las que quieras hacer seguimiento.</Step>
-  <Step title="Añade la rutina">Abre **Rutinas**, haz clic en **Nueva automatización** y llámala «Recordatorios de seguimiento».</Step>
-  <Step title="Define el disparador">Elige **Según un horario** y después **Se repite**: **Cada día**, 08:00. Para solo los días laborables, pide a Mate que fije un horario personalizado.</Step>
+  <Step title="Añade la rutina">Abre **Automatizaciones**, haz clic en **Nueva automatización** y llámala «Recordatorios de seguimiento».</Step>
+  <Step title="Define el disparador">Elige **Según una programación** y después **Se repite**: **Cada día**, 08:00. Para solo los días laborables, pide a Mate que fije un horario personalizado.</Step>
   <Step title="Pega la instrucción">Usa el texto de abajo con los nombres de tus propias etapas y guarda.</Step>
   <Step title="Pruébala una vez">Haz clic en **Probar disparador**. Es una ejecución real y crea tareas reales, así que revisa después la lista de tareas. **Detalles de la ejecución** muestra en nombre de quién actuó la ejecución y la parte de la asignación mensual que usó; el propietario también puede abrir la transcripción completa.</Step>
 </Steps>
@@ -148,7 +148,7 @@ Uso de créditos: un horario diario son 30 o 31 ejecuciones al mes y cada ejecuc
 Esto necesita la [bandeja de entrada unificada](/features/unified-inbox), que empieza en Pro.
 
 <Steps>
-  <Step title="Conecta un buzón">Conecta Gmail, Outlook o IMAP en **Ajustes › Canales y calendarios**.</Step>
+  <Step title="Conecta un buzón">Conecta Gmail, Outlook o IMAP en **Ajustes › Conexiones**.</Step>
   <Step title="Añade la rutina">Elige **Cuando algo cambia** y el evento **Correo recibido**. Para WhatsApp o LinkedIn, elige **Mensaje recibido**.</Step>
   <Step title="Pega la instrucción">Usa el texto de abajo y guarda.</Step>
   <Step title="Revisa los borradores">En la bandeja de entrada, pon el filtro **Borrador** en **tiene alguno**. Edita un borrador y haz clic en **Enviar el borrador**, o descártalo.</Step>
@@ -166,9 +166,9 @@ Customermates envía un POST JSON por cada uno de los [[derived.webhooks.events.
 
 <Steps>
   <Step title="Añade el disparador en n8n">Añade un nodo Webhook y copia su URL. Con el nodo de la comunidad, versión 2 o posterior, un nodo Customermates Trigger crea la suscripción por ti al activar el flujo de trabajo, y puedes saltarte el paso siguiente.</Step>
-  <Step title="Suscríbete en Customermates">En **Ajustes › Webhooks**, haz clic en **Nuevo webhook**, pega la URL, elige **Registro creado**, selecciona **Oportunidades** en **Registros de** y define un **Secreto**.</Step>
+  <Step title="Suscríbete en Customermates">En **Ajustes › Webhooks**, haz clic en **Nuevo webhook**, pega la URL, elige **Registro creado**, selecciona **Oportunidades** en **Registros de** y define un **Secreto de firma**.</Step>
   <Step title="Verifica y deduplica">Comprueba la cabecera `X-Webhook-Signature`, un HMAC-SHA256 del cuerpo sin procesar. Las entregas pueden llegar desordenadas o duplicadas, así que deduplica por el `id` del evento.</Step>
-  <Step title="Lee la oportunidad">Crea una clave de API en **Ajustes › Claves de API y conectores** y guárdala en n8n como una credencial Header Auth llamada `x-api-key`. Un nodo HTTP Request llama después a `POST /api/v1/records/read` con el `typeId` y el `recordId` de `data.record.ref`.</Step>
+  <Step title="Lee la oportunidad">Crea una clave de API en **Ajustes › Conexiones** y guárdala en n8n como una credencial Header Auth llamada `x-api-key`. Un nodo HTTP Request llama después a `POST /api/v1/records/read` con el `typeId` y el `recordId` de `data.record.ref`.</Step>
   <Step title="Publica en el canal">Usa el nodo Slack de n8n, o un nodo HTTP Request hacia la URL del webhook entrante del canal, con el nombre, el valor y el responsable de la oportunidad. Customermates no tiene una integración nativa con Slack, así que el camino es n8n.</Step>
   <Step title="Activa el flujo de trabajo">Las esperas, los horarios, los logs y los límites de ejecución pertenecen a n8n. Customermates conserva los registros y el registro de entregas.</Step>
 </Steps>
@@ -184,7 +184,7 @@ Las entregas se reintentan automáticamente ante timeouts y errores del servidor
 El servidor MCP da a clientes de IA como Claude o ChatGPT hasta [[derived.mcp.tools.total]] herramientas sobre los mismos datos, en todos los planes y también con autoalojamiento. Tu propio proveedor de IA factura el uso del modelo. Es el camino para las actualizaciones que pides en lenguaje natural, como redactar el resumen de una llamada.
 
 <Steps>
-  <Step title="Conecta el cliente">Claude y ChatGPT se conectan mediante un conector personalizado con OAuth, así que no hay ninguna clave que gestionar. Los clientes de CLI y de editor usan una clave de API de **Ajustes › Claves de API y conectores**. La configuración de cada cliente está en la [referencia de MCP](/docs/mcp).</Step>
+  <Step title="Conecta el cliente">Claude y ChatGPT se conectan mediante un conector personalizado con OAuth, así que no hay ninguna clave que gestionar. Los clientes de CLI y de editor usan una clave de API de **Ajustes › Conexiones**. La configuración de cada cliente está en la [referencia de MCP](/docs/mcp).</Step>
   <Step title="Acota las herramientas">Opcionalmente añade `?toolsets=records` a la URL del endpoint para que el cliente vea solo las herramientas de registros más `search` y `fetch`.</Step>
   <Step title="Pide la actualización">Cuéntale al cliente lo que ha pasado, por ejemplo con el prompt de abajo. Busca los ID de la lista y de los campos, encuentra la oportunidad, lee su versión actual y escribe el cambio con `mutate_crm_record`.</Step>
   <Step title="Comprueba el resultado">Abre el historial de actividad de la oportunidad. Los cambios mediante MCP cuentan como los cambios en la app: un webhook suscrito recibe un evento `record.updated`, y las rutinas por evento pueden dispararse con él.</Step>

@@ -99,7 +99,7 @@ Elle fonctionne sur toutes les formules Customermates et sur une installation au
 
 <Steps>
 <Step title="Créer une clé API">
-Dans Customermates, ouvrez **Paramètres › Clés API et connecteurs**, cliquez sur **Nouvelle clé API** et choisissez **Clé API standard**. La clé agit avec vos droits. Dans n8n, enregistrez-la comme identifiant Header Auth avec le nom d’en-tête `x-api-key`. Voir [Clés API](/docs/api-keys).
+Dans Customermates, ouvrez **Paramètres › Connexions**, cliquez sur **Nouvelle clé API** et choisissez **Clé API standard**. La clé agit avec vos droits. Dans n8n, enregistrez-la comme identifiant Header Auth avec le nom d’en-tête `x-api-key`. Voir [Clés API](/docs/api-keys).
 </Step>
 <Step title="Préparer les champs de l’affaire">
 Ouvrez Affaires dans **Modèle de données** et ajoutez une option « Appel réservé » et une option « Annulée » au champ **Étape**, qui est un champ **Choix unique**. Ajoutez un champ **Date et heure** « Réunion », un champ **Choix unique** « Source du lead » avec une option par type d’évènement, et un champ **Texte** « Réservation Calendly ». `POST /api/v1/model/discover` retrouve les identifiants de type des Contacts et des Affaires, et `POST /api/v1/model/read` renvoie la révision du schéma ainsi que les identifiants de champs, d’options et de relations que l’API attend. Ces identifiants restent valables quand quelqu’un renomme une liste ou un champ.
@@ -122,9 +122,9 @@ Customermates ne bloque pas un second contact avec la même adresse, car un mêm
 
 ### Voie 2 : le calendrier, à partir de Pro dans Customermates Cloud
 
-Si Calendly est réglé pour envoyer des **Calendar Invitations**, le calendrier Google ou Outlook de l’organisateur crée l’évènement et ajoute l’invité comme participant. Connectez ce même compte dans Customermates sous **Paramètres › Canaux et agendas** avec **Connecter un canal**, et le rendez-vous arrive sans aucun outil de workflow. Les évènements du calendrier apparaissent dans une [chronologie d’activité](/docs/app-dashboard), et sur la fiche d’un contact dont l’e-mail correspond à un participant. Customermates ne fait que lire le calendrier. Il ne réserve ni ne modifie jamais de rendez-vous.
+Si Calendly est réglé pour envoyer des **Calendar Invitations**, le calendrier Google ou Outlook de l’organisateur crée l’évènement et ajoute l’invité comme participant. Connectez ce même compte dans Customermates sous **Paramètres › Connexions** avec **Connecter un compte**, et le rendez-vous arrive sans aucun outil de workflow. Les évènements du calendrier apparaissent dans une [chronologie d’activité](/docs/app-dashboard), et sur la fiche d’un contact dont l’e-mail correspond à un participant. Customermates ne fait que lire le calendrier. Il ne réserve ni ne modifie jamais de rendez-vous.
 
-Pour transformer les réservations en enregistrements, une routine peut balayer le calendrier. Les routines ne s’exécutent que dans Customermates Cloud et utilisent les crédits IA hébergés du forfait mensuel de leur propriétaire. Choisissez **Selon un planning**, réglez **Répétition** sur **Toutes les heures**, et donnez-lui des instructions comme celles-ci :
+Pour transformer les réservations en enregistrements, une routine peut balayer le calendrier. Les routines ne s’exécutent que dans Customermates Cloud et utilisent les crédits IA hébergés du forfait mensuel de leur propriétaire. Choisissez **Selon une planification**, réglez **Répétition** sur **Toutes les heures**, et donnez-lui des instructions comme celles-ci :
 
 > Regardez mes évènements de calendrier qui commencent dans les 14 prochains jours. Pour chaque évènement avec un invité dont l’e-mail ne se termine pas par @ourfirm.com, trouvez le contact grâce à cet e-mail ou créez-en un avec le nom et l’e-mail de l’invité. Si ce contact n’a pas d’affaire à l’étape « Appel réservé », créez-en une nommée « [nom de l’invité], appel de découverte », réglez « Réunion » sur le début de l’évènement et assignez-la-moi. Copiez la description de l’évènement dans les notes de l’affaire. N’envoyez aucun e-mail ni message. Listez ce que vous avez créé.
 
