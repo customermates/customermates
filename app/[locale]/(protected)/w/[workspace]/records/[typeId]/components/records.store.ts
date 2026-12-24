@@ -63,7 +63,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
   private bulkRefreshRetryNeeded = false;
   private readonly selectionRows = new Map<string, RecordRow>();
   private bulkRequest: { signature: string; input: MutateRecordInput } | null = null;
-  private readonly movingRecords = new Set<string>();
+  private readonly movingRecords = new Map<string, Promise<void>>();
   private readonly boardRequests = new Map<string, { signature: string; input: MutateRecordInput }>();
   private readonly loaded = new WeakMap<
     GetResult<RecordRow>,
@@ -351,8 +351,13 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
       assignedUserIds?: string[];
     },
   ): Promise<RecordFieldSaveOutcome> => {
-    if (!this.canUpdateRecord(record) || this.movingRecords.has(record.id)) return { saved: false };
-    this.movingRecords.add(record.id);
+    if (!this.canUpdateRecord(record)) return { saved: false };
+    const running = this.movingRecords.get(record.id);
+    if (running) {
+      await running;
+      return this.updateRecord(this.items.find((item) => item.id === record.id) ?? record, changes);
+    }
+    const release = this.holdRecord(record.id);
     try {
       const result = await mutateRecordAction({
         expectedRevision: this.presentation.model.revision,
@@ -379,9 +384,17 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
       else await this.rootStore.recordWorkspaceStore.invalidate();
       return { saved: true };
     } finally {
-      this.movingRecords.delete(record.id);
+      release();
     }
   };
+  private holdRecord(recordId: string) {
+    let finish: () => void = () => undefined;
+    this.movingRecords.set(recordId, new Promise((resolve) => (finish = resolve)));
+    return () => {
+      this.movingRecords.delete(recordId);
+      finish();
+    };
+  }
   setBoardOperation = (operationId: string | null) => {
     this.pendingBoardOperation = operationId;
   };
@@ -446,7 +459,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
     const crossing = params.fromGroupKey !== params.toGroupKey;
     const manual = this.manualOrderActive;
     if (!crossing && !manual) return;
-    this.movingRecords.add(params.item.id);
+    const release = this.holdRecord(params.item.id);
     const snapshot = this.moveInGrouping(
       params.item.id,
       params.fromGroupKey,
@@ -499,7 +512,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
       } else if (result.data.status === "pending") this.setBoardOperation(result.data.operationId);
       else await this.rootStore.recordWorkspaceStore.invalidate();
     } finally {
-      this.movingRecords.delete(params.item.id);
+      release();
     }
   }
   resetLayout = async () => {

@@ -148,6 +148,102 @@ describe("inline record assignments", () => {
   });
 });
 
+describe("several saves in the same row", () => {
+  function savedRow(state: RecordsStore) {
+    const grouping = state.groupingResult;
+    const row = { version: item.version, sent: [] as unknown[], answers: [] as (() => void)[] };
+    mocks.getRecordPresentationAction.mockImplementation(async () => ({
+      ok: true,
+      data: { ...presentation, result: { items: [{ ...item, version: row.version }], grouping } },
+    }));
+    mocks.mutateRecordAction.mockImplementation(({ mutation }: { mutation: { expectedVersion: number } }) => {
+      row.sent.push(mutation);
+      return new Promise((resolve) => {
+        row.answers.push(() => {
+          if (mutation.expectedVersion !== row.version) {
+            resolve({ ok: false, error: { errors: ["This record changed."] }, failure: { kind: "conflict" } });
+            return;
+          }
+          row.version += 1;
+          resolve({ ok: true, data: { status: "completed", refs: [item.ref], schemaRevision: 1 } });
+        });
+      });
+    });
+    state.setItems({ items: [item], grouping });
+    return row;
+  }
+  const answer = async (row: ReturnType<typeof savedRow>, position: number) => {
+    await vi.waitFor(() => expect(row.answers).toHaveLength(position + 1));
+    row.answers[position]();
+  };
+  const stage = (key: string) => ({ kind: "select" as const, value: id(`deal.stage.${key}`) });
+
+  it("sends each choice after the one before, with the version that one left behind", async () => {
+    const state = store();
+    const row = savedRow(state);
+    const members = [randomUUID()];
+    const saves = [
+      state.updateRecordField(item, id("deal.stage"), stage("qualified")),
+      state.updateRecordAssignees(item, members),
+      state.updateRecordField(item, id("deal.name"), { kind: "text", value: "Renewal" }),
+    ];
+
+    await answer(row, 0);
+    await answer(row, 1);
+    await answer(row, 2);
+
+    expect(await Promise.all(saves)).toEqual([{ saved: true }, { saved: true }, { saved: true }]);
+    expect(row.sent).toEqual([
+      expect.objectContaining({
+        expectedVersion: 3,
+        fields: [{ fieldId: id("deal.stage"), value: stage("qualified") }],
+      }),
+      expect.objectContaining({ expectedVersion: 4, fields: [], assignedUserIds: members }),
+      expect.objectContaining({
+        expectedVersion: 5,
+        fields: [{ fieldId: id("deal.name"), value: { kind: "text", value: "Renewal" } }],
+      }),
+    ]);
+  });
+
+  it("saves a choice made on a card that is still being moved", async () => {
+    const state = store();
+    const row = savedRow(state);
+    const moving = state.moveItemBetweenGroups(params);
+    const saving = state.updateRecordAssignees(item, []);
+
+    await answer(row, 0);
+    await moving;
+    await answer(row, 1);
+
+    expect(await saving).toEqual({ saved: true });
+    expect(row.sent).toEqual([
+      expect.objectContaining({ expectedVersion: 3 }),
+      expect.objectContaining({ expectedVersion: 4, assignedUserIds: [] }),
+    ]);
+  });
+
+  it("saves the next choice when the one before is refused or gets no answer", async () => {
+    const state = store();
+    savedRow(state);
+    mocks.mutateRecordAction
+      .mockResolvedValueOnce({ ok: false, failure: { kind: "validation", issues: [{ message: "Not allowed." }] } })
+      .mockRejectedValueOnce(new Error("Connection lost"))
+      .mockResolvedValueOnce({ ok: true, data: { status: "completed", refs: [item.ref], schemaRevision: 1 } });
+    const outcomes = await Promise.allSettled([
+      state.updateRecordField(item, id("deal.stage"), stage("won")),
+      state.updateRecordField(item, id("deal.stage"), stage("lost")),
+      state.updateRecordField(item, id("deal.stage"), stage("qualified")),
+    ]);
+
+    expect(outcomes).toEqual([
+      { status: "fulfilled", value: { saved: false, invalid: ["Not allowed."] } },
+      { status: "rejected", reason: new Error("Connection lost") },
+      { status: "fulfilled", value: { saved: true } },
+    ]);
+  });
+});
+
 describe("generic board persistence", () => {
   it("constructs the inherited MobX store and preserves a bound generic mutation handler", async () => {
     const state = store();
