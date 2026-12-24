@@ -7,7 +7,13 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { localAgentKeyPrefix, readAgentProviderChecks } from "./local-agent-provider.mjs";
-import { readRemovedAccounts, responseLostAfterAcceptance, sentCopyUnavailable } from "./local-email-provider.mjs";
+import {
+  chatMessageRefused,
+  readAcceptedChatMessages,
+  readRemovedAccounts,
+  responseLostAfterAcceptance,
+  sentCopyUnavailable,
+} from "./local-email-provider.mjs";
 
 Object.assign(process.env, {
   CRM_LOCAL_TEST_TRANSPORT: "true",
@@ -121,6 +127,55 @@ test("records accepted synthetic mail only in the ledger the run names and fakes
   } finally {
     delete process.env.UNIPILE_API_KEY;
     delete process.env.CRM_E2E_EMAIL_LEDGER;
+  }
+});
+
+test("accepts synthetic chat messages only, records them and fakes a refused one and a lost answer", async () => {
+  process.env.UNIPILE_API_KEY = "e2e-local-provider-no-network";
+  const providerDirectory = mkdtempSync(join(tmpdir(), "crm-e2e-provider-"));
+  process.env.CRM_E2E_PROVIDER_DIRECTORY = providerDirectory;
+  const account = "e2e_local_00000000-0000-4000-8000-000000000004";
+  const chatId = "e2e_chat_00000000-0000-4000-8000-000000000005";
+  const headers = { "X-API-KEY": process.env.UNIPILE_API_KEY, "Content-Type": "application/json" };
+  const post = (path, body, init = {}) =>
+    fetch(`https://api.unipile.com/v2/${path}`, { method: "POST", headers, body: JSON.stringify(body), ...init });
+  const reply = (text) => post(`${account}/chats/${chatId}/messages/send`, { text });
+  const start = (users_ids, text = "Hello") => post(`${account}/chats/send`, { text, users_ids });
+  const accepted = () =>
+    readAcceptedChatMessages(providerDirectory).map(({ chatId, recipients, text }) => ({ chatId, recipients, text }));
+  try {
+    assert.deepEqual(accepted(), []);
+    assert.match((await (await reply("Reply")).json()).message_id, /^e2e_chat_message_/);
+    const started = await (await start(["+12025550101"])).json();
+    assert.match(started.chat_id, /^e2e_chat_[a-f0-9-]{36}$/);
+    assert.match(started.message_id, /^e2e_chat_message_/);
+
+    const refused = await reply(`Not this one ${chatMessageRefused}`);
+    assert.equal(refused.status, 422);
+    assert.equal((await refused.json()).type, "provider/unprocessable_entity");
+    const lost = await reply(`Perhaps this one ${responseLostAfterAcceptance}`);
+    assert.equal(lost.status, 504);
+    const messages = [
+      { chatId, recipients: [], text: "Reply" },
+      { chatId: started.chat_id, recipients: ["+12025550101"], text: "Hello" },
+      { chatId, recipients: [], text: `Perhaps this one ${responseLostAfterAcceptance}` },
+    ];
+    assert.deepEqual(accepted(), messages);
+
+    for (const request of [
+      () => post(`real-account/chats/${chatId}/messages/send`, { text: "Reply" }),
+      () => post(`${account}/chats/real-chat/messages/send`, { text: "Reply" }),
+      () => post(`${account}/chats/${chatId}/messages/send?external=true`, { text: "Reply" }),
+      () => post(`${account}/chats/${chatId}/messages/send`, { text: "Reply" }, { headers: {} }),
+      () => post(`${account}/chats/${chatId}`, { text: "Reply" }),
+    ])
+      assert.throws(request, /blocked a non-loopback connection/);
+    for (const request of [() => reply(" "), () => start([]), () => start(["+12025550101", "+442079460100"])])
+      await assert.rejects(request, /synthetic chat messages/);
+    assert.deepEqual(accepted(), messages);
+  } finally {
+    delete process.env.UNIPILE_API_KEY;
+    delete process.env.CRM_E2E_PROVIDER_DIRECTORY;
   }
 });
 
