@@ -467,6 +467,41 @@ test.describe("public pages on a narrow phone", () => {
     }
   });
 
+  test("find a template without zooming in, and keep the choice on the way back", async ({ browser }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      const field = page.locator('[data-template-gallery] input[type="search"]');
+      await page.setViewportSize({ width: 320, height: 568 });
+      for (const locale of ["en", "de", "fr", "it", "es", "pt", "pl", "nl"]) {
+        await page.goto(publicPath("/templates", locale));
+        const { room, size } = await field.evaluate((input: HTMLInputElement) => {
+          const { font, fontSize } = getComputedStyle(input);
+          const context = document.createElement("canvas").getContext("2d")!;
+          context.font = font;
+          return { room: input.clientWidth - context.measureText(input.placeholder).width, size: fontSize };
+        });
+        expect(size, locale).toBe("16px");
+        expect(room, `${locale}: room for the placeholder and the mark that clears the field`).toBeGreaterThan(14);
+      }
+
+      await page.goto(publicPath("/templates"));
+      const area = page.locator("[data-template-gallery] button").nth(1);
+      await clickHydrated(area);
+      await field.fill("a");
+      const shown = await page.locator("[data-template-card]").count();
+      await page.locator("[data-template-card] a").first().click();
+      await expect(page).toHaveURL(publicUrlPattern("/templates/[a-z0-9-]+$"));
+      await page.goBack();
+      await expect(area).toHaveAttribute("aria-pressed", "true");
+      await expect(field).toHaveValue("a");
+      await expect(page.locator("[data-template-card]")).toHaveCount(shown);
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+
   test("show every channel, agent and footer badge to people who switched motion off", async ({
     browser,
   }, testInfo) => {

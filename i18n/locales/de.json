@@ -6841,7 +6841,7 @@
     "ruleEngine": "Automatisierungsregel",
     "rulesTitle": "Regeln zum Nachfassen",
     "searchLabel": "Vorlagen durchsuchen",
-    "searchPlaceholder": "Nach Aufgabe oder Beruf suchen",
+    "searchPlaceholder": "Aufgabe oder Beruf",
     "sourceChecked": "Geprüft am {date}",
     "sourcesLead": "Die Praxis hinter dieser Vorlage stammt aus diesen Seiten.",
     "sourcesTitle": "Quellen",
