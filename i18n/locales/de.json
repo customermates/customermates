@@ -5187,6 +5187,7 @@
       "rules": "{count, plural, one {# Automatisierung reagiert auf dieses Formular:} other {# Automatisierungen reagieren auf dieses Formular:}}",
       "title": "Nach dem Absenden"
     },
+    "backToAnswers": "Zurück zu deinen Antworten",
     "badge": "Erstellt mit Customermates",
     "blockedBody": "Deine Nachricht konnte nicht gesendet werden. Versuche es später noch einmal.",
     "builder": {

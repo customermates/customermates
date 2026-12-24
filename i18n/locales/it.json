@@ -5187,6 +5187,7 @@
       "rules": "{count, plural, one {# automazione reagisce a questo modulo:} other {# automazioni reagiscono a questo modulo:}}",
       "title": "Una volta inviato il modulo"
     },
+    "backToAnswers": "Torna alle tue risposte",
     "badge": "Creato con Customermates",
     "blockedBody": "Non è stato possibile inviare il tuo messaggio. Riprova più tardi.",
     "builder": {

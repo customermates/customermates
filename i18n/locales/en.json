@@ -5187,6 +5187,7 @@
       "rules": "{count, plural, one {# automation reacts to this form:} other {# automations react to this form:}}",
       "title": "After submit"
     },
+    "backToAnswers": "Back to your answers",
     "badge": "Made with Customermates",
     "blockedBody": "Your message could not be sent. Try again later.",
     "builder": {
