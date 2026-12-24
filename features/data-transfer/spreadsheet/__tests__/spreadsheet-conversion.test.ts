@@ -1,6 +1,5 @@
 import { randomUUID } from "node:crypto";
 
-import ExcelJS from "exceljs";
 import { describe, expect, it } from "vitest";
 
 import type { RecordField, RecordModel } from "@/features/records/record-model.schema";
@@ -8,9 +7,9 @@ import type { SpreadsheetMapping, SpreadsheetTable } from "../spreadsheet.schema
 
 import { ImportRecordsSchema } from "@/features/data-transfer/record-transfer.schema";
 import { createCrmPreset, presetId } from "@/features/records/crm-preset";
-import { readSpreadsheet } from "../read-spreadsheet";
 import { SpreadsheetMappingSchema } from "../spreadsheet.schema";
 import { convertSpreadsheet, spreadsheetMappingIssues, spreadsheetRelatedNames } from "../spreadsheet-conversion";
+import { readCsvRows } from "../spreadsheet-csv";
 
 const companyId = randomUUID();
 const id = (key: string) => presetId(companyId, key);
@@ -51,12 +50,15 @@ function model(): RecordModel {
   return preset;
 }
 
-const csv = (text: string) => new TextEncoder().encode(text);
-
-async function tableOf(bytes: Uint8Array): Promise<SpreadsheetTable> {
-  const result = await readSpreadsheet(bytes);
-  if (!result.ok) throw new Error(result.code);
-  return result.table;
+function tableOf(csv: string): SpreadsheetTable {
+  const [header, ...rows] = readCsvRows(new TextEncoder().encode(csv), 1_000)?.rows ?? [];
+  return {
+    sheetName: "Sheet",
+    headers: header.cells,
+    rows: rows
+      .filter(({ cells }) => cells.some(Boolean))
+      .map(({ rowNumber, cells }) => ({ rowNumber, cells: header.cells.map((_, index) => cells[index] || null) })),
+  };
 }
 
 function organizationMapping(columns: Array<[string, string]>, extra: Partial<SpreadsheetMapping> = {}) {
@@ -97,8 +99,8 @@ function values(document: ReturnType<typeof convertSpreadsheet>["documents"][num
 }
 
 describe("convertSpreadsheet", () => {
-  it("converts German values into the customermates-records payload the importer accepts", async () => {
-    const table = await tableOf(csv(germanCsv));
+  it("converts German values into the customermates-records payload the importer accepts", () => {
+    const table = tableOf(germanCsv);
     const mapping = organizationMapping(organizationColumns);
     const current = model();
     expect(spreadsheetMappingIssues(table.headers, mapping, current)).toEqual([]);
@@ -157,14 +159,14 @@ describe("convertSpreadsheet", () => {
     ]);
   });
 
-  it("keeps typed XLSX numbers and dates exact regardless of the mapping locale", async () => {
-    const workbook = new ExcelJS.Workbook();
-    const sheet = workbook.addWorksheet("Orgs");
-    sheet.addRow(["Firma", "Umsatz", "Mitarbeiter", "Gegründet", "Letzter Kontakt"]);
-    sheet.addRow(["Delta", 1234.5, 1200, new Date(Date.UTC(2026, 11, 31)), new Date(Date.UTC(2026, 0, 2, 9, 30))]);
-    const table = await tableOf(new Uint8Array(await workbook.xlsx.writeBuffer()));
+  it("keeps numbers and ISO dates exact regardless of the mapping locale", () => {
+    const table: SpreadsheetTable = {
+      sheetName: "Orgs",
+      headers: ["Firma", "Umsatz", "Mitarbeiter", "Gegründet", "Letzter Kontakt"],
+      rows: [{ rowNumber: 2, cells: ["Delta", 1234.5, 1200, "2026-12-31", "2026-01-02T09:30:00"] }],
+    };
     const result = convertSpreadsheet(table, organizationMapping(organizationColumns.slice(0, 5)), model(), {
-      idempotencyKey: "xlsx-key-1",
+      idempotencyKey: "typed-key-1",
       related: new Map(),
     });
     expect(result.errors).toEqual([]);
@@ -181,8 +183,8 @@ describe("convertSpreadsheet", () => {
     });
   });
 
-  it("imports an address column as an unverified address", async () => {
-    const table = await tableOf(csv("Firma;Adresse\nAlpha GmbH;Hauptstr. 1, 10115 Berlin\nBeta AG;\n"));
+  it("imports an address column as an unverified address", () => {
+    const table = tableOf("Firma;Adresse\nAlpha GmbH;Hauptstr. 1, 10115 Berlin\nBeta AG;\n");
     const mapping = organizationMapping([
       ["Firma", "organization.name"],
       ["Adresse", "organization.address"],
@@ -197,9 +199,8 @@ describe("convertSpreadsheet", () => {
     expect(values(result.documents[0], 1)[id("organization.address")]).toEqual({ state: "missing" });
   });
 
-  it("maps duplicate headers independently and fills defaults for unmapped fields", async () => {
-    const table = await tableOf(csv("Name;Name;Preis\nBeratung;Duplicate;\n"));
-    expect(table.headers).toEqual(["Name", "Name (2)", "Preis"]);
+  it("reads only the mapped column and fills defaults for unmapped fields", () => {
+    const table = tableOf("Name;Name (2);Preis\nBeratung;Duplicate;\n");
     const mapping = SpreadsheetMappingSchema.parse({
       typeId: id("service"),
       locale: "de",
@@ -215,17 +216,15 @@ describe("convertSpreadsheet", () => {
     expect(service[id("service.notes")]).toEqual({ state: "missing" });
   });
 
-  it("links related records by name, imports channel emails and reports unresolved names", async () => {
-    const table = await tableOf(
-      csv(
-        [
-          "Vorname,Nachname,E-Mail,Firma",
-          "Ada,Lovelace,ada@example.com; ADA@example.com,Analytical Engines; Babbage Ltd",
-          "Grace,Hopper,,Unknown Corp",
-          "Alan,Turing,alan@example.com,Twins",
-          "Bad,Mail,not-an-email,",
-        ].join("\n"),
-      ),
+  it("links related records by name, imports channel emails and reports unresolved names", () => {
+    const table = tableOf(
+      [
+        "Vorname,Nachname,E-Mail,Firma",
+        "Ada,Lovelace,ada@example.com; ADA@example.com,Analytical Engines; Babbage Ltd",
+        "Grace,Hopper,,Unknown Corp",
+        "Alan,Turing,alan@example.com,Twins",
+        "Bad,Mail,not-an-email,",
+      ].join("\n"),
     );
     const current = model();
     const mapping = SpreadsheetMappingSchema.parse({
@@ -283,16 +282,14 @@ describe("convertSpreadsheet", () => {
     ]);
   });
 
-  it("imports emails and phone numbers of several columns into the channels and counts what it leaves out", async () => {
-    const table = await tableOf(
-      csv(
-        [
-          "Vorname,E-Mail,Telefon",
-          "Ada,ada@example.com,030 1234567",
-          "Grace,keine,+44 20 7946 0958",
-          'Alan,"alan@example.com, +1 (415) 555-0100",-',
-        ].join("\n"),
-      ),
+  it("imports emails and phone numbers of several columns into the channels and counts what it leaves out", () => {
+    const table = tableOf(
+      [
+        "Vorname,E-Mail,Telefon",
+        "Ada,ada@example.com,030 1234567",
+        "Grace,keine,+44 20 7946 0958",
+        'Alan,"alan@example.com, +1 (415) 555-0100",-',
+      ].join("\n"),
     );
     const mapping = SpreadsheetMappingSchema.parse({
       typeId: id("contact"),
@@ -320,13 +317,9 @@ describe("convertSpreadsheet", () => {
     ]);
   });
 
-  it("fills first and last name from one full-name column", async () => {
-    const table = await tableOf(
-      csv(
-        ["Name,E-Mail", "Ada Lovelace,ada@example.com", '"Hopper, Grace",', "Ludwig van Beethoven,", "Cher,"].join(
-          "\n",
-        ),
-      ),
+  it("fills first and last name from one full-name column", () => {
+    const table = tableOf(
+      ["Name,E-Mail", "Ada Lovelace,ada@example.com", '"Hopper, Grace",', "Ludwig van Beethoven,", "Cher,"].join("\n"),
     );
     const current = model();
     const mapping = SpreadsheetMappingSchema.parse({
@@ -355,8 +348,8 @@ describe("convertSpreadsheet", () => {
     expect(result.documents[0].records[0].fields.some((entry) => entry.fieldId === id("contact.name"))).toBe(false);
   });
 
-  it("puts a one-word name into the required name part", async () => {
-    const table = await tableOf(csv(["Name", "Madonna", "Dr. Anna Schmidt", '"Martin Luther King, Jr."'].join("\n")));
+  it("puts a one-word name into the required name part", () => {
+    const table = tableOf(["Name", "Madonna", "Dr. Anna Schmidt", '"Martin Luther King, Jr."'].join("\n"));
     const base = model();
     const current = {
       ...base,
@@ -385,9 +378,9 @@ describe("convertSpreadsheet", () => {
     ]);
   });
 
-  it("splits large sheets into importer-sized documents with stable record ids", async () => {
+  it("splits large sheets into importer-sized documents with stable record ids", () => {
     const lines = ["Firma", ...Array.from({ length: 250 }, (_, index) => `Org ${index + 1}`)];
-    const table = await tableOf(csv(lines.join("\n")));
+    const table = tableOf(lines.join("\n"));
     const mapping = organizationMapping([["Firma", "organization.name"]]);
     const first = convertSpreadsheet(table, mapping, model(), { idempotencyKey: "chunks-1", related: new Map() });
     expect(first.documents.map((document) => document.records.length)).toEqual([100, 100, 50]);

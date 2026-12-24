@@ -312,10 +312,6 @@ export function parseDateTimeText(
   return wallClockInstant(date, hour, minute, second, timeZone);
 }
 
-export function dateTextHasTime(input: string): boolean {
-  return splitDateTime(input.trim()).time !== null;
-}
-
 export function normalizeEmail(input: string): string | null {
   const text = input.trim().replace(/^mailto:/i, "");
   return z.email().safeParse(text).success ? text : null;
@@ -334,14 +330,6 @@ export function normalizeUrl(input: string): string | null {
   } catch {
     return null;
   }
-}
-
-export function looksLikePhone(input: string): boolean {
-  const text = input.trim();
-  if (!/^\+?[\d\s ().\/-]+$/.test(text)) return false;
-  const digits = text.replace(/\D/g, "").length;
-  if (digits < 7 || digits > 15) return false;
-  return text.startsWith("+") || text.startsWith("0") || /[\s().\/-]/.test(text);
 }
 
 export function matchOptionKey(input: string): string {
