@@ -5337,7 +5337,7 @@
     },
     "records": "Enregistrements",
     "savedFilters": "Filtres de périmètre enregistrés",
-    "scopeHelp": "Sans sélection, toutes les activités accessibles sont affichées. Les types et enregistrements sélectionnés sont réunis ; tous les filtres supplémentaires doivent correspondre.",
+    "scopeHelp": "Sans sélection, toutes les activités accessibles sont affichées. Les listes et enregistrements sélectionnés sont réunis ; tous les filtres supplémentaires doivent correspondre.",
     "types": "Listes"
   },
   "RecordCalendarWidgets": {

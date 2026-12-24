@@ -129,7 +129,7 @@
         "chatSend": "Inviare alla conversazione selezionata",
         "draftDiscard": "Eliminare definitivamente la bozza salvata selezionata",
         "draftSave": "Salvare una bozza nella conversazione selezionata",
-        "emailSend": "Inviare un’email ai destinatari selezionati",
+        "emailSend": "Inviare un’e-mail ai destinatari selezionati",
         "externalManage": "Modificare i dati nell’account esterno collegato",
         "recordsDelete": "{count, plural, one {Puoi ripristinarlo dal Cestino per 30 giorni.} other {Puoi ripristinarli dal Cestino per 30 giorni.}}",
         "recordsDeletePermanent": "Questa azione è irreversibile.",
@@ -156,7 +156,7 @@
         "socialInviteTarget": "Inviare una richiesta di collegamento a {target}",
         "socialPublish": "Pubblicare un post dall’account collegato",
         "socialRepost": "Ricondividere un post dall’account collegato",
-        "teamInvite": "Inviare email di invito alle persone selezionate",
+        "teamInvite": "Inviare e-mail di invito alle persone selezionate",
         "teamInviteTarget": "Inviare inviti per e-mail ({count}) a: {target}",
         "teamRemove": "Rimuovere il membro del team selezionato da questo spazio di lavoro",
         "teamUpdate": "Modificare il ruolo o lo stato del membro del team selezionato",
@@ -1097,7 +1097,7 @@
       "channel": "Canale",
       "channelAny": "Qualsiasi canale",
       "channelChat": "Chat",
-      "channelEmail": "Email",
+      "channelEmail": "E-mail",
       "choose": "Scegli…",
       "cronExpression": "Espressione cron",
       "dateField": "Campo data",
@@ -2011,8 +2011,8 @@
       "calendarSubscriptionNotFound": "Questo abbonamento al calendario non esiste più.",
       "calendarWriteUnavailable": "Nessun calendario Google o Microsoft collegato può essere modificato. Collega prima un calendario in Canali e calendari.",
       "channelAlreadyLinked": "Questo numero di telefono, indirizzo e-mail o profilo è già collegato a un altro record.",
-      "chatThreadRequired": "Questo è un thread email. Rispondi con un’email invece che con un messaggio di chat.",
-      "connectedAccountEmailChangeRequired": "Indica una firma, le impostazioni email o entrambe.",
+      "chatThreadRequired": "Questa è una conversazione e-mail. Rispondi con un’e-mail invece che con un messaggio di chat.",
+      "connectedAccountEmailChangeRequired": "Indica una firma, le impostazioni e-mail o entrambe.",
       "connectedAccountNotFound": "ID canale non trovato o non accessibile.",
       "contactInquiryNotDelivered": "Non è stato possibile inviare il messaggio. Riprova tra qualche minuto.",
       "customFieldInvalidDate": "La data non è valida. Deve essere nel formato ISO 8601 (ad esempio 2024-01-15) o nel formato data-ora ISO 8601 (ad esempio 2024-01-15T00:00:00Z).",
@@ -2024,7 +2024,7 @@
       "disposableEmail": "Gli indirizzi e-mail temporanei non possono avviare una prova. Usa la tua e-mail di lavoro o personale.",
       "draftAlreadySent": "Questa bozza è già stata inviata.",
       "draftChanged": "Questa bozza è cambiata dopo che l’hai aperta.",
-      "draftFilesEmailOnly": "Solo le bozze email possono contenere allegati.",
+      "draftFilesEmailOnly": "Solo le bozze e-mail possono contenere allegati.",
       "draftMessageNotFound": "Questa bozza non è stata trovata. Potrebbe essere già stata inviata o scartata.",
       "draftRecipientsChanged": "Questi destinatari non corrispondono alla bozza salvata. Un nuovo messaggio mantiene i destinatari in A e i destinatari in Ccn non possono passare in A o Cc.",
       "draftSendInProgress": "Questa bozza è già in fase di invio. Controlla la conversazione tra un momento.",
@@ -2038,7 +2038,7 @@
       "emailAlreadyExists": "Esiste già un account con questa e-mail.",
       "emailFolderMoveUnsupported": "La posta di questo account non può essere archiviata da Customermates.",
       "emailFolderNotFound": "Cartella non trovata per questo account.",
-      "emailFolderNotMovable": "Questa cartella non può ricevere email spostate.",
+      "emailFolderNotMovable": "Questa cartella non può ricevere e-mail spostate.",
       "emailLinkColourInvalid": "Inserisci # seguito da 6 caratteri esadecimali (0–9, A–F), ad esempio #1A2B3C.",
       "emailMismatch": "Gli indirizzi e-mail devono coincidere.",
       "emailNotVerified": "E-mail non verificata.",
@@ -2087,7 +2087,7 @@
       "operatorCreditPrecision": "Usa al massimo una cifra decimale per la rettifica dei crediti.",
       "operatorTrialEndRequired": "La data di fine prova non può essere rimossa, solo spostata. Cancellarla lascerebbe lo spazio di lavoro su una prova che non scade mai.",
       "operatorUnavailable": "La correzione richiesta non è disponibile per la configurazione corrente dell’account.",
-      "passwordGuessable": "Questa password è facile da indovinare. Scegline una che non sia una password comune e che non contenga il tuo indirizzo email.",
+      "passwordGuessable": "Questa password è facile da indovinare. Scegline una che non sia una password comune e che non contenga il tuo indirizzo e-mail.",
       "passwordInvalid": "La password deve contenere tra 8 e 128 caratteri e includere almeno una lettera maiuscola, una minuscola, un numero e un carattere speciale.",
       "passwordMismatch": "Le password devono coincidere.",
       "permissionDenied": "Questa azione non è disponibile con le tue autorizzazioni attuali.",
@@ -2195,7 +2195,7 @@
       "unipileDisconnectedAccount": "Il canale è disconnesso. Il proprietario deve ricollegarlo in Canali e calendari prima che possa essere usato di nuovo.",
       "unipileFeatureUnavailable": "Non è disponibile su questo canale. Riprovare non servirà; il team è stato avvisato.",
       "unipileInvalidRequest": "Il provider ha rifiutato la richiesta come non valida. Controlla gli identificativi e i parametri.",
-      "unipileMessagingUnavailable": "L’email non è disponibile per questo account. Scegli un canale email connesso; l’accesso al calendario è indipendente.",
+      "unipileMessagingUnavailable": "L’e-mail non è disponibile per questo account. Scegli un canale e-mail collegato; l’accesso al calendario è indipendente.",
       "unipileProviderError": "Il provider sta riscontrando problemi in questo momento. Riprova tra poco.",
       "unipileProviderRejected": "Il provider ha rifiutato questa richiesta. Ripeterla senza modifiche non servirà; controlla prima destinatari, contenuto o destinazione.",
       "unipileRateLimit": "Questo canale ha raggiunto il suo limite per ora. Puoi riprovare {retryAfter}. Maggiori informazioni su https://customermates.com/docs/messaging-rate-limits.",
@@ -2405,7 +2405,7 @@
         "connectedAccountId": "Canale",
         "createdAt": "Creato il",
         "draft": "Bozza",
-        "emailFolder": "Cartella email",
+        "emailFolder": "Cartella e-mail",
         "event": "Evento",
         "firstName": "Nome",
         "isPlatformOperator": "Operatore di piattaforma",
@@ -2484,8 +2484,8 @@
         "incomingWebhooks": "Nome",
         "members": "Nome",
         "operatorAudit": "Azione",
-        "operatorUsers": "Nome o email",
-        "operatorWorkspaces": "Email di un membro",
+        "operatorUsers": "Nome o e-mail",
+        "operatorWorkspaces": "E-mail di un membro",
         "records": "Un campo di testo",
         "routines": "Nome",
         "trash": "Nome",
@@ -2926,14 +2926,14 @@
       "actions": "Opzioni per {name}",
       "capabilities": {
         "calendar": "Calendario",
-        "email": "Email",
+        "email": "E-mail",
         "messages": "Messaggi",
         "posts": "Post"
       },
       "connect": "Collega account",
-      "connectHint": "Email, calendario, WhatsApp, LinkedIn, Telegram e altro",
+      "connectHint": "E-mail, calendario, WhatsApp, LinkedIn, Telegram e altro",
       "description": "Caselle di posta, app di messaggistica e calendari da cui leggono la tua posta in arrivo e il tuo calendario. Privati finché non li condividi.",
-      "empty": "Nessun account ancora collegato. Collega la tua email, il tuo calendario o un’app di messaggistica per riempire la posta in arrivo.",
+      "empty": "Nessun account ancora collegato. Collega la tua e-mail, il tuo calendario o un’app di messaggistica per riempire la posta in arrivo.",
       "privacyNote": "Collegando un account, ci autorizzi a trattarne i messaggi, i contatti e il calendario per tuo conto. Consulta la nostra <dataPrivacyLink>Informativa sulla privacy</dataPrivacyLink>, i nostri <subprocessorsLink>sub-responsabili</subprocessorsLink> e i nostri <termsOfServiceLink>Termini</termsOfServiceLink>.",
       "sharedBy": "condiviso da {name}",
       "synced": "sincronizzato {time}",
@@ -2975,7 +2975,7 @@
       "errors": {
         "checkFields": "Controlla i campi evidenziati.",
         "company": "Il nome dell’azienda deve avere meno di 200 caratteri.",
-        "email": "Inserisci un indirizzo email valido.",
+        "email": "Inserisci un indirizzo e-mail valido.",
         "messageTooLong": "Il messaggio deve avere meno di 5000 caratteri.",
         "messageTooShort": "Scrivi almeno 10 caratteri.",
         "name": "Inserisci il tuo nome."
@@ -3226,7 +3226,7 @@
         "duplicateMatch": "Un’altra riga aggiorna già lo stesso record.",
         "fileNotImportable": "I file non si possono importare da un foglio di calcolo. Caricali invece nel record.",
         "invalidBoolean": "«{value}» non è né sì né no.",
-        "invalidChannel": "«{value}» non è un indirizzo email, un numero di telefono né un link a un profilo.",
+        "invalidChannel": "«{value}» non è un indirizzo e-mail, un numero di telefono né un link a un profilo.",
         "invalidDate": "«{value}» non è una data.",
         "invalidNumber": "«{value}» non è un numero.",
         "invalidRecordId": "«{value}» non è un ID record.",
@@ -3825,10 +3825,10 @@
       "title": "Controlla le bozze"
     },
     "edited": "(modificato)",
-    "emailActions": "Azioni dell’email",
+    "emailActions": "Azioni dell’e-mail",
     "emptyState": "Ancora nessun messaggio. Collega un canale nel tuo profilo per iniziare a riceverli.",
     "folders": {
-      "messageLocations": "Cartelle ed etichette dell’email",
+      "messageLocations": "Cartelle ed etichette dell’e-mail",
       "messageOptions": "Opzioni delle cartelle: {folders}",
       "moveConversation": "Sposta la conversazione in una cartella…",
       "moved": "Spostato in {folder}.",
@@ -4050,7 +4050,7 @@
     "stepsTitle": "{name} in {count} passaggi.",
     "switch": {
       "connectDescription": "Da Pro, collega LinkedIn, Gmail, Outlook o WhatsApp in Impostazioni, Canali e calendari. Ogni conversazione compare sul contatto collegato.",
-      "connectTitle": "Collega LinkedIn e l’email",
+      "connectTitle": "Collega LinkedIn e l’e-mail",
       "eyebrow": "Il passaggio",
       "importDescription": "Esporta contatti e trattative dal tuo CRM attuale in Excel o CSV e usa Aggiungi da file, una lista alla volta.",
       "importTitle": "Importa il tuo foglio di calcolo",
@@ -4130,7 +4130,7 @@
   "McpConsentCard": {
     "access": {
       "crmData": "Leggere e modificare i tuoi dati e le impostazioni del CRM, nei limiti del tuo ruolo",
-      "messaging": "Inviare messaggi ed email tramite i tuoi account collegati"
+      "messaging": "Inviare messaggi ed e-mail tramite i tuoi account collegati"
     },
     "approve": "Approva",
     "body": "{client} sta chiedendo l’accesso al tuo account Customermates. Approva solo se hai avviato tu questo collegamento.",
@@ -4181,7 +4181,7 @@
     "confirmDescription": "{name} perde l’accesso a questo spazio di lavoro su tutti i dispositivi.",
     "confirmTitle": "Rimuovere {name} da {workspace}?",
     "consequences": {
-      "channels": "Le caselle email e gli account LinkedIn collegati qui vengono scollegati.",
+      "channels": "Le caselle e-mail e gli account LinkedIn collegati qui vengono scollegati.",
       "credentials": "Le sue chiavi API e connessioni MCP per questo spazio di lavoro smettono di funzionare.",
       "notified": "Riceve un’e-mail sulla rimozione.",
       "records": "I suoi record e la cronologia restano.",
@@ -4194,7 +4194,7 @@
   "MessagingUpsell": {
     "cta": "Passa a un piano superiore",
     "description": "La messaggistica è disponibile dal piano Pro in su. Passa a un piano superiore per collegare un canale e usare la posta in arrivo unificata.",
-    "title": "Fai follow-up da LinkedIn e dall’email"
+    "title": "Fai follow-up da LinkedIn e dall’e-mail"
   },
   "NavigationBar": {
     "addPickerTitle": "Crea nuovo…",
@@ -4226,7 +4226,7 @@
       "cloudVsSelfHosted": "Cloud o self-hosted",
       "compare": "Confronti",
       "consultants": "Consulenti",
-      "emailAndGmail": "Email e Gmail",
+      "emailAndGmail": "E-mail e Gmail",
       "freelancers": "Freelance",
       "github": "Customermates su GitHub",
       "githubStars": "Customermates su GitHub, {count, plural, one {# stella} other {# stelle}}",
@@ -4243,7 +4243,7 @@
       "pillarData": "Dati",
       "pillarDataDescription": "Clienti, trattative e liste su misura",
       "pillarInbox": "Posta in arrivo",
-      "pillarInboxDescription": "Email, LinkedIn e WhatsApp su ogni cliente",
+      "pillarInboxDescription": "E-mail, LinkedIn e WhatsApp su ogni cliente",
       "pillarKnowledge": "Conoscenza",
       "pillarKnowledgeDescription": "Guide e prezzi che i tuoi agenti seguono",
       "pipeline": "Pipeline di vendita",
@@ -4588,7 +4588,7 @@
     "confirmEmail": {
       "body": "Inserisci il codice a 6 cifre che abbiamo inviato a <strong>{email}</strong>.",
       "open": "Apri {inbox}",
-      "title": "Conferma la tua email per iniziare",
+      "title": "Conferma la tua e-mail per iniziare",
       "wrongEmail": "Indirizzo sbagliato? <signOut>Esci</signOut> e registrati di nuovo."
     },
     "continue": "Continua",
@@ -4678,7 +4678,7 @@
         "title": "Apertura del tuo spazio di lavoro"
       },
       "invite": {
-        "subtitle": "Condividi il link o invita via email. Puoi farlo anche più tardi.",
+        "subtitle": "Condividi il link o invita via e-mail. Puoi farlo anche più tardi.",
         "title": "Coinvolgi il tuo team"
       },
       "playbook": {
@@ -4752,7 +4752,7 @@
       "label": "Attivi in 7 giorni"
     },
     "adConversions": {
-      "description": "Clic sugli annunci che hanno prodotto una registrazione o un abbonamento a pagamento, filtrati su quelli ancora entro la scadenza di comunicazione di ciascuna piattaforma. Non è incluso nulla oltre all’identificatore di clic della piattaforma stessa: nessun nome, nessuna email, nessuna email con hash, nessun numero di telefono, nessun indirizzo IP e nessun user agent. Quell’identificatore è esso stesso un dato personale, perché la piattaforma può collegarlo all’annuncio che ti ha mostrato.",
+      "description": "Clic sugli annunci che hanno prodotto una registrazione o un abbonamento a pagamento, filtrati su quelli ancora entro la scadenza di comunicazione di ciascuna piattaforma. Non è incluso nulla oltre all’identificatore di clic della piattaforma stessa: nessun nome, nessuna e-mail, nessuna e-mail con hash, nessun numero di telefono, nessun indirizzo IP e nessun user agent. Quell’identificatore è esso stesso un dato personale, perché la piattaforma può collegarlo all’annuncio che ti ha mostrato.",
       "generate": "Genera esportazione conversioni",
       "googleAds": "CSV Google Ads",
       "label": "Conversioni pubblicitarie",
@@ -4911,7 +4911,7 @@
       "action": "Elimina spazio di lavoro",
       "confirmTitle": "Elimina definitivamente questo spazio di lavoro",
       "reasonLabel": "Motivo",
-      "warningDescription": "L’eliminazione di {name} rimuove definitivamente lo spazio di lavoro e {members, plural, =1 {il suo unico account membro} other {tutti i suoi # account membri}}, insieme a contatti, trattative, messaggi, credenziali di accesso e dati di fatturazione. I dati di utilizzo mensili restano conservati per la fatturazione, senza nomi, indirizzi email o identificativi degli account. Questa azione è irreversibile."
+      "warningDescription": "L’eliminazione di {name} rimuove definitivamente lo spazio di lavoro e {members, plural, =1 {il suo unico account membro} other {tutti i suoi # account membri}}, insieme a contatti, trattative, messaggi, credenziali di accesso e dati di fatturazione. I dati di utilizzo mensili restano conservati per la fatturazione, senza nomi, indirizzi e-mail o identificativi degli account. Questa azione è irreversibile."
     },
     "emptyBody": "Modifica la ricerca o i filtri per ampliare l’elenco.",
     "emptyTitle": "Nessuno spazio di lavoro corrisponde a questi filtri",
@@ -5016,7 +5016,7 @@
       "justMove": "Sposta soltanto",
       "move": "Sposta",
       "notify": "Avvisa i partecipanti",
-      "notifyDescription": "Google può inviare ai partecipanti un’email con il nuovo orario.",
+      "notifyDescription": "Google può inviare ai partecipanti un’e-mail con il nuovo orario.",
       "notifyTitle": "Avvisare i partecipanti?",
       "scopeDescription": "Scegli se spostare solo questa occorrenza o tutte.",
       "scopeTitle": "Sposta evento ricorrente"
@@ -5219,7 +5219,7 @@
       "personNameField": "Campo per il nome",
       "personOff": "Disattivato · le risposte non vengono collegate a una persona",
       "personRelationship": "Relazione",
-      "personSummary": "Trova o crea la persona in {list} tramite email",
+      "personSummary": "Trova o crea la persona in {list} tramite e-mail",
       "personUnavailable": "Per collegare gli invii a una persona servono una lista con dati di contatto e una relazione con questa lista.",
       "previewHint": "Ecco come i visitatori vedono la pagina.",
       "privacyUrl": "Link alla tua informativa sulla privacy",
@@ -5337,7 +5337,7 @@
     },
     "records": "Record",
     "savedFilters": "Filtri di ambito salvati",
-    "scopeHelp": "Senza selezione vengono mostrate tutte le attività accessibili. I tipi e i record selezionati vengono combinati; tutti i filtri aggiuntivi devono corrispondere.",
+    "scopeHelp": "Senza selezione vengono mostrate tutte le attività accessibili. Le liste e i record selezionati vengono combinati; tutti i filtri aggiuntivi devono corrispondere.",
     "types": "Liste"
   },
   "RecordCalendarWidgets": {
@@ -6394,7 +6394,7 @@
     "turnError": "L’assistente non è riuscito a completare questa esecuzione."
   },
   "RoutinesCard": {
-    "emptyBody": "Mate può lavorare mentre non ci sei. Per esempio: riassumere ogni mattina feriale ciò che è cambiato, oppure scrivere una email di ringraziamento quando qualcosa viene vinto.",
+    "emptyBody": "Mate può lavorare mentre non ci sei. Per esempio: riassumere ogni mattina feriale ciò che è cambiato, oppure scrivere un’e-mail di ringraziamento quando una trattativa viene vinta.",
     "emptyTitle": "Nessuna automazione pianificata"
   },
   "RoutineSchedule": {
@@ -7053,7 +7053,7 @@
     },
     "pro": {
       "drafts": "Mate scrive le bozze delle risposte, tu le rivedi",
-      "inbox": "Un’unica casella per i tuoi account LinkedIn, email, WhatsApp, Instagram e Telegram",
+      "inbox": "Un’unica casella per i tuoi account LinkedIn, e-mail, WhatsApp, Instagram e Telegram",
       "nextSteps": "Condividi le singole conversazioni con il tuo team"
     },
     "routines": {
@@ -7576,7 +7576,7 @@
         "timeBased": "A ore o a giornata"
       },
       "purpose": {
-        "chats": "Chat su WhatsApp, LinkedIn o via email",
+        "chats": "Conversazioni su WhatsApp, LinkedIn o via e-mail",
         "contracts": "Account clienti, contratti e rinnovi",
         "deals": "Nuove richieste fino al sì",
         "finances": "Finanze, tasse e scadenze",
