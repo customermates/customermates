@@ -5,7 +5,7 @@ import { DEMO_READY_MESSAGE } from "@/core/marketing/demo-ready-message";
 
 import { publicPath, publicUrlPattern } from "./app-paths";
 import { expect, test } from "./fixtures";
-import { brokenWords, unclearKeyboardMarks } from "./layout-checks";
+import { brokenWords, smallTargets, unclearKeyboardMarks } from "./layout-checks";
 import { anonymous } from "./view-sharing-helpers";
 import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
 
@@ -536,6 +536,27 @@ test.describe("public pages on a narrow phone", () => {
       await expect(area).toHaveAttribute("aria-pressed", "true");
       await expect(field).toHaveValue("a");
       await expect(page.locator("[data-template-card]")).toHaveCount(shown);
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+
+  test("let a finger hit every link of the footer in an area of 24 px", async ({ browser }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      await page.setViewportSize({ width: 390, height: 844 });
+      for (const locale of ["en", "de"]) {
+        await page.goto(publicPath("/", locale));
+        const parts = page.locator("footer nav, footer ul, footer p:has(a)");
+        for (const part of await parts.all()) {
+          await part.evaluate((element) => element.scrollIntoView({ block: "center" }));
+          const { measured, small } = await smallTargets(part);
+          expect(measured, locale).toBeGreaterThan(0);
+          expect(small, locale).toEqual([]);
+        }
+      }
       expect(visitor.errors).toEqual([]);
     } finally {
       await visitor.close();
