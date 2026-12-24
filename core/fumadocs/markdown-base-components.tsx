@@ -9,6 +9,8 @@ import { cn } from "@/core/utils/cn";
 
 const LONG_TEXT_CLASS = "max-w-[59ch] text-base/7";
 
+const CELL_CLASS = "min-w-24 px-3 py-3 align-top text-foreground md:min-w-[130px] md:px-6";
+
 export const markdownBaseComponents: Pick<
   MDXComponents,
   | "h1"
@@ -115,18 +117,12 @@ export const markdownBaseComponents: Pick<
     </tr>
   ),
   th: ({ className, children, ...props }) => (
-    <th
-      className={cn("min-w-[130px] bg-card px-6 py-3 text-left font-semibold text-foreground align-top", className)}
-      {...props}
-    >
+    <th className={cn(CELL_CLASS, "bg-card text-left font-semibold", className)} {...props}>
       {children}
     </th>
   ),
   td: ({ className, children, ...props }) => (
-    <td
-      className={cn("min-w-[130px] px-6 py-3 text-foreground align-top border-t border-border", className)}
-      {...props}
-    >
+    <td className={cn(CELL_CLASS, "border-t border-border", className)} {...props}>
       {children}
     </td>
   ),
