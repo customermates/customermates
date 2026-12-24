@@ -147,8 +147,7 @@ export function isReadOnlyAgentToolCall(name: string, tool: { annotations?: Reco
     return true;
   const policy = policyFor(internalToolIdentity(name));
   if (policy && "inputRisk" in policy) return policy.inputRisk(input) === "read";
-  const action =
-    input && typeof input === "object" && !Array.isArray(input) ? (input as { action?: unknown }).action : undefined;
+  const { action } = jsonObjectOrEmpty(input);
   return typeof action === "string" && Boolean(readOnlyActionsForTool(internalToolIdentity(name))?.includes(action));
 }
 

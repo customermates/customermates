@@ -1,3 +1,5 @@
+import { jsonObject } from "@/core/utils/json-object";
+
 export const CSP_REPORT_MAX_BYTES = 32_000;
 
 export const CSP_REPORT_MAX_VIOLATIONS = 20;
@@ -99,12 +101,8 @@ function violation(fields: {
   return { directive: effective, blocked, documentPath: path, ...(mode ? { disposition: mode } : {}) };
 }
 
-function record(value: unknown): Record<string, unknown> | null {
-  return value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
-}
-
 function reportUriViolation(payload: unknown): CspViolation | null {
-  const body = record(record(payload)?.["csp-report"]);
+  const body = jsonObject(jsonObject(payload)?.["csp-report"]);
   if (!body) return null;
   return violation({
     document: body["document-uri"],
@@ -116,9 +114,9 @@ function reportUriViolation(payload: unknown): CspViolation | null {
 }
 
 function reportingApiViolation(entry: unknown): CspViolation | null {
-  const report = record(entry);
+  const report = jsonObject(entry);
   if (report?.type !== "csp-violation") return null;
-  const body = record(report.body);
+  const body = jsonObject(report.body);
   if (!body) return null;
   return violation({
     document: body.documentURL ?? report.url,

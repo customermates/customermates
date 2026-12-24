@@ -9,6 +9,7 @@ import type { OnboardingFunnelRepo } from "@/features/onboarding-funnel/onboardi
 import { Prisma } from "@/generated/prisma";
 
 import { TenantRepository } from "@/core/base/tenant-repository";
+import { jsonObjectOrEmpty } from "@/core/utils/json-object";
 
 import { storedSetupAnswers } from "@/features/workspace-setup/setup-answers.schema";
 import { SetupPlanSchema } from "@/features/workspace-setup/setup-plan.schema";
@@ -45,10 +46,6 @@ function json(value: unknown): Prisma.InputJsonValue {
   return value as Prisma.InputJsonValue;
 }
 
-function objectOf(value: Prisma.JsonValue): Record<string, unknown> {
-  return value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
-}
-
 function record(row: SetupRow): WorkspaceSetupRecord {
   const plan = row.plan === null ? null : SetupPlanSchema.safeParse(row.plan);
   return {
@@ -56,13 +53,13 @@ function record(row: SetupRow): WorkspaceSetupRecord {
     userId: row.userId,
     status: row.status,
     answers: storedSetupAnswers(row.answers),
-    interview: StoredSetupInterviewSchema.parse(objectOf(row.interview)),
+    interview: StoredSetupInterviewSchema.parse(jsonObjectOrEmpty(row.interview)),
     plan: plan?.success ? plan.data : null,
     planRevision: row.planRevision,
-    phases: StoredSetupPhasesSchema.parse(objectOf(row.phases)),
-    artifacts: objectOf(row.artifacts),
-    created: StoredSetupCreatedSchema.parse(objectOf(row.created)),
-    results: StoredSetupResultsSchema.parse(objectOf(row.results)),
+    phases: StoredSetupPhasesSchema.parse(jsonObjectOrEmpty(row.phases)),
+    artifacts: jsonObjectOrEmpty(row.artifacts),
+    created: StoredSetupCreatedSchema.parse(jsonObjectOrEmpty(row.created)),
+    results: StoredSetupResultsSchema.parse(jsonObjectOrEmpty(row.results)),
     startedAt: row.startedAt,
     confirmedAt: row.confirmedAt,
     finishedAt: row.finishedAt,

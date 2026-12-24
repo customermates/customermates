@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { executeMcpTool, validationError, type McpTool } from "@/features/mcp-tools/mcp-tool";
+import { isJsonObject } from "@/core/utils/json-object";
 
 import { checkAnalysisCode, runAnalysisCode, type AnalysisLimits } from "./agent-analysis-isolate";
 import { isReadOnlyTool } from "./gated-tools";
@@ -202,7 +203,7 @@ function parseReadInput(read: Read): Record<string, unknown> | string {
   if (typeof read.input !== "string") return read.input;
   try {
     const parsed: unknown = JSON.parse(read.input);
-    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed as Record<string, unknown>;
+    if (isJsonObject(parsed)) return parsed;
   } catch {
     return `The input for ${read.tool} is not valid JSON.`;
   }

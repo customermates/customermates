@@ -3,6 +3,7 @@ import { dataViewPath } from "@/core/data-view/data-view-paths";
 import { ALL_VIEW_KEY } from "@/core/data-view/data-view-keys";
 import { AiManageableDataViewSurfaceKeySchema } from "@/core/data-view/ai-manageable-surfaces";
 import { ViewKeySchema } from "@/core/data-view/data-view-identity.schema";
+import { jsonObject } from "@/core/utils/json-object";
 
 function unwrapToolOutput(output: unknown) {
   return output && typeof output === "object" && !Array.isArray(output) && "value" in output
@@ -27,10 +28,7 @@ export function agentToolViewProposal(toolName: string | undefined, output: unkn
   if (!result || typeof result !== "object" || Array.isArray(result)) return null;
   const record = result as { ok?: unknown; viewProposal?: unknown };
   if (record.ok !== true) return null;
-  const proposal = record.viewProposal;
-  return proposal && typeof proposal === "object" && !Array.isArray(proposal)
-    ? (proposal as Record<string, unknown>)
-    : null;
+  return jsonObject(record.viewProposal);
 }
 
 export function agentToolProposalHref(toolName: string | undefined, output: unknown): string | null {

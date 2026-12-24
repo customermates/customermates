@@ -26,6 +26,7 @@ import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { memberName } from "@/core/utils/member-name";
+import { isJsonObject } from "@/core/utils/json-object";
 import { getProviderIcon } from "@/ee/messaging/provider-icon";
 import { channelDisplayLabel } from "@/ee/messaging/thread-display";
 import { isEmpty } from "@/features/event/audit-changes";
@@ -37,10 +38,6 @@ const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 
 function isPrimitive(value: unknown): boolean {
   return typeof value === "string" || typeof value === "number" || typeof value === "boolean";
-}
-
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function humanizeKey(key: string): string {
@@ -56,9 +53,9 @@ function describeInline(value: unknown): string {
   if (isPrimitive(value)) return String(value);
   if (Array.isArray(value)) {
     if (value.every(isPrimitive)) return value.join(", ");
-    return value.map((item) => (isPlainObject(item) ? describeEntries(item) : String(item))).join(" · ");
+    return value.map((item) => (isJsonObject(item) ? describeEntries(item) : String(item))).join(" · ");
   }
-  if (isPlainObject(value)) return describeEntries(value);
+  if (isJsonObject(value)) return describeEntries(value);
   return String(value);
 }
 
@@ -71,8 +68,8 @@ function describeEntries(value: Record<string, unknown>): string {
 
 function StructuredValue({ value }: { value: unknown }) {
   const rows = Array.isArray(value)
-    ? value.map((item) => (isPlainObject(item) ? describeEntries(item) : String(item)))
-    : isPlainObject(value)
+    ? value.map((item) => (isJsonObject(item) ? describeEntries(item) : String(item)))
+    : isJsonObject(value)
       ? Object.entries(value)
           .filter(([entryKey, entryValue]) => !STRUCTURAL_KEYS.has(entryKey) && !isEmpty(entryValue))
           .map(([entryKey, entryValue]) => `${humanizeKey(entryKey)}: ${describeInline(entryValue)}`)
