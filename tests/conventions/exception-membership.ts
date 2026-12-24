@@ -59,6 +59,8 @@ const RULE_PARAMETER_CONSTANTS: Readonly<Record<string, string>> = {
   "exception-membership.ts#REVIEWED_EXCEPTION_ALLOWLIST":
     "the reviewed-addition ledger of this check; the pipeline allowlist count rejects its growth",
   "no-comments.test.ts#ALLOWED_DIRECTIVE": "applicability: lint, TypeScript and Prettier directives are not comments",
+  "public-vocabulary.test.ts#APP_TYPE_EXEMPT_PLACES":
+    "applicability: the documentation and the card inside the app show the type of the app, not the one of the public pages",
   "raw-sql-tenancy.test.ts#ALLOWLIST_CEILING": "a size ceiling, not a member list",
   "walk.ts#SKIPPED_DIRECTORIES": "dependencies, build output and run artifacts that are not repository sources",
 };

@@ -35,7 +35,7 @@ const OLD_CLASSES = [
 
 const APP_CLASSES = ["text-x-2xl", "text-x-3xl", "text-x-lg", "text-x-md", "text-x-sm", "text-x-xl", "text-x-xs"];
 
-const EXCEPTIONS = [
+const APP_TYPE_EXEMPT_PLACES = [
   {
     classes: ["text-x-sm"],
     place: "components/shared/not-found-page-view.tsx",
@@ -104,7 +104,7 @@ describe("one vocabulary on the public pages", () => {
     () => {
       const files = filesIn(PUBLIC_PLACES);
       const allowed = (path: string) =>
-        EXCEPTIONS.filter(({ place }) => isIn(path, place)).flatMap(({ classes }) => classes);
+        APP_TYPE_EXEMPT_PLACES.filter(({ place }) => isIn(path, place)).flatMap(({ classes }) => classes);
       const offences = files.flatMap((path) =>
         classesIn(path, [...OLD_CLASSES, ...APP_CLASSES])
           .filter((name) => !allowed(path).includes(name))
@@ -118,9 +118,9 @@ describe("one vocabulary on the public pages", () => {
   );
 
   it(
-    "lists only exceptions that are still needed",
+    "names only places that still show the type of the app",
     () => {
-      const needless = EXCEPTIONS.flatMap(({ classes, place }) => {
+      const needless = APP_TYPE_EXEMPT_PLACES.flatMap(({ classes, place }) => {
         const found = filesIn([place]).flatMap((path) => classesIn(path, classes));
 
         return classes.filter((name) => !found.includes(name)).map((name) => `${place}: ${name}`);
