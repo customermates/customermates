@@ -3,8 +3,8 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { RootStore } from "@/core/stores/root.store";
-import { parseLocalizedNumberToCanonical } from "@/core/stores/intl-number";
 import { RootStoreContext } from "@/core/stores/root-store.provider";
+import { parseLocalizedNumberToCanonical } from "@/core/utils/localized-number";
 import { createCrmPreset, presetId } from "@/features/records/crm-preset";
 
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
