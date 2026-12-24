@@ -81,6 +81,7 @@ export const domTestFiles = [
   "app/components/__tests__/app-topbar.dom.test.tsx",
   "app/components/navigation/__tests__/navigation-switch.test.ts",
   "app/components/public-navigation/__tests__/public-navbar-menu.test.ts",
+  "app/components/navigation/__tests__/docs-shell.dom.test.tsx",
   "app/components/navigation/__tests__/get-started-sidebar-card.dom.test.tsx",
   "app/components/navigation/__tests__/trial-sidebar-card.dom.test.tsx",
   "app/components/navigation/__tests__/use-section-link-history.dom.test.ts",
