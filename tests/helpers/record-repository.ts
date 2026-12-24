@@ -22,7 +22,7 @@ import { PrismaAutomationRuleRepo } from "@/features/automation-rules/prisma-aut
 import { PrismaRoutineRepo } from "@/ee/routines/prisma-routine.repository";
 import { PrismaAgentChatRepo } from "@/ee/agent-chat/prisma-agent-chat.repository";
 import { PrismaWikiPageRepo } from "@/features/wiki/prisma-wiki-page.repository";
-import { PrismaRoutineEventAccess } from "@/ee/routines/prisma-routine-event-access.repository";
+import { PrismaRoutineEventAccessRepo } from "@/ee/routines/prisma-routine-event-access.repository";
 import { PrismaUserRepo } from "@/features/user/prisma-user.repository";
 import { PrismaRoleRepo } from "@/features/role/prisma-role.repository";
 import { PrismaRecordFileRepo } from "@/features/records/prisma-record-file.repository";
@@ -82,7 +82,7 @@ function createTestRecordRepoOwners(): RecordRepoOwners {
     new PrismaRecordRecipientRepo(new PrismaUserRepo(new PermissionService(), new PrismaBillingUsageRepo())),
   );
   const routines: PrismaRoutineRepo = new PrismaRoutineRepo(
-    new PrismaRoutineEventAccess(reader),
+    new PrismaRoutineEventAccessRepo(reader),
     subscriptions,
     new PermissionService(),
     () => new PrismaAgentChatRepo(new PrismaWikiPageRepo(new PermissionService()), new PermissionService(), routines),

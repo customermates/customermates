@@ -15,10 +15,10 @@ describe("public acquisition UI contract", () => {
     const staticLayout = source("app/[locale]/(static)/layout.tsx");
     const contactPage = source("app/[locale]/(static)/contact/page.tsx");
 
-    expect(localeLayout).toContain("<PublicAdAttributionConsentCard />");
+    expect(localeLayout).toContain("<PublicAdAttributionConsent />");
     expect(localeLayout).toContain('env.APP_MODE === "cloud" && isContentLocale(locale)');
-    expect(staticLayout).not.toContain("PublicAdAttributionConsentCard");
-    expect(contactPage).not.toContain("PublicAdAttributionConsentCard");
+    expect(staticLayout).not.toContain("PublicAdAttributionConsent");
+    expect(contactPage).not.toContain("PublicAdAttributionConsent");
   });
 
   it("uses the current marketing system for shared heroes and closing panels", () => {

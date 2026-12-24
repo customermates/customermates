@@ -15,7 +15,7 @@ import { TEMPLATES_HUB_PATH, templatePagePath } from "@/core/templates/templates
 
 import { TemplateGallery } from "./template-gallery";
 
-export async function TemplatesHub({ locale }: { locale: string }) {
+export async function TemplateHub({ locale }: { locale: string }) {
   const options = pagePublicationOptions();
   if (hubVisibility(locale, options) === "hidden") notFound();
 

@@ -7,8 +7,8 @@ import type { CompleteOnboardingSetupStepRepo } from "@/features/onboarding-wiza
 import type { DeactivateUsersAfterSubscriptionGracePeriodRepo } from "@/ee/lifecycle/deactivate-users-after-subscription-grace-period.repo";
 import type { ExpireAdAttributionRepo } from "@/ee/lifecycle/expire-ad-attribution.repo";
 import type { SendLegalDocumentNoticesRepo } from "@/ee/lifecycle/send-legal-document-notices.repo";
-import type { SendTrialExtensionOfferActionRepo } from "@/ee/lifecycle/send-trial-extension-offer.repo";
-import type { SendWelcomeAndDemoActionRepo } from "@/ee/lifecycle/send-welcome-and-demo.repo";
+import type { SendTrialExtensionOfferRepo } from "@/ee/lifecycle/send-trial-extension-offer.repo";
+import type { SendWelcomeAndDemoRepo } from "@/ee/lifecycle/send-welcome-and-demo.repo";
 import type { DeleteAccountsForPlanUserRepo } from "@/ee/messaging/connect/delete-accounts-for-plan-user.repo";
 import type { WebhookUserRepo } from "@/ee/messaging/webhooks/account/webhook-user.repo";
 import type { WithdrawAdAttributionRepo } from "@/features/acquisition/withdraw-ad-attribution.repo";
@@ -82,8 +82,8 @@ export class PrismaUserRepo
     RegisterUserRepo,
     UpdateUserDetailsRepo,
     AdminUpdateUserDetailsRepo,
-    SendWelcomeAndDemoActionRepo,
-    SendTrialExtensionOfferActionRepo,
+    SendWelcomeAndDemoRepo,
+    SendTrialExtensionOfferRepo,
     DeactivateUsersAfterSubscriptionGracePeriodRepo,
     DeleteAccountsForPlanUserRepo,
     CountActiveUsersRepo,

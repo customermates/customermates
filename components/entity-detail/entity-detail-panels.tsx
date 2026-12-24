@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import type { ResizablePanelDefinition } from "@/components/layout/resizable-panels";
-import { ResizablePanelGroup } from "@/components/layout/resizable-panels";
+import { ResizablePanels } from "@/components/layout/resizable-panels";
 import { mergeStoredPanelSizes, readStoredPanelSizes } from "@/components/layout/resizable-panels.utils";
 import { useP13nColumnWidths } from "@/components/shared/use-p13n-column-widths";
 import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
@@ -131,7 +131,7 @@ export function EntityDetailPanels({
           </div>
         )}
 
-        <ResizablePanelGroup
+        <ResizablePanels
           data-detail-grid
           className="grid grid-cols-1 contain-[layout] @6xl/detail:flex-1 @6xl/detail:min-h-0 @6xl/detail:grid-cols-[var(--panel-grid-template)]"
           defaultTemplate={defaultTemplate}

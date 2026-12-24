@@ -53,7 +53,7 @@ vi.mock("@/components/ui/slider", () => ({
 }));
 
 vi.mock("../pricing-card", () => ({
-  PricingCardComponent: (props: { card: { plan: string }; displayPrice: string; priceSubtext?: string }) =>
+  PricingCard: (props: { card: { plan: string }; displayPrice: string; priceSubtext?: string }) =>
     createElement("article", {
       "data-plan": props.card.plan,
       "data-price": props.displayPrice,

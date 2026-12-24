@@ -52,7 +52,7 @@ vi.mock("@/app/[locale]/actions", () => ({
   reconcileAdAttributionWithdrawalAction: mocks.reconcile,
 }));
 
-import { PublicAdAttributionConsentCard } from "../public-ad-attribution-consent";
+import { PublicAdAttributionConsent } from "../public-ad-attribution-consent";
 
 let container: HTMLDivElement;
 let root: Root;
@@ -79,7 +79,7 @@ async function render(path: string, routerState: Record<string, unknown> = {}) {
   window.history.replaceState(routerState, "", path);
   mocks.pathname = new URL(path, window.location.origin).pathname;
   await act(async () => {
-    root.render(createElement(PublicAdAttributionConsentCard));
+    root.render(createElement(PublicAdAttributionConsent));
     await Promise.resolve();
     await Promise.resolve();
   });
@@ -89,12 +89,12 @@ async function navigate(path: string) {
   window.history.replaceState({ __NA: true }, "", path);
   mocks.pathname = new URL(path, window.location.origin).pathname;
   await act(async () => {
-    root.render(createElement(PublicAdAttributionConsentCard));
+    root.render(createElement(PublicAdAttributionConsent));
     await Promise.resolve();
   });
 }
 
-describe("PublicAdAttributionConsentCard", () => {
+describe("PublicAdAttributionConsent", () => {
   it.each(["gclid", "gbraid", "wbraid"])("opens only for a fresh %s click", async (kind) => {
     await render(`/en/features/cloud-crm?${kind}=paid-click`);
     const card = container.querySelector('[data-testid="ad-attribution-consent-card"]');

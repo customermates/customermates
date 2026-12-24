@@ -10,7 +10,7 @@ import { ArrowRight } from "lucide-react";
 
 import { AppLink } from "@/components/shared/app-link";
 
-import { PricingCardComponent } from "./pricing-card";
+import { PricingCard } from "./pricing-card";
 import {
   FREE_PLAN_ID,
   formatCommercialAmount,
@@ -74,7 +74,7 @@ export function PricingSection({
     });
 
     return (
-      <PricingCardComponent
+      <PricingCard
         key={card.plan}
         card={card}
         compact={compact}

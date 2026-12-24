@@ -163,7 +163,7 @@ const ParticipantLinkSearch = observer(
   },
 );
 
-export const ThreadPeopleManager = observer(({ participants, provider, canManage }: ManagerProps) => {
+export const ThreadParticipants = observer(({ participants, provider, canManage }: ManagerProps) => {
   const t = useTranslations();
   const { threadParticipantsStore: store, recordWorkspaceStore } = useRootStore();
 

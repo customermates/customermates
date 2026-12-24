@@ -20,7 +20,7 @@ import { Switch } from "@/components/ui/switch";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { cn } from "@/core/utils/cn";
 
-import { ThreadPeopleManager } from "./thread-participants";
+import { ThreadParticipants } from "./thread-participants";
 import { ThreadRecords } from "./thread-records";
 import { CopyableAddress } from "./copyable-address";
 import { participantAvatar, displayableIdentifier, participantLabel } from "@/ee/messaging/thread-display";
@@ -168,7 +168,7 @@ export const ThreadSettings = observer(
                     </div>
                   )}
 
-                  <ThreadPeopleManager canManage={canManageContacts} participants={linkable} provider={provider} />
+                  <ThreadParticipants canManage={canManageContacts} participants={linkable} provider={provider} />
                 </section>
               )}
 

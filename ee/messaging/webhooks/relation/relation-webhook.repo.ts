@@ -1,4 +1,4 @@
-export abstract class WebhookActivityRepo {
+export abstract class RelationWebhookRepo {
   abstract recordLinkedinConnectionAcceptedUnscoped(args: {
     companyId: string;
     connectedAccountId: string;

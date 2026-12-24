@@ -61,7 +61,7 @@ function currentAdAttributionVisit(): AdAttributionVisit | null {
   return { pendingAt: click.clickedAt, search: `?${params.toString()}`, provider: click.provider };
 }
 
-export function PublicAdAttributionConsentCard() {
+export function PublicAdAttributionConsent() {
   const t = useTranslations();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);

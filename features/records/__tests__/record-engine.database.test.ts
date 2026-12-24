@@ -124,7 +124,7 @@ const { ValidateWebhookDeliveryIdsInteractor } = await import(
   "@/core/validation/validators/validate-webhook-delivery-ids.interactor"
 );
 const { RoutineAdmission } = await import("@/ee/routines/routine-admission");
-const { PrismaRoutineEventAccess } = await import("@/ee/routines/prisma-routine-event-access.repository");
+const { PrismaRoutineEventAccessRepo } = await import("@/ee/routines/prisma-routine-event-access.repository");
 const { ProcessEventInteractor } = await import("@/features/event/process-event.interactor");
 const { ProcessDueEventsInteractor } = await import("@/features/event/process-due-events.interactor");
 const { PrismaEventLogRepo } = await import("@/features/event/prisma-event-log.repository");
@@ -1994,7 +1994,7 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
       companyId: f.company.id,
       ownerUserId: f.admin.id,
     });
-    const access = new PrismaRoutineEventAccess(createTestRecordRecipientReader());
+    const access = new PrismaRoutineEventAccessRepo(createTestRecordRecipientReader());
     const args = {
       event: "record.updated",
       entityId: service.recordId,

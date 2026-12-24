@@ -81,7 +81,7 @@ vi.mock("../template-gallery", () => ({
 import { SwitchKit } from "../switch-kit";
 import { TemplateDetail } from "../template-detail";
 import { TemplateProofBlock } from "../template-proof-block";
-import { TemplatesHub } from "../template-hub";
+import { TemplateHub } from "../template-hub";
 
 function publish(
   slug: string,
@@ -102,13 +102,13 @@ beforeEach(() => {
 
 describe("the templates hub", () => {
   it("answers 404 while no template has a page", async () => {
-    await expect(TemplatesHub({ locale: "en" })).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+    await expect(TemplateHub({ locale: "en" })).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
   });
 
   it("lists indexed and noindex pages, with the headline, the trial hint and the structured data", async () => {
     state.index = publish("sales-pipeline", "en", "noindex", publish("client-tracker", "en", "indexed"));
 
-    const html = await renderAsync(await TemplatesHub({ locale: "en" }));
+    const html = await renderAsync(await TemplateHub({ locale: "en" }));
 
     expect(html).toContain("Paste a template.");
     expect(html).toContain("Your AI agent builds the CRM.");

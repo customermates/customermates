@@ -10,7 +10,7 @@ vi.mock("next-intl", () => ({
     key === "ResizablePanels.resize" ? `Resize ${values?.before} and ${values?.after}` : key,
 }));
 
-import { ResizablePanelGroup } from "../resizable-panels";
+import { ResizablePanels } from "../resizable-panels";
 
 const roots: Root[] = [];
 const containers: HTMLElement[] = [];
@@ -60,7 +60,7 @@ function dispatchPointer(
 }
 
 function view(onSizesCommit = vi.fn()) {
-  return createElement(ResizablePanelGroup, {
+  return createElement(ResizablePanels, {
     className: "grid grid-cols-[var(--panel-grid-template)]",
     defaultTemplate: "300px 1px minmax(300px, 1fr)",
     panels: [
@@ -87,7 +87,7 @@ function view(onSizesCommit = vi.fn()) {
 }
 
 function threePanelView(onSizesCommit = vi.fn()) {
-  return createElement(ResizablePanelGroup, {
+  return createElement(ResizablePanels, {
     className: "grid grid-cols-[var(--panel-grid-template)]",
     defaultTemplate: "3fr 1px 4fr 1px 3fr",
     panels: [
@@ -176,7 +176,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("ResizablePanelGroup", () => {
+describe("ResizablePanels", () => {
   it("exposes a labelled range separator for the neighboring panels", async () => {
     const container = await mount(view());
     const { handle } = prepareHandle(container);

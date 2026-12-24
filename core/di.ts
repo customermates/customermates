@@ -118,7 +118,7 @@ import { RoutineTrashBlockers } from "@/ee/routines/routine-trash-blockers";
 import { PruneRoutineRunsInteractor } from "@/ee/routines/prune-routine-runs.interactor";
 import { ReconcileRoutineRunsInteractor } from "@/ee/routines/reconcile-routine-runs.interactor";
 import { ReleaseOwnerRoutinesInteractor } from "@/ee/routines/release-owner-routines.interactor";
-import { PrismaRoutineEventAccess } from "@/ee/routines/prisma-routine-event-access.repository";
+import { PrismaRoutineEventAccessRepo } from "@/ee/routines/prisma-routine-event-access.repository";
 import { RunRoutineNowInteractor } from "@/ee/routines/run-routine-now.interactor";
 import { StartRoutineRunInteractor } from "@/ee/routines/start-routine-run.interactor";
 import { SweepDueRoutinesInteractor } from "@/ee/routines/sweep-due-routines.interactor";
@@ -1104,14 +1104,14 @@ export const getSweepRecordDeliveriesInteractor = () =>
   );
 export const getRoutineRepo = (companyId?: string) =>
   new PrismaRoutineRepo(
-    getRoutineEventAccess(),
+    getRoutineEventAccessRepo(),
     getRecordEventSubscriptionRepo(companyId),
     getPermissionService(),
     () => getAgentChatRepo(),
     companyId,
   );
 
-export const getRoutineEventAccess = () => new PrismaRoutineEventAccess(getRecordRecipientReader());
+export const getRoutineEventAccessRepo = () => new PrismaRoutineEventAccessRepo(getRecordRecipientReader());
 export const getWebhookDeliveryRepo = () => new PrismaWebhookDeliveryRepo(getRecordRecipientReader());
 export const getEventLogRepo = () => new PrismaEventLogRepo(getBackgroundTaskService());
 export const getWikiPageRepo = (companyId?: string) =>
@@ -2624,7 +2624,7 @@ export const getStartRoutineRunInteractor = () =>
     getRoutineRepo(),
     getAgentChatRepo(),
     getSendAgentMessageInteractor(),
-    getRoutineEventAccess(),
+    getRoutineEventAccessRepo(),
   );
 
 export const getFailRoutineRunInteractor = () => new FailRoutineRunInteractor(getRoutineRepo());

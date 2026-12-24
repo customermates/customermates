@@ -15,7 +15,7 @@ import type { SetConnectedAccountVisibilityRepo } from "../connect/set-connected
 import type { SetConnectedAccountSignatureRepo } from "../connect/set-connected-account-signature.repo";
 import type { AccountWebhookRepo } from "../webhooks/account/account-webhook.repo";
 import type { ListAccountIdsByUnipileIdUnscopedRepo } from "../webhooks/list-account-ids-by-unipile-id-unscoped.repo";
-import type { WebhookActivityRepo } from "../webhooks/relation/relation-webhook.repo";
+import type { RelationWebhookRepo } from "../webhooks/relation/relation-webhook.repo";
 import type { ConnectedAccountRecord } from "../messaging.schema";
 import { parseAccountConnectionDetails } from "../account-connection.schema";
 import type { EmailSettings } from "../email-settings";
@@ -89,7 +89,7 @@ export class PrismaConnectedAccountRepo
     ListAccountIdsByUnipileIdUnscopedRepo,
     ThreadAccountOwnersRepo,
     MoveEmailThreadAccountRepo,
-    WebhookActivityRepo,
+    RelationWebhookRepo,
     DeleteAccountForBillingRepo,
     DeleteAccountsForPlanConnectedAccountRepo,
     DeleteConnectedAccountsForExpiredTrialsRepo,
@@ -177,7 +177,7 @@ export class PrismaConnectedAccountRepo
 
   @BypassTenantGuard
   async recordLinkedinConnectionAcceptedUnscoped(
-    args: RepoArgs<WebhookActivityRepo, "recordLinkedinConnectionAcceptedUnscoped">,
+    args: RepoArgs<RelationWebhookRepo, "recordLinkedinConnectionAcceptedUnscoped">,
   ) {
     const payload = {
       fullName: args.fullName,
