@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { isTenantGuardBypassed } from "@/core/decorators/tenant-context";
+
 import { ReleaseOwnerRoutinesInteractor } from "../release-owner-routines.interactor";
 
 const COMPANY = "00000000-0000-4000-8000-000000000011";
@@ -66,5 +68,16 @@ describe("releasing everything an unavailable owner runs", () => {
       now: NOW,
     });
     expect(rules.disableOwnerRulesUnscoped).toHaveBeenCalledExactlyOnceWith(COMPANY, OWNER, "ownerInactive");
+  });
+
+  it("runs every step for a caller that stands in no workspace, like the operator console", async () => {
+    const { calls, webhooks, interactor } = setup();
+    webhooks.pauseOwnedBy.mockImplementation(() => {
+      calls.push(isTenantGuardBypassed() ? "webhooks" : "webhooks of the caller");
+      return Promise.resolve(["webhook-1"]);
+    });
+
+    expect(await interactor.invoke({ companyId: COMPANY, ownerUserId: OWNER })).toMatchObject({ webhooksPaused: 1 });
+    expect(calls).toEqual(["reconcile", "block", "routines", "rules", "webhooks", "runners"]);
   });
 });

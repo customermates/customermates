@@ -21,7 +21,7 @@ No-tenant system example: `features/contact/send-contact-inquiry.interactor.ts`.
 | Decorator | Use |
 | --- | --- |
 | `@TenantInteractor(permission?)` | Establishes user, company, RBAC and tenant context |
-| `@SystemInteractor` | Public forms, crons, webhooks, workflow steps |
+| `@SystemInteractor` | Public forms, crons, webhooks, workflow steps, and a step that members, operators and jobs share (`ee/routines/release-owner-routines.interactor.ts`) |
 | `@OperatorInteractor` | Platform operator console (`ee/operator/`); requires a fresh interactive operator session |
 | `@OperatorReadInteractor` | Operator reads that an operator API key may also call |
 | `@AllowInDemoMode` | Marks an interactor as callable in demo mode; without it `@TenantInteractor` and `@SystemInteractor` refuse the call there. On reads, never on writes |

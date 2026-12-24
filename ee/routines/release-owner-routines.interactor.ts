@@ -4,10 +4,12 @@ import type { WebhookOwnerGuard } from "@/features/webhook/webhook-owner-guard";
 import type { ReconcileRoutineRunsInteractor } from "./reconcile-routine-runs.interactor";
 import type { ReleaseOwnerRoutinesRepo } from "./release-owner-routines.repo";
 
+import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { AUTOMATION_DISABLED_REASON_OWNER_INACTIVE } from "@/features/automation-rules/automation-disabled-reason";
 
 export type ReleaseOwnerRulesRepo = Pick<AutomationRuleRepo, "disableOwnerRulesUnscoped">;
 
+@SystemInteractor
 export class ReleaseOwnerRoutinesInteractor {
   constructor(
     private repo: ReleaseOwnerRoutinesRepo,

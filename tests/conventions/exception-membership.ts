@@ -30,7 +30,13 @@ export const REGISTRY_FILES: Readonly<Record<string, readonly Registry[]>> = {
   "raw-sql-tenancy.test.ts": registries("ALLOWLIST"),
   "ui-wording.test.ts": registries("SHARED_ACTION_WORD_EXEMPTIONS", "GERMAN_TERM_EXEMPTIONS"),
   "i18n-parity.test.ts": registries("ALLOWED_LOCALIZED_NUMBERS", "ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS"),
-  "interactor-error-contract.test.ts": registries("CLIENT_ACCESS_ERROR_ALLOWLIST"),
+  "interactor-error-contract.test.ts": [
+    ...registries("CLIENT_ACCESS_ERROR_ALLOWLIST"),
+    {
+      name: "UNDECORATED_ALLOWLIST",
+      base: { file: "operator-access-boundary.test.ts", name: "UNDECORATED_ALLOWLIST" },
+    },
+  ],
   "locale-consumer-audit.test.ts": registries(
     "ALLOWED",
     "ALLOWED_AMBIENT_FORMATTING_SITES",
@@ -40,7 +46,6 @@ export const REGISTRY_FILES: Readonly<Record<string, readonly Registry[]>> = {
   "di-boundaries.test.ts": registries("STEP_REPOSITORY_ALLOWLIST"),
   "migration-order.test.ts": registries("SHARED_TIMESTAMP_EXCEPTIONS"),
   "docs-fixed-host.test.ts": registries("ALLOWED"),
-  "operator-access-boundary.test.ts": registries("UNDECORATED_ALLOWLIST"),
   "overlay-contract.test.ts": registries("FIXED_SURFACE_ALLOWLIST", "DETACHED_PANEL_EXEMPTIONS"),
   "page-state-contract.test.ts": registries("PAGE_VIEW_SWITCH_EXCEPTIONS"),
   "prisma-tenant-fk.test.ts": registries("TENANT_FK_ALLOWLIST", "TENANT_KEY_EXCEPTIONS"),
