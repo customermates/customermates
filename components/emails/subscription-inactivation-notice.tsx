@@ -1,9 +1,7 @@
+import type { EmailLayoutSharedProps } from "@/components/emails/base/email-layout";
+
 import enMessages from "@/i18n/locales/en.json";
-import { EmailButton } from "@/components/emails/base/email-button";
-import { EmailLayout, type EmailLayoutSharedProps } from "@/components/emails/base/email-layout";
-import { EmailLink } from "@/components/emails/base/email-link";
-import { EmailSection } from "@/components/emails/base/email-section";
-import { EmailText } from "@/components/emails/base/email-text";
+import { NoticeEmail } from "@/components/emails/base/notice-email";
 import { PREVIEW_EMAIL_LAYOUT_PROPS } from "@/components/emails/preview-layout-props";
 import { env } from "@/env";
 
@@ -27,34 +25,17 @@ export default function SubscriptionInactivationNotice({
   cta,
   dismiss,
   scheduleFallback,
-  signoff,
-  subject,
-  title,
   href,
-  ...layoutProps
+  ...notice
 }: Props) {
-  const resolvedHref = href ?? CONTACT_HREF;
-
   return (
-    <EmailLayout {...layoutProps} preview={subject} title={title}>
-      <EmailText>{greeting}</EmailText>
-
-      <EmailText>{body}</EmailText>
-
-      <EmailSection>
-        <EmailButton href={resolvedHref}>{cta}</EmailButton>
-      </EmailSection>
-
-      <EmailText muted>{dismiss}</EmailText>
-
-      <EmailText muted>
-        {scheduleFallback}
-
-        <EmailLink href={resolvedHref}>{resolvedHref}</EmailLink>
-      </EmailText>
-
-      <EmailText preLine>{signoff}</EmailText>
-    </EmailLayout>
+    <NoticeEmail
+      {...notice}
+      button={{ label: cta, href: href ?? CONTACT_HREF }}
+      linkIntro={scheduleFallback}
+      note={dismiss}
+      paragraphs={[greeting, body]}
+    />
   );
 }
 
