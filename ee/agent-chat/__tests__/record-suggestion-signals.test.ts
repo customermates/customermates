@@ -1,5 +1,5 @@
 import type { RecordField, RecordModel, RecordRef } from "@/features/records/record-model.schema";
-import type { RecordAccessMap } from "@/features/records/record-query.schema";
+import type { RecordAccessMap, RecordReadScope } from "@/features/records/record-query.schema";
 
 import { describe, expect, it, vi } from "vitest";
 
@@ -53,23 +53,22 @@ function signals({
   model,
   records = {},
   access,
-  examples = null,
+  examples = [],
   creatable = [],
 }: {
   model: RecordModel;
   records?: Record<string, string[]>;
   access: Record<string, Access>;
-  examples?: RecordRef[] | null;
+  examples?: RecordRef[];
   creatable?: string[];
 }) {
   const user = createMockUserWithPermissions([]);
   const accessMap: RecordAccessMap = new Map(
     Object.entries(access).map(([typeId, scope]) => [typeId, { userId: user.id, access: scope }]),
   );
-  const query = vi.fn().mockImplementation((spec: { typeId: string; pageSize: number }) => {
-    const ids = records[spec.typeId] ?? [];
-    return Promise.resolve({ records: ids.slice(0, spec.pageSize).map((id) => ({ id })), total: ids.length });
-  });
+  const hasReadableRecord = vi.fn((typeId: string, _scope: RecordReadScope, exceptIds: string[] = []) =>
+    Promise.resolve((records[typeId] ?? []).some((id) => !exceptIds.includes(id))),
+  );
   const policy = {
     load: vi.fn().mockResolvedValue({
       actor: { id: user.id },
@@ -80,16 +79,16 @@ function signals({
     }),
   };
   const setups = {
-    findCurrent: vi.fn().mockResolvedValue(examples && { created: { sampleRecords: examples } }),
+    findExampleRecords: vi.fn().mockResolvedValue(examples),
   };
   const subject = () =>
     new RecordSuggestionSignals(
-      { getModel: vi.fn().mockResolvedValue(model), query } as never,
+      { getModel: vi.fn().mockResolvedValue(model), hasReadableRecord } as never,
       policy as never,
       setups as never,
     );
   return {
-    query,
+    hasReadableRecord,
     read: () => runWithTenant(user, () => subject().read()),
     contactsStep: () => runWithTenant(user, () => subject().contactsStep()),
   };
@@ -97,7 +96,7 @@ function signals({
 
 describe("record suggestion signals", () => {
   it("reports records from any readable list and stops at the first one with an own record", async () => {
-    const { query, read } = signals({
+    const { hasReadableRecord, read } = signals({
       model: model([
         list(SECRET, "Secrets"),
         list(POSITIONS, "Positions", { embedded: true }),
@@ -110,18 +109,17 @@ describe("record suggestion signals", () => {
     });
 
     expect(await read()).toEqual({ records: true, ownRecords: true });
-    expect(query.mock.calls.map(([spec]) => spec.typeId)).toEqual([PROJECTS]);
-    expect(query.mock.calls[0]?.[2].get(PROJECTS)?.access).toBe("own");
+    expect(hasReadableRecord.mock.calls).toEqual([[PROJECTS, expect.objectContaining({ access: "own" }), []]]);
   });
 
   it("reports no records for a workspace without lists or with only empty lists", async () => {
     const empty = signals({ model: model([]), access: {} });
     expect(await empty.read()).toEqual({ records: false, ownRecords: false });
-    expect(empty.query).not.toHaveBeenCalled();
+    expect(empty.hasReadableRecord).not.toHaveBeenCalled();
 
     const quiet = signals({ model: model([list(PROJECTS, "Projects")]), access: { [PROJECTS]: "all" } });
     expect(await quiet.read()).toEqual({ records: false, ownRecords: false });
-    expect(quiet.query).toHaveBeenCalledTimes(1);
+    expect(quiet.hasReadableRecord).toHaveBeenCalledTimes(1);
   });
 
   it("does not take the examples of the setup for own records", async () => {
