@@ -8,6 +8,7 @@ import {
   resolveOperatorEmail,
   resolveOptionalHttpUrl,
   resolvePostalCodeDataUrl,
+  resolveResendApiKey,
   resolveSwitch,
   resolveTrustedProxyHops,
 } from "@/core/config/environment";
@@ -58,7 +59,7 @@ export const env = {
     process.env.WEBHOOK_BLOCK_PRIVATE_DESTINATIONS,
   ),
 
-  RESEND_API_KEY: process.env.RESEND_API_KEY,
+  RESEND_API_KEY: resolveResendApiKey(process.env),
   RESEND_OPERATOR_EMAIL: resolveOperatorEmail(process.env),
 
   WORKFLOW_TARGET_WORLD: process.env.WORKFLOW_TARGET_WORLD,
