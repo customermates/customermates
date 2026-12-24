@@ -3870,11 +3870,11 @@
     "previewUnsupported": "💬 Mensagem não compatível",
     "previewVideo": "🎥 Vídeo",
     "previewVoice": "🎙️ Mensagem de voz",
-    "rateLimited": "Este canal atingiu o limite de requisições. Você pode tentar novamente {retryAfter, select, later {mais tarde} other {{retryAfter}}}.",
+    "rateLimited": "Este canal atingiu o limite de solicitações.Você pode tentar novamente {retryAfter, select, later {mais tarde} other {{retryAfter}}}.",
     "refreshDone": "Caixa de entrada atualizada.",
     "refreshNeedsReconnect": "{count, plural, one {# canal precisa ser reconectado} other {# canais precisam ser reconectados}} antes de sincronizar. Você pode fazer isso em Configurações › Conexões.",
     "refreshPartial": "{count, plural, one {Não foi possível atualizar # canal} other {Não foi possível atualizar # canais}}. A caixa de entrada mostra o que foi sincronizado antes.",
-    "refreshRateLimited": "Alguns canais atingiram o limite de requisições. Tente novamente em alguns minutos.",
+    "refreshRateLimited": "Alguns canais atingiram o limite de solicitações.Tente novamente em alguns minutos.",
     "resyncThread": "Ressincronizar conversa",
     "resyncThreadDone": "Conversa atualizada",
     "resyncThreadFailed": "Não foi possível atualizar a conversa",
@@ -7142,7 +7142,7 @@
   },
   "WebhookModal": {
     "allAccessibleTypes": "Todas as listas acessíveis",
-    "bodyTemplateDescription": "Modelo JSON opcional para o corpo da requisição, para destinatários que esperam um formato fixo. Deixe em branco para enviar o envelope de evento padrão.",
+    "bodyTemplateDescription": "Modelo JSON opcional para o corpo da solicitação, para destinatários que esperam um formato fixo. Deixe em branco para enviar o envelope de evento padrão.",
     "currentUser": "Membro atual",
     "disabled": "Desativado",
     "enabled": "Ativado",
@@ -7155,9 +7155,9 @@
     "pausedTriggerFieldDeleted": "Este webhook foi pausado porque o campo que o disparava foi excluído. Escolha um novo gatilho e depois ative-o novamente.",
     "recordOwner": "Proprietário do acesso aos registros",
     "recordOwnerHelp": "As entregas de registros usam as permissões atuais deste membro. Somente um administrador pode escolher outro proprietário. Os filtros são avaliados quando um registro muda; registros excluídos não aplicam filtros.",
-    "secretDescription": "Segredo de assinatura opcional usado para gerar uma assinatura HMAC-SHA256 enviada no cabeçalho X-Webhook-Signature. Para verificar, gere o hash do corpo da requisição com este segredo usando HMAC-SHA256 e compare com o valor do cabeçalho.",
+    "secretDescription": "Segredo de assinatura opcional usado para gerar uma assinatura HMAC-SHA256 enviada no cabeçalho X-Webhook-Signature. Para verificar, gere o hash do corpo da solicitação com este segredo usando HMAC-SHA256 e compare com o valor do cabeçalho.",
     "title": "Webhook",
-    "urlDescription": "A URL do endpoint para a qual os eventos do webhook serão enviados por requisições POST."
+    "urlDescription": "A URL do endpoint para a qual os eventos do webhook serão enviados por solicitações POST."
   },
   "WebhooksCard": {
     "emptyBody": "Adicione um webhook para enviar os eventos do espaço de trabalho aos seus sistemas.",
