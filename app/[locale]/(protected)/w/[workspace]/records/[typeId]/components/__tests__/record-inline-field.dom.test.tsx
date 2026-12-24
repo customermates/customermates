@@ -62,6 +62,7 @@ function List({ fields, rows }: { fields: RecordFieldView[]; rows: string[] }) {
     isItemSelectable: () => true,
     type: { primaryFieldId: TYPE },
     rootStore: { localeStore: { getTranslation: (key: string) => key } },
+    keepRow: () => () => undefined,
     updateRecordField,
   } as unknown as RecordsStore;
   return (
@@ -139,10 +140,12 @@ afterEach(() => {
 describe("a list cell that is being edited", () => {
   it("goes on to the next cell with Tab once the value is saved", async () => {
     press("Tab");
-    expect(updateRecordField).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ id: RECORD }), REMARKS, {
-      kind: "text",
-      value: "Call back on Monday",
-    });
+    expect(updateRecordField).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ id: RECORD }),
+      REMARKS,
+      { kind: "text", value: "Call back on Monday" },
+      expect.any(Function),
+    );
 
     await finishSaving();
 
