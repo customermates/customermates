@@ -200,6 +200,17 @@ describe("xlsx value parsing", () => {
     expect(column(["12/31/29", "12/31/99"], fields.start, "de")).toEqual(["2029-12-31", "1999-12-31"]);
   });
 
+  it("refuses a year alone instead of reading it as an Excel day number", () => {
+    expect(column([1998, "2026", 45658, "45658", 1899], fields.start, "en")).toEqual([
+      "invalidDate: 1998",
+      "invalidDate: 2026",
+      "2025-01-01",
+      "2025-01-01",
+      "1905-03-13",
+    ]);
+    expect(column([new Date(Date.UTC(1905, 5, 20))], fields.start, "en")).toEqual(["1905-06-20"]);
+  });
+
   it("reports every cell with a separator when the cells of a column contradict each other", () => {
     expect(column(["1.234,50", "1,234.50", "12.500", "40", 1.5], fields.budget, "de")).toEqual([
       "invalidNumber: 1.234,50",

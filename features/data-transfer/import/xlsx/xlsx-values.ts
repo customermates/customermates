@@ -91,7 +91,8 @@ function utcDate(date: Date): string {
 }
 
 export function excelSerialDate(serial: number): Date | null {
-  if (!Number.isFinite(serial) || serial < 1 || serial >= 2_958_466) return null;
+  const yearAlone = Number.isInteger(serial) && serial >= 1900 && serial <= 2100;
+  if (yearAlone || !Number.isFinite(serial) || serial < 1 || serial >= 2_958_466) return null;
   return new Date(EXCEL_EPOCH_MS + Math.round(serial * DAY_MS));
 }
 
