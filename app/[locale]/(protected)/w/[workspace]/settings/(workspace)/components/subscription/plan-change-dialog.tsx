@@ -18,7 +18,7 @@ export function PlanChangeDialog({ plan, onCancel, onOpen }: Props) {
     <ConfirmDialog
       anchorScope="settings-billing-plan-change-open"
       confirmLabel={t("Subscription.change.open")}
-      confirmVariant="ink"
+      confirmVariant="default"
       description={t("Subscription.change.where")}
       open={plan !== null}
       title={t("Subscription.change.title", { plan: name })}

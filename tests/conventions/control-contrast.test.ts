@@ -24,7 +24,6 @@ const GROUNDS = ["--background", "--card", "--sidebar"];
 
 const BUTTON_KINDS: Record<NonNullable<VariantProps<typeof buttonVariants>["variant"]>, "filled" | "light"> = {
   default: "filled",
-  ink: "filled",
   destructive: "filled",
   secondary: "light",
   field: "light",

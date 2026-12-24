@@ -65,7 +65,7 @@ export const AutomationBuilderModal = observer(function AutomationBuilderModal({
         ? agentEffect.effect.runtime
         : null;
   const runtime: AutomationRuntimeBadge = agentRuntime
-    ? { label: agentRuntimeLabel(agentRuntime, t), variant: agentRuntime === "mate" ? "ink" : "outline" }
+    ? { label: agentRuntimeLabel(agentRuntime, t), variant: agentRuntime === "mate" ? "default" : "outline" }
     : { label: t("Automations.canvas.runtime.free"), variant: "secondary" };
   const meta: AutomationDrawerMeta = {
     owner: owner

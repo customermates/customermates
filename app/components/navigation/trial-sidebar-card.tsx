@@ -161,7 +161,7 @@ function PlanSidebarCard({
 
       {price ? <span className="text-micro leading-4 text-muted-foreground">{price}</span> : null}
 
-      <Button asChild className="mt-1 w-full" size="sm" variant="ink">
+      <Button asChild className="mt-1 w-full" size="sm">
         <IntlLink href={href} onClick={onNavigate}>
           {ctaLabel}
         </IntlLink>

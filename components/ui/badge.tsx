@@ -11,7 +11,6 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default: "bg-primary/10 text-primary-soft-foreground [a&]:hover:bg-primary/15",
-        ink: "bg-primary/10 text-primary-soft-foreground [a&]:hover:bg-primary/15",
         blue: "bg-chip-blue/15 text-chip-blue-foreground [a&]:hover:bg-chip-blue/25",
         secondary: "bg-foreground/5 text-foreground/80 [a&]:hover:bg-foreground/10",
         destructive: "bg-destructive/12 text-destructive-soft-foreground [a&]:hover:bg-destructive/20",
@@ -29,7 +28,6 @@ const badgeVariants = cva(
     },
     compoundVariants: [
       { variant: "default", interactive: true, class: "hover:bg-primary/15" },
-      { variant: "ink", interactive: true, class: "hover:bg-primary/15" },
       { variant: "blue", interactive: true, class: "hover:bg-chip-blue/25" },
       { variant: "secondary", interactive: true, class: "hover:bg-foreground/10" },
       { variant: "destructive", interactive: true, class: "hover:bg-destructive/20" },

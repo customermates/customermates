@@ -243,7 +243,7 @@ export const RoutineModal = observer(() => {
                 avatarUrl: owner.avatarUrl,
               }
             : null,
-          runtime: { label: t("Automations.canvas.runtime.mate"), variant: "ink" },
+          runtime: { label: t("Automations.canvas.runtime.mate"), variant: "default" },
           lastRun: latestRunAt
             ? t("AutomationRules.lastRun", { time: intlStore.formatRelativeTime(latestRunAt) })
             : t("AutomationRules.neverRun"),

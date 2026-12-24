@@ -206,7 +206,7 @@ describe("catalog-backed pricing rendering", () => {
     expect(html).not.toContain('role="button"');
     expect(actions.map(({ plan, type, variant, children }) => ({ plan, type, variant, children }))).toEqual([
       { plan: "starter", type: "button", variant: "secondary", children: "Subscription.picker.choose" },
-      { plan: "pro", type: "button", variant: "ink", children: "Subscription.picker.choose" },
+      { plan: "pro", type: "button", variant: "default", children: "Subscription.picker.choose" },
       { plan: "business", type: "button", variant: "secondary", children: "Subscription.picker.choose" },
       { plan: "max", type: "button", variant: "secondary", children: "Subscription.picker.choose" },
     ]);

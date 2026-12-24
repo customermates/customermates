@@ -18,7 +18,7 @@ import { useIsWiderThan } from "@/hooks/use-media-query";
 
 export type AutomationRuntimeBadge = {
   label: string;
-  variant: "secondary" | "ink" | "outline";
+  variant: "secondary" | "default" | "outline";
 };
 
 export type AutomationDrawerMeta = {

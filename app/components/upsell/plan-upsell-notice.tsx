@@ -48,7 +48,7 @@ export const PlanUpsellNotice = observer(function PlanUpsellNotice({
       {...data}
       action={
         canChangePlan ? (
-          <Button asChild size={compact ? "xs" : "sm"} variant="ink">
+          <Button asChild size={compact ? "xs" : "sm"}>
             <IntlLink href={billingHref(plan)} onClick={onNavigate}>
               {t("Upsell.upgradeTo", { plan: planName })}
             </IntlLink>

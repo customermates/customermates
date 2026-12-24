@@ -74,7 +74,7 @@ const PlanPausedCardContent = observer(function PlanPausedCard({ ownerName }: Pr
       </AppCardBody>
 
       <AppCardFooter className="flex-col gap-2">
-        <Button className="w-full" variant="ink" onClick={() => window.location.reload()}>
+        <Button className="w-full" onClick={() => window.location.reload()}>
           {t("Common.actions.refresh")}
         </Button>
 

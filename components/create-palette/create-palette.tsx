@@ -30,7 +30,7 @@ export type CreatePaletteTemplate = {
   description?: string;
   keywords?: readonly string[];
   icon: LucideIcon;
-  badge?: { label: string; tone: "ink" | "outline" };
+  badge?: { label: string; tone: "default" | "outline" };
 };
 
 export type CreatePaletteAi = {

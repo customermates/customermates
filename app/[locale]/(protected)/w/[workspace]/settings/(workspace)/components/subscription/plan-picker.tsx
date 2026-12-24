@@ -186,7 +186,7 @@ export const PlanPicker = observer(function PlanPicker({
               data-direction={direction ?? undefined}
               disabled={isLoading || isCurrent}
               type="button"
-              variant={featured && !isCurrent ? "ink" : direction === "upgrade" ? "ink" : "secondary"}
+              variant={(featured && !isCurrent) || direction === "upgrade" ? "default" : "secondary"}
               onClick={() => handleSelect(selection, planName)}
             >
               {direction === "current"

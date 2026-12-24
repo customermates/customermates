@@ -11,7 +11,6 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: `bg-primary text-primary-foreground hover:bg-primary/90 ${FOCUS_LINE_CLASS}`,
-        ink: `bg-primary text-primary-foreground hover:bg-primary/90 ${FOCUS_LINE_CLASS}`,
         destructive: `bg-destructive-soft-foreground text-destructive-foreground hover:bg-destructive-soft-foreground/90 dark:bg-destructive dark:hover:bg-destructive/90 ${FOCUS_LINE_CLASS}`,
         secondary: "border border-border bg-secondary text-secondary-foreground shadow-xs hover:bg-accent",
         field:

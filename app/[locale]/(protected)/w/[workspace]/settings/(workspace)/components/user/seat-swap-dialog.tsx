@@ -29,7 +29,7 @@ export function SeatSwapDialog({ target, isAdmin, onClose }: Props) {
       busy={busy}
       confirmDisabled={!isAdmin}
       confirmLabel={t("PlanPause.swapConfirm")}
-      confirmVariant="ink"
+      confirmVariant="default"
       description={isAdmin ? t("PlanPause.swapDescription", { name }) : t("PlanPause.swapNeedsAdmin", { name })}
       open={target !== null}
       title={t("PlanPause.swapTitle", { name })}

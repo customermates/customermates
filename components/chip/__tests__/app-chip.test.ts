@@ -25,7 +25,10 @@ const TestAppChip = AppChip as ComponentType<{
   tooltip?: ReactNode;
 }>;
 
-const VariantAppChip = AppChip as ComponentType<{ children?: ReactNode; variant?: "secondary" | "warning" }>;
+const VariantAppChip = AppChip as ComponentType<{
+  children?: ReactNode;
+  variant?: "default" | "ink" | "secondary" | "warning";
+}>;
 
 beforeEach(() => {
   harness.isTruncated = false;
@@ -88,6 +91,16 @@ describe("AppChip tooltip repeating its own label", () => {
     const markup = renderToStaticMarkup(createElement(TestAppChip, { tooltip: "Services" }, nestedLabel()));
 
     expect(markup).toContain('data-tooltip-content="true">Services</span>');
+  });
+});
+
+describe("AppChip colours", () => {
+  it("draws the stored colour named default in violet, and ink in the colour of the main action", () => {
+    const stored = renderToStaticMarkup(createElement(VariantAppChip, { variant: "default" }, "Customer"));
+    const ink = renderToStaticMarkup(createElement(VariantAppChip, { variant: "ink" }, "Customer"));
+
+    expect(stored).toContain("bg-chip-blue/15 text-chip-blue-foreground");
+    expect(ink).toContain("bg-primary/10 text-primary-soft-foreground");
   });
 });
 

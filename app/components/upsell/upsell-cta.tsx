@@ -31,7 +31,7 @@ const UpsellCtaContent = observer(function UpsellCtaContent({ plan, onNavigate }
   }
 
   return (
-    <Button asChild className="w-full" variant="ink">
+    <Button asChild className="w-full">
       <IntlLink data-upsell-plan-target={plan} href={billingHref(plan)} onClick={onNavigate}>
         {t("Upsell.upgradeTo", { plan: planName })}
       </IntlLink>

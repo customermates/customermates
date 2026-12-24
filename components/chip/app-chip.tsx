@@ -27,13 +27,22 @@ const chipVariants = cva("", {
 const NEUTRAL_CHIP_VARIANTS = new Set(["secondary", "outline", "ghost", "link"]);
 const TINTED_CHIP_PARTS_CLASS_NAME = "[&_[data-chip-part]]:text-current/70";
 
-type Props = Omit<ComponentProps<typeof Badge>, "children"> & {
+type BadgeVariant = ComponentProps<typeof Badge>["variant"];
+type ChipVariant = BadgeVariant | "ink";
+
+type Props = Omit<ComponentProps<typeof Badge>, "children" | "variant"> & {
+  variant?: ChipVariant;
   children: ReactNode;
   startContent?: ReactNode;
   endContent?: ReactNode;
   tooltip?: ReactNode;
   focusableTooltip?: boolean;
 } & VariantProps<typeof chipVariants>;
+
+function badgeVariant(variant: ChipVariant): BadgeVariant {
+  if (variant === "default") return "blue";
+  return variant === "ink" ? "default" : variant;
+}
 
 function labelText(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
@@ -73,7 +82,7 @@ export function AppChip({
       interactive={interactive}
       // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a truncated, noninteractive chip needs a keyboard focus target for its tooltip
       tabIndex={tabIndex ?? keyboardTooltipTabIndex}
-      variant={variant === "default" ? "blue" : variant}
+      variant={badgeVariant(variant)}
       {...props}
     >
       {startContent}
