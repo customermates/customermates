@@ -1,5 +1,6 @@
 import type { EntitlementFeature } from "./entitlements";
 import type { EntitlementSubscriptionRepo } from "./entitlement-subscription.repo";
+import type { Translator } from "@/i18n/get-translator";
 import type { AppLocale } from "@/i18n/locale-registry";
 
 import type { z } from "zod";
@@ -26,15 +27,14 @@ export type EntitlementDenial = {
   error: z.ZodError;
   code: EntitlementDenialCode;
 };
-type Translator = Awaited<ReturnType<typeof getTranslations>>;
 
 async function resolveEntitlementTranslator(locale?: AppLocale): Promise<Translator> {
-  if (locale) return (await getTranslator(locale)) as Translator;
+  if (locale) return getTranslator(locale);
 
   try {
     return await getTranslations();
   } catch {
-    return (await getTranslator(DEFAULT_LOCALE)) as Translator;
+    return getTranslator(DEFAULT_LOCALE);
   }
 }
 

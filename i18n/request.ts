@@ -1,10 +1,9 @@
 import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
 
-import { errorReportingEnabled } from "@/core/errors/reporting-provider";
-
-import { messagesForErrorReporting } from "./error-reporting-messages";
+import { loadMessages } from "./messages";
 import { routing } from "./routing";
+import { TIME_ZONE } from "./time-zone";
 
 export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale;
@@ -12,6 +11,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
 
   return {
     locale,
-    messages: messagesForErrorReporting((await import(`./locales/${locale}.json`)).default, errorReportingEnabled()),
+    messages: await loadMessages(locale),
+    timeZone: TIME_ZONE,
   };
 });
