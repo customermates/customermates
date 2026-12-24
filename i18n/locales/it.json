@@ -630,11 +630,11 @@
             },
             "next-actions": {
               "label": "Consiglia le prossime azioni",
-              "prompt": "Analizza il mio CRM e consigliami le tre azioni successive di maggior valore."
+              "prompt": "Analizza il mio CRM e consigliami le tre prossime azioni di maggior valore."
             },
             "summary": {
               "label": "Riepiloga il mio spazio di lavoro",
-              "prompt": "Dammi un riepilogo conciso del mio spazio di lavoro, pronto per prendere decisioni."
+              "prompt": "Dammi un riepilogo conciso del mio spazio di lavoro che mi aiuti a decidere."
             }
           },
           "empty": {
@@ -746,15 +746,15 @@
           "data": {
             "create-wiki-page": {
               "label": "Crea una pagina della base di conoscenza",
-              "prompt": "Crea una pagina utile da informazioni verificate nello spazio di lavoro o da una lacuna evidente. Evita i duplicati e chiedi solo i fatti mancanti."
+              "prompt": "Crea una pagina utile nella base di conoscenza a partire da informazioni verificate nello spazio di lavoro o da una lacuna evidente. Evita i duplicati e chiedi solo i fatti mancanti."
             },
             "wiki-gaps": {
               "label": "Trova lacune nelle conoscenze",
-              "prompt": "Esamina la nostra base di conoscenza dello spazio di lavoro e individua le informazioni mancanti, obsolete o in conflitto più importanti. Non apportare modifiche."
+              "prompt": "Esamina la nostra base di conoscenza e individua le informazioni mancanti, obsolete o in conflitto più importanti. Non apportare modifiche."
             },
             "wiki-summary": {
               "label": "Riassumi la base di conoscenza",
-              "prompt": "Riassumi la nostra base di conoscenza dello spazio di lavoro, inclusi i processi, le informazioni sui prodotti, le indicazioni per l’assistenza e le indicazioni sul tono che contiene."
+              "prompt": "Riassumi la nostra base di conoscenza, inclusi i processi aziendali principali, le informazioni sui prodotti, le indicazioni per l’assistenza e le indicazioni sul tono che contiene."
             }
           },
           "empty": {
@@ -6349,7 +6349,7 @@
     "pausedHelp": "Questa automazione è attualmente in pausa e non verrà eseguita.",
     "planPaused": "In pausa, piano Free",
     "promptExampleEvent": "Leggi il record che è cambiato e rispondi con una frase su cosa significa.",
-    "promptExampleSchedule": "Riassumi ciò che è cambiato da ieri e rispondi con un breve elenco.",
+    "promptExampleSchedule": "Riassumi le trattative cambiate da ieri e rispondi con un breve elenco.",
     "scheduleTimeZone": "Gli orari sono mostrati in {timezone}.",
     "tabsLabel": "Sezioni dell’automazione",
     "useSchedulePreset": "Passa a una frequenza predefinita"
@@ -6394,7 +6394,7 @@
     "turnError": "Mate non è riuscito a completare questa esecuzione."
   },
   "RoutinesCard": {
-    "emptyBody": "Mate può lavorare mentre non ci sei. Per esempio: riassumere ogni mattina feriale ciò che è cambiato, oppure scrivere un’e-mail di ringraziamento quando una trattativa viene vinta.",
+    "emptyBody": "Mate può lavorare mentre non ci sei. Per esempio: riassumere ogni mattina feriale le trattative cambiate, oppure scrivere un’e-mail di ringraziamento quando una trattativa viene vinta.",
     "emptyTitle": "Nessuna automazione pianificata"
   },
   "RoutineSchedule": {
