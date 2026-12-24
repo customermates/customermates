@@ -58,11 +58,14 @@ test("a line item keeps the price it had when its service was chosen", async ({ 
     await expect(dialogs.getByRole("button", { name: "Add Line item", exact: true })).toBeVisible();
   };
   const editLine = async (line: string, edit: (child: Locator) => Promise<void>) => {
+    // A nested create or save reloads the deal; until that reload lands it is read-only and a row click is lost.
+    await expect(dialogs.getByRole("button", { name: "Add Line item", exact: true })).toBeVisible();
     await openRecordLink(recordItem(page, line));
     await expect(page.getByRole("dialog", { includeHidden: true })).toHaveCount(2);
     await edit(dialogs.last());
     await dialogs.last().getByRole("button", { name: "Save", exact: true }).click();
     await expect(page.getByRole("dialog", { includeHidden: true })).toHaveCount(1);
+    await expect(dialogs.getByRole("button", { name: "Add Line item", exact: true })).toBeVisible();
   };
   const choose = async (child: Locator, service: string) => {
     await child.getByRole("combobox", { name: "Service", exact: true }).click();
