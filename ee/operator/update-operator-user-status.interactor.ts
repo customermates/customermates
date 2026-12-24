@@ -8,7 +8,7 @@ import { Status } from "@/generated/prisma";
 import { failConflict, failNotFound, failUnavailable } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { OperatorInteractor } from "@/core/decorators/operator-interactor.decorator";
-import { Enforce } from "@/core/decorators/enforce.decorator";
+import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { OperatorUserDetailDtoSchema, UpdateOperatorUserStatusSchema } from "./operator.schema";
 
@@ -19,7 +19,7 @@ export class UpdateOperatorUserStatusInteractor {
     private readonly releaseOwnerRoutines: ReleaseOwnerRoutinesInteractor,
   ) {}
 
-  @Enforce(UpdateOperatorUserStatusSchema)
+  @Validate(UpdateOperatorUserStatusSchema)
   @ValidateOutput(OperatorUserDetailDtoSchema)
   async invoke(data: UpdateOperatorUserStatusData): Validated<OperatorUserDetailDto> {
     const result = await this.repo.updateUserStatusUnscoped(data);

@@ -6,7 +6,7 @@ import type { OperatorReadAuditRepo } from "../operator-read-audit.repo";
 
 import { BaseGetInteractor } from "@/core/base/base-get.interactor";
 import { GetQueryParamsSchema, createGetResultSchema } from "@/core/base/base-get.schema";
-import { Enforce } from "@/core/decorators/enforce.decorator";
+import { Validate } from "@/core/decorators/validate.decorator";
 import { OperatorInteractor } from "@/core/decorators/operator-interactor.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 
@@ -26,7 +26,7 @@ export class GetOperatorWorkspacesInteractor extends BaseGetInteractor<OperatorW
     });
   }
 
-  @Enforce(GetQueryParamsSchema)
+  @Validate(GetQueryParamsSchema)
   @ValidateOutput(createGetResultSchema(OperatorWorkspaceRowDtoSchema))
   async invoke(params: GetQueryParams = {}) {
     const result = await super.invoke(params);

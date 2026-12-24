@@ -383,7 +383,7 @@ export function filterOptionSources(
     [FilterFieldKey.lastActiveAt]: NO_FILTER_OPTIONS,
     [FilterFieldKey.workspaceId]: {
       getItems: (params) =>
-        getOperatorWorkspacesAction(params).then((res) => ({
+        actionData(getOperatorWorkspacesAction(params)).then((res) => ({
           items: res.items.map((workspace) => ({
             key: workspace.id,
             value: workspace.id,
