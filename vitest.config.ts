@@ -225,6 +225,7 @@ export const domTestFiles = [
   "components/map/__tests__/map-view.dom.test.tsx",
   "app/**/records/**/components/__tests__/record-calendar-view.dom.test.tsx",
   "app/**/dashboard/components/__tests__/calendar-map-widget-cards.dom.test.tsx",
+  "app/**/dashboard/components/__tests__/widget-data-list.dom.test.tsx",
   "app/**/calendar/components/__tests__/booking-panel.dom.test.tsx",
   "app/**/calendar/components/__tests__/booking-preview.dom.test.tsx",
   "app/**/book/manage/**/__tests__/public-booking-manage-view.dom.test.tsx",
