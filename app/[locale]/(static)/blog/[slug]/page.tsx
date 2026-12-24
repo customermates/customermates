@@ -135,7 +135,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
         <MarketingContainer className="relative z-10">
           <header className="pt-14 pb-6 sm:pt-18 sm:pb-8 lg:grid lg:grid-cols-[minmax(0,96ch)_15rem] lg:justify-center lg:gap-6 lg:pt-24 lg:text-sm">
             <div className="min-w-0">
-              <IntlLink className="text-meta inline-flex items-center hover:text-foreground" href="/blog">
+              <IntlLink className="mk-caption inline-flex items-center hover:text-foreground" href="/blog">
                 <Icon className="mr-2" icon={ChevronLeft} size="sm" />
 
                 {backToBlog}
