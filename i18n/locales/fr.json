@@ -47,7 +47,7 @@
       "createType": "Nouveau type",
       "cronExpression": "Planification",
       "debounceSeconds": "Délai d’attente",
-      "delete": "Placé dans la corbeille",
+      "delete": "Déplacé dans la Corbeille",
       "deletePermanently": "Supprimé définitivement",
       "disabledReason": "Motif de désactivation",
       "effectiveAt": "En vigueur à partir du",
@@ -1933,7 +1933,7 @@
       "message": "Voulez-vous vraiment supprimer cet élément ? Cette action est irréversible.",
       "messageWithName": "Voulez-vous vraiment supprimer « {name} » ? Cette action est irréversible.",
       "title": "Confirmer la suppression",
-      "trashMessageWithName": "Voulez-vous vraiment supprimer « {name} » ? Il est déplacé dans la corbeille, où vous pouvez le restaurer pendant 30 jours.",
+      "trashMessageWithName": "Voulez-vous vraiment supprimer « {name} » ? Il est déplacé dans la Corbeille, où vous pouvez le restaurer pendant 30 jours.",
       "typeToConfirm": "Saisissez {name} pour confirmer"
     },
     "details": "Détails",
@@ -2189,8 +2189,8 @@
       "termsNotAgreed": "Vous devez accepter les conditions générales.",
       "threadNotFound": "ID de conversation introuvable ou inaccessible.",
       "tooManyRequests": "Trop de requêtes. Réessayez dans quelques minutes.",
-      "trashChanged": "La corbeille a changé entre-temps. Vérifiez ce qui sera supprimé et réessayez.",
-      "trashItemNotFound": "Cet élément n’est plus dans la corbeille.",
+      "trashChanged": "La Corbeillea changé entre-temps. Vérifiez ce qui sera supprimé et réessayez.",
+      "trashItemNotFound": "Cet élément n’est plus dans la Corbeille.",
       "unipileAccountRestricted": "Le fournisseur a restreint ce canal. Le reconnecter ne résoudra rien ; réglez d’abord la restriction auprès du fournisseur.",
       "unipileDisconnectedAccount": "Le canal est déconnecté. Son propriétaire doit le reconnecter dans Canaux et agendas avant qu’il soit à nouveau utilisable.",
       "unipileFeatureUnavailable": "Ce n’est pas disponible sur ce canal. Réessayer n’aidera pas ; l’équipe a été prévenue.",
@@ -2345,7 +2345,7 @@
       },
       "record": {
         "created": "Enregistrement créé",
-        "deleted": "Enregistrement placé dans la corbeille",
+        "deleted": "Enregistrement déplacé dans la Corbeille",
         "deletedPermanently": "Enregistrement supprimé définitivement",
         "restored": "Enregistrement restauré",
         "updated": "Enregistrement mis à jour"
@@ -2367,7 +2367,7 @@
       },
       "routine": {
         "created": "Automatisation créée",
-        "deleted": "Automatisation déplacée dans la corbeille",
+        "deleted": "Automatisation déplacée dans la Corbeille",
         "deletedPermanently": "Automatisation supprimée définitivement",
         "restored": "Automatisation restaurée",
         "updated": "Automatisation mise à jour"
@@ -2384,7 +2384,7 @@
       },
       "wiki_page": {
         "created": "Page de la base de connaissances créée",
-        "deleted": "Page de la base de connaissances déplacée dans la corbeille",
+        "deleted": "Page de la base de connaissances déplacée dans la Corbeille",
         "deletedPermanently": "Page de la base de connaissances supprimée définitivement",
         "restored": "Page de la base de connaissances restaurée",
         "updated": "Page de la base de connaissances mise à jour"
@@ -3050,7 +3050,7 @@
       "title": "Activité récente"
     },
     "addCard": "Ajouter un widget",
-    "deleteView": "Supprimer « {name} » ? {count, plural, =0 {Elle ne contient aucun widget.} one {Son widget part avec elle dans la corbeille :} other {Ses # widgets partent avec elle dans la corbeille :}}",
+    "deleteView": "Supprimer « {name} » ? {count, plural, =0 {Elle ne contient aucun widget.} one {Son widget est déplacé avec elle dans la Corbeille :} other {Ses # widgets sont déplacés avec elle dans la Corbeille :}}",
     "displayTypeRequirements": {
       "grouping": "Choisissez un regroupement pour classer les groupes.",
       "noGrouping": "Réglez Regrouper par sur Aucun regroupement pour afficher un nombre.",
@@ -5668,7 +5668,7 @@
         "webhookTrigger": "{count, plural, one {{target} est retiré du déclencheur du webhook {consumers}.} other {{target} est retiré du déclencheur de # webhooks : {consumers}.}}",
         "widget": "{count, plural, one {{target} est retiré des filtres ou du regroupement du widget {consumers}.} other {{target} est retiré des filtres ou du regroupement de # widgets : {consumers}.}}",
         "widgetCount": "{count, plural, one {Le widget {consumers} compte les enregistrements au lieu de mesurer {target}.} other {# widgets comptent les enregistrements au lieu de mesurer {target} : {consumers}.}}",
-        "widgetTrashed": "{count, plural, one {Le widget {consumers} est placé dans la corbeille avec {target}.} other {# widgets sont placés dans la corbeille avec {target} : {consumers}.}}"
+        "widgetTrashed": "{count, plural, one {Le widget {consumers} est déplacé dans la Corbeille avec {target}.} other {# widgets sont déplacés dans la Corbeille avec {target} : {consumers}.}}"
       },
       "configureActions": "Actions de Configurer",
       "deleteColumn": "Supprimer la colonne",
@@ -6101,7 +6101,7 @@
       "messaging": "Synchronisation des messages",
       "operator": "Équipe Customermates",
       "other": "Système",
-      "trash": "Nettoyage de la corbeille"
+      "trash": "Nettoyage de la Corbeille"
     },
     "triggerField": "Quand ce champ change",
     "triggerValue": "À cette valeur",
@@ -6281,8 +6281,8 @@
           "messageReceived": "Recevez un nouveau message entrant non dupliqué via un compte connecté.",
           "messageUpdated": "Modifiez un message chez le fournisseur de messagerie connecté.",
           "recordCreated": "Créez un enregistrement dans Customermates : {entity}.",
-          "recordDeleted": "Placer un enregistrement dans la corbeille dans Customermates : {entity}.",
-          "recordRestored": "Restaurer un enregistrement depuis la corbeille dans Customermates : {entity}.",
+          "recordDeleted": "Déplacez un enregistrement vers la Corbeille dans Customermates : {entity}.",
+          "recordRestored": "Restaurez un enregistrement depuis la Corbeille dans Customermates : {entity}.",
           "recordUpdated": "Apportez une véritable modification à un enregistrement dans Customermates : {entity}.",
           "relationCreated": "Faites accepter une demande de connexion LinkedIn via un compte connecté."
         },
@@ -6932,12 +6932,12 @@
     "deletePermanentlyTitle": "Supprimer {name} définitivement ?",
     "deletionPartlyFailed": "Certains éléments n’ont pas pu être supprimés et restent dans la Corbeille. Tout le reste a été supprimé définitivement.",
     "deletionPending": "Certains éléments sont encore en cours de suppression en arrière-plan. Ils restent dans la Corbeille jusqu’à la fin.",
-    "empty": "Vider la corbeille",
+    "empty": "Vider la Corbeille",
     "emptyBody": "Les éléments supprimés restent ici 30 jours, puis sont supprimés définitivement.",
     "emptyConfirmation": "vider la corbeille",
-    "emptyTitle": "Vider la corbeille ?",
-    "emptyTitleState": "La corbeille est vide",
-    "inTrash": "Dans la corbeille",
+    "emptyTitle": "Vider la Corbeille ?",
+    "emptyTitleState": "La Corbeilleest vide",
+    "inTrash": "Dans la Corbeille",
     "kindInList": "{kind} dans {list}",
     "kinds": {
       "dashboardView": "Vue du tableau de bord",
@@ -6950,29 +6950,29 @@
       "widget": "Widget",
       "wikiPage": "Page de la base de connaissances"
     },
-    "movedToTrash": "Déplacé dans la corbeille",
-    "movesToTrash": "Il est déplacé dans la corbeille, où vous pouvez le restaurer pendant 30 jours.",
-    "moving": "{count, plural, one {Déplacement de # élément dans la corbeille…} other {Déplacement de # éléments dans la corbeille…}}",
+    "movedToTrash": "Déplacé dans la Corbeille",
+    "movesToTrash": "Il est déplacé dans la Corbeille, où vous pouvez le restaurer pendant 30 jours.",
+    "moving": "{count, plural, one {Déplacement de # élément dans la Corbeille…} other {Déplacement de # éléments dans la Corbeille…}}",
     "permanentIrreversible": "Cette action est irréversible.",
     "permanentMessage": "{count, plural, one {Cet élément est supprimé} other {Ces # éléments sont supprimés}} définitivement.",
     "permanentRecords": "{list} : {count, plural, one {# enregistrement} other {# enregistrements}}",
     "permanentViewWidgets": "Pour une vue de tableau de bord, ses widgets sont aussi supprimés définitivement.",
     "restore": "Restaurer",
     "restoreBlocked": {
-      "incompatible": "{count, plural, one {# élément reste} other {# éléments restent}} dans la corbeille car ils ne correspondent plus à la configuration ou aux données actuelles.",
-      "listDeleted": "{count, plural, one {# élément reste} other {# éléments restent}} dans la corbeille car leur liste est dans la corbeille. Restaurez d’abord la liste.",
-      "nameTaken": "{count, plural, one {# élément reste} other {# éléments restent}} dans la corbeille car un autre élément utilise désormais leur nom ou leur place.",
-      "notFound": "{count, plural, one {# élément n’existe plus et a quitté} other {# éléments n’existent plus et ont quitté}} la corbeille.",
-      "operationPending": "{count, plural, one {# élément reste} other {# éléments restent}} dans la corbeille jusqu’à la fin de la restauration en arrière-plan. Restaurez-les ensuite à nouveau.",
-      "parentDeleted": "{count, plural, one {# élément reste} other {# éléments restent}} dans la corbeille car ce à quoi ils appartiennent est dans la corbeille. Restaurez-le d’abord.",
-      "requiresRestore": "{count, plural, one {# élément reste} other {# éléments restent}} dans la corbeille car un élément dont ils ont besoin est dans la corbeille. Restaurez-le d’abord.",
-      "routineLimitReached": "{count, plural, one {# automatisation planifiée reste} other {# automatisations planifiées restent}} dans la corbeille car son propriétaire a déjà toutes les automatisations planifiées incluses dans sa formule."
+      "incompatible": "{count, plural, one {# élément reste dans la Corbeille car il ne correspond plus} other {# éléments restent dans la Corbeille car ils ne correspondent plus}} à la configuration ou aux données actuelles.",
+      "listDeleted": "{count, plural, one {# élément reste dans la Corbeille car sa liste s’y trouve aussi} other {# éléments restent dans la Corbeille car leur liste s’y trouve aussi}}. Restaurez d’abord la liste.",
+      "nameTaken": "{count, plural, one {# élément reste dans la Corbeille car un autre élément utilise désormais son nom ou sa place} other {# éléments restent dans la Corbeille car un autre élément utilise désormais leur nom ou leur place}}.",
+      "notFound": "{count, plural, one {# élément n’existe plus et a quitté} other {# éléments n’existent plus et ont quitté}} la Corbeille.",
+      "operationPending": "{count, plural, one {# élément reste} other {# éléments restent}} dans la Corbeille jusqu’à la fin de la restauration en arrière-plan. Réessayez ensuite.",
+      "parentDeleted": "{count, plural, one {# élément reste dans la Corbeille car l’élément auquel il appartient} other {# éléments restent dans la Corbeille car l’élément auquel ils appartiennent}} s’y trouve aussi. Restaurez d’abord cet élément.",
+      "requiresRestore": "{count, plural, one {# élément reste dans la Corbeille car un élément dont il a besoin} other {# éléments restent dans la Corbeille car un élément dont ils ont besoin}} s’y trouve aussi. Restaurez d’abord cet élément.",
+      "routineLimitReached": "{count, plural, one {# automatisation planifiée reste} other {# automatisations planifiées restent}} dans la Corbeille car le propriétaire a déjà toutes les automatisations planifiées incluses dans sa formule."
     },
     "restored": "{count, plural, one {# élément restauré} other {# éléments restaurés}}",
     "restoredInBackground": "Restauré",
     "restoredWithDroppedLinks": "Restauré. {count, plural, one {# lien n’a pas pu être restauré} other {# liens n’ont pas pu être restaurés}} car l’enregistrement lié a été supprimé définitivement.",
-    "restoredWithDroppedViewReferences": "Restauré avec des modifications : {filters} filtres, {columns} colonnes, {sorts} tris et {groupings} regroupements supprimés car les champs référencés sont dans la corbeille.",
-    "restoreFailed": "La restauration a échoué. L’élément est toujours dans la corbeille.",
+    "restoredWithDroppedViewReferences": "Restauré avec des modifications : {filters} filtres, {columns} colonnes, {sorts} tris et {groupings} regroupements supprimés car les champs référencés sont dans la Corbeille.",
+    "restoreFailed": "La restauration a échoué. L’élément est toujours dans la Corbeille.",
     "restoring": "Restauration…",
     "undo": "Annuler"
   },
