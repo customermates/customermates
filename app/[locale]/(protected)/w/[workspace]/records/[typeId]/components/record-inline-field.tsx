@@ -231,16 +231,22 @@ function useInlineSave(records: RecordsStore, record: RecordRow, field: RecordFi
 }
 
 function useFieldValueStore(records: RecordsStore, record: RecordRow, field: RecordFieldView, onDone: () => void) {
+  const releaseRow = useRef<() => void>(undefined);
   const [store] = useState(() => {
     const result = fieldResult(record, field);
     return new RecordFieldValueStore(
       records.rootStore,
       field,
       recordDraftValue(result?.state === "value" ? result.value : null, field),
-      (value) => records.updateRecordField(record, field.id, value),
+      (value) => records.updateRecordField(record, field.id, value, () => releaseRow.current?.()),
       onDone,
     );
   });
+  useEffect(() => {
+    const release = records.keepRow(record.id);
+    releaseRow.current = release;
+    return release;
+  }, [records, record.id]);
   return store;
 }
 
