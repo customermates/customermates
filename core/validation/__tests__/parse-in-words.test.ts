@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
-import { parseInWords } from "../issue-text";
+import { parseInWords } from "../parse-in-words";
 import { getTranslator } from "@/i18n/get-translator";
 
 const NumberFormatSchema = z.object({ decimalPlaces: z.number().int().max(30) });

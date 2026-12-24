@@ -1,7 +1,6 @@
-import type { z } from "zod";
 import type { $ZodRawIssue } from "zod/v4/core";
 
-type Translate = (key: string, values?: Record<string, number>) => string;
+export type Translate = (key: string, values?: Record<string, number>) => string;
 
 const TYPED_KINDS = new Set<string>(["string", "number", "int", "bigint", "date"]);
 const NUMBER_ORIGINS = new Set(["number", "int", "bigint"]);
@@ -39,14 +38,4 @@ export function issueText(issue: $ZodRawIssue, t: Translate): string | undefined
   if (isBlank(issue)) return t("Common.errors.mustNotBeBlank");
   if (issue.code === "invalid_type" && issue.expected === "int") return t("Common.limits.wholeNumber");
   return limitText(issue, t);
-}
-
-export function parseInWords<Schema extends z.ZodType>(
-  schema: Schema,
-  input: unknown,
-  t: Translate,
-): z.ZodSafeParseResult<z.output<Schema>> {
-  return schema.safeParse(input, {
-    error: (issue) => issueText(issue, t) ?? t("Common.errors.recordValueTypeMismatch"),
-  });
 }

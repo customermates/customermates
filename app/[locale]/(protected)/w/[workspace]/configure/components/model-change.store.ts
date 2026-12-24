@@ -6,7 +6,7 @@ import type { RootStore } from "@/core/stores/root.store";
 import type { RecordModelView } from "@/features/records/record-model.schema";
 import type { ConfigurationChange, ConfigurationPreview } from "@/features/records/configuration.schema";
 import { ConfigurationChangeSchema } from "@/features/records/configuration.schema";
-import { parseInWords } from "@/core/validation/issue-text";
+import { parseInWords } from "@/core/validation/parse-in-words";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { rebaseModelChangeDraft } from "./model-change-rebase";

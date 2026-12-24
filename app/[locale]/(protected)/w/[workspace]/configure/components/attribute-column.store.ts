@@ -5,7 +5,7 @@ import { action, makeObservable } from "mobx";
 import { z } from "zod";
 
 import { BaseFormStore } from "@/core/base/base-form.store";
-import { parseInWords } from "@/core/validation/issue-text";
+import { parseInWords } from "@/core/validation/parse-in-words";
 import { PROBABILITY_ATTRIBUTE } from "@/features/records/calculation-sentence";
 import { attributeKeyTaken } from "./field-option-columns";
 
