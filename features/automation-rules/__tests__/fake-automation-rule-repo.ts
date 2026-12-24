@@ -290,6 +290,14 @@ export class FakeAutomationRuleRepo extends AutomationRuleRepo {
     return Promise.resolve(this.occurrences(ruleId, keys));
   }
 
+  hasTimedRunBeforeUnscoped(before: Date) {
+    return Promise.resolve(
+      [...this.runs.values()].some(
+        (run) => ["dateReached", "schedule"].includes(run.triggerKind) && run.createdAt < before,
+      ),
+    );
+  }
+
   deleteRunsBeforeUnscoped(before: Date, limit: number) {
     const expired = [...this.runs.values()]
       .filter((run) => run.createdAt < before && ["applied", "skipped", "failed"].includes(run.status))

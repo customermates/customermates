@@ -186,6 +186,15 @@ export class PrismaTrashRepo extends TenantRepository implements TrashRepo, Expi
     return due.map((row) => row.companyId);
   }
 
+  @BypassTenantGuard
+  async postponeExpiryUnscoped(until: Date): Promise<number> {
+    const { count } = await this.prisma.trashItem.updateMany({
+      where: { expiresAt: { lt: until } },
+      data: { expiresAt: until },
+    });
+    return count;
+  }
+
   async markPurgePending(id: string, operationId: string): Promise<void> {
     const item = await this.prisma.trashItem.findFirst({
       where: { companyId: this.companyId, id },

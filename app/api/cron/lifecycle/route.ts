@@ -1,6 +1,7 @@
 import * as ErrorReporter from "@/core/observability/server";
 
 import {
+  getBeginScheduledJobsInteractor,
   getDeactivateUsersAfterSubscriptionGracePeriodInteractor,
   getSendTrialExtensionOfferInteractor,
   getSendWelcomeAndDemoInteractor,
@@ -35,7 +36,7 @@ export const maxDuration = 300;
 
 type LifecycleStep = [name: string, run: () => Promise<unknown>];
 
-function concurrentSteps(): LifecycleStep[] {
+function concurrentSteps(keepRemovedFiles: boolean): LifecycleStep[] {
   const retention: LifecycleStep[] = [
     ["expireAdAttribution", () => getExpireAdAttributionInteractor().invoke()],
     ["pruneRoutineRuns", () => getPruneRoutineRunsInteractor().invoke()],
@@ -49,7 +50,10 @@ function concurrentSteps(): LifecycleStep[] {
     ["pruneDraftSends", () => getPruneDraftSendsInteractor().invoke()],
     ["pruneInboundEvents", () => getPruneInboundEventsInteractor().invoke()],
     ["purgeExpiredTrash", () => getPurgeExpiredTrashInteractor().invoke()],
-    ["purgeExpiredRecordFiles", () => getPurgeExpiredRecordFilesInteractor().invoke()],
+    [
+      "purgeExpiredRecordFiles",
+      () => (keepRemovedFiles ? Promise.resolve() : getPurgeExpiredRecordFilesInteractor().invoke()),
+    ],
     ["normalizePhoneIdentities", () => getNormalizePhoneIdentitiesInteractor().invoke()],
     ["pruneWikiKnowledgeGaps", () => getPruneWikiKnowledgeGapsInteractor().invoke()],
     [
@@ -116,7 +120,9 @@ export async function GET(req: Request) {
   if (env.APP_MODE === "demo") return Response.json({ skipped: "demo-mode" });
   if (env.VERCEL_ENV === "preview") return Response.json({ skipped: "preview-environment" });
 
-  const failures = await failedSteps(concurrentSteps());
+  const keepRemovedFiles =
+    env.APP_MODE !== "cloud" && (await getBeginScheduledJobsInteractor().invoke()).keepRemovedFiles;
+  const failures = await failedSteps(concurrentSteps(keepRemovedFiles));
   if (env.APP_MODE === "cloud") {
     const sequential: LifecycleStep[] = [
       ["uploadAdConversions", () => getUploadAdConversionsSystemInteractor().invoke()],

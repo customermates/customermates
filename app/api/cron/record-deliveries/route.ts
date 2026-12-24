@@ -1,4 +1,5 @@
 import {
+  getBeginScheduledJobsInteractor,
   getNotifyRunnerOfflineInteractor,
   getSendBookingRemindersInteractor,
   getSendInstantNotificationFallbackInteractor,
@@ -20,11 +21,11 @@ async function agentJobsThenRunnerNotice(): Promise<Record<string, number>> {
   return { ...jobs, ...(await getNotifyRunnerOfflineInteractor().invoke()) };
 }
 
-function sweepSteps(): SweepStep[] {
+function sweepSteps(datesFrom: Date | null): SweepStep[] {
   return [
     ["recordDeliveries", () => getSweepRecordDeliveriesInteractor().invoke()],
     ["recordFileIndex", () => getSweepRecordFileIndexInteractor().invoke()],
-    ["automationRules", () => getSweepAutomationRulesInteractor().invoke()],
+    ["automationRules", () => getSweepAutomationRulesInteractor().invoke(undefined, datesFrom)],
     ["agentJobs", agentJobsThenRunnerNotice],
     ["instantNotificationFallback", () => getSendInstantNotificationFallbackInteractor().invoke()],
     ...(env.APP_MODE === "cloud"
@@ -40,7 +41,8 @@ export async function GET(req: Request) {
   if (env.APP_MODE === "demo") return Response.json({ skipped: "demo-mode" });
   if (env.VERCEL_ENV === "preview") return Response.json({ skipped: "preview-environment" });
 
-  const steps = sweepSteps();
+  const datesFrom = env.APP_MODE === "cloud" ? null : (await getBeginScheduledJobsInteractor().invoke()).datesFrom;
+  const steps = sweepSteps(datesFrom);
   const results = await Promise.allSettled(steps.map(([, run]) => Promise.resolve().then(run)));
   const counts: Record<string, number> = {};
   const failures: Array<{ name: string; error: unknown }> = [];

@@ -51,9 +51,9 @@ export class SweepAutomationRulesInteractor {
     },
   ) {}
 
-  async invoke(now = new Date()): Promise<SweepResult> {
+  async invoke(now = new Date(), datesFrom: Date | null = null): Promise<SweepResult> {
     const scheduled = await this.admitScheduledRules(now);
-    const admitted = await this.admitDateRules(now);
+    const admitted = await this.admitDateRules(now, datesFrom);
     const stale = await this.recoverStale(now);
     return {
       automationRulesAdmitted: scheduled + admitted,
@@ -108,7 +108,7 @@ export class SweepAutomationRulesInteractor {
     return 1;
   }
 
-  private async admitDateRules(now: Date): Promise<number> {
+  private async admitDateRules(now: Date, datesFrom: Date | null): Promise<number> {
     const deadline = this.pacing.elapsed() + this.pacing.budgetMs;
     const start = this.pacing.startAfter();
     const laps: Array<{ afterId?: string; untilId?: string }> = [{ afterId: start }, { untilId: start }];
@@ -121,7 +121,7 @@ export class SweepAutomationRulesInteractor {
           if (lap.untilId !== undefined && rule.id > lap.untilId) return admitted;
           if (this.pacing.elapsed() >= deadline) return admitted;
           try {
-            admitted += await this.admitDateRule(rule, now, deadline);
+            admitted += await this.admitDateRule(rule, now, deadline, datesFrom);
           } catch (error) {
             this.report(error, { companyId: rule.companyId, ruleId: rule.id });
           }
@@ -133,7 +133,12 @@ export class SweepAutomationRulesInteractor {
     return admitted;
   }
 
-  private async admitDateRule(rule: StoredAutomationRule, now: Date, deadline: number): Promise<number> {
+  private async admitDateRule(
+    rule: StoredAutomationRule,
+    now: Date,
+    deadline: number,
+    datesFrom: Date | null,
+  ): Promise<number> {
     const trigger = AutomationTriggerSchema.safeParse(rule.trigger);
     if (!rule.ownerUserId || !trigger.success || trigger.data.kind !== "dateReached") return 0;
     const dateTrigger = trigger.data;
@@ -151,7 +156,9 @@ export class SweepAutomationRulesInteractor {
         afterRecordId,
         limit: this.pages.candidates,
       });
-      const due = dueDateOccurrences(dateTrigger, candidates, now);
+      const due = dueDateOccurrences(dateTrigger, candidates, now).filter(
+        ({ fireAt }) => !datesFrom || rule.createdAt >= datesFrom || !scheduleOccurrenceMissed(fireAt, datesFrom),
+      );
       const existing = await this.repo.findOccurrencesCompanyWide(
         rule.companyId,
         rule.id,
