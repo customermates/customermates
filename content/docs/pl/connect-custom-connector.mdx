@@ -17,7 +17,7 @@ Dla całego Twojego konta jest jeden adres URL:
 <BASE_URL>/api/v1/mcp
 ```
 
-`<BASE_URL>` to adres, pod którym otwierasz Customermates, w chmurze lub we własnej instancji. Nie musisz składać go samodzielnie: Customermates pokazuje go z przyciskiem kopiowania w [Klucze API i konektory](app:settings/api-keys), gdy klikniesz [Nowy klucz API](app:settings/api-keys?focus=generate) i wybierzesz **Claude**, a potem **Konto Claude** (albo **ChatGPT & Codex**, a potem **Aplikacja ChatGPT**), a także w kroku wdrożenia **Połącz AI, której już używasz**.
+`<BASE_URL>` to adres, pod którym otwierasz Customermates, w chmurze lub we własnej instancji. Nie musisz składać go samodzielnie: Customermates pokazuje go z przyciskiem kopiowania na stronie [Połączenia](app:settings/api-keys), gdy klikniesz [Nowy klucz API](app:settings/api-keys?focus=generate) i wybierzesz **Claude**, a potem **Konto Claude** (albo **ChatGPT & Codex**, a potem **Aplikacja ChatGPT**), a także w kroku wdrożenia **Połącz AI, której już używasz**.
 
 Jeden konektor obejmuje każdą przestrzeń roboczą, do której należysz. Zatwierdzasz go raz dla swojego konta, a Twoje AI wskazuje przestrzeń roboczą przy każdym wywołaniu albo pyta Cię, którą masz na myśli, gdy masz ich kilka. Przestrzeń robocza, do której dołączysz lub którą utworzysz później, działa bez ponownego łączenia. Konektory dodane wcześniej z własnym adresem przestrzeni roboczej nadal działają i pozostają przypisane do tej przestrzeni. Tak samo jest z połączeniami zatwierdzonymi, zanim pojawiły się połączenia obejmujące całe konto: pozostają przypisane do wybranej wtedy przestrzeni roboczej. Aby takie połączenie mogło wybierać spośród wszystkich Twoich przestrzeni roboczych, usuń konektor i połącz go ponownie.
 
@@ -44,7 +44,7 @@ Po powrocie do Claude zobaczysz Customermates z listą jego narzędzi.
 
 Dodaj go raz, a zsynchronizuje się z Claude w przeglądarce, na komputerze i w aplikacji mobilnej. Połączenie jest powiązane z Twoim kontem Claude, a nie z jednym urządzeniem, i odświeża się w tle.
 
-Jednym kliknięciem: w Customermates otwórz [Klucze API i konektory](app:settings/api-keys), kliknij [Nowy klucz API](app:settings/api-keys?focus=generate), wybierz **Claude** w sekcji **Szybkie połączenia**, potem **Konto Claude** i kliknij **Dodaj do Claude**. Otworzy się okno dodawania konektora w Claude, już wypełnione adresem URL i nazwą konektora **Customermates** (tylko Claude web i Teams). Ten sam przycisk oferuje krok wdrożenia **Połącz AI, której już używasz**. Przycisk **Nowy klucz API** wymaga uprawnienia **Tworzenie** w wierszu **API i webhooki**; bez niego wklej adres URL tak, jak opisano wyżej.
+Jednym kliknięciem: w Customermates otwórz [Połączenia](app:settings/api-keys), kliknij [Nowy klucz API](app:settings/api-keys?focus=generate), wybierz **Claude** w sekcji **Szybkie połączenia**, potem **Konto Claude** i kliknij **Dodaj do Claude**. Otworzy się okno dodawania konektora w Claude, już wypełnione adresem URL i nazwą konektora **Customermates** (tylko Claude web i Teams). Ten sam przycisk oferuje krok wdrożenia **Połącz AI, której już używasz**. Przycisk **Nowy klucz API** wymaga uprawnienia **Tworzenie** w wierszu **API i webhooki**; bez niego wklej adres URL tak, jak opisano wyżej.
 
 ## Jak połączyć ChatGPT? [#chatgpt]
 
@@ -64,7 +64,7 @@ Tak. Dodaj konektor tak samo, ale uwierzytelnij się nagłówkiem:
 
 <Steps>
 <Step title="Utwórz klucz">
-W Customermates otwórz [Klucze API i konektory](app:settings/api-keys), kliknij **Nowy klucz API** i wybierz **Standardowy klucz API**. Skopiuj od razu 64-znakowy ciąg. Jest pokazywany tylko raz. Utworzenie klucza wymaga uprawnienia **Tworzenie** w wierszu **API i webhooki** Twojej roli, a sama strona wymaga w tym wierszu uprawnienia **Dostęp do odczytu** ustawionego na **Wszystkie**; wbudowana rola **Administrator** ma oba. Zobacz [Klucze API](/docs/api-keys).
+W Customermates otwórz [Połączenia](app:settings/api-keys), kliknij **Nowy klucz API** i wybierz **Standardowy klucz API**. Skopiuj od razu 64-znakowy ciąg. Jest pokazywany tylko raz. Utworzenie klucza wymaga uprawnienia **Tworzenie** w wierszu **API i webhooki** Twojej roli, a sama strona wymaga w tym wierszu uprawnienia **Dostęp do odczytu** ustawionego na **Wszystkie**; wbudowana rola **Administrator** ma oba. Zobacz [Klucze API](/docs/api-keys).
 </Step>
 <Step title="Uwierzytelnij się nagłówkiem">
 W formularzu konektora ustaw **Authentication: Header**, **Header name: `x-api-key`**, **Header value:** Twój klucz.
@@ -101,7 +101,7 @@ Konektor akceptuje każdego klienta, więc bramką jest ekran zgody. Zatwierdzaj
 - Odświeża się w tle. Używaj go w dowolnym 30-dniowym oknie, a nie musisz autoryzować go ponownie; jeśli połączenie zostanie nieużywane dłużej, zatwierdzasz je jeszcze raz.
 - Każde wywołanie działa jako użytkownik Customermates, który zatwierdził połączenie, z uprawnieniami roli tego użytkownika w przestrzeni roboczej wskazanej w wywołaniu. Klucze API działają tak samo: dziedziczą uprawnienia użytkownika-właściciela w przestrzeni roboczej, w której zostały utworzone, a zakresów przypisanych do pojedynczego klucza nie ma.
 - Przestrzeń roboczą wybiera się przy każdym wywołaniu, nie raz. Każde narzędzie ma opcjonalny argument `workspace`: slug lub identyfikator przestrzeni roboczej. Gdy połączenie może korzystać dokładnie z jednej przestrzeni roboczej, wywołanie bez niego używa właśnie jej. Gdy jest ich kilka, wywołanie bez niego jest odrzucane z listą Twoich przestrzeni roboczych i prośbą o przekazanie `workspace`, więc nic nie trafia domyślnie do niewłaściwej przestrzeni. Zobacz [jak agent wybiera przestrzeń roboczą](/docs/mcp#choosing-the-workspace) i [Przestrzenie robocze](/docs/app-workspaces#which-workspace-do-api-keys-and-connections-use).
-- Jeśli ten użytkownik ma w przestrzeni roboczej status **Nieaktywny**, każde wywołanie, które ją wskazuje i odczytuje lub zmienia dane przestrzeni roboczej, kończy się komunikatem „Twoje konto użytkownika jest nieaktywne. Skontaktuj się z administratorem przestrzeni roboczej.”, dopóki członek z uprawnieniem **Edycja** do **Użytkownicy i role** nie ustawi go z powrotem na **Aktywny**.
+- Jeśli ten użytkownik ma w przestrzeni roboczej status **Nieaktywny**, każde wywołanie, które ją wskazuje i odczytuje lub zmienia dane przestrzeni roboczej, kończy się komunikatem „Twoje konto jest nieaktywne w tej przestrzeni roboczej. Poproś administratora o jego ponowną aktywację.”, dopóki członek z uprawnieniem **Edycja** w wierszu **Członkowie i role** nie ustawi go z powrotem na **Aktywny**.
 
 ## Co wypróbować najpierw? [#try-your-first-prompt]
 
@@ -134,8 +134,8 @@ Każde narzędzie, które nie jest tylko do odczytu, zostaw na *Ask*. Pełna lis
 | AI mówi, że potrzebuje `workspace` | Należysz do kilku przestrzeni roboczych, a wywołanie żadnej nie wskazało | Wskaż przestrzeń roboczą w wiadomości albo poproś AI o wywołanie `list_workspaces` i wybór jednej |
 | Przestrzeń robocza jest odrzucana jako niedostępna | Twoja prośba o dołączenie czeka, Twój dostęp jest wyłączony, Twoja rola nie ma uprawnienia **Dostęp do odczytu** ustawionego na **Wszystkie** w wierszu **API i webhooki**, przestrzeń robocza nie ma aktywnej subskrypcji albo czeka zaktualizowany regulamin | Usuń powód pokazany przez `list_workspaces`, na przykład poproś administratora o zatwierdzenie albo nadanie uprawnienia; ponowne łączenie nie jest potrzebne |
 | Klucz API jest odrzucany dla innej `workspace` | Klucz API pozostaje przypisany do przestrzeni roboczej, w której został utworzony | Utwórz klucz w przestrzeni roboczej, w której chcesz pracować; jeden klucz nigdy nie obejmuje dwóch przestrzeni roboczych |
-| Konektor nie wyświetla żadnych narzędzi, a serwer odpowiada HTTP `401` (ChatGPT z nagłówkiem) | Wartość `x-api-key` jest błędna, obcięta, wygasła lub usunięta | Utwórz nowy klucz w [Klucze API i konektory](app:settings/api-keys) i wklej pełne 64 znaki |
-| Każde wywołanie, które odczytuje lub zmienia dane przestrzeni roboczej, kończy się komunikatem „Twoje konto użytkownika jest nieaktywne. Skontaktuj się z administratorem przestrzeni roboczej.” | Twój użytkownik w Customermates ma status **Nieaktywny** | Członek z uprawnieniem **Edycja** do **Użytkownicy i role** ustawia Cię z powrotem na **Aktywny** w [Członkowie](app:settings/members) |
+| Konektor nie wyświetla żadnych narzędzi, a serwer odpowiada HTTP `401` (ChatGPT z nagłówkiem) | Wartość `x-api-key` jest błędna, obcięta, wygasła lub usunięta | Utwórz nowy klucz na stronie [Połączenia](app:settings/api-keys) i wklej pełne 64 znaki |
+| Każde wywołanie, które odczytuje lub zmienia dane przestrzeni roboczej, kończy się komunikatem „Twoje konto jest nieaktywne w tej przestrzeni roboczej. Poproś administratora o jego ponowną aktywację.” | Twój użytkownik w Customermates ma status **Nieaktywny** | Członek z uprawnieniem **Edycja** w wierszu **Członkowie i role** ustawia Cię z powrotem na **Aktywny** w sekcji [Członkowie](app:settings/members) |
 | Brak opcji „Add custom connector” | Plan lub zasady przestrzeni roboczej | Claude Free pozwala na jeden własny konektor, więc najpierw usuń inny. W przypadku ChatGPT OpenAI wymienia plany Business, Enterprise i Edu. Zobacz [metodę CLI](/docs/connect-cli) |
 | Zatwierdzone, ale nic się nie łączy | Zatwierdzasz z innego konta | Zaloguj się na właściwe konto Customermates i spróbuj ponownie |
 | „Tool not found” | Nieaktualna pamięć podręczna konektora | Usuń konektor i dodaj go ponownie |
@@ -159,10 +159,10 @@ W przypadku ChatGPT OpenAI wymienia dla własnych serwerów MCP plany Business, 
 
 **Grok Bot:** w **Connect apps** wybierz **Add a custom connector**, wpisz nazwę Customermates, wybierz typ **Remote HTTPS** i wklej adres URL jako **Server URL**. Dodaj nagłówek HTTP `x-api-key` ze standardowym kluczem API ([klucze API](/docs/api-keys)) i wybierz **Add plugin**. Jeśli wolisz, Grok Bot może też pracować w Customermates przez swoją przeglądarkę.
 
-W Customermates [Klucze API i konektory](app:settings/api-keys) → **Nowy klucz API** → **Grok** pokazuje adres URL z przyciskiem kopiowania. Źródła: oficjalny [przewodnik po konektorach Grok](https://docs.grok.com/grok/connectors) i [przewodnik po Grok Bot](https://docs.grok.com/grok-bot/computer-and-apps), sprawdzone 24 listopada 2026.
+W Customermates [Połączenia](app:settings/api-keys) → **Nowy klucz API** → **Grok** pokazuje adres URL z przyciskiem kopiowania. Źródła: oficjalny [przewodnik po konektorach Grok](https://docs.grok.com/grok/connectors) i [przewodnik po Grok Bot](https://docs.grok.com/grok-bot/computer-and-apps), sprawdzone 24 listopada 2026.
 
 ## Langdock [#langdock]
 
 W Langdock dodaj integrację MCP i wklej adres URL ([jaki adres](#the-url)). Jako metodę uwierzytelniania wybierz **OAuth 2.0 (Dynamic Client Registration)**, zapisz i połącz. Otworzy się okno Customermates: zaloguj się i kliknij **Zatwierdź**. Langdock pokaże narzędzia Customermates, a Ty wybierzesz, z których może korzystać.
 
-Langdock domyślnie blokuje prywatne i wewnętrzne adresy sieciowe, więc instancja hostowana samodzielnie potrzebuje publicznego adresu HTTPS. W Customermates [Klucze API i konektory](app:settings/api-keys) → **Nowy klucz API** → **Langdock** pokazuje adres URL z przyciskiem kopiowania. Źródło: oficjalny [przewodnik MCP Langdock](https://docs.langdock.com/en/using-langdock/guides/integrations/mcp/mcp), sprawdzony 24 listopada 2026.
+Langdock domyślnie blokuje prywatne i wewnętrzne adresy sieciowe, więc instancja hostowana samodzielnie potrzebuje publicznego adresu HTTPS. W Customermates [Połączenia](app:settings/api-keys) → **Nowy klucz API** → **Langdock** pokazuje adres URL z przyciskiem kopiowania. Źródło: oficjalny [przewodnik MCP Langdock](https://docs.langdock.com/en/using-langdock/guides/integrations/mcp/mcp), sprawdzony 24 listopada 2026.

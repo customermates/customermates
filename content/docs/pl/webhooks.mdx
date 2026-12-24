@@ -4,7 +4,7 @@ heading: "Odbieraj zdarzenia CRM przez webhooki"
 description: "Subskrybuj zdarzenia CRM, weryfikuj podpisy, sprawdzaj nieudane dostawy i znajdź pełny katalog zdarzeń w jednym miejscu: webhooki Customermates krok po kroku."
 ---
 
-Customermates wysyła żądanie POST z JSON na Twój endpoint za każdym razem, gdy zmieniają się subskrybowane dane. Ty wybierasz zdarzenia i adres URL. Jeśli ustawisz tajny klucz, każda dostawa jest podpisywana algorytmem HMAC-SHA256 na surowej treści żądania. Nieudane dostawy są ponawiane automatycznie i możesz je wysłać ponownie ręcznie. Katalog zdarzeń znajdziesz na końcu tej strony.
+Customermates wysyła żądanie POST z JSON na Twój endpoint za każdym razem, gdy zmieniają się subskrybowane dane. Ty wybierasz zdarzenia i adres URL. Jeśli ustawisz sekret podpisu, każda dostawa jest podpisywana algorytmem HMAC-SHA256 na surowej treści żądania. Nieudane dostawy są ponawiane automatycznie i możesz je wysłać ponownie ręcznie. Katalog zdarzeń znajdziesz na końcu tej strony.
 
 ## Do czego służą webhooki? [#what-are-webhooks-for]
 
@@ -19,7 +19,7 @@ Otwórz [Webhooki](app:settings/webhooks), kliknij [Nowy webhook](app:settings/w
 | **URL** | Wymagane. Endpoint HTTP lub HTTPS z prawidłowym hostem, bez nazwy użytkownika i hasła, dostaje `POST` dla każdego subskrybowanego zdarzenia. Adres URL bez schematu jest zapisywany z `https://` na początku. Międzynarodowe nazwy hostów i ścieżki są zapisywane w postaci ASCII adresu URL. Inne schematy URL, takie jak `mailto:` i `tel:`, są odrzucane. |
 | **Opis** | Opcjonalny, do 500 znaków. Wyświetlany na liście. |
 | **Zdarzenia** | Wymagane. Jedno lub więcej zdarzeń z [katalogu](#which-events-exist). |
-| **Tajny klucz** | Opcjonalny, od 1 do 256 znaków. Podpisuje każdą dostawę (zobacz [Jak zweryfikować podpis?](#how-do-i-verify-the-signature)). |
+| **Sekret podpisu** | Opcjonalny, od 1 do 256 znaków. Podpisuje każdą dostawę (zobacz [Jak zweryfikować podpis?](#how-do-i-verify-the-signature)). |
 | **Niestandardowe nagłówki** | Opcjonalne. Jeden `Nazwa: wartość` w wierszu (zobacz [Niestandardowe nagłówki i szablony treści](#custom-headers-and-body-templates)). |
 | **Szablon treści** | Opcjonalny dokument JSON, który zastępuje standardowy envelope. |
 | **Włączony** | Domyślnie włączony. Wyłączony webhook niczego nie dostaje i zachowuje konfigurację, więc możesz go wstrzymać bez usuwania. |
@@ -34,7 +34,7 @@ Przez MCP użyj `manage_webhooks` z `action: "create"` oraz `url`, `events[]` i 
 
 ## Które rekordy uruchamiają webhook i czyj dostęp wykorzystuje dostawa? [#record-event-sources]
 
-Gdy wybierzesz zdarzenie rekordu, okno pokazuje źródło rekordów: wybierz listę w polu **Rekordy z** (lub **Wszystkie dostępne typy**), a potem opcjonalnie **Zmienione pola**, **Szukaj rekordów** i **Filtry rekordów** dla pól i relacji. Dostawy korzystają z dostępu do rekordów, jaki ma **Właściciel dostępu do rekordów**, domyślnie członek, który tworzy webhook; innego właściciela może wybrać tylko administrator. Starsze, zmigrowane webhooki mogą zachować kilka źródeł, pokazanych jako chipy.
+Gdy wybierzesz zdarzenie rekordu, okno pokazuje źródło rekordów: wybierz listę w polu **Rekordy z** (lub **Wszystkie dostępne listy**), a potem opcjonalnie **Zmienione pola**, **Szukaj rekordów** i **Filtry rekordów** dla pól i relacji. Dostawy korzystają z dostępu do rekordów, jaki ma **Właściciel dostępu do rekordów**, domyślnie członek, który tworzy webhook; innego właściciela może wybrać tylko administrator. Starsze, zmigrowane webhooki mogą zachować kilka źródeł, pokazanych jako chipy.
 
 Przez MCP subskrypcje rekordów w `manage_webhooks` wymagają też `expectedSchemaRevision` z `get_record_model`. `recordTrigger` zawiera zapytanie ze stabilnymi identyfikatorami typu i pól oraz opcjonalne `changedFieldIds`; `null` wybiera wszystkie dostępne typy. `recordOwnerUserId` opcjonalnie ustawia właściciela dostawy. Przy aktualizacji pomiń te ustawienia, aby je zachować; zmiana wyzwalacza lub właściciela wymaga bieżącej wersji schematu. Webhook, który obserwuje kilka list, używa `recordSources` zamiast `recordTrigger`: do 50 źródeł, każde z własnymi `query`, `changedFieldIds` i `events`; nie można ich łączyć, a `null` czyści źródła. REST API przyjmuje te same ustawienia.
 
@@ -67,12 +67,12 @@ Dostęp wynika z wiersza **API i webhooki** roli w sekcji [Role](app:settings/ro
 | Ustawienie roli w wierszu **API i webhooki** | Co mogą robić członkowie z tą rolą |
 | --- | --- |
 | **Dostęp do odczytu** **Brak** (domyślnie dla nowej roli) | Webhooki są ukryte; bezpośrednie otwarcie strony prowadzi do Pulpitu. |
-| **Dostęp do odczytu** **Wszystkie**, bez zaznaczonego pola wyboru | Otwierać Webhooki i ich dostawy, otwierać każdy webhook tylko do odczytu i otwierać **Szczegóły zdarzenia** każdej dostawy. Zapisany **Tajny klucz** i każda wartość w **Niestandardowe nagłówki** wyświetlają się jako `********`; nazwy nagłówków pozostają widoczne. |
+| **Dostęp do odczytu** **Wszystkie**, bez zaznaczonego pola wyboru | Otwierać Webhooki i ich dostawy, otwierać każdy webhook tylko do odczytu i otwierać **Szczegóły zdarzenia** każdej dostawy. Zapisany **Sekret podpisu** i każda wartość w **Niestandardowe nagłówki** wyświetlają się jako `********`; nazwy nagłówków pozostają widoczne. |
 | **Dostęp do odczytu** **Wszystkie** plus **Tworzenie** | Dodawać webhooki i wysyłać dostawy ponownie. |
-| **Dostęp do odczytu** **Wszystkie** plus **Edycja** | Edytować webhooki i widzieć zapisane wartości w polach **Tajny klucz** i **Niestandardowe nagłówki**. |
+| **Dostęp do odczytu** **Wszystkie** plus **Edycja** | Edytować webhooki i widzieć zapisane wartości w polach **Sekret podpisu** i **Niestandardowe nagłówki**. |
 | **Dostęp do odczytu** **Wszystkie** plus **Usuń** | Usuwać webhooki. |
 
-Ten sam wiersz steruje też sekcją [Klucze API i konektory](app:settings/api-keys), więc rola, która może tworzyć lub usuwać własne klucze API, może też tworzyć lub usuwać każdy webhook w przestrzeni roboczej. Rola **Administrator** może wszystko. Webhooki działają w każdym płatnym planie Cloud, w okresie próbnym i przy hostowaniu samodzielnym, ale nie w planie Free ([szczegóły](#webhooks-on-the-free-plan)). Te same uprawnienia obowiązują dla `manage_webhooks` przez MCP i w Mate, gdzie usunięcie webhooka lub ponowne wysłanie dostawy najpierw prosi o Twoją zgodę. Każde zdarzenie wymaga też dostępu do odczytu danych, które wysyła: zdarzenia rekordów, przesłane formularze i wywołania webhooków przychodzących wymagają dostępu do odczytu co najmniej jednej listy, zdarzenia wiadomości i rezerwacji ustawienia **Dostęp do odczytu** w wierszu **Wiadomości w skrzynce odbiorczej**, a zdarzenia reguł w wierszu **Automatyzacje**, zarówno przy tworzeniu, jak i przy zmianie webhooka, a okno oferuje tylko te zdarzenia.
+Ten sam wiersz steruje też sekcją [Klucze API](app:settings/api-keys), więc rola, która może tworzyć lub usuwać własne klucze API, może też tworzyć lub usuwać każdy webhook w przestrzeni roboczej. Rola **Administrator** może wszystko. Webhooki działają w każdym płatnym planie Cloud, w okresie próbnym i przy hostowaniu samodzielnym, ale nie w planie Free ([szczegóły](#webhooks-on-the-free-plan)). Te same uprawnienia obowiązują dla `manage_webhooks` przez MCP i w Mate, gdzie usunięcie webhooka lub ponowne wysłanie dostawy najpierw prosi o Twoją zgodę. Każde zdarzenie wymaga też dostępu do odczytu danych, które wysyła: zdarzenia rekordów, przesłane formularze i wywołania webhooków przychodzących wymagają dostępu do odczytu co najmniej jednej listy, zdarzenia wiadomości i rezerwacji ustawienia **Dostęp do odczytu** w wierszu **Wiadomości w skrzynce odbiorczej**, a zdarzenia automatyzacji w wierszu **Automatyzacje**, zarówno przy tworzeniu, jak i przy zmianie webhooka, a okno oferuje tylko te zdarzenia.
 
 ## Jak wygląda ładunek? [#what-does-the-payload-look-like]
 
@@ -138,7 +138,7 @@ Dwa opcjonalne ustawienia obsługują odbiorniki, które nie przyjmują standard
 
 **Niestandardowe nagłówki** są wysyłane z każdą dostawą, dla endpointów z własnym uwierzytelnianiem. Wpisuj je po jednym w wierszu jako `Nazwa: wartość` (wiersz bez dwukropka jest ignorowany, a puste pole usuwa wszystkie nagłówki) albo przekaż obiekt `headers` przez MCP i API. Siedem nazw jest zarezerwowanych i odrzucanych: `Connection`, `Content-Length`, `Content-Type`, `Host`, `Transfer-Encoding`, `X-Webhook-Signature` i `X-Customermates-Delivery-Id`. Nazwy muszą być prawidłowymi tokenami HTTP, a wartości tekstem Latin-1 bez podziałów wiersza. Webhook może mieć do 20 nagłówków, z nazwami do 128 znaków, wartościami do 2048 znaków i łącznie do 8192 znaków. Webhook z nagłówkami musi używać HTTPS; zwykłe HTTP jest dozwolone tylko dla `localhost`, `127.0.0.1` i `::1`, gdy dozwolone są adresy prywatne.
 
-REST API i MCP nigdy nie zwracają wartości nagłówków ani tajnego klucza; raportują `headerNames` i `hasSecret`. Okno pokazuje wartości wyłącznie roli **Administrator** i rolom z uprawnieniem **Edycja** w wierszu **API i webhooki**, a tajny klucz jest zamaskowany, dopóki nie klikniesz ikony oka. Aktualizacja przez API lub MCP, która pomija `headers`, zachowuje zapisane wartości; `null` je czyści.
+REST API i MCP nigdy nie zwracają wartości nagłówków ani sekretu podpisu; raportują `headerNames` i `hasSecret`. Okno pokazuje wartości wyłącznie roli **Administrator** i rolom z uprawnieniem **Edycja** w wierszu **API i webhooki**, a sekret podpisu jest zamaskowany, dopóki nie klikniesz ikony oka. Aktualizacja przez API lub MCP, która pomija `headers`, zachowuje zapisane wartości; `null` je czyści.
 
 **Szablon treści** zastępuje standardowy envelope dla endpointów, które oczekują stałego kształtu. Napisz dokument JSON z symbolami zastępczymi:
 
@@ -150,13 +150,13 @@ Symbole zastępcze to `{{event}}`, `{{id}}`, `{{timestamp}}`, `{{companyId}}`, `
 
 Szablon może mieć do 8192 znaków, musi tworzyć obiekt JSON i jest sprawdzany przy zapisie. Dostawa, której szablon się nie renderuje albo której wyrenderowana treść przekracza 131 072 znaki, jest zapisywana jako nieudana bez wysyłania i nie jest ponawiana. Podpis jest liczony na treści faktycznie wysłanej, więc weryfikuj go względem wyrenderowanej treści.
 
-**Usuwanie tajnego klucza lub szablonu.** Okno nie pozwala zapisać pustego pola **Tajny klucz** ani **Szablon treści**, gdy już zostały ustawione. Zaktualizuj webhook przez `manage_webhooks` lub `PATCH /api/v1/webhooks/{id}` z `secret: null` lub `bodyTemplate: null`, albo usuń go i utwórz ponownie.
+**Usuwanie sekretu podpisu lub szablonu.** Okno nie pozwala zapisać pustego pola **Sekret podpisu** ani **Szablon treści**, gdy już zostały ustawione. Zaktualizuj webhook przez `manage_webhooks` lub `PATCH /api/v1/webhooks/{id}` z `secret: null` lub `bodyTemplate: null`, albo usuń go i utwórz ponownie.
 
 Dostawy są zapisywane z ładunkiem zdarzenia, a nie z wyrenderowaną treścią, więc **Szczegóły zdarzenia** pokazują zdarzenie, które zostało uruchomione, a nie dokładne wysłane bajty.
 
 ## Jak wysyłać do Slacka, Discorda lub n8n? [#how-do-i-send-to-slack-discord-or-n8n]
 
-Każdy przepis podaje adres URL, niestandardowe nagłówki i szablon treści do wpisania po kliknięciu [Nowy webhook](app:settings/webhooks?focus=add) w Webhookach. W każdym przypadku ustaw tajny klucz; odbiornik, który nie potrafi go zweryfikować, ignoruje nagłówek.
+Każdy przepis podaje adres URL, niestandardowe nagłówki i szablon treści do wpisania po kliknięciu [Nowy webhook](app:settings/webhooks?focus=add) w Webhookach. W każdym przypadku ustaw sekret podpisu; odbiornik, który nie potrafi go zweryfikować, ignoruje nagłówek.
 
 ### Rutyny Claude Code [#claude-code-routines]
 
@@ -221,7 +221,7 @@ Odbiornik, który nie potrzebuje ani własnego uwierzytelniania, ani stałej tre
 
 ## Jak zweryfikować podpis? [#how-do-i-verify-the-signature]
 
-Jeśli webhook ma **Tajny klucz**, każde żądanie zawiera:
+Jeśli webhook ma **Sekret podpisu**, każde żądanie zawiera:
 
 ```
 X-Webhook-Signature: <hex>
@@ -250,13 +250,13 @@ Ponowne próby odbywają się w ramach tej samej dostawy, więc nie dodają reko
 
 ## Gdzie zobaczę minione dostawy? [#where-do-i-see-past-deliveries]
 
-Każda dostawa jest zapisywana na stronie [Dziennik webhooków](app:settings/webhook-deliveries), od najnowszej, z kolumnami **URL**, **Zdarzenie**, **Element** (dotknięty rekord), **Status**, **Kod statusu** i **Utworzono**. W sekcji [Filtry](app:settings/webhook-deliveries?focus=filter) wyszukiwanie dopasowuje zdarzenie i adres URL, a filtry obejmują zdarzenie, adres URL i datę utworzenia. Przez MCP użyj `manage_webhooks` z `action: "list_deliveries"`; przez REST `GET /api/v1/webhooks/deliveries` wyświetla dostawy wszystkich webhooków, a `GET /api/v1/webhooks/{id}/deliveries` dostawy jednego webhooka, od najnowszej. Rekordy dostaw są przechowywane tak długo, jak istnieje przestrzeń robocza.
+Każda dostawa jest zapisywana na stronie [Dziennik webhooków](app:settings/webhook-deliveries), od najnowszej, z kolumnami **URL**, **Zdarzenie**, **Rekord** (którego dotyczy zdarzenie), **Status**, **Kod statusu** i **Utworzono**. W sekcji [Filtry](app:settings/webhook-deliveries?focus=filter) wyszukiwanie dopasowuje zdarzenie i adres URL, a filtry obejmują zdarzenie, adres URL i datę utworzenia. Przez MCP użyj `manage_webhooks` z `action: "list_deliveries"`; przez REST `GET /api/v1/webhooks/deliveries` wyświetla dostawy wszystkich webhooków, a `GET /api/v1/webhooks/{id}/deliveries` dostawy jednego webhooka, od najnowszej. Rekordy dostaw są przechowywane tak długo, jak istnieje przestrzeń robocza.
 
-Kliknij wiersz, aby otworzyć **Szczegóły zdarzenia**: status (**Oczekuje**, **Wysyłanie**, **Dostarczono** lub **Niepowodzenie**), **URL**, **Zdarzenie**, **Element**, **Data utworzenia**, **Kod statusu**, **Komunikat odpowiedzi** i **Dane zdarzenia**. Ładunek zdarzenia wiadomości jest pokazany tak, jak został wysłany. Ładunek zdarzenia rekordu jest odczytywany ponownie z Twoim bieżącym dostępem: wartości, których nie możesz odczytać, pojawiają się jako ograniczone, a ładunek pozostaje pusty, gdy nie możesz odczytać rekordu.
+Kliknij wiersz, aby otworzyć **Szczegóły zdarzenia**: status (**Oczekuje**, **Wysyłanie**, **Dostarczono** lub **Niepowodzenie**), **URL**, **Zdarzenie**, **Rekord**, **Data utworzenia**, **Kod statusu**, **Komunikat odpowiedzi** i **Dane zdarzenia**. Ładunek zdarzenia wiadomości jest pokazany tak, jak został wysłany. Ładunek zdarzenia rekordu jest odczytywany ponownie z Twoim bieżącym dostępem: wartości, których nie możesz odczytać, pojawiają się jako ograniczone, a ładunek pozostaje pusty, gdy nie możesz odczytać rekordu.
 
 ## Jak wysłać dostawę ponownie? [#how-do-i-resend-a-delivery]
 
-Aby wysłać ponownie, kliknij **Wyślij ponownie** u góry **Szczegóły zdarzenia**. Przycisk pojawia się, gdy dostawa ma status **Dostarczono** lub **Niepowodzenie**, dla ról z uprawnieniem **Tworzenie** w wierszu **API i webhooki**; przez MCP użyj `manage_webhooks` z `action: "resend_delivery"` i identyfikatorem dostawy, a przez REST `POST /api/v1/webhooks/{id}/deliveries/{deliveryId}/resend`. Ponowne wysłanie tworzy nowy rekord dostawy z bieżącym adresem URL, tajnym kluczem, nagłówkami i szablonem webhooka; oryginał pozostaje bez zmian. Zdarzenie wiadomości jest wysyłane ponownie z zapisanego zdarzenia. Zdarzenie rekordu jest odczytywane ponownie z bieżącym dostępem właściciela webhooka, ponownie wysłać je może tylko ten właściciel lub administrator, a ponowne wysłanie jest odrzucane, gdy źródła rekordów webhooka zmieniły się od pierwotnej dostawy. Webhook musi nadal istnieć, być włączony i subskrybować to zdarzenie; dostaw wycofanych zdarzeń właściwych dla typu nie można wysłać ponownie. Strony Webhooki i Dziennik webhooków pokazują takie zdarzenie z dopiskiem **(starsza wersja)**, na przykład **Kontakt utworzony (starsza wersja)**.
+Aby wysłać ponownie, kliknij **Wyślij ponownie** u góry **Szczegóły zdarzenia**. Przycisk pojawia się, gdy dostawa ma status **Dostarczono** lub **Niepowodzenie**, dla ról z uprawnieniem **Tworzenie** w wierszu **API i webhooki**; przez MCP użyj `manage_webhooks` z `action: "resend_delivery"` i identyfikatorem dostawy, a przez REST `POST /api/v1/webhooks/{id}/deliveries/{deliveryId}/resend`. Ponowne wysłanie tworzy nowy rekord dostawy z bieżącym adresem URL, sekretem podpisu, nagłówkami i szablonem webhooka; oryginał pozostaje bez zmian. Zdarzenie wiadomości jest wysyłane ponownie z zapisanego zdarzenia. Zdarzenie rekordu jest odczytywane ponownie z bieżącym dostępem właściciela webhooka, ponownie wysłać je może tylko ten właściciel lub administrator, a ponowne wysłanie jest odrzucane, gdy źródła rekordów webhooka zmieniły się od pierwotnej dostawy. Webhook musi nadal istnieć, być włączony i subskrybować to zdarzenie; dostaw wycofanych zdarzeń właściwych dla typu nie można wysłać ponownie. Strony Webhooki i Dziennik webhooków pokazują takie zdarzenie z dopiskiem **(starsza wersja)**, na przykład **Kontakt utworzony (starsza wersja)**.
 
 ## Czy dostawy są uporządkowane i czy docierają we właściwej kolejności? [#are-deliveries-ordered]
 
@@ -281,7 +281,7 @@ Wartość pola Tekst sformatowany w ładunkach to wartość `richText`, której 
 
 ## Jakie zdarzenia istnieją? [#which-events-exist]
 
-Webhook może subskrybować [[derived.webhooks.events.total]] zdarzeń: [[derived.webhooks.events.records]] zdarzeń rekordów, [[derived.webhooks.events.messaging]] zdarzeń wiadomości i [[derived.webhooks.events.other]] zdarzeń formularzy, stron rezerwacji, przychodzących webhooków i reguł automatyzacji. Dla webhooka CRM wybierz **Rekord utworzony**, **Rekord zaktualizowany**, **Rekord przeniesiony do Kosza**, **Rekord przywrócony** lub **Rekord usunięty na stałe** (`record.created`, `record.updated`, `record.deleted`, `record.restored`, `record.deletedPermanently`) i ustaw jego [źródło rekordów](#record-event-sources); obejmuje to także własne listy. Wszystkie używają [standardowego envelope](#what-does-the-payload-look-like). Rutyny mogą być uruchamiane przez te same zdarzenia, z wyjątkiem **Rekord usunięty na stałe** (`record.deletedPermanently`), **E-mail usunięty** (`messaging.email.deleted`) i **Czat usunięty** (`messaging.chat.deleted`); **Wiadomość usunięta** (`messaging.message.deleted`) uruchamia rutyny. Zobacz [Rutyny](/docs/app-routines#how-do-event-triggers-work).
+Webhook może subskrybować [[derived.webhooks.events.total]] zdarzeń: [[derived.webhooks.events.records]] zdarzeń rekordów, [[derived.webhooks.events.messaging]] zdarzeń wiadomości i [[derived.webhooks.events.other]] zdarzeń formularzy, stron rezerwacji, przychodzących webhooków i automatyzacji. Dla webhooka CRM wybierz **Rekord utworzony**, **Rekord zaktualizowany**, **Rekord przeniesiony do Kosza**, **Rekord przywrócony** lub **Rekord usunięty trwale** (`record.created`, `record.updated`, `record.deleted`, `record.restored`, `record.deletedPermanently`) i ustaw jego [źródło rekordów](#record-event-sources); obejmuje to także własne listy. Wszystkie używają [standardowego envelope](#what-does-the-payload-look-like). Rutyny mogą być uruchamiane przez te same zdarzenia, z wyjątkiem **Rekord usunięty trwale** (`record.deletedPermanently`), **E-mail usunięty** (`messaging.email.deleted`) i **Czat usunięty** (`messaging.chat.deleted`); **Wiadomość usunięta** (`messaging.message.deleted`) uruchamia rutyny. Zobacz [Rutyny](/docs/app-routines#how-do-event-triggers-work).
 
 ### Zdarzenia rekordów [#record-events]
 
@@ -315,7 +315,7 @@ Piętnaście identyfikatorów właściwych dla typu jest wycofanych. Zostają ty
 
 ### Zdarzenia wiadomości [#messaging-events]
 
-Zdarzenia wiadomości są uruchamiane przez przychodzącą aktywność dostawcy na połączonych kontach. Pole **Zdarzenia** oferuje je w każdej przestrzeni roboczej, ale uruchamiają się tylko tam, gdzie połączono [Kanały i kalendarze](app:settings/channels), co wymaga Cloud i planu z wiadomościami. `actorId` to `null`. `data` odwołuje się do rekordów dostawcy przez identyfikator (`entityId` dla dotkniętej wiadomości, wątku, kalendarza, wydarzenia kalendarza lub relacji, a także `connectedAccountId`, `provider`, `providerMessageId`, `threadId` i podobne), zamiast osadzać rekordy CRM. Zdarzenie wiadomości jest przechowywane tylko tak długo, jak subskrybuje je webhook lub rutyna zdarzeniowa.
+Zdarzenia wiadomości są uruchamiane przez przychodzącą aktywność dostawcy na połączonych kontach. Pole **Zdarzenia** oferuje je w każdej przestrzeni roboczej, ale uruchamiają się tylko tam, gdzie połączono [konta](app:settings/channels), co wymaga Cloud i planu z wiadomościami. `actorId` to `null`. `data` odwołuje się do rekordów dostawcy przez identyfikator (`entityId` dla dotkniętej wiadomości, wątku, kalendarza, wydarzenia kalendarza lub relacji, a także `connectedAccountId`, `provider`, `providerMessageId`, `threadId` i podobne), zamiast osadzać rekordy CRM. Zdarzenie wiadomości jest przechowywane tylko tak długo, jak subskrybuje je webhook lub rutyna zdarzeniowa.
 
 | Zdarzenie | Kiedy jest uruchamiane |
 | --- | --- |
@@ -331,18 +331,18 @@ Zdarzenia wiadomości są uruchamiane przez przychodzącą aktywność dostawcy 
 | `messaging.calendar_event.changed` | Zmienia się wydarzenie kalendarza |
 | `messaging.relation.created` | Powstaje nowa relacja dostawcy |
 
-### Zdarzenia formularzy, stron rezerwacji, przychodzących webhooków i reguł automatyzacji [#other-events]
+### Zdarzenia formularzy, stron rezerwacji, przychodzących webhooków i automatyzacji [#other-events]
 
-Te zdarzenia używają [standardowego envelope](#what-does-the-payload-look-like). Customermates przechowuje zdarzenie tylko wtedy, gdy subskrybuje je webhook albo używa go reguła automatyzacji, a rutyny nie mogą być przez nie uruchamiane.
+Te zdarzenia używają [standardowego envelope](#what-does-the-payload-look-like). Customermates przechowuje zdarzenie tylko wtedy, gdy subskrybuje je webhook albo używa go automatyzacja, a rutyny nie mogą być przez nie uruchamiane.
 
 | Zdarzenie | Kiedy jest uruchamiane | `data` |
 | --- | --- | --- |
 | `form.submitted` | Publiczny formularz lub strona rezerwacji otrzymuje zgłoszenie | `source`, `formId`, `formName`, `typeId`, `submissionId`, `outcome`, `recordId`, `personRecordId` oraz `answers` według etykiety pola |
 | `webhook.received` | [Przychodzący webhook](#incoming-webhooks) tworzy lub aktualizuje rekord | `webhookId`, `webhookName`, `typeId`, `deliveryId`, `outcome` i `recordId` |
 | `booking.changed` | Rezerwacja dokonana na stronie rezerwacji zostaje anulowana lub przełożona | `bookingId`, `bookingLinkId`, `bookingLinkName`, `change` (`cancelled` lub `rescheduled`), `by` (`invitee` lub `host`), `typeId`, `recordId`, `personRecordId`, `hostUserId` oraz `answers`: `name` i `email` odwiedzającego, `startsAt`, `endsAt` i `timeZone` (po przełożeniu nowy termin), `previousStartsAt` po przełożeniu, `reason`, jeśli go podano, oraz odpowiedzi odwiedzającego według etykiety pola |
-| `automation.rule.fired` | Uruchamia się reguła automatyzacji z efektem **Wywołaj webhook** | `ruleId`, `ruleName`, `runId`, `trigger`, `firedAt` i `record`, który uruchomił regułę |
+| `automation.rule.fired` | Uruchamia się automatyzacja z krokiem **Wywołaj webhook** | `ruleId`, `ruleName`, `runId`, `trigger`, `firedAt` i `record`, który uruchomił automatyzację |
 
-We wszystkich oprócz `automation.rule.fired` `actorId` ma wartość `null`. `automation.rule.fired` trafia tylko do webhooka wskazanego w regule i tylko wtedy, gdy ten webhook wybrał to zdarzenie; `actorId` to właściciel reguły. Dostawa jest zapisywana jak każda inna, z ponowieniami i ponownym wysłaniem.
+We wszystkich oprócz `automation.rule.fired` `actorId` ma wartość `null`. `automation.rule.fired` trafia tylko do webhooka wskazanego w automatyzacji i tylko wtedy, gdy ten webhook wybrał to zdarzenie; `actorId` to właściciel automatyzacji. Dostawa jest zapisywana jak każda inna, z ponowieniami i ponownym wysłaniem.
 
 ## Jak odbierać dane z innych narzędzi przez przychodzący webhook? [#incoming-webhooks]
 
