@@ -8,7 +8,7 @@ import type {
   RecordValueType,
 } from "./record-model.schema";
 
-import { RecordDateTimeSchema } from "./record-model.schema";
+import { RecordDateTimeSchema, RecordScalarSchema } from "./record-model.schema";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
@@ -172,6 +172,14 @@ export function recordValueIssue(
   if (!selectedOptionIds(value).every((id) => field.options.some((option) => option.id === id)))
     return CustomErrorCode.recordOptionInvalid;
   return null;
+}
+
+export function recordValueFormatIssue(
+  value: RecordScalar,
+  field: Pick<RecordField, "valueType"> & Partial<Pick<RecordField, "multiple">>,
+): CustomErrorCode | null {
+  if (field.multiple || RecordScalarSchema.safeParse(value).success) return null;
+  return TYPE_MISMATCH_CODES[field.valueType] ?? null;
 }
 
 export function recordValueIssueValues(

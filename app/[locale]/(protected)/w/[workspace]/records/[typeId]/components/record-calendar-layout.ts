@@ -132,22 +132,22 @@ export function calendarEntryColor(
   return option ? toChipColor(option.color) : "secondary";
 }
 
-const CHIP_TOKENS: Record<ChipColor, { color: string; tint: number; text: number }> = {
-  default: { color: "var(--chip-blue)", tint: 20, text: 100 },
-  secondary: { color: "var(--foreground)", tint: 5, text: 80 },
-  destructive: { color: "var(--destructive)", tint: 20, text: 100 },
-  success: { color: "var(--success)", tint: 20, text: 100 },
-  warning: { color: "var(--warning)", tint: 20, text: 100 },
-  info: { color: "var(--info)", tint: 20, text: 100 },
-};
-
 function chipMix(color: string, percent: number) {
-  return percent === 100 ? color : `color-mix(in oklab, ${color} ${percent}%, var(--background))`;
+  return `color-mix(in oklab, ${color} ${percent}%, var(--background))`;
 }
+
+const CHIP_TOKENS: Record<ChipColor, { color: string; tint: number; text: string }> = {
+  default: { color: "var(--chip-blue)", tint: 20, text: "var(--chip-blue-foreground)" },
+  secondary: { color: "var(--foreground)", tint: 5, text: chipMix("var(--foreground)", 80) },
+  destructive: { color: "var(--destructive)", tint: 20, text: "var(--destructive-soft-foreground)" },
+  success: { color: "var(--success)", tint: 20, text: "var(--success-soft-foreground)" },
+  warning: { color: "var(--warning)", tint: 20, text: "var(--warning-soft-foreground)" },
+  info: { color: "var(--info)", tint: 20, text: "var(--info-soft-foreground)" },
+};
 
 export function calendarEntryColorStyle(color: ChipColor): CSSProperties {
   const token = CHIP_TOKENS[color];
-  return { backgroundColor: chipMix(token.color, token.tint), color: chipMix(token.color, token.text) };
+  return { backgroundColor: chipMix(token.color, token.tint), color: token.text };
 }
 
 export function calendarSwatchStyle(color: ChipColor): CSSProperties {

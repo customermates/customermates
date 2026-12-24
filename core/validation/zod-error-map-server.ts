@@ -1,16 +1,19 @@
-import type { $ZodIssue, $ZodRawIssue, ParseContext } from "zod/v4/core";
+import type { $ZodIssue, ParseContext } from "zod/v4/core";
 import type * as ZodLocaleModule from "zod/v4/locales/en.js";
 
 import { getTranslations } from "next-intl/server";
 
+import { issueText } from "./issue-text";
 import { createErrorHandler } from "./validation.utils";
-import { CustomErrorCode } from "./validation.types";
 
 import { getTranslator } from "@/i18n/get-translator";
 import { appLocaleOrDefault, validationTagFor, type AppLocale } from "@/i18n/locale-registry";
 import { getRequestAppLocale } from "@/i18n/request-app-locale";
 
-type MessageReader = { raw: (key: string) => unknown };
+type MessageReader = {
+  (key: string, values?: Record<string, number>): string;
+  raw: (key: string) => unknown;
+};
 
 const localeLoaders = new Map<string, () => Promise<typeof ZodLocaleModule>>([
   ["en", () => import("zod/v4/locales/en.js")],
@@ -30,14 +33,6 @@ async function localization(): Promise<{ appLocale: AppLocale; messages: Message
     const appLocale = appLocaleOrDefault(undefined);
     return { appLocale, messages: await getTranslator(appLocale) };
   }
-}
-
-function invalidFormatError(issue: $ZodRawIssue, errors: Record<string, string>): string | undefined {
-  if (issue.code !== "invalid_format") return undefined;
-  if (issue.format === "email") return errors[CustomErrorCode.invalidEmail];
-  if (issue.format === "url") return errors[CustomErrorCode.invalidUrl];
-  if (issue.format === "uuid" && issue.input === "") return errors[CustomErrorCode.mustNotBeBlank];
-  return undefined;
 }
 
 function lazyErrorMessages(t: MessageReader): Record<string, string> {
@@ -68,7 +63,6 @@ export async function getZodParseContext(): Promise<ParseContext<$ZodIssue>> {
   const customError = createErrorHandler(customErrorTranslations);
 
   return {
-    error: (issue) =>
-      customError(issue) ?? invalidFormatError(issue, customErrorTranslations) ?? localeConfig.localeError(issue),
+    error: (issue) => customError(issue) ?? issueText(issue, t) ?? localeConfig.localeError(issue),
   };
 }

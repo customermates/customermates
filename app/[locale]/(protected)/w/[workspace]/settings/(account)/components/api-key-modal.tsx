@@ -11,7 +11,9 @@ import { AppModal } from "@/components/modal/app-modal";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardHeader } from "@/components/card/app-card-header";
+import { fieldDescribedBy } from "@/components/forms/field-ids";
 import { AppForm } from "@/components/forms/form-context";
+import { FormFieldNotes } from "@/components/forms/form-field-notes";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { FormInput } from "@/components/forms/form-input";
 import { Calendar, focusCalendarDay } from "@/components/ui/calendar";
@@ -33,7 +35,7 @@ const ExpiresInPicker = observer(() => {
   const { apiKeyModalStore } = useRootStore();
   const intlStore = useHydratedIntlStore();
   const { expiresAt } = apiKeyModalStore;
-  const { hasError } = useFormFieldErrors("expiresIn");
+  const { hasError, message } = useFormFieldErrors("expiresIn");
 
   const today = new Date();
   const firstMonth = new Date(today.getFullYear(), today.getMonth());
@@ -48,6 +50,7 @@ const ExpiresInPicker = observer(() => {
       <Popover>
         <PopoverTrigger asChild>
           <Button
+            aria-describedby={fieldDescribedBy("api-key-expires", message)}
             aria-invalid={hasError}
             className={cn("w-full justify-start text-left font-normal", !expiresAt && "text-muted-foreground")}
             disabled={apiKeyModalStore.isDisabled}
@@ -90,6 +93,8 @@ const ExpiresInPicker = observer(() => {
           </div>
         </PopoverContent>
       </Popover>
+
+      <FormFieldNotes domId="api-key-expires" error={message} />
     </div>
   );
 });

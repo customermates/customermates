@@ -44,7 +44,14 @@ type Props<E extends HasId> = {
   anchorScope?: string;
   compact?: boolean;
   active?: boolean;
+  folded?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 };
+
+export function displayOptionsInUse<E extends HasId>(store: BaseDataViewStore<E>) {
+  return Boolean(store.sortDescriptor?.field) || Boolean(store.grouping) || store.hiddenColumns.length > 0;
+}
 
 function HiddenBoardColumns<E extends HasId>({
   store,
@@ -86,10 +93,15 @@ export const DataViewDisplayOptions = observer(function DataViewDisplayOptions<E
   anchorScope,
   compact = false,
   active,
+  folded = false,
+  open,
+  onOpenChange,
 }: Props<E>) {
   const t = useTranslations();
   const idPrefix = anchorScope ? `${anchorScope}-` : "";
-  const [isOpen, setIsOpen] = useState(false);
+  const [ownOpen, setOwnOpen] = useState(false);
+  const isOpen = open ?? ownOpen;
+  const setIsOpen = onOpenChange ?? setOwnOpen;
   const askAiAction = useAskAiAction();
   const ai = useViewAi(store, {
     registerPageContext: false,
@@ -111,8 +123,6 @@ export const DataViewDisplayOptions = observer(function DataViewDisplayOptions<E
   const currentSortDirectionLabel =
     currentSortDirection === "asc" ? t("Common.sort.ascending") : t("Common.sort.descending");
   const currentGroupingId = store.currentGroupableFieldId;
-  const hasActiveOption =
-    active ?? (Boolean(currentSortField) || Boolean(store.grouping) || store.hiddenColumns.length > 0);
 
   const canCalendar = store.canCalendar;
   const currentLayout = resolveDataViewView(store.viewMode, canBoard, canCalendar && Boolean(store.calendar));
@@ -177,9 +187,9 @@ export const DataViewDisplayOptions = observer(function DataViewDisplayOptions<E
     store.setViewOptions({ hiddenColumns: Array.from(next) });
   }
 
-  const trigger = (
+  const trigger = folded ? undefined : (
     <TopBarIndicatorButton
-      active={Boolean(hasActiveOption)}
+      active={active ?? displayOptionsInUse(store)}
       compact={compact}
       icon={SlidersHorizontal}
       id={id}

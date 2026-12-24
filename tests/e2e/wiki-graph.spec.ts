@@ -157,7 +157,10 @@ test("opens the Knowledge Base as a map and a page in the side sheet records ope
     await expect(onboardingSheet.getByText("A new customer signs the contract.")).toBeVisible();
 
     // Pinning from the more menu marks the page on the map; releasing the pin removes the mark.
-    const moreActions = onboardingSheet.getByRole("button", { name: englishMessages.DataView.moreActions, exact: true });
+    const moreActions = onboardingSheet.getByRole("button", {
+      name: englishMessages.Common.actions.moreActions,
+      exact: true,
+    });
     await moreActions.click();
     await page.getByRole("menuitem", { name: englishMessages.Wiki.graph.pin, exact: true }).click();
     const onboardingNode = canvas.locator(`[data-wiki-graph-node="${onboarding.id}"]`);

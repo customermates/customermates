@@ -24,6 +24,7 @@ vi.mock("@/components/ai-elements/message", () => ({
 }));
 vi.mock("@/app/components/agent-chat/ui-control.store", () => ({
   findAgentTargetElement: (targetId: string) => document.getElementById(targetId),
+  findAgentTargetMenu: () => null,
 }));
 vi.mock("@/app/components/agent-chat/agent-route-reload", () => ({ AgentRouteReloadBridge: () => null }));
 vi.mock("@/app/components/agent-chat/use-agent-chat-config", () => ({ useAgentChatConfig: () => undefined }));

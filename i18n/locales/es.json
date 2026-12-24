@@ -795,6 +795,7 @@
       "skip": "Omitir"
     },
     "tourUi": {
+      "openMenuFirst": "Abre primero el menú «{menu}».",
       "title": "Visita guiada"
     },
     "ui": {
@@ -1836,6 +1837,7 @@
       "expand": "Ampliar",
       "jumpToLatest": "Ir a lo más reciente",
       "loadMore": "Cargar más",
+      "moreActions": "Más acciones",
       "open": "Abrir",
       "openApp": "Abrir la aplicación",
       "openInNewTab": "Abrir en una nueva pestaña",
@@ -1991,6 +1993,7 @@
       "bookingDatesInvalid": "«Reservable hasta» debe ser igual o posterior a «Reservable desde».",
       "bookingHostsNotAllowed": "Solo un administrador puede añadir a otros miembros como anfitriones.",
       "bookingHostWithoutCalendar": "Este miembro no tiene un calendario conectado y no puede ser anfitrión de una página de reservas.",
+      "bookingHoursInvalid": "El final debe ser posterior al inicio.",
       "bookingImageRequired": "Sube una imagen o elige otra opción en «Imagen».",
       "bookingLinkHasUpcomingBookings": "Esta página de reservas aún tiene reservas próximas ({count}). Páusala con el interruptor o cancela primero esas reservas.",
       "bookingLinkLimitReached": "Puedes tener como máximo {limit} páginas de reservas. Elimina una para crear otra.",
@@ -2012,6 +2015,7 @@
       "chatThreadRequired": "Este es un hilo de correo. Responde con un correo en lugar de un mensaje de chat.",
       "connectedAccountEmailChangeRequired": "Indica una firma, la configuración de correo o ambas.",
       "connectedAccountNotFound": "ID de canal no encontrado o no accesible.",
+      "contactInquiryNotDelivered": "No se ha podido enviar el mensaje. Vuelve a intentarlo en unos minutos.",
       "customFieldInvalidDate": "La fecha no es válida. Debe estar en formato ISO 8601 (por ejemplo 2024-01-15) o en formato fecha-hora ISO 8601 (por ejemplo 2024-01-15T00:00:00Z).",
       "dataViewAllNameImmutable": "La vista Todas no se puede renombrar. Omite name y actualiza solo los ajustes solicitados en state. Consulta config para los ajustes compatibles y list para el estado actual antes de reintentar.",
       "dataViewNameMismatch": "El nombre no coincide con esta vista guardada. Lee la vista y confirma su nombre exacto antes de eliminarla.",
@@ -2575,6 +2579,17 @@
         "deleted": "Tarea eliminada (heredado)",
         "updated": "Tarea actualizada (heredado)"
       }
+    },
+    "limits": {
+      "listTooLong": "Deja como máximo {maximum, plural, one {una entrada} other {# entradas}}.",
+      "listTooShort": "Añade al menos {minimum, plural, one {una entrada} other {# entradas}}.",
+      "numberNotAbove": "Introduce un número mayor que {minimum, number}.",
+      "numberNotBelow": "Introduce un número menor que {maximum, number}.",
+      "numberTooLarge": "Introduce {maximum, number} o menos.",
+      "numberTooSmall": "Introduce {minimum, number} o más.",
+      "textTooLong": "Usa como máximo {maximum, plural, one {un carácter} other {# caracteres}}.",
+      "textTooShort": "Usa al menos {minimum, plural, one {un carácter} other {# caracteres}}.",
+      "wholeNumber": "Introduce un número entero."
     },
     "locales": {
       "de": "Alemán",
@@ -3319,7 +3334,6 @@
     "hideColumn": "Ocultar columna",
     "hideEmptyColumns": "Ocultar columnas vacías",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
-    "moreActions": "Más acciones",
     "noValue": "Sin valor",
     "resizeColumn": "Redimensiona la columna {column}. Arrastra o usa las teclas de flecha; toca dos veces o pulsa Intro para restablecer.",
     "resizeHint": "Arrastra para redimensionar. Haz doble clic para restablecer.",
@@ -3955,6 +3969,7 @@
     "signatureHelp": "Con un secreto de firma, cada solicitud debe enviar en esta cabecera t=…,v1=…: la hora Unix en segundos y el HMAC-SHA256 hexadecimal de esa hora, un punto y el cuerpo sin procesar. Se rechazan las solicitudes firmadas más de 5 minutos antes o después de la hora del servidor, y también los cuerpos de más de 256 KB.",
     "signingSecret": "Secreto de firma (opcional)",
     "test": "Guardar y probar con el ejemplo",
+    "trial": "Probar con un ejemplo",
     "url": "Dirección secreta",
     "urlAfterSave": "La dirección secreta aparece al guardar."
   },

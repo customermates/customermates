@@ -5,10 +5,15 @@ import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { cn } from "@/core/utils/cn";
 import { isBrandColor } from "@/features/workspace-brand/brand-color";
 
+import { fieldDescribedBy } from "./field-ids";
 import { useAppForm } from "./form-context";
-import { FormInput } from "./form-input";
+import { FormFieldNotes } from "./form-field-notes";
+import { FormLabel } from "./form-label";
+import { useFormFieldErrors } from "./use-form-field";
 
 type Props = {
   id: string;
@@ -40,44 +45,49 @@ export const FormAccentColor = observer(function FormAccentColor({
     if (isBrandColor(primary)) setStandardColor(primary);
   }, []);
 
-  const normalized = String(store?.getValue(id) ?? "")
-    .trim()
-    .toLowerCase();
+  const value = String(store?.getValue(id) ?? "");
+  const normalized = value.trim().toLowerCase();
   const valid = normalized === "" || isBrandColor(normalized);
-  const describedBy = valid ? (hint ? `${idPrefix}-hint` : undefined) : `${idPrefix}-error`;
+  const { hasError, message } = useFormFieldErrors(id, valid ? undefined : t("Common.errors.emailLinkColourInvalid"));
+  const isLoading = Boolean(store?.isLoading);
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <div className="flex flex-wrap items-end gap-2">
-        <FormInput
-          aria-describedby={describedBy}
-          aria-invalid={!valid}
-          autoComplete="off"
-          className="font-mono"
-          containerClassName={containerClassName}
-          endContent={
-            <input
-              aria-label={t("Workspaces.branding.accentPicker")}
-              className="size-9 shrink-0 cursor-pointer rounded-md border border-input bg-input-background p-1 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50"
-              disabled={!editable || store?.isLoading}
-              id={`${idPrefix}-picker`}
-              type="color"
-              value={isBrandColor(normalized) ? normalized : (fallbackColor ?? standardColor)}
-              onChange={(event) => store?.onChange(id, event.target.value)}
-            />
-          }
-          id={id}
-          inputId={idPrefix}
-          label={label}
-          maxLength={7}
-          placeholder={placeholder}
-          readOnly={!editable}
-          spellCheck={false}
-        />
+    <div className="space-y-1.5">
+      <FormLabel htmlFor={idPrefix} invalid={hasError}>
+        {label}
+      </FormLabel>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <div className={cn("relative", containerClassName)}>
+          <Input
+            aria-describedby={fieldDescribedBy(idPrefix, message, hint)}
+            aria-invalid={hasError}
+            autoComplete="off"
+            className="pr-10 font-mono"
+            disabled={isLoading}
+            id={idPrefix}
+            maxLength={7}
+            placeholder={placeholder}
+            readOnly={!editable || Boolean(store?.isReadOnly)}
+            spellCheck={false}
+            value={value}
+            onChange={(event) => store?.onChange(id, event.target.value)}
+          />
+
+          <input
+            aria-label={t("Workspaces.branding.accentPicker")}
+            className="absolute top-1/2 right-1.5 size-9 -translate-y-1/2 cursor-pointer rounded-md border border-input bg-input-background p-1 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={!editable || isLoading}
+            id={`${idPrefix}-picker`}
+            type="color"
+            value={isBrandColor(normalized) ? normalized : (fallbackColor ?? standardColor)}
+            onChange={(event) => store?.onChange(id, event.target.value)}
+          />
+        </div>
 
         {normalized !== "" && editable ? (
           <Button
-            disabled={store?.isLoading}
+            disabled={isLoading}
             id={`${idPrefix}-reset`}
             type="button"
             variant="ghost"
@@ -88,17 +98,7 @@ export const FormAccentColor = observer(function FormAccentColor({
         ) : null}
       </div>
 
-      {valid ? (
-        hint ? (
-          <span className="text-xs text-subdued" id={`${idPrefix}-hint`}>
-            {hint}
-          </span>
-        ) : null
-      ) : (
-        <p className="text-xs text-destructive" id={`${idPrefix}-error`} role="alert">
-          {t("Common.errors.emailLinkColourInvalid")}
-        </p>
-      )}
+      <FormFieldNotes domId={idPrefix} error={message} hint={hint} />
     </div>
   );
 });

@@ -102,8 +102,7 @@ function fakeBrowser() {
         redirectedFrom: () => null,
         frame: () => mainFrame,
       }),
-    requested: (url: string) =>
-      contextEvents.emit("request", { url: () => url, isNavigationRequest: () => false, frame: () => mainFrame }),
+    requested: (url: string) => contextEvents.emit("request", request(url, false, "script")),
     loaded: () => pageEvents.emit("domcontentloaded"),
     response: (url: string, status: number, statusText = "", isDocument = false) => {
       const sent = request(url, isDocument);
@@ -147,6 +146,33 @@ describe("browser diagnostics", () => {
     browser.navigation(`${BASE}/en/configure`);
     browser.loaded();
     expect(diagnostics.unexpected.map(({ text }) => text)).toEqual([report]);
+  });
+
+  it("withdraws the abort of a font whose request had finished only once the page has left its document", () => {
+    const browser = fakeBrowser();
+    const diagnostics = new BrowserDiagnostics().watch(browser.context);
+    const errors = diagnostics.view(browser.page);
+    const font = `${BASE}/_next/static/media/a865edea076e0166.woff2`;
+    const report = `[JavaScript Error: "downloadable font: download failed (font-family: "mono"): status=2152398850 source: ${font}"]`;
+    const loadFont = () => browser.finish(browser.send(font, false, "font"));
+
+    browser.navigation(`${BASE}/en/records`);
+    browser.loaded();
+    loadFont();
+    browser.console(report);
+    expect(errors).toEqual([report]);
+    browser.navigation(`${BASE}/en/records/one`);
+    loadFont();
+    browser.loaded();
+    expect(errors).toEqual([]);
+    expect(diagnostics.unexpected).toEqual([]);
+
+    browser.navigation(`${BASE}/en/tasks`);
+    browser.loaded();
+    loadFont();
+    browser.console(report);
+    browser.loaded();
+    expect(errors).toEqual([report]);
   });
 
   it("recovers Firefox's logged Error details and withdraws only an exactly matched cancelled chunk", async () => {

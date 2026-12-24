@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { z } from "zod";
 
 import type { RootStore } from "@/core/stores/root.store";
 
@@ -53,6 +54,42 @@ describe("BaseFormStore.onChange", () => {
     const store = new TestStore<{ a: { b?: string } }>(stubRootStore, { a: {} });
     store.onChange("zzz.does.not.exist", "x");
     expect(store.form).toEqual({ a: {} });
+  });
+});
+
+describe("BaseFormStore.getError", () => {
+  function storeWithErrorsAt<T extends object>(form: T, ...paths: (string | number)[][]) {
+    const store = new TestStore<T>(stubRootStore, form);
+    const issues = paths.map((path) => ({ code: "custom" as const, input: undefined, message: path.join("/"), path }));
+    store.error = z.treeifyError(new z.ZodError(issues)) as typeof store.error;
+    return store;
+  }
+
+  it("finds the error of a field the form holds no key for yet", () => {
+    const store = storeWithErrorsAt<{ name: string; email?: string }>({ name: "Ada" }, ["email"]);
+
+    expect(store.getError("email")).toEqual(["email"]);
+    expect(store.getError("name")).toBeUndefined();
+  });
+
+  it("finds the error of a missing key inside a list entry", () => {
+    const store = storeWithErrorsAt<{ rows: { path?: string }[] }>({ rows: [{ path: "a" }, {}] }, ["rows", 1, "path"]);
+
+    expect(store.getError("rows[1].path")).toEqual(["rows/1/path"]);
+    expect(store.getError("rows[0].path")).toBeUndefined();
+  });
+
+  it("finds the error of a list entry the form does not hold", () => {
+    const store = storeWithErrorsAt<{ recipients: string[] }>({ recipients: [] }, ["recipients", 0]);
+
+    expect(store.getError("recipients[0]")).toEqual(["recipients/0"]);
+  });
+
+  it("finds the error of a value under a field id", () => {
+    const fieldId = "0b8f6c1e-7d52-4c1b-9a35-2f7f0c5a9d11";
+    const store = storeWithErrorsAt<{ values: Record<string, string> }>({ values: {} }, ["values", fieldId]);
+
+    expect(store.getError(`values.${fieldId}`)).toEqual([`values/${fieldId}`]);
   });
 });
 

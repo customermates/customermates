@@ -795,6 +795,7 @@
       "skip": "Overslaan"
     },
     "tourUi": {
+      "openMenuFirst": "Open eerst het menu “{menu}”.",
       "title": "Rondleiding"
     },
     "ui": {
@@ -1836,6 +1837,7 @@
       "expand": "Uitvouwen",
       "jumpToLatest": "Naar het nieuwste",
       "loadMore": "Meer laden",
+      "moreActions": "Meer acties",
       "open": "Openen",
       "openApp": "App openen",
       "openInNewTab": "Openen in nieuw tabblad",
@@ -1991,6 +1993,7 @@
       "bookingDatesInvalid": "‘Boekbaar tot en met’ moet op of na ‘Boekbaar vanaf’ liggen.",
       "bookingHostsNotAllowed": "Alleen een beheerder kan andere leden als hosts toevoegen.",
       "bookingHostWithoutCalendar": "Dit lid heeft geen gekoppelde agenda en kan geen host van een boekingspagina zijn.",
+      "bookingHoursInvalid": "Het einde moet na het begin liggen.",
       "bookingImageRequired": "Upload een afbeelding, of kies een andere optie bij ‘Afbeelding’.",
       "bookingLinkHasUpcomingBookings": "Deze boekingspagina heeft nog aankomende boekingen ({count}). Pauzeer de pagina met de schakelaar of annuleer eerst deze boekingen.",
       "bookingLinkLimitReached": "Je kunt maximaal {limit} boekingspagina's hebben. Verwijder er een om een nieuwe te maken.",
@@ -2012,6 +2015,7 @@
       "chatThreadRequired": "Dit is een e-mailgesprek. Stuur een e-mail om erop te antwoorden in plaats van een chatbericht.",
       "connectedAccountEmailChangeRequired": "Geef een handtekening, e-mailinstellingen of beide mee.",
       "connectedAccountNotFound": "Kanaal-ID niet gevonden of niet toegankelijk.",
+      "contactInquiryNotDelivered": "Het bericht kon niet worden verzonden. Probeer het over een paar minuten opnieuw.",
       "customFieldInvalidDate": "De datumwaarde is ongeldig. Gebruik het ISO 8601-datumformaat (bijv. 2024-01-15) of het ISO 8601-datum-tijdformaat (bijv. 2024-01-15T00:00:00Z).",
       "dataViewAllNameImmutable": "De weergave Alle kan niet worden hernoemd. Laat name weg en werk alleen de gevraagde state-instellingen bij. Lees config voor ondersteunde instellingen en list voor de huidige status voordat je het opnieuw probeert.",
       "dataViewNameMismatch": "De naam komt niet overeen met deze opgeslagen weergave. Lees de weergave en bevestig de exacte naam voordat je deze verwijdert.",
@@ -2575,6 +2579,17 @@
         "deleted": "Taak verwijderd (verouderd)",
         "updated": "Taak bijgewerkt (verouderd)"
       }
+    },
+    "limits": {
+      "listTooLong": "Gebruik maximaal {maximum, plural, one {één item} other {# items}}.",
+      "listTooShort": "Voeg minstens {minimum, plural, one {één item} other {# items}} toe.",
+      "numberNotAbove": "Voer een getal groter dan {minimum, number} in.",
+      "numberNotBelow": "Voer een getal kleiner dan {maximum, number} in.",
+      "numberTooLarge": "Voer {maximum, number} of minder in.",
+      "numberTooSmall": "Voer {minimum, number} of meer in.",
+      "textTooLong": "Gebruik maximaal {maximum, plural, one {één teken} other {# tekens}}.",
+      "textTooShort": "Gebruik minstens {minimum, plural, one {één teken} other {# tekens}}.",
+      "wholeNumber": "Voer een geheel getal in."
     },
     "locales": {
       "de": "Duits",
@@ -3319,7 +3334,6 @@
     "hideColumn": "Kolom verbergen",
     "hideEmptyColumns": "Lege kolommen verbergen",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
-    "moreActions": "Meer acties",
     "noValue": "Geen waarde",
     "resizeColumn": "Formaat van kolom {column} wijzigen. Sleep of gebruik de pijltoetsen om het formaat te wijzigen; dubbeltik of druk op Enter om te resetten.",
     "resizeHint": "Sleep om het formaat te wijzigen. Dubbelklik om te resetten.",
@@ -3955,6 +3969,7 @@
     "signatureHelp": "Met een ondertekeningsgeheim moet elk verzoek in deze header t=…,v1=… meesturen: de Unix-tijd in seconden en de hex-HMAC-SHA256 van die tijd, een punt en de ruwe body. Verzoeken die meer dan 5 minuten voor of na de servertijd zijn ondertekend, worden geweigerd, net als bodies groter dan 256 KB.",
     "signingSecret": "Ondertekeningsgeheim (optioneel)",
     "test": "Opslaan en testen met het voorbeeld",
+    "trial": "Uitproberen met een voorbeeld",
     "url": "Geheim adres",
     "urlAfterSave": "Het geheime adres verschijnt na het opslaan."
   },

@@ -1,5 +1,7 @@
 "use client";
 
+import "@/components/editor/editor.scss";
+
 import { useLayoutEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";

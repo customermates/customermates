@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { presetId } from "../../features/records/crm-preset";
 import type { Page } from "@playwright/test";
 import { RecordModelSchema } from "../../features/records/record-model.schema";
-import { test, expect, collectPageErrors, desktopOnly } from "./fixtures";
+import { test, expect, cloudOnly, collectPageErrors, desktopOnly } from "./fixtures";
 import { postOk } from "./api";
 import { openItemMenu } from "./item-actions";
 import { recordItem, openRecordDetails, rowActionLabels } from "./record-rows";
@@ -23,6 +23,7 @@ test("records list top bar orders Filter, Appearance and More actions before Add
   page,
   companyId,
 }) => {
+  desktopOnly("On a phone the menu holds everything between the filter and Add");
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "contact")}`));
   const header = page.locator("header.sticky");
   const controls = ["#records-filter", "#records-display-options", "#records-more", "#records-add"].map((id) =>
@@ -43,6 +44,66 @@ test("records list top bar orders Filter, Appearance and More actions before Add
   await expect(menu.getByRole("menuitem", { name: "Configure Contacts", exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(menu).toHaveCount(0);
+});
+
+test("the top bar of a phone leaves the page title room beside at most three controls", async ({ page, companyId }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const header = page.locator("header.sticky");
+  const controls = header.locator("> div").last().locator("a, button");
+  const title = header.locator('[aria-current="page"] > .truncate');
+  const list = `/records/${presetId(companyId, "contact")}`;
+  for (const [path, mainAction] of [[list, "Add"], ["/calendar", "Add date source"]]) {
+    await page.goto(companyPath(companyId, path));
+    await expect(header.getByRole("button", { name: mainAction, exact: true })).toBeVisible();
+    expect(await controls.count(), path).toBeLessThanOrEqual(3);
+    const { shown, whole } = await title.evaluate((element) => ({
+      shown: element.clientWidth,
+      whole: element.scrollWidth,
+    }));
+    expect(shown, path).toBeGreaterThanOrEqual(Math.min(whole, 96));
+  }
+
+  await page.goto(companyPath(companyId, list));
+  const more = header.locator("#records-more");
+  await more.click();
+  await page.getByRole("menuitem", { name: "Appearance", exact: true }).click();
+  const appearance = page.getByRole("dialog", { name: "Appearance", exact: true });
+  await expect(appearance).toBeVisible();
+  await appearance.locator('[data-slot="drawer-close"]').click();
+  await expect(appearance).toHaveCount(0);
+  await expect(more).toBeFocused();
+  await more.click();
+  await expect(page.getByRole("menuitem", { name: "Configure Contacts", exact: true })).toBeVisible();
+  await expect(page.locator("[data-share-public-form]")).toBeVisible();
+  expect(await page.getByRole("menu").evaluate((menu) => menu.getBoundingClientRect().right)).toBeLessThanOrEqual(390);
+
+  await page.goto(companyPath(companyId, "/automations?focus=control%3Aautomations-display-options"));
+  await expect(header.locator("[data-focus-highlight]")).toBeVisible();
+});
+
+test("customizing a record page on a phone keeps the focus on the control", async ({ page, companyId }) => {
+  cloudOnly("Without the assistant and meetings, Customize and Delete stay buttons of their own");
+  await page.setViewportSize({ width: 390, height: 844 });
+  const name = `Phone actions ${randomUUID().slice(0, 8)}`;
+  await page.goto(companyPath(companyId, `/records/${presetId(companyId, "organization")}`));
+  await page.locator("#records-add").click();
+  const drawer = page.getByRole("dialog", { name: "Organization", exact: true });
+  await drawer.getByRole("textbox", { name: "Name", exact: false }).fill(name);
+  await drawer.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(drawer).not.toBeVisible();
+  await openRecordDetails(page, name);
+  await drawer.getByRole("link", { name: "Open page", exact: true }).click();
+
+  const bar = page.locator("[data-record-page-actions]");
+  const more = bar.getByRole("button", { name: "More actions", exact: true });
+  await expect(more).toBeVisible();
+  await expect(bar.getByRole("button")).toHaveCount(2);
+  await more.press("Enter");
+  await page.getByRole("menuitemcheckbox", { name: "Customize", exact: true }).press("Enter");
+  const done = bar.getByRole("button", { name: "Done", exact: true });
+  await expect(done).toBeFocused();
+  await done.press("Enter");
+  await expect(more).toBeFocused();
 });
 
 test("record drawer keeps record actions icon-only in the header row next to Close", async ({ page, companyId }) => {

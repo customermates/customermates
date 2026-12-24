@@ -1076,10 +1076,14 @@ describe("managed service and independent self-hosting stay separated", () => {
     // The sign-up link event is sent only by the campaign link carrier, which only the static
     // content layout mounts, so analytics still never runs on sign-in, sign-up or app routes.
     expect(analyticsFiles.sort()).toEqual([
-      "app/[locale]/(static)/layout.tsx",
       "components/acquisition/signup-link-analytics.ts",
+      "components/shared/site-analytics.tsx",
     ]);
-    expect(staticLayout).toContain("<Analytics />");
+    expect(
+      runtimeFiles
+        .filter((path) => readFileSync(path, "utf8").includes("<SiteAnalytics"))
+        .map((path) => relative(REPO_ROOT, path)),
+    ).toEqual(["app/[locale]/(static)/layout.tsx"]);
     expect(
       runtimeFiles
         .filter((path) => readFileSync(path, "utf8").includes("signup-link-analytics"))

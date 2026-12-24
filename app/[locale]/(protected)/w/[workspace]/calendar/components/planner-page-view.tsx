@@ -443,6 +443,7 @@ const PlannerPageViewContent = observer(function PlannerPageView({
             onClick: addSource,
           },
         ]}
+        main="planner-add"
       />
     ),
     [t, clientReady, canAddSource, addSource, panel, togglePanel],

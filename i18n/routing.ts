@@ -179,6 +179,10 @@ export function isPublicPathname(pathname: string) {
   return PUBLIC_ROUTE_PATTERNS.some((pattern) => pattern.test(pathname));
 }
 
+export function isPublicTokenPathname(pathname: string) {
+  return PUBLIC_TOKEN_ROUTE_PATTERNS.some((pattern) => pattern.test(pathname));
+}
+
 export function isContentPage(req: NextRequest) {
   return isContentPathname(req.nextUrl.pathname);
 }
@@ -229,6 +233,8 @@ function buildLocaleAwareRegex(pathWithLeadingSlash: string): RegExp {
 }
 
 const PUBLIC_ROUTE_PATTERNS: readonly RegExp[] = PUBLIC_ROUTES.map(buildLocaleAwareRegex);
+
+const PUBLIC_TOKEN_ROUTE_PATTERNS: readonly RegExp[] = PUBLIC_TOKEN_ROUTES.map(buildLocaleAwareRegex);
 
 const CONTENT_ROUTE_PATTERNS: readonly RegExp[] = CONTENT_ROUTES.map(buildLocaleAwareRegex);
 

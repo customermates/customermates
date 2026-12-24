@@ -4,6 +4,7 @@ import { appPath } from "./app-paths";
 import { configureDrawer, confirmDeletion, openConfigure, openConfigureRow } from "./configure";
 import { DEMO_COMPANY_ID, DEMO_SLUG, DEMO_CONTENT, demoId, expect, test } from "./demo-seed";
 import { runNamedRowAction } from "./record-rows";
+import { chooseTopBarAction } from "./top-bar";
 import { openTrash, trashRow } from "./trash";
 
 /**
@@ -100,7 +101,7 @@ test("the seeded Trash lists records, a view and a field that restore and move b
       if (!(await live(item))) continue;
       if (item.kind === "record") {
         await page.goto(appPath(DEMO_SLUG, `/records/${item.typeId}/${item.targetId}`));
-        await page.getByRole("main").getByRole("button", { name: "Delete", exact: true }).click();
+        await chooseTopBarAction(page, "Delete");
         await confirmDeletion(page);
         // The app leaves the deleted record; wait for that before navigating on.
         await expect(page).not.toHaveURL(new RegExp(item.targetId));

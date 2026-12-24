@@ -67,6 +67,25 @@ describe("browser error intake", () => {
     for (const [report] of state.publish.mock.calls) expect(report.tenant).toBeUndefined();
   });
 
+  it("takes 10 reports a minute from one visitor and 30 from all visitors without a known address together", async () => {
+    const { POST } = await import("../route");
+    const reportFrom = (forwardedFor: Record<string, string>) =>
+      new Request("https://preview.example.com/api/observability/errors", {
+        method: "POST",
+        headers: { origin: "https://preview.example.com", "content-type": "application/json", ...forwardedFor },
+        body: JSON.stringify(report),
+      });
+    const oneVisitor = { "x-forwarded-for": "203.0.113.7" };
+
+    for (let index = 0; index < 10; index++) expect((await POST(reportFrom(oneVisitor))).status).toBe(202);
+    expect((await POST(reportFrom(oneVisitor))).status).toBe(429);
+
+    for (let index = 0; index < 30; index++) expect((await POST(reportFrom({}))).status).toBe(202);
+    expect((await POST(reportFrom({}))).status).toBe(429);
+
+    expect((await POST(request())).status).toBe(202);
+  });
+
   it("accepts the verified public host when Next uses an internal request URL", async () => {
     const { POST } = await import("../route");
     const incoming = new Request("http://localhost:4017/api/observability/errors", {

@@ -1,4 +1,5 @@
 import type { ReactElement, ReactNode } from "react";
+import type { TopBarMenuAction } from "@/components/shared/top-bar-menu";
 
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -9,7 +10,7 @@ import { Action, Resource } from "@/generated/prisma";
 const DEALS = "11111111-1111-4111-8111-111111111111";
 const CLOSE = "22222222-2222-4222-8222-333333333333";
 
-type Toolbar = ReactElement<{ automateHref?: string; menuItems: ReactNode }>;
+type Toolbar = ReactElement<{ automateHref?: string; menuActions: TopBarMenuAction[] }>;
 
 const harness = vi.hoisted(() => ({
   toolbar: null as Toolbar | null,
@@ -104,8 +105,8 @@ function renderedToolbar(granted: string[]): Toolbar | null {
 function offered(granted: string[]) {
   const toolbar = renderedToolbar(granted);
   if (!toolbar) throw new Error("the page set no toolbar");
-  const menu = renderToStaticMarkup(createElement("div", null, toolbar.props.menuItems));
-  return { automateHref: toolbar.props.automateHref, menu };
+  const { automateHref, menuActions } = toolbar.props;
+  return { automateHref, menu: menuActions.map(({ label, href }) => ({ label, href })) };
 }
 
 beforeEach(() => {
@@ -117,14 +118,15 @@ describe("the automation entries of a list", () => {
     const { automateHref, menu } = offered([`${Resource.routines}:${Action.create}`]);
 
     expect(automateHref).toBe(`/automations?new=${DEALS}`);
-    expect(menu).toContain(`/automations?remind=${DEALS}:${CLOSE}`);
-    expect(menu).toContain("AutomationRules.remindBefore:Close date");
+    expect(menu).toEqual([
+      { label: "AutomationRules.remindBefore:Close date", href: `/automations?remind=${DEALS}:${CLOSE}` },
+    ]);
   });
 
   it("offers neither to a member who may only read automations", () => {
     const { automateHref, menu } = offered([`${Resource.routines}:${Action.readAll}`]);
 
     expect(automateHref).toBeUndefined();
-    expect(menu).not.toContain("/automations");
+    expect(menu).toEqual([]);
   });
 });

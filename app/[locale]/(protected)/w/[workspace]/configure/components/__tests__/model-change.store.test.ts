@@ -35,7 +35,7 @@ class DefinitionStore extends ModelChangeStore<{ name: string }> {
     return [{ id: "name" as const, message: "Name the definition" }];
   }
   protected override validateDraft() {
-    return this.draftIssue ? { errors: [this.draftIssue] } : undefined;
+    return this.draftIssue ? [{ path: [], message: this.draftIssue }] : [];
   }
   edit(name: string) {
     this.resetModel(model);

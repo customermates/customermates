@@ -15,6 +15,7 @@ import {
 import { presetId } from "../../features/records/crm-preset";
 import { localE2eEnvironment } from "./local-environment";
 import { pagePath } from "./app-paths";
+import { chooseTopBarAction } from "./top-bar";
 
 async function contacts(page: Page, database: Client, companyId: string) {
   const id = (key: string) => presetId(companyId, key);
@@ -131,7 +132,7 @@ test("configures a picture source in General, explains the field, and disables p
   await page.goto(pagePath(page, `/records/${typeId}`));
   await expect(pictureRecord(page, "Picture Record")).toBeVisible();
   await expect(pictures(page)).toHaveCount(0);
-  await page.locator("#records-display-options").click();
+  await chooseTopBarAction(page, "Appearance");
   await expect(page.getByRole("switch", { name: "Show record pictures", exact: true })).toHaveCount(0);
   expect(errors).toEqual([]);
 });

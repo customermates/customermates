@@ -795,6 +795,7 @@
       "skip": "Pomiń"
     },
     "tourUi": {
+      "openMenuFirst": "Najpierw otwórz menu „{menu}”.",
       "title": "Przewodnik po aplikacji"
     },
     "ui": {
@@ -1836,6 +1837,7 @@
       "expand": "Rozwiń",
       "jumpToLatest": "Przejdź do najnowszych",
       "loadMore": "Załaduj więcej",
+      "moreActions": "Więcej działań",
       "open": "Otwórz",
       "openApp": "Otwórz aplikację",
       "openInNewTab": "Otwórz w nowej karcie",
@@ -1991,6 +1993,7 @@
       "bookingDatesInvalid": "„Rezerwacje do” musi przypadać w dniu „Rezerwacje od” lub później.",
       "bookingHostsNotAllowed": "Tylko administrator może dodawać innych członków jako gospodarzy.",
       "bookingHostWithoutCalendar": "Ten członek nie ma połączonego kalendarza i nie może być gospodarzem strony rezerwacji.",
+      "bookingHoursInvalid": "Koniec musi przypadać po początku.",
       "bookingImageRequired": "Prześlij obraz albo wybierz inną opcję w polu „Obraz”.",
       "bookingLinkHasUpcomingBookings": "Ta strona rezerwacji ma jeszcze nadchodzące rezerwacje ({count}). Wstrzymaj ją przełącznikiem albo najpierw odwołaj te rezerwacje.",
       "bookingLinkLimitReached": "Limit stron rezerwacji to {limit}. Usuń jedną, aby utworzyć kolejną.",
@@ -2012,6 +2015,7 @@
       "chatThreadRequired": "To jest wątek e-mail. Aby w nim odpowiedzieć, wyślij e-mail zamiast wiadomości czatu.",
       "connectedAccountEmailChangeRequired": "Podaj podpis, ustawienia e-mail lub jedno i drugie.",
       "connectedAccountNotFound": "Nie znaleziono ID kanału lub brak do niego dostępu.",
+      "contactInquiryNotDelivered": "Nie udało się wysłać wiadomości. Spróbuj ponownie za kilka minut.",
       "customFieldInvalidDate": "Wartość daty jest nieprawidłowa. Musi mieć format daty ISO 8601 (np. 2024-01-15) lub format daty i godziny ISO 8601 (np. 2024-01-15T00:00:00Z).",
       "dataViewAllNameImmutable": "Widoku „Wszystkie” nie można przemianować. Pomiń nazwę i zaktualizuj tylko żądane ustawienia stanu. Przed ponowną próbą odczytaj config, aby poznać obsługiwane ustawienia, oraz list, aby poznać bieżący stan.",
       "dataViewNameMismatch": "Nazwa nie zgadza się z tym zapisanym widokiem. Przed usunięciem odczytaj widok i potwierdź jego dokładną nazwę.",
@@ -2575,6 +2579,17 @@
         "deleted": "Zadanie usunięte (starsza wersja)",
         "updated": "Zadanie zaktualizowane (starsza wersja)"
       }
+    },
+    "limits": {
+      "listTooLong": "Zostaw najwyżej {maximum, plural, one {jedną pozycję} few {# pozycje} many {# pozycji} other {# pozycji}}.",
+      "listTooShort": "Dodaj co najmniej {minimum, plural, one {jedną pozycję} few {# pozycje} many {# pozycji} other {# pozycji}}.",
+      "numberNotAbove": "Wpisz liczbę większą niż {minimum, number}.",
+      "numberNotBelow": "Wpisz liczbę mniejszą niż {maximum, number}.",
+      "numberTooLarge": "Wpisz {maximum, number} lub mniej.",
+      "numberTooSmall": "Wpisz {minimum, number} lub więcej.",
+      "textTooLong": "Użyj najwyżej {maximum, plural, one {jednego znaku} few {# znaków} many {# znaków} other {# znaków}}.",
+      "textTooShort": "Użyj co najmniej {minimum, plural, one {jednego znaku} few {# znaków} many {# znaków} other {# znaków}}.",
+      "wholeNumber": "Wpisz liczbę całkowitą."
     },
     "locales": {
       "de": "Niemiecki",
@@ -3319,7 +3334,6 @@
     "hideColumn": "Ukryj kolumnę",
     "hideEmptyColumns": "Ukryj puste kolumny",
     "kanbanCount": "{count, plural, one {# {singular}} few {{plural}: #} many {{plural}: #} other {{plural}: #}}",
-    "moreActions": "Więcej działań",
     "noValue": "Brak wartości",
     "resizeColumn": "Zmień szerokość kolumny {column}. Przeciągnij lub użyj klawiszy strzałek; stuknij dwukrotnie lub naciśnij Enter, aby zresetować.",
     "resizeHint": "Przeciągnij, aby zmienić szerokość. Kliknij dwukrotnie, aby zresetować.",
@@ -3955,6 +3969,7 @@
     "signatureHelp": "Przy ustawionym sekrecie podpisu każde żądanie musi przesłać w tym nagłówku t=…,v1=…: czas Unix w sekundach i szesnastkowy HMAC-SHA256 z tego czasu, kropki i surowej treści. Żądania podpisane ponad 5 minut przed lub po czasie serwera są odrzucane, podobnie jak treści powyżej 256 KB.",
     "signingSecret": "Sekret podpisu (opcjonalnie)",
     "test": "Zapisz i przetestuj na przykładzie",
+    "trial": "Wypróbuj na przykładzie",
     "url": "Tajny adres",
     "urlAfterSave": "Tajny adres pojawi się po zapisaniu."
   },

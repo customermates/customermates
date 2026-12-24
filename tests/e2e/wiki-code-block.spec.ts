@@ -142,7 +142,7 @@ test("guards a draft in the page sheet and saves a new page through the shared b
     const title = page.getByRole("textbox", { name: englishMessages.Wiki.pageTitle, exact: true });
     const newPage = page.locator("header").getByRole("button", { name: englishMessages.Wiki.newPage, exact: true });
     const sheet = page.getByRole("dialog");
-    const moreActions = sheet.getByRole("button", { name: englishMessages.DataView.moreActions, exact: true });
+    const moreActions = sheet.getByRole("button", { name: englishMessages.Common.actions.moreActions, exact: true });
     const deletePage = page.getByRole("menuitem", { name: englishMessages.Wiki.delete, exact: true });
     const expectDeleteOffered = async (offered: boolean) => {
       await moreActions.click();

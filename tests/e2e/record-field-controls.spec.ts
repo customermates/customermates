@@ -912,7 +912,7 @@ test("changes numeric display precision through the field editor without roundin
       ).rows[0]?.revision;
       await precision.fill("31");
       await dialog.getByRole("button", { name: "Save", exact: true }).first().click();
-      await expect(page.getByText("Too big: expected number to be <=30", { exact: true })).toBeVisible();
+      await expect(dialog.getByText("Enter 30 or less.", { exact: true })).toBeVisible();
       await expect(precision).toHaveValue("31");
       await expect(dialog.getByRole("button", { name: "Save", exact: true }).first()).toBeEnabled();
       expect(

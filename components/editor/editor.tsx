@@ -31,6 +31,8 @@ type Props = {
   onChange?: (data: object) => void;
   readOnly?: boolean;
   label?: string;
+  invalid?: boolean;
+  describedBy?: string;
   inline?: boolean;
   autoFocus?: boolean;
   toolbar?: boolean;
@@ -52,6 +54,8 @@ export function Editor({
   onChange,
   readOnly = false,
   label,
+  invalid = false,
+  describedBy,
   inline = false,
   autoFocus = false,
   toolbar = false,
@@ -114,6 +118,8 @@ export function Editor({
         ...(label
           ? { role: "textbox", "aria-label": label, "aria-multiline": "true", "aria-readonly": String(readOnly) }
           : {}),
+        ...(invalid ? { "aria-invalid": "true" } : {}),
+        ...(describedBy ? { "aria-describedby": describedBy } : {}),
         class:
           "tiptap prose prose-base md:prose-sm max-w-none focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-li:text-foreground prose-strong:text-foreground prose-em:text-foreground prose-code:text-foreground prose-code:bg-muted prose-code:px-1 prose-code:rounded prose-code:before:content-none prose-code:after:content-none prose-blockquote:text-foreground prose-blockquote:border-border prose-ul:text-foreground prose-ol:text-foreground",
       },

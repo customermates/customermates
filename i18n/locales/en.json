@@ -795,6 +795,7 @@
       "skip": "Skip"
     },
     "tourUi": {
+      "openMenuFirst": "Open the menu “{menu}” first.",
       "title": "Guided tour"
     },
     "ui": {
@@ -1836,6 +1837,7 @@
       "expand": "Expand",
       "jumpToLatest": "Jump to latest",
       "loadMore": "Load more",
+      "moreActions": "More actions",
       "open": "Open",
       "openApp": "Open app",
       "openInNewTab": "Open in new tab",
@@ -1991,6 +1993,7 @@
       "bookingDatesInvalid": "Bookable until must be on or after Bookable from.",
       "bookingHostsNotAllowed": "Only an administrator can add other members as hosts.",
       "bookingHostWithoutCalendar": "This member has no connected calendar and cannot host a booking page.",
+      "bookingHoursInvalid": "The end must be after the start.",
       "bookingImageRequired": "Upload an image, or choose another option for Image.",
       "bookingLinkHasUpcomingBookings": "This booking page still has upcoming bookings ({count}). Pause it with the switch instead, or cancel those bookings first.",
       "bookingLinkLimitReached": "You can have at most {limit} booking links. Delete one to create another.",
@@ -2012,6 +2015,7 @@
       "chatThreadRequired": "This is an email thread. Send an email to reply to it instead of a chat message.",
       "connectedAccountEmailChangeRequired": "Pass a signature, email settings or both.",
       "connectedAccountNotFound": "Channel ID not found or not accessible.",
+      "contactInquiryNotDelivered": "The message could not be sent. Try again in a few minutes.",
       "customFieldInvalidDate": "The date value is invalid. Must be in ISO 8601 date format (e.g., 2024-01-15) or ISO 8601 datetime format (e.g., 2024-01-15T00:00:00Z).",
       "dataViewAllNameImmutable": "The All view cannot be renamed. Omit name and update only the requested state settings. Read config for supported settings and list for the current state before retrying.",
       "dataViewNameMismatch": "The name does not match this saved view. Read the view and confirm its exact name before deleting it.",
@@ -2575,6 +2579,17 @@
         "deleted": "Task deleted (legacy)",
         "updated": "Task updated (legacy)"
       }
+    },
+    "limits": {
+      "listTooLong": "Keep at most {maximum, plural, one {one entry} other {# entries}}.",
+      "listTooShort": "Add at least {minimum, plural, one {one entry} other {# entries}}.",
+      "numberNotAbove": "Enter a number greater than {minimum, number}.",
+      "numberNotBelow": "Enter a number less than {maximum, number}.",
+      "numberTooLarge": "Enter {maximum, number} or less.",
+      "numberTooSmall": "Enter {minimum, number} or more.",
+      "textTooLong": "Use at most {maximum, plural, one {one character} other {# characters}}.",
+      "textTooShort": "Use at least {minimum, plural, one {one character} other {# characters}}.",
+      "wholeNumber": "Enter a whole number."
     },
     "locales": {
       "de": "German",
@@ -3319,7 +3334,6 @@
     "hideColumn": "Hide column",
     "hideEmptyColumns": "Hide empty columns",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
-    "moreActions": "More actions",
     "noValue": "No value",
     "resizeColumn": "Resize {column} column. Drag or use arrow keys to resize; double-tap or press Enter to reset.",
     "resizeHint": "Drag to resize. Double-click to reset.",
@@ -3955,6 +3969,7 @@
     "signatureHelp": "With a signing secret, every request must send t=…,v1=… in this header: the Unix time in seconds and the hex HMAC-SHA256 of that time, a dot and the raw body. Requests signed more than 5 minutes before or after the server time are refused, and so are bodies larger than 256 KB.",
     "signingSecret": "Signing secret (optional)",
     "test": "Save and test with the sample",
+    "trial": "Try it with a sample",
     "url": "Secret address",
     "urlAfterSave": "The secret address appears after you save."
   },

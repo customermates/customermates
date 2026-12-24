@@ -795,6 +795,7 @@
       "skip": "Ignorer"
     },
     "tourUi": {
+      "openMenuFirst": "Ouvrez d’abord le menu « {menu} ».",
       "title": "Visite guidée"
     },
     "ui": {
@@ -1836,6 +1837,7 @@
       "expand": "Agrandir",
       "jumpToLatest": "Aller aux derniers messages",
       "loadMore": "Charger plus",
+      "moreActions": "Plus d’actions",
       "open": "Ouvrir",
       "openApp": "Ouvrir l’application",
       "openInNewTab": "Ouvrir dans un nouvel onglet",
@@ -1991,6 +1993,7 @@
       "bookingDatesInvalid": "« Réservable jusqu’au » doit être le même jour que « Réservable à partir du » ou après.",
       "bookingHostsNotAllowed": "Seul un administrateur peut ajouter d’autres membres comme hôtes.",
       "bookingHostWithoutCalendar": "Ce membre n’a pas d’agenda connecté et ne peut pas être hôte d’une page de réservation.",
+      "bookingHoursInvalid": "La fin doit être postérieure au début.",
       "bookingImageRequired": "Importez une image ou choisissez une autre option pour « Image ».",
       "bookingLinkHasUpcomingBookings": "Cette page de réservation a encore des réservations à venir ({count}). Mettez-la plutôt en pause avec l’interrupteur ou annulez d’abord ces réservations.",
       "bookingLinkLimitReached": "Vous pouvez avoir au maximum {limit} pages de réservation. Supprimez-en une pour en créer une autre.",
@@ -2012,6 +2015,7 @@
       "chatThreadRequired": "Ceci est un fil d’e-mails. Répondez par e-mail plutôt que par un message de chat.",
       "connectedAccountEmailChangeRequired": "Indiquez une signature, des paramètres d’e-mail ou les deux.",
       "connectedAccountNotFound": "ID de canal introuvable ou inaccessible.",
+      "contactInquiryNotDelivered": "Le message n’a pas pu être envoyé. Réessayez dans quelques minutes.",
       "customFieldInvalidDate": "La date est invalide. Elle doit être au format ISO 8601 (par exemple 2024-01-15) ou au format date-heure ISO 8601 (par exemple 2024-01-15T00:00:00Z).",
       "dataViewAllNameImmutable": "La vue Toutes ne peut pas être renommée. Omettez name et modifiez uniquement les paramètres demandés dans state. Consultez config pour les paramètres pris en charge et list pour l’état actuel avant de réessayer.",
       "dataViewNameMismatch": "Le nom ne correspond pas à cette vue enregistrée. Lisez la vue et confirmez son nom exact avant de la supprimer.",
@@ -2575,6 +2579,17 @@
         "deleted": "Tâche supprimée (ancien)",
         "updated": "Tâche mise à jour (ancien)"
       }
+    },
+    "limits": {
+      "listTooLong": "Gardez au maximum {maximum, plural, one {une entrée} other {# entrées}}.",
+      "listTooShort": "Ajoutez au moins {minimum, plural, one {une entrée} other {# entrées}}.",
+      "numberNotAbove": "Saisissez un nombre supérieur à {minimum, number}.",
+      "numberNotBelow": "Saisissez un nombre inférieur à {maximum, number}.",
+      "numberTooLarge": "Saisissez {maximum, number} ou moins.",
+      "numberTooSmall": "Saisissez {minimum, number} ou plus.",
+      "textTooLong": "Utilisez au maximum {maximum, plural, one {un caractère} other {# caractères}}.",
+      "textTooShort": "Utilisez au moins {minimum, plural, one {un caractère} other {# caractères}}.",
+      "wholeNumber": "Saisissez un nombre entier."
     },
     "locales": {
       "de": "Allemand",
@@ -3319,7 +3334,6 @@
     "hideColumn": "Masquer la colonne",
     "hideEmptyColumns": "Masquer les colonnes vides",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
-    "moreActions": "Plus d’actions",
     "noValue": "Aucune valeur",
     "resizeColumn": "Redimensionnez la colonne « {column} ». Faites glisser ou utilisez les touches fléchées ; touchez deux fois ou appuyez sur Entrée pour réinitialiser.",
     "resizeHint": "Faites glisser pour redimensionner. Double-cliquez pour réinitialiser.",
@@ -3955,6 +3969,7 @@
     "signatureHelp": "Avec un secret de signature, chaque requête doit envoyer dans cet en-tête t=…,v1=… : l’heure Unix en secondes et le HMAC-SHA256 hexadécimal de cette heure, d’un point et du corps brut. Les requêtes signées plus de 5 minutes avant ou après l’heure du serveur sont refusées, de même que les corps de plus de 256 Ko.",
     "signingSecret": "Secret de signature (facultatif)",
     "test": "Enregistrer et tester avec l'exemple",
+    "trial": "Essayer avec un exemple",
     "url": "Adresse secrète",
     "urlAfterSave": "L'adresse secrète apparaît après l'enregistrement."
   },

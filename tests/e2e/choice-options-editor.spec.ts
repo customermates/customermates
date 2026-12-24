@@ -99,7 +99,7 @@ test("reorders choice options by drag and keyboard and edits attribute columns",
     "aria-invalid",
     "true",
   );
-  await expect(page.getByText("Another attribute already has this name")).toBeVisible();
+  await expect(popover.getByText("Another attribute already has this name")).toBeVisible();
   await popover.getByRole("button", { name: "Cancel", exact: true }).click();
   await openAddAttribute(page);
   await popover.getByRole("textbox", { name: "Attribute name", exact: true }).fill("Code");
@@ -114,7 +114,9 @@ test("reorders choice options by drag and keyboard and edits attribute columns",
   await page.getByRole("menuitem", { name: "Rename", exact: true }).click();
   await popover.getByRole("textbox", { name: "Attribute name", exact: true }).fill("Probability");
   await page.keyboard.press("Enter");
-  await expect(page.getByText("Probability is a number attribute. Add it with Add attribute instead.")).toBeVisible();
+  await expect(
+    popover.getByText("Probability is a number attribute. Add it with Add attribute instead."),
+  ).toBeVisible();
   await expect(popover.getByRole("textbox", { name: "Attribute name", exact: true })).toHaveAttribute(
     "aria-invalid",
     "true",

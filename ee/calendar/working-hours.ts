@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { CustomErrorCode } from "@/core/validation/validation.types";
+
 export const WORKING_WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"] as const;
 export type WorkingWeekday = (typeof WORKING_WEEKDAYS)[number];
 
@@ -7,7 +9,9 @@ export const MAX_WORKING_WINDOWS_PER_DAY = 4;
 
 const TIME_OF_DAY = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
-const TimeOfDaySchema = z.string().regex(TIME_OF_DAY, "Use 24-hour HH:MM, for example 09:30");
+const TimeOfDaySchema = z.string().regex(TIME_OF_DAY, {
+  error: (issue) => (issue.input === "" ? undefined : "Use 24-hour HH:MM, for example 09:30"),
+});
 
 export function timeOfDayMinutes(value: string): number {
   const match = TIME_OF_DAY.exec(value);
@@ -23,7 +27,7 @@ const WorkingWindowSchema = z
   .object({ start: TimeOfDaySchema, end: TimeOfDaySchema })
   .strict()
   .refine((window) => !(minutesOrNaN(window.start) >= minutesOrNaN(window.end)), {
-    message: "A window must end after it starts",
+    params: { error: CustomErrorCode.bookingHoursInvalid },
     path: ["end"],
   });
 

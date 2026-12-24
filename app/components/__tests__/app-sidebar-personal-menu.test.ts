@@ -150,6 +150,7 @@ describe("sidebar personal menu", () => {
       personalMenuUser({
         mode: "full",
         user: serverRenderedUser,
+        setupProgress: null,
         subscription: null,
         trialDaysLeft: null,
         emailVerified: true,

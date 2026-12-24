@@ -98,7 +98,7 @@ export const FieldModal = observer(function FieldModal({
           )}
 
           <>
-            <FormInput required showErrorMessage id="label" label={t("RecordModel.name")} />
+            <FormInput required id="label" label={t("RecordModel.name")} />
 
             {store.recordNameListLabel && (
               <p className="text-sm text-muted-foreground">
@@ -234,6 +234,7 @@ export const FieldModal = observer(function FieldModal({
 
           {store.isCalculated && (
             <CollapsibleSection
+              open={store.getError("triggerFieldId") || store.getError("triggerValue") ? true : undefined}
               summary={[
                 updateLabels[store.form.updates],
                 ...(linkedList
@@ -264,20 +265,12 @@ export const FieldModal = observer(function FieldModal({
                     label={t("RecordModel.triggerField")}
                   />
 
-                  {store.getError("triggerFieldId") && (
-                    <p className="-mt-2 text-xs text-destructive">{store.triggerMessages.field}</p>
-                  )}
-
                   {store.triggerField && (
                     <RecordInputField
                       field={{ ...store.triggerField, required: true }}
                       id="triggerValue"
                       label={t("RecordModel.triggerValue")}
                     />
-                  )}
-
-                  {store.getError("triggerValue") && (
-                    <p className="-mt-2 text-xs text-destructive">{store.triggerMessages.value}</p>
                   )}
                 </>
               )}

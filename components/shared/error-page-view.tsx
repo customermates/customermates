@@ -55,13 +55,13 @@ export function ErrorPageView({ title, subtitle, body, backHref, backLabel, retr
         {showRetry || showBack ? (
           <AppCardFooter className="flex-col">
             {showRetry && (
-              <Button className="w-full" variant={showBack ? "secondary" : "default"} onClick={onRetry}>
+              <Button className="w-full" onClick={onRetry}>
                 {retryLabel}
               </Button>
             )}
 
             {showBack ? (
-              <Button asChild className="w-full" variant="destructive">
+              <Button asChild className="w-full" variant={showRetry ? "secondary" : "default"}>
                 {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- ErrorPageView renders without provider context (global-error) */}
                 <a href={backHref}>{backLabel}</a>
               </Button>

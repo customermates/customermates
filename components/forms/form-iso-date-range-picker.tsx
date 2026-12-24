@@ -22,7 +22,9 @@ import { cn } from "@/core/utils/cn";
 import { useIsWiderThan } from "@/hooks/use-media-query";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
+import { fieldDescribedBy } from "./field-ids";
 import { useAppForm } from "./form-context";
+import { FormFieldNotes } from "./form-field-notes";
 import { useFormFieldErrors } from "./use-form-field";
 
 type Props = {
@@ -62,7 +64,7 @@ export const FormIsoDateRangePicker = observer(
     const domId = inputId ?? id;
     const csvValue = typeof raw === "string" ? raw : undefined;
     const parsedRange = parseRange(csvValue);
-    const { hasError } = useFormFieldErrors(id);
+    const { hasError, message } = useFormFieldErrors(id);
     const isLoading = store?.isLoading ?? false;
     const isReadOnly = !isLoading && (store?.isReadOnly ?? false);
     const canEdit = !isReadOnly && !isLoading;
@@ -215,7 +217,20 @@ export const FormIsoDateRangePicker = observer(
       </>
     );
 
-    if (inline) return <div data-inline-date-picker="">{panel}</div>;
+    if (inline) {
+      return (
+        <div
+          aria-describedby={fieldDescribedBy(domId, message)}
+          data-inline-date-picker=""
+          data-invalid={hasError || undefined}
+          role="group"
+        >
+          {panel}
+
+          <FormFieldNotes inset domId={domId} error={message} />
+        </div>
+      );
+    }
 
     return (
       <div className={cn("flex flex-col gap-1.5", containerClassName)}>
@@ -230,6 +245,7 @@ export const FormIsoDateRangePicker = observer(
         <Popover open={canEdit && open} onOpenChange={canEdit ? setOpen : undefined}>
           <PopoverTrigger asChild>
             <Button
+              aria-describedby={fieldDescribedBy(domId, message)}
               aria-disabled={isReadOnly || undefined}
               aria-invalid={hasError}
               className={cn(
@@ -260,6 +276,8 @@ export const FormIsoDateRangePicker = observer(
             {panel}
           </PopoverContent>
         </Popover>
+
+        <FormFieldNotes domId={domId} error={message} />
       </div>
     );
   },

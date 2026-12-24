@@ -5,6 +5,13 @@ import { pathToFileURL } from "node:url";
 const RELEASE_TYPES = new Set(["feat", "fix", "perf"]);
 const TAG_PATTERN = /^v(\d+)\.(\d+)\.(\d+)$/;
 const HEADER = /^(?<type>[a-z]+)(?:\((?<scope>[^)]*)\))?(?<bang>!)?: (?<summary>.+?)(?: \(#(?<pr>\d+)\))?$/;
+const BREAKING = /^BREAKING[ -]CHANGE:/m;
+
+// GitHub merges the private fork of a security advisory under this title, and no check of this repository runs before
+// that. A merge commit has the title of its pull request in the body; the body of a squash merge is empty or holds the
+// messages of its commits.
+const ADVISORY_MERGE = "Merge commit from fork";
+const ADVISORY_SUMMARY = "fix a vulnerability, see the security advisories of this repository";
 
 // Same list as the daily SEO merge in ops (bin/seo-merge-daily): a merge that changes only these files is content.
 const CONTENT_FOLDERS = [
@@ -68,22 +75,39 @@ export function reportedBy(text = "") {
   return [...text.matchAll(/^\s*Reported-by:\s*(.+?)\s*$/gim)].map((match) => match[1]);
 }
 
+// Always a fix under Security, whatever the body says. A pull request number in it belongs to the private fork.
+function classifyAdvisoryMerge(body) {
+  const { type, bang, summary } = HEADER.exec(body.split("\n", 1)[0].trim())?.groups ?? {};
+  return {
+    release: true,
+    level: bang || BREAKING.test(body) ? "major" : "patch",
+    type: "fix",
+    summary: RELEASE_TYPES.has(type) ? summary : ADVISORY_SUMMARY,
+    pr: null,
+    security: true,
+    reporters: [...new Set(reportedBy(body))],
+  };
+}
+
 export function classify({ subject, body = "", prBody = "", files = [] }) {
+  if (subject.trim() === ADVISORY_MERGE) return classifyAdvisoryMerge(body);
   const header = HEADER.exec(subject.trim());
   if (!header) return { release: false, reason: "not a conventional header" };
   const { type, scope, bang, summary, pr } = header.groups;
   if (!RELEASE_TYPES.has(type)) return { release: false, reason: `type ${type}` };
   if (scope === "seo") return { release: false, reason: "scope seo" };
   if (files.length > 0 && files.every(isContent)) return { release: false, reason: "content only" };
-  const breaking = Boolean(bang) || /^BREAKING[ -]CHANGE:/m.test(body) || /^BREAKING[ -]CHANGE:/m.test(prBody);
+  const breaking = Boolean(bang) || BREAKING.test(body) || BREAKING.test(prBody);
   const level = breaking ? "major" : type === "feat" ? "minor" : "patch";
+  const reporters = [...new Set([...reportedBy(body), ...reportedBy(prBody)])];
   return {
     release: true,
     level,
     type,
     summary,
     pr: pr ? Number(pr) : null,
-    reporters: [...new Set([...reportedBy(body), ...reportedBy(prBody)])],
+    security: reporters.length > 0,
+    reporters,
   };
 }
 
@@ -115,8 +139,8 @@ function line(change) {
 }
 
 export function releaseNotes({ tag, previousTag, changes, repository }) {
-  const security = changes.filter((change) => change.reporters.length > 0);
-  const rest = changes.filter((change) => change.reporters.length === 0);
+  const security = changes.filter((change) => change.security);
+  const rest = changes.filter((change) => !change.security);
   const sections = [
     ["Security", security],
     ["Features", rest.filter((change) => change.type === "feat")],

@@ -13,13 +13,11 @@ import type { RecordRef } from "@/features/records/record-model.schema";
 import { recordSurfaceKey } from "@/core/data-view/data-view-keys";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useApplyOnChange } from "@/hooks/use-apply-on-change";
-import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
-import { IntlLink } from "@/i18n/navigation";
 import { useSetTopBarActions } from "@/app/components/topbar-actions-context";
 import { DataViewContent } from "@/components/data-view/data-view-content";
 import { DataViewLayout } from "@/components/data-view/data-view-layout";
 import { DataViewToolbar } from "@/components/data-view/data-view-toolbar";
-import { ListShareMenu } from "@/components/data-view/views/list-share-menu";
+import { ListShareDialogs, ListShareRows, type ListShareTarget } from "@/components/data-view/views/list-share-menu";
 import { DataViewEmpty } from "@/components/data-view/data-view-empty";
 import {
   resolveDataViewPageState,
@@ -87,6 +85,7 @@ const RecordsPageViewContent = observer(function RecordsPageView({
   const t = useTranslations();
   const [store] = useState(() => new RecordsStore(root, presentation));
   const [importOpen, setImportOpen] = useState(false);
+  const [shareTarget, setShareTarget] = useState<ListShareTarget | null>(null);
   const clientReady = useClientReady();
   useApplyOnChange(presentation, store.setPresentation);
   useDataViewSync(store, presentation.result);
@@ -185,37 +184,27 @@ const RecordsPageViewContent = observer(function RecordsPageView({
       <DataViewToolbar
         anchorScope="records"
         automateHref={offers.automateHref}
-        menuItems={
-          <>
-            {offers.reminders.map((reminder) => (
-              <DropdownMenuItem key={reminder.id} asChild>
-                <IntlLink href={reminder.href}>
-                  <BellRing className="size-4" />
-
-                  {t("AutomationRules.remindBefore", { field: reminder.label })}
-                </IntlLink>
-              </DropdownMenuItem>
-            ))}
-
-            {store.presentation.canManageSchema && (
-              <DropdownMenuItem asChild>
-                <IntlLink href={`/configure?typeId=${presentation.typeId}`} id="records-configure">
-                  <Settings2 className="size-4" />
-
-                  {configureLabel}
-                </IntlLink>
-              </DropdownMenuItem>
-            )}
-          </>
-        }
+        menuActions={[
+          ...offers.reminders.map((reminder) => ({
+            id: reminder.id,
+            href: reminder.href,
+            icon: BellRing,
+            label: t("AutomationRules.remindBefore", { field: reminder.label }),
+          })),
+          ...(store.presentation.canManageSchema
+            ? [
+                {
+                  id: "configure",
+                  anchorId: "records-configure",
+                  href: `/configure?typeId=${presentation.typeId}`,
+                  icon: Settings2,
+                  label: configureLabel,
+                },
+              ]
+            : []),
+        ]}
         searchLabel={t("Common.filters.searchFields.records")}
-        share={
-          <ListShareMenu
-            listLabel={store.type?.pluralLabel ?? t("RecordModel.records")}
-            store={store}
-            typeId={presentation.typeId}
-          />
-        }
+        shareMenu={<ListShareRows store={store} typeId={presentation.typeId} onShare={setShareTarget} />}
         store={store}
         onAdd={handleAdd}
         onExport={handleExport}
@@ -351,6 +340,14 @@ const RecordsPageViewContent = observer(function RecordsPageView({
         typeId={presentation.typeId}
         onImported={() => root.recordWorkspaceStore.invalidate()}
         onOpenChange={setImportOpen}
+      />
+
+      <ListShareDialogs
+        listLabel={store.type?.pluralLabel ?? t("RecordModel.records")}
+        store={store}
+        target={shareTarget}
+        typeId={presentation.typeId}
+        onClose={() => setShareTarget(null)}
       />
     </>
   );

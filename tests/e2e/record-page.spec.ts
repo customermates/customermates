@@ -2,6 +2,7 @@ import type { Locator } from "@playwright/test";
 import { companyUrlPattern, pagePath } from "./app-paths";
 import { test, expect, collectPageErrors } from "./fixtures";
 import { openRecordDetails, editFormattedText } from "./record-rows";
+import { chooseTopBarAction } from "./top-bar";
 import { presetId } from "../../features/records/crm-preset";
 import { e2eAppMode } from "./workspace-switching";
 
@@ -112,7 +113,7 @@ test("opens a stable record page, preserves its draft alongside the assistant, a
   );
   expect(transferredNotes.rows[0].notes).toContain("Draft transferred onto the mounted page.");
   await page.screenshot({ path: testInfo.outputPath("record-notes-page.png"), fullPage: true, animations: "disabled" });
-  await main.getByRole("button", { name: "Delete", exact: true }).click();
+  await chooseTopBarAction(page, "Delete");
   const confirmation = page.getByRole("alertdialog");
   await expect(confirmation).toContainText("Deals: 1");
   await confirmation.getByRole("button", { name: "Delete", exact: true }).click();

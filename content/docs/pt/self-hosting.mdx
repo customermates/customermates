@@ -118,6 +118,7 @@ Se os clientes precisarem alcançar a porta do aplicativo sem proxy, defina `APP
 - Não há limites por visitante.
 - Logins com falha são limitados só por conta: depois de 10 tentativas com falha em 15 minutos, a conta recusa o login até esse intervalo passar. Quem testa uma mesma senha em muitas contas não é freado.
 - Os limites por formulário, link e webhook continuam valendo.
+- Os relatórios de erro dos navegadores têm um limite comum: o log do aplicativo recebe no máximo 30 por minuto de todos os visitantes juntos.
 
 Sem `TRUSTED_PROXY_HOPS=0`, um cliente que alcança a porta diretamente pode enviar qualquer endereço encaminhado e escolher assim o próprio limite.
 

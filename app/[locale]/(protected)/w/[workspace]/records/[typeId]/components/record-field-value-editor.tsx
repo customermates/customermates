@@ -5,14 +5,12 @@ import type {
   RecordFieldView,
   RecordFileSummary,
   RecordMember,
-  RecordScalar,
   RecordScalarInput,
 } from "@/features/records/record-model.schema";
 
 import { observer } from "mobx-react-lite";
 import { toJS } from "mobx";
 import { useId } from "react";
-import { z } from "zod";
 import { useTranslations } from "next-intl";
 import { cn } from "@/core/utils/cn";
 
@@ -21,25 +19,11 @@ import { AppForm } from "@/components/forms/form-context";
 import { Button } from "@/components/ui/button";
 import { FormFooterActions } from "@/components/forms/form-footer-actions";
 import { runUserAction } from "@/core/errors/report-application-error";
-import { RecordScalarSchema } from "@/features/records/record-model.schema";
 import { recordInputValue, recordWriteValue } from "@/features/records/record-input-value";
-import { recordValueIssue } from "@/features/records/record-model-validation";
-import { CustomErrorCode } from "@/core/validation/validation.types";
 import { RecordInputField } from "./record-input-field";
+import { recordValueIssueMessage } from "./record-value-issue-message";
 
 export type RecordFieldSaveOutcome = { saved: boolean; invalid?: string[] };
-
-export function recordValueIssueMessage(
-  rootStore: RootStore,
-  value: RecordScalar,
-  field: RecordFieldView,
-): string | null {
-  const code = recordValueIssue(value, field);
-  if (!code) return null;
-  if (code === CustomErrorCode.recordOptionInvalid)
-    return rootStore.localeStore.getTranslation("RecordModel.chooseOption");
-  return rootStore.localeStore.getTranslation(`Common.errors.${code}`);
-}
 
 export class RecordFieldValueStore extends BaseFormStore<{ value: unknown }> {
   constructor(
@@ -55,17 +39,10 @@ export class RecordFieldValueStore extends BaseFormStore<{ value: unknown }> {
   apply = async (clear: boolean) => {
     if (this.isReadOnly || this.isLoading) return;
     const value = clear ? null : recordInputValue(toJS(this.form.value), this.field);
-    if (value !== null) {
-      const parsed = RecordScalarSchema.safeParse(value);
-      if (!parsed.success) {
-        this.setError({ errors: [], properties: { value: z.treeifyError(parsed.error) } });
-        return;
-      }
-      const invalid = recordValueIssueMessage(this.rootStore, parsed.data, this.field);
-      if (invalid) {
-        this.showInvalid([invalid]);
-        return;
-      }
+    const invalid = value && recordValueIssueMessage(this.rootStore, value, this.field);
+    if (invalid) {
+      this.showInvalid([invalid]);
+      return;
     }
     this.setIsLoading(true);
     try {

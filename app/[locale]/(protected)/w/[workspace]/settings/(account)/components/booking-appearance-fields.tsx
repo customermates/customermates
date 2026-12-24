@@ -61,7 +61,6 @@ export const BookingAppearanceFields = observer(function BookingAppearanceFields
       {form.nameShown === "custom" ? (
         <FormInput
           required
-          showErrorMessage
           id="customName"
           label={t("Booking.appearance.customName")}
           maxLength={BOOKING_CUSTOM_NAME_MAX_CHARS}

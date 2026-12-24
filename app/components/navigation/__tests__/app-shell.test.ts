@@ -1,32 +1,44 @@
 import type { ReactElement } from "react";
+import type { PermissionRole } from "@/core/base/permission.service";
 
 import { NextIntlClientProvider } from "next-intl";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
   accountState: "unauthenticated" as "unauthenticated" | "unregistered" | "allowed",
+  appMode: "cloud" as "cloud" | "demo",
+  cookies: [] as string[],
+  user: null as null | { companyId: string; role: PermissionRole },
   messages: { SignInForm: { signInTitle: "Sign in" }, Common: { actions: { save: "Save" } } },
-  loaders: null as null | { pendingMemberCount: () => Promise<number> },
+  loaders: null as null | { pendingMemberCount: () => Promise<number>; setupProgress: () => Promise<unknown> },
   countPendingMembers: vi.fn(),
+  connectedApps: vi.fn(),
+  connectedAccounts: vi.fn(),
+  captureException: vi.fn(),
 }));
 
-vi.mock("next/headers", () => ({ cookies: () => Promise.resolve({ get: () => undefined }) }));
+vi.mock("next/headers", () => ({
+  cookies: () => Promise.resolve({ get: () => undefined, has: (name: string) => state.cookies.includes(name) }),
+}));
 vi.mock("next-intl/server", () => ({ getMessages: () => Promise.resolve(state.messages) }));
 vi.mock("@/features/auth/next/resolve-account-state", () => ({
-  resolveRequestAccountState: () => Promise.resolve({ state: state.accountState, user: null }),
+  resolveRequestAccountState: () => Promise.resolve({ state: state.accountState, user: state.user }),
 }));
 vi.mock("@/core/di", () => ({
   getGetOperatorConsoleVisibilityInteractor: () => ({ invoke: () => Promise.resolve(false) }),
   getCountPendingMembersInteractor: () => ({ invoke: state.countPendingMembers }),
+  getGetConnectedAppsInteractor: () => ({ invoke: state.connectedApps }),
+  getGetMyConnectedAccountsInteractor: () => ({ invoke: state.connectedAccounts }),
   getGetSubscriptionInteractor: vi.fn(),
   getGetUnreadThreadCountInteractor: vi.fn(),
   getCountChannelsNeedingActionInteractor: vi.fn(),
   getAddressLookupService: () => ({ enabled: false }),
 }));
 vi.mock("../navigation-data", () => ({
-  loadNavigationData: (_state: unknown, loaders: { pendingMemberCount: () => Promise<number> }) => {
+  loadNavigationData: (_state: unknown, loaders: NonNullable<typeof state.loaders>) => {
     state.loaders = loaders;
     return Promise.resolve({
+      setupProgress: null,
       subscription: null,
       trialDaysLeft: null,
       pendingMemberCount: 0,
@@ -35,8 +47,15 @@ vi.mock("../navigation-data", () => ({
     });
   },
 }));
+vi.mock("@/core/observability/server", () => ({ captureException: state.captureException }));
 vi.mock("@/ee/agent-chat/agent-availability", () => ({ isAgentChatAvailable: () => false }));
-vi.mock("@/env", () => ({ env: { APP_MODE: "cloud" } }));
+vi.mock("@/env", () => ({
+  env: {
+    get APP_MODE() {
+      return state.appMode;
+    },
+  },
+}));
 vi.mock("@/app/stores/root-store.provider", () => ({ RootStoreProvider: () => null }));
 vi.mock("../navigation-switch", () => ({ NavigationSwitch: () => null }));
 vi.mock("../sidebar-user", () => ({ toSidebarUser: () => null }));
@@ -88,5 +107,83 @@ describe("AppShell pending members badge", () => {
     await renderShell();
 
     await expect(state.loaders?.pendingMemberCount()).rejects.toThrow("database unavailable");
+  });
+});
+
+describe("AppShell setup checklist", () => {
+  beforeEach(() => {
+    state.accountState = "allowed";
+    state.appMode = "cloud";
+    state.cookies = [];
+    state.user = { companyId: "company-1", role: { isSystemRole: true, permissions: [] } };
+    state.captureException.mockReset();
+    state.connectedApps.mockReset().mockResolvedValue({ ok: true, data: [] });
+    state.connectedAccounts.mockReset().mockResolvedValue({ ok: true, data: [] });
+  });
+
+  it("brings along which steps are done", async () => {
+    state.connectedAccounts.mockResolvedValue({ ok: true, data: [{}] });
+    await renderShell();
+
+    await expect(state.loaders?.setupProgress()).resolves.toEqual({ agentConnected: false, inboxConnected: true });
+  });
+
+  it("asks for nothing in a workspace whose checklist was hidden", async () => {
+    state.cookies = ["get_started_dismissed_company-1"];
+    await renderShell();
+
+    await expect(state.loaders?.setupProgress()).resolves.toBeNull();
+    expect(state.connectedApps).not.toHaveBeenCalled();
+    expect(state.connectedAccounts).not.toHaveBeenCalled();
+  });
+
+  it("keeps the checklist of a workspace when another one was hidden", async () => {
+    state.cookies = ["get_started_dismissed_company-2"];
+    await renderShell();
+
+    await expect(state.loaders?.setupProgress()).resolves.toEqual({ agentConnected: false, inboxConnected: false });
+  });
+
+  it("asks for nothing on the demo, which shows no checklist", async () => {
+    state.appMode = "demo";
+    await renderShell();
+
+    await expect(state.loaders?.setupProgress()).resolves.toBeNull();
+    expect(state.connectedApps).not.toHaveBeenCalled();
+  });
+
+  it("has no step for a connection that the member may not see", async () => {
+    state.connectedApps.mockRejectedValue(new ForbiddenError("Access denied"));
+    state.connectedAccounts.mockResolvedValue({ ok: true, data: [{}] });
+    await renderShell();
+
+    await expect(state.loaders?.setupProgress()).resolves.toEqual({ agentConnected: null, inboxConnected: true });
+    expect(state.captureException).not.toHaveBeenCalled();
+  });
+
+  it("has no step, and asks for nothing, where the member may not connect anything", async () => {
+    state.user = {
+      companyId: "company-1",
+      role: {
+        isSystemRole: false,
+        permissions: [
+          { resource: "api", action: "readAll" },
+          { resource: "inboxMessages", action: "create" },
+        ],
+      },
+    };
+    await renderShell();
+
+    await expect(state.loaders?.setupProgress()).resolves.toEqual({ agentConnected: null, inboxConnected: false });
+    expect(state.connectedApps).not.toHaveBeenCalled();
+  });
+
+  it("opens the page without the checklist when its state cannot be read, and reports that", async () => {
+    const failure = new Error("database unavailable");
+    state.connectedAccounts.mockRejectedValue(failure);
+    await renderShell();
+
+    await expect(state.loaders?.setupProgress()).resolves.toBeNull();
+    expect(state.captureException).toHaveBeenCalledWith(failure, { tags: { kind: "setup-progress" } });
   });
 });

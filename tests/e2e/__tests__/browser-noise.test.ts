@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   GONE_DOCUMENT_REPORT_MS,
   chunkLoadErrorChunk,
+  isAbortedFontReport,
   isAbortedLoadReport,
   isAppConsoleError,
   isBenignPageError,
@@ -17,15 +18,16 @@ import { ROUTING_LOCALES } from "@/i18n/locale-registry";
 const message = (type: string, text: string) => ({ type: () => type, text: () => text }) as Parameters<typeof isAppConsoleError>[0];
 
 describe("browser engine noise filters", () => {
-  it("matches Firefox's font-abort report only to a cancelled local Next font request", () => {
+  it("matches Firefox's font-abort report only to a local Next font of a document the page has left", () => {
     const font = "http://127.0.0.1:4464/_next/static/media/a865edea076e0166.woff2";
     const diagnostic = { kind: "console", source: "", text: `[JavaScript Error: "downloadable font: download failed (font-family: "mono"): status=2152398850 source: ${font}"]` };
-    expect(isAbortedLoadReport(diagnostic, new Set([font]))).toBe(true);
-    expect(isAbortedLoadReport(diagnostic)).toBe(false);
-    expect(isAbortedLoadReport(diagnostic, new Set([`${font}?other`]))).toBe(false);
-    expect(isAbortedLoadReport({ ...diagnostic, text: diagnostic.text.replace("2152398850", "404") }, new Set([font]))).toBe(false);
+    expect(isAbortedFontReport(diagnostic, new Set([font]))).toBe(true);
+    expect(isAbortedFontReport(diagnostic, new Set())).toBe(false);
+    expect(isAbortedFontReport(diagnostic, new Set([`${font}?other`]))).toBe(false);
+    expect(isAbortedFontReport({ ...diagnostic, kind: "pageerror" }, new Set([font]))).toBe(false);
+    expect(isAbortedFontReport({ ...diagnostic, text: diagnostic.text.replace("2152398850", "404") }, new Set([font]))).toBe(false);
     const external = font.replace("http://127.0.0.1:4464", "https://external.test");
-    expect(isAbortedLoadReport({ ...diagnostic, text: diagnostic.text.replace(font, external) }, new Set([external]))).toBe(false);
+    expect(isAbortedFontReport({ ...diagnostic, text: diagnostic.text.replace(font, external) }, new Set([external]))).toBe(false);
   });
 
   it("recognizes Webpack chunk reports without hiding unrelated files or external hosts", () => {

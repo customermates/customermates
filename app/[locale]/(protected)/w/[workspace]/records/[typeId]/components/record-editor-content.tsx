@@ -298,10 +298,7 @@ const RecordDrawerSegments = observer(function RecordDrawerSegments({
       items={segments.map((segment) => ({
         value: segment.value,
         label: segment.label,
-        invalid: segment.fields?.some((field) => {
-          const errors = store.getError(field);
-          return Array.isArray(errors) ? errors.length > 0 : Boolean(errors);
-        }),
+        invalid: segment.fields?.some((field) => Boolean(store.getError(field)?.length)),
         invalidLabel: t("EditorTabs.invalid"),
       }))}
       label={label}

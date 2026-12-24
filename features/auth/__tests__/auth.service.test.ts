@@ -1,3 +1,4 @@
+import { render } from "@react-email/render";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { APIError, BASE_ERROR_CODES } from "better-auth";
 import { API_KEY_ERROR_CODES } from "@better-auth/api-key";
@@ -182,7 +183,7 @@ describe("AuthService", () => {
 
     const message = mocks.send.mock.calls[0][0];
     expect(message.subject).toBe("it:VerifyEmail.subject");
-    expect(message).toMatchObject({ kind: "verification-code", subjectCarriesCode: true });
+    expect(message).toMatchObject({ kind: "verification-code", subjectIsPrivate: true });
     expect(message.react.props).not.toHaveProperty("url");
     expect(message.react.props).toMatchObject({
       code: "482913",
@@ -327,11 +328,64 @@ describe("AuthService", () => {
   it("keeps operator notifications on the explicit default layout", async () => {
     mocks.locale = "it";
 
-    await service.sendNewUserNotificationEmail({ email: "max@example.com", name: "Max" });
+    await service.sendNewUserNotificationEmail({ email: "max@example.com", name: "Max Example" });
 
     expect(mocks.send.mock.calls[0][0].react.props).toMatchObject({
       locale: DEFAULT_LOCALE,
       layoutCopy: DEFAULT_EMAIL_LAYOUT_COPY,
+    });
+  });
+
+  describe("the notice about a new account", () => {
+    const mutableEnv = env as { APP_MODE?: string };
+    const user = { email: "jane.doe@acme.de", name: "Jane Doe" };
+    const signup = {
+      businessEmail: true,
+      teamSize: "small" as const,
+      campaign: { source: "google", medium: "cpc", campaign: "spring", content: null, term: "crm" },
+      template: "client-tracker",
+      lastPage: "/de/features/simple-crm",
+    };
+
+    afterEach(() => {
+      delete mutableEnv.APP_MODE;
+    });
+
+    it("names in Cloud neither the person nor the address, and leads to the list of users", async () => {
+      mutableEnv.APP_MODE = "cloud";
+      await service.sendNewUserNotificationEmail({ ...user, provider: "google", signup });
+
+      const notice = mocks.send.mock.calls[0][0];
+      const html = await render(notice.react);
+      const text = await render(notice.react, { plainText: true });
+
+      expect(text).toContain("google");
+      expect(text).toContain("/de/features/simple-crm");
+      expect(html).toContain(`href="${env.BASE_URL}/operator/users"`);
+      for (const part of [notice.subject, html, text, JSON.stringify(notice.react.props)])
+        expect(part).not.toMatch(/jane|doe|acme/iu);
+      expect(notice).not.toHaveProperty("replyTo");
+    });
+
+    it("says on an own server who registered, because there is no list of all users", async () => {
+      mutableEnv.APP_MODE = "self-hosted";
+      await service.sendNewUserNotificationEmail(user);
+
+      const text = await render(mocks.send.mock.calls[0][0].react, { plainText: true });
+
+      expect(text).toContain("Jane Doe (jane.doe@acme.de)");
+      expect(text).not.toContain("/operator/users");
+    });
+
+    it.each([
+      ["jane.doe@acme.de", undefined, "New User Registration"],
+      ["jane.doe@acme.de", signup, "New Company Signup"],
+      ["jane.doe@example.com", undefined, "Test: New User Registration"],
+      ["jane.doe@example.com", signup, "Test: New Company Signup"],
+    ])("marks a test account in the subject: %s", async (email, given, subject) => {
+      await service.sendNewUserNotificationEmail({ ...user, email, signup: given });
+
+      expect(mocks.send.mock.calls[0][0].subject).toBe(subject);
     });
   });
 

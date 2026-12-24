@@ -52,6 +52,7 @@ vi.mock("@/components/data-view/use-data-view-sync", () => ({
 
 vi.mock("@/components/data-view/header/display-options", () => ({
   DataViewDisplayOptions: () => null,
+  displayOptionsInUse: () => false,
 }));
 
 vi.mock("@/components/data-view/header/filter-popover", () => ({

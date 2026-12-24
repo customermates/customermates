@@ -65,7 +65,6 @@ const ALLOWED_VISIBLE_COPY_SITES = new Map<string, VisibleCopyException>([
   ]),
   ...reviewedVisibleCopy("The company identity and address are legal contact data, not localized prose.", [
     'components/emails/base/email-layout.tsx :: jsx-text :: "Benjamin Wagner · An den Kasernen 25 · 68167 Mannheim,"',
-    'components/emails/base/email-layout.tsx :: jsx-text :: "mail@customermates.com"',
   ]),
   ...reviewedVisibleCopy("These English-only templates notify internal operators, not localized recipients.", [
     'components/emails/contact-inquiry.tsx :: jsx-label :: "From"',

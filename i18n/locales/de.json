@@ -795,6 +795,7 @@
       "skip": "Überspringen"
     },
     "tourUi": {
+      "openMenuFirst": "Öffne dafür zuerst das Menü „{menu}“.",
       "title": "Geführte Tour"
     },
     "ui": {
@@ -1836,6 +1837,7 @@
       "expand": "Aufklappen",
       "jumpToLatest": "Zu den neuesten Nachrichten",
       "loadMore": "Mehr laden",
+      "moreActions": "Weitere Aktionen",
       "open": "Öffnen",
       "openApp": "App öffnen",
       "openInNewTab": "In neuem Tab öffnen",
@@ -1991,6 +1993,7 @@
       "bookingDatesInvalid": "„Buchbar bis“ muss am oder nach „Buchbar ab“ liegen.",
       "bookingHostsNotAllowed": "Nur ein Admin kann andere Mitglieder als Gastgeber hinzufügen.",
       "bookingHostWithoutCalendar": "Dieses Mitglied hat keinen verbundenen Kalender und kann nicht Gastgeber einer Buchungsseite sein.",
+      "bookingHoursInvalid": "Das Ende muss nach dem Beginn liegen.",
       "bookingImageRequired": "Lade ein Bild hoch oder wähle bei „Bild“ eine andere Option.",
       "bookingLinkHasUpcomingBookings": "Diese Buchungsseite hat noch anstehende Buchungen ({count}). Pausiere sie stattdessen mit dem Schalter oder sage diese Buchungen zuerst ab.",
       "bookingLinkLimitReached": "Du kannst höchstens {limit} Buchungsseiten haben. Lösche eine, um eine neue zu erstellen.",
@@ -2012,6 +2015,7 @@
       "chatThreadRequired": "Dies ist ein E-Mail-Verlauf. Antworte darauf mit einer E-Mail statt mit einer Chatnachricht.",
       "connectedAccountEmailChangeRequired": "Übergib eine Signatur, E-Mail-Einstellungen oder beides.",
       "connectedAccountNotFound": "Kanal-ID nicht gefunden oder nicht zugänglich.",
+      "contactInquiryNotDelivered": "Die Nachricht konnte nicht gesendet werden. Bitte in ein paar Minuten erneut versuchen.",
       "customFieldInvalidDate": "Der Datumswert ist ungültig. Muss im ISO 8601 Datumsformat sein (z.B. 2024-01-15) oder im ISO 8601 Datums-/Zeitformat (z.B. 2024-01-15T00:00:00Z).",
       "dataViewAllNameImmutable": "Die Ansicht Alle kann nicht umbenannt werden. Lasse name weg und ändere nur die angeforderten Einstellungen in state. Lies vor einem erneuten Versuch config für unterstützte Einstellungen und list für den aktuellen Zustand.",
       "dataViewNameMismatch": "Der Name stimmt nicht mit dieser gespeicherten Ansicht überein. Lies die Ansicht und bestätige ihren genauen Namen vor dem Löschen.",
@@ -2575,6 +2579,17 @@
         "deleted": "Aufgabe gelöscht (veraltet)",
         "updated": "Aufgabe aktualisiert (veraltet)"
       }
+    },
+    "limits": {
+      "listTooLong": "Behalte höchstens {maximum, plural, one {einen Eintrag} other {# Einträge}}.",
+      "listTooShort": "Füge mindestens {minimum, plural, one {einen Eintrag} other {# Einträge}} hinzu.",
+      "numberNotAbove": "Gib eine Zahl über {minimum, number} ein.",
+      "numberNotBelow": "Gib eine Zahl unter {maximum, number} ein.",
+      "numberTooLarge": "Gib höchstens {maximum, number} ein.",
+      "numberTooSmall": "Gib mindestens {minimum, number} ein.",
+      "textTooLong": "Verwende höchstens {maximum, plural, one {ein Zeichen} other {# Zeichen}}.",
+      "textTooShort": "Verwende mindestens {minimum, plural, one {ein Zeichen} other {# Zeichen}}.",
+      "wholeNumber": "Gib eine ganze Zahl ein."
     },
     "locales": {
       "de": "Deutsch",
@@ -3319,7 +3334,6 @@
     "hideColumn": "Spalte ausblenden",
     "hideEmptyColumns": "Leere Spalten ausblenden",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
-    "moreActions": "Weitere Aktionen",
     "noValue": "Kein Wert",
     "resizeColumn": "Größe der Spalte „{column}“ ändern. Ziehe oder verwende die Pfeiltasten; doppeltippe oder drücke zum Zurücksetzen die Eingabetaste.",
     "resizeHint": "Zum Ändern der Größe ziehen. Zum Zurücksetzen doppelklicken.",
@@ -3955,6 +3969,7 @@
     "signatureHelp": "Mit einem Signaturgeheimnis muss jede Anfrage t=…,v1=… in diesem Header senden: die Unix-Zeit in Sekunden und den Hex-HMAC-SHA256 aus dieser Zeit, einem Punkt und dem rohen Body. Anfragen, die mehr als 5 Minuten vor oder nach der Serverzeit signiert wurden, werden abgelehnt, ebenso Bodys über 256 KB.",
     "signingSecret": "Signaturgeheimnis (optional)",
     "test": "Speichern und mit dem Beispiel testen",
+    "trial": "Mit einem Beispiel ausprobieren",
     "url": "Geheime Adresse",
     "urlAfterSave": "Die geheime Adresse erscheint nach dem Speichern."
   },

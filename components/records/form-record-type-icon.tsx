@@ -5,6 +5,8 @@ import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
+import { fieldDescribedBy } from "@/components/forms/field-ids";
+import { FormFieldNotes } from "@/components/forms/form-field-notes";
 import { FormLabel } from "@/components/forms/form-label";
 import { useAppForm } from "@/components/forms/form-context";
 import { useFormFieldErrors } from "@/components/forms/use-form-field";
@@ -27,7 +29,7 @@ const COLUMNS = 8;
 export const FormRecordTypeIcon = observer(({ id, inputId, label }: Props) => {
   const t = useTranslations();
   const store = useAppForm();
-  const { hasError } = useFormFieldErrors(id);
+  const { hasError, message } = useFormFieldErrors(id);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const value = String(store?.getValue(id) ?? "");
@@ -67,6 +69,7 @@ export const FormRecordTypeIcon = observer(({ id, inputId, label }: Props) => {
       <Popover open={canEdit && open} onOpenChange={(next) => setOpen(canEdit && next)}>
         <PopoverTrigger asChild>
           <Button
+            aria-describedby={fieldDescribedBy(domId, message)}
             aria-haspopup="dialog"
             aria-invalid={hasError}
             className="w-full justify-start"
@@ -124,6 +127,8 @@ export const FormRecordTypeIcon = observer(({ id, inputId, label }: Props) => {
           )}
         </PopoverContent>
       </Popover>
+
+      <FormFieldNotes domId={domId} error={message} />
     </div>
   );
 });

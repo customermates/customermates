@@ -39,7 +39,6 @@ export const BookingAvailabilityFields = observer(function BookingAvailabilityFi
         <FormIsoDatePicker
           closeOnPick
           dateOnly
-          showErrorMessage
           displayFormat="descriptiveShort"
           id="bookableUntil"
           inputId="booking-bookable-until"

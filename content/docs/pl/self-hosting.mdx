@@ -118,6 +118,7 @@ Jeśli klienci muszą łączyć się z portem aplikacji bez proxy, ustaw w `.env
 - Nie ma limitów dla odwiedzającego.
 - Nieudane logowania są ograniczane tylko dla konta: po 10 nieudanych próbach w ciągu 15 minut konto odmawia logowania, dopóki ten okres nie minie. Kto próbuje jednego hasła na wielu kontach, nie jest spowalniany.
 - Limity dla formularza, linku i webhooka nadal działają.
+- Raporty o błędach z przeglądarek mają wspólny limit: log aplikacji przyjmuje najwyżej 30 na minutę od wszystkich odwiedzających razem.
 
 Bez `TRUSTED_PROXY_HOPS=0` klient, który łączy się z portem bezpośrednio, może wysłać dowolny przekazany adres i w ten sposób sam wybrać swój limit.
 

@@ -13,14 +13,16 @@ import { Popover, PopoverAnchor, PopoverContent, PopoverTitle } from "@/componen
 import { OVERLAY_TOPMOST_LAYER_CLASS } from "@/components/ui/overlay-contract";
 import { usableOverlayFocusTarget } from "@/components/ui/overlay-focus-target";
 import { cn } from "@/core/utils/cn";
-import { findAgentTargetElement } from "./ui-control.store";
+import { findAgentTargetElement, findAgentTargetMenu } from "./ui-control.store";
 
-export function AgentTourNote({ note }: { note: string }) {
+export function AgentTourNote({ note, hint }: { note: string; hint?: string }) {
   return (
     <div aria-live="polite" className="mt-1 text-sm">
       <MessageResponse key={note} controls={false} mode="static" showTableActions={false}>
         {note}
       </MessageResponse>
+
+      {hint && <p className="mt-1 text-muted-foreground">{hint}</p>}
     </div>
   );
 }
@@ -30,6 +32,7 @@ export const AgentTourOverlay = observer(function AgentTourOverlay() {
   const t = useTranslations();
   const copy = tourCopy(t);
   const [rect, setRect] = useState<DOMRect | null>(null);
+  const [menu, setMenu] = useState<string | null>(null);
   const nextButtonRef = useRef<HTMLButtonElement>(null);
 
   const active = store.active;
@@ -37,12 +40,14 @@ export const AgentTourOverlay = observer(function AgentTourOverlay() {
   useEffect(() => {
     if (!active) {
       setRect(null);
+      setMenu(null);
       return;
     }
 
     const update = () => {
       const element = findAgentTargetElement(active.targetId);
       setRect(element ? element.getBoundingClientRect() : null);
+      setMenu(findAgentTargetMenu(active.targetId));
       store.reportTourTarget(active, element !== null);
     };
     update();
@@ -136,7 +141,12 @@ export const AgentTourOverlay = observer(function AgentTourOverlay() {
                 </Button>
               </div>
 
-              {active.note && <AgentTourNote note={active.note} />}
+              {active.note && (
+                <AgentTourNote
+                  hint={menu ? t("AgentChat.tourUi.openMenuFirst", { menu }) : undefined}
+                  note={active.note}
+                />
+              )}
 
               <div className="mt-3 flex justify-end gap-2">
                 <Button disabled={active.stepIndex === 0} size="sm" variant="secondary" onClick={store.previousStep}>

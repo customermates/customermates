@@ -11,6 +11,9 @@ import { Label } from "@/components/ui/label";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { BRAND_LOGO_TYPES, type BrandLogoRefusal, brandLogoRefusal } from "@/features/workspace-brand/brand-image";
 
+import { fieldDescribedBy, fieldErrorId, fieldHintId } from "./field-ids";
+import { FormFieldError } from "./form-field-error";
+
 const BASE64_CHUNK_BYTES = 0x8000;
 
 function toBase64(bytes: Uint8Array): string {
@@ -75,7 +78,7 @@ export function BrandImageField({
         <input
           ref={fileInput}
           accept={BRAND_LOGO_TYPES.join(",")}
-          aria-describedby={`${idPrefix}-hint`}
+          aria-describedby={fieldDescribedBy(idPrefix, problem, true)}
           className="sr-only"
           disabled={disabled}
           id={`${idPrefix}-input`}
@@ -85,6 +88,7 @@ export function BrandImageField({
         />
 
         <Button
+          aria-describedby={fieldDescribedBy(idPrefix, problem, true)}
           disabled={disabled}
           id={`${idPrefix}-upload`}
           size="sm"
@@ -112,14 +116,14 @@ export function BrandImageField({
         ) : null}
       </div>
 
-      <span className="text-xs text-subdued" id={`${idPrefix}-hint`}>
+      <span className="text-xs text-subdued" id={fieldHintId(idPrefix)}>
         {t("Workspaces.branding.logoHint")}
       </span>
 
       {problem ? (
-        <p className="text-xs text-destructive" id={`${idPrefix}-error`} role="alert">
+        <FormFieldError id={fieldErrorId(idPrefix)}>
           {problem === "tooLarge" ? t("Workspaces.branding.logoTooLarge") : t("Workspaces.branding.logoUnsupported")}
-        </p>
+        </FormFieldError>
       ) : null}
     </div>
   );

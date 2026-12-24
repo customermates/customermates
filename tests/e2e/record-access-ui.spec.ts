@@ -37,6 +37,7 @@ import { expect, test, collectPageErrors } from "./fixtures";
 import { postOk, readModel as readStoredModel } from "./api";
 import { saveViewChanges } from "./view-changes";
 import { openRecordDetails, recordItem, runRowAction } from "./record-rows";
+import { chooseTopBarAction } from "./top-bar";
 import { createBrowserWorkspace, removeBrowserWorkspace } from "./workspace";
 import { e2eAppMode } from "./workspace-switching";
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
@@ -2019,12 +2020,7 @@ async function presentationAppearanceUi(page: Page) {
       '[data-slot="dropdown-menu-content"][aria-labelledby="global-data-views-menu"]',
     ),
   ).toHaveCount(0);
-  await page
-    .getByRole("button", {
-      name: englishMessages.Common.ariaLabels.tooltipFields,
-      exact: true,
-    })
-    .click();
+  await chooseTopBarAction(page, englishMessages.Common.ariaLabels.tooltipFields);
   await expect(
     page.getByRole("combobox", {
       name: englishMessages.Common.table.groupBy,

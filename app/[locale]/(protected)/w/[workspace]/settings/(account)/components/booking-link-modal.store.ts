@@ -186,6 +186,7 @@ export class BookingLinkModalStore extends BaseModalStore<BookingLinkForm> {
       toggleConflictCalendar: action,
       addBlockedDate: action,
       removeBlockedDate: action,
+      setDay: action,
       setImage: action,
       removeImage: action,
     });
@@ -317,6 +318,7 @@ export class BookingLinkModalStore extends BaseModalStore<BookingLinkForm> {
   setDay = (day: WorkingWeekday, patch: { open?: boolean; start?: string; end?: string }) => {
     const first = this.form.workingHours[day][0] ?? { start: "09:00", end: "17:00" };
     const open = patch.open ?? this.form.workingHours[day].length > 0;
+    delete this.error?.properties?.workingHours?.properties?.[day];
     this.onChange(
       `workingHours.${day}`,
       open ? [{ start: patch.start ?? first.start, end: patch.end ?? first.end }] : [],

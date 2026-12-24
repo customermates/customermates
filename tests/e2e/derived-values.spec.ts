@@ -7,6 +7,7 @@ import { presetId } from "../../features/records/crm-preset";
 import { RecordModelSchema } from "../../features/records/record-model.schema";
 import { expect, test, collectPageErrors } from "./fixtures";
 import { pagePath } from "./app-paths";
+import { chooseTopBarAction } from "./top-bar";
 
 async function revision(page: Page) {
   const response = await page.request.post("/api/v1/model/read", { data: {} });
@@ -118,7 +119,7 @@ test("shows a list ungrouped when a link groups it by a multiple choice field, w
   await expect(page.locator("#records-add")).toBeEnabled();
   await expect(page.getByText(contact, { exact: true }).first()).toBeVisible();
 
-  await page.getByRole("button", { name: englishMessages.Common.ariaLabels.tooltipFields, exact: true }).click();
+  await chooseTopBarAction(page, englishMessages.Common.ariaLabels.tooltipFields);
   const groupBy = page.getByRole("combobox", { name: englishMessages.Common.table.groupBy, exact: true });
   await expect(groupBy).not.toContainText(label);
   await groupBy.click();

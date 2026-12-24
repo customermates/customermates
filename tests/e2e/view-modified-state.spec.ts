@@ -2,6 +2,7 @@ import { companyPath, companyUrlPattern } from "./app-paths";
 import { test, expect, collectPageErrors } from "./fixtures";
 import { presetId } from "../../features/records/crm-preset";
 import { openSidebar } from "./sidebar";
+import { chooseTopBarAction } from "./top-bar";
 
 test("keeps filter changes temporary until saved to the view, resets them and keeps them for the browser session", async ({
   page,
@@ -319,7 +320,7 @@ test("keeps appearance changes temporary with the shared bottom save bar and the
   const filterSave = page.locator("#records-filter-save");
   const filterCancel = page.locator("#records-filter-cancel");
   const openAppearance = async () => {
-    await page.locator("#records-display-options").click();
+    await chooseTopBarAction(page, "Appearance");
     await expect(groupBy).toBeVisible();
   };
   const closeAppearance = async () => {
@@ -397,7 +398,7 @@ test("keeps appearance changes temporary with the shared bottom save bar and the
   const otherSession = await page.context().newPage();
   await otherSession.goto(companyPath(companyId, `/records/${typeId}`));
   await withoutView(otherSession);
-  await otherSession.locator("#records-display-options").click();
+  await chooseTopBarAction(otherSession, "Appearance");
   await expect(otherSession.getByRole("combobox", { name: "Group By", exact: true })).toContainText("Stage");
   await otherSession.close();
   expect(errors).toEqual([]);

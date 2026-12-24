@@ -118,6 +118,7 @@ Moeten clients de apppoort zonder proxy bereiken, stel dan in `.env` `APP_BIND_A
 - Er zijn geen limieten per bezoeker.
 - Mislukte inlogpogingen worden alleen per account beperkt: na 10 mislukte pogingen in 15 minuten weigert het account het inloggen tot die periode voorbij is. Wie één wachtwoord op veel accounts probeert, wordt niet afgeremd.
 - De limieten per formulier, link en webhook blijven gelden.
+- Foutrapporten uit browsers delen één limiet: het applog neemt er hooguit 30 per minuut op van alle bezoekers samen.
 
 Zonder `TRUSTED_PROXY_HOPS=0` kan een client die de poort rechtstreeks bereikt elk doorgestuurd adres meesturen en zo zijn eigen limiet kiezen.
 

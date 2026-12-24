@@ -22,6 +22,7 @@ vi.mock("@/components/ai-elements/message", () => ({
 }));
 vi.mock("../ui-control.store", () => ({
   findAgentTargetElement: (targetId: string) => document.getElementById(targetId),
+  findAgentTargetMenu: () => null,
 }));
 
 import { AppModal } from "@/components/modal/app-modal";

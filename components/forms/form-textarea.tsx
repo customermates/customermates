@@ -12,13 +12,17 @@ import { Button } from "@/components/ui/button";
 import { FormLabel } from "./form-label";
 import { cn } from "@/core/utils/cn";
 
+import { fieldDescribedBy } from "./field-ids";
+import { FLUSH_CONTROL_CLASS } from "./flush-control";
 import { useAppForm } from "./form-context";
+import { FormFieldNotes } from "./form-field-notes";
 import { useFormFieldErrors, useResolvedFieldLabel } from "./use-form-field";
 
 type Props = Omit<ComponentProps<"textarea">, "value" | "onChange" | "id" | "disabled" | "readOnly"> & {
   id: string;
   inputId?: string;
   label?: string | null;
+  error?: string;
   required?: boolean;
   className?: string;
   containerClassName?: string;
@@ -27,6 +31,7 @@ type Props = Omit<ComponentProps<"textarea">, "value" | "onChange" | "id" | "dis
   collapsible?: boolean;
   endContent?: ReactNode;
   ariaLabel?: string;
+  flush?: boolean;
 };
 
 export const FormTextarea = observer(
@@ -34,6 +39,7 @@ export const FormTextarea = observer(
     id,
     inputId,
     label,
+    error,
     required,
     className,
     containerClassName,
@@ -42,13 +48,14 @@ export const FormTextarea = observer(
     collapsible = false,
     endContent,
     ariaLabel,
+    flush = false,
     ...props
   }: Props) => {
     const t = useTranslations();
     const store = useAppForm();
     const resolvedLabel = useResolvedFieldLabel(id, label);
     const value = (store?.getValue(id) as string | undefined) ?? "";
-    const { hasError } = useFormFieldErrors(id);
+    const { hasError, message } = useFormFieldErrors(id, error);
     const isDisabled = Boolean(disabled || store?.isLoading);
     const isReadOnly = !isDisabled && Boolean(readOnly || store?.isReadOnly);
     const domId = inputId ?? id;
@@ -87,7 +94,7 @@ export const FormTextarea = observer(
         data-collapsible-text-field={collapsible || undefined}
       >
         {resolvedLabel && (
-          <FormLabel fieldId={id} htmlFor={domId}>
+          <FormLabel htmlFor={domId} invalid={hasError}>
             {resolvedLabel}
 
             {required ? <span className="text-destructive"> *</span> : null}
@@ -119,6 +126,7 @@ export const FormTextarea = observer(
               className={cn(
                 TEXTAREA_CLASS_NAME,
                 "min-h-9 cursor-text py-1.5 text-left leading-5",
+                flush && FLUSH_CONTROL_CLASS,
                 endContent && "pr-14",
                 className,
               )}
@@ -132,10 +140,12 @@ export const FormTextarea = observer(
           ) : (
             <Textarea
               ref={control}
+              aria-describedby={fieldDescribedBy(domId, message)}
               aria-invalid={hasError}
               aria-label={ariaLabel}
               className={cn(
                 collapsible && "min-h-9 max-h-80 resize-none overflow-y-auto py-1.5 leading-5 wrap-anywhere",
+                flush && FLUSH_CONTROL_CLASS,
                 endContent && "pr-14",
                 className,
               )}
@@ -184,6 +194,8 @@ export const FormTextarea = observer(
             <ChevronDown aria-hidden className="size-3" />
           </Button>
         )}
+
+        <FormFieldNotes domId={domId} error={message} inset={flush} />
       </div>
     );
   },

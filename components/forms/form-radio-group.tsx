@@ -10,7 +10,9 @@ import { Label } from "@/components/ui/label";
 import { FormLabel } from "./form-label";
 import { cn } from "@/core/utils/cn";
 
+import { fieldDescribedBy } from "./field-ids";
 import { useAppForm } from "./form-context";
+import { FormFieldNotes } from "./form-field-notes";
 import { useFormFieldErrors } from "./use-form-field";
 
 export type FormRadioGroupOption = {
@@ -50,7 +52,7 @@ export const FormRadioGroup = observer(
     const store = useAppForm();
     const raw = store?.getValue(id);
     const value = raw == null ? "" : String(raw);
-    const { hasError } = useFormFieldErrors(id);
+    const { hasError, message } = useFormFieldErrors(id);
     const isDisabled = Boolean(disabled || store?.isLoading);
     const isReadOnly = !isDisabled && (store?.isReadOnly ?? false);
     const labelId = `${id}-label`;
@@ -66,6 +68,7 @@ export const FormRadioGroup = observer(
         )}
 
         <RadioGroup
+          aria-describedby={fieldDescribedBy(id, message)}
           aria-invalid={hasError}
           aria-label={!label && !ariaLabelledBy ? ariaLabel : undefined}
           aria-labelledby={ariaLabelledBy ?? (label ? labelId : undefined)}
@@ -96,6 +99,8 @@ export const FormRadioGroup = observer(
 
           {children}
         </RadioGroup>
+
+        <FormFieldNotes domId={id} error={message} />
       </div>
     );
   },

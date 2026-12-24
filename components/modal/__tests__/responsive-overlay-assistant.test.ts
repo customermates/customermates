@@ -178,3 +178,70 @@ describe.each(SURFACES)("ResponsiveOverlay %s", (surface, isWide) => {
     expect(overlayContent(surface)?.hasAttribute("aria-describedby")).toBe(false);
   });
 });
+
+describe("ResponsiveOverlay without a trigger of its own", () => {
+  function renderDetached(open: boolean, onCloseAutoFocus?: (event: Event) => void) {
+    act(() => {
+      reactRoot.render(
+        createElement(
+          "div",
+          null,
+          createElement("button", { id: "more", type: "button" }, "More"),
+          createElement("textarea", { "aria-label": "Ask", id: "agent-composer" }),
+          createElement(
+            TestResponsiveOverlay,
+            { open, title: "Display options", onCloseAutoFocus, onOpenChange: vi.fn() },
+            createElement("button", { id: "contacts-layout-board", type: "button" }, "Board"),
+          ),
+        ),
+      );
+    });
+  }
+
+  async function close(onCloseAutoFocus?: (event: Event) => void) {
+    renderDetached(false, onCloseAutoFocus);
+    const closing = overlayContent("drawer");
+    if (closing) {
+      const animationEnd = new Event("animationend", { bubbles: true });
+      Object.defineProperty(animationEnd, "animationName", { value: getComputedStyle(closing).animationName });
+      vi.stubGlobal("CSS", { escape: (value: string) => value });
+      act(() => void closing.dispatchEvent(animationEnd));
+      vi.unstubAllGlobals();
+    }
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 80));
+    });
+    expect(overlayContent("drawer")).toBeNull();
+  }
+
+  it.each([true, false])("is a drawer that gives the focus back to what opened it (wide: %s)", async (isWide) => {
+    testContext.isWide = isWide;
+    renderDetached(false);
+    const opener = document.getElementById("more") as HTMLButtonElement;
+    vi.spyOn(opener, "getClientRects").mockReturnValue([new DOMRect(0, 0, 80, 30)] as unknown as DOMRectList);
+    act(() => opener.focus());
+
+    renderDetached(true);
+    await settleOutsideListeners();
+    expect(overlayContent("popover")).toBeNull();
+    expect(overlayContent("drawer")?.contains(document.activeElement)).toBe(true);
+
+    await close();
+    expect(document.activeElement).toBe(opener);
+  });
+
+  it("leaves the focus where the page puts it on closing", async () => {
+    const toComposer = (event: Event) => {
+      event.preventDefault();
+      document.getElementById("agent-composer")?.focus();
+    };
+    testContext.isWide = false;
+    renderDetached(false, toComposer);
+    act(() => document.getElementById("more")?.focus());
+    renderDetached(true, toComposer);
+    await settleOutsideListeners();
+
+    await close(toComposer);
+    expect(document.activeElement).toBe(document.getElementById("agent-composer"));
+  });
+});

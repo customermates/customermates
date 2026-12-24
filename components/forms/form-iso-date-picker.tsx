@@ -20,8 +20,9 @@ import { TimeInput } from "./time-input";
 import { cn } from "@/core/utils/cn";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
+import { fieldDescribedBy } from "./field-ids";
 import { useAppForm } from "./form-context";
-import { FormFieldError } from "./form-field-error";
+import { FormFieldNotes } from "./form-field-notes";
 import { useFormFieldErrors } from "./use-form-field";
 
 type Props = {
@@ -29,7 +30,6 @@ type Props = {
   inputId?: string;
   label?: string | null;
   description?: ReactNode;
-  showErrorMessage?: boolean;
   placeholder?: string;
   required?: boolean;
   displayFormat?: DateDisplayFormat;
@@ -51,7 +51,6 @@ export const FormIsoDatePicker = observer(
     inputId,
     label,
     description,
-    showErrorMessage = false,
     placeholder,
     required,
     displayFormat = "descriptiveLong",
@@ -76,8 +75,6 @@ export const FormIsoDatePicker = observer(
     const isoValue = typeof raw === "string" && raw !== "" ? raw : undefined;
     const parsed = (dateOnly ? parseLocalDay(isoValue) : undefined) ?? parseIsoDate(isoValue);
     const { hasError, message } = useFormFieldErrors(id);
-    const errorId = `${domId}-error`;
-    const errorShown = showErrorMessage && hasError && Boolean(message);
     const isLoading = store?.isLoading ?? false;
     const isReadOnly = !isLoading && (store?.isReadOnly ?? false);
     const canEdit = !isReadOnly && !isLoading;
@@ -202,7 +199,20 @@ export const FormIsoDatePicker = observer(
       </>
     );
 
-    if (inline) return <div data-inline-date-picker="">{panel}</div>;
+    if (inline) {
+      return (
+        <div
+          aria-describedby={fieldDescribedBy(domId, message, description)}
+          data-inline-date-picker=""
+          data-invalid={hasError || undefined}
+          role="group"
+        >
+          {panel}
+
+          <FormFieldNotes inset domId={domId} error={message} hint={description} />
+        </div>
+      );
+    }
 
     return (
       <div className={cn("flex flex-col gap-1.5", containerClassName)}>
@@ -217,7 +227,7 @@ export const FormIsoDatePicker = observer(
         <Popover open={canEdit && open} onOpenChange={canEdit ? setOpen : undefined}>
           <PopoverTrigger asChild>
             <Button
-              aria-describedby={errorShown ? errorId : undefined}
+              aria-describedby={fieldDescribedBy(domId, message, description)}
               aria-disabled={isReadOnly || undefined}
               aria-invalid={hasError}
               className={cn(
@@ -251,9 +261,7 @@ export const FormIsoDatePicker = observer(
           </PopoverContent>
         </Popover>
 
-        {errorShown && <FormFieldError id={errorId}>{message}</FormFieldError>}
-
-        {description && !hasError && <p className="text-xs text-muted-foreground">{description}</p>}
+        <FormFieldNotes domId={domId} error={message} hint={description} />
       </div>
     );
   },

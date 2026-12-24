@@ -1,3 +1,4 @@
+import type { ComponentProps } from "react";
 import type { Root } from "react-dom/client";
 
 import { act, createElement } from "react";
@@ -40,11 +41,16 @@ afterEach(() => {
   document.body.innerHTML = "";
 });
 
-async function renderField(host: HTMLElement, onChange = vi.fn(), readOnly = false) {
+async function renderField(
+  host: HTMLElement,
+  onChange = vi.fn(),
+  readOnly = false,
+  extra: Partial<ComponentProps<typeof FormattedTextField>> = {},
+) {
   const root = createRoot(host);
   roots.add(root);
   await act(async () => {
-    root.render(createElement(FormattedTextField, { data: DOCUMENT, label: "Notes", onChange, readOnly }));
+    root.render(createElement(FormattedTextField, { data: DOCUMENT, label: "Notes", onChange, readOnly, ...extra }));
     await Promise.resolve();
   });
   const field = host.querySelector<HTMLElement>("[data-formatted-text-field]");
@@ -244,6 +250,51 @@ describe("FormattedTextField", () => {
       clientHeight.mockRestore();
       vi.unstubAllGlobals();
     }
+  });
+
+  it("marks a wrong value on the control that takes the focus and names the error text there", async () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    const wrong = { describedBy: "notes-error", invalid: true };
+    const field = await renderField(host, vi.fn(), false, wrong);
+    const invalid = () => Array.from(field.querySelectorAll('[aria-invalid="true"], [data-invalid="true"]'));
+
+    const trigger = field.querySelector("[data-edit-trigger]");
+    expect(invalid()).toEqual([trigger]);
+    expect(trigger?.getAttribute("aria-describedby")).toBe("notes-error");
+
+    await dispatch(area(field), new MouseEvent("click", { bubbles: true }));
+    expect(invalid()).toEqual([editorElement(field)]);
+    expect(editorElement(field).getAttribute("aria-describedby")).toBe("notes-error");
+  });
+
+  it("takes the mark back once the value is right, without a new editor", async () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    roots.add(root);
+    const show = (state: { describedBy?: string; invalid: boolean }) =>
+      act(async () => {
+        root.render(
+          createElement(FormattedTextField, {
+            data: DOCUMENT,
+            flush: true,
+            label: "Notes",
+            onChange: vi.fn(),
+            ...state,
+          }),
+        );
+        await Promise.resolve();
+      });
+
+    await show({ describedBy: "notes-error", invalid: true });
+    const editor = host.querySelector(".ProseMirror");
+    expect(editor?.getAttribute("aria-invalid")).toBe("true");
+
+    await show({ invalid: false });
+    expect(host.querySelector(".ProseMirror")).toBe(editor);
+    expect(editor?.hasAttribute("aria-invalid")).toBe(false);
+    expect(editor?.hasAttribute("aria-describedby")).toBe(false);
   });
 
   it("shows no toolbar on a read-only field", async () => {

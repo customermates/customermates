@@ -118,6 +118,7 @@ If clients must reach the app port without a proxy, set `APP_BIND_ADDRESS=0.0.0.
 - Limits per visitor are off.
 - Failed sign-ins are limited per account only: after 10 failed attempts in 15 minutes the account refuses sign-in until the window has passed. Someone who tries one password against many accounts is not slowed down.
 - The limits per form, link and webhook still apply.
+- Error reports from browsers share one limit: the app log takes at most 30 a minute from all visitors together.
 
 Without `TRUSTED_PROXY_HOPS=0`, a client that reaches the port directly can send any forwarded address and so pick its own limit.
 

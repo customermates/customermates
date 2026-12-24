@@ -1,8 +1,10 @@
-import type { ReactElement } from "react";
+import type { ComponentProps, ReactElement } from "react";
 
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { TopBarActionButtons } from "@/components/shared/top-bar-action-buttons";
 
 const harness = vi.hoisted(() => ({
   canUpdate: true,
@@ -30,7 +32,8 @@ vi.mock("@/ee/messaging/thread-display", () => ({
 }));
 
 vi.mock("../thread-folder-menu", () => ({
-  ThreadFolderMenu: () => createElement("span", { "data-folder-menu": true }),
+  ThreadFolderMenu: ({ actions }: ComponentProps<typeof TopBarActionButtons>) =>
+    createElement("span", { "data-folder-menu": true }, createElement(TopBarActionButtons, { actions })),
 }));
 
 vi.mock("../thread-settings", () => ({
@@ -78,7 +81,7 @@ describe("ThreadTopBar", () => {
   it("places the filing action above the conversation before the other thread actions", () => {
     const html = renderActions();
 
-    expect(html.indexOf("data-folder-menu")).toBeLessThan(html.indexOf("Inbox.resyncThread"));
+    expect(html.indexOf("data-folder-menu")).toBeLessThan(html.indexOf("data-thread-settings"));
     expect(html).not.toContain("data-folder-chip");
   });
 

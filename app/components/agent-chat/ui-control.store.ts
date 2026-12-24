@@ -17,6 +17,7 @@ import { stripLocalePrefix } from "@/i18n/locale-registry";
 import { stripWorkspacePrefix } from "@/core/navigation/workspace-paths";
 import { isResolvedAppLinkPath } from "@/features/docs/app-links";
 import { focusTargetOfHref } from "@/components/focus/focus-href";
+import { findAnchorElement } from "@/components/shared/top-bar-anchor";
 import { NavigateRecordTargetSchema } from "@/ee/agent-chat/ui-operations";
 import { agentGuidedTour, type AgentGuidedTourStep, type AgentTourStepData } from "@/ee/agent-chat/agent-tours";
 import {
@@ -73,11 +74,25 @@ function unavailableRouteMessage(path: string) {
   return `The page ${path} is not available to this user's role or installation; the app would redirect to the Dashboard. Tell the user instead of navigating or highlighting.`;
 }
 
+function targetAnchorId(targetId: string) {
+  return findAgentUiTarget(targetId)?.elementId ?? targetId;
+}
+
 export function findAgentTargetElement(targetId: string) {
   const target = findAgentUiTarget(targetId);
   if (target?.elementId && currentAppPathname() !== target.route) return null;
-  const element = document.getElementById(target?.elementId ?? targetId);
+  const element = findAnchorElement(targetAnchorId(targetId));
   return element?.isConnected && element.getClientRects().length > 0 ? element : null;
+}
+
+export function findAgentTargetMenu(targetId: string) {
+  if (document.getElementById(targetAnchorId(targetId))) return null;
+  return findAgentTargetElement(targetId)?.getAttribute("aria-label") ?? null;
+}
+
+function insideMenuNote(targetId: string) {
+  const menu = findAgentTargetMenu(targetId);
+  return menu ? ` It is a row of the menu "${menu}" in the top bar: tell the user to open that menu first.` : "";
 }
 
 const TARGET_SETTLE_TIMEOUT_MS = 2000;
@@ -138,7 +153,7 @@ async function awaitCoveredByAssistantPanel(targetId: string, stillCurrent: () =
 }
 
 function coveredTargetMessage(targetId: string) {
-  return `Target ${targetId} is on screen but behind the assistant panel, so the user cannot see or click it. Ask the user to close the panel (an open dialog stays open) and use the control, instead of saying it is highlighted.`;
+  return `Target ${targetId} is on screen but behind the assistant panel, so the user cannot see or click it. Ask the user to close the panel (an open dialog stays open) and use the control, instead of saying it is highlighted.${insideMenuNote(targetId)}`;
 }
 
 function sidebarRevealStep(target: AgentUiTarget) {
@@ -241,7 +256,7 @@ export class AgentUiControlStore extends BaseStore {
       this.end();
       return { ok: false, result: coveredTargetMessage(targetId) };
     }
-    return { ok: true, result: `Highlighted ${targetId}.` };
+    return { ok: true, result: `Highlighted ${targetId}.${insideMenuNote(targetId)}` };
   };
 
   startGuidedTour = async (steps: readonly AgentTourStepData[] | undefined) => {

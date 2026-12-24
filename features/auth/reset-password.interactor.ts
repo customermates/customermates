@@ -2,6 +2,7 @@ import type { AuthService } from "./auth.service";
 import type { Redirect } from "@/core/auth/auth-outcome";
 import type { OnboardingIntentService } from "@/features/company/onboarding-intent.service";
 
+import { BASE_ERROR_CODES } from "@better-auth/core/error";
 import { APIError } from "better-auth/api";
 import { getTranslations } from "next-intl/server";
 import { z } from "zod";
@@ -80,6 +81,7 @@ export class ResetPasswordInteractor {
       await this.authService.resetPassword({ newPassword: data.password, token: data.token });
     } catch (error) {
       const code = error instanceof APIError ? error.body?.code : undefined;
+      if (code === BASE_ERROR_CODES.INVALID_TOKEN.code) return redirectTo(data.errorRedirect);
       if (code === PASSWORD_GUESSABLE_CODE || code === PASSWORD_INVALID_CODE) {
         const t = await getTranslations();
         const guessable = code === PASSWORD_GUESSABLE_CODE;
@@ -92,7 +94,7 @@ export class ResetPasswordInteractor {
           ),
         };
       }
-      return redirectTo(data.errorRedirect);
+      throw error;
     }
 
     return redirectTo(data.successRedirect);

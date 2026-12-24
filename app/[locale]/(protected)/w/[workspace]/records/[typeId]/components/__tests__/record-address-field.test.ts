@@ -3,9 +3,9 @@ import type { RecordFieldView } from "@/features/records/record-model.schema";
 
 import { createElement, Fragment } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const form = vi.hoisted(() => ({ value: undefined as unknown }));
+const form = vi.hoisted(() => ({ value: undefined as unknown, message: undefined as string | undefined }));
 
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string, values?: { field?: string }) =>
@@ -16,7 +16,7 @@ vi.mock("@/components/forms/form-context", () => ({
   useAppForm: () => ({ getValue: () => form.value, getError: () => undefined, isDisabled: false, onChange: vi.fn() }),
 }));
 vi.mock("@/components/forms/use-form-field", () => ({
-  useFormFieldErrors: () => ({ hasError: false, message: null }),
+  useFormFieldErrors: () => ({ hasError: Boolean(form.message), message: form.message }),
 }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({}) }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
@@ -36,9 +36,13 @@ import { RecordAddressField } from "../record-address-field";
 
 const FIELD = { id: "address", label: "Address", required: false } as unknown as RecordFieldView;
 
-function render(value: unknown): string {
+beforeEach(() => {
+  form.message = undefined;
+});
+
+function render(value: unknown, props: { inputId?: string; label?: string } = {}): string {
   form.value = value;
-  return renderToStaticMarkup(createElement(RecordAddressField, { field: FIELD, id: "address" }));
+  return renderToStaticMarkup(createElement(RecordAddressField, { field: FIELD, id: "address", ...props }));
 }
 
 function buttonAttribute(markup: string, name: string): string | null {
@@ -61,5 +65,15 @@ describe("address field trigger", () => {
 
     expect(buttonAttribute(markup, "aria-label")).toBe("RecordModel.editValue(Address)");
     expect(markup).toContain(">RecordModel.addValue(Address)<");
+  });
+
+  it("marks its label and says below the field what is wrong", () => {
+    form.message = "Pick a country.";
+    const markup = render(undefined, { inputId: "drawer-address", label: "Address" });
+
+    expect(/<label[^>]*\sclass="([^"]*)"/.exec(markup)?.[1]?.split(" ")).toContain("text-destructive");
+    expect(buttonAttribute(markup, "aria-invalid")).toBe("true");
+    expect(buttonAttribute(markup, "aria-describedby")).toBe("drawer-address-error");
+    expect(markup).toContain('id="drawer-address-error" role="alert">Pick a country.</p>');
   });
 });

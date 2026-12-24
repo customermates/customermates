@@ -6,6 +6,7 @@ import { postOk, readModel } from "./api";
 import { configureDrawer, configureSaveBar, deleteFromDrawer, openConfigure, openConfigureRow, saveGeneral } from "./configure";
 import { openRecordDetails, recordItem } from "./record-rows";
 import { presetId } from "../../features/records/crm-preset";
+import { chooseTopBarAction } from "./top-bar";
 import { restoreFromTrash } from "./trash";
 import { clickHydrated } from "./workspace-switching";
 import { pagePath } from "./app-paths";
@@ -235,7 +236,7 @@ test("shows the record name first and as the card and phone heading in saved lay
   await expect(phone).toBeVisible();
   await expect(phone.getByRole("button", { name: "Edit Name", exact: true })).toHaveCount(0);
   await expect(phone.getByText("Original organization", { exact: true })).toHaveCount(0);
-  await page.locator("#records-display-options").click();
+  await chooseTopBarAction(page, "Appearance");
   await page.getByRole("checkbox", { name: "Name", exact: true }).check();
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await page.locator('[data-slot="drawer-close"]').last().click();

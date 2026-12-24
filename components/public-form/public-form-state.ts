@@ -34,14 +34,19 @@ function isEmpty(field: FormField, value: FormValue | undefined): boolean {
   return typeof value !== "string" || value.trim().length === 0;
 }
 
+export function missingAnswers(fields: readonly FormField[], values: FormValues): FormErrors {
+  const errors: FormErrors = {};
+  for (const field of fields)
+    if (field.required && isEmpty(field, values[field.fieldId])) errors[field.fieldId] = "required";
+  return errors;
+}
+
 export function missingFormValues(
   form: Pick<PublicFormView, "fields" | "person" | "consent">,
   values: FormValues,
   contact: { email: string; consent: boolean },
 ): FormErrors {
-  const errors: FormErrors = {};
-  for (const field of form.fields)
-    if (field.required && isEmpty(field, values[field.fieldId])) errors[field.fieldId] = "required";
+  const errors = missingAnswers(form.fields, values);
   if (form.person && contact.email.trim().length === 0) errors.email = "required";
   if (form.consent && !contact.consent) errors.consent = "consent";
   return errors;

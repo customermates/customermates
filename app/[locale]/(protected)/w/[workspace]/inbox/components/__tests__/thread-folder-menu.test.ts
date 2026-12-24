@@ -1,20 +1,23 @@
-import type { ReactElement, ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { EmailFolder } from "@/ee/messaging/email-folders";
 
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { RefreshCw } from "lucide-react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const harness = vi.hoisted(() => ({
   canUpdate: true,
+  mobile: false,
   provider: "mail" as string,
   moving: new Set<string>(),
   context: null as unknown,
   move: vi.fn(),
-  items: [] as Array<{ title: string; onSelect: () => unknown }>,
+  items: [] as Array<{ children: ReactNode; onSelect: () => unknown; disabled?: boolean }>,
 }));
 
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
+vi.mock("@/hooks/use-mobile", () => ({ useIsMobile: () => harness.mobile }));
 vi.mock("@/core/stores/root-store.provider", () => ({
   useRootStore: () => ({
     userStore: { can: () => harness.canUpdate },
@@ -35,9 +38,9 @@ vi.mock("@/components/ui/dropdown-menu", () => ({
   DropdownMenuTrigger: ({ children }: { children: ReactNode }) => children,
   DropdownMenuContent: ({ children }: { children: ReactNode }) => createElement("div", {}, children),
   DropdownMenuLabel: ({ children }: { children: ReactNode }) => createElement("span", {}, children),
-  DropdownMenuItem: (props: { children: ReactNode[]; onSelect: () => unknown; disabled?: boolean }) => {
-    const label = (props.children[1] as ReactElement<{ children: string }>).props.children;
-    harness.items.push({ ...props, title: label });
+  DropdownMenuSeparator: () => createElement("hr"),
+  DropdownMenuItem: (props: { children: ReactNode; onSelect: () => unknown; disabled?: boolean }) => {
+    harness.items.push(props);
     return createElement("button", { disabled: props.disabled }, props.children);
   },
 }));
@@ -50,6 +53,8 @@ vi.mock("@/components/ui/tooltip", () => ({
 
 import { ThreadFolderMenu } from "../thread-folder-menu";
 
+const RESYNC = { id: "resync", icon: RefreshCw, label: "Resync", onClick: vi.fn() };
+
 const folder = (id: string, name: string, role: string | null = null): EmailFolder => ({
   id,
   name,
@@ -57,16 +62,20 @@ const folder = (id: string, name: string, role: string | null = null): EmailFold
   totalCount: null,
   unreadCount: null,
 });
-function render() {
-  return renderToStaticMarkup(createElement(ThreadFolderMenu));
+function render(actions: (typeof RESYNC)[] = []) {
+  harness.items = [];
+  return renderToStaticMarkup(createElement(ThreadFolderMenu, { actions }));
 }
+const titleOf = (item: { children: ReactNode }) =>
+  renderToStaticMarkup(createElement("i", null, item.children)).replaceAll(/<[^>]*>/g, "");
+const titles = () => harness.items.map(titleOf);
 
 beforeEach(() => {
   vi.clearAllMocks();
   harness.canUpdate = true;
+  harness.mobile = false;
   harness.provider = "mail";
   harness.moving = new Set();
-  harness.items = [];
   harness.context = {
     folders: [folder("inbox", "Inbox"), folder("archive", "Archive"), folder("sent", "Sent", "SENT")],
     currentFolderIds: ["archive"],
@@ -83,12 +92,12 @@ describe("ThreadFolderMenu", () => {
     expect(trigger).toContain('aria-label="Inbox.folders.moveConversation"');
     expect(trigger).toContain("lucide-folder-input");
     expect(trigger).not.toContain("Archive");
-    expect(harness.items.map((item) => item.title)).toEqual(["Archive", "Inbox"]);
+    expect(titles()).toEqual(["Archive", "Inbox"]);
   });
 
   it("can choose a folder already occupied by one email in a mixed conversation", () => {
     render();
-    harness.items.find((item) => item.title === "Archive")?.onSelect();
+    harness.items.find((item) => titleOf(item) === "Archive")?.onSelect();
 
     expect(harness.move).toHaveBeenCalledWith("archive");
   });
@@ -114,5 +123,45 @@ describe("ThreadFolderMenu", () => {
     harness.context = { ...(harness.context as object), canMove: false };
 
     expect(render()).toBe("");
+  });
+
+  it("stands before the other actions of the thread where there is room", () => {
+    const html = render([RESYNC]);
+
+    expect(html.indexOf('aria-label="Inbox.folders.moveConversation"')).toBeLessThan(
+      html.indexOf('aria-label="Resync"'),
+    );
+    expect(titles()).toEqual(["Archive", "Inbox"]);
+  });
+
+  it("shares one menu with the other actions on a phone, in the same order", () => {
+    harness.mobile = true;
+    const html = render([RESYNC]);
+
+    expect(html.match(/aria-label="[^"]+"/g)).toEqual(['aria-label="Common.actions.moreActions"']);
+    expect(titles()).toEqual(["Archive", "Inbox", "Resync"]);
+    expect(html.indexOf("Inbox.folders.moveConversation")).toBeLessThan(html.indexOf("<hr"));
+  });
+
+  it("keeps the other actions within reach on a phone while the conversation moves", () => {
+    harness.mobile = true;
+    harness.moving.add("t1");
+    const html = render([RESYNC]);
+
+    expect(html.match(/<button[^>]*data-thread-folder-move[^>]*>/)?.[0]).not.toContain('disabled=""');
+    expect(html).toContain("lucide-loader-circle");
+    expect(harness.items.map((item) => [titleOf(item), item.disabled === true])).toEqual([
+      ["Archive", true],
+      ["Inbox", true],
+      ["Resync", false],
+    ]);
+  });
+
+  it("leaves the other actions as they are on a phone when there is no folder to move to", () => {
+    harness.mobile = true;
+    harness.context = null;
+
+    expect(render([RESYNC])).toContain('aria-label="Resync"');
+    expect(titles()).toEqual([]);
   });
 });

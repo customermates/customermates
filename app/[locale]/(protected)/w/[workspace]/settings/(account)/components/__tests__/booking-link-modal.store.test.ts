@@ -146,6 +146,27 @@ describe("BookingLinkModalStore", () => {
     expect(store.form.blockedDates).toEqual(["2027-03-10"]);
   });
 
+  it("drops the words at the hours of a day once these hours change, and only there", async () => {
+    const wrong = { errors: [], items: [{ errors: [], properties: { end: { errors: ["The end is too early."] } } }] };
+    const workingHours = { errors: [], properties: { monday: wrong, tuesday: wrong } };
+    bookingActions.saveBookingLinkAction.mockResolvedValue({
+      ok: false,
+      error: { errors: [], properties: { workingHours } },
+    });
+    const store = makeStore();
+    store.start(bookingLink());
+    store.setDay("monday", { start: "17:00", end: "09:00" });
+    store.setDay("tuesday", { start: "17:00", end: "09:00" });
+    await store.onSubmit();
+    expect(store.getError("workingHours.monday[0].end")).toEqual(["The end is too early."]);
+
+    store.setDay("monday", { open: false });
+    store.setDay("monday", { open: true });
+
+    expect(store.getError("workingHours.monday[0].end")).toBeUndefined();
+    expect(store.getError("workingHours.tuesday[0].end")).toEqual(["The end is too early."]);
+  });
+
   it("sends an uploaded image, and null after the image is removed", async () => {
     const store = makeStore();
     store.start(bookingLink({ imageShown: "uploaded", imageUrl: "/api/booking/image/key_abcdefghijklmnop" }));

@@ -20,6 +20,7 @@ import {
 import { EmailImage } from "./email-image";
 import { EMAIL_BRAND, EMAIL_INK, EMAIL_MUTED, EMAIL_RULE } from "./email-tokens";
 
+import { SUPPORT_EMAIL } from "@/core/config/brand";
 import { env } from "@/env";
 import { colorPalettes } from "@/styles/color-palettes";
 
@@ -145,8 +146,8 @@ export function EmailLayout({
                   <Text style={{ margin: "6px 0 0", fontSize: "12px", lineHeight: "18px", color: EMAIL_MUTED }}>
                     <span>Benjamin Wagner · An den Kasernen 25 · 68167 Mannheim, {layoutCopy.country} · </span>
 
-                    <a href="mailto:mail@customermates.com" style={{ color: EMAIL_MUTED, textDecoration: "underline" }}>
-                      mail@customermates.com
+                    <a href={`mailto:${SUPPORT_EMAIL}`} style={{ color: EMAIL_MUTED, textDecoration: "underline" }}>
+                      {SUPPORT_EMAIL}
                     </a>
                   </Text>
                 ) : null}

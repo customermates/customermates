@@ -8,12 +8,13 @@ import { presetId } from "../../features/records/crm-preset";
 import { postOk, readModel } from "./api";
 import { companyPath } from "./app-paths";
 import { collectPageErrors, expect, test } from "./fixtures";
+import { openShareMenu } from "./top-bar";
 
 const builder = englishMessages.PublicForm.builder;
 const afterSubmit = englishMessages.PublicForm.afterSubmit;
 
 async function openPublicForm(page: Page) {
-  await page.locator("#records-share").click();
+  await openShareMenu(page);
   await page.locator("[data-share-public-form]").click();
   const dialog = page.locator("#public-form-dialog");
   await expect(dialog.locator("#public-form-tab #public-form-status")).toBeVisible();
@@ -382,7 +383,7 @@ test("keeps the long public link on one line in the builder and the share menu, 
 
   for (const width of [1440, 768, 390]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.locator("#records-share").click();
+    await openShareMenu(page);
     const description = page.locator("[data-share-public-form-link] [data-share-menu-description]");
     await expect(description).toHaveText(url);
     expect(await fitsOnOneLine(description)).toEqual({ oneLine: true, clipped: true, insideViewport: true });

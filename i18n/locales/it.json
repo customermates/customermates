@@ -795,6 +795,7 @@
       "skip": "Salta"
     },
     "tourUi": {
+      "openMenuFirst": "Apri prima il menu “{menu}”.",
       "title": "Tour guidato"
     },
     "ui": {
@@ -1836,6 +1837,7 @@
       "expand": "Espandi",
       "jumpToLatest": "Vai ai messaggi più recenti",
       "loadMore": "Carica altro",
+      "moreActions": "Altre azioni",
       "open": "Apri",
       "openApp": "Apri l'applicazione",
       "openInNewTab": "Apri in una nuova scheda",
@@ -1991,6 +1993,7 @@
       "bookingDatesInvalid": "«Prenotabile fino al» deve essere uguale o successivo a «Prenotabile dal».",
       "bookingHostsNotAllowed": "Solo un amministratore può aggiungere altri membri come organizzatori.",
       "bookingHostWithoutCalendar": "Questo membro non ha un calendario collegato e non può essere organizzatore di una pagina di prenotazione.",
+      "bookingHoursInvalid": "La fine deve essere successiva all’inizio.",
       "bookingImageRequired": "Carica un’immagine o scegli un’altra opzione per «Immagine».",
       "bookingLinkHasUpcomingBookings": "Questa pagina di prenotazione ha ancora prenotazioni in arrivo ({count}). Mettila in pausa con l’interruttore oppure annulla prima queste prenotazioni.",
       "bookingLinkLimitReached": "Puoi avere al massimo {limit} pagine di prenotazione. Eliminane una per crearne un’altra.",
@@ -2012,6 +2015,7 @@
       "chatThreadRequired": "Questo è un thread email. Rispondi con un'email invece che con un messaggio di chat.",
       "connectedAccountEmailChangeRequired": "Indica una firma, le impostazioni email o entrambe.",
       "connectedAccountNotFound": "ID canale non trovato o non accessibile.",
+      "contactInquiryNotDelivered": "Non è stato possibile inviare il messaggio. Riprova tra qualche minuto.",
       "customFieldInvalidDate": "La data non è valida. Deve essere nel formato ISO 8601 (ad esempio 2024-01-15) o nel formato data-ora ISO 8601 (ad esempio 2024-01-15T00:00:00Z).",
       "dataViewAllNameImmutable": "La vista Tutte non può essere rinominata. Ometti name e aggiorna solo le impostazioni richieste in state. Consulta config per le impostazioni supportate e list per lo stato attuale prima di riprovare.",
       "dataViewNameMismatch": "Il nome non corrisponde a questa vista salvata. Leggi la vista e conferma il nome esatto prima di eliminarla.",
@@ -2575,6 +2579,17 @@
         "deleted": "Attività eliminata (precedente)",
         "updated": "Attività aggiornata (precedente)"
       }
+    },
+    "limits": {
+      "listTooLong": "Mantieni al massimo {maximum, plural, one {una voce} other {# voci}}.",
+      "listTooShort": "Aggiungi almeno {minimum, plural, one {una voce} other {# voci}}.",
+      "numberNotAbove": "Inserisci un numero maggiore di {minimum, number}.",
+      "numberNotBelow": "Inserisci un numero minore di {maximum, number}.",
+      "numberTooLarge": "Inserisci {maximum, number} o meno.",
+      "numberTooSmall": "Inserisci {minimum, number} o più.",
+      "textTooLong": "Usa al massimo {maximum, plural, one {un carattere} other {# caratteri}}.",
+      "textTooShort": "Usa almeno {minimum, plural, one {un carattere} other {# caratteri}}.",
+      "wholeNumber": "Inserisci un numero intero."
     },
     "locales": {
       "de": "Tedesco",
@@ -3319,7 +3334,6 @@
     "hideColumn": "Nascondi colonna",
     "hideEmptyColumns": "Nascondi colonne vuote",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
-    "moreActions": "Altre azioni",
     "noValue": "Nessun valore",
     "resizeColumn": "Ridimensiona la colonna «{column}». Trascina o usa i tasti freccia; tocca due volte o premi Invio per ripristinare.",
     "resizeHint": "Trascina per ridimensionare. Fai doppio clic per ripristinare.",
@@ -3955,6 +3969,7 @@
     "signatureHelp": "Con un segreto di firma, ogni richiesta deve inviare in questo header t=…,v1=…: l'ora Unix in secondi e l'HMAC-SHA256 esadecimale di quell'ora, un punto e il corpo grezzo. Le richieste firmate più di 5 minuti prima o dopo l'ora del server vengono rifiutate, così come i corpi oltre 256 KB.",
     "signingSecret": "Segreto di firma (facoltativo)",
     "test": "Salva e prova con l'esempio",
+    "trial": "Prova con un esempio",
     "url": "Indirizzo segreto",
     "urlAfterSave": "L'indirizzo segreto compare dopo il salvataggio."
   },

@@ -222,9 +222,8 @@ const EMAIL_PREVIEW_CASES = [
     render: (locale) =>
       createElement(NewUserNotification, {
         ...previewLayoutProps(locale),
-        email: "sofia@example.test",
-        name: "Sofia Example",
         provider: "Google",
+        usersHref: `${PREVIEW_BASE_URL}/operator/users`,
       }),
   },
   {

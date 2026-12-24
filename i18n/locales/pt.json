@@ -795,6 +795,7 @@
       "skip": "Pular"
     },
     "tourUi": {
+      "openMenuFirst": "Abra primeiro o menu “{menu}”.",
       "title": "Tour guiado"
     },
     "ui": {
@@ -1836,6 +1837,7 @@
       "expand": "Expandir",
       "jumpToLatest": "Ir para o mais recente",
       "loadMore": "Carregar mais",
+      "moreActions": "Mais ações",
       "open": "Abrir",
       "openApp": "Abrir o app",
       "openInNewTab": "Abrir em nova aba",
@@ -1991,6 +1993,7 @@
       "bookingDatesInvalid": "“Agendável até” deve ser igual ou posterior a “Agendável a partir de”.",
       "bookingHostsNotAllowed": "Somente um administrador pode adicionar outros membros como anfitriões.",
       "bookingHostWithoutCalendar": "Este membro não tem um calendário conectado e não pode ser anfitrião de uma página de agendamento.",
+      "bookingHoursInvalid": "O fim deve ser posterior ao início.",
       "bookingImageRequired": "Envie uma imagem ou escolha outra opção em “Imagem”.",
       "bookingLinkHasUpcomingBookings": "Esta página de agendamento ainda tem agendamentos futuros ({count}). Pause a página com o interruptor ou cancele esses agendamentos primeiro.",
       "bookingLinkLimitReached": "Você pode ter no máximo {limit} páginas de agendamento. Exclua uma para criar outra.",
@@ -2012,6 +2015,7 @@
       "chatThreadRequired": "Esta é uma conversa por e-mail. Envie um e-mail para respondê-la, em vez de uma mensagem de chat.",
       "connectedAccountEmailChangeRequired": "Informe uma assinatura, configurações de e-mail ou ambas.",
       "connectedAccountNotFound": "ID do canal não encontrado ou inacessível.",
+      "contactInquiryNotDelivered": "Não foi possível enviar a mensagem. Tente novamente em alguns minutos.",
       "customFieldInvalidDate": "O valor da data é inválido. Deve estar no formato de data ISO 8601 (por exemplo, 2024-01-15) ou no formato de data e hora ISO 8601 (por exemplo, 2024-01-15T00:00:00Z).",
       "dataViewAllNameImmutable": "A visualização Todas não pode ser renomeada. Omita name e atualize apenas as configurações de estado solicitadas. Leia config para ver as configurações compatíveis e list para ver o estado atual antes de tentar novamente.",
       "dataViewNameMismatch": "O nome não corresponde a esta visualização salva. Leia a visualização e confirme o nome exato antes de excluí-la.",
@@ -2575,6 +2579,17 @@
         "deleted": "Tarefa excluída (legado)",
         "updated": "Tarefa atualizada (legado)"
       }
+    },
+    "limits": {
+      "listTooLong": "Mantenha no máximo {maximum, plural, one {um item} other {# itens}}.",
+      "listTooShort": "Adicione pelo menos {minimum, plural, one {um item} other {# itens}}.",
+      "numberNotAbove": "Digite um número maior que {minimum, number}.",
+      "numberNotBelow": "Digite um número menor que {maximum, number}.",
+      "numberTooLarge": "Digite {maximum, number} ou menos.",
+      "numberTooSmall": "Digite {minimum, number} ou mais.",
+      "textTooLong": "Use no máximo {maximum, plural, one {um caractere} other {# caracteres}}.",
+      "textTooShort": "Use pelo menos {minimum, plural, one {um caractere} other {# caracteres}}.",
+      "wholeNumber": "Digite um número inteiro."
     },
     "locales": {
       "de": "Alemão",
@@ -3319,7 +3334,6 @@
     "hideColumn": "Ocultar coluna",
     "hideEmptyColumns": "Ocultar colunas vazias",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
-    "moreActions": "Mais ações",
     "noValue": "Sem valor",
     "resizeColumn": "Redimensionar a coluna {column}. Arraste ou use as setas para redimensionar; toque duas vezes ou pressione Enter para redefinir.",
     "resizeHint": "Arraste para redimensionar. Clique duas vezes para redefinir.",
@@ -3955,6 +3969,7 @@
     "signatureHelp": "Com um segredo de assinatura, cada solicitação deve enviar neste cabeçalho t=…,v1=…: a hora Unix em segundos e o HMAC-SHA256 hexadecimal dessa hora, de um ponto e do corpo bruto. Solicitações assinadas mais de 5 minutos antes ou depois da hora do servidor são recusadas, assim como corpos acima de 256 KB.",
     "signingSecret": "Segredo de assinatura (opcional)",
     "test": "Salvar e testar com o exemplo",
+    "trial": "Experimentar com um exemplo",
     "url": "Endereço secreto",
     "urlAfterSave": "O endereço secreto aparece depois de salvar."
   },

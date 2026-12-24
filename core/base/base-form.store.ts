@@ -3,7 +3,6 @@ import type { $ZodErrorTree } from "zod/v4/core";
 import type { RootStore } from "../stores/root.store";
 
 import { makeObservable, observable, computed, action } from "mobx";
-import { JSONPath } from "jsonpath-plus";
 import equal from "fast-deep-equal/es6";
 import { cloneDeep } from "lodash";
 import { Action } from "@/generated/prisma";
@@ -14,6 +13,7 @@ import type { ManageAction } from "@/core/base/resource-access";
 import { toastZodErrorTree } from "../utils/toast-zod-error-tree";
 
 import { BaseStore } from "./base.store";
+import { assignAt, errorAt, valueAt } from "./form-state";
 
 export abstract class BaseFormStore<T extends object = object> extends BaseStore {
   public savedState: T;
@@ -118,72 +118,15 @@ export abstract class BaseFormStore<T extends object = object> extends BaseStore
 
   flushPendingChanges?: () => void;
 
-  getValue = (id: string): unknown => {
-    const path = this.normalizeJsonPath(id);
-    return JSONPath({ path, json: this.form, wrap: false }) ?? undefined;
-  };
+  getValue = (id: string): unknown => valueAt(this.form, id) ?? undefined;
 
-  getError = (id: string): string | string[] | undefined => {
-    if (!this.error) return undefined;
-
-    const normalizedPath = this.normalizeJsonPath(id);
-
-    const nodes = JSONPath({
-      path: normalizedPath,
-      json: this.form,
-      resultType: "all",
-    });
-
-    if (nodes.length === 0) return undefined;
-
-    const path = nodes[0].path as string;
-    const pathParts = path
-      .slice(2)
-      .split(/[\.\[\]]/)
-      .filter(Boolean);
-
-    let errorPath = "$.properties";
-
-    for (let i = 0; i < pathParts.length; i++) {
-      const part = pathParts[i];
-      const isArrayIndex = part.match(/^\d+$/);
-      const isLast = i === pathParts.length - 1;
-      const nextIsArrayIndex = i < pathParts.length - 1 && pathParts[i + 1]?.match(/^\d+$/);
-
-      if (isArrayIndex) {
-        errorPath += `.items[${part}]`;
-        if (isLast) errorPath += ".errors";
-        else errorPath += ".properties";
-      } else {
-        errorPath += `.${part}`;
-        if (isLast) errorPath += ".errors";
-        else if (!nextIsArrayIndex) errorPath += ".properties";
-      }
-    }
-
-    return JSONPath({
-      path: errorPath,
-      json: this.error,
-      wrap: false,
-    });
-  };
+  getError = (id: string): string[] | undefined => errorAt(this.error, id);
 
   onChange = (id: string, value: unknown): void => {
-    const tokens = id.match(/[^.\[\]]+/g) ?? [];
-    const leaf = tokens.pop();
-    if (leaf === undefined) return;
+    const change = assignAt(this.form, id, value);
+    if (!change) return;
 
-    let parent: unknown = this.form;
-    for (const token of tokens) {
-      if (parent == null || typeof parent !== "object") return;
-      parent = (parent as Record<string, unknown>)[token];
-    }
-    if (parent == null || typeof parent !== "object") return;
-
-    const previousValue = (parent as Record<string, unknown>)[leaf];
-    (parent as Record<string, unknown>)[leaf] = value;
-    this.afterChange(id, value, previousValue);
-
+    this.afterChange(id, value, change.previousValue);
     this.clearErrorIfSaved();
   };
 
@@ -191,12 +134,5 @@ export abstract class BaseFormStore<T extends object = object> extends BaseStore
 
   protected clearErrorIfSaved(): void {
     if (this.error && !this.hasUnsavedChanges) this.error = undefined;
-  }
-
-  private normalizeJsonPath(id: string): string {
-    if (id.startsWith("$")) return id;
-    if (id.startsWith("[")) return `$${id}`;
-    if (id.startsWith(".")) return `$${id}`;
-    return `$.${id}`;
   }
 }

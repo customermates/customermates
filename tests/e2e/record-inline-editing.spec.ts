@@ -8,6 +8,7 @@ import { expect, test, collectPageErrors, desktopOnly } from "./fixtures";
 import { postOk } from "./api";
 import { openItemMenu } from "./item-actions";
 import { openSidebar } from "./sidebar";
+import { chooseTopBarAction } from "./top-bar";
 import {
   openRecordDetails,
   openRecordLink,
@@ -673,7 +674,7 @@ test("board columns keep a one-line header, one fixed width and collapse into st
   });
   await page.reload();
   await expect(page.locator("#records-add")).toBeEnabled();
-  await page.getByRole("button", { name: "Appearance", exact: true }).click();
+  await chooseTopBarAction(page, "Appearance");
   await page.locator("#records-layout-board").click();
   await page.getByRole("combobox", { name: "Group By", exact: true }).click();
   await page.getByRole("option", { name: "Stage", exact: true }).click();
@@ -738,7 +739,7 @@ test("edits built-in assignees across table, card, phone and pinned detail contr
   for (const [mode, width] of [["row", 1280], ["card", 1280], ["row", 390]] as const) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(pagePath(page, `/records/${typeId}?viewMode=${mode}${mode === "card" ? `&groupBy=${choice.id}` : ""}`));
-    await page.getByRole("button", { name: "Appearance", exact: true }).click();
+    await chooseTopBarAction(page, "Appearance");
     await page.getByRole("checkbox", { name: "Assigned to", exact: true }).check();
     if (width < 768) await page.locator('[data-slot="drawer-close"]').click();
     else await page.keyboard.press("Escape");
@@ -800,7 +801,7 @@ test("edits built-in assignees across table, card, phone and pinned detail contr
   await openSidebar(page);
   await page.locator(`[id="nav-records:${typeId}"]`).click();
   await expect(page).toHaveURL(anyWorkspaceUrlPattern(`/records/${typeId}(\\?|$)`));
-  await page.getByRole("button", { name: "Appearance", exact: true }).click();
+  await chooseTopBarAction(page, "Appearance");
   await page.getByRole("checkbox", { name: "Assigned to", exact: true }).check();
   await page.locator('[data-slot="drawer-close"]').click();
   const conflictItem = page.locator(`[data-row-id="${recordId}"], [data-item-id="${recordId}"]`).first();
@@ -899,7 +900,7 @@ test("edits formatted notes inline with the shared editor in rows, cards and pho
   for (const [mode, width] of [["row", 1280], ["card", 1280], ["row", 390]] as const) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(pagePath(page, `/records/${typeId}?viewMode=${mode}${mode === "card" ? `&groupBy=${choice.id}` : ""}`));
-    await page.getByRole("button", { name: "Appearance", exact: true }).click();
+    await chooseTopBarAction(page, "Appearance");
     await page.getByRole("checkbox", { name: "Notes", exact: true }).check();
     if (width < 768) await page.locator('[data-slot="drawer-close"]').click();
     else await page.keyboard.press("Escape");

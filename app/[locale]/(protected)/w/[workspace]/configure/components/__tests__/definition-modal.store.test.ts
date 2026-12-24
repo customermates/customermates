@@ -8,6 +8,7 @@ vi.mock("../../../records/actions", () => ({
   applyRecordConfigurationAction: vi.fn(),
   previewRecordConfigurationAction: vi.fn(),
 }));
+import { AttributeColumnStore } from "../attribute-column.store";
 import { FieldModalStore } from "../field-modal.store";
 import { applyRecordConfigurationAction, previewRecordConfigurationAction } from "../../../records/actions";
 import { TypeModalStore } from "../type-modal.store";
@@ -387,9 +388,14 @@ describe("field decimal display formatting", () => {
 });
 
 describe("configuration form validation feedback", () => {
-  it.each(["-1", "31", "1.5", "invalid"])(
-    "retains invalid precision %s without sending it or reporting an application failure",
-    async (precision) => {
+  it.each([
+    ["-1", "Common.limits.numberTooSmall"],
+    ["31", "Common.limits.numberTooLarge"],
+    ["1.5", "Common.limits.wholeNumber"],
+    ["invalid", "Common.errors.mustNotBeBlank"],
+  ])(
+    "retains invalid precision %s and says so at its field without sending it or reporting an application failure",
+    async (precision, words) => {
       vi.mocked(previewRecordConfigurationAction).mockClear();
       vi.mocked(applyRecordConfigurationAction).mockClear();
       vi.mocked(toastZodErrorTree).mockClear();
@@ -404,11 +410,189 @@ describe("configuration form validation feedback", () => {
       expect(store.isOpen).toBe(true);
       expect(store.isLoading).toBe(false);
       expect(store.preview).toBeNull();
+      expect(store.getError("decimalPlaces")).toEqual([words]);
       expect(toastZodErrorTree).toHaveBeenCalledOnce();
       expect(previewRecordConfigurationAction).not.toHaveBeenCalled();
       expect(applyRecordConfigurationAction).not.toHaveBeenCalled();
+      store.onChange("decimalPlaces", "2");
+      expect(store.error).toBeUndefined();
     },
   );
+
+  const tooLong = "a".repeat(201);
+  function newField(valueType = "number") {
+    vi.mocked(previewRecordConfigurationAction).mockClear();
+    const store = new FieldModalStore(root, createCrmPreset(company), vi.fn());
+    store.edit(store.model, id("organization"), null);
+    store.onChange("label", "Seats");
+    store.onChange("valueType", valueType);
+    return store;
+  }
+
+  it("says at the name of a field that it is too long", async () => {
+    const store = newField();
+    store.onChange("label", tooLong);
+    await store.onSubmit();
+    expect(store.getError("label")).toEqual(["Common.limits.textTooLong"]);
+    expect(previewRecordConfigurationAction).not.toHaveBeenCalled();
+  });
+
+  it("says at the choice that it has no name", async () => {
+    const store = newField("select");
+    store.addOption();
+    store.addOption();
+    store.onChange("choices.options.0.label", "Open");
+    await store.onSubmit();
+    expect(store.getError("choices.options.0.label")).toBeUndefined();
+    expect(store.getError("choices.options.1.label")).toEqual(["Common.errors.mustNotBeBlank"]);
+    expect(previewRecordConfigurationAction).not.toHaveBeenCalled();
+  });
+
+  it("says at the cell of a choice that it takes a number", async () => {
+    const store = newField("select");
+    store.addAttributeColumn("code", "text");
+    store.addAttributeColumn("rank", "number");
+    store.addOption();
+    store.onChange("choices.options.0.label", "Open");
+    const cell = `choices.options.0.cells.${store.form.choices.columns[1].id}`;
+    store.onChange(cell, "third");
+    await store.onSubmit();
+    expect(store.getError(cell)).toEqual(["Common.errors.recordNumberInvalid"]);
+    store.onChange(cell, "3,5");
+    expect(store.error).toBeUndefined();
+    expect(previewRecordConfigurationAction).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { mistake: "without a name", label: "", rank: "3" },
+    { mistake: "with a wrong number", label: "Open", rank: "third" },
+  ])("drops the words at a choice $mistake together with the choice", async ({ label, rank }) => {
+    const store = newField("select");
+    store.addAttributeColumn("rank", "number");
+    store.addOption();
+    store.addOption();
+    store.onChange("choices.options.0.label", label);
+    store.onChange(`choices.options.0.cells.${store.form.choices.columns[0].id}`, rank);
+    store.onChange("choices.options.1.label", "Qualified");
+    await store.onSubmit();
+    expect(store.error).toBeDefined();
+    store.removeOption(store.form.choices.options[0].id);
+    expect(store.error).toBeUndefined();
+    expect(previewRecordConfigurationAction).not.toHaveBeenCalled();
+  });
+
+  it("keeps the words at every field that is still wrong while another one is corrected", async () => {
+    const store = newField("select");
+    store.onChange("label", tooLong);
+    store.addOption();
+    await store.onSubmit();
+    expect(store.getError("choices.options.0.label")).toEqual(["Common.errors.mustNotBeBlank"]);
+    vi.mocked(toastZodErrorTree).mockClear();
+    store.onChange("choices.options.0.label", "Open");
+    expect(store.getError("choices.options.0.label")).toBeUndefined();
+    expect(store.getError("label")).toEqual(["Common.limits.textTooLong"]);
+    store.onChange("label", "Stage");
+    expect(store.error).toBeUndefined();
+    expect(toastZodErrorTree).not.toHaveBeenCalled();
+  });
+
+  it("drops the words at a field that takes over the value saved elsewhere", async () => {
+    const model = createCrmPreset(company);
+    const stage = recordInvariant(model.fields.find((field) => field.id === id("deal.stage")));
+    const store = new FieldModalStore(root, model, vi.fn());
+    store.edit(model, stage.typeId, stage);
+    store.onChange("label", tooLong);
+    await store.onSubmit();
+    expect(store.getError("label")).toEqual(["Common.limits.textTooLong"]);
+    store.rebaseDraft({
+      ...model,
+      revision: model.revision + 1,
+      fields: model.fields.map((field) => (field.id === stage.id ? { ...field, label: "Phase" } : field)),
+    });
+    expect(store.getError("label")).toEqual(["Common.limits.textTooLong"]);
+    store.resolveConflicts("latest");
+    expect(store.form.label).toBe("Phase");
+    expect(store.error).toBeUndefined();
+  });
+
+  it("says at the default value that it takes a number", async () => {
+    const store = newField();
+    store.onChange("hasDefaultValue", true);
+    store.onChange("defaultValue", "twelve");
+    await store.onSubmit();
+    expect(store.getError("defaultValue")).toEqual(["Common.errors.recordNumberInvalid"]);
+    store.onChange("defaultValue", "12");
+    expect(store.error).toBeUndefined();
+    expect(previewRecordConfigurationAction).not.toHaveBeenCalled();
+  });
+
+  it("says at the value of the trigger that it takes a number", async () => {
+    const store = newField();
+    const model = store.model;
+    const amount = recordInvariant(model.fields.find((field) => field.id === id("service.amount")));
+    store.edit(model, amount.typeId, null);
+    store.onChange("label", "Amount when changed");
+    store.chooseSource("formula");
+    store.onChange("expression", { kind: "field", fieldId: amount.id });
+    store.onChange("updates", "whenChanged");
+    store.onChange("triggerFieldId", amount.id);
+    store.onChange("triggerValue", "twelve");
+    await store.onSubmit();
+    expect(store.getError("triggerValue")).toEqual(["Common.errors.recordNumberInvalid"]);
+    expect(previewRecordConfigurationAction).not.toHaveBeenCalled();
+  });
+
+  it.each([null, "deal"])("says at both names of a list that they are too long, below %s", async (parent) => {
+    vi.mocked(previewRecordConfigurationAction).mockClear();
+    const model = createCrmPreset(company);
+    const store = new TypeModalStore(root, model, vi.fn());
+    if (parent) store.editSublist(model, id(parent));
+    else store.edit(model, null);
+    store.onChange("name", tooLong);
+    store.onChange("pluralName", tooLong);
+    await store.onSubmit();
+    expect(store.getError("name")).toEqual(["Common.limits.textTooLong"]);
+    expect(store.getError("pluralName")).toEqual(["Common.limits.textTooLong"]);
+    expect(previewRecordConfigurationAction).not.toHaveBeenCalled();
+  });
+
+  it("says at the name of a relationship that it is too long", async () => {
+    vi.mocked(previewRecordConfigurationAction).mockClear();
+    const model = createCrmPreset(company);
+    const store = new RelationshipModalStore(root, model, vi.fn());
+    store.edit(model, id("deal"), undefined, id("service"));
+    store.onChange("sourceLabel", "Offered services");
+    store.onChange("targetLabel", tooLong);
+    await store.onSubmit();
+    expect(store.getError("sourceLabel")).toBeUndefined();
+    expect(store.getError("targetLabel")).toEqual(["Common.limits.textTooLong"]);
+    expect(previewRecordConfigurationAction).not.toHaveBeenCalled();
+  });
+
+  it("says at the name of a column through linked records that it is too long", async () => {
+    vi.mocked(previewRecordConfigurationAction).mockClear();
+    const model = createCrmPreset(company);
+    const relation = recordInvariant(model.relationships.find((relation) => relation.sourceTypeId === id("deal")));
+    const store = new RelationshipModalStore(root, model, vi.fn());
+    store.edit(model, id("deal"));
+    store.onChange("mode", "path");
+    store.onChange("path", [{ relationId: relation.id, direction: "outgoing" }]);
+    store.onChange("sourceLabel", tooLong);
+    await store.onSubmit();
+    expect(store.getError("sourceLabel")).toEqual(["Common.limits.textTooLong"]);
+    expect(previewRecordConfigurationAction).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["", "Common.errors.mustNotBeBlank"],
+    ["a".repeat(65), "Common.limits.textTooLong"],
+  ])("says at the name of an option column what is wrong with %j", (key, words) => {
+    const column = new AttributeColumnStore(newField("select"));
+    column.start();
+    column.onChange("key", key);
+    expect(column.submit()).toBe(false);
+    expect(column.getError("key")).toEqual([words]);
+  });
 });
 
 describe("required configuration names", () => {

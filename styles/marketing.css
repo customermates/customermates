@@ -345,6 +345,13 @@ button.mk-chip:hover,
   transform: translateY(-1px);
 }
 
+.mk-chip[aria-pressed="true"],
+button.mk-chip[aria-pressed="true"]:hover {
+  color: var(--background);
+  background: var(--foreground);
+  box-shadow: none;
+}
+
 .mk-icon-tile {
   display: grid;
   place-items: center;

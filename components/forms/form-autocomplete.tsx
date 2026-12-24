@@ -18,7 +18,9 @@ import { FormLabel } from "./form-label";
 import { FormControlRow } from "./form-control-row";
 import { cn } from "@/core/utils/cn";
 
+import { fieldDescribedBy } from "./field-ids";
 import { useAppForm } from "./form-context";
+import { FormFieldNotes } from "./form-field-notes";
 import { useFormFieldErrors, useResolvedFieldLabel } from "./use-form-field";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { SelectionOptionsSkeleton, SelectionValueSkeleton } from "./selection-loading";
@@ -127,7 +129,7 @@ export const FormAutocomplete = observer(
     const raw = controlledValue ?? (store?.getValue(id) as string | string[] | undefined);
     const selectedKeys = (raw === undefined ? [] : Array.isArray(raw) ? raw : [raw]).filter(Boolean);
 
-    const { hasError } = useFormFieldErrors(id);
+    const { hasError, message } = useFormFieldErrors(id);
     const isDisabled = Boolean(disabled) || Boolean(store?.isLoading);
     const isReadOnly = !isDisabled && (Boolean(readOnly) || Boolean(store?.isReadOnly));
     const canEdit = !isReadOnly && !isDisabled;
@@ -406,6 +408,8 @@ export const FormAutocomplete = observer(
         <CommandInput
           ref={searchInputRef}
           autoFocus
+          aria-describedby={inline ? fieldDescribedBy(domId, message) : undefined}
+          aria-invalid={(inline && hasError) || undefined}
           disabled={isCreating}
           placeholder={t("Common.table.search")}
           value={input}
@@ -478,7 +482,15 @@ export const FormAutocomplete = observer(
       </Command>
     );
 
-    if (inline) return <div data-inline-autocomplete="">{commandPanel}</div>;
+    if (inline) {
+      return (
+        <div data-inline-autocomplete="">
+          {commandPanel}
+
+          <FormFieldNotes inset domId={domId} error={message} />
+        </div>
+      );
+    }
 
     return (
       <div className={cn("space-y-1.5", containerClassName)}>
@@ -499,6 +511,7 @@ export const FormAutocomplete = observer(
             <Button asChild className={fieldClassName} variant="field">
               <div
                 aria-busy={isOptionsLoading || undefined}
+                aria-describedby={fieldDescribedBy(domId, message)}
                 aria-label={resolvedLabel ? undefined : (ariaLabel ?? resolvedPlaceholder)}
                 aria-labelledby={resolvedLabel ? labelId : undefined}
                 data-field-state="read-only"
@@ -515,6 +528,7 @@ export const FormAutocomplete = observer(
               <PopoverTrigger asChild>
                 <Button
                   aria-busy={isOptionsLoading || undefined}
+                  aria-describedby={fieldDescribedBy(domId, message)}
                   aria-expanded={popoverOpen}
                   aria-invalid={hasError}
                   aria-label={resolvedLabel ? undefined : (ariaLabel ?? resolvedPlaceholder)}
@@ -546,6 +560,8 @@ export const FormAutocomplete = observer(
             </Popover>
           )}
         </FormControlRow>
+
+        <FormFieldNotes domId={domId} error={message} />
       </div>
     );
   },

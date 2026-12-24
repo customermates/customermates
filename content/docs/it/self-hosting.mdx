@@ -118,6 +118,7 @@ Se i client devono raggiungere la porta dell’app senza proxy, imposta `APP_BIN
 - Non ci sono limiti per visitatore.
 - Gli accessi falliti sono limitati solo per account: dopo 10 tentativi falliti in 15 minuti l’account rifiuta l’accesso finché l’intervallo non è passato. Chi prova una stessa password su molti account non viene rallentato.
 - I limiti per modulo, link e webhook continuano a valere.
+- Le segnalazioni di errore dei browser hanno un limite comune: il log dell’app ne registra al massimo 30 al minuto da tutti i visitatori insieme.
 
 Senza `TRUSTED_PROXY_HOPS=0`, un client che raggiunge direttamente la porta può inviare qualsiasi indirizzo inoltrato e scegliersi così il proprio limite.
 

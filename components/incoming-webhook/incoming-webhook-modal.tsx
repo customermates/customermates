@@ -87,7 +87,7 @@ export const IncomingWebhookModal = observer(() => {
 
               <div className="flex flex-col gap-2" id="incoming-webhook-rows">
                 {form.rows.map((_, index) => (
-                  <div key={index} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-end gap-2">
+                  <div key={index} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-start gap-2">
                     <FormInput
                       id={`rows[${index}].path`}
                       inputId={`incoming-webhook-path-${index}`}
@@ -103,6 +103,7 @@ export const IncomingWebhookModal = observer(() => {
                     />
 
                     <IconButton
+                      className="mt-5.5 h-9"
                       disabled={form.rows.length === 1 || store.isDisabled}
                       icon={X}
                       label={t("IncomingWebhooks.removeRow")}
@@ -184,19 +185,16 @@ export const IncomingWebhookModal = observer(() => {
             </section>
 
             <section className="flex flex-col gap-3" id="incoming-webhook-sample">
-              <h3 className="text-sm font-semibold">{t("IncomingWebhooks.sample")}</h3>
+              <h3 className="text-sm font-semibold">{t("IncomingWebhooks.trial")}</h3>
 
               <FormTextarea
-                aria-invalid={store.sampleInvalid}
                 className="font-mono text-xs"
+                error={store.sampleInvalid ? t("IncomingWebhooks.sampleInvalid") : undefined}
                 id="sample"
                 inputId="incoming-webhook-sample-input"
+                label={t("IncomingWebhooks.sample")}
                 rows={6}
               />
-
-              {store.sampleInvalid ? (
-                <p className="text-xs text-destructive">{t("IncomingWebhooks.sampleInvalid")}</p>
-              ) : null}
 
               <div>
                 <Button

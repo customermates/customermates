@@ -99,6 +99,47 @@ test("Reported-by lines put the change under Security with its reporter", () => 
   );
 });
 
+test("a merge from a security advisory's private fork is a fix under Security, with or without its title", () => {
+  const merge = (body, files = code) => classify({ subject: "Merge commit from fork", body, files });
+  assert.equal(merge("").level, "patch");
+  assert.equal(merge("feat(auth): add a second check").level, "patch");
+  assert.equal(merge("chore(deps): bump next").release, true);
+  assert.equal(merge("cause: the route trusted the id").summary, merge("").summary);
+  assert.equal(merge("", ["content/docs/en/self-hosting.mdx"]).release, true);
+  assert.equal(merge("fix(api)!: drop the old token format").level, "major");
+  assert.equal(merge("fix(api): rename a field\n\nBREAKING CHANGE: field renamed").level, "major");
+  assert.equal(classify({ subject: "Merge branch 'main' into fork", files: code }).release, false);
+  const plan = planRelease({
+    previousTag: "v1.8.0",
+    fallbackVersion: "1.1.1",
+    repository: "customermates/customermates",
+    commits: [
+      { subject: "Merge commit from fork", files: code },
+      { subject: "Merge commit from fork", body: "Advisory fix 1", files: code },
+      { subject: "Merge commit from fork", body: "fix(webhooks): check list access (#1)\n\nReported-by: @carfeii" },
+      { subject: "fix(ui): align the drawer (#393)", files: ["components/drawer.tsx"] },
+    ],
+  });
+  assert.equal(plan.tag, "v1.8.1");
+  assert.equal(
+    plan.notes,
+    [
+      "## Security",
+      "",
+      "- fix a vulnerability, see the security advisories of this repository",
+      "- fix a vulnerability, see the security advisories of this repository",
+      "- check list access. Reported by @carfeii.",
+      "",
+      "## Fixes",
+      "",
+      "- align the drawer (#393)",
+      "",
+      "**Full changelog:** https://github.com/customermates/customermates/compare/v1.8.0...v1.8.1",
+      "",
+    ].join("\n"),
+  );
+});
+
 test("an image built from a main push carries the version its release gives the commit, not package.json", () => {
   const release = planRelease({
     previousTag: "v1.1.1",

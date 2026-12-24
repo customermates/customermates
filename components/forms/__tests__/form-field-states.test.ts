@@ -4,7 +4,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const form = vi.hoisted(() => ({ errors: {} as Record<string, string[]>, isReadOnly: false }));
+const form = vi.hoisted(() => ({ isReadOnly: false }));
 
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string) => key,
@@ -12,7 +12,7 @@ vi.mock("next-intl", () => ({
 
 vi.mock("../form-context", () => ({
   useAppForm: () => ({
-    getError: (key: string) => form.errors[key],
+    getError: () => undefined,
     getValue: (key: string) => (key === "permission" ? true : key === "readAccess" ? "all" : undefined),
     isLoading: false,
     isReadOnly: form.isReadOnly,
@@ -21,72 +21,13 @@ vi.mock("../form-context", () => ({
 }));
 
 import { FormCheckbox } from "../form-checkbox";
-import { FormInput } from "../form-input";
 import { FormRadioGroup } from "../form-radio-group";
-import { FormSelect } from "../form-select";
 
 const render = (component: unknown, props: Record<string, unknown>) =>
   renderToStaticMarkup(createElement(component as ComponentType<Record<string, unknown>>, props) as ReactElement);
 
-const CONTROLS = [
-  {
-    name: "FormInput",
-    markup: (props: Record<string, unknown>) =>
-      render(FormInput, {
-        id: "label",
-        inputId: "side-label",
-        label: "Label",
-        description: "Shown on deals",
-        ...props,
-      }),
-    control: /<input[^>]*>/,
-  },
-  {
-    name: "FormSelect",
-    markup: (props: Record<string, unknown>) =>
-      render(FormSelect, {
-        id: "label",
-        inputId: "side-label",
-        label: "Label",
-        description: "Shown on deals",
-        items: [],
-        ...props,
-      }),
-    control: /<button[^>]*role="combobox"[^>]*>/,
-  },
-];
-
 beforeEach(() => {
-  form.errors = {};
   form.isReadOnly = false;
-});
-
-describe("inline field error messages", () => {
-  it.each(CONTROLS)("$name shows the field's message in place of its description when asked", ({ markup, control }) => {
-    form.errors = { label: ["Enter a label."] };
-    const html = markup({ showErrorMessage: true });
-
-    expect(html).toContain('<p class="text-xs text-destructive" id="side-label-error" role="alert">Enter a label.</p>');
-    expect(html).not.toContain("Shown on deals");
-    expect(control.exec(html)?.[0]).toContain('aria-describedby="side-label-error"');
-    expect(control.exec(html)?.[0]).toContain('aria-invalid="true"');
-  });
-
-  it.each(CONTROLS)("$name keeps errors out of the text unless asked", ({ markup, control }) => {
-    form.errors = { label: ["Enter a label."] };
-    const html = markup({});
-
-    expect(html).not.toContain("Enter a label.");
-    expect(control.exec(html)?.[0]).not.toContain("aria-describedby");
-    expect(control.exec(html)?.[0]).toContain('aria-invalid="true"');
-  });
-
-  it.each(CONTROLS)("$name shows its description while the field is valid", ({ markup }) => {
-    const html = markup({ showErrorMessage: true });
-
-    expect(html).toContain("Shown on deals");
-    expect(html).not.toContain('role="alert"');
-  });
 });
 
 describe("locked choice controls", () => {

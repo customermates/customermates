@@ -15,6 +15,7 @@ type Transfer = {
 const form = vi.hoisted(() => ({
   value: undefined as unknown,
   disabled: false,
+  errors: undefined as string[] | undefined,
   changes: [] as unknown[],
 }));
 const uploads = vi.hoisted(() => ({
@@ -42,7 +43,7 @@ vi.mock("next-intl", () => ({
 vi.mock("@/components/forms/form-context", () => ({
   useAppForm: () => ({
     getValue: () => form.value,
-    getError: () => undefined,
+    getError: () => form.errors,
     get isDisabled() {
       return form.disabled;
     },
@@ -210,6 +211,7 @@ function render(
     files?: RecordFileSummary[];
     label?: string | null;
     members?: Array<{ id: string; firstName: string; lastName: string; avatarUrl: null }>;
+    flush?: boolean;
   } = {},
 ) {
   const host = document.createElement("div");
@@ -225,6 +227,7 @@ function render(
           label: options.label ?? null,
           files: options.files ?? [SAVED],
           members: options.members ?? [],
+          flush: options.flush,
         }),
       ),
     );
@@ -266,6 +269,7 @@ beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   form.value = ["saved-file"];
   form.disabled = false;
+  form.errors = undefined;
   form.changes.length = 0;
   uploads.started.length = 0;
   uploads.refusal = null;
@@ -515,6 +519,19 @@ describe("RecordFileInput", () => {
     expect(view.host.querySelector("[data-record-file-drop-overlay]")).toBeNull();
     expect(uploads.started.map((upload) => upload.file.name)).toEqual(["dropped.md"]);
     expect(view.row("dropped.md")?.querySelector("[data-file-badge]")?.textContent).toBe("MD");
+  });
+
+  it("says below the files what is wrong, with space at the sides where the field has no frame", () => {
+    form.errors = ["Add a file."];
+    const framed = render();
+    const flush = render({ flush: true });
+    const words = (host: HTMLElement) => host.querySelector<HTMLElement>('[role="alert"]');
+
+    expect(words(framed.host)?.textContent).toBe("Add a file.");
+    expect(framed.addRow()?.getAttribute("aria-describedby")).toBe(words(framed.host)?.id);
+    expect(framed.addRow()?.dataset.invalid).toBe("true");
+    expect(words(framed.host)?.closest(".px-3")).toBeNull();
+    expect(words(flush.host)?.closest(".px-3")).not.toBeNull();
   });
 
   it("edits a file field that holds several files with the file editor, not as lines of text", () => {

@@ -29,7 +29,7 @@ import { recordChannelsEnabled } from "@/features/records/record-channels";
 import { RecordScalarSchema } from "@/features/records/record-model.schema";
 import { recordFieldErrors, recordValuesErrorTree } from "@/features/records/record-mutation-failure";
 import { mutateRecordAction, getRecordEditorAction } from "../../actions";
-import { recordValueIssueMessage } from "./record-field-value-editor";
+import { recordValueIssueMessage } from "./record-value-issue-message";
 
 export type RecordDraft = {
   id: string | undefined;

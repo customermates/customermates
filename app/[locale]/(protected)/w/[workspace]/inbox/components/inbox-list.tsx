@@ -24,7 +24,8 @@ import { DataViewToolbar } from "@/components/data-view/data-view-toolbar";
 import { DataViewPagination } from "@/components/data-view/header/pagination";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useSetTopBarActions } from "@/app/components/topbar-actions-context";
-import { TopBarActionButtons, TopBarPrimaryButton } from "@/components/shared/top-bar-action-buttons";
+import { TopBarPrimaryButton } from "@/components/shared/top-bar-action-buttons";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { PageState } from "@/components/page-state/page-state";
 import { resolveDataViewPageState, type DataViewPageState } from "@/components/data-view/data-view-state";
 
@@ -82,63 +83,64 @@ const InboxListContent = observer(({ canConnect, threads, selectedThreadId, lock
         request,
         total: pagination?.total,
       });
-  const topBarNode = useMemo(
-    () =>
-      locked ? null : (
-        <div className="flex items-center gap-1">
-          <DataViewToolbar
-            searchLabel={t("Common.filters.searchFields.inbox")}
-            showDisplayOptions={false}
-            store={messagingThreadsStore}
+  const channelsInMenu = useIsMobile() && draftCount > 0;
+  const topBarNode = useMemo(() => {
+    if (locked) return null;
+    const channels = {
+      count: channelsNeedingAction,
+      href: settingsHref("connections"),
+      icon: Cable,
+      label: t("ConnectedAccountsCard.title"),
+    };
+
+    return (
+      <div className="flex items-center gap-1">
+        <DataViewToolbar
+          actions={[
+            ...(canUpdate
+              ? [
+                  {
+                    id: "refresh",
+                    icon: RefreshCw,
+                    label: t("Common.actions.refresh"),
+                    busy: isRefreshing,
+                    onClick: () => messagingThreadsStore.refreshInbox(),
+                  },
+                ]
+              : []),
+            ...(canConnect && channelsInMenu ? [{ id: "channels", ...channels }] : []),
+          ]}
+          searchLabel={t("Common.filters.searchFields.inbox")}
+          showDisplayOptions={false}
+          store={messagingThreadsStore}
+        />
+
+        {draftCount > 0 && (
+          <TopBarPrimaryButton
+            anchorId="inbox-review-drafts"
+            count={draftCount}
+            icon={GalleryHorizontalEnd}
+            label={t("Inbox.draftReview.title")}
+            variant="secondary"
+            onClick={draftReviewStore.open}
           />
+        )}
 
-          {canUpdate && (
-            <TopBarActionButtons
-              actions={[
-                {
-                  id: "refresh",
-                  icon: RefreshCw,
-                  label: t("Common.actions.refresh"),
-                  busy: isRefreshing,
-                  onClick: () => messagingThreadsStore.refreshInbox(),
-                },
-              ]}
-            />
-          )}
-
-          {draftCount > 0 && (
-            <TopBarPrimaryButton
-              anchorId="inbox-review-drafts"
-              count={draftCount}
-              icon={GalleryHorizontalEnd}
-              label={t("Inbox.draftReview.title")}
-              variant="secondary"
-              onClick={draftReviewStore.open}
-            />
-          )}
-
-          {canConnect && (
-            <TopBarPrimaryButton
-              count={channelsNeedingAction}
-              href={settingsHref("connections")}
-              icon={Cable}
-              label={t("ConnectedAccountsCard.title")}
-            />
-          )}
-        </div>
-      ),
-    [
-      isRefreshing,
-      messagingThreadsStore,
-      t,
-      channelsNeedingAction,
-      canConnect,
-      canUpdate,
-      locked,
-      draftCount,
-      draftReviewStore,
-    ],
-  );
+        {canConnect && !channelsInMenu && <TopBarPrimaryButton {...channels} />}
+      </div>
+    );
+  }, [
+    isRefreshing,
+    messagingThreadsStore,
+    t,
+    channelsInMenu,
+    channelsNeedingAction,
+    canConnect,
+    canUpdate,
+    locked,
+    draftCount,
+    draftReviewStore,
+  ]);
   useSetTopBarActions(topBarNode);
 
   function selectThread(threadId: string) {

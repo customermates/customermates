@@ -81,7 +81,7 @@ export const FOLLOW_UP_CSS = `
 .hfu-action { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 999px; color: var(--foreground);
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 14%, transparent); }
 .hfu-action[data-kind="send"] { width: 2.75rem; height: 2.75rem; color: var(--background); background: var(--foreground); box-shadow: none; }
-.hfu-action[data-kind="delete"] { color: var(--destructive); box-shadow: none; }
+.hfu-action[data-kind="delete"] { color: var(--destructive-soft-foreground); box-shadow: none; }
 .hfu-hint { margin-top: 0.75rem; text-align: center; font-size: 0.6875rem; line-height: 1rem; color: var(--muted-foreground); }
 .hfu-stamp { position: absolute; top: 0.875rem; right: 1rem; z-index: 1; border-radius: 0.5rem; padding: 0.125rem 0.5rem;
   font-size: 0.6875rem; font-weight: 600; color: var(--background); background: var(--foreground); opacity: 0; }

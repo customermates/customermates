@@ -66,6 +66,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --text-color-destructive: var(--destructive-soft-foreground);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
@@ -485,7 +486,9 @@
   --primary-soft-foreground: #0a0a0b;
   /* Labels on a status tint (status/8 to status/12 over the page or a card): every pair reads
      at 5.2:1 or more in light and 8:1 or more in dark. The raw status colors stay for fills,
-     icons on neutral ground and meters. */
+     icons on neutral ground and meters. Red is the one status that is also plain text, so
+     text-destructive takes this value too, for words and for the icons beside them
+     (--text-color-destructive above). */
   --destructive-soft-foreground: #b4151b;
   --success-soft-foreground: #17692f;
   --warning-soft-foreground: #8a4600;
@@ -2379,7 +2382,8 @@ path:focus {
   cursor: pointer;
 }
 
-.homepage-hero-chip[aria-pressed="true"] {
+.homepage-hero-chip[aria-pressed="true"],
+button.homepage-hero-chip[aria-pressed="true"]:hover {
   color: var(--foreground);
   background: var(--card);
   box-shadow: 0 0 0 1.5px var(--foreground);

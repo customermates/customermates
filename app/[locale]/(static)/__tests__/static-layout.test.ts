@@ -85,10 +85,18 @@ describe("StaticLayout rendering", () => {
 });
 
 describe("StaticLayout scripts", () => {
-  it("requests Vercel's insights script only on a Vercel deployment of the cloud app", async () => {
+  it("requests Vercel's insights script on the production deployment of the cloud app", async () => {
     state.env.VERCEL_ENV = "production";
 
     expect(await render()).toContain("/_vercel/insights/script.js");
+  });
+
+  it.each(["preview", "development"])("does not count visits of a %s deployment", async (environment) => {
+    state.env.VERCEL_ENV = environment;
+    const html = await render();
+
+    expect(html).toContain("docs page");
+    expect(html).not.toContain("/_vercel/insights/script.js");
   });
 
   it("does not request the insights script from a cloud build served outside Vercel", async () => {

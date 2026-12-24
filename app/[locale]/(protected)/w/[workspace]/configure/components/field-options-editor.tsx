@@ -430,6 +430,7 @@ export const FieldOptionsEditor = observer(function FieldOptionsEditor({ store }
           </AttributeColumnPopover>
         )
       }
+      open={store.error?.properties?.choices ? true : undefined}
       summary={t("RecordModel.optionCount", { count: store.form.choices.options.length })}
       title={t("RecordModel.options")}
     >

@@ -9,8 +9,10 @@ import { FormLabel } from "./form-label";
 import { FormControlRow } from "./form-control-row";
 import { cn } from "@/core/utils/cn";
 
+import { fieldDescribedBy } from "./field-ids";
+import { FLUSH_CONTROL_CLASS } from "./flush-control";
 import { useAppForm } from "./form-context";
-import { FormFieldError } from "./form-field-error";
+import { FormFieldNotes } from "./form-field-notes";
 import { useFormFieldErrors, useResolvedFieldLabel } from "./use-form-field";
 
 type Props = Omit<ComponentProps<"input">, "value" | "onChange" | "id"> & {
@@ -18,8 +20,8 @@ type Props = Omit<ComponentProps<"input">, "value" | "onChange" | "id"> & {
   inputId?: string;
   label?: string | null;
   description?: ReactNode;
+  error?: string;
   required?: boolean;
-  showErrorMessage?: boolean;
   className?: string;
   containerClassName?: string;
   disabled?: boolean;
@@ -27,6 +29,7 @@ type Props = Omit<ComponentProps<"input">, "value" | "onChange" | "id"> & {
   endContent?: ReactNode;
   labelEndAddon?: ReactNode;
   controlStartAddon?: ReactNode;
+  flush?: boolean;
   onValueChange?: (value: string) => void;
 };
 
@@ -36,8 +39,8 @@ export const FormInput = observer(
     inputId,
     label,
     description,
+    error,
     required,
-    showErrorMessage = false,
     className,
     containerClassName,
     disabled,
@@ -45,24 +48,23 @@ export const FormInput = observer(
     endContent,
     labelEndAddon,
     controlStartAddon,
+    flush = false,
     onValueChange,
     ...props
   }: Props) => {
     const store = useAppForm();
     const resolvedLabel = useResolvedFieldLabel(id, label);
     const value = (store?.getValue(id) as string | number | undefined) ?? "";
-    const { hasError, message } = useFormFieldErrors(id);
+    const { hasError, message } = useFormFieldErrors(id, error);
     const isDisabled = Boolean(disabled || store?.isLoading);
     const isReadOnly = !isDisabled && Boolean(readOnly || store?.isReadOnly);
     const domId = inputId ?? id;
-    const errorId = `${domId}-error`;
-    const errorShown = showErrorMessage && hasError && Boolean(message);
 
     return (
       <div className={cn("space-y-1.5", containerClassName)}>
         {resolvedLabel && (
           <div className="flex items-center gap-1.5">
-            <FormLabel fieldId={id} htmlFor={domId}>
+            <FormLabel htmlFor={domId} invalid={hasError}>
               {resolvedLabel}
 
               {required ? <span className="text-destructive"> *</span> : null}
@@ -74,9 +76,9 @@ export const FormInput = observer(
 
         <FormControlRow startAddon={controlStartAddon}>
           <Input
-            aria-describedby={errorShown ? errorId : undefined}
+            aria-describedby={fieldDescribedBy(domId, message, description)}
             aria-invalid={hasError}
-            className={cn(endContent && "pr-10", className)}
+            className={cn(flush && FLUSH_CONTROL_CLASS, endContent && "pr-10", className)}
             disabled={isDisabled}
             id={domId}
             readOnly={isReadOnly}
@@ -93,9 +95,7 @@ export const FormInput = observer(
           )}
         </FormControlRow>
 
-        {errorShown && <FormFieldError id={errorId}>{message}</FormFieldError>}
-
-        {description && !hasError && <p className="text-xs text-muted-foreground">{description}</p>}
+        <FormFieldNotes domId={domId} error={message} hint={description} inset={flush} />
       </div>
     );
   },

@@ -47,7 +47,7 @@ test("marks invalid values on their field and keeps valid ones", async ({ page, 
   await reference.fill(`REF-${labels.suffix}`);
   await recordDrawer.getByRole("button", { name: "Save", exact: true }).click();
   await expect(site).toHaveAttribute("aria-invalid", "true");
-  await expect(page.getByText("Enter a valid URL.", { exact: true })).toBeVisible();
+  await expect(recordDrawer.getByText("Enter a valid URL.", { exact: true })).toBeVisible();
   await expect(reference).not.toHaveAttribute("aria-invalid", "true");
 
   await site.fill(`https://example.test/${labels.suffix}`);

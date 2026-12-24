@@ -21,6 +21,12 @@ const initialType = () => ({
   color: "secondary" as ChipColor,
   fieldOrder: [] as string[],
 });
+const FORM_IDS: Partial<Record<string, string>> = {
+  label: "name",
+  pluralLabel: "pluralName",
+  description: "description",
+  "relationship.targetLabel": "pluralName",
+};
 export class TypeModalStore extends ModelChangeStore<ReturnType<typeof initialType>> {
   original: RecordType | null = null;
   parentTypeId: string | null = null;
@@ -97,6 +103,10 @@ export class TypeModalStore extends ModelChangeStore<ReturnType<typeof initialTy
   }
   protected override requiredFields() {
     return [{ id: "name" as const, message: this.t("RecordModel.nameRequired") }];
+  }
+  protected override formPath(path: PropertyKey[]): PropertyKey[] {
+    const id = FORM_IDS[path.filter((key) => key !== "type").join(".")];
+    return id ? [id] : [];
   }
   protected projectLatestModel(model: RecordModelView) {
     if (!this.original) return toJS(this.savedState);
