@@ -653,6 +653,34 @@ test.describe("public pages with the keyboard", () => {
       await visitor.close();
     }
   });
+
+  test("a wide table scrolls sideways until the link the keyboard reaches is whole and clear of the fade", async ({
+    browser,
+  }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(publicPath("/blog/customer-acquisition"));
+      const table = page.locator("main table").filter({ hasText: "Cold calling" }).first();
+      const link = table.getByRole("link", { name: "cold calling guide" });
+      await expect(table.locator("xpath=../following-sibling::*[@data-table-scroll-hint]")).toBeAttached();
+      const hidden = () =>
+        link.evaluate((element) => {
+          const { left, right } = element.getBoundingClientRect();
+          const frame = element.closest("table")!.parentElement!;
+          const fade = frame.nextElementSibling?.getBoundingClientRect().left ?? frame.getBoundingClientRect().right;
+          return Math.max(0, frame.getBoundingClientRect().left - left, right - fade);
+        });
+      expect(await hidden()).toBeGreaterThan(0);
+
+      await link.focus();
+      await expect.poll(hidden).toBe(0);
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
 });
 
 test.describe("public page third parties", () => {
