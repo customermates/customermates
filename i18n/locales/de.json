@@ -4283,11 +4283,10 @@
     "wiki": "Wissensdatenbank"
   },
   "NotFoundPage": {
-    "body": "Wir wurden automatisch benachrichtigt, dass diese Seite in den Urlaub gefahren ist. Wir werden sie finden und bald zurückbringen!",
+    "body": "Diese Seite gibt es nicht oder sie wurde verschoben.",
     "ctaLabel": "Zurück zur Startseite",
     "documentTitle": "Seite nicht gefunden | Customermates",
-    "subtitle": "Diese Seite ist ohne uns zu informieren in den Urlaub gefahren",
-    "title": "Huch! Sie haben die Leere betreten"
+    "title": "Seite nicht gefunden"
   },
   "NotificationEmail": {
     "cta": "Customermates öffnen",
@@ -7364,9 +7363,6 @@
     "ErrorCard": {
       "contactSupport": "Bitte versuche es erneut. Wenn das Problem bleibt, wende dich an die Person, die diese Customermates-Instanz betreibt.",
       "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es erneut."
-    },
-    "NotFoundPage": {
-      "body": "Diese Seite gibt es nicht oder sie wurde verschoben. Prüfe die Adresse oder gehe zurück zur Startseite."
     }
   },
   "WorkspaceInvitation": {

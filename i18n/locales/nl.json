@@ -4283,11 +4283,10 @@
     "wiki": "Kennisbank"
   },
   "NotFoundPage": {
-    "body": "We hebben automatisch een melding gekregen dat deze pagina op vakantie is gegaan. We sporen haar op en halen haar snel terug!",
+    "body": "Deze pagina bestaat niet of is verplaatst.",
     "ctaLabel": "Terug naar home",
     "documentTitle": "Pagina niet gevonden | Customermates",
-    "subtitle": "Deze pagina is op vakantie gegaan zonder het ons te vertellen",
-    "title": "Oeps! Je bent in de leegte beland"
+    "title": "Pagina niet gevonden"
   },
   "NotificationEmail": {
     "cta": "Customermates openen",
@@ -7364,9 +7363,6 @@
     "ErrorCard": {
       "contactSupport": "Probeer het opnieuw. Als het probleem blijft, neem dan contact op met de persoon die deze Customermates-instantie beheert.",
       "unexpectedError": "Er is een onverwachte fout opgetreden. Probeer het opnieuw."
-    },
-    "NotFoundPage": {
-      "body": "Deze pagina bestaat niet of is verplaatst. Controleer het adres of ga terug naar de startpagina."
     }
   },
   "WorkspaceInvitation": {

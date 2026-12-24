@@ -29,7 +29,7 @@ export async function NotFoundPageView({ locale, variant = "card" }: Props = {})
         <GridPattern className="z-0" fade="bottom" />
 
         <MarketingContainer className="relative z-10 flex min-h-[70svh] flex-col items-center justify-center py-24 text-center">
-          <p className="text-eyebrow">{t("NotFoundPage.subtitle")}</p>
+          <p className="text-eyebrow">404</p>
 
           <h1 className="text-display mt-5 max-w-3xl">{t("NotFoundPage.title")}</h1>
 
@@ -60,7 +60,7 @@ export async function NotFoundPageView({ locale, variant = "card" }: Props = {})
       <meta content="noindex" name="robots" />
 
       <AppCard className="max-w-md">
-        <CardHeroHeader subtitle={t("NotFoundPage.subtitle")} title={t("NotFoundPage.title")} />
+        <CardHeroHeader subtitle="404" title={t("NotFoundPage.title")} />
 
         <AppCardBody>
           <p className="text-x-sm text-center">{t("NotFoundPage.body")}</p>
