@@ -15,9 +15,10 @@ import type { AutomationRuleRepo } from "./automation-rule.repo";
 import type { AutomationEffect, AutomationEffectOutcome, AutomationTrigger } from "./automation-rule.schema";
 
 import * as ErrorReporter from "@/core/observability/server";
+import { DAY_MS } from "@/core/utils/date";
 
 import { DomainEvent } from "@/features/event/domain-events";
-import { DAY_MS, localDay, shiftDay } from "./automation-date";
+import { localDay, shiftDay } from "./automation-date";
 import { untrustedText } from "@/features/mcp-tools/untrusted-record-content";
 import { automationTimeZone } from "./automation-rule.schema";
 import { renderAutomationAgentPrompt, renderAutomationTemplate } from "./automation-template";

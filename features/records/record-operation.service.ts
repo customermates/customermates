@@ -26,6 +26,7 @@ import { deterministicId } from "./deterministic-id";
 import { RecordJournal } from "./record-journal";
 import { RecordOperationCauseSchema } from "./record-event.schema";
 import { EventViaSchema } from "@/core/types/event-via";
+import { MINUTE_MS } from "@/core/utils/date";
 import { DeletionCursorSchema, RecordDeletionStaging } from "./record-deletion-staging";
 import type { RecordTrashService } from "./record-trash.service";
 import { droppedLinksOf } from "./record-trash.service";
@@ -139,7 +140,7 @@ export class RecordOperationService extends UserAccessor {
           const cursor = CursorSchema.parse(operation.cursor ?? { phase: "source", index: 0 });
           await this.records.updateOperation(operationId, {
             state: "staging",
-            leaseUntil: new Date(Date.now() + 60000),
+            leaseUntil: new Date(Date.now() + MINUTE_MS),
           });
 
           if (cursor.phase === "source") {
@@ -417,7 +418,7 @@ export class RecordOperationService extends UserAccessor {
           await this.records.clearOperationLock(operationId);
           return { done: true };
         },
-        { timeout: 60000, companyId: this.systemCompanyId },
+        { timeout: MINUTE_MS, companyId: this.systemCompanyId },
       );
     } catch (error) {
       if (isBusyDatabaseError(error)) return this.holdLease(operationId);
@@ -435,7 +436,7 @@ export class RecordOperationService extends UserAccessor {
         const operation = await this.records.getOperation(operationId);
         if (!operation || operation.userId !== this.operator.userId) return;
         if (["completed", "cancelled", "failed"].includes(operation.state)) return;
-        await this.records.updateOperation(operationId, { leaseUntil: new Date(Date.now() + 60000) });
+        await this.records.updateOperation(operationId, { leaseUntil: new Date(Date.now() + MINUTE_MS) });
       },
       { companyId: this.systemCompanyId, lockCompany: false },
     ).catch((error: unknown) => {
@@ -529,7 +530,7 @@ export class RecordOperationService extends UserAccessor {
             pass: cursor.pass + 1,
             restoredBeforePass: summary.restoredItemIds.length,
           },
-          leaseUntil: new Date(Date.now() + 60000),
+          leaseUntil: new Date(Date.now() + MINUTE_MS),
         });
         return { done: false };
       }
@@ -550,7 +551,7 @@ export class RecordOperationService extends UserAccessor {
         ...summary,
         blocked: blocker ? [...summary.blocked, blocker] : summary.blocked,
       });
-      await this.records.updateOperation(operation.id, { cursor: next, leaseUntil: new Date(Date.now() + 60000) });
+      await this.records.updateOperation(operation.id, { cursor: next, leaseUntil: new Date(Date.now() + MINUTE_MS) });
       return { done: false };
     }
     const current = cursor.started ? item : await service.prepareSubListRows(item, model, this.records);
@@ -574,7 +575,7 @@ export class RecordOperationService extends UserAccessor {
       state: "staging",
       cursor: finished ? next : { ...cursor, started: true },
       processed: operation.processed + refs.length,
-      leaseUntil: new Date(Date.now() + 60000),
+      leaseUntil: new Date(Date.now() + MINUTE_MS),
     });
     return { done: false };
   }

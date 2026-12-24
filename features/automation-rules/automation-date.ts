@@ -1,12 +1,12 @@
 import { TZDate } from "@date-fns/tz";
 import { addDays, format } from "date-fns";
 
+import { DAY_MS } from "@/core/utils/date";
+
 const CANDIDATE_SLACK_DAYS = 2;
 
 type DateOffset = { days: number; direction: "before" | "after"; atHour: number; timezone: string };
 type DateValue = { kind: "date" | "dateTime"; value: string };
-
-export const DAY_MS = 24 * 60 * 60 * 1000;
 
 export function localDay(instant: Date, timeZone: string): string {
   return format(new TZDate(instant, timeZone), "yyyy-MM-dd");

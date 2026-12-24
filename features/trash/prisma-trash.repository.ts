@@ -12,6 +12,7 @@ import type { RecordTrashItemRepo, TrashItemFilter } from "./record-trash-item.r
 import { Prisma } from "@/generated/prisma";
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
+import { DAY_MS } from "@/core/utils/date";
 import { TRASH_RETENTION_DAYS } from "./trash-retention";
 import { TRASH_ITEM_ALIAS } from "./trash-item-alias";
 import { DroppedViewReferencesSchema, type DroppedViewReferences } from "./trash.schema";
@@ -57,7 +58,7 @@ export class PrismaTrashRepo extends TenantRepository implements TrashRepo, Expi
   async addItemsCompanyWide(companyId: string, items: TrashItemInput[]): Promise<void> {
     if (!items.length) return;
     const deletedAt = new Date();
-    const expiresAt = new Date(deletedAt.getTime() + TRASH_RETENTION_DAYS * 24 * 60 * 60 * 1000);
+    const expiresAt = new Date(deletedAt.getTime() + TRASH_RETENTION_DAYS * DAY_MS);
     await this.prisma.trashItem.createMany({
       data: items.map((item) => ({ ...item, companyId, deletedAt, expiresAt })),
     });

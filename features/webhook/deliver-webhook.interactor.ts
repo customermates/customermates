@@ -2,6 +2,7 @@ import { z } from "zod";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { Enforce } from "@/core/decorators/enforce.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
+import { HOUR_MS } from "@/core/utils/date";
 import type { RecordRecipientReader } from "@/features/records/record-recipient-reader";
 import type { WebhookDeliveryQueueRepo } from "./webhook-delivery-queue.repo";
 import type { WebhookTransportResult, WebhookTransportService } from "./webhook-transport.service";
@@ -121,7 +122,7 @@ export class DeliverWebhookInteractor {
     const retryable = result.statusCode === null || result.statusCode >= 500 || RETRYABLE_4XX.has(result.statusCode);
     const nextAttemptAt =
       !result.success && retryable && claim.attempts < MAX_ATTEMPTS
-        ? new Date(Date.now() + Math.min(3_600_000, FIRST_RETRY_MS * 2 ** (claim.attempts - 1)))
+        ? new Date(Date.now() + Math.min(HOUR_MS, FIRST_RETRY_MS * 2 ** (claim.attempts - 1)))
         : null;
     const settled = await this.queue.finishUnscoped({
       companyId: input.companyId,

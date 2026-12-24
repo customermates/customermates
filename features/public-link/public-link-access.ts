@@ -10,6 +10,7 @@ import { createHash } from "node:crypto";
 import { PermissionService } from "@/core/base/permission.service";
 import { SURFACE } from "@/core/data-view/data-view-keys";
 import { admitAll } from "@/core/network/public-access";
+import { MINUTE_MS } from "@/core/utils/date";
 import { Action, Resource } from "@/generated/prisma";
 
 import { isPublishableSurface } from "./public-link-surface";
@@ -97,7 +98,7 @@ export class PublicLinkAccess {
       charts: charts.map((widget) => ({ key: publicWidgetKey(link.id, widget.id), widget })),
       hidden: result.data.items.length - charts.length,
     };
-    const ttl = this.settings.chartCacheMs ?? 60_000;
+    const ttl = this.settings.chartCacheMs ?? MINUTE_MS;
     if (ttl > 0) {
       this.chartCache.set(link.id, { until: now + ttl, charts: loaded });
       if (this.chartCache.size > 1_000) this.chartCache.delete(this.chartCache.keys().next().value as string);

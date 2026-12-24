@@ -2081,7 +2081,7 @@ const bookingAccessSettings = {
 const publicBookingReadAccess = new PublicBookingAccess(
   getBookingRepo(),
   publicTenant,
-  { perLink: new TokenBucketRateLimiter(300, 60_000), perVisitor: new TokenBucketRateLimiter(60, 60_000) },
+  { perLink: new TokenBucketRateLimiter(300, MINUTE_MS), perVisitor: new TokenBucketRateLimiter(60, MINUTE_MS) },
   () => getEntitlementService(),
   () => getPermissionService(),
   () => getCalendarWriteAccessRepo(),
@@ -3305,6 +3305,7 @@ import { ReadPublicWidgetRecordsInteractor } from "@/features/public-link/read-p
 import { PublicLinkAccess } from "@/features/public-link/public-link-access";
 import { TokenBucketRateLimiter } from "@/core/network/token-bucket-rate-limiter";
 import { PublicTenant } from "@/core/network/public-tenant";
+import { MINUTE_MS } from "@/core/utils/date";
 import { GetPublicLinkSettingsInteractor } from "@/features/public-link/get-public-link-settings.interactor";
 import { SetPublicLinksAllowedInteractor } from "@/features/public-link/set-public-links-allowed.interactor";
 
@@ -3320,8 +3321,8 @@ const publicLinkAccess = new PublicLinkAccess(
   getPublicLinkRepo(),
   publicTenant,
   { invoke: (data) => getGetWidgetsInteractor().invoke(data) },
-  new TokenBucketRateLimiter(120, 60_000),
-  new TokenBucketRateLimiter(60, 60_000),
+  new TokenBucketRateLimiter(120, MINUTE_MS),
+  new TokenBucketRateLimiter(60, MINUTE_MS),
   { authSecret: env.BETTER_AUTH_SECRET },
 );
 

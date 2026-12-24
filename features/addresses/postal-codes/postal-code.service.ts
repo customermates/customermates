@@ -8,6 +8,7 @@ import type { PostalCodeRow, PostalCodeSourceRows } from "./geonames-postal-code
 import type { PostalCodeCountryState, PostalCodeRepo } from "./postal-code.repo";
 
 import { afterCommit } from "@/core/decorators/after-commit";
+import { DAY_MS, HOUR_MS, MINUTE_MS } from "@/core/utils/date";
 import {
   geoNamesPostalCodeRows,
   MAX_ROWS_PER_CODE,
@@ -39,13 +40,10 @@ type PostalCodeLoadOutcome =
 type PostalCodeDownload = (url: URL) => Promise<ProviderFileResult>;
 type PostalCodeDispatch = (countryCode: string) => Promise<void>;
 
-const MINUTE = 60_000;
-const HOUR = 60 * MINUTE;
-const DAY = 24 * HOUR;
-const STALE_CLAIM_MS = 15 * MINUTE;
+const STALE_CLAIM_MS = 15 * MINUTE_MS;
 const UNSETTLED_STATE_TTL_MS = 3_000;
-const REFRESH_AFTER_MS = 90 * DAY;
-const UNAVAILABLE_RETRY_MS = 30 * DAY;
+const REFRESH_AFTER_MS = 90 * DAY_MS;
+const UNAVAILABLE_RETRY_MS = 30 * DAY_MS;
 const MAX_TEXT_BYTES = 96 * 1024 * 1024;
 const MIN_VALID_SHARE = 0.9;
 const MAX_SHRINK = 0.5;
@@ -54,10 +52,10 @@ export function postalCodeLoadDue(state: PostalCodeCountryState | null, version:
   if (!state) return true;
   const since = now.getTime() - state.attemptedAt.getTime();
   if (state.status === "loading") return since > STALE_CLAIM_MS;
-  if (state.status === "failed") return since > Math.min(DAY, HOUR * 2 ** Math.max(0, state.attempts - 1));
+  if (state.status === "failed") return since > Math.min(DAY_MS, HOUR_MS * 2 ** Math.max(0, state.attempts - 1));
   if (state.status === "unavailable") return since > UNAVAILABLE_RETRY_MS;
   const stale = !state.loadedAt || now.getTime() - state.loadedAt.getTime() > REFRESH_AFTER_MS;
-  return (state.version !== version || stale) && since > HOUR;
+  return (state.version !== version || stale) && since > HOUR_MS;
 }
 
 function placeOf(row: PostalCodeRow): PostalCodePlace {

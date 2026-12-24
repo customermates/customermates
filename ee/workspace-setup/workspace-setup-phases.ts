@@ -6,9 +6,11 @@ import type {
   WorkspaceSetupRecord,
 } from "./workspace-setup.schema";
 
+import { MINUTE_MS } from "@/core/utils/date";
+
 import { WORKSPACE_SETUP_PHASES, WORKSPACE_SETUP_PHASE_DEPENDENCIES } from "./workspace-setup.schema";
 
-export const SETUP_PHASE_STALE_MS = 5 * 60 * 1_000;
+export const SETUP_PHASE_STALE_MS = 5 * MINUTE_MS;
 export const SETUP_BUILD_IDLE_MS = SETUP_PHASE_STALE_MS;
 export const SETTLED_SETUP_PHASES: ReadonlySet<StoredSetupPhase["status"]> = new Set([
   "completed",

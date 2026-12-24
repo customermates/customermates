@@ -13,6 +13,7 @@ import {
   getReleaseBackfillClaimInteractor,
   getSweepEmailPresenceInteractor,
 } from "@/core/di";
+import { MINUTE_MS } from "@/core/utils/date";
 import {
   getRetryAfterSeconds,
   isUnipileProviderUnprocessable,
@@ -26,11 +27,11 @@ import type { WorkflowTenant } from "./workflow-tenant";
 import { reportFailure, reportWarning, toWorkflowFailure } from "./capture-failure";
 
 const WORKFLOW_NAME = "backfill-connected-account";
-const READY_POLL_MS = 60_000;
+const READY_POLL_MS = MINUTE_MS;
 const MAX_READY_POLLS = 15;
 const RESWEEP_DELAY_MS = 90_000;
 const BACKFILL_RESWEEPS = 2;
-const FINAL_SWEEP_DELAY_MS = 45 * 60_000;
+const FINAL_SWEEP_DELAY_MS = 45 * MINUTE_MS;
 const CALENDAR_SOURCE = "calendar";
 const PRESENCE_SOURCE = "email presence";
 

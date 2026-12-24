@@ -10,6 +10,8 @@ import type {
   RecordScalar,
 } from "./record-model.schema";
 
+import { DAY_MS } from "@/core/utils/date";
+
 import { recordInstantMicros } from "./record-instant";
 import { currencyFractionDigits } from "./derived-value-format";
 import { recordReferenceKey } from "./record-reference-key";
@@ -225,7 +227,7 @@ function operate(
     const from = Date.parse(String(scalarValue(a)));
     const until = Date.parse(String(scalarValue(b)));
     if (!Number.isFinite(from) || !Number.isFinite(until)) return error("invalid_date");
-    return roundedResult(new ExactDecimal(until).minus(from).div(86400000));
+    return roundedResult(new ExactDecimal(until).minus(from).div(DAY_MS));
   }
   return error("type_mismatch");
 }

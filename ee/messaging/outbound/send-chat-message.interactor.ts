@@ -21,6 +21,7 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { Write } from "@/core/decorators/write.decorator";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { MINUTE_MS } from "@/core/utils/date";
 import { isDraftThreadId } from "../provider";
 import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { accountNeedsReconnect } from "../account-health";
@@ -38,7 +39,7 @@ import { SendAttachmentSchema } from "./send-email.interactor";
 import { SentMessageResultSchema, toSentMessageResult, type SentMessageResult } from "./sent-message.schema";
 import type { SendChatMessageRepo } from "./send-chat-message.repo";
 
-export const DUPLICATE_OUTBOUND_WINDOW_MS = 60_000;
+export const DUPLICATE_OUTBOUND_WINDOW_MS = MINUTE_MS;
 
 export const BaseSendChatMessageSchema = z.object({
   threadId: z.uuid(),

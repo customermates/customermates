@@ -26,9 +26,10 @@ import {
 } from "../channels/actions";
 
 import { BaseDataViewStore } from "@/core/base/base-data-view.store";
+import { MINUTE_MS } from "@/core/utils/date";
 
 const SYNC_POLL_INTERVAL_MS = 2_000;
-const SYNC_POLL_MAX_MS = 10 * 60 * 1_000;
+const SYNC_POLL_MAX_MS = 10 * MINUTE_MS;
 const SYNC_POLL_GRACE_MS = 90_000;
 
 export class ConnectedAccountsStore extends BaseDataViewStore<ConnectedAccountDto> {

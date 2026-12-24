@@ -7,10 +7,11 @@ import { TenantRepository } from "@/core/base/tenant-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { sectionEmbeddingAvailableSql } from "@/core/retrieval/section-search-sql";
+import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
 
 const STATIC_SYNC_LOCK = "SearchCatalogEntry:static";
 const WORKSPACE_SYNC_LOCK = "SearchCatalogEntry:workspace:";
-const SYNC_TIMEOUT_MS = 60_000;
+const SYNC_TIMEOUT_MS = MINUTE_MS;
 const STATIC_BUILD_RETENTION_DAYS = 7;
 const CLAIM_EXPIRY_SECONDS = 300;
 
@@ -98,7 +99,7 @@ export class PrismaSearchCatalogRepo extends TenantRepository implements SearchC
           where: {
             companyId: null,
             buildHash: { not: catalog.buildHash },
-            createdAt: { lt: new Date(Date.now() - STATIC_BUILD_RETENTION_DAYS * 24 * 60 * 60 * 1000) },
+            createdAt: { lt: new Date(Date.now() - STATIC_BUILD_RETENTION_DAYS * DAY_MS) },
           },
         });
       },

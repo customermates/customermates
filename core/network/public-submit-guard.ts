@@ -1,7 +1,8 @@
 import { hmacSha256Hex, verifyHmacSha256Hex } from "@/core/utils/hmac";
 import { requireSigningSecret } from "@/core/utils/signed-id";
+import { DAY_MS } from "@/core/utils/date";
 
-export const PUBLIC_FILL_MS = { min: 2_000, max: 24 * 60 * 60 * 1_000 } as const;
+export const PUBLIC_FILL_MS = { min: 2_000, max: DAY_MS } as const;
 
 const NO_VISITOR = "-";
 

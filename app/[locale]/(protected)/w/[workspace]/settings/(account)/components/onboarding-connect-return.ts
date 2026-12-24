@@ -2,11 +2,12 @@ import type { ConnectChannel } from "@/ee/messaging/connect/connect-channels";
 
 import { CONNECT_CHANNEL_KEYS } from "@/ee/messaging/connect/connect-channels";
 import { ONBOARDING_ORIGIN_QUERY_PARAM, ONBOARDING_ORIGIN_VALUE } from "@/features/onboarding-funnel/onboarding-job";
+import { MINUTE_MS } from "@/core/utils/date";
 
 export const ONBOARDING_CONNECT_STORAGE_KEY = "customermates:onboarding-connect";
 export const ONBOARDING_CONNECTED_QUERY_PARAM = "connected";
 
-const ONBOARDING_CONNECT_MAX_AGE_MS = 30 * 60_000;
+const ONBOARDING_CONNECT_MAX_AGE_MS = 30 * MINUTE_MS;
 
 export function parseConnectChannel(value: unknown): ConnectChannel | null {
   return typeof value === "string" && (CONNECT_CHANNEL_KEYS as readonly string[]).includes(value)

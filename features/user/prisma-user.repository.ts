@@ -44,6 +44,7 @@ import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { Transaction } from "@/core/decorators/transaction.decorator";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operators";
+import { DAY_MS } from "@/core/utils/date";
 import { AUTOMATION_DISABLED_REASON_PLAN_PAUSED } from "@/features/automation-rules/automation-disabled-reason";
 import { seatChange } from "@/features/billing-usage/billing-usage-changes";
 import { strandsLastPlatformOperator } from "@/features/user/platform-operator-logins";
@@ -924,7 +925,7 @@ export class PrismaUserRepo
 
   async findProspectUsers() {
     const now = Date.now();
-    const from = new Date(now - 24 * 60 * 60 * 1000);
+    const from = new Date(now - DAY_MS);
     const to = new Date(now);
 
     return await this.prisma.user.findMany({
@@ -942,14 +943,14 @@ export class PrismaUserRepo
 
   async findUsersWithTrialEndedLast24Hours() {
     const now = Date.now();
-    const from = new Date(now - 24 * 60 * 60 * 1000);
+    const from = new Date(now - DAY_MS);
     const to = new Date(now);
 
     return await this.findUsersWithTrialEndDateBetween(from, to);
   }
 
   async findUsersPastSubscriptionGracePeriod() {
-    const before = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000);
+    const before = new Date(Date.now() - 3 * DAY_MS);
 
     return await this.prisma.user.findMany({
       where: {

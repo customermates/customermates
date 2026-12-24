@@ -7,6 +7,7 @@ import type { DiscardAutomationRuleRunInteractor } from "./discard-automation-ru
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { captureException } from "@/core/observability/server";
+import { MINUTE_MS } from "@/core/utils/date";
 
 import { dateReachedCandidateWindow } from "./automation-date";
 import { dueDateOccurrences } from "./automation-occurrence";
@@ -18,10 +19,10 @@ const RULE_PAGE = 500;
 const CANDIDATE_PAGE = 2000;
 const STALE_COMPANY_LIMIT = 50;
 const STALE_RUNS_PER_COMPANY = 20;
-const STALE_QUEUED_MS = 2 * 60 * 1000;
+const STALE_QUEUED_MS = 2 * MINUTE_MS;
 
 export const AUTOMATION_DATE_ADMISSION_BUDGET_MS = 150 * 1000;
-export const AUTOMATION_RUN_GIVE_UP_MS = 30 * 60 * 1000;
+export const AUTOMATION_RUN_GIVE_UP_MS = 30 * MINUTE_MS;
 export const AUTOMATION_RUN_ABANDONED_ERROR = "runAbandoned";
 
 type SweepFailure = { companyId: string; ruleId?: string; runId?: string };

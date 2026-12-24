@@ -55,13 +55,14 @@ import {
 
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
+import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
 import { accessibleConnectedAccountWhere, messageVisibilityWhere, threadAccessWhere } from "../messaging-access";
 import { accountNeedsAction } from "../provider";
 import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { emailFolderFilterValue } from "../inbox/messaging-filter-options.schema";
 import { channelChange } from "@/features/billing-usage/billing-usage-changes";
 
-const BACKFILL_CLAIM_STALE_MS = 15 * 60 * 1000;
+const BACKFILL_CLAIM_STALE_MS = 15 * MINUTE_MS;
 const EMAIL_PRESENCE_PREFIX = "presence:";
 
 export class PrismaConnectedAccountRepo
@@ -552,7 +553,7 @@ export class PrismaConnectedAccountRepo
 
   @BypassTenantGuard
   async findConnectedAccountIdsForExpiredTrialsUnscoped() {
-    const before = new Date(Date.now() - 24 * 60 * 60 * 1000);
+    const before = new Date(Date.now() - DAY_MS);
     const rows = await this.prisma.connectedAccount.findMany({
       where: {
         status: { not: ConnectedAccountStatus.deleted },
@@ -594,7 +595,7 @@ export class PrismaConnectedAccountRepo
 
   @BypassTenantGuard
   async findConnectedAccountIdsForLapsedSubscriptionsUnscoped() {
-    const before = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000);
+    const before = new Date(Date.now() - 3 * DAY_MS);
     const rows = await this.prisma.connectedAccount.findMany({
       where: {
         status: { not: ConnectedAccountStatus.deleted },

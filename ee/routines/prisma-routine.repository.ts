@@ -48,6 +48,7 @@ import { Transaction } from "@/core/decorators/transaction.decorator";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operators";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { HOUR_MS } from "@/core/utils/date";
 import { isAgentTurnStopReason } from "@/ee/agent-chat/agent-turn-request";
 import type { RecordEventSubscriptionRepo } from "@/features/records/record-event-subscription.repo";
 import { userAccessWhere } from "@/features/user/user-access";
@@ -1368,7 +1369,7 @@ export class PrismaRoutineRepo
         const hourlyCount = await this.prisma.routineRun.count({
           where: {
             routineId: routine.id,
-            createdAt: { gt: new Date(args.now.getTime() - 3_600_000) },
+            createdAt: { gt: new Date(args.now.getTime() - HOUR_MS) },
             status: { not: RoutineRunStatus.skipped },
           },
         });

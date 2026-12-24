@@ -2,6 +2,7 @@ import type { RecordMeasure, RecordMeasureDateInterval } from "@/features/record
 
 import { RECORD_MEASURE_MAX_GROUP_LIMIT } from "@/features/records/record-measure.schema";
 import { zonedDate } from "@/features/record-calendar/zoned-time";
+import { DAY_MS } from "@/core/utils/date";
 
 export const RANKED_TABLE_ROW_LIMIT = 10;
 
@@ -93,7 +94,7 @@ export function isoWeek(start: string): { week: number; year: number } {
   const thursday = new Date(date);
   thursday.setUTCDate(date.getUTCDate() + 3 - ((date.getUTCDay() + 6) % 7));
   const year = thursday.getUTCFullYear();
-  return { week: Math.floor((thursday.getTime() - Date.UTC(year, 0, 1)) / 86400000 / 7) + 1, year };
+  return { week: Math.floor((thursday.getTime() - Date.UTC(year, 0, 1)) / DAY_MS / 7) + 1, year };
 }
 
 export function closedLostOptionIds(options: Array<{ id: string; probability?: string | null }>): Set<string> {

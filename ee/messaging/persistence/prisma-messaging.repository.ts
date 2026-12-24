@@ -50,6 +50,7 @@ import type { RecordIdentityReader } from "@/features/records/record-identity-re
 import type { MessagingFilterOptionsRepo } from "../inbox/messaging-filter-options.repo";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operators";
+import { MINUTE_MS } from "@/core/utils/date";
 import type { PreviewKind } from "../attachment-kind";
 
 import { identifierKey } from "@/features/records/record-identity";
@@ -2112,7 +2113,7 @@ export class PrismaMessagingRepo
   }) {
     if (!args.bodyText) return false;
 
-    const windowMs = 2 * 60 * 1000;
+    const windowMs = 2 * MINUTE_MS;
     const candidate = await this.prisma.messagingMessage.findFirst({
       where: {
         messagingThreadId: args.messagingThreadId,

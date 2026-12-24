@@ -1,7 +1,8 @@
+import { DAY_MS } from "@/core/utils/date";
+
 export type CalendarDate = string;
 
 const CALENDAR_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
-const DAY_MS = 86_400_000;
 
 export function isCalendarDate(value: string): boolean {
   const match = CALENDAR_DATE.exec(value);

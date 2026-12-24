@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { ButtonSpinner } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
+import { MINUTE_MS } from "@/core/utils/date";
 import { setupPart } from "@/features/workspace-setup/setup-interview";
 import { supportMailHref } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/support-mail-href";
 
@@ -95,8 +96,8 @@ const PlanDrafting = observer(function PlanDrafting() {
   const progress = planProgress(setup, now, seenAt);
   const remaining = progress.overdue
     ? t("WorkspaceSetup.plan.progress.overdue")
-    : progress.remainingMs > 60_000
-      ? t("WorkspaceSetup.plan.progress.minutesLeft", { minutes: Math.round(progress.remainingMs / 60_000) })
+    : progress.remainingMs > MINUTE_MS
+      ? t("WorkspaceSetup.plan.progress.minutesLeft", { minutes: Math.round(progress.remainingMs / MINUTE_MS) })
       : t("WorkspaceSetup.plan.progress.underMinute");
 
   return (

@@ -5,12 +5,13 @@ import { z } from "zod";
 
 import { isAppLocale } from "@/i18n/locale-registry";
 import { ANSWER_LIMITS, ANSWERABLE_VALUE_TYPES } from "@/features/records/record-value-coercion";
+import { MINUTE_MS } from "@/core/utils/date";
 
 export const PUBLIC_FORM_LIMITS = {
   maxFields: 40,
-  ipBucket: { capacity: 5, windowMs: 10 * 60_000 },
-  formBucket: { capacity: 60, windowMs: 10 * 60_000 },
-  viewBucket: { capacity: 120, windowMs: 60_000 },
+  ipBucket: { capacity: 5, windowMs: 10 * MINUTE_MS },
+  formBucket: { capacity: 60, windowMs: 10 * MINUTE_MS },
+  viewBucket: { capacity: 120, windowMs: MINUTE_MS },
   perIpPerHour: 20,
   perFormPerHour: 300,
 } as const;

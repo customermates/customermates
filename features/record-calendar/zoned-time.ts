@@ -1,13 +1,13 @@
 import type { CalendarDate } from "./calendar-date";
 
 import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
+import { HOUR_MS, MINUTE_MS } from "@/core/utils/date";
 
 import { addCalendarDays, calendarDateOf, calendarDateParts } from "./calendar-date";
 
 export type WallTime = { hour: number; minute: number; second: number; millisecond: number };
 type ZonedParts = WallTime & { year: number; month: number; day: number };
 
-const HOUR_MS = 3_600_000;
 const formatters = new Map<string, Intl.DateTimeFormat>();
 
 function formatter(timeZone: string): Intl.DateTimeFormat {
@@ -51,7 +51,7 @@ function wallClock(parts: ZonedParts): number {
 }
 
 export function zonedOffsetMinutes(instant: Date, timeZone: string): number {
-  return Math.round((wallClock(zonedParts(instant, timeZone)) - instant.getTime()) / 60_000);
+  return Math.round((wallClock(zonedParts(instant, timeZone)) - instant.getTime()) / MINUTE_MS);
 }
 
 export function zonedDate(instant: Date | string, timeZone: string): CalendarDate {
@@ -72,11 +72,11 @@ export function zonedInstant(date: CalendarDate, time: WallTime, timeZone: strin
   const local = Date.UTC(year, month - 1, day, time.hour, time.minute, time.second, time.millisecond);
   const before = zonedOffsetMinutes(new Date(local - 12 * HOUR_MS), timeZone);
   const after = zonedOffsetMinutes(new Date(local + 12 * HOUR_MS), timeZone);
-  const candidates = [...new Set([local - before * 60_000, local - after * 60_000])].sort(
+  const candidates = [...new Set([local - before * MINUTE_MS, local - after * MINUTE_MS])].sort(
     (left, right) => left - right,
   );
   const exact = candidates.find((candidate) => wallClock(zonedParts(new Date(candidate), timeZone)) === local);
-  return new Date(exact ?? local - before * 60_000);
+  return new Date(exact ?? local - before * MINUTE_MS);
 }
 
 export function zonedDayStart(date: CalendarDate, timeZone: string): Date {

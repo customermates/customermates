@@ -7,6 +7,7 @@ import { z } from "zod";
 
 import { TimeZoneSchema } from "@/core/utils/time-zone";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { DAY_MS } from "@/core/utils/date";
 import { isBrandColor } from "@/features/workspace-brand/brand-color";
 import { BRAND_LOGO_BASE64_MAX_CHARS } from "@/features/workspace-brand/workspace-brand.schema";
 
@@ -24,7 +25,7 @@ export const BOOKING_ANSWER_MAX_CHARS = 2000;
 export const BOOKING_HOST_LIMIT = 10;
 export const BOOKING_CANCEL_REASON_MAX_CHARS = 500;
 export const BOOKING_UPCOMING_LIST_LIMIT = 50;
-export const BOOKING_REMINDER_LEAD_MS = 24 * 60 * 60 * 1000;
+export const BOOKING_REMINDER_LEAD_MS = DAY_MS;
 export const BOOKING_ASSIGNMENTS = ["single", "roundRobin"] as const;
 export type BookingAssignmentKind = (typeof BOOKING_ASSIGNMENTS)[number];
 export const BOOKING_NAME_SHOWN = ["host", "workspace", "hostAndWorkspace", "custom", "none"] as const;

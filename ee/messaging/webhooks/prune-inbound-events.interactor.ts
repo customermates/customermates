@@ -6,6 +6,7 @@ import {
 } from "./webhook-event.repo";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
+import { DAY_MS } from "@/core/utils/date";
 
 @SystemInteractor
 export class PruneInboundEventsInteractor {
@@ -13,7 +14,7 @@ export class PruneInboundEventsInteractor {
 
   async invoke(args: { now?: Date } = {}): Promise<{ pruned: number }> {
     const now = args.now ?? new Date();
-    const before = new Date(now.getTime() - INBOUND_EVENT_RETENTION_DAYS * 24 * 60 * 60 * 1000);
+    const before = new Date(now.getTime() - INBOUND_EVENT_RETENTION_DAYS * DAY_MS);
     let pruned = 0;
 
     for (let batch = 0; batch < INBOUND_EVENT_PRUNE_MAX_BATCHES; batch++) {

@@ -9,6 +9,7 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { failAuthorization, failConflict } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { MINUTE_MS } from "@/core/utils/date";
 import { EmptyTrashSchema, type EmptyTrashData, type TrashDeletionResult } from "./trash.schema";
 import { trashDeletionPreview, trashVisibility } from "./trash-handlers";
 import { purgeTrashItems } from "./purge-trash-items";
@@ -34,7 +35,7 @@ export class EmptyTrashInteractor extends AuthenticatedInteractor<EmptyTrashData
           return failConflict(CustomErrorCode.trashChanged);
         return { ok: true as const, data: items };
       },
-      { readOnly: true, timeout: 60000 },
+      { readOnly: true, timeout: MINUTE_MS },
     );
     if (!admitted.ok) return admitted;
     return {

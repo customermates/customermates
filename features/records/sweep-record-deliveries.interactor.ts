@@ -1,4 +1,5 @@
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
+import { MINUTE_MS } from "@/core/utils/date";
 import type { BackgroundTaskService } from "@/core/utils/background-task.service";
 import type { WebhookDeliveryQueueRepo } from "@/features/webhook/webhook-delivery-queue.repo";
 import type { EventOutboxRepo } from "@/features/event/event-outbox.repo";
@@ -23,7 +24,7 @@ export class SweepRecordDeliveriesInteractor {
     const [companies, deliveries, operations] = await Promise.all([
       this.outbox.dueCompaniesUnscoped(now, 100),
       this.deliveries.dueUnscoped(now, 200),
-      this.operations.claimDueUnscoped(now, new Date(now.getTime() + 60000), 100),
+      this.operations.claimDueUnscoped(now, new Date(now.getTime() + MINUTE_MS), 100),
     ]);
     const results = await Promise.allSettled([
       ...companies.map((companyId) => this.background.dispatch("process-events", { companyId })),

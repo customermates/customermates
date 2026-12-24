@@ -10,11 +10,11 @@ import { compileTemplateAutomation } from "@/core/templates/compile-template-aut
 import { loadTemplate } from "@/core/templates/template-registry";
 import { isTemplateSlug } from "@/core/templates/template-slugs";
 import { templateRuleInputs } from "@/core/templates/template-rule-inputs";
+import { DAY_MS } from "@/core/utils/date";
 import { appLocaleOrDefault } from "@/i18n/locale-registry";
 import { createSetupResolver } from "@/features/workspace-setup/setup-references";
 
 export const TEMPLATE_RULES_WINDOW_DAYS = 14;
-const DAY_MS = 24 * 60 * 60 * 1000;
 const RULE_LIST_PAGE_SIZE = 100;
 const DEFAULT_TIMEZONE = "UTC";
 const DEFAULT_HOUR = 8;

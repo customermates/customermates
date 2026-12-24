@@ -37,6 +37,7 @@ import { z } from "zod";
 import { UserAccessor } from "@/core/base/user-accessor";
 import { interactorFailureCodes } from "@/core/validation/validation.utils";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { MINUTE_MS } from "@/core/utils/date";
 import { PublicConfigurationChangeSchema } from "@/features/records/configuration.schema";
 import { ImportSpreadsheetSchema } from "@/features/data-transfer/spreadsheet/spreadsheet.schema";
 import { spreadsheetRecordId } from "@/features/data-transfer/spreadsheet/spreadsheet-conversion";
@@ -122,12 +123,12 @@ import {
   setupStageField,
 } from "./workspace-setup-artifacts";
 
-export const SETUP_PHASE_HEARTBEAT_MS = 60 * 1_000;
+export const SETUP_PHASE_HEARTBEAT_MS = MINUTE_MS;
 const OPERATION_POLL_MS = 2_000;
-const OPERATION_WAIT_MS = 4 * 60 * 1_000;
-const OPERATION_STEP_WAIT_MS = 60 * 1_000;
+const OPERATION_WAIT_MS = 4 * MINUTE_MS;
+const OPERATION_STEP_WAIT_MS = MINUTE_MS;
 const ANSWER_PAGES_STEP_MS = 90 * 1_000;
-const PAGE_LOOKUP_SKEW_MS = 60 * 1_000;
+const PAGE_LOOKUP_SKEW_MS = MINUTE_MS;
 const DATA_MODEL_OPERATION = "dataModelOperation";
 
 const DataModelOperationSchema = z.object({ operationId: z.string().min(1), since: z.iso.datetime() }).strict();

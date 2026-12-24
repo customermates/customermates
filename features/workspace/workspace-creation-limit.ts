@@ -3,9 +3,8 @@ import type { InteractorFailure } from "@/core/validation/validation.utils";
 import { CLOUD_DAILY_WORKSPACE_CREATION_LIMIT, CLOUD_WORKSPACE_CREATION_LIMIT } from "@/core/commercial/plan-catalog";
 import { failAuthorization, failConflict, failRateLimit } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { DAY_MS } from "@/core/utils/date";
 import { env } from "@/env";
-
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 type WorkspaceCreationCounts = {
   countCreatedWorkspacesUnscoped(authUserId: string): Promise<number>;

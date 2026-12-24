@@ -19,6 +19,7 @@ import { BaseModalStore } from "@/core/base/base-modal.store";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { actionData } from "@/core/utils/action-data";
 import { browserTimeZone } from "@/core/utils/time-zone";
+import { MINUTE_MS } from "@/core/utils/date";
 import { zonedDate, zonedDayStart, zonedInstant, zonedParts } from "@/features/record-calendar/zoned-time";
 import { addCalendarDays } from "@/features/record-calendar/calendar-date";
 
@@ -62,8 +63,6 @@ export type EditableMeetingEvent = {
 };
 
 export type MeetingEditShape = { allDay: boolean; recurring: boolean };
-
-const MINUTE_MS = 60_000;
 
 const DEFAULT_MINUTES = 9 * 60;
 const DEFAULT_DURATION = 30;

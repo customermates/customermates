@@ -8,6 +8,7 @@ import { SystemInteractor } from "@/core/decorators/system-interactor.decorator"
 import { Enforce } from "@/core/decorators/enforce.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { isBusyDatabaseError } from "@/core/errors/prisma-client-error";
+import { HOUR_MS } from "@/core/utils/date";
 
 const ProcessEventSchema = z.object({ companyId: z.uuid(), eventId: z.uuid() }).strict();
 type ProcessEventInput = z.infer<typeof ProcessEventSchema>;
@@ -74,7 +75,7 @@ export class ProcessEventInteractor {
         await runInTransaction(() => this.outbox.abandonUnscoped(event), { companyId: input.companyId });
         return { status: "abandoned" };
       }
-      const delay = Math.min(3_600_000, 1000 * 2 ** Math.min(event.attempts, 12));
+      const delay = Math.min(HOUR_MS, 1000 * 2 ** Math.min(event.attempts, 12));
       await runInTransaction(() => this.outbox.deferUnscoped(event, new Date(Date.now() + delay)), {
         companyId: input.companyId,
       });

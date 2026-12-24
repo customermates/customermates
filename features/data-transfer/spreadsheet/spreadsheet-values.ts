@@ -4,6 +4,7 @@ import type { RecordField } from "@/features/records/record-model.schema";
 
 import { derivedFractionDigits } from "@/features/records/derived-value-format";
 import { DEFAULT_LOCALE, FORMATTING_LOCALES, formattingTagFor } from "@/i18n/locale-registry";
+import { MINUTE_MS } from "@/core/utils/date";
 
 import type { SpreadsheetCell, SpreadsheetDateOrder, SpreadsheetLocale } from "./spreadsheet.schema";
 
@@ -288,7 +289,7 @@ function zoneOffsetMinutes(utcMillis: number, timeZone: string): number {
   }).formatToParts(new Date(utcMillis));
   const part = (type: string) => Number(parts.find((entry) => entry.type === type)?.value ?? 0);
   const wall = Date.UTC(part("year"), part("month") - 1, part("day"), part("hour"), part("minute"), part("second"));
-  return Math.round((wall - Math.floor(utcMillis / 1000) * 1000) / 60000);
+  return Math.round((wall - Math.floor(utcMillis / 1000) * 1000) / MINUTE_MS);
 }
 
 function formatOffset(minutes: number): string {
@@ -302,7 +303,7 @@ function wallClockInstant(date: string, hour: number, minute: number, second: nu
   const wall = new Date(Date.UTC(2000, month - 1, day, hour, minute, second));
   wall.setUTCFullYear(year);
   const guess = wall.getTime();
-  const offset = zoneOffsetMinutes(guess - zoneOffsetMinutes(guess, timeZone) * 60000, timeZone);
+  const offset = zoneOffsetMinutes(guess - zoneOffsetMinutes(guess, timeZone) * MINUTE_MS, timeZone);
   const clock = [hour, minute, second].map((part) => String(part).padStart(2, "0")).join(":");
   return `${date}T${clock}${formatOffset(offset)}`;
 }

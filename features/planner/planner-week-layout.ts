@@ -2,8 +2,7 @@ import type { PlannerEntry } from "./planner-entries";
 import type { CalendarEntry } from "@/features/record-calendar/calendar-entries";
 
 import { zonedParts } from "@/features/record-calendar/zoned-time";
-
-const DAY_MS = 86_400_000;
+import { DAY_MS } from "@/core/utils/date";
 
 function minute(instant: string, timeZone: string): number {
   const parts = zonedParts(new Date(instant), timeZone);

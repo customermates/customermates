@@ -7,6 +7,7 @@ import { BookingActor, BookingAssignment, BookingStatus } from "@/generated/pris
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
+import { MINUTE_MS } from "@/core/utils/date";
 
 import type { StoredBrandLogo } from "@/features/workspace-brand/workspace-brand.repo";
 import type { BookingLinkRow, WorkspaceBookingLinkRow } from "./booking.schema";
@@ -31,7 +32,7 @@ import type { BusyInterval } from "./free-slots";
 
 import { BOOKING_REMINDER_LEAD_MS } from "./booking.schema";
 
-const RESERVATION_TTL_MS = 10 * 60_000;
+const RESERVATION_TTL_MS = 10 * MINUTE_MS;
 const OPEN_STATUSES = [BookingStatus.reserved, BookingStatus.confirmed];
 
 function reminderMark(startsAt: Date, now: Date): Date | null {

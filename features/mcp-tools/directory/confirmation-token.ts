@@ -1,6 +1,8 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
-export const CONFIRMATION_TOKEN_TTL_MS = 15 * 60_000;
+import { MINUTE_MS } from "@/core/utils/date";
+
+export const CONFIRMATION_TOKEN_TTL_MS = 15 * MINUTE_MS;
 
 export type ConfirmationSubject = {
   tool: string;
