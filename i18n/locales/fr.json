@@ -1939,7 +1939,7 @@
     "details": "Détails",
     "email": "E-mail",
     "emptyState": {
-      "body": "Commencez par ajouter votre premier élément « {singular} ».",
+      "body": "Commencez par créer votre premier enregistrement « {singular} ».",
       "clearFilters": "Effacer les filtres",
       "dashboardBody": "Les widgets apparaîtront ici à mesure que vous ajouterez des données.",
       "dashboardNoListsBody": "Votre espace de travail n’a encore aucune liste. Créez une liste pour commencer à ajouter des enregistrements et des widgets.",
@@ -2142,7 +2142,7 @@
       "recordSchemaChanged": "Le modèle de données a changé. Actualisez la page et réessayez.",
       "recordSublistNested": "Une sous-liste ne peut pas avoir ses propres sous-listes. Reliez plutôt la liste à la liste parente de la sous-liste.",
       "recordTransactionEnded": "La modification a pris trop de temps et n’a pas été enregistrée. Essayez une modification plus petite ou contactez l’assistance.",
-      "recordTypeNotFound": "Ce type d’enregistrement est indisponible.",
+      "recordTypeNotFound": "Cette liste est indisponible.",
       "recordValueInvalid": "Vérifiez les valeurs signalées de l’enregistrement.",
       "recordValueRequired": "{field} doit avoir une valeur.",
       "recordValueTypeMismatch": "Cette valeur ne correspond pas au type du champ.",
@@ -5330,7 +5330,7 @@
   },
   "RecordActivityWidgets": {
     "after": "À partir de",
-    "allRecords": "Sans sélection, tous les enregistrements accessibles de ce type sont inclus.",
+    "allRecords": "Sans sélection, tous les enregistrements accessibles de cette liste sont inclus.",
     "before": "Jusqu’au",
     "filterKinds": {
       "provider": "Fournisseur"
@@ -5338,7 +5338,7 @@
     "records": "Enregistrements",
     "savedFilters": "Filtres de périmètre enregistrés",
     "scopeHelp": "Sans sélection, toutes les activités accessibles sont affichées. Les types et enregistrements sélectionnés sont réunis ; tous les filtres supplémentaires doivent correspondre.",
-    "types": "Types d’enregistrements"
+    "types": "Listes"
   },
   "RecordCalendarWidgets": {
     "amountColumn": "Colonne de montant",
@@ -7141,7 +7141,7 @@
     "url": "URL"
   },
   "WebhookModal": {
-    "allAccessibleTypes": "Tous les types accessibles",
+    "allAccessibleTypes": "Toutes les listes accessibles",
     "bodyTemplateDescription": "Modèle JSON facultatif pour le corps de la requête, pour les destinataires attendant une forme fixe. Laissez vide pour envoyer l’enveloppe d’évènement standard.",
     "currentUser": "Utilisateur actuel",
     "disabled": "Désactivé",
