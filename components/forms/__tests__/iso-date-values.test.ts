@@ -65,6 +65,12 @@ describe("range presets", () => {
 
     expect([from.getHours(), from.getMinutes(), from.getSeconds()]).toEqual([0, 0, 0]);
   });
+
+  it.each(RANGE_PRESET_KEYS)("gives both ends of %s a date of their own, so that each can take its own time", (key) => {
+    const { from, to } = rangeForPreset(key);
+
+    expect(from).not.toBe(to);
+  });
 });
 
 describe("parseIsoDate", () => {
