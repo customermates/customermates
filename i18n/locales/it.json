@@ -1153,7 +1153,7 @@
       "unexpectedError": "Qualcosa è andato storto da parte nostra.",
       "webhookDisabled": "Il webhook è disattivato.",
       "webhookMissing": "Il webhook non esiste più.",
-      "webhookNotSubscribed": "Il webhook non ha selezionato l’evento delle automazioni."
+      "webhookNotSubscribed": "Nel webhook non è selezionato l’evento delle automazioni."
     },
     "disabledReason": {
       "disabledByUser": "Disattivata.",
@@ -1230,7 +1230,7 @@
       "recordCreated": "Quando viene creato un record in {list}",
       "recordUpdated": "Quando un record in {list} viene aggiornato",
       "schedule": "{schedule} ({timezone})",
-      "webhookReceived": "Quando un webhook in ingresso consegna dati"
+      "webhookReceived": "Quando un webhook in entrata consegna dati"
     },
     "trigger": {
       "bookingChanged": "Una prenotazione viene annullata o riprogrammata",
@@ -1291,7 +1291,7 @@
       "runsTab": "Esecuzioni",
       "switchOn": "Attiva",
       "webhook": "Webhook",
-      "webhookNoneSubscribed": "Nessun webhook ha ancora selezionato l’evento delle automazioni. Selezionalo nelle impostazioni di un webhook.",
+      "webhookNoneSubscribed": "In nessun webhook è ancora selezionato l’evento delle automazioni. Selezionalo nelle impostazioni di un webhook.",
       "webhookRestricted": "Il tuo ruolo non può vedere i webhook di questo spazio di lavoro, quindi questo passaggio mantiene il suo webhook.",
       "when": "Quando"
     },
@@ -1519,7 +1519,7 @@
       "option": "Un’opzione usata qui non è più disponibile. Scegline un’altra.",
       "runner": "Il runner scelto qui non è più disponibile. Scegline un altro.",
       "webhook": "Il webhook scelto qui è disattivato o non esiste più. Scegline un altro.",
-      "webhookEvent": "Il webhook scelto qui non ha selezionato l’evento delle automazioni, quindi questo passaggio verrebbe saltato. Seleziona l’evento nel webhook o scegline un altro."
+      "webhookEvent": "Nel webhook scelto qui non è selezionato l’evento delle automazioni, quindi questo passaggio verrebbe saltato. Seleziona l’evento nel webhook o scegline un altro."
     }
   },
   "Booking": {
@@ -2222,7 +2222,7 @@
       "webhookEventsRequired": "Seleziona almeno un evento.",
       "webhookHeaderNameInvalid": "I nomi delle intestazioni possono contenere solo lettere, cifre e caratteri token HTTP.",
       "webhookHeaderNameReserved": "Questa intestazione viene impostata automaticamente e non può essere sovrascritta.",
-      "webhookHeadersRequireHttps": "Le intestazioni personalizzate richiedono un endpoint HTTPS.",
+      "webhookHeadersRequireHttps": "Le intestazioni personalizzate richiedono un URL HTTPS.",
       "webhookHeadersTooLarge": "Le intestazioni sono troppo grandi.",
       "webhookHeadersTooMany": "Troppe intestazioni.",
       "webhookHeaderValueInvalid": "I valori delle intestazioni possono contenere solo testo Latin-1, senza interruzioni di riga o caratteri di controllo.",
@@ -2541,7 +2541,7 @@
       "scheduleMinute": "Minuto",
       "schedulePreset": "Ripetizione",
       "scheduleWeekday": "Giorno della settimana",
-      "secret": "Segreto",
+      "secret": "Segreto di firma",
       "status": "Stato",
       "theme": "Tema",
       "time": "Ora",
@@ -3921,7 +3921,7 @@
     "deleted": "Webhook in entrata eliminato",
     "deliveries": "Consegne",
     "deliveriesTitle": "Consegne di {name}",
-    "emptyBody": "Crea un endpoint per una lista, mappa i campi del corpo JSON e incolla l’indirizzo nell’altro sistema.",
+    "emptyBody": "Crea un webhook in entrata per una lista, mappa i campi del corpo JSON e incolla l’indirizzo nell’altro sistema.",
     "emptyTitle": "Ancora nessun webhook in entrata",
     "enabled": "Accetta richieste",
     "field": "Campo",
@@ -3936,7 +3936,7 @@
     "neverReceived": "Ancora nessuna richiesta",
     "newTitle": "Nuovo webhook in entrata",
     "noDeliveries": "Nessuna richiesta ricevuta finora.",
-    "noLists": "Crea prima una lista. Ogni endpoint compila una lista.",
+    "noLists": "Crea prima una lista. Ogni webhook in entrata compila una lista.",
     "outcomes": {
       "created": "Record creato",
       "failed": "Non riuscita",
@@ -3959,8 +3959,8 @@
     "sampleInvalid": "L’esempio non è un oggetto JSON valido.",
     "saved": "Webhook in entrata salvato",
     "security": "Verifica della firma",
-    "signatureHeader": "Header della firma",
-    "signatureHelp": "Con un segreto di firma, ogni richiesta deve inviare in questo header t=…,v1=…: l’ora Unix in secondi e l’HMAC-SHA256 esadecimale di quell’ora, un punto e il corpo grezzo. Le richieste firmate più di 5 minuti prima o dopo l’ora del server vengono rifiutate, così come i corpi oltre 256 KB.",
+    "signatureHeader": "Intestazione della firma",
+    "signatureHelp": "Con un segreto di firma, ogni richiesta deve inviare in questa intestazione t=…,v1=…: l’ora Unix in secondi e l’HMAC-SHA256 esadecimale di quell’ora, un punto e il corpo grezzo. Le richieste firmate più di 5 minuti prima o dopo l’ora del server vengono rifiutate, così come i corpi oltre 256 KB.",
     "signingSecret": "Segreto di firma (facoltativo)",
     "test": "Salva e prova con l’esempio",
     "title": "Webhook in entrata",
@@ -7154,10 +7154,10 @@
     "pausedOwnerInactive": "Questo webhook è stato messo in pausa perché il suo proprietario non è più un membro attivo di questo spazio di lavoro. Riattivalo per prenderlo in carico: le consegne seguiranno allora il tuo accesso.",
     "pausedTriggerFieldDeleted": "Questo webhook è stato messo in pausa perché il campo che lo attivava è stato eliminato. Scegli un nuovo trigger e riattivalo.",
     "recordOwner": "Membro di cui usare i permessi",
-    "recordOwnerHelp": "Gli invii usano i permessi attuali di questo membro. Solo un amministratore può scegliere un altro membro. I filtri si applicano alla modifica, non all’eliminazione.",
-    "secretDescription": "Chiave segreta facoltativa usata per generare una firma HMAC-SHA256 inviata nell’intestazione X-Webhook-Signature. Per verificarla, calcola l’hash del corpo della richiesta con questa chiave usando HMAC-SHA256 e confrontalo con il valore dell’intestazione.",
+    "recordOwnerHelp": "Le consegne usano i permessi attuali di questo membro. Solo un amministratore può scegliere un altro membro. I filtri si applicano alla modifica, non all’eliminazione.",
+    "secretDescription": "Segreto di firma facoltativo, usato per generare una firma HMAC-SHA256 inviata nell’intestazione X-Webhook-Signature. Per verificarla, calcola l’hash del corpo della richiesta con questo segreto usando HMAC-SHA256 e confrontalo con il valore dell’intestazione.",
     "title": "Webhook",
-    "urlDescription": "L’URL dell’endpoint a cui verranno inviati gli eventi webhook tramite richieste POST."
+    "urlDescription": "L’URL a cui vengono inviati gli eventi del webhook tramite richieste POST."
   },
   "WebhooksCard": {
     "emptyBody": "Aggiungi un webhook per inviare gli eventi dello spazio di lavoro ai tuoi sistemi.",

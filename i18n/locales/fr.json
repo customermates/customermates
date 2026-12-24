@@ -1106,7 +1106,7 @@
       "direction": "Avant ou après",
       "dueDays": "Échéance en jours",
       "dueField": "Champ d’échéance",
-      "event": "Événement",
+      "event": "Évènement",
       "field": "Champ",
       "fixConditions": "Complétez chaque condition ou supprimez-la.",
       "fixEffect": "Complétez cette action.",
@@ -1153,7 +1153,7 @@
       "unexpectedError": "Une erreur s’est produite de notre côté.",
       "webhookDisabled": "Le webhook est désactivé.",
       "webhookMissing": "Le webhook n’existe plus.",
-      "webhookNotSubscribed": "Le webhook n’a pas sélectionné l’événement des automatisations."
+      "webhookNotSubscribed": "L’évènement des automatisations n’est pas sélectionné dans le webhook."
     },
     "disabledReason": {
       "disabledByUser": "Désactivée.",
@@ -1210,7 +1210,7 @@
       "ownerMissing": "L’automatisation n’a pas de propriétaire.",
       "ownerNotPermitted": "Le propriétaire n’a plus accès aux automatisations.",
       "recordUnavailable": "L’enregistrement n’existe plus ou le propriétaire ne peut pas le lire.",
-      "ruleChanged": "L’automatisation a été modifiée après que cet événement l’a déclenchée.",
+      "ruleChanged": "L’automatisation a été modifiée après que cet évènement l’a déclenchée.",
       "ruleDisabled": "L’automatisation était désactivée."
     },
     "remindBefore": "Me rappeler {field}",
@@ -1291,7 +1291,7 @@
       "runsTab": "Exécutions",
       "switchOn": "Activer",
       "webhook": "Webhook",
-      "webhookNoneSubscribed": "Aucun webhook n’a encore sélectionné l’événement des automatisations. Sélectionnez-le dans les paramètres d’un webhook.",
+      "webhookNoneSubscribed": "L’évènement des automatisations n’est encore sélectionné dans aucun webhook. Sélectionnez-le dans les paramètres d’un webhook.",
       "webhookRestricted": "Votre rôle ne permet pas de voir les webhooks de cet espace de travail. Cette étape conserve donc son webhook.",
       "when": "Quand"
     },
@@ -1300,7 +1300,7 @@
       "addStep": "Ajouter une étape",
       "agentPlaceholder": "Écrivez ce que l’agent doit faire",
       "agentStep": "Demander à l’agent",
-      "chooseEvents": "Choisissez les événements qui la lancent",
+      "chooseEvents": "Choisissez les évènements qui la lancent",
       "closeStep": "Fermer l’étape",
       "copyName": "{name} (copie)",
       "duplicate": "Dupliquer l’étape",
@@ -1503,9 +1503,9 @@
       }
     },
     "startsOn": {
-      "event": "Sur un événement",
+      "event": "Sur un évènement",
       "label": "Comment elle démarre",
-      "replacesEventVersion": "L’enregistrement remplace la version déclenchée par un événement. Annuler la laisse inchangée.",
+      "replacesEventVersion": "Enregistrer remplace la version déclenchée par un évènement. Annuler la laisse inchangée.",
       "schedule": "Selon un planning"
     },
     "truncated": "Cette liste contient au plus {rules} automatisations et {routines} automatisations planifiées, et votre espace de travail en compte davantage. Celles qui ne sont pas affichées continuent de s’exécuter.",
@@ -1519,7 +1519,7 @@
       "option": "Une option utilisée ici n’est plus disponible. Choisissez-en une autre.",
       "runner": "Le runner choisi ici n’est plus disponible. Choisissez-en un autre.",
       "webhook": "Le webhook choisi ici est désactivé ou n’existe plus. Choisissez-en un autre.",
-      "webhookEvent": "Le webhook choisi ici n’a pas sélectionné l’événement des automatisations, cette étape serait donc ignorée. Sélectionnez l’événement sur le webhook ou choisissez-en un autre."
+      "webhookEvent": "L’évènement des automatisations n’est pas sélectionné dans le webhook choisi ici, cette étape serait donc ignorée. Sélectionnez l’évènement dans le webhook ou choisissez un autre webhook."
     }
   },
   "Booking": {
@@ -1757,7 +1757,7 @@
       },
       "page": {
         "automations": "règles, règles d’automatisation, rappels, quand si alors, déclencheurs, notifications, rappels de date",
-        "calendar": "planificateur, rendez-vous, réunions, événements, agenda, planning, page de réservation, lien de réservation, prise de rendez-vous, réserver une réunion, lien de réunion, Calendly, disponibilités, horaires de travail, agenda public",
+        "calendar": "planificateur, rendez-vous, réunions, évènements, agenda, planning, page de réservation, lien de réservation, prise de rendez-vous, réserver une réunion, lien de réunion, Calendly, disponibilités, horaires de travail, agenda public",
         "configure": "modèle de données, schéma, listes, champs, relations, Configurer, champs personnalisés, objets",
         "dashboard": "accueil, aperçu, widgets, graphiques, rapports, analyses, KPI, indicateurs",
         "documentation": "docs, aide, guide, manuel",
@@ -2222,7 +2222,7 @@
       "webhookEventsRequired": "Sélectionnez au moins un évènement.",
       "webhookHeaderNameInvalid": "Les noms d’en-tête ne peuvent contenir que des lettres, des chiffres et des caractères de jeton HTTP.",
       "webhookHeaderNameReserved": "Cet en-tête est défini automatiquement et ne peut pas être remplacé.",
-      "webhookHeadersRequireHttps": "Les en-têtes personnalisés nécessitent un point de terminaison HTTPS.",
+      "webhookHeadersRequireHttps": "Les en-têtes personnalisés nécessitent une URL HTTPS.",
       "webhookHeadersTooLarge": "Les en-têtes sont trop volumineux.",
       "webhookHeadersTooMany": "Trop d’en-têtes.",
       "webhookHeaderValueInvalid": "Les valeurs d’en-tête ne peuvent contenir que du texte Latin-1, sans saut de ligne ni caractère de contrôle.",
@@ -2541,7 +2541,7 @@
       "scheduleMinute": "Minute",
       "schedulePreset": "Répétition",
       "scheduleWeekday": "Jour de la semaine",
-      "secret": "Secret",
+      "secret": "Secret de signature",
       "status": "Statut",
       "theme": "Thème",
       "time": "Heure",
@@ -3921,7 +3921,7 @@
     "deleted": "Webhook entrant supprimé",
     "deliveries": "Livraisons",
     "deliveriesTitle": "Livraisons de {name}",
-    "emptyBody": "Créez un point d’accès pour une liste, associez les champs du corps JSON et collez l’adresse dans l’autre système.",
+    "emptyBody": "Créez un webhook entrant pour une liste, associez les champs du corps JSON et collez l’adresse dans l’autre système.",
     "emptyTitle": "Aucun webhook entrant pour l’instant",
     "enabled": "Accepte les requêtes",
     "field": "Champ",
@@ -3936,7 +3936,7 @@
     "neverReceived": "Aucune requête pour l’instant",
     "newTitle": "Nouveau webhook entrant",
     "noDeliveries": "Aucune requête reçue pour l’instant.",
-    "noLists": "Créez d’abord une liste. Chaque point d’accès alimente une liste.",
+    "noLists": "Créez d’abord une liste. Chaque webhook entrant alimente une liste.",
     "outcomes": {
       "created": "Enregistrement créé",
       "failed": "Échec",
@@ -7148,16 +7148,16 @@
     "enabled": "Activé",
     "headersDescription": "En-têtes facultatifs envoyés à chaque livraison, un par ligne sous la forme Nom : valeur. Utilisez-les pour les destinataires exigeant leur propre authentification. Content-Type et l’en-tête de signature ne peuvent pas être remplacés.",
     "newTitle": "Nouveau webhook",
-    "ownerHelp": "Chaque webhook a un propriétaire, au départ le membre qui l’a créé. Chaque envoi suit l’accès actuel du propriétaire, et le webhook est mis en pause lorsque le propriétaire quitte l’espace de travail ou perd l’accès.",
+    "ownerHelp": "Chaque webhook a un propriétaire, au départ le membre qui l’a créé. Chaque livraison suit l’accès actuel du propriétaire, et le webhook est mis en pause lorsque le propriétaire quitte l’espace de travail ou perd l’accès.",
     "paused": "En pause",
-    "pausedOwnerAccessLost": "Ce webhook a été mis en pause, car son propriétaire ne peut plus lire les données de l’un de ses événements. Réactivez-le pour le reprendre : les envois suivront alors votre accès.",
-    "pausedOwnerInactive": "Ce webhook a été mis en pause, car son propriétaire n’est plus un membre actif de cet espace de travail. Réactivez-le pour le reprendre : les envois suivront alors votre accès.",
+    "pausedOwnerAccessLost": "Ce webhook a été mis en pause, car son propriétaire ne peut plus lire les données de l’un de ses évènements. Réactivez-le pour le reprendre : les livraisons suivront alors votre accès.",
+    "pausedOwnerInactive": "Ce webhook a été mis en pause, car son propriétaire n’est plus un membre actif de cet espace de travail. Réactivez-le pour le reprendre : les livraisons suivront alors votre accès.",
     "pausedTriggerFieldDeleted": "Ce webhook a été mis en pause, car le champ qui le déclenchait a été supprimé. Choisissez un nouveau déclencheur, puis réactivez-le.",
     "recordOwner": "Membre dont les autorisations sont utilisées",
     "recordOwnerHelp": "Les livraisons utilisent les autorisations actuelles de ce membre. Seul un administrateur peut choisir un autre membre. Les filtres sont évalués à la modification, pas à la suppression.",
-    "secretDescription": "Secret facultatif utilisé pour générer une signature HMAC-SHA256 envoyée dans l’en-tête X-Webhook-Signature. Pour la vérifier, hachez le corps de la requête avec ce secret en HMAC-SHA256 et comparez le résultat à la valeur de l’en-tête.",
+    "secretDescription": "Secret de signature facultatif, utilisé pour générer une signature HMAC-SHA256 envoyée dans l’en-tête X-Webhook-Signature. Pour la vérifier, hachez le corps de la requête avec ce secret en HMAC-SHA256 et comparez le résultat à la valeur de l’en-tête.",
     "title": "Webhook",
-    "urlDescription": "L’URL du point de terminaison vers lequel les évènements de webhook sont envoyés par requêtes POST."
+    "urlDescription": "L’URL vers laquelle les évènements du webhook sont envoyés par requêtes POST."
   },
   "WebhooksCard": {
     "emptyBody": "Ajoutez un webhook pour envoyer les évènements de l’espace de travail à vos systèmes.",
