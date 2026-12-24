@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 
+import { SUPPORT_EMAIL } from "@/core/config/brand";
 import { DEMO_READY_MESSAGE } from "@/core/marketing/demo-ready-message";
 
 import { publicPath, publicUrlPattern } from "./app-paths";
@@ -377,6 +378,41 @@ test.describe("public pages on a narrow phone", () => {
         buttons.map((button) => (button as HTMLElement).offsetHeight),
       );
       expect([...new Set(heights)].sort(), "one line each on a wide screen").toEqual([40, 46]);
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+
+  test("open a mail with a tap on the support address, which breaks nowhere but after its @ sign", async ({
+    browser,
+  }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      await page.setViewportSize({ width: 320, height: 568 });
+      for (const path of ["/contact", "/affiliate"]) {
+        await page.goto(publicPath(path));
+        const address = page
+          .locator(`main a[href="mailto:${SUPPORT_EMAIL}"]`, { hasText: SUPPORT_EMAIL })
+          .filter({ visible: true })
+          .first();
+        await address.scrollIntoViewIfNeeded();
+        const shown = await address.evaluate((link) => {
+          const { left, top, width, height } = link.getBoundingClientRect();
+          const [x, y] = [left + width / 2, top + height / 2];
+          const linesOf = (part: ChildNode) => {
+            const text = document.createRange();
+            text.selectNodeContents(part);
+            return text.getClientRects().length;
+          };
+          return {
+            lines: [...link.childNodes].filter((part) => part.nodeType === Node.TEXT_NODE).map(linesOf),
+            takesTap: [-21, 0, 21].every((offset) => link.contains(document.elementFromPoint(x, y + offset))),
+          };
+        });
+        expect(shown, path).toEqual({ lines: [1, 1], takesTap: true });
+      }
       expect(visitor.errors).toEqual([]);
     } finally {
       await visitor.close();
