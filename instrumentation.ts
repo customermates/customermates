@@ -9,9 +9,10 @@ export async function register() {
     env.NODE_ENV === "production" &&
     process.env.NEXT_PHASE !== "phase-production-build"
   ) {
-    const { productionSecretRefusal } = await import("@/core/config/secret-strength");
-    const refusal = productionSecretRefusal({
+    const { productionStartRefusal } = await import("@/core/config/start-refusal");
+    const refusal = productionStartRefusal({
       appMode: env.APP_MODE,
+      databaseUrl: env.DATABASE_URL,
       authSecret: env.BETTER_AUTH_SECRET,
       cronSecret: env.CRON_SECRET,
     });

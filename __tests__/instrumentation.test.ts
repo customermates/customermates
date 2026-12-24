@@ -7,6 +7,7 @@ const state = vi.hoisted(() => ({
   env: {
     NODE_ENV: "production",
     APP_MODE: "self-hosted",
+    DATABASE_URL: "",
     BETTER_AUTH_SECRET: "",
     CRON_SECRET: undefined as string | undefined,
     WORKFLOW_TARGET_WORLD: undefined as string | undefined,
@@ -34,6 +35,7 @@ beforeEach(() => {
   state.install.mockClear();
   state.env.NODE_ENV = "production";
   state.env.APP_MODE = "self-hosted";
+  state.env.DATABASE_URL = "postgresql://127.0.0.1:5432/customermates";
   state.env.BETTER_AUTH_SECRET = RANDOM_SECRET;
   state.env.CRON_SECRET = undefined;
   state.env.WORKFLOW_TARGET_WORLD = undefined;
@@ -77,6 +79,33 @@ describe("instrumentation workflow queue", () => {
 
     expect(state.installedWorld).toBeNull();
     expect(state.world.start).not.toHaveBeenCalled();
+  });
+});
+
+describe("instrumentation database address gate", () => {
+  it("refuses to start a production server that has no database address", async () => {
+    state.env.DATABASE_URL = "";
+
+    await expect((await import("../instrumentation")).register()).rejects.toThrow(
+      /Customermates does not start: DATABASE_URL is not set/u,
+    );
+    expect(state.install).not.toHaveBeenCalled();
+  });
+
+  it("names everything that is missing at once", async () => {
+    state.env.DATABASE_URL = "";
+    state.env.BETTER_AUTH_SECRET = "";
+
+    await expect((await import("../instrumentation")).register()).rejects.toThrow(
+      /DATABASE_URL is not set\..*BETTER_AUTH_SECRET is not set\./u,
+    );
+  });
+
+  it("builds without a database address", async () => {
+    state.env.DATABASE_URL = "";
+    vi.stubEnv("NEXT_PHASE", "phase-production-build");
+
+    await expect((await import("../instrumentation")).register()).resolves.toBeUndefined();
   });
 });
 
