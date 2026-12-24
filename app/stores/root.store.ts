@@ -74,9 +74,11 @@ import { AgentChatStore } from "@/app/components/agent-chat/agent-chat.store";
 import { AgentUiControlStore } from "@/app/components/agent-chat/agent-ui-control.store";
 import { NavigationGuardController } from "@/core/stores/navigation-guard.controller";
 import {
-  deleteAgentProviderKeyAction,
   getAgentJobAction,
   getAgentJobsAction,
+} from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/agent-job-actions";
+import {
+  deleteAgentProviderKeyAction,
   refreshAgentProviderKeysAction,
   saveAgentProviderKeyAction,
   testAgentProviderKeyAction,
