@@ -800,8 +800,16 @@ test.describe("prompts and code in a text", () => {
             boxes
               .filter((box) => {
                 const button = box.querySelector("button")!.getBoundingClientRect();
-                const lines = [...box.querySelectorAll(".line > span")].flatMap((text) => [...text.getClientRects()]);
-                return lines.some((line) => line.right > button.left);
+                const words = [...box.querySelectorAll(".line > span")].flatMap((line) => {
+                  const text = line.firstChild!;
+                  return [...text.textContent!.matchAll(/\S+/g)].map((word) => {
+                    const range = document.createRange();
+                    range.setStart(text, word.index);
+                    range.setEnd(text, word.index + word[0].length);
+                    return range.getBoundingClientRect();
+                  });
+                });
+                return words.some((word) => word.right > button.left);
               })
               .map((box) => box.textContent),
           );
