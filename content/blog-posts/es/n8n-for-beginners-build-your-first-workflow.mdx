@@ -149,7 +149,7 @@ La versión útil del primer workflow guarda la consulta donde trabaja tu equipo
 
 <Steps>
   <Step title="Crea una clave de API">
-    En Customermates, abre **Ajustes → Claves de API y conectores**, haz clic en **Nueva clave de API** y elige **Clave de API estándar**. La clave actúa con los permisos del usuario que la creó, así que créala con un usuario que pueda crear contactos. Los detalles están en [Claves de API](/docs/api-keys).
+    En Customermates, abre **Ajustes › Conexiones**, haz clic en **Nueva clave de API** y elige **Clave de API estándar**. La clave actúa con los permisos del usuario que la creó, así que créala con un usuario que pueda crear contactos. Los detalles están en [Claves de API](/docs/api-keys).
   </Step>
   <Step title="Guárdala como credencial de n8n">
     En n8n, crea una credencial **Header Auth** con el nombre de encabezado `x-api-key` y la clave como valor. Todos los nodos que hablan con el CRM la reutilizan, de modo que una clave rotada se cambia en un solo lugar.
