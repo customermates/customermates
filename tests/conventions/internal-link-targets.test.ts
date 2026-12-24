@@ -86,7 +86,7 @@ const CODE_BACKED_ROUTE_FILES = {
   "/auth/pending": "app/[locale]/(public)/auth/pending/page.tsx",
   "/auth/paused": "app/[locale]/(public)/auth/paused/page.tsx",
   "/auth/error": "app/[locale]/(public)/auth/error/page.tsx",
-  "/auth/verify-email": "app/[locale]/(public)/auth/verify-email/page.tsx",
+  "/auth/verify-email": "app/[locale]/(entry)/auth/verify-email/page.tsx",
   "/auth/invitation": "app/[locale]/(public)/auth/invitation/page.tsx",
   "/invitation/:token": "app/[locale]/(public)/invitation/[token]/route.ts",
   "/p/:token": "app/[locale]/(public)/p/[token]/page.tsx",

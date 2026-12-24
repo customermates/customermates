@@ -10,7 +10,7 @@ import { AppCardHeader } from "@/components/card/app-card-header";
 import { AppModal } from "@/components/modal/app-modal";
 import { TopBarActionButtons } from "@/components/shared/top-bar-action-buttons";
 import { useRouter } from "@/i18n/navigation";
-import { EmailCodeForm } from "@/app/[locale]/(public)/auth/verify-email/email-code-form";
+import { EmailCodeForm } from "@/app/components/auth/email-code-form";
 
 type Props = { email: string };
 

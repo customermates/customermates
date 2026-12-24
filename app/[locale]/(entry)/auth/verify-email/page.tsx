@@ -17,6 +17,7 @@ import { buildLocalePath } from "@/i18n/locale-paths";
 import { RETIRED_VERIFICATION_LINK_PARAM, RETIRED_VERIFICATION_LINK_VALUE } from "@/features/auth/email-code";
 import { pendingSignupEmail } from "@/features/auth/pending-signup";
 
+export const dynamic = "force-dynamic";
 export const metadata = NOINDEX_NOFOLLOW_METADATA;
 
 type Props = {

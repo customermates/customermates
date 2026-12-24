@@ -13,8 +13,7 @@ import { reloadPage } from "@/core/browser/leaving-page";
 import { useRouter } from "@/i18n/navigation";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 import { pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
-
-import { EmailCodeForm } from "./email-code-form";
+import { EmailCodeForm } from "@/app/components/auth/email-code-form";
 
 type Props = {
   email?: string;
