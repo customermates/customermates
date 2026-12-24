@@ -16,6 +16,7 @@ import {
   TOOL_APPROVAL_INSTRUCTION,
 } from "@/features/mcp-tools/server-instructions";
 import { ALL_MCP_TOOLS, cloudMcpTools } from "@/features/mcp-tools/tool-registry";
+import { CONTENT_LOCALES } from "@/i18n/locale-registry";
 
 import { REPO_ROOT } from "./walk";
 
@@ -189,6 +190,18 @@ describe("MCP directory edition", () => {
     for (const held of ["send_email", "manage_webhooks create", "manage_data_views publish", "manage_connected_accounts disconnect"])
       expect(instructions, held).toContain(held);
     expect(instructions).toContain("confirmationToken");
+  });
+
+  it("names every tool with a held action in the section about the edition, in every language", async () => {
+    const held = (await directoryTools()).filter(({ description }) => / held: /.test(description)).map(({ name }) => name);
+    const unnamed = CONTENT_LOCALES.flatMap((locale) => {
+      const page = readFileSync(join(REPO_ROOT, "content/docs", locale, "mcp.mdx"), "utf8");
+      const section = page.split("[#directory-edition]")[1]?.split(/^## /m)[0] ?? "";
+      return held.filter((name) => !section.includes(`\`${name}\``)).map((name) => `${locale}: ${name}`);
+    });
+
+    expect(held.length).toBeGreaterThan(0);
+    expect(unnamed, "content/docs/<locale>/mcp.mdx leaves out a tool that asks for a second call").toEqual([]);
   });
 
   it("keeps the default confirmation instruction word for word", () => {
