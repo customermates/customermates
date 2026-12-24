@@ -87,7 +87,7 @@ export const RecordImportDialog = observer(function RecordImportDialog({
               countryCode: t("RecordModel.addressParts.country"),
             },
           },
-          xlsxImportPorts(t("DataTransfer.recordImport.failed")),
+          xlsxImportPorts(t("DataTransfer.recordImport.failed"), t("ErrorCard.transportInterrupted")),
           appLocaleFromLanguageTag(intlStore.formattingLocale) ?? DEFAULT_LOCALE,
         )
       : null,

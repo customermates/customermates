@@ -1,6 +1,7 @@
 import type { XlsxWizardPorts } from "./xlsx-import-wizard.store";
 
 import { getUsersAction } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions";
+import { isClientTransportError } from "@/core/errors/client-transport-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { getRecordChoicesAction, importRecordsAction, queryRecordsAction } from "../../actions";
 import { actionData } from "@/core/utils/action-data";
@@ -11,6 +12,8 @@ const FATAL_CODES = new Set([
   "recordTypeNotFound",
   "recordIdempotencyConflict",
 ]);
+
+const REPEAT_PAUSES_MS = [1_000, 4_000, 10_000];
 
 type ErrorNode = { errors?: unknown; properties?: Record<string, unknown>; items?: unknown[] };
 
@@ -28,7 +31,7 @@ export function firstErrorMessage(tree: unknown): string | null {
   return null;
 }
 
-export function xlsxImportPorts(fallbackMessage: string): XlsxWizardPorts {
+export function xlsxImportPorts(fallbackMessage: string, interruptedMessage: string): XlsxWizardPorts {
   return {
     queryRecords: async (query) => {
       const result = await queryRecordsAction(query);
@@ -54,18 +57,23 @@ export function xlsxImportPorts(fallbackMessage: string): XlsxWizardPorts {
       return { ok: false };
     },
     importRecords: async (input) => {
-      try {
-        const result = await importRecordsAction(input);
-        if (result.ok) return { ok: true, data: result.data };
-        return {
-          ok: false,
-          message: firstErrorMessage(result.error) ?? fallbackMessage,
-          fatal: notifyIfWorkspaceChanged(result) || FATAL_CODES.has(result.code ?? ""),
-        };
-      } catch (error) {
-        notifyIfWorkspaceChanged(error);
-        return { ok: false, message: fallbackMessage, fatal: true };
+      let interrupted = false;
+      for (const pause of [...REPEAT_PAUSES_MS, null]) {
+        try {
+          const result = await importRecordsAction(input);
+          if (result.ok) return { ok: true, data: result.data };
+          return {
+            ok: false,
+            message: firstErrorMessage(result.error) ?? fallbackMessage,
+            fatal: notifyIfWorkspaceChanged(result) || FATAL_CODES.has(result.code ?? ""),
+          };
+        } catch (error) {
+          interrupted ||= isClientTransportError(error);
+          if (notifyIfWorkspaceChanged(error) || !interrupted || pause === null) break;
+          await new Promise((resolve) => setTimeout(resolve, pause));
+        }
       }
+      return { ok: false, message: interrupted ? interruptedMessage : fallbackMessage, fatal: true };
     },
   };
 }
