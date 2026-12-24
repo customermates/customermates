@@ -47,6 +47,7 @@ import { walkFiles } from "@/tests/conventions/walk";
 const ROOT = process.cwd();
 const PREVIEW_BASE_URL = "https://preview.example.test";
 const PREVIEW_FIRST_NAME = "Sofia";
+const LINE_BY_STYLE_ALONE = /<(?:a|b|em|span|strong)\b[^>]*\bdisplay:\s*block/u;
 
 type PreviewTemplate = ElementType & {
   PreviewProps?: Record<string, unknown>;
@@ -651,6 +652,7 @@ describe("transactional email preview rendering", () => {
       expect(html).not.toContain("/images/email/customermates-icon@2x.png");
       expect(html).not.toMatch(/\{(?:firstName|inviterName|accounts|plan|deadline|workspace)\}/);
       expect(html).not.toContain("jane@example.com");
+      expect(html, "without its style this line runs into its neighbour").not.toMatch(LINE_BY_STYLE_ALONE);
       expect(plainText.toLocaleLowerCase()).toContain(definition.expectedText(locale).toLocaleLowerCase());
 
       if (definition.sendSite === "legal-document-notice") {
