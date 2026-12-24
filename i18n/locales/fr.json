@@ -51,7 +51,7 @@
       "deletePermanently": "Supprimé définitivement",
       "disabledReason": "Motif de désactivation",
       "effectiveAt": "En vigueur à partir du",
-      "isNewCompany": "Première personne de l’espace",
+      "isNewCompany": "Première personne de l’espace de travail",
       "leftAt": "A quitté l’espace de travail",
       "markdown": "Markdown",
       "prompt": "Consignes",
@@ -2156,13 +2156,13 @@
       "roleSelfEditForbidden": "Vous ne pouvez pas modifier les autorisations de votre propre rôle.",
       "roleSystemImmutable": "Les rôles système ne peuvent pas être modifiés.",
       "roleSystemRequired": "Au moins un utilisateur doit être administrateur système.",
-      "routineAdminRequired": "Seul un administrateur de l’entreprise peut suspendre ou supprimer des automatisations.",
+      "routineAdminRequired": "Seul un administrateur de l’espace de travail peut mettre en pause ou supprimer des automatisations planifiées.",
       "routineAiWorkPaused": "Customermates a suspendu le travail de l’IA. Les administrateurs de l’espace de travail ne peuvent pas le reprendre. Réessayez après sa reprise par Customermates.",
       "routineDeleteHasRunningRun": "Attendez la fin de l’exécution active avant de supprimer cette automatisation.",
       "routineEditNotOwner": "Seul le propriétaire peut modifier la configuration ou l’activation de cette automatisation.",
       "routineLimitReached": "Votre formule inclut {limit} automatisations planifiées par utilisateur. Changez de formule pour augmenter cette limite.",
       "routineNotFound": "ID d’automatisation introuvable ou inaccessible.",
-      "routineOwnerIneligible": "Le propriétaire de l’automatisation doit être un membre actif de cette entreprise.",
+      "routineOwnerIneligible": "Le propriétaire de l’automatisation doit être un membre actif de cet espace de travail.",
       "routineRunCursorInvalid": "Ce lien de page de l’historique des exécutions n’est plus valide. Rechargez l’historique et réessayez.",
       "routineRunNotOwner": "Seule la personne qui possède cette automatisation peut l’exécuter, car elle consomme ses crédits IA.",
       "routineRunNowRequiresSchedule": "Seules les automatisations planifiées peuvent être testées manuellement.",
@@ -2267,7 +2267,7 @@
       "workspaceLimitReached": "Vous pouvez créer jusqu’à {limit} espaces de travail. Contactez le support si vous avez besoin de plus.",
       "workspaceMemberLastAdmin": "Ce membre est le seul administrateur actif de cet espace de travail. Nommez un autre membre actif administrateur avant de le retirer.",
       "workspaceMemberLeft": "Ce membre a quitté l’espace de travail. Il peut redemander à le rejoindre avec un lien d’invitation, et un administrateur doit approuver la demande.",
-      "workspaceMemberPlatformOperator": "C’est le seul compte actif du dernier opérateur de la plateforme Customermates : il ne peut donc pas quitter l’espace ni en être retiré ici. Contactez le support Customermates.",
+      "workspaceMemberPlatformOperator": "C’est le seul compte actif du dernier opérateur de la plateforme Customermates : il ne peut donc pas quitter l’espace de travail ni en être retiré ici. Contactez l’assistance Customermates.",
       "workspaceMemberRemoveSelf": "Vous ne pouvez pas vous retirer vous-même d’un espace de travail. Quittez-le plutôt.",
       "workspaceNotFound": "Cet espace de travail est introuvable ou vous n’en êtes pas membre.",
       "workspacePlanRequired": "Les clés API et les connexions MCP nécessitent une formule active pour cet espace de travail. Choisissez une formule pour les utiliser.",
@@ -2739,7 +2739,7 @@
     "subjectNamed": "Rejoignez {workspace} sur Customermates"
   },
   "CompanyInviteModal": {
-    "description": "Partagez ce lien avec les utilisateurs que vous souhaitez inviter dans votre entreprise.",
+    "description": "Partagez ce lien avec les personnes que vous souhaitez inviter dans votre espace de travail.",
     "expiresAt": "Expire le {date}.",
     "generating": "Génération du lien…",
     "label": "Lien d’invitation"
@@ -3738,7 +3738,7 @@
     }
   },
   "HomepageWorkspacePrompt": {
-    "live": "Espace en direct, explorez-le",
+    "live": "Espace de travail interactif, explorez-le",
     "send": "Envoyer",
     "sendTo": "Envoyer à"
   },
@@ -4176,7 +4176,7 @@
     "action": "Retirer de l’espace de travail",
     "blocked": {
       "lastAdmin": "{name} est le seul administrateur actif de cet espace de travail. Nommez d’abord un autre membre actif administrateur.",
-      "platformOperator": "C’est le seul compte actif du dernier opérateur de la plateforme Customermates : il ne peut donc pas quitter l’espace ni en être retiré ici. Contactez le support Customermates."
+      "platformOperator": "C’est le seul compte actif du dernier opérateur de la plateforme Customermates : il ne peut donc pas quitter l’espace de travail ni en être retiré ici. Contactez l’assistance Customermates."
     },
     "confirmDescription": "{name} perd l’accès à cet espace de travail sur tous ses appareils.",
     "confirmTitle": "Retirer {name} de {workspace} ?",
@@ -4413,7 +4413,7 @@
       "toneOfVoice": "## Mon ton\nPersonnel, direct et fiable. J’écris en mon nom, à la première personne.\n\n## Règles\n- Messages courts, un sujet à la fois.\n- Vouvoyer jusqu’à ce que le client tutoie, puis faire de même.\n- Être concret sur la disponibilité, le prix et les prochaines étapes.\n- Aimable, mais sans paragraphes de bavardage avant l’essentiel.\n- Pas d’emojis dans un premier message, puis s’adapter au client."
     },
     "guide": {
-      "intro": "Cet espace a démarré avec le playbook {playbook}. Mate lit ces pages avant de rédiger une réponse ou de proposer une prochaine étape. Modifiez-les jusqu’à ce qu’elles vous ressemblent : vos services, vos prix et votre façon d’écrire."
+      "intro": "Cet espace de travail a démarré avec le playbook {playbook}. Mate lit ces pages avant de rédiger une réponse ou de proposer une prochaine étape. Modifiez-les jusqu’à ce qu’elles vous ressemblent : vos services, vos prix et votre façon d’écrire."
     },
     "pages": {
       "followUps": "Règles de relance",
@@ -4770,12 +4770,12 @@
       "withoutColumnCount": "Conversions Google absentes de ce fichier : {count}. Leur clic portait un identifiant gbraid ou wbraid, pour lequel le modèle d’import de Google n’a pas de colonne. « Envoyer à Google Ads » les transmet."
     },
     "growth": {
-      "description": "Avec {workspaces} nouveaux espaces",
+      "description": "Avec {workspaces} nouveaux espaces de travail",
       "label": "Nouveaux utilisateurs sur 30 jours"
     },
     "navigation": "Vue d’ensemble",
     "operators": {
-      "description": "Comptes avec accès inter-espaces",
+      "description": "Comptes avec accès à tous les espaces de travail",
       "label": "Opérateurs de plateforme"
     },
     "reserved": {
@@ -4905,7 +4905,7 @@
       "label": "Crédits par utilisateur",
       "notSet": "Non défini",
       "title": "Allocation Enterprise",
-      "warningDescription": "L’allocation est accordée par utilisateur sur tout l’espace et prend effet sur la période en cours."
+      "warningDescription": "L’allocation est accordée par utilisateur dans tout l’espace de travail et prend effet sur la période en cours."
     },
     "delete": {
       "action": "Supprimer l’espace de travail",
@@ -4914,9 +4914,9 @@
       "warningDescription": "La suppression de {name} retire définitivement l’espace de travail et {members, plural, =1 {son unique compte membre} other {ses # comptes membres}}, ainsi que leurs contacts, affaires, messages, identifiants de connexion et données de facturation. Les chiffres d’utilisation mensuels sont conservés pour la facturation, sans noms, adresses e-mail ni identifiants de compte. Cette action est irréversible."
     },
     "emptyBody": "Ajustez la recherche ou les filtres pour élargir la liste.",
-    "emptyTitle": "Aucun espace ne correspond à ces filtres",
+    "emptyTitle": "Aucun espace de travail ne correspond à ces filtres",
     "fileStorage": {
-      "description": "Le stockage que chaque utilisateur actif ajoute au stockage de fichiers partagé de l’espace. Sans valeur, chaque utilisateur ajoute {size} Go.",
+      "description": "Le stockage que chaque utilisateur actif ajoute au stockage de fichiers partagé de l’espace de travail. Sans valeur, chaque utilisateur ajoute {size} Go.",
       "label": "Stockage de fichiers par utilisateur (Go)",
       "title": "Stockage de fichiers Enterprise"
     },
@@ -4939,7 +4939,7 @@
       "jobs": {
         "agent": "Agent IA personnel",
         "followup": "Relances",
-        "workspace": "Configuration de l’espace"
+        "workspace": "Configuration de l’espace de travail"
       }
     },
     "stats": {
@@ -4952,7 +4952,7 @@
       "never": "Jamais",
       "records": "Enregistrements",
       "threads": "Conversations",
-      "title": "Statistiques de l’espace"
+      "title": "Statistiques de l’espace de travail"
     },
     "tags": {
       "description": "Regroupez les espaces de travail par revendeur ou responsable de compte. Les étiquettes apparaissent dans la liste des utilisateurs et sont filtrables dans les deux listes.",
@@ -5102,7 +5102,7 @@
     "title": "Utilisation de la formule Free"
   },
   "ProductFilm": {
-    "caption": "Chaque conversation client par e-mail, LinkedIn et WhatsApp au même endroit. Mate configure votre espace et rédige la relance, vous relisez et envoyez. Compatible avec Claude, ChatGPT ou tout agent qui parle MCP.",
+    "caption": "Chaque conversation client par e-mail, LinkedIn et WhatsApp au même endroit. Mate configure votre espace de travail et rédige la relance, vous relisez et envoyez. Compatible avec Claude, ChatGPT ou tout agent qui parle MCP.",
     "play": "Lire le film",
     "title": "Film produit Customermates"
   },
@@ -6262,7 +6262,7 @@
     "system": "Système"
   },
   "RoutineAdministration": {
-    "help": "En tant qu’administrateur de l’entreprise, vous pouvez suspendre ou supprimer cette automatisation, mais vous ne pouvez pas la modifier, la tester ni l’exécuter.",
+    "help": "En tant qu’administrateur, vous pouvez mettre en pause ou supprimer cette automatisation, mais vous ne pouvez pas la modifier, la tester ni l’exécuter.",
     "pause": "Suspendre l’automatisation",
     "pauseConfirmation": "Suspendre « {name} » ? Les exécutions en attente seront ignorées.",
     "pauseTitle": "Suspendre l’automatisation",
@@ -6309,10 +6309,10 @@
     },
     "never": "Jamais",
     "owner": "Propriétaire",
-    "ownerOnlyEdit": "Cette automatisation est en lecture seule pour vous. Elle s’exécute uniquement sous l’identité de {owner}, qui peut la modifier ou la suspendre. Les administrateurs de l’entreprise peuvent uniquement la suspendre ou la supprimer.",
+    "ownerOnlyEdit": "Cette automatisation est en lecture seule pour vous. Elle s’exécute uniquement sous l’identité de {owner}, qui peut la modifier ou la mettre en pause. Les administrateurs de l’espace de travail peuvent uniquement la mettre en pause ou la supprimer.",
     "ownerPermissionReadOnly": "Votre rôle vous permet de consulter cette automatisation et ses exécutions, mais pas de la modifier ni de la tester.",
     "ownerUnavailable": "Propriétaire indisponible",
-    "ownerUnavailableReadOnly": "Cette automatisation n’a plus de propriétaire disponible ; elle reste donc suspendue et en lecture seule. Un administrateur de l’entreprise peut la supprimer.",
+    "ownerUnavailableReadOnly": "Cette automatisation n’a plus de propriétaire disponible ; elle reste donc en pause et en lecture seule. Un administrateur de l’espace de travail peut la supprimer.",
     "ranAs": "Exécutée en tant que {owner}",
     "readOnlyTitle": "Accès en lecture seule",
     "reviewWikiProposals": "Examiner",
@@ -6598,7 +6598,7 @@
     "buttonLabel": "S’inscrire avec {provider}",
     "inviteSubtitle": "{inviterName} vous invite à rejoindre un espace de travail sur Customermates. Choisissez comment créer votre compte.",
     "inviteSubtitleNamed": "{inviterName} vous invite à rejoindre {workspace} sur Customermates. Choisissez comment créer votre compte.",
-    "inviteTitle": "Accepter l’invitation de l’entreprise",
+    "inviteTitle": "Accepter l’invitation à l’espace de travail",
     "signUpCta": "Créer un compte",
     "switchToSignIn": "Vous avez déjà un compte ? <signInLink>Connectez-vous →</signInLink>",
     "title": "Créer un compte Customermates"
@@ -6611,14 +6611,14 @@
       "calendar": "Les dates de vos enregistrements dans un seul calendrier",
       "clientOverview": "Chaque client avec son statut et son responsable en un coup d’œil",
       "clients": "Chaque client avec le travail en cours pour lui",
-      "dashboard": "Des widgets construits à partir des listes et champs de l’espace",
+      "dashboard": "Des widgets construits à partir des listes et champs de l’espace de travail",
       "engagements": "Chaque mission en cours sur un seul tableau",
       "inbox": "Les conversations à côté des enregistrements concernés, sur Cloud dès Pro",
       "knowledge": "Playbooks et façon de travailler, en carte de pages liées",
       "pipeline": "Valeur et étape de l’affaire sur chaque carte",
       "pitchBoard": "Chaque pitch, du brief à la décision"
     },
-    "label": "Espaces du produit",
+    "label": "Domaines du produit",
     "livePrompt": "Essayer en direct",
     "tabs": {
       "agents": "Agents",
@@ -6749,7 +6749,7 @@
     "trialEnds": "Fin de l’essai"
   },
   "SubscriptionExpiredView": {
-    "administratorRequiredDescription": "Un administrateur de l’entreprise doit rétablir l’abonnement. Réessayez ensuite ou contactez notre assistance.",
+    "administratorRequiredDescription": "Un administrateur de l’espace de travail doit rétablir l’abonnement. Réessayez ensuite ou contactez notre assistance.",
     "contactSupportCta": "Contacter l’assistance",
     "manualEnterpriseBillingDescription": "Votre espace de travail Enterprise est facturé manuellement. Contactez notre assistance pour rétablir l’accès, puis réessayez.",
     "retry": "Réessayer",
@@ -6850,7 +6850,7 @@
     "step1Body": "Ce modèle est installé dans votre nouvel espace de travail en une minute environ.",
     "step1Link": "Essai gratuit",
     "step1Title": "Commencez gratuitement",
-    "step2Body": "Copiez le prompt ci-dessous dans Claude, ChatGPT ou Codex, connecté à votre espace de travail. Il lit d’abord votre espace ainsi que vos e-mails et LinkedIn connectés, puis propose la configuration en termes simples.",
+    "step2Body": "Copiez le prompt ci-dessous dans Claude, ChatGPT ou Codex, connecté à votre espace de travail. Il lit d’abord votre espace de travail ainsi que vos e-mails et LinkedIn connectés, puis propose la configuration en termes simples.",
     "step2Title": "Collez le prompt dans votre agent IA",
     "step3Body": "Rien n’est écrit tant que vous n’avez pas dit oui. L’agent vous montre les contacts trouvés avant de les ajouter, ne crée aucun enregistrement d’exemple, n’envoie rien et vous dit à la fin ce qui existe.",
     "step3Title": "Validez le plan",
@@ -7508,7 +7508,7 @@
       "completedBody": "Tout est en place.",
       "completedTitle": "Votre espace de travail est prêt",
       "eyebrow": "Mate construit",
-      "failedBody": "Tout ce qui est terminé est conservé. Relancez la partie inachevée pour terminer votre espace.",
+      "failedBody": "Tout ce qui est terminé est conservé. Relancez la partie inachevée pour terminer votre espace de travail.",
       "failedTitle": "Une partie de la configuration n’a pas abouti",
       "keepsRunning": "Vous pouvez continuer pendant que la construction s’achève.",
       "phases": {
@@ -7544,8 +7544,8 @@
       "invalidPlan": "Le plan ne correspondait pas à votre espace de travail.",
       "permission": "Votre rôle ne permet pas cette modification.",
       "schemaChanged": "Votre espace de travail a changé pendant cette partie.",
-      "spendCap": "Le budget de configuration de cet espace est épuisé, cette partie s’est donc arrêtée. Tout ce qui est terminé est conservé. Contactez-nous et nous vous aiderons à terminer la configuration.",
-      "supportSubject": "Budget de configuration de l’espace"
+      "spendCap": "Le budget de configuration de cet espace de travail est épuisé, cette partie s’est donc arrêtée. Tout ce qui est terminé est conservé. Contactez-nous et nous vous aiderons à terminer la configuration.",
+      "supportSubject": "Budget de configuration de l’espace de travail"
     },
     "interview": {
       "addEntry": "Ajouter une entrée",
@@ -7600,7 +7600,7 @@
       }
     },
     "plan": {
-      "build": "Construire mon espace",
+      "build": "Construire mon espace de travail",
       "changeNamed": "Modifier {item}",
       "eyebrow": "Le plan de Mate",
       "failedTitle": "Le plan n’a pas pu être préparé",
