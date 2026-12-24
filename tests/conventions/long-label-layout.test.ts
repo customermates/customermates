@@ -17,9 +17,18 @@ describe("long translated labels keep their meaning in narrow slots", () => {
     expect(button).toMatch(/<ActiveShortcutKeys className="[^"]*ml-auto[^"]*h-8[^"]*" id="askMate" \/>/);
   });
 
-  it("wraps the search footer hints as whole units and never inside a hint label", () => {
-    const source = read("app/components/command-palette/global-search-modal.tsx");
-    expect(source).toMatch(/flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-t/);
-    expect(source).toMatch(/function Hint\([^)]*\) \{\s*return \(\s*<div className="[^"]*whitespace-nowrap[^"]*">/);
+  it.each(["app/components/command-palette/global-search-modal.tsx", "components/create-palette/create-palette.tsx"])(
+    "wraps the footer hints of %s as whole units",
+    (palette) => {
+      expect(read(palette)).toMatch(
+        /<div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-t[^"]*">\s*<PaletteHint /,
+      );
+    },
+  );
+
+  it("never wraps inside a hint label", () => {
+    expect(read("components/keyboard/palette-hint.tsx")).toMatch(
+      /function PaletteHint\([^)]*\) \{\s*return \(\s*<div className="[^"]*whitespace-nowrap[^"]*">/,
+    );
   });
 });

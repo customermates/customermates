@@ -1,7 +1,6 @@
 "use client";
 
 import type { LucideIcon } from "lucide-react";
-import type { ReactNode } from "react";
 
 import { CornerDownLeft, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -9,6 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { Kbd, useKeyboardPlatform } from "@/components/keyboard/shortcut-keys";
 import { keyLabel } from "@/components/keyboard/key-matching";
+import { PaletteHint } from "@/components/keyboard/palette-hint";
 import { Badge } from "@/components/ui/badge";
 import {
   CommandDialog,
@@ -91,16 +91,6 @@ function RowText({ title, description }: { title: string; description?: string }
 
       {description ? <span className="truncate text-xs text-muted-foreground">{description}</span> : null}
     </span>
-  );
-}
-
-function Hint({ label, symbol }: { label: string; symbol: ReactNode }) {
-  return (
-    <div className="flex items-center gap-1.5 whitespace-nowrap">
-      <Kbd>{symbol}</Kbd>
-
-      <span>{label}</span>
-    </div>
   );
 }
 
@@ -257,15 +247,15 @@ export function CreatePalette<T extends CreatePaletteTemplate>({
       </CommandList>
 
       <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-t border-border px-4 py-2 text-[11px] text-muted-foreground">
-        <Hint label={t("GlobalSearch.hintNavigate")} symbol="↑↓" />
+        <PaletteHint label={t("GlobalSearch.hintNavigate")} symbol="↑↓" />
 
-        <Hint label={t("GlobalSearch.hintOpen")} symbol={<CornerDownLeft className="size-3" />} />
+        <PaletteHint label={t("GlobalSearch.hintOpen")} symbol={<CornerDownLeft className="size-3" />} />
 
         {hidden > 0 ? (
-          <Hint label={t("CreatePalette.hintBrowseAll", { count: templates.length })} symbol={tabKey} />
+          <PaletteHint label={t("CreatePalette.hintBrowseAll", { count: templates.length })} symbol={tabKey} />
         ) : null}
 
-        {browseAll ? <Hint label={t("CreatePalette.hintMatching")} symbol={tabKey} /> : null}
+        {browseAll ? <PaletteHint label={t("CreatePalette.hintMatching")} symbol={tabKey} /> : null}
       </div>
     </CommandDialog>
   );

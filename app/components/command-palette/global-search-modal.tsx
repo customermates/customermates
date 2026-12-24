@@ -4,7 +4,6 @@ import type { RecordSearchHit } from "@/features/records/record-search.schema";
 import type { CommandActionId, CommandEnvironment, CommandIcon } from "@/components/keyboard/command-registry";
 import type { ListGroup } from "./command-palette-search";
 import type { PaletteEntry, PaletteRecordContext, PaletteTranslator } from "./palette-entries";
-import type { ReactNode } from "react";
 
 import { BookOpen, ChevronLeft, CornerDownLeft, Loader2, Search, WandSparkles } from "lucide-react";
 import { observer } from "mobx-react-lite";
@@ -30,6 +29,7 @@ import {
 import { initialsFor } from "@/core/utils/initials";
 import { Action, Resource } from "@/generated/prisma";
 import { connectedChannels } from "@/components/keyboard/connect-intent";
+import { PaletteHint } from "@/components/keyboard/palette-hint";
 import { workspaceListName } from "@/app/components/workspaces/workspace-identity";
 import { cn } from "@/core/utils/cn";
 import { MateOrb } from "@/components/mate/mate-orb";
@@ -594,13 +594,13 @@ export const GlobalSearchModal = observer(() => {
       </CommandList>
 
       <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-t border-border px-4 py-2 text-[11px] text-muted-foreground">
-        <Hint label={t("GlobalSearch.hintNavigate")} symbol="↑↓" />
+        <PaletteHint label={t("GlobalSearch.hintNavigate")} symbol="↑↓" />
 
-        <Hint label={t("GlobalSearch.hintOpen")} symbol={<CornerDownLeft className="size-3" />} />
+        <PaletteHint label={t("GlobalSearch.hintOpen")} symbol={<CornerDownLeft className="size-3" />} />
 
-        {level && <Hint label={t("Common.actions.back")} symbol="Esc" />}
+        {level && <PaletteHint label={t("Common.actions.back")} symbol="Esc" />}
 
-        {mateAvailable && query && !level && <Hint label={t("GlobalSearch.hintAskMate")} symbol={tabKey} />}
+        {mateAvailable && query && !level && <PaletteHint label={t("GlobalSearch.hintAskMate")} symbol={tabKey} />}
       </div>
     </CommandDialog>
   );
@@ -644,15 +644,5 @@ function PaletteRow({ row }: { row: PaletteRowData }) {
 
       {entry?.shortcut && <ShortcutKeys id={entry.shortcut} />}
     </CommandItem>
-  );
-}
-
-function Hint({ label, symbol }: { label: string; symbol: ReactNode }) {
-  return (
-    <div className="flex items-center gap-1.5 whitespace-nowrap">
-      <Kbd>{symbol}</Kbd>
-
-      <span>{label}</span>
-    </div>
   );
 }
