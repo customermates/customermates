@@ -61,7 +61,7 @@
       "putField": "Veld",
       "putRelationship": "Relatie",
       "putType": "Type",
-      "recipientEmail": "Verzonden naar",
+      "recipientEmail": "Verstuurd naar",
       "removalReason": "Reden van verwijdering",
       "removedAt": "Verwijderd uit de werkruimte",
       "restore": "Hersteld",
@@ -80,7 +80,7 @@
         "generic": "Klaar om een wijziging door te voeren die jouw goedkeuring nodig heeft",
         "genericPermanent": "Klaar om {target} definitief te verwijderen",
         "messages": {
-          "discard": "Klaar om het concept te verwijderen",
+          "discard": "Klaar om het concept weg te gooien",
           "draft": "Klaar om een concept op te slaan",
           "send": "Klaar om een echt bericht te versturen",
           "triage": "Klaar om de gespreksstatus te wijzigen"
@@ -200,7 +200,7 @@
           "bookingChanged": "een boeking wordt geannuleerd of verplaatst",
           "dateReached": "een datum wordt bereikt",
           "fieldChanged": "een veld verandert",
-          "formSubmitted": "een formulier wordt verzonden",
+          "formSubmitted": "een formulier wordt verstuurd",
           "messageReceived": "een bericht binnenkomt",
           "recordCreated": "een record wordt aangemaakt",
           "recordUpdated": "een record wordt bijgewerkt",
@@ -264,9 +264,9 @@
         },
         "messages": {
           "discard": {
-            "done": "Concept verwijderd",
-            "error": "Kon het concept niet verwijderen",
-            "running": "Concept verwijderen"
+            "done": "Concept weggegooid",
+            "error": "Kon het concept niet weggooien",
+            "running": "Concept weggooien"
           },
           "draft": {
             "done": "Concept opgeslagen",
@@ -588,7 +588,7 @@
       "turnError": "Ik kon dat verzoek niet afronden. Probeer het opnieuw.",
       "turnErrorWithTool": "Ik kon dat verzoek niet afronden. De laatste actie is mislukt: {reason}"
     },
-    "send": "Verzenden",
+    "send": "Versturen",
     "stop": "Stoppen",
     "suggestions": {
       "pages": {
@@ -596,7 +596,7 @@
           "data": {
             "accounts-add-channel": {
               "label": "Nog een kanaal toevoegen",
-              "prompt": "Loop me stap voor stap door het toevoegen van nog een berichtenkanaal aan Customermates."
+              "prompt": "Leg me stap voor stap uit hoe ik nog een berichtenkanaal aan Customermates toevoeg."
             },
             "accounts-list": {
               "label": "Welke accounts zijn gekoppeld?",
@@ -610,15 +610,15 @@
           "empty": {
             "accounts-connect-email": {
               "label": "Mijn e-mail koppelen",
-              "prompt": "Loop me stap voor stap door het koppelen van mijn e-mailaccount aan Customermates."
+              "prompt": "Leg me stap voor stap uit hoe ik mijn e-mailaccount aan Customermates koppel."
             },
             "accounts-connect-linkedin": {
               "label": "LinkedIn koppelen",
-              "prompt": "Loop me stap voor stap door het koppelen van LinkedIn aan Customermates."
+              "prompt": "Leg me stap voor stap uit hoe ik LinkedIn aan Customermates koppel."
             },
             "accounts-connect-whatsapp": {
               "label": "WhatsApp koppelen",
-              "prompt": "Loop me stap voor stap door het koppelen van WhatsApp aan Customermates."
+              "prompt": "Leg me stap voor stap uit hoe ik WhatsApp aan Customermates koppel."
             }
           }
         },
@@ -674,7 +674,7 @@
             },
             "default-import": {
               "label": "Hoe importeer ik mijn gegevens?",
-              "prompt": "Loop me door het importeren van mijn bestaande records, bijvoorbeeld uit een spreadsheet, in Customermates."
+              "prompt": "Leg me stap voor stap uit hoe ik mijn bestaande records, bijvoorbeeld uit een spreadsheet, in Customermates importeer."
             },
             "default-setup": {
               "label": "Help me mijn CRM in te richten",
@@ -686,7 +686,7 @@
           "data": {
             "inbox-add-channel": {
               "label": "Nog een kanaal koppelen",
-              "prompt": "Loop me stap voor stap door het koppelen van nog een berichtenkanaal aan Customermates."
+              "prompt": "Leg me stap voor stap uit hoe ik nog een berichtenkanaal aan Customermates koppel."
             },
             "inbox-explain-data": {
               "label": "Laat zien hoe de inbox werkt",
@@ -700,11 +700,11 @@
           "empty": {
             "inbox-connect-email": {
               "label": "Mijn e-mail koppelen",
-              "prompt": "Loop me stap voor stap door het koppelen van mijn e-mailaccount aan de Customermates-inbox."
+              "prompt": "Leg me stap voor stap uit hoe ik mijn e-mailaccount aan de Customermates-inbox koppel."
             },
             "inbox-connect-whatsapp": {
               "label": "WhatsApp koppelen",
-              "prompt": "Loop me stap voor stap door het koppelen van WhatsApp aan de Customermates-inbox."
+              "prompt": "Leg me stap voor stap uit hoe ik WhatsApp aan de Customermates-inbox koppel."
             },
             "inbox-explain": {
               "label": "Laat zien hoe de inbox werkt",
@@ -1181,7 +1181,7 @@
     "neverRun": "Nog niet uitgevoerd",
     "new": "Nieuwe automatisering",
     "notificationKind": {
-      "dueToday": "Vandaag aan de beurt",
+      "dueToday": "Deadline vandaag",
       "replyReceived": "Antwoord ontvangen",
       "ruleAlert": "Melding van een automatisering"
     },
@@ -1362,7 +1362,7 @@
         "title": "Als een veld past"
       },
       "createRecord": {
-        "hint": "Een taak, een klant, een deal of een contact",
+        "hint": "Een taak, een klant, een deal of een contactpersoon",
         "title": "Een record aanmaken"
       },
       "empty": "Geen stap past bij je zoekopdracht.",
@@ -1370,11 +1370,11 @@
         "agent": "Agent",
         "condition": "Voorwaarde",
         "integrations": "Integraties",
-        "people": "Mensen",
+        "people": "Personen",
         "record": "Record"
       },
       "notify": {
-        "hint": "Bel en e-mail, zoals die persoon het heeft ingesteld",
+        "hint": "Melding in de app en e-mail, zoals de persoon het heeft ingesteld",
         "title": "Iemand een melding sturen"
       },
       "search": "Stappen zoeken",
@@ -1398,7 +1398,7 @@
       "answerEnquiries": {
         "description": "Laat je agent bij een verstuurd formulier een antwoord in jouw toon opstellen en je een melding sturen om het te controleren.",
         "effects": {
-          "agent": "Stel een antwoord aan {record} op in mijn toon. Beantwoord de gestelde vraag, hou het kort en vriendelijk en bewaar het als concept ter controle. Verstuur niets.",
+          "agent": "Stel een antwoord aan {record} op in mijn toon. Beantwoord de gestelde vraag, hou het kort en vriendelijk en sla het op als concept ter controle. Verstuur niets.",
           "notify": "Het antwoord aan {record} controleren"
         },
         "title": "Nieuwe aanvragen beantwoorden"
@@ -1860,7 +1860,7 @@
       "switchToBoardViewDisabled": "Deze lijst heeft geen veld om op te groeperen",
       "switchToCalendarViewDisabled": "Deze lijst heeft geen datumveld voor een agenda",
       "themeSwitcher": "Thema wisselen",
-      "tooltipFields": "Weergave",
+      "tooltipFields": "Uiterlijk",
       "tooltipFilters": "Filters"
     },
     "avatarUrlDescription": "Voeg optioneel een link naar een afbeelding toe die als je avatar wordt gebruikt. De afbeelding moet openbaar toegankelijk zijn.",
@@ -1995,7 +1995,7 @@
       "bookingHoursInvalid": "Het einde moet na het begin liggen.",
       "bookingImageRequired": "Upload een afbeelding, of kies een andere optie bij “Afbeelding”.",
       "bookingLinkHasUpcomingBookings": "Deze boekingspagina heeft nog aankomende boekingen ({count}). Pauzeer de pagina met de schakelaar of annuleer eerst deze boekingen.",
-      "bookingLinkLimitReached": "Je kunt maximaal {limit} boekingspagina's hebben. Verwijder er een om een nieuwe te maken.",
+      "bookingLinkLimitReached": "Je kunt maximaal {limit} boekingspagina's hebben. Verwijder er een om een nieuwe aan te maken.",
       "bookingLinkNotFound": "ID van boekingspagina niet gevonden of niet toegankelijk.",
       "bookingListInvalid": "Deze lijst of dit veld kan niet voor boekingen worden gebruikt.",
       "bookingRateLimited": "Te veel boekingspogingen. Probeer het later opnieuw.",
@@ -2007,14 +2007,14 @@
       "calendarExportIncomplete": "Deze periode heeft meer items dan in één export passen. Kies een kortere periode of strengere bronfilters.",
       "calendarNeedsReconnect": "Koppel je Google- of Microsoft-account opnieuw onder Instellingen › Koppelingen om agendawijzigingen toe te staan en probeer het daarna opnieuw.",
       "calendarNotFound": "Agenda-ID niet gevonden of niet toegankelijk.",
-      "calendarSubscriptionLimitReached": "Je kunt maximaal {limit} agenda-abonnementen hebben. Trek er een in om een nieuwe te maken.",
+      "calendarSubscriptionLimitReached": "Je kunt maximaal {limit} agenda-abonnementen hebben. Trek er een in om een nieuw abonnement aan te maken.",
       "calendarSubscriptionNotFound": "Dit agenda-abonnement bestaat niet meer.",
       "calendarWriteUnavailable": "Er is geen gekoppelde Google- of Microsoft-agenda die kan worden gewijzigd. Koppel eerst een agenda onder Instellingen › Koppelingen.",
       "channelAlreadyLinked": "Dit telefoonnummer, e-mailadres of profiel is al gekoppeld aan een ander record.",
       "chatThreadRequired": "Dit is een e-mailgesprek. Stuur een e-mail om erop te antwoorden in plaats van een chatbericht.",
       "connectedAccountEmailChangeRequired": "Geef een handtekening, e-mailinstellingen of beide mee.",
       "connectedAccountNotFound": "Kanaal-ID niet gevonden of niet toegankelijk.",
-      "contactInquiryNotDelivered": "Het bericht kon niet worden verzonden. Probeer het over een paar minuten opnieuw.",
+      "contactInquiryNotDelivered": "Het bericht kon niet worden verstuurd. Probeer het over een paar minuten opnieuw.",
       "customFieldInvalidDate": "De datumwaarde is ongeldig. Gebruik het ISO 8601-datumformaat (bijv. 2024-01-15) of het ISO 8601-datum-tijdformaat (bijv. 2024-01-15T00:00:00Z).",
       "dataViewAllNameImmutable": "De weergave Alle kan niet worden hernoemd. Laat name weg en werk alleen de gevraagde state-instellingen bij. Lees config voor ondersteunde instellingen en list voor de huidige status voordat je het opnieuw probeert.",
       "dataViewNameMismatch": "De naam komt niet overeen met deze opgeslagen weergave. Lees de weergave en bevestig de exacte naam voordat je deze verwijdert.",
@@ -2022,17 +2022,17 @@
       "dataViewUpdateEmpty": "Geef een naam of minstens één weergave-instelling op om bij te werken.",
       "demoMode": "Deze actie is niet beschikbaar in de demomodus. Log in voor toegang tot alle functies.",
       "disposableEmail": "Met tijdelijke e-mailadressen kun je geen proefperiode starten. Gebruik je zakelijke of persoonlijke e-mailadres.",
-      "draftAlreadySent": "Dit concept is al verzonden.",
+      "draftAlreadySent": "Dit concept is al verstuurd.",
       "draftChanged": "Dit concept is gewijzigd nadat je het opende.",
       "draftFilesEmailOnly": "Alleen e-mailconcepten kunnen bijlagen bevatten.",
-      "draftMessageNotFound": "Dat concept is niet gevonden. Het is mogelijk al verzonden of weggegooid.",
+      "draftMessageNotFound": "Dat concept is niet gevonden. Het is mogelijk al verstuurd of weggegooid.",
       "draftRecipientsChanged": "Deze ontvangers komen niet overeen met het opgeslagen concept. Een nieuw bericht behoudt zijn Aan-ontvangers, en Bcc-ontvangers kunnen niet naar Aan of Cc worden verplaatst.",
-      "draftSendInProgress": "Dit concept wordt al verzonden. Controleer het gesprek over een moment.",
-      "draftSendOutcomeUnknown": "Dit concept is mogelijk al verzonden, maar dat kon niet worden bevestigd. Controleer het gesprek en je map Verzonden. Wil je het toch verzenden, bewerk en werk het concept dan eerst bij.",
+      "draftSendInProgress": "Dit concept wordt al verstuurd. Controleer het gesprek over een moment.",
+      "draftSendOutcomeUnknown": "Dit concept is mogelijk al verstuurd, maar dat kon niet worden bevestigd. Controleer het gesprek en je map Verzonden. Wil je het toch versturen, bewerk het concept dan eerst en werk het bij.",
       "draftTargetMismatch": "Dit concept hoort bij een ander gesprek of kanaal.",
-      "draftThreadNotSent": "Dit gesprek bestaat alleen als opgeslagen concept. Verzend het met zijn draftMessageId en draftRevision.",
+      "draftThreadNotSent": "Dit gesprek bestaat alleen als opgeslagen concept. Verstuur het met de draftMessageId en draftRevision ervan.",
       "draftToRecipientsLocked": "Een opgeslagen nieuw bericht behoudt zijn Aan-ontvangers. Gooi het concept weg en start een nieuw bericht om iemand anders aan te schrijven.",
-      "duplicateOutboundSuppressed": "Er is zojuist een identiek bericht naar dit gesprek verzonden. Wijzig de tekst of wacht een minuut voordat je het opnieuw probeert.",
+      "duplicateOutboundSuppressed": "Er is zojuist een identiek bericht naar dit gesprek verstuurd. Wijzig de tekst of wacht een minuut voordat je het opnieuw probeert.",
       "duplicateWebhookEvents": "Dubbele gebeurtenissen zijn niet toegestaan.",
       "duplicateWebhookHeaders": "Dubbele headernamen zijn niet toegestaan.",
       "emailAlreadyExists": "Er bestaat al een account met dit e-mailadres.",
@@ -2169,7 +2169,7 @@
       "routineScheduleInvalid": "Dat schema is geen geldige cron-expressie.",
       "routineScheduleRequired": "Kies een schema of een eenmalige datum voor deze automatisering.",
       "routineScheduleTooFrequent": "Dit schema wordt te vaak uitgevoerd. Geplande automatiseringen kunnen maximaal eenmaal per 15 minuten draaien.",
-      "routinesCloudOnly": "Routines zijn alleen beschikbaar in Customermates Cloud. Gebruik op een zelf gehoste instantie automatiseringen of verbind een AI-client via de MCP-server.",
+      "routinesCloudOnly": "Geplande automatiseringen zijn alleen beschikbaar in Customermates Cloud. Gebruik op een zelf gehoste instantie andere automatiseringen of koppel een AI-client via de MCP-server.",
       "routinesRequireCloud": "Geplande automatiseringen draaien op Customermates Cloud. Een zelf gehoste instantie kan ze niet uitvoeren.",
       "routinesRequirePlan": "Geplande automatiseringen zijn niet inbegrepen in het Free-abonnement. Upgrade naar Starter ({price} per gebruiker per maand) om ze te gebruiken.",
       "routineTestRequiresEnabled": "Schakel de automatisering in voordat je die test.",
@@ -2177,7 +2177,7 @@
       "routineTriggerEventsRequired": "Selecteer minstens één gebeurtenis voor deze automatisering.",
       "salesNavigatorNotAvailable": "Bij dit LinkedIn-account is Sales Navigator niet gekoppeld.",
       "salesNavigatorRequiresLinkedin": "Sales Navigator vereist een gekoppeld LinkedIn-account, maar dit account is {provider}.",
-      "sendEmailTargetRequired": "Selecteer een gesprek of een account om vanuit te verzenden.",
+      "sendEmailTargetRequired": "Kies een gesprek of een account om vanuit te versturen.",
       "serviceBusy": "De werkruimte is bezig met een andere wijziging, zoals een import. Probeer het zo meteen opnieuw.",
       "signInRateLimited": "Te veel mislukte inlogpogingen voor dit e-mailadres. Wacht 15 minuten of log op een andere manier in.",
       "socialActionRequiresSocialAccount": "Deze actie vereist een gekoppeld LinkedIn- of Instagram-account, maar dit account is {provider}.",
@@ -2217,7 +2217,7 @@
       "webhookDeliveryInProgress": "Deze bezorging wordt nog verstuurd. Verstuur opnieuw zodra deze is geslaagd of mislukt.",
       "webhookDeliveryNotFound": "Webhooklevering-ID niet gevonden of niet toegankelijk.",
       "webhookDestinationNotAllowed": "Deze bestemming is niet toegestaan. Gebruik een openbaar adres.",
-      "webhookDisabled": "Deze webhook is uitgeschakeld of is niet meer geabonneerd op deze gebeurtenis. Schakel hem in of abonneer je op de gebeurtenis en verzend daarna opnieuw.",
+      "webhookDisabled": "Deze webhook is uitgeschakeld of is niet meer geabonneerd op deze gebeurtenis. Schakel hem in of abonneer je op de gebeurtenis en verstuur daarna opnieuw.",
       "webhookEndpointInvalid": "Voer een HTTP- of HTTPS-webhook-URL in met een geldige host en zonder gebruikersnaam of wachtwoord.",
       "webhookEventsRequired": "Selecteer minstens één gebeurtenis.",
       "webhookHeaderNameInvalid": "Headernamen mogen alleen letters, cijfers en HTTP-tokentekens bevatten.",
@@ -2295,11 +2295,11 @@
         "updated": "Zichtbaarheid van account gewijzigd"
       },
       "form": {
-        "submitted": "Formulier verzonden"
+        "submitted": "Formulier verstuurd"
       },
       "legal": {
         "documents_accepted": "Juridische documenten geaccepteerd",
-        "notice_sent": "Juridische kennisgeving verzonden"
+        "notice_sent": "Juridische kennisgeving verstuurd"
       },
       "messaging": {
         "calendar": {
@@ -2701,7 +2701,7 @@
       },
       "fields": "Velden",
       "groupBy": "Groeperen op",
-      "layout": "Weergave",
+      "layout": "Lay-out",
       "layouts": {
         "board": "Bord",
         "calendar": "Agenda",
@@ -2814,7 +2814,7 @@
     "emailPreviewTitle": "Voorbeeld",
     "emailSaved": "E-mailinstellingen opgeslagen",
     "emailSignatureContent": "Inhoud van handtekening",
-    "emailSignatureDescription": "Wordt automatisch toegevoegd aan e-mails die vanuit dit account worden verzonden.",
+    "emailSignatureDescription": "Wordt automatisch toegevoegd aan e-mails die vanuit dit account worden verstuurd.",
     "emailSignatureEnabled": "Handtekening toevoegen",
     "emailSignatureHint": "Ondersteunt e-mailveilige Markdown voor nadruk, links, lijsten, citaten en scheidingslijnen.",
     "emailSignaturePlaceholder": "**Benjamin Wagner**\nOprichter bij Customermates",
@@ -2960,7 +2960,7 @@
     "calendarAttendees": "Deelnemers",
     "calendarCancelled": "Geannuleerd",
     "calendarJoinMeeting": "Deelnemen aan afspraak",
-    "calendarMeeting": "Vergadering",
+    "calendarMeeting": "Afspraak",
     "calendarNoTitle": "Afspraak zonder titel",
     "calendarResponseMaybe": "Misschien",
     "calendarResponseNo": "Afgewezen",
@@ -3015,7 +3015,7 @@
     },
     "automation": {
       "agent": "Agent",
-      "ai": "Maken met AI",
+      "ai": "Aanmaken met AI",
       "blankDescription": "Een lege keten. Kies een trigger en voeg dan stappen toe.",
       "exact": "Exact",
       "placeholder": "Beschrijf wat er moet gebeuren of zoek een sjabloon"
@@ -3024,8 +3024,8 @@
     "hintBrowseAll": "Alle {count} sjablonen bekijken",
     "hintMatching": "Alleen treffers tonen",
     "list": {
-      "ai": "Lijst maken met AI",
-      "aiRequest": "Maak in deze werkruimte een nieuwe lijst hiervoor: {text}",
+      "ai": "Lijst aanmaken met AI",
+      "aiRequest": "Maak hiervoor een nieuwe lijst aan in deze werkruimte: {text}",
       "blank": "Lege lijst",
       "blankDescription": "Geef hem een naam en voeg dan velden toe.",
       "libraryHeading": "Uit de sjabloonbibliotheek",
@@ -3073,7 +3073,7 @@
     "widgetEditor": {
       "addTitle": "Widget toevoegen",
       "appearance": {
-        "chartStyle": "Diagramstijl",
+        "chartStyle": "Grafiekstijl",
         "colorOption": "Kleur {number}",
         "colors": "Kleuren",
         "showFilters": "Aantal activiteiten en filters tonen",
@@ -3159,7 +3159,7 @@
         "configureDescription": "Kies wat deze widget toont en hoe die eruitziet."
       },
       "tabs": {
-        "appearance": "Weergave",
+        "appearance": "Uiterlijk",
         "data": "Gegevens",
         "filtersLabel": "{count, plural, =0 {Filters, geen actief} =1 {Filters, 1 actief} other {Filters, # actief}}"
       },
@@ -3176,7 +3176,7 @@
   "DataTransfer": {
     "export": {
       "action": "Exporteren als JSON",
-      "failed": "De records konden niet worden geëxporteerd. Controleer je filters en machtigingen.",
+      "failed": "De records konden niet worden geëxporteerd. Controleer je filters en rechten.",
       "success": "{count, plural, one {# record geëxporteerd} other {# records geëxporteerd}}.",
       "xlsxAction": "Exporteren als Excel (.xlsx)"
     },
@@ -3187,7 +3187,7 @@
     },
     "recordImport": {
       "create": "Aanmaken met geëxporteerde ID's",
-      "failed": "De records konden niet worden geïmporteerd. Controleer het bestand en de machtigingen.",
+      "failed": "De records konden niet worden geïmporteerd. Controleer het bestand en je rechten.",
       "fileHint": "Kies een Customermates-JSON-export voor deze lijst.",
       "mode": "Importmodus",
       "ready": "{count, plural, one {# record} other {# records}} en {links, plural, one {# koppeling} other {# koppelingen}} staan klaar om te worden geïmporteerd.",
@@ -3285,7 +3285,7 @@
     "addToGroup": "Toevoegen aan {group}",
     "board": {
       "chooseField": "Groeperen op veld",
-      "createField": "Een veld met enkele keuze maken",
+      "createField": "Een veld met enkele keuze aanmaken",
       "promptBody": "Kies een veld om op te groeperen. Elke waarde wordt een kolom op het bord.",
       "promptTitle": "Kies hoe dit bord wordt gegroepeerd"
     },
@@ -3302,7 +3302,7 @@
       "endDateField": "Einddatumveld",
       "entryLabel": "{name}, {date}",
       "keyboardInstructions": "Druk op Enter om een record te openen. Druk op de spatiebalk om het op te pakken. Kies met de pijltoetsen een andere dag en druk op de spatiebalk om het daarheen te verplaatsen. Druk op Escape om te annuleren.",
-      "mode": "Kalenderweergave",
+      "mode": "Agendaweergave",
       "modes": {
         "agenda": "Agenda",
         "month": "Maand",
@@ -3319,8 +3319,8 @@
       "previousWeek": "Vorige week",
       "truncated": "{shown} van {total} records in deze periode worden getoond. Verfijn de filters om de rest te zien."
     },
-    "collapseColumn": "Kolom invouwen",
-    "collapseGroup": "Groep {group} invouwen",
+    "collapseColumn": "Kolom samenvouwen",
+    "collapseGroup": "Groep {group} samenvouwen",
     "dragToReorderNamed": "Sleep om de volgorde te wijzigen: {name}",
     "editOption": "Optie bewerken",
     "expandColumn": "{name} uitvouwen",
@@ -3391,7 +3391,7 @@
     "summaries": "Samenvattingen",
     "views": {
       "activityCount": "{count, plural, one {# activiteit} other {# activiteiten}}",
-      "aiLabel": "Vraag Mate over {name}",
+      "aiLabel": "Vraag Mate iets over {name}",
       "all": "Alle",
       "allTab": {
         "activity": "Alle activiteit",
@@ -3705,7 +3705,7 @@
   "ForgotPasswordForm": {
     "backToSignIn": "Weet je je wachtwoord weer? <backToSignInLink>Inloggen</backToSignInLink>",
     "resetLinkInvalid": "De resetlink is verlopen. Vraag een nieuwe link aan.",
-    "sendCta": "Resetlink verzenden",
+    "sendCta": "Resetlink versturen",
     "sentBody": "We hebben een link om je wachtwoord opnieuw in te stellen naar {email} gestuurd. Open hem om een nieuw wachtwoord te kiezen.",
     "title": "Wachtwoord vergeten"
   },
@@ -3739,8 +3739,8 @@
   },
   "HomepageWorkspacePrompt": {
     "live": "Live werkruimte, klik gerust rond",
-    "send": "Verzenden",
-    "sendTo": "Verzenden naar"
+    "send": "Versturen",
+    "sendTo": "Versturen naar"
   },
   "InactiveCard": {
     "body": "Zodra je toegang weer actief is, laad je deze pagina opnieuw om verder te gaan.",
@@ -3773,7 +3773,7 @@
       "draftEdit": "Bewerken",
       "draftSaved": "Concept opgeslagen. Je vindt het in de inbox.",
       "draftSendNow": "Concept versturen",
-      "draftSentEarlier": "Dit concept is al verzonden. Er is niets opnieuw verzonden.",
+      "draftSentEarlier": "Dit concept is al verstuurd. Er is niets opnieuw verstuurd.",
       "emailContent": "E-mailinhoud",
       "emojiPicker": "Emoji invoegen",
       "from": "Van",
@@ -3781,8 +3781,8 @@
       "inmailSubjectPlaceholder": "Onderwerp van InMail",
       "loadLatestDraft": "Nieuwste versie laden",
       "loadRemoteImages": "Externe afbeeldingen laden",
-      "messageSent": "Bericht verzonden.",
-      "messageSentPendingSync": "Bericht verzonden. Het verschijnt in de inbox zodra je mailbox het heeft gesynchroniseerd.",
+      "messageSent": "Bericht verstuurd.",
+      "messageSentPendingSync": "Bericht verstuurd. Het verschijnt in de inbox zodra je mailbox het heeft gesynchroniseerd.",
       "moreSendOptions": "Meer verzendopties",
       "noContacts": "Geen records.",
       "retry": "Opnieuw proberen",
@@ -3791,8 +3791,8 @@
       "sendAs": "Versturen als",
       "sendInBackground": "Je kunt gewoon verder werken. Je krijgt een melding zodra het is verstuurd.",
       "sendMyDraft": "Mijn versie versturen",
-      "sendOutcomeUnknown": "Het is mogelijk verzonden. Controleer het gesprek voordat je het opnieuw verstuurt.",
-      "sendStarted": "Bericht wordt verzonden",
+      "sendOutcomeUnknown": "Het is mogelijk verstuurd. Controleer het gesprek voordat je het opnieuw verstuurt.",
+      "sendStarted": "Bericht wordt verstuurd",
       "subjectPlaceholder": "Onderwerp",
       "toLabel": "Aan",
       "typeMessage": "Typ een bericht…",
@@ -3843,7 +3843,7 @@
     "hideQuotedText": "Geciteerde tekst verbergen",
     "lastMessageDirections": {
       "inbound": "Ontvangen",
-      "outbound": "Verzonden"
+      "outbound": "Verstuurd"
     },
     "learnMore": "Meer informatie",
     "linkedinContact": "LinkedIn-contact",
@@ -3899,7 +3899,7 @@
     "shareToCrmViaAccount": "Dit account wordt gedeeld met je team, dus alle gesprekken ervan zijn zichtbaar",
     "showQuotedText": "Geciteerde tekst tonen",
     "statusReceived": "Ontvangen",
-    "statusSent": "Verzonden",
+    "statusSent": "Verstuurd",
     "systemEvent": "Systeemgebeurtenis",
     "threadStates": {
       "closed": "Gesloten",
@@ -4009,7 +4009,7 @@
       "goInbox": "Inbox",
       "goKnowledgeBase": "Kennisbank",
       "goList": "Lijsten op hun positie in je zijbalk",
-      "goRoutines": "Routines",
+      "goRoutines": "Automatiseringen",
       "goSettings": "Instellingen",
       "goWorkspaces": "Van werkruimte wisselen",
       "openFilters": "Filters van een lijst openen",
@@ -4325,7 +4325,7 @@
       "ruleAlert": "Wanneer een van je automatiseringen je iets meldt."
     },
     "kinds": {
-      "dueToday": "Vandaag aan de beurt",
+      "dueToday": "Deadline vandaag",
       "replyReceived": "Ontvangen antwoorden",
       "ruleAlert": "Meldingen van automatiseringen"
     },
@@ -4333,9 +4333,9 @@
     "markRead": "Markeren als gelezen",
     "pageFilters": {
       "all": "Alle",
-      "dueToday": "Vandaag",
+      "dueToday": "Deadline vandaag",
       "replyReceived": "Antwoorden",
-      "ruleAlert": "Automatisch",
+      "ruleAlert": "Automatiseringen",
       "unread": "Ongelezen"
     },
     "panelFilterLabel": "Ongelezen of alle meldingen tonen",
@@ -4391,7 +4391,7 @@
   },
   "OnboardingPlaybooks": {
     "agencies": {
-      "description": "Briefs, pitches en retainers met meerdere mensen aan de kant van de klant.",
+      "description": "Briefings, pitches en retainers met meerdere personen aan de kant van de klant.",
       "followUps": "Briefs en pitches koelen snel af. Elk open gesprek heeft een eigenaar, een volgende stap en een datum.\n\n## Stappen\n1. Reageer binnen 1 werkdag op een nieuwe brief of aanvraag.\n2. Stuur na een gesprek nog dezelfde dag een samenvatting met beslissingen, open vragen en de volgende stap.\n3. Vraag na het versturen van een voorstel na 3 werkdagen hoe het ervoor staat en bied aan het samen door te nemen.\n4. Is er geen antwoord, volg dan na 7 werkdagen op met één nuttige toevoeging, bijvoorbeeld een planning of een voorbeeld van vergelijkbaar werk.\n5. Vraag na een derde bericht zonder antwoord of je het onderwerp voorlopig mag afsluiten en noteer een volgende stap voor 30 dagen later.\n6. Bedank bij een verloren pitch, vraag naar de reden en noteer die bij het gesprek.",
       "label": "Bureaus",
       "salesPlaybook": "## Hoe we opdrachten binnenhalen\nNieuwe projecten komen voort uit briefs, doorverwijzingen en bestaande klanten die meer vragen. Klanten kiezen een team waarvan ze vertrouwen dat het op tijd levert.\n\n## Een brief of scopeverzoek beantwoorden\n1. Bevestig dat we het hebben ontvangen en laat weten wanneer ze van ons horen.\n2. Vraag wat we nodig hebben om de scope te bepalen: doel, deadline, budgetbereik, wie akkoord geeft en hoe succes eruitziet.\n3. Stel een kort gesprek voor om de brief door te nemen, met twee concrete tijdsloten.\n4. Noem geen vaste prijs voordat de scope duidelijk is. Als ernaar gevraagd wordt, geef dan een bereik en de aannames erachter.\n\n## Na een pitch of voorstel\n- Stuur het voorstel naar elke beslisser die we kennen, met een korte samenvatting en de volgende stap.\n- Spreek tijdens het gesprek zo mogelijk een beslisdatum af.\n- Als de klant niets meer laat horen, volg dan de opvolgregels.\n\n## Bestaande klanten\n- Beantwoord een wijzigingsverzoek door te bevestigen wat er verandert in scope, planning en kosten voordat het werk begint.\n- Beloof nooit een opleverdatum die de projectleider niet heeft bevestigd.",
@@ -4496,7 +4496,7 @@
       },
       "local": {
         "ariaLabel": "Lokale Claude-app",
-        "description": "We maken één sleutel en tonen alleen het installatiefragment dat je nodig hebt.",
+        "description": "We maken één sleutel aan en tonen alleen het installatiefragment dat je nodig hebt.",
         "title": "Kies je lokale Claude-app"
       },
       "methods": {
@@ -4621,13 +4621,13 @@
       "emailCount": "{current} van {max} e-mailadressen · scheid ze met een komma of druk op Enter",
       "emailPlaceholder": "collega@voorbeeld.nl",
       "linkDescription": "Iedereen met deze link kan lid worden van je team. De link is 7 dagen geldig.",
-      "linkFailed": "De uitnodigingslink kon niet worden gemaakt.",
+      "linkFailed": "De uitnodigingslink kon niet worden aangemaakt.",
       "loadingLink": "Link wordt gegenereerd…",
       "send": "Uitnodigingen versturen",
-      "sendFailed": "{failed, plural, one {De uitnodiging kon niet worden verzonden.} other {De # uitnodigingen konden niet worden verzonden.}}",
+      "sendFailed": "{failed, plural, one {De uitnodiging kon niet worden verstuurd.} other {De # uitnodigingen konden niet worden verstuurd.}}",
       "sendFailedDescription": "De e-mailservice heeft ze niet geaccepteerd. Deel in plaats daarvan de uitnodigingslink.",
-      "sendPartlyFailed": "{sent, plural, one {# uitnodiging verzonden} other {# uitnodigingen verzonden}}, {failed, plural, one {# kon niet worden verzonden.} other {# konden niet worden verzonden.}}",
-      "sentSuccess": "{count, plural, one {# uitnodiging verzonden.} other {# uitnodigingen verzonden.}}",
+      "sendPartlyFailed": "{sent, plural, one {# uitnodiging verstuurd} other {# uitnodigingen verstuurd}}, {failed, plural, one {# kon niet worden verstuurd.} other {# konden niet worden verstuurd.}}",
+      "sentSuccess": "{count, plural, one {# uitnodiging verstuurd.} other {# uitnodigingen verstuurd.}}",
       "tabs": {
         "email": "E-mails versturen",
         "link": "Link delen"
@@ -4636,9 +4636,9 @@
     "playbook": {
       "continue": "Dit playbook gebruiken",
       "optionsLabel": "Playbooks",
-      "skip": "Nu overslaan",
-      "writesDescription": "{pages}. Mate leest deze pagina's voordat het een antwoord opstelt of een volgende stap voorstelt.",
-      "writesTitle": "Drie kennisbankpagina's, klaar om te bewerken"
+      "skip": "Voorlopig overslaan",
+      "writesDescription": "{pages}. Mate leest deze pagina's en stelt pas daarna een antwoord op of een volgende stap voor.",
+      "writesTitle": "Drie Kennisbankpagina's, klaar om te bewerken"
     },
     "profile": {
       "discovery": "Hoe heb je ons gevonden? (optioneel)",
@@ -4682,7 +4682,7 @@
         "title": "Haal je team erbij"
       },
       "playbook": {
-        "subtitle": "Mate schrijft je antwoorden op basis hiervan. Wij zetten het in je kennisbank en je kunt het op elk moment bewerken.",
+        "subtitle": "Mate schrijft je antwoorden op basis hiervan. Wij zetten het in je Kennisbank en je kunt het op elk moment bewerken.",
         "title": "Kies het playbook voor jouw werk"
       },
       "profile": {
@@ -4819,7 +4819,7 @@
       "deactivated": "Gedeactiveerd",
       "disconnected": "Ontkoppeld",
       "peakAt": "Piek bereikt",
-      "peakChannels": "Piek aantal kanalen",
+      "peakChannels": "Piekaantal kanalen",
       "seats": "Plekken"
     },
     "coverage": {
@@ -5171,7 +5171,7 @@
       "title": "Na het versturen"
     },
     "badge": "Gemaakt met Customermates",
-    "blockedBody": "Je bericht kon niet worden verzonden. Probeer het later opnieuw.",
+    "blockedBody": "Je bericht kon niet worden verstuurd. Probeer het later opnieuw.",
     "builder": {
       "addQuestion": "Vraag toevoegen",
       "automationCount": "{count, plural, one {# automatisering} other {# automatiseringen}}",
@@ -5257,8 +5257,8 @@
       "viewMode": "Weergave",
       "workspaceDisabled": "Openbare links en formulieren zijn uitgeschakeld in de instellingen van deze werkruimte."
     },
-    "byline": "Verzonden naar {workspace}",
-    "demoBody": "Dit is de demo, dus er is niets verzonden. Begin gratis om echte antwoorden te verzamelen.",
+    "byline": "Verstuurd naar {workspace}",
+    "demoBody": "Dit is de demo, dus er is niets verstuurd. Begin gratis om echte antwoorden te verzamelen.",
     "demoTitle": "Demoformulier",
     "dialog": {
       "copyLink": "Formulierlink kopiëren",
@@ -5285,7 +5285,7 @@
     "rateLimitedTitle": "Te veel verzoeken",
     "requiredLegend": "Verplicht",
     "sendAnother": "Nog een antwoord versturen",
-    "sending": "Verzenden…",
+    "sending": "Versturen…",
     "sentTitle": "Bedankt",
     "toHome": "Naar customermates.com",
     "unavailableBody": "Het formulier is mogelijk uitgeschakeld of de link is verkeerd getypt. Vraag degene die de link deelde om een nieuwe.",
@@ -5347,7 +5347,7 @@
     "dayLabelWithSum": "{date}: {count, plural, one {# record} other {# records}}, {sum}",
     "days": "Dagen vooruit",
     "itemLabel": "{name}, {date}",
-    "layout": "Weergave",
+    "layout": "Lay-out",
     "layouts": {
       "month": "Maandoverzicht",
       "upcoming": "Binnenkort"
@@ -5367,7 +5367,7 @@
     "showOverdueHelp": "Records met een datum vóór vandaag staan bovenaan. Filter afgeronde records weg, bijvoorbeeld via een status Afgerond, zodat alleen open records meetellen.",
     "sumOf": "Som van {field}",
     "truncated": "De eerste {count} records worden getoond. Verfijn de filters om ze allemaal te zien.",
-    "unavailable": "Deze kalender is niet beschikbaar. Controleer de configuratie of de toegang."
+    "unavailable": "Deze agenda is niet beschikbaar. Controleer de configuratie of de toegang."
   },
   "RecordMapWidgets": {
     "addressField": "Adresveld",
@@ -6295,7 +6295,7 @@
           "unsaved": "Sla deze wijzigingen eerst op. Tot die tijd gebruiken gebeurtenissen de laatst opgeslagen configuratie.",
           "watchedFields": "Bij update-gebeurtenissen moet minstens één gevolgd veld echt wijzigen: {fields}."
         },
-        "description": "Automatiseringen met een gebeurtenis kunnen niet handmatig worden gestart. Voer een van de onderstaande echte acties uit om de gebeurtenisgegevens te maken die deze automatisering nodig heeft.",
+        "description": "Automatiseringen met een gebeurtenis kunnen niet handmatig worden gestart. Voer een van de onderstaande echte acties uit om de gebeurtenis te laten ontstaan die deze automatisering nodig heeft.",
         "instructionsLabel": "Manieren om deze automatisering te activeren"
       },
       "schedule": {
@@ -6817,7 +6817,7 @@
       "pick": "Kies een sjabloon"
     },
     "hubTitle": "Plak een sjabloon. Je AI-agent bouwt het CRM.",
-    "knowledgeLead": "Opzetten voor je eigen kennisbank, ingevuld met jouw gegevens. Het zijn beginpunten, geen kant-en-klare richtlijnen.",
+    "knowledgeLead": "Opzetten voor je eigen Kennisbank, ingevuld met jouw gegevens. Het zijn beginpunten, geen kant-en-klare richtlijnen.",
     "knowledgeTitle": "Kennispagina's die worden aangemaakt",
     "limitsLead": "Ken de grenzen voordat je begint.",
     "limitsTitle": "Wat het sjabloon niet doet",
@@ -6836,8 +6836,8 @@
     "relatedTitle": "Meer sjablonen op dit gebied",
     "routineLead": "Het sjabloon bouwt de geplande automatisering na die dit werk al heeft, zodat die na de opzet blijft draaien.",
     "ruleAgent": "Draait via je agent",
-    "ruleDueAfter": "{days, plural, one {Vervalt na # dag} other {Vervalt na # dagen}}",
-    "ruleDueSame": "Vervalt dezelfde dag",
+    "ruleDueAfter": "{days, plural, one {Deadline na # dag} other {Deadline na # dagen}}",
+    "ruleDueSame": "Deadline op dezelfde dag",
     "ruleEngine": "Automatisering",
     "rulesTitle": "Opvolgregels",
     "searchLabel": "Zoek sjablonen",
@@ -6846,9 +6846,9 @@
     "sourcesLead": "De praktijk achter dit sjabloon komt van deze pagina's.",
     "sourcesTitle": "Bronnen",
     "stagesTitle": "Fasen",
-    "startFree": "Start gratis",
+    "startFree": "Gratis proefperiode starten",
     "step1Body": "Dit sjabloon staat in ongeveer een minuut klaar in je nieuwe werkruimte.",
-    "step1Link": "Start gratis",
+    "step1Link": "Gratis proefperiode starten",
     "step1Title": "Start gratis",
     "step2Body": "Kopieer de prompt hieronder in Claude, ChatGPT of Codex, gekoppeld aan je werkruimte. Hij leest eerst je werkruimte en je gekoppelde e-mail en LinkedIn en stelt dan de opzet in gewone woorden voor.",
     "step2Title": "Plak de prompt in je AI-agent",
@@ -6857,12 +6857,12 @@
     "stepsTitle": "Zo werkt het",
     "switchKit": {
       "checked": "Exportstappen gecontroleerd op {date}.",
-      "cta": "Start gratis",
+      "cta": "Gratis proefperiode starten",
       "exportLabel": "Zo exporteer je",
       "movesLabel": "Wat meegaat",
-      "note": "Je agent past het hulpmiddel dat je achterlaat nooit aan. Hij leest je export, laat zien hoe de kolommen overeenkomen, wacht op je bevestiging en importeert één lijst tegelijk. De import leest .xlsx- en CSV-bestanden tot 10 MB en vijfduizend rijen per blad, en het Free-abonnement bevat [[commercial.limit.free.maxRecords]] records.",
+      "note": "Je agent past de tool die je achterlaat nooit aan. Hij leest je export, laat zien hoe de kolommen overeenkomen, wacht op je bevestiging en importeert één lijst tegelijk. De import leest .xlsx- en CSV-bestanden tot 10 MB en vijfduizend rijen per blad, en het Free-abonnement bevat [[commercial.limit.free.maxRecords]] records.",
       "replacesLabel": "Vervangt",
-      "sectionLead": "Je agent leest een export van het hulpmiddel dat je nu gebruikt en bouwt dezelfde gegevens op in je werkruimte. Elke kit zegt wat meegaat, hoe je exporteert en wat achterblijft.",
+      "sectionLead": "Je agent leest een export van de tool die je nu gebruikt en bouwt dezelfde gegevens op in je werkruimte. Elke kit zegt wat meegaat, hoe je exporteert en wat achterblijft.",
       "sectionTitle": "Neem je gegevens mee: overstapkits",
       "staysLabel": "Wat niet meegaat",
       "templateLabel": "Sjabloon",
@@ -7128,7 +7128,7 @@
     "deliveryStatus": {
       "failed": "Mislukt",
       "pending": "In afwachting",
-      "processing": "Wordt verzonden",
+      "processing": "Wordt verstuurd",
       "success": "Bezorgd"
     },
     "entity": "Record",
@@ -7171,7 +7171,7 @@
     "delete": "Pagina verwijderen",
     "document": "Document",
     "emptyBody": "Geef Mate en gekoppelde AI-tools de bedrijfskennis, processen en richtlijnen die ze nodig hebben.",
-    "emptyBodyReadOnly": "Er zijn nog geen Kennisbank-pagina's aangemaakt.",
+    "emptyBodyReadOnly": "Er zijn nog geen Kennisbankpagina's aangemaakt.",
     "emptyTitle": "Je Kennisbank is leeg",
     "graph": {
       "canvasLabel": "Kaart van de Kennisbankpagina's en hun koppelingen",
@@ -7211,7 +7211,7 @@
       "procedureDescription": "Stappen voor een terugkerende taak, gebruikt wanneer een verzoek past.",
       "procedureHelp": "Gebruik dit voor een terugkerende taak, zoals het onboarden van klanten. Schrijf genummerde stappen en beschrijf het bijbehorende verzoek bij “Wanneer gebruiken”. Mate en gekoppelde AI-tools volgen ze wanneer dat verzoek voorkomt."
     },
-    "linkPage": "Link naar een Kennisbank-pagina…",
+    "linkPage": "Koppelen aan een Kennisbankpagina…",
     "linksHere": "{count, plural, one {# pagina verwijst hierheen} other {# pagina's verwijzen hierheen}}",
     "loadFailed": "Pagina's konden niet worden geladen.",
     "newPage": "Nieuwe pagina",
@@ -7220,10 +7220,10 @@
     "onThisPage": "Op deze pagina",
     "owner": {
       "help": "De persoon, het team of de agent die deze pagina actueel houdt. Agents zien dit bij de pagina.",
-      "label": "Eigenaar",
+      "label": "Bijgehouden door",
       "placeholder": "Bijvoorbeeld supportteam"
     },
-    "pagesLabel": "Kennisbank-pagina's",
+    "pagesLabel": "Kennisbankpagina's",
     "pageTitle": "Paginatitel",
     "previous": "Vorige",
     "proposals": {
@@ -7270,7 +7270,7 @@
     },
     "view": {
       "fullPage": "Volledige pagina",
-      "label": "Weergave van de kennisbank",
+      "label": "Weergave van de Kennisbank",
       "map": "Kaart",
       "pages": "Pagina's",
       "showOnMap": "Op de kaart tonen"
@@ -7308,7 +7308,7 @@
       "title": "Voortgang van de website-import",
       "writing": "Wordt geschreven",
       "writingCount": "Pagina's schrijven · {created}/{total}",
-      "writingStep": "Kennisbank-pagina's schrijven"
+      "writingStep": "Kennisbankpagina's schrijven"
     },
     "generated": {
       "address": {
@@ -7333,7 +7333,7 @@
         "procedures": "Procedures",
         "related": "Zie ook"
       },
-      "pagesHeading": "Kennisbank-pagina's",
+      "pagesHeading": "Kennisbankpagina's",
       "roles": {
         "company_overview": "Bedrijfsoverzicht",
         "customers_and_use_cases": "Klanten en toepassingen",
@@ -7349,7 +7349,7 @@
       "sourcesHeading": "Bronnen"
     },
     "status": {
-      "backgroundBanner": "Mate maakt op de achtergrond nog Kennisbank-pagina's aan. Nieuwe pagina's verschijnen hier zodra ze klaar zijn.",
+      "backgroundBanner": "Mate maakt op de achtergrond nog Kennisbankpagina's aan. Nieuwe pagina's verschijnen hier zodra ze klaar zijn.",
       "failedBody": "Het inrichten stopte voordat alle pagina's klaar waren. Pagina's die al zijn aangemaakt blijven beschikbaar. Je kunt doorgaan en ze bekijken in de Kennisbank.",
       "failedBodyBlocked": "{domain} staat automatisch lezen in de robots.txt niet toe, dus er is niets geïmporteerd. Je kunt in plaats daarvan zelf pagina's toevoegen.",
       "failedBodySynthesis": "De website is gelezen, maar Mate kon de pagina's niet schrijven. Probeer het opnieuw. Pagina's die al zijn aangemaakt blijven beschikbaar.",
@@ -7509,7 +7509,7 @@
       "completedTitle": "Je werkruimte is klaar",
       "eyebrow": "Mate is aan het bouwen",
       "failedBody": "Alles wat al klaar was, blijft behouden. Probeer het onderdeel dat niet is afgerond opnieuw om je werkruimte compleet te maken.",
-      "failedTitle": "Een deel van de installatie is niet afgerond",
+      "failedTitle": "Een deel van de inrichting is niet afgerond",
       "keepsRunning": "Je kunt verdergaan. Het bouwen wordt op de achtergrond afgerond.",
       "phases": {
         "dashboard": "Dashboard",
@@ -7544,8 +7544,8 @@
       "invalidPlan": "Het plan paste niet bij je werkruimte.",
       "permission": "Met jouw rol mag je deze wijziging niet doorvoeren.",
       "schemaChanged": "Je werkruimte is gewijzigd terwijl dit onderdeel bezig was.",
-      "spendCap": "Het installatiebudget van deze werkruimte is op, dus dit onderdeel is gestopt. Alles wat tot nu toe klaar is, blijft behouden. Neem contact met ons op, dan helpen we je de installatie af te maken.",
-      "supportSubject": "Installatiebudget van de werkruimte"
+      "spendCap": "Het inrichtingsbudget van deze werkruimte is op, dus dit onderdeel is gestopt. Alles wat tot nu toe klaar is, blijft behouden. Neem contact met ons op, dan helpen we je de inrichting af te maken.",
+      "supportSubject": "Inrichtingsbudget van de werkruimte"
     },
     "interview": {
       "addEntry": "Een item toevoegen",
@@ -7650,7 +7650,7 @@
         "label": "Hoe reken je af?"
       },
       "purpose": {
-        "hint": "Contacten en taken zijn altijd inbegrepen.",
+        "hint": "Contactpersonen en taken zijn altijd inbegrepen.",
         "label": "Wat wil je bijhouden?"
       },
       "teamSize": {
