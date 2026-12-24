@@ -613,7 +613,7 @@ describe("initial channel errors and existing channel recovery evidence", () => 
     {
       locale: "en" as const,
       query: "Error connecting my Gmail channel",
-      setupAction: "Click Connect account and pick an entry",
+      setupAction: "click Connect account and pick an entry",
       errorAction: "On any other error, start again from Connect account.",
     },
     {
