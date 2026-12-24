@@ -113,6 +113,10 @@ test("the calendar widgets list upcoming records and open a day of the month ove
   const otherDay = preview
     .locator(`[data-calendar-day]:not([data-heat="0"]):not([data-calendar-day="${busyKey}"])`)
     .first();
+  // In the last days of a month, such as 30 and 31 December 2026, the seeded deals leave one busy day in it: the other
+  // one is a month later.
+  const inNextMonth = (await otherDay.count()) === 0;
+  if (inNextMonth) await preview.getByRole("button", { name: "Next month" }).click();
   await expect(otherDay).toBeVisible();
   const [, otherName, otherCount] =
     /^(.+): (\d+) records?/u.exec((await otherDay.getAttribute("aria-label")) ?? "") ?? [];
@@ -125,6 +129,7 @@ test("the calendar widgets list upcoming records and open a day of the month ove
   await expect(otherDrawer.locator("[data-linked-records-table] [data-row-id]")).toHaveCount(
     Math.min(Number(otherCount), 25),
   );
+  if (inNextMonth) await otherDrawer.getByRole("button", { name: "Previous month" }).click();
   await otherDrawer.locator(`[data-widget-detail-chart] [data-calendar-day="${busyKey}"]`).click();
   await expect(drawer.getByRole("heading", { name: day, exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
