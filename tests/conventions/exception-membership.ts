@@ -1,10 +1,10 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { type RegistryShape, exceptionNamedConstants, registryMembers } from "./exception-registry";
-import { OPEN_PLACES_FOLDER, longerThanBefore } from "./open-places";
+import { OPEN_PLACES_FOLDER, risenPlaces } from "./open-places";
 import { readBaseSource, readMergeBaseSource, reviewBaseSha } from "./review-base";
 import { REPO_ROOT } from "./walk";
 
@@ -477,11 +477,12 @@ export function staleRuleParameterConstants(): string[] {
   });
 }
 
-/** The lists of open places that name more of them than on the commit this change started from. */
+/** The files for which a list of open places names more than on the commit this change started from. */
 export function longerPlaceLists(): string[] {
   return readdirSync(join(REPO_ROOT, OPEN_PLACES_FOLDER)).flatMap((name) => {
     const path = `${OPEN_PLACES_FOLDER}/${name}`;
-    return longerThanBefore(name, readFileSync(join(REPO_ROOT, path), "utf8"), readMergeBaseSource(path));
+    const list = readFileSync(join(REPO_ROOT, path), "utf8");
+    return risenPlaces(name, list, readMergeBaseSource(path), (file) => existsSync(join(REPO_ROOT, file)));
   });
 }
 

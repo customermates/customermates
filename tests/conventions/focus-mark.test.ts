@@ -1,30 +1,33 @@
 import postcss, { type Rule } from "postcss";
 import { describe, expect, it } from "vitest";
 
+import { openPlacesOfPublicPages } from "./open-places";
+import { type Finding, problemsOf } from "./rules/finding";
 import { UI_DIRECTORIES } from "./scan-directories";
 import { REPO_SCAN_TIMEOUT_MS, isTestPath, readSourceText, repoFiles } from "./walk";
 
 const MARKS = "components/ui/focus-line.ts";
 const STYLE_SHEET = "styles/globals.css";
-/** The public pages have a look of their own and still draw their own marks; this test covers the app. */
-const PUBLIC_PAGES = ["app/[locale]/(static)/", "components/marketing/"];
 
 const OWN_MARK = /[^\s"'`]*focus[^\s"'`]*:-?(?:ring|outline|border|shadow)(?!\w)[^\s"'`]*/g;
 const LINE_AT_REST = /(?<![\w:-])outline-hidden(?![\w-])/g;
 
 type Source = { file: string; text: string };
 
-function appSources(): Source[] {
+function sourcesWithoutTheMarks(): Source[] {
   return repoFiles(UI_DIRECTORIES, /\.tsx?$/)
-    .filter((file) => file !== MARKS && !isTestPath(file) && !PUBLIC_PAGES.some((page) => file.startsWith(page)))
+    .filter((file) => file !== MARKS && !isTestPath(file))
     .map((file) => ({ file, text: readSourceText(file) }));
 }
 
-function classesMatching(pattern: RegExp, sources = appSources()) {
+function classesMatching(pattern: RegExp, sources = sourcesWithoutTheMarks()): Finding[] {
   return sources.flatMap(({ file, text }) =>
-    text
-      .split("\n")
-      .flatMap((line, index) => [...line.matchAll(pattern)].map(([className]) => `${file}:${index + 1}: ${className}`)),
+    text.split("\n").flatMap((line, index) =>
+      [...line.matchAll(pattern)].map(([className]) => ({
+        place: file,
+        problem: `${file}:${index + 1}: ${className}`,
+      })),
+    ),
   );
 }
 
@@ -46,13 +49,13 @@ describe("one always sees where the keyboard is", () => {
   it(
     `takes every mark from ${MARKS}, never a ring, line or edge of its own`,
     () => {
-      expect(classesMatching(OWN_MARK)).toEqual([]);
+      expect(openPlacesOfPublicPages("focus-marks", classesMatching(OWN_MARK))).toEqual([]);
     },
     REPO_SCAN_TIMEOUT_MS,
   );
 
   it("switches the browser's line off with outline-none, because outline-hidden draws one at rest in the contrast mode", () => {
-    expect(classesMatching(LINE_AT_REST)).toEqual([]);
+    expect(problemsOf(classesMatching(LINE_AT_REST))).toEqual([]);
   });
 
   it("recognizes a mark of its own and a line at rest, and leaves other changes alone", () => {
@@ -64,11 +67,11 @@ describe("one always sees where the keyboard is", () => {
       'const off = "outline-none";',
     ].join("\n");
     const sources = [{ file: "field.tsx", text }];
-    expect(classesMatching(OWN_MARK, sources)).toEqual([
+    expect(problemsOf(classesMatching(OWN_MARK, sources))).toEqual([
       "field.tsx:1: focus-visible:ring-2",
       "field.tsx:2: group-focus-within/field:border-primary",
     ]);
-    expect(classesMatching(LINE_AT_REST, sources)).toEqual(["field.tsx:4: outline-hidden"]);
+    expect(problemsOf(classesMatching(LINE_AT_REST, sources))).toEqual(["field.tsx:4: outline-hidden"]);
   });
 
   it("draws a line wherever the style sheet draws a ring, because the contrast mode drops shadows", () => {

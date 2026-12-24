@@ -2,6 +2,7 @@ import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
 import {
+  PAGE_SOURCES,
   PRODUCT_SOURCES,
   type Allowlist,
   type Finding,
@@ -11,11 +12,13 @@ import {
   expectNoFindings,
   finding,
   patternFindings,
+  placesOf,
   sourceFromText,
   tagNameOf,
   visit,
 } from "./design-system-scan";
 import { unreviewedExceptionAdditions } from "./exception-membership";
+import { openPlacesOfPublicPages } from "./open-places";
 import { REPO_SCAN_TIMEOUT_MS } from "./walk";
 
 const LIST_ICON_FACTORY = "recordTypeIcon";
@@ -103,7 +106,7 @@ function animatedBlurFindings(sources: SourceFile[]) {
 
 describe("rule 12: overlays never animate a blur", () => {
   it("never combines a blur or backdrop blur with an animation or transition on one element", () => {
-    expectNoFindings(animatedBlurFindings(PRODUCT_SOURCES));
+    expect(openPlacesOfPublicPages("animated-blurs", placesOf(animatedBlurFindings(PAGE_SOURCES)))).toEqual([]);
   });
 
   it("recognizes an animated blur and ignores a static one", () => {

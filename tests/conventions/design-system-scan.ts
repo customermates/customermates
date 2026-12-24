@@ -4,26 +4,10 @@ import ts from "typescript";
 import { expect } from "vitest";
 
 import { moduleReferences } from "./module-graph";
-import { UI_DIRECTORIES } from "./scan-directories";
-import { isTestPath, parseSource, readSourceText, repoFiles } from "./walk";
-
-const NON_PRODUCT_PREFIXES = [
-  "app/[locale]/(static)/",
-  "app/[locale]/(public)/",
-  "app/[locale]/(entry)/",
-  "app/[locale]/(protected)/w/[workspace]/test/",
-  "app/api/",
-  "components/docs/",
-  "components/marketing/",
-  "components/emails/",
-  "components/acquisition/",
-  "components/seo/",
-  "app/components/acquisition/",
-  "app/components/public-navigation/",
-  "app/components/footer/",
-  "app/components/navigation/public-scrollport",
-  "app/og/",
-];
+import { outsideExceptions } from "./open-places";
+import type { Finding as RuleFinding } from "./rules/finding";
+import { isPublicFile, pageFiles } from "./scan-directories";
+import { parseSource, readSourceText } from "./walk";
 
 export type SourceFile = { file: string; text: string; ast: ts.SourceFile };
 
@@ -31,9 +15,17 @@ export type Finding = { file: string; line: number; snippet: string };
 
 export type Allowlist = Readonly<Record<string, string>>;
 
-export const PRODUCT_SOURCES: SourceFile[] = repoFiles([...UI_DIRECTORIES, "constants"], /\.tsx?$/)
-  .filter((file) => !isTestPath(file) && !NON_PRODUCT_PREFIXES.some((prefix) => file.startsWith(prefix)))
-  .map((file) => ({ file, text: readSourceText(file), ast: parseSource(file) }));
+export const isPublicSource = ({ file }: SourceFile) => isPublicFile(file);
+
+/** What draws the pages, the public ones included. */
+export const PAGE_SOURCES: SourceFile[] = pageFiles().map((file) => ({
+  file,
+  text: readSourceText(file),
+  ast: parseSource(file),
+}));
+
+/** What draws the app. */
+export const PRODUCT_SOURCES: SourceFile[] = PAGE_SOURCES.filter((source) => !isPublicSource(source));
 
 export function sourceFromText(file: string, text: string): SourceFile {
   return { file, text, ast: parseSource(file, text, ts.ScriptKind.TSX) };
@@ -100,13 +92,16 @@ export function formatFindings(findings: Finding[]) {
   return findings.map(({ file, line, snippet }) => `${file}:${line}: ${snippet}`);
 }
 
+/** The findings as `openPlaces` counts them. */
+export function placesOf(findings: Finding[]): RuleFinding[] {
+  return findings.map((found) => ({ place: found.file, problem: formatFindings([found])[0] }));
+}
+
 export function expectNoFindings(findings: Finding[]) {
   expect(formatFindings(findings)).toEqual([]);
 }
 
 /** Every finding lies in a file that is listed with its reason, and every listed file still has one. */
 export function enforce(findings: Finding[], allowlist: Allowlist) {
-  const found = new Set(findings.map(({ file }) => file));
-  expect(formatFindings(findings.filter(({ file }) => !(file in allowlist)))).toEqual([]);
-  expect(Object.keys(allowlist).filter((file) => !found.has(file))).toEqual([]);
+  expect(outsideExceptions(placesOf(findings), allowlist)).toEqual([]);
 }

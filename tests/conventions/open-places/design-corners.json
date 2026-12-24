@@ -1,0 +1,11 @@
+{
+  "app/[locale]/(protected)/w/[workspace]/dashboard/components/calendar-widget-month.tsx": 1,
+  "app/[locale]/(protected)/w/[workspace]/dashboard/components/widget-starter-picker.tsx": 1,
+  "app/[locale]/(static)/components/homepage-product-stage.tsx": 1,
+  "app/[locale]/(static)/components/landing-sections.tsx": 1,
+  "app/components/upsell/upsell-inbox-preview.tsx": 1,
+  "app/components/upsell/upsell-mate-preview.tsx": 1,
+  "components/files/file-type-badge.tsx": 1,
+  "components/marketing/product-window.tsx": 2,
+  "components/marketing/use-case-capture.tsx": 1
+}

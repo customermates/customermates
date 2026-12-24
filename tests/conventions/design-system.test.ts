@@ -2,6 +2,7 @@ import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
 import {
+  PAGE_SOURCES,
   PRODUCT_SOURCES,
   type Allowlist,
   type Finding,
@@ -13,17 +14,20 @@ import {
   formatFindings,
   importFindings,
   importsFrom,
+  isPublicSource,
   patternFindings,
+  placesOf,
   resolvedSpecifier,
   sourceFromText,
   tagNameOf,
   visit,
 } from "./design-system-scan";
 import { unreviewedExceptionAdditions } from "./exception-membership";
+import { openPlaces, openPlacesOfPublicPages } from "./open-places";
 import { REPO_SCAN_TIMEOUT_MS } from "./walk";
 
-function sourcesExcept(owners: ReadonlySet<string>) {
-  return PRODUCT_SOURCES.filter(({ file }) => !owners.has(file));
+function sourcesExcept(owners: ReadonlySet<string>, sources = PRODUCT_SOURCES) {
+  return sources.filter(({ file }) => !owners.has(file));
 }
 
 const linesOf = (findings: Finding[]) => findings.map(({ line }) => line);
@@ -46,7 +50,7 @@ const takesTabs = (names: string[], specifier: string) =>
 
 describe("rule 57: sections and segments instead of tab bars", () => {
   it("imports the Radix Tabs primitive only inside the shared segmented control", () => {
-    expectNoFindings(primitiveFindings(sourcesExcept(TABS_OWNERS), takesTabs));
+    expectNoFindings(primitiveFindings(sourcesExcept(TABS_OWNERS, PAGE_SOURCES), takesTabs));
   });
 });
 
@@ -63,7 +67,7 @@ const takesMoreThanHelpers = (names: string[]) =>
 
 describe("primitives in components/ui", () => {
   it("imports radix-ui, cmdk and vaul only inside components/ui, apart from VisuallyHidden", () => {
-    const sources = PRODUCT_SOURCES.filter(({ file }) => !file.startsWith(PRIMITIVE_OWNER_PREFIX));
+    const sources = PAGE_SOURCES.filter(({ file }) => !file.startsWith(PRIMITIVE_OWNER_PREFIX));
 
     enforce(primitiveFindings(sources, takesMoreThanHelpers), RADIX_PRIMITIVE_ALLOWLIST);
   });
@@ -88,11 +92,12 @@ const OVERLAY_PRIMITIVE_OWNER_PREFIXES = ["components/ui/", "components/modal/"]
 
 describe("rules 31 and 35: dialogs and drawers through the shared overlay components", () => {
   it("imports the raw dialog, drawer and sheet primitives only inside the shared overlay components", () => {
-    const sources = PRODUCT_SOURCES.filter(
+    const sources = PAGE_SOURCES.filter(
       ({ file }) => !OVERLAY_PRIMITIVE_OWNER_PREFIXES.some((prefix) => file.startsWith(prefix)),
     );
+    const findings = importFindings(sources, /\/components\/ui\/(?:dialog|drawer|sheet)$/);
 
-    expectNoFindings(importFindings(sources, /\/components\/ui\/(?:dialog|drawer|sheet)$/));
+    expect(openPlacesOfPublicPages("raw-overlays", placesOf(findings))).toEqual([]);
   });
 });
 
@@ -343,11 +348,15 @@ const isStyledByAppTokens = (node: ts.Node) => !isBrowserThemeColor(node);
 describe("rule 58: colors only through design tokens", () => {
   it("uses no Tailwind palette colors or literal color values outside the token owners", () => {
     const findings = [
-      ...stringLiteralFindings(PRODUCT_SOURCES, PALETTE_COLOR, isStyledByAppTokens),
-      ...stringLiteralFindings(PRODUCT_SOURCES, LITERAL_COLOR, isStyledByAppTokens),
+      ...stringLiteralFindings(PAGE_SOURCES, PALETTE_COLOR, isStyledByAppTokens),
+      ...stringLiteralFindings(PAGE_SOURCES, LITERAL_COLOR, isStyledByAppTokens),
     ];
+    const isReviewed = ({ file }: Finding) => file in COLOR_EXEMPTIONS;
 
-    enforce(findings, COLOR_EXEMPTIONS);
+    const others = placesOf(findings.filter((found) => !isReviewed(found)));
+
+    enforce(findings.filter(isReviewed), COLOR_EXEMPTIONS);
+    expect(openPlacesOfPublicPages("fixed-colors", others)).toEqual([]);
   }, 30_000);
 
   it("exempts only the browser theme-color metadata, which cannot read CSS tokens", () => {
@@ -374,7 +383,7 @@ const INLINE_SVG_EXEMPTIONS: Allowlist = {
 
 describe("rule 58: icons from the shared icon set", () => {
   it(`imports icons only from ${ICON_LIBRARY}`, () => {
-    expectNoFindings(importFindings(PRODUCT_SOURCES, FOREIGN_ICON_LIBRARY));
+    expectNoFindings(importFindings(PAGE_SOURCES, FOREIGN_ICON_LIBRARY));
   });
 
   it("draws no inline svg icons on product surfaces", () => {
@@ -387,7 +396,7 @@ const RAW_KEY_HINT = /<kbd\b|&#8984;|⌘|\\u2318/;
 
 describe("rule 52: key hints only through the shared key caps", () => {
   it("renders keyboard hints only inside the shared key cap component", () => {
-    expectNoFindings(patternFindings(sourcesExcept(KEY_CAP_OWNERS), RAW_KEY_HINT));
+    expectNoFindings(patternFindings(sourcesExcept(KEY_CAP_OWNERS, PAGE_SOURCES), RAW_KEY_HINT));
   });
 });
 
@@ -432,15 +441,22 @@ const TITLE_PROP_COMPONENTS = new Set([
   "UpsellCardHeader",
 ]);
 const TITLE_EXEMPT_TAGS = new Set(["iframe", "title", "svg"]);
+const TITLE_READERS = new Set([...TITLE_PROP_COMPONENTS, ...TITLE_EXEMPT_TAGS]);
+/** Parts that hand every attribute on to the element they draw. */
+const ATTRIBUTES_HANDED_ON = new Set(["AppImage", "AppLink", "Button", "IntlLink"]);
 
-function nativeTitleFindings(sources: SourceFile[]) {
+/** The public pages have many parts with a heading they call `title`, so there only these tags count. */
+const drawsItsTitleAsHint = (tag: string) =>
+  !TITLE_EXEMPT_TAGS.has(tag) && (/^[a-z]/.test(tag) || ATTRIBUTES_HANDED_ON.has(tag));
+
+function nativeTitleFindings(sources: SourceFile[], isHint = (tag: string) => !TITLE_READERS.has(tag)) {
   const findings: Finding[] = [];
 
   for (const source of sources)
     visit(source.ast, (node) => {
       if (!ts.isJsxOpeningElement(node) && !ts.isJsxSelfClosingElement(node)) return;
       const tag = node.tagName.getText(source.ast);
-      if (TITLE_EXEMPT_TAGS.has(tag) || TITLE_PROP_COMPONENTS.has(tag)) return;
+      if (!isHint(tag)) return;
       const title = node.attributes.properties.find(
         (property) => ts.isJsxAttribute(property) && property.name.getText(source.ast) === "title",
       );
@@ -457,6 +473,26 @@ const NATIVE_TITLE_EXEMPTIONS: Allowlist = {
 describe("rule 4: tooltips through the app Tooltip, never title attributes", () => {
   it("sets no native title attribute on product elements", () => {
     enforce(nativeTitleFindings(PRODUCT_SOURCES), NATIVE_TITLE_EXEMPTIONS);
+  });
+
+  it("sets no new native title attribute on a public page", () => {
+    const findings = nativeTitleFindings(PAGE_SOURCES.filter(isPublicSource), drawsItsTitleAsHint);
+
+    expect(openPlaces("native-titles", placesOf(findings))).toEqual([]);
+  });
+
+  it("recognizes a title that becomes a hint, and leaves the heading of a part alone", () => {
+    const source = sourceFromText(
+      "hero.tsx",
+      [
+        "const link = <AppLink href={home} title={name} />;",
+        "const text = <p title={sentence}>{short}</p>;",
+        "const video = <iframe title={name} />;",
+        "const section = <FeatureSection title={heading} />;",
+      ].join("\n"),
+    );
+    expect(linesOf(nativeTitleFindings([source], drawsItsTitleAsHint))).toEqual([1, 2]);
+    expect(linesOf(nativeTitleFindings([source]))).toEqual([1, 2, 4]);
   });
 });
 
@@ -746,7 +782,7 @@ const WIDE_FIELDSET = /<fieldset\b(?![^>]*\bmin-w-0\b)[^>]*>/;
 
 describe("a group of fields is never wider than the room it has", () => {
   it("lets every fieldset shrink, which a browser does not do by itself", () => {
-    expectNoFindings(patternFindings(PRODUCT_SOURCES, WIDE_FIELDSET));
+    expectNoFindings(patternFindings(PAGE_SOURCES, WIDE_FIELDSET));
   });
 
   it("recognizes a fieldset that keeps the width of its longest line", () => {
