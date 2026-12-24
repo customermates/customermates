@@ -88,15 +88,6 @@ vi.mock("@/components/data-view/data-view-content", () => ({
   },
 }));
 
-vi.mock("@/app/[locale]/(protected)/deals/components/use-deal-columns", () => ({
-  useDealColumns: () => [],
-}));
-vi.mock("@/app/[locale]/(protected)/services/components/use-service-columns", () => ({
-  useServiceColumns: () => [],
-}));
-vi.mock("@/app/[locale]/(protected)/tasks/components/use-task-columns", () => ({
-  useTaskColumns: () => [],
-}));
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/user/use-member-columns", () => ({
   useMemberColumns: () => [],
 }));
