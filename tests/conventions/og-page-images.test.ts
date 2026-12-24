@@ -59,7 +59,6 @@ import { MARKETING_LOCALES } from "@/i18n/locale-registry";
 
 import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 
-const TEMPLATE_ROUTES = ["/templates", "/templates/:slug"];
 const LINKS_A_PICTURE =
   /\b(?:ogImagePath|buildPageMetadata|buildHomepageMetadata|articleSchema|generateTemplatesHubMetadata)\(|\/og\/image\.png/u;
 
@@ -88,7 +87,7 @@ describe("preview pictures of our own pages", () => {
     async () => {
       const paths = MARKETING_LOCALES.flatMap((locale) =>
         Object.entries(ROUTE_SOURCE_MAP)
-          .filter(([route]) => route !== "/" && !TEMPLATE_ROUTES.includes(route))
+          .filter(([route]) => route !== "/")
           .flatMap(([route, { path, source }]) => {
             const parameter = path[0].startsWith(":") ? path[0].slice(1) : null;
             const slugs = parameter ? source.getPages(locale).map((page) => page.slugs.join("/")) : [null];
