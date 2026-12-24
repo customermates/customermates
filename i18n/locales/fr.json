@@ -192,8 +192,8 @@
       "rule": {
         "effect": {
           "callWebhook": "appeler un webhook",
-          "createRecord": "créer l’enregistrement « {title} »",
-          "notify": "envoyer l’alerte « {title} »",
+          "createRecord": "créer l’enregistrement «\u00a0{title}\u00a0»",
+          "notify": "envoyer l’alerte «\u00a0{title}\u00a0»",
           "setField": "définir la valeur d’un champ"
         },
         "trigger": {
@@ -795,7 +795,7 @@
       "skip": "Ignorer"
     },
     "tourUi": {
-      "openMenuFirst": "Ouvrez d’abord le menu « {menu} ».",
+      "openMenuFirst": "Ouvrez d’abord le menu «\u00a0{menu}\u00a0».",
       "title": "Visite guidée"
     },
     "ui": {
@@ -877,7 +877,7 @@
       "queueExpired": "Aucun runner ni agent n’a pris l’exécution en charge en 15 minutes",
       "ruleInactive": "L’automatisation a été désactivée ou supprimée avant le début de l’exécution",
       "runnerFailed": "La CLI du runner a échoué",
-      "runnerFailedDetail": "La CLI du runner a échoué : {detail}",
+      "runnerFailedDetail": "La CLI du runner a échoué\u00a0: {detail}",
       "runnerRevoked": "Le runner a été révoqué",
       "runnerStopped": "Le runner a été arrêté pendant l’exécution",
       "timedOut": "L’exécution a pris trop de temps",
@@ -991,7 +991,7 @@
     "daysLeft": "{count, plural, one {# jour restant} other {# jours restants}}",
     "failed": "Échec de la copie",
     "getStarted": "Bien démarrer",
-    "hint": "Collez ceci dans n’importe quel agent IA : il configure Customermates avec vous",
+    "hint": "Collez ceci dans n’importe quel agent IA\u00a0: il configure Customermates avec vous",
     "label": "Configurez votre agent",
     "openIn": "Ouvrir dans {app}",
     "progress": "{done} sur {total} faits",
@@ -1110,7 +1110,7 @@
       "field": "Champ",
       "fixConditions": "Complétez chaque condition ou retirez-la.",
       "fixEffect": "Complétez cette action.",
-      "fixTrigger": "Complétez le déclencheur : choisissez un champ et une valeur valide.",
+      "fixTrigger": "Complétez le déclencheur\u00a0: choisissez un champ et une valeur valide.",
       "incomplete": "Cette automatisation n’est pas encore complète.",
       "keptCondition": "Cette condition a été définie en dehors de l’éditeur. Elle ne peut pas être modifiée ici et reste telle quelle.",
       "keptEffect": "Cette action ({kind}) a été définie en dehors de l’éditeur. Elle ne peut pas être modifiée ici et reste telle quelle.",
@@ -1119,7 +1119,7 @@
       "linkTo": "Lier à l’enregistrement déclencheur comme",
       "list": "Liste",
       "name": "Nom",
-      "namePlaceholder": "Par exemple : me rappeler avant la clôture d’une affaire",
+      "namePlaceholder": "Par exemple\u00a0: me rappeler avant la clôture d’une affaire",
       "noDueDate": "Pas d’échéance",
       "noLink": "Ne pas lier",
       "notificationKind": "Apparaît dans la cloche comme",
@@ -1138,7 +1138,7 @@
       "toValue": "Vers la valeur (facultatif)",
       "value": "Valeur"
     },
-    "deleteMessage": "Supprimer « {name} » et son historique ? Cette action est irréversible.",
+    "deleteMessage": "Supprimer «\u00a0{name}\u00a0» et son historique\u00a0? Cette action est irréversible.",
     "deleteTitle": "Supprimer l’automatisation",
     "detail": {
       "agentJobRefused": "L’agent n’a pas pu être démarré.",
@@ -1175,7 +1175,7 @@
       "loadFailed": "Les exécutions n’ont pas pu être chargées.",
       "open": "Historique",
       "record": "Ouvrir l’enregistrement",
-      "title": "Exécutions de « {name} »"
+      "title": "Exécutions de «\u00a0{name}\u00a0»"
     },
     "lastRun": "Dernière exécution {time}",
     "neverRun": "Pas encore exécutée",
@@ -1251,11 +1251,11 @@
       "model": "Modèle",
       "openSettings": "Ouvrir Paramètres › Agents",
       "ownerRunner": "S’exécute sur un runner du propriétaire de l’automatisation. Les runners sont personnels, les vôtres ne sont donc pas affichés ici.",
-      "prompt": "Que doit faire l’agent ?",
-      "promptPlaceholder": "Par exemple : rédigez une réponse courte et aimable et enregistrez-la pour relecture.",
+      "prompt": "Que doit faire l’agent\u00a0?",
+      "promptPlaceholder": "Par exemple\u00a0: rédigez une réponse courte et aimable et enregistrez-la pour relecture.",
       "reason": {
         "noKey": "Aucune clé de fournisseur n’est encore enregistrée pour cet espace de travail.",
-        "noRunner": "Vous n’avez pas encore de runner prêt. Les runners sont personnels : chaque membre ajoute le sien.",
+        "noRunner": "Vous n’avez pas encore de runner prêt. Les runners sont personnels\u00a0: chaque membre ajoute le sien.",
         "notConfigured": "Cette façon d’exécuter un agent n’est pas encore configurée.",
         "plan": "Votre formule n’inclut pas cette façon d’exécuter un agent.",
         "selfHosted": "Mate est une fonction du Cloud et n’est pas disponible si vous hébergez Customermates vous-même."
@@ -1406,7 +1406,7 @@
       "bookingCancelled": {
         "description": "Quand une réservation est annulée, vous prévenir pour que vous puissiez relancer ou libérer le créneau.",
         "effects": {
-          "notify": "Réservation annulée : {record}"
+          "notify": "Réservation annulée\u00a0: {record}"
         },
         "title": "Me prévenir quand une réservation est annulée"
       },
@@ -1414,23 +1414,23 @@
         "description": "7 jours après une date de demande, créer une tâche pour réclamer les documents et prévenir le propriétaire.",
         "effects": {
           "action": "Réclamer les documents de {record}",
-          "notify": "Documents toujours manquants : {record}"
+          "notify": "Documents toujours manquants\u00a0: {record}"
         },
         "title": "Réclamer les documents manquants"
       },
       "followUpAfterOffer": {
-        "description": "Quand l’étape change, créer une tâche de relance dans 3 jours et prévenir le propriétaire.",
+        "description": "Quand l’étape change, créer une tâche de relance à faire dans 3 jours et prévenir le propriétaire.",
         "effects": {
           "action": "Relancer {record}",
-          "notify": "Offre envoyée : {record}"
+          "notify": "Offre envoyée\u00a0: {record}"
         },
         "title": "Relancer après une offre"
       },
       "remindBeforeRenewal": {
         "description": "30 jours avant la fin d’un contrat, créer une tâche de renouvellement et prévenir le propriétaire.",
         "effects": {
-          "action": "Renouvellement : {record}",
-          "notify": "Renouvellement à venir : {record}"
+          "action": "Renouvellement\u00a0: {record}",
+          "notify": "Renouvellement à venir\u00a0: {record}"
         },
         "title": "Rappeler avant un renouvellement"
       },
@@ -1445,7 +1445,7 @@
         "description": "Quand un formulaire est envoyé, créer une tâche d’accueil pour demain et prévenir le propriétaire.",
         "effects": {
           "action": "Accueillir {record}",
-          "notify": "Nouvel envoi : {record}"
+          "notify": "Nouvel envoi\u00a0: {record}"
         },
         "title": "Accueillir la personne qui envoie un formulaire"
       },
@@ -1510,7 +1510,7 @@
     },
     "truncated": "Cette liste contient au plus {rules} automatisations et {routines} automatisations planifiées, et votre espace de travail en compte davantage. Celles qui ne sont pas affichées continuent de s’exécuter.",
     "unavailable": {
-      "blockedStep": "« {step} » utilise un élément qui n’est plus disponible. Choisissez-en un autre ou retirez l’étape.",
+      "blockedStep": "«\u00a0{step}\u00a0» utilise un élément qui n’est plus disponible. Choisissez-en un autre ou retirez l’étape.",
       "blockedTrigger": "Le déclencheur utilise un élément qui n’est plus disponible. Choisissez-en un autre.",
       "field": "Un champ utilisé ici n’est plus disponible. Choisissez-en un autre.",
       "item": "N’est plus disponible",
@@ -1561,15 +1561,15 @@
       "calendars": "Vérifier les conflits dans ces agendas",
       "calendarsHint": "Les plages occupées d’un agenda coché masquent les créneaux de cette page. Un agenda synchronisé plus tard est aussi vérifié.",
       "from": "Réservable à partir du",
-      "fromUntilHint": "Facultatif, dans le fuseau horaire de la page. « Réservable à l’avance » compte à partir de la première date.",
+      "fromUntilHint": "Facultatif, dans le fuseau horaire de la page. «\u00a0Réservable à l’avance\u00a0» compte à partir de la première date.",
       "title": "Disponibilité",
       "until": "Réservable jusqu’au"
     },
-    "busyTimeIncomplete": "Votre agenda n’a pas pu être lu en entier : il contient trop d’entrées ou une entrée récurrente qui ne peut pas être calculée. Vos pages de réservation ne proposent aucun créneau les jours concernés.",
+    "busyTimeIncomplete": "Votre agenda n’a pas pu être lu en entier\u00a0: il contient trop d’entrées ou une entrée récurrente qui ne peut pas être calculée. Vos pages de réservation ne proposent aucun créneau les jours concernés.",
     "chooseCalendar": "Choisir un agenda",
     "closed": "Fermé",
     "days": "{days, plural, one {# jour} other {# jours}}",
-    "demoNote": "Ceci est l’espace de travail de démo : vous pouvez consulter les pages de réservation, mais les modifications ne sont pas enregistrées.",
+    "demoNote": "Ceci est l’espace de travail de démo\u00a0: vous pouvez consulter les pages de réservation, mais les modifications ne sont pas enregistrées.",
     "description": "Une page de réservation permet à n’importe qui de réserver une réunion dans votre agenda connecté, sans compte. Les visiteurs voient vos créneaux libres, et chaque réservation crée l’évènement dans l’agenda, la personne et un enregistrement dans votre CRM.",
     "edit": "Modifier",
     "empty": "Aucune page de réservation pour le moment",
@@ -1603,7 +1603,7 @@
       "cancelled": "Réservation annulée. {name} reçoit un e-mail.",
       "cancelReason": "Motif pour {name} (facultatif)",
       "cancelText": "La réunion est retirée de l’agenda et {name} reçoit un e-mail.",
-      "cancelTitle": "Annuler la réservation avec {name} ?",
+      "cancelTitle": "Annuler la réservation avec {name}\u00a0?",
       "keep": "Garder la réservation",
       "loadFailed": "Impossible de charger les créneaux libres.",
       "menu": "Actions pour la réservation avec {name}",
@@ -1617,7 +1617,7 @@
       "body": "{page}, {when}.",
       "bookedTitle": "{name} a réservé une réunion",
       "cancelledTitle": "{name} a annulé une réunion",
-      "reason": "Motif : {reason}",
+      "reason": "Motif\u00a0: {reason}",
       "rescheduledTitle": "{name} a reprogrammé une réunion"
     },
     "minutes": "{minutes} min",
@@ -1627,7 +1627,7 @@
     "notice": "{hours, plural, =0 {Aucun préavis minimum} one {# heure à l’avance} other {# heures à l’avance}}",
     "open": "Ouvrir la page",
     "pageActions": "Actions pour {title}",
-    "pagePreviewHint": "Voici comment les visiteurs voient cette page. Les créneaux suivent vos horaires de travail ; les plages occupées de votre agenda ne comptent que sur la page publiée.",
+    "pagePreviewHint": "Voici comment les visiteurs voient cette page. Les créneaux suivent vos horaires de travail\u00a0; les plages occupées de votre agenda ne comptent que sur la page publiée.",
     "pagePreviewLabel": "Aperçu",
     "pagePreviewTitle": "Votre page de réservation",
     "panelLocked": "Les pages de réservation nécessitent une formule avec messagerie et l’accès à la boîte de réception.",
@@ -1663,10 +1663,10 @@
   "BookingEmail": {
     "cancelledIntroHost": "{host} a annulé votre réservation pour {page}.",
     "cancelledIntroInvitee": "Votre réservation pour {page} avec {host} est annulée, comme vous l’avez demandé.",
-    "cancelledSubject": "Annulé : {page} le {date}",
+    "cancelledSubject": "Annulé\u00a0: {page} le {date}",
     "cancelledTitle": "Réservation annulée",
     "confirmedIntro": "Votre réservation pour {page} avec {host} est confirmée. L’invitation de calendrier arrive dans un e-mail séparé.",
-    "confirmedSubject": "Confirmé : {page} le {date}",
+    "confirmedSubject": "Confirmé\u00a0: {page} le {date}",
     "confirmedTitle": "Réservation confirmée",
     "footer": "Vous recevez cet e-mail car cette adresse a servi à réserver un créneau auprès de {workspace}.",
     "greeting": "Bonjour {name},",
@@ -1678,11 +1678,11 @@
     "labelWhen": "Quand",
     "manage": "Annuler ou reprogrammer",
     "reminderIntro": "Un rappel de votre réservation pour {page} avec {host}.",
-    "reminderSubject": "Rappel : {page} le {date}",
+    "reminderSubject": "Rappel\u00a0: {page} le {date}",
     "reminderTitle": "Votre réservation approche",
     "rescheduledIntroHost": "{host} a déplacé votre réservation pour {page} à un nouvel horaire.",
     "rescheduledIntroInvitee": "Votre réservation pour {page} avec {host} est déplacée au nouvel horaire que vous avez choisi.",
-    "rescheduledSubject": "Reprogrammé : {page} le {date}",
+    "rescheduledSubject": "Reprogrammé\u00a0: {page} le {date}",
     "rescheduledTitle": "Réservation reprogrammée"
   },
   "BrowserFrame": {
@@ -1980,7 +1980,7 @@
       "apiRateLimitReached": "Cet espace de travail a atteint la limite de requêtes API et MCP de la formule Free. Patientez puis réessayez, ou passez à Starter pour lever la limite.",
       "automationRuleAdminRequired": "Seuls le propriétaire d’une automatisation ou un administrateur peuvent la désactiver ou la supprimer.",
       "automationRuleEditNotOwner": "Seul le propriétaire d’une automatisation peut la modifier ou l’activer.",
-      "automationRuleInvalid": "Cette automatisation ne convient pas à l’espace de travail : une liste, un champ ou une relation qu’elle utilise est absent ou ne convient pas à son déclencheur ou à ses actions.",
+      "automationRuleInvalid": "Cette automatisation ne convient pas à l’espace de travail\u00a0: une liste, un champ ou une relation qu’elle utilise est absent ou ne convient pas à son déclencheur ou à ses actions.",
       "automationRuleLimitReached": "Votre formule inclut {limit} automatisations actives. Changez de formule (à partir de {price} par utilisateur et par mois) ou désactivez une autre automatisation.",
       "automationRuleNotFound": "ID d’automatisation introuvable ou inaccessible.",
       "automationRuleOwnerIneligible": "Le propriétaire d’une automatisation doit être un membre actif de cet espace de travail.",
@@ -1988,12 +1988,12 @@
       "billingPortalUnavailable": "Le portail de facturation n’est pas disponible pour cet espace de travail. Contactez l’assistance pour effectuer des modifications.",
       "bookingAnswerInvalid": "Une réponse est manquante ou invalide.",
       "bookingCalendarNotHosted": "Cet agenda n’appartient à aucun hôte de cette page de réservation. Prenez les identifiants dans conflictCalendars.",
-      "bookingCustomNameRequired": "Saisissez le nom à afficher ou choisissez une autre option pour « Nom affiché ».",
-      "bookingDatesInvalid": "« Réservable jusqu’au » doit être le même jour que « Réservable à partir du » ou après.",
+      "bookingCustomNameRequired": "Saisissez le nom à afficher ou choisissez une autre option pour «\u00a0Nom affiché\u00a0».",
+      "bookingDatesInvalid": "«\u00a0Réservable jusqu’au\u00a0» doit être le même jour que «\u00a0Réservable à partir du\u00a0» ou après.",
       "bookingHostsNotAllowed": "Seul un administrateur peut ajouter d’autres membres comme hôtes.",
       "bookingHostWithoutCalendar": "Ce membre n’a pas d’agenda connecté et ne peut pas être hôte d’une page de réservation.",
       "bookingHoursInvalid": "La fin doit être postérieure au début.",
-      "bookingImageRequired": "Téléversez une image ou choisissez une autre option pour « Image ».",
+      "bookingImageRequired": "Téléversez une image ou choisissez une autre option pour «\u00a0Image\u00a0».",
       "bookingLinkHasUpcomingBookings": "Cette page de réservation a encore des réservations à venir ({count}). Mettez-la plutôt en pause avec l’interrupteur ou annulez d’abord ces réservations.",
       "bookingLinkLimitReached": "Vous pouvez avoir au maximum {limit} pages de réservation. Supprimez-en une pour en créer une autre.",
       "bookingLinkNotFound": "ID de page de réservation introuvable ou inaccessible.",
@@ -2047,7 +2047,7 @@
       "enterpriseCheckoutUnavailable": "Les espaces de travail Enterprise sont facturés manuellement et ne peuvent pas lancer le paiement en libre-service.",
       "filterBetweenInvalidArrayLength": "L’opérateur between requiert un tableau contenant exactement 2 éléments.",
       "generic": "Une erreur est survenue. Veuillez réessayer.",
-      "incomingWebhookMappingInvalid": "Vérifiez la correspondance des champs : chaque champ associé doit être un champ de cette liste qu’un webhook peut remplir, et l’upsert exige un champ de rapprochement associé.",
+      "incomingWebhookMappingInvalid": "Vérifiez la correspondance des champs\u00a0: chaque champ associé doit être un champ de cette liste qu’un webhook peut remplir, et l’upsert exige un champ de rapprochement associé.",
       "incomingWebhookNotFound": "Ce webhook entrant est introuvable.",
       "inmailSignatureRequired": "Ajoutez une signature pour l’InMail Recruiter.",
       "inmailSubjectRequired": "Ajoutez un objet pour l’InMail.",
@@ -2098,7 +2098,7 @@
       "planSeatSwapUnavailable": "Le siège actif ne peut être transmis que lorsque cet espace de travail est en Free et que la personne est mise en pause par la formule.",
       "planWebhooksNotIncluded": "Les webhooks et n8n ne sont pas inclus dans la formule Free. Passez à Starter ({price} par utilisateur et par mois) pour créer des webhooks.",
       "privacyAcknowledgementRequired": "Veuillez confirmer que vous avez lu la politique de confidentialité.",
-      "publicFormConfigurationInvalid": "Vérifiez le formulaire : chaque question doit être un champ de cette liste, et une personne liée exige une liste avec des coordonnées et une relation avec cette liste.",
+      "publicFormConfigurationInvalid": "Vérifiez le formulaire\u00a0: chaque question doit être un champ de cette liste, et une personne liée exige une liste avec des coordonnées et une relation avec cette liste.",
       "publicFormExists": "Cette liste a déjà un formulaire. Modifiez plutôt ce formulaire.",
       "publicFormNotFound": "Ce formulaire est introuvable.",
       "publicLinkExpiryInPast": "La date de fin doit être aujourd’hui ou plus tard.",
@@ -2195,11 +2195,11 @@
       "unipileDisconnectedAccount": "Le canal est déconnecté. Son propriétaire doit le reconnecter dans Paramètres › Connexions avant qu’il soit à nouveau utilisable.",
       "unipileFeatureUnavailable": "Ce n’est pas disponible sur ce canal. Réessayer n’aidera pas ; l’équipe a été prévenue.",
       "unipileInvalidRequest": "Le fournisseur a rejeté la requête comme invalide. Vérifiez les identifiants et les paramètres.",
-      "unipileMessagingUnavailable": "L’e-mail n’est pas disponible pour ce compte. Choisissez un canal e-mail connecté ; l’accès à l’agenda est indépendant.",
+      "unipileMessagingUnavailable": "L’e-mail n’est pas disponible pour ce compte. Choisissez un canal e-mail connecté\u00a0; l’accès à l’agenda est indépendant.",
       "unipileProviderError": "Le fournisseur rencontre actuellement des problèmes. Réessayez dans un instant.",
       "unipileProviderRejected": "Le fournisseur a refusé cette demande. La répéter telle quelle n’aidera pas ; vérifiez d’abord les destinataires, le contenu ou la cible.",
       "unipileRateLimit": "Ce canal a atteint sa limite pour le moment. Vous pouvez réessayer {retryAfter}. Plus d’informations sur https://customermates.com/docs/messaging-rate-limits.",
-      "unipileReadTimeout": "Le fournisseur n’a pas répondu à temps. Rien n’a été modifié ; réessayez dans quelques instants.",
+      "unipileReadTimeout": "Le fournisseur n’a pas répondu à temps. Rien n’a été modifié\u00a0; réessayez dans quelques instants.",
       "unipileRequestTimeout": "La requête a expiré. L’action a peut-être tout de même abouti, vérifiez avant de réessayer.",
       "unipileResourceNotFound": "Le destinataire ou la conversation est introuvable sur ce canal.",
       "unipileSendOutcomeUnknown": "Le fournisseur a signalé une erreur, mais le message est peut-être parti. Vérifiez la conversation avant de le renvoyer.",
@@ -2894,7 +2894,7 @@
   "ConnectedApps": {
     "disconnectAccountDescription": "{name} perd immédiatement l’accès à tout votre compte, dans chaque espace de travail. Pour l’utiliser à nouveau, reconnectez-la et approuvez l’accès.",
     "disconnectDescription": "{name} perd immédiatement l’accès à cet espace de travail. Pour l’utiliser à nouveau, reconnectez-la et approuvez l’accès.",
-    "disconnectTitle": "Déconnecter cette application ?",
+    "disconnectTitle": "Déconnecter cette application\u00a0?",
     "empty": "Aucune application d’IA n’est encore connectée. Connectez Claude, ChatGPT ou une autre application d’IA pour travailler avec cet espace de travail depuis celle-ci.",
     "toastDisconnected": "Application déconnectée"
   },
@@ -3025,17 +3025,17 @@
     "hintMatching": "Voir seulement les résultats",
     "list": {
       "ai": "Créer une liste avec l’IA",
-      "aiRequest": "Créez une nouvelle liste dans cet espace de travail pour ceci : {text}",
+      "aiRequest": "Créez une nouvelle liste dans cet espace de travail pour ceci\u00a0: {text}",
       "blank": "Liste vide",
       "blankDescription": "Donnez-lui un nom, puis ajoutez des champs.",
       "libraryHeading": "Depuis la bibliothèque de modèles",
       "listCount": "{count, plural, one {# liste} other {# listes}}",
       "placeholder": "Décrivez la liste ou cherchez un modèle",
-      "templateRequest": "Ajoutez à cet espace de travail les listes du modèle « {name} ». Ce qu’il couvre : {summary}"
+      "templateRequest": "Ajoutez à cet espace de travail les listes du modèle «\u00a0{name}\u00a0». Ce qu’il couvre\u00a0: {summary}"
     },
     "noTemplates": "Aucun modèle ne correspond. Continuez à taper ou partez de zéro.",
     "or": "Ou",
-    "quoted": "« {text} »",
+    "quoted": "«\u00a0{text}\u00a0»",
     "searchPlaceholder": "Rechercher un modèle",
     "templates": "Modèles"
   },
@@ -3338,7 +3338,7 @@
     "selectGroup": "Sélectionner le groupe {group}",
     "selectRow": "Sélectionner la ligne {id}",
     "share": {
-      "descriptionDashboard": "Votre équipe voit les mêmes widgets et la même disposition. Chaque chiffre est calculé avec ses propres accès : personne ne voit les enregistrements que son rôle masque.",
+      "descriptionDashboard": "Votre équipe voit les mêmes widgets et la même disposition. Chaque chiffre est calculé avec ses propres accès\u00a0: personne ne voit les enregistrements que son rôle masque.",
       "descriptionList": "Votre équipe voit vos filtres, colonnes et disposition. Chacun ne voit que les enregistrements et champs que son rôle autorise.",
       "duplicateToEdit": "Dupliquer pour modifier",
       "duplicateToEditLabel": "Dupliquer {name} pour modifier votre propre copie",
@@ -3364,8 +3364,8 @@
         "onlyColumns": "Affiche uniquement les colonnes visibles, en lecture seule et avec vos accès",
         "opened": "{count, plural, =0 {Pas encore ouvert} one {Ouvert une fois} other {Ouvert # fois}}",
         "option": "Toute personne disposant du lien",
-        "optionDescriptionDashboard": "Public, sans connexion : toute personne disposant du lien voit les graphiques et les enregistrements qui les composent. Tous les membres de cet espace de travail la voient aussi.",
-        "optionDescriptionList": "Public, sans connexion : toute personne disposant du lien voit ce tableau avec ses colonnes visibles. Tous les membres de cet espace de travail le voient aussi.",
+        "optionDescriptionDashboard": "Public, sans connexion\u00a0: toute personne disposant du lien voit les graphiques et les enregistrements qui les composent. Tous les membres de cet espace de travail la voient aussi.",
+        "optionDescriptionList": "Public, sans connexion\u00a0: toute personne disposant du lien voit ce tableau avec ses colonnes visibles. Tous les membres de cet espace de travail le voient aussi.",
         "permissionDenied": "Votre rôle ne permet pas de publier des vues par lien public. Demandez à un administrateur.",
         "published": "Lien public créé",
         "revoked": "Lien public désactivé",
@@ -3382,7 +3382,7 @@
       "saveViewFirst": "Enregistrez les filtres actuels comme vue pour les partager",
       "sharedBy": "Partagée par {name}",
       "thisView": "Partager cette vue",
-      "title": "Partager « {name} »",
+      "title": "Partager «\u00a0{name}\u00a0»",
       "withEveryone": "Avec tout le monde · modifiable uniquement par {name}",
       "withRoles": "Avec des rôles sélectionnés · modifiable uniquement par {name}",
       "workspace": "Tout l’espace de travail",
@@ -3659,7 +3659,7 @@
   },
   "feedback": {
     "general": {
-      "description": "Votre avis nous aide à progresser. Partagez vos idées, signalez des problèmes ou dites-nous ce qui fonctionne bien pour que nous construisions un meilleur produit",
+      "description": "Votre avis nous aide à progresser. Partagez vos idées, signalez des problèmes ou dites-nous ce qui fonctionne bien pour que nous construisions un meilleur produit pour vous.",
       "title": "Partagez votre avis"
     },
     "success": "Votre avis est bien arrivé. Vous faites officiellement partie de l’équipe."
@@ -3807,7 +3807,7 @@
     "draftReview": {
       "attachments": "{count, plural, one {# pièce jointe} other {# pièces jointes}}",
       "discard": "Supprimer le brouillon",
-      "doneBody": "Envoyés : {sent}. Gardés pour plus tard : {kept}.",
+      "doneBody": "Envoyés\u00a0: {sent}. Gardés pour plus tard\u00a0: {kept}.",
       "doneTitle": "Tous les brouillons sont relus",
       "draftBadge": "Brouillon",
       "earlier": "Plus tôt dans cette conversation",
@@ -3940,10 +3940,10 @@
     "outcomes": {
       "created": "Enregistrement créé",
       "failed": "Échec",
-      "rejected_limit": "Refusée : trop volumineuse",
-      "rejected_payload": "Refusée : corps non valide",
-      "rejected_plan": "Refusée : non incluse dans la formule",
-      "rejected_signature": "Refusée : signature incorrecte",
+      "rejected_limit": "Refusée\u00a0: trop volumineuse",
+      "rejected_payload": "Refusée\u00a0: corps non valide",
+      "rejected_plan": "Refusée\u00a0: non incluse dans la formule",
+      "rejected_signature": "Refusée\u00a0: signature incorrecte",
       "updated": "Enregistrement mis à jour"
     },
     "path": "Chemin JSON",
@@ -3960,7 +3960,7 @@
     "saved": "Webhook entrant enregistré",
     "security": "Vérification de la signature",
     "signatureHeader": "En-tête de signature",
-    "signatureHelp": "Avec un secret de signature, chaque requête doit envoyer dans cet en-tête t=…,v1=… : l’heure Unix en secondes et le HMAC-SHA256 hexadécimal de cette heure, d’un point et du corps brut. Les requêtes signées plus de 5 minutes avant ou après l’heure du serveur sont refusées, de même que les corps de plus de 256 Ko.",
+    "signatureHelp": "Avec un secret de signature, chaque requête doit envoyer dans cet en-tête t=…,v1=…\u00a0: l’heure Unix en secondes et le HMAC-SHA256 hexadécimal de cette heure, d’un point et du corps brut. Les requêtes signées plus de 5 minutes avant ou après l’heure du serveur sont refusées, de même que les corps de plus de 256 Ko.",
     "signingSecret": "Secret de signature (facultatif)",
     "test": "Enregistrer et tester avec l’exemple",
     "title": "Webhook entrant",
@@ -4291,16 +4291,16 @@
   },
   "NotificationEmail": {
     "cta": "Ouvrir Customermates",
-    "digestIntro": "Ces nouveautés vous attendent dans Customermates :",
+    "digestIntro": "Ces nouveautés vous attendent dans Customermates\u00a0:",
     "digestMore": "{count, plural, one {et # autre nouveauté} other {et # autres nouveautés}}",
     "digestSubject": "Nouveautés dans Customermates",
     "footerReason": "{count, plural, one {Vous recevez cet e-mail parce que {sources} vous a envoyé une notification.} other {Vous recevez cet e-mail parce que {sources} vous ont envoyé une notification.}}",
     "greeting": "Bonjour {firstName},",
-    "instantIntro": "Quelque chose demande votre attention dans Customermates :",
+    "instantIntro": "Quelque chose demande votre attention dans Customermates\u00a0:",
     "manageNotifications": "Gérer les notifications",
     "title": "Du nouveau dans votre espace de travail",
     "turnOffKind": "Désactiver ce type",
-    "turnOffNamedKind": "Désactiver : {kind}"
+    "turnOffNamedKind": "Désactiver\u00a0: {kind}"
   },
   "Notifications": {
     "bellLabelUnread": "Notifications, {count} non lues",
@@ -4341,9 +4341,9 @@
     "panelFilterLabel": "Afficher les notifications non lues ou toutes",
     "preferences": {
       "description": "La page des notifications affiche toujours tout. Choisissez ici à quelle fréquence chaque type de cet espace de travail vous parvient aussi par e-mail.",
-      "emailNotConfigured": "L’envoi d’e-mails n’est pas configuré sur ce serveur : les notifications vous parviennent donc uniquement sur la page des notifications. La personne qui gère le serveur peut configurer l’envoi d’e-mails.",
+      "emailNotConfigured": "L’envoi d’e-mails n’est pas configuré sur ce serveur\u00a0: les notifications vous parviennent donc uniquement sur la page des notifications. La personne qui gère le serveur peut configurer l’envoi d’e-mails.",
       "kind": "Type",
-      "kindOffNotice": "Les e-mails « {kind} » sont désactivés.",
+      "kindOffNotice": "Les e-mails «\u00a0{kind}\u00a0» sont désactivés.",
       "modeLabel": "E-mail pour {kind}",
       "pause": "Mettre en pause les e-mails de cet espace de travail jusqu’au",
       "pauseDate": "Date jusqu’à laquelle les e-mails sont en pause",
@@ -4355,16 +4355,16 @@
     "seeAll": "Voir toutes les notifications",
     "settings": "Paramètres des notifications",
     "turnOff": {
-      "body": "{email} ne recevra plus d’e-mails « {kind} » de {workspace}. Ils peuvent être réactivés dans Profil et préférences.",
+      "body": "{email} ne recevra plus d’e-mails «\u00a0{kind}\u00a0» de {workspace}. Ils peuvent être réactivés dans Profil et préférences.",
       "confirm": "Désactiver les e-mails",
-      "doneBody": "{email} ne reçoit plus d’e-mails « {kind} » de {workspace}. Connectez-vous pour les réactiver dans Profil et préférences.",
+      "doneBody": "{email} ne reçoit plus d’e-mails «\u00a0{kind}\u00a0» de {workspace}. Connectez-vous pour les réactiver dans Profil et préférences.",
       "doneTitle": "Ces e-mails sont désactivés",
       "expiredBody": "Les liens des e-mails de notification sont valables 30 jours. Ouvrez le lien d’un e-mail plus récent, ou connectez-vous et modifiez vos e-mails dans Profil et préférences.",
       "expiredTitle": "Ce lien a expiré",
       "invalidBody": "Ouvrez de nouveau le lien de l’e-mail de notification, ou connectez-vous et modifiez vos e-mails dans Profil et préférences.",
       "invalidTitle": "Ce lien n’est pas valide",
       "openSettings": "Ouvrir Profil et préférences",
-      "title": "Désactiver ces e-mails ?"
+      "title": "Désactiver ces e-mails\u00a0?"
     },
     "unread": "Non lue"
   },
@@ -4433,7 +4433,7 @@
     "ai": {
       "app": {
         "grok": {
-          "botSteps": "Grok Bot : dans Connect apps, choisissez Add a custom connector, puis Remote HTTPS, et collez l’URL comme Server URL. Ajoutez l’en-tête HTTP x-api-key avec une clé API standard créée dans Paramètres › Connexions.",
+          "botSteps": "Grok Bot\u00a0: dans Connect apps, choisissez Add a custom connector, puis Remote HTTPS, et collez l’URL comme Server URL. Ajoutez l’en-tête HTTP x-api-key avec une clé API standard créée dans Paramètres › Connexions.",
           "description": "Le chat Grok se connecte à Customermates avec OAuth, aucune clé API n’est donc nécessaire.",
           "steps": "Ouvrez grok.com/connectors, cliquez sur New Connector, choisissez Custom et collez l’URL. Connectez-vous à Customermates et approuvez l’accès. Sur Grok Business ou Enterprise, un administrateur de l’équipe ajoute d’abord le connecteur dans la console xAI.",
           "title": "Ajouter Customermates comme connecteur personnalisé dans Grok"
@@ -4577,10 +4577,10 @@
       "linkedinPlan": {
         "hint": {
           "linkedin": "Messages, contacts et invitations.",
-          "linkedin_recruiter": "En plus : recherche de candidats et vos messages Recruiter.",
-          "linkedin_sales_navigator": "En plus : recherche de leads et d’entreprises et vos listes Sales Navigator."
+          "linkedin_recruiter": "En plus\u00a0: recherche de candidats et vos messages Recruiter.",
+          "linkedin_sales_navigator": "En plus\u00a0: recherche de leads et d’entreprises et vos listes Sales Navigator."
         },
-        "label": "Quel LinkedIn utilisez-vous ?"
+        "label": "Quel LinkedIn utilisez-vous\u00a0?"
       },
       "optionsLabel": "Canaux à connecter",
       "skip": "Passer pour l’instant"
@@ -4641,7 +4641,7 @@
       "writesTitle": "Trois pages de base de connaissances, prêtes à modifier"
     },
     "profile": {
-      "discovery": "Comment nous avez-vous trouvés ? (facultatif)",
+      "discovery": "Comment nous avez-vous trouvés\u00a0? (facultatif)",
       "languageFromBrowser": "{language} · d’après votre navigateur",
       "teamSize": {
         "label": "Combien de personnes utiliseront cet espace de travail ?",
@@ -4665,8 +4665,8 @@
         "searchEngine": "Un moteur de recherche",
         "socialMedia": "Les réseaux sociaux"
       },
-      "detailLabel": "Où nous avez-vous trouvés ?",
-      "detailPlaceholder": "Où était-ce ? (facultatif)",
+      "detailLabel": "Où nous avez-vous trouvés\u00a0?",
+      "detailPlaceholder": "Où était-ce\u00a0? (facultatif)",
       "optionsLabel": "Comment vous avez découvert Customermates"
     },
     "steps": {
@@ -4767,7 +4767,7 @@
       "uploadSubmitted": "Google a reçu {count} conversions pour traitement. Vérifiez l’import plus tard dans Google Ads.",
       "uploadUnavailable": "Google n’a pas pu être joint pour l’envoi. Rien n’a été envoyé ; réessayez plus tard.",
       "uploadValidated": "Validation seule : Google a vérifié {count} conversions et n’en a importé aucune.",
-      "withoutColumnCount": "Conversions Google absentes de ce fichier : {count}. Leur clic portait un identifiant gbraid ou wbraid, pour lequel le modèle d’import de Google n’a pas de colonne. « Envoyer à Google Ads » les transmet."
+      "withoutColumnCount": "Conversions Google absentes de ce fichier : {count}. Leur clic portait un identifiant gbraid ou wbraid, pour lequel le modèle d’import de Google n’a pas de colonne. «\u00a0Envoyer à Google Ads\u00a0» les transmet."
     },
     "growth": {
       "description": "Avec {workspaces} nouveaux espaces de travail",
@@ -5123,12 +5123,12 @@
     "loadingMore": "Chargement d’autres créneaux",
     "manage": "Annuler ou reprogrammer",
     "manageFailed": "La modification n’a pas pu être effectuée. Réessayez dans un instant.",
-    "manageLine": "Annuler ou reprogrammer :",
+    "manageLine": "Annuler ou reprogrammer\u00a0:",
     "manageNotAllowed": "Cette réservation ne peut plus être modifiée ici.",
     "manageTitle": "Votre réservation",
     "minutes": "{minutes} min",
     "name": "Votre nom",
-    "nextFreeDay": "Prochain jour libre : {date}",
+    "nextFreeDay": "Prochain jour libre\u00a0: {date}",
     "nextMonth": "Afficher le mois suivant",
     "noOtherSlots": "Aucun autre créneau libre dans les prochaines semaines.",
     "noSlots": "Aucun créneau libre dans les prochaines semaines.",
@@ -5147,7 +5147,7 @@
     "retry": "Réessayer",
     "stateCancelled": "Cette réservation a été annulée.",
     "stateCancelledByHost": "{host} a annulé cette réservation.",
-    "stateCancelledByHostReason": "{host} a annulé cette réservation. Motif : {reason}",
+    "stateCancelledByHostReason": "{host} a annulé cette réservation. Motif\u00a0: {reason}",
     "statePast": "Cette réunion a déjà eu lieu.",
     "timeZone": "Horaires affichés dans le fuseau {timeZone}",
     "timeZoneChange": "Fuseau horaire {timeZone}, modifier",
@@ -5167,7 +5167,7 @@
       "person": "Trouver ou créer la personne dans {list}",
       "recipientAssignees": "les personnes assignées",
       "recipientMembers": "{count, plural, one {# membre} other {# membres}}",
-      "rules": "{count, plural, one {# automatisation réagit à ce formulaire :} other {# automatisations réagissent à ce formulaire :}}",
+      "rules": "{count, plural, one {# automatisation réagit à ce formulaire\u00a0:} other {# automatisations réagissent à ce formulaire\u00a0:}}",
       "title": "Une fois le formulaire soumis"
     },
     "badge": "Créé avec Customermates",
@@ -5175,7 +5175,7 @@
     "builder": {
       "addQuestion": "Ajouter une question",
       "automationCount": "{count, plural, one {# automatisation} other {# automatisations}}",
-      "badgeNote": "Les formulaires créés avec la formule Free affichent « Créé avec Customermates ».",
+      "badgeNote": "Les formulaires créés avec la formule Free affichent «\u00a0Créé avec Customermates\u00a0».",
       "blockingFields": "La liste exige {fields}, qu’un formulaire ne peut pas demander. Donnez-lui une valeur par défaut ou rendez-le facultatif. D’ici là, les visiteurs voient le formulaire comme indisponible et il ne peut pas être enregistré.",
       "consentDefault": "J'accepte que mes données soient enregistrées pour répondre à ma demande.",
       "consentEnabled": "Demander le consentement",
@@ -5229,15 +5229,15 @@
       "questionCount": "{count} sur {total, plural, one {# champ} other {# champs}}",
       "questionLabel": "Question",
       "redirectUrl": "Rediriger plutôt vers cette adresse (facultatif)",
-      "repairsAdded": "La liste exige désormais {fields} ; le formulaire le demande donc.",
-      "repairsDropped": "N’existe plus dans la liste et a été retiré du formulaire : {fields}.",
+      "repairsAdded": "La liste exige désormais {fields}\u00a0; le formulaire le demande donc.",
+      "repairsDropped": "N’existe plus dans la liste et a été retiré du formulaire\u00a0: {fields}.",
       "repairsPersonAdjusted": "Le lien vers la liste de personnes a changé. Vérifiez la section Personne.",
-      "repairsPersonDropped": "La liste de personnes de ce formulaire ne convient plus ; la recherche ou la création d’une personne est donc désactivée.",
+      "repairsPersonDropped": "La liste de personnes de ce formulaire ne convient plus\u00a0; la recherche ou la création d’une personne est donc désactivée.",
       "repairsSave": "Enregistrez pour appliquer ce changement. D’ici là, les visiteurs voient le formulaire comme indisponible.",
       "required": "Obligatoire",
       "requiredByList": "Exigé par la liste",
       "saved": "Formulaire enregistré",
-      "savedTo": "Enregistré dans « {field} »",
+      "savedTo": "Enregistré dans «\u00a0{field}\u00a0»",
       "sectionConsent": "Consentement",
       "sectionFields": "Questions",
       "sectionPage": "Page",
@@ -6432,7 +6432,7 @@
   "Runners": {
     "actions": "Options pour {name}",
     "add": "Ajouter un runner",
-    "addDescription": "Indiquez la machine sur laquelle le runner tournera. Vous recevez un jeton une seule fois ; le runner l’utilise pour récupérer vos exécutions d’agent dans cet espace de travail.",
+    "addDescription": "Indiquez la machine sur laquelle le runner tournera. Vous recevez un jeton une seule fois\u00a0; le runner l’utilise pour récupérer vos exécutions d’agent dans cet espace de travail.",
     "addTitle": "Ajouter un runner",
     "clientNames": {
       "claude": "Claude Code",
@@ -6441,7 +6441,7 @@
     },
     "computersTitle": "Vos ordinateurs",
     "description": "Un runner exécute vos étapes d’agent avec votre propre Claude Code, Codex ou Gemini CLI sur votre machine. Il récupère les exécutions des automatisations dont vous êtes propriétaire, lance la CLI dont vous avez ouvert la session et renvoie le résultat. Customermates ne reçoit jamais votre connexion à la CLI.",
-    "dockerDescription": "Lance le même runner dans un conteneur. Montez le dossier de connexion de votre CLI pour qu’elle reste connectée. Sous macOS, Claude Code garde sa connexion dans le Trousseau : passez-y sa clé API ou son jeton dans une variable.",
+    "dockerDescription": "Lance le même runner dans un conteneur. Montez le dossier de connexion de votre CLI pour qu’elle reste connectée. Sous macOS, Claude Code garde sa connexion dans le Trousseau\u00a0: passez-y sa clé API ou son jeton dans une variable.",
     "dockerTitle": "Lancer avec Docker",
     "empty": "Vous n’avez pas encore de runner. Ajoutez-en un pour exécuter les étapes d’agent avec votre propre CLI.",
     "installDescription": "Nécessite Node 24 et Claude Code, Codex ou Gemini CLI, connecté sur cette machine.",
@@ -6460,7 +6460,7 @@
     "owner": "Ajouté par",
     "revoke": "Révoquer",
     "revokeDescription": "{name} ne peut plus récupérer d’exécutions, et celles qui sont en cours ou qui l’attendent se terminent comme annulées. Cette action est irréversible. Ajoutez un nouveau runner pour reconnecter la machine.",
-    "revokeTitle": "Révoquer ce runner ?",
+    "revokeTitle": "Révoquer ce runner\u00a0?",
     "sending": "Autoriser l’envoi",
     "sendingFor": "Autoriser l’envoi sur {name}",
     "sendingOffMeta": "envoi désactivé",
@@ -6606,7 +6606,7 @@
   "SolutionStage": {
     "alt": "{area} dans l’espace de travail d’exemple, avec des données de démonstration",
     "captions": {
-      "agents": "Où s’exécutent les étapes d’agent : Mate, votre propre clé ou votre propre ordinateur",
+      "agents": "Où s’exécutent les étapes d’agent\u00a0: Mate, votre propre clé ou votre propre ordinateur",
       "automations": "Des automatisations qui tournent toutes seules",
       "calendar": "Les dates de vos enregistrements dans un seul calendrier",
       "clientOverview": "Chaque client avec son statut et son responsable en un coup d’œil",
@@ -6805,11 +6805,11 @@
     "faqTitle": "Questions fréquentes",
     "filterAll": "Tous",
     "filterLabel": "Filtrer par domaine",
-    "hubCtaAction": "Vous ne savez pas quel modèle choisir ?",
+    "hubCtaAction": "Vous ne savez pas quel modèle choisir\u00a0?",
     "hubCtaDescription": "Démarrez un essai gratuit, connectez votre agent et décrivez votre activité. Il propose une configuration, et vous l’approuvez avant que quoi que ce soit soit écrit.",
     "hubEyebrow": "Modèles CRM gratuits pour agents IA",
-    "hubLede": "Des configurations prêtes à l’emploi pour votre métier. Copiez-en une dans Claude, ChatGPT ou Codex : il construit vos listes, étapes et relances pour que vous les approuviez.",
-    "hubMetaDescription": "Modèles CRM prêts à l’emploi : fichier client, pipeline commercial et plus. Copiez-en un dans Claude, ChatGPT ou Codex, il construit listes et relances.",
+    "hubLede": "Des configurations prêtes à l’emploi pour votre métier. Copiez-en une dans Claude, ChatGPT ou Codex\u00a0: il construit vos listes, étapes et relances pour que vous les approuviez.",
+    "hubMetaDescription": "Modèles CRM prêts à l’emploi\u00a0: fichier client, pipeline commercial et plus. Copiez-en un dans Claude, ChatGPT ou Codex, il construit listes et relances.",
     "hubMetaTitle": "Modèles CRM gratuits pour agents IA",
     "hubSteps": {
       "approve": "Approuvez le plan",
@@ -6824,12 +6824,12 @@
     "moreFields": "+{count} autres",
     "noResults": "Aucun modèle ne correspond. Effacez la recherche ou choisissez un autre domaine.",
     "pairedBody": "Ce modèle accompagne notre page {name}.",
-    "pairedLink": "En savoir plus : {name}",
+    "pairedLink": "En savoir plus\u00a0: {name}",
     "pairedTitle": "Un élément d’une solution plus large",
     "promptLead": "Un prompt pour Claude, ChatGPT ou Codex. Il crée les listes, les vues, le tableau de bord et les enregistrements pour toute votre équipe, puis les remplit depuis vos e-mails et LinkedIn connectés une fois que vous avez approuvé.",
-    "promptOwnInstance": "Vous hébergez votre propre instance ? Le même prompt y fonctionne aussi.",
+    "promptOwnInstance": "Vous hébergez votre propre instance\u00a0? Le même prompt y fonctionne aussi.",
     "promptTitle": "Le prompt",
-    "proofLead": "Copiez cette configuration dans votre agent IA : il la construit dans votre CRM pour que vous l’approuviez.",
+    "proofLead": "Copiez cette configuration dans votre agent IA\u00a0: il la construit dans votre CRM pour que vous l’approuviez.",
     "proofOpen": "Ouvrir le modèle",
     "proofSetsUp": "Met en place",
     "proofTitle": "Partir d’un modèle prêt à l’emploi",
@@ -6863,35 +6863,35 @@
       "note": "Votre agent ne modifie jamais l’outil que vous quittez. Il lit votre export, montre la correspondance des colonnes, attend votre confirmation et importe une liste à la fois. L’import lit les fichiers .xlsx et CSV jusqu’à 10 Mo et cinq mille lignes par feuille, et la formule Free contient [[commercial.limit.free.maxRecords]] enregistrements.",
       "replacesLabel": "Remplace",
       "sectionLead": "Votre agent lit un export de l’outil que vous utilisez aujourd’hui et reconstruit les mêmes données dans votre espace de travail. Chaque kit indique ce qui est repris, comment exporter et ce qui reste de côté.",
-      "sectionTitle": "Apportez vos données : kits de migration",
+      "sectionTitle": "Apportez vos données\u00a0: kits de migration",
       "staysLabel": "Ce qui n’est pas repris",
       "templateLabel": "Modèle",
-      "title": "Kit de migration : {tool}",
+      "title": "Kit de migration\u00a0: {tool}",
       "tools": {
         "airtable": {
-          "export": "Ouvrez le menu de la vue et choisissez Download CSV. Chaque table est téléchargée séparément, et les filtres de la vue limitent les lignes. Les champs de pièces jointes sont exportés sous forme de liens qui expirent après environ deux heures : téléchargez donc les fichiers rapidement.",
+          "export": "Ouvrez le menu de la vue et choisissez Download CSV. Chaque table est téléchargée séparément, et les filtres de la vue limitent les lignes. Les champs de pièces jointes sont exportés sous forme de liens qui expirent après environ deux heures\u00a0: téléchargez donc les fichiers rapidement.",
           "moves": "Un CSV par table devient une liste. La sélection unique devient un champ à choix, les collaborateurs deviennent des membres de l’équipe, et les colonnes d’enregistrements liés deviennent des relations que l’agent crée après l’import. Les colonnes de formule et de cumul arrivent sous forme de valeurs.",
           "name": "Airtable",
           "replaces": "Une base de type CRM commercial avec comptes, contacts, interactions et opportunités.",
           "stays": "Les vues, interfaces, automatisations, formulaires, formules en tant que logique et les fichiers joints eux-mêmes ne sont pas repris."
         },
         "clickup": {
-          "export": "Utilisez Export Items dans les paramètres de l’espace de travail pour un CSV de toutes les tâches, ou exportez une vue liste ou tableau en CSV ou Excel. Les noms de menu changent : vérifiez-les dans l’application actuelle.",
+          "export": "Utilisez Export Items dans les paramètres de l’espace de travail pour un CSV de toutes les tâches, ou exportez une vue liste ou tableau en CSV ou Excel. Les noms de menu changent\u00a0: vérifiez-les dans l’application actuelle.",
           "moves": "Les noms de tâches deviennent des noms d’affaires ou d’organisations, selon le type d’élément CRM, que l’agent utilise pour répartir un export en plusieurs listes. Les nombreux statuts sont regroupés en quatre à six étapes issues de votre entretien.",
           "name": "ClickUp",
           "replaces": "Une liste CRM avec de nombreux statuts et des champs personnalisés pour le nom du contact, l’e-mail, l’étape de vente et la prestation.",
           "stays": "Les vues, tableaux de bord, automatisations, documents, suivi du temps, dépendances et diagrammes de Gantt ne sont pas repris."
         },
         "notion": {
-          "export": "Ouvrez la base de données, choisissez le menu à trois points, puis Exporter, puis Markdown et CSV. Vous obtenez un ZIP avec le CSV et un fichier Markdown par page. Les relations sont exportées en texte brut : l’agent reconstruit donc les liens à partir des titres et signale ce qu’il n’a pas pu associer.",
+          "export": "Ouvrez la base de données, choisissez le menu à trois points, puis Exporter, puis Markdown et CSV. Vous obtenez un ZIP avec le CSV et un fichier Markdown par page. Les relations sont exportées en texte brut\u00a0: l’agent reconstruit donc les liens à partir des titres et signale ce qu’il n’a pas pu associer.",
           "moves": "Les titres deviennent des noms, le statut devient des options d’étape, la sélection et la sélection multiple deviennent des champs à choix, les personnes deviennent des membres de l’équipe, les nombres et les dates deviennent des champs. Le contenu des pages n’est repris que si vous le demandez.",
           "name": "Notion",
           "replaces": "Un CRM dans une ou plusieurs bases de données, avec des propriétés de statut, sélection, personne, nombre et relation.",
           "stays": "Les vues, les relations en tant que liens, les rollups et formules en tant que logique, les modèles et les automatisations ne sont pas repris. Notion n’indique pas si les fichiers importés figurent dans l’export."
         },
         "sheets": {
-          "export": "Dans Google Sheets, ouvrez le menu Fichier et enregistrez le classeur au format Microsoft Excel (.xlsx). Dans Excel, gardez le .xlsx ou enregistrez en CSV UTF-8. Customermates lit directement le .xlsx : un classeur avec une feuille par liste est donc la meilleure source.",
-          "moves": "Une feuille par liste : organisations, contacts et affaires deviennent des listes, le texte d’étape devient des options d’étape, les montants et les dates deviennent des champs. Les lignes d’interactions deviennent des actions datées ou des notes, selon votre choix.",
+          "export": "Dans Google Sheets, ouvrez le menu Fichier et enregistrez le classeur au format Microsoft Excel (.xlsx). Dans Excel, gardez le .xlsx ou enregistrez en CSV UTF-8. Customermates lit directement le .xlsx\u00a0: un classeur avec une feuille par liste est donc la meilleure source.",
+          "moves": "Une feuille par liste\u00a0: organisations, contacts et affaires deviennent des listes, le texte d’étape devient des options d’étape, les montants et les dates deviennent des champs. Les lignes d’interactions deviennent des actions datées ou des notes, selon votre choix.",
           "name": "Google Sheets et Excel",
           "replaces": "Un CRM tenu dans un classeur, avec des feuilles pour les organisations, contacts, affaires et interactions, ou une seule liste à plat.",
           "stays": "Les formules arrivent uniquement sous forme de valeurs. La mise en forme conditionnelle, les graphiques, les tableaux de bord, les listes de validation et les macros ne sont pas repris."
@@ -6905,7 +6905,7 @@
         },
         "trello": {
           "export": "Chaque membre d’un tableau peut l’exporter en JSON, qui contient aussi les commentaires les plus récents. Le CSV exige un espace de travail Premium et omet les commentaires. Aucun des deux formats ne peut être réimporté dans Trello.",
-          "moves": "Les noms de listes deviennent des options d’étape, les noms de cartes des noms d’affaires, les étiquettes des choix, les échéances des dates de prochaine étape, les descriptions des notes et les membres des membres de l’équipe. Votre agent demande d’abord ce qu’est une carte : une personne, une entreprise ou une affaire.",
+          "moves": "Les noms de listes deviennent des options d’étape, les noms de cartes des noms d’affaires, les étiquettes des choix, les échéances des dates de prochaine étape, les descriptions des notes et les membres des membres de l’équipe. Votre agent demande d’abord ce qu’est une carte\u00a0: une personne, une entreprise ou une affaire.",
           "name": "Trello",
           "replaces": "Un tableau où les listes sont des étapes et les cartes des prospects ou des affaires.",
           "stays": "Les automatisations Butler, les power-ups, les images de couverture et les cartes modèles ne sont pas repris."
@@ -7150,8 +7150,8 @@
     "newTitle": "Nouveau webhook",
     "ownerHelp": "Chaque webhook a un propriétaire, au départ le membre qui l’a créé. Chaque livraison suit l’accès actuel du propriétaire, et le webhook est mis en pause lorsque le propriétaire quitte l’espace de travail ou perd l’accès.",
     "paused": "En pause",
-    "pausedOwnerAccessLost": "Ce webhook a été mis en pause, car son propriétaire ne peut plus lire les données de l’un de ses évènements. Réactivez-le pour le reprendre : les livraisons suivront alors votre accès.",
-    "pausedOwnerInactive": "Ce webhook a été mis en pause, car son propriétaire n’est plus un membre actif de cet espace de travail. Réactivez-le pour le reprendre : les livraisons suivront alors votre accès.",
+    "pausedOwnerAccessLost": "Ce webhook a été mis en pause, car son propriétaire ne peut plus lire les données de l’un de ses évènements. Réactivez-le pour le reprendre\u00a0: les livraisons suivront alors votre accès.",
+    "pausedOwnerInactive": "Ce webhook a été mis en pause, car son propriétaire n’est plus un membre actif de cet espace de travail. Réactivez-le pour le reprendre\u00a0: les livraisons suivront alors votre accès.",
     "pausedTriggerFieldDeleted": "Ce webhook a été mis en pause, car le champ qui le déclenchait a été supprimé. Choisissez un nouveau déclencheur, puis réactivez-le.",
     "recordOwner": "Membre dont les autorisations sont utilisées",
     "recordOwnerHelp": "Les livraisons utilisent les autorisations actuelles de ce membre. Seul un administrateur peut choisir un autre membre. Les filtres sont évalués à la modification, pas à la suppression.",
@@ -7459,10 +7459,10 @@
     "leaveConfirmDescription": "Vous perdez l’accès à ses enregistrements, à sa base de connaissances et à ses connexions, et vos clés API et connexions MCP associées cessent de fonctionner. Pour revenir, vous pourrez redemander à le rejoindre avec un lien d’invitation, et un administrateur devra approuver votre demande.",
     "leaveConfirmTitle": "Quitter {name} ?",
     "leaveDescription": "Retirez-vous de cet espace de travail. Vos autres espaces de travail restent inchangés.",
-    "leaveInactiveConfirmDescription": "Votre accès à cet espace de travail est désactivé, et un administrateur de cet espace de travail peut le réactiver. Quitter est définitif : une réactivation ultérieure ne vous fera pas revenir. Vos clés API et connexions MCP associées sont supprimées. Pour revenir, vous pourrez redemander à le rejoindre avec un lien d’invitation, et un administrateur devra approuver votre demande.",
+    "leaveInactiveConfirmDescription": "Votre accès à cet espace de travail est désactivé, et un administrateur de cet espace de travail peut le réactiver. Quitter est définitif\u00a0: une réactivation ultérieure ne vous fera pas revenir. Vos clés API et connexions MCP associées sont supprimées. Pour revenir, vous pourrez redemander à le rejoindre avec un lien d’invitation, et un administrateur devra approuver votre demande.",
     "leaveNamed": "Quitter {name}",
-    "leaveNoAdminConfirmDescription": "L’abonnement de cet espace de travail a pris fin et l’accès de tous les membres a été désactivé. Seule notre assistance peut le rétablir. Quitter est définitif : un accès rétabli ne vous fera pas revenir. Vos clés API et connexions MCP associées sont supprimées. Pour revenir, il faut un lien d’invitation et un administrateur qui approuve votre demande, et cet espace de travail n’a actuellement aucun administrateur actif.",
-    "leavePausedConfirmDescription": "Votre accès est seulement en pause et revient dès que cet espace de travail choisit une formule payante. Quitter est définitif : un passage ultérieur à une formule payante ne vous fera pas revenir. Vos clés API et connexions MCP associées sont supprimées. Pour revenir, vous pourrez redemander à le rejoindre avec un lien d’invitation, et un administrateur devra approuver votre demande.",
+    "leaveNoAdminConfirmDescription": "L’abonnement de cet espace de travail a pris fin et l’accès de tous les membres a été désactivé. Seule notre assistance peut le rétablir. Quitter est définitif\u00a0: un accès rétabli ne vous fera pas revenir. Vos clés API et connexions MCP associées sont supprimées. Pour revenir, il faut un lien d’invitation et un administrateur qui approuve votre demande, et cet espace de travail n’a actuellement aucun administrateur actif.",
+    "leavePausedConfirmDescription": "Votre accès est seulement en pause et revient dès que cet espace de travail choisit une formule payante. Quitter est définitif\u00a0: un passage ultérieur à une formule payante ne vous fera pas revenir. Vos clés API et connexions MCP associées sont supprimées. Pour revenir, vous pourrez redemander à le rejoindre avec un lien d’invitation, et un administrateur devra approuver votre demande.",
     "leaveShort": "Quitter",
     "listDescription": "Tous les espaces de travail dont vous êtes membre. Chacun a ses propres enregistrements, membres, clés API et connexions.",
     "memberCount": "{count, plural, one {# membre} other {# membres}}",
@@ -7637,21 +7637,21 @@
       "existingData": {
         "description": "Pour pouvoir tout essayer tout de suite.",
         "label": "Ajouter des exemples",
-        "title": "Mate doit-il ajouter des exemples ?"
+        "title": "Mate doit-il ajouter des exemples\u00a0?"
       },
       "language": {
         "label": "Langue"
       },
       "mainSteps": {
         "hint": "Nous avons proposé les étapes courantes. Renommez-les, ajoutez-en ou supprimez-en.",
-        "label": "Par quelles étapes passe ce travail ?"
+        "label": "Par quelles étapes passe ce travail\u00a0?"
       },
       "pricing": {
         "label": "Comment facturez-vous ?"
       },
       "purpose": {
         "hint": "Les contacts et les tâches sont toujours inclus.",
-        "label": "Que voulez-vous suivre ?"
+        "label": "Que voulez-vous suivre\u00a0?"
       },
       "teamSize": {
         "label": "Seul ou en équipe ?"
