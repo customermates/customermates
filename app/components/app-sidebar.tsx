@@ -47,6 +47,7 @@ import { NavHeader } from "./navigation/nav-header";
 import { NavBadge } from "./navigation/nav-main";
 import { resolvePlanChip } from "./navigation/plan-subtitle";
 import { OPERATOR_SUBROUTES } from "./navigation/operator-sections";
+import { SETTINGS_ICONS } from "./navigation/settings-icons";
 import { SETTINGS_SECTIONS, type SettingsSection, visibleSubroutes } from "./navigation/settings-sections";
 import { SETTINGS_ENTRY_HREF, settingsHref } from "@/core/navigation/settings-routes";
 import { AreaNav, type AreaNavGroup } from "./navigation/area-nav";
@@ -336,7 +337,7 @@ const FullAppSidebar = observer(
             key: `settings-${subroute.slug}`,
             title: t(subroute.labelKey),
             href: settingsHref(subroute.slug),
-            icon: subroute.icon,
+            icon: SETTINGS_ICONS[subroute.slug],
             badge:
               subroute.slug === "connections"
                 ? channelsNeedingActionCount

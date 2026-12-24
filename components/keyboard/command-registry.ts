@@ -1,45 +1,9 @@
-import type { ComponentType } from "react";
-import type { LucideIcon } from "lucide-react";
 import type { AppMode } from "@/core/config/environment";
-import type { ShortcutId } from "./shortcut-registry";
-
-import {
-  ArrowLeftRight,
-  Bell,
-  BookOpen,
-  Building2,
-  CalendarDays,
-  Settings,
-  Contrast,
-  Hash,
-  Image as ImageIcon,
-  Inbox,
-  Repeat,
-  Keyboard,
-  KeyRound,
-  Languages,
-  LayoutGrid,
-  Layers,
-  LogIn,
-  MessageCircle,
-  Moon,
-  Plus,
-  Settings2,
-  Shield,
-  Sun,
-  SunMoon,
-  User,
-  UserPlus,
-  Webhook,
-  Workflow,
-  Trash2,
-} from "lucide-react";
 
 import { Action, Resource } from "@/generated/prisma";
 import { SETTINGS_SECTIONS } from "@/app/components/navigation/settings-sections";
-import { settingsHref } from "@/core/navigation/settings-routes";
+import { type SettingsSlug, settingsHref } from "@/core/navigation/settings-routes";
 
-import { AI_CLIENT_COMMAND_ICONS, CHANNEL_COMMAND_ICONS } from "./connect-command-icons";
 import { CONNECT_INTENT_AI_CLIENTS, CONNECT_INTENT_CHANNELS, connectIntentHref } from "./connect-intent";
 
 type CommandKind = "page" | "setting" | "action";
@@ -71,18 +35,16 @@ type CommandRequirement = {
   workspaceCreation?: boolean;
 };
 
-export type CommandIcon = ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
-
-type StaticCommand = {
-  id: string;
+type Command<Id extends string> = {
+  id: Id;
   labelKey: string;
   kind: CommandKind;
-  icon: CommandIcon;
   target: CommandTarget;
   parentId?: string;
-  shortcut?: ShortcutId;
   requires?: CommandRequirement;
 };
+
+type CommandIdOf<Commands extends Record<string, { id: string }>> = Commands[keyof Commands]["id"];
 
 export type CommandEnvironment = {
   appMode: AppMode;
@@ -92,122 +54,113 @@ export type CommandEnvironment = {
   can: (resource: Resource, action: Action) => boolean;
 };
 
-function profileSetting(name: string, icon: LucideIcon, control: string): StaticCommand {
+function withKnownIds<Id extends string>(commands: readonly Command<Id>[]): readonly Command<Id>[] {
+  return commands;
+}
+
+function profileSetting<Name extends string>(name: Name, control: string): Command<`setting.profile.${Name}`> {
   return {
     id: `setting.profile.${name}`,
     labelKey: `Common.inputs.${name}`,
     kind: "setting",
-    icon,
     parentId: "settings.profile",
     target: { control: `settings-profile-${control}` },
   };
 }
 
-const CHANNEL_CONNECTION_COMMANDS: Record<(typeof CONNECT_INTENT_CHANNELS)[number], { id: string; labelKey: string }> =
-  {
-    google: { id: "setting.channels.google", labelKey: "CommandPalette.labels.connect.google" },
-    outlook: { id: "setting.channels.outlook", labelKey: "CommandPalette.labels.connect.outlook" },
-    imap: { id: "setting.channels.imap", labelKey: "CommandPalette.labels.connect.imap" },
-    whatsapp: { id: "setting.channels.whatsapp", labelKey: "CommandPalette.labels.connect.whatsapp" },
-    linkedin: { id: "setting.channels.linkedin", labelKey: "CommandPalette.labels.connect.linkedin" },
-    linkedin_sales_navigator: {
-      id: "setting.channels.linkedinSalesNavigator",
-      labelKey: "CommandPalette.labels.connect.linkedinSalesNavigator",
-    },
-    linkedin_recruiter: {
-      id: "setting.channels.linkedinRecruiter",
-      labelKey: "CommandPalette.labels.connect.linkedinRecruiter",
-    },
-    instagram: { id: "setting.channels.instagram", labelKey: "CommandPalette.labels.connect.instagram" },
-    telegram: { id: "setting.channels.telegram", labelKey: "CommandPalette.labels.connect.telegram" },
-    facebook: { id: "setting.channels.facebook", labelKey: "CommandPalette.labels.connect.facebook" },
-  };
+const CHANNEL_CONNECTION_COMMANDS = {
+  google: { id: "setting.channels.google", labelKey: "CommandPalette.labels.connect.google" },
+  outlook: { id: "setting.channels.outlook", labelKey: "CommandPalette.labels.connect.outlook" },
+  imap: { id: "setting.channels.imap", labelKey: "CommandPalette.labels.connect.imap" },
+  whatsapp: { id: "setting.channels.whatsapp", labelKey: "CommandPalette.labels.connect.whatsapp" },
+  linkedin: { id: "setting.channels.linkedin", labelKey: "CommandPalette.labels.connect.linkedin" },
+  linkedin_sales_navigator: {
+    id: "setting.channels.linkedinSalesNavigator",
+    labelKey: "CommandPalette.labels.connect.linkedinSalesNavigator",
+  },
+  linkedin_recruiter: {
+    id: "setting.channels.linkedinRecruiter",
+    labelKey: "CommandPalette.labels.connect.linkedinRecruiter",
+  },
+  instagram: { id: "setting.channels.instagram", labelKey: "CommandPalette.labels.connect.instagram" },
+  telegram: { id: "setting.channels.telegram", labelKey: "CommandPalette.labels.connect.telegram" },
+  facebook: { id: "setting.channels.facebook", labelKey: "CommandPalette.labels.connect.facebook" },
+} as const satisfies Record<(typeof CONNECT_INTENT_CHANNELS)[number], { id: string; labelKey: string }>;
 
-const AI_CLIENT_CONNECTION_COMMANDS: Record<
-  (typeof CONNECT_INTENT_AI_CLIENTS)[number],
-  { id: string; labelKey: string }
-> = {
+const AI_CLIENT_CONNECTION_COMMANDS = {
   claude: { id: "setting.apiKeys.claude", labelKey: "CommandPalette.labels.connect.claude" },
   openai: { id: "setting.apiKeys.openai", labelKey: "CommandPalette.labels.connect.openai" },
   cursor: { id: "setting.apiKeys.cursor", labelKey: "CommandPalette.labels.connect.cursor" },
   gemini: { id: "setting.apiKeys.gemini", labelKey: "CommandPalette.labels.connect.gemini" },
-};
+} as const satisfies Record<(typeof CONNECT_INTENT_AI_CLIENTS)[number], { id: string; labelKey: string }>;
 
-const CHANNEL_CONNECTIONS: StaticCommand[] = CONNECT_INTENT_CHANNELS.map((channel) => ({
-  ...CHANNEL_CONNECTION_COMMANDS[channel],
-  kind: "setting",
-  icon: CHANNEL_COMMAND_ICONS[channel],
-  parentId: "settings.connections",
-  target: { href: connectIntentHref(settingsHref("connections"), channel) },
-  requires: { resource: Resource.inboxMessages, action: Action.create, cloudOnly: true },
-}));
-
-const AI_CLIENT_CONNECTIONS: StaticCommand[] = CONNECT_INTENT_AI_CLIENTS.map((provider) => ({
-  ...AI_CLIENT_CONNECTION_COMMANDS[provider],
-  kind: "setting",
-  icon: AI_CLIENT_COMMAND_ICONS[provider],
-  parentId: "settings.connections",
-  target: { href: connectIntentHref(settingsHref("connections"), provider) },
-  requires: { resource: Resource.api, action: Action.create },
-}));
-
-const SETTINGS_PAGES: StaticCommand[] = [...SETTINGS_SECTIONS.account, ...SETTINGS_SECTIONS.workspace].map(
-  (subroute) => ({
-    id: `settings.${subroute.slug}`,
-    labelKey: subroute.labelKey,
-    kind: "page",
-    icon: subroute.icon,
-    target: { href: settingsHref(subroute.slug) },
-    requires: { resource: subroute.resource, anyResource: subroute.anyResource, cloudOnly: subroute.cloudOnly },
+const CHANNEL_CONNECTIONS: Command<CommandIdOf<typeof CHANNEL_CONNECTION_COMMANDS>>[] = CONNECT_INTENT_CHANNELS.map(
+  (channel) => ({
+    ...CHANNEL_CONNECTION_COMMANDS[channel],
+    kind: "setting",
+    parentId: "settings.connections",
+    target: { href: connectIntentHref(settingsHref("connections"), channel) },
+    requires: { resource: Resource.inboxMessages, action: Action.create, cloudOnly: true },
   }),
 );
 
-export const STATIC_COMMANDS: readonly StaticCommand[] = [
+const AI_CLIENT_CONNECTIONS: Command<CommandIdOf<typeof AI_CLIENT_CONNECTION_COMMANDS>>[] =
+  CONNECT_INTENT_AI_CLIENTS.map((provider) => ({
+    ...AI_CLIENT_CONNECTION_COMMANDS[provider],
+    kind: "setting",
+    parentId: "settings.connections",
+    target: { href: connectIntentHref(settingsHref("connections"), provider) },
+    requires: { resource: Resource.api, action: Action.create },
+  }));
+
+const SETTINGS_PAGES: Command<`settings.${SettingsSlug}`>[] = [
+  ...SETTINGS_SECTIONS.account,
+  ...SETTINGS_SECTIONS.workspace,
+].map((subroute) => ({
+  id: `settings.${subroute.slug}`,
+  labelKey: subroute.labelKey,
+  kind: "page",
+  target: { href: settingsHref(subroute.slug) },
+  requires: { resource: subroute.resource, anyResource: subroute.anyResource, cloudOnly: subroute.cloudOnly },
+}));
+
+export const STATIC_COMMANDS = withKnownIds([
   {
     id: "page.dashboard",
     labelKey: "NavigationBar.dashboard",
     kind: "page",
-    icon: LayoutGrid,
     target: { href: "/dashboard" },
-    shortcut: "goDashboard",
   },
   {
     id: "page.inbox",
     labelKey: "NavigationBar.inbox",
     kind: "page",
-    icon: Inbox,
     target: { href: "/inbox" },
-    shortcut: "goInbox",
     requires: { resource: Resource.inboxMessages, cloudOnly: true },
   },
   {
     id: "page.notifications",
     labelKey: "NavigationBar.notifications",
     kind: "page",
-    icon: Bell,
     target: { href: "/notifications" },
   },
   {
     id: "page.knowledgeBase",
     labelKey: "NavigationBar.wiki",
     kind: "page",
-    icon: BookOpen,
     target: { href: "/wiki" },
-    shortcut: "goKnowledgeBase",
     requires: { resource: Resource.wiki },
   },
   {
     id: "page.calendar",
     labelKey: "Planner.title",
     kind: "page",
-    icon: CalendarDays,
     target: { href: "/calendar" },
   },
   {
     id: "page.routines",
     labelKey: "NavigationBar.routines",
     kind: "page",
-    icon: Repeat,
     target: { href: "/automations?kind=routine" },
     requires: { resource: Resource.routines, cloudOnly: true },
   },
@@ -215,54 +168,45 @@ export const STATIC_COMMANDS: readonly StaticCommand[] = [
     id: "page.automations",
     labelKey: "NavigationBar.automations",
     kind: "page",
-    icon: Workflow,
     target: { href: "/automations" },
-    shortcut: "goRoutines",
     requires: { resource: Resource.routines },
   },
   {
     id: "page.trash",
     labelKey: "NavigationBar.trash",
     kind: "page",
-    icon: Trash2,
     target: { href: "/trash" },
   },
   {
     id: "page.configure",
     labelKey: "RecordModel.configure",
     kind: "page",
-    icon: Settings2,
     target: { href: "/configure" },
-    shortcut: "goConfigure",
     requires: { schemaManager: true },
   },
   {
     id: "page.settings",
     labelKey: "KeyboardShortcuts.actions.goSettings",
     kind: "page",
-    icon: Settings,
     target: { href: settingsHref("profile") },
-    shortcut: "goSettings",
   },
   {
     id: "page.documentation",
     labelKey: "UserAvatar.documentation",
     kind: "page",
-    icon: BookOpen,
     target: { href: "/docs" },
   },
   ...SETTINGS_PAGES,
-  profileSetting("firstName", User, "first-name"),
-  profileSetting("lastName", User, "last-name"),
-  profileSetting("avatarUrl", ImageIcon, "avatar-url"),
-  profileSetting("displayLanguage", Languages, "display-language"),
-  profileSetting("formattingLocale", Hash, "formatting-locale"),
-  profileSetting("theme", SunMoon, "theme"),
+  profileSetting("firstName", "first-name"),
+  profileSetting("lastName", "last-name"),
+  profileSetting("avatarUrl", "avatar-url"),
+  profileSetting("displayLanguage", "display-language"),
+  profileSetting("formattingLocale", "formatting-locale"),
+  profileSetting("theme", "theme"),
   {
     id: "setting.apiKeys.create",
     labelKey: "ApiKeyModal.newTitle",
     kind: "setting",
-    icon: KeyRound,
     parentId: "settings.connections",
     target: { control: "settings-api-keys-generate" },
     requires: { resource: Resource.api, action: Action.create },
@@ -271,7 +215,6 @@ export const STATIC_COMMANDS: readonly StaticCommand[] = [
     id: "setting.webhooks.create",
     labelKey: "WebhookModal.newTitle",
     kind: "setting",
-    icon: Webhook,
     parentId: "settings.webhooks",
     target: { control: "settings-webhooks-add" },
     requires: { resource: Resource.api, action: Action.create },
@@ -280,7 +223,6 @@ export const STATIC_COMMANDS: readonly StaticCommand[] = [
     id: "setting.roles.create",
     labelKey: "RoleModal.newTitle",
     kind: "setting",
-    icon: Shield,
     parentId: "settings.roles",
     target: { control: "settings-roles-add" },
     requires: { resource: Resource.users, action: Action.create },
@@ -289,7 +231,6 @@ export const STATIC_COMMANDS: readonly StaticCommand[] = [
     id: "setting.channels.connect",
     labelKey: "CommandPalette.labels.connectChannel",
     kind: "setting",
-    icon: Inbox,
     parentId: "settings.connections",
     target: { control: "settings-channels-connect" },
     requires: { resource: Resource.inboxMessages, cloudOnly: true },
@@ -300,53 +241,43 @@ export const STATIC_COMMANDS: readonly StaticCommand[] = [
     id: "action.add",
     labelKey: "KeyboardShortcuts.actions.add",
     kind: "action",
-    icon: Plus,
     target: { action: "add" },
-    shortcut: "add",
   },
   {
     id: "action.switchView",
     labelKey: "KeyboardShortcuts.actions.switchView",
     kind: "action",
-    icon: Layers,
     target: { action: "switchView" },
-    shortcut: "switchView",
     requires: { listPage: true },
   },
   {
     id: "action.shortcuts",
     labelKey: "KeyboardShortcuts.title",
     kind: "action",
-    icon: Keyboard,
     target: { action: "shortcuts" },
-    shortcut: "shortcuts",
   },
   {
     id: "action.themeLight",
     labelKey: "CommandPalette.labels.themeLight",
     kind: "action",
-    icon: Sun,
     target: { action: "themeLight" },
   },
   {
     id: "action.themeDark",
     labelKey: "CommandPalette.labels.themeDark",
     kind: "action",
-    icon: Moon,
     target: { action: "themeDark" },
   },
   {
     id: "action.themeSystem",
     labelKey: "CommandPalette.labels.themeSystem",
     kind: "action",
-    icon: Contrast,
     target: { action: "themeSystem" },
   },
   {
     id: "action.inviteMembers",
     labelKey: "WorkspaceMenu.inviteMembers",
     kind: "action",
-    icon: UserPlus,
     target: { action: "inviteMembers" },
     requires: { resource: Resource.users, action: Action.create },
   },
@@ -354,16 +285,13 @@ export const STATIC_COMMANDS: readonly StaticCommand[] = [
     id: "action.switchWorkspace",
     labelKey: "CommandPalette.labels.switchWorkspace",
     kind: "action",
-    icon: ArrowLeftRight,
     target: { level: "workspaces" },
-    shortcut: "goWorkspaces",
     requires: { otherWorkspaces: true },
   },
   {
     id: "action.createWorkspace",
     labelKey: "Workspaces.newTitle",
     kind: "action",
-    icon: Building2,
     target: { action: "createWorkspace" },
     requires: { workspaceCreation: true },
   },
@@ -371,17 +299,18 @@ export const STATIC_COMMANDS: readonly StaticCommand[] = [
     id: "action.sendFeedback",
     labelKey: "UserAvatar.sendFeedback",
     kind: "action",
-    icon: MessageCircle,
     target: { action: "sendFeedback" },
   },
   {
     id: "action.signOut",
     labelKey: "UserAvatar.signOut",
     kind: "action",
-    icon: LogIn,
     target: { action: "signOut" },
   },
-];
+]);
+
+type StaticCommand = (typeof STATIC_COMMANDS)[number];
+export type StaticCommandId = StaticCommand["id"];
 
 export function commandSynonyms(t: (key: string) => string, id: string): string[] {
   return t(`CommandPalette.synonyms.${id}`)

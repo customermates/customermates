@@ -1,20 +1,3 @@
-import type { LucideIcon } from "lucide-react";
-
-import {
-  Bot,
-  Building2,
-  Cable,
-  CreditCard,
-  Download,
-  History,
-  Send,
-  Shield,
-  SlidersHorizontal,
-  UserCircle,
-  Users,
-  Webhook,
-} from "lucide-react";
-
 import { Resource } from "@/generated/prisma";
 
 import type { SettingsSlug } from "@/core/navigation/settings-routes";
@@ -25,7 +8,6 @@ export type SettingsSection = "account" | "workspace";
 type SettingsSubroute = {
   slug: SettingsSlug;
   labelKey: string;
-  icon: LucideIcon;
   resource?: Resource;
   anyResource?: readonly { resource: Resource; cloudOnly?: boolean }[];
   cloudOnly?: boolean;
@@ -33,25 +15,24 @@ type SettingsSubroute = {
 
 export const SETTINGS_SECTIONS: Record<SettingsSection, SettingsSubroute[]> = {
   account: [
-    { slug: "profile", icon: UserCircle, labelKey: "SettingsNav.profile" },
-    { slug: "workspaces", icon: Building2, labelKey: "SettingsNav.workspaces" },
+    { slug: "profile", labelKey: "SettingsNav.profile" },
+    { slug: "workspaces", labelKey: "SettingsNav.workspaces" },
     {
       slug: "connections",
-      icon: Cable,
       labelKey: "SettingsNav.connections",
       anyResource: [{ resource: Resource.inboxMessages, cloudOnly: true }, { resource: Resource.api }],
     },
   ],
   workspace: [
-    { slug: "general", icon: SlidersHorizontal, labelKey: "SettingsNav.general" },
-    { slug: "members", icon: Users, labelKey: "SettingsNav.members", resource: Resource.users },
-    { slug: "roles", icon: Shield, labelKey: "SettingsNav.roles", resource: Resource.users },
-    { slug: "billing", icon: CreditCard, labelKey: "SettingsNav.billing", resource: Resource.company, cloudOnly: true },
-    { slug: "activity", icon: History, labelKey: "SettingsNav.activity", resource: Resource.activityLog },
-    { slug: "agents", icon: Bot, labelKey: "SettingsNav.agents", resource: Resource.company },
-    { slug: "webhooks", icon: Webhook, labelKey: "SettingsNav.webhooks", resource: Resource.api },
-    { slug: "incoming-webhooks", icon: Download, labelKey: "SettingsNav.incomingWebhooks", resource: Resource.api },
-    { slug: "webhook-deliveries", icon: Send, labelKey: "SettingsNav.deliveries", resource: Resource.api },
+    { slug: "general", labelKey: "SettingsNav.general" },
+    { slug: "members", labelKey: "SettingsNav.members", resource: Resource.users },
+    { slug: "roles", labelKey: "SettingsNav.roles", resource: Resource.users },
+    { slug: "billing", labelKey: "SettingsNav.billing", resource: Resource.company, cloudOnly: true },
+    { slug: "activity", labelKey: "SettingsNav.activity", resource: Resource.activityLog },
+    { slug: "agents", labelKey: "SettingsNav.agents", resource: Resource.company },
+    { slug: "webhooks", labelKey: "SettingsNav.webhooks", resource: Resource.api },
+    { slug: "incoming-webhooks", labelKey: "SettingsNav.incomingWebhooks", resource: Resource.api },
+    { slug: "webhook-deliveries", labelKey: "SettingsNav.deliveries", resource: Resource.api },
   ],
 };
 

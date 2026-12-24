@@ -7,7 +7,6 @@ import { Action, Resource } from "@/generated/prisma";
 import { CONTENT_LOCALES } from "@/i18n/locale-registry";
 import { findAgentUiTarget } from "@/ee/agent-chat/ui-targets";
 import { commandAvailable, STATIC_COMMANDS, staticCommand, type CommandEnvironment } from "../command-registry";
-import { SHORTCUTS } from "../shortcut-registry";
 import { SETTINGS_SECTIONS } from "@/app/components/navigation/settings-sections";
 import { settingsHref } from "@/core/navigation/settings-routes";
 
@@ -59,12 +58,9 @@ describe("command registry", () => {
     }
   });
 
-  it("references existing parents and shortcuts", () => {
-    const shortcutIds = new Set(SHORTCUTS.map((entry) => entry.id));
-    for (const entry of STATIC_COMMANDS) {
+  it("references existing parents", () => {
+    for (const entry of STATIC_COMMANDS)
       if (entry.parentId) expect(staticCommand(entry.parentId), entry.parentId).toBeDefined();
-      if (entry.shortcut) expect(shortcutIds.has(entry.shortcut)).toBe(true);
-    }
   });
 
   it("covers every settings page and every profile preference", () => {
@@ -114,7 +110,6 @@ describe("command registry", () => {
     const createWorkspace = staticCommand("action.createWorkspace");
     if (!switchWorkspace || !createWorkspace) throw new Error("missing command");
     expect(switchWorkspace.target).toEqual({ level: "workspaces" });
-    expect(switchWorkspace.shortcut).toBe("goWorkspaces");
     expect(commandAvailable(switchWorkspace, everything)).toBe(true);
     expect(commandAvailable(switchWorkspace, { ...everything, otherWorkspaces: false })).toBe(false);
     expect(commandAvailable(createWorkspace, { ...everything, otherWorkspaces: false })).toBe(true);

@@ -1,7 +1,8 @@
 "use client";
 
 import type { RecordSearchHit } from "@/features/records/record-search.schema";
-import type { CommandActionId, CommandEnvironment, CommandIcon } from "@/components/keyboard/command-registry";
+import type { CommandActionId, CommandEnvironment } from "@/components/keyboard/command-registry";
+import type { CommandIcon } from "./command-icons";
 import type { ListGroup } from "./command-palette-search";
 import type { PaletteEntry, PaletteRecordContext, PaletteTranslator } from "./palette-entries";
 
