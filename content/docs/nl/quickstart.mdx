@@ -27,7 +27,7 @@ Bij het koppelen geeft de server de client uitleg over zijn tools en over je wer
 
 ## Hoe koppel ik een CLI of editor? [#how-do-i-connect-a-cli-or-editor]
 
-Open [API-sleutels & connectoren](app:settings/api-keys), klik op [Toevoegen](app:settings/api-keys?focus=generate) en kies **Standaard API-sleutel**, of kies je client onder **Snelle koppelingen** om de sleutel samen met het bijbehorende configuratiefragment te krijgen. Kopieer de sleutel nu: hij wordt maar één keer getoond. Een sleutel aanmaken vraagt **Aanmaken** op de rij **API en webhooks** van je rol; de rol **Beheerder** heeft dat. Details: [API-sleutels](/docs/api-keys). Volg daarna de stappen van je client:
+Open [API-sleutels & connectoren](app:settings/api-keys), klik op [Nieuwe API-sleutel](app:settings/api-keys?focus=generate) en kies **Standaard API-sleutel**, of kies je client onder **Snelle koppelingen** om de sleutel samen met het bijbehorende configuratiefragment te krijgen. Kopieer de sleutel nu: hij wordt maar één keer getoond. Een sleutel aanmaken vraagt **Aanmaken** op de rij **API en webhooks** van je rol; de rol **Beheerder** heeft dat. Details: [API-sleutels](/docs/api-keys). Volg daarna de stappen van je client:
 
 - [Claude Code](/docs/connect-cli#claude-code): één terminalopdracht
 - [Cursor](/docs/connect-cli#cursor): via de instellingen, twee klikken
@@ -45,7 +45,7 @@ De agent meldt wat hij heeft gedaan en wat er is veranderd. Dealfases en andere 
 
 ## Hoe test ik een webhook? [#how-do-i-test-a-webhook]
 
-Optioneel, om andere tools te laten weten dat het CRM verandert: open [Webhooks](app:settings/webhooks) en klik op [Toevoegen](app:settings/webhooks?focus=add). Vul bij **URL** een wegwerp-endpoint van [webhook.site](https://webhook.site) in, selecteer **Record aangemaakt** en **Record bijgewerkt** onder **Gebeurtenissen**, kies de lijsten die je wilt volgen en klik op **Opslaan**. Een webhook toevoegen vraagt **Aanmaken** op de rij **API en webhooks**, net als bij API-sleutels.
+Optioneel, om andere tools te laten weten dat het CRM verandert: open [Webhooks](app:settings/webhooks) en klik op [Nieuwe webhook](app:settings/webhooks?focus=add). Vul bij **URL** een wegwerp-endpoint van [webhook.site](https://webhook.site) in, selecteer **Record aangemaakt** en **Record bijgewerkt** onder **Gebeurtenissen**, kies de lijsten die je wilt volgen en klik op **Opslaan**. Een webhook toevoegen vraagt **Aanmaken** op de rij **API en webhooks**, net als bij API-sleutels.
 
 Maak of wijzig nu een record in een van die lijsten. Binnen enkele seconden komt de bezorging met de volledige payload binnen bij webhook.site en verschijnt ze in het [Webhooklog](app:settings/webhook-deliveries). Meer in [Webhooks](/docs/webhooks).
 

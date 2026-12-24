@@ -17,7 +17,7 @@ n8n sprawdza się, gdy Twój zespół woli wizualne przepływy od kodu, gdy zdar
 Skopiuj wygenerowany adres URL.
 </Step>
 <Step title="Zasubskrybuj w Customermates">
-Otwórz [Webhooki](app:settings/webhooks), kliknij [Dodaj](app:settings/webhooks?focus=add) i wklej adres URL. W sekcji **Zdarzenia** wybierz **Rekord utworzony**, **Rekord zaktualizowany** lub **Rekord przeniesiony do Kosza**, a potem wskaż listę i opcjonalne filtry do obserwowania. Dodaj **Tajny klucz** i kliknij **Zapisz**. Utworzenie webhooka wymaga uprawnienia **Tworzenie** w wierszu **API i webhooki**.
+Otwórz [Webhooki](app:settings/webhooks), kliknij [Nowy webhook](app:settings/webhooks?focus=add) i wklej adres URL. W sekcji **Zdarzenia** wybierz **Rekord utworzony**, **Rekord zaktualizowany** lub **Rekord przeniesiony do Kosza**, a potem wskaż listę i opcjonalne filtry do obserwowania. Dodaj **Tajny klucz** i kliknij **Zapisz**. Utworzenie webhooka wymaga uprawnienia **Tworzenie** w wierszu **API i webhooki**.
 </Step>
 <Step title="Obsłuż ładunek">
 Zweryfikuj podpis, a potem w kolejnych krokach używaj identyfikatora zdarzenia i stabilnego odwołania `typeId`/`recordId` z ładunku zdarzenia rekordu.
@@ -72,7 +72,7 @@ Wyzwalacz harmonogramu w n8n razem z API rekordów może znaleźć rekordy pasuj
 
 ## Jak działa uwierzytelnianie? [#how-does-authentication-work]
 
-Otwórz [Klucze API i konektory](app:settings/api-keys) i utwórz klucz przez [Dodaj](app:settings/api-keys?focus=generate). Zapisz go jako poświadczenie **Header Auth** w n8n o nazwie `x-api-key` i używaj tego poświadczenia we wszystkich węzłach. Klucz działa z uprawnieniami swojego właściciela. Błędny, wygasły lub usunięty klucz kończy się błędem uwierzytelniania, a klucz nieaktywnego właściciela nie może działać. Zobacz [Klucze API](/docs/api-keys).
+Otwórz [Klucze API i konektory](app:settings/api-keys) i utwórz klucz przyciskiem [Nowy klucz API](app:settings/api-keys?focus=generate). Zapisz go jako poświadczenie **Header Auth** w n8n o nazwie `x-api-key` i używaj tego poświadczenia we wszystkich węzłach. Klucz działa z uprawnieniami swojego właściciela. Błędny, wygasły lub usunięty klucz kończy się błędem uwierzytelniania, a klucz nieaktywnego właściciela nie może działać. Zobacz [Klucze API](/docs/api-keys).
 
 ## Jakie są najczęstsze pułapki? [#what-are-the-common-gotchas]
 

@@ -17,7 +17,7 @@ n8n conviene cuando tu equipo prefiere los flujos visuales al código, cuando lo
 Copia la URL que genera.
 </Step>
 <Step title="Suscríbete en Customermates">
-Abre [Webhooks](app:settings/webhooks), haz clic en [Añadir](app:settings/webhooks?focus=add) y pega la URL. En **Eventos**, selecciona **Registro creado**, **Registro actualizado** o **Registro movido a la papelera**, y después elige la lista y los filtros opcionales que quieres vigilar. Añade un **Secreto** y haz clic en **Guardar**. Para crear un webhook necesitas **Crear** en **API y webhooks**.
+Abre [Webhooks](app:settings/webhooks), haz clic en [Nuevo webhook](app:settings/webhooks?focus=add) y pega la URL. En **Eventos**, selecciona **Registro creado**, **Registro actualizado** o **Registro movido a la papelera**, y después elige la lista y los filtros opcionales que quieres vigilar. Añade un **Secreto** y haz clic en **Guardar**. Para crear un webhook necesitas **Crear** en **API y webhooks**.
 </Step>
 <Step title="Gestiona la carga útil">
 Verifica la firma y después usa, en los pasos siguientes, el ID del evento y la referencia estable `typeId`/`recordId` de la carga útil del evento de registro.
@@ -72,7 +72,7 @@ El trigger de programación de n8n, junto con la API de registros, puede encontr
 
 ## ¿Cómo funciona la autenticación? [#how-does-authentication-work]
 
-Abre [Claves de API y conectores](app:settings/api-keys) y crea una clave con [Añadir](app:settings/api-keys?focus=generate). Guárdala como una credencial **Header Auth** de n8n con el nombre `x-api-key` y reutiliza esa credencial en todos los nodos. La clave actúa con los permisos de su propietario. Una clave incorrecta, caducada o eliminada produce un error de autenticación, y una clave cuyo propietario está inactivo no puede actuar. Consulta [Claves de API](/docs/api-keys).
+Abre [Claves de API y conectores](app:settings/api-keys) y crea una clave con [Nueva clave de API](app:settings/api-keys?focus=generate). Guárdala como una credencial **Header Auth** de n8n con el nombre `x-api-key` y reutiliza esa credencial en todos los nodos. La clave actúa con los permisos de su propietario. Una clave incorrecta, caducada o eliminada produce un error de autenticación, y una clave cuyo propietario está inactivo no puede actuar. Consulta [Claves de API](/docs/api-keys).
 
 ## ¿Cuáles son los problemas más habituales? [#what-are-the-common-gotchas]
 

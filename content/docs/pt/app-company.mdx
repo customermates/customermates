@@ -9,9 +9,9 @@ As configurações do espaço de trabalho reúnem tudo o que afeta o espaço de 
 
 Clique no nome do espaço de trabalho no alto da barra lateral para abrir o menu do espaço de trabalho e escolha **Configurações**, ou pressione G e depois S. As configurações abrem em [Perfil e preferências](app:settings/profile), e a barra lateral passa para a navegação das configurações: as suas próprias páginas em **Conta**, as páginas do espaço de trabalho em **Espaço de trabalho**: [Geral](app:settings/general), [Membros](app:settings/members), [Funções](app:settings/roles), [Faturamento](app:settings/billing) (só no Cloud), [Registro de auditoria](app:settings/activity), [Agentes](app:settings/agents), [Webhooks](app:settings/webhooks), [Webhooks de entrada](app:settings/incoming-webhooks) e [Registro de webhooks](app:settings/webhook-deliveries). **Voltar**, no alto da navegação, leva de volta à página de onde você veio.
 
-O menu do espaço de trabalho lista os espaços de trabalho de que você faz parte, para alternar entre eles, e oferece **Criar espaço de trabalho** ([Espaços de trabalho](/docs/app-workspaces)). Ele também reúne **Convidar membros** (exige **Usuários e funções** **Criar**), **Membros**, **Configurações**, **Faturamento** com a etiqueta do plano (só no Cloud) e, apenas para operadores do Customermates, **Console do operador**.
+O menu do espaço de trabalho lista os espaços de trabalho de que você faz parte, para alternar entre eles, e oferece **Novo espaço de trabalho** ([Espaços de trabalho](/docs/app-workspaces)). Ele também reúne **Convidar membros** (exige **Usuários e funções** **Criar**), **Membros**, **Configurações**, **Faturamento** com a etiqueta do plano (só no Cloud) e, apenas para operadores do Customermates, **Console do operador**.
 
-A sua função decide o que você vê. Uma página que a sua função não pode ler não aparece na navegação, e abri-la diretamente leva ao [Painel](app:dashboard). Em uma página que você pode ler mas não alterar, **Adicionar**, **Salvar** e **Excluir** não aparecem e as caixas de diálogo abrem somente para leitura. As mudanças de função valem a partir do próximo carregamento de página ou da próxima chamada de API do membro. A função integrada **Administrador** vê e altera tudo.
+A sua função decide o que você vê. Uma página que a sua função não pode ler não aparece na navegação, e abri-la diretamente leva ao [Painel](app:dashboard). Em uma página que você pode ler mas não alterar, o botão para criar algo novo, **Salvar** e **Excluir** não aparecem e as caixas de diálogo abrem somente para leitura. As mudanças de função valem a partir do próximo carregamento de página ou da próxima chamada de API do membro. A função integrada **Administrador** vê e altera tudo.
 
 | Página | O que é preciso para abri-la |
 |---|---|
@@ -28,7 +28,7 @@ No Cloud, quando os Termos ou o DPA mudam, os membros veem **Documentos legais a
 
 ### Como convido pessoas e quando o link de convite expira? [#how-do-invitations-work]
 
-Clique em [Adicionar](app:settings/members?focus=add) em Membros (ou em **Convidar membros** no menu do espaço de trabalho). A caixa **Convidar usuário** tem duas abas:
+Clique em [Convidar membros](app:settings/members?focus=add) em Membros ou no menu do espaço de trabalho. A caixa tem duas abas:
 
 - **Compartilhar link** mostra um **Link de convite** para o espaço de trabalho inteiro, com um botão de copiar. Ele vale por 7 dias ("Expira em" com a data) e é reutilizado até lá; na primeira vez que a caixa abre depois que ele expirou, um novo link é criado. Qualquer pessoa com o link pode se cadastrar, e ele não pode ser revogado antes do prazo.
 - **Enviar e-mails** aceita de 1 a 20 endereços, separados por vírgula ou Enter. **Enviar convites** envia a cada endereço o link do espaço de trabalho uma vez e confirma com "3 convites enviados." (com o número real). No plano Free, a caixa mostra **Equipes começam no Starter** com o preço, porque o Free tem espaço para uma pessoa ativa.
@@ -37,7 +37,7 @@ As pessoas que se cadastram entram com o status **Aguardando aprovação** e sem
 
 ### Como aprovo, edito, desativo ou removo um membro? [#how-do-i-approve-deactivate-or-edit-a-member]
 
-Em [Membros](app:settings/members), clique na linha do membro para abrir a caixa **Usuário**: **E-mail** (somente leitura), **Nome**, **Sobrenome** e **Função** (obrigatória), **URL do avatar** (opcional, uma imagem de acesso público) e **Status**.
+Em [Membros](app:settings/members), clique na linha do membro para abrir a caixa que leva o nome dele: **E-mail** (somente leitura), **Nome**, **Sobrenome** e **Função** (obrigatória), **URL do avatar** (opcional, uma imagem de acesso público) e **Status**.
 
 - **Aprovar:** escolha uma **Função**, defina **Status** como **Ativo** e clique em **Salvar**. O membro já pode entrar e conta como uma licença cobrada.
 - **Desativar:** defina **Status** como **Inativo**. Isso bloqueia o acesso dele a este espaço de trabalho (ele vê **Seu acesso a … está inativo** com o nome do espaço de trabalho, enquanto os outros espaços de trabalho dele continuam acessíveis pelo menu do espaço de trabalho), bloqueia as chaves de API e as conexões MCP dele para este espaço de trabalho, tira a licença dele do faturamento, pausa as rotinas dele, e a tarefa diária exclui as contas de mensagens conectadas dele. Definir **Ativo** de novo o reativa. **Aguardando aprovação** não pode ser escolhido; só um convite o define.
@@ -56,7 +56,7 @@ Uma função é um conjunto de permissões que todo membro com essa função rec
 
 ### Como crio uma função personalizada, por exemplo para restringir um membro aos registros atribuídos a ele? [#how-does-the-role-editor-work]
 
-Clique em [Adicionar](app:settings/roles?focus=add), ou clique em uma linha para editar. O editor de **Função** tem três abas; uma aba com um campo inválido mostra um ponto vermelho:
+Clique em [Nova função](app:settings/roles?focus=add), ou clique em uma linha para editar. A caixa tem três abas; uma aba com um campo inválido mostra um ponto vermelho:
 
 - **Geral**: **Nome** (obrigatório, até 255 caracteres) e **Descrição** (obrigatória, até 500 caracteres).
 - **Espaço de trabalho**: uma linha por permissão do espaço de trabalho na coluna **Recurso**.
@@ -188,7 +188,7 @@ Lê-lo exige acesso de leitura **Todos** em **Registro de atividades**. As alter
 
 [Webhooks](app:settings/webhooks) envia eventos do espaço de trabalho para os seus sistemas; payloads, assinaturas e novas tentativas estão em [Webhooks](/docs/webhooks). Abri-lo exige acesso de leitura **Todos** em **API e webhooks**; adicionar exige **Criar**, editar **Editar**, excluir **Excluir**. Disponível em todo plano pago e nas instalações com hospedagem própria, não no Free.
 
-Clique em [Adicionar](app:settings/webhooks?focus=add), ou em uma linha para editar. A caixa **Webhook** tem **URL**, **Descrição**, **Eventos**, **Segredo**, **Cabeçalhos personalizados**, **Modelo do corpo** e **Ativado**. Para eventos de registros, você também escolhe as listas e os filtros, e o **Proprietário do acesso aos registros**: as entregas usam as permissões atuais desse membro, e só um administrador pode escolher outra pessoa. Desmarcar **Ativado** pausa as entregas sem excluir o webhook. Sem **Editar**, o segredo e os valores dos cabeçalhos aparecem como `********`. **Excluir** pede confirmação; as entregas anteriores ficam. A busca em [Filtros](app:settings/webhooks?focus=filter) corresponde à URL.
+Clique em [Novo webhook](app:settings/webhooks?focus=add), ou em uma linha para editar. A caixa tem **URL**, **Descrição**, **Eventos**, **Segredo**, **Cabeçalhos personalizados**, **Modelo do corpo** e **Ativado**. Para eventos de registros, você também escolhe as listas e os filtros, e o **Proprietário do acesso aos registros**: as entregas usam as permissões atuais desse membro, e só um administrador pode escolher outra pessoa. Desmarcar **Ativado** pausa as entregas sem excluir o webhook. Sem **Editar**, o segredo e os valores dos cabeçalhos aparecem como `********`. **Excluir** pede confirmação; as entregas anteriores ficam. A busca em [Filtros](app:settings/webhooks?focus=filter) corresponde à URL.
 
 ### Onde vejo as entregas dos webhooks? [#deliveries-tab]
 

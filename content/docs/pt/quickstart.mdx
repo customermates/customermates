@@ -27,7 +27,7 @@ Ao conectar, o servidor apresenta ao cliente as suas ferramentas e o seu espaço
 
 ## Como conecto uma CLI ou um editor? [#how-do-i-connect-a-cli-or-editor]
 
-Abra [Chaves de API e conectores](app:settings/api-keys), clique em [Adicionar](app:settings/api-keys?focus=generate) e escolha **Chave de API padrão**, ou escolha seu cliente em **Conexões rápidas** para receber a chave junto com o trecho de configuração dele. Copie a chave agora: ela é exibida uma única vez. Para criar uma chave, você precisa de **Criar** na linha **API e webhooks** da sua função; a função **Administrador** tem essa permissão. Detalhes: [Chaves de API](/docs/api-keys). Depois, siga os passos do seu cliente:
+Abra [Chaves de API e conectores](app:settings/api-keys), clique em [Nova chave de API](app:settings/api-keys?focus=generate) e escolha **Chave de API padrão**, ou escolha seu cliente em **Conexões rápidas** para receber a chave junto com o trecho de configuração dele. Copie a chave agora: ela é exibida uma única vez. Para criar uma chave, você precisa de **Criar** na linha **API e webhooks** da sua função; a função **Administrador** tem essa permissão. Detalhes: [Chaves de API](/docs/api-keys). Depois, siga os passos do seu cliente:
 
 - [Claude Code](/docs/connect-cli#claude-code): um comando de terminal
 - [Cursor](/docs/connect-cli#cursor): tela de configurações, dois cliques
@@ -45,7 +45,7 @@ O agente informa o que fez e o que mudou. As etapas dos negócios e outros campo
 
 ## Como testo um webhook? [#how-do-i-test-a-webhook]
 
-Opcional, para avisar outras ferramentas quando o CRM mudar: abra [Webhooks](app:settings/webhooks) e clique em [Adicionar](app:settings/webhooks?focus=add). Em **URL**, coloque um endpoint descartável do [webhook.site](https://webhook.site), selecione **Registro criado** e **Registro atualizado** em **Eventos**, escolha as listas a acompanhar e clique em **Salvar**. Para adicionar um webhook, você precisa de **Criar** na linha **API e webhooks**, como nas chaves de API.
+Opcional, para avisar outras ferramentas quando o CRM mudar: abra [Webhooks](app:settings/webhooks) e clique em [Novo webhook](app:settings/webhooks?focus=add). Em **URL**, coloque um endpoint descartável do [webhook.site](https://webhook.site), selecione **Registro criado** e **Registro atualizado** em **Eventos**, escolha as listas a acompanhar e clique em **Salvar**. Para adicionar um webhook, você precisa de **Criar** na linha **API e webhooks**, como nas chaves de API.
 
 Agora crie ou altere um registro em uma dessas listas. Em poucos segundos, a entrega chega ao webhook.site com o payload completo e aparece no [Registro de webhooks](app:settings/webhook-deliveries). Mais detalhes em [Webhooks](/docs/webhooks).
 

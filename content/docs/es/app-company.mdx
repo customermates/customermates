@@ -9,9 +9,9 @@ Los ajustes del espacio de trabajo abarcan todo lo que afecta al conjunto del es
 
 Haz clic en el nombre del espacio de trabajo, arriba en la barra lateral, para abrir el menú del espacio de trabajo y elige **Ajustes**, o pulsa G y luego S. Ajustes se abre en [Perfil y preferencias](app:settings/profile), y la barra lateral pasa a la navegación de ajustes: tus propias páginas bajo **Cuenta** y las páginas del espacio de trabajo bajo **Espacio de trabajo**: [General](app:settings/general), [Miembros](app:settings/members), [Roles](app:settings/roles), [Facturación](app:settings/billing) (solo en Cloud), [Registro de auditoría](app:settings/activity), [Agentes](app:settings/agents), [Webhooks](app:settings/webhooks), [Webhooks entrantes](app:settings/incoming-webhooks) y [Registro de webhooks](app:settings/webhook-deliveries). **Atrás**, arriba en la navegación, vuelve a la página de la que venías.
 
-El menú del espacio de trabajo lista los espacios de trabajo a los que perteneces, para cambiar entre ellos, y ofrece **Crear espacio de trabajo** ([Espacios de trabajo](/docs/app-workspaces)). También contiene **Invitar miembros** (requiere **Usuarios y roles** **Crear**), **Miembros**, **Ajustes**, **Facturación** con la etiqueta del plan (solo en Cloud) y, solo para los operadores de Customermates, **Consola del operador**.
+El menú del espacio de trabajo lista los espacios de trabajo a los que perteneces, para cambiar entre ellos, y ofrece **Nuevo espacio de trabajo** ([Espacios de trabajo](/docs/app-workspaces)). También contiene **Invitar miembros** (requiere **Usuarios y roles** **Crear**), **Miembros**, **Ajustes**, **Facturación** con la etiqueta del plan (solo en Cloud) y, solo para los operadores de Customermates, **Consola del operador**.
 
-Tu rol decide lo que ves. Una página que tu rol no puede leer no aparece en la navegación, y si la abres directamente llegas al [Panel](app:dashboard). En una página que puedes leer pero no cambiar, faltan **Añadir**, **Guardar** y **Eliminar**, y los cuadros de diálogo se abren en solo lectura. Los cambios de rol se aplican en la siguiente carga de página o llamada de API del miembro. El rol integrado **Administrador** ve y cambia todo.
+Tu rol decide lo que ves. Una página que tu rol no puede leer no aparece en la navegación, y si la abres directamente llegas al [Panel](app:dashboard). En una página que puedes leer pero no cambiar, faltan el botón para crear algo nuevo, **Guardar** y **Eliminar**, y los cuadros de diálogo se abren en solo lectura. Los cambios de rol se aplican en la siguiente carga de página o llamada de API del miembro. El rol integrado **Administrador** ve y cambia todo.
 
 | Página | Qué hace falta para abrirla |
 |---|---|
@@ -28,7 +28,7 @@ En Cloud, cuando cambian los Términos o el DPA, los miembros ven **Documentos l
 
 ### ¿Cómo invito a personas y cuándo caduca el enlace de invitación? [#how-do-invitations-work]
 
-Haz clic en [Añadir](app:settings/members?focus=add) en Miembros (o en **Invitar miembros** en el menú del espacio de trabajo). El cuadro **Invitar a un usuario** tiene dos pestañas:
+Haz clic en [Invitar miembros](app:settings/members?focus=add) en Miembros o en el menú del espacio de trabajo. El cuadro tiene dos pestañas:
 
 - **Compartir el enlace** muestra un único **Enlace de invitación** para todo el espacio de trabajo, con un botón para copiarlo. Es válido durante 7 días («Caduca el» con la fecha) y se reutiliza hasta entonces; la primera vez que se abre el cuadro después de que haya caducado, se crea un enlace nuevo. Cualquiera que tenga el enlace puede registrarse, y no se puede revocar antes de tiempo.
 - **Enviar correos** admite de 1 a 20 direcciones, separadas por una coma o con Intro. **Enviar las invitaciones** envía por correo a cada dirección el enlace del espacio de trabajo una sola vez y lo confirma con «3 invitaciones enviadas.» (con el número real). En el plan Free, el cuadro muestra **Los equipos empiezan con Starter** con el precio en su lugar, porque Free tiene sitio para una persona activa.
@@ -37,7 +37,7 @@ Las personas que se registran se unen con el estado **Esperando aprobación** y 
 
 ### ¿Cómo apruebo, edito, desactivo o quito a un miembro? [#how-do-i-approve-deactivate-or-edit-a-member]
 
-En [Miembros](app:settings/members), haz clic en la fila del miembro para abrir el cuadro **Usuario**: **Correo electrónico** (solo lectura), **Nombre**, **Apellidos** y **Rol** (obligatorio), **URL del avatar** (opcional, una imagen de acceso público) y **Estado**.
+En [Miembros](app:settings/members), haz clic en la fila del miembro para abrir el cuadro que lleva su nombre: **Correo electrónico** (solo lectura), **Nombre**, **Apellidos** y **Rol** (obligatorio), **URL del avatar** (opcional, una imagen de acceso público) y **Estado**.
 
 - **Aprobar:** elige un **Rol**, pon el **Estado** en **Activo** y haz clic en **Guardar**. El miembro puede iniciar sesión de inmediato y cuenta como una plaza facturada.
 - **Desactivar:** pon el **Estado** en **Inactivo**. Eso bloquea su acceso a este espacio de trabajo (ve **Tu acceso a … está inactivo** con el nombre del espacio de trabajo, mientras que sus otros espacios de trabajo siguen accesibles desde el menú del espacio de trabajo), sus claves de API y conexiones MCP para él, quita su plaza de la facturación, pausa sus rutinas, y el proceso diario elimina sus cuentas de mensajería conectadas. Poner **Activo** de nuevo lo reactiva. **Esperando aprobación** no se puede elegir; solo lo establece una invitación.
@@ -56,7 +56,7 @@ Un rol es un conjunto de permisos que recibe todo miembro con ese rol. [Roles](a
 
 ### ¿Cómo creo un rol personalizado, por ejemplo para limitar a un miembro a los registros asignados? [#how-does-the-role-editor-work]
 
-Haz clic en [Añadir](app:settings/roles?focus=add), o haz clic en una fila para editar. El editor de **Rol** tiene tres pestañas; una pestaña con un campo no válido muestra un punto rojo:
+Haz clic en [Nuevo rol](app:settings/roles?focus=add), o haz clic en una fila para editar. El cuadro tiene tres pestañas; una pestaña con un campo no válido muestra un punto rojo:
 
 - **General**: **Nombre** (obligatorio, hasta 255 caracteres) y **Descripción** (obligatoria, hasta 500 caracteres).
 - **Espacio de trabajo**: una fila por cada permiso del espacio de trabajo en la columna **Recurso**.
@@ -188,7 +188,7 @@ Leerlo requiere acceso de lectura **Todos** en **Registro de actividad**. Los ca
 
 [Webhooks](app:settings/webhooks) envía eventos del espacio de trabajo a tus sistemas; las cargas, las firmas y los reintentos están en [Webhooks](/docs/webhooks). Abrirlo requiere acceso de lectura **Todos** en **API y webhooks**; añadir requiere **Crear**, editar **Editar** y eliminar **Eliminar**. Disponible en todos los planes de pago y en las instalaciones autoalojadas, no en Free.
 
-Haz clic en [Añadir](app:settings/webhooks?focus=add), o en una fila para editar. El cuadro **Webhook** tiene **URL**, **Descripción**, **Eventos**, **Secreto**, **Cabeceras personalizadas**, **Plantilla del cuerpo** y **Activado**. Para los eventos de registros eliges además las listas y los filtros, y **Miembro cuyos permisos se usan**: las entregas usan los permisos actuales de ese miembro, y solo un administrador puede elegir a otra persona. Desmarcar **Activado** pausa las entregas sin eliminar el webhook. Sin **Editar**, el secreto y los valores de las cabeceras se muestran como `********`. **Eliminar** pide confirmación; las entregas pasadas se conservan. Buscar en [Filtros](app:settings/webhooks?focus=filter) coincide con la URL.
+Haz clic en [Nuevo webhook](app:settings/webhooks?focus=add), o en una fila para editar. El cuadro tiene **URL**, **Descripción**, **Eventos**, **Secreto**, **Cabeceras personalizadas**, **Plantilla del cuerpo** y **Activado**. Para los eventos de registros eliges además las listas y los filtros, y **Miembro cuyos permisos se usan**: las entregas usan los permisos actuales de ese miembro, y solo un administrador puede elegir a otra persona. Desmarcar **Activado** pausa las entregas sin eliminar el webhook. Sin **Editar**, el secreto y los valores de las cabeceras se muestran como `********`. **Eliminar** pide confirmación; las entregas pasadas se conservan. Buscar en [Filtros](app:settings/webhooks?focus=filter) coincide con la URL.
 
 ### ¿Dónde veo las entregas de los webhooks? [#deliveries-tab]
 

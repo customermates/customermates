@@ -7,10 +7,10 @@ API-sleutels verifiëren Model Context Protocol-clients (MCP) en REST-clients bi
 
 ## Hoe maak ik een API-sleutel aan? [#how-do-i-create-an-api-key]
 
-Open [API-sleutels & connectoren](app:settings/api-keys) in Instellingen en klik op [Toevoegen](app:settings/api-keys?focus=generate). Het venster **Een API-sleutel toevoegen** biedt twee routes:
+Open [API-sleutels & connectoren](app:settings/api-keys) in Instellingen en klik op [Nieuwe API-sleutel](app:settings/api-keys?focus=generate). Het venster biedt twee routes:
 
 - **Standaard API-sleutel**: vul een **Naam** in die zegt waar de sleutel wordt gebruikt, bijvoorbeeld `Claude Desktop, personal laptop` (maximaal 255 tekens), kies eventueel een datum bij **Verloopt over** en klik op **Opslaan**. De sleutel verschijnt één keer onder **API-sleutel succesvol aangemaakt**; kopieer hem voordat je het venster sluit.
-- **Snelle koppelingen**: kies **Claude**, **ChatGPT & Codex**, **Cursor** of **Gemini** en daarna de configuratie die past bij waar je de sleutel gebruikt. Voor een lokale configuratie (**Claude Code of Desktop** en dan **Claude Code** of **Claude Desktop**; **Codex CLI of IDE**; Cursor of Gemini) klik je op **API-sleutel aanmaken**: het venster maakt de sleutel aan en toont het configuratiefragment van die client met de sleutel al ingevuld. **Claude-account** en **ChatGPT-app** koppelen via OAuth en maken geen sleutel aan. Klik op **Klaar** als je klaar bent.
+- **Snelle koppelingen**: kies **Claude**, **ChatGPT & Codex**, **Cursor** of **Gemini** en daarna de configuratie die past bij waar je de sleutel gebruikt. Voor een lokale configuratie (**Claude Code of Desktop** en dan **Claude Code** of **Claude Desktop**; **Codex CLI of IDE**; Cursor of Gemini) klik je op **API-sleutel maken**: het venster maakt de sleutel aan en toont het configuratiefragment van die client met de sleutel al ingevuld. **Claude-account** en **ChatGPT-app** koppelen via OAuth en maken geen sleutel aan. Klik op **Klaar** als je klaar bent.
 
 Een sleutel die je met **Snelle koppelingen** aanmaakt, heet naar zijn client (`Claude Code`, `Claude Desktop`, `Codex`, `Cursor` of `Gemini`) en verloopt 365 dagen na het aanmaken; een andere naam of datum kun je daar niet kiezen. Het venster toont de vervaldatum onder het configuratiefragment. De AI-stap van de onboardingwizard maakt zijn sleutels op dezelfde manier aan. De naam en de vervaldatum van een sleutel kun je na het aanmaken niet meer wijzigen.
 
@@ -21,7 +21,7 @@ Sleutels horen bij de gebruiker die ze heeft aangemaakt en erven diens rechten. 
 De pagina API-sleutels & connectoren volgt de rij **API en webhooks** van je rol. Een lid met **Bewerken** op **Gebruikers & rollen** stelt die in onder [Rollen](app:settings/roles):
 
 - **Leestoegang** **Alle** toont API-sleutels in Instellingen en laat je eigen sleutels zien. Bij **Geen** is het menu-item verborgen en kun je de pagina niet openen.
-- **Aanmaken** voegt de knop **Toevoegen** toe en met **Verwijderen** kun je sleutels verwijderen. Zonder deze rechten zie je de sleutels die je al hebt, maar kun je er geen aanmaken of verwijderen.
+- **Aanmaken** voegt de knop **Nieuwe API-sleutel** toe en met **Verwijderen** kun je sleutels verwijderen. Zonder deze rechten zie je de sleutels die je al hebt, maar kun je er geen aanmaken of verwijderen.
 
 Een nieuwe rol begint zonder aangevinkt selectievakje en met **Leestoegang** **Geen**. Standaard kunnen dus alleen leden met de ingebouwde rol **Beheerder** API-sleutels aanmaken. Dezelfde rij opent ook de [Webhooks](app:settings/webhooks) en hun leveringen. Als je die rij voor API-sleutels toekent, kan het lid dus ook alle webhooks van de werkruimte zien en, met **Aanmaken**, **Bewerken** of **Verwijderen**, wijzigen.
 

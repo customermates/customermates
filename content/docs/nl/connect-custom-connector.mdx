@@ -17,7 +17,7 @@ Er is één URL voor je hele account:
 <BASE_URL>/api/v1/mcp
 ```
 
-`<BASE_URL>` is het adres waarop je Customermates opent, in de cloud of op je eigen instantie. Je hoeft de URL niet zelf samen te stellen: Customermates toont hem met een kopieerknop onder [API-sleutels & connectoren](app:settings/api-keys) wanneer je op [Toevoegen](app:settings/api-keys?focus=generate) klikt en **Claude** kiest en daarna **Claude-account** (of **ChatGPT & Codex** en daarna **ChatGPT-app**), en in de onboardingstap **Koppel de AI die je al gebruikt**.
+`<BASE_URL>` is het adres waarop je Customermates opent, in de cloud of op je eigen instantie. Je hoeft de URL niet zelf samen te stellen: Customermates toont hem met een kopieerknop onder [API-sleutels & connectoren](app:settings/api-keys) wanneer je op [Nieuwe API-sleutel](app:settings/api-keys?focus=generate) klikt en **Claude** kiest en daarna **Claude-account** (of **ChatGPT & Codex** en daarna **ChatGPT-app**), en in de onboardingstap **Koppel de AI die je al gebruikt**.
 
 Eén connector dekt elke werkruimte waar je lid van bent. Je keurt hem één keer goed voor je account, en je AI noemt bij elke aanroep de werkruimte, of vraagt je welke je bedoelt als je er meerdere hebt. Een werkruimte waar je later lid van wordt of die je later aanmaakt, werkt zonder opnieuw te koppelen. Connectoren die je eerder met het eigen adres van een werkruimte hebt toegevoegd, blijven werken en blijven aan die werkruimte vastzitten. Hetzelfde geldt voor koppelingen die je hebt goedgekeurd voordat accountbrede koppelingen bestonden: ze blijven vastzitten aan de werkruimte die je toen hebt gekozen. Wil je dat zo'n koppeling uit al je werkruimtes kan kiezen, verwijder dan de connector en koppel opnieuw.
 
@@ -44,7 +44,7 @@ Terug in Claude staat Customermates met zijn tools in de lijst.
 
 Voeg het één keer toe en het wordt gesynchroniseerd met Claude op web, desktop en mobiel. De verbinding hoort bij je Claude-account, niet bij één apparaat, en wordt op de achtergrond vernieuwd.
 
-Het kan ook met één klik: open in Customermates [API-sleutels & connectoren](app:settings/api-keys), klik op [Toevoegen](app:settings/api-keys?focus=generate), kies onder **Snelle koppelingen** **Claude**, daarna **Claude-account**, en klik op **Toevoegen aan Claude**. Dan opent het dialoogvenster van Claude voor het toevoegen van een connector, vooraf ingevuld met de URL en de connectornaam **Customermates** (alleen Claude web en Teams). De onboardingstap **Koppel de AI die je al gebruikt** biedt dezelfde knop. **Toevoegen** vraagt **Aanmaken** op **API en webhooks**; heb je dat recht niet, plak de URL dan zoals hierboven.
+Het kan ook met één klik: open in Customermates [API-sleutels & connectoren](app:settings/api-keys), klik op [Nieuwe API-sleutel](app:settings/api-keys?focus=generate), kies onder **Snelle koppelingen** **Claude**, daarna **Claude-account**, en klik op **Toevoegen aan Claude**. Dan opent het dialoogvenster van Claude voor het toevoegen van een connector, vooraf ingevuld met de URL en de connectornaam **Customermates** (alleen Claude web en Teams). De onboardingstap **Koppel de AI die je al gebruikt** biedt dezelfde knop. **Nieuwe API-sleutel** vraagt **Aanmaken** op **API en webhooks**; heb je dat recht niet, plak de URL dan zoals hierboven.
 
 ## Hoe koppel ik ChatGPT? [#chatgpt]
 
@@ -64,7 +64,7 @@ Ja. Voeg de connector op dezelfde manier toe, maar authenticeer met een header:
 
 <Steps>
 <Step title="Maak een sleutel aan">
-Open in Customermates [API-sleutels & connectoren](app:settings/api-keys), klik op **Toevoegen** en kies **Standaard API-sleutel**. Kopieer de tekenreeks van 64 tekens meteen: die wordt maar één keer getoond. Om een sleutel aan te maken heb je **Aanmaken** nodig op de rij **API en webhooks** van je rol, en voor de pagina zelf **Leestoegang** **Alle** op die rij; de ingebouwde rol **Beheerder** heeft beide. Zie [API-sleutels](/docs/api-keys).
+Open in Customermates [API-sleutels & connectoren](app:settings/api-keys), klik op **Nieuwe API-sleutel** en kies **Standaard API-sleutel**. Kopieer de tekenreeks van 64 tekens meteen: die wordt maar één keer getoond. Om een sleutel aan te maken heb je **Aanmaken** nodig op de rij **API en webhooks** van je rol, en voor de pagina zelf **Leestoegang** **Alle** op die rij; de ingebouwde rol **Beheerder** heeft beide. Zie [API-sleutels](/docs/api-keys).
 </Step>
 <Step title="Authenticeer met een header">
 Stel in het connectorformulier in: **Authentication: Header**, **Header name: `x-api-key`**, **Header value:** je sleutel.
@@ -159,10 +159,10 @@ Voor ChatGPT noemt OpenAI de abonnementen Business, Enterprise en Edu voor eigen
 
 **Grok Bot:** kies onder **Connect apps** de optie **Add a custom connector**, vul de naam Customermates in, kies het type **Remote HTTPS** en plak de URL als **Server URL**. Voeg de HTTP-header `x-api-key` toe met een standaard API-sleutel ([API-sleutels](/docs/api-keys)) en kies **Add plugin**. Als je dat liever hebt, kan Grok Bot ook via zijn browser in Customermates werken.
 
-In Customermates toont [API-sleutels & connectoren](app:settings/api-keys) → **Toevoegen** → **Grok** de URL met een kopieerknop. Bronnen: de officiële [Grok-connectorgids](https://docs.grok.com/grok/connectors) en [Grok Bot-gids](https://docs.grok.com/grok-bot/computer-and-apps), gecontroleerd op 24 november 2026.
+In Customermates toont [API-sleutels & connectoren](app:settings/api-keys) → **Nieuwe API-sleutel** → **Grok** de URL met een kopieerknop. Bronnen: de officiële [Grok-connectorgids](https://docs.grok.com/grok/connectors) en [Grok Bot-gids](https://docs.grok.com/grok-bot/computer-and-apps), gecontroleerd op 24 november 2026.
 
 ## Langdock [#langdock]
 
 Voeg in Langdock een MCP-integratie toe en plak de URL ([welke URL](#the-url)). Kies als authenticatiemethode **OAuth 2.0 (Dynamic Client Registration)**, sla op en verbind. Er opent een Customermates-venster: log in en klik op **Goedkeuren**. Langdock toont de Customermates-tools en jij kiest welke het mag gebruiken.
 
-Langdock blokkeert standaard privé- en interne netwerkadressen, dus een zelf gehoste instantie heeft een openbaar HTTPS-adres nodig. In Customermates toont [API-sleutels & connectoren](app:settings/api-keys) → **Toevoegen** → **Langdock** de URL met een kopieerknop. Bron: de officiële [Langdock-MCP-gids](https://docs.langdock.com/en/using-langdock/guides/integrations/mcp/mcp), gecontroleerd op 24 november 2026.
+Langdock blokkeert standaard privé- en interne netwerkadressen, dus een zelf gehoste instantie heeft een openbaar HTTPS-adres nodig. In Customermates toont [API-sleutels & connectoren](app:settings/api-keys) → **Nieuwe API-sleutel** → **Langdock** de URL met een kopieerknop. Bron: de officiële [Langdock-MCP-gids](https://docs.langdock.com/en/using-langdock/guides/integrations/mcp/mcp), gecontroleerd op 24 november 2026.

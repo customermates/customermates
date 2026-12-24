@@ -7,7 +7,7 @@ Klucze API uwierzytelniają klientów Model Context Protocol (MCP) i REST w Twoi
 
 ## Jak utworzyć klucz API? [#how-do-i-create-an-api-key]
 
-Otwórz w Ustawieniach [Klucze API i konektory](app:settings/api-keys) i kliknij [Dodaj](app:settings/api-keys?focus=generate). Okno **Dodaj klucz API** oferuje dwie drogi:
+Otwórz w Ustawieniach [Klucze API i konektory](app:settings/api-keys) i kliknij [Nowy klucz API](app:settings/api-keys?focus=generate). Okno oferuje dwie drogi:
 
 - **Standardowy klucz API**: wpisz **Nazwa**, która mówi, gdzie klucz jest używany, na przykład `Claude Desktop, laptop prywatny` (do 255 znaków), opcjonalnie wybierz datę w polu **Wygasa za** i kliknij **Zapisz**. Klucz pojawia się tylko raz pod komunikatem **Klucz API został utworzony**; skopiuj go, zanim zamkniesz okno.
 - **Szybkie połączenia**: wybierz **Claude**, **ChatGPT & Codex**, **Cursor** lub **Gemini**, a potem konfigurację, która pasuje do miejsca, w którym korzystasz z AI. Przy konfiguracji lokalnej (**Claude Code lub Desktop**, potem **Claude Code** lub **Claude Desktop**; **Codex CLI lub IDE**; Cursor lub Gemini) kliknij **Utwórz klucz API**: okno tworzy klucz i pokazuje fragment konfiguracji tego klienta z już wstawionym kluczem. **Konto Claude** i **Aplikacja ChatGPT** łączą się przez OAuth i nie tworzą żadnego klucza. Gdy skończysz, kliknij **Gotowe**.
@@ -21,7 +21,7 @@ Klucze należą do użytkownika, który je utworzył, i dziedziczą jego uprawni
 Strona Klucze API i konektory zależy od wiersza **API i webhooki** w Twojej roli, który członek z uprawnieniem **Edycja** w zasobie **Użytkownicy i role** ustawia w [Role](app:settings/roles):
 
 - **Dostęp do odczytu** **Wszystkie** pokazuje klucze API w Ustawieniach i wyświetla Twoje własne klucze. Przy **Brak** pozycja jest ukryta, a strony nie da się otworzyć.
-- **Tworzenie** dodaje przycisk **Dodaj**, a **Usuń** pozwala usuwać klucze. Bez nich widzisz klucze, które już masz, ale nie możesz żadnego utworzyć ani usunąć.
+- **Tworzenie** dodaje przycisk **Nowy klucz API**, a **Usuń** pozwala usuwać klucze. Bez nich widzisz klucze, które już masz, ale nie możesz żadnego utworzyć ani usunąć.
 
 Nowa rola zaczyna bez zaznaczonego pola wyboru i z **Dostęp do odczytu** **Brak**, więc domyślnie klucze API mogą tworzyć tylko członkowie z wbudowaną rolą **Administrator**. Ten sam wiersz otwiera też [Webhooki](app:settings/webhooks) i ich dostarczenia, więc nadanie go dla kluczy API pozwala członkowi widzieć również wszystkie webhooki przestrzeni roboczej i, z uprawnieniem **Tworzenie**, **Edycja** lub **Usuń**, je zmieniać.
 

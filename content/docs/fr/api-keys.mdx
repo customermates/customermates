@@ -7,7 +7,7 @@ Les clés API authentifient les clients Model Context Protocol (MCP) et REST aup
 
 ## Comment créer une clé API ? [#how-do-i-create-an-api-key]
 
-Ouvrez [Clés API et connecteurs](app:settings/api-keys) dans les paramètres et cliquez sur [Ajouter](app:settings/api-keys?focus=generate). La boîte de dialogue **Ajouter une clé API** propose deux voies :
+Ouvrez [Clés API et connecteurs](app:settings/api-keys) dans les paramètres et cliquez sur [Nouvelle clé API](app:settings/api-keys?focus=generate). La boîte de dialogue propose deux voies :
 
 - **Clé API standard** : saisissez un **Nom** qui indique où la clé est utilisée, par exemple `Claude Desktop, personal laptop` (255 caractères au maximum), choisissez éventuellement une date sous **Expire dans**, puis cliquez sur **Enregistrer**. La clé n’est affichée qu’une seule fois sous **Clé API créée** ; copiez-la avant de fermer la boîte de dialogue.
 - **Connexions rapides** : choisissez **Claude**, **ChatGPT & Codex**, **Cursor** ou **Gemini**, puis la configuration qui correspond à votre usage. Pour une configuration locale (**Claude Code ou Desktop**, puis **Claude Code** ou **Claude Desktop** ; **Codex CLI ou IDE** ; Cursor ou Gemini), cliquez sur **Créer une clé API** : la boîte de dialogue crée la clé et affiche l’extrait de configuration de ce client avec la clé déjà renseignée. **Compte Claude** et **Application ChatGPT** se connectent par OAuth à la place et ne créent aucune clé. Cliquez sur **Terminé** quand vous avez fini.
@@ -21,7 +21,7 @@ Les clés appartiennent à l’utilisateur qui les a créées et héritent de se
 La page Clés API et connecteurs suit la ligne **API et webhooks** de votre rôle, que définit un membre disposant de **Modifier** sur **Utilisateurs et rôles** sous [Rôles](app:settings/roles) :
 
 - **Accès en lecture** **Tous** affiche les clés API dans les paramètres et liste vos propres clés. Avec **Aucun**, l’entrée est masquée et la page ne peut pas être ouverte.
-- **Créer** ajoute le bouton **Ajouter**, et **Supprimer** permet de supprimer des clés. Sans eux, vous voyez les clés que vous avez déjà mais ne pouvez en créer ni en supprimer.
+- **Créer** ajoute le bouton **Nouvelle clé API**, et **Supprimer** permet de supprimer des clés. Sans eux, vous voyez les clés que vous avez déjà mais ne pouvez en créer ni en supprimer.
 
 Un nouveau rôle démarre sans case cochée et avec **Accès en lecture** **Aucun** : par défaut, seuls les membres ayant le rôle intégré **Administrateur** peuvent donc créer des clés API. La même ligne ouvre aussi les [Webhooks](app:settings/webhooks) et leurs livraisons : l’accorder pour les clés API permet donc aussi au membre de voir tous les webhooks de l’espace de travail et, avec **Créer**, **Modifier** ou **Supprimer**, de les modifier.
 

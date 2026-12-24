@@ -17,7 +17,7 @@ Dla całego Twojego konta jest jeden adres URL:
 <BASE_URL>/api/v1/mcp
 ```
 
-`<BASE_URL>` to adres, pod którym otwierasz Customermates, w chmurze lub we własnej instancji. Nie musisz składać go samodzielnie: Customermates pokazuje go z przyciskiem kopiowania w [Klucze API i konektory](app:settings/api-keys), gdy klikniesz [Dodaj](app:settings/api-keys?focus=generate) i wybierzesz **Claude**, a potem **Konto Claude** (albo **ChatGPT & Codex**, a potem **Aplikacja ChatGPT**), a także w kroku wdrożenia **Połącz AI, której już używasz**.
+`<BASE_URL>` to adres, pod którym otwierasz Customermates, w chmurze lub we własnej instancji. Nie musisz składać go samodzielnie: Customermates pokazuje go z przyciskiem kopiowania w [Klucze API i konektory](app:settings/api-keys), gdy klikniesz [Nowy klucz API](app:settings/api-keys?focus=generate) i wybierzesz **Claude**, a potem **Konto Claude** (albo **ChatGPT & Codex**, a potem **Aplikacja ChatGPT**), a także w kroku wdrożenia **Połącz AI, której już używasz**.
 
 Jeden konektor obejmuje każdą przestrzeń roboczą, do której należysz. Zatwierdzasz go raz dla swojego konta, a Twoje AI wskazuje przestrzeń roboczą przy każdym wywołaniu albo pyta Cię, którą masz na myśli, gdy masz ich kilka. Przestrzeń robocza, do której dołączysz lub którą utworzysz później, działa bez ponownego łączenia. Konektory dodane wcześniej z własnym adresem przestrzeni roboczej nadal działają i pozostają przypisane do tej przestrzeni. Tak samo jest z połączeniami zatwierdzonymi, zanim pojawiły się połączenia obejmujące całe konto: pozostają przypisane do wybranej wtedy przestrzeni roboczej. Aby takie połączenie mogło wybierać spośród wszystkich Twoich przestrzeni roboczych, usuń konektor i połącz go ponownie.
 
@@ -44,7 +44,7 @@ Po powrocie do Claude zobaczysz Customermates z listą jego narzędzi.
 
 Dodaj go raz, a zsynchronizuje się z Claude w przeglądarce, na komputerze i w aplikacji mobilnej. Połączenie jest powiązane z Twoim kontem Claude, a nie z jednym urządzeniem, i odświeża się w tle.
 
-Jednym kliknięciem: w Customermates otwórz [Klucze API i konektory](app:settings/api-keys), kliknij [Dodaj](app:settings/api-keys?focus=generate), wybierz **Claude** w sekcji **Szybkie połączenia**, potem **Konto Claude** i kliknij **Dodaj do Claude**. Otworzy się okno dodawania konektora w Claude, już wypełnione adresem URL i nazwą konektora **Customermates** (tylko Claude web i Teams). Ten sam przycisk oferuje krok wdrożenia **Połącz AI, której już używasz**. **Dodaj** wymaga uprawnienia **Tworzenie** w wierszu **API i webhooki**; bez niego wklej adres URL tak, jak opisano wyżej.
+Jednym kliknięciem: w Customermates otwórz [Klucze API i konektory](app:settings/api-keys), kliknij [Nowy klucz API](app:settings/api-keys?focus=generate), wybierz **Claude** w sekcji **Szybkie połączenia**, potem **Konto Claude** i kliknij **Dodaj do Claude**. Otworzy się okno dodawania konektora w Claude, już wypełnione adresem URL i nazwą konektora **Customermates** (tylko Claude web i Teams). Ten sam przycisk oferuje krok wdrożenia **Połącz AI, której już używasz**. Przycisk **Nowy klucz API** wymaga uprawnienia **Tworzenie** w wierszu **API i webhooki**; bez niego wklej adres URL tak, jak opisano wyżej.
 
 ## Jak połączyć ChatGPT? [#chatgpt]
 
@@ -64,7 +64,7 @@ Tak. Dodaj konektor tak samo, ale uwierzytelnij się nagłówkiem:
 
 <Steps>
 <Step title="Utwórz klucz">
-W Customermates otwórz [Klucze API i konektory](app:settings/api-keys), kliknij **Dodaj** i wybierz **Standardowy klucz API**. Skopiuj od razu 64-znakowy ciąg. Jest pokazywany tylko raz. Utworzenie klucza wymaga uprawnienia **Tworzenie** w wierszu **API i webhooki** Twojej roli, a sama strona wymaga w tym wierszu uprawnienia **Dostęp do odczytu** ustawionego na **Wszystkie**; wbudowana rola **Administrator** ma oba. Zobacz [Klucze API](/docs/api-keys).
+W Customermates otwórz [Klucze API i konektory](app:settings/api-keys), kliknij **Nowy klucz API** i wybierz **Standardowy klucz API**. Skopiuj od razu 64-znakowy ciąg. Jest pokazywany tylko raz. Utworzenie klucza wymaga uprawnienia **Tworzenie** w wierszu **API i webhooki** Twojej roli, a sama strona wymaga w tym wierszu uprawnienia **Dostęp do odczytu** ustawionego na **Wszystkie**; wbudowana rola **Administrator** ma oba. Zobacz [Klucze API](/docs/api-keys).
 </Step>
 <Step title="Uwierzytelnij się nagłówkiem">
 W formularzu konektora ustaw **Authentication: Header**, **Header name: `x-api-key`**, **Header value:** Twój klucz.
@@ -159,10 +159,10 @@ W przypadku ChatGPT OpenAI wymienia dla własnych serwerów MCP plany Business, 
 
 **Grok Bot:** w **Connect apps** wybierz **Add a custom connector**, wpisz nazwę Customermates, wybierz typ **Remote HTTPS** i wklej adres URL jako **Server URL**. Dodaj nagłówek HTTP `x-api-key` ze standardowym kluczem API ([klucze API](/docs/api-keys)) i wybierz **Add plugin**. Jeśli wolisz, Grok Bot może też pracować w Customermates przez swoją przeglądarkę.
 
-W Customermates [Klucze API i konektory](app:settings/api-keys) → **Dodaj** → **Grok** pokazuje adres URL z przyciskiem kopiowania. Źródła: oficjalny [przewodnik po konektorach Grok](https://docs.grok.com/grok/connectors) i [przewodnik po Grok Bot](https://docs.grok.com/grok-bot/computer-and-apps), sprawdzone 24 listopada 2026.
+W Customermates [Klucze API i konektory](app:settings/api-keys) → **Nowy klucz API** → **Grok** pokazuje adres URL z przyciskiem kopiowania. Źródła: oficjalny [przewodnik po konektorach Grok](https://docs.grok.com/grok/connectors) i [przewodnik po Grok Bot](https://docs.grok.com/grok-bot/computer-and-apps), sprawdzone 24 listopada 2026.
 
 ## Langdock [#langdock]
 
 W Langdock dodaj integrację MCP i wklej adres URL ([jaki adres](#the-url)). Jako metodę uwierzytelniania wybierz **OAuth 2.0 (Dynamic Client Registration)**, zapisz i połącz. Otworzy się okno Customermates: zaloguj się i kliknij **Zatwierdź**. Langdock pokaże narzędzia Customermates, a Ty wybierzesz, z których może korzystać.
 
-Langdock domyślnie blokuje prywatne i wewnętrzne adresy sieciowe, więc instancja hostowana samodzielnie potrzebuje publicznego adresu HTTPS. W Customermates [Klucze API i konektory](app:settings/api-keys) → **Dodaj** → **Langdock** pokazuje adres URL z przyciskiem kopiowania. Źródło: oficjalny [przewodnik MCP Langdock](https://docs.langdock.com/en/using-langdock/guides/integrations/mcp/mcp), sprawdzony 24 listopada 2026.
+Langdock domyślnie blokuje prywatne i wewnętrzne adresy sieciowe, więc instancja hostowana samodzielnie potrzebuje publicznego adresu HTTPS. W Customermates [Klucze API i konektory](app:settings/api-keys) → **Nowy klucz API** → **Langdock** pokazuje adres URL z przyciskiem kopiowania. Źródło: oficjalny [przewodnik MCP Langdock](https://docs.langdock.com/en/using-langdock/guides/integrations/mcp/mcp), sprawdzony 24 listopada 2026.

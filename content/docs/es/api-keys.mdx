@@ -7,10 +7,10 @@ Las claves de API autentican a los clientes del Model Context Protocol (MCP) y d
 
 ## ¿Cómo creo una clave de API? [#how-do-i-create-an-api-key]
 
-Abre [Claves de API y conectores](app:settings/api-keys) en Ajustes y haz clic en [Añadir](app:settings/api-keys?focus=generate). El cuadro **Añadir una clave de API** ofrece dos caminos:
+Abre [Claves de API y conectores](app:settings/api-keys) en Ajustes y haz clic en [Nueva clave de API](app:settings/api-keys?focus=generate). El cuadro ofrece dos caminos:
 
 - **Clave de API estándar**: escribe un **Nombre** que indique dónde se usa la clave, por ejemplo `Claude Desktop, personal laptop` (hasta 255 caracteres), si quieres elige una fecha en **Caduca en** y haz clic en **Guardar**. La clave se muestra una sola vez bajo **Clave de API creada**: cópiala antes de cerrar el cuadro.
-- **Conexiones rápidas**: elige **Claude**, **ChatGPT & Codex**, **Cursor** o **Gemini** y, después, la configuración que corresponda a dónde la usas. Para una configuración local (**Claude Code o Desktop** y luego **Claude Code** o **Claude Desktop**; **Codex CLI o IDE**; Cursor o Gemini), haz clic en **Crear clave de API**: el cuadro crea la clave y muestra el fragmento de configuración de ese cliente con la clave ya incluida. **Cuenta de Claude** y **Aplicación ChatGPT** se conectan mediante OAuth y no crean ninguna clave. Haz clic en **Listo** cuando termines.
+- **Conexiones rápidas**: elige **Claude**, **ChatGPT & Codex**, **Cursor** o **Gemini** y, después, la configuración que corresponda a dónde la usas. Para una configuración local (**Claude Code o Desktop** y luego **Claude Code** o **Claude Desktop**; **Codex CLI o IDE**; Cursor o Gemini), haz clic en **Crear una clave de API**: el cuadro crea la clave y muestra el fragmento de configuración de ese cliente con la clave ya incluida. **Cuenta de Claude** y **Aplicación ChatGPT** se conectan mediante OAuth y no crean ninguna clave. Haz clic en **Listo** cuando termines.
 
 Una clave creada con **Conexiones rápidas** lleva el nombre de su cliente (`Claude Code`, `Claude Desktop`, `Codex`, `Cursor` o `Gemini`) y caduca 365 días después de crearse; ahí no puedes elegir otro nombre ni otra fecha. El cuadro muestra la caducidad debajo del fragmento de configuración. El paso de IA del asistente de bienvenida crea sus claves del mismo modo. El nombre y la caducidad de una clave no se pueden cambiar una vez creada.
 
@@ -21,7 +21,7 @@ Las claves pertenecen al usuario que las creó y heredan sus permisos. Además, 
 La página Claves de API y conectores sigue la fila **API y webhooks** de tu rol, que un miembro con **Editar** en **Usuarios y roles** configura en [Roles](app:settings/roles):
 
 - **Acceso de lectura** **Todos** muestra las claves de API en Ajustes y lista tus propias claves. Con **Ninguno**, la entrada se oculta y la página no se puede abrir.
-- **Crear** añade el botón **Añadir**, y **Eliminar** permite eliminar claves. Sin ellos, ves las claves que ya tienes, pero no puedes crear ni eliminar ninguna.
+- **Crear** añade el botón **Nueva clave de API**, y **Eliminar** permite eliminar claves. Sin ellos, ves las claves que ya tienes, pero no puedes crear ni eliminar ninguna.
 
 Un rol nuevo empieza sin ninguna casilla marcada y con **Acceso de lectura** **Ninguno**, así que, de entrada, solo los miembros con el rol integrado **Administrador** pueden crear claves de API. La misma fila abre también los [Webhooks](app:settings/webhooks) y sus entregas, de modo que concederla para las claves de API permite además que el miembro vea todos los webhooks del espacio de trabajo y, con **Crear**, **Editar** o **Eliminar**, los modifique.
 

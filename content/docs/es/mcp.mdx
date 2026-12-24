@@ -53,7 +53,7 @@ Para conectar un cliente con una clave de API, empieza en [Claves de API y conec
 
 <Steps>
 <Step title="Crea una clave de API">
-Abre [Claves de API y conectores](app:settings/api-keys) en Ajustes y haz clic en [Añadir](app:settings/api-keys?focus=generate). Elige **Conexiones rápidas** para una configuración guiada de Claude, ChatGPT & Codex, Cursor o Gemini, o **Clave de API estándar** (**Nombre**, **Caduca en** opcional) para tu propia integración. La clave se muestra una sola vez, así que cópiala antes de cerrar el cuadro de diálogo. Para crear una clave necesitas **Crear** en la fila **API y webhooks** de tu rol, y para la página necesitas **Acceso de lectura** **Todos** en esa fila; el rol integrado **Administrador** tiene ambos. Consulta [Claves de API](/docs/api-keys).
+Abre [Claves de API y conectores](app:settings/api-keys) en Ajustes y haz clic en [Nueva clave de API](app:settings/api-keys?focus=generate). Elige **Conexiones rápidas** para una configuración guiada de Claude, ChatGPT & Codex, Cursor o Gemini, o **Clave de API estándar** (**Nombre**, **Caduca en** opcional) para tu propia integración. La clave se muestra una sola vez, así que cópiala antes de cerrar el cuadro de diálogo. Para crear una clave necesitas **Crear** en la fila **API y webhooks** de tu rol, y para la página necesitas **Acceso de lectura** **Todos** en esa fila; el rol integrado **Administrador** tiene ambos. Consulta [Claves de API](/docs/api-keys).
 </Step>
 <Step title="Apunta el cliente al endpoint">
 Dale al cliente `POST <BASE_URL>/api/v1/mcp` con la cabecera `x-api-key`, o conéctalo por OAuth si el cliente lo admite. Las guías de la tabla de abajo incluyen la configuración exacta.
@@ -870,7 +870,7 @@ Los planes rechazan de la misma manera. Un servidor autoalojado no muestra en ab
 
 <Faq>
 <FaqItem question="¿Cómo me autentico en el endpoint MCP?">
-Envía tu clave de API de 64 caracteres en la cabecera `x-api-key`, o conéctate por OAuth si el cliente lo admite. Crea las claves en [Claves de API y conectores](app:settings/api-keys) con [Añadir](app:settings/api-keys?focus=generate). Cada clave lleva tus propios permisos, así que un cliente nunca puede hacer más que tú. Las claves y los tokens OAuth necesitan **Acceso de lectura** **Todos** en **API y webhooks**; sin él, MCP y la API REST responden `403`, también con un token renovado.
+Envía tu clave de API de 64 caracteres en la cabecera `x-api-key`, o conéctate por OAuth si el cliente lo admite. Crea las claves en [Claves de API y conectores](app:settings/api-keys) con [Nueva clave de API](app:settings/api-keys?focus=generate). Cada clave lleva tus propios permisos, así que un cliente nunca puede hacer más que tú. Las claves y los tokens OAuth necesitan **Acceso de lectura** **Todos** en **API y webhooks**; sin él, MCP y la API REST responden `403`, también con un token renovado.
 </FaqItem>
 <FaqItem question="¿Qué clientes de IA pueden conectarse?">
 Claude en la web, el móvil y el escritorio, ChatGPT, Claude Code, Codex, Cursor y Gemini CLI tienen vías de conexión documentadas en [Conectar un cliente](#connect-a-client). Otro cliente puede funcionar si admite MCP sobre streamable HTTP y la autenticación necesaria; verifica su compatibilidad y su tratamiento de las instrucciones antes de usarlo.
