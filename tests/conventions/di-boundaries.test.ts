@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import { reachedBy, serverGraph } from "./client-graph";
-import { fixtureGraph, referencesTo, repositoryGraph, runtimeTargets } from "./module-graph";
+import { fixtureGraph, isModuleSource, referencesTo, repositoryGraph, runtimeTargets } from "./module-graph";
 import { UI_DIRECTORIES } from "./scan-directories";
-import { REPO_SCAN_TIMEOUT_MS, isTestPath, readSourceText, repoFiles } from "./walk";
+import { REPO_SCAN_TIMEOUT_MS, hasDirective, isTestPath, readSourceText, repoFiles } from "./walk";
 
 const PRISMA_REPOSITORY = /prisma-[^"']*\.repository/;
 const REPOSITORY_GETTER_CALL = /\bget\w+Repo\(/;
@@ -79,13 +79,24 @@ describe("dependency injection boundaries", { timeout: REPO_SCAN_TIMEOUT_MS }, (
     expect(stale, "The allowlist only shrinks: remove files that no longer call a repository getter").toEqual([]);
   });
 
-  it("loads nothing that needs a page request, because workflow steps load the container outside one", () => {
+  describe("the container", () => {
     const container = serverGraph([DI_FILE]);
-    const actionResult = serverGraph(["core/utils/action-result.ts"]);
 
-    expect(reachedBy(actionResult, "next/navigation")).toEqual(["core/utils/action-result.ts", "next/navigation"]);
-    expect(container.files.size).toBeGreaterThan(1000);
-    expect(reachedBy(container, "next/navigation"), "return the redirect as an outcome instead").toBeNull();
+    it("loads nothing that needs a page request, because workflow steps load it outside one", () => {
+      const actionResult = serverGraph(["core/utils/action-result.ts"]);
+
+      expect(reachedBy(actionResult, "next/navigation")).toEqual(["core/utils/action-result.ts", "next/navigation"]);
+      expect(container.files.size).toBeGreaterThan(1000);
+      expect(reachedBy(container, "next/navigation"), "return the redirect as an outcome instead").toBeNull();
+    });
+
+    it("loads no client component, because every page that asks the container would ship it", () => {
+      const chains = [...container.files]
+        .filter((file) => isModuleSource(file) && hasDirective(file, "use client"))
+        .map((file) => container.chainTo(file).join("\n  -> "));
+
+      expect(chains, chains.join("\n")).toEqual([]);
+    });
   });
 
   it("sees the expected wiring surface", () => {

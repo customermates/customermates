@@ -10,6 +10,13 @@ export function routeSources(folder: string, { deep = true } = {}): string[] {
   );
 }
 
+const ROUTE_FILE = /(?:^|\/)(?:default|error|layout|loading|not-found|page|template)\.tsx$/u;
+
+// The files of a folder and everything below it that Next itself starts from.
+export function routeFiles(folder: string): string[] {
+  return routeSources(folder).filter((file) => ROUTE_FILE.test(file));
+}
+
 export type ImportGraph = {
   packages: Map<string, string[]>;
   files: Set<string>;
