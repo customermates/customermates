@@ -4,8 +4,10 @@ import type { EmailMarkdownEditorHandle } from "@/components/editor/email-markdo
 import type { RootStore } from "@/core/stores/root.store";
 import type { MessagingMessageDto } from "@/ee/messaging/inbox/inbox.schema";
 
+import { observable } from "mobx";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
+import { renderToStaticMarkup } from "react-dom/server";
 import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -74,6 +76,7 @@ const DRAFT_TARGET = {
 let host: HTMLDivElement;
 let root: Root;
 let store: ThreadComposeStore;
+let record: { isOpen: boolean };
 
 function element<T extends HTMLElement>(id: string) {
   const found = document.getElementById(id);
@@ -86,22 +89,24 @@ const emailField = () => element<HTMLTextAreaElement>("email-text");
 const replyButton = () => element<HTMLButtonElement>("inbox-reply-expand");
 const sendButton = () => element<HTMLButtonElement>("inbox-reply-send");
 
-function open(provider: MessagingProvider, draftConversation = false) {
-  act(() =>
-    root.render(
-      <>
-        <input id="elsewhere" />
+function conversation(provider: MessagingProvider, draftConversation = false) {
+  return (
+    <>
+      <input id="elsewhere" />
 
-        <ThreadReplyComposer
-          defaultRecipients={[RECIPIENT]}
-          defaultSubject="Subject"
-          newThreadTarget={draftConversation ? DRAFT_TARGET : null}
-          provider={provider}
-          threadId={draftConversation ? DRAFT_THREAD_ID : THREAD_ID}
-        />
-      </>,
-    ),
+      <ThreadReplyComposer
+        defaultRecipients={[RECIPIENT]}
+        defaultSubject="Subject"
+        newThreadTarget={draftConversation ? DRAFT_TARGET : null}
+        provider={provider}
+        threadId={draftConversation ? DRAFT_THREAD_ID : THREAD_ID}
+      />
+    </>
   );
+}
+
+function open(provider: MessagingProvider, draftConversation = false) {
+  act(() => root.render(conversation(provider, draftConversation)));
 }
 
 function leave() {
@@ -177,6 +182,7 @@ beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   vi.clearAllMocks();
   for (const action of Object.values(actions)) action.mockReset().mockResolvedValue(SENT);
+  record = observable({ isOpen: false });
   harness.rootStore = {
     userStore: { can: () => true, user: { id: "user", companyId: "company" } },
     connectedAccountsStore: { items: [], usableSendersFor: () => [{ id: ACCOUNT_ID }] },
@@ -193,6 +199,7 @@ beforeEach(() => {
     },
     messagingThreadsStore: { refreshInBackground: vi.fn() },
     navigationGuard: { register: vi.fn(), unregister: vi.fn(), isGuarding: false },
+    recordWorkspaceStore: { editor: record },
   };
   store = new ThreadComposeStore(harness.rootStore as unknown as RootStore);
   harness.rootStore.threadComposeStore = store;
@@ -448,6 +455,7 @@ describe("the message field of a chat", () => {
 
     type(field(), text);
     leave();
+    expect(renderToStaticMarkup(conversation(MessagingProvider.linkedin))).toContain('id="inbox-reply-input"');
     open(MessagingProvider.linkedin);
 
     expect(field().value).toBe(text);
@@ -501,5 +509,107 @@ describe("the reply to an email", () => {
 
     expect(emailField().value).toBe("");
     expect(document.activeElement).toBe(document.body);
+  });
+});
+
+describe("the reply while a record is open over its conversation", () => {
+  const OTHER = "To another person";
+
+  function writeFromRecord() {
+    act(() => {
+      record.isOpen = true;
+      store.initializeNewThread({
+        sourceContextKey: "record:1",
+        provider: MessagingProvider.whatsapp,
+        connectedAccountId: ACCOUNT_ID,
+        recipients: [{ identifier: "another@example.com", displayName: null }],
+        onRestore: () => true,
+      });
+      store.onChange("body", OTHER);
+    });
+  }
+
+  function closeRecord() {
+    act(() => {
+      record.isOpen = false;
+    });
+  }
+
+  it("does not open for the person of the record", async () => {
+    open(MessagingProvider.google);
+    writeFromRecord();
+    expect(replyButton().textContent).toBe("Inbox.compose.writeReply");
+
+    await act(() => store.send());
+    expect(document.activeElement).toBe(document.body);
+    click(replyButton());
+
+    expect(document.getElementById("inbox-reply-input")).toBeNull();
+    expect(replyButton().textContent).toBe("Inbox.compose.writeReply");
+  });
+
+  it.each([
+    { label: "sent", finish: () => store.send() },
+    { label: "discarded", finish: () => store.discardNewThread() },
+  ])("goes to its own conversation after a message from the record was $label", async ({ finish }) => {
+    open(MessagingProvider.linkedin);
+    writeFromRecord();
+    await act(async () => finish());
+    closeRecord();
+    actions.startChatAction.mockClear();
+
+    click(replyButton());
+    type(field(), "Reply");
+    await act(async () => {
+      pressSendShortcut(field());
+      await Promise.resolve();
+    });
+
+    expect(actions.startChatAction).not.toHaveBeenCalled();
+    expect(actions.sendChatMessageAction).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ threadId: THREAD_ID, text: "Reply" }),
+    );
+  });
+
+  it("leaves the message from the record where it is being written when the conversation has news", () => {
+    open(MessagingProvider.linkedin);
+    writeFromRecord();
+
+    open(MessagingProvider.linkedin);
+
+    expect(store.isDetachedNewThread).toBe(false);
+    expect(store.form.body).toBe(OTHER);
+  });
+
+  it.each([
+    { label: "is back in the record that is still open", open: true },
+    { label: "does not get in the way of the reply once the record is closed", open: false },
+  ])("a message from the record that was not sent $label", async ({ open: stillOpen }) => {
+    open(MessagingProvider.linkedin);
+    writeFromRecord();
+    const answer = hold(actions.startChatAction);
+    act(() => void store.send());
+    if (!stillOpen) closeRecord();
+
+    await answer(REFUSED);
+
+    expect(store.form.body).toBe(stillOpen ? OTHER : "");
+    expect(store.form.threadId).toBe(stillOpen ? "" : THREAD_ID);
+  });
+
+  it.each([
+    { label: "its record closes", arrives: false },
+    { label: "somebody has brought it along", arrives: true },
+  ])("waits for an unfinished message when $label", ({ arrives }) => {
+    if (!arrives) open(MessagingProvider.linkedin);
+    writeFromRecord();
+    closeRecord();
+    if (arrives) open(MessagingProvider.linkedin);
+
+    expect(store.isDetachedNewThread).toBe(true);
+    expect(store.form.body).toBe(OTHER);
+
+    act(() => store.discardNewThread());
+    expect(store.form.threadId).toBe(THREAD_ID);
   });
 });

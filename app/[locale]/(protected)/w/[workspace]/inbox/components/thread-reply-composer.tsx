@@ -12,6 +12,7 @@ import type { LinkedinProduct } from "@/ee/messaging/provider";
 import type { EmailMarkdownEditorHandle } from "@/components/editor/email-markdown-editor";
 
 import { LINKEDIN_PRODUCTS } from "@/ee/messaging/provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
 import { attachmentSubtitle, describeFile, downloadLocalFile } from "./attachment-classify";
@@ -123,7 +124,7 @@ export const ThreadReplyComposer = observer(
     const rootStore = useRootStore();
     const router = useRouter();
     const pathname = usePathname();
-    const { userStore, threadComposeStore, connectedAccountsStore } = rootStore;
+    const { userStore, threadComposeStore, connectedAccountsStore, recordWorkspaceStore } = rootStore;
     const touchInput = useTouchInput();
     const composerRef = useRef<HTMLDivElement>(null);
     const replyButtonRef = useRef<HTMLButtonElement>(null);
@@ -132,9 +133,12 @@ export const ThreadReplyComposer = observer(
     const initializedThreadId = useRef<string | null>(null);
     const mounted = useRef(false);
     const [emojiOpen, setEmojiOpen] = useState(false);
-    const { cursorVersion, isEmail, isOpen } = threadComposeStore;
+    const isEmail = isEmailProvider(provider);
+    const { cursorVersion } = threadComposeStore;
+    const isOwn = threadComposeStore.belongsTo(threadId);
+    const isOpen = isOwn && threadComposeStore.isOpen;
+    const isLent = !isOwn && (threadComposeStore.isDetachedNewThread || Boolean(recordWorkspaceStore.editor?.isOpen));
     const shown = useRef({ isOpen: isOpen && threadComposeStore.form.threadId === threadId, cursorVersion });
-    const detachedNewThread = threadComposeStore.isDetachedNewThread;
 
     useEffect(() => {
       mounted.current = true;
@@ -170,19 +174,20 @@ export const ThreadReplyComposer = observer(
     }
 
     useEffect(() => {
-      if (!threadId) return;
+      if (!threadId || isLent) return;
+      if (isOwn && initializedThreadId.current === threadId) return;
       if (
         threadComposeStore.sourceContextKey &&
         threadComposeStore.detachNewThread(threadComposeStore.sourceContextKey)
       )
         return;
 
-      if (initializedThreadId.current === threadId) return;
       initializedThreadId.current = threadId;
       if (threadComposeStore.form.threadId === threadId) return;
       if (newThreadTarget) {
         const sourcePathname = window.location.pathname;
         threadComposeStore.initializeNewThread({
+          replyThreadId: threadId,
           provider,
           ...newThreadTarget,
           onSent: (sentThreadId) => {
@@ -207,7 +212,8 @@ export const ThreadReplyComposer = observer(
       });
     }, [
       threadComposeStore,
-      detachedNewThread,
+      isOwn,
+      isLent,
       provider,
       threadId,
       defaultSubject,
@@ -222,7 +228,7 @@ export const ThreadReplyComposer = observer(
       const opened = isOpen && !shown.current.isOpen;
       const asked = cursorVersion !== shown.current.cursorVersion;
       shown.current = { isOpen, cursorVersion };
-      if (bare || (!opened && !asked)) return;
+      if (!isOwn || (!opened && !asked)) return;
       const composer = composerRef.current;
       if (!focusLost(composer) && !composer?.contains(document.activeElement)) return;
       if (!isOpen) {
@@ -237,7 +243,7 @@ export const ThreadReplyComposer = observer(
       const field = composer?.querySelector("textarea");
       field?.focus();
       if (opened) field?.setSelectionRange(field.value.length, field.value.length);
-    }, [bare, isOpen, cursorVersion, touchInput, isEmail]);
+    }, [isOwn, isOpen, cursorVersion, touchInput, isEmail]);
 
     function handleKeyDown(event: React.KeyboardEvent<HTMLTextAreaElement>) {
       if (isShortcutPress(event.nativeEvent, "save")) {
@@ -247,13 +253,6 @@ export const ThreadReplyComposer = observer(
     }
 
     if (!userStore.can(Resource.inboxMessages, Action.create)) return null;
-    if (
-      threadId &&
-      threadComposeStore.sourceContextKey &&
-      threadComposeStore.isNewThread &&
-      (threadComposeStore.hasUnsavedChanges || threadComposeStore.isLoading)
-    )
-      return null;
 
     const { isLoading, isLinkedin, isNewThread, showCcBcc, editingDraftId, draftConflict, attachments, draftFiles } =
       threadComposeStore;

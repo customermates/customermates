@@ -24,11 +24,13 @@ vi.mock("@/core/stores/root-store.provider", () => ({
     userStore: { can: () => false },
     threadComposeStore: {
       form: { threadId: "" },
+      belongsTo: () => false,
       collapse: vi.fn(),
       initialize: harness.initialize,
       initializeNewThread: harness.initializeNewThread,
     },
     connectedAccountsStore: {},
+    recordWorkspaceStore: {},
   }),
 }));
 

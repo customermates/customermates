@@ -145,6 +145,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
   private onNewThreadDone: (() => void) | null = null;
   private onNewThreadSent: ((threadId: string | null) => boolean) | null = null;
   private onNewThreadRestore: (() => boolean) | null = null;
+  private replyThreadId: string | null = null;
   private continuedThreadId: string | null = null;
   private newChat: NewChat = { threadId: null };
   private composeGeneration = 0;
@@ -162,7 +163,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
       inmailSignature: "",
     });
 
-    makeObservable<this, "pendingDeliveries">(this, {
+    makeObservable<this, "pendingDeliveries" | "replyThreadId">(this, {
       showCcBcc: observable,
       editingDraftId: observable,
       editingDraftRevision: observable,
@@ -176,6 +177,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
       isDetachedNewThread: computed,
       isExpanded: observable,
       cursorVersion: observable,
+      replyThreadId: observable,
       pendingDeliveries: observable.shallow,
       isEmail: computed,
       isLinkedin: computed,
@@ -255,6 +257,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     this.onNewThreadDone = null;
     this.onNewThreadSent = null;
     this.onNewThreadRestore = null;
+    this.replyThreadId = null;
     this.continuedThreadId = null;
     this.isExpanded = false;
     this.editingDraftId = null;
@@ -285,12 +288,15 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     return this.isExpanded || this.hasComposedContent || this.editingDraftId !== null || this.isLoading;
   }
 
+  belongsTo = (threadId: string | undefined): boolean =>
+    Boolean(threadId) && (threadId === this.replyThreadId || threadId === this.continuedThreadId);
+
   expand = () => {
     this.isExpanded = true;
   };
 
   collapse = () => {
-    this.isExpanded = false;
+    if (!this.continuedThreadId) this.isExpanded = false;
   };
 
   addAttachments = (files: File[]) => {
@@ -428,6 +434,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     this.onNewThreadDone = null;
     this.onNewThreadSent = null;
     this.onNewThreadRestore = null;
+    this.replyThreadId = init.threadId;
     this.continuedThreadId = null;
     this.isExpanded = continued;
     this.onInitOrRefresh({
@@ -455,6 +462,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
 
   initializeNewThread = (init: {
     sourceContextKey?: string;
+    replyThreadId?: string;
     provider: MessagingProvider;
     connectedAccountId: string;
     recipients: Array<{ identifier: string; displayName: string | null }>;
@@ -483,6 +491,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     };
     this.onNewThreadSent = init.onSent ?? null;
     this.onNewThreadRestore = init.onRestore ?? null;
+    this.replyThreadId = init.replyThreadId ?? null;
     this.continuedThreadId = null;
     this.newChat = { threadId: null };
     this.isExpanded = false;
