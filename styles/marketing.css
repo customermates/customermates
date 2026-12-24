@@ -396,6 +396,46 @@ button.mk-chip[aria-pressed="true"]:hover {
 
 /* Layout */
 
+.marketing-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-marketing);
+  padding-inline: var(--marketing-gutter);
+}
+
+.marketing-container-wide {
+  max-width: 96rem;
+}
+
+@media (width >= 40rem) {
+  .marketing-container {
+    padding-inline: var(--marketing-gutter-lg);
+  }
+}
+
+.marketing-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--marketing-column-gap);
+}
+
+@media (width >= 40rem) {
+  .marketing-grid {
+    --marketing-column-gap: 1rem;
+  }
+}
+
+@media (width >= 64rem) {
+  .marketing-grid {
+    --marketing-column-gap: 1.5rem;
+  }
+}
+
+.marketing-section {
+  width: 100%;
+  padding-block: var(--mk-section-space);
+}
+
 .mk-section {
   padding-block: var(--mk-section-space);
 }

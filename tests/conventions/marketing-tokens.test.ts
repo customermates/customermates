@@ -20,6 +20,7 @@ const ISOLATED_MARKETING_COMPONENTS = [
 ].map((path) => join(REPO_ROOT, path));
 
 const GLOBALS_CSS = join(REPO_ROOT, "styles", "globals.css");
+const MARKETING_CSS = join(REPO_ROOT, "styles", "marketing.css");
 
 const RULES = [
   {
@@ -126,6 +127,13 @@ describe("marketing navigation breakpoint", () => {
   });
 });
 
+describe("order of the style sheets", () => {
+  it("keeps the classes of the public pages below the utilities, so a utility beside one of them works", () => {
+    expect(readFileSync(GLOBALS_CSS, "utf8")).toContain('@import "./marketing.css" layer(components);');
+    expect(readFileSync(MARKETING_CSS, "utf8")).not.toContain("@layer");
+  });
+});
+
 describe("style-guide CSS isolation", () => {
   it("keeps current public radii and the approved dark ladder", () => {
     const css = readFileSync(GLOBALS_CSS, "utf8");
@@ -134,7 +142,7 @@ describe("style-guide CSS isolation", () => {
     expect(css).toContain("--radius-md: calc(var(--radius) - 2px);");
     expect(css).toContain("--radius-xl: calc(var(--radius) + 4px);");
     expect(css).toContain("--container-marketing: 80rem;");
-    expect(css).toMatch(
+    expect(readFileSync(MARKETING_CSS, "utf8")).toMatch(
       /\.marketing-container-wide\s*\{\s*max-width:\s*96rem;/u,
     );
     expect(css).toMatch(/\.dark \{[\s\S]*?--background:\s*#0d0d10;/u);
@@ -149,10 +157,8 @@ describe("style-guide CSS isolation", () => {
 
   it("declares the approved neutral hero role and continuous-flow divider ownership", () => {
     const css = readFileSync(GLOBALS_CSS, "utf8");
+    const marketing = readFileSync(MARKETING_CSS, "utf8");
 
-    const marketing = readFileSync(join(REPO_ROOT, "styles", "marketing.css"), "utf8");
-
-    expect(css).toContain('@import "./marketing.css";');
     expect(marketing).toMatch(/\.mk-hero\s*\{[\s\S]*?font-size:\s*clamp\(2\.5rem, 1\.55rem \+ 3\.8vw, 4\.5rem\);/u);
     expect(marketing).toMatch(/\.mk-display\s*\{[\s\S]*?font-size:\s*clamp\(2rem, 1\.55rem \+ 1\.8vw, 3rem\);/u);
     expect(css).toMatch(/\.text-hero\s*\{[\s\S]*?font-size:\s*clamp\(2\.5rem, 1\.55rem \+ 3\.8vw, 4\.5rem\);/u);
