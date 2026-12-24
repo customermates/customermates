@@ -3,7 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const RANDOM_SECRET = "3f9c1e7a5b2d4860a1c3e5f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b";
 
 const state = vi.hoisted(() => ({
+  capture: vi.fn(),
   install: vi.fn(),
+  requestErrorContext: vi.fn(() => Promise.resolve({ user: { id: "reader" } })),
   env: {
     NODE_ENV: "production",
     APP_MODE: "self-hosted",
@@ -28,8 +30,9 @@ vi.mock("workflow/runtime", () => ({
     state.installedWorld = world;
   },
 }));
-vi.mock("@/core/observability/server", () => ({ captureException: vi.fn() }));
+vi.mock("@/core/observability/server", () => ({ captureException: state.capture }));
 vi.mock("@/core/observability/process-errors", () => ({ installProcessErrorHandlers: state.install }));
+vi.mock("@/features/auth/request-context", () => ({ requestErrorContext: state.requestErrorContext }));
 
 beforeEach(() => {
   state.install.mockClear();
@@ -46,17 +49,31 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllEnvs());
 
-describe("instrumentation process ownership", () => {
-  it("reports process errors on Vercel but leaves the fatal exit to its shared runtime", async () => {
-    vi.stubEnv("VERCEL", "1");
+describe("instrumentation error reports", () => {
+  it("reports errors of the process in production only", async () => {
     await (await import("../instrumentation")).register();
-    expect(state.install).toHaveBeenCalledWith(expect.anything(), false);
+    expect(state.install).toHaveBeenCalledOnce();
+
+    state.env.NODE_ENV = "development";
+    await (await import("../instrumentation")).register();
+    expect(state.install).toHaveBeenCalledOnce();
   });
 
-  it("keeps fatal error reporting for the standalone Node process", async () => {
-    vi.stubEnv("VERCEL", "");
-    await (await import("../instrumentation")).register();
-    expect(state.install).toHaveBeenCalledWith(expect.anything(), true);
+  it("names the user of a failed request from its session", async () => {
+    const error = new Error("failed");
+    const request = { path: "/en/w/acme/home", method: "GET", headers: { cookie: "a=1" } };
+
+    await (
+      await import("../instrumentation")
+    ).onRequestError(error, request, {
+      routerKind: "App Router",
+      routePath: "/[locale]/w/[workspace]/home",
+      routeType: "render",
+      revalidateReason: undefined,
+    });
+
+    expect(state.requestErrorContext).toHaveBeenCalledWith(new Headers(request.headers), request.path);
+    expect(state.capture).toHaveBeenCalledWith(error, { user: { id: "reader" }, path: request.path });
   });
 });
 
