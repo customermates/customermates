@@ -3,31 +3,20 @@ import { describe, expect, it } from "vitest";
 
 import {
   PRODUCT_SOURCES,
+  type Allowlist,
   type Finding,
   type SourceFile,
   attributesOf,
+  enforce,
+  expectNoFindings,
   finding,
-  formatFindings,
-  outsideAllowlist,
   patternFindings,
   sourceFromText,
-  staleAllowlistEntries,
   tagNameOf,
   visit,
 } from "./design-system-scan";
 import { unreviewedExceptionAdditions } from "./exception-membership";
 import { REPO_SCAN_TIMEOUT_MS } from "./walk";
-
-type Allowlist = Readonly<Record<string, string>>;
-
-function enforce(findings: Finding[], allowlist: Allowlist) {
-  expect(outsideAllowlist(findings, allowlist)).toEqual([]);
-  expect(staleAllowlistEntries(findings, allowlist)).toEqual([]);
-}
-
-function expectNoFindings(findings: Finding[]) {
-  expect(formatFindings(findings)).toEqual([]);
-}
 
 const LIST_ICON_FACTORY = "recordTypeIcon";
 const LIST_ICON_COMPONENTS = new Set(["RecordTypeGlyph", "RecordChipIcon"]);

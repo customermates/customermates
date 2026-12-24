@@ -3,73 +3,50 @@ import { describe, expect, it } from "vitest";
 
 import {
   PRODUCT_SOURCES,
+  type Allowlist,
   type Finding,
   type SourceFile,
   attributesOf,
+  enforce,
+  expectNoFindings,
   finding,
   formatFindings,
-  moduleReferences,
-  outsideAllowlist,
+  importFindings,
+  importsFrom,
   patternFindings,
   resolvedSpecifier,
   sourceFromText,
-  staleAllowlistEntries,
   tagNameOf,
   visit,
 } from "./design-system-scan";
 import { unreviewedExceptionAdditions } from "./exception-membership";
 import { REPO_SCAN_TIMEOUT_MS } from "./walk";
 
-type Allowlist = Readonly<Record<string, string>>;
-
 function sourcesExcept(owners: ReadonlySet<string>) {
   return PRODUCT_SOURCES.filter(({ file }) => !owners.has(file));
 }
 
-function enforce(findings: Finding[], allowlist: Allowlist) {
-  expect(outsideAllowlist(findings, allowlist)).toEqual([]);
-  expect(staleAllowlistEntries(findings, allowlist)).toEqual([]);
-}
-
-function expectNoFindings(findings: Finding[]) {
-  expect(formatFindings(findings)).toEqual([]);
-}
-
-function importFindings(sources: SourceFile[], modulePattern: RegExp) {
-  return sources.flatMap((source) =>
-    moduleReferences(source)
-      .filter(({ specifier }) => modulePattern.test(specifier))
-      .map(({ position, specifier }) => finding(source, position, `import ${specifier}`)),
-  );
-}
+const linesOf = (findings: Finding[]) => findings.map(({ line }) => line);
 
 const PRIMITIVE_PACKAGE = /^(?:radix-ui|@radix-ui\/.+|cmdk|vaul)$/;
 
-function primitiveImports(sources: SourceFile[]) {
-  return sources.flatMap((source) =>
-    source.ast.statements.flatMap((statement) => {
-      if (!ts.isImportDeclaration(statement) || !ts.isStringLiteral(statement.moduleSpecifier)) return [];
-      const specifier = statement.moduleSpecifier.text;
-      if (!PRIMITIVE_PACKAGE.test(specifier)) return [];
-      const bindings = statement.importClause?.namedBindings;
-      const names =
-        bindings && ts.isNamedImports(bindings)
-          ? bindings.elements.map((element) => (element.propertyName ?? element.name).text)
-          : [];
-      return [{ source, specifier, names, position: statement.getStart(source.ast) }];
-    }),
-  );
+function primitiveFindings(sources: SourceFile[], isMeant: (names: string[], specifier: string) => boolean) {
+  return importsFrom(sources, PRIMITIVE_PACKAGE)
+    .filter(({ names, specifier }) => isMeant(names, specifier))
+    .map(({ file, line, names, specifier }) => ({
+      file,
+      line,
+      snippet: `import { ${names.join(", ")} } from ${specifier}`,
+    }));
 }
 
 const TABS_OWNERS = new Set(["components/ui/segmented-control.tsx"]);
+const takesTabs = (names: string[], specifier: string) =>
+  specifier === "@radix-ui/react-tabs" || names.includes("Tabs");
 
 describe("rule 57: sections and segments instead of tab bars", () => {
   it("imports the Radix Tabs primitive only inside the shared segmented control", () => {
-    const findings = primitiveImports(sourcesExcept(TABS_OWNERS))
-      .filter(({ specifier, names }) => specifier === "@radix-ui/react-tabs" || names.includes("Tabs"))
-      .map(({ source, position, specifier }) => finding(source, position, `import Tabs from ${specifier}`));
-
-    expectNoFindings(findings);
+    expectNoFindings(primitiveFindings(sourcesExcept(TABS_OWNERS), takesTabs));
   });
 });
 
@@ -81,15 +58,29 @@ const RADIX_PRIMITIVE_ALLOWLIST: Allowlist = {
     "onboarding setup chips built on the raw Radix checkbox and radio group",
 };
 
+const takesMoreThanHelpers = (names: string[]) =>
+  names.length === 0 || names.some((name) => !PRIMITIVE_HELPERS_OUTSIDE_UI.has(name));
+
 describe("primitives in components/ui", () => {
   it("imports radix-ui, cmdk and vaul only inside components/ui, apart from VisuallyHidden", () => {
-    const findings = primitiveImports(PRODUCT_SOURCES.filter(({ file }) => !file.startsWith(PRIMITIVE_OWNER_PREFIX)))
-      .filter(({ names }) => names.length === 0 || names.some((name) => !PRIMITIVE_HELPERS_OUTSIDE_UI.has(name)))
-      .map(({ source, position, specifier, names }) =>
-        finding(source, position, `import { ${names.join(", ")} } from ${specifier}`),
-      );
+    const sources = PRODUCT_SOURCES.filter(({ file }) => !file.startsWith(PRIMITIVE_OWNER_PREFIX));
 
-    enforce(findings, RADIX_PRIMITIVE_ALLOWLIST);
+    enforce(primitiveFindings(sources, takesMoreThanHelpers), RADIX_PRIMITIVE_ALLOWLIST);
+  });
+
+  it("recognizes a primitive in every way a file can take it", () => {
+    const source = sourceFromText(
+      "chips.tsx",
+      [
+        'import { Slot, VisuallyHidden } from "radix-ui";',
+        'import * as Dialog from "@radix-ui/react-dialog";',
+        'export { Drawer } from "vaul";',
+        'const Command = lazy(() => import("cmdk"));',
+        'import { VisuallyHidden as Hidden } from "radix-ui";',
+        'import { Button } from "@/components/ui/button";',
+      ].join("\n"),
+    );
+    expect(linesOf(primitiveFindings([source], takesMoreThanHelpers))).toEqual([1, 2, 3, 4]);
   });
 });
 
@@ -360,18 +351,11 @@ describe("rule 58: colors only through design tokens", () => {
   }, 30_000);
 
   it("exempts only the browser theme-color metadata, which cannot read CSS tokens", () => {
-    const source = {
-      file: "app/layout.tsx",
-      text: "",
-      ast: ts.createSourceFile(
-        "app/layout.tsx",
-        'export const viewport = { themeColor: [{ color: "#eeeef0" }] };\nconst accent = { color: "#08080b" };',
-        ts.ScriptTarget.Latest,
-        true,
-        ts.ScriptKind.TSX,
-      ),
-    };
-    expect(stringLiteralFindings([source], LITERAL_COLOR, isStyledByAppTokens).map(({ line }) => line)).toEqual([2]);
+    const source = sourceFromText(
+      "app/layout.tsx",
+      'export const viewport = { themeColor: [{ color: "#eeeef0" }] };\nconst accent = { color: "#08080b" };',
+    );
+    expect(linesOf(stringLiteralFindings([source], LITERAL_COLOR, isStyledByAppTokens))).toEqual([2]);
   });
 });
 
@@ -483,8 +467,6 @@ function writtenProps(source: SourceFile, node: ts.JsxElement | ts.JsxSelfClosin
       .map((attribute) => [attribute.name.getText(source.ast), attribute.initializer?.getText(source.ast)]),
   );
 }
-
-const linesOf = (findings: Finding[]) => findings.map(({ line }) => line);
 
 const OPERATOR_AREA = "app/[locale]/(protected)/operator/";
 const PHONE_ROW_PROPS = ["phoneRow", "renderCard"];
@@ -756,7 +738,7 @@ function insetRowDividerFindings(sources: SourceFile[]) {
 
 describe("rule 68: rows inside cards and sections through SectionRows", () => {
   it("draws no inset row dividers inside a card body or collapsible section", () => {
-    expect(formatFindings(insetRowDividerFindings(PRODUCT_SOURCES))).toEqual([]);
+    expectNoFindings(insetRowDividerFindings(PRODUCT_SOURCES));
   });
 });
 
@@ -823,7 +805,7 @@ describe("rule 66: chips inside sentences use the inline chip", () => {
     const { findings, scopeCount } = sentenceChipFindings(PRODUCT_SOURCES);
 
     expect(scopeCount).toBeGreaterThan(0);
-    expect(formatFindings(findings)).toEqual([]);
+    expectNoFindings(findings);
   });
 });
 

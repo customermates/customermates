@@ -1,11 +1,11 @@
-import { readFileSync } from "node:fs";
-import { dirname, join, normalize, relative } from "node:path";
+import { dirname, join, normalize } from "node:path";
 
 import ts from "typescript";
+import { expect } from "vitest";
 
-import { REPO_ROOT, walkFiles } from "./walk";
-
-const PRODUCT_DIRECTORIES = ["app", "components", "constants", "features", "ee"];
+import { moduleReferences } from "./module-graph";
+import { UI_DIRECTORIES } from "./scan-directories";
+import { isTestPath, parseSource, readSourceText, repoFiles } from "./walk";
 
 const NON_PRODUCT_PREFIXES = [
   "app/[locale]/(static)/",
@@ -29,35 +29,19 @@ export type SourceFile = { file: string; text: string; ast: ts.SourceFile };
 
 export type Finding = { file: string; line: number; snippet: string };
 
-function isProductSource(file: string) {
-  if (!/\.tsx?$/.test(file)) return false;
-  if (/(^|\/)__tests__\//.test(file) || /\.test\.tsx?$/.test(file)) return false;
-  return !NON_PRODUCT_PREFIXES.some((prefix) => file.startsWith(prefix));
-}
+export type Allowlist = Readonly<Record<string, string>>;
 
-function loadProductSources(): SourceFile[] {
-  return PRODUCT_DIRECTORIES.flatMap((directory) => walkFiles(join(REPO_ROOT, directory), () => true))
-    .map((absolute) => relative(REPO_ROOT, absolute))
-    .filter(isProductSource)
-    .map((file) => {
-      const text = readFileSync(join(REPO_ROOT, file), "utf8");
-      const kind = file.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
-      return { file, text, ast: ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, kind) };
-    });
-}
-
-export const PRODUCT_SOURCES = loadProductSources();
+export const PRODUCT_SOURCES: SourceFile[] = repoFiles([...UI_DIRECTORIES, "constants"], /\.tsx?$/)
+  .filter((file) => !isTestPath(file) && !NON_PRODUCT_PREFIXES.some((prefix) => file.startsWith(prefix)))
+  .map((file) => ({ file, text: readSourceText(file), ast: parseSource(file) }));
 
 export function sourceFromText(file: string, text: string): SourceFile {
-  return { file, text, ast: ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX) };
-}
-
-export function lineOf(source: SourceFile, position: number) {
-  return source.ast.getLineAndCharacterOfPosition(position).line + 1;
+  return { file, text, ast: parseSource(file, text, ts.ScriptKind.TSX) };
 }
 
 export function finding(source: SourceFile, position: number, snippet: string): Finding {
-  return { file: source.file, line: lineOf(source, position), snippet: snippet.replace(/\s+/g, " ").slice(0, 140) };
+  const line = source.ast.getLineAndCharacterOfPosition(position).line + 1;
+  return { file: source.file, line, snippet: snippet.replace(/\s+/g, " ").slice(0, 140) };
 }
 
 export function visit(node: ts.Node, callback: (node: ts.Node) => void) {
@@ -79,13 +63,26 @@ export function resolvedSpecifier(source: SourceFile, specifier: string) {
   return `@/${normalize(join(dirname(source.file), specifier)).split("\\").join("/")}`;
 }
 
-export function moduleReferences(source: SourceFile) {
-  return source.ast.statements.flatMap((statement) => {
-    if (!ts.isImportDeclaration(statement) && !ts.isExportDeclaration(statement)) return [];
-    const specifier = statement.moduleSpecifier;
-    if (!specifier || !ts.isStringLiteral(specifier)) return [];
-    return [{ position: statement.getStart(source.ast), specifier: resolvedSpecifier(source, specifier.text) }];
-  });
+/** Everything the files take from the modules that match, with the names they take. */
+export function importsFrom(sources: SourceFile[], modules: RegExp) {
+  return sources.flatMap((source) =>
+    moduleReferences(source.ast)
+      .map((reference) => ({
+        file: source.file,
+        line: reference.line,
+        specifier: resolvedSpecifier(source, reference.specifier),
+        names: reference.names.map(({ name }) => name),
+      }))
+      .filter(({ specifier }) => modules.test(specifier)),
+  );
+}
+
+export function importFindings(sources: SourceFile[], modules: RegExp): Finding[] {
+  return importsFrom(sources, modules).map(({ file, line, specifier }) => ({
+    file,
+    line,
+    snippet: `import ${specifier}`,
+  }));
 }
 
 export function tagNameOf(node: ts.Node) {
@@ -103,11 +100,13 @@ export function formatFindings(findings: Finding[]) {
   return findings.map(({ file, line, snippet }) => `${file}:${line}: ${snippet}`);
 }
 
-export function outsideAllowlist(findings: Finding[], allowlist: Readonly<Record<string, string>>) {
-  return formatFindings(findings.filter(({ file }) => !(file in allowlist)));
+export function expectNoFindings(findings: Finding[]) {
+  expect(formatFindings(findings)).toEqual([]);
 }
 
-export function staleAllowlistEntries(findings: Finding[], allowlist: Readonly<Record<string, string>>) {
-  const violating = new Set(findings.map(({ file }) => file));
-  return Object.keys(allowlist).filter((file) => !violating.has(file));
+/** Every finding lies in a file that is listed with its reason, and every listed file still has one. */
+export function enforce(findings: Finding[], allowlist: Allowlist) {
+  const found = new Set(findings.map(({ file }) => file));
+  expect(formatFindings(findings.filter(({ file }) => !(file in allowlist)))).toEqual([]);
+  expect(Object.keys(allowlist).filter((file) => !found.has(file))).toEqual([]);
 }
