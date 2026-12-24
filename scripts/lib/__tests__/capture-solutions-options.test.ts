@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { parseCaptureSolutionStageArgs } from "../capture-solution-stage-options";
 import {
   DEFAULT_CAPTURE_BASE_URL,
   captureNavigationUrl,
@@ -18,7 +19,19 @@ describe("capture-solutions options", () => {
       navOnly: false,
       only: [],
       resetDatabase: false,
+      revision: "",
+      workers: 1,
     });
+  });
+
+  it("takes several captures at once in a copy that is told its commit", () => {
+    const args = ["--revision", "62036520a", "--workers", "5"];
+    const expected = { revision: "62036520a", workers: 5 };
+
+    expect(parseCaptureSolutionsArgs(args)).toMatchObject(expected);
+    expect(parseCaptureSolutionStageArgs(args)).toMatchObject(expected);
+    expect(() => parseCaptureSolutionsArgs(["--workers", "0"])).toThrow("above zero");
+    expect(() => parseCaptureSolutionStageArgs(["--workers", "two"])).toThrow("above zero");
   });
 
   it("parses check, placeholder and capture flags", () => {

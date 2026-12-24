@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
-import { chromium, type Locator, type Page } from "@playwright/test";
+import { chromium, type Browser, type Locator, type Page } from "@playwright/test";
 import ExcelJS from "exceljs";
 
 import {
@@ -13,10 +13,12 @@ import {
   workspaceTimeZone,
   type CaptureViewport,
 } from "./lib/capture-page";
-import { isLoopbackBaseUrl } from "./lib/capture-solutions-options";
+import { captureRevision } from "./lib/capture-revision";
+import { isLoopbackBaseUrl, workerCount } from "./lib/capture-solutions-options";
 
 import { DEMO_DEFAULT_RECORD_TYPE_IDS } from "@/components/marketing/product-demo-src";
 import { findSolution, solutionDataLocaleForUiLocale } from "@/core/solutions/solution-catalog";
+import { mapInParallel } from "@/core/utils/map-in-parallel";
 import { ASSET_LOCALES, type AssetLocale } from "@/i18n/locale-registry";
 import { solutionContent } from "@/prisma/seeds/solutions/define-solution";
 import { SOLUTION_DEFINITIONS } from "@/prisma/seeds/solutions/definitions";
@@ -26,9 +28,14 @@ import { SOLUTION_DEFINITIONS } from "@/prisma/seeds/solutions/definitions";
 // rows, whole board columns, table columns) plus an even gutter, so no crop runs through text, a card or a column.
 // Scenarios pick seeded items by position, which is the same in every locale of the small-business story.
 // Usage: tsx scripts/capture-homepage.ts [--base-url http://127.0.0.1:3000] [--only name,name] [--locales es,pt]
-// Writes public/captures/<theme>/<name>-<locale>.png and prints the size and sha256 of every file as JSON.
+//   [--workers 4] [--revision <commit of an exported copy>] [--allow-dirty]
+// Writes public/captures/<theme>/<name>-<locale>.png. A run over all stills also writes their sizes
+// (homepage-captures.json) and the run with every sha256 (homepage-capture-run.json) next to the homepage components;
+// a run over some of them is for trying out a scene.
 
 type Theme = "dark" | "light";
+
+const COMPONENT_ROOT = join(process.cwd(), "app", "[locale]", "(static)", "components");
 
 const SOLUTION = findSolution("smb");
 const LINKEDIN = findSolution("linkedin-crm");
@@ -127,13 +134,16 @@ type Shot = {
   gutter?: number;
   // the clip never reaches past this element, so a gutter stops at the edge of the surface it belongs to
   within?: (page: Page) => Locator;
-  // right edge of the last whole table column on a phone; the viewport narrows to it so no next column peeks in
-  fitWidth?: (page: Page) => Promise<number>;
   // the solution whose workspace the route opens, for its time zone; the small-business story when absent
   solution?: typeof SOLUTION;
   // the clip keeps only this many CSS px from its left edge, for a still that a card shows running off to the right
   clipWidth?: number | ((page: Page) => Promise<number>);
 };
+
+type Look = { locale: AssetLocale; shot: Shot; theme: Theme };
+type Captured = { height: number; sha256: string; width: number };
+
+const lookKey = (theme: Theme, name: string, locale: AssetLocale) => `${theme}/${name}-${locale}`;
 
 const route = (path: string) => (locale: AssetLocale) => `/${locale}/w/${SOLUTION.workspaceSlugs[locale]}/${path}`;
 const linkedinRoute = (path: string) => (locale: AssetLocale) =>
@@ -167,12 +177,6 @@ async function boardColumns(page: Page, count: number): Promise<Locator[]> {
     for (let card = 0; card < (await cards.count()); card++) nodes.push(cards.nth(card));
   }
   return nodes;
-}
-
-// the right edge of the Owner column, the second table column
-async function ownerColumnEdge(page: Page): Promise<number> {
-  const box = (await page.locator("main table thead th").nth(1).boundingBox())!;
-  return Math.round(box.x + box.width);
 }
 
 // the one accent of the still: the saved reply draft is the agent's work, so it carries a ring in the agent token
@@ -403,9 +407,7 @@ async function scrollThreadTo(page: Page, end: "bottom" | "top"): Promise<void> 
         node.scrollTop = end === "top" ? 0 : node.scrollHeight;
   }, end);
   await page.waitForTimeout(600);
-  await page
-    .locator("main button[aria-label*='atest'], main button[aria-label*='ottom']")
-    .evaluateAll((nodes) => nodes.forEach((node) => node.remove()));
+  await page.locator("main [data-scroll-return]").evaluateAll((nodes) => nodes.forEach((node) => node.remove()));
 }
 
 const SHOTS: Shot[] = [
@@ -451,8 +453,8 @@ const SHOTS: Shot[] = [
     route: records("deals"),
     viewport: PHONE,
   },
-  { name: "homepage-routines", route: route("routines"), viewport: DESKTOP },
-  { fitWidth: ownerColumnEdge, name: "homepage-routines-mobile", route: route("routines"), viewport: PHONE },
+  { name: "homepage-routines", route: route("automations"), viewport: DESKTOP },
+  { name: "homepage-routines-mobile", route: route("automations"), viewport: PHONE },
   {
     name: "homepage-configure",
     prepare: (page, locale) => zoomToDealGraph(locale)(page),
@@ -542,7 +544,7 @@ const SHOTS: Shot[] = [
     gutter: 16,
     name: "homepage-usecase-connect",
     prepare: (page) => openKeyDialogAlone(page),
-    route: route("settings/api-keys"),
+    route: route("settings/connections"),
     viewport: DESKTOP,
   },
   {
@@ -638,7 +640,7 @@ const SHOTS: Shot[] = [
     within: (page) => page.locator("#wiki-document-panel"),
   },
   {
-    // the routines section: the list header and the whole routines table
+    // the automations section: the list header and the whole table of automations
     // header cells and rows up to the Last run column, cut on that column's edge, so the table reads at the section width
     clip: async (page) => {
       const headers = page.locator("main table thead th");
@@ -652,7 +654,7 @@ const SHOTS: Shot[] = [
     },
     gutter: 0,
     name: "homepage-routines-table",
-    route: route("routines"),
+    route: route("automations"),
     viewport: DESKTOP,
   },
 ];
@@ -686,6 +688,72 @@ async function unionBox(page: Page, nodes: Locator[], gutter = GUTTER, within?: 
   };
 }
 
+async function captureLook(browser: Browser, baseUrl: string, { locale, shot, theme }: Look): Promise<Captured> {
+  const key = lookKey(theme, shot.name, locale);
+  const context = await newCaptureContext(
+    browser,
+    { locale, theme, timeZone: workspaceTimeZone((shot.solution ?? SOLUTION).id, locale) },
+    shot.viewport,
+  );
+  try {
+    const page = await openReadyPage(context, baseUrl, key, shot.route(locale));
+    await closeAgentPanel(page);
+    await shot.prepare?.(page, locale);
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(500);
+    await assertSettled(page);
+    const clip = shot.clip ? await unionBox(page, await shot.clip(page), shot.gutter, shot.within?.(page)) : undefined;
+    if (clip && shot.clipWidth)
+      clip.width = Math.min(
+        clip.width,
+        typeof shot.clipWidth === "number" ? shot.clipWidth : await shot.clipWidth(page),
+      );
+    const png = await page.screenshot({ animations: "disabled", caret: "hide", clip, type: "png" });
+    const file = join(process.cwd(), "public", "captures", `${key}.png`);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, new Uint8Array(png));
+    const width = png.readUInt32BE(16);
+    const height = png.readUInt32BE(20);
+    console.error(`captured ${key} ${width}x${height}`);
+    return { height, sha256: sha256(png), width };
+  } finally {
+    await context.close();
+  }
+}
+
+function writeLists(captured: Map<string, Captured>, revision: string): void {
+  const names = SHOTS.map((shot) => shot.name).sort();
+  const locales = [...ASSET_LOCALES].sort();
+  const listed = <T>(value: (looks: Record<Theme, Captured>, label: string) => T) =>
+    Object.fromEntries(
+      names.map((name) => [
+        name,
+        Object.fromEntries(
+          locales.map((locale) => [
+            locale,
+            value(
+              {
+                dark: captured.get(lookKey("dark", name, locale))!,
+                light: captured.get(lookKey("light", name, locale))!,
+              },
+              `${name}-${locale}`,
+            ),
+          ]),
+        ),
+      ]),
+    );
+  const sizes = listed(({ dark, light }, label) => {
+    if (dark.height !== light.height || dark.width !== light.width)
+      throw new Error(`${label}: the dark and the light still differ in size`);
+    return { height: light.height, width: light.width };
+  });
+  const checksums = listed(({ dark, light }) => ({ dark: dark.sha256, light: light.sha256 }));
+  const run = { capturedOn: new Date().toISOString().slice(0, 10), productRef: revision, sha256: checksums };
+
+  writeFileSync(join(COMPONENT_ROOT, "homepage-captures.json"), `${JSON.stringify(sizes, null, 2)}\n`);
+  writeFileSync(join(COMPONENT_ROOT, "homepage-capture-run.json"), `${JSON.stringify(run, null, 2)}\n`);
+}
+
 function argValue(flag: string): string | undefined {
   const index = process.argv.indexOf(flag);
   return index > 0 ? process.argv[index + 1] : undefined;
@@ -694,63 +762,33 @@ function argValue(flag: string): string | undefined {
 async function main(): Promise<void> {
   const baseUrl = (argValue("--base-url") ?? "http://127.0.0.1:3000").replace(/\/+$/u, "");
   if (!isLoopbackBaseUrl(baseUrl)) throw new Error(`--base-url must point at a local demo instance, got ${baseUrl}`);
+  const revision = captureRevision({
+    allowDirty: process.argv.includes("--allow-dirty"),
+    revision: argValue("--revision") ?? "",
+  });
   const only = argValue("--only")?.split(",") ?? [];
   const locales = (argValue("--locales")?.split(",") ?? ASSET_LOCALES).map((code) => {
     const known = ASSET_LOCALES.find((locale) => locale === code);
     if (!known) throw new Error(`--locales: ${code} is not an asset locale (${ASSET_LOCALES.join(", ")})`);
     return known;
   });
+  const shots = SHOTS.filter((shot) => only.length === 0 || only.includes(shot.name));
+  const looks: Look[] = shots.flatMap((shot) =>
+    locales.flatMap((locale) => (["light", "dark"] as const).map((theme) => ({ locale, shot, theme }))),
+  );
+  const captured = new Map<string, Captured>();
   const browser = await chromium.launch();
-  const results: Record<string, { height: number; sha256: string; width: number }> = {};
 
   try {
-    for (const shot of SHOTS.filter((item) => only.length === 0 || only.includes(item.name)))
-      for (const locale of locales)
-        for (const theme of ["light", "dark"] as const) {
-          const key = `${theme}/${shot.name}-${locale}`;
-          await withRetries(key, async () => {
-            const context = await newCaptureContext(
-              browser,
-              { locale, theme, timeZone: workspaceTimeZone((shot.solution ?? SOLUTION).id, locale) },
-              shot.viewport,
-            );
-            try {
-              const page = await openReadyPage(context, baseUrl, key, shot.route(locale));
-              await closeAgentPanel(page);
-              await shot.prepare?.(page, locale);
-              await page.mouse.move(0, 0);
-              await page.waitForTimeout(500);
-              await assertSettled(page);
-              if (shot.fitWidth) {
-                await page.setViewportSize({ height: shot.viewport.height, width: await shot.fitWidth(page) });
-                await page.waitForTimeout(600);
-                await assertSettled(page);
-              }
-              const clip = shot.clip
-                ? await unionBox(page, await shot.clip(page), shot.gutter, shot.within?.(page))
-                : undefined;
-              if (clip && shot.clipWidth)
-                clip.width = Math.min(
-                  clip.width,
-                  typeof shot.clipWidth === "number" ? shot.clipWidth : await shot.clipWidth(page),
-                );
-              const png = await page.screenshot({ animations: "disabled", caret: "hide", clip, type: "png" });
-              const file = join(process.cwd(), "public", "captures", theme, `${shot.name}-${locale}.png`);
-              mkdirSync(dirname(file), { recursive: true });
-              writeFileSync(file, new Uint8Array(png));
-              const width = png.readUInt32BE(16);
-              const height = png.readUInt32BE(20);
-              results[key] = { height, sha256: sha256(png), width };
-              console.error(`captured ${key} ${width}x${height}`);
-            } finally {
-              await context.close();
-            }
-          });
-        }
+    await mapInParallel(looks, workerCount(argValue("--workers") ?? "1"), async (look) => {
+      const key = lookKey(look.theme, look.shot.name, look.locale);
+      captured.set(key, await withRetries(key, () => captureLook(browser, baseUrl, look)));
+    });
   } finally {
     await browser.close();
   }
-  console.log(JSON.stringify(results, null, 2));
+  if (looks.length === SHOTS.length * ASSET_LOCALES.length * 2) writeLists(captured, revision);
+  else console.error("only some of the stills were captured, the lists of sizes and checksums stay as they are");
 }
 
 void main().catch((error: unknown) => {
