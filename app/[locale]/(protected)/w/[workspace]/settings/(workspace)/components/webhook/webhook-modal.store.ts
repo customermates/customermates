@@ -5,7 +5,7 @@ import type { RootStore } from "@/core/stores/root.store";
 import type { UpsertWebhookData } from "@/features/webhook/upsert-webhook.interactor";
 import type { WebhookDto } from "@/features/webhook/webhook.schema";
 
-import { action, computed, makeObservable, observable, override, runInAction, toJS } from "mobx";
+import { action, computed, makeObservable, observable, override, runInAction, toJS, when } from "mobx";
 import { Resource } from "@/generated/prisma";
 import { z } from "zod";
 
@@ -211,10 +211,13 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
 
   onSubmit = async (event?: FormEvent<HTMLFormElement>) => {
     event?.preventDefault();
-    if (this.usesRecordTrigger && (!this.recordModel || this.modelLoading)) return;
     this.setIsLoading(true);
 
     try {
+      if (this.usesRecordTrigger) {
+        await when(() => !this.modelLoading);
+        if (!this.recordModel) return;
+      }
       const { headers, secret, bodyTemplate, ...form } = toJS(this.form);
       const events = z.object({ events: z.array(WebhookEventSchema) }).safeParse({ events: form.events });
       if (!events.success) {

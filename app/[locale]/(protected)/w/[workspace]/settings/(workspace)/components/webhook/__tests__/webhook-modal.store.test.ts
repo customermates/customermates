@@ -239,6 +239,40 @@ describe("WebhookModalStore record triggers", () => {
     });
   });
 
+  it("saves as soon as the lists are there when Save is pressed while they load", async () => {
+    const store = makeStore();
+    const lists = Promise.withResolvers<unknown>();
+    companyActions.getRecordModelAction.mockReturnValueOnce(lists.promise);
+    store.openWith({ ...SAVED_WEBHOOK, events: ["record.created"], recordTrigger: null });
+    const loading = store.loadRecordModel();
+    store.onChange("description", "Pressed early");
+    const saving = store.onSubmit();
+    expect(store.isLoading).toBe(true);
+    expect(companyActions.upsertWebhookAction).not.toHaveBeenCalled();
+    lists.resolve({ ok: true, data: model });
+    await Promise.all([loading, saving]);
+    expect(submittedPayload()).toMatchObject({
+      description: "Pressed early",
+      expectedSchemaRevision: model.revision,
+    });
+    expect(store.isOpen).toBe(false);
+    expect(store.isLoading).toBe(false);
+  });
+
+  it("saves nothing when the dialog is closed before the lists are there", async () => {
+    const store = makeStore();
+    companyActions.getRecordModelAction.mockReturnValueOnce(Promise.withResolvers<unknown>().promise);
+    store.openWith({ ...SAVED_WEBHOOK, events: ["record.created"], recordTrigger: null });
+    void store.loadRecordModel();
+    store.onChange("description", "Not wanted any more");
+    const saving = store.onSubmit();
+    store.close();
+    store.cancelModelLoad();
+    await saving;
+    expect(companyActions.upsertWebhookAction).not.toHaveBeenCalled();
+    expect(store.isLoading).toBe(false);
+  });
+
   it("retains a draft on schema load failure, blocks submission and permits a retry", async () => {
     const store = makeStore();
     store.openWith({ ...SAVED_WEBHOOK, events: ["record.updated"], recordTrigger: null });
