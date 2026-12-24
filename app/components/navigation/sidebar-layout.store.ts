@@ -38,6 +38,10 @@ export class SidebarLayoutStore {
   save = (layout: SidebarLayout | null) => {
     const userId = this.root.userStore.user?.id;
     this.layout = layout;
+    if (this.root.appMode === "demo") {
+      this.confirmed = layout;
+      return Promise.resolve(true);
+    }
     this.pending += 1;
     const saved = this.saving
       .then(async () => {

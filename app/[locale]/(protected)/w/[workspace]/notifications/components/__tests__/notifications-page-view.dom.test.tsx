@@ -54,6 +54,7 @@ vi.mock("@/app/components/topbar-actions-context", () => ({
 }));
 vi.mock("@/core/utils/background-poll", () => ({ startBackgroundPoll: () => () => undefined }));
 vi.mock("@/core/errors/report-application-error", () => ({
+  isDemoEnvironment: () => false,
   reportApplicationError: vi.fn(),
   runUserAction: (operation: () => unknown) => void operation(),
 }));

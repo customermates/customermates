@@ -56,6 +56,8 @@ export class KeyboardShortcutsStore extends BaseModalStore {
     const previous = this.preferences;
     const next = { ...previous, singleKeyShortcuts: enabled };
     this.setPreferences(next);
+    if (this.rootStore.appMode === "demo") return;
+
     const rollBack = () =>
       runInAction(() => {
         if (this.preferences === next) this.preferences = previous;

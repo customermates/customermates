@@ -6,6 +6,7 @@ import {
   getNotificationsAction,
   markNotificationsReadAction,
 } from "@/app/components/notifications/notification-actions";
+import { isDemoEnvironment } from "@/core/errors/report-application-error";
 import { actionData } from "@/core/utils/action-data";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 
@@ -100,6 +101,8 @@ export class NotificationsStore {
 
   private async mark(input: { ids: string[] } | { all: true }, apply: (marked: number) => void) {
     this.mutationGeneration += 1;
+    if (isDemoEnvironment()) return runInAction(() => apply("ids" in input ? input.ids.length : 0));
+
     runInAction(() => (this.isMarking = true));
     try {
       const result = await markNotificationsReadAction(input);

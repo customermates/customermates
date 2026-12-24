@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { NotificationDto, NotificationInbox } from "@/features/notifications/notification.schema";
 
@@ -48,7 +48,28 @@ beforeEach(() => {
   vi.resetAllMocks();
 });
 
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
 describe("NotificationsStore", () => {
+  it("marks read in the shared demo without asking the server, which would refuse", async () => {
+    vi.stubGlobal("window", { location: { hostname: "demo.customermates.test" } });
+    const store = hydrated({ unreadCount: 3 });
+
+    await store.markRead([NEWEST.id, MIDDLE.id]);
+
+    expect(store.items.map((item) => item.read)).toEqual([true, true]);
+    expect(store.unreadCount).toBe(2);
+
+    await store.markAllRead();
+
+    expect(store.unreadCount).toBe(0);
+    expect(store.isMarking).toBe(false);
+    expect(harness.markNotificationsReadAction).not.toHaveBeenCalled();
+    expect(harness.toastZodErrorTree).not.toHaveBeenCalled();
+  });
+
   it("shows the server page and its unread count", () => {
     const store = hydrated();
 

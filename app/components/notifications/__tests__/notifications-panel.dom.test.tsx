@@ -54,6 +54,7 @@ vi.mock("@/core/utils/background-poll", () => ({
   },
 }));
 vi.mock("@/core/errors/report-application-error", () => ({
+  isDemoEnvironment: () => false,
   reportApplicationError: vi.fn(),
   runUserAction: (operation: () => unknown) => void operation(),
 }));
