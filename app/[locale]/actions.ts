@@ -20,7 +20,7 @@ import { getLocale } from "next-intl/server";
 import { serializeResult } from "@/core/utils/action-result";
 import { marketingAccountOf } from "@/features/auth/marketing-account";
 import { unwrapValidated } from "@/core/validation/validation.utils";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 
 export async function readMarketingAccountAction(): Promise<MarketingAccount> {
   return marketingAccountOf(await getRouteGuardService().resolveAccountState({ ignoreRequestedWorkspace: true }));

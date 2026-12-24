@@ -16,12 +16,12 @@ import { cn } from "@/core/utils/cn";
 import { emojiFlag } from "@/core/utils/emoji-flag";
 import { flagImageSrc } from "@/core/utils/flag-image";
 import {
-  buildLocalePath,
   flagCodeFor,
   isContentLocale,
   marketingLocaleOrDefault,
   marketingLocalesForPath,
 } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 import { contentLocaleCookie } from "@/i18n/locale-preference";
 import { usePathname } from "@/i18n/navigation";
 import { preserveAdClickInHref } from "@/features/acquisition/ad-click-url";

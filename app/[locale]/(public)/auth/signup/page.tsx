@@ -13,7 +13,7 @@ import { enabledSocialProviders } from "@/features/auth/better-auth";
 import { CenteredCardPage } from "@/components/shared/centered-card-page";
 import { ONBOARDING_INTENT_QUERY_PARAM, pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
 import { resolveOnboardingIntent } from "@/features/company/next/onboarding-intent";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 import { signupRequestFromRequest } from "@/features/acquisition/signup-source";
 import { env } from "@/env";
 

@@ -14,7 +14,8 @@ import {
   permanentAliasRedirects,
   retiredAppRouteRedirects,
 } from "@/core/seo/route-aliases";
-import { APP_LOCALES, CONTENT_LOCALES, DEFAULT_LOCALE, buildLocalePath } from "@/i18n/locale-registry";
+import { APP_LOCALES, CONTENT_LOCALES, DEFAULT_LOCALE } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 import { PUBLIC_ROUTES, isProtectedPathname } from "@/i18n/routing";
 
 const REPO_ROOT = resolve(__dirname, "../../..");

@@ -1,6 +1,7 @@
 import type { TemplatePublicationOptions } from "./template-publication";
 
-import { DEFAULT_LOCALE, buildLocalePath } from "@/i18n/locale-registry";
+import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 
 import { getTemplateIndex } from "./template-index";
 import { indexedPageSlugs } from "./template-publication";

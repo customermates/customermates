@@ -121,6 +121,8 @@ On a self-hosted instance (`APP_MODE=self-hosted`) `robots.txt` disallows every 
 | `FORMATTING_LOCALES` | Regional formatting | Dates, times, numbers |
 | `ROUTING_LOCALES` | Union of app and content | URL prefixes, message loading |
 
+`i18n/locale-paths.ts` puts a locale into an address and takes it out again (`buildLocalePath`, `stripLocalePrefix`, `routingLocaleFromPathname`). `LOCALE_PREFIX` in the registry says that every address here shows its locale. `core/navigation/route-patterns.ts` turns a list of routes into the patterns that `i18n/routing.ts` compares an address with.
+
 App, formatting and public content locales (`hasPublishedContent` on every row of `i18n/locale-registry.ts`): English, German, French, Italian, Spanish, Portuguese (Brazil), Polish and Dutch. Documentation uses only the content locales; Fumadocs never falls back to another language.
 
 A blog article may exist in some content locales only: `CONTENT_LOCALES_BY_PATH` names them for its path. `isMarketingPathPublished` then answers for the page, the sitemap, hreflang, the language selector, the blog list and related pages; elsewhere the address answers 404, and links and the redirect of an address without a locale lead to the English article, marked as English.

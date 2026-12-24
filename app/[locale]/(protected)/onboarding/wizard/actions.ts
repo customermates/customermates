@@ -32,7 +32,8 @@ import {
   readRegistrationSignupSource,
   readRegistrationSignupTemplate,
 } from "@/features/acquisition/next/signup-journey-cookie";
-import { appLocaleOrDefault, buildLocalePath } from "@/i18n/locale-registry";
+import { appLocaleOrDefault } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 import * as ErrorReporter from "@/core/observability/server";
 
 async function settleInLocale<T>(outcome: Parameters<typeof settleActionResult<T>>[0]) {

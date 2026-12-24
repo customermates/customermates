@@ -91,6 +91,7 @@ vi.mock("@/i18n/locale-registry", () => {
     APP_LOCALES: ROUTING_LOCALES.filter(isAppLocale),
     CONTENT_LOCALES: ROUTING_LOCALES.filter(isContentLocale),
     DEFAULT_LOCALE: "en",
+    LOCALE_PREFIX: "always",
     isRoutingLocale,
     isAppLocale,
     isContentLocale,
@@ -104,20 +105,6 @@ vi.mock("@/i18n/locale-registry", () => {
     },
     formattingTagFor: (locale: string) => registry[locale].formattingTag,
     flagCodeFor: (locale: string) => registry[locale].flagCode,
-    routingLocaleFromUrlSegment: (value: string) =>
-      ROUTING_LOCALES.find((locale) => locale.toLowerCase() === value.toLowerCase()) ?? null,
-    routingLocaleFromPathname: (pathname: string) => {
-      const segment = pathname.split("/")[1];
-      return ROUTING_LOCALES.find((locale) => locale.toLowerCase() === segment?.toLowerCase()) ?? null;
-    },
-    stripLocalePrefix: (pathname: string) => {
-      const segment = pathname.split("/")[1];
-      if (!isRoutingLocale(segment)) return pathname;
-      const remainder = pathname.slice(segment.length + 1);
-      return remainder === "" ? "/" : remainder;
-    },
-    buildLocalePath: (locale: string, routePath: string) =>
-      routePath === "/" ? `/${locale}` : `/${locale}${routePath}`,
   };
 });
 

@@ -3,15 +3,17 @@ import createMiddleware from "next-intl/middleware";
 
 import {
   DEFAULT_LOCALE,
-  buildLocalePath,
   isAppLocale,
   isContentLocale,
   isMarketingPathPublished,
   isPartialMarketingLocale,
+} from "./i18n/locale-registry";
+import {
+  buildLocalePath,
   routingLocaleFromPathname,
   routingLocaleFromUrlSegment,
   stripLocalePrefix,
-} from "./i18n/locale-registry";
+} from "./i18n/locale-paths";
 import { APP_LOCALE_COOKIE_NAME, CONTENT_LOCALE_COOKIE_NAME } from "./i18n/locale-preference";
 import { appRouting, contentRouting, isContentPage, isProtectedPage, isPublicPage } from "./i18n/routing";
 import { env } from "./env";

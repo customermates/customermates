@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { findSolutionByLandingPath } from "@/core/solutions/solution-catalog";
-import { stripLocalePrefix } from "@/i18n/locale-registry";
+import { stripLocalePrefix } from "@/i18n/locale-paths";
 
 export const ONBOARDING_PLAYBOOKS = ["consultants", "agencies", "freelancers", "smb"] as const;
 export type OnboardingPlaybook = (typeof ONBOARDING_PLAYBOOKS)[number];

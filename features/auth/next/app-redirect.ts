@@ -7,7 +7,7 @@ import { resolveRequestAccountState } from "./resolve-account-state";
 
 import { requestedWorkspaceSlug } from "@/core/navigation/workspace-request-header";
 import { isWorkspaceAppPath, withWorkspaceHref } from "@/core/navigation/workspace-paths";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 
 export async function requestWorkspaceSlug(): Promise<string | null> {
   return requestedWorkspaceSlug(await headers());

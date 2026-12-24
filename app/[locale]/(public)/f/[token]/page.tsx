@@ -11,7 +11,7 @@ import { getReadPublicFormInteractor } from "@/core/di";
 import { visitorKey } from "@/core/network/visitor-key";
 import { TOKEN_PAGE_METADATA } from "@/core/seo/noindex-metadata";
 import { env } from "@/env";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 
 export const dynamic = "force-dynamic";
 

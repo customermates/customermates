@@ -7,7 +7,7 @@ import { agentStartUrl } from "@/core/agent-start/agent-start-guide";
 import { getListMyWorkspacesInteractor } from "@/core/di";
 import { NOINDEX_NOFOLLOW_METADATA } from "@/core/seo/noindex-metadata";
 import { env } from "@/env";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 import { MCP_ENDPOINT_PATH } from "@/features/auth/mcp-resource";
 import { requireAccess } from "@/features/auth/next/require";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";

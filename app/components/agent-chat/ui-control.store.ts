@@ -13,7 +13,7 @@ import {
   findAgentUiTarget,
   type AgentUiTarget,
 } from "@/ee/agent-chat/ui-targets";
-import { stripLocalePrefix } from "@/i18n/locale-registry";
+import { stripLocalePrefix } from "@/i18n/locale-paths";
 import { stripWorkspacePrefix } from "@/core/navigation/workspace-paths";
 import { isResolvedAppLinkPath } from "@/features/docs/app-links";
 import { focusTargetOfHref } from "@/components/focus/focus-href";

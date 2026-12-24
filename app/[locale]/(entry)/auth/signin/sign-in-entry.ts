@@ -11,7 +11,7 @@ import {
   pathWithOnboardingIntent,
 } from "@/features/company/onboarding-intent-url";
 import { resolveOnboardingIntent } from "@/features/company/next/onboarding-intent";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 
 export type SignInEntry = {
   callbackURL?: string;

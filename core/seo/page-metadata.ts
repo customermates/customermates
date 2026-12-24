@@ -5,7 +5,7 @@ import { BRAND_NAME } from "@/core/config/brand";
 import { brandedTitle } from "@/core/seo/branded-title";
 import { NOINDEX_FOLLOW_ROBOTS } from "@/core/seo/noindex-metadata";
 import { ogImagePath } from "@/core/seo/og-image-url";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 
 export type PageMetadataInput = {
   description: string;

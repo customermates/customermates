@@ -1,7 +1,7 @@
 import { SurfaceKeySchema, ViewKeySchema } from "@/core/data-view/data-view-identity.schema";
 import { SURFACE, type DataViewSurfaceKey } from "@/core/data-view/data-view-keys";
 import { dataViewPath, isRecordTimelinePath } from "@/core/data-view/data-view-paths";
-import { stripLocalePrefix } from "@/i18n/locale-registry";
+import { stripLocalePrefix } from "@/i18n/locale-paths";
 
 import { escapeAttribute } from "./agent-context";
 

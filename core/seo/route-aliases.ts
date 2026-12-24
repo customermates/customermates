@@ -1,4 +1,5 @@
-import { APP_LOCALES, CONTENT_LOCALES, DEFAULT_LOCALE, buildLocalePath } from "../../i18n/locale-registry";
+import { APP_LOCALES, CONTENT_LOCALES, DEFAULT_LOCALE } from "../../i18n/locale-registry";
+import { buildLocalePath } from "../../i18n/locale-paths";
 import { workspaceEntryHref } from "../navigation/workspace-paths";
 
 const RETIRED_ROUTE_ALIASES = {

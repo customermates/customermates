@@ -159,10 +159,10 @@ import {
   ROUTING_LOCALES,
   type ContentLocale,
   type RoutingLocale,
-  buildLocalePath,
   isMarketingLocale,
   isMarketingPathPublished,
 } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 import { HUB_PAGE_ROUTES, PUBLIC_ROUTES, isNoindexPublicRoute } from "@/i18n/routing";
 
 const NOT_FOUND_DOCUMENT_TITLES = Object.fromEntries(

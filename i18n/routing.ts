@@ -2,7 +2,8 @@ import type { NextRequest } from "next/server";
 
 import { defineRouting } from "next-intl/routing";
 
-import { APP_LOCALES, CONTENT_LOCALES, DEFAULT_LOCALE, ROUTING_LOCALES, stripLocalePrefix } from "./locale-registry";
+import { APP_LOCALES, CONTENT_LOCALES, DEFAULT_LOCALE, ROUTING_LOCALES } from "./locale-registry";
+import { stripLocalePrefix } from "./locale-paths";
 
 import { legacyWorkspaceEntryHref, workspacePath, workspaceSlugFromPathname } from "../core/navigation/workspace-paths";
 import { PUBLIC_TOKEN_ROUTES } from "../core/navigation/public-token-paths";

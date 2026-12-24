@@ -4,7 +4,7 @@ import { SIGNUP_JOB_QUERY_PARAM, SIGNUP_PATH } from "@/core/acquisition/signup-l
 import { PUBLIC_DEMO_ORIGIN } from "@/core/config/brand";
 import { workspaceLocalePath } from "@/core/navigation/workspace-paths";
 import { DEMO_DEFAULT_SOLUTION_ID, findSolution } from "@/core/solutions/solution-catalog";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 
 export type AdLandingCapture =
   | Extract<LandingCapture, "homepage-dashboard" | "homepage-inbox" | "homepage-pipeline" | "homepage-record">

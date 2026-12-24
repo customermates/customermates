@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { REPO_ROOT } from "./walk";
 
+import { buildLocalePath, routingLocaleFromUrlSegment, stripLocalePrefix } from "@/i18n/locale-paths";
 import {
   APP_LOCALES,
   CONTENT_LOCALES,
@@ -17,7 +18,6 @@ import {
   REGISTERED_LOCALES,
   ROUTING_LOCALES,
   appLocaleFromLanguageTag,
-  buildLocalePath,
   isAppLocale,
   isContentLocale,
   isFormattingLocale,
@@ -25,8 +25,6 @@ import {
   isMarketingPathPublished,
   isRoutingLocale,
   partialMarketingPaths,
-  routingLocaleFromUrlSegment,
-  stripLocalePrefix,
   validationTagFor,
 } from "@/i18n/locale-registry";
 

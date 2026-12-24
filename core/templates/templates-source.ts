@@ -1,7 +1,7 @@
 import type { TemplatePublicationOptions } from "./template-publication";
 
 import { latestDate } from "@/core/seo/sitemap";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 
 import { pagePublicationOptions } from "./template-deployment";
 import { getTemplateIndex } from "./template-index";

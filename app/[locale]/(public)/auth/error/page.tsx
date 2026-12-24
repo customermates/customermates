@@ -8,7 +8,7 @@ import { CenteredCardPage } from "@/components/shared/centered-card-page";
 import { isCanonicalInactiveErrorType, isRestrictedAccountState } from "@/features/auth/account-state";
 import { requireAccountState } from "@/features/auth/next/require";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 import { getGetPlanPauseStateInteractor } from "@/core/di";
 
 import type { ErrorPageKey } from "./error-page-content";

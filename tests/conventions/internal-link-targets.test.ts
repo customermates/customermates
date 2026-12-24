@@ -16,6 +16,7 @@ import { ROUTE_SOURCE_MAP } from "@/core/fumadocs/route-source-map";
 import { HUB_PAGE_PARAM, hubPageCount, resolveHubPageSegment } from "@/core/seo/hub-pagination";
 import { HUB_PAGE_SEGMENT } from "@/core/seo/hub-pagination.config";
 import { LANDING_HUBS } from "@/core/seo/landing-hubs";
+import { routingLocaleFromUrlSegment } from "@/i18n/locale-paths";
 import {
   CONTENT_LOCALES,
   DEFAULT_LOCALE,
@@ -25,7 +26,6 @@ import {
   isContentLocale,
   isMarketingLocale,
   isMarketingPathPublished,
-  routingLocaleFromUrlSegment,
 } from "@/i18n/locale-registry";
 import { PUBLIC_ROUTES, isMarketingPathname } from "@/i18n/routing";
 

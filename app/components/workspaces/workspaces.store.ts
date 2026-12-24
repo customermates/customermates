@@ -15,7 +15,7 @@ import { BaseStore } from "@/core/base/base.store";
 import { WORKSPACE_LANDING_PATH, workspaceLocalePath } from "@/core/navigation/workspace-paths";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 
 export type WorkspaceEntry = "/dashboard" | "/auth/pending" | "/onboarding/wizard";
 

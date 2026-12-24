@@ -6,7 +6,7 @@ import { env } from "@/env";
 import { BRAND_NAME } from "@/core/config/brand";
 import { buildAlternateLanguages } from "@/core/seo/alternates";
 import { ogImagePath } from "@/core/seo/og-image-url";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 
 export const GLOBAL_METADATA: Metadata = {
   metadataBase: new URL(env.BASE_URL),

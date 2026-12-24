@@ -6,12 +6,8 @@ import { notFound } from "next/navigation";
 import { env } from "@/env";
 import { assembleSitemap, latestDate, resolvePageLastModified } from "@/core/seo/sitemap";
 import { isRetiredRoutePath } from "@/core/seo/route-aliases";
-import {
-  MARKETING_LOCALES,
-  isMarketingPathPublished,
-  isPartialMarketingLocale,
-  stripLocalePrefix,
-} from "@/i18n/locale-registry";
+import { MARKETING_LOCALES, isMarketingPathPublished, isPartialMarketingLocale } from "@/i18n/locale-registry";
+import { stripLocalePrefix } from "@/i18n/locale-paths";
 import { SITEMAP_CONTENT_ROUTES, SITEMAP_EXTRA_CONTENT_ROUTES } from "@/i18n/routing";
 import { ROUTE_SOURCE_MAP } from "@/core/fumadocs/route-source-map";
 

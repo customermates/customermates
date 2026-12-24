@@ -1,4 +1,4 @@
-import { buildLocalePath, routingLocaleFromPathname, stripLocalePrefix } from "../../i18n/locale-registry";
+import { buildLocalePath, routingLocaleFromPathname, stripLocalePrefix } from "../../i18n/locale-paths";
 
 export const WORKSPACE_HEADER = "x-cm-workspace";
 

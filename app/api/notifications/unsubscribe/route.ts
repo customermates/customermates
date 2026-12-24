@@ -6,7 +6,7 @@ import { absoluteWorkspaceUrl } from "@/core/navigation/workspace-paths";
 import { env } from "@/env";
 import { NOTIFICATION_KIND_OFF_NOTICE, NOTIFICATION_TURN_OFF_PATH } from "@/features/notifications/notification.schema";
 import { browserAppLocale } from "@/i18n/locale-preference";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 
 export const dynamic = "force-dynamic";
 

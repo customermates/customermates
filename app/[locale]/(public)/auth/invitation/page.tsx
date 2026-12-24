@@ -10,7 +10,7 @@ import { NOINDEX_NOFOLLOW_METADATA } from "@/core/seo/noindex-metadata";
 import { ONBOARDING_INTENT_QUERY_PARAM, pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
 import { resolveOnboardingIntent } from "@/features/company/next/onboarding-intent";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 
 export const metadata = NOINDEX_NOFOLLOW_METADATA;
 

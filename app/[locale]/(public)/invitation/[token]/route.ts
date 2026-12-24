@@ -4,7 +4,7 @@ import { getOpenInvitationInteractor } from "@/core/di";
 import { resolveRequestOrigin } from "@/core/config/environment";
 import { env } from "@/env";
 import { INVITE_TOKEN_COOKIE_NAME } from "@/features/company/next/invite-token-cookie";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 
 export async function GET(request: Request, context: { params: Promise<{ locale: string; token: string }> }) {
   const { locale, token } = await context.params;

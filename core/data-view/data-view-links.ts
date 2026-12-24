@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-import { APP_LOCALES, stripLocalePrefix } from "@/i18n/locale-registry";
+import { APP_LOCALES } from "@/i18n/locale-registry";
+import { stripLocalePrefix } from "@/i18n/locale-paths";
 
 import { AI_MANAGEABLE_DATA_VIEW_SURFACE_KEYS } from "./ai-manageable-surfaces";
 import { ViewKeySchema } from "./data-view-identity.schema";

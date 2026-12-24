@@ -15,7 +15,7 @@ import { settingsHref } from "@/core/navigation/settings-routes";
 import { isSubscriptionExpired } from "@/ee/subscription/entitlements";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
-import { buildLocalePath } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 import { currentWorkspaceSlug } from "@/core/navigation/workspace-api-url";
 import { withWorkspaceHref } from "@/core/navigation/workspace-paths";
 

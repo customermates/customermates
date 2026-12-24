@@ -1,6 +1,7 @@
 import type { MarketingLocale } from "@/i18n/locale-registry";
 
-import { DEFAULT_LOCALE, buildLocalePath, isPartialMarketingLocale } from "@/i18n/locale-registry";
+import { DEFAULT_LOCALE, isPartialMarketingLocale } from "@/i18n/locale-registry";
+import { buildLocalePath } from "@/i18n/locale-paths";
 
 const RECIPROCAL_ALTERNATE_MINIMUM = 2;
 
