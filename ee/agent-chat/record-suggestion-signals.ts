@@ -48,7 +48,7 @@ export class RecordSuggestionSignals extends UserAccessor {
           !type.embedded &&
           type.navigationVisible &&
           withContactDetails.has(type.id) &&
-          policy.canReadType(type.id) &&
+          policy.readScope(type.id) === "all" &&
           policy.allowed(type.id, "create"),
       )
       .sort((a, b) => a.position - b.position || compareRecordKey(a.id, b.id));

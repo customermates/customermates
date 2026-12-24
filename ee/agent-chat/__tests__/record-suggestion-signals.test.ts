@@ -75,6 +75,7 @@ function signals({
       access: () => accessMap,
       allowed: (typeId: string, action: string) => action === "create" && creatable.includes(typeId),
       canReadType: (typeId: string) => (access[typeId] ?? "none") !== "none",
+      readScope: (typeId: string) => access[typeId] ?? "none",
       memberScope: { userId: user.id, access: "own" },
     }),
   };
@@ -164,6 +165,17 @@ describe("contacts step", () => {
     expect(
       await signals({ model: lists, access: { ...access, [CLIENTS]: "none" }, creatable }).contactsStep(),
     ).toMatchObject({ typeId: CONTACTS });
+  });
+
+  it("leaves out a list of which the member sees only the own records", async () => {
+    const creatable = [CONTACTS, CLIENTS];
+
+    expect(
+      await signals({ model: lists, access: { ...access, [CLIENTS]: "own" }, creatable }).contactsStep(),
+    ).toMatchObject({ typeId: CONTACTS });
+    expect(
+      await signals({ model: lists, access: { [CLIENTS]: "own", [CONTACTS]: "own" }, creatable }).contactsStep(),
+    ).toBeNull();
   });
 
   it("has no step without such a list", async () => {
