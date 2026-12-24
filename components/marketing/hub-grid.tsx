@@ -1,11 +1,9 @@
-import { ArrowRight } from "lucide-react";
-
 import type { Hero } from "@/core/fumadocs/schemas/common";
 
 import { LandingHero } from "@/components/marketing/landing-hero";
+import { LinkCard } from "@/components/marketing/link-card";
 import { MarketingCardGrid } from "@/components/marketing/marketing-card-grid";
 import { MarketingSection } from "@/components/marketing/marketing-section";
-import { IntlLink } from "@/i18n/navigation";
 
 export type HubGridItem = {
   description: string;
@@ -26,18 +24,10 @@ type Props = {
   resultsTitle?: string;
 };
 
-export function HubGridCards({ heading: Heading, items }: { heading: "h2" | "h3"; items: HubGridItem[] }) {
+export function HubGridCards({ heading, items }: { heading: "h2" | "h3"; items: HubGridItem[] }) {
   return items.map((item) => (
-    <li key={item.href} className="mk-card mk-card-interactive group">
-      <IntlLink className="flex h-full min-h-40 flex-col p-6 text-foreground" href={item.href}>
-        <div className="flex items-start justify-between gap-3">
-          <Heading className="text-lg font-semibold leading-snug text-balance">{item.name}</Heading>
-
-          <ArrowRight className="mt-1 size-4 shrink-0 text-subdued transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
-        </div>
-
-        <p className="mt-3 line-clamp-3 text-sm leading-6 text-subdued">{item.description}</p>
-      </IntlLink>
+    <li key={item.href}>
+      <LinkCard heading={heading} href={item.href} text={item.description} title={item.name} />
     </li>
   ));
 }

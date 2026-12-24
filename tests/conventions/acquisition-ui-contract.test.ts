@@ -232,10 +232,8 @@ describe("public acquisition UI contract", () => {
     expect(related).not.toContain("presentation");
     expect(related).not.toContain("HubPostCard");
     expect(related).not.toContain("imageSrc");
-    expect(related).toContain("<ArrowUpRight");
     expect(related).toContain("target.description");
     expect(related).toContain("target.title");
-    expect(related).toContain("border-t border-border");
 
     for (const route of [
       "app/[locale]/(static)/features/[slug]/page.tsx",
@@ -268,12 +266,23 @@ describe("public acquisition UI contract", () => {
     expect(blocks).toContain("icon: ALERT_ICONS.neutral");
     expect(blocks).not.toContain("size-8 shrink-0 place-items-center");
     expect(alert).toContain("export const ALERT_ICONS");
+  });
 
-    const postCard = source("components/marketing/post-card.tsx");
-    expect(postCard).toContain("mk-card mk-card-interactive");
-    expect(postCard).not.toContain("AppImage");
-    expect(postCard).not.toContain("placeholderLabel");
-    expect(postCard).not.toContain("from-primary/25 via-primary/10");
+  it("shows hubs, posts, templates and related pages in one link card without a picture", () => {
+    const card = source("components/marketing/link-card.tsx");
+    expect(card).toContain("mk-card mk-card-interactive");
+    expect(card).not.toContain("AppImage");
+    expect(card).not.toContain("placeholderLabel");
+
+    for (const user of [
+      "app/[locale]/(static)/blog/blog-post-card.tsx",
+      "components/marketing/hub-grid.tsx",
+      "components/marketing/related-pages.tsx",
+      "components/marketing/templates/template-card.tsx",
+    ]) {
+      expect(source(user), user).toContain("<LinkCard");
+      expect(source(user), user).not.toMatch(/\bmk-card\b|\bafter:inset-0\b/u);
+    }
   });
 
   it("keeps article summaries balanced on every breakpoint", () => {
