@@ -161,3 +161,45 @@ test("gives Mate files by button, drop and paste, sends them with the message an
   await expect(drawer.getByText("Offer.pdf", { exact: true }).first()).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test("keeps the cursor in the message to Mate while files are taken away", async ({ page, companyId }) => {
+  test.skip(e2eAppMode() === "self-hosted", "Mate is part of the cloud service only");
+  const errors = collectPageErrors(page);
+  await page.goto(companyPath(companyId, "/dashboard?agentChat=open"));
+  const panel = page.getByTestId("agent-panel");
+  await panel.getByTestId("agent-file-input").setInputFiles(
+    ["One.txt", "Two.txt", "Three.txt"].map((name) => ({
+      name,
+      mimeType: "text/plain",
+      buffer: Buffer.from(name),
+    })),
+  );
+  const chips = panel.locator("[data-agent-file-context]");
+  await expect(chips).toHaveCount(3, { timeout: 60000 });
+  const message = page.locator("#agent-composer");
+  const remove = (name: string) => panel.getByRole("button", { name: `Remove ${name}`, exact: true });
+
+  const line = page.getByTestId("agent-composer-input-line");
+  const place = await line.boundingBox();
+  if (!place) throw new Error("The message to Mate has no place on the page.");
+  // The middle of the line can be the button that removes a file, its lower right corner is always free.
+  await line.click({ position: { x: place.width - 3, y: place.height - 3 } });
+  await expect(message).toBeFocused();
+  await page.keyboard.type("Attach the ");
+  await remove("Two.txt").click();
+  // A letter, a space or a "c" typed on a button would remove the next file or open the palette.
+  await page.keyboard.type("offer and create a contact", { delay: 30 });
+  await expect(message).toHaveText("Attach the offer and create a contact");
+  await expect(message).toBeFocused();
+  await expect(chips).toHaveCount(2);
+
+  await remove("Three.txt").focus();
+  await page.keyboard.press("Enter");
+  await expect(remove("One.txt")).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(chips).toHaveCount(0);
+  await expect(message).toBeFocused();
+  await page.keyboard.type(" from it", { delay: 30 });
+  await expect(message).toHaveText("Attach the offer and create a contact from it");
+  expect(errors).toEqual([]);
+});

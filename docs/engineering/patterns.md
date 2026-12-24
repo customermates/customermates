@@ -69,6 +69,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | A cell of a list stays the same component while the list is open. A new cell function throws away the control in it, with the focus and with a click that has begun. So what a column hook gets from outside is stable, and state that changes per row is read inside the cell. | `app/[locale]/(protected)/w/[workspace]/automations/components/automation-switch.tsx` | `design-system` for functions written into the call, otherwise review |
 | A settings page is one column, `SettingsPage`. Its sections have no width of their own. | `components/shared/settings-page.tsx` | `settings-area-and-contact-values` |
 | The mark that shows where the keyboard is comes from one file, never from a component's own classes. | `components/ui/focus-line.ts` | `focus-mark`, `control-contrast` |
+| A focus set after a frame or an answer goes through `lateFocus`, after a removal through `useFocusAfterRemoval`. It moves only if nobody has gone on to another place meanwhile, so whoever writes keeps the cursor. | `components/ui/late-focus.ts` | review |
 
 ## Everywhere
 

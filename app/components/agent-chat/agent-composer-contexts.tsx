@@ -6,9 +6,10 @@ import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
 import { AppChip } from "@/components/chip/app-chip";
+import { useFocusAfterRemoval } from "@/components/ui/use-focus-after-removal";
 import { agentContextAttachmentKey, isAgentFileContext } from "@/ee/agent-chat/agent-context";
 
-import { focusAgentComposer } from "./chat-ui";
+import { agentComposerElement } from "./chat-ui";
 import { useAgentChatUiTargets } from "./agent-chat-store-context";
 import { AGENT_COMPOSER_CHIP_CLASS, AgentComposerChipRemove } from "./agent-composer-chip";
 import { AgentComposerFileChip } from "./agent-composer-file-chip";
@@ -23,6 +24,7 @@ export function AgentComposerContexts({
   const t = useTranslations();
   const uiTargets = useAgentChatUiTargets();
   const groupRef = useRef<HTMLSpanElement | null>(null);
+  const focusAfterRemoval = useFocusAfterRemoval();
   if (contexts.length === 0) return null;
 
   return (
@@ -31,17 +33,11 @@ export function AgentComposerContexts({
         const key = agentContextAttachmentKey(context);
         const removeContext = (focusDirection: "next" | "previous") => {
           onRemove?.(key);
-          requestAnimationFrame(() => {
-            const remaining = groupRef.current?.querySelectorAll<HTMLButtonElement>(
-              '[data-agent-context-remove="true"]',
-            );
-            const focusIndex =
-              focusDirection === "previous"
-                ? Math.max(0, index - 1)
-                : Math.min(index, Math.max((remaining?.length ?? 0) - 1, 0));
-            const next = remaining?.item(focusIndex);
-            if (next) next.focus();
-            else focusAgentComposer(uiTargets);
+          focusAfterRemoval({
+            container: () => groupRef.current,
+            selector: "[data-agent-context-remove]",
+            index: focusDirection === "previous" ? Math.max(0, index - 1) : index,
+            fallback: () => agentComposerElement(uiTargets),
           });
         };
         const removeButton = onRemove ? (

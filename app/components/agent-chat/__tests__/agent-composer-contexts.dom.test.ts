@@ -9,10 +9,6 @@ import type { AgentContextAttachment } from "@/ee/agent-chat/agent-context";
 
 import { agentContextAttachmentKey } from "@/ee/agent-chat/agent-context";
 
-const harness = vi.hoisted(() => ({
-  focusAgentComposer: vi.fn(),
-}));
-
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string, values?: { label?: string }) =>
     key === "AgentChat.context.remove" ? `Remove ${values?.label}` : key,
@@ -40,9 +36,6 @@ vi.mock("../agent-composer-file-chip", async () => {
       React.createElement("span", { "data-file-chip": context.label }, context.label, removeButton),
   };
 });
-vi.mock("../chat-ui", () => ({
-  focusAgentComposer: harness.focusAgentComposer,
-}));
 vi.mock("../agent-chat-store-context", () => ({
   useAgentChatUiTargets: () => ({
     composerId: "agent-composer",
@@ -73,7 +66,12 @@ function ContextHarness() {
   });
 }
 
+function framesDone() {
+  return new Promise((resolve) => window.setTimeout(resolve, 20));
+}
+
 let container: HTMLDivElement;
+let message: HTMLTextAreaElement;
 let root: Root;
 
 beforeEach(() => {
@@ -82,18 +80,34 @@ beforeEach(() => {
     window.setTimeout(() => callback(performance.now()), 0),
   );
   container = document.createElement("div");
-  document.body.append(container);
+  message = document.createElement("textarea");
+  message.id = "agent-composer";
+  document.body.append(container, message);
   root = createRoot(container);
 });
 
 afterEach(() => {
   act(() => root.unmount());
   container.remove();
+  message.remove();
   vi.unstubAllGlobals();
-  vi.clearAllMocks();
 });
 
 describe("AgentComposerContexts", () => {
+  it("leaves the cursor in the message when a chip is removed with the mouse", async () => {
+    act(() => root.render(createElement(ContextHarness)));
+    message.focus();
+
+    await act(async () => {
+      container.querySelector<HTMLButtonElement>('[aria-label="Remove Ada Lovelace"]')?.click();
+      await framesDone();
+    });
+
+    expect(container.querySelector('[aria-label="Remove Ada Lovelace"]')).toBeNull();
+    expect(container.querySelector('[aria-label="Remove Analytical Engines"]')).not.toBeNull();
+    expect(document.activeElement).toBe(message);
+  });
+
   it("renders compact inline chips and restores removal focus logically", async () => {
     act(() => root.render(createElement(ContextHarness)));
 
@@ -112,21 +126,20 @@ describe("AgentComposerContexts", () => {
     let removeButtons = container.querySelectorAll<HTMLButtonElement>('[data-agent-context-remove="true"]');
     await act(async () => {
       removeButtons[0]?.click();
-      await new Promise((resolve) => window.setTimeout(resolve, 1));
+      await framesDone();
     });
 
     removeButtons = container.querySelectorAll<HTMLButtonElement>('[data-agent-context-remove="true"]');
     expect(removeButtons).toHaveLength(1);
     expect(document.activeElement).toBe(removeButtons[0]);
-    expect(harness.focusAgentComposer).not.toHaveBeenCalled();
 
     await act(async () => {
       removeButtons[0]?.click();
-      await new Promise((resolve) => window.setTimeout(resolve, 1));
+      await framesDone();
     });
 
     expect(container.querySelector('[data-testid="agent-composer-contexts"]')).toBeNull();
-    expect(harness.focusAgentComposer).toHaveBeenCalledOnce();
+    expect(document.activeElement).toBe(message);
   });
 
   it("keeps the pointer press from moving focus, so hiding the placeholder cannot shift the chip away", () => {
@@ -151,7 +164,7 @@ describe("AgentComposerContexts", () => {
     expect(container.querySelector('[data-file-chip="Card.png"]')).not.toBeNull();
     await act(async () => {
       container.querySelector<HTMLButtonElement>('[aria-label="Remove Card.png"]')?.click();
-      await new Promise((resolve) => window.setTimeout(resolve, 1));
+      await framesDone();
     });
     expect(removed).toHaveBeenCalledWith("file:10000000-0000-4000-8000-000000000009");
   });
@@ -188,7 +201,7 @@ describe("AgentComposerContexts", () => {
     const backspace = new KeyboardEvent("keydown", { bubbles: true, cancelable: true, key: "Backspace" });
     await act(async () => {
       removeButtons[1]?.dispatchEvent(backspace);
-      await new Promise((resolve) => window.setTimeout(resolve, 1));
+      await framesDone();
     });
 
     expect(backspace.defaultPrevented).toBe(true);
@@ -199,11 +212,11 @@ describe("AgentComposerContexts", () => {
     const deleteKey = new KeyboardEvent("keydown", { bubbles: true, cancelable: true, key: "Delete" });
     await act(async () => {
       removeButtons[0]?.dispatchEvent(deleteKey);
-      await new Promise((resolve) => window.setTimeout(resolve, 1));
+      await framesDone();
     });
 
     expect(deleteKey.defaultPrevented).toBe(true);
     expect(container.querySelector('[data-testid="agent-composer-contexts"]')).toBeNull();
-    expect(harness.focusAgentComposer).toHaveBeenCalledOnce();
+    expect(document.activeElement).toBe(message);
   });
 });

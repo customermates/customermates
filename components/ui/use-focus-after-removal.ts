@@ -2,17 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { focusLost } from "./late-focus";
+
 type FocusRequest = {
   container: () => Element | null;
   selector: string;
   index: number;
   fallback: () => HTMLElement | null;
 };
-
-function focusLost() {
-  const active = document.activeElement;
-  return !active || active === document.body || !active.isConnected;
-}
 
 export function useFocusAfterRemoval() {
   const pending = useRef<FocusRequest | null>(null);
