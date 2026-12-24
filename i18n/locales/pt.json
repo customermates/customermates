@@ -3698,6 +3698,7 @@
   },
   "ForgotPasswordForm": {
     "backToSignIn": "Lembrou da sua senha? <backToSignInLink>Entrar</backToSignInLink>",
+    "emailNotConfigured": "O envio de e-mail não está configurado neste servidor, por isso ele não pode enviar a você um link para redefinir sua senha. Quem administra o servidor pode configurar o envio de e-mail.",
     "resetLinkInvalid": "O link de redefinição expirou. Solicite um novo link.",
     "sendCta": "Enviar link de redefinição",
     "sentBody": "Enviamos um link para redefinir sua senha para {email}. Abra-o para escolher uma nova.",

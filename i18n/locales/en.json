@@ -3698,6 +3698,7 @@
   },
   "ForgotPasswordForm": {
     "backToSignIn": "Remember your password? <backToSignInLink>Sign in</backToSignInLink>",
+    "emailNotConfigured": "Email is not configured on this server, so it cannot send you a link to reset your password. The person who runs the server can set up email delivery.",
     "resetLinkInvalid": "The reset link has expired. Please request a new link.",
     "sendCta": "Send reset link",
     "sentBody": "We sent a link to reset your password to {email}. Open it to choose a new one.",

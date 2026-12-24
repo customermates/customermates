@@ -3698,6 +3698,7 @@
   },
   "ForgotPasswordForm": {
     "backToSignIn": "Weet je je wachtwoord weer? <backToSignInLink>Inloggen</backToSignInLink>",
+    "emailNotConfigured": "Op deze server is geen e-mailverzending ingesteld, dus hij kan je geen resetlink sturen. Wie de server beheert, kan e-mailverzending instellen.",
     "resetLinkInvalid": "De resetlink is verlopen. Vraag een nieuwe link aan.",
     "sendCta": "Resetlink verzenden",
     "sentBody": "We hebben een link om je wachtwoord opnieuw in te stellen naar {email} gestuurd. Open hem om een nieuw wachtwoord te kiezen.",

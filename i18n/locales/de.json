@@ -3698,6 +3698,7 @@
   },
   "ForgotPasswordForm": {
     "backToSignIn": "Passwort wieder eingefallen? <backToSignInLink>Anmelden</backToSignInLink>",
+    "emailNotConfigured": "Auf diesem Server ist kein E-Mail-Versand eingerichtet, deshalb kann er dir keinen Link zum Zurücksetzen schicken. Wer den Server betreibt, kann den E-Mail-Versand einrichten.",
     "resetLinkInvalid": "Der Link zum Zurücksetzen ist abgelaufen. Bitte fordere einen neuen Link an.",
     "sendCta": "Link zum Zurücksetzen senden",
     "sentBody": "Wir haben einen Link zum Zurücksetzen deines Passworts an {email} gesendet. Öffne ihn, um ein neues Passwort festzulegen.",

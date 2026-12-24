@@ -3698,6 +3698,7 @@
   },
   "ForgotPasswordForm": {
     "backToSignIn": "Ti ricordi la password? <backToSignInLink>Accedi</backToSignInLink>",
+    "emailNotConfigured": "Su questo server l’invio di e-mail non è configurato, quindi non può inviarti un link per reimpostare la password. Chi gestisce il server può configurare l’invio di e-mail.",
     "resetLinkInvalid": "Il link di reimpostazione è scaduto. Richiedine uno nuovo.",
     "sendCta": "Invia il link di reimpostazione",
     "sentBody": "Abbiamo inviato un link per reimpostare la password a {email}. Aprilo per sceglierne una nuova.",

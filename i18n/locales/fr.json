@@ -3698,6 +3698,7 @@
   },
   "ForgotPasswordForm": {
     "backToSignIn": "Vous vous souvenez de votre mot de passe ? <backToSignInLink>Connectez-vous</backToSignInLink>",
+    "emailNotConfigured": "L’envoi d’e-mails n’est pas configuré sur ce serveur : il ne peut donc pas vous envoyer de lien de réinitialisation. La personne qui gère le serveur peut configurer l’envoi d’e-mails.",
     "resetLinkInvalid": "Le lien de réinitialisation a expiré. Demandez-en un nouveau.",
     "sendCta": "Envoyer le lien de réinitialisation",
     "sentBody": "Nous avons envoyé un lien de réinitialisation du mot de passe à {email}. Ouvrez-le pour choisir un nouveau mot de passe.",

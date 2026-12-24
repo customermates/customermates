@@ -3698,6 +3698,7 @@
   },
   "ForgotPasswordForm": {
     "backToSignIn": "¿Recuerdas tu contraseña? <backToSignInLink>Inicia sesión</backToSignInLink>",
+    "emailNotConfigured": "En este servidor no está configurado el envío de correo, así que no puede enviarte un enlace para restablecer la contraseña. Quien administra el servidor puede configurar el envío de correo.",
     "resetLinkInvalid": "El enlace de restablecimiento ha caducado. Solicita uno nuevo.",
     "sendCta": "Enviar el enlace de restablecimiento",
     "sentBody": "Hemos enviado un enlace para restablecer tu contraseña a {email}. Ábrelo para elegir una nueva.",

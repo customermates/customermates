@@ -3698,6 +3698,7 @@
   },
   "ForgotPasswordForm": {
     "backToSignIn": "Pamiętasz hasło? <backToSignInLink>Zaloguj się</backToSignInLink>",
+    "emailNotConfigured": "Na tym serwerze nie skonfigurowano wysyłki e-maili, dlatego nie może on wysłać Ci linku do resetowania hasła. Osoba prowadząca serwer może skonfigurować wysyłkę e-maili.",
     "resetLinkInvalid": "Link do resetowania wygasł. Poproś o nowy link.",
     "sendCta": "Wyślij link do resetowania",
     "sentBody": "Wysłaliśmy link do resetowania hasła na adres {email}. Otwórz go, aby ustawić nowe hasło.",

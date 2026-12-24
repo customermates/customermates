@@ -44,6 +44,7 @@ export const domTestFiles = [
   "app/**/configure/components/__tests__/field-modal.dom.test.ts",
   "features/messaging/activities/__tests__/record-activities-panel.test.ts",
   "components/ai-elements/__tests__/message-links.test.ts",
+  "app/[locale]/(public)/auth/forgot-password/__tests__/forgot-password-form.dom.test.ts",
   "app/[locale]/(public)/auth/reset-password/__tests__/reset-password-form.test.ts",
   "app/[locale]/__tests__/error.dom.test.ts",
   "app/[locale]/__tests__/error-while-leaving.dom.test.tsx",
