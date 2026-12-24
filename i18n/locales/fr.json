@@ -1549,7 +1549,7 @@
       "showVideo": "Service de visioconférence",
       "showVideoOff": "(uniquement avec un lien de visioconférence)",
       "title": "Apparence",
-      "upload": "Importer une image",
+      "upload": "Téléverser une image",
       "uploadEmpty": "Aucune image",
       "uploadLabel": "Image de la page"
     },
@@ -1993,7 +1993,7 @@
       "bookingHostsNotAllowed": "Seul un administrateur peut ajouter d’autres membres comme hôtes.",
       "bookingHostWithoutCalendar": "Ce membre n’a pas d’agenda connecté et ne peut pas être hôte d’une page de réservation.",
       "bookingHoursInvalid": "La fin doit être postérieure au début.",
-      "bookingImageRequired": "Importez une image ou choisissez une autre option pour « Image ».",
+      "bookingImageRequired": "Téléversez une image ou choisissez une autre option pour « Image ».",
       "bookingLinkHasUpcomingBookings": "Cette page de réservation a encore des réservations à venir ({count}). Mettez-la plutôt en pause avec l’interrupteur ou annulez d’abord ces réservations.",
       "bookingLinkLimitReached": "Vous pouvez avoir au maximum {limit} pages de réservation. Supprimez-en une pour en créer une autre.",
       "bookingLinkNotFound": "ID de page de réservation introuvable ou inaccessible.",
@@ -2041,9 +2041,9 @@
       "emailFolderNotMovable": "Ce dossier ne peut pas recevoir d’e-mails déplacés.",
       "emailLinkColourInvalid": "Saisissez # suivi de 6 caractères hexadécimaux (0–9, A–F), par exemple #1A2B3C.",
       "emailMismatch": "Les adresses e-mail doivent correspondre.",
-      "emailNotVerified": "Adresse e-mail non vérifiée.",
+      "emailNotVerified": "Adresse e-mail non confirmée.",
       "emailRecipientsRequired": "Ajoutez au moins un destinataire dans À, Cc ou Cci.",
-      "emailVerificationRequired": "Vérifiez votre adresse e-mail pour continuer à utiliser ce compte. Connectez-vous à l’application et demandez un nouveau lien de vérification.",
+      "emailVerificationRequired": "Confirmez votre adresse e-mail pour continuer à utiliser ce compte. Connectez-vous à l’application et demandez un nouveau lien de confirmation.",
       "enterpriseCheckoutUnavailable": "Les espaces de travail Enterprise sont facturés manuellement et ne peuvent pas lancer le paiement en libre-service.",
       "filterBetweenInvalidArrayLength": "L’opérateur between requiert un tableau contenant exactement 2 éléments.",
       "generic": "Une erreur est survenue.",
@@ -2178,7 +2178,7 @@
       "salesNavigatorNotAvailable": "Ce compte LinkedIn n’a pas Sales Navigator connecté.",
       "salesNavigatorRequiresLinkedin": "Sales Navigator nécessite un compte LinkedIn connecté, or ce compte est {provider}.",
       "sendEmailTargetRequired": "Sélectionnez une conversation ou un compte pour l’envoi.",
-      "serviceBusy": "L’espace de travail est occupé par une autre modification, comme une importation. Réessayez dans un instant.",
+      "serviceBusy": "L’espace de travail est occupé par une autre modification, comme un import. Réessayez dans un instant.",
       "signInRateLimited": "Trop de tentatives de connexion ont échoué pour cette adresse e-mail. Patientez 15 minutes ou connectez-vous autrement.",
       "socialActionRequiresSocialAccount": "Cette action nécessite un compte LinkedIn ou Instagram connecté, or ce compte est {provider}.",
       "socialCompanyPageNotManaged": "Le compte LinkedIn connecté n’administre pas cette page entreprise.",
@@ -2249,7 +2249,7 @@
       "wikiProcedureNeedsSteps": "Une procédure doit contenir des étapes numérotées.",
       "wikiProposalNotFound": "Cette proposition n’existe plus.",
       "wikiProposalReviewed": "Cette proposition a déjà été examinée.",
-      "wikiProposalStale": "La page a changé après la proposition de Mate. Rejetez la proposition ou demandez à Mate de proposer à nouveau la modification.",
+      "wikiProposalStale": "La page a changé après la proposition de Mate. Refusez la proposition ou demandez à Mate de proposer à nouveau la modification.",
       "wikiWhenToUseRequired": "Une procédure doit indiquer brièvement quand l’utiliser.",
       "workspaceChanged": "Cet espace de travail n’est plus disponible. Il a été supprimé, son URL a changé ou votre accès a été retiré.",
       "workspaceCreationUnavailable": "Impossible de créer de nouveaux espaces de travail ici.",
@@ -3189,7 +3189,7 @@
       "create": "Créer avec les ID exportés",
       "failed": "Les enregistrements n’ont pas pu être importés. Vérifiez le fichier et les autorisations.",
       "fileHint": "Choisissez un export JSON Customermates pour cette liste.",
-      "mode": "Mode d’importation",
+      "mode": "Mode d’import",
       "ready": "{count, plural, one {# enregistrement} other {# enregistrements}} et {links, plural, one {# lien} other {# liens}} sont prêts à être importés.",
       "schemaMismatch": "La structure de la liste a changé depuis l’export.",
       "submit": "Importer des enregistrements",
@@ -3275,7 +3275,7 @@
         "preview": "Vérifier l’aperçu",
         "result": "Importer les lignes"
       },
-      "stepsLabel": "Étapes de l’importation",
+      "stepsLabel": "Étapes de l’import",
       "update": "Enregistrements existants",
       "updated": "{count, plural, one {# enregistrement mis à jour} other {# enregistrements mis à jour}}",
       "warned": "{count, plural, one {# ligne importée avec un avertissement d’adresse} other {# lignes importées avec des avertissements d’adresse}}"
@@ -3416,7 +3416,7 @@
       "createWithAiDescription": "Ouvrez un chat avec Mate avec cette vue comme contexte, puis décrivez ce que vous souhaitez voir.",
       "delete": "Supprimer la vue",
       "duplicate": "Dupliquer comme nouvelle vue",
-      "duplicateName": "{name} copie",
+      "duplicateName": "{name} (copie)",
       "editTitle": "Modifier la vue",
       "linkCopied": "Lien copié",
       "menu": "Actions de la vue",
@@ -3570,9 +3570,9 @@
   "EmailVerification": {
     "dialogBody": "Nous envoyons un code à 6 chiffres à {email}. Saisissez-le ci-dessous.",
     "dialogTitle": "Confirmez votre adresse e-mail",
-    "notVerified": "Adresse e-mail non vérifiée",
-    "verified": "Adresse e-mail vérifiée",
-    "verify": "Vérifier l’adresse e-mail"
+    "notVerified": "Adresse e-mail non confirmée",
+    "verified": "Adresse e-mail confirmée",
+    "verify": "Confirmer l’adresse e-mail"
   },
   "EntityChannels": {
     "addChannel": {
@@ -4188,7 +4188,7 @@
       "rejoin": "Pour revenir, cette personne peut redemander à rejoindre l’espace de travail avec un lien d’invitation. Un administrateur doit approuver la demande."
     },
     "ownHint": "Pour quitter cet espace de travail, utilisez « Quitter l’espace de travail » dans <generalLink>Général</generalLink>.",
-    "pendingDescription": "{name} attend une approbation. Le retirer refuse la demande.",
+    "pendingDescription": "{name} attend une approbation. Retirer cette personne refuse sa demande.",
     "removed": "Membre retiré de l’espace de travail"
   },
   "MessagingUpsell": {
@@ -4468,10 +4468,10 @@
       },
       "connector": {
         "chatgptDescription": "Dans l’application de bureau ChatGPT, ajoutez Customermates comme serveur MCP Streamable HTTP. L’authentification utilise OAuth.",
-        "chatgptSteps": "Ouvrez Paramètres → Serveurs MCP → Ajouter un serveur, choisissez Streamable HTTP et collez l’URL. Enregistrez, redémarrez l’application, puis sélectionnez Authentifier à côté de Customermates. Connectez-vous et autorisez l’accès.",
+        "chatgptSteps": "Ouvrez Paramètres → Serveurs MCP → Ajouter un serveur, choisissez Streamable HTTP et collez l’URL. Enregistrez, redémarrez l’application, puis sélectionnez Authentifier à côté de Customermates. Connectez-vous et approuvez l’accès.",
         "chatgptTitle": "Ajouter Customermates comme serveur MCP",
         "claudeButton": "Ajouter à Claude",
-        "claudeDescription": "Ouvrez la boîte de dialogue préremplie de Claude pour les connecteurs personnalisés, puis connectez-vous à Customermates et autorisez l’accès.",
+        "claudeDescription": "Ouvrez la boîte de dialogue préremplie de Claude pour les connecteurs personnalisés, puis connectez-vous à Customermates et approuvez l’accès.",
         "claudeTitle": "Connecter votre compte Claude",
         "externalNote": "Cette configuration s’effectue dans un nouvel onglet ou dans votre IA. Customermates ne vérifie pas automatiquement la connexion externe. <guide>Lire le guide de configuration complet</guide>.",
         "urlLabel": "URL du serveur MCP",
@@ -4533,7 +4533,7 @@
         }
       },
       "other": {
-        "description": "Collez cette URL là où votre client ajoute un serveur MCP distant ou un connecteur personnalisé. Une page de connexion s’ouvre et vous y autorisez l’accès.",
+        "description": "Collez cette URL là où votre client ajoute un serveur MCP distant ou un connecteur personnalisé. Une page de connexion s’ouvre et vous y approuvez l’accès.",
         "keyNote": "Votre client demande une clé API plutôt qu’une connexion ? <guide>Le guide MCP</guide> indique l’en-tête à envoyer.",
         "stepsTitle": "Ajouter Customermates comme serveur MCP distant",
         "subtitle": "Tout client capable d’ajouter un serveur MCP distant fonctionne avec cette URL.",
@@ -4792,7 +4792,7 @@
       "ofCap": "{percent}% du plafond mensuel de {cap}"
     },
     "users": {
-      "description": "{active} actifs, {pending} en attente d’autorisation",
+      "description": "{active} actifs, {pending} en attente d’approbation",
       "label": "Utilisateurs"
     },
     "workspaces": {
@@ -5904,7 +5904,7 @@
       "trophy": "Trophée",
       "truck": "Livraison",
       "user": "Personne",
-      "userCheck": "Personne validée",
+      "userCheck": "Personne approuvée",
       "userPlus": "Nouvelle personne",
       "usersRound": "Équipe",
       "utensils": "Restaurant",
@@ -6046,7 +6046,7 @@
     "removePathStep": "Retirer {label} et les étapes suivantes",
     "renameAttribute": "Renommer",
     "renewPublishedSummaries": "Renouveler les synthèses publiées",
-    "renewPublishedSummariesHelp": "Approuver les données modifiées de ces synthèses. Leurs valeurs restent visibles pour les lecteurs qui ne peuvent pas accéder aux données liées.",
+    "renewPublishedSummariesHelp": "Approuvez les données modifiées de ces synthèses. Leurs valeurs restent visibles pour les lecteurs qui ne peuvent pas accéder aux données liées.",
     "required": "Obligatoire",
     "resetDetailLayout": "Rétablir les valeurs par défaut",
     "resetLayout": "Réinitialiser la disposition",
@@ -6336,7 +6336,7 @@
     "triggerRecord": "Enregistrement",
     "triggerThread": "Conversation",
     "usageShare": "{used} de l’usage Mate mensuel",
-    "wikiProposals": "{count, plural, one {# modification de la base de connaissances proposée pour validation} other {# modifications de la base de connaissances proposées pour validation}}"
+    "wikiProposals": "{count, plural, one {# modification de la base de connaissances proposée pour approbation} other {# modifications de la base de connaissances proposées pour approbation}}"
   },
   "RoutineModal": {
     "at": "à",
@@ -6785,7 +6785,7 @@
     "createsLead": "Listes, champs, étapes, vues et widgets de tableau de bord, sous la forme du plan que votre agent propose. Vous pouvez renommer ou retirer chaque élément.",
     "createsTitle": "Ce que l’agent crée",
     "ctaAction": "Lancez votre {name} dès aujourd’hui",
-    "ctaDescription": "Démarrez un essai gratuit, collez le prompt et validez le plan.",
+    "ctaDescription": "Démarrez un essai gratuit, collez le prompt et approuvez le plan.",
     "ctaPricing": "Voir les tarifs",
     "demoLink": "Ouvrir la démo en direct",
     "families": {
@@ -6806,13 +6806,13 @@
     "filterAll": "Tous",
     "filterLabel": "Filtrer par domaine",
     "hubCtaAction": "Vous ne savez pas quel modèle choisir ?",
-    "hubCtaDescription": "Démarrez un essai gratuit, connectez votre agent et décrivez votre activité. Il propose une configuration, et vous la validez avant que quoi que ce soit soit écrit.",
+    "hubCtaDescription": "Démarrez un essai gratuit, connectez votre agent et décrivez votre activité. Il propose une configuration, et vous l’approuvez avant que quoi que ce soit soit écrit.",
     "hubEyebrow": "Modèles CRM gratuits pour agents IA",
-    "hubLede": "Des configurations prêtes à l’emploi pour votre métier. Copiez-en une dans Claude, ChatGPT ou Codex : il construit vos listes, étapes et relances pour que vous les validiez.",
+    "hubLede": "Des configurations prêtes à l’emploi pour votre métier. Copiez-en une dans Claude, ChatGPT ou Codex : il construit vos listes, étapes et relances pour que vous les approuviez.",
     "hubMetaDescription": "Modèles CRM prêts à l’emploi : fichier client, pipeline commercial et plus. Copiez-en un dans Claude, ChatGPT ou Codex, il construit listes et relances.",
     "hubMetaTitle": "Modèles CRM gratuits pour agents IA",
     "hubSteps": {
-      "approve": "Validez le plan",
+      "approve": "Approuvez le plan",
       "paste": "Collez-le dans votre agent",
       "pick": "Choisissez un modèle"
     },
@@ -6826,10 +6826,10 @@
     "pairedBody": "Ce modèle accompagne notre page {name}.",
     "pairedLink": "En savoir plus : {name}",
     "pairedTitle": "Un élément d’une solution plus large",
-    "promptLead": "Un prompt pour Claude, ChatGPT ou Codex. Il crée les listes, les vues, le tableau de bord et les enregistrements pour toute votre équipe, puis les remplit depuis vos e-mails et LinkedIn connectés une fois que vous avez validé.",
+    "promptLead": "Un prompt pour Claude, ChatGPT ou Codex. Il crée les listes, les vues, le tableau de bord et les enregistrements pour toute votre équipe, puis les remplit depuis vos e-mails et LinkedIn connectés une fois que vous avez approuvé.",
     "promptOwnInstance": "Vous hébergez votre propre instance ? Le même prompt y fonctionne aussi.",
     "promptTitle": "Le prompt",
-    "proofLead": "Copiez cette configuration dans votre agent IA : il la construit dans votre CRM pour que vous la validiez.",
+    "proofLead": "Copiez cette configuration dans votre agent IA : il la construit dans votre CRM pour que vous l’approuviez.",
     "proofOpen": "Ouvrir le modèle",
     "proofSetsUp": "Met en place",
     "proofTitle": "Partir d’un modèle prêt à l’emploi",
@@ -6853,7 +6853,7 @@
     "step2Body": "Copiez le prompt ci-dessous dans Claude, ChatGPT ou Codex, connecté à votre espace de travail. Il lit d’abord votre espace de travail ainsi que vos e-mails et LinkedIn connectés, puis propose la configuration en termes simples.",
     "step2Title": "Collez le prompt dans votre agent IA",
     "step3Body": "Rien n’est écrit tant que vous n’avez pas dit oui. L’agent vous montre les contacts trouvés avant de les ajouter, ne crée aucun enregistrement d’exemple, n’envoie rien et vous dit à la fin ce qui existe.",
-    "step3Title": "Validez le plan",
+    "step3Title": "Approuvez le plan",
     "stepsTitle": "Comment ça marche",
     "switchKit": {
       "checked": "Étapes d’export vérifiées le {date}.",
@@ -7116,8 +7116,8 @@
     "retiredLink": "Les adresses e-mail se confirment désormais avec un code et non plus avec un lien. Demandez un nouveau code et saisissez-le ici.",
     "retiredLinkSignedOut": "Les adresses e-mail se confirment désormais avec un code et non plus avec un lien. Connectez-vous, puis saisissez le code que nous vous envoyons.",
     "signedOutBody": "Connectez-vous à votre compte pour recevoir un nouveau code de confirmation.",
-    "subtitle": "Vérifiez votre adresse e-mail pour continuer.",
-    "title": "Vérification de l’adresse e-mail"
+    "subtitle": "Confirmez votre adresse e-mail pour continuer.",
+    "title": "Confirmation de l’adresse e-mail"
   },
   "WebhookDeliveriesCard": {
     "emptyBody": "Les tentatives de livraison apparaîtront ici dès qu’un webhook sera déclenché.",
@@ -7238,7 +7238,7 @@
       "current": "Actuelle",
       "deleteNotice": "En l’approuvant, vous supprimez définitivement cette page.",
       "description": "Modifications suggérées par Mate pendant l’exécution des automatisations. La base de connaissances ne change que lorsque vous en approuvez une.",
-      "empty": "Aucune proposition n’attend de validation.",
+      "empty": "Aucune proposition n’attend d’approbation.",
       "entry": "Propositions",
       "fromRoutine": "Depuis {routine}",
       "fromRoutineDeleted": "Depuis une automatisation supprimée",
@@ -7247,9 +7247,9 @@
       "notYetCreated": "Cette page n’existe pas encore.",
       "pageMissing": "Cette page n’existe plus.",
       "proposed": "Proposée",
-      "reject": "Rejeter",
-      "rejected": "Proposition rejetée",
-      "stale": "Cette page a changé après la proposition de Mate. Rejetez-la ou demandez à Mate de proposer à nouveau la modification.",
+      "reject": "Refuser",
+      "rejected": "Proposition refusée",
+      "stale": "Cette page a changé après la proposition de Mate. Refusez-la ou demandez à Mate de proposer à nouveau la modification.",
       "staleShort": "Page modifiée",
       "title": "Propositions"
     },
@@ -7429,7 +7429,7 @@
       "logoLabel": "Logo",
       "logoTooLarge": "L’image dépasse 512 Ko.",
       "logoUnsupported": "Choisissez une image PNG, JPEG ou WebP.",
-      "logoUpload": "Importer un logo",
+      "logoUpload": "Téléverser un logo",
       "saved": "Image de marque enregistrée",
       "title": "Image de marque"
     },
