@@ -28,6 +28,7 @@ import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdow
 import { FOCUS_EDGE_CLASS, FOCUS_OPENER_CLASS } from "@/components/ui/focus-line";
 import { IconButton } from "@/components/ui/icon-button";
 import { ItemActions, ItemActionsTrigger, ITEM_ACTIONS_TRIGGER_CLASS } from "@/components/ui/item-actions";
+import { lateFocus } from "@/components/ui/late-focus";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { cn } from "@/core/utils/cn";
@@ -140,9 +141,10 @@ const RecordFileRow = observer(function RecordFileRow({
                 label={t("RecordModel.fileNameLabel")}
                 name={file.name}
                 onDone={(value) => {
+                  const moveFocus = lateFocus();
                   setEditing(false);
                   if (value !== null) onRename(value);
-                  requestAnimationFrame(() => nameButton.current?.focus());
+                  moveFocus(() => nameButton.current);
                 }}
               />
             ) : file ? (

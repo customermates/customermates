@@ -48,6 +48,7 @@ import { useDataViewItemLayout } from "@/components/data-view/data-view-item-lay
 import { recordDisplayName } from "@/features/records/record-display-name";
 import { cn } from "@/core/utils/cn";
 import { ITEM_REVEAL_CLASS } from "@/components/ui/item-actions";
+import { focusLost } from "@/components/ui/late-focus";
 import { CLICK_ACTION_VALUE_TYPES } from "@/features/records/record-model-validation";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { actionData } from "@/core/utils/action-data";
@@ -601,7 +602,11 @@ const InPlaceField = observer(function InPlaceField({
             restoreFocus.current =
               !activateNext && (focus === document.body || Boolean(focus && anchor.current?.contains(focus)));
             setEditing(false);
-            if (activateNext) requestAnimationFrame(activateNext);
+            if (activateNext) {
+              requestAnimationFrame(() => {
+                if (focusLost()) activateNext();
+              });
+            }
           }}
         />
       </span>

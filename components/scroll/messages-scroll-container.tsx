@@ -6,6 +6,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 
 import { Button } from "@/components/ui/button";
 import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
+import { focusLost } from "@/components/ui/late-focus";
 import { cn } from "@/core/utils/cn";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 
@@ -125,7 +126,7 @@ export function MessagesScrollContainer({
           setIsAwayFromLatest(!isNearBottom);
           topReachInFlight.current = false;
           setIsLoadingOlder(false);
-          if (restoreRegionFocus && !loadOlderButtonRef.current) el.focus({ preventScroll: true });
+          if (restoreRegionFocus && !loadOlderButtonRef.current && focusLost()) el.focus({ preventScroll: true });
         });
       })
       .catch(reportApplicationError);

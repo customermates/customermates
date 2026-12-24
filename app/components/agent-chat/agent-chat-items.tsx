@@ -25,9 +25,10 @@ import { MessageResponse } from "@/components/ai-elements/message";
 import { agentMessageComponents, agentMessageRehypePlugins } from "./agent-message-links";
 import { cn } from "@/core/utils/cn";
 import { ITEM_REVEAL_CLASS, ITEM_REVEAL_GROUP_CLASS } from "@/components/ui/item-actions";
+import { lateFocus } from "@/components/ui/late-focus";
 import { dataViewNavigationHref } from "@/core/data-view/data-view-links";
 import { DataViewProposalSchema, type DataViewProposal } from "@/core/data-view/data-view-proposal.schema";
-import { ActionTooltip, ItemTime, TypingDots, chatUiCopy, focusAgentComposer } from "./chat-ui";
+import { ActionTooltip, ItemTime, TypingDots, agentComposerElement, chatUiCopy, focusAgentComposer } from "./chat-ui";
 import { AgentComposerContexts } from "./agent-composer-contexts";
 
 export const AgentChatItemView = observer(function AgentChatItemView({
@@ -47,8 +48,9 @@ export const AgentChatItemView = observer(function AgentChatItemView({
     approval: Extract<AgentChatItem, { kind: "approval" }>,
     decision: "approve" | "reject",
   ) => {
+    const moveFocus = lateFocus();
     await store.respondToApproval(approval, decision);
-    if (approval.submittedDecision || approval.resolution) focusAgentComposer(uiTargets);
+    if (approval.submittedDecision || approval.resolution) moveFocus(() => agentComposerElement(uiTargets));
   };
 
   if (item.kind === "user") {
