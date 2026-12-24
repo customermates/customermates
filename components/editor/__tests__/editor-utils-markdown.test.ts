@@ -360,6 +360,33 @@ describe("task list markdown", () => {
     expect(roundTrip(once)).toBe(once);
   });
 
+  it.each([
+    ["at the end", "- [x] one\n\n- [ ] "],
+    ["between two others", "- [x] one\n\n- [x] \n\n- [ ] two"],
+    ["on its own", "- [ ] "],
+  ])("keeps every checkbox when an item %s is empty", (_place, markdown) => {
+    expect(topLevelTypes(markdown)).toEqual(["taskList"]);
+    expect(roundTrip(markdown)).toBe(markdown);
+  });
+
+  it("leaves brackets somebody typed into a bullet list as text", () => {
+    expect(topLevelTypes("- \\[ \\]")).toEqual(["bulletList"]);
+    expect(roundTrip("- \\[ \\]")).toBe("- \\[ \\]");
+  });
+
+  it.each([
+    ["numbered", "1. [x]\n2. [ ]\n3. [X]", "[x] [ ] [X]"],
+    ["mixed with a bullet", "- bullet\n- [x]", "bullet [x]"],
+    ["followed by a bullet list", "- [x] \n\n- bullet", "[x] bullet"],
+    ["holding another list", "- [ ]\n  - one\n  - two", "[ ] one two"],
+  ])("keeps a checkbox without words as text where the list cannot be a check list: %s", (_list, markdown, words) => {
+    const saved = roundTrip(markdown);
+
+    expect(flatten(parseMarkdownToJSON(markdown) as never)).toBe(words);
+    expect(flatten(parseMarkdownToJSON(saved) as never)).toBe(words);
+    expect(roundTrip(saved)).toBe(saved);
+  });
+
   it("keeps every word when one list mixes a bullet with a checkbox", () => {
     const doc = parseMarkdownToJSON("- bullet\n- [x] task") as { content: Array<{ type: string }> };
 

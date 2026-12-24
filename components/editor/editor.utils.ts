@@ -95,6 +95,18 @@ function normalizeCheckboxItem(tokens: MdToken[], item: ListItemSpan, converted:
   }
 }
 
+function keepBlankAfterEmptyCheckbox(state: MdState) {
+  for (const span of collectListSpans(state.tokens)) {
+    const items = span.items.map((item) => {
+      const text = state.tokens[item.open + 2];
+      return { ...item, text, carriesCheckbox: /^\[[ xX]\]( |$)/.test(text.content) };
+    });
+    if (!isRepresentableTaskList(state.tokens, { ...span, items })) continue;
+
+    for (const { text } of items) if (text.content.length === 3) text.content += " ";
+  }
+}
+
 function rewriteTaskListTokens(state: MdState) {
   for (const span of collectListSpans(state.tokens)) {
     const converted = isRepresentableTaskList(state.tokens, span);
@@ -139,6 +151,7 @@ function wrapTableCellContentInParagraphs(state: MdState) {
 
 function createMarkdownParser() {
   const md = markdownit({ html: false }).use(taskListsPlugin);
+  md.core.ruler.before("github-task-lists", "keep_blank_after_empty_checkbox", keepBlankAfterEmptyCheckbox);
   md.core.ruler.push("rewrite_task_list_tokens", rewriteTaskListTokens);
   md.core.ruler.push("wrap_table_cell_content", wrapTableCellContentInParagraphs);
 
