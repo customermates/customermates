@@ -1,10 +1,8 @@
-import { join, relative } from "node:path";
-
 import postcss, { type Rule } from "postcss";
 import { describe, expect, it } from "vitest";
 
 import { UI_DIRECTORIES } from "./scan-directories";
-import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, readSourceText, walkFiles } from "./walk";
+import { REPO_SCAN_TIMEOUT_MS, isTestPath, readSourceText, repoFiles } from "./walk";
 
 const MARKS = "components/ui/focus-line.ts";
 const STYLE_SHEET = "styles/globals.css";
@@ -17,11 +15,9 @@ const LINE_AT_REST = /(?<![\w:-])outline-hidden(?![\w-])/g;
 type Source = { file: string; text: string };
 
 function appSources(): Source[] {
-  return UI_DIRECTORIES.flatMap((directory) =>
-    walkFiles(join(REPO_ROOT, directory), (path) => /\.tsx?$/.test(path) && !path.includes("__tests__")),
-  )
-    .map((path) => ({ file: relative(REPO_ROOT, path), text: readSourceText(path) }))
-    .filter(({ file }) => file !== MARKS && !PUBLIC_PAGES.some((page) => file.startsWith(page)));
+  return repoFiles(UI_DIRECTORIES, /\.tsx?$/)
+    .filter((file) => file !== MARKS && !isTestPath(file) && !PUBLIC_PAGES.some((page) => file.startsWith(page)))
+    .map((file) => ({ file, text: readSourceText(file) }));
 }
 
 function classesMatching(pattern: RegExp, sources = appSources()) {
@@ -76,7 +72,7 @@ describe("one always sees where the keyboard is", () => {
   });
 
   it("draws a line wherever the style sheet draws a ring, because the contrast mode drops shadows", () => {
-    expect(ringsWithoutLine(readSourceText(join(REPO_ROOT, STYLE_SHEET)))).toEqual([]);
+    expect(ringsWithoutLine(readSourceText(STYLE_SHEET))).toEqual([]);
   });
 
   it("recognizes a ring in the style sheet that has no line", () => {
