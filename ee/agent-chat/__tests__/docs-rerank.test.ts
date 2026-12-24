@@ -1021,7 +1021,7 @@ describe("matching opening instructions in a full classifier pool", () => {
     const [question] = docsRankSpec(candidates, "docs", "Wie erstelle ich einen API-Schlüssel?").questions;
     const evidence = optionEvidence(question.options.s0);
     expect(evidence).toContain(
-      "Öffnen Sie in den Einstellungen API-Schlüssel & Konnektoren und klicken Sie auf Hinzufügen.",
+      "Öffnen Sie in den Einstellungen API-Schlüssel & Konnektoren und klicken Sie auf Neuer API-Schlüssel.",
     );
     expect(evidence).toContain("klicken Sie auf API-Key erstellen");
     expect(evidence.indexOf("Öffnen Sie in den Einstellungen")).toBeLessThan(

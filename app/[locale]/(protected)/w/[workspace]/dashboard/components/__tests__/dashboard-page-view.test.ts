@@ -183,7 +183,7 @@ describe("DashboardPageView", () => {
     const topBar = renderToStaticMarkup(latestTopBar() as ReactElement);
 
     expect(topBar).toContain('aria-label="Dashboard.addCard"');
-    expect(topBar).toMatch(/<span class="hidden [^"]*sm:inline">Dashboard\.addCard<\/span>/);
+    expect(topBar).toMatch(/<span class="[^"]*@max-\[40rem\]\/topbar:hidden">Dashboard\.addCard<\/span>/);
   });
 
   it("offers New list to people who manage the data model of a workspace without lists", () => {
