@@ -16,6 +16,7 @@ vi.mock("next-intl/server", () => ({
 
 const { CommentOnSocialPostInteractor } = await import("../comment-on-social-post.interactor");
 const { ListManagedCompanyPagesInteractor } = await import("../list-managed-company-pages.interactor");
+const { SocialAccountService } = await import("../social-account.service");
 
 const ACCOUNT_ID = "11111111-1111-4111-8111-111111111111";
 const KEY = "44444444-4444-4444-8444-444444444444";
@@ -44,17 +45,9 @@ function make(provider = "linkedin", status = "ok") {
     saveReceipt: vi.fn().mockResolvedValue(undefined),
   };
 
-  const interactor = new CommentOnSocialPostInteractor(
-    accountRepo as never,
-    messagingService as never,
-    entitlements as never,
-    records as never,
-  );
-  const pages = new ListManagedCompanyPagesInteractor(
-    accountRepo as never,
-    messagingService as never,
-    entitlements as never,
-  );
+  const accounts = new SocialAccountService(accountRepo as never, entitlements);
+  const interactor = new CommentOnSocialPostInteractor(accounts, messagingService as never, records as never);
+  const pages = new ListManagedCompanyPagesInteractor(accounts, messagingService as never);
 
   return { interactor, pages, messagingService, records };
 }

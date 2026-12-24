@@ -14,6 +14,7 @@ vi.mock("next-intl/server", () => ({
 }));
 
 const { ListSocialPostsInteractor } = await import("../list-social-posts.interactor");
+const { SocialAccountService } = await import("../social-account.service");
 
 const ACCOUNT_ID = "11111111-1111-4111-8111-111111111111";
 
@@ -33,9 +34,8 @@ function make() {
   const entitlements = { require: vi.fn().mockResolvedValue(null) };
 
   const interactor = new ListSocialPostsInteractor(
-    accountRepo as never,
+    new SocialAccountService(accountRepo as never, entitlements),
     messagingService as never,
-    entitlements as never,
   );
 
   return { interactor, messagingService };

@@ -1,10 +1,9 @@
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { fail } from "@/core/validation/interactor-failure-server";
 import type { Data, Validated } from "@/core/validation/validation.utils";
-import type { EntitlementService } from "@/ee/subscription/entitlement.service";
 
 import type { MessagingService } from "../messaging.service";
-import type { FindUsableAccountRepo } from "../persistence/find-usable-account.repo";
+import type { SocialAccountService } from "./social-account.service";
 import type { LinkedinCompanyPageList } from "./social-posts.schema";
 
 import { z } from "zod";
@@ -16,7 +15,6 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { accountNeedsReconnect } from "../account-health";
-import { isSocialProvider } from "../provider";
 import { retryAfterPhrase } from "../retry-after.server";
 import { LinkedinCompanyPageListSchema } from "./social-posts.schema";
 
@@ -47,9 +45,8 @@ export class ListManagedCompanyPagesInteractor extends AuthenticatedInteractor<
   LinkedinCompanyPageList
 > {
   constructor(
-    private accountRepo: FindUsableAccountRepo,
+    private accounts: Pick<SocialAccountService, "usableAccount">,
     private messagingService: MessagingService,
-    private entitlements: EntitlementService,
   ) {
     super();
   }
@@ -57,13 +54,13 @@ export class ListManagedCompanyPagesInteractor extends AuthenticatedInteractor<
   @Validate(ListManagedCompanyPagesSchema)
   @ValidateOutput(LinkedinCompanyPageListSchema)
   async invoke(data: ListManagedCompanyPagesData): Validated<LinkedinCompanyPageList> {
-    const denied = await this.entitlements.require("messaging");
-    if (denied) return denied;
+    const usable = await this.accounts.usableAccount(
+      data.connectedAccountId,
+      CustomErrorCode.socialActionRequiresSocialAccount,
+    );
+    if (!usable.ok) return usable;
+    const account = usable.data;
 
-    const account = await this.accountRepo.findUsableAccountByIdOrThrow(data.connectedAccountId);
-
-    if (!isSocialProvider(account.provider))
-      return fail(CustomErrorCode.socialActionRequiresSocialAccount, [], { provider: account.provider });
     if (accountNeedsReconnect(account)) return fail(CustomErrorCode.unipileDisconnectedAccount, []);
     if (account.provider !== MessagingProvider.linkedin)
       return fail(CustomErrorCode.linkedinProductRequiresLinkedin, ["profileType"]);

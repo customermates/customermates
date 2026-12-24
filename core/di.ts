@@ -410,6 +410,7 @@ import { ListSocialCommentReactionsInteractor } from "@/ee/messaging/posts/list-
 import { ListSocialPostCommentsInteractor } from "@/ee/messaging/posts/list-social-post-comments.interactor";
 import { ListSocialPostReactionsInteractor } from "@/ee/messaging/posts/list-social-post-reactions.interactor";
 import { ListSocialPostsInteractor } from "@/ee/messaging/posts/list-social-posts.interactor";
+import { SocialAccountService } from "@/ee/messaging/posts/social-account.service";
 import { LinkedinBrowseSalesListInteractor } from "@/ee/messaging/sales-navigator/linkedin-browse-sales-list.interactor";
 import { LinkedinListSalesListsInteractor } from "@/ee/messaging/sales-navigator/linkedin-list-sales-lists.interactor";
 import { LinkedinListSalesSearchParametersInteractor } from "@/ee/messaging/sales-navigator/linkedin-list-sales-search-parameters.interactor";
@@ -2367,26 +2368,28 @@ export const getUpdateThreadInteractor = () =>
 
 export const getUpdateThreadStateInteractor = () => new UpdateThreadStateInteractor(getUpdateThreadInteractor());
 
+const getSocialAccountService = () => new SocialAccountService(getConnectedAccountRepo(), getEntitlementService());
+
 export const getListSocialPostsInteractor = () =>
-  new ListSocialPostsInteractor(getConnectedAccountRepo(), getMessagingService(), getEntitlementService());
+  new ListSocialPostsInteractor(getSocialAccountService(), getMessagingService());
 
 export const getGetSocialPostInteractor = () =>
-  new GetSocialPostInteractor(getConnectedAccountRepo(), getMessagingService(), getEntitlementService());
+  new GetSocialPostInteractor(getSocialAccountService(), getMessagingService());
 
 export const getListSocialPostCommentsInteractor = () =>
-  new ListSocialPostCommentsInteractor(getConnectedAccountRepo(), getMessagingService(), getEntitlementService());
+  new ListSocialPostCommentsInteractor(getSocialAccountService(), getMessagingService());
 
 export const getListSocialCommentReactionsInteractor = () =>
-  new ListSocialCommentReactionsInteractor(getConnectedAccountRepo(), getMessagingService(), getEntitlementService());
+  new ListSocialCommentReactionsInteractor(getSocialAccountService(), getMessagingService());
 
 export const getListSocialPostReactionsInteractor = () =>
-  new ListSocialPostReactionsInteractor(getConnectedAccountRepo(), getMessagingService(), getEntitlementService());
+  new ListSocialPostReactionsInteractor(getSocialAccountService(), getMessagingService());
 
 export const getGetSocialProfileInteractor = () =>
-  new GetSocialProfileInteractor(getConnectedAccountRepo(), getMessagingService(), getEntitlementService());
+  new GetSocialProfileInteractor(getSocialAccountService(), getMessagingService());
 
 export const getListManagedCompanyPagesInteractor = () =>
-  new ListManagedCompanyPagesInteractor(getConnectedAccountRepo(), getMessagingService(), getEntitlementService());
+  new ListManagedCompanyPagesInteractor(getSocialAccountService(), getMessagingService());
 
 const getSalesNavigatorAccountService = () =>
   new SalesNavigatorAccountService(getConnectedAccountRepo(), getEntitlementService());
@@ -2413,33 +2416,27 @@ export const getLinkedinListSalesSearchParametersInteractor = () =>
   new LinkedinListSalesSearchParametersInteractor(getSalesNavigatorAccountService(), getMessagingService());
 
 export const getListRelationRequestsInteractor = () =>
-  new ListRelationRequestsInteractor(getConnectedAccountRepo(), getMessagingService(), getEntitlementService());
+  new ListRelationRequestsInteractor(getSocialAccountService(), getMessagingService());
 
 export const getCreateRelationRequestInteractor = () =>
-  new CreateRelationRequestInteractor(getConnectedAccountRepo(), getMessagingService(), getEntitlementService());
+  new CreateRelationRequestInteractor(getSocialAccountService(), getMessagingService());
 export const getPublishSocialPostInteractor = () =>
   new PublishSocialPostInteractor(
-    getConnectedAccountRepo(),
+    getSocialAccountService(),
     getMessagingService(),
-    getEntitlementService(),
     getRecordRepo(),
     getRecordFileAccessService(),
     getFileStorageDriver,
   );
 
 export const getCommentOnSocialPostInteractor = () =>
-  new CommentOnSocialPostInteractor(
-    getConnectedAccountRepo(),
-    getMessagingService(),
-    getEntitlementService(),
-    getRecordRepo(),
-  );
+  new CommentOnSocialPostInteractor(getSocialAccountService(), getMessagingService(), getRecordRepo());
 
 export const getAcceptRelationRequestInteractor = () =>
-  new AcceptRelationRequestInteractor(getConnectedAccountRepo(), getMessagingService(), getEntitlementService());
+  new AcceptRelationRequestInteractor(getSocialAccountService(), getMessagingService());
 
 export const getCancelRelationRequestInteractor = () =>
-  new CancelRelationRequestInteractor(getConnectedAccountRepo(), getMessagingService(), getEntitlementService());
+  new CancelRelationRequestInteractor(getSocialAccountService(), getMessagingService());
 
 export const getSearchRecordsInteractor = () => new SearchRecordsInteractor(getRecordRepo(), getRecordAccessPolicy());
 export const getResolveRecordSearchInteractor = () =>
