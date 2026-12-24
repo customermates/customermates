@@ -28,6 +28,7 @@ const t = (key: string, values: Record<string, string> = {}) =>
       "RecordModel.valueSource.savedOnRequest": "Saved on request",
       "RecordModel.valueSource.savedWhenChanged": "Saved when {field} changes",
       "RecordModel.valueSource.savedWhenChangedTo": "Saved when {field} changes to {value}",
+      "RecordModel.valueSource.savedWhenLinked": "Saved when a linked record is chosen",
     }[key] ?? key,
   );
 const format = {
@@ -88,6 +89,17 @@ describe("record value source line", () => {
       id: id("lineItem.pricingMode"),
       label: "Pricing",
       typeId: id("lineItem"),
+    });
+  });
+
+  it("shows that a snapshot is saved with the record it reads", () => {
+    const field = fieldOf("lineItem.savedPrice");
+    if (field.behavior.kind !== "snapshot") throw new Error("The saved price is a snapshot");
+    const linked = { ...field, behavior: { ...field.behavior, capture: "whenLinked" as const } };
+    expect(source(linked)).toEqual({
+      kind: "saved",
+      segments: ["Saved when a linked record is chosen"],
+      lookup: null,
     });
   });
 

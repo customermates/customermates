@@ -362,6 +362,8 @@ export const ExpressionBudgetSchema = z.unknown().superRefine((input, ctx) => {
 });
 export const CalculationExpressionSchema = ExpressionBudgetSchema.pipe(CalculationExpressionShapeSchema);
 
+export const SnapshotCaptureSchema = z.enum(["create", "explicit", "whenChanged", "whenLinked"]);
+
 export const FieldBehaviorSchema = z.discriminatedUnion("kind", [
   z
     .object({
@@ -391,7 +393,7 @@ export const FieldBehaviorSchema = z.discriminatedUnion("kind", [
     .object({
       kind: z.literal("snapshot"),
       expression: CalculationExpressionSchema,
-      capture: z.enum(["create", "explicit", "whenChanged"]),
+      capture: SnapshotCaptureSchema,
       allowManualOverride: z.boolean().optional(),
       triggerFieldId: z.uuid().optional(),
       triggerValue: RecordScalarSchema.optional(),

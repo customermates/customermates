@@ -5532,6 +5532,7 @@
       "missing": {
         "average": "Choisissez la valeur dont faire la moyenne.",
         "input": "Choisissez une valeur de départ.",
+        "linked": "Utilisez une valeur d’un enregistrement lié ou choisissez un autre mode de mise à jour.",
         "max": "Choisissez la valeur dont prendre la plus grande.",
         "min": "Choisissez la valeur dont prendre la plus petite.",
         "mismatch": "Ces valeurs ne vont pas ensemble.",
@@ -5576,6 +5577,7 @@
         "savedOnRequest": "La valeur est enregistrée sur demande.",
         "savedWhenChanged": "La valeur est enregistrée quand {field} change.",
         "savedWhenChangedTo": "La valeur est enregistrée quand {field} passe à {value}.",
+        "savedWhenLinked": "La valeur est enregistrée quand un enregistrement lié est choisi et reste jusqu’au choix d’un autre.",
         "sum": "{field} additionne {value} de tous les {list} liés.",
         "throughList": "{list} de {via}",
         "typeOver": "On peut saisir une autre valeur par-dessus."
@@ -5619,7 +5621,8 @@
         "create": "Enregistré à la création de l’enregistrement",
         "explicit": "Enregistré sur demande",
         "live": "Toujours à jour",
-        "whenChanged": "Enregistré quand un champ change"
+        "whenChanged": "Enregistré quand un champ change",
+        "whenLinked": "Enregistré quand un enregistrement lié est choisi"
       },
       "updates": "Mise à jour"
     },
@@ -6165,7 +6168,8 @@
       "savedOnCreate": "Enregistré à la création de {list}",
       "savedOnRequest": "Enregistré sur demande",
       "savedWhenChanged": "Enregistré quand {field} change",
-      "savedWhenChangedTo": "Enregistré quand {field} passe à {value}"
+      "savedWhenChangedTo": "Enregistré quand {field} passe à {value}",
+      "savedWhenLinked": "Enregistré quand un enregistrement lié est choisi"
     },
     "valueType": "Type de valeur",
     "yes": "Oui"
