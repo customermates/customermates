@@ -12,9 +12,9 @@ import { env } from "@/env";
 
 import { createMcpRoute } from "@/app/api/v1/mcp/mcp-route-utils";
 
-function registerFeatures(server: McpServer, tools: McpTool[]) {
+function registerFeatures(server: McpServer, tools: McpTool[], signedIn: boolean) {
   registerWikiMcpResources(server);
-  registerTemplateMcpFeatures(server, tools);
+  registerTemplateMcpFeatures(server, tools, signedIn);
 }
 
 export const directoryMcpRoute = createMcpRoute(

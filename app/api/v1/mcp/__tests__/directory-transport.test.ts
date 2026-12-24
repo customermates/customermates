@@ -83,16 +83,20 @@ async function rpc(
     }),
   );
   if (response.status !== 200) return { status: response.status, response };
-  const reply = (await response.text())
-    .split("\n")
-    .filter((line) => line.startsWith("data: "))
-    .map((line) => JSON.parse(line.slice(6)) as RpcReply)
-    .at(-1);
+  const text = await response.text();
+  const reply = response.headers.get("content-type")?.includes("application/json")
+    ? (JSON.parse(text) as RpcReply)
+    : text
+        .split("\n")
+        .filter((line) => line.startsWith("data: "))
+        .map((line) => JSON.parse(line.slice(6)) as RpcReply)
+        .at(-1);
   return { status: response.status, reply, response };
 }
 
 async function listedTools(handler: Handler, path: string): Promise<Tool[]> {
-  const { reply } = await rpc(handler, path, requestBody("tools/list", 2));
+  const { reply, response } = await rpc(handler, path, requestBody("tools/list", 2));
+  expect(response.headers.get("content-type")).toBe("application/json");
   return (reply?.result?.tools ?? []) as Tool[];
 }
 

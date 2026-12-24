@@ -111,12 +111,12 @@ function registerTemplatePrompt(server: McpServer) {
   );
 }
 
-function registerTemplateResources(server: McpServer) {
+function registerTemplateResources(server: McpServer, signedIn: boolean) {
   server.registerResource(
     MCP_TEMPLATE_RESOURCE_INFO.name,
     new ResourceTemplate(MCP_TEMPLATE_RESOURCE_INFO.uriTemplate, {
       list: async () => {
-        const locale = await workspaceLocale();
+        const locale = signedIn ? await workspaceLocale() : DEFAULT_LOCALE;
         return {
           resources: listOfferedTemplates({ locale, deployment: templateDeployment() }).map((listing) => ({
             uri: `templates://${listing.slug}`,
@@ -149,9 +149,9 @@ function registerTemplateResources(server: McpServer) {
   );
 }
 
-export function registerTemplateMcpFeatures(server: McpServer, tools: readonly McpTool[]) {
+export function registerTemplateMcpFeatures(server: McpServer, tools: readonly McpTool[], signedIn: boolean) {
   const names = new Set(tools.map((tool) => tool.name));
   if (!names.has("get_workspace_context") || !names.has("discover_record_types")) return;
   registerTemplatePrompt(server);
-  registerTemplateResources(server);
+  registerTemplateResources(server, signedIn);
 }

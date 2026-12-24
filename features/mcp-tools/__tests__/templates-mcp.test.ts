@@ -35,7 +35,7 @@ const NAMED_TOOLS = [{ name: "get_workspace_context" }, { name: "discover_record
 
 async function connect(tools: McpTool[] = NAMED_TOOLS) {
   const server = new McpServer({ name: "test", version: "1" });
-  registerTemplateMcpFeatures(server, tools);
+  registerTemplateMcpFeatures(server, tools, true);
   const client = new Client({ name: "client", version: "1" });
   const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
   await Promise.all([server.connect(serverSide), client.connect(clientSide)]);
@@ -196,7 +196,7 @@ describe("template MCP prompt and resources", () => {
 
   it("registers nothing when the workspace tools are not active", async () => {
     const server = new McpServer({ name: "test", version: "1" });
-    registerTemplateMcpFeatures(server, [{ name: "search" }] as unknown as McpTool[]);
+    registerTemplateMcpFeatures(server, [{ name: "search" }] as unknown as McpTool[], true);
     const client = new Client({ name: "client", version: "1" });
     const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
     await Promise.all([server.connect(serverSide), client.connect(clientSide)]);

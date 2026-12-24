@@ -24,25 +24,29 @@ export class ApiRateLimitService {
     private readonly limits: (companyId: string) => Promise<PlanUsageLimits | null>,
   ) {}
 
-  async admit(companyId: string, now: Date = new Date()): Promise<ApiRateLimitRefusal | null> {
+  async admit(companyId: string, units = 1, now: Date = new Date()): Promise<ApiRateLimitRefusal | null> {
     const limits = await this.limits(companyId);
     if (!limits) return null;
     const minute = windowStart(now, MINUTE_MS);
     const day = windowStart(now, DAY_MS);
-    const counts = await this.repo.incrementWindowsUnscoped(companyId, [
-      { window: "minute", windowStart: minute },
-      { window: "day", windowStart: day },
-    ]);
+    const windows = [
+      { window: "minute" as const, windowStart: minute },
+      { window: "day" as const, windowStart: day },
+    ];
+    const counts = await this.repo.incrementWindowsUnscoped(companyId, windows, units);
     const count = (window: "minute" | "day") => counts.find((entry) => entry.window === window)?.count ?? 0;
-    if (count("minute") === 1) await this.repo.pruneWindowsUnscoped(companyId, new Date(day.getTime() - DAY_MS));
-    if (count("day") > limits.apiRequestsPerDay) {
+    if (count("minute") === units) await this.repo.pruneWindowsUnscoped(companyId, new Date(day.getTime() - DAY_MS));
+    const overDay = count("day") > limits.apiRequestsPerDay;
+    const overMinute = count("minute") > limits.apiRequestsPerMinute;
+    if (units > 1 && (overDay || overMinute)) await this.repo.incrementWindowsUnscoped(companyId, windows, 1 - units);
+    if (overDay) {
       return {
         window: "day",
         limit: limits.apiRequestsPerDay,
         retryAfterSeconds: Math.max(1, Math.ceil((day.getTime() + DAY_MS - now.getTime()) / 1000)),
       };
     }
-    if (count("minute") > limits.apiRequestsPerMinute) {
+    if (overMinute) {
       return {
         window: "minute",
         limit: limits.apiRequestsPerMinute,

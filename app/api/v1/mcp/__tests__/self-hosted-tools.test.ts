@@ -83,11 +83,13 @@ async function rpc(handler: (request: Request) => Promise<Response>, body: Recor
       body: JSON.stringify(body),
     }),
   );
+  type RpcReply = { result?: Record<string, unknown>; error?: { message: string } };
   const text = await response.text();
+  if (response.headers.get("content-type")?.includes("application/json")) return JSON.parse(text) as RpcReply;
   return text
     .split("\n")
     .filter((line) => line.startsWith("data: "))
-    .map((line) => JSON.parse(line.slice(6)) as { result?: Record<string, unknown>; error?: { message: string } })
+    .map((line) => JSON.parse(line.slice(6)) as RpcReply)
     .at(-1);
 }
 

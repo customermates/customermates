@@ -40,7 +40,9 @@ const apiKeys = vi.hoisted(() => ({
   firstCall: vi.fn((): Promise<unknown> => Promise.resolve({ ok: true, data: { recorded: true } })),
 }));
 
-const requestLimit = vi.hoisted(() => ({ exemptCurrentRequestFromIntegrationLimit: vi.fn(() => Promise.resolve()) }));
+const requestLimit = vi.hoisted(() => ({
+  countCurrentRequestTowardIntegrationLimitAs: vi.fn((_units: number) => Promise.resolve()),
+}));
 const access = vi.hoisted(() => ({
   resolve: vi.fn(),
   defaultWorkspace: vi.fn(),
@@ -67,7 +69,7 @@ import { currentMcpWorkspace } from "@/features/auth/mcp-workspace-context";
 
 import {
   ACCOUNT_TOOL_CALLS_PER_MINUTE,
-  ANONYMOUS_DISCOVERY_REQUESTS_PER_MINUTE,
+  ANONYMOUS_DISCOVERY_MESSAGES_PER_MINUTE,
   createMcpRoute,
   readMcpToolCall,
 } from "../mcp-route-utils";
@@ -326,19 +328,17 @@ describe("public MCP execution boundary", () => {
 
   it("counts only tool calls toward the Free plan request limit", async () => {
     const handler = createMcpRoute({ test: [expectedFailureTool] });
-    requestLimit.exemptCurrentRequestFromIntegrationLimit.mockClear();
 
     await rpc(handler, requestBody("initialize", 1));
-    expect(requestLimit.exemptCurrentRequestFromIntegrationLimit).toHaveBeenCalledOnce();
+    expect(requestLimit.countCurrentRequestTowardIntegrationLimitAs).toHaveBeenLastCalledWith(0);
 
-    requestLimit.exemptCurrentRequestFromIntegrationLimit.mockClear();
     await rpc(handler, {
       jsonrpc: "2.0",
       id: 2,
       method: "tools/call",
       params: { name: "expected_failure", arguments: {} },
     });
-    expect(requestLimit.exemptCurrentRequestFromIntegrationLimit).not.toHaveBeenCalled();
+    expect(requestLimit.countCurrentRequestTowardIntegrationLimitAs).toHaveBeenLastCalledWith(1);
   });
 
   it("detects tool calls in single and batched JSON-RPC bodies", async () => {
@@ -386,6 +386,7 @@ describe("public MCP execution boundary", () => {
       calls: [{ name: "query_crm_records", workspace: "acme" }],
       promptWorkspace: null,
       methods: ["tools/call"],
+      invalidJson: false,
     });
     expect(
       await readMcpToolCall(post([call(2, "list_workspaces", {}), call(3, "read_crm_record", { workspace: 7 })])),
@@ -513,6 +514,27 @@ describe("public MCP execution boundary", () => {
       message: expect.stringContaining("no plan yet"),
       pricingUrl: "https://customermates.com/en/pricing",
     });
+  });
+
+  it.each([
+    ["without a credential", { credential: {} }],
+    ["with a credential", {}],
+    ["at a workspace's URL", { workspaceId: WORKSPACE }],
+  ])("answers initialize and tools/list as JSON %s", async (_label, options) => {
+    const handler = createMcpRoute({ test: [expectedFailureTool] });
+
+    for (const method of ["initialize", "tools/list"]) {
+      const { response, data } = await rpc(handler, requestBody(method, 1), undefined, options);
+      expect(response.headers.get("content-type"), method).toBe("application/json");
+      expect(data, method).toHaveProperty("result");
+    }
+  });
+
+  it("keeps the answer to a tool call a stream", async () => {
+    const handler = createMcpRoute({ test: [expectedFailureTool] });
+    const call = { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "expected_failure", arguments: {} } };
+
+    expect((await rpc(handler, call)).response.headers.get("content-type")).toBe("text/event-stream");
   });
 
   it("serves the same MCP server at a workspace's URL to a credential of that workspace", async () => {
@@ -740,7 +762,10 @@ describe("anonymous MCP discovery", () => {
 
   it.each([
     ["a tool call", { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "discoverable", arguments: {} } }],
-    ["a resource list", requestBody("resources/list", 4)],
+    [
+      "a resource read",
+      { jsonrpc: "2.0", id: 4, method: "resources/read", params: { uri: "customermates://wiki/catalog?page=1" } },
+    ],
     ["a prompt read", { jsonrpc: "2.0", id: 5, method: "prompts/get", params: { name: "get-started" } }],
     ["a batch that hides a tool call behind tools/list", [requestBody("tools/list", 6), requestBody("tools/call", 7)]],
   ])("still challenges %s without a credential", async (_label, body) => {
@@ -793,7 +818,7 @@ describe("anonymous MCP discovery", () => {
 
   it("limits discovery per address and leaves other addresses and signed-in clients alone", async () => {
     const handler = createMcpRoute({ test: [discoverableTool] });
-    const ping = (address: string, credential: Record<string, string> = {}) =>
+    const ping = (address: string, credential: Record<string, string> = {}, method = "ping") =>
       handler(
         new Request("http://localhost:4105/api/v1/mcp?toolsets=test", {
           method: "POST",
@@ -803,17 +828,19 @@ describe("anonymous MCP discovery", () => {
             "x-forwarded-for": address,
             ...credential,
           },
-          body: JSON.stringify(requestBody("ping", 1)),
+          body: JSON.stringify(requestBody(method, 1)),
         }),
       );
 
-    for (let request = 0; request < ANONYMOUS_DISCOVERY_REQUESTS_PER_MINUTE; request++)
+    for (let request = 0; request < ANONYMOUS_DISCOVERY_MESSAGES_PER_MINUTE; request++)
       expect((await ping("203.0.113.7")).status, `request ${request + 1}`).toBe(200);
 
     const limited = await ping("203.0.113.7");
     expect(limited.status).toBe(429);
     expect(Number(limited.headers.get("retry-after"))).toBeGreaterThan(0);
     expect(await limited.json()).toMatchObject({ error: "rate_limited" });
+    for (const method of ["prompts/list", "resources/list", "resources/templates/list"])
+      expect((await ping("203.0.113.7", {}, method)).status, method).toBe(429);
 
     expect((await ping("203.0.113.8")).status).toBe(200);
     expect((await ping("203.0.113.7", { "x-api-key": "valid" })).status).toBe(200);

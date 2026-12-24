@@ -13,6 +13,7 @@ import { localE2eEnvironment } from "./local-environment";
 import { createConfiguredList, openConfigure, configureTopBar } from "./configure";
 import { restoreFromTrash } from "./trash";
 import { appPath, companyPath, companyUrlPattern, pagePath, publicPath } from "./app-paths";
+import { expectHydrated } from "./workspace-switching";
 
 test("resizing one stacked metric persists without moving untouched metrics or writing on responsive reloads", async ({
   page,
@@ -216,6 +217,7 @@ test("record names and ordinary rows open the drawer while direct cell editing s
   await page.goto(pagePath(page, `/records/${dealType}?viewMode=card&groupBy=${presetId(companyId, "deal.stage")}`));
   const card = page.locator("[data-item-id]").filter({ hasText: "Drawer test deal" }).first();
   await expect(card).toBeVisible();
+  await expectHydrated(card);
   await card.focus();
   await card.press("Enter");
   await expect(drawer).toBeVisible();

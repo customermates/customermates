@@ -13,9 +13,9 @@ import { createMcpRoute } from "./mcp-route-utils";
 import { registerTemplateMcpFeatures } from "@/features/mcp-tools/templates.mcp-resources";
 import { registerWikiMcpResources } from "@/features/mcp-tools/wiki.mcp-resources";
 
-function registerFeatures(server: McpServer, tools: McpTool[]) {
+function registerFeatures(server: McpServer, tools: McpTool[], signedIn: boolean) {
   registerWikiMcpResources(server);
-  registerTemplateMcpFeatures(server, tools);
+  registerTemplateMcpFeatures(server, tools, signedIn);
 }
 
 export const mcpRoute = createMcpRoute(
