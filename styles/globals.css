@@ -5,7 +5,7 @@
 @import "fumadocs-ui/css/preset.css";
 @import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-openapi/css/preset.css";
-@import "./marketing.css";
+@import "./marketing.css" layer(components);
 
 /* Inter's fallback, sized so a font swap does not reflow text. Liberation Sans and Arimo share
    Arial's glyph widths, so the same overrides fit all three. See app/fonts.ts. */
@@ -1012,44 +1012,6 @@ path:focus {
 
   .text-subdued {
     @apply relative text-muted-foreground;
-  }
-
-  .marketing-container {
-    @apply mx-auto w-full max-w-marketing;
-    padding-inline: var(--marketing-gutter);
-  }
-
-  .marketing-container-wide {
-    max-width: 96rem;
-  }
-
-  @media (width >= 40rem) {
-    .marketing-container {
-      padding-inline: var(--marketing-gutter-lg);
-    }
-  }
-
-  .marketing-section {
-    @apply w-full;
-    padding-block: var(--mk-section-space);
-  }
-
-  .marketing-grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--marketing-column-gap);
-  }
-
-  @media (width >= 40rem) {
-    .marketing-grid {
-      --marketing-column-gap: 1rem;
-    }
-  }
-
-  @media (width >= 64rem) {
-    .marketing-grid {
-      --marketing-column-gap: 1.5rem;
-    }
   }
 
   .marketing-transition {
