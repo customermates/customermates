@@ -156,7 +156,7 @@ describe("homepage visual-system adoption", () => {
     expect(stage).toContain("PRODUCT_STAGE_INTERVAL_MS = 6_000");
     expect(stage).toContain("useHomepageMotion<HTMLDivElement>()");
     expect(stage).toContain("const autoAdvance = shouldAnimate && !stopped && !hovered;");
-    expect(stage).toContain("window.matchMedia?.(LIVE_STAGE_MEDIA)");
+    expect(stage).toContain("const live = liveRequested && embed && liveViewport;");
     expect(solutionStage).toContain("demoBaseUrl={homepageDemoBaseUrl()}");
     expect(stage).toContain('role="tablist"');
     expect(stage).toContain('role="tab"');
@@ -165,8 +165,7 @@ describe("homepage visual-system adoption", () => {
     expect(stage).toContain("inert={index !== activeIndex}");
     expect(stage).toContain("tabIndex={isActive ? 0 : -1}");
     expect(stage).toContain("index === activeIndex || loadedTabs.has(index)");
-    expect(stage).toContain("onFocus={stopOnVisitorFocus}");
-    expect(stage).toContain("if (event.target instanceof HTMLIFrameElement && !hovered) return;");
+    expect(stage).toContain("onFocus={() => setStopped(true)}");
     expect(stage).toContain("onMouseEnter={() => setHovered(true)}");
     expect(stage).toContain("list.scrollTo(");
     expect(stage).not.toContain("scrollIntoView");
@@ -174,13 +173,12 @@ describe("homepage visual-system adoption", () => {
     expect(stage).toContain("autoAdvance && !shouldReduceMotion");
     expect(stage).not.toContain("aria-live");
     expect(stage).toContain("eager={index === 0}");
-    expect(stage).toContain("if (window.matchMedia?.(LIVE_STAGE_MEDIA).matches) setLive(true);");
     expect(stage).not.toContain("mk-glass pointer-events-none absolute");
     expect(stage).toContain("STAGE_MAX_TILT_DEG = 12");
     expect(stage).toContain("STAGE_MIN_SCALE = 0.94");
     expect(stage).toContain("lg:[transform:rotateX(var(--stage-tilt,0deg))_scale(var(--stage-scale,1))]");
     expect(stage).toContain('frame.closest("[data-public-scrollport]") ?? window');
-    expect(stage).not.toMatch(/MousePointerClick|onPointerEnter=\{goLive\}/u);
+    expect(stage).not.toMatch(/onPointerEnter|preconnect/u);
     expect(motionSource).toContain("HOMEPAGE_MOTION_VISIBILITY_AMOUNT = 0.35");
     expect(motionSource).toContain("useInView");
     expect(motionSource).toContain("useReducedMotion");
@@ -302,8 +300,7 @@ describe("homepage visual-system adoption", () => {
     const productWindow = readFileSync(join(REPO_ROOT, "components", "marketing", "product-window.tsx"), "utf8");
 
     expect(stage).toContain("<ProductWindow");
-    expect(stage).toContain("onReady={() => setLiveShown(including(index))}");
-    expect(stage).toContain("live && liveMounted.has(index)");
+    expect(stage).toContain("live && (index === activeIndex || liveShown.has(index))");
     expect(productWindow).not.toContain("data-homepage-window-chrome");
     expect(stage).toContain("LIVE_VIEWPORT = { maxWidth: 1440, minScale: 0.8, minWidth: 1120, ratio: 1.6 }");
     expect(stage).toContain('inbox: "/inbox?threadId=latest"');

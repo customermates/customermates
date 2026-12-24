@@ -397,7 +397,7 @@ export default async function BuildingBlocksPage({ params }: StaticLocaleProps) 
             [
               "Live stage",
               "homepage-product-stage.tsx",
-              "The real demo workspace in an iframe with tabs, only from 1024 px where it renders at a readable scale. Tablets get the desktop still, phones a 390 px still of the same tab.",
+              "Stills of the demo workspace with tabs. From 1024 px, where it renders at a readable scale, a click opens the real workspace in place; tablets and phones open it in a new tab. Phones get a 390 px still of the same tab.",
             ],
             [
               "Follow-up desk",

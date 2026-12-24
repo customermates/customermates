@@ -5,9 +5,9 @@ import type { HomepageStageTab } from "@/core/fumadocs/schemas/homepage";
 import type { SolutionStageTabId } from "@/core/solutions/solution-catalog";
 import type { AppLocale, ContentLocale } from "@/i18n/locale-registry";
 
-import { type FocusEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import { motion } from "framer-motion";
-import { preconnect } from "react-dom";
 import {
   BookOpen,
   Bot,
@@ -29,7 +29,7 @@ import { cn } from "@/core/utils/cn";
 
 import { HomepageCaptureImage } from "./homepage-capture-image";
 import { LiveDemoFrame } from "@/components/marketing/live-demo-frame";
-import { LiveDemoLink } from "@/components/marketing/live-demo-link";
+import { LiveDemoButton, LiveDemoLink } from "@/components/marketing/live-demo-link";
 import {
   DEMO_RECORD_LIST_PATHS,
   DEMO_RECORD_TYPE_IDS,
@@ -132,12 +132,14 @@ function tabVisibility(tabs: ProductStageTab[], phone: boolean) {
   return (index: number) => !phone || hasPhonePoster(tabs[index]);
 }
 
-function nextTabIndex(tabs: ProductStageTab[], index: number, phone: boolean) {
-  return marketingTabTarget("ArrowRight", index, tabs.length, tabVisibility(tabs, phone)) ?? (index + 1) % tabs.length;
+function hasOwnPicture(tab: ProductStageTab, phone: boolean) {
+  return phone ? hasPhonePoster(tab) : !isSolutionStageTab(tab) || tab.hasOwnPoster;
 }
 
-function including(index: number) {
-  return (current: ReadonlySet<number>) => (current.has(index) ? current : new Set([...current, index]));
+function nextTabIndex(tabs: ProductStageTab[], index: number, phone: boolean) {
+  const isPictured = (candidate: number) => hasOwnPicture(tabs[candidate], phone);
+
+  return marketingTabTarget("ArrowRight", index, tabs.length, isPictured) ?? (index + 1) % tabs.length;
 }
 
 const STAGE_MAX_TILT_DEG = 12;
@@ -196,23 +198,21 @@ export function HomepageProductStage({
   const [activeIndex, setActiveIndex] = useState(0);
   const [stopped, setStopped] = useState(false);
   const [hovered, setHovered] = useState(false);
-  const [loadedTabs, setLoadedTabs] = useState<ReadonlySet<number>>(() => new Set([0, 1]));
+  const [loadedTabs, setLoadedTabs] = useState<ReadonlySet<number>>(() => new Set([0, nextTabIndex(tabs, 0, false)]));
   const listRef = useRef<HTMLDivElement>(null);
   const phone = useSyncExternalStore(phoneMedia.subscribe, phoneMedia.getSnapshot, phoneMedia.getServerSnapshot);
   const tabVisible = tabVisibility(tabs, phone);
   const { baseId, onTabKeyDown, panelId, tabId, tabRef, tabRefs } = useMarketingTabs(tabs.length, select, tabVisible);
-  const [liveRequested, setLive] = useState(false);
+  const [liveRequested, setLiveRequested] = useState(false);
   const liveViewport = useSyncExternalStore(
     liveStageMedia.subscribe,
     liveStageMedia.getSnapshot,
     liveStageMedia.getServerSnapshot,
   );
-  const liveAllowed = embed && liveViewport;
-  const live = liveRequested && liveAllowed;
-  const [liveMounted, setLiveMounted] = useState<ReadonlySet<number>>(() => new Set());
-  const [liveLoaded, setLiveLoaded] = useState<ReadonlySet<number>>(() => new Set());
+  const live = liveRequested && embed && liveViewport;
   const [liveShown, setLiveShown] = useState<ReadonlySet<number>>(() => new Set());
   const liveBoxRef = useRef<HTMLDivElement>(null);
+  const liveButtonRef = useRef<HTMLButtonElement>(null);
   const [liveWidth, setLiveWidth] = useState<number>(LIVE_VIEWPORT.maxWidth);
   const [liveScale, setLiveScale] = useState(1);
   const activeTab = tabs[activeIndex];
@@ -220,29 +220,11 @@ export function HomepageProductStage({
   const autoAdvance = shouldAnimate && !stopped && !hovered;
   const phoneCaptures = hasPhonePoster(activeTab);
 
-  if (embed) preconnect(demoBaseUrl);
-
-  useEffect(() => {
-    if (liveAllowed) setLive(true);
-  }, [liveAllowed]);
-
   useEffect(() => {
     if (!live) return;
 
-    return () => {
-      setLiveMounted(new Set());
-      setLiveLoaded(new Set());
-      setLiveShown(new Set());
-    };
+    return () => setLiveShown(new Set());
   }, [live]);
-
-  useEffect(() => {
-    if (live) setLiveMounted(including(activeIndex));
-  }, [activeIndex, live]);
-
-  useEffect(() => {
-    if (live && liveLoaded.has(activeIndex)) setLiveMounted(including((activeIndex + 1) % tabs.length));
-  }, [activeIndex, live, liveLoaded, tabs.length]);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -300,7 +282,7 @@ export function HomepageProductStage({
   }, [activeIndex, phone, tabs]);
 
   useEffect(() => {
-    const upcoming = (activeIndex + 1) % tabs.length;
+    const upcoming = nextTabIndex(tabs, activeIndex, phone);
 
     setLoadedTabs((current) =>
       current.has(activeIndex) && current.has(upcoming) ? current : new Set([...current, activeIndex, upcoming]),
@@ -315,7 +297,7 @@ export function HomepageProductStage({
       behavior: shouldReduceMotion ? "auto" : "smooth",
       left: tab.offsetLeft - Number.parseFloat(getComputedStyle(list).paddingLeft || "0"),
     });
-  }, [activeIndex, shouldReduceMotion, tabs.length]);
+  }, [activeIndex, phone, shouldReduceMotion, tabs]);
 
   useEffect(() => {
     function openArea(area: HomepageStageArea | null) {
@@ -323,7 +305,7 @@ export function HomepageProductStage({
 
       setStopped(true);
       if (index >= 0) setActiveIndex(index);
-      if (window.matchMedia?.(LIVE_STAGE_MEDIA).matches) setLive(true);
+      setLiveRequested(true);
     }
 
     function openFromHash() {
@@ -366,15 +348,16 @@ export function HomepageProductStage({
     return `${demoBaseUrl}${demoWorkspacePath(demoLocale, path)}${path.includes("?") ? "&" : "?"}agentChat=closed`;
   }
 
-  function stopOnVisitorFocus(event: FocusEvent<HTMLDivElement>) {
-    if (event.target instanceof HTMLIFrameElement && !hovered) return;
-
-    setStopped(true);
-  }
-
   function select(index: number) {
     setStopped(true);
     setActiveIndex(index);
+    setLiveRequested(true);
+  }
+
+  function showLive(index: number, frame: HTMLIFrameElement) {
+    const isReached = liveButtonRef.current?.matches(":focus");
+    flushSync(() => setLiveShown((shown) => new Set([...shown, index])));
+    if (isReached) frame.focus({ preventScroll: true });
   }
 
   return (
@@ -383,7 +366,7 @@ export function HomepageProductStage({
       className={cn("mt-14 scroll-mt-20 sm:mt-16 lg:mt-20", className)}
       data-homepage-section="product-stage"
       id={PRODUCT_DEMO_ANCHOR}
-      onFocus={stopOnVisitorFocus}
+      onFocus={() => setStopped(true)}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
@@ -443,15 +426,24 @@ export function HomepageProductStage({
                       />
                     )
                   ) : null}
-
-                  {embed && !liveAllowed && index === activeIndex ? (
-                    <LiveDemoLink embed href={liveSrcFor(tab)} label={liveCopy.prompt} />
-                  ) : null}
                 </div>
               ))}
 
+              {embed && !liveReady ? (
+                <>
+                  <LiveDemoLink embed href={liveSrcFor(activeTab)} label={liveCopy.prompt} />
+
+                  <LiveDemoButton
+                    ref={liveButtonRef}
+                    isLoading={live}
+                    label={liveCopy.prompt}
+                    onClick={() => select(activeIndex)}
+                  />
+                </>
+              ) : null}
+
               {tabs.map((tab, index) =>
-                live && liveMounted.has(index) ? (
+                live && (index === activeIndex || liveShown.has(index)) ? (
                   <LiveDemoFrame
                     key={tabKey(tab)}
                     className="z-10"
@@ -465,8 +457,7 @@ export function HomepageProductStage({
                       width: liveWidth,
                     }}
                     title={`${liveCopy.prompt}: ${tab.label}`}
-                    onLoad={() => setLiveLoaded(including(index))}
-                    onReady={() => setLiveShown(including(index))}
+                    onReady={(frame) => showLive(index, frame)}
                   />
                 ) : null,
               )}
