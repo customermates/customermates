@@ -50,6 +50,17 @@ function isDetachedAbsolutePanel(text: string) {
   );
 }
 
+/** The state rule of the animation is stronger than a plain `motion-reduce:animate-none`, so the `!` is needed. */
+function linesThatMoveForEverybody(file: string, text: string) {
+  return text
+    .split("\n")
+    .flatMap((line, index) =>
+      line.includes("data-[state=open]:animate-in") && !line.includes("motion-reduce:animate-none!")
+        ? [`${file}:${index + 1}`]
+        : [],
+    );
+}
+
 /**
  * Raw `fixed` surfaces that are not overlays and must stay hand-positioned. Each entry is
  * a repo-relative path; the stale-allowlist test below fails if one stops matching.
@@ -347,16 +358,19 @@ describe("overlay contract", () => {
 
   it("lets every overlay appear and go at once for people who have switched movement off", () => {
     const moving = walkFiles(join(REPO_ROOT, "components/ui"), (path) => /\.tsx$/.test(path)).flatMap((path) =>
-      readFileSync(path, "utf8")
-        .split("\n")
-        .flatMap((line, index) =>
-          line.includes("data-[state=open]:animate-in") && !line.includes("motion-reduce:animate-none!")
-            ? [`${relative(REPO_ROOT, path)}:${index + 1}`]
-            : [],
-        ),
+      linesThatMoveForEverybody(relative(REPO_ROOT, path), readFileSync(path, "utf8")),
     );
 
-    expect(moving, `Add motion-reduce:animate-none! (the state rule is stronger without the !)`).toEqual([]);
+    expect(moving, "Add motion-reduce:animate-none!").toEqual([]);
+  });
+
+  it("recognizes an overlay that moves for everybody, also one whose rule against it is too weak", () => {
+    const text = [
+      '"data-[state=open]:animate-in motion-reduce:animate-none!",',
+      '"data-[state=open]:animate-in motion-reduce:animate-none",',
+      '"data-[state=open]:animate-in",',
+    ].join("\n");
+    expect(linesThatMoveForEverybody("overlay.tsx", text)).toEqual(["overlay.tsx:2", "overlay.tsx:3"]);
   });
 
   it("draws no browser focus outline on programmatically focused containers", () => {

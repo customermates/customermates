@@ -186,7 +186,7 @@ describe("DashboardPageView", () => {
     expect(topBar).toMatch(/<span class="hidden [^"]*sm:inline">Dashboard\.addCard<\/span>/);
   });
 
-  it("offers Create list to people who manage the data model of a workspace without lists", () => {
+  it("offers New list to people who manage the data model of a workspace without lists", () => {
     const html = renderDashboard("ready", { navigation: { canManageSchema: true, hasLists: false, types: [] } });
     const props = harness.pageStateProps.mock.lastCall?.[0] as PageStateProps & {
       action: ReactElement<{ onClick: (event: { currentTarget: unknown }) => void }>;

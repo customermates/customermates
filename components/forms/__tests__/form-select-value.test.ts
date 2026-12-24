@@ -51,6 +51,6 @@ describe("FormSelect value", () => {
   });
 
   it("ends a chosen value that is too long with an ellipsis, not in the middle of a letter", () => {
-    expect(render({ value: "stage-column" })).toContain('<span class="truncate">Stage</span>');
+    expect(render({ value: "stage-column" })).toMatch(/<span class="[^"]*\btruncate\b[^"]*">Stage<\/span>/);
   });
 });

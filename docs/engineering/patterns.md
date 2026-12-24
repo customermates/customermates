@@ -66,7 +66,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | A dialog, drawer or menu is one of the shared parts and takes focus, safe areas and height limits from there. | `components/modal/app-modal.tsx` | `design-system`, `overlay-contract`, `drawer-side` |
 | The last part of the path in the top bar is the first-level heading of a page in the app. The page itself has none. Only a page that cannot be shown names itself and says so with `useHeadedByPage`. | `app/components/app-topbar.tsx` | `page-heading` |
 | Below `sm` a list shows rows, no table. Its page says in `phoneRow` which column is the status and which ones stand below the name. | `app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhooks-page-view.tsx` | `design-system` |
-| A settings page is one column, `SettingsPage`, with a `SettingsPanel` for each section. | `components/shared/settings-panel.tsx` | `settings-area-and-contact-values` |
+| A settings page is one column, `SettingsPage`. Its sections have no width of their own. | `components/shared/settings-page.tsx` | `settings-area-and-contact-values` |
 | The mark that shows where the keyboard is comes from one file, never from a component's own classes. | `components/ui/focus-line.ts` | `focus-mark`, `control-contrast` |
 
 ## Everywhere

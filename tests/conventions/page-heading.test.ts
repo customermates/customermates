@@ -38,7 +38,7 @@ describe("signed-in page headings", () => {
     expect(unnamed.sort()).toEqual([...PAGES_WITH_THEIR_OWN_HEADING, "/routines"].sort());
   });
 
-  it("only sends old addresses on where the top bar has no name for them", () => {
+  it("keeps the old addresses as redirects", () => {
     for (const route of REDIRECTS) {
       const page = shellFiles((path) => path.endsWith(`${sep}page.tsx`)).find((path) => routeOf(path) === route);
       expect(source(page ?? ""), route).toMatch(/redirect\(/u);

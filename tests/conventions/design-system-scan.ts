@@ -46,6 +46,10 @@ function loadProductSources(): SourceFile[] {
 
 export const PRODUCT_SOURCES = loadProductSources();
 
+export function sourceFromText(file: string, text: string): SourceFile {
+  return { file, text, ast: ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX) };
+}
+
 export function lineOf(source: SourceFile, position: number) {
   return source.ast.getLineAndCharacterOfPosition(position).line + 1;
 }

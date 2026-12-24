@@ -12,6 +12,7 @@ import {
   outsideAllowlist,
   patternFindings,
   resolvedSpecifier,
+  sourceFromText,
   staleAllowlistEntries,
   tagNameOf,
   visit,
@@ -477,8 +478,18 @@ describe("rule 4: tooltips through the app Tooltip, never title attributes", () 
   });
 });
 
+function writtenProps(source: SourceFile, node: ts.JsxElement | ts.JsxSelfClosingElement) {
+  return new Map(
+    attributesOf(node)
+      .properties.filter(ts.isJsxAttribute)
+      .map((attribute) => [attribute.name.getText(source.ast), attribute.initializer?.getText(source.ast)]),
+  );
+}
+
+const linesOf = (findings: Finding[]) => findings.map(({ line }) => line);
+
 const OPERATOR_AREA = "app/[locale]/(protected)/operator/";
-const PHONE_ROW_PROPS = new Set(["phoneRow", "renderCard"]);
+const PHONE_ROW_PROPS = ["phoneRow", "renderCard"];
 
 function listsWithoutPhoneRows(sources: SourceFile[]) {
   const findings: Finding[] = [];
@@ -487,11 +498,31 @@ function listsWithoutPhoneRows(sources: SourceFile[]) {
     visit(source.ast, (node) => {
       if ((!ts.isJsxElement(node) && !ts.isJsxSelfClosingElement(node)) || tagNameOf(node) !== "DataViewContent")
         return;
-      const named = attributesOf(node).properties.some(
-        (property) => ts.isJsxAttribute(property) && PHONE_ROW_PROPS.has(property.name.getText(source.ast)),
-      );
-      if (!named) findings.push(finding(source, node.getStart(source.ast), node.getText(source.ast)));
+      const props = writtenProps(source, node);
+      if (!PHONE_ROW_PROPS.some((name) => props.has(name)))
+        findings.push(finding(source, node.getStart(source.ast), node.getText(source.ast)));
     });
+
+  return findings;
+}
+
+function toolbarsWithoutPhoneRows(sources: SourceFile[]) {
+  const findings: Finding[] = [];
+
+  for (const source of sources) {
+    const rowsOfLists = new Set<string | undefined>();
+    const toolbars: { node: ts.Node; phoneRow: string | undefined }[] = [];
+    visit(source.ast, (node) => {
+      if (!ts.isJsxElement(node) && !ts.isJsxSelfClosingElement(node)) return;
+      const props = writtenProps(source, node);
+      if (tagNameOf(node) === "DataViewContent" && props.has("phoneRow")) rowsOfLists.add(props.get("phoneRow"));
+      if (tagNameOf(node) === "DataViewToolbar" && props.get("showDisplayOptions") !== "{false}")
+        toolbars.push({ node, phoneRow: props.get("phoneRow") });
+    });
+    for (const { node, phoneRow } of toolbars)
+      if (rowsOfLists.size > 0 && !rowsOfLists.has(phoneRow))
+        findings.push(finding(source, node.getStart(source.ast), "DataViewToolbar without the phoneRow of its list"));
+  }
 
   return findings;
 }
@@ -500,15 +531,26 @@ describe("a list is made of rows on a phone, never of a table that is cut off", 
   it("says for every list of a workspace what its rows show", () => {
     expectNoFindings(listsWithoutPhoneRows(PRODUCT_SOURCES.filter(({ file }) => !file.startsWith(OPERATOR_AREA))));
   });
-});
 
-function writtenProps(source: SourceFile, node: ts.JsxElement | ts.JsxSelfClosingElement) {
-  return new Map(
-    attributesOf(node)
-      .properties.filter(ts.isJsxAttribute)
-      .map((attribute) => [attribute.name.getText(source.ast), attribute.initializer?.getText(source.ast)]),
-  );
-}
+  it("tells the switches for fields the same, so that a phone offers only those that change something", () => {
+    expectNoFindings(toolbarsWithoutPhoneRows(PRODUCT_SOURCES));
+  });
+
+  it("recognizes a list without rows and switches that do not know them", () => {
+    const source = sourceFromText(
+      "list.tsx",
+      [
+        "const table = <DataViewContent columns={columns} store={store} />;",
+        "const list = <DataViewContent columns={columns} phoneRow={phoneRow} store={store} />;",
+        "const bar = <DataViewToolbar store={store} />;",
+        "const barOfTheList = <DataViewToolbar phoneRow={phoneRow} store={store} />;",
+        "const barWithoutSwitches = <DataViewToolbar showDisplayOptions={false} store={store} />;",
+      ].join("\n"),
+    );
+    expect(linesOf(listsWithoutPhoneRows([source]))).toEqual([1]);
+    expect(linesOf(toolbarsWithoutPhoneRows([source]))).toEqual([3]);
+  });
+});
 
 const EMPTY_PAGE_PROPS = ["icon", "description", "background"];
 
@@ -530,6 +572,20 @@ function bareEmptyPages(sources: SourceFile[]) {
 describe("an empty page says what belongs there", () => {
   it("shows an icon, a sentence and the shape of the page behind", () => {
     expectNoFindings(bareEmptyPages(PRODUCT_SOURCES.filter(({ file }) => file.endsWith("-page-view.tsx"))));
+  });
+
+  it("recognizes an empty page that shows a title alone", () => {
+    const source = sourceFromText(
+      "calendar-page-view.tsx",
+      [
+        'const bare = <PageState state="empty" title={title} />;',
+        'const whole = <PageState background={shape} description={text} icon={Icon} state="empty" title={title} />;',
+        'const failed = <PageState state="error" title={title} />;',
+      ].join("\n"),
+    );
+    expect(formatFindings(bareEmptyPages([source]))).toEqual([
+      "calendar-page-view.tsx:1: empty PageState without icon, description, background",
+    ]);
   });
 });
 
@@ -562,6 +618,26 @@ function pagesWithTwoWordsForNew(sources: SourceFile[]) {
 describe("a page has one word for the thing that starts there", () => {
   it("names the button at the top and the button of the empty page once, for both", () => {
     expectNoFindings(pagesWithTwoWordsForNew(PRODUCT_SOURCES));
+  });
+
+  it("recognizes a second word on the empty page and a name that is written only at the top", () => {
+    const twoWords = sourceFromText(
+      "roles-page-view.tsx",
+      [
+        "const bar = <DataViewToolbar addLabel={newLabel} onAdd={add} store={store} />;",
+        "const same = <DataViewEmpty action={<Button>{newLabel}</Button>} store={store} />;",
+        'const other = <DataViewEmpty action={<Button>{t("Common.actions.add")}</Button>} store={store} />;',
+        'const filtered = <DataViewEmpty reason="filtered" store={store} />;',
+      ].join("\n"),
+    );
+    const onlyAtTheTop = sourceFromText(
+      "webhooks-page-view.tsx",
+      'const bar = <DataViewToolbar addLabel={t("Webhooks.new")} onAdd={add} store={store} />;',
+    );
+    expect(formatFindings(pagesWithTwoWordsForNew([twoWords, onlyAtTheTop]))).toEqual([
+      "roles-page-view.tsx:3: empty page without {newLabel}",
+      'webhooks-page-view.tsx:1: button at the top: {t("Webhooks.new")}',
+    ]);
   });
 });
 
@@ -612,9 +688,22 @@ describe("rule 68: rows inside cards and sections through SectionRows", () => {
   });
 });
 
+const WIDE_FIELDSET = /<fieldset\b(?![^>]*\bmin-w-0\b)[^>]*>/;
+
 describe("a group of fields is never wider than the room it has", () => {
   it("lets every fieldset shrink, which a browser does not do by itself", () => {
-    expectNoFindings(patternFindings(PRODUCT_SOURCES, /<fieldset\b(?![^>]*\bmin-w-0\b)[^>]*>/));
+    expectNoFindings(patternFindings(PRODUCT_SOURCES, WIDE_FIELDSET));
+  });
+
+  it("recognizes a fieldset that keeps the width of its longest line", () => {
+    const source = sourceFromText(
+      "times.tsx",
+      [
+        'const wide = <fieldset className="flex flex-col gap-2">{times}</fieldset>;',
+        'const shrinking = <fieldset className="flex min-w-0 flex-col gap-2">{times}</fieldset>;',
+      ].join("\n"),
+    );
+    expect(linesOf(patternFindings([source], WIDE_FIELDSET))).toEqual([1]);
   });
 });
 

@@ -10,16 +10,13 @@ import {
   type SourceFile,
   finding,
   formatFindings,
+  sourceFromText,
   visit,
 } from "./design-system-scan";
 import { REPO_ROOT, walkFiles } from "./walk";
 
 function expectNoFindings(findings: Finding[]) {
   expect(formatFindings(findings)).toEqual([]);
-}
-
-function sourceFromText(file: string, text: string): SourceFile {
-  return { file, text, ast: ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX) };
 }
 
 function literalFindings(sources: SourceFile[], pattern: RegExp) {
@@ -132,7 +129,7 @@ const SETTINGS_PAGE_SOURCES = [
   "components/forms/settings-form-skeleton.tsx",
 ];
 const BILLING_SOURCES = "app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/";
-const OWN_COLUMN_WIDTH = /(?:^|\s)max-w-[34]xl(?:\s|$)/;
+const OWN_COLUMN_WIDTH = /(?:^|[\s:])max-w-(?!full(?:\s|$)|\[\d+%\])/;
 
 describe("the settings pages share one column", () => {
   it("takes the width of the column from SettingsPage, never from a class of its own", () => {
@@ -146,9 +143,15 @@ describe("the settings pages share one column", () => {
   it("recognizes a width of its own and leaves the size of a dialog alone", () => {
     const source = sourceFromText(
       "settings.tsx",
-      'const a = <div className="flex w-full max-w-4xl flex-col" />;\nconst b = <AppModal size="3xl" />;',
+      [
+        'const column = <div className="flex w-full max-w-4xl flex-col" />;',
+        'const wideOnly = <div className="lg:max-w-[52rem]" />;',
+        'const cutOff = <span className="block max-w-full truncate" />;',
+        'const shareOfARow = <span className="max-w-[50%] truncate" />;',
+        'const dialog = <AppModal size="3xl" />;',
+      ].join("\n"),
     );
-    expect(literalFindings([source], OWN_COLUMN_WIDTH).map(({ line }) => line)).toEqual([1]);
+    expect(literalFindings([source], OWN_COLUMN_WIDTH).map(({ line }) => line)).toEqual([1, 2]);
   });
 });
 

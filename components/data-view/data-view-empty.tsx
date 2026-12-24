@@ -15,7 +15,7 @@ import type { DataViewAdd } from "./data-view-add";
 
 type EmptyStateDescriptor = {
   title: string;
-  body?: string;
+  body: string;
   icon?: LucideIcon;
 };
 
