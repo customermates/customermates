@@ -82668,7 +82668,7 @@
                 "surfaceKey": "dashboard",
                 "viewKey": "6f1c2d3e-4b5a-4c6d-8e7f-1a2b3c4d5e6f",
                 "public": true,
-                "expiresAt": "2026-12-31"
+                "expiresAt": "2030-12-31"
               },
               "schema": {
                 "type": "object",

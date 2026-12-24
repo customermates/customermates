@@ -5,6 +5,8 @@ import { describe, expect, it } from "vitest";
 import type { z } from "zod";
 
 import { generateOpenApiSpec } from "@/core/openapi/openapi-spec";
+import { PublishDataViewRequestSchema } from "@/features/data-view/manage-data-views.schema";
+import { endOfDayUtc } from "@/features/public-link/public-link-dates";
 import { GetModelSchema } from "@/features/records/get-record-model.interactor";
 import { ConfigurationContractSchema } from "@/features/records/configuration.schema";
 import { MutateRecordSchema, RecordQuerySchema } from "@/features/records/record-query.schema";
@@ -13,7 +15,9 @@ import { threadRecordApiPaths } from "@/ee/messaging/thread-records/thread-recor
 import { RestoreTrashSchema } from "@/features/trash/trash.schema";
 
 type Operation = {
-  requestBody?: { content?: Record<string, { schema?: { $ref?: string; properties?: Record<string, unknown> } }> };
+  requestBody?: {
+    content?: Record<string, { example?: unknown; schema?: { $ref?: string; properties?: Record<string, unknown> } }>;
+  };
   responses?: Record<string, { content?: unknown }>;
   description?: string;
 };
@@ -41,6 +45,16 @@ describe("OpenAPI spec", () => {
   ] as const)("documents %s request examples the API accepts", (_, schema: z.ZodType, examples) => {
     for (const example of Object.values(examples)) expect(schema.safeParse(example.value).error).toBeUndefined();
   });
+
+  it.each(["2027-01-01T09:00:00Z", "2027-01-11T09:00:00Z"])(
+    "documents a public link end date the API still accepts on %s",
+    (now) => {
+      const example = post("/v1/data-views/publish").requestBody?.content?.["application/json"]?.example;
+      const { expiresAt } = PublishDataViewRequestSchema.parse(example);
+
+      expect(endOfDayUtc(String(expiresAt)).getTime()).toBeGreaterThan(Date.parse(now));
+    },
+  );
 
   it("documents record mutations per action", () => {
     const body = JSON.stringify(post("/v1/records/mutate").requestBody);
