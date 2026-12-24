@@ -448,7 +448,7 @@ test("keeps what a visitor typed into the form when they come back from another 
   await expectHydrated(input);
   const refreshed = visitor.page.waitForResponse((response) => isRefreshOf(visitor.page, response.request()));
   await switchTabAndReturn(visitor.page);
-  await (await refreshed).finished();
+  await refreshed;
 
   let pageLoads = 0;
   visitor.page.on("request", (request) => {
