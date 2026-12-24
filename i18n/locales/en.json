@@ -3271,6 +3271,8 @@
         "result": "Import the rows"
       },
       "stepsLabel": "Import steps",
+      "timeZone": "Times in {columns} are read in the time zone {timeZone}.",
+      "timeZoneShown": "The preview shows them in your time zone, {timeZone}.",
       "update": "Existing records",
       "updated": "{count, plural, one {# record updated} other {# records updated}}",
       "warned": "{count, plural, one {# row imported with an address warning} other {# rows imported with address warnings}}"

@@ -3271,6 +3271,8 @@
         "result": "Importeer de rijen"
       },
       "stepsLabel": "Importstappen",
+      "timeZone": "Tijden in {columns} worden gelezen in de tijdzone {timeZone}.",
+      "timeZoneShown": "Het voorbeeld toont ze in jouw tijdzone, {timeZone}.",
       "update": "Bestaande records",
       "updated": "{count, plural, one {# record bijgewerkt} other {# records bijgewerkt}}",
       "warned": "{count, plural, one {# rij geïmporteerd met een adreswaarschuwing} other {# rijen geïmporteerd met adreswaarschuwingen}}"

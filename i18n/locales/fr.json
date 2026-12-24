@@ -3271,6 +3271,8 @@
         "result": "Importer les lignes"
       },
       "stepsLabel": "Étapes de l’importation",
+      "timeZone": "Les heures de {columns} sont lues dans le fuseau horaire {timeZone}.",
+      "timeZoneShown": "L’aperçu les affiche dans votre fuseau horaire, {timeZone}.",
       "update": "Fiches existantes",
       "updated": "{count, plural, one {# fiche mise à jour} other {# fiches mises à jour}}",
       "warned": "{count, plural, one {# ligne importée avec un avertissement d’adresse} other {# lignes importées avec des avertissements d’adresse}}"

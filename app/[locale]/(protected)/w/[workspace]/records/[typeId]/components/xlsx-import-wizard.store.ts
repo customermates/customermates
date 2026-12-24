@@ -26,6 +26,7 @@ import { action, computed, makeObservable, observable, runInAction } from "mobx"
 
 import { captureApplicationError } from "@/core/errors/report-application-error";
 import { hasWorkspaceChanged, notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
+import { browserTimeZone } from "@/core/utils/time-zone";
 import {
   autoMapXlsxColumns,
   duplicateXlsxTargets,
@@ -43,6 +44,7 @@ import {
   xlsxMissingFields,
   xlsxRequiredIssues,
 } from "@/features/data-transfer/import/xlsx/xlsx-import-plan";
+import { xlsxTimeZones } from "@/features/data-transfer/import/xlsx/xlsx-time-zone";
 import { readSpreadsheetWorkbook, xlsxCellText } from "@/features/data-transfer/import/xlsx/xlsx-workbook";
 import { matchOptionKey } from "@/features/data-transfer/spreadsheet/spreadsheet-values";
 
@@ -111,6 +113,7 @@ export class XlsxImportWizardStore {
     private ports: XlsxWizardPorts,
     private locale: SpreadsheetLocale,
     private region: string | null = null,
+    readonly timeZone: string = browserTimeZone(),
   ) {
     makeObservable<XlsxImportWizardStore, "model" | "existing">(this, {
       step: observable,
@@ -133,6 +136,7 @@ export class XlsxImportWizardStore {
       sheet: computed,
       options: computed,
       duplicates: computed,
+      timeZones: computed,
       previewRows: computed,
       missingFields: computed,
       leftOutColumns: computed,
@@ -165,6 +169,23 @@ export class XlsxImportWizardStore {
     return XLSX_WIZARD_STEPS.indexOf(this.step) + 1;
   }
 
+  get timeZones(): Array<{ timeZone: string; columns: string[] }> {
+    const sheet = this.sheet;
+    if (!sheet) return [];
+    const zones = xlsxTimeZones({
+      model: this.model,
+      headers: sheet.headers,
+      rows: sheet.rows,
+      mapping: this.mapping,
+      options: this.options,
+      timeZone: this.timeZone,
+    });
+    return [...new Set(zones.values())].map((timeZone) => ({
+      timeZone,
+      columns: this.options.flatMap(({ key, label }) => (zones.get(key) === timeZone ? [label] : [])),
+    }));
+  }
+
   get previewRows() {
     const sheet = this.sheet;
     if (!sheet || !this.lookups) return [];
@@ -192,6 +213,7 @@ export class XlsxImportWizardStore {
       options: this.options,
       lookups,
       locale: this.locale,
+      timeZone: this.timeZone,
       region: this.region,
     };
   }

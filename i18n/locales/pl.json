@@ -3271,6 +3271,8 @@
         "result": "Zaimportuj wiersze"
       },
       "stepsLabel": "Kroki importu",
+      "timeZone": "{columns}: godziny są odczytywane w strefie czasowej {timeZone}.",
+      "timeZoneShown": "Podgląd pokazuje je w Twojej strefie czasowej, {timeZone}.",
       "update": "Istniejące rekordy",
       "updated": "{count, plural, one {Zaktualizowano # rekord} few {Zaktualizowano # rekordy} many {Zaktualizowano # rekordów} other {Zaktualizowano # rekordu}}",
       "warned": "{count, plural, one {Zaimportowano # wiersz z ostrzeżeniem o adresie} few {Zaimportowano # wiersze z ostrzeżeniami o adresie} many {Zaimportowano # wierszy z ostrzeżeniami o adresie} other {Zaimportowano # wiersza z ostrzeżeniem o adresie}}"

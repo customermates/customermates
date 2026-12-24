@@ -22,11 +22,15 @@ import { COMPANY, fields } from "./xlsx-fixture";
 
 const COMMA_LOCALES = FORMATTING_LOCALES.filter((locale) => locale !== "en");
 
-const parseXlsxFieldCell = (cell: XlsxCell, field: RecordFieldView, listed: XlsxMember[] | null) =>
-  parseCellInNotation(cell, field, listed, xlsxColumnNotation([cell], field, "en"));
+const parseXlsxFieldCell = (
+  cell: XlsxCell,
+  field: RecordFieldView,
+  listed: XlsxMember[] | null = null,
+  timeZone = "UTC",
+) => parseCellInNotation(cell, field, listed, { ...xlsxColumnNotation([cell], field, "en"), timeZone });
 
 function column(cells: XlsxCell[], field: RecordFieldView, locale: SpreadsheetLocale) {
-  const notation = xlsxColumnNotation(cells, field, locale);
+  const notation = { ...xlsxColumnNotation(cells, field, locale), timeZone: "UTC" };
   return cells.map((cell) => {
     const parsed = parseCellInNotation(cell, field, null, notation);
     if (!parsed.ok) return `${parsed.code}: ${parsed.value}`;
@@ -92,6 +96,39 @@ describe("xlsx value parsing", () => {
       ok: true,
       value: { kind: "range", start: "2026-01-01", end: "2026-01-31" },
     });
+  });
+
+  it.each<[XlsxCell, string]>([
+    [new Date("2026-07-01T14:30:00.000Z"), "2026-07-01T12:30:00.000Z"],
+    [46204.604166666664, "2026-07-01T12:30:00.000Z"],
+    ["2026-07-01 14:30", "2026-07-01T12:30:00.000Z"],
+    ["01.12.2026 14:30", "2026-12-01T13:30:00.000Z"],
+    [new Date("2026-07-01T00:00:00.000Z"), "2026-06-30T22:00:00.000Z"],
+    ["2026-12-01", "2026-11-30T23:00:00.000Z"],
+    ["2026-07-01T14:30:00Z", "2026-07-01T14:30:00.000Z"],
+    ["2026-07-01 14:30 UTC", "2026-07-01T14:30:00.000Z"],
+    ["2026-07-01T14:30:00-04:00", "2026-07-01T18:30:00.000Z"],
+  ])("reads the time %j in the time zone of its column unless it names its own", (cell, value) => {
+    expect(parseXlsxFieldCell(cell, fields.kickoff, null, "Europe/Berlin")).toEqual({
+      ok: true,
+      value: { kind: "dateTime", value },
+    });
+  });
+
+  it.each<XlsxCell>([
+    new Date("2026-10-12T00:00:00.000Z"),
+    new Date("2026-10-12T23:59:00.000Z"),
+    "2026-10-12",
+    "2026-10-12 00:30 UTC",
+    "2026-10-12T00:30:00+02:00",
+    "2026-10-12 23:30:00.000-0500",
+  ])("takes the day that %j shows, in every time zone", (cell) => {
+    for (const timeZone of ["America/New_York", "UTC", "Pacific/Kiritimati"]) {
+      expect(parseXlsxFieldCell(cell, fields.start, null, timeZone)).toEqual({
+        ok: true,
+        value: { kind: "date", value: "2026-10-12" },
+      });
+    }
   });
 
   it("reads numbers and money with either decimal convention and checks the currency", () => {

@@ -3271,6 +3271,8 @@
         "result": "Importar las filas"
       },
       "stepsLabel": "Pasos de la importación",
+      "timeZone": "Las horas de {columns} se leen en la zona horaria {timeZone}.",
+      "timeZoneShown": "La vista previa las muestra en tu zona horaria, {timeZone}.",
       "update": "Registros existentes",
       "updated": "{count, plural, one {# registro actualizado} other {# registros actualizados}}",
       "warned": "{count, plural, one {# fila importada con un aviso de dirección} other {# filas importadas con avisos de dirección}}"

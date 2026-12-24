@@ -223,6 +223,7 @@ describeRoundTrip("XLSX export and import round trip", () => {
         filters: [],
         relationships: [],
         sort: [],
+        timeZone: "Europe/Berlin",
       }),
     );
     if (!exported.ok) throw new Error("Workbook export failed");
@@ -296,6 +297,8 @@ describeRoundTrip("XLSX export and import round trip", () => {
       },
       ports,
       "de",
+      null,
+      "America/New_York",
     );
     const workbook = exported.data.workbook;
     await store.load(

@@ -26,9 +26,12 @@ const harness = vi.hoisted(() => ({ intlStore: null as unknown }));
 vi.mock("next-intl", () => ({
   useTranslations:
     () =>
-    (key: string, { value, fields, columns, name, count }: Record<string, string | number | undefined> = {}) => {
+    (
+      key: string,
+      { value, fields, columns, name, count, timeZone }: Record<string, string | number | undefined> = {},
+    ) => {
       const shown = value ?? fields ?? columns ?? name ?? count;
-      return shown === undefined ? key : `${key}:${shown}`;
+      return [key, shown, timeZone].filter((part) => part !== undefined).join(":");
     },
 }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({ intlStore: harness.intlStore }) }));
@@ -113,6 +116,28 @@ describe("spreadsheet import preview", () => {
       "In-BearbeitungDataTransfer.xlsxImport.issues.unknownOption:In-Bearbeitung",
       "Ada-LovelaceDataTransfer.xlsxImport.issues.unknownMember:Ada-Lovelace",
     ]);
+  });
+
+  it.each([
+    ["Name;Kickoff;Visit", ["timeZone:Kickoff and Visit:Europe/Berlin"]],
+    [
+      "Name;Kickoff (America/New_York);Visit",
+      ["timeZone:Kickoff:America/New_York timeZoneShown:Europe/Berlin", "timeZone:Visit:Europe/Berlin"],
+    ],
+    ["Name;Start date;Notes", []],
+  ])("names the time zone of the times under %s", async (header, sentences) => {
+    const visit = { ...fields.kickoff, id: "20000000-0000-4000-8000-000000000900", label: "Visit" };
+    const dated = { ...model, fields: [...model.fields, visit] };
+    const store = new XlsxImportWizardStore(dated, PROJECT, labels, {} as never, "en", null, "Europe/Berlin");
+    const csv = `${header}\nAtlas;2026-07-01 14:30;2026-07-01 18:00`;
+    await store.load("projects.csv", Promise.resolve(new TextEncoder().encode(csv).buffer as ArrayBuffer));
+    await store.advance(String);
+    await store.advance(String);
+    render(store);
+    const texts = [...container.querySelectorAll("p")].map((element) => element.textContent ?? "");
+    expect(
+      texts.filter((text) => text.includes("timeZone")).map((text) => text.replaceAll("DataTransfer.xlsxImport.", "")),
+    ).toEqual(sentences);
   });
 });
 

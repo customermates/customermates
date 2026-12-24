@@ -600,6 +600,7 @@ describe("workbooks and history", () => {
           options: xlsxTargetOptions(model(fields), TYPE, labels),
           lookups: { members: [], relations: new Map() },
           locale: "en",
+          timeZone: "UTC",
         },
         "update",
         "recordId",
@@ -675,7 +676,7 @@ describe("workbooks and history", () => {
     expect(sheet.rows[0][files]).toBe("Contract.pdf, Offer.pdf");
     expect(sheet.rows[0][address]).toBe("Hauptstraße 5, c/o Studio, 68159 Mannheim, Germany");
 
-    const notation = { numbers: "en", dates: "mdy" } as const;
+    const notation = { numbers: "en", dates: "mdy", timeZone: "UTC" } as const;
     expect(parseXlsxFieldCell("Hauptstraße 5, Mannheim", field(ADDRESS, "address"), null, notation)).toEqual({
       ok: true,
       value: { kind: "address", value: addressFromText("Hauptstraße 5, Mannheim") },

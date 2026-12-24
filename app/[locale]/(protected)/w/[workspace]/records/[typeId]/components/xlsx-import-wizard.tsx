@@ -103,6 +103,18 @@ const XlsxLeftOutColumns = observer(function XlsxLeftOutColumns({ store }: { sto
   );
 });
 
+const XlsxTimeZones = observer(function XlsxTimeZones({ store }: { store: XlsxImportWizardStore }) {
+  const t = useTranslations();
+  const intlStore = useHydratedIntlStore();
+  return store.timeZones.map(({ timeZone, columns }) => (
+    <p key={timeZone} className="text-sm text-muted-foreground">
+      {t("DataTransfer.xlsxImport.timeZone", { columns: intlStore.formatList(columns), timeZone })}
+
+      {timeZone !== store.timeZone && ` ${t("DataTransfer.xlsxImport.timeZoneShown", { timeZone: store.timeZone })}`}
+    </p>
+  ));
+});
+
 export const XlsxImportWizard = observer(function XlsxImportWizard({ store }: { store: XlsxImportWizardStore }) {
   const t = useTranslations();
   const text = useXlsxImportText();
@@ -191,6 +203,8 @@ export const XlsxImportWizard = observer(function XlsxImportWizard({ store }: { 
           )}
 
           <XlsxLeftOutColumns store={store} />
+
+          <XlsxTimeZones store={store} />
 
           <Table>
             <TableHeader>

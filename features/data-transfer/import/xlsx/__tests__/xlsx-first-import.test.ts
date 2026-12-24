@@ -32,6 +32,7 @@ function importInto(list: PeopleList, { headers, rows }: (typeof ORDINARY_LISTS)
       options,
       lookups: { members: [], relations: new Map() },
       locale: "en",
+      timeZone: "UTC",
     },
     "create",
     null,

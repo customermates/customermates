@@ -3271,6 +3271,8 @@
         "result": "Zeilen importieren"
       },
       "stepsLabel": "Importschritte",
+      "timeZone": "Uhrzeiten in {columns} werden in der Zeitzone {timeZone} gelesen.",
+      "timeZoneShown": "Die Vorschau zeigt sie in deiner Zeitzone, {timeZone}.",
       "update": "Vorhandene Datensätze",
       "updated": "{count, plural, one {# Datensatz aktualisiert} other {# Datensätze aktualisiert}}",
       "warned": "{count, plural, one {# Zeile mit Adresshinweis importiert} other {# Zeilen mit Adresshinweisen importiert}}"

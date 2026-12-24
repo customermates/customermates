@@ -3271,6 +3271,8 @@
         "result": "Importa le righe"
       },
       "stepsLabel": "Passaggi dell'importazione",
+      "timeZone": "Gli orari in {columns} vengono letti nel fuso orario {timeZone}.",
+      "timeZoneShown": "L'anteprima li mostra nel tuo fuso orario, {timeZone}.",
       "update": "Record esistenti",
       "updated": "{count, plural, one {# record aggiornato} other {# record aggiornati}}",
       "warned": "{count, plural, one {# riga importata con un avviso sull’indirizzo} other {# righe importate con avvisi sull’indirizzo}}"

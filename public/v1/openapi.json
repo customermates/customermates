@@ -9192,7 +9192,7 @@
             "apiKeyAuth": []
           }
         ],
-        "description": "Exports the selected type's filtered and sorted records with their readable embedded descendants from one consistent workspace snapshot. Maximum 5,000 records and 50,000 candidate links; a larger selection, or one whose records carry more links, is refused with recordExportTooLarge, which names both limits. With page and pageSize (up to 500) json returns one page of top-level records with their descendants and links, plus total and nextPage, so larger lists can be exported page by page. format json (default) returns a document with stable type, field, relationship and record IDs, readable outbound links and the current schema revision; restricted values remain marked restricted, and import accepts it. format xlsx returns an Excel workbook with one sheet per exported list: readable fields in field order headed by their labels, then relationship columns with linked record names, assignees, timestamps and a hidden record ID. Dates are spreadsheet dates, numbers and money are numbers with the currency in the header, multiple choice and links are comma-separated names, and formatted text is plain text. A field the caller cannot read on any exported record is left out. Incoming links from records outside the selection are not included.\n\nRequires: read access to the list.",
+        "description": "Exports the selected type's filtered and sorted records with their readable embedded descendants from one consistent workspace snapshot. Maximum 5,000 records and 50,000 candidate links; a larger selection, or one whose records carry more links, is refused with recordExportTooLarge, which names both limits. With page and pageSize (up to 500) json returns one page of top-level records with their descendants and links, plus total and nextPage, so larger lists can be exported page by page. format json (default) returns a document with stable type, field, relationship and record IDs, readable outbound links and the current schema revision; restricted values remain marked restricted, and import accepts it. format xlsx returns an Excel workbook with one sheet per exported list: readable fields in field order headed by their labels, then relationship columns with linked record names, assignees, timestamps and a hidden record ID. Dates and times are spreadsheet dates. Times are in UTC, or in timeZone when it is given, and the headers of their columns then name it. Numbers and money are numbers with the currency in the header, multiple choice and links are comma-separated names, and formatted text is plain text. A field the caller cannot read on any exported record is left out. Incoming links from records outside the selection are not included.\n\nRequires: read access to the list.",
         "requestBody": {
           "required": true,
           "content": {
@@ -9940,6 +9940,12 @@
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 500
+                  },
+                  "timeZone": {
+                    "description": "xlsx only: the IANA time zone the times are written in, such as Europe/Berlin; the headings of columns with times then name it. Without it, times are in UTC.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
                   }
                 },
                 "required": [

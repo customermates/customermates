@@ -40,6 +40,7 @@ import {
   XLSX_RECORD_ID_KEY,
   XLSX_SKIP_KEY,
 } from "./xlsx-mapping";
+import { repeatsStoredTime, xlsxTimeZones } from "./xlsx-time-zone";
 import {
   parseRecordAddressPart,
   parseXlsxChannelsCell,
@@ -86,6 +87,7 @@ export type XlsxPlanInput = {
   options: XlsxTargetOption[];
   lookups: XlsxLookups;
   locale: SpreadsheetLocale;
+  timeZone: string;
   region?: string | null;
 };
 
@@ -171,15 +173,17 @@ function fieldColumns(input: XlsxColumns): Map<string, number[]> {
   return columns;
 }
 
-function fieldNotations(input: XlsxPlanInput): (field: RecordFieldView) => XlsxNotation {
+function fieldNotations(input: XlsxPlanInput): (field: RecordFieldView, key: string) => XlsxNotation {
   const columns = fieldColumns(input);
+  const timeZones = xlsxTimeZones(input);
   const notations = new Map<string, XlsxNotation>();
-  return (field) => {
-    const known = notations.get(field.id);
+  return (field, key) => {
+    const known = notations.get(`${key}:${field.id}`);
     if (known) return known;
     const cells = (columns.get(field.id) ?? []).flatMap((column) => input.rows.map((row) => row.cells[column] ?? null));
-    const notation = xlsxColumnNotation(cells, field, input.locale);
-    notations.set(field.id, notation);
+    const timeZone = timeZones.get(key) ?? input.timeZone;
+    const notation = { ...xlsxColumnNotation(cells, field, input.locale), timeZone };
+    notations.set(`${key}:${field.id}`, notation);
     return notation;
   };
 }
@@ -219,13 +223,13 @@ export function parseXlsxRows(input: XlsxPlanInput, rows: XlsxRow[] = input.rows
       if (target.kind === "field") {
         const field = fields.get(target.fieldId);
         if (!field) return;
-        const result = parseXlsxFieldCell(cell, field, input.lookups.members, notationOf(field));
+        const result = parseXlsxFieldCell(cell, field, input.lookups.members, notationOf(field, key));
         if (result.ok) parsed.values.set(field.id, result.value);
         else report(result.code, result.value);
       } else if (target.kind === "rangePart") {
         const field = fields.get(target.fieldId);
         if (!field) return;
-        const result = parseXlsxRangePart(cell, field, notationOf(field));
+        const result = parseXlsxRangePart(cell, field, notationOf(field, key));
         if (!result.ok) {
           report(result.code, result.value);
           return;
@@ -253,7 +257,7 @@ export function parseXlsxRows(input: XlsxPlanInput, rows: XlsxRow[] = input.rows
         ] as const) {
           const field = fields.get(fieldId);
           if (!field) continue;
-          const result = parseXlsxFieldCell(part || null, field, input.lookups.members, notationOf(field));
+          const result = parseXlsxFieldCell(part || null, field, input.lookups.members, notationOf(field, key));
           if (result.ok) parsed.values.set(field.id, result.value);
           else report(result.code, result.value);
         }
@@ -400,6 +404,7 @@ export function planXlsxImport(
   const fields = xlsxImportFields(input.model, input.typeId);
   const nameFields = separateNameFields(input);
   const missingValues = xlsxRequiredIssues(input);
+  const timeZones = xlsxTimeZones(input);
   const matchFieldId = matchKey?.startsWith("field:") ? matchKey.slice("field:".length) : null;
   const matchColumn = matchKey ? xlsxTargetColumn(input.mapping, matchKey) : -1;
   const matchHeader = matchColumn >= 0 ? input.headers[matchColumn] : null;
@@ -475,7 +480,10 @@ export function planXlsxImport(
       ...match,
       fields: match.fields.map((field) => {
         const value = row.values.get(field.fieldId);
-        return value && !row.halfNames.has(field.fieldId) && !repeatsStoredAddress(value, field.result)
+        return value &&
+          !row.halfNames.has(field.fieldId) &&
+          !repeatsStoredAddress(value, field.result) &&
+          !repeatsStoredTime(value, field, timeZones)
           ? { fieldId: field.fieldId, result: valueResult(value) }
           : field;
       }),

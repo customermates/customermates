@@ -15,7 +15,7 @@ import {
 } from "@/features/data-transfer/record-transfer.schema";
 import { RecordRefSchema } from "@/features/records/record-model.schema";
 
-const ExportCrmRecordsSchema = ExportRecordsSchema.omit({ format: true }).strict();
+const ExportCrmRecordsSchema = ExportRecordsSchema.omit({ format: true, timeZone: true }).strict();
 
 const ExportCrmRecordsOutputSchema = z.looseObject({
   format: z.literal("customermates-records"),

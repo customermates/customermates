@@ -23,6 +23,7 @@ import { countryCodeFromText } from "@/features/addresses/address-country-name";
 import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
 
 import { normalizeXlsxHeader } from "./xlsx-mapping";
+import { sameClockTime } from "./xlsx-time-zone";
 import { xlsxCellText } from "./xlsx-workbook";
 
 export type XlsxIssueCode =
@@ -52,7 +53,11 @@ export type XlsxIssueCode =
 
 type XlsxParsed<T> = { ok: true; value: T } | { ok: false; code: XlsxIssueCode; value?: string };
 
-export type XlsxNotation = { numbers: SpreadsheetLocale | null; dates: SpreadsheetDateOrder | null };
+export type XlsxNotation = {
+  numbers: SpreadsheetLocale | null;
+  dates: SpreadsheetDateOrder | null;
+  timeZone: string;
+};
 
 export type XlsxMember = { id: string; email: string; name: string };
 
@@ -67,6 +72,8 @@ const DAY_MS = 86_400_000;
 const EXCEL_EPOCH_MS = Date.UTC(1899, 11, 30);
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+const ISO_TIME_WITH_OFFSET = /^\d{4}-\d{2}-\d{2}[T ].*(?:Z|[+-]\d{2}:?\d{2})$/i;
 
 const NUMBER_CELL_DECIMALS = 10;
 
@@ -100,7 +107,7 @@ export function xlsxColumnNotation(
   cells: readonly XlsxCell[],
   field: RecordFieldView,
   locale: SpreadsheetLocale,
-): XlsxNotation {
+): Omit<XlsxNotation, "timeZone"> {
   const texts = cells.filter((cell) => typeof cell === "string");
   switch (field.valueType) {
     case "number":
@@ -183,10 +190,18 @@ function optionId(text: string, field: RecordFieldView): string | null {
   return match?.id ?? null;
 }
 
-function dateScalar(cell: XlsxCell, kind: "date" | "dateTime", order: SpreadsheetDateOrder | null): XlsxParsed<string> {
-  const parsed = parseXlsxDate(cell, order);
+function dateScalar(
+  cell: XlsxCell,
+  kind: "date" | "dateTime",
+  { dates, timeZone }: Pick<XlsxNotation, "dates" | "timeZone">,
+): XlsxParsed<string> {
+  const parsed = parseXlsxDate(cell, dates);
   if (!parsed) return issue("invalidDate", xlsxCellText(cell));
-  return ok(kind === "date" ? utcDate(parsed) : parsed.toISOString());
+  const text = typeof cell === "string" ? cell.trim() : "";
+  const namesOffset = ISO_TIME_WITH_OFFSET.test(text);
+  if (kind === "date") return ok(namesOffset ? text.slice(0, 10) : utcDate(parsed));
+  const isInstant = namesOffset || text.endsWith(" UTC");
+  return ok((isInstant ? parsed : sameClockTime(parsed, "UTC", timeZone)).toISOString());
 }
 
 export function parseRecordAddressPart(cell: XlsxCell, part: RecordAddressPart): XlsxParsed<string | null> {
@@ -203,18 +218,14 @@ export function parseXlsxRangePart(
   notation: XlsxNotation,
 ): XlsxParsed<string | null> {
   if (!xlsxCellText(cell)) return ok(null);
-  return dateScalar(cell, field.valueType === "dateRange" ? "date" : "dateTime", notation.dates);
+  return dateScalar(cell, field.valueType === "dateRange" ? "date" : "dateTime", notation);
 }
 
-function rangeScalar(
-  cell: XlsxCell,
-  kind: "date" | "dateTime",
-  order: SpreadsheetDateOrder | null,
-): XlsxParsed<RecordScalar> {
+function rangeScalar(cell: XlsxCell, kind: "date" | "dateTime", notation: XlsxNotation): XlsxParsed<RecordScalar> {
   const text = xlsxCellText(cell);
   const parts = text.split(/\s+(?:\/|–|-|to|bis)\s+|\s*\/\s*(?=\d{4}-)/).map((part) => part.trim());
   if (parts.length !== 2) return issue("invalidDate", text);
-  const [start, end] = parts.map((part) => (part ? dateScalar(part, kind, order) : ok("")));
+  const [start, end] = parts.map((part) => (part ? dateScalar(part, kind, notation) : ok("")));
   if (!start.ok || !end.ok) return issue("invalidDate", text);
   return ok({ kind: "range", start: start.value || null, end: end.value || null });
 }
@@ -254,12 +265,12 @@ export function parseXlsxFieldCell(
     }
     case "date":
     case "dateTime": {
-      const parsed = dateScalar(cell, field.valueType, notation.dates);
+      const parsed = dateScalar(cell, field.valueType, notation);
       return parsed.ok ? ok({ kind: field.valueType, value: parsed.value }) : parsed;
     }
     case "dateRange":
     case "dateTimeRange":
-      return rangeScalar(cell, field.valueType === "dateRange" ? "date" : "dateTime", notation.dates);
+      return rangeScalar(cell, field.valueType === "dateRange" ? "date" : "dateTime", notation);
     case "select": {
       if (!field.multiple) {
         const id = optionId(text, field);

@@ -3271,6 +3271,8 @@
         "result": "Importe as linhas"
       },
       "stepsLabel": "Etapas da importação",
+      "timeZone": "Os horários em {columns} são lidos no fuso horário {timeZone}.",
+      "timeZoneShown": "A pré-visualização os mostra no seu fuso horário, {timeZone}.",
       "update": "Registros existentes",
       "updated": "{count, plural, one {# registro atualizado} other {# registros atualizados}}",
       "warned": "{count, plural, one {# linha importada com aviso de endereço} other {# linhas importadas com avisos de endereço}}"
