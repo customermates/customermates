@@ -169,10 +169,6 @@ function selectionHandlers(
   };
 }
 
-function latestRow(records: RecordsStore, record: RecordRow) {
-  return records.items.find((item) => item.id === record.id) ?? record;
-}
-
 function fieldResult(record: RecordRow, field: RecordFieldView) {
   return record.fields.find((value) => value.fieldId === field.id)?.result;
 }
@@ -225,7 +221,7 @@ function useInlineSave(records: RecordsStore, record: RecordRow, field: RecordFi
     runUserAction(async () => {
       setBusy(true);
       try {
-        const outcome = await records.updateRecordField(latestRow(records, record), field.id, value);
+        const outcome = await records.updateRecordField(record, field.id, value);
         if (outcome.invalid?.length) toastZodErrorTree({ errors: outcome.invalid });
       } finally {
         setBusy(false);
@@ -241,7 +237,7 @@ function useFieldValueStore(records: RecordsStore, record: RecordRow, field: Rec
       records.rootStore,
       field,
       recordDraftValue(result?.state === "value" ? result.value : null, field),
-      (value) => records.updateRecordField(latestRow(records, record), field.id, value),
+      (value) => records.updateRecordField(record, field.id, value),
       onDone,
     );
   });
@@ -1040,7 +1036,7 @@ const InlineRelationshipPicker = observer(function InlineRelationshipPicker({
           ];
       setBusy(true);
       try {
-        const outcome = await records.updateRecordLinks(latestRow(records, record), changes);
+        const outcome = await records.updateRecordLinks(record, changes);
         if (outcome.saved) onDone();
         else if (outcome.invalid?.length) toastZodErrorTree({ errors: outcome.invalid });
       } finally {
