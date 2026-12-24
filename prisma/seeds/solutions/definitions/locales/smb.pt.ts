@@ -279,7 +279,7 @@ export const pt: Strings = {
     pipeline: "Pipeline",
     nextSteps: "Próximos passos",
     customers: "Clientes",
-    allContacts: "Todos os contatos",
+    allContacts: "Quem é quem",
     dueSoon: "Vencem em breve",
     priceList: "Tabela de preços",
     siteVisits: "Visitas técnicas",

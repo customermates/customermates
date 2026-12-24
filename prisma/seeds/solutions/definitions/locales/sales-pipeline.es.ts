@@ -363,7 +363,7 @@ export const es: Strings = {
     nextSteps: "Siguientes pasos",
     closed: "Ganadas y perdidas",
     accounts: "Cuentas",
-    contacts: "Todos los contactos",
+    contacts: "Quién es quién",
     dueSoon: "Tareas que vencen pronto",
     products: "Lista de precios",
     siteVisits: "Visitas técnicas",

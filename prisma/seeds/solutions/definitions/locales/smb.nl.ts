@@ -276,7 +276,7 @@ export const nl: Strings = {
     pipeline: "Pipeline",
     nextSteps: "Volgende stappen",
     customers: "Klanten",
-    allContacts: "Alle contactpersonen",
+    allContacts: "Wie is wie",
     dueSoon: "Binnenkort te doen",
     priceList: "Prijslijst",
     siteVisits: "Bezoeken op locatie",

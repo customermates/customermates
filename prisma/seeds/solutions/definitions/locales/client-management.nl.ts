@@ -337,7 +337,7 @@ export const nl: Strings = {
     upcomingReviews: "Komende evaluaties",
     noRecentContact: "Lang geen contact",
     pipeline: "Verkoopkansen per fase",
-    allContacts: "Alle contactpersonen",
+    allContacts: "Wie is wie",
     dueSoon: "Deadline nadert",
     reviewCalendar: "Evaluatiekalender",
   },

@@ -333,7 +333,7 @@ export const pl: Strings = {
     nextSteps: "Następne kroki",
     closed: "Wygrane i przegrane",
     accounts: "Klienci",
-    contacts: "Wszystkie kontakty",
+    contacts: "Kto jest kim",
     dueSoon: "Zadania z bliskim terminem",
     products: "Cennik",
     siteVisits: "Wizyty na miejscu",

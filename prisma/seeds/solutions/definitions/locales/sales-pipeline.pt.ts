@@ -362,7 +362,7 @@ export const pt: Strings = {
     nextSteps: "Próximos passos",
     closed: "Ganhas e perdidas",
     accounts: "Empresas",
-    contacts: "Todos os contatos",
+    contacts: "Quem é quem",
     dueSoon: "Tarefas a vencer",
     products: "Lista de preços",
     siteVisits: "Visitas técnicas",
