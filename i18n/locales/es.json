@@ -6432,7 +6432,7 @@
   "Runners": {
     "actions": "Opciones de {name}",
     "add": "Añadir runner",
-    "addDescription": "Indica la máquina en la que se ejecutará el runner. Recibes un token una sola vez; el runner lo usa para recoger tus tareas del agente en este espacio de trabajo.",
+    "addDescription": "Indica la máquina en la que se ejecutará el runner. Recibes un token una sola vez; el runner lo usa para recoger tus ejecuciones de agente en este espacio de trabajo.",
     "addTitle": "Añadir un runner",
     "clientNames": {
       "claude": "Claude Code",
@@ -6440,26 +6440,26 @@
       "gemini": "Gemini CLI"
     },
     "computersTitle": "Tus ordenadores",
-    "description": "Un runner ejecuta tus pasos del agente con tu propio Claude Code, Codex o Gemini CLI en tu máquina. Recoge las tareas de las automatizaciones de las que eres propietario, ejecuta la CLI en la que has iniciado sesión y devuelve el resultado. Customermates nunca recibe tu inicio de sesión de la CLI.",
+    "description": "Un runner ejecuta tus pasos de agente con tu propio Claude Code, Codex o Gemini CLI en tu máquina. Recoge las ejecuciones de las automatizaciones de las que eres propietario, usa la CLI en la que has iniciado sesión y devuelve el resultado. Customermates nunca recibe tu inicio de sesión de la CLI.",
     "dockerDescription": "Ejecuta el mismo runner en un contenedor. Monta la carpeta de inicio de sesión de tu CLI para que siga con la sesión iniciada. En macOS, Claude Code guarda su sesión en el Llavero: pasa ahí su clave de API o su token en una variable.",
     "dockerTitle": "Ejecutar con Docker",
     "empty": "Todavía no tienes ningún runner. Añade uno para ejecutar los pasos de agente con tu propia CLI.",
     "installDescription": "Necesita Node 24 y Claude Code, Codex o Gemini CLI, con la sesión iniciada en esa máquina.",
     "installTitle": "Ejecutar con Node",
-    "jobMinutes": "Límite de tiempo por tarea",
-    "jobMinutesDescription": "Cuánto puede durar una tarea antes de que el runner la detenga, de 10 a 120 minutos. Las tareas que esperan detrás de una tarea larga también esperan más antes de terminar por tiempo agotado.",
-    "jobMinutesFor": "Límite de tiempo por tarea en {name}",
-    "jobMinutesMeta": "hasta {minutes} min por tarea",
+    "jobMinutes": "Límite de tiempo por ejecución",
+    "jobMinutesDescription": "Cuánto puede durar una ejecución antes de que el runner la detenga, de 10 a 120 minutos. Las ejecuciones que esperan detrás de una ejecución larga también esperan más antes de terminar por tiempo agotado.",
+    "jobMinutesFor": "Límite de tiempo por ejecución en {name}",
+    "jobMinutesMeta": "hasta {minutes} min por ejecución",
     "jobMinutesValue": "{minutes} min",
     "noClients": "No se encontró ninguna CLI",
     "offline": {
-      "body": "Tus tareas del agente están esperando y en los últimos 10 minutos no se ha conectado ningún runner tuyo que pueda hacerse cargo de ellas. Inicia tu runner o revisa la máquina en la que se ejecuta. Una tarea que espera más de 15 minutos termina por tiempo agotado.",
+      "body": "Tus ejecuciones de agente están esperando y en los últimos 10 minutos no se ha conectado ningún runner tuyo que pueda hacerse cargo de ellas. Inicia tu runner o revisa la máquina en la que se ejecuta. Una ejecución que espera más de 15 minutos termina por tiempo agotado.",
       "title": "Tu runner está sin conexión"
     },
     "offlineSince": "Sin conexión desde {date}",
     "owner": "Añadido por",
     "revoke": "Revocar",
-    "revokeDescription": "{name} ya no puede recoger tareas, y las tareas que está ejecutando o que lo esperan terminan como canceladas. Esta acción no se puede deshacer. Añade un nuevo runner para volver a conectar la máquina.",
+    "revokeDescription": "{name} ya no puede recoger ejecuciones, y las que tiene en curso o que lo esperan terminan como canceladas. Esta acción no se puede deshacer. Añade un nuevo runner para volver a conectar la máquina.",
     "revokeTitle": "¿Revocar este runner?",
     "sending": "Permitir envío",
     "sendingFor": "Permitir envío en {name}",
@@ -6476,7 +6476,7 @@
     "toastRevoked": "Runner revocado",
     "tokenCreated": "Runner añadido. Copia el token ahora, solo se muestra una vez.",
     "tokenLabel": "Token del runner",
-    "tokenWarning": "Cualquiera con este token puede recoger tus tareas de runner en este espacio de trabajo. Revoca el runner si el token se filtra.",
+    "tokenWarning": "Cualquiera con este token puede recoger tus ejecuciones de runner en este espacio de trabajo. Revoca el runner si el token se filtra.",
     "withheld": "Tu rol no puede ver los runners, así que aquí no aparece ninguno."
   },
   "ScheduleMeeting": {

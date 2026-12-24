@@ -1503,7 +1503,7 @@
       }
     },
     "startsOn": {
-      "event": "Num evento",
+      "event": "Em um evento",
       "label": "Como começa",
       "replacesEventVersion": "Ao salvar, esta versão substitui a automação iniciada por um evento. Cancelar a mantém como estava.",
       "schedule": "Com agendamento"
@@ -2195,7 +2195,7 @@
       "unipileDisconnectedAccount": "O canal está desconectado. O proprietário dele precisa reconectá-lo em Canais e calendários antes de poder usá-lo novamente.",
       "unipileFeatureUnavailable": "Isto não está disponível neste canal. Tentar novamente não vai ajudar; a equipe foi notificada.",
       "unipileInvalidRequest": "O provedor rejeitou a solicitação por ser inválida. Verifique os identificadores e os parâmetros.",
-      "unipileMessagingUnavailable": "O e-mail não está disponível para esta conta. Escolha um canal de e-mail ligado; o acesso ao calendário é independente.",
+      "unipileMessagingUnavailable": "O e-mail não está disponível para esta conta. Escolha um canal de e-mail conectado; o acesso ao calendário é independente.",
       "unipileProviderError": "O provedor está com problemas no momento. Tente novamente em instantes.",
       "unipileProviderRejected": "O provedor rejeitou esta solicitação. Repeti-la sem alterações não vai ajudar; verifique antes os destinatários, o conteúdo ou o destino.",
       "unipileRateLimit": "Este canal atingiu o limite por enquanto. Você pode tentar novamente {retryAfter}. Saiba mais em https://customermates.com/docs/messaging-rate-limits.",
@@ -2843,8 +2843,8 @@
     "paidSubscriptionRequired": "Conectar canais exige uma assinatura ativa ou um período de teste que não tenha expirado.",
     "productUnavailable": "Indisponível",
     "provider": "Provedor",
-    "providerReason": "Motivo do fornecedor",
-    "providerReasonUnavailable": "O fornecedor não indicou um motivo.",
+    "providerReason": "Motivo do provedor",
+    "providerReasonUnavailable": "O provedor não indicou um motivo.",
     "reactivate": "Reativar",
     "resync": "Ressincronizar",
     "resyncFailedDescription": "Não foi possível iniciar a ressincronização. Tente de novo ou fale com o suporte.",
@@ -6432,7 +6432,7 @@
   "Runners": {
     "actions": "Opções de {name}",
     "add": "Adicionar runner",
-    "addDescription": "Indique a máquina onde o runner vai funcionar. Recebe um token uma só vez; o runner usa-o para recolher as suas tarefas do agente neste espaço de trabalho.",
+    "addDescription": "Dê um nome à máquina em que o runner será executado. Você recebe um token uma única vez, e o runner o usa para buscar suas execuções de agente neste espaço de trabalho.",
     "addTitle": "Adicionar um runner",
     "clientNames": {
       "claude": "Claude Code",
@@ -6440,26 +6440,26 @@
       "gemini": "Gemini CLI"
     },
     "computersTitle": "Seus computadores",
-    "description": "Um runner executa os seus passos do agente com o seu próprio Claude Code, Codex ou Gemini CLI na sua máquina. Recolhe as tarefas das automações de que é proprietário, executa a CLI em que iniciou sessão e devolve o resultado. A Customermates nunca recebe o seu início de sessão da CLI.",
-    "dockerDescription": "Executa o mesmo runner num contentor. Monte a pasta de início de sessão da sua CLI para que continue com a sessão iniciada. No macOS, o Claude Code guarda a sessão no Porta-chaves: passe aí a chave de API ou o token dele numa variável.",
+    "description": "Um runner executa suas etapas de agente com o seu próprio Claude Code, Codex ou Gemini CLI na sua máquina. Ele busca as execuções das automações das quais você é proprietário, usa a CLI em que você está conectado e devolve o resultado. O Customermates nunca recebe seu login da CLI.",
+    "dockerDescription": "Executa o mesmo runner em um contêiner. Monte a pasta de login da sua CLI para que ela continue conectada. No macOS, o Claude Code guarda o login no Acesso às Chaves: passe ali a chave de API ou o token dele em uma variável.",
     "dockerTitle": "Executar com Docker",
-    "empty": "Ainda não tem nenhum runner. Adicione um para executar as etapas de agente com a sua própria CLI.",
-    "installDescription": "Requer Node 24 e Claude Code, Codex ou Gemini CLI, com sessão iniciada nessa máquina.",
+    "empty": "Você ainda não tem nenhum runner. Adicione um para executar etapas de agente com a sua própria CLI.",
+    "installDescription": "Requer Node 24 e Claude Code, Codex ou Gemini CLI, com login feito nessa máquina.",
     "installTitle": "Executar com Node",
-    "jobMinutes": "Limite de tempo por tarefa",
-    "jobMinutesDescription": "Quanto tempo uma tarefa pode correr antes de o runner a parar, de 10 a 120 minutos. As tarefas que esperam atrás de uma tarefa longa também esperam mais antes de terminar por tempo esgotado.",
-    "jobMinutesFor": "Limite de tempo por tarefa em {name}",
-    "jobMinutesMeta": "até {minutes} min por tarefa",
+    "jobMinutes": "Limite de tempo por execução",
+    "jobMinutesDescription": "Quanto tempo uma execução pode durar antes que o runner a interrompa, de 10 a 120 minutos. As execuções que esperam atrás de uma execução longa também esperam mais antes de terminar por tempo esgotado.",
+    "jobMinutesFor": "Limite de tempo por execução em {name}",
+    "jobMinutesMeta": "até {minutes} min por execução",
     "jobMinutesValue": "{minutes} min",
     "noClients": "Nenhuma CLI encontrada",
     "offline": {
-      "body": "As suas tarefas do agente estão à espera e, nos últimos 10 minutos, não se ligou nenhum runner seu que as possa assumir. Inicie o runner ou verifique a máquina onde funciona. Uma tarefa que espera mais de 15 minutos termina por tempo esgotado.",
-      "title": "O seu runner está offline"
+      "body": "Suas execuções de agente estão esperando e, nos últimos 10 minutos, nenhum runner seu que possa assumi-las se conectou. Inicie o runner ou verifique a máquina em que ele é executado. Uma execução que espera mais de 15 minutos termina por tempo esgotado.",
+      "title": "Seu runner está offline"
     },
     "offlineSince": "Offline desde {date}",
     "owner": "Adicionado por",
     "revoke": "Revogar",
-    "revokeDescription": "{name} deixa de poder recolher tarefas, e as tarefas que está a executar ou que esperam por ele terminam como canceladas. Esta ação não pode ser anulada. Adicione um novo runner para voltar a ligar a máquina.",
+    "revokeDescription": "{name} não pode mais buscar execuções, e as execuções em andamento nele ou que esperam por ele terminam como canceladas. Esta ação não pode ser desfeita. Adicione um novo runner para conectar a máquina de novo.",
     "revokeTitle": "Revogar este runner?",
     "sending": "Permitir envio",
     "sendingFor": "Permitir envio em {name}",
@@ -6467,17 +6467,17 @@
     "startCommand": "Comando de início",
     "startCommandCopied": "Comando de início copiado. Ele lê o token do runner em CUSTOMERMATES_RUNNER_TOKEN.",
     "status": {
-      "neverSeen": "Nunca ligado",
+      "neverSeen": "Nunca conectado",
       "offline": "Offline",
       "online": "Online",
       "revoked": "Revogado"
     },
     "title": "Runners",
     "toastRevoked": "Runner revogado",
-    "tokenCreated": "Runner adicionado. Copie o token agora, só é mostrado uma vez.",
+    "tokenCreated": "Runner adicionado. Copie o token agora, ele só é mostrado uma vez.",
     "tokenLabel": "Token do runner",
-    "tokenWarning": "Qualquer pessoa com este token pode recolher as suas tarefas de runner neste espaço de trabalho. Revogue o runner se o token for divulgado.",
-    "withheld": "A sua função não pode ver os runners, por isso nenhum é listado aqui."
+    "tokenWarning": "Qualquer pessoa com este token pode buscar suas execuções de runner neste espaço de trabalho. Revogue o runner se o token vazar.",
+    "withheld": "Sua função não pode ver os runners, por isso nenhum aparece aqui."
   },
   "ScheduleMeeting": {
     "action": "Agendar reunião",
