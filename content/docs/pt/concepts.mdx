@@ -21,9 +21,21 @@ Os nomes seguem o seu negócio, então a sua lista de negócios pode se chamar O
 
 ## Como o valor total de um negócio é calculado? [#how-is-a-deals-total-value-calculated]
 
-Quando você vende produtos ou serviços, a configuração do espaço de trabalho com IA dá à sua lista de negócios **Itens de linha**, uma sublista: cada linha pertence a um negócio, é editada dentro dele, compartilha o acesso dele e é removida com ele. Cada linha tem uma oferta, uma quantidade, um modo de preço e um preço unitário efetivo. **Valor da linha = quantidade × preço unitário efetivo**. O valor do negócio é a soma dos valores das linhas; sem itens de linha, é um simples valor monetário. A mesma oferta pode aparecer em várias linhas. O preço dinâmico acompanha as mudanças posteriores no preço da oferta; o preço salvo mantém o preço capturado. Todo campo monetário carrega a própria moeda, e valores em moedas diferentes nunca são somados em silêncio.
+Quando você vende produtos ou serviços, a configuração do espaço de trabalho com IA dá à sua lista de negócios **Itens de linha**, uma sublista: cada linha pertence a um negócio, é editada dentro dele, compartilha o acesso dele e é removida com ele. Cada linha tem uma oferta, uma quantidade, um preço unitário e um valor. **Valor da linha = quantidade × preço unitário**. O valor do negócio é a soma dos valores das linhas; sem itens de linha, é um simples valor monetário. A mesma oferta pode aparecer em várias linhas. O preço unitário é sempre o preço atual da oferta e não pode ser sobrescrito: quando o preço da oferta muda, todas as linhas com essa oferta mudam também, inclusive em negócios ganhos, veja [Antes de aumentar um preço](#keep-the-prices-of-won-deals). Em espaços de trabalho criados antes da configuração com IA, as linhas podem ter um campo **Preço**: **Preço atual** acompanha a oferta, **Preço salvo** mantém o preço capturado no momento da escolha. Todo campo monetário carrega a própria moeda, e valores em moedas diferentes nunca são somados em silêncio.
 
 O total é um cálculo configurado, então quem gerencia o esquema pode alterá-lo ou transformá-lo em um valor manual depois de ver a prévia dos registros e widgets afetados. Uma entrada ausente, um valor que você não pode ver, zero e um erro de cálculo são estados diferentes. Veja [pipeline ponderado](#how-does-a-weighted-pipeline-work).
+
+## Antes de aumentar um preço: mantenha os preços dos negócios ganhos [#keep-the-prices-of-won-deals]
+
+Quando você muda o preço de uma oferta, as linhas de todos os negócios com essa oferta mudam também, inclusive em negócios já ganhos. Para aumentar um preço sem alterar os negócios existentes, deixe a oferta antiga como está e adicione uma segunda:
+
+1. Na sua lista de ofertas, adicione um registro com o novo preço, por exemplo **Consultoria 2027**.
+2. Nos novos negócios, escolha a nova oferta nas linhas. As linhas com a oferta antiga mantêm o preço unitário, e os negócios delas mantêm o valor.
+3. Se um negócio em aberto deve receber o novo preço, abra a linha dele, escolha a nova oferta e clique em **Salvar**.
+
+Depois disso, não mude o preço da oferta antiga e não a exclua: as linhas dela ainda tiram o preço de lá.
+
+Se você prefere manter uma única oferta, pode salvar o preço em cada linha. Em **Modelo de dados**, abra **Itens de linha** e depois o campo **Preço unitário**; em **Mais opções**, defina **Atualizações** como **Salvo sob solicitação** e ative **Permitir que as pessoas o sobrescrevam**. As linhas existentes mantêm o preço que têm naquele momento. A partir daí, cada linha nova exige um passo a mais: abra a linha, escolha a oferta, clique em **Capturar valor** ao lado do preço unitário e depois em **Salvar**. Uma linha sem preço capturado ou digitado não tem preço unitário e falta no valor do negócio.
 
 ## Como os relacionamentos vinculam registros, por exemplo um contato a várias organizações? [#how-do-relationships-link-records]
 

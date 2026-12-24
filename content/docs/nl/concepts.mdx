@@ -21,9 +21,21 @@ De namen volgen je bedrijf, dus je dealslijst kan Kansen of Bestellingen heten. 
 
 ## Hoe wordt de totale waarde van een deal berekend? [#how-is-a-deals-total-value-calculated]
 
-Als je producten of diensten verkoopt, geeft de AI-setup je dealslijst **Regelitems**, een sublijst: elke regel hoort bij één deal, wordt erin bewerkt, deelt de toegang ervan en wordt er samen mee verwijderd. Elke regel heeft een aanbodonderdeel, een aantal, een prijsstelling en een effectieve eenheidsprijs. **Regelbedrag = aantal × effectieve eenheidsprijs**. De dealwaarde is de som van de regelbedragen; zonder regelitems is het een gewone geldwaarde. Hetzelfde aanbodonderdeel kan op meerdere regels voorkomen. Actuele prijs volgt latere wijzigingen in de prijs van het aanbodonderdeel; opgeslagen prijs behoudt de vastgelegde prijs. Elk geldveld heeft zijn eigen valuta, en bedragen in verschillende valuta worden nooit stilzwijgend opgeteld.
+Als je producten of diensten verkoopt, geeft de AI-setup je dealslijst **Regelitems**, een sublijst: elke regel hoort bij één deal, wordt erin bewerkt, deelt de toegang ervan en wordt er samen mee verwijderd. Elke regel heeft een aanbodonderdeel, een aantal, een eenheidsprijs en een bedrag. **Regelbedrag = aantal × eenheidsprijs**. De dealwaarde is de som van de regelbedragen; zonder regelitems is het een gewone geldwaarde. Hetzelfde aanbodonderdeel kan op meerdere regels voorkomen. De eenheidsprijs is altijd de actuele prijs van het aanbodonderdeel en kan niet worden overschreven: verandert de prijs van het aanbodonderdeel, dan verandert elke regel met dat onderdeel mee, ook in gewonnen deals, zie [Voordat je een prijs verhoogt](#keep-the-prices-of-won-deals). In werkruimtes die vóór de AI-setup zijn aangemaakt, kunnen regels een veld **Prijsstelling** hebben: **Actuele prijs** volgt het aanbodonderdeel, **Opgeslagen prijs** behoudt de prijs die bij die keuze is vastgelegd. Elk geldveld heeft zijn eigen valuta, en bedragen in verschillende valuta worden nooit stilzwijgend opgeteld.
 
 Het totaal is een geconfigureerde berekening, dus wie het schema beheert, kan het wijzigen of omzetten in een handmatige waarde nadat de betrokken records en widgets in de voorvertoning zijn bekeken. Een ontbrekende invoer, een waarde die je niet mag zien, nul en een rekenfout zijn verschillende toestanden. Zie [gewogen pipeline](#how-does-a-weighted-pipeline-work).
+
+## Voordat je een prijs verhoogt: behoud de prijzen van gewonnen deals [#keep-the-prices-of-won-deals]
+
+Als je de prijs van een aanbodonderdeel wijzigt, veranderen de regels van alle deals met dat onderdeel mee, ook in deals die je al hebt gewonnen. Wil je een prijs verhogen zonder bestaande deals te wijzigen, laat het oude aanbodonderdeel dan zoals het is en voeg een tweede toe:
+
+1. Voeg in je aanbodlijst een record toe met de nieuwe prijs, bijvoorbeeld **Advies 2027**.
+2. Kies in nieuwe deals het nieuwe aanbodonderdeel op de regels. Regels met het oude onderdeel behouden hun eenheidsprijs, en hun deals behouden hun waarde.
+3. Moet een open deal de nieuwe prijs krijgen, open dan de regel, kies het nieuwe aanbodonderdeel en klik op **Opslaan**.
+
+Wijzig de prijs van het oude aanbodonderdeel daarna niet meer en verwijder het niet: de regels ervan halen hun prijs er nog steeds vandaan.
+
+Houd je liever één aanbodonderdeel aan, dan kun je de prijs op elke regel opslaan. Open in **Datamodel** de lijst **Regelitems** en daarna het veld **Eenheidsprijs**, zet onder **Meer opties** de optie **Bijwerken** op **Opgeslagen op verzoek** en schakel **Laat mensen het overschrijven** in. Bestaande regels behouden de prijs die ze op dat moment hebben. Vanaf dan vraagt elke nieuwe regel één stap extra: open de regel, kies het aanbodonderdeel, klik naast de eenheidsprijs op **Waarde vastleggen** en daarna op **Opslaan**. Een regel zonder vastgelegde of ingetypte prijs heeft geen eenheidsprijs en ontbreekt in de dealwaarde.
 
 ## Hoe koppelen relaties records, bijvoorbeeld een contactpersoon aan meerdere organisaties? [#how-do-relationships-link-records]
 

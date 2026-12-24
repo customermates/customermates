@@ -21,9 +21,21 @@ Les noms suivent votre activité : votre liste d’affaires peut donc s’appel
 
 ## Comment la valeur totale d’une affaire est-elle calculée ? [#how-is-a-deals-total-value-calculated]
 
-Quand vous vendez des produits ou des services, la configuration IA de l’espace de travail donne à votre liste d’affaires des **Lignes**, une sous-liste : chaque ligne appartient à une affaire, se modifie à l’intérieur de celle-ci, partage ses accès et est supprimée avec elle. Chaque ligne a un article, une quantité, un mode de tarification et un prix unitaire effectif. **Montant de la ligne = quantité × prix unitaire effectif**. La valeur de l’affaire est la somme des montants des lignes ; sans lignes, c’est une simple valeur monétaire. Un même article peut apparaître sur plusieurs lignes. La tarification en direct suit les modifications ultérieures du prix de l’article ; la tarification enregistrée conserve le prix relevé. Chaque champ monétaire porte sa propre devise, et les montants en devises différentes ne sont jamais additionnés en silence.
+Quand vous vendez des produits ou des services, la configuration IA de l’espace de travail donne à votre liste d’affaires des **Lignes**, une sous-liste : chaque ligne appartient à une affaire, se modifie à l’intérieur de celle-ci, partage ses accès et est supprimée avec elle. Chaque ligne a un article, une quantité, un prix unitaire et un montant. **Montant de la ligne = quantité × prix unitaire**. La valeur de l’affaire est la somme des montants des lignes ; sans lignes, c’est une simple valeur monétaire. Un même article peut apparaître sur plusieurs lignes. Le prix unitaire est toujours le prix actuel de l’article et ne peut pas être remplacé à la main. Quand le prix de l’article change, toutes les lignes avec cet article changent aussi, même dans les affaires gagnées, voir [Avant d’augmenter un prix](#keep-the-prices-of-won-deals). Dans les espaces de travail créés avant la configuration IA, les lignes peuvent avoir un champ **Tarification**, où **Prix actuel** suit l’article ; **Prix enregistré** conserve le prix relevé au moment de ce choix. Chaque champ monétaire porte sa propre devise, et les montants en devises différentes ne sont jamais additionnés en silence.
 
 Le total est un calcul configuré : une personne qui gère le modèle de données peut donc le modifier ou le transformer en valeur manuelle après avoir prévisualisé les enregistrements et les widgets concernés. Une entrée manquante, une valeur que vous n’avez pas le droit de voir, zéro et une erreur de calcul sont des états différents. Voir [pipeline pondéré](#how-does-a-weighted-pipeline-work).
+
+## Avant d’augmenter un prix, gardez les prix des affaires gagnées [#keep-the-prices-of-won-deals]
+
+Quand vous changez le prix d’un article, les lignes de toutes les affaires avec cet article changent aussi, même dans les affaires déjà gagnées. Pour augmenter un prix sans modifier les affaires existantes, laissez l’ancien article tel quel et ajoutez-en un second.
+
+1. Dans votre liste d’articles, ajoutez un enregistrement avec le nouveau prix, par exemple **Conseil 2027**.
+2. Dans les nouvelles affaires, choisissez le nouvel article sur les lignes. Les lignes avec l’ancien article gardent leur prix unitaire, et leurs affaires gardent leur valeur.
+3. Si une affaire en cours doit recevoir le nouveau prix, ouvrez sa ligne, choisissez le nouvel article et cliquez sur **Enregistrer**.
+
+Ensuite, ne changez plus le prix de l’ancien article et ne le supprimez pas, car ses lignes en tirent toujours leur prix.
+
+Si vous préférez garder un seul article, vous pouvez enregistrer le prix sur chaque ligne. Dans **Modèle de données**, ouvrez **Lignes**, puis le champ **Prix unitaire**. Sous **Plus d’options**, réglez **Mise à jour** sur **Enregistré sur demande** et activez **Autoriser la saisie par-dessus**. Les lignes existantes gardent le prix qu’elles ont à ce moment-là. Ensuite, chaque nouvelle ligne demande une étape de plus. Ouvrez-la, choisissez l’article, cliquez sur **Capturer la valeur** à côté du prix unitaire, puis sur **Enregistrer**. Une ligne sans prix capturé ou saisi n’a pas de prix unitaire et manque dans la valeur de l’affaire.
 
 ## Comment les relations lient-elles les enregistrements, par exemple un contact à plusieurs organisations ? [#how-do-relationships-link-records]
 
