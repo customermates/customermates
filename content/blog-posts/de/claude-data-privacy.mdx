@@ -166,7 +166,7 @@ Alles, was ein Tool zurückgibt, wird Teil der Unterhaltung und geht damit an An
 | `query_crm_records`, `search_crm_records` | Die Felder der gefundenen Datensätze (die Abfrage kann sie mit `fields` begrenzen) und die Suchbegriffe, die Claude formuliert |
 | `read_crm_record` | Der ganze Datensatz: Feldwerte, Notizen und Verknüpfungen |
 | `export_crm_records` | Eine ganze Liste als JSON, bis zu 5.000 Datensätze, soweit die Rolle sie lesen darf |
-| `get_messaging_threads` (Cloud, ab Pro, Rolle mit Berechtigung Inbox-Nachrichten) | Der Text ganzer Gesprächsverläufe, die Claude öffnet |
+| `get_messaging_threads` (Cloud, ab Pro, Rolle mit Berechtigung „Nachrichten im Posteingang“) | Der Text ganzer Gesprächsverläufe, die Claude öffnet |
 | `search`, `fetch` | Treffer und Text aus der Wissensdatenbank, aus Dateien an lesbaren Datensätzen (extrahierter Text) und aus Datensätzen |
 | Nie | Listen und Datensätze, die Ihre Rolle nicht lesen darf, und Datensätze, die Claude nicht abruft. Auch Ihr Customermates-Passwort nicht: Die Anmeldung läuft per OAuth im Fenster von Customermates |
 
@@ -181,7 +181,7 @@ Die Schritte folgen der [Connector-Anleitung](/docs/connect-custom-connector), d
     Notieren Sie, was Claude tun soll, zum Beispiel Gesprächsnotizen dem richtigen Kontakt zuordnen, und welche Listen und Felder es dafür braucht. Das ist der Zweck aus Schritt 1 der Checkliste.
   </Step>
   <Step title="Rolle mit engem Zugriff anlegen">
-    Öffnen Sie **Einstellungen › Rollen** und klicken Sie auf **Neue Rolle**. Im Tab **Datensatztypen** vergeben Sie nur die Listen, die die Aufgabe braucht, mit **Lesen** **Alle** (oder **Zugewiesen**, dann nur Datensätze, die dem Nutzer zugewiesen sind) und ohne **Erstellen**, **Bearbeiten** und **Löschen**. Neue Rollen starten ohne Datensatzzugriff. Im Tab **Workspace** braucht die Rolle **Lesen** **Alle** in der Zeile **API & Webhooks**, sonst verweigert der MCP-Server die Verbindung; setzen Sie **Inbox-Nachrichten** und **Mitglieder & Rollen** auf **Keine**. Berechtigungen auf Feldebene gibt es nicht: Die Rolle gilt für alle Felder einer Liste. Legen Sie Sensibles in eine eigene Liste, die die Rolle nicht lesen darf.
+    Öffnen Sie **Einstellungen › Rollen** und klicken Sie auf **Neue Rolle**. Im Tab **Datensatztypen** vergeben Sie nur die Listen, die die Aufgabe braucht, mit **Lesen** **Alle** (oder **Zugewiesen**, dann nur Datensätze, die dem Nutzer zugewiesen sind) und ohne **Erstellen**, **Bearbeiten** und **Löschen**. Neue Rollen starten ohne Datensatzzugriff. Im Tab **Workspace** braucht die Rolle **Lesen** **Alle** in der Zeile **API & Webhooks**, sonst verweigert der MCP-Server die Verbindung; setzen Sie **Nachrichten im Posteingang** und **Mitglieder & Rollen** auf **Keine**. Berechtigungen auf Feldebene gibt es nicht: Die Rolle gilt für alle Felder einer Liste. Legen Sie Sensibles in eine eigene Liste, die die Rolle nicht lesen darf.
   </Step>
   <Step title="Eigenen Nutzer für Claude anlegen">
     Laden Sie unter **Einstellungen › Mitglieder** einen Nutzer mit dieser Rolle ein; er belegt einen Platz. Eine Verbindung trägt die Rechte des Nutzers, der zugelassen hat, ohne Scope je Key: Mit Ihrem eigenen Nutzer sähe Claude alles, was Sie sehen. Setzen Sie ein Mitglied auf **Inaktiv**, sperrt das auch seine MCP-Verbindungen.

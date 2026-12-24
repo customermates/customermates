@@ -432,7 +432,7 @@ Leggi in una sola chiamata l’utente corrente, l’azienda (lo spazio di lavoro
 
 #### `list_users`
 
-Membri del team con id, nome, e-mail, roleId e stato. Quando il ruolo di chi chiama ha l’accesso in lettura Assegnati su Utenti e ruoli, viene restituito solo chi chiama.
+Membri del team con id, nome, e-mail, roleId e stato. Quando il ruolo di chi chiama ha l’accesso in lettura Assegnati su Membri e ruoli, viene restituito solo chi chiama.
 
 **Sola lettura.** Facoltativo: `searchTerm`, `filters`, `sortDescriptor`, `page`, `pageSize`.
 
@@ -787,7 +787,7 @@ Facoltativo: `firstName`, `lastName`, `avatarUrl`, `theme`, `displayLanguage`, `
 
 #### `manage_team`
 
-Invita membri via e-mail (action invite, fino a 20, invia vere e-mail di invito), restituisci il link di invito (invite_link), cambia il ruolo e lo stato di un membro (update_member) o rimuovi un membro dallo spazio di lavoro (remove_member). Per update_member e remove_member, identifica il membro tramite userId o e-mail; se li fornisci entrambi, devono coincidere. remove_member termina l’accesso del membro, revoca le sue chiavi API per questo spazio di lavoro, fa smettere di funzionare i suoi collegamenti MCP al suo interno, scollega i canali che ha collegato qui e rifiuta una richiesta in sospeso; invia al membro rimosso una vera e-mail (nessuna per una richiesta rifiutata), e i suoi record restano. invite e invite_link richiedono Crea su Utenti e ruoli; update_member e remove_member richiedono Modifica, come REST.
+Invita membri via e-mail (action invite, fino a 20, invia vere e-mail di invito), restituisci il link di invito (invite_link), cambia il ruolo e lo stato di un membro (update_member) o rimuovi un membro dallo spazio di lavoro (remove_member). Per update_member e remove_member, identifica il membro tramite userId o e-mail; se li fornisci entrambi, devono coincidere. remove_member termina l’accesso del membro, revoca le sue chiavi API per questo spazio di lavoro, fa smettere di funzionare i suoi collegamenti MCP al suo interno, scollega i canali che ha collegato qui e rifiuta una richiesta in sospeso; invia al membro rimosso una vera e-mail (nessuna per una richiesta rifiutata), e i suoi record restano. invite e invite_link richiedono Crea su Membri e ruoli; update_member e remove_member richiedono Modifica, come REST.
 
 **Irreversibile o elimina dati.** Obbligatorio: `action`. Facoltativo: `emails`, `userId`, `email`, `roleId`, `status`.
 

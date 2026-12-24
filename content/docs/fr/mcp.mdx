@@ -432,7 +432,7 @@ Lire en un seul appel l’utilisateur courant, l’entreprise (l’espace de tra
 
 #### `list_users`
 
-Membres de l’équipe avec id, name, email, roleId et status. Quand le rôle de l’appelant a l’accès en lecture Assignés sur Utilisateurs et rôles, seul l’appelant est renvoyé.
+Membres de l’équipe avec id, name, email, roleId et status. Quand le rôle de l’appelant a l’accès en lecture Assignés sur Membres et rôles, seul l’appelant est renvoyé.
 
 **Lecture seule.** Facultatif : `searchTerm`, `filters`, `sortDescriptor`, `page`, `pageSize`.
 
@@ -787,7 +787,7 @@ Facultatif : `firstName`, `lastName`, `avatarUrl`, `theme`, `displayLanguage`, 
 
 #### `manage_team`
 
-Inviter des membres par e-mail (action invite, jusqu’à 20, envoie de vrais e-mails d’invitation), renvoyer le lien d’invitation (invite_link), modifier le rôle et le statut d’un membre (update_member) ou retirer un membre de l’espace de travail (remove_member). Pour update_member et remove_member, identifier le membre par userId ou email ; si vous fournissez les deux, ils doivent correspondre. remove_member met fin à l’accès du membre, révoque ses clés API pour cet espace de travail, y arrête ses connexions MCP, déconnecte les canaux qu’il y a connectés et refuse une demande en attente ; il envoie au membre retiré un vrai e-mail (aucun pour une demande refusée), et ses enregistrements restent. invite et invite_link exigent Créer sur Utilisateurs et rôles ; update_member et remove_member exigent Modifier, comme REST.
+Inviter des membres par e-mail (action invite, jusqu’à 20, envoie de vrais e-mails d’invitation), renvoyer le lien d’invitation (invite_link), modifier le rôle et le statut d’un membre (update_member) ou retirer un membre de l’espace de travail (remove_member). Pour update_member et remove_member, identifier le membre par userId ou email ; si vous fournissez les deux, ils doivent correspondre. remove_member met fin à l’accès du membre, révoque ses clés API pour cet espace de travail, y arrête ses connexions MCP, déconnecte les canaux qu’il y a connectés et refuse une demande en attente ; il envoie au membre retiré un vrai e-mail (aucun pour une demande refusée), et ses enregistrements restent. invite et invite_link exigent Créer sur Membres et rôles ; update_member et remove_member exigent Modifier, comme REST.
 
 **Irréversible ou supprime des données.** Obligatoire : `action`. Facultatif : `emails`, `userId`, `email`, `roleId`, `status`.
 
