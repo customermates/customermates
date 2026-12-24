@@ -17,6 +17,7 @@ blogPost:
   backToBlog: Terug naar blog
   by: door Benjamin Wagner
   date: 2026-12-23
+  updated: 2026-12-24
   tags:
     - CRM MCP-server
     - Claude
@@ -46,7 +47,7 @@ De naam van elk CRM verwijst naar de eigen MCP-pagina van de aanbieder. "Niet ve
 | --- | --- | --- | --- | --- |
 | [ActiveCampaign](https://developers.activecampaign.com/page/mcp) | 454 | Alleen opgeslagen sjablonen | Ja, campagnes en WhatsApp-sjablonen, met een bevestigingsstap | Starter, $15 per maand voor 1.000 contactpersonen, jaarlijks gefactureerd |
 | [Affinity](https://support.affinity.co/s/article/Getting-started-with-Affinity-MCP) | 113 | Ja, na een bevestiging | Nee | Scale, $2.300 per gebruiker per jaar |
-| [Attio](https://docs.attio.com/mcp/overview) | 54 | Alleen taken, opmerkingen en opgeslagen weergaven | Nee | Free, tot 3 plekken |
+| [Attio](https://docs.attio.com/mcp/overview) | 54, de [SQL-tool](https://docs.attio.com/sql/overview) alleen met het Ultra-abonnement | Alleen taken, opmerkingen en opgeslagen weergaven | Nee | Free, tot 3 plekken |
 | [Bitrix24](https://helpdesk.bitrix24.com/open/25866707/) | Niet vermeld | Niet vermeld | Ja, e-mail | Basic Vibe+, $69 per organisatie per maand, jaarlijks gefactureerd |
 | [Breakcold](https://docs.breakcold.com/api/mcp) | 73 | Records niet, die worden gearchiveerd; taken, notities en velden wel | Ja, standaard na een voorbeeldweergave | X1, $49 per plek per maand |
 | [Brevo](https://developers.brevo.com/docs/mcp-protocol) | 193 | Niet vermeld | Ja op de volledige server; de kant-en-klare connectors maken alleen concepten | Free |
@@ -58,9 +59,9 @@ De naam van elk CRM verwijst naar de eigen MCP-pagina van de aanbieder. "Niet ve
 | [Dex](https://getdex.com/docs/ai/mcp-server), een persoonlijk CRM | 92 | Ja, definitief | Ja, antwoorden per e-mail in gesprekken die Dex heeft gemarkeerd | Premium, $12 per maand, jaarlijks gefactureerd, 100 bewerkingen per maand |
 | [EspoCRM](https://github.com/espocrm/ext-mcp) | Je beheerder bepaalt het | Ja | Niet vermeld | Gratis extensie voor je eigen EspoCRM, alleen voor AI-clients met MCP 2026-07-28 |
 | [Fluid CRM](https://fluidcrm.io/api-docs/) | 21 | Nee | Nee | $16 per plek per maand |
-| [folk](https://developer.folk.app/mcp/overview) | 70 | Geen personen, bedrijven of deals | Ja, e-mailcampagnes | Standard, $24 per gebruiker per maand, jaarlijks gefactureerd |
+| [folk](https://developer.folk.app/mcp/overview) | 70, [zes verouderde](https://developer.folk.app/mcp/tools) niet meegeteld | Geen personen, bedrijven of deals | Ja, e-mailcampagnes | Standard, $24 per gebruiker per maand, jaarlijks gefactureerd |
 | [GoHighLevel](https://marketplace.gohighlevel.com/docs/other/mcp/) | 4, die samen 717 acties dekken | Ja | Ja | Niet vermeld |
-| [HubSpot](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server) | 49 | Alleen segmenten | Alleen door een contactpersoon in een sequence te zetten | Free |
+| [HubSpot](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server) | 49, waarvan [45 voor een custom connector](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/remote-mcp-server-tools) | Alleen segmenten | Alleen door een contactpersoon in een sequence te zetten | Free |
 | [Kommo](https://developers.kommo.com/reference/kommo-mcp) | 90 | Geen leads of contactpersonen | Ja, antwoorden in open chats | Niet vermeld |
 | [Lightfield](https://docs.lightfield.app/help/settings/integrations/claude/) | 9 | Ja, te herstellen | Niet vermeld | Elk abonnement, geen openbare prijs |
 | [Microsoft Dynamics 365 Sales](https://learn.microsoft.com/en-us/dynamics365/sales/developer/connect-sales-mcp-server-agent365-tooling-gateway) | 59 | Niet vermeld | Ja, e-mail | Niet vermeld |
@@ -180,7 +181,7 @@ Customermates heeft geen telefonie, geen bulkmail en geen e-mailsequences, en he
 
 ## Hoe hebben we dit gecontroleerd?
 
-We hebben op 23 december 2026 de documentatie, helppagina's en prijspagina's van de aanbieders zelf gelezen. Het aantal tools is het cijfer van de aanbieder of het aantal vermeldingen in zijn gepubliceerde toollijst; bij Affinity, Customermates en Dex is het het aantal dat de server teruggaf. De antwoorden over verwijderen en versturen volgen uit de gepubliceerde tools en de uitspraken van de aanbieder, dus een "Nee" betekent dat zo'n actie niet is gedocumenteerd. We hebben bij geen enkele server van een andere aanbieder ingelogd en geen klantgegevens gelezen.
+We hebben op 23 december 2026 de documentatie, helppagina's en prijspagina's van de aanbieders zelf gelezen, en op 24 december 2026 de toolpagina's van Attio, folk en HubSpot nog een keer. Het aantal tools is het cijfer van de aanbieder of het aantal vermeldingen in zijn gepubliceerde toollijst; bij Affinity, Customermates en Dex is het het aantal dat de server teruggaf. De antwoorden over verwijderen en versturen volgen uit de gepubliceerde tools en de uitspraken van de aanbieder, dus een "Nee" betekent dat zo'n actie niet is gedocumenteerd. We hebben bij geen enkele server van een andere aanbieder ingelogd en geen klantgegevens gelezen.
 
 Toollijsten veranderen vaak. Op 10 november 2026 documenteerde Close geen actie om te versturen; nu heeft het er twee. Is een rij verouderd, [schrijf ons](/contact), dan corrigeren we die met de datum erbij.
 
@@ -204,4 +205,4 @@ De MCP-server is de kant van de aanbieder: hij biedt de gegevens en de acties aa
 </FaqItem>
 </Faq>
 
-Bronnen: de pagina's van de aanbieders die in de eerste tabel zijn gelinkt, de [MCP-specificatie](https://modelcontextprotocol.io/specification/2025-11-25) en onze eigen verzoeken aan de 26 servers, allemaal op 23 december 2026.
+Bronnen: de pagina's van de aanbieders die in de eerste tabel zijn gelinkt, de [MCP-specificatie](https://modelcontextprotocol.io/specification/2025-11-25) en onze eigen verzoeken aan de 26 servers, allemaal op 23 december 2026; de toolpagina's van Attio, folk en HubSpot nog een keer op 24 december 2026.
