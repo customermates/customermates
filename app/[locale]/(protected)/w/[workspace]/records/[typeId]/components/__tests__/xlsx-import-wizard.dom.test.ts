@@ -30,6 +30,7 @@ vi.mock("next-intl", () => ({
   useTranslations:
     () =>
     (key: string, values: Record<string, string | number | undefined> = {}) => {
+      if (key === "CreatePalette.quoted") return `“${values.text}”`;
       const { value, fields, columns, names, name, count, list, timeZone, country } = values;
       const shown = value ?? fields ?? columns ?? names ?? name ?? count;
       return [key, shown, list, timeZone, country].filter((part) => part !== undefined).join(":");
@@ -470,7 +471,7 @@ describe("spreadsheet import links", () => {
 
   const checkbox = () => container.querySelector<HTMLButtonElement>("#xlsx-import-create-companies");
   const shownNames = () => container.querySelector("#xlsx-import-create-companies-names")?.textContent;
-  const unknown = "Initech and Umbrella:Companies";
+  const unknown = "“Initech” and “Umbrella”:Companies";
   const rows = "Ada;Initech\nBob; INITECH\nCleo;acme\nDan;Umbrella\nEve;";
 
   async function previewCompanies(ports: ReturnType<typeof companyPorts>, table = rows) {
@@ -565,6 +566,12 @@ describe("spreadsheet import links", () => {
       "DataTransfer.xlsxImport.created:5",
       "DataTransfer.xlsxImport.createdIn:2:Companies",
     ]);
+  });
+
+  it("shows where a new name begins and ends when it has a comma in it", async () => {
+    await previewCompanies(companyPorts(["Acme"]), 'Ada;"Initech, Inc."\nBob;Umbrella');
+    expect(container.textContent).toContain("DataTransfer.xlsxImport.createIn:2:Companies");
+    expect(shownNames()).toContain("“Initech, Inc.” and “Umbrella”");
   });
 
   it("does not offer to create companies when their list does not allow it", async () => {

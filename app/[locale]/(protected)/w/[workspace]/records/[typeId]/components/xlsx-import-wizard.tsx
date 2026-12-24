@@ -143,7 +143,10 @@ const XlsxUnknownRecords = observer(function XlsxUnknownRecords({ store }: { sto
             {t("DataTransfer.xlsxImport.notInList", {
               count,
               list: label,
-              names: shortList(names, NAME_DISPLAY_LIMIT),
+              names: shortList(
+                names.map((text) => t("CreatePalette.quoted", { text })),
+                NAME_DISPLAY_LIMIT,
+              ),
             })}
 
             {!create && ` ${t("DataTransfer.xlsxImport.linksStayEmpty")}`}
