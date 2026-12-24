@@ -13,6 +13,7 @@ const NON_PRODUCT_PREFIXES = [
   "app/[locale]/(entry)/",
   "app/[locale]/(protected)/w/[workspace]/test/",
   "app/api/",
+  "components/docs/",
   "components/marketing/",
   "components/emails/",
   "components/acquisition/",

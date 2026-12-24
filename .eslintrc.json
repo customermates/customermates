@@ -315,14 +315,7 @@
       }
     },
     {
-      "files": [
-        "core/fumadocs/docs-code-block.tsx",
-        "core/fumadocs/docs-demo.tsx",
-        "core/fumadocs/markdown-base-components.tsx",
-        "core/fumadocs/schemas/common.ts",
-        "core/fumadocs/status-icon.tsx",
-        "core/validation/rich-text-document.ts"
-      ],
+      "files": ["core/fumadocs/schemas/common.ts", "core/validation/rich-text-document.ts"],
       "rules": {
         "import/no-restricted-paths": [
           "error",
@@ -397,8 +390,7 @@
         "core/base/grouping/grouping.schema.ts",
         "core/base/query-params-precheck.interactor.ts",
         "core/content/derived-tokens.ts",
-        "core/data-view/column-presentation.schema.ts",
-        "core/fumadocs/mcp-install-snippet.tsx"
+        "core/data-view/column-presentation.schema.ts"
       ],
       "rules": {
         "import/no-restricted-paths": [

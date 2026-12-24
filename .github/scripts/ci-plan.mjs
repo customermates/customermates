@@ -127,7 +127,7 @@ export function planForEvent(
 export function isMarketingTest(path) {
   if (!/\.test\.tsx?$/.test(path)) return false;
   return (
-    /^(?:tests\/conventions\/|core\/(?:seo|fumadocs)\/|components\/(?:marketing|seo)\/|app\/\[locale\]\/\(static\)\/)/.test(
+    /^(?:tests\/conventions\/|core\/(?:seo|fumadocs)\/|components\/(?:docs|marketing|seo)\/|app\/\[locale\]\/\(static\)\/)/.test(
       path,
     ) ||
     path === "app/__tests__/sitemap.test.ts" ||

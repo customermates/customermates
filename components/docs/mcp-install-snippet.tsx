@@ -2,10 +2,11 @@ import { highlight } from "fumadocs-core/highlight/core";
 
 import type { McpTool } from "@/features/docs/mcp-install-snippet";
 
-import { DOCS_API_KEY_PLACEHOLDER, getMcpInstallSnippet } from "@/features/docs/mcp-install-snippet";
-import { DocsCodeBlock } from "@/core/fumadocs/docs-code-block";
+import { highlighting } from "@/core/fumadocs/highlighting";
 import { env } from "@/env";
-import { highlighting } from "./highlighting";
+import { DOCS_API_KEY_PLACEHOLDER, getMcpInstallSnippet } from "@/features/docs/mcp-install-snippet";
+
+import { DocsCodeBlock } from "./docs-code-block";
 
 const LANGS: Record<McpTool, string> = {
   claudeCode: "bash",

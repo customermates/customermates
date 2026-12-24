@@ -26,7 +26,7 @@ vi.mock("react-dom", async (importOriginal) => ({
 
 import { BrowserFrame } from "../browser-frame";
 import { DEMO_RECORD_LIST_PATHS, ProductDemo } from "../product-demo";
-import { DocsDemo } from "@/core/fumadocs/docs-demo";
+import { DocsDemo } from "@/components/docs/docs-demo";
 import { localProductDemoSrc } from "../product-demo-src";
 
 const observer = {

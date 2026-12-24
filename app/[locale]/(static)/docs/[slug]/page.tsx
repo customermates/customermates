@@ -7,7 +7,7 @@ import { DocsPageActions } from "../components/docs-page-actions";
 import { DocsPageHeader } from "../components/docs-page-header";
 
 import { env } from "@/env";
-import { DocsDemo } from "@/core/fumadocs/docs-demo";
+import { DocsDemo } from "@/components/docs/docs-demo";
 import { docsSource } from "@/core/fumadocs/source";
 import { docsBodySource } from "@/core/fumadocs/body-sources/docs";
 import { getDocsMDXComponents } from "@/core/fumadocs/mdx-components";

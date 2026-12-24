@@ -22,7 +22,7 @@ import { ProductFilm } from "@/components/marketing/product-film";
 import { Icon } from "@/components/shared/icon";
 import { Badge } from "@/components/ui/badge";
 import { JsonLd } from "@/components/seo/json-ld";
-import { markdownBaseComponents } from "@/core/fumadocs/markdown-base-components";
+import { markdownBaseComponents } from "@/components/docs/markdown-base-components";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { getMDXComponents } from "@/core/fumadocs/mdx-components";
 import { ringOrder, selectRelatedSlugs } from "@/core/seo/related-selection";

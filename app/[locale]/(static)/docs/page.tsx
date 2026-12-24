@@ -6,7 +6,7 @@ import { getTranslations } from "next-intl/server";
 import { DocsPageHeader } from "./components/docs-page-header";
 
 import { env } from "@/env";
-import { DocsDemo } from "@/core/fumadocs/docs-demo";
+import { DocsDemo } from "@/components/docs/docs-demo";
 import { docsBodySource } from "@/core/fumadocs/body-sources/docs";
 import { getDocsMDXComponents } from "@/core/fumadocs/mdx-components";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";

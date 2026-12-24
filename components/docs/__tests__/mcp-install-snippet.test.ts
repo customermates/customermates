@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/env", () => ({ env: { BASE_URL: "https://customermates.example" } }));
-vi.mock("@/core/fumadocs/docs-code-block", async () => {
+vi.mock("@/components/docs/docs-code-block", async () => {
   const { createElement: element } = await import("react");
   return {
     DocsCodeBlock: (props: Record<string, unknown>) => element("pre", { ...props, "data-docs-code-block": "" }),
