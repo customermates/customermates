@@ -24,7 +24,7 @@ const PRISMA_CLIENT_ERRORS: Record<string, PrismaClientFailure> = {
   P2028: TRANSACTION_ENDED,
 };
 
-const BUSY_DATABASE_CODES = new Set(["55P03"]);
+const BUSY_DATABASE_CODES = new Set(["55P03", "53300"]);
 
 type ErrorChainLink = {
   code?: unknown;
