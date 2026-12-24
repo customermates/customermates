@@ -1,6 +1,3 @@
-import type { ConnectChannel } from "@/ee/messaging/connect/connect-channels";
-import type { AiConnectionProvider } from "@/components/ai-connection/ai-connection.store";
-
 export const CONNECT_INTENT_PARAM = "connect";
 
 export const CONNECT_INTENT_CHANNELS = [
@@ -14,14 +11,9 @@ export const CONNECT_INTENT_CHANNELS = [
   "instagram",
   "telegram",
   "facebook",
-] as const satisfies readonly ConnectChannel[];
+] as const;
 
-export const CONNECT_INTENT_AI_CLIENTS = [
-  "claude",
-  "openai",
-  "cursor",
-  "gemini",
-] as const satisfies readonly AiConnectionProvider[];
+export const CONNECT_INTENT_AI_CLIENTS = ["claude", "openai", "cursor", "gemini"] as const;
 
 export function connectIntentHref(path: string, target: string) {
   return `${path}?${CONNECT_INTENT_PARAM}=${encodeURIComponent(target)}`;
