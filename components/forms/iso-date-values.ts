@@ -24,10 +24,10 @@ export function rangeForPreset(key: RangePresetKey): { from: Date; to: Date } {
   const baseToday = start(today);
   switch (key) {
     case "today":
-      return { from: baseToday, to: baseToday };
+      return { from: baseToday, to: start(today) };
     case "inAWeek": {
       const d = addWeeks(baseToday, 1);
-      return { from: d, to: d };
+      return { from: d, to: start(d) };
     }
     case "thisMonth":
       return { from: startOfMonth(today), to: endOfMonth(today) };
@@ -65,6 +65,12 @@ export function toLocalIso(date: Date, dateOnly: boolean): string {
 
 export function fromLocalIso(value: string | undefined, dateOnly: boolean): Date | undefined {
   return (dateOnly ? parseLocalDay(value) : undefined) ?? parseIsoDate(value);
+}
+
+export function withTimeOf(day: Date, time: Date): Date {
+  const date = new Date(day);
+  date.setHours(time.getHours(), time.getMinutes(), time.getSeconds(), 0);
+  return date;
 }
 
 export function localTimeValue(date: Date): string {
