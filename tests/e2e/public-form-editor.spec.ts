@@ -1,4 +1,4 @@
-import type { Locator, Page } from "@playwright/test";
+import type { Locator, Page, Route } from "@playwright/test";
 import type { Client } from "pg";
 
 import { randomUUID } from "node:crypto";
@@ -8,7 +8,11 @@ import { presetId } from "../../features/records/crm-preset";
 import { postOk, readModel } from "./api";
 import { companyPath } from "./app-paths";
 import { collectPageErrors, expect, test } from "./fixtures";
+import { isRefreshOf } from "./page-refreshes";
+import { switchTabAndReturn } from "./tabs";
 import { openShareMenu } from "./top-bar";
+import { anonymous } from "./view-sharing-helpers";
+import { expectHydrated } from "./workspace-switching";
 
 const builder = englishMessages.PublicForm.builder;
 const afterSubmit = englishMessages.PublicForm.afterSubmit;
@@ -408,5 +412,69 @@ test("keeps the long public link on one line in the builder and the share menu, 
     await expect(dialog).toHaveCount(0);
   }
 
+  expect(errors).toEqual([]);
+});
+
+// The page loads itself from scratch when its refresh does not arrive or comes from another version of the app.
+const refreshesThatLoadThePageAgain = [
+  { refresh: "does not arrive", answer: (route: Route) => route.abort("connectionreset") },
+  {
+    refresh: "comes from a newer version of the app",
+    answer: async (route: Route) => {
+      const response = await route.fetch();
+      await route.fulfill({ response, headers: { ...response.headers(), "x-nextjs-deployment-id": "newer" } });
+    },
+  },
+];
+
+test("keeps what a visitor typed into the form when they come back from another tab", async ({
+  page,
+  companyId,
+  browser,
+}, testInfo) => {
+  test.setTimeout(180000);
+  const errors = collectPageErrors(page);
+  await page.goto(companyPath(companyId, `/records/${presetId(companyId, "organization")}`));
+  const dialog = await openPublicForm(page);
+  await dialog.locator("#public-form-save").click();
+  const link = dialog.locator("#public-form-link");
+  await expect(link).toHaveAttribute("data-value", /\/f\/[0-9a-f]{64}$/u);
+  const { pathname } = new URL((await link.getAttribute("data-value")) ?? "");
+
+  // As long as nothing is typed, the page refreshes itself when the visitor comes back.
+  const visitor = await anonymous(browser, testInfo);
+  const input = visitor.page.locator("#public-form [data-field-id] input").first();
+  await visitor.page.goto(pathname);
+  await expectHydrated(input);
+  const refreshed = visitor.page.waitForResponse((response) => isRefreshOf(visitor.page, response.request()));
+  await switchTabAndReturn(visitor.page);
+  await (await refreshed).finished();
+
+  let pageLoads = 0;
+  visitor.page.on("request", (request) => {
+    if (request.isNavigationRequest()) pageLoads += 1;
+  });
+  for (const { refresh, answer } of refreshesThatLoadThePageAgain)
+    await test.step(`the refresh ${refresh}`, async () => {
+      await visitor.page.goto(pathname);
+      await expectHydrated(input);
+      await visitor.page.route("**/f/**", (route) =>
+        isRefreshOf(visitor.page, route.request()) ? answer(route) : route.fallback(),
+      );
+      pageLoads = 0;
+      await input.fill("Acme");
+      await switchTabAndReturn(visitor.page);
+      // Once something is typed the page asks for no refresh, so there is none to wait for. A sent form takes its turn
+      // behind a refresh that is under way, and it needs the name: when it went through, the typed name was still there.
+      await input.press("Enter");
+      await expect
+        .soft(visitor.page.locator("#public-form [data-public-form-phase]"))
+        .toHaveAttribute("data-public-form-phase", "sent");
+      expect.soft(pageLoads).toBe(0);
+      await visitor.page.unroute("**/f/**");
+    });
+
+  await visitor.close();
+  expect(visitor.errors).toEqual([]);
   expect(errors).toEqual([]);
 });
