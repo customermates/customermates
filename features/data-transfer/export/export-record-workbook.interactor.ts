@@ -12,6 +12,7 @@ import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator"
 import { Validate } from "@/core/decorators/validate.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { unwoundFailure } from "@/core/validation/unwound-failure";
+import { MINUTE_MS } from "@/core/utils/date";
 import { withMemberUsersAndFiles } from "@/features/records/record-dto";
 import { DomainEvent } from "@/features/event/domain-events";
 
@@ -89,7 +90,7 @@ export class ExportRecordWorkbookInteractor extends AuthenticatedInteractor<Expo
           );
           return { ok: true as const, data: { model, records, typeId: exported.data.typeId, policy } };
         },
-        { readOnly: true, timeout: 120_000 },
+        { readOnly: true, timeout: 2 * MINUTE_MS },
       ).catch(unwoundFailure),
       this.labels(),
     ]);

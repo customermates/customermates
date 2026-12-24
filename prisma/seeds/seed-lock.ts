@@ -1,8 +1,10 @@
 import { Client } from "pg";
 
+import { MINUTE_MS } from "@/core/utils/date";
+
 export const SEED_LOCK_NAME = "customermates:synthetic-seed";
 
-export const SEED_LOCK_WAIT_MS = 900_000;
+export const SEED_LOCK_WAIT_MS = 15 * MINUTE_MS;
 export const SEED_LOCK_POLL_MS = 2_000;
 export const SEED_LOCK_HEARTBEAT_MS = 20_000;
 

@@ -2090,7 +2090,10 @@ const publicBookingReadAccess = new PublicBookingAccess(
 const publicBookingSubmitAccess = new PublicBookingAccess(
   getBookingRepo(),
   publicTenant,
-  { perLink: new TokenBucketRateLimiter(30, 600_000), perVisitor: new TokenBucketRateLimiter(5, 600_000) },
+  {
+    perLink: new TokenBucketRateLimiter(30, 10 * MINUTE_MS),
+    perVisitor: new TokenBucketRateLimiter(5, 10 * MINUTE_MS),
+  },
   () => getEntitlementService(),
   () => getPermissionService(),
   () => getCalendarWriteAccessRepo(),
@@ -2099,7 +2102,10 @@ const publicBookingSubmitAccess = new PublicBookingAccess(
 const publicBookingChangeAccess = new PublicBookingAccess(
   getBookingRepo(),
   publicTenant,
-  { perLink: new TokenBucketRateLimiter(60, 600_000), perVisitor: new TokenBucketRateLimiter(20, 600_000) },
+  {
+    perLink: new TokenBucketRateLimiter(60, 10 * MINUTE_MS),
+    perVisitor: new TokenBucketRateLimiter(20, 10 * MINUTE_MS),
+  },
   () => getEntitlementService(),
   () => getPermissionService(),
   () => getCalendarWriteAccessRepo(),

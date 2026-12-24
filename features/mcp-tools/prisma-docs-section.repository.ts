@@ -17,9 +17,10 @@ import { rankedSectionsSql, sectionTypoCorrectionsSql, semanticSectionsSql } fro
 import { semanticIndexAvailable } from "@/core/retrieval/semantic-index-available";
 import { prisma } from "@/prisma/db";
 import { runWithoutTenant } from "@/core/decorators/tenant-context";
+import { MINUTE_MS } from "@/core/utils/date";
 
 const DOCS_SYNC_LOCK = "DocsSection:sync";
-const DOCS_SYNC_TIMEOUT_MS = 120_000;
+const DOCS_SYNC_TIMEOUT_MS = 2 * MINUTE_MS;
 const DOCS_SYNC_BATCH = 500;
 const DOCS_BUILD_RETENTION_DAYS = 7;
 const DOCS_ROW_COLUMNS = ["source", "slug", "sectionOrder", "partOrdinal", "anchor"] as const;

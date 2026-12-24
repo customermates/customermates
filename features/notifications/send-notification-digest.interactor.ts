@@ -9,7 +9,7 @@ import { emailPendingNotifications } from "./pending-notification-email";
 import { NOTIFICATION_DIGEST_WINDOW_HOURS, NOTIFICATION_INSTANT_FALLBACK_MINUTES } from "./notification.schema";
 
 const DIGEST_PAGE_SIZE = 500;
-const DIGEST_TIME_BUDGET_MS = 240_000;
+const DIGEST_TIME_BUDGET_MS = 4 * MINUTE_MS;
 
 @SystemInteractor
 export class SendNotificationDigestInteractor {

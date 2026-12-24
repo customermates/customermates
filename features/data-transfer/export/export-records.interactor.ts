@@ -16,6 +16,7 @@ import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { fail, failAuthorization, failNotFound } from "@/core/validation/interactor-failure-server";
 import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { MINUTE_MS } from "@/core/utils/date";
 import { recordDto, withRecordFiles } from "@/features/records/record-dto";
 import { RECORD_EXPORT_LIMIT, RECORD_EXPORT_LINK_LIMIT } from "@/features/data-transfer/record-transfer.schema";
 import { RecordQuerySchema } from "@/features/records/record-query.schema";
@@ -77,7 +78,7 @@ export class ExportRecordsInteractor extends AuthenticatedInteractor<ExportRecor
         const [model, policy] = await Promise.all([this.records.getModel(), this.policy.load()]);
         return collectRecordExport(this.records, policy, model, input);
       },
-      { readOnly: true, timeout: 120_000 },
+      { readOnly: true, timeout: 2 * MINUTE_MS },
     ).catch(unwoundFailure);
     if (exported.ok) {
       await this.events.publish(

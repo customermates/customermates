@@ -449,7 +449,7 @@
       }
     },
     {
-      "files": ["**/__tests__/**"],
+      "files": ["**/__tests__/**", "core/utils/date.ts", "packages/runner/**", "playwright.config.ts"],
       "rules": {
         "no-restricted-syntax": [
           "error",
@@ -560,7 +560,11 @@
       },
       {
         "message": "Take MINUTE_MS, HOUR_MS or DAY_MS from '@/core/utils/date' instead of writing the milliseconds by hand.",
-        "selector": ":matches(BinaryExpression[operator='*'][left.value=60][right.value=1000], BinaryExpression[operator='*'][left.right.value=60][right.value=1000], BinaryExpression[operator='*'] > Literal[value=60000], Literal[value=3600000], Literal[value=86400000])"
+        "selector": ":matches(BinaryExpression[operator='*'][right.value=1000]:matches([left.raw=/^(60|3_?600|86_?400)$/], [left.operator='*']:matches([left.left.raw=/^(60|3_?600|86_?400)$/], [left.right.raw=/^(60|3_?600|86_?400)$/], [left.left.operator='*'][left.left.right.raw=60], [left.left.operator='*'][left.left.left.operator='*'][left.left.left.right.raw=60])), BinaryExpression[operator='*'][right.raw=/^(60|3_?600|86_?400)$/]:matches([left.value=1000], [left.operator='*']:matches([left.left.value=1000], [left.right.value=1000])), BinaryExpression[operator='/'][left.operator='/']:matches([left.right.value=1000][right.raw=/^(60|3_?600|86_?400)$/], [left.right.raw=/^(60|3_?600|86_?400)$/][right.value=1000]))"
+      },
+      {
+        "message": "Take MINUTE_MS, HOUR_MS or DAY_MS from '@/core/utils/date' instead of writing the milliseconds by hand.",
+        "selector": ":matches(Literal[value=3600000], Literal[value=86400000], Literal[value=604800000], Literal[value=2592000000], BinaryExpression:matches([operator='*'], [operator='/'], [operator='%']) > Literal[value=60000], :matches(VariableDeclarator[id.name=/(_MS|Ms|Timeout|^timeout)$/] Literal, PropertyDefinition[key.name=/(_MS|Ms|Timeout|^timeout)$/] Literal, Property[key.name=/(_MS|Ms|Timeout|^timeout|^maxWait)$/] Literal, AssignmentPattern[left.name=/(Ms|Timeout|^timeout)$/] Literal, AssignmentExpression[left.property.name=/(Ms|Timeout|^timeout)$/] Literal, BinaryExpression[left.name=/(_MS|Ms)$/] > Literal, BinaryExpression[left.callee.property.name=/^(now|getTime)$/] > Literal, CallExpression[callee.name=/^set(Timeout|Interval)$/] > Literal, CallExpression[callee.property.name=/^(setTimeout|setInterval|timeout)$/] > Literal, NewExpression[callee.name='TokenBucketRateLimiter'] > Literal:nth-child(2))[raw=/^(60|120|180|240|300|360|420|480|540|600|660|720|780|840|900|960|1_?200|1_?500|1_?800|2_?700|5_?400|7_?200|10_?800|14_?400|21_?600|28_?800|43_?200|172_?800|259_?200)_?000$/])"
       }
     ],
     "no-unused-vars": "off",
