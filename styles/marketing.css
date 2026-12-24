@@ -288,6 +288,18 @@
     0 22px 48px -28px rgb(0 0 0 / 0.4);
 }
 
+/* A small control that floats over a picture: the tabs of the live stage, the link on a still of the demo.
+   Never the ground of a card, and never across the edge between a light and a dark section. */
+
+.mk-glass {
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  background: color-mix(in oklab, var(--background) 55%, transparent);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.1),
+    0 12px 32px -14px rgb(0 0 0 / 0.4);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
 .mk-stage {
   border-radius: var(--mk-radius-xl);
   background:

@@ -7,7 +7,9 @@ import { TokenTable, TypeTable } from "../components/style-readout";
 import { MarketingSection } from "@/components/marketing/marketing-section";
 import { Step, Steps } from "@/components/marketing/process-steps";
 import { PhoneFrame, ProductPanel, ProductWindow } from "@/components/marketing/product-window";
+import { VisualArtboard } from "@/components/marketing/visuals/visual-artboard";
 import { GridPattern } from "@/components/shared/grid-pattern";
+import { cn } from "@/core/utils/cn";
 import { enableStaticLocale, type StaticLocaleProps } from "@/i18n/static-locale";
 
 export const metadata: Metadata = {
@@ -73,8 +75,8 @@ const GEOMETRY = [
     value: "1.25rem → 2rem",
   },
   {
-    label: "--marketing-column-gap",
-    role: "the grid gutter, stepping at 40rem and 64rem",
+    label: "gap-x-2 / 4 / 6",
+    role: "the gap of the twelve columns, stepping at 40rem and 64rem",
     value: "0.5 → 1 → 1.5rem",
   },
   {
@@ -83,24 +85,14 @@ const GEOMETRY = [
     value: "56rem",
   },
   {
-    label: "--radius-card",
-    role: "a media or content card",
-    value: "--radius + 12px",
-  },
-  {
     label: "--radius-xl",
-    role: "a frameless brand-illustration artboard; focal cards keep --radius-card",
+    role: "a product window, a table and a box inside an article",
     value: "--radius + 4px",
   },
   {
     label: "masked token grid",
     role: "low-contrast atmosphere for artboards and centered-card page shells; not a generic content backdrop",
     value: "optional",
-  },
-  {
-    label: "--radius-panel",
-    role: "a full-width band",
-    value: "--radius + 16px",
   },
   {
     label: "--aspect-hero",
@@ -144,6 +136,13 @@ const GEOMETRY = [
   },
 ];
 
+const RADII = [
+  ["--mk-radius-sm", "rounded-(--mk-radius-sm)"],
+  ["--mk-radius-md", "rounded-(--mk-radius-md)"],
+  ["--mk-radius-lg", "rounded-(--mk-radius-lg)"],
+  ["--mk-radius-xl", "rounded-(--mk-radius-xl)"],
+] as const;
+
 const DEPTH = [
   ["--mk-shadow-ring", "a resting card: a hairline ring, no blur"],
   ["--mk-shadow-sm", "secondary buttons and chips"],
@@ -154,17 +153,20 @@ const DEPTH = [
 
 const SURFACE_RULES = [
   [
-    "glass-surface",
-    "Floating controls over a constant backdrop: the stage switcher and every section-level secondary action in heroes and closing panels.",
+    "mk-glass",
+    "A small control that floats over a picture: the tabs of the live stage and the link on a still of the demo.",
   ],
-  ["Card actions", "Actions inside an opaque card, such as a pricing plan, stay on the solid secondary button."],
+  [
+    "Secondary actions",
+    "Never glass. In a hero, a card and the closing panel alike they are the solid secondary button of MarketingButton.",
+  ],
   [
     "floating-panel",
     "Menus and popovers that can cross light and dark sections: solid popover fill with the same rim.",
   ],
   [
     "mark-glow",
-    "The lit glass tile: a tinted highlight from the top left, a rim and a soft shadow. It carries the hero marks and, tinted with primary, the selected stage tab. Navigation selection stays a neutral pill.",
+    "The lit tile: a highlight from the top left, a rim and a soft shadow. It marks the selected tab of the live stage. Navigation selection stays a neutral pill.",
   ],
   ["Never", "Glass over content that switches between light and dark sections, or on resting content panels."],
   ["Section edges", "In continuous pages a canvas section fades in and out of the page colour over 7rem."],
@@ -233,7 +235,10 @@ const FORBIDDEN = [
   ],
   ["No wash as a resting fill", "A wash carries state and must not silently become another surface tier."],
   ["No literal colour", "Theme changes reach every pixel through Customermates tokens."],
-  ["No radius off the scale", "Card and panel radii cover every marketing surface."],
+  [
+    "No radius off the scale",
+    "The four --mk-radius steps, the pill and --radius-xl for product windows cover every marketing surface.",
+  ],
   ["No bespoke breakpoint", "The navigation and layout boundaries are declared once."],
   ["No complete invented application", "A brand illustration is editorial, never a fake product screenshot."],
   ["No paragraph inside artwork", "The renderer receives reduced labels, not source prose."],
@@ -252,19 +257,17 @@ export default async function FoundationsPage({ params }: StaticLocaleProps) {
         id="surfaces"
         title="Surfaces"
       >
-        <div className="marketing-grid gap-y-4">
-          <div className="col-span-12 lg:col-span-6">
-            <TokenTable rows={SURFACES} />
-          </div>
+        <div className="grid items-start gap-4 lg:grid-cols-2">
+          <TokenTable rows={SURFACES} />
 
-          <div className="col-span-12 rounded-card border border-border bg-sidebar p-6 lg:col-span-6">
-            <p className="text-meta mb-4">Canvas, holding the page</p>
+          <div className="rounded-(--mk-radius-lg) border border-border bg-sidebar p-6">
+            <p className="mk-caption mb-4">Canvas, holding the page</p>
 
-            <div className="rounded-card border border-border bg-background p-6">
-              <p className="text-meta mb-4">Page, holding a card</p>
+            <div className="rounded-(--mk-radius-lg) border border-border bg-background p-6">
+              <p className="mk-caption mb-4">Page, holding a card</p>
 
-              <div className="rounded-card border border-border bg-card p-6">
-                <p className="text-meta">Raised. Nothing nests deeper than this.</p>
+              <div className="mk-card p-6">
+                <p className="mk-caption">Raised. Nothing nests deeper than this.</p>
               </div>
             </div>
           </div>
@@ -276,14 +279,10 @@ export default async function FoundationsPage({ params }: StaticLocaleProps) {
         id="edges-washes"
         title="Edges and washes"
       >
-        <div className="marketing-grid gap-y-4">
-          <div className="col-span-12 lg:col-span-6">
-            <TokenTable rows={EDGES} />
-          </div>
+        <div className="grid items-start gap-4 lg:grid-cols-2">
+          <TokenTable rows={EDGES} />
 
-          <div className="col-span-12 lg:col-span-6">
-            <TokenTable rows={WASHES} />
-          </div>
+          <TokenTable rows={WASHES} />
         </div>
       </MarketingSection>
 
@@ -298,7 +297,7 @@ export default async function FoundationsPage({ params }: StaticLocaleProps) {
       </MarketingSection>
 
       <MarketingSection
-        description="Inter, two weights. Display at 600 with tracking from -0.018em to -0.042em; body at 400. Sizes are fluid between phone and desktop, measured against Attio (64px hero, 40px sections) and Linear (64 / 48px)."
+        description="Inter. Headings at 600 with tracking from -0.018em to -0.042em, text at 400, labels at 500. Headings and ledes grow between phone and desktop, measured against Attio (64px hero, 40px sections) and Linear (64 / 48px)."
         id="typography"
         title="Type scale"
       >
@@ -308,13 +307,13 @@ export default async function FoundationsPage({ params }: StaticLocaleProps) {
       </MarketingSection>
 
       <MarketingSection description="Stated once and read everywhere." id="geometry" title="Geometry">
-        <div className="overflow-hidden rounded-card border border-border bg-card">
+        <div className="mk-card overflow-hidden">
           <ul className="divide-y divide-border">
             {GEOMETRY.map((row) => (
               <li key={row.label} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 px-5 py-3">
                 <code className="w-56 shrink-0 font-mono text-sm">{row.label}</code>
 
-                <code className="text-meta w-56 shrink-0 font-mono">{row.value}</code>
+                <code className="mk-caption w-56 shrink-0 font-mono">{row.value}</code>
 
                 <span className="text-sm text-muted-foreground">{row.role}</span>
               </li>
@@ -323,30 +322,26 @@ export default async function FoundationsPage({ params }: StaticLocaleProps) {
         </div>
 
         <div className="mt-10 flex flex-wrap items-end gap-6">
-          <div>
-            <p className="text-meta mb-3">rounded-card</p>
+          {RADII.map(([token, radius]) => (
+            <div key={token}>
+              <p className="mk-caption mb-3">{token}</p>
 
-            <div className="size-28 rounded-card border border-border bg-muted" />
-          </div>
-
-          <div>
-            <p className="text-meta mb-3">rounded-panel</p>
-
-            <div className="size-28 rounded-panel border border-border bg-muted" />
-          </div>
+              <div className={cn("size-28 border border-border bg-muted", radius)} />
+            </div>
+          ))}
 
           <div className="min-w-64 flex-1">
-            <p className="text-meta mb-3">aspect-hero</p>
+            <p className="mk-caption mb-3">aspect-hero</p>
 
-            <div className="aspect-hero w-full rounded-card border border-border bg-placeholder" />
+            <div className="aspect-hero w-full rounded-(--mk-radius-lg) border border-border bg-placeholder" />
           </div>
 
           <div>
-            <p className="text-meta mb-3">frameless artboard</p>
+            <p className="mk-caption mb-3">VisualArtboard</p>
 
-            <div className="relative size-28 overflow-hidden rounded-xl bg-sidebar">
+            <VisualArtboard aria-label="Frameless artboard" className="size-28">
               <GridPattern className="opacity-45" density="compact" />
-            </div>
+            </VisualArtboard>
           </div>
         </div>
 
@@ -383,14 +378,14 @@ export default async function FoundationsPage({ params }: StaticLocaleProps) {
         title="Glass and floating surfaces"
       >
         <div className="grid gap-10 lg:grid-cols-2">
-          <div className="relative isolate flex min-h-64 flex-col items-center justify-center gap-6 overflow-hidden rounded-card border border-border bg-sidebar p-8">
+          <div className="relative isolate flex min-h-64 flex-col items-center justify-center gap-6 overflow-hidden rounded-(--mk-radius-lg) border border-border bg-sidebar p-8">
             <div
               aria-hidden
               className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_50%_100%,color-mix(in_oklab,var(--foreground)_12%,transparent),transparent)]"
             />
 
-            <div className="glass-surface flex gap-0.5 rounded-full p-1 text-sm font-medium">
-              <span className="relative rounded-full bg-foreground/[0.09] px-3.5 py-1.5 text-foreground ring-1 ring-foreground/15">
+            <div className="mk-glass flex gap-0.5 rounded-full p-1 text-sm font-medium">
+              <span className="mark-glow rounded-full px-3.5 py-1.5 text-foreground [--tint:color-mix(in_oklab,var(--foreground)_14%,transparent)]">
                 Inbox
               </span>
 
@@ -406,7 +401,7 @@ export default async function FoundationsPage({ params }: StaticLocaleProps) {
             </div>
           </div>
 
-          <ul className="m-0 list-none divide-y divide-border overflow-hidden rounded-card border border-border bg-card p-0">
+          <ul className="mk-card divide-y divide-border overflow-hidden">
             {SURFACE_RULES.map(([name, rule]) => (
               <li key={name} className="flex flex-col gap-1 px-6 py-4">
                 <span className="font-mono text-sm">{name}</span>
@@ -444,7 +439,7 @@ export default async function FoundationsPage({ params }: StaticLocaleProps) {
             </PhoneFrame>
           </ProductPanel>
 
-          <ul className="m-0 list-none divide-y divide-border overflow-hidden rounded-card border border-border bg-card p-0">
+          <ul className="mk-card divide-y divide-border overflow-hidden">
             {FRAMING_RULES.map(([name, rule]) => (
               <li key={name} className="flex flex-col gap-1 px-6 py-4">
                 <span className="font-mono text-sm">{name}</span>
@@ -476,7 +471,7 @@ export default async function FoundationsPage({ params }: StaticLocaleProps) {
             </Step>
           </Steps>
 
-          <ul className="m-0 list-none divide-y divide-border overflow-hidden rounded-card border border-border bg-card p-0">
+          <ul className="mk-card divide-y divide-border overflow-hidden">
             {MOTION_RULES.map(([name, rule]) => (
               <li key={name} className="flex flex-col gap-1 px-6 py-4">
                 <span className="text-sm font-medium">{name}</span>
@@ -497,7 +492,7 @@ export default async function FoundationsPage({ params }: StaticLocaleProps) {
         id="prohibitions"
         title="What the system forbids"
       >
-        <div className="overflow-hidden rounded-card border border-border bg-card">
+        <div className="mk-card overflow-hidden">
           <ul className="divide-y divide-border">
             {FORBIDDEN.map(([rule, reason]) => (
               <li key={rule} className="flex flex-col gap-2 px-6 py-4 lg:flex-row lg:items-baseline lg:gap-6">
