@@ -3416,7 +3416,7 @@
       "createWithAiDescription": "Open Mate with this view attached, then describe what you want to see.",
       "delete": "Delete view",
       "duplicate": "Duplicate as new view",
-      "duplicateName": "{name} copy",
+      "duplicateName": "{name} (copy)",
       "editTitle": "Edit view",
       "linkCopied": "Link copied",
       "menu": "View actions",
