@@ -61,7 +61,7 @@ export default async function DocPage({ params }: { params: Promise<{ locale: st
         ])}
       />
 
-      <PageContainer className="relative [--toc-anchor-offset:1rem]">
+      <PageContainer className="relative [--toc-anchor-offset:1rem] [--toc-viewport-offset:8.125rem]">
         <DocsPageHeader
           description={page.data.description}
           markdownUrl={markdownUrl}
