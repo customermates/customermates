@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { FORMATTING_LOCALES, formattingTagFor } from "@/i18n/locale-registry";
 
-import { formatLocalizedNumber, parseLocalizedNumber } from "../intl-number";
+import { formatLocalizedNumber, parseLocalizedNumber } from "../localized-number";
 
 describe("localized number parsing", () => {
   it.each(FORMATTING_LOCALES)("round-trips grouped decimals for %s", (locale) => {

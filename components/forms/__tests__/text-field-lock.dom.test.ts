@@ -11,7 +11,7 @@ import {
   formatLocalizedNumber,
   parseLocalizedNumber,
   parseLocalizedNumberToCanonical,
-} from "@/core/stores/intl-number";
+} from "@/core/utils/localized-number";
 
 const form = vi.hoisted(() => ({ current: null as unknown }));
 const intlStore = vi.hoisted(() => ({ current: {} as Record<string, unknown> }));

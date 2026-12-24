@@ -81,7 +81,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | Our name, domain and addresses stand in one file, and everything else imports them from there. | `core/config/brand.ts` | `site-config-single-source` |
 | A secret is sealed with a binding and compared in constant time. | `core/security/secret-box.ts` | review |
 | Milliseconds come from one file. A date without a reader's time zone names its zone. | `core/utils/date.ts` | `hydration-safe-intl` |
-| A number a person types is read by one function, which knows the notation of the reader and answers "no number" instead of guessing or taking 0. A cell of an imported table has its own, `features/data-transfer/spreadsheet/spreadsheet-values.ts`. | `core/stores/intl-number.ts` | review |
+| A number a person types is read by one function, which knows the notation of the reader and answers "no number" instead of guessing or taking 0. A cell of an imported table has its own, `features/data-transfer/spreadsheet/spreadsheet-values.ts`. | `core/utils/localized-number.ts` | review |
 | Texts stand in the message files, one word per action, complete in every language. | `i18n/locales/en.json` | `i18n-parity`, `i18n-key-resolution`, `ui-wording` |
 | The locale in an address is put in and taken out by one file, never by hand. | `i18n/locale-paths.ts` | `locale-registry` |
 | An address that goes for good gets a line in the list of retired routes and leads to its successor for ever. | `core/seo/route-aliases.ts` | `sitemap-membership`, `sitemap-reachability` |

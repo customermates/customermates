@@ -11,7 +11,7 @@ import {
   formatLocalizedNumber,
   parseLocalizedNumber,
   parseLocalizedNumberToCanonical,
-} from "@/core/stores/intl-number";
+} from "@/core/utils/localized-number";
 
 const harness = vi.hoisted(() => ({
   form: null as { getValue: (id: string) => unknown; onChange: ReturnType<typeof vi.fn>; isDisabled: boolean } | null,

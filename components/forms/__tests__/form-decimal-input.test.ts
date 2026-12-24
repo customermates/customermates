@@ -4,7 +4,7 @@ import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { formatCanonicalDecimal, parseLocalizedNumberToCanonical } from "@/core/stores/intl-number";
+import { formatCanonicalDecimal, parseLocalizedNumberToCanonical } from "@/core/utils/localized-number";
 
 const harness = vi.hoisted(() => ({
   form: null as {
