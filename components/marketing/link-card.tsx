@@ -28,7 +28,7 @@ export function LinkCard({
 }: Props) {
   return (
     <div
-      className="group mk-card mk-card-interactive relative isolate flex h-full flex-col gap-2 p-5"
+      className="group mk-card mk-card-interactive relative isolate flex h-full flex-col gap-2 p-5 [&_a:focus-visible]:scroll-mt-32 [&_a:focus-visible]:scroll-mb-[min(21rem,60svh)]"
       data-slot="link-card"
     >
       {meta ? <div className="mk-caption">{meta}</div> : null}
