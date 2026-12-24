@@ -179,7 +179,7 @@ export const domTestFiles = [
   "components/modal/__tests__/responsive-overlay-assistant.test.ts",
   "components/acquisition/__tests__/public-ad-attribution-consent.test.ts",
   "components/acquisition/__tests__/campaign-link-carrier.dom.test.ts",
-  "components/acquisition/__tests__/consent-bar-keep-clear.dom.test.ts",
+  "components/acquisition/__tests__/use-consent-bar-keep-clear.dom.test.ts",
   "components/acquisition/__tests__/visit-campaign.dom.test.ts",
   "components/scroll/__tests__/messages-scroll-container.test.ts",
   "components/shared/__tests__/overflow-rail.test.ts",

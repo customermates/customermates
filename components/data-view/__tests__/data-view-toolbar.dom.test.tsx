@@ -27,7 +27,7 @@ vi.mock("../views/use-view-ai", () => ({
 vi.mock("../header/filter-popover", () => ({
   FilterPopover: ({ id }: { id?: string }) => <button aria-label="Filter" id={id} type="button" />,
 }));
-vi.mock("../header/display-options", () => ({
+vi.mock("../header/data-view-display-options", () => ({
   displayOptionsInUse: () => harness.inUse,
   DataViewDisplayOptions: ({ id, folded, open, onOpenChange }: DisplayOptionsProps) => (
     <>

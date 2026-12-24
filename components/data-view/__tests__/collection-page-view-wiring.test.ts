@@ -50,7 +50,7 @@ vi.mock("@/components/data-view/use-data-view-sync", () => ({
   useDataViewSync: harness.sync,
 }));
 
-vi.mock("@/components/data-view/header/display-options", () => ({
+vi.mock("@/components/data-view/header/data-view-display-options", () => ({
   DataViewDisplayOptions: () => null,
   displayOptionsInUse: () => false,
 }));

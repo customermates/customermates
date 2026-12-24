@@ -12,7 +12,7 @@ import {
   getGoldenVisualBrief,
   type GoldenVisualBrief,
 } from "@/components/marketing/visuals/goldens";
-import { GoldenStoryVisual } from "@/components/marketing/visuals/story-visual";
+import { GoldenStoryVisual } from "@/components/marketing/visuals/golden-story-visual";
 import {
   APPROVED_NATIVE_VISUAL_ASSETS,
   NATIVE_VISUAL_FIXTURE_SOURCES,
@@ -1037,7 +1037,7 @@ describe("golden benchmark connector geometry", () => {
   });
 
   it("keeps connector geometry deterministic and free of DOM measurement", () => {
-    const sources = ["story-visual.tsx", "golden-story-visual-layout.ts"].map((file) =>
+    const sources = ["golden-story-visual.tsx", "golden-story-visual-layout.ts"].map((file) =>
       readFileSync(
         join(REPO_ROOT, "components", "marketing", "visuals", file),
         "utf8",
@@ -1227,10 +1227,10 @@ describe("marketing visual boundaries", () => {
       "utf8",
     );
     const renderer = readFileSync(
-      join(REPO_ROOT, "components", "marketing", "visuals", "story-visual.tsx"),
+      join(REPO_ROOT, "components", "marketing", "visuals", "golden-story-visual.tsx"),
       "utf8",
     );
-    const publicApi = ["story-visual.tsx", "visual-review-sheet.tsx", "visual-contract.ts"]
+    const publicApi = ["golden-story-visual.tsx", "visual-review-sheet.tsx", "visual-contract.ts"]
       .map((file) => readFileSync(join(REPO_ROOT, "components", "marketing", "visuals", file), "utf8"))
       .join("\n");
 

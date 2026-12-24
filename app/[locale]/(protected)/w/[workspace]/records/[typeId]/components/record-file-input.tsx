@@ -1,7 +1,7 @@
 "use client";
 
 import type { ImageSize } from "@/components/files/file-type-badge";
-import type { PreviewFile } from "@/components/records/record-file-preview";
+import type { PreviewFile } from "@/components/records/use-record-file-preview";
 import type { RecordFieldView, RecordFileSummary, RecordMember } from "@/features/records/record-model.schema";
 
 import { useEffect, useRef, useState } from "react";
@@ -18,7 +18,7 @@ import { useFormFieldErrors } from "@/components/forms/use-form-field";
 import { downloadRecordFile, recordFileContentUrl } from "@/components/records/record-file-links";
 import { uploaderNameOf, useRecordFileMeta } from "@/components/records/record-file-meta";
 import { RecordFileNameInput } from "@/components/records/record-file-name-input";
-import { useRecordFilePreview } from "@/components/records/record-file-preview";
+import { useRecordFilePreview } from "@/components/records/use-record-file-preview";
 import { useRecordFileRename } from "@/components/records/use-record-file-rename";
 import { startRecordFileUpload } from "@/components/records/record-file-upload";
 import { type RecordFileUpload, RecordFileUploadQueue } from "@/components/records/record-file-upload-queue";

@@ -9,7 +9,7 @@ import { FileTypeBadge } from "@/components/files/file-type-badge";
 
 import { recordFileContentUrl } from "./record-file-links";
 import { uploaderNameOf, useRecordFileSize } from "./record-file-meta";
-import { useRecordFilePreview } from "./record-file-preview";
+import { useRecordFilePreview } from "./use-record-file-preview";
 
 export function RecordFileChips({
   fileIds,

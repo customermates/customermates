@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { PreviewFile, RecordFileSet } from "../record-file-preview";
+import type { PreviewFile, RecordFileSet } from "../use-record-file-preview";
 
 import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -78,7 +78,7 @@ vi.mock("@/components/modal/app-modal", async () => {
   };
 });
 
-import { useRecordFilePreview } from "../record-file-preview";
+import { useRecordFilePreview } from "../use-record-file-preview";
 
 const FILES: PreviewFile[] = [
   {

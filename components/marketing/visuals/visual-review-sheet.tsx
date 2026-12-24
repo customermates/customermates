@@ -1,7 +1,7 @@
 import type { BrandIllustrationBrief, VisualLocale, VisualPlacement } from "./visual-contract";
 
 import { getGoldenVisualBrief, type GoldenVisualBrief } from "./goldens";
-import { GoldenStoryVisual, type GoldenStoryVisualTheme } from "./story-visual";
+import { GoldenStoryVisual, type GoldenStoryVisualTheme } from "./golden-story-visual";
 import { VISUAL_PLACEMENTS } from "./visual-contract";
 import { assetLocaleFor, contentLocaleOrDefault } from "@/i18n/locale-registry";
 

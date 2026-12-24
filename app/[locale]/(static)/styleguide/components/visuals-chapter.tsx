@@ -1,7 +1,7 @@
 import { MarketingSection } from "@/components/marketing/marketing-section";
 
 import { getGoldenVisualBrief, type GoldenVisualBrief } from "@/components/marketing/visuals/goldens";
-import { GoldenStoryVisual } from "@/components/marketing/visuals/story-visual";
+import { GoldenStoryVisual } from "@/components/marketing/visuals/golden-story-visual";
 import {
   VISUAL_AGENT_PROVIDER_FIXTURES,
   VISUAL_AUTOMATION_PROVIDER_FIXTURES,

@@ -115,7 +115,7 @@ vi.mock("@/components/ui/dropdown-menu", async () => {
     DropdownMenuSeparator: () => null,
   };
 });
-vi.mock("@/components/records/record-file-preview", () => ({
+vi.mock("@/components/records/use-record-file-preview", () => ({
   useRecordFilePreview: () => ({ openFiles: (set: unknown) => opened.push(set), preview: null }),
 }));
 vi.mock("@/core/errors/report-application-error", () => ({

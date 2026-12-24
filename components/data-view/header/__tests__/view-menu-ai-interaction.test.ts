@@ -139,7 +139,7 @@ import {
   FILTER_AUTO_APPLY_DELAY_MS,
   FilterPaletteStore,
 } from "@/components/data-view/filter-palette/filter-palette.store";
-import { DataViewDisplayOptions } from "@/components/data-view/header/display-options";
+import { DataViewDisplayOptions } from "@/components/data-view/header/data-view-display-options";
 import { FilterPopover } from "@/components/data-view/header/filter-popover";
 
 const VIEW_ID = "b6319ec8-d1b5-4844-bba4-c8c0ca819214";

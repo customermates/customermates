@@ -84,7 +84,7 @@ vi.mock("@/components/ui/select", () => ({
   SelectValue: () => null,
 }));
 
-import { DataViewDisplayOptions } from "../display-options";
+import { DataViewDisplayOptions } from "../data-view-display-options";
 import { nextGroupSummary } from "../group-summary-options";
 
 type Item = { id: string };
