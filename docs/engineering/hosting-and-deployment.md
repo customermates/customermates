@@ -57,6 +57,8 @@ A Vercel custom environment (`demo`, branch matcher `demo/nightly-only`, so a me
 
 `next.config.ts` sends `X-Content-Type-Options: nosniff` on pages, API routes and static assets. Record-file content keeps its own response policy in `features/record-files/record-file-response.ts`, which already supplies `nosniff`, the correct content type and the file-specific frame and sandbox policy. Preserve the existing frame-ancestors rules.
 
+Pages also carry `core/config/page-headers.ts`: `Referrer-Policy: strict-origin-when-cross-origin`, which every current browser does by itself, and a `Permissions-Policy` that closes the camera and leaves the microphone and the location to our own pages only. The microphone stays open to them because a dictation extension asks for it in the name of the page. API routes do not get these two, because some send a stricter referrer policy of their own; a public form sends `no-referrer`.
+
 ### Troubleshooting and logs
 
 - `patch_failed` at install after a cache restore: verify the preview's branch, commit, package version and committed patch (`patches/`), then retry the same commit once without cache: `POST /v13/deployments?forceNew=1` with `name` and the existing `deploymentId`, omitting `withCache`. Confirm the new deployment matches the intended ref and SHA with `target: null`. If it still fails, fix the patch or dependency in a product change.

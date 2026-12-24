@@ -18,6 +18,7 @@
   "components/ui/separator.tsx": "fd916f141a9334b57f9592dbd196dbe04821a07dc23a4155af4de8e02507aa58",
   "components/ui/tooltip.tsx": "8e8d5972ed95ce2308b1a117682f2527c3477b1978f8c9a374f8eec8dfe09b98",
   "core/auth/auth-outcome.ts": "5a6374abf1c1a0403834f0f644fa6b8adb928fac8849c79434e270e7fa9f4f24",
+  "core/config/page-headers.ts": "1a49bece72489ede24e662190055bbe5d0b86c6161fa0dab86103b3a26f7bb1c",
   "core/decorators/__tests__/validate-output.test.ts": "758ef81496e78af6e0b920ed8113d61463d833300315cd7ed3c92340daba855d",
   "core/decorators/after-commit.ts": "5bcb58bd103e1c6d9c3ede77f4a48575dd4422e9a9fb9309092edbfeac7d1aac",
   "core/decorators/enforce.decorator.ts": "007cdb42bd89b7dc7215b340b30e38e61995043f151dd34e4c65d65b3376b748",

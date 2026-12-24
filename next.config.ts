@@ -11,6 +11,7 @@ import { withWorkflow } from "workflow/next";
 
 import { env } from "@/env";
 import { frameAncestorsPolicy, fullyQualifiedHostAliases } from "@/core/config/environment";
+import { PAGE_HEADERS } from "@/core/config/page-headers";
 import { PUBLIC_FORM_FRAME_POLICY, PUBLIC_FORM_FRAME_SOURCE } from "@/core/config/public-form-frame";
 import { IMAGE_SOURCE_REPORT_HEADERS } from "@/core/config/image-source-report";
 import { permanentAliasRedirects, retiredAppRouteRedirects } from "@/core/seo/route-aliases";
@@ -174,6 +175,7 @@ const nextConfig: NextConfig = {
           ...IMAGE_SOURCE_REPORT_HEADERS,
         ],
       },
+      { source: "/:path((?!api/).*)", headers: [...PAGE_HEADERS] },
       {
         source: PUBLIC_FORM_FRAME_SOURCE,
         headers: [
