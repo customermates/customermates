@@ -81,7 +81,7 @@ const GEOMETRY = [
   },
   {
     label: "--breakpoint-nav",
-    role: "the target marketing boundary used by this guide switcher",
+    role: "the width from which the chapters of this guide stand in a bar",
     value: "56rem",
   },
   {
@@ -169,7 +169,6 @@ const SURFACE_RULES = [
     "The lit tile: a highlight from the top left, a rim and a soft shadow. It marks the selected tab of the live stage. Navigation selection stays a neutral pill.",
   ],
   ["Never", "Glass over content that switches between light and dark sections, or on resting content panels."],
-  ["Section edges", "In continuous pages a canvas section fades in and out of the page colour over 7rem."],
 ] as const;
 
 const FRAMING_RULES = [
