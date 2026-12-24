@@ -2,7 +2,7 @@ import { join, relative, sep } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { safeErrorPath } from "@/core/observability/error-report";
+import { safeErrorPath } from "@/core/observability/error-text";
 
 import { REPO_ROOT, walkFiles } from "./walk";
 
