@@ -18,6 +18,10 @@ afterEach(() => {
   document.body.innerHTML = "";
 });
 
+const nextFrame = () => act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
+const shownTexts = () =>
+  [...document.querySelectorAll('[data-slot="tooltip-content"]')].map((content) => content.firstChild?.textContent);
+
 describe("TooltipContent", () => {
   it.each([true, false])("respects keyboard focus on a nested control: %s", async (keyboardFocus) => {
     const host = document.createElement("div");
@@ -41,10 +45,8 @@ describe("TooltipContent", () => {
     if (!control?.parentElement) throw new Error("Nested tooltip fixture is missing");
     vi.spyOn(control, "matches").mockReturnValue(keyboardFocus);
     vi.spyOn(control.parentElement, "matches").mockReturnValue(false);
-    await act(async () => {
-      control.focus();
-      await new Promise((resolve) => setTimeout(resolve, 10));
-    });
+    act(() => control.focus());
+    await nextFrame();
     expect(document.querySelector('[data-slot="tooltip-content"]') !== null).toBe(keyboardFocus);
     act(() => root.unmount());
   });
@@ -79,15 +81,63 @@ describe("TooltipContent", () => {
     const control = document.getElementById("nested-tooltip");
     if (!control) throw new Error("Nested tooltip fixture is missing");
     vi.spyOn(control, "matches").mockReturnValue(true);
-    await act(async () => {
-      control.focus();
-      await new Promise((resolve) => setTimeout(resolve, 10));
-    });
-    const contents = [...document.querySelectorAll('[data-slot="tooltip-content"]')].map(
-      (content) => content.firstChild?.textContent,
-    );
+    act(() => control.focus());
+    await nextFrame();
+    const contents = shownTexts();
     act(() => root.unmount());
     expect(contents).toEqual([innerHasContent ? "Inner name" : "Outer name"]);
+  });
+
+  describe("on the way of the keyboard through the page", () => {
+    function renderControls(...names: string[]) {
+      const host = document.createElement("div");
+      document.body.append(host);
+      const root = createRoot(host);
+      act(() => {
+        root.render(
+          names.map((name) =>
+            createElement(
+              Tooltip,
+              { key: name },
+              createElement(TooltipTrigger, { id: name }, "Related record"),
+              createElement(TooltipContent, null, name),
+            ),
+          ),
+        );
+      });
+      const controls = names.map((name) => {
+        const control = document.getElementById(name);
+        if (!control) throw new Error("Tooltip fixture is missing");
+        vi.spyOn(control, "matches").mockReturnValue(true);
+        return control;
+      });
+      return { controls, unmount: () => act(() => root.unmount()) };
+    }
+    const scroll = () => act(() => void document.dispatchEvent(new Event("scroll")));
+
+    it("shows although the page scrolls to the control that took the focus, and closes on the next scroll", async () => {
+      const { controls, unmount } = renderControls("below the fold");
+
+      act(() => controls[0].focus());
+      scroll();
+      await nextFrame();
+      expect(shownTexts()).toEqual(["below the fold"]);
+
+      scroll();
+      expect(shownTexts()).toEqual([]);
+      unmount();
+    });
+
+    it("shows nothing for a control that the focus has already left again", async () => {
+      const { controls, unmount } = renderControls("passed", "reached");
+
+      act(() => {
+        for (const control of controls) control.focus();
+      });
+      await nextFrame();
+      expect(shownTexts()).toEqual(["reached"]);
+      unmount();
+    });
   });
 
   it("never takes pointer events from the control it describes", () => {
