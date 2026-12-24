@@ -23,6 +23,7 @@ vi.mock("next-intl/server", () => ({
 }));
 
 const { LinkedinBrowseSalesListInteractor } = await import("../linkedin-browse-sales-list.interactor");
+const { SalesNavigatorAccountService } = await import("../sales-navigator-account.service");
 
 const VALID_INPUT = {
   connectedAccountId: "11111111-1111-4111-8111-111111111111",
@@ -45,9 +46,8 @@ function make(linkedinProducts: string[]) {
   const entitlements = { require: vi.fn().mockResolvedValue(null) };
 
   const interactor = new LinkedinBrowseSalesListInteractor(
-    accountRepo as never,
+    new SalesNavigatorAccountService(accountRepo as never, entitlements),
     messagingService as never,
-    entitlements as never,
   );
 
   return { interactor, accountRepo, messagingService };
