@@ -9,8 +9,8 @@ import { PricingComparisonTable } from "./components/pricing-comparison-table";
 import { Footer } from "@/app/components/footer/footer";
 import { CTASection } from "@/components/marketing/cta-section";
 import { FAQSection } from "@/components/marketing/faq-section";
+import { LandingHero } from "@/components/marketing/landing-hero";
 import { MarketingSection } from "@/components/marketing/marketing-section";
-import { PageHero } from "@/components/marketing/page-hero";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { pricingSource } from "@/core/fumadocs/source";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -39,15 +39,13 @@ export default async function PricingPage({ params }: StaticLocaleProps) {
         })}
       />
 
-      <PageHero
-        buttonLeftHref={page.data.cta.buttonLeftHref}
-        buttonLeftText={page.data.cta.buttonLeftText}
-        buttonRightHref={page.data.cta.buttonRightHref}
-        buttonRightText={page.data.cta.buttonRightText}
-        description={page.data.description}
-        hint={page.data.cta.hint}
-        title={page.data.heading ?? page.data.title}
-        titleAccent={page.data.titleAccent}
+      <LandingHero
+        hero={{
+          ...page.data.cta,
+          description: page.data.description,
+          title: page.data.heading ?? page.data.title,
+          titleAccent: page.data.titleAccent,
+        }}
       />
 
       <MarketingSection>

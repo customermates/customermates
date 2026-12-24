@@ -256,14 +256,11 @@ describe("approved acquisition page contract", () => {
       expect(data.hero?.showOpenSourceBadge, locale).toBe(false);
     }
 
-    const source = readFileSync(
-      join(REPO_ROOT, "components/marketing/page-hero.tsx"),
-      "utf8",
-    );
-    expect(source).toContain("showOpenSourceBadge = true");
-    expect(source).toContain(
-      'showOpenSourceBadge ? <AiBadge className="mk-hero-chip" /> : null',
-    );
+    const landingHero = readFileSync(join(REPO_ROOT, "components/marketing/landing-hero.tsx"), "utf8");
+    const hero = readFileSync(join(REPO_ROOT, "components/marketing/marketing-hero.tsx"), "utf8");
+    expect(landingHero).toContain("showOpenSourceBadge={hero.showOpenSourceBadge ?? true}");
+    expect(hero).toContain("showOpenSourceBadge = true");
+    expect(hero).toContain('<AiBadge className="mk-hero-chip" />');
   });
 
   it("binds the unified-inbox conversation and contact identities in every locale", () => {
