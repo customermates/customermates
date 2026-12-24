@@ -9,7 +9,7 @@ import { failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import type { EntitlementService } from "@/ee/subscription/entitlement.service";
 
-import type { PrismaAgentChatRepo } from "./prisma-agent-chat.repository";
+import type { AgentConversationRepo } from "./agent-conversation.repo";
 import { agentApprovalHookToken } from "./agent-approval-resume";
 import { agentUiCommandHookToken } from "./agent-ui-command";
 import type { BackgroundTaskService } from "@/core/utils/background-task.service";
@@ -23,7 +23,13 @@ const OutputSchema = z.object({ cancelling: z.boolean() });
 @TenantInteractor()
 export class CancelAgentTurnInteractor extends AuthenticatedInteractor<CancelAgentTurnData, { cancelling: boolean }> {
   constructor(
-    private repo: PrismaAgentChatRepo,
+    private repo: Pick<
+      AgentConversationRepo,
+      | "findInteractiveConversation"
+      | "findRunningAgentTurnForCancellation"
+      | "reconcileInterruptedAgentTurnUnscoped"
+      | "requestAgentTurnCancellation"
+    >,
     private entitlements: EntitlementService,
     private backgroundTaskService: BackgroundTaskService,
   ) {

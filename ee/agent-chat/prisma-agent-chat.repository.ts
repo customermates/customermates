@@ -38,11 +38,11 @@ import type {
 import type { GetWikiSuggestionSignalRepo } from "@/features/wiki/get-wiki-suggestion-signal.repo";
 import type { RoutineConversationPurgeRepo } from "@/ee/routines/routine-conversation-purge.repo";
 import type { RoutineRunLinkRepo } from "./routine-run-link.repo";
+import type { AgentConversationRepo, AgentTurnAdmissionArgs, AgentTurnReplay } from "./agent-conversation.repo";
 import { AGENT_CONVERSATION_PAGE_SIZE, AGENT_MESSAGE_PAGE_SIZE, type AgentConversationPage } from "./agent-history";
 import { AGENT_JOB_USAGE_SESSION_PREFIX, agentJobUsageSessionId } from "./agent-job-usage-session";
 import { AGENT_MAX_CONCURRENT_RUNS_PER_USER } from "./agent-run-limits";
 import { clientSafeAgentMessageParts, hasRenderableAgentMessageParts, partsToText } from "./agent-chat.schema";
-import type { AgentContextAttachment } from "./agent-context";
 import type { AgentSurface } from "./agent-surface-policy";
 import {
   isPendingAgentApprovalToolName,
@@ -114,12 +114,6 @@ type HostedAiGlobalCommitment = {
   platformReservedMicrocents: bigint;
 };
 
-type AgentTurnReplay = {
-  snapshot: AgentTurnRequestSnapshot;
-  userMessageParts: unknown;
-  assistantMessage: { id: string; parts: unknown; createdAt: Date } | null;
-};
-
 type FinalizedAgentTurn = {
   assistantMessage: { id: string; parts: unknown; createdAt: Date };
   terminalCode: AgentTurnTerminalCode;
@@ -127,36 +121,6 @@ type FinalizedAgentTurn = {
   affectedResources: AgentTurnRequestSnapshot["affectedResources"];
   costMicrocents: number;
   chargedMicrocents: number;
-};
-
-type AgentTurnAdmissionArgs = {
-  conversationId: string;
-  title: string | null;
-  runId: string;
-  reservationId: string;
-  modelSpec: string;
-  servingProvider: string;
-  recentMessageLimit: number;
-  routineRunId?: string;
-  wikiCatalogSnapshot?: string;
-  claimedInTransaction?: true;
-  turn:
-    | {
-        kind: "create";
-        turnRequestId: string;
-        clientRequestId: string;
-        text: string;
-        contexts?: AgentContextAttachment[];
-        pageRoute: string | null;
-        userMessageId: string;
-      }
-    | {
-        kind: "retry";
-        turnRequestId: string;
-        priorRunId: string;
-        priorAttemptCount: number;
-        userMessageId: string;
-      };
 };
 
 const TURN_STATUSES = new Set<AgentTurnRequestStatus>(["running", "completed", "failed", "uncertain"]);
@@ -232,7 +196,10 @@ function sumAdjustmentMicrocents(rows: Array<{ deltaMicrocents: bigint }>): numb
   return total;
 }
 
-export class PrismaAgentChatRepo extends TenantRepository implements AgentUsageRepo, RoutineConversationPurgeRepo {
+export class PrismaAgentChatRepo
+  extends TenantRepository
+  implements AgentConversationRepo, AgentUsageRepo, RoutineConversationPurgeRepo
+{
   constructor(
     private readonly wikiSuggestions: GetWikiSuggestionSignalRepo,
     private readonly permissions: PermissionService,

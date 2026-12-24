@@ -6,7 +6,7 @@ import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import type { Data, Validated } from "@/core/validation/validation.utils";
 import type { EntitlementService } from "@/ee/subscription/entitlement.service";
 
-import type { PrismaAgentChatRepo } from "./prisma-agent-chat.repository";
+import type { AgentConversationRepo } from "./agent-conversation.repo";
 import type { AgentChatFileService } from "./agent-chat-file.service";
 import { failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
@@ -22,7 +22,7 @@ export class DeleteAgentConversationInteractor extends AuthenticatedInteractor<
   { deleted: true }
 > {
   constructor(
-    private repo: PrismaAgentChatRepo,
+    private repo: Pick<AgentConversationRepo, "deleteArchivedConversation">,
     private entitlements: EntitlementService,
     private chatFiles?: Pick<AgentChatFileService, "expireConversation">,
   ) {

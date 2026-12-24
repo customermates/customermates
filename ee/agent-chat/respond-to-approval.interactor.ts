@@ -8,7 +8,7 @@ import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { type Data, type Validated } from "@/core/validation/validation.utils";
 import type { EntitlementService } from "@/ee/subscription/entitlement.service";
 
-import type { PrismaAgentChatRepo } from "./prisma-agent-chat.repository";
+import type { AgentConversationRepo } from "./agent-conversation.repo";
 import { agentApprovalHookToken } from "./agent-approval-resume";
 import { failNotFound, failUnavailable } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
@@ -35,7 +35,7 @@ export class RespondToApprovalInteractor extends AuthenticatedInteractor<
   { resolved: true; resumed: boolean }
 > {
   constructor(
-    private repo: PrismaAgentChatRepo,
+    private repo: Pick<AgentConversationRepo, "findInteractiveConversation" | "resolvePendingApprovalRequest">,
     private entitlements: EntitlementService,
     private backgroundTaskService: BackgroundTaskService,
   ) {
