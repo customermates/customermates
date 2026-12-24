@@ -50,12 +50,12 @@ describe("test runner coverage", () => {
   );
 
   it(
-    "lists only existing files as dom tests",
+    "finds a test for every pattern of the browser project",
     () => {
       const files = testFiles();
-      const stale = domTestFiles.filter((pattern) => !files.some((file) => matchesPattern(file, pattern)));
+      const unused = domTestFiles.filter((pattern) => !files.some((file) => matchesPattern(file, pattern)));
 
-      expect(stale).toEqual([]);
+      expect(unused).toEqual([]);
     },
     REPO_SCAN_TIMEOUT_MS,
   );

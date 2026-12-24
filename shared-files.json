@@ -155,7 +155,7 @@
   "tests/conventions/rules/route-classification.ts": "29e0f3f5e6bc2b5f78b4a13fc3fb8e8a449b5afb62f8c8682f8c1aafc2f650c0",
   "tests/conventions/runtime-version.test.ts": "48fe48b3bd904f93f32b5b59a516ab99d912202df03bcd20d6dde7514311313a",
   "tests/conventions/shared-files.test.ts": "bb69513223258220842b5d19b89134a0bb3358a4d42ced874a20b2d24d1ee4e0",
-  "tests/conventions/test-runner-coverage.test.ts": "f9d129b4a27ad7ec4c1329d1e55ca740c2d5667d5ef7f4e0999aeebae4a03236",
+  "tests/conventions/test-runner-coverage.test.ts": "7a9a161a473346a2734570aafbd63bdc4f8841b29bcc546991d8d27a45555c69",
   "tests/conventions/walk.test.ts": "78c8f1ac71b84a29bc668bb2975fc8807ffc41deb2615627d020eda85c54dce9",
   "tests/conventions/walk.ts": "4188c83d0688e350911077791b88ac255f958bbd46530db622265ca52753f106",
   "tests/e2e/__tests__/network-guard.test.ts": "b3114b0bb6e5a3d8a63c5c18cc7abeee4d22a28692da3e07ebaeb4935cb65994",

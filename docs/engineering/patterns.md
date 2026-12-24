@@ -100,7 +100,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | --- | --- | --- |
 | A unit test lies beside the code: `__tests__/<file>.test.ts`. | `features/webhook/__tests__/webhook-interactors.test.ts` | `test-runner-coverage` |
 | A test that needs the database ends in `.database.test.ts` and starts with `describeDatabase`, which refuses every address that is not local. | `tests/helpers/database-test.ts` | `database-test-suffix` |
-| A test that needs a browser document ends in `.dom.test.tsx` and stands in `domTestFiles` of `vitest.config.ts`. | `components/ui/__tests__/segmented-control.dom.test.tsx` | review |
+| A test that needs a browser document ends in `.dom.test.ts` or `.dom.test.tsx`. The ending alone puts it into the jsdom project. | `components/ui/__tests__/segmented-control.dom.test.tsx` | `test-runner-coverage` |
 | An interactor test runs the real decorators. Only the user, the environment and the ports are replaced, ports by plain objects. | `tests/helpers/interactor-test-setup.ts` | review |
 | A repository test runs against PostgreSQL. Its data is invented and lives in a workspace of its own. | `features/webhook/__tests__/webhook-deliveries-by-webhook.database.test.ts` | `database-test-suffix` |
 | A convention test reads the code through `walk.ts` and `module-graph.ts`, has a small example that must fail, and an exception list that only shrinks. | `tests/conventions/dependency-direction.test.ts` | `exception-membership` |
