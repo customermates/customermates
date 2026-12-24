@@ -98,11 +98,12 @@ beforeEach(() => {
   reactRoot = createRoot(container);
 });
 
+const editorIsDestroyed = () => new Promise((resolve) => setTimeout(resolve, 1));
+
 afterEach(async () => {
   await act(async () => {
     reactRoot.unmount();
-    // Tiptap destroys the editor on the next timer tick, while the DOM still exists.
-    await new Promise((resolve) => setTimeout(resolve, 1));
+    await editorIsDestroyed();
   });
   container.remove();
   testContext.rootStore = null;

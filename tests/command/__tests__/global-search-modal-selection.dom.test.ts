@@ -298,7 +298,7 @@ describe("GlobalSearchModal highlighted hit", () => {
     });
     await showResults(store, "deals", []);
 
-    const best = document.querySelector('[cmdk-group-heading]');
+    const best = document.querySelector("[cmdk-group-heading]");
     expect(best?.textContent).toBe("CommandPalette.groups.bestMatch");
     expectHighlighted("Deals");
 
@@ -340,7 +340,12 @@ describe("GlobalSearchModal highlighted hit", () => {
     const store = await openWith([]);
     store.resolveCommand.mockResolvedValueOnce({
       status: "resolved",
-      resolution: { kind: "list", typeId: deals, viewId: null, filters: [{ field: "stage", operator: "in", value: ["won"] }] },
+      resolution: {
+        kind: "list",
+        typeId: deals,
+        viewId: null,
+        filters: [{ field: "stage", operator: "in", value: ["won"] }],
+      },
     });
     await showResults(store, "won deals over 10k", []);
     expectHighlighted("CommandPalette.resolve");

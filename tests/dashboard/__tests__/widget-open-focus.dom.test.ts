@@ -44,14 +44,23 @@ vi.mock("@/app/[locale]/(protected)/w/[workspace]/dashboard/components/record-ac
     createElement("div", { "data-record-activity": widget.id }, widget.name),
 }));
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/dashboard/components/widget-data-drawer", () => ({
-  WidgetDataDrawer: ({ selection }: { selection: { widget: { id: string }; opener: HTMLElement | null } }) => { harness.dataSelection = selection; return null; },
+  WidgetDataDrawer: ({ selection }: { selection: { widget: { id: string }; opener: HTMLElement | null } }) => {
+    harness.dataSelection = selection;
+    return null;
+  },
 }));
-vi.mock("@/app/[locale]/(protected)/w/[workspace]/dashboard/components/widget-modal", () => ({ WidgetModal: () => null }));
+vi.mock("@/app/[locale]/(protected)/w/[workspace]/dashboard/components/widget-modal", () => ({
+  WidgetModal: () => null,
+}));
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/dashboard/components/record-calendar-widget-card", () => ({
   RecordCalendarWidgetCard: () => null,
 }));
-vi.mock("@/app/[locale]/(protected)/w/[workspace]/dashboard/components/record-map-widget-card", () => ({ RecordMapWidgetCard: () => null }));
-vi.mock("@/app/[locale]/(protected)/w/[workspace]/dashboard/actions", () => ({ readCalendarWidgetWindowAction: vi.fn() }));
+vi.mock("@/app/[locale]/(protected)/w/[workspace]/dashboard/components/record-map-widget-card", () => ({
+  RecordMapWidgetCard: () => null,
+}));
+vi.mock("@/app/[locale]/(protected)/w/[workspace]/dashboard/actions", () => ({
+  readCalendarWidgetWindowAction: vi.fn(),
+}));
 vi.mock("@/core/stores/root-store.provider", () => {
   const widget = { id: "widget-1", name: "Total Deal Value", kind: "chart", measure: { source: { typeId: "deal" } } };
   const widgetModalStore = {

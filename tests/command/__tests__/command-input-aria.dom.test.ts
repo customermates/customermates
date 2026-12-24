@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import type { Root } from "react-dom/client";
 
-import { act,createElement } from "react";
+import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
-import { afterEach,beforeEach,describe,expect,it,vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const harness = vi.hoisted(() => ({ addChannelStore: null as unknown }));
 
@@ -15,7 +15,7 @@ vi.mock("@/ee/messaging/provider-icon", () => ({
   getProviderIcon: () => (props: Record<string, unknown>) => createElement("span", props),
 }));
 
-import { Command,CommandInput,CommandItem,CommandList } from "@/components/ui/command";
+import { Command, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 
 let container: HTMLDivElement;
 let reactRoot: Root;

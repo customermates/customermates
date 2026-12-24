@@ -107,6 +107,7 @@ describe("OverlappingStack menu trigger", () => {
 
     await act(async () => {
       menu?.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, key: "Escape" }));
+      await Promise.resolve();
     });
     await vi.waitFor(() => {
       expect(document.querySelector('[role="menu"]')).toBeNull();

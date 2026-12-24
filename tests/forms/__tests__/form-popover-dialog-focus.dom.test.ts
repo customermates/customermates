@@ -1,5 +1,5 @@
 import type { Editor } from "@tiptap/react";
-import type { ReactElement } from "react";
+import type { ComponentProps, ComponentType, ReactElement, ReactNode } from "react";
 import type { Root } from "react-dom/client";
 
 import { act, createElement, useState } from "react";
@@ -22,7 +22,6 @@ vi.mock("@/components/forms/form-context", () => ({
   }),
 }));
 
-
 vi.mock("@/components/shared/use-navigate-to-href", () => ({
   useNavigateToHref: () => vi.fn(),
 }));
@@ -44,19 +43,34 @@ vi.mock("@/hooks/use-media-query", () => ({
   useIsWiderThan: () => true,
 }));
 
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { FormAutocomplete } from "@/components/forms/form-autocomplete";
 import { FormIsoDatePicker } from "@/components/forms/form-iso-date-picker";
 import { FormIsoDateRangePicker } from "@/components/forms/form-iso-date-range-picker";
 import { FilterInputIsoDate } from "@/components/data-view/filter-palette/inputs/filter-input-iso-date";
 import { FilterInputIsoDateRange } from "@/components/data-view/filter-palette/inputs/filter-input-iso-date-range";
 import { LinkPopover } from "@/components/editor/link-popover";
+import { AppModal } from "@/components/modal/app-modal";
 
-const EVENTS = [
+type TestAppModalProps = Omit<ComponentProps<typeof AppModal>, "children"> & { children?: ReactNode };
+const TestAppModal = AppModal as ComponentType<TestAppModalProps>;
+
+type EventItem = { label: string; value: string };
+
+const EVENTS: EventItem[] = [
   { value: "record.created", label: "Record created" },
   { value: "record.updated", label: "Record updated" },
   { value: "record.deleted", label: "Record deleted" },
 ];
+
+const EVENTS_FIELD: ComponentProps<typeof FormAutocomplete<EventItem>> = {
+  children: (item) => createElement("span", null, item.label),
+  id: "events",
+  inputId: "webhook-modal-events",
+  items: EVENTS,
+  label: "Events",
+  renderValue: (items) => items.map((item) => createElement("span", { key: item.key }, item.data?.label)),
+  selectionMode: "multiple",
+};
 
 let container: HTMLDivElement;
 let root: Root;
@@ -67,8 +81,8 @@ beforeAll(() => {
     unobserve() {}
     disconnect() {}
   } as unknown as typeof ResizeObserver;
-  Element.prototype.scrollIntoView ??= () => undefined;
-  Element.prototype.hasPointerCapture ??= () => false;
+  Object.defineProperty(Element.prototype, "scrollIntoView", { configurable: true, value: () => undefined });
+  Object.defineProperty(Element.prototype, "hasPointerCapture", { configurable: true, value: () => false });
 });
 
 beforeEach(() => {
@@ -90,21 +104,7 @@ afterEach(async () => {
 });
 
 function renderInDialog(field: ReactElement) {
-  act(() =>
-    root.render(
-      createElement(
-        Dialog,
-        { open: true },
-        createElement(
-          DialogContent,
-          null,
-          createElement(DialogTitle, null, "Dialog"),
-          createElement(DialogDescription, null, "Dialog description"),
-          field,
-        ),
-      ),
-    ),
-  );
+  act(() => root.render(createElement(TestAppModal, { open: true, title: "Dialog", onClose: vi.fn() }, field)));
 }
 
 async function openWithKeyboardFocus(triggerId: string) {
@@ -133,17 +133,7 @@ async function press(key: string) {
 
 describe("form popovers inside a modal dialog", () => {
   it("moves focus into the autocomplete search box, so arrow keys and Enter pick an option", async () => {
-    renderInDialog(
-      createElement(FormAutocomplete<(typeof EVENTS)[number]>, {
-        children: (item) => createElement("span", null, item.label),
-        id: "events",
-        inputId: "webhook-modal-events",
-        items: EVENTS,
-        label: "Events",
-        renderValue: (items) => items.map((item) => createElement("span", { key: item.key }, item.data?.label)),
-        selectionMode: "multiple",
-      }),
-    );
+    renderInDialog(createElement(FormAutocomplete<EventItem>, EVENTS_FIELD));
 
     await openWithKeyboardFocus("webhook-modal-events");
 

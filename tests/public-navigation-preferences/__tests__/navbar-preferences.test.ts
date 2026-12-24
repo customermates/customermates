@@ -52,7 +52,7 @@ function publicNavGroup(id: string) {
 
 function sourceFiles(): string[] {
   const found: string[] = [];
-  const skip = new Set(["node_modules", ".next", ".git", "generated"]);
+  const skip = new Set(["node_modules", ".next", ".git", "generated", "__tests__"]);
 
   function walk(directory: string) {
     for (const entry of readdirSync(directory)) {
@@ -78,25 +78,21 @@ describe("public navigation preferences", () => {
     expect(navbar.match(/<LocaleMenu/g)).toHaveLength(1);
     expect(navbar.match(/<ThemeSwitcher/g)).toHaveLength(1);
     expect(navbar.match(/\{renderPreferenceButtons\(\)\}/g)).toHaveLength(2);
-    // Language, theme, GitHub, Login and the trial button sit in one evenly spaced row.
-    expect(navbar).toContain('className="hidden items-center gap-1 justify-self-end xl:flex"');
+    expect(navbar, "language, theme, login and the trial button sit in one evenly spaced row").toContain(
+      'className="hidden items-center gap-1 justify-self-end xl:flex"',
+    );
     expect(navbar).toContain('className="flex items-center gap-1 [[data-session-hint]_&]:hidden"');
     expect(navbar).toContain('className="col-span-3 flex w-full items-center justify-between xl:hidden"');
     expect(navbar).toContain('<MarketingContainer className="flex flex-col gap-3 py-4">');
     expect(navbar).not.toContain("border-y");
     expect(navbar).not.toContain("github.com/customermates/customermates");
 
-    // The docs tree renders its own header rather than the public navbar, so without this it is the
-    // one public surface with no way to change language or theme at all. Between them the two header
-    // shells cover every URL in the sitemap.
     for (const [name, file] of Object.entries(HEADER_SHELLS)) {
       const source = read(file);
       expect(source, `${name} is missing the locale menu`).toContain("<LocaleMenu");
       expect(source, `${name} is missing the theme switcher`).toContain("<ThemeSwitcher");
     }
 
-    // CUS-202 stripped duplicate preference controls from the footer. The two header shells still
-    // own those controls, while the footer remains free to carry curated marketing links.
     const footer = read(FOOTER);
     expect(footer, "the header menu already links every locale").not.toContain("<LocaleMenu");
     expect(footer, "the theme switcher belongs to the header shells").not.toContain("<ThemeSwitcher");
@@ -132,9 +128,8 @@ describe("public navigation preferences", () => {
       "/features/unified-inbox",
       "/for/professional-services",
       "/for/agencies",
-    ]) {
+    ])
       expect(hrefs, `${href} is missing from the sitewide navigation`).toContain(href);
-    }
 
     for (const group of publicNavGroups) {
       expect(["activeHref", "columns", "id", "links", "sections", "title"]).toEqual(
@@ -225,9 +220,6 @@ describe("public navigation preferences", () => {
     const mobile = navbar.slice(navbar.indexOf("<SheetContent"), navbar.indexOf("</SheetContent>"));
 
     expect(navbar.match(/publicNavGroups\.map/gu)).toHaveLength(1);
-    // A native disclosure ships its links in the server HTML whether or not it is open, and
-    // `name` gives one-open-at-a-time without a controlled value. Radix Accordion bought the same
-    // behaviour for 3.3 KB of JavaScript on every marketing page.
     expect(navbar, "the mobile disclosure has to be native to render closed").toContain("<details");
     expect(navbar, "one mobile group open at a time").toContain('name="public-nav-mobile"');
     expect(navbar, "a disclosure list does not need an overlay primitive").not.toContain("<Accordion");
@@ -269,8 +261,7 @@ describe("public navigation preferences", () => {
     expect(menu).toContain('linkActive ? "bg-foreground/[0.05] text-foreground" : "text-subdued"');
     expect(menu).not.toContain("mark-glow");
 
-    // Group summary, the templates link (shown while the hub is public) and pricing.
-    expect(mobile.match(/mobileOverviewRowClassName/gu)).toHaveLength(3);
+    expect(mobile.match(/mobileOverviewRowClassName/gu), "group summary, templates and pricing").toHaveLength(3);
     expect(mobile, "a group row has to look like the flat mobile links beside it").toMatch(
       /<summary\s+className=\{cn\(\s*mobileOverviewRowClassName/u,
     );
@@ -308,9 +299,8 @@ describe("public navigation preferences", () => {
       "https://wired.business",
       "https://startupfa.me/s/customermates",
       "https://open-launch.com/projects/customermates",
-    ]) {
+    ])
       expect(badges, `${href} is missing from the Featured On proof rail`).toContain(href);
-    }
 
     for (const badgeAsset of [
       "/images/light/uneed-badge.png",
@@ -320,9 +310,8 @@ describe("public navigation preferences", () => {
       "/images/dark/wired-business-badge.svg",
       "/images/light/startup-fame-badge.webp",
       "/images/dark/open-launch-badge.svg",
-    ]) {
+    ])
       expect(badges, `${badgeAsset} is missing from the official badge rail`).toContain(badgeAsset);
-    }
 
     expect(badges).toContain("<img");
     expect(badges).toContain("dark:hidden");
@@ -337,11 +326,6 @@ describe("public navigation preferences", () => {
   it("keeps the locale menu renderable without JavaScript", () => {
     const menu = read("components/shared/locale-menu.tsx");
 
-    // This is the whole reason the component is purpose-built rather than assembled from the shared
-    // DropdownMenu. Radix portals its content, React never renders a portal during SSR, and the
-    // rendered-but-closed workaround makes Radix aria-hide the rest of the page and swallow the
-    // trigger's own pointerdown. A native disclosure ships every anchor in the server HTML instead,
-    // which is what lets /de be discovered by a crawler that never opens the menu.
     expect(menu, "a portalled menu ships no anchors to a crawler").not.toContain("DropdownMenu");
     expect(menu, "the disclosure has to be native to render closed").toContain("<details");
     expect(menu, "the trigger has to be native to render closed").toContain("<summary");
@@ -355,13 +339,8 @@ describe("public navigation preferences", () => {
     expect(menu, "the trigger still names the locale it is on").toContain(
       '`${t("Common.language")}: ${currentLocaleLabel}`',
     );
-    // Radix Avatar resolves its source with `new Image()` to decide a loading state, so the flags
-    // were fetched from flagcdn.com on every marketing page even though the disclosure is closed.
-    // A lazy <img> inside a closed <details> is never requested.
     expect(menu, "the flag must not be fetched until the menu opens").toContain('loading="lazy"');
     expect(menu, "the flag still comes from the locale registry").toContain("flagCodeFor(locale)");
-    // The avatar primitive also hid a flag that never loaded. A bare <img> paints the browser's
-    // broken-image glyph instead, whenever a flag file fails to load.
     expect(menu, "a flag that fails to load keeps its slot but paints nothing").toContain(
       'event.currentTarget.style.visibility = "hidden"',
     );

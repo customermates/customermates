@@ -79,8 +79,7 @@ vi.mock("@/components/ui/popover", async () => {
     },
     PopoverContent: ({ children }: { children?: ReactNode }) =>
       createMockElement("div", { "data-popover-content": "" }, children),
-    PopoverTrigger: ({ children }: { children?: ReactNode }) =>
-      createMockElement(Fragment, null, children),
+    PopoverTrigger: ({ children }: { children?: ReactNode }) => createMockElement(Fragment, null, children),
   };
 });
 
@@ -122,9 +121,7 @@ beforeEach(() => {
   testContext.onChange.mockReset();
   testContext.popoverOpen = undefined;
   testContext.value = undefined;
-  (
-    globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
-  ).IS_REACT_ACT_ENVIRONMENT = true;
+  (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 });
 
 afterEach(() => {
@@ -138,12 +135,8 @@ describe("date form read-only semantics", () => {
   it("keeps the date trigger focusable while closing the popover and suppressing mutations", async () => {
     testContext.isReadOnly = true;
     testContext.value = "2026-08-27";
-    const container = mount(
-      createElement(FormIsoDatePicker, { id: "startsAt" }),
-    );
-    const trigger = requiredElement(
-      container.querySelector<HTMLButtonElement>("#startsAt"),
-    );
+    const container = mount(createElement(FormIsoDatePicker, { id: "startsAt" }));
+    const trigger = requiredElement(container.querySelector<HTMLButtonElement>("#startsAt"));
 
     expect(trigger.disabled).toBe(false);
     expect(trigger.dataset.fieldState).toBe("read-only");
@@ -157,9 +150,7 @@ describe("date form read-only semantics", () => {
     expect(testContext.calendarProps?.onSelect).toBeUndefined();
     expect(container.querySelector('[aria-label="Clear"]')).toBeNull();
 
-    const preset = requiredElement(
-      container.querySelector<HTMLButtonElement>('[data-variant="secondary"]'),
-    );
+    const preset = requiredElement(container.querySelector<HTMLButtonElement>('[data-variant="secondary"]'));
     await click(preset);
     expect(testContext.onChange).not.toHaveBeenCalled();
   });
@@ -167,12 +158,8 @@ describe("date form read-only semantics", () => {
   it("keeps the date-range trigger focusable while closing the popover and suppressing mutations", async () => {
     testContext.isReadOnly = true;
     testContext.value = "2026-08-27,2026-08-28";
-    const container = mount(
-      createElement(FormIsoDateRangePicker, { id: "window" }),
-    );
-    const trigger = requiredElement(
-      container.querySelector<HTMLButtonElement>("#window"),
-    );
+    const container = mount(createElement(FormIsoDateRangePicker, { id: "window" }));
+    const trigger = requiredElement(container.querySelector<HTMLButtonElement>("#window"));
 
     expect(trigger.disabled).toBe(false);
     expect(trigger.dataset.fieldState).toBe("read-only");
@@ -186,16 +173,12 @@ describe("date form read-only semantics", () => {
     expect(testContext.calendarProps?.onSelect).toBeUndefined();
     expect(container.querySelector('[aria-label="Clear"]')).toBeNull();
 
-    const preset = requiredElement(
-      container.querySelector<HTMLButtonElement>('[data-variant="secondary"]'),
-    );
+    const preset = requiredElement(container.querySelector<HTMLButtonElement>('[data-variant="secondary"]'));
     await click(preset);
     expect(testContext.onChange).not.toHaveBeenCalled();
   });
 
   it("keeps date popovers controlled while a record loads, saves and becomes editable", () => {
-    // Radix warns when `open` flips between a boolean and undefined, which a record dialog did on
-    // every load and save because the pickers passed `false` while busy and `undefined` otherwise.
     for (const [isLoading, isReadOnly] of [
       [false, false],
       [true, false],
@@ -220,9 +203,7 @@ describe("date form read-only semantics", () => {
     testContext.isReadOnly = true;
     testContext.value = "2026-08-27";
     const date = mount(createElement(FormIsoDatePicker, { id: "startsAt" }));
-    const dateTrigger = requiredElement(
-      date.querySelector<HTMLButtonElement>("#startsAt"),
-    );
+    const dateTrigger = requiredElement(date.querySelector<HTMLButtonElement>("#startsAt"));
 
     expect(dateTrigger.disabled).toBe(true);
     expect(dateTrigger.hasAttribute("aria-readonly")).toBe(false);
@@ -234,21 +215,15 @@ describe("date form read-only semantics", () => {
 
     testContext.calendarProps = undefined;
     testContext.value = "2026-08-27,2026-08-28";
-    const range = mount(
-      createElement(FormIsoDateRangePicker, { id: "window" }),
-    );
-    const rangeTrigger = requiredElement(
-      range.querySelector<HTMLButtonElement>("#window"),
-    );
+    const range = mount(createElement(FormIsoDateRangePicker, { id: "window" }));
+    const rangeTrigger = requiredElement(range.querySelector<HTMLButtonElement>("#window"));
 
     expect(rangeTrigger.disabled).toBe(true);
     expect(rangeTrigger.hasAttribute("aria-readonly")).toBe(false);
     expect(rangeTrigger.hasAttribute("aria-disabled")).toBe(false);
     expect(rangeTrigger.hasAttribute("data-field-state")).toBe(false);
     expect(testContext.popoverOpen).toBe(false);
-    expect(
-      (testContext.calendarProps as CalendarProps | undefined)?.disabled,
-    ).toBe(true);
+    expect((testContext.calendarProps as CalendarProps | undefined)?.disabled).toBe(true);
     expect(range.querySelector('[aria-label="Clear"]')).toBeNull();
   });
 });
@@ -257,12 +232,8 @@ describe("toggle form read-only semantics", () => {
   it("keeps checkbox and switch controls focusable and suppresses their changes", async () => {
     testContext.isReadOnly = true;
     testContext.value = false;
-    const checkboxContainer = mount(
-      createElement(FormCheckbox, { id: "accepted" }),
-    );
-    const checkbox = requiredElement(
-      checkboxContainer.querySelector<HTMLButtonElement>("#accepted"),
-    );
+    const checkboxContainer = mount(createElement(FormCheckbox, { id: "accepted" }));
+    const checkbox = requiredElement(checkboxContainer.querySelector<HTMLButtonElement>("#accepted"));
 
     expect(checkbox.disabled).toBe(false);
     expect(checkbox.getAttribute("aria-readonly")).toBe("true");
@@ -272,9 +243,7 @@ describe("toggle form read-only semantics", () => {
     expect(testContext.onChange).not.toHaveBeenCalled();
 
     const switchContainer = mount(createElement(FormSwitch, { id: "enabled" }));
-    const switchControl = requiredElement(
-      switchContainer.querySelector<HTMLButtonElement>("#enabled"),
-    );
+    const switchControl = requiredElement(switchContainer.querySelector<HTMLButtonElement>("#enabled"));
 
     expect(switchControl.disabled).toBe(false);
     expect(switchControl.getAttribute("aria-readonly")).toBe("true");
@@ -298,24 +267,14 @@ describe("toggle form read-only semantics", () => {
         ],
       }),
     );
-    const group = requiredElement(
-      container.querySelector<HTMLElement>("#choice"),
-    );
-    const alpha = requiredElement(
-      container.querySelector<HTMLButtonElement>("#choice-alpha"),
-    );
-    const beta = requiredElement(
-      container.querySelector<HTMLButtonElement>("#choice-beta"),
-    );
-    const gamma = requiredElement(
-      container.querySelector<HTMLButtonElement>("#choice-gamma"),
-    );
+    const group = requiredElement(container.querySelector<HTMLElement>("#choice"));
+    const alpha = requiredElement(container.querySelector<HTMLButtonElement>("#choice-alpha"));
+    const beta = requiredElement(container.querySelector<HTMLButtonElement>("#choice-beta"));
+    const gamma = requiredElement(container.querySelector<HTMLButtonElement>("#choice-gamma"));
 
     expect(group.getAttribute("aria-readonly")).toBe("true");
     expect(group.getAttribute("aria-labelledby")).toBe("choice-label");
-    expect(container.querySelector("#choice-label")?.textContent).toContain(
-      "Choice",
-    );
+    expect(container.querySelector("#choice-label")?.textContent).toContain("Choice");
     expect(alpha.disabled).toBe(false);
     expect(beta.disabled).toBe(false);
     expect(gamma.disabled).toBe(true);
@@ -333,9 +292,7 @@ describe("toggle form read-only semantics", () => {
   it("uses native disabled semantics for loading", () => {
     testContext.isLoading = true;
     testContext.isReadOnly = true;
-    const checkboxContainer = mount(
-      createElement(FormCheckbox, { id: "accepted" }),
-    );
+    const checkboxContainer = mount(createElement(FormCheckbox, { id: "accepted" }));
     const switchContainer = mount(createElement(FormSwitch, { id: "enabled" }));
     const radioContainer = mount(
       createElement(FormRadioGroup, {
@@ -347,21 +304,11 @@ describe("toggle form read-only semantics", () => {
       }),
     );
 
-    const checkbox = requiredElement(
-      checkboxContainer.querySelector<HTMLButtonElement>("#accepted"),
-    );
-    const switchControl = requiredElement(
-      switchContainer.querySelector<HTMLButtonElement>("#enabled"),
-    );
-    const group = requiredElement(
-      radioContainer.querySelector<HTMLElement>("#choice"),
-    );
-    const alpha = requiredElement(
-      radioContainer.querySelector<HTMLButtonElement>("#choice-alpha"),
-    );
-    const beta = requiredElement(
-      radioContainer.querySelector<HTMLButtonElement>("#choice-beta"),
-    );
+    const checkbox = requiredElement(checkboxContainer.querySelector<HTMLButtonElement>("#accepted"));
+    const switchControl = requiredElement(switchContainer.querySelector<HTMLButtonElement>("#enabled"));
+    const group = requiredElement(radioContainer.querySelector<HTMLElement>("#choice"));
+    const alpha = requiredElement(radioContainer.querySelector<HTMLButtonElement>("#choice-alpha"));
+    const beta = requiredElement(radioContainer.querySelector<HTMLButtonElement>("#choice-beta"));
 
     expect(checkbox.disabled).toBe(true);
     expect(checkbox.hasAttribute("aria-readonly")).toBe(false);

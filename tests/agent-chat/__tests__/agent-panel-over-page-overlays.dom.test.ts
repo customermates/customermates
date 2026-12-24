@@ -60,8 +60,10 @@ import { AgentChatStoreProvider } from "@/app/components/agent-chat/agent-chat-s
 import { AgentContextPicker } from "@/app/components/agent-chat/agent-context-picker";
 import { UsageRing } from "@/app/components/agent-chat/usage-ring";
 
-type TestAppModalProps = Omit<ComponentProps<typeof AppModal>, "children"> & { children?: ReactNode };
-const TestAppModal = AppModal as ComponentType<TestAppModalProps>;
+type WithOptionalChildren<Props> = Omit<Props, "children"> & { children?: ReactNode };
+const TestAppModal = AppModal as ComponentType<WithOptionalChildren<ComponentProps<typeof AppModal>>>;
+const TestOverlay = ResponsiveOverlay as ComponentType<WithOptionalChildren<ComponentProps<typeof ResponsiveOverlay>>>;
+const StoreProvider = AgentChatStoreProvider as ComponentType<{ store: AgentChatStore; children?: ReactNode }>;
 
 type Spotlight = { note: string | null; stepIndex: number; targetId: string; totalSteps: number };
 
@@ -115,8 +117,10 @@ const MatePanelPopovers = observer(function MatePanelPopovers() {
     createElement(
       TooltipProvider,
       null,
-      createElement(AgentChatStoreProvider, {
-        children: createElement(
+      createElement(
+        StoreProvider,
+        { store: mateStore },
+        createElement(
           "div",
           null,
           createElement(AgentContextPicker, {
@@ -130,8 +134,7 @@ const MatePanelPopovers = observer(function MatePanelPopovers() {
           }),
           createElement(UsageRing),
         ),
-        store: mateStore,
-      }),
+      ),
     ),
   );
 });
@@ -501,13 +504,16 @@ describe.each([
           null,
           createElement("button", { id: "nav-assistant", type: "button" }, "Assistant"),
           createElement(AgentChat),
-          createElement(ResponsiveOverlay, {
-            children: createElement("button", { id: "deals-layout-board", type: "button" }, "Board"),
-            open: true,
-            title: "Display options",
-            trigger: createElement("button", { id: "deals-display-options", type: "button" }, "Display"),
-            onOpenChange: onDisplayOptionsOpenChange,
-          }),
+          createElement(
+            TestOverlay,
+            {
+              open: true,
+              title: "Display options",
+              trigger: createElement("button", { id: "deals-display-options", type: "button" }, "Display"),
+              onOpenChange: onDisplayOptionsOpenChange,
+            },
+            createElement("button", { id: "deals-layout-board", type: "button" }, "Board"),
+          ),
         ),
       );
     });

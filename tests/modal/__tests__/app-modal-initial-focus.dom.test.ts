@@ -23,6 +23,7 @@ import { AppModal } from "@/components/modal/app-modal";
 
 type TestAppModalProps = Omit<ComponentProps<typeof AppModal>, "children"> & { children?: ReactNode };
 const TestAppModal = AppModal as ComponentType<TestAppModalProps>;
+const TestFieldHelp = FormFieldHelp as ComponentType<{ children?: ReactNode; label: string }>;
 
 let container: HTMLDivElement;
 let reactRoot: Root;
@@ -106,7 +107,7 @@ describe("AppModal initial focus with a header action rail", () => {
           createElement(
             TooltipProvider,
             null,
-            createElement(FormFieldHelp, { children: "The type cannot be changed", label: "Explain type" }),
+            createElement(TestFieldHelp, { label: "Explain type" }, "The type cannot be changed"),
             createElement("input", { "aria-label": "Type", id: "custom-column-type" }),
           ),
         ),
