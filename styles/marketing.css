@@ -102,6 +102,15 @@
   color: var(--mk-ink);
 }
 
+.mk-heading {
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  text-wrap: balance;
+  color: var(--mk-ink);
+}
+
 .mk-title {
   font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
   line-height: 1.25;
