@@ -1,5 +1,3 @@
-import { createHash } from "node:crypto";
-
 import type { RecordExport, RecordExportLink } from "@/features/data-transfer/record-transfer.schema";
 import type { RecordDto, RecordField, RecordModel, RecordScalar } from "@/features/records/record-model.schema";
 import type { RecordIdentity } from "@/features/records/record-identity.schema";
@@ -15,6 +13,7 @@ import type {
 
 import { parseMarkdownToJSON } from "@/components/editor/editor.utils";
 import { normalizePhoneNumber } from "@/core/utils/phone-number";
+import { sha256Hex } from "@/core/utils/hmac";
 import { channelClass } from "@/features/records/record-identity-provider";
 import { RECORD_IMPORT_LIMIT, RECORD_IMPORT_LINK_LIMIT } from "@/features/data-transfer/record-transfer.schema";
 import { addressFromImportText } from "@/features/addresses/address-text";
@@ -56,7 +55,7 @@ type SpreadsheetConversion = {
 type Converted = { value: RecordScalar | null } | { error: SpreadsheetRowErrorCode };
 
 export function spreadsheetRecordId(idempotencyKey: string, key: string): string {
-  const hash = createHash("sha256").update(`customermates:spreadsheet-import:${idempotencyKey}:${key}`).digest("hex");
+  const hash = sha256Hex(`customermates:spreadsheet-import:${idempotencyKey}:${key}`);
   return `${hash.slice(0, 8)}-${hash.slice(8, 12)}-8${hash.slice(13, 16)}-8${hash.slice(17, 20)}-${hash.slice(20, 32)}`;
 }
 

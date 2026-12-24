@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { sha256Hex } from "@/core/utils/hmac";
 
 import type { RecordField, RecordModel } from "./record-model.schema";
 
@@ -48,7 +48,5 @@ export function calculationDependencyHash(field: RecordField, model: RecordModel
             }),
     };
   };
-  return createHash("sha256")
-    .update(canonicalRecordJson(fingerprint(field)))
-    .digest("hex");
+  return sha256Hex(canonicalRecordJson(fingerprint(field)));
 }

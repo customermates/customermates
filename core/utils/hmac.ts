@@ -1,6 +1,10 @@
-import { createHmac } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 
 import { constantTimeEqual } from "@/core/security/constant-time-equal";
+
+export function sha256Hex(data: string | Uint8Array): string {
+  return createHash("sha256").update(data).digest("hex");
+}
 
 export function purposeSigningSecret(purpose: string, secret: string | undefined): string | null {
   const trimmed = secret?.trim();

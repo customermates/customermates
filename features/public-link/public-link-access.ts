@@ -5,12 +5,11 @@ import type { PublicBlocked } from "@/core/network/public-access";
 import type { PublicTenant } from "@/core/network/public-tenant";
 import type { TokenBucketRateLimiter } from "@/core/network/token-bucket-rate-limiter";
 
-import { createHash } from "node:crypto";
-
 import { PermissionService } from "@/core/base/permission.service";
 import { SURFACE } from "@/core/data-view/data-view-keys";
 import { admitAll } from "@/core/network/public-access";
 import { MINUTE_MS } from "@/core/utils/date";
+import { sha256Hex } from "@/core/utils/hmac";
 import { Action, Resource } from "@/generated/prisma";
 
 import { isPublishableSurface } from "./public-link-surface";
@@ -27,7 +26,7 @@ type Settings = { authSecret: string | undefined; now?: () => Date; chartCacheMs
 export type PublicCharts = { charts: Array<{ key: string; widget: RecordWidgetDto }>; hidden: number };
 
 export function publicWidgetKey(linkId: string, widgetId: string): string {
-  return createHash("sha256").update(`public-widget:${linkId}:${widgetId}`).digest("hex").slice(0, 16);
+  return sha256Hex(`public-widget:${linkId}:${widgetId}`).slice(0, 16);
 }
 
 export class PublicLinkAccess {

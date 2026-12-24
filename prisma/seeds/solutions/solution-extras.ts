@@ -1,7 +1,6 @@
-import { createHash } from "node:crypto";
-
 import { FilterOperatorKey } from "@/core/base/base-query-builder";
 import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
+import { sha256Hex } from "@/core/utils/hmac";
 import { PLANNER_P13N_ID, PlannerConfigSchema } from "@/features/planner/planner.schema";
 import { presetId } from "@/features/records/crm-preset";
 import { encodeRecordValue } from "@/features/records/record-storage";
@@ -81,7 +80,7 @@ export async function seedSolutionPlanner(
     const feed = {
       companyId,
       userId,
-      tokenHash: createHash("sha256").update(`demo-calendar-feed:${workspace.tag}`).digest("hex"),
+      tokenHash: sha256Hex(`demo-calendar-feed:${workspace.tag}`),
       config: settings as Prisma.InputJsonValue,
       includePersonalEvents: false,
       createdAt: storyMoment(21),

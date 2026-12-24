@@ -7,7 +7,6 @@ import { UNLIMITED_PLAN_LIMITS, type PlanLimitsService } from "@/ee/subscription
 
 import { z } from "zod";
 
-import { createHash } from "node:crypto";
 import { createElement } from "react";
 import { getTranslations } from "next-intl/server";
 import { Resource } from "@/generated/prisma";
@@ -22,6 +21,7 @@ import { getRequestAppLocale } from "@/i18n/request-app-locale";
 import { invitationLink } from "@/features/company/invitation-link";
 import { failConflict } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { sha256Hex } from "@/core/utils/hmac";
 
 export const InviteUsersByEmailSchema = z.object({
   emails: z.array(z.email()).min(1).max(20),
@@ -93,9 +93,7 @@ export class InviteUsersByEmailInteractor extends AuthenticatedInteractor<
             cta,
             fallback,
           }),
-          deduplicationKey: `company-invite/${createHash("sha256")
-            .update(JSON.stringify([inviteLink, email, locale, inviterName, subject]))
-            .digest("hex")}`,
+          deduplicationKey: `company-invite/${sha256Hex(JSON.stringify([inviteLink, email, locale, inviterName, subject]))}`,
         }),
       ),
     );

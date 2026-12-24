@@ -1,11 +1,10 @@
 import type { RecordModel } from "@/features/records/record-model.schema";
 import type { RecordViewName } from "./command-catalog.repo";
 
-import { createHash } from "node:crypto";
-
 import { commandSynonyms, STATIC_COMMANDS, staticCommand } from "@/components/keyboard/command-registry";
 import { getTranslator } from "@/i18n/get-translator";
 import { APP_LOCALES, type AppLocale } from "@/i18n/locale-registry";
+import { sha256Hex } from "@/core/utils/hmac";
 
 const SEARCH_CATALOG_SCHEMA = "search-catalog-v1";
 
@@ -15,20 +14,16 @@ export type StaticSearchCatalog = { buildHash: string; entries: StaticSearchCata
 
 let staticCatalog: Promise<StaticSearchCatalog> | undefined;
 
-function sha256(value: string): string {
-  return createHash("sha256").update(value).digest("hex");
-}
-
 export function searchCatalogText(targetId: string, parts: readonly (string | null | undefined)[]): SearchCatalogText {
   const text = parts
     .map((part) => part?.replace(/\s+/gu, " ").trim())
     .filter(Boolean)
     .join(". ");
-  return { targetId, text, contentHash: sha256(`${SEARCH_CATALOG_SCHEMA}\u0000${text}`) };
+  return { targetId, text, contentHash: sha256Hex(`${SEARCH_CATALOG_SCHEMA}\u0000${text}`) };
 }
 
 function searchCatalogBuildHash(entries: readonly StaticSearchCatalogEntry[]): string {
-  return sha256(
+  return sha256Hex(
     [
       SEARCH_CATALOG_SCHEMA,
       ...entries.map((entry) => [entry.locale, entry.targetId, entry.contentHash].join("\u0000")),

@@ -1,5 +1,3 @@
-import { createHash } from "node:crypto";
-
 import { createElement } from "react";
 
 import type { NotificationKind } from "@/generated/prisma";
@@ -10,6 +8,7 @@ import type { NotificationRecipient, NotificationRepo, PendingEmailNotification 
 import NotificationEmail from "@/components/emails/notification-email";
 import { getEmailLayoutCopy } from "@/components/emails/base/email-layout-copy";
 import { absoluteWorkspaceUrl } from "@/core/navigation/workspace-paths";
+import { sha256Hex } from "@/core/utils/hmac";
 import { env } from "@/env";
 import { getTranslator } from "@/i18n/get-translator";
 import { formattingTagFor } from "@/i18n/locale-registry";
@@ -31,7 +30,7 @@ function distinct<T>(values: T[]): T[] {
 
 function deliveryKey(notifications: PendingEmailNotification[]): string {
   const ids = notifications.map((item) => item.id);
-  return ids.length === 1 ? ids[0] : createHash("sha256").update(ids.sort().join(",")).digest("hex");
+  return ids.length === 1 ? ids[0] : sha256Hex(ids.sort().join(","));
 }
 
 export class EmailNotificationMailer implements NotificationMailer {
