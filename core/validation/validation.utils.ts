@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { isWorkspaceChangedCode, markWorkspaceChanged } from "@/core/errors/workspace-changed";
 
+import { nonBlankText, refuseNulCharacter } from "./field-schemas";
 import { CustomErrorCode } from "./validation.types";
 import { passwordProblem } from "./password-policy";
 
@@ -54,35 +55,8 @@ function secureUrlSchema() {
   return z.preprocess(inferHttpsForBareHost, z.url({ protocol: /^(https?|mailto|tel)$/ }));
 }
 
-function nonBlankText(max: number) {
-  return z
-    .string()
-    .max(max)
-    .superRefine((value, ctx) => {
-      if (value.trim().length === 0) {
-        ctx.addIssue({
-          code: "custom",
-          params: { error: CustomErrorCode.mustNotBeBlank },
-        });
-      }
-      if (/\u0000/.test(value)) {
-        ctx.addIssue({
-          code: "custom",
-          params: { error: CustomErrorCode.mustNotContainNullChars },
-        });
-      }
-    });
-}
-
 function nulFreeText() {
-  return z.string().superRefine((value, ctx) => {
-    if (/\u0000/.test(value)) {
-      ctx.addIssue({
-        code: "custom",
-        params: { error: CustomErrorCode.mustNotContainNullChars },
-      });
-    }
-  });
+  return z.string().superRefine(refuseNulCharacter);
 }
 
 export { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from "./password-policy";
