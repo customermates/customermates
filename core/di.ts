@@ -266,7 +266,10 @@ import { AuthService } from "@/features/auth/auth.service";
 import { RouteGuardService } from "@/features/auth/route-guard.service";
 import { NextInviteTokenCookieRepo } from "@/features/company/next/invite-token-cookie";
 import { OnboardingIntentService } from "@/features/company/onboarding-intent.service";
-import { EmailService } from "@/features/email/email.service";
+import { EmailService, logMail } from "@/features/email/email.service";
+import { LogMailTransport } from "@/features/email/log-mail.transport";
+import type { MailTransport } from "@/features/email/mail-transport";
+import { ResendMailTransport } from "@/features/email/resend-mail.transport";
 import { EventService } from "@/features/event/event.service";
 import { UserService } from "@/features/user/user.service";
 import { ActiveWorkspaceService } from "@/features/workspace/active-workspace.service";
@@ -1139,7 +1142,11 @@ export const getOperatorRepo = () =>
   });
 export const getOperatorAccessRepo = () => new PrismaOperatorAccessRepo();
 
-export const getEmailService = () => new EmailService();
+export const getMailTransport = (): MailTransport | null => {
+  if (env.NODE_ENV !== "production") return new LogMailTransport(logMail);
+  return env.RESEND_API_KEY ? new ResendMailTransport(env.RESEND_API_KEY) : null;
+};
+export const getEmailService = () => new EmailService(getMailTransport());
 export const getAuthService = () => new AuthService(getEmailService());
 export const getOperatorAccessService = () => new OperatorAccessService(getAuthService(), getOperatorAccessRepo());
 export const getActiveWorkspaceService = () => new ActiveWorkspaceService(getAuthService(), getUserRepo());

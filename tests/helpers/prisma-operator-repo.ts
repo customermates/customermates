@@ -13,7 +13,7 @@ const authService = async () => {
     import("@/features/auth/auth.service"),
     import("@/features/email/email.service"),
   ]);
-  return new AuthService(new EmailService());
+  return new AuthService(new EmailService(null));
 };
 
 const identities: OperatorWriteOwners["identities"] = {
