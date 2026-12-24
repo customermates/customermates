@@ -43,6 +43,7 @@ type Frontmatter = {
     description?: string;
     showOpenSourceBadge?: boolean;
     title?: string;
+    titleAccent?: string;
   };
   title?: string;
 };
@@ -246,6 +247,13 @@ describe("approved acquisition page contract", () => {
     const schema = readFileSync(join(REPO_ROOT, "core/seo/schemas.ts"), "utf8");
     expect(schema).toContain("image: [ogImage]");
     expect(schema).not.toContain("heroImage");
+  });
+
+  it("reads the title of the page with all features as two sentences in every language", () => {
+    for (const locale of CONTENT_LOCALES) {
+      const { hero } = readPage(contentFile("features-all", locale, "all")).data;
+      expect(`${hero?.title} ${hero?.titleAccent}`, locale).toMatch(/^[^.]+\. \p{Lu}[^.]+\.$/u);
+    }
   });
 
   it("does not show the source badge on the cloud-only unified inbox", () => {
