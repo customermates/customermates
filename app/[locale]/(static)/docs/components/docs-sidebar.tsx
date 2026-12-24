@@ -21,6 +21,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { IntlLink } from "@/i18n/navigation";
 import { stripLocalePrefix } from "@/i18n/locale-paths";
@@ -68,11 +69,19 @@ export function useDocGroups(): DocSidebarGroup[] {
   }));
 }
 
-function DocItemRow({ item, isActive }: { item: DocSidebarItem; isActive: boolean }): ReactNode {
+function DocItemRow({
+  item,
+  isActive,
+  onNavigate,
+}: {
+  item: DocSidebarItem;
+  isActive: boolean;
+  onNavigate: () => void;
+}): ReactNode {
   return (
     <SidebarMenuItem>
       <SidebarMenuButton asChild isActive={isActive} tooltip={item.title}>
-        <IntlLink href={item.url}>
+        <IntlLink href={item.url} onClick={onNavigate}>
           <Icon icon={item.icon} />
 
           <span className="truncate">{item.title}</span>
@@ -86,9 +95,11 @@ export const DocsSidebar = observer(() => {
   const t = useTranslations();
   const pathname = usePathname();
   const groups = useDocGroups();
+  const { setOpenMobile } = useSidebar();
   const normalizedPathname = normalizeDocsPath(pathname);
 
   const logoAlt = t("Common.imageAlt.logo");
+  const closeMobileSidebar = () => setOpenMobile(false);
 
   return (
     <Sidebar collapsible="icon" variant="inset">
@@ -96,7 +107,7 @@ export const DocsSidebar = observer(() => {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild size="lg">
-              <IntlLink href="/">
+              <IntlLink href="/" onClick={closeMobileSidebar}>
                 <AppImage
                   alt={logoAlt}
                   className="size-8 shrink-0 rounded-lg"
@@ -133,6 +144,7 @@ export const DocsSidebar = observer(() => {
                           key={group.key}
                           isActive={isDocItemActive(group.items[0], normalizedPathname)}
                           item={group.items[0]}
+                          onNavigate={closeMobileSidebar}
                         />
                       ))}
                     </SidebarMenu>
@@ -147,7 +159,12 @@ export const DocsSidebar = observer(() => {
                   <SidebarGroupContent>
                     <SidebarMenu>
                       {group.items.map((item) => (
-                        <DocItemRow key={item.key} isActive={isDocItemActive(item, normalizedPathname)} item={item} />
+                        <DocItemRow
+                          key={item.key}
+                          isActive={isDocItemActive(item, normalizedPathname)}
+                          item={item}
+                          onNavigate={closeMobileSidebar}
+                        />
                       ))}
                     </SidebarMenu>
                   </SidebarGroupContent>
@@ -162,7 +179,7 @@ export const DocsSidebar = observer(() => {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild tooltip={t("DocsSidebar.goBack")}>
-              <IntlLink href="/">
+              <IntlLink href="/" onClick={closeMobileSidebar}>
                 <Icon icon={ArrowLeft} />
 
                 <span>{t("DocsSidebar.goBack")}</span>
