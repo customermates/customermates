@@ -14,6 +14,8 @@ import { toastZodErrorTree } from "../utils/toast-zod-error-tree";
 import { BaseStore } from "./base.store";
 import { assignAt, errorAt, valueAt } from "./form-state";
 
+export type FormUploads = { readonly pending: number; clear: () => void; settled: () => Promise<boolean> };
+
 export abstract class BaseFormStore<T extends object = object> extends BaseStore {
   public savedState: T;
   public form: T;
@@ -21,6 +23,7 @@ export abstract class BaseFormStore<T extends object = object> extends BaseStore
   public error: $ZodErrorTree<T> | undefined = undefined;
   public withUnsavedChangesGuard = true;
   public readonly resource?: Resource;
+  readonly uploads?: FormUploads;
 
   constructor(rootStore: RootStore, initialState: T, resource?: Resource) {
     super(rootStore);
@@ -49,7 +52,7 @@ export abstract class BaseFormStore<T extends object = object> extends BaseStore
   }
 
   get hasUnsavedChanges(): boolean {
-    return !equal(this.form, this.savedState);
+    return Boolean(this.uploads?.pending) || !equal(this.form, this.savedState);
   }
 
   onInitOrRefresh = (form: Partial<T>) => {
@@ -73,9 +76,18 @@ export abstract class BaseFormStore<T extends object = object> extends BaseStore
   };
 
   resetForm = () => {
+    this.uploads?.clear();
     this.form = cloneDeep(this.savedState);
     this.error = undefined;
   };
+
+  protected async uploadsFinished(): Promise<boolean> {
+    if (!this.uploads?.pending) return true;
+    this.setIsLoading(true);
+    const finished = await this.uploads.settled();
+    this.setIsLoading(false);
+    return finished;
+  }
 
   get canAccess(): boolean {
     if (!this.resource) return true;

@@ -17,6 +17,7 @@ const form = vi.hoisted(() => ({
   disabled: false,
   errors: undefined as string[] | undefined,
   changes: [] as unknown[],
+  uploads: undefined as unknown,
 }));
 const uploads = vi.hoisted(() => ({
   started: [] as Array<{ typeId: string; fieldId: string; file: File }>,
@@ -42,6 +43,7 @@ vi.mock("next-intl", () => ({
 }));
 vi.mock("@/components/forms/form-context", () => ({
   useAppForm: () => ({
+    uploads: form.uploads,
     getValue: () => form.value,
     getError: () => form.errors,
     get isDisabled() {
@@ -172,6 +174,7 @@ vi.mock("@/components/records/record-file-upload", () => ({
   },
 }));
 
+import { RecordFileUploadQueue } from "@/components/records/record-file-upload-queue";
 import { RecordFileInput } from "../record-file-input";
 
 const XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
@@ -271,6 +274,7 @@ beforeEach(() => {
   form.disabled = false;
   form.errors = undefined;
   form.changes.length = 0;
+  form.uploads = undefined;
   uploads.started.length = 0;
   uploads.refusal = null;
   uploads.refusalCode = undefined;
@@ -378,6 +382,20 @@ describe("RecordFileInput", () => {
     await flush();
     expect(uploads.transfers).toHaveLength(0);
     expect(form.changes).toEqual([]);
+  });
+
+  it("keeps uploading for its form while the field is out of sight, and still knows the file afterwards", async () => {
+    form.uploads = new RecordFileUploadQueue();
+    await render().pick(new File(["%PDF"], "contract.pdf", { type: "application/pdf" }));
+    for (const root of roots) act(() => root.unmount());
+    roots.clear();
+    expect(uploads.transfers[0].abort).not.toHaveBeenCalled();
+
+    uploads.transfers[0].finish({ ok: true });
+    await flush();
+
+    expect(form.value).toEqual(["saved-file", "uploaded-1"]);
+    expect(render().rows()).toEqual(["Offer.pdf", "contract.pdf"]);
   });
 
   it("replaces the file of a single-file field after the new upload finished", async () => {

@@ -16,6 +16,7 @@ import type { RecordLinkChange } from "@/features/records/record-query.schema";
 import type { RecordChoice } from "@/features/records/get-record-choices.interactor";
 import type { RecordIdentityInput } from "@/features/records/record-identity.schema";
 
+import { RecordFileUploadQueue } from "@/components/records/record-file-upload-queue";
 import { BaseModalStore } from "@/core/base/base-modal.store";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { rebaseModelChangeDraft } from "@/app/[locale]/(protected)/w/[workspace]/configure/components/model-change-rebase";
@@ -49,6 +50,7 @@ const STALE_WRITE_CODES: ReadonlySet<string> = new Set([
   CustomErrorCode.recordSchemaChanged,
 ]);
 export class RecordEditorStore extends BaseModalStore<RecordDraft> {
+  override readonly uploads = new RecordFileUploadQueue();
   record: RecordDto | null = null;
   presentation: RecordEditorContext;
   parentLink: {
@@ -157,6 +159,7 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
   protected override prepareToClose() {
     this.sessionGeneration += 1;
     this.refreshGeneration += 1;
+    this.uploads.clear();
     return true;
   }
   get isTransactionBusy() {
@@ -189,6 +192,7 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
   ) => {
     this.sessionGeneration += 1;
     this.refreshGeneration += 1;
+    if (!record || record.ref.recordId !== this.record?.ref.recordId) this.uploads.clear();
     this.presentation = presentation;
     this.record = record;
     this.parentLink = parentLink;
@@ -490,6 +494,7 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
   };
   onSubmit = async () => {
     if (!this.isOpen || this.isReadOnly || this.isLoading || this.pendingOperationId) return;
+    if (this.uploads.pending && (!(await this.uploadsFinished()) || this.isReadOnly)) return;
     const missing = this.fields.filter((field) => {
       if (!field.required || field.behavior.kind !== "input") return false;
       if (this.record?.fields.find((value) => value.fieldId === field.id)?.result.state === "restricted") return false;
