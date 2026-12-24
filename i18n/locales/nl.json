@@ -908,7 +908,7 @@
         "toolLimit": "Gestopt bij de limiet voor toolaanroepen"
       },
       "label": "Transcript van de uitvoering",
-      "modelFallback": "Het standaardmodel {saved} van deze sleutel wordt niet meer aangeboden. Deze uitvoering gebruikte {used}.",
+      "modelFallback": "Het model {saved} wordt niet meer aangeboden. Deze uitvoering gebruikte {used}.",
       "restricted": "Alleen de eigenaar van deze uitvoering en beheerders zien de stappen en het resultaat ervan.",
       "result": "Resultaat van {name}",
       "resultFailed": "{name} is niet voltooid",

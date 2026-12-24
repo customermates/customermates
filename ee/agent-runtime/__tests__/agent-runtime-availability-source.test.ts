@@ -74,20 +74,23 @@ describe("agent runtime availability", () => {
     const anthropic = await adapter({ keys: [{ provider: "anthropic" }] }).availability();
     expect(anthropic.ownKey).toMatchObject({ available: true, reason: null });
     expect(anthropic.ownKey.models.map((model) => model.id)).toContain("claude-sonnet-5-5");
-    expect(anthropic.ownKey.models.map((model) => model.id)).not.toContain("gpt-5");
+    expect(anthropic.ownKey.models.map((model) => model.id)).not.toContain("gpt-6.2-sol");
 
     const both = await adapter({ keys: [{ provider: "anthropic" }, { provider: "openai" }] }).availability();
     expect(both.ownKey.models.map((model) => model.id)).toEqual(
-      expect.arrayContaining(["claude-sonnet-5-5", "gpt-5", "gpt-5-mini"]),
+      expect.arrayContaining(["claude-sonnet-5-5", "gpt-6.2-sol", "gpt-6.1-terra"]),
     );
   });
 
   it("names the model a step without one is saved with, and none when the workspace has several keys", async () => {
-    const saved = await adapter({ keys: [{ provider: "openai", defaultModel: "gpt-5" }] }).availability();
-    expect(saved.ownKey.defaultModel).toBe("gpt-5");
+    const saved = await adapter({ keys: [{ provider: "openai", defaultModel: "gpt-6-luna" }] }).availability();
+    expect(saved.ownKey.defaultModel).toBe("gpt-6-luna");
+
+    const ended = await adapter({ keys: [{ provider: "openai", defaultModel: "gpt-5" }] }).availability();
+    expect(ended.ownKey.defaultModel).toBe("gpt-6.2-sol");
 
     const retired = await adapter({ keys: [{ provider: "openai", defaultModel: "gpt-3" }] }).availability();
-    expect(retired.ownKey.defaultModel).toBe("gpt-5-mini");
+    expect(retired.ownKey.defaultModel).toBe("gpt-6.1-terra");
 
     const unset = await adapter({ keys: [{ provider: "anthropic" }] }).availability();
     expect(unset.ownKey.defaultModel).toBe("claude-sonnet-5-5");

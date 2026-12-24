@@ -5,6 +5,12 @@ description: "Co wdrożono w Customermates, z datami: udostępnianie widoków, i
 
 Ta strona wymienia wdrożone zmiany z datami i linkami do ich źródła, od najnowszej, a pełna historia jest w [repozytorium GitHub](https://github.com/customermates/customermates).
 
+## 24 grudnia 2026: nowe modele OpenAI dla agentów z Twoim własnym kluczem [#2026-12-24-own-key-models]
+
+Krok agenta z Twoim własnym kluczem OpenAI działa na GPT-6.1 Terra (model domyślny), GPT-6.2 Sol lub GPT-6 Luna, a za model płacisz według cennika OpenAI. Zastępują one GPT-5, GPT-5 mini i GPT-5 nano, które OpenAI wyłączyło 11 grudnia 2026, oraz GPT-4.1 i GPT-4.1 mini, które przestaną działać 14 stycznia 2027. Z kluczem Anthropic model Claude Sonnet 5.5 zastępuje Claude Sonnet 4.5. Krok, który nadal wskazuje stary model, działa na jego następcy, a zapis uruchomienia to odnotowuje. Zobacz, [jakich modeli możesz używać](/docs/app-agents#which-models-can-i-use).
+
+Wdrożone w [pull requeście 461](https://github.com/customermates/customermates/pull/461).
+
 ## 20 grudnia 2026: strony rezerwacji z własnym wyglądem i dostępnością [#2026-12-20-booking-pages]
 
 Każda strona rezerwacji może wybrać, jaką nazwę i jaki obraz pokazuje (gospodarza, przestrzeń roboczą, oba, własny tekst lub nic; logo przestrzeni roboczej, zdjęcie gospodarza, przesłany obraz, inicjały lub nic), własny kolor akcentu oraz to, czy pokazuje czas trwania spotkania i dostawcę wideo. Ta sama nazwa i ten sam obraz pojawiają się na potwierdzeniu, na stronie, na której odwiedzający odwołują lub przekładają spotkanie, oraz w każdym e-mailu o rezerwacji. Stronę można ograniczyć polami **Rezerwacje od**, **Rezerwacje do** i zablokowanymi dniami, a każdy kalendarz jej gospodarzy można wyłączyć ze sprawdzania konfliktów, na przykład subskrybowany kalendarz z numerami tygodni. Tuż przed zapisaniem rezerwacji lub zmiany terminu kalendarz Google lub Microsoft gospodarza jest pytany bezpośrednio, czy termin jest nadal wolny. Odwiedzający mogą wybrać strefę czasową, a strona jest wyśrodkowana jak strona logowania, na telefonie przewija się zamiast ucinać terminy i ma własny układ na telefon, tablet i komputer. Narzędzie MCP `manage_booking_links` teraz także wymienia, przenosi i anuluje nadchodzące rezerwacje, a `manage_forms` odczytuje i zmienia logo i kolor akcentu przestrzeni roboczej. Zobacz [jak wygląda strona rezerwacji](/docs/app-calendar#booking-page-appearance) i [kiedy można rezerwować](/docs/app-calendar#booking-page-availability).

@@ -69,7 +69,7 @@ describe("AgentKeyModalStore", () => {
 
     store.selectProvider("openai");
     expect(store.form.provider).toBe("openai");
-    expect(store.form.defaultModel).toBe("gpt-5-mini");
+    expect(store.form.defaultModel).toBe("gpt-6.1-terra");
 
     store.selectProvider("google");
     expect(store.form.defaultModel).toBe("gemini-2.5-flash");

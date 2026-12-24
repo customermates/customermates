@@ -21,11 +21,11 @@ Agent z Twoim własnym kluczem kosztuje tyle, ile dostawca nalicza za wywołania
 
 Listę dla każdego dostawcy prowadzi Customermates i pokazuje modele dostawców, dla których dodano klucz:
 
-- **Anthropic:** Claude Sonnet 5.5 (domyślny), Claude Opus 5.5, Claude Haiku 5.5, Claude Sonnet 4.5 i Claude Haiku 4.5.
-- **OpenAI:** GPT-5 mini (domyślny), GPT-5, GPT-5 nano, GPT-4.1 i GPT-4.1 mini.
+- **Anthropic:** Claude Sonnet 5.5 (domyślny), Claude Opus 5.5, Claude Haiku 5.5 i Claude Haiku 4.5.
+- **OpenAI:** GPT-6.1 Terra (domyślny), GPT-6.2 Sol i GPT-6 Luna.
 - **Google:** Gemini 2.5 Flash (domyślny), Gemini 2.5 Pro i Gemini 2.5 Flash-Lite.
 
-Krok zapisany bez modelu zachowuje od tej chwili model domyślny jedynego klucza dostawcy w przestrzeni roboczej. Przy kilku kluczach krok potrzebuje modelu, dzięki czemu usunięcie klucza nigdy nie przenosi kroku do innego dostawcy. Gdy model domyślny klucza nie jest już oferowany, uruchomienie używa modelu domyślnego dostawcy i odnotowuje to w zapisie. Customermates nigdy nie prosi o login Claude Pro ani Max: środowisko z własnym kluczem działa tylko z kluczem API z konsoli dostawcy.
+Krok zapisany bez modelu zachowuje od tej chwili model domyślny jedynego klucza dostawcy w przestrzeni roboczej. Przy kilku kluczach krok potrzebuje modelu, dzięki czemu usunięcie klucza nigdy nie przenosi kroku do innego dostawcy. Gdy model kroku lub klucza nie jest już oferowany, uruchomienie używa jego następcy albo modelu domyślnego dostawcy i odnotowuje to w zapisie. Customermates nigdy nie prosi o login Claude Pro ani Max: środowisko z własnym kluczem działa tylko z kluczem API z konsoli dostawcy.
 
 ## Co może zrobić krok agenta? [#what-may-an-agent-step-do]
 

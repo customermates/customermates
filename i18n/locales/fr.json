@@ -908,7 +908,7 @@
         "toolLimit": "Arrêtée à la limite d’appels d’outils"
       },
       "label": "Transcription de l’exécution",
-      "modelFallback": "Le modèle par défaut {saved} de cette clé n’est plus proposé. Cette exécution a utilisé {used}.",
+      "modelFallback": "Le modèle {saved} n’est plus proposé. Cette exécution a utilisé {used}.",
       "restricted": "Seuls le propriétaire de cette exécution et les administrateurs voient ses étapes et son résultat.",
       "result": "Résultat de {name}",
       "resultFailed": "{name} n’a pas abouti",

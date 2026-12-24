@@ -5,6 +5,12 @@ description: "Dated list of what Customermates has shipped: view sharing, CSV an
 
 This page lists dated, shipped changes with links to their source, newest first, and the full history is in the [GitHub repository](https://github.com/customermates/customermates).
 
+## 24 December 2026: New OpenAI models for agents on your own key [#2026-12-24-own-key-models]
+
+An agent step on your own OpenAI key runs on GPT-6.1 Terra (the default), GPT-6.2 Sol or GPT-6 Luna, and you pay OpenAI's own price for the model. They replace GPT-5, GPT-5 mini and GPT-5 nano, which OpenAI switched off on 11 December 2026, and GPT-4.1 and GPT-4.1 mini, which end on 14 January 2027. On an Anthropic key, Claude Sonnet 5.5 replaces Claude Sonnet 4.5. A step that still names an old model runs on its successor, and the transcript of the run says so. See [which models you can use](/docs/app-agents#which-models-can-i-use).
+
+Shipped in [pull request 461](https://github.com/customermates/customermates/pull/461).
+
 ## 20 December 2026: Booking pages with their own look and availability [#2026-12-20-booking-pages]
 
 Each booking page can choose the name and image it shows (host, workspace, both, your own text, or none; the workspace logo, the host's photo, an uploaded image, initials, or none), its own accent colour and whether it shows the meeting length and the video provider. The same name and image appear on the confirmation, on the page where visitors cancel or reschedule and in every email about the booking. A page can be limited with **Bookable from**, **Bookable until** and blocked dates, and each calendar of its hosts can be left out of the conflict check, for example a subscribed calendar of week numbers. Right before a booking or a move is saved, the host's Google or Microsoft calendar is asked directly whether the time is still free. Visitors can choose their time zone, and the page is centred like the sign-in page, scrolls instead of cutting off times on a phone and has its own layout for phones, tablets and computers. The MCP tool `manage_booking_links` now also lists, moves and cancels upcoming bookings, and `manage_forms` reads and changes the workspace logo and accent colour. See [how a booking page looks](/docs/app-calendar#booking-page-appearance) and [when people can book](/docs/app-calendar#booking-page-availability).
