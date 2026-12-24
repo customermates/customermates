@@ -612,6 +612,12 @@ describe("rule 68: rows inside cards and sections through SectionRows", () => {
   });
 });
 
+describe("a group of fields is never wider than the room it has", () => {
+  it("lets every fieldset shrink, which a browser does not do by itself", () => {
+    expectNoFindings(patternFindings(PRODUCT_SOURCES, /<fieldset\b(?![^>]*\bmin-w-0\b)[^>]*>/));
+  });
+});
+
 const SENTENCE_COMPONENT = /^[A-Z]\w*Sentence\w*$/;
 const SENTENCE_ATTRIBUTE = /^data-[\w-]*sentence[\w-]*$/;
 const CHIP_TAGS = new Set(["AppChip", "ClickableChip", "MemberChip"]);

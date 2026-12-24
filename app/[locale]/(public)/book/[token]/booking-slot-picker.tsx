@@ -117,7 +117,7 @@ function monthStartOf(day: Date): string {
 
 const CALENDAR_CLASS = cn(
   "w-full bg-transparent p-0 [--cell-size:2.75rem] @2xl/booking:[--cell-size:2.5rem]",
-  "[&_button[data-day]]:aspect-auto [&_button[data-day]]:size-full [&_button[data-day]]:text-sm",
+  "[&_button[data-day]]:aspect-auto [&_button[data-day]]:size-full [&_button[data-day]]:min-w-0 [&_button[data-day]]:text-sm",
   "[&_button[data-day]:not(:disabled)]:font-medium",
 );
 

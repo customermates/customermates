@@ -93,7 +93,7 @@ export const BookingAvailabilityFields = observer(function BookingAvailabilityFi
       </div>
 
       {groups.length ? (
-        <fieldset className="flex flex-col gap-2" data-booking-conflict-calendars="">
+        <fieldset className="flex min-w-0 flex-col gap-2" data-booking-conflict-calendars="">
           <legend className="text-sm">{t("Booking.availability.calendars")}</legend>
 
           <p className="text-xs text-subdued">{t("Booking.availability.calendarsHint")}</p>
@@ -108,16 +108,17 @@ export const BookingAvailabilityFields = observer(function BookingAvailabilityFi
                 const id = `booking-conflict-${calendar.id}`;
 
                 return (
-                  <label key={calendar.id} className="flex min-h-8 items-center gap-2 text-sm" htmlFor={id}>
+                  <label key={calendar.id} className="flex items-start gap-2 py-1.5 text-sm" htmlFor={id}>
                     <Checkbox
                       checked={!form.excludedCalendarIds.includes(calendar.id)}
+                      className="mt-0.5"
                       data-conflict-calendar={calendar.id}
                       disabled={locked}
                       id={id}
                       onCheckedChange={(checked) => store.toggleConflictCalendar(calendar.id, checked === true)}
                     />
 
-                    <span className="min-w-0 truncate">
+                    <span className="min-w-0 wrap-anywhere">
                       {calendar.name}
 
                       {calendar.accountLabel ? (

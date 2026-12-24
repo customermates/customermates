@@ -102,7 +102,7 @@ export const BookingLinkModal = observer(() => {
                 ) : null}
 
                 {store.knownHosts.length > 0 ? (
-                  <fieldset className="space-y-2" data-booking-hosts="">
+                  <fieldset className="min-w-0 space-y-2" data-booking-hosts="">
                     <legend className="text-sm font-medium">{t("Booking.fields.hosts")}</legend>
 
                     <div className="flex items-center gap-3">
@@ -202,7 +202,7 @@ export const BookingLinkModal = observer(() => {
                   {(item) => <FormAutocompleteItem textValue={item.label}>{item.label}</FormAutocompleteItem>}
                 </FormAutocomplete>
 
-                <fieldset className="space-y-2" data-booking-hours="">
+                <fieldset className="min-w-0 space-y-3" data-booking-hours="">
                   <legend className="text-sm font-medium">{t("Booking.fields.workingHours")}</legend>
 
                   {WORKING_WEEKDAYS.map((day) => (

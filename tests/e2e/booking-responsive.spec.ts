@@ -61,6 +61,7 @@ async function columns(page: Page) {
     return {
       aside: box("[data-booking-card] aside"),
       calendar: box("[data-booking-calendar]"),
+      lastDay: box("[data-booking-calendar] tbody tr > :last-child"),
       times: box("[data-booking-slots]"),
       card: box("[data-booking-card]"),
       slotColumns: slots ? getComputedStyle(slots).gridTemplateColumns.split(" ").length : 0,
@@ -91,6 +92,7 @@ test.describe("booking page layout", () => {
           await expectCardWhole(page);
 
           const layout = await columns(page);
+          expect(layout.lastDay!.right).toBeLessThanOrEqual(layout.calendar!.right + 1);
           if (viewport.width < 700) {
             expect(layout.slotColumns).toBe(3);
             expect(layout.times!.top).toBeGreaterThan(layout.calendar!.bottom - 1);

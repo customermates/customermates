@@ -119,7 +119,7 @@ export const StepProfile = observer(
           ) : null}
 
           {asksOwnerQuestions ? (
-            <fieldset className="flex flex-col gap-2" id="onboarding-team-size">
+            <fieldset className="flex min-w-0 flex-col gap-2" id="onboarding-team-size">
               <legend
                 className={cn(
                   "mb-2 text-xs font-normal text-muted-foreground",
