@@ -330,7 +330,7 @@ describe("public navigation preferences", () => {
     expect(badges).not.toContain("useTheme");
     expect(badges).toContain("MARQUEE_COPIES");
     expect(badges).toContain("prefers-reduced-motion");
-    expect(badges).toContain(".footer-badges-track:focus-within");
+    expect(badges).toContain(".footer-badges-track:has(:focus-visible)");
     expect(badges).toContain("transform: translateX(0) !important");
   });
 
