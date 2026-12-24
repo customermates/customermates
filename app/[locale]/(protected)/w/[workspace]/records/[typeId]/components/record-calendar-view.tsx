@@ -170,7 +170,7 @@ const CalendarEntry = observer(function CalendarEntry({
         style={{ ...calendarEntryColorStyle(color), ...style }}
         tabIndex={0}
         onClick={(event) => {
-          if (drag.wasDragged()) return;
+          if (drag.wasDragged(item.record.id)) return;
           open(event.currentTarget);
         }}
         onKeyDown={(event) => {
