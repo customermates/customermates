@@ -49,7 +49,7 @@ export default async function ContactPage({ params }: StaticLocaleProps) {
           visual={<ContactForm />}
         />
 
-        <MarketingSection className="mk-section-tight">
+        <MarketingSection className="mk-section-tight" spaceTop="none">
           <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {highlights.map(({ icon: Icon, title, body }) => (
               <li key={title} data-reveal className="mk-card flex gap-4 p-6">

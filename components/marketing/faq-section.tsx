@@ -24,7 +24,11 @@ export async function FAQSection({ faqs, showHeader = true, title }: Props) {
   const t = await getTranslations();
 
   return (
-    <MarketingSection className={showHeader ? "mk-section" : "mk-section-tight"} id="faq">
+    <MarketingSection
+      className={showHeader ? "mk-section" : "mk-section-tight"}
+      id="faq"
+      spaceTop={showHeader ? undefined : "none"}
+    >
       {showHeader ? <SectionHeader eyebrow={t("FAQSection.label")} title={title ?? t("FAQSection.title")} /> : null}
 
       <div className="mx-auto max-w-[48rem]">
