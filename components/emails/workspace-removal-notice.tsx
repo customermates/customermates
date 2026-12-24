@@ -42,7 +42,7 @@ export default function WorkspaceRemovalNotice({
         <EmailButton href={href ?? SIGN_IN_HREF}>{cta}</EmailButton>
       </EmailSection>
 
-      <EmailText className="text-sm text-default-700">{rejoin}</EmailText>
+      <EmailText muted>{rejoin}</EmailText>
     </EmailLayout>
   );
 }

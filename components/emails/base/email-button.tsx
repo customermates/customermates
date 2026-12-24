@@ -1,25 +1,23 @@
 import { Button } from "@react-email/components";
 
-import { EMAIL_INK } from "./email-tokens";
+import { EMAIL_PRIMARY, EMAIL_PRIMARY_FOREGROUND } from "./email-tokens";
 
 type Props = {
   href: string;
   children: string;
-  className?: string;
   color?: { background: string; text: string };
 };
 
-export function EmailButton({ href, children, className, color }: Props) {
+export function EmailButton({ href, children, color }: Props) {
   return (
     <Button
-      className={className}
       href={href}
       style={{
         display: "inline-block",
         padding: "11px 18px",
         borderRadius: "6px",
-        backgroundColor: color?.background ?? EMAIL_INK,
-        color: color?.text ?? "#ffffff",
+        backgroundColor: color?.background ?? EMAIL_PRIMARY,
+        color: color?.text ?? EMAIL_PRIMARY_FOREGROUND,
         fontSize: "14px",
         lineHeight: "18px",
         fontWeight: 600,

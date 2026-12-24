@@ -48,14 +48,14 @@ export default function NotificationEmail({
 
       {items.map((item, index) => (
         <EmailSection key={`${index}-${item.title}`}>
-          <EmailText className="font-semibold">{item.title}</EmailText>
+          <EmailText strong>{item.title}</EmailText>
 
-          {item.body ? <EmailText className="text-sm text-default-700">{item.body}</EmailText> : null}
+          {item.body ? <EmailText muted>{item.body}</EmailText> : null}
         </EmailSection>
       ))}
 
       {more ? (
-        <EmailText className="text-sm">
+        <EmailText muted>
           <EmailLink href={more.href}>{more.label}</EmailLink>
         </EmailText>
       ) : null}
@@ -64,9 +64,9 @@ export default function NotificationEmail({
         <EmailButton href={href}>{cta}</EmailButton>
       </EmailSection>
 
-      <EmailText className="text-sm text-default-700">{footerReason}</EmailText>
+      <EmailText muted>{footerReason}</EmailText>
 
-      <EmailText className="text-sm text-default-700">
+      <EmailText muted>
         {footerLinks.map((link, index) => (
           <span key={link.href}>
             {index > 0 ? " · " : null}

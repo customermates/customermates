@@ -1,9 +1,10 @@
 /* eslint-disable react/jsx-newline -- Legal prose deliberately mixes text and links. */
 
-import { Section, Text } from "@react-email/components";
+import { Text } from "@react-email/components";
 
 import { EmailLayout, type EmailLayoutSharedProps } from "@/components/emails/base/email-layout";
 import { EmailLink } from "@/components/emails/base/email-link";
+import { EmailSection } from "@/components/emails/base/email-section";
 import { EmailText } from "@/components/emails/base/email-text";
 import { DEFAULT_LOCALE, formattingTagFor } from "@/i18n/locale-registry";
 
@@ -44,7 +45,7 @@ export function LegalDocumentNotice({
       <EmailText>{body}</EmailText>
 
       {deadline ? (
-        <EmailText className="font-semibold">
+        <EmailText strong>
           {deadlineLabel}: {deadline}
         </EmailText>
       ) : null}
@@ -53,10 +54,10 @@ export function LegalDocumentNotice({
         <EmailText key={objection}>{objection}</EmailText>
       ))}
 
-      <Section className="my-6">
+      <EmailSection>
         {documents.map((document) => (
           <Text key={document.name} className="my-3 text-base leading-6 text-default-900">
-            <EmailLink className="font-semibold" href={document.liveUrl}>
+            <EmailLink strong href={document.liveUrl}>
               {document.name}
             </EmailLink>
 
@@ -65,9 +66,9 @@ export function LegalDocumentNotice({
             {document.version}
           </Text>
         ))}
-      </Section>
+      </EmailSection>
 
-      <EmailText className="whitespace-pre-line">{signoff}</EmailText>
+      <EmailText preLine>{signoff}</EmailText>
     </EmailLayout>
   );
 }

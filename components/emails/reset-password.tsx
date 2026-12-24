@@ -24,9 +24,9 @@ export default function ResetPassword({ url, subject, intro, cta, fallback, secu
         <EmailButton href={url}>{cta}</EmailButton>
       </EmailSection>
 
-      <EmailText className="text-sm text-default-700">{securityNotice}</EmailText>
+      <EmailText muted>{securityNotice}</EmailText>
 
-      <EmailText className="text-sm text-default-700">
+      <EmailText muted>
         {fallback}
 
         <EmailLink href={url}>{url}</EmailLink>

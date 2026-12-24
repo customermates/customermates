@@ -52,7 +52,7 @@ export default function BookingEmail({
         </EmailSection>
       ) : null}
 
-      <EmailText className="text-sm text-default-700">{footer}</EmailText>
+      <EmailText muted>{footer}</EmailText>
     </EmailLayout>
   );
 }

@@ -33,7 +33,7 @@ export default function TrialWelcome({
 
       <EmailText>{dismiss}</EmailText>
 
-      <EmailText className="whitespace-pre-line">{signoff}</EmailText>
+      <EmailText preLine>{signoff}</EmailText>
     </EmailLayout>
   );
 }

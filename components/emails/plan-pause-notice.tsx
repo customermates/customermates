@@ -47,13 +47,13 @@ export default function PlanPauseNotice({
         <EmailButton href={resolvedHref}>{cta}</EmailButton>
       </EmailSection>
 
-      <EmailText className="text-sm text-default-700">
+      <EmailText muted>
         {scheduleFallback}
 
         <EmailLink href={resolvedHref}>{resolvedHref}</EmailLink>
       </EmailText>
 
-      <EmailText className="whitespace-pre-line">{signoff}</EmailText>
+      <EmailText preLine>{signoff}</EmailText>
     </EmailLayout>
   );
 }
