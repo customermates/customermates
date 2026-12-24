@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Back to Blog
   by: by Benjamin Wagner
   date: 2026-05-08
-  updated: 2026-12-23
+  updated: 2026-12-24
   tags:
     - claude-crm
     - claude-code
@@ -28,7 +28,7 @@ blogPost:
 
 # Claude CRM: Connect Claude to Your CRM and Keep Control
 
-Claude has no CRM of its own, but it can work inside yours; the product side of that is [CRM for Claude](/features/claude-crm). Through a connector based on the [Model Context Protocol (MCP)](/blog/what-is-an-mcp-server), Claude finds, creates and updates records in the CRM and acts with the permissions of the person who connected it. Close, HubSpot, Attio, folk, Breakcold, Pipedrive, Zoho CRM, Capsule and Customermates offer such a connection today; Copper has announced a read-only beta for November 2026, but its page still read "coming soon" on 23 December 2026, and Salesforce's own Claude plugin is now generally available. What separates them is the plan you need on each side, what Claude can reach (records only, or the email and chat history too), whether it can delete, and where you decide which actions it may take without asking.
+Claude has no CRM of its own, but it can work inside yours; the product side of that is [CRM for Claude](/features/claude-crm). Through a connector based on the [Model Context Protocol (MCP)](/blog/what-is-an-mcp-server), Claude finds, creates and updates records in the CRM and acts with the permissions of the person who connected it. Close, HubSpot, Attio, folk, Breakcold, Pipedrive, Zoho CRM, Capsule and Customermates offer such a connection today; Copper's read-only beta is private and by invitation only (checked on 24 December 2026); its page still read "coming soon" on 23 December 2026, and Salesforce's own Claude plugin is now generally available. What separates them is the plan you need on each side, what Claude can reach (records only, or the email and chat history too), whether it can delete, and where you decide which actions it may take without asking.
 
 Below you will find a ranked table of seven CRMs with sources checked on 10 November 2026, the setup in Claude and Claude Code, the permission settings that matter and the cost for a small team. Customermates publishes this guide and appears in it as one option, in its own labelled section.
 
@@ -76,9 +76,9 @@ This ranking is published by Customermates and uses three things the vendors' ow
 | 4 | [Attio](https://docs.attio.com/mcp/overview) | Official hosted MCP server at `https://mcp.attio.com/mcp`, found under Browse connectors in Claude, OAuth | Search, read, create and update records (people, companies, deals, custom objects), lists, notes, tasks and comments; merge records; delete only tasks, comments and saved views, no records (checked on 23 December 2026). Reads emails, meetings and call recordings, and lists no send tool. Writes ask for confirmation | The page names no plan for the connector; its SQL reporting tool is not on every plan | Settings › Connectors › Browse connectors, search Attio, Install, sign in |
 | 5 | [HubSpot](https://knowledge.hubspot.com/integrations/set-up-and-use-the-hubspot-connector-for-claude) | HubSpot's own connector for Claude, found under Connectors in Claude | View, create and update contacts, leads, companies, deals, tickets, custom objects and engagements (calls, meetings, notes, tasks, emails); invoices and conversations are read only; no deleting of records; bulk changes 10 records at a time | All HubSpot products and plans. Claude: Pro, Max, Team or Enterprise | Settings › Connectors, choose HubSpot, Connect, log in, pick the permissions. Without Super Admin or App Marketplace access, a Super Admin must approve it first |
 | 6 | [folk](https://help.folk.app/en/articles/15503108-mcp-how-to-connect-folk-to-claude) | folk's hosted MCP server at `https://mcp.folk.app/mcp`, OAuth, found under Connectors in Claude Desktop | Search and edit people, companies, groups, deals (custom objects), notes, tasks and custom fields; read a contact's imported email, calendar, WhatsApp and call history; create and launch email campaigns. The [tools page](https://developer.folk.app/mcp/tools) lists no delete for people or companies | The articles name no folk or Claude plan | Customize › Connectors, search folk (or add the URL), complete the OAuth sign-in |
-| 7 | [Copper](https://www.copper.com/mcp) | Copper announces an official MCP server, built and hosted by Copper, for Claude only. Its page announced the beta for November 2026 and still read "coming soon" with a waitlist on 23 December 2026 | Read only at first: Claude can look but not change, with your own Copper login. Copper plans write access for a release after the beta | Not announced: Copper will share availability and price at public release | Nothing to connect yet; join the waitlist on Copper's page |
+| 7 | [Copper](https://www.copper.com/mcp) | Copper announces an official MCP server, built and hosted by Copper, for Claude only. The beta is private and by invitation only (checked on 24 December 2026); Copper's page still read "coming soon" with a waitlist on 23 December 2026 | Read only at first: Claude can look but not change, with your own Copper login. Copper plans write access for a release after the beta | Not announced: Copper will share availability and price at public release | By invitation only; join the waitlist on Copper's page |
 
-Copper ranks last because there is nothing to connect yet. Third-party Copper connectors exist, but Copper's own page says most of them run on an admin API key, which ignores each user's permissions.
+Copper ranks last because its beta is open by invitation only. Third-party Copper connectors exist, but Copper's own page says most of them run on an admin API key, which ignores each user's permissions.
 
 ### When is another row the better pick?
 
@@ -221,7 +221,7 @@ Yes, through "Salesforce in Claude", the plugin from the Claudeforce partnership
 </FaqItem>
 
 <FaqItem question="Does Copper work with Claude?">
-Not yet as a product you can switch on. Copper's page announces an official MCP server for Claude, built and hosted by Copper, as a read-only beta for November 2026, and on 23 December 2026 it still read "coming soon" with a waitlist. Write access is planned for a later release, and Copper has not announced a price. Third-party Copper connectors exist; Copper says most of them run on an admin API key that ignores each user's permissions.
+Only if Copper has invited you. Copper's page announces an official MCP server for Claude, built and hosted by Copper, and its help center describes it as a private, read-only beta that needs an invitation (checked on 24 December 2026); on 23 December 2026 the page still read "coming soon" with a waitlist. Write access is planned for a later release, and Copper has not announced a price. Third-party Copper connectors exist; Copper says most of them run on an admin API key that ignores each user's permissions.
 </FaqItem>
 
 <FaqItem question="Which CRM has the best Claude integration?">

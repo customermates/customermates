@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Wróć do bloga
   by: autor Benjamin Wagner
   date: 2026-01-12
-  updated: 2026-11-11
+  updated: 2026-12-24
   tags:
     - Baza danych CRM
     - Dane klientów
@@ -76,12 +76,12 @@ Typy rekordów mówią, do czego dany CRM zbudowano. Ta tabela porównuje wyłą
 
 | CRM | Standardowe typy rekordów | Własne typy rekordów |
 |---|---|---|
-| [HubSpot](https://knowledge.hubspot.com/records/understand-objects) | Kontakty i firmy jako obiekty podstawowe, plus szanse sprzedaży, leady, zgłoszenia, produkty, projekty, zadania i wiele innych | Obiekty niestandardowe, które wymagają subskrypcji Enterprise |
+| [HubSpot](https://knowledge.hubspot.com/records/understand-objects) | Kontakty i firmy jako obiekty podstawowe, plus szanse sprzedaży, leady, zgłoszenia, produkty, projekty, zadania i wiele innych | Obiekty niestandardowe, które wymagają subskrypcji Enterprise, a w planach w euro Professional |
 | [Salesforce](https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro) | Standardowe obiekty, takie jak Account, Contact, Lead i Opportunity | Obiekty niestandardowe, „by przechowywać informacje specyficzne dla Twojej firmy lub branży” |
 | [Pipedrive](https://support.pipedrive.com/en/article/how-is-pipedrive-data-organized) | Leady, szanse sprzedaży, osoby, organizacje, aktywności, produkty, projekty i poczta | Podlinkowany artykuł nie wymienia żadnego niestandardowego typu obiektu; Projekty to dodatek w Growth i niższych planach, a w Premium i Ultimate element standardowy |
 | Customermates | Kontakty, organizacje, szanse sprzedaży, usługi i zadania, każde z dowolnie zmienianą nazwą | Własne listy z typowanymi polami, relacjami i polami obliczanymi |
 
-Wzorzec: HubSpot i Salesforce pozwalają dodawać własne typy obiektów i je konfigurować, w HubSpot z subskrypcją Enterprise. Elementy danych Pipedrive trzymają się blisko procesu sprzedaży. Customermates startuje bez list: tworzysz te, których potrzebujesz, i nadajesz każdej nazwę, więc lista kontaktów może nazywać się Klienci, a lista szans sprzedaży Projekty w całej przestrzeni roboczej, a później możesz je przemianować.
+Wzorzec: HubSpot i Salesforce pozwalają dodawać własne typy obiektów i je konfigurować, w HubSpot z subskrypcją Enterprise, a w planach w euro od Professional. Elementy danych Pipedrive trzymają się blisko procesu sprzedaży. Customermates startuje bez list: tworzysz te, których potrzebujesz, i nadajesz każdej nazwę, więc lista kontaktów może nazywać się Klienci, a lista szans sprzedaży Projekty w całej przestrzeni roboczej, a później możesz je przemianować.
 
 ## Jak Customermates modeluje podstawowe listy
 
@@ -172,7 +172,7 @@ To najczęstszy problem projektowy i są na niego cztery uczciwe odpowiedzi.
 1. **Opisuje istniejący rekord.** Data końca umowy, segment klienta, adres LinkedIn. Dodaj do tego typu rekordu typowane pole niestandardowe.
 2. **To coś, co sprzedajesz.** Umieść to w katalogu produktów lub usług i powiąż z szansami sprzedaży, żeby wartość szansy wynikała z jej zawartości.
 3. **To tekst, który czytasz, ale po którym nie filtrujesz.** Notatki ze spotkań, tło, preferencje. Użyj pola notatek.
-4. **Ma własny cykl życia i relacje.** Nieruchomości, pojazdy, kandydaci, wydarzenia. To obiekt niestandardowy. HubSpot oferuje je w Enterprise, Salesforce na swojej platformie, a bazy no-code, takie jak Airtable, są wokół nich zbudowane. W Customermates dodajesz je jako własną listę w sekcji Model danych, z własnymi polami i relacjami.
+4. **Ma własny cykl życia i relacje.** Nieruchomości, pojazdy, kandydaci, wydarzenia. To obiekt niestandardowy. HubSpot oferuje je w Enterprise (w planach w euro od Professional), Salesforce na swojej platformie, a bazy no-code, takie jak Airtable, są wokół nich zbudowane. W Customermates dodajesz je jako własną listę w sekcji Model danych, z własnymi polami i relacjami.
 
 ## Przykład praktyczny: baza danych CRM dla czteroosobowej firmy doradczej
 
@@ -282,7 +282,7 @@ Zwykły podział to operacyjny (obsługa sprzedaży, serwisu i marketingu), anal
 </FaqItem>
 
 <FaqItem question="Jak przechowywać dane, które nie pasują do kontaktów, firm ani szans sprzedaży?">
-Jeśli opisują istniejący rekord, dodaj typowane pole niestandardowe. Jeśli to coś, co sprzedajesz, użyj katalogu produktów lub usług. Jeśli tylko się to czyta, użyj notatek. Jeśli ma własny cykl życia i relacje, potrzebujesz obiektów niestandardowych, które HubSpot oferuje w Enterprise, a Salesforce na swojej platformie; w Customermates dodajesz dla nich własną listę.
+Jeśli opisują istniejący rekord, dodaj typowane pole niestandardowe. Jeśli to coś, co sprzedajesz, użyj katalogu produktów lub usług. Jeśli tylko się to czyta, użyj notatek. Jeśli ma własny cykl życia i relacje, potrzebujesz obiektów niestandardowych, które HubSpot oferuje w Enterprise (w planach w euro od Professional), a Salesforce na swojej platformie; w Customermates dodajesz dla nich własną listę.
 </FaqItem>
 
 <FaqItem question="Czy lepszy jest CRM w chmurze czy na własnym serwerze?">
@@ -298,4 +298,4 @@ Arkusz lub samodzielnie hostowany CRM open source albo source-available nie ma o
 </FaqItem>
 </Faq>
 
-Dane dostawców sprawdzono 11 listopada 2026 na stronach: [dokumentacja obiektów HubSpot](https://knowledge.hubspot.com/records/understand-objects) (ostatnia aktualizacja 2 października 2026), [Salesforce Trailhead o obiektach standardowych i niestandardowych](https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro) i [artykuł Pipedrive o organizacji danych](https://support.pipedrive.com/en/article/how-is-pipedrive-data-organized) (ostatnia aktualizacja 23 września 2026).
+Dane dostawców sprawdzono 11 listopada 2026 na stronach: [dokumentacja obiektów HubSpot](https://knowledge.hubspot.com/records/understand-objects) (ostatnia aktualizacja 2 października 2026, sprawdzona ponownie 24 grudnia 2026 razem z cennikiem HubSpot w euro), [Salesforce Trailhead o obiektach standardowych i niestandardowych](https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro) i [artykuł Pipedrive o organizacji danych](https://support.pipedrive.com/en/article/how-is-pipedrive-data-organized) (ostatnia aktualizacja 23 września 2026).

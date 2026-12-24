@@ -11,7 +11,7 @@ blogPost:
   backToBlog: Voltar ao blog
   by: por Benjamin Wagner
   date: 2026-09-27
-  updated: 2026-12-23
+  updated: 2026-12-24
   tags:
     - Salesforce MCP
     - MCP
@@ -27,17 +27,18 @@ relatedHrefs:
 
 # Salesforce MCP explicado: qual servidor faz o quê e quanto custa
 
-Sim, a Salesforce tem servidores MCP próprios, e quando alguém fala em "Salesforce MCP" quase sempre se refere aos **Salesforce Hosted MCP Servers**: endpoints operados pela própria Salesforce que permitem que o Claude, o ChatGPT, o Cursor ou outro cliente MCP leia e altere registros da sua org com as permissões de cada usuário. Eles estão em disponibilidade geral desde 29 de abril de 2026. O [anúncio de abril](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available) citava orgs Enterprise Edition ou superiores; a [notícia de preços de dezembro](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) permite que usuários das edições Starter, Pro Suite, Enterprise, Unlimited, Core, Advanced e Max conectem a conta a agentes pessoais; e a [documentação](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html) só deixa uma org de produção ativar o Salesforce MCP Server com a cobrança por uso habilitada (verificado em 23 de dezembro de 2026). Um administrador precisa ativá-los, e a Salesforce diz que são voltados a clientes com Flex Credits.
+Sim, a Salesforce tem servidores MCP próprios, e quando alguém fala em "Salesforce MCP" quase sempre se refere aos **Salesforce Hosted MCP Servers**: endpoints operados pela própria Salesforce que permitem que o Claude, o ChatGPT, o Cursor ou outro cliente MCP leia e altere registros da sua org com as permissões de cada usuário. Eles estão em disponibilidade geral desde 29 de abril de 2026, e um deles, o Salesforce MCP Server, cobre a plataforma inteira desde dezembro de 2026. O [anúncio de abril de 2026](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available) citava orgs Enterprise Edition ou superiores; a [notícia de preços de 2 de dezembro de 2026](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) permite que usuários das edições Starter, Pro Suite, Enterprise, Unlimited, Core, Advanced e Max conectem a conta a agentes pessoais; e a [documentação](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html) só deixa uma org de produção ativar o Salesforce MCP Server com a cobrança por uso habilitada (verificado em 23 de dezembro de 2026). Um administrador precisa ativá-los.
 
-Desenvolvedores costumavam falar de outra coisa: o servidor MCP de código aberto Salesforce DX, que rodava na própria máquina como um [servidor MCP local](/blog/what-is-an-mcp-server). A Salesforce o encerrou em 2 de novembro de 2026: o repositório está arquivado e o pacote npm está marcado como obsoleto, então uma configuração nova não deve partir dele. MuleSoft e Heroku também têm ofertas de MCP. Este guia separa as quatro, mostra a configuração e as regras de cobrança como a Salesforce as documenta em 12 de novembro de 2026 e compara a abordagem com um CRM cujo servidor MCP já vem com o produto. Transparência: o Customermates, o segundo CRM citado aqui, publica este guia.
+Desenvolvedores costumavam falar de outra coisa: o servidor MCP de código aberto Salesforce DX, que rodava na própria máquina como um [servidor MCP local](/blog/what-is-an-mcp-server). A Salesforce o encerrou em 2 de novembro de 2026: o repositório está arquivado e o pacote npm está marcado como obsoleto, então uma configuração nova não deve partir dele. MuleSoft e Heroku também têm ofertas de MCP. Este guia separa as quatro, mostra a configuração como a Salesforce a documentava em 12 de novembro de 2026 e as regras de cobrança de dezembro de 2026, e compara a abordagem com um CRM cujo servidor MCP já vem com o produto. Transparência: o Customermates, o segundo CRM citado aqui, publica este guia.
 
 <ArticleSummary title="Resumo">
   <SummaryItem label="Para dados do CRM">
     Hosted MCP Servers: operados pela Salesforce, em disponibilidade geral
-    desde abril de 2026, OAuth por usuário. Edições: Enterprise ou superior
-    (anúncio de abril), também Starter e Pro Suite (notícia de preços de
-    dezembro); em produção, cobrança por uso para ativar o Salesforce MCP Server
-    (documentação).
+    desde abril de 2026, OAuth por usuário; desde dezembro de 2026 um único
+    Salesforce MCP Server cobre a plataforma inteira. Edições: Enterprise ou
+    superior (anúncio de abril de 2026), também Starter e Pro Suite (notícia de
+    preços de 2 de dezembro de 2026); em produção, cobrança por uso para
+    ativá-lo (documentação).
   </SummaryItem>
   <SummaryItem label="Para desenvolvedores">
     O servidor MCP Salesforce DX local chegou ao fim da vida em 2 de novembro
@@ -45,12 +46,14 @@ Desenvolvedores costumavam falar de outra coisa: o servidor MCP de código abert
     biblioteca de skills aos desenvolvedores.
   </SummaryItem>
   <SummaryItem label="Configuração">
-    Um System Administrator habilita um servidor no Setup e cria um External
-    Client App com os escopos mcp_api e refresh_token.
+    Um System Administrator habilita um servidor no Setup. Desde 8 de dezembro
+    de 2026, o registro dos agentes substitui a criação de um External Client
+    App.
   </SummaryItem>
   <SummaryItem label="Custo">
-    Voltado a clientes com Flex Credits. A Salesforce anunciou medição por
-    chamada para agentes registrados, com a tarifa ainda indicada como TBA.
+    Hoje não é medido nem cobrado. Mais adiante, os agentes pessoais ficam
+    incluídos nas licenças até uma cota mensal; os agentes corporativos custam
+    US$ 0,01 ou US$ 0,10 por ação.
   </SummaryItem>
   <SummaryItem label="Alternativa embutida">
     Um CRM com endpoint MCP próprio, como o Customermates, dispensa um projeto
@@ -66,7 +69,7 @@ O Model Context Protocol é um padrão aberto que define como um cliente de IA c
 
 | Oferta | Para quem | Onde roda | O que faz |
 | --- | --- | --- | --- |
-| Hosted MCP Servers | Times de vendas, atendimento e IA, configurados por admins | Hospedado pela Salesforce | Ler, criar, atualizar e excluir registros; consultar e buscar; ferramentas personalizadas a partir de Apex, Flows e consultas nomeadas |
+| Hosted MCP Servers | Times de vendas, atendimento e IA, configurados por admins | Hospedado pela Salesforce | Desde dezembro de 2026, um único Salesforce MCP Server para a plataforma inteira; ler, criar, atualizar e excluir registros; consultar e buscar; ferramentas personalizadas a partir de Apex, Flows e consultas nomeadas |
 | Servidor MCP Salesforce DX (desativado) | Desenvolvedores Salesforce, até 2 de novembro de 2026 | Localmente, via `npx` | Fim da vida em 2 de novembro de 2026: repositório arquivado, pacote npm obsoleto, sem novas versões |
 | MuleSoft MCP Connector | Times de integração | Dentro de apps Mule | Transforma apps Mule em servidores ou clientes MCP, para que as APIs existentes cheguem aos agentes de IA |
 | Servidor MCP do Heroku | Desenvolvedores Heroku | Localmente ou publicado no Heroku | Gerencia apps, dynos, add-ons, bancos de dados e pipelines do Heroku |
@@ -88,7 +91,7 @@ Um servidor MCP hospedado é um endpoint que a Salesforce opera na frente da sua
 | Data 360 | Consultas SQL sobre dados unificados de clientes |
 | Tableau Next | Modelos semânticos, KPIs e perguntas de análise |
 | Content Read-Only, Content Write | Workspaces, canais e conteúdo do Salesforce CMS |
-| Headless 360 (Beta) | Setup e recursos da plataforma, incluindo as ferramentas do Archive Connect |
+| Salesforce MCP Server (até dezembro de 2026: Headless 360, beta) | A plataforma inteira com cinco ferramentas: Discover, Describe, Dispatch, Dispatch Read-Only e Display (verificado em 24 de dezembro de 2026) |
 | Metadata Grounding (Beta) | Descobrir os metadados de uma org conectada: objetos, campos, Flows, classes Apex, conjuntos de permissões |
 | Insurance Design Advisor | Validar a configuração de produtos de seguro, preços e permissões antes da execução |
 | CRM Analytics (Beta) | Metadados de análise somente leitura e SAQL; apenas sandboxes e scratch orgs |
@@ -101,32 +104,29 @@ A divisão dos servidores SObject é o controle prático aqui. Um grupo-piloto p
 
 ## O Salesforce MCP é gratuito?
 
-Não de um jeito com o qual você possa contar. A [visão geral dos servidores MCP hospedados](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html) diz que os servidores são "destinados apenas a clientes com Flex Credits" e que "o uso do servidor pode ser cobrado".
+Por enquanto, sim. Hoje a Salesforce não mede nem cobra o uso por agentes. A [notícia de preços de 2 de dezembro de 2026](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) diz que a medição só começa após um aviso por escrito de pelo menos 30 dias. Depois disso vale o seguinte (verificado em 24 de dezembro de 2026):
 
-Um artigo da Salesforce Help de 17 de setembro de 2026, [Understand AIforce Impact](https://help.salesforce.com/s/articleView?language=en_US&id=005360285&type=1), descreve para onde isso caminha:
+- **Agentes pessoais** entram como uma pessoa e só podem fazer o que essa pessoa pode fazer. Eles estão incluídos nas licenças, com uma cota mensal por usuário licenciado: 200 ações de agente no Starter e no Pro Suite, 500 no Enterprise e no Unlimited, 5.000 no Core e no Advanced, 12.500 no Max. Todos os usuários licenciados dividem um mesmo saldo.
+- **Agentes corporativos** agem em nome da empresa inteira e são medidos desde a primeira ação, em Flex Credits: US$ 0,01 para criar, ler, atualizar ou excluir em um único objeto, US$ 0,10 para todo o resto, inclusive uma atualização simples que dispare um Flow ou um trigger de Apex.
+- **Só o trabalho conta.** Um agente que apenas consulta uma skill ou as instruções dela não gasta nada da cota.
+- **Todo agente precisa ser registrado.** A Salesforce marcou o início para 8 de dezembro de 2026; os agentes pessoais que já estão em uso têm até 8 de março de 2027.
+- **Testar é grátis.** Sandboxes, scratch orgs e orgs Developer Edition continuam gratuitas dentro de um uso razoável.
 
-- A Salesforce diz ter novembro como meta para o registro de agentes e um novo modelo de cobrança; o artigo ainda dizia o mesmo em 12 de novembro de 2026. Cada agente externo recebe a própria identidade e pode ter um conjunto de permissões mais restrito do que o da pessoa para quem trabalha.
-- Cada chamada bem-sucedida de um agente registrado, via MCP ou pela API direta, é medida como Headless Platform Interaction (HPI) contra os Flex Credits.
-- O multiplicador de HPI está listado como "TBA", e o uso por agentes ainda não é medido. A [tabela de tarifas de Flex Credits de 3 de novembro de 2026](https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/agentforce/Flex-Credits-Rate-Card-11.3.2026.pdf) ainda mostra "TBA" para a Headless Platform Interaction. A Salesforce promete 30 dias de aviso antes de a medição começar.
-- O uso de qualquer servidor MCP da Salesforce vai exigir o registro do agente em até três meses após o aviso da Salesforce, para todos os clientes. Clientes atuais que usam agentes com as APIs da Salesforce migram essas conexões para o novo modelo de cobrança na renovação.
-- Sandboxes, scratch orgs e orgs Developer Edition não geram medição de HPI.
-- A org precisa ter a cobrança por Flex Credit habilitada, por exemplo por meio do Salesforce Foundations, que o artigo lista como disponível atualmente por US$ 0 (verificado em 12 de novembro de 2026).
-
-Então a resposta honesta sobre custo é: a medição de HPI não estava ativa em 12 de novembro de 2026, a Salesforce já se reserva o direito de cobrar pelo uso dos servidores e o tamanho da cobrança por chamada anunciada é desconhecido. Se você planeja uma implantação para um time de vendas inteiro, peça a tarifa de HPI ao seu executivo de contas antes de montar o orçamento e faça o piloto em uma sandbox, onde as chamadas não são medidas.
+Então a resposta honesta sobre custo é: quem trabalha no Salesforce com o próprio nome pelo Claude ou pelo ChatGPT não paga nada a mais enquanto o saldo comum for suficiente, e um agente que roda sozinho vai custar um ou dez centavos de dólar por ação. Faça o piloto em uma sandbox e conte as ações antes de montar o orçamento.
 
 ## Como ativar o Salesforce MCP
 
-O anúncio de disponibilidade geral da Salesforce coloca o caminho mais curto em menos de 30 minutos. Os passos abaixo seguem a [visão geral da configuração](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/setup-overview.html), o guia para [criar um External Client App](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/create-external-client-app.html), a [página da Salesforce sobre o Claude](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/claude.html) e o [anúncio de disponibilidade geral](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available).
+O anúncio de disponibilidade geral da Salesforce coloca o caminho mais curto em menos de 30 minutos. Os passos abaixo seguem a [visão geral da configuração](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/setup-overview.html), a unidade do Trailhead da Salesforce para [registrar um agente](https://trailhead.salesforce.com/content/learn/modules/agent-identity-quick-look/get-to-know-agent-identity), a [página da Salesforce sobre o Claude](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/claude.html) e o [anúncio de disponibilidade geral](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available). Desde 8 de dezembro de 2026, o registro do agente no Headless Toolkit App substitui o passo do External Client App, e os agentes pessoais que já estão em uso têm até 8 de março de 2027 ([notícia de preços de 2 de dezembro de 2026](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/)); o passo do registro mostra a situação de 24 de dezembro de 2026 e os demais passos a de 12 de novembro de 2026.
 
 <Steps>
   <Step title="Confira edição e permissões">
-    O [anúncio de abril](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available) da Salesforce citava orgs Enterprise Edition ou superiores; a [notícia de preços de dezembro](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) inclui também Starter e Pro Suite para conectar agentes pessoais. A [documentação](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html) exige cobrança por uso para ativar o Salesforce MCP Server em uma org de produção (verificado em 23 de dezembro de 2026). O wiki da comunidade da Salesforce diz que orgs Developer Edition também podem usar servidores MCP. Você também precisa de direitos de System Administrator (ou equivalentes) para criar um External Client App. Se a edição é a certa mas nenhum servidor MCP aparece, o wiki orienta pedir ao suporte da Salesforce que ative a permissão MCPService.
+    O [anúncio de abril de 2026](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available) da Salesforce citava orgs Enterprise Edition ou superiores; a [notícia de preços de 2 de dezembro de 2026](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) inclui também Starter e Pro Suite para conectar agentes pessoais. A [documentação](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html) exige cobrança por uso para ativar o Salesforce MCP Server em uma org de produção (verificado em 23 de dezembro de 2026). O wiki da comunidade da Salesforce diz que orgs Developer Edition também podem usar servidores MCP. Você também precisa de direitos de System Administrator (ou equivalentes) e, para registrar um agente, do conjunto de permissões Manage Headless Toolkit. Se a edição é a certa mas nenhum servidor MCP aparece, o wiki orienta pedir ao suporte da Salesforce que ative a permissão MCPService.
   </Step>
   <Step title="Habilite um servidor">
     No Setup, vá em API Catalog, depois em MCP Servers, e habilite um servidor. Comece pelo SObject Reads (platform/sobject-reads) em uma sandbox. A Salesforce diz que a ativação pode levar até dois minutos.
   </Step>
-  <Step title="Crie um External Client App">
-    No Setup, abra o External Client App Manager e crie um novo app; Connected Apps não são compatíveis. Ative o OAuth, informe a URL de callback do seu cliente (para o Claude: https://claude.ai/api/mcp/auth_callback), adicione os escopos Access MCP servers (mcp_api) e Perform requests at any time (refresh_token) e, em Security, selecione a opção de tokens de acesso JWT para usuários nomeados. O guia de início rápido da Salesforce mantém também o PKCE ativado. O escopo mcp_api concede acesso apenas ao MCP, não às APIs REST existentes. O app pode levar até 30 minutos para ficar operacional; depois copie a consumer key dele.
+  <Step title="Registre o agente">
+    No Headless Toolkit App, registre o seu cliente de IA como agente. Dê a ele um nome que diga o que faz e um proprietário responsável, defina quais usuários podem iniciá-lo e informe se ele roda no servidor do fornecedor ou no computador de um usuário. Para o login, o Standard OAuth é o caminho mais rápido e precisa da URL de callback do seu cliente (para o Claude: https://claude.ai/api/mcp/auth_callback); o Enterprise-Managed Authorization serve a empresas com um provedor de identidade como o Okta. Depois defina o escopo: quais objetos o agente pode ver e onde pode criar, ler, editar ou excluir. O agente nunca tem mais acesso do que o usuário que o opera.
   </Step>
   <Step title="Conecte o cliente">
     No Claude, abra Customize, depois Connectors e Add custom connector, e informe a URL do servidor: https://api.salesforce.com/platform/mcp/v1/platform/sobject-reads para uma org de produção, ou o mesmo endereço com /sandbox depois de /v1 para uma sandbox. Escolha o seu próprio cliente OAuth, cole a consumer key e deixe o secret em branco, a menos que o seu servidor de autorização exija um. Uma org que bloqueia logins por login.salesforce.com precisa da forma de URL com My Domain descrita na página da Salesforce, que também traz as URLs de callback do ChatGPT, do Cursor e do Postman. Faça login e faça uma pergunta de leitura sobre uma conta que você conhece bem, para poder conferir a resposta.
@@ -140,14 +140,14 @@ O anúncio de disponibilidade geral da Salesforce coloca o caminho mais curto em
 
 A configuração do cliente depende de o servidor ser remoto ou local:
 
-- **Servidor remoto (Hosted MCP Servers).** No Claude e no ChatGPT, adicione a URL do servidor como conector personalizado; no Cursor e no Postman, como servidor remoto. O administrador que habilitou o servidor fornece a consumer key do External Client App; a URL segue o formato do passo a passo acima. Na primeira conexão, você faz login com a sua conta do Salesforce por OAuth e aprova o acesso.
+- **Servidor remoto (Hosted MCP Servers).** No Claude e no ChatGPT, adicione a URL do servidor como conector personalizado; no Cursor e no Postman, como servidor remoto. O administrador que habilitou o servidor também registra o agente; a URL segue o formato do passo a passo acima. Na primeira conexão, você faz login com a sua conta do Salesforce por OAuth e aprova o acesso.
 - **Servidor local (DX, encerrado).** O servidor DX foi encerrado em 2 de novembro de 2026 e não recebe mais correções. Uma configuração já existente, fixada na versão 0.30.15, continua rodando, mas uma configuração nova deve usar os servidores hospedados.
 
 Em qualquer caso, teste com uma pergunta de leitura sobre algo que você conhece bem, confira a lista de ferramentas que o cliente descobriu e só depois peça uma alteração. Cada cliente tem o seu próprio menu para conectores e para aprovar ferramentas; siga a documentação do seu cliente. Para ver o mesmo processo em um servidor MCP de CRM mais simples de conectar, leia a [documentação do MCP do Customermates](/docs/mcp).
 
 ## O servidor MCP do Salesforce DX
 
-O [servidor MCP Salesforce DX](https://github.com/salesforcecli/mcp) era uma ferramenta de código aberto para desenvolvedores, sob a licença Apache 2.0, que rodava localmente com `npx @salesforce/mcp`; ele chegou ao fim da vida em 2 de novembro de 2026. O banner do repositório e o [aviso de fim de vida](https://github.com/forcedotcom/mcp/issues/46) da Salesforce dizem que ele não é mais mantido nem recebe suporte e que nenhuma nova versão será lançada. Em 12 de novembro de 2026, os dois repositórios estavam arquivados e o pacote npm trazia uma mensagem de descontinuação. O pacote continua instalável, então uma configuração fixada na versão 0.30.15 segue funcionando, mas ninguém vai corrigi-la se quebrar.
+O [servidor MCP Salesforce DX](https://github.com/salesforcecli/mcp) era uma ferramenta de código aberto para desenvolvedores, sob a licença Apache 2.0, que rodava localmente com `npx @salesforce/mcp`; ele chegou ao fim da vida em 2 de novembro de 2026. O banner do repositório e o [aviso de fim de vida](https://github.com/forcedotcom/mcp/issues/46) da Salesforce dizem que ele não é mais mantido nem recebe suporte e que nenhuma nova versão será lançada. Em 24 de dezembro de 2026, os dois repositórios estavam arquivados e o pacote npm trazia uma mensagem de descontinuação. O pacote continua instalável, então uma configuração fixada na versão 0.30.15 segue funcionando, mas ninguém vai corrigi-la se quebrar.
 
 O aviso orienta os desenvolvedores a usar skills no lugar e aponta a [biblioteca de skills e plugins da Salesforce](https://github.com/forcedotcom/sf-skills) como local público. O README dela lista a instalação para Claude Code, Codex, Cursor e outros, e avisa que skills podem ser renomeadas ou removidas entre versões. À parte, o servidor hospedado Metadata Grounding (beta) permite que um cliente de IA consulte os metadados de uma org. O servidor DX nunca foi o caminho para um vendedor acessar dados do CRM: isso é função dos servidores hospedados descritos acima.
 
@@ -168,7 +168,7 @@ O [MuleSoft MCP Connector](https://docs.mulesoft.com/mcp-connector/latest/) perm
 - Comece pela leitura (SObject Reads) e por uma sandbox; só depois dê escrita e, apenas se alguém precisar, exclusão.
 - Um registro alterado pelo agente mostra o nome do usuário na trilha de auditoria. Peça às pessoas que confiram o que o agente vai alterar antes de aprovar.
 - Os dados de clientes que o agente lê passam pelo provedor do cliente de IA. No Brasil, a LGPD se aplica a esses dados pessoais (veja o guia de [LGPD e CRM](/blog/gdpr-crm)); confirme com quem cuida da proteção de dados na sua empresa o contrato com o provedor e quais dados o agente pode ler. É um contexto geral, não aconselhamento jurídico.
-- Acompanhe a cobrança por chamada antes de ampliar o uso para o time inteiro.
+- Conte as ações dos agentes antes de ampliar o uso para o time inteiro.
 
 ## Qual você precisa
 
@@ -189,9 +189,9 @@ A conexão funciona de duas formas, como descreve a [documentação do MCP](/doc
 
 | Pergunta | Salesforce Hosted MCP Servers | MCP do Customermates |
 | --- | --- | --- |
-| Quem configura | System Administrator: ativação do servidor e External Client App | Cada usuário conecta o próprio cliente; criar chaves de API exige a permissão correspondente na função |
-| Edições ou planos | Enterprise Edition e superiores segundo o [anúncio de abril](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available), também Starter e Pro Suite segundo a [notícia de preços de dezembro](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/); em produção com cobrança por uso ([documentação](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html)); verificado em 23 de dezembro de 2026 | Todos os planos cloud e com hospedagem própria |
-| Custo de uso | Flex Credits; medição de HPI por chamada anunciada, tarifa TBA | Sem cobrança por chamada; o seu cliente de IA usa o seu próprio provedor de IA |
+| Quem configura | System Administrator: ativação do servidor e registro dos agentes (antes de dezembro de 2026: External Client App) | Cada usuário conecta o próprio cliente; criar chaves de API exige a permissão correspondente na função |
+| Edições ou planos | Enterprise Edition e superiores segundo o [anúncio de abril de 2026](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available), também Starter e Pro Suite segundo a [notícia de preços de 2 de dezembro de 2026](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/); em produção com cobrança por uso ([documentação](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html)); verificado em 23 de dezembro de 2026 | Todos os planos cloud e com hospedagem própria |
+| Custo de uso | Hoje não é medido; mais adiante, incluído nas licenças até uma cota mensal para agentes pessoais e US$ 0,01 ou US$ 0,10 por ação para agentes corporativos (verificado em 24 de dezembro de 2026) | Sem cobrança por chamada; o seu cliente de IA usa o seu próprio provedor de IA |
 | Controle de escopo | Servidores separados para leitura, escrita e exclusão; segurança em nível de campo | Permissões de função por recurso e ação; restrição de toolsets pela URL; sem permissões em nível de campo |
 | Ferramentas personalizadas | Apex, Flows, consultas nomeadas, API Catalog, templates de prompt | Catálogo fixo de ferramentas; extensão via REST e webhooks |
 | Licença | Serviço hospedado proprietário; o repositório da comunidade da Salesforce contém documentação, não o servidor | Edição Community, pode ser hospedada por você |
@@ -208,15 +208,15 @@ Para um time que atende clientes, o sentido do MCP é o follow-up: com LinkedIn 
 
 <Faq>
 <FaqItem question="O que é Salesforce MCP?">
-É o suporte da Salesforce ao Model Context Protocol, o padrão aberto que permite que clientes de IA chamem ferramentas em outros sistemas. Na prática, isso significa os Salesforce Hosted MCP Servers para dados do CRM e as ofertas de MCP da MuleSoft e do Heroku. O servidor MCP local Salesforce DX para desenvolvedores chegou ao fim da vida em 2 de novembro de 2026.
+É o suporte da Salesforce ao Model Context Protocol, o padrão aberto que permite que clientes de IA chamem ferramentas em outros sistemas. Na prática, isso significa os Salesforce Hosted MCP Servers para dados do CRM, desde dezembro de 2026 com um único Salesforce MCP Server para a plataforma inteira, e as ofertas de MCP da MuleSoft e do Heroku. O servidor MCP local Salesforce DX para desenvolvedores chegou ao fim da vida em 2 de novembro de 2026.
 </FaqItem>
 
 <FaqItem question="A Salesforce tem servidor MCP próprio?">
-Sim. A Salesforce opera os Hosted MCP Servers por conta própria, em disponibilidade geral desde 29 de abril de 2026. O servidor MCP de código aberto DX, uma ferramenta local para desenvolvedores, foi encerrado em 2 de novembro de 2026. Também existem servidores MCP de terceiros para o Salesforce, mas você não precisa de um deles para conectar o Claude ou o ChatGPT ao Salesforce.
+Sim. A Salesforce opera os Hosted MCP Servers por conta própria, em disponibilidade geral desde 29 de abril de 2026, e desde dezembro de 2026 um único Salesforce MCP Server para a plataforma inteira. O servidor MCP de código aberto DX, uma ferramenta local para desenvolvedores, foi encerrado em 2 de novembro de 2026. Também existem servidores MCP de terceiros para o Salesforce, mas você não precisa de um deles para conectar o Claude ou o ChatGPT ao Salesforce.
 </FaqItem>
 
 <FaqItem question="O Salesforce MCP é gratuito?">
-Não de forma confiável. Os servidores hospedados são voltados a clientes com Flex Credits, e a Salesforce anunciou medição por chamada para agentes registrados. Em 12 de novembro de 2026, a tarifa está listada como TBA e ainda não é medida, e sandboxes, scratch orgs e orgs Developer Edition ficam isentas dessa medição. O servidor MCP DX, agora desativado, era software de código aberto gratuito.
+Por enquanto, sim. Hoje a Salesforce não mede nem cobra o uso por agentes e promete um aviso por escrito de pelo menos 30 dias antes de isso mudar. Depois, os agentes pessoais ficam incluídos nas licenças até uma cota mensal por usuário, e os agentes corporativos custam US$ 0,01 ou US$ 0,10 por ação em Flex Credits. Sandboxes, scratch orgs e orgs Developer Edition continuam gratuitas. O servidor MCP DX, agora desativado, era software de código aberto gratuito.
 </FaqItem>
 
 <FaqItem question="O servidor MCP Salesforce DX ainda tem suporte?">
@@ -224,11 +224,11 @@ Não. O aviso da Salesforce diz que ele chegou ao fim da vida em 2 de novembro d
 </FaqItem>
 
 <FaqItem question="Como ativar o Salesforce MCP?">
-Um System Administrator habilita um servidor no Setup, em API Catalog e depois em MCP Servers, cria um External Client App com os escopos mcp_api e refresh_token e tokens de acesso JWT e adiciona a URL de callback do cliente. Em seguida, os usuários adicionam a URL do servidor como conector personalizado no próprio cliente de IA e fazem login com OAuth.
+Um System Administrator habilita um servidor no Setup, em API Catalog e depois em MCP Servers, e registra o cliente de IA como agente no Headless Toolkit App, com a URL de callback do cliente e um escopo. Em seguida, os usuários adicionam a URL do servidor como conector personalizado no próprio cliente de IA e fazem login com OAuth. Desde 8 de dezembro de 2026, o registro do agente substitui a criação do External Client App; os agentes pessoais que já estão em uso têm até 8 de março de 2027.
 </FaqItem>
 
 <FaqItem question="Quais edições do Salesforce são compatíveis com servidores MCP hospedados?">
-O [anúncio de abril](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available) citava toda org Enterprise Edition ou superior. A [notícia de preços de dezembro](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) permite que usuários das edições Starter, Pro Suite, Enterprise, Unlimited, Core, Advanced e Max conectem a conta a agentes pessoais, e a [documentação](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html) exige cobrança por uso para ativar o Salesforce MCP Server em uma org de produção (verificado em 23 de dezembro de 2026). O wiki da comunidade acrescenta que orgs Developer Edition também podem usar os servidores hospedados. Alguns servidores específicos, como Headless 360, Metadata Grounding e CRM Analytics, ainda são marcados como beta.
+O [anúncio de abril de 2026](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available) citava toda org Enterprise Edition ou superior. A [notícia de preços de 2 de dezembro de 2026](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) permite que usuários das edições Starter, Pro Suite, Enterprise, Unlimited, Core, Advanced e Max conectem a conta a agentes pessoais, e a [documentação](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html) exige cobrança por uso para ativar o Salesforce MCP Server em uma org de produção (verificado em 23 de dezembro de 2026). O wiki da comunidade acrescenta que orgs Developer Edition também podem usar os servidores hospedados. Alguns servidores específicos, como Metadata Grounding e CRM Analytics, ainda estavam marcados como beta em 12 de novembro de 2026.
 </FaqItem>
 
 <FaqItem question="O Salesforce MCP respeita as permissões dos usuários?">
@@ -236,4 +236,4 @@ Sim. Cada chamada roda como o usuário conectado, então valem as permissões de
 </FaqItem>
 </Faq>
 
-Detalhes de Salesforce, MuleSoft e Heroku verificados em 12 de novembro de 2026 na [visão geral dos servidores MCP hospedados](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html), na [referência dos servidores padrão](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/servers-reference.html), em [Understand AIforce Impact](https://help.salesforce.com/s/articleView?language=en_US&id=005360285&type=1), na [tabela de tarifas de Flex Credits de 3 de novembro de 2026](https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/agentforce/Flex-Credits-Rate-Card-11.3.2026.pdf), no [repositório da comunidade dos servidores MCP hospedados](https://github.com/forcedotcom/mcp-hosted) e no wiki dele, no [repositório do Salesforce DX MCP](https://github.com/salesforcecli/mcp) com o [aviso de fim de vida](https://github.com/forcedotcom/mcp/issues/46), na [biblioteca de skills da Salesforce](https://github.com/forcedotcom/sf-skills), na [documentação do MuleSoft MCP Connector](https://docs.mulesoft.com/mcp-connector/latest/) e no [repositório do Heroku MCP](https://github.com/heroku/heroku-mcp-server).
+Detalhes de Salesforce, MuleSoft e Heroku verificados em 12 de novembro de 2026 na [visão geral dos servidores MCP hospedados](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html), na [referência dos servidores padrão](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/servers-reference.html) e em [Understand AIforce Impact](https://help.salesforce.com/s/articleView?language=en_US&id=005360285&type=1), e em 24 de dezembro de 2026 na [notícia de preços de 2 de dezembro de 2026](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/), na [tabela de tarifas de Flex Credits de 30 de novembro de 2026](https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/agentforce/Flex-Credits-Rate-Card-11.3.2026.pdf), no [repositório da comunidade dos servidores MCP hospedados](https://github.com/forcedotcom/mcp-hosted) e no wiki dele, no [repositório do Salesforce DX MCP](https://github.com/salesforcecli/mcp) com o [aviso de fim de vida](https://github.com/forcedotcom/mcp/issues/46), na [biblioteca de skills da Salesforce](https://github.com/forcedotcom/sf-skills), na [documentação do MuleSoft MCP Connector](https://docs.mulesoft.com/mcp-connector/latest/) e no [repositório do Heroku MCP](https://github.com/heroku/heroku-mcp-server).

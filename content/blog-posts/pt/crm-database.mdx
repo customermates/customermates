@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Voltar ao blog
   by: por Benjamin Wagner
   date: 2026-01-12
-  updated: 2026-11-11
+  updated: 2026-12-24
   tags:
     - Banco de dados de CRM
     - Dados de clientes
@@ -75,12 +75,12 @@ Os tipos de registro mostram para que um CRM foi construído. Esta tabela compar
 
 | CRM | Tipos de registro padrão | Seus próprios tipos de registro |
 |---|---|---|
-| [HubSpot](https://knowledge.hubspot.com/records/understand-objects) | Contatos e empresas como objetos fundamentais, mais negócios, leads, tickets, produtos, projetos, tarefas e muitos outros | Objetos personalizados, que exigem uma assinatura Enterprise |
+| [HubSpot](https://knowledge.hubspot.com/records/understand-objects) | Contatos e empresas como objetos fundamentais, mais negócios, leads, tickets, produtos, projetos, tarefas e muitos outros | Objetos personalizados, que exigem uma assinatura Enterprise, ou Professional nos planos em euros |
 | [Salesforce](https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro) | Objetos padrão como Account, Contact, Lead e Opportunity | Objetos personalizados "para armazenar informações específicas da sua empresa ou do seu setor" |
 | [Pipedrive](https://support.pipedrive.com/en/article/how-is-pipedrive-data-organized) | Leads, negócios, pessoas, organizações, atividades, produtos, projetos e e-mail | O artigo indicado não cita nenhum tipo de objeto personalizado; Projetos é um complemento no Growth e nos planos inferiores e padrão no Premium e no Ultimate |
 | Customermates | Contatos, organizações, negócios, serviços e tarefas, todos livremente renomeáveis | Suas próprias listas com campos tipados, relacionamentos e campos calculados |
 
-O padrão: HubSpot e Salesforce deixam você adicionar e configurar os seus próprios tipos de objeto, no HubSpot com uma assinatura Enterprise. Os itens de dados do Pipedrive ficam próximos do processo de vendas. O Customermates começa sem listas: você cria as de que precisa e dá um nome a cada uma, então uma lista de contatos pode se chamar Clientes e uma lista de negócios Projetos em todo o espaço de trabalho, e você pode renomeá-las depois.
+O padrão: HubSpot e Salesforce deixam você adicionar e configurar os seus próprios tipos de objeto, no HubSpot com uma assinatura Enterprise, ou Professional nos seus planos em euros. Os itens de dados do Pipedrive ficam próximos do processo de vendas. O Customermates começa sem listas: você cria as de que precisa e dá um nome a cada uma, então uma lista de contatos pode se chamar Clientes e uma lista de negócios Projetos em todo o espaço de trabalho, e você pode renomeá-las depois.
 
 ## Como o Customermates modela as listas centrais
 
@@ -144,7 +144,7 @@ Este é o problema de projeto mais comum, e há quatro respostas honestas.
 1. **Descreve um registro existente.** Uma data de fim de contrato, um segmento de cliente, uma URL do LinkedIn. Adicione um campo personalizado tipado a esse tipo de registro.
 2. **É algo que você vende.** Coloque no catálogo de produtos ou serviços e ligue aos negócios, para que o valor do negócio decorra do que há nele.
 3. **É texto que você lê, mas nunca filtra.** Anotações de reunião, contexto, preferências. Use o campo de notas.
-4. **Tem ciclo de vida e relações próprios.** Imóveis, veículos, candidatos, eventos. Isso é um objeto personalizado. O HubSpot os oferece no Enterprise, o Salesforce na sua plataforma, e bancos de dados no-code como o Airtable são construídos em torno deles. No Customermates, você o adiciona como a sua própria lista em Modelo de dados, com campos e relacionamentos próprios.
+4. **Tem ciclo de vida e relações próprios.** Imóveis, veículos, candidatos, eventos. Isso é um objeto personalizado. O HubSpot os oferece no Enterprise (nos seus planos em euros, a partir do Professional), o Salesforce na sua plataforma, e bancos de dados no-code como o Airtable são construídos em torno deles. No Customermates, você o adiciona como a sua própria lista em Modelo de dados, com campos e relacionamentos próprios.
 
 ## Exemplo calculado: um banco de dados de CRM para uma consultoria de quatro pessoas
 
@@ -252,7 +252,7 @@ A divisão usual é operacional (conduzir o trabalho de vendas, atendimento e ma
 </FaqItem>
 
 <FaqItem question="Como guardo dados que não cabem em contatos, empresas ou negócios?">
-Se descrevem um registro existente, adicione um campo personalizado tipado. Se é algo que você vende, use o catálogo de produtos ou serviços. Se só é lido, use as notas. Se tem ciclo de vida e relações próprios, você precisa de objetos personalizados, que o HubSpot oferece no Enterprise e o Salesforce na sua plataforma; no Customermates você adiciona uma lista própria para eles.
+Se descrevem um registro existente, adicione um campo personalizado tipado. Se é algo que você vende, use o catálogo de produtos ou serviços. Se só é lido, use as notas. Se tem ciclo de vida e relações próprios, você precisa de objetos personalizados, que o HubSpot oferece no Enterprise (nos seus planos em euros, a partir do Professional) e o Salesforce na sua plataforma; no Customermates você adiciona uma lista própria para eles.
 </FaqItem>
 
 <FaqItem question="Quais são os pilares de um CRM?">
@@ -268,4 +268,4 @@ Uma planilha ou um CRM de código aberto com hospedagem própria não tem taxa d
 </FaqItem>
 </Faq>
 
-Detalhes dos fornecedores verificados em 11 de novembro de 2026 em [documentação de objetos do HubSpot](https://knowledge.hubspot.com/records/understand-objects) (última atualização em 2 de outubro de 2026), [Salesforce Trailhead sobre objetos padrão e personalizados](https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro) e [artigo do Pipedrive sobre a organização dos dados](https://support.pipedrive.com/en/article/how-is-pipedrive-data-organized) (última atualização em 23 de setembro de 2026).
+Detalhes dos fornecedores verificados em 11 de novembro de 2026 em [documentação de objetos do HubSpot](https://knowledge.hubspot.com/records/understand-objects) (última atualização em 2 de outubro de 2026, verificada de novo em 24 de dezembro de 2026 com a página de preços em euros do HubSpot), [Salesforce Trailhead sobre objetos padrão e personalizados](https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro) e [artigo do Pipedrive sobre a organização dos dados](https://support.pipedrive.com/en/article/how-is-pipedrive-data-organized) (última atualização em 23 de setembro de 2026).

@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Zurück zum Blog
   by: von Benjamin Wagner
   date: 2026-01-12
-  updated: 2026-12-12
+  updated: 2026-12-24
   tags:
     - CRM-Datenbank
     - Kundendaten
@@ -63,12 +63,12 @@ An den Datensatztypen sieht man, wofür ein CRM gebaut wurde. Die Tabelle vergle
 
 | CRM | Standard-Datensatztypen | Eigene Datensatztypen |
 |---|---|---|
-| [HubSpot](https://knowledge.hubspot.com/records/understand-objects) | Kontakte und Unternehmen als grundlegende Objekte, dazu Deals, Leads, Tickets, Produkte, Projekte, Aufgaben und viele weitere | Benutzerdefinierte Objekte, die ein Enterprise-Abo voraussetzen |
+| [HubSpot](https://knowledge.hubspot.com/records/understand-objects) | Kontakte und Unternehmen als grundlegende Objekte, dazu Deals, Leads, Tickets, Produkte, Projekte, Aufgaben und viele weitere | Benutzerdefinierte Objekte, die ein Enterprise-Abo voraussetzen, in den Euro-Tarifen Professional |
 | [Salesforce](https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro) | Standardobjekte wie Account, Contact, Lead und Opportunity | Benutzerdefinierte Objekte für Informationen, die für Ihr Unternehmen oder Ihre Branche spezifisch sind |
 | [Pipedrive](https://support.pipedrive.com/en/article/how-is-pipedrive-data-organized) | Leads, Deals, Personen, Organisationen, Aktivitäten, Produkte, Projekte und E-Mails | Der verlinkte Artikel nennt keinen eigenen Objekttyp; Projekte sind bis einschließlich Growth als Add-on erhältlich und in Premium und Ultimate enthalten |
 | Customermates | Kontakte, Organisationen, Deals, Services und Aufgaben, jeweils frei umbenennbar | Eigene Listen mit typisierten Feldern, Beziehungen und berechneten Feldern |
 
-Kurz gesagt: HubSpot und Salesforce erlauben eigene Objekttypen, die Sie selbst konfigurieren, bei HubSpot mit einem Enterprise-Abo. Die Datenelemente von Pipedrive bleiben nah am Vertriebsprozess. Customermates startet ohne Listen: Sie legen die benötigten an und benennen jede selbst, sodass im ganzen Workspace etwa „Kunden“ statt „Kontakte“ und „Projekte“ statt „Deals“ steht, und können sie später umbenennen.
+Kurz gesagt: HubSpot und Salesforce erlauben eigene Objekttypen, die Sie selbst konfigurieren, bei HubSpot mit einem Enterprise-Abo, in den Euro-Tarifen ab Professional. Die Datenelemente von Pipedrive bleiben nah am Vertriebsprozess. Customermates startet ohne Listen: Sie legen die benötigten an und benennen jede selbst, sodass im ganzen Workspace etwa „Kunden“ statt „Kontakte“ und „Projekte“ statt „Deals“ steht, und können sie später umbenennen.
 
 ## So legt Customermates die Kernlisten an
 
@@ -132,7 +132,7 @@ Das ist die häufigste Frage beim Datenmodell, und es gibt vier ehrliche Antwort
 1. **Die Angabe beschreibt einen vorhandenen Datensatz.** Ein Vertragsende, ein Kundensegment, ein LinkedIn-Profil. Legen Sie dafür ein typisiertes benutzerdefiniertes Feld beim passenden Datensatztyp an.
 2. **Es ist etwas, das Sie verkaufen.** Pflegen Sie es im Produkt- oder Leistungskatalog und verknüpfen Sie es mit Deals, damit sich der Deal-Wert aus dem Inhalt ergibt.
 3. **Es ist Text, den Sie lesen, aber nie filtern.** Gesprächsnotizen, Hintergrund, Vorlieben. Dafür sind die Notizen da.
-4. **Es hat einen eigenen Lebenszyklus und eigene Beziehungen.** Immobilien, Fahrzeuge, Bewerber, Veranstaltungen. Dafür brauchen Sie benutzerdefinierte Objekte. HubSpot bietet sie im Enterprise-Tarif, Salesforce auf seiner Plattform, und No-Code-Datenbanken wie Airtable sind darauf ausgelegt. In Customermates legen Sie dafür im Datenmodell eine eigene Liste mit eigenen Feldern und Beziehungen an.
+4. **Es hat einen eigenen Lebenszyklus und eigene Beziehungen.** Immobilien, Fahrzeuge, Bewerber, Veranstaltungen. Dafür brauchen Sie benutzerdefinierte Objekte. HubSpot bietet sie im Enterprise-Tarif (in den Euro-Tarifen ab Professional), Salesforce auf seiner Plattform, und No-Code-Datenbanken wie Airtable sind darauf ausgelegt. In Customermates legen Sie dafür im Datenmodell eine eigene Liste mit eigenen Feldern und Beziehungen an.
 
 ## Beispiel: Die CRM-Datenbank einer Beratung mit vier Personen
 
@@ -242,7 +242,7 @@ Nein. Excel kann eine Kundenliste speichern, und für eine Person mit einer kurz
 </FaqItem>
 
 <FaqItem question="Wie speichere ich Daten, die nicht in Kontakte, Unternehmen oder Deals passen?">
-Beschreibt die Angabe einen vorhandenen Datensatz, legen Sie ein typisiertes benutzerdefiniertes Feld an. Ist es etwas, das Sie verkaufen, gehört es in den Produkt- oder Leistungskatalog. Lesen Sie es nur, reichen Notizen. Hat es einen eigenen Lebenszyklus und eigene Beziehungen, brauchen Sie benutzerdefinierte Objekte, die HubSpot im Enterprise-Tarif und Salesforce auf seiner Plattform anbieten; in Customermates legen Sie dafür eine eigene Liste an.
+Beschreibt die Angabe einen vorhandenen Datensatz, legen Sie ein typisiertes benutzerdefiniertes Feld an. Ist es etwas, das Sie verkaufen, gehört es in den Produkt- oder Leistungskatalog. Lesen Sie es nur, reichen Notizen. Hat es einen eigenen Lebenszyklus und eigene Beziehungen, brauchen Sie benutzerdefinierte Objekte, die HubSpot im Enterprise-Tarif (in den Euro-Tarifen ab Professional) und Salesforce auf seiner Plattform anbieten; in Customermates legen Sie dafür eine eigene Liste an.
 </FaqItem>
 
 <FaqItem question="Was kostet eine CRM-Datenbank?">
@@ -250,4 +250,4 @@ Eine Tabelle oder ein selbst gehostetes Open-Source-CRM kostet keine Lizenzgebü
 </FaqItem>
 </Faq>
 
-Angaben zu anderen Anbietern geprüft am 11. November 2026 anhand der [HubSpot-Dokumentation zu Objekten](https://knowledge.hubspot.com/records/understand-objects) (zuletzt aktualisiert am 2. Oktober 2026), [Salesforce Trailhead zu Standard- und benutzerdefinierten Objekten](https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro) und des [Pipedrive-Artikels zur Datenorganisation](https://support.pipedrive.com/en/article/how-is-pipedrive-data-organized) (zuletzt aktualisiert am 23. September 2026).
+Angaben zu anderen Anbietern geprüft am 11. November 2026 anhand der [HubSpot-Dokumentation zu Objekten](https://knowledge.hubspot.com/records/understand-objects) (zuletzt aktualisiert am 2. Oktober 2026, erneut geprüft am 24. Dezember 2026 zusammen mit HubSpots Euro-Preisseite), [Salesforce Trailhead zu Standard- und benutzerdefinierten Objekten](https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro) und des [Pipedrive-Artikels zur Datenorganisation](https://support.pipedrive.com/en/article/how-is-pipedrive-data-organized) (zuletzt aktualisiert am 23. September 2026).

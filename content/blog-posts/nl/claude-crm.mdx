@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Terug naar blog
   by: door Benjamin Wagner
   date: 2026-05-08
-  updated: 2026-12-23
+  updated: 2026-12-24
   tags:
     - claude-crm
     - claude-code
@@ -28,7 +28,7 @@ blogPost:
 
 # Claude CRM: koppel Claude aan je CRM en houd de controle
 
-Claude heeft geen eigen CRM, maar kan wel binnen het jouwe werken. Via een connector op basis van het [Model Context Protocol (MCP)](/blog/what-is-an-mcp-server) vindt Claude records in het CRM, maakt ze aan en werkt ze bij, met de rechten van de persoon die de connector heeft gekoppeld. Close, HubSpot, Attio, folk, Breakcold, Pipedrive, Zoho CRM, Capsule en Customermates bieden vandaag zo'n koppeling; Copper heeft een alleen-lezen bèta voor november 2026 aangekondigd, maar de pagina meldde op 23 december 2026 nog "coming soon", en de eigen Claude-plugin van Salesforce is nu algemeen beschikbaar. Wat ze onderscheidt, is welk abonnement je aan beide kanten nodig hebt, waar Claude bij kan (alleen records, of ook de e-mail- en chatgeschiedenis), of het mag verwijderen en waar je beslist welke acties het zonder te vragen mag uitvoeren.
+Claude heeft geen eigen CRM, maar kan wel binnen het jouwe werken. Via een connector op basis van het [Model Context Protocol (MCP)](/blog/what-is-an-mcp-server) vindt Claude records in het CRM, maakt ze aan en werkt ze bij, met de rechten van de persoon die de connector heeft gekoppeld. Close, HubSpot, Attio, folk, Breakcold, Pipedrive, Zoho CRM, Capsule en Customermates bieden vandaag zo'n koppeling; de alleen-lezen bèta van Copper is besloten en op uitnodiging (gecontroleerd op 24 december 2026); de pagina meldde op 23 december 2026 nog "coming soon", en de eigen Claude-plugin van Salesforce is nu algemeen beschikbaar. Wat ze onderscheidt, is welk abonnement je aan beide kanten nodig hebt, waar Claude bij kan (alleen records, of ook de e-mail- en chatgeschiedenis), of het mag verwijderen en waar je beslist welke acties het zonder te vragen mag uitvoeren.
 
 Hieronder vind je een rangschikking van zeven CRM's met bronnen die op 10 november 2026 zijn gecontroleerd, de installatie in Claude en Claude Code, de rechteninstellingen die ertoe doen en de kosten voor een klein team. Customermates publiceert deze gids en komt erin voor als één van de opties, in een eigen gemarkeerde sectie.
 
@@ -76,9 +76,9 @@ Deze rangschikking wordt gepubliceerd door Customermates en gebruikt drie dingen
 | 4 | [Attio](https://docs.attio.com/mcp/overview) | Officiële gehoste MCP-server op `https://mcp.attio.com/mcp`, te vinden onder Browse connectors in Claude, OAuth | Records (personen, bedrijven, deals, eigen objecten), lijsten, notities, taken en opmerkingen zoeken, lezen, aanmaken en bijwerken; records samenvoegen; alleen taken, opmerkingen en opgeslagen weergaven verwijderen, geen records (gecontroleerd op 23 december 2026). Leest e-mails, afspraken en gespreksopnames, en noemt geen verzendtool. Schrijfacties vragen bevestiging | De pagina noemt geen abonnement voor de connector; de SQL-rapportagetool zit niet in elk abonnement | Settings › Connectors › Browse connectors, zoek Attio, Install, log in |
 | 5 | [HubSpot](https://knowledge.hubspot.com/integrations/set-up-and-use-the-hubspot-connector-for-claude) | De eigen connector van HubSpot voor Claude, te vinden onder Connectors in Claude | Contactpersonen, leads, bedrijven, deals, tickets, eigen objecten en interacties (gesprekken, afspraken, notities, taken, e-mails) bekijken, aanmaken en bijwerken; facturen en gesprekken zijn alleen-lezen; geen records verwijderen; bulkwijzigingen 10 records tegelijk | Alle HubSpot-producten en -abonnementen. Claude: Pro, Max, Team of Enterprise | Settings › Connectors, kies HubSpot, Connect, log in, kies de rechten. Zonder Super Admin- of App Marketplace-toegang moet eerst een Super Admin hem goedkeuren |
 | 6 | [folk](https://help.folk.app/en/articles/15503108-mcp-how-to-connect-folk-to-claude) | De gehoste MCP-server van folk op `https://mcp.folk.app/mcp`, OAuth, te vinden onder Connectors in Claude Desktop | Personen, bedrijven, groepen, deals (eigen objecten), notities, taken en eigen velden zoeken en bewerken; de geïmporteerde e-mail-, agenda-, WhatsApp- en gespreksgeschiedenis van een contactpersoon lezen; e-mailcampagnes aanmaken en starten. De [toolpagina](https://developer.folk.app/mcp/tools) noemt geen verwijderactie voor personen of bedrijven | De artikelen noemen geen folk- of Claude-abonnement | Customize › Connectors, zoek folk (of voeg de URL toe), voltooi de OAuth-aanmelding |
-| 7 | [Copper](https://www.copper.com/mcp) | Copper kondigt een officiële MCP-server aan, door Copper gebouwd en gehost, alleen voor Claude. De pagina kondigde de bèta aan voor november 2026 en meldde op 23 december 2026 nog "coming soon" met een wachtlijst | Eerst alleen lezen: Claude kan kijken maar niet wijzigen, met je eigen Copper-login. Copper plant schrijftoegang voor een release na de bèta | Niet aangekondigd: Copper deelt beschikbaarheid en prijs bij de publieke release | Er valt nog niets te koppelen; meld je aan voor de wachtlijst op de pagina van Copper |
+| 7 | [Copper](https://www.copper.com/mcp) | Copper kondigt een officiële MCP-server aan, door Copper gebouwd en gehost, alleen voor Claude. De bèta is besloten en op uitnodiging (gecontroleerd op 24 december 2026); de pagina van Copper meldde op 23 december 2026 nog "coming soon" met een wachtlijst | Eerst alleen lezen: Claude kan kijken maar niet wijzigen, met je eigen Copper-login. Copper plant schrijftoegang voor een release na de bèta | Niet aangekondigd: Copper deelt beschikbaarheid en prijs bij de publieke release | Alleen op uitnodiging; meld je aan voor de wachtlijst op de pagina van Copper |
 
-Copper staat onderaan omdat er nog niets te koppelen valt. Er bestaan Copper-connectors van derden, maar de eigen pagina van Copper zegt dat de meeste draaien op een API-sleutel van een beheerder, die de rechten van elke gebruiker negeert.
+Copper staat onderaan omdat de bèta alleen op uitnodiging open is. Er bestaan Copper-connectors van derden, maar de eigen pagina van Copper zegt dat de meeste draaien op een API-sleutel van een beheerder, die de rechten van elke gebruiker negeert.
 
 ### Wanneer is een andere rij de betere keuze?
 
@@ -221,7 +221,7 @@ Ja, via "Salesforce in Claude", de plugin uit het Claudeforce-partnerschap tusse
 </FaqItem>
 
 <FaqItem question="Werkt Copper met Claude?">
-Nog niet als product dat je kunt inschakelen. De pagina van Copper kondigt een officiële MCP-server voor Claude aan, door Copper gebouwd en gehost, als alleen-lezen bèta voor november 2026, en op 23 december 2026 stond er nog "coming soon" met een wachtlijst. Schrijftoegang is gepland voor een latere release en Copper heeft geen prijs aangekondigd. Er bestaan Copper-connectors van derden; Copper zegt dat de meeste draaien op een API-sleutel van een beheerder die de rechten van elke gebruiker negeert.
+Alleen als Copper je heeft uitgenodigd. De pagina van Copper kondigt een officiële MCP-server voor Claude aan, door Copper gebouwd en gehost, en het helpcentrum beschrijft hem als een besloten, alleen-lezen bèta op uitnodiging (gecontroleerd op 24 december 2026); op 23 december 2026 stond er op de pagina nog "coming soon" met een wachtlijst. Schrijftoegang is gepland voor een latere release en Copper heeft geen prijs aangekondigd. Er bestaan Copper-connectors van derden; Copper zegt dat de meeste draaien op een API-sleutel van een beheerder die de rechten van elke gebruiker negeert.
 </FaqItem>
 
 <FaqItem question="Welk CRM heeft de beste Claude-integratie?">

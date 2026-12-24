@@ -11,7 +11,7 @@ blogPost:
   backToBlog: Terug naar blog
   by: door Benjamin Wagner
   date: 2026-09-27
-  updated: 2026-12-23
+  updated: 2026-12-24
   tags:
     - Salesforce MCP
     - MCP
@@ -27,17 +27,18 @@ relatedHrefs:
 
 # Salesforce MCP uitgelegd: welke server wat doet en wat het kost
 
-Ja, Salesforce heeft eigen MCP-servers. Wie "Salesforce MCP" zegt, bedoelt meestal de **Salesforce Hosted MCP Servers**: endpoints die Salesforce zelf draait, waarmee Claude, ChatGPT, Cursor of een andere MCP-client records in jouw org kan lezen en wijzigen, steeds met de rechten van de ingelogde gebruiker. Ze zijn sinds 29 april 2026 algemeen beschikbaar. De [aankondiging van april](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available) noemde orgs met Enterprise Edition of hoger; volgens het [prijsnieuws van december](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) kunnen gebruikers van de edities Starter, Pro Suite, Enterprise, Unlimited, Core, Advanced en Max hun account aan persoonlijke agents koppelen; en volgens de [documentatie](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html) kan een productie-org de Salesforce MCP Server alleen activeren als verbruiksafhankelijke facturering aan staat (gecontroleerd op 23 december 2026). Een beheerder moet ze aanzetten, en volgens Salesforce zijn ze bedoeld voor klanten met Flex Credits.
+Ja, Salesforce heeft eigen MCP-servers. Wie "Salesforce MCP" zegt, bedoelt meestal de **Salesforce Hosted MCP Servers**: endpoints die Salesforce zelf draait, waarmee Claude, ChatGPT, Cursor of een andere MCP-client records in jouw org kan lezen en wijzigen, steeds met de rechten van de ingelogde gebruiker. Ze zijn sinds 29 april 2026 algemeen beschikbaar, en één ervan, de Salesforce MCP Server, dekt sinds december 2026 het hele platform. De [aankondiging van april 2026](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available) noemde orgs met Enterprise Edition of hoger; volgens het [prijsnieuws van 2 december 2026](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) kunnen gebruikers van de edities Starter, Pro Suite, Enterprise, Unlimited, Core, Advanced en Max hun account aan persoonlijke agents koppelen; en volgens de [documentatie](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html) kan een productie-org de Salesforce MCP Server alleen activeren als verbruiksafhankelijke facturering aan staat (gecontroleerd op 23 december 2026). Een beheerder moet ze aanzetten.
 
-Ontwikkelaars bedoelden vroeger vaak iets anders: de open-source Salesforce DX MCP server, die op je eigen computer draaide als [lokale MCP-server](/blog/what-is-an-mcp-server). Salesforce heeft hem op 2 november 2026 beëindigd: de repository is gearchiveerd en het npm-pakket staat als verouderd (deprecated) gemarkeerd, dus een nieuwe opzet moet er niet mee beginnen. MuleSoft en Heroku hebben daarnaast eigen MCP-aanbod. Deze gids scheidt de vier, laat de opzet en de factureringsregels zien zoals Salesforce ze op 12 november 2026 documenteert, en zet de aanpak naast een CRM waarvan de MCP-server bij het product hoort. Transparantie: Customermates, het tweede CRM dat hier ter sprake komt, publiceert deze gids.
+Ontwikkelaars bedoelden vroeger vaak iets anders: de open-source Salesforce DX MCP server, die op je eigen computer draaide als [lokale MCP-server](/blog/what-is-an-mcp-server). Salesforce heeft hem op 2 november 2026 beëindigd: de repository is gearchiveerd en het npm-pakket staat als verouderd (deprecated) gemarkeerd, dus een nieuwe opzet moet er niet mee beginnen. MuleSoft en Heroku hebben daarnaast eigen MCP-aanbod. Deze gids scheidt de vier, laat de opzet zien zoals Salesforce die op 12 november 2026 documenteerde en de factureringsregels van december 2026, en zet de aanpak naast een CRM waarvan de MCP-server bij het product hoort. Transparantie: Customermates, het tweede CRM dat hier ter sprake komt, publiceert deze gids.
 
 <ArticleSummary title="In het kort">
   <SummaryItem label="Voor CRM-data">
     Hosted MCP Servers: door Salesforce zelf gedraaid, sinds april 2026
-    algemeen beschikbaar, OAuth per gebruiker. Edities: Enterprise en hoger
-    (aankondiging van april), ook Starter en Pro Suite (prijsnieuws van
-    december); in productie verbruiksafhankelijke facturering om de Salesforce
-    MCP Server te activeren (documentatie).
+    algemeen beschikbaar, OAuth per gebruiker; sinds december 2026 dekt één
+    Salesforce MCP Server het hele platform. Edities: Enterprise en hoger
+    (aankondiging van april 2026), ook Starter en Pro Suite (prijsnieuws van 2
+    december 2026); in productie verbruiksafhankelijke facturering om hem te
+    activeren (documentatie).
   </SummaryItem>
   <SummaryItem label="Voor ontwikkelaars">
     De lokale Salesforce DX MCP server bereikte op 2 november 2026 het einde van
@@ -45,13 +46,13 @@ Ontwikkelaars bedoelden vroeger vaak iets anders: de open-source Salesforce DX M
     ontwikkelaars nu naar zijn skills-bibliotheek.
   </SummaryItem>
   <SummaryItem label="Opzet">
-    Een systeembeheerder zet een server aan in Setup en maakt een External
-    Client App met de scopes mcp_api en refresh_token.
+    Een systeembeheerder zet een server aan in Setup. Sinds 8 december 2026
+    vervangt agentregistratie het aanmaken van een External Client App.
   </SummaryItem>
   <SummaryItem label="Kosten">
-    Bedoeld voor klanten met Flex Credits. Salesforce heeft facturering per
-    aanroep voor geregistreerde agents aangekondigd, het tarief staat nog als
-    TBA vermeld.
+    Wordt nu niet gemeten of gefactureerd. Later zitten persoonlijke agents tot
+    een maandelijks tegoed in de licenties; bedrijfsagents kosten $0,01 of $0,10
+    per actie.
   </SummaryItem>
   <SummaryItem label="Ingebouwd alternatief">
     Een CRM met een eigen MCP-endpoint, zoals Customermates, heeft geen
@@ -67,7 +68,7 @@ MCP is het Model Context Protocol, een open standaard waarmee een AI-client zoal
 
 | Aanbod | Voor wie | Waar het draait | Wat het doet |
 | --- | --- | --- | --- |
-| Hosted MCP Servers | Sales-, service- en AI-teams, ingericht door beheerders | Gehost door Salesforce | Records lezen, aanmaken, wijzigen en verwijderen; zoeken en opvragen; eigen tools uit Apex, Flows en named queries |
+| Hosted MCP Servers | Sales-, service- en AI-teams, ingericht door beheerders | Gehost door Salesforce | Sinds december 2026 één Salesforce MCP Server voor het hele platform; records lezen, aanmaken, wijzigen en verwijderen; zoeken en opvragen; eigen tools uit Apex, Flows en named queries |
 | Salesforce DX MCP server (stopgezet) | Salesforce-ontwikkelaars, tot 2 november 2026 | Lokaal, via `npx` | Einde levensduur op 2 november 2026: repository gearchiveerd, npm-pakket als verouderd gemarkeerd, geen nieuwe releases |
 | MuleSoft MCP Connector | Integratieteams | Binnen Mule-apps | Maakt van Mule-apps MCP-servers of -clients, zodat bestaande API's bij AI-agents terechtkomen |
 | Heroku MCP server | Heroku-ontwikkelaars | Lokaal of op Heroku gedeployd | Beheert Heroku-apps, dynos, add-ons, databases en pipelines |
@@ -89,7 +90,7 @@ Een gehoste MCP-server is een endpoint dat Salesforce voor jouw org draait. Je i
 | Data 360 | SQL-queries op gebundelde klantdata |
 | Tableau Next | Semantische modellen, KPI's en analysevragen |
 | Content Read-Only, Content Write | Salesforce CMS-werkruimtes, kanalen en content |
-| Headless 360 (Beta) | Setup- en platformfuncties, inclusief de Archive Connect-tools |
+| Salesforce MCP Server (tot december 2026: Headless 360, beta) | Het hele platform via vijf tools: Discover, Describe, Dispatch, Dispatch Read-Only en Display (gecontroleerd op 24 december 2026) |
 | Metadata Grounding (Beta) | Metadata van een gekoppelde org opzoeken: objecten, velden, Flows, Apex-klassen, permission sets |
 | Insurance Design Advisor | Instelling van verzekeringsproducten, prijsconfiguratie en rechten controleren vóór runtime |
 | CRM Analytics (Beta) | Alleen-lezen analysemetadata en SAQL; alleen sandboxes en scratch orgs |
@@ -111,32 +112,29 @@ De standaardservers hierboven laten zien wat er mogelijk is:
 
 ## Is Salesforce MCP gratis?
 
-Niet op een manier waarop je kunt rekenen. De [overzichtspagina van de gehoste MCP-servers](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html) zegt dat de servers "intended only for customers with Flex Credits" zijn en dat "you may be billed for server usage".
+Voorlopig wel. Salesforce meet en factureert het gebruik door agents nu niet. Volgens het [prijsnieuws van 2 december 2026](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) begint het meten pas na een schriftelijke aankondiging van minstens 30 dagen. Daarna geldt (gecontroleerd op 24 december 2026):
 
-Een Salesforce Help-artikel van 17 september 2026, [Understand AIforce Impact](https://help.salesforce.com/s/articleView?language=en_US&id=005360285&type=1), beschrijft waar het heen gaat:
+- **Persoonlijke agents** melden zich aan als één persoon en mogen alleen wat die persoon mag. Ze zitten in de licenties, met een maandelijks tegoed per gelicentieerde gebruiker: 200 agentacties bij Starter en Pro Suite, 500 bij Enterprise en Unlimited, 5.000 bij Core en Advanced, 12.500 bij Max. Alle gelicentieerde gebruikers delen één pot.
+- **Bedrijfsagents** handelen voor het hele bedrijf en worden vanaf de eerste actie gemeten, in Flex Credits: $0,01 voor het aanmaken, lezen, wijzigen of verwijderen op één object, $0,10 voor al het andere, ook voor een eenvoudige wijziging die een Flow of een Apex-trigger start.
+- **Alleen werk telt.** Een agent die alleen een skill of de instructies ervan opzoekt, verbruikt niets van het tegoed.
+- **Elke agent moet geregistreerd worden.** Salesforce heeft de start op 8 december 2026 gezet; persoonlijke agents die al in gebruik zijn, hebben tot 8 maart 2027 de tijd.
+- **Testen is gratis.** Sandboxes, scratch orgs en Developer Edition-orgs blijven gratis binnen redelijk gebruik.
 
-- Salesforce noemt november als doel voor agentregistratie en een nieuw factureringsmodel; het artikel las op 12 november 2026 nog hetzelfde. Elke externe agent krijgt een eigen identiteit en kan een smallere set rechten krijgen dan de mens voor wie hij werkt.
-- Elke geslaagde aanroep van een geregistreerde agent, via MCP of rechtstreeks via de API, wordt geteld als Headless Platform Interaction (HPI) en verrekend met Flex Credits.
-- De HPI-vermenigvuldiger staat als "TBA" vermeld en agentgebruik wordt nog niet gemeten. De [Flex Credits-tariefkaart van 3 november 2026](https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/agentforce/Flex-Credits-Rate-Card-11.3.2026.pdf) toont voor de Headless Platform Interaction nog steeds "TBA". Salesforce belooft 30 dagen vooraf bericht voordat het meten begint.
-- Het gebruik van elke Salesforce MCP-server vereist straks agentregistratie binnen drie maanden na de melding van Salesforce, voor alle klanten. Bestaande klanten die agents met Salesforce-API's gebruiken, zetten die koppelingen bij verlenging over naar het nieuwe factureringsmodel.
-- Sandboxes, scratch orgs en Developer Edition-orgs kennen geen HPI-meting.
-- Een org heeft Flex Credit-facturering nodig, bijvoorbeeld via Salesforce Foundations, dat het artikel op dit moment als $0 vermeldt (gecontroleerd op 12 november 2026).
-
-Het eerlijke antwoord over de kosten is dus: HPI-meting was op 12 november 2026 nog niet actief, Salesforce behoudt zich al het recht voor om servergebruik te factureren, en hoe hoog de aangekondigde heffing per aanroep wordt, is onbekend. Plan je een uitrol voor een heel salesteam, vraag dan eerst je accountmanager naar het HPI-tarief voordat je budgetteert, en draai de pilot in een sandbox, waar aanroepen niet worden gemeten.
+Het eerlijke antwoord over de kosten is dus: wie onder eigen naam vanuit Claude of ChatGPT in Salesforce werkt, betaalt niets extra zolang de gezamenlijke pot toereikend is, en een agent die zelfstandig draait, kost straks één of tien dollarcent per actie. Draai de pilot in een sandbox en tel de acties voordat je budgetteert.
 
 ## Salesforce MCP aanzetten
 
-Volgens de GA-aankondiging van Salesforce kost de kortste route minder dan 30 minuten. De stappen hieronder volgen het [setup-overzicht](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/setup-overview.html), de handleiding voor het [aanmaken van een External Client App](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/create-external-client-app.html), de [Claude-pagina van Salesforce](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/claude.html) en de [GA-aankondiging](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available).
+Volgens de GA-aankondiging van Salesforce kost de kortste route minder dan 30 minuten. De stappen hieronder volgen het [setup-overzicht](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/setup-overview.html), de Trailhead-les van Salesforce over het [registreren van een agent](https://trailhead.salesforce.com/content/learn/modules/agent-identity-quick-look/get-to-know-agent-identity), de [Claude-pagina van Salesforce](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/claude.html) en de [GA-aankondiging](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available). Sinds 8 december 2026 vervangt de registratie van de agent in de Headless Toolkit App de stap met de External Client App, en persoonlijke agents die al in gebruik zijn, hebben tot 8 maart 2027 de tijd ([prijsnieuws van 2 december 2026](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/)); de registratiestap toont de stand van 24 december 2026, de andere stappen die van 12 november 2026.
 
 <Steps>
   <Step title="Controleer editie en rechten">
-    De [aankondiging van april](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available) van Salesforce noemde orgs met Enterprise Edition of hoger; het [prijsnieuws van december](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) neemt voor het koppelen van persoonlijke agents ook Starter en Pro Suite mee. De [documentatie](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html) eist verbruiksafhankelijke facturering om de Salesforce MCP Server in een productie-org te activeren (gecontroleerd op 23 december 2026). Volgens de communitywiki van Salesforce kunnen ook Developer Edition-orgs MCP-servers gebruiken. Daarnaast heb je rechten als systeembeheerder (of gelijkwaardig) nodig om een External Client App aan te maken. Klopt de editie maar verschijnt er geen MCP-server, dan raadt de wiki aan Salesforce Support te vragen de MCPService-permissie in te schakelen.
+    De [aankondiging van april 2026](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available) van Salesforce noemde orgs met Enterprise Edition of hoger; het [prijsnieuws van 2 december 2026](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) neemt voor het koppelen van persoonlijke agents ook Starter en Pro Suite mee. De [documentatie](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html) eist verbruiksafhankelijke facturering om de Salesforce MCP Server in een productie-org te activeren (gecontroleerd op 23 december 2026). Volgens de communitywiki van Salesforce kunnen ook Developer Edition-orgs MCP-servers gebruiken. Daarnaast heb je rechten als systeembeheerder (of gelijkwaardig) nodig en, om een agent te registreren, de machtigingenset Manage Headless Toolkit. Klopt de editie maar verschijnt er geen MCP-server, dan raadt de wiki aan Salesforce Support te vragen de MCPService-permissie in te schakelen.
   </Step>
   <Step title="Zet een server aan">
     Ga in Setup naar API Catalog, dan MCP Servers, en zet één server aan. Begin met SObject Reads (platform/sobject-reads) in een sandbox. Volgens Salesforce kan het aanzetten tot twee minuten duren.
   </Step>
-  <Step title="Maak een External Client App aan">
-    Open in Setup de External Client App Manager en maak een nieuwe app aan; Connected Apps worden niet ondersteund. Zet OAuth aan, vul de callback-URL van je client in (voor Claude: https://claude.ai/api/mcp/auth_callback), voeg de scopes Access MCP servers (mcp_api) en Perform requests at any time (refresh_token) toe en kies onder Security de optie voor op JWT gebaseerde toegangstokens voor benoemde gebruikers. De quickstart van Salesforce laat ook PKCE aan staan. De scope mcp_api geeft alleen toegang tot MCP, niet tot de bestaande REST-API's. De app kan tot 30 minuten nodig hebben voordat hij werkt; kopieer daarna de consumer key.
+  <Step title="Registreer de agent">
+    Registreer je AI-client in de Headless Toolkit App als agent. Geef hem een naam die zegt wat hij doet en een verantwoordelijke eigenaar, bepaal welke gebruikers hem mogen starten en geef aan of hij op de server van de aanbieder of op de computer van een gebruiker draait. Voor het inloggen is Standard OAuth de snelste weg, en die vraagt om de callback-URL van je client (voor Claude: https://claude.ai/api/mcp/auth_callback); Enterprise-Managed Authorization past bij bedrijven met een identiteitsprovider zoals Okta. Stel daarna de scope in: welke objecten de agent mag zien en waar hij mag aanmaken, lezen, bewerken of verwijderen. De agent heeft nooit meer toegang dan de gebruiker die hem bedient.
   </Step>
   <Step title="Verbind de client">
     Open in Claude Customize, dan Connectors en Add custom connector, en vul de server-URL in: https://api.salesforce.com/platform/mcp/v1/platform/sobject-reads voor een productie-org, of hetzelfde adres met /sandbox na /v1 voor een sandbox. Kies je eigen OAuth-client, plak de consumer key en laat het secret leeg, tenzij je autorisatieserver er een vraagt. Een org die inloggen via login.salesforce.com blokkeert, heeft de My Domain-vorm van de URL nodig die Salesforce op zijn pagina beschrijft; daar staan ook de callback-URL's voor ChatGPT, Cursor en Postman. Log in en stel een leesvraag over een account dat je goed kent, zodat je het antwoord kunt controleren.
@@ -152,15 +150,15 @@ Het beveiligingsmodel steunt op wat je in Salesforce al hebt ingericht:
 
 - **Rechten per gebruiker.** Elke aanroep draait onder de ingelogde gebruiker, dus objectrechten, beveiliging op veldniveau en sharing rules gelden. Wijzigt een agent een record, dan staat de naam van die gebruiker in de audittrail.
 - **Bereik per server.** De standaardservers staan uit en een beheerder zet ze aan. Met de gesplitste servers (alleen lezen, aanmaken en wijzigen, verwijderen) geef je een pilotgroep eerst leesrechten en breid je later uit.
-- **Smalle scope.** De scope mcp_api geeft alleen toegang tot MCP, niet tot de bestaande REST-API's.
-- **Agentregistratie.** Salesforce kondigt aan dat elke externe agent een eigen identiteit krijgt, met een smallere set rechten dan de mens voor wie hij werkt.
-- **Een veilige proefomgeving.** Draai de pilot in een sandbox, waar aanroepen niet worden gemeten en echte klantdata buiten beeld blijft.
+- **Smalle scope.** De scope van de geregistreerde agent bepaalt welke objecten hij ziet en waar hij mag aanmaken, bewerken of verwijderen.
+- **Agentregistratie.** Sinds 8 december 2026 krijgt een geregistreerde agent een eigen identiteit, die smallere rechten kan hebben dan de mens voor wie hij werkt; persoonlijke agents die al in gebruik zijn, hebben tot 8 maart 2027 de tijd.
+- **Een veilige proefomgeving.** Draai de pilot in een sandbox, die gratis blijft en waar echte klantdata buiten beeld blijft.
 
 Let ook op wat er buiten Salesforce gebeurt. Een AI-client stuurt de gegevens die je opvraagt naar zijn eigen aanbieder. Gaat het om persoonsgegevens van klanten, bekijk dan met je functionaris gegevensbescherming of met een jurist welke aanbieder ze verwerkt en of daar een verwerkersovereenkomst voor is. Dat is geen juridisch advies, maar een vraag die je vóór de uitrol hoort te beantwoorden.
 
 ## De Salesforce DX MCP server
 
-De [Salesforce DX MCP server](https://github.com/salesforcecli/mcp) was een open-sourcetool voor ontwikkelaars onder Apache 2.0 die lokaal draaide met `npx @salesforce/mcp`, en bereikte op 2 november 2026 het einde van zijn levensduur. De banner in de repository en de [end-of-life-melding](https://github.com/forcedotcom/mcp/issues/46) van Salesforce zeggen dat hij niet meer wordt onderhouden of ondersteund en dat er geen nieuwe releases meer komen. Op 12 november 2026 waren beide repositories gearchiveerd en droeg het npm-pakket een deprecation-melding. Het pakket blijft installeerbaar, dus een opzet die op versie 0.30.15 is vastgezet blijft draaien, maar niemand herstelt hem als hij stukgaat.
+De [Salesforce DX MCP server](https://github.com/salesforcecli/mcp) was een open-sourcetool voor ontwikkelaars onder Apache 2.0 die lokaal draaide met `npx @salesforce/mcp`, en bereikte op 2 november 2026 het einde van zijn levensduur. De banner in de repository en de [end-of-life-melding](https://github.com/forcedotcom/mcp/issues/46) van Salesforce zeggen dat hij niet meer wordt onderhouden of ondersteund en dat er geen nieuwe releases meer komen. Op 24 december 2026 waren beide repositories gearchiveerd en droeg het npm-pakket een deprecation-melding. Het pakket blijft installeerbaar, dus een opzet die op versie 0.30.15 is vastgezet blijft draaien, maar niemand herstelt hem als hij stukgaat.
 
 De melding verwijst ontwikkelaars naar skills en noemt de [skills- en pluginbibliotheek van Salesforce](https://github.com/forcedotcom/sf-skills) als publieke plek. De README beschrijft de installatie voor Claude Code, Codex, Cursor en andere en waarschuwt dat skills tussen releases kunnen worden hernoemd of verwijderd. Los daarvan laat de gehoste server Metadata Grounding (beta) een AI-client de metadata van een org opzoeken. De DX-server was nooit de route waarlangs een salesmedewerker bij CRM-data komt: dat is het werk van de hierboven beschreven gehoste servers.
 
@@ -189,9 +187,9 @@ De verbinding werkt op twee manieren, zoals de [MCP-documentatie](/docs/mcp) bes
 
 | Vraag | Salesforce Hosted MCP Servers | Customermates MCP |
 | --- | --- | --- |
-| Wie zet het op | Systeembeheerder: serveractivering en External Client App | Elke gebruiker verbindt de eigen client; API-sleutels maken vereist het bijbehorende rolrecht |
-| Edities of pakketten | Enterprise Edition en hoger volgens de [aankondiging van april](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available), ook Starter en Pro Suite volgens het [prijsnieuws van december](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/); in productie met verbruiksafhankelijke facturering ([documentatie](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html)); gecontroleerd op 23 december 2026 | Elk cloudpakket en zelf gehost |
-| Gebruikskosten | Flex Credits; HPI-meting per aanroep aangekondigd, tarief TBA | Geen heffing per aanroep; je AI-client gebruikt je eigen AI-aanbieder |
+| Wie zet het op | Systeembeheerder: serveractivering en registratie van de agents (vóór december 2026: External Client App) | Elke gebruiker verbindt de eigen client; API-sleutels maken vereist het bijbehorende rolrecht |
+| Edities of pakketten | Enterprise Edition en hoger volgens de [aankondiging van april 2026](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available), ook Starter en Pro Suite volgens het [prijsnieuws van 2 december 2026](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/); in productie met verbruiksafhankelijke facturering ([documentatie](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html)); gecontroleerd op 23 december 2026 | Elk cloudpakket en zelf gehost |
+| Gebruikskosten | Nu niet gemeten; later voor persoonlijke agents tot een maandelijks tegoed in de licenties, voor bedrijfsagents $0,01 of $0,10 per actie (gecontroleerd op 24 december 2026) | Geen heffing per aanroep; je AI-client gebruikt je eigen AI-aanbieder |
 | Bereik beheersen | Aparte lees-, schrijf- en verwijderservers; beveiliging op veldniveau | Rolrechten per bron en actie; toolsets beperken via de URL; geen rechten op veldniveau |
 | Eigen tools | Apex, Flows, named queries, API Catalog, prompttemplates | Vaste toolcatalogus; uitbreiden via REST en webhooks |
 | Licentie | Propriëtaire gehoste dienst; de communityrepository van Salesforce bevat documentatie, niet de server | Community Edition (source-available), zelf te hosten |
@@ -208,7 +206,7 @@ Voor een team met veel klantcontact draait MCP om opvolging: met LinkedIn en e-m
 
 <Faq>
 <FaqItem question="Wat is Salesforce MCP?">
-Het is de ondersteuning van Salesforce voor het Model Context Protocol, de open standaard waarmee AI-clients tools in andere systemen kunnen aanroepen. In de praktijk gaat het om de Salesforce Hosted MCP Servers voor CRM-data en MCP-aanbod voor MuleSoft en Heroku. De lokale Salesforce DX MCP server voor ontwikkelaars bereikte op 2 november 2026 het einde van zijn levensduur.
+Het is de ondersteuning van Salesforce voor het Model Context Protocol, de open standaard waarmee AI-clients tools in andere systemen kunnen aanroepen. In de praktijk gaat het om de Salesforce Hosted MCP Servers voor CRM-data, sinds december 2026 met één Salesforce MCP Server voor het hele platform, en MCP-aanbod voor MuleSoft en Heroku. De lokale Salesforce DX MCP server voor ontwikkelaars bereikte op 2 november 2026 het einde van zijn levensduur.
 </FaqItem>
 
 <FaqItem question="Wat kan ik met Salesforce MCP doen?">
@@ -216,7 +214,7 @@ Je laat een AI-client zoals Claude of ChatGPT vragen beantwoorden over je Salesf
 </FaqItem>
 
 <FaqItem question="Kan ik Claude met Salesforce verbinden?">
-Ja. Een beheerder zet een gehoste MCP-server aan en maakt een External Client App. Daarna voeg je de server-URL toe in Claude, log je in met OAuth en stel je een leesvraag over een account dat je goed kent. Salesforce en Claude gebruiken hiervoor dezelfde open standaard, dus je hebt geen eigen koppeling nodig.
+Ja. Een beheerder zet een gehoste MCP-server aan en registreert de agent (vóór december 2026: maakt een External Client App). Daarna voeg je de server-URL toe in Claude, log je in met OAuth en stel je een leesvraag over een account dat je goed kent. Salesforce en Claude gebruiken hiervoor dezelfde open standaard, dus je hebt geen eigen koppeling nodig.
 </FaqItem>
 
 <FaqItem question="Is Salesforce MCP veilig?">
@@ -224,11 +222,11 @@ Het gebruikt het rechtenmodel dat je al hebt: objectrechten, beveiliging op veld
 </FaqItem>
 
 <FaqItem question="Heeft Salesforce een eigen MCP-server?">
-Ja. Salesforce draait de Hosted MCP Servers zelf, sinds 29 april 2026 algemeen beschikbaar. De open-source DX MCP-server, een lokale ontwikkelaarstool, is op 2 november 2026 beëindigd. Er bestaan ook Salesforce MCP-servers van derden, maar je hebt er geen nodig om Claude of ChatGPT met Salesforce te verbinden.
+Ja. Salesforce draait de Hosted MCP Servers zelf, sinds 29 april 2026 algemeen beschikbaar, en sinds december 2026 één Salesforce MCP Server voor het hele platform. De open-source DX MCP-server, een lokale ontwikkelaarstool, is op 2 november 2026 beëindigd. Er bestaan ook Salesforce MCP-servers van derden, maar je hebt er geen nodig om Claude of ChatGPT met Salesforce te verbinden.
 </FaqItem>
 
 <FaqItem question="Is Salesforce MCP gratis?">
-Niet betrouwbaar. De gehoste servers zijn bedoeld voor klanten met Flex Credits, en Salesforce heeft meting per aanroep voor geregistreerde agents aangekondigd. Per 12 november 2026 staat het tarief als TBA vermeld en wordt er nog niet gemeten; sandboxes, scratch orgs en Developer Edition-orgs zijn van die meting uitgezonderd. De inmiddels stopgezette DX MCP-server was gratis open-sourcesoftware.
+Voorlopig wel. Salesforce meet en factureert het gebruik door agents nu niet en belooft een schriftelijke aankondiging van minstens 30 dagen voordat dat verandert. Daarna zitten persoonlijke agents tot een maandelijks tegoed per gebruiker in de licenties en kosten bedrijfsagents $0,01 of $0,10 per actie in Flex Credits. Sandboxes, scratch orgs en Developer Edition-orgs blijven gratis. De inmiddels stopgezette DX MCP-server was gratis open-sourcesoftware.
 </FaqItem>
 
 <FaqItem question="Wordt de Salesforce DX MCP server nog ondersteund?">
@@ -236,11 +234,11 @@ Nee. Volgens de melding van Salesforce bereikte hij op 2 november 2026 het einde
 </FaqItem>
 
 <FaqItem question="Hoe zet ik Salesforce MCP aan?">
-Een systeembeheerder zet in Setup onder API Catalog, dan MCP Servers, een server aan, maakt een External Client App met de scopes mcp_api en refresh_token en op JWT gebaseerde toegangstokens en voegt de callback-URL van de client toe. Daarna voegen gebruikers de server-URL als aangepaste connector toe in hun AI-client en loggen ze in met OAuth.
+Een systeembeheerder zet in Setup onder API Catalog, dan MCP Servers, een server aan en registreert de AI-client als agent in de Headless Toolkit App, met de callback-URL van de client en een scope. Daarna voegen gebruikers de server-URL als aangepaste connector toe in hun AI-client en loggen ze in met OAuth. Sinds 8 december 2026 vervangt de registratie van de agent het aanmaken van de External Client App; persoonlijke agents die al in gebruik zijn, hebben tot 8 maart 2027 de tijd.
 </FaqItem>
 
 <FaqItem question="Welke Salesforce-edities ondersteunen gehoste MCP-servers?">
-De [aankondiging van april](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available) noemde elke org met Enterprise Edition of hoger. Volgens het [prijsnieuws van december](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) kunnen gebruikers van de edities Starter, Pro Suite, Enterprise, Unlimited, Core, Advanced en Max hun account aan persoonlijke agents koppelen, en volgens de [documentatie](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html) heeft een productie-org verbruiksafhankelijke facturering nodig om de Salesforce MCP Server te activeren (gecontroleerd op 23 december 2026). De communitywiki voegt toe dat Developer Edition-orgs de gehoste servers ook kunnen gebruiken. Sommige afzonderlijke servers, zoals Headless 360, Metadata Grounding en CRM Analytics, staan nog als beta aangemerkt.
+De [aankondiging van april 2026](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available) noemde elke org met Enterprise Edition of hoger. Volgens het [prijsnieuws van 2 december 2026](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) kunnen gebruikers van de edities Starter, Pro Suite, Enterprise, Unlimited, Core, Advanced en Max hun account aan persoonlijke agents koppelen, en volgens de [documentatie](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html) heeft een productie-org verbruiksafhankelijke facturering nodig om de Salesforce MCP Server te activeren (gecontroleerd op 23 december 2026). De communitywiki voegt toe dat Developer Edition-orgs de gehoste servers ook kunnen gebruiken. Sommige afzonderlijke servers, zoals Metadata Grounding en CRM Analytics, stonden op 12 november 2026 nog als beta aangemerkt.
 </FaqItem>
 
 <FaqItem question="Houdt Salesforce MCP rekening met gebruikersrechten?">
@@ -248,4 +246,4 @@ Ja. Elke aanroep draait onder de ingelogde gebruiker, dus objectrechten, beveili
 </FaqItem>
 </Faq>
 
-Gegevens over Salesforce, MuleSoft en Heroku gecontroleerd op 12 november 2026 aan de hand van het [overzicht van de gehoste MCP-servers](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html), de [referentie van de standaardservers](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/servers-reference.html), [Understand AIforce Impact](https://help.salesforce.com/s/articleView?language=en_US&id=005360285&type=1), de [Flex Credits-tariefkaart van 3 november 2026](https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/agentforce/Flex-Credits-Rate-Card-11.3.2026.pdf), de [communityrepository van de gehoste MCP-servers](https://github.com/forcedotcom/mcp-hosted) met de wiki, de [Salesforce DX MCP-repository](https://github.com/salesforcecli/mcp) met de [end-of-life-melding](https://github.com/forcedotcom/mcp/issues/46), de [skills-bibliotheek van Salesforce](https://github.com/forcedotcom/sf-skills), de [documentatie van de MuleSoft MCP Connector](https://docs.mulesoft.com/mcp-connector/latest/) en de [Heroku MCP-repository](https://github.com/heroku/heroku-mcp-server).
+Gegevens over Salesforce, MuleSoft en Heroku gecontroleerd op 12 november 2026 aan de hand van het [overzicht van de gehoste MCP-servers](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html), de [referentie van de standaardservers](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/servers-reference.html) en [Understand AIforce Impact](https://help.salesforce.com/s/articleView?language=en_US&id=005360285&type=1), en op 24 december 2026 aan de hand van het [prijsnieuws van 2 december 2026](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/), de [Flex Credits-tariefkaart van 30 november 2026](https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/agentforce/Flex-Credits-Rate-Card-11.3.2026.pdf), de [communityrepository van de gehoste MCP-servers](https://github.com/forcedotcom/mcp-hosted) met de wiki, de [Salesforce DX MCP-repository](https://github.com/salesforcecli/mcp) met de [end-of-life-melding](https://github.com/forcedotcom/mcp/issues/46), de [skills-bibliotheek van Salesforce](https://github.com/forcedotcom/sf-skills), de [documentatie van de MuleSoft MCP Connector](https://docs.mulesoft.com/mcp-connector/latest/) en de [Heroku MCP-repository](https://github.com/heroku/heroku-mcp-server).
