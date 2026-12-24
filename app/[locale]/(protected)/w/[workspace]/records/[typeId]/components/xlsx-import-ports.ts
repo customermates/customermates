@@ -81,14 +81,14 @@ export function xlsxImportPorts(fallbackMessage: string, interruptedMessage: str
         try {
           const result = await importRecordsAction(input);
           if (result.ok) return { ok: true, data: result.data };
-          if (!interrupted || !result.retryable) {
+          if (!interrupted || !(result.retryable || result.code === "recordTransactionEnded")) {
             return {
               ok: false,
               message: firstErrorMessage(result.error) ?? fallbackMessage,
               fatal: notifyIfWorkspaceChanged(result) || FATAL_CODES.has(result.code ?? ""),
             };
           }
-          pause = busyPauses.shift();
+          pause = (result.retryable ? busyPauses : repeatPauses).shift();
         } catch (error) {
           interrupted ||= isClientTransportError(error);
           if (notifyIfWorkspaceChanged(error) || !interrupted) break;

@@ -73,12 +73,38 @@ describe("spreadsheet import over an unsteady connection", () => {
     const busy = { ok: false, code: "serviceBusy", retryable: true, error: { errors: ["The server is busy."] } };
 
     it("waits as long as a batch may run and takes the result the server has kept", async () => {
-      actions.importRecordsAction.mockRejectedValueOnce(new TypeError("Failed to fetch"));
-      for (let answer = 0; answer < 8; answer += 1) actions.importRecordsAction.mockResolvedValueOnce(busy);
-      actions.importRecordsAction.mockResolvedValueOnce({ ok: true, data: stored });
+      const lockWait = 5_000;
+      const longestBatch = 120_000;
+      const start = Date.now();
+      actions.importRecordsAction
+        .mockRejectedValueOnce(new TypeError("Failed to fetch"))
+        .mockImplementation(
+          () =>
+            new Promise((resolve) =>
+              setTimeout(
+                () => resolve(Date.now() - start < longestBatch ? busy : { ok: true, data: stored }),
+                lockWait,
+              ),
+            ),
+        );
 
       expect(await importRecords()).toEqual({ ok: true, data: stored });
-      expect(actions.importRecordsAction.mock.calls).toEqual(Array(10).fill([input]));
+      expect(Date.now() - start).toBeGreaterThanOrEqual(longestBatch);
+      expect(new Set(actions.importRecordsAction.mock.calls.map(([batch]) => batch))).toEqual(new Set([input]));
+    });
+
+    it("asks again when the server could not begin the repeated batch", async () => {
+      const notBegun = { ok: false, code: "recordTransactionEnded", error: { errors: ["Nothing was saved."] } };
+      actions.importRecordsAction
+        .mockRejectedValueOnce(new TypeError("Failed to fetch"))
+        .mockResolvedValueOnce(notBegun)
+        .mockResolvedValueOnce({ ok: true, data: stored });
+      expect(await importRecords()).toEqual({ ok: true, data: stored });
+
+      actions.importRecordsAction.mockReset();
+      actions.importRecordsAction.mockRejectedValueOnce(new TypeError("Failed to fetch")).mockResolvedValue(notBegun);
+      expect(await importRecords()).toEqual({ ok: false, message: "Interrupted", fatal: true });
+      expect(actions.importRecordsAction).toHaveBeenCalledTimes(4);
     });
 
     it("says that the batch may be stored when the server stays busy", async () => {
