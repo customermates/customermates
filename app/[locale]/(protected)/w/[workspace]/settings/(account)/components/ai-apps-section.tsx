@@ -1,6 +1,5 @@
 "use client";
 
-import type { AiConnectionProvider } from "@/components/ai-connection/ai-connection.store";
 import type { ConnectedApp } from "@/features/connected-apps/connected-app.schema";
 
 import { observer } from "mobx-react-lite";
@@ -52,11 +51,6 @@ export const AiAppsSection = observer(() => {
       successKey: "ConnectedApps.toastDisconnected",
       onConfirm: () => store.disconnect(app.id),
     });
-  }
-
-  function connect(provider?: AiConnectionProvider) {
-    apiKeyModalStore.add();
-    if (provider) apiKeyModalStore.aiConnectionStore.selectProvider(provider);
   }
 
   return (
@@ -120,7 +114,7 @@ export const AiAppsSection = observer(() => {
                           data-connect-ai-app={provider}
                           size="icon-sm"
                           variant="secondary"
-                          onClick={() => connect(provider)}
+                          onClick={() => apiKeyModalStore.connectApp(provider)}
                         >
                           <AiClientLogo className="size-4" provider={provider === "openai" ? "chatgpt" : provider} />
                         </Button>
@@ -138,7 +132,7 @@ export const AiAppsSection = observer(() => {
             hint={t("Connections.apps.connectHint")}
             id="connections-ai-apps-connect"
             label={t("Connections.apps.connect")}
-            onClick={() => connect()}
+            onClick={() => apiKeyModalStore.connectApp()}
           />
         </SettingsPanelAddRow>
       ) : null}

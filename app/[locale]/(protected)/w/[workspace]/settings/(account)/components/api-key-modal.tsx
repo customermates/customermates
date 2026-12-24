@@ -103,9 +103,10 @@ export const ApiKeyModal = observer(() => {
   const t = useTranslations();
   const { apiKeyModalStore, apiKeysStore } = useRootStore();
   const intlStore = useHydratedIntlStore();
-  const { aiConnectionStore, createdKey, creationPath, isLoading, close, mode, viewingKey } = apiKeyModalStore;
+  const { aiConnectionStore, createdKey, creationPath, isLoading, close, mode, purpose, viewingKey } = apiKeyModalStore;
   const { showDeleteConfirmation } = useDeleteConfirmation();
 
+  const connectsApp = purpose === "app";
   const isView = mode === "view" && viewingKey !== null;
   const isPlain = mode === "create" && creationPath === "plain";
   const isWizard = mode === "create" && creationPath === "wizard";
@@ -121,9 +122,10 @@ export const ApiKeyModal = observer(() => {
     previousCreationPath.current = creationPath;
   }, [creationPath]);
 
+  const optionsTitle = connectsApp ? t("Connections.apps.connect") : t("ApiKeyModal.newTitle");
   const wizardTitle =
     aiConnectionStore.route.screen === "providers"
-      ? t("ApiKeyModal.newTitle")
+      ? optionsTitle
       : aiConnectionStore.route.screen === "claude"
         ? t("OnboardingWizard.ai.screen.claude.title")
         : aiConnectionStore.route.screen === "openai"
@@ -140,34 +142,40 @@ export const ApiKeyModal = observer(() => {
       ? t("ApiKeyModal.newTitle")
       : wizardTitle;
 
-  const providerIntro = (
+  const standardOption = (
+    <Button
+      ref={standardOptionRef}
+      className="h-auto w-full justify-start gap-3 whitespace-normal rounded-xl p-4 text-left"
+      data-api-key-option="plain"
+      id="api-key-option-standard"
+      type="button"
+      variant="secondary"
+      onClick={apiKeyModalStore.choosePlain}
+    >
+      <span
+        aria-hidden
+        className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground"
+      >
+        <KeyRound className="size-5" />
+      </span>
+
+      <span className="flex min-w-0 flex-1 flex-col gap-1">
+        <span className="text-sm font-medium">{t("ApiKeyModal.standardTitle")}</span>
+
+        <span className="text-xs font-normal text-muted-foreground">{t("ApiKeyModal.standardDescription")}</span>
+      </span>
+
+      <ArrowRight aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+    </Button>
+  );
+
+  const providerIntro = connectsApp ? (
+    <p className="text-sm text-muted-foreground">{t("ApiKeyModal.quickDescription")}</p>
+  ) : (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-muted-foreground">{t("ApiKeyModal.addDescription")}</p>
 
-      <Button
-        ref={standardOptionRef}
-        className="h-auto w-full justify-start gap-3 whitespace-normal rounded-xl p-4 text-left"
-        data-api-key-option="plain"
-        id="api-key-option-standard"
-        type="button"
-        variant="secondary"
-        onClick={apiKeyModalStore.choosePlain}
-      >
-        <span
-          aria-hidden
-          className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground"
-        >
-          <KeyRound className="size-5" />
-        </span>
-
-        <span className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="text-sm font-medium">{t("ApiKeyModal.standardTitle")}</span>
-
-          <span className="text-xs font-normal text-muted-foreground">{t("ApiKeyModal.standardDescription")}</span>
-        </span>
-
-        <ArrowRight aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-      </Button>
+      {standardOption}
 
       <div className="flex flex-col gap-1">
         <h3 className="text-sm font-medium">{t("ApiKeyModal.quickTitle")}</h3>
@@ -265,6 +273,7 @@ export const ApiKeyModal = observer(() => {
               </>
             ) : isWizard ? (
               <AiConnectionFlow
+                afterProviders={connectsApp ? standardOption : null}
                 backLabel={t("ApiKeyModal.backToOptions")}
                 beforeProviders={providerIntro}
                 store={aiConnectionStore}
