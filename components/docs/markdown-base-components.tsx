@@ -1,7 +1,6 @@
 import type { MDXComponents } from "mdx/types";
 import type { ComponentProps } from "react";
 
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AppLink } from "@/components/shared/app-link";
 import { MarketingTableFrame } from "@/components/marketing/marketing-table-frame";
 import { DocsCodeBlock } from "./docs-code-block";
@@ -74,9 +73,9 @@ export const markdownBaseComponents: Pick<
     </AppLink>
   ),
   blockquote: ({ className, children }) => (
-    <Alert className={className}>
-      <AlertDescription>{children}</AlertDescription>
-    </Alert>
+    <div className={cn("rounded-lg border bg-card px-4 py-3 text-sm", className)}>
+      <div className="grid justify-items-start gap-1 text-muted-foreground [&_p]:leading-relaxed">{children}</div>
+    </div>
   ),
   code: ({ className, children, ...props }) => (
     <code className={cn("markdown-code", className)} {...props}>
