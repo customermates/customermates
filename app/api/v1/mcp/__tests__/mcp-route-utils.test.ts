@@ -386,6 +386,7 @@ describe("public MCP execution boundary", () => {
       calls: [{ name: "query_crm_records", workspace: "acme" }],
       promptWorkspace: null,
       methods: ["tools/call"],
+      invalidJson: false,
     });
     expect(
       await readMcpToolCall(post([call(2, "list_workspaces", {}), call(3, "read_crm_record", { workspace: 7 })])),

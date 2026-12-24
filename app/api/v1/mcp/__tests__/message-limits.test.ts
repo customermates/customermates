@@ -172,6 +172,21 @@ describe("several messages in one signed-in request", () => {
     expect(ran).not.toHaveBeenCalled();
     expect(state.counted.size).toBe(0);
   });
+
+  it.each([
+    ["the shared address", undefined],
+    ["a workspace's own address", WORKSPACE_ID],
+  ])("answers a body that is not JSON at %s with a parse error", async (_label, workspaceId) => {
+    const send = sender(signedIn, workspaceId);
+
+    for (const body of ["{", "", "not json"]) {
+      const refused = await send(body);
+      expect(refused.status).toBe(400);
+      expect(refused.headers.get("content-type")).toBe("application/json");
+      expect(await refused.json()).toMatchObject({ jsonrpc: "2.0", id: null, error: { code: -32700 } });
+    }
+    expect(state.counted.size).toBe(0);
+  });
 });
 
 describe("several messages in one request without a credential", () => {

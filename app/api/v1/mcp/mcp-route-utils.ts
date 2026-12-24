@@ -387,6 +387,7 @@ type McpToolCallInfo = {
   calls: McpToolCallTarget[];
   promptWorkspace: string | null;
   methods: string[];
+  invalidJson: boolean;
 };
 
 function toolCallTarget(call: McpRpcCall): McpToolCallTarget {
@@ -448,7 +449,16 @@ function tooManyMessages(limit: number) {
 
 export async function readMcpToolCall(request: Request): Promise<McpToolCallInfo> {
   const messages = await readRpcMessages(request);
-  if (!messages) return { toolCall: false, singleToolCallId: null, calls: [], promptWorkspace: null, methods: [] };
+  if (!messages) {
+    return {
+      toolCall: false,
+      singleToolCallId: null,
+      calls: [],
+      promptWorkspace: null,
+      methods: [],
+      invalidJson: request.method === "POST",
+    };
+  }
   const calls = messages.filter(isRpcCall);
   const toolCalls = calls.filter((call) => call.method === "tools/call");
   const only = calls.length === 1 ? toolCalls[0] : undefined;
@@ -462,7 +472,13 @@ export async function readMcpToolCall(request: Request): Promise<McpToolCallInfo
     methods: messages.map((message) =>
       isRpcCall(message) && typeof message.method === "string" ? message.method : "",
     ),
+    invalidJson: false,
   };
+}
+
+function signedInMessagesRefusal(toolCall: McpToolCallInfo): Response | null {
+  if (toolCall.invalidJson) return rpcRefusal(-32700, "Parse error: Invalid JSON");
+  return toolCall.methods.length > MESSAGES_PER_REQUEST ? tooManyMessages(MESSAGES_PER_REQUEST) : null;
 }
 
 const RATE_LIMIT_HEADERS = (error: ApiRateLimitExceededError) => ({
@@ -810,7 +826,8 @@ export function createMcpRoute(
         return messages > 0 ? anonymousDiscovery(request, messages) : unauthorizedChallenge(resourceMetadataUrl);
       }
       const toolCall = await readMcpToolCall(request);
-      if (toolCall.methods.length > MESSAGES_PER_REQUEST) return tooManyMessages(MESSAGES_PER_REQUEST);
+      const refused = signedInMessagesRefusal(toolCall);
+      if (refused) return refused;
       const account = await accountScope(request, toolCall, resourceMetadataUrl);
       if ("refusal" in account) return account.refusal;
       if (!account.agentJobKey) return serve(request, workspaceId, resourceMetadataUrl, toolCall, account.scope);
@@ -824,7 +841,8 @@ export function createMcpRoute(
     const credential = await workspaceCredential(request, workspaceId, resourceMetadataUrl);
     if (credential.refusal) return credential.refusal;
     const toolCall = await readMcpToolCall(request);
-    if (toolCall.methods.length > MESSAGES_PER_REQUEST) return tooManyMessages(MESSAGES_PER_REQUEST);
+    const refused = signedInMessagesRefusal(toolCall);
+    if (refused) return refused;
     const locked = await lockedWorkspaceRefusal(workspaceId, toolCall);
     if (locked) return locked;
     const limited = accountToolsRefusal(credential.email, toolCall);
