@@ -9,7 +9,7 @@ import { cn } from "@/core/utils/cn";
 
 export const LIVE_DEMO_PATIENCE_MS = 4_000;
 
-type Props = Omit<ComponentProps<"iframe">, "onLoad" | "ref" | "referrerPolicy" | "sandbox"> & {
+type Props = Omit<ComponentProps<"iframe">, "inert" | "onLoad" | "ref" | "referrerPolicy" | "sandbox"> & {
   ready: boolean;
   shown: boolean;
   title: string;
@@ -57,6 +57,7 @@ export function LiveDemoFrame({ className, ready, shown, title, onReady, ...prop
         shown ? "opacity-100" : "pointer-events-none opacity-0",
         className,
       )}
+      inert={!shown}
       referrerPolicy="strict-origin-when-cross-origin"
       sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
       title={title}

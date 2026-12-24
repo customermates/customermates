@@ -101,6 +101,12 @@ describe("LiveDemoFrame", () => {
     expect(shown.classList).not.toContain("pointer-events-none");
   });
 
+  it("takes the keyboard only once the demo is shown", () => {
+    expect(render().hasAttribute("inert")).toBe(true);
+    expect(render(true, false).hasAttribute("inert")).toBe(true);
+    expect(render(true).hasAttribute("inert")).toBe(false);
+  });
+
   it("shows a demo that says nothing once it has been in view for a while after loading", () => {
     const frame = render();
 

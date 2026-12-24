@@ -231,18 +231,38 @@ it("wires tabs to panels, keeps inactive panels inert, and renders a chosen pane
     expect(panels[index].getAttribute("aria-labelledby")).toBe(button.id);
   }
   expect(panels.map((panel) => panel.hasAttribute("inert"))).toEqual([false, true, true, true, true]);
-  expect(panels.map((panel) => panel.tabIndex)).toEqual([0, -1, -1, -1, -1]);
   expect(panels[4].querySelector("img")).toBeNull();
   expect(host.querySelector("[aria-live]")).toBeNull();
 
   act(() => buttons[4].click());
 
   expect(panels.map((panel) => panel.hasAttribute("inert"))).toEqual([true, true, true, true, false]);
-  expect(panels[4].tabIndex).toBe(0);
   expect(panels[4].querySelector("img")?.getAttribute("alt")).toBe("Routines, using demo data");
   expect(panels[4].querySelector("source")?.getAttribute("media")).toBe("(min-width: 40rem)");
   expect(panels[0].querySelector("img")?.getAttribute("loading")).toBe("eager");
   expect(panels[4].querySelector("img")?.getAttribute("loading")).toBe("lazy");
+});
+
+function keyboardStops(host: HTMLElement) {
+  return Array.from(host.querySelectorAll<HTMLElement>("*")).filter(
+    (element) => element.tabIndex >= 0 && !element.closest("[inert]"),
+  );
+}
+
+it("gives the keyboard the demo once it is shown and the chosen tab, but never a picture", () => {
+  vi.useFakeTimers();
+  stubWideViewport(true);
+  const host = render();
+  const [tab] = tabButtons(host);
+  expect(keyboardStops(host)).toEqual([tab]);
+
+  announceReady(activeIframe(host));
+  expect(keyboardStops(host)).toEqual([activeIframe(host), tab]);
+
+  act(() => root?.unmount());
+  document.body.replaceChildren();
+  const selfHosted = render(tabs, false);
+  expect(keyboardStops(selfHosted)).toEqual([tabButtons(selfHosted)[0]]);
 });
 
 it("scrolls only the tab strip to bring the advanced tab into view", () => {
@@ -349,6 +369,7 @@ it("shows every tab as its own live iframe, keeps rotating and preloads the next
   expect(activeIframe(host)?.getAttribute("src")).toBe(
     `https://demo.example/en/w/small-business${DEMO_RECORD_LIST_PATHS.contacts}?agentChat=closed`,
   );
+  announceReady(activeIframe(host));
   expect(activeIframe(host)?.hasAttribute("inert")).toBe(false);
   expect(host.querySelector('iframe[data-homepage-stage-iframe="standby"]')?.hasAttribute("inert")).toBe(true);
 });
