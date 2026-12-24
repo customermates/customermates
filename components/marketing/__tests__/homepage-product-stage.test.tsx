@@ -335,7 +335,7 @@ it("keeps the static captures and never contacts the hosted demo on a self-hoste
   expect(resourceHints.preconnect).not.toHaveBeenCalled();
 });
 
-it("shows every tab as its own live iframe, keeps rotating and preloads the next area", () => {
+it("shows every tab as its own live iframe, keeps rotating and loads the next area once the shown one has loaded", () => {
   vi.useFakeTimers();
   vi.stubGlobal(
     "IntersectionObserver",
@@ -356,13 +356,13 @@ it("shows every tab as its own live iframe, keeps rotating and preloads the next
     inbox?.dispatchEvent(new Event("load"));
   });
   expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("loading");
+  expect(host.querySelector('iframe[data-homepage-stage-iframe="standby"]')?.getAttribute("src")).toBe(
+    `https://demo.example/en/w/small-business${DEMO_RECORD_LIST_PATHS.contacts}?agentChat=closed`,
+  );
   announceReady(inbox);
   expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("ready");
   expect(progress(host)).toBe("running");
   expect(host.querySelectorAll("iframe")).toHaveLength(2);
-  expect(host.querySelector('iframe[data-homepage-stage-iframe="standby"]')?.getAttribute("src")).toBe(
-    `https://demo.example/en/w/small-business${DEMO_RECORD_LIST_PATHS.contacts}?agentChat=closed`,
-  );
 
   advance(PRODUCT_STAGE_INTERVAL_MS);
   expect(selectedLabel(host)).toContain("Customers");
@@ -464,7 +464,7 @@ it("keeps the static captures on a phone-width viewport", () => {
   expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("idle");
 });
 
-it("links the picture to the live demo, but only on screens on which the demo does not open in place", () => {
+it("links the picture to the live demo wherever the demo does not open in place", () => {
   vi.useFakeTimers();
   stubWideViewport(false);
   const host = render();
@@ -473,10 +473,10 @@ it("links the picture to the live demo, but only on screens on which the demo do
   expect(link?.textContent).toBe("Try it live");
   expect(link?.href).toBe("https://demo.example/en/w/small-business/inbox?threadId=latest&agentChat=closed");
   expect(link?.target).toBe("_blank");
-  expect(link?.classList).toContain("lg:hidden");
+  expect([...(link?.classList ?? [])]).toEqual(expect.arrayContaining(["lg:hidden", "lg:noscript:flex"]));
 });
 
-it("drops the live iframes when the viewport narrows to phone width", () => {
+it("returns to the pictures when the window gets narrow, and starts over when it gets wide again", () => {
   vi.useFakeTimers();
   let matches = true;
   const listeners = new Set<() => void>();
@@ -488,17 +488,23 @@ it("drops the live iframes when the viewport narrows to phone width", () => {
     addEventListener: (_type: string, listener: () => void) => listeners.add(listener),
     removeEventListener: (_type: string, listener: () => void) => listeners.delete(listener),
   }));
+  const resize = (wide: boolean) => {
+    matches = wide;
+    act(() => {
+      for (const listener of listeners) listener();
+    });
+  };
   const host = render();
+  announceReady(activeIframe(host));
+  expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("ready");
 
-  expect(activeIframe(host)).not.toBeNull();
-
-  matches = false;
-  act(() => {
-    for (const listener of listeners) listener();
-  });
-
+  resize(false);
   expect(host.querySelector("iframe")).toBeNull();
   expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("idle");
+
+  resize(true);
+  expect(activeIframe(host)?.classList).toContain("opacity-0");
+  expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("loading");
 });
 
 it("opens from a product-demo hash on load and ignores unrelated hashes", () => {

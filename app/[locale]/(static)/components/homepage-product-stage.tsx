@@ -136,6 +136,10 @@ function nextTabIndex(tabs: ProductStageTab[], index: number, phone: boolean) {
   return marketingTabTarget("ArrowRight", index, tabs.length, tabVisibility(tabs, phone)) ?? (index + 1) % tabs.length;
 }
 
+function including(index: number) {
+  return (current: ReadonlySet<number>) => (current.has(index) ? current : new Set([...current, index]));
+}
+
 const STAGE_MAX_TILT_DEG = 12;
 
 const STAGE_MIN_SCALE = 0.94;
@@ -206,6 +210,7 @@ export function HomepageProductStage({
   const liveAllowed = embed && liveViewport;
   const live = liveRequested && liveAllowed;
   const [liveMounted, setLiveMounted] = useState<ReadonlySet<number>>(() => new Set());
+  const [liveLoaded, setLiveLoaded] = useState<ReadonlySet<number>>(() => new Set());
   const [liveShown, setLiveShown] = useState<ReadonlySet<number>>(() => new Set());
   const liveBoxRef = useRef<HTMLDivElement>(null);
   const [liveWidth, setLiveWidth] = useState<number>(LIVE_VIEWPORT.maxWidth);
@@ -224,15 +229,20 @@ export function HomepageProductStage({
   useEffect(() => {
     if (!live) return;
 
-    setLiveMounted((current) => (current.has(activeIndex) ? current : new Set([...current, activeIndex])));
+    return () => {
+      setLiveMounted(new Set());
+      setLiveLoaded(new Set());
+      setLiveShown(new Set());
+    };
+  }, [live]);
+
+  useEffect(() => {
+    if (live) setLiveMounted(including(activeIndex));
   }, [activeIndex, live]);
 
   useEffect(() => {
-    if (!live || !liveShown.has(activeIndex)) return;
-
-    const upcoming = (activeIndex + 1) % tabs.length;
-    setLiveMounted((current) => (current.has(upcoming) ? current : new Set([...current, upcoming])));
-  }, [activeIndex, live, liveShown, tabs.length]);
+    if (live && liveLoaded.has(activeIndex)) setLiveMounted(including((activeIndex + 1) % tabs.length));
+  }, [activeIndex, live, liveLoaded, tabs.length]);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -356,10 +366,6 @@ export function HomepageProductStage({
     return `${demoBaseUrl}${demoWorkspacePath(demoLocale, path)}${path.includes("?") ? "&" : "?"}agentChat=closed`;
   }
 
-  function revealLive(index: number) {
-    setLiveShown((current) => (current.has(index) ? current : new Set([...current, index])));
-  }
-
   function stopOnVisitorFocus(event: FocusEvent<HTMLDivElement>) {
     if (event.target instanceof HTMLIFrameElement && !hovered) return;
 
@@ -439,7 +445,7 @@ export function HomepageProductStage({
                   ) : null}
 
                   {embed && !liveAllowed && index === activeIndex ? (
-                    <LiveDemoLink className="lg:hidden" href={liveSrcFor(tab)} label={liveCopy.prompt} />
+                    <LiveDemoLink embed href={liveSrcFor(tab)} label={liveCopy.prompt} />
                   ) : null}
                 </div>
               ))}
@@ -459,7 +465,8 @@ export function HomepageProductStage({
                       width: liveWidth,
                     }}
                     title={`${liveCopy.prompt}: ${tab.label}`}
-                    onReady={() => revealLive(index)}
+                    onLoad={() => setLiveLoaded(including(index))}
+                    onReady={() => setLiveShown(including(index))}
                   />
                 ) : null,
               )}

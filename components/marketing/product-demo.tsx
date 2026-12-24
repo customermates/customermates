@@ -609,24 +609,20 @@ type LiveDemoProps = {
 export function LiveDemo({ solutionId = DEMO_DEFAULT_SOLUTION_ID, src, title }: LiveDemoProps) {
   const t = useTranslations();
   const uiLocale = appLocaleOrDefault(useLocale());
+  const copy = COPY[contentLocaleOrDefault(uiLocale)];
   const embed = env.APP_MODE !== "self-hosted";
   const liveSrc = localProductDemoSrc(src);
 
   return (
-    <BrowserFrame
-      embed={embed}
-      fallbackMessage={COPY[contentLocaleOrDefault(uiLocale)].fallback}
-      src={liveSrc}
-      title={title}
-    >
+    <BrowserFrame embed={embed} fallbackMessage={copy.fallback} src={liveSrc} title={title}>
       <SolutionStageImage
-        alt={title}
+        alt={copy.titles["/dashboard"]}
         name={SOLUTION_STAGE_MAIN_CAPTURE_TAB}
         sizes="(min-width: 80rem) 72rem, 100vw"
         {...dashboardPosters(solutionId, uiLocale)}
       />
 
-      <LiveDemoLink className={embed ? "lg:hidden" : undefined} href={liveSrc} label={t("SolutionStage.livePrompt")} />
+      <LiveDemoLink embed={embed} href={liveSrc} label={t("SolutionStage.livePrompt")} />
     </BrowserFrame>
   );
 }
