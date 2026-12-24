@@ -1,10 +1,13 @@
 "use client";
 
+import { useId } from "react";
 import { useTranslations } from "next-intl";
 
 import type { AutomationBuilderModel } from "./automation-builder-model";
 import type { DraftCondition, DraftConditionOperator, DraftUnavailableKind } from "./automation-draft";
 
+import { fieldErrorId } from "@/components/forms/field-ids";
+import { FormFieldError } from "@/components/forms/form-field-error";
 import { Input } from "@/components/ui/input";
 
 import { conditionOperatorsFor, fieldOfList, listOf } from "./automation-draft";
@@ -27,12 +30,20 @@ function operatorLabel(t: ReturnType<typeof useTranslations>, operator: DraftCon
 
 export function AutomationConditionFields({ condition, typeId, model, flagged, unavailable, onChange }: Props) {
   const t = useTranslations();
+  const errorId = fieldErrorId(useId());
   const choose = t("AutomationRules.builder.choose");
+
+  const name = t("Automations.palette.groups.condition");
 
   if (condition.kept) {
     return (
-      <div className="flex flex-col gap-3">
-        <UnavailableNote what={unavailable} />
+      <div
+        aria-describedby={unavailable ? errorId : undefined}
+        aria-label={name}
+        className="flex flex-col gap-3"
+        role="group"
+      >
+        <UnavailableNote id={errorId} what={unavailable} />
 
         <p className="text-sm text-muted-foreground" data-automation-kept="condition">
           {t("AutomationRules.builder.keptCondition")}
@@ -55,8 +66,13 @@ export function AutomationConditionFields({ condition, typeId, model, flagged, u
   };
 
   return (
-    <div className="flex flex-col gap-3">
-      <UnavailableNote what={unavailable} />
+    <div
+      aria-describedby={flagged || unavailable ? errorId : undefined}
+      aria-label={name}
+      className="flex flex-col gap-3"
+      role="group"
+    >
+      <UnavailableNote id={errorId} what={unavailable} />
 
       <FieldRow>
         <Labeled label={t("AutomationRules.builder.field")}>
@@ -113,7 +129,7 @@ export function AutomationConditionFields({ condition, typeId, model, flagged, u
       )}
 
       {flagged && !unavailable && (
-        <p className="text-xs text-destructive">{t("AutomationRules.builder.fixConditions")}</p>
+        <FormFieldError id={errorId}>{t("AutomationRules.builder.fixConditions")}</FormFieldError>
       )}
     </div>
   );

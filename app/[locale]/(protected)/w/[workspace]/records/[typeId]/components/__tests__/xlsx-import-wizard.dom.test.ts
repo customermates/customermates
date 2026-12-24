@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { IntlStore } from "@/core/stores/intl.store";
 import { fields, labels, model, PROJECT } from "@/features/data-transfer/import/xlsx/__tests__/xlsx-fixture";
+import { reasonsOfInvalidControls } from "@/tests/helpers/invalid-controls";
 
 const harness = vi.hoisted(() => ({ intlStore: null as unknown }));
 
@@ -21,7 +22,7 @@ import { XlsxImportWizardStore } from "../xlsx-import-wizard.store";
 let container: HTMLDivElement;
 let root: Root;
 
-async function preview(locale: AppLocale, rows: string[]) {
+async function mapping(locale: AppLocale, rows: string[]) {
   const intlStore = new IntlStore({ userStore: { user: null }, localeStore: { locale } } as never);
   intlStore.markClientHydrated();
   harness.intlStore = intlStore;
@@ -32,6 +33,11 @@ async function preview(locale: AppLocale, rows: string[]) {
   expect(store.mapping).toEqual(
     [fields.name, fields.budget, fields.start, fields.active, fields.notes].map(({ id }) => `field:${id}`),
   );
+  return store;
+}
+
+async function preview(locale: AppLocale, rows: string[]) {
+  const store = await mapping(locale, rows);
   await store.advance(String);
   act(() => root.render(createElement(XlsxImportWizard, { store })));
   return [...container.querySelectorAll("tbody tr")].map((row) =>
@@ -49,6 +55,23 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root.unmount());
   container.remove();
+});
+
+describe("the columns of a spreadsheet import", () => {
+  it("says at both columns that go to the same field what is wrong", async () => {
+    const store = await mapping("en", ["Atlas;12.500;03/04/2026;yes;Hello"]);
+    act(() => root.render(createElement(XlsxImportWizard, { store })));
+    expect(reasonsOfInvalidControls(container)).toEqual([]);
+
+    act(() => store.setTarget(4, `field:${fields.name.id}`));
+
+    const duplicate = "DataTransfer.xlsxImport.duplicate";
+    expect([...container.querySelectorAll('[aria-invalid="true"]')].map(({ id }) => id)).toEqual([
+      "xlsx-import-target-0",
+      "xlsx-import-target-4",
+    ]);
+    expect(reasonsOfInvalidControls(container)).toEqual([duplicate, duplicate]);
+  });
 });
 
 describe("spreadsheet import preview", () => {

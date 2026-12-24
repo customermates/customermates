@@ -4,8 +4,10 @@ import type { Editor } from "@tiptap/react";
 
 import { Check, Link, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useContext, useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useId, useRef, useState } from "react";
 
+import { fieldDescribedBy } from "@/components/forms/field-ids";
+import { FormFieldNotes } from "@/components/forms/form-field-notes";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -24,17 +26,21 @@ type Props = {
 export function LinkPopover({ editor, open, onOpenChange, normalizeUrl, disabled = false }: Props) {
   const t = useTranslations();
   const [url, setUrl] = useState("");
+  const [isFinished, setIsFinished] = useState(false);
   const LinkPicker = useContext(EditorLinkPickerContext);
   const urlInputRef = useRef<HTMLInputElement>(null);
 
   const isActive = editor.isActive("link");
   const normalizedUrl = url.trim() ? (normalizeUrl?.(url) ?? (normalizeUrl ? null : url.trim())) : "";
   const canSet = normalizedUrl !== null && normalizedUrl !== "";
+  const urlId = useId();
+  const error = isFinished && normalizedUrl === null ? t("Common.errors.invalidUrl") : undefined;
 
   useEffect(() => {
     if (open) {
       const previousUrl = (editor.getAttributes("link").href as string) || "";
       setUrl(previousUrl);
+      setIsFinished(false);
     }
   }, [open, editor]);
 
@@ -55,6 +61,7 @@ export function LinkPopover({ editor, open, onOpenChange, normalizeUrl, disabled
   function handleKeyDown(e: React.KeyboardEvent) {
     if (e.key === "Enter") {
       e.preventDefault();
+      setIsFinished(true);
       setLink();
     }
   }
@@ -80,42 +87,52 @@ export function LinkPopover({ editor, open, onOpenChange, normalizeUrl, disabled
         className="w-80 p-2"
         onOpenAutoFocus={() => urlInputRef.current?.focus()}
       >
-        <div className="flex w-full items-center gap-1">
-          <Input
-            ref={urlInputRef}
-            autoFocus
-            aria-invalid={normalizedUrl === null}
-            disabled={disabled}
-            placeholder={t("Editor.urlPlaceholder")}
-            type="url"
-            value={url}
-            onChange={(e) => setUrl(e.target.value)}
-            onKeyDown={handleKeyDown}
-          />
-
-          <Button
-            aria-label={t("Editor.confirm")}
-            disabled={disabled || !canSet}
-            size="icon-sm"
-            type="button"
-            variant="default"
-            onClick={setLink}
-          >
-            <Check />
-          </Button>
-
-          {isActive && (
-            <Button
-              aria-label={t("Editor.removeLink")}
+        <div className="space-y-1.5">
+          <div className="flex w-full items-center gap-1">
+            <Input
+              ref={urlInputRef}
+              autoFocus
+              aria-describedby={fieldDescribedBy(urlId, error)}
+              aria-invalid={Boolean(error)}
               disabled={disabled}
+              id={urlId}
+              placeholder={t("Editor.urlPlaceholder")}
+              type="url"
+              value={url}
+              onBlur={() => setIsFinished(true)}
+              onChange={(e) => {
+                setUrl(e.target.value);
+                setIsFinished(false);
+              }}
+              onKeyDown={handleKeyDown}
+            />
+
+            <Button
+              aria-label={t("Editor.confirm")}
+              disabled={disabled || !canSet}
               size="icon-sm"
               type="button"
-              variant="destructive"
-              onClick={removeLink}
+              variant="default"
+              onClick={setLink}
             >
-              <Trash2 />
+              <Check />
             </Button>
-          )}
+
+            {isActive && (
+              <Button
+                aria-label={t("Editor.removeLink")}
+                disabled={disabled}
+                size="icon-sm"
+                type="button"
+                variant="destructive"
+                onClick={removeLink}
+              >
+                <Trash2 />
+              </Button>
+            )}
+          </div>
+
+          <FormFieldNotes domId={urlId} error={error} />
         </div>
 
         {LinkPicker && open && !disabled && (

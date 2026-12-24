@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { useTranslations } from "next-intl";
 
 import type { AutomationBuilderModel } from "./automation-builder-model";
@@ -11,6 +12,8 @@ import type {
   DraftUnavailableKind,
 } from "./automation-draft";
 
+import { fieldErrorId } from "@/components/forms/field-ids";
+import { FormFieldError } from "@/components/forms/form-field-error";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -67,6 +70,8 @@ function bookingChangeLabel(t: ReturnType<typeof useTranslations>, change: Draft
 
 export function AutomationTriggerEditor({ trigger, model, flagged, unavailable, onChange }: Props) {
   const t = useTranslations();
+  const errorId = fieldErrorId(useId());
+  const wrong = flagged("trigger");
   const choose = t("AutomationRules.builder.choose");
   const recordKind = trigger.kind !== "messageReceived" && trigger.kind !== "other" && trigger.kind !== "schedule";
   const optionalList = triggerListIsOptional(trigger.kind);
@@ -81,10 +86,10 @@ export function AutomationTriggerEditor({ trigger, model, flagged, unavailable, 
 
   return (
     <div className="flex flex-col gap-3">
-      <UnavailableNote what={unavailable} />
+      <UnavailableNote id={errorId} what={unavailable} />
 
       {trigger.kind === "schedule" ? (
-        <AutomationScheduleFields invalid={flagged("trigger")} trigger={trigger} onChange={onChange} />
+        <AutomationScheduleFields errorId={wrong ? errorId : undefined} trigger={trigger} onChange={onChange} />
       ) : trigger.kind === "other" ? (
         <div className="flex flex-col items-start gap-2">
           <p className="text-sm text-muted-foreground" data-automation-kept="trigger">
@@ -209,7 +214,8 @@ export function AutomationTriggerEditor({ trigger, model, flagged, unavailable, 
         <FieldRow>
           <Labeled label={t("AutomationRules.builder.days")}>
             <Input
-              aria-invalid={flagged("trigger") || undefined}
+              aria-describedby={wrong ? errorId : undefined}
+              aria-invalid={wrong || undefined}
               inputMode="numeric"
               value={trigger.days}
               onChange={(event) => onChange({ days: event.target.value })}
@@ -247,9 +253,7 @@ export function AutomationTriggerEditor({ trigger, model, flagged, unavailable, 
         </FieldRow>
       )}
 
-      {flagged("trigger") && !unavailable && (
-        <p className="text-xs text-destructive">{t("AutomationRules.builder.fixTrigger")}</p>
-      )}
+      {wrong && !unavailable && <FormFieldError id={errorId}>{t("AutomationRules.builder.fixTrigger")}</FormFieldError>}
     </div>
   );
 }

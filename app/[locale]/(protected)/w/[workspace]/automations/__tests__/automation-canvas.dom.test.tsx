@@ -13,8 +13,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string) => key,
 }));
+vi.mock("@/i18n/navigation", () => ({ IntlLink: "a" }));
 vi.mock("@/hooks/use-media-query", () => ({
   useIsWiderThan: () => false,
+}));
+vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
+  useHydratedIntlStore: () => ({ formatRelativeTime: String }),
+}));
+vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/agent-job-actions", () => ({
+  getAgentJobAction: vi.fn(),
 }));
 vi.mock("@/components/ui/tooltip", () => ({
   Tooltip: ({ children }: { children: ReactNode }) => <>{children}</>,
@@ -32,10 +39,12 @@ vi.mock("../actions", () => ({
 import { useTranslations } from "next-intl";
 
 import { AutomationCanvas } from "@/components/automations/canvas/automation-canvas";
+import { reasonsOfInvalidControls } from "@/tests/helpers/invalid-controls";
 
 import { toAutomationBuilderModel } from "../components/automation-builder-model";
 import { AutomationBuilderStore } from "../components/automation-builder.store";
 import { ruleCanvasView } from "../components/automation-rule-canvas";
+import { AutomationRulePanel } from "../components/automation-rule-panel";
 
 const DEALS = "11111111-1111-4111-8111-111111111111";
 const NAME = "22222222-2222-4222-8222-111111111111";
@@ -325,5 +334,32 @@ describe("the automation canvas", () => {
     act(() => store.closeRun());
     expect(mark("effect-1")).toBeUndefined();
     expect(add(1)).not.toBeNull();
+  });
+});
+
+describe("the name beside the canvas", () => {
+  it("says in words that it is missing once somebody wants to save", async () => {
+    const store = makeStore();
+    const show = () => {
+      act(() => store.select(null));
+      act(() => root.render(<AutomationRulePanel replayMatched steps={[]} store={store} />));
+    };
+
+    show();
+    expect(reasonsOfInvalidControls(container)).toEqual([]);
+
+    await act(() => store.save());
+    show();
+    expect(container.querySelector("#automation-name")?.getAttribute("aria-invalid")).toBe("true");
+    expect(container.querySelector('[role="alert"]')?.textContent).toBe("Common.errors.mustNotBeBlank");
+    expect(reasonsOfInvalidControls(container)).toEqual(["Common.errors.mustNotBeBlank"]);
+
+    act(() => store.setName(" "));
+    expect(reasonsOfInvalidControls(container)).toEqual(["Common.errors.mustNotBeBlank"]);
+
+    act(() => store.setName("Welcome"));
+    expect(reasonsOfInvalidControls(container)).toEqual([]);
+    expect(container.querySelector('[role="alert"]')).toBeNull();
+    expect(store.invalid).not.toContain("name");
   });
 });

@@ -34,7 +34,7 @@ const shown = (overrides: Partial<Field>, error?: "required") =>
       onChange: vi.fn(),
     }),
   );
-const invalidParts = (html: string) => html.match(/aria-invalid="true"/gu)?.length ?? 0;
+const invalidParts = (html: string) => html.match(/<[a-z]+[^>]*aria-invalid="true"[^>]*>/gu) ?? [];
 
 describe("an answer of a public form that is missing", () => {
   it.each([
@@ -46,9 +46,9 @@ describe("an answer of a public form that is missing", () => {
   ])("is marked and said in words: %s", (_name, overrides, parts) => {
     const html = shown(overrides, "required");
 
-    expect(invalidParts(html)).toBe(parts);
-    expect(html).toContain('aria-describedby="public-form-field-topic-error"');
-    expect(html).toContain("PublicForm.errors.required");
-    expect(invalidParts(shown(overrides))).toBe(0);
+    expect(invalidParts(html)).toHaveLength(parts);
+    for (const part of invalidParts(html)) expect(part).toContain('aria-describedby="public-form-field-topic-error"');
+    expect(html).toContain('id="public-form-field-topic-error" role="alert">PublicForm.errors.required</p>');
+    expect(invalidParts(shown(overrides))).toHaveLength(0);
   });
 });

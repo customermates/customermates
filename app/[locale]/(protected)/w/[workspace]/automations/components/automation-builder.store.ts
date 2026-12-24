@@ -446,6 +446,7 @@ export class AutomationBuilderStore extends BaseModalStore<AutomationDraft> {
 
   setName = (name: string) => {
     this.form.name = name;
+    if (name.trim()) this.invalid = this.invalid.filter((issue) => issue !== "name");
   };
 
   setEnabled = (enabled: boolean) => {

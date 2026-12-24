@@ -14,6 +14,8 @@ import { EMPTY_CONTACT_FORM, hasFieldError, isContactFormDirty, toContactInquiry
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
+import { fieldDescribedBy } from "@/components/forms/field-ids";
+import { FormFieldNotes } from "@/components/forms/form-field-notes";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -43,19 +45,6 @@ function FieldLabel({ children, field, invalid, required }: FieldLabelProps) {
 
       {required ? <span className="text-destructive"> *</span> : null}
     </Label>
-  );
-}
-
-type FieldErrorProps = {
-  field: ContactFormField;
-  message: string;
-};
-
-function FieldError({ field, message }: FieldErrorProps) {
-  return (
-    <p className="text-xs text-destructive" id={`${field}-error`} role="alert">
-      {message}
-    </p>
   );
 }
 
@@ -115,12 +104,18 @@ export function ContactForm() {
   }
 
   const invalid = (field: ContactFormField) => hasFieldError(errors, field);
-  const privacyInvalid = invalid("privacyAcknowledged");
-  const describedBy = (field: ContactFormField) => (invalid(field) ? `${field}-error` : undefined);
-  const messageError =
-    form.message.trim().length >= 10
-      ? t("ContactPage.form.errors.messageTooLong")
-      : t("ContactPage.form.errors.messageTooShort");
+  const errorTexts: Record<ContactFormField, string> = {
+    name: t("ContactPage.form.errors.name"),
+    email: t("ContactPage.form.errors.email"),
+    company: t("ContactPage.form.errors.company"),
+    message:
+      form.message.trim().length >= 10
+        ? t("ContactPage.form.errors.messageTooLong")
+        : t("ContactPage.form.errors.messageTooShort"),
+    privacyAcknowledged: t("ContactPage.form.privacyAcknowledgementRequired"),
+  };
+  const errorOf = (field: ContactFormField) => (invalid(field) ? errorTexts[field] : undefined);
+  const describedBy = (field: ContactFormField) => fieldDescribedBy(field, errorOf(field));
 
   return (
     <>
@@ -190,7 +185,7 @@ export function ContactForm() {
                     onChange={(event) => change("name", event.target.value)}
                   />
 
-                  {invalid("name") ? <FieldError field="name" message={t("ContactPage.form.errors.name")} /> : null}
+                  <FormFieldNotes domId="name" error={errorOf("name")} />
                 </div>
 
                 <div className="space-y-1.5">
@@ -210,7 +205,7 @@ export function ContactForm() {
                     onChange={(event) => change("email", event.target.value)}
                   />
 
-                  {invalid("email") ? <FieldError field="email" message={t("ContactPage.form.errors.email")} /> : null}
+                  <FormFieldNotes domId="email" error={errorOf("email")} />
                 </div>
               </div>
 
@@ -229,9 +224,7 @@ export function ContactForm() {
                   onChange={(event) => change("company", event.target.value)}
                 />
 
-                {invalid("company") ? (
-                  <FieldError field="company" message={t("ContactPage.form.errors.company")} />
-                ) : null}
+                <FormFieldNotes domId="company" error={errorOf("company")} />
               </div>
 
               <div className="space-y-1.5">
@@ -251,22 +244,22 @@ export function ContactForm() {
                   onChange={(event) => change("message", event.target.value)}
                 />
 
-                {invalid("message") ? <FieldError field="message" message={messageError} /> : null}
+                <FormFieldNotes domId="message" error={errorOf("message")} />
               </div>
 
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
                   <Checkbox
                     aria-required
-                    aria-describedby={privacyInvalid ? "privacyAcknowledged-error" : undefined}
-                    aria-invalid={privacyInvalid}
+                    aria-describedby={describedBy("privacyAcknowledged")}
+                    aria-invalid={invalid("privacyAcknowledged")}
                     checked={form.privacyAcknowledged}
                     disabled={isLoading}
                     id="privacyAcknowledged"
                     onCheckedChange={(next) => change("privacyAcknowledged", next === true)}
                   />
 
-                  <FieldLabel field="privacyAcknowledged" invalid={privacyInvalid}>
+                  <FieldLabel field="privacyAcknowledged" invalid={invalid("privacyAcknowledged")}>
                     <span>
                       {t.rich("ContactPage.form.privacyAcknowledgement", {
                         dataPrivacyLink: (chunks) => (
@@ -281,11 +274,7 @@ export function ContactForm() {
                   </FieldLabel>
                 </div>
 
-                {privacyInvalid ? (
-                  <p className="text-xs text-destructive" id="privacyAcknowledged-error" role="alert">
-                    {t("ContactPage.form.privacyAcknowledgementRequired")}
-                  </p>
-                ) : null}
+                <FormFieldNotes domId="privacyAcknowledged" error={errorOf("privacyAcknowledged")} />
               </div>
             </AppCardBody>
 

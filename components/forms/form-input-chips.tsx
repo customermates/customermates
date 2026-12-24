@@ -30,6 +30,7 @@ type SharedProps = {
   disabled?: boolean;
   readOnly?: boolean;
   ariaLabelledBy?: string;
+  error?: string;
   className?: string;
   containerClassName?: string;
 };
@@ -61,6 +62,7 @@ export const FormInputChips = observer(
     disabled,
     readOnly,
     ariaLabelledBy,
+    error,
     className,
     containerClassName,
   }: Props) => {
@@ -80,7 +82,9 @@ export const FormInputChips = observer(
 
     const chipValues = arrayMode ? (Array.isArray(fieldValue) ? fieldValue : []) : splitChipValue(fieldValue);
 
-    const { itemErrors: chipErrors, hasError, message } = useFormFieldItemErrors(id, chipValues.length);
+    const { itemErrors: chipErrors, message: storeMessage } = useFormFieldItemErrors(id, chipValues.length);
+    const message = error ?? storeMessage;
+    const hasError = Boolean(message);
     const describedBy = fieldDescribedBy(domId, message);
 
     function commit(next: string[]) {
@@ -156,7 +160,7 @@ export const FormInputChips = observer(
         <div
           aria-describedby={isReadOnly ? describedBy : undefined}
           aria-disabled={isDisabled || undefined}
-          aria-invalid={hasError}
+          aria-invalid={isReadOnly ? hasError : undefined}
           aria-label={isReadOnly && !resolvedLabel && !ariaLabelledBy ? (placeholder ?? id) : undefined}
           aria-labelledby={isReadOnly ? (ariaLabelledBy ?? (resolvedLabel ? labelId : undefined)) : undefined}
           aria-readonly={isReadOnly && !hasInteractiveChips ? true : undefined}

@@ -12,6 +12,7 @@ import { CircleCheck, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { focusFirstInvalidField } from "@/components/forms/focus-first-invalid-field";
+import { FormFieldError } from "@/components/forms/form-field-error";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { CenteredCardPage } from "@/components/shared/centered-card-page";
 import { Button } from "@/components/ui/button";
@@ -326,9 +327,9 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
                   />
 
                   {errors.email ? (
-                    <p className="text-xs text-destructive" id="public-form-email-error" role="alert">
+                    <FormFieldError id="public-form-email-error">
                       {errors.email === "required" ? t("PublicForm.errors.required") : t("PublicForm.errors.email")}
-                    </p>
+                    </FormFieldError>
                   ) : null}
                 </div>
 
@@ -402,9 +403,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
                 </div>
 
                 {errors.consent ? (
-                  <p className="text-xs text-destructive" id="public-form-consent-error" role="alert">
-                    {t("PublicForm.errors.consent")}
-                  </p>
+                  <FormFieldError id="public-form-consent-error">{t("PublicForm.errors.consent")}</FormFieldError>
                 ) : null}
               </div>
             ) : null}
