@@ -8,9 +8,11 @@ export async function walkPopover(page: Page, opener: Locator, onOpen?: (popover
   const holdsFocus = () => popover.evaluate((element) => element.contains(document.activeElement));
 
   await expectHydrated(opener);
-  await opener.focus();
-  await page.keyboard.press("Enter");
-  await expect(popover).toBeVisible();
+  // While the page still wakes up, a key pressed right away can be lost.
+  await expect(async () => {
+    await opener.press("Enter");
+    await expect(popover).toBeVisible({ timeout: 1000 });
+  }).toPass();
   await expect.poll(holdsFocus, "the popover takes the focus").toBe(true);
   await onOpen?.(popover);
   for (const key of ["Tab", "Tab", "Shift+Tab"]) {

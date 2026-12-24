@@ -94,7 +94,11 @@ async function createWorkspace(database: Client, visitor: Visitor, workspaceName
     },
   ]);
   const page = visitor.page;
-  await page.goto(publicPath("/onboarding"));
+  // A choice in the bar refreshes the page once more. A browser that is stopped in the middle of it loads that page again
+  // and gives up the way to this one.
+  await expect(async () => {
+    await page.goto(publicPath("/onboarding"));
+  }).toPass();
   const choices = page.getByRole("group", { name: englishMessages.OnboardingChoice.optionsLabel, exact: true });
   await clickHydrated(
     choices.getByRole("button", { name: new RegExp(`^${englishMessages.OnboardingChoice.create.title}`) }),

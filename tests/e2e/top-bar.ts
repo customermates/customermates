@@ -9,19 +9,21 @@ function topBarControls(page: Page, name: string) {
   return {
     button: bar.getByRole("button", { name, exact: true }),
     more: bar.getByRole("button", { name: englishMessages.Common.actions.moreActions, exact: true }),
+    opened: page.getByRole("menu").or(bar.getByRole("button", { name, exact: true, expanded: true })),
   };
 }
 
 /**
  * Clicks the control that leads to the action and says whether it was the menu. The bar folds when the window becomes
- * narrow and when Mate turns out to be available, so a control that goes away meanwhile is looked up again.
+ * narrow and when Mate turns out to be available, so a control that goes away meanwhile is looked up again. A click that
+ * took too long may have opened it all the same; a second one would close it.
  */
 async function clickTopBarControl(page: Page, name: string) {
-  const { button, more } = topBarControls(page, name);
+  const { button, more, opened } = topBarControls(page, name);
   let folded = false;
   let clicked = false;
   await expect(async () => {
-    if (clicked && (await page.getByRole("menu").first().isVisible())) return;
+    if (clicked && (await opened.first().isVisible())) return;
     await expect(button.or(more).first()).toBeVisible();
     folded = !(await button.isVisible());
     clicked = true;

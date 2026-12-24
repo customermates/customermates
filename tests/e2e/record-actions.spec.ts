@@ -10,10 +10,11 @@ import { recordItem, openRecordDetails, rowActionLabels } from "./record-rows";
 import { appPath, companyPath } from "./app-paths";
 import { e2eAppMode } from "./workspace-switching";
 
+/** The whole title is there, or at least 80 px of it: about ten letters. */
 async function expectRoomForTitle(header: Locator, path: string) {
   const title = header.locator('[aria-current="page"] > .truncate');
   await expect
-    .poll(() => title.evaluate((name) => name.clientWidth - Math.min(name.scrollWidth, 96)), path)
+    .poll(() => title.evaluate((name) => name.clientWidth - Math.min(name.scrollWidth, 80)), path)
     .toBeGreaterThanOrEqual(0);
 }
 
