@@ -1,6 +1,6 @@
 import type { RecordAddress, RecordDto, RecordField, RecordModel, RecordScalar } from "../record-model.schema";
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { RecordFieldAssignmentSchema, RecordScalarSchema } from "../record-model.schema";
 import type { ModelIssue } from "../record-model-validation";
@@ -201,6 +201,28 @@ describe("address formatting and server-owned verification", () => {
     });
     expect(countryOnly).toMatchObject({ formatted: "", countryCode: "at" });
     expect(addressDisplayText(recordInvariant(countryOnly), "en")).toBe("Austria");
+  });
+
+  it("prepares the country names of a language once, however many addresses are shown", () => {
+    const DisplayNames = Intl.DisplayNames;
+    const prepared = vi.spyOn(Intl, "DisplayNames").mockImplementation(function (locales, options) {
+      return new DisplayNames(locales, options);
+    });
+    try {
+      const shown = Array.from({ length: 50 }, () => [
+        addressDisplayText(MANNHEIM, "it"),
+        addressDisplayText(MANNHEIM, "nl"),
+      ]);
+      expect(new Set(shown.flat())).toEqual(
+        new Set([
+          "Hauptstraße 5, c/o Studio, 68159 Mannheim, Germania",
+          "Hauptstraße 5, c/o Studio, 68159 Mannheim, Duitsland",
+        ]),
+      );
+      expect(prepared.mock.calls.map(([locales]) => locales)).toEqual([["it"], ["nl"]]);
+    } finally {
+      prepared.mockRestore();
+    }
   });
 
   it("recomputes the formatted line, drops client verification and location and clears empty addresses", () => {
