@@ -948,7 +948,7 @@
     "names": {
       "mate": "Mate",
       "ownKey": "Je eigen sleutel",
-      "runner": "Je eigen computer"
+      "runner": "Je eigen runner"
     },
     "reasons": {
       "noKey": "Sleutel van een aanbieder toevoegen",
@@ -960,7 +960,7 @@
     "summary": {
       "mate": "De gehoste agent van Customermates, betaald met je AI-credits.",
       "ownKey": "Een agent in onze cloud die de sleutel van je aanbieder gebruikt. De aanbieder rekent met je af.",
-      "runner": "Claude Code of Codex op je eigen machine, met je eigen login."
+      "runner": "Claude Code, Codex of Gemini CLI op je eigen computer, met je eigen login."
     }
   },
   "AgentsPage": {
@@ -1494,10 +1494,10 @@
     },
     "start": {
       "refusal": {
-        "credits": "Je AI-credits zijn voor deze periode op. Kies een recept of begin leeg.",
+        "credits": "Je AI-credits zijn voor deze periode op. Kies een sjabloon of begin leeg.",
         "invalid": "Het concept paste niet bij je werkruimte. Probeer de lijst of het veld te noemen.",
-        "rateLimited": "Er zijn het afgelopen uur al veel van zulke concepten gemaakt. Probeer het straks opnieuw of kies een recept.",
-        "unavailable": "Mate is nu niet beschikbaar. Kies een recept of begin leeg.",
+        "rateLimited": "Er zijn het afgelopen uur al veel van zulke concepten gemaakt. Probeer het straks opnieuw of kies een sjabloon.",
+        "unavailable": "Mate is nu niet beschikbaar. Kies een sjabloon of begin leeg.",
         "unclear": "Mate begreep niet wat er moet gebeuren. Zeg wat de automatisering start en wat er dan moet gebeuren.",
         "unsupported": "Dat kan een automatisering nog niet. Beschrijf het als een trigger en exacte stappen."
       }
@@ -3346,7 +3346,7 @@
       "hide": "Verbergen in mijn tabbladen",
       "link": "Link",
       "linkPrivate": "Alleen jij kunt deze link openen totdat je de weergave deelt.",
-      "linkShared": "Teamgenoten die deze weergave mogen zien, openen hem met deze link. Anderen zien dat hij niet met hen is gedeeld.",
+      "linkShared": "Teamgenoten die deze weergave mogen zien, openen hem met deze link. Anderen zien de pagina zonder deze weergave.",
       "menu": "Delen",
       "menuItem": "Delen…",
       "ownShared": "Gedeeld",
@@ -4443,7 +4443,7 @@
           "steps": "Voeg in Langdock een MCP-integratie toe en plak de URL. Kies als authenticatiemethode OAuth 2.0 (Dynamic Client Registration), sla op, maak daarna verbinding, log in bij Customermates en keur de toegang goed.",
           "title": "Customermates als MCP-integratie toevoegen in Langdock"
         },
-        "subtitle": "Voeg Customermates met de URL van deze werkruimte toe aan {provider} en log in."
+        "subtitle": "Voeg Customermates met deze URL toe aan {provider} en log in."
       },
       "captions": {
         "claude": "Claude-app, web of Claude Code",
@@ -4620,7 +4620,7 @@
       },
       "emailCount": "{current} van {max} e-mailadressen · scheid ze met een komma of druk op Enter",
       "emailPlaceholder": "collega@voorbeeld.nl",
-      "linkDescription": "Iedereen met deze link kan lid worden van je team. De link is 7 dagen geldig.",
+      "linkDescription": "Iedereen met deze link kan vragen om lid te worden van je werkruimte. Een beheerder moet het verzoek goedkeuren. De link is 7 dagen geldig.",
       "linkFailed": "De uitnodigingslink kon niet worden aangemaakt.",
       "loadingLink": "Link wordt gegenereerd…",
       "send": "Uitnodigingen versturen",
@@ -6288,7 +6288,7 @@
         },
         "conditions": {
           "filters": "Het record moet ook aan elk ingesteld filter voldoen.",
-          "filtersWithDeletion": "Ingestelde filters gelden voor aangemaakte en bijgewerkte records. Verwijderde records gebruiken hun momentopname van de verwijdering en omzeilen deze filters.",
+          "filtersWithDeletion": "Het record moet ook aan elk ingesteld filter voldoen. Bij een verwijderd record tellen de waarden die het daarvoor had.",
           "ownerAccess": "De eigenaar van de automatisering moet nog actief zijn en toegang hebben tot het gekoppelde account of het record.",
           "paused": "Schakel deze automatisering in en sla die op voordat je een gebeurtenis uitlokt.",
           "suppression": "Gebeurtenissen die door geplande automatiseringen worden veroorzaakt, starten geen geplande automatiseringen.",
@@ -6598,7 +6598,7 @@
     "buttonLabel": "Registreren met {provider}",
     "inviteSubtitle": "{inviterName} heeft je uitgenodigd om lid te worden van een werkruimte in Customermates. Kies hoe je je account wilt aanmaken.",
     "inviteSubtitleNamed": "{inviterName} heeft je uitgenodigd om lid te worden van {workspace} in Customermates. Kies hoe je je account wilt aanmaken.",
-    "inviteTitle": "Bedrijfsuitnodiging accepteren",
+    "inviteTitle": "Uitnodiging voor de werkruimte accepteren",
     "signUpCta": "Account aanmaken",
     "switchToSignIn": "Heb je al een account? <signInLink>Inloggen →</signInLink>",
     "title": "Maak een Customermates-account aan"
@@ -7143,7 +7143,7 @@
   "WebhookModal": {
     "allAccessibleTypes": "Alle toegankelijke lijsten",
     "bodyTemplateDescription": "Optionele JSON-sjabloon voor de body van het verzoek, voor ontvangers die een vaste structuur verwachten. Laat leeg om de standaardenvelop van de gebeurtenis te versturen.",
-    "currentUser": "Huidige gebruiker",
+    "currentUser": "Jij",
     "disabled": "Uitgeschakeld",
     "enabled": "Ingeschakeld",
     "headersDescription": "Optionele headers die met elke bezorging worden meegestuurd, één per regel als Naam: waarde. Gebruik ze voor ontvangers die hun eigen authenticatie vereisen. Content-Type en de handtekeningheader kunnen niet worden overschreven.",
@@ -7236,7 +7236,7 @@
       "approved": "Voorstel goedgekeurd",
       "back": "Alle voorstellen",
       "current": "Huidig",
-      "deleteNotice": "Bij goedkeuring wordt deze pagina definitief verwijderd.",
+      "deleteNotice": "Bij goedkeuring gaat deze pagina naar de prullenbak.",
       "description": "Wijzigingen die Mate heeft voorgesteld tijdens het uitvoeren van automatiseringen. De Kennisbank verandert pas wanneer je er een goedkeurt.",
       "empty": "Er wachten geen voorstellen op controle.",
       "entry": "Voorstellen",

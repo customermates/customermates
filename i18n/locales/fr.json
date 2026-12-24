@@ -948,7 +948,7 @@
     "names": {
       "mate": "Mate",
       "ownKey": "Votre clé de fournisseur",
-      "runner": "Votre propre ordinateur"
+      "runner": "Votre runner"
     },
     "reasons": {
       "noKey": "Ajoutez une clé de fournisseur",
@@ -960,7 +960,7 @@
     "summary": {
       "mate": "L’agent hébergé de Customermates, payé avec vos crédits IA.",
       "ownKey": "Un agent dans notre cloud qui utilise votre clé de fournisseur. Le fournisseur vous facture.",
-      "runner": "Claude Code ou Codex sur votre propre machine, avec votre propre session."
+      "runner": "Claude Code, Codex ou Gemini CLI sur votre propre ordinateur, avec votre propre session."
     }
   },
   "AgentsPage": {
@@ -1494,10 +1494,10 @@
     },
     "start": {
       "refusal": {
-        "credits": "Vos crédits IA sont épuisés pour cette période. Choisissez une recette ou partez de zéro.",
+        "credits": "Vos crédits IA sont épuisés pour cette période. Choisissez un modèle ou partez de zéro.",
         "invalid": "Le brouillon ne correspondait pas à votre espace de travail. Essayez de nommer la liste ou le champ.",
-        "rateLimited": "Vous avez fait beaucoup de demandes au cours de la dernière heure. Réessayez dans un moment ou choisissez une recette.",
-        "unavailable": "Mate n’est pas disponible pour le moment. Choisissez une recette ou partez de zéro.",
+        "rateLimited": "Vous avez fait beaucoup de demandes au cours de la dernière heure. Réessayez dans un moment ou choisissez un modèle.",
+        "unavailable": "Mate n’est pas disponible pour le moment. Choisissez un modèle ou partez de zéro.",
         "unclear": "Mate n’a pas compris ce qui doit se passer. Dites ce qui déclenche l’automatisation et ce qu’elle doit faire.",
         "unsupported": "Une automatisation ne peut pas encore faire cela. Décrivez-la comme un déclencheur et des étapes exactes."
       }
@@ -2660,7 +2660,7 @@
         "email": "E-mail",
         "emailAddress": "Adresse e-mail",
         "enabled": "Activé",
-        "entity": "Élément",
+        "entity": "Enregistrement",
         "event": "Évènement",
         "events": "Évènements",
         "expiresAt": "Expire le",
@@ -3346,7 +3346,7 @@
       "hide": "Masquer de mes onglets",
       "link": "Lien",
       "linkPrivate": "Vous seul pouvez ouvrir ce lien tant que la vue n’est pas partagée.",
-      "linkShared": "Les membres qui peuvent voir cette vue l’ouvrent avec ce lien. Les autres voient qu’elle n’est pas partagée avec eux.",
+      "linkShared": "Les membres qui peuvent voir cette vue l’ouvrent avec ce lien. Les autres voient la page sans cette vue.",
       "menu": "Partager",
       "menuItem": "Partager…",
       "ownShared": "Partagée",
@@ -4443,7 +4443,7 @@
           "steps": "Dans Langdock, ajoutez une intégration MCP et collez l’URL. Comme méthode d’authentification, choisissez OAuth 2.0 (Dynamic Client Registration), enregistrez, puis connectez-vous à Customermates et approuvez l’accès.",
           "title": "Ajouter Customermates comme intégration MCP dans Langdock"
         },
-        "subtitle": "Ajoutez Customermates à {provider} avec l’URL de cet espace de travail et connectez-vous."
+        "subtitle": "Ajoutez Customermates à {provider} avec cette URL et connectez-vous."
       },
       "captions": {
         "claude": "App Claude, web ou Claude Code",
@@ -4620,7 +4620,7 @@
       },
       "emailCount": "{current} sur {max} adresses · séparez-les par une virgule ou appuyez sur Entrée",
       "emailPlaceholder": "collegue@example.com",
-      "linkDescription": "Toute personne disposant de ce lien peut rejoindre votre équipe. Le lien est valable pendant 7 jours.",
+      "linkDescription": "Toute personne disposant de ce lien peut demander à rejoindre votre espace de travail. Un administrateur doit l’approuver. Le lien est valable pendant 7 jours.",
       "linkFailed": "Impossible de créer le lien d’invitation.",
       "loadingLink": "Génération du lien…",
       "send": "Envoyer les invitations",
@@ -6288,7 +6288,7 @@
         },
         "conditions": {
           "filters": "L’enregistrement doit également correspondre à tous les filtres configurés.",
-          "filtersWithDeletion": "Les filtres configurés s’appliquent aux enregistrements créés et modifiés. Les enregistrements supprimés utilisent leur instantané de suppression et ignorent ces filtres.",
+          "filtersWithDeletion": "L’enregistrement doit également correspondre à tous les filtres configurés. Pour un enregistrement supprimé, ce sont ses valeurs d’avant la suppression qui comptent.",
           "ownerAccess": "Le propriétaire de l’automatisation doit toujours être actif et pouvoir accéder au compte connecté ou à l’enregistrement.",
           "paused": "Activez et enregistrez cette automatisation avant de déclencher un évènement.",
           "suppression": "Les évènements provoqués par ce type d’automatisation ne la redéclenchent pas.",
@@ -7131,7 +7131,7 @@
       "processing": "Envoi en cours",
       "success": "Livré"
     },
-    "entity": "Élément",
+    "entity": "Enregistrement",
     "event": "Évènement",
     "eventPayload": "Charge utile de l’évènement",
     "resend": "Renvoyer",
@@ -7236,7 +7236,7 @@
       "approved": "Proposition approuvée",
       "back": "Toutes les propositions",
       "current": "Actuelle",
-      "deleteNotice": "En l’approuvant, vous supprimez définitivement cette page.",
+      "deleteNotice": "En l’approuvant, vous déplacez cette page dans la Corbeille.",
       "description": "Modifications suggérées par Mate pendant l’exécution des automatisations. La base de connaissances ne change que lorsque vous en approuvez une.",
       "empty": "Aucune proposition n’attend d’approbation.",
       "entry": "Propositions",

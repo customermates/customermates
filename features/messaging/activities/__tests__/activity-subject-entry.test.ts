@@ -139,7 +139,7 @@ describe("workspace activity subjects", () => {
   it("shows the changed member as an avatar chip and a role as a chip in the details header", () => {
     const member = renderToStaticMarkup(createElement(AuditDetail, { entry: audit(DomainEvent.USER_UPDATED, MEMBER) }));
     expect(member).toContain("Olivia Owner");
-    expect(member).toMatch(/User updated|user\.updated/);
+    expect(member).toMatch(/Member updated|user\.updated/);
     expect(member).toContain("member-chips:Invited Member");
 
     const role = renderToStaticMarkup(

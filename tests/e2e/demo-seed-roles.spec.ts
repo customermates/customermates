@@ -52,7 +52,7 @@ async function expectReadOnlyConfigure(page: Page) {
   await expect(page.getByRole("button", { name: "Zoom in", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "New list", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /^Add to / })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Configure actions", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Data model actions", exact: true })).toHaveCount(0);
 }
 
 async function openRecord(page: Page, typeKey: string, recordId: string) {

@@ -119,7 +119,7 @@ function divergentGermanLabels(english: Messages, german: Messages, otherTransla
 const GERMAN_TERM_EXEMPTIONS: Allowlist = {
   Cancelled: "an aborted Mate action, a cancelled meeting and a terminated subscription",
   Contact: "the Contact list and the Contacted stage of a contact",
-  Layout: "the table layout and an email signature template",
+  Event: "a calendar event and something that happened",
   Number: "the Number field type and the single-number widget display",
 };
 

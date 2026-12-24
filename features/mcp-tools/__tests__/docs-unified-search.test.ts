@@ -868,7 +868,7 @@ describe("authoritative action and condition excerpts", () => {
       facts: [
         "**Zugewiesen** (dem Mitglied zugewiesene Datensätze oder seine eigene Mitgliedszeile oder Routinen) oder **Keine**",
         "Datensätze bearbeiten oder löschen erfordert zusätzlich Zugriff auf den jeweiligen Datensatz",
-        "**Datensatztypen**: eine Zeile je Liste unter ihrem aktuellen Namen",
+        "**Listen**: eine Zeile je Liste unter ihrem aktuellen Namen",
         "Klicken Sie auf [Neue Rolle](http://localhost:4000/dashboard?open=%2Fsettings%2Froles%3Ffocus%3Dcontrol%253Asettings-roles-add)",
       ],
     },

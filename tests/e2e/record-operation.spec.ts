@@ -166,7 +166,7 @@ test("keeps complete application reads, History and a blocked form draft while a
     editor.getByRole("alert").filter({ hasText: "Could not load progress. Your draft is retained." }),
   ).toBeVisible();
   expect(transportFaults).toBe(1);
-  await editor.getByRole("button", { name: "Retry", exact: true }).click();
+  await editor.getByRole("button", { name: "Try again", exact: true }).click();
   await expect(editor.getByRole("status").filter({ hasText: "Existing data remains available" })).toBeVisible();
   await page.unrouteAll({ behavior: "wait" });
   await editor.getByRole("button", { name: "Resume", exact: true }).click();

@@ -948,7 +948,7 @@
     "names": {
       "mate": "Mate",
       "ownKey": "La tua chiave del fornitore",
-      "runner": "Il tuo computer"
+      "runner": "Il tuo runner"
     },
     "reasons": {
       "noKey": "Aggiungi una chiave del fornitore",
@@ -960,7 +960,7 @@
     "summary": {
       "mate": "L’agente ospitato di Customermates, pagato con i tuoi crediti IA.",
       "ownKey": "Un agente nel nostro cloud che usa la chiave del tuo fornitore. Il fornitore ti fattura.",
-      "runner": "Claude Code o Codex sul tuo computer, con il tuo login."
+      "runner": "Claude Code, Codex o Gemini CLI sul tuo computer, con il tuo login."
     }
   },
   "AgentsPage": {
@@ -1494,10 +1494,10 @@
     },
     "start": {
       "refusal": {
-        "credits": "I tuoi crediti IA sono esauriti per questo periodo. Scegli una ricetta o parti da zero.",
+        "credits": "I tuoi crediti IA sono esauriti per questo periodo. Scegli un modello o parti da zero.",
         "invalid": "La bozza non si adattava al tuo spazio di lavoro. Prova a indicare la lista o il campo.",
-        "rateLimited": "Hai fatto molte richieste nell’ultima ora. Riprova tra un po’ oppure scegli una ricetta.",
-        "unavailable": "Mate non è disponibile al momento. Scegli una ricetta o parti da zero.",
+        "rateLimited": "Hai fatto molte richieste nell’ultima ora. Riprova tra un po’ oppure scegli un modello.",
+        "unavailable": "Mate non è disponibile al momento. Scegli un modello o parti da zero.",
         "unclear": "Mate non ha capito che cosa deve succedere. Di’ che cosa fa partire l’automazione e che cosa deve fare.",
         "unsupported": "Un’automazione non può ancora farlo. Descrivila come un trigger e passaggi esatti."
       }
@@ -2660,7 +2660,7 @@
         "email": "E-mail",
         "emailAddress": "Indirizzo e-mail",
         "enabled": "Attivato",
-        "entity": "Elemento",
+        "entity": "Record",
         "event": "Evento",
         "events": "Eventi",
         "expiresAt": "Scade il",
@@ -3346,7 +3346,7 @@
       "hide": "Nascondi dalle mie schede",
       "link": "Link",
       "linkPrivate": "Solo tu puoi aprire questo link finché non condividi la vista.",
-      "linkShared": "Chi può vedere questa vista la apre con questo link. Gli altri vedono che non è condivisa con loro.",
+      "linkShared": "Chi può vedere questa vista la apre con questo link. Gli altri vedono la pagina senza questa vista.",
       "menu": "Condividi",
       "menuItem": "Condividi…",
       "ownShared": "Condivisa",
@@ -4443,7 +4443,7 @@
           "steps": "In Langdock aggiungi un’integrazione MCP e incolla l’URL. Come metodo di autenticazione scegli OAuth 2.0 (Dynamic Client Registration), salva, poi connetti, accedi a Customermates e approva l’accesso.",
           "title": "Aggiungi Customermates come integrazione MCP in Langdock"
         },
-        "subtitle": "Aggiungi Customermates a {provider} con l’URL di questo spazio di lavoro e accedi."
+        "subtitle": "Aggiungi Customermates a {provider} con questo URL e accedi."
       },
       "captions": {
         "claude": "App Claude, web o Claude Code",
@@ -4620,7 +4620,7 @@
       },
       "emailCount": "{current} di {max} e-mail · separale con una virgola o premi Invio",
       "emailPlaceholder": "collega@esempio.com",
-      "linkDescription": "Chiunque abbia questo link può unirsi al tuo team. Il link è valido per 7 giorni.",
+      "linkDescription": "Chiunque abbia questo link può chiedere di unirsi al tuo spazio di lavoro. Un amministratore deve approvarlo. Il link è valido per 7 giorni.",
       "linkFailed": "Impossibile creare il link di invito.",
       "loadingLink": "Generazione del link…",
       "send": "Invia gli inviti",
@@ -6288,7 +6288,7 @@
         },
         "conditions": {
           "filters": "Il record deve inoltre corrispondere a tutti i filtri configurati.",
-          "filtersWithDeletion": "I filtri configurati si applicano ai record creati e modificati. I record eliminati usano l’istantanea di eliminazione e ignorano questi filtri.",
+          "filtersWithDeletion": "Il record deve inoltre corrispondere a tutti i filtri configurati. Per un record eliminato contano i valori che aveva prima.",
           "ownerAccess": "Il proprietario dell’automazione deve essere ancora attivo e poter accedere all’account collegato o al record.",
           "paused": "Attiva e salva questa automazione prima di generare un evento.",
           "suppression": "Gli eventi causati da questo tipo di automazione non la attivano di nuovo.",
@@ -7131,7 +7131,7 @@
       "processing": "Invio in corso",
       "success": "Consegnato"
     },
-    "entity": "Elemento",
+    "entity": "Record",
     "event": "Evento",
     "eventPayload": "Payload dell’evento",
     "resend": "Invia di nuovo",
@@ -7236,7 +7236,7 @@
       "approved": "Proposta approvata",
       "back": "Tutte le proposte",
       "current": "Attuale",
-      "deleteNotice": "Approvandola, questa pagina verrà eliminata definitivamente.",
+      "deleteNotice": "Approvandola, questa pagina verrà spostata nel Cestino.",
       "description": "Modifiche suggerite da Mate durante l’esecuzione delle automazioni. La base di conoscenza cambia solo quando ne approvi una.",
       "empty": "Nessuna proposta in attesa di revisione.",
       "entry": "Proposte",

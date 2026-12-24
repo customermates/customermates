@@ -948,7 +948,7 @@
     "names": {
       "mate": "Mate",
       "ownKey": "Tu propia clave",
-      "runner": "Tu propio ordenador"
+      "runner": "Tu propio runner"
     },
     "reasons": {
       "noKey": "Añade una clave de proveedor",
@@ -960,7 +960,7 @@
     "summary": {
       "mate": "El agente alojado de Customermates, pagado con tus créditos de IA.",
       "ownKey": "Un agente en nuestra nube que usa tu clave de proveedor. El proveedor te factura.",
-      "runner": "Claude Code o Codex en tu propio ordenador, con tu propia sesión."
+      "runner": "Claude Code, Codex o Gemini CLI en tu propio ordenador, con tu propia sesión."
     }
   },
   "AgentsPage": {
@@ -1494,10 +1494,10 @@
     },
     "start": {
       "refusal": {
-        "credits": "Tus créditos de IA se han agotado para este periodo. Elige una receta o empieza desde cero.",
+        "credits": "Tus créditos de IA se han agotado para este periodo. Elige una plantilla o empieza en blanco.",
         "invalid": "El borrador no encajaba con tu espacio de trabajo. Prueba a nombrar la lista o el campo.",
-        "rateLimited": "Has compuesto mucho en la última hora. Inténtalo más tarde o elige una receta.",
-        "unavailable": "Mate no está disponible ahora mismo. Elige una receta o empieza desde cero.",
+        "rateLimited": "Has pedido muchos borradores en la última hora. Inténtalo más tarde o elige una plantilla.",
+        "unavailable": "Mate no está disponible ahora mismo. Elige una plantilla o empieza en blanco.",
         "unclear": "Mate no ha entendido qué debe pasar. Di qué la dispara y qué debe hacer.",
         "unsupported": "Una automatización todavía no puede hacer eso. Descríbela como un disparador y pasos exactos."
       }
@@ -3346,7 +3346,7 @@
       "hide": "Ocultar de mis pestañas",
       "link": "Enlace",
       "linkPrivate": "Solo tú puedes abrir este enlace hasta que compartas la vista.",
-      "linkShared": "Quienes pueden ver esta vista la abren con este enlace. Los demás verán que no está compartida con ellos.",
+      "linkShared": "Quienes pueden ver esta vista la abren con este enlace. Los demás ven la página sin esta vista.",
       "menu": "Compartir",
       "menuItem": "Compartir…",
       "ownShared": "Compartida",
@@ -4443,7 +4443,7 @@
           "steps": "En Langdock, añade una integración MCP y pega la URL. Como método de autenticación elige OAuth 2.0 (Dynamic Client Registration), guarda, conecta, inicia sesión en Customermates y aprueba el acceso.",
           "title": "Añade Customermates como integración MCP en Langdock"
         },
-        "subtitle": "Añade Customermates a {provider} con la URL de este espacio de trabajo e inicia sesión."
+        "subtitle": "Añade Customermates a {provider} con esta URL e inicia sesión."
       },
       "captions": {
         "claude": "App de Claude, web o Claude Code",
@@ -4620,7 +4620,7 @@
       },
       "emailCount": "{current} de {max} correos · sepáralos con una coma o pulsa Intro",
       "emailPlaceholder": "companero@ejemplo.com",
-      "linkDescription": "Cualquiera que tenga este enlace puede unirse a tu equipo. El enlace es válido durante 7 días.",
+      "linkDescription": "Cualquiera que tenga este enlace puede solicitar unirse a tu espacio de trabajo. Un administrador debe aprobarlo. El enlace es válido durante 7 días.",
       "linkFailed": "No se pudo crear el enlace de invitación.",
       "loadingLink": "Generando el enlace…",
       "send": "Enviar las invitaciones",
@@ -6288,7 +6288,7 @@
         },
         "conditions": {
           "filters": "El registro también debe cumplir todos los filtros configurados.",
-          "filtersWithDeletion": "Los filtros configurados se aplican a los registros creados y actualizados. Los registros eliminados usan su instantánea de eliminación y omiten estos filtros.",
+          "filtersWithDeletion": "El registro también debe cumplir todos los filtros configurados. En un registro eliminado cuentan los valores que tenía antes.",
           "ownerAccess": "El propietario de la automatización debe seguir activo y poder acceder a la cuenta conectada o al registro.",
           "paused": "Activa y guarda esta automatización antes de generar un evento.",
           "suppression": "Los eventos causados por automatizaciones programadas no activan otras.",
@@ -7143,7 +7143,7 @@
   "WebhookModal": {
     "allAccessibleTypes": "Todas las listas accesibles",
     "bodyTemplateDescription": "Plantilla JSON opcional para el cuerpo de la solicitud, para receptores que esperan una forma fija. Déjala vacía para enviar el sobre de evento estándar.",
-    "currentUser": "Miembro actual",
+    "currentUser": "Tú",
     "disabled": "Desactivado",
     "enabled": "Activado",
     "headersDescription": "Cabeceras opcionales enviadas en cada entrega, una por línea como Nombre: valor. Úsalas para receptores que exigen su propia autenticación. Content-Type y la cabecera de firma no se pueden sobrescribir.",
@@ -7236,7 +7236,7 @@
       "approved": "Propuesta aprobada",
       "back": "Todas las propuestas",
       "current": "Actual",
-      "deleteNotice": "Si la apruebas, esta página se eliminará definitivamente.",
+      "deleteNotice": "Si la apruebas, esta página se moverá a la papelera.",
       "description": "Cambios que Mate sugirió al ejecutar automatizaciones. La base de conocimientos solo cambia cuando apruebas uno.",
       "empty": "No hay propuestas pendientes de revisión.",
       "entry": "Propuestas",

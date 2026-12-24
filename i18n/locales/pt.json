@@ -948,7 +948,7 @@
     "names": {
       "mate": "Mate",
       "ownKey": "Sua própria chave",
-      "runner": "Seu próprio computador"
+      "runner": "Seu próprio runner"
     },
     "reasons": {
       "noKey": "Adicione uma chave de provedor",
@@ -960,7 +960,7 @@
     "summary": {
       "mate": "O agente hospedado do Customermates, pago com seus créditos de IA.",
       "ownKey": "Um agente na nossa nuvem que usa a sua chave de provedor. O provedor cobra de você.",
-      "runner": "Claude Code ou Codex na sua própria máquina, com o seu próprio login."
+      "runner": "Claude Code, Codex ou Gemini CLI no seu próprio computador, com o seu próprio login."
     }
   },
   "AgentsPage": {
@@ -1494,10 +1494,10 @@
     },
     "start": {
       "refusal": {
-        "credits": "Seus créditos de IA acabaram neste período. Escolha uma receita ou comece do zero.",
+        "credits": "Seus créditos de IA acabaram neste período. Escolha um modelo ou comece em branco.",
         "invalid": "O rascunho não combinou com o seu espaço de trabalho. Tente indicar a lista ou o campo.",
-        "rateLimited": "Você compôs bastante na última hora. Tente novamente daqui a pouco ou escolha uma receita.",
-        "unavailable": "O Mate não está disponível agora. Escolha uma receita ou comece do zero.",
+        "rateLimited": "Você pediu muitos rascunhos na última hora. Tente novamente daqui a pouco ou escolha um modelo.",
+        "unavailable": "O Mate não está disponível agora. Escolha um modelo ou comece em branco.",
         "unclear": "O Mate não entendeu o que deve acontecer. Diga o que a dispara e o que ela deve fazer.",
         "unsupported": "Uma automação ainda não consegue fazer isso. Descreva-a como um gatilho e etapas exatas."
       }
@@ -3346,7 +3346,7 @@
       "hide": "Ocultar das minhas abas",
       "link": "Link",
       "linkPrivate": "Só você pode abrir este link até compartilhar a visualização.",
-      "linkShared": "Colegas que podem ver esta visualização a abrem com este link. Os demais veem que ela não foi compartilhada com eles.",
+      "linkShared": "Colegas que podem ver esta visualização a abrem com este link. Os demais veem a página sem esta visualização.",
       "menu": "Compartilhar",
       "menuItem": "Compartilhar…",
       "ownShared": "Compartilhada",
@@ -4443,7 +4443,7 @@
           "steps": "No Langdock, adicione uma integração MCP e cole a URL. Como método de autenticação escolha OAuth 2.0 (Dynamic Client Registration), salve, depois conecte, entre no Customermates e aprove o acesso.",
           "title": "Adicione o Customermates como integração MCP no Langdock"
         },
-        "subtitle": "Adicione o Customermates ao {provider} com a URL deste espaço de trabalho e entre."
+        "subtitle": "Adicione o Customermates ao {provider} com esta URL e entre."
       },
       "captions": {
         "claude": "App Claude, web ou Claude Code",
@@ -4620,7 +4620,7 @@
       },
       "emailCount": "{current} de {max} e-mails · separe com vírgula ou pressione Enter",
       "emailPlaceholder": "colega@exemplo.com",
-      "linkDescription": "Qualquer pessoa com este link pode entrar na sua equipe. O link é válido por 7 dias.",
+      "linkDescription": "Qualquer pessoa com este link pode pedir para entrar no seu espaço de trabalho. Um administrador precisa aprovar. O link é válido por 7 dias.",
       "linkFailed": "Não foi possível criar o link de convite.",
       "loadingLink": "Gerando link…",
       "send": "Enviar convites",
@@ -6288,7 +6288,7 @@
         },
         "conditions": {
           "filters": "O registro também precisa corresponder a todos os filtros configurados.",
-          "filtersWithDeletion": "Os filtros configurados se aplicam a registros criados e atualizados. Registros excluídos usam o instantâneo de exclusão e ignoram esses filtros.",
+          "filtersWithDeletion": "O registro também precisa corresponder a todos os filtros configurados. Em um registro excluído, contam os valores que ele tinha antes.",
           "ownerAccess": "O proprietário da automação precisa continuar ativo e conseguir acessar a conta conectada ou o registro.",
           "paused": "Ative e salve esta automação antes de disparar um evento.",
           "suppression": "Eventos causados por automações agendadas não acionam automações agendadas.",
@@ -7143,7 +7143,7 @@
   "WebhookModal": {
     "allAccessibleTypes": "Todas as listas acessíveis",
     "bodyTemplateDescription": "Modelo JSON opcional para o corpo da solicitação, para destinatários que esperam um formato fixo. Deixe em branco para enviar o envelope de evento padrão.",
-    "currentUser": "Membro atual",
+    "currentUser": "Você",
     "disabled": "Desativado",
     "enabled": "Ativado",
     "headersDescription": "Cabeçalhos opcionais enviados em cada entrega, um por linha no formato Nome: valor. Use-os para destinatários que exigem a própria autenticação. Não é possível substituir o Content-Type nem o cabeçalho de assinatura.",
@@ -7236,7 +7236,7 @@
       "approved": "Proposta aprovada",
       "back": "Todas as propostas",
       "current": "Atual",
-      "deleteNotice": "Ao aprovar, esta página é excluída permanentemente.",
+      "deleteNotice": "Ao aprovar, esta página vai para a lixeira.",
       "description": "Alterações que o Mate sugeriu ao executar automações. A base de conhecimento só muda quando você aprova uma.",
       "empty": "Nenhuma proposta aguardando revisão.",
       "entry": "Propostas",

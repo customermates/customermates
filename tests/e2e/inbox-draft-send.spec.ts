@@ -163,7 +163,7 @@ test("never sends a draft twice after the provider accepted it but its answer wa
       "The provider reported an error, but the message may still have gone out. Check the conversation before sending it again.",
     ),
   ).toBeVisible();
-  await expect(page.getByRole("button", { name: "Retry", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Try again", exact: true })).toHaveCount(0);
 
   draftActions = await openDraftConversation(page, draft);
   await draftActions.getByRole("button", { name: "Send draft", exact: true }).click();

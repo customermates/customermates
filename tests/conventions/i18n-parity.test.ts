@@ -185,6 +185,12 @@ const ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS = new Set([
   "es:DocsSidebar.openapi",
   "es:OnboardingWizard.ai.choices.claudeDesktop",
   "es:OnboardingWizard.ai.choices.openai",
+  "fr:DataView.views.conversationCount",
+  "pt:Automations.agent.runnerOffline",
+  "pl:Automations.agent.runnerOffline",
+  "pl:Automations.canvas.runtime.mate",
+  "nl:Automations.agent.runnerOffline",
+  "nl:Automations.canvas.runtime.mate",
 ]);
 
 type IcuElement = {

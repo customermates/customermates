@@ -101,7 +101,7 @@ test("renders change values with the shared value renderers on every activity su
   await page.goto(companyPath(companyId, "/settings/activity"));
   const feed = page.locator('[data-slot="feed-container"]');
 
-  const { detail: userEntry, ...userEntryOpened } = await openEntry(page, feed, /User updated .*Invited Member/);
+  const { detail: userEntry, ...userEntryOpened } = await openEntry(page, feed, /Member updated .*Invited Member/);
   await expect(chip(userEntry, "Waiting for approval")).toHaveAttribute("data-variant", "warning");
   await expect(chip(userEntry, "Active")).toHaveAttribute("data-variant", "success");
   await expect(userEntry.locator("[data-change-arrow]")).not.toHaveCount(0);
@@ -148,7 +148,7 @@ test("renders change values with the shared value renderers on every activity su
   const editor = page.getByRole("dialog");
   await editor.locator("#widget-kind-activityTimeline").click();
   await editor.getByRole("textbox", { name: "Name", exact: false }).fill("Value history");
-  await editor.getByRole("combobox", { name: "Record types", exact: true }).click();
+  await editor.getByRole("combobox", { name: "Lists", exact: true }).click();
   await page.locator('[data-slot="popover-content"]').getByRole("combobox").fill("Deals");
   await page.getByRole("option", { name: "Deals", exact: true }).click();
   await page.keyboard.press("Escape");
