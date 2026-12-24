@@ -8,7 +8,7 @@ Maak een account, koppel een AI-client en begin met vragen stellen. Claude en Ch
 
 ## Hoe meld ik me aan, en hoe lang duurt de gratis proefperiode? [#how-do-i-sign-up-and-how-long-is-the-free-trial]
 
-[Meld je aan](/auth/signup) zonder creditcard. De eerste [[commercial.trial.days]] dagen zijn een gratis proefperiode van het Pro-abonnement.
+[Registreer je](/auth/signup) zonder creditcard. De eerste [[commercial.trial.days]] dagen zijn een gratis proefperiode van het Pro-abonnement.
 
 In Customermates Cloud vraagt de onboarding daarna wat je als eerste wilt doen. **Mijn klantwerkruimte inrichten** vraagt om een beschrijving van je bedrijf en een paar antwoorden: Mate ontwerpt je lijsten, pipeline, dashboard en Kennisbank-pagina's en bouwt ze zodra je het plan bevestigt. **Klantgesprekken opvolgen** schrijft een playbook voor jouw soort werk in je Kennisbank en opent Kanalen, zodat je LinkedIn of e-mail kunt koppelen en Mate antwoorden kan voorbereiden die jij nakijkt en verstuurt. Details: [Onboardingwizard](/docs/app-onboarding).
 
@@ -21,13 +21,13 @@ Voeg een eigen connector toe:
 - **Claude** (web, desktop, mobiel): **Customize → Connectors → Add → Add custom connector**.
 - **ChatGPT**: **Plugins → + → Add custom MCP server**, met **Authentication** op OAuth.
 
-Plak de MCP-URL. Customermates toont die met een kopieerknop in de onboardingstap **Koppel de AI die je al gebruikt** en onder [API-sleutels & connectoren](app:settings/api-keys). Log in en klik op **Goedkeuren** in het toestemmingsscherm. Het is het adres waarop je Customermates opent, gevolgd door `/api/v1/mcp`, en één connector dekt al je werkruimtes: je AI noemt bij elke aanroep de werkruimte. Alle stappen: [Koppelen met een eigen connector](/docs/connect-custom-connector#the-url).
+Plak de MCP-URL. Customermates toont die met een kopieerknop in de onboardingstap **Koppel de AI die je al gebruikt** en onder [Koppelingen](app:settings/api-keys). Log in en klik op **Goedkeuren** in het toestemmingsscherm. Het is het adres waarop je Customermates opent, gevolgd door `/api/v1/mcp`, en één connector dekt al je werkruimtes: je AI noemt bij elke aanroep de werkruimte. Alle stappen: [Koppelen met een eigen connector](/docs/connect-custom-connector#the-url).
 
 Bij het koppelen geeft de server de client uitleg over zijn tools en over je werkruimte. In clients die MCP-prompts ondersteunen, zoals Claude, geeft de ingebouwde prompt `get-started` een persoonlijke start: je naam, je rol en een eerste samenvatting van je werkruimte.
 
 ## Hoe koppel ik een CLI of editor? [#how-do-i-connect-a-cli-or-editor]
 
-Open [API-sleutels & connectoren](app:settings/api-keys), klik op [Nieuwe API-sleutel](app:settings/api-keys?focus=generate) en kies **Standaard API-sleutel**, of kies je client onder **Snelle koppelingen** om de sleutel samen met het bijbehorende configuratiefragment te krijgen. Kopieer de sleutel nu: hij wordt maar één keer getoond. Een sleutel aanmaken vraagt **Aanmaken** op de rij **API en webhooks** van je rol; de rol **Beheerder** heeft dat. Details: [API-sleutels](/docs/api-keys). Volg daarna de stappen van je client:
+Open [Koppelingen](app:settings/api-keys), klik op [Nieuwe API-sleutel](app:settings/api-keys?focus=generate) en kies **Standaard API-sleutel**, of kies je client onder **Snelle koppelingen** om de sleutel samen met het bijbehorende configuratiefragment te krijgen. Kopieer de sleutel nu: hij wordt maar één keer getoond. Een sleutel aanmaken vraagt **Aanmaken** op de rij **API en webhooks** van je rol; de rol **Beheerder** heeft dat. Details: [API-sleutels](/docs/api-keys). Volg daarna de stappen van je client:
 
 - [Claude Code](/docs/connect-cli#claude-code): één terminalopdracht
 - [Cursor](/docs/connect-cli#cursor): via de instellingen, twee klikken

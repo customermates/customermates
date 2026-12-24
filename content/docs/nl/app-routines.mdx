@@ -3,9 +3,9 @@ title: "Routines: geplande en gebeurtenisgestuurde Mate-runs"
 description: "Routines laten Mate op een schema of bij een gewijzigd record draaien, met het tegoed van de eigenaar, limieten, uitvoeringsstatussen en goedkeuringen."
 ---
 
-Een routine is een opgeslagen instructie plus een trigger. Wanneer de trigger afgaat, opent Customermates een nieuw assistentgesprek, stuurt je instructie mee en laat Mate zelfstandig aan het werk gaan. Routines bestaan alleen in Customermates Cloud, omdat ze het maandelijkse Mate-tegoed van de eigenaar gebruiken. Om een geplande instructie in plaats daarvan met je eigen sleutel van een aanbieder of je eigen runner uit te voeren, gebruik je een [automatisering volgens schema](/docs/app-automations#on-a-schedule) met een stap **Een agent vragen**.
+Een routine is een opgeslagen instructie plus een trigger. Wanneer de trigger afgaat, opent Customermates een nieuwe chat met Mate, stuurt je instructie mee en laat Mate zelfstandig aan het werk gaan. Routines bestaan alleen in Customermates Cloud, omdat ze het maandelijkse Mate-tegoed van de eigenaar gebruiken. Om een geplande instructie in plaats daarvan met je eigen sleutel van een aanbieder of je eigen runner uit te voeren, gebruik je een [automatisering volgens schema](/docs/app-automations#on-a-schedule) met een stap **Een agent vragen**.
 
-Wie routines ziet, hangt af van de rij **Routines en automatiseringen** van hun rol in [Rollen](app:settings/roles): **Leestoegang** **Alle** toont elke routine in de werkruimte, **Toegewezen** alleen hun eigen routines, en **Geen** verbergt [Routines](app:automations). Aanmaken vraagt **Aanmaken**, je eigen routines bewerken vraagt **Bewerken**. Iedereen die een routine kan zien, ziet de samenvattingen van de uitvoeringen; het volledige transcript blijft bij de persoon als wie de uitvoering is gedraaid.
+Wie routines ziet, hangt af van de rij **Automatiseringen** van hun rol in [Rollen](app:settings/roles): **Leestoegang** **Alle** toont elke routine in de werkruimte, **Toegewezen** alleen hun eigen routines, en **Geen** verbergt [Routines](app:automations). Aanmaken vraagt **Aanmaken**, je eigen routines bewerken vraagt **Bewerken**. Iedereen die een routine kan zien, ziet de samenvattingen van de uitvoeringen; het volledige transcript blijft bij de persoon als wie de uitvoering is gedraaid.
 
 ## Hoe maak ik een routine of automatisering aan? [#how-do-i-create-a-routine]
 
@@ -67,12 +67,12 @@ Open een routine om zijn **Uitvoeringen** te zien, de nieuwste eerst: naast de c
 
 | Status | Betekenis |
 | --- | --- |
-| **In wachtrij** | Wacht op de planner |
+| **In de wachtrij** | Wacht op de planner |
 | **Bezig** | Mate is aan het werk |
 | **Geslaagd** | De uitvoering heeft haar instructie afgerond |
 | **Gedeeltelijk** | Vroegtijdig gestopt, bijvoorbeeld bij de limiet per uitvoering of omdat een beleidsregel een actie weigerde |
 | **Mislukt** | Eindigde met een fout of zonder bruikbaar resultaat |
-| **Overgeslagen** | In de wachtrij, maar niet gestart: de routine was gepauzeerd, de uurlimiet was bereikt, het record voldeed niet meer aan de filters of aan de toegang van de eigenaar, de trigger was gewijzigd, de uitvoering was gestopt of de assistent was bezig met een andere uitvoering |
+| **Overgeslagen** | In de wachtrij, maar niet gestart: de routine was gepauzeerd, de uurlimiet was bereikt, het record voldeed niet meer aan de filters of aan de toegang van de eigenaar, de trigger was gewijzigd, de uitvoering was gestopt of Mate was bezig met een andere uitvoering |
 | **Geblokkeerd** | Mate kon niet starten omdat Customermates AI-werk had gepauzeerd, het tegoed van de eigenaar op was of de eigenaar inactief was, of omdat een andere toelatingscontrole mislukte. De uitvoering bevat een `error`-reden zoals `platformPaused` of `agentLimitReached`. Beheerders van de werkruimte kunnen een pauze van Customermates niet opheffen. Een beheerder van de werkruimte kan een routine los daarvan pauzeren; die reden is `adminPaused`. |
 
 Een uitvoering die stopt bij haar limiet per uitvoering van 10% van een Starter-tegoed, zegt dat in haar samenvatting en in **Details van de uitvoering**; die limiet staat los van het maandelijkse tegoed van de eigenaar. De uitvoering stopt vóór een modelronde wanneer het al getelde gebruik plus het maximum dat die ronde kan kosten, gereserveerd zoals beschreven onder [hoe een verzoek wordt afgerekend](/docs/app-assistant#credits), die limiet zou overschrijden.
