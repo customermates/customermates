@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 
@@ -9,14 +7,8 @@ import { Footer } from "@/app/components/footer/footer";
 import { CTASection } from "@/components/marketing/cta-section";
 import { HubPagination } from "@/components/marketing/hub-pagination";
 import { PostGridShell } from "@/components/marketing/post-grid-shell";
-import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { blogPostsSource, blogSource } from "@/core/fumadocs/source";
-import {
-  hubPageCountForSource,
-  hubPageHref,
-  paginateLocalizedHubPages,
-  resolveHubPageSegment,
-} from "@/core/seo/hub-pagination";
+import { hubPageCountForSource, paginateLocalizedHubPages, resolveHubPageSegment } from "@/core/seo/hub-pagination";
 import {
   DEFAULT_LOCALE,
   contentLocaleOrDefault,
@@ -37,19 +29,6 @@ export function blogHubPageFromSegment(raw: string): number {
   if (resolution.kind === "not-found") notFound();
 
   return resolution.page;
-}
-
-export async function generateBlogHubMetadata(locale: string, pageNumber: number): Promise<Metadata> {
-  const t = await getTranslations({ locale });
-
-  return generateMetadataFromMeta({
-    canonicalPath: hubPageHref("/blog", pageNumber),
-    locale,
-    route: "/blog",
-    descriptionSuffix: pageNumber > 1 ? t("Common.pageNumber", { page: pageNumber }) : undefined,
-    titleSuffix: pageNumber > 1 ? t("Common.pageNumber", { page: pageNumber }) : undefined,
-    noindex: pageNumber > 1,
-  });
 }
 
 export async function renderBlogHub(rawLocale: string, pageNumber: number) {

@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 
-import {
-  generateCompareHubMetadata,
-  renderCompareHub,
-  compareHubPageCount,
-  compareHubPageFromSegment,
-} from "../../compare-hub";
+import { renderCompareHub, compareHubPageCount, compareHubPageFromSegment } from "../../compare-hub";
 
+import { generateHubMetadata } from "@/core/seo/hub-metadata";
 import { hubPageStaticParams } from "@/core/seo/hub-pagination";
 import { isContentLocale } from "@/i18n/locale-registry";
 import { enableStaticLocale } from "@/i18n/static-locale";
@@ -21,7 +17,7 @@ export function generateStaticParams({ params }: { params: { locale: string } })
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, page } = await params;
-  return generateCompareHubMetadata(locale, compareHubPageFromSegment(page));
+  return generateHubMetadata("/compare", locale, compareHubPageFromSegment(page));
 }
 
 export default async function CompareHubPaginatedPage({ params }: Props) {
