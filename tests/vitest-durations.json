@@ -669,7 +669,6 @@
     "core/errors/__tests__/redact-unexpected-error.test.ts": 5,
     "core/errors/__tests__/report-application-error.test.ts": 69,
     "core/errors/__tests__/reportable-error.test.ts": 10,
-    "core/errors/__tests__/scrub-ad-identifiers.test.ts": 10,
     "core/errors/__tests__/scrub-prisma-arguments.test.ts": 3,
     "core/errors/__tests__/workspace-changed-error.test.ts": 5,
     "core/fumadocs/__tests__/collection-modules.test.ts": 20,
