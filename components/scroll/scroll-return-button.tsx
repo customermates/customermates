@@ -30,6 +30,7 @@ export function ScrollReturnButton({ className, direction, isAway, label, onRetu
             "absolute right-3 bottom-3 z-20 size-8 rounded-full border bg-background/95 text-muted-foreground shadow-md backdrop-blur",
             className,
           )}
+          data-scroll-return={direction}
           size="icon"
           type="button"
           variant="secondary"

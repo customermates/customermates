@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { chromium, type Browser } from "@playwright/test";
 
 import { newCaptureContext, openReadyPage, sha256, withRetries, workspaceTimeZone } from "./lib/capture-page";
+import { captureRevision } from "./lib/capture-revision";
 import { parseCaptureSolutionStageArgs, type CaptureSolutionStageOptions } from "./lib/capture-solution-stage-options";
 import { solutionTargetPath, solutionNavRouteForPlanItem } from "./lib/solution-nav-routes";
 
@@ -16,6 +17,7 @@ import {
   checkSolutionCaptureManifest,
 } from "@/core/solutions/solution-captures";
 import { SOLUTION_CATALOG, SOLUTION_DATA_LOCALES, solutionDataLocales } from "@/core/solutions/solution-catalog";
+import { mapInParallel } from "@/core/utils/map-in-parallel";
 import { ASSET_LOCALES } from "@/i18n/locale-registry";
 import {
   SOLUTION_STAGE_CAPTURE_VIEWPORT,
@@ -73,10 +75,6 @@ function sortKeys(value: unknown): unknown {
 
 function writeJson(path: string, value: unknown): void {
   writeFileSync(path, `${JSON.stringify(sortKeys(value), null, 2)}\n`);
-}
-
-function git(args: string[]): string {
-  return execFileSync("git", args, { cwd: ROOT, encoding: "utf8" }).trim();
 }
 
 function readStage(): SolutionStageCaptures {
@@ -251,7 +249,7 @@ function stageBytes(): number {
   return checkSolutionStageCaptures(readStage(), { baseBytes: 0, readFile: readFacts, requireAll: false }).totalBytes;
 }
 
-async function capturePhone(options: CaptureSolutionStageOptions, dirty: string): Promise<void> {
+async function capturePhone(options: CaptureSolutionStageOptions, revision: string): Promise<void> {
   const { routes } = readStage();
   const fullPlan = solutionStagePhonePlan(routes);
   const plan = narrowPlan(fullPlan, options.only, options.locales);
@@ -259,7 +257,6 @@ async function capturePhone(options: CaptureSolutionStageOptions, dirty: string)
   const phone = readPhone();
   const entries = new Map(phone.entries.map((entry) => [entry.key, entry]));
   const order = fullPlan.map((item) => item.key);
-  const revision = `${git(["rev-parse", "--short=9", "HEAD"])}${dirty ? "-dirty" : ""}`;
   const persist = () =>
     writeJson(PHONE_PATH, {
       capturedOn: new Date().toISOString().slice(0, 10),
@@ -271,11 +268,11 @@ async function capturePhone(options: CaptureSolutionStageOptions, dirty: string)
   console.log(`per-image cap ${cap} bytes for ${fullPlan.length} phone stage captures`);
   const browser = await chromium.launch();
   try {
-    for (const item of plan) {
+    await mapInParallel(plan, options.workers, async (item) => {
       const entry = await withRetries(item.key, () => captureItem(browser, options.baseUrl, item, cap, PHONE_VARIANT));
       entries.set(item.key, entry);
       persist();
-    }
+    });
   } finally {
     await browser.close();
   }
@@ -283,14 +280,12 @@ async function capturePhone(options: CaptureSolutionStageOptions, dirty: string)
 }
 
 async function capture(options: CaptureSolutionStageOptions): Promise<void> {
-  const dirty = git(["status", "--porcelain", "--untracked-files=no"]);
-  if (dirty && !options.allowDirty)
-    throw new Error("Commit or stash tracked changes before capturing (or pass --allow-dirty)");
-
-  if (options.phone) return capturePhone(options, dirty);
+  const revision = captureRevision(options);
+  if (options.phone) return capturePhone(options, revision);
 
   if (options.withMain) {
-    const args = ["tsx", "scripts/capture-solutions.ts", "--base-url", options.baseUrl, "--allow-dirty"];
+    const args = ["tsx", "scripts/capture-solutions.ts", "--base-url", options.baseUrl, "--revision", revision];
+    args.push("--workers", String(options.workers));
     if (options.only.length > 0) args.push("--only", options.only.join(","));
     if (options.locales.length > 0) args.push("--locales", options.locales.join(","));
     execFileSync("npx", args, { cwd: ROOT, stdio: "inherit" });
@@ -304,7 +299,6 @@ async function capture(options: CaptureSolutionStageOptions): Promise<void> {
   );
   const entries = new Map(stage.entries.map((entry) => [entry.key, entry]));
   const order = fullPlan.map((item) => item.key);
-  const revision = `${git(["rev-parse", "--short=9", "HEAD"])}${dirty ? "-dirty" : ""}`;
   const written: string[] = [];
 
   const persist = () =>
@@ -319,12 +313,12 @@ async function capture(options: CaptureSolutionStageOptions): Promise<void> {
   console.log(`per-image cap ${cap} bytes for ${fullPlan.length} stage captures`);
   const browser = await chromium.launch();
   try {
-    for (const item of plan) {
+    await mapInParallel(plan, options.workers, async (item) => {
       const entry = await withRetries(item.key, () => captureItem(browser, options.baseUrl, item, cap));
       entries.set(item.key, entry);
       written.push(`public${item.src}`);
       persist();
-    }
+    });
   } finally {
     await browser.close();
   }
