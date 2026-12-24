@@ -126,7 +126,7 @@ Self-hosting is two files (`docker-compose.yml` and `.env`) plus `docker compose
 ### Prerequisites
 
 - Docker with Docker Compose v2, on `linux/amd64` or `linux/arm64`.
-- At least 2 GB RAM for the app container (it starts with less than 0.5 GB and uses about 1 GB once pages have been opened; the rest is for imports and background work; the image sizes its heap to three quarters of the container's memory limit, or to `NODE_HEAP_MB`), plus about 100 MB for the database.
+- At least 2 GB RAM for the app container (it starts with about 0.8 GB and uses most of the 2 GB once many pages have been opened; the image sizes its heap to three quarters of the container's memory limit, or to `NODE_HEAP_MB`), plus about 100 MB for the database.
 - 15 GB of free disk: the image is a download of about 1 GB and takes about 5 GB, and an update keeps the old image until you delete it. A thousand records need about 80 MB; uploaded files come on top.
 - A domain name if you want TLS (optional for a first try).
 
