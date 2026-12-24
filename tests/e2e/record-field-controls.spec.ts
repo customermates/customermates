@@ -144,7 +144,7 @@ test("configures and persists every field type, multiple values and calendar con
         await dialog.getByRole("button", { name: "Add attribute", exact: true }).click();
         await popover.getByRole("button", { name: "Probability %", exact: true }).click();
         await dialog.getByRole("textbox", { name: "Probability %", exact: true }).fill("0");
-        await dialog.getByRole("combobox", { name: "Color", exact: true }).click();
+        await dialog.getByRole("combobox", { name: "Colour", exact: true }).click();
         await page.getByRole("option", { name: "Green", exact: true }).click();
         await addAttribute("priority");
         await dialog.getByRole("textbox", { name: "priority", exact: true }).fill("2.25");

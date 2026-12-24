@@ -1868,7 +1868,7 @@
       "default": "Blue",
       "destructive": "Red",
       "info": "Sky",
-      "secondary": "Gray",
+      "secondary": "Grey",
       "success": "Green",
       "warning": "Yellow"
     },
@@ -2519,7 +2519,7 @@
         "showLegend": "Show legend",
         "showWholePeriod": "Show whole time period",
         "smoothLine": "Smooth line",
-        "useGroupColors": "Use option colors"
+        "useGroupColors": "Use option colours"
       },
       "email": "Email",
       "emails": "Emails",
@@ -3074,8 +3074,8 @@
       "addTitle": "Add widget",
       "appearance": {
         "chartStyle": "Chart style",
-        "colorOption": "Color {number}",
-        "colors": "Colors",
+        "colorOption": "Colour {number}",
+        "colors": "Colours",
         "showFilters": "Show activity count and filters",
         "showOverall": "Show overall total",
         "showSourceAndFilters": "Show source and filters"
@@ -3295,7 +3295,7 @@
     "boardMoveTarget": "Move record to {group}.",
     "boardPickedUp": "Record picked up.",
     "calendar": {
-      "colorField": "Color by",
+      "colorField": "Colour by",
       "createOn": "New record on {date}",
       "dateField": "Date field",
       "emptyRange": "Nothing scheduled in this period.",
@@ -5040,7 +5040,7 @@
     "snapshot": "Download a snapshot",
     "snapshotDescription": "Download the currently displayed period and enabled sources. This file does not update automatically.",
     "sourceActions": "Actions for {source}",
-    "sourceColor": "Source color",
+    "sourceColor": "Source colour",
     "sources": "Date sources",
     "sourceSettings": "Date source settings",
     "sourceUnavailable": "A date source is unavailable. Check its fields, filters or permissions.",
@@ -5373,8 +5373,8 @@
     "addressField": "Address field",
     "attribution": "Map data: Natural Earth",
     "cluster": "{count, plural, one {# record, zoom in} other {# records, zoom in}}",
-    "colorBy": "Color by",
-    "colorSummary": "colored by {field}",
+    "colorBy": "Colour by",
+    "colorSummary": "coloured by {field}",
     "detailField": "Detail field",
     "failed": "The map could not be loaded.",
     "label": "Map of {name}",
@@ -5643,7 +5643,7 @@
         "open": "Open link"
       }
     },
-    "color": "Color",
+    "color": "Colour",
     "configurationDeletion": {
       "blockedMessage": "{name} can't be deleted while other parts of your setup still use it.",
       "blockers": {
@@ -5854,7 +5854,7 @@
       "handshake": "Growth",
       "hardDrive": "Storage",
       "headset": "Service desk",
-      "heart": "Favorite",
+      "heart": "Favourite",
       "home": "Property",
       "hotel": "Hotel",
       "idCard": "ID card",
@@ -5925,8 +5925,8 @@
     },
     "lineItem": "Line item",
     "lineItems": "Line items",
-    "linkColor": "Linked record color",
-    "linkColorHelp": "Color used for links to records from this list throughout the app.",
+    "linkColor": "Linked record colour",
+    "linkColorHelp": "Colour used for links to records from this list throughout the app.",
     "linkedRecordCount": "{count} linked records",
     "linkedRecordsSummary": "{count, plural, one {# record} other {# records}} linked to {name}",
     "linkedType": "Link to",
@@ -6349,7 +6349,7 @@
     "pausedHelp": "This automation is currently paused and will not be executed.",
     "planPaused": "Paused, Free plan",
     "promptExampleEvent": "Read the record that changed and reply with one sentence on what it means.",
-    "promptExampleSchedule": "Summarise the deals that moved since yesterday and reply with a short list.",
+    "promptExampleSchedule": "Summarize the deals that moved since yesterday and reply with a short list.",
     "scheduleTimeZone": "Times are shown in {timezone}.",
     "tabsLabel": "Automation sections",
     "useSchedulePreset": "Switch to a preset"
@@ -6394,7 +6394,7 @@
     "turnError": "The assistant could not complete this run."
   },
   "RoutinesCard": {
-    "emptyBody": "Mate can work while you are away. For example: summarise the deals that moved every weekday morning, or draft a thank-you email when one is won.",
+    "emptyBody": "Mate can work while you are away. For example: summarize the deals that moved every weekday morning, or draft a thank-you email when one is won.",
     "emptyTitle": "No scheduled automations yet"
   },
   "RoutineSchedule": {

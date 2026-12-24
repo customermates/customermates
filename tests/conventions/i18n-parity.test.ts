@@ -160,7 +160,6 @@ const ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS = new Set([
   "es:ContactPage.form.founderName",
   "fr:ContactPage.form.founderName",
   "it:ContactPage.form.founderName",
-  "es:Dashboard.widgetEditor.appearance.colorOption",
   "de:DocsSidebar.openapi",
   "de:OnboardingWizard.ai.choices.claudeDesktop",
   "de:OnboardingWizard.ai.choices.openai",

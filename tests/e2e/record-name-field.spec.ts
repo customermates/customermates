@@ -110,11 +110,11 @@ test("changes the display-name mapping and link color in General and carries the
   await openConfigure(page, typeId);
   await expect(page.getByRole("combobox", { name: "Record name", exact: true })).toContainText("Name");
   await choose(page, "Record name", "Alias");
-  await choose(page, "Linked record color", "Green");
+  await choose(page, "Linked record colour", "Green");
   await configureSaveBar(page).getByRole("button", { name: "Cancel", exact: true }).click();
   await expect(page.getByRole("combobox", { name: "Record name", exact: true })).toContainText("Name");
   await choose(page, "Record name", "Alias");
-  await choose(page, "Linked record color", "Green");
+  await choose(page, "Linked record colour", "Green");
   await saveGeneral(page);
   let model = await readModel(database, companyId);
   expect(model.types.find((type) => type.id === typeId)).toMatchObject({ primaryFieldId: aliasId, color: "success" });

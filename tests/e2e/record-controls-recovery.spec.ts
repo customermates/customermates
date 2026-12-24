@@ -637,14 +637,14 @@ test("uses Average, Minimum and Maximum at record grain, groups through relation
       exact: true,
     }),
   ).not.toBeChecked();
-  await expect(dialog.getByRole("button", { name: "Colors", exact: true })).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Colours", exact: true })).toBeVisible();
   await dialog
     .getByRole("switch", {
       name: english.Common.inputs.displayOptions.useGroupColors,
       exact: true,
     })
     .check();
-  await expect(dialog.getByRole("button", { name: "Colors", exact: true })).toHaveCount(0);
+  await expect(dialog.getByRole("button", { name: "Colours", exact: true })).toHaveCount(0);
   await expectChartPreview(page, "€10.00", { New: "€5.00", Won: "€12.50" });
   const fills = async () => [
     ...new Set(

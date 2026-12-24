@@ -76,10 +76,10 @@ test("persists every chart style, appearance, a copied template, resizing and de
         if (displayType !== DisplayType.areaChart)
           await dialog.getByRole("switch", { name: "Reverse Y-axis", exact: true }).check();
       }
-      await dialog.getByRole("button", { name: "Colors", exact: true }).click();
-      const secondColor = page.getByRole("menuitemcheckbox", { name: "Color 2", exact: true });
+      await dialog.getByRole("button", { name: "Colours", exact: true }).click();
+      const secondColor = page.getByRole("menuitemcheckbox", { name: "Colour 2", exact: true });
       if ((await secondColor.getAttribute("aria-checked")) !== "true") await secondColor.click();
-      const firstColor = page.getByRole("menuitemcheckbox", { name: "Color 4", exact: true });
+      const firstColor = page.getByRole("menuitemcheckbox", { name: "Colour 4", exact: true });
       if ((await firstColor.getAttribute("aria-checked")) === "true") await firstColor.click();
       await page.keyboard.press("Escape");
       const save = dialog.getByRole("button", { name: "Save", exact: true });
