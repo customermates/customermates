@@ -269,7 +269,7 @@ describe("generic widget modal", () => {
     start(store);
     store.onChange("name", "a".repeat(256));
     await store.onSubmit();
-    expect(store.getError("name")).toEqual(["Common.limits.textTooLong"]);
+    expect(store.getError("name")).toEqual(["Validation.textTooLong"]);
     expect(mocks.upsertRecordWidgetAction).not.toHaveBeenCalled();
   });
   it("ignores a duplicate submit while saving", async () => {

@@ -2579,17 +2579,6 @@
         "updated": "Attività aggiornata (precedente)"
       }
     },
-    "limits": {
-      "listTooLong": "Mantieni al massimo {maximum, plural, one {una voce} other {# voci}}.",
-      "listTooShort": "Aggiungi almeno {minimum, plural, one {una voce} other {# voci}}.",
-      "numberNotAbove": "Inserisci un numero maggiore di {minimum, number}.",
-      "numberNotBelow": "Inserisci un numero minore di {maximum, number}.",
-      "numberTooLarge": "Inserisci {maximum, number} o meno.",
-      "numberTooSmall": "Inserisci {minimum, number} o più.",
-      "textTooLong": "Usa al massimo {maximum, plural, one {un carattere} other {# caratteri}}.",
-      "textTooShort": "Usa almeno {minimum, plural, one {un carattere} other {# caratteri}}.",
-      "wholeNumber": "Inserisci un numero intero."
-    },
     "locales": {
       "de": "Tedesco",
       "en": "Inglese",
@@ -7101,6 +7090,18 @@
   "UserSettingsForm": {
     "displayLanguageHint": "Definisce la lingua dell'interfaccia: etichette, pulsanti e così via.",
     "formattingLocaleHint": "Definisce il formato di numeri, date e valute."
+  },
+  "Validation": {
+    "numberNotAbove": "Inserisci un numero maggiore di {min, number}.",
+    "numberNotBelow": "Inserisci un numero minore di {max, number}.",
+    "numberTooLarge": "Inserisci {max, number} o meno.",
+    "numberTooSmall": "Inserisci {min, number} o più.",
+    "textLength": "Usa esattamente {length, plural, one {un carattere} other {# caratteri}}.",
+    "textTooLong": "Usa al massimo {max, plural, one {un carattere} other {# caratteri}}.",
+    "textTooShort": "Usa almeno {min, plural, one {un carattere} other {# caratteri}}.",
+    "tooFewEntries": "Aggiungi almeno {min, plural, one {una voce} other {# voci}}.",
+    "tooManyEntries": "Mantieni al massimo {max, plural, one {una voce} other {# voci}}.",
+    "wholeNumberExpected": "Inserisci un numero intero."
   },
   "VerifyEmail": {
     "expiry": "Il codice è valido per {minutes} minuti. Inseriscilo nel browser in cui ti sei registrato.",

@@ -2579,17 +2579,6 @@
         "updated": "Task updated (legacy)"
       }
     },
-    "limits": {
-      "listTooLong": "Keep at most {maximum, plural, one {one entry} other {# entries}}.",
-      "listTooShort": "Add at least {minimum, plural, one {one entry} other {# entries}}.",
-      "numberNotAbove": "Enter a number greater than {minimum, number}.",
-      "numberNotBelow": "Enter a number less than {maximum, number}.",
-      "numberTooLarge": "Enter {maximum, number} or less.",
-      "numberTooSmall": "Enter {minimum, number} or more.",
-      "textTooLong": "Use at most {maximum, plural, one {one character} other {# characters}}.",
-      "textTooShort": "Use at least {minimum, plural, one {one character} other {# characters}}.",
-      "wholeNumber": "Enter a whole number."
-    },
     "locales": {
       "de": "German",
       "en": "English",
@@ -7101,6 +7090,18 @@
   "UserSettingsForm": {
     "displayLanguageHint": "Controls the UI language: labels, buttons, etc.",
     "formattingLocaleHint": "Controls how numbers, dates, and currencies are formatted."
+  },
+  "Validation": {
+    "numberNotAbove": "Enter a number greater than {min, number}.",
+    "numberNotBelow": "Enter a number less than {max, number}.",
+    "numberTooLarge": "Enter {max, number} or less.",
+    "numberTooSmall": "Enter {min, number} or more.",
+    "textLength": "Use exactly {length, plural, one {one character} other {# characters}}.",
+    "textTooLong": "Use at most {max, plural, one {one character} other {# characters}}.",
+    "textTooShort": "Use at least {min, plural, one {one character} other {# characters}}.",
+    "tooFewEntries": "Add at least {min, plural, one {one entry} other {# entries}}.",
+    "tooManyEntries": "Keep at most {max, plural, one {one entry} other {# entries}}.",
+    "wholeNumberExpected": "Enter a whole number."
   },
   "VerifyEmail": {
     "expiry": "The code is valid for {minutes} minutes. Enter it in the browser where you signed up.",

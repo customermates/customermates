@@ -2579,17 +2579,6 @@
         "updated": "Taak bijgewerkt (verouderd)"
       }
     },
-    "limits": {
-      "listTooLong": "Gebruik maximaal {maximum, plural, one {één item} other {# items}}.",
-      "listTooShort": "Voeg minstens {minimum, plural, one {één item} other {# items}} toe.",
-      "numberNotAbove": "Voer een getal groter dan {minimum, number} in.",
-      "numberNotBelow": "Voer een getal kleiner dan {maximum, number} in.",
-      "numberTooLarge": "Voer {maximum, number} of minder in.",
-      "numberTooSmall": "Voer {minimum, number} of meer in.",
-      "textTooLong": "Gebruik maximaal {maximum, plural, one {één teken} other {# tekens}}.",
-      "textTooShort": "Gebruik minstens {minimum, plural, one {één teken} other {# tekens}}.",
-      "wholeNumber": "Voer een geheel getal in."
-    },
     "locales": {
       "de": "Duits",
       "en": "Engels",
@@ -7101,6 +7090,18 @@
   "UserSettingsForm": {
     "displayLanguageHint": "Bepaalt de taal van de interface: labels, knoppen, enzovoort.",
     "formattingLocaleHint": "Bepaalt hoe getallen, datums en valuta worden opgemaakt."
+  },
+  "Validation": {
+    "numberNotAbove": "Voer een getal groter dan {min, number} in.",
+    "numberNotBelow": "Voer een getal kleiner dan {max, number} in.",
+    "numberTooLarge": "Voer {max, number} of minder in.",
+    "numberTooSmall": "Voer {min, number} of meer in.",
+    "textLength": "Gebruik precies {length, plural, one {één teken} other {# tekens}}.",
+    "textTooLong": "Gebruik maximaal {max, plural, one {één teken} other {# tekens}}.",
+    "textTooShort": "Gebruik minstens {min, plural, one {één teken} other {# tekens}}.",
+    "tooFewEntries": "Voeg minstens {min, plural, one {één item} other {# items}} toe.",
+    "tooManyEntries": "Gebruik maximaal {max, plural, one {één item} other {# items}}.",
+    "wholeNumberExpected": "Voer een geheel getal in."
   },
   "VerifyEmail": {
     "expiry": "De code is {minutes} minuten geldig. Voer hem in de browser in waarin je je hebt aangemeld.",

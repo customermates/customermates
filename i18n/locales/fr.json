@@ -2579,17 +2579,6 @@
         "updated": "Tâche mise à jour (ancien)"
       }
     },
-    "limits": {
-      "listTooLong": "Gardez au maximum {maximum, plural, one {une entrée} other {# entrées}}.",
-      "listTooShort": "Ajoutez au moins {minimum, plural, one {une entrée} other {# entrées}}.",
-      "numberNotAbove": "Saisissez un nombre supérieur à {minimum, number}.",
-      "numberNotBelow": "Saisissez un nombre inférieur à {maximum, number}.",
-      "numberTooLarge": "Saisissez {maximum, number} ou moins.",
-      "numberTooSmall": "Saisissez {minimum, number} ou plus.",
-      "textTooLong": "Utilisez au maximum {maximum, plural, one {un caractère} other {# caractères}}.",
-      "textTooShort": "Utilisez au moins {minimum, plural, one {un caractère} other {# caractères}}.",
-      "wholeNumber": "Saisissez un nombre entier."
-    },
     "locales": {
       "de": "Allemand",
       "en": "Anglais",
@@ -7101,6 +7090,18 @@
   "UserSettingsForm": {
     "displayLanguageHint": "Détermine la langue de l’interface : libellés, boutons, etc.",
     "formattingLocaleHint": "Détermine le format des nombres, des dates et des devises."
+  },
+  "Validation": {
+    "numberNotAbove": "Saisissez un nombre supérieur à {min, number}.",
+    "numberNotBelow": "Saisissez un nombre inférieur à {max, number}.",
+    "numberTooLarge": "Saisissez {max, number} ou moins.",
+    "numberTooSmall": "Saisissez {min, number} ou plus.",
+    "textLength": "Utilisez exactement {length, plural, one {un caractère} other {# caractères}}.",
+    "textTooLong": "Utilisez au maximum {max, plural, one {un caractère} other {# caractères}}.",
+    "textTooShort": "Utilisez au moins {min, plural, one {un caractère} other {# caractères}}.",
+    "tooFewEntries": "Ajoutez au moins {min, plural, one {une entrée} other {# entrées}}.",
+    "tooManyEntries": "Gardez au maximum {max, plural, one {une entrée} other {# entrées}}.",
+    "wholeNumberExpected": "Saisissez un nombre entier."
   },
   "VerifyEmail": {
     "expiry": "Le code est valable {minutes} minutes. Saisissez-le dans le navigateur où vous vous êtes inscrit.",
