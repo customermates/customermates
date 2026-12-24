@@ -163,7 +163,7 @@ describe("homepage visual-system adoption", () => {
     expect(stage).toContain('role="tabpanel"');
     expect(stage).toContain("aria-selected={isActive}");
     expect(stage).toContain("inert={index !== activeIndex}");
-    expect(stage).toContain("tabIndex={index === activeIndex ? 0 : -1}");
+    expect(stage).toContain("tabIndex={isActive ? 0 : -1}");
     expect(stage).toContain("index === activeIndex || loadedTabs.has(index)");
     expect(stage).toContain("onFocus={stopOnVisitorFocus}");
     expect(stage).toContain("if (event.target instanceof HTMLIFrameElement && !hovered) return;");
