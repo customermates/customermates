@@ -11,6 +11,7 @@ import { ASSET_LOCALES } from "@/i18n/locale-registry";
 import {
   HOMEPAGE_CAPTURE_EVIDENCE,
   HOMEPAGE_CAPTURE_PROVENANCE,
+  HOMEPAGE_CAPTURE_SHA256,
 } from "@/app/[locale]/(static)/components/homepage-capture-provenance";
 import { HOMEPAGE_CAPTURES, type HomepageCaptureName } from "@/app/[locale]/(static)/components/homepage-captures";
 
@@ -119,7 +120,7 @@ describe("homepage visual-system adoption", () => {
           const file = readFileSync(join(CAPTURE_ROOT, theme, `${name}-${locale}.png`));
 
           expect(createHash("sha256").update(new Uint8Array(file)).digest("hex"), `${theme}/${name}-${locale}`).toBe(
-            evidence.sha256[locale][theme],
+            HOMEPAGE_CAPTURE_SHA256[name][locale][theme],
           );
           expect(pngDimensions(file), `${theme}/${name}-${locale}`).toEqual(HOMEPAGE_CAPTURES[name][locale]);
         }
@@ -128,8 +129,10 @@ describe("homepage visual-system adoption", () => {
   });
 
   it("keeps capture evidence out of the client bundle", () => {
-    expect(readComponent("homepage-captures.ts")).not.toMatch(/sha256|scenario|[0-9a-f]{64}/u);
-    expect(componentSource).not.toContain("homepage-capture-provenance");
+    for (const file of ["homepage-captures.ts", "homepage-captures.json"]) {
+      expect(readComponent(file), file).not.toMatch(/capture-run|sha256|scenario|[0-9a-f]{64}/u);
+    }
+    expect(componentSource).not.toMatch(/homepage-capture-(?:provenance|run)/u);
   });
 
   it("renders captures in both themes and swaps to phone captures on small screens", () => {
