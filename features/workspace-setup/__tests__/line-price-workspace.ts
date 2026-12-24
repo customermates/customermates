@@ -163,10 +163,6 @@ async function setUpWorkspace(adjust: (change: ConfigurationChange) => Configura
   };
 }
 
-/**
- * A workspace as the guided setup builds it, with offerings, deals and line items. Callers mock `@/env` and
- * `next-intl/server` the way the record database tests do.
- */
 export async function createLinePriceWorkspace(
   adjust: (change: ConfigurationChange) => ConfigurationChange = (change) => change,
 ) {
