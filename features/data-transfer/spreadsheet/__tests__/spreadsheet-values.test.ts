@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
 
+import deMessages from "@/i18n/locales/de.json";
+import enMessages from "@/i18n/locales/en.json";
+import esMessages from "@/i18n/locales/es.json";
+import frMessages from "@/i18n/locales/fr.json";
+import itMessages from "@/i18n/locales/it.json";
+import nlMessages from "@/i18n/locales/nl.json";
+import plMessages from "@/i18n/locales/pl.json";
+import ptMessages from "@/i18n/locales/pt.json";
+import { APP_LOCALES, type AppLocale } from "@/i18n/locale-registry";
+
 import {
   defaultDateOrder,
   normalizeEmail,
@@ -14,6 +24,17 @@ import {
   requiredNamePart,
   splitPersonName,
 } from "../spreadsheet-values";
+
+const YES_AND_NO = {
+  de: { yes: [deMessages.RecordModel.yes, "WAHR"], no: [deMessages.RecordModel.no, "FALSCH"] },
+  en: { yes: [enMessages.RecordModel.yes, "TRUE"], no: [enMessages.RecordModel.no, "FALSE"] },
+  es: { yes: [esMessages.RecordModel.yes, "VERDADERO"], no: [esMessages.RecordModel.no, "FALSO"] },
+  fr: { yes: [frMessages.RecordModel.yes, "VRAI"], no: [frMessages.RecordModel.no, "FAUX"] },
+  it: { yes: [itMessages.RecordModel.yes, "VERO"], no: [itMessages.RecordModel.no, "FALSO"] },
+  nl: { yes: [nlMessages.RecordModel.yes, "WAAR"], no: [nlMessages.RecordModel.no, "ONWAAR"] },
+  pl: { yes: [plMessages.RecordModel.yes, "PRAWDA"], no: [plMessages.RecordModel.no, "FAŁSZ"] },
+  pt: { yes: [ptMessages.RecordModel.yes, "VERDADEIRO"], no: [ptMessages.RecordModel.no, "FALSO"] },
+} satisfies Record<AppLocale, { yes: string[]; no: string[] }>;
 
 describe("spreadsheet value parsing", () => {
   it("parses German and English decimals into canonical decimal strings", () => {
@@ -101,6 +122,13 @@ describe("spreadsheet value parsing", () => {
     expect(normalizeUrl("https://example.com")).toBe("https://example.com");
     expect(normalizeUrl("javascript:alert(1)")).toBeNull();
     expect(normalizeUrl("ftp://example.com")).toBeNull();
+  });
+
+  it.each(APP_LOCALES)("reads the yes and no of the app and the truth values of Excel in %s", (locale) => {
+    const spellings = (words: string[]) => words.flatMap((word) => [word, word.toUpperCase(), word.normalize("NFD")]);
+    const { yes, no } = YES_AND_NO[locale];
+    expect(spellings(yes).filter((word) => parseSpreadsheetBoolean(word) !== true)).toEqual([]);
+    expect(spellings(no).filter((word) => parseSpreadsheetBoolean(word) !== false)).toEqual([]);
   });
 
   it("splits a full person name into first and last name", () => {

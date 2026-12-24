@@ -25,8 +25,49 @@ const SEPARATORS = [
 ] as const;
 const SPLIT_DATE_PATTERN = /(?<![\d/-])(\d{1,2})([/-])(\d{1,2})\2(?:\d{4}|\d{2})(?!\d)/g;
 const CURRENCY_CODE = /(?<![A-Za-z])[A-Z]{3}(?![A-Za-z])/;
-const TRUE_WORDS = new Set(["true", "yes", "y", "1", "x", "ja", "j", "wahr", "✓", "✔", "on"]);
-const FALSE_WORDS = new Set(["false", "no", "n", "0", "nein", "falsch", "off"]);
+const TRUE_WORDS = new Set([
+  "true",
+  "yes",
+  "y",
+  "1",
+  "x",
+  "✓",
+  "✔",
+  "on",
+  "ja",
+  "j",
+  "wahr",
+  "sí",
+  "si",
+  "verdadero",
+  "oui",
+  "vrai",
+  "sì",
+  "vero",
+  "waar",
+  "tak",
+  "prawda",
+  "sim",
+  "verdadeiro",
+]);
+const FALSE_WORDS = new Set([
+  "false",
+  "no",
+  "n",
+  "0",
+  "off",
+  "nein",
+  "falsch",
+  "falso",
+  "non",
+  "faux",
+  "nee",
+  "onwaar",
+  "nie",
+  "fałsz",
+  "não",
+  "nao",
+]);
 const DATE_PATTERN = /^(\d{1,4})([./-])(\d{1,2})\2(\d{1,4})\.?$/;
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_PATTERN = /^(\d{1,2}):(\d{2})(?::(\d{2})(?:\.(\d{1,6}))?)?\s*([ap]\.?m\.?)?$/i;
@@ -203,7 +244,7 @@ export function parseSpreadsheetBoolean(cell: SpreadsheetCell): boolean | null {
   if (typeof cell === "boolean") return cell;
   if (typeof cell === "number") return cell === 1 ? true : cell === 0 ? false : null;
   if (typeof cell !== "string") return null;
-  const word = cell.trim().toLowerCase();
+  const word = matchOptionKey(cell);
   if (TRUE_WORDS.has(word)) return true;
   if (FALSE_WORDS.has(word)) return false;
   return null;

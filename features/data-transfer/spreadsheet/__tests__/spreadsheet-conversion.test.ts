@@ -183,6 +183,21 @@ describe("convertSpreadsheet", () => {
     });
   });
 
+  it("keeps a row that says yes or no in the language of the workspace", () => {
+    const table = tableOf("Firma;Kunde\nAlpha;Oui\nBeta;Nee\nGamma;Tak\nDelta;Não\n");
+    const mapping = organizationMapping([
+      ["Firma", "organization.name"],
+      ["Kunde", "organization.customer"],
+    ]);
+    const result = convertSpreadsheet(table, mapping, model(), { idempotencyKey: "yes-no-1", related: new Map() });
+    expect(result.errors).toEqual([]);
+    expect(
+      result.documents[0].records.map(
+        (_record, index) => values(result.documents[0], index)[id("organization.customer")],
+      ),
+    ).toEqual([true, false, true, false].map((value) => ({ state: "value", value: { kind: "boolean", value } })));
+  });
+
   it("imports an address column as an unverified address", () => {
     const table = tableOf("Firma;Adresse\nAlpha GmbH;Hauptstr. 1, 10115 Berlin\nBeta AG;\n");
     const mapping = organizationMapping([
