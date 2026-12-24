@@ -40,9 +40,12 @@ export class RecordFieldValueStore extends BaseFormStore<{ value: unknown }> {
   }
   onSubmit = async () => this.apply(false);
   apply = async (clear: boolean) => {
-    if (this.isReadOnly || this.isLoading) return;
+    if (this.isReadOnly || this.isLoading || (this.waitsForUploads && !clear)) return;
     if (clear) this.uploads.clear();
-    else if (this.uploads.pending && !(await this.uploadsFinished())) return;
+    else if (this.uploads.unsaved) {
+      if (!(await this.uploadsFinished())) return;
+      if (!this.hasUnsavedChanges) return this.done();
+    }
     const value = clear ? null : recordInputValue(toJS(this.form.value), this.field);
     const invalid = value && recordValueIssueMessage(this.rootStore, value, this.field);
     if (invalid) {
@@ -146,7 +149,7 @@ export const RecordFieldValueEditor = observer(function RecordFieldValueEditor({
           <div className="grow" />
 
           <FormFooterActions
-            dirty={Boolean(store.uploads.pending) || (store.hasUnsavedChanges && value !== undefined && value !== "")}
+            dirty={Boolean(store.uploads.unsaved) || (store.hasUnsavedChanges && value !== undefined && value !== "")}
             placement="overlay"
             saving={store.isLoading || busy}
             store={store}

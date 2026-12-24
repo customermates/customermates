@@ -116,7 +116,8 @@ describe("record editor uploads", () => {
     void store.onSubmit();
     await Promise.resolve();
     expect(mocks.mutateRecordAction).not.toHaveBeenCalled();
-    expect(store.isLoading).toBe(true);
+    expect(store.waitsForUploads).toBe(true);
+    expect(store.isDisabled).toBe(false);
 
     transfer.finish({ ok: true, message: null, aborted: false });
     await saving;
@@ -126,6 +127,7 @@ describe("record editor uploads", () => {
       fieldId: filesId,
       value: { kind: "file", value: ["uploaded-1"] },
     });
+    expect(store.waitsForUploads).toBe(false);
     expect(store.isLoading).toBe(false);
   });
 
@@ -141,8 +143,9 @@ describe("record editor uploads", () => {
 
     expect(mocks.mutateRecordAction).not.toHaveBeenCalled();
     expect(store.isOpen).toBe(true);
-    expect(store.isLoading).toBe(false);
-    expect(store.uploads.uploads).toEqual([expect.objectContaining({ phase: "failed", failure: "Upload failed" })]);
+    expect(store.waitsForUploads).toBe(false);
+    expect(store.getError(`values.${filesId}`)).toEqual(["Upload failed"]);
+    expect(store.hasUnsavedChanges).toBe(true);
   });
 
   it("counts a running upload as unsaved and stops it with the changes it belongs to", async () => {

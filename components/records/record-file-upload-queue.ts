@@ -43,6 +43,8 @@ export class RecordFileUploadQueue implements FormUploads {
       uploads: observable.ref,
       uploaded: observable.ref,
       pending: computed,
+      unsaved: computed,
+      failures: computed,
       add: action,
       keep: action,
       remove: action,
@@ -54,6 +56,16 @@ export class RecordFileUploadQueue implements FormUploads {
     return runningUploads(this.uploads).length;
   }
 
+  get unsaved() {
+    return this.uploads.length;
+  }
+
+  get failures(): Record<string, string[]> {
+    const failures: Record<string, string[]> = {};
+    for (const { fieldId, failure } of this.uploads) if (fieldId && failure) (failures[fieldId] ??= []).push(failure);
+    return failures;
+  }
+
   ofField(fieldId: string) {
     const uploads = this.uploads.filter((upload) => upload.fieldId === fieldId);
     return { uploads, pending: runningUploads(uploads).length };
@@ -61,9 +73,8 @@ export class RecordFileUploadQueue implements FormUploads {
 
   async settled(): Promise<boolean> {
     const { generation } = this;
-    const running = new Set(runningUploads(this.uploads).map((upload) => upload.key));
-    await when(() => this.pending === 0);
-    return generation === this.generation && !this.uploads.some((upload) => running.has(upload.key));
+    await when(() => this.pending === 0 || this.pending < this.unsaved);
+    return generation === this.generation && !this.unsaved;
   }
 
   keep(file: PreviewFile) {

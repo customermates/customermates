@@ -278,7 +278,8 @@ export const RecordFileInput = observer(function RecordFileInput({
   const [ownQueue] = useState(() => new RecordFileUploadQueue());
   const queue = store?.uploads instanceof RecordFileUploadQueue ? store.uploads : ownQueue;
   const { uploads, pending } = queue.ofField(field.id);
-  const { hasError, message } = useFormFieldErrors(id);
+  const { hasError, message: fieldMessage } = useFormFieldErrors(id);
+  const message = uploads.some((upload) => upload.failure) ? undefined : fieldMessage;
   const ids = fileIdsOf(store?.getValue(id));
   const limit = field.multiple ? MAX_RECORD_FILES : 1;
   const full = field.multiple && ids.length + pending >= limit;

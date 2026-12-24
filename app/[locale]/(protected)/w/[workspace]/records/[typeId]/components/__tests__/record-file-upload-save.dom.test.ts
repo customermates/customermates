@@ -61,6 +61,7 @@ vi.mock("@/components/records/record-file-upload", () => ({
 import { AppForm } from "@/components/forms/form-context";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { NavigationGuardController } from "@/core/stores/navigation-guard.controller";
+import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { RecordEditorStore } from "../record-editor.store";
 import { RecordFileInput } from "../record-file-input";
 
@@ -122,7 +123,7 @@ function show(store: RecordEditorStore, details = true) {
   act(() => page.render(createElement(Drawer, { store, details })));
 }
 
-async function openWithUpload(record: RecordDto | null, onItsPage = false) {
+async function openWithUpload(record: RecordDto | null, onItsPage = false, names = ["contract.pdf"]) {
   const onSaved = vi.fn().mockResolvedValue(undefined);
   const store = new RecordEditorStore(current.root as RootStore, context(), onSaved, onItsPage);
   store.edit(context(), record);
@@ -130,11 +131,29 @@ async function openWithUpload(record: RecordDto | null, onItsPage = false) {
   show(store);
   const picker = host.querySelector<HTMLInputElement>('input[type="file"]');
   if (!picker) throw new Error("The file picker is missing");
-  Object.defineProperty(picker, "files", { value: [new File(["%PDF"], "contract.pdf", { type: "application/pdf" })] });
+  const files = names.map((name) => new File(["%PDF"], name, { type: "application/pdf" }));
+  Object.defineProperty(picker, "files", { value: files });
   act(() => void picker.dispatchEvent(new Event("change", { bubbles: true })));
   await flush();
-  expect(transfers).toHaveLength(1);
+  expect(transfers).toHaveLength(names.length);
   return store;
+}
+
+async function fail(transfer: (typeof transfers)[number]) {
+  transfer.finish({ ok: false, message: "Too large", aborted: false });
+  await flush();
+}
+
+function press(label: string) {
+  const button = [...host.querySelectorAll<HTMLButtonElement>("button")].find(
+    (entry) => entry.getAttribute("aria-label") === label || entry.textContent === label,
+  );
+  if (!button || button.disabled) throw new Error(`${label} cannot be pressed`);
+  act(() => button.click());
+}
+
+function saveBar() {
+  return host.querySelector('[data-slot="unsaved-changes-bar"]');
 }
 
 function pressSave() {
@@ -163,6 +182,7 @@ beforeEach(() => {
     navigationGuard,
     subscriptionStore: { subscription: { plan: "pro", onFreePlan: false } },
     userStore: { user: { id: "viewer", firstName: "Max", lastName: "Bergmann" }, can: () => true },
+    localeStore: { getTranslation: (key: string) => key },
   };
   host = document.createElement("div");
   document.body.append(host);
@@ -220,19 +240,121 @@ describe("a record whose file is still uploading", () => {
     expect(store.isOpen).toBe(false);
   });
 
-  it("stays open and says why when the upload fails, and is saved without the file on the next Save", async () => {
+  it.each([
+    ["while Save waits for it", true],
+    ["before Save is pressed", false],
+  ])("is not saved without a file that failed %s, until that file is removed", async (_when, duringSave) => {
     const store = await openWithUpload(null);
 
+    if (duringSave) pressSave();
+    await fail(transfers[0]);
     pressSave();
-    transfers[0].finish({ ok: false, message: "Too large", aborted: false });
     await flush();
     expect(mocks.mutateRecordAction).not.toHaveBeenCalled();
-    expect(host.textContent).toContain("Too large");
+    expect(toastZodErrorTree).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        properties: { values: { errors: [], properties: { [filesId]: { errors: ["Too large"] } } } },
+      }),
+    );
+    expect(host.textContent?.match(/Too large/g)).toHaveLength(1);
 
+    press("RecordModel.fileRemove");
+    expect(store.getError(`values.${filesId}`)).toBeUndefined();
     pressSave();
     await flush();
     expect(sentFiles()).toEqual([null]);
     expect(store.isOpen).toBe(false);
+  });
+
+  it("does not look saved when its only change was a file that failed out of sight", async () => {
+    const store = await openWithUpload(saved, true);
+    pressSave();
+    show(store, false);
+
+    await fail(transfers[0]);
+
+    expect(mocks.mutateRecordAction).not.toHaveBeenCalled();
+    expect(toastZodErrorTree).toHaveBeenCalledOnce();
+    expect(saveBar()).not.toBeNull();
+    expect(store.getError(`values.${filesId}`)).toEqual(["Too large"]);
+    expect(navigationGuard.isGuarding).toBe(true);
+  });
+
+  it("takes what is typed while Save waits for the file", async () => {
+    const store = await openWithUpload(saved);
+    pressSave();
+
+    expect(store.isDisabled).toBe(false);
+    act(() => store.onChange(`values.${id("deal.name")}`, "Deal 2"));
+    transfers[0].finish({ ok: true });
+    await flush();
+
+    expect(mocks.mutateRecordAction.mock.calls[0][0].mutation.fields).toEqual([
+      { fieldId: id("deal.name"), value: { kind: "text", value: "Deal 2" } },
+      { fieldId: filesId, value: { kind: "file", value: ["uploaded-1"] } },
+    ]);
+  });
+
+  it("is not saved any more once Cancel is pressed while Save waits", async () => {
+    const store = await openWithUpload(saved, true);
+    pressSave();
+
+    press("Common.actions.cancel");
+    await flush();
+
+    expect(transfers[0].abort).toHaveBeenCalledOnce();
+    expect(mocks.mutateRecordAction).not.toHaveBeenCalled();
+    expect(toastZodErrorTree).not.toHaveBeenCalled();
+    expect(store.hasUnsavedChanges).toBe(false);
+  });
+
+  it("is not saved any more once its page is left without saving while Save waits", async () => {
+    const leave = vi.fn();
+    const store = await openWithUpload(saved, true);
+    act(() => store.onChange(`values.${id("deal.name")}`, "Deal 2"));
+    pressSave();
+
+    act(() => void navigationGuard.tryNavigate(leave));
+    act(() => navigationGuard.confirm());
+    transfers[0].finish({ ok: true });
+    await flush();
+
+    expect(leave).toHaveBeenCalledOnce();
+    expect(mocks.mutateRecordAction).not.toHaveBeenCalled();
+  });
+
+  it("stops waiting for the other files as soon as one of them fails", async () => {
+    const store = await openWithUpload(null, false, ["contract.pdf", "offer.pdf"]);
+    pressSave();
+    expect(store.waitsForUploads).toBe(true);
+
+    await fail(transfers[0]);
+
+    expect(store.waitsForUploads).toBe(false);
+    expect(toastZodErrorTree).toHaveBeenCalledOnce();
+    expect(host.textContent).toContain("offer.pdf");
+  });
+
+  it("says that a required field is empty without waiting for the file", async () => {
+    const store = await openWithUpload(null);
+    act(() => store.onChange(`values.${id("deal.name")}`, ""));
+
+    pressSave();
+    await flush();
+
+    expect(store.getError(`values.${id("deal.name")}`)).toHaveLength(1);
+    expect(store.waitsForUploads).toBe(false);
+  });
+
+  it("sends nothing when the file that Save waits for was the only change and is cancelled", async () => {
+    const store = await openWithUpload(saved, true);
+    pressSave();
+
+    press("RecordModel.fileCancelUpload");
+    await flush();
+
+    expect(mocks.mutateRecordAction).not.toHaveBeenCalled();
+    expect(store.hasUnsavedChanges).toBe(false);
   });
 
   it("asks before it closes, and stops the upload only then", async () => {
