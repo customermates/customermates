@@ -64,6 +64,10 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | Loading, empty, filtered empty and error are one switch over a named page state. The skeleton has the shape of the page. | `components/page-state/page-state.tsx` | `page-state-contract` |
 | A date or number that depends on the reader is written only after hydration, through `useHydratedIntlStore`. | `core/stores/use-hydrated-intl-store.ts` | `hydration-safe-intl` |
 | A dialog, drawer or menu is one of the shared parts and takes focus, safe areas and height limits from there. | `components/modal/app-modal.tsx` | `design-system`, `overlay-contract`, `drawer-side` |
+| The last part of the path in the top bar is the first-level heading of a page in the app. The page itself has none. | `app/components/app-topbar.tsx` | `page-heading` |
+| Below `sm` a list shows rows, no table. Its page says in `phoneRow` which column is the status and which ones stand below the name. | `app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhooks-page-view.tsx` | `design-system` |
+| A settings page is one column, `SettingsPage`, with a `SettingsPanel` for each section. | `components/shared/settings-panel.tsx` | `settings-area-and-contact-values` |
+| The mark that shows where the keyboard is comes from one file, never from a component's own classes. | `components/ui/focus-line.ts` | `focus-mark`, `control-contrast` |
 
 ## Everywhere
 
@@ -117,11 +121,15 @@ Fill says which plane, a border says where it ends, a thin wash says state. Colo
 
 - Three planes: canvas, page, raised. Nothing one can press is darker at rest than the surface under it; darker means disabled.
 - Text in a status colour uses the text colour of that status. `text-destructive` does so by itself; the others are `text-success-soft-foreground`, `text-warning-soft-foreground` and `text-info-soft-foreground`. The signal colours are for icons and fills.
-- One main button per view (`default`), neutral ones `secondary`, in bars `ghost`, in text `link`. Red is for the final delete, never for the way back from an error page.
+- One main button per view (`default`), neutral ones `secondary`, in bars `ghost`, in text `link`. Red is for the final delete, as an outline on the button that asks first, never for the way back from an error page.
 - On a phone at most two buttons stand beside the title of the page, the others in the menu "More actions", in the same order. `components/shared/top-bar-action-buttons.tsx` sees to that when a page hands its actions over as data.
 - New code never builds a button, field, table, dialog or menu by hand where a shared part exists.
 - A field has a label, shows its mistake in words below it, and names both hint and mistake with `aria-describedby`.
 - Before something is lost, `ConfirmDialog` asks: the name of the thing, Cancel at the left, the verb at the right.
+- One can always see where the keyboard is. What opens by a press takes the keyboard, and Escape gives it back to the button that opened it.
+- A click has an area of 24 px, however small the thing looks. `components/ui/hit-area.ts` lays it around it.
+- Something new is "New …", in the bar, on the empty page and as the title of the dialog. "Add …" is for something that exists already, such as a member or a field.
+- An empty page says what will stand here and offers the way to start.
 - Every text a person reads is written by us, never by a validator, and never a key.
 
 Before a change to a screen is merged, compare pictures of the touched pages before and after, light and dark, at 1440 and 390 px. A change nobody should see shows no difference. Pictures do not show the keyboard, so go through the page once with the tab key.
