@@ -29,6 +29,7 @@ export const domTestFiles = [
   "components/ui/__tests__/overlay-focus-move.dom.test.tsx",
   "components/forms/__tests__/focus-first-invalid-field.dom.test.ts",
   "components/forms/__tests__/form-footer-actions.dom.test.ts",
+  "components/forms/__tests__/form-input-chips.dom.test.ts",
   "components/forms/__tests__/form-iso-date-range-picker.dom.test.tsx",
   "components/forms/__tests__/form-textarea.dom.test.ts",
   "components/forms/__tests__/text-field-lock.dom.test.ts",
