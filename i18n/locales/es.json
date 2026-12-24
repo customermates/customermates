@@ -7,7 +7,7 @@
     "title": "No tienes acceso a este registro"
   },
   "AccountAccessRevoked": {
-    "body": "Acabas de iniciar sesión sin contraseña, y eso confirma que esta dirección de correo es tuya. Hasta ahora nunca se había confirmado, así que no podíamos estar seguros de quién creó esta cuenta. Por seguridad hemos eliminado la contraseña anterior y todo lo demás que pudiera abrir la cuenta, como aplicaciones conectadas o claves. Tus datos no han cambiado y puedes seguir iniciando sesión igual que acabas de hacerlo.",
+    "body": "Acabas de iniciar sesión sin contraseña, y eso confirma que esta dirección de correo es tuya. Hasta ahora nunca se había confirmado, así que no podíamos estar seguros de quién creó esta cuenta. Por seguridad hemos eliminado la contraseña anterior y todo lo demás que pudiera abrir la cuenta, como apps conectadas o claves. Tus datos no han cambiado y puedes seguir iniciando sesión igual que acabas de hacerlo.",
     "cta": "Establecer una nueva contraseña",
     "greeting": "Hola:",
     "signoff": "Solo necesitas el botón de arriba si prefieres entrar con una contraseña. Si no has sido tú quien ha iniciado sesión, ponte en contacto con nosotros de inmediato.",
@@ -299,39 +299,39 @@
         "proposals": {
           "create": {
             "done": "{count, plural, one {Página nueva propuesta} other {# páginas nuevas propuestas}}",
-            "error": "{count, plural, one {Error al proponer una página nueva} other {Error al proponer # páginas nuevas}}",
+            "error": "{count, plural, one {No se pudo proponer una página nueva} other {No se pudieron proponer # páginas nuevas}}",
             "running": "{count, plural, one {Proponiendo una página nueva} other {Proponiendo # páginas nuevas}}"
           },
           "delete": {
             "done": "Eliminación de página propuesta",
-            "error": "Error al proponer la eliminación de la página",
+            "error": "No se pudo proponer la eliminación de la página",
             "running": "Proponiendo la eliminación de la página"
           },
           "update": {
             "done": "Edición de página propuesta",
-            "error": "Error al proponer la edición de la página",
+            "error": "No se pudo proponer la edición de la página",
             "running": "Proponiendo la edición de la página"
           }
         },
         "records": {
           "analyze": {
             "done": "Análisis de {resource} completado",
-            "error": "Error al analizar {resource}",
+            "error": "No se pudo analizar {resource}",
             "running": "Analizando {resource}"
           },
           "create": {
             "done": "{count, plural, one {Creación de {target} completada} other {Creación de {target} completada}}",
-            "error": "{count, plural, one {Error al crear {target}} other {Error al crear {target}}}",
+            "error": "{count, plural, one {No se pudo crear {target}} other {No se pudieron crear {target}}}",
             "running": "{count, plural, one {Creando {target}} other {Creando {target}}}"
           },
           "delete": {
             "done": "{count, plural, one {Traslado de {target} a la papelera completado} other {Traslado de {target} a la papelera completado}}",
-            "error": "{count, plural, one {Error al mover {target} a la papelera} other {Error al mover {target} a la papelera}}",
+            "error": "{count, plural, one {No se pudo mover {target} a la papelera} other {No se pudieron mover {target} a la papelera}}",
             "running": "{count, plural, one {Moviendo {target} a la papelera} other {Moviendo {target} a la papelera}}"
           },
           "deletePermanent": {
             "done": "{count, plural, one {Eliminación definitiva de {target} completada} other {Eliminación definitiva de {target} completada}}",
-            "error": "{count, plural, one {Error al eliminar definitivamente {target}} other {Error al eliminar definitivamente {target}}}",
+            "error": "{count, plural, one {No se pudo eliminar definitivamente {target}} other {No se pudieron eliminar definitivamente {target}}}",
             "running": "{count, plural, one {Eliminando definitivamente {target}} other {Eliminando definitivamente {target}}}"
           },
           "link": {
@@ -341,12 +341,12 @@
           },
           "read": {
             "done": "Revisión de {resource} completada",
-            "error": "Error al revisar {resource}",
+            "error": "No se pudo revisar {resource}",
             "running": "Consultando {resource}"
           },
           "update": {
             "done": "{count, plural, one {Actualización de {target} completada} other {Actualización de {target} completada}}",
-            "error": "{count, plural, one {Error al actualizar {target}} other {Error al actualizar {target}}}",
+            "error": "{count, plural, one {No se pudo actualizar {target}} other {No se pudieron actualizar {target}}}",
             "running": "{count, plural, one {Actualizando {target}} other {Actualizando {target}}}"
           }
         },
@@ -838,7 +838,7 @@
       "preparingAction": "Preparando la siguiente acción…",
       "queued": "A continuación",
       "reconnecting": "Reconectando con Mate…",
-      "refreshHistoryFailed": "No se ha podido actualizar el historial de chats. Tus chats existentes siguen visibles.",
+      "refreshHistoryFailed": "No se pudo actualizar el historial de chats. Tus chats existentes siguen visibles.",
       "removeQueued": "Quitar el mensaje en cola",
       "responseComplete": "Respuesta completada",
       "restore": "Restaurar",
@@ -850,7 +850,7 @@
       "stopping": "Deteniendo a Mate…",
       "tableCopied": "Tabla copiada",
       "thinking": "Pensando",
-      "turnFailed": "No se ha podido completar esta respuesta.",
+      "turnFailed": "No se pudo completar esta respuesta.",
       "turnInterrupted": "La respuesta se ha interrumpido. Es posible que ya se hayan aplicado cambios. Revisa los registros actuales antes de enviar una nueva solicitud.",
       "undo": "Deshacer",
       "untitled": "Nuevo chat",
@@ -2014,7 +2014,7 @@
       "chatThreadRequired": "Esta es una conversación por correo. Responde con un correo en lugar de un mensaje de chat.",
       "connectedAccountEmailChangeRequired": "Indica una firma, los ajustes de correo o ambas cosas.",
       "connectedAccountNotFound": "ID de canal no encontrado o no accesible.",
-      "contactInquiryNotDelivered": "No se ha podido enviar el mensaje. Inténtalo de nuevo en unos minutos.",
+      "contactInquiryNotDelivered": "No se pudo enviar el mensaje. Inténtalo de nuevo en unos minutos.",
       "customFieldInvalidDate": "La fecha no es válida. Debe estar en formato ISO 8601 (por ejemplo 2024-01-15) o en formato fecha-hora ISO 8601 (por ejemplo 2024-01-15T00:00:00Z).",
       "dataViewAllNameImmutable": "La vista Todas no se puede renombrar. Omite name y actualiza solo los ajustes solicitados en state. Consulta config para los ajustes compatibles y list para el estado actual antes de reintentar.",
       "dataViewNameMismatch": "El nombre no coincide con esta vista guardada. Lee la vista y confirma su nombre exacto antes de eliminarla.",
@@ -2043,7 +2043,7 @@
       "emailMismatch": "Las direcciones de correo deben coincidir.",
       "emailNotVerified": "Correo no confirmado.",
       "emailRecipientsRequired": "Añade al menos un destinatario en Para, Cc o Cco.",
-      "emailVerificationRequired": "Confirma tu dirección de correo para seguir usando esta cuenta. Inicia sesión en la app y solicita un nuevo código de confirmación.",
+      "emailVerificationRequired": "Confirma tu dirección de correo para seguir usando esta cuenta. Inicia sesión en la aplicación y solicita un nuevo código de confirmación.",
       "enterpriseCheckoutUnavailable": "Los espacios de trabajo Enterprise se facturan manualmente y no pueden iniciar el pago de autoservicio.",
       "filterBetweenInvalidArrayLength": "El operador 'between' requiere un array con exactamente 2 elementos.",
       "generic": "Se ha producido un error.",
@@ -2068,7 +2068,7 @@
       "linkedinProductRequiresLinkedin": "Las opciones de InMail y producto de LinkedIn requieren una cuenta de LinkedIn.",
       "linkedinProductUnavailable": "Esta cuenta de LinkedIn no tiene ese producto conectado.",
       "magicLinkRateLimited": "Se han solicitado demasiados enlaces de inicio de sesión para este correo. Espera una hora o inicia sesión de otra forma.",
-      "mcpRedirectUriUnusable": "La aplicación pidió volver a una dirección que Customermates no acepta, así que se canceló la conexión. Vuelve a conectar la aplicación; si vuelve a ocurrir, contacta con su desarrollador.",
+      "mcpRedirectUriUnusable": "La app pidió volver a una dirección que Customermates no acepta, así que se canceló la conexión. Vuelve a conectar la app; si vuelve a ocurrir, contacta con su desarrollador.",
       "memberReferenceRequired": "Indica el miembro con userId o email.",
       "messageContentRequired": "Añade un mensaje o un archivo adjunto.",
       "messageNotFound": "Este mensaje ya no está disponible.",
@@ -2085,7 +2085,7 @@
       "operatorCreditNonzero": "Introduce un ajuste de créditos mayor o menor que cero.",
       "operatorCreditPeriodInvalid": "El periodo del ajuste debe terminar después de su inicio.",
       "operatorCreditPrecision": "Usa como máximo un decimal para el ajuste de créditos.",
-      "operatorTrialEndRequired": "La fecha de fin de prueba no se puede quitar, solo mover. Borrarla dejaría el espacio de trabajo en una prueba que nunca caduca.",
+      "operatorTrialEndRequired": "La fecha de fin de la prueba no se puede quitar, solo mover. Borrarla dejaría el espacio de trabajo en una prueba que nunca caduca.",
       "operatorUnavailable": "La corrección solicitada no está disponible para la configuración actual de la cuenta.",
       "passwordGuessable": "Esta contraseña es fácil de adivinar. Elige una que no sea una contraseña común y que no contenga tu dirección de correo.",
       "passwordInvalid": "La contraseña debe tener entre 8 y 128 caracteres e incluir al menos una mayúscula, una minúscula, un número y un carácter especial.",
@@ -2691,7 +2691,7 @@
         "target": "Objetivo",
         "totalQuantity": "Cantidad de servicios",
         "totalValue": "Valor de la oportunidad",
-        "trialEnd": "Fin de prueba",
+        "trialEnd": "Fin de la prueba",
         "trigger": "Disparador",
         "type": "Tipo",
         "updatedAt": "Actualizado el",
@@ -3042,7 +3042,7 @@
   "Dashboard": {
     "activityWidget": {
       "activityCount": "{count, plural, =1 {1 actividad} other {# actividades}}",
-      "error": "No se ha podido cargar la actividad.",
+      "error": "No se pudo cargar la actividad.",
       "noAccount": "Conecta una cuenta de mensajería o de calendario para ver la actividad.",
       "noActivity": "Aún no hay actividad.",
       "noMatches": "Ninguna actividad coincide con los filtros actuales.",
@@ -3622,7 +3622,7 @@
   },
   "EntityTimeline": {
     "detailDescription": "Detalles de la actividad y contexto del registro relacionado.",
-    "error": "No se ha podido cargar la actividad.",
+    "error": "No se pudo cargar la actividad.",
     "loadOlder": "Cargar más antiguos",
     "moreRecords": "+{count} más",
     "noFurtherDetail": "No se registraron más detalles para este evento.",
@@ -3758,7 +3758,7 @@
     "attachmentSticker": "Sticker",
     "attachmentUnavailable": "Archivo adjunto no disponible",
     "attachmentUnknown": "No compatible",
-    "attachmentUnsupported": "Este tipo de mensaje no es compatible aquí. Ábrelo en la aplicación nativa.",
+    "attachmentUnsupported": "Este tipo de mensaje no es compatible aquí. Ábrelo en la app nativa.",
     "compose": {
       "attachFiles": "Adjuntar archivos",
       "attachRemove": "Quitar el archivo adjunto",
@@ -4467,8 +4467,8 @@
         "openai": "ChatGPT & Codex"
       },
       "connector": {
-        "chatgptDescription": "En la aplicación de escritorio de ChatGPT, añade Customermates como servidor MCP Streamable HTTP. La autenticación usa OAuth.",
-        "chatgptSteps": "Abre Configuración → Servidores MCP → Añadir servidor, elige Streamable HTTP y pega la URL. Guarda, reinicia la aplicación y selecciona Autenticar junto a Customermates. Inicia sesión y aprueba el acceso.",
+        "chatgptDescription": "En la app de escritorio de ChatGPT, añade Customermates como servidor MCP Streamable HTTP. La autenticación usa OAuth.",
+        "chatgptSteps": "Abre Configuración → Servidores MCP → Añadir servidor, elige Streamable HTTP y pega la URL. Guarda, reinicia la app y selecciona Autenticar junto a Customermates. Inicia sesión y aprueba el acceso.",
         "chatgptTitle": "Añadir Customermates como servidor MCP",
         "claudeButton": "Añadir a Claude",
         "claudeDescription": "Abre el cuadro de diálogo preconfigurado de Claude para conectores personalizados, inicia sesión en Customermates y aprueba el acceso.",
@@ -4495,9 +4495,9 @@
         "label": "Conecta Customermates a {tool}"
       },
       "local": {
-        "ariaLabel": "Aplicación local de Claude",
+        "ariaLabel": "App local de Claude",
         "description": "Crearemos una clave y mostraremos solo el fragmento de configuración que necesitas.",
-        "title": "Elige tu aplicación local de Claude"
+        "title": "Elige tu app local de Claude"
       },
       "methods": {
         "account": {
@@ -4519,10 +4519,10 @@
         "methods": {
           "ariaLabel": "Métodos de conexión de ChatGPT y Codex",
           "chatgpt": {
-            "description": "Añade Customermates en la aplicación e inicia sesión una vez. No necesitas una clave de API ni un archivo de configuración.",
+            "description": "Añade Customermates en la app e inicia sesión una vez. No necesitas una clave de API ni un archivo de configuración.",
             "meta": "Servidor MCP · OAuth",
             "note": "La misma configuración MCP se comparte con Codex en este ordenador.",
-            "title": "Aplicación ChatGPT"
+            "title": "App de ChatGPT"
           },
           "codex": {
             "description": "Crea una clave de API y añade un bloque de configuración de Codex.",
@@ -5047,8 +5047,8 @@
     "startDate": "Inicio o intervalo",
     "subscription": "Suscribirse a actualizaciones",
     "subscriptionCreated": "Creada el {date}",
-    "subscriptionDescription": "Crea una URL privada para las fuentes y filtros activos. Incluye los últimos 30 días y los próximos 335. Tu aplicación decide la frecuencia de actualización. Los cambios posteriores requieren una nueva URL.",
-    "syncDescription": "Usa este calendario en Apple Calendar, Outlook, Google Calendar u otra aplicación. Las actualizaciones van de Customermates a tu aplicación; edita los registros en Customermates.",
+    "subscriptionDescription": "Crea una URL privada para las fuentes y filtros activos. Incluye los últimos 30 días y los próximos 335. Tu app de calendario decide la frecuencia de actualización. Los cambios posteriores requieren una nueva URL.",
+    "syncDescription": "Usa este calendario en Apple Calendar, Outlook, Google Calendar u otra app de calendario. Las actualizaciones van de Customermates a tu app; edita los registros en Customermates.",
     "timeZone": "Zona horaria",
     "title": "Calendario",
     "truncated": "Algunos eventos superan el límite. Reduce el periodo o filtra una fuente. Las exportaciones requieren resultados completos.",
@@ -5766,14 +5766,14 @@
     "filePreviewReason": {
       "empty": "No se encontró contenido legible. Descarga el archivo original para verlo.",
       "tooLarge": "Este archivo es demasiado grande para la vista previa. Descárgalo para ver su contenido.",
-      "unreadable": "No se pudo mostrar la vista previa de este archivo. Descárgalo para abrirlo en su aplicación original.",
-      "unsupported": "Descarga este archivo para abrirlo en una aplicación compatible."
+      "unreadable": "No se pudo mostrar la vista previa de este archivo. Descárgalo para abrirlo en su app original.",
+      "unsupported": "Descarga este archivo para abrirlo en una app compatible."
     },
     "filePreviewRow": "Fila",
     "filePreviewSheets": "Hojas",
     "filePreviewTruncated": "Solo se muestra parte de este archivo. Descárgalo para ver el archivo completo.",
     "filePreviewUnavailable": "La vista previa de PDF no está disponible en este navegador",
-    "filePreviewUnavailableDescription": "Descarga el archivo para abrirlo en tu aplicación de PDF.",
+    "filePreviewUnavailableDescription": "Descarga el archivo para abrirlo en tu app de PDF.",
     "filePrevious": "Archivo anterior",
     "fileRemove": "Quitar {name}",
     "fileRename": "Cambiar el nombre de {name}",
@@ -6212,7 +6212,7 @@
     "withoutValue": "{count, plural, one {# registro no tiene valor y no se muestra.} other {# registros no tienen valor y no se muestran.}}"
   },
   "ResetPassword": {
-    "cta": "Restablecer la contraseña",
+    "cta": "Restablecer contraseña",
     "fallback": "Si el botón de arriba no funciona, copia y pega este enlace en tu navegador: ",
     "intro": "Haz clic en el botón de abajo para elegir una contraseña nueva.",
     "securityNotice": "Si no has solicitado restablecer tu contraseña, puedes ignorar y eliminar este mensaje con total tranquilidad.",
@@ -6876,7 +6876,7 @@
           "stays": "Las vistas, interfaces, automatizaciones, formularios, fórmulas como lógica y los propios archivos adjuntos no se trasladan."
         },
         "clickup": {
-          "export": "Usa Export Items en los ajustes del espacio de trabajo para obtener un CSV de todas las tareas, o exporta una vista de lista o tabla en CSV o Excel. Los nombres de los menús cambian, así que compruébalos en la aplicación actual.",
+          "export": "Usa Export Items en los ajustes del espacio de trabajo para obtener un CSV de todas las tareas, o exporta una vista de lista o tabla en CSV o Excel. Los nombres de los menús cambian, así que compruébalos en la app actual.",
           "moves": "Los nombres de las tareas pasan a ser nombres de oportunidades o de organizaciones, según el tipo de elemento CRM, que el agente usa para dividir una exportación en varias listas. Los muchos estados se reducen a las cuatro o seis etapas de tu entrevista.",
           "name": "ClickUp",
           "replaces": "Una lista CRM con muchos estados y campos personalizados para nombre del contacto, correo, etapa de venta y servicio.",

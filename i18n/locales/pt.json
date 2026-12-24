@@ -7,7 +7,7 @@
     "title": "Você não tem acesso a este registro"
   },
   "AccountAccessRevoked": {
-    "body": "Você acabou de entrar sem senha, e isso confirmou que este endereço de e-mail é seu. Até agora ele nunca tinha sido confirmado, então não podíamos ter certeza de quem criou esta conta. Para mantê-la segura, removemos a senha antiga e tudo o mais que poderia abrir a conta, como aplicativos conectados ou chaves. Seus dados continuam intactos, e você pode continuar entrando exatamente como acabou de fazer.",
+    "body": "Você acabou de entrar sem senha, e isso confirmou que este endereço de e-mail é seu. Até agora ele nunca tinha sido confirmado, então não podíamos ter certeza de quem criou esta conta. Para mantê-la segura, removemos a senha antiga e tudo o mais que poderia abrir a conta, como apps conectados ou chaves. Seus dados continuam intactos, e você pode continuar entrando exatamente como acabou de fazer.",
     "cta": "Definir uma nova senha",
     "greeting": "Olá,",
     "signoff": "Você só precisa do botão acima se preferir entrar com uma senha. Se não foi você quem entrou, entre em contato conosco imediatamente.",
@@ -125,7 +125,7 @@
       "consequence": {
         "accountConnect": "Conectar um canal de mensagens",
         "accountConnectTarget": "Conectar {target}",
-        "calendarSubscriptionRevoke": "Revogar a URL de assinatura do calendário selecionado; os aplicativos de calendário que assinam essa URL deixam de ser atualizados",
+        "calendarSubscriptionRevoke": "Revogar a URL de assinatura do calendário selecionado; os apps de calendário que assinam essa URL deixam de ser atualizados",
         "chatSend": "Enviar para a conversa selecionada",
         "draftDiscard": "Descartar permanentemente o rascunho salvo selecionado",
         "draftSave": "Salvar um rascunho na conversa selecionada",
@@ -1572,7 +1572,7 @@
     "demoNote": "Este é o espaço de trabalho de demonstração: você pode ver as páginas de agendamento, mas as alterações não são salvas.",
     "description": "Uma página de agendamento permite que qualquer pessoa marque uma reunião no seu calendário conectado, sem precisar de conta. Os visitantes veem seus horários livres, e cada agendamento cria o evento no calendário, a pessoa e um registro no seu CRM.",
     "edit": "Editar",
-    "empty": "Nenhuma página de agendamento ainda",
+    "empty": "Ainda não há páginas de agendamento",
     "fields": {
       "buffer": "Intervalo entre reuniões",
       "calendar": "Calendário",
@@ -2068,7 +2068,7 @@
       "linkedinProductRequiresLinkedin": "As opções de InMail e de produtos do LinkedIn exigem uma conta do LinkedIn.",
       "linkedinProductUnavailable": "Esta conta do LinkedIn não tem esse produto conectado.",
       "magicLinkRateLimited": "Foram solicitados links de login demais para este e-mail. Aguarde uma hora ou entre de outra forma.",
-      "mcpRedirectUriUnusable": "O aplicativo pediu para voltar a um endereço que o Customermates não aceita, então a conexão foi cancelada. Conecte o aplicativo novamente; se isso continuar acontecendo, fale com o desenvolvedor dele.",
+      "mcpRedirectUriUnusable": "O app pediu para voltar a um endereço que o Customermates não aceita, então a conexão foi cancelada. Conecte o app novamente; se isso continuar acontecendo, entre em contato com o desenvolvedor dele.",
       "memberReferenceRequired": "Indique o membro por userId ou email.",
       "messageContentRequired": "Adicione uma mensagem ou um anexo.",
       "messageNotFound": "Esta mensagem não está mais disponível.",
@@ -2209,7 +2209,7 @@
       "untrustedMarkerInInput": "Este valor contém um marcador de conteúdo não confiável copiado de um resultado de ferramenta. Envie o valor sem os marcadores.",
       "userInactive": "Sua conta está inativa neste espaço de trabalho. Peça a um administrador para reativá-la.",
       "userNotFound": "ID do membro não encontrado ou inacessível.",
-      "userPlatformOperatorStatusForbidden": "Esta é a única conta ativa do último operador de plataforma da Customermates, então ela não pode ser desativada aqui. Entre em contato com o suporte da Customermates.",
+      "userPlatformOperatorStatusForbidden": "Esta é a única conta ativa do último operador da plataforma Customermates, então ela não pode ser desativada aqui. Entre em contato com o suporte da Customermates.",
       "userRoleRequired": "Este membro ainda não tem função. Escolha uma função junto com a alteração.",
       "userSelfAdminUpdateForbidden": "Você não pode atualizar sua própria conta pela administração da equipe.",
       "userStatusRequired": "Este membro está aguardando aprovação. Escolha ativo ou inativo junto com a alteração.",
@@ -2261,13 +2261,13 @@
       "workspaceDeleteCheckoutPending": "Há um checkout em andamento para este espaço de trabalho. Cancele-o ou aguarde a conclusão e depois exclua o espaço de trabalho.",
       "workspaceDeleteInvoiced": "Espaços de trabalho em um plano faturado são encerrados pelo suporte. Entre em contato com o suporte para excluir este espaço de trabalho.",
       "workspaceDeleteNotCreator": "Somente o administrador que criou este espaço de trabalho pode excluí-lo.",
-      "workspaceDeletePlatformOperator": "Excluir este espaço de trabalho deixaria a Customermates sem nenhum operador de plataforma com conta ativa, então ele não pode ser excluído aqui. Entre em contato com o suporte da Customermates.",
+      "workspaceDeletePlatformOperator": "Excluir este espaço de trabalho deixaria a plataforma Customermates sem nenhum operador com conta ativa, então ele não pode ser excluído aqui. Entre em contato com o suporte da Customermates.",
       "workspaceInvitationInvalid": "Este link de convite é inválido ou expirou. Peça um novo link.",
       "workspaceLastAdmin": "Você é o único administrador deste espaço de trabalho. Torne outro membro ativo administrador antes de sair.",
       "workspaceLimitReached": "Você pode criar até {limit} espaços de trabalho. Entre em contato com o suporte se precisar de mais.",
       "workspaceMemberLastAdmin": "Este membro é o único administrador ativo deste espaço de trabalho. Torne outro membro ativo administrador antes de removê-lo.",
       "workspaceMemberLeft": "Este membro saiu do espaço de trabalho. A pessoa pode pedir para entrar novamente com um link de convite, e um administrador precisa aprovar a solicitação.",
-      "workspaceMemberPlatformOperator": "Esta é a única conta ativa do último operador de plataforma da Customermates, então ela não pode sair nem ser removida aqui. Entre em contato com o suporte da Customermates.",
+      "workspaceMemberPlatformOperator": "Esta é a única conta ativa do último operador da plataforma Customermates, então ela não pode sair nem ser removida aqui. Entre em contato com o suporte da Customermates.",
       "workspaceMemberRemoveSelf": "Você não pode se remover de um espaço de trabalho. Saia dele.",
       "workspaceNotFound": "Este espaço de trabalho não foi encontrado ou você não é membro.",
       "workspacePlanRequired": "Chaves de API e conexões MCP exigem um plano ativo neste espaço de trabalho. Escolha um plano para usá-las.",
@@ -2609,7 +2609,7 @@
     "none": "Nenhum",
     "notifications": {
       "copiedToClipboard": "{value} copiado para a área de transferência",
-      "copyFailed": "Falha ao copiar para a área de transferência",
+      "copyFailed": "Não foi possível copiar para a área de transferência",
       "deleted": "Excluído",
       "unexpectedError": "Algo deu errado. Tente novamente.",
       "updated": "Atualizado"
@@ -3477,7 +3477,7 @@
     "appCalendar": "Calendário",
     "appCompany": "Empresa",
     "appDashboard": "Painel",
-    "appGuide": "Guia do aplicativo",
+    "appGuide": "Guia do app",
     "appInbox": "Caixa de entrada",
     "appOnboarding": "Assistente de onboarding",
     "appProfile": "Perfil",
@@ -4176,7 +4176,7 @@
     "action": "Remover do espaço de trabalho",
     "blocked": {
       "lastAdmin": "{name} é o único administrador ativo deste espaço de trabalho. Antes, torne outro membro ativo administrador.",
-      "platformOperator": "Esta é a única conta ativa do último operador da plataforma Customermates, portanto ela não pode sair nem ser removida aqui. Entre em contato com o suporte do Customermates."
+      "platformOperator": "Esta é a única conta ativa do último operador da plataforma Customermates, então ela não pode sair nem ser removida aqui. Entre em contato com o suporte da Customermates."
     },
     "confirmDescription": "{name} perde o acesso a este espaço de trabalho em todos os dispositivos.",
     "confirmTitle": "Remover {name} de {workspace}?",
@@ -5204,7 +5204,7 @@
       "moveDown": "Mover para baixo",
       "moveUp": "Mover para cima",
       "nameLabel": "Rótulo do nome",
-      "noAutomations": "Nenhuma automação ainda",
+      "noAutomations": "Ainda não há automações",
       "noFields": "Esta lista não tem campos que um formulário possa usar.",
       "noQuestions": "Ainda não há perguntas. Adicione os campos que os visitantes devem preencher.",
       "notLiveBody": "Escolha as perguntas e os textos e depois publique. O link aparece aqui assim que o formulário estiver no ar.",
@@ -5632,7 +5632,7 @@
       },
       "email": {
         "copy": "Copiar endereço",
-        "open": "Abrir no aplicativo de e-mail"
+        "open": "Abrir no app de e-mail"
       },
       "phone": {
         "copy": "Copiar número",
@@ -5733,7 +5733,7 @@
     "edit": "Editar",
     "editField": "Editar campo",
     "editValue": "Editar {field}",
-    "empty": "Nenhum registro ainda",
+    "empty": "Ainda não há registros",
     "emptyDescription": "Crie seu primeiro registro para começar.",
     "enabled": "Ativado",
     "fields": "Campos",
@@ -5766,14 +5766,14 @@
     "filePreviewReason": {
       "empty": "Nenhum conteúdo legível foi encontrado. Baixe o arquivo original para visualizá-lo.",
       "tooLarge": "Este arquivo é grande demais para a pré-visualização. Baixe-o para ver o conteúdo.",
-      "unreadable": "Não foi possível pré-visualizar este arquivo. Baixe-o para abri-lo no aplicativo original.",
-      "unsupported": "Baixe este arquivo para abri-lo em um aplicativo compatível."
+      "unreadable": "Não foi possível pré-visualizar este arquivo. Baixe-o para abri-lo no app original.",
+      "unsupported": "Baixe este arquivo para abri-lo em um app compatível."
     },
     "filePreviewRow": "Linha",
     "filePreviewSheets": "Abas",
     "filePreviewTruncated": "Apenas parte deste arquivo está sendo exibida. Baixe-o para ver o arquivo completo.",
     "filePreviewUnavailable": "A pré-visualização de PDF não está disponível neste navegador",
-    "filePreviewUnavailableDescription": "Baixe o arquivo para abri-lo no seu aplicativo de PDF.",
+    "filePreviewUnavailableDescription": "Baixe o arquivo para abri-lo no seu app de PDF.",
     "filePrevious": "Arquivo anterior",
     "fileRemove": "Remover {name}",
     "fileRename": "Renomear {name}",
@@ -5926,7 +5926,7 @@
     "lineItem": "Item de linha",
     "lineItems": "Itens de linha",
     "linkColor": "Cor do registro vinculado",
-    "linkColorHelp": "Cor usada para links de registros desta lista em todo o aplicativo.",
+    "linkColorHelp": "Cor usada para links de registros desta lista em todo o app.",
     "linkedRecordCount": "{count} registros vinculados",
     "linkedRecordsSummary": "{count, plural, one {# registro vinculado} other {# registros vinculados}} a {name}",
     "linkedType": "Vincular a",
@@ -6305,7 +6305,7 @@
         "saveFirst": "Salve estas alterações antes de usar Testar gatilho.",
         "testNow": "Use Testar gatilho para iniciar uma execução agora ou aguarde o próximo horário programado."
       },
-      "title": "Nenhuma execução ainda"
+      "title": "Ainda não há execuções"
     },
     "never": "Nunca",
     "owner": "Proprietário",
@@ -6395,7 +6395,7 @@
   },
   "RoutinesCard": {
     "emptyBody": "O Mate pode trabalhar enquanto você está fora. Por exemplo: resumir os negócios que avançaram toda manhã de dia útil ou redigir um e-mail de agradecimento quando um negócio for ganho.",
-    "emptyTitle": "Nenhuma automação agendada ainda"
+    "emptyTitle": "Ainda não há automações agendadas"
   },
   "RoutineSchedule": {
     "daily": "Todos os dias às {time}",
@@ -6876,7 +6876,7 @@
           "stays": "Visualizações, interfaces, automações, formulários, fórmulas como lógica e os próprios arquivos anexos não são levados."
         },
         "clickup": {
-          "export": "Use Export Items nas configurações do espaço de trabalho para obter um CSV de todas as tarefas, ou exporte uma visualização de lista ou tabela em CSV ou Excel. Os nomes dos menus mudam, então confira no aplicativo atual.",
+          "export": "Use Export Items nas configurações do espaço de trabalho para obter um CSV de todas as tarefas, ou exporte uma visualização de lista ou tabela em CSV ou Excel. Os nomes dos menus mudam, então confira no app atual.",
           "moves": "Os nomes das tarefas viram nomes de negócios ou de organizações, conforme o tipo de item de CRM, que o agente usa para dividir uma exportação em várias listas. Os muitos status se reduzem às quatro a seis etapas da sua entrevista.",
           "name": "ClickUp",
           "replaces": "Uma lista de CRM com muitos status e campos personalizados para nome do contato, e-mail, etapa de venda e serviço.",
@@ -6972,7 +6972,7 @@
     "restoredInBackground": "Restaurado",
     "restoredWithDroppedLinks": "Restaurado. {count, plural, one {# vínculo não pôde ser restaurado} other {# vínculos não puderam ser restaurados}} porque o registro vinculado foi excluído permanentemente.",
     "restoredWithDroppedViewReferences": "Restaurado com alterações: {filters} filtros, {columns} colunas, {sorts} ordenações e {groupings} agrupamentos removidos porque os campos referenciados estão na lixeira.",
-    "restoreFailed": "Falha ao restaurar. O item continua na lixeira.",
+    "restoreFailed": "Não foi possível restaurar. O item continua na lixeira.",
     "restoring": "Restaurando…",
     "undo": "Desfazer"
   },
@@ -7121,7 +7121,7 @@
   },
   "WebhookDeliveriesCard": {
     "emptyBody": "As tentativas de entrega aparecem aqui assim que um webhook é disparado.",
-    "emptyTitle": "Nenhuma entrega ainda"
+    "emptyTitle": "Ainda não há entregas"
   },
   "WebhookDeliveryModal": {
     "createdAt": "Criado em",
@@ -7161,7 +7161,7 @@
   },
   "WebhooksCard": {
     "emptyBody": "Adicione um webhook para enviar os eventos do espaço de trabalho aos seus sistemas.",
-    "emptyTitle": "Nenhum webhook ainda",
+    "emptyTitle": "Ainda não há webhooks",
     "showDeliveries": "Mostrar entregas"
   },
   "Wiki": {
@@ -7423,7 +7423,7 @@
     "branding": {
       "accentLabel": "Cor de destaque",
       "accentPicker": "Escolher cor de destaque",
-      "description": "Seu logotipo e sua cor de destaque aparecem nas suas páginas de agendamento e nos formulários públicos. O logotipo também substitui as iniciais do espaço de trabalho no aplicativo.",
+      "description": "Seu logotipo e sua cor de destaque aparecem nas suas páginas de agendamento e nos formulários públicos. O logotipo também substitui as iniciais do espaço de trabalho no app.",
       "logoEmpty": "Sem logotipo",
       "logoHint": "PNG, JPEG ou WebP, até 512 KB.",
       "logoLabel": "Logotipo",
@@ -7444,7 +7444,7 @@
       "invoiced": "Espaços de trabalho com plano faturado são encerrados pelo suporte. Entre em contato com o suporte para excluir este espaço de trabalho.",
       "notAdmin": "Somente um administrador pode excluir este espaço de trabalho.",
       "notCreator": "Somente o administrador que criou este espaço de trabalho pode excluí-lo.",
-      "platformOperator": "Excluir este espaço de trabalho deixaria a plataforma Customermates sem nenhum operador com conta ativa, então ele não pode ser excluído aqui. Entre em contato com o suporte do Customermates."
+      "platformOperator": "Excluir este espaço de trabalho deixaria a plataforma Customermates sem nenhum operador com conta ativa, então ele não pode ser excluído aqui. Entre em contato com o suporte da Customermates."
     },
     "deleteConfirmDescription": "Isso exclui permanentemente seus registros, base de conhecimento, automações, webhooks e contas conectadas. Todos os membros perdem o acesso, e suas chaves de API e conexões MCP para ele deixam de funcionar. Esta ação não pode ser desfeita.",
     "deleteConfirmTitle": "Excluir {name}?",
