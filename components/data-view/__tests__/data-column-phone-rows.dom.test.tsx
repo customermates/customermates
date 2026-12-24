@@ -161,14 +161,19 @@ describe("a list on a phone", () => {
     expect(store.setPageSelection).toHaveBeenCalledExactlyOnceWith(true);
   });
 
-  it("selects by a press on the row once something is selected, as the table does", () => {
+  it("selects by a press anywhere on the row once something is selected, and leaves its box as the only control", () => {
     const store = listStore({ selected: ["a"] });
     const onRowClick = vi.fn();
     const host = show(store, { onRowClick });
+    const second = rowsOf(host)[1];
 
-    press(rowsOf(host)[1].querySelector('button[aria-label="Draft replies"]'));
-    expect(store.toggleItemSelection).toHaveBeenCalledExactlyOnceWith("b");
+    press(second.firstElementChild);
+    press(second.querySelector("[data-phone-row-title]"));
+    expect(store.toggleItemSelection.mock.calls).toEqual([["b"], ["b"]]);
     expect(onRowClick).not.toHaveBeenCalled();
+    expect([...second.querySelectorAll("a, button")].map((control) => control.getAttribute("role"))).toEqual([
+      "checkbox",
+    ]);
     expect(rowsOf(host).map((row) => row.dataset.state)).toEqual(["selected", undefined]);
     expect(
       host.querySelector('[role="checkbox"][aria-label="DataView.selectAllRows"]')?.getAttribute("aria-checked"),

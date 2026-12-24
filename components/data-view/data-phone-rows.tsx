@@ -24,6 +24,7 @@ type Props<E extends HasId> = {
   header?: ReactNode;
   className?: string;
   onRowClick?: (item: E) => void;
+  onRowSelect?: (item: E) => void;
   rowActions?: (item: E) => ReactNode;
   onRowHref?: (item: E) => string | undefined;
   rowFocusKey?: (item: E) => string | undefined;
@@ -36,6 +37,7 @@ export const DataPhoneRows = observer(function DataPhoneRows<E extends HasId>({
   header,
   className,
   onRowClick,
+  onRowSelect,
   rowActions,
   onRowHref,
   rowFocusKey,
@@ -50,7 +52,8 @@ export const DataPhoneRows = observer(function DataPhoneRows<E extends HasId>({
     const href = onRowHref?.(item);
     const label = rowLabel?.(item) ?? t("Common.actions.open");
     const open = () => {
-      if (onRowClick) onRowClick(item);
+      if (onRowSelect) onRowSelect(item);
+      else if (onRowClick) onRowClick(item);
       else if (href) navigateToHref(href);
     };
     return (
@@ -64,7 +67,9 @@ export const DataPhoneRows = observer(function DataPhoneRows<E extends HasId>({
           data-row-id={item.id}
           data-state={store.selectedIds.has(item.id) ? "selected" : undefined}
         >
-          {!href && onRowClick && (
+          {onRowSelect && <div className="absolute inset-0" role="presentation" onClick={open} />}
+
+          {!onRowSelect && !href && onRowClick && (
             <button
               aria-label={label}
               className={cn("absolute inset-0", FOCUS_EDGE_CLASS)}
@@ -73,7 +78,7 @@ export const DataPhoneRows = observer(function DataPhoneRows<E extends HasId>({
             />
           )}
 
-          {href && (
+          {!onRowSelect && href && (
             <a
               aria-label={label}
               className={cn("absolute inset-0", FOCUS_EDGE_CLASS)}

@@ -19,7 +19,7 @@ export type PhoneRowLayout = {
   status?: string;
 };
 
-type Props<E extends HasId> = Omit<ComponentProps<typeof DataPhoneRows<E>>, "header" | "renderCard"> & {
+type Props<E extends HasId> = Omit<ComponentProps<typeof DataPhoneRows<E>>, "header" | "renderCard" | "onRowSelect"> & {
   columns: ColumnDef<E>[];
   layout: PhoneRowLayout;
 };
@@ -28,7 +28,6 @@ export const DataColumnPhoneRows = observer(function DataColumnPhoneRows<E exten
   columns,
   layout,
   store,
-  onRowClick,
   rowActions,
   ...props
 }: Props<E>) {
@@ -119,7 +118,7 @@ export const DataColumnPhoneRows = observer(function DataColumnPhoneRows<E exten
       renderCard={renderCard}
       rowActions={rowActions}
       store={store}
-      onRowClick={selecting ? (item) => store.toggleItemSelection(item.id) : onRowClick}
+      onRowSelect={selecting ? (item) => store.toggleItemSelection(item.id) : undefined}
     />
   );
 });
