@@ -6,7 +6,7 @@ import { ChevronDown, Plus, Search } from "lucide-react";
 
 import { ActiveShortcutKeys } from "@/app/components/keyboard-shortcuts/active-shortcut-keys";
 import { WorkspaceAvatar } from "@/app/components/workspaces/workspace-avatar";
-import { AppImage } from "@/components/shared/app-image";
+import { AppImage } from "@/components/shared/themed-image";
 import { MateOrb } from "@/components/mate/mate-orb";
 import { NavBadge } from "@/app/components/navigation/nav-main";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";

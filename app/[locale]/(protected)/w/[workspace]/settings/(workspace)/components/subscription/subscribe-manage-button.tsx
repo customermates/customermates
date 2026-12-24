@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Action, Resource } from "@/generated/prisma";
 
 import { TopBarPrimaryButton } from "@/components/shared/top-bar-action-buttons";
-import { AppImage } from "@/components/shared/app-image";
+import { AppImage } from "@/components/shared/themed-image";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { runUserAction } from "@/core/errors/report-application-error";
 

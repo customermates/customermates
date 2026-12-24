@@ -36,7 +36,7 @@ vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams()
 vi.mock("@/app/stores/entry-store.provider", () => ({
   useEntryStore: () => ({ appMode: "cloud", signInStore: authStore, signUpStore: authStore }),
 }));
-vi.mock("@/components/shared/app-image", () => ({ AppImage: () => null }));
+vi.mock("@/components/shared/themed-image", () => ({ AppImage: () => null }));
 vi.mock("@/components/forms/form-context", () => ({ AppForm: passthrough }));
 vi.mock("@/components/forms/form-input", () => ({ FormInput: () => null }));
 vi.mock("@/components/forms/form-checkbox", () => ({ FormCheckbox: () => null }));

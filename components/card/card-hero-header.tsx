@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { Loader2 } from "lucide-react";
 
-import { AppImage } from "@/components/shared/app-image";
+import { AppImage } from "@/components/shared/themed-image";
 
 import { AppCardHeader } from "./app-card-header";
 

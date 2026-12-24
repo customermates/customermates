@@ -1,6 +1,6 @@
 import type { ComparisonColumn } from "@/components/marketing/responsive-comparison-table";
 
-import { AppImage } from "@/components/shared/app-image";
+import { AppImage } from "@/components/shared/themed-image";
 import { BRAND_NAME } from "@/core/config/brand";
 import { ResponsiveComparisonTable } from "@/components/marketing/responsive-comparison-table";
 import { MarketingSection } from "@/components/marketing/marketing-section";

@@ -33,7 +33,7 @@ vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams()
 vi.mock("@/app/stores/entry-store.provider", () => ({
   useEntryStore: () => ({ appMode: "self-hosted", signInStore: authStore, signUpStore: authStore }),
 }));
-vi.mock("@/components/shared/app-image", () => ({
+vi.mock("@/components/shared/themed-image", () => ({
   AppImage: ({ alt }: { alt: string }) => createElement("img", { alt, "data-provider-icon": "" }),
 }));
 vi.mock("@/components/forms/form-context", () => ({ AppForm: passthrough }));

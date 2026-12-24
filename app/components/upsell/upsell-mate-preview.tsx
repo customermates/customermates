@@ -1,7 +1,7 @@
 import { ArrowUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { AppImage } from "@/components/shared/app-image";
+import { AppImage } from "@/components/shared/themed-image";
 
 import { UpsellPreviewFrame, UpsellPreviewTitle } from "./upsell-preview-frame";
 

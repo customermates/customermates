@@ -2,7 +2,7 @@ import { CheckCircle2, CornerDownRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Google, Linkedin, Whatsapp } from "@/components/icons/channel-icon";
-import { AppImage } from "@/components/shared/app-image";
+import { AppImage } from "@/components/shared/themed-image";
 
 import { UpsellPreviewFrame, UpsellPreviewTitle } from "./upsell-preview-frame";
 

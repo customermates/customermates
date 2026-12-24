@@ -7,7 +7,7 @@ import { FooterPrivacyChoices } from "./footer-privacy-choices";
 
 import { GITHUB_REPOSITORY_URL } from "@/components/marketing/github-repository";
 import { MarketingContainer } from "@/components/marketing/marketing-container";
-import { AppImage } from "@/components/shared/app-image";
+import { AppImage } from "@/components/shared/themed-image";
 import { AppLink } from "@/components/shared/app-link";
 import { cn } from "@/core/utils/cn";
 import { isContentLocale } from "@/i18n/locale-registry";

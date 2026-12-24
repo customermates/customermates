@@ -9,7 +9,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { usePathname } from "@/i18n/navigation";
 import { AppLink } from "@/components/shared/app-link";
-import { AppImage } from "@/components/shared/app-image";
+import { AppImage } from "@/components/shared/themed-image";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/shared/icon";

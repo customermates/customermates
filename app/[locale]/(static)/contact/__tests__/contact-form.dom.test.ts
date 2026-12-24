@@ -21,7 +21,7 @@ vi.mock("next-intl", () => ({
         values.dataPrivacyLink(key),
     }),
 }));
-vi.mock("@/components/shared/app-image", () => ({ AppImage: () => null }));
+vi.mock("@/components/shared/themed-image", () => ({ AppImage: () => null }));
 vi.mock("@/components/shared/app-link", () => ({
   AppLink: ({ href, children }: { href: string; children?: ReactNode }) => createElement("a", { href }, children),
 }));
