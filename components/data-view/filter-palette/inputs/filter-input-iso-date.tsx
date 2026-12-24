@@ -18,7 +18,7 @@ import { Separator } from "@/components/ui/separator";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { cn } from "@/core/utils/cn";
 
-import { filterInputStateClass } from "./filter-input-state";
+import { filterButtonStateClass } from "./filter-input-state";
 
 type Props = {
   id: string;
@@ -89,7 +89,7 @@ export const FilterInputIsoDate = observer(({ id, isValidFilter, granularity = "
           className={cn(
             "size-full justify-start text-left font-normal",
             !parsed && "text-muted-foreground",
-            filterInputStateClass(isValidFilter),
+            filterButtonStateClass(isValidFilter),
           )}
           disabled={store?.isDisabled}
           id={id}

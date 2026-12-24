@@ -150,7 +150,8 @@ function KanbanCard({
           "group/card gap-2 py-3 select-none relative",
           draggable && "touch-manipulation",
           (onClick || href) && !isDragging && "interactive-surface hover:bg-card-hover",
-          dragState === "origin" && "border-2 border-dashed border-primary/40 bg-primary/5 shadow-none *:invisible",
+          dragState === "origin" &&
+            "border-2 border-dashed border-primary/40 bg-primary/5 shadow-none hover:bg-primary/5 *:invisible",
           dragState === "moved" && "hidden",
           className,
         )}

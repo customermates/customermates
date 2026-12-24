@@ -118,7 +118,7 @@ export const AiConnectionClaudeSetup = observer(function AiConnectionClaudeSetup
                   aria-pressed={isSelected}
                   className={cn(
                     "h-auto min-h-9 w-full whitespace-normal xs:w-fit",
-                    isSelected && "border-primary bg-primary/5",
+                    isSelected && "border-primary bg-primary/5 hover:bg-primary/10",
                   )}
                   data-claude-client={candidate}
                   disabled={disabled}

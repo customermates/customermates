@@ -34,9 +34,20 @@ const STATES: Record<string, string[]> = {
   pressed: ["hover", "active"],
   open: ["aria-expanded", "data-[state=open]"],
 };
+const CHOSEN = [
+  [],
+  ["peer-data-[state=checked]"],
+  ["peer-data-[state=indeterminate]"],
+  ["data-[state=checked]"],
+  ["data-[state=on]"],
+  ["data-[state=active]"],
+  ["aria-checked"],
+  ["aria-pressed"],
+  ["aria-selected"],
+  ["aria-current"],
+];
 const PRESSED_AS_A_WHOLE = "interactive-surface";
 const NAMES_A_GROUND = /(?:^|:)bg-/;
-const HAS_GROUNDS = new RegExp(`\\bbg-|${PRESSED_AS_A_WHOLE}`);
 
 const BUTTON_KINDS: Record<ButtonKind, "filled" | "light"> = {
   default: "filled",
@@ -107,6 +118,8 @@ const planesOf = (theme: Theme) => {
   return GROUNDS.map((ground) => colourText(colours.color(ground)));
 };
 const PLANES: Record<Theme, string[]> = { light: planesOf("light"), dark: planesOf("dark") };
+const mainColourOf = (theme: Theme) => colourText(new ThemeColors(theme).color("--primary"));
+const MAIN_COLOUR: Record<Theme, string> = { light: mainColourOf("light"), dark: mainColourOf("dark") };
 
 /** The states in which a control on a ground of its own shows a mere wash, and with it whatever lies behind the control. */
 function lostGrounds(look: ControlLook): string[] {
@@ -117,6 +130,20 @@ function lostGrounds(look: ControlLook): string[] {
   return Object.entries(STATES)
     .filter(([, state]) => THEMES.some((theme) => loses(theme, state)))
     .map(([name]) => `${look.name} ${name}`);
+}
+
+/** Whether a control that a wash of the main colour marks as chosen takes the ground of all others under the pointer. */
+function losesItsTint(look: ControlLook): boolean {
+  const strengthOfTint = (theme: Theme, state: string[]) => {
+    const ground = look.ground(theme, state);
+    return ground && colourText({ ...ground, alpha: 1 }) === MAIN_COLOUR[theme] ? ground.alpha : 0;
+  };
+  return CHOSEN.some((chosen) =>
+    THEMES.some((theme) => {
+      const strength = strengthOfTint(theme, chosen);
+      return strength > 0 && strength < 1 && strengthOfTint(theme, [...chosen, "hover"]) === 0;
+    }),
+  );
 }
 
 const classNamesOf = (control: ReactElement) => /class="([^"]*)"/.exec(renderToStaticMarkup(control))?.[1] ?? "";
@@ -153,6 +180,12 @@ function looksIn(file: string, text?: string): ControlLook[] {
   });
 }
 
+let looks: ControlLook[] | undefined;
+const looksOfTheApp = () =>
+  (looks ??= repoFiles(["app", "components", "features", "ee", "core"], /\.tsx?$/)
+    .filter((file) => !isTestPath(file))
+    .flatMap((file) => looksIn(file)));
+
 describe("contrast of controls", () => {
   it.each(FILLED_BUTTONS.map((look) => [look.name, look] as const))(
     "the word on the %s can be read, also under the pointer",
@@ -187,11 +220,17 @@ describe("contrast of controls", () => {
   it(
     "a control with a ground of its own keeps it in every state, so nothing behind it shows through",
     () => {
-      const looks = repoFiles(["app", "components", "features", "ee", "core"], /\.tsx?$/)
-        .filter((file) => !isTestPath(file) && HAS_GROUNDS.test(readSourceText(file)))
-        .flatMap((file) => looksIn(file));
-      expect(looks.length).toBeGreaterThan(500);
-      expect([...new Set(looks.flatMap(lostGrounds))]).toEqual([]);
+      expect(looksOfTheApp().length).toBeGreaterThan(500);
+      expect([...new Set(looksOfTheApp().flatMap(lostGrounds))]).toEqual([]);
+    },
+    REPO_SCAN_TIMEOUT_MS,
+  );
+
+  it(
+    "a chosen control keeps its tint under the pointer, so it does not look like one that is not chosen",
+    () => {
+      const losing = looksOfTheApp().filter(losesItsTint);
+      expect([...new Set(losing.map(({ name }) => name))]).toEqual([]);
     },
     REPO_SCAN_TIMEOUT_MS,
   );
@@ -217,5 +256,33 @@ describe("contrast of controls", () => {
     expect(lost('<a className="bg-card hover:bg-card-hover" />')).toEqual([]);
     expect(lost('<a className="bg-card hover:bg-destructive/10" />')).toEqual([]);
     expect(lost('<a className={isOpen ? "bg-card" : "hover:bg-hover"} />')).toEqual([]);
+  });
+
+  it("recognizes a chosen control that loses its tint", () => {
+    const loses = (code: string) => looksIn("example.tsx", `const control = ${code};`).some(losesItsTint);
+    expect(loses('<Label className="hover:bg-card-hover peer-data-[state=checked]:bg-primary/5" />')).toBe(true);
+    expect(loses('<Button className={cn(isOpen && "bg-primary/5")} variant="secondary" />')).toBe(true);
+    expect(loses('<Button className={cn(isOpen && "bg-primary/5 hover:bg-primary/10")} variant="secondary" />')).toBe(
+      false,
+    );
+    expect(loses('<Button className={cn(isOpen && "bg-primary/10 hover:bg-primary")} variant="ghost" />')).toBe(false);
+    expect(loses('<a className="aria-checked:bg-primary/10 hover:bg-accent" />')).toBe(false);
+  });
+
+  it("recognizes a tint that has a name, in the same file or in another one", () => {
+    const loses = (tint: string, code: string) =>
+      looksIn(
+        "components/data-view/filter-palette/inputs/example.tsx",
+        `${code}\nconst control = <Button className={cn("w-full", ${tint})} variant="field" />;`,
+      ).some(losesItsTint);
+    expect(loses("isOpen && CHOSEN_CLASS", 'const CHOSEN_CLASS = "bg-primary/10";')).toBe(true);
+    expect(loses("TINTS[state]", 'const TINTS = { open: "bg-primary/10", closed: "bg-muted" };')).toBe(true);
+    expect(loses("tintOf(isOpen)", 'const tintOf = (on: boolean) => (on ? "bg-primary/10" : "");')).toBe(true);
+    expect(loses("filterInputStateClass(true)", 'import { filterInputStateClass } from "./filter-input-state";')).toBe(
+      true,
+    );
+    expect(
+      loses("filterButtonStateClass(true)", 'import { filterButtonStateClass } from "./filter-input-state";'),
+    ).toBe(false);
   });
 });

@@ -90,8 +90,8 @@ export function SelectableCard(props: Props) {
       <Label
         className={cn(
           "interactive-surface flex h-full min-w-0 max-w-full cursor-pointer flex-col items-start gap-1 rounded-md border border-input bg-input-background py-2.5 pl-10 pr-3 text-left shadow-xs hover:bg-input-background-hover *:max-w-full",
-          "peer-data-[state=checked]:bg-primary/5",
-          "peer-data-[state=indeterminate]:bg-primary/5",
+          "peer-data-[state=checked]:bg-primary/5 peer-data-[state=checked]:hover:bg-primary/10",
+          "peer-data-[state=indeterminate]:bg-primary/5 peer-data-[state=indeterminate]:hover:bg-primary/10",
           FOCUS_CARD_CLASS,
           "peer-disabled:cursor-not-allowed peer-disabled:opacity-60",
           labelClassName,
