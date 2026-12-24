@@ -120,7 +120,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | Does an interactor name the port or the class? | The port, so a test can pass a plain object | The concrete `Prisma…Repo` |
 | Where is a store made? | The view makes it with `useState(() => new XStore(…))`; the root store keeps what two areas use or what must survive leaving a page | A getter in `app/stores/root.store.ts` for a store of one area |
 | How is the number of a request called? | `generation` | `request`, `sequence` |
-| Is the browser ready? | `useClientReady` from `core/utils/use-client-ready.ts` | A copy of it |
+| Is the browser ready? | `useClientReady` from `core/utils/use-client-ready.ts` | A copy of it, or a flag that an effect sets: it is one drawing late on every step inside the app |
 
 ## Design
 

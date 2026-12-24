@@ -1,7 +1,5 @@
 "use client";
 
-import type { EmailFramePalette } from "./email-frame-theme";
-
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
@@ -11,6 +9,7 @@ import DOMPurify from "dompurify";
 import { sanitizeEmailFrameResources } from "./email-frame-resources";
 import { emailFrameThemeCss, emailFrameTone, readEmailFramePalette } from "./email-frame-theme";
 import { cn } from "@/core/utils/cn";
+import { useClientReady } from "@/core/utils/use-client-ready";
 import { HTML_QUOTE_HIDE_CSS, htmlContainsQuote } from "@/ee/messaging/email-quote";
 
 type Props = {
@@ -50,16 +49,14 @@ function frameDocumentHeight(iframe: HTMLIFrameElement, minimumHeight: number): 
 
 export function EmailFrame({ html, showRemoteImages = false, presentation = "email" }: Props) {
   const frameRef = useRef<HTMLIFrameElement>(null);
-  const [mounted, setMounted] = useState(false);
+  const clientReady = useClientReady();
   const [showQuoted, setShowQuoted] = useState(false);
-  const [palette, setPalette] = useState<EmailFramePalette | null>(null);
+  const [palette, setPalette] = useState(() => (clientReady ? readEmailFramePalette() : null));
   const { resolvedTheme } = useTheme();
   const t = useTranslations();
   const isComposer = presentation === "composer";
   const scheme = resolvedTheme === "dark" ? "dark" : "light";
   const foreground = palette?.foreground ?? "#1a1a1a";
-
-  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     const updatePalette = () => setPalette(readEmailFramePalette());
@@ -72,23 +69,26 @@ export function EmailFrame({ html, showRemoteImages = false, presentation = "ema
     return () => observer.disconnect();
   }, [resolvedTheme]);
 
-  const tone = useMemo(() => (mounted && !isComposer ? emailFrameTone(html) : "own"), [html, mounted, isComposer]);
+  const tone = useMemo(
+    () => (clientReady && !isComposer ? emailFrameTone(html) : "own"),
+    [html, clientReady, isComposer],
+  );
   const onPaper = tone === "paper" && !isComposer;
   const minimumHeight = isComposer ? 24 : onPaper ? MIN_FRAME_HEIGHT : MIN_THEMED_FRAME_HEIGHT;
+  const themeCss = !isComposer && palette ? emailFrameThemeCss(tone, scheme, palette) : "";
 
   const { srcDoc, hasQuote } = useMemo(() => {
-    const sanitized = mounted
+    const sanitized = clientReady
       ? DOMPurify.sanitize(html, { WHOLE_DOCUMENT: true, RETURN_DOM: true, ADD_ATTR: ["text"] })
       : undefined;
     const sanitizedRoot = sanitized && sanitized instanceof HTMLElement ? sanitized : undefined;
     if (sanitizedRoot) sanitizeEmailFrameResources(sanitizedRoot, showRemoteImages, document.baseURI);
-    const containsQuote = mounted && htmlContainsQuote(sanitizedRoot?.outerHTML ?? "");
+    const containsQuote = clientReady && htmlContainsQuote(sanitizedRoot?.outerHTML ?? "");
     const csp = `default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:${showRemoteImages ? " https:" : ""};`;
     const quoteCss = containsQuote && !showQuoted ? `<style>${HTML_QUOTE_HIDE_CSS}</style>` : "";
     const composerCss = isComposer
       ? `<style>html { color-scheme: ${scheme}; background: transparent; } body { padding: 0; background: transparent; } body, table, td, [data-customermates-email-markdown] { color: ${foreground} !important; } body > :last-child { margin-bottom: 0 !important; }</style>`
       : "";
-    const themeCss = !isComposer && palette ? emailFrameThemeCss(tone, scheme, palette) : "";
     const toneHead = themeCss ? `${tone === "adaptive" ? ADAPTIVE_SCHEME_META : ""}<style>${themeCss}</style>` : "";
     const headContent = `<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${csp}"><meta name="referrer" content="no-referrer"><base target="_blank"><style>${FRAME_CSS}</style>${toneHead}${composerCss}${quoteCss}`;
     const head = sanitizedRoot?.querySelector("head");
@@ -101,7 +101,7 @@ export function EmailFrame({ html, showRemoteImages = false, presentation = "ema
       srcDoc: `<!doctype html>${frameHtml}`,
       hasQuote: containsQuote,
     };
-  }, [html, showRemoteImages, mounted, showQuoted, isComposer, foreground, scheme, tone, palette]);
+  }, [html, showRemoteImages, clientReady, showQuoted, isComposer, foreground, scheme, tone, themeCss]);
 
   useEffect(() => {
     const frame = frameRef.current;

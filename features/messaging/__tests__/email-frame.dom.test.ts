@@ -1,7 +1,8 @@
 import type { Root } from "react-dom/client";
 
 import { act, createElement } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const theme = vi.hoisted(() => ({ resolvedTheme: "light" }));
@@ -218,6 +219,32 @@ afterEach(() => {
 });
 
 describe("EmailFrame", () => {
+  it.each([
+    ["a message from somebody else", "email", "<p>Received email</p>", "background: #ffffff"],
+    ["a message of ours", "email", '<p data-customermates-email-body="">Our email</p>', "color-scheme: light"],
+    ["a signature", "composer", "<p>Regards</p>", "background: transparent"],
+  ] as const)("draws %s once, with its text and its colours", (_message, presentation, html, colours) => {
+    const drawings = new MutationObserver(() => undefined);
+    if (container) drawings.observe(container, { childList: true });
+    const iframe = render(html, false, presentation);
+    expect(drawings.takeRecords().flatMap(({ addedNodes }) => [...addedNodes])).toHaveLength(1);
+    expect(iframe.srcdoc).toContain(html);
+    expect(iframe.srcdoc).toContain(colours);
+  });
+
+  it("takes over the page of the server as it is and shows the message after that", () => {
+    const mismatch = vi.spyOn(console, "error");
+    const frame = createElement(EmailFrame, { html: "<p>Received email</p>" });
+    const page = document.createElement("div");
+    page.innerHTML = renderToString(frame);
+    expect(page.querySelector("iframe")?.srcdoc).not.toContain("Received email");
+    act(() => {
+      root = hydrateRoot(page, frame);
+    });
+    expect(mismatch).not.toHaveBeenCalled();
+    expect(page.querySelector("iframe")?.srcdoc).toContain("<p>Received email</p>");
+  });
+
   it.each(["light", "dark"])("keeps received HTML on its original canvas in the %s app theme", (appTheme) => {
     theme.resolvedTheme = appTheme;
     vi.spyOn(window, "getComputedStyle").mockReturnValue({

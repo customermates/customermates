@@ -20,6 +20,7 @@ import { usePathname } from "@/i18n/navigation";
 import { DISPLAY_LANGUAGE_VALUES, FORMATTING_LOCALE_VALUES } from "@/i18n/user-locale";
 import { browserAppLocale } from "@/i18n/locale-preference";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
+import { useClientReady } from "@/core/utils/use-client-ready";
 
 type Props = {
   userDetails: UserDetails;
@@ -43,11 +44,9 @@ const ProfileSettingsFormContent = observer(({ userDetails, emailVerified }: Pro
   const pathname = usePathname();
   const currentLocale = useLocale();
   const { setTheme, systemTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const clientReady = useClientReady();
   const { profileSettingsStore: store, userStore } = useRootStore();
   const { savedState } = store;
-
-  useEffect(() => setMounted(true), []);
 
   const topBarActions = useMemo(
     () => (emailVerified ? null : <VerifyEmailAction email={userDetails.email} />),
@@ -78,15 +77,15 @@ const ProfileSettingsFormContent = observer(({ userDetails, emailVerified }: Pro
   }, [store, userDetails]);
 
   const systemThemeLabel =
-    mounted && systemTheme
+    clientReady && systemTheme
       ? `${t("Common.themes.system")} (${t(`Common.themes.${systemTheme}`)})`
       : t("Common.themes.system");
 
-  const systemDisplayLanguageLabel = mounted
+  const systemDisplayLanguageLabel = clientReady
     ? `${t("Common.locales.system")} (${t(`Common.locales.${detectBrowserUiLocale()}`)})`
     : t("Common.locales.system");
 
-  const systemFormattingLocaleLabel = mounted
+  const systemFormattingLocaleLabel = clientReady
     ? `${t("Common.locales.system")} (${resolveFormattingLanguageName(currentLocale)})`
     : t("Common.locales.system");
 
