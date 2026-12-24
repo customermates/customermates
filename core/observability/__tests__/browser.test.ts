@@ -1,7 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { WORKSPACE_CHANGED_DIGEST } from "@/core/errors/workspace-changed";
-
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
@@ -18,7 +16,7 @@ describe("native browser reporting", () => {
     const reporter = await import("../browser");
     reporter.captureException("ResizeObserver loop completed with undelivered notifications.");
     reporter.captureException(new Error("ResizeObserver loop limit exceeded"));
-    reporter.captureException(Object.assign(new Error("workspace changed"), { digest: WORKSPACE_CHANGED_DIGEST }));
+    reporter.captureException(Object.assign(new Error("server render"), { digest: "2817364" }));
     expect(await reporter.flush()).toBe(true);
     expect(fetch).not.toHaveBeenCalled();
 
