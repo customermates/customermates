@@ -85,13 +85,8 @@ export async function renderBlogHub(rawLocale: string, pageNumber: number) {
       />
 
       <PostGridShell
-        hero={{
-          ...page.data.hero,
-          title:
-            pageNumber > 1
-              ? `${page.data.hero.title} - ${common("pageNumber", { page: pageNumber })}`
-              : page.data.hero.title,
-        }}
+        hero={page.data.hero}
+        shortTitle={pageNumber > 1 ? common("pageTitle", { page: pageNumber, title: breadcrumb("blog") }) : undefined}
       >
         {paginated.items.map(({ page: post, slug }, index) => {
           const featured = paginated.page === 1 && index === 0;

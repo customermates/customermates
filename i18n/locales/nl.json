@@ -2604,6 +2604,7 @@
       "updated": "Bijgewerkt"
     },
     "pageNumber": "Pagina {page}",
+    "pageTitle": "{title}, pagina {page}",
     "providers": {
       "facebook": "Messenger",
       "google": "Gmail",

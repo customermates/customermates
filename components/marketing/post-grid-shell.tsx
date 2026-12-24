@@ -8,14 +8,20 @@ import { MarketingSection } from "@/components/marketing/marketing-section";
 type Props = {
   children: ReactNode;
   hero: Hero;
+  shortTitle?: string;
 };
 
-export function PostGridShell({ children, hero }: Props) {
+export function PostGridShell({ children, hero, shortTitle }: Props) {
   return (
     <div className="flex w-full flex-col items-center">
-      <LandingHero hero={hero} />
+      {shortTitle ? null : <LandingHero hero={hero} />}
 
-      <MarketingSection className="mk-section-tight" spaceTop="small">
+      <MarketingSection
+        className="mk-section-tight"
+        headingAs="h1"
+        spaceTop={shortTitle ? undefined : "small"}
+        title={shortTitle}
+      >
         <div className="grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" data-hub-results="">
           {children}
         </div>

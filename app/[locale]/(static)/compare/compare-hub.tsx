@@ -85,14 +85,13 @@ export async function renderCompareHub(rawLocale: string, pageNumber: number) {
       />
 
       <HubGrid
-        hero={{
-          ...page.data.hero,
-          title:
-            pageNumber > 1
-              ? `${page.data.hero.title} - ${t("Common.pageNumber", { page: pageNumber })}`
-              : page.data.hero.title,
-        }}
+        hero={page.data.hero}
         items={items}
+        shortTitle={
+          pageNumber > 1
+            ? t("Common.pageTitle", { page: pageNumber, title: t("NavigationBar.public.compare") })
+            : undefined
+        }
       />
 
       <HubPagination
