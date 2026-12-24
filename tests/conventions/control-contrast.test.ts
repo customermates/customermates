@@ -3,9 +3,11 @@ import type { ReactElement } from "react";
 
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
-import { Button, type buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FOCUS_ENTRY_CLASS, FOCUS_FRAME_CLASS, FOCUS_OPENER_CLASS } from "@/components/ui/focus-line";
 import { Input } from "@/components/ui/input";
@@ -16,13 +18,27 @@ import { Textarea } from "@/components/ui/textarea";
 import { Toggle } from "@/components/ui/toggle";
 
 import { ControlLook, THEMES } from "../helpers/control-look";
+import { ThemeColors, type Color, type Theme } from "../helpers/theme-colors";
+import { classCombinations, possibleTexts } from "./class-combinations";
+import { REPO_SCAN_TIMEOUT_MS, isTestPath, readSourceText, repoFiles } from "./walk";
+
+type ButtonKind = NonNullable<VariantProps<typeof buttonVariants>["variant"]>;
 
 const READABLE = 4.5;
 const NOTICEABLE = 3;
 const BORDER_WIDTH = 1;
 const GROUNDS = ["--background", "--card", "--sidebar"];
+const STATES: Record<string, string[]> = {
+  "under the pointer": ["hover"],
+  "with keyboard focus": ["focus", "focus-visible"],
+  pressed: ["hover", "active"],
+  open: ["aria-expanded", "data-[state=open]"],
+};
+const PRESSED_AS_A_WHOLE = "interactive-surface";
+const NAMES_A_GROUND = /(?:^|:)bg-/;
+const HAS_GROUNDS = new RegExp(`\\bbg-|${PRESSED_AS_A_WHOLE}`);
 
-const BUTTON_KINDS: Record<NonNullable<VariantProps<typeof buttonVariants>["variant"]>, "filled" | "light"> = {
+const BUTTON_KINDS: Record<ButtonKind, "filled" | "light"> = {
   default: "filled",
   destructive: "filled",
   secondary: "light",
@@ -84,6 +100,59 @@ function below(minimum: number, measure: (theme: (typeof THEMES)[number], ground
   );
 }
 
+const colourText = ({ red, green, blue, alpha }: Color) => `${red} ${green} ${blue} / ${alpha}`;
+const isGrey = ({ red, green, blue }: Color) => Math.max(red, green, blue) - Math.min(red, green, blue) < 8;
+const planesOf = (theme: Theme) => {
+  const colours = new ThemeColors(theme);
+  return GROUNDS.map((ground) => colourText(colours.color(ground)));
+};
+const PLANES: Record<Theme, string[]> = { light: planesOf("light"), dark: planesOf("dark") };
+
+/** The states in which a control on a ground of its own shows a mere wash, and with it whatever lies behind the control. */
+function lostGrounds(look: ControlLook): string[] {
+  const loses = (theme: Theme, state: string[]) => {
+    const [rest, now] = [look.ground(theme), look.ground(theme, state)];
+    return rest && now && PLANES[theme].includes(colourText(rest)) && now.alpha < 1 && isGrey(now);
+  };
+  return Object.entries(STATES)
+    .filter(([, state]) => THEMES.some((theme) => loses(theme, state)))
+    .map(([name]) => `${look.name} ${name}`);
+}
+
+const classNamesOf = (control: ReactElement) => /class="([^"]*)"/.exec(renderToStaticMarkup(control))?.[1] ?? "";
+
+/** What a part brings itself before the class names of its caller. */
+function ownClassNames(element: ts.JsxOpeningLikeElement | null): string[] {
+  const part = element?.tagName.getText();
+  if (part === "Card") return [classNamesOf(createElement(Card))];
+  if (part !== "Button") return [""];
+
+  const variant = element?.attributes.properties
+    .filter(ts.isJsxAttribute)
+    .find((attribute) => attribute.name.getText() === "variant")?.initializer;
+  const kinds = variant ? possibleTexts(variant) : ["default"];
+  return kinds.map((kind) => buttonVariants({ variant: kind as ButtonKind }));
+}
+
+/** What the class for a surface that is pressed as a whole paints. Its rule comes after those of all other classes. */
+function groundOfThePressedSurface(): string {
+  const [, applied = ""] =
+    new RegExp(`\\.${PRESSED_AS_A_WHOLE} \\{\\s*@apply ([^;]+);`).exec(readSourceText("styles/globals.css")) ?? [];
+  return applied
+    .split(/\s+/)
+    .filter((name) => NAMES_A_GROUND.test(name))
+    .join(" ");
+}
+
+function looksIn(file: string, text?: string): ControlLook[] {
+  const pressed = groundOfThePressedSurface();
+  const keep = (name: string) => NAMES_A_GROUND.test(name) || name === PRESSED_AS_A_WHOLE;
+  return classCombinations(file, keep, text).flatMap(({ place, classNames, element }) => {
+    const last = classNames.includes(PRESSED_AS_A_WHOLE) ? pressed : "";
+    return ownClassNames(element).map((own) => new ControlLook(place, `${own} ${classNames} ${last}`));
+  });
+}
+
 describe("contrast of controls", () => {
   it.each(FILLED_BUTTONS.map((look) => [look.name, look] as const))(
     "the word on the %s can be read, also under the pointer",
@@ -113,5 +182,40 @@ describe("contrast of controls", () => {
     expect(below(READABLE, (theme, ground) => look.textContrast(theme, ground))).toHaveLength(everywhere);
     expect(below(NOTICEABLE, (theme, ground) => look.keyboardMarkContrast(theme, ground))).toHaveLength(everywhere);
     expect(THEMES.map((theme) => look.keyboardLine(theme, true))).toEqual(THEMES.map(() => 0));
+  });
+
+  it(
+    "a control with a ground of its own keeps it in every state, so nothing behind it shows through",
+    () => {
+      const looks = repoFiles(["app", "components", "features", "ee", "core"], /\.tsx?$/)
+        .filter((file) => !isTestPath(file) && HAS_GROUNDS.test(readSourceText(file)))
+        .flatMap((file) => looksIn(file));
+      expect(looks.length).toBeGreaterThan(500);
+      expect([...new Set(looks.flatMap(lostGrounds))]).toEqual([]);
+    },
+    REPO_SCAN_TIMEOUT_MS,
+  );
+
+  it("a white control turns a little darker under the pointer, a dark one a little lighter", () => {
+    const [look] = looksIn("example.tsx", 'const control = <Button variant="secondary" className="bg-secondary" />;');
+    expect(look.ground("light", ["hover"])).toEqual({ red: 245, green: 245, blue: 245, alpha: 1 });
+    expect(look.ground("dark", ["hover"])).toEqual({ red: 26, green: 26, blue: 29, alpha: 1 });
+  });
+
+  it("recognizes a control that loses its ground, also when the ground and the wash stand in two places", () => {
+    const lost = (code: string) => looksIn("example.tsx", `const control = ${code};`).flatMap(lostGrounds);
+    expect(lost('<a className="bg-card hover:bg-accent" />')).toEqual([
+      "example.tsx:1 under the pointer",
+      "example.tsx:1 pressed",
+    ]);
+    expect(lost('<a className={cn("bg-card", isOpen ? "bg-selected" : "focus:bg-accent/50")} />')).toEqual([
+      "example.tsx:1 with keyboard focus",
+    ]);
+    expect(lost('<Card className="hover:bg-accent" />')).toHaveLength(2);
+    expect(lost('<Button className="bg-background hover:bg-accent" variant="ghost" />')).toHaveLength(2);
+    expect(lost('<a className="hover:bg-hover" />')).toEqual([]);
+    expect(lost('<a className="bg-card hover:bg-card-hover" />')).toEqual([]);
+    expect(lost('<a className="bg-card hover:bg-destructive/10" />')).toEqual([]);
+    expect(lost('<a className={isOpen ? "bg-card" : "hover:bg-hover"} />')).toEqual([]);
   });
 });

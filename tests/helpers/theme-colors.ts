@@ -9,6 +9,7 @@ const STYLE_SHEET = new URL("../../styles/globals.css", import.meta.url);
 const HEX = /^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i;
 const RGB = /^rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)%\)$/;
 const VARIABLE = /^var\((--[\w-]+)\)$/;
+const MIX = /^color-mix\(in oklab, var\((--[\w-]+)\), var\((--[\w-]+)\) ([\d.]+)%\)$/;
 
 function declarations(theme: Theme): Map<string, string> {
   const found = new Map<string, string>();
@@ -43,6 +44,9 @@ export class ThemeColors {
     const variable = VARIABLE.exec(value)?.[1];
     if (variable) return this.color(variable, share);
 
+    const [, ground, wash, part] = MIX.exec(value) ?? [];
+    if (ground) return greyMix(this.color(ground), this.color(wash), Number(part) / 100);
+
     const hex = HEX.exec(value)?.slice(1);
     const [red, green, blue, percent] = hex
       ? [...hex.map((part) => parseInt(part, 16)), 100]
@@ -62,12 +66,27 @@ export function over(top: Color, ground: Color): Color {
   };
 }
 
+function light(value: number): number {
+  const share = value / 255;
+  return share <= 0.04045 ? share / 12.92 : ((share + 0.055) / 1.055) ** 2.4;
+}
+
+/** What `color-mix(in oklab, …)` gives for two greys: there the cube root of the light is mixed, in each channel alike. */
+function greyMix(ground: Color, wash: Color, part: number): Color {
+  const mix = (below: number, above: number) => {
+    const mixed = (Math.cbrt(light(below)) * (1 - part) + Math.cbrt(light(above)) * part) ** 3;
+    return Math.round(255 * (mixed <= 0.0031308 ? mixed * 12.92 : 1.055 * mixed ** (1 / 2.4) - 0.055));
+  };
+  return {
+    red: mix(ground.red, wash.red),
+    green: mix(ground.green, wash.green),
+    blue: mix(ground.blue, wash.blue),
+    alpha: ground.alpha * (1 - part) + wash.alpha * part,
+  };
+}
+
 function luminance({ red, green, blue }: Color): number {
-  const [r, g, b] = [red, green, blue].map((value) => {
-    const share = value / 255;
-    return share <= 0.04045 ? share / 12.92 : ((share + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return 0.2126 * light(red) + 0.7152 * light(green) + 0.0722 * light(blue);
 }
 
 export function contrast(one: Color, two: Color): number {

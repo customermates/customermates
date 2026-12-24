@@ -954,7 +954,7 @@ function FormulaFlow({
                       input: leafLabel(input.expression),
                     })}
                     className={cn(
-                      "absolute -end-2.5 -top-2.5 rounded-full border border-border bg-background",
+                      "absolute -end-2.5 -top-2.5 rounded-full border border-border bg-background hover:bg-background-hover",
                       ITEM_REVEAL_CLASS,
                     )}
                     data-calculation-remove-input=""

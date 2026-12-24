@@ -149,7 +149,7 @@ function KanbanCard({
           ITEM_REVEAL_GROUP_CLASS,
           "group/card gap-2 py-3 select-none relative",
           draggable && "touch-manipulation",
-          (onClick || href) && !isDragging && "interactive-surface",
+          (onClick || href) && !isDragging && "interactive-surface hover:bg-card-hover",
           dragState === "origin" && "border-2 border-dashed border-primary/40 bg-primary/5 shadow-none *:invisible",
           dragState === "moved" && "hidden",
           className,

@@ -17,7 +17,7 @@ const badgeVariants = cva(
         success: "bg-success/12 text-success-soft-foreground [a&]:hover:bg-success/20",
         warning: "bg-warning/12 text-warning-soft-foreground [a&]:hover:bg-warning/20",
         info: "bg-info/12 text-info-soft-foreground [a&]:hover:bg-info/20",
-        outline: "border-border text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
+        outline: "border-border text-foreground [a&]:hover:bg-hover [a&]:hover:text-foreground",
       },
       interactive: {
         true: "cursor-pointer transition-[color,box-shadow,transform] active:scale-[0.97] motion-reduce:transition-none",
@@ -31,7 +31,7 @@ const badgeVariants = cva(
       { variant: "success", interactive: true, class: "hover:bg-success/20" },
       { variant: "warning", interactive: true, class: "hover:bg-warning/20" },
       { variant: "info", interactive: true, class: "hover:bg-info/20" },
-      { variant: "outline", interactive: true, class: "hover:bg-accent hover:text-accent-foreground" },
+      { variant: "outline", interactive: true, class: "hover:bg-hover hover:text-foreground" },
     ],
     defaultVariants: {
       variant: "default",

@@ -27,7 +27,7 @@ export const AUTOMATION_QUICK_STEP_KINDS: readonly AutomationPaletteKind[] = [
 ];
 
 const QUICK_ITEM_CLASS = cn(
-  "nodrag nopan flex min-w-0 items-center gap-2 rounded-lg border bg-card px-2 py-1.5 text-start text-xs font-medium transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50",
+  "nodrag nopan flex min-w-0 items-center gap-2 rounded-lg border bg-card px-2 py-1.5 text-start text-xs font-medium transition-colors hover:bg-card-hover disabled:cursor-not-allowed disabled:opacity-50",
   FOCUS_EDGE_CLASS,
 );
 
@@ -55,7 +55,7 @@ export function AutomationAddStep({
         <Button
           aria-label={t("Automations.canvas.addHere")}
           className={cn(
-            "nodrag nopan rounded-full bg-background shadow-xs",
+            "nodrag nopan rounded-full bg-background shadow-xs hover:bg-background-hover",
             !open && "opacity-80 hover:opacity-100",
             open && "border-ring/60",
           )}

@@ -68,7 +68,7 @@ export function AgentRuntimeCards({ selected, statuses, onSelect }: Props) {
               key={runtime}
               aria-pressed={active}
               className={cn(
-                "flex flex-col gap-3 rounded-xl border bg-card p-4 text-left shadow-xs transition-colors hover:bg-accent/50",
+                "flex flex-col gap-3 rounded-xl border bg-card p-4 text-left shadow-xs transition-colors hover:bg-card-hover",
                 active && "border-ring/60 ring-[3px] ring-ring/10",
                 FOCUS_EDGE_CLASS,
               )}

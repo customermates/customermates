@@ -76,6 +76,11 @@
   --color-placeholder: var(--placeholder);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-hover: var(--accent);
+  --color-secondary-hover: color-mix(in oklab, var(--secondary), var(--foreground) 3%);
+  --color-background-hover: color-mix(in oklab, var(--background), var(--foreground) 3%);
+  --color-input-background-hover: color-mix(in oklab, var(--input-background), var(--foreground) 3%);
+  --color-card-hover: color-mix(in oklab, var(--card), var(--foreground) 3%);
   --color-destructive: var(--destructive);
   --text-color-destructive: var(--destructive-soft-foreground);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -458,7 +463,7 @@
    WASH — translucent, so state composes at any nesting depth.
      --input-background  a field sits at the RAISED rung, never below its parent
      --muted             a subdued surface, relative to whatever it sits on
-     --accent            hover, moves toward the foreground
+     --accent            hover, moves toward the foreground; the class is bg-hover
      --selected          selected rows and items
      (--secondary is NOT a wash: see the note below)
      --placeholder       skeleton fill
@@ -488,7 +493,13 @@
    A wash still moves toward the foreground, and that stays correct for STATE: a hover or
    a selection must raise contrast against whatever it sits on, so it darkens in light and
    lightens in dark. The distinction is resting elevation versus state, not light versus
-   dark. --accent and --selected are washes; --secondary is not. */
+   dark. --accent and --selected are washes; --secondary is not.
+
+   A control has one background, so the wash alone would take the ground of a white button
+   away and show the page through it: darker than the page in light, where that means
+   disabled, and darker instead of lighter in dark. Whoever has a ground keeps it and takes
+   the wash on it, mixed into one colour: bg-secondary-hover, bg-background-hover,
+   bg-input-background-hover, bg-card-hover. */
 :root,
 .light {
   --radius: 0.5rem;
@@ -1139,7 +1150,7 @@ path:focus {
   }
 
   .interactive-surface {
-    @apply cursor-pointer no-underline transition-[background-color,box-shadow,transform] hover:bg-accent hover:no-underline active:scale-[0.97] motion-reduce:transition-none;
+    @apply cursor-pointer no-underline transition-[background-color,box-shadow,transform] hover:no-underline active:scale-[0.97] motion-reduce:transition-none;
   }
 
   .prose

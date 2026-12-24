@@ -143,7 +143,7 @@ function ChooserCard({ description, disabled, id, meta, preview, title, onSelect
     <button
       className={cn(
         "interactive-surface group flex min-w-0 flex-col gap-3 rounded-lg border border-border bg-card p-3 text-left shadow-xs",
-        "hover:border-primary/60 hover:bg-primary/5 disabled:pointer-events-none disabled:opacity-60",
+        "hover:border-primary/60 hover:bg-card-hover disabled:pointer-events-none disabled:opacity-60",
         FOCUS_EDGE_CLASS,
       )}
       data-slot="widget-chooser-card"

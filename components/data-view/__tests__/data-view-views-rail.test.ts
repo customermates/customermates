@@ -190,7 +190,7 @@ describe("data view rail", () => {
     const unselected = restingTabs(html);
     expect(unselected).toHaveLength(3);
     expect(unselected.every((tab) => classesOf(tab).includes("bg-secondary"))).toBe(true);
-    expect(unselected.every((tab) => tab.includes("hover:bg-accent hover:text-foreground"))).toBe(true);
+    expect(unselected.every((tab) => tab.includes("hover:bg-secondary-hover hover:text-foreground"))).toBe(true);
     expect(unselected.every((tab) => classesOf(tab).includes("shadow-xs"))).toBe(true);
     expect(html).not.toContain("bg-selected");
     expect(html).not.toContain("bg-muted/50");
@@ -220,7 +220,7 @@ describe("data view rail", () => {
 
     expect(secondary).toContain("bg-secondary");
 
-    for (const token of ["border", "border-border", "bg-secondary", "shadow-xs", "hover:bg-accent"]) {
+    for (const token of ["border", "border-border", "bg-secondary", "shadow-xs", "hover:bg-secondary-hover"]) {
       expect(secondary, token).toContain(token);
       expect(
         restingTabs(html).every((tab) => classesOf(tab).includes(token)),
@@ -237,9 +237,9 @@ describe("data view rail", () => {
 
     expect(active).toContain("hover:bg-primary/10");
     expect(active).toContain("hover:text-primary-soft-foreground");
-    expect(active).not.toContain("hover:bg-accent");
+    expect(active).not.toContain("hover:bg-secondary-hover");
     expect(active).not.toContain("hover:text-foreground");
-    expect(active).not.toContain("hover:text-accent-foreground");
+    expect(active).not.toContain("hover:bg-hover");
     expect(active).not.toContain("bg-primary");
     expect(active).not.toContain("hover:bg-primary/35");
   });
@@ -263,7 +263,7 @@ describe("data view rail", () => {
 
     expect(control).toContain("lucide-chevron-down");
     expect(classes).toContain("size-7");
-    expect(control).toContain("hover:bg-accent");
+    expect(control).toContain("hover:bg-hover");
     for (const token of ["rounded-full", "bg-secondary", "shadow-xs", "border-border", "max-w-36"])
       expect(classes, token).not.toContain(token);
   });

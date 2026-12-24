@@ -35,6 +35,11 @@ export class ControlLook {
       });
   }
 
+  /** The colour the control paints itself. Null: it lies on the surface under it. */
+  ground(theme: Theme, state: string[] = []): Color | null {
+    return this.paint("bg", theme, state);
+  }
+
   textContrast(theme: Theme, ground: string, state: string[] = []): number {
     const fill = this.fill(theme, ground, state);
     const text = this.paint("text", theme, state) ?? COLOURS[theme].color("--foreground");
