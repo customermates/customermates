@@ -415,7 +415,7 @@ export function HomepageProductStage({
             className="pointer-events-none absolute inset-x-[12%] top-0 z-20 h-px bg-linear-to-r from-transparent via-white/40 to-transparent max-sm:hidden"
           />
 
-          <ProductWindow className="max-sm:rounded-[1.6rem]">
+          <ProductWindow phoneShaped>
             <div ref={liveBoxRef} className="relative">
               {tabs.map((tab, index) => (
                 <div
