@@ -375,7 +375,6 @@ export const PublicBookingQuerySchema = z
     visitor: z.string().max(64).nullish(),
   })
   .strict();
-export type PublicBookingQuery = z.infer<typeof PublicBookingQuerySchema>;
 
 const ManageTokenSchema = z
   .string()
@@ -391,7 +390,6 @@ export const PublicBookingSlotsQuerySchema = PublicBookingQuerySchema.extend({
 export const PublicBookingManageQuerySchema = z
   .object({ manageToken: ManageTokenSchema, visitor: z.string().max(64).nullish() })
   .strict();
-export type PublicBookingManageQuery = z.infer<typeof PublicBookingManageQuerySchema>;
 
 export const PublicBookingManageSlotsQuerySchema = PublicBookingManageQuerySchema.extend({
   from: z.iso.datetime({ offset: true }).optional(),
@@ -401,14 +399,11 @@ export const PublicBookingManageSlotsQuerySchema = PublicBookingManageQuerySchem
 export const CancelPublicBookingSchema = PublicBookingManageQuerySchema.extend({
   reason: z.string().trim().max(BOOKING_CANCEL_REASON_MAX_CHARS).default(""),
 }).strict();
-export type CancelPublicBookingInput = z.input<typeof CancelPublicBookingSchema>;
 
 export const ReschedulePublicBookingSchema = PublicBookingManageQuerySchema.extend({
   startsAt: z.iso.datetime({ offset: true }),
   timeZone: TimeZoneSchema,
 }).strict();
-export type ReschedulePublicBookingInput = z.input<typeof ReschedulePublicBookingSchema>;
-export type PublicBookingSlotsQuery = z.infer<typeof PublicBookingSlotsQuerySchema>;
 
 export const SubmitPublicBookingSchema = PublicBookingQuerySchema.extend({
   startsAt: z.iso.datetime({ offset: true }),

@@ -12,7 +12,6 @@ const heroSchema = z.object({
   buttonRightHref: z.string(),
   hint: z.string(),
 });
-export type Hero = z.infer<typeof heroSchema>;
 
 const comparisonRowSchema = z.object({
   name: z.string(),
@@ -30,7 +29,6 @@ export const comparisonTableSchema = z.object({
   title: z.string(),
   sections: z.array(comparisonSectionSchema),
 });
-export type ComparisonTable = z.infer<typeof comparisonTableSchema>;
 
 export const affiliateSchema = frontmatterSchema.extend({
   hero: heroSchema,

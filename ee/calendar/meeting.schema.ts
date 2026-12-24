@@ -24,7 +24,6 @@ export const MeetingAttendeeInputSchema = z
     name: z.string().trim().max(200).optional(),
   })
   .strict();
-export type MeetingAttendeeInput = z.infer<typeof MeetingAttendeeInputSchema>;
 
 export const MeetingActionTargetSchema = z
   .object({

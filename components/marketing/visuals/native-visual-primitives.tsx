@@ -176,29 +176,6 @@ export function ProviderMark({
   );
 }
 
-export function ProviderIdentity({
-  className,
-  iconSize = 18,
-  provider,
-}: {
-  className?: string;
-  iconSize?: number;
-  provider: VisualProviderFixtureId;
-}) {
-  const fixture = VISUAL_PROVIDER_FIXTURES[provider];
-
-  return (
-    <span
-      className={cn("inline-flex shrink-0 items-center gap-1.5", className)}
-      data-native-provider-identity={provider}
-    >
-      <ProviderMark decorative provider={provider} size={iconSize} />
-
-      <span className="whitespace-nowrap font-medium">{fixture.name}</span>
-    </span>
-  );
-}
-
 export function PersonAvatar({
   className,
   decorative = false,

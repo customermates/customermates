@@ -15,5 +15,3 @@ export const AUTHORABLE_AI_CLIENT_IDENTITIES = {
     name: "Grok Bot",
   },
 } as const;
-
-export type AuthorableAiClientIdentityId = keyof typeof AUTHORABLE_AI_CLIENT_IDENTITIES;

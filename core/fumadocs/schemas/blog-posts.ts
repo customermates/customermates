@@ -17,7 +17,6 @@ const heroSchema = z.object({
   description: z.string(),
   title: z.string(),
 });
-export type Hero = z.infer<typeof heroSchema>;
 
 export const blogPostsSchema = frontmatterSchema.extend({
   acquisition: acquisitionPageSchema.optional(),

@@ -1,7 +1,7 @@
 import { useLocale } from "next-intl";
 
 import { type BrowserFramePoster, BrowserFrame } from "./browser-frame";
-import { DEMO_RECORD_LIST_PATHS, demoWorkspacePath, demoWorkspaceSlug, localProductDemoSrc } from "./product-demo-src";
+import { DEMO_RECORD_LIST_PATHS, demoWorkspacePath, localProductDemoSrc } from "./product-demo-src";
 import { PUBLIC_DEMO_ORIGIN } from "@/core/config/brand";
 import { cn } from "@/core/utils/cn";
 import { env } from "@/env";
@@ -573,10 +573,6 @@ export function buildProductDemoUrl(locale: string, path: string, solutionId?: S
   const query = demoPath === "/inbox" ? "threadId=latest&agentChat=closed" : "agentChat=closed";
 
   return `${PUBLIC_DEMO_ORIGIN}${demoWorkspacePath(locale, demoPath, solutionId)}?${query}`;
-}
-
-export function solutionDemoWorkspaceSlug(solutionId: SolutionId, uiLocale: string): string {
-  return demoWorkspaceSlug(uiLocale, solutionId);
 }
 
 export function solutionDemoPoster(solutionId: SolutionId, pageLocale: string): BrowserFramePoster | undefined {

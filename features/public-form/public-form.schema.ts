@@ -28,7 +28,6 @@ export const PublicFormFieldConfigSchema = z
     required: z.boolean(),
   })
   .strict();
-export type PublicFormFieldConfig = z.infer<typeof PublicFormFieldConfigSchema>;
 
 export const PublicFormPersonSchema = z
   .object({
@@ -42,7 +41,6 @@ export const PublicFormPersonSchema = z
       .describe("The text field of the people list that receives the name. Null stores no name."),
   })
   .strict();
-export type PublicFormPerson = z.infer<typeof PublicFormPersonSchema>;
 
 export const PublicFormConsentSchema = z
   .object({
