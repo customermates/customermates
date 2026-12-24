@@ -46,7 +46,7 @@ const RULES = [
     id: "bespoke-radius",
     pattern: /\brounded-\[[^\]]+\]/g,
     reason:
-      "radius comes from the --radius scale. Marketing chrome takes rounded-card and rounded-panel.",
+      "radius comes from the --mk-radius scale, as in rounded-(--mk-radius-lg), or from the --radius scale.",
   },
   {
     id: "bespoke-breakpoint",
@@ -58,7 +58,7 @@ const RULES = [
     id: "bespoke-display-size",
     pattern: /\btext-\[clamp\(/g,
     reason:
-      "display sizes come from .text-hero, .text-display and .text-display-sm.",
+      "display sizes come from .mk-hero, .mk-display and .mk-heading.",
   },
 ];
 
@@ -184,14 +184,11 @@ describe("style-guide CSS isolation", () => {
     expect(css).not.toMatch(/inverse/u);
   });
 
-  it("declares the approved neutral hero role and continuous-flow divider ownership", () => {
-    const css = readFileSync(GLOBALS_CSS, "utf8");
+  it("declares the two display sizes of the public pages once", () => {
     const marketing = readFileSync(MARKETING_CSS, "utf8");
 
     expect(marketing).toMatch(/\.mk-hero\s*\{[\s\S]*?font-size:\s*clamp\(2\.5rem, 1\.55rem \+ 3\.8vw, 4\.5rem\);/u);
     expect(marketing).toMatch(/\.mk-display\s*\{[\s\S]*?font-size:\s*clamp\(2rem, 1\.55rem \+ 1\.8vw, 3rem\);/u);
-    expect(css).toMatch(/\.text-hero\s*\{[\s\S]*?font-size:\s*clamp\(2\.5rem, 1\.55rem \+ 3\.8vw, 4\.5rem\);/u);
-    expect(css).toMatch(/\.text-display-sm\s*\{[\s\S]*?font-size:\s*clamp\(2rem, 1\.55rem \+ 1\.8vw, 3rem\);/u);
-    expect(css).not.toMatch(/\.text-display,\s*\.text-display-sm,\s*\.text-hero,\s*\.text-display-gradient\s*\{\s*background-image/u);
+    expect(readFileSync(GLOBALS_CSS, "utf8")).not.toMatch(/font-size:\s*clamp\(2rem, 1\.55rem \+ 1\.8vw, 3rem\);/u);
   });
 });
