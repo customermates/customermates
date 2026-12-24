@@ -1379,7 +1379,7 @@
       },
       "search": "Cerca passaggi",
       "setField": {
-        "hint": "Cambia un valore del record",
+        "hint": "Modifica un valore del record",
         "title": "Imposta un campo"
       },
       "title": "Aggiungi un passaggio"
@@ -2509,8 +2509,8 @@
       "confirmEmail": "Conferma l’e-mail",
       "confirmPassword": "Conferma la password",
       "country": "Paese",
-      "datePlaceholder": "Seleziona una data",
-      "dateRangePlaceholder": "Seleziona un intervallo",
+      "datePlaceholder": "Scegli una data",
+      "dateRangePlaceholder": "Scegli un intervallo",
       "description": "Descrizione",
       "displayLanguage": "Lingua dell’interfaccia",
       "displayOptions": {
@@ -5262,11 +5262,11 @@
     "demoTitle": "Modulo demo",
     "dialog": {
       "copyLink": "Copia il link del modulo",
-      "description": "Le persone lo compilano da un link o sul tuo sito, e ogni risposta diventa un record di questa lista.",
+      "description": "Le persone lo compilano da un link o sul tuo sito, e ogni invio diventa un record di questa lista.",
       "linkCopied": "Link del modulo copiato",
       "loading": "Controllo del modulo…",
       "menu": "Modulo pubblico",
-      "none": "Raccogli risposte da un link o dal tuo sito",
+      "none": "Ricevi invii da un link o dal tuo sito",
       "status": "{state, select, on {Attivo} other {Disattivo}} · {count, plural, one {# invio} other {# invii}}",
       "title": "Modulo pubblico per {list}"
     },

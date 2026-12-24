@@ -1477,7 +1477,7 @@
       "aField": "un champ",
       "aList": "une liste",
       "effect": {
-        "agent": "demander à votre agent de {prompt}",
+        "agent": "demander à votre agent\u00a0: «\u00a0{prompt}\u00a0»",
         "callWebhook": "appeler un webhook",
         "createRecord": "créer un élément dans {list}",
         "notifyAssignees": "prévenir les personnes assignées",
@@ -1488,8 +1488,8 @@
       },
       "if": "si {condition}",
       "otherTrigger": "Quand autre chose se produit",
-      "routineEvent": "Quand {event}, demander à Mate de {prompt}",
-      "routineSchedule": "{schedule}, demander à Mate de {prompt}",
+      "routineEvent": "Quand {event}, demander à Mate\u00a0: «\u00a0{prompt}\u00a0»",
+      "routineSchedule": "{schedule}, demander à Mate\u00a0: «\u00a0{prompt}\u00a0»",
       "somethingForYou": "faire quelque chose pour vous"
     },
     "start": {
@@ -5262,11 +5262,11 @@
     "demoTitle": "Formulaire de démonstration",
     "dialog": {
       "copyLink": "Copier le lien du formulaire",
-      "description": "Les gens le remplissent depuis un lien ou sur votre site, et chaque réponse devient un enregistrement de cette liste.",
+      "description": "Les gens le remplissent depuis un lien ou sur votre site, et chaque envoi devient un enregistrement de cette liste.",
       "linkCopied": "Lien du formulaire copié",
       "loading": "Vérification du formulaire…",
       "menu": "Formulaire public",
-      "none": "Recueillez des réponses depuis un lien ou votre site",
+      "none": "Recevez des envois depuis un lien ou votre site",
       "status": "{state, select, on {Activé} other {Désactivé}} · {count, plural, one {# envoi} other {# envois}}",
       "title": "Formulaire public pour {list}"
     },
