@@ -123,6 +123,8 @@ export function LocaleMenu({ align = "start", appMode, className, side = "bottom
     event.currentTarget.href = visitHref(locale);
   }
 
+  if (offeredLocales.length < 2) return null;
+
   return (
     <details ref={menuRef} className={cn("relative", className)} onToggle={placeList}>
       <Button

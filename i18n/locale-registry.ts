@@ -206,11 +206,23 @@ export const CONTENT_LOCALES_BY_PATH: Readonly<Record<string, readonly ContentLo
   "/blog/crm-with-linkedin-and-email": ["de", "en"],
 };
 
+const CONTENT_LOCALES_BY_SECTION: Readonly<Record<string, readonly ContentLocale[]>> = {
+  "/lp": ["de"],
+};
+
+function sectionOf(path: string): string {
+  return path.split("/", 2).join("/");
+}
+
 export function isMarketingPathPublished(locale: unknown, routePath: string): locale is MarketingLocale {
-  if (isContentLocale(locale)) return CONTENT_LOCALES_BY_PATH[normalizedRoutePath(routePath)]?.includes(locale) ?? true;
+  const path = normalizedRoutePath(routePath);
+  if (isContentLocale(locale)) {
+    const limitedTo = CONTENT_LOCALES_BY_PATH[path] ?? CONTENT_LOCALES_BY_SECTION[sectionOf(path)];
+    return limitedTo?.includes(locale) ?? true;
+  }
   if (!isPartialMarketingLocale(locale)) return false;
   const paths = marketingPathsOf(locale);
-  return paths !== "all" && paths.includes(normalizedRoutePath(routePath));
+  return paths !== "all" && paths.includes(path);
 }
 
 export function isFormattingLocale(value: unknown): value is FormattingLocale {

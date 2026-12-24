@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { REPO_ROOT } from "./walk";
 
+import { AD_LANDING_LOCALE, AD_LANDING_ROUTE, AD_LANDING_SLUGS } from "@/core/marketing/ad-landing-pages";
 import { buildLocalePath, routingLocaleFromUrlSegment, stripLocalePrefix } from "@/i18n/locale-paths";
 import {
   APP_LOCALES,
@@ -24,6 +25,7 @@ import {
   isMarketingLocale,
   isMarketingPathPublished,
   isRoutingLocale,
+  marketingLocalesForPath,
   partialMarketingPaths,
   validationTagFor,
 } from "@/i18n/locale-registry";
@@ -194,6 +196,11 @@ describe("locale registry", () => {
       expect(existsSync(file), path).toBe(true);
       expect(locales, path).toContain(DEFAULT_LOCALE);
     }
+  });
+
+  it("knows the one language of the ad landing pages", () => {
+    for (const slug of AD_LANDING_SLUGS)
+      expect(marketingLocalesForPath(`${AD_LANDING_ROUTE}/${slug}`), slug).toEqual([AD_LANDING_LOCALE]);
   });
 });
 
