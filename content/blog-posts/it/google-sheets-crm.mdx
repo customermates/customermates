@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Torna al blog
   by: di Benjamin Wagner
   date: 2025-12-22
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - Google Sheets
     - Modello CRM
@@ -104,7 +104,7 @@ Tasso di vittoria     =COUNTIF(Trattative!E2:E;"Vinta")/MAX(1;COUNTIF(Trattative
 Prossimi passi scaduti =COUNTIFS(Trattative!J2:J;"<"&TODAY();Trattative!E2:E;"<>Vinta";Trattative!E2:E;"<>Persa")
 ```
 
-Due funzioni rendono la versione Google migliore di quella Excel. [QUERY](https://support.google.com/docs/answer/3093343) costruisce la pipeline per fase come una tabella che si aggiorna da sola. La query tra virgolette resta in inglese:
+Due funzioni tengono aggiornata da sole la versione Google. [QUERY](https://support.google.com/docs/answer/3093343) costruisce la pipeline per fase come una tabella che si aggiorna da sola. La query tra virgolette resta in inglese:
 
 ```
 =QUERY(Trattative!A1:K;"select E, count(A), sum(D) where E is not null and E <> 'Vinta' and E <> 'Persa' group by E label count(A) 'Trattative', sum(D) 'Valore'";1)
@@ -233,4 +233,4 @@ Sì. Il [modello CRM in Excel](/blog/excel-crm-template) usa la stessa struttura
 </FaqItem>
 </Faq>
 
-Dettagli su Google verificati l’8 ottobre 2026 sulle pagine di aiuto di Google su [tabelle](https://support.google.com/docs/answer/14239833), [menu a discesa](https://support.google.com/docs/answer/186103), [QUERY](https://support.google.com/docs/answer/3093343), [risposte di Moduli](https://support.google.com/docs/answer/2917686), [notifiche](https://support.google.com/docs/answer/91588), [visualizzazioni filtro](https://support.google.com/docs/answer/3540681), [intervalli protetti](https://support.google.com/docs/answer/1218656), [limiti dei file di Drive](https://support.google.com/drive/answer/37603), le [quote di Apps Script](https://developers.google.com/apps-script/guides/services/quotas) e il [Workspace Marketplace](https://workspace.google.com/marketplace/category/business-tools/sales-and-crm).
+Dettagli su Google verificati il 24 dicembre 2026 sulle pagine di aiuto di Google su [tabelle](https://support.google.com/docs/answer/14239833), [menu a discesa](https://support.google.com/docs/answer/186103), [QUERY](https://support.google.com/docs/answer/3093343), [risposte di Moduli](https://support.google.com/docs/answer/2917686), [notifiche](https://support.google.com/docs/answer/91588), [visualizzazioni filtro](https://support.google.com/docs/answer/3540681), [intervalli protetti](https://support.google.com/docs/answer/1218656), [limiti dei file di Drive](https://support.google.com/drive/answer/37603), le [quote di Apps Script](https://developers.google.com/apps-script/guides/services/quotas) e il [Workspace Marketplace](https://workspace.google.com/marketplace/category/business-tools/sales-and-crm).

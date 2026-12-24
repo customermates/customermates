@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Retour au blog
   by: par Benjamin Wagner
   date: 2025-12-22
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - Google Sheets
     - Modèle de CRM
@@ -106,7 +106,7 @@ Win rate           =COUNTIF(Deals!E2:E,"Won")/MAX(1,COUNTIF(Deals!E2:E,"Won")+CO
 Past next steps    =COUNTIFS(Deals!J2:J,"<"&TODAY(),Deals!E2:E,"<>Won",Deals!E2:E,"<>Lost")
 ```
 
-Deux fonctions rendent la version Google meilleure que celle d’Excel. [QUERY](https://support.google.com/docs/answer/3093343) construit le pipeline par étape sous forme de tableau qui se met à jour seul :
+Deux fonctions tiennent la version Google à jour d’elles-mêmes. [QUERY](https://support.google.com/docs/answer/3093343) construit le pipeline par étape sous forme de tableau qui se met à jour seul :
 
 ```
 =QUERY(Deals!A1:K,"select E, count(A), sum(D) where E is not null and E <> 'Won' and E <> 'Lost' group by E label count(A) 'Deals', sum(D) 'Value'",1)
@@ -235,4 +235,4 @@ Oui. Le [modèle de CRM Excel](/blog/excel-crm-template) reprend la même struct
 </FaqItem>
 </Faq>
 
-Informations sur Google vérifiées le 8 octobre 2026 sur les pages d’aide de Google consacrées aux [tableaux](https://support.google.com/docs/answer/14239833), aux [listes déroulantes](https://support.google.com/docs/answer/186103), à [QUERY](https://support.google.com/docs/answer/3093343), aux [réponses de Forms](https://support.google.com/docs/answer/2917686), aux [notifications](https://support.google.com/docs/answer/91588), aux [vues filtrées](https://support.google.com/docs/answer/3540681), aux [plages protégées](https://support.google.com/docs/answer/1218656), aux [limites de fichiers Drive](https://support.google.com/drive/answer/37603), aux [quotas d’Apps Script](https://developers.google.com/apps-script/guides/services/quotas) et à la [Place de marché Workspace](https://workspace.google.com/marketplace/category/business-tools/sales-and-crm).
+Informations sur Google vérifiées le 24 décembre 2026 sur les pages d’aide de Google consacrées aux [tableaux](https://support.google.com/docs/answer/14239833), aux [listes déroulantes](https://support.google.com/docs/answer/186103), à [QUERY](https://support.google.com/docs/answer/3093343), aux [réponses de Forms](https://support.google.com/docs/answer/2917686), aux [notifications](https://support.google.com/docs/answer/91588), aux [vues filtrées](https://support.google.com/docs/answer/3540681), aux [plages protégées](https://support.google.com/docs/answer/1218656), aux [limites de fichiers Drive](https://support.google.com/drive/answer/37603), aux [quotas d’Apps Script](https://developers.google.com/apps-script/guides/services/quotas) et à la [Place de marché Workspace](https://workspace.google.com/marketplace/category/business-tools/sales-and-crm).

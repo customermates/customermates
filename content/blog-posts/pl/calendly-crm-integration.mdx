@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Wróć do bloga
   by: autor Benjamin Wagner
   date: 2025-12-10
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - Automatyzacja CRM
     - Integracja z Calendly
@@ -26,16 +26,16 @@ blogPost:
 
 # Calendly CRM: integracja natywna i jak podłączyć resztę
 
-Integracja Calendly CRM jest natywna dla trzech systemów: HubSpot od planu Standard, Salesforce w planie Teams lub Enterprise oraz Microsoft Dynamics 365 z Power Automate w planie Enterprise. Każdy inny CRM łączy się przez aplikację w jego marketplace, platformę konektorów, taką jak Zapier lub Zoho Flow, albo przez webhooki Calendly. Webhooki wymagają płatnego planu Calendly i tworzy się je przez API Calendly, a nie w jego ustawieniach.
+Integracja Calendly CRM jest natywna dla trzech systemów: HubSpot od planu Standard, Salesforce w planie Teams lub Enterprise oraz Microsoft Dynamics 365 z Power Automate w planie Enterprise. Każdy inny CRM łączy się przez integrację jego dostawcy lub aplikację w jego marketplace, platformę konektorów, taką jak Zapier lub Zoho Flow, albo przez webhooki Calendly. Webhooki działają w każdym planie Calendly, także Free, i tworzy się je przez API Calendly, a nie w jego ustawieniach.
 
 Którąkolwiek drogę wybierzesz, zanim zaczniesz budować, zdecyduj, co jedna rezerwacja ma utworzyć w CRM i co ma zmienić zmiana terminu. Zmiana terminu to część, w której najłatwiej się pomylić, bo Calendly zgłasza ją jako anulowanie plus nową rezerwację.
 
-Customermates, CRM stworzony z myślą o AI, publikuje ten poradnik. Customermates nie ma własnego konektora z Calendly; sekcja o nim poniżej pokazuje trzy drogi, które działają zamiast niego. Szczegóły dostawców sprawdziliśmy 8 października 2026 na ich własnych stronach, podlinkowanych na końcu.
+Customermates, CRM stworzony z myślą o AI, publikuje ten poradnik. Customermates nie ma własnego konektora z Calendly; sekcja o nim poniżej pokazuje trzy drogi, które działają zamiast niego. Szczegóły dostawców sprawdziliśmy 24 grudnia 2026 na ich własnych stronach, podlinkowanych na końcu.
 
 <ArticleSummary title="W skrócie">
   <SummaryItem label="Natywnie">HubSpot, Salesforce i Microsoft Dynamics 365, każde powiązane z konkretnym planem Calendly.</SummaryItem>
   <SummaryItem label="Każdy inny CRM">Aplikacja z marketplace, platforma konektorów, taka jak Zapier, Zoho Flow lub n8n, albo własny odbiornik webhooków.</SummaryItem>
-  <SummaryItem label="Webhooki">Nie w planie Free Calendly i tworzone przez API. Podstawowe zdarzenia to invitee.created, invitee.canceled i routing_form_submission.created.</SummaryItem>
+  <SummaryItem label="Webhooki">W każdym planie Calendly, także Free, i tworzone przez API. Podstawowe zdarzenia to invitee.created, invitee.canceled i routing_form_submission.created.</SummaryItem>
   <SummaryItem label="Główna pułapka">Zmiana terminu wywołuje anulowanie i nową rezerwację. Sprawdź flagę rescheduled, zanim zamkniesz szansę sprzedaży jako anulowaną.</SummaryItem>
   <SummaryItem label="Customermates">REST API w każdym planie, webhooki w każdym planie płatnym. W Pro i wyższych w Customermates Cloud umówione spotkanie trafia też przez podłączony kalendarz Google lub Outlook organizatora.</SummaryItem>
 </ArticleSummary>
@@ -45,10 +45,10 @@ Customermates, CRM stworzony z myślą o AI, publikuje ten poradnik. Customermat
 | CRM | Plan Calendly | Co robi, według Calendly |
 |---|---|---|
 | HubSpot | Standard, Teams lub Enterprise | Tworzy i aktualizuje kontakty oraz leady po umówieniu spotkania, rejestruje aktywności, w tym zmiany terminu i anulowania, i dodaje odpowiedzi na pytania z rezerwacji do rekordu HubSpot. Teams dodaje routing według przypisań w HubSpot. |
-| Salesforce | Teams lub Enterprise | Tworzy lead, kontakt lub szansę sprzedaży dla nowego potencjalnego klienta, tworzy wydarzenia lub zadania w dowolnym obiekcie Salesforce, mapuje dane rezerwacji na obiekt niestandardowy i kieruje znane leady do ich właściciela w Salesforce. Enterprise może ograniczyć synchronizację do wybranych grup, na przykład zespołu sprzedaży. |
-| Microsoft Dynamics 365 | Enterprise | Wymienione na stronie cennika jako „Microsoft Dynamics 365 and Power Automate for CRM workflows”. Calendly nie podaje tam więcej szczegółów. |
+| Salesforce | Teams lub Enterprise | Tworzy lead, kontakt lub szansę sprzedaży dla nowego potencjalnego klienta, tworzy wydarzenia lub zadania w dowolnym obiekcie Salesforce i mapuje dane rezerwacji na obiekt niestandardowy. Enterprise dodatkowo kieruje znane leady do ich właściciela w Salesforce i może ograniczyć synchronizację do wybranych grup, na przykład zespołu sprzedaży. |
+| Microsoft Dynamics 365 | Enterprise | Wymienione na stronie cennika jako „Microsoft Dynamics 365 and Power Automate for CRM workflows”. Według strony tej integracji rezerwacja tworzy lead i rekord spotkania albo aktualizuje istniejący lead. |
 
-Przy wyborze liczą się dwa szczegóły. Strona Calendly o HubSpot mówi o kontaktach, leadach, aktywnościach i routingu, a o szansach sprzedaży nic nie wspomina. Jeśli każda rezerwacja ma otwierać szansę sprzedaży w HubSpot, przetestuj to, zanim na tym polegasz. Obie strony opisują też zapisywanie w rekordzie podsumowań spotkań z Calendly Notetaker, co dotyczy tylko spotkań nagrywanych tym narzędziem.
+Przy wyborze liczą się dwa szczegóły. Strona Calendly o HubSpot mówi o kontaktach, leadach, aktywnościach i routingu, a o tworzeniu szans sprzedaży nic nie wspomina. Jeśli każda rezerwacja ma otwierać szansę sprzedaży w HubSpot, przetestuj to, zanim na tym polegasz. Obie strony opisują też zapisywanie w rekordzie podsumowań spotkań z Calendly Notetaker, co dotyczy tylko spotkań nagrywanych tym narzędziem.
 
 Jeśli Twój CRM jest na tej liście, a Twój plan Calendly się kwalifikuje, zacznij od integracji natywnej. Nie ma nic dodatkowego do uruchamiania, a Calendly ją utrzymuje. Integracja Calendly HubSpot od planu Standard jest najprostszym wejściem, jeśli już pracujesz w HubSpot.
 
@@ -87,8 +87,8 @@ Ostatni wiersz to ten, który ludzie pomijają, a właśnie jego potrzebuje krok
 
 - **Zmiany terminu.** Gdy osoba rezerwująca zmienia termin, Calendly wywołuje invitee.canceled dla starego czasu i invitee.created dla nowego. Anulowanie niesie `rescheduled: true`, a nowa rezerwacja wskazuje starą przez `old_invitee`. Przepływ, który ignoruje tę flagę, oznacza szansę sprzedaży jako anulowaną, a potem otwiera drugą.
 - **Powracające osoby rezerwujące.** Zanim utworzysz kontakt, wyszukaj w CRM ten e-mail i najpierw zamień go na małe litery. Ludzie wpisują swój adres inaczej przy każdej rezerwacji.
-- **Nieobecności.** Zapier oferuje wyzwalacz Calendly „Invitee No Show Created”. Przegląd webhooków Calendly wymienia tylko rezerwacje, anulowania i wysłania formularzy routingu, więc jeśli budujesz na webhookach, zaplanuj ręczne oznaczanie nieobecności. Przeniesienie szansy sprzedaży na etap nieobecności jest lepsze niż zgadywanie na podstawie upływu czasu.
-- **Formularze routingu.** routing_form_submission.created wywołuje się, gdy ktoś wyśle formularz routingu, nawet jeśli żadne spotkanie nie zostanie umówione. Użyj go, żeby wyłapać osoby, które się zakwalifikowały, ale nigdy nie wybrały terminu. Subskrypcja musi mieć zakres organizacji.
+- **Nieobecności.** Zapier oferuje wyzwalacz Calendly „Invitee No Show Created”. Webhooki Calendly mają odpowiadające mu zdarzenie invitee_no_show.created. Oba uruchamiają się, gdy osoba rezerwująca zostanie oznaczona jako nieobecna. Przeniesienie szansy sprzedaży na etap nieobecności jest lepsze niż zgadywanie na podstawie upływu czasu.
+- **Formularze routingu.** routing_form_submission.created wywołuje się, gdy ktoś wyśle formularz routingu, nawet jeśli żadne spotkanie nie zostanie umówione. Użyj go, żeby wyłapać osoby, które się zakwalifikowały, ale nigdy nie wybrały terminu. Subskrypcja musi mieć zakres organizacji, a Twój plan Calendly musi obejmować formularze routingu.
 
 ## Gdzie pasuje Customermates
 
@@ -96,7 +96,7 @@ Customermates to CRM source-available stworzony z myślą o AI dla małych zespo
 
 ### Droga 1: webhooki Calendly do REST API
 
-Działa to w każdym planie Customermates i w instalacji z samodzielnym hostingiem. Potrzebujesz planu Calendly z webhookami i miejsca do uruchomienia przepływu. Przykład używa n8n, który działa osobno i nie jest częścią Customermates.
+Działa to w każdym planie Customermates i w instalacji z samodzielnym hostingiem. Webhooki Calendly działają w każdym jego planie, więc potrzebujesz tylko miejsca do uruchomienia przepływu. Przykład używa n8n, który działa osobno i nie jest częścią Customermates.
 
 <Steps>
 <Step title="Utwórz klucz API">
@@ -137,7 +137,7 @@ Calendly prowadzi serwer MCP pod adresem `https://mcp.calendly.com/` z narzędzi
 
 ### Ile to kosztuje dla zespołu trzech osób
 
-- **Droga przez webhooki w Starter:** [[commercial.price.starter.monthly.seats.3]] miesięcznie za Customermates, plus plan Calendly z webhookami i miejsce, gdzie działa n8n.
+- **Droga przez webhooki w Starter:** [[commercial.price.starter.monthly.seats.3]] miesięcznie za Customermates, plus miejsce, gdzie działa n8n. Webhooki Calendly działają także w jego planie Free.
 - **Droga przez kalendarz w Pro:** [[commercial.price.pro.monthly.seats.3]] miesięcznie. To obejmuje [ujednoliconą skrzynkę odbiorczą](/features/unified-inbox) i [[commercial.entitlement.pro.includedRoutinesPerUser]] rutyn na użytkownika. Uruchomienia rutyn korzystają z miesięcznych hostowanych kredytów AI na aktywnego użytkownika; zobacz [cennik](/pricing).
 
 Rezerwacja to miejsce, w którym zaczyna się follow-up. Przy drodze przez kalendarz w Pro skonfigurowana przez Ciebie rutyna może umieścić umówione spotkanie w rekordzie klienta obok jego wątków e-mail i LinkedIn, a Mate może przygotować potwierdzenie lub notatkę przygotowawczą do Twojej oceny i wysłania, z datą następnego kroku przy szansie sprzedaży. Żeby wypróbować to na własnych rezerwacjach Calendly, [zacznij [[commercial.trial.days]]-dniowy okres próbny](/auth/signup?job=followup). Bez karty kredytowej.
@@ -155,13 +155,13 @@ Przeprowadź te sześć rezerwacji na testowym typie wydarzenia, zanim włączys
 3. Zmiana terminu. Czas spotkania w szansie sprzedaży się przesuwa, a etap nie zmienia się na anulowany.
 4. Prawdziwe anulowanie. Etap się zmienia i nic więcej nie powstaje.
 5. Rezerwacja z pozostawionym pustym pytaniem opcjonalnym. Przepływ nadal się kończy.
-6. Nieobecność, jeśli śledzisz nieobecności przez Zapier.
+6. Nieobecność, jeśli śledzisz nieobecności.
 
 ## FAQ
 
 <Faq>
 <FaqItem question="Czy Calendly ma CRM?">
-Nie. Calendly to platforma do planowania spotkań. Przechowuje kontakty osób, z którymi się spotykasz (Zapier wymienia wyzwalacze kontaktów, które wymagają płatnego planu Calendly), ale nie ma pipeline'u. Jego integracje CRM przesyłają rezerwacje do HubSpot, Salesforce i Dynamics 365, gdzie żyją etapy i raportowanie szans sprzedaży.
+Tak, ale jeszcze nie dla wszystkich. Calendly CRM dodaje pipeline klientów dla konsultantów, coachów i małych firm, a dostęp można uzyskać przez listę oczekujących. W każdym planie Calendly przechowuje kontakty osób, z którymi się spotykasz. Jego integracje CRM przesyłają rezerwacje do HubSpot, Salesforce i Dynamics 365, gdzie żyją etapy i raportowanie szans sprzedaży.
 </FaqItem>
 
 <FaqItem question="Czy Calendly działa z Salesforce i HubSpot?">
@@ -169,7 +169,7 @@ Tak, natywnie. Integracja z HubSpot jest dostępna w planach Calendly Standard, 
 </FaqItem>
 
 <FaqItem question="Jakiego planu Calendly potrzebuję do integracji z CRM?">
-Nie Free. HubSpot i webhooki zaczynają się od Standard, Salesforce wymaga Teams lub Enterprise, a Microsoft Dynamics 365 jest wymienione dla Enterprise. Wyjątkiem jest serwer MCP Calendly dla klientów AI: Calendly mówi, że nie potrzebuje płatnego planu, choć niektóre akcje zależą od planu.
+Nie Free, z wyjątkiem webhooków i MCP. HubSpot i Zapier zaczynają się od Standard, Salesforce wymaga Teams lub Enterprise, a Microsoft Dynamics 365 jest wymienione dla Enterprise. Webhooki i serwer MCP Calendly dla klientów AI działają w każdym planie, także Free, choć niektóre zdarzenia i akcje zależą od planu.
 </FaqItem>
 
 <FaqItem question="Jak połączyć Calendly z Pipedrive, Freshworks lub innym CRM?">
@@ -185,4 +185,4 @@ Nie za pomocą natywnego konektora. Rezerwacje trafiają do Customermates przez 
 </FaqItem>
 </Faq>
 
-Szczegóły dostawców sprawdzone 8 października 2026 w: [cennik](https://calendly.com/pricing) Calendly, [integracja z HubSpot](https://calendly.com/integration/hubspot), [integracja z Salesforce](https://calendly.com/integration/salesforce), [przegląd webhooków](https://calendly.com/help/webhooks-overview), [ładunki zmiany terminu](https://developer.calendly.com/see-how-webhook-payloads-change-when-invitees-reschedule-events), [subskrypcje webhooków](https://developer.calendly.com/receive-data-from-scheduled-events-in-real-time-with-webhook-subscriptions), [powiadomienia o planowaniu](https://calendly.com/help/calendly-scheduling-notifications), [poradnik o narzędziach AI](https://calendly.com/help/connect-calendly-to-your-ai-tools) i [narzędzia MCP](https://developer.calendly.com/docs/mcp/supported-tools), a także [Pipedrive Marketplace](https://www.pipedrive.com/en/marketplace/app/calendly-sync/0356741bcb89ba03), [Freshworks](https://www.freshworks.com/apps/calendly_events_for_crm/), [Zoho Flow](https://www.zohoflow.com/apps/calendly/integrations/zoho-crm/), [Zapier](https://zapier.com/apps/calendly/integrations), [węzeł Calendly Trigger w n8n](https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.calendlytrigger) i [hosting n8n](https://docs.n8n.io/deploy/host-n8n).
+Szczegóły dostawców sprawdzone 24 grudnia 2026 w: [cennik](https://calendly.com/pricing) Calendly, [integracja z HubSpot](https://calendly.com/integration/hubspot), [integracja z Salesforce](https://calendly.com/integration/salesforce), [przegląd webhooków](https://calendly.com/help/webhooks-overview), [ładunki zmiany terminu](https://developer.calendly.com/see-how-webhook-payloads-change-when-invitees-reschedule-events), [subskrypcje webhooków](https://developer.calendly.com/receive-data-from-scheduled-events-in-real-time-with-webhook-subscriptions), [powiadomienia o planowaniu](https://calendly.com/help/calendly-scheduling-notifications), [poradnik o narzędziach AI](https://calendly.com/help/connect-calendly-to-your-ai-tools), [narzędzia MCP](https://developer.calendly.com/docs/mcp/supported-tools) oraz strony o Calendly CRM i Microsoft Dynamics 365, a także [Pipedrive Marketplace](https://www.pipedrive.com/en/marketplace/app/calendly-sync/0356741bcb89ba03), [Freshworks](https://www.freshworks.com/apps/calendly_events_for_crm/), [Zoho Flow](https://www.zohoflow.com/apps/calendly/integrations/zoho-crm/), [Zapier](https://zapier.com/apps/calendly/integrations), [węzeł Calendly Trigger w n8n](https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.calendlytrigger) i [hosting n8n](https://docs.n8n.io/deploy/host-n8n).

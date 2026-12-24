@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Back to Blog
   by: by Benjamin Wagner
   date: 2026-01-03
-  updated: 2026-10-29
+  updated: 2026-12-24
   tags:
     - CRM
     - ERP
@@ -30,7 +30,7 @@ A CRM ERP integration passes a small set of identifiers and statuses between the
 
 Most small teams should start with one one-way flow: a won deal creates the customer and an order in the ERP, and the ERP order number comes back to the deal. Build that through a native connector if your two systems have one, otherwise through the ERP's REST API and webhooks, using an automation platform such as n8n or a small service you run.
 
-Customermates, an AI-native CRM, publishes this guide. Customermates is a CRM only, with no ERP functions and no native ERP connector; the section on it below shows how it connects through its REST API and webhooks. ERP vendor details were checked on 8 October 2026 on the vendors' own pages, linked at the end.
+Customermates, an AI-native CRM, publishes this guide. Customermates is a CRM only, with no ERP functions and no native ERP connector; the section on it below shows how it connects through its REST API and webhooks. ERP vendor details were checked on 24 December 2026 on the vendors' own pages, linked at the end.
 
 For a fixed integration and an AI client, compare [MCP versus API on the same customer-record task](/blog/mcp-vs-api). Tool discovery changes how the client finds an operation; authentication and permissions still apply.
 
@@ -72,7 +72,7 @@ A CRM manages the people you sell to and the deals you are working on. An ERP ma
 | Direct API integration | One narrow, valuable flow between two stable APIs, and someone on the team writes code | You own authentication, retries, API version changes and monitoring |
 | Middleware or integration service | Several systems or high volume, with a shared data model and queues | More moving parts. Too heavy for moving five fields |
 
-There is a fifth answer that some readers searching "CRM ERP Komplettlösung" or "can CRM be part of ERP" are after: one suite. Odoo, for example, ships a CRM app alongside its ERP apps, so the customer record is shared and there is nothing to sync. The tradeoff is that you use the suite's CRM. Note that Odoo makes its external API available only on its Custom plan, so connecting any outside system to Odoo needs that plan.
+There is a fifth answer that some readers searching "CRM ERP Komplettlösung" or "can CRM be part of ERP" are after: one suite. Odoo, for example, ships a CRM app alongside its ERP apps, so the customer record is shared and there is nothing to sync. The tradeoff is that you use the suite's CRM. Note that Odoo makes its external API available only on its Custom plan, so any outside system that calls Odoo needs that plan.
 
 ## Sync patterns and when to use them
 
@@ -230,4 +230,4 @@ Through its REST API and webhooks, yes, using an automation platform or service 
 </FaqItem>
 </Faq>
 
-ERP vendor details checked on 8 October 2026 against Microsoft's [Business Central API v2.0](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/) and [Business Central webhooks](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/dynamics-subscriptions), Odoo's [external API for version 18](https://www.odoo.com/documentation/18.0/developer/reference/external_api.html), [external API for version 19](https://www.odoo.com/documentation/19.0/developer/reference/external_api.html) and [pricing](https://www.odoo.com/pricing-plan), the [Lexware API documentation](https://developers.lexware.io/docs/) and the [Xentral developer documentation](https://developer.xentral.com/).
+ERP vendor details checked on 24 December 2026 against Microsoft's [Business Central API v2.0](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/) and [Business Central webhooks](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/dynamics-subscriptions), Odoo's [external API for version 18](https://www.odoo.com/documentation/18.0/developer/reference/external_api.html), [external API for version 19](https://www.odoo.com/documentation/19.0/developer/reference/external_api.html) and [pricing](https://www.odoo.com/pricing-plan), the [Lexware API documentation](https://developers.lexware.io/docs/) and the [Xentral developer documentation](https://developer.xentral.com/).

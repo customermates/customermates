@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Voltar ao blog
   by: por Benjamin Wagner
   date: 2025-11-18
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - n8n
     - Automação de workflows
@@ -68,7 +68,7 @@ Você tem duas opções. O n8n Cloud não exige nada além de uma conta. A Commu
 | n8n Cloud Pro | € 50 por mês, cobrados anualmente | 10.000 execuções por mês, mais execuções simultâneas, papéis de administrador, histórico de workflows mais longo |
 | Community Edition (hospedagem própria) | Software gratuito, você paga pelo servidor | Roda na sua infraestrutura, sob a Sustainable Use License do n8n |
 
-Preços verificados em 8 de outubro de 2026 na [página de preços do n8n](https://n8n.io/pricing/). Há também cobrança mensal, que custa mais; a página apresenta a opção anual como 17% de economia. O teste do Cloud dá os recursos do Pro com limite de 1.000 execuções e não exige cartão de crédito.
+Preços verificados em 24 de dezembro de 2026 na [página de preços do n8n](https://n8n.io/pricing/). Há também cobrança mensal, que custa mais; a página apresenta a opção anual como 17% de economia. O teste do Cloud dá a maioria dos recursos do Pro com limite de 1.000 execuções e não exige cartão de crédito.
 
 Duas diferenças mudam o que uma pessoa iniciante consegue fazer:
 
@@ -77,7 +77,7 @@ Duas diferenças mudam o que uma pessoa iniciante consegue fazer:
 
 **Escolha o Cloud** se quiser começar hoje e ninguém na equipe quiser manter um servidor. **Use hospedagem própria** se precisar de community nodes não verificados, quiser os dados na sua própria infraestrutura ou esperar tantas execuções que os limites custariam mais que um servidor pequeno.
 
-Para testar a Community Edition localmente, o Docker é o caminho mais curto. Esta é uma versão mínima do comando do [guia de Docker do n8n](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-docker):
+Para testar a Community Edition localmente, o Docker é o caminho mais curto. Esta é uma versão mínima do comando do [guia de Docker do n8n](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-docker), que o n8n agora marca como desatualizado em favor do Docker Compose:
 
 ```bash
 docker volume create n8n_data
@@ -232,7 +232,7 @@ Não. O editor visual, as expressões e os nós nativos cobrem a maioria dos wor
 </FaqItem>
 
 <FaqItem question="Quanto custa o n8n por mês?">
-A Community Edition com hospedagem própria é gratuita; você paga pelo servidor. O n8n Cloud Starter custa € 20 por mês e o Pro, € 50 por mês, ambos cobrados anualmente, com 2.500 e 10.000 execuções por mês, respectivamente (verificado em 8 de outubro de 2026 na [página de preços do n8n](https://n8n.io/pricing/)). A cobrança mensal custa mais.
+A Community Edition com hospedagem própria é gratuita; você paga pelo servidor. O n8n Cloud Starter custa € 20 por mês e o Pro, € 50 por mês, ambos cobrados anualmente, com 2.500 e 10.000 execuções por mês, respectivamente (verificado em 24 de dezembro de 2026 na [página de preços do n8n](https://n8n.io/pricing/)). A cobrança mensal custa mais.
 </FaqItem>
 
 <FaqItem question="O n8n é de código aberto?">
@@ -244,6 +244,6 @@ Qualquer coisa do tipo "quando isto acontecer, faça aquilo" entre sistemas que 
 </FaqItem>
 
 <FaqItem question="Onde continuar depois deste tutorial?">
-O [tutorial n8n do primeiro workflow](https://docs.n8n.io/build-your-first-workflow), da própria documentação do n8n, monta um workflow agendado com um nó If e credenciais. Para um curso n8n completo, a [n8n Academy](https://learn.n8n.io/) tem os cursos Essentials, Integrations e In Practice. Para workflows de CRM, a [página do Customermates sobre o n8n](/n8n-crm) mostra como o CRM e o n8n se conectam.
+O [tutorial n8n do primeiro workflow](https://docs.n8n.io/build-your-first-workflow), da própria documentação do n8n, monta um workflow agendado que salva todo dia um boletim meteorológico em uma tabela de dados. Para um curso n8n completo, a [n8n Academy](https://learn.n8n.io/) tem os cursos Essentials, Integrations e In Practice. Para workflows de CRM, a [página do Customermates sobre o n8n](/n8n-crm) mostra como o CRM e o n8n se conectam.
 </FaqItem>
 </Faq>

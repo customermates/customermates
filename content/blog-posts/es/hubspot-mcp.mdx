@@ -11,7 +11,7 @@ blogPost:
   backToBlog: Volver al blog
   by: por Benjamin Wagner
   date: 2026-09-27
-  updated: 2026-12-23
+  updated: 2026-12-24
   tags:
     - HubSpot MCP
     - MCP
@@ -27,11 +27,11 @@ relatedHrefs:
 
 # Servidor MCP de HubSpot: qué ruta usar, qué puede hacer y dónde se detiene
 
-Sí, HubSpot tiene un servidor MCP oficial. El servidor remoto en `https://mcp.hubspot.com` permite que Claude, ChatGPT y otros clientes MCP lean y cambien registros de tu cuenta de HubSpot, y está disponible con carácter general para todas las cuentas de HubSpot desde el 13 de abril de 2026. Si usas Claude o ChatGPT, no tienes que construir nada: instalas el conector ya hecho de HubSpot e inicias sesión. Solo creas tu propio conector MCP en HubSpot cuando conectas un cliente distinto.
+Sí, HubSpot tiene un servidor MCP oficial. El servidor remoto en `https://mcp.hubspot.com` permite que Claude, ChatGPT y otros clientes MCP lean y cambien registros de tu cuenta de HubSpot, y está disponible con carácter general para todas las cuentas de HubSpot desde el 13 de abril de 2026. Si usas Claude o ChatGPT, no tienes que construir nada: instalas el conector ya hecho de HubSpot e inicias sesión. Solo creas tu propio conector MCP en HubSpot cuando tu cliente no tiene uno ya hecho.
 
 HubSpot ofrece además un segundo servidor, sin relación con el anterior, para desarrolladores, que se ejecuta en local mediante la CLI de HubSpot: un [servidor MCP local](/blog/what-is-an-mcp-server) en los términos del protocolo. La mayor parte de la confusión en torno a «HubSpot MCP» viene de mezclar los dos, o de mezclar el servidor de HubSpot con los muchos servidores de la comunidad que hay en GitHub.
 
-Aviso: Customermates, un CRM con el código fuente disponible y su propio servidor MCP, publica esta guía. Los datos de HubSpot se comprobaron el 8 de octubre de 2026 en las propias páginas de HubSpot, enlazadas en la línea de fuentes del final.
+Aviso: Customermates, un CRM con el código fuente disponible y su propio servidor MCP, publica esta guía. Los datos de HubSpot se comprobaron el 24 de diciembre de 2026 en las propias páginas de HubSpot, enlazadas en la línea de fuentes del final.
 
 <ArticleSummary title="De un vistazo">
   <SummaryItem label="Servidor remoto">
@@ -48,8 +48,8 @@ Aviso: Customermates, un CRM con el código fuente disponible y su propio servid
     y su secreto en un cliente que admita OAuth con PKCE.
   </SummaryItem>
   <SummaryItem label="Límites principales">
-    Los datos de actividades y conversaciones se bloquean cuando Sensitive Data
-    está activado, el acceso de escritura documentado no incluye eliminar y
+    Los datos de conversaciones se bloquean cuando Sensitive Data está
+    activado, el acceso de escritura documentado no elimina registros y
     algunas herramientas exigen hubs de pago.
   </SummaryItem>
 </ArticleSummary>
@@ -68,7 +68,7 @@ La pregunta «cómo conecto HubSpot MCP» tiene cuatro respuestas distintas, seg
 | --- | --- | --- |
 | Trabajas en Claude (web, escritorio o móvil) | Conector de HubSpot desde los ajustes de conectores de Claude o el marketplace de Anthropic, inicio de sesión con OAuth | Cada usuario, en unos pocos clics |
 | Trabajas en ChatGPT | Conector de HubSpot para ChatGPT, inicio de sesión con OAuth; su ficha menciona un plan de pago de ChatGPT (Plus, Pro, Team, Enterprise o Edu) | Cada usuario |
-| Usas otro cliente MCP o construyes tu propio agente | Crea un conector MCP en HubSpot y conéctate a `https://mcp.hubspot.com` con su ID de cliente y su secreto | Alguien con acceso al área Development de HubSpot |
+| Usas otro cliente MCP (HubSpot también tiene conectores ya hechos para Gemini y Microsoft Copilot) o construyes tu propio agente | Crea un conector MCP en HubSpot y conéctate a `https://mcp.hubspot.com` con su ID de cliente y su secreto | Alguien con acceso al área Development de HubSpot |
 | Construyes apps de HubSpot o temas de CMS en un editor | Servidor MCP para desarrolladores, instalado con `hs mcp setup` | El desarrollador, en local |
 
 Los servidores de terceros son una quinta opción. Zapier, por ejemplo, ofrece acciones de HubSpot mediante su propio servidor MCP en mcp.zapier.com, y GitHub tiene varios servidores de HubSpot creados por la comunidad que ejecutas tú mismo. Son útiles cuando quieres un solo servidor MCP para muchas apps. No son el servidor de HubSpot, así que su alcance, su mantenimiento y el tratamiento de los datos dependen de lo que decida quien los mantiene.
@@ -79,9 +79,9 @@ La [guía de integración](https://developers.hubspot.com/docs/apps/developer-pl
 
 | Área | Lectura | Escritura |
 | --- | --- | --- |
-| Registros del CRM | Contactos, empresas, oportunidades, tickets, leads, usuarios, citas, cursos, fichas, proyectos, servicios, objetos personalizados, segmentos | Crear y editar contactos, empresas, oportunidades, tickets, leads, líneas de pedido, productos, citas, cursos, fichas, proyectos, servicios y registros de objetos personalizados |
+| Registros del CRM | Contactos, empresas, oportunidades, tickets, leads, usuarios, citas, cursos, fichas, proyectos, servicios, objetos personalizados, segmentos | Crear y editar contactos, empresas, oportunidades, tickets, leads, líneas de pedido, productos, citas, cursos, fichas, proyectos, servicios, segmentos y registros de objetos personalizados |
 | Actividades | Llamadas, correos, reuniones, notas, tareas | Registrar los mismos tipos de actividad |
-| Marketing y contenido | Entradas de blog, páginas de destino, páginas del sitio, campañas, eventos de marketing, analítica de contenido, borradores y analítica de correos de marketing | Crear, editar y publicar páginas de destino, páginas web y entradas de blog; crear y actualizar campañas y borradores de correo |
+| Marketing y contenido | Entradas de blog, páginas de destino, páginas del sitio, campañas, eventos de marketing, analítica de contenido, borradores y analítica de correos de marketing | Crear, editar y publicar páginas de destino, páginas web y entradas de blog (las dos últimas solo con los conectores propios de HubSpot); crear y actualizar campañas, borradores de correo y publicaciones en redes sociales |
 | Estructura | Propiedades y pipelines | Crear propiedades personalizadas; crear y gestionar pipelines (las cuentas con herramientas gratuitas solo pueden editar el pipeline predeterminado) |
 | Conversaciones | Chat en vivo, correo de equipo, WhatsApp, SMS, Facebook Messenger y canales personalizados conectados al servicio de asistencia o a la bandeja de conversaciones | No se indica |
 | Objetos de ingresos | Carritos, facturas, pedidos, líneas de pedido, productos, presupuestos, suscripciones (beta) | Presupuestos (beta), con una suscripción Revenue Hub Professional o Enterprise |
@@ -90,8 +90,8 @@ Dos detalles importan para planificar. El servidor se apoya en la API de búsque
 
 ## Límites que documenta HubSpot
 
-- **Sensitive Data bloquea las actividades.** Si tu cuenta tiene Sensitive Data activado, las llamadas, los correos, las reuniones, las notas, las tareas y las conversaciones quedan bloqueados a través del servidor MCP. HubSpot señala que esto se aplica solo a MCP, no a sus API de CRM estándar.
-- **Sin eliminar.** El acceso de escritura documentado abarca crear, editar, registrar y publicar. Eliminar registros no figura, así que la limpieza sigue siendo un trabajo manual en HubSpot.
+- **Sensitive Data bloquea las conversaciones.** Si tu cuenta tiene Sensitive Data activado, los datos de conversaciones quedan bloqueados a través del servidor MCP. HubSpot señala que esto se aplica solo a MCP, no a sus API de CRM estándar. Para las propiedades y actividades sensibles, un Super Admin puede dar al conector de Claude acceso de solo lectura durante la instalación.
+- **Sin eliminar registros.** El acceso de escritura documentado abarca crear, editar, registrar y publicar. Los segmentos se pueden eliminar y restaurar, pero eliminar registros no figura, así que la limpieza sigue siendo un trabajo manual en HubSpot.
 - **Los permisos se heredan.** Cada llamada se ejecuta como el usuario que ha iniciado sesión y respeta sus permisos de HubSpot. El acceso a bandejas restringido a ciertos usuarios o equipos también queda restringido a través de MCP.
 - **Los ámbitos se fijan al instalar.** No eliges los ámbitos tú mismo. Salen de las herramientas disponibles en el momento de la instalación y de los permisos que concede el usuario. Cuando HubSpot añade herramientas, los usuarios existentes tienen que reinstalar para conceder los nuevos ámbitos.
 - **Algunas herramientas exigen hubs de pago.** Las métricas de AEO y los prompts monitorizados necesitan Marketing Hub Professional o Enterprise; los presupuestos necesitan Revenue Hub Professional o Enterprise.
@@ -99,7 +99,7 @@ Dos detalles importan para planificar. El servidor se apoya en la API de búsque
 
 ## Conéctalo: la ruta personalizada paso a paso
 
-Para Claude y ChatGPT, el conector se encarga de todo lo que sigue. Para cualquier otro cliente, la guía de HubSpot describe estos pasos:
+Para Claude y ChatGPT, el conector se encarga de todo lo que sigue. Para un cliente sin conector ya hecho, la guía de HubSpot describe estos pasos:
 
 <Steps>
   <Step title="Crea un conector MCP">
@@ -112,7 +112,7 @@ Para Claude y ChatGPT, el conector se encarga de todo lo que sigue. Para cualqui
     Configura tu cliente con `https://mcp.hubspot.com` y las credenciales. El cliente tiene que ejecutar el flujo OAuth con PKCE. MCP Inspector lo hace automáticamente; en una integración propia lo implementas tú.
   </Step>
   <Step title="Autoriza y verifica">
-    Elige la cuenta de HubSpot, concede los permisos y autoriza. Después llama a `get_user_details`: HubSpot lo recomienda para ver qué herramientas y objetos puede usar realmente tu cuenta.
+    Elige la cuenta de HubSpot, concede los permisos y autoriza. Después llama a `get_user_details` para comprobar la conexión y a `discover_hubspot_schema` para ver qué tipos de objetos puedes leer y escribir.
   </Step>
 </Steps>
 
@@ -120,18 +120,18 @@ Si un cliente deja de funcionar tras un periodo de inactividad, la causa habitua
 
 ## El servidor MCP de HubSpot para desarrolladores
 
-El [servidor MCP para desarrolladores](https://developers.hubspot.com/docs/developer-tooling/local-development/developer-mcp/setup) se ejecuta en tu equipo y se configura con `hs mcp setup` (CLI de HubSpot 8.2.0 o posterior). Funciona con Claude Code, Codex CLI, Cursor, Gemini CLI, VS Code y Windsurf, y aparece en ellos como «HubSpotDev». HubSpot lo describe como herramientas para tareas de desarrollo de apps y de CMS. No es la ruta para un equipo de ventas que quiere trabajar con registros del CRM; eso es cosa del servidor remoto.
+El [servidor MCP para desarrolladores](https://developers.hubspot.com/docs/developer-tooling/local-development/developer-mcp/setup) se ejecuta en tu equipo y se configura con `hs mcp setup` (CLI de HubSpot 8.2.0 o posterior). Funciona con Claude Code, Codex CLI, Cursor, Gemini CLI, VS Code, Devin y OpenCode, y aparece en ellos como «HubSpotDev». HubSpot lo describe como herramientas para tareas de desarrollo de apps y de CMS. No es la ruta para un equipo de ventas que quiere trabajar con registros del CRM; eso es cosa del servidor remoto.
 
 ## Una lista de comprobación para el despliegue en un equipo pequeño
 
-1. **Comprueba primero Sensitive Data.** Si está activado, MCP no verá actividades ni conversaciones, lo que elimina la mayoría de las preguntas útiles sobre una oportunidad. Mejor saberlo antes de que alguien lo pruebe.
+1. **Comprueba primero Sensitive Data.** Si está activado, MCP no verá las conversaciones, y el conector de Claude solo lee propiedades y actividades sensibles si un Super Admin lo permite. Mejor saberlo antes de que alguien lo pruebe.
 2. **Revisa los permisos de usuario en HubSpot.** La IA ve exactamente lo que ve el usuario. Si un usuario puede editar todas las oportunidades, también puede hacerlo su cliente conectado.
 3. **Empieza con lecturas.** Buenos primeros prompts: «Resume las cinco últimas actividades de la oportunidad de Acme», «¿Qué oportunidades abiertas en la etapa Propuesta no tienen actividad en 14 días?», «Lista los contactos de Acme y su última reunión.»
 4. **Permite después el registro.** «Registra una nota en la oportunidad de Acme: llamada el martes, presupuesto aprobado, enviar borrador de contrato.» Comprueba luego la nota en HubSpot.
 5. **Mantén la publicación en manos humanas.** El servidor puede publicar páginas de destino y entradas de blog. Decide quién puede pedirle a una IA que lo haga antes de que alguien lo haga por accidente.
 6. **Restringe las cuentas donde puedas.** HubSpot señala que los administradores de Claude Enterprise pueden limitar el conector a cuentas aprovisionadas por la empresa, con restricciones de dominio verificado.
 
-Un punto más para los equipos de la UE: todo lo que el cliente de IA lee de HubSpot lo trata el proveedor de IA de ese cliente. Tus condiciones de tratamiento de datos de HubSpot no cubren ese tramo, así que revisa las condiciones del proveedor de IA y tu propio registro de actividades de tratamiento antes de conectar datos de clientes. La ficha de HubSpot para ChatGPT señala además que el chat en el conector no está disponible actualmente en el plan ChatGPT Pro para usuarios del EEE, Suiza y el Reino Unido.
+Un punto más para los equipos de la UE: todo lo que el cliente de IA lee de HubSpot lo trata el proveedor de IA de ese cliente. Tus condiciones de tratamiento de datos de HubSpot no cubren ese tramo, así que revisa las condiciones del proveedor de IA y tu propio registro de actividades de tratamiento antes de conectar datos de clientes. La página de HubSpot sobre ChatGPT señala además que el chat en el conector no está disponible actualmente en el plan ChatGPT Pro para usuarios del EEE, Suiza y el Reino Unido.
 
 ## Cuando el propio CRM tiene un servidor MCP
 
@@ -178,15 +178,15 @@ El servidor remoto está disponible para todas las cuentas de HubSpot, incluidas
 </FaqItem>
 
 <FaqItem question="¿Puede el servidor MCP de HubSpot eliminar registros?">
-Eliminar no forma parte del acceso de escritura que documenta HubSpot. El servidor puede leer, crear, editar y registrar, y puede publicar páginas de destino, páginas web y entradas de blog.
+Eliminar registros no forma parte del acceso de escritura que documenta HubSpot; solo se pueden eliminar y restaurar segmentos. El servidor puede leer, crear, editar y registrar, y puede publicar páginas de destino, páginas web y entradas de blog.
 </FaqItem>
 
 <FaqItem question="¿Por qué mi cliente de IA no ve llamadas, notas ni correos en HubSpot?">
-Lo más probable es que tu cuenta tenga Sensitive Data activado. En ese caso HubSpot bloquea los datos de actividades y conversaciones a través del servidor MCP, mientras que sus API estándar no se ven afectadas. Los permisos de usuario y las bandejas restringidas también limitan lo que ve un cliente.
+Revisa primero los permisos: un cliente solo ve lo que se concedió en la instalación y lo que puede ver el usuario que ha iniciado sesión. Si tu cuenta tiene Sensitive Data activado, HubSpot bloquea los datos de conversaciones a través del servidor MCP, mientras que sus API estándar no se ven afectadas, y el conector de Claude solo lee actividades sensibles si un Super Admin lo permite. Las bandejas restringidas también limitan lo que ve un cliente.
 </FaqItem>
 
 <FaqItem question="¿Cómo instalo el servidor MCP de HubSpot para desarrolladores?">
-Con la CLI de HubSpot, versión 8.2.0 o posterior: ejecuta `hs mcp setup` y elige tu cliente. Funciona con Claude Code, Codex CLI, Cursor, Gemini CLI, VS Code y Windsurf y aparece en ellos como «HubSpotDev». Está pensado para el desarrollo de apps y de CMS, no para trabajar con registros del CRM.
+Con la CLI de HubSpot, versión 8.2.0 o posterior: ejecuta `hs mcp setup` y elige tu cliente. Funciona con Claude Code, Codex CLI, Cursor, Gemini CLI, VS Code, Devin y OpenCode y aparece en ellos como «HubSpotDev». Está pensado para el desarrollo de apps y de CMS, no para trabajar con registros del CRM.
 </FaqItem>
 
 <FaqItem question="¿HubSpot es un CRM o un ERP?">
@@ -202,4 +202,4 @@ El servidor remoto da a los clientes de IA acceso a los datos de tu CRM. El serv
 </FaqItem>
 </Faq>
 
-Fuentes: datos de HubSpot comprobados el 8 de octubre de 2026 en la [guía de integración del servidor MCP remoto](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server), el [registro de cambios de disponibilidad general](https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available), la [guía de configuración del MCP para desarrolladores](https://developers.hubspot.com/docs/developer-tooling/local-development/developer-mcp/setup), la [página del conector de HubSpot para Claude](https://www.hubspot.com/claude), la [ficha del conector de HubSpot para ChatGPT](https://ecosystem.hubspot.com/marketplace/listing/hubspot-connector-for-chatgpt), las [herramientas de IA de HubSpot](https://www.hubspot.com/ai-tools) y la [página de Zapier MCP](https://zapier.com/mcp).
+Fuentes: datos de HubSpot comprobados el 24 de diciembre de 2026 en la [guía de integración del servidor MCP remoto](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server), el [registro de cambios de disponibilidad general](https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available), la [guía de configuración del MCP para desarrolladores](https://developers.hubspot.com/docs/developer-tooling/local-development/developer-mcp/setup), la [página del conector de HubSpot para Claude](https://www.hubspot.com/claude), la [ficha del conector de HubSpot para ChatGPT](https://ecosystem.hubspot.com/marketplace/listing/hubspot-connector-for-chatgpt), las [herramientas de IA de HubSpot](https://www.hubspot.com/ai-tools) y la [página de Zapier MCP](https://zapier.com/mcp).

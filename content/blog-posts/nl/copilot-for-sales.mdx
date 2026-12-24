@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Terug naar de blog
   by: door Benjamin Wagner
   date: 2026-04-30
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - copilot-for-sales
     - microsoft-copilot
@@ -28,16 +28,16 @@ blogPost:
 
 # Copilot for Sales: wat Sales agent doet, wat het nodig heeft en wat het kost
 
-Microsoft Copilot for Sales heet nu **Sales agent**. Het is een Outlook-invoegtoepassing en een Teams-app die gegevens uit Dynamics 365 Sales of Salesforce Sales Cloud naar Microsoft 365 brengen, waar ze e-mailthreads samenvatten, antwoordconcepten voorstellen en vergaderverslagen schrijven. Volgens de FAQ van Microsoft is Sales agent beschikbaar als onderdeel van een Microsoft 365 Copilot-licentie, en heeft het altijd een van die twee CRM's eronder nodig. Het is zelf geen CRM.
+Microsoft Copilot for Sales heet nu **Sales agent**. Het is een Outlook-invoegtoepassing en een Teams-app die gegevens uit Dynamics 365 Sales of Salesforce Sales Cloud naar Microsoft 365 brengen, waar ze e-mailthreads samenvatten, antwoordconcepten voorstellen en vergaderverslagen schrijven. Sales agent hoort bij een Microsoft 365 Copilot-licentie of, alleen op CRM-gegevens, bij Dynamics 365 Sales Enterprise of Premium, en heeft altijd een van die twee CRM's eronder nodig. Het is zelf geen CRM.
 
-De echte prijs is dus een Copilot-seat plus een CRM-seat plus een geschikt Microsoft 365-abonnement. Hieronder lees je wat elk Copilot-product eigenlijk is, de installatiestappen, een kostenvoorbeeld voor vijf verkopers en een beslistabel. Customermates publiceert deze gids en komt er één keer in voor, in een gelabelde paragraaf voor teams die geen Dynamics 365 of Salesforce draaien.
+De echte prijs van de volledige versie is dus een Copilot-seat plus een CRM-seat plus een Microsoft 365-abonnement met Outlook en Teams. Hieronder lees je wat elk Copilot-product eigenlijk is, de installatiestappen, een kostenvoorbeeld voor vijf verkopers en een beslistabel. Customermates publiceert deze gids en komt er één keer in voor, in een gelabelde paragraaf voor teams die geen Dynamics 365 of Salesforce draaien.
 
 <ArticleSummary title="In het kort">
   <SummaryItem label="Kort antwoord">Copilot for Sales is de oude naam van Sales agent: AI in Outlook en Teams die je Dynamics 365 Sales- of Salesforce-records leest en bijwerkt.</SummaryItem>
-  <SummaryItem label="Dit heb je nodig">Een Microsoft 365 Copilot-licentie, een geschikt Microsoft 365-abonnement en Dynamics 365 Sales of Salesforce Sales Cloud Professional of hoger.</SummaryItem>
+  <SummaryItem label="Dit heb je nodig">Een Microsoft 365 Copilot-licentie (niet nodig met Dynamics 365 Sales Enterprise of Premium, als CRM-gegevens volstaan), een Microsoft 365-abonnement met Outlook en Teams, en Dynamics 365 Sales of Salesforce Sales Cloud Professional of hoger.</SummaryItem>
   <SummaryItem label="Lijstprijzen">Microsoft 365 Copilot kost $30 per gebruiker per maand en Dynamics 365 Sales Professional $65, beide jaarlijks betaald. Vijf verkopers: $475 per maand vóór het Microsoft 365-abonnement.</SummaryItem>
   <SummaryItem label="Niet gedekt">Mailboxen buiten Outlook zoals Gmail, gedeelde mailboxen, on-premises Dynamics of Exchange en Amerikaanse overheidsclouds.</SummaryItem>
-  <SummaryItem label="Transparantie">Customermates publiceert deze gids. Gegevens van Microsoft en Salesforce zijn op 8 oktober 2026 gecontroleerd aan de hand van hun eigen pagina's.</SummaryItem>
+  <SummaryItem label="Transparantie">Customermates publiceert deze gids. Gegevens van Microsoft en Salesforce zijn op 24 december 2026 gecontroleerd aan de hand van hun eigen pagina's.</SummaryItem>
 </ArticleSummary>
 
 ## Vijf dingen die in sales "Copilot" heten
@@ -46,10 +46,10 @@ Het meeste misverstand rond deze zoekopdracht komt door namen. Dit zijn de produ
 
 | Naam die je ziet | Wat het is | Waar het draait | Vereist |
 | --- | --- | --- | --- |
-| Copilot for Sales, nu Sales agent (in de Nederlandse documentatie van Microsoft Verkoopagent) | AI die CRM-gegevens naar Microsoft 365 brengt | Outlook-invoegtoepassing, Teams-app, Microsoft 365 Copilot-chat | Microsoft 365 Copilot-licentie en Dynamics 365 Sales of Salesforce |
-| Copilot in Dynamics 365 Sales | AI-chat en samenvattingen in het Dynamics-CRM zelf | Dynamics 365 Sales-app | Een Dynamics 365 Sales-licentie; functies verschillen per abonnement, zie de vergelijkingstabel op de prijspagina |
-| Microsoft 365 Copilot | Algemene AI in Word, Excel, Outlook en Teams | Microsoft 365-apps | Een geschikt Microsoft 365-abonnement |
-| Copilot Studio | De tool van Microsoft om eigen agents te bouwen, die tools kunnen aanroepen op een MCP-server | Copilot Studio | Eigen licenties; vraag het na bij Microsoft |
+| Copilot for Sales, nu Sales agent (in de Nederlandse documentatie van Microsoft Verkoopagent) | AI die CRM-gegevens naar Microsoft 365 brengt | Outlook-invoegtoepassing, Teams-app, Microsoft 365 Copilot-chat | Microsoft 365 Copilot-licentie en Dynamics 365 Sales of Salesforce; alleen op CRM-gegevens volstaat Dynamics 365 Sales Enterprise of Premium |
+| Copilot in Dynamics 365 Sales | AI-chat en samenvattingen in het Dynamics-CRM zelf | Dynamics 365 Sales-app | Dynamics 365 Sales Enterprise of Premium; volgens de vergelijkingstabel op de prijspagina zit Copilot niet in Professional |
+| Microsoft 365 Copilot | Algemene AI in Word, Excel, Outlook en Teams | Microsoft 365-apps | Een Microsoft 365-abonnement voor de apps waarin je het gebruikt |
+| Copilot Studio | De tool van Microsoft om eigen agents te bouwen, die tools kunnen aanroepen op een MCP-server | Copilot Studio | Inbegrepen voor interne agents met een Microsoft 365 Copilot-licentie, anders een aparte licentie |
 | Copilot CRM, nu Homeworks | Een niet-gerelateerd CRM voor servicebedrijven aan huis | Eigen app | Eigen abonnement |
 
 De laatste rij is belangrijk als je naar "Copilot CRM" zocht: [Homeworks](https://www.home.works) is het voormalige Copilot CRM, een platform voor tuinonderhoud, hoveniers, glazenwassers en vergelijkbare bedrijven, met planning, routes en facturering. Het heeft niets met Microsoft te maken.
@@ -66,18 +66,18 @@ Sales agent werkt op drie plekken, volgens [Microsoft Learn](https://learn.micro
 
 Het respecteert de toegangsregels van het gekoppelde CRM. Beheerders kunnen tot 40 velden per record tonen in het Sales-paneel.
 
-De gedocumenteerde grenzen zijn voor een beslissing net zo nuttig. Sales agent ondersteunt geen gedeelde mailboxen, geen on-premises Dynamics 365 of Exchange en geen Amerikaanse GCC, GCC High en DoD. Voor vergaderverslag en voorbereiding is Exchange Online nodig. Salesforce moet minstens Sales Cloud Professional zijn. Ondersteunde talen en regio's staan in het [rapport over internationale beschikbaarheid van Copilot](https://www.microsoft.com/en-us/microsoft-365/roadmap?report=copilotproductreport) van Microsoft.
+De gedocumenteerde grenzen zijn voor een beslissing net zo nuttig. Sales agent ondersteunt geen gedeelde mailboxen, geen on-premises Dynamics 365 of Exchange en geen Amerikaanse GCC, GCC High en DoD. Voor vergaderverslag en voorbereiding is Exchange Online nodig. Salesforce moet minstens Sales Cloud Professional zijn. Ondersteunde regio's staan op de [pagina over productbeschikbaarheid](https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability) van Microsoft (in het Engels).
 
 ### Taal en regio: controleer het voordat je koopt [#taal-en-regio]
 
-Of Sales agent in jouw taal en regio beschikbaar is, bepaalt Microsoft en dat verandert. De documentatie van Microsoft Learn bestaat ook in het Nederlands, waar het product Verkoopagent heet. Controleer voor je koopt in het rapport hierboven of jouw regio en de taal van je e-mail en vergaderingen worden ondersteund, en of je CRM en Exchange in de cloud draaien: on-premises omgevingen vallen buiten de gedocumenteerde ondersteuning.
+Of Sales agent in jouw taal en regio beschikbaar is, bepaalt Microsoft en dat verandert. De documentatie van Microsoft Learn bestaat ook in het Nederlands, waar het product Verkoopagent heet. Controleer voor je koopt op de pagina hierboven of jouw regio wordt ondersteund, test de taal van je e-mail en vergaderingen (de talen van Sales agent staan daar niet) en ga na of je CRM en Exchange in de cloud draaien: on-premises omgevingen vallen buiten de gedocumenteerde ondersteuning.
 
 ## Sales agent instellen
 
 De installatie is beheerderswerk in twee beheercentra en in het CRM. Ze volgt de installatie- en FAQ-pagina's van Microsoft:
 
 <Steps>
-  <Step title="Controleer de licenties">Elke verkoper heeft een Microsoft 365 Copilot-licentie en een CRM-seat nodig. Volgens de FAQ van Microsoft krijgt een gebruiker zonder Copilot-licentie een melding dat hij of zij niet de juiste licentie heeft.</Step>
+  <Step title="Controleer de licenties">Elke verkoper heeft een Microsoft 365 Copilot-licentie en een CRM-seat nodig; met Dynamics 365 Sales Enterprise of Premium werkt de agent ook zonder de Copilot-licentie, alleen op CRM-gegevens. Volgens de FAQ van Microsoft krijgt een gebruiker zonder Copilot-licentie een melding dat hij of zij niet de juiste licentie heeft.</Step>
   <Step title="Wijs CRM-rollen toe">In Dynamics 365 hebben beheerders System Administrator of System Customizer nodig, en verkopers Salesperson of Sales Manager. Salesforce heeft een eigen lijst met rechten.</Step>
   <Step title="Implementeer de app">Implementeer hem in het Microsoft 365-beheercentrum voor Outlook en in het Teams-beheercentrum voor Teams. Het kan tot 48 uur duren voordat hij in Outlook verschijnt.</Step>
   <Step title="Koppel het CRM">Elke gebruiker geeft toestemming om het werkaccount te koppelen aan het CRM-account. Gegevens worden pas gedeeld na die toestemming.</Step>
@@ -96,18 +96,18 @@ De installatie is beheerderswerk in twee beheercentra en in het CRM. Ze volgt de
 
 ## Wat Copilot for Sales kost: licenties en kosten per onderdeel
 
-Op de pagina's van Microsoft staat geen aparte prijs meer voor Copilot for Sales. Je betaalt voor de onderdelen eronder. Prijzen gecontroleerd op 8 oktober 2026 op de Amerikaanse prijspagina's van Microsoft en Salesforce:
+Op de pagina's van Microsoft staat geen aparte prijs meer voor Copilot for Sales. Je betaalt voor de onderdelen eronder. Prijzen gecontroleerd op 24 december 2026 op de Amerikaanse prijspagina's van Microsoft en Salesforce:
 
 | Onderdeel | Prijs per gebruiker per maand | Bron |
 | --- | --- | --- |
-| Microsoft 365 Copilot | $30,00, jaarlijks betaald ($31,50 maandelijks betaald met een jaarcontract) | [Microsoft 365 Copilot](https://www.microsoft.com/en-us/copilot/solutions/enterprise) |
-| Microsoft 365 Copilot Business, tot 300 gebruikers | Vanaf $18,00 jaarlijks betaald, een actieprijs tot en met 31 december 2026 (daarvoor vanaf $21,00) | [Copilot-prijzen](https://www.microsoft.com/en-us/copilot/pricing/business) |
+| Microsoft 365 Copilot | $30,00, jaarlijks betaald | [Microsoft 365 Copilot](https://www.microsoft.com/en-us/copilot/solutions/enterprise) |
+| Microsoft 365 Copilot Business, tot 300 gebruikers | Vanaf $21,00 jaarlijks betaald ($18,00 in het eerste jaar bij aankoop tot en met 31 december 2026) | [Copilot-prijzen](https://www.microsoft.com/en-us/copilot/pricing/business) |
 | Dynamics 365 Sales Professional | $65,00, jaarlijks betaald | [Prijzen van Dynamics 365 Sales](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing) |
 | Dynamics 365 Sales Enterprise | $105,00, jaarlijks betaald, inclusief Copilot in Dynamics 365 | dezelfde pagina |
 | Dynamics 365 Sales Premium | $150,00, jaarlijks betaald | dezelfde pagina |
 | Salesforce Sales Cloud Pro Suite | $100,00, jaarlijks gefactureerd | [Prijzen van Sales Cloud](https://www.salesforce.com/sales/pricing/) |
 
-Microsoft 365 Copilot wordt verkocht als uitbreiding op een geschikt Microsoft 365-abonnement. De [pagina over Copilot Business](https://www.microsoft.com/en-us/copilot/solutions/business) noemt Researcher, Analyst en Facilitator als inbegrepen agents en noemt Sales agent niet. Overweeg je het goedkopere Business-abonnement, vraag dan aan Microsoft of Sales agent erin zit voordat je koopt.
+Microsoft 365 Copilot bevat de Microsoft 365-apps niet; voor Outlook en Teams heb je een Microsoft 365-abonnement nodig. De [pagina over Copilot Business](https://www.microsoft.com/en-us/copilot/solutions/business) noemt Researcher, Analyst en Facilitator, terwijl de prijspagina van Microsoft de agents Sales, Service en Finance ook bij het Business-abonnement als inbegrepen vermeldt. De FAQ noemt nog steeds alleen de Microsoft 365 Copilot-licentie, dus vraag om bevestiging voordat je koopt.
 
 **Voorbeeld voor vijf verkopers op Dynamics 365 Sales Professional:** 5 × ($30 + $65) = **$475 per maand**, oftewel $5.700 per jaar bij een jaarcontract. Tel daar het Microsoft 365-abonnement bij dat je bedrijf al betaalt. Bij Salesforce Pro Suite is het CRM-deel $100 in plaats van $65, dus hetzelfde team betaalt $650 per maand vóór Microsoft 365.
 
@@ -151,7 +151,7 @@ De voormalige naam van Sales agent van Microsoft: een Outlook-invoegtoepassing e
 </FaqItem>
 
 <FaqItem question="Wat kost Microsoft Copilot voor sales?">
-Microsoft vermeldt geen aparte prijs meer. Volgens de FAQ is Sales agent beschikbaar als onderdeel van de Microsoft 365 Copilot-licentie, die in de VS $30 per gebruiker per maand kost bij jaarlijkse betaling. Daarnaast heb je een geschikt Microsoft 365-abonnement en een CRM nodig: Dynamics 365 Sales Professional kost $65 per gebruiker per maand, Enterprise $105 en Salesforce Sales Cloud Pro Suite $100, allemaal jaarlijks gefactureerd. Microsoft 365 Copilot Business begint bij $18 bij jaarlijkse betaling, maar de pagina noemt Sales agent niet. Prijzen gecontroleerd op 8 oktober 2026 op de prijspagina's van [Microsoft 365 Copilot](https://www.microsoft.com/en-us/copilot/solutions/enterprise), [Dynamics 365 Sales](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing) en [Sales Cloud](https://www.salesforce.com/sales/pricing/).
+Microsoft vermeldt geen aparte prijs meer. Volgens de FAQ is Sales agent beschikbaar als onderdeel van de Microsoft 365 Copilot-licentie, die in de VS $30 per gebruiker per maand kost bij jaarlijkse betaling. Met Dynamics 365 Sales Enterprise of Premium werkt Sales agent ook zonder die licentie, alleen op CRM-gegevens. Daarnaast heb je een Microsoft 365-abonnement met Outlook en Teams en een CRM nodig: Dynamics 365 Sales Professional kost $65 per gebruiker per maand, Enterprise $105 en Salesforce Sales Cloud Pro Suite $100, allemaal jaarlijks gefactureerd. Microsoft 365 Copilot Business begint bij $21 bij jaarlijkse betaling ($18 in het eerste jaar bij aankoop tot en met 31 december 2026), en de prijspagina vermeldt Sales agent als inbegrepen. Prijzen gecontroleerd op 24 december 2026 op de prijspagina's van [Microsoft 365 Copilot](https://www.microsoft.com/en-us/copilot/solutions/enterprise), [Dynamics 365 Sales](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing) en [Sales Cloud](https://www.salesforce.com/sales/pricing/).
 </FaqItem>
 
 <FaqItem question="Is Copilot goed voor sales?">
@@ -183,4 +183,4 @@ Meestal een van twee dingen: Microsoft Copilot gebruikt met een CRM, zoals op de
 </FaqItem>
 </Faq>
 
-Verificatie op 8 oktober 2026 van de gegevens over concurrenten aan de hand van [Microsoft Learn: Sales agent](https://learn.microsoft.com/en-us/microsoft-sales-copilot/introduction), de [FAQ over Sales agent](https://learn.microsoft.com/en-us/microsoft-sales-copilot/sales-m365-copilot-faq), [Copilot in Dynamics 365 Sales](https://learn.microsoft.com/en-us/dynamics365/sales/copilot-overview), [Copilot Studio en MCP](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp), [Microsoft 365 Copilot](https://www.microsoft.com/en-us/copilot/solutions/enterprise), de [prijzen van Microsoft 365 Copilot](https://www.microsoft.com/en-us/copilot/pricing/business), [Microsoft 365 Copilot Business](https://www.microsoft.com/en-us/copilot/solutions/business), de [prijzen van Dynamics 365 Sales](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing), de [prijzen van Salesforce Sales Cloud](https://www.salesforce.com/sales/pricing/) en [Homeworks](https://www.home.works).
+Verificatie op 24 december 2026 van de gegevens over concurrenten aan de hand van [Microsoft Learn: Sales agent](https://learn.microsoft.com/en-us/microsoft-sales-copilot/introduction), de [FAQ over Sales agent](https://learn.microsoft.com/en-us/microsoft-sales-copilot/sales-m365-copilot-faq), de helppagina's van Microsoft over Sales agent in Microsoft 365 Copilot en over Copilot-licenties, [Copilot in Dynamics 365 Sales](https://learn.microsoft.com/en-us/dynamics365/sales/copilot-overview), [Copilot Studio en MCP](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp), [Microsoft 365 Copilot](https://www.microsoft.com/en-us/copilot/solutions/enterprise), de [prijzen van Microsoft 365 Copilot](https://www.microsoft.com/en-us/copilot/pricing/business), [Microsoft 365 Copilot Business](https://www.microsoft.com/en-us/copilot/solutions/business), de [prijzen van Dynamics 365 Sales](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing), de [prijzen van Salesforce Sales Cloud](https://www.salesforce.com/sales/pricing/) en [Homeworks](https://www.home.works).

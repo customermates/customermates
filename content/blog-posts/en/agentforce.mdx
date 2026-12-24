@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Back to blog
   by: by Benjamin Wagner
   date: 2026-05-07
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - Agentforce
     - Salesforce
@@ -32,23 +32,23 @@ Salesforce Agentforce is Salesforce's platform for AI agents that work on the da
 
 Agentforce does not run on its own. It needs a Salesforce org, and the free way in is Salesforce Foundations, a $0 add-on for Enterprise Edition and higher. Einstein, the older brand, now mostly names the layer underneath: the Einstein Trust Layer masks data and scores responses for toxicity, while the assistant once called Einstein Copilot is part of Agentforce.
 
-Customermates, a source-available CRM, publishes this guide. Salesforce facts come from Salesforce's own pages, checked on 8 October 2026 and linked at the end. Customermates appears once, in its own labelled section.
+Customermates, a source-available CRM, publishes this guide. Salesforce facts come from Salesforce's own pages, checked on 24 December 2026 and linked at the end. Customermates appears once, in its own labelled section.
 
 <ArticleSummary title="At a glance">
   <SummaryItem label="What it is">Salesforce's platform for AI agents that answer and act on Salesforce data, for customers and for employees.</SummaryItem>
-  <SummaryItem label="What it needs">A Salesforce org. Salesforce's sales pricing page says AI can be added to Core and above, and its comparison table marks some Agentforce features as available for purchase on the smaller suites.</SummaryItem>
-  <SummaryItem label="List prices">$0.10 per standard action in Flex Credits, $2 per conversation for customer-facing agents, $125 per user per month for the employee add-ons, Max editions from $550 per user per month.</SummaryItem>
-  <SummaryItem label="Einstein">Einstein Copilot was renamed and folded into Agentforce. The Einstein Trust Layer keeps its name and handles masking, toxicity scores and the audit trail.</SummaryItem>
+  <SummaryItem label="What it needs">A Salesforce org. Salesforce's sales pricing page says AI can be added to Core and above, and its comparison table marks the Agentforce features as not included on the smaller suites.</SummaryItem>
+  <SummaryItem label="List prices">$0.10 per standard action in Flex Credits, $2 per conversation for customer-facing agents, $150 per user per month for the employee add-ons, Max editions from $550 per user per month.</SummaryItem>
+  <SummaryItem label="Einstein">Einstein Copilot was renamed and folded into Agentforce. The Einstein Trust Layer, now also called Salesforce Trust Layer, handles masking, toxicity scores and the audit trail.</SummaryItem>
   <SummaryItem label="Who it fits">Organizations that already run Salesforce, keep their records and Knowledge articles in order, and have someone to build and test agents.</SummaryItem>
 </ArticleSummary>
 
 ## How an Agentforce agent works
 
-An agent is a role, a set of topics, written instructions and the actions it may take, all configured in Agentforce Builder. When a request arrives, the Atlas Reasoning Engine works out what the person wants and which action to run next. Salesforce calls this hybrid reasoning, combining "deterministic logic and adaptive AI": Agent Script holds the steps that must run the same way every time, and the model handles the rest.
+An agent is a role, a set of subagents (formerly called topics), written instructions and the actions it may take, all configured in Agentforce Builder. When a request arrives, the Atlas Reasoning Engine works out what the person wants and which action to run next. Salesforce calls this hybrid reasoning, combining "deterministic logic and adaptive AI": Agent Script holds the steps that must run the same way every time, and the model handles the rest.
 
 | Building block | What it does |
 |---|---|
-| Agentforce Builder | Where you define an agent's role, topics, instructions and permitted actions |
+| Agentforce Builder | Where you define an agent's role, subagents, instructions and permitted actions |
 | Agent Script | Fixed logic for the parts of a conversation that must not vary |
 | Atlas Reasoning Engine | Interprets the request and chooses the next action |
 | Actions | One function an agent executes, such as updating a record, summarizing a case or answering a product question. Flex Credits are billed per action |
@@ -61,7 +61,7 @@ Salesforce lists the web, the phone, apps, self-service portals and messaging ch
 
 ### One question, followed through
 
-A customer types into your web chat: "Where is my order 4711?" The agent matches the topic "Order status", and the reasoning engine calls three actions: one finds the customer, one looks up the order, one reads the shipping status. Before the prompt goes to the language model, the Trust Layer can swap the customer's name and email address for placeholders. When the answer comes back, it is checked for toxicity, the real values are put back in, and the exchange is written to the audit trail.
+A customer types into your web chat: "Where is my order 4711?" The agent picks the subagent "Order status", and the reasoning engine calls three actions: one finds the customer, one looks up the order, one reads the shipping status. Before the prompt goes to the language model, the Trust Layer can swap the customer's name and email address for placeholders. When the answer comes back, it is checked for toxicity, the real values are put back in, and the exchange is written to the audit trail.
 
 Billed in Flex Credits, those three standard actions use 60 credits, which is $0.30. Billed per conversation, the same exchange costs $2. That gap is the main pricing decision: per-conversation pricing only comes out cheaper once an average conversation runs more than 20 standard actions.
 
@@ -73,7 +73,7 @@ The toxicity score is what most people look for in the documentation. Salesforce
 
 ## What Agentforce costs
 
-These are Salesforce's list prices from the [Agentforce pricing page](https://www.salesforce.com/agentforce/pricing/), checked on 8 October 2026.
+These are Salesforce's list prices from the [Agentforce pricing page](https://www.salesforce.com/agentforce/pricing/), checked on 24 December 2026.
 
 | Option | List price | What you get |
 |---|---|---|
@@ -81,12 +81,12 @@ These are Salesforce's list prices from the [Agentforce pricing page](https://ww
 | Flex Credits | $500 per 100,000 credits | 20 credits ($0.10) per standard action, 30 credits ($0.15) per voice action |
 | Conversations | $2 per conversation | Customer-facing agents only. Flex Credits and Conversations are not supported in the same org |
 | Agentforce User License | $5 per user per month, plus Flex Credits | Agentforce access for every employee, limited CRM objects, metered usage |
-| Agentforce add-ons for Sales, Service, Field Service | $125 per user per month | Unmetered Agentforce use for employees, plus Prompt Builder and AI analytics |
+| Agentforce add-ons for Sales, Service, Field Service | $150 per user per month | Unmetered Agentforce use for employees, plus Prompt Builder and AI analytics |
 | Max editions | from $550 per user per month | The add-on included, plus 2.75 million Flex Credits per org per year |
 
 The [Foundations page](https://www.salesforce.com/crm/foundations/) currently lists 450,000 Flex Credits for Agentforce and Data 360 "to get started (restrictions apply)". Older Salesforce pages give smaller numbers, so confirm the figure for your org.
 
-You buy usage up front for the contract term (Pre-Purchase), commit to a baseline with no upfront payment (Pre-Commit, which Salesforce says becomes widely available later this year), or pay only for what you use with no commitment (PayGo).
+You buy usage up front for the contract term (Pre-Purchase), commit to a baseline with no upfront payment (Pre-Commit, which Salesforce says becomes widely available in the course of 2026), or pay only for what you use with no commitment (PayGo).
 
 All of this sits on top of a Salesforce edition. On the [Sales pricing page](https://www.salesforce.com/sales/pricing/), Starter Suite costs $25, Pro Suite $100, Core $195, Advanced $395 and Max $550 per user per month. Starter Suite can be billed monthly or annually; the other four are billed annually.
 
@@ -94,7 +94,7 @@ All of this sits on top of a Salesforce edition. On the [Sales pricing page](htt
 
 | Setup | Per month | Per year |
 |---|---:|---:|
-| Core plus the Agentforce for Sales add-on: 10 × $195 + 10 × $125 | $3,200 | $38,400 |
+| Core plus the Agentforce for Sales add-on: 10 × $195 + 10 × $150 | $3,450 | $41,400 |
 | Max, which includes Agentforce for Sales and Agentforce Coworker: 10 × $550 | $5,500 | $66,000 |
 | A service agent with 2,000 customer conversations a month, priced per conversation | $4,000 | $48,000 |
 | The same 2,000 conversations on Flex Credits, at an average of three standard actions | $600 | $7,200 |
@@ -109,7 +109,7 @@ Salesforce has renamed several products in a short time, which is why search res
 
 | Name you may see | What it is now |
 |---|---|
-| Einstein | The older name for AI across Salesforce. It lives on in the Einstein Trust Layer |
+| Einstein | The older name for AI across Salesforce. It lives on in the Einstein Trust Layer, now also called Salesforce Trust Layer |
 | Einstein Copilot | The conversational assistant. It became Agentforce Assistant and was then upgraded to Agentforce |
 | Einstein GPT | No separate product on today's pricing pages |
 | Data Cloud | Renamed Data 360 |
@@ -119,10 +119,10 @@ Salesforce has renamed several products in a short time, which is why search res
 ## Introducing Agentforce, one use case at a time
 
 <Steps>
-  <Step title="Check your edition">The sales pricing page says AI can be added to Core and above, while its comparison table marks some Agentforce features as available for purchase on Starter Suite and Pro Suite. Foundations is for Enterprise Edition and higher, and Salesforce says its availability varies by region, so ask your account executive what your org gets.</Step>
+  <Step title="Check your edition">The sales pricing page says AI can be added to Core and above, and its comparison table marks the Agentforce features as not included on Starter Suite and Pro Suite. Foundations is for Enterprise Edition and higher, and Salesforce says its availability varies by region, so ask your account executive what your org gets.</Step>
   <Step title="Pick one use case with a number attached">For example, order-status questions in web chat, or an opportunity summary before a sales call. Write down today's figure, such as weekly tickets on that topic, so the pilot has something to beat.</Step>
   <Step title="Clean what the agent will read">The Data Library grounds answers in your Knowledge articles, files and web sources. An outdated article becomes an outdated answer.</Step>
-  <Step title="Build the agent in Agentforce Builder">Define the topic, the instructions and the actions. Put anything that must always happen the same way, such as checking who the customer is before showing order data, into Agent Script.</Step>
+  <Step title="Build the agent in Agentforce Builder">Define the subagent, the instructions and the actions. Put anything that must always happen the same way, such as checking who the customer is before showing order data, into Agent Script.</Step>
   <Step title="Test with real past questions">Run a batch of genuine customer or seller questions through the agent, then read the audit trail and the toxicity scores. Rewrite instructions where answers drift.</Step>
   <Step title="Choose the pricing model before go-live">Flex Credits or Conversations, not both in one org. Apply the 20-action break-even to your own volumes. PayGo suits a pilot; Pre-Purchase makes sense once volume is known.</Step>
   <Step title="Go live on one channel">Start with one channel and one topic, decide what happens when the agent cannot answer, and review the audit trail weekly before adding the next topic.</Step>
@@ -136,7 +136,7 @@ Without a Salesforce admin in-house, budget for a Salesforce consulting partner.
 |---|---|
 | Your company runs on Salesforce and keeps Knowledge articles current | Agentforce. The agents work on records and content you already maintain |
 | You need a service agent on web chat, messaging or the phone around the clock | Agentforce Service, priced per conversation or in Flex Credits |
-| You are on Starter Suite or Pro Suite and want to try agents | Ask Salesforce which Agentforce features your edition can buy; Foundations needs Enterprise Edition or higher |
+| You are on Starter Suite or Pro Suite and want to try agents | Price a move to Core, where AI can be added; Foundations needs Enterprise Edition or higher |
 | You want Claude or ChatGPT to work on your Salesforce data from your own AI client | An MCP connection, covered in the [Salesforce MCP guide](/blog/salesforce-mcp) |
 | You have no CRM yet, or a small team with nobody to run Salesforce | A smaller CRM whose AI is part of the plan; the [agentic CRM guide](/blog/agentic-crm) explains what to look for |
 
@@ -149,7 +149,7 @@ This section is about Customermates, which publishes this guide. Customermates i
 | Agents and actions | Mate, the assistant in Customermates Cloud, which uses hosted AI credits, plus [routines](/docs/app-routines): saved instructions that run on a schedule or when a record changes | One assistant, no agent builder, no voice. Deletions and a few admin actions wait for your approval |
 | Agentforce Data Library | The Knowledge Base, written by hand or imported from your website by Mate | Mate cites the pages it used |
 | Flex Credits | Monthly hosted AI credits per active user, part of each paid plan | No per-action price; see [pricing](/pricing) |
-| Bring your own model | Claude, ChatGPT and other clients connect through the [MCP server](/docs/mcp) and its [[derived.mcp.tools.total]] tools, on your own AI subscription | Works on every plan and on self-hosted installs |
+| Bring your own model | Claude, ChatGPT and other clients connect through the [MCP server](/docs/mcp) and up to [[derived.mcp.tools.total]] tools, on your own AI subscription | Works on every plan and on self-hosted installs |
 | Einstein Trust Layer | Approval cards for deletions, team invitations and a few other actions | No data masking and no toxicity scores |
 | Customer-facing service agents | None | No website chat, voice agent or telephony |
 
@@ -197,4 +197,4 @@ Yes. Salesforce's page on Agentforce Assistant describes Model Builder, which le
 </FaqItem>
 </Faq>
 
-Salesforce and Microsoft details checked on 8 October 2026 against [Agentforce pricing](https://www.salesforce.com/agentforce/pricing/), [Sales pricing](https://www.salesforce.com/sales/pricing/), [Salesforce Foundations](https://www.salesforce.com/crm/foundations/), [What Foundations includes](https://www.salesforce.com/blog/small-business/what-does-foundations-do/), the [Agentforce overview](https://www.salesforce.com/agentforce/), the [Agentforce 360 Platform](https://www.salesforce.com/platform/agentforce-platform/), the [Einstein Trust Layer](https://www.salesforce.com/eu/artificial-intelligence/trusted-ai/), Trailhead on the [Trust Layer response journey](https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/follow-the-response-journey) and on [RAG in Agentforce](https://trailhead.salesforce.com/content/learn/modules/retrieval-augmented-generation-quick-look/augment-prompts-with-relevant-knowledge), [Agentforce Assistant, formerly Einstein Copilot](https://www.salesforce.com/agentforce/einstein-copilot/), [Data 360](https://www.salesforce.com/data/), [What Is Agentforce Service?](https://help.salesforce.com/s/articleView?id=service.service_cloud_def.htm&language=en_US&type=5) and Microsoft's [Sales agent documentation](https://learn.microsoft.com/en-us/microsoft-sales-copilot/introduction).
+Salesforce and Microsoft details checked on 24 December 2026 against [Agentforce pricing](https://www.salesforce.com/agentforce/pricing/), [Sales pricing](https://www.salesforce.com/sales/pricing/), [Salesforce Foundations](https://www.salesforce.com/crm/foundations/), [What Foundations includes](https://www.salesforce.com/blog/small-business/what-does-foundations-do/), the [Agentforce overview](https://www.salesforce.com/agentforce/), the [Agentforce 360 Platform](https://www.salesforce.com/platform/agentforce-platform/), the [Einstein Trust Layer](https://www.salesforce.com/eu/artificial-intelligence/trusted-ai/), Trailhead on the [Trust Layer response journey](https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/follow-the-response-journey) and on [RAG in Agentforce](https://trailhead.salesforce.com/content/learn/modules/retrieval-augmented-generation-quick-look/augment-prompts-with-relevant-knowledge), [Agentforce Assistant, formerly Einstein Copilot](https://www.salesforce.com/agentforce/einstein-copilot/), [Data 360](https://www.salesforce.com/data/) and Microsoft's [Sales agent documentation](https://learn.microsoft.com/en-us/microsoft-sales-copilot/introduction); [What Is Agentforce Service?](https://help.salesforce.com/s/articleView?id=service.service_cloud_def.htm&language=en_US&type=5) was last checked on 8 October 2026.

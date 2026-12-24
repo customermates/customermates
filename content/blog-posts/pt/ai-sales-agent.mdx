@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Voltar ao blog
   by: por Benjamin Wagner
   date: 2026-04-30
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - agente-de-ia-para-vendas
     - Agentes de IA
@@ -30,7 +30,7 @@ blogPost:
 
 Um agente de IA para vendas (em inglês, *AI sales agent*) é um software em que um modelo de linguagem chama ferramentas, como o seu CRM, a caixa de entrada, o calendário ou uma base de leads, para concluir uma tarefa de vendas de várias etapas em vez de apenas sugerir texto. A maioria dos produtos vendidos com esse nome cobre uma fatia do trabalho: responder leads que chegam, prospecção outbound (muitas vezes chamada de SDR com IA ou BDR com IA), pesquisa sobre contas ou manter o CRM atualizado. Hoje eles assumem com confiabilidade a pesquisa, os primeiros rascunhos, o roteamento e o registro de dados. Escolher quem abordar, avaliar um negócio e responder por uma proposta continuam com as pessoas.
 
-O Customermates, um CRM nativo de IA, publica este guia e descreve a própria configuração em uma seção claramente identificada. Os fatos sobre outros fornecedores vêm das páginas deles, verificadas em 8 de outubro de 2026.
+O Customermates, um CRM nativo de IA, publica este guia e descreve a própria configuração em uma seção claramente identificada. Os fatos sobre outros fornecedores vêm das páginas deles, verificadas em 24 de dezembro de 2026.
 
 <ArticleSummary title="Em resumo">
   <SummaryItem label="O que é">Um modelo de linguagem com permissão para usar ferramentas de vendas. Ele lê, decide o próximo passo e age, dentro de regras que você define.</SummaryItem>
@@ -46,10 +46,10 @@ O rótulo cobre produtos que fazem trabalhos muito diferentes. Os exemplos são 
 
 | Tipo | O que faz | Exemplo da página do fornecedor | Serve quando |
 |---|---|---|---|
-| Qualificação de leads que chegam | Responde a visitantes do site e a novos leads, faz perguntas de qualificação, oferece horários de reunião | O [Agentforce SDR da Salesforce](https://www.salesforce.com/sales/ai-sales-agent/) recebe os visitantes do site, cria registros de leads, responde a perguntas sobre o produto e oferece a disponibilidade do calendário em tempo real. A [Julian, da 11x](https://www.11x.ai/), é uma agente de telefone para prospects que chegam | Chegam muitas solicitações e respostas lentas custam negócios |
-| Prospecção outbound (SDR ou BDR com IA) | Encontra leads, escreve e envia mensagens de abordagem, trata as respostas, agenda reuniões | A [Ava, da Artisan](https://www.artisan.co/ai-sales-agent), cobre descoberta de leads, enriquecimento, criação de campanhas, respostas autônomas e agendamento, com controles human-in-the-loop. A [Alice, da 11x](https://www.11x.ai/), executa sequências multicanal por e-mail, telefone, chat, redes sociais, SMS e WhatsApp | Você vende para um mercado grande e bem definido por abordagem a frio |
+| Qualificação de leads que chegam | Responde a visitantes do site e a novos leads, faz perguntas de qualificação, oferece horários de reunião | O [Agentforce da Salesforce](https://www.salesforce.com/sales/ai-sales-agent/) recebe os visitantes do site, cria registros de leads, responde a perguntas sobre o produto e oferece a disponibilidade do calendário em tempo real. A [Julian, da 11x](https://www.11x.ai/), é uma agente de telefone para prospects que chegam | Chegam muitas solicitações e respostas lentas custam negócios |
+| Prospecção outbound (SDR ou BDR com IA) | Encontra leads, escreve e envia mensagens de abordagem, trata as respostas, agenda reuniões | A [Ava, da Artisan](https://www.artisan.co/ai-sales-agent), cobre descoberta de leads, enriquecimento, criação de campanhas, respostas autônomas e agendamento, com controles human-in-the-loop. A [11x](https://www.11x.ai/) executa sequências multicanal por e-mail, telefone, chat, redes sociais, SMS e WhatsApp | Você vende para um mercado grande e bem definido por abordagem a frio |
 | Pesquisa e assistência a vendedores | Prepara fichas de contas e contatos, resume negócios, sinaliza os parados | A [Salesloft](https://www.salesloft.com/platform/ai-agents) lista agentes para pesquisa de contas, pesquisa de pessoas, resumos de negócios e insights de negócios parados | Os vendedores já tocam o dia em uma plataforma de engajamento de vendas como a Salesloft |
-| Operação do CRM | Lê e altera registros, redige e envia mensagens a partir do histórico de conversas, roda em um agendamento ou quando registros mudam | O Prospecting Agent da [HubSpot](https://www.hubspot.com/products/artificial-intelligence) monitora sinais de compra, inicia contatos personalizados e redige follow-ups e atualizações do CRM depois de reuniões. O assistente do Customermates, o Mate (seção abaixo) | Você quer o CRM atualizado a partir de conversas reais |
+| Operação do CRM | Lê e altera registros, redige e envia mensagens a partir do histórico de conversas, roda em um agendamento ou quando registros mudam | O Prospecting Agent da [HubSpot](https://www.hubspot.com/products/artificial-intelligence) monitora sinais de compra e inicia contatos personalizados; a IA da HubSpot também redige follow-ups e atualizações do CRM depois de reuniões. O assistente do Customermates, o Mate (seção abaixo) | Você quer o CRM atualizado a partir de conversas reais |
 
 **SDR com IA versus BDR com IA.** Os fornecedores usam os dois termos de forma solta. Um SDR (sales development representative) com IA geralmente qualifica leads e entrega uma oportunidade pronta para reunião a um vendedor, seja inbound ou outbound. Um BDR (business development representative) com IA geralmente abre novas conversas outbound. Compare as etapas que um produto realmente executa, não o rótulo.
 
@@ -80,23 +80,23 @@ Um agente só ajuda nos canais que enxerga. Pesquisar uma conta é trabalho de l
 | LinkedIn | Pesquisa o perfil e a empresa e escreve uma primeira mensagem para você revisar | As condições da plataforma e se a ferramenta envia mensagens em volume |
 | Telefone e voz | Atende ligações de leads que chegam; a Julian, da 11x, é descrita assim na página do fornecedor | Consentimento para gravar e transcrever a ligação |
 
-Os produtos citados acima combinam esses canais de formas diferentes: segundo a página do fornecedor, a Alice, da 11x, executa sequências por e-mail, telefone, chat, redes sociais, SMS e WhatsApp. O Customermates trabalha com e-mail, LinkedIn, WhatsApp, Instagram e Telegram na caixa de entrada unificada, e o Mate salva rascunhos nessas conversas para você enviar; os detalhes estão na seção abaixo e em [CRM com WhatsApp](/features/whatsapp-integration).
+Os produtos citados acima combinam esses canais de formas diferentes: segundo a página do fornecedor, a 11x executa sequências por e-mail, telefone, chat, redes sociais, SMS e WhatsApp. O Customermates trabalha com e-mail, LinkedIn, WhatsApp, Instagram e Telegram na caixa de entrada unificada, e o Mate salva rascunhos nessas conversas para você enviar; os detalhes estão na seção abaixo e em [CRM com WhatsApp](/features/whatsapp-integration).
 
 ## Um agente de IA para vendas pode substituir a sua equipe de SDRs ou BDRs?
 
 Para o trabalho inbound, em parte. Um agente inbound pode responder a um visitante à noite, fazer as perguntas de qualificação e oferecer um horário de reunião, e é aí que o ganho é mais visível. Para o trabalho outbound em vendas de relacionamento, não. Um agente consegue pesquisar e redigir bem mais rápido do que uma pessoa, mas não consegue julgar qual entre cinquenta contas plausíveis vale o tempo de um sócio, nem perceber que a última publicação de um contato torna o momento errado.
 
-O Agentforce é um bom caso de teste. A Salesforce descreve o seu agente SDR como alguém que trabalha leads que chegam dentro de limites que você define, responde a perguntas com base nos dados do seu negócio e oferece horários no calendário. Isso substitui uma parte do trabalho de primeira resposta. Não substitui a pessoa que cuida da definição de alvos, das ligações de descoberta e da passagem para o vendedor.
+O Agentforce é um bom caso de teste. A Salesforce descreve o seu agente de vendas como alguém que trabalha leads que chegam dentro de limites que você define, responde a perguntas com base nos dados do seu negócio e oferece horários no calendário. Isso substitui uma parte do trabalho de primeira resposta. Não substitui a pessoa que cuida da definição de alvos, das ligações de descoberta e da passagem para o vendedor.
 
 ### Quanto custa um agente de IA para vendas?
 
-Depende do modelo de preço. Preços do Agentforce, verificados em 8 de outubro de 2026 na [página de preços da Salesforce](https://www.salesforce.com/agentforce/pricing/):
+Depende do modelo de preço. Preços do Agentforce, verificados em 24 de dezembro de 2026 na [página de preços da Salesforce](https://www.salesforce.com/agentforce/pricing/):
 
 | Modelo de preço do Agentforce | Preço | Exemplo prático |
 |---|---|---|
 | Flex Credits | US$ 500 por 100.000 créditos; uma ação do Agentforce usa 20 créditos (uma ação de voz, 30) | 20 créditos custam US$ 0,10, então 10.000 ações por mês custam US$ 1.000 |
 | Por conversa | US$ 2 por conversa, para agentes voltados ao cliente | 800 conversas recebidas por mês custam US$ 1.600 |
-| Complemento do Sales Cloud | US$ 125 por usuário por mês, com uso ilimitado do Agentforce pelos funcionários | Uma equipe de cinco pessoas paga US$ 625 por mês além das licenças do Sales Cloud |
+| Complemento do Sales Cloud | US$ 150 por usuário por mês, com uso ilimitado do Agentforce pelos funcionários | Uma equipe de cinco pessoas paga US$ 750 por mês além das licenças do Sales Cloud |
 
 Agentes outbound acrescentam custos que nunca aparecem na lista de preços do agente: os dados de leads, os domínios e as caixas de e-mail de envio e as horas que alguém gasta revisando rascunhos e corrigindo registros. Conte tudo isso antes de comparar preços de tabela.
 
@@ -179,11 +179,11 @@ Não em vendas construídas sobre relacionamentos. A IA assume boa parte da digi
 </FaqItem>
 
 <FaqItem question="O Agentforce pode substituir a minha equipe de BDRs?">
-Ele pode assumir uma parte da primeira resposta aos leads que chegam: a Salesforce descreve o seu agente SDR respondendo a perguntas de leads com base nos dados do seu negócio e oferecendo horários de reunião, dentro de limites que você define. A definição de alvos, a descoberta e a passagem para o vendedor ainda exigem uma pessoa. Rode-o primeiro em uma fonte de leads e compare as decisões de qualificação dele com as da sua equipe.
+Ele pode assumir uma parte da primeira resposta aos leads que chegam: a Salesforce descreve o seu agente de vendas respondendo a perguntas de leads com base nos dados do seu negócio e oferecendo horários de reunião, dentro de limites que você define. A definição de alvos, a descoberta e a passagem para o vendedor ainda exigem uma pessoa. Rode-o primeiro em uma fonte de leads e compare as decisões de qualificação dele com as da sua equipe.
 </FaqItem>
 
 <FaqItem question="Quanto custa um agente de IA para vendas?">
-Os modelos de preço variam: por usuário, por conversa, por ação ou por crédito. A Salesforce lista US$ 2 por conversa ou Flex Credits a US$ 500 por 100.000, com 20 créditos por ação do Agentforce, conforme verificado em 8 de outubro de 2026. Some os dados de leads, as caixas de e-mail e o tempo de revisão de que um agente outbound precisa antes de comparar.
+Os modelos de preço variam: por usuário, por conversa, por ação ou por crédito. A Salesforce lista US$ 2 por conversa ou Flex Credits a US$ 500 por 100.000, com 20 créditos por ação do Agentforce, conforme verificado em 24 de dezembro de 2026. Some os dados de leads, as caixas de e-mail e o tempo de revisão de que um agente outbound precisa antes de comparar.
 </FaqItem>
 
 <FaqItem question="Como criar um agente de IA para vendas?">
@@ -195,7 +195,7 @@ Um chatbot segue um roteiro de perguntas e respostas. Um agente usa um modelo de
 </FaqItem>
 
 <FaqItem question="Um agente de IA pode atender e vender pelo WhatsApp?">
-Alguns produtos fazem isso: a página da 11x cita o WhatsApp entre os canais das sequências da Alice. Para uma equipe pequena que vende por relacionamento, o mais seguro é o agente ler a conversa e salvar um rascunho que você envia. Confira se a ferramenta usa a API oficial ou uma conexão por código QR e lembre que dados de clientes brasileiros estão sujeitos à LGPD (contexto geral, não aconselhamento jurídico).
+Alguns produtos fazem isso: a página da 11x cita o WhatsApp entre os canais das suas sequências. Para uma equipe pequena que vende por relacionamento, o mais seguro é o agente ler a conversa e salvar um rascunho que você envia. Confira se a ferramenta usa a API oficial ou uma conexão por código QR e lembre que dados de clientes brasileiros estão sujeitos à LGPD (contexto geral, não aconselhamento jurídico).
 </FaqItem>
 
 <FaqItem question="Qual é a diferença entre um SDR com IA e um BDR com IA?">
@@ -207,4 +207,4 @@ Publicidade por e-mail sem consentimento expresso prévio é um incômodo inacei
 </FaqItem>
 </Faq>
 
-Detalhes de fornecedores e jurídicos verificados em 8 de outubro de 2026 em [Salesforce Agentforce SDR](https://www.salesforce.com/sales/ai-sales-agent/), [preços do Agentforce](https://www.salesforce.com/agentforce/pricing/), [HubSpot AI](https://www.hubspot.com/products/artificial-intelligence), [agentes de IA da Salesloft](https://www.salesloft.com/platform/ai-agents), [Artisan Ava](https://www.artisan.co/ai-sales-agent), [11x](https://www.11x.ai/) e [§ 7 UWG](https://dejure.org/gesetze/UWG/7.html).
+Detalhes de fornecedores e jurídicos verificados em 24 de dezembro de 2026 em [agentes de IA para vendas da Salesforce](https://www.salesforce.com/sales/ai-sales-agent/), [preços do Agentforce](https://www.salesforce.com/agentforce/pricing/), [HubSpot AI](https://www.hubspot.com/products/artificial-intelligence), [agentes de IA da Salesloft](https://www.salesloft.com/platform/ai-agents), [Artisan Ava](https://www.artisan.co/ai-sales-agent), [11x](https://www.11x.ai/) e [§ 7 UWG](https://dejure.org/gesetze/UWG/7.html).

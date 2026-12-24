@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Wróć do bloga
   by: autor Benjamin Wagner
   date: 2025-12-22
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - Google Sheets
     - Szablon CRM
@@ -104,7 +104,7 @@ Wskaźnik wygranych        =COUNTIF(Szanse!E2:E;"Wygrana")/MAX(1;COUNTIF(Szanse!
 Przeterminowane kroki     =COUNTIFS(Szanse!J2:J;"<"&TODAY();Szanse!E2:E;"<>Wygrana";Szanse!E2:E;"<>Przegrana")
 ```
 
-Dwie funkcje sprawiają, że wersja Google jest lepsza od tej z Excela. [QUERY](https://support.google.com/docs/answer/3093343) buduje pipeline według etapów jako tabelę, która aktualizuje się sama. Zapytanie w cudzysłowie zostaje po angielsku:
+Dwie funkcje same dbają o aktualność wersji Google. [QUERY](https://support.google.com/docs/answer/3093343) buduje pipeline według etapów jako tabelę, która aktualizuje się sama. Zapytanie w cudzysłowie zostaje po angielsku:
 
 ```
 =QUERY(Szanse!A1:K;"select E, count(A), sum(D) where E is not null and E <> 'Wygrana' and E <> 'Przegrana' group by E label count(A) 'Szanse', sum(D) 'Wartość'";1)
@@ -233,4 +233,4 @@ Tak. [Szablon CRM w Excelu](/blog/excel-crm-template) ma tę samą strukturę, z
 </FaqItem>
 </Faq>
 
-Dane o Google sprawdzone 8 października 2026 w stronach pomocy Google o [tabelach](https://support.google.com/docs/answer/14239833), [listach rozwijanych](https://support.google.com/docs/answer/186103), [QUERY](https://support.google.com/docs/answer/3093343), [odpowiedziach w Formularzach](https://support.google.com/docs/answer/2917686), [powiadomieniach](https://support.google.com/docs/answer/91588), [widokach filtrów](https://support.google.com/docs/answer/3540681), [chronionych zakresach](https://support.google.com/docs/answer/1218656), [limitach plików Dysku](https://support.google.com/drive/answer/37603), w [limitach Apps Script](https://developers.google.com/apps-script/guides/services/quotas) i w [Workspace Marketplace](https://workspace.google.com/marketplace/category/business-tools/sales-and-crm).
+Dane o Google sprawdzone 24 grudnia 2026 na stronach pomocy Google o [tabelach](https://support.google.com/docs/answer/14239833), [listach rozwijanych](https://support.google.com/docs/answer/186103), [QUERY](https://support.google.com/docs/answer/3093343), [odpowiedziach w Formularzach](https://support.google.com/docs/answer/2917686), [powiadomieniach](https://support.google.com/docs/answer/91588), [widokach filtrów](https://support.google.com/docs/answer/3540681), [chronionych zakresach](https://support.google.com/docs/answer/1218656), [limitach plików Dysku](https://support.google.com/drive/answer/37603), w [limitach Apps Script](https://developers.google.com/apps-script/guides/services/quotas) i w [Workspace Marketplace](https://workspace.google.com/marketplace/category/business-tools/sales-and-crm).

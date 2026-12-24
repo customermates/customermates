@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Terug naar de blog
   by: door Benjamin Wagner
   date: 2025-11-18
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - n8n
     - Workflow Automation
@@ -70,7 +70,7 @@ Je hebt twee opties. n8n Cloud vraagt alleen om een account. De Community Editio
 | n8n Cloud Pro | €50 per maand, jaarlijks gefactureerd | 10.000 executions per maand, meer gelijktijdige executions, beheerdersrollen, langere workflowgeschiedenis |
 | Community Edition (self-hosted) | Gratis software, je betaalt voor de server | Draait op je eigen infrastructuur, onder de Sustainable Use License van n8n |
 
-Prijzen gecontroleerd op 8 oktober 2026 op [de prijspagina van n8n](https://n8n.io/pricing/). Maandelijkse facturering is ook mogelijk en kost meer; de pagina presenteert de jaarlijkse optie als een besparing van 17%. De Cloud-proefperiode geeft Pro-functies met een limiet van 1.000 executions en vraagt geen creditcard.
+Prijzen gecontroleerd op 24 december 2026 op [de prijspagina van n8n](https://n8n.io/pricing/). Maandelijkse facturering is ook mogelijk en kost meer; de pagina presenteert de jaarlijkse optie als een besparing van 17%. De Cloud-proefperiode geeft de meeste Pro-functies met een limiet van 1.000 executions en vraagt geen creditcard.
 
 Twee verschillen bepalen wat een beginner kan doen:
 
@@ -79,7 +79,7 @@ Twee verschillen bepalen wat een beginner kan doen:
 
 **Kies Cloud** als je vandaag wilt beginnen en niemand in het team een server wil beheren. **Host zelf** als je niet-geverifieerde community nodes nodig hebt, de gegevens op je eigen infrastructuur wilt houden of zoveel runs verwacht dat de execution-limieten meer kosten dan een kleine server.
 
-Om de Community Edition lokaal uit te proberen is Docker de kortste route. Dit is een minimale versie van het commando uit [de Docker-handleiding van n8n](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-docker):
+Om de Community Edition lokaal uit te proberen is Docker de kortste route. Dit is een minimale versie van het commando uit [de Docker-handleiding van n8n](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-docker), die n8n nu als verouderd markeert ten gunste van Docker Compose:
 
 ```bash
 docker volume create n8n_data
@@ -222,7 +222,7 @@ Een n8n workflow is een keten van nodes die van links naar rechts loopt: een tri
 </FaqItem>
 
 <FaqItem question="Is n8n gratis?">
-De Community Edition is gratis software die je zelf host; je betaalt voor de server. n8n Cloud heeft betaalde abonnementen en een proefperiode zonder creditcard. De prijzen staan hierboven, gecontroleerd op 8 oktober 2026.
+De Community Edition is gratis software die je zelf host; je betaalt voor de server. n8n Cloud heeft betaalde abonnementen en een proefperiode zonder creditcard. De prijzen staan hierboven, gecontroleerd op 24 december 2026.
 </FaqItem>
 
 <FaqItem question="Zijn er kant-en-klare n8n workflows (templates)?">
@@ -238,7 +238,7 @@ Nee. De visuele editor, expressions en de ingebouwde nodes dekken de meeste work
 </FaqItem>
 
 <FaqItem question="Wat kost n8n per maand?">
-De zelf gehoste Community Edition is gratis; je betaalt voor de server. n8n Cloud Starter kost €20 per maand en Pro €50 per maand, elk jaarlijks gefactureerd, met respectievelijk 2.500 en 10.000 executions per maand (verificatie op 8 oktober 2026 op [de prijspagina van n8n](https://n8n.io/pricing/)). Maandelijkse facturering kost meer.
+De zelf gehoste Community Edition is gratis; je betaalt voor de server. n8n Cloud Starter kost €20 per maand en Pro €50 per maand, elk jaarlijks gefactureerd, met respectievelijk 2.500 en 10.000 executions per maand (verificatie op 24 december 2026 op [de prijspagina van n8n](https://n8n.io/pricing/)). Maandelijkse facturering kost meer.
 </FaqItem>
 
 <FaqItem question="Is n8n open source?">
@@ -250,6 +250,6 @@ Alles wat past bij "als dit gebeurt, doe dan dat" tussen systemen met een API: f
 </FaqItem>
 
 <FaqItem question="Waar kan ik verder na deze tutorial?">
-De eigen [tutorial voor je eerste workflow](https://docs.n8n.io/build-your-first-workflow) van n8n bouwt een geplande workflow met een If-node en credentials. De [n8n Academy](https://learn.n8n.io/) heeft de cursussen Essentials, Integrations en In Practice. Voor CRM-workflows laat de [Customermates n8n-pagina](/n8n-crm) zien hoe het CRM en n8n met elkaar verbonden zijn.
+De eigen [tutorial voor je eerste workflow](https://docs.n8n.io/build-your-first-workflow) van n8n bouwt een geplande workflow die elke dag een weerbericht in een datatabel opslaat. De [n8n Academy](https://learn.n8n.io/) heeft de cursussen Essentials, Integrations en In Practice. Voor CRM-workflows laat de [Customermates n8n-pagina](/n8n-crm) zien hoe het CRM en n8n met elkaar verbonden zijn.
 </FaqItem>
 </Faq>

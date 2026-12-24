@@ -147,14 +147,14 @@ Buiten het pad `/api/v1` wordt geen overgangsperiode voor achterwaartse compatib
 
 ## Hoe andere CRM's API-gebruik meten
 
-Customermates publiceert deze pagina. Verificatiedatum: 8 oktober 2026. De cijfers hieronder komen uit de eigen documentatie van elke leverancier; ze veranderen, dus volg de links voordat je erop plant.
+Customermates publiceert deze pagina. Verificatiedatum: 24 december 2026. De cijfers hieronder komen uit de eigen documentatie van elke leverancier; ze veranderen, dus volg de links voordat je erop plant.
 
 | CRM | API in het gratis of instapabonnement | Hoe het gebruik wordt begrensd |
 |---|---|---|
 | [HubSpot](https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines) | Ja | Private apps op Free en Starter: 100 verzoeken per 10 seconden en 250.000 per dag per account; hoger op Professional en Enterprise |
 | [Pipedrive](https://www.pipedrive.com/en/features/crm-api) | Elk abonnement bevat een API-token | [Dagelijks tokenbudget](https://pipedrive.readme.io/docs/core-api-concepts-rate-limiting): 30.000 basistokens maal een abonnementsfactor maal het aantal gebruikers |
 | [Zoho CRM](https://www.zoho.com/crm/developer/docs/api/v8/api-limits.html) | Ja, ook in de Free-editie | Credits per 24 uur: 5.000 op Free, meer per gebruiker op betaalde edities |
-| [EspoCRM](https://docs.espocrm.com/development/api/) | Ja, ook in de [gratis zelf gehoste editie](https://www.espocrm.com/) | API-sleutel, HMAC of basisauthenticatie via eigen API-gebruikers, van wie de rollen bepalen wat ze mogen doen |
+| [EspoCRM](https://docs.espocrm.com/development/api/) | Ja, ook in de [gratis zelf gehoste editie](https://www.espocrm.com/) | API-sleutel of HMAC voor eigen API-gebruikers, van wie de rollen bepalen wat ze mogen doen; OAuth 2.0 voor gewone gebruikers en beheerders sinds versie 10.1 |
 | Customermates | Elk abonnement, ook Free, en zelf gehost | Free: [[commercial.limit.free.apiRequestsPerMinute]] verzoeken per minuut en [[commercial.limit.free.apiRequestsPerDay]] per dag per werkruimte; geen gepubliceerd quotum in betaalde abonnementen; bulkroutes nemen 100 records per verzoek |
 
 Kies HubSpot of Zoho CRM als je een gratis gehost abonnement met API-toegang wilt en je integratie binnen hun gepubliceerde aanroeplimieten past. Kies Pipedrive als een dagbudget dat meegroeit met abonnement en aantal gebruikers bij je volume past. Kies EspoCRM als je een zelf gehoste open-source CRM wilt met aparte API-gebruikers en hun eigen rollen. Customermates past bij een klein team dat de record-API, webhooks en een MCP-endpoint voor AI-clients wil tegen de prijs van het CRM zelf, met een Community Edition (source-available) die het zelf kan hosten. Het past niet als je scopes per sleutel nodig hebt of, in Customermates Cloud, een API-gebruiker die niet als betaalde gebruiker meetelt.

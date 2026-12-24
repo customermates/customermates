@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Back to Blog
   by: by Benjamin Wagner
   date: 2026-04-30
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - ai-sales-agent
     - AI Agents
@@ -30,7 +30,7 @@ blogPost:
 
 An AI sales agent is software in which a language model calls tools, such as your CRM, inbox, calendar or a lead database, to finish a sales task with several steps instead of only suggesting text. Most products sold under the name cover one slice of the job: answering inbound leads, outbound prospecting (often called AI SDR or AI BDR), account research, or keeping the CRM current. Today they reliably take over research, first drafts, routing and record-keeping. Choosing whom to target, judging a deal and standing behind an offer stay with people.
 
-Customermates, an AI-native CRM, publishes this guide and describes its own setup in a clearly labelled section. Facts about other vendors come from their own pages, checked on 8 October 2026.
+Customermates, an AI-native CRM, publishes this guide and describes its own setup in a clearly labelled section. Facts about other vendors come from their own pages, checked on 24 December 2026.
 
 <ArticleSummary title="At a glance">
   <SummaryItem label="What it is">A language model with permission to use sales tools. It reads, decides the next step and acts, within rules you set.</SummaryItem>
@@ -46,10 +46,10 @@ The label covers products that do very different work. The examples are describe
 
 | Type | What it does | Example from the vendor's page | Fits when |
 |---|---|---|---|
-| Inbound qualification | Answers website visitors and new leads, asks qualifying questions, offers meeting times | [Salesforce's Agentforce SDR](https://www.salesforce.com/sales/ai-sales-agent/) greets website visitors, creates lead records, answers product questions and offers real-time calendar availability. [11x's Julian](https://www.11x.ai/) is a phone agent for inbound prospects | Many inbound requests arrive and slow replies cost you deals |
-| Outbound prospecting (AI SDR or BDR) | Finds leads, writes and sends outreach, handles replies, books meetings | [Artisan's Ava](https://www.artisan.co/ai-sales-agent) covers lead discovery, enrichment, campaign creation, autonomous replies and scheduling, with human-in-the-loop controls. [11x's Alice](https://www.11x.ai/) runs multi-channel sequences across email, phone, chat, social networks, SMS and WhatsApp | You sell to a large, well-defined market by cold outreach |
+| Inbound qualification | Answers website visitors and new leads, asks qualifying questions, offers meeting times | [Salesforce's Agentforce](https://www.salesforce.com/sales/ai-sales-agent/) greets website visitors, creates lead records, answers product questions and offers real-time calendar availability. [11x's Julian](https://www.11x.ai/) is a phone agent for inbound prospects | Many inbound requests arrive and slow replies cost you deals |
+| Outbound prospecting (AI SDR or BDR) | Finds leads, writes and sends outreach, handles replies, books meetings | [Artisan's Ava](https://www.artisan.co/ai-sales-agent) covers lead discovery, enrichment, campaign creation, autonomous replies and scheduling, with human-in-the-loop controls. [11x](https://www.11x.ai/) runs multi-channel sequences across email, phone, chat, social networks, SMS and WhatsApp | You sell to a large, well-defined market by cold outreach |
 | Research and rep assistance | Prepares account and contact briefs, summarises deals, flags stalled ones | [Salesloft](https://www.salesloft.com/platform/ai-agents) lists agents for account research, person research, deal summaries and stalled-deal insights | Reps already run their day in a sales engagement platform such as Salesloft |
-| CRM operation | Reads and changes records, drafts and sends messages from the conversation history, runs on a schedule or on record changes | [HubSpot's Prospecting Agent](https://www.hubspot.com/products/artificial-intelligence) monitors buying signals, starts personalised outreach and drafts follow-ups and CRM updates after meetings. Customermates' assistant Mate (section below) | You want the CRM kept current from real conversations |
+| CRM operation | Reads and changes records, drafts and sends messages from the conversation history, runs on a schedule or on record changes | [HubSpot's Prospecting Agent](https://www.hubspot.com/products/artificial-intelligence) monitors buying signals and starts personalised outreach; HubSpot's AI also drafts follow-ups and CRM updates after meetings. Customermates' assistant Mate (section below) | You want the CRM kept current from real conversations |
 
 **AI SDR versus AI BDR.** Vendors use both terms loosely. An AI SDR (sales development representative) usually qualifies leads and hands a meeting-ready opportunity to a salesperson, inbound or outbound. An AI BDR (business development representative) usually opens new outbound conversations. Compare the steps a product actually performs, not its label.
 
@@ -73,17 +73,17 @@ Steps 3, 4 and 7 pay off first for most teams, because they involve a lot of typ
 
 For inbound work, partly. An inbound agent can answer a visitor at night, ask the qualifying questions and offer a meeting slot, and that is where the gain is most visible. For outbound work in relationship sales, no. An agent can research and draft much faster than a person, but it cannot judge which of fifty plausible accounts is worth a partner's time, or notice that a contact's last post makes the timing wrong.
 
-Agentforce is a good test case. Salesforce describes its SDR agent as working inbound leads within guardrails you set, answering questions from your business data and offering calendar slots. That replaces a share of first-response work. It does not replace the person who owns targeting, discovery calls and the handover.
+Agentforce is a good test case. Salesforce describes its sales agent as working inbound leads within guardrails you set, answering questions from your business data and offering calendar slots. That replaces a share of first-response work. It does not replace the person who owns targeting, discovery calls and the handover.
 
 ### What does an AI sales agent cost?
 
-It depends on the pricing model. Agentforce prices, checked on 8 October 2026 from [Salesforce's pricing page](https://www.salesforce.com/agentforce/pricing/):
+It depends on the pricing model. Agentforce prices, checked on 24 December 2026 from [Salesforce's pricing page](https://www.salesforce.com/agentforce/pricing/):
 
 | Agentforce pricing model | Price | Worked example |
 |---|---|---|
 | Flex Credits | $500 per 100,000 credits; an Agentforce action uses 20 credits (a voice action 30) | 20 credits cost $0.10, so 10,000 actions a month cost $1,000 |
 | Per conversation | $2 per conversation, for customer-facing agents | 800 inbound conversations a month cost $1,600 |
-| Sales Cloud add-on | $125 per user per month, with unmetered Agentforce use for employees | A five-person team pays $625 a month on top of its Sales Cloud licences |
+| Sales Cloud add-on | $150 per user per month, with unmetered Agentforce use for employees | A five-person team pays $750 a month on top of its Sales Cloud licences |
 
 Outbound agents add costs that never show up on the agent's price list: the lead data, sending domains and mailboxes, and the hours someone spends reviewing drafts and fixing records. Count those before comparing list prices.
 
@@ -151,11 +151,11 @@ Not in sales built on relationships. AI takes over much of the typing: research,
 </FaqItem>
 
 <FaqItem question="Can Agentforce replace my BDR team?">
-It can take over a share of inbound first response: Salesforce describes its SDR agent answering lead questions from your business data and offering meeting slots, within guardrails you set. Targeting, discovery and the handover still need a person. Run it on one lead source first and compare its qualification decisions with your team's.
+It can take over a share of inbound first response: Salesforce describes its sales agent answering lead questions from your business data and offering meeting slots, within guardrails you set. Targeting, discovery and the handover still need a person. Run it on one lead source first and compare its qualification decisions with your team's.
 </FaqItem>
 
 <FaqItem question="What does an AI sales agent cost?">
-Pricing models differ: per seat, per conversation, per action or per credit. Salesforce lists $2 per conversation or Flex Credits at $500 per 100,000, with 20 credits per Agentforce action, checked on 8 October 2026. Add the lead data, mailboxes and review time an outbound agent needs before you compare.
+Pricing models differ: per seat, per conversation, per action or per credit. Salesforce lists $2 per conversation or Flex Credits at $500 per 100,000, with 20 credits per Agentforce action, checked on 24 December 2026. Add the lead data, mailboxes and review time an outbound agent needs before you compare.
 </FaqItem>
 
 <FaqItem question="What is the difference between an AI SDR and an AI BDR?">
@@ -167,4 +167,4 @@ Advertising emails without prior express consent are an unreasonable nuisance un
 </FaqItem>
 </Faq>
 
-Vendor and legal details checked on 8 October 2026 against [Salesforce Agentforce SDR](https://www.salesforce.com/sales/ai-sales-agent/), [Agentforce pricing](https://www.salesforce.com/agentforce/pricing/), [HubSpot AI](https://www.hubspot.com/products/artificial-intelligence), [Salesloft AI agents](https://www.salesloft.com/platform/ai-agents), [Artisan Ava](https://www.artisan.co/ai-sales-agent), [11x](https://www.11x.ai/) and [§ 7 UWG](https://dejure.org/gesetze/UWG/7.html).
+Vendor and legal details checked on 24 December 2026 against [Salesforce AI sales agents](https://www.salesforce.com/sales/ai-sales-agent/), [Agentforce pricing](https://www.salesforce.com/agentforce/pricing/), [HubSpot AI](https://www.hubspot.com/products/artificial-intelligence), [Salesloft AI agents](https://www.salesloft.com/platform/ai-agents), [Artisan Ava](https://www.artisan.co/ai-sales-agent), [11x](https://www.11x.ai/) and [§ 7 UWG](https://dejure.org/gesetze/UWG/7.html).

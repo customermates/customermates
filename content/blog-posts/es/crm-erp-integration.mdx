@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Volver al blog
   by: por Benjamin Wagner
   date: 2026-01-03
-  updated: 2026-10-29
+  updated: 2026-12-24
   tags:
     - CRM
     - ERP
@@ -30,7 +30,7 @@ Una integración CRM ERP pasa un pequeño conjunto de identificadores y estados 
 
 La mayoría de los equipos pequeños debería empezar con un solo flujo en un sentido: una oportunidad ganada crea el cliente y un pedido en el ERP, y el número de pedido del ERP vuelve a la oportunidad. Constrúyelo con un conector nativo si tus dos sistemas lo tienen; si no, con la API REST y los webhooks del ERP, usando una plataforma de automatización como n8n o un pequeño servicio que ejecutes tú.
 
-Customermates, un CRM nativo de IA, publica esta guía. Customermates es solo un CRM, sin funciones de ERP y sin conector nativo de ERP; la sección sobre él más abajo muestra cómo se conecta mediante su API REST y sus webhooks. Los datos de los proveedores de ERP se comprobaron el 8 de octubre de 2026 en las páginas de los propios proveedores, enlazadas al final.
+Customermates, un CRM nativo de IA, publica esta guía. Customermates es solo un CRM, sin funciones de ERP y sin conector nativo de ERP; la sección sobre él más abajo muestra cómo se conecta mediante su API REST y sus webhooks. Los datos de los proveedores de ERP se comprobaron el 24 de diciembre de 2026 en las páginas de los propios proveedores, enlazadas al final.
 
 Para una integración fija y un cliente de IA, compara [MCP frente a la API en la misma tarea sobre un registro de cliente](/blog/mcp-vs-api). El descubrimiento de herramientas cambia cómo el cliente encuentra una operación; la autenticación y los permisos se aplican igualmente.
 
@@ -68,7 +68,7 @@ Si dos sistemas escriben el mismo campo, tienes un conflicto esperando a ocurrir
 | Integración directa por API | Un flujo estrecho y valioso entre dos API estables, y alguien del equipo escribe código | Eres responsable de la autenticación, los reintentos, los cambios de versión de la API y la monitorización |
 | Middleware o servicio de integración | Varios sistemas o mucho volumen, con un modelo de datos compartido y colas | Más piezas móviles. Demasiado pesado para mover cinco campos |
 
-Hay una quinta respuesta que buscan algunos lectores que escriben «CRM ERP todo en uno» o «un CRM puede ser parte de un ERP»: una suite. Odoo, por ejemplo, incluye una app de CRM junto a sus apps de ERP, así que la ficha de cliente es compartida y no hay nada que sincronizar. La contrapartida es que usas el CRM de la suite. Ten en cuenta que Odoo ofrece su API externa solo en el plan Custom, así que conectar cualquier sistema externo a Odoo requiere ese plan.
+Hay una quinta respuesta que buscan algunos lectores que escriben «CRM ERP todo en uno» o «un CRM puede ser parte de un ERP»: una suite. Odoo, por ejemplo, incluye una app de CRM junto a sus apps de ERP, así que la ficha de cliente es compartida y no hay nada que sincronizar. La contrapartida es que usas el CRM de la suite. Ten en cuenta que Odoo ofrece su API externa solo en el plan Custom, así que cualquier sistema externo que llame a Odoo requiere ese plan.
 
 ## Patrones de sincronización y cuándo usarlos
 
@@ -226,4 +226,4 @@ Mediante su API REST y sus webhooks, sí, usando una plataforma de automatizaci�
 </FaqItem>
 </Faq>
 
-Datos de los proveedores de ERP comprobados el 8 de octubre de 2026 en [Business Central API v2.0](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/) y [los webhooks de Business Central](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/dynamics-subscriptions) de Microsoft, la [API externa de Odoo para la versión 18](https://www.odoo.com/documentation/18.0/developer/reference/external_api.html), la [API externa para la versión 19](https://www.odoo.com/documentation/19.0/developer/reference/external_api.html) y los [precios](https://www.odoo.com/pricing-plan) de Odoo, la [documentación de la API de Lexware](https://developers.lexware.io/docs/) y la [documentación para desarrolladores de Xentral](https://developer.xentral.com/).
+Datos de los proveedores de ERP comprobados el 24 de diciembre de 2026 en [Business Central API v2.0](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/) y [los webhooks de Business Central](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/dynamics-subscriptions) de Microsoft, la [API externa de Odoo para la versión 18](https://www.odoo.com/documentation/18.0/developer/reference/external_api.html), la [API externa para la versión 19](https://www.odoo.com/documentation/19.0/developer/reference/external_api.html) y los [precios](https://www.odoo.com/pricing-plan) de Odoo, la [documentación de la API de Lexware](https://developers.lexware.io/docs/) y la [documentación para desarrolladores de Xentral](https://developer.xentral.com/).

@@ -152,14 +152,14 @@ No backward-compatibility period is promised beyond the `/api/v1` path, so treat
 
 ## How other CRMs meter API access
 
-Customermates publishes this page. The figures below come from each vendor's own documentation, checked on 8 October 2026; they change, so follow the links before you plan around them.
+Customermates publishes this page. The figures below come from each vendor's own documentation, checked on 24 December 2026; they change, so follow the links before you plan around them.
 
 | CRM | API on the free or entry plan | How usage is limited |
 |---|---|---|
 | [HubSpot](https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines) | Yes | Private apps on Free and Starter: 100 requests per 10 seconds and 250,000 per day per account; higher on Professional and Enterprise |
 | [Pipedrive](https://www.pipedrive.com/en/features/crm-api) | Every plan includes an API token | [Daily token budget](https://pipedrive.readme.io/docs/core-api-concepts-rate-limiting): 30,000 base tokens times a plan multiplier times seats |
 | [Zoho CRM](https://www.zoho.com/crm/developer/docs/api/v8/api-limits.html) | Yes, Free edition included | Credits per 24 hours: 5,000 on Free, more per user on paid editions |
-| [EspoCRM](https://docs.espocrm.com/development/api/) | Yes, including the [free self-hosted edition](https://www.espocrm.com/) | API key, HMAC or basic auth through dedicated API users whose roles set what they can do |
+| [EspoCRM](https://docs.espocrm.com/development/api/) | Yes, including the [free self-hosted edition](https://www.espocrm.com/) | API key or HMAC for dedicated API users whose roles set what they can do; OAuth 2.0 for regular and admin users since version 10.1 |
 | Customermates | Every plan, Free included, and self-hosted | Free: [[commercial.limit.free.apiRequestsPerMinute]] requests per minute and [[commercial.limit.free.apiRequestsPerDay]] per day per workspace; no published quota on paid plans; bulk routes take 100 records per request |
 
 Choose HubSpot or Zoho CRM if you want a free hosted plan with API access and your integration fits within their published call limits. Choose Pipedrive if a daily budget that grows with plan and seats suits your volume. Choose EspoCRM if you want a self-hosted open-source CRM with separate API users and their own roles. Customermates fits a small team that wants the record API, webhooks and an MCP endpoint for AI clients at the price of the CRM itself, with a Community Edition it can self-host. It does not fit if you need per-key scopes or, in Customermates Cloud, an API user that does not take a paid seat.

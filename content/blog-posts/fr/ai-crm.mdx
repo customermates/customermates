@@ -11,7 +11,7 @@ blogPost:
   backToBlog: Retour au blog
   by: par Benjamin Wagner
   date: 2026-05-02
-  updated: 2026-11-12
+  updated: 2026-12-24
   tags:
     - CRM IA
     - CRM IA native
@@ -28,7 +28,7 @@ relatedHrefs:
 
 Un CRM IA est un CRM dans lequel un modèle de langage travaille avec vos données clients : il lit les contacts, les affaires et les conversations, répond à des questions à leur sujet, modifie des enregistrements et rédige le message suivant. Les produits diffèrent moins par la présence d’IA que par ce que l’IA a le droit de faire. Dans certains, elle écrit du texte dans un panneau latéral et une personne effectue encore chaque modification. Dans un CRM IA native, l’IA utilise les mêmes actions et les mêmes droits qu’un utilisateur, et elle travaille aussi quand personne ne saisit de demande : selon un planning, ou quand un enregistrement change.
 
-Customermates, un CRM IA native, publie ce guide et apparaît dans sa propre section signalée plus bas. Les informations sur les autres éditeurs viennent de leurs propres pages, vérifiées le 8 octobre 2026.
+Customermates, un CRM IA native, publie ce guide et apparaît dans sa propre section signalée plus bas. Les informations sur les autres éditeurs viennent de leurs propres pages, vérifiées le 24 décembre 2026.
 
 <ArticleSummary title="En bref">
   <SummaryItem label="Définition">Un CRM où l’IA lit et modifie les enregistrements et les conversations, au lieu de se contenter de résumer ce qui est à l’écran.</SummaryItem>
@@ -77,7 +77,7 @@ Posez-les pendant une démonstration ou cherchez les réponses dans la documenta
 | 2. Que fait-elle sans demander ? | Une liste écrite des actions qui demandent une approbation | Les suppressions, le renommage de listes, les invitations d’équipe, les renvois de webhooks et les demandes d’assistance demandent une confirmation à chaque fois. L’envoi de messages n’en demande pas : demandez donc un brouillon quand vous voulez relire d’abord |
 | 3. Voit-elle les conversations ? | Les fils d’e-mails et de messageries sont à côté de l’affaire à laquelle ils se rapportent | À partir de Pro, la [boîte de réception unifiée](/features/unified-inbox) réunit les fils e-mail, LinkedIn, WhatsApp, Instagram et Telegram. Starter n’a pas de boîte de réception |
 | 4. Peut-elle travailler sans vous ? | Des planifications et des évènements d’enregistrement, avec des plafonds d’exécutions et de dépenses | Les routines exécutent une instruction enregistrée selon un planning ou quand un enregistrement change, avec un plafond par exécution et par heure |
-| 5. Votre propre client IA peut-il se connecter ? | Un serveur MCP ou une API complète, sous les droits de l’utilisateur | Un serveur MCP avec [[derived.mcp.tools.total]] outils, sur toutes les formules et en auto-hébergement |
+| 5. Votre propre client IA peut-il se connecter ? | Un serveur MCP ou une API complète, sous les droits de l’utilisateur | Un serveur MCP avec jusqu’à [[derived.mcp.tools.total]] outils, sur toutes les formules et en auto-hébergement |
 | 6. Qui paie le modèle ? | Une unité vérifiable à l’avance : des crédits, une option ou votre propre fournisseur d’IA | Mate utilise des crédits IA hébergés mensuels par utilisateur actif, voir les [tarifs](/pricing). Avec un client MCP, le modèle tourne chez votre propre fournisseur d’IA |
 | 7. Où vont les données, et pouvez-vous les récupérer ? | Des fournisseurs de modèles et des sous-traitants nommés, un accord de traitement des données, un export documenté | Base de données principale configurée dans la région AWS de Francfort ; la page des [sous-traitants](/subprocessors) nomme Google Cloud Vertex AI, Exa et TypeSafe AI pour les parcours de modèle, de recherche web et de classement concernés. Export en XLSX ou JSON, une liste à la fois |
 | 8. Score-t-elle les affaires ? | Si vous avez besoin de scores, demandez sur quelles données le modèle apprend | Non. Les valeurs pondérées du pipeline viennent des probabilités d’étape que vous définissez |
@@ -103,7 +103,7 @@ Si votre équipe travaille déjà dans l’un de ces CRM, activer son IA coûte 
 | Éditeur | IA | Ce que l’éditeur décrit | Facturation | Convient aux équipes qui |
 |---|---|---|---|---|
 | [Salesforce](https://www.salesforce.com/agentforce/pricing/) | Agentforce, Einstein | Des agents Agentforce pour les employés et pour le travail en contact avec les clients | Des Flex Credits par action d’agent, un prix par conversation pour les agents en contact avec les clients, ou des modules par utilisateur pour Sales, Service et Field Service avec un usage non mesuré par les employés | utilisent déjà Salesforce et ont un administrateur |
-| [HubSpot](https://www.hubspot.com/products/crm/ai-crm) | Breeze Assistant et agents Breeze | Agents Customer, Prospecting et Data ; connecteurs MCP et un connecteur pour Claude | [HubSpot Credits](https://www.hubspot.com/products/artificial-intelligence/credits) : les formules par utilisateur incluent des crédits chaque mois, et les crédits non utilisés expirent | veulent le marketing, les ventes et le service sur une seule plateforme |
+| [HubSpot](https://www.hubspot.com/products/crm/ai-crm) | Breeze Assistant et Agent Hub | Agents Customer, Prospecting et Data ; connecteurs MCP et un connecteur pour Claude | [HubSpot Credits](https://www.hubspot.com/products/artificial-intelligence/credits) : les formules payantes incluent des crédits chaque mois, et les crédits non utilisés expirent | veulent le marketing, les ventes et le service sur une seule plateforme |
 | [Pipedrive](https://support.pipedrive.com/en/article/pipedrive-ai) | Pipedrive AI | Un Sales Assistant en bêta qui répond aux questions sur vos données et crée des notes ; rédaction d’e-mails par IA, résumés et réponses suggérées | Lié à la formule ; les fonctions d’e-mail IA demandent Premium ou supérieur | font tourner un processus de vente centré sur le pipeline |
 | [Zoho CRM](https://www.zoho.com/crm/zia/) | Zia | Des prédictions dont le scoring de leads et l’attrition, des prévisions par IA, la détection d’anomalies, l’enrichissement de données et des agents IA | Dépend de l’édition de Zoho CRM | utilisent déjà d’autres applications Zoho |
 | [Microsoft Dynamics 365 Sales](https://learn.microsoft.com/en-us/dynamics365/sales/copilot-overview) | Copilot, et l’agent Sales dans Microsoft 365 Copilot | Résumés d’enregistrements, préparation de réunions, aide à la rédaction d’e-mails et actualités des comptes | Décrit dans le guide de licences Dynamics 365 de Microsoft | passent leur journée dans Microsoft 365 |
@@ -206,4 +206,4 @@ Cela dépend de l’endroit où le modèle s’exécute et de qui traite les don
 </FaqItem>
 </Faq>
 
-Informations sur les éditeurs vérifiées le 8 octobre 2026 sur les [tarifs de Salesforce Agentforce](https://www.salesforce.com/agentforce/pricing/), la [page CRM IA de HubSpot](https://www.hubspot.com/products/crm/ai-crm), [HubSpot Credits](https://www.hubspot.com/products/artificial-intelligence/credits), [Pipedrive AI](https://support.pipedrive.com/en/article/pipedrive-ai), [Zia de Zoho CRM](https://www.zoho.com/crm/zia/), [Copilot dans Dynamics 365 Sales](https://learn.microsoft.com/en-us/dynamics365/sales/copilot-overview) et les [tarifs d’Attio](https://attio.com/pricing) (de nouveau le 12 novembre 2026).
+Informations sur les éditeurs vérifiées le 24 décembre 2026 sur les [tarifs de Salesforce Agentforce](https://www.salesforce.com/agentforce/pricing/), la [page CRM IA de HubSpot](https://www.hubspot.com/products/crm/ai-crm), [HubSpot Credits](https://www.hubspot.com/products/artificial-intelligence/credits), [Pipedrive AI](https://support.pipedrive.com/en/article/pipedrive-ai), [Zia de Zoho CRM](https://www.zoho.com/crm/zia/), [Copilot dans Dynamics 365 Sales](https://learn.microsoft.com/en-us/dynamics365/sales/copilot-overview) et les [tarifs d’Attio](https://attio.com/pricing).

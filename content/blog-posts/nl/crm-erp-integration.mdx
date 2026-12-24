@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Terug naar de blog
   by: door Benjamin Wagner
   date: 2026-01-03
-  updated: 2026-10-29
+  updated: 2026-12-24
   tags:
     - CRM
     - ERP
@@ -30,7 +30,7 @@ Een CRM ERP koppeling geeft een kleine set identifiers en statussen door tussen 
 
 De meeste kleine teams starten het best met één eenrichtingsflow: een gewonnen deal maakt de klant en een order aan in de ERP, en het ordernummer uit de ERP komt terug bij de deal. Bouw dat via een native connector als je twee systemen er een hebben, en anders via de REST API en webhooks van de ERP, met een automatiseringsplatform zoals n8n of een kleine service die je zelf draait.
 
-Customermates, een AI-native CRM, publiceert deze gids. Customermates is alleen een CRM, zonder ERP-functies en zonder native ERP-connector; het onderdeel hieronder laat zien hoe het koppelt via zijn REST API en webhooks. Gegevens van ERP-aanbieders zijn gecontroleerd op 8 oktober 2026 op de eigen pagina's van de aanbieders, aan het eind gelinkt.
+Customermates, een AI-native CRM, publiceert deze gids. Customermates is alleen een CRM, zonder ERP-functies en zonder native ERP-connector; het onderdeel hieronder laat zien hoe het koppelt via zijn REST API en webhooks. Gegevens van ERP-aanbieders zijn gecontroleerd op 24 december 2026 op de eigen pagina's van de aanbieders, aan het eind gelinkt.
 
 Bouw je een vaste integratie én gebruik je een AI-client? Vergelijk dan [MCP en API bij dezelfde taak met een klantrecord](/blog/mcp-vs-api). Tool discovery verandert hoe de client een operatie vindt; authenticatie en rechten blijven gelden.
 
@@ -68,7 +68,7 @@ Schrijven twee systemen hetzelfde veld, dan heb je een conflict dat zijn moment 
 | Directe API-integratie | Eén smalle, waardevolle flow tussen twee stabiele API's, en iemand in het team schrijft code | Authenticatie, nieuwe pogingen, wijzigingen in API-versies en monitoring zijn van jou |
 | Middleware of integratieservice | Meerdere systemen of groot volume, met een gedeeld datamodel en wachtrijen | Meer bewegende delen. Te zwaar om vijf velden te verplaatsen |
 
-Er is nog een vijfde antwoord, voor wie zoekt op "crm erp totaaloplossing" of vraagt of een CRM onderdeel kan zijn van een ERP: één suite. Odoo levert bijvoorbeeld een CRM-app naast zijn ERP-apps, dus het klantrecord wordt gedeeld en er valt niets te synchroniseren. De keerzijde is dat je de CRM van de suite gebruikt. Let op: Odoo stelt zijn externe API alleen beschikbaar bij het Custom-abonnement, dus een extern systeem aan Odoo koppelen vraagt om dat abonnement.
+Er is nog een vijfde antwoord, voor wie zoekt op "crm erp totaaloplossing" of vraagt of een CRM onderdeel kan zijn van een ERP: één suite. Odoo levert bijvoorbeeld een CRM-app naast zijn ERP-apps, dus het klantrecord wordt gedeeld en er valt niets te synchroniseren. De keerzijde is dat je de CRM van de suite gebruikt. Let op: Odoo stelt zijn externe API alleen beschikbaar bij het Custom-abonnement, dus een extern systeem dat Odoo aanroept vraagt om dat abonnement.
 
 ## Synchronisatiepatronen en wanneer je ze gebruikt
 
@@ -226,4 +226,4 @@ Via de REST API en webhooks wel, met een automatiseringsplatform of service die 
 </FaqItem>
 </Faq>
 
-Details van ERP-aanbieders gecontroleerd op 8 oktober 2026 bij de [Business Central API v2.0](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/) en de [Business Central-webhooks](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/dynamics-subscriptions) van Microsoft, bij de [externe API voor versie 18](https://www.odoo.com/documentation/18.0/developer/reference/external_api.html), de [externe API voor versie 19](https://www.odoo.com/documentation/19.0/developer/reference/external_api.html) en de [prijzen](https://www.odoo.com/pricing-plan) van Odoo, de [Lexware API-documentatie](https://developers.lexware.io/docs/) en de [ontwikkelaarsdocumentatie van Xentral](https://developer.xentral.com/).
+Details van ERP-aanbieders gecontroleerd op 24 december 2026 bij de [Business Central API v2.0](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/) en de [Business Central-webhooks](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/dynamics-subscriptions) van Microsoft, bij de [externe API voor versie 18](https://www.odoo.com/documentation/18.0/developer/reference/external_api.html), de [externe API voor versie 19](https://www.odoo.com/documentation/19.0/developer/reference/external_api.html) en de [prijzen](https://www.odoo.com/pricing-plan) van Odoo, de [Lexware API-documentatie](https://developers.lexware.io/docs/) en de [ontwikkelaarsdocumentatie van Xentral](https://developer.xentral.com/).

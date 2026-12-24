@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Terug naar blog
   by: door Benjamin Wagner
   date: 2026-04-27
-  updated: 2026-11-12
+  updated: 2026-12-24
   tags:
     - Aanpasbaar CRM
     - CRM op maat
@@ -35,7 +35,7 @@ Customermates publiceert dit artikel en is een van de producten die erin worden 
 
 <ArticleSummary title="In het kort">
   <SummaryItem label="Aanpasbaar versus maatwerk">Aanpasbaar betekent dat je een af product configureert. Maatwerk betekent dat je het systeem zelf bouwt en onderhoudt, met code of een no-code platform.</SummaryItem>
-  <SummaryItem label="Waar de grens ligt">Aangepaste velden zijn standaard. Custom objects (nieuwe recordtypen) zijn waar leveranciers per abonnement verschillen: HubSpot vraagt een Enterprise-abonnement, Zoho CRM bevat custom modules in elke betaalde editie, met een limiet per editie.</SummaryItem>
+  <SummaryItem label="Waar de grens ligt">Aangepaste velden zijn standaard. Custom objects (nieuwe recordtypen) zijn waar leveranciers per abonnement verschillen: HubSpot vraagt een Enterprise-hub, of Professional bij zijn abonnementen in euro; Zoho CRM bevat custom modules in elke betaalde editie, met een limiet per editie.</SummaryItem>
   <SummaryItem label="Customermates">Begint zonder lijsten: je maakt je eigen lijsten, met vrij hernoemen, 16 veldtypen, relaties, berekende velden, je eigen fases met gewichten, opgeslagen weergaven die je kunt delen, REST, webhooks en MCP.</SummaryItem>
   <SummaryItem label="Zelf bouwen">Loont als je records niet op contactpersonen, bedrijven en deals passen. Anders neem je authenticatie, rechten, e-mailsynchronisatie en import op je voor weinig winst.</SummaryItem>
 </ArticleSummary>
@@ -63,15 +63,15 @@ Custom objects zijn de duidelijkste scheidslijn tussen abonnementen. Dit zijn de
 
 | Product | Custom objects | Bron |
 |---|---|---|
-| HubSpot | Beschikbaar met Enterprise-abonnementen (Sales Hub, Marketing Hub, Service Hub en andere Enterprise-hubs) | [HubSpot-kennisbank](https://knowledge.hubspot.com/object-settings/create-custom-objects) |
+| HubSpot | Beschikbaar met Enterprise-abonnementen (Sales Hub, Marketing Hub, Service Hub en andere Enterprise-hubs); op de prijspagina in euro vanaf Professional | [HubSpot-kennisbank](https://knowledge.hubspot.com/object-settings/create-custom-objects) |
 | Zoho CRM | Custom modules in elke betaalde editie: 10 bij Standard, 25 bij Professional, 200 bij Enterprise, 500 bij Ultimate; geen bij Free | [Zoho CRM-vergelijking van edities](https://www.zoho.com/crm/complete-feature-list.html) |
-| Attio | Free tot 3, Plus tot 5, Pro tot 12 (tot 20 met een betaalde add-on), Ultra (voorheen Enterprise) onbeperkt | [Attio-prijzen](https://attio.com/pricing) |
+| Attio | Geen bij Free en Plus; Pro tot 12 objecten, standaardobjecten meegeteld (tot 20 met een betaalde add-on); Ultra (voorheen Enterprise) onbeperkt | [Attio-prijzen](https://attio.com/pricing) |
 | Twenty | Onbeperkt bij Pro, Organization en Enterprise; de open-sourcekern kun je zelf hosten | [Twenty-prijzen](https://twenty.com/pricing) |
 | EspoCRM | Entity Manager maakt eigen entiteiten, velden en relaties; open source | [EspoCRM-functies](https://www.espocrm.com/features/) |
-| Pipedrive | De aangehaalde helppagina behandelt aangepaste velden bij leads, deals, personen, organisaties, producten en projecten; het aantal velden hangt van het abonnement af | [Pipedrive-support](https://support.pipedrive.com/en/article/custom-fields) |
+| Pipedrive | De aangehaalde helppagina behandelt aangepaste velden bij leads, deals, personen, organisaties, activiteiten, producten en projecten; het aantal velden hangt van het abonnement af | [Pipedrive-support](https://support.pipedrive.com/en/article/custom-fields) |
 | Customermates | Je eigen lijsten met velden, relaties en berekende velden; een nieuwe werkruimte begint zonder lijsten | [Datamodel van Customermates](/docs/concepts) |
 
-Leveranciersgegevens gecontroleerd op 8 oktober 2026 bij de gelinkte officiële pagina's, Zoho CRM nog eens op 28 oktober 2026, Attio op 12 november 2026. Abonnementen veranderen, dus bevestig het niveau dat je nodig hebt op de site van de leverancier voordat je koopt.
+Leveranciersgegevens gecontroleerd op 24 december 2026 bij de gelinkte officiële pagina's. Abonnementen veranderen, dus bevestig het niveau dat je nodig hebt op de site van de leverancier voordat je koopt.
 
 Heb je een record "Pand" nodig dat aan meerdere eigenaren en huurders is gekoppeld, of een record "Contract" met een eigen levenscyclus, kies dan een product dat custom objects bevat in het abonnement dat je kunt betalen. Bestaat je bedrijf uit mensen, bedrijven, kansen en de diensten die je verkoopt, dan zijn custom objects meestal een abonnementsupgrade die je niet nodig hebt.
 
@@ -187,11 +187,11 @@ Dat hangt van de specificatie af, dus wees op je hoede voor elk vast bedrag. Tel
 </FaqItem>
 
 <FaqItem question="Kan ik een CRM in Excel bouwen?">
-Voor één persoon en een paar honderd contacten wel. Het loopt vast als meerdere mensen tegelijk bewerken, als je koppelingen tussen klanten en projecten nodig hebt of als gesprekken naast het record moeten staan. Onze [gids over een Excel-CRM-sjabloon](/blog/excel-crm-template) toont een werkbare indeling en wanneer je moet doorstappen. Customermates importeert Excel-werkmappen, één lijst tegelijk.
+Voor één persoon en een paar honderd contacten wel. Het wordt lastig als meerdere mensen aan dezelfde deals werken, als je koppelingen tussen klanten en projecten nodig hebt of als gesprekken naast het record moeten staan. Onze [gids over een Excel-CRM-sjabloon](/blog/excel-crm-template) toont een werkbare indeling en wanneer je moet doorstappen. Customermates importeert Excel-werkmappen, één lijst tegelijk.
 </FaqItem>
 
 <FaqItem question="Welk CRM biedt het flexibelste datamodel voor custom objects?">
-Van de hier gecontroleerde producten bevat Twenty onbeperkt custom objects in de abonnementen Pro, Organization en Enterprise, staat Attio er tot 12 toe op Pro en onbeperkt op Ultra (voorheen Enterprise), maakt EspoCRM eigen entiteiten in zijn Entity Manager, reserveert HubSpot custom objects voor Enterprise-niveaus en staat Zoho CRM tussen 10 en 500 custom modules toe, afhankelijk van de betaalde editie. In Customermates voeg je in Datamodel je eigen lijsten met velden en relaties toe.
+Van de hier gecontroleerde producten bevat Twenty onbeperkt custom objects in de abonnementen Pro, Organization en Enterprise, staat Attio er tot 12 toe op Pro, standaardobjecten meegeteld, en onbeperkt op Ultra (voorheen Enterprise), maakt EspoCRM eigen entiteiten in zijn Entity Manager, reserveert HubSpot custom objects voor zijn Enterprise-hubs en vermeldt HubSpot ze bij de abonnementen in euro vanaf Professional, en staat Zoho CRM tussen 10 en 500 custom modules toe, afhankelijk van de betaalde editie. In Customermates voeg je in Datamodel je eigen lijsten met velden en relaties toe.
 </FaqItem>
 
 <FaqItem question="Kan ik mijn CRM-gegevens op mijn eigen server houden?">

@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Wróć do bloga
   by: autor Benjamin Wagner
   date: 2026-04-27
-  updated: 2026-11-12
+  updated: 2026-12-24
   tags:
     - Konfigurowalny CRM
     - CRM na zamówienie
@@ -35,7 +35,7 @@ Ten artykuł publikuje Customermates i jest jednym z opisywanych w nim produktó
 
 <ArticleSummary title="W skrócie">
   <SummaryItem label="Konfigurowalny a własny">Konfigurowalny znaczy, że konfigurujesz gotowy produkt. Własny (na zamówienie) znaczy, że sam budujesz i utrzymujesz system, kodem lub na platformie no-code.</SummaryItem>
-  <SummaryItem label="Gdzie biegnie granica">Pola własne to standard. Obiekty własne (nowe typy rekordów) to miejsce, w którym dostawcy rozdzielają plany: HubSpot wymaga subskrypcji Enterprise, Zoho CRM zawiera moduły własne w każdej płatnej edycji, z limitem na edycję.</SummaryItem>
+  <SummaryItem label="Gdzie biegnie granica">Pola własne to standard. Obiekty własne (nowe typy rekordów) to miejsce, w którym dostawcy rozdzielają plany: HubSpot wymaga huba Enterprise, a w planach w euro wystarcza Professional; Zoho CRM zawiera moduły własne w każdej płatnej edycji, z limitem na edycję.</SummaryItem>
   <SummaryItem label="Customermates">Zaczyna bez list: tworzysz własne, ze swobodną zmianą nazw, 16 typami pól, relacjami, polami obliczanymi, własnymi etapami z wagami, zapisanymi widokami, które możesz udostępniać, oraz REST, webhookami i MCP.</SummaryItem>
   <SummaryItem label="Zbuduj własny">Warto, gdy Twoje rekordy nie mieszczą się w kontaktach, firmach i szansach sprzedaży. W przeciwnym razie bierzesz na siebie uwierzytelnianie, uprawnienia, synchronizację poczty i import za niewielki zysk.</SummaryItem>
 </ArticleSummary>
@@ -63,15 +63,15 @@ Obiekty własne to najwyraźniejsza linia podziału między planami. Oto własne
 
 | Produkt | Obiekty własne | Źródło |
 |---|---|---|
-| HubSpot | Dostępne w subskrypcjach Enterprise (Sales Hub, Marketing Hub, Service Hub i inne huby Enterprise) | [Baza wiedzy HubSpot](https://knowledge.hubspot.com/object-settings/create-custom-objects) |
+| HubSpot | Dostępne w subskrypcjach Enterprise (Sales Hub, Marketing Hub, Service Hub i inne huby Enterprise); na stronie z cennikiem w euro od Professional | [Baza wiedzy HubSpot](https://knowledge.hubspot.com/object-settings/create-custom-objects) |
 | Zoho CRM | Moduły własne w każdej płatnej edycji: 10 w Standard, 25 w Professional, 200 w Enterprise, 500 w Ultimate; brak w Free | [Porównanie edycji Zoho CRM](https://www.zoho.com/crm/complete-feature-list.html) |
-| Attio | Free do 3, Plus do 5, Pro do 12 (do 20 z płatnym dodatkiem), Ultra (dawniej Enterprise) bez limitu | [Cennik Attio](https://attio.com/pricing) |
+| Attio | Brak w Free i Plus; Pro do 12 obiektów łącznie ze standardowymi (do 20 z płatnym dodatkiem); Ultra (dawniej Enterprise) bez limitu | [Cennik Attio](https://attio.com/pricing) |
 | Twenty | Bez limitu w Pro, Organization i Enterprise; otwartoźródłowy rdzeń można hostować samodzielnie | [Cennik Twenty](https://twenty.com/pricing) |
 | EspoCRM | Entity Manager tworzy encje własne, pola i relacje; otwarty kod | [Funkcje EspoCRM](https://www.espocrm.com/features/) |
-| Pipedrive | Przywołana strona pomocy dotyczy pól własnych w leadach, szansach sprzedaży, osobach, organizacjach, produktach i projektach; liczba pól zależy od planu | [Wsparcie Pipedrive](https://support.pipedrive.com/en/article/custom-fields) |
+| Pipedrive | Przywołana strona pomocy dotyczy pól własnych w leadach, szansach sprzedaży, osobach, organizacjach, aktywnościach, produktach i projektach; liczba pól zależy od planu | [Wsparcie Pipedrive](https://support.pipedrive.com/en/article/custom-fields) |
 | Customermates | Własne listy z polami, relacjami i polami obliczanymi; nowa przestrzeń robocza zaczyna bez list | [Model danych Customermates](/docs/concepts) |
 
-Dane dostawców sprawdzono 8 października 2026 w podlinkowanych oficjalnych stronach, Zoho CRM ponownie 28 października 2026, Attio 12 listopada 2026. Plany się zmieniają, więc przed zakupem potwierdź potrzebny poziom na stronie dostawcy.
+Dane dostawców sprawdzono 24 grudnia 2026 na podlinkowanych oficjalnych stronach. Plany się zmieniają, więc przed zakupem potwierdź potrzebny poziom na stronie dostawcy.
 
 Jeśli potrzebujesz rekordu „Nieruchomość”, który łączy się z kilkoma właścicielami i najemcami, albo rekordu „Umowa” z własnym cyklem życia, wybierz produkt, który obejmuje obiekty własne w planie, na jaki Cię stać. Jeśli Twoja firma to ludzie, firmy, okazje sprzedaży i usługi, które sprzedajesz, obiekty własne to zwykle podwyżka planu, której nie potrzebujesz.
 
@@ -219,11 +219,11 @@ To zależy od specyfikacji, więc uważaj na każdą stałą kwotę. Licz utrzym
 </FaqItem>
 
 <FaqItem question="Czy mogę zbudować CRM w Excelu?">
-Dla jednej osoby i kilkuset kontaktów tak. Rozpada się, gdy edytuje kilka osób naraz, gdy potrzebujesz powiązań między klientami i projektami albo gdy rozmowy powinny leżeć przy rekordzie. Nasz [przewodnik po szablonie CRM w Excelu](/blog/excel-crm-template) pokazuje działający układ i moment, w którym warto przejść dalej. Customermates importuje skoroszyty Excela, po jednej liście naraz.
+Dla jednej osoby i kilkuset kontaktów tak. Robi się trudno, gdy kilka osób pracuje nad tymi samymi szansami sprzedaży, gdy potrzebujesz powiązań między klientami i projektami albo gdy rozmowy powinny leżeć przy rekordzie. Nasz [przewodnik po szablonie CRM w Excelu](/blog/excel-crm-template) pokazuje działający układ i moment, w którym warto przejść dalej. Customermates importuje skoroszyty Excela, po jednej liście naraz.
 </FaqItem>
 
 <FaqItem question="Który CRM oferuje najbardziej elastyczny model danych dla obiektów własnych?">
-Wśród sprawdzonych tu produktów Twenty zawiera nieograniczone obiekty własne w planach Pro, Organization i Enterprise, Attio dopuszcza do 12 w Pro i bez limitu w Ultra (dawniej Enterprise), EspoCRM tworzy encje własne w Entity Managerze, HubSpot zarezerwował obiekty własne dla poziomów Enterprise, a Zoho CRM pozwala na od 10 do 500 modułów własnych w zależności od płatnej edycji. W Customermates dodajesz własne listy z polami i relacjami w Model danych.
+Wśród sprawdzonych tu produktów Twenty zawiera nieograniczone obiekty własne w planach Pro, Organization i Enterprise, Attio dopuszcza do 12 w Pro, łącznie ze standardowymi, i bez limitu w Ultra (dawniej Enterprise), EspoCRM tworzy encje własne w Entity Managerze, HubSpot zarezerwował obiekty własne dla swoich hubów Enterprise i wymienia je w planach w euro od Professional, a Zoho CRM pozwala na od 10 do 500 modułów własnych w zależności od płatnej edycji. W Customermates dodajesz własne listy z polami i relacjami w Model danych.
 </FaqItem>
 
 <FaqItem question="Czy mogę trzymać dane CRM na własnym serwerze?">
