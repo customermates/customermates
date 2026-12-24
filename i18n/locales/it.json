@@ -66,9 +66,9 @@
       "removedAt": "Rimosso dallo spazio di lavoro",
       "restore": "Ripristinato",
       "timezone": "Fuso orario",
-      "triggerEvents": "Eventi di attivazione",
-      "triggerFilters": "Filtri di attivazione",
-      "triggerKind": "Attivazione",
+      "triggerEvents": "Eventi del trigger",
+      "triggerFilters": "Filtri del trigger",
+      "triggerKind": "Trigger",
       "versions": "Versioni dei documenti",
       "visibility": "Visibilità"
     },
@@ -716,7 +716,7 @@
           "data": {
             "create-routine": {
               "label": "Crea un’automazione",
-              "prompt": "Usa la mia base di conoscenza e le automazioni esistenti per capire cosa automatizzare. Chiedimi chiarimenti solo se attivazione o azione non sono chiare, poi creala."
+              "prompt": "Usa la mia base di conoscenza e le automazioni esistenti per capire cosa automatizzare. Chiedimi chiarimenti solo se il trigger o l’azione non sono chiari, poi creala."
             },
             "routine-health": {
               "label": "Controlla le mie automazioni",
@@ -730,7 +730,7 @@
           "empty": {
             "first-routine": {
               "label": "Crea la mia prima automazione",
-              "prompt": "Usa la mia base di conoscenza e lo spazio di lavoro per proporre una prima automazione utile. Chiedimi chiarimenti solo se attivazione o azione non sono chiare, poi creala."
+              "prompt": "Usa la mia base di conoscenza e lo spazio di lavoro per proporre una prima automazione utile. Chiedimi chiarimenti solo se il trigger o l’azione non sono chiari, poi creala."
             },
             "routine-ideas": {
               "label": "Suggerisci automazioni utili",
@@ -738,7 +738,7 @@
             },
             "routines-tour": {
               "label": "Scopri come funzionano",
-              "prompt": "Guidami nella pagina Automazioni e spiega pianificazioni, eventi di attivazione, test, crediti e cronologia delle esecuzioni. Non apportare modifiche."
+              "prompt": "Guidami nella pagina Automazioni e spiega pianificazioni, trigger basati su eventi, test, crediti e cronologia delle esecuzioni. Non apportare modifiche."
             }
           }
         },
@@ -2547,7 +2547,7 @@
       "time": "Ora",
       "triggerEvents": "Eventi",
       "triggerFilters": "Filtri sui record",
-      "triggerKind": "Attivazione",
+      "triggerKind": "Trigger",
       "unavailableSelection": "Selezione non disponibile",
       "url": "URL"
     },
@@ -2692,7 +2692,7 @@
         "totalQuantity": "Quantità di servizi",
         "totalValue": "Valore della trattativa",
         "trialEnd": "Fine prova",
-        "trigger": "Attivazione",
+        "trigger": "Trigger",
         "type": "Tipo",
         "updatedAt": "Aggiornato il",
         "url": "URL",
@@ -6299,11 +6299,11 @@
         "instructionsLabel": "Modi per attivare questa automazione"
       },
       "schedule": {
-        "activateFirst": "Attiva e salva l’automazione prima di usare Testa l’attivazione.",
+        "activateFirst": "Attiva e salva l’automazione prima di usare Testa il trigger.",
         "description": "Verrà eseguita con questa pianificazione:",
-        "ownerOnly": "Solo il proprietario dell’automazione può usare Testa l’attivazione. La pianificazione viene comunque eseguita automaticamente mentre l’automazione è attiva.",
-        "saveFirst": "Salva queste modifiche prima di usare Testa l’attivazione.",
-        "testNow": "Usa Testa l’attivazione per avviare subito un’esecuzione oppure attendi il prossimo orario pianificato."
+        "ownerOnly": "Solo il proprietario dell’automazione può usare Testa il trigger. La pianificazione viene comunque eseguita automaticamente mentre l’automazione è attiva.",
+        "saveFirst": "Salva queste modifiche prima di usare Testa il trigger.",
+        "testNow": "Usa Testa il trigger per avviare subito un’esecuzione oppure attendi il prossimo orario pianificato."
       },
       "title": "Nessuna esecuzione"
     },
@@ -6323,14 +6323,14 @@
     "runsLoadErrorDescription": "Non è stato possibile caricare la cronologia delle esecuzioni. Riprova.",
     "runsLoadErrorTitle": "Impossibile caricare le esecuzioni",
     "runStarting": "Questa esecuzione sta iniziando. La trascrizione apparirà a breve.",
-    "testTrigger": "Testa l’attivazione",
+    "testTrigger": "Testa il trigger",
     "testTriggerEnableFirst": "Attiva questa automazione prima di testarla.",
     "testTriggerEventUnavailable": "I trigger basati su eventi richiedono dati reali. Genera un evento corrispondente nello spazio di lavoro per testare questa automazione.",
     "testTriggerSaveFirst": "Salva le modifiche prima di testare questa automazione.",
     "testTriggerStarted": "Esecuzione di prova avviata.",
     "testTriggerWarning": "Esegui subito questa automazione. Utilizza i tuoi crediti IA e può svolgere le azioni indicate nelle istruzioni.",
     "transcriptOwnerOnly": "Solo {owner}, che ha eseguito questa automazione, può aprire la trascrizione completa.",
-    "trigger": "Attivatore",
+    "trigger": "Trigger",
     "triggerChangedFields": "Campi modificati",
     "triggerChangedFieldsMore": "e altri",
     "triggerRecord": "Record",
