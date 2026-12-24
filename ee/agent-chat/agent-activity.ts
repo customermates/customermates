@@ -2,7 +2,7 @@ import { z } from "zod";
 import { AgentActivityContextSchema, agentToolInputContext } from "./agent-activity-context";
 import { SurfaceKeySchema, ViewKeySchema } from "@/core/data-view/data-view-identity.schema";
 import { dataViewNavigationHref } from "@/core/data-view/data-view-links";
-import { jsonObjectOrEmpty } from "@/core/utils/json-object";
+import { isJsonObject, jsonObjectOrEmpty } from "@/core/utils/json-object";
 
 import { isApprovalFreeActionCall, readOnlyActionsForTool } from "./gated-tools";
 import { recordToolRisk } from "./record-tool-risk";
@@ -174,9 +174,8 @@ export type AgentActivityConsequence = z.infer<typeof AgentActivityConsequenceSc
 
 export const AgentActivityDescriptorSchema = z.preprocess(
   (value) => {
-    if (!value || typeof value !== "object" || Array.isArray(value)) return value;
-    const descriptor = value as Record<string, unknown>;
-    return descriptor.kind === "interface.configure" ? { ...descriptor, kind: "interface.interact" } : value;
+    if (!isJsonObject(value)) return value;
+    return value.kind === "interface.configure" ? { ...value, kind: "interface.interact" } : value;
   },
   z
     .object({
@@ -236,8 +235,7 @@ function safeStringList(value: unknown, maxItems = 3) {
   const values = value
     .flatMap((item) => {
       if (typeof item === "string") return [item];
-      if (!item || typeof item !== "object" || Array.isArray(item)) return [];
-      const attendee = item as Record<string, unknown>;
+      const attendee = jsonObjectOrEmpty(item);
       const label = attendee.display_name ?? attendee.identifier;
       return typeof label === "string" ? [label] : [];
     })

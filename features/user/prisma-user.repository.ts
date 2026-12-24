@@ -45,6 +45,7 @@ import { Transaction } from "@/core/decorators/transaction.decorator";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operators";
 import { DAY_MS } from "@/core/utils/date";
+import { jsonObject } from "@/core/utils/json-object";
 import { memberNameOrEmail } from "@/core/utils/member-name";
 import { AUTOMATION_DISABLED_REASON_PLAN_PAUSED } from "@/features/automation-rules/automation-disabled-reason";
 import { seatChange } from "@/features/billing-usage/billing-usage-changes";
@@ -786,10 +787,7 @@ export class PrismaUserRepo
   @BypassTenantGuard
   async findAccountLegalVersionsUnscoped(authUserId: string): Promise<Partial<LegalDocumentVersions> | null> {
     const login = await this.prisma.authUser.findUnique({ where: { id: authUserId }, select: { legalVersions: true } });
-    const versions = login?.legalVersions;
-    return versions && typeof versions === "object" && !Array.isArray(versions)
-      ? (versions as Partial<LegalDocumentVersions>)
-      : null;
+    return jsonObject(login?.legalVersions) as Partial<LegalDocumentVersions> | null;
   }
 
   @BypassTenantGuard

@@ -422,10 +422,8 @@ function providerSafeSchema<TSchema extends z.ZodType>(inputSchema: TSchema) {
 }
 
 async function completedConfigurationOutcome(outcome: McpToolExecutionResult): Promise<McpToolExecutionResult> {
-  const result = outcome.ok ? outcome.structuredContent?.result : null;
-  if (!result || typeof result !== "object" || Array.isArray(result)) return outcome;
-  const operation = result as Record<string, unknown>;
-  if (operation.status !== "pending" || typeof operation.operationId !== "string") return outcome;
+  const operation = outcome.ok ? jsonObject(outcome.structuredContent?.result) : null;
+  if (operation?.status !== "pending" || typeof operation.operationId !== "string") return outcome;
   for (let attempt = 0; attempt < 5; attempt += 1) {
     const read = await getGetRecordOperationInteractor().invoke({
       operationId: operation.operationId,

@@ -120,8 +120,7 @@ function missingMapInput(code: string, input: string): string | null {
     const index = Number(match[1]);
     const key = match[2];
     const record = data[index];
-    if (key && record && typeof record === "object" && !Array.isArray(record) && !(key in record))
-      return `data[${index}].${key}`;
+    if (key && isJsonObject(record) && !(key in record)) return `data[${index}].${key}`;
   }
   return null;
 }

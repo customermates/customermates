@@ -8,6 +8,7 @@ import { TenantRepository } from "@/core/base/tenant-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { MINUTE_MS } from "@/core/utils/date";
+import { jsonObjectOrEmpty } from "@/core/utils/json-object";
 import { memberName } from "@/core/utils/member-name";
 
 import type { StoredBrandLogo } from "@/features/workspace-brand/workspace-brand.repo";
@@ -178,9 +179,7 @@ const bookingSelect = {
 type BookingRecord = Prisma.BookingGetPayload<{ select: typeof bookingSelect }>;
 
 function storedAnswers(value: unknown): Record<string, string> {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
-
-  return Object.fromEntries(Object.entries(value).map(([key, answer]) => [key, String(answer)]));
+  return Object.fromEntries(Object.entries(jsonObjectOrEmpty(value)).map(([key, answer]) => [key, String(answer)]));
 }
 
 function toBooking({ host, link, company, answers, ...booking }: BookingRecord): BookingRow {
