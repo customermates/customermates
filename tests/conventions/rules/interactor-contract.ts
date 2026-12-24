@@ -6,7 +6,7 @@ import { lineOf, type Finding } from "./finding";
 type InteractorClass = ts.ClassDeclaration & { name: ts.Identifier };
 type MayBeThrown = (thrown: ts.Expression) => boolean;
 
-function decoratorNames(node: ts.HasDecorators): string[] {
+export function decoratorNames(node: ts.HasDecorators): string[] {
   return (ts.getDecorators(node) ?? []).flatMap(({ expression }) => {
     const name = ts.isCallExpression(expression) ? expression.expression : expression;
     return ts.isIdentifier(name) ? [name.text] : [];
