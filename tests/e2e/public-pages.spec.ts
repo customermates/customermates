@@ -4,6 +4,7 @@ import { DEMO_READY_MESSAGE } from "@/core/marketing/demo-ready-message";
 
 import { publicPath, publicUrlPattern } from "./app-paths";
 import { expect, test } from "./fixtures";
+import { unclearKeyboardMarks } from "./layout-checks";
 import { anonymous } from "./view-sharing-helpers";
 import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
 
@@ -254,6 +255,14 @@ function isFormerThirdPartyHost(url: string) {
   return FORMER_THIRD_PARTY_HOSTS.some((host) => hostname === host || hostname.endsWith(`.${host}`));
 }
 
+const KEYBOARD_PAGES = [
+  "/",
+  "/compare/attio-alternative",
+  "/templates",
+  "/docs/mcp",
+  "/docs/openapi/getUserProfile",
+];
+
 test.describe("short facts under the buttons of a page", () => {
   test.skip(e2eAppMode() === "self-hosted", "A self-hosted root opens the sign-in page instead of the home page");
 
@@ -276,6 +285,33 @@ test.describe("short facts under the buttons of a page", () => {
             .map((item) => item.textContent),
         );
         expect(dotted, path).toEqual([]);
+      }
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+});
+
+test.describe("public pages with the keyboard", () => {
+  test.skip(e2eAppMode() === "self-hosted", "A self-hosted root opens the sign-in page instead of the home page");
+
+  test("every control shows one whole mark, below the header and inside the window, down the page and back up", async ({
+    browser,
+  }, testInfo) => {
+    test.setTimeout(300_000);
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      for (const width of testInfo.project.use.isMobile ? [390] : [390, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        for (const path of KEYBOARD_PAGES) {
+          await page.goto(publicPath(path));
+          await expectHydrated(page.getByRole("button").first());
+          const { reached, unclear } = await unclearKeyboardMarks(page.locator("body"));
+          expect.soft(reached, `${path} at ${width}`).toBeGreaterThan(10);
+          expect.soft(unclear, `${path} at ${width}`).toEqual([]);
+        }
       }
       expect(visitor.errors).toEqual([]);
     } finally {

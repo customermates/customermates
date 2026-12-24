@@ -177,7 +177,7 @@ export async function smallTargets(scope: Locator): Promise<{ measured: number; 
 }
 
 const TAKES_THE_KEYBOARD =
-  "a[href], button, input, select, textarea, [contenteditable=true], [tabindex]:not([tabindex='-1'])";
+  "a[href], button, summary, input, select, textarea, [contenteditable=true], [tabindex]:not([tabindex='-1'])";
 
 /**
  * Every control of the scope that does not show exactly one whole mark when the keyboard reaches it, going down the page
