@@ -209,7 +209,7 @@ test("configures and persists every field type, multiple values and calendar con
   const addContact = dialog.getByRole("combobox", { name: "Add phone, email or profile", exact: true });
   for (const email of ["one@example.test", "two@example.test"]) {
     await addContact.fill(email);
-    await expect(page.getByRole("option", { name: `Add "${email}" as Email`, exact: true })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("option", { name: `Add “${email}” as Email`, exact: true })).toHaveAttribute("aria-selected", "true");
     await addContact.press("Enter");
     await expect(row("Contact details").getByRole("link", { name: email, exact: true })).toHaveAttribute("href", `mailto:${email}`);
   }

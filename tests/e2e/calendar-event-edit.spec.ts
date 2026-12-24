@@ -453,7 +453,7 @@ test("an occurrence of a repeating meeting changes alone or with the whole serie
 
     await dragBy(page, occurrence, 0, HOUR_HEIGHT);
     const ask = page.getByRole("alertdialog", { name: "Move repeating event" });
-    await ask.getByRole("radio", { name: "All events" }).click();
+    await ask.getByRole("radio", { name: "All meetings" }).click();
     await settled(page);
     await page.screenshot({ path: testInfo.outputPath("2-series-move-question.png") });
     await ask.getByRole("button", { name: "Move", exact: true }).click();
