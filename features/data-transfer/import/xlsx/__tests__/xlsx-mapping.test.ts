@@ -10,6 +10,11 @@ import {
 } from "../xlsx-mapping";
 import {
   addressField,
+  COMPANY,
+  CONTACT,
+  CONTACT_COMPANY,
+  contactFields,
+  contactModel,
   fields,
   labels,
   model,
@@ -149,6 +154,100 @@ describe("xlsx column auto-mapping", () => {
       fields: [...withAddress.fields, { ...addressField, id: "second-address", label: "Home" }],
     };
     expect(autoMapXlsxColumns(["City"], xlsxTargetOptions(twoAddresses, PROJECT, labels))).toEqual([XLSX_SKIP_KEY]);
+  });
+});
+
+describe("xlsx name and company columns of a list of people", () => {
+  const name = `field:${contactFields.name.id}`;
+  const [first, last] = [`${name}:first`, `${name}:last`];
+  const company = `relationship:${CONTACT_COMPANY}`;
+
+  function mapContacts(headers: string[], cells: string[][] = [], list = contactModel()) {
+    return autoMapXlsxColumns(
+      headers,
+      xlsxTargetOptions(list, CONTACT, labels, headers),
+      cells.map((row, index) => ({ sheetRow: index + 2, cells: row })),
+    );
+  }
+
+  it.each([
+    "Contact",
+    "Person",
+    "Client",
+    "Customer",
+    "Lead",
+    "Company",
+    "Organization",
+    "Deal",
+    "Opportunity",
+    "Kontakt",
+    "Kunde",
+    "Firma",
+    "Name",
+  ])("recognises the name column of a list called %s", (label) => {
+    const list = contactModel(label, "Partner");
+    for (const header of ["Name", "Full name", "Vollständiger Name", label])
+      expect(mapContacts([header], [], list)).toEqual([name]);
+  });
+
+  it("recognises a name column that says whose name it holds", () => {
+    expect(mapContacts(["Contact name"])).toEqual([name]);
+    expect(mapContacts(["Kundenname"], [], contactModel("Kunde"))).toEqual([name]);
+    expect(mapContacts(["Nom du client"], [], contactModel("Client"))).toEqual([name]);
+  });
+
+  it.each([
+    ["First name, Last name", [first, last]],
+    ["Vorname, Nachname", [first, last]],
+    ["Nom, Prénom", [last, first]],
+    ["Nombre, Apellidos", [first, last]],
+    ["Name, Vorname", [last, first]],
+    ["Name, Surname", [first, last]],
+    ["Vorname", [first]],
+  ])("joins the name from the columns %s", (headers, mapping) => {
+    expect(mapContacts(headers.split(", "))).toEqual(mapping);
+  });
+
+  it("keeps the whole name when the file repeats its halves", () => {
+    expect(mapContacts(["Full name", "First name", "Last name"])).toEqual([name, XLSX_SKIP_KEY, XLSX_SKIP_KEY]);
+    expect(mapContacts(["First name", "Last name", "Contact name"])).toEqual([XLSX_SKIP_KEY, XLSX_SKIP_KEY, name]);
+    const headers = ["Name", "First name"];
+    expect(mapContacts(headers, [["Ada Lovelace", "Ada"]])).toEqual([name, XLSX_SKIP_KEY]);
+    expect(mapContacts(headers, [["Lovelace", "Ada"]])).toEqual([last, first]);
+  });
+
+  it("never takes phone numbers or email addresses for names", () => {
+    expect(mapContacts(["Contact", "Name"], [["+49 40 5550001", "Ada Lovelace"]])).toEqual([XLSX_SKIP_KEY, name]);
+    expect(mapContacts(["Contact"], [["ada@example.test"]])).toEqual([XLSX_SKIP_KEY]);
+  });
+
+  it.each([
+    ["Company", "Company"],
+    ["Associated Company", "Company"],
+    ["Firma", "Company"],
+    ["Zugeordnetes Unternehmen", "Company"],
+    ["Company", "Client"],
+    ["Company name", "Supplier"],
+    ["Unternehmen", "Mandant"],
+    ["Company", "Venue"],
+  ])("links the column %s to the list %s", (header, label) => {
+    const list = contactModel("Contact", label);
+    expect(mapContacts(["Name", header], [], list)).toEqual([name, company]);
+  });
+
+  it("offers the halves of a name only where a name can come in two columns", () => {
+    const halves = (headers: string[]) =>
+      xlsxTargetOptions(model, COMPANY, labels, headers).filter((option) => option.target.kind === "namePart");
+    expect(halves(["Name", "City"])).toEqual([]);
+    expect(halves(["Vorname", "Nachname"]).map((option) => option.label)).toEqual([
+      "Name (First name)",
+      "Name (Last name)",
+    ]);
+  });
+
+  it("reports a whole name beside one of its halves", () => {
+    expect(duplicateXlsxTargets([name, first])).toEqual([name, first]);
+    expect(duplicateXlsxTargets([first, last])).toEqual([]);
   });
 });
 

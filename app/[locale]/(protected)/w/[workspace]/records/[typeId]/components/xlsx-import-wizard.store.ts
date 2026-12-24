@@ -27,6 +27,7 @@ import { hasWorkspaceChanged, notifyIfWorkspaceChanged } from "@/core/errors/wor
 import {
   autoMapXlsxColumns,
   duplicateXlsxTargets,
+  xlsxTargetColumn,
   xlsxTargetOptions,
   XLSX_CHANNELS_KEY,
   XLSX_SKIP_KEY,
@@ -139,7 +140,7 @@ export class XlsxImportWizardStore {
   }
 
   get options(): XlsxTargetOption[] {
-    return xlsxTargetOptions(this.model, this.typeId, this.labels);
+    return xlsxTargetOptions(this.model, this.typeId, this.labels, this.sheet?.headers);
   }
 
   get duplicates(): string[] {
@@ -193,7 +194,7 @@ export class XlsxImportWizardStore {
   get matchChoices(): XlsxTargetOption[] {
     const fields = new Map(this.model.fields.map((field) => [field.id, field]));
     return this.options.filter((option) => {
-      if (!this.mapping.includes(option.key)) return false;
+      if (xlsxTargetColumn(this.mapping, option.key) < 0) return false;
       if (option.target.kind === "recordId") return true;
       if (option.target.kind !== "field") return false;
       const field = fields.get(option.target.fieldId);
@@ -272,7 +273,7 @@ export class XlsxImportWizardStore {
     const sheet = this.workbook?.sheets[index];
     if (!sheet) return;
     this.sheetIndex = index;
-    this.mapping = autoMapXlsxColumns(sheet.headers, this.options);
+    this.mapping = autoMapXlsxColumns(sheet.headers, this.options, sheet.rows);
     this.lookups = null;
   }
 
@@ -281,7 +282,7 @@ export class XlsxImportWizardStore {
     next[column] = key;
     this.mapping = next;
     this.lookups = null;
-    if (this.matchKey && !next.includes(this.matchKey)) this.matchKey = null;
+    if (this.matchKey && xlsxTargetColumn(next, this.matchKey) < 0) this.matchKey = null;
   }
 
   setMode(mode: XlsxImportMode) {

@@ -281,6 +281,8 @@ describeRoundTrip("XLSX export and import round trip", () => {
       {
         recordId: englishMessages.DataTransfer.xlsxImport.recordId,
         assignedTo: englishMessages.RecordModel.assignedTo,
+        firstName: englishMessages.Common.filters.fields.firstName,
+        lastName: englishMessages.Common.filters.fields.lastName,
         rangeStart: englishMessages.RecordModel.rangeStart,
         rangeEnd: englishMessages.RecordModel.rangeEnd,
         addressParts: {

@@ -33,7 +33,7 @@ import {
   splitPersonName,
 } from "@/features/data-transfer/spreadsheet/spreadsheet-values";
 
-import { xlsxImportFields, XLSX_CHANNELS_KEY, XLSX_SKIP_KEY } from "./xlsx-mapping";
+import { xlsxImportFields, xlsxTargetColumn, XLSX_CHANNELS_KEY, XLSX_SKIP_KEY } from "./xlsx-mapping";
 import {
   parseRecordAddressPart,
   parseXlsxChannelsCell,
@@ -104,6 +104,7 @@ type ParsedRow = {
   assignedUserIds: string[] | null;
   recordId: string | null;
   identities: RecordIdentityInput[];
+  halfNames: Set<string>;
   issues: XlsxIssue[];
 };
 
@@ -180,10 +181,12 @@ export function parseXlsxRows(input: XlsxPlanInput, rows: XlsxRow[] = input.rows
       assignedUserIds: null,
       recordId: null,
       identities: [],
+      halfNames: new Set(),
       issues: [],
     };
     const ranges = new Map<string, { start: string | null; end: string | null }>();
     const addresses = new Map<string, Partial<Record<RecordAddressPart, string | null>>>();
+    const names = new Map<string, { first: string; last: string }>();
     input.mapping.forEach((key, column) => {
       if (key === XLSX_SKIP_KEY) return;
       const target = options.get(key)?.target;
@@ -221,6 +224,9 @@ export function parseXlsxRows(input: XlsxPlanInput, rows: XlsxRow[] = input.rows
           return;
         }
         addresses.set(target.fieldId, { ...addresses.get(target.fieldId), [target.part]: result.value });
+      } else if (target.kind === "namePart") {
+        const current = names.get(target.fieldId) ?? { first: "", last: "" };
+        names.set(target.fieldId, { ...current, [target.part]: xlsxCellText(cell) });
       } else if (target.kind === "nameParts") {
         const name = splitPersonName(
           xlsxCellText(cell),
@@ -263,6 +269,12 @@ export function parseXlsxRows(input: XlsxPlanInput, rows: XlsxRow[] = input.rows
         parsed.values.set(fieldId, range.start || range.end ? { kind: "range", ...range } : null);
     }
     for (const [fieldId, address] of addresses) parsed.values.set(fieldId, unverifiedAddressScalar(address));
+    for (const [fieldId, { first, last }] of names) {
+      if (parsed.values.has(fieldId)) continue;
+      const value = [first, last].filter(Boolean).join(" ");
+      parsed.values.set(fieldId, value ? { kind: "text", value } : null);
+      if (!first || !last) parsed.halfNames.add(fieldId);
+    }
     return parsed;
   });
 }
@@ -285,6 +297,24 @@ function xlsxMatchKey(value: RecordScalar | null | undefined): string | null {
   }
 }
 
+function separateNameFields(input: XlsxPlanInput): { nameFieldId: string; partFieldIds: string[] } | null {
+  const nameFieldId = input.model.types.find((type) => type.id === input.typeId)?.primaryFieldId;
+  const target = input.options.find((option) => option.target.kind === "nameParts")?.target;
+  if (!nameFieldId || target?.kind !== "nameParts") return null;
+  const partFieldIds = [target.firstFieldId, target.lastFieldId];
+  return partFieldIds.includes(nameFieldId) ? null : { nameFieldId, partFieldIds };
+}
+
+function joinedName(row: ParsedRow, partFieldIds: string[]): RecordScalar | null {
+  const value = partFieldIds
+    .flatMap((fieldId) => {
+      const part = row.values.get(fieldId);
+      return part?.kind === "text" ? [part.value] : [];
+    })
+    .join(" ");
+  return value ? { kind: "text", value } : null;
+}
+
 function scalarOf(result: CalculatedValue | undefined): RecordScalar | null {
   return result?.state === "value" ? result.value : null;
 }
@@ -303,8 +333,9 @@ export function planXlsxImport(
 ): XlsxPlannedRow[] {
   const parsed = parseXlsxRows(input);
   const fields = xlsxImportFields(input.model, input.typeId);
+  const nameFields = separateNameFields(input);
   const matchFieldId = matchKey?.startsWith("field:") ? matchKey.slice("field:".length) : null;
-  const matchColumn = matchKey ? input.mapping.indexOf(matchKey) : -1;
+  const matchColumn = matchKey ? xlsxTargetColumn(input.mapping, matchKey) : -1;
   const matchHeader = matchColumn >= 0 ? input.headers[matchColumn] : null;
   const byId = new Map((existing?.records ?? []).map((record) => [record.ref.recordId, record]));
   const byKey = new Map<string, RecordDto[]>();
@@ -331,11 +362,13 @@ export function planXlsxImport(
     if (row.issues.length) return failed(row.issues);
     if (mode === "create") {
       const valueOf = (field: (typeof fields)[number]) =>
-        row.values.get(field.id) ?? (field.behavior.kind === "input" ? (field.behavior.defaultValue ?? null) : null);
+        row.values.get(field.id) ??
+        (field.behavior.kind === "input" ? field.behavior.defaultValue : null) ??
+        (field.id === nameFields?.nameFieldId ? joinedName(row, nameFields.partFieldIds) : null);
       const missing = fields.filter((field) => field.required && !valueOf(field));
       if (missing.length) {
         const columnOf = (fieldId: string) => {
-          const index = input.mapping.indexOf(`field:${fieldId}`);
+          const index = xlsxTargetColumn(input.mapping, `field:${fieldId}`);
           return index >= 0 ? input.headers[index] : null;
         };
         return failed(missing.map((field) => ({ ...rowIssue("required", columnOf(field.id)), value: field.label })));
@@ -386,7 +419,7 @@ export function planXlsxImport(
       ...match,
       fields: match.fields.map((field) => {
         const value = row.values.get(field.fieldId);
-        return value && !repeatsStoredAddress(value, field.result)
+        return value && !row.halfNames.has(field.fieldId) && !repeatsStoredAddress(value, field.result)
           ? { fieldId: field.fieldId, result: valueResult(value) }
           : field;
       }),

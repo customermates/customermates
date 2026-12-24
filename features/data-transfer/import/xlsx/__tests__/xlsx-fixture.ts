@@ -119,6 +119,8 @@ export const model: RecordModelView = {
 export const labels = {
   recordId: "Record ID",
   assignedTo: "Assigned to",
+  firstName: "First name",
+  lastName: "Last name",
   rangeStart: "From",
   rangeEnd: "Until",
   addressParts: {
@@ -164,3 +166,35 @@ export const personModel: RecordModelView = {
   ],
   fields: [...model.fields, ...Object.values(personFields)],
 };
+
+export const CONTACT = "10000000-0000-4000-8000-000000000005";
+export const CONTACT_COMPANY = "10000000-0000-4000-8000-000000000006";
+
+export const contactFields = {
+  name: field("Contact", "text", { typeId: CONTACT, required: true }),
+  channels: field("Contact details", "channels", { typeId: CONTACT }),
+};
+
+export function contactModel(label = "Contact", companyLabel = "Company"): RecordModelView {
+  const [project, company] = model.types;
+  return {
+    ...model,
+    types: [
+      project,
+      { ...company, label: companyLabel, pluralLabel: companyLabel },
+      { ...project, id: CONTACT, label, pluralLabel: label, primaryFieldId: contactFields.name.id, position: 2 },
+    ],
+    fields: [...model.fields, { ...contactFields.name, label }, contactFields.channels],
+    relationships: [
+      ...model.relationships,
+      {
+        ...model.relationships[0],
+        id: CONTACT_COMPANY,
+        sourceTypeId: CONTACT,
+        sourceLabel: companyLabel,
+        targetLabel: label,
+        sourceCardinality: "one",
+      },
+    ],
+  };
+}

@@ -181,6 +181,8 @@ describeDatabase("XLSX import through the generic record import", () => {
     const labels = {
       recordId: "Record ID",
       assignedTo: "Assigned to",
+      firstName: "First name",
+      lastName: "Last name",
       rangeStart: "From",
       rangeEnd: "Until",
       addressParts: {
@@ -301,6 +303,8 @@ describeDatabase("XLSX import through the generic record import", () => {
     const labels = {
       recordId: "Record ID",
       assignedTo: "Assigned to",
+      firstName: "First name",
+      lastName: "Last name",
       rangeStart: "From",
       rangeEnd: "Until",
       addressParts: {
@@ -368,6 +372,8 @@ describeDatabase("XLSX import through the generic record import", () => {
     const labels = {
       recordId: "Record ID",
       assignedTo: "Assigned to",
+      firstName: "First name",
+      lastName: "Last name",
       rangeStart: "From",
       rangeEnd: "Until",
       addressParts: {

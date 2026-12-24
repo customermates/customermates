@@ -78,6 +78,8 @@ export const RecordImportDialog = observer(function RecordImportDialog({
           {
             recordId: t("DataTransfer.xlsxImport.recordId"),
             assignedTo: t("DataTransfer.xlsxImport.assignedTo"),
+            firstName: t("Common.filters.fields.firstName"),
+            lastName: t("Common.filters.fields.lastName"),
             rangeStart: t("RecordModel.rangeStart"),
             rangeEnd: t("RecordModel.rangeEnd"),
             addressParts: {

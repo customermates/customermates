@@ -11,6 +11,9 @@ import { xlsxTargetOptions, XLSX_CHANNELS_KEY } from "../xlsx-mapping";
 import {
   addressField,
   COMPANY,
+  CONTACT,
+  contactFields,
+  contactModel,
   fields,
   labels,
   model,
@@ -48,6 +51,107 @@ function input(headers: string[], mapping: string[], rows: XlsxPlanInput["rows"]
 }
 
 const describeIssue = (issue: { code: string }) => issue.code;
+
+describe("xlsx names in two columns", () => {
+  const contacts = contactModel();
+  const nameKey = `field:${contactFields.name.id}`;
+  const text = (value: string) => ({ state: "value", value: { kind: "text", value } });
+
+  function storedContact(name: string, index = 1): RecordDto {
+    return {
+      ref: { typeId: CONTACT, recordId: `60000000-0000-4000-8000-00000000000${index}` },
+      version: 1,
+      schemaRevision: contacts.revision,
+      createdAt: now,
+      updatedAt: now,
+      fields: [{ fieldId: contactFields.name.id, result: { state: "value", value: { kind: "text", value: name } } }],
+      assignedUserIds: [],
+      assignedUsers: [],
+      memberUsers: [],
+      relationships: [],
+    };
+  }
+
+  function planContacts(cells: string[][], matchKey: string | null = null, stored: RecordDto[] = []) {
+    const plan = planXlsxImport(
+      {
+        model: contacts,
+        typeId: CONTACT,
+        headers: ["Record ID", "First name", "Last name"],
+        rows: cells.map((row, index) => ({ sheetRow: index + 2, cells: row })),
+        mapping: ["recordId", `${nameKey}:first`, `${nameKey}:last`],
+        options: xlsxTargetOptions(contacts, CONTACT, labels),
+        lookups: { members: [], relations: new Map() },
+        locale: "en",
+      },
+      matchKey ? "update" : "create",
+      matchKey,
+      matchKey ? { records: stored } : null,
+      newId,
+      now,
+    );
+    return plan.map((row) => row.record?.fields[0].result ?? row.skipped ?? row.issues);
+  }
+
+  it("joins them into the name of a new record", () => {
+    expect(
+      planContacts([
+        ["", "Ada", "Lovelace"],
+        ["", "Cher", ""],
+        ["", " ", ""],
+      ]),
+    ).toEqual([
+      text("Ada Lovelace"),
+      text("Cher"),
+      [{ sheetRow: 4, column: "First name", code: "required", value: "Contact" }],
+    ]);
+  });
+
+  it("matches existing records by the joined name", () => {
+    const cells = [
+      ["", "ada", "Lovelace"],
+      ["", "Grace", ""],
+    ];
+    expect(planContacts(cells, nameKey, [storedContact("Ada Lovelace")])).toEqual([text("ada Lovelace"), "noMatch"]);
+  });
+
+  it("keeps the stored name of a record when one of them is empty", () => {
+    const stored = [storedContact("Ada King"), storedContact("Grace Hopper", 2)];
+    const cells = [
+      [stored[0].ref.recordId, "Ada", "Lovelace"],
+      [stored[1].ref.recordId, "Grace", ""],
+    ];
+    expect(planContacts(cells, "recordId", stored)).toEqual([text("Ada Lovelace"), text("Grace Hopper")]);
+  });
+
+  it("names a new record after its own first and last name fields", () => {
+    const named = {
+      ...personModel,
+      fields: personModel.fields.map((field) =>
+        field.id === personFields.name.id ? { ...field, required: true, behavior: { kind: "input" as const } } : field,
+      ),
+    };
+    const [row] = planXlsxImport(
+      {
+        model: named,
+        typeId: PERSON,
+        headers: ["First name", "Last name"],
+        rows: [{ sheetRow: 2, cells: ["Ada", "Lovelace"] }],
+        mapping: [`field:${personFields.first.id}`, `field:${personFields.last.id}`],
+        options: xlsxTargetOptions(named, PERSON, labels),
+        lookups: { members: [], relations: new Map() },
+        locale: "en",
+      },
+      "create",
+      null,
+      null,
+      newId,
+      now,
+    );
+    expect(row.issues).toEqual([]);
+    expect(row.record?.fields).toContainEqual({ fieldId: personFields.name.id, result: text("Ada Lovelace") });
+  });
+});
 
 describe("xlsx import planning", () => {
   it("builds complete create documents with defaults, links and per-row issues", () => {

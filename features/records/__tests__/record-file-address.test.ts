@@ -566,6 +566,8 @@ describe("workbooks and history", () => {
     const labels = {
       assignedTo: "Assigned",
       recordId: "ID",
+      firstName: "First name",
+      lastName: "Last name",
       rangeStart: "Start",
       rangeEnd: "End",
       addressParts: {
