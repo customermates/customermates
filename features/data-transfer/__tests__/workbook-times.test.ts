@@ -1,10 +1,16 @@
 import type { XlsxImportPort } from "@/features/data-transfer/import/xlsx/xlsx-import-plan";
-import type { RecordDto, RecordFieldView, RecordModelView } from "@/features/records/record-model.schema";
+import type { RecordDto, RecordField, RecordModel } from "@/features/records/record-model.schema";
 
 import { describe, expect, it, vi } from "vitest";
 
 import { XlsxImportWizardStore } from "@/app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/xlsx-import-wizard.store";
-import { fields, labels, model, PROJECT } from "@/features/data-transfer/import/xlsx/__tests__/xlsx-fixture";
+import {
+  companyName,
+  fields,
+  labels,
+  model,
+  PROJECT,
+} from "@/features/data-transfer/import/xlsx/__tests__/xlsx-fixture";
 import { readSpreadsheetWorkbook } from "@/features/data-transfer/import/xlsx/xlsx-workbook";
 
 import { recordWorkbookSheets, writeRecordWorkbook } from "../export/record-workbook";
@@ -12,14 +18,15 @@ import { recordWorkbookSheets, writeRecordWorkbook } from "../export/record-work
 const BERLIN = "Europe/Berlin";
 const NEW_YORK = "America/New_York";
 
-const visit: RecordFieldView = {
+const visit: RecordField = {
   ...fields.kickoff,
   id: "20000000-0000-4000-8000-000000000900",
   label: "Visit",
   valueType: "dateTimeRange",
 };
-const projects: RecordModelView = { ...model, fields: [...model.fields, visit] };
+const projects: RecordModel = { ...model, fields: [...Object.values(fields), companyName, visit] };
 
+type ImportedRecord = Parameters<XlsxImportPort>[0]["document"]["records"][number];
 type Times = { kickoff: string | null; start: string | null; end: string | null };
 
 const SUMMER_AND_WINTER: Times = {
@@ -51,7 +58,7 @@ function project({ kickoff, start, end }: Times): RecordDto {
   };
 }
 
-function timesOf(record: RecordDto | null): Times {
+function timesOf(record: ImportedRecord | null): Times {
   const valueOf = (fieldId: string) => {
     const result = record?.fields.find((field) => field.fieldId === fieldId)?.result;
     return result?.state === "value" ? result.value : null;

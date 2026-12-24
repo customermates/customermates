@@ -38,7 +38,7 @@ function withNewRecords(
 ): XlsxRecordIndex {
   return {
     ...index,
-    byTitle: new Map([...index.byTitle, ...[...created].map(([key, ref]) => [key, [ref]] as const)]),
+    byTitle: new Map([...index.byTitle, ...[...created].map(([key, ref]): [string, RecordRef[]] => [key, [ref]])]),
     byId: new Map([...index.byId, ...[...created.values()].map((ref) => [ref.recordId, ref] as const)]),
     notCreated,
   };

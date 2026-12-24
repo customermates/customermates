@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { RecordDto, RecordField, RecordModelView } from "@/features/records/record-model.schema";
+import type { RecordDto, RecordFieldView, RecordModelView } from "@/features/records/record-model.schema";
 import type { ImportRecordsInput } from "@/features/data-transfer/record-transfer.schema";
 import type { XlsxImportPort, XlsxPlanInput } from "../xlsx-import-plan";
 
@@ -329,7 +329,7 @@ describe("xlsx import planning", () => {
   });
 
   it("names every required field that no column fills", () => {
-    const missing = (source: RecordModelView, typeId: string, mapping: string[], required: RecordField[] = []) =>
+    const missing = (source: RecordModelView, typeId: string, mapping: string[], required: RecordFieldView[] = []) =>
       xlsxMissingFields({
         model: {
           ...source,
