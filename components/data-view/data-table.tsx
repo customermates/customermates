@@ -43,9 +43,12 @@ type Props<E extends HasId> = {
   footer?: ReactNode;
 };
 
-export type DataTableColumnStyle = { align?: "end"; emphasis?: boolean; flexible?: boolean };
+export type DataTableColumnStyle = { align?: "end"; emphasis?: boolean; flexible?: boolean; minWidth?: number };
 
 const FLEXIBLE_COLUMN_MIN_WIDTH = 160;
+
+const leastColumnWidth = (style?: DataTableColumnStyle) =>
+  style?.minWidth ?? (style?.flexible ? FLEXIBLE_COLUMN_MIN_WIDTH : MIN_COLUMN_WIDTH);
 
 const fixedWidthStyle = (width: number) => ({
   width,
@@ -301,7 +304,7 @@ export const DataTable = observer(function DataTable<E extends HasId>({
                     liveWidth != null
                       ? fixedWidthStyle(liveWidth)
                       : canResize
-                        ? { minWidth: columnStyle?.(columnId)?.flexible ? FLEXIBLE_COLUMN_MIN_WIDTH : MIN_COLUMN_WIDTH }
+                        ? { minWidth: leastColumnWidth(columnStyle?.(columnId)) }
                         : undefined
                   }
                 >
