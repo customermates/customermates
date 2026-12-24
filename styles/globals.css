@@ -943,8 +943,8 @@ path:focus {
   .inline-link,
   .inline-links a:not([data-slot="button"]),
   .prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    @apply max-md:wrap-break-word;
     color: inherit;
-    overflow-wrap: break-word;
     text-decoration-color: currentColor;
     text-decoration-line: underline;
     text-decoration-thickness: from-font;
@@ -1010,7 +1010,7 @@ path:focus {
   }
 
   .markdown-code {
-    @apply px-1.5 py-0.5 text-[0.9em] wrap-break-word before:content-none after:content-none;
+    @apply px-1.5 py-0.5 text-[0.9em] before:content-none after:content-none max-md:wrap-break-word;
   }
 
   .text-subdued {
