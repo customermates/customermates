@@ -194,6 +194,20 @@ describe("AppShell setup checklist", () => {
     expect(state.connectedApps).not.toHaveBeenCalled();
   });
 
+  it("keeps the other steps when the contacts cannot be read, and reports that", async () => {
+    const failure = new Error("query failed");
+    state.contactsStep.mockRejectedValue(failure);
+    state.connectedAccounts.mockResolvedValue({ ok: true, data: [{}] });
+    await renderShell();
+
+    await expect(state.loaders?.setupProgress()).resolves.toEqual({
+      contacts: null,
+      agentConnected: false,
+      inboxConnected: true,
+    });
+    expect(state.captureException).toHaveBeenCalledWith(failure, { tags: { kind: "setup-progress" } });
+  });
+
   it("opens the page without the checklist when its state cannot be read, and reports that", async () => {
     const failure = new Error("database unavailable");
     state.connectedAccounts.mockRejectedValue(failure);
