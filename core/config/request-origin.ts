@@ -55,11 +55,13 @@ export function addDomain(hosts: Set<string>, rawValue: string | null | undefine
 }
 
 export function matchesHostPattern(host: string, pattern: string): boolean {
-  const escaped = pattern
-    .replace(/[.+^${}()|[\]\\]/g, "\\$&")
-    .replaceAll("*", ".*")
-    .replaceAll("?", ".");
-  return new RegExp(`^${escaped}$`, "i").test(host);
+  const labels = host.toLowerCase().split(".");
+  const expected = pattern.toLowerCase().split(".");
+
+  return (
+    labels.length === expected.length &&
+    expected.every((label, index) => (label === "*" ? labels[index] !== "" : label === labels[index]))
+  );
 }
 
 export function fullyQualifiedHostAliases(hosts: readonly string[]): string[] {

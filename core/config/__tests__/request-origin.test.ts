@@ -97,10 +97,12 @@ describe("addDomain", () => {
 });
 
 describe("matchesHostPattern", () => {
-  it("lets a star stand for a subdomain", () => {
+  it("lets a star stand for exactly one label", () => {
     expect(matchesHostPattern("www.example.com", "*.example.com")).toBe(true);
     expect(matchesHostPattern("WWW.Example.com", "*.example.com")).toBe(true);
     expect(matchesHostPattern("example.com", "*.example.com")).toBe(false);
+    expect(matchesHostPattern(".example.com", "*.example.com")).toBe(false);
+    expect(matchesHostPattern("a.b.example.com", "*.example.com")).toBe(false);
   });
 
   it("takes everything else literally, the port included", () => {
@@ -148,6 +150,7 @@ describe("resolveRequestOrigin", () => {
 
   it.each([
     "https://attacker.example/en/dashboard",
+    "https://a.b.example.com/en/dashboard",
     "http://www.example.com/en/dashboard",
     "ftp://www.example.com/en/dashboard",
     "not an address",
