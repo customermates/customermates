@@ -6,7 +6,7 @@ import type { VisualProviderFixtureId } from "@/components/marketing/visuals/nat
 import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from "react";
 
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { AiClientLogo } from "@/components/ai-connection/ai-client-logo";
 import { AppLink } from "@/components/shared/app-link";
@@ -14,6 +14,7 @@ import { ProviderMark } from "@/components/marketing/visuals/native-visual-primi
 import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { cn } from "@/core/utils/cn";
+import { useClientReady } from "@/core/utils/use-client-ready";
 
 export type PublicNavPreviewImage = {
   height: number;
@@ -94,10 +95,6 @@ function groupMatchScore(pathname: string, group: PublicNavGroup) {
   }, -1);
 }
 
-const subscribeToHydration = () => () => undefined;
-const clientHydrationSnapshot = () => true;
-const serverHydrationSnapshot = () => false;
-
 export function resolveActivePublicNavGroup(pathname: string, groups: PublicNavGroup[]) {
   let activeGroupId: string | null = null;
   let activeGroupScore = -1;
@@ -124,7 +121,7 @@ export function isPrimaryPublicNavLink(groups: PublicNavGroup[], link: PublicNav
 }
 
 function PublicNavLinkMark({ mark }: { mark: PublicNavMark }) {
-  const hydrated = useSyncExternalStore(subscribeToHydration, clientHydrationSnapshot, serverHydrationSnapshot);
+  const clientReady = useClientReady();
   let icon: ReactNode = null;
 
   if (mark.kind === "channel") icon = <ProviderMark decorative provider={mark.provider} size={15} />;
@@ -141,7 +138,7 @@ function PublicNavLinkMark({ mark }: { mark: PublicNavMark }) {
       )}
       data-public-nav-mark={`${mark.kind}:${mark.provider}`}
     >
-      {hydrated ? icon : null}
+      {clientReady ? icon : null}
     </span>
   );
 }
@@ -166,7 +163,7 @@ function PublicNavLinkIcon({ icon: LinkIcon }: { icon: LucideIcon }) {
 export function PublicNavbarMenu({ ariaLabel, groups, onNavigate, pathname, pricingLabel, templatesLabel }: Props) {
   const [openGroup, setOpenGroup] = useState("");
   const [previewHref, setPreviewHref] = useState("");
-  const hydrated = useSyncExternalStore(subscribeToHydration, clientHydrationSnapshot, serverHydrationSnapshot);
+  const clientReady = useClientReady();
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const keyboardNavigationRef = useRef(false);
@@ -461,7 +458,7 @@ export function PublicNavbarMenu({ ariaLabel, groups, onNavigate, pathname, pric
           ) : null}
         </div>
 
-        {expanded && hydrated ? renderPreviewCard(group, selectedPreview, expanded) : null}
+        {expanded && clientReady ? renderPreviewCard(group, selectedPreview, expanded) : null}
       </div>
     );
   }
@@ -592,7 +589,7 @@ export function PublicNavbarMenu({ ariaLabel, groups, onNavigate, pathname, pric
           </ul>
         </PopoverAnchor>
 
-        {!hydrated || Boolean(openGroup) ? (
+        {!clientReady || Boolean(openGroup) ? (
           <PopoverContent
             ref={contentRef}
             forceMount
