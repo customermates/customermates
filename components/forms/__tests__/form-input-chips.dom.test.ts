@@ -40,7 +40,7 @@ function open() {
     page.render(
       createElement(
         AppForm,
-        { store: store as never } as Parameters<typeof AppForm>[0],
+        { store } as never,
         createElement(FormInputChips, { arrayMode: true, id: "guests", label: "Guests" }),
         createElement(UnsavedChangesBar, { creating: true, store: store as never }),
       ),
@@ -51,9 +51,8 @@ function open() {
 }
 
 function type(input: HTMLInputElement, value: string) {
-  const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
   act(() => {
-    setValue?.call(input, value);
+    Reflect.set(HTMLInputElement.prototype, "value", value, input);
     input.dispatchEvent(new Event("input", { bubbles: true }));
   });
 }

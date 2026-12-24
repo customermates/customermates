@@ -152,10 +152,12 @@ describe("several saves in the same row", () => {
   function savedRow(state: RecordsStore) {
     const grouping = state.groupingResult;
     const row = { version: item.version, sent: [] as unknown[], answers: [] as (() => void)[] };
-    mocks.getRecordPresentationAction.mockImplementation(async () => ({
-      ok: true,
-      data: { ...presentation, result: { items: [{ ...item, version: row.version }], grouping } },
-    }));
+    mocks.getRecordPresentationAction.mockImplementation(() =>
+      Promise.resolve({
+        ok: true,
+        data: { ...presentation, result: { items: [{ ...item, version: row.version }], grouping } },
+      }),
+    );
     mocks.mutateRecordAction.mockImplementation(({ mutation }: { mutation: { expectedVersion: number } }) => {
       row.sent.push(mutation);
       return new Promise((resolve) => {

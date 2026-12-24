@@ -103,7 +103,7 @@ const Drawer = observer(function Drawer({ store, details }: { store: RecordEdito
   if (!store.isOpen || !field) return null;
   return createElement(
     AppForm,
-    { store: store as never } as Parameters<typeof AppForm>[0],
+    { store } as never,
     details ? createElement(RecordFileInput, { field, id: `values.${filesId}`, label: "Documents" }) : null,
     createElement(UnsavedChangesBar, { creating: !store.record, store: store as never }),
   );
@@ -304,7 +304,7 @@ describe("a record whose file is still uploading", () => {
 
     expect(transfers[0].abort).toHaveBeenCalledOnce();
     expect(mocks.mutateRecordAction).not.toHaveBeenCalled();
-    expect(toastZodErrorTree).not.toHaveBeenCalled();
+    expect(store.uploads.failures).toEqual({});
     expect(store.hasUnsavedChanges).toBe(false);
   });
 

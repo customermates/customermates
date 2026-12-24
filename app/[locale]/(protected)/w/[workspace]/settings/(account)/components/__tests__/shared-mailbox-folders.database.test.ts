@@ -46,10 +46,13 @@ describeDatabase("the folders of a mail account the team shares", () => {
   beforeAll(async () => {
     await runWithoutTenant(async () => {
       await prisma.company.create({ data: { id: companyId } });
+      const { id: roleId } = await prisma.userRole.create({ data: { companyId, name: "Admin", isSystemRole: true } });
       await prisma.user.createMany({
         data: [owner, colleague].map(({ id }) => ({
           id,
           companyId,
+          roleId,
+          status: "active" as const,
           email: `${id}@example.test`,
           firstName: "Folder",
           lastName: "Test",
@@ -71,7 +74,12 @@ describeDatabase("the folders of a mail account the team shares", () => {
       });
       const account = { companyId, connectedAccountId: accountId, provider: "mail" as const };
       await prisma.messagingThread.createMany({
-        data: [...folderOfThread.keys()].map((id) => ({ ...account, id, unipileThreadId: randomUUID() })),
+        data: [...folderOfThread.keys()].map((id) => ({
+          ...account,
+          id,
+          unipileThreadId: randomUUID(),
+          lastMessageAt: new Date(),
+        })),
       });
       await prisma.messagingMessage.createMany({
         data: [...folderOfThread].map(([messagingThreadId, folder]) => ({
