@@ -2916,68 +2916,71 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
   color: var(--muted-foreground);
 }
 
-.get-started-step {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2rem;
-  padding: 0.25rem 0.375rem;
-  font-size: 0.8125rem;
-  color: var(--foreground);
-  border-radius: 0.5rem;
-  text-decoration: none;
-}
+/* Below the utilities, so that the card can hide while the sidebar shows only icons. */
+@layer components {
+  .get-started-step {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2rem;
+    padding: 0.25rem 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--foreground);
+    border-radius: 0.5rem;
+    text-decoration: none;
+  }
 
-.get-started-step:hover {
-  background: var(--muted);
-}
+  .get-started-step:hover {
+    background: var(--muted);
+  }
 
-.get-started-trial {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2rem;
-  padding: 0.25rem 0.625rem;
-  font-size: 0.75rem;
-  color: var(--foreground);
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  background: var(--card);
-  text-decoration: none;
-}
+  .get-started-trial {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2rem;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.75rem;
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--card);
+    text-decoration: none;
+  }
 
-.get-started-trial:hover {
-  background: var(--muted);
-}
+  .get-started-trial:hover {
+    background: var(--muted);
+  }
 
-.get-started-trial-cta {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 0.25rem;
-  font-weight: 500;
-}
+  .get-started-trial-cta {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 500;
+  }
 
-.get-started-step-done {
-  color: var(--muted-foreground);
-  text-decoration: line-through;
-  text-decoration-color: color-mix(in oklab, var(--muted-foreground) 50%, transparent);
-}
+  .get-started-step-done {
+    color: var(--muted-foreground);
+    text-decoration: line-through;
+    text-decoration-color: color-mix(in oklab, var(--muted-foreground) 50%, transparent);
+  }
 
-.get-started-mark {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 1.125rem;
-  height: 1.125rem;
-  border: 1.5px dashed var(--border-strong, var(--border));
-  border-radius: 999px;
-}
+  .get-started-mark {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 1.5px dashed var(--border-strong, var(--border));
+    border-radius: 999px;
+  }
 
-.get-started-mark[data-done] {
-  color: var(--success-foreground);
-  border: 0;
-  background: var(--success);
+  .get-started-mark[data-done] {
+    color: var(--success-foreground);
+    border: 0;
+    background: var(--success);
+  }
 }
 
 .homepage-hero-agent-pill {
