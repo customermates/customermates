@@ -163,6 +163,18 @@ describe("contact form", () => {
     }
   });
 
+  it("leads to the first mistake once the answer is there", async () => {
+    const mistake = { errors: ["Invalid"] };
+    harness.sendContactInquiryAction.mockResolvedValue({
+      ok: false,
+      error: { errors: [], properties: { email: mistake, message: mistake } },
+    });
+
+    await submit();
+
+    expect(document.activeElement?.id).toBe("email");
+  });
+
   it("shows the server's validation errors on the fields and in a toast", async () => {
     const error = {
       errors: [],
