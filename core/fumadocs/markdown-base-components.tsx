@@ -127,3 +127,16 @@ export const markdownBaseComponents: Pick<
     </td>
   ),
 };
+
+export const docsHeadings: Pick<MDXComponents, "h3" | "h4"> = {
+  h3: ({ className, children, ...props }) => (
+    <h3 className={cn("text-x-lg", className)} {...props}>
+      {children}
+    </h3>
+  ),
+  h4: ({ className, children, ...props }) => (
+    <h4 className={cn("text-x-md font-medium", className)} {...props}>
+      {children}
+    </h4>
+  ),
+};
