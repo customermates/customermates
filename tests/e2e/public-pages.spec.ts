@@ -2,6 +2,7 @@ import type { Locator, Page } from "@playwright/test";
 
 import { SUPPORT_EMAIL } from "@/core/config/brand";
 import { DEMO_READY_MESSAGE } from "@/core/marketing/demo-ready-message";
+import { marketingLocalesForPath } from "@/i18n/locale-registry";
 
 import { publicPath, publicUrlPattern } from "./app-paths";
 import { expect, test } from "./fixtures";
@@ -324,11 +325,16 @@ test.describe("public pages on a narrow phone", () => {
     try {
       const { page } = visitor;
       await page.setViewportSize({ width: 320, height: 568 });
-      for (const locale of ["de", "es", "nl", "pl"]) {
-        for (const path of ["/", "/pricing", "/blog/outlook-crm-integration"]) {
-          await page.goto(publicPath(path, locale));
-          expect(await mainButtons(page).count(), `${locale} ${path}`).toBeGreaterThan(1);
-          expect(await cutButtons(page), `${locale} ${path}`).toEqual([]);
+      for (const path of ["/", "/pricing", "/blog/outlook-crm-integration"]) {
+        for (const address of [
+          publicPath(path, "de"),
+          publicPath(path, "es"),
+          publicPath(path, "nl"),
+          publicPath(path, "pl"),
+        ]) {
+          await page.goto(address);
+          expect(await mainButtons(page).count(), address).toBeGreaterThan(1);
+          expect(await cutButtons(page), address).toEqual([]);
         }
       }
 
@@ -426,11 +432,11 @@ test.describe("public pages on a narrow phone", () => {
       const { page } = visitor;
       const title = page.locator("h1.mk-hero");
       await page.setViewportSize({ width: 320, height: 568 });
-      for (const locale of ["de", "it"]) {
-        await page.goto(publicPath("/", locale));
+      for (const address of [publicPath("/", "de"), publicPath("/", "it")]) {
+        await page.goto(address);
         const { x, width } = (await title.boundingBox())!;
-        expect(x, locale).toBeGreaterThanOrEqual(20);
-        expect(x + width, locale).toBeLessThanOrEqual(300);
+        expect(x, address).toBeGreaterThanOrEqual(20);
+        expect(x + width, address).toBeLessThanOrEqual(300);
       }
 
       for (const path of ["/", "/pricing", "/compare/hubspot-alternative"]) {
@@ -475,14 +481,18 @@ test.describe("public pages on a narrow phone", () => {
       const { page } = visitor;
       const field = page.locator('[data-template-gallery] input[type="search"]');
       await page.setViewportSize({ width: 1440, height: 900 });
-      for (const locale of ["en", "nl", "pl"]) {
-        await page.goto(publicPath("/templates", locale));
+      for (const address of [
+        publicPath("/templates"),
+        publicPath("/templates", "nl"),
+        publicPath("/templates", "pl"),
+      ]) {
+        await page.goto(address);
         const foot = page.locator("[data-template-card] .mk-caption").last();
-        expect((await foot.boundingBox())!.height, `${locale}: one line on a wide screen`).toBeLessThan(40);
+        expect((await foot.boundingBox())!.height, `${address}: one line on a wide screen`).toBeLessThan(40);
       }
 
       await page.setViewportSize({ width: 320, height: 568 });
-      for (const locale of ["en", "de", "fr", "it", "es", "pt", "pl", "nl"]) {
+      for (const locale of marketingLocalesForPath("/templates")) {
         await page.goto(publicPath("/templates", locale));
         const { room, size } = await field.evaluate((input: HTMLInputElement) => {
           const { font, fontSize } = getComputedStyle(input);
@@ -532,14 +542,14 @@ test.describe("public pages on a narrow phone", () => {
     try {
       const { page } = visitor;
       await page.setViewportSize({ width: 390, height: 844 });
-      for (const locale of ["en", "de"]) {
-        await page.goto(publicPath("/", locale));
+      for (const address of [publicPath("/"), publicPath("/", "de")]) {
+        await page.goto(address);
         const parts = page.locator("footer div:has(> div > a[aria-label]), footer ul, footer p:has(a)");
         for (const part of await parts.all()) {
           await part.evaluate((element) => element.scrollIntoView({ block: "center" }));
           const { measured, small } = await smallTargets(part);
-          expect(measured, locale).toBeGreaterThan(0);
-          expect(small, locale).toEqual([]);
+          expect(measured, address).toBeGreaterThan(0);
+          expect(small, address).toEqual([]);
         }
       }
       expect(visitor.errors).toEqual([]);
