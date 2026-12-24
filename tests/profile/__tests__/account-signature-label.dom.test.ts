@@ -1,5 +1,3 @@
-// @vitest-environment jsdom
-
 import type { RootStore } from "@/core/stores/root.store";
 import type { ConnectedAccountDto } from "@/ee/messaging/messaging.schema";
 import type { ReactNode } from "react";

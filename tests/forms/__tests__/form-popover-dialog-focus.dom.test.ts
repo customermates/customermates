@@ -1,5 +1,3 @@
-// @vitest-environment jsdom
-
 import type { Editor } from "@tiptap/react";
 import type { ReactElement } from "react";
 import type { Root } from "react-dom/client";

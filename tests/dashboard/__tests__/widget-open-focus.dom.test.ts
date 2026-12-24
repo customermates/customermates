@@ -1,5 +1,3 @@
-// @vitest-environment jsdom
-
 import type { WidgetDto } from "@/features/widget/widget.schema";
 import type { ReactNode } from "react";
 import type { Root } from "react-dom/client";

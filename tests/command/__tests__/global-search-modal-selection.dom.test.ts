@@ -1,6 +1,4 @@
 import { recordSearchHit } from "@/tests/helpers/record-search";
-// @vitest-environment jsdom
-
 import type { RecordSearchResult, RecordSearchHit } from "@/features/records/record-search.schema";
 import type { Root } from "react-dom/client";
 import type { RecordNavigation } from "@/features/records/record-navigation.schema";

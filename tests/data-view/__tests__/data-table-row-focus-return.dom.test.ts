@@ -1,5 +1,3 @@
-// @vitest-environment jsdom
-
 import type { ColumnDef } from "@tanstack/react-table";
 import type { ComponentProps, ComponentType, ReactNode } from "react";
 import type { Root } from "react-dom/client";

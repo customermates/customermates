@@ -1,5 +1,3 @@
-// @vitest-environment jsdom
-
 import type { RootStore } from "@/core/stores/root.store";
 
 import { reaction } from "mobx";

@@ -1,5 +1,3 @@
-// @vitest-environment jsdom
-
 import type { BaseFormStore } from "@/core/base/base-form.store";
 import type { MouseEvent as ReactMouseEvent, ReactNode } from "react";
 import type { Root } from "react-dom/client";

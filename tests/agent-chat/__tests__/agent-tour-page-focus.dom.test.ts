@@ -1,5 +1,3 @@
-// @vitest-environment jsdom
-
 import type { ReactNode } from "react";
 import type { Root } from "react-dom/client";
 import type { RootStore } from "@/core/stores/root.store";

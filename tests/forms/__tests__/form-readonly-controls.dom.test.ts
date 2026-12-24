@@ -1,5 +1,3 @@
-// @vitest-environment jsdom
-
 import type { ReactElement, ReactNode } from "react";
 import type { Root } from "react-dom/client";
 
