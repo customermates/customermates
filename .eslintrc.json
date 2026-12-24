@@ -356,7 +356,17 @@
       }
     },
     {
-      "files": ["**/__tests__/**", "core/utils/date.ts", "packages/runner/**", "playwright.config.ts"],
+      "files": [
+        "**/__tests__/**",
+        "core/utils/date.ts",
+        "features/auth/auth.service.ts",
+        "features/auth/email-code.ts",
+        "features/auth/email-verification-grace.ts",
+        "features/auth/magic-link-limit.ts",
+        "features/auth/sign-in-attempt-limit.ts",
+        "packages/runner/**",
+        "playwright.config.ts"
+      ],
       "rules": {
         "no-restricted-syntax": [
           "error",

@@ -5,14 +5,28 @@ import * as typescriptParser from "@typescript-eslint/parser";
 import { ESLint, Linter } from "eslint";
 import { describe, expect, it } from "vitest";
 
-import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS } from "./walk";
+import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, readSourceText } from "./walk";
 
 const RULE = "no-restricted-syntax";
 const USUAL_MINUTES = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 45, 60, 90, 120, 240, 360, 720, 1440, 2880, 10_080];
+const CONSTANTS = "core/utils/date.ts";
+const SIGN_IN = "the sign-in takes the constants in a commit of its own";
+const BY_HAND: Record<string, string> = {
+  "**/__tests__/**": "a test writes down the number it expects",
+  [CONSTANTS]: "the constants themselves",
+  "features/auth/auth.service.ts": SIGN_IN,
+  "features/auth/email-code.ts": SIGN_IN,
+  "features/auth/email-verification-grace.ts": SIGN_IN,
+  "features/auth/magic-link-limit.ts": SIGN_IN,
+  "features/auth/sign-in-attempt-limit.ts": SIGN_IN,
+  "packages/runner/**": "a package of its own, it cannot import from the app",
+  "playwright.config.ts": "read before the paths of the app are known",
+};
 
 type SyntaxRules = { [RULE]: ["error", ...{ message: string; selector: string }[]] };
+type LintSettings = { rules: SyntaxRules; overrides: { files: string[] }[] };
 
-const { rules } = JSON.parse(readFileSync(join(REPO_ROOT, ".eslintrc.json"), "utf8")) as { rules: SyntaxRules };
+const { rules, overrides } = JSON.parse(readFileSync(join(REPO_ROOT, ".eslintrc.json"), "utf8")) as LintSettings;
 
 const linter = new Linter();
 linter.defineParser("typescript", typescriptParser as Linter.Parser);
@@ -96,6 +110,14 @@ describe("minutes, hours and days in milliseconds", () => {
     ];
 
     expect(examples.filter((code) => isRefused(code))).toEqual([]);
+  });
+
+  it("are written by hand only in the places named here, and a file that no longer does leaves the list", () => {
+    const places = Object.keys(BY_HAND);
+    const files = places.filter((place) => !place.includes("*"));
+
+    expect(overrides.find((override) => override.files.includes(CONSTANTS))?.files).toEqual(places);
+    expect(files.filter((file) => !isRefused(readSourceText(file)))).toEqual([]);
   });
 
   it(
