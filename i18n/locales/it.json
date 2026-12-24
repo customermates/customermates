@@ -2731,12 +2731,12 @@
   "CompanyInvite": {
     "cta": "Accetta l’invito",
     "fallback": "Se il pulsante non funziona, copia e incolla questo link nel tuo browser: ",
-    "intro": "{inviterName} ti ha invitato a entrare nel suo team su Customermates. Fai clic sul pulsante qui sotto per accettare l’invito e creare il tuo account.",
-    "introNamed": "{inviterName} ti ha invitato a entrare in {workspace} su Customermates. Fai clic sul pulsante qui sotto per accettare l’invito e accedere o creare il tuo account.",
+    "intro": "{inviterName} ti ha invitato a unirti al suo team su Customermates. Fai clic sul pulsante qui sotto per accettare l’invito e creare il tuo account.",
+    "introNamed": "{inviterName} ti ha invitato a unirti a {workspace} su Customermates. Fai clic sul pulsante qui sotto per accettare l’invito e accedere o creare il tuo account.",
     "preview": "{inviterName} ti ha invitato nel suo team su Customermates",
     "previewNamed": "{inviterName} ti ha invitato in {workspace} su Customermates",
-    "subject": "Entra nel tuo team su Customermates",
-    "subjectNamed": "Entra in {workspace} su Customermates"
+    "subject": "Unisciti al tuo team su Customermates",
+    "subjectNamed": "Unisciti a {workspace} su Customermates"
   },
   "CompanyInviteModal": {
     "description": "Condividi questo link con le persone che vuoi invitare nel tuo spazio di lavoro.",
@@ -3971,7 +3971,7 @@
   "InvitationCard": {
     "inviter": "Invito da {inviterName}",
     "joinAction": "Continua",
-    "joinBody": "Completa il tuo profilo e richiedi l’accesso. Un amministratore deve approvarti prima che tu possa entrare nello spazio di lavoro.",
+    "joinBody": "Completa il tuo profilo e richiedi l’accesso. Un amministratore deve approvarti prima che tu possa unirti allo spazio di lavoro.",
     "joinSubtitle": "Hai effettuato l’accesso come {email}",
     "joinTitle": "Accetta l’invito",
     "joinTitleNamed": "Unisciti a {workspace}"
@@ -3995,9 +3995,9 @@
         "title": "Richiedi un invito"
       }
     },
-    "stepsTitle": "Come partecipare",
+    "stepsTitle": "Come unirsi",
     "subtitle": "Un amministratore dello spazio di lavoro deve invitare {email}.",
-    "title": "Entra in uno spazio di lavoro esistente"
+    "title": "Unisciti a uno spazio di lavoro esistente"
   },
   "KeyboardShortcuts": {
     "actions": {
@@ -4376,12 +4376,12 @@
     },
     "footnote": "Non viene creato alcuno spazio di lavoro finché non scegli Crea e completi il tuo profilo.",
     "join": {
-      "description": "Entra in un team che usa già Customermates. Avrai bisogno dell’invito di un amministratore.",
+      "description": "Unisciti a un team che usa già Customermates. Avrai bisogno dell’invito di un amministratore.",
       "note": "Non verrà creato alcuno spazio di lavoro",
-      "title": "Entra in uno spazio di lavoro esistente"
+      "title": "Unisciti a uno spazio di lavoro esistente"
     },
     "optionsLabel": "Opzioni di configurazione dello spazio di lavoro",
-    "subtitle": "Crea uno spazio di lavoro per la tua attività, un progetto o il tuo lavoro, oppure entra in un team che usa già Customermates.",
+    "subtitle": "Crea uno spazio di lavoro per la tua attività, un progetto o il tuo lavoro, oppure unisciti a un team che usa già Customermates.",
     "title": "Come vuoi iniziare?"
   },
   "OnboardingForm": {
@@ -4930,7 +4930,7 @@
         "agentConnected": "Agente collegato",
         "channelConnected": "Canale collegato",
         "channelSkipped": "Canale saltato",
-        "inviteAccepted": "Membro entrato",
+        "inviteAccepted": "Un membro si è unito",
         "inviteSent": "Invito inviato",
         "jobSelected": "Obiettivo scelto",
         "paid": "Pagato",
@@ -6584,8 +6584,8 @@
     "agreeToTerms": "Continuando, accetti i nostri <termsOfServiceLink>Termini</termsOfServiceLink> e dichiari di aver letto la nostra <dataPrivacyLink>Informativa sulla privacy</dataPrivacyLink>. Consulta il nostro <dpaLink>DPA</dpaLink>.",
     "buttonLabel": "Continua con {provider}",
     "forgotPassword": "Password dimenticata?",
-    "inviteSubtitle": "{inviterName} ti ha invitato a entrare in uno spazio di lavoro. Accedi per controllare l’invito.",
-    "inviteSubtitleNamed": "{inviterName} ti ha invitato a entrare in {workspace}. Accedi per controllare l’invito.",
+    "inviteSubtitle": "{inviterName} ti ha invitato a unirti a uno spazio di lavoro. Accedi per controllare l’invito.",
+    "inviteSubtitleNamed": "{inviterName} ti ha invitato a unirti a {workspace}. Accedi per controllare l’invito.",
     "rememberMe": "Ricordami",
     "signInCta": "Accedi",
     "signInTitle": "Accedi al tuo account",
@@ -6593,11 +6593,11 @@
   },
   "SignUpForm": {
     "acceptInviteCta": "Continua",
-    "accountSubtitle": "Crea prima il tuo account. Poi scegli se creare un nuovo spazio di lavoro o entrare in uno esistente.",
+    "accountSubtitle": "Crea prima il tuo account. Poi scegli se creare un nuovo spazio di lavoro o unirti a uno esistente.",
     "agreeToTerms": "Continuando, accetti i nostri <termsOfServiceLink>Termini</termsOfServiceLink> e dichiari di aver letto la nostra <dataPrivacyLink>Informativa sulla privacy</dataPrivacyLink>. Consulta il nostro <dpaLink>DPA</dpaLink>.",
     "buttonLabel": "Registrati con {provider}",
-    "inviteSubtitle": "{inviterName} ti ha invitato a entrare in uno spazio di lavoro su Customermates. Scegli come creare il tuo account.",
-    "inviteSubtitleNamed": "{inviterName} ti ha invitato a entrare in {workspace} su Customermates. Scegli come creare il tuo account.",
+    "inviteSubtitle": "{inviterName} ti ha invitato a unirti a uno spazio di lavoro su Customermates. Scegli come creare il tuo account.",
+    "inviteSubtitleNamed": "{inviterName} ti ha invitato a unirti a {workspace} su Customermates. Scegli come creare il tuo account.",
     "inviteTitle": "Accetta l’invito allo spazio di lavoro",
     "signUpCta": "Crea un account",
     "switchToSignIn": "Hai già un account? <signInLink>Accedi →</signInLink>",
