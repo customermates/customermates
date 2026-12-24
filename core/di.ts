@@ -417,6 +417,7 @@ import { LinkedinSaveToSalesListInteractor } from "@/ee/messaging/sales-navigato
 import { LinkedinSearchSalesCompaniesInteractor } from "@/ee/messaging/sales-navigator/linkedin-search-sales-companies.interactor";
 import { LinkedinSearchSalesNavigatorInteractor } from "@/ee/messaging/sales-navigator/linkedin-search-sales-navigator.interactor";
 import { LinkedinSearchSalesPeopleInteractor } from "@/ee/messaging/sales-navigator/linkedin-search-sales-people.interactor";
+import { SalesNavigatorAccountService } from "@/ee/messaging/sales-navigator/sales-navigator-account.service";
 import { UpdateThreadInteractor } from "@/ee/messaging/thread-state/update-thread.interactor";
 import { UpdateThreadStateInteractor } from "@/ee/messaging/thread-state/update-thread-state.interactor";
 import { ProcessAccountAddWebhookInteractor } from "@/ee/messaging/webhooks/account/process-account-add-webhook.interactor";
@@ -2387,30 +2388,29 @@ export const getGetSocialProfileInteractor = () =>
 export const getListManagedCompanyPagesInteractor = () =>
   new ListManagedCompanyPagesInteractor(getConnectedAccountRepo(), getMessagingService(), getEntitlementService());
 
+const getSalesNavigatorAccountService = () =>
+  new SalesNavigatorAccountService(getConnectedAccountRepo(), getEntitlementService());
+
 export const getLinkedinListSalesListsInteractor = () =>
-  new LinkedinListSalesListsInteractor(getConnectedAccountRepo(), getMessagingService(), getEntitlementService());
+  new LinkedinListSalesListsInteractor(getSalesNavigatorAccountService(), getMessagingService());
 
 export const getLinkedinBrowseSalesListInteractor = () =>
-  new LinkedinBrowseSalesListInteractor(getConnectedAccountRepo(), getMessagingService(), getEntitlementService());
+  new LinkedinBrowseSalesListInteractor(getSalesNavigatorAccountService(), getMessagingService());
 
 export const getLinkedinSaveToSalesListInteractor = () =>
-  new LinkedinSaveToSalesListInteractor(getConnectedAccountRepo(), getMessagingService(), getEntitlementService());
+  new LinkedinSaveToSalesListInteractor(getSalesNavigatorAccountService(), getMessagingService());
 
 export const getLinkedinSearchSalesNavigatorInteractor = () =>
-  new LinkedinSearchSalesNavigatorInteractor(getConnectedAccountRepo(), getMessagingService(), getEntitlementService());
+  new LinkedinSearchSalesNavigatorInteractor(getSalesNavigatorAccountService(), getMessagingService());
 
 export const getLinkedinSearchSalesPeopleInteractor = () =>
-  new LinkedinSearchSalesPeopleInteractor(getConnectedAccountRepo(), getMessagingService(), getEntitlementService());
+  new LinkedinSearchSalesPeopleInteractor(getSalesNavigatorAccountService(), getMessagingService());
 
 export const getLinkedinSearchSalesCompaniesInteractor = () =>
-  new LinkedinSearchSalesCompaniesInteractor(getConnectedAccountRepo(), getMessagingService(), getEntitlementService());
+  new LinkedinSearchSalesCompaniesInteractor(getSalesNavigatorAccountService(), getMessagingService());
 
 export const getLinkedinListSalesSearchParametersInteractor = () =>
-  new LinkedinListSalesSearchParametersInteractor(
-    getConnectedAccountRepo(),
-    getMessagingService(),
-    getEntitlementService(),
-  );
+  new LinkedinListSalesSearchParametersInteractor(getSalesNavigatorAccountService(), getMessagingService());
 
 export const getListRelationRequestsInteractor = () =>
   new ListRelationRequestsInteractor(getConnectedAccountRepo(), getMessagingService(), getEntitlementService());
