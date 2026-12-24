@@ -192,22 +192,31 @@ describeDatabase("operator workspace measurement read", { timeout: 120_000 }, ()
     expect(used).toMatchObject({ firstRecordCreatedAt: at(0.05), lastRecordCreatedAt: at(1) });
   });
 
-  it("counts the logins of a month that never had a workspace and how many of them are confirmed", async () => {
+  it("counts the logins of a month that never had a workspace, without invited people who left", async () => {
     const createdAt = new Date("2001-03-10T12:00:00.000Z");
     const { companyId } = await workspace(createdAt);
+    const colleague = await workspace(createdAt);
     const login = (overrides: { emailVerified?: boolean; companyId?: string; trialConsumedAt?: Date } = {}) => {
       const id = randomUUID();
       loginIds.push(id);
       return { id, name: "Measure Probe", email: `login-${id}@measure.example.invalid`, createdAt, ...overrides };
     };
+    const left = login({ emailVerified: true });
     const data = [
       login(),
       login({ emailVerified: true }),
+      left,
       login({ emailVerified: true, companyId }),
       login({ emailVerified: true, trialConsumedAt: createdAt }),
       { ...login(), createdAt: new Date("2001-04-01T00:00:00.000Z") },
     ];
-    await runWithoutTenant(() => prisma.authUser.createMany({ data }));
+    await runWithoutTenant(async () => {
+      await prisma.authUser.createMany({ data });
+      await prisma.user.update({
+        where: { id: colleague.userId },
+        data: { email: left.email, status: "inactive", leftAt: createdAt },
+      });
+    });
 
     const count = await runWithoutTenant(() =>
       new PrismaOperatorBillingUsageRepo().countAccountsWithoutWorkspaceUnscoped({

@@ -385,12 +385,17 @@ export class PrismaOperatorBillingUsageRepo extends TenantRepository implements 
     from: Date;
     before: Date;
   }): Promise<{ total: number; confirmed: number }> {
-    const where = { createdAt: { gte: args.from, lt: args.before }, companyId: null, trialConsumedAt: null };
-    const [total, confirmed] = await Promise.all([
-      this.prisma.authUser.count({ where }),
-      this.prisma.authUser.count({ where: { ...where, emailVerified: true } }),
-    ]);
-    return { total, confirmed };
+    const logins = await this.prisma.authUser.findMany({
+      where: { createdAt: { gte: args.from, lt: args.before }, companyId: null, trialConsumedAt: null },
+      select: { email: true, emailVerified: true },
+    });
+    const members = await this.prisma.user.findMany({
+      where: { email: { in: logins.map(({ email }) => email) } },
+      select: { email: true },
+    });
+    const memberEmails = new Set(members.map(({ email }) => email));
+    const accounts = logins.filter(({ email }) => !memberEmails.has(email));
+    return { total: accounts.length, confirmed: accounts.filter(({ emailVerified }) => emailVerified).length };
   }
 
   private async firstChangesInSecondWeek(
