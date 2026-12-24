@@ -456,6 +456,34 @@ test.describe("public pages on a narrow phone", () => {
       await visitor.close();
     }
   });
+
+  test("keep the largest title inside the margins and smaller on a phone held sideways", async ({
+    browser,
+  }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      const title = page.locator("h1.mk-hero");
+      await page.setViewportSize({ width: 320, height: 568 });
+      for (const locale of ["de", "it"]) {
+        await page.goto(publicPath("/", locale));
+        const { x, width } = (await title.boundingBox())!;
+        expect(x, locale).toBeGreaterThanOrEqual(20);
+        expect(x + width, locale).toBeLessThanOrEqual(300);
+      }
+
+      for (const path of ["/", "/pricing", "/compare/hubspot-alternative"]) {
+        await page.setViewportSize({ width: 844, height: 390 });
+        await page.goto(publicPath(path));
+        await expect(title, `${path} on a phone held sideways`).toHaveCSS("font-size", "32px");
+        await page.setViewportSize({ width: 1440, height: 900 });
+        await expect(title, `${path} on a wide screen`).toHaveCSS("font-size", "72px");
+      }
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
 });
 
 test.describe("public pages with the keyboard", () => {
