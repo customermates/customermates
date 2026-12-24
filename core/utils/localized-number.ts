@@ -104,6 +104,10 @@ export function parseLocalizedNumber(raw: string, locale: string | undefined): n
   return canonical === undefined ? undefined : Number(canonical);
 }
 
+export function commaAsDecimalPoint(raw: string): string {
+  return raw.trim().replace(",", ".");
+}
+
 export function formatLocalizedNumber(
   value: number | undefined,
   locale: string | undefined,

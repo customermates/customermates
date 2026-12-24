@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { FORMATTING_LOCALES, formattingTagFor } from "@/i18n/locale-registry";
 
-import { formatLocalizedNumber, parseLocalizedNumber } from "../localized-number";
+import { commaAsDecimalPoint, formatLocalizedNumber, parseLocalizedNumber } from "../localized-number";
 
 describe("localized number parsing", () => {
   it.each(FORMATTING_LOCALES)("round-trips grouped decimals for %s", (locale) => {
@@ -70,5 +70,9 @@ describe("localized number parsing", () => {
   it("rejects malformed, partial, and suffixed values instead of truncating them", () => {
     for (const value of ["1,23,4", "1.2.3", "12abc", "12 €", "+", "-", "", "  "])
       expect(parseLocalizedNumber(value, "en-US"), value).toBeUndefined();
+  });
+
+  it("takes one comma as the decimal point where nobody knows the notation", () => {
+    expect(["12,5", " 3.5 ", "1200", "1.200,5"].map(commaAsDecimalPoint)).toEqual(["12.5", "3.5", "1200", "1.200.5"]);
   });
 });

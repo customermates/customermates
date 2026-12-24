@@ -2,6 +2,7 @@ import type { RecordField, RecordScalar } from "@/features/records/record-model.
 
 import { arrayMove } from "@dnd-kit/sortable";
 
+import { commaAsDecimalPoint } from "@/core/utils/localized-number";
 import { PROBABILITY_ATTRIBUTE } from "@/features/records/calculation-sentence";
 import { recordValueFormatIssue } from "@/features/records/record-model-validation";
 export const OPTION_ATTRIBUTE_TYPES = ["number", "text", "boolean"] as const;
@@ -32,7 +33,7 @@ function cellOf(type: OptionAttributeType, value: RecordScalar): OptionCell {
 function scalarOf(type: OptionAttributeType, cell: OptionCell | undefined): RecordScalar | null {
   if (cell === undefined || cell === "") return null;
   if (typeof cell !== "string") return cell;
-  if (type === "number") return { kind: "decimal", value: cell.trim().replace(",", "."), currency: null };
+  if (type === "number") return { kind: "decimal", value: commaAsDecimalPoint(cell), currency: null };
   if (type === "boolean") return { kind: "boolean", value: cell === "true" };
   return { kind: "text", value: cell };
 }
