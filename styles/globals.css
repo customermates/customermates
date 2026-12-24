@@ -1807,10 +1807,8 @@ path:focus {
 .homepage-hero-assurances,
 [data-homepage-section="hero"] .mk-hero,
 [data-marketing-hero] .mk-hero,
-[data-marketing-hero] .mk-lede,
-[data-page-hero] .mk-hero,
-[data-page-hero] .mk-display,
-[data-page-hero] .mk-lede {
+[data-marketing-hero] .mk-display,
+[data-marketing-hero] .mk-lede {
   text-shadow:
     0 0 4px var(--background),
     0 0 10px var(--background),
@@ -2458,8 +2456,7 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
   background: var(--mk-logo-tint-neutral);
 }
 
-.mk-hero-footnotes,
-[data-page-hero] .mk-caption {
+.mk-hero-footnotes {
   font-size: 0.8125rem;
   line-height: 1.25rem;
   color: var(--mk-muted);

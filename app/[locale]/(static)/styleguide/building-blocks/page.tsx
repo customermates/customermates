@@ -170,7 +170,7 @@ export default async function BuildingBlocksPage({ params }: StaticLocaleProps) 
       </MarketingSection>
 
       <MarketingSection
-        description="MarketingHero is the top of every landing page (the homepage builds its own hero in homepage-hero.tsx): GitHub chip, eyebrow, headline, lede, the two actions and up to two footnote lines. LandingHero builds it from the hero frontmatter of features, comparisons, solutions and hubs; PageHero is left for utility pages such as pricing, contact and about."
+        description="MarketingHero is the top of every landing page (the homepage builds its own hero in homepage-hero.tsx): GitHub chip, eyebrow, headline, lede, the two actions and up to two footnote lines. LandingHero builds it from the hero fields of features, comparisons, solutions, hubs, pricing and the affiliate page. With a visual, such as the form on the contact page, the text stands at the left and the visual beside it from 1024 px; without one everything is centred."
         eyebrow="components/marketing/marketing-hero.tsx"
         id="hero"
         title="Hero. One promise, one action."
