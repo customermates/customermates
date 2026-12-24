@@ -96,6 +96,9 @@ describe("StepChannel after the provider's sign-in", () => {
     wait(1_000);
     expect(textOf(FINISHING)).toBeNull();
     expect(textOf(FAILED)).toContain("ConnectedAccountsCard.failedToastTitle");
+
+    wait(180_000);
+    expect(startSyncPolling).toHaveBeenCalledTimes(2);
   });
 
   it("keeps looking once more after the wait and shows an account that comes late", () => {
@@ -112,6 +115,32 @@ describe("StepChannel after the provider's sign-in", () => {
 
     wait(180_000);
     expect(startSyncPolling).toHaveBeenCalledTimes(2);
+  });
+
+  it("announces an account that comes late and keeps the focus of the failure that it replaces", () => {
+    const items = observable.array<object>([]);
+    returnWith("channelConnected=google&account_id=acc_1", items);
+    wait(90_000);
+    expect(textOf("onboarding-channel-arrived")).toBe("");
+    container.querySelector<HTMLButtonElement>("#onboarding-channel-retry")?.focus();
+
+    act(() => {
+      runInAction(() => items.push(ACCOUNT));
+    });
+    expect(textOf("onboarding-channel-arrived")).toBe("OnboardingWizard.channel.connectedLabel: Mia");
+    expect(document.activeElement?.id).toBe("onboarding-channel-connected");
+  });
+
+  it("leaves the focus where somebody is working when an account comes late", () => {
+    const items = observable.array<object>([]);
+    returnWith("channelConnected=google&account_id=acc_1", items);
+    wait(90_000);
+    container.querySelector<HTMLButtonElement>("#onboarding-channel-outlook")?.focus();
+
+    act(() => {
+      runInAction(() => items.push(ACCOUNT));
+    });
+    expect(document.activeElement?.id).toBe("onboarding-channel-outlook");
   });
 
   it("shows neither a wait nor a failure once the account is there", () => {
