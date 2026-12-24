@@ -34,6 +34,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | A page checks access, reads the address, asks interactors from the container and hands plain data to one view. It never touches a repository. | `app/[locale]/(protected)/w/[workspace]/settings/(workspace)/webhooks/page.tsx` | `page-state-contract`, `route-classification`, `di-boundaries` |
 | A server action is one line: container, `invoke`, serializer. `serializeResult` answers a form with a tree of errors per field, `serializeTypedResult` everything else with one failure of a known kind. | `app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions.ts` | review |
 | A REST route reads the body with `mapRequestJsonError`, invokes, answers a failure with `interactorFailureResponse` and everything unexpected with `handleError`. | `app/api/v1/webhooks/route.ts` | `rest-openapi-coverage`, `request-interactor-validation` |
+| All REST operations of a feature are described in one `<feature>.openapi.ts`, because they are read together. Only a description that would grow beyond 500 lines is split, by resource, as in `features/records/`. | `features/webhook/webhook.openapi.ts` | `openapi-colocation` |
 | An MCP tool calls the same interactor as the page and the route. | `features/mcp-tools/webhook.mcp-tools.ts` | `mcp-docs-fidelity`, `mcp-tool-descriptions` |
 | One decorator on the class says who may call it: `@TenantInteractor`, `@SystemInteractor`, `@OperatorInteractor` or `@OperatorReadInteractor`. | `features/webhook/get-webhooks.interactor.ts` | `operator-access-boundary` |
 | Input from outside passes a Zod schema on the method: `@Validate` for a read, `@Write` for a change. | `features/webhook/upsert-webhook.interactor.ts` | `request-interactor-validation` |
@@ -113,7 +114,6 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 
 | Question | Copy | Not for new code |
 | --- | --- | --- |
-| One OpenAPI file per operation or per feature? | One `<feature>.openapi.ts` per feature | One file per operation |
 | How is a change decorated? | `@Write` | `@Validate`, `@Transaction` and `@ValidateOutput` by hand, because their order can be wrong |
 | What does a read return? | `Validated<T>` | `Promise<{ ok: true; data }>` or no type |
 | Which check stands behind a server action? | `@Validate`: a wrong input is an answer | `@Enforce`, which throws and is for calls from our own server code |

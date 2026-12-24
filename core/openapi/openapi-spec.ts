@@ -10,97 +10,93 @@ import {
 import { CalculationExpressionInputSchema } from "@/features/records/configuration.schema";
 
 import { StructuredErrorResponseSchema } from "@/core/api/structured-interactor-handler";
-import { getCalendarByIdOperation } from "@/ee/calendar/get-calendar-by-id.openapi";
-import { getCalendarEventByIdOperation } from "@/ee/calendar/get-calendar-event-by-id.openapi";
-import { getCalendarEventsOperation } from "@/ee/calendar/get-calendar-events.openapi";
-import { getCalendarsOperation } from "@/ee/calendar/calendar.openapi";
-import { getConnectedAccountsOperation } from "@/ee/messaging/connect/get-my-connected-accounts.openapi";
-import { connectedAccountSettingsApiPaths } from "@/ee/messaging/connect/connected-accounts.openapi";
-import { createConnectLinkOperation } from "@/ee/messaging/connect/create-auth-link.openapi";
+import {
+  getCalendarByIdOperation,
+  getCalendarEventByIdOperation,
+  getCalendarEventsOperation,
+  getCalendarsOperation,
+} from "@/ee/calendar/calendar.openapi";
+import {
+  connectedAccountSettingsApiPaths,
+  createConnectLinkOperation,
+  getConnectedAccountsOperation,
+} from "@/ee/messaging/connect/connected-accounts.openapi";
 import { GetMessagingThreadResultSchema } from "@/ee/messaging/inbox/get-messaging-thread.interactor";
-import { getMessagingThreadOperation } from "@/ee/messaging/inbox/get-messaging-thread.openapi";
-import { getMessagingThreadsOperation } from "@/ee/messaging/inbox/inbox.openapi";
-import { moveEmailThreadOperation } from "@/ee/messaging/inbox/move-email-thread.openapi";
+import {
+  getMessagingThreadOperation,
+  getMessagingThreadsOperation,
+  moveEmailThreadOperation,
+} from "@/ee/messaging/inbox/inbox.openapi";
 import { updateMessagingThreadStateOperation } from "@/ee/messaging/thread-state/thread-state.openapi";
 import { ConnectedAccountDtoSchema, MessagingThreadSchema } from "@/ee/messaging/messaging.schema";
-import { discardDraftOperation } from "@/ee/messaging/outbound/discard-draft.openapi";
-import { saveDraftOperation, saveNewThreadDraftOperation } from "@/ee/messaging/outbound/save-draft.openapi";
+import {
+  discardDraftOperation,
+  saveDraftOperation,
+  saveNewThreadDraftOperation,
+  sendChatMessageOperation,
+  sendEmailOperation,
+  startChatOperation,
+} from "@/ee/messaging/outbound/outbound.openapi";
 import { SendChatMessageSchema } from "@/ee/messaging/outbound/send-chat-message.interactor";
-import { sendChatMessageOperation } from "@/ee/messaging/outbound/outbound.openapi";
 import { SendEmailSchema } from "@/ee/messaging/outbound/send-email.interactor";
-import { sendEmailOperation } from "@/ee/messaging/outbound/send-email.openapi";
 import { StartChatInputSchema } from "@/ee/messaging/outbound/start-chat.interactor";
-import { startChatOperation } from "@/ee/messaging/outbound/start-chat.openapi";
-import { acceptRelationRequestOperation } from "@/ee/messaging/posts/accept-relation-request.openapi";
-import { cancelRelationRequestOperation } from "@/ee/messaging/posts/cancel-relation-request.openapi";
-import { createRelationRequestOperation } from "@/ee/messaging/posts/create-relation-request.openapi";
-import { getSocialProfileOperation } from "@/ee/messaging/posts/get-social-profile.openapi";
-import { listRelationRequestsOperation } from "@/ee/messaging/posts/list-relation-requests.openapi";
-import { getSocialPostEngagementOperation } from "@/ee/messaging/posts/list-social-post-comments.openapi";
-import { getSocialPostsOperation } from "@/ee/messaging/posts/social-posts.openapi";
-import { linkedinBrowseSalesListOperation } from "@/ee/messaging/sales-navigator/linkedin-browse-sales-list.openapi";
-import { linkedinListSalesListsOperation } from "@/ee/messaging/sales-navigator/linkedin-list-sales-lists.openapi";
-import { linkedinListSalesSearchParametersOperation } from "@/ee/messaging/sales-navigator/linkedin-list-sales-search-parameters.openapi";
-import { linkedinSaveToSalesListOperation } from "@/ee/messaging/sales-navigator/linkedin-save-to-sales-list.openapi";
-import { linkedinSearchSalesCompaniesOperation } from "@/ee/messaging/sales-navigator/linkedin-search-sales-companies.openapi";
-import { linkedinSearchSalesNavigatorOperation } from "@/ee/messaging/sales-navigator/sales-navigator.openapi";
-import { linkedinSearchSalesPeopleOperation } from "@/ee/messaging/sales-navigator/linkedin-search-sales-people.openapi";
+import {
+  acceptRelationRequestOperation,
+  cancelRelationRequestOperation,
+  createRelationRequestOperation,
+  getSocialPostEngagementOperation,
+  getSocialPostsOperation,
+  getSocialProfileOperation,
+  listRelationRequestsOperation,
+} from "@/ee/messaging/posts/social-posts.openapi";
+import {
+  linkedinBrowseSalesListOperation,
+  linkedinListSalesListsOperation,
+  linkedinListSalesSearchParametersOperation,
+  linkedinSaveToSalesListOperation,
+  linkedinSearchSalesCompaniesOperation,
+  linkedinSearchSalesNavigatorOperation,
+  linkedinSearchSalesPeopleOperation,
+} from "@/ee/messaging/sales-navigator/sales-navigator.openapi";
 import {
   webhookMessagingCalendarChangedOperation,
   WebhookMessagingCalendarChangedSchema,
-} from "@/ee/messaging/webhooks/calendar/calendar-changed.openapi";
-import {
   webhookMessagingCalendarEventChangedOperation,
   WebhookMessagingCalendarEventChangedSchema,
-} from "@/ee/messaging/webhooks/calendar/calendar-event-changed.openapi";
-import {
   webhookMessagingChatDeletedOperation,
   WebhookMessagingChatDeletedSchema,
-} from "@/ee/messaging/webhooks/chat/chat-deleted.openapi";
-import {
   webhookMessagingChatUpdatedOperation,
   WebhookMessagingChatUpdatedSchema,
-} from "@/ee/messaging/webhooks/chat/chat-updated.openapi";
-import {
   webhookMessagingEmailDeletedOperation,
   WebhookMessagingEmailDeletedSchema,
-} from "@/ee/messaging/webhooks/email/email-deleted.openapi";
-import {
   webhookMessagingEmailReceivedOperation,
   WebhookMessagingEmailReceivedSchema,
-} from "@/ee/messaging/webhooks/email/email-received.openapi";
-import {
   webhookMessagingMessageDeletedOperation,
   WebhookMessagingMessageDeletedSchema,
-} from "@/ee/messaging/webhooks/message/message-deleted.openapi";
-import {
   webhookMessagingMessageReactionOperation,
   WebhookMessagingMessageReactionSchema,
-} from "@/ee/messaging/webhooks/message/message-reaction.openapi";
-import {
   webhookMessagingMessageReceivedOperation,
   WebhookMessagingMessageReceivedSchema,
-} from "@/ee/messaging/webhooks/messaging-webhooks.openapi";
-import {
   webhookMessagingMessageUpdatedOperation,
   WebhookMessagingMessageUpdatedSchema,
-} from "@/ee/messaging/webhooks/message/message-updated.openapi";
-import {
   webhookMessagingRelationCreatedOperation,
   WebhookMessagingRelationCreatedSchema,
-} from "@/ee/messaging/webhooks/relation/relation-created.openapi";
+} from "@/ee/messaging/webhooks/messaging-webhooks.openapi";
 import { recordWebhookOperations } from "@/features/records/record-webhooks.openapi";
 import { recordApiPaths } from "@/features/records/records.openapi";
 import { threadRecordApiPaths } from "@/ee/messaging/thread-records/thread-records.openapi";
-import { getUserDetailsOperation } from "@/features/user/get/get-user-details.openapi";
-import { getUsersOperation } from "@/features/user/get/get-users.openapi";
-import { memberApiPaths, updateUserProfileOperation } from "@/features/user/user.openapi";
+import {
+  getUserDetailsOperation,
+  getUsersOperation,
+  memberApiPaths,
+  updateUserProfileOperation,
+} from "@/features/user/user.openapi";
 import { MemberDtoSchema, UserDtoSchema } from "@/features/user/user.schema";
 import { wikiApiPaths } from "@/features/wiki/wiki.openapi";
-import { createWebhookOperation } from "@/features/webhook/create-webhook.openapi";
-import { deleteWebhookOperation } from "@/features/webhook/delete-webhook.openapi";
-import { getWebhookOperation } from "@/features/webhook/get-webhook.openapi";
 import {
+  createWebhookOperation,
+  deleteWebhookOperation,
+  getWebhookOperation,
   listWebhookDeliveriesOperation,
   listWebhooksOperation,
   listWorkspaceWebhookDeliveriesOperation,
@@ -108,11 +104,11 @@ import {
   updateWebhookOperation,
 } from "@/features/webhook/webhook.openapi";
 import { routineApiPaths } from "@/ee/routines/routines.openapi";
-import { automationRuleApiPaths } from "@/features/automation-rules/automation-rules.openapi";
 import {
+  automationRuleApiPaths,
   WebhookAutomationRuleFiredSchema,
   webhookAutomationRuleFiredOperation,
-} from "@/features/automation-rules/automation-rule-fired.openapi";
+} from "@/features/automation-rules/automation-rules.openapi";
 import {
   WebhookBookingChangedSchema,
   WebhookFormSubmittedSchema,

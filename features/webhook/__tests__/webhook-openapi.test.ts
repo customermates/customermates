@@ -5,17 +5,19 @@ import type { z } from "zod";
 import { DomainEvent, type DomainEventMap } from "@/features/event/domain-events";
 import { WebhookEventSchema } from "../webhook.schema";
 import { generateOpenApiSpec } from "@/core/openapi/openapi-spec";
-import type { WebhookMessagingMessageReceivedSchema } from "@/ee/messaging/webhooks/messaging-webhooks.openapi";
-import type { WebhookMessagingMessageUpdatedSchema } from "@/ee/messaging/webhooks/message/message-updated.openapi";
-import type { WebhookMessagingMessageDeletedSchema } from "@/ee/messaging/webhooks/message/message-deleted.openapi";
-import type { WebhookMessagingMessageReactionSchema } from "@/ee/messaging/webhooks/message/message-reaction.openapi";
-import type { WebhookMessagingEmailReceivedSchema } from "@/ee/messaging/webhooks/email/email-received.openapi";
-import type { WebhookMessagingEmailDeletedSchema } from "@/ee/messaging/webhooks/email/email-deleted.openapi";
-import type { WebhookMessagingChatUpdatedSchema } from "@/ee/messaging/webhooks/chat/chat-updated.openapi";
-import type { WebhookMessagingChatDeletedSchema } from "@/ee/messaging/webhooks/chat/chat-deleted.openapi";
-import type { WebhookMessagingCalendarChangedSchema } from "@/ee/messaging/webhooks/calendar/calendar-changed.openapi";
-import type { WebhookMessagingCalendarEventChangedSchema } from "@/ee/messaging/webhooks/calendar/calendar-event-changed.openapi";
-import type { WebhookMessagingRelationCreatedSchema } from "@/ee/messaging/webhooks/relation/relation-created.openapi";
+import type {
+  WebhookMessagingCalendarChangedSchema,
+  WebhookMessagingCalendarEventChangedSchema,
+  WebhookMessagingChatDeletedSchema,
+  WebhookMessagingChatUpdatedSchema,
+  WebhookMessagingEmailDeletedSchema,
+  WebhookMessagingEmailReceivedSchema,
+  WebhookMessagingMessageDeletedSchema,
+  WebhookMessagingMessageReactionSchema,
+  WebhookMessagingMessageReceivedSchema,
+  WebhookMessagingMessageUpdatedSchema,
+  WebhookMessagingRelationCreatedSchema,
+} from "@/ee/messaging/webhooks/messaging-webhooks.openapi";
 
 type SchemaObject = {
   $ref?: string;

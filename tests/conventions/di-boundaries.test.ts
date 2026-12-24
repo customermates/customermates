@@ -138,7 +138,7 @@ describe("dependency injection boundaries", () => {
     expect([...diImports].filter((specifier) => specifier.endsWith(".interactor")).length).toBeGreaterThan(100);
     expect(prismaImports.length).toBeGreaterThan(10);
     const specImports = specifiersImportedBy(OPENAPI_SPEC_FILE);
-    expect([...specImports].filter((specifier) => specifier.endsWith(".openapi")).length).toBeGreaterThan(30);
+    expect([...specImports].filter((specifier) => specifier.endsWith(".openapi")).length).toBeGreaterThan(20);
     expect(specImports.has("@/features/records/records.openapi")).toBe(true);
   });
 });

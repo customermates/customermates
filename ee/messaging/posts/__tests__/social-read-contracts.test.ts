@@ -2,9 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import { GetSocialPostSchema } from "../get-social-post.interactor";
 import { GetSocialProfileSchema } from "../get-social-profile.interactor";
-import { getSocialProfileOperation } from "../get-social-profile.openapi";
 import { ListSocialPostsSchema } from "../list-social-posts.interactor";
-import { getSocialPostsOperation } from "../social-posts.openapi";
+import { getSocialPostsOperation, getSocialProfileOperation } from "../social-posts.openapi";
 
 type RequestExample = { value: unknown };
 type JsonMediaType = { examples?: Record<string, RequestExample> };

@@ -2,8 +2,8 @@ import type { ZodOpenApiOperationObject } from "zod-openapi";
 
 import { z } from "zod";
 
-import { StructuredApiResponses } from "@/core/api/structured-interactor-handler";
 import { ListQueryParamsSchema } from "@/core/api/list-query-params";
+import { StructuredApiResponses } from "@/core/api/structured-interactor-handler";
 import { createGetResultSchema } from "@/core/base/base-get.schema";
 
 import { WebhookDeliveryDtoSchema } from "./get-webhook-deliveries.interactor";
@@ -86,6 +86,59 @@ export const listWebhooksOperation: ZodOpenApiOperationObject = {
   },
 };
 
+export const createWebhookOperation: ZodOpenApiOperationObject = {
+  operationId: "createWebhook",
+  summary: "Create or update a webhook subscription",
+  description:
+    "Subscribes an endpoint to the given events (url and events are required). The endpoint must use HTTP or HTTPS, have a valid host, and contain no username or password. Deliveries are signed with HMAC-SHA-256 in the X-Webhook-Signature header when a secret is set. The signing secret is never returned. Optional headers are sent with every delivery for endpoints that require their own authentication; their values are never returned, the response reports headerNames instead, Content-Type, Host and X-Webhook-Signature cannot be overridden, and an endpoint carrying headers must use HTTPS. An optional bodyTemplate replaces the standard envelope for endpoints that expect a fixed shape, and the signature is computed over the rendered body. Providing an existing id updates that subscription instead; omitted fields keep their stored values. Both creating and updating answer 201 with the saved subscription.",
+  tags: ["webhooks"],
+  security: [{ apiKeyAuth: [] }],
+  requestBody: {
+    required: true,
+    content: {
+      "application/json": {
+        schema: UpsertWebhookSchema,
+      },
+    },
+  },
+  responses: {
+    "201": {
+      description: "The webhook subscription was created, or updated when the request carried an existing id.",
+      content: {
+        "application/json": {
+          schema: WebhookPublicDtoSchema,
+        },
+      },
+    },
+    ...StructuredApiResponses,
+  },
+};
+
+export const getWebhookOperation: ZodOpenApiOperationObject = {
+  operationId: "getWebhook",
+  summary: "Get a webhook subscription",
+  description:
+    "Returns one webhook subscription by ID. An id that does not exist or belongs to another workspace answers 404 not_found. The signing secret itself is never returned.",
+  tags: ["webhooks"],
+  security: [{ apiKeyAuth: [] }],
+  requestParams: { path: z.object({ id: z.uuid() }) },
+  responses: {
+    "200": {
+      description: "The webhook subscription.",
+      content: {
+        "application/json": {
+          schema: WebhookPublicDtoSchema,
+        },
+      },
+    },
+    "400": StructuredApiResponses["400"],
+    "401": StructuredApiResponses["401"],
+    "403": StructuredApiResponses["403"],
+    "404": StructuredApiResponses["404"],
+    "500": StructuredApiResponses["500"],
+  },
+};
+
 export const updateWebhookOperation: ZodOpenApiOperationObject = {
   operationId: "updateWebhook",
   summary: "Update a webhook subscription",
@@ -110,6 +163,26 @@ export const updateWebhookOperation: ZodOpenApiOperationObject = {
         "application/json": {
           schema: WebhookPublicDtoSchema,
           example: { ...exampleWebhook, enabled: false, events: ["record.created"] },
+        },
+      },
+    },
+    ...StructuredApiResponses,
+  },
+};
+
+export const deleteWebhookOperation: ZodOpenApiOperationObject = {
+  operationId: "deleteWebhook",
+  summary: "Delete a webhook subscription",
+  description: "Removes a webhook subscription so it stops receiving deliveries.",
+  tags: ["webhooks"],
+  security: [{ apiKeyAuth: [] }],
+  requestParams: { path: z.object({ id: z.uuid() }) },
+  responses: {
+    "200": {
+      description: "The webhook subscription was deleted.",
+      content: {
+        "application/json": {
+          schema: z.string(),
         },
       },
     },

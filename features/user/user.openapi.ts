@@ -1,11 +1,13 @@
 import type { ZodOpenApiOperationObject } from "zod-openapi";
 
-import { StructuredApiResponses } from "@/core/api/structured-interactor-handler";
+import { CommonApiResponses, StructuredApiResponses } from "@/core/api/structured-interactor-handler";
+import { createApiGetResultSchema, GetQueryParamsApiSchema } from "@/core/base/base-get.schema";
+import { InvitationLinkRequestSchema, InvitationLinkSchema } from "@/features/company/invitation-link";
 import {
   InviteUsersByEmailResultSchema,
   InviteUsersByEmailSchema,
 } from "@/features/company/invite-users-by-email.interactor";
-import { InvitationLinkRequestSchema, InvitationLinkSchema } from "@/features/company/invitation-link";
+import { UserDetailsDtoSchema } from "@/features/user/get/get-user-details.interactor";
 import {
   AdminUpdateUserDetailsSchema,
   UpdateMemberSchema,
@@ -15,6 +17,58 @@ import {
   RemovedWorkspaceMemberSchema,
   RemoveWorkspaceMemberSchema,
 } from "@/features/workspace/remove-workspace-member.interactor";
+
+import { MemberDtoSchema } from "./user.schema";
+
+const OwnProfileResponses = Object.fromEntries(
+  Object.entries(StructuredApiResponses).filter(([status]) => status !== "404"),
+);
+
+export const getUsersOperation: ZodOpenApiOperationObject = {
+  operationId: "getUsers",
+  summary: "Get users",
+  description: "Retrieves a list of users with optional filtering, sorting and pagination.",
+  tags: ["users"],
+  security: [{ apiKeyAuth: [] }],
+  requestBody: {
+    required: true,
+    content: {
+      "application/json": {
+        schema: GetQueryParamsApiSchema,
+      },
+    },
+  },
+  responses: {
+    "200": {
+      description: "The users were retrieved successfully.",
+      content: {
+        "application/json": {
+          schema: createApiGetResultSchema(MemberDtoSchema),
+        },
+      },
+    },
+    ...CommonApiResponses,
+  },
+};
+
+export const getUserDetailsOperation: ZodOpenApiOperationObject = {
+  operationId: "getUserProfile",
+  summary: "Get own user profile",
+  description: "Retrieves the authenticated user's profile information.",
+  tags: ["users"],
+  security: [{ apiKeyAuth: [] }],
+  responses: {
+    "200": {
+      description: "The user profile was retrieved successfully.",
+      content: {
+        "application/json": {
+          schema: UserDetailsDtoSchema,
+        },
+      },
+    },
+    ...OwnProfileResponses,
+  },
+};
 
 export const updateUserProfileOperation: ZodOpenApiOperationObject = {
   operationId: "updateUserProfile",
@@ -37,7 +91,7 @@ export const updateUserProfileOperation: ZodOpenApiOperationObject = {
       description: "The saved profile.",
       content: { "application/json": { schema: UserProfileSchema } },
     },
-    ...Object.fromEntries(Object.entries(StructuredApiResponses).filter(([status]) => status !== "404")),
+    ...OwnProfileResponses,
   },
 };
 

@@ -2,20 +2,45 @@ import type { ZodOpenApiOperationObject } from "zod-openapi";
 
 import { z } from "zod";
 
-import { GetSocialPostSchema } from "@/ee/messaging/posts/get-social-post.interactor";
-import { ListSocialPostsSchema } from "@/ee/messaging/posts/list-social-posts.interactor";
-import { SocialPostSchema, SocialPostListSchema } from "@/ee/messaging/posts/social-posts.schema";
 import {
   CommonApiResponses,
   MessagingProviderApiResponses,
   NotFoundApiResponse,
 } from "@/core/api/structured-interactor-handler";
 
+import { AcceptRelationRequestSchema } from "./accept-relation-request.interactor";
+import { CancelRelationRequestSchema } from "./cancel-relation-request.interactor";
+import { CreateRelationRequestSchema } from "./create-relation-request.interactor";
+import { GetSocialPostSchema } from "./get-social-post.interactor";
+import { GetSocialProfileSchema } from "./get-social-profile.interactor";
+import { ListRelationRequestsSchema } from "./list-relation-requests.interactor";
+import { ListSocialPostCommentsSchema } from "./list-social-post-comments.interactor";
+import { ListSocialPostsSchema } from "./list-social-posts.interactor";
+import {
+  RelationRequestListSchema,
+  RelationRequestResultSchema,
+  SocialCommentListSchema,
+  SocialPostListSchema,
+  SocialPostSchema,
+  SocialProfileSchema,
+  SocialReactionListSchema,
+} from "./social-posts.schema";
+
 const EXAMPLE_CONNECTED_ACCOUNT_ID = "00000000-0000-4000-8000-000000000001";
 const EXAMPLE_PERSON_ID = "ACoAAExampleProviderProfileId";
 const SocialPostsBodySchema = z
   .union([GetSocialPostSchema.meta({ title: "Single post" }), ListSocialPostsSchema])
   .describe("List an author's posts, continue that list, or fetch one returned post by ID");
+
+const SocialPostEngagementBodySchema = ListSocialPostCommentsSchema.extend({
+  kind: z
+    .enum(["reactions", "comments"])
+    .default("comments")
+    .describe(
+      "comments (default) lists the post's comments; reactions lists who reacted to the post. Ignored when commentId is set",
+    ),
+  commentId: z.string().optional().describe("If set, list reactions on this comment instead of the post's comments"),
+});
 
 export const getSocialPostsOperation: ZodOpenApiOperationObject = {
   operationId: "getSocialPosts",
@@ -88,6 +113,217 @@ export const getSocialPostsOperation: ZodOpenApiOperationObject = {
       content: {
         "application/json": {
           schema: z.union([SocialPostListSchema, SocialPostSchema]),
+        },
+      },
+    },
+    ...CommonApiResponses,
+    ...NotFoundApiResponse,
+    ...MessagingProviderApiResponses,
+  },
+};
+
+export const getSocialPostEngagementOperation: ZodOpenApiOperationObject = {
+  operationId: "getSocialPostEngagement",
+  summary: "List post comments or reactions",
+  description:
+    "Reads engagement on a social post: kind=comments (default) lists the post's comments, kind=reactions lists who reacted to the post, or set commentId to list reactions on that specific comment (kind is ignored). Requires a connected LinkedIn or Instagram account.",
+  tags: ["messaging"],
+  security: [{ apiKeyAuth: [] }],
+  requestBody: {
+    required: true,
+    content: {
+      "application/json": {
+        schema: SocialPostEngagementBodySchema,
+      },
+    },
+  },
+  responses: {
+    "200": {
+      description: "A page of comments, or reactions when commentId is set.",
+      content: {
+        "application/json": {
+          schema: z.union([SocialCommentListSchema, SocialReactionListSchema]),
+        },
+      },
+    },
+    ...CommonApiResponses,
+    ...NotFoundApiResponse,
+    ...MessagingProviderApiResponses,
+  },
+};
+
+export const getSocialProfileOperation: ZodOpenApiOperationObject = {
+  operationId: "getSocialProfile",
+  summary: "Get a social profile",
+  description:
+    "Reads a person or company profile through a connected account. Use [].id from GET /v1/messaging/connected-accounts as connectedAccountId. For a person, use profileType=person with 'me', items[].participants[].identifier from POST /v1/messaging/threads/search, id returned by this endpoint, data[].author.id from a social-post or comment list, author.id from a single-post response, data[].sender.id from a reaction list, a LinkedIn Classic public profile slug, or an Instagram username. Reuse this endpoint's id with profileType=person or as a social-post authorIdentifier. For a LinkedIn company, use profileType=company with data[].id from POST /v1/messaging/sales-navigator/search/companies or data[].current_positions[].company_id from POST /v1/messaging/sales-navigator/search/people. Company lookup is LinkedIn-only.",
+  tags: ["messaging"],
+  security: [{ apiKeyAuth: [] }],
+  requestBody: {
+    required: true,
+    content: {
+      "application/json": {
+        schema: GetSocialProfileSchema,
+        examples: {
+          accountOwner: {
+            summary: "Connected-account owner",
+            description: "Use [].id from GET /v1/messaging/connected-accounts as connectedAccountId.",
+            value: {
+              connectedAccountId: EXAMPLE_CONNECTED_ACCOUNT_ID,
+              identifier: "me",
+              profileType: "person",
+            },
+          },
+          linkedInPerson: {
+            summary: "LinkedIn person",
+            description:
+              "identifier may be items[].participants[].identifier from POST /v1/messaging/threads/search or a LinkedIn Classic public profile slug.",
+            value: {
+              connectedAccountId: EXAMPLE_CONNECTED_ACCOUNT_ID,
+              identifier: "example-person",
+              profileType: "person",
+            },
+          },
+          linkedInCompany: {
+            summary: "LinkedIn company",
+            description:
+              "Use data[].id from POST /v1/messaging/sales-navigator/search/companies or data[].current_positions[].company_id from POST /v1/messaging/sales-navigator/search/people.",
+            value: {
+              connectedAccountId: EXAMPLE_CONNECTED_ACCOUNT_ID,
+              identifier: "1035",
+              profileType: "company",
+            },
+          },
+        },
+      },
+    },
+  },
+  responses: {
+    "200": {
+      description: "The requested social profile.",
+      content: {
+        "application/json": {
+          schema: SocialProfileSchema,
+        },
+      },
+    },
+    ...CommonApiResponses,
+    ...NotFoundApiResponse,
+    ...MessagingProviderApiResponses,
+  },
+};
+
+export const listRelationRequestsOperation: ZodOpenApiOperationObject = {
+  operationId: "listRelationRequests",
+  summary: "List received relation requests",
+  description:
+    "Lists the connection / relation requests received by the owner of a connected LinkedIn or Instagram account. Requires a connected LinkedIn or Instagram account.",
+  tags: ["messaging"],
+  security: [{ apiKeyAuth: [] }],
+  requestBody: {
+    required: true,
+    content: {
+      "application/json": {
+        schema: ListRelationRequestsSchema,
+      },
+    },
+  },
+  responses: {
+    "200": {
+      description: "A page of received relation requests.",
+      content: {
+        "application/json": {
+          schema: RelationRequestListSchema,
+        },
+      },
+    },
+    ...CommonApiResponses,
+    ...NotFoundApiResponse,
+    ...MessagingProviderApiResponses,
+  },
+};
+
+export const createRelationRequestOperation: ZodOpenApiOperationObject = {
+  operationId: "createRelationRequest",
+  summary: "Send a relation request",
+  description:
+    "Sends a real connection / relation request from a connected LinkedIn or Instagram account to identifier, with an optional short message. Requires a connected LinkedIn or Instagram account.",
+  tags: ["messaging"],
+  security: [{ apiKeyAuth: [] }],
+  requestBody: {
+    required: true,
+    content: {
+      "application/json": {
+        schema: CreateRelationRequestSchema,
+      },
+    },
+  },
+  responses: {
+    "200": {
+      description: "The created relation request.",
+      content: {
+        "application/json": {
+          schema: RelationRequestResultSchema,
+        },
+      },
+    },
+    ...CommonApiResponses,
+    ...NotFoundApiResponse,
+    ...MessagingProviderApiResponses,
+  },
+};
+
+export const acceptRelationRequestOperation: ZodOpenApiOperationObject = {
+  operationId: "acceptRelationRequest",
+  summary: "Accept a relation request",
+  description:
+    "Accepts a received relation request by invitationId on a connected LinkedIn or Instagram account. Requires a connected LinkedIn or Instagram account.",
+  tags: ["messaging"],
+  security: [{ apiKeyAuth: [] }],
+  requestBody: {
+    required: true,
+    content: {
+      "application/json": {
+        schema: AcceptRelationRequestSchema,
+      },
+    },
+  },
+  responses: {
+    "200": {
+      description: "The accepted relation request.",
+      content: {
+        "application/json": {
+          schema: RelationRequestResultSchema,
+        },
+      },
+    },
+    ...CommonApiResponses,
+    ...NotFoundApiResponse,
+    ...MessagingProviderApiResponses,
+  },
+};
+
+export const cancelRelationRequestOperation: ZodOpenApiOperationObject = {
+  operationId: "cancelRelationRequest",
+  summary: "Cancel a relation request",
+  description:
+    "Withdraws or refuses a relation request by invitationId on a connected LinkedIn or Instagram account. Requires a connected LinkedIn or Instagram account.",
+  tags: ["messaging"],
+  security: [{ apiKeyAuth: [] }],
+  requestBody: {
+    required: true,
+    content: {
+      "application/json": {
+        schema: CancelRelationRequestSchema,
+      },
+    },
+  },
+  responses: {
+    "200": {
+      description: "The canceled relation request.",
+      content: {
+        "application/json": {
+          schema: RelationRequestResultSchema,
         },
       },
     },
