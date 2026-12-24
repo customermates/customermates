@@ -5032,7 +5032,7 @@
     "previous": "Période précédente",
     "privateUrl": "URL privée d’abonnement",
     "privateUrlDescription": "Toute personne disposant du lien peut lire ces évènements tant que vous y avez accès. Copiez-le maintenant ; il n’est affiché qu’une fois. Révoquez-le pour arrêter les actualisations.",
-    "quarterLabel": "{number}e trimestre · {year}",
+    "quarterLabel": "T{number} · {year}",
     "readOnlyEvent": "Cet évènement provient d’un calendrier connecté. Modifiez-le dans son calendrier d’origine.",
     "readOnlySeries": "Cet évènement récurrent a été synchronisé comme série sans ses occurrences individuelles. Il ne peut donc être modifié que dans Google Agenda ou Outlook.",
     "removeSource": "Retirer la source",
