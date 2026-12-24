@@ -36,7 +36,7 @@ import { BrowserDiagnostics, expectNotFoundDocuments } from "./browser-diagnosti
 import { expect, test, collectPageErrors } from "./fixtures";
 import { postOk, readModel as readStoredModel } from "./api";
 import { saveViewChanges } from "./view-changes";
-import { openRecordDetails, recordItem, runRowAction } from "./record-rows";
+import { openRecordDetails, recordItem, rowOpener, runRowAction } from "./record-rows";
 import { chooseTopBarAction } from "./top-bar";
 import { createBrowserWorkspace, removeBrowserWorkspace } from "./workspace";
 import { e2eAppMode } from "./workspace-switching";
@@ -377,9 +377,7 @@ test("admits an assigned-record writer and separately delegates schema configura
       ).status(),
     ).toBe(403);
     await openConfigure(member.page, type.id);
-    await expect(
-      member.page.getByRole("heading", { name: "Projects", exact: true }),
-    ).toBeVisible();
+    await expect(member.page.getByRole("heading", { name: "Projects", exact: true, level: 1 })).toBeVisible();
     await expect(
       configureTopBar(member.page).getByRole("button", {
         name: "Add",
@@ -3806,9 +3804,7 @@ test("enforces partial system manage actions for a restricted member in the API 
 
     await member.page.goto(companyPath(companyId, "/settings/webhooks"));
     await expect(member.page.locator("#settings-webhooks-add")).toBeVisible();
-    await member.page
-      .getByText("https://receiver.example.test/member", { exact: true })
-      .click();
+    await rowOpener(member.page, "https://receiver.example.test/member").click();
     const dialog = member.page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     await expect(dialog.locator("#webhook-modal-delete")).toHaveCount(0);
