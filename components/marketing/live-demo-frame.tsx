@@ -9,14 +9,14 @@ import { cn } from "@/core/utils/cn";
 
 export const LIVE_DEMO_PATIENCE_MS = 4_000;
 
-type Props = Omit<ComponentProps<"iframe">, "inert" | "onLoad" | "ref" | "referrerPolicy" | "sandbox"> & {
+type Props = Omit<ComponentProps<"iframe">, "inert" | "ref" | "referrerPolicy" | "sandbox"> & {
   ready: boolean;
   shown: boolean;
   title: string;
   onReady: () => void;
 };
 
-export function LiveDemoFrame({ className, ready, shown, title, onReady, ...props }: Props) {
+export function LiveDemoFrame({ className, ready, shown, title, onLoad, onReady, ...props }: Props) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const readyRef = useRef(onReady);
   readyRef.current = onReady;
@@ -61,7 +61,10 @@ export function LiveDemoFrame({ className, ready, shown, title, onReady, ...prop
       referrerPolicy="strict-origin-when-cross-origin"
       sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
       title={title}
-      onLoad={() => setLoads((count) => count + 1)}
+      onLoad={(event) => {
+        setLoads((count) => count + 1);
+        onLoad?.(event);
+      }}
       {...props}
     />
   );

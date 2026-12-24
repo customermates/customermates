@@ -302,7 +302,7 @@ describe("homepage visual-system adoption", () => {
     const productWindow = readFileSync(join(REPO_ROOT, "components", "marketing", "product-window.tsx"), "utf8");
 
     expect(stage).toContain("<ProductWindow");
-    expect(stage).toContain("onReady={() => revealLive(index)}");
+    expect(stage).toContain("onReady={() => setLiveShown(including(index))}");
     expect(stage).toContain("live && liveMounted.has(index)");
     expect(productWindow).not.toContain("data-homepage-window-chrome");
     expect(stage).toContain("LIVE_VIEWPORT = { maxWidth: 1440, minScale: 0.8, minWidth: 1120, ratio: 1.6 }");

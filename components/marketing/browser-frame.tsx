@@ -98,7 +98,7 @@ export function BrowserFrame({ children, embed, fallbackMessage, src, title }: P
               <a
                 className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-foreground hover:underline"
                 href={src}
-                rel="noreferrer noopener"
+                rel="nofollow noopener noreferrer"
                 target="_blank"
               >
                 {t("BrowserFrame.open")}

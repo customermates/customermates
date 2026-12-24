@@ -134,7 +134,7 @@ describe("BrowserFrame", () => {
     expect(link?.href).toBe(DASHBOARD);
     expect(link?.target).toBe("_blank");
     expect(link?.rel).toBe("nofollow noopener noreferrer");
-    expect(link?.classList).toContain("lg:hidden");
+    expect([...(link?.classList ?? [])]).toEqual(expect.arrayContaining(["lg:hidden", "lg:noscript:flex"]));
   });
 
   it.each(EMBEDS)("links to the hosted demo on every screen of a self-hosted instance (%s)", (_, component) => {
@@ -175,6 +175,16 @@ describe("BrowserFrame", () => {
     expect(observer.disconnect).toHaveBeenCalledOnce();
   });
 
+  it("names the picture after what it shows and the demo after the page it opens", () => {
+    const { host } = mount(<ProductDemo path={DEMO_RECORD_LIST_PATHS.contacts} />);
+    setIntersection(true);
+
+    expect(new Set([...picture(host).querySelectorAll("img")].map((image) => image.alt))).toEqual(
+      new Set(["Customermates dashboard with synthetic sample data"]),
+    );
+    expect(host.querySelector("iframe")?.title).toBe("Customermates contact list with synthetic sample data");
+  });
+
   it("covers the picture only once the demo is ready, not when it has merely loaded", () => {
     const { host } = mount(<ProductDemo path="/dashboard" solutionId="agencies" />);
     setIntersection(true);
@@ -206,6 +216,7 @@ describe("BrowserFrame", () => {
     const offer = host.querySelector('[role="status"]');
     expect(offer?.textContent).toContain("The embedded demo is taking longer than expected.");
     expect(offer?.querySelector("a")?.href).toBe(DASHBOARD);
+    expect(offer?.querySelector("a")?.rel).toBe("nofollow noopener noreferrer");
 
     announceReady(host.querySelector("iframe"));
     expect(host.querySelector('[role="status"]')).toBeNull();
