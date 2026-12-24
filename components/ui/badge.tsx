@@ -18,12 +18,9 @@ const badgeVariants = cva(
         warning: "bg-warning/12 text-warning-soft-foreground [a&]:hover:bg-warning/20",
         info: "bg-info/12 text-info-soft-foreground [a&]:hover:bg-info/20",
         outline: "border-border text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
-        ghost: "[a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
-        link: "text-primary underline decoration-primary/30 underline-offset-4 [a&]:hover:decoration-primary",
       },
       interactive: {
         true: "cursor-pointer transition-[color,box-shadow,transform] active:scale-[0.97] motion-reduce:transition-none",
-        false: "",
       },
     },
     compoundVariants: [
@@ -35,8 +32,6 @@ const badgeVariants = cva(
       { variant: "warning", interactive: true, class: "hover:bg-warning/20" },
       { variant: "info", interactive: true, class: "hover:bg-info/20" },
       { variant: "outline", interactive: true, class: "hover:bg-accent hover:text-accent-foreground" },
-      { variant: "ghost", interactive: true, class: "hover:bg-accent hover:text-accent-foreground" },
-      { variant: "link", interactive: true, class: "hover:decoration-primary" },
     ],
     defaultVariants: {
       variant: "default",

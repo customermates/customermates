@@ -15,7 +15,6 @@ const chipVariants = cva("", {
     size: {
       sm: "px-1.5 py-0.5 text-micro h-5.5 [&>svg]:size-3",
       md: "px-2 py-0.5 text-xs h-6.5 [&>svg]:size-3.5",
-      lg: "px-2.5 py-0.5 text-sm h-7.5 [&>svg]:size-4",
       inline: "h-[1lh] gap-1 px-1 py-0 align-top text-[length:inherit] [&>svg]:size-[1em]",
     },
   },
@@ -24,7 +23,7 @@ const chipVariants = cva("", {
   },
 });
 
-const NEUTRAL_CHIP_VARIANTS = new Set(["secondary", "outline", "ghost", "link"]);
+const NEUTRAL_CHIP_VARIANTS = new Set(["secondary", "outline"]);
 const TINTED_CHIP_PARTS_CLASS_NAME = "[&_[data-chip-part]]:text-current/70";
 
 type BadgeVariant = ComponentProps<typeof Badge>["variant"];
