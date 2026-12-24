@@ -2,6 +2,7 @@ import { z } from "zod";
 import { AgentActivityContextSchema, agentToolInputContext } from "./agent-activity-context";
 import { SurfaceKeySchema, ViewKeySchema } from "@/core/data-view/data-view-identity.schema";
 import { dataViewNavigationHref } from "@/core/data-view/data-view-links";
+import { jsonObjectOrEmpty } from "@/core/utils/json-object";
 
 import { isApprovalFreeActionCall, readOnlyActionsForTool } from "./gated-tools";
 import { recordToolRisk } from "./record-tool-risk";
@@ -12,7 +13,6 @@ import { internalToolIdentity, isInternalToolIdentity, WIKI_WEBSITE_IMPORT_TOOL_
 import { sanitizeAgentPlainText } from "./agent-output-safety";
 import { isWikiProposalWrite } from "./agent-wiki-proposal-policy";
 import { ANALYZE_RECORDS_TOOL_NAME, LOAD_TOOLSET_TOOL_NAME } from "./agent-toolset-routing";
-import { jsonObjectOrEmpty } from "./agent-json";
 
 const ViewMutationActionSchema = z.enum(["create", "update", "select", "delete", "reset"]);
 const DataViewNavigationHrefSchema = z

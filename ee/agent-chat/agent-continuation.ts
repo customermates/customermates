@@ -1,5 +1,7 @@
 import type { FinishReason, ModelMessage } from "ai";
 
+import { jsonObject } from "@/core/utils/json-object";
+
 import {
   describeAgentTool,
   type AgentActivityConsequence,
@@ -9,7 +11,6 @@ import {
 } from "./agent-activity";
 import type { AgentSurface } from "./agent-surface-policy";
 import { internalToolIdentity } from "./tool-identity";
-import { jsonObject } from "./agent-json";
 
 export const AGENT_CONTINUATION_RETAINED_RESPONSE_STEPS = 2;
 export const AGENT_CONTINUATION_CHECKPOINT_MAX_BYTES = 4 * 1024;

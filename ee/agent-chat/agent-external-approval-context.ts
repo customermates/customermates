@@ -3,8 +3,7 @@ import {
   getLinkedinListSalesListsInteractor,
   getListRelationRequestsInteractor,
 } from "@/core/di";
-
-import { jsonObjectOrEmpty } from "./agent-json";
+import { jsonObjectOrEmpty } from "@/core/utils/json-object";
 
 export type AgentApprovalContextResolution = { ok: true; input: unknown } | { ok: false; result: string };
 
