@@ -187,6 +187,7 @@ export class BookingLinkModalStore extends BaseModalStore<BookingLinkForm> {
       addBlockedDate: action,
       removeBlockedDate: action,
       setDay: action,
+      setHours: action,
       setImage: action,
       removeImage: action,
     });
@@ -315,13 +316,19 @@ export class BookingLinkModalStore extends BaseModalStore<BookingLinkForm> {
     this.chooseRelationship();
   };
 
-  setDay = (day: WorkingWeekday, patch: { open?: boolean; start?: string; end?: string }) => {
-    const first = this.form.workingHours[day][0] ?? { start: "09:00", end: "17:00" };
-    const open = patch.open ?? this.form.workingHours[day].length > 0;
+  private changeDay = (day: WorkingWeekday, hours: WorkingHours[WorkingWeekday]) => {
     delete this.error?.properties?.workingHours?.properties?.[day];
-    this.onChange(
-      `workingHours.${day}`,
-      open ? [{ start: patch.start ?? first.start, end: patch.end ?? first.end }] : [],
+    this.onChange(`workingHours.${day}`, hours);
+  };
+
+  setDay = (day: WorkingWeekday, open: boolean) => {
+    this.changeDay(day, open ? [{ start: "09:00", end: "17:00" }] : []);
+  };
+
+  setHours = (day: WorkingWeekday, index: number, patch: { start?: string; end?: string }) => {
+    this.changeDay(
+      day,
+      this.form.workingHours[day].map((hours, position) => (position === index ? { ...hours, ...patch } : hours)),
     );
   };
 
