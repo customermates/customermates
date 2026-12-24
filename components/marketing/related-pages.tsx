@@ -84,7 +84,7 @@ export async function RelatedPages({ children }: { children: ReactNode }) {
 
   return (
     <section>
-      <h2 className="mk-title text-2xl tracking-tight text-balance">{t("Common.relatedPages")}</h2>
+      <h2 className="mk-heading">{t("Common.relatedPages")}</h2>
 
       <div className="not-prose mt-6 grid auto-rows-fr grid-cols-1 gap-6 sm:grid-cols-2">{children}</div>
     </section>
