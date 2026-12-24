@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 
+import type { WorkspaceActivationDto, WorkspaceBillingUsageDto } from "../billing-usage.schema";
 import type { OnboardingFacts } from "../first-steps";
 
-import { onboardingStep, ownRecordCreated } from "../first-steps";
+import { firstStepsSummary, onboardingStep, ownRecordCreated } from "../first-steps";
 
 type Setup = NonNullable<OnboardingFacts["setup"]>;
 
@@ -76,5 +77,55 @@ describe("ownRecordCreated", () => {
     expect(ownRecordCreated(facts({ setup: setup("interview"), lastRecordCreatedAt: LATER }))).toBe(true);
     expect(ownRecordCreated(facts({ lastRecordCreatedAt: LATER }))).toBe(true);
     expect(ownRecordCreated(facts())).toBe(false);
+  });
+});
+
+describe("firstStepsSummary", () => {
+  const window = { from: new Date("2026-12-01T00:00:00.000Z"), to: new Date("2027-01-01T00:00:00.000Z") };
+
+  function opened(
+    reached: { ownRecord?: boolean; channel?: boolean; agent?: boolean; paid?: boolean } | null,
+    createdAt = BUILT,
+  ) {
+    const at = (done?: boolean) => (done ? LATER : null);
+    const activation = reached && {
+      onboardingStep: "finished",
+      ownRecordCreated: reached.ownRecord ?? false,
+      firstValue: {
+        firstChannelConnectedAt: at(reached.channel),
+        agentFirstCallAt: at(reached.agent),
+        paidAt: at(reached.paid),
+      },
+    };
+    return {
+      createdAt,
+      deletedAt: reached ? null : LATER,
+      activation: activation as WorkspaceActivationDto | null,
+    } as WorkspaceBillingUsageDto;
+  }
+
+  it("counts how many of the workspaces that still exist ever reached each step", () => {
+    const everything = { ownRecord: true, channel: true, agent: true, paid: true };
+    const workspaces = [
+      opened(everything),
+      opened({ ownRecord: true, channel: true, agent: true }),
+      opened({ ownRecord: true, channel: true }),
+      opened({ ownRecord: true }),
+      opened({}),
+      opened(null),
+      opened(everything, new Date("2026-11-30T23:59:59.000Z")),
+    ];
+
+    const summary = firstStepsSummary({ workspaces, window, accountsWithoutWorkspace: null });
+
+    expect(summary).toMatchObject({
+      workspacesOpened: 6,
+      deletedSince: 1,
+      ownRecordCreated: 4,
+      channelConnected: 3,
+      agentConnected: 2,
+      paid: 1,
+    });
+    expect(summary.standing.filter(({ workspaces }) => workspaces > 0)).toEqual([{ step: "finished", workspaces: 5 }]);
   });
 });
