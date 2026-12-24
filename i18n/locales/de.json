@@ -4579,10 +4579,10 @@
     "channel": {
       "addAnother": "Füge einen weiteren Kanal hinzu, wenn deine Kunden dir auch woanders schreiben.",
       "captions": {
-        "google": "Dein Google-Postfach",
-        "imap": "Jedes andere Postfach",
+        "google": "Dein Google-Postfach, standardmäßig nur für dich sichtbar",
+        "imap": "Jedes andere Postfach, standardmäßig nur für dich sichtbar",
         "linkedin": "Nachrichten und Kontakte, standardmäßig nur für dich sichtbar",
-        "outlook": "Microsoft 365 oder Outlook.com"
+        "outlook": "Microsoft 365 oder Outlook.com, standardmäßig nur für dich sichtbar"
       },
       "connect": "Verbinden",
       "connected": "Verbunden",

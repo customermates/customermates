@@ -4579,10 +4579,10 @@
     "channel": {
       "addAnother": "Dodaj kolejny kanał, jeśli klienci piszą do Ciebie także gdzie indziej.",
       "captions": {
-        "google": "Twoja skrzynka Google",
-        "imap": "Dowolna inna skrzynka",
+        "google": "Twoja skrzynka Google, domyślnie prywatna",
+        "imap": "Dowolna inna skrzynka, domyślnie prywatna",
         "linkedin": "Wiadomości i kontakty, domyślnie prywatne",
-        "outlook": "Microsoft 365 lub Outlook.com"
+        "outlook": "Microsoft 365 lub Outlook.com, domyślnie prywatne"
       },
       "connect": "Połącz",
       "connected": "Połączono",

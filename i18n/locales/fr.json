@@ -4579,10 +4579,10 @@
     "channel": {
       "addAnother": "Ajoutez un autre canal si vos clients vous écrivent aussi ailleurs.",
       "captions": {
-        "google": "Votre boîte Google",
-        "imap": "Toute autre boîte mail",
+        "google": "Votre boîte Google, privée par défaut",
+        "imap": "Toute autre boîte mail, privée par défaut",
         "linkedin": "Messages et contacts, privés par défaut",
-        "outlook": "Microsoft 365 ou Outlook.com"
+        "outlook": "Microsoft 365 ou Outlook.com, privé par défaut"
       },
       "connect": "Connecter",
       "connected": "Connecté",
