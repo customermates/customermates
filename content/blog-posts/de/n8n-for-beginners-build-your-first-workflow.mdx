@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Zurück zum Blog
   by: von Benjamin Wagner
   date: 2025-11-18
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - n8n
     - Workflow-Automatisierung
@@ -66,7 +66,7 @@ Es gibt zwei Wege. n8n Cloud braucht nur ein Konto. Die Community Edition ist ko
 | n8n Cloud Pro | 50 € pro Monat bei jährlicher Zahlung | 10.000 Executions pro Monat, mehr gleichzeitige Executions, Admin-Rollen, längere Workflow-Historie |
 | Community Edition (selbst gehostet) | Software kostenlos, Sie zahlen den Server | Läuft auf Ihrer Infrastruktur, unter der Sustainable Use License von n8n |
 
-Preise am 8. Oktober 2026 auf der [Preisseite von n8n](https://n8n.io/pricing/) geprüft. Monatliche Zahlung ist ebenfalls möglich und teurer; die Seite bewirbt die jährliche Zahlung mit 17 % Ersparnis. Die Cloud-Testphase bietet Pro-Funktionen mit einer Grenze von 1.000 Executions und ohne Kreditkarte.
+Preise am 24. Dezember 2026 auf der [Preisseite von n8n](https://n8n.io/pricing/) geprüft. Monatliche Zahlung ist ebenfalls möglich und teurer; die Seite bewirbt die jährliche Zahlung mit 17 % Ersparnis. Die Cloud-Testphase bietet die meisten Pro-Funktionen mit einer Grenze von 1.000 Executions und ohne Kreditkarte.
 
 Zwei Unterschiede bestimmen, was Sie als Einsteiger tun können:
 
@@ -75,7 +75,7 @@ Zwei Unterschiede bestimmen, was Sie als Einsteiger tun können:
 
 **Nehmen Sie die Cloud,** wenn Sie heute anfangen wollen und niemand im Team einen Server betreuen möchte. **Hosten Sie selbst,** wenn Sie nicht verifizierte Community Nodes brauchen, die Daten auf eigener Infrastruktur halten wollen oder so viele Läufe erwarten, dass die Execution-Grenzen teurer wären als ein kleiner Server.
 
-Für einen lokalen Test der Community Edition ist Docker der kürzeste Weg. Das ist eine verkürzte Fassung des Befehls aus der [Docker-Anleitung von n8n](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-docker):
+Für einen lokalen Test der Community Edition ist Docker der kürzeste Weg. Das ist eine verkürzte Fassung des Befehls aus der [Docker-Anleitung von n8n](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-docker), die n8n inzwischen zugunsten von Docker Compose als veraltet kennzeichnet:
 
 ```bash
 docker volume create n8n_data
@@ -204,7 +204,7 @@ n8n verbindet Anwendungen über ihre Schnittstellen und führt Abläufe nach dem
 </FaqItem>
 
 <FaqItem question="Was kostet n8n im Monat?">
-Die selbst gehostete Community Edition ist kostenlos, Sie zahlen nur den Server. n8n Cloud Starter kostet 20 € und Pro 50 € pro Monat, jeweils bei jährlicher Zahlung, mit 2.500 beziehungsweise 10.000 Executions pro Monat (am 8. Oktober 2026 auf der [Preisseite von n8n](https://n8n.io/pricing/) geprüft). Monatliche Zahlung ist teurer.
+Die selbst gehostete Community Edition ist kostenlos, Sie zahlen nur den Server. n8n Cloud Starter kostet 20 € und Pro 50 € pro Monat, jeweils bei jährlicher Zahlung, mit 2.500 beziehungsweise 10.000 Executions pro Monat (am 24. Dezember 2026 auf der [Preisseite von n8n](https://n8n.io/pricing/) geprüft). Monatliche Zahlung ist teurer.
 </FaqItem>
 
 <FaqItem question="Wie schwer ist es, n8n zu lernen, und brauche ich Programmierkenntnisse?">
@@ -220,6 +220,6 @@ Diese Anleitung ist eines. Die offizielle Dokumentation von n8n und die Kurse de
 </FaqItem>
 
 <FaqItem question="Wie lerne ich nach diesem Tutorial weiter?">
-Das [offizielle Einstiegstutorial](https://docs.n8n.io/build-your-first-workflow) baut einen zeitgesteuerten Workflow mit If-Node und Credentials. Die [n8n Academy](https://learn.n8n.io/) bietet die Kurse Essentials, Integrations und In Practice. Für CRM-Workflows zeigt die [n8n-Seite von Customermates](/n8n-crm), wie CRM und n8n zusammenarbeiten.
+Das [offizielle Einstiegstutorial](https://docs.n8n.io/build-your-first-workflow) baut einen zeitgesteuerten Workflow, der täglich einen Wetterbericht in einer Datentabelle speichert. Die [n8n Academy](https://learn.n8n.io/) bietet die Kurse Essentials, Integrations und In Practice. Für CRM-Workflows zeigt die [n8n-Seite von Customermates](/n8n-crm), wie CRM und n8n zusammenarbeiten.
 </FaqItem>
 </Faq>

@@ -1,6 +1,6 @@
 ---
 title: "Integracja Outlook z CRM: dodatek, synchronizacja lub poczta"
-description: "Integracja Outlook z CRM na 3 sposoby: dodatek, synchronizacja po stronie serwera lub poczta w CRM. Co oferują HubSpot, Dynamics 365 i Pipedrive (8.10.2026)."
+description: "Integracja Outlook z CRM na 3 sposoby: dodatek, synchronizacja po stronie serwera lub poczta w CRM. Co oferują HubSpot, Dynamics 365 i Pipedrive (24.12.2026)."
 
 relatedHrefs:
   - /features/unified-inbox
@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Wróć do bloga
   by: autor Benjamin Wagner
   date: 2025-12-18
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - Integracja Outlook z CRM
     - CRM do Microsoft 365
@@ -30,7 +30,7 @@ Integracja Outlook z CRM wykonuje jedno z dwóch zadań, a dobre robią oba. Pok
 
 Prawdziwe pytanie brzmi więc: gdzie Twój zespół chce pracować? Jeśli ludzie siedzą w Outlooku przez cały dzień, wybierz CRM z solidnym dodatkiem i synchronizacją po stronie serwera. Jeśli wolą odpowiadać na e-maile z poziomu CRM, obok szansy sprzedaży i innych kanałów, wybierz CRM, który wciąga skrzynkę do siebie. Jedna kontrola techniczna dotyczy wszystkich: nowy Outlook dla Windows uruchamia tylko dodatki webowe, więc starsze wtyczki COM lub VSTO przestają tam działać.
 
-Customermates publikuje ten przewodnik. Customermates, CRM zbudowany wokół AI, wybiera trzecie podejście: nie ma dodatku do Outlooka, tylko wciąga pocztę z Outlooka do własnej skrzynki odbiorczej. Dane dostawców poniżej sprawdzono 8 października 2026 na ich własnych stronach, do których linki są na końcu.
+Customermates publikuje ten przewodnik. Customermates, CRM zbudowany wokół AI, wybiera trzecie podejście: nie ma dodatku do Outlooka, tylko wciąga pocztę z Outlooka do własnej skrzynki odbiorczej. Dane dostawców poniżej sprawdzono 24 grudnia 2026 na ich własnych stronach, do których linki są na końcu.
 
 <ArticleSummary title="W skrócie">
   <SummaryItem label="Dodatek">Panel w Outlooku do wyszukiwania rekordów, zapisywania e-maila lub tworzenia kontaktu. Przydatny, gdy zespół nigdy nie wychodzi z Outlooka.</SummaryItem>
@@ -56,17 +56,17 @@ Większość CRM z następnej tabeli łączy dwa pierwsze podejścia: dodatek do
 |---|---|---|---|
 | HubSpot | Dodatek HubSpot Sales Office 365 do śledzenia i zapisywania e-maili oraz używania narzędzi sprzedażowych HubSpot w skrzynce | Aby używać dodatku, skrzynka musi być połączona z HubSpot | HubSpot wymienia dodatek dla wszystkich produktów i planów. Jego artykuł pomocy wskazuje klasyczny i nowy Outlook dla Windows, klasyczny i nowy Outlook dla Mac oraz Outlooka w przeglądarce |
 | Microsoft Dynamics 365 Sales | Dynamics 365 App for Outlook na komputerze, w przeglądarce i na telefonie: powiązanie e-maili, spotkań i terminów z kontem, szansą lub zgłoszeniem | Synchronizacja po stronie serwera działa w tle mniej więcej co 15 minut; kontakty mogą synchronizować się między Exchange a Dynamics 365 | Brak obsługi skrzynek współdzielonych Microsoft 365. Sales Professional kosztuje według cennika 65 USD na użytkownika miesięcznie, płatne rocznie |
-| Salesforce | Integracja z Outlookiem, panel boczny w Outlooku | Einstein Activity Capture do synchronizacji e-maili i wydarzeń | Salesforce for Outlook, starszy produkt na komputer, jest wycofywany; Salesforce zaleca zamiast niego integrację z Outlookiem i Einstein Activity Capture |
+| Salesforce | Integracja z Outlookiem, panel boczny w Outlooku | Einstein Activity Capture do synchronizacji e-maili i wydarzeń | Salesforce for Outlook, starszy produkt na komputer, zostanie wycofany 30 stycznia 2027; Salesforce zaleca zamiast niego integrację z Outlookiem i Einstein Activity Capture |
 | Pipedrive | Pipedrive for Outlook, aplikacja z Marketplace stworzona przez Baymats AB, na komputer i do przeglądarki; 7 dni za darmo, potem płatna subskrypcja | Synchronizacja e-maili w planie Growth i wyższych, z Office 365 / Outlook, Exchange (EWS) i IMAP; łączy rozmowy z szansami, leadami lub projektami | Synchronizacja e-maili oferuje też śledzenie otwarć. Dodatek jest produktem firmy trzeciej z własną subskrypcją |
 | Customermates | Brak dodatku | Skrzynka Outlook w skrzynce odbiorczej CRM w planie Pro i wyższych w Customermates Cloud; zaplanowane spotkania trafiają do kalendarza Outlook | Brak synchronizacji kontaktów z Outlookiem i brak dwukierunkowej synchronizacji kalendarza. Szczegóły w następnych sekcjach |
 
-Ceny się zmieniają; cenę Dynamics 365 sprawdzono 8 października 2026 na [stronie cennika Microsoftu](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing).
+Ceny się zmieniają; cenę Dynamics 365 sprawdzono 24 grudnia 2026 na [stronie cennika Microsoftu](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing).
 
 ## Kontrola nowego Outlooka dla Windows
 
 Dokumentacja dla deweloperów Microsoftu jest jednoznaczna: dodatki VSTO i COM nie są obsługiwane w nowym Outlooku dla Windows, a dostawcy muszą przejść na webowy dodatek do Outlooka. Klasyczny Outlook dla Windows nadal je uruchamia. Gdy użytkownik przełącza się na nowego klienta, Outlook instaluje webowe odpowiedniki istniejących dodatków COM, o ile istnieją.
 
-Dwa szczegóły z tej samej strony mają znaczenie dla kupujących CRM. Microsoft wymienia „usługi CRM i śledzenia” jako obsługiwany scenariusz dla dodatków webowych. „Usługę synchronizacji danych”, czyli dwukierunkową synchronizację elementów poczty, wymienia jako obsługiwaną tylko częściowo. Poza tym nowy klient wymaga obecnie konta służbowego lub szkolnego Microsoft 365 w Exchange Online; konta Exchange lokalne, hybrydowe i suwerenne nie są jeszcze obsługiwane.
+Dwa szczegóły z tej samej strony mają znaczenie dla kupujących CRM. Microsoft wymienia „usługi zarządzania relacjami z klientami (CRM) i śledzenia” jako obsługiwany scenariusz dla dodatków webowych. „Usługę synchronizacji danych”, czyli dwukierunkową synchronizację elementów poczty, wymienia jako obsługiwaną tylko częściowo. Poza tym dodatki w nowym kliencie wymagają konta Microsoft, na przykład konta służbowego lub szkolnego Microsoft 365 w Exchange Online; konta Exchange lokalne, hybrydowe i suwerenne nie są jeszcze obsługiwane.
 
 W praktyce: jeśli Twój zespół przechodzi na nowy Outlook, zapytaj każdego dostawcę, czy jego dodatek jest dodatkiem webowym, i przetestuj go w nowym kliencie przed migracją. Synchronizacja po stronie serwera i skrzynka wewnątrz CRM w ogóle nie zależą od klienta Outlooka.
 
@@ -154,11 +154,11 @@ Nie. Outlook to klient poczty i kalendarza z kontaktami i zadaniami, ale bez sza
 </FaqItem>
 
 <FaqItem question="Czy dodatki CRM działają w nowym Outlooku dla Windows?">
-Tylko dodatki webowe. Microsoft podaje, że dodatki COM i VSTO nie są obsługiwane w nowym Outlooku dla Windows, a klasyczny Outlook nadal je uruchamia. Nowy klient wymaga też na razie konta służbowego lub szkolnego Microsoft 365 w Exchange Online.
+Tylko dodatki webowe. Microsoft podaje, że dodatki COM i VSTO nie są obsługiwane w nowym Outlooku dla Windows, a klasyczny Outlook nadal je uruchamia. W nowym Outlooku dodatki wymagają też konta Microsoft, a lokalne konta Exchange nie są jeszcze obsługiwane.
 </FaqItem>
 
 <FaqItem question="Czy Salesforce for Outlook jest wycofywany?">
-Tak. Salesforce wycofuje Salesforce for Outlook, swój starszy produkt na komputer, i zaleca integrację z Outlookiem (panel boczny w Outlooku) oraz Einstein Activity Capture do synchronizacji e-maili i wydarzeń. Datę obowiązującą w Twojej organizacji sprawdź w informacjach o wydaniach Salesforce.
+Tak. Salesforce wycofuje Salesforce for Outlook, swój starszy produkt na komputer, i zaleca integrację z Outlookiem (panel boczny w Outlooku) oraz Einstein Activity Capture do synchronizacji e-maili i wydarzeń. Data to 30 stycznia 2027.
 </FaqItem>
 
 <FaqItem question="Czy HubSpot integruje się z Outlookiem i czy jest za darmo?">
@@ -170,4 +170,4 @@ Niektóre CRM tak. Dynamics 365 synchronizuje na przykład kontakty między Exch
 </FaqItem>
 </Faq>
 
-Dane dostawców sprawdzono 8 października 2026 na podstawie [przewodnika HubSpot po dodatku Office 365](https://knowledge.hubspot.com/connected-email/get-started-with-the-hubspot-sales-office-365-add-in), Microsoftu: [przeglądu Dynamics 365 App for Outlook](https://learn.microsoft.com/en-us/dynamics365/outlook-app/overview), [wymagań App for Outlook](https://learn.microsoft.com/en-us/dynamics365/outlook-app/support-info-deployment), [cennika Dynamics 365 Sales](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing) i [dodatków w nowym Outlooku dla Windows](https://learn.microsoft.com/en-us/office/dev/add-ins/outlook/one-outlook), Salesforce: [przewodnika przygotowania do wycofania](https://help.salesforce.com/s/articleView?id=sales.outlookcrm_sfo_move_retire_prepare.htm&language=en_US&type=5) oraz Pipedrive: [artykułu o synchronizacji e-maili](https://support.pipedrive.com/en/article/email-sync) i [wpisu Pipedrive for Outlook](https://www.pipedrive.com/en/marketplace/app/pipedrive-for-outlook/594c78d1bdbacfbc).
+Dane dostawców sprawdzono 24 grudnia 2026 na podstawie [przewodnika HubSpot po dodatku Office 365](https://knowledge.hubspot.com/connected-email/get-started-with-the-hubspot-sales-office-365-add-in), Microsoftu: [przeglądu Dynamics 365 App for Outlook](https://learn.microsoft.com/en-us/dynamics365/outlook-app/overview), [wymagań App for Outlook](https://learn.microsoft.com/en-us/dynamics365/outlook-app/support-info-deployment), [cennika Dynamics 365 Sales](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing) i [dodatków w nowym Outlooku dla Windows](https://learn.microsoft.com/en-us/office/dev/add-ins/outlook/one-outlook), Salesforce: [przewodnika przygotowania do wycofania](https://help.salesforce.com/s/articleView?id=sales.outlookcrm_sfo_move_retire_prepare.htm&language=en_US&type=5) oraz Pipedrive: [artykułu o synchronizacji e-maili](https://support.pipedrive.com/en/article/email-sync) i [wpisu Pipedrive for Outlook](https://www.pipedrive.com/en/marketplace/app/pipedrive-for-outlook/594c78d1bdbacfbc).

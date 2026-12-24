@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Back to Blog
   by: by Benjamin Wagner
   date: 2025-11-18
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - n8n
     - Workflow Automation
@@ -64,7 +64,7 @@ You have two options. n8n Cloud needs nothing but an account. The Community Edit
 | n8n Cloud Pro | €50 per month, billed annually | 10,000 executions per month, more concurrent executions, admin roles, longer workflow history |
 | Community Edition (self-hosted) | Free to use, you pay for the server | Runs on your infrastructure, under n8n's Sustainable Use License |
 
-Prices checked on 8 October 2026 from [n8n's pricing page](https://n8n.io/pricing/). Monthly billing is also offered and costs more; the page advertises the annual option as a 17% saving. The Cloud trial gives Pro features with a cap of 1,000 executions and needs no credit card.
+Prices checked on 24 December 2026 from [n8n's pricing page](https://n8n.io/pricing/). Monthly billing is also offered and costs more; the page advertises the annual option as a 17% saving. The Cloud trial gives most Pro features with a cap of 1,000 executions and needs no credit card.
 
 Two differences change what a beginner can do:
 
@@ -73,7 +73,7 @@ Two differences change what a beginner can do:
 
 **Choose Cloud** if you want to start today and nobody on the team wants to run a server. **Self-host** if you need unverified community nodes, want the data on your own infrastructure, or expect enough runs that execution caps would cost more than a small server.
 
-To try the Community Edition locally, Docker is the shortest route. This is a minimal version of the command in [n8n's Docker guide](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-docker):
+To try the Community Edition locally, Docker is the shortest route. This is a minimal version of the command in [n8n's Docker guide](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-docker), which n8n now marks as outdated in favour of Docker Compose:
 
 ```bash
 docker volume create n8n_data
@@ -206,7 +206,7 @@ No. The visual editor, expressions and the built-in nodes cover most beginner wo
 </FaqItem>
 
 <FaqItem question="What does n8n cost per month?">
-The self-hosted Community Edition is free; you pay for the server. n8n Cloud Starter costs €20 per month and Pro €50 per month, each billed annually, with 2,500 and 10,000 executions per month respectively (checked on 8 October 2026 on [n8n's pricing page](https://n8n.io/pricing/)). Monthly billing costs more.
+The self-hosted Community Edition is free; you pay for the server. n8n Cloud Starter costs €20 per month and Pro €50 per month, each billed annually, with 2,500 and 10,000 executions per month respectively (checked on 24 December 2026 on [n8n's pricing page](https://n8n.io/pricing/)). Monthly billing costs more.
 </FaqItem>
 
 <FaqItem question="Is n8n open source?">
@@ -218,6 +218,6 @@ Anything that follows "when this happens, do that" across systems with an API: s
 </FaqItem>
 
 <FaqItem question="Where can I continue after this tutorial?">
-n8n's own [first-workflow tutorial](https://docs.n8n.io/build-your-first-workflow) builds a scheduled workflow with an If node and credentials. The [n8n Academy](https://learn.n8n.io/) has the courses Essentials, Integrations and In Practice. For CRM workflows, the [Customermates n8n page](/n8n-crm) shows how the CRM and n8n connect.
+n8n's own [first-workflow tutorial](https://docs.n8n.io/build-your-first-workflow) builds a scheduled workflow that saves a daily weather report to a data table. The [n8n Academy](https://learn.n8n.io/) has the courses Essentials, Integrations and In Practice. For CRM workflows, the [Customermates n8n page](/n8n-crm) shows how the CRM and n8n connect.
 </FaqItem>
 </Faq>

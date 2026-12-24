@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Back to Blog
   by: by Benjamin Wagner
   date: 2025-12-22
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - Google Sheets
     - CRM Template
@@ -29,7 +29,7 @@ blogPost:
 
 Yes, Google Sheets works as a CRM for one to three people. Give each kind of record its own tab (contacts, deals, activities), make every fixed value a dropdown, and let a Dashboard tab count and sum the rest with QUERY and COUNTIFS. Google itself does not sell a CRM: its [Workspace Marketplace](https://workspace.google.com/marketplace/category/business-tools/sales-and-crm) lists third-party ones such as Copper, Pipedrive, Streak and Zoho CRM, and Gmail, Forms and Apps Script are the parts you wire together yourself.
 
-**Start from a file:** [download the Excel CRM workbook (.xlsx)](/templates/crm-template-en.xlsx), then open Google Sheets, choose File › Import, pick the file and select "Create new spreadsheet" ([Google's help page](https://support.google.com/docs/answer/9331167), checked 21 December 2026). The workbook has six sheets plus a Readme, so it is a head start for the tabs below, not a copy of them; there is no public Google Sheets copy to click yet.
+**Start from a file:** [download the Excel CRM workbook (.xlsx)](/templates/crm-template-en.xlsx), then open Google Sheets, choose File › Import, pick the file and select "Create new spreadsheet" ([Google's help page](https://support.google.com/docs/answer/9331167), checked 24 December 2026). The workbook has six sheets plus a Readme, so it is a head start for the tabs below, not a copy of them; there is no public Google Sheets copy to click yet.
 
 Customermates publishes this guide and is the CRM in the migration example at the end. Everything before that section needs only a Google account.
 
@@ -106,7 +106,7 @@ Win rate           =COUNTIF(Deals!E2:E,"Won")/MAX(1,COUNTIF(Deals!E2:E,"Won")+CO
 Past next steps    =COUNTIFS(Deals!J2:J,"<"&TODAY(),Deals!E2:E,"<>Won",Deals!E2:E,"<>Lost")
 ```
 
-Two functions make the Google version better than the Excel one. [QUERY](https://support.google.com/docs/answer/3093343) builds the pipeline by stage as a table that updates itself:
+Two functions keep the Google version up to date by themselves. [QUERY](https://support.google.com/docs/answer/3093343) builds the pipeline by stage as a table that updates itself:
 
 ```
 =QUERY(Deals!A1:K,"select E, count(A), sum(D) where E is not null and E <> 'Won' and E <> 'Lost' group by E label count(A) 'Deals', sum(D) 'Value'",1)
@@ -235,6 +235,6 @@ Yes. The [Excel CRM template](/blog/excel-crm-template) uses the same structure 
 </FaqItem>
 </Faq>
 
-Google details checked on 8 October 2026 against Google's help pages on [tables](https://support.google.com/docs/answer/14239833), [dropdowns](https://support.google.com/docs/answer/186103), [QUERY](https://support.google.com/docs/answer/3093343), [Forms responses](https://support.google.com/docs/answer/2917686), [notifications](https://support.google.com/docs/answer/91588), [filter views](https://support.google.com/docs/answer/3540681), [protected ranges](https://support.google.com/docs/answer/1218656), [Drive file limits](https://support.google.com/drive/answer/37603), the [Apps Script quotas](https://developers.google.com/apps-script/guides/services/quotas) and the [Workspace Marketplace](https://workspace.google.com/marketplace/category/business-tools/sales-and-crm); the File › Import steps were checked on 21 December 2026 on Google's [Excel and Sheets help page](https://support.google.com/docs/answer/9331167).
+Google details checked on 24 December 2026 against Google's help pages on [tables](https://support.google.com/docs/answer/14239833), [dropdowns](https://support.google.com/docs/answer/186103), [QUERY](https://support.google.com/docs/answer/3093343), [Forms responses](https://support.google.com/docs/answer/2917686), [notifications](https://support.google.com/docs/answer/91588), [filter views](https://support.google.com/docs/answer/3540681), [protected ranges](https://support.google.com/docs/answer/1218656), [Drive file limits](https://support.google.com/drive/answer/37603), the [Apps Script quotas](https://developers.google.com/apps-script/guides/services/quotas), the [Workspace Marketplace](https://workspace.google.com/marketplace/category/business-tools/sales-and-crm) and, for the File › Import steps, Google's [Excel and Sheets help page](https://support.google.com/docs/answer/9331167).
 
 The limit of any sheet, this one included: it holds no conversations and no dated next step per client. Customermates imports Excel and CSV, keeps each client's conversations on the client record and a dated next step on every deal; see [pricing](/pricing).

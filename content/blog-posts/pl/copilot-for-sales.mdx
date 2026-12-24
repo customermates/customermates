@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Wróć do bloga
   by: autor Benjamin Wagner
   date: 2026-04-30
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - copilot-for-sales
     - microsoft-copilot
@@ -28,16 +28,16 @@ blogPost:
 
 # Copilot for Sales: co robi Sales agent, czego wymaga i ile kosztuje
 
-Microsoft Copilot for Sales nazywa się teraz **Sales agent**. To dodatek do Outlooka i aplikacja Teams, które wprowadzają dane z Dynamics 365 Sales lub Salesforce Sales Cloud do Microsoft 365, gdzie streszczają wątki e-mailowe, podpowiadają szkice odpowiedzi i piszą podsumowania spotkań. FAQ Microsoftu podaje, że jest dostępny w ramach licencji Microsoft 365 Copilot i zawsze potrzebuje jednego z tych dwóch CRM pod spodem. Sam nie jest CRM-em.
+Microsoft Copilot for Sales nazywa się teraz **Sales agent**. To dodatek do Outlooka i aplikacja Teams, które wprowadzają dane z Dynamics 365 Sales lub Salesforce Sales Cloud do Microsoft 365, gdzie streszczają wątki e-mailowe, podpowiadają szkice odpowiedzi i piszą podsumowania spotkań. Jest częścią licencji Microsoft 365 Copilot albo, tylko na danych z CRM, planów Dynamics 365 Sales Enterprise i Premium, i zawsze potrzebuje jednego z tych dwóch CRM pod spodem. Sam nie jest CRM-em.
 
-Realna cena to więc licencja Copilot plus licencja CRM plus kwalifikujący się plan Microsoft 365. Poniżej znajdziesz, czym naprawdę jest każdy produkt Copilot, kroki konfiguracji, przykład kosztów dla pięciu sprzedawców i tabelę decyzyjną. Customermates publikuje ten poradnik i pojawia się w nim raz, w oznaczonej sekcji dla zespołów, które nie używają Dynamics 365 ani Salesforce.
+Realna cena pełnej wersji to więc licencja Copilot plus licencja CRM plus plan Microsoft 365 z Outlookiem i Teams. Poniżej znajdziesz, czym naprawdę jest każdy produkt Copilot, kroki konfiguracji, przykład kosztów dla pięciu sprzedawców i tabelę decyzyjną. Customermates publikuje ten poradnik i pojawia się w nim raz, w oznaczonej sekcji dla zespołów, które nie używają Dynamics 365 ani Salesforce.
 
 <ArticleSummary title="W skrócie">
   <SummaryItem label="Krótka odpowiedź">Copilot for Sales to dawna nazwa Sales agent: AI w Outlooku i Teams, które czyta i aktualizuje Twoje rekordy w Dynamics 365 Sales lub Salesforce.</SummaryItem>
-  <SummaryItem label="Potrzebujesz">Licencji Microsoft 365 Copilot, kwalifikującego się planu Microsoft 365 oraz Dynamics 365 Sales lub Salesforce Sales Cloud w wersji Professional lub wyższej.</SummaryItem>
+  <SummaryItem label="Potrzebujesz">Licencji Microsoft 365 Copilot (zbędna przy Dynamics 365 Sales Enterprise lub Premium, jeśli wystarczą dane z CRM), planu Microsoft 365 z Outlookiem i Teams oraz Dynamics 365 Sales lub Salesforce Sales Cloud w wersji Professional lub wyższej.</SummaryItem>
   <SummaryItem label="Ceny katalogowe">Microsoft 365 Copilot kosztuje 30 USD za użytkownika miesięcznie, a Dynamics 365 Sales Professional 65 USD, oba płatne rocznie. Pięciu sprzedawców: 475 USD miesięcznie przed planem Microsoft 365.</SummaryItem>
   <SummaryItem label="Poza zakresem">Skrzynki poza Outlookiem, takie jak Gmail, skrzynki współdzielone, lokalne Dynamics lub Exchange oraz chmury rządowe USA.</SummaryItem>
-  <SummaryItem label="Transparentność">Ten poradnik publikuje Customermates. Szczegóły Microsoftu i Salesforce sprawdzono 8 października 2026 na ich własnych stronach.</SummaryItem>
+  <SummaryItem label="Transparentność">Ten poradnik publikuje Customermates. Szczegóły Microsoftu i Salesforce sprawdzono 24 grudnia 2026 na ich własnych stronach.</SummaryItem>
 </ArticleSummary>
 
 ## Pięć rzeczy nazywanych „Copilot” w sprzedaży
@@ -46,10 +46,10 @@ Większość zamieszania wokół tego hasła, czy to „Copilot for Sales”, cz
 
 | Nazwa, którą widzisz | Czym jest | Gdzie działa | Wymaga |
 | --- | --- | --- | --- |
-| Copilot for Sales, teraz Sales agent | AI, które wprowadza dane CRM do Microsoft 365 | Dodatek do Outlooka, aplikacja Teams, czat Microsoft 365 Copilot | Licencji Microsoft 365 Copilot oraz Dynamics 365 Sales lub Salesforce |
-| Copilot in Dynamics 365 Sales | Czat AI i podsumowania wewnątrz CRM Dynamics | Aplikacja Dynamics 365 Sales | Licencji Dynamics 365 Sales; funkcje różnią się w zależności od planu, zobacz tabelę porównawczą na stronie cennika |
-| Microsoft 365 Copilot | Ogólna AI w Wordzie, Excelu, Outlooku i Teams | Aplikacje Microsoft 365 | Kwalifikującego się planu Microsoft 365 |
-| Copilot Studio | Narzędzie Microsoftu do budowania własnych agentów, które mogą wywoływać narzędzia na serwerze MCP | Copilot Studio | Własnego licencjonowania; sprawdź u Microsoftu |
+| Copilot for Sales, teraz Sales agent | AI, które wprowadza dane CRM do Microsoft 365 | Dodatek do Outlooka, aplikacja Teams, czat Microsoft 365 Copilot | Licencji Microsoft 365 Copilot oraz Dynamics 365 Sales lub Salesforce; do pracy tylko na danych z CRM wystarczy Dynamics 365 Sales Enterprise lub Premium |
+| Copilot in Dynamics 365 Sales | Czat AI i podsumowania wewnątrz CRM Dynamics | Aplikacja Dynamics 365 Sales | Planu Dynamics 365 Sales Enterprise lub Premium; według tabeli porównawczej na stronie cennika Professional nie zawiera Copilot |
+| Microsoft 365 Copilot | Ogólna AI w Wordzie, Excelu, Outlooku i Teams | Aplikacje Microsoft 365 | Planu Microsoft 365 z aplikacjami, w których go używasz |
+| Copilot Studio | Narzędzie Microsoftu do budowania własnych agentów, które mogą wywoływać narzędzia na serwerze MCP | Copilot Studio | Dla agentów wewnętrznych licencji Microsoft 365 Copilot (są w jej cenie), poza tym osobnej licencji |
 | Copilot CRM, teraz Homeworks | Niepowiązany z Microsoftem CRM dla usług terenowych w firmach usług domowych | Własna aplikacja | Własnej subskrypcji |
 
 Ostatni wiersz ma znaczenie, jeśli szukasz hasła „Copilot CRM”: [Homeworks](https://www.home.works) to dawny Copilot CRM, platforma dla firm zajmujących się pielęgnacją trawników, ogrodnictwem, myciem okien i podobnymi usługami, z planowaniem, trasami i fakturowaniem. Nie ma nic wspólnego z Microsoftem.
@@ -66,29 +66,29 @@ Sales agent działa w trzech miejscach, według [Microsoft Learn](https://learn.
 
 Sales agent przestrzega reguł dostępu połączonego CRM. Administratorzy mogą udostępnić w panelu Sales do 40 pól na rekord.
 
-Udokumentowane ograniczenia są równie przydatne przy podejmowaniu decyzji. Sales agent nie obsługuje skrzynek współdzielonych, lokalnych wdrożeń Dynamics 365 ani Exchange, ani chmur rządowych USA GCC, GCC High i DoD. Podsumowania spotkań i przygotowanie do nich wymagają Exchange Online. Salesforce musi być w wersji Sales Cloud Professional lub wyższej. Obsługiwane języki i regiony wymienia [raport Microsoftu o międzynarodowej dostępności Copilot](https://www.microsoft.com/en-us/microsoft-365/roadmap?report=copilotproductreport).
+Udokumentowane ograniczenia są równie przydatne przy podejmowaniu decyzji. Sales agent nie obsługuje skrzynek współdzielonych, lokalnych wdrożeń Dynamics 365 ani Exchange, ani chmur rządowych USA GCC, GCC High i DoD. Podsumowania spotkań i przygotowanie do nich wymagają Exchange Online. Salesforce musi być w wersji Sales Cloud Professional lub wyższej. Obsługiwane regiony wymienia [strona Microsoftu o dostępności produktów](https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability) (po angielsku).
 
 ## Wymagania Copilot for Sales: licencje, role, języki i regiony [#wymagania-copilot-for-sales]
 
-Zanim cokolwiek kupisz, sprawdź, czy Twój zespół spełnia wszystkie wymagania naraz. Zestawienie opiera się na stronach Microsoftu sprawdzonych 8 października 2026:
+Zanim cokolwiek kupisz, sprawdź, czy Twój zespół spełnia wszystkie wymagania naraz. Zestawienie opiera się na stronach Microsoftu sprawdzonych 24 grudnia 2026:
 
 | Wymaganie | Co podaje Microsoft |
 | --- | --- |
-| Licencja | Licencja Microsoft 365 Copilot dla każdego sprzedawcy oraz kwalifikujący się plan Microsoft 365 |
+| Licencja | Licencja Microsoft 365 Copilot dla każdego sprzedawcy oraz plan Microsoft 365 z Outlookiem i Teams; z Dynamics 365 Sales Enterprise lub Premium agent działa też bez licencji Copilot, tylko na danych z CRM |
 | CRM | Dynamics 365 Sales albo Salesforce Sales Cloud w wersji Professional lub wyższej |
 | Role w Dynamics 365 | Administratorzy: System Administrator lub System Customizer. Sprzedawcy: Salesperson lub Sales Manager |
 | Poczta i Outlook | Outlook w Windows od wersji 2206, na Macu od 16.78 i w przeglądarce, z Exchange Online; bez skrzynek współdzielonych |
 | Chmury i wdrożenia | Bez lokalnych wdrożeń Dynamics 365 i Exchange oraz bez chmur rządowych USA GCC, GCC High i DoD |
-| Języki i regiony | Wymienia je raport Microsoftu o międzynarodowej dostępności Copilot (link wyżej) |
+| Języki i regiony | Regiony wymienia strona Microsoftu o dostępności produktów (link wyżej); języków Sales agent na niej nie ma |
 
-Dla zespołów w Polsce ostatni wiersz jest tak samo ważny jak licencje. Dokumentacja Microsoftu jest dostępna także po polsku, ale to, które języki i regiony obsługują poszczególne funkcje, trzeba sprawdzić w raporcie dostępności, a nie zakładać z góry. Jeśli Twoi klienci piszą po polsku, przetestuj podsumowania i szkice odpowiedzi na prawdziwych wątkach, zanim kupisz licencje dla całego zespołu.
+Dla zespołów w Polsce ostatni wiersz jest tak samo ważny jak licencje. Dokumentacja Microsoftu jest dostępna także po polsku, ale region trzeba sprawdzić na stronie dostępności, a obsługę języka wypróbować w praktyce, zamiast zakładać ją z góry. Jeśli Twoi klienci piszą po polsku, przetestuj podsumowania i szkice odpowiedzi na prawdziwych wątkach, zanim kupisz licencje dla całego zespołu.
 
 ## Jak skonfigurować Sales agent
 
 Konfiguracja to praca administratora w dwóch centrach administracyjnych i w CRM. Opiera się na stronach instalacji i FAQ Microsoftu:
 
 <Steps>
-  <Step title="Sprawdź licencje">Każdy sprzedawca potrzebuje licencji Microsoft 365 Copilot i licencji CRM. FAQ Microsoftu podaje, że użytkownik bez licencji Copilot widzi komunikat, że nie ma właściwej licencji.</Step>
+  <Step title="Sprawdź licencje">Każdy sprzedawca potrzebuje licencji Microsoft 365 Copilot i licencji CRM; z Dynamics 365 Sales Enterprise lub Premium agent działa też bez licencji Copilot, tylko na danych z CRM. FAQ Microsoftu podaje, że użytkownik bez licencji Copilot widzi komunikat, że nie ma właściwej licencji.</Step>
   <Step title="Przypisz role w CRM">W Dynamics 365 administratorzy potrzebują roli System Administrator lub System Customizer, a sprzedawcy roli Salesperson lub Sales Manager. Salesforce ma własną listę uprawnień.</Step>
   <Step title="Wdróż aplikację">Wdróż ją w centrum administracyjnym Microsoft 365 dla Outlooka i w centrum administracyjnym Teams dla Teams. Pojawienie się w Outlooku może potrwać do 48 godzin.</Step>
   <Step title="Połącz CRM">Każdy użytkownik wyraża zgodę na połączenie swojego konta służbowego z kontem w CRM. Udostępnianie danych nie zaczyna się przed tą zgodą.</Step>
@@ -98,18 +98,18 @@ Konfiguracja to praca administratora w dwóch centrach administracyjnych i w CRM
 
 ## Ile kosztuje Copilot for Sales
 
-Na stronach Microsoftu nie ma już osobnej ceny Copilot for Sales. Płacisz za elementy pod spodem. Ceny sprawdzono 8 października 2026 na amerykańskich stronach cenowych Microsoftu i Salesforce:
+Na stronach Microsoftu nie ma już osobnej ceny Copilot for Sales. Płacisz za elementy pod spodem. Ceny sprawdzono 24 grudnia 2026 na amerykańskich stronach cenowych Microsoftu i Salesforce:
 
 | Składnik | Cena za użytkownika miesięcznie | Źródło |
 | --- | --- | --- |
-| Microsoft 365 Copilot | 30,00 USD, płatne rocznie (31,50 USD płatne miesięcznie przy rocznym zobowiązaniu) | [Microsoft 365 Copilot](https://www.microsoft.com/en-us/copilot/solutions/enterprise) |
-| Microsoft 365 Copilot Business, do 300 użytkowników | Od 18,00 USD płatne rocznie, cena promocyjna do 31 grudnia 2026 (wcześniej od 21,00 USD) | [Cennik Copilot](https://www.microsoft.com/en-us/copilot/pricing/business) |
+| Microsoft 365 Copilot | 30,00 USD, płatne rocznie | [Microsoft 365 Copilot](https://www.microsoft.com/en-us/copilot/solutions/enterprise) |
+| Microsoft 365 Copilot Business, do 300 użytkowników | Od 21,00 USD płatne rocznie (18,00 USD w pierwszym roku przy zakupie do 31 grudnia 2026) | [Cennik Copilot](https://www.microsoft.com/en-us/copilot/pricing/business) |
 | Dynamics 365 Sales Professional | 65,00 USD, płatne rocznie | [Cennik Dynamics 365 Sales](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing) |
 | Dynamics 365 Sales Enterprise | 105,00 USD, płatne rocznie, obejmuje Copilot in Dynamics 365 | ta sama strona |
 | Dynamics 365 Sales Premium | 150,00 USD, płatne rocznie | ta sama strona |
 | Salesforce Sales Cloud Pro Suite | 100,00 USD, rozliczane rocznie | [Cennik Sales Cloud](https://www.salesforce.com/sales/pricing/) |
 
-Microsoft 365 Copilot jest sprzedawany jako dodatek do kwalifikującego się planu Microsoft 365. [Strona Copilot Business](https://www.microsoft.com/en-us/copilot/solutions/business) wymienia Researcher, Analyst i Facilitator jako wliczonych agentów i nie wymienia Sales agent. Jeśli planujesz tańszy plan Business, zapytaj Microsoft, czy Sales agent jest objęty, zanim kupisz.
+Microsoft 365 Copilot nie zawiera aplikacji Microsoft 365; do Outlooka i Teams potrzebujesz planu Microsoft 365. [Strona Copilot Business](https://www.microsoft.com/en-us/copilot/solutions/business) wymienia Researcher, Analyst i Facilitator, a cennik Microsoftu oznacza agentów Sales, Service i Finance jako wliczonych także w plan Business. FAQ nadal wymienia tylko licencję Microsoft 365 Copilot, więc potwierdź to przed zakupem.
 
 **Przykład dla pięciu sprzedawców na Dynamics 365 Sales Professional:** 5 × (30 USD + 65 USD) = **475 USD miesięcznie**, czyli 5700 USD rocznie przy rocznym zobowiązaniu. Dodaj plan Microsoft 365, za który firma już płaci. Ceny podajemy w dolarach, tak jak na amerykańskich stronach Microsoftu i Salesforce; w Polsce oferta może być w złotych i netto bez VAT, więc aktualny koszt sprawdź u Microsoftu albo jego partnera. W Salesforce Pro Suite część CRM kosztuje 100 USD zamiast 65 USD, więc ten sam zespół płaci 650 USD miesięcznie przed Microsoft 365.
 
@@ -151,7 +151,7 @@ Dawna nazwa Sales agent Microsoftu: dodatek do Outlooka i aplikacja Teams, któr
 </FaqItem>
 
 <FaqItem question="Ile kosztuje Microsoft Sales Copilot?">
-Microsoft nie podaje już osobnej ceny. Jego FAQ mówi, że Sales agent jest dostępny w ramach licencji Microsoft 365 Copilot, która w USA kosztuje 30 USD za użytkownika miesięcznie przy płatności rocznej. Potrzebujesz też kwalifikującego się planu Microsoft 365 i CRM: Dynamics 365 Sales Professional kosztuje 65 USD za użytkownika miesięcznie, Enterprise 105 USD, Salesforce Sales Cloud Pro Suite 100 USD, wszystko rozliczane rocznie. Microsoft 365 Copilot Business zaczyna się od 18 USD przy płatności rocznej, ale jego strona nie wymienia Sales agent. Ceny sprawdzono 8 października 2026 na stronach cenowych [Microsoft 365 Copilot](https://www.microsoft.com/en-us/copilot/solutions/enterprise), [Dynamics 365 Sales](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing) i [Sales Cloud](https://www.salesforce.com/sales/pricing/).
+Microsoft nie podaje już osobnej ceny. Jego FAQ mówi, że Sales agent jest dostępny w ramach licencji Microsoft 365 Copilot, która w USA kosztuje 30 USD za użytkownika miesięcznie przy płatności rocznej. Z Dynamics 365 Sales Enterprise lub Premium działa też bez tej licencji, tylko na danych z CRM. Potrzebujesz też planu Microsoft 365 z Outlookiem i Teams oraz CRM: Dynamics 365 Sales Professional kosztuje 65 USD za użytkownika miesięcznie, Enterprise 105 USD, Salesforce Sales Cloud Pro Suite 100 USD, wszystko rozliczane rocznie. Microsoft 365 Copilot Business zaczyna się od 21 USD przy płatności rocznej (18 USD w pierwszym roku przy zakupie do 31 grudnia 2026), a jego cennik oznacza Sales agent jako wliczony. Ceny sprawdzono 24 grudnia 2026 na stronach cenowych [Microsoft 365 Copilot](https://www.microsoft.com/en-us/copilot/solutions/enterprise), [Dynamics 365 Sales](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing) i [Sales Cloud](https://www.salesforce.com/sales/pricing/).
 </FaqItem>
 
 <FaqItem question="Czy Copilot for Sales działa z Salesforce?">
@@ -167,11 +167,11 @@ Opłaca się, gdy sprzedawcy i tak spędzają dzień w Outlooku i Teams, a CRM (
 </FaqItem>
 
 <FaqItem question="Jakie są wymagania Copilot for Sales?">
-Licencja Microsoft 365 Copilot i kwalifikujący się plan Microsoft 365, Dynamics 365 Sales albo Salesforce Sales Cloud w wersji Professional lub wyższej, odpowiednie role w CRM, Outlook z Exchange Online oraz język i region objęte raportem dostępności Microsoftu. Szczegóły są w tabeli wymagań wyżej.
+Licencja Microsoft 365 Copilot (zbędna przy Dynamics 365 Sales Enterprise lub Premium, jeśli wystarczą dane z CRM), plan Microsoft 365 z Outlookiem i Teams, Dynamics 365 Sales albo Salesforce Sales Cloud w wersji Professional lub wyższej, odpowiednie role w CRM, Outlook z Exchange Online oraz region wymieniony na stronie dostępności Microsoftu. Szczegóły są w tabeli wymagań wyżej.
 </FaqItem>
 
 <FaqItem question="Czy Copilot for Sales jest dostępny po polsku?">
-Microsoft publikuje dokumentację także po polsku, ale to, czy dany język i region są obsługiwane przez funkcje Sales agent, wynika z raportu o międzynarodowej dostępności Copilot. Sprawdź go przed zakupem i przetestuj na własnych wątkach.
+Microsoft publikuje dokumentację także po polsku, ale jego strona o dostępności produktów wymienia tylko regiony, a nie języki Sales agent. Sprawdź tam swój region przed zakupem i przetestuj polski na własnych wątkach.
 </FaqItem>
 
 <FaqItem question="Czy Microsoft Copilot to CRM?">
@@ -183,4 +183,4 @@ Zwykle jedną z dwóch rzeczy: Microsoft Copilot używanym z CRM, jak opisano na
 </FaqItem>
 </Faq>
 
-Szczegóły dotyczące konkurencji sprawdzono 8 października 2026 w: [Microsoft Learn: Sales agent](https://learn.microsoft.com/en-us/microsoft-sales-copilot/introduction), [FAQ Sales agent](https://learn.microsoft.com/en-us/microsoft-sales-copilot/sales-m365-copilot-faq), [Copilot in Dynamics 365 Sales](https://learn.microsoft.com/en-us/dynamics365/sales/copilot-overview), [Copilot Studio i MCP](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp), [Microsoft 365 Copilot](https://www.microsoft.com/en-us/copilot/solutions/enterprise), [cennik Microsoft 365 Copilot](https://www.microsoft.com/en-us/copilot/pricing/business), [Microsoft 365 Copilot Business](https://www.microsoft.com/en-us/copilot/solutions/business), [cennik Dynamics 365 Sales](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing), [cennik Salesforce Sales Cloud](https://www.salesforce.com/sales/pricing/) i [Homeworks](https://www.home.works).
+Szczegóły dotyczące konkurencji sprawdzono 24 grudnia 2026 w: [Microsoft Learn: Sales agent](https://learn.microsoft.com/en-us/microsoft-sales-copilot/introduction), [FAQ Sales agent](https://learn.microsoft.com/en-us/microsoft-sales-copilot/sales-m365-copilot-faq), strony pomocy Microsoftu o Sales agent w Microsoft 365 Copilot i o licencjach Copilot, [Copilot in Dynamics 365 Sales](https://learn.microsoft.com/en-us/dynamics365/sales/copilot-overview), [Copilot Studio i MCP](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp), [Microsoft 365 Copilot](https://www.microsoft.com/en-us/copilot/solutions/enterprise), [cennik Microsoft 365 Copilot](https://www.microsoft.com/en-us/copilot/pricing/business), [Microsoft 365 Copilot Business](https://www.microsoft.com/en-us/copilot/solutions/business), [cennik Dynamics 365 Sales](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing), [cennik Salesforce Sales Cloud](https://www.salesforce.com/sales/pricing/) i [Homeworks](https://www.home.works).

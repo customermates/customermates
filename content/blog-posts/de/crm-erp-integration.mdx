@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Zurück zum Blog
   by: von Benjamin Wagner
   date: 2026-01-03
-  updated: 2026-10-29
+  updated: 2026-12-24
   tags:
     - CRM
     - ERP
@@ -30,7 +30,7 @@ Bei einer CRM-ERP-Integration tauschen das System, in dem Sie verkaufen, und das
 
 Für kleine Teams ist ein einzelner Datenfluss in eine Richtung der richtige Anfang: Ein gewonnener Deal legt im ERP den Kunden und einen Auftrag an, und die Auftragsnummer kommt zurück an den Deal. Gibt es für Ihre beiden Systeme einen fertigen Connector, nutzen Sie ihn. Sonst bauen Sie die Anbindung über die REST-API und die Webhooks des ERP, mit einer Automatisierungsplattform wie n8n oder einem kleinen eigenen Dienst.
 
-Diesen Leitfaden veröffentlicht Customermates, ein KI-CRM. Customermates ist ausschließlich ein CRM, ohne ERP-Funktionen und ohne fertigen ERP-Connector; der Abschnitt dazu unten zeigt die Anbindung über REST-API und Webhooks. Die Angaben zu den ERP-Anbietern wurden am 8. Oktober 2026 auf deren eigenen Seiten geprüft, die Links stehen am Ende.
+Diesen Leitfaden veröffentlicht Customermates, ein KI-CRM. Customermates ist ausschließlich ein CRM, ohne ERP-Funktionen und ohne fertigen ERP-Connector; der Abschnitt dazu unten zeigt die Anbindung über REST-API und Webhooks. Die Angaben zu den ERP-Anbietern wurden am 24. Dezember 2026 auf deren eigenen Seiten geprüft, die Links stehen am Ende.
 
 Für eine feste Integration und einen KI-Client zeigt der [Vergleich MCP vs API am selben Kundendatensatz](/blog/mcp-vs-api), wie sich die Wahl auswirkt. Die Werkzeugerkennung verändert, wie der Client einen Aufruf findet. Anmeldung und Berechtigungen gelten weiterhin.
 
@@ -72,7 +72,7 @@ Ein CRM verwaltet die Menschen, an die Sie verkaufen, und die Deals, an denen Si
 | Direkte API-Anbindung | Ein enger, wertvoller Datenfluss zwischen zwei stabilen APIs, und jemand im Team programmiert | Authentifizierung, Wiederholungen, API-Versionswechsel und Monitoring liegen bei Ihnen |
 | Middleware oder Integrationsdienst | Mehrere Systeme oder hohes Volumen, mit gemeinsamem Datenmodell und Warteschlangen | Mehr Bausteine. Für fünf Felder zu schwer |
 
-Wer nach einer „CRM-ERP-Komplettlösung“ sucht, meint oft einen fünften Weg: eine Suite. Odoo zum Beispiel liefert eine CRM-App neben seinen ERP-Apps, das Kundenkonto ist also gemeinsam und es gibt nichts zu synchronisieren. Der Preis dafür: Sie arbeiten mit dem CRM der Suite. Die externe API stellt Odoo nur im Tarif „Custom“ bereit; wer ein fremdes System an Odoo anbinden will, braucht also diesen Tarif.
+Wer nach einer „CRM-ERP-Komplettlösung“ sucht, meint oft einen fünften Weg: eine Suite. Odoo zum Beispiel liefert eine CRM-App neben seinen ERP-Apps, das Kundenkonto ist also gemeinsam und es gibt nichts zu synchronisieren. Der Preis dafür: Sie arbeiten mit dem CRM der Suite. Die externe API stellt Odoo nur im Tarif „Custom“ bereit; wer aus einem fremden System auf Odoo zugreifen will, braucht also diesen Tarif.
 
 ## Synchronisationsmuster und wann sie passen
 
@@ -230,4 +230,4 @@ Ja, über REST-API und Webhooks, mit einer Automatisierungsplattform oder einem 
 </FaqItem>
 </Faq>
 
-Die Angaben zu den ERP-Anbietern wurden am 8. Oktober 2026 geprüft: Microsoft [Business Central API v2.0](https://learn.microsoft.com/de-de/dynamics365/business-central/dev-itpro/api-reference/v2.0/) und [Business-Central-Webhooks](https://learn.microsoft.com/de-de/dynamics365/business-central/dev-itpro/api-reference/v2.0/dynamics-subscriptions), Odoo [externe API für Version 18](https://www.odoo.com/documentation/18.0/developer/reference/external_api.html), [externe API für Version 19](https://www.odoo.com/documentation/19.0/developer/reference/external_api.html) und [Preise](https://www.odoo.com/pricing-plan), die [Lexware-API-Dokumentation](https://developers.lexware.io/docs/) und die [Xentral-Entwicklerdokumentation](https://developer.xentral.com/).
+Die Angaben zu den ERP-Anbietern wurden am 24. Dezember 2026 geprüft: Microsoft [Business Central API v2.0](https://learn.microsoft.com/de-de/dynamics365/business-central/dev-itpro/api-reference/v2.0/) und [Business-Central-Webhooks](https://learn.microsoft.com/de-de/dynamics365/business-central/dev-itpro/api-reference/v2.0/dynamics-subscriptions), Odoo [externe API für Version 18](https://www.odoo.com/documentation/18.0/developer/reference/external_api.html), [externe API für Version 19](https://www.odoo.com/documentation/19.0/developer/reference/external_api.html) und [Preise](https://www.odoo.com/pricing-plan), die [Lexware-API-Dokumentation](https://developers.lexware.io/docs/) und die [Xentral-Entwicklerdokumentation](https://developer.xentral.com/).

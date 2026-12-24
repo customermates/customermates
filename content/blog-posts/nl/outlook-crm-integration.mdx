@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Terug naar de blog
   by: door Benjamin Wagner
   date: 2025-12-18
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - Outlook CRM Integration
     - Microsoft 365 CRM
@@ -30,7 +30,7 @@ Een Outlook CRM integratie doet een van twee taken, en goede integraties doen al
 
 De echte vraag is dus waar je team wil werken. Werkt iedereen de hele dag in Outlook, kies dan een CRM met een degelijke add-in plus server-side synchronisatie. Beantwoorden mensen liever e-mail vanuit het CRM, naast de deal en de andere kanalen, kies dan een CRM dat de mailbox binnenhaalt. Eén technische controle geldt voor iedereen: de nieuwe Outlook voor Windows draait alleen webadd-ins, dus oudere COM- of VSTO-plug-ins werken daar niet meer.
 
-Customermates publiceert deze gids. Customermates, een AI-native CRM, kiest de derde aanpak: er is geen Outlook-add-in en Outlook-mail komt in plaats daarvan in de eigen inbox. De leveranciersgegevens hieronder zijn op 8 oktober 2026 gecontroleerd op de eigen pagina's van de leveranciers, die aan het einde zijn gelinkt.
+Customermates publiceert deze gids. Customermates, een AI-native CRM, kiest de derde aanpak: er is geen Outlook-add-in en Outlook-mail komt in plaats daarvan in de eigen inbox. De leveranciersgegevens hieronder zijn op 24 december 2026 gecontroleerd op de eigen pagina's van de leveranciers, die aan het einde zijn gelinkt.
 
 <ArticleSummary title="In het kort">
   <SummaryItem label="Add-in">Een paneel in Outlook om records op te zoeken, een e-mail vast te leggen of een contactpersoon aan te maken. Handig als het team Outlook nooit verlaat.</SummaryItem>
@@ -56,17 +56,17 @@ De meeste CRM's in de volgende tabel combineren de eerste twee: een add-in om di
 |---|---|---|---|
 | HubSpot | HubSpot Sales Office 365-add-in om e-mails te volgen en vast te leggen en de verkooptools van HubSpot in de inbox te gebruiken | Je inbox moet met HubSpot zijn verbonden om de add-in te gebruiken | HubSpot vermeldt de add-in voor alle producten en abonnementen. Het helpartikel noemt klassiek en nieuw Outlook voor Windows, klassiek en nieuw Outlook voor Mac en Outlook op het web |
 | Microsoft Dynamics 365 Sales | Dynamics 365 App for Outlook op desktop, web en mobiel: koppel e-mails, vergaderingen en afspraken aan een account, opportunity of case | Server-side synchronisatie draait op de achtergrond ongeveer elke 15 minuten; contactpersonen kunnen tussen Exchange en Dynamics 365 synchroniseren | Niet ondersteund op gedeelde mailboxen van Microsoft 365. Sales Professional staat vermeld voor $65 per gebruiker per maand, jaarlijks betaald |
-| Salesforce | De Outlook-integratie, een zijpaneel in Outlook | Einstein Activity Capture voor synchronisatie van e-mail en afspraken | Salesforce for Outlook, het oudere desktopproduct, wordt uitgefaseerd; Salesforce raadt in plaats daarvan de Outlook-integratie en Einstein Activity Capture aan |
+| Salesforce | De Outlook-integratie, een zijpaneel in Outlook | Einstein Activity Capture voor synchronisatie van e-mail en afspraken | Salesforce for Outlook, het oudere desktopproduct, stopt op 30 januari 2027; Salesforce raadt in plaats daarvan de Outlook-integratie en Einstein Activity Capture aan |
 | Pipedrive | Pipedrive for Outlook, een Marketplace-app van Baymats AB, voor desktop en web; 7 dagen gratis proefperiode, daarna een betaald abonnement | E-mailsynchronisatie vanaf Growth, met Office 365 / Outlook, Exchange (EWS) en IMAP; koppelt gesprekken aan deals, leads of projecten | E-mailsynchronisatie biedt ook tracking van geopende mails. De add-in is een product van een derde partij met een eigen abonnement |
 | Customermates | Geen add-in | Outlook-mailbox in de CRM-inbox vanaf Pro in Customermates Cloud; afspraken die je plant komen in je Outlook-agenda | Geen synchronisatie van Outlook-contactpersonen en geen tweerichtingssynchronisatie van de agenda. Details in de volgende paragrafen |
 
-Prijzen veranderen; de prijs van Dynamics 365 is op 8 oktober 2026 gecontroleerd op [de prijspagina van Microsoft](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing).
+Prijzen veranderen; de prijs van Dynamics 365 is op 24 december 2026 gecontroleerd op [de prijspagina van Microsoft](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing).
 
 ## De controle voor de nieuwe Outlook voor Windows
 
 De ontwikkelaarsdocumentatie van Microsoft is duidelijk: VSTO- en COM-add-ins worden niet ondersteund in de nieuwe Outlook op Windows, en leveranciers moeten migreren naar een Outlook-webadd-in. Klassiek Outlook op Windows draait ze nog wel. Als een gebruiker overstapt naar de nieuwe client, installeert Outlook webvarianten van bestaande COM-add-ins waar die bestaan.
 
-Twee details van dezelfde pagina zijn belangrijk voor CRM-kopers. Microsoft noemt "CRM and tracking services" als ondersteund scenario voor webadd-ins. "Data sync service", de tweerichtingssynchronisatie van mailitems, noemt Microsoft slechts gedeeltelijk ondersteund. En de nieuwe client vraagt op dit moment een werk- of schoolaccount van Microsoft 365 op Exchange Online; on-premises-, hybride en soevereine Exchange-accounts worden nog niet ondersteund.
+Twee details van dezelfde pagina zijn belangrijk voor CRM-kopers. Microsoft noemt "Customer relationship management (CRM) and tracking services" als ondersteund scenario voor webadd-ins. "Data sync service", de tweerichtingssynchronisatie van mailitems, noemt Microsoft slechts gedeeltelijk ondersteund. En add-ins in de nieuwe client vragen een Microsoft-account, zoals een werk- of schoolaccount van Microsoft 365 op Exchange Online; on-premises-, hybride en soevereine Exchange-accounts worden nog niet ondersteund.
 
 In de praktijk: stapt je team over op de nieuwe Outlook, vraag dan aan elke leverancier of zijn add-in een webadd-in is en test hem in de nieuwe client voordat je migreert. Server-side synchronisatie en een mailbox in het CRM zijn helemaal niet afhankelijk van de Outlook-client. Werkt je team met Google Workspace in plaats van Microsoft 365, lees dan de gids over [Gmail CRM integratie](/blog/gmail-crm-integration).
 
@@ -152,11 +152,11 @@ Nee. Outlook is een e-mail- en agendaclient met contactpersonen en taken, maar z
 </FaqItem>
 
 <FaqItem question="Werken CRM-add-ins in de nieuwe Outlook voor Windows?">
-Alleen webadd-ins werken. Microsoft stelt dat COM- en VSTO-add-ins niet worden ondersteund in de nieuwe Outlook op Windows, terwijl klassiek Outlook ze nog draait. De nieuwe client vraagt voorlopig ook een werk- of schoolaccount van Microsoft 365 op Exchange Online.
+Alleen webadd-ins werken. Microsoft stelt dat COM- en VSTO-add-ins niet worden ondersteund in de nieuwe Outlook op Windows, terwijl klassiek Outlook ze nog draait. In de nieuwe Outlook vragen add-ins ook een Microsoft-account, en on-premises Exchange-accounts worden nog niet ondersteund.
 </FaqItem>
 
 <FaqItem question="Wordt Salesforce for Outlook stopgezet?">
-Ja. Salesforce faseert Salesforce for Outlook, het oudere desktopproduct, uit en raadt de Outlook-integratie (een zijpaneel in Outlook) en Einstein Activity Capture aan voor synchronisatie van e-mail en afspraken. Controleer de releasenotes van Salesforce voor de datum die voor jouw org geldt.
+Ja. Salesforce faseert Salesforce for Outlook, het oudere desktopproduct, uit en raadt de Outlook-integratie (een zijpaneel in Outlook) en Einstein Activity Capture aan voor synchronisatie van e-mail en afspraken. De datum is 30 januari 2027.
 </FaqItem>
 
 <FaqItem question="Integreert HubSpot met Outlook, en is dat gratis?">
@@ -168,4 +168,4 @@ Sommige CRM's doen dit. Dynamics 365 synchroniseert bijvoorbeeld contactpersonen
 </FaqItem>
 </Faq>
 
-Leveranciersgegevens: verificatie op 8 oktober 2026 aan de hand van [de gids van HubSpot voor de Office 365-add-in](https://knowledge.hubspot.com/connected-email/get-started-with-the-hubspot-sales-office-365-add-in), het [overzicht van de Dynamics 365 App for Outlook](https://learn.microsoft.com/en-us/dynamics365/outlook-app/overview), de [vereisten van de App for Outlook](https://learn.microsoft.com/en-us/dynamics365/outlook-app/support-info-deployment), de [prijzen van Dynamics 365 Sales](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing) en [add-ins in de nieuwe Outlook op Windows](https://learn.microsoft.com/en-us/office/dev/add-ins/outlook/one-outlook), de [gids van Salesforce over de uitfasering](https://help.salesforce.com/s/articleView?id=sales.outlookcrm_sfo_move_retire_prepare.htm&language=en_US&type=5) en het [artikel over e-mailsynchronisatie](https://support.pipedrive.com/en/article/email-sync) en de [vermelding van Pipedrive for Outlook](https://www.pipedrive.com/en/marketplace/app/pipedrive-for-outlook/594c78d1bdbacfbc) van Pipedrive.
+Leveranciersgegevens: verificatie op 24 december 2026 aan de hand van [de gids van HubSpot voor de Office 365-add-in](https://knowledge.hubspot.com/connected-email/get-started-with-the-hubspot-sales-office-365-add-in), het [overzicht van de Dynamics 365 App for Outlook](https://learn.microsoft.com/en-us/dynamics365/outlook-app/overview), de [vereisten van de App for Outlook](https://learn.microsoft.com/en-us/dynamics365/outlook-app/support-info-deployment), de [prijzen van Dynamics 365 Sales](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing) en [add-ins in de nieuwe Outlook op Windows](https://learn.microsoft.com/en-us/office/dev/add-ins/outlook/one-outlook), de [gids van Salesforce over de uitfasering](https://help.salesforce.com/s/articleView?id=sales.outlookcrm_sfo_move_retire_prepare.htm&language=en_US&type=5) en het [artikel over e-mailsynchronisatie](https://support.pipedrive.com/en/article/email-sync) en de [vermelding van Pipedrive for Outlook](https://www.pipedrive.com/en/marketplace/app/pipedrive-for-outlook/594c78d1bdbacfbc) van Pipedrive.

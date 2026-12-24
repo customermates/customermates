@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Volver al blog
   by: por Benjamin Wagner
   date: 2025-12-22
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - Google Sheets
     - Plantilla de CRM
@@ -117,7 +117,7 @@ Tasa de éxito             =COUNTIF(Oportunidades!E2:E,"Ganada")/MAX(1,COUNTIF(O
 Siguientes pasos vencidos =COUNTIFS(Oportunidades!J2:J,"<"&TODAY(),Oportunidades!E2:E,"<>Ganada",Oportunidades!E2:E,"<>Perdida")
 ```
 
-Dos funciones hacen que la versión de Google sea mejor que la de Excel. [QUERY](https://support.google.com/docs/answer/3093343) construye el pipeline por etapa como una tabla que se actualiza sola. La consulta entre comillas se queda en inglés:
+Dos funciones mantienen al día por sí solas la versión de Google. [QUERY](https://support.google.com/docs/answer/3093343) construye el pipeline por etapa como una tabla que se actualiza sola. La consulta entre comillas se queda en inglés:
 
 ```
 =QUERY(Oportunidades!A1:K,"select E, count(A), sum(D) where E is not null and E <> 'Ganada' and E <> 'Perdida' group by E label count(A) 'Oportunidades', sum(D) 'Valor'",1)
@@ -260,4 +260,4 @@ Sí. La [plantilla de CRM en Excel](/blog/excel-crm-template) usa la misma estru
 </FaqItem>
 </Faq>
 
-Datos de Google comprobados el 8 de octubre de 2026 en las páginas de ayuda de Google sobre [tablas](https://support.google.com/docs/answer/14239833), [menús desplegables](https://support.google.com/docs/answer/186103), [QUERY](https://support.google.com/docs/answer/3093343), [respuestas de Formularios](https://support.google.com/docs/answer/2917686), [notificaciones](https://support.google.com/docs/answer/91588), [vistas de filtro](https://support.google.com/docs/answer/3540681), [rangos protegidos](https://support.google.com/docs/answer/1218656), [límites de archivos de Drive](https://support.google.com/drive/answer/37603), las [cuotas de Apps Script](https://developers.google.com/apps-script/guides/services/quotas) y el [Workspace Marketplace](https://workspace.google.com/marketplace/category/business-tools/sales-and-crm).
+Datos de Google comprobados el 24 de diciembre de 2026 en las páginas de ayuda de Google sobre [tablas](https://support.google.com/docs/answer/14239833), [menús desplegables](https://support.google.com/docs/answer/186103), [QUERY](https://support.google.com/docs/answer/3093343), [respuestas de Formularios](https://support.google.com/docs/answer/2917686), [notificaciones](https://support.google.com/docs/answer/91588), [vistas de filtro](https://support.google.com/docs/answer/3540681), [rangos protegidos](https://support.google.com/docs/answer/1218656), [límites de archivos de Drive](https://support.google.com/drive/answer/37603), las [cuotas de Apps Script](https://developers.google.com/apps-script/guides/services/quotas) y el [Workspace Marketplace](https://workspace.google.com/marketplace/category/business-tools/sales-and-crm).

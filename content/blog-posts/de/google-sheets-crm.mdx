@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Zurück zum Blog
   by: von Benjamin Wagner
   date: 2025-12-22
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - Google Sheets
     - CRM Vorlage
@@ -104,7 +104,7 @@ Gewinnrate             =COUNTIF(Deals!E2:E;"Gewonnen")/MAX(1;COUNTIF(Deals!E2:E;
 Überfällige Schritte   =COUNTIFS(Deals!J2:J;"<"&TODAY();Deals!E2:E;"<>Gewonnen";Deals!E2:E;"<>Verloren")
 ```
 
-Zwei Funktionen machen die Google-Fassung besser als die Excel-Vorlage. [QUERY](https://support.google.com/docs/answer/3093343?hl=de) baut die Pipeline nach Phase als Tabelle, die sich selbst aktualisiert. Die Abfrage in Anführungszeichen bleibt englisch:
+Zwei Funktionen halten die Google-Fassung von selbst aktuell. [QUERY](https://support.google.com/docs/answer/3093343?hl=de) baut die Pipeline nach Phase als Tabelle, die sich selbst aktualisiert. Die Abfrage in Anführungszeichen bleibt englisch:
 
 ```
 =QUERY(Deals!A1:K;"select E, count(A), sum(D) where E is not null and E <> 'Gewonnen' and E <> 'Verloren' group by E label count(A) 'Deals', sum(D) 'Wert'";1)
@@ -233,4 +233,4 @@ Ja. Die [CRM Excel Vorlage](/blog/excel-crm-template) nutzt denselben Aufbau mit
 </FaqItem>
 </Faq>
 
-Angaben zu Google geprüft am 8. Oktober 2026 anhand der Google-Hilfeseiten zu [Tabellen](https://support.google.com/docs/answer/14239833?hl=de), [Drop-down-Listen](https://support.google.com/docs/answer/186103?hl=de), [QUERY](https://support.google.com/docs/answer/3093343?hl=de), [Formularantworten](https://support.google.com/docs/answer/2917686?hl=de), [Benachrichtigungen](https://support.google.com/docs/answer/91588?hl=de), [Filteransichten](https://support.google.com/docs/answer/3540681?hl=de), [geschützten Bereichen](https://support.google.com/docs/answer/1218656?hl=de) und [Dateilimits in Drive](https://support.google.com/drive/answer/37603?hl=de), der [Apps-Script-Kontingente](https://developers.google.com/apps-script/guides/services/quotas) und des [Workspace Marketplace](https://workspace.google.com/marketplace/category/business-tools/sales-and-crm?hl=de).
+Angaben zu Google geprüft am 24. Dezember 2026 anhand der Google-Hilfeseiten zu [Tabellen](https://support.google.com/docs/answer/14239833?hl=de), [Drop-down-Listen](https://support.google.com/docs/answer/186103?hl=de), [QUERY](https://support.google.com/docs/answer/3093343?hl=de), [Formularantworten](https://support.google.com/docs/answer/2917686?hl=de), [Benachrichtigungen](https://support.google.com/docs/answer/91588?hl=de), [Filteransichten](https://support.google.com/docs/answer/3540681?hl=de), [geschützten Bereichen](https://support.google.com/docs/answer/1218656?hl=de) und [Dateilimits in Drive](https://support.google.com/drive/answer/37603?hl=de), der [Apps-Script-Kontingente](https://developers.google.com/apps-script/guides/services/quotas) und des [Workspace Marketplace](https://workspace.google.com/marketplace/category/business-tools/sales-and-crm?hl=de).

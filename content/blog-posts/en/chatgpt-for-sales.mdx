@@ -34,10 +34,10 @@ This guide covers prompts by deal stage, a call-note workflow, the data rules pe
 
 <ArticleSummary title="At a glance">
   <SummaryItem label="Short answer">Use ChatGPT for research, drafts and summaries. Keep the decision, the send button and the record of truth with people and the CRM.</SummaryItem>
-  <SummaryItem label="Setup">Put your offer, ideal client and tone into a Project or custom GPT once, so every prompt starts with that context. OpenAI lists Projects on every personal plan, Free included.</SummaryItem>
+  <SummaryItem label="Setup">Put your offer, ideal client and tone into a Project once, so every prompt starts with that context. OpenAI lists Projects on every personal plan, Free included.</SummaryItem>
   <SummaryItem label="Customer data">On personal plans, turn off "Improve the model for everyone". On Business and Enterprise, OpenAI does not train on business data by default and offers a DPA.</SummaryItem>
-  <SummaryItem label="CRM writes">MCP apps with write actions need ChatGPT Business, Enterprise or Edu, on the web only. OpenAI's help page names no personal plan, so not Pro either.</SummaryItem>
-  <SummaryItem label="Disclosure">Customermates publishes this guide. OpenAI details were checked on 8 October 2026 against OpenAI's own pages, the MCP rules on 24 December 2026.</SummaryItem>
+  <SummaryItem label="CRM writes">OpenAI's help page offers MCP apps with write actions on ChatGPT Business, Enterprise and Edu, on the web only. Its pricing page also ticks developer mode (beta) for Plus and Pro.</SummaryItem>
+  <SummaryItem label="Disclosure">Customermates publishes this guide. OpenAI details were checked on 24 December 2026 against OpenAI's own pages.</SummaryItem>
 </ArticleSummary>
 
 ## Where ChatGPT helps in sales, and where it does not
@@ -56,7 +56,7 @@ The rule that follows from the table: ChatGPT prepares, you decide and send. A w
 
 ## Set it up once: a sales Project
 
-Before the prompts, give ChatGPT the context it would otherwise ask for every time. In a Project or a custom GPT, add:
+Before the prompts, give ChatGPT the context it would otherwise ask for every time. In a Project, add:
 
 - your offer in five sentences, with prices if you name them;
 - your ideal client: industry, size, the role that buys, the problem that triggers a purchase;
@@ -64,7 +64,7 @@ Before the prompts, give ChatGPT the context it would otherwise ask for every ti
 - the objections you hear most and how you answer them;
 - tone rules, for example: "Short sentences. No 'I hope this finds you well'. One question per email."
 
-OpenAI's pricing page lists Projects on every personal plan, Free included, and custom GPTs among the Plus features. Keep one Project for outbound and one for account work, because a Project stuffed with everything gives vaguer answers.
+OpenAI's pricing page lists Projects on every personal plan, Free included. OpenAI retired custom GPTs on 11 December 2026. Keep one Project for outbound and one for account work, because a Project stuffed with everything gives vaguer answers.
 
 ## Prompts by deal stage
 
@@ -179,7 +179,7 @@ This is a working checklist, not legal advice. Your data protection officer deci
 | Outbound at volume with multi-step cadences | A sales engagement tool with sequences and deliverability controls. ChatGPT drafts, it does not send cadences |
 | Calls recorded and transcribed automatically | A meeting recorder plus the call-note prompt above, or an automation that does both |
 
-ChatGPT does not replace a system that stores the deal history. Its memory belongs to one user, and a chat history is not something a colleague can pick up when you are on holiday.
+ChatGPT does not replace a system that stores the deal history. Its memory belongs to one user, and when you are on holiday a colleague can pick up only the chats you keep in a shared Project.
 
 ## Connecting ChatGPT to a CRM
 
@@ -191,13 +191,13 @@ There are three ways, from simplest to most direct.
 
 For the third route, OpenAI's help center (checked 24 December 2026) says:
 
-- Custom MCP servers and full MCP support, including write actions, are available on ChatGPT Business, Enterprise and Edu. The page names no personal plan, so not Pro either.
+- Custom MCP servers and full MCP support, including write actions, are available on ChatGPT Business, Enterprise and Edu. The page names no personal plan; OpenAI's pricing page ticks developer mode (beta) for Plus and Pro too.
 - It runs on ChatGPT web only, not on mobile.
 - On Business, only admins and owners can create and publish the connection. Enterprise and Edu admins can let selected members create one; publishing stays with admins and owners.
 - You add the server in ChatGPT under **Plugins**, with the plus button and **Add custom MCP server**. Developer mode no longer has to be turned on first.
 - ChatGPT may ask for confirmation before write actions, depending on the app's permissions and the action.
 
-So a small team that wants ChatGPT to update the CRM needs ChatGPT Business, and an admin who adds the app once. Claude's connector rules differ; the [Claude CRM guide](/blog/claude-crm) covers them.
+So a small team that wants ChatGPT to update the CRM is safest with ChatGPT Business and an admin who adds the app once. Claude's connector rules differ; the [Claude CRM guide](/blog/claude-crm) covers them.
 
 Two risks matter once it works. A connected AI acts with the permissions of the person who connected it. And if your CRM can send email or chat messages, a send call sends. Ask for drafts and send them yourself.
 
@@ -205,7 +205,7 @@ Two risks matter once it works. A connected AI acts with the permissions of the 
 
 *Disclosure: Customermates publishes this guide.* Customermates is a source-available, AI-native CRM built in Germany for small client-facing teams such as consultants and agencies. It works with ChatGPT in two ways.
 
-**Your ChatGPT, through MCP.** The MCP endpoint is part of every plan and of the self-hosted core. In ChatGPT you add an app with the URL of your Customermates address followed by `/api/v1/mcp`, choose OAuth, sign in and click **Approve** on the consent screen. The [connector guide](/docs/connect-custom-connector) has the steps and an API-key fallback. ChatGPT then has [[derived.mcp.tools.total]] tools, among them tools for contacts, organizations, deals, services, tasks and your own lists, their notes and fields. The model runs on your ChatGPT plan, so this uses no Customermates AI credits. Customermates does not stop a tool call to ask for confirmation, so set the app's permissions in ChatGPT and ask for drafts rather than sends.
+**Your ChatGPT, through MCP.** The MCP endpoint is part of every plan and of the self-hosted core. In ChatGPT you add an app with the URL of your Customermates address followed by `/api/v1/mcp`, choose OAuth, sign in and click **Approve** on the consent screen. The [connector guide](/docs/connect-custom-connector) has the steps and an API-key fallback. ChatGPT then has up to [[derived.mcp.tools.total]] tools, among them tools for contacts, organizations, deals, services, tasks and your own lists, their notes and fields. The model runs on your ChatGPT plan, so this uses no Customermates AI credits. Customermates does not stop a tool call to ask for confirmation, so set the app's permissions in ChatGPT and ask for drafts rather than sends.
 
 Prompts to test the connection. Customermates has no preset stages, so they assume a deals list whose Stage field has a Proposal option; swap in your own stage and record names:
 
@@ -245,7 +245,7 @@ Yes. OpenAI's terms for individuals include an addendum for commercial and busin
 </FaqItem>
 
 <FaqItem question="How do I connect ChatGPT to my CRM?">
-Through an MCP app, an automation tool such as n8n, or copy and paste. MCP apps with write actions currently need ChatGPT Business, Enterprise or Edu, on the web, and an admin who creates the app. Your CRM must offer an MCP server; Customermates' address ends in /api/v1/mcp.
+Through an MCP app, an automation tool such as n8n, or copy and paste. OpenAI's help page offers MCP apps with write actions on ChatGPT Business, Enterprise and Edu, on the web, with an admin who creates the app. Your CRM must offer an MCP server; Customermates' address ends in /api/v1/mcp.
 </FaqItem>
 
 <FaqItem question="Should I use ChatGPT for outbound or get a dedicated sales tool?">
@@ -257,4 +257,4 @@ It depends on the job. A general assistant such as ChatGPT or Claude fits resear
 </FaqItem>
 </Faq>
 
-OpenAI details checked on 8 October 2026 against [Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) (read again on 24 December 2026), [Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt), [Data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt), [Enterprise privacy](https://openai.com/enterprise-privacy/), [ChatGPT pricing](https://chatgpt.com/pricing/) and the [EU Terms of Use](https://openai.com/policies/eu-terms-of-use/).
+OpenAI details checked on 24 December 2026 against [Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt), [Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt), [Data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt), [Enterprise privacy](https://openai.com/enterprise-privacy/), [ChatGPT pricing](https://chatgpt.com/pricing/), the [EU Terms of Use](https://openai.com/policies/eu-terms-of-use/) and OpenAI's help pages on GPTs and on Projects.

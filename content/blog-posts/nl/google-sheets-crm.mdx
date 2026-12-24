@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Terug naar de blog
   by: door Benjamin Wagner
   date: 2025-12-22
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - Google Sheets
     - CRM-template
@@ -106,7 +106,7 @@ Winrate               =COUNTIF(Deals!E2:E,"Gewonnen")/MAX(1,COUNTIF(Deals!E2:E,"
 Verlopen vervolgstappen  =COUNTIFS(Deals!J2:J,"<"&TODAY(),Deals!E2:E,"<>Gewonnen",Deals!E2:E,"<>Verloren")
 ```
 
-Twee functies maken de Google-versie beter dan die in Excel. [QUERY](https://support.google.com/docs/answer/3093343) bouwt de pipeline per fase als een tabel die zichzelf bijwerkt:
+Twee functies houden de Google-versie vanzelf actueel. [QUERY](https://support.google.com/docs/answer/3093343) bouwt de pipeline per fase als een tabel die zichzelf bijwerkt:
 
 ```
 =QUERY(Deals!A1:K,"select E, count(A), sum(D) where E is not null and E <> 'Gewonnen' and E <> 'Verloren' group by E label count(A) 'Deals', sum(D) 'Waarde'",1)
@@ -235,4 +235,4 @@ Ja. De [Excel CRM-template](/blog/excel-crm-template) gebruikt dezelfde structuu
 </FaqItem>
 </Faq>
 
-Verificatie van de Google-gegevens op 8 oktober 2026, aan de hand van de helppagina's van Google over [tabellen](https://support.google.com/docs/answer/14239833), [dropdowns](https://support.google.com/docs/answer/186103), [QUERY](https://support.google.com/docs/answer/3093343), [formulierreacties](https://support.google.com/docs/answer/2917686), [meldingen](https://support.google.com/docs/answer/91588), [filterweergaven](https://support.google.com/docs/answer/3540681), [beveiligde bereiken](https://support.google.com/docs/answer/1218656), [bestandslimieten van Drive](https://support.google.com/drive/answer/37603), de [quota voor Apps Script](https://developers.google.com/apps-script/guides/services/quotas) en de [Workspace Marketplace](https://workspace.google.com/marketplace/category/business-tools/sales-and-crm).
+Verificatie van de Google-gegevens op 24 december 2026, aan de hand van de helppagina's van Google over [tabellen](https://support.google.com/docs/answer/14239833), [dropdowns](https://support.google.com/docs/answer/186103), [QUERY](https://support.google.com/docs/answer/3093343), [formulierreacties](https://support.google.com/docs/answer/2917686), [meldingen](https://support.google.com/docs/answer/91588), [filterweergaven](https://support.google.com/docs/answer/3540681), [beveiligde bereiken](https://support.google.com/docs/answer/1218656), [bestandslimieten van Drive](https://support.google.com/drive/answer/37603), de [quota voor Apps Script](https://developers.google.com/apps-script/guides/services/quotas) en de [Workspace Marketplace](https://workspace.google.com/marketplace/category/business-tools/sales-and-crm).

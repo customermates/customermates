@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Voltar ao blog
   by: por Benjamin Wagner
   date: 2026-03-04
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - Comparação de CRM
     - Tabela comparativa de CRM
@@ -26,9 +26,9 @@ blogPost:
 
 # Comparação de CRM: recursos, preços e custo real lado a lado
 
-Fazer a comparação de CRMs só pela lista de recursos engana, porque quase todo CRM tem contatos, um pipeline e alguma automação. O que os separa é o plano em que um recurso começa e quanto esse plano custa para a sua equipe. As tabelas abaixo mostram os dois pontos para nove CRMs, usando a página de preços de cada fornecedor, seguidos de um cálculo de custo em dois anos e de uma matriz de notas para os seus dois candidatos finais.
+Fazer a comparação de CRMs só pela lista de recursos engana, porque quase todo CRM tem contatos, um pipeline e alguma automação. O que os separa é o plano em que um recurso começa e quanto esse plano custa para a sua equipe. As tabelas abaixo mostram os dois pontos para nove CRMs, usando as páginas de cada fornecedor, seguidos de um cálculo de custo em dois anos e de uma matriz de notas para os seus dois candidatos finais.
 
-Os fatos dos fornecedores foram verificados em 8 de outubro de 2026. O Customermates publica esta comparação e é um dos nove; ele é descrito em uma seção própria, identificada. Para uma lista curta organizada por caso de uso, leia [os melhores softwares de CRM](/blog/crm-systems).
+Os fatos dos fornecedores foram verificados em 24 de dezembro de 2026. O Customermates publica esta comparação e é um dos nove; ele é descrito em uma seção própria, identificada. Para uma lista curta organizada por caso de uso, leia [os melhores softwares de CRM](/blog/crm-systems).
 
 <ArticleSummary title="Em resumo">
   <SummaryItem label="Compare planos, não produtos">Workflows, sequências e limites de API costumam ficar um ou dois planos acima do preço de entrada. Calcule o preço do plano que tem o que você não pode ficar sem.</SummaryItem>
@@ -39,25 +39,25 @@ Os fatos dos fornecedores foram verificados em 8 de outubro de 2026. O Customerm
 
 ## Comparativo de CRM: qual plano tem qual recurso
 
-Cada célula indica o primeiro plano em que a página de preços do fornecedor lista o recurso. "Não listado" significa que a página de preços do fornecedor não mostrava o recurso na data da verificação. "Não comparado aqui" significa que a página de preços não deixava o plano claro, então deixei em aberto em vez de adivinhar. Para o Customermates, "Não tem" significa que o produto não oferece o recurso. Em ordem alfabética, com o Customermates por último.
+Cada célula indica o primeiro plano em que as páginas do fornecedor listam o recurso. "Não listado" significa que a página de preços do fornecedor não mostrava o recurso na data da verificação. "Não comparado aqui" significa que a página de preços não deixava o plano claro, então deixei em aberto em vez de adivinhar. Para o Customermates, "Não tem" significa que o produto não oferece o recurso. Em ordem alfabética, com o Customermates por último.
 
 | CRM | Opção gratuita | Automação de workflows | Sequências | Ligações | Visão de previsão de vendas | API |
 | --- | --- | --- | --- | --- | --- | --- |
-| Close | Teste de 14 dias | Growth | Growth (workflows) | Todos os planos | Não listado | Todos os planos |
-| Freshsales | Teste de 21 dias | Growth (workflows básicos) | Pro | Growth | Enterprise | Não listado na página de preços |
-| HubSpot Sales Hub | Free Tools, até 2 usuários | Starter: até 50 workflows com gatilhos e ações restritos; Professional: 300 totalmente personalizáveis | Planos pagos | Não comparado aqui | Professional | Não listado na página de preços |
+| Close | Teste de 14 dias | Growth | Growth (workflows) | Todos os planos | Relatórios de receita esperada | MCP em todos os planos, API de alto volume a partir do Essentials |
+| Freshsales | Plano gratuito, 3 usuários; teste de 14 dias | Growth (workflows básicos) | Pro | Todos os planos | Pro | Growth |
+| HubSpot Sales Hub | Free Tools, até 2 usuários | Starter: até 50 workflows com gatilhos e ações restritos; Professional: 300 totalmente personalizáveis | Professional | Não comparado aqui | Professional | Não listado na página de preços |
 | Microsoft Dynamics 365 Sales | Teste gratuito | Sales Professional (automação básica da força de vendas) | Não comparado aqui | Não comparado aqui | Enterprise (automação avançada da força de vendas) | Não comparado aqui |
-| monday CRM | Teste de 14 dias, sem plano gratuito | Standard (250 por mês) | Pro | Não listado | Não listado | Ultimate (25.000 chamadas por dia) |
-| Pipedrive | Teste de 14 dias, sem plano gratuito | Growth (etapas if/else) | Growth | Não comparado aqui | Growth | O Premium lista 150.000 tokens de API |
+| monday CRM | Teste de 14 dias, sem plano gratuito | Standard (250 por mês) | Pro | Standard (agente de IA para ligações) | Pro | Standard (1.000 chamadas por dia) |
+| Pipedrive | Teste de 14 dias, sem plano gratuito | Growth (etapas if/else) | Growth | Não comparado aqui | Growth | Todos os planos; no Premium, 150.000 tokens de API por assento por dia |
 | Salesforce Sales Cloud | Free Suite | Starter Suite (fluxos de vendas, distribuição de leads) | Não comparado aqui | Não comparado aqui | Pro Suite | Não comparado aqui |
-| Zoho CRM | Edição gratuita, 3 usuários | A edição gratuita lista automação de workflows | Não comparado aqui | Standard (ligações integradas) | Edição gratuita e acima | Edição gratuita, 5.000 chamadas por dia |
+| Zoho CRM | Edição gratuita, 3 usuários | A edição gratuita lista automação de workflows | Não comparado aqui | Standard (ligações integradas) | Standard | Edição gratuita, 5.000 chamadas por dia |
 | Customermates | Teste de [[commercial.trial.days]] dias; plano gratuito hospedado para [[commercial.limit.free.maxMembers]] pessoa; edição Community gratuita para hospedar na sua própria empresa | Automações sem IA em todos os planos; Rotinas no Customermates Cloud, mais webhooks para o seu próprio n8n | Não tem | Não tem | Pipeline ponderado pelas probabilidades das etapas, sem previsão de vendas | REST, webhooks e MCP em todos os planos pagos |
 
 Duas coisas que esta tabela não consegue mostrar. Ter um recurso no plano não significa que ele seja bom para o seu trabalho, e os limites variam: os workflows do HubSpot Starter têm gatilhos e ações restritos, e o plano Standard do monday limita as automações a 250 por mês. Confira o limite, não só o nome do plano, e confirme as células em aberto durante o teste.
 
 ## Preços lado a lado
 
-Preços verificados em 8 de outubro de 2026 na página de preços de cada fornecedor, por usuário por mês, sem impostos. A moeda é a que a página exibia. Para uma empresa no Brasil, o valor em reais depende do câmbio e dos impostos de cada fornecedor: peça um orçamento em reais antes de decidir.
+Preços verificados em 24 de dezembro de 2026 na página de preços de cada fornecedor, por usuário por mês, sem impostos. A moeda é a que a página exibia. Para uma empresa no Brasil, o valor em reais depende do câmbio e dos impostos de cada fornecedor: peça um orçamento em reais antes de decidir.
 
 | CRM | Plano pago de entrada | Planos superiores | Observação sobre a cobrança |
 | --- | --- | --- | --- |
@@ -88,7 +88,7 @@ O preço de entrada raramente é o plano em que uma equipe fica. Esta tabela cal
 | Salesforce Pro Suite | Orçamentos e previsão de vendas | US$ 12.000 | Nenhuma listada | US$ 12.000 |
 | Customermates Pro | Caixa de entrada unificada, [[commercial.entitlement.pro.includedAccountsPerUser]] conta conectada por usuário | [[commercial.price.pro.monthly.seats.5.months.24]] | Nenhuma | [[commercial.price.pro.monthly.seats.5.months.24]] |
 
-Complementos podem mudar esses números. A Freshworks vende o Freddy AI como complemento pago, e o Close repassa o uso de ligações e SMS ao custo.
+Complementos podem mudar esses números. A Freshworks vende as sessões do Freddy AI Agent como complemento pago, e o Close cobra ligações e SMS pelo uso, além do plano.
 
 ### A fórmula de custo para a sua própria lista
 
@@ -164,7 +164,7 @@ Para uma pequena equipe que lida diretamente com clientes, a linha a testar é o
 Para vê-lo listado ao lado de outras ferramentas em um diretório independente, procure o [Customermates no Toolradar](https://toolradar.com/tools/customermates).
 
 <AcquisitionCallout title="Quando procurar outra opção" variant="boundary">
-  O Customermates não tem telefonia, sequências de e-mail nem disparo em massa, aplicativo móvel nativo nem previsão de receita além das etapas ponderadas, e o plano gratuito hospedado vai até [[commercial.limit.free.maxMembers]] pessoa. Se você vende por telefone, compare o Close. Se precisa de sequências, o Pipedrive Growth e o HubSpot Sales Hub as incluem. Se quer começar de graça, o HubSpot Free Tools e a edição gratuita do Zoho CRM não custam nada. Grandes organizações com uma equipe de administração combinam mais com o Salesforce ou o Dynamics 365.
+  O Customermates não tem telefonia, sequências de e-mail nem disparo em massa, aplicativo móvel nativo nem previsão de receita além das etapas ponderadas, e o plano gratuito hospedado vai até [[commercial.limit.free.maxMembers]] pessoa. Se você vende por telefone, compare o Close. Se precisa de sequências, o Pipedrive Growth e o HubSpot Sales Hub Professional as incluem. Se quer começar de graça, o HubSpot Free Tools e a edição gratuita do Zoho CRM não custam nada. Grandes organizações com uma equipe de administração combinam mais com o Salesforce ou o Dynamics 365.
 </AcquisitionCallout>
 
 ## Perguntas frequentes
@@ -187,7 +187,7 @@ Operacional, analítico e colaborativo são os três que a maioria dos guias cit
 </FaqItem>
 
 <FaqItem question="Qual CRM é gratuito?">
-O HubSpot Free Tools cobre até 2 usuários, a edição gratuita do Zoho CRM 3 usuários, e o Salesforce lista um Free Suite. Pipedrive e monday CRM não têm plano gratuito. O Customermates Cloud tem um plano gratuito para [[commercial.limit.free.maxMembers]] pessoa e [[commercial.limit.free.maxRecords]] registros, sem a caixa de entrada, o Mate nem as rotinas; a edição Community pode ser hospedada pela sua própria empresa, sem taxa de licença, sem a caixa de entrada nem o Mate. Veja o [guia de CRM grátis](/blog/free-crm).
+O HubSpot Free Tools cobre até 2 usuários, a edição gratuita do Zoho CRM e o plano gratuito do Freshsales 3 usuários cada, e o Salesforce lista um Free Suite. Pipedrive e monday CRM não têm plano gratuito. O Customermates Cloud tem um plano gratuito para [[commercial.limit.free.maxMembers]] pessoa e [[commercial.limit.free.maxRecords]] registros, sem a caixa de entrada, o Mate nem as rotinas; a edição Community pode ser hospedada pela sua própria empresa, sem taxa de licença, sem a caixa de entrada nem o Mate. Veja o [guia de CRM grátis](/blog/free-crm).
 </FaqItem>
 
 <FaqItem question="Posso trocar de CRM depois?">
@@ -195,4 +195,4 @@ Sim, se você testar a saída antes de assinar. Exporte um tipo de registro dura
 </FaqItem>
 </Faq>
 
-Detalhes dos concorrentes verificados em 8 de outubro de 2026 em [preços do Close](https://close.com/pricing), [preços do Freshsales](https://www.freshworks.com/crm/pricing/), [preços do HubSpot Sales Hub](https://www.hubspot.com/pricing/sales), [preços do Dynamics 365 Sales](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing), [preços do monday CRM](https://mondaycrm.ai/pricing), [preços do Pipedrive](https://www.pipedrive.com/pricing), [planos do Pipedrive](https://support.pipedrive.com/en/article/new-pipedrive-plans), [preços do Salesforce Sales Cloud](https://www.salesforce.com/sales/pricing/), [anúncio da IDC pelo Salesforce](https://www.salesforce.com/news/stories/idc-crm-market-share-ranking-2026/) e [preços do Zoho CRM](https://www.zoho.com/crm/zohocrm-pricing.html).
+Detalhes dos concorrentes verificados em 24 de dezembro de 2026 em [preços do Close](https://close.com/pricing), [preços do Freshsales](https://www.freshworks.com/crm/pricing/), [preços do HubSpot Sales Hub](https://www.hubspot.com/pricing/sales), [preços do Dynamics 365 Sales](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing), [preços do monday CRM](https://mondaycrm.ai/pricing), [preços do Pipedrive](https://www.pipedrive.com/pricing), [planos do Pipedrive](https://support.pipedrive.com/en/article/new-pipedrive-plans), [preços do Salesforce Sales Cloud](https://www.salesforce.com/sales/pricing/), [anúncio da IDC pelo Salesforce](https://www.salesforce.com/news/stories/idc-crm-market-share-ranking-2026/) e [preços do Zoho CRM](https://www.zoho.com/crm/zohocrm-pricing.html), além da página de relatórios do Close, da comparação de planos da Freshworks, do artigo da HubSpot sobre sequências e do artigo do Pipedrive sobre limites de uso.

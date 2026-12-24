@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Wróć do bloga
   by: autor Benjamin Wagner
   date: 2026-04-30
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - ai-sales-agent
     - Agenci AI
@@ -32,7 +32,7 @@ AI sales agent (po polsku agent AI do sprzedaży albo agent sprzedażowy AI) to 
 
 Większość produktów sprzedawanych pod tą nazwą obejmuje jeden kawałek pracy: odpowiadanie na leady przychodzące, prospecting wychodzący (często nazywany AI SDR albo AI BDR), research kont albo utrzymywanie CRM w aktualności. Dziś niezawodnie przejmują research, pierwsze szkice, kierowanie zgłoszeń i prowadzenie rekordów. Wybór, do kogo kierować ofertę, ocena szansy i odpowiedzialność za ofertę zostają przy ludziach.
 
-Ten poradnik publikuje Customermates, CRM typu AI native, i opisuje własną konfigurację w wyraźnie oznaczonej sekcji. Fakty o innych dostawcach pochodzą z ich własnych stron, sprawdzonych 8 października 2026.
+Ten poradnik publikuje Customermates, CRM typu AI native, i opisuje własną konfigurację w wyraźnie oznaczonej sekcji. Fakty o innych dostawcach pochodzą z ich własnych stron, sprawdzonych 24 grudnia 2026.
 
 <ArticleSummary title="W skrócie">
   <SummaryItem label="Czym jest">Model językowy z uprawnieniem do używania narzędzi sprzedażowych. Czyta, decyduje o następnym kroku i działa, według zasad, które ustawiasz.</SummaryItem>
@@ -48,10 +48,10 @@ Ta etykieta obejmuje produkty, które robią bardzo różne rzeczy. Przykłady s
 
 | Rodzaj | Co robi | Przykład ze strony dostawcy | Pasuje, gdy |
 |---|---|---|---|
-| Kwalifikacja leadów przychodzących | Odpowiada odwiedzającym stronę i nowym leadom, zadaje pytania kwalifikujące, proponuje terminy spotkań | [Agentforce SDR od Salesforce](https://www.salesforce.com/sales/ai-sales-agent/) wita odwiedzających stronę, tworzy rekordy leadów, odpowiada na pytania o produkt i proponuje terminy z kalendarza w czasie rzeczywistym. [Julian od 11x](https://www.11x.ai/) to agent telefoniczny dla potencjalnych klientów, którzy sami się zgłaszają | Przychodzi wiele zapytań, a wolne odpowiedzi kosztują Cię szanse |
-| Prospecting wychodzący (AI SDR lub BDR) | Szuka leadów, pisze i wysyła wiadomości, obsługuje odpowiedzi, umawia spotkania | [Ava od Artisan](https://www.artisan.co/ai-sales-agent) obejmuje wyszukiwanie leadów, wzbogacanie danych, tworzenie kampanii, autonomiczne odpowiedzi i planowanie, z kontrolami typu human-in-the-loop. [Alice od 11x](https://www.11x.ai/) prowadzi wielokanałowe sekwencje przez e-mail, telefon, czat, sieci społecznościowe, SMS i WhatsApp | Sprzedajesz na duży, dobrze zdefiniowany rynek przez outreach na zimno |
+| Kwalifikacja leadów przychodzących | Odpowiada odwiedzającym stronę i nowym leadom, zadaje pytania kwalifikujące, proponuje terminy spotkań | [Agentforce od Salesforce](https://www.salesforce.com/sales/ai-sales-agent/) wita odwiedzających stronę, tworzy rekordy leadów, odpowiada na pytania o produkt i proponuje terminy z kalendarza w czasie rzeczywistym. [Julian od 11x](https://www.11x.ai/) to agent telefoniczny dla potencjalnych klientów, którzy sami się zgłaszają | Przychodzi wiele zapytań, a wolne odpowiedzi kosztują Cię szanse |
+| Prospecting wychodzący (AI SDR lub BDR) | Szuka leadów, pisze i wysyła wiadomości, obsługuje odpowiedzi, umawia spotkania | [Ava od Artisan](https://www.artisan.co/ai-sales-agent) obejmuje wyszukiwanie leadów, wzbogacanie danych, tworzenie kampanii, autonomiczne odpowiedzi i planowanie, z kontrolami typu human-in-the-loop. [11x](https://www.11x.ai/) prowadzi wielokanałowe sekwencje przez e-mail, telefon, czat, sieci społecznościowe, SMS i WhatsApp | Sprzedajesz na duży, dobrze zdefiniowany rynek przez outreach na zimno |
 | Research i wsparcie handlowców | Przygotowuje noty o kontach i kontaktach, streszcza szanse, wskazuje te, które utknęły | [Salesloft](https://www.salesloft.com/platform/ai-agents) wymienia agentów do researchu kont, researchu osób, streszczeń szans i wskazówek o szansach, które utknęły | Handlowcy już prowadzą dzień w platformie sales engagement, takiej jak Salesloft |
-| Obsługa CRM | Czyta i zmienia rekordy, pisze i wysyła wiadomości na podstawie historii rozmów, działa według harmonogramu lub przy zmianach rekordów | [Prospecting Agent od HubSpot](https://www.hubspot.com/products/artificial-intelligence) monitoruje sygnały zakupowe, uruchamia spersonalizowany outreach i pisze szkice follow-upów oraz aktualizacje CRM po spotkaniach. Asystent Customermates, Mate (sekcja niżej) | Chcesz, by CRM był utrzymywany w aktualności na podstawie prawdziwych rozmów |
+| Obsługa CRM | Czyta i zmienia rekordy, pisze i wysyła wiadomości na podstawie historii rozmów, działa według harmonogramu lub przy zmianach rekordów | [Prospecting Agent od HubSpot](https://www.hubspot.com/products/artificial-intelligence) monitoruje sygnały zakupowe i uruchamia spersonalizowany outreach; AI od HubSpot pisze też szkice follow-upów oraz aktualizacje CRM po spotkaniach. Asystent Customermates, Mate (sekcja niżej) | Chcesz, by CRM był utrzymywany w aktualności na podstawie prawdziwych rozmów |
 
 **AI SDR a AI BDR.** Dostawcy używają obu terminów swobodnie. AI SDR (sales development representative) zwykle kwalifikuje leady i przekazuje handlowcowi szansę gotową do spotkania, przychodzącą lub wychodzącą. AI BDR (business development representative) zwykle otwiera nowe rozmowy wychodzące. Porównuj kroki, które produkt faktycznie wykonuje, a nie jego etykietę.
 
@@ -88,17 +88,17 @@ Kroki 3, 4 i 7 zwracają się najszybciej w większości zespołów, bo wymagaj�
 
 W pracy z leadami przychodzącymi częściowo. Agent przychodzący może odpowiedzieć odwiedzającemu w nocy, zadać pytania kwalifikujące i zaproponować termin spotkania, i tu zysk jest najbardziej widoczny. W pracy wychodzącej w sprzedaży opartej na relacjach nie. Agent potrafi badać i pisać szkice znacznie szybciej niż człowiek, ale nie oceni, które z pięćdziesięciu wiarygodnych kont warto poświęcić czas wspólnika, ani nie zauważy, że ostatni wpis kontaktu sprawia, że moment jest zły.
 
-[Agentforce](/blog/agentforce) to dobry przypadek testowy. Salesforce opisuje swojego agenta SDR jako pracującego na leadach przychodzących w granicach ustawionych przez Ciebie, odpowiadającego na pytania na podstawie danych Twojej firmy i proponującego terminy z kalendarza. To zastępuje część pracy przy pierwszej odpowiedzi. Nie zastępuje osoby, która odpowiada za targetowanie, rozmowy odkrywcze i przekazanie.
+[Agentforce](/blog/agentforce) to dobry przypadek testowy. Salesforce opisuje swojego agenta sprzedażowego jako pracującego na leadach przychodzących w granicach ustawionych przez Ciebie, odpowiadającego na pytania na podstawie danych Twojej firmy i proponującego terminy z kalendarza. To zastępuje część pracy przy pierwszej odpowiedzi. Nie zastępuje osoby, która odpowiada za targetowanie, rozmowy odkrywcze i przekazanie.
 
 ### Ile kosztuje AI sales agent?
 
-Zależy od modelu cenowego. Ceny Agentforce, sprawdzone 8 października 2026 na [stronie cennika Salesforce](https://www.salesforce.com/agentforce/pricing/):
+Zależy od modelu cenowego. Ceny Agentforce, sprawdzone 24 grudnia 2026 na [stronie cennika Salesforce](https://www.salesforce.com/agentforce/pricing/):
 
 | Model cenowy Agentforce | Cena | Przykład obliczenia |
 |---|---|---|
 | Flex Credits | 500 USD za 100 000 kredytów; akcja Agentforce zużywa 20 kredytów (akcja głosowa 30) | 20 kredytów kosztuje 0,10 USD, więc 10 000 akcji miesięcznie kosztuje 1000 USD |
 | Za rozmowę | 2 USD za rozmowę, dla agentów obsługujących klientów | 800 rozmów przychodzących miesięcznie kosztuje 1600 USD |
-| Dodatek do Sales Cloud | 125 USD za użytkownika miesięcznie, z nielimitowanym użyciem Agentforce przez pracowników | Pięcioosobowy zespół płaci 625 USD miesięcznie ponad licencje Sales Cloud |
+| Dodatek do Sales Cloud | 150 USD za użytkownika miesięcznie, z nielimitowanym użyciem Agentforce przez pracowników | Pięcioosobowy zespół płaci 750 USD miesięcznie ponad licencje Sales Cloud |
 
 Agenci wychodzący dodają koszty, które nigdy nie pojawiają się w cenniku agenta: dane leadów, domeny i skrzynki do wysyłki oraz godziny, które ktoś spędza na przeglądaniu szkiców i poprawianiu rekordów. Policz je, zanim zaczniesz porównywać ceny katalogowe.
 
@@ -175,7 +175,7 @@ Customermates nie jest autonomicznym agentem wychodzącym. Nie ma własnej bazy 
 
 <Faq>
 <FaqItem question="Który AI sales agent jest najlepszy?">
-Nie ma jednego najlepszego. Agent przychodzący, taki jak Agentforce SDR, pasuje do zespołu, który dostaje wiele zapytań. Agent wychodzący, taki jak Artisan czy 11x, pasuje do prospectingu na dużą skalę, o ile pozwala na to prawo. Agent w CRM pasuje do zespołu, którego rozmowy już trwają i który chce, by rekordy nadążały za wątkami. Wybieraj według tego, skąd biorą się Twoje rozmowy, i zacznij od pilotażu.
+Nie ma jednego najlepszego. Agent przychodzący, taki jak Agentforce, pasuje do zespołu, który dostaje wiele zapytań. Agent wychodzący, taki jak Artisan czy 11x, pasuje do prospectingu na dużą skalę, o ile pozwala na to prawo. Agent w CRM pasuje do zespołu, którego rozmowy już trwają i który chce, by rekordy nadążały za wątkami. Wybieraj według tego, skąd biorą się Twoje rozmowy, i zacznij od pilotażu.
 </FaqItem>
 
 <FaqItem question="Czym różni się agent AI od asystenta i copilota?">
@@ -195,11 +195,11 @@ Nie w sprzedaży opartej na relacjach. AI przejmuje dużą część pisania: res
 </FaqItem>
 
 <FaqItem question="Czy Agentforce może zastąpić mój zespół BDR?">
-Może przejąć część pierwszej odpowiedzi na leady przychodzące: Salesforce opisuje swojego agenta SDR, który odpowiada na pytania leadów na podstawie danych Twojej firmy i proponuje terminy spotkań, w granicach ustawionych przez Ciebie. Targetowanie, rozmowy odkrywcze i przekazanie nadal wymagają człowieka. Uruchom go najpierw na jednym źródle leadów i porównaj jego decyzje kwalifikacyjne z decyzjami Twojego zespołu.
+Może przejąć część pierwszej odpowiedzi na leady przychodzące: Salesforce opisuje swojego agenta sprzedażowego, który odpowiada na pytania leadów na podstawie danych Twojej firmy i proponuje terminy spotkań, w granicach ustawionych przez Ciebie. Targetowanie, rozmowy odkrywcze i przekazanie nadal wymagają człowieka. Uruchom go najpierw na jednym źródle leadów i porównaj jego decyzje kwalifikacyjne z decyzjami Twojego zespołu.
 </FaqItem>
 
 <FaqItem question="Ile kosztuje AI sales agent?">
-Modele cenowe się różnią: za użytkownika, za rozmowę, za akcję albo za kredyt. Salesforce podaje 2 USD za rozmowę albo Flex Credits po 500 USD za 100 000, z 20 kredytami na akcję Agentforce, sprawdzone 8 października 2026. Dolicz dane leadów, skrzynki i czas przeglądu, których potrzebuje agent wychodzący, zanim zaczniesz porównywać.
+Modele cenowe się różnią: za użytkownika, za rozmowę, za akcję albo za kredyt. Salesforce podaje 2 USD za rozmowę albo Flex Credits po 500 USD za 100 000, z 20 kredytami na akcję Agentforce, sprawdzone 24 grudnia 2026. Dolicz dane leadów, skrzynki i czas przeglądu, których potrzebuje agent wychodzący, zanim zaczniesz porównywać.
 </FaqItem>
 
 <FaqItem question="Czym różni się AI SDR od AI BDR?">
@@ -211,4 +211,4 @@ E-maile reklamowe bez uprzedniej wyraźnej zgody są niedopuszczalnym uciążliw
 </FaqItem>
 </Faq>
 
-Dane dostawców i przepisy sprawdzone 8 października 2026 w: [Salesforce Agentforce SDR](https://www.salesforce.com/sales/ai-sales-agent/), [cenniku Agentforce](https://www.salesforce.com/agentforce/pricing/), [HubSpot AI](https://www.hubspot.com/products/artificial-intelligence), [Salesloft AI agents](https://www.salesloft.com/platform/ai-agents), [Artisan Ava](https://www.artisan.co/ai-sales-agent), [11x](https://www.11x.ai/) i [§ 7 UWG](https://dejure.org/gesetze/UWG/7.html).
+Dane dostawców i przepisy sprawdzone 24 grudnia 2026 w: [Salesforce AI sales agents](https://www.salesforce.com/sales/ai-sales-agent/), [cenniku Agentforce](https://www.salesforce.com/agentforce/pricing/), [HubSpot AI](https://www.hubspot.com/products/artificial-intelligence), [Salesloft AI agents](https://www.salesloft.com/platform/ai-agents), [Artisan Ava](https://www.artisan.co/ai-sales-agent), [11x](https://www.11x.ai/) i [§ 7 UWG](https://dejure.org/gesetze/UWG/7.html).

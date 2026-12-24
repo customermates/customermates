@@ -152,14 +152,14 @@ Zwei Grenzen sollten Sie einplanen: Jeder API-Key handelt als Mitglied des Works
 
 ## Wie andere CRMs den API-Zugang begrenzen
 
-Diese Seite wird von Customermates veröffentlicht. Die Angaben stammen aus der Dokumentation der jeweiligen Anbieter, geprüft am 8. Oktober 2026. Sie ändern sich, folgen Sie daher den Links, bevor Sie damit planen.
+Diese Seite wird von Customermates veröffentlicht. Die Angaben stammen aus der Dokumentation der jeweiligen Anbieter, geprüft am 24. Dezember 2026. Sie ändern sich, folgen Sie daher den Links, bevor Sie damit planen.
 
 | CRM | API im kostenlosen oder Einstiegstarif | Wie die Nutzung begrenzt wird |
 |---|---|---|
 | [HubSpot](https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines) | Ja | Private Apps in Free und Starter: 100 Anfragen pro 10 Sekunden und 250.000 täglich pro Konto, mehr in Professional und Enterprise |
 | [Pipedrive](https://www.pipedrive.com/en/features/crm-api) | Jeder Tarif enthält ein API-Token | [Tägliches Token-Budget](https://pipedrive.readme.io/docs/core-api-concepts-rate-limiting): 30.000 Basis-Tokens mal Tarif-Multiplikator mal Nutzerlizenzen |
 | [Zoho CRM](https://www.zoho.com/crm/developer/docs/api/v8/api-limits.html) | Ja, auch in der Free Edition | Credits pro 24 Stunden: 5.000 in Free, in bezahlten Editionen mehr pro Nutzer |
-| [EspoCRM](https://docs.espocrm.com/development/api/) | Ja, auch in der [kostenlosen selbst gehosteten Version](https://www.espocrm.com/) | API-Key, HMAC oder Basic Auth über eigene API-Nutzer, deren Rollen die Rechte festlegen |
+| [EspoCRM](https://docs.espocrm.com/development/api/) | Ja, auch in der [kostenlosen selbst gehosteten Version](https://www.espocrm.com/) | API-Key oder HMAC für eigene API-Nutzer, deren Rollen die Rechte festlegen; OAuth 2.0 für normale Nutzer und Administratoren seit Version 10.1 |
 | Customermates | Jeder Tarif, auch Free, und Self-Hosting | Free: [[commercial.limit.free.apiRequestsPerMinute]] Anfragen pro Minute und [[commercial.limit.free.apiRequestsPerDay]] pro Tag je Workspace; in bezahlten Tarifen keine veröffentlichte Quote; Bulk-Routen nehmen 100 Datensätze pro Anfrage |
 
 HubSpot oder Zoho CRM passen, wenn Sie einen kostenlosen Cloud-Tarif mit API-Zugang suchen und Ihre Integration mit den veröffentlichten Aufruflimits auskommt. Pipedrive passt, wenn ein Tagesbudget, das mit Tarif und Nutzerzahl wächst, zu Ihrem Volumen passt. EspoCRM passt, wenn Sie ein selbst gehostetes Open-Source-CRM mit getrennten API-Nutzern und eigenen Rollen wollen. Customermates passt zu einem kleinen Team, das Datensatz-API, Webhooks und einen MCP-Endpunkt für KI-Clients zum Preis des CRM selbst haben möchte, mit einer Community Edition, die es selbst hosten kann. Es passt nicht, wenn Sie Scopes pro Key brauchen oder, in Customermates Cloud, einen API-Nutzer ohne kostenpflichtige Lizenz.

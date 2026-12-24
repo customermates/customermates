@@ -11,7 +11,7 @@ blogPost:
   backToBlog: Terug naar de blog
   by: door Benjamin Wagner
   date: 2026-05-02
-  updated: 2026-11-12
+  updated: 2026-12-24
   tags:
     - AI CRM
     - AI-native CRM
@@ -28,7 +28,7 @@ relatedHrefs:
 
 Een AI CRM is een CRM waarin een taalmodel met je klantgegevens werkt: het leest contacten, deals en gesprekken, beantwoordt vragen erover, wijzigt records en schrijft het volgende bericht als concept. Producten verschillen minder in of ze AI hebben dan in wat die AI mag doen. In sommige schrijft de AI tekst in een zijpaneel en voert een mens elke wijziging zelf door. In een AI-native CRM gebruikt de AI dezelfde acties en rechten als een gebruiker, en werkt ze ook als niemand een prompt typt: volgens een schema, of wanneer een record verandert.
 
-Customermates, een AI-native CRM, publiceert deze gids en komt hieronder voor in een eigen gemarkeerde sectie. Gegevens over andere aanbieders komen van hun eigen pagina's, gecontroleerd op 8 oktober 2026.
+Customermates, een AI-native CRM, publiceert deze gids en komt hieronder voor in een eigen gemarkeerde sectie. Gegevens over andere aanbieders komen van hun eigen pagina's, gecontroleerd op 24 december 2026.
 
 <ArticleSummary title="In het kort">
   <SummaryItem label="Definitie">Een CRM waarin AI records en gesprekken leest en wijzigt, in plaats van alleen samen te vatten wat er op het scherm staat.</SummaryItem>
@@ -77,7 +77,7 @@ Stel ze in een demo of zoek ze op in de documentatie. De derde kolom laat zien h
 | 2. Wat doet het zonder te vragen? | Een schriftelijke lijst van de acties die goedkeuring nodig hebben | Verwijderingen, lijsten hernoemen, teamuitnodigingen, webhooks opnieuw versturen en supportverzoeken vragen elke keer om toestemming. Berichten versturen niet, dus vraag om een concept als je eerst wilt nakijken |
 | 3. Ziet het de gesprekken? | E-mail- en chatthreads staan naast de deal waar ze bij horen | Op Pro en hoger bevat de [gecombineerde inbox](/features/unified-inbox) e-mail-, LinkedIn-, WhatsApp-, Instagram- en Telegram-threads. Starter heeft geen inbox |
 | 4. Kan het zonder jou draaien? | Schema's en recordgebeurtenissen, met limieten op uitvoeringen en uitgaven | Routines voeren een opgeslagen instructie uit volgens een schema of wanneer een record verandert, begrensd per uitvoering en per uur |
-| 5. Kan je eigen AI-client koppelen? | Een MCP-server of een volledige API, onder de rechten van de gebruiker | Een MCP-server met [[derived.mcp.tools.total]] tools, op elk abonnement en zelf gehost |
+| 5. Kan je eigen AI-client koppelen? | Een MCP-server of een volledige API, onder de rechten van de gebruiker | Een MCP-server met maximaal [[derived.mcp.tools.total]] tools, op elk abonnement en zelf gehost |
 | 6. Wie betaalt het model? | Een eenheid die je vooraf kunt nagaan: credits, een add-on of je eigen AI-aanbieder | Mate gebruikt maandelijkse gehoste AI-credits per actieve gebruiker, zie [prijzen](/pricing). Met een MCP-client draait het model bij je eigen AI-aanbieder |
 | 7. Waar gaan de gegevens heen en kun je ze eruit halen? | Genoemde modelaanbieders en subverwerkers, een verwerkersovereenkomst, een gedocumenteerde export | Primaire database geconfigureerd in de AWS-regio Frankfurt; de pagina met [subverwerkers](/subprocessors) noemt Google Cloud Vertex AI, Exa en TypeSafe AI voor de betreffende model-, webzoek- en rankingroutes. Export als XLSX of JSON, één lijst tegelijk |
 | 8. Scoort het deals? | Heb je scores nodig, vraag dan van welke gegevens het model leert | Nee. Gewogen pipelinewaarden komen uit de faseprobabiliteiten die je instelt |
@@ -103,7 +103,7 @@ Werkt je team al in een van deze CRM's, dan is de AI ervan aanzetten meestal goe
 | Aanbieder | AI | Wat de aanbieder beschrijft | Hoe het wordt gefactureerd | Past bij teams die |
 |---|---|---|---|---|
 | [Salesforce](https://www.salesforce.com/agentforce/pricing/) | Agentforce, Einstein | Agentforce-agents voor medewerkers en voor werk met klantcontact | Flex Credits per agentactie, een prijs per gesprek voor agents die met klanten werken, of add-ons per gebruiker voor Sales, Service en Field Service met onbeperkt gebruik door medewerkers | al met Salesforce werken en een beheerder hebben |
-| [HubSpot](https://www.hubspot.com/products/crm/ai-crm) | Breeze Assistant en Breeze-agents | Customer-, Prospecting- en Data-agents; MCP-connectors en een connector voor Claude | [HubSpot Credits](https://www.hubspot.com/products/artificial-intelligence/credits): abonnementen per seat bevatten elke maand credits en ongebruikte vervallen | marketing, sales en service op één platform willen |
+| [HubSpot](https://www.hubspot.com/products/crm/ai-crm) | Breeze Assistant en Agent Hub | Customer-, Prospecting- en Data-agents; MCP-connectors en een connector voor Claude | [HubSpot Credits](https://www.hubspot.com/products/artificial-intelligence/credits): betaalde abonnementen bevatten elke maand credits en ongebruikte vervallen | marketing, sales en service op één platform willen |
 | [Pipedrive](https://support.pipedrive.com/en/article/pipedrive-ai) | Pipedrive AI | Een Sales Assistant in bèta die vragen over je gegevens beantwoordt en notities maakt; AI-e-mails schrijven, samenvattingen en voorgestelde antwoorden | Gekoppeld aan het abonnement; de AI-e-mailfuncties vragen Premium of hoger | een salesproces met de pipeline voorop hebben |
 | [Zoho CRM](https://www.zoho.com/crm/zia/) | Zia | Voorspellingen waaronder leadscoring en churn, AI-prognoses, afwijkingsdetectie, gegevensverrijking en AI agents | Hangt af van de Zoho CRM-editie | al andere Zoho-apps gebruiken |
 | [Microsoft Dynamics 365 Sales](https://learn.microsoft.com/en-us/dynamics365/sales/copilot-overview) | Copilot, en de Sales-agent in Microsoft 365 Copilot | Recordsamenvattingen, voorbereiding van gesprekken, hulp bij e-mail en accountnieuws | Beschreven in de licentiegids van Microsoft voor Dynamics 365 | hun dag in Microsoft 365 doorbrengen |
@@ -198,7 +198,7 @@ Ja, maar niet in elk CRM. Customermates heeft geen e-mailsequenties of massaverz
 </FaqItem>
 
 <FaqItem question="Wat kost een AI CRM?">
-Dat hangt af van hoe de aanbieder AI factureert: per actie of gesprek in credits (Salesforce), met maandelijkse credits per seat (HubSpot), gekoppeld aan het abonnement (Pipedrive), afhankelijk van de editie (Zoho CRM) of met seat- en werkruimtecredits (Attio). Bij Customermates zit AI in elk betaald abonnement: Pro kost voor vijf mensen [[commercial.price.pro.monthly.seats.5]] per maand en Starter [[commercial.price.starter.monthly.seats.5]], met maandelijkse gehoste AI-credits per actieve gebruiker. Zie de [prijzen](/pricing) voor alle abonnementen.
+Dat hangt af van hoe de aanbieder AI factureert: per actie of gesprek in credits (Salesforce), met maandelijkse credits in elk betaald abonnement (HubSpot), gekoppeld aan het abonnement (Pipedrive), afhankelijk van de editie (Zoho CRM) of met seat- en werkruimtecredits (Attio). Bij Customermates zit AI in elk betaald abonnement: Pro kost voor vijf mensen [[commercial.price.pro.monthly.seats.5]] per maand en Starter [[commercial.price.starter.monthly.seats.5]], met maandelijkse gehoste AI-credits per actieve gebruiker. Zie de [prijzen](/pricing) voor alle abonnementen.
 </FaqItem>
 
 <FaqItem question="Is een smart CRM hetzelfde als een AI CRM?">
@@ -222,4 +222,4 @@ Dat hangt af van waar het model draait en wie de gegevens verwerkt, dus vraag el
 </FaqItem>
 </Faq>
 
-Gegevens van aanbieders gecontroleerd op 8 oktober 2026 (verificatie bij [Salesforce Agentforce pricing](https://www.salesforce.com/agentforce/pricing/), [de AI CRM-pagina van HubSpot](https://www.hubspot.com/products/crm/ai-crm), [HubSpot Credits](https://www.hubspot.com/products/artificial-intelligence/credits), [Pipedrive AI](https://support.pipedrive.com/en/article/pipedrive-ai), [Zoho CRM Zia](https://www.zoho.com/crm/zia/), [Copilot in Dynamics 365 Sales](https://learn.microsoft.com/en-us/dynamics365/sales/copilot-overview) en [Attio pricing](https://attio.com/pricing) (opnieuw op 12 november 2026)).
+Gegevens van aanbieders gecontroleerd op 24 december 2026 (verificatie bij [Salesforce Agentforce pricing](https://www.salesforce.com/agentforce/pricing/), [de AI CRM-pagina van HubSpot](https://www.hubspot.com/products/crm/ai-crm), [HubSpot Credits](https://www.hubspot.com/products/artificial-intelligence/credits), [Pipedrive AI](https://support.pipedrive.com/en/article/pipedrive-ai), [Zoho CRM Zia](https://www.zoho.com/crm/zia/), [Copilot in Dynamics 365 Sales](https://learn.microsoft.com/en-us/dynamics365/sales/copilot-overview) en [Attio pricing](https://attio.com/pricing)).

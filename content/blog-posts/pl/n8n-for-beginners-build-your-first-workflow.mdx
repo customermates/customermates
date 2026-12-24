@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Wróć do bloga
   by: autor Benjamin Wagner
   date: 2025-11-18
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - n8n
     - Automatyzacja workflow
@@ -68,7 +68,7 @@ Masz dwie możliwości. n8n Cloud wymaga tylko konta. Community Edition jest dar
 | n8n Cloud Pro | 50 € miesięcznie, rozliczane rocznie | 10 000 wykonań miesięcznie, więcej równoczesnych wykonań, role administracyjne, dłuższa historia workflow |
 | Community Edition (self-hosting) | Darmowe oprogramowanie, płacisz za serwer | Działa na Twojej infrastrukturze, na licencji Sustainable Use License n8n |
 
-Ceny sprawdzone 8 października 2026 na [stronie z cennikiem n8n](https://n8n.io/pricing/). Dostępne jest też rozliczanie miesięczne, które kosztuje więcej; strona przedstawia opcję roczną jako oszczędność 17%. Okres próbny Cloud daje funkcje Pro z limitem 1000 wykonań i nie wymaga karty kredytowej.
+Ceny sprawdzone 24 grudnia 2026 na [stronie z cennikiem n8n](https://n8n.io/pricing/). Dostępne jest też rozliczanie miesięczne, które kosztuje więcej; strona przedstawia opcję roczną jako oszczędność 17%. Okres próbny Cloud daje większość funkcji Pro z limitem 1000 wykonań i nie wymaga karty kredytowej.
 
 Dwie różnice zmieniają to, co może zrobić początkujący:
 
@@ -77,7 +77,7 @@ Dwie różnice zmieniają to, co może zrobić początkujący:
 
 **Wybierz Cloud**, jeśli chcesz zacząć dziś i nikt w zespole nie chce utrzymywać serwera. **Postaw własną instancję**, jeśli potrzebujesz niezweryfikowanych węzłów społeczności, chcesz mieć dane na własnej infrastrukturze albo spodziewasz się tylu uruchomień, że limity wykonań kosztowałyby więcej niż mały serwer.
 
-Żeby wypróbować Community Edition lokalnie, najkrócej jest użyć Dockera. To minimalna wersja polecenia z [przewodnika n8n po Dockerze](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-docker):
+Żeby wypróbować Community Edition lokalnie, najkrócej jest użyć Dockera. To minimalna wersja polecenia z [przewodnika n8n po Dockerze](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-docker), który n8n oznacza już jako nieaktualny, polecając zamiast niego Docker Compose:
 
 ```bash
 docker volume create n8n_data
@@ -190,7 +190,7 @@ Istnieje też węzeł społeczności Customermates, `@customermates/n8n-nodes-cr
 
 ## Węzły AI w workflow n8n [#wezly-ai-w-n8n]
 
-n8n ma węzły do modeli językowych, między innymi węzeł AI Agent, do którego podłączasz model czatu i opcjonalnie narzędzia. Dzięki nim w workflow może się znaleźć krok wymagający rozumienia tekstu: sklasyfikowanie zapytania, wyciągnięcie z wiadomości nazwy firmy albo przygotowanie szkicu odpowiedzi. Reszta workflow zostaje deterministyczna: wyzwalacz, sprawdzenie danych i zapis w CRM wykonują się zawsze tak samo.
+n8n ma węzły do modeli językowych, między innymi węzeł AI Agent, do którego podłączasz model czatu i co najmniej jedno narzędzie. Dzięki nim w workflow może się znaleźć krok wymagający rozumienia tekstu: sklasyfikowanie zapytania, wyciągnięcie z wiadomości nazwy firmy albo przygotowanie szkicu odpowiedzi. Reszta workflow zostaje deterministyczna: wyzwalacz, sprawdzenie danych i zapis w CRM wykonują się zawsze tak samo.
 
 Kilka zasad dla początkujących:
 
@@ -244,7 +244,7 @@ Nie. Edytor wizualny, wyrażenia i wbudowane węzły pokrywają większość wor
 </FaqItem>
 
 <FaqItem question="Ile kosztuje n8n miesięcznie?">
-Samodzielnie hostowana Community Edition jest darmowa; płacisz za serwer. n8n Cloud Starter kosztuje 20 € miesięcznie, a Pro 50 € miesięcznie, oba rozliczane rocznie, z odpowiednio 2 500 i 10 000 wykonań miesięcznie (sprawdzone 8 października 2026 na [stronie z cennikiem n8n](https://n8n.io/pricing/)). Rozliczanie miesięczne kosztuje więcej.
+Samodzielnie hostowana Community Edition jest darmowa; płacisz za serwer. n8n Cloud Starter kosztuje 20 € miesięcznie, a Pro 50 € miesięcznie, oba rozliczane rocznie, z odpowiednio 2 500 i 10 000 wykonań miesięcznie (sprawdzone 24 grudnia 2026 na [stronie z cennikiem n8n](https://n8n.io/pricing/)). Rozliczanie miesięczne kosztuje więcej.
 </FaqItem>
 
 <FaqItem question="Czy n8n jest open source?">
@@ -256,6 +256,6 @@ Wszystko, co działa według schematu „gdy to się stanie, zrób tamto” mię
 </FaqItem>
 
 <FaqItem question="Gdzie mogę kontynuować po tym poradniku?">
-[Własny poradnik n8n o pierwszym workflow](https://docs.n8n.io/build-your-first-workflow) buduje workflow z harmonogramem, węzłem If i poświadczeniami. [n8n Academy](https://learn.n8n.io/) oferuje kursy Essentials, Integrations i In Practice. Dla workflow z CRM [strona Customermates o n8n](/n8n-crm) pokazuje, jak łączą się CRM i n8n.
+[Własny poradnik n8n o pierwszym workflow](https://docs.n8n.io/build-your-first-workflow) buduje workflow z harmonogramem, który codziennie zapisuje raport pogodowy w tabeli danych. [n8n Academy](https://learn.n8n.io/) oferuje kursy Essentials, Integrations i In Practice. Dla workflow z CRM [strona Customermates o n8n](/n8n-crm) pokazuje, jak łączą się CRM i n8n.
 </FaqItem>
 </Faq>
