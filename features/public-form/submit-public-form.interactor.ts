@@ -10,7 +10,12 @@ import type { AcceptedFormAnswers } from "./public-form-answers";
 import type { PublicFormLookup } from "./public-form-lookup.repo";
 import type { PublicFormQuota } from "./public-form-quota";
 import type { PublicFormRepo } from "./public-form.repo";
-import type { PublicFormConfig, PublicFormSubmitResult, SubmitPublicFormInput } from "./public-form.schema";
+import type {
+  PublicFormConfig,
+  PublicFormFieldError,
+  PublicFormSubmitResult,
+  SubmitPublicFormInput,
+} from "./public-form.schema";
 
 import { randomUUID } from "node:crypto";
 
@@ -44,6 +49,11 @@ type Created = { status: "created"; recordId: string | null } | { status: "faile
 
 const HOUR_MS = 60 * 60_000;
 
+function refusedAnswers(issues: z.core.$ZodIssue[]): Record<string, PublicFormFieldError> {
+  const refused = issues.filter(({ code, path }) => path[0] === "answers" && path.length > 1 && code !== "invalid_key");
+  return Object.fromEntries(refused.map(({ path }) => [String(path[1]), "invalid"]));
+}
+
 @SystemInteractor
 export class SubmitPublicFormInteractor {
   constructor(
@@ -59,7 +69,7 @@ export class SubmitPublicFormInteractor {
   async invoke(input: SubmitPublicFormInput & { visitor?: string | null }): Promise<PublicFormSubmitResult> {
     const { visitor, ...rest } = input;
     const parsed = SubmitPublicFormSchema.safeParse(rest);
-    if (!parsed.success) return { status: "invalid", errors: {} };
+    if (!parsed.success) return { status: "invalid", errors: refusedAnswers(parsed.error.issues) };
     const data = parsed.data;
     return this.access.open(data.token, visitor, "submit", (form, config) =>
       this.submit({

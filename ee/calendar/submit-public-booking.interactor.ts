@@ -72,6 +72,10 @@ function withoutControlCharacters(answers: SubmitPublicBookingData["answers"]): 
   );
 }
 
+function refusedField([field = "", questionId = field]: PropertyKey[]): string {
+  return String(field === "answers" ? questionId : field);
+}
+
 @SystemInteractor
 export class SubmitPublicBookingInteractor {
   constructor(
@@ -92,7 +96,7 @@ export class SubmitPublicBookingInteractor {
     if (!parsed.success) {
       return {
         status: "invalid",
-        fields: [...new Set(parsed.error.issues.map((issue) => String(issue.path[0] ?? "")))],
+        fields: [...new Set(parsed.error.issues.map((issue) => refusedField(issue.path)))],
       };
     }
     if (parsed.data.website.trim()) return { status: "unavailable" };

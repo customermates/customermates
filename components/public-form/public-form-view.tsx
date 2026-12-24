@@ -322,6 +322,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
                     disabled={locked}
                     id="public-form-email"
                     inputMode="email"
+                    maxLength={320}
                     name="email"
                     type="email"
                     value={email}
@@ -343,6 +344,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
                       autoComplete="name"
                       disabled={locked}
                       id="public-form-name"
+                      maxLength={200}
                       name="name"
                       type="text"
                       value={name}
