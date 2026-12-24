@@ -6,7 +6,7 @@ Customermates is a source-available CRM. Its MCP server is part of the app and r
 
 1. A Customermates account (cloud trial, 14 days, no card) or a self-hosted instance.
 
-2. An API key: Settings, API keys, Add, Standard API key. The key has 64 characters, is shown once and carries the permissions of the user who created it.
+2. An API key: Settings, Connections, New API key, Standard API key. The key has 64 characters, is shown once and carries the permissions of the user who created it.
 
 Ask the user to paste the key. Never invent or log it.
 

@@ -30,7 +30,7 @@ Der Quellcode von Customermates ist einsehbar (Fair-Code), aber nicht Open Sourc
 
 Jede Self-Hosted-Installation umfasst den Funktionsumfang von Starter. Diese Cloud-Funktionen bleiben ausgeschaltet, auch wenn Sie zusätzlich einen Cloud-Tarif bezahlen: verbundene Messaging-Konten (E-Mail, LinkedIn, WhatsApp, Instagram, Telegram, Messenger), der einheitliche Posteingang, verbundene Kalender und ihre Ereignisse, das Planen von Terminen und Buchungsseiten, der gehostete Assistent Mate mit seinen gehosteten KI-Credits, Routinen, die Mate ausführt, und die KI-Einrichtung im Onboarding, daher startet ein neuer Workspace ohne Listen. Externe KI-Clients funktionieren weiterhin über MCP mit Ihrem eigenen KI-Anbieter. Enterprise-SSO (SAML) und White-Labeling sind in keiner Variante implementiert.
 
-Die App blendet aus, was nicht gilt: Die Seitenleiste zeigt weder Posteingang noch Routinen, dafür aber Automatisierungen, die Einstellungen haben keine Seiten Abrechnung und Kanäle & Kalender, und der Rolleneditor blendet die Zeile **Inbox-Nachrichten** aus und nennt die Zeile für Routinen **Automatisierungen**. Wer eine dieser Seiten per URL öffnet, landet wieder auf dem Dashboard.
+Die App blendet aus, was nicht gilt: Die Seitenleiste zeigt weder Posteingang noch Routinen, dafür aber Automatisierungen, die Einstellungen haben keine Seite Abrechnung, unter Verbindungen fehlt **Posteingang & Kalender**, und der Rolleneditor blendet die Zeile **Inbox-Nachrichten** aus und nennt die Zeile für Routinen **Automatisierungen**. Wer eine dieser Seiten per URL öffnet, landet wieder auf dem Dashboard.
 
 Alles andere funktioniert wie in der Cloud: Listen und Ansichten, Excel-Import und -Export, Datenmodell, Dashboard-Widgets, Mitglieder und Rollen, das Aktivitätsprotokoll, REST, Webhooks und MCP.
 
@@ -90,7 +90,7 @@ Setzen Sie `BASE_URL` auf genau die Adresse, die im Browser eingegeben wird: Sch
 Customermates bildet diese Adressen aus `BASE_URL`:
 
 - Anmelde-Weiterleitungen, die Links in Einladungs- und anderen E-Mails und die MCP-OAuth-Adresse;
-- auf einer Doku-Seite die MCP-Adresse in den Installations-Snippets und hinter **MCP-Config kopieren**, **MCP-Command kopieren**, **Mit Cursor verbinden** und **Mit VS Code verbinden** sowie die Seitenadresse, die **In ChatGPT öffnen** und **In Claude öffnen** weitergeben;
+- auf einer Doku-Seite die MCP-Adresse in den Installations-Snippets und hinter **MCP-Konfiguration kopieren**, **MCP-Befehl kopieren**, **Mit Cursor verbinden** und **Mit VS Code verbinden** sowie die Seitenadresse, die **In ChatGPT öffnen** und **In Claude öffnen** weitergeben;
 - in der REST-API-Referenz die **Server URL**, die Codebeispiele und die Adresse, die **Send** aufruft;
 - die Links in `llms.txt` und `llms-full.txt` (Seiten als Raw-Markdown) und die Canonical-Links der öffentlichen Seiten; eine Self-Hosted-Instanz liefert keine `sitemap.xml` aus, und ihre `robots.txt` sperrt jeden Pfad, ohne eine Adresse zu nennen;
 - die `url`, die `search_docs`, `get_docs_page`, `search` und `fetch` zurückgeben und deren Ursprung Agents vor eine App-Route setzen, um einen vollständigen Link zu bilden.
@@ -150,7 +150,7 @@ Jede Person, die Ihre `BASE_URL` erreicht, kann sich registrieren; die Registrie
 
 Soll die Instanz nur einem Team dienen, beschränken Sie den Zugang, zum Beispiel mit einem VPN, einer IP-Allowlist oder einer Authentifizierung am Reverse-Proxy; MCP- und REST-Clients brauchen dann denselben Zugang.
 
-Teammitglieder kommen über eine Einladung hinzu: [Mitglieder einladen](app:settings/members?focus=add) unter [Mitglieder](app:settings/members) öffnet einen Dialog mit den Tabs **Link teilen** und **E-Mails senden**. Neue Mitglieder warten mit dem Status **Wartet auf Genehmigung**, bis ein Mitglied mit **Bearbeiten** bei **Benutzer & Rollen** sie öffnet, ihnen eine **Rolle** gibt und **Status** auf **Aktiv** setzt.
+Teammitglieder kommen über eine Einladung hinzu: [Mitglieder einladen](app:settings/members?focus=add) unter [Mitglieder](app:settings/members) öffnet einen Dialog mit den Tabs **Link teilen** und **E-Mails senden**. Neue Mitglieder warten mit dem Status **Wartet auf Freigabe**, bis ein Mitglied mit **Bearbeiten** bei **Benutzer & Rollen** sie öffnet, ihnen eine **Rolle** gibt und **Status** auf **Aktiv** setzt.
 
 ## Können sich Nutzer mit Google oder Microsoft anmelden? [#can-users-sign-in-with-google-or-microsoft]
 
@@ -162,7 +162,7 @@ Entfernen Sie in `.env` das `#` vor den Zeilen der Anbieter, die Sie nutzen, tra
 
 Der MCP-Endpunkt ist `<BASE_URL>/api/v1/mcp`, zum Beispiel `https://crm.example.com/api/v1/mcp`. Es gibt zwei Wege der Authentifizierung:
 
-- **API-Key** im Header `x-api-key`, für Clients auf Ihrem Rechner: Claude Code, Claude Desktop, Codex, Cursor und Gemini CLI. Legen Sie den Key mit [Neuer API-Schlüssel](app:settings/api-keys?focus=generate) unter [API-Schlüssel & Konnektoren](app:settings/api-keys) an; **Schnellverbindungen** zeigt dort den Einrichtungsausschnitt mit der Adresse, unter der Sie die App geöffnet haben. Der Client muss die URL nur erreichen, eine Adresse im lokalen Netz funktioniert also. Siehe [CLI- und Editor-Clients verbinden](/docs/connect-cli).
+- **API-Key** im Header `x-api-key`, für Clients auf Ihrem Rechner: Claude Code, Claude Desktop, Codex, Cursor und Gemini CLI. Legen Sie den Key mit [Neuer API-Schlüssel](app:settings/api-keys?focus=generate) unter [Verbindungen](app:settings/api-keys) an; **Schnellverbindungen** zeigt dort den Einrichtungsausschnitt mit der Adresse, unter der Sie die App geöffnet haben. Der Client muss die URL nur erreichen, eine Adresse im lokalen Netz funktioniert also. Siehe [CLI- und Editor-Clients verbinden](/docs/connect-cli).
 - **OAuth-Anmeldung**, für Clients, die sich aus der Cloud ihres Anbieters verbinden, etwa ein benutzerdefinierter Connector in Claude. Diese brauchen eine `BASE_URL`, die aus dem Internet über HTTPS erreichbar ist. Siehe [Claude und ChatGPT verbinden](/docs/connect-custom-connector).
 
 Der gehostete In-App-Assistent ist nur in der Cloud verfügbar: Mate gibt es auf Self-Hosted-Instanzen nicht. Externes MCP nutzt Ihren eigenen KI-Anbieter. Enterprise-SSO und White-Labeling sind in keiner Variante implementiert.
