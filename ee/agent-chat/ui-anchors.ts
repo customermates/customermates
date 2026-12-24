@@ -171,7 +171,7 @@ export const CONTROL_PAGES: ControlPage[] = [
     controls: [
       {
         control: "create",
-        description: "Top bar button New workspace, which opens the dialog of that name (not in the demo)",
+        description: "New workspace row at the end of the list, which opens the dialog of that name (not in the demo)",
       },
       {
         control: "leave",
@@ -191,7 +191,7 @@ export const CONTROL_PAGES: ControlPage[] = [
       {
         control: "leave",
         description:
-          "Leave workspace button in the danger zone, which asks for confirmation; disabled with the reason for the only active admin (not in the demo)",
+          "Leave workspace button in the last panel, which asks for confirmation; disabled with the reason for the only active admin (not in the demo)",
       },
     ],
   },

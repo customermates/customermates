@@ -4373,7 +4373,6 @@
     "preferences": {
       "description": "The Notifications page always shows everything. Choose here how often each kind from this workspace also reaches you by email.",
       "emailNotConfigured": "Email is not configured on this server, so notifications reach you on the Notifications page only. The person who runs the server can set up email delivery.",
-      "kind": "Kind",
       "kindOffNotice": "Emails for “{kind}” are turned off.",
       "modeLabel": "Email for {kind}",
       "pause": "Pause emails from this workspace until",
@@ -7137,7 +7136,15 @@
   },
   "UserSettingsForm": {
     "displayLanguageHint": "Controls the UI language: labels, buttons, etc.",
-    "formattingLocaleHint": "Controls how numbers, dates, and currencies are formatted."
+    "formattingLocaleHint": "Controls how numbers, dates, and currencies are formatted.",
+    "preferences": {
+      "description": "Language, formats and theme, for you only.",
+      "title": "Preferences"
+    },
+    "profile": {
+      "description": "Your name and picture as your team sees them.",
+      "title": "Profile"
+    }
   },
   "Validation": {
     "numberNotAbove": "Enter a number greater than {min, number}.",
@@ -7484,7 +7491,6 @@
     "create": "Create workspace",
     "createDescription": "A new workspace starts empty, with its own records, Knowledge Base, members and connections.",
     "current": "Current",
-    "dangerZone": "Danger zone",
     "delete": "Delete workspace",
     "deleteBlocked": {
       "billingActive": "This workspace still has a subscription that can be billed or resumed. Cancel it and wait until it ends, or contact support.",
@@ -7503,6 +7509,7 @@
       "subtitle": "Each workspace has its own plan",
       "title": "Choose a plan for {name}"
     },
+    "generalDescription": "The name and the address your team sees.",
     "leave": "Leave workspace",
     "leaveConfirmDescription": "You lose access to its records, Knowledge Base and connections, and your API keys and MCP connections for it stop working. To come back, you can ask to join again with an invitation link, and an admin has to approve your request.",
     "leaveConfirmTitle": "Leave {name}?",
@@ -7510,6 +7517,10 @@
     "leaveInactiveConfirmDescription": "Your access to this workspace is deactivated, and an admin of this workspace can reactivate it. Leaving is final: a later reactivation does not bring you back. Your API keys and MCP connections for it are removed. To come back, you can ask to join again with an invitation link, and an admin has to approve your request.",
     "leaveNamed": "Leave {name}",
     "leaveNoAdminConfirmDescription": "The subscription of this workspace ended, and the access of every member was deactivated. Only our support team can restore it. Leaving is final: restored access does not bring you back. Your API keys and MCP connections for it are removed. Coming back needs an invitation link and an admin who approves your request, and this workspace has no active admin right now.",
+    "leaveOrDelete": {
+      "description": "Leave this workspace yourself or delete it for everyone.",
+      "title": "Leave or delete"
+    },
     "leavePausedConfirmDescription": "Your access is only paused and comes back as soon as this workspace chooses a paid plan. Leaving is final: a later upgrade does not bring you back. Your API keys and MCP connections for it are removed. To come back, you can ask to join again with an invitation link, and an admin has to approve your request.",
     "leaveShort": "Leave",
     "listDescription": "Every workspace you belong to. Each one keeps its own records, members, API keys and connections.",

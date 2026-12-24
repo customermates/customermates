@@ -166,13 +166,17 @@ describe("NotificationPreferencesCard", () => {
         "Notifications.emailMode.digest",
         "Notifications.emailMode.off",
       ]);
+      const describedBy = row.querySelector('[role="tablist"]')?.getAttribute("aria-describedby");
+      expect(row.querySelector(`[id="${describedBy}"]`)?.textContent).toBe(
+        `Notifications.kindHelp.${row.dataset.notificationKind}`,
+      );
     }
     expect(
       [...container.querySelectorAll<HTMLElement>('[data-notification-kind="ruleAlert"] [role="tab"]')].map(
         (tab) => tab.dataset.state,
       ),
     ).toEqual(["active", "inactive", "inactive"]);
-    expect(container.textContent).toContain("Notifications.preferences.kind");
+    expect(container.querySelector("table")).toBeNull();
   });
 
   it("saves the one kind that changed and keeps the answer", async () => {

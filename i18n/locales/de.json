@@ -4373,7 +4373,6 @@
     "preferences": {
       "description": "Die Seite Benachrichtigungen zeigt immer alles. Hier legst du fest, wie oft dich jede Art aus diesem Workspace zusätzlich per E-Mail erreicht.",
       "emailNotConfigured": "Auf diesem Server ist kein E-Mail-Versand eingerichtet, deshalb erreichen dich Benachrichtigungen nur auf der Seite Benachrichtigungen. Wer den Server betreibt, kann den E-Mail-Versand einrichten.",
-      "kind": "Art",
       "kindOffNotice": "E-Mails zu „{kind}“ sind ausgeschaltet.",
       "modeLabel": "E-Mail für {kind}",
       "pause": "E-Mails aus diesem Workspace pausieren bis",
@@ -7137,7 +7136,15 @@
   },
   "UserSettingsForm": {
     "displayLanguageHint": "Steuert die UI-Sprache: Beschriftungen, Schaltflächen, etc.",
-    "formattingLocaleHint": "Steuert, wie Zahlen, Daten und Währungen formatiert werden."
+    "formattingLocaleHint": "Steuert, wie Zahlen, Daten und Währungen formatiert werden.",
+    "preferences": {
+      "description": "Sprache, Formate und Darstellung, nur für dich.",
+      "title": "Einstellungen"
+    },
+    "profile": {
+      "description": "Dein Name und dein Bild, so wie dein Team sie sieht.",
+      "title": "Profil"
+    }
   },
   "Validation": {
     "numberNotAbove": "Gib eine Zahl über {min, number} ein.",
@@ -7484,7 +7491,6 @@
     "create": "Workspace erstellen",
     "createDescription": "Ein neuer Workspace startet leer, mit eigenen Datensätzen, eigener Wissensdatenbank, eigenen Mitgliedern und Verbindungen.",
     "current": "Aktuell",
-    "dangerZone": "Gefahrenbereich",
     "delete": "Workspace löschen",
     "deleteBlocked": {
       "billingActive": "Dieser Workspace hat noch ein Abo, das abgerechnet oder fortgesetzt werden kann. Kündige es und warte, bis es endet, oder wende dich an den Support.",
@@ -7503,6 +7509,7 @@
       "subtitle": "Jeder Workspace hat einen eigenen Tarif",
       "title": "Wähle einen Tarif für {name}"
     },
+    "generalDescription": "Der Name und die Adresse, die dein Team sieht.",
     "leave": "Workspace verlassen",
     "leaveConfirmDescription": "Du verlierst den Zugriff auf seine Datensätze, die Wissensdatenbank und Verbindungen, und deine API-Schlüssel und MCP-Verbindungen dafür funktionieren nicht mehr. Um zurückzukommen, kannst du über einen Einladungslink erneut den Beitritt anfragen, und ein Admin muss deine Anfrage freigeben.",
     "leaveConfirmTitle": "{name} verlassen?",
@@ -7510,6 +7517,10 @@
     "leaveInactiveConfirmDescription": "Dein Zugriff auf diesen Workspace ist deaktiviert, und ein Admin dieses Workspace kann ihn reaktivieren. Das Verlassen ist endgültig: Eine spätere Reaktivierung holt dich nicht zurück. Deine API-Schlüssel und MCP-Verbindungen dafür werden entfernt. Um zurückzukommen, kannst du über einen Einladungslink erneut den Beitritt anfragen, und ein Admin muss deine Anfrage freigeben.",
     "leaveNamed": "{name} verlassen",
     "leaveNoAdminConfirmDescription": "Das Abonnement dieses Workspace ist beendet, und der Zugriff aller Mitglieder wurde deaktiviert. Nur unser Support-Team kann ihn wiederherstellen. Das Verlassen ist endgültig: Ein wiederhergestellter Zugriff holt dich nicht zurück. Deine API-Schlüssel und MCP-Verbindungen dafür werden entfernt. Zurückkommen kannst du nur über einen Einladungslink und einen Admin, der deine Anfrage freigibt, und dieser Workspace hat derzeit keinen aktiven Admin.",
+    "leaveOrDelete": {
+      "description": "Verlasse diesen Workspace selbst oder lösche ihn für alle.",
+      "title": "Verlassen oder löschen"
+    },
     "leavePausedConfirmDescription": "Dein Zugriff ist nur pausiert und kommt zurück, sobald dieser Workspace einen bezahlten Tarif wählt. Das Verlassen ist endgültig: Ein späteres Upgrade holt dich nicht zurück. Deine API-Schlüssel und MCP-Verbindungen dafür werden entfernt. Um zurückzukommen, kannst du über einen Einladungslink erneut den Beitritt anfragen, und ein Admin muss deine Anfrage freigeben.",
     "leaveShort": "Verlassen",
     "listDescription": "Alle Workspaces, zu denen du gehörst. Jeder hat eigene Datensätze, Mitglieder, API-Schlüssel und Verbindungen.",

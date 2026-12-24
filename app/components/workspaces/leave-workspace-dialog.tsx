@@ -1,6 +1,7 @@
 "use client";
 
 import type { WorkspaceLeaveRefusal } from "@/features/workspace/member-removal-refusal";
+import type { WorkspaceButtonVariant } from "./blockable-workspace-action";
 
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
@@ -20,13 +21,13 @@ type Props = {
 
 type ButtonProps = {
   ariaLabel?: string;
-  className?: string;
+  describedBy?: string;
   fullWidth?: boolean;
   id: string;
   label: string;
   refusal: WorkspaceLeaveRefusal | null;
   size?: "sm" | "default";
-  variant?: "secondary" | "ghostDestructive";
+  variant: WorkspaceButtonVariant;
   onClick: () => void;
 };
 
@@ -51,7 +52,7 @@ export function LeaveWorkspaceReason({ className, id, refusal }: ReasonProps) {
 
 export function LeaveWorkspaceButton({
   ariaLabel,
-  className,
+  describedBy,
   fullWidth,
   id,
   label,
@@ -64,7 +65,7 @@ export function LeaveWorkspaceButton({
     <BlockableWorkspaceButton
       ariaLabel={ariaLabel}
       blocker={useLeaveBlocker(refusal)}
-      className={className}
+      describedBy={describedBy}
       fullWidth={fullWidth}
       id={id}
       label={label}

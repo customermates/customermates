@@ -78,7 +78,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | The last part of the path in the top bar is the first-level heading of a page in the app. The page itself has none. Only a page that cannot be shown names itself and says so with `useHeadedByPage`. | `app/components/app-topbar.tsx` | `page-heading` |
 | Below `sm` a list shows rows, no table. Its page says in `phoneRow` which column is the status and which ones stand below the name. | `app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhooks-page-view.tsx` | `design-system` |
 | A cell of a list stays the same component while the list is open. A new cell function throws away the control in it, with the focus and with a click that has begun. So what a column hook gets from outside is stable, and state that changes per row is read inside the cell. | `app/[locale]/(protected)/w/[workspace]/automations/components/automation-switch.tsx` | `design-system` for functions written into the call, otherwise review |
-| A settings page is one column, `SettingsPage`. Its sections have no width of their own. | `components/shared/settings-page.tsx` | `settings-area-and-contact-values` |
+| A settings page is one column, `SettingsPage`, with a `SettingsPanel` for each section. | `components/shared/settings-panel.tsx` | `settings-area-and-contact-values` |
 | The mark that shows where the keyboard is comes from the shared classes, never from a component's own. | `components/ui/focus-line.ts` | `focus-mark`, `control-contrast` |
 | A focus set after a frame or an answer goes through `lateFocus`, after a removal through `useFocusAfterRemoval`. It moves only if nobody has gone on to another place meanwhile, so whoever writes keeps the cursor. | `components/ui/late-focus.ts` | review |
 
@@ -144,7 +144,7 @@ Fill says which plane, a border says where it ends, a thin wash says state. Colo
 - Before something is lost, `ConfirmDialog` asks: the name of the thing, Cancel at the left, the verb at the right.
 - One can always see where the keyboard is. What opens by a press takes the keyboard, and Escape gives it back to the button that opened it. A switch that saves takes `pending`, not `disabled`: a disabled control loses the focus.
 - A click has an area of 24 px, however small the thing looks. `components/ui/hit-area.ts` lays it around it.
-- Something new is "New …", in the bar, on the empty page and as the title of the dialog. "Add …" is for something that exists already, such as a member or a field.
+- Something new is "New …", in the bar, on the empty page, as the last row of a settings panel and as the title of the dialog. "Add …" is for something that exists already, such as a member or a field.
 - An empty page says what will stand here and offers the way to start.
 - Every text a person reads is written by us, never by a validator, and never a key.
 

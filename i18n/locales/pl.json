@@ -4373,7 +4373,6 @@
     "preferences": {
       "description": "Strona Powiadomienia zawsze pokazuje wszystko. Tutaj ustawiasz, jak często każdy rodzaj z tej przestrzeni roboczej dociera do Ciebie także e-mailem.",
       "emailNotConfigured": "Na tym serwerze nie skonfigurowano wysyłki e-maili, dlatego powiadomienia docierają do Ciebie tylko na stronie Powiadomienia. Osoba prowadząca serwer może skonfigurować wysyłkę e-maili.",
-      "kind": "Rodzaj",
       "kindOffNotice": "E-maile „{kind}” zostały wyłączone.",
       "modeLabel": "E-mail dla: {kind}",
       "pause": "Wstrzymaj e-maile z tej przestrzeni roboczej do",
@@ -7137,7 +7136,15 @@
   },
   "UserSettingsForm": {
     "displayLanguageHint": "Określa język interfejsu: etykiety, przyciski itp.",
-    "formattingLocaleHint": "Określa format liczb, dat i walut."
+    "formattingLocaleHint": "Określa format liczb, dat i walut.",
+    "preferences": {
+      "description": "Język, formaty i motyw, tylko dla Ciebie.",
+      "title": "Preferencje"
+    },
+    "profile": {
+      "description": "Twoje imię i nazwisko oraz zdjęcie, tak jak widzi je Twój zespół.",
+      "title": "Profil"
+    }
   },
   "Validation": {
     "numberNotAbove": "Wpisz liczbę większą niż {min, number}.",
@@ -7484,7 +7491,6 @@
     "create": "Utwórz przestrzeń roboczą",
     "createDescription": "Nowa przestrzeń robocza zaczyna się pusta, z własnymi rekordami, Bazą wiedzy, członkami i połączeniami.",
     "current": "Bieżąca",
-    "dangerZone": "Strefa zagrożenia",
     "delete": "Usuń przestrzeń roboczą",
     "deleteBlocked": {
       "billingActive": "Ta przestrzeń robocza nadal ma subskrypcję, która może zostać rozliczona lub wznowiona. Anuluj ją i poczekaj, aż się zakończy, lub skontaktuj się z pomocą techniczną.",
@@ -7503,6 +7509,7 @@
       "subtitle": "Każda przestrzeń robocza ma własny plan",
       "title": "Wybierz plan dla {name}"
     },
+    "generalDescription": "Nazwa i adres, które widzi Twój zespół.",
     "leave": "Opuść przestrzeń roboczą",
     "leaveConfirmDescription": "Tracisz dostęp do jej rekordów, Bazy wiedzy i połączeń, a Twoje klucze API i połączenia MCP dla niej przestają działać. Aby wrócić, możesz poprosić o ponowne dołączenie przez link zaproszenia, a administrator musi zatwierdzić Twoją prośbę.",
     "leaveConfirmTitle": "Opuścić „{name}”?",
@@ -7510,6 +7517,10 @@
     "leaveInactiveConfirmDescription": "Twój dostęp do tej przestrzeni roboczej jest dezaktywowany, a administrator tej przestrzeni roboczej może go ponownie aktywować. Opuszczenie jest ostateczne: późniejsza ponowna aktywacja nie przywróci Ci dostępu. Twoje klucze API i połączenia MCP dla niej zostają usunięte. Aby wrócić, możesz poprosić o ponowne dołączenie przez link zaproszenia, a administrator musi zatwierdzić Twoją prośbę.",
     "leaveNamed": "Opuść: {name}",
     "leaveNoAdminConfirmDescription": "Subskrypcja tej przestrzeni roboczej wygasła, a dostęp wszystkich członków został dezaktywowany. Tylko nasz zespół pomocy technicznej może go przywrócić. Opuszczenie jest ostateczne: przywrócony dostęp nie obejmie Ciebie. Twoje klucze API i połączenia MCP dla niej zostają usunięte. Do powrotu potrzebny jest link zaproszenia i administrator, który zatwierdzi Twoją prośbę, a ta przestrzeń robocza nie ma obecnie żadnego aktywnego administratora.",
+    "leaveOrDelete": {
+      "description": "Opuść tę przestrzeń roboczą albo usuń ją dla wszystkich.",
+      "title": "Opuść lub usuń"
+    },
     "leavePausedConfirmDescription": "Twój dostęp jest tylko wstrzymany i wraca, gdy tylko ta przestrzeń robocza wybierze płatny plan. Opuszczenie jest ostateczne: późniejsze przejście na płatny plan nie przywróci Ci dostępu. Twoje klucze API i połączenia MCP dla niej zostają usunięte. Aby wrócić, możesz poprosić o ponowne dołączenie przez link zaproszenia, a administrator musi zatwierdzić Twoją prośbę.",
     "leaveShort": "Opuść",
     "listDescription": "Wszystkie przestrzenie robocze, do których należysz. Każda ma własne rekordy, członków, klucze API i połączenia.",

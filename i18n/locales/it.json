@@ -4373,7 +4373,6 @@
     "preferences": {
       "description": "La pagina Notifiche mostra sempre tutto. Scegli qui con quale frequenza ogni tipo di questo spazio di lavoro ti arriva anche via e-mail.",
       "emailNotConfigured": "Su questo server l’invio di e-mail non è configurato, quindi le notifiche ti arrivano solo nella pagina Notifiche. Chi gestisce il server può configurare l’invio di e-mail.",
-      "kind": "Tipo",
       "kindOffNotice": "Le e-mail «{kind}» sono disattivate.",
       "modeLabel": "E-mail per {kind}",
       "pause": "Metti in pausa le e-mail di questo spazio di lavoro fino al",
@@ -7137,7 +7136,15 @@
   },
   "UserSettingsForm": {
     "displayLanguageHint": "Definisce la lingua dell’interfaccia: etichette, pulsanti e così via.",
-    "formattingLocaleHint": "Definisce il formato di numeri, date e valute."
+    "formattingLocaleHint": "Definisce il formato di numeri, date e valute.",
+    "preferences": {
+      "description": "Lingua, formati e tema, solo per te.",
+      "title": "Preferenze"
+    },
+    "profile": {
+      "description": "Il tuo nome e la tua foto, come li vede il tuo team.",
+      "title": "Profilo"
+    }
   },
   "Validation": {
     "numberNotAbove": "Inserisci un numero maggiore di {min, number}.",
@@ -7484,7 +7491,6 @@
     "create": "Crea spazio di lavoro",
     "createDescription": "Un nuovo spazio di lavoro parte vuoto, con record, base di conoscenza, membri e connessioni propri.",
     "current": "Attuale",
-    "dangerZone": "Zona pericolosa",
     "delete": "Elimina spazio di lavoro",
     "deleteBlocked": {
       "billingActive": "Questo spazio di lavoro ha ancora un abbonamento che può essere addebitato o ripreso. Annullalo e attendi che termini, oppure contatta l’assistenza.",
@@ -7503,6 +7509,7 @@
       "subtitle": "Ogni spazio di lavoro ha il proprio piano",
       "title": "Scegli un piano per {name}"
     },
+    "generalDescription": "Il nome e l'indirizzo che vede il tuo team.",
     "leave": "Esci dallo spazio di lavoro",
     "leaveConfirmDescription": "Perdi l’accesso ai suoi record, alla base di conoscenza e alle connessioni, e le tue chiavi API e connessioni MCP associate smettono di funzionare. Per tornare, puoi chiedere di nuovo di unirti con un link di invito e un amministratore dovrà approvare la tua richiesta.",
     "leaveConfirmTitle": "Uscire da {name}?",
@@ -7510,6 +7517,10 @@
     "leaveInactiveConfirmDescription": "Il tuo accesso a questo spazio di lavoro è disattivato e un amministratore di questo spazio di lavoro può riattivarlo. Uscire è definitivo: una riattivazione successiva non ti fa tornare. Le tue chiavi API e connessioni MCP associate vengono rimosse. Per tornare, puoi chiedere di nuovo di unirti con un link di invito e un amministratore dovrà approvare la tua richiesta.",
     "leaveNamed": "Esci da {name}",
     "leaveNoAdminConfirmDescription": "L’abbonamento di questo spazio di lavoro è terminato e l’accesso di tutti i membri è stato disattivato. Solo il nostro team di assistenza può ripristinarlo. Uscire è definitivo: un accesso ripristinato non ti fa tornare. Le tue chiavi API e connessioni MCP associate vengono rimosse. Per tornare servono un link di invito e un amministratore che approvi la tua richiesta, e al momento questo spazio di lavoro non ha amministratori attivi.",
+    "leaveOrDelete": {
+      "description": "Esci da questo spazio di lavoro oppure eliminalo per tutti.",
+      "title": "Esci o elimina"
+    },
     "leavePausedConfirmDescription": "Il tuo accesso è solo in pausa e torna appena questo spazio di lavoro sceglie un piano a pagamento. Uscire è definitivo: un passaggio successivo a un piano a pagamento non ti fa tornare. Le tue chiavi API e connessioni MCP associate vengono rimosse. Per tornare, puoi chiedere di nuovo di unirti con un link di invito e un amministratore dovrà approvare la tua richiesta.",
     "leaveShort": "Esci",
     "listDescription": "Tutti gli spazi di lavoro di cui fai parte. Ognuno ha record, membri, chiavi API e connessioni propri.",
