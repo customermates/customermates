@@ -1,7 +1,7 @@
-import { getTranslations } from "next-intl/server";
-
 import type { CustomErrorCode } from "./validation.types";
-import { createZodError, type InteractorFailure, type InteractorFailureKind } from "./validation.utils";
+
+import { failureTranslator } from "./failure-translator";
+import { createZodError, type InteractorFailure, type InteractorFailureKind } from "./interactor-outcome";
 
 type FailureValues = Record<string, string | number>;
 type FailurePath = Array<string | number>;
@@ -14,7 +14,7 @@ async function interactorFailure(
   path: FailurePath,
   values: FailureValues,
 ): Promise<InteractorFailure> {
-  const t = await getTranslations("Common.errors");
+  const t = await failureTranslator();
   let message = t.raw(code) as string;
   if (ICU_ARGUMENT.test(message)) message = t(code, values);
   else for (const [key, value] of Object.entries(values)) message = message.replaceAll(`{${key}}`, String(value));
@@ -24,6 +24,10 @@ async function interactorFailure(
 
 export function fail(code: CustomErrorCode, path: FailurePath = [], values: FailureValues = {}) {
   return interactorFailure(null, code, path, values);
+}
+
+export function failAuthentication(code: CustomErrorCode, path: FailurePath = [], values: FailureValues = {}) {
+  return interactorFailure("authentication", code, path, values);
 }
 
 export function failNotFound(code: CustomErrorCode, path: FailurePath = [], values: FailureValues = {}) {
