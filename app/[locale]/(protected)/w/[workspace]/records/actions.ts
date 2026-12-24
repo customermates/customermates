@@ -128,7 +128,7 @@ export async function previewRecordDeletionAction(input: PreviewRecordDeletionIn
   return serializeResult(getPreviewRecordDeletionInteractor().invoke(input));
 }
 export async function getRecordAction(input: RecordRead) {
-  return serializeResult(getGetRecordInteractor().invoke(input));
+  return serializeResultWithFailure(getGetRecordInteractor().invoke(input));
 }
 export async function getRecordEditorAction(input: { typeId: string; recordId?: string }) {
   return serializeResult(getGetRecordEditorInteractor().invoke(input));
