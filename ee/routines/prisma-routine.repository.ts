@@ -49,6 +49,7 @@ import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operat
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { HOUR_MS } from "@/core/utils/date";
 import { encodeDateIdCursor, type DateIdCursor } from "@/core/utils/date-id-cursor";
+import { memberName } from "@/core/utils/member-name";
 import { isAgentTurnStopReason } from "@/ee/agent-chat/agent-turn-request";
 import type { RecordEventSubscriptionRepo } from "@/features/records/record-event-subscription.repo";
 import { userAccessWhere } from "@/features/user/user-access";
@@ -120,10 +121,6 @@ const ROUTINE_RUN_SELECT = {
   updatedAt: true,
   _count: { select: { wikiProposals: true } },
 } as const;
-
-function ownerName(owner: { firstName: string; lastName: string }): string {
-  return `${owner.firstName} ${owner.lastName}`.trim();
-}
 
 function storedRoutineFilters(value: unknown): Filter[] {
   const parsed = FilterSchema.array().safeParse(value);
@@ -407,12 +404,7 @@ export class PrismaRoutineRepo
       select: { id: true, firstName: true, lastName: true, avatarUrl: true },
     });
 
-    return new Map(
-      users.map((user) => [
-        user.id,
-        { label: [user.firstName, user.lastName].filter(Boolean).join(" "), avatarUrl: user.avatarUrl },
-      ]),
-    );
+    return new Map(users.map((user) => [user.id, { label: memberName(user), avatarUrl: user.avatarUrl }]));
   }
 
   private groupWhere({ spec, key, bucket, now }: GroupScope): Prisma.RoutineWhereInput {
@@ -905,7 +897,7 @@ export class PrismaRoutineRepo
         companyId: this.companyId,
         routineId: routine.id,
         executedByUserId,
-        executedByName: ownerName(routine.owner),
+        executedByName: memberName(routine.owner),
         status: RoutineRunStatus.queued,
         triggerKind: RoutineTriggerKind.schedule,
         scheduledFor: now,
@@ -1000,7 +992,7 @@ export class PrismaRoutineRepo
           companyId: routine.companyId,
           routineId: args.routineId,
           executedByUserId: routine.ownerUserId,
-          executedByName: ownerName(routine.owner),
+          executedByName: memberName(routine.owner),
           status: RoutineRunStatus.queued,
           triggerKind: routine.triggerKind,
           scheduledFor: args.expectedNextRunAt,
@@ -1379,7 +1371,7 @@ export class PrismaRoutineRepo
             companyId: args.companyId,
             routineId: routine.id,
             executedByUserId: routine.ownerUserId,
-            executedByName: ownerName(routine.owner),
+            executedByName: memberName(routine.owner),
             status: RoutineRunStatus.queued,
             triggerKind: RoutineTriggerKind.event,
             triggerEvent: args.event,

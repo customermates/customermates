@@ -6,6 +6,7 @@ import { z } from "zod";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
+import { memberNameOrEmail } from "@/core/utils/member-name";
 
 const OutputSchema = z.discriminatedUnion("valid", [
   z.object({
@@ -77,8 +78,7 @@ export class InviteTokenValidationInteractor {
         companyId: inviteToken.companyId,
         companyName: inviteToken.company.name,
         expiresAt: inviteToken.expiresAt,
-        inviterName:
-          `${inviteToken.createdBy.firstName} ${inviteToken.createdBy.lastName}`.trim() || inviteToken.createdBy.email,
+        inviterName: memberNameOrEmail(inviteToken.createdBy),
       },
     };
   }

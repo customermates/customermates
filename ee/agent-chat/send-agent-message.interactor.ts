@@ -69,6 +69,7 @@ import { CustomErrorCode } from "@/core/validation/validation.types";
 import type { GetWikiCatalogInteractor } from "@/features/wiki/get-wiki-catalog.interactor";
 import type { UserService } from "@/features/user/user.service";
 import { AppErrorCode, appErrorDetails } from "@/core/errors/app-errors";
+import { memberName } from "@/core/utils/member-name";
 import { agentContextTokensToBytes, agentWebSearchReserveMicrocents } from "./agent-budget-policy";
 import { agentMicrocentsFromStorage } from "./agent-credit-policy";
 import { agentWebSearchCallLimit } from "./agent-web-search";
@@ -424,7 +425,7 @@ export class SendAgentMessageInteractor extends AuthenticatedInteractor<SendAgen
       webSearchEnabled: true,
     };
 
-    const userName = `${user.firstName} ${user.lastName}`.trim();
+    const userName = memberName(user);
     const requestedToolsets = toolsetsForRequest({ text: data.text, pageRoute, contexts, surface });
     const turnToolDefinitions = agentToolDefinitionsForTurn(toolOptions);
     const initialContext = {

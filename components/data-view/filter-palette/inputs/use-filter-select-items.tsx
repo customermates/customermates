@@ -76,6 +76,7 @@ import { DomainEvent } from "@/features/event/domain-events";
 import { useActivityQuery } from "@/features/messaging/activities/activity-query-context";
 import { eventLabel } from "@/features/event/event-label";
 import { actionData } from "@/core/utils/action-data";
+import { memberName } from "@/core/utils/member-name";
 
 export type FilterSelectItem = {
   key: string;
@@ -157,7 +158,7 @@ export function filterOptionSources(
       getItems: (params) =>
         actionData(getUsersAction(params)).then((res) => ({
           items: res.items.map((user) => {
-            const name = `${user.firstName} ${user.lastName}`.trim();
+            const name = memberName(user);
             return {
               key: user.id,
               value: user.id,
@@ -173,7 +174,7 @@ export function filterOptionSources(
           }),
         );
         return result.users.map((user) => {
-          const name = `${user.firstName} ${user.lastName}`.trim();
+          const name = memberName(user);
           return {
             key: user.id,
             value: user.id,
@@ -295,7 +296,7 @@ export function filterOptionSources(
             .map((account) => {
               const providerLabel = t(`Common.providers.${account.provider}`);
               const base = account.displayName?.trim() || account.emailAddress?.trim() || providerLabel;
-              const ownerName = account.isOwner ? null : `${account.owner.firstName} ${account.owner.lastName}`.trim();
+              const ownerName = account.isOwner ? null : memberName(account.owner);
               return {
                 key: account.id,
                 value: account.id,

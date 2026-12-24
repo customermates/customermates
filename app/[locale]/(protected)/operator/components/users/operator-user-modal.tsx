@@ -30,6 +30,7 @@ import {
   agentMicrocentsToCredits,
   isWholeTenthOfCredit,
 } from "@/core/commercial/agent-credits";
+import { memberNameOrEmail } from "@/core/utils/member-name";
 
 import { OperatorChipSelect } from "../operator-chip-select";
 import { PLATFORM_ACCESS_GRANTED, useOperatorChipOptions } from "../use-operator-chip-options";
@@ -78,7 +79,7 @@ export const OperatorUserModal = observer(function OperatorUserModal({ user, onC
 
   if (!user) return null;
 
-  const person = `${user.firstName} ${user.lastName}`.trim() || user.email;
+  const person = memberNameOrEmail(user);
   const identity = t("OperatorUsers.modal.identity", { person, email: user.email });
   const period = detail?.creditPeriod ?? null;
   const allowanceMissing = period?.blockedReason === "enterprise_allowance_missing";

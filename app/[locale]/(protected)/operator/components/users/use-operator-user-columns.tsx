@@ -13,11 +13,8 @@ import { AppChip } from "@/components/chip/app-chip";
 import { OperatorTagsCell } from "../tags/operator-tags-cell";
 import { USER_STATUS_COLORS_MAP } from "@/constants/user-statuses";
 import { agentMicrocentsToCredits } from "@/core/commercial/agent-credits";
+import { memberNameOrEmail } from "@/core/utils/member-name";
 import { SUBSCRIPTION_STATUS_COLOR_MAP } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/subscription-panel";
-
-function displayName(user: OperatorUserRowDto): string {
-  return `${user.firstName} ${user.lastName}`.trim() || user.email;
-}
 
 export function useOperatorUserColumns(): ColumnDef<OperatorUserRowDto>[] {
   const intlStore = useHydratedIntlStore();
@@ -28,7 +25,7 @@ export function useOperatorUserColumns(): ColumnDef<OperatorUserRowDto>[] {
       {
         id: "name",
         header: t("Common.table.columns.name"),
-        cell: ({ row }) => <span className="text-sm font-medium">{displayName(row.original)}</span>,
+        cell: ({ row }) => <span className="text-sm font-medium">{memberNameOrEmail(row.original)}</span>,
       },
       {
         id: "email",

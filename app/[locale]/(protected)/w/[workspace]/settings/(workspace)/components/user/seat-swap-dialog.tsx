@@ -8,9 +8,9 @@ import { useTranslations } from "next-intl";
 import { ConfirmDialog } from "@/components/modal/confirm-dialog";
 import { reloadPage } from "@/core/browser/leaving-page";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
+import { memberNameOrEmail } from "@/core/utils/member-name";
 
 import { swapFreePlanSeatAction } from "../../actions";
-import { memberName } from "./user-modal";
 
 type Props = {
   target: MemberDto | null;
@@ -21,7 +21,7 @@ type Props = {
 export function SeatSwapDialog({ target, isAdmin, onClose }: Props) {
   const t = useTranslations();
   const [busy, setBusy] = useState(false);
-  const name = target ? memberName(target) : "";
+  const name = target ? memberNameOrEmail(target) : "";
 
   return (
     <ConfirmDialog

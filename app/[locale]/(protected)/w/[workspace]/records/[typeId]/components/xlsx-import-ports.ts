@@ -4,6 +4,7 @@ import { getUsersAction } from "@/app/[locale]/(protected)/w/[workspace]/setting
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { getRecordChoicesAction, importRecordsAction, queryRecordsAction } from "../../actions";
 import { actionData } from "@/core/utils/action-data";
+import { memberName } from "@/core/utils/member-name";
 
 const FATAL_CODES = new Set([
   "recordSchemaChanged",
@@ -42,7 +43,7 @@ export function xlsxImportPorts(fallbackMessage: string): XlsxWizardPorts {
         members: result.items.map((user) => ({
           id: user.id,
           email: user.email,
-          name: `${user.firstName} ${user.lastName}`.trim(),
+          name: memberName(user),
         })),
         totalPages: result.pagination?.totalPages ?? 1,
       };

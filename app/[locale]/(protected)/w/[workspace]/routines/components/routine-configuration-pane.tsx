@@ -12,6 +12,7 @@ import { Alert } from "@/components/shared/alert";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { USER_STATUS_COLORS_MAP } from "@/constants/user-statuses";
+import { memberName } from "@/core/utils/member-name";
 
 type Props = {
   store: RoutineModalStore;
@@ -21,7 +22,7 @@ type Props = {
 export const RoutineConfigurationPane = observer(({ store, onPause }: Props) => {
   const t = useTranslations();
   const { form } = store;
-  const ownerName = form.owner ? `${form.owner.firstName} ${form.owner.lastName}`.trim() : null;
+  const ownerName = form.owner ? memberName(form.owner) : null;
   const ownerAvailable = store.hasAvailableOwner;
   return (
     <section aria-labelledby="routine-configuration-heading" className="min-w-0 space-y-4">

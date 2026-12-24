@@ -35,6 +35,7 @@ import {
 } from "@/features/acquisition/ad-attribution.schema";
 import { RegistrationSignupSourceSchema, type RegistrationSignupSource } from "@/features/acquisition/signup-source";
 import { TEMPLATE_SLUGS, type TemplateSlug } from "@/core/templates/template-slugs";
+import { memberName } from "@/core/utils/member-name";
 import { startsWithTrial } from "@/features/workspace/workspace-trial-policy";
 import { workspaceCreationRefusal } from "@/features/workspace/workspace-creation-limit";
 import { WorkspaceNameSchema } from "@/features/workspace/workspace.schema";
@@ -278,7 +279,7 @@ export class RegisterUserInteractor {
       runAfterResponse(() =>
         this.authService.sendNewUserNotificationEmail({
           email: tenantUser.email,
-          name: `${tenantUser.firstName} ${tenantUser.lastName}`,
+          name: memberName(tenantUser),
           signup:
             target.type === "createCompany"
               ? {

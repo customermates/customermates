@@ -2,7 +2,6 @@ import type {
   CalculatedValue,
   RecordDto,
   RecordField,
-  RecordMember,
   RecordModel,
   RecordRelationship,
   RecordScalar,
@@ -11,6 +10,7 @@ import type {
 import { PassThrough } from "node:stream";
 
 import { addressDisplayText } from "@/features/records/record-address-value";
+import { memberName } from "@/core/utils/member-name";
 
 export const SPREADSHEET_CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
@@ -72,10 +72,6 @@ function text(value: string | null | undefined): RecordWorkbookCell {
 
 function joined(values: string[]): RecordWorkbookCell {
   return text(values.filter((value) => value.length > 0).join(LIST_SEPARATOR));
-}
-
-function memberName(member: Pick<RecordMember, "firstName" | "lastName">): string {
-  return `${member.firstName} ${member.lastName}`.trim();
 }
 
 function utcDate(value: string): Date | null {

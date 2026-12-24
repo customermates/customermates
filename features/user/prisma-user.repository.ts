@@ -45,6 +45,7 @@ import { Transaction } from "@/core/decorators/transaction.decorator";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operators";
 import { DAY_MS } from "@/core/utils/date";
+import { memberNameOrEmail } from "@/core/utils/member-name";
 import { AUTOMATION_DISABLED_REASON_PLAN_PAUSED } from "@/features/automation-rules/automation-disabled-reason";
 import { seatChange } from "@/features/billing-usage/billing-usage-changes";
 import { strandsLastPlatformOperator } from "@/features/user/platform-operator-logins";
@@ -1414,6 +1415,6 @@ export class PrismaUserRepo
       });
     const keeper = (await find(true)) ?? (await find(false));
     if (!keeper) return null;
-    return `${keeper.firstName} ${keeper.lastName}`.trim() || keeper.email;
+    return memberNameOrEmail(keeper);
   }
 }

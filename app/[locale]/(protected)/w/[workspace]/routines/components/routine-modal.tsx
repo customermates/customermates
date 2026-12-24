@@ -23,6 +23,7 @@ import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confi
 import { SegmentedControl, SegmentedControlPanel } from "@/components/ui/segmented-control";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
+import { memberName } from "@/core/utils/member-name";
 import { useRouter } from "@/i18n/navigation";
 
 import { RoutineAgentFields } from "./routine-agent-fields";
@@ -236,7 +237,7 @@ export const RoutineModal = observer(() => {
         meta={{
           owner: owner
             ? {
-                name: `${owner.firstName} ${owner.lastName}`.trim(),
+                name: memberName(owner),
                 firstName: owner.firstName,
                 lastName: owner.lastName,
                 avatarUrl: owner.avatarUrl,

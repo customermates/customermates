@@ -8,6 +8,7 @@ import { TenantRepository } from "@/core/base/tenant-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { MINUTE_MS } from "@/core/utils/date";
+import { memberName } from "@/core/utils/member-name";
 
 import type { StoredBrandLogo } from "@/features/workspace-brand/workspace-brand.repo";
 import type { BookingLinkRow, WorkspaceBookingLinkRow } from "./booking.schema";
@@ -45,10 +46,6 @@ function upcomingWhere(now: Date): Prisma.BookingWhereInput {
 
 function upcomingConfirmedWhere(now: Date): Prisma.BookingWhereInput {
   return { status: BookingStatus.confirmed, startsAt: { gt: now } };
-}
-
-function memberName(user: { firstName: string; lastName: string }): string {
-  return `${user.firstName} ${user.lastName}`.trim();
 }
 
 function linkSelect(now: Date) {

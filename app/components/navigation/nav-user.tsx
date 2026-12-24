@@ -34,6 +34,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
+import { memberName } from "@/core/utils/member-name";
 import { navUserTriggerLabel } from "./nav-user-label";
 
 export type AccountMenuUser = Pick<TenantUser, "firstName" | "lastName" | "email" | "avatarUrl">;
@@ -96,7 +97,7 @@ export const NavUser = observer(
   }: Props) => {
     const triggerRef = useRef<HTMLButtonElement>(null);
     const handingOffFocusRef = useRef(false);
-    const name = `${user?.firstName ?? ""} ${user?.lastName ?? ""}`.trim();
+    const name = memberName(user ?? {});
     const email = user?.email ?? "";
     const notVerified = emailVerified === false && (
       <AppChip className="h-[16px] px-1 text-[10px]" variant="warning">

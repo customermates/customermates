@@ -4,6 +4,7 @@ import type { RecordMeasure, RecordMeasureResult } from "@/features/records/reco
 import type { Validated } from "@/core/validation/validation.utils";
 import type { RecordWidgetDto, StoredRecordWidget } from "./record-widget.schema";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
+import { memberName } from "@/core/utils/member-name";
 
 type WidgetGroupOption = RecordWidgetDto["groupOptions"][number];
 
@@ -79,7 +80,7 @@ export class RecordWidgetReader {
     ];
     if (members.length) {
       const users = await this.members.resolveUserOptions(members);
-      return users.map((user) => ({ id: user.id, label: `${user.firstName} ${user.lastName}`.trim(), color: null }));
+      return users.map((user) => ({ id: user.id, label: memberName(user), color: null }));
     }
     const model = await this.records.getModel();
     const fieldId = data.groups.find((group) => group.fieldId)?.fieldId;

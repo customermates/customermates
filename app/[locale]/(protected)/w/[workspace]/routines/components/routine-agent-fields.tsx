@@ -10,13 +10,14 @@ import { RoutineTriggerKind } from "@/generated/prisma";
 import { MateIcon } from "@/components/mate/mate-icon";
 import { FormTextarea } from "@/components/forms/form-textarea";
 import { Avatar } from "@/components/ui/avatar";
+import { memberName } from "@/core/utils/member-name";
 
 export const RoutineAgentFields = observer(({ store }: { store: RoutineModalStore }) => {
   const t = useTranslations();
   const { form } = store;
   const scheduled = form.triggerKind === RoutineTriggerKind.schedule;
   const owner = form.owner ?? (form.id ? null : store.rootStore.userStore.user);
-  const ownerName = owner ? `${owner.firstName} ${owner.lastName}`.trim() : t("RoutineDetail.ownerUnavailable");
+  const ownerName = owner ? memberName(owner) : t("RoutineDetail.ownerUnavailable");
   return (
     <div className="min-w-0 space-y-4" data-routine-agent-fields="">
       <FormTextarea

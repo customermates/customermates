@@ -56,6 +56,7 @@ import {
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
+import { memberName } from "@/core/utils/member-name";
 import { accessibleConnectedAccountWhere, messageVisibilityWhere, threadAccessWhere } from "../messaging-access";
 import { accountNeedsAction } from "../provider";
 import { isEmailProvider } from "@/features/records/record-identity-provider";
@@ -630,7 +631,7 @@ export class PrismaConnectedAccountRepo
 
     return Object.fromEntries(
       rows.map((row) => {
-        const userName = `${row.user.firstName} ${row.user.lastName}`.trim();
+        const userName = memberName(row.user);
 
         return [
           row.id,
@@ -819,9 +820,7 @@ export class PrismaConnectedAccountRepo
       if (!fullAccountAccess && !sharedPlacementsByAccount.has(row.id)) continue;
       const label = row.displayName || row.emailAddress || null;
       const groupLabel =
-        row.emailAddress && row.emailAddress !== label
-          ? row.emailAddress
-          : `${row.user.firstName} ${row.user.lastName}`.trim() || null;
+        row.emailAddress && row.emailAddress !== label ? row.emailAddress : memberName(row.user) || null;
       accounts.push({ value: row.id, label, groupLabel, provider: row.provider });
       if (!isEmailProvider(row.provider)) continue;
 

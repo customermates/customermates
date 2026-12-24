@@ -20,6 +20,7 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import * as ErrorReporter from "@/core/observability/server";
 import { openSecret } from "@/core/security/secret-box";
 import { MINUTE_MS } from "@/core/utils/date";
+import { memberName } from "@/core/utils/member-name";
 import { agentProviderKeyBinding } from "@/ee/agent-keys/agent-provider-key-binding";
 import { agentStepProvider, chooseAgentProviderModel } from "@/ee/agent-keys/agent-provider-models";
 import { getAgentProviderOptions } from "@/ee/agent-chat/agent-provider-options";
@@ -252,7 +253,7 @@ export class RunAgentJobInteractor extends AuthenticatedInteractor<RunAgentJobDa
       model: prepared.model,
       ...(prepared.providerOptions ? { providerOptions: prepared.providerOptions } : {}),
       system: buildAgentJobSystemPrompt({
-        userName: `${this.user.firstName} ${this.user.lastName}`.trim(),
+        userName: memberName(this.user),
         locale,
         workspaceName: this.user.company?.slug ?? null,
         ruleName,

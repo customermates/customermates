@@ -26,6 +26,7 @@ import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { getProviderIcon } from "@/ee/messaging/provider-icon";
 import { resolveResourcePageState, type ResourcePageState } from "@/components/page-state/resource-page-state";
 import { runUserAction } from "@/core/errors/report-application-error";
+import { memberName } from "@/core/utils/member-name";
 import { ConnectMenuItems, ConnectProviderStack } from "@/components/channels/connect-channel-menu";
 import { PlanUpsellNotice } from "@/app/components/upsell/plan-upsell-notice";
 import { MESSAGING_UPSELL_PLAN } from "@/app/components/upsell/plan-upsell-highlights";
@@ -118,9 +119,7 @@ const ConnectedAccountRow = observer(({ account }: { account: ConnectedAccountDt
       : account.lastSyncedAt
         ? t("Connections.inbox.synced", { time: intlStore.formatRelativeTime(new Date(account.lastSyncedAt)) })
         : null,
-    account.isOwner
-      ? null
-      : t("Connections.inbox.sharedBy", { name: `${account.owner.firstName} ${account.owner.lastName}`.trim() }),
+    account.isOwner ? null : t("Connections.inbox.sharedBy", { name: memberName(account.owner) }),
   ].filter(Boolean);
   const label = t("Connections.inbox.actions", { name: address ?? title });
 

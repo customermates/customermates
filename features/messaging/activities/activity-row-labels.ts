@@ -1,5 +1,7 @@
 import type { SystemActorProcess } from "@/features/activities/activities.schema";
 
+import { memberNameOrEmail } from "@/core/utils/member-name";
+
 const INLINE_FIELD_LIMIT = 3;
 
 type MessageSubtitleModel =
@@ -60,20 +62,12 @@ export function resolveMessageTitle(
   return isGroup ? threadLabel?.trim() || senderName : senderName;
 }
 
-export function resolveActorName(
-  firstName: string | null | undefined,
-  lastName: string | null | undefined,
-  email: string,
-): string {
-  return `${firstName ?? ""} ${lastName ?? ""}`.trim() || email;
-}
-
 export function actorDisplayName(
   actor: { firstName: string; lastName: string; email: string; system?: SystemActorProcess },
   systemLabel: (process: SystemActorProcess) => string,
 ): string {
   if (actor.system) return systemLabel(actor.system);
-  return resolveActorName(actor.firstName, actor.lastName, actor.email) || systemLabel("other");
+  return memberNameOrEmail(actor) || systemLabel("other");
 }
 
 export function buildCalendarSubtitle(parts: Array<string | null | undefined>): string {

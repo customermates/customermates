@@ -24,6 +24,7 @@ import { AppLink } from "@/components/shared/app-link";
 import { Alert } from "@/components/shared/alert";
 import { roleDisplayName } from "@/features/role/role-display-name";
 import { settingsHref } from "@/core/navigation/settings-routes";
+import { memberNameOrEmail } from "@/core/utils/member-name";
 import { workspaceDisplayName } from "@/app/components/workspaces/workspace-identity";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 
@@ -72,17 +73,13 @@ export function useMemberRemovalConfirmation() {
   };
 }
 
-export function memberName(member: { firstName: string; lastName: string; email: string }) {
-  return [member.firstName, member.lastName].filter(Boolean).join(" ") || member.email;
-}
-
 export const CompanyUserModal = observer(() => {
   const t = useTranslations();
   const { userModalStore: store, rolesStore, appMode } = useRootStore();
   const { form, savedState, isOwnProfile, showsRemoval, removalBlockedBy, isLoading, loadedUserId, loadedLeftAt } =
     store;
   const confirmRemoval = useMemberRemovalConfirmation();
-  const name = memberName({ ...savedState, email: form.email });
+  const name = memberNameOrEmail({ ...savedState, email: form.email });
   const blockedReason = memberRemovalBlocker(t, removalBlockedBy, name);
 
   return (

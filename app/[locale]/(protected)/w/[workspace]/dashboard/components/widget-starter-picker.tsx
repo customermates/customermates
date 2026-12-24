@@ -10,6 +10,7 @@ import { WidgetKind } from "@/generated/prisma";
 import { Avatar } from "@/components/ui/avatar";
 import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { cn } from "@/core/utils/cn";
+import { memberName } from "@/core/utils/member-name";
 import { DisplayType } from "@/features/widget/widget.schema";
 import { WIDGET_STARTER_DISPLAY_TYPES } from "@/features/widget/widget-display-rules";
 import { CALENDAR_HEAT_EMPTY_CLASS, type CalendarHeatLevel, calendarHeatStyle } from "./calendar-widget-view";
@@ -303,7 +304,7 @@ export function WidgetStarterPicker({ availableKinds, disabled, templates, onSel
           }
         >
           {templates.map((widget) => {
-            const ownerName = `${widget.firstName} ${widget.lastName}`.trim();
+            const ownerName = memberName(widget);
             return (
               <ChooserCard
                 key={widget.id}

@@ -5,7 +5,6 @@ import {
   buildCalendarSubtitle,
   buildMessageSubtitle,
   formatFieldList,
-  resolveActorName,
   resolveMessagePreview,
   resolveMessageSenderName,
   resolveMessageTitle,
@@ -122,22 +121,6 @@ describe("resolveMessageTitle", () => {
 
   it("titles a one-to-one thread by the sender even when a label exists", () => {
     expect(resolveMessageTitle(false, "Migration crew", "Leon Becker")).toBe("Leon Becker");
-  });
-});
-
-describe("resolveActorName", () => {
-  it("uses the full name when present", () => {
-    expect(resolveActorName("Max", "Bergmann", "max@example.com")).toBe("Max Bergmann");
-  });
-
-  it("tolerates a missing half of the name", () => {
-    expect(resolveActorName("Max", null, "max@example.com")).toBe("Max");
-    expect(resolveActorName(null, "Bergmann", "max@example.com")).toBe("Bergmann");
-  });
-
-  it("falls back to the email rather than rendering blank", () => {
-    expect(resolveActorName(null, null, "max@example.com")).toBe("max@example.com");
-    expect(resolveActorName("  ", "  ", "max@example.com")).toBe("max@example.com");
   });
 });
 

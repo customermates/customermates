@@ -13,6 +13,7 @@ import type { RecordIdentityProvider } from "@/generated/prisma";
 import { isEmpty } from "@/features/event/audit-changes";
 import { USER_STATUS_COLORS_MAP } from "@/constants/user-statuses";
 import { serializeJSONToMarkdown } from "@/components/editor/editor.utils";
+import { memberName } from "@/core/utils/member-name";
 
 type RecordHistoryDisplayValue = z.infer<typeof RecordHistoryDisplayValueSchema>;
 
@@ -229,7 +230,7 @@ export function subjectDescriptor(subject: ActivitySubjectDto, formerMember: str
 export function subjectLabel(subject: ActivitySubjectDto, formerMember: string): string {
   if (subject.kind !== "user") return subject.label;
   const member = namedMember(subject.member, formerMember);
-  return `${member.firstName} ${member.lastName}`.trim();
+  return memberName(member);
 }
 
 export function membersDescriptor(

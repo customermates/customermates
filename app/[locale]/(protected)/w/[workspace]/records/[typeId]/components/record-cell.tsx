@@ -9,9 +9,10 @@ import type { RecordLinkColors, RecordLinkIcons, RecordLinkLabels } from "@/feat
 
 import { AppChipStack } from "@/components/chip/app-chip-stack";
 import { recordLinkColor } from "@/features/records/record-presentation";
-import { MemberAvatar, memberName } from "@/components/chip/member-chip";
+import { MemberAvatar } from "@/components/chip/member-chip";
 import { RecordChipIcon } from "@/components/records/record-chip-icon";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
+import { memberName } from "@/core/utils/member-name";
 import { RecordValue } from "@/components/records/record-value";
 import { EmptyValue } from "@/components/shared/empty-value";
 import { Avatar } from "@/components/ui/avatar";

@@ -22,6 +22,7 @@ import { invitationLink } from "@/features/company/invitation-link";
 import { failConflict } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { sha256Hex } from "@/core/utils/hmac";
+import { memberName } from "@/core/utils/member-name";
 
 export const InviteUsersByEmailSchema = z.object({
   emails: z.array(z.email()).min(1).max(20),
@@ -62,7 +63,7 @@ export class InviteUsersByEmailInteractor extends AuthenticatedInteractor<
     const tokenResult = await this.getOrCreateInviteToken.invoke();
 
     const inviteLink = await invitationLink(tokenResult.data.token);
-    const inviterName = `${user.firstName} ${user.lastName}`.trim();
+    const inviterName = memberName(user);
     const { name: workspace } = await this.companyRepo.findCompanyOrThrow();
 
     const t = await getTranslations();
