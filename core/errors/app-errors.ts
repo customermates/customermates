@@ -79,31 +79,6 @@ export class DemoModeError extends AppError {
   }
 }
 
-const RETRY_HALTING_ERROR_NAME = "FatalError";
-const WEBHOOK_FAILURE_MESSAGE_PREFIX = "Webhook target responded";
-
-export class WebhookExternalFailure extends Error {
-  override name = "WebhookExternalFailure" as const;
-  constructor(
-    public readonly statusCode: number | null,
-    public readonly responseMessage: string | null,
-  ) {
-    super(`${WEBHOOK_FAILURE_MESSAGE_PREFIX} ${statusCode ?? "no-status"} ${responseMessage ?? ""}`.trim());
-  }
-}
-
-export class WebhookNonRetryableFailure extends Error {
-  override name = RETRY_HALTING_ERROR_NAME;
-  constructor(
-    public readonly statusCode: number | null,
-    public readonly responseMessage: string | null,
-  ) {
-    super(
-      `${WEBHOOK_FAILURE_MESSAGE_PREFIX} ${statusCode ?? "no-status"} ${responseMessage ?? ""} (non-retryable)`.trim(),
-    );
-  }
-}
-
 export class UnmappableWebhookPayloadError extends Error {
   constructor(public readonly unipileMessageId: string | null) {
     super(
@@ -134,9 +109,7 @@ export function isExpectedError(err: unknown): boolean {
   if (appErrorDetails(err)) return true;
 
   const message = (err as { message?: unknown } | null | undefined)?.message;
-  if (typeof message !== "string") return false;
-
-  return message.includes(WEBHOOK_FAILURE_MESSAGE_PREFIX) || message.startsWith(DEMO_MODE_MESSAGE);
+  return typeof message === "string" && message.startsWith(DEMO_MODE_MESSAGE);
 }
 
 const ERROR_CAUSE_DEPTH_LIMIT = 8;

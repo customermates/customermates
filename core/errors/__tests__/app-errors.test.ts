@@ -7,8 +7,6 @@ import {
   DemoModeError,
   DEMO_MODE_MESSAGE,
   InvalidJsonBodyError,
-  WebhookExternalFailure,
-  WebhookNonRetryableFailure,
   isExpectedError,
   appErrorResponse,
   appErrorDetails,
@@ -100,28 +98,6 @@ describe("isExpectedError", () => {
     expect(isExpectedError(new ForbiddenError())).toBe(true);
     expect(isExpectedError(new InvalidJsonBodyError())).toBe(true);
     expect(isExpectedError(new DemoModeError())).toBe(true);
-    expect(isExpectedError(new WebhookExternalFailure(503, "down"))).toBe(true);
-    expect(isExpectedError(new WebhookNonRetryableFailure(405, "Method Not Allowed"))).toBe(true);
-  });
-
-  it("recognizes webhook failures flattened to FatalError across the workflow boundary, by message", () => {
-    expect(
-      isExpectedError({
-        name: "FatalError",
-        message: "Webhook target responded 405 Method Not Allowed (non-retryable)",
-      }),
-    ).toBe(true);
-    expect(isExpectedError({ name: "FatalError", message: "Webhook target responded 503 down" })).toBe(true);
-  });
-
-  it("recognizes a webhook failure wrapped by the workflow retry-exhaustion message", () => {
-    expect(
-      isExpectedError({
-        name: "FatalError",
-        message:
-          'Step "step//./workflows/deliver-webhook//deliverStep" failed after 5 retries: Webhook target responded 500 Internal Server Error',
-      }),
-    ).toBe(true);
   });
 
   it("recognizes a DemoModeError that lost its class identity across a serialization boundary, by message", () => {
