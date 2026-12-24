@@ -3,7 +3,7 @@ import type { CalendarDate } from "./calendar-date";
 import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
 import { HOUR_MS, MINUTE_MS } from "@/core/utils/date";
 
-import { addCalendarDays, calendarDateOf, calendarDateParts } from "./calendar-date";
+import { addCalendarDays, calendarDateOf, calendarDateParts, utcTime } from "./calendar-date";
 
 export type WallTime = { hour: number; minute: number; second: number; millisecond: number };
 type ZonedParts = WallTime & { year: number; month: number; day: number };
@@ -46,8 +46,8 @@ export function zonedParts(instant: Date, timeZone: string): ZonedParts {
   };
 }
 
-function wallClock(parts: ZonedParts): number {
-  return Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second, parts.millisecond);
+function wallClock({ year, month, day, hour, minute, second, millisecond }: ZonedParts): number {
+  return new Date(utcTime(year, month, day)).setUTCHours(hour, minute, second, millisecond);
 }
 
 export function zonedOffsetMinutes(instant: Date, timeZone: string): number {
@@ -69,8 +69,7 @@ function zonedWallTime(instant: Date | string, timeZone: string): WallTime {
 }
 
 export function zonedInstant(date: CalendarDate, time: WallTime, timeZone: string): Date {
-  const { year, month, day } = calendarDateParts(date);
-  const local = Date.UTC(year, month - 1, day, time.hour, time.minute, time.second, time.millisecond);
+  const local = wallClock({ ...time, ...calendarDateParts(date) });
   const before = zonedOffsetMinutes(new Date(local - 12 * HOUR_MS), timeZone);
   const after = zonedOffsetMinutes(new Date(local + 12 * HOUR_MS), timeZone);
   const candidates = [...new Set([local - before * MINUTE_MS, local - after * MINUTE_MS])].sort(
