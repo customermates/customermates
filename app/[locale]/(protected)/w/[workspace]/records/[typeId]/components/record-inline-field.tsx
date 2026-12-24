@@ -2,7 +2,7 @@
 
 import { IN_PLACE_EDITOR_CLASS } from "@/components/records/inline-edit-classes";
 import { useInlineEditHint } from "@/components/records/use-inline-edit-hint";
-import type { KeyboardEvent, MouseEvent, PointerEvent, ReactNode } from "react";
+import type { FocusEvent, KeyboardEvent, MouseEvent, PointerEvent, ReactNode } from "react";
 import type {
   RecordFieldView,
   RecordRef,
@@ -14,7 +14,7 @@ import type { RecordColumn } from "@/features/records/record-columns";
 import type { RecordChoice } from "@/features/records/get-record-choices.interactor";
 import type { RecordsStore } from "./records.store";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { observer } from "mobx-react-lite";
 import { toJS } from "mobx";
 import { useTranslations } from "next-intl";
@@ -48,7 +48,6 @@ import { useDataViewItemLayout } from "@/components/data-view/data-view-item-lay
 import { recordDisplayName } from "@/features/records/record-display-name";
 import { cn } from "@/core/utils/cn";
 import { ITEM_REVEAL_CLASS } from "@/components/ui/item-actions";
-import { focusLost } from "@/components/ui/late-focus";
 import { CLICK_ACTION_VALUE_TYPES } from "@/features/records/record-model-validation";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { actionData } from "@/core/utils/action-data";
@@ -67,6 +66,7 @@ import { useRecordChoices } from "@/components/records/use-record-choices";
 import { isEmptyResult } from "./record-chip-row-model";
 
 const EDIT_TARGET_SELECTOR = "[data-edit-target]";
+const IN_PLACE_EDITOR_SELECTOR = "[data-in-place-editor]";
 const EDIT_SURFACE_CLASS =
   "gap-2 rounded-md px-2 py-1 -mx-2 transition-colors hover:bg-foreground/5 focus-within:bg-foreground/5 data-[state=open]:bg-foreground/5";
 const EDIT_TARGET_CLASS = cn(
@@ -173,30 +173,32 @@ function fieldResult(record: RecordRow, field: RecordFieldView) {
   return record.fields.find((value) => value.fieldId === field.id)?.result;
 }
 
-function nextEditTarget(from: HTMLElement | null, backwards: boolean) {
-  const scope = from?.closest<HTMLElement>("[data-slot='table'], [data-slot='kanban-root']");
-  if (!from || !scope) return null;
-  const targets = [...scope.querySelectorAll<HTMLElement>(EDIT_TARGET_SELECTOR)].filter(
-    (target) => !from.contains(target),
+function nextEditTarget(from: HTMLElement, backwards: boolean) {
+  const scope = from.closest("[data-slot='table'], [data-slot='kanban-root']");
+  const targets = scope?.querySelectorAll<HTMLElement>(
+    `${EDIT_TARGET_SELECTOR}:not(:disabled), ${IN_PLACE_EDITOR_SELECTOR}`,
   );
-  const candidates = targets.filter((target) =>
-    Boolean(
-      from.compareDocumentPosition(target) &
-        (backwards ? Node.DOCUMENT_POSITION_PRECEDING : Node.DOCUMENT_POSITION_FOLLOWING),
-    ),
+  const direction = backwards ? Node.DOCUMENT_POSITION_PRECEDING : Node.DOCUMENT_POSITION_FOLLOWING;
+  const candidates = [...(targets ?? [])].filter(
+    (target) => !from.contains(target) && Boolean(from.compareDocumentPosition(target) & direction),
   );
-  const next = backwards ? candidates.at(-1) : candidates[0];
-  const container = next?.closest<HTMLElement>("[data-row-id], [data-item-id]");
-  const id = next?.getAttribute("data-inline-edit");
-  const rowId = container?.getAttribute("data-row-id") ?? container?.getAttribute("data-item-id");
-  if (!id || !rowId) return null;
-  const selector = `:is([data-row-id="${CSS.escape(rowId)}"], [data-item-id="${CSS.escape(rowId)}"]) [data-inline-edit="${CSS.escape(id)}"]`;
-  return () => {
-    const target = scope.querySelector<HTMLElement>(selector);
-    if (!target || !focusLost(target)) return;
-    if (target.hasAttribute("data-edit-in-place")) target.click();
-    else target.focus();
-  };
+  return backwards ? candidates.at(-1) : candidates[0];
+}
+
+function selectInput(editor: HTMLElement | null) {
+  const input = editor?.querySelector<HTMLInputElement | HTMLTextAreaElement>('input:not([type="hidden"]), textarea');
+  input?.focus({ preventScroll: true });
+  input?.select();
+}
+
+function startEditing(target: HTMLElement) {
+  if (target.hasAttribute("data-edit-in-place")) target.click();
+  else if (target.matches(IN_PLACE_EDITOR_SELECTOR)) selectInput(target);
+  else target.focus();
+}
+
+function movesInside(event: FocusEvent<HTMLElement>) {
+  return event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget);
 }
 
 function EmptyValueTarget() {
@@ -230,24 +232,40 @@ function useInlineSave(records: RecordsStore, record: RecordRow, field: RecordFi
   return { busy, save };
 }
 
+function useKeptRow(records: RecordsStore, record: RecordRow) {
+  const release = useRef<() => void>(undefined);
+  const releaseRow = useCallback(() => release.current?.(), []);
+  const keepRow = useCallback(() => {
+    releaseRow();
+    release.current = records.keepRow(record.id);
+  }, [records, record.id, releaseRow]);
+  useEffect(() => {
+    keepRow();
+    return releaseRow;
+  }, [keepRow, releaseRow]);
+  return { keepRow, releaseRow };
+}
+
 function useFieldValueStore(records: RecordsStore, record: RecordRow, field: RecordFieldView, onDone: () => void) {
-  const releaseRow = useRef<() => void>(undefined);
+  const { keepRow, releaseRow } = useKeptRow(records, record);
+  const lastChange = useRef(0);
   const [store] = useState(() => {
     const result = fieldResult(record, field);
-    return new RecordFieldValueStore(
+    const created: RecordFieldValueStore = new RecordFieldValueStore(
       records.rootStore,
       field,
       recordDraftValue(result?.state === "value" ? result.value : null, field),
-      (value) => records.updateRecordField(record, field.id, value, () => releaseRow.current?.()),
+      (value) => {
+        const change = (lastChange.current += 1);
+        return records.updateRecordField(record, field.id, value, () => {
+          if (change === lastChange.current && created.isLoading) releaseRow();
+        });
+      },
       onDone,
     );
+    return created;
   });
-  useEffect(() => {
-    const release = records.keepRow(record.id);
-    releaseRow.current = release;
-    return release;
-  }, [records, record.id]);
-  return store;
+  return { store, keepRow };
 }
 
 const InlineFieldForm = observer(function InlineFieldForm({
@@ -261,7 +279,7 @@ const InlineFieldForm = observer(function InlineFieldForm({
   field: RecordFieldView;
   onDone: () => void;
 }) {
-  const store = useFieldValueStore(records, record, field, onDone);
+  const { store } = useFieldValueStore(records, record, field, onDone);
   return (
     <RecordFieldValueEditor
       saveOnDatePick
@@ -308,6 +326,7 @@ const InlineAssigneesForm = observer(function InlineAssigneesForm({
 }) {
   const t = useTranslations();
   const inputId = useId();
+  useKeptRow(records, record);
   const [store] = useState(() => new InlineAssigneesStore(records, record, onDone));
   const [initialAssignedUsers] = useState(() => [...record.assignedUsers]);
   return (
@@ -385,31 +404,19 @@ const InPlaceFieldInput = observer(function InPlaceFieldInput({
   records: RecordsStore;
   record: RecordRow;
   field: RecordFieldView;
-  onDone: (activateNext?: () => void) => void;
+  onDone: (goingOn?: boolean) => void;
 }) {
   const t = useTranslations();
   const inputId = useId();
   const container = useRef<HTMLDivElement>(null);
-  const activateNext = useRef<(() => void) | undefined>(undefined);
-  const store = useFieldValueStore(records, record, field, () => onDone(activateNext.current));
+  const { store, keepRow } = useFieldValueStore(records, record, field, () => onDone());
   const multilineText = field.valueType === "text" && field.id !== records.type?.primaryFieldId;
   const showHint = useInlineEditHint(multilineText);
-  useEffect(() => {
-    const input = container.current?.querySelector<HTMLInputElement | HTMLTextAreaElement>(
-      'input:not([type="hidden"]), textarea',
-    );
-    input?.focus({ preventScroll: true });
-    input?.select();
-  }, []);
-  const commit = (next?: () => void) =>
-    runUserAction(async () => {
-      activateNext.current = next;
-      if (!store.hasUnsavedChanges) {
-        onDone(next);
-        return;
-      }
-      await store.apply(false);
-    });
+  useEffect(() => selectInput(container.current), []);
+  const commit = (goingOn = false) => {
+    if (store.hasUnsavedChanges) runUserAction(() => store.apply(false));
+    else onDone(goingOn);
+  };
   return (
     <div
       ref={container}
@@ -417,10 +424,15 @@ const InPlaceFieldInput = observer(function InPlaceFieldInput({
       data-in-place-editor={field.id}
       role="presentation"
       onBlur={(event) => {
-        if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return;
-        if (!store.isLoading) commit();
+        if (movesInside(event) || store.isLoading) return;
+        commit(event.relatedTarget instanceof Node && !event.relatedTarget.contains(event.currentTarget));
       }}
       onClick={(event) => event.stopPropagation()}
+      onFocus={(event) => {
+        if (!store.isLoading || movesInside(event)) return;
+        store.reopen();
+        keepRow();
+      }}
       onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
         if (event.key === "Escape") {
           event.preventDefault();
@@ -438,7 +450,9 @@ const InPlaceFieldInput = observer(function InPlaceFieldInput({
           if (!store.isLoading) commit();
         } else if (event.key === "Tab") {
           event.preventDefault();
-          commit(nextEditTarget(container.current, event.shiftKey) ?? undefined);
+          const next = nextEditTarget(event.currentTarget, event.shiftKey);
+          if (!store.isLoading) commit(Boolean(next));
+          if (next && (store.isLoading || !store.hasUnsavedChanges)) startEditing(next);
         }
       }}
     >
@@ -600,12 +614,11 @@ const InPlaceField = observer(function InPlaceField({
           field={field}
           record={record}
           records={records}
-          onDone={(activateNext) => {
+          onDone={(goingOn) => {
             const focus = document.activeElement;
             restoreFocus.current =
-              !activateNext && (focus === document.body || Boolean(focus && anchor.current?.contains(focus)));
+              !goingOn && (focus === document.body || Boolean(focus && anchor.current?.contains(focus)));
             setEditing(false);
-            if (activateNext) requestAnimationFrame(activateNext);
           }}
         />
       </span>
@@ -997,6 +1010,7 @@ const InlineRelationshipPicker = observer(function InlineRelationshipPicker({
   onDone: () => void;
   onOpenRecord: (ref: RecordRef) => void;
 }) {
+  useKeptRow(records, record);
   const [attempt, setAttempt] = useState(0);
   const [busy, setBusy] = useState(false);
   const typeId = direction === "outgoing" ? relation.targetTypeId : relation.sourceTypeId;
