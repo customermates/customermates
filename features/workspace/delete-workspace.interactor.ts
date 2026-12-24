@@ -13,8 +13,8 @@ import { z } from "zod";
 import { Status } from "@/generated/prisma";
 
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
+import { BULK_WRITE_TRANSACTION } from "@/core/decorators/bulk-write-transaction";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
-import { BULK_WRITE_TRANSACTION } from "@/core/decorators/transaction.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";

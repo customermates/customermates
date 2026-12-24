@@ -3,10 +3,10 @@ import type { Prisma } from "@/generated/prisma";
 import { ConnectedAccountStatus, Status, SubscriptionPlan, SubscriptionStatus } from "@/generated/prisma";
 
 import { TenantRepository } from "@/core/base/tenant-repository";
+import { BULK_WRITE_TRANSACTION } from "@/core/decorators/bulk-write-transaction";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { getOperatorActor } from "@/core/decorators/operator-context";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
-import { BULK_WRITE_TRANSACTION } from "@/core/decorators/transaction.decorator";
 import {
   agentCreditsToMicrocents,
   agentMicrocentsFromStorage,

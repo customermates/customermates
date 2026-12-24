@@ -2,8 +2,6 @@ import { runInTransaction } from "./transaction-runner";
 
 type TransactionOptions = { timeout?: number; maxWait?: number };
 
-export const BULK_WRITE_TRANSACTION: TransactionOptions = { timeout: 30000, maxWait: 10000 };
-
 function applyTransaction(descriptor: PropertyDescriptor, options?: TransactionOptions): PropertyDescriptor {
   const originalMethod = descriptor.value;
 
