@@ -5040,10 +5040,10 @@
     "snapshot": "Descargar instantánea",
     "snapshotDescription": "Descarga el periodo mostrado y las fuentes activas. El archivo no se actualiza automáticamente.",
     "sourceActions": "Acciones para {source}",
-    "sourceColor": "Color de fuente",
+    "sourceColor": "Color de la fuente de fechas",
     "sources": "Fuentes de fechas",
     "sourceSettings": "Ajustes de la fuente de fechas",
-    "sourceUnavailable": "Una fuente no está disponible. Revisa sus campos, filtros y permisos.",
+    "sourceUnavailable": "Una fuente de fechas no está disponible. Revisa sus campos, filtros o permisos.",
     "startDate": "Inicio o intervalo",
     "subscription": "Suscribirse a actualizaciones",
     "subscriptionCreated": "Creada el {date}",
@@ -5051,8 +5051,8 @@
     "syncDescription": "Usa este calendario en Apple Calendar, Outlook, Google Calendar u otra app de calendario. Las actualizaciones van de Customermates a tu app; edita los registros en Customermates.",
     "timeZone": "Zona horaria",
     "title": "Calendario",
-    "truncated": "Algunos eventos superan el límite. Reduce el periodo o filtra una fuente. Las exportaciones requieren resultados completos.",
-    "unavailableSource": "Fuente no disponible",
+    "truncated": "Algunos eventos superan el límite. Reduce el periodo o filtra una fuente de fechas. Las exportaciones requieren resultados completos.",
+    "unavailableSource": "Fuente de fechas no disponible",
     "undoMove": "Deshacer"
   },
   "PlanPause": {
@@ -6440,7 +6440,7 @@
       "gemini": "Gemini CLI"
     },
     "computersTitle": "Tus ordenadores",
-    "description": "Un runner ejecuta tus pasos de agente con tu propio Claude Code, Codex o Gemini CLI en tu máquina. Recoge las ejecuciones de las automatizaciones de las que eres propietario, usa la CLI en la que has iniciado sesión y devuelve el resultado. Customermates nunca recibe tu inicio de sesión de la CLI.",
+    "description": "Un runner ejecuta tus pasos de agente con tu propio Claude Code, Codex o Gemini CLI en tu máquina. Recoge las ejecuciones de agente de las automatizaciones de las que eres propietario, usa la CLI en la que has iniciado sesión y devuelve el resultado. Customermates nunca recibe tu inicio de sesión de la CLI.",
     "dockerDescription": "Ejecuta el mismo runner en un contenedor. Monta la carpeta de inicio de sesión de tu CLI para que siga con la sesión iniciada. En macOS, Claude Code guarda su sesión en el Llavero: pasa ahí su clave de API o su token en una variable.",
     "dockerTitle": "Ejecutar con Docker",
     "empty": "Todavía no tienes ningún runner. Añade uno para ejecutar los pasos de agente con tu propia CLI.",
@@ -6476,7 +6476,7 @@
     "toastRevoked": "Runner revocado",
     "tokenCreated": "Runner añadido. Copia el token ahora, solo se muestra una vez.",
     "tokenLabel": "Token del runner",
-    "tokenWarning": "Cualquiera con este token puede recoger tus ejecuciones de runner en este espacio de trabajo. Revoca el runner si el token se filtra.",
+    "tokenWarning": "Cualquiera con este token puede recoger tus ejecuciones de agente en este espacio de trabajo. Revoca el runner si el token se filtra.",
     "withheld": "Tu rol no puede ver los runners, así que aquí no aparece ninguno."
   },
   "ScheduleMeeting": {

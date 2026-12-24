@@ -5040,7 +5040,7 @@
     "snapshot": "Baixar um instantâneo",
     "snapshotDescription": "Baixe o período exibido no momento e as fontes ativadas. Este arquivo não é atualizado automaticamente.",
     "sourceActions": "Ações para {source}",
-    "sourceColor": "Cor da fonte",
+    "sourceColor": "Cor da fonte de datas",
     "sources": "Fontes de datas",
     "sourceSettings": "Configurações da fonte de datas",
     "sourceUnavailable": "Uma fonte de datas está indisponível. Verifique seus campos, filtros ou permissões.",
@@ -6440,7 +6440,7 @@
       "gemini": "Gemini CLI"
     },
     "computersTitle": "Seus computadores",
-    "description": "Um runner executa suas etapas de agente com o seu próprio Claude Code, Codex ou Gemini CLI na sua máquina. Ele busca as execuções das automações das quais você é proprietário, usa a CLI em que você está conectado e devolve o resultado. O Customermates nunca recebe seu login da CLI.",
+    "description": "Um runner executa suas etapas de agente com o seu próprio Claude Code, Codex ou Gemini CLI na sua máquina. Ele busca as execuções de agente das automações das quais você é proprietário, usa a CLI em que você está conectado e devolve o resultado. O Customermates nunca recebe seu login da CLI.",
     "dockerDescription": "Executa o mesmo runner em um contêiner. Monte a pasta de login da sua CLI para que ela continue conectada. No macOS, o Claude Code guarda o login no Acesso às Chaves: passe ali a chave de API ou o token dele em uma variável.",
     "dockerTitle": "Executar com Docker",
     "empty": "Você ainda não tem nenhum runner. Adicione um para executar etapas de agente com a sua própria CLI.",
@@ -6476,7 +6476,7 @@
     "toastRevoked": "Runner revogado",
     "tokenCreated": "Runner adicionado. Copie o token agora, ele só é mostrado uma vez.",
     "tokenLabel": "Token do runner",
-    "tokenWarning": "Qualquer pessoa com este token pode buscar suas execuções de runner neste espaço de trabalho. Revogue o runner se o token vazar.",
+    "tokenWarning": "Qualquer pessoa com este token pode buscar suas execuções de agente neste espaço de trabalho. Revogue o runner se o token vazar.",
     "withheld": "Sua função não pode ver os runners, por isso nenhum aparece aqui."
   },
   "ScheduleMeeting": {
