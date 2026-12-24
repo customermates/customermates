@@ -1994,6 +1994,7 @@
       "bookingHostsNotAllowed": "Nur ein Admin kann andere Mitglieder als Gastgeber hinzufügen.",
       "bookingHostWithoutCalendar": "Dieses Mitglied hat keinen verbundenen Kalender und kann nicht Gastgeber einer Buchungsseite sein.",
       "bookingHoursInvalid": "Das Ende muss nach dem Beginn liegen.",
+      "bookingHoursOverlap": "Die Zeiten eines Tages dürfen sich nicht überschneiden.",
       "bookingImageRequired": "Lade ein Bild hoch oder wähle bei „Bild“ eine andere Option.",
       "bookingLinkHasUpcomingBookings": "Diese Buchungsseite hat noch anstehende Buchungen ({count}). Pausiere sie stattdessen mit dem Schalter oder sage diese Buchungen zuerst ab.",
       "bookingLinkLimitReached": "Du kannst höchstens {limit} Buchungsseiten haben. Lösche eine, um eine neue zu erstellen.",

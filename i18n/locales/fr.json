@@ -1994,6 +1994,7 @@
       "bookingHostsNotAllowed": "Seul un administrateur peut ajouter d’autres membres comme hôtes.",
       "bookingHostWithoutCalendar": "Ce membre n’a pas d’agenda connecté et ne peut pas être hôte d’une page de réservation.",
       "bookingHoursInvalid": "La fin doit être postérieure au début.",
+      "bookingHoursOverlap": "Les horaires d’une même journée ne doivent pas se chevaucher.",
       "bookingImageRequired": "Importez une image ou choisissez une autre option pour « Image ».",
       "bookingLinkHasUpcomingBookings": "Cette page de réservation a encore des réservations à venir ({count}). Mettez-la plutôt en pause avec l’interrupteur ou annulez d’abord ces réservations.",
       "bookingLinkLimitReached": "Vous pouvez avoir au maximum {limit} pages de réservation. Supprimez-en une pour en créer une autre.",

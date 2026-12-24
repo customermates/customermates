@@ -1994,6 +1994,7 @@
       "bookingHostsNotAllowed": "Alleen een beheerder kan andere leden als hosts toevoegen.",
       "bookingHostWithoutCalendar": "Dit lid heeft geen gekoppelde agenda en kan geen host van een boekingspagina zijn.",
       "bookingHoursInvalid": "Het einde moet na het begin liggen.",
+      "bookingHoursOverlap": "De tijden van één dag mogen elkaar niet overlappen.",
       "bookingImageRequired": "Upload een afbeelding, of kies een andere optie bij ‘Afbeelding’.",
       "bookingLinkHasUpcomingBookings": "Deze boekingspagina heeft nog aankomende boekingen ({count}). Pauzeer de pagina met de schakelaar of annuleer eerst deze boekingen.",
       "bookingLinkLimitReached": "Je kunt maximaal {limit} boekingspagina's hebben. Verwijder er een om een nieuwe te maken.",

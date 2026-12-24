@@ -1994,6 +1994,7 @@
       "bookingHostsNotAllowed": "Tylko administrator może dodawać innych członków jako gospodarzy.",
       "bookingHostWithoutCalendar": "Ten członek nie ma połączonego kalendarza i nie może być gospodarzem strony rezerwacji.",
       "bookingHoursInvalid": "Koniec musi przypadać po początku.",
+      "bookingHoursOverlap": "Godziny jednego dnia nie mogą się pokrywać.",
       "bookingImageRequired": "Prześlij obraz albo wybierz inną opcję w polu „Obraz”.",
       "bookingLinkHasUpcomingBookings": "Ta strona rezerwacji ma jeszcze nadchodzące rezerwacje ({count}). Wstrzymaj ją przełącznikiem albo najpierw odwołaj te rezerwacje.",
       "bookingLinkLimitReached": "Limit stron rezerwacji to {limit}. Usuń jedną, aby utworzyć kolejną.",

@@ -38,7 +38,7 @@ const DayWindowsSchema = z
     const sorted = [...windows].sort((a, b) => minutesOrNaN(a.start) - minutesOrNaN(b.start));
     for (let index = 1; index < sorted.length; index += 1) {
       if (minutesOrNaN(sorted[index].start) < minutesOrNaN(sorted[index - 1].end))
-        ctx.addIssue({ code: "custom", message: "Windows of one day cannot overlap" });
+        ctx.addIssue({ code: "custom", params: { error: CustomErrorCode.bookingHoursOverlap } });
     }
   });
 

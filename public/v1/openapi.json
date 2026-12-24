@@ -173969,6 +173969,7 @@
                         "bookingCalendarNotHosted",
                         "bookingDatesInvalid",
                         "bookingHoursInvalid",
+                        "bookingHoursOverlap",
                         "connectedAccountNotFound",
                         "connectedAccountEmailChangeRequired",
                         "roleNotFound",

@@ -24,4 +24,16 @@ describe("what is said about a time that cannot be saved", () => {
 
     expect(parsed.error?.issues).toEqual([expect.objectContaining({ path: ["monday", 0, time], message })]);
   });
+
+  it("names the day whose hours overlap", async () => {
+    const monday = [
+      { start: "09:00", end: "13:00" },
+      { start: "12:00", end: "17:00" },
+    ];
+    const parsed = WorkingHoursSchema.safeParse({ ...DEFAULT_WORKING_HOURS, monday }, await getZodParseContext());
+
+    expect(parsed.error?.issues).toEqual([
+      expect.objectContaining({ path: ["monday"], message: "Common.errors.bookingHoursOverlap" }),
+    ]);
+  });
 });
