@@ -532,6 +532,27 @@ test.describe("blog post", () => {
       await visitor.close();
     }
   });
+
+  test("shows the path to it on one line, on a phone too, and the path leads back to the blog", async ({
+    browser,
+  }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(publicPath("/blog/outlook-crm-integration"));
+
+      const path = page.getByRole("navigation", { name: "Breadcrumb", exact: true });
+      await expect(path.getByRole("listitem")).toHaveCount(3);
+      expect((await path.boundingBox())!.height).toBeLessThan(24);
+
+      await path.getByRole("link", { name: "Blog", exact: true }).click();
+      await expect(page).toHaveURL(publicUrlPattern("/blog$"));
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
 });
 
 test.describe("pricing comparison table", () => {

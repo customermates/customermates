@@ -142,6 +142,7 @@ export const domTestFiles = [
   "components/entity-detail/__tests__/entity-detail-personalization.test.ts",
   "components/entity-detail/__tests__/entity-detail-visibility.test.tsx",
   "components/entity-detail/__tests__/entity-detail-panels.dom.test.ts",
+  "components/marketing/__tests__/breadcrumbs.dom.test.tsx",
   "components/marketing/__tests__/browser-frame.test.tsx",
   "components/marketing/__tests__/link-card.dom.test.tsx",
   "components/marketing/__tests__/live-demo-frame.dom.test.tsx",
