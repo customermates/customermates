@@ -1264,8 +1264,8 @@
       "runnerOffline": "{name} (hors ligne)",
       "runtime": {
         "mate": "Mate",
-        "ownKey": "Votre propre clé",
-        "runner": "Votre propre runner"
+        "ownKey": "Votre clé",
+        "runner": "Votre runner"
       },
       "runtimeHint": {
         "mate": "S’exécute chez Customermates et utilise des crédits IA.",
@@ -1276,7 +1276,7 @@
       "unavailable": "Pas encore disponible"
     },
     "builder": {
-      "active": "Actif",
+      "active": "Active",
       "anyList": "N’importe quelle liste",
       "composedNotice": "Mate a rédigé ceci à partir de votre phrase. Rien n’est enregistré tant que vous ne l’activez pas.",
       "if": "Si",
@@ -1330,7 +1330,7 @@
       "then": "Ensuite…"
     },
     "columns": {
-      "enabled": "Actif",
+      "enabled": "Active",
       "runs30d": "Exécutions, 30 jours",
       "runsOn": "S’exécute sur",
       "starts": "Démarre",
@@ -1342,7 +1342,7 @@
         "rule": "Automatisation"
       },
       "status": {
-        "active": "Actif",
+        "active": "Active",
         "paused": "En pause"
       }
     },
@@ -1396,7 +1396,7 @@
     },
     "recipes": {
       "answerEnquiries": {
-        "description": "Quand un formulaire est envoyé, demandez à votre agent de rédiger une réponse dans votre ton et de vous prévenir pour la relecture.",
+        "description": "Quand un formulaire est envoyé, demander à votre agent de rédiger une réponse dans votre ton et de vous prévenir pour la relecture.",
         "effects": {
           "agent": "Rédigez une réponse à {record} dans mon ton. Répondez à la question posée, restez bref et aimable, et enregistrez le texte comme brouillon à relire. N’envoyez rien.",
           "notify": "Relire la réponse à {record}"
@@ -1609,8 +1609,8 @@
       "menu": "Actions pour la réservation avec {name}",
       "noSlots": "Cette page n’a pas d’autre créneau libre.",
       "reschedule": "Reprogrammer",
-      "rescheduleConfirm": "Déplacer la réservation",
-      "rescheduled": "Réservation déplacée. {name} reçoit un e-mail.",
+      "rescheduleConfirm": "Reprogrammer la réservation",
+      "rescheduled": "Réservation reprogrammée. {name} reçoit un e-mail.",
       "rescheduleTitle": "Nouvel horaire pour {name}"
     },
     "hostNotice": {
@@ -1618,7 +1618,7 @@
       "bookedTitle": "{name} a réservé une réunion",
       "cancelledTitle": "{name} a annulé une réunion",
       "reason": "Motif : {reason}",
-      "rescheduledTitle": "{name} a déplacé une réunion"
+      "rescheduledTitle": "{name} a reprogrammé une réunion"
     },
     "minutes": "{minutes} min",
     "new": "Nouvelle page de réservation",
@@ -1847,7 +1847,7 @@
       "save": "Enregistrer",
       "showLess": "Afficher moins",
       "showMore": "Afficher plus",
-      "signIn": "Connexion",
+      "signIn": "Se connecter",
       "startTrial": "Essai gratuit",
       "startTrialShort": "Essayer"
     },
@@ -2041,12 +2041,12 @@
       "emailFolderNotMovable": "Ce dossier ne peut pas recevoir d’e-mails déplacés.",
       "emailLinkColourInvalid": "Saisissez # suivi de 6 caractères hexadécimaux (0–9, A–F), par exemple #1A2B3C.",
       "emailMismatch": "Les adresses e-mail doivent correspondre.",
-      "emailNotVerified": "Adresse e-mail non confirmée.",
+      "emailNotVerified": "Votre adresse e-mail n’est pas encore confirmée. Confirmez-la dans Paramètres › Profil et préférences. Nous vous envoyons un code par e-mail.",
       "emailRecipientsRequired": "Ajoutez au moins un destinataire dans À, Cc ou Cci.",
-      "emailVerificationRequired": "Confirmez votre adresse e-mail pour continuer à utiliser ce compte. Connectez-vous à l’application et demandez un nouveau lien de confirmation.",
+      "emailVerificationRequired": "Confirmez votre adresse e-mail pour continuer à utiliser ce compte. Connectez-vous à l’application et demandez un nouveau code de confirmation.",
       "enterpriseCheckoutUnavailable": "Les espaces de travail Enterprise sont facturés manuellement et ne peuvent pas lancer le paiement en libre-service.",
       "filterBetweenInvalidArrayLength": "L’opérateur between requiert un tableau contenant exactement 2 éléments.",
-      "generic": "Une erreur est survenue.",
+      "generic": "Une erreur est survenue. Veuillez réessayer.",
       "incomingWebhookMappingInvalid": "Vérifiez la correspondance des champs : chaque champ associé doit être un champ de cette liste qu’un webhook peut remplir, et l’upsert exige un champ de rapprochement associé.",
       "incomingWebhookNotFound": "Ce webhook entrant est introuvable.",
       "inmailSignatureRequired": "Ajoutez une signature pour l’InMail Recruiter.",
@@ -2211,7 +2211,7 @@
       "userNotFound": "ID de membre introuvable ou inaccessible.",
       "userPlatformOperatorStatusForbidden": "C’est le seul compte actif du dernier opérateur de la plateforme Customermates : il ne peut donc pas être désactivé ici. Contactez l’assistance Customermates.",
       "userRoleRequired": "Ce membre n’a pas encore de rôle. Choisissez un rôle avec la modification.",
-      "userSelfAdminUpdateForbidden": "Vous ne pouvez pas mettre à jour votre propre compte depuis l’administration de l’équipe.",
+      "userSelfAdminUpdateForbidden": "Vous ne pouvez pas modifier votre propre rôle ni votre propre statut. Demandez à un autre administrateur. Votre nom se modifie dans Paramètres › Profil et préférences.",
       "userStatusRequired": "Ce membre attend une approbation. Choisissez actif ou inactif avec la modification.",
       "webhookBodyTemplateInvalid": "Le modèle de corps doit produire un objet JSON valide.",
       "webhookDeliveryInProgress": "Cette livraison est encore en cours d’envoi. Renvoyez-la une fois qu’elle a réussi ou échoué.",
@@ -5957,7 +5957,7 @@
     "openRecord": "Ouvrir {name}",
     "operation": "Calcul",
     "operationCancelled": "La modification a été annulée.",
-    "operationFailed": "La modification a échoué. L’état complet précédent reste actif.",
+    "operationFailed": "La modification a échoué. Tout est comme avant. Veuillez réessayer.",
     "operationNamed": "Calcul : {operation}",
     "operationPending": "Les modifications sont en préparation. Les données existantes restent disponibles.",
     "operationProgress": "{processed} sur {total} préparés",
@@ -7315,7 +7315,7 @@
         "formal": "Les clients sont vouvoyés : « vous » et nom de famille, sur un ton poli et professionnel.",
         "heading": "Forme d’adresse",
         "informal": "Les clients sont tutoyés : « tu » et prénom, sur un ton amical et direct.",
-        "source": "Défini par le propriétaire lors de la configuration de l’espace de travail."
+        "source": "Définie lors de la configuration de l’espace de travail."
       },
       "answersSource": "Réponses données lors de la configuration de l’espace de travail ({date})",
       "competitor": {

@@ -1396,7 +1396,7 @@
     },
     "recipes": {
       "answerEnquiries": {
-        "description": "Quando viene inviato un modulo, chiedi al tuo agente di preparare una risposta nel tuo tono e di avvisarti per la revisione.",
+        "description": "Quando viene inviato un modulo, chiedere al tuo agente di preparare una risposta nel tuo tono e di avvisarti per la revisione.",
         "effects": {
           "agent": "Prepara una risposta a {record} nel mio tono. Rispondi alla domanda posta, resta breve e cordiale e salvala come bozza da rivedere. Non inviare nulla.",
           "notify": "Rivedi la risposta a {record}"
@@ -1609,8 +1609,8 @@
       "menu": "Azioni per la prenotazione con {name}",
       "noSlots": "Questa pagina non ha altri orari liberi.",
       "reschedule": "Riprogramma",
-      "rescheduleConfirm": "Sposta prenotazione",
-      "rescheduled": "Prenotazione spostata. {name} riceve un’e-mail.",
+      "rescheduleConfirm": "Riprogramma prenotazione",
+      "rescheduled": "Prenotazione riprogrammata. {name} riceve un’e-mail.",
       "rescheduleTitle": "Nuovo orario per {name}"
     },
     "hostNotice": {
@@ -1618,7 +1618,7 @@
       "bookedTitle": "{name} ha prenotato una riunione",
       "cancelledTitle": "{name} ha annullato una riunione",
       "reason": "Motivo: {reason}",
-      "rescheduledTitle": "{name} ha spostato una riunione"
+      "rescheduledTitle": "{name} ha riprogrammato una riunione"
     },
     "minutes": "{minutes} min",
     "new": "Nuova pagina di prenotazione",
@@ -2041,12 +2041,12 @@
       "emailFolderNotMovable": "Questa cartella non può ricevere e-mail spostate.",
       "emailLinkColourInvalid": "Inserisci # seguito da 6 caratteri esadecimali (0–9, A–F), ad esempio #1A2B3C.",
       "emailMismatch": "Gli indirizzi e-mail devono coincidere.",
-      "emailNotVerified": "E-mail non confermata.",
+      "emailNotVerified": "Il tuo indirizzo e-mail non è ancora confermato. Confermalo in Impostazioni › Profilo e preferenze. Ti inviamo un codice via e-mail.",
       "emailRecipientsRequired": "Aggiungi almeno un destinatario in A, Cc o Ccn.",
-      "emailVerificationRequired": "Conferma il tuo indirizzo e-mail per continuare a usare questo account. Accedi all’app e richiedi un nuovo link di conferma.",
+      "emailVerificationRequired": "Conferma il tuo indirizzo e-mail per continuare a usare questo account. Accedi all’app e richiedi un nuovo codice di conferma.",
       "enterpriseCheckoutUnavailable": "Gli spazi di lavoro Enterprise vengono fatturati manualmente e non possono avviare il pagamento self-service.",
       "filterBetweenInvalidArrayLength": "L’operatore «between» richiede un array con esattamente 2 elementi.",
-      "generic": "Si è verificato un errore.",
+      "generic": "Si è verificato un errore. Riprova.",
       "incomingWebhookMappingInvalid": "Controlla la mappatura dei campi: ogni campo mappato deve essere un campo di questa lista che un webhook può compilare e l’upsert richiede un campo di corrispondenza mappato.",
       "incomingWebhookNotFound": "Questo webhook in entrata non è stato trovato.",
       "inmailSignatureRequired": "Aggiungi una firma per l’InMail di Recruiter.",
@@ -2211,7 +2211,7 @@
       "userNotFound": "ID membro non trovato o non accessibile.",
       "userPlatformOperatorStatusForbidden": "Questo è l’unico account attivo dell’ultimo operatore della piattaforma Customermates, quindi non può essere disattivato qui. Contatta l’assistenza Customermates.",
       "userRoleRequired": "Questo membro non ha ancora un ruolo. Scegli un ruolo insieme alla modifica.",
-      "userSelfAdminUpdateForbidden": "Non puoi aggiornare il tuo account dall’amministrazione del team.",
+      "userSelfAdminUpdateForbidden": "Non puoi cambiare il tuo ruolo o il tuo stato. Chiedi a un altro amministratore. Il tuo nome si cambia in Impostazioni › Profilo e preferenze.",
       "userStatusRequired": "Questo membro è in attesa di approvazione. Scegli attivo o inattivo insieme alla modifica.",
       "webhookBodyTemplateInvalid": "Il modello del corpo deve produrre un oggetto JSON valido.",
       "webhookDeliveryInProgress": "Questa consegna è ancora in fase di invio. Inviala di nuovo quando è riuscita o non è riuscita.",
@@ -5957,7 +5957,7 @@
     "openRecord": "Apri {name}",
     "operation": "Calcolo",
     "operationCancelled": "La modifica è stata annullata.",
-    "operationFailed": "La modifica non è riuscita. Lo stato completo precedente resta attivo.",
+    "operationFailed": "La modifica non è riuscita. Tutto è rimasto com’era prima. Riprova.",
     "operationNamed": "Calcolo: {operation}",
     "operationPending": "Le modifiche sono in preparazione. I dati esistenti restano disponibili.",
     "operationProgress": "{processed} di {total} preparati",
@@ -7315,7 +7315,7 @@
         "formal": "Ai clienti si dà del Lei: cognome e tono cortese e professionale.",
         "heading": "Forma di cortesia",
         "informal": "Ai clienti si dà del tu: nome di battesimo e tono cordiale e diretto.",
-        "source": "Impostato dal titolare durante la configurazione dello spazio di lavoro."
+        "source": "Impostata durante la configurazione dello spazio di lavoro."
       },
       "answersSource": "Risposte date durante la configurazione dello spazio di lavoro ({date})",
       "competitor": {
