@@ -59,6 +59,10 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
   const isFailed = status === "failed";
   const canEditRefused = isFailed && compose.canEditRefused(message.id);
   const pendingFiles = isDraft ? [] : (compose.pendingAttachments[message.id] ?? []);
+  const editInReply = (edit: () => void) => {
+    if (compose.hasUnsavedChanges) navigationGuard.tryNavigate(edit);
+    else edit();
+  };
 
   if (message.isEvent) {
     return (
@@ -218,7 +222,7 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
                           size={isEmail ? "xs" : "icon-xs"}
                           type="button"
                           variant={isEmail ? "ghost" : "secondary"}
-                          onClick={() => compose.loadDraft(message)}
+                          onClick={() => editInReply(() => compose.loadDraft(message))}
                         >
                           <Pencil />
 
@@ -267,11 +271,7 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
                   size="xs"
                   type="button"
                   variant="secondary"
-                  onClick={() => {
-                    const edit = () => compose.editRefused(message.id);
-                    if (compose.hasUnsavedChanges) navigationGuard.tryNavigate(edit);
-                    else edit();
-                  }}
+                  onClick={() => editInReply(() => compose.editRefused(message.id))}
                 >
                   <Pencil />
 
