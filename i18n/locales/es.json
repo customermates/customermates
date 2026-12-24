@@ -238,7 +238,7 @@
         "generic": {
           "done": "Paso completado",
           "error": "Este paso requiere atención",
-          "running": "Procesando la solicitud"
+          "running": "Procesando tu solicitud"
         },
         "interface": {
           "inspect": {
@@ -535,10 +535,10 @@
     },
     "credits": {
       "blocked": {
-        "configuration_unavailable": "El Asistente alojado no está disponible temporalmente. El historial sigue estando accesible.",
+        "configuration_unavailable": "Mate no está disponible temporalmente. Tu historial sigue disponible.",
         "credits_exhausted": "Has agotado el uso de Mate de este mes. Las nuevas solicitudes se reanudarán el {resetAt}; tu historial sigue disponible.",
-        "self_hosted": "El Asistente alojado solo está disponible en la nube. Los espacios de trabajo autoalojados pueden seguir utilizando clientes MCP externos con su propio proveedor de IA.",
-        "subscription_unavailable": "Para realizar nuevas solicitudes al Asistente alojado se necesita una suscripción cloud vigente. Tu historial sigue disponible."
+        "self_hosted": "Mate solo está disponible en la nube. Los espacios de trabajo autoalojados pueden seguir utilizando clientes MCP externos con su propio proveedor de IA.",
+        "subscription_unavailable": "Para realizar nuevas solicitudes a Mate se necesita una suscripción vigente en la nube. Tu historial sigue disponible."
       },
       "contact": "Contactar con nosotros",
       "plan": "Plan {plan}",
@@ -573,18 +573,18 @@
     "runner": {
       "cancelled": "Esta respuesta se ha detenido.",
       "contentFilter": "El proveedor de IA bloqueó parte de esta respuesta. No se cambió nada más. Prueba a reformular la solicitud.",
-      "contextLimit": "Tuve que detenerme porque esta solicitud necesitaba más espacio de trabajo del que tengo para una respuesta. No se hizo ninguna otra acción; revisa la actividad anterior y pide un paso más pequeño o inicia un chat nuevo.",
-      "creditLimit": "He completado parte de esta solicitud, pero me he detenido porque se han agotado tus créditos del Asistente. El trabajo completado se mantiene; los créditos se restablecen al inicio de tu siguiente periodo.",
-      "creditLimitNoWrite": "Me he detenido antes de hacer ningún cambio porque tus créditos de Assistant se han agotado. No se ha creado, actualizado ni enviado nada. Los créditos se restablecen al inicio de tu siguiente periodo.",
+      "contextLimit": "Tuve que detenerme porque esta solicitud necesitaba más espacio del que tengo para una respuesta. No se hizo ninguna otra acción; revisa la actividad anterior y pide un paso más pequeño o inicia un chat nuevo.",
+      "creditLimit": "He completado parte de esta solicitud, pero me he detenido porque se han agotado tus créditos de IA. El trabajo completado se mantiene; los créditos se restablecen al inicio de tu siguiente periodo.",
+      "creditLimitNoWrite": "Me he detenido antes de hacer ningún cambio porque se han agotado tus créditos de IA. No se ha creado, actualizado ni enviado nada. Los créditos se restablecen al inicio de tu siguiente periodo.",
       "emptyReply": "No he podido generar una respuesta. Inténtalo de nuevo.",
       "hostedAiUnavailable": "La IA alojada no está disponible temporalmente. Inténtalo de nuevo más tarde.",
-      "interruptedTurn": "Este turno terminó antes de que pudiera confirmar el resultado. Revisa la actividad anterior y los registros actuales antes de volver a intentarlo.",
+      "interruptedTurn": "Me detuve antes de poder confirmar el resultado. Revisa la actividad anterior y los registros actuales antes de intentarlo de nuevo.",
       "policyBreach": "El proveedor de IA superó el presupuesto de créditos reservado, por lo que se detuvo la ejecución. No se inició ningún trabajo adicional del proveedor.",
       "providerError": "El proveedor de IA devolvió un error antes de que pudiera terminar. No se cambió nada más. Inténtalo de nuevo.",
       "runCreditLimit": "He completado parte de esta ejecución de la automatización, pero me he detenido en su límite de {share, number, percent} de una asignación Starter por ejecución. El trabajo completado se mantiene.",
       "runCreditLimitNoWrite": "Me he detenido antes de hacer ningún cambio porque esta ejecución de la automatización alcanzó su límite de {share, number, percent} de una asignación Starter por ejecución. No se ha creado, actualizado ni enviado nada.",
       "sourcesHeading": "Fuentes",
-      "streamInterrupted": "Tuve que detenerme porque se interrumpió la respuesta del modelo. No se hizo ninguna otra acción; revisa la actividad anterior antes de volver a intentarlo.",
+      "streamInterrupted": "Tuve que detenerme porque se interrumpió la respuesta del modelo. No se hizo ninguna otra acción; revisa la actividad anterior antes de intentarlo de nuevo.",
       "turnError": "No he podido completar esa solicitud. Inténtalo de nuevo.",
       "turnErrorWithTool": "No he podido completar esa solicitud. La última acción falló: {reason}"
     },
@@ -812,7 +812,7 @@
       "copyLink": "Copiar enlace",
       "copyTable": "Copiar tabla",
       "deleteChat": "Eliminar chat",
-      "deleteChatBody": "Esto elimina de forma permanente los mensajes, las aprobaciones y las acciones del asistente de este chat. Se conservan los datos de uso de IA y de facturación, así como los registros del CRM creados a través del chat. Los correos de soporte ya enviados no se retiran.",
+      "deleteChatBody": "Esto elimina definitivamente los mensajes, las aprobaciones y las acciones de Mate de este chat. Se conservan los datos de uso de IA y de facturación, así como los registros del CRM creados a través del chat. Los correos de soporte ya enviados no se retiran.",
       "deleteChatTitle": "¿Eliminar este chat definitivamente?",
       "deletePermanently": "Eliminar definitivamente",
       "downloadFile": "Descargar archivo",
@@ -865,7 +865,7 @@
       "creditLimit": "Detenida cuando se agotaron los créditos de esta ejecución",
       "creditsExhausted": "No hay suficientes créditos de IA",
       "hostedAiUnavailable": "La IA alojada no estaba disponible",
-      "keyUnreadable": "La clave del proveedor no se puede leer con el secreto de este servidor: guárdala de nuevo",
+      "keyUnreadable": "La clave de proveedor no se puede leer con el secreto de este servidor: guárdala de nuevo",
       "modelRequired": "Elige un modelo para este paso: el espacio de trabajo tiene más de una clave de proveedor",
       "modelUnavailable": "Ninguna clave de proveedor ofrece este modelo",
       "noKey": "No hay clave de proveedor para esta ejecución",
@@ -947,7 +947,7 @@
     "available": "Disponible",
     "names": {
       "mate": "Mate",
-      "ownKey": "Tu propia clave de IA",
+      "ownKey": "Tu propia clave de proveedor",
       "runner": "Tu propio ordenador"
     },
     "reasons": {
@@ -959,7 +959,7 @@
     },
     "summary": {
       "mate": "El agente alojado de Customermates, pagado con tus créditos de IA.",
-      "ownKey": "Un agente en nuestra nube que usa la clave de tu proveedor. El proveedor te factura.",
+      "ownKey": "Un agente en nuestra nube que usa tu clave de proveedor. El proveedor te factura.",
       "runner": "Claude Code o Codex en tu propio equipo, con tu propio acceso."
     }
   },
@@ -1322,7 +1322,7 @@
       "runtime": {
         "free": "Gratis · pasos fijos",
         "mate": "Mate · agente",
-        "ownKey": "Clave de IA propia · agente",
+        "ownKey": "Clave de proveedor propia · agente",
         "runner": "Runner propio · agente"
       },
       "settingsTab": "Ajustes",
@@ -1494,7 +1494,7 @@
     },
     "start": {
       "refusal": {
-        "credits": "Tus créditos de Mate se han agotado para este periodo. Elige una receta o empieza desde cero.",
+        "credits": "Tus créditos de IA se han agotado para este periodo. Elige una receta o empieza desde cero.",
         "invalid": "El borrador no encajaba con tu espacio de trabajo. Prueba a nombrar la lista o el campo.",
         "rateLimited": "Has compuesto mucho en la última hora. Inténtalo más tarde o elige una receta.",
         "unavailable": "Mate no está disponible ahora mismo. Elige una receta o empieza desde cero.",
@@ -1956,15 +1956,15 @@
       "addressLookupRateLimited": "Demasiadas búsquedas de direcciones en poco tiempo. Espera unos segundos y vuelve a intentarlo.",
       "addressLookupUnavailable": "La búsqueda de direcciones no está disponible en este momento. Escribe la dirección manualmente o vuelve a intentarlo más tarde.",
       "agentApprovalUnavailable": "Esta solicitud de aprobación no está disponible o ha caducado.",
-      "agentConversationNotFound": "No se encontró esta conversación o ya no es accesible.",
+      "agentConversationNotFound": "No se encontró este chat o ya no es accesible.",
       "agentJobClosed": "Esta ejecución ya ha terminado, ha caducado o se ha cancelado.",
       "agentJobCursorInvalid": "Ese enlace de página de las ejecuciones del agente ya no es válido. Vuelve a cargar las ejecuciones e inténtalo de nuevo.",
       "agentJobNotFound": "No se encontró el ID de esta ejecución del agente o no es accesible.",
       "agentLimitReached": "No quedan suficientes créditos de IA para iniciar otra solicitud.",
-      "agentModelUnavailable": "Ese modelo del Asistente no está disponible.",
-      "agentOwnKeyPlanRequired": "Ejecutar agentes con tu propia clave de IA está incluido en los planes de pago. Cambia de plan para añadir una clave.",
+      "agentModelUnavailable": "Ese modelo de Mate no está disponible.",
+      "agentOwnKeyPlanRequired": "Ejecutar agentes con tu propia clave de proveedor está incluido en los planes de pago. Cambia de plan para añadir una clave.",
       "agentProviderKeyInvalid": "El proveedor no aceptó esta clave. Comprueba que copiaste la clave completa y que está activa.",
-      "agentProviderKeyNotFound": "No se encontró esta clave de IA en este espacio de trabajo.",
+      "agentProviderKeyNotFound": "No se encontró esta clave de proveedor en este espacio de trabajo.",
       "agentProviderKeyUnreachable": "No se pudo contactar con el proveedor para comprobar esta clave. Inténtalo de nuevo en un momento.",
       "agentProviderKeyUnreadable": "Esta clave no se puede leer con el secreto de este servidor. Guárdala de nuevo.",
       "agentProviderKeyUnverified": "El proveedor no permite que esta clave liste sus modelos, así que aquí no se puede comprobar. Una ejecución de un agente muestra si funciona.",
@@ -1972,7 +1972,7 @@
       "agentRunnerNotFound": "No se encontró este runner en este espacio de trabajo.",
       "agentRuntimeUnavailable": "Esta forma de ejecutar agentes no está disponible para este espacio de trabajo ahora mismo.",
       "agentServiceUnavailable": "La IA alojada no está disponible temporalmente. Inténtalo de nuevo más tarde.",
-      "agentTurnAlreadyRunning": "Ya se está ejecutando otra solicitud del asistente.",
+      "agentTurnAlreadyRunning": "Mate ya está trabajando en otra solicitud.",
       "apiKeyMaxExpiration": "La caducidad de una clave de API no puede superar los 365 días.",
       "apiKeyMinExpiration": "La caducidad de una clave de API debe ser de al menos 1 día.",
       "apiKeyNameLength": "El nombre de una clave de API debe tener entre 1 y 255 caracteres.",
@@ -2752,9 +2752,9 @@
   },
   "ConnectedAccountsCard": {
     "accountLimitReached": "Has alcanzado el límite de cuentas conectadas de este plan. Contáctanos sobre el plan Enterprise para tener cuentas ilimitadas.",
-    "agentChatDisabled": "El asistente no está disponible temporalmente.",
-    "agentChatRequiresCloud": "El asistente está disponible en Customermates Cloud.",
-    "agentChatRequiresPlan": "El asistente no está disponible con tu plan actual.",
+    "agentChatDisabled": "Mate no está disponible temporalmente.",
+    "agentChatRequiresCloud": "Mate está disponible en Customermates Cloud.",
+    "agentChatRequiresPlan": "Mate no está disponible con tu plan actual.",
     "agentChatRequiresSubscription": "Mate necesita una suscripción activa o una prueba no caducada.",
     "alreadyExistsToastDescription": "Esta cuenta ya está conectada por un miembro de tu espacio de trabajo. Pídele que la comparta con el espacio de trabajo para evitar mensajes duplicados en la bandeja de entrada.",
     "alreadyExistsToastTitle": "Cuenta ya conectada",
@@ -3413,7 +3413,7 @@
       "copyLink": "Copiar enlace",
       "createTitle": "Nueva vista",
       "createWithAi": "Crear con IA",
-      "createWithAiDescription": "Abre el chat de IA con esta vista como contexto y describe allí lo que quieres ver.",
+      "createWithAiDescription": "Abre un chat con Mate con esta vista como contexto y describe allí lo que quieres ver.",
       "delete": "Eliminar vista",
       "duplicate": "Duplicar como vista nueva",
       "duplicateName": "{name} copia",
@@ -3472,7 +3472,7 @@
   "DocsSidebar": {
     "apiKeys": "Claves de API",
     "appAgents": "Agentes",
-    "appAssistant": "Asistente",
+    "appAssistant": "Mate",
     "appAutomations": "Automatizaciones",
     "appCalendar": "Calendario",
     "appCompany": "Empresa",
@@ -4943,7 +4943,7 @@
       }
     },
     "stats": {
-      "assistantConversations": "Chats del asistente",
+      "assistantConversations": "Chats con Mate",
       "connectedAccounts": "Cuentas conectadas",
       "lastActive": "Último inicio de sesión",
       "lastActivity": "Último cambio registrado",
@@ -6318,7 +6318,7 @@
     "reviewWikiProposals": "Revisar",
     "runDetails": "Detalles de la ejecución",
     "runNoTranscript": "No hay ninguna transcripción disponible para esta ejecución.",
-    "runQueued": "Esta ejecución está en cola. La transcripción aparecerá cuando se inicie el asistente.",
+    "runQueued": "Esta ejecución está en cola. La transcripción aparecerá cuando Mate empiece.",
     "runs": "Ejecuciones",
     "runsLoadErrorDescription": "No se pudo cargar el historial de ejecuciones. Inténtalo de nuevo.",
     "runsLoadErrorTitle": "No se pudieron cargar las ejecuciones",
@@ -6357,10 +6357,10 @@
   "RoutineRunReason": {
     "adminPaused": "Un administrador del espacio de trabajo pausó esta automatización",
     "agentAlreadyCompleted": "Esta ejecución ya había terminado",
-    "agentAlreadyRunning": "El asistente ya estaba ocupado con otra ejecución",
-    "agentTurnConflict": "Otra ejecución ocupó el asistente primero",
-    "agentTurnFailed": "El asistente no pudo iniciar la ejecución",
-    "agentTurnUncertain": "El asistente no pudo confirmar que la ejecución había empezado",
+    "agentAlreadyRunning": "Mate ya estaba ocupado con otra ejecución",
+    "agentTurnConflict": "Otra ejecución ocupó a Mate primero",
+    "agentTurnFailed": "Mate no pudo iniciar la ejecución",
+    "agentTurnUncertain": "Mate no pudo confirmar que la ejecución había empezado",
     "filtersNotMatched": "El registro no coincidió con los filtros",
     "hourlyRunLimit": "Se alcanzó el límite de ejecuciones por hora",
     "ownerInactive": "La cuenta del propietario de la automatización ya no está activa",
@@ -6386,12 +6386,12 @@
     "cancelled": "La ejecución se canceló.",
     "contentFilter": "El proveedor de IA bloqueó parte de esta ejecución, por lo que no se realizaron más cambios.",
     "contextLimit": "La ejecución se detuvo porque su contexto superaba el límite del proveedor del modelo incluso tras compactarlo.",
-    "creditLimit": "La ejecución se detuvo porque se agotaron sus créditos de Asistente disponibles.",
+    "creditLimit": "La ejecución se detuvo porque se agotaron los créditos de IA disponibles.",
     "hostedAiUnavailable": "La IA alojada dejó de estar disponible antes de que terminara la ejecución.",
     "policyBreach": "El proveedor de IA superó el presupuesto de créditos reservado, por lo que se detuvo la ejecución.",
     "providerError": "El proveedor de IA devolvió un error antes de que terminara la ejecución.",
     "runCreditLimit": "La ejecución se detuvo en su límite de {share, number, percent} de una asignación Starter por ejecución.",
-    "turnError": "El asistente no pudo completar esta ejecución."
+    "turnError": "Mate no pudo completar esta ejecución."
   },
   "RoutinesCard": {
     "emptyBody": "Mate puede trabajar mientras no estás. Por ejemplo: resumir cada mañana laborable lo que ha cambiado, o redactar un correo de agradecimiento cuando algo se gana.",
