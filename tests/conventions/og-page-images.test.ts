@@ -172,6 +172,7 @@ describe("preview pictures of our own pages", () => {
         callers,
         "Add the texts of a new file to collectPageImagePaths in app/og/page-image-paths.ts and a case above, then list it here",
       ).toEqual([
+        "app/[locale]/(entry)/auth/signin/page.tsx",
         "app/[locale]/(static)/blog/[slug]/page.tsx",
         "app/[locale]/(static)/page.tsx",
         "app/[locale]/(static)/templates/page.tsx",

@@ -550,6 +550,7 @@
     },
     "errors": {
       "approvalFailed": "No se pudo enviar la aprobación.",
+      "demo": "Mate no responde en esta demo compartida. Los chats que ves son ejemplos. Crea tu propio espacio de trabajo para preguntarle.",
       "limitReached": "No quedan suficientes créditos de IA para iniciar otra solicitud.",
       "sendFailed": "Mate no ha podido procesar tu mensaje.",
       "stopFailed": "No se pudo detener a Mate. Se está reconectando para que puedas intentarlo de nuevo.",
@@ -3426,7 +3427,9 @@
     }
   },
   "DemoSignup": {
-    "cta": "Crea tu propio espacio de trabajo"
+    "cta": "Crea tu propio espacio de trabajo",
+    "metaTitle": "Demo en vivo, sin registro",
+    "note": "Demo compartida: no se guarda nada."
   },
   "Diagrams": {
     "noData": "No hay datos disponibles",

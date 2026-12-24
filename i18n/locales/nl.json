@@ -550,6 +550,7 @@
     },
     "errors": {
       "approvalFailed": "De goedkeuring kon niet worden bezorgd.",
+      "demo": "Mate antwoordt niet in deze gedeelde demo. De chats die je ziet zijn voorbeelden. Start je eigen workspace om Mate iets te vragen.",
       "limitReached": "Er zijn te weinig AI-credits over om nog een verzoek te starten.",
       "sendFailed": "Mate kon je bericht niet verwerken.",
       "stopFailed": "Mate kon niet worden gestopt. Er wordt opnieuw verbinding gemaakt, zodat je het nog eens kunt proberen.",
@@ -3426,7 +3427,9 @@
     }
   },
   "DemoSignup": {
-    "cta": "Start je eigen workspace"
+    "cta": "Start je eigen workspace",
+    "metaTitle": "Live demo, zonder registratie",
+    "note": "Gedeelde demo, er wordt niets opgeslagen."
   },
   "Diagrams": {
     "noData": "Geen gegevens beschikbaar",

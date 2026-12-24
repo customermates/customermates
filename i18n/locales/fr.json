@@ -550,6 +550,7 @@
     },
     "errors": {
       "approvalFailed": "L’approbation n’a pas pu être transmise.",
+      "demo": "Mate ne répond pas dans cette démo partagée. Les discussions affichées sont des exemples. Créez votre propre espace de travail pour lui poser une question.",
       "limitReached": "Il ne reste pas assez de crédits IA pour lancer une autre demande.",
       "sendFailed": "Mate n’a pas pu traiter votre message.",
       "stopFailed": "Mate n’a pas pu être arrêté. La reconnexion est en cours pour vous permettre de réessayer.",
@@ -3426,7 +3427,9 @@
     }
   },
   "DemoSignup": {
-    "cta": "Créer votre propre espace de travail"
+    "cta": "Créer votre propre espace de travail",
+    "metaTitle": "Démo en direct, sans inscription",
+    "note": "Démo partagée, rien n’est enregistré."
   },
   "Diagrams": {
     "noData": "Aucune donnée disponible",

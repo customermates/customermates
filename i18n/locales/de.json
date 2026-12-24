@@ -550,6 +550,7 @@
     },
     "errors": {
       "approvalFailed": "Die Freigabe konnte nicht übermittelt werden.",
+      "demo": "Mate antwortet in dieser gemeinsamen Demo nicht. Die Chats hier sind Beispiele. Starte deinen eigenen Workspace, um Mate zu fragen.",
       "limitReached": "Es sind nicht genügend KI-Credits übrig, um eine weitere Anfrage zu starten.",
       "sendFailed": "Mate konnte deine Nachricht nicht verarbeiten.",
       "stopFailed": "Mate konnte nicht gestoppt werden. Die Verbindung wird wiederhergestellt, damit du es erneut versuchen kannst.",
@@ -3426,7 +3427,9 @@
     }
   },
   "DemoSignup": {
-    "cta": "Eigenen Workspace starten"
+    "cta": "Eigenen Workspace starten",
+    "metaTitle": "Live-Demo ohne Registrierung",
+    "note": "Gemeinsame Demo, nichts wird gespeichert."
   },
   "Diagrams": {
     "noData": "Keine Daten verfügbar",

@@ -1648,7 +1648,7 @@ export class AgentChatStore extends BaseStore {
             }
           });
           if (workspaceChanged) notifyWorkspaceChanged();
-          else reportApplicationError(new Error("The assistant cannot send messages in demo mode."));
+          else this.toastError("AgentChat.errors.demo");
           return;
         }
         const bodyConversationId =

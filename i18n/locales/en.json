@@ -550,6 +550,7 @@
     },
     "errors": {
       "approvalFailed": "The approval could not be delivered.",
+      "demo": "Mate does not answer in this shared demo. The chats you see are examples. Start your own workspace to ask it.",
       "limitReached": "Not enough AI credits remain to start another request.",
       "sendFailed": "Mate could not process your message.",
       "stopFailed": "Mate could not be stopped. It is reconnecting so you can try again.",
@@ -3426,7 +3427,9 @@
     }
   },
   "DemoSignup": {
-    "cta": "Start your own workspace"
+    "cta": "Start your own workspace",
+    "metaTitle": "Live demo, no sign-up",
+    "note": "Shared demo, nothing is saved."
   },
   "Diagrams": {
     "noData": "No data available",
