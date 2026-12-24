@@ -74,7 +74,8 @@ describe("the first import into the people list of a new workspace", () => {
       expect(ordinary.names).toEqual(PEOPLE_NAMES);
 
       const hubspot = importInto(list, HUBSPOT_LISTS[language]);
-      expect(hubspot.mapping.slice(1)).toEqual([
+      expect(hubspot.mapping).toEqual([
+        XLSX_SKIP_KEY,
         `${name}:first`,
         `${name}:last`,
         XLSX_CHANNELS_KEY,
@@ -86,6 +87,8 @@ describe("the first import into the people list of a new workspace", () => {
         XLSX_SKIP_KEY,
         XLSX_SKIP_KEY,
       ]);
+      expect(hubspot.issues).toEqual([]);
+      expect(hubspot.names).toEqual(PEOPLE_NAMES);
     }
   });
 });

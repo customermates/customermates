@@ -5,6 +5,7 @@ import type { XlsxRow } from "./xlsx-workbook";
 import { matchOptionKey } from "@/features/data-transfer/spreadsheet/spreadsheet-values";
 import { isRecordFieldWritable } from "@/features/records/record-input-value";
 import { recordChannelsEnabled, recordChannelsField } from "@/features/records/record-channels";
+import { RecordRefSchema } from "@/features/records/record-model.schema";
 import { RECORD_ADDRESS_PARTS, type RecordAddressPart } from "@/features/records/record-address-value";
 
 import {
@@ -203,7 +204,6 @@ function matchScore(header: string, option: XlsxTargetOption): number {
   const label = normalizeXlsxHeader(option.label);
   if (option.target.kind === "channels")
     return (label && sameWord(label, header)) || isWordOf(CHANNEL_WORDS, header) ? 90 : 0;
-  if (option.target.kind === "recordId" && RECORD_ID_WORDS.includes(header)) return 100;
   if (option.target.kind === "assignedTo" && isWordOf(ASSIGNED_WORDS, header)) return 95;
   if (option.target.kind === "nameParts") return isWordOf(PERSON_NAME_WORDS, header) ? 85 : 0;
   if (label && sameWord(label, header)) return 100;
@@ -270,6 +270,16 @@ function personNameColumns(
   return new Map(halves.filter(([column]) => column >= 0));
 }
 
+export function xlsxRecordIdColumn(headers: string[], rows: readonly XlsxRow[]): number {
+  const words = headers.map(normalizeXlsxHeader);
+  const holdsRecordIds = (column: number) =>
+    rows.some((row) => RecordRefSchema.shape.recordId.safeParse(xlsxCellText(row.cells[column] ?? null)).success);
+  const columnNamed = (names: readonly string[]) =>
+    words.findIndex((word, column) => names.includes(word) && holdsRecordIds(column));
+  const column = columnNamed(RECORD_ID_WORDS);
+  return column >= 0 ? column : columnNamed(["id"]);
+}
+
 export function autoMapXlsxColumns(
   headers: string[],
   options: XlsxTargetOption[],
@@ -284,11 +294,16 @@ export function autoMapXlsxColumns(
   const people = options.some((option) => option.target.kind === "channels");
   const names = personNameColumns(headers, options, rows, people);
   for (const [index, key] of names) assign(index, key);
+  const recordIdColumn = xlsxRecordIdColumn(headers, rows);
+  const scoreOf = (index: number, option: XlsxTargetOption) => {
+    if (option.target.kind === "recordId") return index === recordIdColumn ? 100 : 0;
+    return headerScore(headers[index], option);
+  };
   const candidates = headers.map((header, index) =>
     names.has(index) || !normalizeXlsxHeader(header)
       ? []
       : options
-          .map((option) => ({ option, score: headerScore(header, option) }))
+          .map((option) => ({ option, score: scoreOf(index, option) }))
           .filter(({ option, score }) => {
             const listName = option.target.kind === "field" && option.list;
             return score > 0 && (!listName || !people || holdsNames(rows, index));

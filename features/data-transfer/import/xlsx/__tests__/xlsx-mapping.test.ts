@@ -1,9 +1,15 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { describe, expect, it } from "vitest";
+
+import { APP_LOCALES } from "@/i18n/locale-registry";
 
 import {
   autoMapXlsxColumns,
   duplicateXlsxTargets,
   normalizeXlsxHeader,
+  xlsxRecordIdColumn,
   xlsxTargetOptions,
   XLSX_CHANNELS_KEY,
   XLSX_SKIP_KEY,
@@ -26,6 +32,41 @@ import {
 } from "./xlsx-fixture";
 
 const options = xlsxTargetOptions(model, PROJECT, labels);
+
+const RECORD_ID = "60000000-0000-4000-8000-000000000001";
+
+const sheetRows = (...rows: string[][]) => rows.map((cells, index) => ({ sheetRow: index + 2, cells }));
+
+describe("xlsx record ID column", () => {
+  it.each(APP_LOCALES)("knows the heading of an export in %s", (locale) => {
+    const messages = JSON.parse(readFileSync(join(process.cwd(), "i18n/locales", `${locale}.json`), "utf8"));
+    for (const heading of [messages.RecordModel.recordId, messages.DataTransfer.xlsxImport.recordId])
+      expect(xlsxRecordIdColumn(["Name", heading], sheetRows(["Atlas", RECORD_ID]))).toBe(1);
+  });
+
+  it("counts only when it holds record IDs of this product", () => {
+    expect(xlsxRecordIdColumn(["Record ID"], sheetRows(["90001"], ["90002"]))).toBe(-1);
+    expect(xlsxRecordIdColumn(["Record ID"], sheetRows([""]))).toBe(-1);
+    expect(xlsxRecordIdColumn(["Reference"], sheetRows([RECORD_ID]))).toBe(-1);
+    expect(xlsxRecordIdColumn(["Record ID"], sheetRows([""], [RECORD_ID.toUpperCase()]))).toBe(0);
+    expect(xlsxRecordIdColumn(["ID"], sheetRows([RECORD_ID]))).toBe(0);
+    expect(xlsxRecordIdColumn(["ID", "Record ID"], sheetRows([RECORD_ID, RECORD_ID]))).toBe(1);
+  });
+
+  it("skips the IDs of another system unless a field has the name of the column", () => {
+    const rows = sheetRows(["90001", "Atlas"]);
+    expect(autoMapXlsxColumns(["Record ID", "Name"], options, rows)).toEqual([
+      XLSX_SKIP_KEY,
+      `field:${fields.name.id}`,
+    ]);
+    const ownId = { ...fields.hours, id: "20000000-0000-4000-8000-000000009998", label: "ID" };
+    const withOwnId = xlsxTargetOptions({ ...model, fields: [...model.fields, ownId] }, PROJECT, labels);
+    expect(autoMapXlsxColumns(["ID", "Name"], withOwnId, rows)).toEqual([
+      `field:${ownId.id}`,
+      `field:${fields.name.id}`,
+    ]);
+  });
+});
 
 describe("xlsx column auto-mapping", () => {
   it("normalizes case, accents, spacing and punctuation", () => {
@@ -53,7 +94,8 @@ describe("xlsx column auto-mapping", () => {
   });
 
   it("uses synonyms from the previous importer", () => {
-    expect(autoMapXlsxColumns(["Title", "Beschreibung", "Owner", "Customermates ID", "Firmen"], options)).toEqual([
+    const headers = ["Title", "Beschreibung", "Owner", "Customermates ID", "Firmen"];
+    expect(autoMapXlsxColumns(headers, options, sheetRows(["Atlas", "", "", RECORD_ID, ""]))).toEqual([
       `field:${fields.name.id}`,
       `field:${fields.notes.id}`,
       "assignedTo",
@@ -71,7 +113,8 @@ describe("xlsx column auto-mapping", () => {
   });
 
   it("reads exported headers with a currency suffix and split date ranges", () => {
-    expect(autoMapXlsxColumns(["Budget (EUR)", "Period (From)", "Period (Until)", "Record ID"], options)).toEqual([
+    const headers = ["Budget (EUR)", "Period (From)", "Period (Until)", "Record ID"];
+    expect(autoMapXlsxColumns(headers, options, sheetRows(["9", "", "", RECORD_ID]))).toEqual([
       `field:${fields.budget.id}`,
       `field:${fields.period.id}:start`,
       `field:${fields.period.id}:end`,
@@ -163,11 +206,7 @@ describe("xlsx name and company columns of a list of people", () => {
   const company = `relationship:${CONTACT_COMPANY}`;
 
   function mapContacts(headers: string[], cells: string[][] = [], list = contactModel()) {
-    return autoMapXlsxColumns(
-      headers,
-      xlsxTargetOptions(list, CONTACT, labels, headers),
-      cells.map((row, index) => ({ sheetRow: index + 2, cells: row })),
-    );
+    return autoMapXlsxColumns(headers, xlsxTargetOptions(list, CONTACT, labels, headers), sheetRows(...cells));
   }
 
   it.each([

@@ -274,7 +274,16 @@ export const ASSIGNED_WORDS = [
   "assegnato",
 ];
 
-export const RECORD_ID_WORDS = ["id", "recordid", "customermatesid"];
+export const RECORD_ID_WORDS = [
+  "recordid",
+  "datensatzid",
+  "iddelregistro",
+  "iddelafiche",
+  "idrecord",
+  "idrekordu",
+  "iddoregistro",
+  "customermatesid",
+];
 
 export const ADDRESS_PART_WORDS: Readonly<Record<RecordAddressPart, readonly string[]>> = {
   street: [
