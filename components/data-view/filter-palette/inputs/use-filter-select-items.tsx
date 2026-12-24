@@ -1,17 +1,8 @@
-import {
-  getMessagingThreadsAction,
-  getMessagingThreadAction,
-  getIdentityRecordChoicesAction,
-} from "@/app/[locale]/(protected)/w/[workspace]/inbox/actions";
-import {
-  getRecordChoicesAction,
-  getRecordNavigationAction,
-} from "@/app/[locale]/(protected)/w/[workspace]/records/actions";
-import { resolveSearchReferencesAction } from "@/app/components/global-search/actions";
 import type { GetResult } from "@/core/base/base-get.interactor";
 import type { Filter, FilterOption, GetQueryParams } from "@/core/base/base-get.schema";
 import type { ColumnPresentation } from "@/core/data-view/column-presentation.schema";
 import type { DataViewPageSize } from "@/core/data-view/data-view-state.schema";
+import type { RootStore } from "@/core/stores/root.store";
 import { DEFAULT_DATA_VIEW_PAGE_SIZE } from "@/core/data-view/data-view-state.schema";
 import type { RecordRef } from "@/features/records/record-model.schema";
 import { parseRecordReferenceKey, recordReferenceKey } from "@/features/records/record-reference-key";
@@ -29,26 +20,10 @@ import {
 } from "@/generated/prisma";
 import { CustomColumnType } from "@/core/data-view/column-presentation.types";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 
-import {
-  getCalendarsAction,
-  getConnectedAccountsAction,
-  getMessagingFilterOptionsAction,
-  resolveCalendarOptionsAction,
-} from "@/app/[locale]/(protected)/actions";
-import {
-  getUsersAction,
-  getWebhooksAction,
-  resolveWebhookOptionsAction,
-  resolveUserOptionsAction,
-} from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions";
 import { THREAD_STATE_CHIP_COLOR, ThreadStateDot } from "@/components/messaging/thread-state-visuals";
-import {
-  getOperatorWorkspacesAction,
-  getOperatorWorkspaceTagsAction,
-} from "@/app/[locale]/(protected)/operator/actions";
 import { useFilterOptions } from "@/components/data-view/filter-options-context";
 import { isCustomField } from "@/core/utils/custom-field";
 import { Avatar } from "@/components/ui/avatar";
@@ -71,6 +46,7 @@ import { OPERATOR_AUDIT_SOURCE } from "@/ee/operator/operator-lists.schema";
 import { AD_PROVIDER_ORDER, adProviderDisplayName } from "@/core/acquisition/ad-provider-registry";
 import { DomainEvent } from "@/features/event/domain-events";
 import { useActivityQuery } from "@/components/activities/activity-query-context";
+import { useRootStore } from "@/core/stores/root-store.provider";
 import { eventLabel } from "@/features/event/event-label";
 import { actionData } from "@/core/utils/action-data";
 import { memberName } from "@/core/utils/member-name";
@@ -89,7 +65,6 @@ export type FilterSelectItem = {
 type GetItemsFunction = (params: GetQueryParams) => Promise<GetResult<FilterSelectItem>>;
 type ResolveItemsFunction = (ids: readonly string[]) => Promise<FilterSelectItem[]>;
 type Translate = ReturnType<typeof useTranslations>;
-type ActivityQueryRef = { current: ReturnType<typeof useActivityQuery> };
 
 export const NO_FILTER_OPTIONS = null;
 
@@ -148,12 +123,12 @@ const filterFieldKeyOf = (field: string): FilterFieldKey | undefined =>
 
 export function filterOptionSources(
   t: Translate,
-  _activityQueryRef: ActivityQueryRef,
+  actions: RootStore["filterOptionActions"],
 ): Record<FilterFieldKey, FilterOptionSource> {
   return {
     [FilterFieldKey.ownerUserId]: {
       getItems: (params) =>
-        actionData(getUsersAction(params)).then((res) => ({
+        actionData(actions.getUsersAction(params)).then((res) => ({
           items: res.items.map((user) => {
             const name = memberName(user);
             return {
@@ -166,7 +141,7 @@ export function filterOptionSources(
         })),
       resolveItems: async (ids) => {
         const result = await actionData(
-          resolveUserOptionsAction({
+          actions.resolveUserOptionsAction({
             ids: [...new Set(ids)],
           }),
         );
@@ -183,7 +158,7 @@ export function filterOptionSources(
     },
     [FilterFieldKey.participantContactId]: {
       getItems: async (params) => {
-        const result = await actionData(getIdentityRecordChoicesAction(params.searchTerm ?? ""));
+        const result = await actionData(actions.getIdentityRecordChoicesAction(params.searchTerm ?? ""));
         return {
           items: result.records.map((record) => ({
             key: recordReferenceKey(record.ref),
@@ -206,7 +181,7 @@ export function filterOptionSources(
     },
     [FilterFieldKey.timelineThreadId]: {
       getItems: async (params) => {
-        const result = await getMessagingThreadsAction(params);
+        const result = await actions.getMessagingThreadsAction(params);
         if (!result.ok) {
           if (notifyIfWorkspaceChanged(result)) throw new WorkspaceChangedError();
           if (result.failure.kind === "authorization") return { items: [] };
@@ -235,7 +210,7 @@ export function filterOptionSources(
     [FilterFieldKey.url]: NO_FILTER_OPTIONS,
     [FilterFieldKey.webhookId]: {
       getItems: async (params) => {
-        const result = await actionData(getWebhooksAction(params));
+        const result = await actionData(actions.getWebhooksAction(params));
         return {
           ...result,
           items: result.items.map((webhook) => ({
@@ -246,7 +221,7 @@ export function filterOptionSources(
         };
       },
       resolveItems: async (ids) => {
-        const webhooks = await actionData(resolveWebhookOptionsAction([...ids]));
+        const webhooks = await actionData(actions.resolveWebhookOptionsAction([...ids]));
         return webhooks.map((webhook) => ({
           key: webhook.id,
           value: webhook.id,
@@ -287,7 +262,7 @@ export function filterOptionSources(
     },
     [FilterFieldKey.connectedAccountId]: {
       getItems: () =>
-        actionData(getConnectedAccountsAction()).then((accounts) => ({
+        actionData(actions.getConnectedAccountsAction()).then((accounts) => ({
           items: accounts
             .filter((account) => account.status !== ConnectedAccountStatus.deleted)
             .map((account) => {
@@ -305,7 +280,7 @@ export function filterOptionSources(
     },
     [FilterFieldKey.emailFolder]: {
       getItems: () =>
-        actionData(getMessagingFilterOptionsAction()).then((options) => ({
+        actionData(actions.getMessagingFilterOptionsAction()).then((options) => ({
           items: scopedOptionItems(options.folders, FilterFieldKey.emailFolder, t),
         })),
     },
@@ -321,7 +296,7 @@ export function filterOptionSources(
     [FilterFieldKey.lastMessageAt]: NO_FILTER_OPTIONS,
     [FilterFieldKey.calendarId]: {
       getItems: (params) =>
-        actionData(getCalendarsAction(params)).then((res) => ({
+        actionData(actions.getCalendarsAction(params)).then((res) => ({
           items: res.items.map((calendar) => {
             const { provider } = calendar;
             return {
@@ -333,7 +308,7 @@ export function filterOptionSources(
           }),
         })),
       resolveItems: async (ids) => {
-        const calendars = await actionData(resolveCalendarOptionsAction([...ids]));
+        const calendars = await actionData(actions.resolveCalendarOptionsAction([...ids]));
         return calendars.map((calendar) => {
           const { provider } = calendar;
           return {
@@ -380,7 +355,7 @@ export function filterOptionSources(
     [FilterFieldKey.lastActiveAt]: NO_FILTER_OPTIONS,
     [FilterFieldKey.workspaceId]: {
       getItems: (params) =>
-        actionData(getOperatorWorkspacesAction(params)).then((res) => ({
+        actionData(actions.getOperatorWorkspacesAction(params)).then((res) => ({
           items: res.items.map((workspace) => ({
             key: workspace.id,
             value: workspace.id,
@@ -412,7 +387,7 @@ export function filterOptionSources(
     },
     [FilterFieldKey.workspaceTags]: {
       getItems: () =>
-        getOperatorWorkspaceTagsAction().then((tags) => ({
+        actions.getOperatorWorkspaceTagsAction().then((tags) => ({
           items: tags.map((tag) => ({ key: tag, value: tag, textValue: tag })),
         })),
     },
@@ -450,7 +425,7 @@ export function filterOptionSources(
     },
     [FilterFieldKey.trashList]: {
       getItems: () =>
-        actionData(getRecordNavigationAction()).then((navigation) => ({
+        actionData(actions.getRecordNavigationAction()).then((navigation) => ({
           items: navigation.types.map((type) => {
             const Icon = recordTypeIcon(type.icon);
             return {
@@ -478,9 +453,8 @@ export function useFilterSelectItems(
   scopeKey: string;
 } {
   const t = useTranslations();
+  const { filterOptionActions, recordActions } = useRootStore();
   const activityQuery = useActivityQuery();
-  const activityQueryRef = useRef(activityQuery);
-  activityQueryRef.current = activityQuery;
   const hasActivityQuery = activityQuery !== null;
 
   const { field } = filter;
@@ -498,7 +472,7 @@ export function useFilterSelectItems(
     if (referenceTypeId) {
       return {
         getItems: async (params) => {
-          const result = await getRecordChoicesAction({
+          const result = await recordActions.getRecordChoicesAction({
             typeId: referenceTypeId,
             search: params.searchTerm,
             page: params.page ?? params.pagination?.page ?? 1,
@@ -523,7 +497,7 @@ export function useFilterSelectItems(
         },
       };
     }
-    if (presentationType === "member") return filterOptionSources(t, activityQueryRef)[FilterFieldKey.ownerUserId];
+    if (presentationType === "member") return filterOptionSources(t, filterOptionActions)[FilterFieldKey.ownerUserId];
     if (presentationType === "boolean") {
       return {
         items: () => [
@@ -546,8 +520,18 @@ export function useFilterSelectItems(
     if (scopedOptions) return { items: () => scopedOptionItems(scopedOptions, field, t) };
 
     const enumValue = filterFieldKeyOf(field);
-    return enumValue ? filterOptionSources(t, activityQueryRef)[enumValue] : NO_FILTER_OPTIONS;
-  }, [field, isCustom, t, timelineScopeKey, referenceTypeId, presentationType, scopedOptions]);
+    return enumValue ? filterOptionSources(t, filterOptionActions)[enumValue] : NO_FILTER_OPTIONS;
+  }, [
+    field,
+    filterOptionActions,
+    isCustom,
+    recordActions,
+    t,
+    timelineScopeKey,
+    referenceTypeId,
+    presentationType,
+    scopedOptions,
+  ]);
 
   const getItems = source && "getItems" in source ? source.getItems : undefined;
 
@@ -558,7 +542,7 @@ export function useFilterSelectItems(
         if (unique.length > 100) throw new Error("Too many selected records");
         const items: FilterSelectItem[] = [];
         for (let offset = 0; offset < unique.length; offset += 50) {
-          const result = await resolveSearchReferencesAction({
+          const result = await filterOptionActions.resolveSearchReferencesAction({
             refs: unique.slice(offset, offset + 50).map((recordId) => ({ typeId: referenceTypeId, recordId })),
           });
           if (notifyIfWorkspaceChanged(result)) throw new WorkspaceChangedError();
@@ -582,7 +566,7 @@ export function useFilterSelectItems(
           const ref = parseRecordReferenceKey(id);
           return ref ? [ref] : z.uuid().safeParse(id).success ? [id] : [];
         });
-        const result = await actionData(getIdentityRecordChoicesAction("", refs));
+        const result = await actionData(filterOptionActions.getIdentityRecordChoicesAction("", refs));
         return result.records.map((record) => {
           const key = ids.includes(record.ref.recordId) ? record.ref.recordId : recordReferenceKey(record.ref);
           return {
@@ -600,7 +584,7 @@ export function useFilterSelectItems(
           0,
           ACTIVITY_FILTER_VALUE_MAX,
         );
-        const responses = await Promise.all(selected.map((id) => getMessagingThreadAction(id)));
+        const responses = await Promise.all(selected.map((id) => filterOptionActions.getMessagingThreadAction(id)));
         if (responses.some((response) => notifyIfWorkspaceChanged(response))) throw new WorkspaceChangedError();
         const results = responses.map((response) => (response.ok ? response.data : null));
         return results.flatMap((result) =>
@@ -625,7 +609,7 @@ export function useFilterSelectItems(
     }
     if (!hasActivityQuery) return undefined;
     return undefined;
-  }, [hasActivityQuery, field, referenceTypeId, presentationType, source, t]);
+  }, [filterOptionActions, hasActivityQuery, field, referenceTypeId, presentationType, source, t]);
 
   const resolveItems = useMemo<ResolveItemsFunction | undefined>(() => {
     if (getSelectedItems) return getSelectedItems;
