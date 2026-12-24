@@ -69,6 +69,44 @@ describe("spreadsheet import over an unsteady connection", () => {
     expect(actions.importRecordsAction).toHaveBeenCalledTimes(4);
   });
 
+  describe("while the server is still storing the batch", () => {
+    const busy = { ok: false, code: "serviceBusy", retryable: true, error: { errors: ["The server is busy."] } };
+
+    it("waits as long as a batch may run and takes the result the server has kept", async () => {
+      actions.importRecordsAction.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+      for (let answer = 0; answer < 8; answer += 1) actions.importRecordsAction.mockResolvedValueOnce(busy);
+      actions.importRecordsAction.mockResolvedValueOnce({ ok: true, data: stored });
+
+      expect(await importRecords()).toEqual({ ok: true, data: stored });
+      expect(actions.importRecordsAction.mock.calls).toEqual(Array(10).fill([input]));
+    });
+
+    it("says that the batch may be stored when the server stays busy", async () => {
+      actions.importRecordsAction.mockRejectedValueOnce(new TypeError("Failed to fetch")).mockResolvedValue(busy);
+
+      expect(await importRecords()).toEqual({ ok: false, message: "Interrupted", fatal: true });
+      expect(actions.importRecordsAction).toHaveBeenCalledTimes(10);
+    });
+
+    it("takes a refusal of the repeated batch as the answer", async () => {
+      actions.importRecordsAction.mockRejectedValueOnce(new TypeError("Failed to fetch")).mockResolvedValue({
+        ok: false,
+        code: "recordValueInvalid",
+        error: { errors: ["A value is not valid."] },
+      });
+
+      expect(await importRecords()).toEqual({ ok: false, message: "A value is not valid.", fatal: false });
+      expect(actions.importRecordsAction).toHaveBeenCalledTimes(2);
+    });
+
+    it("does not wait when the connection was never lost", async () => {
+      actions.importRecordsAction.mockResolvedValue(busy);
+
+      expect(await importRecords()).toEqual({ ok: false, message: "The server is busy.", fatal: false });
+      expect(actions.importRecordsAction).toHaveBeenCalledOnce();
+    });
+  });
+
   it("stops at once when the server fails", async () => {
     actions.importRecordsAction.mockRejectedValue(new Error("Unavailable"));
 

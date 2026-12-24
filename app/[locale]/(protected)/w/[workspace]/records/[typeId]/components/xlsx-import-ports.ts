@@ -15,6 +15,7 @@ const FATAL_CODES = new Set([
 ]);
 
 const REPEAT_PAUSES_MS = [1_000, 4_000, 10_000];
+const BUSY_PAUSES_MS = Array.from({ length: 8 }, () => 10_000);
 
 type ErrorNode = { errors?: unknown; properties?: Record<string, unknown>; items?: unknown[] };
 
@@ -71,22 +72,29 @@ export function xlsxImportPorts(fallbackMessage: string, interruptedMessage: str
       };
     },
     importRecords: async (input) => {
+      const repeatPauses = [...REPEAT_PAUSES_MS];
+      const busyPauses = [...BUSY_PAUSES_MS];
       let interrupted = false;
-      for (const pause of [...REPEAT_PAUSES_MS, null]) {
+      let pause: number | undefined;
+      do {
+        if (pause !== undefined) await new Promise((resolve) => setTimeout(resolve, pause));
         try {
           const result = await importRecordsAction(input);
           if (result.ok) return { ok: true, data: result.data };
-          return {
-            ok: false,
-            message: firstErrorMessage(result.error) ?? fallbackMessage,
-            fatal: notifyIfWorkspaceChanged(result) || FATAL_CODES.has(result.code ?? ""),
-          };
+          if (!interrupted || !result.retryable) {
+            return {
+              ok: false,
+              message: firstErrorMessage(result.error) ?? fallbackMessage,
+              fatal: notifyIfWorkspaceChanged(result) || FATAL_CODES.has(result.code ?? ""),
+            };
+          }
+          pause = busyPauses.shift();
         } catch (error) {
           interrupted ||= isClientTransportError(error);
-          if (notifyIfWorkspaceChanged(error) || !interrupted || pause === null) break;
-          await new Promise((resolve) => setTimeout(resolve, pause));
+          if (notifyIfWorkspaceChanged(error) || !interrupted) break;
+          pause = repeatPauses.shift();
         }
-      }
+      } while (pause !== undefined);
       return { ok: false, message: interrupted ? interruptedMessage : fallbackMessage, fatal: true };
     },
   };
