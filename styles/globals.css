@@ -2669,6 +2669,7 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
   }
 
   .homepage-marquee-track {
+    flex-shrink: 1;
     flex-wrap: wrap;
     justify-content: center;
     min-width: 0;
