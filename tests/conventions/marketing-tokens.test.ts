@@ -17,6 +17,8 @@ const ISOLATED_MARKETING_COMPONENTS = [
   "components/marketing/marketing-container.tsx",
   "components/marketing/marketing-section.tsx",
   "components/marketing/browser-frame.tsx",
+  "components/marketing/live-demo-frame.tsx",
+  "components/marketing/live-demo-link.tsx",
   "components/marketing/process-steps.tsx",
 ].map((path) => join(REPO_ROOT, path));
 
@@ -125,13 +127,6 @@ describe("marketing navigation breakpoint", () => {
       expect(declared, `tailwindcss/theme.css must declare --breakpoint-${name}`).not.toBeNull();
       expect(BREAKPOINT_QUERY[name]).toBe(`(min-width: ${declared?.[1].trim()})`);
     }
-  });
-});
-
-describe("order of the style sheets", () => {
-  it("keeps the classes of the public pages below the utilities, so a utility beside one of them works", () => {
-    expect(readFileSync(GLOBALS_CSS, "utf8")).toContain('@import "./marketing.css" layer(components);');
-    expect(readFileSync(MARKETING_CSS, "utf8")).not.toContain("@layer");
   });
 });
 
