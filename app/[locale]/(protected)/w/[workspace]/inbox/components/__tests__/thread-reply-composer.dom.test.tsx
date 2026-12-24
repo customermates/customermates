@@ -566,11 +566,17 @@ describe("the reply while a record is open over its conversation", () => {
 
   it.each([
     { label: "sent", finish: () => store.send() },
-    { label: "discarded", finish: () => store.discardNewThread() },
+    {
+      label: "discarded",
+      finish: () => {
+        store.discardNewThread();
+        return Promise.resolve();
+      },
+    },
   ])("goes to its own conversation after a message from the record was $label", async ({ finish }) => {
     open(MessagingProvider.linkedin);
     writeFromRecord();
-    await act(async () => finish());
+    await act(finish);
     closeRecord();
     actions.startChatAction.mockClear();
 
