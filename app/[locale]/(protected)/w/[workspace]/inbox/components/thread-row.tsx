@@ -11,7 +11,7 @@ import { PREVIEW_KIND_LABEL } from "@/ee/messaging/attachment-kind";
 import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { getProviderIcon } from "@/ee/messaging/provider-icon";
 import { deriveThreadDisplay, isUnipileUnsupportedBody } from "@/ee/messaging/thread-display";
-import { THREAD_STATE_DOT } from "./thread-state-visuals";
+import { THREAD_STATE_DOT } from "@/components/messaging/thread-state-visuals";
 import { Avatar } from "@/components/ui/avatar";
 import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";

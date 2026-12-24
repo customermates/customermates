@@ -8,7 +8,6 @@ import { Download, Receipt } from "lucide-react";
 
 import { SubscriptionStatus } from "@/generated/prisma";
 
-import { SUBSCRIPTION_STATUS_COLOR_MAP } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/subscription-panel";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardHeader } from "@/components/card/app-card-header";
@@ -19,6 +18,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { billingUsageSummaryCsv } from "@/ee/operator/billing-usage-csv";
+import { SUBSCRIPTION_STATUS_COLOR_MAP } from "@/constants/subscription-statuses";
 
 import { operatorCsvHref } from "../operator-csv-href";
 

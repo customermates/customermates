@@ -44,11 +44,7 @@ import {
   resolveWebhookOptionsAction,
   resolveUserOptionsAction,
 } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions";
-import { SUBSCRIPTION_STATUS_COLOR_MAP } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/subscription-panel";
-import {
-  THREAD_STATE_CHIP_COLOR,
-  ThreadStateDot,
-} from "@/app/[locale]/(protected)/w/[workspace]/inbox/components/thread-state-visuals";
+import { THREAD_STATE_CHIP_COLOR, ThreadStateDot } from "@/components/messaging/thread-state-visuals";
 import {
   getOperatorWorkspacesAction,
   getOperatorWorkspaceTagsAction,
@@ -65,6 +61,7 @@ import {
 } from "@/features/automation-rules/automations-list.schema";
 import { type ChipColor } from "@/constants/chip-colors";
 import { USER_STATUS_COLORS_MAP } from "@/constants/user-statuses";
+import { SUBSCRIPTION_STATUS_COLOR_MAP } from "@/constants/subscription-statuses";
 import { FilterOperatorKey } from "@/core/base/base-query-builder";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { TIMELINE_KIND_VIEW_VALUES } from "@/core/types/filter-field-value-kind";
