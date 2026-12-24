@@ -5,11 +5,11 @@ const mocks = vi.hoisted(() => ({
   resolveRequestAccountState: vi.fn(),
   resolveOnboardingIntent: vi.fn(),
   pendingSignupEmail: vi.fn(),
-  writesConfirmationCodesToLog: vi.fn(),
+  writesCodesToTheLog: vi.fn(),
 }));
 
 vi.mock("@/core/di", () => ({
-  getAuthService: () => ({ writesConfirmationCodesToLog: mocks.writesConfirmationCodesToLog }),
+  getAuthService: () => ({ writesCodesToTheLog: mocks.writesCodesToTheLog }),
 }));
 vi.mock("next/navigation", () => ({
   redirect: (path: string) => {
@@ -34,7 +34,7 @@ describe("VerifyEmailPage onboarding intent", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.pendingSignupEmail.mockResolvedValue(null);
-    mocks.writesConfirmationCodesToLog.mockReturnValue(false);
+    mocks.writesCodesToTheLog.mockReturnValue(false);
     mocks.resolveRequestAccountState.mockResolvedValue({ sessionUser: null, emailVerified: null });
   });
 
@@ -108,7 +108,7 @@ describe("VerifyEmailPage onboarding intent", () => {
   });
 
   it("sends the visitor to the app log for the code on a server that sends no email", async () => {
-    mocks.writesConfirmationCodesToLog.mockReturnValue(true);
+    mocks.writesCodesToTheLog.mockReturnValue(true);
     mocks.pendingSignupEmail.mockResolvedValue("first@example.com");
     mocks.resolveOnboardingIntent.mockResolvedValue({ source: "absent", status: "absent" });
     mocks.requireAccountState.mockResolvedValue({ sessionUser: null, state: "unauthenticated" });

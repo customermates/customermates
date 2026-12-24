@@ -27,7 +27,7 @@ export default async function ProfileSettingsPage() {
         <NotificationNoticeToast preferences={notificationPreferences.preferences} />
 
         <ProfileSettingsForm
-          codeInServerLog={getAuthService().writesConfirmationCodesToLog()}
+          codeInServerLog={getAuthService().writesCodesToTheLog()}
           emailVerified={emailVerified}
           userDetails={userDetails}
         />

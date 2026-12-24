@@ -593,7 +593,7 @@ export class AuthService {
     return forgetPendingSignup();
   }
 
-  writesConfirmationCodesToLog(): boolean {
+  writesCodesToTheLog(): boolean {
     return this.isSelfHostedWithoutEmail();
   }
 
@@ -602,7 +602,7 @@ export class AuthService {
   }
 
   async sendVerificationCodeEmail(args: { to: string; code: string }): Promise<void> {
-    if (this.writesConfirmationCodesToLog()) {
+    if (this.writesCodesToTheLog()) {
       this.emailService.logUnsentConfirmationCode({ ...args, minutes: EMAIL_CODE_EXPIRES_IN_MINUTES });
       return;
     }

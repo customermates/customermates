@@ -29,7 +29,7 @@ export default async function VerifyEmailPage({ searchParams }: Props) {
   const params = await searchParams;
   const onboardingIntent = await resolveOnboardingIntent(params[ONBOARDING_INTENT_QUERY_PARAM]);
   const locale = await getLocale();
-  const codeInServerLog = getAuthService().writesConfirmationCodesToLog();
+  const codeInServerLog = getAuthService().writesCodesToTheLog();
 
   const activeIntent = onboardingIntent.status === "valid" ? onboardingIntent : null;
   const invitation = activeIntent?.type === "invitation" ? activeIntent : null;
