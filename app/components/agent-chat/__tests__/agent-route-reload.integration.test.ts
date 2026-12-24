@@ -157,6 +157,25 @@ describe("agent route reload integration", () => {
     send.mockRestore();
   });
 
+  it("lets the page refresh when only the answer to a message was lost", async () => {
+    const navigationGuard = new NavigationGuardController();
+    const { agentChatStore: store, rootStore } = createStore(navigationGuard);
+    const refresh = vi.fn();
+    const send = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response('data: {"seq":1,"type":"delta","text":"Partial"}\n\n', {
+        headers: { "content-type": "text/event-stream" },
+      }),
+    );
+    testContext.rootStore = rootStore;
+    act(() => reactRoot.render(createElement(AgentRouteReloadBridge)));
+
+    await act(() => store.sendMessage("The server has this message"));
+    expect(store.items.at(-1)).toMatchObject({ kind: "turn_error", retry: false });
+    act(() => navigationGuard.requestRouteRefreshWhenSafe(refresh));
+    expect(refresh).toHaveBeenCalledOnce();
+    send.mockRestore();
+  });
+
   it("reloads once after a closed assistant, modal work, a draft, and agent guidance all become safe", async () => {
     const navigationGuard = new NavigationGuardController();
     const { agentChatStore: store, agentUiControlStore, rootStore } = createStore(navigationGuard);

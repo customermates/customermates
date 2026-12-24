@@ -98,6 +98,7 @@ export type AgentChatItem =
       pageRoute: string;
       contexts?: AgentContextAttachment[];
       retry?: boolean;
+      received?: boolean;
       at?: Date;
     }
   | {
@@ -518,7 +519,7 @@ export class AgentChatStore extends BaseStore {
       this.composerDraft.trim() ||
         this.queuedPrompt ||
         (this.isWorking && !this.activeTurnAdmissionConfirmed) ||
-        (latestItem?.kind === "turn_error" && !latestItem.retry),
+        (latestItem?.kind === "turn_error" && !latestItem.retry && !latestItem.received),
     );
   }
 
@@ -1771,6 +1772,7 @@ export class AgentChatStore extends BaseStore {
             pageRoute,
             contexts,
             retry: this.activeTurnDisposition === "failed",
+            received: this.activeTurnAdmissionConfirmed,
             at: new Date(),
           });
         }
@@ -2345,6 +2347,7 @@ export class AgentChatStore extends BaseStore {
   private markActiveTurnRecoveryFailed(clientRequestId?: string) {
     const userIndex = this.items.findLastIndex((item) => item.kind === "user");
     const user = this.items[userIndex];
+    const received = this.activeTurnAdmissionConfirmed;
     this.requestRouteRefreshForActiveTurn(null, this.activeTurnHasSuccessfulMutation);
     this.activeTurnCompleted = true;
     this.activeTurnFailed = true;
@@ -2373,6 +2376,7 @@ export class AgentChatStore extends BaseStore {
       pageRoute: this.activeTurnPageRoute ?? this.currentPageRoute(),
       contexts: user.contexts ?? [],
       retry: false,
+      received,
       at: new Date(),
     });
   }
