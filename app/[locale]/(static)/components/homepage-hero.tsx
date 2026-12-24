@@ -6,12 +6,12 @@ import { useTranslations } from "next-intl";
 import { AgentStartPill } from "@/components/agent-start/agent-start-pill";
 import { CONNECT_AGENT_PATH } from "@/core/agent-start/connect-agent-path";
 
+import { HomepageHeroParticles } from "@/components/marketing/homepage-hero-particles";
 import { marketingButtonClassName } from "@/components/marketing/marketing-button";
 import { MarketingContainer } from "@/components/marketing/marketing-container";
 import { AppLink } from "@/components/shared/app-link";
 
 import { HomepageHeroDrift } from "./homepage-hero-drift";
-import { HomepageHeroParticles } from "./homepage-hero-particles";
 import { HomepageHeroPicker } from "./homepage-hero-picker";
 import { homepageHeroSignupHref } from "./homepage-hero-signup";
 

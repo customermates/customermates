@@ -1,4 +1,4 @@
-import type { HomepageCaptureName } from "./homepage-captures";
+import type { HomepageCaptureName } from "@/components/marketing/homepage-captures";
 import type {
   CompareSections,
   LandingCapture,
@@ -11,6 +11,7 @@ import type { UseCases } from "@/core/fumadocs/schemas/use-cases";
 import { Check } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
+import { HOMEPAGE_CAPTURES } from "@/components/marketing/homepage-captures";
 import { MarketingSection } from "@/components/marketing/marketing-section";
 import { ProductFilm } from "@/components/marketing/product-film";
 import { ProductWindow } from "@/components/marketing/product-window";
@@ -20,7 +21,6 @@ import { homepageSource } from "@/core/fumadocs/source";
 import { cn } from "@/core/utils/cn";
 import { assetLocaleFor, contentLocaleOrDefault } from "@/i18n/locale-registry";
 
-import { HOMEPAGE_CAPTURES } from "./homepage-captures";
 import { HomepageCaptureImage } from "./homepage-capture-image";
 import { HomepageFollowUp } from "./homepage-follow-up";
 import { HomepagePillars } from "./homepage-pillars";

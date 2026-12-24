@@ -3,6 +3,7 @@ import type { HomepageStageArea } from "./homepage-stage-areas";
 
 import { getTranslations } from "next-intl/server";
 
+import { HOMEPAGE_CAPTURES, homepageCaptureSrc } from "@/components/marketing/homepage-captures";
 import solutionCaptureManifest from "@/core/solutions/solution-capture-manifest.json";
 import solutionStageCaptures from "@/core/solutions/solution-stage-captures.json";
 import solutionStagePhoneCaptures from "@/core/solutions/solution-stage-phone-captures.json";
@@ -25,7 +26,6 @@ import {
 import { env } from "@/env";
 import { appLocaleOrDefault, assetLocaleFor, contentLocaleOrDefault } from "@/i18n/locale-registry";
 
-import { HOMEPAGE_CAPTURES, homepageCaptureSrc } from "./homepage-captures";
 import { homepageDemoBaseUrl } from "./homepage-demo-url";
 import { HomepageProductStage } from "./homepage-product-stage";
 

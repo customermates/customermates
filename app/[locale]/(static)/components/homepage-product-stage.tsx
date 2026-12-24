@@ -34,7 +34,7 @@ import {
   demoWorkspacePath,
 } from "@/components/marketing/product-demo-src";
 import { ProductWindow } from "@/components/marketing/product-window";
-import { useHomepageMotion } from "./homepage-motion";
+import { useHomepageMotion } from "@/components/marketing/homepage-motion";
 import { SolutionStageImage } from "./solution-stage-image";
 import { type ProductStageTab, isSolutionStageTab } from "./solution-stage-tab";
 import { type HomepageStageArea, PRODUCT_DEMO_ANCHOR, STAGE_AREAS, stageAreaFromHash } from "./homepage-stage-areas";

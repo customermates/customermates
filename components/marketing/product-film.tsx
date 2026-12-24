@@ -1,7 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { HomepageViewportVideo } from "@/app/[locale]/(static)/components/homepage-viewport-video";
-
+import { HomepageViewportVideo } from "./homepage-viewport-video";
 import { productFilmFor } from "./product-film-assets";
 import { filmPosterImageProps } from "./product-film-poster-blur";
 import { THEME_VARIANTS } from "./theme-variants";

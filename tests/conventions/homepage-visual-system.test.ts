@@ -11,16 +11,17 @@ import { ASSET_LOCALES } from "@/i18n/locale-registry";
 import {
   HOMEPAGE_CAPTURE_EVIDENCE,
   HOMEPAGE_CAPTURE_PROVENANCE,
-} from "@/app/[locale]/(static)/components/homepage-capture-provenance";
-import { HOMEPAGE_CAPTURES, type HomepageCaptureName } from "@/app/[locale]/(static)/components/homepage-captures";
+} from "@/components/marketing/homepage-capture-provenance";
+import { HOMEPAGE_CAPTURES, type HomepageCaptureName } from "@/components/marketing/homepage-captures";
 
 const HOMEPAGE_ROOT = join(REPO_ROOT, "app", "[locale]", "(static)");
 const COMPONENT_ROOT = join(HOMEPAGE_ROOT, "components");
+const MARKETING_ROOT = join(REPO_ROOT, "components", "marketing");
 const CAPTURE_ROOT = join(REPO_ROOT, "public", "captures");
 const globalStyles = readFileSync(join(REPO_ROOT, "styles", "globals.css"), "utf8");
 const englishHomepage = readFileSync(join(REPO_ROOT, "content", "homepage", "en", "homepage.mdx"), "utf8");
 const germanHomepage = readFileSync(join(REPO_ROOT, "content", "homepage", "de", "homepage.mdx"), "utf8");
-const motionSource = readFileSync(join(COMPONENT_ROOT, "homepage-motion.ts"), "utf8");
+const motionSource = readFileSync(join(MARKETING_ROOT, "homepage-motion.ts"), "utf8");
 const previewBoundarySource = [
   readFileSync(join(REPO_ROOT, "proxy.ts"), "utf8"),
   readFileSync(join(REPO_ROOT, "app", "components", "navigation", "navigation-switch.tsx"), "utf8"),
@@ -28,6 +29,10 @@ const previewBoundarySource = [
 
 function readComponent(file: string) {
   return readFileSync(join(COMPONENT_ROOT, file), "utf8");
+}
+
+function readMarketingComponent(file: string) {
+  return readFileSync(join(MARKETING_ROOT, file), "utf8");
 }
 
 function readOpeningElementContaining(source: string, marker: string) {
@@ -48,22 +53,23 @@ function pngDimensions(file: Buffer) {
 
 const page = readFileSync(join(HOMEPAGE_ROOT, "page.tsx"), "utf8");
 const components = [
-  "homepage-capture-image.tsx",
-  "homepage-closing.tsx",
-  "homepage-follow-up-desk.tsx",
-  "homepage-follow-up.tsx",
-  "homepage-hero.tsx",
-  "homepage-hero-drift.tsx",
-  "homepage-hero-particles.tsx",
-  "homepage-hero-picker.tsx",
-  "homepage-mate-bubble.tsx",
-  "homepage-pillars.tsx",
-  "homepage-plans.tsx",
-  "homepage-product-stage.tsx",
-  "homepage-proof-partners.tsx",
-  "homepage-viewport-video.tsx",
-  "homepage-workspace-generator.tsx",
-].map(readComponent);
+  ...[
+    "homepage-capture-image.tsx",
+    "homepage-closing.tsx",
+    "homepage-follow-up-desk.tsx",
+    "homepage-follow-up.tsx",
+    "homepage-hero.tsx",
+    "homepage-hero-drift.tsx",
+    "homepage-hero-picker.tsx",
+    "homepage-mate-bubble.tsx",
+    "homepage-pillars.tsx",
+    "homepage-plans.tsx",
+    "homepage-product-stage.tsx",
+    "homepage-proof-partners.tsx",
+    "homepage-workspace-generator.tsx",
+  ].map(readComponent),
+  ...["homepage-hero-particles.tsx", "homepage-viewport-video.tsx"].map(readMarketingComponent),
+];
 const componentSource = components.join("\n");
 const captureNames = Object.keys(HOMEPAGE_CAPTURES) as HomepageCaptureName[];
 
@@ -128,7 +134,7 @@ describe("homepage visual-system adoption", () => {
   });
 
   it("keeps capture evidence out of the client bundle", () => {
-    expect(readComponent("homepage-captures.ts")).not.toMatch(/sha256|scenario|[0-9a-f]{64}/u);
+    expect(readMarketingComponent("homepage-captures.ts")).not.toMatch(/sha256|scenario|[0-9a-f]{64}/u);
     expect(componentSource).not.toContain("homepage-capture-provenance");
   });
 
@@ -191,8 +197,8 @@ describe("homepage visual-system adoption", () => {
   it("opens with a centered hero: the claim and template picker over a large particle C, app icons drifting beside it", () => {
     const hero = readComponent("homepage-hero.tsx");
     const picker = readComponent("homepage-hero-picker.tsx");
-    const particles = readComponent("homepage-hero-particles.tsx");
-    const engine = readComponent("homepage-hero-particles-engine.ts");
+    const particles = readMarketingComponent("homepage-hero-particles.tsx");
+    const engine = readMarketingComponent("homepage-hero-particles-engine.ts");
 
     expect(hero.match(/<h1\b/gu)).toHaveLength(1);
     expect(hero).not.toContain("<MarketingHero");
@@ -264,7 +270,7 @@ describe("homepage visual-system adoption", () => {
   });
 
   it("autoplays the walkthrough only while it is meaningfully visible", () => {
-    const viewportVideo = readComponent("homepage-viewport-video.tsx");
+    const viewportVideo = readMarketingComponent("homepage-viewport-video.tsx");
 
     expect(viewportVideo).toContain("IntersectionObserver");
     expect(viewportVideo).toContain("AUTOPLAY_VISIBILITY_THRESHOLD = HOMEPAGE_MOTION_VISIBILITY_AMOUNT");
@@ -280,8 +286,8 @@ describe("homepage visual-system adoption", () => {
 
   it("keeps one live workspace in the product stage and links every capture to it", () => {
     const stage = readComponent("homepage-product-stage.tsx");
-    const proof = readFileSync(join(REPO_ROOT, "components", "marketing", "product-film.tsx"), "utf8");
-    const viewportVideo = readComponent("homepage-viewport-video.tsx");
+    const proof = readMarketingComponent("product-film.tsx");
+    const viewportVideo = readMarketingComponent("homepage-viewport-video.tsx");
     const hero = readComponent("homepage-hero.tsx");
 
     expect(existsSync(join(COMPONENT_ROOT, "homepage-live-demo.tsx"))).toBe(false);
@@ -300,7 +306,7 @@ describe("homepage visual-system adoption", () => {
 
   it("frames every product capture in one window language on a lit panel", () => {
     const stage = readComponent("homepage-product-stage.tsx");
-    const productWindow = readFileSync(join(REPO_ROOT, "components", "marketing", "product-window.tsx"), "utf8");
+    const productWindow = readMarketingComponent("product-window.tsx");
 
     expect(stage).toContain("<ProductWindow");
     expect(stage).toContain("LIVE_REVEAL_DELAY_MS = 500");

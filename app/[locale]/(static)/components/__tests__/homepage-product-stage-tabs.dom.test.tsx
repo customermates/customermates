@@ -9,7 +9,7 @@ vi.mock("react-dom", async (importOriginal) => ({
   ...(await importOriginal<typeof ReactDOM>()),
   preconnect: vi.fn(),
 }));
-vi.mock("../homepage-motion", () => ({
+vi.mock("@/components/marketing/homepage-motion", () => ({
   useHomepageMotion: () => ({ ref: { current: null }, isInView: true, shouldAnimate: false, shouldReduceMotion: true }),
 }));
 vi.mock("framer-motion", () => {

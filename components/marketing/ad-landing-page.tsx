@@ -1,11 +1,6 @@
 import { ArrowRight, Check } from "lucide-react";
 import { getImageProps } from "next/image";
 
-import {
-  HOMEPAGE_CAPTURES,
-  type HomepageCaptureName,
-  homepageCaptureSrc,
-} from "@/app/[locale]/(static)/components/homepage-captures";
 import { CONSENT_KEEP_CLEAR } from "@/components/acquisition/consent-keep-clear";
 import { resolveCommercialTokens, resolveCommercialTokensDeep } from "@/core/commercial/commercial-tokens";
 import {
@@ -31,6 +26,7 @@ import {
 import { cn } from "@/core/utils/cn";
 
 import { FAQSection } from "./faq-section";
+import { HOMEPAGE_CAPTURES, type HomepageCaptureName, homepageCaptureSrc } from "./homepage-captures";
 import { marketingButtonClassName } from "./marketing-button";
 import { MarketingSection } from "./marketing-section";
 import { ProductWindow } from "./product-window";
