@@ -1936,7 +1936,6 @@
     "tests/conventions/unipile-webhook-registry-coverage.test.ts": 37,
     "tests/conventions/user-action-boundary.test.ts": 1703,
     "tests/conventions/vercel-build.test.ts": 14,
-    "tests/conventions/workflow-bundle-prisma-free.test.ts": 8,
     "tests/conventions/workflow-sandbox-imports.test.ts": 37,
     "tests/conventions/workspace-links.test.ts": 380,
     "tests/e2e/__tests__/browser-diagnostics.test.ts": 30,
