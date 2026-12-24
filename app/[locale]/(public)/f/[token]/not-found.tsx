@@ -1,5 +1,16 @@
-import { PublicFormUnavailable } from "./public-form-unavailable";
+import { getTranslations } from "next-intl/server";
 
-export default function PublicFormNotFound() {
-  return <PublicFormUnavailable rateLimited={false} />;
+import { UnavailableCard } from "@/components/shared/unavailable-card";
+
+export default async function PublicFormNotFound() {
+  const t = await getTranslations();
+
+  return (
+    <UnavailableCard
+      body={t("PublicForm.unavailableBody")}
+      homeLabel={t("PublicForm.toHome")}
+      subtitle={t("PublicForm.unavailableSubtitle")}
+      title={t("PublicForm.unavailableTitle")}
+    />
+  );
 }

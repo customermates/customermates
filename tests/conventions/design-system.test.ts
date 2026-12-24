@@ -447,6 +447,7 @@ const TITLE_PROP_COMPONENTS = new Set([
   "SettingsPanel",
   "Step",
   "TimelineRow",
+  "UnavailableCard",
   "UpsellCardHeader",
 ]);
 const TITLE_EXEMPT_TAGS = new Set(["iframe", "title", "svg"]);
