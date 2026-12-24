@@ -24,10 +24,22 @@ vi.mock("@/app/[locale]/(public)/book/[token]/actions", () => ({
   submitPublicBookingAction: harness.submit,
 }));
 vi.mock("@/components/ui/calendar", () => ({
-  Calendar: ({ endMonth, onMonthChange }: { endMonth?: Date; onMonthChange?: (month: Date) => void }) =>
+  Calendar: ({
+    startMonth,
+    endMonth,
+    onMonthChange,
+  }: {
+    startMonth?: Date;
+    endMonth?: Date;
+    onMonthChange?: (month: Date) => void;
+  }) =>
     createElement(
       "div",
-      { "data-day-picker": "", "data-end-month": endMonth?.toISOString() },
+      {
+        "data-day-picker": "",
+        "data-start-month": startMonth?.toISOString(),
+        "data-end-month": endMonth?.toISOString(),
+      },
       createElement("button", {
         type: "button",
         "data-later-month": "",
@@ -308,6 +320,30 @@ describe("PublicBookingView on the live page", () => {
 
     expect(harness.readSlots.mock.calls.map(([input]) => input.from)).toEqual([undefined, second, third]);
     expect(container.querySelector("[data-booking-calendar]")?.getAttribute("aria-busy")).toBe("false");
+  });
+
+  it.each([
+    ["2027-01-01T05:00:00.000Z", "Pacific/Honolulu", "2027-02-01T05:00:00.000Z", [2026, 12], [2027, 1]],
+    ["2026-12-31T12:00:00.000Z", "Pacific/Auckland", "2027-01-31T12:00:00.000Z", [2027, 1], [2027, 2]],
+  ])("runs at %s from the first to the last month it is in %s", async (now, timeZone, horizonEndsAt, first, last) => {
+    vi.setSystemTime(new Date(now));
+    await act(async () => {
+      root.render(
+        createElement(PublicBookingView, {
+          page: { ...LIVE_PAGE, horizonEndsAt },
+          token: "tok_abcdefghijklmnop",
+          preview: { slots: [slotIn(1 / 24)], timeZone },
+        }),
+      );
+      await Promise.resolve();
+    });
+
+    const { startMonth, endMonth } = container.querySelector<HTMLElement>("[data-day-picker]")?.dataset ?? {};
+    const months = [startMonth, endMonth].map((iso) => {
+      const month = new Date(iso ?? "");
+      return [month.getFullYear(), month.getMonth() + 1];
+    });
+    expect(months).toEqual([first, last]);
   });
 
   it("keeps looking in later ranges when the first weeks have no free time", async () => {
