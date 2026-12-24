@@ -29,7 +29,7 @@ export const markdownBaseComponents: Pick<
   | "td"
 > = {
   h1: ({ className, children, ...props }) => (
-    <h1 className={cn("text-x-3xl text-display-gradient", className)} {...props}>
+    <h1 className={cn("text-foreground", className)} {...props}>
       {children}
     </h1>
   ),
@@ -108,10 +108,7 @@ export const markdownBaseComponents: Pick<
   ),
   th: ({ className, children, ...props }) => (
     <th
-      className={cn(
-        "min-w-[130px] bg-card px-6 py-3 text-left text-x-sm font-semibold text-foreground align-top",
-        className,
-      )}
+      className={cn("min-w-[130px] bg-card px-6 py-3 text-left font-semibold text-foreground align-top", className)}
       {...props}
     >
       {children}
@@ -119,7 +116,7 @@ export const markdownBaseComponents: Pick<
   ),
   td: ({ className, children, ...props }) => (
     <td
-      className={cn("min-w-[130px] px-6 py-3 text-x-sm text-foreground align-top border-t border-border", className)}
+      className={cn("min-w-[130px] px-6 py-3 text-foreground align-top border-t border-border", className)}
       {...props}
     >
       {children}
