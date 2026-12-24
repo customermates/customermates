@@ -259,7 +259,7 @@ export const nl: Strings = {
     retainers: "Retainers per verlengdatum",
     nextSteps: "Volgende stappen",
     clients: "Klanten",
-    allContacts: "Alle contactpersonen",
+    allContacts: "Wie is wie",
     dueSoon: "Binnenkort te doen",
     production: "Productiekalender",
   },

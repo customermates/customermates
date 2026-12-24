@@ -342,7 +342,7 @@ export const nl: Strings = {
     nextSteps: "Volgende stappen",
     closed: "Gewonnen en verloren",
     accounts: "Bedrijven",
-    contacts: "Alle contactpersonen",
+    contacts: "Wie is wie",
     dueSoon: "Binnenkort vervallende taken",
     products: "Prijslijst",
     siteVisits: "Locatiebezoeken",

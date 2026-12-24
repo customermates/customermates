@@ -258,7 +258,7 @@ export const pl: Strings = {
     pipeline: "Pipeline",
     nextSteps: "Następne kroki",
     customers: "Klienci",
-    allContacts: "Wszystkie kontakty",
+    allContacts: "Kto jest kim",
     dueSoon: "Zbliżające się terminy",
     priceList: "Cennik",
     siteVisits: "Wizyty u klientów",

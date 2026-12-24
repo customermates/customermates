@@ -270,7 +270,7 @@ export const es: Strings = {
     retainers: "Retainers por renovación",
     nextSteps: "Siguientes pasos",
     clients: "Clientes",
-    allContacts: "Todos los contactos",
+    allContacts: "Quién es quién",
     dueSoon: "Vencen pronto",
     production: "Calendario de producción",
   },

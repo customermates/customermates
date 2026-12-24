@@ -337,7 +337,7 @@ export const pl: Strings = {
     upcomingReviews: "Nadchodzące przeglądy",
     noRecentContact: "Dawno bez kontaktu",
     pipeline: "Szanse sprzedaży według etapu",
-    allContacts: "Wszystkie kontakty",
+    allContacts: "Kto jest kim",
     dueSoon: "Termin wkrótce",
     reviewCalendar: "Kalendarz przeglądów",
   },

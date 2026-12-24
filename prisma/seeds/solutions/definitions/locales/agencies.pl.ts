@@ -261,7 +261,7 @@ export const pl: Strings = {
     retainers: "Retainery wg odnowienia",
     nextSteps: "Następne kroki",
     clients: "Klienci",
-    allContacts: "Wszystkie kontakty",
+    allContacts: "Kto jest kim",
     dueSoon: "Zbliżające się terminy",
     production: "Kalendarz produkcji",
   },
