@@ -1,29 +1,34 @@
 import type { ComponentProps } from "react";
 import type { RootStore } from "@/core/stores/root.store";
+import type { SubscriptionDto } from "@/ee/subscription/get-subscription.interactor";
 import type { TenantUser } from "@/features/user/user.schema";
 import type { NavUser } from "../navigation/nav-user";
+import type { PlanCard } from "../navigation/plan-card";
 import type { SidebarUser } from "../navigation/sidebar-user";
 
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { EMPTY_PLAN_FIT_USAGE } from "@/core/commercial/plan-fit";
 import { createMockUser } from "@/tests/helpers/mock-user";
 
 type NavUserProps = ComponentProps<typeof NavUser>;
 
 const harness = vi.hoisted(() => ({
+  pathname: "/settings/profile",
   rootStore: null as unknown,
   navUser: vi.fn<(props: NavUserProps) => void>(),
+  planCard: vi.fn<(card: object) => void>(),
   updateUserAction: vi.fn(),
 }));
 
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/en/settings/profile",
+  usePathname: () => `/en${harness.pathname}`,
   useSearchParams: () => new URLSearchParams(),
 }));
 vi.mock("@/i18n/navigation", () => ({
-  usePathname: () => "/settings/profile",
+  usePathname: () => harness.pathname,
   useRouter: () => ({ push: vi.fn() }),
 }));
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
@@ -60,6 +65,16 @@ vi.mock("../navigation/nav-user", () => ({
     return null;
   },
 }));
+vi.mock("../navigation/trial-sidebar-card", () => ({
+  TrialSidebarCard: (props: object) => {
+    harness.planCard({ kind: "trial", ...props });
+    return null;
+  },
+  FreePlanSidebarCard: (props: object) => {
+    harness.planCard({ kind: "free", ...props });
+    return null;
+  },
+}));
 
 const { AppSidebar } = await import("../app-sidebar");
 const { UserStore } = await import("@/app/[locale]/(protected)/w/[workspace]/settings/(account)/components/user.store");
@@ -81,6 +96,21 @@ const serverRenderedUser: SidebarUser = {
   email: "ada@example.test",
   avatarUrl: null,
   role: { isSystemRole: true, permissions: [] },
+};
+
+const fullSidebar = {
+  mode: "full" as const,
+  user: serverRenderedUser,
+  setupProgress: null,
+  subscription: null,
+  trialDaysLeft: null,
+  planCard: null,
+  emailVerified: true,
+  legalStatus: null,
+  operatorConsoleVisible: false,
+  pendingMemberCount: 0,
+  unreadThreadCount: 0,
+  channelsNeedingActionCount: 0,
 };
 
 function rootStoreWith(user: TenantUser | null) {
@@ -146,21 +176,7 @@ describe("sidebar personal menu", () => {
 
     await root.profileSettingsStore.onSubmit();
 
-    expect(
-      personalMenuUser({
-        mode: "full",
-        user: serverRenderedUser,
-        setupProgress: null,
-        subscription: null,
-        trialDaysLeft: null,
-        emailVerified: true,
-        legalStatus: null,
-        operatorConsoleVisible: false,
-        pendingMemberCount: 0,
-        unreadThreadCount: 0,
-        channelsNeedingActionCount: 0,
-      }),
-    ).toMatchObject({
+    expect(personalMenuUser(fullSidebar)).toMatchObject({
       firstName: "Augusta",
       lastName: "King",
       email: "ada@example.test",
@@ -176,5 +192,47 @@ describe("sidebar personal menu", () => {
       lastName: "Lovelace",
       email: "ada@example.test",
     });
+  });
+});
+
+describe("sidebar plan card", () => {
+  const subscription: SubscriptionDto = {
+    status: "trial",
+    plan: "pro",
+    quantity: null,
+    activeUsers: 1,
+    trialEndDate: null,
+    currentPeriodEnd: null,
+    hasBillingPortal: false,
+    hasActiveSubscription: false,
+    checkout: "none",
+    onFreePlan: false,
+    pausedMembers: 0,
+  };
+  const trial: PlanCard = { kind: "trial", daysLeft: 3, fit: { ...EMPTY_PLAN_FIT_USAGE, webhooks: 1 } };
+  const free: PlanCard = { kind: "free", usage: null };
+
+  function shownPlanCard(planCard: PlanCard | null) {
+    harness.planCard.mockClear();
+    rootStoreWith(signedIn);
+    renderToStaticMarkup(createElement(AppSidebar, { ...fullSidebar, subscription, planCard }));
+    return harness.planCard.mock.lastCall?.[0];
+  }
+
+  beforeEach(() => {
+    harness.pathname = "/settings/profile";
+  });
+
+  it("shows the card that came with the page, its figures included", () => {
+    expect(shownPlanCard(trial)).toMatchObject({ ...trial, planName: "Subscription.planNames.pro" });
+    expect(shownPlanCard(free)).toMatchObject(free);
+    expect(shownPlanCard(null)).toBeUndefined();
+  });
+
+  it("shows no card on Billing, where the plans themselves are", () => {
+    harness.pathname = "/settings/billing";
+
+    expect(shownPlanCard(trial)).toBeUndefined();
+    expect(shownPlanCard(free)).toBeUndefined();
   });
 });

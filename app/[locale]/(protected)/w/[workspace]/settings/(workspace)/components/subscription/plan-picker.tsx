@@ -57,7 +57,7 @@ export const PlanPicker = observer(function PlanPicker({
   const focusedPlan = focusPlan ?? recommendedPlan ?? undefined;
   const highlightedPlan = currentPlan ?? focusedPlan ?? CLOUD_TRIAL.plan;
   const focusedCard = useRef<HTMLDivElement | null>(null);
-  const fit = usePlanFit(true);
+  const fit = usePlanFit();
   const connectedPerUser = fit?.maxAccountsPerUser ?? 0;
 
   useEffect(() => {

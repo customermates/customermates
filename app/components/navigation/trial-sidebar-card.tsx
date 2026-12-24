@@ -20,36 +20,24 @@ import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
 import { billingHref } from "@/core/navigation/settings-routes";
 
+import { planCardDismissedCookieName } from "./plan-card";
+
 const DISMISS_EVENT = "customermates:trial-card-dismissed";
-const DISMISS_KEY_PREFIX = "customermates:trial-card-dismissed:";
-const FREE_DISMISS_KEY_PREFIX = "customermates:free-card-dismissed:";
-const dismissedInMemory = new Set<string>();
+const DISMISSED_FOR_SECONDS = 60 * 60 * 24;
+const dismissedUntil = new Map<string, number>();
 
 function subscribe(onChange: () => void) {
   window.addEventListener(DISMISS_EVENT, onChange);
   return () => window.removeEventListener(DISMISS_EVENT, onChange);
 }
 
-function isDismissed(key: string): boolean {
-  if (dismissedInMemory.has(key)) return true;
-  try {
-    return window.sessionStorage.getItem(key) === "1";
-  } catch {
-    return false;
-  }
+function isDismissed(cookieName: string): boolean {
+  return (dismissedUntil.get(cookieName) ?? 0) > Date.now();
 }
 
-function rememberForSession(key: string) {
-  try {
-    window.sessionStorage.setItem(key, "1");
-  } catch {
-    return;
-  }
-}
-
-function dismiss(key: string) {
-  dismissedInMemory.add(key);
-  rememberForSession(key);
+function dismiss(cookieName: string) {
+  dismissedUntil.set(cookieName, Date.now() + DISMISSED_FOR_SECONDS * 1000);
+  document.cookie = `${cookieName}=true; path=/; max-age=${DISMISSED_FOR_SECONDS}`;
   window.dispatchEvent(new Event(DISMISS_EVENT));
 }
 
@@ -67,7 +55,7 @@ type Props = {
 };
 
 type CardProps = {
-  dismissKey: string;
+  dismissedCookieName: string;
   href: string;
   title: string;
   description?: string;
@@ -80,7 +68,7 @@ type CardProps = {
 };
 
 function PlanSidebarCard({
-  dismissKey,
+  dismissedCookieName,
   href,
   title,
   description,
@@ -94,8 +82,8 @@ function PlanSidebarCard({
   const t = useTranslations();
   const dismissed = useSyncExternalStore(
     subscribe,
-    () => isDismissed(dismissKey),
-    () => true,
+    () => isDismissed(dismissedCookieName),
+    () => false,
   );
 
   if (dismissed) return null;
@@ -117,7 +105,7 @@ function PlanSidebarCard({
             size="icon-xs"
             type="button"
             variant="ghost"
-            onClick={() => dismiss(dismissKey)}
+            onClick={() => dismiss(dismissedCookieName)}
           >
             <X />
           </Button>
@@ -172,6 +160,7 @@ export function TrialSidebarCard({ daysLeft, planName, workspaceKey, onNavigate,
   const t = useTranslations();
   const keepPlan = daysLeft <= TRIAL_END_WINDOW_DAYS && fit ? planThatKeepsItRunning(fit) : null;
   const losses = keepPlan && fit ? lostOnFree(fit) : [];
+  const dismissedCookieName = planCardDismissedCookieName({ kind: "trial", daysLeft, fit }, workspaceKey);
 
   if (keepPlan && losses.length > 0) {
     const keepPlanName = t(`Subscription.planNames.${keepPlan}`);
@@ -199,7 +188,7 @@ export function TrialSidebarCard({ daysLeft, planName, workspaceKey, onNavigate,
             </ul>
           </div>
         }
-        dismissKey={`${DISMISS_KEY_PREFIX}${workspaceKey}${daysLeft <= 1 ? ":last-day" : ""}`}
+        dismissedCookieName={dismissedCookieName}
         href={billingHref(keepPlan)}
         meterPercent={trialProgressPercent(daysLeft)}
         price={<UpsellPlanPrice plan={keepPlan} />}
@@ -214,7 +203,7 @@ export function TrialSidebarCard({ daysLeft, planName, workspaceKey, onNavigate,
       ctaLabel={t("Upsell.trial.cta")}
       dataAttribute="data-trial-card"
       description={t("Upsell.trial.description")}
-      dismissKey={`${DISMISS_KEY_PREFIX}${workspaceKey}`}
+      dismissedCookieName={dismissedCookieName}
       href={billingHref()}
       meterPercent={trialProgressPercent(daysLeft)}
       title={t("Upsell.trial.title", { days: daysLeft, plan: planName })}
@@ -287,7 +276,7 @@ export function FreePlanSidebarCard({
           </div>
         ) : null
       }
-      dismissKey={`${FREE_DISMISS_KEY_PREFIX}${workspaceKey}`}
+      dismissedCookieName={planCardDismissedCookieName({ kind: "free", usage }, workspaceKey)}
       href={billingHref(plan)}
       price={<UpsellPlanPrice plan={plan} />}
       title={t("Upsell.free.title")}

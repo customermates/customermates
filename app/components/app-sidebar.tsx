@@ -59,11 +59,10 @@ import { NavSecondary } from "./navigation/nav-secondary";
 import { DemoSignupButton } from "./navigation/demo-signup-button";
 import { NavUser } from "./navigation/nav-user";
 import { LegalUpdateAlert } from "./navigation/legal-update-alert";
-import { FreePlanSidebarCardWithUsage, TrialSidebarCardWithFit } from "./navigation/plan-sidebar-cards";
-import { trialCardVisible } from "./navigation/plan-card";
+import { FreePlanSidebarCard, TrialSidebarCard } from "./navigation/trial-sidebar-card";
+import { type PlanCard, trialCardVisible } from "./navigation/plan-card";
 import { GetStartedSidebarCard } from "./navigation/get-started-sidebar-card";
 import { FREE_PLAN_ID } from "@/core/commercial/plan-catalog";
-import { TRIAL_END_WINDOW_DAYS } from "@/core/commercial/plan-fit";
 import { sidebarUserCanAccess } from "./navigation/sidebar-user";
 import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { startBackgroundPoll } from "@/core/utils/background-poll";
@@ -80,6 +79,7 @@ type FullProps = {
   setupProgress: SetupProgress | null;
   subscription: SubscriptionDto | null;
   trialDaysLeft: number | null;
+  planCard: PlanCard | null;
   emailVerified: boolean | null;
   legalStatus: LegalUpdateStatus | null;
   operatorConsoleVisible: boolean;
@@ -101,6 +101,7 @@ export function AppSidebar(props: Props) {
         legalStatus={null}
         operatorConsoleVisible={false}
         pendingMemberCount={0}
+        planCard={null}
         setupProgress={null}
         subscription={null}
         trialDaysLeft={null}
@@ -117,6 +118,7 @@ export function AppSidebar(props: Props) {
       legalStatus={props.legalStatus}
       operatorConsoleVisible={props.operatorConsoleVisible}
       pendingMemberCount={props.pendingMemberCount}
+      planCard={props.planCard}
       restricted={false}
       setupProgress={props.setupProgress}
       subscription={props.subscription}
@@ -136,6 +138,7 @@ const FullAppSidebar = observer(
     setupProgress,
     subscription,
     trialDaysLeft,
+    planCard,
     emailVerified,
     legalStatus,
     operatorConsoleVisible,
@@ -404,23 +407,23 @@ const FullAppSidebar = observer(
       onBillingPage: intlPathname === settingsHref("billing"),
       canOpenBilling: canAccess(Resource.company),
     });
-    const trialCard =
-      subscription && trialVisible && trialDaysLeft !== null && trialDaysLeft <= TRIAL_END_WINDOW_DAYS ? (
-        <TrialSidebarCardWithFit
-          daysLeft={trialDaysLeft}
-          planName={t(`Subscription.planNames.${subscription.plan}`)}
-          workspaceKey={workspacesStore.current?.companyId ?? "workspace"}
-          onNavigate={() => closeMobileSidebar()}
-        />
-      ) : subscription?.onFreePlan &&
-        rootStore.appMode === "cloud" &&
-        !restricted &&
-        intlPathname !== settingsHref("billing") &&
-        canAccess(Resource.company) ? (
-        <FreePlanSidebarCardWithUsage
-          workspaceKey={workspacesStore.current?.companyId ?? "workspace"}
-          onNavigate={() => closeMobileSidebar()}
-        />
+    const planCardNode =
+      subscription && planCard && intlPathname !== settingsHref("billing") ? (
+        planCard.kind === "trial" ? (
+          <TrialSidebarCard
+            daysLeft={planCard.daysLeft}
+            fit={planCard.fit}
+            planName={t(`Subscription.planNames.${subscription.plan}`)}
+            workspaceKey={workspacesStore.current?.companyId ?? "workspace"}
+            onNavigate={() => closeMobileSidebar()}
+          />
+        ) : (
+          <FreePlanSidebarCard
+            usage={planCard.usage}
+            workspaceKey={workspacesStore.current?.companyId ?? "workspace"}
+            onNavigate={() => closeMobileSidebar()}
+          />
+        )
       ) : null;
     const workspaceRoutes = visibleSubroutes("workspace", rootStore.appMode, canAccess).map(
       (subroute) => subroute.slug,
@@ -639,7 +642,7 @@ const FullAppSidebar = observer(
               />
             )}
 
-            {trialCard}
+            {planCardNode}
 
             {rootStore.appMode === "demo" ? <DemoSignupButton /> : null}
 

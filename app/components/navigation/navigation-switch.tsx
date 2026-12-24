@@ -5,6 +5,7 @@ import type { SubscriptionDto } from "@/ee/subscription/get-subscription.interac
 import type { LegalUpdateStatus } from "@/features/legal/get-legal-status.interactor";
 import type { AccountState } from "@/features/auth/account-state";
 import type { SetupProgress } from "./navigation-data";
+import type { PlanCard } from "./plan-card";
 import type { SidebarUser } from "./sidebar-user";
 import type { RecordNavigation } from "@/features/records/record-navigation.schema";
 import type { SidebarLayout } from "@/features/p13n/sidebar-layout.schema";
@@ -48,6 +49,7 @@ type NavigationSwitchProps = {
   sidebarLayout?: SidebarLayout | null;
   keyboardPreferences?: KeyboardPreferences | null;
   setupProgress?: SetupProgress | null;
+  planCard?: PlanCard | null;
   accountState: AccountState;
   sidebarUser: SidebarUser | null;
   appUser: TenantUser | null;
@@ -71,6 +73,7 @@ export function NavigationSwitch({
   sidebarLayout = null,
   keyboardPreferences = null,
   setupProgress = null,
+  planCard = null,
   accountState,
   sidebarUser,
   appUser,
@@ -191,6 +194,7 @@ export function NavigationSwitch({
           mode="full"
           operatorConsoleVisible={operatorConsoleVisible}
           pendingMemberCount={pendingMemberCount}
+          planCard={planCard}
           setupProgress={setupProgress}
           subscription={subscription}
           trialDaysLeft={trialDaysLeft}
