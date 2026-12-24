@@ -282,20 +282,19 @@ describe("homepage visual-system adoption", () => {
     const stage = readComponent("homepage-product-stage.tsx");
     const proof = readFileSync(join(REPO_ROOT, "components", "marketing", "product-film.tsx"), "utf8");
     const viewportVideo = readComponent("homepage-viewport-video.tsx");
-    const hero = readComponent("homepage-hero.tsx");
 
     expect(existsSync(join(COMPONENT_ROOT, "homepage-live-demo.tsx"))).toBe(false);
     expect(existsSync(join(COMPONENT_ROOT, "hero-demo-iframe.tsx"))).toBe(false);
-    expect(componentSource.match(/<iframe\b/gu)).toHaveLength(1);
+    expect(componentSource).not.toMatch(/<iframe\b/u);
+    expect(componentSource.match(/<LiveDemoFrame\b/gu)).toHaveLength(1);
+    expect(stage).toContain("<LiveDemoFrame");
     expect(stage).toContain("id={PRODUCT_DEMO_ANCHOR}");
-    expect(stage).toContain('sandbox="allow-scripts allow-same-origin allow-popups allow-forms"');
     expect(stage).toContain("agentChat=closed");
     expect(stage).toContain('window.addEventListener("hashchange", openFromHash)');
     expect(proof).not.toMatch(/tone=/u);
     expect(proof.match(/<HomepageViewportVideo\b/gu)).toHaveLength(1);
     expect(proof).not.toMatch(/<iframe\b/u);
     expect(viewportVideo.match(/<video\b/gu)).toHaveLength(1);
-    expect(hero).not.toMatch(/<iframe\b/u);
   });
 
   it("frames every product capture in one window language on a lit panel", () => {
@@ -303,8 +302,7 @@ describe("homepage visual-system adoption", () => {
     const productWindow = readFileSync(join(REPO_ROOT, "components", "marketing", "product-window.tsx"), "utf8");
 
     expect(stage).toContain("<ProductWindow");
-    expect(stage).toContain("LIVE_REVEAL_DELAY_MS = 500");
-    expect(stage).toContain("onLoad={() => revealLive(index)}");
+    expect(stage).toContain("onReady={() => revealLive(index)}");
     expect(stage).toContain("live && liveMounted.has(index)");
     expect(productWindow).not.toContain("data-homepage-window-chrome");
     expect(stage).toContain("LIVE_VIEWPORT = { maxWidth: 1440, minScale: 0.8, minWidth: 1120, ratio: 1.6 }");

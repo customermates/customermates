@@ -34,10 +34,10 @@ vi.mock("framer-motion", () => {
 });
 import {
   HomepageProductStage,
-  LIVE_REVEAL_DELAY_MS,
   PRODUCT_STAGE_INTERVAL_MS,
 } from "@/app/[locale]/(static)/components/homepage-product-stage";
 import { DEMO_RECORD_LIST_PATHS, DEMO_RECORD_TYPE_IDS } from "@/components/marketing/product-demo";
+import { DEMO_READY_MESSAGE } from "@/core/marketing/demo-ready-message";
 
 const tabs: HomepageStageTab[] = [
   { alt: "Inbox, using demo data", capture: "homepage-inbox", caption: "Inbox caption", label: "Inbox" },
@@ -276,11 +276,10 @@ function activeIframe(host: HTMLElement) {
   return host.querySelector<HTMLIFrameElement>('iframe[data-homepage-stage-iframe="active"]');
 }
 
-function loadAndReveal(iframe: HTMLIFrameElement | null) {
+function announceReady(iframe: HTMLIFrameElement | null) {
   act(() => {
-    iframe?.dispatchEvent(new Event("load"));
+    window.dispatchEvent(new MessageEvent("message", { data: DEMO_READY_MESSAGE, source: iframe?.contentWindow }));
   });
-  advance(LIVE_REVEAL_DELAY_MS);
 }
 
 function frame(host: HTMLElement) {
@@ -318,6 +317,13 @@ it("keeps the static captures and never contacts the hosted demo on a self-hoste
 
 it("shows every tab as its own live iframe, keeps rotating and preloads the next area", () => {
   vi.useFakeTimers();
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      disconnect() {}
+      observe() {}
+    },
+  );
   stubWideViewport(true);
   const host = render();
 
@@ -330,7 +336,7 @@ it("shows every tab as its own live iframe, keeps rotating and preloads the next
     inbox?.dispatchEvent(new Event("load"));
   });
   expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("loading");
-  advance(LIVE_REVEAL_DELAY_MS);
+  announceReady(inbox);
   expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("ready");
   expect(progress(host)).toBe("running");
   expect(host.querySelectorAll("iframe")).toHaveLength(2);
@@ -338,7 +344,7 @@ it("shows every tab as its own live iframe, keeps rotating and preloads the next
     `https://demo.example/en/w/small-business${DEMO_RECORD_LIST_PATHS.contacts}?agentChat=closed`,
   );
 
-  advance(PRODUCT_STAGE_INTERVAL_MS - LIVE_REVEAL_DELAY_MS);
+  advance(PRODUCT_STAGE_INTERVAL_MS);
   expect(selectedLabel(host)).toContain("Customers");
   expect(activeIframe(host)?.getAttribute("src")).toBe(
     `https://demo.example/en/w/small-business${DEMO_RECORD_LIST_PATHS.contacts}?agentChat=closed`,
@@ -355,7 +361,7 @@ it("keeps rotating when a live iframe takes focus by itself, and stops when a vi
 
   if (!stage) throw new Error("stage missing");
 
-  loadAndReveal(activeIframe(host));
+  announceReady(activeIframe(host));
   act(() => {
     activeIframe(host)?.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
   });
@@ -380,14 +386,14 @@ it("stops rotating on the live area a visitor picks", () => {
   stubWideViewport(true);
   const host = render();
 
-  loadAndReveal(activeIframe(host));
+  announceReady(activeIframe(host));
   act(() => tabButtons(host)[2].click());
   expect(activeIframe(host)?.getAttribute("src")).toBe(
     `https://demo.example/en/w/small-business${DEMO_RECORD_LIST_PATHS.deals}?agentChat=closed`,
   );
   expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("loading");
   expect(progress(host)).toBe("static");
-  loadAndReveal(activeIframe(host));
+  announceReady(activeIframe(host));
   expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("ready");
   advance(PRODUCT_STAGE_INTERVAL_MS * 3);
   expect(selectedLabel(host)).toContain("Pipeline");
@@ -510,14 +516,14 @@ it("opens the live data model focused on the deals list", () => {
     },
   ]);
 
-  loadAndReveal(activeIframe(host));
+  announceReady(activeIframe(host));
   act(() => tabButtons(host)[5]?.click());
 
   expect(selectedLabel(host)).toContain("Data model");
   expect(activeIframe(host)?.getAttribute("src")).toBe(
     `https://demo.example/en/w/small-business/configure?focus=list:${DEMO_RECORD_TYPE_IDS.deals}&agentChat=closed`,
   );
-  loadAndReveal(activeIframe(host));
+  announceReady(activeIframe(host));
   expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("ready");
 });
 
@@ -561,7 +567,7 @@ it("shows solution posters full width and opens each solution tab in its own wor
     "https://demo.example/en/w/consultants/calendar?agentChat=closed",
   );
   act(() => tabButtons(host)[1].click());
-  loadAndReveal(host.querySelectorAll<HTMLIFrameElement>("iframe")[1] ?? null);
+  announceReady(host.querySelectorAll<HTMLIFrameElement>("iframe")[1] ?? null);
   expect(activeIframe(host)?.getAttribute("src")).toBe(
     "https://demo.example/en/w/consultants/records/a?view=b&agentChat=closed",
   );

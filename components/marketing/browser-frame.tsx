@@ -7,9 +7,9 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { cn } from "@/core/utils/cn";
 import { useIsWiderThan } from "@/hooks/use-media-query";
 
+import { LiveDemoFrame } from "./live-demo-frame";
 import { ProductWindow } from "./product-window";
 
 type Props = {
@@ -24,15 +24,12 @@ const DESKTOP_VIEWPORT = { height: 900, width: 1440 } as const;
 
 const FALLBACK_DELAY_MS = 12_000;
 
-export const BROWSER_FRAME_REVEAL_DELAY_MS = 500;
-
 export function BrowserFrame({ children, embed, fallbackMessage, src, title }: Props) {
   const t = useTranslations();
   const frameRef = useRef<HTMLDivElement | null>(null);
-  const revealTimer = useRef(0);
   const live = useIsWiderThan("lg") && embed;
   const [inView, setInView] = useState(false);
-  const [loaded, setLoaded] = useState(false);
+  const [ready, setReady] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
   const [scale, setScale] = useState(1);
 
@@ -50,9 +47,8 @@ export function BrowserFrame({ children, embed, fallbackMessage, src, title }: P
 
     return () => {
       observer.disconnect();
-      window.clearTimeout(revealTimer.current);
       setInView(false);
-      setLoaded(false);
+      setReady(false);
       setTimedOut(false);
     };
   }, [live]);
@@ -68,19 +64,16 @@ export function BrowserFrame({ children, embed, fallbackMessage, src, title }: P
   }, []);
 
   useEffect(() => {
-    if (!inView || loaded) return;
+    if (!inView || ready) return;
 
     const timeout = window.setTimeout(() => setTimedOut(true), FALLBACK_DELAY_MS);
 
     return () => window.clearTimeout(timeout);
-  }, [inView, loaded]);
+  }, [inView, ready]);
 
   function reveal() {
-    window.clearTimeout(revealTimer.current);
-    revealTimer.current = window.setTimeout(() => {
-      setLoaded(true);
-      setTimedOut(false);
-    }, BROWSER_FRAME_REVEAL_DELAY_MS);
+    setReady(true);
+    setTimedOut(false);
   }
 
   return (
@@ -91,7 +84,7 @@ export function BrowserFrame({ children, embed, fallbackMessage, src, title }: P
     >
       <ProductWindow phoneShaped>
         <div ref={frameRef} className="relative">
-          <div data-browser-frame-poster aria-hidden={loaded || undefined}>
+          <div data-browser-frame-poster aria-hidden={ready || undefined}>
             {children}
           </div>
 
@@ -116,17 +109,13 @@ export function BrowserFrame({ children, embed, fallbackMessage, src, title }: P
           ) : null}
 
           {live && inView ? (
-            <iframe
-              className={cn(
-                "absolute top-0 left-0 origin-top-left border-0 bg-sidebar transition-opacity duration-500 ease-out motion-reduce:transition-none",
-                loaded ? "opacity-100" : "pointer-events-none opacity-0",
-              )}
-              referrerPolicy="strict-origin-when-cross-origin"
-              sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+            <LiveDemoFrame
+              ready={ready}
+              shown={ready}
               src={src}
               style={{ ...DESKTOP_VIEWPORT, transform: `scale(${scale})` }}
               title={title}
-              onLoad={reveal}
+              onReady={reveal}
             />
           ) : null}
         </div>

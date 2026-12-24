@@ -203,6 +203,7 @@ describe("seeded public product demo", () => {
   it("keeps disclosure, accessibility and sandboxing in the shared component", () => {
     const demo = read("components/marketing/product-demo.tsx");
     const frame = read("components/marketing/browser-frame.tsx");
+    const liveFrame = read("components/marketing/live-demo-frame.tsx");
     const proxy = read("proxy.ts");
     const navigationSwitch = read("app/components/navigation/navigation-switch.tsx");
 
@@ -224,12 +225,12 @@ describe("seeded public product demo", () => {
 
     expect(frame).toContain("<ProductWindow");
     expect(frame).toContain("DESKTOP_VIEWPORT = { height: 900, width: 1440 }");
-    expect(frame).toContain("BROWSER_FRAME_REVEAL_DELAY_MS = 500");
+    expect(frame).toContain("<LiveDemoFrame");
     expect(frame).not.toContain("BrowserFrame.live");
     expect(frame).toContain("IntersectionObserver");
-    expect(frame).toContain('sandbox="allow-scripts allow-same-origin allow-popups allow-forms"');
-    expect(frame).toContain('referrerPolicy="strict-origin-when-cross-origin"');
     expect(frame).toContain('target="_blank"');
+    expect(liveFrame).toContain('sandbox="allow-scripts allow-same-origin allow-popups allow-forms"');
+    expect(liveFrame).toContain('referrerPolicy="strict-origin-when-cross-origin"');
     expect(proxy).toContain(
       'if (env.APP_MODE !== "demo" && isAuthenticated && preferredLocale && preferredLocale !== currentLocale)',
     );
