@@ -1,6 +1,6 @@
 # Spreadsheet import fixtures
 
-Each file holds the same two German contacts, unless noted. The files test that the list import and the workspace setup read what people really upload.
+Each file holds the same two German contacts, unless noted. The files test that the list import reads what people really upload.
 
 | File | Written by |
 | --- | --- |

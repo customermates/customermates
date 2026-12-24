@@ -4,16 +4,10 @@ import { RecordRefSchema } from "@/features/records/record-model.schema";
 
 import { DEFAULT_LOCALE, FORMATTING_LOCALES, formattingTagFor, type FormattingLocale } from "@/i18n/locale-registry";
 
-export const SPREADSHEET_MAX_FILE_BYTES = 5 * 1024 * 1024;
-export const SPREADSHEET_MAX_UNPACKED_BYTES = 50 * 1024 * 1024;
-export const SPREADSHEET_MAX_ROWS = 2_000;
-export const SPREADSHEET_MAX_COLUMNS = 100;
-export const SPREADSHEET_MAX_CELL_LENGTH = 10_000;
-export const SPREADSHEET_MAX_HEADER_LENGTH = 200;
-export const SPREADSHEET_MAX_SHEETS = 50;
-export const SPREADSHEET_SAMPLE_ROWS = 10;
-export const SPREADSHEET_SAMPLE_CELL_LENGTH = 200;
-export const SPREADSHEET_MAX_DISTINCT_VALUES = 20;
+const SPREADSHEET_MAX_ROWS = 2_000;
+const SPREADSHEET_MAX_COLUMNS = 100;
+const SPREADSHEET_MAX_CELL_LENGTH = 10_000;
+const SPREADSHEET_MAX_HEADER_LENGTH = 200;
 export const SPREADSHEET_MAX_ROW_ERRORS = 500;
 
 const SpreadsheetLocaleSchema = z.enum([...FORMATTING_LOCALES] as [FormattingLocale, ...FormattingLocale[]]);
@@ -43,63 +37,6 @@ export const SpreadsheetTableSchema = z
   })
   .strict();
 export type SpreadsheetTable = z.infer<typeof SpreadsheetTableSchema>;
-
-export const SpreadsheetReadFailureCodeSchema = z.enum([
-  "fileTooLarge",
-  "unsupportedFormat",
-  "macroWorkbook",
-  "unreadableFile",
-  "sheetNotFound",
-  "noHeader",
-  "tooManyRows",
-  "tooManyColumns",
-  "cellTooLong",
-]);
-export type SpreadsheetReadFailureCode = z.infer<typeof SpreadsheetReadFailureCodeSchema>;
-
-export type SpreadsheetReadResult =
-  | {
-      ok: true;
-      format: "csv" | "xlsx" | "xls";
-      sheetNames: string[];
-      table: SpreadsheetTable;
-      formulaCellsWithoutValue: number;
-    }
-  | { ok: false; code: SpreadsheetReadFailureCode };
-
-export const SpreadsheetInferredTypeSchema = z.enum([
-  "text",
-  "number",
-  "currency",
-  "boolean",
-  "date",
-  "dateTime",
-  "select",
-  "email",
-  "phone",
-  "url",
-]);
-export type SpreadsheetInferredType = z.infer<typeof SpreadsheetInferredTypeSchema>;
-
-export type SpreadsheetColumnProfile = {
-  column: string;
-  inferredType: SpreadsheetInferredType | null;
-  filled: number;
-  fillRate: number;
-  distinctCount: number;
-  distinctValues: Array<{ value: string; count: number }> | null;
-  maxLength: number;
-  dateOrder: SpreadsheetDateOrder | null;
-  currencies: string[];
-  multipleValues: boolean;
-};
-
-export type SpreadsheetPreview = {
-  sheetName: string;
-  headers: string[];
-  rowCount: number;
-  sample: Array<{ rowNumber: number; cells: Array<string | null> }>;
-};
 
 export const SpreadsheetDateOrderSchema = z.enum(["dmy", "mdy", "ymd"]);
 export type SpreadsheetDateOrder = z.infer<typeof SpreadsheetDateOrderSchema>;
