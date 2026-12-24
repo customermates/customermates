@@ -22,6 +22,7 @@ import {
   confirmWorkspaceSetupAction,
   getWorkspaceSetupStatusAction,
   planWorkspaceSetupAction,
+  recordWorkspaceSetupQuestionAction,
   retryWorkspaceSetupPhaseAction,
   saveWorkspaceSetupAnswersAction,
   startWorkspaceSetupAction,
@@ -190,6 +191,11 @@ export class WorkspaceSetupStore {
     this.missingShown = false;
     this.questionIndex = this.questionNumber - 2;
     return true;
+  };
+
+  recordQuestion = async () => {
+    if (!this.setup || this.adjusting) return;
+    await recordWorkspaceSetupQuestionAction({ setupId: this.setup.id, question: this.currentQuestion.id });
   };
 
   get canChangeAnswers(): boolean {

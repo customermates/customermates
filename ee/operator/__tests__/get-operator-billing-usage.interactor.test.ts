@@ -105,9 +105,13 @@ function measurement(overrides: Partial<WorkspaceMeasurementRow> = {}): Workspac
     funnelAgentConnectedAt: null,
     funnelChannelConnectedAt: null,
     wizardCompletedAt: null,
+    setupStepCompletedAt: null,
+    savedWizardStep: null,
+    setup: null,
     firstConnectedAccountAt: null,
     firstModelChangeAt: null,
     firstRecordCreatedAt: null,
+    lastRecordCreatedAt: null,
     changeInSecondWeekAt: null,
     ...overrides,
   };
@@ -120,12 +124,16 @@ function interactor(
   ),
   recordReadUnscoped = vi.fn((_read: OperatorReadEvent) => Promise.resolve()),
 ) {
+  const countAccountsWithoutWorkspaceUnscoped = vi.fn((_window: { from: Date; before: Date }) =>
+    Promise.resolve({ total: 4, confirmed: 3 }),
+  );
   return {
     read: readBillingUsageLedgerUnscoped,
     readMeasurements: readWorkspaceMeasurementsUnscoped,
+    countAccounts: countAccountsWithoutWorkspaceUnscoped,
     recordRead: recordReadUnscoped,
     interactor: new GetOperatorBillingUsageInteractor(
-      { readBillingUsageLedgerUnscoped, readWorkspaceMeasurementsUnscoped },
+      { readBillingUsageLedgerUnscoped, readWorkspaceMeasurementsUnscoped, countAccountsWithoutWorkspaceUnscoped },
       { recordReadUnscoped },
     ),
   };
@@ -256,12 +264,53 @@ describe("GetOperatorBillingUsageInteractor", () => {
     });
   });
 
+  it("follows the workspaces opened in the month up to today and leaves out the older ones", async () => {
+    const { interactor: subject, countAccounts } = interactor(
+      undefined,
+      vi.fn(() =>
+        Promise.resolve(
+          new Map([
+            [
+              LIVE,
+              measurement({
+                setup: {
+                  status: "interview",
+                  interview: { reachedQuestion: "purpose", followUps: "idle", plan: "idle" },
+                  finishedAt: null,
+                },
+              }),
+            ],
+          ]),
+        ),
+      ),
+    );
+
+    const opened = await subject.invoke({ month: "2026-01" });
+    const later = await subject.invoke({ month: "2026-09" });
+
+    if (!opened.ok || !later.ok) throw new Error("expected usage");
+    expect(countAccounts.mock.calls[0]).toEqual([
+      { from: new Date("2026-01-01T00:00:00.000Z"), before: new Date("2026-02-01T00:00:00.000Z") },
+    ]);
+    expect(opened.data.firstSteps).toMatchObject({
+      accountsWithoutWorkspace: { total: 4, confirmed: 3 },
+      workspacesOpened: 3,
+      deletedSince: 2,
+    });
+    expect(opened.data.firstSteps.standing.filter(({ workspaces }) => workspaces > 0)).toEqual([
+      { step: "purpose", workspaces: 1 },
+    ]);
+    expect(later.data.firstSteps).toMatchObject({ workspacesOpened: 0, deletedSince: 0 });
+  });
+
   it("returns per-user detail for one workspace, even a deleted one", async () => {
-    const { interactor: subject } = interactor();
+    const { interactor: subject, countAccounts } = interactor();
 
     const result = await subject.invoke({ month: "2026-09", companyId: DELETED_IN_MONTH });
 
     if (!result.ok) throw new Error("expected usage");
+    expect(result.data.firstSteps.accountsWithoutWorkspace).toBeNull();
+    expect(countAccounts).not.toHaveBeenCalled();
     expect(result.data.workspaces).toHaveLength(1);
     expect(result.data.workspaces[0].seats.users?.[0]).toMatchObject({
       email: "ada@a.example.invalid",

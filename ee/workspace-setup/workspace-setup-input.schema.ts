@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import { TEMPLATE_SLUGS } from "@/core/templates/template-slugs";
 import { SetupAnswerValueSchema } from "@/features/workspace-setup/setup-answers.schema";
-import { SETUP_PART_IDS } from "@/features/workspace-setup/setup-interview";
+import { SETUP_PART_IDS, SETUP_QUESTION_IDS } from "@/features/workspace-setup/setup-interview";
 import { APP_LOCALES } from "@/i18n/locale-registry";
 
 import { SETUP_FOLLOW_UP_IDS, WORKSPACE_SETUP_PHASES } from "./workspace-setup.schema";
@@ -28,6 +28,11 @@ export const SaveWorkspaceSetupAnswersSchema = z
   })
   .strict();
 export type SaveWorkspaceSetupAnswersData = Data<typeof SaveWorkspaceSetupAnswersSchema>;
+
+export const RecordWorkspaceSetupQuestionSchema = z
+  .object({ setupId: z.uuid(), question: z.enum(SETUP_QUESTION_IDS) })
+  .strict();
+export type RecordWorkspaceSetupQuestionData = Data<typeof RecordWorkspaceSetupQuestionSchema>;
 
 export const WorkspaceSetupIdSchema = z.object({ setupId: z.uuid() }).strict();
 export type WorkspaceSetupIdData = Data<typeof WorkspaceSetupIdSchema>;
