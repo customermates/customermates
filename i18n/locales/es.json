@@ -316,7 +316,7 @@
         "records": {
           "analyze": {
             "done": "Análisis de {resource} completado",
-            "error": "No se pudo analizar {resource}",
+            "error": "No se pudieron analizar {resource}",
             "running": "Analizando {resource}"
           },
           "create": {
@@ -341,7 +341,7 @@
           },
           "read": {
             "done": "Revisión de {resource} completada",
-            "error": "No se pudo revisar {resource}",
+            "error": "No se pudieron revisar {resource}",
             "running": "Consultando {resource}"
           },
           "update": {
@@ -3886,10 +3886,10 @@
       "people": "Personas",
       "title": "Ajustes de la conversación",
       "tooltip": "Gestionar la visibilidad y las personas",
-      "visibilityHint": "Las conversaciones privadas solo las ves tú. «Compartir con tu equipo» hace visible para todos únicamente esta conversación.",
+      "visibilityHint": "Las conversaciones privadas solo las ves tú. Al compartir, solo esta conversación pasa a ser visible para todo tu equipo.",
       "visibilityTitle": "Compartir con tu equipo"
     },
-    "shareToCrmActive": "Compartida con tu equipo, visible para todos",
+    "shareToCrmActive": "Compartida, visible para todo tu equipo",
     "shareToCrmPermissionDenied": "Tu permiso de la bandeja de entrada ha cambiado. Ya no puedes cambiar la visibilidad de esta conversación.",
     "shareToCrmPrivate": "Conversación privada",
     "shareToCrmPrivateToast": "La conversación ahora es privada",
