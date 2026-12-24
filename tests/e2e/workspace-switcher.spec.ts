@@ -11,6 +11,7 @@ import { expectNotFoundDocuments } from "./browser-diagnostics";
 import { collectPageErrors, desktopOnly, expect, test } from "./fixtures";
 import { openSidebar } from "./sidebar";
 import { invokesServerAction, serverActionIds } from "./server-actions";
+import { holdLateScripts, leaveOnASlowLine } from "./slow-line";
 import { addBrowserWorkspace } from "./workspace";
 import {
   activeWorkspaceOf,
@@ -79,6 +80,27 @@ test("the switcher lists the login's workspaces and a switch shows only the chos
   await expectCurrentWorkspace(page, "Browser workspace");
   await page.goto(firstList);
   await expect(recordItem(page, "Hansen Logistik")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("switching on a slow line, with scripts still on their way, keeps the page until the other workspace is there", async ({
+  page,
+  database,
+  workspace,
+}) => {
+  const errors = collectPageErrors(page);
+  const second = await addBrowserWorkspace(database, workspace, "Bergmann Steuern");
+  const dashboard = appPath(workspace.slug, "/dashboard");
+  const heldScripts = await holdLateScripts(page, dashboard);
+  await page.goto(dashboard, { waitUntil: "domcontentloaded" });
+  await openSidebar(page);
+  await expect.poll(() => heldScripts.length).toBeGreaterThan(0);
+  const expectOldPageStayed = await leaveOnASlowLine(page);
+  await page.locator("#nav-workspace-menu").click();
+  await switcherWorkspaces(page.getByRole("menu")).filter({ hasText: "Bergmann Steuern" }).click();
+  await expect(page).toHaveURL(appUrlPattern(second.slug, "/dashboard$"));
+  await expectOldPageStayed();
+  await expectCurrentWorkspace(page, "Bergmann Steuern");
   expect(errors).toEqual([]);
 });
 

@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto";
 
 import { test, expect } from "./fixtures";
-import { companyPath } from "./app-paths";
+import { companyPath, companyUrlPattern } from "./app-paths";
+import { holdLateScripts, leaveOnASlowLine } from "./slow-line";
 
 test("a browser rejection reaches the error endpoint scrubbed and without client-supplied tenant", async ({
   page,
@@ -21,4 +22,18 @@ test("a browser rejection reaches the error endpoint scrubbed and without client
   expect(outgoing.message).toContain(marker);
   expect(outgoing.message).not.toContain(secret);
   expect(outgoing).not.toHaveProperty("tenant");
+});
+
+test("another address on a slow line, with scripts still on their way, shows no error page in between", async ({
+  page,
+  companyId,
+}) => {
+  const dashboard = companyPath(companyId, "/dashboard");
+  const heldScripts = await holdLateScripts(page, dashboard);
+  await page.goto(dashboard, { waitUntil: "domcontentloaded" });
+  await expect.poll(() => heldScripts.length).toBeGreaterThan(0);
+  const expectOldPageStayed = await leaveOnASlowLine(page);
+  await page.evaluate((address) => window.location.assign(address), companyPath(companyId, "/settings/profile"));
+  await expect(page).toHaveURL(companyUrlPattern(companyId, "/settings/profile$"));
+  await expectOldPageStayed();
 });
