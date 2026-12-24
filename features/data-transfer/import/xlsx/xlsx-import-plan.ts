@@ -67,7 +67,7 @@ export type XlsxLookups = {
   relations: Map<string, XlsxRecordIndex | null>;
 };
 
-type XlsxExisting = { records: RecordDto[]; complete?: boolean };
+export type XlsxExisting = { records: RecordDto[]; complete?: boolean };
 
 type XlsxPlannedRow = {
   sheetRow: number;

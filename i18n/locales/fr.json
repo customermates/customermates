@@ -3207,6 +3207,7 @@
       "failed": "{count, plural, one {# ligne en échec} other {# lignes en échec}}",
       "fields": "Champs",
       "fileHint": "Choisissez un classeur Excel (.xlsx), un fichier CSV ou un export JSON Customermates pour cette liste.",
+      "foreignRecordIds": "Aucune fiche que vous voyez dans cette liste ne porte l’un des ID de fiche du fichier. Cette colonne n’est donc pas utilisée.",
       "importing": "{processed} lignes traitées sur {total}",
       "importProgress": "Lignes traitées",
       "issues": {

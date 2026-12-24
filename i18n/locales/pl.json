@@ -3207,6 +3207,7 @@
       "failed": "{count, plural, one {# wiersz z błędem} few {# wiersze z błędem} many {# wierszy z błędem} other {# wiersza z błędem}}",
       "fields": "Pola",
       "fileHint": "Wybierz skoroszyt Excela (.xlsx), plik CSV lub eksport JSON z Customermates dla tej listy.",
+      "foreignRecordIds": "Żaden rekord widoczny dla ciebie na tej liście nie ma ID rekordu z pliku, dlatego ta kolumna nie jest używana.",
       "importing": "Przetworzono {processed} z {total} wierszy",
       "importProgress": "Przetworzone wiersze",
       "issues": {

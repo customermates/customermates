@@ -316,7 +316,7 @@ describeRoundTrip("XLSX export and import round trip", () => {
     await store.advance(String);
     expect(store.previewRows.flatMap((row) => row.issues)).toEqual([]);
     await store.advance(String);
-    store.setMode("update");
+    await store.setMode("update");
     expect(store.matchKey).toBe("recordId");
     await store.advance((issue) => `${issue.code}:${issue.value ?? ""}`);
     expect(store.summary).toEqual({ created: 0, updated: 1, skipped: 0, failed: [], warned: [] });

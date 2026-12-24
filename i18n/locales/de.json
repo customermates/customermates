@@ -3207,6 +3207,7 @@
       "failed": "{count, plural, one {# Zeile fehlgeschlagen} other {# Zeilen fehlgeschlagen}}",
       "fields": "Felder",
       "fileHint": "Wähle eine Excel-Arbeitsmappe (.xlsx), eine CSV-Datei oder einen Customermates-JSON-Export für diese Liste.",
+      "foreignRecordIds": "Kein Datensatz, den du in dieser Liste siehst, hat eine der Datensatz-IDs aus der Datei. Die Spalte wird deshalb nicht verwendet.",
       "importing": "{processed} von {total} Zeilen verarbeitet",
       "importProgress": "Verarbeitete Zeilen",
       "issues": {

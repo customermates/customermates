@@ -3207,6 +3207,7 @@
       "failed": "{count, plural, one {# row failed} other {# rows failed}}",
       "fields": "Fields",
       "fileHint": "Choose an Excel workbook (.xlsx), a CSV file or a Customermates JSON export for this list.",
+      "foreignRecordIds": "No record you can see in this list has one of the record IDs in the file, so that column is not used.",
       "importing": "{processed} of {total} rows processed",
       "importProgress": "Rows processed",
       "issues": {

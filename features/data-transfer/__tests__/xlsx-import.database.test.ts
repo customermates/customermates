@@ -161,7 +161,7 @@ async function runWizard(
   await store.advance(String);
   await store.advance(String);
   await store.advance(String);
-  store.setMode(mode);
+  await store.setMode(mode);
   await store.advance((issue) => `${issue.code}:${issue.value ?? ""}`);
   return store.summary;
 }

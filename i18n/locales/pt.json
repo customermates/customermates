@@ -3207,6 +3207,7 @@
       "failed": "{count, plural, one {# linha com falha} other {# linhas com falha}}",
       "fields": "Campos",
       "fileHint": "Escolha uma pasta de trabalho do Excel (.xlsx), um arquivo CSV ou uma exportação JSON do Customermates para esta lista.",
+      "foreignRecordIds": "Nenhum registro que você vê nesta lista tem um dos IDs de registro do arquivo, então essa coluna não é usada.",
       "importing": "{processed} de {total} linhas processadas",
       "importProgress": "Linhas processadas",
       "issues": {

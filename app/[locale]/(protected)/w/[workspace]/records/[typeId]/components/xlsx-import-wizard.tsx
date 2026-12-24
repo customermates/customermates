@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { WizardProgress } from "@/components/shared/wizard-progress";
+import { runUserAction } from "@/core/errors/report-application-error";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { XLSX_SKIP_KEY } from "@/features/data-transfer/import/xlsx/xlsx-mapping";
 import { xlsxCellText } from "@/features/data-transfer/import/xlsx/xlsx-workbook";
@@ -240,10 +241,15 @@ export const XlsxImportWizard = observer(function XlsxImportWizard({ store }: { 
             ]}
             label={t("DataTransfer.recordImport.mode")}
             value={store.mode}
-            onValueChange={(mode) => store.setMode(mode)}
+            onValueChange={(mode) => runUserAction(() => store.setMode(mode))}
           />
 
+          {store.mode === "update" && store.foreignRecordIds && (
+            <p className="text-sm text-muted-foreground">{t("DataTransfer.xlsxImport.foreignRecordIds")}</p>
+          )}
+
           {store.mode === "update" &&
+            !store.loading &&
             (store.matchChoices.length ? (
               <div className="space-y-1.5">
                 <p className="text-sm font-medium" id="xlsx-import-match-label">

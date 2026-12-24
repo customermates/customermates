@@ -10,6 +10,7 @@ import type { RecordQuery, RecordWriteWarning } from "@/features/records/record-
 import type { RecordQueryResult } from "@/features/records/record-query-result.schema";
 import type { XlsxTargetLabels, XlsxTargetOption } from "@/features/data-transfer/import/xlsx/xlsx-mapping";
 import type {
+  XlsxExisting,
   XlsxImportMode,
   XlsxImportPort,
   XlsxImportSummary,
@@ -100,6 +101,7 @@ export class XlsxImportWizardStore {
   running = false;
   summary: XlsxImportSummary | null = null;
   failure: "lookup" | null = null;
+  private existing: XlsxExisting | null = null;
   private generation = 0;
 
   constructor(
@@ -110,7 +112,7 @@ export class XlsxImportWizardStore {
     private locale: SpreadsheetLocale,
     private region: string | null = null,
   ) {
-    makeObservable<XlsxImportWizardStore, "model">(this, {
+    makeObservable<XlsxImportWizardStore, "model" | "existing">(this, {
       step: observable,
       fileName: observable,
       workbook: observable.ref,
@@ -127,12 +129,14 @@ export class XlsxImportWizardStore {
       summary: observable.ref,
       failure: observable,
       model: observable.ref,
+      existing: observable.ref,
       sheet: computed,
       options: computed,
       duplicates: computed,
       previewRows: computed,
       missingFields: computed,
       leftOutColumns: computed,
+      foreignRecordIds: computed,
       matchChoices: computed,
       stepNumber: computed,
       canAdvance: computed,
@@ -140,7 +144,6 @@ export class XlsxImportWizardStore {
       setModel: action,
       selectSheet: action,
       setTarget: action,
-      setMode: action,
       setMatchKey: action,
       back: action,
     });
@@ -225,11 +228,18 @@ export class XlsxImportWizardStore {
     };
   }
 
+  get foreignRecordIds(): boolean {
+    const column = this.mapping.indexOf(XLSX_RECORD_ID_KEY);
+    if (!this.sheet || column < 0 || !this.existing?.complete) return false;
+    const known = new Set(this.existing.records.map((record) => record.ref.recordId));
+    return !this.sheet.rows.some((row) => known.has(xlsxCellText(row.cells[column] ?? null).toLowerCase()));
+  }
+
   get matchChoices(): XlsxTargetOption[] {
     const fields = new Map(this.model.fields.map((field) => [field.id, field]));
     return this.options.filter((option) => {
       if (xlsxTargetColumn(this.mapping, option.key) < 0) return false;
-      if (option.target.kind === "recordId") return true;
+      if (option.target.kind === "recordId") return !this.foreignRecordIds;
       if (option.target.kind !== "field") return false;
       const field = fields.get(option.target.fieldId);
       return Boolean(field && !field.multiple && ["text", "url", "number"].includes(field.valueType));
@@ -263,6 +273,7 @@ export class XlsxImportWizardStore {
     this.mapping = [];
     this.problem = null;
     this.lookups = null;
+    this.existing = null;
     this.loading = false;
     this.mode = "create";
     this.matchKey = null;
@@ -308,6 +319,7 @@ export class XlsxImportWizardStore {
     this.sheetIndex = index;
     this.mapping = autoMapXlsxColumns(sheet.headers, this.options, sheet.rows);
     this.lookups = null;
+    this.existing = null;
   }
 
   setTarget(column: number, key: string) {
@@ -316,12 +328,33 @@ export class XlsxImportWizardStore {
     const next = this.sheet ? joinXlsxNameColumns(this.sheet.headers, this.options, this.sheet.rows, chosen) : chosen;
     this.mapping = next;
     this.lookups = null;
+    this.existing = null;
     if (this.matchKey && xlsxTargetColumn(next, this.matchKey) < 0) this.matchKey = null;
   }
 
-  setMode(mode: XlsxImportMode) {
-    this.mode = mode;
-    if (mode === "update" && !this.matchKey) this.matchKey = this.defaultMatchKey();
+  async setMode(mode: XlsxImportMode) {
+    runInAction(() => (this.mode = mode));
+    if (mode === "update") await this.prepareMatch();
+  }
+
+  private async prepareMatch() {
+    if (this.mapping.includes(XLSX_RECORD_ID_KEY) && !this.existing) {
+      if (this.loading) return;
+      const generation = this.generation;
+      runInAction(() => (this.loading = true));
+      const existing = await this.loadRecords(this.typeId).catch((error: unknown) => {
+        if (!notifyIfWorkspaceChanged(error)) captureApplicationError(error);
+        return null;
+      });
+      if (generation !== this.generation) return;
+      runInAction(() => {
+        this.existing = existing;
+        this.loading = false;
+      });
+    }
+    runInAction(() => {
+      if (!this.matchChoices.some((choice) => choice.key === this.matchKey)) this.matchKey = this.defaultMatchKey();
+    });
   }
 
   setMatchKey(key: string) {
@@ -359,13 +392,11 @@ export class XlsxImportWizardStore {
       return;
     }
     if (this.step === "preview") {
-      runInAction(() => {
-        this.step = "mode";
-        if (this.mode === "update" && !this.matchKey) this.matchKey = this.defaultMatchKey();
-      });
+      runInAction(() => (this.step = "mode"));
+      if (this.mode === "update") await this.prepareMatch();
       return;
     }
-    if (this.step === "mode") await this.run(describeIssue, describeWarning);
+    if (this.step === "mode" && !hasWorkspaceChanged()) await this.run(describeIssue, describeWarning);
   }
 
   private defaultMatchKey() {
@@ -408,7 +439,7 @@ export class XlsxImportWizardStore {
     }
   }
 
-  private async loadRecords(typeId: string): Promise<{ records: RecordDto[]; complete: boolean } | null> {
+  private async loadRecords(typeId: string): Promise<XlsxExisting | null> {
     const records: RecordDto[] = [];
     for (let page = 1; page <= QUERY_PAGE_LIMIT; page += 1) {
       const result = await this.ports.queryRecords({
@@ -462,7 +493,7 @@ export class XlsxImportWizardStore {
       this.failure = null;
     });
     try {
-      const existing = this.mode === "update" ? await this.loadRecords(this.typeId) : null;
+      const existing = this.mode === "update" ? (this.existing ?? (await this.loadRecords(this.typeId))) : null;
       if (generation !== this.generation) return;
       if (this.mode === "update" && !existing) {
         if (!hasWorkspaceChanged()) runInAction(() => (this.failure = "lookup"));

@@ -3207,6 +3207,7 @@
       "failed": "{count, plural, one {# rij mislukt} other {# rijen mislukt}}",
       "fields": "Velden",
       "fileHint": "Kies een Excel-werkmap (.xlsx), een CSV-bestand of een Customermates-JSON-export voor deze lijst.",
+      "foreignRecordIds": "Geen enkel record dat je in deze lijst ziet, heeft een van de record-ID's uit het bestand. Die kolom wordt daarom niet gebruikt.",
       "importing": "{processed} van {total} rijen verwerkt",
       "importProgress": "Verwerkte rijen",
       "issues": {

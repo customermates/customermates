@@ -3207,6 +3207,7 @@
       "failed": "{count, plural, one {# riga non riuscita} other {# righe non riuscite}}",
       "fields": "Campi",
       "fileHint": "Scegli una cartella di lavoro Excel (.xlsx), un file CSV o un'esportazione JSON di Customermates per questo elenco.",
+      "foreignRecordIds": "Nessun record che puoi vedere in questo elenco ha uno degli ID record del file, quindi quella colonna non viene usata.",
       "importing": "{processed} di {total} righe elaborate",
       "importProgress": "Righe elaborate",
       "issues": {

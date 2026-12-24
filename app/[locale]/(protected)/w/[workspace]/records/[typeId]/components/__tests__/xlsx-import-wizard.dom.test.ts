@@ -1,4 +1,5 @@
 import type { Root } from "react-dom/client";
+import type { ImportRecordsInput } from "@/features/data-transfer/record-transfer.schema";
 import type { AppLocale } from "@/i18n/locale-registry";
 import type { XlsxWizardPorts } from "../xlsx-import-wizard.store";
 
@@ -115,15 +116,19 @@ describe("spreadsheet import preview", () => {
   });
 });
 
-describe("spreadsheet import columns", () => {
-  async function mapColumns(header: string, row: string) {
-    const store = new XlsxImportWizardStore(contactModel(), CONTACT, labels, {} as XlsxWizardPorts, "en");
-    const csv = new TextEncoder().encode(`${header}\n${row}`).buffer as ArrayBuffer;
-    await store.load("contacts.csv", Promise.resolve(csv));
-    await store.advance(String);
-    return store;
-  }
+async function mapColumns(header: string, rows: string, ports: Partial<XlsxWizardPorts> = {}) {
+  const store = new XlsxImportWizardStore(contactModel(), CONTACT, labels, ports as XlsxWizardPorts, "en");
+  const csv = new TextEncoder().encode(`${header}\n${rows}`).buffer as ArrayBuffer;
+  await store.load("contacts.csv", Promise.resolve(csv));
+  await store.advance(String);
+  return store;
+}
 
+const nameKey = `field:${contactFields.name.id}`;
+
+const advance = (store: XlsxImportWizardStore) => act(() => store.advance(String));
+
+describe("spreadsheet import columns", () => {
   it("joins a first and a last name that are both put into the name field by hand", async () => {
     const name = `field:${contactFields.name.id}`;
     const store = await mapColumns("First Name;Last Name;City", "Ada;Lovelace;London");
@@ -140,10 +145,8 @@ describe("spreadsheet import columns", () => {
     expect(store.duplicates).toEqual([name]);
   });
 
-  const nameKey = `field:${contactFields.name.id}`;
   const missing = "DataTransfer.xlsxImport.missingFields:Contact";
   const alert = () => container.querySelector('[role="alert"]')?.textContent;
-  const advance = (store: XlsxImportWizardStore) => act(() => store.advance(String));
 
   it("names a required field that no column fills in every step and does not start without it", async () => {
     const store = await mapColumns("Person;Email", "Ada Lovelace;ada@example.test");
@@ -172,14 +175,16 @@ describe("spreadsheet import columns", () => {
 
   it("asks for required fields only when the rows become new records", async () => {
     const recordId = "50000000-0000-4000-8000-000000000001";
-    const store = await mapColumns("Record ID;Email", `${recordId};ada@example.test`);
+    const queryRecords = () =>
+      Promise.resolve({ ok: true, data: { records: [{ ref: { typeId: CONTACT, recordId } }], total: 1 } });
+    const store = await mapColumns("Record ID;Email", `${recordId};ada@example.test`, { queryRecords } as never);
     render(store);
     await advance(store);
     expect(alert()).toBeUndefined();
     expect(container.textContent).toContain("DataTransfer.xlsxImport.previewHint:0");
     await advance(store);
     expect([alert(), store.canAdvance]).toEqual([missing, false]);
-    act(() => store.setMode("update"));
+    await act(() => store.setMode("update"));
     expect([alert(), store.canAdvance]).toEqual([undefined, true]);
   });
 
@@ -241,7 +246,7 @@ describe("spreadsheet import into existing records", () => {
     await store.advance(describeIssue);
     await store.advance(describeIssue);
     await store.advance(describeIssue);
-    store.setMode("update");
+    await store.setMode("update");
     store.setMatchKey(matchKey);
     await store.advance(describeIssue);
 
@@ -252,6 +257,70 @@ describe("spreadsheet import into existing records", () => {
       failed: [{ sheetRow: 3, reasons: ["lookupUnavailable: Borealis"] }],
       warned: [],
     });
+  });
+
+  const recordIds = [1, 2].map((index) => `50000000-0000-4000-8000-00000000000${index}`);
+
+  async function matchContacts(row: string, total = 1) {
+    const name = { state: "value", value: { kind: "text", value: "Ada Lovelace" } };
+    const queryRecords = vi.fn((_: unknown) =>
+      Promise.resolve({
+        ok: true,
+        data: {
+          records: [
+            {
+              ref: { typeId: CONTACT, recordId: recordIds[0] },
+              version: 1,
+              fields: [{ fieldId: contactFields.name.id, result: name }],
+              assignedUserIds: [],
+            },
+          ],
+          total,
+        },
+      }),
+    );
+    const importRecords = vi.fn((_: ImportRecordsInput) =>
+      Promise.resolve({ ok: true, data: { created: 0, updated: 1, linked: 0, schemaRevision: model.revision } }),
+    );
+    const store = await mapColumns("Record ID;Name", row, { queryRecords, importRecords } as never);
+    expect(store.mapping).toEqual(["recordId", nameKey]);
+    render(store);
+    await advance(store);
+    await advance(store);
+    await act(() => store.setMode("update"));
+    return { store, queryRecords, importRecords, choices: store.matchChoices.map((choice) => choice.key) };
+  }
+
+  const foreign = "DataTransfer.xlsxImport.foreignRecordIds";
+
+  it("matches by the record ID when the file holds an ID of this list", async () => {
+    const { store, choices } = await matchContacts(`${recordIds[0].toUpperCase()};Ada King`);
+    expect(choices).toEqual([nameKey, "recordId"]);
+    expect(store.matchKey).toBe("recordId");
+    expect(container.textContent).not.toContain(foreign);
+
+    store.setMatchKey(nameKey);
+    act(() => store.back());
+    await advance(store);
+    expect(store.matchKey).toBe(nameKey);
+  });
+
+  it("matches by the name when the record IDs belong to another program", async () => {
+    const { store, queryRecords, importRecords, choices } = await matchContacts(`${recordIds[1]};Ada Lovelace`);
+    expect(choices).toEqual([nameKey]);
+    expect(store.matchKey).toBe(nameKey);
+    expect(container.textContent).toContain(foreign);
+    await advance(store);
+    expect(store.summary).toMatchObject({ updated: 1, skipped: 0, failed: [] });
+    expect(importRecords.mock.calls[0][0].document.records[0].ref.recordId).toBe(recordIds[0]);
+    expect(queryRecords).toHaveBeenCalledOnce();
+  });
+
+  it("keeps the record ID when the list is longer than the import reads", async () => {
+    const { store, choices } = await matchContacts(`${recordIds[1]};Ada Lovelace`, 20_500);
+    expect(choices).toEqual([nameKey, "recordId"]);
+    expect(store.matchKey).toBe("recordId");
+    expect(container.textContent).not.toContain(foreign);
   });
 });
 

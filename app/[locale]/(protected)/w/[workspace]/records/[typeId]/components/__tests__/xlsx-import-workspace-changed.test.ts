@@ -137,7 +137,7 @@ describe("xlsx import after a workspace change", () => {
     const store = wizard(["recordId", `field:${fields.name.id}`]);
     await store.advance(describeIssue);
     await store.advance(describeIssue);
-    store.setMode("update");
+    await store.setMode("update");
 
     await store.advance(describeIssue);
 
@@ -153,7 +153,7 @@ describe("xlsx import after a workspace change", () => {
     const store = wizard(["recordId", `field:${fields.name.id}`]);
     await store.advance(describeIssue);
     await store.advance(describeIssue);
-    store.setMode("update");
+    await store.setMode("update");
 
     await store.advance(describeIssue);
 
