@@ -1,9 +1,9 @@
 // Calls the scheduled routes inside the self-hosted image, which the cloud calls from Vercel Cron:
 // /api/cron/record-deliveries every five minutes (date automations, scheduled automations, retried deliveries) and
 // /api/cron/lifecycle once a day from 03:00 UTC (notification digests, emptying expired Trash, pruning). Without a
-// caller these never ran self-hosted. The Dockerfile starts it next to the app; SELF_HOSTED_SCHEDULER=off leaves it out
-// for operators who call the routes from their own scheduler. It depends on nothing but Node.
-// It is also the first to know that the app answers, so it writes the address to open into the log.
+// caller these never ran self-hosted. The Dockerfile starts it next to the app. It depends on nothing but Node.
+// It is also the first to know that the app answers, so it writes the address to open into the log. With
+// SELF_HOSTED_SCHEDULER=off, for operators who call the routes from their own scheduler, it does only that.
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
@@ -75,17 +75,20 @@ async function waitUntilReady(baseUrl) {
 }
 
 async function main() {
-  // Sent exactly as the app compares it (core/api/cron-authorization.ts); the app always listens on 4000 in the image.
-  const secret = process.env.CRON_SECRET;
-  if (!secret?.trim()) {
-    console.log("[scheduler] CRON_SECRET is not set, so scheduled jobs do not run.");
-    return;
-  }
+  // The app always listens on 4000 in the image.
   const baseUrl = "http://127.0.0.1:4000";
   await waitUntilReady(baseUrl);
   const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
   const { BASE_URL: publicUrl, RESEND_API_KEY: mailKey } = process.env;
   for (const line of readyLines({ version, baseUrl: publicUrl, mailKey })) console.log(line);
+  if (process.argv.includes("--ready-lines-only")) return;
+
+  // Sent exactly as the app compares it (core/api/cron-authorization.ts).
+  const secret = process.env.CRON_SECRET;
+  if (!secret?.trim()) {
+    console.log("[scheduler] CRON_SECRET is not set, so scheduled jobs do not run.");
+    return;
+  }
   console.log("[scheduler] started: record deliveries every 5 minutes, lifecycle daily from 03:00 UTC");
 
   let lifecycleDay = "";

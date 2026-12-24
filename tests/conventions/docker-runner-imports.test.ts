@@ -183,7 +183,9 @@ describe("Docker runner stage", () => {
     expect(stage).toMatch(
       /^COPY\s+--from=builder\s+\/app\/scripts\/self-hosted-scheduler\.mjs\s+\.\/scripts\/self-hosted-scheduler\.mjs\s*$/mu,
     );
-    expect(command).toContain('case \\"${SELF_HOSTED_SCHEDULER:-on}\\" in off|OFF|Off|false|FALSE|False|0) ;; *) if');
+    expect(command).toContain(
+      'case \\"${SELF_HOSTED_SCHEDULER:-on}\\" in off|OFF|Off|false|FALSE|False|0) node scripts/self-hosted-scheduler.mjs --ready-lines-only & ;; *) if',
+    );
     expect(command).toContain("randomBytes(32)");
     expect(command).toContain("export CRON_SECRET; fi; node scripts/self-hosted-scheduler.mjs & ;; esac;");
     expect(command.indexOf("self-hosted-scheduler.mjs &")).toBeLessThan(command.indexOf("exec yarn start"));
