@@ -437,6 +437,22 @@ describe("the message field of a chat", () => {
     expect(document.activeElement).toBe(document.body);
   });
 
+  it("has the notices above it for as long as it is open", () => {
+    const clearance = () => document.documentElement.style.getPropertyValue("--unsaved-changes-bar-clearance");
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue({
+      top: window.innerHeight - 120,
+      bottom: window.innerHeight,
+    } as DOMRect);
+    open(MessagingProvider.linkedin);
+    expect(clearance()).toBe("");
+
+    click(replyButton());
+    expect(clearance()).toBe("120px");
+
+    leave();
+    expect(clearance()).toBe("");
+  });
+
   it.each([
     { label: "nothing", text: "", touch: false },
     { label: "a second message", text: "Second message", touch: false },

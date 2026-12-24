@@ -18,6 +18,7 @@ import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { attachmentSubtitle, describeFile, downloadLocalFile } from "./attachment-classify";
 import { AttachmentRow } from "./attachment-row";
 import { AppChip } from "@/components/chip/app-chip";
+import { useBottomBarClearance } from "@/components/forms/bottom-bar-clearance";
 import { fieldDescribedBy } from "@/components/forms/field-ids";
 import { AppForm } from "@/components/forms/form-context";
 import { FormFieldNotes } from "@/components/forms/form-field-notes";
@@ -244,6 +245,8 @@ export const ThreadReplyComposer = observer(
       field?.focus();
       if (opened) field?.setSelectionRange(field.value.length, field.value.length);
     }, [isOwn, isOpen, cursorVersion, touchInput, isEmail]);
+
+    useBottomBarClearance(composerRef, isOpen && !isEmail);
 
     function handleKeyDown(event: React.KeyboardEvent<HTMLTextAreaElement>) {
       if (isShortcutPress(event.nativeEvent, "save")) {
