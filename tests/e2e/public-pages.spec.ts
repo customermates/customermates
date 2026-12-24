@@ -452,7 +452,8 @@ test.describe("public pages on a narrow phone", () => {
     const visitor = await anonymous(browser, testInfo);
     const heights = async () => {
       const cards = visitor.page.locator('[data-hub-results] [data-slot="link-card"]');
-      return new Set(await cards.evaluateAll((all) => all.map((card) => Math.round(card.getBoundingClientRect().height))));
+      const all = await cards.evaluateAll((elements) => elements.map((card) => card.getBoundingClientRect().height));
+      return new Set(all.map(Math.round));
     };
     try {
       const { page } = visitor;
