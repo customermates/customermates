@@ -1,11 +1,10 @@
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { fail } from "@/core/validation/interactor-failure-server";
 import type { Data, Validated } from "@/core/validation/validation.utils";
-import type { EntitlementService } from "@/ee/subscription/entitlement.service";
 import type { RecordRepo } from "@/features/records/record.repo";
 
 import type { MessagingService } from "../messaging.service";
-import type { FindUsableAccountRepo } from "../persistence/find-usable-account.repo";
+import type { SocialAccountService } from "./social-account.service";
 
 import { z } from "zod";
 
@@ -16,7 +15,6 @@ import { Write } from "@/core/decorators/write.decorator";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { recordRequestHash } from "@/features/records/record-request-hash";
 import { accountNeedsReconnect } from "../account-health";
-import { isSocialProvider } from "../provider";
 import { retryAfterPhrase } from "../retry-after.server";
 import { requireManagedCompanyPage } from "./list-managed-company-pages.interactor";
 
@@ -42,9 +40,8 @@ export class CommentOnSocialPostInteractor extends AuthenticatedInteractor<
   CommentOnSocialPostResult
 > {
   constructor(
-    private accountRepo: FindUsableAccountRepo,
+    private accounts: Pick<SocialAccountService, "usableAccount">,
     private messagingService: MessagingService,
-    private entitlements: EntitlementService,
     private records: Pick<RecordRepo, "receipt" | "saveReceipt">,
   ) {
     super();
@@ -52,13 +49,13 @@ export class CommentOnSocialPostInteractor extends AuthenticatedInteractor<
 
   @Write({ input: CommentOnSocialPostSchema, output: CommentOnSocialPostResultSchema, tx: false })
   async invoke(data: CommentOnSocialPostData): Validated<CommentOnSocialPostResult> {
-    const denied = await this.entitlements.require("messaging");
-    if (denied) return denied;
+    const usable = await this.accounts.usableAccount(
+      data.connectedAccountId,
+      CustomErrorCode.socialActionRequiresSocialAccount,
+    );
+    if (!usable.ok) return usable;
+    const account = usable.data;
 
-    const account = await this.accountRepo.findUsableAccountByIdOrThrow(data.connectedAccountId);
-
-    if (!isSocialProvider(account.provider))
-      return fail(CustomErrorCode.socialActionRequiresSocialAccount, [], { provider: account.provider });
     if (accountNeedsReconnect(account)) return fail(CustomErrorCode.unipileDisconnectedAccount, []);
     if (data.commentAs && account.provider !== MessagingProvider.linkedin)
       return fail(CustomErrorCode.linkedinProductRequiresLinkedin, ["commentAs"]);

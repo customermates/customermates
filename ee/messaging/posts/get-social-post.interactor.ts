@@ -1,10 +1,9 @@
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { fail } from "@/core/validation/interactor-failure-server";
 import type { Data, Validated } from "@/core/validation/validation.utils";
-import type { EntitlementService } from "@/ee/subscription/entitlement.service";
 
 import type { MessagingService } from "../messaging.service";
-import type { FindUsableAccountRepo } from "../persistence/find-usable-account.repo";
+import type { SocialAccountService } from "./social-account.service";
 import type { SocialPost } from "./social-posts.schema";
 
 import { z } from "zod";
@@ -15,7 +14,6 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
-import { isSocialProvider } from "../provider";
 import { retryAfterPhrase } from "../retry-after.server";
 import { SocialPostSchema } from "./social-posts.schema";
 
@@ -30,9 +28,8 @@ type GetSocialPostData = Data<typeof GetSocialPostSchema>;
 @TenantInteractor({ resource: Resource.inboxMessages, read: true })
 export class GetSocialPostInteractor extends AuthenticatedInteractor<GetSocialPostData, SocialPost> {
   constructor(
-    private accountRepo: FindUsableAccountRepo,
+    private accounts: Pick<SocialAccountService, "usableAccount">,
     private messagingService: MessagingService,
-    private entitlements: EntitlementService,
   ) {
     super();
   }
@@ -40,16 +37,14 @@ export class GetSocialPostInteractor extends AuthenticatedInteractor<GetSocialPo
   @Validate(GetSocialPostSchema)
   @ValidateOutput(SocialPostSchema)
   async invoke(data: GetSocialPostData): Validated<SocialPost> {
-    const denied = await this.entitlements.require("messaging");
-    if (denied) return denied;
-
-    const account = await this.accountRepo.findUsableAccountByIdOrThrow(data.connectedAccountId);
-
-    if (!isSocialProvider(account.provider))
-      return fail(CustomErrorCode.socialPostsRequireSocialAccount, [], { provider: account.provider });
+    const usable = await this.accounts.usableAccount(
+      data.connectedAccountId,
+      CustomErrorCode.socialPostsRequireSocialAccount,
+    );
+    if (!usable.ok) return usable;
 
     const res = await this.messagingService.getPost({
-      accountId: account.unipileAccountId,
+      accountId: usable.data.unipileAccountId,
       postId: data.postId,
     });
     if (!res.ok) return fail(res.error, [], { retryAfter: await retryAfterPhrase(res.retryAfterSeconds) });
