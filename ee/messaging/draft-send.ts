@@ -135,7 +135,7 @@ export function decideMissingDraftSend(
   return "outcome_unknown";
 }
 
-export function providerSendOutcome(code: CustomErrorCode): ProviderSendOutcome {
+export function providerSendOutcome(code: string): ProviderSendOutcome {
   if (code === CustomErrorCode.unipileSendUnconfirmed) return "accepted";
   if (code === CustomErrorCode.unipileSendOutcomeUnknown || code === CustomErrorCode.unipileRequestTimeout)
     return "unknown";

@@ -224,6 +224,37 @@ describe("record channel compose request ownership", () => {
     expect(input.onRestore?.()).toBe(false);
   });
 
+  it.each([
+    { label: "leaves somebody alone who writes in another field of the page", closing: false },
+    { label: "does not mistake the field of the popover that is just closing for another one", closing: true },
+  ])("$label when a message comes back", async ({ closing }) => {
+    const h = await harness();
+    const trigger = h.container.querySelector<HTMLButtonElement>('[aria-label="EntityChannels.ariaStartThread"]');
+    if (!trigger) throw new Error("Missing channel compose button");
+    await h.start();
+    await h.finish();
+    const input = h.root.threadComposeStore.initializeNewThread.mock.calls[0][0];
+    await act(async () => {
+      input.onDone?.();
+      await Promise.resolve();
+    });
+    const surface = document.createElement("div");
+    surface.dataset.state = closing ? "closed" : "open";
+    const field = document.createElement("textarea");
+    surface.append(field);
+    document.body.append(surface);
+    act(() => field.focus());
+
+    let reopened: boolean | undefined;
+    await act(async () => {
+      reopened = input.onRestore?.();
+      await Promise.resolve();
+    });
+
+    expect(reopened).toBe(closing);
+    expect(trigger.getAttribute("aria-expanded")).toBe(String(closing));
+  });
+
   it("guards detached drafts even when permission or sender loss leaves no mounted compose form", () => {
     const guard = new NavigationGuardController();
     const discard = vi.fn();

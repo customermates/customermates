@@ -11,6 +11,7 @@ import { ExternalLink, Send, X } from "lucide-react";
 import { AppChip } from "@/components/chip/app-chip";
 import { ContactValue, type ContactClickAction } from "@/components/records/contact-value";
 import { FormControlRow } from "@/components/forms/form-control-row";
+import { isTypingTarget } from "@/components/keyboard/key-matching";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -49,6 +50,11 @@ type Props = {
     inboxHref?: string;
   };
 };
+
+function writesElsewhere() {
+  const active = document.activeElement;
+  return isTypingTarget(active) && !active?.closest('[data-state="closed"]');
+}
 
 export const RecordChannels = observer(
   ({ label, action, emptyHint, headingEndAddon, controlStartAddon, hideHeading = false, recordChannels }: Props) => {
@@ -123,6 +129,7 @@ export const RecordChannels = observer(
           },
           onRestore: () => {
             if (!ownsInitializedCompose() || !isCurrentRecord() || actorId !== userStore.user?.id) return false;
+            if (writesElsewhere()) return false;
             setComposeKey(key);
             return true;
           },

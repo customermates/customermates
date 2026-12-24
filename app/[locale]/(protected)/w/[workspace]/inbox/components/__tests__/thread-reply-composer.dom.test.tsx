@@ -6,6 +6,7 @@ import type { MessagingMessageDto } from "@/ee/messaging/inbox/inbox.schema";
 
 import { act } from "react";
 import { createRoot } from "react-dom/client";
+import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { MessagingProvider } from "@/generated/prisma";
@@ -62,6 +63,8 @@ const SENT = {
   ok: true,
   data: { message: null, messageId: null, threadId: null, providerMessageId: null, repeated: false },
 };
+const REFUSED = { ok: false, error: { errors: ["Synthetic refusal"] } };
+const BACK = "Inbox.compose.textRestored";
 const DRAFT_TARGET = {
   connectedAccountId: ACCOUNT_ID,
   draftThreadId: DRAFT_THREAD_ID,
@@ -202,6 +205,7 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root.unmount());
   host.remove();
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
 
@@ -319,6 +323,76 @@ describe("the message field of a chat", () => {
     expect(actions.sendChatMessageAction).toHaveBeenCalledOnce();
     expect(field().value).toBe("");
     expect(document.activeElement).toBe(document.body);
+  });
+
+  it.each([
+    { label: "with the cursor behind it", touch: false },
+    { label: "on a phone, where the keyboard stays open", touch: true },
+  ])("has its text back $label when sending fails", async ({ touch }) => {
+    if (touch) onPhone();
+    open(MessagingProvider.linkedin);
+    click(replyButton());
+    const opened = field();
+    const answer = hold(actions.sendChatMessageAction);
+    type(opened, "One message");
+    click(sendButton());
+    expect(opened.value).toBe("");
+
+    await answer(REFUSED);
+
+    expect(field()).toBe(opened);
+    expect(opened.value).toBe("One message");
+    expect(opened.disabled || opened.readOnly).toBe(false);
+    expect(document.activeElement).toBe(opened);
+    expect(opened.selectionStart).toBe("One message".length);
+  });
+
+  it("has its text back without taking the cursor from somebody who has gone on", async () => {
+    open(MessagingProvider.linkedin);
+    click(replyButton());
+    const answer = hold(actions.sendChatMessageAction);
+    type(field(), "One message");
+    pressSendShortcut(field());
+    act(() => element("elsewhere").focus());
+
+    await answer(REFUSED);
+
+    expect(field().value).toBe("One message");
+    expect(document.activeElement).toBe(element("elsewhere"));
+  });
+
+  it.each([
+    { label: "has its text back without a connection", left: "One message", notice: { description: BACK } },
+    {
+      label: "leaves the message to be tried again without a connection when somebody has written on",
+      typed: "Next message",
+      left: "Next message",
+      notice: { action: expect.objectContaining({ label: "Inbox.compose.retry" }) },
+    },
+    { label: "stays empty when the connection came back before sending failed", reconnects: true, left: "" },
+  ])("$label", async ({ typed, reconnects, left, notice }) => {
+    vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    let fail!: (error: Error) => void;
+    actions.sendChatMessageAction.mockReturnValueOnce(
+      new Promise((_resolve, reject) => {
+        fail = reject;
+      }),
+    );
+    open(MessagingProvider.linkedin);
+    click(replyButton());
+    type(field(), "One message");
+    pressSendShortcut(field());
+    if (typed) type(field(), typed);
+    if (reconnects) window.dispatchEvent(new Event("online"));
+
+    await act(async () => {
+      fail(new TypeError("Failed to fetch"));
+      await Promise.resolve();
+    });
+
+    expect(field().value).toBe(left);
+    if (notice) expect(toast.error).toHaveBeenCalledWith("Inbox.compose.sendOffline", expect.objectContaining(notice));
+    else expect(toast.error).not.toHaveBeenCalled();
   });
 
   it("opens a saved draft with the cursor behind its text", () => {
