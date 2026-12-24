@@ -62,6 +62,7 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
   staleChange = false;
   conflicts: string[] = [];
   relatedRevision = 0;
+  private nestedReloads = 0;
   private requestKey: string | null = null;
   private refreshGeneration = 0;
   private sessionGeneration = 0;
@@ -91,7 +92,8 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
       },
     );
     this.presentation = presentation;
-    makeObservable(this, {
+    makeObservable<this, "nestedReloads">(this, {
+      nestedReloads: observable,
       record: observable.ref,
       presentation: observable.ref,
       pendingOperationId: observable,
@@ -166,7 +168,13 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
     return this.isTransactionBusy || this.hasRelatedDraft || this.hasUnsavedChanges;
   }
   get isReadOnly() {
-    if (this.pendingOperationId || this.refreshRequired || this.conflicts.length || this.hasRelatedDraft) return true;
+    return this.refreshRequired || this.isLocked;
+  }
+  get acceptsNestedChanges() {
+    return !this.isLocked && (!this.refreshRequired || this.nestedReloads > 0);
+  }
+  private get isLocked() {
+    if (this.pendingOperationId || this.conflicts.length || this.hasRelatedDraft) return true;
     return this.isPermissionReadOnly;
   }
   get isPermissionReadOnly() {
@@ -369,8 +377,15 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
   reloadAfterNestedChange = async () => {
     if (!this.record || this.hasUnsavedChanges) return;
     this.refreshNotificationPending = true;
-    this.setRefreshRequired(true);
-    await this.refreshRecord();
+    runInAction(() => {
+      this.nestedReloads += 1;
+      this.setRefreshRequired(true);
+    });
+    try {
+      await this.refreshRecord();
+    } finally {
+      runInAction(() => (this.nestedReloads -= 1));
+    }
   };
   setPendingOperation = (id: string | null, deletion = false) => {
     this.pendingOperationId = id;

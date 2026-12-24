@@ -1,9 +1,10 @@
 import type { DataViewGroup, GroupingResult } from "@/core/base/grouping/grouping.schema";
 import type { RootStore } from "@/core/stores/root.store";
 import type { RecordPresentationResult } from "@/features/records/get-record-presentation.interactor";
-import type { RecordFieldView } from "@/features/records/record-model.schema";
+import type { RecordFieldView, RecordRelationship } from "@/features/records/record-model.schema";
 import type { RecordRow } from "@/features/records/record-presentation";
 import type { MutateRecordInput } from "@/features/records/record-query.schema";
+import type { ReactNode } from "react";
 
 import { observer } from "mobx-react-lite";
 import { act } from "react";
@@ -12,6 +13,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const actions = vi.hoisted(() => ({
   getRecordAction: vi.fn(),
+  getRecordChoicesAction: vi.fn(() => Promise.resolve({ ok: true, data: { records: [] } })),
   getRecordPresentationAction: vi.fn(),
   mutateRecordAction: vi.fn(),
 }));
@@ -22,6 +24,17 @@ vi.mock("next-intl", () => {
   const t = (key: string) => key;
   return { useTranslations: () => t };
 });
+vi.mock("@/components/forms/form-autocomplete-avatar", () => ({
+  FormAutocompleteAvatar: () => <input data-window-input />,
+}));
+vi.mock("@/components/ui/command", () => ({
+  Command: ({ children }: { children: ReactNode }) => children,
+  CommandEmpty: () => null,
+  CommandGroup: () => null,
+  CommandInput: () => <input data-window-input />,
+  CommandItem: () => null,
+  CommandList: () => null,
+}));
 vi.mock("@/components/modal/use-navigation-guard", () => ({ useNavigationGuard: () => undefined }));
 vi.mock("@/components/shared/use-navigate-to-href", () => ({ useNavigateToHref: () => vi.fn() }));
 vi.mock("@/core/stores/root-store.provider", () => {
@@ -40,10 +53,13 @@ import { RecordsStore } from "../records.store";
 const TYPE = "10000000-0000-4000-8000-000000000001";
 const PHONE = "10000000-0000-4000-8000-000000000002";
 const CITY = "10000000-0000-4000-8000-000000000003";
+const WEBSITE = "10000000-0000-4000-8000-000000000004";
+const STAGE = "10000000-0000-4000-8000-000000000005";
 const ADA = "20000000-0000-4000-8000-000000000001";
 const BEN = "20000000-0000-4000-8000-000000000002";
 const CLARA = "20000000-0000-4000-8000-000000000003";
 const DORA = "20000000-0000-4000-8000-000000000004";
+const COLLEAGUES = "40000000-0000-4000-8000-000000000001";
 const REFUSED = "refused";
 const SYSTEM_COLUMNS = {
   "system:createdAt": "Created at",
@@ -68,10 +84,30 @@ function field(id: string, label: string, valueType: RecordFieldView["valueType"
   };
 }
 
-const fields = [field(PHONE, "Phone", "text"), field(CITY, "City", "text")];
+const phone = field(PHONE, "Phone", "text");
+const city = field(CITY, "City", "text");
+const website = field(WEBSITE, "Website", "url");
+const stage = field(STAGE, "Stage", "select");
+const colleagues: RecordRelationship = {
+  id: COLLEAGUES,
+  sourceTypeId: TYPE,
+  targetTypeId: TYPE,
+  sourceLabel: "Works with",
+  targetLabel: "Works with",
+  sourceCardinality: "many",
+  targetCardinality: "many",
+  onSourceDelete: "unlink",
+  onTargetDelete: "unlink",
+  messagesOnSource: false,
+  messagesOnTarget: false,
+  archived: false,
+};
 
 let root: Root;
 let store: RecordsStore;
+let fields: RecordFieldView[];
+let relationships: RecordRelationship[];
+let shownSystemColumns: string[];
 let stored: Map<string, StoredRecord>;
 let listing: () => string[];
 let groups: (() => DataViewGroup[]) | undefined;
@@ -125,14 +161,18 @@ function presentation(onlyGroup?: string): RecordPresentationResult {
   };
   const readRows = onlyGroup === undefined ? listing() : (readGroups ?? []).flatMap(({ itemIds }) => itemIds);
   return {
-    model: { revision: 1, types: [{ id: TYPE, label: "Contact" }], fields, relationships: [], capabilities: [] },
+    model: { revision: 1, types: [{ id: TYPE, label: "Contact" }], fields, relationships, capabilities: [] },
     linkColors: {},
     linkIcons: {},
     linkLabels: {},
     typeId: TYPE,
     canManageSchema: false,
     permittedActions: ["readAll", "update"],
-    result: { items: readRows.map(storedRow), grouping, hiddenColumns: Object.keys(SYSTEM_COLUMNS) },
+    result: {
+      items: readRows.map(storedRow),
+      grouping,
+      hiddenColumns: Object.keys(SYSTEM_COLUMNS).filter((id) => !shownSystemColumns.includes(id)),
+    },
     query: { typeId: TYPE, filters: [], relationships: [], sort: [], page: 1, pageSize: 25 },
     systemColumnLabels: SYSTEM_COLUMNS,
   } as unknown as RecordPresentationResult;
@@ -183,6 +223,9 @@ const edit = (record: string, id: string) =>
 const cell = (record: string, id: string) =>
   document.querySelector<HTMLTextAreaElement>(`[data-row-id="${record}"] [data-in-place-editor="${id}"] textarea`);
 const answer = () => settle(() => answers.shift()?.());
+const answerAll = async () => {
+  while (answers.length) await answer();
+};
 const readAgain = () => settle(() => store.refresh());
 
 function open(record: string, id: string) {
@@ -190,9 +233,11 @@ function open(record: string, id: string) {
 }
 
 function write(value: string) {
+  const input = document.activeElement;
+  if (!(input instanceof HTMLTextAreaElement) || input.readOnly) return;
   act(() => {
-    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set?.call(document.activeElement, value);
-    document.activeElement?.dispatchEvent(new Event("input", { bubbles: true }));
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set?.call(input, value);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
   });
 }
 
@@ -205,6 +250,9 @@ const press = (key: string, init: KeyboardEventInit = {}) =>
 
 beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+  fields = [phone, city];
+  relationships = [];
+  shownSystemColumns = [];
   stored = new Map([ADA, BEN, CLARA].map((id) => [id, { version: 1, values: {} }]));
   listing = () => [...stored.keys()];
   groups = undefined;
@@ -222,7 +270,7 @@ beforeEach(() => {
   actions.getRecordPresentationAction
     .mockReset()
     .mockImplementation((_typeId, params) =>
-      Promise.resolve({ ok: true, data: presentation(params?.groupPage?.only) }),
+      Promise.resolve({ ok: true, data: structuredClone(presentation(params?.groupPage?.only)) }),
     );
 });
 
@@ -243,6 +291,307 @@ function showList() {
   root = createRoot(host);
   act(() => root.render(<List />));
 }
+
+describe("a list that is filled with the keyboard", () => {
+  const values = (record: string) => stored.get(record)?.values;
+  const withPhone = () => [...stored.keys()].filter((record) => values(record)?.[PHONE]);
+  const withoutPhone = () => [...stored.keys()].filter((record) => !values(record)?.[PHONE]);
+
+  it("takes everything typed into four cells of two rows without waiting for an answer", async () => {
+    showList();
+    open(ADA, PHONE);
+    write("0621 10");
+    await press("Tab");
+    write("Mannheim");
+    await press("Tab");
+    write("0621 20");
+    await press("Tab");
+    write("Berlin");
+    await press("Enter");
+    await answerAll();
+
+    expect(values(ADA)).toEqual({ [PHONE]: "0621 10", [CITY]: "Mannheim" });
+    expect(values(BEN)).toEqual({ [PHONE]: "0621 20", [CITY]: "Berlin" });
+    expect(document.querySelector("[data-in-place-editor]")).toBeNull();
+    expect(document.activeElement).toBe(edit(BEN, CITY));
+  });
+
+  it("goes back with Shift and Tab as fast", async () => {
+    showList();
+    open(BEN, PHONE);
+    write("0621 20");
+    await press("Tab", { shiftKey: true });
+    write("Mannheim");
+    await press("Enter");
+    await answerAll();
+
+    expect(values(ADA)).toEqual({ [CITY]: "Mannheim" });
+    expect(values(BEN)).toEqual({ [PHONE]: "0621 20" });
+  });
+
+  it("goes on at once from a value that is already being saved", async () => {
+    showList();
+    open(ADA, PHONE);
+    write("0621 10");
+    await press("Enter");
+    await press("Tab");
+    write("Mannheim");
+    await answer();
+
+    expect(cell(ADA, PHONE)).toBeNull();
+    expect(cell(ADA, CITY)?.value).toBe("Mannheim");
+    expect(document.activeElement).toBe(cell(ADA, CITY));
+  });
+
+  it("stays in a cell whose value cannot be right", async () => {
+    fields = [website, city];
+    showList();
+    open(ADA, WEBSITE);
+    write("not a website");
+    await press("Tab");
+
+    expect(document.activeElement).toBe(cell(ADA, WEBSITE));
+    expect(cell(ADA, WEBSITE)?.value).toBe("not a website");
+    expect(document.body.textContent).toContain("Common.errors.invalidUrl");
+    expect(cell(ADA, CITY)).toBeNull();
+    expect(actions.mutateRecordAction).not.toHaveBeenCalled();
+  });
+
+  it("shows what the server refuses in its own cell, and the cursor stays where somebody types by then", async () => {
+    showList();
+    open(ADA, PHONE);
+    write(REFUSED);
+    await press("Tab");
+    write("Mannheim");
+    await answer();
+
+    expect(cell(ADA, PHONE)?.value).toBe(REFUSED);
+    expect(document.body.textContent).toContain("Not like this");
+    expect(cell(ADA, CITY)?.value).toBe("Mannheim");
+    expect(document.activeElement).toBe(cell(ADA, CITY));
+
+    await press("Tab", { shiftKey: true });
+    expect(document.activeElement).toBe(cell(ADA, PHONE));
+    write("0621 10");
+    await press("Enter");
+    await answerAll();
+    expect(values(ADA)).toEqual({ [PHONE]: "0621 10", [CITY]: "Mannheim" });
+  });
+
+  it("takes what is typed into a cell somebody goes back to while it is being saved", async () => {
+    showList();
+    open(ADA, PHONE);
+    write("0621 1");
+    await press("Tab");
+    await press("Tab", { shiftKey: true });
+    write("0621 10");
+    await answer();
+
+    expect(values(ADA)).toEqual({ [PHONE]: "0621 1" });
+    expect(cell(ADA, PHONE)?.value).toBe("0621 10");
+    expect(document.activeElement).toBe(cell(ADA, PHONE));
+
+    await press("Enter");
+    await answer();
+    expect(values(ADA)).toEqual({ [PHONE]: "0621 10" });
+    expect(document.activeElement).toBe(edit(ADA, PHONE));
+  });
+
+  it("keeps a cell somebody goes back to when its first value takes the record out of the list", async () => {
+    listing = withoutPhone;
+    showList();
+    open(ADA, PHONE);
+    write("0621 1");
+    await press("Tab");
+    await press("Tab", { shiftKey: true });
+    write("0621 10");
+    await answer();
+
+    expect(rows()).toEqual([ADA, BEN, CLARA]);
+    expect(cell(ADA, PHONE)?.value).toBe("0621 10");
+    expect(document.activeElement).toBe(cell(ADA, PHONE));
+  });
+
+  it("keeps a cell somebody goes back to between the answer and the new list", async () => {
+    listing = withoutPhone;
+    showList();
+    open(ADA, PHONE);
+    write("0621 1");
+    await press("Tab");
+    const read = Promise.withResolvers<undefined>();
+    actions.getRecordPresentationAction.mockImplementationOnce(async () => {
+      await read.promise;
+      return { ok: true, data: structuredClone(presentation()) };
+    });
+    await answer();
+    await press("Tab", { shiftKey: true });
+    write("0621 10");
+    await settle(() => read.resolve(undefined));
+
+    expect(rows()).toEqual([ADA, BEN, CLARA]);
+    expect(cell(ADA, PHONE)?.value).toBe("0621 10");
+    expect(document.activeElement).toBe(cell(ADA, PHONE));
+
+    await press("Enter");
+    await answerAll();
+    expect(values(ADA)).toEqual({ [PHONE]: "0621 10" });
+    expect(rows()).toEqual([BEN, CLARA]);
+  });
+
+  it("keeps a cell whose second value waits for the first one, which takes the record out of the list", async () => {
+    listing = withoutPhone;
+    showList();
+    open(ADA, PHONE);
+    write("0621 1");
+    await press("Tab");
+    await press("Tab", { shiftKey: true });
+    write(REFUSED);
+    await press("Enter");
+    await answerAll();
+
+    expect(rows()).toEqual([ADA, BEN, CLARA]);
+    expect(cell(ADA, PHONE)?.value).toBe(REFUSED);
+    expect(document.body.textContent).toContain("Not like this");
+  });
+
+  it("saves the old value when somebody goes back and types it again before the answer", async () => {
+    stored.set(ADA, { version: 1, values: { [PHONE]: "0621 1" } });
+    showList();
+    open(ADA, PHONE);
+    write("0621 2");
+    await press("Tab");
+    await press("Tab", { shiftKey: true });
+    write("0621 1");
+    await press("Tab");
+    await answerAll();
+
+    expect(values(ADA)).toEqual({ [PHONE]: "0621 1" });
+    expect(actions.mutateRecordAction).toHaveBeenCalledTimes(2);
+    expect(cell(ADA, PHONE)).toBeNull();
+    expect(edit(ADA, PHONE)?.textContent).toContain("0621 1");
+  });
+
+  it.each([
+    ["is closed by the answer", "0621 10", true],
+    ["still says what the server refuses", REFUSED, false],
+  ])(
+    "sends nothing twice when somebody goes back and on again without a change, and %s",
+    async (_title, text, closed) => {
+      showList();
+      open(ADA, PHONE);
+      write(text);
+      await press("Tab");
+      await press("Tab", { shiftKey: true });
+      await press("Tab");
+      expect(document.activeElement).toBe(cell(ADA, CITY));
+      await answerAll();
+
+      expect(actions.mutateRecordAction).toHaveBeenCalledOnce();
+      expect(cell(ADA, PHONE) === null).toBe(closed);
+      expect(document.body.textContent?.includes("Not like this")).toBe(!closed);
+      expect(document.activeElement).toBe(cell(ADA, CITY));
+    },
+  );
+
+  it("stays open for somebody who goes back, and saves nothing twice", async () => {
+    showList();
+    open(ADA, PHONE);
+    write("0621 10");
+    await press("Tab");
+    await press("Tab", { shiftKey: true });
+    await answer();
+    expect(document.activeElement).toBe(cell(ADA, PHONE));
+
+    await press("Enter");
+    expect(cell(ADA, PHONE)).toBeNull();
+    expect(actions.mutateRecordAction).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    ["says what the server refuses to somebody who has gone back", REFUSED, true],
+    ["does not say it about a text that has been corrected by then", "0621 10", false],
+  ])("%s", async (_title, text, told) => {
+    showList();
+    open(ADA, PHONE);
+    write(REFUSED);
+    await press("Tab");
+    await press("Tab", { shiftKey: true });
+    write(text);
+    await answer();
+
+    expect(document.body.textContent?.includes("Not like this")).toBe(told);
+    expect(cell(ADA, PHONE)?.value).toBe(text);
+    expect(document.activeElement).toBe(cell(ADA, PHONE));
+  });
+
+  it("keeps the next cell when the saved value takes its record out of the list", async () => {
+    listing = withoutPhone;
+    showList();
+    open(ADA, PHONE);
+    write("0621 10");
+    await press("Tab");
+    write("Mannheim");
+    await answer();
+
+    expect(rows()).toEqual([ADA, BEN, CLARA]);
+    expect(cell(ADA, CITY)?.value).toBe("Mannheim");
+    expect(document.activeElement).toBe(cell(ADA, CITY));
+
+    await press("Enter");
+    await answer();
+    expect(values(ADA)).toEqual({ [PHONE]: "0621 10", [CITY]: "Mannheim" });
+    expect(rows()).toEqual([BEN, CLARA]);
+  });
+
+  it("goes down the rows in the order somebody sees when every saved value changes that order", async () => {
+    fields = [phone];
+    listing = () => [...withoutPhone(), ...withPhone()];
+    showList();
+    open(ADA, PHONE);
+    for (const value of ["0621 10", "0621 20", "0621 30"]) {
+      write(value);
+      await press("Tab");
+      await answer();
+    }
+
+    expect([ADA, BEN, CLARA].map((record) => values(record)?.[PHONE])).toEqual(["0621 10", "0621 20", "0621 30"]);
+    expect(document.activeElement).toBe(edit(CLARA, PHONE));
+  });
+
+  it("only puts the focus on a field that is not edited in place, and leaves it there after the save", async () => {
+    fields = [phone, stage];
+    showList();
+    open(ADA, PHONE);
+    write("0621 10");
+    await press("Tab");
+    expect(document.activeElement).toBe(edit(ADA, STAGE));
+
+    await answer();
+    expect(cell(ADA, PHONE)).toBeNull();
+    expect(document.activeElement).toBe(edit(ADA, STAGE));
+  });
+
+  it("stays on the last cell and gives the focus back to it once it is saved", async () => {
+    showList();
+    open(CLARA, CITY);
+    write("Berlin");
+    await press("Tab");
+    expect(document.activeElement).toBe(cell(CLARA, CITY));
+
+    await answer();
+    expect(values(CLARA)).toEqual({ [CITY]: "Berlin" });
+    expect(document.activeElement).toBe(edit(CLARA, CITY));
+  });
+
+  it("leaves the focus where somebody goes from a cell without a change", async () => {
+    showList();
+    open(ADA, PHONE);
+    await settle(() => document.getElementById("elsewhere")?.focus());
+
+    expect(cell(ADA, PHONE)).toBeNull();
+    expect(document.activeElement).toBe(document.getElementById("elsewhere"));
+  });
+});
 
 describe("a cell that is open while its list is read again", () => {
   function typeInto(record: string) {
@@ -279,6 +628,28 @@ describe("a cell that is open while its list is read again", () => {
     expectTyping(BEN, input);
 
     await press("Escape");
+    expect(rows()).toEqual([ADA, CLARA]);
+  });
+
+  it.each([
+    ["members", "system:assignedTo"],
+    ["links", COLLEAGUES],
+  ])("stays when it opens a window for %s, until that is closed", async (_title, id) => {
+    relationships = [colleagues];
+    shownSystemColumns = ["system:assignedTo"];
+    showList();
+    await settle(() => edit(BEN, id)?.click());
+    const input = document.querySelector("[data-window-input]");
+    expect(input).not.toBeNull();
+
+    listing = () => [ADA, CLARA];
+    await readAgain();
+
+    expect(rows()).toEqual([ADA, BEN, CLARA]);
+    expect(document.querySelector("[data-window-input]")).toBe(input);
+
+    await press("Escape");
+    expect(document.querySelector("[data-window-input]")).toBeNull();
     expect(rows()).toEqual([ADA, CLARA]);
   });
 

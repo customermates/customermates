@@ -8,8 +8,9 @@ import type {
   RecordScalarInput,
 } from "@/features/records/record-model.schema";
 
+import equal from "fast-deep-equal/es6";
 import { observer } from "mobx-react-lite";
-import { toJS } from "mobx";
+import { action, makeObservable, observable, runInAction, toJS } from "mobx";
 import { useId } from "react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/core/utils/cn";
@@ -26,6 +27,8 @@ import { recordValueIssueMessage } from "./record-value-issue-message";
 export type RecordFieldSaveOutcome = { saved: boolean; invalid?: string[] };
 
 export class RecordFieldValueStore extends BaseFormStore<{ value: unknown }> {
+  private sent: { value: unknown } | null = null;
+
   constructor(
     rootStore: RootStore,
     readonly field: RecordFieldView,
@@ -34,26 +37,46 @@ export class RecordFieldValueStore extends BaseFormStore<{ value: unknown }> {
     private readonly done: () => void,
   ) {
     super(rootStore, { value: initialValue });
+    makeObservable<this, "sent" | "setSent">(this, { sent: observable.ref, setSent: action });
+  }
+  override get hasUnsavedChanges(): boolean {
+    return super.hasUnsavedChanges || this.sent !== null;
   }
   onSubmit = async () => this.apply(false);
   apply = async (clear: boolean) => {
     if (this.isReadOnly || this.isLoading) return;
+    if (!clear && equal(toJS(this.form), this.sent)) {
+      this.setIsLoading(true);
+      return;
+    }
     const value = clear ? null : recordInputValue(toJS(this.form.value), this.field);
     const invalid = value && recordValueIssueMessage(this.rootStore, value, this.field);
     if (invalid) {
       this.showInvalid([invalid]);
       return;
     }
+    const sent = toJS(this.form);
+    this.setSent(sent);
     this.setIsLoading(true);
     try {
-      const outcome = await this.save(clear ? null : recordWriteValue(toJS(this.form.value), this.field));
-      if (outcome.saved) {
-        this.onInitOrRefresh(toJS(this.form));
+      const outcome = await this.save(clear ? null : recordWriteValue(sent.value, this.field));
+      if (!outcome.saved) {
+        if (outcome.invalid?.length && equal(toJS(this.form), sent)) this.showInvalid(outcome.invalid);
+      } else if (this.sent === sent && this.isLoading) {
+        this.setSent(null);
+        this.onInitOrRefresh(sent);
         this.done();
-      } else if (outcome.invalid?.length) this.showInvalid(outcome.invalid);
+      } else runInAction(() => (this.savedState = sent));
     } finally {
-      this.setIsLoading(false);
+      if (this.sent === sent) {
+        this.setSent(null);
+        this.setIsLoading(false);
+      }
     }
+  };
+  reopen = () => this.setIsLoading(false);
+  private setSent = (sent: { value: unknown } | null) => {
+    this.sent = sent;
   };
   private showInvalid(errors: string[]) {
     this.setError({ errors: [], properties: { value: { errors } } });

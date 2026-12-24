@@ -138,7 +138,7 @@ afterEach(() => {
 });
 
 describe("a list cell that is being edited", () => {
-  it("goes on to the next cell with Tab once the value is saved", async () => {
+  it("goes on to the next cell with Tab while the value is being saved", async () => {
     press("Tab");
     expect(updateRecordField).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({ id: RECORD }),
@@ -146,12 +146,13 @@ describe("a list cell that is being edited", () => {
       { kind: "text", value: "Call back on Monday" },
       expect.any(Function),
     );
+    expect(cell(REFERENCE)).not.toBeNull();
+    expect(document.activeElement).toBe(cell(REFERENCE));
 
     await finishSaving();
 
     expect(cell(REMARKS)).toBeNull();
     expect(document.activeElement).toBe(cell(REFERENCE));
-    expect(cell(REFERENCE)).not.toBeNull();
   });
 
   it("goes on to the next row of a list in a sheet when the saved value takes its own row out of the list", async () => {
@@ -218,16 +219,17 @@ describe("a list cell that is being edited", () => {
     expect(document.activeElement).toBe(edit(REMARKS));
   });
 
-  it.each(["Enter", "Escape"])("still goes on to the next cell when %s follows Tab during the save", async (key) => {
+  it.each(["Enter", "Escape"])("closes only the next cell when %s follows Tab during the save", async (key) => {
     press("Tab");
     press(key);
-    expect(cell(REMARKS)).not.toBeNull();
+    expect(cell(REMARKS)?.value).toBe("Call back on Monday");
+    expect(cell(REFERENCE)).toBeNull();
+    expect(document.activeElement).toBe(edit(REFERENCE));
 
     await finishSaving();
 
     expect(updateRecordField).toHaveBeenCalledOnce();
     expect(cell(REMARKS)).toBeNull();
-    expect(cell(REFERENCE)).not.toBeNull();
-    expect(document.activeElement).toBe(cell(REFERENCE));
+    expect(document.activeElement).toBe(edit(REFERENCE));
   });
 });

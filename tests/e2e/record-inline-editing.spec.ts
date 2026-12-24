@@ -1,11 +1,13 @@
 import { randomUUID } from "node:crypto";
-import type { Locator, Page } from "@playwright/test";
+import type { Locator, Page, Request } from "@playwright/test";
 import { presetId } from "../../features/records/crm-preset";
-import { RecordModelSchema } from "../../features/records/record-model.schema";
+import { recordColumns } from "../../features/records/record-columns";
+import { RecordDtoSchema, RecordModelSchema } from "../../features/records/record-model.schema";
 import { RecordOperationResultSchema } from "../../features/records/record-query.schema";
 import { anyWorkspaceUrlPattern, companyPath, companyUrlPattern, pagePath, publicPath } from "./app-paths";
 import { expect, test, collectPageErrors, desktopOnly } from "./fixtures";
-import { postOk } from "./api";
+import { createRecord, postOk } from "./api";
+import { holdServerActions, invokesServerAction, serverActionIds } from "./server-actions";
 import { openItemMenu } from "./item-actions";
 import { openSidebar } from "./sidebar";
 import { chooseTopBarAction } from "./top-bar";
@@ -107,6 +109,37 @@ async function createLabList(page: Page, contactTypeId: string) {
     },
   });
   return type.id;
+}
+
+const RECORD_ACTIONS = "app/[locale]/(protected)/w/[workspace]/records/actions.ts";
+
+function rowIds(rows: Locator) {
+  return rows.evaluateAll((elements) => elements.map((element) => element.getAttribute("data-row-id") ?? ""));
+}
+
+async function openFirstCell(rows: Locator) {
+  const row = rows.first();
+  await row.getByRole("button", { name: "Edit Name", exact: true }).press("Enter");
+  await expect(row.locator("[data-in-place-editor] input, [data-in-place-editor] textarea").first()).toBeFocused();
+}
+
+async function typeOverCell(page: Page, value: string) {
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.type(value);
+}
+
+async function storedValues(page: Page, typeId: string, recordIds: string[], fieldIds: string[]) {
+  const records = await Promise.all(
+    recordIds.map(async (recordId) =>
+      RecordDtoSchema.parse(await postOk(page, "/api/v1/records/read", { typeId, recordId })),
+    ),
+  );
+  return records.map(({ fields }) =>
+    fieldIds.map((fieldId) => {
+      const result = fields.find((field) => field.fieldId === fieldId)?.result;
+      return result?.state === "value" && "value" in result.value ? result.value.value : null;
+    }),
+  );
 }
 
 test("rows and cards open the record drawer and keep the existing row actions", async ({
@@ -321,6 +354,7 @@ test("edits every field type inline in rows and on board cards, with validation,
   await page.keyboard.press("Tab");
   await expect(row).toContainText("Tabbed text");
   await expect(row.locator('[data-in-place-editor] input').first()).toBeFocused();
+  await expect(inPlace).toHaveCount(1);
   await expect(row.locator("[data-in-place-editor]")).toHaveAttribute(
     "data-in-place-editor",
     (await readModel(page)).fields.find((field) => field.typeId === typeId && field.label === "Number")!.id,
@@ -440,6 +474,128 @@ test("edits every field type inline in rows and on board cards, with validation,
   await expect(cardEditor).toHaveCount(0);
   await expect(card).toContainText("80");
   await expect(page).toHaveURL(companyUrlPattern(companyId, `/records/${typeId}\\?`));
+  expect(errors).toEqual([]);
+});
+
+test("keeps what is typed into four cells of two rows with the keyboard while the first one is still being saved", async ({
+  page,
+  database,
+  companyId,
+  workspace,
+}) => {
+  desktopOnly("Tab moves between the cells of the desktop table; phone rows render no table cells");
+  test.setTimeout(180000);
+  const typeId = presetId(companyId, "service");
+  const cells = [presetId(companyId, "service.name"), presetId(companyId, "service.amount")];
+  for (const name of ["Setup", "Training"]) await createRecord(page, companyId, "service", { name });
+  const others = recordColumns(typeId, await readModel(page)).filter(({ id }) => !cells.includes(id));
+  await database.query(
+    'INSERT INTO "P13n" (id,"companyId","userId","p13nId","columnOrder","hiddenColumns","updatedAt") VALUES ($1,$2,$3,$4,$5,$6,NOW())',
+    [randomUUID(), companyId, workspace.userId, `records:${typeId}`, cells, others.map(({ id }) => id)],
+  );
+  await page.goto(companyPath(companyId, `/records/${typeId}`));
+  await expect(page.locator("#records-add")).toBeEnabled();
+  await page.waitForLoadState("networkidle");
+  const errors = collectPageErrors(page);
+  const rows = page.locator("tbody [data-row-id]");
+  await expect(rows).toHaveCount(2);
+  const order = await rowIds(rows);
+
+  const releaseSaves = await holdServerActions(page, serverActionIds(RECORD_ACTIONS, "mutateRecordAction"));
+  await openFirstCell(rows);
+  await typeOverCell(page, "Setup on site");
+  await page.keyboard.press("Tab");
+  await typeOverCell(page, "120");
+  await page.keyboard.press("Tab");
+  await typeOverCell(page, "Training on site");
+  await page.keyboard.press("Tab");
+  await typeOverCell(page, "340");
+  await page.keyboard.press("Enter");
+  releaseSaves();
+
+  await expect
+    .poll(() => storedValues(page, typeId, order, cells))
+    .toEqual([
+      ["Setup on site", "120"],
+      ["Training on site", "340"],
+    ]);
+  await expect(rows.locator("[data-in-place-editor]")).toHaveCount(0);
+  await expect(rows.filter({ hasText: "Setup on site" })).toContainText("120.00");
+  await expect(rows.filter({ hasText: "Training on site" })).toContainText("340.00");
+  expect(errors).toEqual([]);
+});
+
+test("keeps what is typed into the list inside a record while the record around it is read again", async ({
+  page,
+  database,
+  companyId,
+  workspace,
+}) => {
+  desktopOnly("Tab moves between the cells of the desktop table; phone rows render no table cells");
+  test.setTimeout(180000);
+  const typeId = presetId(companyId, "lineItem");
+  const cells = [presetId(companyId, "lineItem.name"), presetId(companyId, "lineItem.quantity")];
+  const deal = await createRecord(page, companyId, "deal", { name: "Two lines" });
+  for (const name of ["Setup", "Training"]) {
+    await createRecord(
+      page,
+      companyId,
+      "lineItem",
+      { name },
+      { links: [{ relationId: presetId(companyId, "lineItem.deal"), direction: "outgoing", record: deal }] },
+    );
+  }
+  await database.query(
+    'INSERT INTO "P13n" (id,"companyId","userId","p13nId",settings,"updatedAt","columnOrder","hiddenColumns") VALUES ($1,$2,$3,$4,$5,NOW(),ARRAY[]::text[],ARRAY[]::text[])',
+    [
+      randomUUID(),
+      companyId,
+      workspace.userId,
+      `sublist-columns:${typeId}`,
+      JSON.stringify({ columns: cells, version: 2 }),
+    ],
+  );
+  await page.goto(companyPath(companyId, `/records/${deal.typeId}/${deal.recordId}`));
+  const main = page.getByRole("main");
+  await page.waitForLoadState("networkidle");
+  const overview = main.getByRole("tab", { name: "Overview", exact: true });
+  if (await overview.isVisible()) await overview.click();
+  const lines = main.getByRole("region", { name: "Line items", exact: true });
+  await expect(lines.getByRole("columnheader", { name: /Quantity/ })).toBeVisible();
+  await expect(lines.getByRole("columnheader", { name: /Pricing/ })).toHaveCount(0);
+  const errors = collectPageErrors(page);
+  const rows = lines.locator("tbody [data-row-id]");
+  await expect(rows).toHaveCount(2);
+  const order = await rowIds(rows);
+
+  // The page reads its record once more by itself. Only the second read, for the list inside it, locks the record.
+  const reads = serverActionIds(RECORD_ACTIONS, "getRecordEditorAction");
+  const isRead = (request: Request) => invokesServerAction(request, reads);
+  const releaseSaves = await holdServerActions(page, serverActionIds(RECORD_ACTIONS, "mutateRecordAction"));
+  const releaseReads = await holdServerActions(page, reads, { from: 2 });
+  await openFirstCell(rows);
+  await typeOverCell(page, "Setup on site");
+  await page.keyboard.press("Tab");
+  await typeOverCell(page, "12");
+  const lockingRead = page.waitForRequest(isRead).then(() => page.waitForRequest(isRead));
+  releaseSaves();
+  await lockingRead;
+  await page.keyboard.press("Tab");
+  await typeOverCell(page, "Training on site");
+  await page.keyboard.press("Tab");
+  await typeOverCell(page, "34");
+  releaseReads();
+  await page.keyboard.press("Enter");
+
+  await expect
+    .poll(() => storedValues(page, typeId, order, cells))
+    .toEqual([
+      ["Setup on site", "12"],
+      ["Training on site", "34"],
+    ]);
+  await expect(rows.locator("[data-in-place-editor]")).toHaveCount(0);
+  await expect(rows.filter({ hasText: "Setup on site" })).toContainText("12");
+  await expect(rows.filter({ hasText: "Training on site" })).toContainText("34");
   expect(errors).toEqual([]);
 });
 
