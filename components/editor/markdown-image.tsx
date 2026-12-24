@@ -6,7 +6,12 @@ import type { ExtraProps } from "react-markdown";
 import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 
-import { currentOrigin, rememberLoadedRemoteImage, remoteImageHost, shouldLoadImageSource } from "./remote-image";
+import {
+  currentOrigin,
+  rememberLoadedRemoteImage,
+  remoteImageHost,
+  shouldLoadImageSource,
+} from "@/core/rich-text/remote-image";
 
 const subscribeToNothing = () => () => {};
 

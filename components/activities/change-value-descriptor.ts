@@ -12,7 +12,7 @@ import type { RecordIdentityProvider } from "@/generated/prisma";
 
 import { isEmpty } from "@/features/event/audit-changes";
 import { USER_STATUS_COLORS_MAP } from "@/constants/user-statuses";
-import { serializeJSONToMarkdown } from "@/components/editor/editor.utils";
+import { serializeJSONToMarkdown } from "@/core/rich-text/markdown";
 import { memberName } from "@/core/utils/member-name";
 
 type RecordHistoryDisplayValue = z.infer<typeof RecordHistoryDisplayValueSchema>;

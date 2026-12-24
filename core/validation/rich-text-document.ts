@@ -1,6 +1,6 @@
 import { Node } from "@tiptap/pm/model";
 
-import { editorSchema } from "@/components/editor/editor-extensions";
+import { editorSchema } from "@/core/rich-text/document-schema";
 import { isJsonObject } from "@/core/utils/json-object";
 
 export const MAX_RICH_TEXT_JSON_SIZE = 262_144;

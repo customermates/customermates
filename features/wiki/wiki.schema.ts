@@ -2,7 +2,7 @@ import type { Data } from "@/core/validation/validation.utils";
 
 import { z } from "zod";
 
-import { parseMarkdownToJSON, serializeJSONToMarkdown } from "@/components/editor/editor.utils";
+import { parseMarkdownToJSON, serializeJSONToMarkdown } from "@/core/rich-text/markdown";
 import { MAX_RICH_TEXT_MARKDOWN_LENGTH } from "@/core/validation/rich-text-document";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { containsMarkerToken } from "@/core/validation/untrusted-markers";

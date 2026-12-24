@@ -25,7 +25,7 @@ vi.mock("@/app/[locale]/(protected)/w/[workspace]/wiki/actions", () => ({
   getWikiPageAction: vi.fn(),
   updateWikiPageAction: vi.fn(),
 }));
-vi.mock("@/components/editor/editor.utils", () => ({
+vi.mock("@/core/rich-text/markdown", () => ({
   parseMarkdownToJSON: (markdown: string) => ({ markdown }),
   serializeJSONToMarkdown: () => "",
 }));

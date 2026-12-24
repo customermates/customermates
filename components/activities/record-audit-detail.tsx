@@ -15,7 +15,7 @@ import {
 } from "./activities-row";
 import { actorDisplayName } from "./activity-row-labels";
 import { auditChangeKind, ChangeRow, ChangeValue, FieldChangeRow } from "./change-value";
-import { serializeJSONToMarkdown } from "@/components/editor/editor.utils";
+import { serializeJSONToMarkdown } from "@/core/rich-text/markdown";
 import { membersDescriptor, recordsDescriptor, recordValueDescriptor } from "./change-value-descriptor";
 import { hasNotesDiff, NotesDiff } from "./notes-diff";
 import { eventLabel } from "@/features/event/event-label";

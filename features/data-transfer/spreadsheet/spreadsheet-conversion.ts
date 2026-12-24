@@ -11,7 +11,7 @@ import type {
   SpreadsheetTable,
 } from "./spreadsheet.schema";
 
-import { parseMarkdownToJSON } from "@/components/editor/editor.utils";
+import { parseMarkdownToJSON } from "@/core/rich-text/markdown";
 import { normalizePhoneNumber } from "@/core/utils/phone-number";
 import { idFromText } from "@/features/records/deterministic-id";
 import { channelClass } from "@/features/records/record-identity-provider";

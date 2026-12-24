@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type { JSONContent } from "@tiptap/core";
 import { WikiMarkdownSchema } from "@/features/wiki/wiki.schema";
-import { parseMarkdownToJSON } from "@/components/editor/editor.utils";
+import { parseMarkdownToJSON } from "@/core/rich-text/markdown";
 import { extractWikiSourceDocument } from "../website-source-extract";
 
 import { APP_LOCALES } from "@/i18n/locale-registry";

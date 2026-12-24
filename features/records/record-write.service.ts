@@ -25,7 +25,7 @@ import { CustomErrorCode } from "@/core/validation/validation.types";
 import { unwindFailure } from "@/core/validation/failure-unwind";
 import { MAX_RICH_TEXT_JSON_SIZE } from "@/core/validation/rich-text-document";
 import { sha256Hex } from "@/core/utils/hmac";
-import { parseMarkdownToJSON, serializeJSONToMarkdown } from "@/components/editor/editor.utils";
+import { parseMarkdownToJSON, serializeJSONToMarkdown } from "@/core/rich-text/markdown";
 import { normalizeRecordScalar, sameRecordResult } from "./record-value-normalization";
 import { valueResult } from "./calculation";
 import { decodeRecordValue } from "./record-storage";

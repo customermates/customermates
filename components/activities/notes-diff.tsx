@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-import { serializeJSONToMarkdown } from "@/components/editor/editor.utils";
+import { serializeJSONToMarkdown } from "@/core/rich-text/markdown";
 import { markdownImageComponents } from "@/components/editor/markdown-image";
 import { cn } from "@/core/utils/cn";
 

@@ -18,7 +18,7 @@ vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("@/core/utils/toast-zod-error-tree", () => ({ toastZodErrorTree: vi.fn() }));
 
 import { Editor } from "@/components/editor/editor";
-import { parseMarkdownToJSON } from "@/components/editor/editor.utils";
+import { parseMarkdownToJSON } from "@/core/rich-text/markdown";
 import { WIKI_HEADING_ID_PREFIX } from "../wiki-page-outline";
 import { WikiPageStore } from "../wiki-page.store";
 

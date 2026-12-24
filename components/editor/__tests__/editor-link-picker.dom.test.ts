@@ -1,9 +1,10 @@
 import { Editor } from "@tiptap/core";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { baseExtensions } from "../editor-extensions";
+import { baseExtensions } from "@/core/rich-text/document-schema";
+import { parseMarkdownToJSON, serializeJSONToMarkdown } from "@/core/rich-text/markdown";
+
 import { insertEditorLink } from "../editor-link-picker";
-import { parseMarkdownToJSON, serializeJSONToMarkdown } from "../editor.utils";
 
 const editors: Editor[] = [];
 const link = { href: "/wiki?page=10000000-0000-4000-8000-000000000001", title: "Support process" };

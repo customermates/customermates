@@ -233,15 +233,8 @@
       "files": [
         "features/command-palette/search-catalog-corpus.ts",
         "features/command-palette/search-command-catalog.interactor.ts",
-        "features/data-transfer/spreadsheet/spreadsheet-conversion.ts",
         "features/docs/app-links.ts",
-        "features/mcp-tools/untrusted-record-content.ts",
-        "features/messaging/message-body.tsx",
-        "features/records/record-write.service.ts",
-        "features/wiki/wiki-content.ts",
-        "features/wiki/wiki-link-targets.ts",
-        "features/wiki/wiki-markdown-links.ts",
-        "features/wiki/wiki.schema.ts"
+        "features/messaging/message-body.tsx"
       ],
       "rules": {
         "import/no-restricted-paths": [
@@ -298,7 +291,7 @@
       }
     },
     {
-      "files": ["core/fumadocs/schemas/common.ts", "core/validation/rich-text-document.ts"],
+      "files": ["core/fumadocs/schemas/common.ts"],
       "rules": {
         "import/no-restricted-paths": [
           "error",

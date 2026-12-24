@@ -5,7 +5,7 @@ import {
   parseMarkdownToJSON,
   sameApartFromBlanks,
   serializeJSONToMarkdown,
-} from "../editor.utils";
+} from "../markdown";
 
 const roundTrip = (markdown: string) => serializeJSONToMarkdown(parseMarkdownToJSON(markdown));
 

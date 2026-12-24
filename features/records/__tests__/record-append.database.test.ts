@@ -36,7 +36,7 @@ const { ApplyRecordConfigurationInteractor } = await import("../apply-record-con
 const { RecordConfigurationService } = await import("../record-configuration.service");
 const { RecordConfigurationWriter } = await import("../record-configuration-writer");
 const { createCrmPreset, presetId } = await import("../crm-preset");
-const { serializeJSONToMarkdown } = await import("@/components/editor/editor.utils");
+const { serializeJSONToMarkdown } = await import("@/core/rich-text/markdown");
 const { createTestRecordRepo, preloadTestRecordRepo } = await import("@/tests/helpers/record-repository");
 
 const describeDatabase = getLocalDatabaseTestUrl() ? describe : describe.skip;

@@ -4,7 +4,7 @@ import taskListsPlugin from "markdown-it-task-lists";
 import { MarkdownParser, MarkdownSerializer } from "prosemirror-markdown";
 import { Node } from "@tiptap/pm/model";
 
-import { editorSchema } from "@/components/editor/editor-extensions";
+import { editorSchema } from "./document-schema";
 
 type MdToken = {
   type: string;

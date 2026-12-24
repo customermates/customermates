@@ -12,8 +12,9 @@ vi.mock("../editor-floating-menu", () => ({
     createElement("div", { "data-slash-menu": "" }, children),
 }));
 
+import { baseExtensions } from "@/core/rich-text/document-schema";
+
 import { Editor } from "../editor";
-import { baseExtensions } from "../editor-extensions";
 import { SlashMenu } from "../slash-menu";
 import { opensSlashMenuAt } from "../slash-trigger";
 
