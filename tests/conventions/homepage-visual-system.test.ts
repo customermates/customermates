@@ -175,7 +175,7 @@ describe("homepage visual-system adoption", () => {
     expect(stage).not.toContain("aria-live");
     expect(stage).toContain("eager={index === 0}");
     expect(stage).toContain("if (window.matchMedia?.(LIVE_STAGE_MEDIA).matches) setLive(true);");
-    expect(stage).not.toContain("glass-surface pointer-events-none absolute");
+    expect(stage).not.toContain("mk-glass pointer-events-none absolute");
     expect(stage).toContain("STAGE_MAX_TILT_DEG = 12");
     expect(stage).toContain("STAGE_MIN_SCALE = 0.94");
     expect(stage).toContain("lg:[transform:rotateX(var(--stage-tilt,0deg))_scale(var(--stage-scale,1))]");

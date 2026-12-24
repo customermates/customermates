@@ -473,7 +473,7 @@ export function HomepageProductStage({
       <div
         ref={listRef}
         aria-label={label}
-        className="glass-surface relative z-10 mx-auto mt-8 flex w-fit max-w-full snap-x gap-0.5 overflow-x-auto rounded-full p-1 [scrollbar-width:none]"
+        className="mk-glass relative z-10 mx-auto mt-8 flex w-fit max-w-full snap-x gap-0.5 overflow-x-auto rounded-full p-1 [scrollbar-width:none]"
         role="tablist"
         onPointerDown={() => setStopped(true)}
       >
