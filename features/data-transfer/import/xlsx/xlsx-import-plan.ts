@@ -27,9 +27,13 @@ import {
   type RecordAddressPart,
 } from "@/features/records/record-address-value";
 import { REGISTERED_LOCALES } from "@/i18n/locale-registry";
-import { requiredNamePart, splitPersonName } from "@/features/data-transfer/spreadsheet/spreadsheet-values";
+import {
+  matchOptionKey,
+  requiredNamePart,
+  splitPersonName,
+} from "@/features/data-transfer/spreadsheet/spreadsheet-values";
 
-import { normalizeXlsxHeader, xlsxImportFields, XLSX_CHANNELS_KEY, XLSX_SKIP_KEY } from "./xlsx-mapping";
+import { xlsxImportFields, XLSX_CHANNELS_KEY, XLSX_SKIP_KEY } from "./xlsx-mapping";
 import {
   parseRecordAddressPart,
   parseXlsxChannelsCell,
@@ -271,7 +275,7 @@ function xlsxMatchKey(value: RecordScalar | null | undefined): string | null {
     case "member":
     case "date":
     case "dateTime":
-      return normalizeXlsxHeader(value.value) || value.value.trim() || null;
+      return matchOptionKey(value.value) || null;
     case "decimal":
       return value.value;
     case "boolean":

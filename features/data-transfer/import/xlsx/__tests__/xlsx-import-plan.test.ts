@@ -249,6 +249,44 @@ describe("xlsx import planning", () => {
     expect(plan[2].issues.map((issue) => issue.code)).toEqual(["duplicateMatch"]);
   });
 
+  it("tells values apart that differ in their punctuation or accents when it matches records", () => {
+    const existing = ["RE 1-12", "RE 11-2", "Phase 11", "C", "Muller GmbH"].map(
+      (name, index): RecordDto => ({
+        ref: { typeId: PROJECT, recordId: `60000000-0000-4000-8000-00000000000${index + 1}` },
+        version: 1,
+        schemaRevision: model.revision,
+        createdAt: now,
+        updatedAt: now,
+        fields: [{ fieldId: fields.name.id, result: { state: "value", value: { kind: "text", value: name } } }],
+        assignedUserIds: [],
+        assignedUsers: [],
+        memberUsers: [],
+        relationships: [],
+      }),
+    );
+    const cells = [" re  11-2 ", "RE 1-12", "RE 111-2", "Phase 1.1", "C++", "Müller GmbH"];
+    const plan = planXlsxImport(
+      input(
+        ["Name"],
+        [`field:${fields.name.id}`],
+        cells.map((cell, index) => ({ sheetRow: index + 2, cells: [cell] })),
+      ),
+      "update",
+      `field:${fields.name.id}`,
+      { records: existing },
+      newId,
+      now,
+    );
+    expect(plan.map((row) => row.record?.ref.recordId ?? row.skipped)).toEqual([
+      existing[1].ref.recordId,
+      existing[0].ref.recordId,
+      "noMatch",
+      "noMatch",
+      "noMatch",
+      "noMatch",
+    ]);
+  });
+
   it("adds the numbers of Channels columns as identities and keeps a record's other identities", () => {
     const created = planXlsxImport(
       {
