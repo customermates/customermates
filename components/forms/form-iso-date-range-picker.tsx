@@ -1,37 +1,19 @@
 "use client";
 
 import type { DateDisplayFormat } from "@/constants/date-format";
-import type { DateRange } from "react-day-picker";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { observer } from "mobx-react-lite";
-import { CalendarIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { startOfMonth } from "date-fns";
 
-import { Calendar, focusCalendarDay } from "@/components/ui/calendar";
-import { Button } from "@/components/ui/button";
-import { FormLabel } from "./form-label";
-import { InputClearButton } from "@/components/ui/input-clear-button";
-import {
-  RANGE_PRESET_KEYS,
-  fromLocalIso,
-  localTimeValue,
-  rangeForPreset,
-  toLocalIso,
-  withTimeOf,
-} from "@/components/ui/iso-date-values";
-import type { RangePresetKey } from "@/components/ui/iso-date-values";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Separator } from "@/components/ui/separator";
-import { TimeInput } from "@/components/ui/time-input";
+import { IsoDateRangePicker } from "@/components/ui/iso-date-range-picker";
+import { fromLocalIso } from "@/components/ui/iso-date-values";
 import { cn } from "@/core/utils/cn";
-import { useIsWiderThan } from "@/hooks/use-media-query";
-import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
 import { fieldDescribedBy } from "./field-ids";
 import { useAppForm } from "./form-context";
 import { FormFieldNotes } from "./form-field-notes";
+import { FormLabel } from "./form-label";
 import { useFormFieldErrors } from "./use-form-field";
 
 type Props = {
@@ -55,7 +37,7 @@ export const FormIsoDateRangePicker = observer(
     label,
     placeholder,
     required,
-    displayFormat = "descriptiveLong",
+    displayFormat,
     dateOnly = true,
     className,
     containerClassName,
@@ -63,160 +45,36 @@ export const FormIsoDateRangePicker = observer(
     onPicked,
   }: Props) => {
     const t = useTranslations();
-    const resolvedPlaceholder = placeholder ?? t("Common.inputs.dateRangePlaceholder");
     const store = useAppForm();
-    const intlStore = useHydratedIntlStore();
+    const [open, setOpen] = useState(false);
 
     const raw = store?.getValue(id);
     const domId = inputId ?? id;
-    const csvValue = typeof raw === "string" ? raw : undefined;
-    const parsedRange = parseRange(csvValue, dateOnly);
+    const range = parseRange(typeof raw === "string" ? raw : undefined, dateOnly);
     const { hasError, message } = useFormFieldErrors(id);
     const isLoading = store?.isLoading ?? false;
     const isReadOnly = !isLoading && (store?.isReadOnly ?? false);
     const canEdit = !isReadOnly && !isLoading;
-    const [open, setOpen] = useState(false);
 
-    const resolvedLabel = label ?? undefined;
-
-    const formatter = dateOnly ? intlStore.dateFormatMap[displayFormat] : intlStore.dateTimeFormatMap[displayFormat];
-
-    const [currentMonth, setCurrentMonth] = useState<Date>(() => startOfMonth(parsedRange?.from ?? new Date()));
-    const isWide = useIsWiderThan("sm");
-
-    useEffect(() => {
-      if (parsedRange?.from) setCurrentMonth(startOfMonth(parsedRange.from));
-    }, [parsedRange?.from?.getTime()]);
-
-    function commit(range: DateRange | undefined) {
-      if (isReadOnly || isLoading) return;
-
-      if (!range || !range.from || !range.to) {
-        store?.onChange(id, undefined);
-        return;
-      }
-      store?.onChange(id, `${toLocalIso(range.from, dateOnly)},${toLocalIso(range.to, dateOnly)}`);
-      setCurrentMonth(startOfMonth(range.from));
-    }
-
-    function handleSelect(next: DateRange | undefined) {
-      if (!next || !next.from || !next.to) {
-        if (next?.from && !next?.to) return;
-        commit(undefined);
-        return;
-      }
-
-      if (!dateOnly && parsedRange)
-        commit({ from: withTimeOf(next.from, parsedRange.from), to: withTimeOf(next.to, parsedRange.to) });
-      else commit(next);
-      if (dateOnly && next.from.getTime() !== next.to.getTime()) onPicked?.();
-    }
-
-    function handleTimeChange(side: "from" | "to", value: string) {
-      if (!parsedRange) return;
-      const segments = value.split(":").map((p) => Number(p));
-      const [hours, minutes, seconds = 0] = segments;
-      if (![hours, minutes, seconds].every((n) => Number.isFinite(n))) return;
-      const next = {
-        from: new Date(parsedRange.from),
-        to: new Date(parsedRange.to),
-      };
-      next[side].setHours(hours, minutes, seconds, 0);
-      commit(next);
-    }
-
-    function handlePreset(key: RangePresetKey) {
-      const range = rangeForPreset(key);
-      const next = { from: range.from, to: range.to };
-      if (!dateOnly && parsedRange) {
-        next.from.setHours(
-          parsedRange.from.getHours(),
-          parsedRange.from.getMinutes(),
-          parsedRange.from.getSeconds(),
-          0,
-        );
-        next.to.setHours(parsedRange.to.getHours(), parsedRange.to.getMinutes(), parsedRange.to.getSeconds(), 0);
-      }
-      commit(next);
-      if (dateOnly) onPicked?.();
-    }
-
-    const fromTimeValue = parsedRange ? localTimeValue(parsedRange.from) : "";
-    const toTimeValue = parsedRange ? localTimeValue(parsedRange.to) : "";
-
-    const triggerLabel = parsedRange
-      ? `${formatter(parsedRange.from)} – ${formatter(parsedRange.to)}`
-      : resolvedPlaceholder;
-
-    const calendarSelected: DateRange | undefined = parsedRange
-      ? { from: parsedRange.from, to: parsedRange.to }
-      : undefined;
-
-    const panel = (
-      <>
-        <Calendar
-          disabled={isLoading}
-          mode="range"
-          month={currentMonth}
-          numberOfMonths={isWide ? 2 : 1}
-          selected={calendarSelected}
-          onMonthChange={setCurrentMonth}
-          onSelect={isReadOnly ? undefined : handleSelect}
-        />
-
-        {!dateOnly && (
-          <>
-            <Separator />
-
-            <div className="flex flex-col gap-3 p-3 sm:flex-row">
-              <div className="flex flex-1 flex-col gap-1.5">
-                <FormLabel className="text-xs text-muted-foreground" htmlFor={`${domId}-time-from`}>
-                  {t("Common.datePresets.startTime")}
-                </FormLabel>
-
-                <TimeInput
-                  disabled={isLoading || !parsedRange}
-                  id={`${domId}-time-from`}
-                  use12Hour={intlStore.use12Hour}
-                  value={fromTimeValue}
-                  onChange={(v) => handleTimeChange("from", v)}
-                />
-              </div>
-
-              <div className="flex flex-1 flex-col gap-1.5">
-                <FormLabel className="text-xs text-muted-foreground" htmlFor={`${domId}-time-to`}>
-                  {t("Common.datePresets.endTime")}
-                </FormLabel>
-
-                <TimeInput
-                  disabled={isLoading || !parsedRange}
-                  id={`${domId}-time-to`}
-                  use12Hour={intlStore.use12Hour}
-                  value={toTimeValue}
-                  onChange={(v) => handleTimeChange("to", v)}
-                />
-              </div>
-            </div>
-          </>
-        )}
-
-        <Separator />
-
-        <div className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-3">
-          {RANGE_PRESET_KEYS.map((key) => (
-            <Button
-              key={key}
-              disabled={isLoading}
-              size="sm"
-              type="button"
-              variant="secondary"
-              onClick={isReadOnly ? undefined : () => handlePreset(key)}
-            >
-              {t(`Common.datePresets.${key}`)}
-            </Button>
-          ))}
-        </div>
-      </>
+    const picker = (
+      <IsoDateRangePicker
+        className={cn(range && "active:scale-100", className)}
+        dateOnly={dateOnly}
+        describedBy={fieldDescribedBy(domId, message)}
+        disabled={isLoading}
+        displayFormat={displayFormat}
+        from={range?.from}
+        id={domId}
+        inline={inline}
+        invalid={hasError}
+        open={canEdit && open}
+        placeholder={placeholder ?? t("Common.inputs.dateRangePlaceholder")}
+        readOnly={isReadOnly}
+        to={range?.to}
+        onChange={(value) => store?.onChange(id, value?.join(","))}
+        onOpenChange={canEdit ? setOpen : undefined}
+        onPicked={onPicked}
+      />
     );
 
     if (inline) {
@@ -227,7 +85,7 @@ export const FormIsoDateRangePicker = observer(
           data-invalid={hasError || undefined}
           role="group"
         >
-          {panel}
+          {picker}
 
           <FormFieldNotes inset domId={domId} error={message} />
         </div>
@@ -236,48 +94,15 @@ export const FormIsoDateRangePicker = observer(
 
     return (
       <div className={cn("flex flex-col gap-1.5", containerClassName)}>
-        {resolvedLabel && (
+        {label && (
           <FormLabel fieldId={id} htmlFor={domId}>
-            {resolvedLabel}
+            {label}
 
             {required ? <span className="text-destructive"> *</span> : null}
           </FormLabel>
         )}
 
-        <Popover open={canEdit && open} onOpenChange={canEdit ? setOpen : undefined}>
-          <PopoverTrigger asChild>
-            <Button
-              aria-describedby={fieldDescribedBy(domId, message)}
-              aria-disabled={isReadOnly || undefined}
-              aria-invalid={hasError}
-              className={cn(
-                "w-full justify-start text-left font-normal",
-                !parsedRange && "text-muted-foreground",
-                parsedRange && "active:scale-100",
-                className,
-              )}
-              data-field-state={isReadOnly ? "read-only" : undefined}
-              disabled={isLoading}
-              id={domId}
-              type="button"
-              variant="field"
-            >
-              <CalendarIcon className="mr-2 size-4 shrink-0" />
-
-              <span className="truncate flex-1">{triggerLabel}</span>
-
-              {parsedRange && !isReadOnly && !isLoading ? <InputClearButton onClear={() => commit(undefined)} /> : null}
-            </Button>
-          </PopoverTrigger>
-
-          <PopoverContent
-            align="start"
-            className="w-auto max-h-(--radix-popover-content-available-height) overflow-y-auto p-0"
-            onOpenAutoFocus={focusCalendarDay}
-          >
-            {panel}
-          </PopoverContent>
-        </Popover>
+        {picker}
 
         <FormFieldNotes domId={domId} error={message} />
       </div>

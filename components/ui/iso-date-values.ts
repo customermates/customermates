@@ -79,3 +79,10 @@ export function localTimeValue(date: Date): string {
   const s = String(date.getSeconds()).padStart(2, "0");
   return `${h}:${m}:${s}`;
 }
+
+export function withTimeValue(day: Date, value: string): Date | undefined {
+  const [hours, minutes, seconds = 0] = value.split(":").map(Number);
+  const date = new Date(day);
+  date.setHours(hours, minutes, seconds, 0);
+  return Number.isNaN(date.getTime()) ? undefined : date;
+}
