@@ -485,6 +485,28 @@ test.describe("public pages on a narrow phone", () => {
     }
   });
 
+  test("make a card of the blog as high as its text, and equally high only beside each other", async ({
+    browser,
+  }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    const heights = async () => {
+      const cards = visitor.page.locator('[data-hub-results] [data-slot="link-card"]');
+      return new Set(await cards.evaluateAll((all) => all.map((card) => Math.round(card.getBoundingClientRect().height))));
+    };
+    try {
+      const { page } = visitor;
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(publicPath("/blog"));
+      expect((await heights()).size).toBeGreaterThan(1);
+
+      await page.setViewportSize({ width: 1440, height: 900 });
+      expect((await heights()).size).toBe(1);
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+
   test("show every channel, agent and footer badge to people who switched motion off", async ({
     browser,
   }, testInfo) => {
