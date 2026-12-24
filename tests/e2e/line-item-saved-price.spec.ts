@@ -2,7 +2,6 @@ import type { Locator, Page } from "@playwright/test";
 import type { Client } from "pg";
 
 import { randomUUID } from "node:crypto";
-import { omit } from "lodash";
 import { presetId } from "../../features/records/crm-preset";
 import { postOk, readModel } from "./api";
 import { companyPath } from "./app-paths";
@@ -15,6 +14,7 @@ async function useLiveUnitPrice(page: Page, database: Client, companyId: string)
   const model = await readModel(database, companyId);
   const field = model.fields.find((entry) => entry.id === id("lineItem.effectivePrice"));
   if (!field) throw new Error("No unit price");
+  const { archived: _archived, publishedSummary: _publishedSummary, ...definition } = field;
   await postOk(page, "/api/v1/model/apply", {
     expectedRevision: model.revision,
     idempotencyKey: randomUUID(),
@@ -22,7 +22,7 @@ async function useLiveUnitPrice(page: Page, database: Client, companyId: string)
       {
         operation: "putField",
         field: {
-          ...omit(field, ["archived", "publishedSummary"]),
+          ...definition,
           behavior: {
             kind: "formula",
             expression: {
