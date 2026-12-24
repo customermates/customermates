@@ -947,7 +947,7 @@
     "available": "Dostępne",
     "names": {
       "mate": "Mate",
-      "ownKey": "Twój własny klucz AI",
+      "ownKey": "Twój klucz dostawcy",
       "runner": "Twój własny komputer"
     },
     "reasons": {
@@ -959,8 +959,8 @@
     },
     "summary": {
       "mate": "Hostowany agent Customermates, opłacany Twoimi kredytami AI.",
-      "ownKey": "Agent w naszej chmurze, który używa klucza Twojego dostawcy. Dostawca rozlicza się z Tobą.",
-      "runner": "Claude Code lub Codex na Twoim własnym komputerze, z Twoim własnym loginem."
+      "ownKey": "Agent w naszej chmurze, który używa Twojego klucza dostawcy. Dostawca rozlicza się z Tobą.",
+      "runner": "Claude Code lub Codex na Twoim własnym komputerze, zalogowane na Twoje własne konto."
     }
   },
   "AgentsPage": {
@@ -1814,7 +1814,7 @@
         "members": "zespół, użytkownicy, osoby, współpracownicy, zaproś, miejsca, licencje",
         "profile": "konto, preferencje, osobiste, imię",
         "roles": "uprawnienia, dostęp, prawa, admin, zestawy uprawnień",
-        "webhook-deliveries": "dostarczenia webhooków, dziennik webhooków, wysłane zdarzenia, dostarczenia, nieudane webhooki, wyślij ponownie",
+        "webhook-deliveries": "dostawy webhooków, dziennik webhooków, wysłane zdarzenia, dostawy, dostarczenia, nieudane webhooki, wyślij ponownie",
         "webhooks": "integracje, callbacki, zdarzenia, HTTP, Zapier, Make, n8n",
         "workspaces": "moje przestrzenie robocze, członkostwa, firmy, przełącz przestrzeń roboczą, opuść przestrzeń roboczą"
       }
@@ -1962,9 +1962,9 @@
       "agentJobNotFound": "Nie znaleziono ID tego uruchomienia agenta lub nie masz do niego dostępu.",
       "agentLimitReached": "Zostało za mało kredytów AI, aby rozpocząć kolejną prośbę.",
       "agentModelUnavailable": "Ten model Mate jest niedostępny.",
-      "agentOwnKeyPlanRequired": "Uruchamianie agentów z własnym kluczem AI jest wliczone w plany płatne. Przejdź na wyższy plan, aby dodać klucz.",
+      "agentOwnKeyPlanRequired": "Uruchamianie agentów z własnym kluczem dostawcy jest wliczone w plany płatne. Przejdź na wyższy plan, aby dodać klucz.",
       "agentProviderKeyInvalid": "Dostawca nie zaakceptował tego klucza. Sprawdź, czy cały klucz został skopiowany i czy jest aktywny.",
-      "agentProviderKeyNotFound": "Nie znaleziono tego klucza AI w tej przestrzeni roboczej.",
+      "agentProviderKeyNotFound": "Nie znaleziono tego klucza dostawcy w tej przestrzeni roboczej.",
       "agentProviderKeyUnreachable": "Nie udało się połączyć z dostawcą, aby sprawdzić ten klucz. Spróbuj ponownie za chwilę.",
       "agentProviderKeyUnreadable": "Tego klucza nie można odczytać za pomocą sekretu tego serwera. Zapisz go ponownie.",
       "agentProviderKeyUnverified": "Dostawca nie pozwala temu kluczowi wyświetlić listy modeli, więc nie można go tutaj sprawdzić. Uruchomienie agenta pokaże, czy klucz działa.",
@@ -2207,7 +2207,7 @@
       "unipileServiceUnavailable": "Usługa wiadomości jest tymczasowo niedostępna. Spróbuj ponownie za chwilę.",
       "unipileUnknown": "Coś poszło nie tak między Customermates a dostawcą. Ponowna próba bez zmian prawdopodobnie nie pomoże; jeśli problem się powtarza, skontaktuj się z pomocą techniczną.",
       "untrustedMarkerInInput": "Ta wartość zawiera znacznik niezaufanej treści skopiowany z wyniku narzędzia. Wyślij wartość bez znaczników.",
-      "userInactive": "Twoje konto jest nieaktywne. Skontaktuj się z administratorem.",
+      "userInactive": "Twoje konto jest nieaktywne w tej przestrzeni roboczej. Poproś administratora o jego ponowną aktywację.",
       "userNotFound": "Nie znaleziono ID członka lub brak do niego dostępu.",
       "userPlatformOperatorStatusForbidden": "To jedyne aktywne konto ostatniego operatora platformy Customermates, więc nie można go tutaj dezaktywować. Skontaktuj się z pomocą techniczną Customermates.",
       "userRoleRequired": "Ten członek nie ma jeszcze roli. Wybierz rolę razem z tą zmianą.",
