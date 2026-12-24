@@ -13,7 +13,8 @@ import {
   selectFooterSlugs,
 } from "@/app/components/footer/footer-selection";
 import { ROUTE_SOURCE_MAP } from "@/core/fumadocs/route-source-map";
-import { HUB_PAGE_PARAM, HUB_PAGE_SEGMENT, hubPageCount, resolveHubPageSegment } from "@/core/seo/hub-pagination";
+import { HUB_PAGE_PARAM, hubPageCount, resolveHubPageSegment } from "@/core/seo/hub-pagination";
+import { HUB_PAGE_SEGMENT } from "@/core/seo/hub-pagination.config";
 import { LANDING_HUBS } from "@/core/seo/landing-hubs";
 import {
   CONTENT_LOCALES,

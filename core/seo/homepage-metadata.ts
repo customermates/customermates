@@ -3,8 +3,8 @@ import type { HomepageRootMetadata } from "@/core/fumadocs/schemas/homepage";
 import type { MarketingLocale } from "@/i18n/locale-registry";
 
 import { env } from "@/env";
+import { BRAND_NAME } from "@/core/config/brand";
 import { buildAlternateLanguages } from "@/core/seo/alternates";
-import { BRAND_NAME } from "@/core/seo/branded-title";
 import { ogImagePath } from "@/core/seo/og-image-url";
 import { buildLocalePath } from "@/i18n/locale-registry";
 

@@ -2,7 +2,8 @@ import { existsSync, readdirSync } from "node:fs";
 import { extname, join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { HUB_PAGE_SEGMENT, hubPageCount, resolveHubPageSegment } from "@/core/seo/hub-pagination";
+import { hubPageCount, resolveHubPageSegment } from "@/core/seo/hub-pagination";
+import { HUB_PAGE_SEGMENT } from "@/core/seo/hub-pagination.config";
 import { LANDING_HUBS } from "@/core/seo/landing-hubs";
 import {
   DELETED_ROUTE_PATHS,

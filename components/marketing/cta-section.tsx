@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { BRAND_NAME } from "@/core/seo/branded-title";
+import { BRAND_NAME } from "@/core/config/brand";
 
 import { MarketingButton } from "./marketing-button";
 import { MarketingSection } from "./marketing-section";

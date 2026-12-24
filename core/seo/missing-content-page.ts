@@ -1,4 +1,5 @@
-import { HUB_PAGE_SEGMENT, hubPageCount, resolveHubPageSegment } from "./hub-pagination";
+import { hubPageCount, resolveHubPageSegment } from "./hub-pagination";
+import { HUB_PAGE_SEGMENT } from "./hub-pagination.config";
 import { LANDING_HUBS } from "./landing-hubs";
 
 import { DEFAULT_LOCALE } from "@/i18n/locale-registry";

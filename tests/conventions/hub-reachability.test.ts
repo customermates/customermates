@@ -138,7 +138,6 @@ vi.mock("@/app/[locale]/(static)/blog/blog-post-card", async () => {
 import { HubPagination } from "@/components/marketing/hub-pagination";
 import { FOOTER_RENDERED_COLLECTION_SIZE, selectFooterSlugs } from "@/app/components/footer/footer-selection";
 import {
-  HUB_PAGE_SEGMENT,
   hubPageCount,
   hubPageHref,
   hubPageRoute,
@@ -149,6 +148,7 @@ import {
   paginateLocalizedHubPages,
   resolveHubPageSegment,
 } from "@/core/seo/hub-pagination";
+import { HUB_PAGE_SEGMENT } from "@/core/seo/hub-pagination.config";
 import { LANDING_HUBS } from "@/core/seo/landing-hubs";
 import { isRetiredRoutePath } from "@/core/seo/route-aliases";
 import {
