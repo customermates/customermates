@@ -6,6 +6,8 @@ import { Search } from "lucide-react";
 import { useState } from "react";
 
 import { MarketingCardGrid } from "@/components/marketing/marketing-card-grid";
+import { FOCUS_FRAME_CLASS, FOCUS_IN_FRAME_CLASS } from "@/components/ui/focus-line";
+import { cn } from "@/core/utils/cn";
 
 import { TemplateCard } from "./template-card";
 
@@ -56,13 +58,21 @@ export function TemplateGallery({ families, items, labels }: Props) {
           ))}
         </div>
 
-        <label className="flex h-10 w-full items-center gap-2 rounded-lg border border-border bg-card px-3 text-sm focus-within:ring-2 focus-within:ring-ring/50 lg:max-w-xs">
+        <label
+          className={cn(
+            "flex h-10 w-full items-center gap-2 rounded-lg border border-border bg-card px-3 text-sm lg:max-w-xs",
+            FOCUS_FRAME_CLASS,
+          )}
+        >
           <span className="sr-only">{labels.searchLabel}</span>
 
           <Search aria-hidden className="pointer-events-none size-4 shrink-0 text-subdued" />
 
           <input
-            className="h-full min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-subdued"
+            className={cn(
+              "h-full min-w-0 flex-1 bg-transparent text-foreground placeholder:text-subdued",
+              FOCUS_IN_FRAME_CLASS,
+            )}
             placeholder={labels.searchPlaceholder}
             type="search"
             value={query}

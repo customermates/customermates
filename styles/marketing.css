@@ -190,11 +190,6 @@
   transform: scale(0.98);
 }
 
-.mk-button:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-}
-
 .mk-button svg {
   width: 1rem;
   height: 1rem;
@@ -282,9 +277,8 @@
 }
 
 .mk-card-interactive:has(:focus-visible) {
-  box-shadow:
-    0 0 0 2px var(--ring),
-    0 22px 48px -28px rgb(0 0 0 / 0.4);
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 
 .mk-stage {

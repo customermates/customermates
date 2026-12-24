@@ -20,7 +20,7 @@ export async function SourceBadge({ className }: Props) {
       <AppLink
         external
         appearance="unstyled"
-        className="inline-flex items-center gap-2 transition-colors hover:text-foreground focus-visible:text-foreground"
+        className="inline-flex items-center gap-2 rounded-full transition-colors hover:text-foreground focus-visible:text-foreground"
         href={GITHUB_REPOSITORY_URL}
       >
         <span aria-hidden className="homepage-hero-badge-icon">

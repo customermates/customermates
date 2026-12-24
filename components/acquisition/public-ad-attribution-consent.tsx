@@ -217,7 +217,7 @@ export function PublicAdAttributionConsentCard() {
           </h2>
 
           <p
-            className="min-h-0 overflow-y-auto overscroll-contain text-xs leading-5 text-subdued"
+            className="-mx-1 -mb-0.5 min-h-0 overflow-y-auto overscroll-contain px-1 pb-0.5 text-xs leading-5 text-subdued"
             data-testid="ad-attribution-consent-description"
             id="ad-attribution-consent-description"
             // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the full notice scrolls inside the bar when it does not fit and must be reachable by keyboard
