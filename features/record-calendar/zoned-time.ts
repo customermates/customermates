@@ -51,6 +51,7 @@ function wallClock(parts: ZonedParts): number {
 }
 
 export function zonedOffsetMinutes(instant: Date, timeZone: string): number {
+  if (timeZone === "UTC") return 0;
   return Math.round((wallClock(zonedParts(instant, timeZone)) - instant.getTime()) / MINUTE_MS);
 }
 
@@ -83,7 +84,7 @@ export function zonedDayStart(date: CalendarDate, timeZone: string): Date {
   return zonedInstant(date, { hour: 0, minute: 0, second: 0, millisecond: 0 }, timeZone);
 }
 
-function offsetText(minutes: number): string {
+export function offsetText(minutes: number): string {
   const sign = minutes < 0 ? "-" : "+";
   const absolute = Math.abs(minutes);
   return `${sign}${String(Math.floor(absolute / 60)).padStart(2, "0")}:${String(absolute % 60).padStart(2, "0")}`;

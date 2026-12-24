@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { RecordField } from "@/features/records/record-model.schema";
 
 import { calendarDateOrNull, isCalendarDate } from "@/features/record-calendar/calendar-date";
+import { offsetText, zonedOffsetMinutes } from "@/features/record-calendar/zoned-time";
 import { derivedFractionDigits } from "@/features/records/derived-value-format";
 import { DEFAULT_LOCALE, FORMATTING_LOCALES, formattingTagFor } from "@/i18n/locale-registry";
 import { MINUTE_MS } from "@/core/utils/date";
@@ -267,37 +268,13 @@ function splitDateTime(text: string): { date: string; time: string | null } {
   return { date: text, time: null };
 }
 
-function zoneOffsetMinutes(utcMillis: number, timeZone: string): number {
-  if (timeZone === "UTC") return 0;
-  const parts = new Intl.DateTimeFormat(formattingTagFor(DEFAULT_LOCALE), {
-    timeZone,
-    hourCycle: "h23",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  }).formatToParts(new Date(utcMillis));
-  const part = (type: string) => Number(parts.find((entry) => entry.type === type)?.value ?? 0);
-  const wall = Date.UTC(part("year"), part("month") - 1, part("day"), part("hour"), part("minute"), part("second"));
-  return Math.round((wall - Math.floor(utcMillis / 1000) * 1000) / MINUTE_MS);
-}
-
-function formatOffset(minutes: number): string {
-  const sign = minutes < 0 ? "-" : "+";
-  const absolute = Math.abs(minutes);
-  return `${sign}${String(Math.floor(absolute / 60)).padStart(2, "0")}:${String(absolute % 60).padStart(2, "0")}`;
-}
-
 function wallClockInstant(date: string, hour: number, minute: number, second: number, timeZone: string): string {
   const [year, month, day] = date.split("-").map(Number);
   const wall = new Date(Date.UTC(2000, month - 1, day, hour, minute, second));
   wall.setUTCFullYear(year);
-  const guess = wall.getTime();
-  const offset = zoneOffsetMinutes(guess - zoneOffsetMinutes(guess, timeZone) * MINUTE_MS, timeZone);
+  const guess = new Date(wall.getTime() - zonedOffsetMinutes(wall, timeZone) * MINUTE_MS);
   const clock = [hour, minute, second].map((part) => String(part).padStart(2, "0")).join(":");
-  return `${date}T${clock}${formatOffset(offset)}`;
+  return `${date}T${clock}${offsetText(zonedOffsetMinutes(guess, timeZone))}`;
 }
 
 export function parseDateTimeText(

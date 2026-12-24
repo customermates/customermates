@@ -31,6 +31,11 @@ describe("zoned time", () => {
     expect(zonedOffsetMinutes(new Date("2026-10-16T12:00:00Z"), "Asia/Kolkata")).toBe(330);
   });
 
+  it("has no offset in UTC, whatever the year", () => {
+    expect(zonedOffsetMinutes(new Date("2026-10-16T12:00:00Z"), "UTC")).toBe(0);
+    expect(zonedOffsetMinutes(new Date("0050-10-16T12:00:00Z"), "UTC")).toBe(0);
+  });
+
   it("finds the instant of a local wall time, shifting a skipped hour forward", () => {
     expect(zonedInstant("2026-10-16", noon, "Europe/Berlin").toISOString()).toBe("2026-10-16T10:00:00.000Z");
     expect(zonedInstant("2026-12-16", noon, "Europe/Berlin").toISOString()).toBe("2026-12-16T11:00:00.000Z");
