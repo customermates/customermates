@@ -12,10 +12,7 @@ import { FOCUS_EDGE_CLASS, FOCUS_OPENER_CLASS } from "@/components/ui/focus-line
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/core/utils/cn";
-import {
-  RECORD_LINK_FRAME_CLASS,
-  RECORD_LINK_FRAME_READ_ONLY_CLASS,
-} from "@/app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-relationship-editor";
+import { RECORD_LINK_FRAME_CLASS } from "@/app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-relationship-editor";
 import { SelectionOptionsSkeleton } from "@/components/forms/selection-loading";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { runUserAction } from "@/core/errors/report-application-error";
@@ -70,11 +67,7 @@ export const ThreadRecords = observer(({ threadId }: { threadId: string }) => {
         <PopoverAnchor asChild>
           <div
             ref={list}
-            className={cn(
-              RECORD_LINK_FRAME_CLASS,
-              RECORD_LINK_FRAME_READ_ONLY_CLASS,
-              store.detail?.canManage && "pr-1",
-            )}
+            className={cn(RECORD_LINK_FRAME_CLASS, store.detail?.canManage && "pr-1")}
             data-thread-records-field=""
           >
             {store.loading && !store.detail && <SelectionOptionsSkeleton label={t("Loading.text")} />}

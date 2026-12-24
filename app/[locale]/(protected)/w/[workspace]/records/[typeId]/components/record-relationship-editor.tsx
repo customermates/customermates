@@ -32,8 +32,7 @@ import { EmptyValue } from "@/components/shared/empty-value";
 import { relationshipColumnKey, relationshipPathColumnKey } from "@/features/records/record-column.schema";
 
 export const RECORD_LINK_FRAME_CLASS =
-  "flex min-h-9 w-full flex-wrap items-center gap-1 rounded-md border px-3 py-1.5 text-sm";
-export const RECORD_LINK_FRAME_READ_ONLY_CLASS = "border-input bg-input-background shadow-xs";
+  "flex min-h-9 w-full flex-wrap items-center gap-1 rounded-md border border-input bg-input-background px-3 py-1.5 text-sm shadow-xs";
 
 type Props = {
   store: RecordEditorStore;
@@ -264,13 +263,7 @@ export const RecordRelationshipEditor = observer(function RecordRelationshipEdit
               ref={chips}
               aria-busy={linked.loading || undefined}
               aria-label={readOnly ? label : undefined}
-              className={cn(
-                RECORD_LINK_FRAME_CLASS,
-                "flex-nowrap",
-                endContent && "relative pr-9",
-                RECORD_LINK_FRAME_READ_ONLY_CLASS,
-                FOCUS_FRAME_CLASS,
-              )}
+              className={cn(RECORD_LINK_FRAME_CLASS, "flex-nowrap", endContent && "relative pr-9", FOCUS_FRAME_CLASS)}
               data-relationship-field=""
               data-relationship-path-field={"path" in props ? "" : undefined}
               id={`${id}-field`}
