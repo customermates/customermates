@@ -9,6 +9,7 @@ import { OperatorReadInteractor } from "@/core/decorators/operator-interactor.de
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { billingUsageWindow, subscriptionSummary, workspaceBillingUsage, workspaceExistsIn } from "../billing-usage";
+import { firstStepsSummary } from "../first-steps";
 import { operatorCollator } from "../operator-collator";
 import { workspaceAcquisition, workspaceActivation } from "../workspace-measurement";
 import { GetOperatorBillingUsageSchema, OperatorBillingUsageDtoSchema } from "../billing-usage.schema";
@@ -44,9 +45,10 @@ export class GetOperatorBillingUsageInteractor {
     const listed = ledger.workspaces.filter((workspace) =>
       data.companyId ? workspace.companyId === data.companyId : workspaceExistsIn(workspace, window),
     );
-    const measurements = await this.repo.readWorkspaceMeasurementsUnscoped(
-      listed.filter((workspace) => workspace.deletedAt === null),
-    );
+    const [measurements, accountsWithoutWorkspace] = await Promise.all([
+      this.repo.readWorkspaceMeasurementsUnscoped(listed.filter((workspace) => workspace.deletedAt === null)),
+      data.companyId ? null : this.repo.countAccountsWithoutWorkspaceUnscoped({ from: window.from, before: window.to }),
+    ]);
     const now = new Date();
 
     const collator = operatorCollator();
@@ -90,6 +92,7 @@ export class GetOperatorBillingUsageInteractor {
         monthComplete: window.to.getTime() <= Date.now(),
         recordingStartedAt: ledger.recordingStartedAt,
         subscriptions: subscriptionSummary(workspaces),
+        firstSteps: firstStepsSummary({ workspaces, window, accountsWithoutWorkspace }),
         workspaces,
       },
     };

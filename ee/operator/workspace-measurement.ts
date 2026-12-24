@@ -1,11 +1,13 @@
 import type { WorkspaceAcquisitionDto, WorkspaceActivationDto } from "./billing-usage.schema";
+import type { OnboardingFacts } from "./first-steps";
 
+import { onboardingStep, ownRecordCreated } from "./first-steps";
 import { activeWorkspace, earliestOf } from "./workspace-activation";
 import { readSignupCampaign } from "@/features/acquisition/signup-campaign";
 import { isBusinessEmail } from "@/features/acquisition/business-email";
 import { isTeam, parseTeamSize } from "@/features/onboarding-funnel/team-size";
 
-export type WorkspaceMeasurementRow = {
+export type WorkspaceMeasurementRow = OnboardingFacts & {
   signupTemplate: string | null;
   signupLastPage: string | null;
   signupCampaign: unknown;
@@ -33,7 +35,6 @@ export type WorkspaceMeasurementRow = {
   funnelInviteAcceptedAt: Date | null;
   funnelPaidAt: Date | null;
   secondSeatAt: Date | null;
-  wizardCompletedAt: Date | null;
   firstConnectedAccountAt: Date | null;
   firstModelChangeAt: Date | null;
   firstRecordCreatedAt: Date | null;
@@ -82,6 +83,8 @@ export function workspaceActivation(args: {
   );
 
   return {
+    onboardingStep: onboardingStep(row),
+    ownRecordCreated: ownRecordCreated(row),
     firstValue: {
       setupCompletedAt: row.funnelSetupCompletedAt,
       wizardCompletedAt: row.wizardCompletedAt,
