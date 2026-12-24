@@ -378,7 +378,10 @@ test("offers adding and importing on an empty list only to members who may creat
   try {
     await creator.page.goto(listPath);
     await expect(creator.page.getByText(englishMessages.RecordModel.emptyDescription, { exact: true })).toBeVisible();
-    await expect(creator.page.locator("[data-page-state-action]")).toHaveText("New Field trial");
+    await expect(creator.page.locator("[data-page-state-action]").getByRole("button")).toHaveText([
+      "New Field trial",
+      importLabel,
+    ]);
     await expect(creator.page.locator("#records-add")).toHaveAccessibleName("New Field trial");
     expect(await importOffered(creator.page)).toBe(true);
 
