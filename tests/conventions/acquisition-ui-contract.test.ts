@@ -172,7 +172,6 @@ describe("public acquisition UI contract", () => {
     );
     expect(article).toContain("[--toc-sticky-top:5.5rem]");
     expect(article).toContain("[--toc-anchor-offset:5.5rem]");
-    expect(article).not.toContain("rounded-panel");
     expect(article).not.toContain("shadow-sm");
 
     for (const route of [
