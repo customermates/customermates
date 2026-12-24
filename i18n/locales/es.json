@@ -947,7 +947,7 @@
     "available": "Disponible",
     "names": {
       "mate": "Mate",
-      "ownKey": "Tu propia clave de proveedor",
+      "ownKey": "Tu propia clave",
       "runner": "Tu propio ordenador"
     },
     "reasons": {
@@ -1322,7 +1322,7 @@
       "runtime": {
         "free": "Gratis · pasos fijos",
         "mate": "Mate · agente",
-        "ownKey": "Clave de proveedor propia · agente",
+        "ownKey": "Clave propia · agente",
         "runner": "Runner propio · agente"
       },
       "settingsTab": "Ajustes",

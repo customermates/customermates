@@ -947,7 +947,7 @@
     "available": "Disponível",
     "names": {
       "mate": "Mate",
-      "ownKey": "Sua própria chave de provedor",
+      "ownKey": "Sua própria chave",
       "runner": "Seu próprio computador"
     },
     "reasons": {
@@ -1322,7 +1322,7 @@
       "runtime": {
         "free": "Grátis · etapas fixas",
         "mate": "Mate · agente",
-        "ownKey": "Chave de provedor própria · agente",
+        "ownKey": "Chave própria · agente",
         "runner": "Runner próprio · agente"
       },
       "settingsTab": "Configurações",
