@@ -14,7 +14,7 @@ import { CalendarEventStatus } from "@/generated/prisma";
 import { DomainEvent } from "@/features/event/domain-events";
 import { buildCalendarEvent, collectAttendeeEmails } from "@/ee/calendar/calendar-normalize";
 import { UnipileCalendarEventSchema } from "../../unipile.schema";
-import { UnmappableWebhookPayloadError } from "@/core/errors/app-errors";
+import { UnmappableWebhookPayloadError } from "@/core/errors/unmappable-webhook-payload-error";
 
 const Schema = z.object({
   type: z.enum(["calendar.event.new", "calendar.event.update"]),

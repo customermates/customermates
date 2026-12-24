@@ -18,7 +18,7 @@ import { DomainEvent } from "@/features/event/domain-events";
 import { getUnipileStatus } from "../../messaging.service";
 import { EmailFolderSchema, isSkippedEmailFolder } from "../../email-folders";
 import { UnipileEmailSchema } from "../../unipile.schema";
-import { DeferredWebhookError } from "@/core/errors/app-errors";
+import { DeferredWebhookError } from "@/core/errors/deferred-webhook-error";
 
 const Schema = z.object({
   type: z.literal("email.delete"),
