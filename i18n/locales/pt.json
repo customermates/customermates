@@ -157,7 +157,7 @@
         "socialPublish": "Publicar um post a partir da conta conectada",
         "socialRepost": "Repostar um post a partir da conta conectada",
         "teamInvite": "Enviar e-mails de convite para as pessoas selecionadas",
-        "teamInviteTarget": "Enviar {count} e-mail(s) de convite para: {target}",
+        "teamInviteTarget": "Enviar convites por e-mail ({count}) para: {target}",
         "teamRemove": "Remover o membro da equipe selecionado deste espaço de trabalho",
         "teamUpdate": "Alterar a função ou o status do membro da equipe selecionado",
         "threadMove": "Mover a conversa para outra pasta da caixa de e-mail",
@@ -1138,7 +1138,7 @@
       "toValue": "Para o valor (opcional)",
       "value": "Valor"
     },
-    "deleteMessage": "Excluir “{name}” e o histórico dela? Isso não pode ser desfeito.",
+    "deleteMessage": "Excluir “{name}” e o histórico dela? Esta ação não pode ser desfeita.",
     "deleteTitle": "Excluir automação",
     "detail": {
       "agentJobRefused": "Não foi possível iniciar o agente.",
@@ -1931,9 +1931,9 @@
     "deleteConfirmation": {
       "blocked": "Resolva isto primeiro:",
       "message": "Tem certeza de que deseja excluir este item? Esta ação não pode ser desfeita.",
-      "messageWithName": "Tem certeza de que deseja excluir \"{name}\"? Esta ação não pode ser desfeita.",
+      "messageWithName": "Tem certeza de que deseja excluir “{name}”? Esta ação não pode ser desfeita.",
       "title": "Confirmar exclusão",
-      "trashMessageWithName": "Tem certeza de que deseja excluir \"{name}\"? Ele vai para a lixeira, onde você pode restaurá-lo por 30 dias.",
+      "trashMessageWithName": "Tem certeza de que deseja excluir “{name}”? Ele vai para a lixeira, onde você pode restaurá-lo por 30 dias.",
       "typeToConfirm": "Digite {name} para confirmar"
     },
     "details": "Detalhes",
@@ -2133,12 +2133,12 @@
       "recordOperationFailed": "A operação em segundo plano falhou. Tente novamente.",
       "recordOperationNotFound": "Esta operação em segundo plano não está disponível.",
       "recordOperationSettled": "Esta operação em segundo plano já foi concluída.",
-      "recordOptionInvalid": "\"{value}\" não é uma opção de {field} ({fieldId}). Use um destes IDs de opção: {validValues}.",
+      "recordOptionInvalid": "“{value}” não é uma opção de {field} ({fieldId}). Use um destes IDs de opção: {validValues}.",
       "recordProtected": "Este registro é gerenciado por um fluxo de trabalho do sistema.",
       "recordQueryFieldUnknown": "O campo {fieldId} é desconhecido ou ainda não foi publicado para esta lista. Passe fields como um array de IDs de campos ativos do modelo de dados atual.",
       "recordReadOnlyField": "Este campo é calculado. Altere a definição dele para inserir valores manualmente.",
       "recordRelationConflict": "Este vínculo não corresponde às regras do relacionamento.",
-      "recordSavedViewIncompatible": "A visualização salva \"{viewName}\" ({viewId}) ainda usa \"{columnLabel}\" ({columnId}). Atualize ou exclua essa visualização e tente novamente.",
+      "recordSavedViewIncompatible": "A visualização salva “{viewName}” ({viewId}) ainda usa “{columnLabel}” ({columnId}). Atualize ou exclua essa visualização e tente novamente.",
       "recordSchemaChanged": "O modelo de dados mudou. Atualize e tente novamente.",
       "recordSublistNested": "Uma sublista não pode ter sublistas próprias. Vincule a lista à lista principal da sublista.",
       "recordTransactionEnded": "A alteração demorou demais e não foi salva. Tente uma alteração menor ou entre em contato com o suporte.",
@@ -2501,7 +2501,7 @@
       "logo": "Logotipo do Customermates"
     },
     "inputs": {
-      "addOption": "Adicionar \"{value}\"",
+      "addOption": "Adicionar “{value}”",
       "avatarUrl": "URL do avatar",
       "bodyTemplate": "Modelo do corpo",
       "changedFields": "Campos alterados",
@@ -2712,7 +2712,7 @@
       "paginationRange": "{from}-{to} de {total}",
       "previousPage": "Página anterior",
       "rowsPerPage": "Linhas por página",
-      "search": "Buscar..."
+      "search": "Buscar…"
     },
     "themes": {
       "dark": "Escuro",
@@ -2741,7 +2741,7 @@
   "CompanyInviteModal": {
     "description": "Compartilhe este link com os usuários que você quer convidar para a sua empresa.",
     "expiresAt": "Expira em {date}.",
-    "generating": "Gerando link...",
+    "generating": "Criando o link…",
     "label": "Link de convite"
   },
   "CompanyUserModal": {
@@ -3050,7 +3050,7 @@
       "title": "Atividade recente"
     },
     "addCard": "Adicionar widget",
-    "deleteView": "Excluir \"{name}\"? {count, plural, =0 {Ela não tem widgets.} one {O widget dela vai junto para a lixeira:} other {Os # widgets dela vão junto para a lixeira:}}",
+    "deleteView": "Excluir “{name}”? {count, plural, =0 {Ela não tem widgets.} one {O widget dela vai junto para a lixeira:} other {Os # widgets dela vão junto para a lixeira:}}",
     "displayTypeRequirements": {
       "grouping": "Escolha um agrupamento para classificar os grupos.",
       "noGrouping": "Defina Agrupar por como Sem agrupamento para mostrar um número.",
@@ -3533,7 +3533,7 @@
     "noResults": "Nenhum resultado",
     "normalText": "Texto normal",
     "numberedList": "Lista numerada",
-    "placeholder": "Digite '/' para ver os comandos...",
+    "placeholder": "Digite / para ver os comandos…",
     "removeLink": "Remover link",
     "strikethrough": "Tachado",
     "table": "Tabela",
@@ -3544,7 +3544,7 @@
     "tableDeleteRow": "Excluir linha",
     "taskList": "Lista de tarefas",
     "underline": "Sublinhado",
-    "urlPlaceholder": "Insira uma URL..."
+    "urlPlaceholder": "Insira uma URL…"
   },
   "EditorTabs": {
     "invalid": "Contém erros"
@@ -3576,7 +3576,7 @@
   },
   "EntityChannels": {
     "addChannel": {
-      "addAs": "Adicionar \"{value}\" como {provider}",
+      "addAs": "Adicionar “{value}” como {provider}",
       "addAsLabel": "Adicionar como",
       "noResults": "Nenhuma correspondência encontrada.",
       "searching": "Buscando…",
@@ -3722,9 +3722,9 @@
     "hintAskMate": "Perguntar ao Mate",
     "hintNavigate": "Navegar",
     "hintOpen": "Abrir",
-    "loading": "Buscando...",
+    "loading": "Buscando…",
     "noResults": "Nenhum resultado encontrado",
-    "placeholder": "Buscar...",
+    "placeholder": "Buscar…",
     "staleItem": "Este item não existe mais e foi removido dos seus itens recentes."
   },
   "HomepageIntegrations": {
@@ -3766,7 +3766,7 @@
       "bccLabel": "Cco",
       "ccBccToggle": "Cc/Cco",
       "ccLabel": "Cc",
-      "createContact": "Criar \"{query}\"",
+      "createContact": "Criar “{query}”",
       "draftAttachmentsUnsupported": "Remova os anexos antes de salvar este rascunho.",
       "draftChangedNotice": "Este rascunho mudou depois que você o abriu. Seu texto continua aqui: carregue a versão mais recente ou envie a sua.",
       "draftDiscardFailed": "Não foi possível descartar o rascunho",
@@ -3795,10 +3795,10 @@
       "sendStarted": "Enviando mensagem",
       "subjectPlaceholder": "Assunto",
       "toLabel": "Para",
-      "typeMessage": "Digite uma mensagem...",
+      "typeMessage": "Digite uma mensagem…",
       "unnamed": "Sem nome",
       "updateDraft": "Atualizar rascunho",
-      "writeReply": "Escreva uma resposta..."
+      "writeReply": "Escreva uma resposta…"
     },
     "conversationRegion": "Conversa",
     "copyAddress": "Copiar {address}",
@@ -3835,9 +3835,9 @@
       "movedHidden": "Movido para {folder}. Não aparece mais na sua caixa de entrada.",
       "moveMessage": "Mover este e-mail para…",
       "moveNothing": "Nada para mover para {folder}.",
-      "movePartial": "Parte desta conversa foi movida para {folder}. Não foi possível mover {failed} mensagem(ns).",
+      "movePartial": "Parte desta conversa foi movida para {folder}. Mensagens que não puderam ser movidas: {failed}.",
       "moveRateLimited": "O arquivamento em {folder} foi interrompido porque o provedor está limitando as requisições. Tente o restante de novo {retryAfter, select, later {mais tarde} other {{retryAfter}}}.",
-      "moveStopped": "Foram movidos {moved} e-mail(s) para {folder}, e então o processo parou: {reason}"
+      "moveStopped": "E-mails movidos para {folder}: {moved}. Depois o processo parou: {reason}"
     },
     "groupThread": "Grupo ({count, plural, one {# membro} other {# membros}})",
     "hideQuotedText": "Ocultar texto citado",
@@ -4105,7 +4105,7 @@
     "title": "Documentos legais atualizados"
   },
   "Loading": {
-    "text": "Carregando..."
+    "text": "Carregando…"
   },
   "MagicLinkEmail": {
     "cta": "Entrar no Customermates",
@@ -4911,7 +4911,7 @@
       "action": "Excluir espaço de trabalho",
       "confirmTitle": "Excluir este espaço de trabalho permanentemente",
       "reasonLabel": "Motivo",
-      "warningDescription": "Excluir {name} remove permanentemente o espaço de trabalho e {members, plural, =1 {sua única conta de membro} other {todas as # contas de membros}}, junto com contatos, negócios, mensagens, credenciais de acesso e registros de cobrança. As contagens de uso mensal são mantidas para fins de cobrança, sem nomes, endereços de e-mail ou identificadores de conta. Isso não pode ser desfeito."
+      "warningDescription": "Excluir {name} remove permanentemente o espaço de trabalho e {members, plural, =1 {sua única conta de membro} other {todas as # contas de membros}}, junto com contatos, negócios, mensagens, credenciais de acesso e registros de cobrança. As contagens de uso mensal são mantidas para fins de cobrança, sem nomes, endereços de e-mail ou identificadores de conta. Esta ação não pode ser desfeita."
     },
     "emptyBody": "Ajuste a busca ou os filtros para ampliar a lista.",
     "emptyTitle": "Nenhum espaço de trabalho corresponde a estes filtros",
@@ -5264,7 +5264,7 @@
       "copyLink": "Copiar link do formulário",
       "description": "As pessoas preenchem por um link ou no seu site, e cada resposta vira um registro desta lista.",
       "linkCopied": "Link do formulário copiado",
-      "loading": "Verificando o formulário …",
+      "loading": "Verificando o formulário…",
       "menu": "Formulário público",
       "none": "Receba respostas por um link ou pelo seu site",
       "status": "{state, select, on {Ativado} other {Desativado}} · {count, plural, one {# envio} other {# envios}}",
@@ -6487,7 +6487,7 @@
       "noCalendar": "Conecte um calendário Google ou Microsoft em Canais e calendários para agendar reuniões."
     },
     "cancelAction": "Cancelar reunião",
-    "cancelConfirmDescription": "O Google ou o Outlook cancela a reunião para todos os participantes e os avisa. Isso não pode ser desfeito.",
+    "cancelConfirmDescription": "O Google ou o Outlook cancela a reunião para todos os participantes e os avisa. Esta ação não pode ser desfeita.",
     "cancelConfirmTitle": "Cancelar esta reunião?",
     "cancelDone": "Reunião cancelada",
     "created": "Reunião agendada",
@@ -6561,7 +6561,7 @@
     "dragSection": "Mover a seção {section}",
     "emptySection": "Arraste itens para cá ou use Mover para a seção",
     "hide": "Ocultar da barra lateral",
-    "hint": "Arraste as alças para reordenar itens e seções, ou use os menus …. Os itens podem ficar no nível superior ou dentro de uma seção. Clique no nome de uma seção para renomeá-la.",
+    "hint": "Arraste as alças para reordenar itens e seções, ou use os menus com os três pontos. Os itens podem ficar no nível superior ou dentro de uma seção. Clique no nome de uma seção para renomeá-la.",
     "itemActions": "Opções de {item}",
     "moveDown": "Mover para baixo",
     "moveToSection": "Mover para a seção",
@@ -6953,7 +6953,7 @@
     "movedToTrash": "Movido para a lixeira",
     "movesToTrash": "Ele vai para a lixeira, de onde você pode restaurá-lo por 30 dias.",
     "moving": "{count, plural, one {Movendo # item para a lixeira…} other {Movendo # itens para a lixeira…}}",
-    "permanentIrreversible": "Isso não pode ser desfeito.",
+    "permanentIrreversible": "Esta ação não pode ser desfeita.",
     "permanentMessage": "{count, plural, one {Este item será excluído} other {Estes # itens serão excluídos}} permanentemente.",
     "permanentRecords": "{list}: {count, plural, one {# registro} other {# registros}}",
     "permanentViewWidgets": "No caso de uma visualização do painel, os widgets dela também são excluídos permanentemente.",
@@ -7491,7 +7491,7 @@
     },
     "unnamedCreated": "{name} (criado em {date})",
     "unnamedPrompt": {
-      "description": "Ele ainda não tem nome, então o menu do espaço de trabalho mostra apenas \"Espaço de trabalho\". Um nome ajuda todos os membros a diferenciar seus espaços de trabalho.",
+      "description": "Ele ainda não tem nome, então o menu do espaço de trabalho mostra apenas “Espaço de trabalho”. Um nome ajuda todos os membros a diferenciar seus espaços de trabalho.",
       "title": "Dê um nome a este espaço de trabalho"
     }
   },
