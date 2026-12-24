@@ -1,5 +1,6 @@
 import type { $ZodErrorMap, $ZodIssue, $ZodRawIssue, ParseContext } from "zod/v4/core";
 
+import { fillPlaceholders } from "./fill-placeholders";
 import { issueText } from "./issue-text";
 import { CustomErrorCode } from "./validation.types";
 
@@ -8,56 +9,20 @@ export type MessageReader = {
   raw: (key: string) => unknown;
 };
 
-export function createErrorHandler(errors: Record<string, string>): (issue: $ZodRawIssue) => string | undefined {
-  return (issue: $ZodRawIssue) => {
-    if (issue.code !== "custom") return undefined;
+const KNOWN_CODES = new Set<unknown>(Object.values(CustomErrorCode));
 
-    const error = issue.params?.error as CustomErrorCode;
+function codeText({ params }: Extract<$ZodRawIssue, { code: "custom" }>, t: MessageReader): string {
+  const { error: code, ...values } = params ?? {};
+  if (!KNOWN_CODES.has(code)) throw new Error(`A custom issue names no CustomErrorCode in params.error: ${code}`);
 
-    if (!error || typeof error !== "string")
-      throw new Error(`Custom validation error must define 'error' param with a CustomErrorCode`);
+  const text = t.raw(`Common.errors.${code}`);
+  if (typeof text !== "string" || !text) throw new Error(`The error code ${code} has no text in Common.errors`);
 
-    if (!Object.values(CustomErrorCode).includes(error))
-      throw new Error(`Unknown validation error code: ${error}. Add it to CustomErrorCode enum in validation.types.ts`);
-
-    if (!errors[error]) throw new Error("Custom error translations are missing from the request parse context.");
-
-    let message = errors[error];
-
-    if (issue.params) {
-      for (const [key, value] of Object.entries(issue.params)) {
-        if (key === "error") continue;
-
-        let param: string;
-        if (Array.isArray(value)) param = value.length > 0 ? value.join(", ") : "";
-        else if (value != null) param = String(value);
-        else param = "";
-
-        message = message.replaceAll(`{${key}}`, param);
-      }
-    }
-
-    return message;
-  };
-}
-
-function lazyErrorMessages(t: MessageReader): Record<string, string> {
-  const resolved = new Map<string, string>();
-
-  return new Proxy<Record<string, string>>(
-    {},
-    {
-      get: (_, code) => {
-        if (typeof code !== "string") return undefined;
-        if (!resolved.has(code)) resolved.set(code, t.raw(`Common.errors.${code}`) as string);
-        return resolved.get(code);
-      },
-    },
-  );
+  return fillPlaceholders(text, values);
 }
 
 export function zodParseContext(t: MessageReader, otherText?: $ZodErrorMap): ParseContext<$ZodIssue> {
-  const customError = createErrorHandler(lazyErrorMessages(t));
-
-  return { error: (issue) => customError(issue) ?? issueText(issue, t) ?? otherText?.(issue) };
+  return {
+    error: (issue) => (issue.code === "custom" ? codeText(issue, t) : (issueText(issue, t) ?? otherText?.(issue))),
+  };
 }

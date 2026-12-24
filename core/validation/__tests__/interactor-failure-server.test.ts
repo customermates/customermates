@@ -58,6 +58,12 @@ describe("a failure", () => {
     ]);
   });
 
+  it.each(["US$$ $& price", "{place}"])("repeats the value %s as it is", async (field) => {
+    const { error } = await fail(mustNotBeBlank, [], { field, place: "a table" });
+
+    expect(error.issues[0]?.message).toBe(`${field} is empty. Give ${field} a value.`);
+  });
+
   it.each([
     [1, "One person waits for a table."],
     [3, "3 people wait for a table."],

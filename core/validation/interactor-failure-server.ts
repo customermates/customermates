@@ -1,6 +1,7 @@
 import type { CustomErrorCode } from "./validation.types";
 
 import { failureTranslator } from "./failure-translator";
+import { fillPlaceholders } from "./fill-placeholders";
 import { createZodError, type InteractorFailure, type InteractorFailureKind } from "./interactor-outcome";
 
 type FailureValues = Record<string, string | number>;
@@ -15,9 +16,8 @@ async function interactorFailure(
   values: FailureValues,
 ): Promise<InteractorFailure> {
   const t = await failureTranslator();
-  let message = t.raw(code) as string;
-  if (ICU_ARGUMENT.test(message)) message = t(code, values);
-  else for (const [key, value] of Object.entries(values)) message = message.replaceAll(`{${key}}`, String(value));
+  const text = t.raw(code) as string;
+  const message = ICU_ARGUMENT.test(text) ? t(code, values) : fillPlaceholders(text, values);
 
   return { ok: false, error: createZodError(message, path, { ...values, error: code, ...(kind ? { kind } : {}) }) };
 }

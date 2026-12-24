@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import type { CustomErrorCode } from "@/core/validation/validation.types";
 
 import { FilterOperatorKey } from "@/core/base/base-query-builder";
+import { fillPlaceholders } from "@/core/validation/fill-placeholders";
 import { createZodError, type InteractorFailureKind, type InteractorResult } from "@/core/validation/validation.utils";
 
 import {
@@ -98,9 +99,7 @@ export const mcpPage = (maximum?: number) => {
 
 async function translatedErrorMessage(code: CustomErrorCode, values?: Record<string, string>): Promise<string> {
   const t = await getTranslations("Common.errors");
-  let message = t.raw(code) as string;
-  if (values) for (const [key, value] of Object.entries(values)) message = message.replaceAll(`{${key}}`, value);
-  return message;
+  return fillPlaceholders(t.raw(code) as string, values ?? {});
 }
 
 function customErrorText(kind: InteractorFailureKind, message: string): string {
