@@ -5,9 +5,9 @@ import type { RecordPresentationResult } from "@/features/records/get-record-pre
 import type { RecordRef } from "@/features/records/record-model.schema";
 import type { RecordGroupSummaryResult } from "@/features/records/record-grouping.schema";
 import type { RecordQueryResult } from "@/features/records/record-query-result.schema";
+import type { RecordOperationResult } from "@/features/records/record-query.schema";
 import type { RecordRow } from "@/features/records/record-presentation";
 import type { EmbeddedSublistPage } from "@/features/records/embedded-sublist";
-import type { RecordFieldSaveOutcome } from "./record-field-value-editor";
 
 import { action, makeObservable, observable } from "mobx";
 
@@ -74,19 +74,14 @@ export class EmbeddedRecordsStore extends RecordsStore {
       setTotals: action,
       setLoadFailed: action,
     });
-    const updateField = this.updateRecordField;
-    const updateLinks = this.updateRecordLinks;
-    this.updateRecordField = async (record, fieldId, value) =>
-      this.afterSave(await updateField(record, fieldId, value));
-    this.updateRecordLinks = async (record, changes) => this.afterSave(await updateLinks(record, changes));
   }
   override canUpdateRecord(record: RecordRow) {
     return super.canUpdateRecord(record) && this.parentEditable();
   }
-  private afterSave = async (outcome: RecordFieldSaveOutcome) => {
-    if (outcome.saved) await this.onChanged();
-    return outcome;
-  };
+  protected override async changeAccepted(result: RecordOperationResult) {
+    await super.changeAccepted(result);
+    await this.onChanged();
+  }
   setLoadFailed = (failed: boolean) => {
     this.loadFailed = failed;
   };
