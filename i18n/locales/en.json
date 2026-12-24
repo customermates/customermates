@@ -1531,7 +1531,7 @@
       "image": {
         "hostPhoto": "Host photo",
         "initials": "Initials",
-        "none": "None",
+        "none": "No image",
         "uploaded": "Uploaded image",
         "workspaceLogo": "Workspace logo"
       },
@@ -1540,7 +1540,7 @@
         "custom": "Custom text",
         "host": "Host",
         "hostAndWorkspace": "Host · workspace",
-        "none": "None",
+        "none": "No name",
         "workspace": "Workspace"
       },
       "nameShown": "Name shown",
@@ -2112,7 +2112,7 @@
       "recordDateRangeInvalid": "Enter a valid range whose end is not before its start.",
       "recordDependencies": "Update the dependent fields, views, widgets, or bindings first.",
       "recordExportTooLarge": "One export can hold at most {records} records and {links} links. Filter the list or export it page by page.",
-      "recordFieldRequiredMissingValues": "{count, plural, one {One existing record has} other {# existing records have}} no value in {field}. Fill in those records first or keep the field optional.",
+      "recordFieldRequiredMissingValues": "{count, plural, one {One existing record has} other {# existing records have}} no value in {field}. Fill in the missing values first or keep the field optional.",
       "recordFileAlreadyUploaded": "This file has already been uploaded. Start a new upload to change its content.",
       "recordFileContentInvalid": "Send the file content as base64.",
       "recordFileLinkInvalid": "This file link is invalid or has expired. Open the file again to get a new link.",
@@ -2453,10 +2453,10 @@
         "isNull": "is empty",
         "lt": "<",
         "lte": "≤",
-        "notEquals": "Does not equal",
+        "notEquals": "does not equal",
         "notIn": "not in",
         "notInLastDays": "older than",
-        "startsWith": "Starts with"
+        "startsWith": "starts with"
       },
       "palette": {
         "activeGroup": "Active filters",
@@ -3659,7 +3659,7 @@
   },
   "feedback": {
     "general": {
-      "description": "Your feedback helps us improve. Share ideas, report issues, or tell us what's working well so we can build a better product for you",
+      "description": "Your feedback helps us improve. Share ideas, report issues, or tell us what's working well so we can build a better product for you.",
       "title": "Share Your Feedback"
     },
     "success": "Feedback received. You're officially part of the build crew."
@@ -5683,7 +5683,7 @@
         "dependency": "{subject} depends on this change. Update it first.",
         "detailLayout": "Personal record layouts still use {subject}.",
         "existingValues": "Some existing values of {subject} don't fit the change.",
-        "existingValuesDetail": "{count, plural, one {# record has a value} other {# records have values}} in {subject} that don't fit the change, for example {examples}. Correct or clear them first.",
+        "existingValuesDetail": "Values of {subject} don't fit the change in {count, plural, one {# record} other {# records}}, for example {examples}. Correct or clear them first.",
         "readAll": "{subject} still contains records you can't see. Only someone who can read all of its records, or an admin, can delete it permanently.",
         "recordNameField": "{subject} is the record name, so it must stay a single-value text field. Choose another Record name under General first.",
         "savedView": "Saved views or personal layouts still use {subject}.",
@@ -6959,13 +6959,13 @@
     "permanentViewWidgets": "For a dashboard view, its widgets are also deleted permanently.",
     "restore": "Restore",
     "restoreBlocked": {
-      "incompatible": "{count, plural, one {# item stays} other {# items stay}} in Trash because they no longer fit the current setup or data.",
-      "listDeleted": "{count, plural, one {# item stays} other {# items stay}} in Trash because their list is in Trash. Restore the list first.",
-      "nameTaken": "{count, plural, one {# item stays} other {# items stay}} in Trash because another item now uses their name or place.",
-      "notFound": "{count, plural, one {# item} other {# items}} no longer exist and left Trash.",
-      "operationPending": "{count, plural, one {# item stays} other {# items stay}} in Trash while the restore finishes in the background. Restore them again when it is done.",
-      "parentDeleted": "{count, plural, one {# item stays} other {# items stay}} in Trash because what they belong to is in Trash. Restore that first.",
-      "requiresRestore": "{count, plural, one {# item stays} other {# items stay}} in Trash because something they need is in Trash. Restore that first.",
+      "incompatible": "{count, plural, one {# item stays in Trash because it no longer fits} other {# items stay in Trash because they no longer fit}} the current setup or data.",
+      "listDeleted": "{count, plural, one {# item stays in Trash because its list is in Trash} other {# items stay in Trash because their list is in Trash}}. Restore the list first.",
+      "nameTaken": "{count, plural, one {# item stays in Trash because another item now uses its name or place} other {# items stay in Trash because another item now uses their name or place}}.",
+      "notFound": "{count, plural, one {# item no longer exists} other {# items no longer exist}} and left Trash.",
+      "operationPending": "{count, plural, one {# item stays} other {# items stay}} in Trash while the restore finishes in the background. Try again when it is done.",
+      "parentDeleted": "{count, plural, one {# item stays in Trash because what it belongs to} other {# items stay in Trash because what they belong to}} is in Trash. Restore that first.",
+      "requiresRestore": "{count, plural, one {# item stays in Trash because something it needs} other {# items stay in Trash because something they need}} is in Trash. Restore that first.",
       "routineLimitReached": "{count, plural, one {# scheduled automation stays} other {# scheduled automations stay}} in Trash because the owner already has all the scheduled automations their plan includes."
     },
     "restored": "{count, plural, one {# item restored} other {# items restored}}",
@@ -7446,7 +7446,7 @@
       "notCreator": "Only the admin who created this workspace can delete it.",
       "platformOperator": "Deleting this workspace would leave no Customermates platform operator with an active account, so it cannot be deleted here. Contact Customermates support."
     },
-    "deleteConfirmDescription": "This permanently deletes its records, Knowledge Base, automations, webhooks and connected accounts. Every member loses access, and their API keys and MCP connections for it stop working. This can't be undone.",
+    "deleteConfirmDescription": "This permanently deletes its records, Knowledge Base, automations, webhooks and connected accounts. Every member loses access, and their API keys and MCP connections for it stop working. This cannot be undone.",
     "deleteConfirmTitle": "Delete {name}?",
     "deleteDescription": "Permanently delete this workspace and everything in it for every member.",
     "fallbackName": "Workspace",

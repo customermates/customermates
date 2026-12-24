@@ -132,7 +132,7 @@
         "emailSend": "E-Mail an die ausgewählten Empfänger senden",
         "externalManage": "Daten im verbundenen externen Konto ändern",
         "recordsDelete": "{count, plural, one {Wiederherstellen ist 30 Tage lang im Papierkorb möglich.} other {Wiederherstellen ist 30 Tage lang im Papierkorb möglich.}}",
-        "recordsDeletePermanent": "Das kann nicht rückgängig gemacht werden.",
+        "recordsDeletePermanent": "Das lässt sich nicht rückgängig machen.",
         "roleDelete": "Ausgewählte Rolle löschen",
         "roleSave": "Rolle und Datensatzzugriff speichern",
         "routineDelete": "Die ausgewählte geplante Automatisierung samt Verlauf in den Papierkorb verschieben, wo du sie 30 Tage lang wiederherstellen kannst",
@@ -1168,7 +1168,7 @@
       "notify": "Benachrichtigen",
       "setField": "Feld setzen"
     },
-    "emptyBody": "Erinnere dich vor dem Abschluss eines Deals, lege eine Nachfass-Aufgabe an, wenn sich ein Datensatz ändert, oder informiere dein Team, wenn ein Formular eingeht.",
+    "emptyBody": "Lass dich vor dem Abschluss eines Deals erinnern, lege eine Nachfass-Aufgabe an, wenn sich ein Datensatz ändert, oder informiere dein Team, wenn ein Formular eingeht.",
     "emptyTitle": "Noch keine Automatisierungen",
     "history": {
       "empty": "Noch keine Läufe",
@@ -1531,7 +1531,7 @@
       "image": {
         "hostPhoto": "Foto des Gastgebers",
         "initials": "Initialen",
-        "none": "Keine",
+        "none": "Kein Bild",
         "uploaded": "Hochgeladenes Bild",
         "workspaceLogo": "Logo des Workspaces"
       },
@@ -1540,7 +1540,7 @@
         "custom": "Eigener Text",
         "host": "Gastgeber",
         "hostAndWorkspace": "Gastgeber · Workspace",
-        "none": "Keine",
+        "none": "Kein Name",
         "workspace": "Workspace"
       },
       "nameShown": "Angezeigter Name",
@@ -2015,7 +2015,7 @@
       "connectedAccountEmailChangeRequired": "Übergib eine Signatur, E-Mail-Einstellungen oder beides.",
       "connectedAccountNotFound": "Kanal-ID nicht gefunden oder nicht zugänglich.",
       "contactInquiryNotDelivered": "Die Nachricht konnte nicht gesendet werden. Bitte in ein paar Minuten erneut versuchen.",
-      "customFieldInvalidDate": "Der Datumswert ist ungültig. Muss im ISO 8601 Datumsformat sein (z.B. 2024-01-15) oder im ISO 8601 Datums-/Zeitformat (z.B. 2024-01-15T00:00:00Z).",
+      "customFieldInvalidDate": "Der Datumswert ist ungültig. Er muss ein Datum nach ISO 8601 (z. B. 2024-01-15) oder Datum und Uhrzeit nach ISO 8601 sein (z. B. 2024-01-15T00:00:00Z).",
       "dataViewAllNameImmutable": "Die Ansicht Alle kann nicht umbenannt werden. Lasse name weg und ändere nur die angeforderten Einstellungen in state. Lies vor einem erneuten Versuch config für unterstützte Einstellungen und list für den aktuellen Zustand.",
       "dataViewNameMismatch": "Der Name stimmt nicht mit dieser gespeicherten Ansicht überein. Lies die Ansicht und bestätige ihren genauen Namen vor dem Löschen.",
       "dataViewNotFound": "Diese gespeicherte Ansicht wurde nicht gefunden.",
@@ -2112,7 +2112,7 @@
       "recordDateRangeInvalid": "Gib einen gültigen Zeitraum ein, dessen Ende nicht vor dem Beginn liegt.",
       "recordDependencies": "Aktualisiere zuerst die abhängigen Felder, Ansichten, Widgets oder Zuordnungen.",
       "recordExportTooLarge": "Ein Export kann höchstens {records} Datensätze und {links} Verknüpfungen enthalten. Filtere die Liste oder exportiere sie seitenweise.",
-      "recordFieldRequiredMissingValues": "{count, plural, one {Ein vorhandener Datensatz hat} other {# vorhandene Datensätze haben}} keinen Wert in {field}. Fülle diese Datensätze zuerst aus oder lass das Feld optional.",
+      "recordFieldRequiredMissingValues": "{count, plural, one {Ein vorhandener Datensatz hat} other {# vorhandene Datensätze haben}} keinen Wert in {field}. Ergänze zuerst die fehlenden Werte oder lass das Feld optional.",
       "recordFileAlreadyUploaded": "Diese Datei wurde bereits hochgeladen. Starte einen neuen Upload, um ihren Inhalt zu ändern.",
       "recordFileContentInvalid": "Sende den Dateiinhalt als Base64.",
       "recordFileLinkInvalid": "Dieser Dateilink ist ungültig oder abgelaufen. Öffne die Datei erneut, um einen neuen Link zu erhalten.",
@@ -2453,10 +2453,10 @@
         "isNull": "ist leer",
         "lt": "<",
         "lte": "≤",
-        "notEquals": "Ist nicht gleich",
+        "notEquals": "ist nicht gleich",
         "notIn": "ist nicht in",
         "notInLastDays": "älter als",
-        "startsWith": "Beginnt mit"
+        "startsWith": "beginnt mit"
       },
       "palette": {
         "activeGroup": "Aktive Filter",
@@ -2498,7 +2498,7 @@
     },
     "imageAlt": {
       "countryFlag": "Flagge von {country}",
-      "logo": "Customermates Logo"
+      "logo": "Customermates-Logo"
     },
     "inputs": {
       "addOption": "„{value}“ hinzufügen",
@@ -2602,7 +2602,7 @@
       "system": "System"
     },
     "navigationGuard": {
-      "message": "Du hast nicht gespeicherte Änderungen. \nMöchtest du diese Seite wirklich verlassen? \nDeine Änderungen gehen verloren.",
+      "message": "Du hast nicht gespeicherte Änderungen. Möchtest du diese Seite wirklich verlassen? Deine Änderungen gehen verloren.",
       "title": "Nicht gespeicherte Änderungen"
     },
     "never": "Nie",
@@ -2788,7 +2788,7 @@
       "serif": "Serifenschrift (Georgia)"
     },
     "emailFontFamily": "Schriftart",
-    "emailFontSize": "Schriftgrösse",
+    "emailFontSize": "Schriftgröße",
     "emailLayoutOptions": "Layoutoptionen",
     "emailLinkColour": "Linkfarbe",
     "emailLinkColourLowContrast": "Geringer Kontrast: {light}:1 auf Hell, {dark}:1 auf Dunkel. Manche Empfänger können das kaum lesen.",
@@ -3052,8 +3052,8 @@
     "addCard": "Widget hinzufügen",
     "deleteView": "„{name}“ löschen? {count, plural, =0 {Die Ansicht hat keine Widgets.} one {Ihr Widget kommt mit in den Papierkorb:} other {Ihre # Widgets kommen mit in den Papierkorb:}}",
     "displayTypeRequirements": {
-      "grouping": "Wähle eine Gruppierung, um Gruppen zu ranken.",
-      "noGrouping": "Setze Gruppieren nach auf Keine Gruppierung, um eine Zahl anzuzeigen.",
+      "grouping": "Wähle eine Gruppierung, um eine Rangliste zu zeigen.",
+      "noGrouping": "Setze „Gruppieren nach“ auf „Keine Gruppierung“, um eine Zahl anzuzeigen.",
       "singleChoice": "Gruppiere nach einem Einfachauswahlfeld, etwa einer Phase.",
       "timeInterval": "Gruppiere nach einem Datumsfeld und wähle ein Zeitintervall."
     },
@@ -3143,7 +3143,7 @@
         },
         "radarChart": {
           "description": "Gruppen auf einer gemeinsamen Skala vergleichen.",
-          "title": "Netz"
+          "title": "Radar"
         },
         "rankedTable": {
           "description": "Die stärksten Gruppen der Reihe nach auflisten.",
@@ -3450,14 +3450,14 @@
     "connectToCursor": "Mit Cursor verbinden",
     "connectToVsCode": "Mit VS Code verbinden",
     "copyFailed": "Kopieren fehlgeschlagen.",
-    "copyMcpCommand": "MCP-Command kopieren",
-    "copyMcpConfig": "MCP-Config kopieren",
+    "copyMcpCommand": "MCP-Befehl kopieren",
+    "copyMcpConfig": "MCP-Konfiguration kopieren",
     "copyPage": "Seite kopieren",
     "englishOnlyAlert": "Die technische API-Endpunkt-Dokumentation ist nur auf Englisch verfügbar. Dies liegt daran, dass API-Dokumentation präzise technische Terminologie und Konsistenz mit Industriestandards erfordert.",
     "liveDataAlert": "Das Ausführen von Operationen im API-Playground wirkt sich auf Ihre Live-Daten aus.",
     "markdownCopied": "Seite in die Zwischenablage kopiert.",
-    "mcpCommandCopied": "MCP-Command in die Zwischenablage kopiert.",
-    "mcpConfigCopied": "MCP-Config in die Zwischenablage kopiert.",
+    "mcpCommandCopied": "MCP-Befehl in die Zwischenablage kopiert.",
+    "mcpConfigCopied": "MCP-Konfiguration in die Zwischenablage kopiert.",
     "mcpSectionLabel": "MCP",
     "open": "Öffnen",
     "openInChatGPT": "In ChatGPT öffnen",
@@ -3585,7 +3585,7 @@
       "sourceLookup": "Per Suche gefunden",
       "trigger": "Telefon, E-Mail oder Profil hinzufügen"
     },
-    "ariaStartThread": "{provider} Nachricht verfassen",
+    "ariaStartThread": "{provider}-Nachricht verfassen",
     "ariaUnlink": "{provider} entfernen",
     "compose": {
       "noAccount": "Kein nutzbares {provider} Konto verbunden. Verbinde eines unter Einstellungen › Kanäle & Kalender."
@@ -3662,7 +3662,7 @@
       "description": "Dein Feedback hilft uns, besser zu werden. Teile Ideen, melde Probleme oder sag uns, was gut läuft, damit wir ein besseres Produkt für dich bauen können.",
       "title": "Teile dein Feedback"
     },
-    "success": "Feedback erhalten. Du bist offiziell Teil der Build-Crew."
+    "success": "Feedback erhalten. Du baust jetzt offiziell mit."
   },
   "FileTypes": {
     "archive": "Archiv",
@@ -4003,7 +4003,7 @@
     "actions": {
       "add": "Datensatz oder Liste anlegen",
       "askMate": "Mate fragen",
-      "close": "Obersten Dialog oder Drawer schließen",
+      "close": "Oberstes Fenster schließen",
       "goConfigure": "Datenmodell",
       "goDashboard": "Dashboard",
       "goInbox": "Posteingang",
@@ -4486,10 +4486,10 @@
         "expiryNote": "Dieser API-Key läuft am {date} ab. Erstelle vorher einen neuen, damit {tool} verbunden bleibt.",
         "instruction": {
           "claudeCode": "In einem Terminal ausführen:",
-          "claudeDesktop": "Claude → Settings → Developer → Edit Config öffnen, das hier mergen, dann Claude Desktop beenden und neu öffnen:",
+          "claudeDesktop": "Claude → Settings → Developer → Edit Config öffnen, das hier ergänzen, dann Claude Desktop beenden und neu öffnen:",
           "codex": "Zu ~/.codex/config.toml hinzufügen:",
           "cursor": "In Cursor: Settings → Tools & MCP → Add new MCP server öffnen und einfügen:",
-          "gemini": "Zu ~/.gemini/settings.json hinzufügen (in bestehenden mcpServers mergen, falls vorhanden):"
+          "gemini": "Zu ~/.gemini/settings.json hinzufügen (gibt es mcpServers schon, dort ergänzen):"
         },
         "keyNote": "Kopiere diese Einrichtung jetzt. Der API-Key wird nur einmal angezeigt und kann später in deinem Profil widerrufen werden. <guide>Vollständige Anleitung lesen</guide>.",
         "label": "Customermates mit {tool} verbinden"
@@ -4749,7 +4749,7 @@
     },
     "activity": {
       "description": "Von insgesamt {total} Benutzern",
-      "label": "Aktiv in 7 Tagen"
+      "label": "Aktiv in den letzten 7 Tagen"
     },
     "adConversions": {
       "description": "Anzeigenklicks, die zu einer Registrierung oder einem zahlenden Abonnement geführt haben, gefiltert auf die Meldefrist der jeweiligen Plattform. Über die Klickkennung der Plattform hinaus ist nichts enthalten: kein Name, keine E-Mail-Adresse, keine gehashte E-Mail-Adresse, keine Telefonnummer, keine IP-Adresse und kein User-Agent. Diese Kennung ist selbst ein personenbezogenes Datum, weil die Plattform sie mit der ausgelieferten Anzeige verknüpfen kann.",
@@ -4771,7 +4771,7 @@
     },
     "growth": {
       "description": "Dazu {workspaces} neue Workspaces",
-      "label": "Neue Benutzer in 30 Tagen"
+      "label": "Neue Benutzer in den letzten 30 Tagen"
     },
     "navigation": "Übersicht",
     "operators": {
@@ -4911,7 +4911,7 @@
       "action": "Workspace löschen",
       "confirmTitle": "Diesen Workspace dauerhaft löschen",
       "reasonLabel": "Grund",
-      "warningDescription": "Beim Löschen von {name} werden der Workspace und {members, plural, =1 {sein einziges Mitgliedskonto} other {alle # Mitgliedskonten}} dauerhaft entfernt, samt Kontakten, Deals, Nachrichten, Anmeldedaten und Abrechnungsdaten. Die monatlichen Nutzungszahlen bleiben für die Abrechnung erhalten, ohne Namen, E-Mail-Adressen oder Kontokennungen. Dies kann nicht rückgängig gemacht werden."
+      "warningDescription": "Beim Löschen von {name} werden der Workspace und {members, plural, =1 {sein einziges Mitgliedskonto} other {alle # Mitgliedskonten}} endgültig gelöscht, samt Kontakten, Deals, Nachrichten, Anmeldedaten und Abrechnungsdaten. Die monatlichen Nutzungszahlen bleiben für die Abrechnung erhalten, ohne Namen, E-Mail-Adressen oder Kontokennungen. Das lässt sich nicht rückgängig machen."
     },
     "emptyBody": "Passe Suche oder Filter an, um die Liste zu erweitern.",
     "emptyTitle": "Keine Workspaces passen zu diesen Filtern",
@@ -5683,7 +5683,7 @@
         "dependency": "{subject} hängt von dieser Änderung ab. Passe es zuerst an.",
         "detailLayout": "Persönliche Datensatzlayouts verwenden noch {subject}.",
         "existingValues": "Einige vorhandene Werte von {subject} passen nicht zur Änderung.",
-        "existingValuesDetail": "{count, plural, one {# Datensatz hat einen Wert} other {# Datensätze haben Werte}} in {subject}, die nicht zur Änderung passen, zum Beispiel {examples}. Korrigiere oder leere sie zuerst.",
+        "existingValuesDetail": "Werte von {subject} passen in {count, plural, one {# Datensatz} other {# Datensätzen}} nicht zur Änderung, zum Beispiel {examples}. Korrigiere oder leere sie zuerst.",
         "readAll": "{subject} enthält noch Datensätze, die du nicht sehen kannst. Endgültig löschen kann nur, wer alle Datensätze lesen darf, oder ein Admin.",
         "recordNameField": "{subject} ist der Datensatzname und muss daher ein Textfeld mit einem einzelnen Wert bleiben. Wähle zuerst unter Allgemein einen anderen Datensatznamen.",
         "savedView": "Gespeicherte Ansichten oder persönliche Layouts verwenden noch {subject}.",
@@ -5997,7 +5997,7 @@
     },
     "privateAccess": "Nur Administratoren",
     "probability": "Wahrscheinlichkeit %",
-    "probabilityNeedsNumber": "Wahrscheinlichkeit ist ein Zahlenattribut. Füge sie stattdessen über Attribut hinzufügen hinzu.",
+    "probabilityNeedsNumber": "Wahrscheinlichkeit ist ein Zahlenattribut. Füge sie stattdessen über „Attribut hinzufügen“ hinzu.",
     "progressUnavailable": "Fortschritt konnte nicht geladen werden. Dein Entwurf bleibt erhalten.",
     "rangeEnd": "Bis",
     "rangeStart": "Von",
@@ -6251,7 +6251,7 @@
       "users": "Benutzer & Rollen",
       "wiki": "Wissensdatenbank"
     },
-    "systemAlert": "Dies ist eine System-Rolle und kann nicht bearbeitet oder gelöscht werden.",
+    "systemAlert": "Dies ist eine Systemrolle und kann nicht bearbeitet oder gelöscht werden.",
     "systemDescription": "Voller Zugriff auf alle Funktionen und Einstellungen. Kann nicht geändert oder gelöscht werden.",
     "systemName": "Admin",
     "title": "Rolle",
@@ -6281,8 +6281,8 @@
           "messageReceived": "Empfange eine neue, nicht doppelte eingehende Nachricht über ein verbundenes Konto.",
           "messageUpdated": "Bearbeite eine Nachricht beim verbundenen Messaging-Anbieter.",
           "recordCreated": "Erstelle einen Datensatz in Customermates: {entity}.",
-          "recordDeleted": "Einen Datensatz in Customermates in den Papierkorb verschieben: {entity}.",
-          "recordRestored": "Einen Datensatz in Customermates aus dem Papierkorb wiederherstellen: {entity}.",
+          "recordDeleted": "Verschiebe einen Datensatz in Customermates in den Papierkorb: {entity}.",
+          "recordRestored": "Stelle einen Datensatz in Customermates aus dem Papierkorb wieder her: {entity}.",
           "recordUpdated": "Nimm eine echte Änderung an einem Datensatz in Customermates vor: {entity}.",
           "relationCreated": "Lass eine LinkedIn-Kontaktanfrage über ein verbundenes Konto annehmen."
         },
@@ -6349,7 +6349,7 @@
     "pausedHelp": "Diese Automatisierung ist derzeit pausiert und wird nicht ausgeführt.",
     "planPaused": "Pausiert, Free-Tarif",
     "promptExampleEvent": "Lies den geänderten Datensatz und antworte mit einem Satz dazu, was das bedeutet.",
-    "promptExampleSchedule": "Fasse zusammen, was sich seit gestern bewegt hat, und antworte mit einer kurzen Liste.",
+    "promptExampleSchedule": "Fasse zusammen, welche Deals sich seit gestern bewegt haben, und antworte mit einer kurzen Liste.",
     "scheduleTimeZone": "Zeiten werden in {timezone} angezeigt.",
     "tabsLabel": "Bereiche der Automatisierung",
     "useSchedulePreset": "Zu einem Muster wechseln"
@@ -6394,7 +6394,7 @@
     "turnError": "Der Assistent konnte diesen Lauf nicht abschließen."
   },
   "RoutinesCard": {
-    "emptyBody": "Mate kann arbeiten, während du weg bist. Zum Beispiel: jeden Werktagmorgen zusammenfassen, was sich bewegt hat, oder eine Dankesmail entwerfen, sobald etwas gewonnen ist.",
+    "emptyBody": "Mate kann arbeiten, während du weg bist. Zum Beispiel: jeden Werktagmorgen zusammenfassen, welche Deals sich bewegt haben, oder eine Dankesmail entwerfen, sobald einer gewonnen ist.",
     "emptyTitle": "Noch keine geplanten Automatisierungen"
   },
   "RoutineSchedule": {
@@ -6922,7 +6922,7 @@
     "columns": {
       "deletedAt": "Gelöscht am",
       "deletedBy": "Gelöscht von",
-      "expiresAt": "Endgültig gelöscht",
+      "expiresAt": "Endgültige Löschung",
       "kind": "Art"
     },
     "daysLeft": "{count, plural, =0 {Wird heute endgültig gelöscht} one {Wird in # Tag endgültig gelöscht} other {Wird in # Tagen endgültig gelöscht}}",
@@ -6953,19 +6953,19 @@
     "movedToTrash": "In den Papierkorb verschoben",
     "movesToTrash": "Es wird in den Papierkorb verschoben und kann dort 30 Tage lang wiederhergestellt werden.",
     "moving": "{count, plural, one {# Element wird in den Papierkorb verschoben…} other {# Elemente werden in den Papierkorb verschoben…}}",
-    "permanentIrreversible": "Das kann nicht rückgängig gemacht werden.",
+    "permanentIrreversible": "Das lässt sich nicht rückgängig machen.",
     "permanentMessage": "{count, plural, one {Dieses Element wird} other {Diese # Elemente werden}} endgültig gelöscht.",
     "permanentRecords": "{list}: {count, plural, one {# Datensatz} other {# Datensätze}}",
     "permanentViewWidgets": "Bei einer Dashboard-Ansicht werden auch ihre Widgets endgültig gelöscht.",
     "restore": "Wiederherstellen",
     "restoreBlocked": {
-      "incompatible": "{count, plural, one {# Element bleibt} other {# Elemente bleiben}} im Papierkorb, weil sie nicht mehr zur aktuellen Einrichtung oder zu den Daten passen.",
-      "listDeleted": "{count, plural, one {# Element bleibt} other {# Elemente bleiben}} im Papierkorb, weil ihre Liste im Papierkorb liegt. Stelle zuerst die Liste wieder her.",
-      "nameTaken": "{count, plural, one {# Element bleibt} other {# Elemente bleiben}} im Papierkorb, weil ein anderes Element jetzt ihren Namen oder Platz hat.",
-      "notFound": "{count, plural, one {# Element existiert} other {# Elemente existieren}} nicht mehr und wurden aus dem Papierkorb entfernt.",
-      "operationPending": "{count, plural, one {# Element bleibt} other {# Elemente bleiben}} im Papierkorb, bis die Wiederherstellung im Hintergrund fertig ist. Stelle sie danach erneut wieder her.",
-      "parentDeleted": "{count, plural, one {# Element bleibt} other {# Elemente bleiben}} im Papierkorb, weil das, wozu sie gehören, im Papierkorb liegt. Stelle das zuerst wieder her.",
-      "requiresRestore": "{count, plural, one {# Element bleibt} other {# Elemente bleiben}} im Papierkorb, weil etwas, das sie brauchen, im Papierkorb liegt. Stelle das zuerst wieder her.",
+      "incompatible": "{count, plural, one {# Element bleibt im Papierkorb, weil es nicht mehr zur aktuellen Einrichtung oder zu den Daten passt} other {# Elemente bleiben im Papierkorb, weil sie nicht mehr zur aktuellen Einrichtung oder zu den Daten passen}}.",
+      "listDeleted": "{count, plural, one {# Element bleibt im Papierkorb, weil seine Liste im Papierkorb liegt} other {# Elemente bleiben im Papierkorb, weil ihre Liste im Papierkorb liegt}}. Stelle zuerst die Liste wieder her.",
+      "nameTaken": "{count, plural, one {# Element bleibt im Papierkorb, weil ein anderes Element jetzt seinen Namen oder Platz hat} other {# Elemente bleiben im Papierkorb, weil ein anderes Element jetzt ihren Namen oder Platz hat}}.",
+      "notFound": "{count, plural, one {# Element existiert nicht mehr und wurde} other {# Elemente existieren nicht mehr und wurden}} aus dem Papierkorb entfernt.",
+      "operationPending": "{count, plural, one {# Element bleibt} other {# Elemente bleiben}} im Papierkorb, bis die Wiederherstellung im Hintergrund fertig ist. Versuche es danach erneut.",
+      "parentDeleted": "{count, plural, one {# Element bleibt im Papierkorb, weil das, wozu es gehört,} other {# Elemente bleiben im Papierkorb, weil das, wozu sie gehören,}} im Papierkorb liegt. Stelle das zuerst wieder her.",
+      "requiresRestore": "{count, plural, one {# Element bleibt im Papierkorb, weil etwas, das es braucht,} other {# Elemente bleiben im Papierkorb, weil etwas, das sie brauchen,}} im Papierkorb liegt. Stelle das zuerst wieder her.",
       "routineLimitReached": "{count, plural, one {# geplante Automatisierung bleibt} other {# geplante Automatisierungen bleiben}} im Papierkorb, weil die Person bereits alle geplanten Automatisierungen ihres Tarifs nutzt."
     },
     "restored": "{count, plural, one {# Element wiederhergestellt} other {# Elemente wiederhergestellt}}",
@@ -6978,7 +6978,7 @@
   },
   "TrialExpiredOffer": {
     "body": "Deine Testphase ist vor Kurzem abgelaufen und dein Workspace nutzt jetzt den Free-Tarif, deine Daten sind also alle noch da. Wenn andere mit dir darin gearbeitet haben, sind sie pausiert, bis du einen Tarif wählst. Ich helfe dir gerne dabei, echten Nutzen aus Customermates zu ziehen. Wenn du möchtest, verlängere ich deine Testphase und gehe dein Setup gemeinsam mit dir Schritt für Schritt durch.",
-    "bodyNamed": "Die Testphase deines Workspaces „{workspace}“ ist vor Kurzem abgelaufen und der Workspace nutzt jetzt den Free-Tarif, deine Daten sind also alle noch da. Ich helfe dir gerne dabei, echten Nutzen aus Customermates zu ziehen. Wenn du möchtest, verlängere ich die Testphase und gehe dein Setup gemeinsam mit dir Schritt für Schritt durch.",
+    "bodyNamed": "Die Testphase deines Workspaces „{workspace}“ ist vor Kurzem abgelaufen und der Workspace nutzt jetzt den Free-Tarif, deine Daten sind also alle noch da. Wenn andere mit dir darin gearbeitet haben, sind sie pausiert, bis du einen Tarif wählst. Ich helfe dir gerne dabei, echten Nutzen aus Customermates zu ziehen. Wenn du möchtest, verlängere ich die Testphase und gehe dein Setup gemeinsam mit dir Schritt für Schritt durch.",
     "cta": "Kontakt aufnehmen",
     "greeting": "Hallo {firstName},",
     "scheduleFallback": "Falls der Button nicht funktioniert, kopiere diesen Link und füge ihn in deinen Browser ein: ",
@@ -7281,7 +7281,7 @@
     },
     "whenToUse": {
       "label": "Wann verwenden",
-      "placeholder": "Verwenden, wenn eine Kundin eine Erstattung oder die Kündigung eines bezahlten Plans möchte."
+      "placeholder": "Verwenden, wenn eine Kundin eine Erstattung oder die Kündigung eines bezahlten Tarifs möchte."
     }
   },
   "WikiSetup": {
