@@ -2,6 +2,7 @@ import type { RootStore } from "@/core/stores/root.store";
 import type { WorkspaceSetupStatusView } from "@/ee/workspace-setup/workspace-setup-status";
 import type { OnboardingJobChoiceView } from "@/features/onboarding-funnel/get-onboarding-job-choice.interactor";
 import type { OnboardingWizardProgress } from "@/features/onboarding-wizard/onboarding-wizard-progress.schema";
+import type { SetupHeading } from "../setup/use-setup-heading";
 
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -12,9 +13,9 @@ const testContext = vi.hoisted(() => ({
   hydrated: [] as unknown[],
   setupHeading: {
     title: "WorkspaceSetup.questions.workWith.label",
-    subtitle: null as string | null,
-    question: { current: 1, total: 4 } as { current: number; total: number } | null,
-  },
+    subtitle: null,
+    question: { current: 1, total: 4 },
+  } as SetupHeading,
 }));
 
 vi.mock("@/core/stores/root-store.provider", () => ({
@@ -159,6 +160,19 @@ describe("OnboardingWizard", () => {
     expect(html).toContain("OnboardingWizard.progress current=1 total=3");
     expect(html).toContain("max-w-xl");
     expect(html).not.toContain("OnboardingWizard.milestones");
+  });
+
+  it("announces a screen of the setup that arrives by itself", () => {
+    const status = (html: string) => /<span[^>]*role="status"[^>]*>([^<]*)<\/span>/.exec(html)?.[1];
+    expect(status(renderWizard({ profileCompleted: true, setupStatus: AVAILABLE }))).toBe("");
+
+    testContext.setupHeading = {
+      title: "WorkspaceSetup.plan.title",
+      subtitle: null,
+      question: null,
+      arrivesByItself: true,
+    };
+    expect(status(renderWizard({ profileCompleted: true, setupStatus: AVAILABLE }))).toBe("WorkspaceSetup.plan.title");
   });
 
   it("opens the setup for a registered owner with the same step counter as every other screen", () => {

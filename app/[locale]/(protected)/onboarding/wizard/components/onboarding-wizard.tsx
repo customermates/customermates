@@ -303,6 +303,10 @@ const OnboardingWizardContent = observer(
             </h1>
 
             {heading.subtitle ? <p className="text-sm text-pretty text-muted-foreground">{heading.subtitle}</p> : null}
+
+            <span aria-live="polite" className="sr-only" role="status">
+              {heading.arrivesByItself ? heading.title : ""}
+            </span>
           </div>
 
           {renderStep()}
