@@ -1,4 +1,6 @@
-import { APP_LOCALES, CONTENT_LOCALES, DEFAULT_LOCALE } from "../../i18n/locale-registry";
+import type { PermanentRedirect } from "./permanent-redirects";
+
+import { APP_LOCALES } from "../../i18n/locale-registry";
 import { buildLocalePath } from "../../i18n/locale-paths";
 import { workspaceEntryHref } from "../navigation/workspace-paths";
 
@@ -154,27 +156,6 @@ export const RETIRED_ROUTE_PATHS = Object.keys(PERMANENT_ROUTE_ALIASES) as Retir
 
 export function isRetiredRoutePath(routePath: string): routePath is RetiredRoutePath {
   return routePath in PERMANENT_ROUTE_ALIASES;
-}
-
-type PermanentRedirect = {
-  source: string;
-  destination: string;
-  permanent: true;
-};
-
-export function permanentAliasRedirects(): PermanentRedirect[] {
-  return Object.entries(PERMANENT_ROUTE_ALIASES).flatMap(([retired, survivor]) => [
-    ...CONTENT_LOCALES.map((locale) => ({
-      source: buildLocalePath(locale, retired),
-      destination: buildLocalePath(locale, survivor),
-      permanent: true as const,
-    })),
-    {
-      source: retired,
-      destination: buildLocalePath(DEFAULT_LOCALE, survivor),
-      permanent: true as const,
-    },
-  ]);
 }
 
 const RETIRED_APP_ROUTE_ALIASES = {

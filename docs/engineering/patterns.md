@@ -83,6 +83,8 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | Milliseconds come from one file. A date without a reader's time zone names its zone. | `core/utils/date.ts` | `hydration-safe-intl` |
 | A number a person types is read by one function, which knows the notation of the reader and answers "no number" instead of guessing or taking 0. A cell of an imported table has its own, `features/data-transfer/spreadsheet/spreadsheet-values.ts`. | `core/stores/intl-number.ts` | review |
 | Texts stand in the message files, one word per action, complete in every language. | `i18n/locales/en.json` | `i18n-parity`, `i18n-key-resolution`, `ui-wording` |
+| The locale in an address is put in and taken out by one file, never by hand. | `i18n/locale-paths.ts` | `locale-registry` |
+| An address that goes for good gets a line in the list of retired routes and leads to its successor for ever. | `core/seo/route-aliases.ts` | `sitemap-membership`, `sitemap-reachability` |
 | A mail is a template with example data, listed in the preview inventory. | `components/emails/booking-email.tsx` | review |
 | `EmailService` sends every mail and words the sender; how it leaves the server is a transport, which a test replaces by a plain object. Only a production server with a key gets the one that sends. | `features/email/resend-mail.transport.ts` | review |
 | Scheduled and long work is a workflow in the registry, started through `BackgroundTaskService` after the commit. Each step may run twice. | `workflows/deliver-webhook.ts` | `di-boundaries`, `workflow-sandbox-imports` |

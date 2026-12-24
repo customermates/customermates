@@ -2,12 +2,12 @@ import type { NextRequest } from "next/server";
 
 import { defineRouting } from "next-intl/routing";
 
-import { APP_LOCALES, CONTENT_LOCALES, DEFAULT_LOCALE, ROUTING_LOCALES } from "./locale-registry";
+import { APP_LOCALES, CONTENT_LOCALES, DEFAULT_LOCALE, LOCALE_PREFIX, ROUTING_LOCALES } from "./locale-registry";
 import { stripLocalePrefix } from "./locale-paths";
 
 import { legacyWorkspaceEntryHref, workspacePath, workspaceSlugFromPathname } from "../core/navigation/workspace-paths";
 import { PUBLIC_TOKEN_ROUTES } from "../core/navigation/public-token-paths";
-import { escapeRegExp } from "../core/utils/escape-reg-exp";
+import { decodePathname, matchesAny, routePatterns } from "../core/navigation/route-patterns";
 
 export const NOINDEX_PUBLIC_ROUTES = [
   "/auth/signin",
@@ -151,7 +151,7 @@ const CONTENT_ROUTES = [
 export const routing = defineRouting({
   locales: ROUTING_LOCALES,
   defaultLocale: DEFAULT_LOCALE,
-  localePrefix: "always",
+  localePrefix: LOCALE_PREFIX,
   localeCookie: false,
   alternateLinks: false,
 });
@@ -159,7 +159,7 @@ export const routing = defineRouting({
 export const appRouting = defineRouting({
   locales: APP_LOCALES,
   defaultLocale: DEFAULT_LOCALE,
-  localePrefix: "always",
+  localePrefix: LOCALE_PREFIX,
   localeCookie: false,
   alternateLinks: false,
 });
@@ -167,7 +167,7 @@ export const appRouting = defineRouting({
 export const contentRouting = defineRouting({
   locales: CONTENT_LOCALES,
   defaultLocale: DEFAULT_LOCALE,
-  localePrefix: "always",
+  localePrefix: LOCALE_PREFIX,
   localeCookie: false,
   alternateLinks: false,
 });
@@ -177,11 +177,11 @@ export function isPublicPage(req: NextRequest) {
 }
 
 export function isPublicPathname(pathname: string) {
-  return PUBLIC_ROUTE_PATTERNS.some((pattern) => pattern.test(pathname));
+  return matchesAny(PUBLIC_ROUTE_PATTERNS, pathname);
 }
 
 export function isPublicTokenPathname(pathname: string) {
-  return PUBLIC_TOKEN_ROUTE_PATTERNS.some((pattern) => pattern.test(pathname));
+  return matchesAny(PUBLIC_TOKEN_ROUTE_PATTERNS, pathname);
 }
 
 export function isContentPage(req: NextRequest) {
@@ -189,15 +189,15 @@ export function isContentPage(req: NextRequest) {
 }
 
 export function isContentPathname(pathname: string) {
-  return CONTENT_ROUTE_PATTERNS.some((pattern) => pattern.test(pathname));
+  return matchesAny(CONTENT_ROUTE_PATTERNS, pathname);
 }
 
 export function isAdLandingPathname(pathname: string) {
-  return AD_LANDING_ROUTE_PATTERNS.some((pattern) => pattern.test(pathname));
+  return matchesAny(AD_LANDING_ROUTE_PATTERNS, pathname);
 }
 
 export function isMarketingPathname(pathname: string) {
-  return isContentPathname(pathname) || EXTRA_CONTENT_ROUTE_PATTERNS.some((pattern) => pattern.test(pathname));
+  return isContentPathname(pathname) || matchesAny(EXTRA_CONTENT_ROUTE_PATTERNS, pathname);
 }
 
 export function isProtectedPage(req: NextRequest) {
@@ -212,35 +212,17 @@ export function isProtectedPathname(pathname: string) {
   const unprefixed = stripLocalePrefix(decoded);
   const candidates =
     legacyWorkspaceEntryHref(unprefixed, "") === null ? [decoded] : [decoded, workspacePath("_", unprefixed)];
-  return PROTECTED_ROUTE_PATTERNS.some((pattern) => candidates.some((path) => pattern.test(path)));
+  return candidates.some((path) => matchesAny(PROTECTED_ROUTE_PATTERNS, path));
 }
 
-function decodePathname(pathname: string): string | null {
-  try {
-    return pathname.split("/").map(decodeURIComponent).join("/");
-  } catch {
-    return null;
-  }
-}
+const PUBLIC_ROUTE_PATTERNS = routePatterns(PUBLIC_ROUTES, ROUTING_LOCALES);
 
-function buildLocaleAwareRegex(pathWithLeadingSlash: string): RegExp {
-  const localePrefix = `(/(${ROUTING_LOCALES.map(escapeRegExp).join("|")}))?`;
+const PUBLIC_TOKEN_ROUTE_PATTERNS = routePatterns(PUBLIC_TOKEN_ROUTES, ROUTING_LOCALES);
 
-  if (pathWithLeadingSlash === "/") return new RegExp(`^${localePrefix}/?$`);
+const CONTENT_ROUTE_PATTERNS = routePatterns(CONTENT_ROUTES, ROUTING_LOCALES);
 
-  const escaped = escapeRegExp(pathWithLeadingSlash).replace(/:(\w+)/g, "([^/]+)");
+const AD_LANDING_ROUTE_PATTERNS = routePatterns(AD_LANDING_ROUTES, ROUTING_LOCALES);
 
-  return new RegExp(`^${localePrefix}${escaped}/?$`, "i");
-}
+const EXTRA_CONTENT_ROUTE_PATTERNS = routePatterns(SITEMAP_EXTRA_CONTENT_ROUTES, ROUTING_LOCALES);
 
-const PUBLIC_ROUTE_PATTERNS: readonly RegExp[] = PUBLIC_ROUTES.map(buildLocaleAwareRegex);
-
-const PUBLIC_TOKEN_ROUTE_PATTERNS: readonly RegExp[] = PUBLIC_TOKEN_ROUTES.map(buildLocaleAwareRegex);
-
-const CONTENT_ROUTE_PATTERNS: readonly RegExp[] = CONTENT_ROUTES.map(buildLocaleAwareRegex);
-
-const AD_LANDING_ROUTE_PATTERNS: readonly RegExp[] = AD_LANDING_ROUTES.map(buildLocaleAwareRegex);
-
-const EXTRA_CONTENT_ROUTE_PATTERNS: readonly RegExp[] = SITEMAP_EXTRA_CONTENT_ROUTES.map(buildLocaleAwareRegex);
-
-const PROTECTED_ROUTE_PATTERNS: readonly RegExp[] = PROTECTED_ROUTES.map(buildLocaleAwareRegex);
+const PROTECTED_ROUTE_PATTERNS = routePatterns(PROTECTED_ROUTES, ROUTING_LOCALES);
