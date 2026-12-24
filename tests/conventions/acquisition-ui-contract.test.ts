@@ -131,7 +131,7 @@ describe("public acquisition UI contract", () => {
       "components/marketing/responsive-comparison-table.tsx",
     );
 
-    expect(section).toContain("rounded-card border border-border bg-card");
+    expect(section).toContain("rounded-(--mk-radius-lg) border border-border bg-card");
     expect(section).toContain("<output");
     expect(section).toContain('htmlFor="pricing-user-count"');
     expect(section).toContain('id="pricing-user-count"');

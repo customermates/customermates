@@ -86,7 +86,7 @@ export function PricingSection({
 
   return (
     <>
-      <div className="mx-auto flex w-full max-w-xl items-center gap-5 rounded-card border border-border bg-card px-5 py-3">
+      <div className="mx-auto flex w-full max-w-xl items-center gap-5 rounded-(--mk-radius-lg) border border-border bg-card px-5 py-3">
         <p className="m-0 flex shrink-0 items-baseline gap-2 text-sm text-muted-foreground">
           {users}
 
