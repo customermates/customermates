@@ -1020,8 +1020,6 @@ const NONLITERAL_T_CALL_SITES = new Map<string, number>([
   ["app/[locale]/(protected)/w/[workspace]/configure/components/calculation-flow-editor.tsx :: t :: key", 1],
   ["app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-inline-field.tsx :: t :: key", 1],
   ["app/[locale]/(protected)/w/[workspace]/configure/components/field-options-editor.tsx :: t :: key", 2],
-  ["core/validation/interactor-failure-server.ts :: t.raw :: code", 1],
-  ["features/mcp-tools/mcp-tool.ts :: t.raw :: customCode", 1],
   [
     'app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-editor-fields.tsx :: t :: captureStaged ? "RecordModel.captureOnSave" : "RecordModel.captureValue"',
     1,

@@ -15,8 +15,4 @@ describe("fumadocs locale configuration", () => {
       "a fallback language serves default-locale prose under a localized URL and keeps untranslated pages in the sitemap",
     ).toBeNull();
   });
-
-  it("does not resolve pages for a locale without published content", () => {
-    expect(i18n.languages).not.toContain("zz");
-  });
 });

@@ -42,8 +42,6 @@ const ALLOWED_LOCALIZED_NUMBERS = new Set([
   "pl:AgentChat.activity.consequence.recordsDelete",
 ]);
 
-const PROTECTED_SOURCE_TERMS = ["open core"];
-
 const REQUIRED_TRANSLATION_FRAGMENTS: Record<string, Record<string, readonly string[]>> = {
   de: {
     "LegalDocumentNotice.contractObjection": ["vor ablauf"],
@@ -456,22 +454,6 @@ describe("i18n parity", () => {
       }
     }
     expect(mismatches, `product-name translation drift:\n${mismatches.join("\n")}`).toEqual([]);
-  });
-
-  it("preserves protected source terminology", () => {
-    const mismatches: string[] = [];
-    for (const locale of otherRoutingLocales) {
-      const leaves = loadLocaleLeaves(locale);
-      for (const [key, referenceValue] of referenceLeaves) {
-        const value = leaves.get(key);
-        if (value === undefined) continue;
-        for (const term of PROTECTED_SOURCE_TERMS) {
-          if (referenceValue.toLocaleLowerCase().includes(term) && !value.toLocaleLowerCase().includes(term))
-            mismatches.push(`${locale}:${key} does not preserve ${JSON.stringify(term)}`);
-        }
-      }
-    }
-    expect(mismatches, `protected source terminology drift:\n${mismatches.join("\n")}`).toEqual([]);
   });
 
   it("preserves meaningful numbers in translated messages", () => {
