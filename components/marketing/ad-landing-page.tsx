@@ -150,7 +150,7 @@ export function AdLandingPageView({ locale, slug }: Props) {
 
   return (
     <>
-      <MarketingSection>
+      <MarketingSection className="pt-8 pb-12 sm:pt-14 sm:pb-16">
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
           <div className="min-w-0" {...CONSENT_KEEP_CLEAR}>
             <p className="mk-eyebrow" data-ad-landing-audience="">

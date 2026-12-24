@@ -48,7 +48,7 @@ export default async function PricingPage({ params }: StaticLocaleProps) {
         }}
       />
 
-      <MarketingSection>
+      <MarketingSection spaceTop="small">
         <PricingSection {...page.data.pricing} />
       </MarketingSection>
 
