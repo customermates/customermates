@@ -1171,7 +1171,7 @@
     "emptyBody": "Ricordati prima della chiusura di una trattativa, crea un’attività di follow-up quando un record cambia o avvisa il team quando arriva un modulo.",
     "emptyTitle": "Ancora nessuna automazione",
     "history": {
-      "empty": "Nessuna esecuzione",
+      "empty": "Ancora nessuna esecuzione",
       "loadFailed": "Non è stato possibile caricare le esecuzioni.",
       "open": "Cronologia",
       "record": "Apri il record",
@@ -1477,7 +1477,7 @@
       "aField": "un campo",
       "aList": "una lista",
       "effect": {
-        "agent": "chiedere al tuo agente di {prompt}",
+        "agent": "chiedere al tuo agente: «{prompt}»",
         "callWebhook": "chiamare un webhook",
         "createRecord": "creare un elemento in {list}",
         "notifyAssignees": "avvisare le persone assegnate",
@@ -1488,8 +1488,8 @@
       },
       "if": "se {condition}",
       "otherTrigger": "Quando succede qualcos’altro",
-      "routineEvent": "Quando {event}, chiedere a Mate di {prompt}",
-      "routineSchedule": "{schedule}, chiedere a Mate di {prompt}",
+      "routineEvent": "Quando {event}, chiedere a Mate: «{prompt}»",
+      "routineSchedule": "{schedule}, chiedere a Mate: «{prompt}»",
       "somethingForYou": "fare qualcosa per te"
     },
     "start": {
@@ -2816,7 +2816,7 @@
     "emailSignatureContent": "Contenuto della firma",
     "emailSignatureDescription": "Viene aggiunta automaticamente alle e-mail inviate da questo account.",
     "emailSignatureEnabled": "Aggiungi una firma",
-    "emailSignatureHint": "Supporta Markdown sicuro per e-mail: enfasi, link, elenchi, citazioni e separatori.",
+    "emailSignatureHint": "Supporta un Markdown adatto alle e-mail: enfasi, link, elenchi, citazioni e separatori.",
     "emailSignaturePlaceholder": "**Benjamin Wagner**\nFondatore di Customermates",
     "emailSignatureTitle": "Firma",
     "emailSpacing": "Spaziatura",
@@ -3015,7 +3015,7 @@
     },
     "automation": {
       "agent": "Agente",
-      "ai": "Crea con IA",
+      "ai": "Crea con l’IA",
       "blankDescription": "Una catena vuota. Scegli un trigger, poi aggiungi i passaggi.",
       "exact": "Esatta",
       "placeholder": "Descrivi cosa deve succedere o cerca un modello"
@@ -3058,7 +3058,7 @@
       "timeInterval": "Raggruppa per un campo data e scegli un intervallo di tempo."
     },
     "displayTypes": {
-      "areaChart": "Area nel tempo",
+      "areaChart": "Grafico ad area",
       "doughnutChart": "Grafico ad anello",
       "funnelChart": "Imbuto",
       "horizontalBarChart": "Grafico a barre orizzontali",
@@ -3093,7 +3093,7 @@
       },
       "preview": {
         "incomplete": "Completa le impostazioni dei dati per vedere un’anteprima.",
-        "live": "Anteprima dal vivo",
+        "live": "Anteprima in tempo reale",
         "size": "Dimensione nella dashboard {w} × {h}",
         "untitled": "Widget senza titolo"
       },
@@ -3109,7 +3109,7 @@
       "starters": {
         "areaChart": {
           "description": "Mostra come cambia un valore nel tempo.",
-          "title": "Area nel tempo"
+          "title": "Grafico ad area"
         },
         "calendar": {
           "month": {
@@ -3412,7 +3412,7 @@
       "conversationCount": "{count, plural, one {# conversazione} other {# conversazioni}}",
       "copyLink": "Copia link",
       "createTitle": "Nuova vista",
-      "createWithAi": "Crea con IA",
+      "createWithAi": "Crea con l’IA",
       "createWithAiDescription": "Apri una chat con Mate con questa vista come contesto e descrivi ciò che vuoi vedere.",
       "delete": "Elimina vista",
       "duplicate": "Duplica come nuova vista",
@@ -3615,7 +3615,7 @@
     "panelSwitcher": "Pannelli di dettaglio",
     "personalize": "Personalizza",
     "pinField": "Fissa {field} nella panoramica",
-    "pinMore": "Fissa o sblocca campi",
+    "pinMore": "Fissa o togli campi",
     "reorderInstructions": "Premi Spazio o Invio per selezionare un campo. Usa le frecce per spostarlo, Spazio o Invio per rilasciarlo ed Esc per annullare.",
     "showField": "Mostra {field} nei dettagli",
     "unpinField": "Togli {field} dalla panoramica"
@@ -4117,7 +4117,7 @@
   },
   "MassActions": {
     "clearField": "Svuota campo",
-    "delete": "Elimina gli elementi selezionati",
+    "delete": "Elimina selezione",
     "edit": "Modifica",
     "keepInView": "Mantieni solo le righe visibili",
     "limitReached": "Puoi selezionare fino a {limit} record alla volta.",
@@ -4538,7 +4538,7 @@
         "stepsTitle": "Aggiungi Customermates come server MCP remoto",
         "subtitle": "Qualsiasi client che può aggiungere un server MCP remoto funziona con questo URL.",
         "title": "Altro client MCP",
-        "workspaceNote": "Lo stesso URL serve tutti i tuoi spazi di lavoro. Una chiave API lavora sempre nello spazio di lavoro in cui è stata creata."
+        "workspaceNote": "Lo stesso URL serve tutti i tuoi spazi di lavoro. Una chiave API funziona sempre nello spazio di lavoro in cui è stata creata."
       },
       "providers": {
         "ariaLabel": "Client IA"
@@ -5694,7 +5694,7 @@
     },
     "configure": "Modello dati",
     "configureList": "Configura {list}",
-    "connectionType": "Collegamento",
+    "connectionType": "Tipo di relazione",
     "constant": "Valore fisso",
     "contactFullName": "Nome completo",
     "createdAt": "Creato il",
@@ -5947,7 +5947,7 @@
     "noGrouping": "Nessun raggruppamento",
     "noLinkedRecords": "Nessun record collegato",
     "noneYet": "Ancora nessuno",
-    "noOptions": "Nessuna opzione ancora. Aggiungi la prima opzione da scegliere.",
+    "noOptions": "Ancora nessuna opzione. Aggiungi la prima opzione da scegliere.",
     "onePerLine": "Inserisci un valore per riga.",
     "onSourceDelete": "Quando questo record viene eliminato",
     "onTargetDelete": "Quando il record collegato viene eliminato",
@@ -6045,7 +6045,7 @@
     "removeInput": "Rimuovi input",
     "removePathStep": "Rimuovi {label} e i passaggi successivi",
     "renameAttribute": "Rinomina",
-    "renewPublishedSummaries": "Rinnovare i riepiloghi pubblicati",
+    "renewPublishedSummaries": "Rinnova i riepiloghi pubblicati",
     "renewPublishedSummariesHelp": "Approva i dati modificati di questi riepiloghi. I valori restano visibili a chi non può accedere ai dati collegati.",
     "required": "Obbligatorio",
     "resetDetailLayout": "Reimposta",
@@ -6249,7 +6249,7 @@
       "publicLinks": "Link pubblici",
       "routines": "Automazioni",
       "users": "Membri e ruoli",
-      "wiki": "Base di conoscenza dello spazio di lavoro"
+      "wiki": "Base di conoscenza"
     },
     "systemAlert": "Questo è un ruolo di sistema e non può essere modificato né eliminato.",
     "systemDescription": "Accesso completo a tutte le funzionalità e le impostazioni. Non può essere modificato né eliminato.",
@@ -6291,7 +6291,7 @@
           "filtersWithDeletion": "I filtri configurati si applicano ai record creati e modificati. I record eliminati usano l’istantanea di eliminazione e ignorano questi filtri.",
           "ownerAccess": "Il proprietario dell’automazione deve essere ancora attivo e poter accedere all’account collegato o al record.",
           "paused": "Attiva e salva questa automazione prima di generare un evento.",
-          "suppression": "Gli eventi causati da un’automazione pianificata non attivano altre automazioni pianificate.",
+          "suppression": "Gli eventi causati da questo tipo di automazione non la attivano di nuovo.",
           "unsaved": "Salva prima queste modifiche. Fino ad allora, gli eventi usano l’ultima configurazione salvata.",
           "watchedFields": "Per gli eventi di modifica, deve cambiare realmente almeno un campo monitorato: {fields}."
         },
@@ -6305,7 +6305,7 @@
         "saveFirst": "Salva queste modifiche prima di usare Testa il trigger.",
         "testNow": "Usa Testa il trigger per avviare subito un’esecuzione oppure attendi il prossimo orario pianificato."
       },
-      "title": "Nessuna esecuzione"
+      "title": "Ancora nessuna esecuzione"
     },
     "never": "Mai",
     "owner": "Proprietario",
@@ -6344,7 +6344,7 @@
     "customSchedule": "Questa automazione usa una pianificazione personalizzata: {expression}",
     "enabled": "Attiva",
     "enabledHelp": "Questa automazione può essere eseguita al momento.",
-    "eventSuppressionNote": "Gli eventi causati dalle automazioni pianificate non attivano altre automazioni pianificate.",
+    "eventSuppressionNote": "Gli eventi causati da questo tipo di automazione non la attivano di nuovo.",
     "onMinute": "al minuto",
     "pausedHelp": "Questa automazione è attualmente in pausa e non verrà eseguita.",
     "planPaused": "In pausa, piano Free",
@@ -6395,7 +6395,7 @@
   },
   "RoutinesCard": {
     "emptyBody": "Mate può lavorare mentre non ci sei. Per esempio: riassumere ogni mattina feriale le trattative cambiate, oppure scrivere un’e-mail di ringraziamento quando una trattativa viene vinta.",
-    "emptyTitle": "Nessuna automazione pianificata"
+    "emptyTitle": "Ancora nessuna automazione pianificata"
   },
   "RoutineSchedule": {
     "daily": "Ogni giorno alle {time}",
@@ -6877,7 +6877,7 @@
         },
         "clickup": {
           "export": "Usa Export Items nelle impostazioni dello spazio di lavoro per un CSV di tutte le attività, oppure esporta una vista elenco o tabella in CSV o Excel. I nomi dei menu cambiano, quindi controllali nell’app attuale.",
-          "moves": "I nomi delle attività diventano nomi di trattative o di aziende, in base al tipo di elemento CRM, che l’agente usa per dividere un’esportazione in più liste. I tanti stati si riducono alle quattro-sei fasi emerse dalla tua intervista.",
+          "moves": "I nomi delle attività diventano nomi di trattative o di organizzazioni, in base al tipo di elemento CRM, che l’agente usa per dividere un’esportazione in più liste. I tanti stati si riducono alle quattro-sei fasi emerse dalla tua intervista.",
           "name": "ClickUp",
           "replaces": "Un elenco CRM con molti stati e campi personalizzati per nome del contatto, e-mail, fase di vendita e servizio.",
           "stays": "Viste, dashboard, automazioni, documenti, tracciamento del tempo, dipendenze e diagrammi di Gantt non vengono trasferiti."
@@ -7020,7 +7020,7 @@
         "title": "Le automazioni pianificate sono in pausa sul piano Free"
       },
       "webhooks": {
-        "description": "I webhook e il trigger di n8n non sono inclusi nel piano Free. I webhook esistenti restano, ma non inviano nulla finché questo spazio di lavoro è sul piano Free. Scegli {plan} e tornano a consegnare.",
+        "description": "I webhook e il trigger di n8n non sono inclusi nel piano Free. I webhook esistenti restano, ma non inviano nulla finché questo spazio di lavoro è sul piano Free. Scegli {plan} e riprendono a inviare.",
         "title": "Webhook e n8n da {plan}"
       }
     },
@@ -7172,7 +7172,7 @@
     "document": "Documento",
     "emptyBody": "Fornisci a Mate e agli strumenti di IA collegati le conoscenze, i processi e le indicazioni di cui hanno bisogno.",
     "emptyBodyReadOnly": "Non è stata ancora creata alcuna pagina della base di conoscenza.",
-    "emptyTitle": "La base di conoscenza del tuo spazio di lavoro è vuota",
+    "emptyTitle": "La tua base di conoscenza è vuota",
     "graph": {
       "canvasLabel": "Mappa delle pagine della base di conoscenza e dei loro collegamenti",
       "filter": {
@@ -7196,7 +7196,7 @@
       "search": "Trova una pagina",
       "syncing": "I collegamenti sono ancora in lettura. Ricarica la pagina per vederli tutti.",
       "truncated": "Sono mostrate le prime {count} pagine. Cerca e premi Invio per aprire qualsiasi altra pagina.",
-      "unpin": "Togli il blocco"
+      "unpin": "Non fissare più"
     },
     "kind": {
       "guide": "Guida operativa",
@@ -7479,9 +7479,9 @@
       "title": "Consenti link pubblici"
     },
     "renameReadOnly": "Solo i membri che possono gestire lo spazio di lavoro possono cambiarne il nome.",
-    "slugDescription": "I link a questo spazio di lavoro usano {path}. Usa lettere minuscole, numeri e trattini. I vecchi link smettono di funzionare se la modifichi.",
+    "slugDescription": "I link a questo spazio di lavoro usano {path}. Usa lettere minuscole, numeri e trattini. I vecchi link smettono di funzionare quando lo modifichi.",
     "slugLabel": "URL dello spazio di lavoro",
-    "slugReadOnly": "I link a questo spazio di lavoro usano {path}. Solo i membri che possono gestire lo spazio di lavoro possono modificarla.",
+    "slugReadOnly": "I link a questo spazio di lavoro usano {path}. Solo i membri che possono gestire lo spazio di lavoro possono modificarlo.",
     "switch": "Passa",
     "switchTo": "Passa a {name}",
     "unavailable": {
