@@ -27,6 +27,15 @@
     "target": "ES2023",
     "useDefineForClassFields": true
   },
-  "exclude": ["node_modules", ".runs", ".local-verification"],
+  "exclude": [
+    "node_modules",
+    ".runs",
+    ".local-verification",
+    "legacy",
+    "reference",
+    "test-results",
+    "playwright-report",
+    ".claude"
+  ],
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", ".next/dev/types/**/*.ts"]
 }
