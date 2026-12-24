@@ -482,7 +482,6 @@
   --radius: 0.5rem;
   --marketing-gutter: 1.25rem;
   --marketing-gutter-lg: 2rem;
-  --marketing-column-gap: 0.5rem;
   --marketing-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --background: #f6f6f8;
   --foreground: #000000;
@@ -1016,34 +1015,6 @@ path:focus {
     @apply relative text-muted-foreground;
   }
 
-  .text-display {
-    @apply text-balance;
-    font-size: clamp(2.5rem, 1.55rem + 3.8vw, 4.5rem);
-    line-height: 1.04;
-    letter-spacing: -0.042em;
-    font-weight: 600;
-    color: var(--foreground);
-    hyphens: auto;
-    overflow-wrap: break-word;
-  }
-
-  .text-display-gradient {
-    color: var(--foreground);
-  }
-
-  .text-lede {
-    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-    line-height: 1.6;
-    letter-spacing: -0.008em;
-    color: var(--muted-foreground);
-    text-wrap: pretty;
-    max-width: 40rem;
-  }
-
-  .text-eyebrow {
-    @apply text-sm font-medium text-muted-foreground;
-  }
-
   .interactive-surface {
     @apply cursor-pointer no-underline transition-[background-color,box-shadow,transform] hover:bg-accent hover:no-underline active:scale-[0.97] motion-reduce:transition-none;
   }
@@ -1113,20 +1084,6 @@ path:focus {
       0 14px 32px -14px rgb(0 0 0 / 0.5),
       inset 0 1px 0 0 rgb(255 255 255 / 0.05);
   }
-}
-
-@utility glass-surface {
-  border: 1px solid
-    color-mix(in oklab, var(--foreground) 12%, transparent);
-  background-color: color-mix(
-    in oklab,
-    var(--background) 55%,
-    transparent
-  );
-  box-shadow:
-    inset 0 1px 0 0 rgb(255 255 255 / 0.1),
-    0 12px 32px -14px rgb(0 0 0 / 0.4);
-  backdrop-filter: blur(24px) saturate(180%);
 }
 
 @utility floating-panel {

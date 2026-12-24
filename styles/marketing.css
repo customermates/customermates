@@ -420,24 +420,6 @@ button.mk-chip[aria-pressed="true"]:hover {
   }
 }
 
-.marketing-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--marketing-column-gap);
-}
-
-@media (width >= 40rem) {
-  .marketing-grid {
-    --marketing-column-gap: 1rem;
-  }
-}
-
-@media (width >= 64rem) {
-  .marketing-grid {
-    --marketing-column-gap: 1.5rem;
-  }
-}
-
 .marketing-section {
   width: 100%;
   padding-block: var(--mk-section-space);

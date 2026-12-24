@@ -37,21 +37,6 @@ const APP_CLASSES = ["text-x-2xl", "text-x-3xl", "text-x-lg", "text-x-md", "text
 
 const EXCEPTIONS = [
   {
-    classes: ["marketing-grid"],
-    place: "components/marketing/page-hero.tsx",
-    reason: "the head with a picture beside its text",
-  },
-  {
-    classes: ["text-display-gradient"],
-    place: "components/marketing/post-card.tsx",
-    reason: "the title of the card at the top of the blog",
-  },
-  {
-    classes: ["glass-surface", "text-display", "text-eyebrow", "text-lede"],
-    place: "components/shared/not-found-page-view.tsx",
-    reason: "the public page for an address that does not exist",
-  },
-  {
     classes: ["text-x-sm"],
     place: "components/shared/not-found-page-view.tsx",
     reason: "the card for the same case inside the app",
