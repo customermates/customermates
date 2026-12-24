@@ -22,7 +22,7 @@
     "workspaceDeleted": "Espace de travail supprimé"
   },
   "AccountsRemovedNotice": {
-    "body": "Votre formule est passée à {plan}, j’ai donc supprimé le ou les comptes connectés suivants afin de respecter la limite de votre formule : {accounts}. Vos messages et vos contacts sont toujours là. Vous pouvez reconnecter ces comptes à tout moment depuis la page de vos comptes connectés.",
+    "body": "Votre formule est passée à {plan}, j’ai donc retiré des comptes connectés pour respecter la limite de votre formule : {accounts}. Vos messages et vos contacts sont toujours là. Vous pouvez reconnecter ces comptes à tout moment dans Paramètres › Connexions.",
     "cta": "Voir les comptes connectés",
     "greeting": "Bonjour {firstName},",
     "signoff": "Cordialement,\nBen",
@@ -1246,10 +1246,10 @@
   "Automations": {
     "agent": {
       "anyRunner": "N’importe quel runner en ligne",
-      "askAdmin": "Un administrateur peut configurer cela dans Paramètres, Agents.",
+      "askAdmin": "Un administrateur peut configurer cela dans Paramètres › Agents.",
       "defaultModel": "Modèle par défaut de la clé",
       "model": "Modèle",
-      "openSettings": "Ouvrir Paramètres, Agents",
+      "openSettings": "Ouvrir Paramètres › Agents",
       "ownerRunner": "S’exécute sur un runner du propriétaire de l’automatisation. Les runners sont personnels, les vôtres ne sont donc pas affichés ici.",
       "prompt": "Que doit faire l’agent ?",
       "promptPlaceholder": "Par exemple : rédige une réponse courte et aimable et enregistre-la pour relecture.",
@@ -1531,8 +1531,8 @@
       "image": {
         "hostPhoto": "Photo de l’hôte",
         "initials": "Initiales",
-        "none": "Aucune",
-        "uploaded": "Image importée",
+        "none": "Aucune image",
+        "uploaded": "Image téléversée",
         "workspaceLogo": "Logo de l’espace de travail"
       },
       "imageShown": "Image",
@@ -1540,7 +1540,7 @@
         "custom": "Texte personnalisé",
         "host": "Hôte",
         "hostAndWorkspace": "Hôte · espace de travail",
-        "none": "Aucun",
+        "none": "Aucun nom",
         "workspace": "Espace de travail"
       },
       "nameShown": "Nom affiché",
@@ -1725,7 +1725,7 @@
         "telegram": "Connecter Telegram",
         "whatsapp": "Connecter WhatsApp"
       },
-      "connectChannel": "Connecter un canal",
+      "connectChannel": "Connecter un compte",
       "switchWorkspace": "Changer d’espace de travail…",
       "themeDark": "Passer au thème sombre",
       "themeLight": "Passer au thème clair",
@@ -1777,7 +1777,7 @@
           "openai": "ChatGPT, Codex, OpenAI, MCP, connecteur, IA"
         },
         "channels": {
-          "connect": "connecter un e-mail, ajouter un compte, LinkedIn, WhatsApp",
+          "connect": "connecter un canal, connecter un e-mail, ajouter un compte, LinkedIn, WhatsApp",
           "facebook": "Messenger, chat Facebook, pages Facebook, Meta, réseau social",
           "google": "Google Agenda, Google Calendar, Gmail, Google Workspace, e-mail, agenda",
           "imap": "e-mail, serveur de messagerie, domaine personnalisé, boîte mail",
@@ -2005,11 +2005,11 @@
       "calendarEventChangeUnsupported": "Cette modification ne correspond pas à l’évènement. Les évènements sur la journée entière prennent des dates, les évènements avec horaire des heures, et seule une occurrence d’un évènement récurrent peut être modifiée pour toutes les occurrences.",
       "calendarEventNotFound": "ID d’évènement d’agenda introuvable ou inaccessible.",
       "calendarExportIncomplete": "Cette période contient plus d’entrées qu’un export ne peut en inclure. Choisissez une période plus courte ou des filtres de source plus précis.",
-      "calendarNeedsReconnect": "Reconnectez votre compte Google ou Microsoft sous Canaux et agendas pour autoriser les modifications d’agenda, puis réessayez.",
+      "calendarNeedsReconnect": "Reconnectez votre compte Google ou Microsoft dans Paramètres › Connexions pour autoriser les modifications d’agenda, puis réessayez.",
       "calendarNotFound": "ID d’agenda introuvable ou inaccessible.",
       "calendarSubscriptionLimitReached": "Vous pouvez avoir jusqu’à {limit} abonnements d’agenda. Révoquez-en un pour en créer un autre.",
       "calendarSubscriptionNotFound": "Cet abonnement d’agenda n’existe plus.",
-      "calendarWriteUnavailable": "Aucun agenda Google ou Microsoft connecté ne peut être modifié. Connectez d’abord un agenda sous Canaux et agendas.",
+      "calendarWriteUnavailable": "Aucun agenda Google ou Microsoft connecté ne peut être modifié. Connectez d’abord un agenda dans Paramètres › Connexions.",
       "channelAlreadyLinked": "Ce numéro de téléphone, cette adresse e-mail ou ce profil est déjà lié à un autre enregistrement.",
       "chatThreadRequired": "Ceci est un fil d’e-mails. Répondez par e-mail plutôt que par un message de chat.",
       "connectedAccountEmailChangeRequired": "Indiquez une signature, des paramètres d’e-mail ou les deux.",
@@ -2051,7 +2051,7 @@
       "incomingWebhookNotFound": "Ce webhook entrant est introuvable.",
       "inmailSignatureRequired": "Ajoutez une signature pour l’InMail Recruiter.",
       "inmailSubjectRequired": "Ajoutez un objet pour l’InMail.",
-      "insufficientPermissions": "L’utilisation des clés API ou des connexions MCP nécessite l’accès en lecture Tout sur API & Webhooks pour votre rôle. Demandez-le à un administrateur de l’espace de travail.",
+      "insufficientPermissions": "L’utilisation des clés API ou des connexions MCP nécessite l’accès en lecture Tous sur API et webhooks pour votre rôle. Demandez-le à un administrateur de l’espace de travail.",
       "invalidCallbackUrl": "Le lien de connexion n’est pas valide. Veuillez réessayer.",
       "invalidChannelValue": "Ce n’est pas une adresse e-mail, un numéro de téléphone ou un identifiant valide.",
       "invalidCredentials": "Adresse e-mail ou mot de passe invalide.",
@@ -2112,7 +2112,7 @@
       "recordDateRangeInvalid": "Saisissez une période valide dont la fin n’est pas antérieure au début.",
       "recordDependencies": "Mettez d’abord à jour les champs, vues, widgets ou associations dépendants.",
       "recordExportTooLarge": "Un export peut contenir au maximum {records} enregistrements et {links} liens. Filtrez la liste ou exportez-la page par page.",
-      "recordFieldRequiredMissingValues": "{count, plural, one {Un enregistrement existant n’a} other {# enregistrements existants n’ont}} aucune valeur dans {field}. Complétez d’abord ces enregistrements ou laissez le champ facultatif.",
+      "recordFieldRequiredMissingValues": "{count, plural, one {Un enregistrement existant n’a} other {# enregistrements existants n’ont}} aucune valeur dans {field}. Renseignez d’abord les valeurs manquantes ou laissez le champ facultatif.",
       "recordFileAlreadyUploaded": "Ce fichier a déjà été téléversé. Lancez un nouveau téléversement pour modifier son contenu.",
       "recordFileContentInvalid": "Envoyez le contenu du fichier en base64.",
       "recordFileLinkInvalid": "Ce lien de fichier n’est pas valide ou a expiré. Ouvrez à nouveau le fichier pour obtenir un nouveau lien.",
@@ -2192,7 +2192,7 @@
       "trashChanged": "La Corbeille a changé entre-temps. Vérifiez ce qui sera supprimé et réessayez.",
       "trashItemNotFound": "Cet élément n’est plus dans la Corbeille.",
       "unipileAccountRestricted": "Le fournisseur a restreint ce canal. Le reconnecter ne résoudra rien ; réglez d’abord la restriction auprès du fournisseur.",
-      "unipileDisconnectedAccount": "Le canal est déconnecté. Son propriétaire doit le reconnecter dans Canaux et agendas avant qu’il soit à nouveau utilisable.",
+      "unipileDisconnectedAccount": "Le canal est déconnecté. Son propriétaire doit le reconnecter dans Paramètres › Connexions avant qu’il soit à nouveau utilisable.",
       "unipileFeatureUnavailable": "Ce n’est pas disponible sur ce canal. Réessayer n’aidera pas ; l’équipe a été prévenue.",
       "unipileInvalidRequest": "Le fournisseur a rejeté la requête comme invalide. Vérifiez les identifiants et les paramètres.",
       "unipileMessagingUnavailable": "La messagerie n’est pas disponible pour ce compte. Choisissez un canal de messagerie connecté ; l’accès au calendrier est indépendant.",
@@ -2767,11 +2767,11 @@
     },
     "checkpointToastDescription": "La vérification de sécurité n’a pas pu aboutir. Relancez la connexion et contactez l’assistance si le problème persiste.",
     "checkpointToastTitle": "Échec de la vérification",
-    "connectAccount": "Connecter un canal",
+    "connectAccount": "Connecter un compte",
     "connectedAt": "Connecté",
     "connectedNote": "Connecté",
     "connectedToastDescription": "Votre historique est importé en arrière-plan. Cela peut prendre quelques minutes, vous pouvez continuer à travailler.",
-    "connectedToastTitle": "Canal connecté",
+    "connectedToastTitle": "Compte connecté",
     "disconnect": "Déconnecter",
     "disconnectedToastDescription": "Ce compte n’est plus connecté chez le fournisseur. Reconnectez-le avec vos identifiants actuels.",
     "disconnectedToastTitle": "Compte déconnecté",
@@ -2827,7 +2827,7 @@
     "expiredLinkToastDescription": "Ce lien de connexion a expiré. Générez-en un nouveau depuis cette page et réessayez.",
     "expiredLinkToastTitle": "Lien expiré",
     "failedToastDescription": "Une erreur est survenue. Réessayez ou contactez l’assistance si le problème persiste.",
-    "failedToastTitle": "Échec de la connexion du canal",
+    "failedToastTitle": "Compte non connecté",
     "folderHidden": "Masqué",
     "folders": "Dossiers",
     "foldersShown": "{shown} sur {total} synchronisés",
@@ -2883,7 +2883,7 @@
       "foldersCount": "Dossiers {shown}/{total}",
       "label": "Sections du compte"
     },
-    "title": "Canaux",
+    "title": "Connexions",
     "upgradeToBusinessForMoreAccounts": "Vous avez atteint le nombre de comptes connectés inclus dans la formule Pro. Passez à Business pour en connecter davantage.",
     "upsellDialogTitle": "Passer à une formule supérieure pour connecter plus de comptes",
     "visibility": "Visibilité",
@@ -2931,7 +2931,7 @@
         "posts": "Publications"
       },
       "connect": "Connecter un compte",
-      "connectHint": "E-mail, calendrier, WhatsApp, LinkedIn, Telegram et plus",
+      "connectHint": "E-mail, agenda, WhatsApp, LinkedIn, Telegram et plus",
       "description": "Les boîtes mail, messageries et agendas que lisent votre boîte de réception et votre agenda. Privés tant que vous ne les partagez pas.",
       "empty": "Aucun compte connecté pour l’instant. Connectez votre e-mail, votre agenda ou une messagerie pour remplir votre boîte de réception.",
       "privacyNote": "En connectant un compte, vous nous autorisez à traiter ses messages, contacts et son agenda pour vous. Consultez notre <dataPrivacyLink>politique de confidentialité</dataPrivacyLink>, nos <subprocessorsLink>sous-traitants</subprocessorsLink> et nos <termsOfServiceLink>conditions générales</termsOfServiceLink>.",
@@ -3370,7 +3370,7 @@
         "published": "Lien public créé",
         "revoked": "Lien public désactivé",
         "saveToCreate": "Enregistrez pour créer le lien.",
-        "workspaceDisabled": "Les liens publics sont désactivés pour cet espace de travail dans Paramètres, Général."
+        "workspaceDisabled": "Les liens publics sont désactivés pour cet espace de travail dans Paramètres › Général."
       },
       "readOnly": "Partagée par {name} · lecture seule",
       "roles": "Rôles sélectionnés",
@@ -3588,7 +3588,7 @@
     "ariaStartThread": "Rédiger un message {provider}",
     "ariaUnlink": "Dissocier {provider}",
     "compose": {
-      "noAccount": "Aucun compte {provider} utilisable n’est connecté. Connectez-en un dans Paramètres › Canaux et agendas."
+      "noAccount": "Aucun compte {provider} utilisable n’est connecté. Connectez-en un dans Paramètres › Connexions."
     },
     "emptyHint": "Aucune coordonnée pour le moment. Numéros de téléphone, adresses e-mail et profils sociaux qui associent les messages à cet enregistrement.",
     "groups": {
@@ -3826,7 +3826,7 @@
     },
     "edited": "(modifié)",
     "emailActions": "Actions de l’e-mail",
-    "emptyState": "Aucun message pour l’instant. Connectez un canal dans votre profil pour commencer à recevoir des messages.",
+    "emptyState": "Aucun message pour l’instant. Connectez un compte dans Paramètres › Connexions pour commencer à recevoir des messages.",
     "folders": {
       "messageLocations": "Dossiers et libellés de cet e-mail",
       "messageOptions": "Options des dossiers : {folders}",
@@ -3872,7 +3872,7 @@
     "previewVoice": "🎙️ Message vocal",
     "rateLimited": "Ce canal a atteint sa limite de débit. Vous pouvez réessayer {retryAfter, select, later {plus tard} other {{retryAfter}}}.",
     "refreshDone": "Boîte de réception actualisée.",
-    "refreshNeedsReconnect": "{count, plural, one {# canal doit être reconnecté} other {# canaux doivent être reconnectés}} avant de pouvoir se synchroniser. Ouvrez Connexions pour rétablir la connexion.",
+    "refreshNeedsReconnect": "{count, plural, one {# canal doit être reconnecté} other {# canaux doivent être reconnectés}} avant de pouvoir se synchroniser. Ouvrez Paramètres › Connexions pour rétablir la connexion.",
     "refreshPartial": "{count, plural, one {# canal n’a pas pu être actualisé} other {# canaux n’ont pas pu être actualisés}}. La boîte de réception affiche la dernière synchronisation.",
     "refreshRateLimited": "Certains canaux ont atteint leur limite de débit. Réessayez dans quelques minutes.",
     "resyncThread": "Resynchroniser la conversation",
@@ -4049,7 +4049,7 @@
     "stepsEyebrow": "Comment ça marche",
     "stepsTitle": "{name} en {count} étapes.",
     "switch": {
-      "connectDescription": "À partir de Pro, connectez LinkedIn, Gmail, Outlook ou WhatsApp dans Paramètres, Canaux et agendas. Chaque conversation apparaît sur le contact lié.",
+      "connectDescription": "À partir de Pro, connectez LinkedIn, Gmail, Outlook ou WhatsApp dans Paramètres › Connexions. Chaque conversation apparaît sur le contact lié.",
       "connectTitle": "Connecter LinkedIn et l’e-mail",
       "eyebrow": "Le changement",
       "importDescription": "Exportez contacts et affaires de votre CRM actuel en Excel ou CSV, puis utilisez Ajouter depuis un fichier, une liste après l’autre.",
@@ -4149,8 +4149,8 @@
     "accountHint": "{client} choisit l’espace de travail pour chaque requête. Si vous quittez un espace de travail ou en êtes retiré, {client} perd l’accès à celui-ci.",
     "accountTitle": "Autoriser {client} à utiliser votre compte Customermates",
     "fixed": {
-      "hint": "Cette ancienne URL de connexion n’accède qu’à {workspace}. Les connexions ajoutées depuis Paramètres → Clés API et connecteurs accèdent à tous vos espaces de travail.",
-      "notMember": "Cette URL MCP appartient à un espace de travail dont vous n’êtes pas membre. Connectez-vous avec le compte que vous y utilisez, ou reconnectez-vous avec l’URL indiquée dans Paramètres → Clés API et connecteurs.",
+      "hint": "Cette ancienne URL de connexion n’accède qu’à {workspace}. Les connexions ajoutées depuis Paramètres › Connexions accèdent à tous vos espaces de travail.",
+      "notMember": "Cette URL MCP appartient à un espace de travail dont vous n’êtes pas membre. Connectez-vous avec le compte que vous y utilisez, ou reconnectez-vous avec l’URL indiquée dans Paramètres › Connexions.",
       "unavailable": {
         "inactive": "Votre accès à {workspace} est désactivé. Demandez à un administrateur de l’espace de travail de le réactiver.",
         "pending": "Votre demande pour rejoindre {workspace} est toujours en attente d’approbation. Connectez-vous à nouveau une fois qu’un administrateur l’aura approuvée.",
@@ -4433,7 +4433,7 @@
     "ai": {
       "app": {
         "grok": {
-          "botSteps": "Grok Bot : dans Connect apps, choisissez Add a custom connector, puis Remote HTTPS, et collez l’URL comme Server URL. Ajoutez l’en-tête HTTP x-api-key avec une clé API standard de la page Clés API.",
+          "botSteps": "Grok Bot : dans Connect apps, choisissez Add a custom connector, puis Remote HTTPS, et collez l’URL comme Server URL. Ajoutez l’en-tête HTTP x-api-key avec une clé API standard créée dans Paramètres › Connexions.",
           "description": "Le chat Grok se connecte à Customermates avec OAuth, aucune clé API n’est donc nécessaire.",
           "steps": "Ouvrez grok.com/connectors, cliquez sur New Connector, choisissez Custom et collez l’URL. Connectez-vous à Customermates et approuvez l’accès. Sur Grok Business ou Enterprise, un administrateur de l’équipe ajoute d’abord le connecteur dans la console xAI.",
           "title": "Ajouter Customermates comme connecteur personnalisé dans Grok"
@@ -4491,7 +4491,7 @@
           "cursor": "Dans Cursor, ouvrez Paramètres → Outils et MCP → Ajouter un serveur MCP, puis collez :",
           "gemini": "Ajoutez ceci à ~/.gemini/settings.json (fusionnez dans mcpServers si la section existe déjà) :"
         },
-        "keyNote": "Copiez cette configuration maintenant. La clé API n’est affichée qu’une seule fois et pourra être révoquée ultérieurement depuis votre profil. <guide>Lire le guide de configuration complet</guide>.",
+        "keyNote": "Copiez cette configuration maintenant. La clé API n’est affichée qu’une seule fois. Vous pourrez la supprimer plus tard dans Paramètres › Connexions. <guide>Lire le guide de configuration complet</guide>.",
         "label": "Connecter Customermates à {tool}"
       },
       "local": {
@@ -5683,7 +5683,7 @@
         "dependency": "{subject} dépend de cette modification. Mettez-le d’abord à jour.",
         "detailLayout": "Des mises en page personnelles d’enregistrement utilisent encore {subject}.",
         "existingValues": "Certaines valeurs existantes de {subject} ne correspondent pas à la modification.",
-        "existingValuesDetail": "{count, plural, one {# enregistrement a une valeur} other {# enregistrements ont des valeurs}} dans {subject} qui ne correspondent pas à la modification, par exemple {examples}. Corrigez-les ou videz-les d’abord.",
+        "existingValuesDetail": "Des valeurs de {subject} ne correspondent pas à la modification dans {count, plural, one {# enregistrement} other {# enregistrements}}, par exemple {examples}. Corrigez-les ou videz-les d’abord.",
         "readAll": "{subject} contient encore des enregistrements que vous ne pouvez pas voir. Seule une personne pouvant lire tous ses enregistrements, ou un administrateur, peut le supprimer définitivement.",
         "recordNameField": "{subject} est le nom des enregistrements et doit donc rester un champ texte à valeur unique. Choisissez d’abord un autre champ pour le nom des enregistrements dans Général.",
         "savedView": "Des vues enregistrées ou mises en page personnelles utilisent encore {subject}.",
@@ -6483,8 +6483,8 @@
     "action": "Planifier une réunion",
     "attendeesPlaceholder": "Ajoutez une adresse e-mail et appuyez sur Enter",
     "blocked": {
-      "needsReconnect": "Votre compte Google ou Microsoft doit être reconnecté sous Canaux et agendas avant de pouvoir créer des réunions.",
-      "noCalendar": "Connectez un agenda Google ou Microsoft sous Canaux et agendas pour planifier des réunions."
+      "needsReconnect": "Votre compte Google ou Microsoft doit être reconnecté dans Paramètres › Connexions avant de pouvoir créer des réunions.",
+      "noCalendar": "Connectez un agenda Google ou Microsoft dans Paramètres › Connexions pour planifier des réunions."
     },
     "cancelAction": "Annuler la réunion",
     "cancelConfirmDescription": "Google ou Outlook annule la réunion pour tous les participants et les prévient. Cette action est irréversible.",

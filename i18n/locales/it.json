@@ -22,7 +22,7 @@
     "workspaceDeleted": "Spazio di lavoro eliminato"
   },
   "AccountsRemovedNotice": {
-    "body": "Il tuo piano è passato a {plan}, quindi ho rimosso i seguenti account collegati per rientrare nel limite del piano: {accounts}. I tuoi messaggi e i tuoi contatti sono ancora tutti lì. Puoi ricollegare questi account quando vuoi dalla pagina degli account collegati.",
+    "body": "Il tuo piano è passato a {plan}, quindi ho rimosso alcuni account collegati per rientrare nel limite del piano: {accounts}. I tuoi messaggi e i tuoi contatti sono ancora tutti lì. Puoi ricollegare questi account quando vuoi in Impostazioni › Connessioni.",
     "cta": "Vedi gli account collegati",
     "greeting": "Ciao {firstName},",
     "signoff": "Cordiali saluti,\nBen",
@@ -983,7 +983,7 @@
   "AgentStart": {
     "connect": {
       "account": "Accesso effettuato come {email} · {count, plural, =0 {ancora nessuno spazio di lavoro} one {# spazio di lavoro} other {# spazi di lavoro}}",
-      "subtitle": "Funziona con Claude, ChatGPT e qualsiasi altro client MCP. Un solo collegamento raggiunge tutti i tuoi spazi di lavoro.",
+      "subtitle": "Funziona con Claude, ChatGPT e qualsiasi altro client MCP. Una sola connessione raggiunge tutti i tuoi spazi di lavoro.",
       "title": "Collega il tuo agente IA"
     },
     "copied": "Copiato",
@@ -1246,10 +1246,10 @@
   "Automations": {
     "agent": {
       "anyRunner": "Qualsiasi runner online",
-      "askAdmin": "Un amministratore può configurarlo in Impostazioni, Agenti.",
+      "askAdmin": "Un amministratore può configurarlo in Impostazioni › Agenti.",
       "defaultModel": "Modello predefinito della chiave",
       "model": "Modello",
-      "openSettings": "Apri Impostazioni, Agenti",
+      "openSettings": "Apri Impostazioni › Agenti",
       "ownerRunner": "Viene eseguito su un runner del proprietario dell’automazione. I runner sono personali, quindi i tuoi non sono elencati qui.",
       "prompt": "Che cosa deve fare l’agente?",
       "promptPlaceholder": "Per esempio: scrivi una risposta breve e cordiale e salvala per la revisione.",
@@ -1531,7 +1531,7 @@
       "image": {
         "hostPhoto": "Foto dell’organizzatore",
         "initials": "Iniziali",
-        "none": "Nessuna",
+        "none": "Nessuna immagine",
         "uploaded": "Immagine caricata",
         "workspaceLogo": "Logo dello spazio di lavoro"
       },
@@ -1540,7 +1540,7 @@
         "custom": "Testo personalizzato",
         "host": "Organizzatore",
         "hostAndWorkspace": "Organizzatore · spazio di lavoro",
-        "none": "Nessuno",
+        "none": "Nessun nome",
         "workspace": "Spazio di lavoro"
       },
       "nameShown": "Nome mostrato",
@@ -1725,7 +1725,7 @@
         "telegram": "Collega Telegram",
         "whatsapp": "Collega WhatsApp"
       },
-      "connectChannel": "Collega un canale",
+      "connectChannel": "Collega un account",
       "switchWorkspace": "Cambia spazio di lavoro…",
       "themeDark": "Passa al tema scuro",
       "themeLight": "Passa al tema chiaro",
@@ -1777,7 +1777,7 @@
           "openai": "ChatGPT, Codex, OpenAI, MCP, connettore, IA"
         },
         "channels": {
-          "connect": "collega email, aggiungi account, LinkedIn, WhatsApp",
+          "connect": "collega canale, collega email, aggiungi account, LinkedIn, WhatsApp",
           "facebook": "Messenger, chat Facebook, pagine Facebook, Meta, social",
           "google": "Google Calendar, Calendario Google, Gmail, email, calendario",
           "imap": "email, server di posta, dominio personalizzato, casella di posta",
@@ -2005,11 +2005,11 @@
       "calendarEventChangeUnsupported": "Questa modifica non è adatta all’evento. Gli eventi di tutto il giorno usano date, quelli con orario usano orari, e solo un’occorrenza di un evento ricorrente può essere modificata per tutte le occorrenze.",
       "calendarEventNotFound": "ID evento del calendario non trovato o non accessibile.",
       "calendarExportIncomplete": "Questo periodo contiene più voci di quante un’esportazione possa includerne. Scegli un periodo più breve o filtri delle origini più restrittivi.",
-      "calendarNeedsReconnect": "Ricollega il tuo account Google o Microsoft in Canali e calendari per consentire le modifiche al calendario, poi riprova.",
+      "calendarNeedsReconnect": "Ricollega il tuo account Google o Microsoft in Impostazioni › Connessioni per consentire le modifiche al calendario, poi riprova.",
       "calendarNotFound": "ID del calendario non trovato o non accessibile.",
       "calendarSubscriptionLimitReached": "Puoi avere fino a {limit} abbonamenti al calendario. Revocane uno per crearne un altro.",
       "calendarSubscriptionNotFound": "Questo abbonamento al calendario non esiste più.",
-      "calendarWriteUnavailable": "Nessun calendario Google o Microsoft collegato può essere modificato. Collega prima un calendario in Canali e calendari.",
+      "calendarWriteUnavailable": "Nessun calendario Google o Microsoft collegato può essere modificato. Collega prima un calendario in Impostazioni › Connessioni.",
       "channelAlreadyLinked": "Questo numero di telefono, indirizzo e-mail o profilo è già collegato a un altro record.",
       "chatThreadRequired": "Questa è una conversazione e-mail. Rispondi con un’e-mail invece che con un messaggio di chat.",
       "connectedAccountEmailChangeRequired": "Indica una firma, le impostazioni e-mail o entrambe.",
@@ -2051,7 +2051,7 @@
       "incomingWebhookNotFound": "Questo webhook in entrata non è stato trovato.",
       "inmailSignatureRequired": "Aggiungi una firma per l’InMail di Recruiter.",
       "inmailSubjectRequired": "Aggiungi un oggetto per l’InMail.",
-      "insufficientPermissions": "Per usare le chiavi API o le connessioni MCP il tuo ruolo richiede l’accesso in lettura Tutto su API e Webhook. Chiedilo a un amministratore dello spazio di lavoro.",
+      "insufficientPermissions": "Per usare le chiavi API o le connessioni MCP il tuo ruolo richiede l’accesso in lettura Tutti su API e webhook. Chiedilo a un amministratore dello spazio di lavoro.",
       "invalidCallbackUrl": "Il link di accesso non è valido. Riprova.",
       "invalidChannelValue": "Questo non è un indirizzo e-mail, un numero di telefono o un identificativo valido.",
       "invalidCredentials": "E-mail o password non validi.",
@@ -2112,7 +2112,7 @@
       "recordDateRangeInvalid": "Inserisci un intervallo valido la cui fine non preceda l’inizio.",
       "recordDependencies": "Aggiorna prima i campi, le viste, i widget o le associazioni dipendenti.",
       "recordExportTooLarge": "Un’esportazione può contenere al massimo {records} record e {links} collegamenti. Filtra la lista o esportala una pagina alla volta.",
-      "recordFieldRequiredMissingValues": "{count, plural, one {Un record esistente non ha} other {# record esistenti non hanno}} un valore in {field}. Compila prima quei record o lascia il campo facoltativo.",
+      "recordFieldRequiredMissingValues": "{count, plural, one {Un record esistente non ha} other {# record esistenti non hanno}} un valore in {field}. Inserisci prima i valori mancanti o lascia il campo facoltativo.",
       "recordFileAlreadyUploaded": "Questo file è già stato caricato. Avvia un nuovo caricamento per cambiarne il contenuto.",
       "recordFileContentInvalid": "Invia il contenuto del file in base64.",
       "recordFileLinkInvalid": "Questo link al file non è valido o è scaduto. Apri di nuovo il file per ottenere un nuovo link.",
@@ -2192,7 +2192,7 @@
       "trashChanged": "Il Cestino è cambiato nel frattempo. Controlla cosa verrà eliminato e riprova.",
       "trashItemNotFound": "Questo elemento non è più nel Cestino.",
       "unipileAccountRestricted": "Il fornitore ha limitato questo canale. Ricollegarlo non risolve; risolvi prima la limitazione con il fornitore.",
-      "unipileDisconnectedAccount": "Il canale è disconnesso. Il proprietario deve ricollegarlo in Canali e calendari prima che possa essere usato di nuovo.",
+      "unipileDisconnectedAccount": "Il canale è scollegato. Il proprietario deve ricollegarlo in Impostazioni › Connessioni prima che possa essere usato di nuovo.",
       "unipileFeatureUnavailable": "Non è disponibile su questo canale. Riprovare non servirà; il team è stato avvisato.",
       "unipileInvalidRequest": "Il fornitore ha rifiutato la richiesta come non valida. Controlla gli identificativi e i parametri.",
       "unipileMessagingUnavailable": "L’e-mail non è disponibile per questo account. Scegli un canale e-mail collegato; l’accesso al calendario è indipendente.",
@@ -2765,13 +2765,13 @@
       "linkedinRecruiter": "LinkedIn (Classic e Recruiter)",
       "linkedinSalesNavigator": "LinkedIn (Classic e Sales Navigator)"
     },
-    "checkpointToastDescription": "Non è stato possibile completare la verifica di sicurezza. Riavvia il collegamento e contatta l’assistenza se il problema persiste.",
+    "checkpointToastDescription": "Non è stato possibile completare la verifica di sicurezza. Riavvia la connessione e contatta l’assistenza se il problema persiste.",
     "checkpointToastTitle": "Verifica non riuscita",
-    "connectAccount": "Collega un canale",
+    "connectAccount": "Collega un account",
     "connectedAt": "Collegato",
     "connectedNote": "Collegato",
     "connectedToastDescription": "La tua cronologia viene importata in background. Può richiedere qualche minuto, puoi continuare a lavorare.",
-    "connectedToastTitle": "Canale collegato",
+    "connectedToastTitle": "Account collegato",
     "disconnect": "Scollega",
     "disconnectedToastDescription": "Questo account non è più collegato presso il fornitore. Ricollegalo con le tue credenziali attuali.",
     "disconnectedToastTitle": "Account scollegato",
@@ -2824,10 +2824,10 @@
       "comfortable": "Ampia",
       "compact": "Compatta"
     },
-    "expiredLinkToastDescription": "Questo link di collegamento è scaduto. Generane uno nuovo da questa pagina e riprova.",
+    "expiredLinkToastDescription": "Questo link di connessione è scaduto. Generane uno nuovo da questa pagina e riprova.",
     "expiredLinkToastTitle": "Link scaduto",
     "failedToastDescription": "Si è verificato un errore. Riprova o contatta l’assistenza se il problema persiste.",
-    "failedToastTitle": "Collegamento del canale non riuscito",
+    "failedToastTitle": "Account non collegato",
     "folderHidden": "Nascosta",
     "folders": "Cartelle",
     "foldersShown": "{shown} di {total} sincronizzate",
@@ -2840,7 +2840,7 @@
     "messagingRequiresCloud": "La messaggistica è disponibile su Customermates Cloud (piano Pro o superiore).",
     "messagingRequiresPro": "La messaggistica richiede il piano Pro o superiore. Passa a un piano superiore per collegare un canale.",
     "ownerLabel": "Proprietario",
-    "paidSubscriptionRequired": "Il collegamento dei canali richiede un abbonamento attivo o una prova non scaduta.",
+    "paidSubscriptionRequired": "La connessione dei canali richiede un abbonamento attivo o una prova non scaduta.",
     "productUnavailable": "Non disponibile",
     "provider": "Fornitore",
     "providerReason": "Motivo del fornitore",
@@ -2864,7 +2864,7 @@
     "status": "Stato",
     "statusCheckedAt": "Stato verificato",
     "statusLabels": {
-      "connecting": "Collegamento in corso",
+      "connecting": "Connessione in corso",
       "credentials": "Ricollegamento necessario",
       "deleted": "Eliminato",
       "error": "Errore",
@@ -2883,7 +2883,7 @@
       "foldersCount": "Cartelle {shown}/{total}",
       "label": "Sezioni dell’account"
     },
-    "title": "Canali",
+    "title": "Connessioni",
     "upgradeToBusinessForMoreAccounts": "Hai raggiunto il numero di account collegati incluso nel piano Pro. Passa a Business per collegarne altri.",
     "upsellDialogTitle": "Passa a un piano superiore per collegare più account",
     "visibility": "Visibilità",
@@ -2930,14 +2930,14 @@
         "messages": "Messaggi",
         "posts": "Post"
       },
-      "connect": "Collega account",
+      "connect": "Collega un account",
       "connectHint": "E-mail, calendario, WhatsApp, LinkedIn, Telegram e altro",
       "description": "Caselle di posta, app di messaggistica e calendari da cui leggono la tua posta in arrivo e il tuo calendario. Privati finché non li condividi.",
       "empty": "Nessun account ancora collegato. Collega la tua e-mail, il tuo calendario o un’app di messaggistica per riempire la posta in arrivo.",
       "privacyNote": "Collegando un account, ci autorizzi a trattarne i messaggi, i contatti e il calendario per tuo conto. Consulta la nostra <dataPrivacyLink>Informativa sulla privacy</dataPrivacyLink>, i nostri <subprocessorsLink>sub-responsabili</subprocessorsLink> e i nostri <termsOfServiceLink>Termini</termsOfServiceLink>.",
       "sharedBy": "condiviso da {name}",
       "synced": "sincronizzato {time}",
-      "title": "Posta e calendario"
+      "title": "Posta in arrivo e calendario"
     },
     "keys": {
       "actions": "Opzioni per {name}",
@@ -3370,7 +3370,7 @@
         "published": "Link pubblico creato",
         "revoked": "Link pubblico disattivato",
         "saveToCreate": "Salva per creare il link.",
-        "workspaceDisabled": "I link pubblici sono disattivati per questo spazio di lavoro in Impostazioni, Generale."
+        "workspaceDisabled": "I link pubblici sono disattivati per questo spazio di lavoro in Impostazioni › Generale."
       },
       "readOnly": "Condivisa da {name} · sola lettura",
       "roles": "Ruoli selezionati",
@@ -3588,7 +3588,7 @@
     "ariaStartThread": "Scrivi un messaggio {provider}",
     "ariaUnlink": "Scollega {provider}",
     "compose": {
-      "noAccount": "Nessun account {provider} utilizzabile è collegato. Collegane uno in Impostazioni › Canali e calendari."
+      "noAccount": "Nessun account {provider} utilizzabile è collegato. Collegane uno in Impostazioni › Connessioni."
     },
     "emptyHint": "Ancora nessun recapito. Numeri di telefono, indirizzi e-mail e profili social che associano i messaggi a questo record.",
     "groups": {
@@ -3826,7 +3826,7 @@
     },
     "edited": "(modificato)",
     "emailActions": "Azioni dell’e-mail",
-    "emptyState": "Ancora nessun messaggio. Collega un canale nel tuo profilo per iniziare a riceverli.",
+    "emptyState": "Ancora nessun messaggio. Collega un account in Impostazioni › Connessioni per iniziare a riceverli.",
     "folders": {
       "messageLocations": "Cartelle ed etichette dell’e-mail",
       "messageOptions": "Opzioni delle cartelle: {folders}",
@@ -3872,7 +3872,7 @@
     "previewVoice": "🎙️ Messaggio vocale",
     "rateLimited": "Questo canale ha raggiunto il limite di frequenza. Puoi riprovare {retryAfter, select, later {più tardi} other {{retryAfter}}}.",
     "refreshDone": "Posta in arrivo aggiornata.",
-    "refreshNeedsReconnect": "{count, plural, one {# canale deve essere ricollegato} other {# canali devono essere ricollegati}} prima di potersi sincronizzare. Apri Connessioni per ripristinare il collegamento.",
+    "refreshNeedsReconnect": "{count, plural, one {# canale deve essere ricollegato} other {# canali devono essere ricollegati}} prima di potersi sincronizzare. Apri Impostazioni › Connessioni per ricollegarli.",
     "refreshPartial": "{count, plural, one {Non è stato possibile aggiornare # canale} other {Non è stato possibile aggiornare # canali}}. La posta in arrivo mostra l’ultima sincronizzazione.",
     "refreshRateLimited": "Alcuni canali hanno raggiunto il limite di frequenza. Riprova tra qualche minuto.",
     "resyncThread": "Risincronizza la conversazione",
@@ -4049,7 +4049,7 @@
     "stepsEyebrow": "Come funziona",
     "stepsTitle": "{name} in {count} passaggi.",
     "switch": {
-      "connectDescription": "Da Pro, collega LinkedIn, Gmail, Outlook o WhatsApp in Impostazioni, Canali e calendari. Ogni conversazione compare sul contatto collegato.",
+      "connectDescription": "Da Pro, collega LinkedIn, Gmail, Outlook o WhatsApp in Impostazioni › Connessioni. Ogni conversazione compare sul contatto collegato.",
       "connectTitle": "Collega LinkedIn e l’e-mail",
       "eyebrow": "Il passaggio",
       "importDescription": "Esporta contatti e trattative dal tuo CRM attuale in Excel o CSV e usa Aggiungi da file, una lista alla volta.",
@@ -4133,10 +4133,10 @@
       "messaging": "Inviare messaggi ed e-mail tramite i tuoi account collegati"
     },
     "approve": "Approva",
-    "body": "{client} sta chiedendo l’accesso al tuo account Customermates. Approva solo se hai avviato tu questo collegamento.",
+    "body": "{client} sta chiedendo l’accesso al tuo account Customermates. Approva solo se hai avviato tu questa connessione.",
     "deny": "Rifiuta",
-    "destination": "Destinazione del collegamento: {host}",
-    "error": "Qualcosa è andato storto. Riprova oppure riavvia il collegamento dal tuo client.",
+    "destination": "Destinazione della connessione: {host}",
+    "error": "Qualcosa è andato storto. Riprova oppure riavvia la connessione dal tuo client.",
     "scopes": {
       "email": "Leggere il tuo indirizzo e-mail",
       "offlineAccess": "Restare collegato mentre sei assente",
@@ -4149,8 +4149,8 @@
     "accountHint": "{client} sceglie lo spazio di lavoro per ogni richiesta. Se esci da uno spazio di lavoro o ne vieni rimosso, {client} perde l’accesso a quello spazio di lavoro.",
     "accountTitle": "Consenti a {client} di usare il tuo account Customermates",
     "fixed": {
-      "hint": "Questo vecchio URL di connessione accede solo a {workspace}. Le connessioni aggiunte da Impostazioni → Chiavi API e connettori accedono a tutti i tuoi spazi di lavoro.",
-      "notMember": "Questo URL MCP appartiene a uno spazio di lavoro di cui non fai parte. Accedi con l’account che usi lì oppure ricollegati con l’URL di Impostazioni → Chiavi API e connettori.",
+      "hint": "Questo vecchio URL di connessione accede solo a {workspace}. Le connessioni aggiunte da Impostazioni › Connessioni accedono a tutti i tuoi spazi di lavoro.",
+      "notMember": "Questo URL MCP appartiene a uno spazio di lavoro di cui non fai parte. Accedi con l’account che usi lì oppure ricollegati con l’URL di Impostazioni › Connessioni.",
       "unavailable": {
         "inactive": "Il tuo accesso a {workspace} è disattivato. Chiedi a un amministratore dello spazio di lavoro di riattivarlo.",
         "pending": "La tua richiesta di unirti a {workspace} è ancora in attesa di approvazione. Collegati di nuovo quando un amministratore l’avrà approvata.",
@@ -4433,7 +4433,7 @@
     "ai": {
       "app": {
         "grok": {
-          "botSteps": "Grok Bot: in Connect apps scegli Add a custom connector, poi Remote HTTPS, e incolla l’URL come Server URL. Aggiungi l’header HTTP x-api-key con una chiave API standard dalla pagina Chiavi API.",
+          "botSteps": "Grok Bot: in Connect apps scegli Add a custom connector, poi Remote HTTPS, e incolla l’URL come Server URL. Aggiungi l’intestazione HTTP x-api-key con una chiave API standard creata in Impostazioni › Connessioni.",
           "description": "La chat di Grok accede a Customermates con OAuth, quindi non serve una chiave API.",
           "steps": "Apri grok.com/connectors, fai clic su New Connector, scegli Custom e incolla l’URL. Accedi a Customermates e approva l’accesso. Su Grok Business o Enterprise, prima un amministratore del team aggiunge il connettore nella console xAI.",
           "title": "Aggiungi Customermates come connettore personalizzato in Grok"
@@ -4491,7 +4491,7 @@
           "cursor": "In Cursor apri Impostazioni → Strumenti e MCP → Aggiungi nuovo server MCP, poi incolla:",
           "gemini": "Aggiungi questo a ~/.gemini/settings.json (uniscilo a mcpServers se esiste già):"
         },
-        "keyNote": "Copia ora questa configurazione. La chiave API viene mostrata una sola volta e potrà essere revocata in seguito dal tuo profilo. <guide>Leggi la guida completa alla configurazione</guide>.",
+        "keyNote": "Copia ora questa configurazione. La chiave API viene mostrata una sola volta. Potrai eliminarla in seguito in Impostazioni › Connessioni. <guide>Leggi la guida completa alla configurazione</guide>.",
         "label": "Collega Customermates a {tool}"
       },
       "local": {
@@ -4572,7 +4572,7 @@
       "connected": "Collegato",
       "connectedLabel": "Canali collegati",
       "connectNamed": "Collega {channel}",
-      "finishing": "Stiamo completando il collegamento. Il tuo account comparirà qui tra pochi secondi.",
+      "finishing": "Stiamo completando la connessione. Il tuo account comparirà qui tra pochi secondi.",
       "later": "WhatsApp, Telegram e altri canali sono nelle impostazioni dopo la configurazione.",
       "linkedinPlan": {
         "hint": {
@@ -5683,7 +5683,7 @@
         "dependency": "{subject} dipende da questa modifica. Aggiornalo prima.",
         "detailLayout": "Layout personali dei record usano ancora {subject}.",
         "existingValues": "Alcuni valori esistenti di {subject} non sono compatibili con la modifica.",
-        "existingValuesDetail": "{count, plural, one {# record ha un valore} other {# record hanno valori}} in {subject} che non corrispondono alla modifica, ad esempio {examples}. Correggili o svuotali prima.",
+        "existingValuesDetail": "Alcuni valori di {subject} non corrispondono alla modifica in {count, plural, one {# record} other {# record}}, ad esempio {examples}. Correggili o svuotali prima.",
         "readAll": "{subject} contiene ancora record che non puoi vedere. Solo chi può leggere tutti i suoi record, o un amministratore, può eliminarlo definitivamente.",
         "recordNameField": "{subject} è il nome dei record, quindi deve restare un campo di testo a valore singolo. Scegli prima un altro nome dei record in Generale.",
         "savedView": "Viste salvate o layout personali usano ancora {subject}.",
@@ -6483,8 +6483,8 @@
     "action": "Pianifica riunione",
     "attendeesPlaceholder": "Aggiungi un indirizzo e-mail e premi Enter",
     "blocked": {
-      "needsReconnect": "Il tuo account Google o Microsoft deve essere ricollegato in Canali e calendari prima di poter creare riunioni.",
-      "noCalendar": "Collega un calendario Google o Microsoft in Canali e calendari per pianificare riunioni."
+      "needsReconnect": "Il tuo account Google o Microsoft deve essere ricollegato in Impostazioni › Connessioni prima di poter creare riunioni.",
+      "noCalendar": "Collega un calendario Google o Microsoft in Impostazioni › Connessioni per pianificare riunioni."
     },
     "cancelAction": "Annulla riunione",
     "cancelConfirmDescription": "Google o Outlook annulla la riunione per tutti i partecipanti e li avvisa. Questa azione è irreversibile.",
