@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { blogPostSchema } from "../blog-posts";
 
 function blogPost(date: unknown) {
-  return { author: "Author", backToBlog: "Back", by: "by", date, tags: [] };
+  return { author: "Author", by: "by", date, tags: [] };
 }
 
 describe("blogPostSchema", () => {
