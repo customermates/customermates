@@ -161,8 +161,9 @@ export const AD_LANDING_PAGES = {
     title: "CRM-System für kleine Teams",
     description:
       "CRM-System für Teams von 2 bis 20: Kunden, Angebote und Aufgaben an einem Ort. Ab [[commercial.price.starter.monthly]] pro Nutzer und Monat, Datenbank in Frankfurt.",
-    capture: "homepage-record",
-    captureAlt: "Kundendatensatz in Customermates mit Kontaktdaten und den E-Mail- und WhatsApp-Gesprächen daneben",
+    capture: "homepage-dashboard",
+    captureAlt:
+      "Dashboard in Customermates mit offener Pipeline, nächsten Schritten und den letzten E-Mails und WhatsApp-Nachrichten der Kunden",
     proofTitle: "Was das CRM-System heute kann",
     proof: [PROOF.lists, PROOF.conversations, PROOF.templates, PROOF.automations],
     faq: [
