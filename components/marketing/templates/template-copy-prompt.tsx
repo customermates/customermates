@@ -4,9 +4,11 @@ import { Check, Clipboard } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Icon } from "@/components/shared/icon";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { copyToClipboard } from "@/core/utils/clipboard";
+import { cn } from "@/core/utils/cn";
 
 export type TemplateCopyPromptLabels = {
   copied: string;
@@ -37,7 +39,10 @@ export function TemplateCopyPrompt({ labels, prompt }: Props) {
         <textarea
           readOnly
           aria-label={labels.promptLabel}
-          className="block h-[28rem] w-full resize-none rounded-lg border border-border bg-muted p-4 text-left font-mono text-xs leading-relaxed text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+          className={cn(
+            "block h-[28rem] w-full resize-none rounded-lg border border-border bg-muted p-4 text-left font-mono text-xs leading-relaxed text-foreground",
+            FOCUS_EDGE_CLASS,
+          )}
           value={prompt}
         />
       </div>

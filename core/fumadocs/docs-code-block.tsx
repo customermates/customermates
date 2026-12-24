@@ -8,7 +8,9 @@ import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Icon } from "@/components/shared/icon";
+import { cn } from "@/core/utils/cn";
 import { copyToClipboard } from "@/core/utils/clipboard";
 import { runUserAction } from "@/core/errors/report-application-error";
 
@@ -51,7 +53,12 @@ export function DocsCodeBlock(props: ComponentProps<"pre">) {
   );
 
   return (
-    <CodeBlock {...props} Actions={renderActions} allowCopy={false}>
+    <CodeBlock
+      {...props}
+      Actions={renderActions}
+      allowCopy={false}
+      viewportProps={{ className: cn("rounded-[inherit]", FOCUS_EDGE_CLASS) }}
+    >
       <Pre>{props.children}</Pre>
     </CodeBlock>
   );

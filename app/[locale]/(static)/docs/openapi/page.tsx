@@ -111,7 +111,7 @@ export default async function OpenApiOverviewPage({ params }: StaticLocaleProps)
           {docsOverviewItems.map((doc) => (
             <AppLink
               key={doc.url}
-              className="interactive-surface block min-w-0 size-full text-foreground"
+              className="interactive-surface block min-w-0 size-full rounded-xl text-foreground"
               href={doc.url}
             >
               <AppCard className="size-full min-w-0">

@@ -49,6 +49,12 @@
    the surface around the chip does not show it a second time. */
 @custom-variant focus-opener (&:has([data-opener]:focus-visible):not(:where(:has([data-slot="badge"] [data-opener]:focus-visible))));
 
+/* A control that a library draws inside a box of ours, where no class reaches it (components/ui/focus-parts.ts). Not for
+   a link in a text nor for the button that sends a form, which show the line around them. A panel lies below its code,
+   so the code shows the mark. */
+@custom-variant focus-part (& :is(:focus-visible:not(:where(.prose a, [type="submit"], [role="tabpanel"])), [role="tabpanel"]:focus-visible > figure));
+@custom-variant focus-part-filled (& [type="submit"]:focus-visible);
+
 @theme inline {
   --color-scrim: var(--scrim);
   --color-background: var(--background);
@@ -1510,6 +1516,16 @@ path:focus {
   }
 }
 
+/* the frame would cut the keyboard's line around the film, so the line goes around the frame */
+.homepage-film:has(video:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.homepage-film video:focus-visible {
+  outline: none;
+}
+
 .homepage-tab {
   border-radius: 999px;
   padding: 0.4375rem 0.875rem;
@@ -2124,7 +2140,7 @@ path:focus {
   left: calc((var(--drift-x0) + var(--drift-x1)) / 2);
   box-shadow: var(--mk-shadow-md);
   outline: 2px solid var(--ring);
-  outline-offset: 3px;
+  outline-offset: 2px;
   animation: none;
   scale: 1.08;
 }
@@ -2333,11 +2349,6 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
   color: var(--foreground);
   background: var(--card);
   box-shadow: 0 0 0 1.5px var(--foreground);
-}
-
-.homepage-hero-chip:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
 }
 
 .homepage-hero-assurances {

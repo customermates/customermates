@@ -333,7 +333,7 @@ export function PublicNavbar({
               <nav
                 data-public-nav-mobile
                 aria-label={t("NavigationBar.public.primaryNavigation")}
-                className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+                className="min-h-0 flex-1 overflow-y-auto overscroll-contain pt-1"
               >
                 <MarketingContainer className="divide-y divide-border">
                   {publicNavGroups.map((group) => (

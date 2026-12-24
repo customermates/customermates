@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import * as TocClerk from "fumadocs-ui/components/toc/clerk";
 import * as FumaToc from "fumadocs-ui/components/toc/index";
 
+import { FOCUS_PARTS_CLASS } from "@/components/ui/focus-parts";
 import { cn } from "@/core/utils/cn";
 
 type Props = {
@@ -20,7 +21,8 @@ export function TocItems({ items, className }: { items: TOCItemType[]; className
     <FumaToc.TOCProvider toc={items}>
       <FumaToc.TOCScrollArea
         className={cn(
-          "min-h-0 flex-1 [&_a]:min-h-6 [&_a]:text-xs [&_code]:before:content-none [&_code]:after:content-none",
+          "min-h-0 flex-1 [&_a]:min-h-6 [&_a]:rounded-sm [&_a]:text-xs [&_code]:before:content-none [&_code]:after:content-none",
+          FOCUS_PARTS_CLASS,
           className,
         )}
       >
