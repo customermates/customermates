@@ -13,11 +13,11 @@ import { BOOKING_ROW_HEIGHT, BOOKING_TOUCH_TARGET } from "./booking-touch-target
 
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
+import { parseLocalDay } from "@/components/ui/iso-date-values";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ButtonSpinner } from "@/components/ui/spinner";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
-import { parseLocalDay } from "@/components/forms/iso-date-values";
 import { prefersReducedMotion } from "@/components/scroll/use-scroll-return";
 import {
   calendarDateInstant,

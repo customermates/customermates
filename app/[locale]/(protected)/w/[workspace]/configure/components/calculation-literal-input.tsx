@@ -13,8 +13,8 @@ import { FormAutocompleteAvatar } from "@/components/forms/form-autocomplete-ava
 import { FormIsoDatePicker } from "@/components/forms/form-iso-date-picker";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { toLocalIso } from "@/components/forms/iso-date-values";
 import { useTextFieldLock } from "@/components/forms/use-form-field";
+import { toLocalIso } from "@/components/ui/iso-date-values";
 import { toChipColor } from "@/constants/chip-colors";
 import { getUsersAction } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions";
 import { actionData } from "@/core/utils/action-data";
