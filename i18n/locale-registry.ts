@@ -301,6 +301,11 @@ export function textSearchConfigFor(locale: unknown): TextSearchConfig {
     : LOCALE_REGISTRY[DEFAULT_LOCALE].textSearchConfig;
 }
 
+export function ownLanguageNameFor(language: string): string {
+  const name = new Intl.DisplayNames([language], { type: "language" }).of(language) ?? language;
+  return name.charAt(0).toLocaleUpperCase(language) + name.slice(1);
+}
+
 function localeFromLanguageTag<Locale extends LocaleCode>(value: string, locales: readonly Locale[]): Locale | null {
   let canonical: string;
 

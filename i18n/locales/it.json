@@ -2591,14 +2591,14 @@
       "wholeNumber": "Inserisci un numero intero."
     },
     "locales": {
-      "de": "Tedesco",
-      "en": "Inglese",
-      "es": "Spagnolo",
-      "fr": "Francese",
+      "de": "Deutsch",
+      "en": "English",
+      "es": "Español",
+      "fr": "Français",
       "it": "Italiano",
-      "nl": "Olandese",
-      "pl": "Polacco",
-      "pt": "Portoghese",
+      "nl": "Nederlands",
+      "pl": "Polski",
+      "pt": "Português",
       "system": "Sistema"
     },
     "navigationGuard": {

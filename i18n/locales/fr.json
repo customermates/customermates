@@ -2591,14 +2591,14 @@
       "wholeNumber": "Saisissez un nombre entier."
     },
     "locales": {
-      "de": "Allemand",
-      "en": "Anglais",
-      "es": "Espagnol",
+      "de": "Deutsch",
+      "en": "English",
+      "es": "Español",
       "fr": "Français",
-      "it": "Italien",
-      "nl": "Néerlandais",
-      "pl": "Polonais",
-      "pt": "Portugais",
+      "it": "Italiano",
+      "nl": "Nederlands",
+      "pl": "Polski",
+      "pt": "Português",
       "system": "Système"
     },
     "navigationGuard": {

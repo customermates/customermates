@@ -50,4 +50,9 @@ describe("LocaleMenu", () => {
     expect(markup("cloud")).toBe("");
     route.pathname = "/pricing";
   });
+
+  it("marks each name with the language it is written in, so that a screen reader reads it out correctly", () => {
+    const html = markup("cloud");
+    for (const locale of CONTENT_LOCALES) expect(html).toContain(`hrefLang="${locale}" lang="${locale}"`);
+  });
 });
