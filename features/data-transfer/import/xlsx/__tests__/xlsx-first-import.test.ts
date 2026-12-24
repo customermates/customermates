@@ -19,7 +19,7 @@ const CASES = TEMPLATE_SLUGS.flatMap((slug) =>
 
 type PeopleList = Awaited<ReturnType<typeof setupPeopleList>>;
 
-function importInto(list: PeopleList, { headers, rows }: (typeof ORDINARY_LISTS)["en"]) {
+function importInto(list: PeopleList, { headers, rows }: (typeof ORDINARY_LISTS)[number]) {
   const options = xlsxTargetOptions(list.model, list.typeId, labels, headers);
   const mapping = autoMapXlsxColumns(headers, options, rows);
   const plan = planXlsxImport(
@@ -59,9 +59,9 @@ describe("the first import into the people list of a new workspace", () => {
       : list.companyFieldId
         ? `field:${list.companyFieldId}`
         : XLSX_SKIP_KEY;
-    for (const language of ["en", "de"] as const) {
-      const ordinary = importInto(list, ORDINARY_LISTS[language]);
-      const lastContact = list.fieldLabelled(ORDINARY_LISTS[language].headers[5]);
+    for (const file of ORDINARY_LISTS) {
+      const ordinary = importInto(list, file);
+      const lastContact = list.fieldLabelled(file.headers[5]);
       expect(ordinary.mapping).toEqual([
         name,
         company,
@@ -73,8 +73,9 @@ describe("the first import into the people list of a new workspace", () => {
       ]);
       expect(ordinary.issues).toEqual([]);
       expect(ordinary.names).toEqual(PEOPLE_NAMES);
-
-      const hubspot = importInto(list, HUBSPOT_LISTS[language]);
+    }
+    for (const file of HUBSPOT_LISTS) {
+      const hubspot = importInto(list, file);
       expect(hubspot.mapping).toEqual([
         XLSX_SKIP_KEY,
         `${name}:first`,

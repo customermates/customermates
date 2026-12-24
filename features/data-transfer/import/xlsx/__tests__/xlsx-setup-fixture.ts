@@ -83,13 +83,13 @@ const hubspotRows = PEOPLE.map(([first, last, company, email, phone], index) => 
   "2025-06-02 10:00",
 ]);
 
-export const ORDINARY_LISTS: Record<"en" | "de", XlsxTable> = {
-  en: table(["Name", "Company", "Email", "Phone", "City", "Last contact", "Notes"], ordinaryRows),
-  de: table(["Name", "Firma", "E-Mail", "Telefon", "Ort", "Letzter Kontakt", "Notiz"], ordinaryRows),
-};
+export const ORDINARY_LISTS = [
+  table(["Name", "Company", "Email", "Phone", "City", "Last contact", "Notes"], ordinaryRows),
+  table(["Name", "Firma", "E-Mail", "Telefon", "Ort", "Letzter Kontakt", "Notiz"], ordinaryRows),
+];
 
-export const HUBSPOT_LISTS: Record<"en" | "de", XlsxTable> = {
-  en: table(
+export const HUBSPOT_LISTS = [
+  table(
     [
       "Record ID",
       "First Name",
@@ -105,7 +105,7 @@ export const HUBSPOT_LISTS: Record<"en" | "de", XlsxTable> = {
     ],
     hubspotRows,
   ),
-  de: table(
+  table(
     [
       "Datensatz-ID",
       "Vorname",
@@ -121,4 +121,4 @@ export const HUBSPOT_LISTS: Record<"en" | "de", XlsxTable> = {
     ],
     hubspotRows,
   ),
-};
+];

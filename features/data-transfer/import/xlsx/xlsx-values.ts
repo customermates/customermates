@@ -86,7 +86,7 @@ const PHONE_NUMBER = /^\(?\+?[\d\s\-–().\/]{6,}(?:(?:ext|x|#)[\s.]*\d+)?$/i;
 
 const PHONE_COUNTRY_CODE = /^\(?(?:\+|00)/;
 
-const GERMAN_PHONE_WITHOUT_PLUS = /^49(?:[\s\-–.\/]*\d){9,}$/;
+const PHONE_WITHOUT_PLUS = new Map([["de", /^49(?:[\s\-–.\/]*\d){9,}$/]]);
 
 const TRUE_WORDS = ["true", "yes", "y", "1", "x", "ja", "j", "oui", "si", "wahr", "vrai", "vero", "verdadero"];
 
@@ -351,7 +351,7 @@ export function parseXlsxChannelsCell(cell: XlsxCell, region: string | null): Xl
     const needsCountry = isPhone && !PHONE_COUNTRY_CODE.test(part);
     if (needsCountry) phonesWithoutCountry += 1;
     const providers = isPhone ? (["phone"] as const) : inferChannelProviders(part, region);
-    const lostPlus = region === "de" && GERMAN_PHONE_WITHOUT_PLUS.test(part);
+    const lostPlus = PHONE_WITHOUT_PLUS.get(region ?? "")?.test(part);
     const written = lostPlus ? `+${part}` : part.replace(/^\(\+/, "+(");
     const value = providers.length === 1 ? normalizeChannelValue(providers[0], written, region) : null;
     if (!value) {
