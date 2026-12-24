@@ -42,14 +42,8 @@ vi.mock("../settings/(workspace)/components/user/user-modal", () => ({
 vi.mock("../settings/(workspace)/components/company-invite/company-invite-modal", () => ({
   CompanyInviteModal: () => "company-invite-modal",
 }));
-vi.mock("../settings/(workspace)/components/webhook/webhook-delivery-modal", () => ({
-  WebhookDeliveryModal: () => "webhook-delivery-modal",
-}));
 vi.mock("../routines/components/routine-modal", () => ({
   RoutineModal: () => "routine-modal",
-}));
-vi.mock("../settings/(workspace)/components/webhook/webhook-modal", () => ({
-  WebhookModal: () => "webhook-modal",
 }));
 vi.mock("../settings/(account)/components/api-key-modal", () => ({
   ApiKeyModal: () => "api-key-modal",

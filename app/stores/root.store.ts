@@ -6,20 +6,17 @@ import { CompanyInviteModalStore } from "@/app/[locale]/(protected)/w/[workspace
 import { InviteByEmailStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/company-invite/invite-by-email.store";
 import { IncomingWebhookModalStore } from "@/components/incoming-webhook/incoming-webhook-modal.store";
 import { IncomingWebhooksStore } from "@/components/incoming-webhook/incoming-webhooks.store";
-import { AgentRunnerModalStore } from "@/components/agent-runners/agent-runner-modal.store";
 import { AgentRunnersStore } from "@/components/agent-runners/agent-runners.store";
 import { SidebarLayoutStore } from "@/app/components/navigation/sidebar-layout.store";
 import { AddPickerStore } from "@/app/components/navigation/add-picker.store";
 import { ViewPickerStore } from "@/components/data-view/views/view-picker.store";
 import { KeyboardShortcutsStore } from "@/app/components/keyboard-shortcuts/keyboard-shortcuts.store";
 import { FeedbackModalStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/feedback/feedback-modal.store";
-import { RoleModalStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/role/role-modal.store";
 import { RolesStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/role/roles.store";
 import { SubscriptionStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/subscription.store";
 import { UserModalStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/user/user-modal.store";
 import { UsersStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/user/users.store";
 import { WebhookDeliveriesStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhook-deliveries.store";
-import { WebhookDeliveryModalStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhook-delivery-modal.store";
 import { WebhookModalStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhook-modal.store";
 import { WebhooksStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhooks.store";
 import { WorkspaceGeneralStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/general/workspace-general.store";
@@ -239,7 +236,6 @@ export class RootStore {
   private _webhooksStore?: WebhooksStore;
   private _incomingWebhooksStore?: IncomingWebhooksStore;
   private _agentRunnersStore?: AgentRunnersStore;
-  private _agentRunnerModalStore?: AgentRunnerModalStore;
   private _automationsStore?: AutomationsStore;
   private _automationBuilderStore?: AutomationBuilderStore;
   private _trashStore?: TrashStore;
@@ -276,9 +272,7 @@ export class RootStore {
   private _deleteConfirmationModalStore?: DeleteConfirmationModalStore;
   private _globalSearchModalStore?: GlobalSearchModalStore;
   private _recordWorkspaceStore?: RecordWorkspaceStore;
-  private _roleModalStore?: RoleModalStore;
   private _userModalStore?: UserModalStore;
-  private _webhookDeliveryModalStore?: WebhookDeliveryModalStore;
   private _webhookModalStore?: WebhookModalStore;
   private _incomingWebhookModalStore?: IncomingWebhookModalStore;
   private _routineModalStore?: RoutineModalStore;
@@ -487,10 +481,6 @@ export class RootStore {
     return (this._companyInviteModalStore ??= new CompanyInviteModalStore(this));
   }
 
-  get roleModalStore() {
-    return (this._roleModalStore ??= new RoleModalStore(this));
-  }
-
   get deleteConfirmationModalStore() {
     return (this._deleteConfirmationModalStore ??= new DeleteConfirmationModalStore(this));
   }
@@ -553,16 +543,8 @@ export class RootStore {
     return (this._agentRunnersStore ??= new AgentRunnersStore(this));
   }
 
-  get agentRunnerModalStore() {
-    return (this._agentRunnerModalStore ??= new AgentRunnerModalStore(this));
-  }
-
   get webhookDeliveriesStore() {
     return (this._webhookDeliveriesStore ??= new WebhookDeliveriesStore(this));
-  }
-
-  get webhookDeliveryModalStore() {
-    return (this._webhookDeliveryModalStore ??= new WebhookDeliveryModalStore(this));
   }
 
   get operatorUsersStore() {

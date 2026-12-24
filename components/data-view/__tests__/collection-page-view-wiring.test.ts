@@ -121,6 +121,28 @@ vi.mock("@/app/[locale]/(protected)/w/[workspace]/automations/components/automat
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/role/role-modal", () => ({
   RoleModal: () => createElement("div", { "data-role-modal": true }),
 }));
+vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/role/role-modal.store", () => ({
+  RoleModalStore: vi.fn(function roleModalStore() {
+    return { add: harness.roleAdd, allows: () => false, editRole: harness.roleEdit };
+  }),
+}));
+vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhook-modal", () => ({
+  WebhookModal: () => null,
+}));
+vi.mock(
+  "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhook-delivery-modal",
+  () => ({
+    WebhookDeliveryModal: () => null,
+  }),
+);
+vi.mock(
+  "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhook-delivery-modal.store",
+  () => ({
+    WebhookDeliveryModalStore: vi.fn(function webhookDeliveryModalStore() {
+      return { onInitOrRefresh: harness.webhookDeliveryInit, open: harness.webhookDeliveryOpen };
+    }),
+  }),
+);
 
 import { RolesPageView } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/role/roles-page-view";
 import { MembersPageView } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/user/members-page-view";
@@ -204,14 +226,9 @@ function setRoot(key: string, value: Store, extras: Record<string, unknown> = {}
       generateInviteLink: harness.generateInvite,
       open: harness.inviteOpen,
     },
-    roleModalStore: { add: harness.roleAdd, allows: () => false, editRole: harness.roleEdit },
     userModalStore: { loadById: harness.userLoad },
     subscriptionStore: { subscription: null },
     userStore: { user: null },
-    webhookDeliveryModalStore: {
-      onInitOrRefresh: harness.webhookDeliveryInit,
-      open: harness.webhookDeliveryOpen,
-    },
     routineModalStore: {
       openForCreate: harness.routineCreate,
       openForEdit: harness.routineEdit,
