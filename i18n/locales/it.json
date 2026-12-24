@@ -80,7 +80,7 @@
         "generic": "Pronto a eseguire una modifica che richiede la tua approvazione",
         "genericPermanent": "Pronto a eliminare definitivamente {target}",
         "messages": {
-          "discard": "Pronto a scartare la bozza",
+          "discard": "Pronto a eliminare la bozza",
           "draft": "Pronto a salvare una bozza",
           "send": "Pronto a inviare un messaggio reale",
           "triage": "Pronto a cambiare lo stato della conversazione"
@@ -152,7 +152,7 @@
         "socialCancel": "Ritirare o rifiutare la richiesta di collegamento selezionata",
         "socialCancelTarget": "Ritirare o rifiutare la richiesta di collegamento relativa a {target}",
         "socialComment": "Commentare un post dall’account collegato",
-        "socialInvite": "Inviare una richiesta di collegamento dall’account connesso",
+        "socialInvite": "Inviare una richiesta di collegamento dall’account collegato",
         "socialInviteTarget": "Inviare una richiesta di collegamento a {target}",
         "socialPublish": "Pubblicare un post dall’account collegato",
         "socialRepost": "Ricondividere un post dall’account collegato",
@@ -264,7 +264,7 @@
         },
         "messages": {
           "discard": {
-            "done": "Bozza scartata",
+            "done": "Bozza eliminata",
             "error": "Impossibile eliminare la bozza",
             "running": "Eliminazione della bozza"
           },
@@ -1165,7 +1165,7 @@
       "agent": "Chiedere a un agente",
       "callWebhook": "Chiama un webhook",
       "createRecord": "Crea un record",
-      "notify": "Notifica",
+      "notify": "Avvisa",
       "setField": "Imposta un campo"
     },
     "emptyBody": "Ricordati prima della chiusura di una trattativa, crea un’attività di follow-up quando un record cambia o avvisa il team quando arriva un modulo.",
@@ -1827,7 +1827,7 @@
       "cancel": "Annulla",
       "clear": "Cancella",
       "close": "Chiudi",
-      "collapse": "Riduci",
+      "collapse": "Comprimi",
       "confirm": "Conferma",
       "contact": "Contatta",
       "continueSetup": "Prosegui la configurazione",
@@ -2025,7 +2025,7 @@
       "draftAlreadySent": "Questa bozza è già stata inviata.",
       "draftChanged": "Questa bozza è cambiata dopo che l’hai aperta.",
       "draftFilesEmailOnly": "Solo le bozze e-mail possono contenere allegati.",
-      "draftMessageNotFound": "Questa bozza non è stata trovata. Potrebbe essere già stata inviata o scartata.",
+      "draftMessageNotFound": "Questa bozza non è stata trovata. Potrebbe essere già stata inviata o eliminata.",
       "draftRecipientsChanged": "Questi destinatari non corrispondono alla bozza salvata. Un nuovo messaggio mantiene i destinatari in A e i destinatari in Ccn non possono passare in A o Cc.",
       "draftSendInProgress": "Questa bozza è già in fase di invio. Controlla la conversazione tra un momento.",
       "draftSendOutcomeUnknown": "Questa bozza potrebbe essere già stata inviata, ma non è stato possibile confermarlo. Controlla la conversazione e la cartella Posta inviata. Per inviarla comunque, modifica e aggiorna prima la bozza.",
@@ -2098,7 +2098,7 @@
       "planSeatSwapUnavailable": "La postazione attiva si può cedere solo mentre questo spazio di lavoro è sul piano Free e la persona è in pausa a causa del piano.",
       "planWebhooksNotIncluded": "I webhook e n8n non sono inclusi nel piano Free. Passa a Starter ({price} per utente al mese) per creare webhook.",
       "privacyAcknowledgementRequired": "Conferma di aver letto l’Informativa sulla privacy.",
-      "publicFormConfigurationInvalid": "Controlla il modulo: ogni domanda deve essere un campo di questa lista e una persona collegata richiede una lista con dati di contatto e una relazione con questa lista.",
+      "publicFormConfigurationInvalid": "Controlla il modulo: ogni domanda deve essere un campo di questa lista e una persona collegata richiede una lista con recapiti e una relazione con questa lista.",
       "publicFormExists": "Questa lista ha già un modulo. Aggiornalo invece.",
       "publicFormNotFound": "Questo modulo non è stato trovato.",
       "publicLinkExpiryInPast": "La data di fine deve essere oggi o successiva.",
@@ -2384,9 +2384,9 @@
       },
       "wiki_page": {
         "created": "Pagina della base di conoscenza creata",
-        "deleted": "Pagina della knowledge base spostata nel Cestino",
-        "deletedPermanently": "Pagina della knowledge base eliminata definitivamente",
-        "restored": "Pagina della knowledge base ripristinata",
+        "deleted": "Pagina della base di conoscenza spostata nel Cestino",
+        "deletedPermanently": "Pagina della base di conoscenza eliminata definitivamente",
+        "restored": "Pagina della base di conoscenza ripristinata",
         "updated": "Pagina della base di conoscenza aggiornata"
       }
     },
@@ -3769,7 +3769,7 @@
       "createContact": "Crea «{query}»",
       "draftAttachmentsUnsupported": "Rimuovi gli allegati prima di salvare questa bozza.",
       "draftChangedNotice": "Questa bozza è cambiata dopo che l’hai aperta. Il tuo testo è ancora qui: carica la versione più recente o invia la tua.",
-      "draftDiscardFailed": "Impossibile scartare la bozza",
+      "draftDiscardFailed": "Impossibile eliminare la bozza",
       "draftEdit": "Modifica",
       "draftSaved": "Bozza salvata. La trovi nella posta in arrivo.",
       "draftSendNow": "Invia la bozza",
@@ -3808,7 +3808,7 @@
       "attachments": "{count, plural, one {# allegato} other {# allegati}}",
       "discard": "Elimina bozza",
       "doneBody": "Inviate: {sent}. Tenute per dopo: {kept}.",
-      "doneTitle": "Tutte le bozze controllate",
+      "doneTitle": "Tutte le bozze riviste",
       "draftBadge": "Bozza",
       "earlier": "In precedenza in questa conversazione",
       "editLabel": "Testo della bozza",
@@ -3820,9 +3820,9 @@
       "loadFailed": "Non è stato possibile caricare le bozze.",
       "newConversation": "Nuova conversazione",
       "progress": "{count, plural, one {# bozza rimasta} other {# bozze rimaste}}",
-      "queue": "Bozze in attesa di controllo",
+      "queue": "Bozze in attesa di revisione",
       "send": "Invia",
-      "title": "Controlla le bozze"
+      "title": "Rivedi le bozze"
     },
     "edited": "(modificato)",
     "emailActions": "Azioni dell’e-mail",
@@ -4054,7 +4054,7 @@
       "eyebrow": "Il passaggio",
       "importDescription": "Esporta contatti e trattative dal tuo CRM attuale in Excel o CSV e usa Aggiungi da file, una lista alla volta.",
       "importTitle": "Importa il tuo foglio di calcolo",
-      "mateDescription": "In Customermates Cloud, chiedi bozze a Mate. Scrive la risposta e il passo successivo: tu controlli e invii. Anche il tuo agente IA può preparare bozze tramite MCP.",
+      "mateDescription": "In Customermates Cloud, chiedi bozze a Mate. Scrive la risposta e il passo successivo: tu rivedi e invii. Anche il tuo agente IA può preparare bozze tramite MCP.",
       "mateTitle": "Lascia che Mate scriva",
       "title": "Come cambiare."
     }
@@ -4213,7 +4213,7 @@
     "public": {
       "agenciesAndVas": "Agenzie e assistenti virtuali",
       "agenticCrm": "CRM agentico",
-      "aiAgents": "Agenti AI",
+      "aiAgents": "Agenti IA",
       "allFeatures": "Tutte le funzionalità",
       "allIntegrations": "Tutte le integrazioni",
       "allTeams": "Tutti i team",
@@ -4392,40 +4392,40 @@
   "OnboardingPlaybooks": {
     "agencies": {
       "description": "Brief, pitch e contratti continuativi con più persone dal lato del cliente.",
-      "followUps": "Brief e pitch si raffreddano in fretta. Ogni conversazione aperta ha un responsabile, un prossimo passo e una data.\n\n## Passi\n1. Rispondere a un nuovo brief o a una richiesta entro 1 giorno lavorativo.\n2. Dopo un incontro, inviare lo stesso giorno un riepilogo con decisioni, domande aperte e prossimo passo.\n3. Dopo aver inviato una proposta, sollecitare dopo 3 giorni lavorativi e offrire di esaminarla insieme.\n4. Senza risposta, scrivere di nuovo dopo 7 giorni lavorativi con un contributo utile, per esempio un calendario o un esempio di lavoro simile.\n5. Dopo un terzo messaggio senza risposta, chiedere se mettere in pausa l’argomento e annotare un prossimo passo tra 30 giorni.\n6. Quando un pitch è perso, ringraziare, chiedere il motivo e annotarlo sulla conversazione.",
+      "followUps": "Brief e pitch si raffreddano in fretta. Ogni conversazione aperta ha un responsabile, un prossimo passo e una data.\n\n## Passi\n1. Rispondere a un nuovo brief o a una richiesta entro 1 giorno lavorativo.\n2. Dopo un incontro, inviare lo stesso giorno un riepilogo con decisioni, domande aperte e prossimo passo.\n3. Dopo aver inviato una proposta, farsi sentire dopo 3 giorni lavorativi e offrire di esaminarla insieme.\n4. Senza risposta, scrivere di nuovo dopo 7 giorni lavorativi con un contributo utile, per esempio un calendario o un esempio di lavoro simile.\n5. Dopo un terzo messaggio senza risposta, chiedere se mettere in pausa l’argomento e annotare un prossimo passo tra 30 giorni.\n6. Quando un pitch è perso, ringraziare, chiedere il motivo e annotarlo sulla conversazione.",
       "label": "Agenzie",
-      "salesPlaybook": "## Come vinciamo i progetti\nI nuovi progetti arrivano da brief, segnalazioni e clienti esistenti che vogliono di più. I clienti scelgono un team di cui si fidano per consegnare in tempo.\n\n## Rispondere a un brief o a una richiesta\n1. Confermare la ricezione e dire quando avranno nostre notizie.\n2. Chiedere ciò che serve per definire il progetto: obiettivo, scadenza, fascia di budget, chi approva e come si misura il successo.\n3. Proporre una breve call per esaminare il brief, con due fasce orarie precise.\n4. Non indicare un prezzo fisso prima che il perimetro sia chiaro. Se richiesto, dare una forchetta e le ipotesi alla base.\n\n## Dopo un pitch o una proposta\n- Inviare la proposta a ogni decisore noto, con un breve riepilogo e il prossimo passo.\n- Se possibile, concordare una data di decisione durante l’incontro.\n- Quando il cliente non risponde più, seguire le regole per i solleciti.\n\n## Clienti esistenti\n- Rispondere a una richiesta di modifica confermando cosa cambia in perimetro, tempi e costi prima di iniziare.\n- Non promettere mai una data di consegna che il responsabile del progetto non ha confermato.",
+      "salesPlaybook": "## Come vinciamo i progetti\nI nuovi progetti arrivano da brief, segnalazioni e clienti esistenti che vogliono di più. I clienti scelgono un team di cui si fidano per consegnare in tempo.\n\n## Rispondere a un brief o a una richiesta\n1. Confermare la ricezione e dire quando avranno nostre notizie.\n2. Chiedere ciò che serve per definire il progetto: obiettivo, scadenza, fascia di budget, chi approva e come si misura il successo.\n3. Proporre una breve call per esaminare il brief, con due fasce orarie precise.\n4. Non indicare un prezzo fisso prima che il perimetro sia chiaro. Se richiesto, dare una forchetta e le ipotesi alla base.\n\n## Dopo un pitch o una proposta\n- Inviare la proposta a ogni decisore noto, con un breve riepilogo e il prossimo passo.\n- Se possibile, concordare una data di decisione durante l’incontro.\n- Quando il cliente non risponde più, seguire le regole di follow-up.\n\n## Clienti esistenti\n- Rispondere a una richiesta di modifica confermando cosa cambia in perimetro, tempi e costi prima di iniziare.\n- Non promettere mai una data di consegna che il responsabile del progetto non ha confermato.",
       "toneOfVoice": "## Come suoniamo\nCordiali, sicuri e organizzati. Scriviamo come un team: noi, non io.\n\n## Regole\n- Iniziare da ciò che il cliente deve sapere o decidere.\n- Usare elenchi puntati per perimetro, date e domande aperte.\n- Tenere i messaggi LinkedIn in poche righe e spostare i dettagli su e-mail o call.\n- Dare del lei ai nuovi contatti e poi adattarsi al cliente.\n- Niente gergo che il cliente non abbia usato per primo, niente emoji in un primo messaggio.\n- Chiudere ogni messaggio con un prossimo passo chiaro."
     },
     "consultants": {
       "description": "Primi colloqui, proposte e incarichi che nascono dalle relazioni.",
-      "followUps": "I solleciti fanno avanzare le conversazioni senza mettere pressione. Ogni conversazione aperta ha un prossimo passo e una data.\n\n## Passi\n1. Rispondere a ogni nuovo messaggio di un cliente o potenziale cliente entro 1 giorno lavorativo, anche solo per dire quando arriverà la risposta completa.\n2. Dopo un primo colloquio, inviare lo stesso giorno un riepilogo con il prossimo passo concordato.\n3. Dopo aver inviato una proposta, sollecitare dopo 3 giorni lavorativi con una breve domanda, per esempio se il perimetro va bene.\n4. Se ancora non c’è risposta, scrivere un’ultima volta dopo 7 giorni lavorativi e offrire di adattare perimetro o tempi.\n5. Dopo un terzo messaggio senza risposta, fermarsi e annotare un prossimo passo tra 30 giorni, salvo che il cliente abbia indicato un’altra data.\n6. Quando un cliente dice di no, ringraziarlo, chiedere cosa ha fatto la differenza e chiudere la conversazione.",
+      "followUps": "I follow-up fanno avanzare le conversazioni senza mettere pressione. Ogni conversazione aperta ha un prossimo passo e una data.\n\n## Passi\n1. Rispondere a ogni nuovo messaggio di un cliente o potenziale cliente entro 1 giorno lavorativo, anche solo per dire quando arriverà la risposta completa.\n2. Dopo un primo colloquio, inviare lo stesso giorno un riepilogo con il prossimo passo concordato.\n3. Dopo aver inviato una proposta, farsi sentire dopo 3 giorni lavorativi con una breve domanda, per esempio se il perimetro va bene.\n4. Se ancora non c’è risposta, scrivere un’ultima volta dopo 7 giorni lavorativi e offrire di adattare perimetro o tempi.\n5. Dopo un terzo messaggio senza risposta, fermarsi e annotare un prossimo passo tra 30 giorni, salvo che il cliente abbia indicato un’altra data.\n6. Quando un cliente dice di no, ringraziarlo, chiedere cosa ha fatto la differenza e chiudere la conversazione.",
       "label": "Consulenti",
-      "salesPlaybook": "## Come vinciamo gli incarichi\nLa maggior parte degli incarichi arriva da segnalazioni e da persone che ci conoscono già. Una prima conversazione riguarda il problema del cliente, non i nostri servizi.\n\n## Rispondere a una richiesta\n1. Ringraziare e riassumere il problema con le parole del cliente in una frase.\n2. Fare le domande che servono per definire l’incarico: obiettivo, tempi e chi decide.\n3. Offrire una breve call con due fasce orarie precise invece di inviare subito un prezzo.\n4. Se chiedono una cifra indicativa, dare una forchetta e dire da cosa dipende. Usare solo tariffe confermate dal titolare.\n\n## Dopo una proposta\n- Inviare la proposta con un riepilogo di un paragrafo dell’opzione consigliata.\n- Indicare il prossimo passo e la data in cui ci faremo sentire.\n- Quando il cliente non risponde più, seguire le regole per i solleciti.\n\n## Cosa non facciamo mai\n- Promettere risultati, date o prezzi che il titolare non ha confermato.\n- Parlare del lavoro di un cliente con un altro cliente.",
+      "salesPlaybook": "## Come vinciamo gli incarichi\nLa maggior parte degli incarichi arriva da segnalazioni e da persone che ci conoscono già. Una prima conversazione riguarda il problema del cliente, non i nostri servizi.\n\n## Rispondere a una richiesta\n1. Ringraziare e riassumere il problema con le parole del cliente in una frase.\n2. Fare le domande che servono per definire l’incarico: obiettivo, tempi e chi decide.\n3. Offrire una breve call con due fasce orarie precise invece di inviare subito un prezzo.\n4. Se chiedono una cifra indicativa, dare una forchetta e dire da cosa dipende. Usare solo tariffe confermate dal titolare.\n\n## Dopo una proposta\n- Inviare la proposta con un riepilogo di un paragrafo dell’opzione consigliata.\n- Indicare il prossimo passo e la data in cui ci faremo sentire.\n- Quando il cliente non risponde più, seguire le regole di follow-up.\n\n## Cosa non facciamo mai\n- Promettere risultati, date o prezzi che il titolare non ha confermato.\n- Parlare del lavoro di un cliente con un altro cliente.",
       "toneOfVoice": "## Come suoniamo\nCalmi, chiari e concreti, come un consulente di fiducia: paragrafi brevi, parole semplici, niente parole di moda.\n\n## Regole\n- Iniziare con il nome della persona e arrivare al punto nella prima frase.\n- Fare una sola domanda per messaggio quando possibile, così rispondere è facile.\n- Usare le parole del cliente per descrivere il suo problema.\n- Dare del lei finché il cliente non passa al tu.\n- Firmare con il nome di battesimo, senza firme lunghe nei messaggi LinkedIn.\n- Niente punti esclamativi in un primo messaggio, niente emoji a meno che il cliente non le usi."
     },
-    "followUpsWhenToUse": "Quando una conversazione con un cliente richiede una risposta o un sollecito, o una proposta o un preventivo aspetta un riscontro.",
+    "followUpsWhenToUse": "Quando una conversazione con un cliente richiede una risposta o un follow-up, o una proposta o un preventivo aspetta un riscontro.",
     "freelancers": {
       "description": "Richieste di progetto, preventivi e clienti che segui da solo.",
-      "followUps": "Un sollecito mancato spesso è un progetto perso. Ogni richiesta aperta ha un prossimo passo e una data.\n\n## Passi\n1. Rispondere a una nuova richiesta entro 1 giorno lavorativo, anche solo per dire quando arriverà il preventivo.\n2. Inviare il preventivo entro il termine promesso.\n3. Sollecitare 3 giorni lavorativi dopo il preventivo con una breve domanda.\n4. Scrivere un’ultima volta dopo 7 giorni lavorativi offrendo una call o un primo passo più piccolo.\n5. Dopo un terzo messaggio senza risposta, fermarsi e annotare un prossimo passo tra 30 giorni.\n6. A fine progetto, chiedere un feedback e fissare un momento per risentirsi per lavori futuri.",
+      "followUps": "Un follow-up mancato spesso è un progetto perso. Ogni richiesta aperta ha un prossimo passo e una data.\n\n## Passi\n1. Rispondere a una nuova richiesta entro 1 giorno lavorativo, anche solo per dire quando arriverà il preventivo.\n2. Inviare il preventivo entro il termine promesso.\n3. Farsi sentire 3 giorni lavorativi dopo il preventivo con una breve domanda.\n4. Scrivere un’ultima volta dopo 7 giorni lavorativi offrendo una call o un primo passo più piccolo.\n5. Dopo un terzo messaggio senza risposta, fermarsi e annotare un prossimo passo tra 30 giorni.\n6. A fine progetto, chiedere un feedback e fissare un momento per risentirsi per lavori futuri.",
       "label": "Freelance",
-      "salesPlaybook": "## Come trovo i progetti\nI progetti arrivano da segnalazioni, ex clienti, piattaforme e LinkedIn. I clienti vogliono sapere in fretta se posso fare il lavoro, quando e più o meno a che prezzo.\n\n## Rispondere a una richiesta di progetto\n1. Rispondere presto e in modo personale, riprendendo un dettaglio del loro messaggio.\n2. Chiedere ciò che mi serve per un preventivo: perimetro, scadenza, fascia di budget e modalità di collaborazione.\n3. Dire quando sono disponibile e proporre una breve call se il perimetro non è chiaro.\n4. Inviare un preventivo solo per un perimetro chiaro. Per una domanda indicativa, dare la mia tariffa giornaliera o una forchetta e dire da cosa dipende, usando solo tariffe che ho confermato.\n\n## Dopo un preventivo\n- Ripetere cosa è incluso e cosa no.\n- Indicare il prossimo passo: una call, una firma o una data di inizio.\n- Quando il cliente non risponde più, seguire le regole per i solleciti.\n\n## Limiti\n- Niente lavoro non pagato oltre una breve call.\n- Nessun impegno sulle date prima che il progetto sia confermato.",
+      "salesPlaybook": "## Come trovo i progetti\nI progetti arrivano da segnalazioni, ex clienti, piattaforme e LinkedIn. I clienti vogliono sapere in fretta se posso fare il lavoro, quando e più o meno a che prezzo.\n\n## Rispondere a una richiesta di progetto\n1. Rispondere presto e in modo personale, riprendendo un dettaglio del loro messaggio.\n2. Chiedere ciò che mi serve per un preventivo: perimetro, scadenza, fascia di budget e modalità di collaborazione.\n3. Dire quando sono disponibile e proporre una breve call se il perimetro non è chiaro.\n4. Inviare un preventivo solo per un perimetro chiaro. Per una domanda indicativa, dare la mia tariffa giornaliera o una forchetta e dire da cosa dipende, usando solo tariffe che ho confermato.\n\n## Dopo un preventivo\n- Ripetere cosa è incluso e cosa no.\n- Indicare il prossimo passo: una call, una firma o una data di inizio.\n- Quando il cliente non risponde più, seguire le regole di follow-up.\n\n## Limiti\n- Niente lavoro non pagato oltre una breve call.\n- Nessun impegno sulle date prima che il progetto sia confermato.",
       "toneOfVoice": "## Come suono\nPersonale, diretto e affidabile. Scrivo come me stesso, in prima persona.\n\n## Regole\n- Messaggi brevi, un argomento ciascuno.\n- Dare del lei finché il cliente non passa al tu, poi fare lo stesso.\n- Essere concreti su disponibilità, prezzo e prossimi passi.\n- Cordiale, ma senza paragrafi di chiacchiere prima del punto.\n- Niente emoji in un primo messaggio; dopo, adattarsi al cliente."
     },
     "guide": {
       "intro": "Questo spazio di lavoro è partito dal playbook {playbook}. Mate legge queste pagine prima di scrivere una bozza di risposta o proporre un prossimo passo. Modificale finché non suonano come te: i tuoi servizi, i tuoi prezzi e il tuo modo di scrivere."
     },
     "pages": {
-      "followUps": "Regole per i solleciti",
+      "followUps": "Regole di follow-up",
       "guide": "Guida operativa",
       "salesPlaybook": "Playbook di vendita",
       "toneOfVoice": "Tono di voce"
     },
     "smb": {
       "description": "Richieste dei clienti, preventivi e clienti abituali via e-mail e chat.",
-      "followUps": "Una risposta rapida spesso decide chi ottiene l’ordine. Ogni richiesta aperta ha un prossimo passo e una data.\n\n## Passi\n1. Rispondere a ogni richiesta entro 1 giorno lavorativo.\n2. Inviare un preventivo entro 2 giorni lavorativi, o dire quando arriverà.\n3. Sollecitare 3 giorni lavorativi dopo l’invio di un preventivo e chiedere se qualcosa non è chiaro.\n4. Prima che un preventivo scada, scrivere ancora una volta indicando fino a quando è valido.\n5. Se ancora non c’è risposta, chiudere la richiesta e annotare il motivo.\n6. A ordine concluso, ringraziare il cliente e chiedere se ci consiglierebbe.",
+      "followUps": "Una risposta rapida spesso decide chi ottiene l’ordine. Ogni richiesta aperta ha un prossimo passo e una data.\n\n## Passi\n1. Rispondere a ogni richiesta entro 1 giorno lavorativo.\n2. Inviare un preventivo entro 2 giorni lavorativi, o dire quando arriverà.\n3. Farsi sentire 3 giorni lavorativi dopo l’invio di un preventivo e chiedere se qualcosa non è chiaro.\n4. Prima che un preventivo scada, scrivere ancora una volta indicando fino a quando è valido.\n5. Se ancora non c’è risposta, chiudere la richiesta e annotare il motivo.\n6. A ordine concluso, ringraziare il cliente e chiedere se ci consiglierebbe.",
       "label": "Piccole imprese",
-      "salesPlaybook": "## Come troviamo clienti\nI clienti ci trovano tramite il nostro sito, il passaparola e i messaggi. Si aspettano una risposta rapida e chiara e un preventivo onesto.\n\n## Rispondere a una richiesta o a una richiesta di preventivo\n1. Ringraziare e rispondere prima alla domanda posta.\n2. Chiedere solo ciò che serve per il preventivo: cosa, quanto, dove ed entro quando.\n3. Inviare il preventivo con cosa è incluso, il prezzo del nostro listino e la sua validità.\n4. Se non possiamo aiutare, dirlo con gentilezza e, se possibile, indicare chi può farlo.\n\n## Dopo un preventivo\n- Offrirsi di rispondere alle domande per telefono o per messaggio.\n- Indicare il prossimo passo, per esempio confermare l’ordine o prenotare una data.\n- Quando il cliente non risponde più, seguire le regole per i solleciti.\n\n## Cosa non facciamo mai\n- Indicare prezzi che non sono nel nostro listino o non confermati dal titolare.\n- Promettere date di consegna che non abbiamo verificato.",
+      "salesPlaybook": "## Come troviamo clienti\nI clienti ci trovano tramite il nostro sito, il passaparola e i messaggi. Si aspettano una risposta rapida e chiara e un preventivo onesto.\n\n## Rispondere a una richiesta o a una richiesta di preventivo\n1. Ringraziare e rispondere prima alla domanda posta.\n2. Chiedere solo ciò che serve per il preventivo: cosa, quanto, dove ed entro quando.\n3. Inviare il preventivo con cosa è incluso, il prezzo del nostro listino e la sua validità.\n4. Se non possiamo aiutare, dirlo con gentilezza e, se possibile, indicare chi può farlo.\n\n## Dopo un preventivo\n- Offrirsi di rispondere alle domande per telefono o per messaggio.\n- Indicare il prossimo passo, per esempio confermare l’ordine o prenotare una data.\n- Quando il cliente non risponde più, seguire le regole di follow-up.\n\n## Cosa non facciamo mai\n- Indicare prezzi che non sono nel nostro listino o non confermati dal titolare.\n- Promettere date di consegna che non abbiamo verificato.",
       "toneOfVoice": "## Come suoniamo\nCordiali, disponibili e alla mano. Scriviamo come parliamo con i clienti di persona.\n\n## Regole\n- Salutare per nome e rispondere nella prima frase.\n- Parole semplici e una breve spiegazione per ciò che è tecnico.\n- Paragrafi brevi, con elenchi per prezzi, date e opzioni.\n- Dare del lei, a meno che il cliente non scriva in modo informale.\n- Ringraziare per l’ordine, e per la pazienza quando qualcosa richiede più tempo.\n- Emoji solo nelle app di chat, e solo se il cliente le usa."
     }
   },
@@ -4478,7 +4478,7 @@
         "workspaceNote": "Una sola connessione copre tutti i tuoi spazi di lavoro: {client} sceglie lo spazio di lavoro per ogni richiesta e può crearne uno nuovo quando glielo chiedi."
       },
       "createKey": "Crea una chiave API",
-      "createKeyIntro": "Genera una chiave API per questo agente. La chiave viene mostrata una sola volta ed è inserita nello snippet di installazione qui sotto.",
+      "createKeyIntro": "Genera una chiave API per questo agente. La chiave viene mostrata una sola volta ed è inserita nel frammento di installazione qui sotto.",
       "errors": {
         "createFailed": "Impossibile creare la chiave API. Riprova."
       },
@@ -4695,7 +4695,7 @@
   "OperatorAudit": {
     "emptyBody": "Modifica la ricerca o i filtri per ampliare il registro.",
     "emptyTitle": "Nessun evento corrisponde a questi filtri",
-    "navigation": "Registro di audit",
+    "navigation": "Registro attività",
     "values": {
       "action": {
         "adConversionExportRead": "Conversioni pubblicitarie esportate",
@@ -5102,7 +5102,7 @@
     "title": "Utilizzo del piano Free"
   },
   "ProductFilm": {
-    "caption": "Ogni conversazione con i clienti da e-mail, LinkedIn e WhatsApp in un unico posto. Mate configura il tuo spazio di lavoro e prepara il follow-up, tu lo controlli e lo invii. Funziona con Claude, ChatGPT o qualsiasi agente che parla MCP.",
+    "caption": "Ogni conversazione con i clienti da e-mail, LinkedIn e WhatsApp in un unico posto. Mate configura il tuo spazio di lavoro e prepara il follow-up, tu lo rivedi e lo invii. Funziona con Claude, ChatGPT o qualsiasi agente che parla MCP.",
     "play": "Riproduci il video",
     "title": "Video del prodotto Customermates"
   },
@@ -5220,7 +5220,7 @@
       "personOff": "Disattivato · le risposte non vengono collegate a una persona",
       "personRelationship": "Relazione",
       "personSummary": "Trova o crea la persona in {list} tramite e-mail",
-      "personUnavailable": "Per collegare gli invii a una persona servono una lista con dati di contatto e una relazione con questa lista.",
+      "personUnavailable": "Per collegare gli invii a una persona servono una lista con recapiti e una relazione con questa lista.",
       "previewHint": "Ecco come i visitatori vedono la pagina.",
       "privacyUrl": "Link alla tua informativa sulla privacy",
       "publish": "Pubblica",
@@ -5451,7 +5451,7 @@
       "city": "Città",
       "country": "Paese",
       "line2": "Riga indirizzo 2",
-      "postalCode": "CAP",
+      "postalCode": "Codice postale",
       "region": "Stato o regione",
       "street": "Via e numero civico"
     },
@@ -5463,7 +5463,7 @@
     "addressSearch": {
       "empty": "Nessun indirizzo corrispondente trovato.",
       "hint": "Digita almeno {count} caratteri per cercare.",
-      "placeholder": "Via e numero civico, CAP o città",
+      "placeholder": "Via e numero civico, codice postale o città",
       "trigger": "Cerca indirizzo"
     },
     "addressUnverified": "Non verificato",
@@ -5485,7 +5485,7 @@
     "calculatedValuePlain": "Valore calcolato",
     "calculationError": "Calcolo non disponibile",
     "calculationFlow": {
-      "addStep": "Aggiungi passo",
+      "addStep": "Aggiungi passaggio",
       "aggregates": {
         "average": "Media",
         "count": "Numero",
@@ -5547,7 +5547,7 @@
       "pickValue": "Scegli un valore",
       "private": "Privato",
       "removeInputNamed": "Rimuovi {input}",
-      "removeStep": "Rimuovi passo",
+      "removeStep": "Rimuovi passaggio",
       "sentence": {
         "average": "{field} è la media di {value} di tutti i {list} collegati.",
         "count": "{field} conta i {list} collegati.",
@@ -5566,8 +5566,8 @@
       "shown": "Visibile a tutti",
       "showToEveryone": "Mostra a chiunque possa vedere il record ({list})",
       "showToEveryoneHelp": "Vedranno questo valore anche se non possono aprire il record collegato ({list}).",
-      "step": "Passo {number}",
-      "stepChip": "Passo",
+      "step": "Passaggio {number}",
+      "stepChip": "Passaggio",
       "symbols": {
         "and": "E",
         "coalesce": "ALTRIMENTI",
@@ -5712,7 +5712,7 @@
     },
     "deletionAccepted": "Eliminazione accettata.",
     "deletionCalculations": "Calcoli che potrebbero essere interessati: {fields}.",
-    "deletionLinks": "Collegamenti eliminati: {count}.",
+    "deletionLinks": "Collegamenti rimossi: {count}.",
     "deletionRecords": "Verranno eliminati: {records}.",
     "deletionRestrictedLinks": "Il numero di collegamenti è nascosto perché alcuni record collegati hanno un accesso limitato.",
     "dependencyHelp": "Risolvi le dipendenze interessate prima di applicare questa modifica.",
@@ -6214,7 +6214,7 @@
   "ResetPassword": {
     "cta": "Reimposta la password",
     "fallback": "Se il pulsante qui sopra non funziona, copia e incolla questo link nel tuo browser: ",
-    "intro": "Clicca sul pulsante qui sotto per scegliere una nuova password.",
+    "intro": "Fai clic sul pulsante qui sotto per scegliere una nuova password.",
     "securityNotice": "Se non hai richiesto la reimpostazione della password, puoi tranquillamente ignorare ed eliminare questo messaggio.",
     "subject": "Reimposta la tua password"
   },
@@ -6481,7 +6481,7 @@
   },
   "ScheduleMeeting": {
     "action": "Pianifica riunione",
-    "attendeesPlaceholder": "Aggiungi un indirizzo e-mail e premi Enter",
+    "attendeesPlaceholder": "Aggiungi un indirizzo e-mail e premi Invio",
     "blocked": {
       "needsReconnect": "Il tuo account Google o Microsoft deve essere ricollegato in Impostazioni › Connessioni prima di poter creare riunioni.",
       "noCalendar": "Collega un calendario Google o Microsoft in Impostazioni › Connessioni per pianificare riunioni."
@@ -6817,7 +6817,7 @@
       "pick": "Scegli un modello"
     },
     "hubTitle": "Incolla un modello. Il tuo agente IA costruisce il CRM.",
-    "knowledgeLead": "Scalette per la tua Knowledge Base, riempite con i tuoi dati. Sono punti di partenza, non regole definitive.",
+    "knowledgeLead": "Scalette per la tua base di conoscenza, riempite con i tuoi dati. Sono punti di partenza, non regole definitive.",
     "knowledgeTitle": "Pagine di conoscenza create",
     "limitsLead": "Conosci i limiti prima di iniziare.",
     "limitsTitle": "Cosa non fa",
@@ -6948,7 +6948,7 @@
       "routine": "Automazione pianificata",
       "view": "Vista",
       "widget": "Widget",
-      "wikiPage": "Pagina della knowledge base"
+      "wikiPage": "Pagina della base di conoscenza"
     },
     "movedToTrash": "Spostato nel Cestino",
     "movesToTrash": "Viene spostato nel Cestino, dove puoi ripristinarlo per 30 giorni.",
@@ -7170,7 +7170,7 @@
     "copyLink": "Copia link della pagina",
     "delete": "Elimina pagina",
     "document": "Documento",
-    "emptyBody": "Fornisci a Mate e agli strumenti di IA connessi le conoscenze, i processi e le indicazioni di cui hanno bisogno.",
+    "emptyBody": "Fornisci a Mate e agli strumenti di IA collegati le conoscenze, i processi e le indicazioni di cui hanno bisogno.",
     "emptyBodyReadOnly": "Non è stata ancora creata alcuna pagina della base di conoscenza.",
     "emptyTitle": "La base di conoscenza del tuo spazio di lavoro è vuota",
     "graph": {
@@ -7194,7 +7194,7 @@
       "noMatches": "Nessuna pagina corrisponde al filtro.",
       "pin": "Fissa sulla mappa",
       "search": "Trova una pagina",
-      "syncing": "I link sono ancora in lettura. Ricarica la pagina per vederli tutti.",
+      "syncing": "I collegamenti sono ancora in lettura. Ricarica la pagina per vederli tutti.",
       "truncated": "Sono mostrate le prime {count} pagine. Cerca e premi Invio per aprire qualsiasi altra pagina.",
       "unpin": "Togli il blocco"
     },
@@ -7308,7 +7308,7 @@
       "title": "Avanzamento dell’importazione del sito",
       "writing": "In scrittura",
       "writingCount": "Scrittura delle pagine · {created}/{total}",
-      "writingStep": "Scrittura delle pagine della knowledge base"
+      "writingStep": "Scrittura delle pagine della base di conoscenza"
     },
     "generated": {
       "address": {
@@ -7333,7 +7333,7 @@
         "procedures": "Procedure",
         "related": "Vedi anche"
       },
-      "pagesHeading": "Pagine della knowledge base",
+      "pagesHeading": "Pagine della base di conoscenza",
       "roles": {
         "company_overview": "Panoramica aziendale",
         "customers_and_use_cases": "Clienti e casi d’uso",
@@ -7514,7 +7514,7 @@
       "phases": {
         "dashboard": "Dashboard",
         "dataModel": "Liste e campi",
-        "knowledgeBase": "Knowledge base",
+        "knowledgeBase": "Base di conoscenza",
         "records": "Record",
         "views": "Viste delle liste"
       },
