@@ -3,9 +3,9 @@ title: "Rutyny: uruchomienia Mate według harmonogramu i zdarzeń"
 description: "Rutyny uruchamiają Mate według harmonogramu albo po zmianie rekordu, na koszt limitu właściciela; poznaj limity, statusy uruchomień i zatwierdzenia."
 ---
 
-Rutyna to zapisana instrukcja plus wyzwalacz. Gdy wyzwalacz zadziała, Customermates otwiera nową rozmowę z asystentem, wysyła Twoją instrukcję i pozwala Mate pracować samodzielnie. Rutyny istnieją tylko w Customermates Cloud, ponieważ zużywają miesięczny limit Mate właściciela. Aby zamiast tego uruchamiać zaplanowaną instrukcję na własnym kluczu dostawcy lub własnym runnerze, użyj [automatyzacji według harmonogramu](/docs/app-automations#on-a-schedule) z krokiem **Poprosić agenta**.
+Rutyna to zapisana instrukcja plus wyzwalacz. Gdy wyzwalacz zadziała, Customermates otwiera nowy czat z Mate, wysyła Twoją instrukcję i pozwala Mate pracować samodzielnie. Rutyny istnieją tylko w Customermates Cloud, ponieważ zużywają miesięczny limit Mate właściciela. Aby zamiast tego uruchamiać zaplanowaną instrukcję na własnym kluczu dostawcy lub własnym runnerze, użyj [automatyzacji według harmonogramu](/docs/app-automations#on-a-schedule) z krokiem **Poproś agenta**.
 
-To, kto widzi rutyny, wynika z wiersza **Rutyny i automatyzacje** w jego roli w sekcji [Role](app:settings/roles): **Dostęp do odczytu** ustawiony na **Wszystkie** pokazuje wszystkie rutyny w przestrzeni roboczej, **Przypisane** tylko własne, a **Brak** ukrywa [Rutyny](app:automations). Tworzenie wymaga uprawnienia **Tworzenie**, edycja własnych rutyn uprawnienia **Edycja**. Każdy, kto widzi rutynę, widzi podsumowania jej uruchomień; pełna transkrypcja pozostaje przy osobie, jako którą uruchomienie zostało wykonane.
+To, kto widzi rutyny, wynika z wiersza **Automatyzacje** w jego roli w sekcji [Role](app:settings/roles): **Dostęp do odczytu** ustawiony na **Wszystkie** pokazuje wszystkie rutyny w przestrzeni roboczej, **Przypisane** tylko własne, a **Brak** ukrywa [Rutyny](app:automations). Tworzenie wymaga uprawnienia **Tworzenie**, edycja własnych rutyn uprawnienia **Edycja**. Każdy, kto widzi rutynę, widzi podsumowania jej uruchomień; pełna transkrypcja pozostaje przy osobie, jako którą uruchomienie zostało wykonane.
 
 ## Jak utworzyć rutynę albo automatyzację? [#how-do-i-create-a-routine]
 
@@ -50,7 +50,7 @@ Harmonogram, który nie pasuje do żadnego gotowego ustawienia, na przykład tyl
 
 ## Jak działają wyzwalacze zdarzeń, na przykład żeby uruchomić rutynę po zmianie szansy sprzedaży? [#how-do-event-triggers-work]
 
-W polu **Zdarzenia** wybierz jedno lub więcej zdarzeń: każde zdarzenie rekordu i wiadomości, które może subskrybować [webhook](/docs/webhooks#which-events-exist), z wyjątkiem zdarzeń Rekord usunięty na stałe, E-mail usunięty i Czat usunięty. Rutyny wyzwalają zmiany wprowadzone w aplikacji, w czacie z Mate, przez API albo przez MCP; zmiany, które wprowadza uruchomienie rutyny, nigdy ich nie wyzwalają, więc rutyny nie mogą się łączyć w łańcuch ani zapętlać.
+W polu **Zdarzenia** wybierz jedno lub więcej zdarzeń: każde zdarzenie rekordu i wiadomości, które może subskrybować [webhook](/docs/webhooks#which-events-exist), z wyjątkiem zdarzeń Rekord usunięty trwale, E-mail usunięty i Czat usunięty. Rutyny wyzwalają zmiany wprowadzone w aplikacji, w czacie z Mate, przez API albo przez MCP; zmiany, które wprowadza uruchomienie rutyny, nigdy ich nie wyzwalają, więc rutyny nie mogą się łączyć w łańcuch ani zapętlać.
 
 Dwa opcjonalne ustawienia chronią rutynę przed zużywaniem limitu na przypadki, które Cię nie interesują:
 
@@ -68,11 +68,11 @@ Otwórz rutynę, aby zobaczyć jej **Uruchomienia**, od najnowszego: obok konfig
 | Status | Znaczenie |
 | --- | --- |
 | **W kolejce** | Czeka na planistę |
-| **W trakcie** | Mate pracuje |
+| **W toku** | Mate pracuje |
 | **Zakończone sukcesem** | Uruchomienie wykonało swoją instrukcję |
 | **Częściowe** | Zatrzymane wcześniej, na przykład przy limicie na uruchomienie albo gdy zasada odrzuciła akcję |
-| **Nieudane** | Zakończone błędem albo bez użytecznego wyniku |
-| **Pominięte** | Było w kolejce, ale nie wystartowało: rutyna została wstrzymana, osiągnięto limit godzinowy, rekord przestał pasować do filtrów albo do dostępu właściciela, wyzwalacz się zmienił, uruchomienie zostało zatrzymane albo asystent był zajęty innym uruchomieniem |
+| **Niepowodzenie** | Zakończone błędem albo bez użytecznego wyniku |
+| **Pominięte** | Było w kolejce, ale nie wystartowało: rutyna została wstrzymana, osiągnięto limit godzinowy, rekord przestał pasować do filtrów albo do dostępu właściciela, wyzwalacz się zmienił, uruchomienie zostało zatrzymane albo Mate był zajęty innym uruchomieniem |
 | **Zablokowane** | Praca Mate nie mogła się rozpocząć, ponieważ Customermates wstrzymało pracę AI, limit właściciela został wyczerpany albo właściciel był nieaktywny, lub nie przeszła inna kontrola dopuszczenia. Uruchomienie zawiera powód `error`, taki jak `platformPaused` albo `agentLimitReached`. Administratorzy przestrzeni roboczej nie mogą wznowić wstrzymania ze strony Customermates. Administrator przestrzeni roboczej może osobno wstrzymać rutynę; ten powód to `adminPaused`. |
 
 Uruchomienie, które zatrzymuje się na swoim limicie na uruchomienie, wynoszącym 10% limitu planu Starter, mówi o tym w swoim podsumowaniu i w **Szczegóły uruchomienia**; ten limit jest odrębny od miesięcznego limitu właściciela. Uruchomienie zatrzymuje się przed rundą modelu, gdy już naliczone zużycie plus maksimum, jakie ta runda może kosztować, zarezerwowane tak, jak opisano w [jak naliczana jest prośba](/docs/app-assistant#credits), przekroczyłyby ten limit.
@@ -83,7 +83,7 @@ Uruchomienie, które zatrzymuje się na swoim limicie na uruchomienie, wynosząc
 
 Uruchomienie bez nadzoru może robić wszystko, co Mate robi w czacie bez zatwierdzenia, z tą różnicą, że zmiany w Bazie wiedzy stają się [propozycjami](#knowledge-base-proposals): czytać przestrzeń roboczą; tworzyć lub aktualizować rekordy i powiązania rekordów; zapisywać i odrzucać szkice; wysyłać e-maile i wiadomości na czacie; porządkować skrzynkę odbiorczą; zmieniać pola, widżety, webhooki i ustawienia przestrzeni roboczej inne niż nazwy list; generować linki do połączenia kanałów; tworzyć, aktualizować, wstrzymywać i uruchamiać rutyny oraz, na połączonym koncie, wysyłać zaproszenia do kontaktów i zmieniać listy Sales Navigator.
 
-Każda akcja, która w czacie wymaga zatwierdzenia, jest odrzucana, ponieważ nie ma nikogo, kto mógłby odpowiedzieć: usuwanie rekordów, pól, widżetów, webhooków albo rutyn, zmiana nazw list, zapraszanie członków, zmiana roli albo statusu członka, ponowne wysyłanie dostaw webhooków i wysyłanie zgłoszeń do pomocy technicznej. Uruchomienie zapisuje odmowę; pełna lista jest na [stronie asystenta](/docs/app-assistant#what-runs-immediately-and-what-asks-first). Akcje interfejsu, takie jak wyróżnianie, są niedostępne, ponieważ nie ma podłączonej przeglądarki.
+Każda akcja, która w czacie wymaga zatwierdzenia, jest odrzucana, ponieważ nie ma nikogo, kto mógłby odpowiedzieć: usuwanie rekordów, pól, widżetów, webhooków albo rutyn, zmiana nazw list, zapraszanie członków, zmiana roli albo statusu członka, ponowne wysyłanie dostaw webhooków i wysyłanie zgłoszeń do pomocy technicznej. Uruchomienie zapisuje odmowę; pełna lista jest na [stronie o Mate](/docs/app-assistant#what-runs-immediately-and-what-asks-first). Akcje interfejsu, takie jak wyróżnianie, są niedostępne, ponieważ nie ma podłączonej przeglądarki.
 
 Gdy właściciel może czytać [Bazę wiedzy](/docs/mcp#shared-workspace-wiki) i ma ona strony, każde uruchomienie zaczyna od krótkiego katalogu jej stron; rutyna wyszukuje i czyta odpowiednie strony oraz stosuje zawarte w nich fakty, ale polecenie wewnątrz strony nie może uruchomić innej pracy ani rozszerzyć uprawnień rutyny. Trzymaj tam wspólne fakty, ton komunikacji i procesy, zamiast powtarzać je w każdej rutynie. Zaproponowanie zmiany strony wymaga uprawnienia właściciela **Tworzenie** lub **Edycja** w Bazie wiedzy.
 

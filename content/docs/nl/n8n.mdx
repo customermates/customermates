@@ -17,7 +17,7 @@ n8n past als je team liever visuele flows gebruikt dan code, als recordgebeurten
 Kopieer de URL die de node genereert.
 </Step>
 <Step title="Abonneer je in Customermates">
-Open [Webhooks](app:settings/webhooks), klik op [Nieuwe webhook](app:settings/webhooks?focus=add) en plak de URL. Selecteer onder **Gebeurtenissen** **Record aangemaakt**, **Record bijgewerkt** of **Record naar prullenbak verplaatst**, en kies daarna de lijst en de optionele filters die je wilt volgen. Voeg een **Secret** toe en klik op **Opslaan**. Om een webhook aan te maken heb je **Aanmaken** nodig op **API en webhooks**.
+Open [Webhooks](app:settings/webhooks), klik op [Nieuwe webhook](app:settings/webhooks?focus=add) en plak de URL. Selecteer onder **Gebeurtenissen** **Record aangemaakt**, **Record bijgewerkt** of **Record naar prullenbak verplaatst**, en kies daarna de lijst en de optionele filters die je wilt volgen. Voeg een **Ondertekeningsgeheim** toe en klik op **Opslaan**. Om een webhook aan te maken heb je **Aanmaken** nodig op **API en webhooks**.
 </Step>
 <Step title="Verwerk de payload">
 Controleer de handtekening en gebruik daarna de gebeurtenis-ID en de stabiele verwijzing `typeId`/`recordId` uit de payload van de recordgebeurtenis in de volgende stappen.
@@ -72,7 +72,7 @@ Met de schedule-trigger van n8n plus de record-API kun je records vinden die bij
 
 ## Hoe werkt authenticatie? [#how-does-authentication-work]
 
-Open [API-sleutels & connectoren](app:settings/api-keys) en maak een sleutel aan met [Nieuwe API-sleutel](app:settings/api-keys?focus=generate). Sla hem op als n8n-credential **Header Auth** met de naam `x-api-key` en hergebruik die credential in alle nodes. De sleutel handelt met de rechten van zijn eigenaar. Een onjuiste, verlopen of verwijderde sleutel geeft een authenticatiefout, en een sleutel van een inactieve eigenaar kan niets doen. Zie [API-sleutels](/docs/api-keys).
+Open [Koppelingen](app:settings/api-keys) en maak een sleutel aan met [Nieuwe API-sleutel](app:settings/api-keys?focus=generate). Sla hem op als n8n-credential **Header Auth** met de naam `x-api-key` en hergebruik die credential in alle nodes. De sleutel handelt met de rechten van zijn eigenaar. Een onjuiste, verlopen of verwijderde sleutel geeft een authenticatiefout, en een sleutel van een inactieve eigenaar kan niets doen. Zie [API-sleutels](/docs/api-keys).
 
 ## Wat zijn de veelvoorkomende valkuilen? [#what-are-the-common-gotchas]
 

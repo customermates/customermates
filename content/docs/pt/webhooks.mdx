@@ -19,7 +19,7 @@ Abra [Webhooks](app:settings/webhooks), clique em [Novo webhook](app:settings/we
 | **URL** | Obrigatório. Um endpoint HTTP ou HTTPS com um host válido e sem nome de usuário nem senha recebe um `POST` para cada evento assinado. Uma URL sem esquema é salva com `https://` na frente. Nomes de host e caminhos internacionais são salvos na forma ASCII da URL. Outros esquemas de URL, como `mailto:` e `tel:`, são recusados. |
 | **Descrição** | Opcional, até 500 caracteres. Aparece na lista. |
 | **Eventos** | Obrigatório. Um ou mais eventos do [catálogo](#which-events-exist). |
-| **Segredo** | Opcional, de 1 a 256 caracteres. Assina toda entrega (veja [Como verifico a assinatura?](#how-do-i-verify-the-signature)). |
+| **Segredo de assinatura** | Opcional, de 1 a 256 caracteres. Assina toda entrega (veja [Como verifico a assinatura?](#how-do-i-verify-the-signature)). |
 | **Cabeçalhos personalizados** | Opcional. Um `Nome: valor` por linha (veja [Cabeçalhos personalizados e modelos de corpo](#custom-headers-and-body-templates)). |
 | **Modelo do corpo** | Documento JSON opcional que substitui o envelope padrão. |
 | **Ativado** | Ligado por padrão. Um webhook desativado não recebe nada e mantém a configuração, então você pode pausá-lo sem excluí-lo. |
@@ -34,7 +34,7 @@ Pelo MCP, use `manage_webhooks` com `action: "create"`, mais `url`, `events[]` e
 
 ## Quais registros disparam um webhook, e o acesso de quem uma entrega usa? [#record-event-sources]
 
-Ao escolher um evento de registro, a caixa de diálogo mostra a origem dos registros: escolha a lista em **Registros de** (ou **Todos os tipos acessíveis**) e, se quiser, **Campos alterados**, **Buscar registros** e **Filtros de registros** sobre campos e relacionamentos. As entregas usam o acesso aos registros do **Proprietário do acesso aos registros**, por padrão o membro que cria o webhook; só um administrador pode escolher outro proprietário. Webhooks antigos migrados podem manter várias origens, mostradas como chips.
+Ao escolher um evento de registro, a caixa de diálogo mostra a origem dos registros: escolha a lista em **Registros de** (ou **Todas as listas acessíveis**) e, se quiser, **Campos alterados**, **Pesquisar registros** e **Filtros de registros** sobre campos e relacionamentos. As entregas usam o acesso aos registros do **Proprietário do acesso aos registros**, por padrão o membro que cria o webhook; só um administrador pode escolher outro proprietário. Webhooks antigos migrados podem manter várias origens, mostradas como chips.
 
 Pelo MCP, as assinaturas de registros em `manage_webhooks` também exigem `expectedSchemaRevision` de `get_record_model`. `recordTrigger` guarda uma consulta com IDs estáveis de tipo e de campo e `changedFieldIds` opcional; `null` seleciona todos os tipos acessíveis. `recordOwnerUserId` define, opcionalmente, o proprietário da entrega. Na atualização, omita essas configurações para mantê-las; alterar o gatilho ou o proprietário exige a revisão atual do esquema. Um webhook que acompanha várias listas usa `recordSources` em vez de `recordTrigger`: até 50 origens, cada uma com seu próprio `query`, `changedFieldIds` e `events`; os dois não podem ser combinados, e `null` limpa as origens. A API REST aceita as mesmas configurações.
 
@@ -67,12 +67,12 @@ O acesso vem da linha **API e webhooks** de uma função em [Funções](app:sett
 | Configuração da função em **API e webhooks** | O que os membros com essa função podem fazer |
 | --- | --- |
 | **Acesso de leitura** **Nenhum** (o padrão de uma função nova) | Os webhooks ficam ocultos; abrir a página diretamente leva ao Painel. |
-| **Acesso de leitura** **Todos**, sem nenhuma caixa marcada | Abrir Webhooks e as entregas, abrir cada webhook somente para leitura e abrir **Detalhes do evento** de cada entrega. Um **Segredo** salvo e cada valor de **Cabeçalhos personalizados** aparecem como `********`; os nomes dos cabeçalhos continuam visíveis. |
+| **Acesso de leitura** **Todos**, sem nenhuma caixa marcada | Abrir Webhooks e as entregas, abrir cada webhook somente para leitura e abrir **Detalhes do evento** de cada entrega. Um **Segredo de assinatura** salvo e cada valor de **Cabeçalhos personalizados** aparecem como `********`; os nomes dos cabeçalhos continuam visíveis. |
 | **Acesso de leitura** **Todos** mais **Criar** | Adicionar webhooks e reenviar entregas. |
-| **Acesso de leitura** **Todos** mais **Editar** | Editar webhooks e ver os valores salvos de **Segredo** e **Cabeçalhos personalizados**. |
+| **Acesso de leitura** **Todos** mais **Editar** | Editar webhooks e ver os valores salvos de **Segredo de assinatura** e **Cabeçalhos personalizados**. |
 | **Acesso de leitura** **Todos** mais **Excluir** | Excluir webhooks. |
 
-A mesma linha também controla [Chaves de API e conectores](app:settings/api-keys), então uma função que pode criar ou excluir as próprias chaves de API também pode criar ou excluir todos os webhooks do espaço de trabalho. A função **Administrador** pode fazer tudo. Os webhooks funcionam em todos os planos pagos do Cloud, durante o teste e na hospedagem própria, mas não no plano Free ([detalhes](#webhooks-on-the-free-plan)). As mesmas permissões valem para `manage_webhooks` pelo MCP e no Mate, onde excluir um webhook ou reenviar uma entrega pede antes a sua aprovação. Cada evento também exige acesso de leitura aos dados que envia: eventos de registros, envios de formulários e chamadas de webhooks de entrada exigem acesso de leitura a pelo menos uma lista, eventos de mensagens e de reservas **Acesso de leitura** em **Mensagens da caixa de entrada** e eventos de regras em **Automações**, tanto para criar um webhook como para alterá-lo, e o diálogo oferece só esses eventos.
+A mesma linha também controla as [chaves de API](app:settings/api-keys), então uma função que pode criar ou excluir as próprias chaves de API também pode criar ou excluir todos os webhooks do espaço de trabalho. A função **Administrador** pode fazer tudo. Os webhooks funcionam em todos os planos pagos do Cloud, durante o teste e na hospedagem própria, mas não no plano Free ([detalhes](#webhooks-on-the-free-plan)). As mesmas permissões valem para `manage_webhooks` pelo MCP e no Mate, onde excluir um webhook ou reenviar uma entrega pede antes a sua aprovação. Cada evento também exige acesso de leitura aos dados que envia: eventos de registros, envios de formulários e chamadas de webhooks de entrada exigem acesso de leitura a pelo menos uma lista, eventos de mensagens e de reservas **Acesso de leitura** em **Mensagens da caixa de entrada** e eventos de regras em **Automações**, tanto para criar um webhook como para alterá-lo, e o diálogo oferece só esses eventos.
 
 ## Como é o payload? [#what-does-the-payload-look-like]
 
@@ -150,7 +150,7 @@ Os marcadores são `{{event}}`, `{{id}}`, `{{timestamp}}`, `{{companyId}}`, `{{a
 
 O modelo pode ter até 8.192 caracteres, precisa gerar um objeto JSON e é verificado ao salvar. Uma entrega cujo modelo não consegue ser renderizado, ou cujo corpo renderizado passa de 131.072 caracteres, é registrada como falha sem ser enviada e não é repetida. A assinatura é calculada sobre o corpo realmente enviado, então verifique-a com o corpo renderizado.
 
-**Remover um segredo ou um modelo.** A caixa de diálogo rejeita salvar **Segredo** ou **Modelo do corpo** vazio depois de definido. Atualize o webhook por `manage_webhooks` ou `PATCH /api/v1/webhooks/{id}` com `secret: null` ou `bodyTemplate: null`, ou exclua-o e recrie-o.
+**Remover um segredo ou um modelo.** A caixa de diálogo rejeita salvar **Segredo de assinatura** ou **Modelo do corpo** vazio depois de definido. Atualize o webhook por `manage_webhooks` ou `PATCH /api/v1/webhooks/{id}` com `secret: null` ou `bodyTemplate: null`, ou exclua-o e recrie-o.
 
 As entregas são registradas com o payload do evento, não com o corpo renderizado, então **Detalhes do evento** mostra o evento que disparou, e não os bytes exatos enviados.
 
@@ -221,7 +221,7 @@ Um receptor que não precisa de autenticação própria nem de um corpo fixo nã
 
 ## Como verifico a assinatura? [#how-do-i-verify-the-signature]
 
-Se o webhook tem um **Segredo**, toda requisição inclui:
+Se o webhook tem um **Segredo de assinatura**, toda requisição inclui:
 
 ```
 X-Webhook-Signature: <hex>
@@ -250,9 +250,9 @@ As novas tentativas rodam dentro da mesma entrega, então não acrescentam regis
 
 ## Onde vejo as entregas passadas? [#where-do-i-see-past-deliveries]
 
-Toda entrega é registrada na página [Registro de webhooks](app:settings/webhook-deliveries), da mais nova para a mais antiga, com **URL**, **Evento**, **Elemento** (o registro afetado), **Status**, **Código de status** e **Criado em**. Em [Filtros](app:settings/webhook-deliveries?focus=filter), a busca corresponde ao evento e à URL, e os filtros cobrem o evento, a URL e a data de criação. Pelo MCP, use `manage_webhooks` com `action: "list_deliveries"`; por REST, `GET /api/v1/webhooks/deliveries` lista as entregas de todos os webhooks e `GET /api/v1/webhooks/{id}/deliveries` as de um webhook, da mais nova para a mais antiga. Os registros de entregas são mantidos enquanto o espaço de trabalho existir.
+Toda entrega é registrada na página [Registro de webhooks](app:settings/webhook-deliveries), da mais nova para a mais antiga, com **URL**, **Evento**, **Registro** (o registro afetado), **Status**, **Código de status** e **Criado em**. Em [Filtros](app:settings/webhook-deliveries?focus=filter), a busca corresponde ao evento e à URL, e os filtros cobrem o evento, a URL e a data de criação. Pelo MCP, use `manage_webhooks` com `action: "list_deliveries"`; por REST, `GET /api/v1/webhooks/deliveries` lista as entregas de todos os webhooks e `GET /api/v1/webhooks/{id}/deliveries` as de um webhook, da mais nova para a mais antiga. Os registros de entregas são mantidos enquanto o espaço de trabalho existir.
 
-Clique em uma linha para abrir **Detalhes do evento**: o status (**Pendente**, **Enviando**, **Entregue** ou **Falhou**), **URL**, **Evento**, **Elemento**, **Criado em**, **Código de status**, **Mensagem de resposta** e o **Payload do evento**. O payload de um evento de mensagens é mostrado como foi enviado. O payload de um evento de registro é lido de novo com o seu acesso atual: valores que você não pode ler aparecem como restritos, e o payload fica vazio quando você não pode ler o registro.
+Clique em uma linha para abrir **Detalhes do evento**: o status (**Pendente**, **Enviando**, **Entregue** ou **Falhou**), **URL**, **Evento**, **Registro**, **Criado em**, **Código de status**, **Mensagem de resposta** e o **Payload do evento**. O payload de um evento de mensagens é mostrado como foi enviado. O payload de um evento de registro é lido de novo com o seu acesso atual: valores que você não pode ler aparecem como restritos, e o payload fica vazio quando você não pode ler o registro.
 
 ## Como reenvio uma entrega? [#how-do-i-resend-a-delivery]
 
@@ -281,7 +281,7 @@ O valor de um campo de Texto formatado nos payloads é um valor `richText` cujo 
 
 ## Quais eventos existem? [#which-events-exist]
 
-Um webhook pode assinar [[derived.webhooks.events.total]] eventos: [[derived.webhooks.events.records]] eventos de registro, [[derived.webhooks.events.messaging]] eventos de mensagens e [[derived.webhooks.events.other]] eventos de formulários, páginas de agendamento, webhooks de entrada e regras de automação. Para um webhook de CRM, selecione **Registro criado**, **Registro atualizado**, **Registro movido para a lixeira**, **Registro restaurado** ou **Registro excluído permanentemente** (`record.created`, `record.updated`, `record.deleted`, `record.restored`, `record.deletedPermanently`) e defina a [origem dos registros](#record-event-sources) dele; isso cobre também as listas que você mesmo criou. Todos usam o [envelope padrão](#what-does-the-payload-look-like). As rotinas podem ser disparadas pelos mesmos eventos, exceto **Registro excluído permanentemente** (`record.deletedPermanently`), **E-mail excluído** (`messaging.email.deleted`) e **Chat excluído** (`messaging.chat.deleted`); **Mensagem excluída** (`messaging.message.deleted`) dispara rotinas. Veja [Rotinas](/docs/app-routines#how-do-event-triggers-work).
+Um webhook pode assinar [[derived.webhooks.events.total]] eventos: [[derived.webhooks.events.records]] eventos de registro, [[derived.webhooks.events.messaging]] eventos de mensagens e [[derived.webhooks.events.other]] eventos de formulários, páginas de agendamento, webhooks de entrada e automações. Para um webhook de CRM, selecione **Registro criado**, **Registro atualizado**, **Registro movido para a lixeira**, **Registro restaurado** ou **Registro excluído permanentemente** (`record.created`, `record.updated`, `record.deleted`, `record.restored`, `record.deletedPermanently`) e defina a [origem dos registros](#record-event-sources) dele; isso cobre também as listas que você mesmo criou. Todos usam o [envelope padrão](#what-does-the-payload-look-like). As rotinas podem ser disparadas pelos mesmos eventos, exceto **Registro excluído permanentemente** (`record.deletedPermanently`), **E-mail excluído** (`messaging.email.deleted`) e **Chat excluído** (`messaging.chat.deleted`); **Mensagem excluída** (`messaging.message.deleted`) dispara rotinas. Veja [Rotinas](/docs/app-routines#how-do-event-triggers-work).
 
 ### Eventos de registro [#record-events]
 
@@ -315,7 +315,7 @@ Quinze identificadores específicos de tipo estão desativados. Eles permanecem 
 
 ### Eventos de mensagens [#messaging-events]
 
-Os eventos de mensagens disparam com a atividade de entrada do provedor em contas conectadas. **Eventos** os oferece em todo espaço de trabalho, mas eles só disparam onde há [Canais e calendários](app:settings/channels) conectados, o que exige o Cloud e um plano que inclua mensagens. `actorId` é `null`. `data` referencia os registros do provedor por ID (`entityId` para a mensagem, a conversa, o calendário, o evento de calendário ou a relação afetados, mais `connectedAccountId`, `provider`, `providerMessageId`, `threadId` e similares) em vez de incorporar registros do CRM. Um evento de mensagens só é mantido enquanto um webhook ou uma rotina de evento o assina.
+Os eventos de mensagens disparam com a atividade de entrada do provedor em contas conectadas. **Eventos** os oferece em todo espaço de trabalho, mas eles só disparam onde há [contas](app:settings/channels) conectadas, o que exige o Cloud e um plano que inclua mensagens. `actorId` é `null`. `data` referencia os registros do provedor por ID (`entityId` para a mensagem, a conversa, o calendário, o evento de calendário ou a relação afetados, mais `connectedAccountId`, `provider`, `providerMessageId`, `threadId` e similares) em vez de incorporar registros do CRM. Um evento de mensagens só é mantido enquanto um webhook ou uma rotina de evento o assina.
 
 | Evento | Quando dispara |
 | --- | --- |
@@ -331,18 +331,18 @@ Os eventos de mensagens disparam com a atividade de entrada do provedor em conta
 | `messaging.calendar_event.changed` | Um evento de calendário muda |
 | `messaging.relation.created` | Uma nova relação do provedor é criada |
 
-### Eventos de formulários, páginas de agendamento, webhooks de entrada e regras de automação [#other-events]
+### Eventos de formulários, páginas de agendamento, webhooks de entrada e automações [#other-events]
 
-Esses eventos usam o [envelope padrão](#what-does-the-payload-look-like). O Customermates guarda um deles apenas enquanto um webhook o assina ou uma regra de automação o usa, e as rotinas não podem ser disparadas por eles.
+Esses eventos usam o [envelope padrão](#what-does-the-payload-look-like). O Customermates guarda um deles apenas enquanto um webhook o assina ou uma automação o usa, e as rotinas não podem ser disparadas por eles.
 
 | Evento | Quando dispara | `data` |
 | --- | --- | --- |
 | `form.submitted` | Um formulário público ou uma página de agendamento recebe um envio | `source`, `formId`, `formName`, `typeId`, `submissionId`, `outcome`, `recordId`, `personRecordId` e as `answers` por rótulo de campo |
 | `webhook.received` | Um [webhook de entrada](#incoming-webhooks) cria ou atualiza um registro | `webhookId`, `webhookName`, `typeId`, `deliveryId`, `outcome` e `recordId` |
 | `booking.changed` | Um agendamento feito por meio de uma página de agendamento é cancelado ou reagendado | `bookingId`, `bookingLinkId`, `bookingLinkName`, `change` (`cancelled` ou `rescheduled`), `by` (`invitee` ou `host`), `typeId`, `recordId`, `personRecordId`, `hostUserId` e as `answers`: o `name` e o `email` do visitante, `startsAt`, `endsAt` e `timeZone` (após um reagendamento, o novo horário), `previousStartsAt` após um reagendamento, um `reason` se foi informado e as respostas do visitante por rótulo de campo |
-| `automation.rule.fired` | Uma regra de automação com o efeito **Chamar um webhook** dispara | `ruleId`, `ruleName`, `runId`, `trigger`, `firedAt` e o `record` que iniciou a regra |
+| `automation.rule.fired` | Uma automação com uma etapa **Chamar um webhook** é iniciada | `ruleId`, `ruleName`, `runId`, `trigger`, `firedAt` e o `record` que iniciou a automação |
 
-Em todos, exceto `automation.rule.fired`, `actorId` é `null`. `automation.rule.fired` chega apenas ao webhook que a regra nomeia, e só se esse webhook selecionou o evento; `actorId` é o proprietário da regra. A entrega é registrada como qualquer outra, com novas tentativas e reenvio.
+Em todos, exceto `automation.rule.fired`, `actorId` é `null`. `automation.rule.fired` chega apenas ao webhook que a automação nomeia, e só se esse webhook selecionou o evento; `actorId` é o proprietário da automação. A entrega aparece em **Registro de webhooks** como qualquer outra, com novas tentativas e reenvio.
 
 ## Como recebo dados de outras ferramentas com um webhook de entrada? [#incoming-webhooks]
 

@@ -3,7 +3,7 @@ title: "Runners: Run Agents With Your Own Claude Code or Codex"
 description: "A runner runs your agent steps with your own Claude Code, Codex or Gemini CLI on your machine: setup, what it can reach, timeouts and revoking."
 ---
 
-A runner lets your agent steps run with your own Claude Code, Codex or Gemini CLI on your own machine. It is a small program, `customermates-runner`, that asks your workspace for your agent jobs, starts the CLI you are signed in to, sends what the CLI does back as a transcript and reports the result. Your CLI login stays on your machine: Customermates never receives it. Runners work on Customermates Cloud and on self-hosted instances.
+A runner lets your agent steps run with your own Claude Code, Codex or Gemini CLI on your own machine. It is a small program, `customermates-runner`, that asks your workspace for your agent runs, called jobs on this page, starts the CLI you are signed in to, sends what the CLI does back as a transcript and reports the result. Your CLI login stays on your machine: Customermates never receives it. Runners work on Customermates Cloud and on self-hosted instances.
 
 You manage runners under **Settings**, **Agents**, in the **Runners** card. Adding and revoking a runner needs the same role access as [API keys](/docs/api-keys).
 
@@ -74,7 +74,7 @@ Several runners can work in one workspace. Each member's jobs go to that member'
 
 ### How do I give a runner more time? [#time-limit]
 
-Choose **Time limit per job** when you add the runner, or change it next to your runner on the **Runners** card: from 10 minutes, the default, up to 120 minutes. The new limit applies to jobs the runner confirms from then on, and the job's key stays valid for that long. Only the member who added a runner can change its limit. A runner works on one job at a time, so a long job delays the jobs behind it. The limit of 25 tool calls per job stays the same.
+Choose **Time limit per run** when you add the runner, or change it next to your runner on the **Runners** card: from 10 minutes, the default, up to 120 minutes. The new limit applies to jobs the runner confirms from then on, and the job's key stays valid for that long. Only the member who added a runner can change its limit. A runner works on one job at a time, so a long job delays the jobs behind it. The limit of 25 tool calls per job stays the same.
 
 ### How do I stop a runner from sending? [#sending-off]
 

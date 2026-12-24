@@ -17,7 +17,7 @@ O n8n é uma boa escolha quando a sua equipe prefere fluxos visuais a código, q
 Copie a URL que ele gera.
 </Step>
 <Step title="Inscreva-se no Customermates">
-Abra [Webhooks](app:settings/webhooks), clique em [Novo webhook](app:settings/webhooks?focus=add) e cole a URL. Em **Eventos**, selecione **Registro criado**, **Registro atualizado** ou **Registro movido para a lixeira** e depois escolha a lista e os filtros opcionais que você quer acompanhar. Adicione um **Segredo** e clique em **Salvar**. Para criar um webhook, você precisa de **Criar** em **API e webhooks**.
+Abra [Webhooks](app:settings/webhooks), clique em [Novo webhook](app:settings/webhooks?focus=add) e cole a URL. Em **Eventos**, selecione **Registro criado**, **Registro atualizado** ou **Registro movido para a lixeira** e depois escolha a lista e os filtros opcionais que você quer acompanhar. Adicione um **Segredo de assinatura** e clique em **Salvar**. Para criar um webhook, você precisa de **Criar** em **API e webhooks**.
 </Step>
 <Step title="Trate o payload">
 Verifique a assinatura e depois use, nas etapas seguintes, o ID do evento e a referência estável `typeId`/`recordId` do payload do evento de registro.
@@ -72,11 +72,11 @@ O trigger de agendamento do n8n, junto com a API de registros, pode encontrar os
 
 ## Como funciona a autenticação? [#how-does-authentication-work]
 
-Abra [Chaves de API e conectores](app:settings/api-keys) e crie uma chave com [Nova chave de API](app:settings/api-keys?focus=generate). Guarde-a como uma credencial **Header Auth** do n8n com o nome `x-api-key` e reutilize essa credencial em todos os nós. A chave age com as permissões do dono dela. Uma chave errada, expirada ou excluída gera uma falha de autenticação, e uma chave cujo dono está inativo não pode agir. Veja [Chaves de API](/docs/api-keys).
+Abra [Conexões](app:settings/api-keys) e crie uma chave com [Nova chave de API](app:settings/api-keys?focus=generate). Guarde-a como uma credencial **Header Auth** do n8n com o nome `x-api-key` e reutilize essa credencial em todos os nós. A chave age com as permissões do dono dela. Uma chave errada, expirada ou excluída gera uma falha de autenticação, e uma chave cujo dono está inativo não pode agir. Veja [Chaves de API](/docs/api-keys).
 
 ## Quais são as armadilhas mais comuns? [#what-are-the-common-gotchas]
 
-- **Relações:** use `mutate_crm_record` com `link` ou `unlink`; não envie arrays legados como `organizationIds`.
+- **Relacionamentos:** use `mutate_crm_record` com `link` ou `unlink`; não envie arrays legados como `organizationIds`.
 - **Novas tentativas:** reutilize a mesma chave de idempotência para exatamente o mesmo payload de mutação. Um payload alterado precisa de uma chave nova.
 - **Webhooks:** as entregas não seguem uma ordem estrita nem acontecem exatamente uma vez. Elimine as duplicadas pelo ID do evento e use o carimbo de data e hora do payload para ordenar.
 

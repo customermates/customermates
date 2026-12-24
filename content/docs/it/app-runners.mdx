@@ -3,7 +3,7 @@ title: "Runner: agenti con il tuo Claude Code o Codex"
 description: "Un runner esegue i tuoi passaggi dell’agente con il tuo Claude Code, Codex o Gemini CLI sulla tua macchina: avvio, che cosa raggiunge, timeout e revoca."
 ---
 
-Un runner fa girare i tuoi passaggi dell’agente con il tuo Claude Code, Codex o Gemini CLI sulla tua macchina. È un piccolo programma, `customermates-runner`, che chiede al tuo spazio di lavoro i tuoi lavori dell’agente, avvia la CLI a cui hai effettuato l’accesso, rimanda indietro ciò che fa la CLI come trascrizione e riporta il risultato. L’accesso alla tua CLI resta sulla tua macchina: Customermates non lo riceve mai. I runner funzionano su Customermates Cloud e sulle istanze self-hosted.
+Un runner fa girare i tuoi passaggi dell’agente con il tuo Claude Code, Codex o Gemini CLI sulla tua macchina. È un piccolo programma, `customermates-runner`, che chiede al tuo spazio di lavoro le tue esecuzioni dell’agente, chiamate lavori in questa pagina, avvia la CLI a cui hai effettuato l’accesso, rimanda indietro ciò che fa la CLI come trascrizione e riporta il risultato. L’accesso alla tua CLI resta sulla tua macchina: Customermates non lo riceve mai. I runner funzionano su Customermates Cloud e sulle istanze self-hosted.
 
 Gestisci i runner in **Impostazioni**, **Agenti**, nella scheda **Runner**. Per aggiungere e revocare un runner servono gli stessi accessi di ruolo delle [chiavi API](/docs/api-keys).
 
@@ -74,7 +74,7 @@ In uno spazio di lavoro possono lavorare più runner. I lavori di un membro vann
 
 ### Come do più tempo a un runner? [#time-limit]
 
-Scegli **Limite di tempo per lavoro** quando aggiungi il runner, oppure modificalo accanto al tuo runner nella scheda **Runner**: da 10 minuti, il valore predefinito, fino a 120 minuti. Il nuovo limite vale per i lavori che il runner conferma da quel momento, e la chiave del lavoro resta valida per altrettanto tempo. Solo il membro che ha aggiunto un runner può cambiarne il limite. Un runner lavora a un lavoro alla volta, quindi un lavoro lungo ritarda quelli che lo seguono. Il limite di 25 chiamate agli strumenti per lavoro resta invariato.
+Scegli **Limite di tempo per esecuzione** quando aggiungi il runner, oppure modificalo accanto al tuo runner nella scheda **Runner**: da 10 minuti, il valore predefinito, fino a 120 minuti. Il nuovo limite vale per i lavori che il runner conferma da quel momento, e la chiave del lavoro resta valida per altrettanto tempo. Solo il membro che ha aggiunto un runner può cambiarne il limite. Un runner lavora a un lavoro alla volta, quindi un lavoro lungo ritarda quelli che lo seguono. Il limite di 25 chiamate agli strumenti per lavoro resta invariato.
 
 ### Come impedisco a un runner di inviare? [#sending-off]
 
