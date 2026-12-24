@@ -10,7 +10,8 @@ import { createMDX } from "fumadocs-mdx/next";
 import { withWorkflow } from "workflow/next";
 
 import { env } from "@/env";
-import { frameAncestorsPolicy, fullyQualifiedHostAliases } from "@/core/config/environment";
+import { frameAncestorsPolicy } from "@/core/config/environment";
+import { fullyQualifiedHostAliases } from "@/core/config/request-origin";
 import { PAGE_HEADERS } from "@/core/config/page-headers";
 import { PUBLIC_FORM_FRAME_POLICY, PUBLIC_FORM_FRAME_SOURCE } from "@/core/config/public-form-frame";
 import { IMAGE_SOURCE_REPORT_HEADERS } from "@/core/config/image-source-report";

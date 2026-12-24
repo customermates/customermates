@@ -1,5 +1,4 @@
 import {
-  normalizeBaseUrl,
   resolveAppMode,
   resolveAuthAllowedHosts,
   resolveBaseUrl,
@@ -9,10 +8,10 @@ import {
   resolveOperatorEmail,
   resolveOptionalHttpUrl,
   resolvePostalCodeDataUrl,
-  resolveStrictBoolean,
   resolveSwitch,
   resolveTrustedProxyHops,
 } from "@/core/config/environment";
+import { normalizeBaseUrl, resolveStrictBoolean } from "@/core/config/request-origin";
 
 const BASE_URL = resolveBaseUrl(process.env);
 const oauthProxyUrl = process.env.OAUTH_PROXY_URL?.trim();

@@ -14,7 +14,7 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { Validate } from "@/core/decorators/validate.decorator";
 import { UserAccessor } from "@/core/base/user-accessor";
 import { createZodError } from "@/core/validation/validation.utils";
-import { resolveRequestOrigin } from "@/core/config/environment";
+import { resolveRequestOrigin } from "@/core/config/request-origin";
 import { getEntitlements } from "@/ee/subscription/entitlements";
 import { trialAccountAllowance } from "@/ee/subscription/trial-account-allowance";
 import { redirectTo } from "@/core/auth/auth-outcome";

@@ -7,7 +7,7 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { Write } from "@/core/decorators/write.decorator";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { rolePermits } from "@/core/base/permission.service";
-import { resolveRequestOrigin } from "@/core/config/environment";
+import { resolveRequestOrigin } from "@/core/config/request-origin";
 import { isInteractorFailure, type Validated } from "@/core/validation/validation.utils";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import type { EntitlementService } from "@/ee/subscription/entitlement.service";

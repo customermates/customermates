@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { headers } from "next/headers";
 
-import { resolveRequestOrigin } from "@/core/config/environment";
+import { resolveRequestOrigin } from "@/core/config/request-origin";
 import { env } from "@/env";
 
 export const InvitationLinkRequestSchema = z.object({}).strict();

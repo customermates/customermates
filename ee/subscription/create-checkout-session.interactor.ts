@@ -12,7 +12,7 @@ import type { CountActiveUsersRepo } from "@/features/user/count-active-users.re
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { UserAccessor } from "@/core/base/user-accessor";
 import { Validate } from "@/core/decorators/validate.decorator";
-import { resolveRequestOrigin } from "@/core/config/environment";
+import { resolveRequestOrigin } from "@/core/config/request-origin";
 import { redirectTo } from "@/core/auth/auth-outcome";
 import { env } from "@/env";
 import { getCommercialOfferOrThrow, PURCHASABLE_PLAN_IDS } from "@/core/commercial/plan-catalog";

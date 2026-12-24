@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { resolveRequestOrigin } from "@/core/config/environment";
+import { resolveRequestOrigin } from "@/core/config/request-origin";
 import { env } from "@/env";
 import { errorReportingEnabled } from "@/core/errors/reporting-provider";
 import { requestAddress } from "@/core/network/request-address";
