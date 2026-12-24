@@ -193,6 +193,7 @@ const state = observable(
     canManage: true,
     hasUnsavedChanges: false,
     isLoading: false,
+    takesText: true,
     conflict: false,
     editorDocument: paragraph as object,
     errors: {} as Record<string, string[]>,
@@ -229,6 +230,9 @@ const store = {
   },
   get isLoading() {
     return state.isLoading;
+  },
+  get takesText() {
+    return state.canManage && state.takesText;
   },
   get conflict() {
     return state.conflict;
@@ -314,6 +318,7 @@ beforeEach(() => {
       canManage: true,
       hasUnsavedChanges: false,
       isLoading: false,
+      takesText: true,
       conflict: false,
       editorDocument: paragraph,
       errors: {},
@@ -335,6 +340,7 @@ afterEach(() => {
     for (const root of roots.splice(0)) root.unmount();
   });
   for (const container of containers.splice(0)) container.remove();
+  vi.unstubAllGlobals();
 });
 
 describe("linked pages", () => {
@@ -585,6 +591,32 @@ describe("Knowledge Base page sheet", () => {
   });
 
   describe("the document", () => {
+    const readOnly = (container: HTMLElement) =>
+      container.querySelector("[data-editor]")?.getAttribute("data-readonly");
+
+    it("stays open for writing while it is saved, not while the store changes the page itself", async () => {
+      const { container } = await mount();
+
+      await holds(() => (state.isLoading = true));
+      expect(readOnly(container)).toBe("false");
+
+      await holds(() => (state.takesText = false));
+      expect(readOnly(container)).toBe("true");
+    });
+
+    it("closes on a touch device while it is saved, so the keyboard on the screen goes away", async () => {
+      vi.stubGlobal("matchMedia", () => ({
+        matches: true,
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+      }));
+      const { container } = await mount();
+      expect(readOnly(container)).toBe("false");
+
+      await holds(() => (state.isLoading = true));
+      expect(readOnly(container)).toBe("true");
+    });
+
     it("shows when to use a procedure above its text", async () => {
       const { container } = await mount();
       expect(container.querySelector("[data-wiki-when-to-use]")?.textContent).toBe(

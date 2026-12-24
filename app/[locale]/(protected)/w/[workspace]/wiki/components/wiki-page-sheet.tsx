@@ -36,6 +36,7 @@ import { cn } from "@/core/utils/cn";
 import { useCopyToClipboard } from "@/core/utils/use-copy-to-clipboard";
 import { wikiPageUrl } from "@/features/wiki/wiki-links";
 import { Action } from "@/generated/prisma";
+import { useTouchInput } from "@/hooks/use-touch-input";
 import { IntlLink, useWorkspaceSlug } from "@/i18n/navigation";
 
 import { getWikiPageLinksAction } from "../actions";
@@ -236,6 +237,7 @@ const WikiPageSurface = observer(function WikiPageSurface({
   const formId = useId();
   const copyToClipboard = useCopyToClipboard();
   const workspaceSlug = useWorkspaceSlug();
+  const touchInput = useTouchInput();
   const { showTrashConfirmation } = useDeleteConfirmation();
   const scroller = useRef<HTMLDivElement | null>(null);
   const linksSection = useRef<HTMLDivElement | null>(null);
@@ -526,7 +528,7 @@ const WikiPageSurface = observer(function WikiPageSurface({
                       data={store.editorDocument}
                       headingIdPrefix={WIKI_HEADING_ID_PREFIX}
                       label={title}
-                      readOnly={!canManage || store.isLoading}
+                      readOnly={!store.takesText || (touchInput && store.isLoading)}
                       onChange={store.onEditorChange}
                     />
                   </EditorLinkPickerContext.Provider>

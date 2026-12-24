@@ -1,9 +1,11 @@
 "use client";
 
+import type { Editor as TiptapEditor } from "@tiptap/core";
 import type { EditorView } from "@tiptap/pm/view";
 import type { ResolvedPos } from "@tiptap/pm/model";
 
 import { Slice } from "@tiptap/pm/model";
+import { Selection } from "@tiptap/pm/state";
 import { useEditor, EditorContent } from "@tiptap/react";
 import Placeholder from "@tiptap/extension-placeholder";
 import { Markdown } from "tiptap-markdown";
@@ -47,6 +49,20 @@ function findEnclosingTableStart($pos: ResolvedPos): number | null {
     if ($pos.node(depth).type.name === "table") return $pos.before(depth);
 
   return null;
+}
+
+function replaceContent(editor: TiptapEditor, content: object) {
+  const { from } = editor.state.selection;
+  const isWriting = editor.isFocused;
+
+  editor
+    .chain()
+    .setContent(content)
+    .command(({ tr }) => {
+      if (isWriting) tr.setSelection(Selection.near(tr.doc.resolve(Math.min(from, tr.doc.content.size))));
+      return true;
+    })
+    .run();
 }
 
 export function Editor({
@@ -206,7 +222,7 @@ export function Editor({
     const currentContent = editor.getJSON();
     if (JSON.stringify(currentContent) !== JSON.stringify(content)) {
       isSettingContentRef.current = true;
-      editor.commands.setContent(content);
+      replaceContent(editor, content);
       isSettingContentRef.current = false;
     }
   }, [editor, data]);

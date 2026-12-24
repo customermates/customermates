@@ -1,3 +1,4 @@
+import type { Editor as TiptapEditor } from "@tiptap/core";
 import type { Root } from "react-dom/client";
 
 import { act, createElement } from "react";
@@ -87,6 +88,30 @@ describe("Editor", () => {
       }),
     );
     expect(JSON.stringify(onChange.mock.calls[0][0])).toContain("New notes");
+  });
+
+  it("keeps the cursor at its place when another text arrives while somebody writes", async () => {
+    const container = document.createElement("div");
+    document.body.append(container);
+    const root = createRoot(container);
+    roots.add(root);
+    const paragraph = (text: string) => ({ type: "paragraph", content: [{ type: "text", text }] });
+    await renderEditor(root, { type: "doc", content: [paragraph("One two"), paragraph("The end")] }, vi.fn());
+    const field = container.querySelector<HTMLElement & { editor: TiptapEditor }>(".ProseMirror");
+    if (!field) throw new Error("Missing Notes editor");
+    field.tabIndex = 0;
+    act(() => {
+      field.editor.commands.setTextSelection(5);
+      field.focus();
+    });
+    expect(field.editor.isFocused).toBe(true);
+
+    await renderEditor(root, { type: "doc", content: [paragraph("One, two"), paragraph("The end")] }, vi.fn());
+    expect(field.textContent).toBe("One, twoThe end");
+    expect(field.editor.state.selection.from).toBe(5);
+
+    await renderEditor(root, { type: "doc", content: [paragraph("One")] }, vi.fn());
+    expect(field.editor.state.selection.from).toBe(4);
   });
 });
 

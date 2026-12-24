@@ -38,7 +38,7 @@ const LiveWikiEditor = observer(({ store }: { store: WikiPageStore }) =>
   createElement(Editor, {
     data: store.editorDocument,
     headingIdPrefix: WIKI_HEADING_ID_PREFIX,
-    readOnly: !store.canManage || store.isLoading,
+    readOnly: !store.takesText,
     onChange: store.onEditorChange,
   }),
 );
@@ -161,7 +161,7 @@ describe("Wiki live Notes document", () => {
     expect(store.form.markdown).toBe("First paragraph\n\nSecond paragraph");
   });
 
-  it("rebuilds from canonical Markdown only for reset, load, and successful Save", async () => {
+  it("rebuilds from canonical Markdown only for reset, load, and a Save that stored something visibly different", async () => {
     const { store, editor } = await mount("Original");
     act(() => {
       editor.commands.setTextSelection(editor.state.doc.content.size - 1);
@@ -175,9 +175,11 @@ describe("Wiki live Notes document", () => {
     act(() => store.load({ ...page, markdown: "Reloaded" }));
     expect(editor.getText()).toBe("Reloaded");
     act(() => {
-      editor.commands.setTextSelection(editor.state.doc.content.size - 1);
-      editor.view.dispatch(editor.state.tr.insertText(" change "));
+      editor.commands.setTextSelection({ from: 1, to: 9 });
+      editor.commands.setUnderline();
+      editor.commands.insertContentAt(9, " change");
     });
+    expect(editor.getHTML()).toContain("<u>");
     actions.update.mockResolvedValue({
       ok: true,
       data: { ...page, markdown: "Reloaded change", updatedAt: new Date("2026-09-10T00:00:00.000Z") },
@@ -185,9 +187,54 @@ describe("Wiki live Notes document", () => {
     await act(async () => {
       await store.onSubmit();
     });
-    expect(editor.getText()).toBe("Reloaded change");
+    expect(editor.getHTML()).not.toContain("<u>");
     expect(store.editorDocument).toEqual(parseMarkdownToJSON("Reloaded change"));
     expect(store.hasUnsavedChanges).toBe(false);
+  });
+
+  it("lets somebody write on in the same place while and after a page is saved", async () => {
+    const { store, editor, container } = await mount("- One\n- Two\n\nThe end");
+    const endOfFirstItem = 6;
+    const write = (text: string) =>
+      act(() => {
+        editor.view.dispatch(editor.state.tr.insertText(text));
+      });
+    act(() => void editor.commands.setTextSelection(endOfFirstItem));
+    write(" and ");
+    let finish!: (value: unknown) => void;
+    actions.update.mockReturnValueOnce(new Promise((resolve) => (finish = resolve)));
+    let saving!: Promise<void>;
+    act(() => {
+      saving = store.onSubmit();
+    });
+    expect(container.querySelector(".ProseMirror")?.getAttribute("contenteditable")).toBe("true");
+
+    const save = (sent: string) => ({
+      ok: true,
+      data: { ...page, markdown: sent, updatedAt: new Date("2026-09-10T00:00:00.000Z") },
+    });
+    await act(async () => {
+      finish(save("- One and\n\n- Two\n\nThe end"));
+      await saving;
+    });
+    expect(store.hasUnsavedChanges).toBe(false);
+    expect(editor.state.selection.from).toBe(endOfFirstItem + " and ".length);
+
+    write("a half");
+    expect(store.form.markdown).toBe("- One and a half\n\n- Two\n\nThe end");
+    act(() => {
+      actions.update.mockReturnValueOnce(new Promise((resolve) => (finish = resolve)));
+      saving = store.onSubmit();
+    });
+    write(", more");
+    await act(async () => {
+      finish(save("- One and a half\n\n- Two\n\nThe end"));
+      await saving;
+    });
+    write(" or less");
+
+    expect(store.form.markdown).toBe("- One and a half, more or less\n\n- Two\n\nThe end");
+    expect(store.hasUnsavedChanges).toBe(true);
   });
 
   it("loads a fenced block as a code block and saves edits back as the same fenced block", async () => {
