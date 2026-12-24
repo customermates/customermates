@@ -18,7 +18,7 @@ afterEach(() => vi.unstubAllEnvs());
 type Catalog = {
   ErrorCard: Record<string, string>;
   NotFoundPage: Record<string, string>;
-  WithoutErrorReporting: { ErrorCard: Record<string, string>; NotFoundPage: Record<string, string> };
+  WithoutErrorReporting: { ErrorCard: Record<string, string> };
 };
 
 function catalog(locale: string): Catalog {
@@ -31,7 +31,7 @@ describe("error wording without error reporting", () => {
     const messages = messagesForErrorReporting(source as unknown as AbstractIntlMessages, false) as unknown as Catalog;
 
     expect(messages.ErrorCard).toEqual({ ...source.ErrorCard, ...source.WithoutErrorReporting.ErrorCard });
-    expect(messages.NotFoundPage).toEqual({ ...source.NotFoundPage, ...source.WithoutErrorReporting.NotFoundPage });
+    expect(messages.NotFoundPage).toEqual(source.NotFoundPage);
     expect(messages).not.toHaveProperty("WithoutErrorReporting");
   });
 
