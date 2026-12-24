@@ -20,14 +20,14 @@ export function FeatureSection({ badge, features, subtitle, title }: Props) {
   return (
     <MarketingSection id="features">
       <div className="mx-auto max-w-3xl text-center">
-        <p className="text-eyebrow">{badge}</p>
+        <p className="mk-eyebrow leading-5">{badge}</p>
 
-        <h2 className="text-display-sm mt-5">{title}</h2>
+        <h2 className="mk-display mt-5">{title}</h2>
 
-        <p className="text-lede mx-auto mt-5">{subtitle}</p>
+        <p className="mk-lede mx-auto mt-5">{subtitle}</p>
       </div>
 
-      <div className="mt-10 grid overflow-hidden rounded-card border border-border bg-card md:grid-cols-2">
+      <div className="mt-10 grid overflow-hidden rounded-(--mk-radius-lg) border border-border bg-card md:grid-cols-2">
         {features.map((feature) => {
           const Icon = ICONS[feature.icon];
 

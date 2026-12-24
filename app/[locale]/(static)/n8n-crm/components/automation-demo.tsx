@@ -39,7 +39,7 @@ export function AutomationDemo({ architecture }: Props) {
           <div className="product-card rounded-xl p-5">
             <RadioTower aria-hidden className="size-5 text-subdued" strokeWidth={1.75} />
 
-            <p className="mt-5 text-meta">{interfaceTitle}</p>
+            <p className="mt-5 text-xs leading-relaxed text-muted-foreground">{interfaceTitle}</p>
 
             <div className="mt-3 flex flex-wrap gap-2">
               {["REST", "Webhooks", "MCP"].map((label) => (
