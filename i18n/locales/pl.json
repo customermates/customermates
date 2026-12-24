@@ -1138,7 +1138,7 @@
       "toValue": "Na wartość (opcjonalnie)",
       "value": "Wartość"
     },
-    "deleteMessage": "Usunąć „{name}” wraz z historią? Tego nie można cofnąć.",
+    "deleteMessage": "Usunąć „{name}” wraz z historią uruchomień? Tej operacji nie można cofnąć.",
     "deleteTitle": "Usuń automatyzację",
     "detail": {
       "agentJobRefused": "Nie udało się uruchomić agenta.",
@@ -1930,8 +1930,8 @@
     },
     "deleteConfirmation": {
       "blocked": "Najpierw rozwiąż te kwestie:",
-      "message": "Czy na pewno chcesz usunąć ten element? Tej czynności nie można cofnąć.",
-      "messageWithName": "Czy na pewno chcesz usunąć „{name}”? Tej czynności nie można cofnąć.",
+      "message": "Czy na pewno chcesz usunąć ten element? Tej operacji nie można cofnąć.",
+      "messageWithName": "Czy na pewno chcesz usunąć „{name}”? Tej operacji nie można cofnąć.",
       "title": "Potwierdź usunięcie",
       "trashMessageWithName": "Czy na pewno chcesz usunąć „{name}”? Element trafi do Kosza i będzie można go przywrócić przez 30 dni.",
       "typeToConfirm": "Wpisz {name}, aby potwierdzić"
@@ -2712,7 +2712,7 @@
       "paginationRange": "{from}-{to} z {total}",
       "previousPage": "Poprzednia strona",
       "rowsPerPage": "Wierszy na stronie",
-      "search": "Szukaj..."
+      "search": "Szukaj…"
     },
     "themes": {
       "dark": "Ciemny",
@@ -2741,7 +2741,7 @@
   "CompanyInviteModal": {
     "description": "Udostępnij ten link użytkownikom, których chcesz zaprosić do swojej firmy.",
     "expiresAt": "Wygasa {date}.",
-    "generating": "Generowanie linku...",
+    "generating": "Tworzenie linku…",
     "label": "Link zaproszenia"
   },
   "CompanyUserModal": {
@@ -3533,7 +3533,7 @@
     "noResults": "Brak wyników",
     "normalText": "Zwykły tekst",
     "numberedList": "Lista numerowana",
-    "placeholder": "Wpisz „/”, aby zobaczyć polecenia...",
+    "placeholder": "Wpisz /, aby zobaczyć polecenia…",
     "removeLink": "Usuń link",
     "strikethrough": "Przekreślenie",
     "table": "Tabela",
@@ -3544,7 +3544,7 @@
     "tableDeleteRow": "Usuń wiersz",
     "taskList": "Lista zadań",
     "underline": "Podkreślenie",
-    "urlPlaceholder": "Wpisz adres URL..."
+    "urlPlaceholder": "Wpisz adres URL…"
   },
   "EditorTabs": {
     "invalid": "Zawiera błędy"
@@ -3722,9 +3722,9 @@
     "hintAskMate": "Zapytaj Mate",
     "hintNavigate": "Nawiguj",
     "hintOpen": "Otwórz",
-    "loading": "Wyszukiwanie...",
+    "loading": "Wyszukiwanie…",
     "noResults": "Brak wyników",
-    "placeholder": "Szukaj...",
+    "placeholder": "Szukaj…",
     "staleItem": "Ten element już nie istnieje i został usunięty z ostatnio otwartych."
   },
   "HomepageIntegrations": {
@@ -3795,10 +3795,10 @@
       "sendStarted": "Wysyłanie wiadomości",
       "subjectPlaceholder": "Temat",
       "toLabel": "Do",
-      "typeMessage": "Wpisz wiadomość...",
+      "typeMessage": "Wpisz wiadomość…",
       "unnamed": "Bez nazwy",
       "updateDraft": "Zaktualizuj szkic",
-      "writeReply": "Napisz odpowiedź..."
+      "writeReply": "Napisz odpowiedź…"
     },
     "conversationRegion": "Rozmowa",
     "copyAddress": "Kopiuj {address}",
@@ -4105,7 +4105,7 @@
     "title": "Zaktualizowano dokumenty prawne"
   },
   "Loading": {
-    "text": "Wczytywanie..."
+    "text": "Wczytywanie…"
   },
   "MagicLinkEmail": {
     "cta": "Zaloguj się do Customermates",
@@ -5264,7 +5264,7 @@
       "copyLink": "Kopiuj link do formularza",
       "description": "Ludzie wypełniają go przez link lub na Twojej stronie, a każde zgłoszenie staje się rekordem tej listy.",
       "linkCopied": "Skopiowano link do formularza",
-      "loading": "Sprawdzanie formularza …",
+      "loading": "Sprawdzanie formularza…",
       "menu": "Formularz publiczny",
       "none": "Zbieraj zgłoszenia przez link lub swoją stronę",
       "status": "{state, select, on {Włączony} other {Wyłączony}} · {count, plural, one {# zgłoszenie} few {# zgłoszenia} many {# zgłoszeń} other {# zgłoszenia}}",
@@ -6459,7 +6459,7 @@
     "offlineSince": "Offline od {date}",
     "owner": "Dodany przez",
     "revoke": "Unieważnij",
-    "revokeDescription": "{name} nie może już pobierać zadań, a zadania, które wykonuje lub które na niego czekają, kończą się jako anulowane. Tego nie można cofnąć. Dodaj nowego runnera, aby ponownie połączyć maszynę.",
+    "revokeDescription": "{name} nie może już pobierać zadań, a zadania, które wykonuje lub które na niego czekają, kończą się jako anulowane. Tej operacji nie można cofnąć. Dodaj nowego runnera, aby ponownie połączyć maszynę.",
     "revokeTitle": "Unieważnić tego runnera?",
     "sending": "Zezwalaj na wysyłanie",
     "sendingFor": "Zezwalaj na wysyłanie na {name}",
@@ -6561,7 +6561,7 @@
     "dragSection": "Przenieś sekcję {section}",
     "emptySection": "Przeciągnij tu elementy lub użyj opcji Przenieś do sekcji",
     "hide": "Ukryj na pasku bocznym",
-    "hint": "Przeciągaj uchwyty, aby zmienić kolejność elementów i sekcji, lub użyj menu „…”. Elementy mogą znajdować się na najwyższym poziomie albo wewnątrz sekcji. Kliknij nazwę sekcji, aby ją zmienić.",
+    "hint": "Przeciągaj uchwyty, aby zmienić kolejność elementów i sekcji, lub użyj menu z trzema kropkami. Elementy mogą znajdować się na najwyższym poziomie albo wewnątrz sekcji. Kliknij nazwę sekcji, aby ją zmienić.",
     "itemActions": "Opcje: {item}",
     "moveDown": "Przesuń w dół",
     "moveToSection": "Przenieś do sekcji",
@@ -6953,7 +6953,7 @@
     "movedToTrash": "Przeniesiono do Kosza",
     "movesToTrash": "Zostanie przeniesione do Kosza, skąd możesz je przywrócić w ciągu 30 dni.",
     "moving": "{count, plural, one {Przenoszenie # elementu do Kosza…} few {Przenoszenie # elementów do Kosza…} many {Przenoszenie # elementów do Kosza…} other {Przenoszenie # elementu do Kosza…}}",
-    "permanentIrreversible": "Tej czynności nie można cofnąć.",
+    "permanentIrreversible": "Tej operacji nie można cofnąć.",
     "permanentMessage": "{count, plural, one {Ten element zostanie usunięty trwale.} few {Te # elementy zostaną usunięte trwale.} many {Tych # elementów zostanie usuniętych trwale.} other {Tych # elementów zostanie usuniętych trwale.}}",
     "permanentRecords": "{list}: {count, plural, one {# rekord} few {# rekordy} many {# rekordów} other {# rekordu}}",
     "permanentViewWidgets": "W przypadku widoku pulpitu jego widżety również zostaną usunięte trwale.",
@@ -7396,8 +7396,8 @@
     }
   },
   "WorkspaceMembership": {
-    "left": "Opuścił(a)",
-    "leftNotice": "{name} opuścił(a) tę przestrzeń roboczą. Ta osoba może poprosić o ponowne dołączenie przez link zaproszenia, a administrator musi zatwierdzić prośbę."
+    "left": "Były członek",
+    "leftNotice": "{name} nie należy już do tej przestrzeni roboczej. Ta osoba może poprosić o ponowne dołączenie przez link zaproszenia, a administrator musi zatwierdzić prośbę."
   },
   "WorkspaceMenu": {
     "inviteMembers": "Zaproś członków",

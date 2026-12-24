@@ -157,7 +157,7 @@
         "socialPublish": "Een post publiceren vanuit het gekoppelde account",
         "socialRepost": "Een post opnieuw delen vanuit het gekoppelde account",
         "teamInvite": "Uitnodigingsmails versturen naar de geselecteerde personen",
-        "teamInviteTarget": "{count} uitnodigingsmail(s) versturen naar: {target}",
+        "teamInviteTarget": "Uitnodigingen per e-mail versturen ({count}) naar: {target}",
         "teamRemove": "Het geselecteerde teamlid uit deze werkruimte verwijderen",
         "teamUpdate": "De rol of status van het geselecteerde teamlid wijzigen",
         "threadMove": "Het gesprek naar een andere map in de mailbox verplaatsen",
@@ -1561,7 +1561,7 @@
       "calendars": "Deze agenda’s controleren op conflicten",
       "calendarsHint": "Bezette tijd in een aangevinkte agenda verbergt tijden op deze pagina. Een later gesynchroniseerde agenda wordt ook gecontroleerd.",
       "from": "Boekbaar vanaf",
-      "fromUntilHint": "Optioneel, in de tijdzone van de pagina. ‘Vooruit boekbaar’ telt vanaf de eerste datum.",
+      "fromUntilHint": "Optioneel, in de tijdzone van de pagina. “Vooruit boekbaar” telt vanaf de eerste datum.",
       "title": "Beschikbaarheid",
       "until": "Boekbaar tot en met"
     },
@@ -1930,10 +1930,10 @@
     },
     "deleteConfirmation": {
       "blocked": "Los eerst dit op:",
-      "message": "Weet je zeker dat je dit item wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.",
-      "messageWithName": "Weet je zeker dat je \"{name}\" wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.",
+      "message": "Weet je zeker dat je dit item wilt verwijderen? Dit kan niet ongedaan worden gemaakt.",
+      "messageWithName": "Weet je zeker dat je “{name}” wilt verwijderen? Dit kan niet ongedaan worden gemaakt.",
       "title": "Verwijdering bevestigen",
-      "trashMessageWithName": "Weet je zeker dat je \"{name}\" wilt verwijderen? Het wordt naar de prullenbak verplaatst, waar je het 30 dagen kunt herstellen.",
+      "trashMessageWithName": "Weet je zeker dat je “{name}” wilt verwijderen? Het wordt naar de prullenbak verplaatst, waar je het 30 dagen kunt herstellen.",
       "typeToConfirm": "Typ {name} om te bevestigen"
     },
     "details": "Details",
@@ -1988,12 +1988,12 @@
       "billingPortalUnavailable": "Het factureringsportaal is niet beschikbaar voor deze werkruimte. Neem contact op met support om wijzigingen aan te brengen.",
       "bookingAnswerInvalid": "Een antwoord ontbreekt of is ongeldig.",
       "bookingCalendarNotHosted": "Deze agenda hoort niet bij een host van deze boekingspagina. Neem de id’s uit conflictCalendars.",
-      "bookingCustomNameRequired": "Vul de naam in die wordt getoond, of kies een andere optie bij ‘Getoonde naam’.",
-      "bookingDatesInvalid": "‘Boekbaar tot en met’ moet op of na ‘Boekbaar vanaf’ liggen.",
+      "bookingCustomNameRequired": "Vul de naam in die wordt getoond, of kies een andere optie bij “Getoonde naam”.",
+      "bookingDatesInvalid": "“Boekbaar tot en met” moet op of na “Boekbaar vanaf” liggen.",
       "bookingHostsNotAllowed": "Alleen een beheerder kan andere leden als hosts toevoegen.",
       "bookingHostWithoutCalendar": "Dit lid heeft geen gekoppelde agenda en kan geen host van een boekingspagina zijn.",
       "bookingHoursInvalid": "Het einde moet na het begin liggen.",
-      "bookingImageRequired": "Upload een afbeelding, of kies een andere optie bij ‘Afbeelding’.",
+      "bookingImageRequired": "Upload een afbeelding, of kies een andere optie bij “Afbeelding”.",
       "bookingLinkHasUpcomingBookings": "Deze boekingspagina heeft nog aankomende boekingen ({count}). Pauzeer de pagina met de schakelaar of annuleer eerst deze boekingen.",
       "bookingLinkLimitReached": "Je kunt maximaal {limit} boekingspagina's hebben. Verwijder er een om een nieuwe te maken.",
       "bookingLinkNotFound": "ID van boekingspagina niet gevonden of niet toegankelijk.",
@@ -2045,7 +2045,7 @@
       "emailRecipientsRequired": "Voeg minstens één ontvanger toe bij Aan, Cc of Bcc.",
       "emailVerificationRequired": "Verifieer je e-mailadres om dit account te blijven gebruiken. Log in op de app en vraag een nieuwe verificatielink aan.",
       "enterpriseCheckoutUnavailable": "Enterprise-werkruimtes worden handmatig gefactureerd en kunnen geen zelfbediende checkout starten.",
-      "filterBetweenInvalidArrayLength": "De operator 'between' vereist een array met precies 2 elementen.",
+      "filterBetweenInvalidArrayLength": "De operator “between” vereist een array met precies 2 elementen.",
       "generic": "Er is een fout opgetreden.",
       "incomingWebhookMappingInvalid": "Controleer de veldtoewijzing: elk toegewezen veld moet een veld van deze lijst zijn dat een webhook kan vullen, en upsert heeft een toegewezen koppelveld nodig.",
       "incomingWebhookNotFound": "Deze inkomende webhook is niet gevonden.",
@@ -2133,12 +2133,12 @@
       "recordOperationFailed": "De achtergrondbewerking is mislukt. Probeer het opnieuw.",
       "recordOperationNotFound": "Deze achtergrondbewerking is niet beschikbaar.",
       "recordOperationSettled": "Deze achtergrondbewerking is al afgerond.",
-      "recordOptionInvalid": "\"{value}\" is geen optie van {field} ({fieldId}). Gebruik een van deze optie-ID's: {validValues}.",
+      "recordOptionInvalid": "“{value}” is geen optie van {field} ({fieldId}). Gebruik een van deze optie-ID's: {validValues}.",
       "recordProtected": "Dit record wordt beheerd door een systeemworkflow.",
       "recordQueryFieldUnknown": "Veld {fieldId} is onbekend of nog niet gepubliceerd voor deze lijst. Geef velden door als array van actuele veld-ID's uit het huidige recordmodel.",
       "recordReadOnlyField": "Dit veld wordt berekend. Wijzig de definitie om handmatig waarden in te voeren.",
       "recordRelationConflict": "Deze koppeling voldoet niet aan de relatieregels.",
-      "recordSavedViewIncompatible": "De opgeslagen weergave \"{viewName}\" ({viewId}) gebruikt nog \"{columnLabel}\" ({columnId}). Werk die weergave bij of verwijder haar en probeer het daarna opnieuw.",
+      "recordSavedViewIncompatible": "De opgeslagen weergave “{viewName}” ({viewId}) gebruikt nog “{columnLabel}” ({columnId}). Werk die weergave bij of verwijder deze, en probeer het daarna opnieuw.",
       "recordSchemaChanged": "Het datamodel is gewijzigd. Vernieuw en probeer het opnieuw.",
       "recordSublistNested": "Een sublijst kan geen eigen sublijsten hebben. Koppel de lijst in plaats daarvan aan de bovenliggende lijst van de sublijst.",
       "recordTransactionEnded": "De wijziging duurde te lang en is niet opgeslagen. Probeer een kleinere wijziging of neem contact op met support.",
@@ -2501,7 +2501,7 @@
       "logo": "Customermates-logo"
     },
     "inputs": {
-      "addOption": "\"{value}\" toevoegen",
+      "addOption": "“{value}” toevoegen",
       "avatarUrl": "Avatar-URL",
       "bodyTemplate": "Bodysjabloon",
       "changedFields": "Gewijzigde velden",
@@ -2712,7 +2712,7 @@
       "paginationRange": "{from}-{to} van {total}",
       "previousPage": "Vorige pagina",
       "rowsPerPage": "Rijen per pagina",
-      "search": "Zoeken..."
+      "search": "Zoeken…"
     },
     "themes": {
       "dark": "Donker",
@@ -2741,7 +2741,7 @@
   "CompanyInviteModal": {
     "description": "Deel deze link met gebruikers die je wilt uitnodigen voor je bedrijf.",
     "expiresAt": "Verloopt op {date}.",
-    "generating": "Link wordt gemaakt...",
+    "generating": "Link wordt aangemaakt…",
     "label": "Uitnodigingslink"
   },
   "CompanyUserModal": {
@@ -3050,7 +3050,7 @@
       "title": "Recente activiteit"
     },
     "addCard": "Widget toevoegen",
-    "deleteView": "\"{name}\" verwijderen? {count, plural, =0 {Er zitten geen widgets in.} one {De widget gaat mee naar de prullenbak:} other {De # widgets gaan mee naar de prullenbak:}}",
+    "deleteView": "“{name}” verwijderen? {count, plural, =0 {Er zitten geen widgets in.} one {De widget gaat mee naar de prullenbak:} other {De # widgets gaan mee naar de prullenbak:}}",
     "displayTypeRequirements": {
       "grouping": "Kies een groepering om groepen te rangschikken.",
       "noGrouping": "Stel Groeperen op in op Geen groepering om één getal te tonen.",
@@ -3533,7 +3533,7 @@
     "noResults": "Geen resultaten",
     "normalText": "Gewone tekst",
     "numberedList": "Genummerde lijst",
-    "placeholder": "Typ '/' voor opdrachten...",
+    "placeholder": "Typ / voor opdrachten…",
     "removeLink": "Link verwijderen",
     "strikethrough": "Doorgestreept",
     "table": "Tabel",
@@ -3544,7 +3544,7 @@
     "tableDeleteRow": "Rij verwijderen",
     "taskList": "Takenlijst",
     "underline": "Onderstreept",
-    "urlPlaceholder": "Voer een URL in..."
+    "urlPlaceholder": "Voer een URL in…"
   },
   "EditorTabs": {
     "invalid": "Bevat fouten"
@@ -3576,7 +3576,7 @@
   },
   "EntityChannels": {
     "addChannel": {
-      "addAs": "\"{value}\" toevoegen als {provider}",
+      "addAs": "“{value}” toevoegen als {provider}",
       "addAsLabel": "Toevoegen als",
       "noResults": "Geen resultaten gevonden.",
       "searching": "Zoeken…",
@@ -3722,9 +3722,9 @@
     "hintAskMate": "Vraag het aan Mate",
     "hintNavigate": "Navigeren",
     "hintOpen": "Openen",
-    "loading": "Zoeken...",
+    "loading": "Zoeken…",
     "noResults": "Geen resultaten gevonden",
-    "placeholder": "Zoeken...",
+    "placeholder": "Zoeken…",
     "staleItem": "Dit item bestaat niet meer en is verwijderd uit je recent geopende items."
   },
   "HomepageIntegrations": {
@@ -3766,7 +3766,7 @@
       "bccLabel": "Bcc",
       "ccBccToggle": "Cc/Bcc",
       "ccLabel": "Cc",
-      "createContact": "\"{query}\" aanmaken",
+      "createContact": "“{query}” aanmaken",
       "draftAttachmentsUnsupported": "Verwijder de bijlagen voordat je dit concept opslaat.",
       "draftChangedNotice": "Dit concept is gewijzigd nadat je het opende. Je tekst staat er nog: laad de nieuwste versie of verstuur de jouwe.",
       "draftDiscardFailed": "Het concept kon niet worden weggegooid",
@@ -3795,10 +3795,10 @@
       "sendStarted": "Bericht wordt verzonden",
       "subjectPlaceholder": "Onderwerp",
       "toLabel": "Aan",
-      "typeMessage": "Typ een bericht...",
+      "typeMessage": "Typ een bericht…",
       "unnamed": "Naamloos",
       "updateDraft": "Concept bijwerken",
-      "writeReply": "Schrijf een antwoord..."
+      "writeReply": "Schrijf een antwoord…"
     },
     "conversationRegion": "Gesprek",
     "copyAddress": "{address} kopiëren",
@@ -3835,9 +3835,9 @@
       "movedHidden": "Verplaatst naar {folder}. Het verschijnt niet meer in je inbox.",
       "moveMessage": "Deze e-mail verplaatsen naar…",
       "moveNothing": "Niets te verplaatsen naar {folder}.",
-      "movePartial": "Een deel van dit gesprek is verplaatst naar {folder}. {failed} bericht(en) kon(den) niet worden verplaatst.",
+      "movePartial": "Een deel van dit gesprek is verplaatst naar {folder}. Berichten die niet konden worden verplaatst: {failed}.",
       "moveRateLimited": "Het ordenen in {folder} is gestopt omdat de provider het aantal verzoeken beperkt. Probeer de rest {retryAfter, select, later {later} other {{retryAfter}}} opnieuw.",
-      "moveStopped": "{moved} e-mail(s) verplaatst naar {folder}, daarna gestopt: {reason}"
+      "moveStopped": "E-mails verplaatst naar {folder}: {moved}. Daarna gestopt: {reason}"
     },
     "groupThread": "Groep ({count, plural, one {# lid} other {# leden}})",
     "hideQuotedText": "Geciteerde tekst verbergen",
@@ -4105,7 +4105,7 @@
     "title": "Juridische documenten bijgewerkt"
   },
   "Loading": {
-    "text": "Laden..."
+    "text": "Laden…"
   },
   "MagicLinkEmail": {
     "cta": "Inloggen bij Customermates",
@@ -4767,7 +4767,7 @@
       "uploadSubmitted": "Google heeft {count} conversies ontvangen om te verwerken. Controleer de import later in Google Ads.",
       "uploadUnavailable": "Google was niet bereikbaar voor de upload. Er is niets verstuurd; probeer het later opnieuw.",
       "uploadValidated": "Alleen validatie: Google heeft {count} conversies gecontroleerd en er geen geïmporteerd.",
-      "withoutColumnCount": "Google-conversies die in dit bestand zijn weggelaten: {count}. Hun klik bevatte een gbraid- of wbraid-ID, waarvoor het uploadsjabloon van Google geen kolom heeft. ‘Naar Google Ads sturen’ meldt ze."
+      "withoutColumnCount": "Google-conversies die in dit bestand zijn weggelaten: {count}. Hun klik bevatte een gbraid- of wbraid-ID, waarvoor het uploadsjabloon van Google geen kolom heeft. “Naar Google Ads sturen” meldt ze."
     },
     "growth": {
       "description": "Naast {workspaces} nieuwe werkruimtes",
@@ -5264,7 +5264,7 @@
       "copyLink": "Formulierlink kopiëren",
       "description": "Mensen vullen het in via een link of op je website, en elke inzending wordt een record in deze lijst.",
       "linkCopied": "Formulierlink gekopieerd",
-      "loading": "Formulier controleren …",
+      "loading": "Formulier controleren…",
       "menu": "Openbaar formulier",
       "none": "Verzamel inzendingen via een link of je website",
       "status": "{state, select, on {Aan} other {Uit}} · {count, plural, one {# inzending} other {# inzendingen}}",
@@ -6561,7 +6561,7 @@
     "dragSection": "Sectie {section} verplaatsen",
     "emptySection": "Sleep items hierheen of gebruik Verplaatsen naar sectie",
     "hide": "Verbergen in zijbalk",
-    "hint": "Sleep de handgrepen om items en secties te herordenen, of gebruik de …-menu's. Items kunnen op het hoogste niveau of in een sectie staan. Klik op de naam van een sectie om die te hernoemen.",
+    "hint": "Sleep de handgrepen om items en secties te herordenen, of gebruik de menu's met de drie puntjes. Items kunnen op het hoogste niveau of in een sectie staan. Klik op de naam van een sectie om die te hernoemen.",
     "itemActions": "Opties voor {item}",
     "moveDown": "Omlaag verplaatsen",
     "moveToSection": "Verplaatsen naar sectie",
@@ -7491,7 +7491,7 @@
     },
     "unnamedCreated": "{name} (aangemaakt op {date})",
     "unnamedPrompt": {
-      "description": "Deze werkruimte heeft nog geen naam, dus het werkruimtemenu toont alleen \"Werkruimte\". Met een naam kan elk lid je werkruimtes uit elkaar houden.",
+      "description": "Deze werkruimte heeft nog geen naam, dus het werkruimtemenu toont alleen “Werkruimte”. Met een naam kan elk lid je werkruimtes uit elkaar houden.",
       "title": "Geef deze werkruimte een naam"
     }
   },
