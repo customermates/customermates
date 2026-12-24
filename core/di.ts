@@ -59,28 +59,7 @@ import { UpsertRecordMapWidgetInteractor } from "@/features/widget/record-map-wi
 import { PreviewRecordCalendarWidgetInteractor } from "@/features/widget/preview-record-calendar-widget.interactor";
 import { PreviewRecordMapWidgetInteractor } from "@/features/widget/preview-record-map-widget.interactor";
 import { wikiWebsiteNetwork } from "@/ee/wiki-crawl/wiki-website-network";
-/**
- * Application dependency injection - single source of truth for everything wired
- * into the Next.js app, including the in-process workflow steps.
- *
- * Structure:
- *   Section 1: Imports (concrete classes only, from specific files)
- *   Section 2: Repo getters (fresh per call)
- *   Section 3: Service getters (fresh per call)
- *   Section 4: Interactor getters (fresh per call, deps from getters)
- *
- * The auth chain returns `Redirect` outcomes instead of calling `redirect()`
- * from `next/navigation` directly, so it stays framework-agnostic and
- * workflow-worker-safe. Outcome translation lives in
- * `features/auth/next/require.ts` (page guards) and in
- * `core/utils/action-result.ts`'s `serializeResult` (server actions), both
- * imported only on the Next.js side. Never add an import here that pulls
- * `next/navigation` at module load.
- */
 
-// ─── Section 1: Imports ─────────────────────────────────────────────────────
-
-// Repos
 import { GetCalendarByIdInteractor } from "@/ee/calendar/get-calendar-by-id.interactor";
 import { GetCalendarEventByIdInteractor } from "@/ee/calendar/get-calendar-event-by-id.interactor";
 import { GetCalendarEventsInteractor } from "@/ee/calendar/get-calendar-events.interactor";
@@ -252,7 +231,6 @@ import { PrismaWikiPageProposalRepo } from "@/features/wiki/prisma-wiki-page-pro
 import { PrismaWikiSectionRepo } from "@/features/wiki/prisma-wiki-section.repository";
 import { PrismaWikiKnowledgeGapRepo } from "@/features/wiki/prisma-wiki-knowledge-gap.repository";
 import { PrismaWikiGraphRepo } from "@/features/wiki/prisma-wiki-graph.repository";
-// Services
 import { BackgroundTaskService } from "@/core/utils/background-task.service";
 import { MessagingService } from "@/ee/messaging/messaging.service";
 import { IngestUnipileWebhookInteractor } from "@/ee/messaging/webhooks/ingest-unipile-webhook.interactor";
@@ -295,10 +273,7 @@ import { ActiveWorkspaceService } from "@/features/workspace/active-workspace.se
 import { HandOverPublicEndpointsService } from "@/features/workspace/hand-over-public-endpoints.service";
 import { WorkspaceDepartureService } from "@/features/workspace/workspace-departure.service";
 import { WorkspaceSlugResolver } from "@/features/workspace/workspace-slug-resolver";
-// Task Listeners
 import { DomainEvent } from "@/features/event/domain-events";
-// Contacts interactors
-// Data transfer interactors
 import { QueryParamsPrecheckInteractor } from "@/core/base/query-params-precheck.interactor";
 import { ValidateConnectedAccountIdsInteractor } from "@/core/validation/validators/validate-connected-account-ids.interactor";
 import { ValidateThreadIdsInteractor } from "@/core/validation/validators/validate-thread-ids.interactor";
@@ -311,11 +286,6 @@ import { ExportRecordWorkbookInteractor } from "@/features/data-transfer/export/
 import { requestRecordWorkbookLabels } from "@/features/data-transfer/export/record-workbook-labels";
 import { ImportRecordsInteractor } from "@/features/data-transfer/import/import-records.interactor";
 import { ImportSpreadsheetInteractor } from "@/features/data-transfer/spreadsheet/import-spreadsheet.interactor";
-// Organizations interactors
-// Deals interactors
-// Services interactors
-// Tasks interactors
-// User interactors
 import { CompleteOnboardingWizardInteractor } from "@/features/onboarding-wizard/complete-onboarding-wizard.interactor";
 import { GetOnboardingWizardProgressInteractor } from "@/features/onboarding-wizard/get-onboarding-wizard-progress.interactor";
 import { SaveOnboardingWizardProgressInteractor } from "@/features/onboarding-wizard/save-onboarding-wizard-progress.interactor";
@@ -329,7 +299,6 @@ import { WorkspaceRegistrationService } from "@/features/user/register/workspace
 import { RegisterUserInteractor } from "@/features/user/register/register-user.interactor";
 import { AdminUpdateUserDetailsInteractor } from "@/features/user/upsert/admin-update-user-details.interactor";
 import { UpdateUserDetailsInteractor } from "@/features/user/upsert/update-user-details.interactor";
-// Workspace interactors
 import { CreateWorkspaceInteractor } from "@/features/workspace/create-workspace.interactor";
 import { GetMemberRemovalInteractor } from "@/features/workspace/get-member-removal.interactor";
 import { JoinWorkspaceInteractor } from "@/features/workspace/join-workspace.interactor";
@@ -346,7 +315,6 @@ import { RemoveWorkspaceMemberInteractor } from "@/features/workspace/remove-wor
 import { RenameWorkspaceInteractor } from "@/features/workspace/rename-workspace.interactor";
 import { UpdateWorkspaceSlugInteractor } from "@/features/workspace/update-workspace-slug.interactor";
 import { WithdrawWorkspaceRequestInteractor } from "@/features/workspace/withdraw-workspace-request.interactor";
-// Auth interactors
 import { ContinueWithSocialsInteractor } from "@/features/auth/continue-with-socials.interactor";
 import { DecideMcpConsentInteractor } from "@/features/auth/decide-mcp-consent.interactor";
 import { ListMcpConsentWorkspacesInteractor } from "@/features/auth/list-mcp-consent-workspaces.interactor";
@@ -361,7 +329,6 @@ import { ResetPasswordInteractor } from "@/features/auth/reset-password.interact
 import { SignInWithEmailInteractor } from "@/features/auth/sign-in-with-email.interactor";
 import { SignOutInteractor } from "@/features/auth/sign-out.interactor";
 import { SignUpWithEmailInteractor } from "@/features/auth/sign-up-with-email.interactor";
-// Company interactors
 import { env } from "@/env";
 import { ChooseWorkspaceOnboardingInteractor } from "@/features/company/choose-workspace-onboarding.interactor";
 import { GetCompanyInteractor } from "@/features/company/get-company.interactor";
@@ -370,20 +337,17 @@ import { GetInvitationLinkInteractor } from "@/features/company/get-invitation-l
 import { InviteTokenValidationInteractor } from "@/features/company/invite-token-validation.interactor";
 import { InviteUsersByEmailInteractor } from "@/features/company/invite-users-by-email.interactor";
 import { OpenInvitationInteractor } from "@/features/company/open-invitation.interactor";
-// Role interactors
 import { DeleteRoleInteractor } from "@/features/role/delete-role.interactor";
 import { GetRoleEditorInteractor } from "@/features/role/get-role-editor.interactor";
 import { GetRolesInteractor } from "@/features/role/get-roles.interactor";
 import { RoleManagementService } from "@/features/role/role-management.service";
 import { UpsertRoleInteractor } from "@/features/role/upsert-role.interactor";
-// Widget interactors
 import { DeleteWidgetInteractor } from "@/features/widget/delete-widget.interactor";
 import { GetCompanyWidgetsInteractor } from "@/features/widget/get-company-widgets.interactor";
 import { GetWidgetByIdInteractor } from "@/features/widget/get-widget-by-id.interactor";
 import { GetWidgetsInteractor } from "@/features/widget/get-widgets.interactor";
 import { GetWidgetSummariesInteractor } from "@/features/widget/get-widget-summaries.interactor";
 import { UpdateWidgetLayoutsInteractor } from "@/features/widget/update-widget-layouts.interactor";
-// Messaging interactors
 import { CountChannelsNeedingActionInteractor } from "@/ee/messaging/connect/count-channels-needing-action.interactor";
 import { CreateAuthLinkInteractor } from "@/ee/messaging/connect/create-auth-link.interactor";
 import { DeleteAccountForBillingService } from "@/ee/messaging/connect/delete-account-for-billing.service";
@@ -471,7 +435,6 @@ import { ProcessMessageReactionWebhookInteractor } from "@/ee/messaging/webhooks
 import type { UnipileWebhookHandlerMap } from "@/ee/messaging/webhooks/process-unipile-webhook.interactor";
 import { ProcessUnipileWebhookInteractor } from "@/ee/messaging/webhooks/process-unipile-webhook.interactor";
 import { ProcessRelationWebhookInteractor } from "@/ee/messaging/webhooks/relation/process-relation-webhook.interactor";
-// Webhook interactors
 import { DeleteWebhookInteractor } from "@/features/webhook/delete-webhook.interactor";
 import { GetWebhookByIdInteractor } from "@/features/webhook/get-webhook-by-id.interactor";
 import { GetWebhookDeliveriesInteractor } from "@/features/webhook/get-webhook-deliveries.interactor";
@@ -502,11 +465,8 @@ import { PinWikiGraphNodeInteractor } from "@/features/wiki/pin-wiki-graph-node.
 import { StartWikiHomepageSetupInteractor } from "@/features/wiki/start-wiki-homepage-setup.interactor";
 import { GetWikiHomepageSetupStateInteractor } from "@/features/wiki/get-wiki-homepage-setup-state.interactor";
 import { FailWikiWebsiteCrawlInteractor } from "@/ee/wiki-crawl/fail-wiki-website-crawl.interactor";
-// Custom Column interactors
-// Search interactor
 import { ResolveRecordSearchInteractor } from "@/features/records/resolve-record-search.interactor";
 import { SearchRecordsInteractor } from "@/features/records/search-records.interactor";
-// P13n interactors
 import { DeleteDataViewInteractor } from "@/features/data-view/delete-data-view.interactor";
 import { SaveDataViewStateInteractor } from "@/features/data-view/save-data-view-state.interactor";
 import { SelectDataViewInteractor } from "@/features/data-view/select-data-view.interactor";
@@ -516,13 +476,11 @@ import { GetDataViewShareOptionsInteractor } from "@/features/data-view/get-data
 import { UpsertDataViewInteractor } from "@/features/data-view/upsert-data-view.interactor";
 import { GetP13nInteractor } from "@/features/p13n/get-p13n.interactor";
 import { UpsertP13nInteractor } from "@/features/p13n/upsert-p13n.interactor";
-// Feedback interactor
 import {
   CONTACT_INQUIRY_LIMITS,
   SendContactInquiryInteractor,
 } from "@/features/contact/send-contact-inquiry.interactor";
 import { SendFeedbackInteractor } from "@/features/feedback/send-feedback.interactor";
-// API Key interactors
 import { CreateApiKeyInteractor } from "@/features/api-key/create-api-key.interactor";
 import { DeleteApiKeyInteractor } from "@/features/api-key/delete-api-key.interactor";
 import { AuthorizeMcpConnectionInteractor } from "@/features/auth/authorize-mcp-connection.interactor";
@@ -530,14 +488,12 @@ import { GetApiKeysInteractor } from "@/features/api-key/get-api-keys.interactor
 import { DisconnectConnectedAppInteractor } from "@/features/connected-apps/disconnect-connected-app.interactor";
 import { GetConnectedAppsInteractor } from "@/features/connected-apps/get-connected-apps.interactor";
 import { PrismaConnectedAppRepo } from "@/features/connected-apps/prisma-connected-app.repository";
-// EE Subscription interactors
 import { AbandonCheckoutInteractor } from "@/ee/subscription/abandon-checkout.interactor";
 import { CreateCheckoutSessionInteractor } from "@/ee/subscription/create-checkout-session.interactor";
 import { GetBillingPortalUrlInteractor } from "@/ee/subscription/get-billing-portal-url.interactor";
 import { GetSubscriptionInteractor } from "@/ee/subscription/get-subscription.interactor";
 import { ProcessLemonSqueezyWebhookInteractor } from "@/ee/subscription/process-lemon-squeezy-webhook.interactor";
 import { RefreshSubscriptionInteractor } from "@/ee/subscription/refresh-subscription.interactor";
-// EE Lifecycle interactors (cron consumers)
 import { DeactivateUsersAfterSubscriptionGracePeriodInteractor } from "@/ee/lifecycle/deactivate-users-after-subscription-grace-period.interactor";
 import { DeleteConnectedAccountsForExpiredTrialsInteractor } from "@/ee/lifecycle/delete-connected-accounts-for-expired-trials.interactor";
 import { DeleteConnectedAccountsForInactiveOwnersInteractor } from "@/ee/lifecycle/delete-connected-accounts-for-inactive-owners.interactor";
@@ -548,7 +504,6 @@ import { SendTrialExtensionOfferInteractor } from "@/ee/lifecycle/send-trial-ext
 import { SendWelcomeAndDemoInteractor } from "@/ee/lifecycle/send-welcome-and-demo.interactor";
 import { AcceptLegalDocumentsInteractor } from "@/features/legal/accept-legal-documents.interactor";
 import { GetLegalStatusInteractor } from "@/features/legal/get-legal-status.interactor";
-// Webhook delivery interactor (workflow task consumer)
 import { DeliverWebhookInteractor } from "@/features/webhook/deliver-webhook.interactor";
 import { AgentUsageService } from "@/ee/agent-chat/agent-usage.service";
 import { ArchiveAgentConversationInteractor } from "@/ee/agent-chat/archive-agent-conversation.interactor";
@@ -741,7 +696,6 @@ const getFileStorageDriver = (name: string = env.FILE_STORAGE_DRIVER, companyId?
   if (name === "vercel-blob") return new VercelBlobFileStorageDriver(vercelBlobClient);
   throw new Error(`The ${name} file storage driver is unknown`);
 };
-// Record files: uploads, downloads, storage quota and lifecycle
 const getRecordFileLinks = () => new RecordFileLinks(env.BETTER_AUTH_SECRET, env.BASE_URL);
 const getRecordFileQuotaService = () =>
   new RecordFileQuotaService(
@@ -1185,8 +1139,6 @@ export const getOperatorRepo = () =>
   });
 export const getOperatorAccessRepo = () => new PrismaOperatorAccessRepo();
 
-// ─── Section 3: Services ────────────────────────────────────────────────────
-
 export const getEmailService = () => new EmailService();
 export const getAuthService = () => new AuthService(getEmailService());
 export const getOperatorAccessService = () => new OperatorAccessService(getAuthService(), getOperatorAccessRepo());
@@ -1379,8 +1331,6 @@ export const getThreadIdsValidator = () => new ValidateThreadIdsInteractor(getMe
 export const getConnectedAccountIdsValidator = () =>
   new ValidateConnectedAccountIdsInteractor(getConnectedAccountRepo());
 
-// --- User ---
-
 export const getRegisterUserInteractor = () =>
   new RegisterUserInteractor(
     getAuthService(),
@@ -1471,8 +1421,6 @@ export const getGetUsersInteractor = () =>
 
 export const getGetUsersApiInteractor = () =>
   new GetUsersInteractor(getUserRepo(), getDataViewStateRepo(), "api", getQueryParamsPrecheck());
-
-// --- Workspace ---
 
 export const getListMyWorkspacesInteractor = () =>
   new ListMyWorkspacesInteractor(getAuthService(), getActiveWorkspaceService(), getUserRepo());
@@ -1570,8 +1518,6 @@ export const getJoinWorkspaceInteractor = () =>
     getPlanLimitsService(),
   );
 
-// --- Auth ---
-
 export const getSignInWithEmailInteractor = () => new SignInWithEmailInteractor(getAuthService());
 
 export const getSignUpWithEmailInteractor = () =>
@@ -1625,8 +1571,6 @@ export const getListAccountWorkspacesInteractor = () =>
     new PrismaPlanUsageRepo(),
   );
 
-// --- Company ---
-
 export const getGetCompanyInteractor = () => new GetCompanyInteractor(getCompanyRepo());
 
 export const getGetOrCreateInviteTokenInteractor = () => new GetOrCreateInviteTokenInteractor(getCompanyRepo());
@@ -1654,8 +1598,6 @@ export const getChooseWorkspaceOnboardingInteractor = () =>
     getInviteTokenCookieRepo(),
   );
 
-// --- Role ---
-
 export const getRoleManagementService = () => {
   const records = getRecordRepo();
   return new RoleManagementService(
@@ -1677,8 +1619,6 @@ export const getGetRolesApiInteractor = () =>
   new GetRolesInteractor(getRoleRepo(), getDataViewStateRepo(), "api", getQueryParamsPrecheck());
 
 export const getDeleteRoleInteractor = () => new DeleteRoleInteractor(getRoleManagementService());
-
-// --- Widget ---
 
 export const getGetWidgetsInteractor = () =>
   new GetWidgetsInteractor(getWidgetRepo(), getDataViewStateRepo(), getWidgetDtoReader());
@@ -1760,8 +1700,6 @@ export const getWikiWebsiteSynthesisService = () =>
     NO_WIKI_SYNTHESIS_BRIEF,
   );
 
-// --- Webhook ---
-
 export const getGetWebhooksInteractor = () =>
   new GetWebhooksInteractor(getWebhookRepo(), getDataViewStateRepo(), "interactive", getQueryParamsPrecheck());
 export const getGetWebhooksApiInteractor = () =>
@@ -1801,8 +1739,6 @@ export const getResendWebhookDeliveryInteractor = () =>
     getBackgroundTaskService(),
     getWebhookDeliveryIdsValidator(),
   );
-
-// --- Messaging ---
 
 export const getCreateAuthLinkInteractor = () =>
   new CreateAuthLinkInteractor(
@@ -2488,19 +2424,13 @@ export const getAcceptRelationRequestInteractor = () =>
 export const getCancelRelationRequestInteractor = () =>
   new CancelRelationRequestInteractor(getConnectedAccountRepo(), getMessagingService(), getEntitlementService());
 
-// --- Search ---
-
 export const getSearchRecordsInteractor = () => new SearchRecordsInteractor(getRecordRepo(), getRecordAccessPolicy());
 export const getResolveRecordSearchInteractor = () =>
   new ResolveRecordSearchInteractor(getRecordRepo(), getRecordAccessPolicy());
 
-// --- P13n ---
-
 export const getUpsertP13nInteractor = () => new UpsertP13nInteractor(getP13nRepo());
 
 export const getGetP13nInteractor = () => new GetP13nInteractor(getP13nRepo());
-
-// --- Data views ---
 
 export const getRecordViewPolicy = () => new RecordViewPolicy(getRecordRepo(), getRecordAccessPolicy());
 
@@ -2526,13 +2456,9 @@ export const getGetDataViewShareOptionsInteractor = () => new GetDataViewShareOp
 export const getResetDataViewStateInteractor = () =>
   new ResetDataViewStateInteractor(getDataViewRepo(), getRecordViewPolicy());
 
-// --- Feedback ---
-
 export const getFeedbackCreator = () => new FeedbackCreator(getEmailService());
 
 export const getSendFeedbackInteractor = () => new SendFeedbackInteractor(getFeedbackCreator());
-
-// --- Contact ---
 
 const contactInquiryLimiters = {
   perVisitor: new TokenBucketRateLimiter(
@@ -2543,8 +2469,6 @@ const contactInquiryLimiters = {
 };
 export const getSendContactInquiryInteractor = () =>
   new SendContactInquiryInteractor(getEmailService(), contactInquiryLimiters);
-
-// --- API Key ---
 
 export const getCreateApiKeyInteractor = () => new CreateApiKeyInteractor(getAuthService(), getWorkspacePlanService());
 
@@ -2557,8 +2481,6 @@ export const getGetConnectedAppsInteractor = () =>
 
 export const getDisconnectConnectedAppInteractor = () => new DisconnectConnectedAppInteractor(getAuthService());
 export const getAuthorizeMcpConnectionInteractor = () => new AuthorizeMcpConnectionInteractor();
-
-// --- EE Subscription ---
 
 export const getCreateCheckoutSessionInteractor = () =>
   new CreateCheckoutSessionInteractor(
@@ -2595,8 +2517,6 @@ export const getRefreshSubscriptionInteractor = () =>
     getFreePlanPauseService(),
   );
 
-// --- EE Lifecycle (workflow cron) ---
-
 export const getSendWelcomeAndDemoInteractor = () => new SendWelcomeAndDemoInteractor(getUserRepo(), getEmailService());
 
 export const getSendTrialExtensionOfferInteractor = () =>
@@ -2626,14 +2546,10 @@ export const getSendLegalDocumentNoticesInteractor = () =>
 
 export const getExpireAdAttributionInteractor = () => new ExpireAdAttributionInteractor(getUserRepo());
 
-// --- Legal ---
-
 export const getGetLegalStatusInteractor = () => new GetLegalStatusInteractor(getEventLogRepo());
 
 export const getAcceptLegalDocumentsInteractor = () =>
   new AcceptLegalDocumentsInteractor(getEventLogRepo(), getEventService());
-
-// --- Webhook delivery (workflow task) ---
 
 export const getDeliverWebhookInteractor = () =>
   new DeliverWebhookInteractor(
@@ -2759,8 +2675,6 @@ export const getRestoreAgentConversationInteractor = () =>
 
 export const getCreateChatSupportTicketInteractor = () =>
   new CreateChatSupportTicketInteractor(getAgentChatRepo(), getFeedbackCreator());
-
-// --- Hosted-AI operator console ---
 
 export const getGetOperatorConsoleVisibilityInteractor = () =>
   new GetOperatorConsoleVisibilityInteractor(getOperatorAccessService());

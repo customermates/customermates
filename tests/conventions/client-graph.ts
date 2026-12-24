@@ -64,24 +64,23 @@ function edges(file: string): Edge[] {
   return found;
 }
 
-export type ClientGraph = { packages: Map<string, string[]>; files: Set<string> };
+export type ImportGraph = { packages: Map<string, string[]>; files: Set<string> };
 
-// A module enters the browser bundle once any path to it has crossed a "use client" boundary.
-// "use server" files stop the walk: Next replaces those imports with a network reference.
-// `import()` stops it too, because that chunk is fetched on demand and not in the first load;
-// `followLazy` walks on through it, for questions about everything a page can show.
-export function clientGraph(entries: readonly string[], { followLazy = false } = {}): ClientGraph {
+function importGraph(
+  entries: readonly string[],
+  { browser, followLazy }: { browser: boolean; followLazy: boolean },
+): ImportGraph {
   const packages = new Map<string, string[]>();
   const files = new Set<string>();
   const seen = new Map<string, string | null>();
-  const queue: { file: string; inClient: boolean }[] = [];
+  const queue: { file: string; counts: boolean }[] = [];
 
   for (const entry of entries) {
     const file = join(REPO_ROOT, entry);
     if (!existsSync(file)) continue;
-    const inClient = directive(file, "use client");
-    seen.set(`${file}|${inClient}`, null);
-    queue.push({ file, inClient });
+    const counts = !browser || directive(file, "use client");
+    seen.set(`${file}|${counts}`, null);
+    queue.push({ file, counts });
   }
 
   const chainTo = (state: string): string[] => {
@@ -95,28 +94,41 @@ export function clientGraph(entries: readonly string[], { followLazy = false } =
   };
 
   while (queue.length > 0) {
-    const { file, inClient } = queue.shift()!;
-    if (inClient) files.add(relative(REPO_ROOT, file));
+    const { file, counts } = queue.shift()!;
+    if (counts) files.add(relative(REPO_ROOT, file));
     for (const { specifier, typeOnly, dynamic } of edges(file)) {
       if (typeOnly || (dynamic && !followLazy)) continue;
       const resolved = resolveImport(specifier, file);
       if (resolved === null) {
-        if (inClient && !packages.has(specifier)) packages.set(specifier, chainTo(`${file}|${inClient}`));
+        if (counts && !packages.has(specifier)) packages.set(specifier, chainTo(`${file}|${counts}`));
         continue;
       }
-      if (directive(resolved, "use server")) continue;
-      const nextInClient = inClient || directive(resolved, "use client");
-      const state = `${resolved}|${nextInClient}`;
+      if (browser && directive(resolved, "use server")) continue;
+      const nextCounts = counts || directive(resolved, "use client");
+      const state = `${resolved}|${nextCounts}`;
       if (seen.has(state)) continue;
-      seen.set(state, `${file}|${inClient}`);
-      queue.push({ file: resolved, inClient: nextInClient });
+      seen.set(state, `${file}|${counts}`);
+      queue.push({ file: resolved, counts: nextCounts });
     }
   }
 
   return { packages, files };
 }
 
-export function reachedBy(graph: ClientGraph, id: string): string[] | null {
+// A module enters the browser bundle once any path to it has crossed a "use client" boundary.
+// "use server" files stop the walk: Next replaces those imports with a network reference.
+// `import()` stops it too, because that chunk is fetched on demand and not in the first load;
+// `followLazy` walks on through it, for questions about everything a page can show.
+export function clientGraph(entries: readonly string[], { followLazy = false } = {}): ImportGraph {
+  return importGraph(entries, { browser: true, followLazy });
+}
+
+// What a server module loads with itself: every file counts, and only `import()` stops the walk.
+export function serverGraph(entries: readonly string[]): ImportGraph {
+  return importGraph(entries, { browser: false, followLazy: false });
+}
+
+export function reachedBy(graph: ImportGraph, id: string): string[] | null {
   for (const [specifier, chain] of graph.packages)
     if (specifier === id || specifier.startsWith(`${id}/`)) return [...chain, specifier];
 

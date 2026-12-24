@@ -4,6 +4,7 @@ import { join,relative } from "node:path";
 import ts from "typescript";
 import { describe,expect,it } from "vitest";
 
+import { reachedBy,serverGraph } from "./client-graph";
 import { REPO_ROOT,walkFiles } from "./walk";
 
 const PRISMA_REPOSITORY_SPECIFIER = /prisma-[^"']*\.repository/;
@@ -120,6 +121,15 @@ describe("dependency injection boundaries", () => {
 
     expect(violations, violations.join("\n")).toEqual([]);
     expect(stale, "The allowlist only shrinks: remove files that no longer call a repository getter").toEqual([]);
+  });
+
+  it("loads nothing that needs a page request, because workflow steps load the container outside one", () => {
+    const container = serverGraph([DI_FILE]);
+    const actionResult = serverGraph(["core/utils/action-result.ts"]);
+
+    expect(reachedBy(actionResult, "next/navigation")).toEqual(["core/utils/action-result.ts", "next/navigation"]);
+    expect(container.files.size).toBeGreaterThan(1000);
+    expect(reachedBy(container, "next/navigation"), "return the redirect as an outcome instead").toBeNull();
   });
 
   it("sees the expected wiring surface", () => {

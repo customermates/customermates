@@ -42,7 +42,6 @@ export const REGISTRY_FILES: Readonly<Record<string, readonly Registry[]>> = {
   "migration-order.test.ts": registries("SHARED_TIMESTAMP_EXCEPTIONS"),
   "docs-app-links.test.ts": registries("NOT_YET_CONVERTED"),
   "docs-fixed-host.test.ts": registries("ALLOWED"),
-  "no-comments.test.ts": registries("FILE_ALLOWLIST"),
   "operator-access-boundary.test.ts": registries("UNDECORATED_ALLOWLIST"),
   "overlay-contract.test.ts": registries("FIXED_SURFACE_ALLOWLIST", "DETACHED_PANEL_EXEMPTIONS"),
   "page-state-contract.test.ts": registries("PAGE_VIEW_SWITCH_EXCEPTIONS"),
@@ -58,7 +57,6 @@ const RULE_PARAMETER_CONSTANTS: Readonly<Record<string, string>> = {
     "applicability: iframe, svg and its title element need a title attribute or element, it is not a tooltip",
   "exception-membership.ts#REVIEWED_EXCEPTION_ALLOWLIST":
     "the reviewed-addition ledger of this check; the pipeline allowlist count rejects its growth",
-  "no-comments.test.ts#ALLOWED_DIRECTIVE": "applicability: lint, TypeScript and Prettier directives are not comments",
   "raw-sql-tenancy.test.ts#ALLOWLIST_CEILING": "a size ceiling, not a member list",
   "walk.ts#SKIPPED_NAMES": "dependencies, build output and run artifacts that are not repository sources",
   "walk.ts#SKIPPED_PATHS": "generated routes and folders at the root that are not repository sources",
