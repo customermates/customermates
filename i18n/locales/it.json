@@ -4636,7 +4636,7 @@
       },
       "emailCount": "{current} di {max} e-mail · separale con una virgola o premi Invio",
       "emailPlaceholder": "collega@esempio.com",
-      "linkDescription": "Chiunque abbia questo link può unirsi al tuo team. Il link è valido per 7 giorni.",
+      "linkDescription": "Chiunque abbia questo link può chiedere di unirsi al tuo team. Il link è valido per 7 giorni.",
       "linkFailed": "Impossibile creare il link di invito.",
       "loadingLink": "Generazione del link…",
       "send": "Invia gli inviti",
@@ -4694,7 +4694,7 @@
         "title": "Apertura del tuo spazio di lavoro"
       },
       "invite": {
-        "subtitle": "Condividi il link o invita via email. Puoi farlo anche più tardi.",
+        "subtitle": "Condividi il link o invita via email, ora o più tardi. Approvi ogni persona prima che ottenga l'accesso.",
         "title": "Coinvolgi il tuo team"
       },
       "playbook": {

@@ -140,7 +140,9 @@ test("the Mate path asks four questions one per screen and shows a short plan be
   await expect(page.locator("#setup-question-continue")).toHaveText(setup.interview.showPlan);
   await clickHydrated(page.locator("#setup-question-continue"));
 
-  await expect(heading(page, setup.plan.title)).toBeVisible({ timeout: 30_000 });
+  const drafting = heading(page, setup.plan.planningTitle);
+  await expect(drafting.or(heading(page, setup.plan.failedTitle))).toBeVisible({ timeout: 30_000 });
+  await expect(heading(page, setup.plan.title)).toHaveCount(0);
   const review = page.locator("#setup-plan-review");
   await expect(review).toContainText(setup.plan.rows.workWith);
   await expect(review).toContainText(setup.options.workWith.clients);

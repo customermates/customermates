@@ -4636,7 +4636,7 @@
       },
       "emailCount": "{current} sur {max} adresses · séparez-les par une virgule ou appuyez sur Entrée",
       "emailPlaceholder": "collegue@example.com",
-      "linkDescription": "Toute personne disposant de ce lien peut rejoindre votre équipe. Le lien est valable pendant 7 jours.",
+      "linkDescription": "Toute personne disposant de ce lien peut demander à rejoindre votre équipe. Le lien est valable pendant 7 jours.",
       "linkFailed": "Impossible de créer le lien d’invitation.",
       "loadingLink": "Génération du lien…",
       "send": "Envoyer les invitations",
@@ -4694,7 +4694,7 @@
         "title": "Ouverture de votre espace de travail"
       },
       "invite": {
-        "subtitle": "Partagez le lien ou invitez par e-mail. Vous pouvez aussi le faire plus tard.",
+        "subtitle": "Partagez le lien ou invitez par e-mail, maintenant ou plus tard. Vous approuvez chaque personne avant qu’elle obtienne l’accès.",
         "title": "Faites venir votre équipe"
       },
       "playbook": {

@@ -4636,7 +4636,7 @@
       },
       "emailCount": "{current} van {max} e-mailadressen · scheid ze met een komma of druk op Enter",
       "emailPlaceholder": "collega@voorbeeld.nl",
-      "linkDescription": "Iedereen met deze link kan lid worden van je team. De link is 7 dagen geldig.",
+      "linkDescription": "Iedereen met deze link kan vragen om lid te worden van je team. De link is 7 dagen geldig.",
       "linkFailed": "De uitnodigingslink kon niet worden gemaakt.",
       "loadingLink": "Link wordt gegenereerd…",
       "send": "Uitnodigingen versturen",
@@ -4694,7 +4694,7 @@
         "title": "Je workspace wordt geopend"
       },
       "invite": {
-        "subtitle": "Deel de link of nodig uit per e-mail. Dat kan ook later.",
+        "subtitle": "Deel de link of nodig uit per e-mail, nu of later. Je keurt elke persoon goed voordat die toegang krijgt.",
         "title": "Haal je team erbij"
       },
       "playbook": {
