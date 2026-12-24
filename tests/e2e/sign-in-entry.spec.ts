@@ -12,6 +12,7 @@ import { appPath, appUrlPattern, companyPath, publicPath, publicUrlPattern, reco
 import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
 import { leaveOnASlowLine } from "./slow-line";
+import { switchTabAndReturn } from "./tabs";
 import { emailLinks, sentEmailsTo } from "./transactional-mail";
 import { anonymous } from "./view-sharing-helpers";
 import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
@@ -212,6 +213,62 @@ test("after signing in on a slow line the sign-in page stays until the app is th
     await visitor.close();
   }
 });
+
+const WAITING_TABS = [
+  {
+    waitsWith: "the sign-in form",
+    address: () => publicPath("/auth/signin"),
+    goesOnTo: "/dashboard$",
+    shows: "#dashboard-add-widget",
+  },
+  {
+    waitsWith: "the sign-in form for a protected page",
+    address: (companyId: string) => companyPath(companyId, "/automations"),
+    goesOnTo: "/automations$",
+    shows: "#automations-add",
+  },
+  {
+    waitsWith: "the sign-up form",
+    address: () => publicPath("/auth/signup"),
+    goesOnTo: "/dashboard$",
+    shows: "#dashboard-add-widget",
+  },
+];
+
+for (const { waitsWith, address, goesOnTo, shows } of WAITING_TABS) {
+  test(`a tab that waits with ${waitsWith} moves on once somebody has signed in in another tab`, async ({
+    browser,
+    database,
+    workspace,
+  }, testInfo) => {
+    test.skip(e2eAppMode() === "demo", "Demo mode has no sign-up and signs every visitor in");
+    const email = await loginEmail(database, workspace.authUserId);
+    const password = await seedPassword(database, workspace.authUserId);
+
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      await page.goto(address(workspace.companyId));
+      await expectHydrated(page.locator("#email"));
+      const waitsAt = page.url();
+
+      const otherTab = await page.context().newPage();
+      await otherTab.goto(publicPath("/auth/signin"));
+      await submitPassword(otherTab, email, password, englishMessages.SignInForm.signInCta);
+      await expect(otherTab).toHaveURL(appUrlPattern(workspace.slug, "/dashboard$"));
+      await otherTab.close();
+      expect(page.url()).toBe(waitsAt);
+
+      await switchTabAndReturn(page);
+
+      await expect(page).toHaveURL(appUrlPattern(workspace.slug, goesOnTo));
+      await expect(page.locator(shows)).toBeVisible();
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+}
 
 test("on a phone in German the sign-in page names a mistake, and the link from the mail signs in once", async ({
   browser,

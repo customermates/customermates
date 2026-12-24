@@ -55,6 +55,7 @@ Marketing pages must not load the CRM runtime (`marketing-client-graph.test.ts`;
 - The `(static)` contact form is the exception: React state validated only in its server action.
 - Typed Wiki failures use shared field errors; only revision conflicts show stale-editor recovery. Polling preserves stores, message keys and dirty content.
 - A page open in a stale workspace (another tab switched it) gets `WorkspaceChangedError` and a reload prompt; never write into a different workspace than the page was rendered for.
+- What a page does when somebody comes back to its tab goes through `useTabReturn` (`hooks/use-tab-return.ts`), which waits while a form holds unsaved changes or is being sent. `NavigationSwitch` refreshes the route. The sign-in form goes on to where it would have led (`useMoveOnWhenSignedIn`): the page it was opened for, the invitation or the app. It does so only when the `app.session_hint` cookie says that somebody has signed in since the page was opened, for example with the link from the mail; otherwise the form and what is typed stay as they are.
 
 ## Resource and loading states
 

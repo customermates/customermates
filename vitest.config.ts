@@ -46,6 +46,7 @@ export const domTestFiles = [
   "app/[locale]/__tests__/error-while-leaving.dom.test.tsx",
   "app/[locale]/(public)/auth/invitation/__tests__/workspace-invitation-card.dom.test.ts",
   "app/[locale]/(public)/auth/mcp-consent/__tests__/mcp-consent-card.dom.test.ts",
+  "app/[locale]/(entry)/__tests__/waiting-tab.dom.test.tsx",
   "app/[locale]/(entry)/auth/signin/__tests__/auth-method-tabs.dom.test.tsx",
   "app/[locale]/(entry)/auth/signin/__tests__/sign-in-links.dom.test.tsx",
   "app/[locale]/(static)/contact/__tests__/contact-form.test.ts",
