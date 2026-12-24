@@ -200,12 +200,13 @@ async function openPreview(page: Page, companyId: string, lists: SetupLists, lan
   await page.getByRole("menuitem", { name: action, exact: true }).click();
   const dialog = page.getByRole("dialog");
   await dialog.locator('input[type="file"]').setInputFiles(file);
-  for (const step of [2, 3, 4]) await openStep(dialog, language, step);
+  for (const step of [2, 3]) await openStep(dialog, language, step);
   return dialog;
 }
 
 async function importRows(dialog: Locator, language: Language, count: number) {
   const { messages, created } = LANGUAGES[language];
+  await openStep(dialog, language, 4);
   await dialog.getByRole("button", { name: messages.DataTransfer.recordImport.submit, exact: true }).click();
   await expect(dialog.getByTestId("xlsx-import-summary")).toContainText(`${count} ${created}`, { timeout: 60_000 });
 }
