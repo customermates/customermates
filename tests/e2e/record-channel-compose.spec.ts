@@ -560,12 +560,12 @@ test("opens a list-qualified inbox and preserves, saves, edits and sends channel
   await openInbox();
   await page.locator(`[data-thread-id="${threadIds[0]}"]`).click();
   const settingsControl = page
-    .getByRole("button", { name: "Thread settings", exact: true })
+    .getByRole("button", { name: "Conversation settings", exact: true })
     .and(page.locator('[data-slot="badge"]'));
   if (testInfo.project.name === "mobile") await settingsControl.click();
   else await settingsControl.press("Enter");
   await page
-    .getByRole("dialog", { name: "Thread settings", exact: true })
+    .getByRole("dialog", { name: "Conversation settings", exact: true })
     .getByRole("button", { name: "Open record: Channel company 1", exact: true })
     .click();
   await drawer.getByRole("link", { name: "Open page", exact: true }).click();

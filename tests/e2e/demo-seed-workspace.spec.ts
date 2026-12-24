@@ -107,10 +107,10 @@ test("inbox threads are listed and linked to the records they were explicitly li
   for (const threadId of [...new Set(links.map((link) => link.threadId))]) {
     await page.goto(appPath(DEMO_SLUG, `/inbox?threadId=${threadId}`));
     const settings = page
-      .getByRole("button", { name: "Thread settings", exact: true })
+      .getByRole("button", { name: "Conversation settings", exact: true })
       .and(page.locator('[data-slot="badge"]'));
     await expect(settings).toBeVisible();
-    const dialog = page.getByRole("dialog", { name: "Thread settings", exact: true });
+    const dialog = page.getByRole("dialog", { name: "Conversation settings", exact: true });
     await expect(async () => {
       if (!(await dialog.isVisible())) await settings.click();
       await expect(dialog).toBeVisible({ timeout: 1000 });

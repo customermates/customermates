@@ -550,13 +550,13 @@ Pflicht: `threadId`, `state`.
 
 #### `move_email_thread`
 
-Eine E-Mail-Konversation beim Anbieter in einen anderen Postfachordner verschieben.
+Eine E-Mail-Unterhaltung beim Anbieter in einen anderen Postfachordner verschieben.
 
 Pflicht: `threadId`, `folderId`. Optional: `messageId`.
 
 #### `manage_conversation_records`
 
-Datensätze einer zugänglichen Inbox-Konversation lesen, verknüpfen oder lösen. Die Verknüpfung gilt nur für diesen Thread, nicht für andere Konversationen oder die Kontaktdaten des Absenders an Datensätzen. Verknüpfen und Lösen erfordern expectedRevision, idempotencyKey, Inbox-Verwaltung und Änderungsrecht am Datensatz.
+Datensätze einer zugänglichen Inbox-Unterhaltung lesen, verknüpfen oder lösen. Die Verknüpfung gilt nur für diesen Thread, nicht für andere Unterhaltungen oder die Kontaktdaten des Absenders an Datensätzen. Verknüpfen und Lösen erfordern expectedRevision, idempotencyKey, Inbox-Verwaltung und Änderungsrecht am Datensatz.
 
 Pflicht: `action`, `threadId`. Optional: `ref`, `expectedRevision`, `idempotencyKey`.
 
@@ -863,7 +863,7 @@ Tarife lehnen auf demselben Weg ab. Ein selbst gehosteter Server listet die Tool
 - **Backend-Regeln gelten für jeden Aufrufer.** Die gemeinsamen Operationen prüfen Mandant, aktuellen Datensatzzugriff, Schema-Rechte, erwartete Revisionen und Transaktionsintegrität. MCP-Metadaten leiten den Client an, gewähren aber keine Rechte.
 - **Löschfolgen vorher prüfen.** Eine Löschung verschiebt den Datensatz und abhängige Datensätze in den Papierkorb, aus dem `manage_trash` sie 30 Tage lang wiederherstellt; `permanent: true`, `delete_permanently` und `empty` lassen sich nicht rückgängig machen. Die konkrete Vorschau mit dem Nutzer bestätigen und ihren Hash übergeben; geänderte Abhängigkeiten oder Versionen erfordern eine neue Vorschau.
 - **Dieselbe Anfrage wiederholen.** Nach verlorener Antwort Schlüssel und Nutzdaten beibehalten. Eine andere Änderung braucht einen neuen Schlüssel. Für vorbereitete Vorgänge den Status lesen, statt erneut anzulegen.
-- **Nachrichten als Entwürfe vorbereiten.** `save_message_draft` hält die Nachricht zur Prüfung in der Inbox. `send_email` und `send_chat_message` senden sofort, externe Clients müssen also vorher die Bestätigung einholen. Erfolg bedeutet, dass der Anbieter die Nachricht angenommen hat, nicht dass sie angekommen ist. Ein Fehler sagt, ob ein neuer Versuch helfen kann, und sein strukturiertes Ergebnis enthält nur dann `retryable: true`: Nach einer Zeitüberschreitung oder einem Anbieterfehler beim Senden zuerst die Konversation prüfen, bevor erneut gesendet wird.
+- **Nachrichten als Entwürfe vorbereiten.** `save_message_draft` hält die Nachricht zur Prüfung in der Inbox. `send_email` und `send_chat_message` senden sofort, externe Clients müssen also vorher die Bestätigung einholen. Erfolg bedeutet, dass der Anbieter die Nachricht angenommen hat, nicht dass sie angekommen ist. Ein Fehler sagt, ob ein neuer Versuch helfen kann, und sein strukturiertes Ergebnis enthält nur dann `retryable: true`: Nach einer Zeitüberschreitung oder einem Anbieterfehler beim Senden zuerst die Unterhaltung prüfen, bevor erneut gesendet wird.
 - **Aktuelle Schemas verwenden.** `tools/list` beschreibt erlaubte Argumente. Kundenschemas liefern stabile IDs und erlaubte Operationen; Namen und Beschreibungen setzen keine Regeln außer Kraft.
 
 ## Häufige Fragen [#frequently-asked-questions]

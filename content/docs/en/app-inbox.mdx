@@ -37,7 +37,7 @@ Roles are edited on [Roles](app:settings/roles). The Inbox uses the **Inbox mess
 | See the Inbox and read conversations                                                                       | **Inbox messages**: **Read access** **All**                           |
 | Reply, save or send drafts, start a conversation from a contact                                            | **Inbox messages**: **Create**                                        |
 | Discard a draft                                                                                            | **Inbox messages**: **Delete**                                        |
-| Change the state, move an email, **Refresh**, **Resync thread**, load older messages, share a conversation | **Inbox messages**: **Edit**                                          |
+| Change the state, move an email, **Refresh**, **Resync conversation**, load older messages, share a conversation | **Inbox messages**: **Edit**                                          |
 | Match a participant's address to a record, or create a record from it                                      | Read and edit access to that record; create access for a new record   |
 | Link a record to this one conversation                                                                     | **Inbox messages**: **Edit**, plus read and edit access to the record |
 | Add a Contact details field to a list                                                                      | **Data model**                                                        |
@@ -60,7 +60,7 @@ The views row starts with **All conversations**, followed by your saved views an
 
 Click its row. The browser address then points to that conversation, so you can bookmark it or send it to a teammate who can see it; an address you cannot open brings you back to the Inbox. To find the conversations of one record, pick it in the **Linked records** filter: matching uses the record's contact details and still checks your access to each conversation. Mate does not open a single conversation for you: it opens the Inbox and names the conversation.
 
-With **Edit** on **Inbox messages**, scrolling to the top of a conversation fetches older messages from the provider, once per conversation until you reload. **Resync thread** in the header fetches the whole conversation again.
+With **Edit** on **Inbox messages**, scrolling to the top of a conversation fetches older messages from the provider, once per conversation until you reload. **Resync conversation** in the header fetches the whole conversation again.
 
 ## What is in the conversation header? [#what-is-in-the-conversation-header]
 
@@ -69,9 +69,9 @@ Next to the conversation's name, left to right:
 | Control                                                  | What it does                                                                                                |
 | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | **Move conversation to folder…** (IMAP and Outlook)      | Files the conversation in another folder; needs **Edit**                                                    |
-| **Resync thread**                                        | Fetches the conversation again; needs **Edit**                                                              |
-| **Private Thread** or **Shared Thread** chip             | Opens **Thread settings**                                                                                   |
-| **Some participants have no linked record you can read** | Opens **Thread settings**; shown when you can create or edit records in a list with a Contact details field |
+| **Resync conversation**                                  | Fetches the conversation again; needs **Edit**                                                              |
+| **Private conversation** or **Shared conversation** chip | Opens **Conversation settings**                                                                             |
+| **Some participants have no linked record you can read** | Opens **Conversation settings**; shown when you can create or edit records in a list with a Contact details field |
 | State chip                                               | **Unread**, **Open**, **Closed** or **Spam**                                                                |
 
 On narrow screens the chips show icons only. On a phone the first two are in **More actions** when the conversation can be moved.
@@ -97,13 +97,13 @@ You can keep working while the move runs. Messages moved into a folder that is s
 
 ## How do I share a single conversation? [#how-do-i-share-a-single-conversation]
 
-Click **Private Thread** or **Shared Thread** in the header to open **Thread settings**. The **Share with team** switch shares just this conversation with everyone whose role can read the Inbox (**Shared to CRM**); switching it off shows **Conversation is now private**. Only the channel owner can use it, on a plan with messaging and with **Edit**. Teammates can then read the conversation, change its state and resync it, but not move it, and only you can reply while the channel itself is private.
+Click **Private conversation** or **Shared conversation** in the header to open **Conversation settings**. The **Share with team** switch shares just this conversation with everyone whose role can read the Inbox (**Shared, visible to your whole team**); switching it off shows **Conversation is now private**. Only the channel owner can use it, on a plan with messaging and with **Edit**. Teammates can then read the conversation, change its state and resync it, but not move it, and only you can reply while the channel itself is private.
 
 To share every conversation of a channel, switch on **Visibility** on the channel's **Details** tab on [Connections](app:settings/channels) (Business, Max or Enterprise). The per-conversation switch then stays on and locked.
 
 ## How do I link participants and records? [#how-do-i-link-a-participant]
 
-Messages are matched to records through their contact details: a record whose Contact details field contains an email address, phone number or profile shows every conversation with that address. A phone number also matches WhatsApp chats from the same number. Open **Thread settings**. Under **People**, each participant shows the records you can see that match their address as chips. **Link** opens a search that adds the address to the contact details of a record in any list that has a Contact details field; the **✕** on a chip removes only that match. One address can belong to several records, for example a contact and an organization, and every other conversation with the same address follows. Ordinary text fields are never used for matching.
+Messages are matched to records through their contact details: a record whose Contact details field contains an email address, phone number or profile shows every conversation with that address. A phone number also matches WhatsApp chats from the same number. Open **Conversation settings**. Under **People**, each participant shows the records you can see that match their address as chips. **Link** opens a search that adds the address to the contact details of a record in any list that has a Contact details field; the **✕** on a chip removes only that match. One address can belong to several records, for example a contact and an organization, and every other conversation with the same address follows. Ordinary text fields are never used for matching.
 
 Under **Conversation records**, the field's picker (**Link record**) attaches only this conversation to a record, for example a deal in a list without a Contact details field; other conversations with the participant stay separate. Linking never grants access to private messages or restricted records.
 

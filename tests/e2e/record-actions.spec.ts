@@ -162,7 +162,7 @@ test("beside the sidebar of a tablet an open conversation keeps its name in the 
   await openGermanTablet(page, database, workspace.userId);
   const header = page.locator("header.sticky");
   const state = header.locator("#inbox-thread-state");
-  const words = ["Geteilte Konversation", "Geschlossen"].map((word) => header.getByText(word, { exact: true }));
+  const words = ["Geteilte Unterhaltung", "Geschlossen"].map((word) => header.getByText(word, { exact: true }));
   const path = `/inbox?threadId=${threadId}`;
   await page.goto(appPath(workspace.slug, path, "de"));
   await expect(header.locator('[aria-current="page"]')).toContainText(name);

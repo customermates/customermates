@@ -158,6 +158,8 @@ const RETIRED_TERMS: Readonly<Record<string, RegExp>> = {
   admin:
     /\bworkspace administrators?\b|\bWorkspace-Administrat\w*|\bAdministratorin\w*|\bUnternehmensadmins?\b|\bPerson(?:en)? mit Admin-Rechten\b/i,
   approve: /genehmig/i,
+  conversation:
+    /\bKonversation|\b(?:Private|Shared|Resync|Select a) thread\b|\bthread settings\b|\bShared? to CRM\b|\bim CRM (?:ge)?teil/i,
 };
 
 type TextUnit = { file: string; text: string };
@@ -200,6 +202,8 @@ describe("rules 30, 33, 43, 50 and 51: retired UI names leave messages and docs"
       { file: "d", text: "Verbinde es unter API-Schlüssel & Konnektoren." },
       { file: "e", text: "Ask a workspace administrator." },
       { file: "f", text: "Eine Person mit Admin-Rechten muss die Anfrage genehmigen." },
+      { file: "g", text: "Open Thread settings and choose Shared to CRM." },
+      { file: "h", text: "Diese Konversation ist privat." },
     ];
     expect(retiredTermViolations(units)).toEqual([
       "a#archive-configuration",
@@ -211,6 +215,8 @@ describe("rules 30, 33, 43, 50 and 51: retired UI names leave messages and docs"
       "e#admin",
       "f#admin",
       "f#approve",
+      "g#conversation",
+      "h#conversation",
     ]);
   });
 });

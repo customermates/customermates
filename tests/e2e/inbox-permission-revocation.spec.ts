@@ -70,7 +70,7 @@ test("losing Inbox permission leaves the thread private without generic backgrou
   await page.goto(pagePath(page, `/inbox?threadId=${threadId}`, "de"));
   await accountLoadStarted;
   await page
-    .getByRole("button", { name: /Thread-Einstellungen|Konversationseinstellungen|Einstellungen/i })
+    .getByRole("button", { name: "Einstellungen der Unterhaltung", exact: true })
     .last()
     .click();
   const shared = page.locator("#thread-shared");
@@ -85,7 +85,7 @@ test("losing Inbox permission leaves the thread private without generic backgrou
   await expect
     .poll(() => page.evaluate(() => (window as Window & { inboxToasts?: string[] }).inboxToasts ?? []))
     .toContain(
-      "Deine Posteingang-Berechtigung hat sich geändert. Du kannst die Sichtbarkeit dieser Konversation nicht mehr ändern.",
+      "Deine Posteingang-Berechtigung hat sich geändert. Du kannst die Sichtbarkeit dieser Unterhaltung nicht mehr ändern.",
     );
   await detailPoll;
   await page.waitForLoadState("networkidle");
