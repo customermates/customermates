@@ -60,7 +60,7 @@ import { DemoSignupButton } from "./navigation/demo-signup-button";
 import { NavUser } from "./navigation/nav-user";
 import { LegalUpdateAlert } from "./navigation/legal-update-alert";
 import { FreePlanSidebarCardWithUsage, TrialSidebarCardWithFit } from "./navigation/plan-sidebar-cards";
-import { trialCardVisible } from "./navigation/trial-sidebar-card";
+import { trialCardVisible } from "./navigation/plan-card";
 import { GetStartedSidebarCard } from "./navigation/get-started-sidebar-card";
 import { FREE_PLAN_ID } from "@/core/commercial/plan-catalog";
 import { TRIAL_END_WINDOW_DAYS } from "@/core/commercial/plan-fit";

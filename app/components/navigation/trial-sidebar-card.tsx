@@ -1,7 +1,5 @@
 "use client";
 
-import type { AppMode } from "@/core/config/environment";
-import type { SubscriptionDto } from "@/ee/subscription/get-subscription.interactor";
 import type { PlanUsageDto } from "@/ee/subscription/get-plan-usage.interactor";
 import type { FreeLoss, PlanFitUsage } from "@/core/commercial/plan-fit";
 import type { ReactNode } from "react";
@@ -53,27 +51,6 @@ function dismiss(key: string) {
   dismissedInMemory.add(key);
   rememberForSession(key);
   window.dispatchEvent(new Event(DISMISS_EVENT));
-}
-
-export function trialCardVisible(input: {
-  appMode: AppMode;
-  restricted: boolean;
-  subscription: Pick<SubscriptionDto, "status" | "hasActiveSubscription" | "checkout" | "onFreePlan"> | null;
-  trialDaysLeft: number | null;
-  onBillingPage: boolean;
-  canOpenBilling: boolean;
-}): boolean {
-  return (
-    input.appMode === "cloud" &&
-    !input.restricted &&
-    input.subscription?.status === "trial" &&
-    !input.subscription.onFreePlan &&
-    !input.subscription.hasActiveSubscription &&
-    input.subscription.checkout !== "pending" &&
-    input.trialDaysLeft !== null &&
-    !input.onBillingPage &&
-    input.canOpenBilling
-  );
 }
 
 export function trialProgressPercent(daysLeft: number, trialDays: number = CLOUD_TRIAL.days): number {
