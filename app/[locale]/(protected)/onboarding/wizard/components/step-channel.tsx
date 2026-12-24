@@ -192,9 +192,12 @@ export const StepChannel = observer(({ email }: { email: string }) => {
 
   useEffect(() => {
     if (!awaitsAccount) return;
-    const timeout = window.setTimeout(() => setTimedOut(true), SYNC_POLL_GRACE_MS);
+    const timeout = window.setTimeout(() => {
+      setTimedOut(true);
+      connectedAccountsStore.startSyncPolling();
+    }, SYNC_POLL_GRACE_MS);
     return () => window.clearTimeout(timeout);
-  }, [awaitsAccount]);
+  }, [awaitsAccount, connectedAccountsStore]);
 
   const rows: ChannelRow[] = [...emailChannels];
   const linkedinRow: ChannelRow = {

@@ -1,5 +1,6 @@
 import type { Root } from "react-dom/client";
 
+import { observable, runInAction } from "mobx";
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -21,6 +22,13 @@ import { StepChannel } from "../step-channel";
 
 const FINISHING = "onboarding-channel-finishing";
 const FAILED = "onboarding-channel-failed";
+const ACCOUNT = {
+  id: "account",
+  isOwner: true,
+  provider: "google",
+  displayName: "Mia",
+  emailAddress: "mia@example.test",
+};
 
 let container: HTMLDivElement;
 let root: Root;
@@ -90,10 +98,24 @@ describe("StepChannel after the provider's sign-in", () => {
     expect(textOf(FAILED)).toContain("ConnectedAccountsCard.failedToastTitle");
   });
 
+  it("keeps looking once more after the wait and shows an account that comes late", () => {
+    const items = observable.array<object>([]);
+    returnWith("channelConnected=google&account_id=acc_1", items);
+    wait(90_000);
+    expect(startSyncPolling).toHaveBeenCalledTimes(2);
+
+    act(() => {
+      runInAction(() => items.push(ACCOUNT));
+    });
+    expect(textOf("onboarding-channel-connected")).toContain("Mia");
+    expect(textOf(FAILED)).toBeNull();
+
+    wait(180_000);
+    expect(startSyncPolling).toHaveBeenCalledTimes(2);
+  });
+
   it("shows neither a wait nor a failure once the account is there", () => {
-    returnWith("channelConnected=google&account_id=acc_1", [
-      { id: "account", isOwner: true, provider: "google", displayName: "Mia", emailAddress: "mia@example.test" },
-    ]);
+    returnWith("channelConnected=google&account_id=acc_1", [ACCOUNT]);
 
     wait(90_000);
     expect(textOf("onboarding-channel-connected")).toContain("Mia");
