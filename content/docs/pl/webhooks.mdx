@@ -342,7 +342,7 @@ Te zdarzenia używają [standardowego envelope](#what-does-the-payload-look-like
 | `booking.changed` | Rezerwacja dokonana na stronie rezerwacji zostaje anulowana lub przełożona | `bookingId`, `bookingLinkId`, `bookingLinkName`, `change` (`cancelled` lub `rescheduled`), `by` (`invitee` lub `host`), `typeId`, `recordId`, `personRecordId`, `hostUserId` oraz `answers`: `name` i `email` odwiedzającego, `startsAt`, `endsAt` i `timeZone` (po przełożeniu nowy termin), `previousStartsAt` po przełożeniu, `reason`, jeśli go podano, oraz odpowiedzi odwiedzającego według etykiety pola |
 | `automation.rule.fired` | Uruchamia się automatyzacja z krokiem **Wywołaj webhook** | `ruleId`, `ruleName`, `runId`, `trigger`, `firedAt` i `record`, który uruchomił automatyzację |
 
-We wszystkich oprócz `automation.rule.fired` `actorId` ma wartość `null`. `automation.rule.fired` trafia tylko do webhooka wskazanego w automatyzacji i tylko wtedy, gdy ten webhook wybrał to zdarzenie; `actorId` to właściciel automatyzacji. Dostawa jest zapisywana jak każda inna, z ponowieniami i ponownym wysłaniem.
+We wszystkich oprócz `automation.rule.fired` `actorId` ma wartość `null`. `automation.rule.fired` trafia tylko do webhooka wskazanego w automatyzacji i tylko wtedy, gdy ten webhook wybrał to zdarzenie; `actorId` to właściciel automatyzacji. Jej dostawa jest widoczna w **Dzienniku webhooków** jak każda inna, z ponowieniami i ponownym wysłaniem.
 
 ## Jak odbierać dane z innych narzędzi przez przychodzący webhook? [#incoming-webhooks]
 
