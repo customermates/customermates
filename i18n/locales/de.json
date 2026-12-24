@@ -1887,9 +1887,9 @@
       "inAYear": "In einem Jahr",
       "next7Days": "Nächste 7 Tage",
       "next30Days": "Nächste 30 Tage",
-      "nextMonth": "Nächsten Monat",
+      "nextMonth": "Nächster Monat",
       "startTime": "Startzeit",
-      "thisMonth": "Diesen Monat",
+      "thisMonth": "Dieser Monat",
       "today": "Heute"
     },
     "defaultData": {
@@ -3295,7 +3295,7 @@
     "boardMoveTarget": "Datensatz nach {group} verschieben.",
     "boardPickedUp": "Datensatz aufgenommen.",
     "calendar": {
-      "colorField": "Farbe nach",
+      "colorField": "Einfärben nach",
       "createOn": "Neuer Datensatz am {date}",
       "dateField": "Datumsfeld",
       "emptyRange": "In diesem Zeitraum ist nichts geplant.",
