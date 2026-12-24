@@ -8,6 +8,7 @@ import { observable, runInAction } from "mobx";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const harness = vi.hoisted(() => ({
+  locale: "en",
   rootStore: null as unknown,
   readSlots: vi.fn(),
   submit: vi.fn(),
@@ -16,7 +17,7 @@ const harness = vi.hoisted(() => ({
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string, values?: Record<string, unknown>) =>
     values ? `${key}:${JSON.stringify(values)}` : key,
-  useLocale: () => "en",
+  useLocale: () => harness.locale,
 }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => harness.rootStore }));
 vi.mock("@/app/[locale]/(public)/book/[token]/actions", () => ({
@@ -397,6 +398,41 @@ describe("PublicBookingView on the live page", () => {
 
     expect(container.querySelector("[data-booking-confirmed]")).not.toBeNull();
     expect(container.querySelector("[data-booking-manage-link]")).toBeNull();
+  });
+
+  describe("an amount a visitor types", () => {
+    const budget: PublicBookingPage["questions"][number] = {
+      fieldId: "budget",
+      label: "Budget",
+      helpText: null,
+      required: true,
+      valueType: "currency",
+      multiple: false,
+      options: [],
+      currency: "EUR",
+    };
+
+    afterEach(() => {
+      harness.locale = "en";
+    });
+
+    it.each([
+      { locale: "de", typed: "12.500", sent: "12500" },
+      { locale: "de", typed: "12.500,50", sent: "12500.50" },
+      { locale: "en", typed: "12,500.50", sent: "12500.50" },
+      { locale: "en", typed: "a few", sent: "a few" },
+    ])("reads $typed on the $locale page as $sent", async ({ locale, typed, sent }) => {
+      harness.locale = locale;
+      harness.readSlots.mockResolvedValue({ status: "available", timeZone: "UTC", slots: [slotIn(2)], nextFrom: null });
+      harness.submit.mockResolvedValue({ status: "unavailable" });
+      await renderLive({ ...LIVE_PAGE, questions: [budget] });
+      act(() => slotButtons()[0].click());
+      enter({ ...VISITOR, "public-form-field-budget": typed });
+      await book();
+
+      expect(harness.submit).toHaveBeenCalledOnce();
+      expect(harness.submit.mock.calls[0][0].answers).toEqual({ budget: sent });
+    });
   });
 
   describe("what a visitor has to enter", () => {
