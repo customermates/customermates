@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useCallback } from "react";
 import { toast } from "sonner";
 
-import { copyToClipboard } from "./clipboard";
+import { copyToClipboard } from "@/core/utils/clipboard";
 
 export function useCopyToClipboard() {
   const t = useTranslations();
