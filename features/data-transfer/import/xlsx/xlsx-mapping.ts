@@ -270,6 +270,18 @@ function personNameColumns(
   return new Map(halves.filter(([column]) => column >= 0));
 }
 
+export function joinXlsxNameColumns(
+  headers: string[],
+  options: XlsxTargetOption[],
+  rows: readonly XlsxRow[],
+  mapping: string[],
+): string[] {
+  const whole = options.find(({ target, list }) => target.kind === "field" && list);
+  const nameHeaders = headers.map((header, column) => (whole && mapping[column] === whole.key ? header : ""));
+  const halves = personNameColumns(nameHeaders, options, rows, true);
+  return halves.size === 2 ? mapping.map((key, column) => halves.get(column) ?? key) : mapping;
+}
+
 export function xlsxRecordIdColumn(headers: string[], rows: readonly XlsxRow[]): number {
   const words = headers.map(normalizeXlsxHeader);
   const holdsRecordIds = (column: number) =>

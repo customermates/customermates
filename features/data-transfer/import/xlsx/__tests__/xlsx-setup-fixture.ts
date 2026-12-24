@@ -26,7 +26,14 @@ export async function setupPeopleList(slug: TemplateSlug, locale: AppLocale) {
   const nameFieldId = resolver.field(`${key}.name`);
   if (!typeId || !nameFieldId) throw new Error(`Template ${slug} has no list of people`);
   return {
-    model: prepared.model,
+    model: {
+      ...prepared.model,
+      types: prepared.model.types.filter((type) => type.id === typeId),
+      fields: prepared.model.fields.filter((field) => field.typeId === typeId),
+      relationships: prepared.model.relationships.filter((relation) =>
+        [relation.sourceTypeId, relation.targetTypeId].includes(typeId),
+      ),
+    },
     typeId,
     nameFieldId,
     companyFieldId: resolver.field(`${key}.companyName`),

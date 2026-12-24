@@ -9,12 +9,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { IntlStore } from "@/core/stores/intl.store";
 import {
   COMPANY,
+  CONTACT,
+  contactFields,
+  contactModel,
   fields,
   labels,
   model,
   PROJECT,
   PROJECT_COMPANY,
 } from "@/features/data-transfer/import/xlsx/__tests__/xlsx-fixture";
+import { XLSX_SKIP_KEY } from "@/features/data-transfer/import/xlsx/xlsx-mapping";
 
 const harness = vi.hoisted(() => ({ intlStore: null as unknown }));
 
@@ -95,6 +99,32 @@ describe("spreadsheet import preview", () => {
       "In-BearbeitungDataTransfer.xlsxImport.issues.unknownOption:In-Bearbeitung",
       "Ada-LovelaceDataTransfer.xlsxImport.issues.unknownMember:Ada-Lovelace",
     ]);
+  });
+});
+
+describe("spreadsheet import columns", () => {
+  async function mapColumns(header: string, row: string) {
+    const store = new XlsxImportWizardStore(contactModel(), CONTACT, labels, {} as XlsxWizardPorts, "en");
+    const csv = new TextEncoder().encode(`${header}\n${row}`).buffer as ArrayBuffer;
+    await store.load("contacts.csv", Promise.resolve(csv));
+    await store.advance(String);
+    return store;
+  }
+
+  it("joins a first and a last name that are both put into the name field by hand", async () => {
+    const name = `field:${contactFields.name.id}`;
+    const store = await mapColumns("First Name;Last Name;City", "Ada;Lovelace;London");
+    for (const column of [0, 1]) store.setTarget(column, XLSX_SKIP_KEY);
+    store.setTarget(1, name);
+    expect(store.mapping).toEqual([XLSX_SKIP_KEY, name, XLSX_SKIP_KEY]);
+    store.setTarget(0, name);
+    expect(store.mapping).toEqual([`${name}:first`, `${name}:last`, XLSX_SKIP_KEY]);
+    expect(store.duplicates).toEqual([]);
+
+    store.setTarget(1, XLSX_SKIP_KEY);
+    store.setTarget(0, name);
+    store.setTarget(2, name);
+    expect(store.duplicates).toEqual([name]);
   });
 });
 

@@ -27,6 +27,7 @@ import { hasWorkspaceChanged, notifyIfWorkspaceChanged } from "@/core/errors/wor
 import {
   autoMapXlsxColumns,
   duplicateXlsxTargets,
+  joinXlsxNameColumns,
   xlsxTargetColumn,
   xlsxTargetOptions,
   XLSX_CHANNELS_KEY,
@@ -278,8 +279,9 @@ export class XlsxImportWizardStore {
   }
 
   setTarget(column: number, key: string) {
-    const next = [...this.mapping];
-    next[column] = key;
+    const chosen = [...this.mapping];
+    chosen[column] = key;
+    const next = this.sheet ? joinXlsxNameColumns(this.sheet.headers, this.options, this.sheet.rows, chosen) : chosen;
     this.mapping = next;
     this.lookups = null;
     if (this.matchKey && xlsxTargetColumn(next, this.matchKey) < 0) this.matchKey = null;
