@@ -1609,8 +1609,8 @@
       "menu": "Ações do agendamento com {name}",
       "noSlots": "Esta página não tem outros horários livres.",
       "reschedule": "Reagendar",
-      "rescheduleConfirm": "Mover agendamento",
-      "rescheduled": "Agendamento movido. {name} recebe um e-mail.",
+      "rescheduleConfirm": "Reagendar",
+      "rescheduled": "Reunião reagendada. {name} recebe um e-mail.",
       "rescheduleTitle": "Novo horário para {name}"
     },
     "hostNotice": {
@@ -2041,9 +2041,9 @@
       "emailFolderNotMovable": "Esta pasta não pode receber e-mails movidos.",
       "emailLinkColourInvalid": "Digite # seguido de 6 caracteres hexadecimais (0–9, A–F), por exemplo #1A2B3C.",
       "emailMismatch": "Os endereços de e-mail devem ser iguais.",
-      "emailNotVerified": "E-mail não verificado.",
+      "emailNotVerified": "E-mail não confirmado.",
       "emailRecipientsRequired": "Adicione pelo menos um destinatário em Para, Cc ou Cco.",
-      "emailVerificationRequired": "Verifique seu endereço de e-mail para continuar usando esta conta. Entre no app e solicite um novo link de verificação.",
+      "emailVerificationRequired": "Confirme seu endereço de e-mail para continuar usando esta conta. Entre no app e solicite um novo código de confirmação.",
       "enterpriseCheckoutUnavailable": "Os espaços de trabalho Enterprise são cobrados manualmente e não podem iniciar o checkout de autoatendimento.",
       "filterBetweenInvalidArrayLength": "O operador 'between' exige um array com exatamente 2 elementos.",
       "generic": "Ocorreu um erro.",
@@ -2541,7 +2541,7 @@
       "scheduleMinute": "Minuto",
       "schedulePreset": "Repetição",
       "scheduleWeekday": "Dia da semana",
-      "secret": "Segredo",
+      "secret": "Segredo de assinatura",
       "status": "Status",
       "theme": "Tema",
       "time": "Horário",
@@ -2660,7 +2660,7 @@
         "email": "E-mail",
         "emailAddress": "Endereço de e-mail",
         "enabled": "Ativado",
-        "entity": "Elemento",
+        "entity": "Registro",
         "event": "Evento",
         "events": "Eventos",
         "expiresAt": "Expira em",
@@ -3416,7 +3416,7 @@
       "createWithAiDescription": "Abra um chat com o Mate com esta visualização anexada e descreva o que você quer ver.",
       "delete": "Excluir visualização",
       "duplicate": "Duplicar como nova visualização",
-      "duplicateName": "Cópia de {name}",
+      "duplicateName": "{name} (cópia)",
       "editTitle": "Editar visualização",
       "linkCopied": "Link copiado",
       "menu": "Ações da visualização",
@@ -3570,9 +3570,9 @@
   "EmailVerification": {
     "dialogBody": "Estamos enviando um código de 6 dígitos para {email}. Digite-o abaixo.",
     "dialogTitle": "Confirme seu endereço de e-mail",
-    "notVerified": "E-mail não verificado",
-    "verified": "E-mail verificado",
-    "verify": "Verificar endereço de e-mail"
+    "notVerified": "E-mail não confirmado",
+    "verified": "E-mail confirmado",
+    "verify": "Confirmar endereço de e-mail"
   },
   "EntityChannels": {
     "addChannel": {
@@ -3886,15 +3886,15 @@
       "people": "Pessoas",
       "title": "Configurações da conversa",
       "tooltip": "Gerenciar visibilidade e pessoas",
-      "visibilityHint": "Conversas privadas ficam visíveis só para você. Compartilhar com o CRM torna apenas esta conversa visível para toda a sua equipe.",
-      "visibilityTitle": "Compartilhar com a equipe"
+      "visibilityHint": "Conversas privadas ficam visíveis só para você. “Compartilhar com sua equipe” torna apenas esta conversa visível para todos.",
+      "visibilityTitle": "Compartilhar com sua equipe"
     },
-    "shareToCrmActive": "Compartilhada com o CRM, visível para toda a sua equipe",
+    "shareToCrmActive": "Compartilhada com sua equipe, visível para todos",
     "shareToCrmPermissionDenied": "Sua permissão da caixa de entrada mudou. Você não pode mais alterar a visibilidade desta conversa.",
     "shareToCrmPrivate": "Conversa privada",
     "shareToCrmPrivateToast": "A conversa agora é privada",
     "shareToCrmShared": "Conversa compartilhada",
-    "shareToCrmSharedToast": "Compartilhada com o CRM",
+    "shareToCrmSharedToast": "Compartilhada com sua equipe",
     "shareToCrmUpdateFailed": "Não foi possível atualizar a visibilidade",
     "shareToCrmViaAccount": "Esta conta é compartilhada com sua equipe, então todas as conversas dela ficam visíveis",
     "showQuotedText": "Mostrar texto citado",
@@ -3921,7 +3921,7 @@
     "deleted": "Webhook de entrada excluído",
     "deliveries": "Entregas",
     "deliveriesTitle": "Entregas de {name}",
-    "emptyBody": "Crie um endpoint para uma lista, mapeie os campos do corpo JSON e cole o endereço no outro sistema.",
+    "emptyBody": "Crie um webhook de entrada para uma lista, mapeie os campos do corpo JSON e cole o endereço no outro sistema.",
     "emptyTitle": "Ainda não há webhooks de entrada",
     "enabled": "Aceita solicitações",
     "field": "Campo",
@@ -3936,7 +3936,7 @@
     "neverReceived": "Ainda sem solicitações",
     "newTitle": "Novo webhook de entrada",
     "noDeliveries": "Nenhuma solicitação recebida ainda.",
-    "noLists": "Crie primeiro uma lista. Cada endpoint preenche uma lista.",
+    "noLists": "Crie primeiro uma lista. Cada webhook de entrada preenche uma lista.",
     "outcomes": {
       "created": "Registro criado",
       "failed": "Falhou",
@@ -5266,7 +5266,7 @@
       "linkCopied": "Link do formulário copiado",
       "loading": "Verificando o formulário…",
       "menu": "Formulário público",
-      "none": "Receba respostas por um link ou pelo seu site",
+      "none": "Receba envios por um link ou pelo seu site",
       "status": "{state, select, on {Ativado} other {Desativado}} · {count, plural, one {# envio} other {# envios}}",
       "title": "Formulário público de {list}"
     },
@@ -6521,9 +6521,9 @@
     "noFreeSlots": "Nenhum horário livre neste dia. Você ainda pode digitar um horário de início.",
     "partial": "A reunião foi criada, mas a vinculação ou a criação da tarefa de follow-up não foi concluída.",
     "scope": {
-      "label": "Quais eventos",
-      "occurrence": "Este evento",
-      "series": "Todos os eventos"
+      "label": "Quais reuniões",
+      "occurrence": "Esta reunião",
+      "series": "Todas as reuniões"
     },
     "title": "Agendar reunião",
     "unavailable": {
@@ -6532,7 +6532,7 @@
     },
     "updated": "Reunião atualizada",
     "upsell": {
-      "detail": "Crie eventos no seu calendário Google ou Microsoft a partir de qualquer registro.",
+      "detail": "Crie reuniões no seu calendário Google ou Microsoft a partir de qualquer registro.",
       "title": "Agende reuniões a partir do plano {plan}"
     }
   },
@@ -7116,8 +7116,8 @@
     "retiredLink": "Agora os endereços de e-mail são confirmados com um código em vez de um link. Envie um novo código e digite-o aqui.",
     "retiredLinkSignedOut": "Agora os endereços de e-mail são confirmados com um código em vez de um link. Faça login e digite o código que enviaremos.",
     "signedOutBody": "Faça login na sua conta para receber um novo código de confirmação.",
-    "subtitle": "Verifique seu endereço de e-mail para continuar.",
-    "title": "Verificação de e-mail"
+    "subtitle": "Confirme seu endereço de e-mail para continuar.",
+    "title": "Confirmação de e-mail"
   },
   "WebhookDeliveriesCard": {
     "emptyBody": "As tentativas de entrega aparecem aqui assim que um webhook é disparado.",
@@ -7131,7 +7131,7 @@
       "processing": "Enviando",
       "success": "Entregue"
     },
-    "entity": "Elemento",
+    "entity": "Registro",
     "event": "Evento",
     "eventPayload": "Payload do evento",
     "resend": "Reenviar",
@@ -7155,7 +7155,7 @@
     "pausedTriggerFieldDeleted": "Este webhook foi pausado porque o campo que o disparava foi excluído. Escolha um novo gatilho e depois ative-o novamente.",
     "recordOwner": "Proprietário do acesso aos registros",
     "recordOwnerHelp": "As entregas de registros usam as permissões atuais deste membro. Somente um administrador pode escolher outro proprietário. Os filtros são avaliados quando um registro muda; registros excluídos não aplicam filtros.",
-    "secretDescription": "Segredo opcional usado para gerar uma assinatura HMAC-SHA256 enviada no cabeçalho X-Webhook-Signature. Para verificar, gere o hash do corpo da requisição com este segredo usando HMAC-SHA256 e compare com o valor do cabeçalho.",
+    "secretDescription": "Segredo de assinatura opcional usado para gerar uma assinatura HMAC-SHA256 enviada no cabeçalho X-Webhook-Signature. Para verificar, gere o hash do corpo da requisição com este segredo usando HMAC-SHA256 e compare com o valor do cabeçalho.",
     "title": "Webhook",
     "urlDescription": "A URL do endpoint para a qual os eventos do webhook serão enviados por requisições POST."
   },
