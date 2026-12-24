@@ -947,7 +947,7 @@
     "available": "Beschikbaar",
     "names": {
       "mate": "Mate",
-      "ownKey": "Je sleutel van een aanbieder",
+      "ownKey": "Je eigen sleutel",
       "runner": "Je eigen computer"
     },
     "reasons": {
@@ -1264,7 +1264,7 @@
       "runnerOffline": "{name} (offline)",
       "runtime": {
         "mate": "Mate",
-        "ownKey": "Je sleutel van een aanbieder",
+        "ownKey": "Je eigen sleutel",
         "runner": "Je eigen runner"
       },
       "runtimeHint": {
@@ -1322,7 +1322,7 @@
       "runtime": {
         "free": "Gratis · vaste stappen",
         "mate": "Mate · agent",
-        "ownKey": "Sleutel van een aanbieder · agent",
+        "ownKey": "Eigen sleutel · agent",
         "runner": "Eigen runner · agent"
       },
       "settingsTab": "Instellingen",
@@ -2051,7 +2051,7 @@
       "incomingWebhookNotFound": "Deze inkomende webhook is niet gevonden.",
       "inmailSignatureRequired": "Voeg een handtekening toe voor de Recruiter-InMail.",
       "inmailSubjectRequired": "Voeg een onderwerp toe voor de InMail.",
-      "insufficientPermissions": "Voor het gebruik van API-sleutels of MCP-verbindingen heeft je rol leestoegang “Alles” bij API & webhooks nodig. Vraag een beheerder om dit toe te kennen.",
+      "insufficientPermissions": "Voor het gebruik van API-sleutels of MCP-verbindingen heeft je rol leestoegang “Alle” bij “API en webhooks” nodig. Vraag een beheerder om die toe te kennen.",
       "invalidCallbackUrl": "De inloglink is ongeldig. Probeer het opnieuw.",
       "invalidChannelValue": "Dit is geen geldig e-mailadres, telefoonnummer of handle.",
       "invalidCredentials": "Ongeldig e-mailadres of wachtwoord.",
@@ -4154,7 +4154,7 @@
       "unavailable": {
         "inactive": "Je toegang tot {workspace} is gedeactiveerd. Vraag een beheerder om die opnieuw te activeren.",
         "pending": "Je verzoek om lid te worden van {workspace} wacht nog op goedkeuring. Maak opnieuw verbinding zodra een beheerder het heeft goedgekeurd.",
-        "permission": "Je rol in {workspace} staat geen MCP-verbindingen toe. Verbinden via MCP vereist leestoegang “Alles” bij API & webhooks. Vraag een beheerder om die toe te kennen.",
+        "permission": "Je rol in {workspace} staat geen MCP-verbindingen toe. Koppelen via MCP vereist leestoegang “Alle” bij “API en webhooks”. Vraag een beheerder om die toe te kennen.",
         "plan": "{workspace} heeft geen actief abonnement. Maak opnieuw verbinding zodra er een abonnement is.",
         "terms": "Bijgewerkte voorwaarden moeten worden geaccepteerd voordat je {workspace} kunt koppelen. Open Customermates, accepteer ze en maak daarna opnieuw verbinding."
       }

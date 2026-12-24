@@ -947,7 +947,7 @@
     "available": "Dostępne",
     "names": {
       "mate": "Mate",
-      "ownKey": "Twój klucz dostawcy",
+      "ownKey": "Twój własny klucz",
       "runner": "Twój własny komputer"
     },
     "reasons": {
@@ -1264,7 +1264,7 @@
       "runnerOffline": "{name} (offline)",
       "runtime": {
         "mate": "Mate",
-        "ownKey": "Twój klucz dostawcy",
+        "ownKey": "Twój własny klucz",
         "runner": "Twój własny runner"
       },
       "runtimeHint": {
@@ -1322,7 +1322,7 @@
       "runtime": {
         "free": "Bezpłatnie · stałe kroki",
         "mate": "Mate · agent",
-        "ownKey": "Klucz dostawcy · agent",
+        "ownKey": "Własny klucz · agent",
         "runner": "Własny runner · agent"
       },
       "settingsTab": "Ustawienia",

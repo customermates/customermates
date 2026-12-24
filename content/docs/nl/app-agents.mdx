@@ -1,9 +1,9 @@
 ---
 title: "Agents: sleutels van aanbieders, runtimes en uitvoeringen"
-description: "Agentstappen draaien op Mate, op je eigen AI-sleutel of op je eigen runner: voeg een sleutel toe, zie modellen, limieten per uitvoering en geschiedenis."
+description: "Agentstappen draaien op Mate, op je eigen sleutel of op je eigen runner: voeg een sleutel toe, zie modellen, limieten per uitvoering en geschiedenis."
 ---
 
-Een agent is een AI die de agentstap van een [automatisering](/docs/app-automations) uitvoert: ze leest het record dat de automatisering startte, gebruikt dezelfde CRM-tools als Mate en meldt wat ze deed. Waar een agent draait is de **runtime** van de stap: **Mate** (de gehoste agent van Customermates, betaald met de AI-credits van je pakket, alleen Cloud), **Je sleutel van een aanbieder** (een agent in de Customermates-cloud of op je zelfgehoste instantie die een API-sleutel van je AI-aanbieder gebruikt, in rekening gebracht door de aanbieder) of **Je eigen runner** (Claude Code of Codex op je eigen machine, met je eigen login).
+Een agent is een AI die de agentstap van een [automatisering](/docs/app-automations) uitvoert: ze leest het record dat de automatisering startte, gebruikt dezelfde CRM-tools als Mate en meldt wat ze deed. Waar een agent draait is de **runtime** van de stap: **Mate** (de gehoste agent van Customermates, betaald met de AI-credits van je pakket, alleen Cloud), **Je eigen sleutel** (een agent in de Customermates-cloud of op je zelfgehoste instantie die een API-sleutel van je AI-aanbieder gebruikt, in rekening gebracht door de aanbieder) of **Je eigen runner** (Claude Code of Codex op je eigen machine, met je eigen login).
 
 Open in de instellingen [Agents](app:settings/agents) om te zien welke runtimes beschikbaar zijn, sleutels van aanbieders toe te voegen, de runners van de werkruimte te zien en de recente uitvoeringen te lezen. De pagina is voor mensen die de instellingen van de werkruimte mogen wijzigen.
 
@@ -50,7 +50,7 @@ Nee. Customermates voert agents uit op een API-sleutel uit de console van de aan
 <FaqItem question="Is mijn sleutel veilig?">
 De sleutel wordt bij de aanbieder gecontroleerd, versleuteld opgeslagen en nergens meer getoond, ook niet aan beheerders. Hij wordt alleen geopend voor de duur van een uitvoering, voor de aanroepen van die uitvoering naar de aanbieder, en nooit in de geschiedenis van de uitvoeringen geschreven.
 </FaqItem>
-<FaqItem question="Waarom is Je sleutel van een aanbieder niet beschikbaar?">
+<FaqItem question="Waarom is Je eigen sleutel niet beschikbaar?">
 De pagina **Agents** noemt de reden naast elke runtime: je pakket bevat hem niet, of er is nog geen sleutel van een aanbieder toegevoegd. Een runner is beschikbaar als er in de laatste twee minuten een is gezien.
 </FaqItem>
 <FaqItem question="Gaat een uitvoering door als ik de pagina sluit?">
