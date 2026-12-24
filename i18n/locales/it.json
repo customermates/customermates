@@ -1419,7 +1419,7 @@
         "title": "Sollecitare i documenti mancanti"
       },
       "followUpAfterOffer": {
-        "description": "Quando cambia la fase, creare un’attività di follow-up tra 3 giorni e avvisare il proprietario.",
+        "description": "Quando cambia la fase, creare un’attività di follow-up in scadenza tra 3 giorni e avvisare il proprietario.",
         "effects": {
           "action": "Follow-up su {record}",
           "notify": "Offerta inviata: {record}"
@@ -6476,7 +6476,7 @@
     "toastRevoked": "Runner revocato",
     "tokenCreated": "Runner aggiunto. Copia subito il token, viene mostrato una sola volta.",
     "tokenLabel": "Token del runner",
-    "tokenWarning": "Chiunque abbia questo token può prendere in carico le esecuzioni del tuo runner in questo spazio di lavoro. Revoca il runner se il token viene diffuso.",
+    "tokenWarning": "Chiunque abbia questo token può prendere in carico le esecuzioni dei tuoi agenti in questo spazio di lavoro. Revoca il runner se il token viene diffuso.",
     "withheld": "Il tuo ruolo non può vedere i runner, quindi qui non ne viene elencato nessuno."
   },
   "ScheduleMeeting": {
