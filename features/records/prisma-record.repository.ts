@@ -949,6 +949,18 @@ export class PrismaRecordRepo
       GROUP BY ${record}."typeId"`);
   }
 
+  async hasReadableRecord(typeId: string, scope: RecordReadScope, exceptIds: string[] = []): Promise<boolean> {
+    const record = Prisma.raw('"record"');
+    const [row] = await this.prisma.$queryRaw<Array<{ found: boolean }>>(Prisma.sql`
+      SELECT EXISTS (
+        SELECT 1 FROM "CrmRecord" ${record}
+        WHERE ${record}."companyId" = ${this.companyId} AND ${record}."typeId" = ${typeId}
+          AND ${record}."deletedAt" IS NULL AND ${record}.id <> ALL(${exceptIds}::text[])
+          AND ${recordReadPredicate(this.companyId, scope, record)}
+      ) AS found`);
+    return row?.found === true;
+  }
+
   async validRecordRolesCompanyWide(roleIds: string[]): Promise<boolean> {
     return (await this.owners.roles.countRolesCompanyWide(this.companyId, roleIds)) === new Set(roleIds).size;
   }

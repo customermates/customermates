@@ -321,6 +321,7 @@ describeDatabase("AI workspace setup against the record engine", { timeout: 120_
     if (!setup) throw new Error("setup missing");
     expect(setup.created.lists).toHaveLength(7);
     expect(setup.created.sampleRecords).toHaveLength(15);
+    expect(await ws.run(() => di.getWorkspaceSetupRepo().findExampleRecords())).toEqual(setup.created.sampleRecords);
     expect(
       await liveRecords(
         ws.companyId,
