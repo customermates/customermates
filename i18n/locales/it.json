@@ -545,7 +545,7 @@
       "planWithMultiplier": "Piano {plan} · utilizzo di Mate {multiplier}x",
       "recentTurn": "Ultima richiesta: {used}",
       "usage": "Utilizzato il {used} dell’utilizzo mensile di Mate",
-      "usedOfMonthly": "Utilizzato il {used} dell’utilizzo mensile di Mate · azzeramento {resetAt}",
+      "usedOfMonthly": "Utilizzato il {used} dell’utilizzo mensile di Mate · rinnovo il {resetAt}",
       "viewPlans": "Vedi i piani"
     },
     "errors": {
@@ -2633,7 +2633,7 @@
     },
     "sidebar": {
       "description": "Mostra la barra laterale per dispositivi mobili.",
-      "resize": "Ridimensiona la barra laterale. Trascina o usa i tasti freccia; fai doppio clic o premi Invio per ripristinare.",
+      "resize": "Ridimensiona la barra laterale. Trascina o usa i tasti freccia; fai doppio clic o premi Invio per reimpostarla.",
       "title": "Barra laterale",
       "toggle": "Mostra o nascondi la barra laterale"
     },
@@ -3331,8 +3331,8 @@
     "hideEmptyColumns": "Nascondi colonne vuote",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
     "noValue": "Nessun valore",
-    "resizeColumn": "Ridimensiona la colonna «{column}». Trascina o usa i tasti freccia; tocca due volte o premi Invio per ripristinare.",
-    "resizeHint": "Trascina per ridimensionare. Fai doppio clic per ripristinare.",
+    "resizeColumn": "Ridimensiona la colonna «{column}». Trascina o usa i tasti freccia; tocca due volte o premi Invio per reimpostarla.",
+    "resizeHint": "Trascina per ridimensionare. Fai doppio clic per reimpostare.",
     "rowActions": "Azioni riga",
     "selectAllRows": "Seleziona tutte le righe",
     "selectGroup": "Seleziona il gruppo {group}",
@@ -3432,7 +3432,7 @@
       "pickerTitle": "Cambia vista",
       "railLabel": "Viste salvate",
       "recordCount": "{count, plural, one {# record} other {# record}}",
-      "resetChanges": "Ripristina modifiche",
+      "resetChanges": "Annulla modifiche",
       "saveAsView": "Salva come vista"
     }
   },
@@ -4705,8 +4705,8 @@
         "candidateRead": "Candidato operatore letto",
         "companyRead": "Spazio di lavoro letto",
         "creditAdjustmentCreate": "Correzione di crediti registrata",
-        "creditBalanceReset": "Saldo crediti azzerato",
-        "enterpriseAllowanceUpdate": "Assegnazione Enterprise aggiornata",
+        "creditBalanceReset": "Saldo crediti reimpostato",
+        "enterpriseAllowanceUpdate": "Dotazione Enterprise aggiornata",
         "enterpriseFileStorageUpdate": "Spazio per i file Enterprise aggiornato",
         "overviewRead": "Panoramica Hosted-AI letta",
         "riskSummaryRead": "Riepilogo dei rischi letto",
@@ -4730,7 +4730,7 @@
   },
   "OperatorConsole": {
     "confirm": {
-      "allowance": "Impostare l’allocazione Enterprise di {name} su {value} crediti per utente? Si applica all’intero spazio di lavoro.",
+      "allowance": "Impostare la dotazione Enterprise di {name} su {value} crediti per utente? Si applica all’intero spazio di lavoro.",
       "changes": "Salvare queste modifiche per {name}? Si applicano all’intero spazio di lavoro.",
       "fileStorage": "Impostare lo spazio file Enterprise di {name} su {value} GB per utente? Si applica all’intero spazio di lavoro.",
       "plan": "Impostare il piano di {name} su {value}? Si applica all’intero spazio di lavoro.",
@@ -4858,21 +4858,21 @@
     },
     "confirm": {
       "operator": "Impostare l’accesso operatore di piattaforma di {name} su {value}? Vale per questo login in tutti gli spazi di lavoro.",
-      "reset": "Azzerare i crediti di {name}: {value}?",
+      "reset": "Reimpostare i crediti di {name}: {value}?",
       "status": "Impostare lo stato dell’account di {name} su {value}?"
     },
     "credits": {
       "adjustments": "Correzioni manuali",
-      "allowanceMissingDescription": "Lo spazio di lavoro non ha un contingente Enterprise contrattuale, quindi ogni correzione di crediti viene rifiutata. Imposta prima il contingente dello spazio di lavoro.",
+      "allowanceMissingDescription": "Lo spazio di lavoro non ha una dotazione Enterprise contrattuale, quindi ogni correzione di crediti viene rifiutata. Imposta prima la dotazione dello spazio di lavoro.",
       "allowanceMissingShort": "Non impostato",
-      "base": "Disponibilità di base",
+      "base": "Dotazione di base",
       "committed": "Usati e riservati",
       "noneShort": "Nessun piano",
       "position": "{remaining} di {limit}",
       "remaining": "Rimanenti",
-      "setAllowance": "Imposta contingente",
-      "title": "Posizione crediti corrente",
-      "unavailableDescription": "Lo spazio di lavoro deve avere un’autorizzazione valida e un riferimento temporale per i crediti prima di poterli correggere o ripristinare."
+      "setAllowance": "Imposta dotazione",
+      "title": "Saldo crediti attuale",
+      "unavailableDescription": "Lo spazio di lavoro deve avere un’autorizzazione valida e un riferimento temporale per i crediti prima di poterli correggere o reimpostare."
     },
     "emptyBody": "Modifica la ricerca o i filtri per ampliare l’elenco.",
     "emptyTitle": "Nessun utente corrisponde a questi filtri",
@@ -4886,8 +4886,8 @@
       "revoked": "Non concesso"
     },
     "reset": {
-      "baseAllowance": "Riporta le correzioni manuali alla disponibilità di base",
-      "title": "Ripristino crediti",
+      "baseAllowance": "Riporta le correzioni manuali alla dotazione di base",
+      "title": "Reimpostazione crediti",
       "zeroBalance": "Imposta a zero il saldo rimanente"
     },
     "values": {
@@ -5802,7 +5802,7 @@
       "recordsRestricted": "Numero di record non disponibile",
       "recordUnit": "{count, plural, one {record} other {record}}",
       "relationshipLabel": "{label}: {source} verso {target}, {cardinality}",
-      "resetLayout": "Ripristina layout",
+      "resetLayout": "Reimposta layout",
       "showFewer": "Mostra meno",
       "zoomIn": "Ingrandisci",
       "zoomOut": "Riduci"
@@ -6048,9 +6048,9 @@
     "renewPublishedSummaries": "Rinnovare i riepiloghi pubblicati",
     "renewPublishedSummariesHelp": "Approva i dati modificati di questi riepiloghi. I valori restano visibili a chi non può accedere ai dati collegati.",
     "required": "Obbligatorio",
-    "resetDetailLayout": "Ripristina impostazioni predefinite",
-    "resetLayout": "Ripristina layout",
-    "resetSublistColumns": "Ripristina predefinite",
+    "resetDetailLayout": "Reimposta",
+    "resetLayout": "Reimposta layout",
+    "resetSublistColumns": "Reimposta",
     "restricted": "Riservato",
     "resume": "Riprendi",
     "retry": "Riprova",
@@ -6223,7 +6223,7 @@
     "title": "Reimposta la tua password"
   },
   "ResizablePanels": {
-    "resize": "Ridimensiona {before} e {after}. Trascina o usa i tasti freccia; tocca due volte o premi Invio per ripristinare."
+    "resize": "Ridimensiona {before} e {after}. Trascina o usa i tasti freccia; tocca due volte o premi Invio per reimpostare."
   },
   "RoleModal": {
     "automationsResource": "Automazioni",
@@ -6569,10 +6569,10 @@
     "newSection": "Nuova sezione",
     "newSectionName": "Nuova sezione",
     "rename": "Rinomina",
-    "reset": "Ripristina predefinito",
-    "resetDone": "Barra laterale ripristinata",
+    "reset": "Reimposta",
+    "resetDone": "Barra laterale reimpostata",
     "resetMessage": "Le tue sezioni personali, l’ordine e gli elementi nascosti tornano a quelli predefiniti. Le barre laterali delle altre persone non cambiano.",
-    "resetTitle": "Ripristinare la barra laterale?",
+    "resetTitle": "Reimpostare la barra laterale?",
     "sectionActions": "Opzioni per {section}",
     "sectionDeleted": "Sezione eliminata",
     "sectionName": "Nome della sezione",
