@@ -183,8 +183,8 @@ export function ResponsiveContract() {
 
         <p className="mk-caption mx-auto mt-8 max-w-3xl text-center">
           Three sizes stay the same at every width: .mk-body 15px, .mk-eyebrow 14px and .mk-caption 13px. In the hero of
-          a landing page .mk-hero steps down to 32px on a phone, so that the main button stays on the first screen. Below
-          360px, and on a screen lower than 480px such as a phone held sideways, it does so on every page.
+          a landing page .mk-hero steps down to 32px on a phone, so that the main button stays on the first screen.
+          Below 360px, and on a screen lower than 480px such as a phone held sideways, it does so on every page.
         </p>
       </MarketingSection>
 
