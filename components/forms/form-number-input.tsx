@@ -14,7 +14,7 @@ import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { fieldDescribedBy } from "./field-ids";
 import { useAppForm } from "./form-context";
 import { FormFieldNotes } from "./form-field-notes";
-import { useFormFieldErrors, useResolvedFieldLabel } from "./use-form-field";
+import { useFormFieldErrors, useResolvedFieldLabel, useTextFieldLock } from "./use-form-field";
 
 type Props = Omit<
   ComponentProps<"input">,
@@ -59,8 +59,7 @@ export const FormNumberInput = observer(
     const controlled = onValueChange !== undefined;
 
     const { hasError, message } = useFormFieldErrors(id);
-    const isDisabled = Boolean(disabled || store?.isLoading);
-    const isReadOnly = !isDisabled && Boolean(readOnly || store?.isReadOnly);
+    const { isDisabled, isLocked, isReadOnly } = useTextFieldLock({ disabled, readOnly });
 
     const storeNumber = store?.getValue(id) as number | undefined;
     const activeNumber = controlled ? controlledValue : storeNumber;
@@ -107,14 +106,6 @@ export const FormNumberInput = observer(
             {...props}
             onBlur={(e) => {
               setFocused(false);
-              if (isReadOnly) {
-                setText(formattedValue);
-                onBlur?.(e);
-                return;
-              }
-              const parsed = intlStore.parseNumber(text);
-              setText(parsed == null ? "" : intlStore.formatNumber(parsed));
-              commit(parsed);
               onBlur?.(e);
             }}
             onChange={(e) => {
@@ -123,7 +114,7 @@ export const FormNumberInput = observer(
               commit(intlStore.parseNumber(next));
             }}
             onFocus={(e) => {
-              if (!isReadOnly) {
+              if (!isLocked) {
                 setText(intlStore.formatNumberForEditing(activeNumber));
                 setFocused(true);
               }

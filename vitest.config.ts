@@ -28,6 +28,7 @@ export const domTestFiles = [
   "components/forms/__tests__/focus-first-invalid-field.dom.test.ts",
   "components/forms/__tests__/form-footer-actions.dom.test.ts",
   "components/forms/__tests__/form-textarea.dom.test.ts",
+  "components/forms/__tests__/text-field-lock.dom.test.ts",
   "components/chip/__tests__/app-chip-stack.dom.test.ts",
   "components/modal/__tests__/confirm-dialog.dom.test.ts",
   "components/modal/__tests__/confirmation-sentence.dom.test.ts",

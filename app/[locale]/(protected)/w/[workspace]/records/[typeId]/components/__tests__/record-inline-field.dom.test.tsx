@@ -146,4 +146,30 @@ describe("a list cell that is being edited", () => {
     expect(cell(REFERENCE)).toBeNull();
     expect(document.activeElement).toBe(elsewhere);
   });
+
+  it("keeps the cursor while the value is saved with Enter and then stays on the cell", async () => {
+    press("Enter");
+
+    expect(cell(REMARKS)?.disabled).toBe(false);
+    expect(cell(REMARKS)?.readOnly).toBe(true);
+    expect(document.activeElement).toBe(cell(REMARKS));
+
+    await finishSaving();
+
+    expect(cell(REMARKS)).toBeNull();
+    expect(document.activeElement).toBe(edit(REMARKS));
+  });
+
+  it.each(["Enter", "Escape"])("still goes on to the next cell when %s follows Tab during the save", async (key) => {
+    press("Tab");
+    press(key);
+    expect(cell(REMARKS)).not.toBeNull();
+
+    await finishSaving();
+
+    expect(updateRecordField).toHaveBeenCalledOnce();
+    expect(cell(REMARKS)).toBeNull();
+    expect(cell(REFERENCE)).not.toBeNull();
+    expect(document.activeElement).toBe(cell(REFERENCE));
+  });
 });

@@ -17,11 +17,13 @@ import {
   openConfigure,
   saveDrawer,
 } from "./configure";
+import { postOk } from "./api";
 import { appApiPath, companyPath, companySlug } from "./app-paths";
 import { mintApiKey } from "./api-key";
-import { test, expect, collectPageErrors } from "./fixtures";
+import { test, expect, collectPageErrors, desktopOnly } from "./fixtures";
 import { openRecordDetails, recordItem } from "./record-rows";
-import { e2eAppMode } from "./workspace-switching";
+import { holdServerActions, serverActionIds } from "./server-actions";
+import { e2eAppMode, expectHydrated } from "./workspace-switching";
 
 const NOTES = Buffer.from("Meeting notes\nAgreed on the renewal.\n");
 const OFFER = Buffer.from(
@@ -534,6 +536,89 @@ test("uploads, shows, downloads and removes record files and refuses uploads ove
     await expect(editor.locator("[data-record-file]")).toHaveCount(3);
   }
   expect(await storedFiles(database, companyId, fieldId)).toHaveLength(4);
+  expect(errors).toEqual([]);
+});
+
+const LONG_TEXT = Array.from({ length: 9 }, (_, index) => `Line ${index + 1}`).join("\n");
+
+async function addDocumentsAndTexts(page: Page, companyId: string, texts: string[]) {
+  const typeId = presetId(companyId, "organization");
+  await page.goto(companyPath(companyId, "/dashboard"));
+  const model = await postOk(page, "/api/v1/model/read", {});
+  await postOk(page, "/api/v1/model/apply", {
+    expectedRevision: model.revision,
+    idempotencyKey: randomUUID(),
+    operations: ["Documents", ...texts].map((label, index) => ({
+      operation: "putField",
+      field: {
+        id: randomUUID(),
+        typeId,
+        label,
+        valueType: index === 0 ? "file" : "text",
+        required: false,
+        multiple: index === 0,
+        behavior: { kind: "input" },
+        options: [],
+        position: 90 + index,
+      },
+    })),
+  });
+  return typeId;
+}
+
+async function uploadNotes(files: Locator) {
+  const input = files.locator('input[type="file"]');
+  // Safari loses a file that is chosen before the page answers.
+  await expectHydrated(input);
+  await input.setInputFiles([{ name: "notes.txt", mimeType: "text/plain", buffer: NOTES }]);
+  await expect(files.locator("[data-record-file]")).toHaveCount(1);
+  await expect(files.locator("[data-record-file-upload]")).toHaveCount(0);
+}
+
+async function writeNewName(files: Locator, name: string, next: string) {
+  await files.locator("[data-record-file]").hover();
+  await files.locator("[data-item-actions-trigger]").click();
+  await files.page().getByRole("menuitem", { name: `Rename ${name}`, exact: true }).click();
+  await expect(files.getByRole("textbox", { name: "File name", exact: true })).toBeFocused();
+  await files.page().keyboard.type(next);
+}
+
+test("keeps the cursor in a text field while a file gets its new name and while the record is being saved", async ({
+  page,
+  database,
+  companyId,
+}) => {
+  desktopOnly("A touch device locks the fields while a record is being saved, so that its keyboard closes.");
+  const errors = collectPageErrors(page);
+  const typeId = await addDocumentsAndTexts(page, companyId, ["Remarks"]);
+  const record = await database.query<{ id: string }>(
+    'SELECT id FROM "CrmRecord" WHERE "companyId"=$1 AND "typeId"=$2',
+    [companyId, typeId],
+  );
+  await page.goto(companyPath(companyId, `/records/${typeId}/${record.rows[0].id}`));
+  const main = page.getByRole("main");
+  const files = main.getByRole("group", { name: "Documents", exact: true });
+  const remarks = main.getByRole("textbox", { name: "Remarks", exact: true });
+  await uploadNotes(files);
+  await writeNewName(files, "notes.txt", "minutes");
+  await remarks.click();
+  await page.keyboard.type(LONG_TEXT, { delay: 10 });
+  await expect(files.locator("[data-record-file-name]")).toHaveText("minutes.txt");
+  await expect(remarks).toHaveValue(LONG_TEXT);
+  await expect(remarks).toBeFocused();
+
+  const release = await holdServerActions(
+    page,
+    serverActionIds("app/[locale]/(protected)/w/[workspace]/records/actions.ts", "mutateRecordAction"),
+  );
+  await page.keyboard.press("ControlOrMeta+Enter");
+  await expect(remarks).not.toBeEditable();
+  await expect(remarks).toBeFocused();
+  release();
+  await expect(remarks).toBeEditable();
+  await page.keyboard.type(" and one more", { delay: 30 });
+  await expect(remarks).toHaveValue(`${LONG_TEXT} and one more`);
+  await expect(remarks).toBeFocused();
   expect(errors).toEqual([]);
 });
 

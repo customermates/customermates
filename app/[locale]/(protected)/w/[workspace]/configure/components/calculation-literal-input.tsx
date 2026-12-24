@@ -14,6 +14,7 @@ import { FormIsoDatePicker } from "@/components/forms/form-iso-date-picker";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toLocalIso } from "@/components/forms/iso-date-values";
+import { useTextFieldLock } from "@/components/forms/use-form-field";
 import { toChipColor } from "@/constants/chip-colors";
 import { getUsersAction } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions";
 import { actionData } from "@/core/utils/action-data";
@@ -37,6 +38,7 @@ export const CalculationLiteralInput = observer(function CalculationLiteralInput
 }) {
   const t = useTranslations();
   const form = useAppForm();
+  const textLock = useTextFieldLock({ disabled: form?.isReadOnly });
   const disabled = form?.isDisabled ?? false;
   const fields = model.fields.filter((field) => field.typeId === typeId && !field.archived);
   const commit = (next: RecordScalar | null) => {
@@ -54,8 +56,9 @@ export const CalculationLiteralInput = observer(function CalculationLiteralInput
 
       {multiline ? (
         <Textarea
-          disabled={disabled}
+          disabled={textLock.isDisabled}
           id={`${id}.${suffix}`}
+          readOnly={textLock.isReadOnly}
           value={input}
           onChange={(event) => {
             if (!disabled) update(event.target.value);
@@ -63,8 +66,9 @@ export const CalculationLiteralInput = observer(function CalculationLiteralInput
         />
       ) : (
         <Input
-          disabled={disabled}
+          disabled={textLock.isDisabled}
           id={`${id}.${suffix}`}
+          readOnly={textLock.isReadOnly}
           value={input}
           onChange={(event) => {
             if (!disabled) update(event.target.value);
@@ -127,8 +131,9 @@ export const CalculationLiteralInput = observer(function CalculationLiteralInput
           <FormLabel htmlFor={`${id}.value.value`}>{t("RecordModel.constant")}</FormLabel>
 
           <DecimalInput
-            disabled={disabled}
+            disabled={textLock.isDisabled}
             id={`${id}.value.value`}
+            readOnly={textLock.isReadOnly}
             value={value.value}
             onValueChange={(next) => commit({ ...value, value: next })}
           />

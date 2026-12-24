@@ -423,6 +423,7 @@ const InPlaceFieldInput = observer(function InPlaceFieldInput({
         if (event.key === "Escape") {
           event.preventDefault();
           event.stopPropagation();
+          if (store.isLoading) return;
           store.resetForm();
           onDone();
         } else if (
@@ -432,7 +433,7 @@ const InPlaceFieldInput = observer(function InPlaceFieldInput({
         ) {
           event.preventDefault();
           event.stopPropagation();
-          commit();
+          if (!store.isLoading) commit();
         } else if (event.key === "Tab") {
           event.preventDefault();
           commit(nextEditTarget(container.current, event.shiftKey) ?? undefined);

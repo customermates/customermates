@@ -12,7 +12,7 @@ import { cn } from "@/core/utils/cn";
 import { fieldDescribedBy } from "./field-ids";
 import { useAppForm } from "./form-context";
 import { FormFieldNotes } from "./form-field-notes";
-import { useFormFieldErrors, useResolvedFieldLabel } from "./use-form-field";
+import { useFormFieldErrors, useResolvedFieldLabel, useTextFieldLock } from "./use-form-field";
 
 type Props = {
   id: string;
@@ -42,8 +42,7 @@ export const FormDecimalInput = observer(function FormDecimalInput({
   const store = useAppForm();
   const resolvedLabel = useResolvedFieldLabel(id, label);
   const { hasError, message } = useFormFieldErrors(id);
-  const isDisabled = Boolean(disabled || store?.isLoading);
-  const isReadOnly = !isDisabled && Boolean(readOnly || store?.isReadOnly);
+  const { isDisabled, isReadOnly } = useTextFieldLock({ disabled, readOnly });
   const domId = inputId ?? id;
 
   const raw = store?.getValue(id);
