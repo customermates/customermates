@@ -127,11 +127,13 @@ async function rpc(
     }),
   );
   const text = await response.text();
-  const data = text
-    .split("\n")
-    .filter((line) => line.startsWith("data: "))
-    .map((line) => JSON.parse(line.slice(6)) as Record<string, unknown>)
-    .at(-1);
+  const data = response.headers.get("content-type")?.includes("application/json")
+    ? (JSON.parse(text) as Record<string, unknown>)
+    : text
+        .split("\n")
+        .filter((line) => line.startsWith("data: "))
+        .map((line) => JSON.parse(line.slice(6)) as Record<string, unknown>)
+        .at(-1);
   return { response, data, text };
 }
 

@@ -515,6 +515,27 @@ describe("public MCP execution boundary", () => {
     });
   });
 
+  it.each([
+    ["without a credential", { credential: {} }],
+    ["with a credential", {}],
+    ["at a workspace's URL", { workspaceId: WORKSPACE }],
+  ])("answers initialize and tools/list as JSON %s", async (_label, options) => {
+    const handler = createMcpRoute({ test: [expectedFailureTool] });
+
+    for (const method of ["initialize", "tools/list"]) {
+      const { response, data } = await rpc(handler, requestBody(method, 1), undefined, options);
+      expect(response.headers.get("content-type"), method).toBe("application/json");
+      expect(data, method).toHaveProperty("result");
+    }
+  });
+
+  it("keeps the answer to a tool call a stream", async () => {
+    const handler = createMcpRoute({ test: [expectedFailureTool] });
+    const call = { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "expected_failure", arguments: {} } };
+
+    expect((await rpc(handler, call)).response.headers.get("content-type")).toBe("text/event-stream");
+  });
+
   it("serves the same MCP server at a workspace's URL to a credential of that workspace", async () => {
     const handler = createMcpRoute({ test: [expectedFailureTool] });
 

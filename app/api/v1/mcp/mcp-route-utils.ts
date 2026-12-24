@@ -45,6 +45,8 @@ import {
   type McpWorkspaceSelection,
 } from "@/features/auth/mcp-workspace-context";
 
+import { withJsonAnswer } from "./mcp-json-answer";
+
 const UNEXPECTED_FAILURE_MESSAGE = "The operation could not be completed because of an unexpected server error.";
 const FOREIGN_TOKEN_MESSAGE = "The access token belongs to another workspace. Connect again through this MCP URL.";
 const FOREIGN_API_KEY_MESSAGE =
@@ -665,7 +667,7 @@ export function createMcpRoute(
     if (admission && !admission.allowed) return discoveryRateLimited(admission.retryAfterSeconds);
     const toolsets = resolveToolsetKey(request, knownKeys);
     if ("unknown" in toolsets) return unknownToolsets(toolsets.unknown, knownKeys);
-    return handlerFor(toolsets.key, false)(request);
+    return withJsonAnswer(request, handlerFor(toolsets.key, false));
   }
 
   const accountToolNames = new Set(
@@ -766,7 +768,9 @@ export function createMcpRoute(
       const toolsets = resolveToolsetKey(request, knownKeys);
       if ("unknown" in toolsets) return unknownToolsets(toolsets.unknown, knownKeys);
       const operator = await isOperatorRequest(operatorTools);
-      return handlerFor(toolsets.key, operator)(workspaceId ? await atEndpoint(request, endpoint) : request);
+      const handler = handlerFor(toolsets.key, operator);
+      const target = workspaceId ? await atEndpoint(request, endpoint) : request;
+      return toolCall.toolCall ? handler(target) : withJsonAnswer(target, handler);
     };
     return scope.workspace ? runInMcpWorkspace(scope.workspace, run) : run();
   }
