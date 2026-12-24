@@ -902,14 +902,14 @@ const en = {
   agents: {
     company: "Fernhill Creative",
     records: "pitches, clients, projects and retainers",
-    mate: "We ask it for the state of a pitch, let it create tasks and save reply drafts, and our routines run through it.",
+    mate: "We ask it for the state of a pitch, let it create tasks and save reply drafts, and our automations run through it.",
     claude:
       "After a call it reads the pitch, the client and the linked emails and writes the summary into the pitch notes.",
     chatgpt: "It turns a client brief into a first outline of the pitch and writes it into the pitch notes for review.",
     codex:
       "It runs scripts against the CRM: cleaning up imported contacts, merging duplicates and exporting the numbers for the monthly report.",
     followUp:
-      'The routine "Every morning, draft follow-ups for pitches due today" runs every weekday morning. It reads the pitches whose next step date is today or earlier, finds the latest email thread with their contacts and saves one short reply draft if there is none yet. The drafts wait in the Inbox for Max or Hannah to review and send; the routine never sends and never changes a pitch.',
+      'The automation "Every morning, draft follow-ups for pitches due today" runs every weekday morning. It reads the pitches whose next step date is today or earlier, finds the latest email thread with their contacts and saves one short reply draft if there is none yet. The drafts wait in the Inbox for Max or Hannah to review and send; the automation never sends and never changes a pitch.',
   },
   mateOrchard: {
     title: "Intro call task for Orchard Street Dental",
@@ -1732,14 +1732,14 @@ const de: Strings = {
   agents: {
     company: "Kranich Kommunikation",
     records: "Pitches, Kunden, Projekte und Retainer",
-    mate: "Wir fragen nach dem Stand eines Pitches, lassen Aufgaben anlegen und Antwortentwürfe speichern; auch unsere Routinen laufen über Mate.",
+    mate: "Wir fragen nach dem Stand eines Pitches, lassen Aufgaben anlegen und Antwortentwürfe speichern; auch unsere Automatisierungen laufen über Mate.",
     claude:
       "Nach einem Kundentermin liest Claude Pitch, Kunde und verknüpfte E-Mails und schreibt die Zusammenfassung in die Notizen des Pitches.",
     chatgpt: "Aus einem Kundenbriefing entsteht ein erster Pitch-Entwurf, der zur Prüfung in den Notizen landet.",
     codex:
       "Dabei führt Codex Skripte gegen das CRM aus: importierte Kontakte bereinigen, Dubletten zusammenführen und Zahlen für den Monatsbericht exportieren.",
     followUp:
-      "Die Routine „Jeden Morgen Nachfass-Entwürfe für fällige Pitches“ läuft an jedem Werktagmorgen. Sie liest die Pitches, deren Datum für den nächsten Schritt heute oder früher liegt, sucht den neuesten E-Mail-Verlauf mit den Kontakten und speichert einen kurzen Antwortentwurf, wenn es noch keinen gibt. Die Entwürfe warten im Posteingang darauf, dass Max oder Mia sie prüfen und senden; die Routine sendet nie und ändert keinen Pitch.",
+      "Die Automatisierung „Jeden Morgen Nachfass-Entwürfe für fällige Pitches“ läuft an jedem Werktagmorgen. Sie liest die Pitches, deren Datum für den nächsten Schritt heute oder früher liegt, sucht den neuesten E-Mail-Verlauf mit den Kontakten und speichert einen kurzen Antwortentwurf, wenn es noch keinen gibt. Die Entwürfe warten im Posteingang darauf, dass Max oder Mia sie prüfen und senden; die Automatisierung sendet nie und ändert keinen Pitch.",
   },
   mateOrchard: {
     title: "Aufgabe für das Kennenlerngespräch mit dem Zahnzentrum",

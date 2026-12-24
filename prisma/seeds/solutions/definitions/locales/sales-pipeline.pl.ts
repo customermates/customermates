@@ -737,7 +737,7 @@ export const pl: Strings = {
     codex:
       "Mateusz uruchamia przez Codex skrypty, na przykład do oczyszczania listy odwiedzających z targów przed importem.",
     followUp:
-      "Rutyna „Codzienne szkice do szans sprzedaży z terminem na dziś” działa w dni robocze o 8:00. Znajduje otwarte szanse sprzedaży, których data następnego kroku to dziś lub wcześniej, czyta powiązaną rozmowę i zapisuje jeden krótki szkic follow-upu na szansę sprzedaży. Szkice czekają w Skrzynce odbiorczej: Max lub właściciel szansy sprzedaży czyta je, zmienia i wysyła. Rutyna nigdy niczego nie wysyła i nie zmienia etapu, wartości ani dat.",
+      "Automatyzacja „Codzienne szkice do szans sprzedaży z terminem na dziś” działa w dni robocze o 8:00. Znajduje otwarte szanse sprzedaży, których data następnego kroku to dziś lub wcześniej, czyta powiązaną rozmowę i zapisuje jeden krótki szkic follow-upu na szansę sprzedaży. Szkice czekają w Skrzynce odbiorczej: Max lub właściciel szansy sprzedaży czyta je, zmienia i wysyła. Automatyzacja nigdy niczego nie wysyła i nie zmienia etapu, wartości ani dat.",
   },
   mateChatLog: {
     title: "Zapisz rozmowę z Rozlewnią Północną i zaktualizuj szansę sprzedaży",

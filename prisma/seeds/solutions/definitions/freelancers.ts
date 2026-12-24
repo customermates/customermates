@@ -740,7 +740,7 @@ const en = {
     codex:
       "It runs scripts on my data: importing my old client sheet, merging duplicate contacts and exporting project fees for my bookkeeping.",
     followUp:
-      'The routine "Every morning, draft follow-ups for inquiries due today" runs on weekday mornings at 8:00. It reads the inquiries whose next action date is today or earlier and saves a short follow-up draft where the contact has an email address. The drafts wait in the Inbox for my review; the routine never sends anything and changes no stage or date.',
+      'The automation "Every morning, draft follow-ups for inquiries due today" runs on weekday mornings at 8:00. It reads the inquiries whose next action date is today or earlier and saves a short follow-up draft where the contact has an email address. The drafts wait in the Inbox for my review; the automation never sends anything and changes no stage or date.',
   } satisfies AgentsPageText,
   mateRecords: {
     title: "Project for the Brightpath yes",
@@ -1426,7 +1426,7 @@ const de: Strings = {
     codex:
       "Codex führt Skripte auf meinen Daten aus: Er importiert meine alte Kundentabelle, führt doppelte Kontakte zusammen und exportiert die Projekthonorare für meine Buchhaltung.",
     followUp:
-      "„Jeden Morgen Nachfass-Entwürfe für fällige Anfragen“ läuft werktags um 8:00 Uhr. Sie liest die Anfragen, deren Datum nächster Schritt heute oder früher liegt, und speichert einen kurzen Nachfass-Entwurf, wenn der Kontakt eine E-Mail-Adresse hat. Die Entwürfe warten im Posteingang auf meine Prüfung; die Routine sendet nie etwas und ändert weder Phase noch Datum.",
+      "„Jeden Morgen Nachfass-Entwürfe für fällige Anfragen“ läuft werktags um 8:00 Uhr. Sie liest die Anfragen, deren Datum nächster Schritt heute oder früher liegt, und speichert einen kurzen Nachfass-Entwurf, wenn der Kontakt eine E-Mail-Adresse hat. Die Entwürfe warten im Posteingang auf meine Prüfung; die Automatisierung sendet nie etwas und ändert weder Phase noch Datum.",
   },
   mateRecords: {
     title: "Projekt nach der Zusage von Lernpfad",

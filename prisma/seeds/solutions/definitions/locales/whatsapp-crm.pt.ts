@@ -206,10 +206,10 @@ export const pt: Strings = {
         "- Um chat só pertence a um projeto ou cliente quando alguém o vincula. Nada é vinculado automaticamente: o novo chat com o José, do Sal & Pinho, ainda não foi vinculado.",
         "- Os e-mails do Max, as mensagens do Instagram e as conversas no LinkedIn funcionam da mesma forma.",
         "",
-        "## Rotinas",
+        "## Automações",
         "- **Sinalizar mensagens de contatos desconhecidos** cria uma tarefa quando chega uma mensagem de um número desconhecido.",
-        "- **Resumo matinal dos chats** lista os chats que esperam por nós e salva rascunhos. O Max lê cada rascunho e envia pessoalmente; as rotinas nunca enviam.",
-        "- Outras duas rotinas preparam acompanhamentos de projetos de hoje e criam a tarefa de instalação quando um projeto é ganho.",
+        "- **Resumo matinal dos chats** lista os chats que esperam por nós e salva rascunhos. O Max lê cada rascunho e envia pessoalmente; as automações nunca enviam.",
+        "- Outras duas automações preparam acompanhamentos de projetos de hoje e criam a tarefa de instalação quando um projeto é ganho.",
         "",
         "## Regras de trabalho",
         "- Todo projeto em aberto tem um próximo passo e uma data.",
@@ -495,7 +495,7 @@ export const pt: Strings = {
     codex:
       "O Codex limpa listas de clientes com scripts, por exemplo mesclando contatos duplicados, e escreve uma nota sobre o que alterou.",
     followUp:
-      "Toda manhã de dia útil, às 8h, a rotina “Rascunhos diários para projetos com prazo hoje” lê os projetos cujo próximo passo vence, olha o último chat ou e-mail e salva um rascunho curto de acompanhamento por projeto. Os rascunhos ficam na Caixa de entrada até que o Max os leia, altere e envie pessoalmente; a rotina nunca envia uma mensagem e nunca altera um projeto.",
+      "Toda manhã de dia útil, às 8h, a automação “Rascunhos diários para projetos com prazo hoje” lê os projetos cujo próximo passo vence, olha o último chat ou e-mail e salva um rascunho curto de acompanhamento por projeto. Os rascunhos ficam na Caixa de entrada até que o Max os leia, altere e envie pessoalmente; a automação nunca envia uma mensagem e nunca altera um projeto.",
   },
   countryCode: "br",
   addresses: {

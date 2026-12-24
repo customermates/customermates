@@ -678,7 +678,7 @@ export const es: Strings = {
     codex:
       "Ejecuta scripts sobre mis datos: importar mi antigua hoja de clientes, unir contactos duplicados y exportar los honorarios de los proyectos para mi contabilidad.",
     followUp:
-      "La rutina «Borradores diarios para consultas que vencen hoy» se ejecuta por las mañanas de lunes a viernes a las 8:00. Lee las consultas cuya fecha del próximo paso es hoy o anterior y guarda un borrador de seguimiento breve cuando el contacto tiene dirección de correo. Los borradores esperan en la bandeja de entrada a que yo los revise; la rutina nunca envía nada y no cambia ninguna etapa ni fecha.",
+      "La automatización «Borradores diarios para consultas que vencen hoy» se ejecuta por las mañanas de lunes a viernes a las 8:00. Lee las consultas cuya fecha del próximo paso es hoy o anterior y guarda un borrador de seguimiento breve cuando el contacto tiene dirección de correo. Los borradores esperan en la bandeja de entrada a que yo los revise; la automatización nunca envía nada y no cambia ninguna etapa ni fecha.",
   },
   mateRecords: {
     title: "Proyecto tras el sí de Senda",

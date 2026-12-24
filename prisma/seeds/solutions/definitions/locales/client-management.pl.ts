@@ -616,7 +616,7 @@ export const pl: Strings = {
     codex:
       "Porządkuje eksporty i importy skryptem, na przykład łącząc zduplikowane kontakty, takie jak Łukasz Ostrowski, i zapisuje notatkę o tym, co zmienił.",
     followUp:
-      "W każdy dzień roboczy o 8:00 rutyna „Codzienne szkice dla szans sprzedaży z terminem na dziś” sprawdza szanse sprzedaży, których data następnego kroku to dziś lub wcześniej, i zapisuje w skrzynce odbiorczej po jednym krótkim szkicu wiadomości przypominającej na szansę sprzedaży. Max czyta każdy szkic, poprawia go i sam wysyła. Rutyna nigdy nie wysyła wiadomości i niczego nie usuwa.",
+      "W każdy dzień roboczy o 8:00 automatyzacja „Codzienne szkice dla szans sprzedaży z terminem na dziś” sprawdza szanse sprzedaży, których data następnego kroku to dziś lub wcześniej, i zapisuje w skrzynce odbiorczej po jednym krótkim szkicu wiadomości przypominającej na szansę sprzedaży. Max czyta każdy szkic, poprawia go i sam wysyła. Automatyzacja nigdy nie wysyła wiadomości i niczego nie usuwa.",
   },
   notes: {
     halversonRenewal:

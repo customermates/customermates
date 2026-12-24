@@ -824,7 +824,7 @@ export const es: Strings = {
   agents: {
     company: "Estudio Almendro",
     records: "pitches, clientes, proyectos y retainers",
-    mate: "Le preguntamos por el estado de un pitch, le pedimos que cree tareas y guarde borradores de respuesta, y nuestras rutinas se ejecutan a través de Mate.",
+    mate: "Le preguntamos por el estado de un pitch, le pedimos que cree tareas y guarde borradores de respuesta, y nuestras automatizaciones se ejecutan a través de Mate.",
     claude:
       "Después de una llamada lee el pitch, el cliente y los correos vinculados y escribe el resumen en las notas del pitch.",
     chatgpt:
@@ -832,7 +832,7 @@ export const es: Strings = {
     codex:
       "Ejecuta scripts contra el CRM: limpia contactos importados, fusiona duplicados y exporta las cifras para el informe mensual.",
     followUp:
-      "La rutina «Borradores diarios para pitches que vencen hoy» se ejecuta cada mañana laborable. Lee los pitches cuya fecha del siguiente paso es hoy o anterior, busca el último hilo de correo con sus contactos y guarda un borrador de respuesta corto si todavía no hay ninguno. Los borradores esperan en la Bandeja de entrada a que Max o Lucía los revisen y envíen; la rutina nunca envía nada y nunca cambia un pitch.",
+      "La automatización «Borradores diarios para pitches que vencen hoy» se ejecuta cada mañana laborable. Lee los pitches cuya fecha del siguiente paso es hoy o anterior, busca el último hilo de correo con sus contactos y guarda un borrador de respuesta corto si todavía no hay ninguno. Los borradores esperan en la Bandeja de entrada a que Max o Lucía los revisen y envíen; la automatización nunca envía nada y nunca cambia un pitch.",
   },
   mateOrchard: {
     title: "Tarea de llamada de presentación para Clínica Dental Los Frutales",

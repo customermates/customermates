@@ -820,7 +820,7 @@ export const es: Strings = {
     codex:
       "Codex se encarga de los trabajos con scripts: importar listas de leads de ferias, fusionar duplicados y exportar las cifras mensuales de uso para los clientes.",
     followUp:
-      "De lunes a viernes a las 08:00, la rutina «Borradores diarios para oportunidades que vencen hoy» lee las oportunidades cuya fecha del próximo paso es hoy o anterior y guarda un borrador de seguimiento breve por oportunidad en su conversación vinculada; donde no hay conversación vinculada, crea una tarea. Los borradores esperan en la Bandeja de entrada, Max los lee, los edita y los envía él mismo, y la rutina nunca envía nada.",
+      "De lunes a viernes a las 08:00, la automatización «Borradores diarios para oportunidades que vencen hoy» lee las oportunidades cuya fecha del próximo paso es hoy o anterior y guarda un borrador de seguimiento breve por oportunidad en su conversación vinculada; donde no hay conversación vinculada, crea una tarea. Los borradores esperan en la Bandeja de entrada, Max los lee, los edita y los envía él mismo, y la automatización nunca envía nada.",
   },
   mateChatPlant: {
     title: "Crear la segunda planta de Cabarga",

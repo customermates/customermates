@@ -336,10 +336,10 @@ export const pl: Strings = {
         "- Rozmowa należy do szansy sprzedaży lub firmy tylko wtedy, gdy ktoś ją powiąże. Nic nie jest wiązane automatycznie; rozmowa z Małgorzatą Kozłowską nie jest jeszcze powiązana.",
         "- Każdą wiadomość pisze człowiek, jedną rozmowę po drugiej. Nie importujemy list kontaktów i nie piszemy do wielu osób naraz.",
         "",
-        "## Rutyny",
+        "## Automatyzacje",
         "- **Sprawdzanie nowych kontaktów na LinkedIn:** gdy zaproszenie zostanie przyjęte, Mate wyszukuje informacje o osobie, uzupełnia puste pola, które potrafi potwierdzić, i w razie potrzeby tworzy zadanie.",
         "- **Szukanie podobnych potencjalnych klientów na LinkedIn:** w każdy poniedziałek Mate przeszukuje Sales Navigator pod kątem firm podobnych do tych, które wygraliśmy, i zestawia je w zadaniu do przeglądu.",
-        "- Rutyny zapisują tylko notatki, zadania i szkice; niczego nie wysyłają. Więcej na stronie „Jak nasi agenci pracują z tym CRM”.",
+        "- Automatyzacje zapisują tylko notatki, zadania i szkice; niczego nie wysyłają. Więcej na stronie „Jak nasi agenci pracują z tym CRM”.",
       ],
     },
     stages: {
@@ -671,7 +671,7 @@ export const pl: Strings = {
     codex:
       "Uruchamia skrypty na eksportach, na przykład sprawdza plik z wynikami ćwiczenia phishingowego z sumami działów w rekordzie firmy.",
     followUp:
-      "Rutyna „Codzienne szkice dla szans sprzedaży z terminem na dziś” działa w dni robocze rano. Czyta szanse sprzedaży, których data następnego kroku to dziś lub wcześniej, sprawdza powiązaną z każdą z nich rozmowę i zapisuje krótki szkic odpowiedzi, gdy ostatni napisał potencjalny klient. Szkice czekają w skrzynce odbiorczej, aż Max je przeczyta i wyśle. Rutyna nigdy nie wysyła wiadomości i nigdy nie wiąże rozmowy.",
+      "Automatyzacja „Codzienne szkice dla szans sprzedaży z terminem na dziś” działa w dni robocze rano. Czyta szanse sprzedaży, których data następnego kroku to dziś lub wcześniej, sprawdza powiązaną z każdą z nich rozmowę i zapisuje krótki szkic odpowiedzi, gdy ostatni napisał potencjalny klient. Szkice czekają w skrzynce odbiorczej, aż Max je przeczyta i wyśle. Automatyzacja nigdy nie wysyła wiadomości i nigdy nie wiąże rozmowy.",
   },
   events: [
     "Rozmowa z Klaudią Wasilewską i Jakubem Michalskim (Malinowski Broker)",

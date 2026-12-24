@@ -497,7 +497,7 @@ const en = {
       title: "Friday pipeline wrap-up",
       whenToUse: "When it is Friday afternoon and the week's deals and tasks need a last look before the weekend.",
       markdown: [
-        "Fifteen minutes on Friday keep the pipeline honest. The Friday wrap-up routine drafts the notes; this page says what a person checks before the week is closed.",
+        "Fifteen minutes on Friday keep the pipeline honest. The Friday wrap-up automation drafts the notes; this page says what a person checks before the week is closed.",
         "",
         "## Steps",
         "1. Open the Pipeline board and read Mate's wrap-up in the deal notes. Correct anything that is wrong.",
@@ -553,7 +553,7 @@ const en = {
         "## Working rules",
         "- Every open deal has a next step and a next step date.",
         "- Prices come from the Services list. Ask Max before giving a discount; the page Price list and discounts has the rules.",
-        "- Five routines help Mate prepare the day: a morning pipeline briefing, a check for stale deals, reply drafts for new emails, follow-up drafts for deals due today and a Friday wrap-up in the deal notes. They prepare drafts, tasks and notes and never send anything.",
+        "- Five automations help Mate prepare the day: a morning pipeline briefing, a check for stale deals, reply drafts for new emails, follow-up drafts for deals due today and a Friday wrap-up in the deal notes. They prepare drafts, tasks and notes and never send anything.",
         "- Accounting, booking and hardware ordering stay in their own tools.",
       ],
     },
@@ -912,7 +912,7 @@ const en = {
     codex:
       "It runs scripts on exports from our old systems, for example to merge duplicate contacts, and writes what it changed into the notes.",
     followUp:
-      'The routine "Every morning, draft follow-ups for deals due today" runs every weekday at 8:00 and belongs to Max. For every open deal whose next step date is today or earlier it saves a reply draft for the last customer email or, when the conversation runs on WhatsApp, Instagram or Telegram, a follow-up task. The drafts wait in the Inbox until a person has read them; the routine never sends anything.',
+      'The automation "Every morning, draft follow-ups for deals due today" runs every weekday at 8:00 and belongs to Max. For every open deal whose next step date is today or earlier it saves a reply draft for the last customer email or, when the conversation runs on WhatsApp, Instagram or Telegram, a follow-up task. The drafts wait in the Inbox until a person has read them; the automation never sends anything.',
   },
   mateChatWalkthrough: {
     title: "Walkthrough at Harbourview",
@@ -1300,7 +1300,7 @@ const de: Strings = {
       whenToUse:
         "Wenn Freitagnachmittag ist und die Deals und Aufgaben der Woche vor dem Wochenende noch einmal geprüft werden sollen.",
       markdown: [
-        "Fünfzehn Minuten am Freitag halten die Pipeline ehrlich. Die Routine für den Wochenabschluss entwirft die Notizen; diese Seite sagt, was ein Mensch prüft, bevor die Woche zu ist.",
+        "Fünfzehn Minuten am Freitag halten die Pipeline ehrlich. Die Automatisierung für den Wochenabschluss entwirft die Notizen; diese Seite sagt, was ein Mensch prüft, bevor die Woche zu ist.",
         "",
         "## Schritte",
         "1. Die Pipeline öffnen und den Wochenabschluss von Mate in den Notizen der Deals lesen. Alles Falsche korrigieren.",
@@ -1356,7 +1356,7 @@ const de: Strings = {
         "## Arbeitsregeln",
         "- Jeder offene Deal hat einen nächsten Schritt mit Datum.",
         "- Preise kommen aus der Liste der Leistungen. Rabatte vorher mit Max abstimmen; die Regeln stehen auf der Seite „Preisliste und Rabatte“.",
-        "- Fünf Routinen helfen Mate beim Tagesstart: ein Pipeline-Briefing am Morgen, eine Prüfung liegengebliebener Deals, Antwortentwürfe für neue E-Mails, Nachfass-Entwürfe für heute fällige Deals und ein Wochenabschluss in den Notizen der Deals. Sie bereiten Entwürfe, Aufgaben und Notizen vor und senden nie etwas.",
+        "- Fünf Automatisierungen helfen Mate beim Tagesstart: ein Pipeline-Briefing am Morgen, eine Prüfung liegengebliebener Deals, Antwortentwürfe für neue E-Mails, Nachfass-Entwürfe für heute fällige Deals und ein Wochenabschluss in den Notizen der Deals. Sie bereiten Entwürfe, Aufgaben und Notizen vor und senden nie etwas.",
         "- Buchhaltung, Terminbuchung und Hardwarebestellung bleiben in ihren eigenen Programmen.",
       ],
     },
@@ -1715,7 +1715,7 @@ const de: Strings = {
     codex:
       "Codex lässt Skripte auf Exporten aus unseren alten Systemen laufen, zum Beispiel um doppelte Kontakte zusammenzuführen, und schreibt in die Notizen, was geändert wurde.",
     followUp:
-      "Die Routine „Jeden Morgen Nachfass-Entwürfe für fällige Deals“ läuft werktags um 8:00 Uhr und gehört Max. Für jeden offenen Deal, dessen Datum nächster Schritt heute oder früher ist, speichert sie einen Antwortentwurf zur letzten Kundenmail oder, wenn das Gespräch über WhatsApp, Instagram oder Telegram läuft, eine Aufgabe zum Nachfassen. Die Entwürfe warten im Posteingang, bis eine Person sie gelesen hat; die Routine sendet nie etwas.",
+      "Die Automatisierung „Jeden Morgen Nachfass-Entwürfe für fällige Deals“ läuft werktags um 8:00 Uhr und gehört Max. Für jeden offenen Deal, dessen Datum nächster Schritt heute oder früher ist, speichert sie einen Antwortentwurf zur letzten Kundenmail oder, wenn das Gespräch über WhatsApp, Instagram oder Telegram läuft, eine Aufgabe zum Nachfassen. Die Entwürfe warten im Posteingang, bis eine Person sie gelesen hat; die Automatisierung sendet nie etwas.",
   },
   mateChatWalkthrough: {
     title: "Begehung im Hotel Seeblick",

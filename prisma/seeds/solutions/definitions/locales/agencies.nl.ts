@@ -815,7 +815,7 @@ export const nl: Strings = {
   agents: {
     company: "Studio Reiger",
     records: "pitches, klanten, projecten en retainers",
-    mate: "We vragen het naar de stand van een pitch, laten het taken aanmaken en antwoordconcepten opslaan, en onze routines lopen erdoorheen.",
+    mate: "We vragen het naar de stand van een pitch, laten het taken aanmaken en antwoordconcepten opslaan, en onze automatiseringen lopen erdoorheen.",
     claude:
       "Na een gesprek leest het de pitch, de klant en de gekoppelde e-mails en schrijft het de samenvatting in de notities van de pitch.",
     chatgpt:
@@ -823,7 +823,7 @@ export const nl: Strings = {
     codex:
       "Het draait scripts tegen het CRM: geïmporteerde contactpersonen opschonen, dubbele records samenvoegen en de cijfers voor het maandrapport exporteren.",
     followUp:
-      "De routine “Dagelijkse opvolgconcepten voor pitches van vandaag” draait elke werkdagochtend. Ze leest de pitches waarvan de datum voor de volgende stap vandaag of eerder is, zoekt de nieuwste e-mailthread met hun contactpersonen en slaat één kort antwoordconcept op als er nog geen is. De concepten wachten in de Inbox tot Max of Iris ze beoordeelt en verstuurt; de routine verstuurt nooit iets en wijzigt nooit een pitch.",
+      "De automatisering “Dagelijkse opvolgconcepten voor pitches van vandaag” draait elke werkdagochtend. Ze leest de pitches waarvan de datum voor de volgende stap vandaag of eerder is, zoekt de nieuwste e-mailthread met hun contactpersonen en slaat één kort antwoordconcept op als er nog geen is. De concepten wachten in de Inbox tot Max of Iris ze beoordeelt en verstuurt; de automatisering verstuurt nooit iets en wijzigt nooit een pitch.",
   },
   mateOrchard: {
     title: "Taak voor het kennismakingsgesprek met De Boomgaard",

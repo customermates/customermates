@@ -199,10 +199,10 @@ export const pl: Strings = {
         "- Czat należy do zlecenia lub klienta tylko wtedy, gdy ktoś go powiąże. Nic nie jest łączone automatycznie: nowy czat z Jackiem z restauracji Sól i Sosna nie jest jeszcze powiązany.",
         "- E-maile Maxa, wiadomości z Instagrama i rozmowy na LinkedInie działają tak samo.",
         "",
-        "## Rutyny",
+        "## Automatyzacje",
         "- **Oznacz wiadomości od nieznanych kontaktów** tworzy zadanie, gdy wiadomość przychodzi z numeru, który nie pasuje do żadnego kontaktu.",
-        "- **Poranne podsumowanie czatów** wypisuje czaty czekające na nas i zapisuje szkice odpowiedzi. Max czyta każdy szkic i wysyła go sam; rutyny nigdy nie wysyłają.",
-        "- Dwie kolejne rutyny przygotowują szkice przypomnień do zleceń z terminem na dziś i tworzą zadanie montażu po wygraniu zlecenia.",
+        "- **Poranne podsumowanie czatów** wypisuje czaty czekające na nas i zapisuje szkice odpowiedzi. Max czyta każdy szkic i wysyła go sam; automatyzacje nigdy nie wysyłają.",
+        "- Dwie kolejne automatyzacje przygotowują szkice przypomnień do zleceń z terminem na dziś i tworzą zadanie montażu po wygraniu zlecenia.",
         "",
         "## Zasady pracy",
         "- Każde otwarte zlecenie ma następny krok i jego datę.",
@@ -488,7 +488,7 @@ export const pl: Strings = {
     codex:
       "Codex porządkuje listy klientów skryptami, na przykład łącząc zduplikowane kontakty, i zapisuje notatkę o tym, co zmienił.",
     followUp:
-      "W każdy dzień roboczy o 8:00 rutyna „Codzienne szkice do zleceń z terminem na dziś” czyta zlecenia, których następny krok jest na dziś, sprawdza ostatni czat lub e-mail i zapisuje jeden krótki szkic wiadomości przypominającej na zlecenie. Szkice czekają w Skrzynce odbiorczej, aż Max przeczyta je, poprawi i wyśle sam; rutyna nigdy nie wysyła wiadomości i nie zmienia zlecenia.",
+      "W każdy dzień roboczy o 8:00 automatyzacja „Codzienne szkice do zleceń z terminem na dziś” czyta zlecenia, których następny krok jest na dziś, sprawdza ostatni czat lub e-mail i zapisuje jeden krótki szkic wiadomości przypominającej na zlecenie. Szkice czekają w Skrzynce odbiorczej, aż Max przeczyta je, poprawi i wyśle sam; automatyzacja nigdy nie wysyła wiadomości i nie zmienia zlecenia.",
   },
   countryCode: "pl",
   addresses: {

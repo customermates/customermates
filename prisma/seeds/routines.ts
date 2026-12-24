@@ -83,7 +83,7 @@ export type SeedRoutine = {
 const runFailureNote = (error: string) =>
   error === "providerUnavailable"
     ? "I could not reach the model provider on this attempt, so I stopped before reading or changing anything. Nothing was modified. The next scheduled run will pick this up."
-    : "I stopped before doing any work because this run would have exceeded the credit ceiling set on the routine. Nothing was read or changed.";
+    : "I stopped before doing any work because this run would have exceeded the credit ceiling set on the automation. Nothing was read or changed.";
 
 function nextScheduledRun(cron: string): Date | null {
   const parsed = parseCronExpression(cron);
