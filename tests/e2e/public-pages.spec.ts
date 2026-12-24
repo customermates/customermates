@@ -674,6 +674,24 @@ test.describe("long text", () => {
   });
 });
 
+test.describe("headings of the documentation", () => {
+  test("get smaller from the third to the fourth level on every width", async ({ browser }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(publicPath("/docs/mcp"));
+        await expect(page.locator("main .prose > h3").first(), `${width}`).toHaveCSS("font-size", "18px");
+        await expect(page.locator("main .prose > h4").first(), `${width}`).toHaveCSS("font-size", "16px");
+      }
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+});
+
 test.describe("long addresses and code names", () => {
   test("stay inside the column of a long text on a phone", async ({ browser }, testInfo) => {
     const visitor = await anonymous(browser, testInfo);

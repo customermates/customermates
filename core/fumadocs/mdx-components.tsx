@@ -15,7 +15,7 @@ import { ProductDemo } from "@/components/marketing/product-demo";
 import { Step, Steps } from "@/components/marketing/process-steps";
 import { SwitchKit } from "@/components/marketing/templates/switch-kit";
 
-import { markdownBaseComponents } from "./markdown-base-components";
+import { docsHeadings, markdownBaseComponents } from "./markdown-base-components";
 import { McpInstallSnippet } from "./mcp-install-snippet";
 import { APP_LINK_SCHEME, publicAppLinkHref } from "@/features/docs/app-links";
 import { StatusAvailable, StatusPartial, StatusUnavailable } from "./status-icon";
@@ -53,5 +53,5 @@ function DocsLink({ href, ...props }: ComponentProps<"a">) {
 }
 
 export function getDocsMDXComponents(components?: MDXComponents): MDXComponents {
-  return getMDXComponents({ McpInstallSnippet, a: DocsLink, ...components });
+  return getMDXComponents({ ...docsHeadings, McpInstallSnippet, a: DocsLink, ...components });
 }
