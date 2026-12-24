@@ -6,7 +6,7 @@ import type { WizardJobChoice } from "./onboarding-wizard.store";
 import type { WizardFlowContext, WizardStep } from "./onboarding-wizard-flow";
 import type { OnboardingJobChoiceView } from "@/features/onboarding-funnel/get-onboarding-job-choice.interactor";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { observer } from "mobx-react-lite";
 import { comparer, reaction } from "mobx";
 import { useTranslations } from "next-intl";
@@ -21,6 +21,7 @@ import { useRootStore } from "@/core/stores/root-store.provider";
 import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
 
 import { resolveWizardResume, wizardJob } from "./onboarding-wizard-flow";
+import { useHeadingFocus } from "./use-heading-focus";
 import { WIZARD_FOOTER_CLASS } from "./wizard-footer";
 
 import { StepProfile } from "./step-profile";
@@ -63,7 +64,12 @@ export function wizardJobChoice(
   };
 }
 
-type Heading = { title: string; subtitle: string | null; question?: { current: number; total: number } | null };
+type Heading = {
+  title: string;
+  subtitle: string | null;
+  question?: { current: number; total: number } | null;
+  arrivesByItself?: boolean;
+};
 
 function useStepHeading(step: WizardStep, context: { isInvited: boolean; workspace: string }): Heading {
   const t = useTranslations();
@@ -191,8 +197,7 @@ const OnboardingWizardContent = observer(
     const visibleSteps = isStepSynchronized ? onboardingWizardStore.steps : steps;
     const stepIndex = Math.max(visibleSteps.indexOf(currentStep), 0);
     const heading = useStepHeading(currentStep, { isInvited, workspace });
-    const headingRef = useRef<HTMLHeadingElement>(null);
-    const previousHeading = useRef(heading.title);
+    const headingRef = useHeadingFocus(heading);
     const question = heading.question ?? null;
     const progressTotal = Math.max(visibleSteps.filter((step) => step !== "finish").length, 1);
     const progressValue = question
@@ -228,11 +233,6 @@ const OnboardingWizardContent = observer(
       savedProgress,
       userId,
     ]);
-
-    useEffect(() => {
-      if (previousHeading.current !== heading.title) headingRef.current?.focus();
-      previousHeading.current = heading.title;
-    }, [heading.title]);
 
     const pending = <div aria-busy="true" className="min-h-36" />;
     const profile = (
