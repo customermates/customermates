@@ -6,9 +6,12 @@ import {
   type SolutionCaptureTheme,
 } from "./solution-captures";
 import {
+  HOMEPAGE_SOLUTION_IDS,
   SOLUTION_CATALOG,
+  SOLUTION_EXTRA_TAB_PATHS,
   type SolutionCatalogEntry,
   type SolutionDataLocale,
+  type SolutionExtraTabId,
   type SolutionId,
   type SolutionStageTabId,
   solutionDataLocaleForUiLocale,
@@ -22,6 +25,8 @@ export const SOLUTION_STAGE_IMAGE_SIZE = { height: 1000, width: 1600 } as const;
 export const SOLUTION_STAGE_PUBLIC_DIR = "/captures/solutions/stage";
 
 export const SOLUTION_STAGE_MAIN_CAPTURE_TAB: SolutionStageTabId = "dashboard";
+
+const PICTURED_EXTRA_TABS: readonly SolutionExtraTabId[] = ["knowledge", "automations"];
 
 export type SolutionStageRoutes = Partial<
   Record<SolutionId, Partial<Record<SolutionStageTabId, Record<SolutionDataLocale, string>>>>
@@ -71,12 +76,17 @@ export function solutionStageCaptureSrc(
   return `${SOLUTION_STAGE_PUBLIC_DIR}/${theme}/${solution}-${tab}-${locale}.webp`;
 }
 
-export function solutionStageWorkspacePath(
+function isExtraTab(tab: SolutionStageTabId): tab is SolutionExtraTabId {
+  return tab in SOLUTION_EXTRA_TAB_PATHS;
+}
+
+function solutionStageWorkspacePath(
   routes: SolutionStageRoutes,
   solution: SolutionId,
   tab: SolutionStageTabId,
   uiLocale: string,
 ): string | undefined {
+  if (isExtraTab(tab)) return SOLUTION_EXTRA_TAB_PATHS[tab];
   return routes[solution]?.[tab]?.[solutionDataLocaleForUiLocale(uiLocale)];
 }
 
@@ -91,28 +101,31 @@ export function solutionStageRoute(
   return `/${uiLocale}/w/${solution.workspaces[solutionDataLocaleForUiLocale(uiLocale)].slug}${path}`;
 }
 
+function picturedTabs(solution: SolutionCatalogEntry): SolutionStageTabId[] {
+  const tabs = solution.stage.map((tab) => tab.id).filter((id) => id !== SOLUTION_STAGE_MAIN_CAPTURE_TAB);
+  return HOMEPAGE_SOLUTION_IDS.includes(solution.id) ? [...tabs, ...PICTURED_EXTRA_TABS] : tabs;
+}
+
 export function solutionStagePlan(
   routes: SolutionStageRoutes,
   catalog: readonly SolutionCatalogEntry[] = SOLUTION_CATALOG,
 ): SolutionStagePlanItem[] {
   return catalog.flatMap((solution) =>
-    solution.stage
-      .filter((tab) => tab.id !== SOLUTION_STAGE_MAIN_CAPTURE_TAB)
-      .flatMap((tab) =>
-        solutionDataLocales(solution).flatMap((locale) =>
-          SOLUTION_CAPTURE_THEMES.map(
-            (theme): SolutionStagePlanItem => ({
-              key: solutionStageCaptureKey(solution.id, tab.id, locale, theme),
-              locale,
-              route: solutionStageRoute(routes, solution, tab.id, locale) ?? "",
-              solution,
-              src: solutionStageCaptureSrc(solution.id, tab.id, locale, theme),
-              tab: tab.id,
-              theme,
-            }),
-          ),
+    picturedTabs(solution).flatMap((tab) =>
+      solutionDataLocales(solution).flatMap((locale) =>
+        SOLUTION_CAPTURE_THEMES.map(
+          (theme): SolutionStagePlanItem => ({
+            key: solutionStageCaptureKey(solution.id, tab, locale, theme),
+            locale,
+            route: solutionStageRoute(routes, solution, tab, locale) ?? "",
+            solution,
+            src: solutionStageCaptureSrc(solution.id, tab, locale, theme),
+            tab,
+            theme,
+          }),
         ),
       ),
+    ),
   );
 }
 
