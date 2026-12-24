@@ -146,6 +146,24 @@ describe("homepage film placeholder", () => {
     expect(playButton()).toBeNull();
   });
 
+  it("hands the keyboard over from the play button to the controls of the film, and takes it from nowhere else", () => {
+    const reachedWithControls: boolean[] = [];
+    const showFilm = (from: "button" | "elsewhere") => {
+      render();
+      video().focus = () => void reachedWithControls.push(video().controls);
+      if (from === "button") playButton()?.focus();
+      emit("loadeddata");
+      emit("playing");
+      act(() => root.render(null));
+    };
+
+    showFilm("elsewhere");
+    expect(reachedWithControls).toEqual([]);
+
+    showFilm("button");
+    expect(reachedWithControls).toEqual([true]);
+  });
+
   it("stays ready once a frame exists, also after a pause or the end of the film", () => {
     render();
     emit("loadeddata");
