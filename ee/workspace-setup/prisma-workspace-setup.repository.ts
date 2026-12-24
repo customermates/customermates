@@ -103,6 +103,14 @@ export class PrismaWorkspaceSetupRepo
     return this.load({});
   }
 
+  async findExampleRecords() {
+    const row = await this.prisma.workspaceSetup.findFirst({
+      where: { companyId: this.companyId },
+      select: { created: true },
+    });
+    return row ? StoredSetupCreatedSchema.parse(objectOf(row.created)).sampleRecords : [];
+  }
+
   get(id: string) {
     return this.load({ id });
   }
