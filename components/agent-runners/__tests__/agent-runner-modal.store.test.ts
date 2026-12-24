@@ -2,21 +2,15 @@ import type { RootStore } from "@/core/stores/root.store";
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const actions = vi.hoisted(() => ({
-  createAgentRunnerAction: vi.fn(),
-  revokeAgentRunnerAction: vi.fn(),
-  refreshAgentRunnersAction: vi.fn(),
-}));
-
-vi.mock("../actions", () => actions);
-
 import { AgentRunnerModalStore } from "../agent-runner-modal.store";
 
+const actions = { createAgentRunnerAction: vi.fn() };
 const TOKEN = `cmr_${"a".repeat(43)}`;
 const refresh = vi.fn();
 
 function makeStore() {
   const rootStore = {
+    agentRunnerActions: actions,
     registerModalStore: vi.fn(),
     localeStore: { getTranslation: (key: string) => key },
     userStore: { user: { id: "u", role: { isSystemRole: true } }, can: () => true },

@@ -73,6 +73,24 @@ import { AgentRunsStore } from "@/components/agent-jobs/agent-runs.store";
 import { AgentChatStore } from "@/app/components/agent-chat/agent-chat.store";
 import { AgentUiControlStore } from "@/app/components/agent-chat/agent-ui-control.store";
 import { NavigationGuardController } from "@/core/stores/navigation-guard.controller";
+import {
+  deleteAgentProviderKeyAction,
+  getAgentJobAction,
+  getAgentJobsAction,
+  refreshAgentProviderKeysAction,
+  saveAgentProviderKeyAction,
+  testAgentProviderKeyAction,
+} from "@/components/agent-keys/agent-key-actions";
+import {
+  createAgentRunnerAction,
+  refreshAgentRunnersAction,
+  revokeAgentRunnerAction,
+  updateAgentRunnerAction,
+} from "@/components/agent-runners/actions";
+import {
+  getIncomingWebhooksAction,
+  manageIncomingWebhookAction,
+} from "@/components/incoming-webhook/incoming-webhook-actions";
 import { saveDataViewStateAction, selectDataViewAction, upsertDataViewAction } from "@/app/actions";
 import {
   getRecordActivityPresentationAction,
@@ -96,6 +114,20 @@ export class RootStore {
     getRecordActivityPresentationAction,
     getTrashedRecordActivitiesAction,
   };
+  public readonly agentKeyActions = {
+    deleteAgentProviderKeyAction,
+    refreshAgentProviderKeysAction,
+    saveAgentProviderKeyAction,
+    testAgentProviderKeyAction,
+  };
+  public readonly agentJobActions = { getAgentJobAction, getAgentJobsAction };
+  public readonly agentRunnerActions = {
+    createAgentRunnerAction,
+    refreshAgentRunnersAction,
+    revokeAgentRunnerAction,
+    updateAgentRunnerAction,
+  };
+  public readonly incomingWebhookActions = { getIncomingWebhooksAction, manageIncomingWebhookAction };
 
   private _apiKeysStore?: ApiKeysStore;
   private _connectedAppsStore?: ConnectedAppsStore;

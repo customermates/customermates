@@ -5,8 +5,6 @@ import { action, computed, makeObservable, observable, runInAction } from "mobx"
 
 import { BaseStore } from "@/core/base/base.store";
 
-import { getAgentJobAction, getAgentJobsAction } from "@/components/agent-keys/agent-key-actions";
-
 export type AgentRunSource = { sourceKind?: string; sourceId?: string };
 
 export class AgentRunsStore extends BaseStore {
@@ -59,7 +57,10 @@ export class AgentRunsStore extends BaseStore {
       this.loadingMore = true;
     });
     try {
-      const result = await getAgentJobsAction({ ...this.source, cursor: this.nextCursor });
+      const result = await this.rootStore.agentJobActions.getAgentJobsAction({
+        ...this.source,
+        cursor: this.nextCursor,
+      });
       if (!result.ok) {
         this.toastError("AgentJobs.loadFailed");
         return;
@@ -91,7 +92,7 @@ export class AgentRunsStore extends BaseStore {
       this.loadingDetailId = id;
     });
     try {
-      const result = await getAgentJobAction({ id });
+      const result = await this.rootStore.agentJobActions.getAgentJobAction({ id });
       if (generation !== this.pageGeneration) return;
       if (!result.ok) {
         runInAction(() => {
