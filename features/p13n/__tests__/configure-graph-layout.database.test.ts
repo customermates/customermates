@@ -6,6 +6,7 @@ import { Client } from "pg";
 import { createTranslator } from "next-intl";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { unwrapValidated } from "@/core/validation/validation.utils";
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 import { createMockUser } from "@/tests/helpers/mock-user";
 import messages from "@/i18n/locales/en.json";
@@ -42,9 +43,8 @@ describeDatabase("personal Configure graph layout in P13n settings", () => {
   const upsert = (userId: string, data: unknown) =>
     runWithTenant(tenant(userId), () => new UpsertP13nInteractor(repo).invoke(data as never));
   const read = (userId: string) =>
-    runWithTenant(
-      tenant(userId),
-      async () => (await new GetP13nInteractor(repo).invoke({ p13nId: "configure-graph" })).data,
+    runWithTenant(tenant(userId), () =>
+      unwrapValidated(new GetP13nInteractor(repo).invoke({ p13nId: "configure-graph" })),
     );
   const layout = { positions: { [randomUUID()]: { x: 120, y: -40 }, accounts: { x: 640, y: 80 } } };
 

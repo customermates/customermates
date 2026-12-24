@@ -88,12 +88,12 @@ export async function AppShell({ children, displayLanguage }: Props) {
     sidebarLayout: async () =>
       readP13nSettings(
         SIDEBAR_P13N_ID,
-        (await getGetP13nInteractor().invoke({ p13nId: SIDEBAR_P13N_ID })).data?.settings,
+        (await unwrapValidated(getGetP13nInteractor().invoke({ p13nId: SIDEBAR_P13N_ID })))?.settings,
       ),
     keyboardPreferences: async () =>
       readP13nSettings(
         KEYBOARD_P13N_ID,
-        (await getGetP13nInteractor().invoke({ p13nId: KEYBOARD_P13N_ID })).data?.settings,
+        (await unwrapValidated(getGetP13nInteractor().invoke({ p13nId: KEYBOARD_P13N_ID })))?.settings,
       ),
     subscription: async () => (await getGetSubscriptionInteractor().invoke()).data,
     setupProgress: async () => {
