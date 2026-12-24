@@ -437,6 +437,59 @@ test.describe("page changes on the public site", () => {
   });
 });
 
+test.describe("live demo in the docs", () => {
+  test.skip(e2eAppMode() === "self-hosted", "A self-hosted instance links to the demo and never embeds it");
+
+  test("shows a still picture at once, and loads the demo over it on a wide screen only", async ({
+    browser,
+  }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      const requested: string[] = [];
+      let finishDemo = () => {};
+      const demoIsReady = new Promise<void>((resolve) => {
+        finishDemo = resolve;
+      });
+      await page.route("https://demo.customermates.com/**", async (route) => {
+        requested.push(route.request().url());
+        await demoIsReady;
+        await route.fulfill({ body: "<!doctype html><title>Demo</title>", contentType: "text/html" });
+      });
+      const preview = page.locator("[data-live-preview]");
+      const picture = preview.locator("img").filter({ visible: true });
+      const link = preview.locator("[data-live-demo-link]");
+      const frame = preview.locator("iframe");
+      const openDocs = async (width: number) => {
+        await page.setViewportSize({ width, height: 844 });
+        await page.goto(publicPath("/docs"));
+        await expectHydrated(page.getByRole("main").locator("header a").first());
+        await expect(picture).toHaveCount(1);
+        await expect(picture).toBeInViewport();
+        await expect
+          .poll(() => picture.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0))
+          .toBe(true);
+      };
+
+      await openDocs(390);
+      await expect(link.locator("span")).toBeInViewport({ ratio: 1 });
+      await expect(link).toHaveAttribute("href", /^https:\/\/demo\.customermates\.com\/en\/w\/[a-z-]+\/dashboard/);
+      await expect(frame).toHaveCount(0);
+      expect(requested).toEqual([]);
+
+      await openDocs(1440);
+      await expect(link).toBeHidden();
+      await expect(frame).toHaveCSS("opacity", "0");
+      await expect.poll(() => requested.length).toBe(1);
+      finishDemo();
+      await expect(frame).toHaveCSS("opacity", "1");
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+});
+
 test.describe("blog post", () => {
   test("offers the trial once, right before its first section", async ({ browser }, testInfo) => {
     const visitor = await anonymous(browser, testInfo);

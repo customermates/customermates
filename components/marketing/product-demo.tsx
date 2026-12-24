@@ -1,14 +1,22 @@
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
-import { type BrowserFramePoster, BrowserFrame } from "./browser-frame";
+import { BrowserFrame } from "./browser-frame";
+import { LiveDemoLink } from "./live-demo-link";
 import { DEMO_RECORD_LIST_PATHS, demoWorkspacePath, demoWorkspaceSlug, localProductDemoSrc } from "./product-demo-src";
+import { SolutionStageImage } from "./solution-stage-image";
 import { PUBLIC_DEMO_ORIGIN } from "@/core/config/brand";
 import { cn } from "@/core/utils/cn";
 import { env } from "@/env";
 import { type ContentLocale, appLocaleOrDefault, contentLocaleOrDefault } from "@/i18n/locale-registry";
 import solutionCaptureManifest from "@/core/solutions/solution-capture-manifest.json";
+import solutionStagePhoneCaptures from "@/core/solutions/solution-stage-phone-captures.json";
 import { type SolutionCaptureManifest, solutionCapturePair } from "@/core/solutions/solution-captures";
-import type { SolutionId } from "@/core/solutions/solution-catalog";
+import { DEMO_DEFAULT_SOLUTION_ID, type SolutionId } from "@/core/solutions/solution-catalog";
+import {
+  SOLUTION_STAGE_MAIN_CAPTURE_TAB,
+  type SolutionStagePhoneCaptures,
+  solutionStagePhonePoster,
+} from "@/core/solutions/solution-stage";
 
 export { DEMO_RECORD_LIST_PATHS, DEMO_RECORD_TYPE_IDS } from "./product-demo-src";
 
@@ -579,9 +587,48 @@ export function solutionDemoWorkspaceSlug(solutionId: SolutionId, uiLocale: stri
   return demoWorkspaceSlug(uiLocale, solutionId);
 }
 
-export function solutionDemoPoster(solutionId: SolutionId, pageLocale: string): BrowserFramePoster | undefined {
+function dashboardPosters(solutionId: SolutionId, pageLocale: string) {
   const pair = solutionCapturePair(solutionCaptureManifest as SolutionCaptureManifest, solutionId, pageLocale);
-  return pair ? { dark: pair.dark.main, light: pair.light.main } : undefined;
+  const phonePoster = solutionStagePhonePoster(
+    solutionStagePhoneCaptures as SolutionStagePhoneCaptures,
+    solutionId,
+    SOLUTION_STAGE_MAIN_CAPTURE_TAB,
+    pageLocale,
+  );
+  if (!pair || !phonePoster) throw new Error(`No picture of the dashboard of ${solutionId} for ${pageLocale}`);
+
+  return { phonePoster, poster: { dark: pair.dark.main, light: pair.light.main } };
+}
+
+type LiveDemoProps = {
+  solutionId?: SolutionId;
+  src: string;
+  title: string;
+};
+
+export function LiveDemo({ solutionId = DEMO_DEFAULT_SOLUTION_ID, src, title }: LiveDemoProps) {
+  const t = useTranslations();
+  const uiLocale = appLocaleOrDefault(useLocale());
+  const embed = env.APP_MODE !== "self-hosted";
+  const liveSrc = localProductDemoSrc(src);
+
+  return (
+    <BrowserFrame
+      embed={embed}
+      fallbackMessage={COPY[contentLocaleOrDefault(uiLocale)].fallback}
+      src={liveSrc}
+      title={title}
+    >
+      <SolutionStageImage
+        alt={title}
+        name={SOLUTION_STAGE_MAIN_CAPTURE_TAB}
+        sizes="(min-width: 80rem) 72rem, 100vw"
+        {...dashboardPosters(solutionId, uiLocale)}
+      />
+
+      <LiveDemoLink className={embed ? "lg:hidden" : undefined} href={liveSrc} label={t("SolutionStage.livePrompt")} />
+    </BrowserFrame>
+  );
 }
 
 type Props = {
@@ -595,7 +642,6 @@ export function ProductDemo({ hostedBoundary = false, path, presentation = "arti
   const uiLocale = appLocaleOrDefault(useLocale());
   const locale: ContentLocale = contentLocaleOrDefault(uiLocale);
   const copy = COPY[locale];
-  const poster = solutionId ? solutionDemoPoster(solutionId, uiLocale) : undefined;
   const disclosure = hostedBoundary ? copy.hostedDisclosure : copy.standardDisclosure;
 
   return (
@@ -634,11 +680,9 @@ export function ProductDemo({ hostedBoundary = false, path, presentation = "arti
         </span>
       </figcaption>
 
-      <BrowserFrame
-        embed={env.APP_MODE !== "self-hosted"}
-        fallbackMessage={copy.fallback}
-        poster={poster}
-        src={localProductDemoSrc(buildProductDemoUrl(uiLocale, path, solutionId))}
+      <LiveDemo
+        solutionId={solutionId}
+        src={buildProductDemoUrl(uiLocale, path, solutionId)}
         title={copy.titles[path]}
       />
     </figure>
