@@ -134,7 +134,7 @@
         "recordsDelete": "{count, plural, one {Vous pouvez le restaurer depuis la Corbeille pendant 30 jours.} other {Vous pouvez les restaurer depuis la Corbeille pendant 30 jours.}}",
         "recordsDeletePermanent": "Cette action est irréversible.",
         "roleDelete": "Supprimer le rôle sélectionné",
-        "roleSave": "Enregistrer le rôle et ses accès aux fiches",
+        "roleSave": "Enregistrer le rôle et ses accès aux enregistrements",
         "routineDelete": "Déplacer l’automatisation sélectionnée et son historique dans la Corbeille, où vous pouvez la restaurer pendant 30 jours",
         "routinePause": "Mettre en pause l’automatisation sélectionnée",
         "routineRun": "Exécuter maintenant l’automatisation sélectionnée",
@@ -644,7 +644,7 @@
             },
             "setup": {
               "label": "Configurer mon espace de travail",
-              "prompt": "Configure mon espace de travail à partir de ma base de connaissances et des faits existants du CRM. Configure des champs, vues et paramètres utiles sans ajouter de fiches d’exemple. Ne transforme pas les études de cas ou témoignages publics en contacts, organisations ou affaires, et n’invente pas de prix, budgets ou étapes actuelles d’affaires. Demande uniquement les décisions manquantes."
+              "prompt": "Configure mon espace de travail à partir de ma base de connaissances et des faits existants du CRM. Configure des champs, vues et paramètres utiles sans ajouter d’enregistrements d’exemple. Ne transforme pas les études de cas ou témoignages publics en contacts, organisations ou affaires, et n’invente pas de prix, budgets ou étapes actuelles d’affaires. Demande uniquement les décisions manquantes."
             },
             "tour": {
               "label": "Faites-moi visiter",
@@ -656,11 +656,11 @@
           "data": {
             "default-needs-attention": {
               "label": "Qu’est-ce qui demande mon attention ?",
-              "prompt": "Résumez les fiches ouvertes qui demandent mon attention en ce moment et l’état d’avancement de chacune."
+              "prompt": "Résumez les enregistrements ouverts qui demandent mon attention en ce moment et l’état d’avancement de chacun."
             },
             "default-record-overview": {
               "label": "Que contient mon espace de travail ?",
-              "prompt": "Indiquez-moi quelles listes compte mon espace de travail, combien de fiches chacune contient et comment ce chiffre a évolué."
+              "prompt": "Indiquez-moi quelles listes compte mon espace de travail, combien d’enregistrements chacune contient et comment ce chiffre a évolué."
             },
             "default-tour": {
               "label": "Faites-moi visiter l’application",
@@ -674,11 +674,11 @@
             },
             "default-import": {
               "label": "Comment importer mes données ?",
-              "prompt": "Guidez-moi pour importer mes fiches existantes dans Customermates, par exemple depuis un tableur."
+              "prompt": "Guidez-moi pour importer mes enregistrements existants dans Customermates, par exemple depuis un tableur."
             },
             "default-setup": {
               "label": "Aidez-moi à configurer mon CRM",
-              "prompt": "Configure mon CRM à partir de ma base de connaissances et des faits existants de l’espace de travail. Configure des champs, vues et paramètres utiles sans ajouter de fiches d’exemple. Ne transforme pas les études de cas ou témoignages publics en contacts, organisations ou affaires, et n’invente pas de prix, budgets ou étapes actuelles d’affaires. Demande uniquement les décisions manquantes."
+              "prompt": "Configure mon CRM à partir de ma base de connaissances et des faits existants de l’espace de travail. Configure des champs, vues et paramètres utiles sans ajouter d’enregistrements d’exemple. Ne transforme pas les études de cas ou témoignages publics en contacts, organisations ou affaires, et n’invente pas de prix, budgets ou étapes actuelles d’affaires. Demande uniquement les décisions manquantes."
             }
           }
         },
@@ -1019,7 +1019,7 @@
     "unnamed": "Sans nom"
   },
   "AuditLog": {
-    "emptyBody": "Chaque modification des fiches, des paramètres et du modèle de données apparaît ici, avec son auteur et sa date.",
+    "emptyBody": "Chaque modification des enregistrements, des paramètres et du modèle de données apparaît ici, avec son auteur et sa date.",
     "emptyTitle": "Aucune modification pour le moment"
   },
   "AuthMethods": {
@@ -1810,7 +1810,7 @@
         "billing": "forfait, abonnement, factures, paiement, tarifs, mise à niveau, reçu, facture",
         "connections": "canaux, comptes connectés, comptes e-mail, LinkedIn, WhatsApp, intégrations, Google, Google Agenda, Gmail, Microsoft, Outlook, Instagram, Telegram, agendas, synchronisation de la boîte mail, synchronisation d’agenda, synchronisation e-mail, SMTP, IMAP, Office 365, Sales Navigator, clés API, jetons, API, MCP, développeur, clés d’accès, connecteurs, Claude, ChatGPT, Codex, Gemini, Cursor, applications d’IA, serveur MCP, n8n, intégration",
         "general": "nom de l’espace de travail, renommer l’espace de travail, quitter l’espace de travail",
-        "incoming-webhooks": "webhooks entrants, recevoir des données, adresse secrète, URL de webhook, envoyer du JSON, créer des fiches depuis d’autres outils, outil de formulaires, Zapier, Make, n8n",
+        "incoming-webhooks": "webhooks entrants, recevoir des données, adresse secrète, URL de webhook, envoyer du JSON, créer des enregistrements depuis d’autres outils, outil de formulaires, Zapier, Make, n8n",
         "members": "équipe, utilisateurs, personnes, collègues, inviter, sièges, licences",
         "profile": "mon profil, compte, préférences, personnel",
         "roles": "permissions, accès, droits, admin, jeux de permissions",
@@ -1942,7 +1942,7 @@
       "body": "Commencez par ajouter votre premier élément « {singular} ».",
       "clearFilters": "Effacer les filtres",
       "dashboardBody": "Les widgets apparaîtront ici à mesure que vous ajouterez des données.",
-      "dashboardNoListsBody": "Votre espace de travail n’a encore aucune liste. Créez une liste pour commencer à ajouter des fiches et des widgets.",
+      "dashboardNoListsBody": "Votre espace de travail n’a encore aucune liste. Créez une liste pour commencer à ajouter des enregistrements et des widgets.",
       "dashboardTitle": "Rien à afficher pour le moment",
       "filteredBody": "Aucun élément « {plural} » ne correspond à vos filtres.",
       "filteredTitle": "Aucune correspondance",
@@ -2010,7 +2010,7 @@
       "calendarSubscriptionLimitReached": "Vous pouvez avoir jusqu’à {limit} abonnements d’agenda. Révoquez-en un pour en créer un autre.",
       "calendarSubscriptionNotFound": "Cet abonnement d’agenda n’existe plus.",
       "calendarWriteUnavailable": "Aucun agenda Google ou Microsoft connecté ne peut être modifié. Connectez d’abord un agenda sous Canaux et agendas.",
-      "channelAlreadyLinked": "Ce numéro de téléphone, cette adresse e-mail ou ce profil est déjà lié à une autre fiche.",
+      "channelAlreadyLinked": "Ce numéro de téléphone, cette adresse e-mail ou ce profil est déjà lié à un autre enregistrement.",
       "chatThreadRequired": "Ceci est un fil d’e-mails. Répondez par e-mail plutôt que par un message de chat.",
       "connectedAccountEmailChangeRequired": "Indiquez une signature, des paramètres d’e-mail ou les deux.",
       "connectedAccountNotFound": "ID de canal introuvable ou inaccessible.",
@@ -2416,7 +2416,7 @@
         "lastName": "Nom de famille",
         "name": "Nom",
         "ownerUserId": "Propriétaire",
-        "participantContactId": "Fiches liées",
+        "participantContactId": "Enregistrements liés",
         "participants": "Participants",
         "plan": "Forfait",
         "provider": "Fournisseur",
@@ -3126,7 +3126,7 @@
           "title": "Anneau"
         },
         "funnelChart": {
-          "description": "Suivre les éléments à travers les étapes d’un champ de choix.",
+          "description": "Suivre les enregistrements à travers les étapes d’un champ de choix.",
           "title": "Entonnoir"
         },
         "horizontalBarChart": {
@@ -3176,8 +3176,8 @@
   "DataTransfer": {
     "export": {
       "action": "Exporter en JSON",
-      "failed": "Les fiches n’ont pas pu être exportées. Vérifiez vos filtres et vos autorisations.",
-      "success": "{count, plural, one {# fiche exportée} other {# fiches exportées}}.",
+      "failed": "Les enregistrements n’ont pas pu être exportés. Vérifiez vos filtres et vos autorisations.",
+      "success": "{count, plural, one {# enregistrement exporté} other {# enregistrements exportés}}.",
       "xlsxAction": "Exporter en Excel (.xlsx)"
     },
     "import": {
@@ -3187,15 +3187,15 @@
     },
     "recordImport": {
       "create": "Créer avec les ID exportés",
-      "failed": "Les fiches n’ont pas pu être importées. Vérifiez le fichier et les autorisations.",
+      "failed": "Les enregistrements n’ont pas pu être importés. Vérifiez le fichier et les autorisations.",
       "fileHint": "Choisissez un export JSON Customermates pour cette liste.",
       "mode": "Mode d’importation",
-      "ready": "{count, plural, one {# fiche} other {# fiches}} et {links, plural, one {# lien} other {# liens}} sont prêts à être importés.",
+      "ready": "{count, plural, one {# enregistrement} other {# enregistrements}} et {links, plural, one {# lien} other {# liens}} sont prêts à être importés.",
       "schemaMismatch": "La structure de la liste a changé depuis l’export.",
-      "submit": "Importer des fiches",
-      "success": "{count, plural, one {# fiche importée} other {# fiches importées}}.",
-      "title": "Importer des fiches",
-      "tooLarge": "Importez au maximum 100 fiches et 500 liens à la fois.",
+      "submit": "Importer des enregistrements",
+      "success": "{count, plural, one {# enregistrement importé} other {# enregistrements importés}}.",
+      "title": "Importer des enregistrements",
+      "tooLarge": "Importez au maximum 100 enregistrements et 500 liens à la fois.",
       "typeMismatch": "Ce fichier appartient à une autre liste.",
       "update": "Mettre à jour les ID correspondants"
     },
@@ -3209,9 +3209,9 @@
       },
       "assignedTo": "Attribué à",
       "column": "Colonne {name}",
-      "create": "Nouvelles fiches",
-      "created": "{count, plural, one {# fiche créée} other {# fiches créées}}",
-      "createHint": "Chaque ligne valide devient une nouvelle fiche.",
+      "create": "Nouveaux enregistrements",
+      "created": "{count, plural, one {# enregistrement créé} other {# enregistrements créés}}",
+      "createHint": "Chaque ligne valide devient un nouvel enregistrement.",
       "duplicate": "Une autre colonne remplit déjà ce champ.",
       "failed": "{count, plural, one {# ligne en échec} other {# lignes en échec}}",
       "fields": "Champs",
@@ -3219,38 +3219,38 @@
       "importing": "{processed} lignes traitées sur {total}",
       "importProgress": "Lignes traitées",
       "issues": {
-        "ambiguousMatch": "Plusieurs fiches existantes correspondent à cette ligne.",
+        "ambiguousMatch": "Plusieurs enregistrements existants correspondent à cette ligne.",
         "ambiguousMember": "Plusieurs membres correspondent à « {value} ».",
-        "ambiguousRecord": "Plusieurs fiches s’appellent « {value} ».",
+        "ambiguousRecord": "Plusieurs enregistrements s’appellent « {value} ».",
         "currencyMismatch": "« {value} » utilise une autre devise que ce champ.",
-        "duplicateMatch": "Une autre ligne met déjà à jour la même fiche.",
+        "duplicateMatch": "Une autre ligne met déjà à jour le même enregistrement.",
         "fileNotImportable": "Les fichiers ne peuvent pas être importés depuis un tableur. Téléversez-les plutôt sur l’enregistrement.",
         "invalidBoolean": "« {value} » n’est ni oui ni non.",
         "invalidChannel": "« {value} » n’est ni une adresse e-mail, ni un numéro de téléphone, ni un lien de profil.",
         "invalidDate": "« {value} » n’est pas une date.",
         "invalidNumber": "« {value} » n’est pas un nombre.",
-        "invalidRecordId": "« {value} » n’est pas un ID de fiche.",
+        "invalidRecordId": "« {value} » n’est pas un ID d’enregistrement.",
         "invalidUrl": "« {value} » n’est pas une adresse web commençant par http:// ou https://.",
         "invalidValue": "« {value} » n’est pas une valeur valide.",
         "lookupUnavailable": "« {value} » n’a pas pu être vérifié, car la recherche a échoué.",
         "missingMatchValue": "La colonne utilisée pour la correspondance est vide.",
-        "noMatch": "Aucune fiche existante ne correspond à cette ligne.",
+        "noMatch": "Aucun enregistrement existant ne correspond à cette ligne.",
         "required": "{value} est obligatoire.",
-        "restricted": "Vous ne pouvez pas lire tous les champs de la fiche correspondante.",
+        "restricted": "Vous ne pouvez pas lire tous les champs de l’enregistrement correspondant.",
         "tooManyValues": "Une cellule peut contenir au plus 100 valeurs.",
         "unknownCountry": "« {value} » n’est pas un pays.",
         "unknownMember": "Aucun membre ne correspond à « {value} ».",
         "unknownOption": "« {value} » n’est pas une option de ce champ.",
-        "unknownRecord": "Aucune fiche liée ne s’appelle « {value} »."
+        "unknownRecord": "Aucun enregistrement lié ne s’appelle « {value} »."
       },
-      "lookupFailed": "Les fiches existantes n’ont pas pu être chargées. Fermez la fenêtre et réessayez.",
+      "lookupFailed": "Les enregistrements existants n’ont pas pu être chargés. Fermez la fenêtre et réessayez.",
       "mappingHint": "Choisissez le champ que remplit chaque colonne. Les colonnes ignorées ne sont pas importées.",
-      "matchBy": "Faire correspondre les fiches par",
-      "matchHint": "Les lignes sans fiche correspondante sont ignorées. Les cellules vides conservent la valeur actuelle.",
+      "matchBy": "Faire correspondre les enregistrements par",
+      "matchHint": "Les lignes sans enregistrement correspondant sont ignorées. Les cellules vides conservent la valeur actuelle.",
       "moreFailures": "{count, plural, one {# autre ligne en échec n’est pas affichée} other {# autres lignes en échec ne sont pas affichées}}.",
       "moreWarnings": "{count, plural, one {# autre ligne avec un avertissement d’adresse n’est pas affichée} other {# autres lignes avec des avertissements d’adresse ne sont pas affichées}}.",
       "next": "Suivant",
-      "noMatchColumn": "Associez l’ID de la fiche ou un champ texte, URL ou nombre pour retrouver les fiches existantes.",
+      "noMatchColumn": "Associez l’ID de l’enregistrement ou un champ texte, URL ou nombre pour retrouver les enregistrements existants.",
       "other": "Autres",
       "previewHint": "{count, plural, =0 {Les {rows} premières lignes ne posent aucun problème.} one {# des {rows} premières lignes pose un problème.} other {# des {rows} premières lignes posent problème.}} Les lignes en erreur ne sont pas importées.",
       "problems": {
@@ -3261,8 +3261,8 @@
       },
       "progress": "Étape {current} sur {total}",
       "reason": "Motif",
-      "recordId": "ID de la fiche",
-      "relationships": "Fiches liées",
+      "recordId": "ID de l’enregistrement",
+      "relationships": "Enregistrements liés",
       "row": "Ligne",
       "sheet": "Feuille",
       "sheetSummary": "{sheet} : {rows, plural, one {# ligne} other {# lignes}} et {columns, plural, one {# colonne} other {# colonnes}}.",
@@ -3276,8 +3276,8 @@
         "result": "Importer les lignes"
       },
       "stepsLabel": "Étapes de l’importation",
-      "update": "Fiches existantes",
-      "updated": "{count, plural, one {# fiche mise à jour} other {# fiches mises à jour}}",
+      "update": "Enregistrements existants",
+      "updated": "{count, plural, one {# enregistrement mis à jour} other {# enregistrements mis à jour}}",
       "warned": "{count, plural, one {# ligne importée avec un avertissement d’adresse} other {# lignes importées avec des avertissements d’adresse}}"
     }
   },
@@ -3338,8 +3338,8 @@
     "selectGroup": "Sélectionner le groupe {group}",
     "selectRow": "Sélectionner la ligne {id}",
     "share": {
-      "descriptionDashboard": "Votre équipe voit les mêmes widgets et la même disposition. Chaque chiffre est calculé avec ses propres accès : personne ne voit les fiches que son rôle masque.",
-      "descriptionList": "Votre équipe voit vos filtres, colonnes et disposition. Chacun ne voit que les fiches et champs que son rôle autorise.",
+      "descriptionDashboard": "Votre équipe voit les mêmes widgets et la même disposition. Chaque chiffre est calculé avec ses propres accès : personne ne voit les enregistrements que son rôle masque.",
+      "descriptionList": "Votre équipe voit vos filtres, colonnes et disposition. Chacun ne voit que les enregistrements et champs que son rôle autorise.",
       "duplicateToEdit": "Dupliquer pour modifier",
       "duplicateToEditLabel": "Dupliquer {name} pour modifier votre propre copie",
       "hidden": "Masquée de vos onglets",
@@ -3590,7 +3590,7 @@
     "compose": {
       "noAccount": "Aucun compte {provider} utilisable n’est connecté. Connectez-en un dans Paramètres › Canaux et agendas."
     },
-    "emptyHint": "Aucune coordonnée pour le moment. Numéros de téléphone, adresses e-mail et profils sociaux qui associent les messages à cette fiche.",
+    "emptyHint": "Aucune coordonnée pour le moment. Numéros de téléphone, adresses e-mail et profils sociaux qui associent les messages à cet enregistrement.",
     "groups": {
       "email": "E-mail",
       "phone": "Téléphone",
@@ -3716,7 +3716,7 @@
   },
   "GlobalSearch": {
     "askMateWith": "Demander à Mate : {question}",
-    "emptyDescription": "Recherchez des fiches dans les listes auxquelles vous avez accès.",
+    "emptyDescription": "Recherchez des enregistrements dans les listes auxquelles vous avez accès.",
     "emptyTitle": "Trouvez tout dans votre espace de travail",
     "groupRecent": "Ouverts récemment",
     "hintAskMate": "Demander à Mate",
@@ -3852,14 +3852,14 @@
     "messageDeleted": "Ce message a été supprimé",
     "messageDetails": "Détails du message",
     "participants": {
-      "conversationRecords": "Fiches de la conversation",
-      "conversationRecordsHint": "Liez cette conversation à une fiche sans lier les autres conversations de ce participant.",
+      "conversationRecords": "Enregistrements de la conversation",
+      "conversationRecordsHint": "Liez cette conversation à un enregistrement sans lier les autres conversations de ce participant.",
       "link": "Lier",
-      "linkRecord": "Lier une fiche",
+      "linkRecord": "Lier un enregistrement",
       "linkUpdateFailed": "Impossible de mettre à jour le lien vers l’enregistrement",
-      "noRecords": "Aucune fiche liée",
-      "openRecordNamed": "Ouvrir la fiche : {name}",
-      "unlinkRecordNamed": "Délier la fiche : {name}"
+      "noRecords": "Aucun enregistrement lié",
+      "openRecordNamed": "Ouvrir l’enregistrement : {name}",
+      "unlinkRecordNamed": "Dissocier l’enregistrement : {name}"
     },
     "previewAudio": "🎵 Audio",
     "previewFile": "📄 Pièce jointe",
@@ -3907,7 +3907,7 @@
       "spam": "Spam",
       "unread": "Non lue"
     },
-    "unlinkedParticipants": "Certains participants n’ont aucune fiche liée que vous pouvez consulter",
+    "unlinkedParticipants": "Certains participants n’ont aucun enregistrement lié que vous puissiez consulter",
     "voice": {
       "pause": "Mettre en pause",
       "play": "Lire",
@@ -3928,30 +3928,30 @@
     "list": "Liste",
     "loading": "Chargement",
     "mapping": "Correspondance des champs",
-    "matchField": "Retrouver la fiche existante par",
+    "matchField": "Retrouver l’enregistrement existant par",
     "mode": "À l’arrivée d’une requête",
-    "modeCreate": "Toujours créer une fiche",
-    "modeUpsert": "Mettre à jour la fiche correspondante, sinon en créer une",
+    "modeCreate": "Toujours créer un enregistrement",
+    "modeUpsert": "Mettre à jour l’enregistrement correspondant, sinon en créer un",
     "name": "Nom",
     "neverReceived": "Aucune requête pour l’instant",
     "newTitle": "Nouveau webhook entrant",
     "noDeliveries": "Aucune requête reçue pour l’instant.",
     "noLists": "Créez d’abord une liste. Chaque point d’accès alimente une liste.",
     "outcomes": {
-      "created": "Fiche créée",
+      "created": "Enregistrement créé",
       "failed": "Échec",
       "rejected_limit": "Refusée : trop volumineuse",
       "rejected_payload": "Refusée : corps non valide",
       "rejected_plan": "Refusée : non incluse dans l’offre",
       "rejected_signature": "Refusée : signature incorrecte",
-      "updated": "Fiche mise à jour"
+      "updated": "Enregistrement mis à jour"
     },
     "path": "Chemin JSON",
-    "previewCreate": "Créerait une fiche",
+    "previewCreate": "Créerait un enregistrement",
     "previewInvalid": "Non valide",
     "previewMissing": "Manquant",
     "previewRefused": "Serait refusée",
-    "previewUpdate": "Mettrait à jour la fiche correspondante",
+    "previewUpdate": "Mettrait à jour l’enregistrement correspondant",
     "removeRow": "Supprimer le champ",
     "rotate": "Remplacer l’adresse secrète",
     "rotated": "Adresse remplacée. Mettez-la à jour dans l’autre système.",
@@ -4950,7 +4950,7 @@
       "lists": "Listes",
       "messages": "Messages",
       "never": "Jamais",
-      "records": "Fiches",
+      "records": "Enregistrements",
       "threads": "Conversations",
       "title": "Statistiques de l’espace"
     },
@@ -4995,7 +4995,7 @@
     "connectCalendar": "Connecter un calendrier",
     "createSubscription": "Créer l’URL d’abonnement",
     "download": "Télécharger .ics",
-    "emptyBody": "Une source de dates est un champ de date d’une liste, par exemple l’échéance de vos tâches, et chaque fiche qui porte cette date apparaît ici.",
+    "emptyBody": "Une source de dates est un champ de date d’une liste, par exemple l’échéance de vos tâches, et chaque enregistrement qui porte cette date apparaît ici.",
     "emptyTitle": "Votre calendrier est encore vide",
     "endDate": "Date de fin",
     "entryCount": "{count, plural, one {# entrée} other {# entrées}}",
@@ -5048,7 +5048,7 @@
     "subscription": "S’abonner aux mises à jour",
     "subscriptionCreated": "Créé le {date}",
     "subscriptionDescription": "Créez une URL privée pour les sources et filtres actifs. Elle couvre les 30 derniers jours et les 335 prochains. Votre application choisit la fréquence d’actualisation. Les modifications ultérieures nécessitent une nouvelle URL.",
-    "syncDescription": "Utilisez ce calendrier dans Apple Calendrier, Outlook, Google Agenda ou une autre application. Les mises à jour vont de Customermates vers l’application ; modifiez les fiches dans Customermates.",
+    "syncDescription": "Utilisez ce calendrier dans Apple Calendrier, Outlook, Google Agenda ou une autre application. Les mises à jour vont de Customermates vers l’application ; modifiez les enregistrements dans Customermates.",
     "timeZone": "Fuseau horaire",
     "title": "Calendrier",
     "truncated": "Certains évènements dépassent la limite. Réduisez la période ou filtrez une source. Les exports exigent des résultats complets.",
@@ -5160,7 +5160,7 @@
   "PublicForm": {
     "afterSubmit": {
       "add": "Ajouter une automatisation",
-      "createRecord": "Créer une fiche dans {list}",
+      "createRecord": "Créer un enregistrement dans {list}",
       "noRules": "Aucune automatisation ne réagit encore à ce formulaire.",
       "notify": "Notifier {who}",
       "paused": "En pause",
@@ -5188,14 +5188,14 @@
       "defaultNameLabel": "Nom",
       "defaultSubmit": "Envoyer",
       "defaultSuccess": "Merci. Nous avons bien reçu votre message.",
-      "duplicateOpenRecord": "Ouvrir la fiche existante",
-      "duplicatesIntro": "Au cours des 30 derniers jours, {count, plural, one {# envoi est venu} other {# envois sont venus}} d’une adresse e-mail qui a déjà une fiche dans cette liste. Aucune deuxième fiche n’a été créée. Les réponses les plus récentes sont affichées ici.",
+      "duplicateOpenRecord": "Ouvrir l’enregistrement existant",
+      "duplicatesIntro": "Au cours des 30 derniers jours, {count, plural, one {# envoi est venu} other {# envois sont venus}} d’une adresse e-mail qui a déjà un enregistrement dans cette liste. Aucun deuxième enregistrement n’a été créé. Les réponses les plus récentes sont affichées ici.",
       "duplicatesTitle": "Envois de personnes déjà présentes dans la liste",
       "emailLabel": "Libellé de l’e-mail",
       "embed": "Intégrer sur votre site",
       "embedShort": "Intégrer",
       "enabled": "Accepter les envois",
-      "failedSubmissions": "Au cours des 30 derniers jours, {count, plural, one {# envoi n’a pas pu être enregistré comme fiche, le {date}} other {# envois n’ont pas pu être enregistrés comme fiches, le dernier le {date}}}.",
+      "failedSubmissions": "Au cours des 30 derniers jours, {count, plural, one {# envoi n’a pas pu créer d’enregistrement, le {date}} other {# envois n’ont pas pu créer d’enregistrement, le dernier le {date}}}.",
       "helpText": "Texte d’aide",
       "incomplete": "Pour enregistrer, ajoutez un titre, un libellé de bouton, un libellé pour chaque question et un message de confirmation. Avec le consentement, ajoutez aussi le texte du consentement et un lien vers votre politique de confidentialité.",
       "language": "Langue",
@@ -5262,7 +5262,7 @@
     "demoTitle": "Formulaire de démonstration",
     "dialog": {
       "copyLink": "Copier le lien du formulaire",
-      "description": "Les gens le remplissent depuis un lien ou sur votre site, et chaque réponse devient une fiche de cette liste.",
+      "description": "Les gens le remplissent depuis un lien ou sur votre site, et chaque réponse devient un enregistrement de cette liste.",
       "linkCopied": "Lien du formulaire copié",
       "loading": "Vérification du formulaire…",
       "menu": "Formulaire public",
@@ -5618,7 +5618,7 @@
       "oneToOne": "Un à un"
     },
     "changeBlocked": "Cette modification ne peut pas encore être appliquée",
-    "channelsHelp": "Numéros de téléphone, adresses e-mail et profils sociaux qui associent les messages à cette fiche. Un numéro de téléphone associe aussi les discussions WhatsApp du même numéro. Chaque coordonnée peut être liée à plusieurs fiches.",
+    "channelsHelp": "Numéros de téléphone, adresses e-mail et profils sociaux qui associent les messages à cet enregistrement. Un numéro de téléphone associe aussi les discussions WhatsApp du même numéro. Chaque coordonnée peut être liée à plusieurs enregistrements.",
     "chooseOption": "Choisissez l’une des options du champ.",
     "clickAction": "Au clic",
     "clickActions": {
@@ -5661,13 +5661,13 @@
         "bindingCalendar": "{target} n’est plus utilisé pour les évènements d’agenda de {consumers}.",
         "defaultLayout": "{target} est retiré de la mise en page par défaut de {consumers}.",
         "nameField": "{consumers} sera affiché avec {replacement} à la place.",
-        "nameFieldNone": "Plus aucun champ de {consumers} ne peut nommer ses éléments, ils s’affichent donc comme « {singular} sans nom ».",
+        "nameFieldNone": "Plus aucun champ de {consumers} ne peut nommer ses enregistrements, ils s’affichent donc comme « {singular} sans nom ».",
         "personalLayouts": "{target} est retiré de {count, plural, one {# mise en page personnelle} other {# mises en page personnelles}}.",
         "view": "{count, plural, one {{target} est retiré de la vue {consumers}.} other {{target} est retiré de # vues : {consumers}.}}",
         "webhookPaused": "{count, plural, one {Le webhook {consumers} est mis en pause, car {target} était son seul déclencheur. Choisissez un nouveau déclencheur avant de le réactiver.} other {# webhooks sont mis en pause, car {target} était leur seul déclencheur : {consumers}. Choisissez un nouveau déclencheur avant de les réactiver.}}",
         "webhookTrigger": "{count, plural, one {{target} est retiré du déclencheur du webhook {consumers}.} other {{target} est retiré du déclencheur de # webhooks : {consumers}.}}",
         "widget": "{count, plural, one {{target} est retiré des filtres ou du regroupement du widget {consumers}.} other {{target} est retiré des filtres ou du regroupement de # widgets : {consumers}.}}",
-        "widgetCount": "{count, plural, one {Le widget {consumers} compte les éléments au lieu de mesurer {target}.} other {# widgets comptent les éléments au lieu de mesurer {target} : {consumers}.}}",
+        "widgetCount": "{count, plural, one {Le widget {consumers} compte les enregistrements au lieu de mesurer {target}.} other {# widgets comptent les enregistrements au lieu de mesurer {target} : {consumers}.}}",
         "widgetTrashed": "{count, plural, one {Le widget {consumers} est placé dans la corbeille avec {target}.} other {# widgets sont placés dans la corbeille avec {target} : {consumers}.}}"
       },
       "configureActions": "Actions de Configurer",
@@ -5684,8 +5684,8 @@
         "detailLayout": "Des mises en page personnelles d’enregistrement utilisent encore {subject}.",
         "existingValues": "Certaines valeurs existantes de {subject} ne correspondent pas à la modification.",
         "existingValuesDetail": "{count, plural, one {# enregistrement a une valeur} other {# enregistrements ont des valeurs}} dans {subject} qui ne correspondent pas à la modification, par exemple {examples}. Corrigez-les ou videz-les d’abord.",
-        "readAll": "{subject} contient encore des fiches que vous ne pouvez pas voir. Seule une personne pouvant lire toutes ses fiches, ou un administrateur, peut le supprimer définitivement.",
-        "recordNameField": "{subject} est le nom des fiches et doit donc rester un champ texte à valeur unique. Choisissez d’abord un autre nom des fiches dans Général.",
+        "readAll": "{subject} contient encore des enregistrements que vous ne pouvez pas voir. Seule une personne pouvant lire tous ses enregistrements, ou un administrateur, peut le supprimer définitivement.",
+        "recordNameField": "{subject} est le nom des enregistrements et doit donc rester un champ texte à valeur unique. Choisissez d’abord un autre champ pour le nom des enregistrements dans Général.",
         "savedView": "Des vues enregistrées ou mises en page personnelles utilisent encore {subject}.",
         "savedViewColumn": "La vue enregistrée {view} utilise encore {column}.",
         "summaryApproval": "{subject} nécessite une nouvelle approbation du résumé."
@@ -5706,7 +5706,7 @@
     "defaultValue": "Valeur par défaut",
     "deleteRecord": "Supprimer {name}",
     "deletion": {
-      "cascade": "Supprimer aussi les fiches liées",
+      "cascade": "Supprimer aussi les enregistrements liés",
       "restrict": "Empêcher la suppression si lié",
       "unlink": "Supprimer le lien"
     },
@@ -5733,8 +5733,8 @@
     "edit": "Modifier",
     "editField": "Modifier le champ",
     "editValue": "Modifier {field}",
-    "empty": "Aucune fiche pour le moment",
-    "emptyDescription": "Créez votre première fiche pour commencer.",
+    "empty": "Aucun enregistrement pour le moment",
+    "emptyDescription": "Créez votre premier enregistrement pour commencer.",
     "enabled": "Activé",
     "fields": "Champs",
     "fieldSource": {
@@ -5925,10 +5925,10 @@
     },
     "lineItem": "Ligne",
     "lineItems": "Lignes",
-    "linkColor": "Couleur des fiches liées",
-    "linkColorHelp": "Couleur utilisée dans l’application pour les liens vers les fiches de cette liste.",
+    "linkColor": "Couleur des enregistrements liés",
+    "linkColorHelp": "Couleur utilisée dans l’application pour les liens vers les enregistrements de cette liste.",
     "linkedRecordCount": "{count} enregistrements liés",
-    "linkedRecordsSummary": "{count, plural, one {# fiche liée} other {# fiches liées}} à {name}",
+    "linkedRecordsSummary": "{count, plural, one {# enregistrement lié} other {# enregistrements liés}} à {name}",
     "linkedType": "Lier à",
     "linkRecord": "Lier un enregistrement",
     "listActions": "Actions de la liste",
@@ -5945,12 +5945,12 @@
     "newRecord": "Créer {type}",
     "no": "Non",
     "noGrouping": "Aucun regroupement",
-    "noLinkedRecords": "Aucune fiche liée",
+    "noLinkedRecords": "Aucun enregistrement lié",
     "noneYet": "Aucun pour le moment",
     "noOptions": "Aucune option pour l’instant. Ajoutez la première option à proposer.",
     "onePerLine": "Saisissez une valeur par ligne.",
-    "onSourceDelete": "À la suppression de cette fiche",
-    "onTargetDelete": "À la suppression de la fiche liée",
+    "onSourceDelete": "À la suppression de cet enregistrement",
+    "onTargetDelete": "À la suppression de l’enregistrement lié",
     "openDetails": "Ouvrir les détails",
     "openList": "Ouvrir la liste",
     "openPage": "Ouvrir la page",
@@ -5986,11 +5986,11 @@
     "options": "Options",
     "pictureField": "Image à côté du nom",
     "pictureFieldHelp": "Choisissez un champ d’adresse web existant ou Aucun. Les images apparaissent à côté des noms dans les tableaux et les vues Kanban ; les initiales sont affichées si l’image est vide ou indisponible.",
-    "pictureFieldUsage": "Utilisé comme image des fiches de {list}.",
+    "pictureFieldUsage": "Utilisé comme image des enregistrements de {list}.",
     "pluralDescription": "Affiché dans la navigation et les titres de liste. Proposé à partir du nom jusqu’à ce que vous le modifiiez.",
     "pluralName": "Nom au pluriel",
-    "previewReady": "Prêt à appliquer. {count} fiches seront vérifiées.",
-    "previewReadyHidden": "Prêt à appliquer. Cela inclut des fiches que vous ne pouvez pas voir.",
+    "previewReady": "Prêt à appliquer. {count} enregistrements seront vérifiés.",
+    "previewReadyHidden": "Prêt à appliquer. Cela inclut des enregistrements que vous ne pouvez pas voir.",
     "priceModes": {
       "live": "Prix actuel",
       "saved": "Prix enregistré"
@@ -6001,15 +6001,15 @@
     "progressUnavailable": "Impossible de charger la progression. Votre brouillon est conservé.",
     "rangeEnd": "Au",
     "rangeStart": "Du",
-    "record": "Fiche",
+    "record": "Enregistrement",
     "recordConflictFields": "Également modifié ailleurs : {fields}. Choisissez la version à conserver avant d’enregistrer.",
-    "recordId": "ID de la fiche",
-    "recordNameField": "Nom des fiches",
-    "recordNameFieldHelp": "Choisissez un champ texte à valeur unique pour les titres, les résultats de recherche et les fiches liées. Ce champ peut être modifié, masqué et réordonné normalement.",
-    "recordNameFieldUsage": "Utilisé comme nom des fiches de {list}. Pour changer son type ou autoriser plusieurs valeurs, choisissez d’abord un autre nom des fiches dans Général.",
+    "recordId": "ID de l’enregistrement",
+    "recordNameField": "Nom des enregistrements",
+    "recordNameFieldHelp": "Choisissez un champ texte à valeur unique pour les titres, les résultats de recherche et les enregistrements liés. Ce champ peut être modifié, masqué et réordonné normalement.",
+    "recordNameFieldUsage": "Utilisé comme nom des enregistrements de {list}. Pour changer son type ou autoriser plusieurs valeurs, choisissez d’abord un autre champ pour le nom des enregistrements dans Général.",
     "recordReload": "Recharger l’enregistrement",
     "recordReloadKeepChanges": "Recharger et garder mes modifications",
-    "records": "Fiches",
+    "records": "Enregistrements",
     "recordStale": "Cet enregistrement a été modifié ailleurs. Rechargez-le pour continuer à le modifier.",
     "recordStaleDraft": "Cet enregistrement a changé depuis le début de votre modification. Rechargez-le pour continuer ; vos modifications non enregistrées sont conservées.",
     "reducers": {
@@ -6026,7 +6026,7 @@
       "cardinality": "Nombre d’enregistrements liés",
       "labelRequired": "Saisissez un libellé.",
       "listRequired": "Choisissez une liste à lier.",
-      "messagesHelp": "Les messages proviennent d’éléments liés avec des coordonnées ou de conversations liées. Les droits sur les éléments et les messages s’appliquent toujours.",
+      "messagesHelp": "Les messages proviennent d’enregistrements liés avec des coordonnées ou de conversations liées. Les autorisations sur les enregistrements et les messages s’appliquent toujours.",
       "onDelete": "À la suppression",
       "otherList": "la liste liée",
       "pathRequired": "Ajoutez au moins une étape de relation.",
@@ -6036,10 +6036,10 @@
       "thisList": "Cette liste"
     },
     "relationshipLabel": "Libellé de ce côté",
-    "relationshipPath": "Via des fiches liées",
-    "relationshipPathHelp": "Affiche les fiches accessibles via des relations existantes. Modifiez les liens sous-jacents pour changer ces fiches.",
+    "relationshipPath": "Via des enregistrements liés",
+    "relationshipPathHelp": "Affiche les enregistrements accessibles via des relations existantes. Modifiez les liens sous-jacents pour changer ces enregistrements.",
     "relationships": "Relations",
-    "relationshipsEmpty": "Aucune relation pour l’instant. Reliez cette liste à une autre pour voir les éléments liés ensemble.",
+    "relationshipsEmpty": "Aucune relation pour l’instant. Reliez cette liste à une autre pour voir ensemble les enregistrements liés.",
     "reloadLists": "Recharger les listes",
     "removeGroupSummary": "Supprimer la synthèse",
     "removeInput": "Supprimer l’entrée",
@@ -6092,7 +6092,7 @@
     },
     "sublistColumns": "Colonnes de {list}",
     "sublistColumnsSection": "Colonnes",
-    "sublistSentence": "Sous-liste de {list} · chaque entrée vit dans un élément {parent}, partage ses accès et est supprimée avec lui.",
+    "sublistSentence": "Sous-liste de {list} · chaque entrée appartient à un enregistrement {parent}, partage son accès et est supprimée avec lui.",
     "suggestedAttribute": "Suggestion",
     "summaryAggregation": "Calcul",
     "summaryApprovalRequired": "Ce résumé est publié. Un administrateur doit approuver les modifications des données utilisées dans le calcul.",
@@ -6159,7 +6159,7 @@
   },
   "RecordWidgets": {
     "attribution": "Un enregistrement peut apparaître dans plusieurs groupes. Leur somme peut dépasser le total.",
-    "contributingCount": "{count, plural, one {# fiche sous-jacente} other {# fiches sous-jacentes}}",
+    "contributingCount": "{count, plural, one {# enregistrement sous-jacent} other {# enregistrements sous-jacents}}",
     "contributingRecords": "Sélection du graphique",
     "dataTitle": "Données de {name}",
     "funnelClosedStage": "{label} : {value}, une étape perdue affichée hors de l’entonnoir.",
@@ -6237,8 +6237,8 @@
     "readAll": "Tous",
     "readNone": "Aucun",
     "readOwn": "Assignés",
-    "recordTypes": "Types de fiches",
-    "recordTypesHint": "Les nouveaux types sont sans accès par défaut. Les éléments intégrés héritent des droits de leur fiche parente.",
+    "recordTypes": "Listes",
+    "recordTypesHint": "Les nouvelles listes sont sans accès par défaut. Les éléments intégrés héritent de l’accès de leur enregistrement parent.",
     "resourceHeader": "Ressource",
     "resources": {
       "activityLog": "Journal d’activité",
@@ -6608,12 +6608,12 @@
     "captions": {
       "agents": "Où s’exécutent les étapes d’agent : Mate, votre propre clé ou votre propre ordinateur",
       "automations": "Des automatisations et des routines qui tournent toutes seules",
-      "calendar": "Les dates de vos fiches dans un seul calendrier",
+      "calendar": "Les dates de vos enregistrements dans un seul calendrier",
       "clientOverview": "Chaque client avec son statut et son responsable en un coup d’œil",
       "clients": "Chaque client avec le travail en cours pour lui",
       "dashboard": "Des widgets construits à partir des listes et champs de l’espace",
       "engagements": "Chaque mission en cours sur un seul tableau",
-      "inbox": "Les conversations à côté des fiches concernées, sur Cloud dès Pro",
+      "inbox": "Les conversations à côté des enregistrements concernés, sur Cloud dès Pro",
       "knowledge": "Playbooks et façon de travailler, en carte de pages liées",
       "pipeline": "Valeur et étape de l’affaire sur chaque carte",
       "pitchBoard": "Chaque pitch, du brief à la décision"
@@ -6826,7 +6826,7 @@
     "pairedBody": "Ce modèle accompagne notre page {name}.",
     "pairedLink": "En savoir plus : {name}",
     "pairedTitle": "Un élément d’une solution plus large",
-    "promptLead": "Un prompt pour Claude, ChatGPT ou Codex. Il crée les listes, les vues, le tableau de bord et les fiches pour toute votre équipe, puis les remplit depuis vos e-mails et LinkedIn connectés une fois que vous avez validé.",
+    "promptLead": "Un prompt pour Claude, ChatGPT ou Codex. Il crée les listes, les vues, le tableau de bord et les enregistrements pour toute votre équipe, puis les remplit depuis vos e-mails et LinkedIn connectés une fois que vous avez validé.",
     "promptOwnInstance": "Vous hébergez votre propre instance ? Le même prompt y fonctionne aussi.",
     "promptTitle": "Le prompt",
     "proofLead": "Copiez cette configuration dans votre agent IA : il la construit dans votre CRM pour que vous la validiez.",
@@ -7434,7 +7434,7 @@
       "title": "Image de marque"
     },
     "create": "Créer un espace de travail",
-    "createDescription": "Un nouvel espace de travail démarre vide, avec ses propres fiches, sa base de connaissances, ses membres et ses connexions.",
+    "createDescription": "Un nouvel espace de travail démarre vide, avec ses propres enregistrements, sa base de connaissances, ses membres et ses connexions.",
     "current": "Actuel",
     "dangerZone": "Zone de danger",
     "delete": "Supprimer l’espace de travail",
@@ -7446,7 +7446,7 @@
       "notCreator": "Seul l’administrateur qui a créé cet espace de travail peut le supprimer.",
       "platformOperator": "Supprimer cet espace de travail ne laisserait aucun opérateur de la plateforme Customermates avec un compte actif : il ne peut donc pas être supprimé ici. Contactez le support Customermates."
     },
-    "deleteConfirmDescription": "Ses fiches, sa base de connaissances, ses automatisations, ses webhooks et ses comptes connectés sont supprimés définitivement. Tous les membres perdent l’accès, et leurs clés API et connexions MCP associées cessent de fonctionner. Cette action est irréversible.",
+    "deleteConfirmDescription": "Ses enregistrements, sa base de connaissances, ses automatisations, ses webhooks et ses comptes connectés sont supprimés définitivement. Tous les membres perdent l’accès, et leurs clés API et connexions MCP associées cessent de fonctionner. Cette action est irréversible.",
     "deleteConfirmTitle": "Supprimer {name} ?",
     "deleteDescription": "Supprimez définitivement cet espace de travail et tout son contenu pour tous les membres.",
     "fallbackName": "Espace de travail",
@@ -7456,7 +7456,7 @@
       "title": "Choisissez une offre pour {name}"
     },
     "leave": "Quitter l’espace de travail",
-    "leaveConfirmDescription": "Vous perdez l’accès à ses fiches, à sa base de connaissances et à ses connexions, et vos clés API et connexions MCP associées cessent de fonctionner. Pour revenir, vous pourrez redemander à le rejoindre avec un lien d’invitation, et un administrateur devra approuver votre demande.",
+    "leaveConfirmDescription": "Vous perdez l’accès à ses enregistrements, à sa base de connaissances et à ses connexions, et vos clés API et connexions MCP associées cessent de fonctionner. Pour revenir, vous pourrez redemander à le rejoindre avec un lien d’invitation, et un administrateur devra approuver votre demande.",
     "leaveConfirmTitle": "Quitter {name} ?",
     "leaveDescription": "Retirez-vous de cet espace de travail. Vos autres espaces de travail restent inchangés.",
     "leaveInactiveConfirmDescription": "Votre accès à cet espace de travail est désactivé, et un administrateur de cet espace de travail peut le réactiver. Quitter est définitif : une réactivation ultérieure ne vous fera pas revenir. Vos clés API et connexions MCP associées sont supprimées. Pour revenir, vous pourrez redemander à le rejoindre avec un lien d’invitation, et un administrateur devra approuver votre demande.",
@@ -7464,7 +7464,7 @@
     "leaveNoAdminConfirmDescription": "L’abonnement de cet espace de travail a pris fin et l’accès de tous les membres a été désactivé. Seule notre assistance peut le rétablir. Quitter est définitif : un accès rétabli ne vous fera pas revenir. Vos clés API et connexions MCP associées sont supprimées. Pour revenir, il faut un lien d’invitation et un administrateur qui approuve votre demande, et cet espace de travail n’a actuellement aucun administrateur actif.",
     "leavePausedConfirmDescription": "Votre accès est seulement en pause et revient dès que cet espace de travail choisit une formule payante. Quitter est définitif : un passage ultérieur à une formule payante ne vous fera pas revenir. Vos clés API et connexions MCP associées sont supprimées. Pour revenir, vous pourrez redemander à le rejoindre avec un lien d’invitation, et un administrateur devra approuver votre demande.",
     "leaveShort": "Quitter",
-    "listDescription": "Tous les espaces de travail dont vous êtes membre. Chacun a ses propres fiches, membres, clés API et connexions.",
+    "listDescription": "Tous les espaces de travail dont vous êtes membre. Chacun a ses propres enregistrements, membres, clés API et connexions.",
     "memberCount": "{count, plural, one {# membre} other {# membres}}",
     "nameDescription": "Tous les membres voient ce nom dans le menu de l’espace de travail.",
     "nameLabel": "Nom de l’espace de travail",
