@@ -846,7 +846,7 @@
       "routeSyncRefreshing": "Aggiornamento della pagina…",
       "routeSyncWaiting": "L’aggiornamento della pagina attende il completamento delle modifiche…",
       "startingRequest": "Avvio…",
-      "stepsTook": "{steps, plural, one {# passaggio} other {# passaggi}} · {seconds}s",
+      "stepsTook": "{steps, plural, one {# passaggio} other {# passaggi}} · {seconds} s",
       "stopping": "Arresto di Mate…",
       "tableCopied": "Tabella copiata",
       "thinking": "Sta pensando",

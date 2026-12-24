@@ -846,7 +846,7 @@
       "routeSyncRefreshing": "Actualisation de la page…",
       "routeSyncWaiting": "La mise à jour de la page attend la fin de vos modifications…",
       "startingRequest": "Démarrage…",
-      "stepsTook": "{steps, plural, one {# étape} other {# étapes}} · {seconds}s",
+      "stepsTook": "{steps, plural, one {# étape} other {# étapes}} · {seconds} s",
       "stopping": "Arrêt de Mate…",
       "tableCopied": "Tableau copié",
       "thinking": "Réflexion",
@@ -1145,7 +1145,7 @@
       "agentModelUnavailable": "Le modèle choisi n’est plus disponible.",
       "agentNoRunner": "Le propriétaire de l’automatisation n’avait aucun runner prêt.",
       "agentRunnerUnavailable": "Le runner choisi n’est plus disponible.",
-      "noRecipients": "Il n’y avait personne à notifier.",
+      "noRecipients": "Il n’y avait personne à prévenir.",
       "previousEffectFailed": "Une étape précédente a échoué, celle-ci n’a donc pas été exécutée.",
       "recordMissing": "L’enregistrement a disparu ou n’est pas lisible pour le propriétaire.",
       "ruleInvalid": "L’automatisation n’est plus valide. Ouvrez-la, vérifiez ses étapes et enregistrez-la de nouveau.",
@@ -1165,7 +1165,7 @@
       "agent": "Demander à un agent",
       "callWebhook": "Appeler un webhook",
       "createRecord": "Créer un enregistrement",
-      "notify": "Notifier",
+      "notify": "Prévenir",
       "setField": "Définir un champ"
     },
     "emptyBody": "Rappelez-vous avant la clôture d’une affaire, créez une tâche de suivi quand un enregistrement change ou prévenez votre équipe à l’arrivée d’un formulaire.",
@@ -1281,7 +1281,7 @@
       "composedNotice": "Mate a rédigé ceci à partir de votre phrase. Rien n’est enregistré tant que vous ne l’activez pas.",
       "if": "Si",
       "needsStep": "Ajoutez au moins une étape qui fait quelque chose.",
-      "panesLabel": "Exécutions et réglages",
+      "panesLabel": "Exécutions et paramètres",
       "paused": "En pause",
       "readOnlyAdminPause": "En tant qu’administrateur, vous pouvez toujours la mettre en pause avec l’interrupteur.",
       "readOnlyNoOwner": "Cette automatisation n’a plus de propriétaire, personne ne peut donc la modifier.",
@@ -1325,7 +1325,7 @@
         "ownKey": "Clé de fournisseur · agent",
         "runner": "Runner personnel · agent"
       },
-      "settingsTab": "Réglages",
+      "settingsTab": "Paramètres",
       "stepActions": "Actions de l’étape",
       "then": "Ensuite…"
     },
@@ -1374,7 +1374,7 @@
         "record": "Enregistrement"
       },
       "notify": {
-        "hint": "Cloche et e-mail, selon le réglage de la personne",
+        "hint": "Cloche et e-mail, selon les paramètres de la personne",
         "title": "Prévenir quelqu’un"
       },
       "search": "Rechercher des étapes",
@@ -1733,7 +1733,7 @@
     },
     "record": {
       "addTo": "Ajouter à {list}…",
-      "assign": "Attribuer à…",
+      "assign": "Assigner à…",
       "change": "Modifier {field}…",
       "deleteNamed": "Supprimer {name}"
     },
@@ -1834,7 +1834,7 @@
       "copy": "Copier dans le presse-papiers",
       "delete": "Supprimer",
       "discard": "Abandonner",
-      "expand": "Agrandir",
+      "expand": "Développer",
       "jumpToLatest": "Aller aux derniers messages",
       "loadMore": "Charger plus",
       "moreActions": "Plus d’actions",
@@ -2526,7 +2526,7 @@
       "emptyContent": "Aucun résultat",
       "enabled": "Active",
       "events": "Évènements",
-      "feedback": "Commentaires",
+      "feedback": "Votre avis",
       "firstName": "Prénom",
       "formattingLocale": "Format régional",
       "headers": "En-têtes personnalisés",
@@ -2812,7 +2812,7 @@
     "emailPreviewLink": "Exemple de lien",
     "emailPreviewSample": "Voici à quoi ressemblera le texte de votre e-mail.",
     "emailPreviewTitle": "Aperçu",
-    "emailSaved": "Réglages d’e-mail enregistrés",
+    "emailSaved": "Paramètres d’e-mail enregistrés",
     "emailSignatureContent": "Contenu de la signature",
     "emailSignatureDescription": "Elle est ajoutée automatiquement aux e-mails envoyés depuis ce compte.",
     "emailSignatureEnabled": "Ajouter une signature",
@@ -2841,7 +2841,7 @@
     "messagingRequiresPro": "La messagerie nécessite la formule Pro ou supérieure. Passez à une formule supérieure pour connecter un canal.",
     "ownerLabel": "Propriétaire",
     "paidSubscriptionRequired": "La connexion de canaux nécessite un abonnement actif ou un essai non expiré.",
-    "productUnavailable": "Non disponible",
+    "productUnavailable": "Indisponible",
     "provider": "Fournisseur",
     "providerReason": "Motif du fournisseur",
     "providerReasonUnavailable": "Le fournisseur n’a pas indiqué de motif.",
@@ -3053,7 +3053,7 @@
     "deleteView": "Supprimer « {name} » ? {count, plural, =0 {Elle ne contient aucun widget.} one {Son widget est déplacé avec elle dans la Corbeille :} other {Ses # widgets sont déplacés avec elle dans la Corbeille :}}",
     "displayTypeRequirements": {
       "grouping": "Choisissez un regroupement pour classer les groupes.",
-      "noGrouping": "Réglez Regrouper par sur Aucun regroupement pour afficher un nombre.",
+      "noGrouping": "Réglez Grouper par sur Aucun regroupement pour afficher un nombre.",
       "singleChoice": "Regroupez par un champ à choix unique, comme une étape.",
       "timeInterval": "Regroupez par un champ de date et choisissez un intervalle de temps."
     },
@@ -3207,7 +3207,7 @@
         "postalCodeRegionMismatch": "{field} : le code postal appartient à une autre région ({expected}).",
         "regionUnknown": "{field} : la région ne fait pas partie des régions du pays."
       },
-      "assignedTo": "Attribué à",
+      "assignedTo": "Assigné à",
       "column": "Colonne {name}",
       "create": "Nouveaux enregistrements",
       "created": "{count, plural, one {# enregistrement créé} other {# enregistrements créés}}",
@@ -3284,7 +3284,7 @@
   "DataView": {
     "addToGroup": "Ajouter à {group}",
     "board": {
-      "chooseField": "Regrouper par champ",
+      "chooseField": "Grouper par champ",
       "createField": "Créer un champ à choix unique",
       "promptBody": "Choisissez un champ de regroupement. Chaque valeur devient une colonne du board.",
       "promptTitle": "Choisissez comment regrouper ce board"
@@ -3614,11 +3614,11 @@
     "overview": "Vue d’ensemble",
     "panelSwitcher": "Panneaux de détail",
     "personalize": "Personnaliser",
-    "pinField": "Épingler {field} dans l’aperçu",
+    "pinField": "Épingler {field} à la vue d’ensemble",
     "pinMore": "Épingler ou détacher des champs",
     "reorderInstructions": "Appuyez sur Espace ou Entrée pour saisir un champ. Utilisez les flèches pour le déplacer, Espace ou Entrée pour le déposer et Échap pour annuler.",
     "showField": "Afficher {field} dans les détails",
-    "unpinField": "Désépingler {field} de l’aperçu"
+    "unpinField": "Désépingler {field} de la vue d’ensemble"
   },
   "EntityTimeline": {
     "detailDescription": "Détails de l’activité et contexte de l’enregistrement lié.",
@@ -3659,10 +3659,10 @@
   },
   "feedback": {
     "general": {
-      "description": "Vos retours nous aident à progresser. Partagez vos idées, signalez des problèmes ou dites-nous ce qui fonctionne bien pour que nous construisions un meilleur produit",
+      "description": "Votre avis nous aide à progresser. Partagez vos idées, signalez des problèmes ou dites-nous ce qui fonctionne bien pour que nous construisions un meilleur produit",
       "title": "Partagez votre avis"
     },
-    "success": "Retour bien reçu. Vous faites officiellement partie de l’équipe."
+    "success": "Votre avis est bien arrivé. Vous faites officiellement partie de l’équipe."
   },
   "FileTypes": {
     "archive": "Archive compressée",
@@ -3769,7 +3769,7 @@
       "createContact": "Créer « {query} »",
       "draftAttachmentsUnsupported": "Retirez les pièces jointes avant d’enregistrer ce brouillon.",
       "draftChangedNotice": "Ce brouillon a été modifié après son ouverture. Votre texte est toujours là : chargez la dernière version ou envoyez la vôtre.",
-      "draftDiscardFailed": "Impossible d’abandonner le brouillon",
+      "draftDiscardFailed": "Impossible de supprimer le brouillon",
       "draftEdit": "Modifier",
       "draftSaved": "Brouillon enregistré. Vous le trouverez dans la boîte de réception.",
       "draftSendNow": "Envoyer le brouillon",
@@ -3808,7 +3808,7 @@
       "attachments": "{count, plural, one {# pièce jointe} other {# pièces jointes}}",
       "discard": "Supprimer le brouillon",
       "doneBody": "Envoyés : {sent}. Gardés pour plus tard : {kept}.",
-      "doneTitle": "Tous les brouillons sont revus",
+      "doneTitle": "Tous les brouillons sont relus",
       "draftBadge": "Brouillon",
       "earlier": "Plus tôt dans cette conversation",
       "editLabel": "Texte du brouillon",
@@ -3820,9 +3820,9 @@
       "loadFailed": "Vos brouillons n’ont pas pu être chargés.",
       "newConversation": "Nouvelle conversation",
       "progress": "{count, plural, one {# brouillon restant} other {# brouillons restants}}",
-      "queue": "Brouillons en attente de revue",
+      "queue": "Brouillons en attente de relecture",
       "send": "Envoyer",
-      "title": "Revoir les brouillons"
+      "title": "Relire les brouillons"
     },
     "edited": "(modifié)",
     "emailActions": "Actions de l’e-mail",
@@ -4208,7 +4208,7 @@
     "new": "Nouveau",
     "notifications": "Notifications",
     "operator": "Console opérateur",
-    "overview": "Aperçu",
+    "overview": "Vue d’ensemble",
     "pricing": "Tarifs",
     "public": {
       "agenciesAndVas": "Agences et assistants virtuels",
@@ -5162,7 +5162,7 @@
       "add": "Ajouter une automatisation",
       "createRecord": "Créer un enregistrement dans {list}",
       "noRules": "Aucune automatisation ne réagit encore à ce formulaire.",
-      "notify": "Notifier {who}",
+      "notify": "Prévenir {who}",
       "paused": "En pause",
       "person": "Trouver ou créer la personne dans {list}",
       "recipientAssignees": "les personnes assignées",
@@ -5470,7 +5470,7 @@
     "addressVerified": "Adresse vérifiée",
     "addValue": "Ajouter {field}",
     "aggregation": "Agrégation",
-    "assignedTo": "Attribué à",
+    "assignedTo": "Assigné à",
     "attribute": "Nom de l’attribut",
     "attributeNameTaken": "Un autre attribut porte déjà ce nom",
     "behavior": "Source de la valeur",
@@ -5712,7 +5712,7 @@
     },
     "deletionAccepted": "Suppression acceptée.",
     "deletionCalculations": "Calculs pouvant être affectés : {fields}.",
-    "deletionLinks": "Liens supprimés : {count}.",
+    "deletionLinks": "Liens retirés : {count}.",
     "deletionRecords": "Seront supprimés : {records}.",
     "deletionRestrictedLinks": "Le nombre de liens est masqué car certains enregistrements liés ont un accès restreint.",
     "dependencyHelp": "Résolvez les dépendances concernées avant d’appliquer cette modification.",
@@ -6061,7 +6061,7 @@
     "showInNavigation": "Afficher dans la navigation",
     "showLinkedRecords": "Afficher {field} dans un tableau",
     "stagedValidation": "Les données existantes seront validées en arrière-plan. Le dernier état complet reste actif jusqu’à la réussite de la validation et du recalcul.",
-    "staleControlConflict": "Un réglage a été modifié ailleurs. Choisissez la version à utiliser avant de relancer l’aperçu.",
+    "staleControlConflict": "Un paramètre a été modifié ailleurs. Choisissez la version à utiliser avant de relancer l’aperçu.",
     "staleKeepDraft": "Garder mon brouillon",
     "staleLoadLatest": "Charger la dernière version",
     "staleRefresh": "Actualiser le modèle de données",
@@ -6241,7 +6241,7 @@
     "recordTypesHint": "Les nouvelles listes sont sans accès par défaut. Les éléments intégrés héritent de l’accès de leur enregistrement parent.",
     "resourceHeader": "Ressource",
     "resources": {
-      "activityLog": "Journal d’activité",
+      "activityLog": "Journal d’audit",
       "api": "API et webhooks",
       "company": "Entreprise",
       "dataModel": "Modèle de données",
@@ -6275,7 +6275,7 @@
           "calendarChanged": "Dans le service d’agenda externe connecté à Customermates, créez, modifiez ou supprimez un agenda.",
           "calendarEventChanged": "Dans le service d’agenda externe connecté à Customermates, créez, modifiez ou supprimez un évènement d’agenda.",
           "chatUpdated": "Modifiez le nom, la description ou le type d’une conversation connectée.",
-          "emailReceived": "Recevez un nouvel e-mail non dupliqué dans une boîte aux lettres connectée.",
+          "emailReceived": "Recevez un nouvel e-mail non dupliqué dans une boîte mail connectée.",
           "messageDeleted": "Supprimez un message chez le fournisseur de messagerie connecté.",
           "messageReaction": "Ajoutez une réaction à un message d’une conversation connectée.",
           "messageReceived": "Recevez un nouveau message entrant non dupliqué via un compte connecté.",
@@ -6328,7 +6328,7 @@
     "testTriggerEventUnavailable": "Les déclencheurs d’évènements ont besoin de données réelles. Déclenchez un évènement correspondant dans l’espace de travail pour tester cette automatisation.",
     "testTriggerSaveFirst": "Enregistrez vos modifications avant de tester cette automatisation.",
     "testTriggerStarted": "Exécution de test lancée.",
-    "testTriggerWarning": "Exécutez cette automatisation maintenant. Elle utilise vos crédits IA et peut effectuer les actions indiquées dans ses instructions.",
+    "testTriggerWarning": "Exécutez cette automatisation maintenant. Elle utilise vos crédits IA et peut effectuer les actions indiquées dans ses consignes.",
     "transcriptOwnerOnly": "Seul {owner}, qui a exécuté cette automatisation, peut ouvrir la transcription complète.",
     "trigger": "Déclencheur",
     "triggerChangedFields": "Champs modifiés",
@@ -6481,7 +6481,7 @@
   },
   "ScheduleMeeting": {
     "action": "Planifier une réunion",
-    "attendeesPlaceholder": "Ajoutez une adresse e-mail et appuyez sur Enter",
+    "attendeesPlaceholder": "Ajoutez une adresse e-mail et appuyez sur Entrée",
     "blocked": {
       "needsReconnect": "Votre compte Google ou Microsoft doit être reconnecté dans Paramètres › Connexions avant de pouvoir créer des réunions.",
       "noCalendar": "Connectez un agenda Google ou Microsoft dans Paramètres › Connexions pour planifier des réunions."
