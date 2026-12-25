@@ -3659,13 +3659,13 @@
     "invalidInviteLink": "Link zaproszenia, którego użyto, jest nieprawidłowy lub mógł zostać zmieniony. Poproś administratora o nowy link zaproszenia, aby kontynuować rejestrację.",
     "invalidOnboardingIntent": "Ten link do wdrożenia jest nieprawidłowy. Wróć do wdrożenia lub otwórz ponownie oryginalny link zaproszenia.",
     "inviteLinkExpired": "Link zaproszenia, którego próbowano użyć, wygasł i nie można już z niego korzystać. Poproś administratora o nowy link zaproszenia, aby dokończyć konfigurację konta.",
-    "newVersion": "Dostępna jest nowa wersja Customermates. Odśwież stronę i spróbuj ponownie.",
+    "newVersion": "Nie udało się wczytać części strony. Być może połączenie zostało przerwane albo jest nowa wersja Customermates. Odśwież stronę.",
     "onboardingSessionExpired": "Ta sesja wdrożenia wygasła. Otwórz ponownie oryginalny link zaproszenia lub ponownie wybierz sposób rozpoczęcia.",
     "reload": "Odśwież",
     "retry": "Spróbuj ponownie",
-    "subtitle": "Ups! Coś poszło nie tak",
-    "title": "No cóż, to niezręczne",
-    "transportInterrupted": "Połączenie zostało przerwane. Zmiana mogła już zostać zastosowana, więc sprawdź aktualny stan, zanim spróbujesz ponownie.",
+    "subtitle": "Nie udało się otworzyć strony.",
+    "title": "Coś poszło nie tak",
+    "transportInterrupted": "Połączenie zostało przerwane. Jeśli przed chwilą coś zmieniono lub wysłano, sprawdź, czy się udało, zanim spróbujesz ponownie.",
     "unexpectedError": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie."
   },
   "FAQSection": {

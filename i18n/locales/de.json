@@ -3659,13 +3659,13 @@
     "invalidInviteLink": "Der Einladungslink, den du verwendet hast, ist ungültig oder wurde möglicherweise verändert. Bitte einen Admin des Workspace um einen neuen Einladungslink, um deine Registrierung fortzusetzen.",
     "invalidOnboardingIntent": "Dieser Onboarding-Link ist ungültig. Kehre zum Onboarding zurück oder öffne den ursprünglichen Einladungslink erneut.",
     "inviteLinkExpired": "Der Einladungslink, den du verwendet hast, ist abgelaufen und kann nicht mehr verwendet werden. Bitte einen Admin des Workspace um einen neuen Einladungslink, um deine Kontoeinrichtung abzuschließen.",
-    "newVersion": "Eine neue Version von Customermates ist verfügbar. Lade die Seite neu und versuche es dann erneut.",
+    "newVersion": "Ein Teil der Seite konnte nicht geladen werden. Vielleicht war die Verbindung unterbrochen, oder es gibt eine neue Version von Customermates. Lade die Seite neu.",
     "onboardingSessionExpired": "Diese Onboarding-Sitzung ist abgelaufen. Öffne den ursprünglichen Einladungslink erneut oder wähle noch einmal aus, wie du starten möchtest.",
     "reload": "Neu laden",
     "retry": "Erneut versuchen",
-    "subtitle": "Ups! Etwas ist schiefgelaufen",
-    "title": "Das ist jetzt peinlich",
-    "transportInterrupted": "Die Verbindung wurde unterbrochen. Die Änderung wurde möglicherweise bereits übernommen. Prüfe den aktuellen Stand, bevor du es erneut versuchst.",
+    "subtitle": "Die Seite konnte nicht geöffnet werden.",
+    "title": "Etwas ist schiefgelaufen",
+    "transportInterrupted": "Die Verbindung wurde unterbrochen. Wenn du gerade etwas geändert oder gesendet hast, prüfe, ob es angekommen ist, bevor du es erneut versuchst.",
     "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es erneut."
   },
   "FAQSection": {

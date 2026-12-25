@@ -3659,13 +3659,13 @@
     "invalidInviteLink": "Le lien d’invitation utilisé n’est pas valide ou a peut-être été modifié. Demandez un nouveau lien d’invitation à un administrateur de l’espace de travail pour poursuivre votre inscription.",
     "invalidOnboardingIntent": "Ce lien de configuration n’est pas valide. Revenez à la configuration ou rouvrez le lien d’invitation d’origine.",
     "inviteLinkExpired": "Le lien d’invitation que vous avez utilisé a expiré et ne peut plus servir. Demandez un nouveau lien d’invitation à un administrateur de l’espace de travail pour terminer la configuration de votre compte.",
-    "newVersion": "Une nouvelle version de Customermates est disponible. Rechargez la page, puis réessayez.",
+    "newVersion": "Une partie de la page n’a pas pu être chargée. La connexion a peut-être été interrompue, ou une nouvelle version de Customermates est disponible. Rechargez la page.",
     "onboardingSessionExpired": "Cette session de configuration a expiré. Rouvrez le lien d’invitation d’origine ou choisissez à nouveau comment commencer.",
     "reload": "Recharger",
     "retry": "Réessayer",
-    "subtitle": "Oups ! Une erreur est survenue",
-    "title": "Voilà qui est gênant",
-    "transportInterrupted": "La connexion a été interrompue. La modification a peut-être déjà été appliquée. Vérifiez l’état actuel avant de réessayer.",
+    "subtitle": "La page n’a pas pu être ouverte.",
+    "title": "Une erreur est survenue",
+    "transportInterrupted": "La connexion a été interrompue : si vous veniez de modifier ou d’envoyer quelque chose, vérifiez que tout est bien passé avant de réessayer.",
     "unexpectedError": "Une erreur inattendue s’est produite. Veuillez réessayer."
   },
   "FAQSection": {
