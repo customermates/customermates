@@ -38,9 +38,10 @@ export const SelectRowCheckbox = observer(function SelectRowCheckbox<E extends H
 }) {
   const t = useTranslations();
   if (!store.isItemSelectable(item)) return null;
+  const name = store.itemName(item);
   return (
     <Checkbox
-      aria-label={t("DataView.selectRow", { id: position })}
+      aria-label={name ? t("DataView.selectNamed", { name }) : t("DataView.selectRow", { id: position })}
       checked={store.selectedIds.has(item.id)}
       className={className}
       onCheckedChange={() => store.toggleItemSelection(item.id)}

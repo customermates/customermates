@@ -10,7 +10,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const screen = vi.hoisted(() => ({ wide: false }));
 
 vi.mock("mobx-react-lite", () => ({ observer: <T,>(component: T) => component }));
-vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
+vi.mock("next-intl", () => ({
+  useTranslations: () => (key: string, values?: { name?: string; id?: number }) =>
+    values?.name || values?.id ? `${key}(${values.name ?? values.id})` : key,
+}));
 vi.mock("@/hooks/use-media-query", () => ({ useIsWiderThan: () => screen.wide }));
 vi.mock("@/core/utils/use-client-ready", () => ({ useClientReady: () => true }));
 vi.mock("@/components/shared/use-navigate-to-href", () => ({ useNavigateToHref: () => vi.fn() }));
@@ -63,6 +66,7 @@ function listStore({
     supportsSelection: selected !== undefined,
     selectedIds: new Set(selected),
     isItemSelectable: () => true,
+    itemName: (item: Item): string | null => item.name,
     toggleItemSelection: vi.fn(),
     setPageSelection: vi.fn(),
   };
@@ -159,6 +163,15 @@ describe("a list on a phone", () => {
 
     press(host.querySelector('[role="checkbox"][aria-label="DataView.selectAllRows"]'));
     expect(store.setPageSelection).toHaveBeenCalledExactlyOnceWith(true);
+  });
+
+  it("names the box of an entry after the entry, and after its position when it has no name", () => {
+    const store = listStore({ selected: [] });
+    store.itemName = (item) => (item.id === "a" ? item.name : null);
+    const host = show(store);
+
+    const names = rowsOf(host).map((row) => row.querySelector('[role="checkbox"]')?.getAttribute("aria-label"));
+    expect(names).toEqual(["DataView.selectNamed(Remind me of the renewals)", "DataView.selectRow(2)"]);
   });
 
   it("selects by a press anywhere on the row once something is selected, and leaves its box as the only control", () => {

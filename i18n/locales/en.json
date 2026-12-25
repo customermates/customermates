@@ -2898,6 +2898,7 @@
   "ConnectedApps": {
     "disconnectAccountDescription": "{name} loses access to your whole account, in every workspace, at once. To use it again, connect it again and approve the access.",
     "disconnectDescription": "{name} loses access to this workspace at once. To use it again, connect it again and approve the access.",
+    "disconnectNamed": "Disconnect {name}",
     "disconnectTitle": "Disconnect this app?",
     "empty": "No AI app is connected yet. Connect Claude, ChatGPT or another AI app to work with this workspace from there.",
     "toastDisconnected": "App disconnected"
@@ -3357,6 +3358,7 @@
     "rowActions": "Row actions",
     "selectAllRows": "Select all rows",
     "selectGroup": "Select group {group}",
+    "selectNamed": "Select {name}",
     "selectRow": "Select row {id}",
     "share": {
       "descriptionDashboard": "Teammates see the same widgets and layout. Every number is calculated with their own access, so nobody sees records their role hides.",
@@ -4361,6 +4363,7 @@
     },
     "markAllRead": "Mark all as read",
     "markRead": "Mark as read",
+    "markReadNamed": "Mark “{title}” as read",
     "pageFilters": {
       "all": "All",
       "dueToday": "Due today",

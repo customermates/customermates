@@ -93,6 +93,9 @@ function useCommandInputAria(containerRef: React.RefObject<HTMLElement | null>, 
     const input = containerRef.current?.querySelector<HTMLInputElement>("[cmdk-input]");
     if (!input) return;
 
+    const label = document.getElementById(input.getAttribute("aria-labelledby") ?? "");
+    if (label && !label.textContent) input.removeAttribute("aria-labelledby");
+
     listIdRef.current ??= input.getAttribute("aria-controls");
     const listId = listIdRef.current;
     if (expanded !== undefined) {
@@ -126,6 +129,7 @@ function CommandInput({
       )}
 
       <CommandPrimitive.Input
+        aria-label={props.placeholder}
         className={cn(
           "flex h-10 w-full rounded-md bg-transparent py-3 text-base outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
           className,

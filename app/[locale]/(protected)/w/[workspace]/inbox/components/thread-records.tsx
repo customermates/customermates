@@ -161,6 +161,7 @@ export const ThreadRecords = observer(({ threadId }: { threadId: string }) => {
           <Command shouldFilter={false}>
             <CommandInput
               autoFocus
+              aria-label={t("Inbox.participants.linkRecord")}
               disabled={store.pending}
               placeholder={t("Common.table.search")}
               value={store.query}

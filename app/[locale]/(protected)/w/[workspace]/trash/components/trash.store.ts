@@ -94,6 +94,10 @@ export class TrashStore extends BaseDataViewStore<TrashItemDto> {
     return true;
   }
 
+  override itemName(item: TrashItemDto) {
+    return item.label.trim() || null;
+  }
+
   get isAdmin() {
     return Boolean(this.rootStore.userStore.user?.role?.isSystemRole);
   }

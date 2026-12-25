@@ -2898,6 +2898,7 @@
   "ConnectedApps": {
     "disconnectAccountDescription": "{name} od razu traci dostęp do całego Twojego konta, we wszystkich przestrzeniach roboczych. Aby znów z niej korzystać, połącz ją ponownie i zatwierdź dostęp.",
     "disconnectDescription": "{name} od razu traci dostęp do tej przestrzeni roboczej. Aby znów z niej korzystać, połącz ją ponownie i zatwierdź dostęp.",
+    "disconnectNamed": "Rozłącz {name}",
     "disconnectTitle": "Rozłączyć tę aplikację?",
     "empty": "Nie połączono jeszcze żadnej aplikacji AI. Połącz Claude, ChatGPT lub inną aplikację AI, aby pracować z tą przestrzenią roboczą z jej poziomu.",
     "toastDisconnected": "Aplikacja rozłączona"
@@ -3357,6 +3358,7 @@
     "rowActions": "Działania wiersza",
     "selectAllRows": "Zaznacz wszystkie wiersze",
     "selectGroup": "Zaznacz grupę {group}",
+    "selectNamed": "Zaznacz {name}",
     "selectRow": "Zaznacz wiersz {id}",
     "share": {
       "descriptionDashboard": "Współpracownicy widzą te same widżety i ten sam układ. Każda liczba jest obliczana na podstawie ich własnego dostępu, więc nikt nie widzi rekordów ukrytych przez swoją rolę.",
@@ -4361,6 +4363,7 @@
     },
     "markAllRead": "Oznacz wszystkie jako przeczytane",
     "markRead": "Oznacz jako przeczytane",
+    "markReadNamed": "Oznacz „{title}” jako przeczytane",
     "pageFilters": {
       "all": "Wszystkie",
       "dueToday": "Termin dziś",

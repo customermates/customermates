@@ -2898,6 +2898,7 @@
   "ConnectedApps": {
     "disconnectAccountDescription": "{name} perde o acesso a toda a sua conta, em todos os espaços de trabalho, imediatamente. Para usá-lo de novo, conecte-o outra vez e aprove o acesso.",
     "disconnectDescription": "{name} perde o acesso a este espaço de trabalho imediatamente. Para usá-lo de novo, conecte-o outra vez e aprove o acesso.",
+    "disconnectNamed": "Desconectar {name}",
     "disconnectTitle": "Desconectar este app?",
     "empty": "Nenhum app de IA está conectado ainda. Conecte Claude, ChatGPT ou outro app de IA para trabalhar com este espaço de trabalho a partir dele.",
     "toastDisconnected": "App desconectado"
@@ -3357,6 +3358,7 @@
     "rowActions": "Ações da linha",
     "selectAllRows": "Selecionar todas as linhas",
     "selectGroup": "Selecionar o grupo {group}",
+    "selectNamed": "Selecionar {name}",
     "selectRow": "Selecionar a linha {id}",
     "share": {
       "descriptionDashboard": "Seus colegas de equipe veem os mesmos widgets e o mesmo layout. Cada número é calculado com o acesso de cada pessoa, então ninguém vê registros que a própria função oculta.",
@@ -4361,6 +4363,7 @@
     },
     "markAllRead": "Marcar tudo como lido",
     "markRead": "Marcar como lida",
+    "markReadNamed": "Marcar “{title}” como lida",
     "pageFilters": {
       "all": "Todas",
       "dueToday": "Vencem hoje",
