@@ -13,7 +13,6 @@ import { AppChip } from "@/components/chip/app-chip";
 import { OperatorPlanCell, OperatorSubscriptionStatusCell } from "../operator-subscription-cells";
 import { OperatorTagsCell } from "../tags/operator-tags-cell";
 import { USER_STATUS_COLORS_MAP } from "@/constants/user-statuses";
-import { SUBSCRIPTION_STATUS_COLOR_MAP } from "@/constants/subscription-statuses";
 import { agentMicrocentsToCredits } from "@/core/commercial/agent-credits";
 import { memberNameOrEmail } from "@/core/utils/member-name";
 
