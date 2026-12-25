@@ -3667,7 +3667,7 @@
     "unexpectedError": "Si è verificato un errore imprevisto. Riprova."
   },
   "ExampleRecords": {
-    "confirmMessage": "{count, plural, one {# record di esempio viene spostato nel Cestino. Puoi ripristinarlo da lì per 30 giorni.} other {# record di esempio vengono spostati nel Cestino. Puoi ripristinarli da lì per 30 giorni.}} I tuoi record restano, e anche gli esempi che hai modificato.",
+    "confirmMessage": "{count, plural, one {# record di esempio viene spostato} other {# record di esempio vengono spostati}} nel Cestino. Puoi {count, plural, one {ripristinarlo} other {ripristinarli}} da lì per 30 giorni. I tuoi record restano, e anche gli esempi che hai modificato.",
     "confirmTitle": "Rimuovere gli esempi?",
     "notice": "{count, plural, one {C’è ancora # record di esempio della configurazione.} other {Ci sono ancora # record di esempio della configurazione.}}",
     "remove": "Rimuovi gli esempi",
