@@ -18,6 +18,7 @@ import { SURFACE } from "@/core/data-view/data-view-keys";
 import { readSurfaceParams } from "@/core/data-view/next/read-surface-params";
 import { unwrapPage } from "@/core/validation/next/unwrap-page";
 import { appRedirectHref } from "@/features/auth/next/app-redirect";
+import { pageTitle } from "@/core/navigation/next/page-title";
 import { requireAccess } from "@/features/auth/next/require";
 import { env } from "@/env";
 
@@ -40,6 +41,8 @@ function prefillOf(params: Record<string, string | string[] | undefined>): Autom
   const created = single(params.new);
   return created ? { kind: "new", typeId: created } : null;
 }
+
+export const generateMetadata = pageTitle("NavigationBar.automations");
 
 export default async function AutomationsPage({ searchParams }: Props) {
   await requireAccess({ resource: Resource.routines });

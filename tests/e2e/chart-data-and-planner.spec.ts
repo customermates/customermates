@@ -46,10 +46,10 @@ test("chart bars open their records and carry the same selection to the overview
     expect(await rows.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
   }
   await page.screenshot({ path: testInfo.outputPath("chart-data-drawer.png") });
-  const href = await drawer.getByRole("link", { name: "Open list", exact: true }).getAttribute("href");
+  const href = await drawer.getByRole("link", { name: "Open in list", exact: true }).getAttribute("href");
   expect(href).toContain("filters=");
   expect(href).toContain("viewMode=table");
-  const open = drawer.getByRole("link", { name: "Open list", exact: true });
+  const open = drawer.getByRole("link", { name: "Open in list", exact: true });
   await expectHydrated(open);
   await open.click();
   await expect(page).toHaveURL(new RegExp(`/records/${demoId("deal")}`));
@@ -247,6 +247,8 @@ test("combined calendar adds two lists, toggles sources, opens records, exports 
       ]);
     }
     await sync.getByRole("button", { name: "Revoke subscription", exact: true }).first().click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "Revoke subscription", exact: true }).click();
+    await expect(page.getByRole("alertdialog")).toHaveCount(0);
     await expect(sync.locator("#planner-subscription-url")).toHaveCount(0);
     expect((await page.request.get(url, { timeout: 90000 })).status()).toBe(410);
     expect(errors).toEqual([]);

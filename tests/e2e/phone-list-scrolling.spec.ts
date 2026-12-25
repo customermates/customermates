@@ -191,7 +191,7 @@ function phoneLists(companyId: string, organization: RecordRef): PhoneList[] {
     },
     ...(e2eAppMode() === "self-hosted"
       ? []
-      : [{ name: "inbox", path: "/inbox", rows: (page: Page) => page.locator("#inbox-thread-list > *") }]),
+      : [{ name: "inbox", path: "/inbox", rows: (page: Page) => page.locator("#inbox-thread-list li") }]),
   ];
 }
 

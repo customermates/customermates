@@ -257,14 +257,19 @@ const InboxListContent = observer(({ canConnect, threads, selectedThreadId, lock
       );
       break;
     case "content":
-      listBody = items.map((thread) => (
-        <ThreadRow
-          key={thread.id}
-          selected={thread.id === selectedThreadId}
-          thread={thread}
-          onClick={() => selectThread(thread.id)}
-        />
-      ));
+      listBody = (
+        <ul aria-label={t("NavigationBar.inbox")}>
+          {items.map((thread) => (
+            <li key={thread.id} className="group/thread">
+              <ThreadRow
+                selected={thread.id === selectedThreadId}
+                thread={thread}
+                onClick={() => selectThread(thread.id)}
+              />
+            </li>
+          ))}
+        </ul>
+      );
       break;
     default: {
       const exhaustive: never = pageState;

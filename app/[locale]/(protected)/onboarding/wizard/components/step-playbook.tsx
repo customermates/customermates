@@ -2,12 +2,13 @@
 
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
-import { BookOpen, Briefcase, Laptop, Loader2, Megaphone, Store } from "lucide-react";
+import { BookOpen, Briefcase, Laptop, Megaphone, Store } from "lucide-react";
 
 import { SelectableCard } from "@/components/forms/selectable-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { RadioGroup } from "@/components/ui/radio-group";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { ONBOARDING_PLAYBOOKS } from "@/features/onboarding-funnel/onboarding-playbook";
@@ -114,7 +115,7 @@ export const StepPlaybook = observer(() => {
           type="button"
           onClick={() => runUserAction(() => store.applyPlaybook())}
         >
-          {store.isSubmitting && <Loader2 className="size-4 animate-spin" />}
+          {store.isSubmitting && <ButtonSpinner className="size-4" />}
 
           {t("OnboardingWizard.playbook.continue")}
         </Button>

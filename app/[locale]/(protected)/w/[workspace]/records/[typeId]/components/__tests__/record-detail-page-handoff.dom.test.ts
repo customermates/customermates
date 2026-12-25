@@ -234,3 +234,15 @@ describe("record page draft handoff", () => {
     expect(store?.staleChange).toBe(true);
   });
 });
+
+describe("the browser tab of an open record", () => {
+  it("names the record and its list, and follows a new name", async () => {
+    const h = harness();
+    await h.render(createElement(RecordDetailPage, { initial: h.page }));
+    expect(document.title).toBe("Saved name · Organizations | Customermates");
+
+    const renamed = { ...record(h.page.record?.ref.recordId ?? "", "New name"), version: 2 };
+    await h.render(createElement(RecordDetailPage, { initial: { ...h.page, record: renamed } }));
+    expect(document.title).toBe("New name · Organizations | Customermates");
+  });
+});

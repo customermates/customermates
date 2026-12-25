@@ -1,3 +1,4 @@
+import type { DraggableAttributes } from "@dnd-kit/core";
 import type { AppModalActions } from "@/components/modal/app-modal";
 import type { ComponentProps, ComponentType, ReactNode } from "react";
 import type { Root } from "react-dom/client";
@@ -9,6 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { FormFieldHelp } from "@/components/forms/form-field-help";
 import { AppModalAction } from "@/components/modal/app-modal-action";
+import { DragHandle } from "@/components/shared/drag-handle";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 const surface = vi.hoisted(() => ({ isWide: true }));
@@ -124,6 +126,49 @@ describe("AppModal initial focus with a header action rail", () => {
     expect(focusedId).toBe("custom-column-type");
     expect(tooltipOpenedOnOpen).toBe(false);
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("starts on the content of a side window, not on its closing button", () => {
+    act(() => {
+      reactRoot.render(
+        createElement(
+          TestAppModal,
+          { actions: deleteAction(), open: true, sheet: true, title: "Data", onClose: vi.fn() },
+          createElement("p", null, "No entries"),
+        ),
+      );
+    });
+
+    expect(dialog().querySelector('[data-slot="sheet-close"]')).not.toBeNull();
+    expect(document.activeElement).toBe(dialog());
+  });
+
+  it("stays open when Escape ends the moving of an entry", () => {
+    const onClose = vi.fn();
+    const handle = (moving: boolean) =>
+      createElement(DragHandle, {
+        attributes: { "aria-pressed": moving || undefined } as DraggableAttributes,
+        label: "Move Tasks",
+        listeners: undefined,
+      });
+    const show = (moving: boolean) =>
+      act(() =>
+        reactRoot.render(createElement(TestAppModal, { open: true, title: "Sidebar", onClose }, handle(moving))),
+      );
+    const escape = () =>
+      act(() => {
+        const button = document.querySelector<HTMLElement>('[aria-label="Move Tasks"]');
+        button?.focus();
+        button?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+      });
+
+    show(true);
+    escape();
+    expect(onClose).not.toHaveBeenCalled();
+
+    show(false);
+    escape();
+    expect(onClose).toHaveBeenCalledOnce();
   });
 
   it("closes with the first Escape after the focused disabled action is enabled by a finished load", async () => {

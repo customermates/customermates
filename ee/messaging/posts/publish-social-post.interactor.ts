@@ -1,5 +1,5 @@
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { fail } from "@/core/validation/interactor-failure-server";
+import { fail, failConflict } from "@/core/validation/interactor-failure-server";
 import type { Data, Validated } from "@/core/validation/validation.utils";
 import type { FileStorageDrivers } from "@/core/storage/file-storage-driver";
 import type { RecordRepo } from "@/features/records/record.repo";
@@ -96,7 +96,7 @@ export class PublishSocialPostInteractor extends AuthenticatedInteractor<
       if (receipt) {
         return receipt.requestHash === hash
           ? { ok: true as const, data: { ...PublishSocialPostResultSchema.parse(receipt.result), repeated: true } }
-          : fail(CustomErrorCode.recordIdempotencyConflict, ["idempotencyKey"]);
+          : failConflict(CustomErrorCode.recordIdempotencyConflict, ["idempotencyKey"]);
       }
     }
 

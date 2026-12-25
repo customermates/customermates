@@ -5,7 +5,7 @@ import type { RefObject } from "react";
 import { observer } from "mobx-react-lite";
 import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { ArrowUp, Loader2, Paperclip, Square } from "lucide-react";
+import { ArrowUp, Paperclip, Square } from "lucide-react";
 
 import {
   MessageDateSeparator,
@@ -15,6 +15,7 @@ import { MessagesScrollContainer } from "@/components/scroll/messages-scroll-con
 
 import { Button } from "@/components/ui/button";
 import { FOCUS_FRAME_CLASS } from "@/components/ui/focus-line";
+import { Spinner } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { cn } from "@/core/utils/cn";
@@ -89,7 +90,7 @@ export const AgentConversationLog = observer(function AgentConversationLog({
       <div aria-atomic="false" aria-busy={store.isWorking} aria-live="off" className="space-y-3" role="log">
         {store.olderMessagesPending && (
           <div className="flex justify-center py-1" role="status">
-            <Loader2 aria-label={copy.loadingOlderMessages} className="size-4 animate-spin text-muted-foreground" />
+            <Spinner aria-label={copy.loadingOlderMessages} className="size-4 text-muted-foreground" />
           </div>
         )}
 

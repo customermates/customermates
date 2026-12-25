@@ -39,6 +39,7 @@ export const HorizontalBarChart = observer(
     return (
       <DashboardChartContainer>
         <BarChart
+          accessibilityLayer={false}
           barCategoryGap="24%"
           data={chartData}
           layout="vertical"

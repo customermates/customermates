@@ -11,13 +11,13 @@ export const ManageCalendarSchema = z
     action: z
       .enum(MANAGE_CALENDAR_ACTIONS)
       .describe(
-        "options lists the lists with date fields and the caller's connected calendars; read returns the current configuration; update: config; reset removes the personal configuration; subscriptions lists calendar subscription URLs; revoke: id.",
+        "options lists the lists with date fields and the caller's connected calendars; read returns the current configuration; update: config; reset removes the personal configuration; subscriptions lists the calendar subscriptions with id and createdAt, without their URLs; revoke: id.",
       ),
     config: SavePlannerSchema.shape.config
       .unwrap()
       .optional()
       .describe("update only: the keys to change; sources and calendarIds replace the current lists."),
-    id: z.uuid().optional().describe("revoke only: the calendar subscription URL to revoke, from subscriptions."),
+    id: z.uuid().optional().describe("revoke only: the id of the calendar subscription to revoke, from subscriptions."),
   })
   .strict()
   .superRefine((input, ctx) => {

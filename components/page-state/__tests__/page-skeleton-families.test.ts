@@ -77,7 +77,7 @@ describe("page skeleton families", () => {
     const subscription = renderToStaticMarkup(createElement(SubscriptionPageSkeleton));
 
     expect(profile).toContain("data-profile-settings-avatar");
-    expect(count(profile, "data-settings-field")).toBe(7);
+    expect(count(profile, "data-settings-field")).toBe(6);
     expect(count(subscription, "data-settings-field")).toBe(1);
     expect(subscription).toContain("data-subscription-plan-field");
     expect(subscription).toContain("data-subscription-status-chip");

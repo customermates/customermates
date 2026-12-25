@@ -12,6 +12,7 @@ import { FormAutocomplete } from "@/components/forms/form-autocomplete";
 import { FormAutocompleteItem } from "@/components/forms/form-autocomplete-item";
 import { useAppForm } from "@/components/forms/form-context";
 import { RecordQueryFilters } from "@/components/records/record-query-filters";
+import { RetryNotice } from "@/components/shared/retry-notice";
 import { Button } from "@/components/ui/button";
 import { CollapsibleSection } from "@/components/ui/collapsible-section";
 import { SegmentedControl, SegmentedControlPanel } from "@/components/ui/segmented-control";
@@ -140,9 +141,7 @@ export const WidgetModelStatus = observer(function WidgetModelStatus({ store }: 
   }
   if (store.recordModel === null) {
     return (
-      <Button type="button" variant="secondary" onClick={() => runUserAction(store.loadRecordModel)}>
-        {t("ErrorCard.retry")}
-      </Button>
+      <RetryNotice message={t("RecordWidgets.schemaLoadFailed")} onRetry={() => runUserAction(store.loadRecordModel)} />
     );
   }
   return null;

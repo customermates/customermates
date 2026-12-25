@@ -4,7 +4,7 @@ import { useState } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
-import { PublicBookingView } from "@/app/[locale]/(public)/book/[token]/public-booking-view";
+import { PublicBookingView } from "@/app/[locale]/(visitor)/book/[token]/public-booking-view";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { memberName } from "@/core/utils/member-name";
 

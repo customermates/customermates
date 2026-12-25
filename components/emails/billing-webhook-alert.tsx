@@ -3,13 +3,15 @@ import { EmailLayout, type EmailLayoutSharedProps } from "@/components/emails/ba
 import { EmailText } from "@/components/emails/base/email-text";
 import { PREVIEW_EMAIL_LAYOUT_PROPS } from "@/components/emails/preview-layout-props";
 import {
-  BILLING_WEBHOOK_ALERT_COPY,
   BILLING_WEBHOOK_ALERT_FIELDS,
+  billingWebhookAlertCopy,
+  type BillingAlertProvider,
   type BillingWebhookAlertReason,
 } from "@/components/emails/billing-webhook-alert-copy";
 
 type Props = EmailLayoutSharedProps & {
   reason: BillingWebhookAlertReason;
+  provider?: BillingAlertProvider;
   eventName: string;
   subscriptionId: string;
   workspaceId: string | null;
@@ -19,6 +21,7 @@ type Props = EmailLayoutSharedProps & {
 
 export default function BillingWebhookAlert({
   reason,
+  provider,
   eventName,
   subscriptionId,
   workspaceId,
@@ -26,7 +29,7 @@ export default function BillingWebhookAlert({
   otherSubscriptionId,
   ...layoutProps
 }: Props) {
-  const copy = BILLING_WEBHOOK_ALERT_COPY[reason];
+  const copy = billingWebhookAlertCopy(reason, provider);
   const workspace = workspaceId
     ? workspaceName
       ? `${workspaceName} (${workspaceId})`

@@ -96,6 +96,21 @@ describe("a date picker", () => {
     expect(onChange).toHaveBeenCalledExactlyOnceWith(march(5, 17, 30).toISOString());
   });
 
+  it.each([
+    { key: "ArrowUp", minutes: 9 * 60 + 15, text: "09:15" },
+    { key: "ArrowDown", minutes: 8 * 60 + 45, text: "08:45" },
+  ])("steps from the suggested time with $key while the time is empty", ({ key, minutes, text }) => {
+    render({ dateOnly: false });
+    const time = required(container.querySelector<HTMLInputElement>("#due-time"));
+
+    act(() => {
+      time.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, cancelable: true, key }));
+    });
+
+    expect(time.value).toBe(text);
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(march(9, 0, minutes).toISOString());
+  });
+
   it("offers no day and no preset before the first allowed day", () => {
     render({ min: march(16) });
 

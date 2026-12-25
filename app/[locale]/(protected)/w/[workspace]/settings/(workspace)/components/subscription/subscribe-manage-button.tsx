@@ -16,7 +16,8 @@ export const SubscribeManageButton = observer(() => {
   if (!userStore.can(Resource.company, Action.update)) return null;
 
   const subscription = subscriptionStore.subscription;
-  const icon = (
+  const stripe = subscription?.billingProvider === "stripe";
+  const icon = stripe ? undefined : (
     <ThemedImage
       alt="Lemon Squeezy"
       className="rounded-none object-contain"
@@ -31,7 +32,7 @@ export const SubscribeManageButton = observer(() => {
   return (
     <TopBarPrimaryButton
       anchorId="settings-billing-manage"
-      label={t("Subscription.manageWithLemonSqueezy")}
+      label={stripe ? t("Subscription.manageBilling") : t("Subscription.manageWithLemonSqueezy")}
       leading={icon}
       onClick={() => runUserAction(() => subscriptionStore.handleManageBilling())}
     />

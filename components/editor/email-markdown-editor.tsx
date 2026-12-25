@@ -18,6 +18,7 @@ import { EMAIL_FONT_STACK, EmailLinkStyle, normalizeEmailLinkUrl } from "@/ee/me
 import { EMAIL_STYLES } from "@/ee/messaging/email-styles";
 
 import { FormattingToolbar } from "./formatting-toolbar";
+import { TabKey } from "./tab-key-extension";
 
 import { isShortcutPress } from "@/components/keyboard/shortcut-registry";
 import "./editor.scss";
@@ -74,6 +75,7 @@ export const EmailMarkdownEditor = forwardRef<EmailMarkdownEditorHandle, Props>(
         underline: false,
         link: { defaultProtocol: "https" },
       }),
+      TabKey,
       Placeholder.configure({ placeholder }),
       Markdown.configure({ html: false, linkify: true, breaks: true }),
     ],

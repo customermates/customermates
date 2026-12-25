@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
-import { ExternalLink, Loader2, Plug, RefreshCw, Trash2 } from "lucide-react";
+import { ExternalLink, Plug, RefreshCw, Trash2 } from "lucide-react";
 import { useEffect } from "react";
 import { Action, Resource } from "@/generated/prisma";
 
@@ -19,7 +19,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ItemActions, ItemActionsTrigger } from "@/components/ui/item-actions";
-import { Spinner } from "@/components/ui/spinner";
+import { ButtonSpinner, Spinner } from "@/components/ui/spinner";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
@@ -190,18 +190,18 @@ const ConnectedAccountRow = observer(({ account }: { account: ConnectedAccountDt
             </span>
 
             <span className="flex min-w-0 items-center gap-1 text-xs text-muted-foreground">
-              {account.syncing ? <Loader2 aria-hidden className="size-3 shrink-0 animate-spin" /> : null}
+              {account.syncing ? <ButtonSpinner className="size-3 shrink-0" /> : null}
 
               <span className="truncate">{details.join(" · ")}</span>
             </span>
           </span>
         </button>
 
-        <ItemActionsTrigger />
-
         <AppChip variant={account.shared ? "info" : "secondary"}>
           {account.shared ? t("ConnectedAccountsCard.visibilityShared") : t("ConnectedAccountsCard.visibilityPrivate")}
         </AppChip>
+
+        <ItemActionsTrigger />
       </SettingsPanelRow>
     </ItemActions>
   );

@@ -5,6 +5,15 @@ import { MarkdownParser, MarkdownSerializer } from "prosemirror-markdown";
 import { Node } from "@tiptap/pm/model";
 
 import { editorSchema } from "./document-schema";
+import {
+  carriesWords,
+  codeSigns,
+  escapeWithBackslash,
+  imageTarget,
+  linkTarget,
+  markdownText,
+  withMarkdownInlines,
+} from "./markdown-inlines";
 
 type MdToken = {
   type: string;
@@ -204,9 +213,27 @@ export function parseMarkdownToJSON(markdown: string): object {
 }
 
 function beginsNewLine(parent: Node, breakIndex: number): boolean {
-  return parent.content.content
-    .slice(breakIndex + 1)
-    .some((node) => (node.isText ? node.text?.trim() : node.type.name !== "hardBreak"));
+  return parent.content.content.slice(breakIndex + 1).some(carriesWords);
+}
+
+const LIST_MARKERS: Record<string, readonly [string, string]> = {
+  bulletList: ["-", "*"],
+  taskList: ["-", "*"],
+  orderedList: [".", ")"],
+};
+
+const leavesNoTrace = (node: Node) => node.type.name === "paragraph" && !node.content.content.some(carriesWords);
+
+function listMarker(list: Node, parent: Node, index: number): string {
+  const markers = LIST_MARKERS[list.type.name];
+  let listsBefore = 0;
+  for (let position = index - 1; position >= 0; position--) {
+    const sibling = parent.child(position);
+    if (leavesNoTrace(sibling)) continue;
+    if (LIST_MARKERS[sibling.type.name]?.[0] !== markers[0]) break;
+    listsBefore++;
+  }
+  return markers[listsBefore % 2];
 }
 
 const markdownSerializer = new MarkdownSerializer(
@@ -216,33 +243,41 @@ const markdownSerializer = new MarkdownSerializer(
     },
     codeBlock: (state, node) => {
       const language = (node.attrs.language as string) || "";
-      state.write(`\`\`\`${language}\n`);
+      const fences = node.textContent.match(/`{3,}/g) ?? [];
+      const fence = "`".repeat(fences.reduce((longest, ticks) => Math.max(longest, ticks.length + 1), 3));
+      state.write(`${fence}${language}\n`);
       state.text(node.textContent, false);
       state.ensureNewLine();
-      state.write("```");
+      state.write(fence);
       state.closeBlock(node);
     },
     heading: (state, node) => {
       state.write(`${"#".repeat(node.attrs.level as number)} `);
-      state.renderInline(node);
+      state.renderInline(withMarkdownInlines(node));
       state.closeBlock(node);
     },
     horizontalRule: (state, node) => {
       state.write("---");
       state.closeBlock(node);
     },
-    bulletList: (state, node) => {
-      state.renderList(node, "  ", () => "- ");
+    bulletList: (state, node, parent, index) => {
+      const marker = listMarker(node, parent, index);
+      state.renderList(node, "  ", () => `${marker} `);
     },
-    orderedList: (state, node) => {
+    orderedList: (state, node, parent, index) => {
       const start = (node.attrs.start as number) || 1;
-      state.renderList(node, "   ", (i) => `${start + i}. `);
+      const marker = listMarker(node, parent, index);
+      node.forEach((item, _offset, position) => {
+        const number = `${start + position}${marker} `;
+        state.wrapBlock(" ".repeat(number.length), number, node, () => state.render(item, node, position));
+      });
     },
     listItem: (state, node) => {
       state.renderContent(node);
     },
-    taskList: (state, node) => {
-      state.renderList(node, "  ", () => "- ");
+    taskList: (state, node, parent, index) => {
+      const marker = listMarker(node, parent, index);
+      state.renderList(node, "  ", () => `${marker} `);
     },
     taskItem: (state, node) => {
       const checked = node.attrs.checked as boolean;
@@ -250,25 +285,18 @@ const markdownSerializer = new MarkdownSerializer(
       state.renderContent(node);
     },
     paragraph: (state, node) => {
-      state.renderInline(node);
+      state.renderInline(withMarkdownInlines(node));
       state.closeBlock(node);
     },
-    hardBreak: (state, _node, parent, index) => {
-      if (beginsNewLine(parent, index)) state.write(parent.type.name === "heading" ? " " : "\\\n");
+    hardBreak: (state, _node, parent) => {
+      state.write(parent.type.name === "heading" ? " " : "\\\n");
     },
-    text: (state, node) => {
-      state.text(node.text ?? "");
+    text: (state, node, parent, index) => {
+      state.text(markdownText(state.esc(node.text ?? ""), node, parent, index), false);
     },
     image: (state, node) => {
-      const escapeWithBackslash = (value: string, specials: RegExp) =>
-        value.replace(/\\/g, "\\\\").replace(specials, "\\$&");
-
       const alt = state.esc((node.attrs.alt as string) || "");
-      const rawSrc = (node.attrs.src as string) || "";
-      const srcNeedsAngleBrackets = /\s/.test(rawSrc);
-      const src = srcNeedsAngleBrackets
-        ? `<${escapeWithBackslash(rawSrc, /[<>]/g)}>`
-        : escapeWithBackslash(rawSrc, /[()]/g);
+      const src = imageTarget((node.attrs.src as string) || "");
       const title = node.attrs.title ? ` "${escapeWithBackslash(node.attrs.title as string, /"/g)}"` : "";
       state.write(`![${alt}](${src}${title})`);
     },
@@ -318,11 +346,15 @@ const markdownSerializer = new MarkdownSerializer(
     bold: { open: "**", close: "**", mixable: true, expelEnclosingWhitespace: true },
     italic: { open: "*", close: "*", mixable: true, expelEnclosingWhitespace: true },
     strike: { open: "~~", close: "~~", mixable: true, expelEnclosingWhitespace: true },
-    underline: { open: "", close: "", mixable: true },
-    code: { open: "`", close: "`", escape: false },
+    code: {
+      open: (_state, _mark, parent, index) => codeSigns(parent.child(index)).open,
+      close: (_state, _mark, parent, index) => codeSigns(parent.child(index - 1)).close,
+      escape: false,
+    },
     link: {
       open: "[",
-      close: (_state, mark) => `](${mark.attrs.href as string})`,
+      close: (_state, mark) => `](${linkTarget((mark.attrs.href as string) || "")})`,
+      mixable: true,
     },
   },
   { hardBreakNodeName: "hardBreak" },

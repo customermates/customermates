@@ -3,7 +3,7 @@
 import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { fieldDescribedBy } from "@/components/forms/field-ids";
 import { FormCheckbox } from "@/components/forms/form-checkbox";
@@ -11,6 +11,7 @@ import { AppForm } from "@/components/forms/form-context";
 import { FormFieldNotes } from "@/components/forms/form-field-notes";
 import { FormSelect } from "@/components/forms/form-select";
 import { FormInput } from "@/components/forms/form-input";
+import { useSavingLock } from "@/components/forms/use-saving-lock";
 import { LEGAL_DOCUMENT_LINKS } from "@/components/shared/legal-document-links";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -24,6 +25,7 @@ import { DISPLAY_LANGUAGE_VALUES } from "@/i18n/user-locale";
 import { appLocaleOrDefault } from "@/i18n/locale-registry";
 import { SelectableCard } from "@/components/forms/selectable-card";
 import { RadioGroup } from "@/components/ui/radio-group";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { TEAM_SIZES, type TeamSize } from "@/features/onboarding-funnel/team-size";
 import {
   DISCOVERY_CHOICES,
@@ -61,6 +63,7 @@ export const StepProfile = observer(
       store.setWithUnsavedChangesGuard(false);
     });
     const { isLoading } = store;
+    const savingLock = useSavingLock(isLoading);
     const asksOwnerQuestions = appMode === "cloud" && !isInvited;
     const teamSizeError = store.teamSizeMissing ? t("OnboardingWizard.profile.teamSize.required") : undefined;
     const teamSizeLabels: Record<TeamSize, string> = {
@@ -183,8 +186,8 @@ export const StepProfile = observer(
 
               {store.discovery === "other" ? (
                 <Input
+                  {...savingLock}
                   aria-label={t("OnboardingWizard.source.detailLabel")}
-                  disabled={isLoading}
                   id="onboarding-source-detail"
                   maxLength={DISCOVERY_DETAIL_MAX_LENGTH}
                   placeholder={t("OnboardingWizard.source.detailPlaceholder")}
@@ -237,7 +240,7 @@ export const StepProfile = observer(
             )}
 
             <Button className="min-h-11" disabled={isLoading} id="onboarding-profile-continue" type="submit">
-              {isLoading && <Loader2 className="size-4 animate-spin" />}
+              {isLoading && <ButtonSpinner className="size-4" />}
 
               {t("OnboardingWizard.continue")}
 

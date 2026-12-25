@@ -12,9 +12,7 @@ type ApplicationErrorHandler = (error: unknown, options?: ExternalToast) => void
 let activeHandler: ApplicationErrorHandler | null = null;
 
 export function isDemoEnvironment(): boolean {
-  if (typeof window === "undefined") return false;
-
-  return window.location.hostname.includes("demo");
+  return typeof document !== "undefined" && document.documentElement.dataset.appMode === "demo";
 }
 
 export function registerApplicationErrorHandler(handler: ApplicationErrorHandler): () => void {

@@ -1,64 +1,24 @@
-import { SettingsFormSkeleton } from "@/components/forms/settings-form-skeleton";
-import { SkeletonShape as Shape, type SkeletonMotionPhase } from "@/components/page-state/skeleton-shape";
+import {
+  SettingsFormSkeleton,
+  SettingsPanelSkeleton,
+  SettingsRowSkeleton,
+} from "@/components/forms/settings-form-skeleton";
+import { SkeletonShape as Shape } from "@/components/page-state/skeleton-shape";
 
-import { PROFILE_RESOURCE_CARD_GRID_CLASS_NAME } from "./profile-resource-page-geometry";
+const PANELS = ["inbox", "apps"] as const;
 
-type Resource = "api-keys" | "connected-accounts";
-type Props = { animated?: boolean };
-
-const CARDS = Array.from({ length: 4 }, (_, index) => index);
-const ROWS = Array.from({ length: 5 }, (_, index) => index);
-
-function ProfileResourcePageSkeleton({ animated = true, resource }: Props & { resource: Resource }) {
-  const rowCount = resource === "connected-accounts" ? 5 : 3;
+export function ConnectedAccountsPageSkeleton({ animated = true }: { animated?: boolean }) {
   return (
-    <SettingsFormSkeleton
-      animated={animated}
-      data-profile-resource-page-skeleton={resource}
-      data-skeleton-variant={resource}
-      data-skeleton-view="cards"
-    >
-      <div
-        className="grid w-full grid-cols-[1rem_1fr] items-start gap-x-3 gap-y-0.5 rounded-lg border px-4 py-3"
-        data-skeleton-group="0"
-      >
-        <Shape animated={animated} className="size-4" />
+    <SettingsFormSkeleton animated={animated} data-skeleton-view="rows">
+      <Shape animated={animated} className="h-9 w-72 max-w-full rounded-lg" />
 
-        <Shape breathe animated={animated} className="mt-0.5 h-3 w-4/5" motionPhase={1} />
-      </div>
+      {PANELS.map((panel) => (
+        <SettingsPanelSkeleton key={panel} animated={animated}>
+          <SettingsRowSkeleton animated={animated} motionPhase={1} pictureClassName="size-10 rounded-xl" />
 
-      <div className={PROFILE_RESOURCE_CARD_GRID_CLASS_NAME}>
-        {CARDS.map((card) => (
-          <div
-            key={card}
-            className="flex flex-col gap-3 rounded-xl border border-border bg-card py-4 shadow-xs"
-            data-skeleton-group={card % 4}
-          >
-            <div className="flex flex-col gap-2 px-4">
-              <div className="flex h-5 items-center gap-2">
-                {resource === "connected-accounts" && <Shape animated={animated} className="size-4 shrink-0 rounded" />}
-
-                <Shape breathe animated={animated} className="h-3 w-2/3" motionPhase={1} />
-              </div>
-
-              {ROWS.slice(0, rowCount).map((row) => {
-                const motionPhase = Math.min(row + 2, 3) as SkeletonMotionPhase;
-                return (
-                  <div key={row} className="flex h-5 items-center justify-between gap-3">
-                    <Shape animated={animated} className="h-2.5 w-20 shrink-0" motionPhase={motionPhase} />
-
-                    <Shape animated={animated} className="h-3 w-24 max-w-[50%]" motionPhase={motionPhase} />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-      </div>
+          <SettingsRowSkeleton animated={animated} motionPhase={2} pictureClassName="size-10 rounded-xl" />
+        </SettingsPanelSkeleton>
+      ))}
     </SettingsFormSkeleton>
   );
-}
-
-export function ConnectedAccountsPageSkeleton(props: Props) {
-  return <ProfileResourcePageSkeleton {...props} resource="connected-accounts" />;
 }

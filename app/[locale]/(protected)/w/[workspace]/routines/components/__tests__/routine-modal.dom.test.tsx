@@ -138,6 +138,7 @@ class TestRoutineStore {
     owner: { firstName: "Max", lastName: "Bergmann", avatarUrl: null, status: "active" },
   };
   openedRun: { id: string; status: string; createdAt: Date } | null = null;
+  disabledReason: string | null = null;
   hasUnsavedChanges = false;
   isOwner = true;
   isAdmin = false;
@@ -207,7 +208,7 @@ afterEach(() => {
 });
 
 describe("RoutineModal on the automation canvas", () => {
-  it("renders a routine as a schedule trigger and one Ask the agent node with the Mate badge", () => {
+  it("renders a routine as a schedule trigger and one Ask an agent node with the Mate badge", () => {
     render();
 
     expect(
@@ -216,7 +217,7 @@ describe("RoutineModal on the automation canvas", () => {
       ),
     ).toEqual(["trigger", "agent"]);
     expect(step("trigger")?.textContent).toContain("Automations.builder.when");
-    expect(step("agent")?.textContent).toContain("Automations.canvas.agentStep");
+    expect(step("agent")?.textContent).toContain("AutomationRules.effect.agent");
     expect(step("agent")?.textContent).toContain("Automations.runsOn.mate");
     expect(step("agent")?.textContent).toContain("Draft follow-ups for deals due today");
     expect(container.querySelector("[data-automation-add]")).toBeNull();
@@ -309,6 +310,33 @@ describe("RoutineModal on the automation canvas", () => {
     expect(harness.store.openedRun).toBeNull();
     expect(container.querySelector("[data-runs-pane]")).not.toBeNull();
     expectUniqueIds();
+  });
+
+  it.each([
+    ["repeatedFailures", "repeatedFailures"],
+    ["adminPaused", "adminPaused"],
+    ["ownerUnavailable", "ownerInactive"],
+    ["planPaused", "planPaused"],
+    ["ownerPaused", "disabledByUser"],
+  ])("says why it is off when it was paused by %s, and stops once it is switched on", (disabledReason, shown) => {
+    harness.store.form.enabled = false;
+    harness.store.disabledReason = disabledReason;
+    render();
+    expect(container.querySelector("[data-automation-paused-reason]")?.textContent).toBe(
+      `AutomationRules.disabledReason.${shown}`,
+    );
+
+    harness.store.form.enabled = true;
+    render();
+    expect(container.querySelector("[data-automation-paused-reason]")).toBeNull();
+  });
+
+  it("names no reason it does not know", () => {
+    harness.store.form.enabled = false;
+    harness.store.disabledReason = "somethingNew";
+    render();
+
+    expect(container.querySelector("[data-automation-paused-reason]")).toBeNull();
   });
 
   it("uses the React Flow canvas on wide screens", () => {

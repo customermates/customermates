@@ -33,7 +33,7 @@ import {
   AGENT_JOB_TRANSCRIPT_TEXT_MAX_CHARS,
 } from "@/features/agent-jobs/agent-job.schema";
 import { clipText } from "@/features/agent-jobs/agent-job-text";
-import { AutomationTriggerSchema, automationTimeZone } from "@/features/automation-rules/automation-rule.schema";
+import { AutomationTriggerSchema } from "@/features/automation-rules/automation-rule.schema";
 import { getTranslator } from "@/i18n/get-translator";
 import { resolveUserLocale } from "@/i18n/user-locale";
 
@@ -280,7 +280,7 @@ export class RunAgentJobInteractor extends AuthenticatedInteractor<RunAgentJobDa
     const rule = (await this.rules.findRunUnscoped(job.companyId, job.sourceId))?.rule;
     if (!rule) return null;
     const trigger = AutomationTriggerSchema.safeParse(rule.trigger);
-    return { name: rule.name, timeZone: trigger.success ? automationTimeZone(trigger.data) : undefined };
+    return { name: rule.name, timeZone: trigger.data?.timezone };
   }
 
   private async complete(

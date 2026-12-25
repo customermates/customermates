@@ -23,18 +23,18 @@ const actionsMock = vi.hoisted(() => ({
   respondToUiCommandAction: vi.fn(),
 }));
 const toastMock = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
+const captureApplicationErrorMock = vi.hoisted(() => vi.fn());
 const reportApplicationErrorMock = vi.hoisted(() => vi.fn());
 const notifyWorkspaceChangedMock = vi.hoisted(() => vi.fn());
 
 vi.mock("../actions", () => actionsMock);
 vi.mock(import("@/core/utils/time-zone"), async (importOriginal) => ({
   ...(await importOriginal()),
-  browserTimeZone: () => "Pacific/Auckland",
+  knownBrowserTimeZone: () => "Pacific/Auckland",
 }));
 vi.mock("sonner", () => ({ toast: toastMock }));
 vi.mock("@/core/errors/report-application-error", () => ({
-  isDemoEnvironment: () =>
-    typeof window !== "undefined" && window.location.hostname.toLocaleLowerCase().includes("demo"),
+  captureApplicationError: captureApplicationErrorMock,
   reportApplicationError: reportApplicationErrorMock,
   notifyWorkspaceChanged: notifyWorkspaceChangedMock,
 }));
@@ -148,6 +148,8 @@ function root(
     },
   };
 }
+
+const demoRoot = () => ({ ...root(), appMode: "demo" });
 
 function stubBrowser(
   pathname = "/",
@@ -783,12 +785,8 @@ describe("AgentChatStore", () => {
   it("uses a closed URL override without changing the saved open preference or auto-opening", async () => {
     const storageKey = "customermates:agentChat:open:v2:company-1:user-1";
     const values = new Map([[storageKey, "true"]]);
-    stubBrowser("/en/dashboard", {
-      hostname: "demo.customermates.test",
-      search: "?agentChat=closed",
-      values,
-    });
-    const store = new AgentChatStore(root() as never);
+    stubBrowser("/en/dashboard", { search: "?agentChat=closed", values });
+    const store = new AgentChatStore(demoRoot() as never);
 
     expect(store.isOpen).toBe(false);
     await store.loadConfig();
@@ -797,13 +795,19 @@ describe("AgentChatStore", () => {
     store.open();
     expect(store.isOpen).toBe(true);
     expect(values.get(storageKey)).toBe("true");
-    expect(new AgentChatStore(root() as never).isOpen).toBe(false);
+    expect(new AgentChatStore(demoRoot() as never).isOpen).toBe(false);
 
-    stubBrowser("/en/dashboard", {
-      hostname: "demo.customermates.test",
-      values,
-    });
-    expect(new AgentChatStore(root() as never).isOpen).toBe(true);
+    stubBrowser("/en/dashboard", { values });
+    expect(new AgentChatStore(demoRoot() as never).isOpen).toBe(true);
+  });
+
+  it("stays closed on a server of one's own that has demo in its address", async () => {
+    stubBrowser("/en/dashboard", { hostname: "demo.customermates.test" });
+    const store = new AgentChatStore({ ...root(), appMode: "self-hosted" } as never);
+
+    await store.loadConfig();
+
+    expect(store.isOpen).toBe(false);
   });
 
   it("ignores a legacy open preference written by empty-page auto-open", async () => {
@@ -822,11 +826,8 @@ describe("AgentChatStore", () => {
   it.each(["?agentChat=", "?agentChat=OPEN", "?agentChat=open&agentChat=closed"])(
     "ignores the invalid URL override %s",
     async (search) => {
-      const values = stubBrowser("/en/profile", {
-        hostname: "demo.customermates.test",
-        search,
-      });
-      const store = new AgentChatStore(root() as never);
+      const values = stubBrowser("/en/profile", { search });
+      const store = new AgentChatStore(demoRoot() as never);
 
       await store.loadConfig();
 
@@ -836,29 +837,28 @@ describe("AgentChatStore", () => {
   );
 
   it("starts closed in the demo where the panel would cover the page, and stays open once a visitor opened it", async () => {
-    const hostname = "demo.customermates.test";
-    const values = stubBrowser("/en/dashboard", { hostname, width: 1023 });
-    const store = new AgentChatStore(root() as never);
+    const values = stubBrowser("/en/dashboard", { width: 1023 });
+    const store = new AgentChatStore(demoRoot() as never);
 
     await store.loadConfig();
     expect(store.isOpen).toBe(false);
     expect(values.size).toBe(0);
 
-    stubBrowser("/en/dashboard", { hostname, values, width: 1366 });
+    stubBrowser("/en/dashboard", { values, width: 1366 });
     await store.loadConfig();
     expect(store.isOpen).toBe(false);
 
-    stubBrowser("/en/dashboard", { hostname, values, width: 390 });
+    stubBrowser("/en/dashboard", { values, width: 390 });
     store.open();
-    expect(new AgentChatStore(root() as never).isOpen).toBe(true);
+    expect(new AgentChatStore(demoRoot() as never).isOpen).toBe(true);
   });
 
   it("says that the assistant does not answer in the shared demo and gives the typed text back", async () => {
-    stubBrowser("/en/dashboard", { hostname: "demo.customermates.test" });
+    stubBrowser("/en/dashboard");
     const fetchMock = vi
       .spyOn(globalThis, "fetch")
       .mockResolvedValue(new Response(JSON.stringify({}), { status: 403 }));
-    const store = new AgentChatStore(root() as never);
+    const store = new AgentChatStore(demoRoot() as never);
 
     await store.sendMessage("Which deals need my attention?");
 
@@ -2673,6 +2673,30 @@ describe("AgentChatStore", () => {
     });
     expect(store.lastArchivedConversation).toBeNull();
     expect(store.conversationId).toBe(conversationId);
+  });
+
+  it.each([
+    ["archiveConversation", actionsMock.archiveAgentConversationAction],
+    ["restoreArchivedConversation", actionsMock.restoreAgentConversationAction],
+    ["deleteArchivedConversation", actionsMock.deleteAgentConversationAction],
+  ] as const)("says that %s went wrong and reports why", async (change, action) => {
+    const conversationId = "00000000-0000-4000-8000-000000000001";
+    const failure = new Error("offline");
+    const store = new AgentChatStore(root() as never);
+
+    action.mockRejectedValueOnce(failure);
+    expect(await store[change](conversationId)).toBe(false);
+    expect(captureApplicationErrorMock).toHaveBeenCalledExactlyOnceWith(failure);
+
+    action.mockResolvedValueOnce({
+      ok: false,
+      failure: { kind: "not_found", issues: [{ code: "custom", path: [], message: "unavailable" }] },
+    });
+    expect(await store[change](conversationId)).toBe(false);
+    expect(captureApplicationErrorMock).toHaveBeenLastCalledWith(expect.objectContaining({ message: "unavailable" }));
+
+    const sentence = en.Common.notifications.unexpectedError;
+    expect(toastMock.error.mock.calls.map(([message]) => message as string)).toEqual([sentence, sentence]);
   });
 
   it("preserves existing history and exposes an error when refresh fails", async () => {

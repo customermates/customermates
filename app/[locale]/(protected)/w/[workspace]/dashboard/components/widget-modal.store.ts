@@ -65,7 +65,7 @@ import { GRID_COLS } from "./grid.constants";
 import { type WidgetLayoutGeometry, widgetDefaultSize, widgetLayoutGeometry } from "@/features/widget/widget-grid";
 
 import { BaseModalStore } from "@/core/base/base-modal.store";
-import { reportApplicationError } from "@/core/errors/report-application-error";
+import { captureApplicationError, reportApplicationError } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { browserTimeZone } from "@/core/utils/time-zone";
@@ -287,7 +287,7 @@ export class WidgetModalStore extends BaseModalStore<WidgetModalForm> {
       });
     } catch (error) {
       if (notifyIfWorkspaceChanged(error) || request !== this.recordModelRequest) return;
-      reportApplicationError(error);
+      captureApplicationError(error);
       runInAction(() => {
         this.recordModel = null;
       });

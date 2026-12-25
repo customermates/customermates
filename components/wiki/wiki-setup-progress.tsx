@@ -14,6 +14,7 @@ import { useTranslations } from "next-intl";
 import { useActivityGroupState } from "@/components/shared/use-activity-group-state";
 import { cn } from "@/core/utils/cn";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { SPIN_CLASS } from "@/components/ui/spinner";
 
 const activityRowClassName =
   "relative space-y-2 text-xs before:absolute before:top-0 before:-left-4 before:h-[calc(100%+0.75rem)] before:w-px before:origin-top before:animate-timeline-grow before:bg-border last:before:h-full before:motion-reduce:animate-none";
@@ -40,11 +41,7 @@ function StatusIcon({ status }: { status: ProgressStatus }) {
   return (
     <Icon
       aria-hidden="true"
-      className={cn(
-        "size-3.5 shrink-0",
-        status === "reading" && "animate-spin motion-reduce:animate-none",
-        status === "failed" && "text-destructive",
-      )}
+      className={cn("size-3.5 shrink-0", status === "reading" && SPIN_CLASS, status === "failed" && "text-destructive")}
     />
   );
 }

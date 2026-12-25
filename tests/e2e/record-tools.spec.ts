@@ -34,6 +34,7 @@ test("configures a type, formula, saved view and widget over authenticated MCP a
   database,
   workspace,
   companyId,
+  isMobile,
 }, testInfo) => {
   const { baseUrl } = localE2eEnvironment();
   const credential = await mintApiKey(database, workspace, "Local record tool verification");
@@ -326,12 +327,21 @@ test("configures a type, formula, saved view and widget over authenticated MCP a
         .locator("#global-data-views")
         .getByRole("link", { name: "Protocol projects", exact: true }),
     ).toHaveAttribute("aria-current", "page");
-    await expect(
-      page.getByRole("columnheader", { name: "Half budget", exact: false }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("cell", { name: "34.25", exact: true }),
-    ).toBeVisible();
+    if (isMobile)
+      await expect(
+        recordItem(page, "Protocol project").getByRole("group", {
+          name: "Half budget",
+          exact: true,
+        }),
+      ).toContainText("34.25");
+    else {
+      await expect(
+        page.getByRole("columnheader", { name: "Half budget", exact: false }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("cell", { name: "34.25", exact: true }),
+      ).toBeVisible();
+    }
     await page.screenshot({
       path: testInfo.outputPath("mcp-configured-projects.png"),
       animations: "disabled",

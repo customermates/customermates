@@ -23,7 +23,7 @@ L’elenco per fornitore è curato da Customermates e mostra i modelli dei forni
 
 - **Anthropic:** Claude Sonnet 5.5 (predefinito), Claude Opus 5.5, Claude Haiku 5.5 e Claude Haiku 4.5.
 - **OpenAI:** GPT-6.1 Terra (predefinito), GPT-6.2 Sol e GPT-6 Luna.
-- **Google:** Gemini 2.5 Flash (predefinito), Gemini 2.5 Pro e Gemini 2.5 Flash-Lite.
+- **Google:** Gemini 3.5 Flash-Lite (predefinito), Gemini 3.8 Flash e Gemini 2.5 Flash-Lite.
 
 Un passaggio salvato senza modello mantiene da quel momento il modello predefinito dell’unica chiave di fornitore dello spazio di lavoro. Con più chiavi il passaggio ha bisogno di un modello, così rimuovere una chiave non sposta mai un passaggio su un altro fornitore. Quando il modello di un passaggio o di una chiave non è più offerto, l’esecuzione usa il suo successore e lo indica nella trascrizione. Customermates non chiede mai un login Claude Pro o Max: il runtime con chiave propria funziona solo con una chiave API dalla console del fornitore.
 
@@ -35,7 +35,7 @@ Un’esecuzione ha due limiti: al massimo 25 chiamate agli strumenti e 10 minuti
 
 ## Dove vedo che cosa ha fatto un agente? [#where-do-i-see-what-an-agent-did]
 
-**Ultime esecuzioni degli agenti** nella pagina **Agenti** elenca le esecuzioni, le più recenti per prime, con lo stato (**In coda**, **In avvio**, **In corso**, **Completata**, **Non riuscita**, **Tempo scaduto** o **Annullata**), il runtime, il modello, i token e, per Mate, i crediti usati. Apri un’esecuzione per leggerne la trascrizione: l’istruzione, ogni strumento chiamato con un breve riassunto degli argomenti, un breve riassunto di ogni risultato e il rapporto finale. Le esecuzioni vengono conservate per 90 giorni. Chi vede tutte le automazioni vede tutte le esecuzioni, gli altri vedono quelle delle proprie automazioni. L’istruzione, la trascrizione e il rapporto finale di un’esecuzione sono mostrati solo al proprietario dell’automazione e agli amministratori; le altre persone che vedono l’esecuzione ne vedono lo stato, il runtime, il modello, i token e gli orari.
+**Ultime esecuzioni degli agenti** nella pagina **Agenti** elenca le esecuzioni, le più recenti per prime, con lo stato (**In coda**, **In avvio**, **In corso**, **Riuscita**, **Non riuscita**, **Tempo scaduto** o **Annullata**), il runtime, il modello, i token e, per Mate, i crediti usati. Apri un’esecuzione per leggerne la trascrizione: l’istruzione, ogni strumento chiamato con un breve riassunto degli argomenti, un breve riassunto di ogni risultato e il rapporto finale. Le esecuzioni vengono conservate per 90 giorni. Chi vede tutte le automazioni vede tutte le esecuzioni, gli altri vedono quelle delle proprie automazioni. L’istruzione, la trascrizione e il rapporto finale di un’esecuzione sono mostrati solo al proprietario dell’automazione e agli amministratori; le altre persone che vedono l’esecuzione ne vedono lo stato, il runtime, il modello, i token e gli orari.
 
 ## Per gli agenti [#for-agents]
 

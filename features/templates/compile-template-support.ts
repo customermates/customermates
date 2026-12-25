@@ -1,8 +1,7 @@
 import type { SetupExpression, SetupPlan } from "@/features/workspace-setup/setup-plan.schema";
 import type { TemplateExpression, TemplateFilter } from "./template-spec.schema";
 
-import { camelFieldRef, camelKey } from "./template-keys";
-import { SYSTEM_COLUMN_PATTERN } from "./template-spec.schema";
+import { SYSTEM_COLUMN_PATTERN, camelFieldRef, camelKey } from "./template-keys";
 
 type PlanFilter = SetupPlan["dashboard"]["widgets"][number] extends infer Widget
   ? Widget extends { filters: Array<infer Filter> }

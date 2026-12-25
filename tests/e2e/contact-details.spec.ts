@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 
 import { presetId } from "../../features/records/crm-preset";
+import { createRecord } from "./api";
 import { appPath, companyPath, workspaceSlugOf } from "./app-paths";
 import { copyGenericWorkspace } from "../helpers/copy-generic-workspace";
 import { applyConfigurableRecordsMigration, createLegacyMigrationDatabase } from "../helpers/legacy-migration-database";
@@ -124,6 +125,33 @@ test("keeps an email address, a phone number and a social profile in contact det
 
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 664 }, hasTouch: true });
+
+  test("shows a phone number and an email address in full beside their copy icons", async ({ page, companyId }) => {
+    const errors = collectPageErrors(page);
+    await page.goto(companyPath(companyId, "/dashboard"));
+    const { recordId, typeId } = await createRecord(
+      page,
+      companyId,
+      "contact",
+      { firstName: "Ada", lastName: "Reader" },
+      {
+        identities: [
+          { provider: "mail", value: "ada.reader@example.test" },
+          { provider: "phone", value: "+49621123456" },
+        ],
+      },
+    );
+    await page.goto(companyPath(companyId, `/records/${typeId}/${recordId}`));
+    expect(await page.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches)).toBe(false);
+    for (const value of ["ada.reader@example.test", "+49621123456"]) {
+      const link = page.locator('[data-slot="copyable-text"]:visible').getByRole("link", { name: value }).first();
+      await expect(link).toBeVisible();
+      expect(await link.evaluate((element) => element.scrollWidth <= element.clientWidth), value).toBe(true);
+      await link.focus();
+      expect(await link.evaluate((element) => element.scrollWidth <= element.clientWidth), value).toBe(true);
+    }
+    expect(errors).toEqual([]);
+  });
 
   test("keeps the add phone, email or profile menu fully on screen", async ({
     page,

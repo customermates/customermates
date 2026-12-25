@@ -77,6 +77,34 @@ describe("ConfirmDialog", () => {
     expect(confirmButton()?.disabled).toBe(false);
   });
 
+  it("takes no second yes while it closes", () => {
+    const onConfirm = vi.fn();
+    let animationName = "fade-in";
+    const computed = window.getComputedStyle.bind(window);
+    vi.spyOn(window, "getComputedStyle").mockImplementation((element) =>
+      Object.assign(Object.create(computed(element)) as CSSStyleDeclaration, { animationName }),
+    );
+    render({ onConfirm });
+    animationName = "fade-out";
+    act(() =>
+      root?.render(
+        createElement(ConfirmDialog, {
+          anchorScope: "confirm",
+          description: "Are you sure?",
+          open: false,
+          title: "Delete",
+          onConfirm,
+        }),
+      ),
+    );
+
+    const fading = confirmButton();
+    vi.restoreAllMocks();
+    expect(fading).not.toBeNull();
+    act(() => fading?.click());
+    expect(onConfirm).not.toHaveBeenCalled();
+  });
+
   it("starts every opening with an empty typed-name confirmation", () => {
     const props = {
       anchorScope: "confirm",
@@ -115,6 +143,16 @@ describe("ConfirmDialog", () => {
       await Promise.resolve();
     });
     expect(confirmButton()?.disabled).toBe(false);
+  });
+
+  it("keeps the cursor in the typed name while the confirmation runs", async () => {
+    render({ onConfirm: () => new Promise(() => {}), confirmationText: "Deals" });
+    const input = document.querySelector<HTMLInputElement>("[data-slot='confirm-dialog-confirmation']");
+    typeInto(input, "Deals");
+    act(() => confirmButton()?.click());
+    await vi.waitFor(() => expect(confirmButton()?.disabled).toBe(true));
+    expect(input?.disabled).toBe(false);
+    expect(input?.readOnly).toBe(true);
   });
 
   it("blocks the page without a way to dismiss it when there is no cancel action", () => {

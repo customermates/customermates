@@ -1,12 +1,9 @@
-import Decimal from "decimal.js";
-
-import type { CalculatedValue, RecordField, RecordScalar } from "./record-model.schema";
+import type { RecordField, RecordScalar } from "./record-model.schema";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { unwindFailure } from "@/core/validation/failure-unwind";
 import { validateRichTextDocument } from "@/core/validation/rich-text-document";
 import { recordValueIssue, recordValueIssueValues } from "./record-model-validation";
-import { canonicalRecordJson } from "./record-json";
 
 const CALENDAR_DAY = /^\d{4}-\d{2}-\d{2}$/u;
 const UTC_MIDNIGHT = /^(\d{4}-\d{2}-\d{2})T00:00(?::00(?:\.0+)?)?Z$/u;
@@ -44,21 +41,4 @@ export function normalizeRecordScalar(
     return { kind: "richText", documentJson: JSON.stringify(document) };
   }
   return input;
-}
-
-function comparableResult(result: CalculatedValue): unknown {
-  if (result.state !== "value") return result;
-  const value = result.value;
-  if (value.kind === "decimal") return { ...value, value: new Decimal(value.value).toFixed() };
-  if (value.kind === "richText") {
-    return {
-      kind: value.kind,
-      document: JSON.parse(value.documentJson) as unknown,
-    };
-  }
-  return value;
-}
-
-export function sameRecordResult(left: CalculatedValue, right: CalculatedValue): boolean {
-  return canonicalRecordJson(comparableResult(left)) === canonicalRecordJson(comparableResult(right));
 }

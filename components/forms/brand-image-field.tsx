@@ -7,12 +7,12 @@ import { useTranslations } from "next-intl";
 
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { BRAND_LOGO_TYPES, type BrandLogoRefusal, brandLogoRefusal } from "@/features/workspace-brand/brand-image";
 
 import { fieldDescribedBy, fieldErrorId, fieldHintId } from "./field-ids";
 import { FormFieldError } from "./form-field-error";
+import { FormLabel } from "./form-label";
 
 const BASE64_CHUNK_BYTES = 0x8000;
 
@@ -65,7 +65,9 @@ export function BrandImageField({
 
   return (
     <div className="flex flex-col gap-1.5" data-brand-image-field="">
-      <Label htmlFor={`${idPrefix}-input`}>{label}</Label>
+      <FormLabel htmlFor={`${idPrefix}-input`} invalid={problem !== null}>
+        {label}
+      </FormLabel>
 
       <div className="flex flex-wrap items-center gap-3">
         <div

@@ -66,10 +66,10 @@ export type TableColumn = {
 export type DataViewRequestState =
   | { readonly status: "uninitialized" }
   | { readonly status: "ready" }
-  | { readonly status: "refreshing" }
+  | { readonly status: "refreshing"; readonly keepsRows?: true }
   | { readonly status: "refresh-error"; readonly error: unknown };
 
-type DataViewRefreshMode = "background" | "visible";
+type DataViewRefreshMode = "background" | "keep-rows" | "visible";
 
 type SelectionScope = { filters: Filter[]; searchTerm: string | null };
 
@@ -427,6 +427,10 @@ export abstract class BaseDataViewStore<Entity extends HasId> extends BaseStore 
     return this.requestState.status === "refreshing";
   }
 
+  private get isReplacingRows(): boolean {
+    return this.requestState.status === "refreshing" && !this.requestState.keepsRows;
+  }
+
   get savedQuery(): ViewQuery {
     const saved = this.views.find((view) => view.id === this.activeViewKey)?.state ?? this.allViewState;
     return {
@@ -668,6 +672,10 @@ export abstract class BaseDataViewStore<Entity extends HasId> extends BaseStore 
 
   isItemSelectable(_item: Entity): boolean {
     return true;
+  }
+
+  itemName(_item: Entity): string | null {
+    return null;
   }
 
   setSelectedIds = (keys: Set<string>) => {
@@ -1056,11 +1064,13 @@ export abstract class BaseDataViewStore<Entity extends HasId> extends BaseStore 
     let hasChanges = false;
     let queryShapeChanged = false;
     let durableChanged = false;
+    let matchesChanged = this.isReplacingRows;
 
     if (updates.filters !== undefined && !deepEqual(this.filters, updates.filters)) {
       this.filters = updates.filters;
       hasChanges = true;
       queryShapeChanged = true;
+      matchesChanged = true;
     }
 
     if (updates.pagination) {
@@ -1090,6 +1100,7 @@ export abstract class BaseDataViewStore<Entity extends HasId> extends BaseStore 
       this.searchTerm = updates.searchTerm;
       hasChanges = true;
       queryShapeChanged = true;
+      matchesChanged = true;
     }
 
     if (queryShapeChanged) {
@@ -1103,7 +1114,7 @@ export abstract class BaseDataViewStore<Entity extends HasId> extends BaseStore 
     if (!hasChanges && !updates.forceRefresh) return;
 
     if (updates.refreshMode === "background") this.refreshInBackground();
-    else this.refreshQueryInBackground();
+    else this.refreshQueryInBackground(hasChanges && !matchesChanged ? "keep-rows" : "visible");
   };
 
   appendFilter = (filter: Filter) => {
@@ -1181,7 +1192,7 @@ export abstract class BaseDataViewStore<Entity extends HasId> extends BaseStore 
     }
 
     const reload = draft ? this.refreshQueryInBackground : this.refreshResolvedInBackground;
-    if (flushed && key === previousKey) void flushed.then(reload);
+    if (flushed && key === previousKey) void flushed.then(() => reload());
     else reload();
   };
 
@@ -1466,6 +1477,7 @@ export abstract class BaseDataViewStore<Entity extends HasId> extends BaseStore 
 
     runInAction(() => {
       if (mode === "visible") this.requestState = { status: "refreshing" };
+      if (mode === "keep-rows") this.requestState = { status: "refreshing", keepsRows: true };
     });
 
     const discardIfStale = (): boolean => {
@@ -1619,19 +1631,19 @@ export abstract class BaseDataViewStore<Entity extends HasId> extends BaseStore 
     await Promise.all(promises);
   };
 
-  async refreshQuery(): Promise<void> {
+  async refreshQuery(mode: DataViewRefreshMode = "visible"): Promise<void> {
     if (!this.isReady) return;
 
     try {
-      await this.executeRefresh("visible");
+      await this.executeRefresh(mode);
     } catch (error) {
       if (!notifyIfWorkspaceChanged(error)) this.toastError("Common.notifications.unexpectedError");
       throw error;
     }
   }
 
-  private refreshQueryInBackground = (): void => {
-    void this.refreshQuery().catch(() => undefined);
+  private refreshQueryInBackground = (mode?: DataViewRefreshMode): void => {
+    void this.refreshQuery(mode).catch(() => undefined);
   };
 
   reloadSavedView = (): Promise<void> => this.executeRefresh(this.isReady ? "visible" : "background", undefined, true);

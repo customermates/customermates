@@ -165,6 +165,7 @@ export function deriveThreadDisplay(
   counterpart: MessagingAttendee | null;
   displayName: string;
   displayNameSecondary: string | null;
+  recipientName: string;
   avatarUrl: string | undefined;
   isUnlinked: boolean;
 } {
@@ -197,6 +198,7 @@ export function deriveThreadDisplay(
       : hasName
         ? displayableIdentifier(thread.provider, counterpart.identifier)
         : counterpart.occupation?.trim() || counterpart.headline?.trim() || null;
+  const recipientName = (!isGroup && isEmailProvider(thread.provider) && displayNameSecondary) || displayName;
   const avatarUrl = isGroup || !counterpart ? undefined : (participantAvatar(counterpart) ?? undefined);
   const isUnlinked = !isSelfChat && threadHasUnlinkedAttendee(thread.participants);
 
@@ -206,6 +208,7 @@ export function deriveThreadDisplay(
     counterpart,
     displayName,
     displayNameSecondary,
+    recipientName,
     avatarUrl,
     isUnlinked,
   };

@@ -16,6 +16,7 @@ import { SelectAllCheckbox, SelectRowCheckbox } from "./selection-checkbox";
 export type PhoneRowLayout = {
   details: readonly string[];
   labelled?: readonly string[];
+  stacked?: boolean;
   status?: string;
 };
 
@@ -72,7 +73,7 @@ export const DataColumnPhoneRows = observer(function DataColumnPhoneRows<E exten
         )}
 
         <div className="min-w-0 flex-1 space-y-1">
-          <div className="flex items-start justify-between gap-3">
+          <div className={cn("flex items-start justify-between gap-3", rowActions?.(item) && "touch-input:pr-7")}>
             <div className="min-w-0 text-sm font-medium" data-phone-row-title="">
               {value(store.primaryColumnId)}
             </div>
@@ -89,7 +90,10 @@ export const DataColumnPhoneRows = observer(function DataColumnPhoneRows<E exten
               {details.map((uid) => (
                 <div
                   key={uid}
-                  className="flex max-w-full min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 has-data-empty-value:hidden has-data-[slot=chip-stack]:w-full"
+                  className={cn(
+                    "flex max-w-full min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 has-data-empty-value:hidden has-data-[slot=chip-stack]:w-full",
+                    layout.stacked && "w-full",
+                  )}
                 >
                   <dt className={layout.labelled?.includes(uid) ? "shrink-0" : "sr-only"}>{label(uid)}</dt>
 

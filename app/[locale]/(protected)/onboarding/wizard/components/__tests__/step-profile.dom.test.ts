@@ -60,4 +60,15 @@ describe("the profile step", () => {
     expect(reasonsOfInvalidControls(container)).toEqual([]);
     expect(sizes?.hasAttribute("aria-describedby")).toBe(false);
   });
+
+  it("keeps the cursor in the field for another source while the profile is saved", () => {
+    const store = new StepProfileStore({} as RootStore);
+    harness.rootStore = { stepProfileStore: store, appMode: "cloud" };
+    act(() => root.render(createElement(StepProfile, { email: "owner@example.com" })));
+    act(() => store.setDiscovery("other"));
+    act(() => store.setIsLoading(true));
+
+    const field = container.querySelector<HTMLInputElement>("#onboarding-source-detail");
+    expect([field?.disabled, field?.readOnly]).toEqual([false, true]);
+  });
 });

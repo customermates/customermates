@@ -25,7 +25,7 @@ const { Prisma } = await import("@/generated/prisma");
 const { runWithTenant, runWithoutTenant } = await import("@/core/decorators/tenant-context");
 const { runInTransaction } = await import("@/core/decorators/transaction-runner");
 const { recordAccessForActor } = await import("../record-access");
-const { recordReadPredicate } = await import("../record-query");
+const { recordReadPredicate } = await import("../record-read-predicate");
 const { createCrmPreset, presetId } = await import("../crm-preset");
 const { createTestRecordRepo } = await import("@/tests/helpers/record-repository");
 

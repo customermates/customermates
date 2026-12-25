@@ -18,7 +18,7 @@
       "licensing": "First-party files outside ee/ are source-available under the Sustainable Use License 1.0; files under ee/ use the Customermates Enterprise License 1.1 (see LICENSING.md in the repository).",
       "selfHosting": "https://customermates.com/en/docs/self-hosting",
       "serverCard": "https://customermates.com/.well-known/mcp/server-card.json",
-      "versionBasis": "Registry entry 1.1.2 follows entry 1.1.0 with the icon and the current description and licensing texts; the managed remote endpoint reports MCP Implementation.version from package.json and is updated independently."
+      "versionBasis": "Registry entry 1.1.3 follows entry 1.1.2 with the full list of requests answered without a sign-in; the managed remote endpoint reports MCP Implementation.version from package.json and is updated independently."
     }
   },
   "description": "CRM: Claude, ChatGPT or any MCP client works with records, inbox and company knowledge.",
@@ -48,6 +48,6 @@
     "url": "https://github.com/customermates/customermates"
   },
   "title": "Customermates",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "websiteUrl": "https://customermates.com/en/docs/mcp"
 }

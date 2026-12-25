@@ -301,7 +301,7 @@ describe("every sort option a surface offers is one its repository applies", () 
   });
 
   it("sorts configured fields with database pagination, locale ordering, and stable identity", () => {
-    const query = read("features/records/record-query.ts");
+    const query = read("features/records/record-query-base.ts");
     expect(query).toContain("query.sort.map");
     expect(query).toContain("fieldReadPredicate");
     expect(query).toContain("recordCollation(query.locale)");

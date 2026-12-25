@@ -19,7 +19,7 @@ vi.mock("next-intl", () => ({
   useTranslations: () => (key: string, values?: { count?: number; value?: string }) => {
     const translations: Record<string, string> = {
       "Common.actions.remove": "Remove",
-      "Common.ariaLabels.selectOption": "Select an option",
+      "Common.ariaLabels.selectOption": "Choose an option",
       "Common.filters.selectionLimit": `Select up to ${values?.count ?? 0}`,
       "Common.filters.unavailableValue": "Filter not available",
       "Common.inputs.addOption": `Add ${values?.value ?? ""}`,
@@ -158,6 +158,12 @@ function option(id: string, name: string) {
 function requiredElement<T extends Element>(element: T | null | undefined): T {
   if (!element) throw new Error("Expected element to exist");
   return element;
+}
+
+function requiredRoot() {
+  const root = roots.at(-1);
+  if (!root) throw new Error("Expected a mounted root");
+  return root;
 }
 
 function TestOption({ children }: { children?: string; textValue: string }) {
@@ -363,17 +369,69 @@ describe("FormAutocomplete command behavior", () => {
     expect(document.querySelector("[cmdk-input]")).toBeNull();
   });
 
-  it("keeps loading controls truly disabled even when disabled is explicitly false", async () => {
-    testContext.formIsLoading = true;
-    testContext.formIsReadOnly = true;
-    const container = mount(autocomplete({ disabled: false, readOnly: true }));
-    const trigger = requiredElement(container.querySelector<HTMLButtonElement>("#people"));
+  it("keeps the cursor in the search while a new option is saved", async () => {
+    let answer: (result: { ok: true; data: { id: string; name: string } }) => void = () => undefined;
+    const onCreate = () => new Promise<Parameters<typeof answer>[0]>((resolve) => (answer = resolve));
+    const container = mount(autocomplete({ items: [option("alpha", "Alpha")], onCreate, selectionMode: "multiple" }));
+    await click(requiredElement(container.querySelector("#people")));
+    await flush();
+    const input = requiredElement(document.querySelector<HTMLInputElement>("[cmdk-input]"));
+    await typeInto(input, "Zeta");
+    await press(input, "Enter");
 
-    expect(trigger.disabled).toBe(true);
-    expect(trigger.getAttribute("aria-readonly")).toBeNull();
-    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    expect(input.disabled).toBe(false);
+    expect(input.readOnly).toBe(true);
+    expect(document.activeElement).toBe(input);
+
+    await act(async () => {
+      answer({ ok: true, data: { id: "zeta", name: "Zeta" } });
+      await Promise.resolve();
+    });
+    await flush();
+    expect(input.readOnly).toBe(false);
+    expect(document.activeElement).toBe(input);
+  });
+
+  it("keeps the cursor on the field while the form is saved and read again, and opens nothing meanwhile", async () => {
+    const element = () => autocomplete({ label: "People" });
+    const container = mount(element());
+    const root = requiredRoot();
+    const trigger = requiredElement(container.querySelector<HTMLButtonElement>("#people"));
+    const enter = (state: { loading: boolean; readOnly: boolean }) => {
+      testContext.formIsLoading = state.loading;
+      testContext.formIsReadOnly = state.readOnly;
+      act(() => root.render(element()));
+    };
+    act(() => trigger.focus());
+
+    for (const state of [
+      { loading: true, readOnly: false },
+      { loading: false, readOnly: true },
+    ]) {
+      enter(state);
+      expect(container.querySelector("#people")).toBe(trigger);
+      expect(trigger.disabled).toBe(false);
+      expect(trigger.getAttribute("aria-disabled")).toBe("true");
+      expect(document.activeElement).toBe(trigger);
+      await click(trigger);
+      expect(document.querySelector("[cmdk-input]")).toBeNull();
+    }
+
+    enter({ loading: false, readOnly: false });
+    expect(trigger.hasAttribute("aria-disabled")).toBe(false);
     await click(trigger);
-    expect(document.querySelector("[cmdk-input]")).toBeNull();
+    expect(document.querySelector("[cmdk-input]")).not.toBeNull();
+  });
+
+  it("becomes plain text for good once the cursor has left a field that can no longer be changed", () => {
+    const container = mount(autocomplete({}));
+    const trigger = requiredElement(container.querySelector<HTMLButtonElement>("#people"));
+    act(() => trigger.focus());
+    testContext.formIsReadOnly = true;
+    act(() => requiredRoot().render(autocomplete({})));
+    act(() => trigger.blur());
+
+    expect(container.querySelector("#people")?.getAttribute("role")).toBe("group");
   });
 });
 
@@ -419,8 +477,9 @@ describe("Select editability transitions", () => {
           expect(document.querySelector('[role="listbox"]')).not.toBeNull();
           await rerender(true);
           expect(trigger.getAttribute("aria-expanded")).toBe("false");
-          expect(trigger.disabled).toBe(blockedState === "loading");
-          expect(trigger.getAttribute("aria-readonly")).toBe(blockedState === "readOnly" ? "true" : null);
+          expect(trigger.disabled).toBe(false);
+          expect(trigger.getAttribute("aria-readonly")).toBe("true");
+          expect(trigger.getAttribute("aria-disabled")).toBe(blockedState === "loading" ? "true" : null);
           expect(document.querySelector('[role="listbox"]')).toBeNull();
           await press(trigger, "ArrowDown");
           expect(document.querySelector('[role="listbox"]')).toBeNull();

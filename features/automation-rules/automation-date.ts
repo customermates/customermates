@@ -2,6 +2,7 @@ import { TZDate } from "@date-fns/tz";
 import { addDays, format } from "date-fns";
 
 import { DAY_MS } from "@/core/utils/date";
+import { addCalendarDays } from "@/features/record-calendar/calendar-date";
 
 const CANDIDATE_SLACK_DAYS = 2;
 
@@ -13,8 +14,7 @@ export function localDay(instant: Date, timeZone: string): string {
 }
 
 export function shiftDay(day: string, days: number): string {
-  const [year, month, date] = day.split("-").map(Number);
-  return new Date(Date.UTC(year, month - 1, date + days)).toISOString().slice(0, 10);
+  return addCalendarDays(day, days);
 }
 
 export function dayOf(value: DateValue, timeZone: string): string {

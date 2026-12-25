@@ -135,7 +135,7 @@
         "recordsDeletePermanent": "Questa azione è irreversibile.",
         "roleDelete": "Eliminare il ruolo selezionato",
         "roleSave": "Salvare il ruolo e il suo accesso ai record",
-        "routineDelete": "Spostare l’automazione pianificata selezionata e la sua cronologia nel Cestino, da cui puoi ripristinarla per 30 giorni",
+        "routineDelete": "Spostare l’automazione pianificata selezionata e la sua cronologia nel Cestino, dove puoi ripristinarla per 30 giorni",
         "routinePause": "Mettere in pausa l’automazione pianificata selezionata",
         "routineRun": "Eseguire ora l’automazione pianificata selezionata",
         "ruleDelete": "Eliminare definitivamente l’automazione selezionata e la sua cronologia delle esecuzioni",
@@ -892,7 +892,7 @@
       "failed": "Non riuscita",
       "queued": "In coda",
       "running": "In corso",
-      "succeeded": "Completata",
+      "succeeded": "Riuscita",
       "timedOut": "Tempo scaduto"
     },
     "title": "Ultime esecuzioni degli agenti",
@@ -1158,10 +1158,12 @@
       "webhookNotSubscribed": "Nel webhook non è selezionato l’evento delle automazioni."
     },
     "disabledReason": {
+      "adminPaused": "Disattivata da un amministratore. Solo il proprietario può riattivarla.",
       "disabledByUser": "Disattivata.",
       "ownerInactive": "Disattivata perché il proprietario non è più un membro attivo.",
       "ownerMissing": "Disattivata perché non ha un proprietario.",
-      "planPaused": "Disattivata perché il piano consente meno automazioni attive. Si riattiva quando il piano lo permette."
+      "planPaused": "Disattivata perché il piano consente meno automazioni attive. Si riattiva quando il piano lo permette.",
+      "repeatedFailures": "Disattivata perché le sue ultime esecuzioni sono tutte non riuscite. Guarda le esecuzioni, correggi la causa e riattivala."
     },
     "effect": {
       "agent": "Chiedi a un agente",
@@ -1180,7 +1182,6 @@
       "title": "Esecuzioni di «{name}»"
     },
     "lastRun": "Ultima esecuzione {time}",
-    "neverRun": "Non ancora eseguita",
     "new": "Nuova automazione",
     "notificationKind": {
       "dueToday": "In scadenza oggi",
@@ -1217,7 +1218,7 @@
     },
     "remindBefore": "Ricordami {field}",
     "status": {
-      "applied": "Completata",
+      "applied": "Riuscita",
       "failed": "Non riuscita",
       "queued": "In coda",
       "running": "In corso",
@@ -1298,10 +1299,9 @@
       "when": "Quando"
     },
     "canvas": {
-      "addHere": "Aggiungi un passaggio qui",
+      "addAfter": "Aggiungi un passaggio dopo «{step}»",
       "addStep": "Aggiungi passaggio",
       "agentPlaceholder": "Scrivi cosa deve fare l’agente",
-      "agentStep": "Chiedi all’agente",
       "chooseEvents": "Scegli gli eventi che la avviano",
       "closeStep": "Chiudi passaggio",
       "copyName": "{name} (copia)",
@@ -1385,6 +1385,13 @@
         "title": "Imposta un campo"
       },
       "title": "Aggiungi un passaggio"
+    },
+    "pausedReason": {
+      "adminPaused": "Messa in pausa da un amministratore",
+      "ownerInactive": "Proprietario non più attivo",
+      "ownerMissing": "Nessun proprietario",
+      "planPaused": "Il piano ne consente meno",
+      "repeatedFailures": "Ultime esecuzioni non riuscite"
     },
     "preview": {
       "alreadyFired": "{count, plural, one {# record è già stato elaborato} other {# record sono già stati elaborati}}",
@@ -1696,6 +1703,7 @@
     "checking": "Verifica del pagamento",
     "contactSupport": "Contatta l’assistenza",
     "description": "Lemon Squeezy sta confermando il pagamento di questo spazio di lavoro. Questa pagina prosegue da sola appena arriva.",
+    "descriptionStripe": "Stripe sta confermando il pagamento di questo spazio di lavoro. Questa pagina prosegue da sola appena arriva.",
     "overdue": "Pagamento non ancora ricevuto?",
     "supportEmailSubject": "Pagamento non ricevuto",
     "title": "Pagamento in elaborazione"
@@ -1842,7 +1850,7 @@
       "loadMore": "Carica altro",
       "moreActions": "Altre azioni",
       "open": "Apri",
-      "openApp": "Apri l’applicazione",
+      "openApp": "Apri l’app",
       "openInNewTab": "Apri in una nuova scheda",
       "refresh": "Aggiorna",
       "remove": "Rimuovi",
@@ -1860,6 +1868,7 @@
       "hidePassword": "Nascondi password",
       "selectOption": "Seleziona un’opzione",
       "showPassword": "Mostra password",
+      "suggestions": "Suggerimenti",
       "switchToBoardViewDisabled": "Questa lista non ha alcun campo per cui raggruppare",
       "switchToCalendarViewDisabled": "Questa lista non ha alcun campo data per un calendario",
       "themeSwitcher": "Selettore del tema",
@@ -2163,7 +2172,7 @@
       "routineAdminRequired": "Solo un amministratore dello spazio di lavoro può mettere in pausa o eliminare le automazioni pianificate.",
       "routineAiWorkPaused": "Customermates ha messo in pausa il lavoro dell’IA. Gli amministratori dello spazio di lavoro non possono farlo riprendere. Riprova quando Customermates lo avrà ripreso.",
       "routineDeleteHasRunningRun": "Attendi il completamento dell’esecuzione attiva prima di eliminare questa automazione.",
-      "routineEditNotOwner": "Solo il proprietario può modificare la configurazione o l’attivazione di questa automazione.",
+      "routineEditNotOwner": "Solo il proprietario di un’automazione può modificarla o attivarla.",
       "routineLimitReached": "Il tuo piano include {limit} automazioni pianificate per utente. Passa a un piano con un limite più alto.",
       "routineNotFound": "ID dell’automazione non trovato o non accessibile.",
       "routineOwnerIneligible": "Il proprietario dell’automazione deve essere un membro attivo di questo spazio di lavoro.",
@@ -2628,6 +2637,7 @@
     "sidebar": {
       "description": "Mostra la barra laterale per dispositivi mobili.",
       "resize": "Ridimensiona la barra laterale. Trascina o usa i tasti freccia; fai doppio clic o premi Invio per reimpostarla.",
+      "skip": "Vai al contenuto",
       "title": "Barra laterale",
       "toggle": "Mostra o nascondi la barra laterale"
     },
@@ -2653,7 +2663,7 @@
         "displayName": "Nome visualizzato",
         "email": "E-mail",
         "emailAddress": "Indirizzo e-mail",
-        "enabled": "Attivato",
+        "enabled": "Attiva",
         "entity": "Record",
         "event": "Evento",
         "events": "Eventi",
@@ -2706,7 +2716,9 @@
       "paginationRange": "{from}-{to} di {total}",
       "previousPage": "Pagina precedente",
       "rowsPerPage": "Righe per pagina",
-      "search": "Cerca…"
+      "search": "Cerca…",
+      "sortedAscending": "Ordinato per {column}, crescente",
+      "sortedDescending": "Ordinato per {column}, decrescente"
     },
     "themes": {
       "dark": "Scuro",
@@ -2888,6 +2900,7 @@
   "ConnectedApps": {
     "disconnectAccountDescription": "{name} perde subito l’accesso a tutto il tuo account, in ogni spazio di lavoro. Per usarla di nuovo, collegala ancora e approva l’accesso.",
     "disconnectDescription": "{name} perde subito l’accesso a questo spazio di lavoro. Per usarla di nuovo, collegala ancora e approva l’accesso.",
+    "disconnectNamed": "Scollega {name}",
     "disconnectTitle": "Scollegare questa app?",
     "empty": "Nessuna app di IA è ancora collegata. Collega Claude, ChatGPT o un’altra app di IA per lavorare da lì con questo spazio di lavoro.",
     "toastDisconnected": "App scollegata"
@@ -3347,6 +3360,7 @@
     "rowActions": "Azioni riga",
     "selectAllRows": "Seleziona tutte le righe",
     "selectGroup": "Seleziona il gruppo {group}",
+    "selectNamed": "Seleziona {name}",
     "selectRow": "Seleziona la riga {id}",
     "share": {
       "descriptionDashboard": "Il team vede gli stessi widget e lo stesso layout. Ogni numero è calcolato con il proprio accesso, quindi nessuno vede record che il suo ruolo nasconde.",
@@ -3399,6 +3413,12 @@
       "workspace": "Tutto lo spazio di lavoro",
       "workspaceDescription": "Tutti i membri la vedono accanto alle proprie viste."
     },
+    "sortCancelled": "Spostamento di {name} annullato.",
+    "sortDropped": "Elemento posizionato: {name}.",
+    "sortInstructions": "Premi Spazio o Invio per selezionare un elemento. Usa le frecce per spostarlo, Spazio o Invio per rilasciarlo ed Esc per annullare.",
+    "sortMoved": "{name} è ora al posto {place} di {total}.",
+    "sortMovedInGroup": "{name}: {group}, posto {place} di {total}.",
+    "sortPickedUp": "Elemento selezionato: {name}.",
     "summaries": "Riepiloghi",
     "views": {
       "activityCount": "{count, plural, one {# attività} other {# attività}}",
@@ -3490,7 +3510,7 @@
     "appCalendar": "Calendario",
     "appCompany": "Azienda",
     "appDashboard": "Dashboard",
-    "appGuide": "Guida all’applicazione",
+    "appGuide": "Guida all’app",
     "appInbox": "Posta in arrivo",
     "appOnboarding": "Procedura di configurazione",
     "appProfile": "Profilo",
@@ -3621,17 +3641,12 @@
     "configureField": "Modifica campo {field}",
     "donePersonalizing": "Fine",
     "editInConfigure": "Modifica in Modello dati",
-    "fieldCancelled": "Spostamento di {field} annullato.",
-    "fieldDropped": "Campo {field} posizionato.",
-    "fieldMoved": "Campo {field} spostato su {target}.",
-    "fieldPickedUp": "Campo {field} selezionato.",
     "hideField": "Nascondi {field} dai dettagli",
     "overview": "Panoramica",
     "panelSwitcher": "Pannelli di dettaglio",
     "personalize": "Personalizza",
     "pinField": "Fissa {field} nella panoramica",
     "pinMore": "Fissa o togli campi",
-    "reorderInstructions": "Premi Spazio o Invio per selezionare un campo. Usa le frecce per spostarlo, Spazio o Invio per rilasciarlo ed Esc per annullare.",
     "showField": "Mostra {field} nei dettagli",
     "unpinField": "Togli {field} dalla panoramica"
   },
@@ -3657,13 +3672,13 @@
     "invalidInviteLink": "Il link di invito che hai usato non è valido o potrebbe essere stato alterato. Chiedi un nuovo link di invito a un amministratore dello spazio di lavoro per proseguire con la registrazione.",
     "invalidOnboardingIntent": "Questo link di configurazione non è valido. Torna alla configurazione o riapri il link di invito originale.",
     "inviteLinkExpired": "Il link di invito che hai provato a usare è scaduto e non può più essere utilizzato. Chiedi un nuovo link di invito a un amministratore dello spazio di lavoro per completare la configurazione del tuo account.",
-    "newVersion": "È disponibile una nuova versione di Customermates. Ricarica la pagina, quindi riprova.",
+    "newVersion": "Non è stato possibile caricare una parte della pagina. Forse la connessione si è interrotta, oppure c’è una nuova versione di Customermates. Ricarica la pagina.",
     "onboardingSessionExpired": "Questa sessione di configurazione è scaduta. Riapri il link di invito originale o scegli di nuovo come iniziare.",
     "reload": "Ricarica",
     "retry": "Riprova",
-    "subtitle": "Ops! Si è verificato un errore",
-    "title": "Che imbarazzo",
-    "transportInterrupted": "La connessione è stata interrotta. La modifica potrebbe essere già stata applicata. Controlla lo stato attuale prima di riprovare.",
+    "subtitle": "Non è stato possibile aprire la pagina.",
+    "title": "Si è verificato un errore",
+    "transportInterrupted": "La connessione è stata interrotta. Se avevi appena modificato o inviato qualcosa, controlla che sia andato a buon fine prima di riprovare.",
     "unexpectedError": "Si è verificato un errore imprevisto. Riprova."
   },
   "FAQSection": {
@@ -3827,6 +3842,9 @@
     "draftReview": {
       "attachments": "{count, plural, one {# allegato} other {# allegati}}",
       "discard": "Elimina bozza",
+      "discardConfirmDescription": "La bozza per {name} viene eliminata definitivamente. Questa azione è irreversibile.",
+      "discardConfirmTitle": "Eliminare questa bozza?",
+      "discarded": "Bozza eliminata",
       "doneBody": "Inviate: {sent}. Tenute per dopo: {kept}.",
       "doneTitle": "Tutte le bozze riviste",
       "draftBadge": "Bozza",
@@ -4305,6 +4323,7 @@
   "NotFoundPage": {
     "body": "Questa pagina non esiste o è stata spostata.",
     "ctaLabel": "Torna alla home",
+    "dashboardLabel": "Apri la dashboard",
     "documentTitle": "Pagina non trovata | Customermates",
     "title": "Pagina non trovata"
   },
@@ -4350,6 +4369,7 @@
     },
     "markAllRead": "Segna tutte come lette",
     "markRead": "Segna come letta",
+    "markReadNamed": "Segna «{title}» come letta",
     "pageFilters": {
       "all": "Tutte",
       "dueToday": "In scadenza",
@@ -4361,7 +4381,6 @@
     "preferences": {
       "description": "La pagina Notifiche mostra sempre tutto. Scegli qui con quale frequenza ogni tipo di questo spazio di lavoro ti arriva anche via e-mail.",
       "emailNotConfigured": "Su questo server l’invio di e-mail non è configurato, quindi le notifiche ti arrivano solo nella pagina Notifiche. Chi gestisce il server può configurare l’invio di e-mail.",
-      "kind": "Tipo",
       "kindOffNotice": "Le e-mail «{kind}» sono disattivate.",
       "modeLabel": "E-mail per {kind}",
       "pause": "Metti in pausa le e-mail di questo spazio di lavoro fino al",
@@ -5025,6 +5044,7 @@
     "eventMovedQuiet": "I partecipanti non sono stati avvisati.",
     "filterCount": "{count, plural, one {# filtro} other {# filtri}}",
     "filters": "Filtri",
+    "filtersLoadFailed": "Impossibile caricare i filtri di questo elenco.",
     "includePersonal": "Includi gli eventi collegati selezionati (potrebbe creare duplicati).",
     "list": "Lista",
     "modes": {
@@ -5045,7 +5065,6 @@
     "next": "Periodo successivo",
     "noEndDate": "Data singola",
     "noSources": "Scegli le date dalle tue liste per creare il calendario.",
-    "openList": "Apri nella lista",
     "openProvider": "Apri calendario collegato",
     "personalCalendars": "I miei calendari collegati",
     "previous": "Periodo precedente",
@@ -5055,6 +5074,8 @@
     "readOnlyEvent": "Questo evento proviene da un calendario collegato. Modificalo nel calendario originale.",
     "readOnlySeries": "Questo evento ricorrente è stato sincronizzato come serie senza le singole occorrenze, quindi si può modificare solo in Google Calendar o Outlook.",
     "removeSource": "Rimuovi fonte",
+    "revokeConfirmDescription": "Le app di calendario che usano l’indirizzo creato il {date} non ricevono più aggiornamenti. Per abbonarsi di nuovo, ognuna ha bisogno di un nuovo URL di abbonamento.",
+    "revokeConfirmTitle": "Revocare questo abbonamento?",
     "revokeSubscription": "Revoca abbonamento",
     "snapshot": "Scarica un’istantanea",
     "snapshotDescription": "Scarica il periodo visualizzato e le fonti attive. Il file non si aggiorna automaticamente.",
@@ -5067,12 +5088,15 @@
     "subscription": "Abbonati agli aggiornamenti",
     "subscriptionCreated": "Creato il {date}",
     "subscriptionDescription": "Crea un URL privato per fonti e filtri attivi. Include gli ultimi 30 giorni e i prossimi 335. L’app decide la frequenza di aggiornamento. Le modifiche successive richiedono un nuovo URL.",
+    "subscriptionRevoked": "Abbonamento revocato",
+    "subscriptionsLoadFailed": "Impossibile caricare i tuoi abbonamenti.",
     "syncDescription": "Usa il calendario in Apple Calendario, Outlook, Google Calendar o un’altra app. Gli aggiornamenti vanno da Customermates all’app; modifica i record in Customermates.",
     "timeZone": "Fuso orario",
     "title": "Calendario",
     "truncated": "Alcuni eventi superano il limite. Riduci il periodo o filtra una fonte. Le esportazioni richiedono risultati completi.",
     "unavailableSource": "Fonte non disponibile",
-    "undoMove": "Annulla"
+    "undoMove": "Annulla",
+    "zoneNote": "Fuso orario: {zone}"
   },
   "PlanPause": {
     "banner": "{count, plural, one {# persona è in pausa} other {# persone sono in pausa}}. Scegli {plan} per farle tornare.",
@@ -5178,7 +5202,6 @@
   },
   "PublicForm": {
     "afterSubmit": {
-      "add": "Aggiungi un’automazione",
       "createRecord": "Crea un record in {list}",
       "noRules": "Nessuna automazione reagisce ancora a questo modulo.",
       "notify": "Avvisa {who}",
@@ -5641,6 +5664,14 @@
       "oneToOne": "Uno a uno"
     },
     "changeBlocked": "Questa modifica non può ancora essere applicata",
+    "changedValue": {
+      "current": "Valore attuale",
+      "description": "Il record contiene ora un valore diverso rispetto a quando hai aperto questo campo. Scegli quale mantenere.",
+      "keepMine": "Mantieni il mio valore",
+      "mine": "Il tuo valore",
+      "takeCurrent": "Usa il valore attuale",
+      "title": "Il campo {field} è cambiato nel frattempo"
+    },
     "channelsHelp": "Numeri di telefono, indirizzi e-mail e profili social che associano i messaggi a questo record. Un numero di telefono associa anche le conversazioni WhatsApp dello stesso numero. Ogni recapito può essere collegato a più record.",
     "chooseOption": "Scegli una delle opzioni del campo.",
     "clickAction": "Al clic",
@@ -5975,7 +6006,7 @@
     "onSourceDelete": "Quando questo record viene eliminato",
     "onTargetDelete": "Quando il record collegato viene eliminato",
     "openDetails": "Apri dettagli",
-    "openList": "Apri lista",
+    "openList": "Apri nella lista",
     "openPage": "Apri pagina",
     "openRecord": "Apri {name}",
     "operation": "Calcolo",
@@ -6222,6 +6253,7 @@
     },
     "relatedAny": "Almeno un record collegato accessibile corrisponde",
     "relatedNone": "Nessun record collegato accessibile corrisponde",
+    "schemaLoadFailed": "Impossibile caricare gli elenchi e i campi.",
     "search": "Cerca record",
     "signedChart": "I valori negativi sono mostrati in un elenco. Scegli un grafico a barre per rappresentarli.",
     "source": "Record da",
@@ -6331,7 +6363,6 @@
       },
       "title": "Ancora nessuna esecuzione"
     },
-    "never": "Mai",
     "owner": "Proprietario",
     "ownerOnlyEdit": "Questa automazione è di sola lettura per te. Viene eseguita solo con l’identità di {owner}, che può modificarla o metterla in pausa. Gli amministratori dello spazio di lavoro possono solo metterla in pausa o eliminarla.",
     "ownerPermissionReadOnly": "Il tuo ruolo ti consente di visualizzare questa automazione e le sue esecuzioni, ma non di modificarla o testarla.",
@@ -6684,6 +6715,16 @@
       "title": "Passa a {plan} in Lemon Squeezy",
       "where": "Il piano si cambia sulla pagina di fatturazione di Lemon Squeezy. Si apre con l’accesso già effettuato, a prescindere da quale indirizzo e-mail abbia pagato. Lì servono tre passaggi."
     },
+    "changeStripe": {
+      "billingNote": "I pulsanti «Passa a» e «Scendi a» mostrano i passaggi e aprono la pagina di fatturazione di Stripe per questo abbonamento, dove cambi il piano. «{billing}» apre la stessa pagina per gestire carta, fatture e disdetta. Ogni amministratore di questa area di lavoro può usare entrambi, a prescindere da quale indirizzo e-mail abbia pagato.",
+      "charge": "Stripe applica la modifica subito. Per un piano superiore addebita la differenza per il resto del periodo di fatturazione sul metodo di pagamento registrato; per un piano inferiore la scala dalle prossime fatture. Fatturazione mostra il nuovo piano quando torni.",
+      "open": "Apri Stripe",
+      "stepConfirm": "Prosegui, controlla l’importo e conferma la modifica.",
+      "stepPlan": "Accanto al piano attuale scegli di aggiornare l’abbonamento.",
+      "stepSelect": "Seleziona {plan}. La quantità segue il numero di membri attivi e resta invariata.",
+      "title": "Passa a {plan} in Stripe",
+      "where": "Il piano si cambia sulla pagina di fatturazione di Stripe. Si apre con l’accesso già effettuato, a prescindere da quale indirizzo e-mail abbia pagato. Lì servono tre passaggi."
+    },
     "currentPeriodEnd": "Il periodo attuale termina il",
     "currentPlan": "Piano attuale",
     "fieldHelp": {
@@ -6701,6 +6742,7 @@
     },
     "fileStorage": "Spazio per i file",
     "fileStorageUsage": "{used} di {limit}",
+    "manageBilling": "Gestisci fatturazione",
     "managedExternallyNote": "Questa area di lavoro usa un piano Enterprise con pagamento tramite fattura. Contatta il tuo account manager per apportare modifiche.",
     "manageWithLemonSqueezy": "Gestisci con Lemon Squeezy",
     "picker": {
@@ -7124,7 +7166,15 @@
   },
   "UserSettingsForm": {
     "displayLanguageHint": "Definisce la lingua dell’interfaccia: etichette, pulsanti e così via.",
-    "formattingLocaleHint": "Definisce il formato di numeri, date e valute."
+    "formattingLocaleHint": "Definisce il formato di numeri, date e valute.",
+    "preferences": {
+      "description": "Lingua, formati e tema, solo per te.",
+      "title": "Preferenze"
+    },
+    "profile": {
+      "description": "Il tuo nome e la tua foto, come li vede il tuo team.",
+      "title": "Profilo"
+    }
   },
   "Validation": {
     "numberNotAbove": "Inserisci un numero maggiore di {min, number}.",
@@ -7183,7 +7233,8 @@
     "bodyTemplateDescription": "Modello JSON facoltativo per il corpo della richiesta, per destinatari che si aspettano una forma fissa. Lascialo vuoto per inviare la busta evento standard.",
     "currentUser": "Tu",
     "disabled": "Disattivato",
-    "enabled": "Attivato",
+    "enabled": "Attivo",
+    "eventsLoadFailed": "Impossibile caricare gli eventi.",
     "headersDescription": "Intestazioni facoltative inviate a ogni consegna, una per riga come Nome: valore. Usale per destinatari che richiedono la propria autenticazione. Content-Type e l’intestazione della firma non possono essere sovrascritti.",
     "newTitle": "Nuovo webhook",
     "ownerHelp": "Ogni webhook ha un proprietario, all’inizio il membro che lo ha creato. Ogni consegna segue l’accesso attuale del proprietario, e il webhook va in pausa quando il proprietario lascia lo spazio di lavoro o perde l’accesso.",
@@ -7471,7 +7522,6 @@
     "create": "Crea spazio di lavoro",
     "createDescription": "Un nuovo spazio di lavoro parte vuoto, con record, base di conoscenza, membri e connessioni propri.",
     "current": "Attuale",
-    "dangerZone": "Zona pericolosa",
     "delete": "Elimina spazio di lavoro",
     "deleteBlocked": {
       "billingActive": "Questo spazio di lavoro ha ancora un abbonamento che può essere addebitato o ripreso. Annullalo e attendi che termini, oppure contatta l’assistenza.",
@@ -7490,6 +7540,7 @@
       "subtitle": "Ogni spazio di lavoro ha il proprio piano",
       "title": "Scegli un piano per {name}"
     },
+    "generalDescription": "Il nome e l'indirizzo che vede il tuo team.",
     "leave": "Esci dallo spazio di lavoro",
     "leaveConfirmDescription": "Perdi l’accesso ai suoi record, alla base di conoscenza e alle connessioni, e le tue chiavi API e connessioni MCP associate smettono di funzionare. Per tornare, puoi chiedere di nuovo di unirti con un link di invito e un amministratore dovrà approvare la tua richiesta.",
     "leaveConfirmTitle": "Uscire da {name}?",
@@ -7497,6 +7548,10 @@
     "leaveInactiveConfirmDescription": "Il tuo accesso a questo spazio di lavoro è disattivato e un amministratore di questo spazio di lavoro può riattivarlo. Uscire è definitivo: una riattivazione successiva non ti fa tornare. Le tue chiavi API e connessioni MCP associate vengono rimosse. Per tornare, puoi chiedere di nuovo di unirti con un link di invito e un amministratore dovrà approvare la tua richiesta.",
     "leaveNamed": "Esci da {name}",
     "leaveNoAdminConfirmDescription": "L’abbonamento di questo spazio di lavoro è terminato e l’accesso di tutti i membri è stato disattivato. Solo il nostro team di assistenza può ripristinarlo. Uscire è definitivo: un accesso ripristinato non ti fa tornare. Le tue chiavi API e connessioni MCP associate vengono rimosse. Per tornare servono un link di invito e un amministratore che approvi la tua richiesta, e al momento questo spazio di lavoro non ha amministratori attivi.",
+    "leaveOrDelete": {
+      "description": "Esci da questo spazio di lavoro oppure eliminalo per tutti.",
+      "title": "Esci o elimina"
+    },
     "leavePausedConfirmDescription": "Il tuo accesso è solo in pausa e torna appena questo spazio di lavoro sceglie un piano a pagamento. Uscire è definitivo: un passaggio successivo a un piano a pagamento non ti fa tornare. Le tue chiavi API e connessioni MCP associate vengono rimosse. Per tornare, puoi chiedere di nuovo di unirti con un link di invito e un amministratore dovrà approvare la tua richiesta.",
     "leaveShort": "Esci",
     "listDescription": "Tutti gli spazi di lavoro di cui fai parte. Ognuno ha record, membri, chiavi API e connessioni propri.",

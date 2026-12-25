@@ -1,30 +1,34 @@
 import type { RecordMeasure, RecordMeasureDateInterval } from "@/features/records/record-measure.schema";
 
 import { RECORD_MEASURE_MAX_GROUP_LIMIT } from "@/features/records/record-measure.schema";
+import {
+  addCalendarDays,
+  addCalendarMonths,
+  calendarDateOf,
+  calendarDateParts,
+  startOfCalendarMonth,
+  startOfCalendarQuarter,
+  startOfCalendarWeek,
+  utcTime,
+} from "@/features/record-calendar/calendar-date";
 import { zonedDate } from "@/features/record-calendar/zoned-time";
 import { DAY_MS } from "@/core/utils/date";
 
 export const RANKED_TABLE_ROW_LIMIT = 10;
 
 export function shiftBucketStart(start: string, interval: RecordMeasureDateInterval, steps = 1): string {
-  const [year, month, day] = start.split("-").map(Number);
-  const date = new Date(Date.UTC(year, month - 1, day));
-  if (interval === "day") date.setUTCDate(date.getUTCDate() + steps);
-  else if (interval === "week") date.setUTCDate(date.getUTCDate() + 7 * steps);
-  else if (interval === "month") date.setUTCMonth(date.getUTCMonth() + steps);
-  else if (interval === "quarter") date.setUTCMonth(date.getUTCMonth() + 3 * steps);
-  else date.setUTCFullYear(date.getUTCFullYear() + steps);
-  return date.toISOString().slice(0, 10);
+  if (interval === "day") return addCalendarDays(start, steps);
+  if (interval === "week") return addCalendarDays(start, 7 * steps);
+  if (interval === "month") return addCalendarMonths(start, steps);
+  return addCalendarMonths(start, (interval === "quarter" ? 3 : 12) * steps);
 }
 
 export function bucketStartOf(date: string, interval: RecordMeasureDateInterval): string {
-  const [year, month, day] = date.slice(0, 10).split("-").map(Number);
-  const start = new Date(Date.UTC(year, month - 1, day));
-  if (interval === "week") start.setUTCDate(day - ((start.getUTCDay() + 6) % 7));
-  else if (interval === "month") start.setUTCDate(1);
-  else if (interval === "quarter") start.setUTCMonth(Math.floor((month - 1) / 3) * 3, 1);
-  else if (interval === "year") start.setUTCMonth(0, 1);
-  return start.toISOString().slice(0, 10);
+  const day = date.slice(0, 10);
+  if (interval === "week") return startOfCalendarWeek(day);
+  if (interval === "month") return startOfCalendarMonth(day);
+  if (interval === "quarter") return startOfCalendarQuarter(day);
+  return interval === "year" ? calendarDateOf(calendarDateParts(day).year, 1, 1) : day;
 }
 
 type TimeSeriesWindow = { first: string; last: string };
@@ -94,7 +98,7 @@ export function isoWeek(start: string): { week: number; year: number } {
   const thursday = new Date(date);
   thursday.setUTCDate(date.getUTCDate() + 3 - ((date.getUTCDay() + 6) % 7));
   const year = thursday.getUTCFullYear();
-  return { week: Math.floor((thursday.getTime() - Date.UTC(year, 0, 1)) / DAY_MS / 7) + 1, year };
+  return { week: Math.floor((thursday.getTime() - utcTime(year, 1, 1)) / DAY_MS / 7) + 1, year };
 }
 
 export function closedLostOptionIds(options: Array<{ id: string; probability?: string | null }>): Set<string> {

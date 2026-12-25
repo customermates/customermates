@@ -27,7 +27,8 @@ vi.mock("@/core/stores/root-store.provider", () => ({
 }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   useHydratedIntlStore: () => ({
-    formatTime: (date: Date | undefined) => (date ? date.toISOString().slice(11, 16) : ""),
+    formatTime: (date: Date, options?: { timeZone?: string }) =>
+      new Intl.DateTimeFormat("en-GB", { timeStyle: "short", ...options }).format(date),
     formatDayMonth: (date: Date | undefined) => (date ? `day ${date.toISOString().slice(5, 10)}` : ""),
   }),
 }));
@@ -96,6 +97,8 @@ vi.mock("@/components/ui/dropdown-menu", () => ({
   DropdownMenuSeparator: () => createElement("hr"),
 }));
 
+import { browserTimeZone } from "@/core/utils/time-zone";
+
 import { BookingPanel } from "../booking/booking-panel";
 
 import { bookingLink, READY_SETUP } from "./booking-fixtures";
@@ -116,9 +119,9 @@ let container: HTMLElement;
 let root: Root;
 const onClose = vi.fn();
 
-async function renderPanel(state: BookingPanelState) {
+async function renderPanel(state: BookingPanelState, timeZone = browserTimeZone()) {
   await act(async () => {
-    root.render(createElement(BookingPanel, { state, onClose }));
+    root.render(createElement(BookingPanel, { state, timeZone, onClose }));
     await Promise.resolve();
   });
 }
@@ -388,6 +391,24 @@ describe("BookingPanel", () => {
     expect(section?.querySelector('[data-booking-upcoming-item="other"]')?.textContent).not.toContain("Ana Host");
     expect(first?.querySelector("[data-booking-host-reschedule]")?.textContent).toBe("Booking.hostActions.reschedule");
     expect(first?.querySelector("[data-booking-host-cancel]")?.getAttribute("data-variant")).toBe("destructive");
+  });
+
+  it("shows the days and times of the next bookings in the zone of the calendar", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-20T12:00:00.000Z"));
+    const state: BookingPanelState = {
+      status: "ready",
+      links: [MINE],
+      setup: READY_SETUP,
+      upcoming: [upcomingBooking("b1", MINE.id, "2026-11-20T23:30:00.000Z", "Visitor 1")],
+    };
+    const day = () => container.querySelector("[data-booking-upcoming-day]")?.textContent;
+
+    await renderPanel(state, "Asia/Tokyo");
+    expect(day()).toMatch(/^Booking\.tomorrow.*08:30 – 09:00/u);
+
+    await renderPanel(state, "America/New_York");
+    expect(day()).toMatch(/^Booking\.today.*18:30 – 19:00/u);
   });
 
   it("shows the empty state with a create button when there are no pages", async () => {

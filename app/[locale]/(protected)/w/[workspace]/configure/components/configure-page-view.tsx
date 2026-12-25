@@ -296,7 +296,7 @@ const ConfigurePageViewContent = observer(function ConfigurePageView({
 
       {selected ? (
         <section aria-label={selected.pluralLabel} className="relative flex min-h-0 min-w-0 flex-1 flex-col">
-          <div className="min-h-0 flex-1 overflow-y-auto pb-[calc(1.5rem+var(--unsaved-changes-bar-space,var(--safe-bottom)))]">
+          <div className="min-h-0 flex-1 scroll-pb-[var(--unsaved-changes-bar-space,0px)] overflow-y-auto pb-[calc(1.5rem+var(--unsaved-changes-bar-space,var(--safe-bottom)))]">
             <ConfigureListPane
               canManage={canManage}
               general={general}

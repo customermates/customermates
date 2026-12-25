@@ -20,7 +20,7 @@ vi.mock("next-intl", () => ({
   useLocale: () => harness.locale,
 }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => harness.rootStore }));
-vi.mock("@/app/[locale]/(public)/book/[token]/actions", () => ({
+vi.mock("@/app/[locale]/(visitor)/book/[token]/actions", () => ({
   readPublicBookingSlotsAction: harness.readSlots,
   submitPublicBookingAction: harness.submit,
 }));
@@ -54,7 +54,7 @@ vi.mock("@/core/errors/report-application-error", () => ({
 }));
 
 import { BookingPreview } from "../booking/booking-preview";
-import { PublicBookingView } from "@/app/[locale]/(public)/book/[token]/public-booking-view";
+import { PublicBookingView } from "@/app/[locale]/(visitor)/book/[token]/public-booking-view";
 import { NavigationGuardController } from "@/core/stores/navigation-guard.controller";
 import { DEFAULT_WORKING_HOURS } from "@/ee/calendar/working-hours";
 

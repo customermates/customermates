@@ -1847,7 +1847,7 @@
       "acceptanceChecks": {
         "stage_field": "Cada oportunidad tiene una etapa.",
         "board_view": "El pipeline se abre como tablero por etapa, con totales.",
-        "how_we_use_page": "La base de conocimiento explica cómo usa el equipo el CRM."
+        "how_we_use_page": "La base de conocimientos explica cómo usa el equipo el CRM."
       },
       "page": {
         "metaTitle": "CRM a medida: alternativa a Excel y a las hojas de cálculo",

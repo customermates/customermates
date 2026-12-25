@@ -892,7 +892,7 @@
       "failed": "Mislukt",
       "queued": "In de wachtrij",
       "running": "Bezig",
-      "succeeded": "Afgerond",
+      "succeeded": "Geslaagd",
       "timedOut": "Time-out"
     },
     "title": "Recente agentuitvoeringen",
@@ -1158,10 +1158,12 @@
       "webhookNotSubscribed": "De webhook heeft de gebeurtenis voor automatiseringen niet geselecteerd."
     },
     "disabledReason": {
+      "adminPaused": "Uitgeschakeld door een beheerder. Alleen de eigenaar kan de automatisering weer inschakelen.",
       "disabledByUser": "Uitgeschakeld.",
       "ownerInactive": "Uitgeschakeld omdat de eigenaar geen actief lid meer is.",
       "ownerMissing": "Uitgeschakeld omdat de automatisering geen eigenaar heeft.",
-      "planPaused": "Uitgeschakeld omdat het abonnement minder actieve automatiseringen toestaat. De automatisering wordt weer ingeschakeld zodra het abonnement dat toelaat."
+      "planPaused": "Uitgeschakeld omdat het abonnement minder actieve automatiseringen toestaat. De automatisering wordt weer ingeschakeld zodra het abonnement dat toelaat.",
+      "repeatedFailures": "Uitgeschakeld omdat de laatste uitvoeringen allemaal zijn mislukt. Bekijk de uitvoeringen, verhelp de oorzaak en schakel de automatisering weer in."
     },
     "effect": {
       "agent": "Een agent vragen",
@@ -1180,7 +1182,6 @@
       "title": "Uitvoeringen van “{name}”"
     },
     "lastRun": "Laatst uitgevoerd {time}",
-    "neverRun": "Nog niet uitgevoerd",
     "new": "Nieuwe automatisering",
     "notificationKind": {
       "dueToday": "Deadline vandaag",
@@ -1217,7 +1218,7 @@
     },
     "remindBefore": "Herinner me aan {field}",
     "status": {
-      "applied": "Voltooid",
+      "applied": "Geslaagd",
       "failed": "Mislukt",
       "queued": "In de wachtrij",
       "running": "Bezig",
@@ -1298,10 +1299,9 @@
       "when": "Wanneer"
     },
     "canvas": {
-      "addHere": "Hier een stap toevoegen",
+      "addAfter": "Stap toevoegen na “{step}”",
       "addStep": "Stap toevoegen",
       "agentPlaceholder": "Schrijf wat de agent moet doen",
-      "agentStep": "Vraag de agent",
       "chooseEvents": "Kies de gebeurtenissen die de automatisering starten",
       "closeStep": "Stap sluiten",
       "copyName": "{name} (kopie)",
@@ -1385,6 +1385,13 @@
         "title": "Een veld instellen"
       },
       "title": "Een stap toevoegen"
+    },
+    "pausedReason": {
+      "adminPaused": "Gepauzeerd door een beheerder",
+      "ownerInactive": "Eigenaar niet meer actief",
+      "ownerMissing": "Geen eigenaar",
+      "planPaused": "Abonnement staat minder toe",
+      "repeatedFailures": "Laatste uitvoeringen mislukt"
     },
     "preview": {
       "alreadyFired": "{count, plural, one {# record is al uitgevoerd} other {# records zijn al uitgevoerd}}",
@@ -1696,6 +1703,7 @@
     "checking": "Betaling controleren",
     "contactSupport": "Contact opnemen met support",
     "description": "Lemon Squeezy bevestigt de betaling voor deze werkruimte. Deze pagina gaat vanzelf verder zodra de betaling binnen is.",
+    "descriptionStripe": "Stripe bevestigt de betaling voor deze werkruimte. Deze pagina gaat vanzelf verder zodra de betaling binnen is.",
     "overdue": "Betaling nog niet ontvangen?",
     "supportEmailSubject": "Betaling niet ontvangen",
     "title": "Betaling wordt verwerkt"
@@ -1860,6 +1868,7 @@
       "hidePassword": "Wachtwoord verbergen",
       "selectOption": "Selecteer een optie",
       "showPassword": "Wachtwoord tonen",
+      "suggestions": "Suggesties",
       "switchToBoardViewDisabled": "Deze lijst heeft geen veld om op te groeperen",
       "switchToCalendarViewDisabled": "Deze lijst heeft geen datumveld voor een agenda",
       "themeSwitcher": "Thema wisselen",
@@ -2163,7 +2172,7 @@
       "routineAdminRequired": "Alleen een beheerder kan geplande automatiseringen pauzeren of verwijderen.",
       "routineAiWorkPaused": "AI-werk is gepauzeerd door Customermates. Beheerders kunnen het niet hervatten; probeer het opnieuw nadat Customermates de dienst hervat.",
       "routineDeleteHasRunningRun": "Wacht tot de actieve uitvoering klaar is voordat je deze automatisering verwijdert.",
-      "routineEditNotOwner": "Alleen de eigenaar van de automatisering kan de instelling of activering wijzigen.",
+      "routineEditNotOwner": "Alleen de eigenaar van een automatisering kan deze wijzigen of inschakelen.",
       "routineLimitReached": "Je abonnement bevat {limit} geplande automatiseringen per gebruiker. Upgrade je abonnement voor een hogere limiet.",
       "routineNotFound": "Automatiserings-ID niet gevonden of niet toegankelijk.",
       "routineOwnerIneligible": "De eigenaar van de automatisering moet een actief lid van dit bedrijf zijn.",
@@ -2345,7 +2354,7 @@
         "allowed": "Openbare links toegestaan",
         "blocked": "Openbare links uitgeschakeld",
         "created": "Openbare link aangemaakt",
-        "revoked": "Openbare link ingetrokken"
+        "revoked": "Openbare link uitgeschakeld"
       },
       "record": {
         "created": "Record aangemaakt",
@@ -2628,6 +2637,7 @@
     "sidebar": {
       "description": "Toont de mobiele zijbalk.",
       "resize": "Formaat van zijbalk wijzigen. Sleep of gebruik de pijltoetsen om het formaat te wijzigen; dubbelklik of druk op Enter om te resetten.",
+      "skip": "Naar de inhoud",
       "title": "Zijbalk",
       "toggle": "Zijbalk in- of uitklappen"
     },
@@ -2653,7 +2663,7 @@
         "displayName": "Weergavenaam",
         "email": "E-mail",
         "emailAddress": "E-mailadres",
-        "enabled": "Ingeschakeld",
+        "enabled": "Actief",
         "entity": "Record",
         "event": "Gebeurtenis",
         "events": "Gebeurtenissen",
@@ -2706,7 +2716,9 @@
       "paginationRange": "{from}-{to} van {total}",
       "previousPage": "Vorige pagina",
       "rowsPerPage": "Rijen per pagina",
-      "search": "Zoeken…"
+      "search": "Zoeken…",
+      "sortedAscending": "Gesorteerd op {column}, oplopend",
+      "sortedDescending": "Gesorteerd op {column}, aflopend"
     },
     "themes": {
       "dark": "Donker",
@@ -2888,6 +2900,7 @@
   "ConnectedApps": {
     "disconnectAccountDescription": "{name} verliest direct de toegang tot je hele account, in elke werkruimte. Koppel de app opnieuw en keur de toegang goed om hem weer te gebruiken.",
     "disconnectDescription": "{name} verliest direct de toegang tot deze werkruimte. Koppel de app opnieuw en keur de toegang goed om hem weer te gebruiken.",
+    "disconnectNamed": "{name} ontkoppelen",
     "disconnectTitle": "Deze app ontkoppelen?",
     "empty": "Er is nog geen AI-app gekoppeld. Koppel Claude, ChatGPT of een andere AI-app om van daaruit met deze werkruimte te werken.",
     "toastDisconnected": "App ontkoppeld"
@@ -3347,6 +3360,7 @@
     "rowActions": "Rijacties",
     "selectAllRows": "Alle rijen selecteren",
     "selectGroup": "Groep {group} selecteren",
+    "selectNamed": "{name} selecteren",
     "selectRow": "Rij {id} selecteren",
     "share": {
       "descriptionDashboard": "Teamgenoten zien dezelfde widgets en dezelfde lay-out. Elk getal wordt berekend met hun eigen toegang, zodat niemand records ziet die hun rol verbergt.",
@@ -3399,6 +3413,12 @@
       "workspace": "Iedereen in deze werkruimte",
       "workspaceDescription": "Alle leden zien hem naast hun eigen weergaven."
     },
+    "sortCancelled": "Verplaatsen van {name} geannuleerd.",
+    "sortDropped": "{name} neergezet.",
+    "sortInstructions": "Druk op de spatiebalk of Enter om een item op te pakken. Verplaats het met de pijltoetsen, zet het neer met de spatiebalk of Enter en annuleer met Escape.",
+    "sortMoved": "{name} staat nu op plaats {place} van {total}.",
+    "sortMovedInGroup": "{name}: {group}, plaats {place} van {total}.",
+    "sortPickedUp": "{name} opgepakt.",
     "summaries": "Samenvattingen",
     "views": {
       "activityCount": "{count, plural, one {# activiteit} other {# activiteiten}}",
@@ -3621,17 +3641,12 @@
     "configureField": "Veld {field} bewerken",
     "donePersonalizing": "Klaar",
     "editInConfigure": "Bewerken in het datamodel",
-    "fieldCancelled": "Verplaatsen van {field} geannuleerd.",
-    "fieldDropped": "{field} neergezet.",
-    "fieldMoved": "{field} verplaatst naar {target}.",
-    "fieldPickedUp": "{field} opgepakt.",
     "hideField": "{field} verbergen in de details",
     "overview": "Overzicht",
     "panelSwitcher": "Detailpanelen",
     "personalize": "Aanpassen",
     "pinField": "{field} vastzetten in het overzicht",
     "pinMore": "Velden vastzetten of losmaken",
-    "reorderInstructions": "Druk op de spatiebalk of Enter om een veld op te pakken. Verplaats het met de pijltoetsen, zet het neer met de spatiebalk of Enter en annuleer met Escape.",
     "showField": "{field} tonen in de details",
     "unpinField": "{field} losmaken van het overzicht"
   },
@@ -3657,13 +3672,13 @@
     "invalidInviteLink": "De uitnodigingslink die je hebt gebruikt is ongeldig of mogelijk aangepast. Vraag een beheerder om een nieuwe uitnodigingslink, zodat je je registratie kunt voortzetten.",
     "invalidOnboardingIntent": "Deze onboardinglink is ongeldig. Ga terug naar de onboarding of open de oorspronkelijke uitnodigingslink opnieuw.",
     "inviteLinkExpired": "De uitnodigingslink die je wilde gebruiken is verlopen en kan niet meer worden gebruikt. Vraag een beheerder om een nieuwe uitnodigingslink, zodat je de inrichting van je account kunt afronden.",
-    "newVersion": "Er is een nieuwe versie van Customermates beschikbaar. Laad de pagina opnieuw en probeer het dan nog een keer.",
+    "newVersion": "Een deel van de pagina kon niet worden geladen. Misschien viel de verbinding weg, of er is een nieuwe versie van Customermates. Laad de pagina opnieuw.",
     "onboardingSessionExpired": "Deze onboardingsessie is verlopen. Open de oorspronkelijke uitnodigingslink opnieuw of kies opnieuw hoe je wilt beginnen.",
     "reload": "Opnieuw laden",
     "retry": "Opnieuw proberen",
-    "subtitle": "Oeps! Er is iets misgegaan",
-    "title": "Nou, dit is gênant",
-    "transportInterrupted": "De verbinding is onderbroken. De wijziging is mogelijk al doorgevoerd, controleer dus de huidige stand voordat je het opnieuw probeert.",
+    "subtitle": "De pagina kon niet worden geopend.",
+    "title": "Er is iets misgegaan",
+    "transportInterrupted": "De verbinding is onderbroken. Had je net iets gewijzigd of verstuurd, controleer dan of het is aangekomen voordat je het opnieuw probeert.",
     "unexpectedError": "Er is een onverwachte fout opgetreden. Probeer het opnieuw."
   },
   "FAQSection": {
@@ -3827,6 +3842,9 @@
     "draftReview": {
       "attachments": "{count, plural, one {# bijlage} other {# bijlagen}}",
       "discard": "Concept weggooien",
+      "discardConfirmDescription": "Het concept voor {name} wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
+      "discardConfirmTitle": "Dit concept weggooien?",
+      "discarded": "Concept weggegooid",
       "doneBody": "Verstuurd: {sent}. Bewaard voor later: {kept}.",
       "doneTitle": "Alle concepten bekeken",
       "draftBadge": "Concept",
@@ -4305,6 +4323,7 @@
   "NotFoundPage": {
     "body": "Deze pagina bestaat niet of is verplaatst.",
     "ctaLabel": "Terug naar home",
+    "dashboardLabel": "Dashboard openen",
     "documentTitle": "Pagina niet gevonden | Customermates",
     "title": "Pagina niet gevonden"
   },
@@ -4350,6 +4369,7 @@
     },
     "markAllRead": "Alles als gelezen markeren",
     "markRead": "Markeren als gelezen",
+    "markReadNamed": "“{title}” markeren als gelezen",
     "pageFilters": {
       "all": "Alle",
       "dueToday": "Deadline vandaag",
@@ -4361,7 +4381,6 @@
     "preferences": {
       "description": "De pagina Meldingen toont altijd alles. Kies hier hoe vaak elke soort uit deze werkruimte je ook per e-mail bereikt.",
       "emailNotConfigured": "Op deze server is geen e-mailverzending ingesteld, dus meldingen bereiken je alleen op de pagina Meldingen. Wie de server beheert, kan e-mailverzending instellen.",
-      "kind": "Soort",
       "kindOffNotice": "E-mails over “{kind}” zijn uitgeschakeld.",
       "modeLabel": "E-mail voor {kind}",
       "pause": "E-mails uit deze werkruimte pauzeren tot",
@@ -5025,6 +5044,7 @@
     "eventMovedQuiet": "De deelnemers hebben geen melding gekregen.",
     "filterCount": "{count, plural, one {# filter} other {# filters}}",
     "filters": "Filters",
+    "filtersLoadFailed": "De filters van deze lijst konden niet worden geladen.",
     "includePersonal": "Neem ook geselecteerde gekoppelde afspraken op (kan een bestaande agenda dupliceren).",
     "list": "Lijst",
     "modes": {
@@ -5045,7 +5065,6 @@
     "next": "Volgende periode",
     "noEndDate": "Enkele datum",
     "noSources": "Kies datums uit je lijsten om je agenda samen te stellen.",
-    "openList": "Openen in lijst",
     "openProvider": "Gekoppelde agenda openen",
     "personalCalendars": "Mijn gekoppelde agenda's",
     "previous": "Vorige periode",
@@ -5055,6 +5074,8 @@
     "readOnlyEvent": "Deze afspraak komt uit een gekoppelde agenda. Bewerk hem in de oorspronkelijke agenda.",
     "readOnlySeries": "Deze terugkerende afspraak is als reeks zonder losse exemplaren gesynchroniseerd en kan daarom alleen in Google Agenda of Outlook worden gewijzigd.",
     "removeSource": "Datumbron verwijderen",
+    "revokeConfirmDescription": "Agenda-apps die het adres gebruiken dat op {date} is aangemaakt, krijgen geen updates meer. Om opnieuw te abonneren, heeft elke app een nieuwe abonnements-URL nodig.",
+    "revokeConfirmTitle": "Dit abonnement intrekken?",
     "revokeSubscription": "Abonnement intrekken",
     "snapshot": "Momentopname downloaden",
     "snapshotDescription": "Download de momenteel getoonde periode en de ingeschakelde bronnen. Dit bestand wordt niet automatisch bijgewerkt.",
@@ -5067,12 +5088,15 @@
     "subscription": "Abonneren op updates",
     "subscriptionCreated": "Aangemaakt op {date}",
     "subscriptionDescription": "Maak een privé-URL voor de ingeschakelde bronnen en filters. Die omvat de afgelopen 30 dagen en de komende 335 dagen. Je agenda-app bepaalt hoe vaak hij vernieuwt. Latere wijzigingen aan deze agenda vereisen een nieuwe abonnements-URL.",
+    "subscriptionRevoked": "Abonnement ingetrokken",
+    "subscriptionsLoadFailed": "Je abonnementen konden niet worden geladen.",
     "syncDescription": "Gebruik deze agenda in Apple Agenda, Outlook, Google Agenda of een andere agenda-app. Updates gaan van Customermates naar je app; bewerk records in Customermates.",
     "timeZone": "Tijdzone",
     "title": "Agenda",
     "truncated": "Sommige afspraken vallen buiten de weergavelimiet. Kies een kortere periode of filter een datumbron. Voor exports is een volledig resultaat nodig.",
     "unavailableSource": "Datumbron niet beschikbaar",
-    "undoMove": "Ongedaan maken"
+    "undoMove": "Ongedaan maken",
+    "zoneNote": "Tijden in {zone}"
   },
   "PlanPause": {
     "banner": "{count, plural, one {# persoon is gepauzeerd} other {# personen zijn gepauzeerd}}. Kies {plan} om ze terug te halen.",
@@ -5178,7 +5202,6 @@
   },
   "PublicForm": {
     "afterSubmit": {
-      "add": "Automatisering toevoegen",
       "createRecord": "Een record aanmaken in {list}",
       "noRules": "Nog geen automatisering reageert op dit formulier.",
       "notify": "{who} een melding sturen",
@@ -5641,6 +5664,14 @@
       "oneToOne": "Een-op-een"
     },
     "changeBlocked": "Deze wijziging kan nog niet worden doorgevoerd",
+    "changedValue": {
+      "current": "Huidige waarde",
+      "description": "Het record bevat nu een andere waarde dan toen je dit veld opende. Kies welke je wilt behouden.",
+      "keepMine": "Mijn waarde behouden",
+      "mine": "Jouw waarde",
+      "takeCurrent": "Huidige waarde overnemen",
+      "title": "Het veld “{field}” is intussen gewijzigd"
+    },
     "channelsHelp": "Telefoonnummers, e-mailadressen en socialemediaprofielen die berichten aan dit record koppelen. Een telefoonnummer komt ook overeen met WhatsApp-chats vanaf hetzelfde nummer. Elk daarvan kan bij meerdere records horen.",
     "chooseOption": "Kies een van de opties van het veld.",
     "clickAction": "Bij klikken",
@@ -5975,7 +6006,7 @@
     "onSourceDelete": "Wanneer dit record wordt verwijderd",
     "onTargetDelete": "Wanneer het gekoppelde record wordt verwijderd",
     "openDetails": "Details openen",
-    "openList": "Lijst openen",
+    "openList": "Openen in lijst",
     "openPage": "Pagina openen",
     "openRecord": "{name} openen",
     "operation": "Berekening",
@@ -6222,6 +6253,7 @@
     },
     "relatedAny": "Minstens één toegankelijk gekoppeld record komt overeen",
     "relatedNone": "Geen enkel toegankelijk gekoppeld record komt overeen",
+    "schemaLoadFailed": "De lijsten en velden konden niet worden geladen.",
     "search": "Records zoeken",
     "signedChart": "Negatieve waarden worden als lijst getoond. Kies een staafdiagram om ze weer te geven.",
     "source": "Records uit",
@@ -6331,7 +6363,6 @@
       },
       "title": "Nog geen uitvoeringen"
     },
-    "never": "Nooit",
     "owner": "Eigenaar",
     "ownerOnlyEdit": "Deze automatisering is voor jou alleen-lezen en wordt alleen uitgevoerd als {owner}. Die persoon kan de automatisering bewerken of pauzeren. Beheerders kunnen de automatisering alleen pauzeren of verwijderen.",
     "ownerPermissionReadOnly": "Met je rol kun je deze automatisering en de uitvoeringen bekijken, maar niet wijzigen of testen.",
@@ -6684,6 +6715,16 @@
       "title": "Overstappen naar {plan} in Lemon Squeezy",
       "where": "Het pakket wijzig je op de factureringspagina van Lemon Squeezy. De pagina opent al ingelogd, ongeacht met welk e-mailadres is betaald. Daar zijn het drie stappen."
     },
+    "changeStripe": {
+      "billingNote": "Upgraden en Downgraden tonen de stappen en openen de factureringspagina van Stripe voor dit abonnement, waar je het pakket wijzigt. Via {billing} open je dezelfde pagina voor de kaart, de facturen en het opzeggen. Elke beheerder van deze werkruimte kan beide gebruiken, ongeacht met welk e-mailadres is betaald.",
+      "charge": "Stripe past de wijziging direct toe. Bij een hoger pakket wordt het verschil voor de rest van de factureringsperiode afgerekend met de opgeslagen betaalmethode; bij een lager pakket wordt het verschil verrekend met de volgende facturen. Facturering toont het nieuwe pakket wanneer je terugkomt.",
+      "open": "Stripe openen",
+      "stepConfirm": "Ga verder, controleer het bedrag en bevestig de wijziging.",
+      "stepPlan": "Kies naast het huidige pakket om het abonnement bij te werken.",
+      "stepSelect": "Selecteer {plan}. Het aantal volgt het aantal actieve leden en blijft ongewijzigd.",
+      "title": "Overstappen naar {plan} in Stripe",
+      "where": "Het pakket wijzig je op de factureringspagina van Stripe. De pagina opent al ingelogd, ongeacht met welk e-mailadres is betaald. Daar zijn het drie stappen."
+    },
     "currentPeriodEnd": "Huidige periode eindigt",
     "currentPlan": "Huidig abonnement",
     "fieldHelp": {
@@ -6701,6 +6742,7 @@
     },
     "fileStorage": "Bestandsopslag",
     "fileStorageUsage": "{used} van {limit}",
+    "manageBilling": "Facturering beheren",
     "managedExternallyNote": "Deze werkruimte heeft een Enterprise-abonnement dat per factuur wordt betaald. Neem contact op met je accountmanager om wijzigingen door te voeren.",
     "manageWithLemonSqueezy": "Beheren met Lemon Squeezy",
     "picker": {
@@ -7124,7 +7166,15 @@
   },
   "UserSettingsForm": {
     "displayLanguageHint": "Bepaalt de taal van de interface: labels, knoppen, enzovoort.",
-    "formattingLocaleHint": "Bepaalt hoe getallen, datums en valuta worden opgemaakt."
+    "formattingLocaleHint": "Bepaalt hoe getallen, datums en valuta worden opgemaakt.",
+    "preferences": {
+      "description": "Taal, opmaak en thema, alleen voor jou.",
+      "title": "Voorkeuren"
+    },
+    "profile": {
+      "description": "Je naam en je foto, zoals je team ze ziet.",
+      "title": "Profiel"
+    }
   },
   "Validation": {
     "numberNotAbove": "Voer een getal groter dan {min, number} in.",
@@ -7183,7 +7233,8 @@
     "bodyTemplateDescription": "Optionele JSON-sjabloon voor de body van het verzoek, voor ontvangers die een vaste structuur verwachten. Laat leeg om de standaardenvelop van de gebeurtenis te versturen.",
     "currentUser": "Jij",
     "disabled": "Uitgeschakeld",
-    "enabled": "Ingeschakeld",
+    "enabled": "Actief",
+    "eventsLoadFailed": "De gebeurtenissen konden niet worden geladen.",
     "headersDescription": "Optionele headers die met elke bezorging worden meegestuurd, één per regel als Naam: waarde. Gebruik ze voor ontvangers die hun eigen authenticatie vereisen. Content-Type en de handtekeningheader kunnen niet worden overschreven.",
     "newTitle": "Nieuwe webhook",
     "ownerHelp": "Elke webhook heeft een eigenaar, in het begin het lid dat hem heeft aangemaakt. Elke bezorging volgt de huidige toegang van de eigenaar, en de webhook pauzeert wanneer de eigenaar de werkruimte verlaat of de toegang verliest.",
@@ -7471,7 +7522,6 @@
     "create": "Werkruimte aanmaken",
     "createDescription": "Een nieuwe werkruimte begint leeg, met eigen records, Kennisbank, leden en koppelingen.",
     "current": "Huidig",
-    "dangerZone": "Gevarenzone",
     "delete": "Werkruimte verwijderen",
     "deleteBlocked": {
       "billingActive": "Deze werkruimte heeft nog een abonnement dat kan worden gefactureerd of hervat. Zeg het op en wacht tot het afloopt, of neem contact op met support.",
@@ -7490,6 +7540,7 @@
       "subtitle": "Elke werkruimte heeft een eigen abonnement",
       "title": "Kies een abonnement voor {name}"
     },
+    "generalDescription": "De naam en het adres die je team ziet.",
     "leave": "Werkruimte verlaten",
     "leaveConfirmDescription": "Je verliest de toegang tot de records, de Kennisbank en de koppelingen, en je API-sleutels en MCP-verbindingen voor deze werkruimte werken niet meer. Om terug te komen kun je met een uitnodigingslink opnieuw vragen om lid te worden, en een beheerder moet je verzoek goedkeuren.",
     "leaveConfirmTitle": "{name} verlaten?",
@@ -7497,6 +7548,10 @@
     "leaveInactiveConfirmDescription": "Je toegang tot deze werkruimte is gedeactiveerd, en een beheerder van deze werkruimte kan die opnieuw activeren. Verlaten is definitief: een latere heractivering brengt je niet terug. Je API-sleutels en MCP-verbindingen voor deze werkruimte worden verwijderd. Om terug te komen kun je met een uitnodigingslink opnieuw vragen om lid te worden, en een beheerder moet je verzoek goedkeuren.",
     "leaveNamed": "{name} verlaten",
     "leaveNoAdminConfirmDescription": "Het abonnement van deze werkruimte is beëindigd en de toegang van alle leden is gedeactiveerd. Alleen ons supportteam kan die herstellen. Verlaten is definitief: herstelde toegang brengt je niet terug. Je API-sleutels en MCP-verbindingen voor deze werkruimte worden verwijderd. Om terug te komen heb je een uitnodigingslink nodig en een beheerder die je verzoek goedkeurt, en deze werkruimte heeft op dit moment geen actieve beheerder.",
+    "leaveOrDelete": {
+      "description": "Verlaat zelf deze werkruimte of verwijder die voor iedereen.",
+      "title": "Verlaten of verwijderen"
+    },
     "leavePausedConfirmDescription": "Je toegang is alleen gepauzeerd en komt terug zodra deze werkruimte een betaald abonnement kiest. Verlaten is definitief: een latere upgrade brengt je niet terug. Je API-sleutels en MCP-verbindingen voor deze werkruimte worden verwijderd. Om terug te komen kun je met een uitnodigingslink opnieuw vragen om lid te worden, en een beheerder moet je verzoek goedkeuren.",
     "leaveShort": "Verlaten",
     "listDescription": "Elke werkruimte waar je lid van bent. Elke werkruimte heeft eigen records, leden, API-sleutels en koppelingen.",

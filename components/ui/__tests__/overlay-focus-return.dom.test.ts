@@ -134,6 +134,30 @@ describe("overlay focus-return lifecycle", () => {
     expect(focus).toHaveBeenCalledOnce();
   });
 
+  it("returns focus when an overlay that exists only while it is open is taken away", () => {
+    const f = fixture();
+    const onClose = f.closeHandler();
+    act(() => root.render(null));
+    f.inside.remove();
+    expect(document.activeElement).toBe(document.body);
+
+    onClose(new Event("closeAutoFocus", { cancelable: true }));
+
+    expect(document.activeElement).toBe(f.opener);
+  });
+
+  it("leaves focus where the next surface put it when an open overlay is taken away", () => {
+    const f = fixture();
+    const onClose = f.closeHandler();
+    act(() => root.render(null));
+    const next = button();
+    next.focus();
+
+    onClose(new Event("closeAutoFocus", { cancelable: true }));
+
+    expect(document.activeElement).toBe(next);
+  });
+
   it("prevents a late close notification from scheduling focus after unmount", () => {
     const f = fixture();
     f.render(false);

@@ -3610,7 +3610,7 @@
         "guarantee_end_field": "Cada incorporación registra cuándo termina su garantía.",
         "retain_until_field": "Cada persona registra hasta cuándo se conservan sus datos.",
         "jobs_board_view": "Los procesos se abren como tablero por etapa.",
-        "candidate_data_page": "La base de conocimiento incluye una página sobre datos de candidatos y su conservación."
+        "candidate_data_page": "La base de conocimientos incluye una página sobre datos de candidatos y su conservación."
       },
       "page": {
         "metaTitle": "Plantilla CRM selección de personal: procesos y candidatos",
