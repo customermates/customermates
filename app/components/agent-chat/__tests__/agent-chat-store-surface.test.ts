@@ -19,7 +19,6 @@ const actionsMock = vi.hoisted(() => ({
 vi.mock("../actions", () => actionsMock);
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock("@/core/errors/report-application-error", () => ({
-  isDemoEnvironment: () => false,
   reportApplicationError: vi.fn(),
 }));
 
