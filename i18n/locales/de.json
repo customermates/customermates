@@ -3401,6 +3401,12 @@
       "workspace": "Alle in diesem Workspace",
       "workspaceDescription": "Alle Mitglieder sehen sie neben ihren eigenen Ansichten."
     },
+    "sortCancelled": "Verschieben von {name} abgebrochen.",
+    "sortDropped": "{name} abgelegt.",
+    "sortInstructions": "Drücke die Leertaste oder Eingabe, um einen Eintrag aufzunehmen. Verschiebe ihn mit den Pfeiltasten, lege ihn mit Leertaste oder Eingabe ab und brich mit Escape ab.",
+    "sortMoved": "{name} steht jetzt auf Platz {place} von {total}.",
+    "sortMovedInGroup": "{name}: {group}, Platz {place} von {total}.",
+    "sortPickedUp": "{name} aufgenommen.",
     "summaries": "Zusammenfassungen",
     "views": {
       "activityCount": "{count, plural, one {# Aktivität} other {# Aktivitäten}}",

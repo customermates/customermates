@@ -3401,6 +3401,12 @@
       "workspace": "Everyone in this workspace",
       "workspaceDescription": "All members see it next to their own views."
     },
+    "sortCancelled": "Cancelled moving {name}.",
+    "sortDropped": "Placed {name}.",
+    "sortInstructions": "Press Space or Enter to pick up an entry. Use the arrow keys to move it, Space or Enter to drop it, and Escape to cancel.",
+    "sortMoved": "{name} is now at place {place} of {total}.",
+    "sortMovedInGroup": "{name}: {group}, place {place} of {total}.",
+    "sortPickedUp": "Picked up {name}.",
     "summaries": "Summaries",
     "views": {
       "activityCount": "{count, plural, one {# activity} other {# activities}}",

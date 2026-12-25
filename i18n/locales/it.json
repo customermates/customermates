@@ -3401,6 +3401,12 @@
       "workspace": "Tutto lo spazio di lavoro",
       "workspaceDescription": "Tutti i membri la vedono accanto alle proprie viste."
     },
+    "sortCancelled": "Spostamento di {name} annullato.",
+    "sortDropped": "Elemento posizionato: {name}.",
+    "sortInstructions": "Premi Spazio o Invio per selezionare un elemento. Usa le frecce per spostarlo, Spazio o Invio per rilasciarlo ed Esc per annullare.",
+    "sortMoved": "{name} è ora al posto {place} di {total}.",
+    "sortMovedInGroup": "{name}: {group}, posto {place} di {total}.",
+    "sortPickedUp": "Elemento selezionato: {name}.",
     "summaries": "Riepiloghi",
     "views": {
       "activityCount": "{count, plural, one {# attività} other {# attività}}",

@@ -37,6 +37,7 @@ import {
   ItemActionsTrigger,
 } from "@/components/ui/item-actions";
 import { AppLink } from "@/components/shared/app-link";
+import { useSortableAnnouncements } from "@/components/shared/use-sortable-announcements";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { runUserAction } from "@/core/errors/report-application-error";
@@ -453,6 +454,7 @@ export const NavSections = observer(({ groups, customizable, selectedKey, onNavi
     [groups],
   );
   const sensors = useSensors(useSensor(MouseSensor, { activationConstraint: { distance: 6 } }));
+  const accessibility = useSortableAnnouncements((id) => items.get(id)?.title);
 
   const isItemShown = (item: string) => items.has(item) && !resolved.hidden.has(item);
   const visibleItemsOf = (ids: string[]) => ids.filter(isItemShown);
@@ -528,6 +530,7 @@ export const NavSections = observer(({ groups, customizable, selectedKey, onNavi
 
   return (
     <DndContext
+      accessibility={accessibility}
       collisionDetection={closestCenter}
       sensors={sensors}
       onDragCancel={() => {

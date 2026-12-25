@@ -3401,6 +3401,12 @@
       "workspace": "Wszyscy w tej przestrzeni roboczej",
       "workspaceDescription": "Wszyscy członkowie widzą go obok własnych widoków."
     },
+    "sortCancelled": "Anulowano przenoszenie: {name}.",
+    "sortDropped": "Upuszczono: {name}.",
+    "sortInstructions": "Naciśnij Spację lub Enter, aby podnieść element. Użyj klawiszy strzałek, aby go przenieść, Spacji lub Enter, aby go upuścić, i Escape, aby anulować.",
+    "sortMoved": "{name}: teraz miejsce {place} z {total}.",
+    "sortMovedInGroup": "{name}: {group}, miejsce {place} z {total}.",
+    "sortPickedUp": "Podniesiono: {name}.",
     "summaries": "Podsumowania",
     "views": {
       "activityCount": "{count, plural, one {# aktywność} few {# aktywności} many {# aktywności} other {# aktywności}}",

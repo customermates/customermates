@@ -1,6 +1,6 @@
 "use client";
 
-import type { DragEndEvent, DragOverEvent, DragStartEvent } from "@dnd-kit/core";
+import type { Active, DragEndEvent, DragOverEvent, DragStartEvent, Over } from "@dnd-kit/core";
 import type { NavGroup, NavItem } from "./nav-main";
 import type { MoveTarget } from "./nav-sections";
 import type { ResolvedSidebar, SidebarContainer, SidebarSection } from "./sidebar-layout";
@@ -41,6 +41,7 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { DragHandle } from "@/components/shared/drag-handle";
 import { Icon } from "@/components/shared/icon";
+import { useSortableAnnouncements } from "@/components/shared/use-sortable-announcements";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
@@ -177,6 +178,32 @@ export const SidebarCustomize = observer(({ groups, open, onOpenChange }: Props)
     if (JSON.stringify(sidebarLayoutOf(next)) !== JSON.stringify(sidebarLayoutOf(stored))) save(next);
   }
 
+  function nameOf(id: string) {
+    const section = sectionsOf(resolved).find((candidate) => sectionDragId(candidate.id) === id);
+    return section ? sectionLabel(groups, section) : items.get(id)?.title;
+  }
+
+  function placeOf(active: Active, over: Over) {
+    const id = String(active.id);
+    const overId = String(over.id);
+    if (id.startsWith(SECTION_KEY_PREFIX)) {
+      const target = entryTarget(resolved, overId);
+      return target ? { place: topLevelKeys.indexOf(target) + 1, total: topLevelKeys.length } : null;
+    }
+    const target = itemTarget(resolved, overId);
+    if (!target) return null;
+    const section = sectionsOf(resolved).find((candidate) => candidate.id === target.container);
+    const keys = section ? section.items.filter(isKnown) : topLevelKeys;
+    const total = keys.includes(id) ? keys.length : keys.length + 1;
+    const index = keys.indexOf(overId);
+    return {
+      group: section ? sectionLabel(groups, section) : t("SidebarCustomize.topLevel"),
+      place: index < 0 ? total : index + 1,
+      total,
+    };
+  }
+
+  const accessibility = useSortableAnnouncements(nameOf, placeOf);
   const activeItem = activeId && !activeId.startsWith(SECTION_KEY_PREFIX) ? items.get(activeId) : undefined;
   const activeSection = activeId?.startsWith(SECTION_KEY_PREFIX)
     ? sectionsOf(resolved).find((section) => sectionDragId(section.id) === activeId)
@@ -226,6 +253,7 @@ export const SidebarCustomize = observer(({ groups, open, onOpenChange }: Props)
 
         <AppCardBody>
           <DndContext
+            accessibility={accessibility}
             collisionDetection={closestCenter}
             id={dndId}
             sensors={sensors}
