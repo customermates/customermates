@@ -5,6 +5,22 @@ description: "Co wdrożono w Customermates, z datami: udostępnianie widoków, i
 
 Ta strona wymienia wdrożone zmiany z datami i linkami do ich źródła, od najnowszej, a pełna historia jest w [repozytorium GitHub](https://github.com/customermates/customermates).
 
+## 25 grudnia 2026: import, eksport, szybkie zmiany i foldery poczty [#2026-12-25-import-export]
+
+- Listę z nazwą, firmą, adresem e-mail i telefonem można zaimportować za pierwszym razem, także w nowej przestrzeni roboczej. Import rozpoznaje kolumnę z nazwą niezależnie od tego, jak nazywa się Twoje pole, łączy imię z nazwiskiem i przed rozpoczęciem podaje, którego wymaganego pola brakuje. Na listach utworzonych przez konfigurację od 19 października mogły się dotąd nie powieść wszystkie wiersze. Kolumny, dla których Twoja lista nie ma pola, są pomijane; okno pokazuje, które to.
+- Nieznana firma nie zatrzymuje już żadnego wiersza importu. Podgląd podaje, ile firm jest nowych, i na życzenie je tworzy, o ile możesz tworzyć rekordy na tej liście, a wymagana jest tam tylko nazwa. Numery telefonów bez numeru kierunkowego kraju są odczytywane dla kraju pokazanego w podglądzie, gdzie można go zmienić; od 27 października ich wiersz kończył się błędem. ID rekordu z innego CRM nie jest już mylone z naszym.
+- Przy imporcie z opcją **Istniejące rekordy** pole, według którego dopasowujesz, musi teraz zgadzać się dokładnie; znaczenia nie mają tylko wielkość liter i dodatkowe spacje. To samo dotyczy powiązanych rekordów, opcji pola wyboru i członków. Od 14 października numer 12-3 mógł nadpisać rekord 1-23. Dziennik audytu pokazuje, co zmienił import, wraz ze starą i nową wartością.
+- Lata zapisane dwiema cyframi są odczytywane jak w Excelu: od 00 do 29 jako lata 2000 do 2029, od 30 do 99 jako lata 1930 do 1999. Od 14 października z 65 robił się rok 2065. Pole daty odrzuca sam rok; dotąd robił się z niego dzień w 1905 roku.
+- Godziny są importowane i eksportowane w Twojej strefie czasowej. Podgląd podaje strefę, a w wyeksportowanym pliku podaje ją nagłówek kolumny. Od 2 września godzina z pliku Excela była odczytywana jako UTC, a od 2 listopada także z pliku CSV: z 14:00 robiła się 15:00 w Warszawie (latem 16:00) i 9:00 w Nowym Jorku (latem 10:00). Aby to poprawić, zaimportuj ten sam plik ponownie z opcją **Istniejące rekordy** i zmapuj tylko unikalne pole i godzinę. Od 14 października wyeksportowane pliki zawierały godziny w UTC bez żadnej informacji o tym. Przez API godziny pozostają w UTC.
+- Teksty zaczynające się od `+`, `-` lub `@`, na przykład numery telefonów, nie dostają już apostrofu, gdy lista jest eksportowana do Excela i ponownie importowana. Dotyczyło to eksportów od 14 grudnia. Takie teksty znajdziesz za pomocą filtra **Zaczyna się od** i apostrofu.
+- Jeśli podczas importu zerwie się połączenie, kreator wysyła tę samą część ponownie i nie tworzy rekordów podwójnie. Jeśli od 14 października po takiej przerwie plik był importowany jeszcze raz, posortuj listę według **Utworzono**, aby znaleźć duplikaty.
+- Dwie szybkie zmiany w tym samym wierszu, na przykład najpierw status, a potem priorytet, zapisują się obie. Od 14 października druga przepadała bez komunikatu, jeśli pierwsza była jeszcze zapisywana.
+- **Zapisz** czeka na pliki, które są jeszcze przesyłane. Od 25 października rekord zapisany w takiej chwili był zapisywany bez pliku.
+- Gość, którego właśnie wpisujesz w spotkaniu, dostaje zaproszenie także po naciśnięciu Ctrl+Enter lub Cmd+Enter. Od 20 listopada był pomijany.
+- Jeśli szybko jeden po drugim wyłączysz kilka folderów konta e-mail, wszystkie są teraz wyłączone. Od 3 lipca jeden z nich mógł pozostać włączony; jego wiadomości były nadal widoczne, na udostępnionym koncie także dla Twojego zespołu. Sprawdź to raz: karta **Foldery** konta w sekcji [Kanały i kalendarze](app:settings/channels) pokazuje, co jest naprawdę zapisane.
+
+Wdrożone w [pull requeście 478](https://github.com/customermates/customermates/pull/478).
+
 ## 24 grudnia 2026: nowe modele OpenAI dla agentów z Twoim własnym kluczem [#2026-12-24-own-key-models]
 
 Krok agenta z Twoim własnym kluczem OpenAI działa na GPT-6.1 Terra (model domyślny), GPT-6.2 Sol lub GPT-6 Luna, a za model płacisz według cennika OpenAI. Zastępują one GPT-5, GPT-5 mini i GPT-5 nano, które OpenAI wyłączyło 11 grudnia 2026, oraz GPT-4.1 i GPT-4.1 mini, które przestaną działać 14 stycznia 2027. Z kluczem Anthropic model Claude Sonnet 5.5 zastępuje Claude Sonnet 4.5. Krok, który nadal wskazuje stary model, działa na jego następcy, a zapis uruchomienia to odnotowuje. Zobacz, [jakich modeli możesz używać](/docs/app-agents#which-models-can-i-use).
@@ -16,6 +32,14 @@ Wdrożone w [pull requeście 461](https://github.com/customermates/customermates
 W strefach czasowych na zachód od UTC, na przykład w Nowym Jorku lub São Paulo, zakresy dat i filtry dat pokazują i zapisują teraz dzień, który wybierasz, a nie dzień wcześniejszy.
 
 Wdrożone w [pull requeście 461](https://github.com/customermates/customermates/pull/461).
+
+## 23 grudnia 2026: zaimportowane kwoty były za małe [#2026-12-23-import-amounts]
+
+Od 2 września import mógł zapisać kwotę z separatorem tysięcy i bez groszy tysiąc razy za małą: z `12.500` robiło się 12,5. Sprawdź kolumny liczb i kwot zaimportowane z pliku CSV lub jako tekst z Excela, a od 20 listopada także kwoty z formularzy publicznych, stron rezerwacji, reguł automatyzacji i przychodzących webhooków; błędna kwota jest zawsze mniejsza niż 1000. Od 14 października importowane daty z ukośnikami, takie jak `03/04/2026`, były odczytywane z miesiącem na początku; jeśli zapisujesz najpierw dzień, sprawdź zaimportowane daty do 12. dnia miesiąca.
+
+Błąd został naprawiony, ale już zapisane wartości same się nie zmienią. Aby poprawić import za jednym razem, zaimportuj ten sam plik ponownie, wybierz **Istniejące rekordy**, dopasuj według unikalnego pola, na przykład nazwy, i zmapuj tylko to pole oraz kolumnę z kwotą lub datą; podgląd pokazuje teraz każdą wartość tak, jak zostanie zapisana. Jeśli dzień i miesiąc są tam nadal zamienione, przed importem zmień swój [Format regionalny](app:settings/profile?focus=formatting-locale). Zobacz [jak importować rekordy](/docs/app-records#how-do-i-import-or-export-records).
+
+Wdrożone w [pull requeście 451](https://github.com/customermates/customermates/pull/451).
 
 ## 20 grudnia 2026: strony rezerwacji z własnym wyglądem i dostępnością [#2026-12-20-booking-pages]
 
