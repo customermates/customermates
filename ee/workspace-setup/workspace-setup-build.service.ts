@@ -711,7 +711,7 @@ export class WorkspaceSetupBuildService extends UserAccessor {
         setupId: setup.id,
         expectedRevision: model.revision,
         occupied: await this.repo.ownedWidgetLayouts(),
-        timeZone: "UTC",
+        timeZone: setup.interview.timeZone ?? undefined,
       });
       if (!compiled.ok) throw phaseFailure("invalidPlan");
       widgets = await this.storeArtifact(setup.id, "widgets", compiled.data, SetupWidgetInputsSchema);

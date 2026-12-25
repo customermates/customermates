@@ -415,13 +415,14 @@ describeDatabase("AI workspace setup against the record engine", { timeout: 120_
     const { loadTemplate } = await import("@/features/templates/template-registry");
     const ws = await workspace();
     const started = await ws.run(() =>
-      di.getStartWorkspaceSetupInteractor().invoke({ templateSlug: "sales-pipeline" }),
+      di.getStartWorkspaceSetupInteractor().invoke({ templateSlug: "sales-pipeline", timeZone: "Europe/Berlin" }),
     );
     if (!started.ok) throw new Error(JSON.stringify(started.error));
     const setupId = started.data.setupId;
-    expect((await ws.run(() => di.getWorkspaceSetupRepo().get(setupId)))?.interview.templateSlug).toBe(
-      "sales-pipeline",
-    );
+    expect((await ws.run(() => di.getWorkspaceSetupRepo().get(setupId)))?.interview).toMatchObject({
+      templateSlug: "sales-pipeline",
+      timeZone: "Europe/Berlin",
+    });
     const again = await ws.run(() => di.getStartWorkspaceSetupInteractor().invoke({ templateSlug: "sales-pipeline" }));
     expect(again).toEqual({ ok: true, data: { setupId } });
     const saved = await ws.run(() =>

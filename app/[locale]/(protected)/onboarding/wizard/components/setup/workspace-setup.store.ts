@@ -13,6 +13,7 @@ import { touchAnswer } from "@/features/workspace-setup/setup-answers.schema";
 import { SETUP_QUESTIONS, setupQuestionVisible } from "@/features/workspace-setup/setup-interview";
 import { setupStepSuggestion } from "@/features/workspace-setup/setup-solution-match";
 import { serializedFailureErrorTree } from "@/core/validation/validation.utils";
+import { browserTimeZone } from "@/core/utils/time-zone";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { notifyIfWorkspaceChanged, notifyWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { isAppLocale } from "@/i18n/locale-registry";
@@ -252,7 +253,7 @@ export class WorkspaceSetupStore {
 
   start = () =>
     this.run("start", async () => {
-      const result = await startWorkspaceSetupAction({ locale: this.appLocale });
+      const result = await startWorkspaceSetupAction({ locale: this.appLocale, timeZone: browserTimeZone() });
       if (result.ok) await this.refresh();
       return result;
     });

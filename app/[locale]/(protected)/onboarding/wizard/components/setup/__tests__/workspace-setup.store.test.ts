@@ -282,7 +282,7 @@ describe("WorkspaceSetupStore questions", () => {
     expect(actions.planWorkspaceSetupAction).toHaveBeenCalledWith({ setupId: SETUP_ID });
   });
 
-  it("starts the setup with the locale only", async () => {
+  it("starts the setup with the locale and the time zone of the person", async () => {
     actions.startWorkspaceSetupAction.mockResolvedValue({ ok: true, data: { setupId: SETUP_ID } });
     const store = new WorkspaceSetupStore({ localeStore: { locale: "de" } } as RootStore);
     store.hydrate({ available: true, setup: null });
@@ -290,7 +290,10 @@ describe("WorkspaceSetupStore questions", () => {
 
     await store.start();
 
-    expect(actions.startWorkspaceSetupAction).toHaveBeenCalledExactlyOnceWith({ locale: "de" });
+    expect(actions.startWorkspaceSetupAction).toHaveBeenCalledExactlyOnceWith({
+      locale: "de",
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    });
   });
 });
 
