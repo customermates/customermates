@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { join, relative, sep } from "node:path";
+import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
@@ -8,7 +8,9 @@ import { TEMPLATE_BUNDLES_DIRECTORY } from "@/features/templates/template-bundle
 import { TEMPLATE_SLUGS } from "@/core/templates/template-slugs";
 import { RAW_DOCS_MANIFEST_PATH } from "@/features/mcp-tools/raw-docs-manifest";
 
-import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
+import { fixtureGraph, referencesTo, repositoryGraph } from "./module-graph";
+import { UI_DIRECTORIES } from "./scan-directories";
+import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, isTestPath, repoFiles } from "./walk";
 
 // The template bundles (3.5 MB) and the raw docs manifest (7.8 MB) are read from disk at run time. As JSON modules they
 // were emitted once per server layer and chunk group (the manifest six times) and, with the branch's other growth,
@@ -20,19 +22,11 @@ const picomatch = createRequire(import.meta.url)("next/dist/compiled/picomatch")
   options: { contains?: boolean; dot?: boolean },
 ) => (path: string) => boolean;
 
-const SOURCE_FILE = /\.(?:ts|tsx|mjs)$/u;
-const IMPORT_SPECIFIER = /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)["'`]([^"'`]+)["'`]/gu;
-const SCANNED_ROOTS = ["app", "components", "core", "features", "i18n", "ee", "hooks"];
-const BUNDLE_IMPORT = /(?:^|\/)bundles\/(?!index\.json$)/u;
-const MANIFEST_IMPORT = /raw-docs-manifest\.json$/u;
+const DATA_FILE = /(?:^|\/)bundles\/(?!index\.json$)|raw-docs-manifest\.json$/u;
 
-function repoPath(path: string): string {
-  return relative(REPO_ROOT, path).split(sep).join("/");
-}
-
-function scannedFiles(): string[] {
-  return SCANNED_ROOTS.flatMap((root) =>
-    walkFiles(join(REPO_ROOT, root), (path) => SOURCE_FILE.test(path) && !repoPath(path).includes("/__tests__/")),
+function dataFileImports(files: readonly string[], graph = repositoryGraph()): string[] {
+  return referencesTo(DATA_FILE, files, graph).map(
+    ({ file, line, specifier }) => `${file}:${line} imports ${specifier}`,
   );
 }
 
@@ -42,22 +36,27 @@ function catchAllTracingIncludes(): string[] {
   return [...(match?.[1] ?? "").matchAll(/"([^"]+)"/gu)].map((entry) => entry[1].replace(/^\.\//u, ""));
 }
 
-describe("runtime data files", () => {
-  it(
-    "keeps the template bundles and the raw docs manifest out of the webpack graph",
-    () => {
-      const imports = scannedFiles().flatMap((file) =>
-        [...readFileSync(file, "utf8").matchAll(IMPORT_SPECIFIER)].map((match) => ({
-          file: repoPath(file),
-          specifier: match[1],
-        })),
-      );
+describe("runtime data files", { timeout: REPO_SCAN_TIMEOUT_MS }, () => {
+  it("keeps the template bundles and the raw docs manifest out of the webpack graph", () => {
+    const files = repoFiles([...UI_DIRECTORIES, "core", "i18n", "hooks"], /\.(?:ts|tsx|mjs)$/u);
 
-      expect(imports.filter(({ specifier }) => BUNDLE_IMPORT.test(specifier))).toEqual([]);
-      expect(imports.filter(({ specifier }) => MANIFEST_IMPORT.test(specifier))).toEqual([]);
-    },
-    REPO_SCAN_TIMEOUT_MS,
-  );
+    expect(dataFileImports(files.filter((file) => !isTestPath(file)))).toEqual([]);
+  });
+
+  it("reports one bundle, all of them at once and the manifest, and lets the list of bundles pass", () => {
+    const sources = {
+      "core/all.ts": "const load = (slug: string) => import(`@/core/templates/bundles/${slug}.json`);\n",
+      "core/list.ts": 'import index from "./templates/bundles/index.json";\n',
+      "core/manifest.ts": 'export { default } from "@/generated/raw-docs-manifest.json";\n',
+      "core/one.ts": 'import bundle from "./templates/bundles/agency.json";\n',
+    };
+
+    expect(dataFileImports(Object.keys(sources), fixtureGraph(sources))).toEqual([
+      "core/all.ts:1 imports @/core/templates/bundles/${slug}.json",
+      "core/manifest.ts:1 imports @/generated/raw-docs-manifest.json",
+      "core/one.ts:1 imports ./templates/bundles/agency.json",
+    ]);
+  });
 
   it("traces every bundle and the manifest into every route", () => {
     const globs = catchAllTracingIncludes();

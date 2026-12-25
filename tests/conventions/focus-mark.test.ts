@@ -1,10 +1,8 @@
-import { join, relative } from "node:path";
-
 import postcss from "postcss";
 import { describe, expect, it } from "vitest";
 
 import { UI_DIRECTORIES } from "./scan-directories";
-import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, readSourceText, walkFiles } from "./walk";
+import { REPO_SCAN_TIMEOUT_MS, isTestPath, readSourceText, repoFiles } from "./walk";
 
 const MARKS = ["components/ui/focus-line.ts", "components/ui/focus-parts.ts"];
 const STYLE_SHEETS = ["styles/globals.css", "styles/marketing.css"];
@@ -15,15 +13,13 @@ const LINE_AT_REST = /(?<![\w:-])outline-hidden(?![\w-])/g;
 
 type Source = { file: string; text: string };
 
-function appSources(): Source[] {
-  return UI_DIRECTORIES.flatMap((directory) =>
-    walkFiles(join(REPO_ROOT, directory), (path) => /\.tsx?$/.test(path) && !path.includes("__tests__")),
-  )
-    .map((path) => ({ file: relative(REPO_ROOT, path), text: readSourceText(path) }))
-    .filter(({ file }) => !MARKS.includes(file));
+function sourcesWithoutTheMarks(): Source[] {
+  return repoFiles(UI_DIRECTORIES, /\.tsx?$/)
+    .filter((file) => !MARKS.includes(file) && !isTestPath(file))
+    .map((file) => ({ file, text: readSourceText(file) }));
 }
 
-function classesMatching(pattern: RegExp, sources = appSources()) {
+function classesMatching(pattern: RegExp, sources = sourcesWithoutTheMarks()) {
   return sources.flatMap(({ file, text }) =>
     text
       .split("\n")
@@ -87,7 +83,7 @@ describe("one always sees where the keyboard is", () => {
   it.each(STYLE_SHEETS)(
     "draws a line wherever %s draws a ring, because the contrast mode drops shadows, and always the same line",
     (styleSheet) => {
-      const css = readSourceText(join(REPO_ROOT, styleSheet));
+      const css = readSourceText(styleSheet);
       expect(ringsWithoutLine(css)).toEqual([]);
       expect(linesOfTheirOwn(css)).toEqual([]);
     },

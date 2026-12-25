@@ -32,6 +32,8 @@ vi.mock("../../../workspace-setup-actions", () => ({
   getWorkspaceSetupStatusAction: vi.fn().mockResolvedValue({ ok: false, failure: { kind: "conflict", issues: [] } }),
 }));
 
+import { reasonsOfInvalidControls } from "@/tests/helpers/invalid-controls";
+
 import { WorkspaceSetupStore } from "../workspace-setup.store";
 import { SetupQuestions, SetupQuestionsFooter } from "../setup-questions";
 import { PLAN_PROGRESS, SETUP_ID, setupPlan, setupView } from "./setup-view-fixture";
@@ -175,6 +177,28 @@ describe("SetupQuestions", () => {
     expect(container.querySelectorAll('[role="checkbox"]')).toHaveLength(5);
     act(() => button("WorkspaceSetup.interview.showMore 6")?.click());
     expect(container.querySelectorAll('[role="checkbox"]')).toHaveLength(11);
+  });
+
+  it("says below a question that was left empty what is missing, until it has an answer", () => {
+    render();
+
+    press("Enter");
+    expect(container.querySelector('[role="radiogroup"]')?.getAttribute("aria-invalid")).toBe("true");
+    expect(reasonsOfInvalidControls(container)).toEqual(["Common.errors.mustNotBeBlank"]);
+
+    press("1");
+    expect(store.currentQuestion.id).toBe("purpose");
+    expect(container.querySelector('[role="alert"]')).toBeNull();
+
+    act(() => button("OnboardingWizard.continue")?.click());
+    const group = container.querySelector('[role="group"]');
+    const reason = container.querySelector('[role="alert"]');
+    expect(reason?.textContent).toBe("Common.errors.mustNotBeBlank");
+    expect(group?.getAttribute("aria-describedby")).toBe(reason?.id);
+
+    act(() => container.querySelector<HTMLButtonElement>("#setup-purpose-deals")?.click());
+    expect(container.querySelector('[role="alert"]')).toBeNull();
+    expect(group?.hasAttribute("aria-describedby")).toBe(false);
   });
 
   it("suggests the steps and keeps them when the owner continues", () => {

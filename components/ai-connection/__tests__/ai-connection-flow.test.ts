@@ -41,12 +41,16 @@ vi.mock("@/core/utils/toast-zod-error-tree", () => ({
   toastZodErrorTree: feedback.toastZodErrorTree,
 }));
 
+vi.mock("@/core/stores/use-hydrated-intl-store", () => ({ useHydratedIntlStore: () => ({}) }));
+
 import { AiConnectionAppSetup } from "../ai-connection-app-setup";
 import { AiConnectionClaudeSetup } from "../ai-connection-claude-setup";
 import { AiConnectionConnectorSetup } from "../ai-connection-connector-setup";
 import { executeAiConnectionKeyCreation } from "../ai-connection-key-creation";
 import { AiConnectionOpenAiSetup } from "../ai-connection-openai-setup";
 import { AiConnectionProviderGrid } from "../ai-connection-provider-grid";
+
+const ACCOUNT_URL = "https://app.example/api/v1/mcp";
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -96,8 +100,6 @@ describe("executeAiConnectionKeyCreation", () => {
 });
 
 describe("AiConnectionConnectorSetup", () => {
-  const ACCOUNT_URL = "https://app.example/api/v1/mcp";
-
   it("pre-fills Claude with the account-wide URL and the plain connector name", () => {
     const html = renderToStaticMarkup(
       createElement(AiConnectionConnectorSetup, { mcpUrl: ACCOUNT_URL, provider: "claude" }),
@@ -124,6 +126,24 @@ describe("AiConnectionConnectorSetup", () => {
 describe("AiConnectionClaudeSetup", () => {
   it("remains observer-wrapped so the first Claude selection rerenders", () => {
     expect((AiConnectionClaudeSetup as unknown as { $$typeof?: symbol }).$$typeof).toBe(Symbol.for("react.memo"));
+  });
+
+  it("marks the button of a key that failed as wrong, with the reason, and not the frame around it", () => {
+    const html = renderToStaticMarkup(
+      createElement(AiConnectionClaudeSetup, {
+        store: { claudeMethod: "local", claudeClient: "claudeCode", hasError: true, apiKey: null } as never,
+        baseUrl: "https://app.example",
+        disabled: false,
+        mcpUrl: ACCOUNT_URL,
+        resultHeadingRef: null,
+        onCreate: vi.fn(),
+      }),
+    );
+    const invalid = html.match(/<[a-z0-9]+[^>]*aria-invalid="true"[^>]*>/gu) ?? [];
+
+    expect(invalid).toHaveLength(1);
+    expect(invalid[0]).toMatch(/^<button[^>]*aria-describedby="[^"]*api-key-action-claudeCode-error"/u);
+    expect(html).toContain('id="api-key-action-claudeCode-error" role="alert">');
   });
 });
 

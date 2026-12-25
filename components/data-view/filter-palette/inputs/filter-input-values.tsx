@@ -29,6 +29,13 @@ export const FilterInputValues = observer(function FilterInputValues({
   const current = store?.getValue(id);
   const value =
     rejected ?? (Array.isArray(current) ? current.filter((item): item is string => typeof item === "string") : []);
+
+  function reasonFor(values: string[]) {
+    return values.length > 100
+      ? t("Common.filters.selectionLimit", { count: 100 })
+      : t("Common.errors.invalidFilterValue");
+  }
+
   return (
     <div className="space-y-2">
       <span className="sr-only" id={labelId}>
@@ -39,6 +46,7 @@ export const FilterInputValues = observer(function FilterInputValues({
         arrayMode
         ariaLabelledBy={labelId}
         disabled={store?.isDisabled}
+        error={rejected && reasonFor(rejected)}
         id={id}
         label={null}
         renderChip={(item, endContent) => (
@@ -50,12 +58,7 @@ export const FilterInputValues = observer(function FilterInputValues({
         onValueChange={(next) => {
           if (next.length > 100 || next.some((item) => !validScalarFilterValue(item, column))) {
             setRejected(next);
-            toast.error(
-              next.length > 100
-                ? t("Common.filters.selectionLimit", { count: 100 })
-                : t("Common.errors.invalidFilterValue"),
-              { id: labelId },
-            );
+            toast.error(reasonFor(next), { id: labelId });
             return;
           }
           setRejected(undefined);
@@ -63,14 +66,6 @@ export const FilterInputValues = observer(function FilterInputValues({
           store?.onChange(id, next);
         }}
       />
-
-      {rejected && (
-        <p className="text-xs text-destructive" role="alert">
-          {rejected.length > 100
-            ? t("Common.filters.selectionLimit", { count: 100 })
-            : t("Common.errors.invalidFilterValue")}
-        </p>
-      )}
     </div>
   );
 });

@@ -1,0 +1,7 @@
+{
+  "app/[locale]/(static)/components/homepage-follow-up-motion.ts": 1,
+  "app/[locale]/(static)/components/homepage-product-stage.tsx": 1,
+  "components/marketing/homepage-viewport-video.tsx": 2,
+  "components/marketing/source-badge.tsx": 1,
+  "components/marketing/visuals/golden-story-visual.tsx": 2
+}

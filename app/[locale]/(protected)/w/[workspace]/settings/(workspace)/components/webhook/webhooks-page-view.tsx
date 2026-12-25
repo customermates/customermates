@@ -30,6 +30,7 @@ import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FilterOperatorKey } from "@/core/base/base-query-builder";
 
 import { useWebhookColumns } from "./use-webhook-columns";
+import { WebhookModal } from "./webhook-modal";
 import { WebhooksPageSkeleton } from "./webhooks-page-skeleton";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 import type { FocusKind } from "@/components/focus/focus-href";
@@ -182,12 +183,16 @@ const WebhooksPageViewContent = observer(function WebhooksPageView({ initialWebh
     }
   }
   return (
-    <DataViewLayout
-      showPagination={pageState === "content" && view !== "board" && !webhooksStore.isGrouped}
-      store={webhooksStore}
-    >
-      {body}
-    </DataViewLayout>
+    <>
+      <DataViewLayout
+        showPagination={pageState === "content" && view !== "board" && !webhooksStore.isGrouped}
+        store={webhooksStore}
+      >
+        {body}
+      </DataViewLayout>
+
+      <WebhookModal />
+    </>
   );
 });
 

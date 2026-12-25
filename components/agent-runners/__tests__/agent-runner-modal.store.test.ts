@@ -11,7 +11,6 @@ const refresh = vi.fn();
 function makeStore() {
   const rootStore = {
     agentRunnerActions: actions,
-    registerModalStore: vi.fn(),
     localeStore: { getTranslation: (key: string) => key },
     userStore: { user: { id: "u", role: { isSystemRole: true } }, can: () => true },
     agentRunnersStore: { refresh },

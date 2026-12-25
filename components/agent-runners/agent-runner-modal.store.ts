@@ -15,7 +15,7 @@ export class AgentRunnerModalStore extends BaseModalStore<CreateAgentRunnerData>
   public serverUrl: string | null = null;
 
   constructor(rootStore: RootStore) {
-    super(rootStore, BLANK_RUNNER, Resource.api);
+    super(rootStore, BLANK_RUNNER, Resource.api, { register: false });
 
     makeObservable(this, {
       createdToken: observable,

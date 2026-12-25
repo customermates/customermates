@@ -53,18 +53,23 @@ vi.mock("@/app/[locale]/(protected)/w/[workspace]/dashboard/components/record-ma
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/dashboard/actions", () => ({
   readCalendarWidgetWindowAction: vi.fn(),
 }));
+vi.mock("@/app/[locale]/(protected)/w/[workspace]/dashboard/components/widget-modal.store", () => ({
+  WidgetModalStore: vi.fn(function widgetModalStore(rootStore: unknown) {
+    return {
+      rootStore,
+      add: vi.fn(),
+      availableKinds: ["chart"],
+      connect: () => () => undefined,
+      loadById: (id: string) => {
+        harness.focusedAtOpen = document.activeElement;
+        harness.loadById(id);
+      },
+      setExpandedSection: vi.fn(),
+    };
+  }),
+}));
 vi.mock("@/core/stores/root-store.provider", () => {
   const widget = { id: "widget-1", name: "Total Deal Value", kind: "chart", measure: { source: { typeId: "deal" } } };
-  const widgetModalStore = {
-    add: vi.fn(),
-    availableKinds: ["chart"],
-    availableEntityTypes: ["contact"],
-    loadById: (id: string) => {
-      harness.focusedAtOpen = document.activeElement;
-      harness.loadById(id);
-    },
-    setExpandedSection: vi.fn(),
-  };
   const widgetsStore = {
     dataRequest: { status: "ready" },
     items: [widget],
@@ -73,7 +78,8 @@ vi.mock("@/core/stores/root-store.provider", () => {
     refreshQuery: vi.fn(),
     setItems: vi.fn(),
   };
-  return { useRootStore: () => ({ widgetModalStore, widgetsStore, recordWorkspaceStore: { navigation: null } }) };
+  const windows = { registerModalStore: vi.fn(), unregisterModalStore: vi.fn() };
+  return { useRootStore: () => ({ ...windows, widgetsStore, recordWorkspaceStore: { navigation: null } }) };
 });
 
 import { DashboardPageView } from "@/app/[locale]/(protected)/w/[workspace]/dashboard/components/dashboard-page-view";
