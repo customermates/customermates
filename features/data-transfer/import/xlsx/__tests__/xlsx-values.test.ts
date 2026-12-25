@@ -309,6 +309,14 @@ describe("xlsx value parsing", () => {
     expect(parseXlsxFieldCell("maybe", fields.active, null)).toMatchObject({ ok: false, code: "invalidBoolean" });
   });
 
+  it("reads yes and no in every language of the app, with or without signs around the word", () => {
+    for (const text of ["Yes", "Sí", "Tak", "Sim", "WAAR", "PRAWDA", "VERDADEIRO", "on", "✔", "✓", "Ja ✓", "Sì!"])
+      expect(parseXlsxBoolean(text), text).toBe(true);
+    for (const text of ["No", "Nee", "Nie", "Não", "ONWAAR", "FAŁSZ", "off", "non.", "(não)"])
+      expect(parseXlsxBoolean(text), text).toBe(false);
+    for (const text of ["", "?", "2", "maybe", "yes or no"]) expect(parseXlsxBoolean(text), text).toBeNull();
+  });
+
   it("validates web addresses and keeps text as it is", () => {
     expect(parseXlsxFieldCell("ada at example", fields.email, null)).toEqual({
       ok: true,

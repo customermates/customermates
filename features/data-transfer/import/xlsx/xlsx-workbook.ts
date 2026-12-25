@@ -10,7 +10,7 @@ export type XlsxSheet = { name: string; headers: string[]; rows: XlsxRow[] };
 
 export type XlsxWorkbook = { sheets: XlsxSheet[] };
 
-export type XlsxFileProblem = "tooLarge" | "tooManyRows" | "empty" | "unreadable";
+export type XlsxFileProblem = "tooLarge" | "tooManyColumns" | "tooManyRows" | "empty" | "unreadable";
 
 const XLSX_MAX_FILE_BYTES = 10 * 1024 * 1024;
 
@@ -57,19 +57,27 @@ type ReadableSheet = {
   getRow: (index: number) => { values: unknown };
 };
 
-function rowValues(sheet: ReadableSheet, index: number): unknown[] {
+function rowCells(sheet: ReadableSheet, index: number): { cells: XlsxCell[]; blank: boolean; tooWide: boolean } {
   const values = sheet.getRow(index).values;
-  return Array.isArray(values) ? values.slice(1, XLSX_MAX_COLUMNS + 1) : [];
+  const all = Array.isArray(values) ? values.slice(1).map(xlsxCellValue) : [];
+  const isBlank = (cell: XlsxCell) => xlsxCellText(cell) === "";
+  return {
+    cells: all.slice(0, XLSX_MAX_COLUMNS),
+    blank: all.every(isBlank),
+    tooWide: !all.slice(XLSX_MAX_COLUMNS).every(isBlank),
+  };
 }
 
-function readSheet(sheet: ReadableSheet): XlsxSheet {
-  const headerCells = rowValues(sheet, 1).map(xlsxCellValue);
+function readSheet(sheet: ReadableSheet): XlsxSheet | "tooManyColumns" | "tooManyRows" {
+  const { cells: headerCells, tooWide } = rowCells(sheet, 1);
+  if (tooWide) return "tooManyColumns";
   const rows: XlsxRow[] = [];
   let width = headerCells.length;
   for (let index = 2; index <= sheet.rowCount; index += 1) {
-    const cells = rowValues(sheet, index).map(xlsxCellValue);
-    if (cells.every((cell) => cell === null || xlsxCellText(cell) === "")) continue;
-    if (rows.length >= XLSX_MAX_ROWS) throw new Error("tooManyRows");
+    const { cells, blank, tooWide } = rowCells(sheet, index);
+    if (blank) continue;
+    if (tooWide) return "tooManyColumns";
+    if (rows.length >= XLSX_MAX_ROWS) return "tooManyRows";
     width = Math.max(width, cells.length);
     rows.push({ sheetRow: index, cells });
   }
@@ -89,12 +97,9 @@ type WorkbookResult = { ok: true; workbook: XlsxWorkbook } | { ok: false; proble
 function collectSheets(readable: ReadableSheet[]): WorkbookResult {
   const sheets: XlsxSheet[] = [];
   for (const sheet of readable) {
-    try {
-      const read = readSheet(sheet);
-      if (read.headers.some(Boolean) && read.rows.length > 0) sheets.push(read);
-    } catch {
-      return { ok: false, problem: "tooManyRows" };
-    }
+    const read = readSheet(sheet);
+    if (typeof read === "string") return { ok: false, problem: read };
+    if (read.headers.some(Boolean) && read.rows.length > 0) sheets.push(read);
   }
   return sheets.length ? { ok: true, workbook: { sheets } } : { ok: false, problem: "empty" };
 }

@@ -3264,6 +3264,7 @@
       "problems": {
         "empty": "De werkmap heeft geen blad met een koptekstrij en gegevens.",
         "tooLarge": "De werkmap is groter dan 10 MB.",
+        "tooManyColumns": "Een blad kan maximaal 200 kolommen bevatten.",
         "tooManyRows": "Een blad kan maximaal 5000 rijen bevatten.",
         "unreadable": "Die werkmap kon niet worden gelezen."
       },

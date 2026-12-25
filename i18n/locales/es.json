@@ -3264,6 +3264,7 @@
       "problems": {
         "empty": "El libro no tiene ninguna hoja con fila de encabezado y datos.",
         "tooLarge": "El libro supera los 10 MB.",
+        "tooManyColumns": "Una hoja puede tener como máximo 200 columnas.",
         "tooManyRows": "Una hoja puede tener como máximo 5000 filas.",
         "unreadable": "No se pudo leer ese libro."
       },

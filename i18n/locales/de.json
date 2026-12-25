@@ -3264,6 +3264,7 @@
       "problems": {
         "empty": "Die Arbeitsmappe hat kein Tabellenblatt mit Kopfzeile und Daten.",
         "tooLarge": "Die Arbeitsmappe ist größer als 10 MB.",
+        "tooManyColumns": "Ein Tabellenblatt darf höchstens 200 Spalten enthalten.",
         "tooManyRows": "Ein Tabellenblatt darf höchstens 5000 Zeilen enthalten.",
         "unreadable": "Diese Arbeitsmappe konnte nicht gelesen werden."
       },
