@@ -9,15 +9,10 @@ export const HOMEPAGE_CAPTURE_PROVENANCE = {
   capturedOn: run.capturedOn,
   claim: "Real Customermates interface with synthetic demo data. Not a customer workspace and not a measured result.",
   environment:
-    "Isolated local instance, APP_MODE=demo, fresh PostgreSQL migrated and seeded with prisma db seed, small-business demo workspace (kleine-unternehmen for German)",
+    "Isolated local instance, APP_MODE=demo, fresh PostgreSQL migrated and seeded with prisma db seed, small-business demo workspace of each language, written for it with its own people, companies and wording (kleine-unternehmen for German, pymes for Spanish, pequenas-empresas for Portuguese, male-firmy for Polish, kleine-bedrijven for Dutch)",
   productRef: run.productRef,
-  localeRun: {
-    capturedOn: "2026-11-11",
-    note: "Spanish, Portuguese, Polish and Dutch captured in their own run on the demo stories written for them (workspaces pymes, pequenas-empresas, male-firmy, kleine-bedrijven), with their own people, companies and wording",
-    productRef: "edf88e66d",
-  },
   renderer:
-    "Chromium via Playwright (scripts/capture-homepage.ts) in the page locale and the workspace time zone, device scale factor 2 or 2.5, theme set through next-themes",
+    "Chromium via Playwright (scripts/capture-homepage.ts) in the page locale and the workspace time zone, device scale factor 2 or 2.5, theme set through next-themes; the demo's invitation at the foot of the side menu is left out, as in the live demo that opens over the picture",
 } as const;
 
 export const HOMEPAGE_CAPTURE_SHA256: Record<
@@ -45,6 +40,13 @@ export const HOMEPAGE_CAPTURE_EVIDENCE: Record<HomepageCaptureName, CaptureEvide
     scenario: "Contact record of James Finch (Jakob Fink in German) with fields, channels and cross-channel history",
     viewport: { height: 900, width: 1440 },
   },
+  "homepage-contacts": {
+    clipped: false,
+    route: "/[locale]/w/[workspace]/records/[contacts]",
+    scenario:
+      "Contacts list in the view Who's who (Wer ist wer in German) with job title, company, decision role and contact details",
+    viewport: { height: 900, width: 1440 },
+  },
   "homepage-pipeline": {
     clipped: false,
     route: "/[locale]/w/[workspace]/records/[deals]",
@@ -60,9 +62,9 @@ export const HOMEPAGE_CAPTURE_EVIDENCE: Record<HomepageCaptureName, CaptureEvide
   },
   "homepage-routines": {
     clipped: false,
-    route: "/[locale]/w/[workspace]/routines",
+    route: "/[locale]/w/[workspace]/automations",
     scenario:
-      "Routines list with owners, schedules, triggers and last runs of the small-business workspace (kleine-unternehmen in German)",
+      "Automations list with schedules, triggers, status and last runs; the member's saved settings leave out the owner, the steps, the runs of the last 30 days and the creation date",
     viewport: { height: 900, width: 1440 },
   },
   "homepage-configure": {
@@ -94,9 +96,9 @@ export const HOMEPAGE_CAPTURE_EVIDENCE: Record<HomepageCaptureName, CaptureEvide
   },
   "homepage-usecase-connect": {
     clipped: true,
-    route: "/[locale]/w/[workspace]/settings/api-keys",
+    route: "/[locale]/w/[workspace]/settings/connections",
     scenario:
-      "The Add an API key dialog of the small-business workspace on its own, without the scrim and the page behind it: the standard key and the quick connections for Claude, ChatGPT and Codex, Cursor and Gemini, opened at 1440 px and narrowed to 520 px so the choices stack as in a use-case card",
+      "The New API key dialog of the small-business workspace on its own, without the scrim and the page behind it: the standard key and the quick connections for Claude, ChatGPT and Codex, Cursor, Gemini, Grok, Langdock and other MCP clients, opened at 1440 px and narrowed to 520 px so the choices stack as in a use-case card",
     viewport: { height: 900, width: 520 },
   },
   "homepage-usecase-calendar": {
@@ -181,9 +183,8 @@ export const HOMEPAGE_CAPTURE_EVIDENCE: Record<HomepageCaptureName, CaptureEvide
   },
   "homepage-routines-mobile": {
     clipped: false,
-    route: "/[locale]/w/[workspace]/routines",
-    scenario:
-      "Routines list of the small-business workspace on a phone, the viewport narrowed to the right edge of the Owner column",
+    route: "/[locale]/w/[workspace]/automations",
+    scenario: "Automations list on a phone-width viewport",
     viewport: { height: 844, width: 390 },
   },
   "homepage-configure-mobile": {

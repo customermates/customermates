@@ -1,766 +1,766 @@
 {
-  "capturedOn": "2026-11-11",
+  "capturedOn": "2026-12-25",
   "entries": [
     {
       "key": "smb:en:light",
-      "mainSha256": "1af9870ff97f0fa47a7a6de64b837c3512daab892414168b2cfc9162eadb4101",
+      "mainSha256": "03e7a1e0209d0c9c86b58d93c1ea8dadcc1bfa4c0536183c54a6cfb9b65962d3",
       "navRoute": "/en/w/small-business/dashboard",
-      "navSha256": "5db74c0710f516ab4059a4eb426e3d13d318c2a2678ab55f5493af0b20a719cc",
+      "navSha256": "c2d0468dfd7eca566953799d5f222629b5a406d2b2f672caba2290203a1a02f4",
       "route": "/en/w/small-business/dashboard"
     },
     {
       "key": "smb:en:dark",
-      "mainSha256": "ad85e921ad987e8c9f39b0ddcfbdef4b4b081eaa9abbe1eac291ff41e2ba3588",
+      "mainSha256": "71d7bb61c2f49652ca62a611fe2c40f21df70af33e229236e74652c2cacc4b18",
       "navRoute": "/en/w/small-business/dashboard",
-      "navSha256": "29cb90d4ab8a3551f10691cb03141feeffe3a315b9b4ab302b172e9ffc8059ea",
+      "navSha256": "d5b824a082a22de0a01ab424a5c3bab615d27f6c453a1c2361c12f84cc972343",
       "route": "/en/w/small-business/dashboard"
     },
     {
       "key": "smb:de:light",
-      "mainSha256": "e79b7ff61806ded74bc2096e32172ba72cfd1e369abb98392a5b6efcfa958022",
+      "mainSha256": "b9dafbeccfe8b2f3710cd052f711e803a08c0fd2d5967992147c867ddc0a1600",
       "navRoute": "/de/w/kleine-unternehmen/dashboard",
-      "navSha256": "b0c54312700a6e37e50886ab370306be3478c173a489c387dec5c0f5d749e814",
+      "navSha256": "a3704bf556fa16870147bd48c3368164b9deca6140b4374bb0fef1dadb7bc7e5",
       "route": "/de/w/kleine-unternehmen/dashboard"
     },
     {
       "key": "smb:de:dark",
-      "mainSha256": "27e12342246d1262c6df1a082bacedc892585536bca125185b802ce7237ab614",
+      "mainSha256": "0499cc11af125fdb3b1352bb256a486aa3791b8e1493ba6ae6215f58924ceaf0",
       "navRoute": "/de/w/kleine-unternehmen/dashboard",
-      "navSha256": "1320e3068cd925cd1a62475ef3e2e67fb88b39ca2b287a7adc90fe61e67f8766",
+      "navSha256": "482d7dd3f0000c382aed0c013d224880f17d0ab68ee5dfe007ccb1d8d416960a",
       "route": "/de/w/kleine-unternehmen/dashboard"
     },
     {
       "key": "smb:es:light",
-      "mainSha256": "fd31ef3e9aff3cd98d966e0cf20fe6f4221b180f204711c09c49954d0e153a67",
+      "mainSha256": "104def4e31f06c635fb4f71d55fb07a5d397fe19c0c13e4d1069e1efc7c3db82",
       "navRoute": "/es/w/pymes/dashboard",
-      "navSha256": "31820ac9cb0ff692b39d453d3c289b41b33f96c9c5d876dd1e82b8a0efa94621",
+      "navSha256": "32189d584995ce74b49d82c539472da4a73fbceac0e7f3c97c704efb0de4d175",
       "route": "/es/w/pymes/dashboard"
     },
     {
       "key": "smb:es:dark",
-      "mainSha256": "4353d40f47ceeb43359d24edd1d0e26589538e3cab2c137195a7c53095a41ae0",
+      "mainSha256": "cbb988f959ea1bb257ca53eecad36dbb75abe3c7541f0b9376fb9e49493be136",
       "navRoute": "/es/w/pymes/dashboard",
-      "navSha256": "050736e3ecba700b4346620cdfb7b6db2638fd660ce38a105d3d3fe81d99ffcf",
+      "navSha256": "927b30687a492a68af9f9289aacb51e1407d031c59fc5b8f87639fb868727958",
       "route": "/es/w/pymes/dashboard"
     },
     {
       "key": "smb:pt:light",
-      "mainSha256": "9e4dd2967d40946298236c764b782813c16a9077e12467c574aee7fd957f5f83",
+      "mainSha256": "d9543dd7f49fff0bd45482cad858027334bbaad8d19d69314128326d1bfd7b26",
       "navRoute": "/pt/w/pequenas-empresas/dashboard",
-      "navSha256": "26cd7e0c5eab1703a6e2372124a2536bce9ed7a4d1c8db42bdad2ff2c8d1f493",
+      "navSha256": "913eea4fe626bdd833aa86b1256460527057028b76d1eeb1091100c04c708273",
       "route": "/pt/w/pequenas-empresas/dashboard"
     },
     {
       "key": "smb:pt:dark",
-      "mainSha256": "52d80c57604f3f01cc4b82ab333c204c5cb231ee3a3a909939842a60dcafbe90",
+      "mainSha256": "652b5ee7f8e200d650279541ad04722e7ffbba1cf762b5fae5f525997d22150a",
       "navRoute": "/pt/w/pequenas-empresas/dashboard",
-      "navSha256": "c3413ae25d7346c4f92e42257856b376c061a12bc664102fe1685b785f5adff4",
+      "navSha256": "7152732a74a81e1979d70f95dbc92ce20e79de3ff7779dc60482b78450390587",
       "route": "/pt/w/pequenas-empresas/dashboard"
     },
     {
       "key": "smb:pl:light",
-      "mainSha256": "8dbb8fb31b89ed55d54b3bc6889f18ced32b5cca3df5e19981ffbfe5e85bd65d",
+      "mainSha256": "5b2e040b49edfc3f306dd016351edd0af73f4f9f3083de02f7df46c4206993ab",
       "navRoute": "/pl/w/male-firmy/dashboard",
-      "navSha256": "5c79f4de4d957fdd151bc09f0eb5559af7ff3bc7cb0dc47584aea7a0f21dc6cd",
+      "navSha256": "9f7f6aff260dede3bd4637a7873dbb1d49ca91695bacf5395b94bb05e732e84e",
       "route": "/pl/w/male-firmy/dashboard"
     },
     {
       "key": "smb:pl:dark",
-      "mainSha256": "8ed26ac88dbf8cc9c3a8b71f217797eba2c7d8abff90dbd5cabe39e2812c5bd9",
+      "mainSha256": "d4ad691b502ccf91d5481ad1480dc6fd667b92e7be273c3585ecb7ae47168720",
       "navRoute": "/pl/w/male-firmy/dashboard",
-      "navSha256": "d9e4bda414854e06438bdec097554d36f7f88e2a7b0de090cf6add2e179d070b",
+      "navSha256": "49f338b863f6d689fff4ce46c4f0c2f1068b025f3e5415a9732f621adff405f1",
       "route": "/pl/w/male-firmy/dashboard"
     },
     {
       "key": "smb:nl:light",
-      "mainSha256": "1d490a64f092749f7e9a731edd6ba0e8a0217ca45e779579f8f87240b57d9c26",
+      "mainSha256": "af4aab95e9c063fafaff15a56759a23716bf70100399444de4edc0458641c44e",
       "navRoute": "/nl/w/kleine-bedrijven/dashboard",
-      "navSha256": "def594c0b515c87a84eea373d8a8342534f50136f4485ebf1c3124276fea468b",
+      "navSha256": "0c7f7058893007e1190cec7529ce204a2306e551b311d900974443fd71b91992",
       "route": "/nl/w/kleine-bedrijven/dashboard"
     },
     {
       "key": "smb:nl:dark",
-      "mainSha256": "cc32201722f1f202a4d7b0f84ea5eb503304193ac9e33ab450e5a608564a5aa6",
+      "mainSha256": "b1727af2af3a7ef7b4d342b379a789169407d44b8649f9a2fa3562a8f3cbdf76",
       "navRoute": "/nl/w/kleine-bedrijven/dashboard",
-      "navSha256": "4a43c18173d227cd19828d9debeae17f7c67ca433af7f0a7bfec5e8cc7aa6596",
+      "navSha256": "d1087a23c77b31df234057ebb0da0174b83af600909d9d27c3d974e6b520b142",
       "route": "/nl/w/kleine-bedrijven/dashboard"
     },
     {
       "key": "consultants:en:light",
-      "mainSha256": "4b28ef98e3edc92c1646958ce1dfaf87fc1db63bc0a247d5de1301df5462d714",
+      "mainSha256": "98889f35b6155cba2e41d21d21fb682430f3036edc87dbab8ceadd3ece17d605",
       "navRoute": "/en/w/consultants/records/7c0f67eb-0740-8230-8c6d-c63d21920ddd?view=1f100000-5100-4000-8000-000000000002",
-      "navSha256": "fe7f19de155e99511c4304bb89af406bdc7a5aa1ef1ebf31e6b2afe1a33491bd",
+      "navSha256": "e1a1fb1b78392a362e92ba5ff0040748ce9c9180072221f7902a5ccdcf3ebf28",
       "route": "/en/w/consultants/dashboard"
     },
     {
       "key": "consultants:en:dark",
-      "mainSha256": "caa1b1f40ef57de251e54dd0b27122551aa42684f062438889f9a82c38ed230e",
+      "mainSha256": "7ddbf25467fcf3f0e77cbc859c04711e3590e8d5a9b4dbf0a0678ee63bd99519",
       "navRoute": "/en/w/consultants/records/7c0f67eb-0740-8230-8c6d-c63d21920ddd?view=1f100000-5100-4000-8000-000000000002",
-      "navSha256": "58402041bbfeb9b35a8778e5623771542edd8a32c3ff4e62bb34adfcce21949b",
+      "navSha256": "e0250c1c5980d19832d7a80ddff2da8a9e498b5eb614652a5b73c3e677a834a0",
       "route": "/en/w/consultants/dashboard"
     },
     {
       "key": "consultants:de:light",
-      "mainSha256": "3d698caa39f9f203bef954387701dedf2ddf1d53cde6e4ff012f11b6e8ae0376",
+      "mainSha256": "63226a91223bb43f68c1d94923add5de6777ff4ebc607be46b466ae55499f705",
       "navRoute": "/de/w/beratung/records/08eef326-1d0b-8a53-8ec9-288aacd109e4?view=1f100000-5110-4000-8000-000000000002",
-      "navSha256": "21cac0e00386ed448dfbed54fa7eec9634130c5d9c3a9cf0547389cc8e1cead6",
+      "navSha256": "79cc06fce28e23fdde35fff470a17046f4a802bcdf264a1dca07e476712418a4",
       "route": "/de/w/beratung/dashboard"
     },
     {
       "key": "consultants:de:dark",
-      "mainSha256": "63d616ebf497930d8a4a9119145ce70bf9399afbf678ee248d9b83584ba94372",
+      "mainSha256": "34e03aaeb3a9bd41f46af7417fc8e50f01a21b13ec039ef4e5704cddc94ea0cb",
       "navRoute": "/de/w/beratung/records/08eef326-1d0b-8a53-8ec9-288aacd109e4?view=1f100000-5110-4000-8000-000000000002",
-      "navSha256": "8d0c90f40fefcd83d58473edaf23af6ae3be68d8c9ec0d9b0706cbad87c4c37d",
+      "navSha256": "d1a5c43e0ac5fd24b71abb31ebe4f37b468ee494b9ca42173e50045c4f8804d7",
       "route": "/de/w/beratung/dashboard"
     },
     {
       "key": "consultants:es:light",
-      "mainSha256": "f5c84a04c036b56dc1425f9c7e77a827de76961a1e15b4b02c4ce15cc5ca7843",
+      "mainSha256": "2b971a18bf068e42eac1f544cc4a18c793d625d7413b81799d9263b6c6cf45c5",
       "navRoute": "/es/w/consultoria/records/2360d744-715d-88bc-871d-a53030024d87?view=1f100000-5120-4000-8000-000000000002",
-      "navSha256": "92b2c1e5ea8e606fd06fa2f484ceac689d1b87eaa1cf3069d59da822ff85a5a5",
+      "navSha256": "a60bfd8f62fa2ac4438843e5b4e26cde2bde66bf0b0c17a4f9995a5b5f45796d",
       "route": "/es/w/consultoria/dashboard"
     },
     {
       "key": "consultants:es:dark",
-      "mainSha256": "cd3d556baf3b5cbc21d144a3ccbe3f89bc6e7e2a8aaafc8d2c06acae7420f385",
+      "mainSha256": "82ad7e1e881dbf26b5859577bd2609343986403da9017b06f911692bc6e9bed5",
       "navRoute": "/es/w/consultoria/records/2360d744-715d-88bc-871d-a53030024d87?view=1f100000-5120-4000-8000-000000000002",
-      "navSha256": "55caa44779a4f88bec91b6a130de7abb8772d58337c9ab3bacfc26721927a86c",
+      "navSha256": "c01b862847c4513cb81448ba5600e0c19a6264fd16d2f2d672e24fe060d2aa30",
       "route": "/es/w/consultoria/dashboard"
     },
     {
       "key": "consultants:pt:light",
-      "mainSha256": "2e1aead4787edbb19823de6e16b1d07bf4c711978314da22be5d59dfeb691001",
+      "mainSha256": "c771c9b7c576796f9873b6b6150c9c25086f7f4d427c342c4a4dc77b3ddc181f",
       "navRoute": "/pt/w/consultores/records/c1bea1d0-ea2a-8507-8a6d-c919cca68305?view=1f100000-5130-4000-8000-000000000002",
-      "navSha256": "50d34354a628a9f6429823945e0bd57f7193c706f30076b90b776b73605979bf",
+      "navSha256": "9e275d6c000b0fbd02eede91fe59ec18b73cff198bfded65c3d45b1444f20453",
       "route": "/pt/w/consultores/dashboard"
     },
     {
       "key": "consultants:pt:dark",
-      "mainSha256": "d3cfaff80e18931303922eb895f1d03d97f5f89448a1823677ead77f4d605d01",
+      "mainSha256": "886266b046008abfd3ad85a3990a07de038d670880fa2161f9a0fcb21f6c5239",
       "navRoute": "/pt/w/consultores/records/c1bea1d0-ea2a-8507-8a6d-c919cca68305?view=1f100000-5130-4000-8000-000000000002",
-      "navSha256": "e907a3fc9fc10d8a0471a61a879a6227b33a62aaf319506ceead42931985beca",
+      "navSha256": "1a9efc3e9e98c1f72406905a9e785e2bf289a9f1dbe9bd6da1bd8f0f32619cfe",
       "route": "/pt/w/consultores/dashboard"
     },
     {
       "key": "consultants:pl:light",
-      "mainSha256": "31024bf7d82b1ccd3296d20afb2590ce617c5e5900f9bf2dd3849d6a4d27251a",
+      "mainSha256": "da52dce64526d4db852b93fe29a85cb1b56f95d79397911a816342ec6a1c2fe0",
       "navRoute": "/pl/w/doradztwo/records/d863b995-f33a-808d-8d9a-475212be2c86?view=1f100000-5140-4000-8000-000000000002",
-      "navSha256": "46d1b19c422d92c07b41d47f09c382894521f48f76bb4c6c3d34a3748c11fbc4",
+      "navSha256": "b32ff237c472e975e899b18ddb6f1375f357e821a5b5dfb88d7b243c821562f4",
       "route": "/pl/w/doradztwo/dashboard"
     },
     {
       "key": "consultants:pl:dark",
-      "mainSha256": "9b2c0c917d36275114e2db0517cac6d2b0e01b8b870929ecfd80762f1c83aba2",
+      "mainSha256": "f94a9d12f3839e0663cf2438a83b1f9373c6db221990b5550c2f063a5c04c777",
       "navRoute": "/pl/w/doradztwo/records/d863b995-f33a-808d-8d9a-475212be2c86?view=1f100000-5140-4000-8000-000000000002",
-      "navSha256": "dc386bc43ee4fe3bd1948f4441c4a2354614383cb285b72bf48e74766506d9a4",
+      "navSha256": "0f8d327e577f5e87d97388e2808c795353ca8b2c8815a7127fe93c60ede95e72",
       "route": "/pl/w/doradztwo/dashboard"
     },
     {
       "key": "consultants:nl:light",
-      "mainSha256": "d3975e5f027b5fca5308f338b9e065335206f0909d1b9f9b7a3a62a395813525",
+      "mainSha256": "9f81b18af41c67244c6d3e5b99e32f10708763cc23d2e6eede1f2985b2d73097",
       "navRoute": "/nl/w/advies/records/5faf2d3c-1fd7-82d7-8efc-1e4a8ae30adb?view=1f100000-5150-4000-8000-000000000002",
-      "navSha256": "aa17642ac76f5cc2635c7ef6657aa86d56243357c84a1718c87770113532b3ed",
+      "navSha256": "6592ca0b896ac80f1d4cd2c5b788b6b2ecf61548a23bd5059e54eb3ef153d6cf",
       "route": "/nl/w/advies/dashboard"
     },
     {
       "key": "consultants:nl:dark",
-      "mainSha256": "e80f7aed97053913a4be54f7218c11bca03e925dc6489f19ead1dcfcd52df6ce",
+      "mainSha256": "9948ebe28ca302bb455d8f6c332597c57f6164cd8f4a9dd5381af789e3574689",
       "navRoute": "/nl/w/advies/records/5faf2d3c-1fd7-82d7-8efc-1e4a8ae30adb?view=1f100000-5150-4000-8000-000000000002",
-      "navSha256": "15dd51e89fb9be670abbd787d1ceb8af00095386054075eccffd17ec7a816fa5",
+      "navSha256": "4cf942957d6258d34def5d0d8eb3cf7a6ff0c791e2a190522668d4f06a975850",
       "route": "/nl/w/advies/dashboard"
     },
     {
       "key": "agencies:en:light",
-      "mainSha256": "f43b76ee74d1630cf33792bcf36190a8abfb550897e47f6d836eb266cfb2e056",
+      "mainSha256": "712dfd87c605c97c11b0775809a79c387bbaef7778e7a45e15bbff901b290ce9",
       "navRoute": "/en/w/agencies/records/7c9cb8af-257b-87ea-8a8e-6c5dec71d826?view=1f100000-5200-4000-8000-000000000001",
-      "navSha256": "79d526b15e599da362cc47ae7f26eb2e362f13623a8dc77a1966826adc96733c",
+      "navSha256": "cec101ef1d182689590b2ac95110c9519790a083a8f32b7b610db3f1956908a0",
       "route": "/en/w/agencies/dashboard"
     },
     {
       "key": "agencies:en:dark",
-      "mainSha256": "c6cea1e5d29071e2a78f5df7a2671f96bd6cad39f683c8d8be34deab2f759b01",
+      "mainSha256": "53d8001651123a3e90adcf582cb54eeab1e357f2f0d73f58de0a0e3e13e8d62d",
       "navRoute": "/en/w/agencies/records/7c9cb8af-257b-87ea-8a8e-6c5dec71d826?view=1f100000-5200-4000-8000-000000000001",
-      "navSha256": "cef7db3a841aef790b5935c0df9cf9b0416376d72e2e6c082290a0a7fce3c6ac",
+      "navSha256": "cf8370a318bf5553cfeb9648eb80d350e939efec3f0553b97271e0d735145e9f",
       "route": "/en/w/agencies/dashboard"
     },
     {
       "key": "agencies:de:light",
-      "mainSha256": "e9fc859c7535a336fe410a2ed0b97a60bd1796420838b350f437d7d2bde3bb01",
+      "mainSha256": "c8c2293974e7fedfd4867aefcd523723863f3524e182c1b011c726ae5f0df382",
       "navRoute": "/de/w/agenturen/records/9d4fde54-a01d-8ab5-8004-6d8f8b1eaf2b?view=1f100000-5210-4000-8000-000000000001",
-      "navSha256": "cfb2e071a2df30bc97ffcefdcf6ed8c91495405e6cfaf84052dfc19c0cdb726b",
+      "navSha256": "eef3e29d206370eed4131fed7ab69a428dc654a0661bc1eeded79be9935345b5",
       "route": "/de/w/agenturen/dashboard"
     },
     {
       "key": "agencies:de:dark",
-      "mainSha256": "916660cc51d36330a2cc31d0cf4a4fe8a5ab0ce821f8f390dea2388f0341fafe",
+      "mainSha256": "bcf4c3a8708a5d59dac293a46f5de767e66ae15eb486661c77454f170bcc8817",
       "navRoute": "/de/w/agenturen/records/9d4fde54-a01d-8ab5-8004-6d8f8b1eaf2b?view=1f100000-5210-4000-8000-000000000001",
-      "navSha256": "aac6870cf26baa3f550e0e8e381760681da50f0aaa17e8d6173e185714346fbe",
+      "navSha256": "a9c8482af13b586cee91193febbf980b8d6386ab55ab3c1eabac689fa413eefa",
       "route": "/de/w/agenturen/dashboard"
     },
     {
       "key": "agencies:es:light",
-      "mainSha256": "5b1f1015bbde5f9ec03bae9292c4464c8cbb6726b6f7ff8fd58976652ebaeae1",
+      "mainSha256": "61347e05554d505e0f37bcbcf2d693f23ecc1c60641db755f9aee90640183306",
       "navRoute": "/es/w/agencias/records/4d814cbf-642a-8670-8966-0b537c91ee92?view=1f100000-5220-4000-8000-000000000001",
-      "navSha256": "4092bda987fff559bb2f5c54e14772b6ae03aed5aca030bfc2b8d2b9ab9a8f2e",
+      "navSha256": "2881be451ae3755e69ab924b31cc588cee064e64bad12b7ffa0a98508d7f8edc",
       "route": "/es/w/agencias/dashboard"
     },
     {
       "key": "agencies:es:dark",
-      "mainSha256": "1d24f92b5b6b73ea3e3c2227c555b74bd687589f0d44ab724439472cfa72b72b",
+      "mainSha256": "25b5081ebe7bbfd337c69519f8679eb6d71ad91ef9d1964c00831fd837eafce4",
       "navRoute": "/es/w/agencias/records/4d814cbf-642a-8670-8966-0b537c91ee92?view=1f100000-5220-4000-8000-000000000001",
-      "navSha256": "adb7b7292b6a662645df1dc8e0565180296050373f0b1e0b60215d905a6bcc78",
+      "navSha256": "57df26ce6fb5cbcea166ac8975bbc24a08856a9b0f7032713769eff55b9a9872",
       "route": "/es/w/agencias/dashboard"
     },
     {
       "key": "agencies:pt:light",
-      "mainSha256": "26fbaffb9461cf9f9794681e0969e7f5c8648b43fcb256bfd8a4ee7011c59308",
+      "mainSha256": "72652c4e5ef0de7f689d9e2f94516fe973b8f66e63d93298decf4b4582712f09",
       "navRoute": "/pt/w/agencias-criativas/records/1bd2fa18-c126-8474-8bef-ed06e8b2f4fb?view=1f100000-5230-4000-8000-000000000001",
-      "navSha256": "5aa89fa007496ca7f6eb4c0c9ce71284618917ae433cc5285e8a1ff1e934a18a",
+      "navSha256": "3e62ec400bc6467c269a5245b0450c4b9021d4c82f7df70e3b292dfd727f4e22",
       "route": "/pt/w/agencias-criativas/dashboard"
     },
     {
       "key": "agencies:pt:dark",
-      "mainSha256": "f9eb4a54e6f7e0bcf2626167234b9dc1886773b9999f6b4f16e1265c7becec67",
+      "mainSha256": "b70821f2727c9eae3e6433bd822b5669a7e9c5b6dc0306aad5a1002990c25590",
       "navRoute": "/pt/w/agencias-criativas/records/1bd2fa18-c126-8474-8bef-ed06e8b2f4fb?view=1f100000-5230-4000-8000-000000000001",
-      "navSha256": "dc88ece5efcef2fb5315813e745f815ed0319c81dc9348fc3ffb932d4848a702",
+      "navSha256": "b61b15c297be13c4b1888a954eabb305508363803ee894564e6940ecd5413895",
       "route": "/pt/w/agencias-criativas/dashboard"
     },
     {
       "key": "agencies:pl:light",
-      "mainSha256": "fc511facd0e232c460b7c8ff4b4cb943cd8b6f986c6c07dcf714fc3ce2fcbb44",
+      "mainSha256": "6b2ac25b235ea4a3dcf5a96af3c599458bbb1bd7af7e7b824c40ed831ddd07a6",
       "navRoute": "/pl/w/agencje/records/3c97af9f-5f4e-8846-8112-83c8a3ccfdcb?view=1f100000-5240-4000-8000-000000000001",
-      "navSha256": "38ac2cb3bd628c3d82f0e0e55d3ca2ad27f0c2bf60a133a4b3de4456a9921df0",
+      "navSha256": "fda3790f7bf603433d5fcd0eeff0eae0dceab93520ecc27c99fb064e10cc26a0",
       "route": "/pl/w/agencje/dashboard"
     },
     {
       "key": "agencies:pl:dark",
-      "mainSha256": "acaa3747e9d2b0929b477c4d9eeddd470236535336eda89c9c39ac9d083a8e54",
+      "mainSha256": "8c9427695cd3bb931aaf8958d99c84c8683ef6c9f5de56d2518251a953ab7ace",
       "navRoute": "/pl/w/agencje/records/3c97af9f-5f4e-8846-8112-83c8a3ccfdcb?view=1f100000-5240-4000-8000-000000000001",
-      "navSha256": "c1b0892f327264ce49457e8f70b3184f99b14e1f34a497aa58377b54592782a4",
+      "navSha256": "deee514a38b89c6b9d5fbb34c404672d5a82e5da9c28e135acec6c65a9ad811e",
       "route": "/pl/w/agencje/dashboard"
     },
     {
       "key": "agencies:nl:light",
-      "mainSha256": "027c598c2cdfca2d9be8cab686971134d0b96408829bfd37014d125385a34a14",
+      "mainSha256": "3ac10e9e57e683f239ccb387995650a575b4ad39947c5271b751a2d1dfebbb6c",
       "navRoute": "/nl/w/bureaus/records/bfc1eb87-1099-8b54-8d16-94e7e90ef8c7?view=1f100000-5250-4000-8000-000000000001",
-      "navSha256": "2d4f91dc3c4aebe1b3c110f4091ef15206cc27edb800bcc11252d3a85c2e4d57",
+      "navSha256": "d0ef039d9a6546ccbeb3e9508e8379851e60c592066d54a9d3602084a19b12b2",
       "route": "/nl/w/bureaus/dashboard"
     },
     {
       "key": "agencies:nl:dark",
-      "mainSha256": "0031bda1ebb4221c7967155a5eed538b4be617a3676be693b5490eae1d8d249c",
+      "mainSha256": "ce721c98ba6c5edfc39045d9dfc6d146ccb009e50ba024790fa1d1946240b03d",
       "navRoute": "/nl/w/bureaus/records/bfc1eb87-1099-8b54-8d16-94e7e90ef8c7?view=1f100000-5250-4000-8000-000000000001",
-      "navSha256": "32a9af66a2ee3d5e8623ec0149ed6a527172cd3a5982cab524ea4137c1c081c1",
+      "navSha256": "9223279b8ea45086fc76b1aad52dc35d40f042cf8fcf6398efd17c959f72d895",
       "route": "/nl/w/bureaus/dashboard"
     },
     {
       "key": "freelancers:en:light",
-      "mainSha256": "0c64035ee13958559543ff918d7da358f6f031145358bbd9a85eae710c91f2c5",
+      "mainSha256": "56811cbe6a91e2d3d470723af6f90ae54c3571b51e158a1333ebc47e93becd64",
       "navRoute": "/en/w/freelancers/records/04b6c610-0f56-8e55-80e6-786ba78856e2?view=1f100000-5300-4000-8000-000000000001",
-      "navSha256": "c9bf24affbace6a097c81f792b3fd606c68ce16b8f340454d2b6e61d833713ba",
+      "navSha256": "511d63e55a629d767409477cc93694fd210e9e0dd04e61211a60dd79a95d73fa",
       "route": "/en/w/freelancers/dashboard"
     },
     {
       "key": "freelancers:en:dark",
-      "mainSha256": "8916cd1a4288cafd03fc8fcd84acbafe4f4d084c38bca1e0a06b46f1f1aea28b",
+      "mainSha256": "14c2eb86718b63d1112e1f49ae8c406bda9d99d945d9d9c04c9a8a3249419e01",
       "navRoute": "/en/w/freelancers/records/04b6c610-0f56-8e55-80e6-786ba78856e2?view=1f100000-5300-4000-8000-000000000001",
-      "navSha256": "a50fc734c1a40dc384fa1118b863c05646049cf19cb8035513b8c49e0b54d525",
+      "navSha256": "39df35876ff7c03c2cf8adfacaa16be19ce382a27432a62c83155cb782c35dbc",
       "route": "/en/w/freelancers/dashboard"
     },
     {
       "key": "freelancers:de:light",
-      "mainSha256": "d9e229e24747170a16a57cdd74dbc6009a18d2c87c7e804b1e95fe7d2cb6d558",
+      "mainSha256": "7fc838c489498d9cc31b9f9de20f511f603b52e908bdd2822e0e4eee5919563d",
       "navRoute": "/de/w/selbststaendige/records/851871ee-f28b-8d31-8ae0-ba32234af792?view=1f100000-5310-4000-8000-000000000001",
-      "navSha256": "5f3f7cd8e72141b452ab4c9b804f836126058a531b64543baa0c77eebac46355",
+      "navSha256": "c4e2c6b97b4b4605bf8d44ebf5a2aa6d36224b6b39f27f7b2755e7e3bacdf0f6",
       "route": "/de/w/selbststaendige/dashboard"
     },
     {
       "key": "freelancers:de:dark",
-      "mainSha256": "6f55d56d06088db47db6b520e7189842641cc6fa416a87d0c837c2747fc34612",
+      "mainSha256": "cf53c3460048cd906a016df7269ac9f0c3660eebdd81c3bd4d7f8e430328a9a8",
       "navRoute": "/de/w/selbststaendige/records/851871ee-f28b-8d31-8ae0-ba32234af792?view=1f100000-5310-4000-8000-000000000001",
-      "navSha256": "7b8dc110006e63e9abcf7a24bf2b78e3343ef56457ef79dac2baabddb65894fc",
+      "navSha256": "5297fea0035e5a48167ab4dd54ea08841c81e7808657bbbcd85207eb65f5a1fd",
       "route": "/de/w/selbststaendige/dashboard"
     },
     {
       "key": "freelancers:es:light",
-      "mainSha256": "163b43d28785a9b730947b6339707dbe3444924b57b39489b9f93f38db2e397a",
+      "mainSha256": "7645a25ea7de55da9a3c2ac4cefd0dee22cc52cfdff86399d3383dc52f1f03a2",
       "navRoute": "/es/w/autonomos/records/3c214c47-996b-84df-8e80-2dc7954465e6?view=1f100000-5320-4000-8000-000000000001",
-      "navSha256": "a94824b4ff8c33cc80b8df092ff1113c2f72433e467609be9bbba02f295fd328",
+      "navSha256": "cab553869c499c03697c08442f6c295d7a828827d1df91c6e6bde1d36c4ee3db",
       "route": "/es/w/autonomos/dashboard"
     },
     {
       "key": "freelancers:es:dark",
-      "mainSha256": "68e9f2403745723d80b54a2f2c463dc01755d8d8886713f100f6e24688ac161f",
+      "mainSha256": "249c6adde4be25b99421311dcb3caeb74751dc4618359585daa5b4a9a3ce8666",
       "navRoute": "/es/w/autonomos/records/3c214c47-996b-84df-8e80-2dc7954465e6?view=1f100000-5320-4000-8000-000000000001",
-      "navSha256": "1c4556873794c3ea53d3ae679215a68434a34ea38063721b77ded34203873ce8",
+      "navSha256": "69ae42f599093aca72da9683d0464fd538ce9041a47694590503df934e427079",
       "route": "/es/w/autonomos/dashboard"
     },
     {
       "key": "freelancers:pt:light",
-      "mainSha256": "0399c1876abdf0a40730d2781807da0c3b54c4ab8995232022c49e6b2ba11b3e",
+      "mainSha256": "e6184a1a44dae41239c3200e88ea8b1a63a6803689794107ac04b68ecb34b6b8",
       "navRoute": "/pt/w/profissionais-autonomos/records/1f5a8d7e-9f42-8ec3-8ec2-6d4ebd47eb4d?view=1f100000-5330-4000-8000-000000000001",
-      "navSha256": "585601548a4c9763f9168a56cd6361015edeb6b2ac8277320d670c1028b869d4",
+      "navSha256": "22cc5a7cda67e44917c16031ec637ef4408d848431813690b77a0d191cfe15a3",
       "route": "/pt/w/profissionais-autonomos/dashboard"
     },
     {
       "key": "freelancers:pt:dark",
-      "mainSha256": "84da5d731e5f8f4044b180ec0ef67bd83a416810712b59d33d516179c710cdc6",
+      "mainSha256": "cd2a79f297ee1599f7c220232d86403d40831f05591153cdffcc4c2c58713d2e",
       "navRoute": "/pt/w/profissionais-autonomos/records/1f5a8d7e-9f42-8ec3-8ec2-6d4ebd47eb4d?view=1f100000-5330-4000-8000-000000000001",
-      "navSha256": "dbf278c0d040e41a0f87b6f6330e4095afcc1daf19ea685b2a23004c88a8d0fa",
+      "navSha256": "b6e8fcb69f4127b58f1dc6e19c8a73deeba420d1150b6d56b38af164243f5172",
       "route": "/pt/w/profissionais-autonomos/dashboard"
     },
     {
       "key": "freelancers:pl:light",
-      "mainSha256": "b3434c308c2db35b29762ccc08178023fedfebfb13e994ec1fd687243cc61da1",
+      "mainSha256": "6a429f365549a047a5762946f14c868fc4903f9566877fa2ca4cd28f3dab5c68",
       "navRoute": "/pl/w/freelancerzy/records/cd32fb34-aaa4-8772-8405-af28c2e6bfe1?view=1f100000-5340-4000-8000-000000000001",
-      "navSha256": "ece76e60b3639e7f54eab870f76963b2b291b9ea99a0badc94453eadec7382a3",
+      "navSha256": "5c2b84ee5ee49c299e82e286ed755987439b9177782de868fdace94924b04e37",
       "route": "/pl/w/freelancerzy/dashboard"
     },
     {
       "key": "freelancers:pl:dark",
-      "mainSha256": "0cf0a8a088fc6b699dbf1345678422a2c793aa0596642313019ee2ca070d25e4",
+      "mainSha256": "7e15c744869a38ff6be40308f2cf1fc2c17075375ea898dc90be8f7f5f88f472",
       "navRoute": "/pl/w/freelancerzy/records/cd32fb34-aaa4-8772-8405-af28c2e6bfe1?view=1f100000-5340-4000-8000-000000000001",
-      "navSha256": "8898b5d2f3ef242ca5b942dd001cdd788047c8fdbee4554cec83e5706f789a71",
+      "navSha256": "cea3ca39e8d7c077455a6c922ca7b882f076d41401e75e792c78f0f7c57986ea",
       "route": "/pl/w/freelancerzy/dashboard"
     },
     {
       "key": "freelancers:nl:light",
-      "mainSha256": "8319e9839d0b8fe97ee41bc8f5f73eb571116b160ee6cf62732a3b607c7d410b",
+      "mainSha256": "6f74c22b21886ef6a70d176af11ac307f573b3b0854259ae8470c8db2d571302",
       "navRoute": "/nl/w/zelfstandigen/records/6e9f2a95-d652-8e42-805d-2463e044c223?view=1f100000-5350-4000-8000-000000000001",
-      "navSha256": "81925aec553e33585eb9c37fba45e0cfe00473f62d6a62f645f0675ee6f56a32",
+      "navSha256": "7374e0f2df84208699b05c70554dd709bd094ddcd7c1b6158047614bda043fad",
       "route": "/nl/w/zelfstandigen/dashboard"
     },
     {
       "key": "freelancers:nl:dark",
-      "mainSha256": "91207d3c7a5aadd9648fed1284ddbe33510b7e18698c5fbf7aa7c320e48aa4a3",
+      "mainSha256": "d9c21b8898bf71d304b108ae1c1820e8bfac9375705c5aec0f9db3d7fa44b30f",
       "navRoute": "/nl/w/zelfstandigen/records/6e9f2a95-d652-8e42-805d-2463e044c223?view=1f100000-5350-4000-8000-000000000001",
-      "navSha256": "55d8b234ae12bf36c3c7438d2c09f3162cc18410c9b81cd6ccc054261a4779d0",
+      "navSha256": "416e23eb7fc2d6fd7559d0a9acb74bd4ee87d8121e3dd2dce4e0a1bbce8dac15",
       "route": "/nl/w/zelfstandigen/dashboard"
     },
     {
       "key": "startups:en:light",
-      "mainSha256": "977f44a8c19b40cc38867a2c93e5d56139f3282a84b3ad5d2bb9d867650fc70a",
+      "mainSha256": "cc8a019db5e7465791c64a693e412e7b7b7a6d70ef29104646d10fd94fda0bcb",
       "navRoute": "/en/w/founder-sales/dashboard",
-      "navSha256": "e9d018b39441a1e2c1ab541b505f3ce4879e37c5b67cbbd21d87fa2b96bc2564",
+      "navSha256": "8b7942e5c81ba8d85bcc7bf55c35a6700cfa623b8175cdbdea7ec303537563c4",
       "route": "/en/w/founder-sales/dashboard"
     },
     {
       "key": "startups:en:dark",
-      "mainSha256": "4b3e6389e3aaf004eebe8d8f7d9e0a31ddb59e216f87990d764c4368afcbd9ea",
+      "mainSha256": "87ec22f05a6eabe4245cc6be3d075a949bc376bab4f07e63c205b03314f17672",
       "navRoute": "/en/w/founder-sales/dashboard",
-      "navSha256": "b70535533d3a12887d46e2793aefa118b45208460816e1adbbb69284cda78455",
+      "navSha256": "30d5a5a5960142486d262e494c7a3c3c7e1bfa11e9f39b54c6523d4ef038c43d",
       "route": "/en/w/founder-sales/dashboard"
     },
     {
       "key": "startups:de:light",
-      "mainSha256": "d5483fc5396ea5097561d662f6529cf93855e41db098c151a9adc1867ced49ff",
+      "mainSha256": "6fb544624c6f84199370b513c6bce45e965ca93347f26e3831283641c802a6fb",
       "navRoute": "/de/w/gruender-vertrieb/dashboard",
-      "navSha256": "d58e76d2b7bd80f8027154a2036c8f99122563ca55c97f0d83f2a6bd8d72aec6",
+      "navSha256": "414372cb733b78fa085d3aebfcfe36709039143e5a5b2d9687f705490c7ebb03",
       "route": "/de/w/gruender-vertrieb/dashboard"
     },
     {
       "key": "startups:de:dark",
-      "mainSha256": "8c141d438c2c0f1dcf379ccad74e26f1dd4b937b27a043995263543fa5bb3d3e",
+      "mainSha256": "fcaa9873a76db8e11571b37bb462b87b5acf3257f6a7fd2420b0a3dca07b2b15",
       "navRoute": "/de/w/gruender-vertrieb/dashboard",
-      "navSha256": "22407d59df7859dd7596da5da74d486b612477b9766e053ec5153ae0715a74bc",
+      "navSha256": "380abe16c126351507363b30f8f547222129f6b0e32fd92f2b4fc83068757022",
       "route": "/de/w/gruender-vertrieb/dashboard"
     },
     {
       "key": "startups:es:light",
-      "mainSha256": "42a60ef8f02b2e8e5bdabb9ec5af627b0556facc8f5bc738a9d9db64904e91e4",
+      "mainSha256": "1326badc270820ad7c2cd8781c453c3a3335a5410fe98059d96453678c6f80ee",
       "navRoute": "/es/w/ventas-fundadores/dashboard",
-      "navSha256": "f2a90472cd79fa419bd9062d167bf24a5d1ff371f0ab5becd5b1df1f67430e06",
+      "navSha256": "2788b862898ef20a4d6dc84d0f0748243b83f2681282a5ddff29e4db863fba06",
       "route": "/es/w/ventas-fundadores/dashboard"
     },
     {
       "key": "startups:es:dark",
-      "mainSha256": "2dc3161947604bc754bf09142414527094ec86c7604b39df5ed408109429c0a0",
+      "mainSha256": "5b93f9f07e427e2a4b4011537ab4039ce78d1ee6024ba0b3d0bded38b05ebb21",
       "navRoute": "/es/w/ventas-fundadores/dashboard",
-      "navSha256": "bff71f0ba3797243e1ac32e81a1b005eb8db1ce3a0aa43bea5e5644341647fd4",
+      "navSha256": "bb2dcb44a03603446777e171cba6b2994481730c917622997adddd56d10ce1fa",
       "route": "/es/w/ventas-fundadores/dashboard"
     },
     {
       "key": "startups:pt:light",
-      "mainSha256": "800b7b0f079d7e40fef7aaba95990a01cdd9c4f93b6cad65f4782de95c9d6273",
+      "mainSha256": "a9c6737afdd7e5a81f24218553fdf5dfbca3bc4682f8335d357d513c1a0ea511",
       "navRoute": "/pt/w/vendas-fundadores/dashboard",
-      "navSha256": "705479eed0671d2fd86b861c14848188fc0bf44eef8aef08a77c630d2b543e79",
+      "navSha256": "0c11edeb5aeb06098a40a2edf1c39b8a6b77ea56ca62e06eaaec45b6a949b9a8",
       "route": "/pt/w/vendas-fundadores/dashboard"
     },
     {
       "key": "startups:pt:dark",
-      "mainSha256": "d023b0180f0f1c8070743ea598ce98980d765cdbf57b5a371124b4ba7b32fa8c",
+      "mainSha256": "4e55d7139e4faf075aeafcee301c6b10db6668de3594159db00ce146c53e364d",
       "navRoute": "/pt/w/vendas-fundadores/dashboard",
-      "navSha256": "2b25eaa063a3208d3a9004a348cd4eccfef3a069ab4753ea8c321c550051c6b3",
+      "navSha256": "6b08fe9256f8d558aeace7b53fa481d2e0c3a20a2d4eb984ba56db40882299f9",
       "route": "/pt/w/vendas-fundadores/dashboard"
     },
     {
       "key": "startups:pl:light",
-      "mainSha256": "78ba53cbf677bb84d19e7b1a2c946906e2df412a1582a3bd08442609f56b303d",
+      "mainSha256": "a11142a3cb92eac0d4fd789552db9cfc0f83ed2d0805ce2530576db837e5a2d2",
       "navRoute": "/pl/w/sprzedaz-zalozyciela/dashboard",
-      "navSha256": "e41e6e8f4b1e6770fb9f31112d43f659b655768425158c4f1b47db656ca803e0",
+      "navSha256": "6659db30f95904bcd810d048b98a980ce5f9a2b514978d25504b1ef34ca80df8",
       "route": "/pl/w/sprzedaz-zalozyciela/dashboard"
     },
     {
       "key": "startups:pl:dark",
-      "mainSha256": "62f04c0f7ab39944e7ded2246bf2155c9e45a65ccc9323f87e7c0fb67b377443",
+      "mainSha256": "f797eca3e2b8080cfac473bec7660ba70b6237f8662b6444f026b5102a95b9c0",
       "navRoute": "/pl/w/sprzedaz-zalozyciela/dashboard",
-      "navSha256": "822c1ed1dd7c9d916a07743651d16fc0629e6f69fa46d0d164ef9ee989e4e28c",
+      "navSha256": "b12738fb824bdbc20db72e10bb0699351134234defdf3e5401425044d0e2cb2b",
       "route": "/pl/w/sprzedaz-zalozyciela/dashboard"
     },
     {
       "key": "startups:nl:light",
-      "mainSha256": "00cd6c492c80e77ecb71ff1d3fac96c5920ebf0012e882df4f1da79ed16392ff",
+      "mainSha256": "83683ece99bbd70a1ce1ca0dbf6e4bd822a4fa423e2467701b9f1c44ce4a58e9",
       "navRoute": "/nl/w/oprichters-verkoop/dashboard",
-      "navSha256": "cfbe9936a4f13bb87aa4d4933ebfe872ec3c985c105e6ba16e02ec019ef76a97",
+      "navSha256": "62e2afa00a65dcba6e82c4b758dc0d68ca032ebe7e0a93c1727dd261700f277e",
       "route": "/nl/w/oprichters-verkoop/dashboard"
     },
     {
       "key": "startups:nl:dark",
-      "mainSha256": "2f34e9449a5b226724a2385766021694c1d472767b47e68f1ff77e231775d528",
+      "mainSha256": "8b37e12763a9fbd0374e807ad9904b890720c3390af216a075522af4cdd3992c",
       "navRoute": "/nl/w/oprichters-verkoop/dashboard",
-      "navSha256": "fd6392ecec554e5586a79985241e91b9553f07156bf59467974be21eb6aa2dae",
+      "navSha256": "69761ccaa7262bc8fa95229393fd5ebc685c2e66210f564f6100e7e386fd26fb",
       "route": "/nl/w/oprichters-verkoop/dashboard"
     },
     {
       "key": "client-management:en:light",
-      "mainSha256": "4e495dc5e1326b46101c67b63e7ce6a6a781e358bfaccf9b9151c1bfd9023ec1",
+      "mainSha256": "65892b9457ce246297330911260d4dfab8520ebe17bc2e3377f150655bacafbb",
       "navRoute": "/en/w/client-management/records/26318eee-a3d2-82bf-842f-f21a9897ed56?view=1f100000-5500-4000-8000-000000000002",
-      "navSha256": "f4aa08044bc5ca06951e93d1944fbfb5455a47156b57b7766a68d297762d3ec9",
+      "navSha256": "7d5e780b532cb9cf8b5fc113a8a10a3c370260ffb4c7da3d4e3b0b84bc6f6f9d",
       "route": "/en/w/client-management/dashboard"
     },
     {
       "key": "client-management:en:dark",
-      "mainSha256": "0f20be5e327cf7df0d51cd522864570be9231b220874b1ad004adaa7e9e12b31",
+      "mainSha256": "b0061b545e5e6b8b0022249ce403636ee889c99f65d99f9e8ddc042e32bc1f25",
       "navRoute": "/en/w/client-management/records/26318eee-a3d2-82bf-842f-f21a9897ed56?view=1f100000-5500-4000-8000-000000000002",
-      "navSha256": "b16a2b76bde541c0cf4a592039fcf07fe945dc17765280ab07643db14a1aeccc",
+      "navSha256": "ce5e6bcb6173d2c11d26020d41054591c8c8c4ef217adad35d31c81608d28fab",
       "route": "/en/w/client-management/dashboard"
     },
     {
       "key": "client-management:de:light",
-      "mainSha256": "18fd547a605aa9f8b3ad6b13695941887907874b9d49d1e0ffac50d947598c24",
+      "mainSha256": "545fb90d0fff195d9496a4e5ecca8f5adb306a49caadc28c27f54a1c76279625",
       "navRoute": "/de/w/kundenverwaltung/records/b745dd1d-13fb-8956-8daa-58f35c7e5cfd?view=1f100000-5510-4000-8000-000000000002",
-      "navSha256": "24f51ef1ef735ea4cc5d7259cd8871f42e05c2abe07c5ba31327403cf079087e",
+      "navSha256": "82e40cff410d7b74b7c0a644d0a1649ff89958ff534896f74b5b1d76956aa03c",
       "route": "/de/w/kundenverwaltung/dashboard"
     },
     {
       "key": "client-management:de:dark",
-      "mainSha256": "79d17bfcab911f4dbd83c5cc8c193489b56ab63e305121212913aa8c5ba557c6",
+      "mainSha256": "03e6194743067a21ff643228441a22482951fa8356bacbca7b2344745c1df43e",
       "navRoute": "/de/w/kundenverwaltung/records/b745dd1d-13fb-8956-8daa-58f35c7e5cfd?view=1f100000-5510-4000-8000-000000000002",
-      "navSha256": "b48c8d8a7aa858831bcd33f12f10a0aa7be37dedaf0f56651df8f22d75bd1510",
+      "navSha256": "e68ee3b8e4d3866968c85071afb43973d5522bda06a21d6c0d3002318f37dfe0",
       "route": "/de/w/kundenverwaltung/dashboard"
     },
     {
       "key": "client-management:es:light",
-      "mainSha256": "34da611434a934eadb5df83030d23e2a014bd4ee0772aaddc2cb15d38b618aac",
+      "mainSha256": "a5e62c42aee77a915e982982ac8510c3256d9b3f0effe03c5e6903fcc4ca9423",
       "navRoute": "/es/w/gestion-de-clientes/records/700ebf60-ce94-8f0f-838c-6bd1ce31430c?view=1f100000-5520-4000-8000-000000000002",
-      "navSha256": "e4d52c40f481f55300bbe3230047131a0773fee69a20aec7cbddd9005630dc0e",
+      "navSha256": "26144de5d3240c756c83ca64c5fba3ef4b1af76690e65b3694b733b6376de82a",
       "route": "/es/w/gestion-de-clientes/dashboard"
     },
     {
       "key": "client-management:es:dark",
-      "mainSha256": "6445cfe51f0f90cf72e3314119970033bab36e4673d34e2cb8c5ad7d9da19579",
+      "mainSha256": "3d1277de05499c139c83e3eb3e2a3f1fbbff6947935a60bb464ba54d9770f19d",
       "navRoute": "/es/w/gestion-de-clientes/records/700ebf60-ce94-8f0f-838c-6bd1ce31430c?view=1f100000-5520-4000-8000-000000000002",
-      "navSha256": "6b84c8eb68d80eb485c1c2227c60d94e28c1547af3fd4d0c4c6163f019a2f003",
+      "navSha256": "0be4d2f39ba17a1b19e3d1e4929726933c3e8158654195ab737e0f640916cfaf",
       "route": "/es/w/gestion-de-clientes/dashboard"
     },
     {
       "key": "client-management:pt:light",
-      "mainSha256": "09ee6b95221140fdbb5902d7e545c72d62fcb98e247604e5582b1c4ecb50186f",
+      "mainSha256": "3107a3f069845b4df7309d21092190dd2f7c6a0e49b32e5ae3f6fa7cc67faf0c",
       "navRoute": "/pt/w/gestao-de-clientes/records/e34d07bc-278e-86b2-830c-1de08890076e?view=1f100000-5530-4000-8000-000000000002",
-      "navSha256": "029272971758354896abfda0dd5fa1f775489538d86566d682935980d7b12b8e",
+      "navSha256": "df75efeb2cd0a0f744bdda6ca7a72d1305f27ffc2eaf45a534e7160104da56df",
       "route": "/pt/w/gestao-de-clientes/dashboard"
     },
     {
       "key": "client-management:pt:dark",
-      "mainSha256": "3a232c089fc6a41eb56c4554aeecf1465c8bceea5ac51976a1ccd2684c9bdb78",
+      "mainSha256": "8c186b56f8beba90d0920ce2a6c610cd04d20417727e5c16a12ac62c6d9556a1",
       "navRoute": "/pt/w/gestao-de-clientes/records/e34d07bc-278e-86b2-830c-1de08890076e?view=1f100000-5530-4000-8000-000000000002",
-      "navSha256": "a3e7bc69abfcf7fc069630f7dcfe1e59bf583892cce32674980de5a26b34bb22",
+      "navSha256": "bcfac50788668f378e978799c5502b568f02d4c061a8958e7e77fb54c24b42ec",
       "route": "/pt/w/gestao-de-clientes/dashboard"
     },
     {
       "key": "client-management:pl:light",
-      "mainSha256": "af5db155902eae081394945a23ca50a5f1fce717bab024d73c8b4c3aa8d75a3a",
+      "mainSha256": "3a7435e06fcb24b64c986b286321c35d097e6d5c59582632eb06376c9720cd59",
       "navRoute": "/pl/w/zarzadzanie-klientami/records/aae2bdc7-09d7-894d-8555-6f193f90af39?view=1f100000-5540-4000-8000-000000000002",
-      "navSha256": "770b2d1d95efbe8d11d47eca896c41c87083f8bea844b79a19b9adee910cdbf4",
+      "navSha256": "999b5d25dbca77a2476efc51a06e7749963e87f64fb4ca4e3bcbba458349207e",
       "route": "/pl/w/zarzadzanie-klientami/dashboard"
     },
     {
       "key": "client-management:pl:dark",
-      "mainSha256": "4fd35f5f89105ad9a0853d8d187952355a9038dddd69239ba061c94806fa4660",
+      "mainSha256": "c8de142247d185f403f3780e52210cb84174233544d808f5d335acfa0ae7b55b",
       "navRoute": "/pl/w/zarzadzanie-klientami/records/aae2bdc7-09d7-894d-8555-6f193f90af39?view=1f100000-5540-4000-8000-000000000002",
-      "navSha256": "f78a968603023c143a4096c2370becd789537235ca8f9d0c5e31d7baa215046e",
+      "navSha256": "69f5f1a9686dea20a95f70eec72577eae312b97fe73f02e80b5fa7d1c8881d17",
       "route": "/pl/w/zarzadzanie-klientami/dashboard"
     },
     {
       "key": "client-management:nl:light",
-      "mainSha256": "2ecd5dbc821796901ca429b8e5eb7710360ca78e07a980f81874ea8bd398105e",
+      "mainSha256": "e73594d9294a2aec43d424deb627196e2e08d5fc8b6fccf09583a4172a8f50b9",
       "navRoute": "/nl/w/klantbeheer/records/fee58587-5a81-80bd-8515-7e280e211da9?view=1f100000-5550-4000-8000-000000000002",
-      "navSha256": "9db508e7f94619074ef8fe07fed268c62b0006819b970310dc95a60f62c4014e",
+      "navSha256": "af215de5e94ccb590094242e6e3775cf7130c84032177bb97f79b1dcfb09d2fb",
       "route": "/nl/w/klantbeheer/dashboard"
     },
     {
       "key": "client-management:nl:dark",
-      "mainSha256": "2091b036526c7a45f39bac3e566dc139d0f91ee5fd8a4bdad8a40a38e4c88ba4",
+      "mainSha256": "391833bb5fbe2532ad5fd55e50de34391e7def8784dbd8ffeb2cccd9e2514784",
       "navRoute": "/nl/w/klantbeheer/records/fee58587-5a81-80bd-8515-7e280e211da9?view=1f100000-5550-4000-8000-000000000002",
-      "navSha256": "f552584b35765ea3d5e849a643f5b5dcb6135f9f6dab9979419ae59d1fab2339",
+      "navSha256": "de8d9717b5351364d2e7c5d74b1f8721bb889283aa38c4bcb3cc126086e310ca",
       "route": "/nl/w/klantbeheer/dashboard"
     },
     {
       "key": "sales-pipeline:en:light",
-      "mainSha256": "940e9160b90006c7bec42798bdc7c216732927d410c60c88bfb724287a463964",
+      "mainSha256": "9ba23d302ae109e5551307356ff2943c2df1063da48adb8e3b29e3ba5d877b5a",
       "navRoute": "/en/w/sales-pipeline/records/9b774d19-a0a5-8e18-8549-908fabb6754b?view=1f100000-5600-4000-8000-000000000001",
-      "navSha256": "15506e6419800cf3908082596c0e67f028f26978a187bc67deaa92eb4e15293e",
+      "navSha256": "1dae2d7e1746112f25c8a31dac8de74e3bee030e1d03b7446b267b765e353c1f",
       "route": "/en/w/sales-pipeline/dashboard"
     },
     {
       "key": "sales-pipeline:en:dark",
-      "mainSha256": "36d28c5c5269c233c6d023d6ef596bc29e3d80d90c1e3c87d3c8189409a4c0f2",
+      "mainSha256": "b67a62003c094391ead0d30b459938c35df1cdf039b6c5ce8d33d01ce64235de",
       "navRoute": "/en/w/sales-pipeline/records/9b774d19-a0a5-8e18-8549-908fabb6754b?view=1f100000-5600-4000-8000-000000000001",
-      "navSha256": "bbe99fc5d25312adcc2cf529d2f296869922352797d8fbcc748310237a2a755c",
+      "navSha256": "121dcc5df0dad18149e0b66f8e73178cc51790ad2d5ada01a3a3fe30d6aa3aca",
       "route": "/en/w/sales-pipeline/dashboard"
     },
     {
       "key": "sales-pipeline:de:light",
-      "mainSha256": "47272295bdc5bfa97adb23d4820ba2ada6a0623e1c103383432fa791b8beeddc",
+      "mainSha256": "fed384198c726cd49b81007e1b3c5fa272f0ceee86a0aae7248e14e032a9538c",
       "navRoute": "/de/w/vertriebspipeline/records/f2cddf3a-2b98-8e74-89fb-3e9425f8c342?view=1f100000-5610-4000-8000-000000000001",
-      "navSha256": "4bbc3efe52a0dfa71fa7971e5e00e32157f84b867af4a2f95aa7a37af09f0084",
+      "navSha256": "6fac984d91b5b163c346e7c614364e92e8bc14bd8becda5da787c191ebbb63dd",
       "route": "/de/w/vertriebspipeline/dashboard"
     },
     {
       "key": "sales-pipeline:de:dark",
-      "mainSha256": "4767dabb83072d370a86371725585db0554ecbd85befde2629b6580cecae954a",
+      "mainSha256": "e83dc934fc1b2f8a3660502e97bbc0fecef3d5623c312c9789c7efc1abdd3b34",
       "navRoute": "/de/w/vertriebspipeline/records/f2cddf3a-2b98-8e74-89fb-3e9425f8c342?view=1f100000-5610-4000-8000-000000000001",
-      "navSha256": "7e9436ad69255cd7424cd1a60cf1297342e609af210be9e8c1d1a771a6a600f4",
+      "navSha256": "6575f46ae2f6c7ca39dd45e073e726f6962880a01256efdbe9217b575ed72a6d",
       "route": "/de/w/vertriebspipeline/dashboard"
     },
     {
       "key": "sales-pipeline:es:light",
-      "mainSha256": "43e6f4eab86505ececd3cb905009e9ab11b36e2262fd2b77093bbed0f9dfcff0",
+      "mainSha256": "5748eb3fa3e759e5527c33610f30bbd9464b4a3753ba55481bee58f9b246ceba",
       "navRoute": "/es/w/pipeline-de-ventas/records/f29885e7-41b5-8c97-889f-177d5951339a?view=1f100000-5620-4000-8000-000000000001",
-      "navSha256": "d1b37a92fc5ef2450257dcc74ba436942053a78806921fa2f844699de3c1992c",
+      "navSha256": "384af83c4021208c37f18e7b02e927fec649062e64af95f5778ad09229909a71",
       "route": "/es/w/pipeline-de-ventas/dashboard"
     },
     {
       "key": "sales-pipeline:es:dark",
-      "mainSha256": "2b6029980dbfd6e0abc293c3484b5f81fbff77a124d29ea854f9394148aa7ed3",
+      "mainSha256": "c66479d93a59f6578f9edf67f64f092c6c88d97ccf2864dc481c7c6ef87bef06",
       "navRoute": "/es/w/pipeline-de-ventas/records/f29885e7-41b5-8c97-889f-177d5951339a?view=1f100000-5620-4000-8000-000000000001",
-      "navSha256": "9279bcd0b4a14fc2c59025274b6d5c1df1d225fb1ae45fb40694082aee6ca612",
+      "navSha256": "8e24d60f863b606689d8cec6f785323c9869adf33ffbf611584b6e352ad8538c",
       "route": "/es/w/pipeline-de-ventas/dashboard"
     },
     {
       "key": "sales-pipeline:pt:light",
-      "mainSha256": "d54378d753a31ca1806b9f7fd4c429aa54ddc5ef9d4b7b2fb5377e857548e0d7",
+      "mainSha256": "9dd68dea230bc5e2e4eb40954df7f3aa5849bb17a9985e0d4de376f666857a58",
       "navRoute": "/pt/w/pipeline-de-vendas/records/2347231c-dfd1-815a-821c-64b6641f1638?view=1f100000-5630-4000-8000-000000000001",
-      "navSha256": "576c765754d21436a12f67dcb4cc25d86ed6e24f24006729d619a1be1ffa2099",
+      "navSha256": "e95d21d46a663e4e4a4ea4da5c86e5ba3118810def17c003d2af78b051cbc89b",
       "route": "/pt/w/pipeline-de-vendas/dashboard"
     },
     {
       "key": "sales-pipeline:pt:dark",
-      "mainSha256": "616905e3a3ef247cad72033672d6a18e711d3a4b13adc3b64addf9b177e751dd",
+      "mainSha256": "9ed63327f05d94a7a500856a5e98084f2c4a975b1bf305e89e13e92584c7ff18",
       "navRoute": "/pt/w/pipeline-de-vendas/records/2347231c-dfd1-815a-821c-64b6641f1638?view=1f100000-5630-4000-8000-000000000001",
-      "navSha256": "900390649183b1d7dfdae34c3597ce250edc349e7ee31bab2a427e1b362cd981",
+      "navSha256": "23dce9c42b7e4deff09f537b4aa0073bc540f6294f141c31bccecbc64ce1bb42",
       "route": "/pt/w/pipeline-de-vendas/dashboard"
     },
     {
       "key": "sales-pipeline:pl:light",
-      "mainSha256": "be321fd7b830796e3bb5277380439a7260ac5ccdcfa288dfaa8f712c87159c7c",
+      "mainSha256": "7ed2386b17c224d6d69ed7ed37f44d476a73ff6eae57cee764cc60614b0b8da3",
       "navRoute": "/pl/w/pipeline-sprzedazy/records/5b6fb8c8-4813-8abb-8acf-aa523f2a07ec?view=1f100000-5640-4000-8000-000000000001",
-      "navSha256": "7d603d576c87cd54248dbcdad782fd51deb486f61e5c05070bd596eebc0a0bd3",
+      "navSha256": "4a990879f0781b050bf23d4b631a8400ef572eef187c8c60866cfd24fc789a24",
       "route": "/pl/w/pipeline-sprzedazy/dashboard"
     },
     {
       "key": "sales-pipeline:pl:dark",
-      "mainSha256": "cc74288b7a255d8954aedeefad728fd3ae86eeea3a08c858b398841d97553f05",
+      "mainSha256": "ad47322fcc26d8d1f9e43558e192ff576f804d48b1652432f14229ca7aa226f5",
       "navRoute": "/pl/w/pipeline-sprzedazy/records/5b6fb8c8-4813-8abb-8acf-aa523f2a07ec?view=1f100000-5640-4000-8000-000000000001",
-      "navSha256": "d2a8e48f8958c0112f45e7cd1c19c57567d88ac7f4c8531c46af89f33e3d4118",
+      "navSha256": "842cd8291b90a944b69b169f644f77a78c78645e2b222fb7d70338282288aae5",
       "route": "/pl/w/pipeline-sprzedazy/dashboard"
     },
     {
       "key": "sales-pipeline:nl:light",
-      "mainSha256": "96cb4e6f0411eb07e59eb1a15681e1ff7ec7c7067f9ce446433a9bbed0923586",
+      "mainSha256": "7c9582b29ff2950b037b752dc1f02b7a7e8ac284133da0d80371a10fe954bfdc",
       "navRoute": "/nl/w/verkooppipeline/records/5354c0d2-ff82-84de-8b6f-0ee1723f248f?view=1f100000-5650-4000-8000-000000000001",
-      "navSha256": "e594ffa31a8c7486de5cbf6a4f72c22a49f291fbf03b9a6b4c7b18acd9c34999",
+      "navSha256": "758eb154839b74c71684f04414727265621f31974010e536de31b7fac68c25cb",
       "route": "/nl/w/verkooppipeline/dashboard"
     },
     {
       "key": "sales-pipeline:nl:dark",
-      "mainSha256": "4465467b12e7ab2f95dcd7cc8079e533982d413717a5012a6f8cf3f95f18a63e",
+      "mainSha256": "8d8fecad3eb455461418e7d3f8af7214e900c399fc62be2d6bba3c1977351619",
       "navRoute": "/nl/w/verkooppipeline/records/5354c0d2-ff82-84de-8b6f-0ee1723f248f?view=1f100000-5650-4000-8000-000000000001",
-      "navSha256": "8f0d6c58afdd5a7e4c3eb4574769f2953f223dd0a8a06c7c73511c2e309fdde1",
+      "navSha256": "39b58483a3ababf902674ceaf27e8b898be0352c8b36e66ddf11d3b855d5e711",
       "route": "/nl/w/verkooppipeline/dashboard"
     },
     {
       "key": "linkedin-crm:en:light",
-      "mainSha256": "9f533c937af7d0126d957e395b4a2cf3788080273999708940bdb2e10d7b106a",
+      "mainSha256": "f69dd3ba2434c498fb6dc2e8d61cfcc3bd7fae8d45a5977c84e6d7da7c381b6d",
       "navRoute": "/en/w/linkedin-sales/inbox?threadId=17000000-5700-4000-8000-000000000001",
-      "navSha256": "55a00f6ed08ea8f4915b311a15fbe2035eb2d2c4db59ae5d3c3ca5e3069da2af",
+      "navSha256": "c16f24cd77e6adc68d02afe116787d84a72dc7f7ce641cf03307a76ce07aaa8e",
       "route": "/en/w/linkedin-sales/dashboard"
     },
     {
       "key": "linkedin-crm:en:dark",
-      "mainSha256": "a24868ffc2112f53d27a884d3ab95fa3992da91ff198fceb67e846943eeca6fb",
+      "mainSha256": "a3ecb0a952108ab6926f06a0968aa803d75ff73e7d4aa982f06a1d9536337923",
       "navRoute": "/en/w/linkedin-sales/inbox?threadId=17000000-5700-4000-8000-000000000001",
-      "navSha256": "83bc6708bcd60971c1b134a216c6a263e116e453076054e3c432345cc49e0c95",
+      "navSha256": "1a2b5198cbeb9d0a09c1d3fe4f9aa173f34ac6161f756e05dc80b1e87e427c38",
       "route": "/en/w/linkedin-sales/dashboard"
     },
     {
       "key": "linkedin-crm:de:light",
-      "mainSha256": "bab8aa26fe6ec1d7b385aab03af7e1cfabc6df94e668830c46fb2fd78b1b180e",
+      "mainSha256": "9b82ff10cde3eb61cb296535eba0dbf3167c4a6c86c0bda16b53a02f3f43cfae",
       "navRoute": "/de/w/linkedin-vertrieb/inbox?threadId=17000000-5710-4000-8000-000000000001",
-      "navSha256": "0fbe5b733e63c841a286a044015d7e64e1f43f63b5ad2b76381f0fd2bbefc02e",
+      "navSha256": "2bca3a9a6b01d8bd9b7b6bf7c92a22c6fd1a362b39d6599548236fbbb57a61e5",
       "route": "/de/w/linkedin-vertrieb/dashboard"
     },
     {
       "key": "linkedin-crm:de:dark",
-      "mainSha256": "6dd8e42c6000f0602c2cbce043860742a691c2cadaa0d083904f779f235bf60e",
+      "mainSha256": "09696ab5267b31c713457497b75db3da16451b70dbc55396b0e767f9739f54ba",
       "navRoute": "/de/w/linkedin-vertrieb/inbox?threadId=17000000-5710-4000-8000-000000000001",
-      "navSha256": "1c81b798994fb3035979fe5312e359234b1bd268302e020fe6825dd4936a61dd",
+      "navSha256": "fab4e3ee48013a66158727bfd160e7f189f7e0613f25919fb9ba26eb348b1b98",
       "route": "/de/w/linkedin-vertrieb/dashboard"
     },
     {
       "key": "linkedin-crm:es:light",
-      "mainSha256": "58f4c6884f7e8fdd090d49f5ee0eb9fc580e971c0a0d7e4e704d0fcd2751462c",
+      "mainSha256": "6c60db15744b1b724985ade22d13ab1717f5a4321b6e142a8ca7ab4fffcb217a",
       "navRoute": "/es/w/linkedin-ventas/inbox?threadId=17000000-5720-4000-8000-000000000001",
-      "navSha256": "75d1bb7c9aebd1c2b5eedbbfa102ace7b7eead57199fe45ee43184d48259fa01",
+      "navSha256": "13dd7f94f1c94c183c67bee916bf36977e0d91108f2057b5ec9ab127b8f35dbb",
       "route": "/es/w/linkedin-ventas/dashboard"
     },
     {
       "key": "linkedin-crm:es:dark",
-      "mainSha256": "478e59ecaae30cffd33279fd594d0b9c13e59b1e252f406dc61cd1118844735a",
+      "mainSha256": "562aef98349cc9c2a0f0023791195274884e490669253fa0ee8876cdbbc997de",
       "navRoute": "/es/w/linkedin-ventas/inbox?threadId=17000000-5720-4000-8000-000000000001",
-      "navSha256": "db4d16d8377c50110460bff57de142c8072cd133a7a04fa580b8e5324bfb4d91",
+      "navSha256": "ab003efef05efac36355f220dd3f0630dc6b7cbb4952d27b8a7fa8610330e489",
       "route": "/es/w/linkedin-ventas/dashboard"
     },
     {
       "key": "linkedin-crm:pt:light",
-      "mainSha256": "28fefd030c3f1b461ca12df2510878495cd533e5b4a16cf3634902084499bad7",
+      "mainSha256": "4ab3b433d3c527b4facaf5dfdc6f76257e5a284830c16bbc3ddd6e589fc2929d",
       "navRoute": "/pt/w/linkedin-vendas/inbox?threadId=17000000-5730-4000-8000-000000000001",
-      "navSha256": "54264267155e00ca5be376d5b000e8a250ddab9bb839c0a264b85e51a5894dc0",
+      "navSha256": "df1160d7dae22793ea2ffde4db768d5a522de7413de1054c690b1a2d3e737ba2",
       "route": "/pt/w/linkedin-vendas/dashboard"
     },
     {
       "key": "linkedin-crm:pt:dark",
-      "mainSha256": "2863d2ef457878e21e7e61dc8af686de0779925c550272f5ffa4a11bcc9c8691",
+      "mainSha256": "0fa6a77a29f495830f25bf399095dc7be45c55578615ac68b1a9da74f5c256b9",
       "navRoute": "/pt/w/linkedin-vendas/inbox?threadId=17000000-5730-4000-8000-000000000001",
-      "navSha256": "6652a363c716d983b23efbd3c811358d821e5a991e0276752aae112701b54af5",
+      "navSha256": "9a4e8c9c37f0416aaaaad883cd11464e84932c8887fb17862d1a322f06dcc683",
       "route": "/pt/w/linkedin-vendas/dashboard"
     },
     {
       "key": "linkedin-crm:pl:light",
-      "mainSha256": "d289b382664c4c3d26fef49483ff08a866de04f22c4415656de0ce1e3cccbb63",
+      "mainSha256": "762cda6dc4842c8e68591756035a577910d17b13bc5d4afa405094f895078394",
       "navRoute": "/pl/w/linkedin-sprzedaz/inbox?threadId=17000000-5740-4000-8000-000000000001",
-      "navSha256": "2fb709e0fd00c464b9e7430f88cd8a88f0573552e9277d306fb39df51ed210c6",
+      "navSha256": "7ed8b06e409c81f2ad5030b5448a0589a8737ad34485adcfa141bfeaff274f46",
       "route": "/pl/w/linkedin-sprzedaz/dashboard"
     },
     {
       "key": "linkedin-crm:pl:dark",
-      "mainSha256": "2833d2df0fd5756a21f373557f4776af6069aea02e15e64ce80a48e11dea0e30",
+      "mainSha256": "09613e3e654456e3270b633682c7602855f5de6ae022eba4b50ba17d97879973",
       "navRoute": "/pl/w/linkedin-sprzedaz/inbox?threadId=17000000-5740-4000-8000-000000000001",
-      "navSha256": "fec5873b4011440531232651401aafd0b2ef2e26bb92b4f674313b6a76bdf316",
+      "navSha256": "2dc94a0b0ffa5b06122e60c4f656c21dbf6d6233870dbd49e74fd72800a4c5a1",
       "route": "/pl/w/linkedin-sprzedaz/dashboard"
     },
     {
       "key": "linkedin-crm:nl:light",
-      "mainSha256": "07eef22be6d9c322af84fe2da2534ef923ab48895c222b9ffa6f72d9e3ff6178",
+      "mainSha256": "4a3f0274c2dad9a866b44b470a8d032d457a25f01619c5fdd07b80e262efa0a5",
       "navRoute": "/nl/w/linkedin-verkoop/inbox?threadId=17000000-5750-4000-8000-000000000001",
-      "navSha256": "7990db0a91c3ea36d656d912a44a3b337f972fe221bb14c07564362fec5c77a9",
+      "navSha256": "e30a40f11da5fce3da7d55d9106b0a1793301f45040bbca16a93ede3ed5c8849",
       "route": "/nl/w/linkedin-verkoop/dashboard"
     },
     {
       "key": "linkedin-crm:nl:dark",
-      "mainSha256": "68b3bd5eac5e244543260f10c3c0b173818dc5e241af28edb89f62168747293a",
+      "mainSha256": "57063ea1c280059811906e306673f6a193a413f117e875c39e6a6bd3e13ff1f2",
       "navRoute": "/nl/w/linkedin-verkoop/inbox?threadId=17000000-5750-4000-8000-000000000001",
-      "navSha256": "52ac98cce91bf05fe27269fb516a9b9f988a6a518496b70c15541608908250a1",
+      "navSha256": "2402213c22e294ac5d7096e1ff493c874445c404a0b41becb85bfade610dad1f",
       "route": "/nl/w/linkedin-verkoop/dashboard"
     },
     {
       "key": "whatsapp-crm:en:light",
-      "mainSha256": "33ac447bb3a898ebf2f5c24d4feb253efad7432f13698ad118e7648f6f3a3bfe",
+      "mainSha256": "37af4df28eb655920e562a81a2654d46acc6c333e23545da16dd1da850cf543c",
       "navRoute": "/en/w/whatsapp/inbox?threadId=17000000-5800-4000-8000-000000000001",
-      "navSha256": "6f1cf082f474986410e8207259b7c1b9a6c8046e2c264695e2bad6174c37ecc1",
+      "navSha256": "a6ff3f3121e6a902837f4deada9f83f583a3e08438509da0d12b0844b276acb8",
       "route": "/en/w/whatsapp/dashboard"
     },
     {
       "key": "whatsapp-crm:en:dark",
-      "mainSha256": "76cefda39ffd175d037682b6c7307e84910958d5b7fbd7e0249030038fda3f87",
+      "mainSha256": "8dafaeea9420cf56fe6720d3183e1b3134098b4f636a9a38e5fee58a400c0170",
       "navRoute": "/en/w/whatsapp/inbox?threadId=17000000-5800-4000-8000-000000000001",
-      "navSha256": "c9e8f8f73662340b82d0da5be24081a1aaddf0614c9a838e5bd22cad926a560d",
+      "navSha256": "a94558954fe0ae45e79134e34decd401ad8132c9848e92047f45b2cd3a519491",
       "route": "/en/w/whatsapp/dashboard"
     },
     {
       "key": "whatsapp-crm:de:light",
-      "mainSha256": "fd9c959f71b36b22f9642b77fa5708201b0e5ea64e26e26c9dd9ea2e99fbc12b",
+      "mainSha256": "30cf940df3a444b8b9fafd4d3c790aab05cd958874c9648750eb27af37cbbb50",
       "navRoute": "/de/w/whatsapp-kundenkontakt/inbox?threadId=17000000-5810-4000-8000-000000000001",
-      "navSha256": "2060cfb280611d40393c2d5fd18eff88e1c883285819bd0c5e53d06b08093997",
+      "navSha256": "7259f58c12d455d259bed860975a524fc876944fbe0fe15b9374b5856bcb7760",
       "route": "/de/w/whatsapp-kundenkontakt/dashboard"
     },
     {
       "key": "whatsapp-crm:de:dark",
-      "mainSha256": "a8709f9614d8800d1b44e4fa1de631de58af0010e97c8a1b7aff22b31aa9f9d0",
+      "mainSha256": "55d12146cc3f6f5241abd7823eefc532474816bb24ecf870c8306886128fa603",
       "navRoute": "/de/w/whatsapp-kundenkontakt/inbox?threadId=17000000-5810-4000-8000-000000000001",
-      "navSha256": "99751372837e4e3dee22ed8fb8c72f2f1bf60bb266151c26bd1202697bba00bd",
+      "navSha256": "f564872eb865527e55d1763494d1033471deffff95f4d69062bbe17fa8f6baa8",
       "route": "/de/w/whatsapp-kundenkontakt/dashboard"
     },
     {
       "key": "whatsapp-crm:es:light",
-      "mainSha256": "1edde65cf7b9f8c38530c396b691ab002b54f628ca7a65cf3d25b000ee3f5c76",
+      "mainSha256": "c7e2868e7a408af3ebc3542d01bd75f4fcc0590f6b9523aa94d77d6177264f4e",
       "navRoute": "/es/w/whatsapp-clientes/inbox?threadId=17000000-5820-4000-8000-000000000001",
-      "navSha256": "70246303872d9d031663589afba9a28cb7d98a1dbce0bcab79bee3418550e27e",
+      "navSha256": "7995a9e1e42a3c088db59e989e9efae566287e60f4c26696e426ff96105a2dc5",
       "route": "/es/w/whatsapp-clientes/dashboard"
     },
     {
       "key": "whatsapp-crm:es:dark",
-      "mainSha256": "c79890060f8c7cfee179b87ff85abf76d19abf57787fd61b2d48d638e0bc8420",
+      "mainSha256": "c2efdb31966e211fdf04d5e0880ca7599aae7248ad096423f14ddae64bf3ab6c",
       "navRoute": "/es/w/whatsapp-clientes/inbox?threadId=17000000-5820-4000-8000-000000000001",
-      "navSha256": "48125846b38d73f9d7caca723c4695863fc3f1ca89a14d93b49f79bfc58167d1",
+      "navSha256": "7077d56f18489b39846cd627122b8fe1d129c389f66c25ab153495e331f1115d",
       "route": "/es/w/whatsapp-clientes/dashboard"
     },
     {
       "key": "whatsapp-crm:pt:light",
-      "mainSha256": "8f178f823aeaf7a7ae50d1d8ce6248299e1b6d9cd07b0aad133cdcfa36837345",
+      "mainSha256": "cf9625a8ef46fcb6d3363b7f568984240bc778c1e1c16a62edefd986724c3eed",
       "navRoute": "/pt/w/whatsapp-atendimento/inbox?threadId=17000000-5830-4000-8000-000000000001",
-      "navSha256": "a8c7adf1d46656d1ef679502b63d15a65c7213881a48e87083d8790c756c41d9",
+      "navSha256": "060a311ea562c92f253ad7f5e814060708f5baf9539d1319b24f08d6ec503849",
       "route": "/pt/w/whatsapp-atendimento/dashboard"
     },
     {
       "key": "whatsapp-crm:pt:dark",
-      "mainSha256": "3be37bc5194e5c9250101168a9c15fe9dc72ba47b57cfda11bfed933b2e3b26f",
+      "mainSha256": "976429427255fe85580c6a3100585e7a14a95af26011177b10991da39137f7f4",
       "navRoute": "/pt/w/whatsapp-atendimento/inbox?threadId=17000000-5830-4000-8000-000000000001",
-      "navSha256": "9429998b528b3a4f5683a0d89f89f6bc1560ab4862e1b06c4669aa2a89b0c307",
+      "navSha256": "5bb1adbebb1b1ad1835e9e7daed3ef42372770b10b239b48dba40d4eaec38efb",
       "route": "/pt/w/whatsapp-atendimento/dashboard"
     },
     {
       "key": "whatsapp-crm:pl:light",
-      "mainSha256": "b097fd245ca80b669c120d657bca8ccb3aae8dcdf3e526f9c3483222ae7a0a9b",
+      "mainSha256": "a9e93e0058a56eb2326c77bc4e963dafb8a9743f2fa8fd4ac35258689e67f316",
       "navRoute": "/pl/w/whatsapp-klienci/inbox?threadId=17000000-5840-4000-8000-000000000001",
-      "navSha256": "d016fc2858a63cfaddb0c3d40bb293aa87aa0734676f37a0bd516833bac5e5f7",
+      "navSha256": "3ac12bcc2da15f808fbf6232c434cf5dc6581d3ed93ab4262ae0fce3b6bfa277",
       "route": "/pl/w/whatsapp-klienci/dashboard"
     },
     {
       "key": "whatsapp-crm:pl:dark",
-      "mainSha256": "646f3f7a92cb11e9ec57bfaa914b3d3510448bcec78c7c4e6d6fa2e9f8101513",
+      "mainSha256": "44efed17989f31df5c465c458301cf77045c2f63dfc57e2d5e6651702db40a91",
       "navRoute": "/pl/w/whatsapp-klienci/inbox?threadId=17000000-5840-4000-8000-000000000001",
-      "navSha256": "93a7bfb78bf85b2ae2c76aad0def3483b9650eccaf9f26de63ec1307e8d5e976",
+      "navSha256": "64ebe51571ca19642746382a93e394e196e92857acb68aad4b5a485da84c7ee0",
       "route": "/pl/w/whatsapp-klienci/dashboard"
     },
     {
       "key": "whatsapp-crm:nl:light",
-      "mainSha256": "06b2fb62935dde1f1bb120d9fcc7095b113238e30b753ca47f3e0e63ea321d3e",
+      "mainSha256": "137c0cd3bc06cc90b662792f2166baf0bde193490f02628b3565508b53709b29",
       "navRoute": "/nl/w/whatsapp-klantcontact/inbox?threadId=17000000-5850-4000-8000-000000000001",
-      "navSha256": "e1e2e53eced0bc1b6ccb9c3ed5583ad987552fbbff656e45969a2e2c3ffca236",
+      "navSha256": "84d9c896df63f4045a6ee30728df70f098d8ffcd3c4811181ccf6804335e4e18",
       "route": "/nl/w/whatsapp-klantcontact/dashboard"
     },
     {
       "key": "whatsapp-crm:nl:dark",
-      "mainSha256": "07bc915be1e440e7651187365486a8efc64182afd113db2838ea610beb3140ea",
+      "mainSha256": "fe9018ba7b7c2d064b36cf43d01472d63e814c9ce0abfe3e1d8675a8ac1d1bd4",
       "navRoute": "/nl/w/whatsapp-klantcontact/inbox?threadId=17000000-5850-4000-8000-000000000001",
-      "navSha256": "7a35ac563236ed258f52bfcbcf71d6b1651cc86cd05d356fb69786783c57522a",
+      "navSha256": "8fa3368d3f78a110f708d66d6b827c98c3f08bf05928077c2a43f8954e0468e0",
       "route": "/nl/w/whatsapp-klantcontact/dashboard"
     }
   ],
   "environment": "Local APP_MODE=demo instance on a freshly reset and seeded PostgreSQL database; Chromium via Playwright",
   "nav": {
-    "capturedOn": "2026-11-11",
+    "capturedOn": "2026-12-25",
     "clip": {
       "height": 720,
       "width": 1152
@@ -771,14 +771,14 @@
       "width": 960
     },
     "sidebarWidth": 208,
-    "sourceRevision": "329dcb73c-dirty",
+    "sourceRevision": "a164cddc9e0c076dc89ba2b4ddd9ea1d6ea189c7",
     "viewport": {
       "deviceScaleFactor": 2,
       "height": 900,
       "width": 1440
     }
   },
-  "sourceRevision": "329dcb73c-dirty",
+  "sourceRevision": "a164cddc9e0c076dc89ba2b4ddd9ea1d6ea189c7",
   "viewport": {
     "deviceScaleFactor": 2,
     "height": 900,

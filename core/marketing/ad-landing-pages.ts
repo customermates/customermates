@@ -7,7 +7,8 @@ import { DEMO_DEFAULT_SOLUTION_ID, findSolution } from "@/core/solutions/solutio
 import { buildLocalePath } from "@/i18n/locale-paths";
 
 export type AdLandingCapture =
-  | Extract<LandingCapture, "homepage-dashboard" | "homepage-inbox" | "homepage-pipeline" | "homepage-record">
+  | Extract<LandingCapture, "homepage-dashboard" | "homepage-inbox" | "homepage-pipeline">
+  | "homepage-contacts"
   | "homepage-usecase-import";
 
 export type AdLandingProof = { title: string; text: string };
@@ -291,8 +292,8 @@ export const AD_LANDING_PAGES = {
     title: "Kundendatenbank für Teams",
     description:
       "Kundendatenbank für Teams von 2 bis 20: Kontakte und Organisationen an einem Ort, Datenbank in Frankfurt, Gespräche am Kunden ab Pro.",
-    capture: "homepage-record",
-    captureAlt: "Kontakt in Customermates mit E-Mail, Telefon, Notizen und den Gesprächen mit diesem Kunden",
+    capture: "homepage-contacts",
+    captureAlt: "Kontaktliste in Customermates mit den Kontakten und ihren Firmen",
     proofTitle: "Was die Kundendatenbank heute kann",
     proof: [
       {

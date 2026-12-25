@@ -51,6 +51,32 @@
       "width": 780
     }
   },
+  "homepage-contacts": {
+    "de": {
+      "height": 1800,
+      "width": 2880
+    },
+    "en": {
+      "height": 1800,
+      "width": 2880
+    },
+    "es": {
+      "height": 1800,
+      "width": 2880
+    },
+    "nl": {
+      "height": 1800,
+      "width": 2880
+    },
+    "pl": {
+      "height": 1800,
+      "width": 2880
+    },
+    "pt": {
+      "height": 1800,
+      "width": 2880
+    }
+  },
   "homepage-dashboard": {
     "de": {
       "height": 1800,
@@ -340,27 +366,27 @@
   "homepage-routines-mobile": {
     "de": {
       "height": 1688,
-      "width": 1022
+      "width": 780
     },
     "en": {
       "height": 1688,
-      "width": 1034
+      "width": 780
     },
     "es": {
       "height": 1688,
-      "width": 1080
+      "width": 780
     },
     "nl": {
       "height": 1688,
-      "width": 1054
+      "width": 780
     },
     "pl": {
       "height": 1688,
-      "width": 1082
+      "width": 780
     },
     "pt": {
       "height": 1688,
-      "width": 1118
+      "width": 780
     }
   },
   "homepage-thread-linkedin": {
@@ -391,53 +417,53 @@
   },
   "homepage-usecase-calendar": {
     "de": {
-      "height": 656,
+      "height": 654,
       "width": 1000
     },
     "en": {
-      "height": 656,
+      "height": 654,
       "width": 1000
     },
     "es": {
-      "height": 794,
+      "height": 654,
       "width": 1000
     },
     "nl": {
-      "height": 794,
+      "height": 654,
       "width": 1000
     },
     "pl": {
-      "height": 794,
+      "height": 654,
       "width": 1000
     },
     "pt": {
-      "height": 656,
+      "height": 654,
       "width": 1000
     }
   },
   "homepage-usecase-connect": {
     "de": {
-      "height": 1168,
+      "height": 1584,
       "width": 1040
     },
     "en": {
-      "height": 1168,
+      "height": 1584,
       "width": 1040
     },
     "es": {
-      "height": 1168,
+      "height": 1584,
       "width": 1040
     },
     "nl": {
-      "height": 1200,
+      "height": 1616,
       "width": 1040
     },
     "pl": {
-      "height": 1200,
+      "height": 1616,
       "width": 1040
     },
     "pt": {
-      "height": 1200,
+      "height": 1616,
       "width": 1040
     }
   },
@@ -521,27 +547,27 @@
   },
   "homepage-usecase-playbook": {
     "de": {
-      "height": 996,
+      "height": 904,
       "width": 1120
     },
     "en": {
-      "height": 948,
+      "height": 856,
       "width": 1120
     },
     "es": {
-      "height": 996,
-      "width": 1252
+      "height": 904,
+      "width": 1120
     },
     "nl": {
-      "height": 996,
+      "height": 856,
       "width": 1120
     },
     "pl": {
-      "height": 996,
-      "width": 1190
+      "height": 856,
+      "width": 1120
     },
     "pt": {
-      "height": 948,
+      "height": 904,
       "width": 1120
     }
   },
