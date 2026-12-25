@@ -5639,6 +5639,14 @@
       "oneToOne": "Un à un"
     },
     "changeBlocked": "Cette modification ne peut pas encore être appliquée",
+    "changedValue": {
+      "current": "Valeur actuelle",
+      "description": "L’enregistrement contient maintenant une autre valeur qu’à l’ouverture de ce champ. Choisissez celle à garder.",
+      "keepMine": "Garder ma valeur",
+      "mine": "Votre valeur",
+      "takeCurrent": "Reprendre la valeur actuelle",
+      "title": "Le champ {field} a changé entre-temps"
+    },
     "channelsHelp": "Numéros de téléphone, adresses e-mail et profils sociaux qui associent les messages à cet enregistrement. Un numéro de téléphone associe aussi les conversations WhatsApp du même numéro. Chaque coordonnée peut être liée à plusieurs enregistrements.",
     "chooseOption": "Choisissez l’une des options du champ.",
     "clickAction": "Au clic",

@@ -449,6 +449,10 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
     while (replaced.includes(version)) version += 1;
     return version;
   }
+  rowChangedByOthers(opened: RecordRow) {
+    const listed = this.listedRow(opened.id);
+    return listed && listed.version > this.versionAfterOwnChanges(opened) ? listed : null;
+  }
   private isOutdated(row: RecordRow) {
     return row.version <= (this.replacedVersions.get(row.id)?.at(-1) ?? 0);
   }

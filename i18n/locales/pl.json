@@ -5639,6 +5639,14 @@
       "oneToOne": "Jeden do jednego"
     },
     "changeBlocked": "Tej zmiany nie można jeszcze zastosować",
+    "changedValue": {
+      "current": "Aktualna wartość",
+      "description": "Rekord zawiera teraz inną wartość niż w chwili otwarcia tego pola. Wybierz, którą zachować.",
+      "keepMine": "Zachowaj moją wartość",
+      "mine": "Twoja wartość",
+      "takeCurrent": "Użyj aktualnej wartości",
+      "title": "Pole {field} zmieniło się w międzyczasie"
+    },
     "channelsHelp": "Numery telefonów, adresy e-mail i profile społecznościowe, które dopasowują wiadomości do tego rekordu. Numer telefonu dopasowuje też czaty WhatsApp z tego samego numeru. Każdy z nich może należeć do kilku rekordów.",
     "chooseOption": "Wybierz jedną z opcji pola.",
     "clickAction": "Po kliknięciu",

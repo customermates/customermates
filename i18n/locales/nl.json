@@ -5639,6 +5639,14 @@
       "oneToOne": "Een-op-een"
     },
     "changeBlocked": "Deze wijziging kan nog niet worden doorgevoerd",
+    "changedValue": {
+      "current": "Huidige waarde",
+      "description": "Het record bevat nu een andere waarde dan toen je dit veld opende. Kies welke je wilt behouden.",
+      "keepMine": "Mijn waarde behouden",
+      "mine": "Jouw waarde",
+      "takeCurrent": "Huidige waarde overnemen",
+      "title": "{field} is intussen gewijzigd"
+    },
     "channelsHelp": "Telefoonnummers, e-mailadressen en socialemediaprofielen die berichten aan dit record koppelen. Een telefoonnummer komt ook overeen met WhatsApp-chats vanaf hetzelfde nummer. Elk daarvan kan bij meerdere records horen.",
     "chooseOption": "Kies een van de opties van het veld.",
     "clickAction": "Bij klikken",

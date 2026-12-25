@@ -68,6 +68,7 @@ function List({ fields, rows }: { fields: RecordFieldView[]; rows: string[] }) {
     type: { primaryFieldId: TYPE },
     rootStore: { localeStore: { getTranslation: (key: string) => key } },
     keepRow: () => () => undefined,
+    rowChangedByOthers: () => null,
     updateRecordField,
   } as unknown as RecordsStore;
   return (

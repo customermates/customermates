@@ -60,6 +60,7 @@ import type { SentenceModel } from "@/features/records/formula-references";
 
 import { expressionResolves, expressionSegments, sentenceText } from "@/features/records/calculation-sentence";
 import { InlineAssigneesStore } from "./inline-assignees.store";
+import { RecordChangedValueDialog } from "./record-changed-value-dialog";
 import { RecordFieldValueEditor, editsFlush } from "./record-field-value-editor";
 import { RecordFieldValueStore } from "./record-field-value.store";
 import { RecordInputField } from "./record-input-field";
@@ -276,6 +277,7 @@ function useFieldValueStore(records: RecordsStore, record: RecordRow, field: Rec
         });
       },
       onDone,
+      () => records.rowChangedByOthers(record),
     );
     return created;
   });
@@ -295,14 +297,18 @@ const InlineFieldForm = observer(function InlineFieldForm({
 }) {
   const { store } = useFieldValueStore(records, record, field, onDone);
   return (
-    <RecordFieldValueEditor
-      saveOnDatePick
-      files={record.files}
-      label={null}
-      members={record.memberUsers}
-      store={store}
-      onCancel={onDone}
-    />
+    <>
+      <RecordFieldValueEditor
+        saveOnDatePick
+        files={record.files}
+        label={null}
+        members={record.memberUsers}
+        store={store}
+        onCancel={onDone}
+      />
+
+      <RecordChangedValueDialog store={store} />
+    </>
   );
 });
 
@@ -401,6 +407,7 @@ const InPlaceFieldInput = observer(function InPlaceFieldInput({
   const t = useTranslations();
   const inputId = useId();
   const container = useRef<HTMLDivElement>(null);
+  const comesBack = useRef(false);
   const { store, keepRow } = useFieldValueStore(records, record, field, () => onDone());
   const multilineText = field.valueType === "text" && field.id !== records.type?.primaryFieldId;
   const showHint = useInlineEditHint(multilineText);
@@ -409,7 +416,13 @@ const InPlaceFieldInput = observer(function InPlaceFieldInput({
     if (store.hasUnsavedChanges) runUserAction(() => store.apply(false));
     else onDone(goingOn);
   };
-  return (
+  const comeBack = (event: Event) => {
+    event.preventDefault();
+    comesBack.current = true;
+    container.current?.querySelector<HTMLElement>("input, textarea")?.focus({ preventScroll: true });
+    comesBack.current = false;
+  };
+  const editor = (
     <div
       ref={container}
       className={IN_PLACE_EDITOR_CLASS}
@@ -421,7 +434,7 @@ const InPlaceFieldInput = observer(function InPlaceFieldInput({
       }}
       onClick={(event) => event.stopPropagation()}
       onFocus={(event) => {
-        if (!store.isLoading || movesInside(event)) return;
+        if (!store.isLoading || comesBack.current || movesInside(event)) return;
         store.reopen();
         keepRow();
       }}
@@ -470,6 +483,13 @@ const InPlaceFieldInput = observer(function InPlaceFieldInput({
         )}
       </AppFormProvider>
     </div>
+  );
+  return (
+    <>
+      {editor}
+
+      <RecordChangedValueDialog store={store} onCloseAutoFocus={comeBack} />
+    </>
   );
 });
 
@@ -612,8 +632,9 @@ const InPlaceField = observer(function InPlaceField({
           records={records}
           onDone={(goingOn) => {
             const focus = document.activeElement;
-            restoreFocus.current =
-              !goingOn && (focus === document.body || Boolean(focus && anchor.current?.contains(focus)));
+            const isHere = Boolean(focus && anchor.current?.contains(focus));
+            const isInQuestion = Boolean(focus?.closest('[data-slot="confirm-dialog"]'));
+            restoreFocus.current = !goingOn && (focus === document.body || isHere || isInQuestion);
             setEditing(false);
           }}
         />
