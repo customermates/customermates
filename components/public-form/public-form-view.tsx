@@ -118,6 +118,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
   const [errors, setErrors] = useState<FormErrors>({});
   const [phase, setPhase] = useState<Phase>({ kind: "editing" });
   const [sending, setSending] = useState(false);
+  const [fillId, setFillId] = useState(() => crypto.randomUUID());
   useRouteRefreshHold(values !== emptyValues || email !== "" || name !== "" || phase.kind !== "editing");
 
   const shownOnly = !onSubmit && !demo;
@@ -143,6 +144,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
       const result = await onSubmit({
         token,
         renderToken: form.renderToken,
+        fillId,
         locale,
         website,
         consent,
@@ -215,6 +217,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
                   type="button"
                   variant="secondary"
                   onClick={() => {
+                    setFillId(crypto.randomUUID());
                     setValues(initialFormValues(form.fields));
                     setConsent(false);
                     setErrors({});
