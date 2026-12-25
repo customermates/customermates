@@ -69,10 +69,7 @@ const AddChannelSearchField = observer(
             onClick={() => store.setOpen(true)}
             onFocus={() => store.setOpen(true)}
             onKeyDown={(event) => {
-              if (event.key === "Escape") {
-                store.setOpen(false);
-                event.currentTarget.blur();
-              } else if (event.key === "Tab") store.setOpen(false);
+              if (event.key === "Escape" || event.key === "Tab") store.setOpen(false);
             }}
             onValueChange={(next) => {
               store.setOpen(true);
