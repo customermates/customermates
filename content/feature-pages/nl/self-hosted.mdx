@@ -155,7 +155,7 @@ De deployment uit de repository bevat:
 - de kernrecords voor contactpersonen, organisaties, deals, diensten en taken, plus de lijsten die je zelf toevoegt; en
 - REST, webhooks en [MCP-toegang voor externe AI-clients](/docs/mcp).
 
-Het Compose-bestand bevat geen n8n, geen AI-model, geen aanbieder voor het versturen van e-mail en geen aparte worker. Authenticatiemails hebben nog altijd de geconfigureerde externe verzendservice nodig. Koppel je een aanbieder, dan beheer je die integratie los en moet je nagaan welke gegevens hij ontvangt.
+Het Compose-bestand bevat geen n8n, geen AI-model, geen aanbieder voor het versturen van e-mail en geen aparte worker. Zonder Resend-sleutel gaat er geen e-mail uit, en het applog toont elke bevestigingscode. Koppel je een aanbieder, dan beheer je die integratie los en moet je nagaan welke gegevens hij ontvangt.
 
 <AcquisitionCallout
   title="De grens van de deployment is kleiner dan de grens van het hele systeem"

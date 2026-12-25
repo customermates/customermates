@@ -150,7 +150,7 @@ describe("unified documentation search", () => {
     const markdown = (fetched as { structuredContent: { markdown: string } }).structuredContent.markdown;
     expect(markdown).toContain("Stage and status are **Single choice** fields");
     expect(markdown).toContain(
-      "To edit the stages or their probabilities, open the field on the configure page of the list in [Data model](http://localhost:4000/dashboard?open=%2Fconfigure)",
+      "To edit the stages or their probabilities, open the list in [Data model](http://localhost:4000/dashboard?open=%2Fconfigure) and click the field",
     );
     expect(markdown).toContain("Drag the card to another column on the board of your deals or tasks list");
     expect(markdown.length).toBeLessThanOrEqual(1_400);
@@ -832,7 +832,7 @@ describe("authoritative action and condition excerpts", () => {
       anchor: "how-do-i-import-or-export-records",
       query: "Wie läuft der Import ab?",
       facts: [
-        "Öffnen Sie **Weitere Aktionen** in der Toolbar der Liste, zum Beispiel bei Ihrer Kontaktliste",
+        "Öffnen Sie **Weitere Aktionen** in der Werkzeugleiste der Liste, zum Beispiel bei Ihrer Kontaktliste",
         "Dateien einer anderen Liste, von vor einer Strukturänderung oder mit mehr als 100 Datensätzen oder 500 Verknüpfungen werden abgelehnt",
         "Mit einer Excel-Arbeitsmappe oder einer CSV-Datei startet ein Assistent",
       ],
@@ -866,7 +866,7 @@ describe("authoritative action and condition excerpts", () => {
       anchor: "how-does-the-role-editor-work",
       query: "Leserecht nur für zugewiesene Datensätze",
       facts: [
-        "**Zugewiesen** (dem Mitglied zugewiesene Datensätze oder seine eigene Mitgliedszeile oder Routinen) oder **Keine**",
+        "**Zugewiesen** (dem Mitglied zugewiesene Datensätze oder seine eigene Mitgliedszeile oder Automatisierungen) oder **Keine**",
         "Datensätze bearbeiten oder löschen erfordert zusätzlich Zugriff auf den jeweiligen Datensatz",
         "**Listen**: eine Zeile je Liste unter ihrem aktuellen Namen",
         "Klicken Sie auf [Neue Rolle](http://localhost:4000/dashboard?open=%2Fsettings%2Froles%3Ffocus%3Dcontrol%253Asettings-roles-add)",

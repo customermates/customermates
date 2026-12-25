@@ -58,7 +58,7 @@ L’URL de base est l’adresse à laquelle vous ouvrez Customermates. Une mutat
 
 ## Comment appeler des outils MCP depuis n8n ? [#how-do-i-call-mcp-tools-from-n8n]
 
-Envoyez `POST <BASE_URL>/api/v1/mcp` avec `Content-Type: application/json`, `Accept: application/json, text/event-stream` et votre identifiant `x-api-key`. Par exemple, pour découvrir les types d’enregistrements :
+Envoyez `POST <BASE_URL>/api/v1/mcp` avec `Content-Type: application/json`, `Accept: application/json, text/event-stream` et votre identifiant `x-api-key`. Par exemple, pour trouver vos listes :
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"discover_record_types","arguments":{}}}
@@ -68,7 +68,7 @@ Le résultat peut arriver sous forme d’évènement envoyé par le serveur ; a
 
 ## Comment exécuter des tâches planifiées ? [#how-do-i-run-scheduled-jobs]
 
-Le déclencheur de planification de n8n associé à l’API des enregistrements peut trouver les enregistrements correspondant à une requête enregistrée, les exporter ou appliquer une mutation validée. Une [routine Customermates](/docs/app-routines) peut à la place exécuter Mate selon un planning dans le produit. Les étapes des affaires, les priorités des tâches et vos propres listes relèvent de la configuration de l’espace de travail ; découvrez leurs ID avant de filtrer ou d’écrire.
+Le déclencheur de planification de n8n associé à l’API des enregistrements peut trouver les enregistrements correspondant à une requête enregistrée, les exporter ou appliquer une mutation validée. Une [automatisation planifiée](/docs/app-routines) de Customermates peut à la place exécuter Mate selon une planification, dans le produit même. Les étapes des affaires, les priorités des tâches et vos propres listes relèvent de la configuration de l’espace de travail ; découvrez leurs ID avant de filtrer ou d’écrire.
 
 ## Comment fonctionne l’authentification ? [#how-does-authentication-work]
 

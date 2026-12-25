@@ -155,7 +155,7 @@ A implantação do repositório contém:
 - os registros básicos de contatos, organizações, negócios, serviços e tarefas, mais as listas que você adicionar; e
 - REST, webhooks e [acesso MCP para clientes de IA externos](/docs/mcp).
 
-O arquivo Compose não inclui n8n, modelo de IA, provedor de envio de e-mails nem um worker separado. Os e-mails de autenticação ainda dependem do serviço de envio externo configurado. Se você conectar algum provedor, você opera essa integração separadamente e deve revisar os dados que ele recebe.
+O arquivo Compose não inclui n8n, modelo de IA, provedor de envio de e-mails nem um worker separado. Sem uma chave do Resend, nenhum e-mail sai, e o log do aplicativo mostra cada código de confirmação. Se você conectar algum provedor, você opera essa integração separadamente e deve revisar os dados que ele recebe.
 
 <AcquisitionCallout
   title="O limite da implantação é menor que o limite do sistema completo"

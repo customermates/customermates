@@ -59,9 +59,9 @@ Andere acties formuleren het anders:
 
 - **Gesprek opnieuw synchroniseren**, oudere berichten die bovenaan een gesprek laden en media in een bericht: "Dit kanaal heeft zijn limiet bereikt. Je kunt het over 2 minuten opnieuw proberen." met **Meer informatie**.
 - **Vernieuwen** in de [Inbox](app:inbox): "Sommige kanalen hebben hun limiet bereikt. Probeer het over een paar minuten opnieuw."
-- Een e-mail naar een andere map verplaatsen: "Het ordenen in `{folder}` is gestopt omdat de provider het aantal verzoeken beperkt." met de wachttijd voor de rest.
+- Een e-mail naar een andere map verplaatsen: "Het verplaatsen naar `{folder}` is gestopt omdat de aanbieder het aantal verzoeken beperkt." met de wachttijd voor de rest.
 
-De wachttijd komt uit de waarde `Retry-After` van het limietantwoord dat Unipile teruggeeft; zonder die waarde staat er in de melding "later" in plaats van een wachttijd. Customermates probeert de actie niet voor je opnieuw: probeer het opnieuw zodra het venster voorbij is. Intussen gaat er niets verloren. Via de REST API en MCP mislukt de aanroep met dezelfde melding: de REST API antwoordt met HTTP-status 429 en een `Retry-After`-header van 30 seconden, en MCP geeft een fout van het soort `rate_limit` terug, waarvan het issue in `_meta.failure` `customCode: "unipileRateLimit"` heeft.
+De wachttijd komt uit de waarde `Retry-After` van het limietantwoord dat Unipile teruggeeft; zonder die waarde staat er in de melding "later" in plaats van een wachttijd. Customermates probeert de actie niet voor je opnieuw: probeer het opnieuw zodra het venster voorbij is. Intussen gaat er niets verloren. Via de REST API en MCP mislukt de aanroep met dezelfde melding: de REST API antwoordt met HTTP-status 429 en een `Retry-After`-header van 30 seconden, en MCP geeft een fout van het soort `rate_limit` terug, waarvan het issue in `_meta.failure` `customCode: "unipileRateLimit"` heeft. Een e-mailgesprek verplaatsen is de uitzondering: wordt de limiet bereikt nadat een deel van de e-mails al is verplaatst, dan slaagt de aanroep en meldt het resultaat dat met `rateLimited: true`, `movedCount` en `retryAfter`; herhaal de aanroep later voor de rest.
 
 ## Wordt de geschiedenisimport vanzelf hervat? [#does-the-history-import-resume-by-itself]
 

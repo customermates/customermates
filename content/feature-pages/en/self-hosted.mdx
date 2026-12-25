@@ -153,7 +153,7 @@ The tracked deployment contains:
 - the core records for contacts, organizations, deals, services and tasks, plus any lists you add; and
 - REST, webhooks and [MCP access for external AI clients](/docs/mcp).
 
-The Compose file does not bundle n8n, an AI model, an email-delivery provider or a separate worker. Authentication emails still require the configured external delivery service. If you connect any provider, you operate that integration separately and should review the data it receives.
+The Compose file does not bundle n8n, an AI model, an email-delivery provider or a separate worker. Without a Resend key no email goes out, and the app log shows each confirmation code. If you connect any provider, you operate that integration separately and should review the data it receives.
 
 <AcquisitionCallout
   title="The deployment boundary is smaller than the complete system boundary"

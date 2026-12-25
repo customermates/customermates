@@ -1,33 +1,33 @@
 ---
 title: "Schnellstart: Customermates-CRM einrichten"
 heading: "Customermates-Workspace einrichten"
-description: "In wenigen Minuten zum ersten KI-aktualisierten Datensatz: Account anlegen, Claude oder ChatGPT verbinden oder einen API-Schlüssel nutzen."
+description: "In wenigen Minuten zum ersten KI-aktualisierten Datensatz: Konto erstellen, Claude oder ChatGPT verbinden oder einen API-Schlüssel nutzen."
 ---
 
-Legen Sie einen Account an, verbinden Sie einen KI-Client und legen Sie los. Claude und ChatGPT verbinden sich per Custom Connector ohne API-Key; CLI-Clients und Editoren nutzen einen API-Key.
+Erstellen Sie ein Konto, verbinden Sie einen KI-Client und legen Sie los. Claude und ChatGPT verbinden sich per Custom Connector ohne API-Schlüssel; CLI-Clients und Editoren nutzen einen API-Schlüssel.
 
 ## Wie registriere ich mich, und wie lange dauert die Testphase? [#how-do-i-sign-up-and-how-long-is-the-free-trial]
 
 [Registrieren Sie sich](/auth/signup) ohne Kreditkarte. Die ersten [[commercial.trial.days]] Tage sind eine kostenlose Testphase des Pro-Tarifs.
 
-In Customermates Cloud fragt das Onboarding danach, womit Sie beginnen möchten. **Workspace für meine Kunden einrichten** braucht eine Beschreibung Ihres Geschäfts und ein paar Antworten: Mate entwirft Ihre Listen, Pipeline, Dashboard und Wissensdatenbank-Seiten und baut sie, sobald Sie den Plan bestätigen. **Bei Kundengesprächen nachfassen** schreibt ein Playbook für Ihre Art der Arbeit in Ihre Wissensdatenbank und öffnet Kanäle, um LinkedIn oder E-Mail zu verbinden, damit Mate Antworten entwerfen kann, die Sie prüfen und senden. Details: [Onboarding-Wizard](/docs/app-onboarding).
+In Customermates Cloud füllen Sie zuerst Ihr Profil aus. Dann stellt Mate Ihnen ein paar Fragen: mit wem Sie arbeiten, was Sie festhalten möchten, welche Schritte diese Arbeit durchläuft und wie Sie abrechnen. Mate zeigt Ihnen einen Plan und baut, sobald Sie ihn bestätigen, Ihre Listen, Ihre Pipeline, ein Dashboard und Ihre Wissensdatenbank auf. Danach können Sie das Postfach oder das LinkedIn-Konto verbinden, über das Ihre Kunden Ihnen schreiben. Sie können auch mit einem leeren Workspace starten. Details: [Onboarding-Wizard](/docs/app-onboarding).
 
-Endet die Testphase, wechselt der Workspace in den kostenlosen Free-Tarif für eine Person; alle anderen darin sind pausiert, bis Sie einen Tarif wählen. Damit Sie die Pro-Funktionen behalten, wählen Sie vor ihrem Ende einen Tarif unter [Abrechnung](app:settings/billing?focus=plan-picker) in den Einstellungen; siehe [was passiert, wenn die Testphase endet](/docs/app-company#what-happens-when-the-trial-ends-or-a-payment-fails) und [welche Tarife es gibt](/docs/app-company#which-plans-are-there). Zum Wählen eines Tarifs braucht Ihre Rolle **Bearbeiten** in der Zeile **Unternehmen**. Die Rolle **Admin**, die erhält, wer den Workspace anlegt, hat es. Eine [selbst gehostete](/docs/self-hosting) Instanz hat keine Testphase und keinen Tarif.
+Endet die Testphase, wechselt der Workspace in den kostenlosen Free-Tarif für eine Person; alle anderen darin sind pausiert, bis Sie einen Tarif wählen. Damit Sie die Pro-Funktionen behalten, wählen Sie vor ihrem Ende einen Tarif unter [Abrechnung](app:settings/billing?focus=plan-picker) in den Einstellungen; siehe [was passiert, wenn die Testphase endet](/docs/app-company#what-happens-when-the-trial-ends-or-a-payment-fails) und [welche Tarife es gibt](/docs/app-company#which-plans-are-there). Zum Wählen eines Tarifs braucht Ihre Rolle **Bearbeiten** in der Zeile **Unternehmen**. Die Rolle **Admin**, die erhält, wer den Workspace erstellt, hat es. Eine [selbst gehostete](/docs/self-hosting) Instanz hat keine Testphase und keinen Tarif.
 
 ## Wie verbinde ich Claude oder ChatGPT? [#how-do-i-connect-claude-or-chatgpt]
 
 Fügen Sie einen Custom Connector hinzu:
 
 - **Claude** (Web, Desktop, Mobile): **Customize → Connectors → Add → Add custom connector**.
-- **ChatGPT**: **Plugins → + → Add custom MCP server**, mit **Authentication** auf OAuth.
+- **ChatGPT** im Browser: **Plugins → + → Add custom MCP server**, mit **Authentication** auf OAuth. In der Desktop-App: **Settings → MCP servers → Add server** mit **Streamable HTTP**.
 
-Fügen Sie die MCP-URL ein, die Customermates im Onboarding-Schritt **Verbinde die KI, die du schon nutzt** und unter [Verbindungen](app:settings/api-keys) mit einer Kopierschaltfläche zeigt, melden Sie sich an und klicken Sie auf dem Zustimmungsbildschirm auf **Freigeben**. Es ist die Adresse, unter der Sie Customermates öffnen, gefolgt von `/api/v1/mcp`, und ein Connector deckt alle Ihre Workspaces ab: Ihre KI nennt den Workspace bei jedem Aufruf. Alle Schritte: [Mit einem Custom Connector verbinden](/docs/connect-custom-connector#the-url).
+Fügen Sie die MCP-URL ein. Customermates zeigt sie unter [Verbindungen](app:settings/api-keys) mit einer Schaltfläche zum Kopieren: Klicken Sie auf **App verbinden**, dann auf **Claude** und **Claude-Konto** oder auf **ChatGPT & Codex** und **ChatGPT-App**. Die Schaltfläche sehen Sie nur, wenn Ihre Rolle **Erstellen** in der Zeile **API & Webhooks** hat; die Rolle **Admin** hat es. Melden Sie sich an und klicken Sie auf dem Zustimmungsbildschirm auf **Freigeben**. Die URL ist die Adresse, unter der Sie Customermates öffnen, gefolgt von `/api/v1/mcp`, und ein Connector deckt alle Ihre Workspaces ab: Ihre KI nennt den Workspace bei jedem Aufruf. Alle Schritte: [Mit einem Custom Connector verbinden](/docs/connect-custom-connector#the-url).
 
 Beim Verbinden brieft der Server den Client über seine Tools und Ihren Workspace. In Clients mit MCP-Prompts, etwa Claude, ergänzt der eingebaute `get-started`-Prompt einen persönlichen Start: Ihr Name, Ihre Rolle und eine erste Zusammenfassung Ihres Workspace.
 
 ## Wie verbinde ich ein CLI oder einen Editor? [#how-do-i-connect-a-cli-or-editor]
 
-Öffnen Sie [Verbindungen](app:settings/api-keys), klicken Sie auf [Neuer API-Schlüssel](app:settings/api-keys?focus=generate) und wählen Sie **Standard-API-Schlüssel**, oder wählen Sie Ihren Client unter **Schnellverbindungen**, um den Key zusammen mit seinem Setup-Snippet zu erhalten. Kopieren Sie den Key sofort: Er wird nur einmal angezeigt. Zum Anlegen eines Keys braucht Ihre Rolle **Erstellen** in der Zeile **API & Webhooks**; die Rolle **Admin** hat es. Details: [API-Keys](/docs/api-keys). Dann folgen Sie den Schritten Ihres Clients:
+Öffnen Sie [Verbindungen](app:settings/api-keys), klicken Sie auf [Neuer API-Schlüssel](app:settings/api-keys?focus=generate) und wählen Sie **Standard-API-Schlüssel**, oder wählen Sie Ihren Client unter **Schnellverbindungen**, um den Schlüssel zusammen mit seinem Setup-Snippet zu erhalten. Kopieren Sie den Schlüssel sofort: Er wird nur einmal angezeigt. Um einen Schlüssel zu erstellen, braucht Ihre Rolle **Erstellen** in der Zeile **API & Webhooks**; die Rolle **Admin** hat es. Details: [API-Schlüssel](/docs/api-keys). Dann folgen Sie den Schritten Ihres Clients:
 
 - [Claude Code](/docs/connect-cli#claude-code): ein Terminal-Befehl
 - [Cursor](/docs/connect-cli#cursor): Settings-UI, zwei Klicks
@@ -36,16 +36,16 @@ Beim Verbinden brieft der Server den Client über seine Tools und Ihren Workspac
 
 ## Was probiere ich zuerst? [#what-should-i-try-first]
 
-- *"Setze den Status des Acme-Deals auf Won und füge eine Notiz hinzu, dass der Vertrag heute unterschrieben wurde."*
-- *"Hol die letzten zehn Kontakte, die ich angelegt habe. Welche haben keine E-Mail-Adresse?"*
-- *"Leg einen Kontakt für Jane Doe bei Initech an, verknüpf ihn mit der Organisation Initech und starte einen Deal über 12 Stunden Beratung."*
+- *„Setze den Status des Acme-Deals auf Gewonnen und füge eine Notiz hinzu, dass der Vertrag heute unterschrieben wurde.“*
+- *„Hol die letzten zehn Kontakte, die ich angelegt habe. Welche haben keine E-Mail-Adresse?“*
+- *„Leg einen Kontakt für Jane Doe bei Initech an, verknüpf ihn mit der Organisation Initech und starte einen Deal über 12 Stunden Beratung.“*
 - *„Welche Kundengespräche warten auf meine Antwort? Entwirf eine Antwort auf das älteste und speichere sie als Entwurf.“*
 
 Der Agent meldet, was er getan und was sich geändert hat. Deal-Phasen und andere Felder sind je Workspace verschieden; der Agent liest Ihre, bevor er schreibt. Der Antwort-Prompt braucht einen verbundenen Kanal in Customermates Cloud ab Pro; der Entwurf wartet in der Unterhaltung, bis Sie ihn prüfen und senden.
 
 ## Wie teste ich einen Webhook? [#how-do-i-test-a-webhook]
 
-Optional, um andere Tools bei Änderungen im CRM zu benachrichtigen: Öffnen Sie [Webhooks](app:settings/webhooks) und klicken Sie auf [Neuer Webhook](app:settings/webhooks?focus=add). Tragen Sie unter **URL** einen Einweg-Endpoint von [webhook.site](https://webhook.site) ein, wählen Sie unter **Ereignisse** **Datensatz erstellt** und **Datensatz aktualisiert**, wählen Sie die zu beobachtenden Listen und klicken Sie auf **Speichern**. Zum Anlegen eines Webhooks braucht Ihre Rolle **Erstellen** in der Zeile **API & Webhooks**, wie bei API-Keys.
+Optional, um andere Tools bei Änderungen im CRM zu benachrichtigen: Öffnen Sie [Webhooks](app:settings/webhooks) und klicken Sie auf [Neuer Webhook](app:settings/webhooks?focus=add). Tragen Sie unter **URL** einen Einweg-Endpoint von [webhook.site](https://webhook.site) ein, wählen Sie unter **Ereignisse** **Datensatz erstellt** und **Datensatz aktualisiert**, wählen Sie die zu beobachtenden Listen und klicken Sie auf **Speichern**. Um einen Webhook zu erstellen, braucht Ihre Rolle **Erstellen** in der Zeile **API & Webhooks**, wie bei API-Schlüsseln.
 
 Legen Sie jetzt in einer dieser Listen einen Datensatz an oder ändern Sie einen. Innerhalb von Sekunden kommt die Zustellung mit voller Payload auf webhook.site an und erscheint unter [Webhook-Protokoll](app:settings/webhook-deliveries). Mehr unter [Webhooks](/docs/webhooks).
 
@@ -54,4 +54,4 @@ Legen Sie jetzt in einer dieser Listen einen Datensatz an oder ändern Sie einen
 - [Kernkonzepte](/docs/concepts): Datensätze, Felder und Beziehungen auf einen Blick.
 - [MCP-Tool-Katalog](/docs/mcp#tool-catalog): jedes Tool, das Ihre KI über das Model Context Protocol (MCP) aufrufen kann.
 
-Für Agents: Lesen Sie Listen und Felder des Workspace mit `discover_record_types` und `get_record_model`, bevor Sie Änderungen vorschlagen oder schreiben.
+Für Agenten: Lesen Sie Listen und Felder des Workspace mit `discover_record_types` und `get_record_model`, bevor Sie Änderungen vorschlagen oder schreiben.

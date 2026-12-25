@@ -59,9 +59,9 @@ Le altre azioni lo formulano in modo diverso:
 
 - **Risincronizza la conversazione**, il caricamento dei messaggi meno recenti in cima a una conversazione e i contenuti multimediali di un messaggio: «Questo canale ha raggiunto il limite di frequenza. Puoi riprovare tra 2 minuti.» con **Scopri di più**.
 - **Aggiorna** nella [Posta in arrivo](app:inbox): «Alcuni canali hanno raggiunto il limite di frequenza. Riprova tra qualche minuto.»
-- Spostare un’e-mail in un’altra cartella: «Archiviazione in `{folder}` interrotta perché il provider limita le richieste.» con il tempo di attesa per il resto.
+- Spostare un’e-mail in un’altra cartella: «Archiviazione in `{folder}` interrotta perché il fornitore limita le richieste.» con il tempo di attesa per il resto.
 
-Il tempo di attesa deriva dal valore `Retry-After` della risposta di limitazione che restituisce Unipile; se manca, il messaggio dice «più tardi» invece di un tempo di attesa. Customermates non ripete l’azione al posto tuo: riprova una volta trascorsa la finestra. Nel frattempo non perdi nulla. Tramite l’API REST e MCP la chiamata fallisce con lo stesso messaggio: l’API REST risponde con lo stato HTTP 429 e un’intestazione `Retry-After` di 30 secondi, e MCP restituisce un errore di tipo `rate_limit` la cui voce in `_meta.failure` ha `customCode: "unipileRateLimit"`.
+Il tempo di attesa deriva dal valore `Retry-After` della risposta di limitazione che restituisce Unipile; se manca, il messaggio dice «più tardi» invece di un tempo di attesa. Customermates non ripete l’azione al posto tuo: riprova una volta trascorsa la finestra. Nel frattempo non perdi nulla. Tramite l’API REST e MCP la chiamata fallisce con lo stesso messaggio: l’API REST risponde con lo stato HTTP 429 e un’intestazione `Retry-After` di 30 secondi, e MCP restituisce un errore di tipo `rate_limit` la cui voce in `_meta.failure` ha `customCode: "unipileRateLimit"`. Fa eccezione lo spostamento di una conversazione e-mail: se il limite viene raggiunto quando una parte delle sue e-mail è già stata spostata, la chiamata riesce e il suo risultato lo segnala con `rateLimited: true`, `movedCount` e `retryAfter`; ripeti la chiamata più tardi per il resto.
 
 ## L’importazione della cronologia riprende da sola? [#does-the-history-import-resume-by-itself]
 

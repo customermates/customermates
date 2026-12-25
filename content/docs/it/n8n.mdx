@@ -8,7 +8,7 @@ Collega n8n con un nodo Webhook per le modifiche del CRM e con nodi HTTP Request
 
 ## Quando è adatto n8n? [#when-does-n8n-fit]
 
-n8n è adatto quando il team preferisce i flussi visuali al codice, quando gli eventi dei record vanno trasformati prima di arrivare a un altro servizio, oppure quando n8n è già in uso per altre automazioni. Per il lavoro conversazionale sul CRM conviene usare [MCP](/docs/mcp), in aggiunta o in alternativa.
+n8n è adatto quando il team preferisce i flussi visuali al codice, quando gli eventi dei record vanno trasformati prima di arrivare a un altro servizio, oppure quando n8n è già in uso per altre automazioni. Per il lavoro conversazionale sul CRM usa [MCP](/docs/mcp), in aggiunta o in alternativa.
 
 ## Come avvio n8n dalle modifiche del CRM? [#how-do-i-trigger-n8n-from-crm-changes]
 
@@ -58,17 +58,17 @@ L’URL di base è l’indirizzo con cui apri Customermates. Una mutazione conti
 
 ## Come chiamo gli strumenti MCP da n8n? [#how-do-i-call-mcp-tools-from-n8n]
 
-Invia `POST <BASE_URL>/api/v1/mcp` con `Content-Type: application/json`, `Accept: application/json, text/event-stream` e la credenziale `x-api-key`. Per esempio, per scoprire i tipi di record:
+Invia `POST <BASE_URL>/api/v1/mcp` con `Content-Type: application/json`, `Accept: application/json, text/event-stream` e la credenziale `x-api-key`. Per esempio, per trovare le tue liste:
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"discover_record_types","arguments":{}}}
 ```
 
-Il risultato può arrivare come server-sent event; analizzare la riga `data:` del JSON-RPC. Un rifiuto dello strumento ha `result.isError: true`, e gli argomenti fuori dallo schema di uno strumento vengono respinti prima dell’esecuzione. Usa `get_record_model` per leggere gli ID, `query_crm_records` per interrogare e `mutate_crm_record` per modificare un record o un collegamento. Vedi il [catalogo MCP](/docs/mcp#tool-catalog).
+Il risultato può arrivare come server-sent event; analizza la riga `data:` del JSON-RPC. Un rifiuto dello strumento ha `result.isError: true`, e gli argomenti fuori dallo schema di uno strumento vengono respinti prima dell’esecuzione. Usa `get_record_model` per leggere gli ID, `query_crm_records` per interrogare e `mutate_crm_record` per modificare un record o un collegamento. Vedi il [catalogo MCP](/docs/mcp#tool-catalog).
 
 ## Come eseguo attività pianificate? [#how-do-i-run-scheduled-jobs]
 
-Il trigger di pianificazione di n8n, insieme all’API dei record, può trovare i record che corrispondono a una query salvata, esportarli o applicare una mutazione validata. Una [routine di Customermates](/docs/app-routines) può invece eseguire Mate su una pianificazione all’interno del prodotto. Le fasi delle trattative, le priorità delle attività e le liste proprie sono configurazione dello spazio di lavoro; scoprine gli ID prima di filtrare o scrivere.
+Il trigger di pianificazione di n8n, insieme all’API dei record, può trovare i record che corrispondono a una query salvata, esportarli o applicare una mutazione validata. Un’[automazione pianificata](/docs/app-routines) di Customermates può invece eseguire Mate secondo una pianificazione all’interno del prodotto. Le fasi delle trattative, le priorità delle attività e le liste proprie sono configurazione dello spazio di lavoro; scoprine gli ID prima di filtrare o scrivere.
 
 ## Come funziona l’autenticazione? [#how-does-authentication-work]
 

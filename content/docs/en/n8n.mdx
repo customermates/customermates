@@ -58,7 +58,7 @@ The base URL is the address at which you open Customermates. A mutation carries 
 
 ## How do I call MCP tools from n8n? [#how-do-i-call-mcp-tools-from-n8n]
 
-Send `POST <BASE_URL>/api/v1/mcp` with `Content-Type: application/json`, `Accept: application/json, text/event-stream` and your `x-api-key` credential. For example, to discover record types:
+Send `POST <BASE_URL>/api/v1/mcp` with `Content-Type: application/json`, `Accept: application/json, text/event-stream` and your `x-api-key` credential. For example, to find your lists:
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"discover_record_types","arguments":{}}}
@@ -68,7 +68,7 @@ The result may arrive as a server-sent event; parse the JSON-RPC `data:` line. A
 
 ## How do I run scheduled jobs? [#how-do-i-run-scheduled-jobs]
 
-n8n's schedule trigger plus the record API can find records matching a saved query, export them or apply a validated mutation. A [Customermates routine](/docs/app-routines) can instead run Mate on a schedule inside the product. Deal stages, task priorities and your own lists are workspace configuration; discover their IDs before filtering or writing.
+n8n's schedule trigger plus the record API can find records matching a saved query, export them or apply a validated mutation. A [scheduled automation](/docs/app-routines) in Customermates can instead run Mate on a schedule inside the product. Deal stages, task priorities and your own lists are workspace configuration; discover their IDs before filtering or writing.
 
 ## How does authentication work? [#how-does-authentication-work]
 

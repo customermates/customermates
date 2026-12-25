@@ -3,11 +3,11 @@ title: "Globale Suche (Cmd/Ctrl+K)"
 description: "Durchsuchen Sie mit Cmd/Ctrl+K überall alle lesbaren Listen: was die Suche findet, wo ein Ergebnis öffnet und wo Sie stattdessen Nachrichten suchen."
 ---
 
-Die globale Suche öffnet sich überall in der App über der aktuellen Seite: Drücken Sie Cmd/Ctrl+K, drücken Sie /, wenn kein Feld den Fokus hat, oder klicken Sie in der Sidebar auf **Suchen**.
+Die globale Suche öffnet sich überall in der App über der aktuellen Seite: Drücken Sie Cmd/Ctrl+K, drücken Sie /, wenn kein Feld den Fokus hat, oder klicken Sie in der Seitenleiste auf **Suchen**.
 
 ## Was findet die globale Suche, und welche Kontaktfelder durchsucht sie? [#what-does-global-search-find]
 
-Die Suche durchsucht Datensätze in allen Listen, die Sie lesen dürfen, auch in Listen, die Ihr Workspace angelegt hat, und gruppiert die Treffer nach Liste. Sie findet Titel und durchsuchbare Feldwerte, Kontakte über jede E-Mail-Adresse oder Telefonnummer in ihren **Kontaktdaten** und Datensätze über die Namen und den Text ihrer [angehängten Dateien](#does-search-look-inside-files). Werte, die Sie nicht sehen dürfen, werden nicht durchsucht. Darf Ihre Rolle eine Liste nur mit **Zugewiesen** lesen, erhalten Sie nur Datensätze, denen Sie zugewiesen sind. **Mehr laden** ruft weitere Treffer ab.
+Die Suche durchsucht Datensätze in allen Listen, die Sie lesen dürfen, auch in Listen, die Ihr Workspace angelegt hat, und zeigt die Treffer unter **Datensätze**, die passendsten zuerst, jeweils mit dem Namen ihrer Liste. Sie findet Titel und durchsuchbare Feldwerte, Kontakte über jede E-Mail-Adresse oder Telefonnummer in ihren **Kontaktdaten** und Datensätze über die Namen und den Text ihrer [angehängten Dateien](#does-search-look-inside-files). Werte, die Sie nicht sehen dürfen, werden nicht durchsucht. Darf Ihre Rolle eine Liste nur mit **Zugewiesen** lesen, erhalten Sie nur Datensätze, denen Sie zugewiesen sind. **Mehr laden** ruft weitere Treffer ab.
 
 Vor der Eingabe zeigt **Zuletzt geöffnet** Ihre letzten Auswahlen aus der Suche, nur in diesem Browser gespeichert; **Leeren** leert die Liste. **Vorschläge** darunter bieten an, was zur aktuellen Seite passt, zum Beispiel einen Datensatz in der geöffneten Liste hinzuzufügen. Die Pfeiltasten bewegen sich durch die Treffer, Enter öffnet einen. Ein ausgewählter Datensatz öffnet sich im Details-Drawer.
 
@@ -15,7 +15,7 @@ Vor der Eingabe zeigt **Zuletzt geöffnet** Ihre letzten Auswahlen aus der Suche
 
 Ja. Kurz nachdem eine Datei an einen Datensatz angehängt wurde, wird ihr Text ausgelesen: die Textebene einer PDF, Word-Dokumente (.docx), jedes Tabellenblatt einer Excel-Arbeitsmappe (.xlsx) sowie CSV-, Text-, Markdown-, JSON- und HTML-Dateien. Die Suche findet den Datensatz dann, wenn alle Ihre Wörter im selben Abschnitt einer seiner Dateien vorkommen, einschließlich Beugungsformen auf Englisch, Deutsch, Spanisch, Französisch und Italienisch, und das letzte Wort darf der Anfang eines längeren Wortes sein. Auch der Dateiname wird durchsucht. Gescannte PDFs und Bilder werden nicht nach Inhalt durchsucht, weil es keine Texterkennung (OCR) gibt, und von einer Datei werden nur die ersten 500.000 Zeichen indexiert, bei einer PDF aus höchstens den ersten 1.000 Seiten. Word- und Excel-Dateien, die entpackt größer als 128 MB sind, werden nicht gelesen.
 
-Der Inhalt einer Datei wird nur durchsucht, wenn Sie den Datensatz und das Feld mit der Datei lesen dürfen. Eine aus ihrem Datensatz entfernte Datei, ein Datensatz im [Papierkorb](/docs/app-trash) und ein gelöschtes Feld werden nicht mehr gefunden. Das Suchfeld einer Liste findet Datensätze genauso über den Text ihrer Dateien, und über [MCP](/docs/mcp#file-contents) verbundene KI-Clients können den Text der Dateien suchen und lesen, die Sie lesen dürfen.
+Der Inhalt einer Datei wird nur durchsucht, wenn Sie den Datensatz und das Feld mit der Datei lesen dürfen. Eine aus ihrem Datensatz entfernte Datei, ein Datensatz im [Papierkorb](/docs/app-trash) und ein gelöschtes Feld werden nicht mehr gefunden. Die Suche einer Liste unter **Filter** findet Datensätze genauso über den Text ihrer Dateien, und über [MCP](/docs/mcp#file-contents) verbundene KI-Clients können den Text der Dateien suchen und lesen, die Sie lesen dürfen.
 
 ## Wie springe ich zu einer Liste, Ansicht, Seite oder Einstellung? [#how-do-i-jump-to-a-page-or-setting]
 
@@ -37,19 +37,19 @@ Nach Bedeutung sucht die Suche nur, wenn nichts über den Namen passt: wenn kein
 
 ## Wie öffne ich eine gefilterte Liste, indem ich sie beschreibe? [#how-do-i-describe-what-to-open]
 
-Passt kein Ergebnis eindeutig, steht in der ersten Zeile **Zu „…“ springen** mit Ihren Worten. Drücken Sie Enter, und ein kleines KI-Modell macht aus der Anfrage ein Ziel: eine Liste mit Filtern, eine ihrer Ansichten, eine Seite, eine Einstellung oder eine Aktion. Hat Ihr Workspace eine Deal-Liste, öffnet „gewonnene Deals mit Abschluss diesen Monat“ zum Beispiel diese Liste und zeigt nur gewonnene Deals, die in diesem Monat abschließen. Die Filter werden nicht gespeichert: Die Ansicht ist als geändert markiert, und **Speichern** oder **Zurücksetzen** unter **Filter** übernimmt oder verwirft sie. Passt die Anfrage zu nichts, geht sie stattdessen an [Mate](/docs/app-assistant).
+Passt kein Ergebnis eindeutig und haben Sie mindestens zwei Wörter getippt, erscheint unter den Ergebnissen, direkt über **Mate fragen**, die Zeile **Zu „…“ springen** mit Ihren Worten. Wählen Sie sie, und ein kleines KI-Modell macht aus der Anfrage ein Ziel: eine Liste mit Filtern, eine ihrer Ansichten, eine Seite, eine Einstellung oder eine Aktion. Hat Ihr Workspace eine Deal-Liste, öffnet „gewonnene Deals mit Abschluss diesen Monat“ zum Beispiel diese Liste und zeigt nur gewonnene Deals, die in diesem Monat abschließen. Die Filter werden nicht gespeichert: Die Ansicht ist als geändert markiert, und **Speichern** oder **Abbrechen** unter **Filter** übernimmt oder verwirft sie. Passt die Anfrage zu nichts, geht sie stattdessen an [Mate](/docs/app-assistant).
 
 Das Modell erhält Ihre Worte und die Namen Ihrer Listen, Ansichten, Felder und Auswahlwerte, nie den Inhalt von Datensätzen, und verbraucht einen kleinen Teil Ihrer KI-Credits. Es meldet Sie nie ab und ändert, weist zu oder löscht keinen Datensatz; diese Aktionen bleiben in den Suchergebnissen.
 
 ## Für Agents [#which-stable-ids-does-it-have]
 
-Mate kann auf **Suchen** in der Sidebar zeigen, die Suche aber weder öffnen noch etwas hineintippen. Für gefilterte, sortierte oder aggregierte Abfragen verwenden Sie die Tools für Datensatzabfragen statt der globalen Suche.
+Mate kann auf **Suchen** in der Seitenleiste zeigen, die Suche aber weder öffnen noch etwas hineintippen. Für gefilterte, sortierte oder aggregierte Abfragen verwenden Sie die Tools für Datensatzabfragen statt der globalen Suche.
 
 ## Häufige Fragen [#frequently-asked-questions]
 
 <Faq>
 <FaqItem question="Was ist das Tastenkürzel?">
-Cmd+K auf dem Mac, Strg+K unter Windows und Linux, überall in der App, oder /, wenn kein Textfeld den Fokus hat. Tippen Sie eine Frage und drücken Sie Tab, um sie stattdessen an [Mate](/docs/app-assistant) zu geben; **Mate fragen** ist außerdem die letzte Zeile der Ergebnisse. **Suchen** in der Sidebar zeigt die Taste für Ihren Computer und öffnet dieselbe Suche. Alle Kürzel stehen unter [Welche Tastenkürzel gibt es?](/docs/app-dashboard#keyboard-shortcuts).
+Cmd+K auf dem Mac, Strg+K unter Windows und Linux, überall in der App, oder /, wenn kein Textfeld den Fokus hat. Tippen Sie eine Frage und drücken Sie Tab, um sie stattdessen an [Mate](/docs/app-assistant) zu geben; **Mate fragen** ist außerdem die letzte Zeile der Ergebnisse. **Suchen** in der Seitenleiste zeigt die Taste für Ihren Computer und öffnet dieselbe Suche. Alle Kürzel stehen unter [Welche Tastenkürzel gibt es?](/docs/app-dashboard#keyboard-shortcuts).
 </FaqItem>
 <FaqItem question="Wo öffnen sich Ergebnisse?">
 Im Details-Drawer des Datensatzes, über der Seite, auf der Sie waren. Von dort öffnen Sie die vollständige Datensatzseite, beschrieben unter [CRM-Datensätze](/docs/app-records#what-is-the-shared-layout-of-a-record-type).

@@ -58,7 +58,7 @@ De basis-URL is het adres waarop je Customermates opent. Een mutatie bevat een s
 
 ## Hoe roep ik MCP-tools aan vanuit n8n? [#how-do-i-call-mcp-tools-from-n8n]
 
-Stuur `POST <BASE_URL>/api/v1/mcp` met `Content-Type: application/json`, `Accept: application/json, text/event-stream` en je `x-api-key`-credential. Om bijvoorbeeld recordtypen te ontdekken:
+Stuur `POST <BASE_URL>/api/v1/mcp` met `Content-Type: application/json`, `Accept: application/json, text/event-stream` en je `x-api-key`-credential. Om bijvoorbeeld je lijsten te vinden:
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"discover_record_types","arguments":{}}}
@@ -68,7 +68,7 @@ Het resultaat kan als server-sent event binnenkomen; parseer de JSON-RPC-regel m
 
 ## Hoe draai ik geplande taken? [#how-do-i-run-scheduled-jobs]
 
-Met de schedule-trigger van n8n plus de record-API kun je records vinden die bij een opgeslagen query passen, ze exporteren of een gevalideerde mutatie toepassen. Een [Customermates-routine](/docs/app-routines) kan in plaats daarvan Mate volgens een schema binnen het product laten draaien. Dealfases, taakprioriteiten en je eigen lijsten zijn configuratie van de werkruimte; ontdek hun ID's voordat je filtert of schrijft.
+Met de schedule-trigger van n8n plus de record-API kun je records vinden die bij een opgeslagen query passen, ze exporteren of een gevalideerde mutatie toepassen. Een [geplande automatisering](/docs/app-routines) in Customermates kan in plaats daarvan Mate volgens een schema binnen het product laten draaien. Dealfases, taakprioriteiten en je eigen lijsten zijn configuratie van de werkruimte; ontdek hun ID's voordat je filtert of schrijft.
 
 ## Hoe werkt authenticatie? [#how-does-authentication-work]
 

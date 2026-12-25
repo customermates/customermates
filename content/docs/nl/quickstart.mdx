@@ -1,16 +1,16 @@
 ---
 title: "Customermates CRM Quickstart: in minuten ingericht"
 heading: "Richt je Customermates-werkruimte in"
-description: "Van aanmelding tot je eerste door een agent bijgewerkte record in minuten: maak een account, koppel Claude of ChatGPT of gebruik een API-sleutel voor je CLI."
+description: "Van registratie tot je eerste door een agent bijgewerkte record in minuten: maak een account, koppel Claude of ChatGPT of gebruik een API-sleutel voor je CLI."
 ---
 
 Maak een account, koppel een AI-client en begin met vragen stellen. Claude en ChatGPT koppel je met een eigen connector, zonder API-sleutel; CLI-clients en editors gebruiken een API-sleutel.
 
-## Hoe meld ik me aan, en hoe lang duurt de gratis proefperiode? [#how-do-i-sign-up-and-how-long-is-the-free-trial]
+## Hoe registreer ik me, en hoe lang duurt de gratis proefperiode? [#how-do-i-sign-up-and-how-long-is-the-free-trial]
 
 [Registreer je](/auth/signup) zonder creditcard. De eerste [[commercial.trial.days]] dagen zijn een gratis proefperiode van het Pro-abonnement.
 
-In Customermates Cloud vraagt de onboarding daarna wat je als eerste wilt doen. **Mijn klantwerkruimte inrichten** vraagt om een beschrijving van je bedrijf en een paar antwoorden: Mate ontwerpt je lijsten, pipeline, dashboard en Kennisbank-pagina's en bouwt ze zodra je het plan bevestigt. **Klantgesprekken opvolgen** schrijft een playbook voor jouw soort werk in je Kennisbank en opent Koppelingen, zodat je LinkedIn of e-mail kunt koppelen en Mate antwoorden kan voorbereiden die jij nakijkt en verstuurt. Details: [Onboardingwizard](/docs/app-onboarding).
+In Customermates Cloud vul je eerst je profiel in. Daarna stelt Mate je een paar vragen: met wie je werkt, wat je wilt bijhouden, welke stappen dat werk doorloopt en hoe je afrekent. Mate toont je een plan en bouwt, zodra je het bevestigt, je lijsten, je pipeline, een dashboard en je Kennisbank. Daarna kun je de mailbox of het LinkedIn-account koppelen waarop je klanten je schrijven. Je kunt ook met een lege werkruimte beginnen. Details: [Onboardingwizard](/docs/app-onboarding).
 
 Als de proefperiode afloopt, gaat de werkruimte over naar het Free-abonnement voor één persoon; iedereen die er verder in zit, wordt gepauzeerd tot je een abonnement kiest. Wil je de Pro-functies na de proefperiode houden, kies dan voor het einde een abonnement onder [Facturering](app:settings/billing?focus=plan-picker) in Instellingen; lees [wat er gebeurt als de proefperiode afloopt](/docs/app-company#what-happens-when-the-trial-ends-or-a-payment-fails) en [welke abonnementen er zijn](/docs/app-company#which-plans-are-there). Een abonnement kiezen vraagt **Bewerken** op de rij **Bedrijf** van je rol. De rol **Beheerder**, die de maker van de werkruimte krijgt, heeft dat. Een [zelf gehoste](/docs/self-hosting) instantie heeft geen proefperiode en geen abonnement.
 
@@ -19,9 +19,9 @@ Als de proefperiode afloopt, gaat de werkruimte over naar het Free-abonnement vo
 Voeg een eigen connector toe:
 
 - **Claude** (web, desktop, mobiel): **Customize → Connectors → Add → Add custom connector**.
-- **ChatGPT**: **Plugins → + → Add custom MCP server**, met **Authentication** op OAuth.
+- **ChatGPT** op het web: **Plugins → + → Add custom MCP server**, met **Authentication** op OAuth. In de desktopapp: **Settings → MCP servers → Add server** met **Streamable HTTP**.
 
-Plak de MCP-URL. Customermates toont die met een kopieerknop in de onboardingstap **Koppel de AI die je al gebruikt** en onder [Koppelingen](app:settings/api-keys). Log in en klik op **Goedkeuren** in het toestemmingsscherm. Het is het adres waarop je Customermates opent, gevolgd door `/api/v1/mcp`, en één connector dekt al je werkruimtes: je AI noemt bij elke aanroep de werkruimte. Alle stappen: [Koppelen met een eigen connector](/docs/connect-custom-connector#the-url).
+Plak de MCP-URL. Customermates toont die met een kopieerknop bij [Koppelingen](app:settings/api-keys): klik op **App koppelen** en daarna op **Claude** en **Claude-account**, of op **ChatGPT & Codex** en **ChatGPT-app**. Je ziet de knop alleen als je rol **Aanmaken** heeft op de rij **API en webhooks**; de rol **Beheerder** heeft dat. Log in en klik op **Goedkeuren** in het toestemmingsscherm. De URL is het adres waarop je Customermates opent, gevolgd door `/api/v1/mcp`, en één connector dekt al je werkruimtes: je AI noemt bij elke aanroep de werkruimte. Alle stappen: [Koppelen met een eigen connector](/docs/connect-custom-connector#the-url).
 
 Bij het koppelen geeft de server de client uitleg over zijn tools en over je werkruimte. In clients die MCP-prompts ondersteunen, zoals Claude, geeft de ingebouwde prompt `get-started` een persoonlijke start: je naam, je rol en een eerste samenvatting van je werkruimte.
 

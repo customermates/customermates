@@ -58,7 +58,7 @@ A URL base é o endereço pelo qual você abre o Customermates. Uma mutação ca
 
 ## Como chamo as ferramentas MCP a partir do n8n? [#how-do-i-call-mcp-tools-from-n8n]
 
-Envie `POST <BASE_URL>/api/v1/mcp` com `Content-Type: application/json`, `Accept: application/json, text/event-stream` e a sua credencial `x-api-key`. Por exemplo, para descobrir os tipos de registro:
+Envie `POST <BASE_URL>/api/v1/mcp` com `Content-Type: application/json`, `Accept: application/json, text/event-stream` e a sua credencial `x-api-key`. Por exemplo, para encontrar as suas listas:
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"discover_record_types","arguments":{}}}
@@ -68,11 +68,11 @@ O resultado pode chegar como um evento enviado pelo servidor (server-sent event)
 
 ## Como executo tarefas agendadas? [#how-do-i-run-scheduled-jobs]
 
-O trigger de agendamento do n8n, junto com a API de registros, pode encontrar os registros que correspondem a uma consulta salva, exportá-los ou aplicar uma mutação validada. Uma [rotina do Customermates](/docs/app-routines) pode, em vez disso, executar o Mate em um horário agendado dentro do produto. As etapas dos negócios, as prioridades das tarefas e as suas próprias listas são configuração do espaço de trabalho; descubra os IDs delas antes de filtrar ou gravar.
+O trigger de agendamento do n8n, junto com a API de registros, pode encontrar os registros que correspondem a uma consulta salva, exportá-los ou aplicar uma mutação validada. Uma [automação agendada](/docs/app-routines) do Customermates pode, em vez disso, executar o Mate em uma programação dentro do produto. As etapas dos negócios, as prioridades das tarefas e as suas próprias listas são configuração do espaço de trabalho; descubra os IDs delas antes de filtrar ou gravar.
 
 ## Como funciona a autenticação? [#how-does-authentication-work]
 
-Abra [Conexões](app:settings/api-keys) e crie uma chave com [Nova chave de API](app:settings/api-keys?focus=generate). Guarde-a como uma credencial **Header Auth** do n8n com o nome `x-api-key` e reutilize essa credencial em todos os nós. A chave age com as permissões do dono dela. Uma chave errada, expirada ou excluída gera uma falha de autenticação, e uma chave cujo dono está inativo não pode agir. Veja [Chaves de API](/docs/api-keys).
+Abra [Conexões](app:settings/api-keys) e crie uma chave com [Nova chave de API](app:settings/api-keys?focus=generate). Guarde-a como uma credencial **Header Auth** do n8n com o nome `x-api-key` e reutilize essa credencial em todos os nós. A chave age com as permissões do proprietário dela. Uma chave errada, expirada ou excluída gera uma falha de autenticação, e uma chave cujo proprietário está inativo não pode agir. Veja [Chaves de API](/docs/api-keys).
 
 ## Quais são as armadilhas mais comuns? [#what-are-the-common-gotchas]
 

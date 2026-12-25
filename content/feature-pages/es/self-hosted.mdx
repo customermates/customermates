@@ -155,7 +155,7 @@ El despliegue de este CRM con Docker, tal como está en el repositorio, contiene
 - los registros básicos de contactos, organizaciones, oportunidades, servicios y tareas, más las listas que añadas; y
 - REST, webhooks y [acceso MCP para clientes de IA externos](/docs/mcp).
 
-El archivo Compose no incluye n8n, un modelo de IA, un proveedor de envío de emails ni un worker aparte. Los emails de autenticación siguen necesitando el servicio de envío externo configurado. Si conectas algún proveedor, esa integración la operas por separado y conviene que revises los datos que recibe.
+El archivo Compose no incluye n8n, un modelo de IA, un proveedor de envío de emails ni un worker aparte. Sin una clave de Resend no sale ningún email, y el registro de la aplicación muestra cada código de confirmación. Si conectas algún proveedor, esa integración la operas por separado y conviene que revises los datos que recibe.
 
 <AcquisitionCallout
   title="El despliegue es más pequeño que el sistema completo"

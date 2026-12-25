@@ -29,9 +29,9 @@ Change any field in [Profile & preferences](app:settings/profile) and click **Sa
 
 Switch off **Single-key shortcuts** in the **Keyboard shortcuts** dialog (press ? or choose **Keyboard shortcuts** in the personal menu). It disables C, /, V, ? and the G sequences, which helps with speech input or accidental key presses. Shortcuts with Cmd/Ctrl and Esc keep working. The full list is in [Keyboard shortcuts](/docs/app-dashboard#keyboard-shortcuts).
 
-### How do I verify my email address or resend the verification email? [#how-do-i-verify-my-email-address]
+### How do I confirm my email address or resend the confirmation email? [#how-do-i-verify-my-email-address]
 
-While your address is not confirmed, your avatar in the sidebar and the **Profile & preferences** entry in the personal menu show **Email not confirmed**; Profile & preferences then offers [Confirm email address](app:settings/profile?focus=verify-email), which emails you a 6-digit code and opens a field for it. The code is valid for 15 minutes, and **Send a new code** sends another one. A new account works for 24 hours without verification; after that every page leads to the verification screen until you enter a code there.
+With email and password, you confirm your address once, before you sign in for the first time: enter the 6-digit code from the confirmation email in the browser where you registered. The code is valid for 15 minutes, and **Send a new code** sends another one. Until then, signing in with the password is refused with the same message as a wrong password. If the page that asks for the code is no longer open, choose **Magic link** on the sign-in page: the link you get by email signs you in and confirms the address too. Google and Microsoft normally confirm the address themselves. If you are signed in with an address that is not confirmed, your avatar in the sidebar and the **Profile & preferences** entry in the personal menu show **Email not confirmed**; Profile & preferences then offers [Confirm email address](app:settings/profile?focus=verify-email), which emails you a code and opens a field for it. You can use the app like this until 24 hours after the account was created; after that every page leads to **Email confirmation** until you enter a code there.
 
 ### What can I not change here, such as my password? [#what-can-i-not-change-here]
 
@@ -39,26 +39,26 @@ There is no setting for password, email address, time zone or deleting your acco
 
 ## Notification emails [#notification-emails]
 
-The **Notification emails** card on [Profile & preferences](app:settings/profile) is a table with one row per kind of notification: **Due today**, **Replies received** and **Automation alerts**. Each row has three choices, **Email right away**, **Daily digest** and **No email**, and a change saves at once. **Pause emails from this workspace until** holds every notification email of this workspace until the day you pick. The pause applies on every device, your choices above stay as they are, and emails resume when that day begins in your time zone. The choices and the pause belong to this workspace; other workspaces you are a member of keep their own. Every notification email ends with why you got it and two links, **Turn off this kind** and **Manage notifications**; see [How do notifications and email preferences work?](/docs/app-automations#how-do-notifications-work).
+The **Notification emails** card on [Profile & preferences](app:settings/profile) is a table with one row per kind of notification: **Due today**, **Replies received** and **Automation alerts**. Each row has three choices, **Email right away**, **Daily digest** and **No email**, and a change saves at once. **Pause emails from this workspace until** holds every notification email of this workspace until the day you pick. The pause applies on every device, your choices above stay as they are, and emails resume when that day begins in your time zone. The choices and the pause belong to this workspace; other workspaces you are a member of keep their own. Every notification email ends with why you got it, a link that turns off its kind (**Turn off this kind**, or one link per kind such as "Turn off Due today" in an email about several kinds) and **Manage notifications**; see [How do notifications and email preferences work?](/docs/app-automations#how-do-notifications-work).
 
 ## API keys [#api--connectors-tab]
 
 [API keys](app:settings/api-keys) on Connections lists only your own keys of the current workspace, and each key acts only in the workspace it was created in. Click [New API key](app:settings/api-keys?focus=generate) (needs **Create** on **API & Webhooks**) and choose one of two routes:
 
 - **Standard API key**: a **Name** and an optional **Expires in** date 1 to 365 days ahead (default **Never expires**). The key is shown once, so copy it immediately.
-- **Quick connections**: tiles for **Claude**, **ChatGPT & Codex**, **Cursor** and **Gemini**. Local setups (Claude Code or Desktop, Codex, Cursor, Gemini) create a key named after the client that expires after 365 days and show the setup snippet with the key filled in. The Claude account and ChatGPT app methods use the hosted connector and create no key.
+- **Quick connections**: pick **Claude**, **ChatGPT & Codex**, **Cursor**, **Gemini**, **Grok**, **Langdock** or **Other MCP client**. Local setups (Claude Code or Desktop, Codex, Cursor, Gemini) create a key named after the client that expires after 365 days and show the setup snippet with the key filled in. The other setups show the URL to paste, connect over OAuth and create no key.
 
-A key card shows **Created at**, **Expires at** and **Last used**; open it to **Delete** the key (needs **Delete**), which stops it at once. To rotate, create a new key, update the client, then delete the old one. Removing **Read access** **All** on **API & Webhooks** from a role stops its members' keys for MCP and REST alike; setting a member **Inactive** in [Members](app:settings/members) stops every key too. Full rules: [API keys](/docs/api-keys).
+The list shows when each key was created, its first characters, **Last used** and **Expires**. Click a key for its details; **Delete** there or in the menu at the end of its row (needs **Delete**) stops it at once. To rotate, create a new key, update the client, then delete the old one. Removing **Read access** **All** on **API & Webhooks** from a role stops its members' keys for MCP and REST alike; setting a member **Inactive** in [Members](app:settings/members) stops every key too. Full rules: [API keys](/docs/api-keys).
 
 ## Inbox & calendar [#channels-tab]
 
 Connecting a channel here, for example WhatsApp, brings its conversations into the [Inbox](app:inbox).
 
-[Inbox & calendar](app:settings/channels) on Connections lists your email, LinkedIn, WhatsApp, Instagram, Telegram and Messenger accounts first, then every channel a teammate shared. When channels show **Reconnect needed**, **Permission issue** or **Error**, the Connections entry shows their count. Clicking a card opens the channel dialog with the tabs **Details** (provider, status, **Visibility**, owner, folders, connected and last synced), **Email** and **Folders**. Whatever your role, you can change only channels you own. Each channel belongs to the workspace you connected it in.
+[Inbox & calendar](app:settings/channels) on Connections lists your email, LinkedIn, WhatsApp, Instagram, Telegram and Messenger accounts first, then every channel a teammate shared. When channels show **Reconnect needed**, **Permission issue** or **Error**, the Connections entry shows their count. Clicking a row opens the channel dialog with the tabs **Details** (provider, status, **Visibility**, owner, folders, connected and last synced), **Email** and **Folders**. Whatever your role, you can change only channels you own. Each channel belongs to the workspace you connected it in.
 
 ### Who can connect accounts? [#who-can-use-channels]
 
-Seeing **Inbox & calendar** needs **Read access** **All** on **Inbox messages**; connecting needs **Create**, changing, reactivating or resyncing **Edit**, disconnecting **Delete**. The plan must include messaging (Pro, Business, Max, Enterprise or a trial); on Starter the page shows **Upgrade your plan**, which opens [Billing](app:settings/billing). Every action except disconnecting also needs an active subscription or a running trial. Self-hosted installs have no **Inbox & calendar**.
+Seeing **Inbox & calendar** needs **Read access** **All** on **Inbox messages**; connecting needs **Create**, changing, reactivating or resyncing **Edit**, disconnecting **Delete**. The plan must include messaging (Pro, Business, Max, Enterprise or a trial); on Free and Starter the section shows **Follow up from LinkedIn and email** with **Upgrade to Pro**, which opens [Billing](app:settings/billing). Every action except disconnecting also needs an active subscription or a running trial. Self-hosted installs have no **Inbox & calendar**.
 
 ### How do I connect a channel? [#how-do-i-connect-a-channel]
 
@@ -66,7 +66,7 @@ To connect a channel, click [Connect account](app:settings/channels?focus=connec
 
 | Entry | Connects |
 |---|---|
-| **Gmail**, **Outlook** | Email, calendar or both; the card's **Provider** shows which |
+| **Gmail**, **Outlook** | Email, calendar or both; the chips **Email** and **Calendar** in its row show which |
 | **IMAP** | Any other email account over IMAP and SMTP |
 | **WhatsApp** | Your WhatsApp account, by QR code |
 | **LinkedIn (Classic)**, **LinkedIn (Classic & Sales Navigator)**, **LinkedIn (Classic & Recruiter)** | Your LinkedIn account, optionally with Sales Navigator or Recruiter |
@@ -77,7 +77,7 @@ The current tab goes to a secure connection page (30 minutes to finish) and then
 
 ### How many channels can I connect? [#how-many-channels-can-i-connect]
 
-Per member: Starter [[commercial.entitlement.starter.includedAccountsPerUser]], Pro [[commercial.entitlement.pro.includedAccountsPerUser]], Business [[commercial.entitlement.business.includedAccountsPerUser]], Max [[commercial.entitlement.max.includedAccountsPerUser]], Enterprise [[commercial.entitlement.enterprise.includedAccountsPerUser]]; a trial counts as Pro. Every channel you own counts until you disconnect it, except **Deleted** ones; teammates' shared channels never count. At the limit on Pro, **Connect account** offers **View plans**, which opens [Billing](app:settings/billing). After a downgrade, each member's newest channels above the allowance become **Deleted** and members with the **Admin** role get an email.
+Per member: Starter [[commercial.entitlement.starter.includedAccountsPerUser]], Pro [[commercial.entitlement.pro.includedAccountsPerUser]], Business [[commercial.entitlement.business.includedAccountsPerUser]], Max [[commercial.entitlement.max.includedAccountsPerUser]], Enterprise [[commercial.entitlement.enterprise.includedAccountsPerUser]]; a trial counts as Pro. Every channel you own counts until you disconnect it, except **Deleted** ones; teammates' shared channels never count. At the limit on Pro, picking an entry under **Connect account** opens **Upgrade to connect more accounts** with **Upgrade to Business**, which opens [Billing](app:settings/billing). After a downgrade, each member's newest channels above the allowance become **Deleted** and members with the **Admin** role get an email.
 
 ### What does each channel status mean? [#what-does-each-status-mean]
 
@@ -98,7 +98,7 @@ For email accounts that report folders, the **Folders** tab has one switch per f
 
 ### How do I change the font, link colour and signature of outgoing emails? [#email-appearance-and-signature]
 
-The **Email** tab appears on Gmail, Outlook and IMAP accounts you own (editing needs **Edit**) and is stored with **Save email settings**.
+The **Email** tab appears on Gmail, Outlook and IMAP accounts you own (editing needs **Edit**) and is stored with **Save**.
 
 | Field | Options (default) |
 |---|---|

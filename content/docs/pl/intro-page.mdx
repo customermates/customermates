@@ -6,7 +6,7 @@ demo:
   title: Demo Customermates
 ---
 
-Customermates to CRM z dostępnym kodem źródłowym (source-available) dla małych zespołów pracujących z klientami. W Customermates Cloud od planu Pro łączysz pocztę e-mail i LinkedIn oraz WhatsApp, Instagram, Telegram i Messenger, a rozmowy trafiają do rekordu klienta, gdy dane kontaktowe się zgadzają albo gdy sam je powiążesz. Mate, asystent wbudowany w Customermates Cloud, lub Twój własny agent AI przygotowuje odpowiedź i kolejny krok; Ty je sprawdzasz, poprawiasz i wysyłasz. Claude, ChatGPT, Cursor i każdy inny klient obsługujący Model Context Protocol odczytują i zapisują Twój CRM bezpośrednio przez natywny endpoint MCP, bez kopiowania i wklejania, w każdym planie oraz w instancjach hostowanych samodzielnie.
+Customermates to CRM z dostępnym kodem źródłowym (source-available) dla małych zespołów pracujących z klientami. W Customermates Cloud od planu Pro łączysz pocztę e-mail i LinkedIn oraz WhatsApp, Instagram, Telegram i Messenger, a rozmowy trafiają do rekordu klienta, gdy dane kontaktowe się zgadzają albo gdy je powiążesz. Mate, asystent wbudowany w Customermates Cloud, lub Twój własny agent AI przygotowuje odpowiedź i kolejny krok; Ty je sprawdzasz, poprawiasz i wysyłasz. Claude, ChatGPT, Cursor i każdy inny klient obsługujący Model Context Protocol odczytują i zapisują Twój CRM bezpośrednio przez natywny endpoint MCP, bez kopiowania i wklejania, w każdym planie oraz w instancjach hostowanych samodzielnie. Co ten serwer MCP dla CRM daje zespołowi pracującemu z Claude, pokazuje strona [CRM dla Claude](/features/claude-crm); konfiguracja jest poniżej.
 
 ## Wybierz swojego klienta i zacznij [#pick-your-client-and-start]
 
@@ -21,7 +21,7 @@ Każda strona zawiera kroki połączenia i Twoje pierwsze polecenia, a serwer wp
 
 ## Czym jest Customermates [#what-customermates-is]
 
-CRM z konfigurowalnymi listami, polami, relacjami i obliczeniami, widokami tabeli i tablicy oraz pulpitami. W Customermates Cloud opisujesz swój biznes, odpowiadasz na kilka pytań, a Mate projektuje Twoje listy, pipeline sprzedaży, pulpit i strony Bazy wiedzy, które sprawdzasz, zanim cokolwiek zostanie zbudowane; możesz zmienić wszystko i dodać własne listy. Poza tym:
+CRM z konfigurowalnymi listami, polami, relacjami i obliczeniami, widokami tabeli i tablicy oraz pulpitami. W Customermates Cloud odpowiadasz na kilka pytań o swoją pracę, a Mate planuje Twoje listy i pipeline. Sprawdzasz plan, zanim cokolwiek zostanie zbudowane; potem Mate buduje wszystko razem z pulpitem i stronami Bazy wiedzy. Możesz zmienić wszystko i dodać własne listy. Poza tym:
 
 - **Natywny endpoint MCP** pod `/api/v1/mcp`: klient MCP odkrywa operacje CRM i je wywołuje bez żadnej wtyczki.
 - **Dostępny kod źródłowy** (source-available) na licencji Sustainable Use License; komponenty enterprise podlegają osobnej licencji komercyjnej. Hostuj samodzielnie albo korzystaj z zarządzanej chmury.
@@ -29,7 +29,7 @@ CRM z konfigurowalnymi listami, polami, relacjami i obliczeniami, widokami tabel
 - **Webhooki** z opcjonalnie podpisanymi ładunkami, ponowieniami i dziennikiem dostaw.
 - **Specyfikacja OpenAPI 3.1** dla całego interfejsu REST pod `/api/v1/openapi`.
 - **Mate**, asystent AI w aplikacji Customermates Cloud: bez zewnętrznego klienta AI i konfiguracji, korzysta z kredytów wliczonych w Twój plan. Poproś o odpowiedź, a zapisze szkic w rozmowie, który sprawdzasz i wysyłasz. Zobacz [Mate](/docs/app-assistant).
-- **Rutyny**, które uruchamiają Mate według harmonogramu albo po zmianie rekordu, w Customermates Cloud. Zobacz [Rutyny](/docs/app-routines).
+- **Zaplanowane automatyzacje** (w API: rutyny), które uruchamiają Mate według harmonogramu albo po zmianie rekordu, w Customermates Cloud. Zobacz [Zaplanowane automatyzacje](/docs/app-routines).
 - **Skrzynka odbiorcza** na pocztę e-mail oraz połączone konta LinkedIn, WhatsApp, Instagram, Telegram i Messenger, w Customermates Cloud od planu Pro. Zobacz [Skrzynka odbiorcza](/docs/app-inbox).
 - **Role**, które dla każdej listy decydują, kto może czytać wszystkie rekordy, tylko przypisane albo żadnych, oraz kto może je tworzyć, edytować lub usuwać. Zobacz [Firma](/docs/app-company).
 
@@ -58,10 +58,11 @@ Customermates traktuje klienta AI jak pełnoprawnego użytkownika. Narzędzia ma
 
 - **Pierwsze kroki**: [Szybki start](/docs/quickstart), [Podstawowe pojęcia](/docs/concepts).
 - **Połącz swoje AI**: [Własny konektor](/docs/connect-custom-connector), [CLI i edytory](/docs/connect-cli), [Limity częstotliwości](/docs/messaging-rate-limits).
-- **Przewodnik po aplikacji**: [Mate](/docs/app-assistant), [Pulpit](/docs/app-dashboard), [Skrzynka odbiorcza](/docs/app-inbox), [Rekordy](/docs/app-records), [Rutyny](/docs/app-routines), [Profil](/docs/app-profile), [Wyszukiwanie globalne](/docs/app-search), [Kreator wdrożenia](/docs/app-onboarding), [Firma](/docs/app-company), [Klucze API](/docs/api-keys) i [Składnia filtrów](/docs/filter-syntax). Miejsca w aplikacji są linkami: w aplikacji otwierają stronę i podświetlają element, który nazywają.
-- **Integracje**: [MCP](/docs/mcp), [Webhooki](/docs/webhooks), [OpenAPI](/docs/openapi), [n8n](/docs/n8n).
-- **Samodzielny hosting**: [Uruchomienie i zarządzanie](/docs/self-hosting), [Architektura i bezpieczeństwo](/docs/architecture-security).
-- **Źródła**: [Katalog narzędzi MCP](/docs/mcp#tool-catalog), [Składnia filtrów](/docs/filter-syntax), [Klucze API](/docs/api-keys).
+- **Integracje**: [MCP](/docs/mcp) z [katalogiem narzędzi](/docs/mcp#tool-catalog), [Webhooki](/docs/webhooks), [OpenAPI](/docs/openapi), [n8n](/docs/n8n).
+- **Samodzielny hosting**: [Zacznij](/docs/self-hosting), [Architektura i bezpieczeństwo](/docs/architecture-security).
+- **Licencje**: [Licencja](/docs/licence), [FAQ o licencji](/docs/licence-faq), [Porównanie edycji](/docs/compare-editions).
+- **Przewodnik po aplikacji**: [Mate](/docs/app-assistant), [Pulpit](/docs/app-dashboard), [Kalendarz](/docs/app-calendar), [Skrzynka odbiorcza](/docs/app-inbox), [Rekordy](/docs/app-records), [Zaplanowane automatyzacje](/docs/app-routines), [Automatyzacje](/docs/app-automations), [Agenci](/docs/app-agents), [Runnery](/docs/app-runners), [Profil](/docs/app-profile), [Wyszukiwanie globalne](/docs/app-search), [Kosz](/docs/app-trash), [Kreator wdrożenia](/docs/app-onboarding), [Firma](/docs/app-company), [Przestrzenie robocze](/docs/app-workspaces), [Klucze API](/docs/api-keys) i [Składnia filtrów](/docs/filter-syntax). Miejsca w aplikacji są linkami: w aplikacji otwierają stronę i podświetlają element, który nazywają.
+- **Wydania**: [Dziennik zmian](/docs/changelog).
 
 ## Wypróbuj [#try-it]
 

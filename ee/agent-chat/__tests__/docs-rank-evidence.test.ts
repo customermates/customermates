@@ -174,7 +174,7 @@ describe("bounded classifier evidence", () => {
     });
     expect(excerpt).toContain("Stage and status are Single choice fields.");
     expect(excerpt).toContain(
-      "To edit the stages or their probabilities, open the field on the configure page of the list in Data model",
+      "To edit the stages or their probabilities, open the list in Data model and click the field",
     );
     expect(excerpt.length).toBeLessThanOrEqual(374);
   });
@@ -427,7 +427,7 @@ describe("bounded classifier evidence", () => {
     expect(excerpt).toContain(
       "They cover configurable records, record-model management, workspace, saved views, the Knowledge Base, messaging",
     );
-    expect(excerpt).toContain("widgets, routines, webhooks, admin and support");
+    expect(excerpt).toContain("widgets, automations, webhooks, admin and support");
     expect(excerpt).toMatch(/Customermates exposes up to \d+ MCP tools, all enabled by default\./);
     expect(excerpt.length).toBeLessThanOrEqual(478);
   });
@@ -585,7 +585,7 @@ describe("bounded classifier evidence", () => {
       "app-onboarding",
       "what-are-the-three-steps",
       "link to the onboarding wizard",
-      "starts with You and Goal, and the goal you choose decides what follows.",
+      "the wizard sets up your new workspace in three steps.",
     ],
     [
       "webhooks",

@@ -835,7 +835,12 @@ describeDatabase("documentation retrieval exact regression contracts", () => {
   it("puts the section a query names first and keeps its app link, steps included", async () => {
     for (const [locale, slug, heading, route] of [
       ["en", "connect-custom-connector", "Can ChatGPT use an API key instead of OAuth?", "/settings/connections"],
-      ["de", "connect-custom-connector", "Kann ChatGPT statt OAuth einen API-Key nutzen?", "/settings/connections"],
+      [
+        "de",
+        "connect-custom-connector",
+        "Kann ChatGPT statt OAuth einen API-Schlüssel nutzen?",
+        "/settings/connections",
+      ],
       ["en", "mcp", "Connect a client", "/settings/connections"],
       ["en", "architecture-security", "How are webhook secrets and destinations secured?", "/settings/webhooks"],
       ["en", "app-profile", "Profile & preferences", "/settings/profile"],

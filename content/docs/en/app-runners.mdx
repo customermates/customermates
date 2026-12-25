@@ -5,13 +5,13 @@ description: "A runner runs your agent steps with your own Claude Code, Codex or
 
 A runner lets your agent steps run with your own Claude Code, Codex or Gemini CLI on your own machine. It is a small program, `customermates-runner`, that asks your workspace for your agent runs, called jobs on this page, starts the CLI you are signed in to, sends what the CLI does back as a transcript and reports the result. Your CLI login stays on your machine: Customermates never receives it. Runners work on Customermates Cloud and on self-hosted instances.
 
-You manage runners under **Settings**, **Agents**, in the **Runners** card. Adding and revoking a runner needs the same role access as [API keys](/docs/api-keys).
+You manage runners on the [Agents](app:settings/agents) page in Settings: click the card **Your own runner**, and your runners are listed below it under **Your computers**. Adding and revoking a runner needs the same role access as [API keys](/docs/api-keys).
 
 ## What does a runner do? [#what-does-a-runner-do]
 
 Every 60 seconds it tells the workspace its machine name and which CLIs it can start, with their versions. Between those reports it asks for the next queued job: straight away after a job, and every 20 seconds while nothing is queued, so a job starts within about 20 seconds. A runner runs only the jobs of the member who added it: the agent steps of the automations that member owns. It confirms each job to the workspace before it starts the CLI. For a job it writes a temporary MCP configuration with the endpoint `<BASE_URL>/api/v1/mcp` and the key of that job, starts the CLI with the job's prompt in an empty temporary folder, sends each step of the CLI's work back as a transcript event, and deletes the configuration when the CLI is done. Then it goes idle until the next job.
 
-The CLI works as you, the member who added the runner, with your permissions in this workspace. It uses the tools of your workspace over [MCP](/docs/mcp) through a key that belongs to that one job. The key works only in your workspace, over the MCP endpoint `<BASE_URL>/api/v1/mcp`, and only while the job runs. It allows at most 25 tool calls and refuses the calls that would need your approval in the chat, such as deleting records or changing roles. It also refuses to create, change or delete Knowledge Base pages. When the instruction of the step contains text from outside the workspace, it also refuses to send emails or chat messages, to send connection invitations and to create, change or start webhooks and routines, as described under [What may an agent step do?](/docs/app-agents#what-may-an-agent-step-do). It refuses the same for every job on a runner with **Allow sending** turned off ([How do I stop a runner from sending?](#sending-off)).
+The CLI works as you, the member who added the runner, with your permissions in this workspace. It uses the tools of your workspace over [MCP](/docs/mcp) through a key that belongs to that one job. The key works only in your workspace, over the MCP endpoint `<BASE_URL>/api/v1/mcp`, and only while the job runs. It allows at most 25 tool calls and refuses the calls that would need your approval in the chat, such as deleting records or changing roles. It also refuses to create, change or delete Knowledge Base pages. When the instruction of the step contains text from outside the workspace, it also refuses to send emails or chat messages, to send connection requests and to create, change or start webhooks and scheduled automations, as described under [What may an agent step do?](/docs/app-agents#what-may-an-agent-step-do). It refuses the same for every job on a runner with **Allow sending** switched off ([How do I stop a runner from sending?](#sending-off)).
 
 ## What does it need? [#what-does-it-need]
 
@@ -21,15 +21,15 @@ The CLI works as you, the member who added the runner, with your permissions in 
 
 ## How do I add and start a runner? [#how-do-i-add-a-runner]
 
-1. Open **Settings**, **Agents** and click **Add runner**. Give it a name that tells you which machine it is.
+1. Open [Agents](app:settings/agents) in Settings, click the card **Your own runner** and then **Add runner**. Give it a **Name** that tells you which machine it is, and click **Save**.
 2. Copy the token. It is shown once and starts with `cmr_`. Keep it like a password: anyone with it can pick up your runner jobs in this workspace.
-3. Start the runner on that machine, either with Node:
+3. Start the runner on that machine. The dialog shows the command with your address and your token already filled in, under **Run with Node**:
 
 ```bash
 CUSTOMERMATES_RUNNER_TOKEN=cmr_... npx customermates-runner --url https://crm.example.com
 ```
 
-or with Docker, mounting the login folder of your CLI so it stays signed in:
+or under **Run with Docker**, where the login folder of your CLI is mounted so it stays signed in:
 
 ```bash
 docker run -d --restart unless-stopped \
@@ -40,7 +40,7 @@ docker run -d --restart unless-stopped \
   ghcr.io/customermates/runner
 ```
 
-The address is the one you open Customermates at; on a self-hosted instance it is your own `BASE_URL`. It can also come from `CUSTOMERMATES_URL`. Give the runner its token in the variable `CUSTOMERMATES_RUNNER_TOKEN`, or in a file that only your account can read, named with `--token-file` or `CUSTOMERMATES_RUNNER_TOKEN_FILE`. Do not pass it as an argument: a command line is visible to every user of the machine. On macOS Claude Code keeps its login in the Keychain, so the mounted folder carries no login into the container: pass `ANTHROPIC_API_KEY`, or a token from `claude setup-token` in `CLAUDE_CODE_OAUTH_TOKEN`. Useful options:
+Later, **Start command** next to the runner copies the command for Node again, without the token. The address is the one you open Customermates at; on a self-hosted instance it is your own `BASE_URL`. It can also come from `CUSTOMERMATES_URL`. Give the runner its token in the variable `CUSTOMERMATES_RUNNER_TOKEN`, or in a file that only your account can read, named with `--token-file` or `CUSTOMERMATES_RUNNER_TOKEN_FILE`. Do not pass it as an argument: a command line is visible to every user of the machine. On macOS Claude Code keeps its login in the Keychain, so the mounted folder carries no login into the container: pass `ANTHROPIC_API_KEY`, or a token from `claude setup-token` in `CLAUDE_CODE_OAUTH_TOKEN`. Useful options:
 
 - `--client claude`, `codex` or `gemini` picks the CLI that runs the jobs. By default it is the first one found.
 - `--workdir <folder>` runs the CLI in that folder. By default every job gets an empty temporary folder.
@@ -68,27 +68,27 @@ The CLI runs as the account that started the runner. Framing a text as data lowe
 
 ## What happens to a job? [#what-happens-to-a-job]
 
-A job waits in the queue until a runner of its owner claims it. A claim that the runner does not confirm within a minute, for example because the runner was stopped at that moment, goes back to the queue within a few minutes. A job that no runner picks up within 15 minutes ends as timed out; when one of your runners has a time limit above 10 minutes, a job waits that many minutes longer, because the runner may be busy with a long job. A confirmed job may run until just under the time limit of the runner that confirmed it, 10 minutes unless you set more; then the runner stops the CLI and everything the CLI started, and the job ends as timed out. A confirmed job is never run a second time: if the runner goes away while the job runs, the job ends as timed out a few minutes after its time limit has passed. If the CLI fails, the job ends as failed with the reason. When a runner is revoked, its jobs end as cancelled. A job that is already finished, timed out or cancelled cannot be changed by a late report from a runner, and the runner stops its CLI when the workspace tells it so.
+A job waits in the queue until a runner of its owner claims it. A claim that the runner does not confirm within a minute, for example because the runner was stopped at that moment, goes back to the queue within a few minutes. A job that no runner picks up within 15 minutes ends as timed out. When one of your runners has a time limit above 10 minutes, a job waits longer by the difference, because the runner may be busy with a long job: with a limit of 60 minutes, up to 65 minutes. A confirmed job may run until just under the time limit of the runner that confirmed it, 10 minutes unless you set more; then the runner stops the CLI and everything the CLI started, and the job ends as timed out. A confirmed job is never run a second time: if the runner goes away while the job runs, the job ends as timed out a few minutes after its time limit has passed. If the CLI fails, the job ends as failed with the reason. When a runner is revoked, its jobs end as cancelled. A job that is already finished, timed out or cancelled cannot be changed by a late report from a runner, and the runner stops its CLI when the workspace tells it so.
 
 Several runners can work in one workspace. Each member's jobs go to that member's own runners, and each job to exactly one of them. An agent step that names a runner waits for that runner.
 
 ### How do I give a runner more time? [#time-limit]
 
-Choose **Time limit per run** when you add the runner, or change it next to your runner on the **Runners** card: from 10 minutes, the default, up to 120 minutes. The new limit applies to jobs the runner confirms from then on, and the job's key stays valid for that long. Only the member who added a runner can change its limit. A runner works on one job at a time, so a long job delays the jobs behind it. The limit of 25 tool calls per job stays the same.
+Choose **Time limit per run** when you add the runner, or change the number of minutes next to your runner under **Your computers**: from 10 minutes, the default, up to 120 minutes. The new limit applies to jobs the runner confirms from then on, and the job's key stays valid for that long. Only the member who added a runner can change its limit. A runner works on one job at a time, so a long job delays the jobs behind it. The limit of 25 tool calls per job stays the same.
 
 ### How do I stop a runner from sending? [#sending-off]
 
-Turn off **Allow sending** next to your runner on the **Runners** card. From the next tool call on, every job on that runner, whatever started it and also one already running, may not send emails or chat messages, send connection invitations, or create, change or start webhooks and routines. Nothing is sent, and the agent says in its report what should be sent. The workspace checks this at every tool call, so the CLI cannot get around it. Only the member who added a runner can change it.
+Switch off **Allow sending** next to your runner under **Your computers**. From the next tool call on, every job on that runner, whatever started it and also one already running, may not send emails or chat messages, send connection requests, or create, change or start webhooks and scheduled automations. Nothing is sent, and the agent says in its report what should be sent. The workspace checks this at every tool call, so the CLI cannot get around it. Only the member who added a runner can change it.
 
 ## How do I know that a runner is online? [#is-it-online]
 
-The **Runners** card shows each runner's machine, the CLIs it can start and when it was last seen, with one of four states: **Online** when it was seen in the last two minutes, **Offline** when it was seen earlier, **Never connected** when it has not reported yet, and **Revoked**. The card updates by itself every 30 seconds.
+Under **Your computers**, each runner shows its machine, the CLIs it can start and one of four states: **Online** when it was seen in the last two minutes, **Offline since** with the date when it was seen earlier, **Never connected** when it has not reported yet, and **Revoked**. The list updates by itself every 30 seconds.
 
-When your agent jobs are waiting and none of your runners that could take them has been seen for 10 minutes, you get a notification of the kind **Automation alerts**, once for each time the runner went away, with a link to the **Runners** card.
+When your agent jobs are waiting and none of your runners that could take them has been seen for 10 minutes, you get a notification of the kind **Automation alerts**, once for each time the runner went away, with a link to the **Agents** page.
 
 ## How do I revoke a runner? [#how-do-i-revoke-a-runner]
 
-Click **Revoke** on the runner and confirm. The runner cannot pick up jobs any more: its next request is refused, and the program stops. The jobs it is running, and the jobs that wait for exactly this runner, end as cancelled, and their keys stop working at once. Revoking cannot be undone. To use the machine again, add a new runner and start it with the new token. Revoke a runner at once if its token leaks. A runner is also revoked when the member who added it leaves the workspace or is deactivated. A member the Free plan paused keeps their runners: during the pause the runner's requests are refused and the program stops, and once a paid plan brings the member back, the same token works again.
+Point at the runner under **Your computers** and open the menu with the three dots, or press and hold the runner on a phone. Choose **Revoke** and confirm. The runner cannot pick up jobs any more: its next request is refused, and the program stops. The jobs it is running, and the jobs that wait for exactly this runner, end as cancelled, and their keys stop working at once. Revoking cannot be undone. To use the machine again, add a new runner and start it with the new token. Revoke a runner at once if its token leaks. A runner is also revoked when the member who added it leaves the workspace or is deactivated. A member the Free plan paused keeps their runners: during the pause the runner's requests are refused and the program stops, and once a paid plan brings the member back, the same token works again.
 
 ## For agents [#for-agents]
 

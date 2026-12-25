@@ -21,7 +21,7 @@ Each page covers the connect steps and your first commands, and the server brief
 
 ## What Customermates is [#what-customermates-is]
 
-A CRM with configurable lists, fields, relationships and calculations, table and board views, and dashboards. On Customermates Cloud, you describe your business, answer a few questions, and Mate designs your lists, pipeline, dashboard and Knowledge Base pages for you to review before anything is built; you can change all of it and add your own lists. Plus:
+A CRM with configurable lists, fields, relationships and calculations, table and board views, and dashboards. On Customermates Cloud, you answer a few questions about your work, and Mate plans your lists and your pipeline. You review the plan before anything is built; then Mate builds them together with a dashboard and Knowledge Base pages. You can change all of it and add your own lists. Plus:
 
 - **Native MCP endpoint** at `/api/v1/mcp`: an MCP client discovers and calls CRM operations without a plugin.
 - **Source-available** under the Sustainable Use License (fair-code, not open source in the OSI sense); enterprise components in `ee/` are under the Customermates Enterprise License. Self-host the free Community Edition or use the managed cloud.
@@ -29,7 +29,7 @@ A CRM with configurable lists, fields, relationships and calculations, table and
 - **Webhooks** with optionally signed payloads, retries and a delivery log.
 - **OpenAPI 3.1** specification for the full REST surface at `/api/v1/openapi`.
 - **Mate**, the in-app AI assistant on Customermates Cloud: no external AI client or setup, it uses the credits included in your plan. Ask it for a reply and it saves a draft in the conversation for you to review and send. See [Mate](/docs/app-assistant).
-- **Routines** that run Mate on a schedule or when a record changes, on Customermates Cloud. See [Routines](/docs/app-routines).
+- **Scheduled automations** (the API calls them routines) that run Mate on a schedule or when a record changes, on Customermates Cloud. See [Scheduled automations](/docs/app-routines).
 - **Inbox** for email and connected LinkedIn, WhatsApp, Instagram, Telegram and Messenger accounts, on Customermates Cloud from Pro. See [Inbox](/docs/app-inbox).
 - **Roles** that decide per list who can read all records, only assigned ones or none, and who can create, edit or delete them. See [Company](/docs/app-company).
 
@@ -56,12 +56,13 @@ Customermates treats the AI client as a first-class user. Tools are named impera
 
 ## How the docs are organized [#how-the-docs-are-organized]
 
-- **Getting started**: [Quickstart](/docs/quickstart), [Concepts](/docs/concepts).
+- **Getting started**: [Quickstart](/docs/quickstart), [Core concepts](/docs/concepts).
 - **Connect your AI**: [Custom connector](/docs/connect-custom-connector), [CLI & editors](/docs/connect-cli), [Rate limits](/docs/messaging-rate-limits).
-- **App guide**: [Mate](/docs/app-assistant), [Dashboard](/docs/app-dashboard), [Inbox](/docs/app-inbox), [Records](/docs/app-records), [Routines](/docs/app-routines), [Profile](/docs/app-profile), [Global Search](/docs/app-search), the [Onboarding Wizard](/docs/app-onboarding), [Company](/docs/app-company), [API keys](/docs/api-keys) and [Filter syntax](/docs/filter-syntax). Places in the app are links: in the app they open the page and highlight the control they name.
-- **Integrations**: [MCP](/docs/mcp), [Webhooks](/docs/webhooks), [OpenAPI](/docs/openapi), [n8n](/docs/n8n).
-- **Self-hosting**: [Get started and manage](/docs/self-hosting), [Architecture and security](/docs/architecture-security).
-- **Reference**: [MCP tool catalog](/docs/mcp#tool-catalog), [Filter syntax](/docs/filter-syntax), [API keys](/docs/api-keys).
+- **Integrations**: [MCP](/docs/mcp) with its [tool catalog](/docs/mcp#tool-catalog), [Webhooks](/docs/webhooks), [OpenAPI](/docs/openapi), [n8n](/docs/n8n).
+- **Self-hosting**: [Get started](/docs/self-hosting), [Architecture & security](/docs/architecture-security).
+- **Licensing**: [Licence](/docs/licence), [Licence FAQ](/docs/licence-faq), [Compare editions](/docs/compare-editions).
+- **App guide**: [Mate](/docs/app-assistant), [Dashboard](/docs/app-dashboard), [Calendar](/docs/app-calendar), [Inbox](/docs/app-inbox), [Records](/docs/app-records), [Scheduled automations](/docs/app-routines), [Automations](/docs/app-automations), [Agents](/docs/app-agents), [Runners](/docs/app-runners), [Profile](/docs/app-profile), [Global search](/docs/app-search), [Trash](/docs/app-trash), [Onboarding wizard](/docs/app-onboarding), [Company](/docs/app-company), [Workspaces](/docs/app-workspaces), [API keys](/docs/api-keys) and [Filter syntax](/docs/filter-syntax). Places in the app are links: in the app they open the page and highlight the control they name.
+- **Releases**: [Changelog](/docs/changelog).
 
 ## Try it [#try-it]
 

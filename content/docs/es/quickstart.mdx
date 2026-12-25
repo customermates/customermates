@@ -10,7 +10,7 @@ Crea una cuenta, conecta un cliente de IA y empieza a preguntar. Claude y ChatGP
 
 [Regístrate](/auth/signup) sin tarjeta de crédito. Los primeros [[commercial.trial.days]] días son una prueba gratuita del plan Pro.
 
-En Customermates Cloud, la configuración inicial te pregunta después por dónde quieres empezar. **Configurar mi espacio de clientes** pide una descripción de tu negocio y unas pocas respuestas: Mate diseña tus listas, tu pipeline, tu panel y las páginas de la Base de conocimientos, y las crea en cuanto confirmas el plan. **Dar seguimiento a conversaciones con clientes** escribe en tu Base de conocimientos una guía para tu tipo de trabajo y abre Canales para que conectes LinkedIn o el correo, de modo que Mate pueda preparar respuestas que tú revisas y envías. Detalles: [Asistente de configuración](/docs/app-onboarding).
+En Customermates Cloud, primero rellenas tu perfil. Después Mate te hace unas preguntas: con quién trabajas, de qué quieres llevar un seguimiento, por qué pasos pasa ese trabajo y cómo cobras. Mate te muestra un plan y, en cuanto lo confirmas, construye tus listas, tu pipeline, un panel y tu Base de conocimientos. Luego puedes conectar el buzón o la cuenta de LinkedIn donde te escriben tus clientes. También puedes empezar con un espacio de trabajo vacío. Detalles: [Asistente de configuración](/docs/app-onboarding).
 
 Al terminar la prueba, el espacio de trabajo pasa al plan Free para una persona; el resto de las personas quedan en pausa hasta que elijas un plan. Para conservar las funciones Pro después de la prueba, elige un plan en [Facturación](app:settings/billing?focus=plan-picker), dentro de Ajustes, antes de que termine; consulta [qué pasa cuando termina la prueba](/docs/app-company#what-happens-when-the-trial-ends-or-a-payment-fails) y [qué planes hay](/docs/app-company#which-plans-are-there). Para elegir un plan necesitas **Editar** en la fila **Empresa** de tu rol. El rol **Administrador**, que recibe quien crea el espacio de trabajo, lo tiene. Una instancia [autoalojada](/docs/self-hosting) no tiene prueba ni plan.
 
@@ -19,9 +19,9 @@ Al terminar la prueba, el espacio de trabajo pasa al plan Free para una persona;
 Añade un conector personalizado:
 
 - **Claude** (web, escritorio, móvil): **Customize → Connectors → Add → Add custom connector**.
-- **ChatGPT**: **Plugins → + → Add custom MCP server**, con **Authentication** en OAuth.
+- **ChatGPT** en la web: **Plugins → + → Add custom MCP server**, con **Authentication** en OAuth. En la app de escritorio: **Settings → MCP servers → Add server** con **Streamable HTTP**.
 
-Pega la URL MCP, que Customermates muestra con un botón de copiar en el paso inicial **Conecta la IA que ya utilizas** y en [Conexiones](app:settings/api-keys), inicia sesión y haz clic en **Aprobar** en la pantalla de consentimiento. Es la dirección con la que abres Customermates seguida de `/api/v1/mcp`, y un solo conector cubre todos tus espacios de trabajo: tu IA indica el espacio de trabajo en cada llamada. Pasos completos: [Conectar con un conector personalizado](/docs/connect-custom-connector#the-url).
+Pega la URL MCP. Customermates la muestra con un botón para copiarla en [Conexiones](app:settings/api-keys): haz clic en **Conectar una app** y después en **Claude** y **Cuenta de Claude**, o en **ChatGPT & Codex** y **App de ChatGPT**. Solo ves el botón si tu rol tiene **Crear** en la fila **API y webhooks**; el rol **Administrador** lo tiene. Inicia sesión y haz clic en **Aprobar** en la pantalla de consentimiento. La URL es la dirección con la que abres Customermates seguida de `/api/v1/mcp`, y un solo conector cubre todos tus espacios de trabajo: tu IA indica el espacio de trabajo en cada llamada. Pasos completos: [Conectar con un conector personalizado](/docs/connect-custom-connector#the-url).
 
 Al conectarse, el servidor le presenta al cliente sus herramientas y tu espacio de trabajo. En los clientes que admiten prompts MCP, como Claude, el prompt integrado `get-started` añade un arranque personalizado: tu nombre, tu rol y un primer resumen de tu espacio de trabajo.
 

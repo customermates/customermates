@@ -21,15 +21,15 @@ Jede Seite enthält die Verbindungsschritte und Ihre ersten Kommandos, und der S
 
 ## Was Customermates ist [#what-customermates-is]
 
-Ein CRM mit konfigurierbaren Listen, Feldern, Beziehungen und Berechnungen, Tabellen- und Board-Ansichten sowie Dashboards. In Customermates Cloud beschreiben Sie Ihr Geschäft und beantworten ein paar Fragen, und Mate entwirft Ihre Listen, Pipeline, Dashboard und Wissensdatenbank-Seiten, die Sie prüfen, bevor etwas gebaut wird; alles lässt sich ändern und um eigene Listen ergänzen. Dazu kommen:
+Ein CRM mit konfigurierbaren Listen, Feldern, Beziehungen und Berechnungen, Tabellen- und Board-Ansichten sowie Dashboards. In Customermates Cloud beantworten Sie ein paar Fragen zu Ihrer Arbeit, und Mate plant Ihre Listen und Ihre Pipeline. Sie prüfen den Plan, bevor etwas gebaut wird; dann baut Mate alles zusammen mit einem Dashboard und Seiten der Wissensdatenbank auf. Sie können alles ändern und eigene Listen hinzufügen. Dazu kommen:
 
 - **Nativer MCP-Endpoint** unter `/api/v1/mcp`: Ein MCP-Client entdeckt und ruft CRM-Operationen ohne Plugin auf.
 - **Quellcode einsehbar** unter der Sustainable Use License (Fair-Code, nicht Open Source im Sinne der OSI-Definition); Enterprise-Komponenten in `ee/` stehen unter der Customermates Enterprise License. Die kostenlose Community Edition selbst hosten oder die Managed Cloud nutzen.
 - **Managed Cloud** mit Datenbank in der AWS-Region Frankfurt, einem [AVV](/dpa) und allen Unterauftragsverarbeitern, auch aus den USA, in der [Liste der Unterauftragsverarbeiter](/subprocessors).
-- **Webhooks** mit optional signierten Payloads, Retries und Delivery-Log.
+- **Webhooks** mit optional signierten Payloads, erneuten Versuchen und Webhook-Protokoll.
 - **OpenAPI-3.1**-Spezifikation für die volle REST-Oberfläche unter `/api/v1/openapi`.
 - **Mate**, der In-App-KI-Assistent in Customermates Cloud: kein externer KI-Client, keine Einrichtung, er nutzt die Credits aus Ihrem Tarif. Bitten Sie ihn um eine Antwort, legt er einen Entwurf in der Unterhaltung ab, den Sie prüfen und senden. Siehe [Mate](/docs/app-assistant).
-- **Routinen**, die Mate nach Zeitplan oder bei einer Datensatzänderung ausführen, in Customermates Cloud. Siehe [Routinen](/docs/app-routines).
+- **Geplante Automatisierungen** (in der API: Routinen), die Mate nach Zeitplan oder bei einer Datensatzänderung ausführen, in Customermates Cloud. Siehe [Geplante Automatisierungen](/docs/app-routines).
 - **Posteingang** für E-Mail und verbundene LinkedIn-, WhatsApp-, Instagram-, Telegram- und Messenger-Konten, in Customermates Cloud ab Pro. Siehe [Posteingang](/docs/app-inbox).
 - **Rollen**, die je Liste festlegen, wer alle Datensätze, nur zugewiesene oder keine lesen und wer sie erstellen, bearbeiten oder löschen darf. Siehe [Unternehmen](/docs/app-company).
 
@@ -42,7 +42,7 @@ Ein CRM mit konfigurierbaren Listen, Feldern, Beziehungen und Berechnungen, Tabe
 | Auf CRM-Änderungen in Slack, einem Sequencer, BI oder Ihrem Warehouse reagieren | [Webhooks](/docs/webhooks) |
 | Workflows visuell ohne Code komponieren | [n8n](/docs/n8n) |
 
-MCP, OpenAPI und n8n authentifizieren sich mit einem API-Key; MCP-Clients wie Claude und ChatGPT können sich auch per OAuth ohne Key verbinden. Siehe [API-Keys](/docs/api-keys). Webhooks funktionieren umgekehrt: Customermates sendet jede Zustellung an Ihre URL und signiert sie, wenn der Webhook ein Secret hat; Ihr Empfänger prüft also diese Signatur oder einen eigenen Header, den Sie am Webhook hinterlegen.
+MCP, OpenAPI und n8n authentifizieren sich mit einem API-Schlüssel; MCP-Clients wie Claude und ChatGPT können sich auch per OAuth ohne Schlüssel verbinden. Siehe [API-Schlüssel](/docs/api-keys). Webhooks funktionieren umgekehrt: Customermates sendet jede Zustellung an Ihre URL und signiert sie, wenn der Webhook ein Secret hat; Ihr Empfänger prüft also diese Signatur oder einen eigenen Header, den Sie am Webhook hinterlegen.
 
 ## MCP-Server für Kundengespräche im Support [#mcp-server-for-customer-support]
 
@@ -56,12 +56,13 @@ Customermates behandelt den KI-Client als First-Class-User. Tools sind imperativ
 
 ## Wie die Docs organisiert sind [#how-the-docs-are-organized]
 
-- **Erste Schritte**: [Quickstart](/docs/quickstart), [Konzepte](/docs/concepts).
+- **Erste Schritte**: [Quickstart](/docs/quickstart), [Kernkonzepte](/docs/concepts).
 - **KI verbinden**: [Custom Connector](/docs/connect-custom-connector), [CLI & Editoren](/docs/connect-cli), [Ratenlimits](/docs/messaging-rate-limits).
-- **App-Leitfaden**: [Mate](/docs/app-assistant), [Dashboard](/docs/app-dashboard), [Posteingang](/docs/app-inbox), [Datensätze](/docs/app-records), [Routinen](/docs/app-routines), [Profil](/docs/app-profile), [Globale Suche](/docs/app-search), der [Onboarding-Wizard](/docs/app-onboarding), [Unternehmen](/docs/app-company), [API-Keys](/docs/api-keys) und [Filter-Syntax](/docs/filter-syntax). Orte in der App sind Links: In der App öffnen sie die Seite und heben das genannte Bedienelement hervor.
-- **Integrationen**: [MCP](/docs/mcp), [Webhooks](/docs/webhooks), [OpenAPI](/docs/openapi), [n8n](/docs/n8n).
-- **Self-Hosting**: [Start und Betrieb](/docs/self-hosting), [Architektur und Sicherheit](/docs/architecture-security).
-- **Referenz**: [MCP-Tool-Katalog](/docs/mcp#tool-catalog), [Filter-Syntax](/docs/filter-syntax), [API-Keys](/docs/api-keys).
+- **Integrationen**: [MCP](/docs/mcp) mit dem [Tool-Katalog](/docs/mcp#tool-catalog), [Webhooks](/docs/webhooks), [OpenAPI](/docs/openapi), [n8n](/docs/n8n).
+- **Self-Hosting**: [Erste Schritte](/docs/self-hosting), [Architektur & Sicherheit](/docs/architecture-security).
+- **Lizenzierung**: [Lizenz](/docs/licence), [Lizenz-FAQ](/docs/licence-faq), [Editionen vergleichen](/docs/compare-editions).
+- **App-Leitfaden**: [Mate](/docs/app-assistant), [Dashboard](/docs/app-dashboard), [Kalender](/docs/app-calendar), [Posteingang](/docs/app-inbox), [Datensätze](/docs/app-records), [Geplante Automatisierungen](/docs/app-routines), [Automatisierungen](/docs/app-automations), [Agenten](/docs/app-agents), [Runner](/docs/app-runners), [Profil](/docs/app-profile), [Globale Suche](/docs/app-search), [Papierkorb](/docs/app-trash), [Onboarding-Wizard](/docs/app-onboarding), [Unternehmen](/docs/app-company), [Workspaces](/docs/app-workspaces), [API-Schlüssel](/docs/api-keys) und [Filter-Syntax](/docs/filter-syntax). Orte in der App sind Links: In der App öffnen sie die Seite und heben das genannte Bedienelement hervor.
+- **Releases**: [Changelog](/docs/changelog).
 
 ## Ausprobieren [#try-it]
 

@@ -8,7 +8,7 @@ Verbinden Sie n8n über einen Webhook-Node für CRM-Änderungen und HTTP-Request
 
 ## Wann passt n8n? [#when-does-n8n-fit]
 
-n8n passt, wenn Ihr Team visuelle Abläufe statt Code bevorzugt, wenn Datensatzereignisse vor der Weitergabe an andere Dienste umgewandelt werden sollen oder wenn Sie n8n bereits für andere Automationen verwenden. Für CRM-Arbeit im Gespräch können Sie [MCP](/docs/mcp) ergänzend oder stattdessen verwenden.
+n8n passt, wenn Ihr Team visuelle Abläufe statt Code bevorzugt, wenn Datensatzereignisse vor der Weitergabe an andere Dienste umgewandelt werden sollen oder wenn Sie n8n bereits für andere Automatisierungen verwenden. Für CRM-Arbeit im Gespräch können Sie [MCP](/docs/mcp) ergänzend oder stattdessen verwenden.
 
 ## Wie löse ich n8n durch CRM-Änderungen aus? [#how-do-i-trigger-n8n-from-crm-changes]
 
@@ -58,7 +58,7 @@ Die Basis-URL ist die Adresse, unter der Sie Customermates öffnen. Eine Mutatio
 
 ## Wie rufe ich MCP-Tools aus n8n auf? [#how-do-i-call-mcp-tools-from-n8n]
 
-Senden Sie `POST <BASE_URL>/api/v1/mcp` mit `Content-Type: application/json`, `Accept: application/json, text/event-stream` und Ihrer `x-api-key`-Credential. Beispiel für die Typ-Ermittlung:
+Senden Sie `POST <BASE_URL>/api/v1/mcp` mit `Content-Type: application/json`, `Accept: application/json, text/event-stream` und Ihrer `x-api-key`-Credential. Zum Beispiel, um Ihre Listen zu finden:
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"discover_record_types","arguments":{}}}
@@ -68,11 +68,11 @@ Das Ergebnis kann als Server-Sent Event eintreffen; parsen Sie die JSON-RPC-Zeil
 
 ## Wie führe ich geplante Jobs aus? [#how-do-i-run-scheduled-jobs]
 
-Mit dem Zeitplan-Trigger von n8n und der Datensatz-API können Sie passende Datensätze finden, exportieren oder validiert ändern. Eine [Customermates-Routine](/docs/app-routines) kann stattdessen Mate innerhalb des Produkts nach Zeitplan ausführen. Deal-Phasen, Task-Prioritäten und eigene Listen sind Workspace-Konfiguration; ermitteln Sie vor dem Filtern oder Schreiben ihre IDs.
+Mit dem Zeitplan-Trigger von n8n und der Datensatz-API können Sie passende Datensätze finden, exportieren oder validiert ändern. Eine [geplante Automatisierung](/docs/app-routines) in Customermates kann stattdessen Mate innerhalb des Produkts nach Zeitplan ausführen. Deal-Phasen, Aufgabenprioritäten und eigene Listen sind Workspace-Konfiguration; ermitteln Sie vor dem Filtern oder Schreiben ihre IDs.
 
 ## Wie funktioniert die Authentifizierung? [#how-does-authentication-work]
 
-Öffnen Sie [Verbindungen](app:settings/api-keys) und erstellen Sie mit [Neuer API-Schlüssel](app:settings/api-keys?focus=generate) einen Key. Speichern Sie ihn als n8n-**Header Auth**-Credential namens `x-api-key` und verwenden Sie dieselbe Credential in allen Nodes. Der Key handelt mit den Rechten seines Eigentümers. Ein falscher, abgelaufener oder gelöschter Key führt zu einem Authentifizierungsfehler, und der Key eines inaktiven Eigentümers kann nicht handeln. Siehe [API-Keys](/docs/api-keys).
+Öffnen Sie [Verbindungen](app:settings/api-keys) und erstellen Sie mit [Neuer API-Schlüssel](app:settings/api-keys?focus=generate) einen Schlüssel. Speichern Sie ihn als n8n-**Header Auth**-Credential namens `x-api-key` und verwenden Sie dieselbe Credential in allen Nodes. Der Schlüssel handelt mit den Rechten seines Eigentümers. Ein falscher, abgelaufener oder gelöschter Schlüssel führt zu einem Authentifizierungsfehler, und der Schlüssel eines inaktiven Eigentümers kann nicht handeln. Siehe [API-Schlüssel](/docs/api-keys).
 
 ## Was sind häufige Stolperfallen? [#what-are-the-common-gotchas]
 

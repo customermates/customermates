@@ -1,17 +1,17 @@
 ---
-title: CLI- und Editor-Clients verbinden (API-Key)
-description: "Claude Code, Codex, Cursor und die Gemini CLI per API-Key mit Customermates verbinden. Ein Abschnitt pro Client, plus Config-Fallback für Claude Desktop."
+title: CLI- und Editor-Clients verbinden (API-Schlüssel)
+description: "Claude Code, Codex, Cursor und Gemini CLI per API-Schlüssel mit Customermates verbinden. Ein Abschnitt pro Client, plus Config-Fallback für Claude Desktop."
 ---
 
-Customermates ist das KI-CRM mit einsehbarem Quellcode. Einmal verbunden, liest und schreibt Ihr Coding-Agent Contacts, Deals und Notizen, ohne das Terminal zu verlassen. Alle Clients hier authentifizieren sich gleich: mit einem API-Key im `x-api-key`-Header gegen `<BASE_URL>/api/v1/mcp`, wobei `<BASE_URL>` die Adresse ist, unter der Sie Customermates öffnen, in der Cloud oder auf Ihrer eigenen Instanz. Die Snippets unten enthalten bereits die Adresse der Seite, auf der Sie diese Doku lesen; öffnen Sie Customermates woanders, ersetzen Sie neben `YOUR_KEY` auch diese Adresse.
+Customermates ist das KI-CRM mit einsehbarem Quellcode. Einmal verbunden, liest und schreibt Ihr Coding-Agent Kontakte, Deals und Notizen, ohne das Terminal zu verlassen. Alle Clients hier authentifizieren sich gleich: mit einem API-Schlüssel im `x-api-key`-Header gegen `<BASE_URL>/api/v1/mcp`, wobei `<BASE_URL>` die Adresse ist, unter der Sie Customermates öffnen, in der Cloud oder auf Ihrer eigenen Instanz. Die Snippets unten enthalten bereits die Adresse der Seite, auf der Sie diese Doku lesen; öffnen Sie Customermates woanders, ersetzen Sie neben `YOUR_KEY` auch diese Adresse.
 
-> Nutzen Sie stattdessen die **App** von Claude oder ChatGPT? Die verbinden sich mit [dem Custom Connector](/docs/connect-custom-connector) (OAuth, kein Key).
+> Nutzen Sie stattdessen die **App** von Claude oder ChatGPT? Die verbinden sich mit [dem Custom Connector](/docs/connect-custom-connector) (OAuth, kein Schlüssel).
 
-## API-Key anlegen [#create-an-api-key]
+## API-Schlüssel anlegen [#create-an-api-key]
 
-Öffnen Sie in Customermates [Verbindungen](app:settings/api-keys), klicken Sie auf [Neuer API-Schlüssel](app:settings/api-keys?focus=generate) und wählen Sie **Standard-API-Schlüssel**. Geben Sie ihm einen Namen, der den Client beschreibt (zum Beispiel `Claude Code`); ohne Datum unter **Läuft ab** läuft er nie ab. Der 64-Zeichen-Key wird einmal angezeigt, also sofort kopieren. Die **Schnellverbindungen** im selben Dialog erledigen das automatisch: Dort wird der Key nach dem Client benannt, läuft nach 365 Tagen ab und steht bereits im angezeigten Setup-Snippet; darunter steht sein Ablaufdatum.
+Öffnen Sie in Customermates [Verbindungen](app:settings/api-keys), klicken Sie auf [Neuer API-Schlüssel](app:settings/api-keys?focus=generate) und wählen Sie **Standard-API-Schlüssel**. Geben Sie ihm einen Namen, der den Client beschreibt (zum Beispiel `Claude Code`); ohne Datum unter **Läuft ab** läuft er nie ab. Der Schlüssel mit 64 Zeichen wird einmal angezeigt, also sofort kopieren. Die **Schnellverbindungen** im selben Dialog erledigen das automatisch: Dort wird der Schlüssel nach dem Client benannt, läuft nach 365 Tagen ab und steht bereits im angezeigten Setup-Snippet; darunter steht sein Ablaufdatum.
 
-Zum Anlegen eines Keys braucht Ihre Rolle **Erstellen** in der Zeile **API & Webhooks**, und die Seite selbst braucht **Lesen** **Alle** in dieser Zeile; die eingebaute Rolle **Admin** hat beides. Ein Key erbt die Berechtigungen des Users, der ihn erstellt hat; einen Scope pro Key gibt es nicht. Legen Sie pro Client einen eigenen Key an, damit Sie einen Client einzeln widerrufen können, ohne die anderen zu treffen; das Audit-Log erfasst den User, dem ein Key gehört, nicht den Key selbst. API-Keys und MCP funktionieren in jedem Tarif und auf selbst gehosteten Instanzen. Details: [API-Keys](/docs/api-keys).
+Zum Anlegen eines Schlüssels braucht Ihre Rolle **Erstellen** in der Zeile **API & Webhooks**, und der Bereich **API-Schlüssel** erscheint nur mit **Lesen** **Alle** in dieser Zeile; die eingebaute Rolle **Admin** hat beides. Ein Schlüssel erbt die Berechtigungen des Nutzers, der ihn erstellt hat; einen Scope pro Schlüssel gibt es nicht. Legen Sie pro Client einen eigenen Schlüssel an, damit Sie einen löschen können, ohne die anderen zu treffen; das **Audit-Log** und der Verlauf eines Datensatzes zeigen den Nutzer, dem ein Schlüssel gehört, und hinter „über“ den Namen des Schlüssels. API-Schlüssel und MCP funktionieren in jedem Tarif und auf selbst gehosteten Instanzen. Details: [API-Schlüssel](/docs/api-keys).
 
 ## Claude Code [#claude-code]
 
@@ -25,11 +25,11 @@ Kein Neustart, keine Konfigurationsdatei. Claude Code verbindet sich automatisch
 
 ## Codex [#codex]
 
-Codex verbindet sich direkt per Streamable HTTP mit Customermates. `codex mcp add customermates --url <BASE_URL>/api/v1/mcp` fügt die Serveradresse hinzu, aber der CLI-Befehl bietet keine Option für einen eigenen `x-api-key`-Header. Für den Zugriff per API-Key öffnen Sie `~/.codex/config.toml` (bei Bedarf anlegen) und fügen den vollständigen Block unten ein. Ersetzen Sie `YOUR_KEY`:
+Codex verbindet sich direkt per Streamable HTTP mit Customermates. `codex mcp add customermates --url <BASE_URL>/api/v1/mcp` fügt die Serveradresse hinzu, aber der CLI-Befehl bietet keine Option für einen eigenen `x-api-key`-Header. Für den Zugriff per API-Schlüssel öffnen Sie `~/.codex/config.toml` (bei Bedarf anlegen) und fügen den vollständigen Block unten ein. Ersetzen Sie `YOUR_KEY`:
 
 <McpInstallSnippet tool="codex" />
 
-Um den Key aus einer Umgebungsvariable zu lesen, statt ihn in der Datei zu speichern, ersetzen Sie die `http_headers`-Zeile im Block oben durch:
+Um den Schlüssel aus einer Umgebungsvariable zu lesen, statt ihn in der Datei zu speichern, ersetzen Sie die `http_headers`-Zeile im Block oben durch:
 
 ```toml
 env_http_headers = { "x-api-key" = "CUSTOMERMATES_API_KEY" }
@@ -57,7 +57,7 @@ Falls `mcpServers` bereits Einträge enthält, fügen Sie `customermates` danebe
 
 ## Claude Desktop (config file) [#claude-desktop-config-file]
 
-Der empfohlene Weg für Claude Desktop ist der [Connector-Weg](/docs/connect-custom-connector#claude): OAuth, kein Key, über Ihre Geräte synchronisiert. Im Free-Plan, oder wenn Sie lieber einen statischen Key nutzen, funktioniert die Konfigurationsdatei unten auch.
+Der empfohlene Weg für Claude Desktop ist der [Connector-Weg](/docs/connect-custom-connector#claude): OAuth, kein Schlüssel, über Ihre Geräte synchronisiert. Im Free-Plan, oder wenn Sie lieber einen festen Schlüssel nutzen, funktioniert die Konfigurationsdatei unten auch.
 
 **Claude → Settings → Developer → Edit Config** öffnen, oder die Datei direkt:
 
@@ -76,14 +76,14 @@ Danach neu starten: vollständig beenden (⌘Q auf macOS, nicht nur das Fenster 
 
 Der Server stellt beim Verbinden Anweisungen zur Tool-Oberfläche, zu Sicherheitsregeln und zum Abruf relevanter Wissensdatenbank-Seiten bereit. Der jeweilige Client entscheidet, ob er diese Anweisungen an seinen Agent weitergibt. Tut er das nicht, ergänzen Sie die Wissensdatenbank-Abrufregel in den dauerhaften Anweisungen dieses Clients. In Clients, die MCP-Prompts unterstützen (etwa Claude Code), können Sie den eingebauten `get-started`-Prompt für einen geführten Start nutzen: Er liest zuerst Ihren Workspace und relevante Wissensdatenbank-Seiten und fragt nur nach fehlenden Informationen.
 
-- _"Setz das Status-Feld des Acme-Deals auf 'Won' und füge eine Notiz hinzu, dass der Vertrag heute unterschrieben wurde."_
-- _"Hol die letzten zehn Contacts, die ich angelegt habe. Welche haben keine E-Mail-Adresse?"_
-- _"Leg einen Contact für Jane Doe bei Initech an, verknüpf ihn mit der Initech-Organisation und starte einen Deal über 12 Stunden Beratung."_
+- _"Setz das Status-Feld des Acme-Deals auf 'Gewonnen' und füge eine Notiz hinzu, dass der Vertrag heute unterschrieben wurde."_
+- _"Hol die letzten zehn Kontakte, die ich angelegt habe. Welche haben keine E-Mail-Adresse?"_
+- _"Leg einen Kontakt für Jane Doe bei Initech an, verknüpf ihn mit der Initech-Organisation und starte einen Deal über 12 Stunden Beratung."_
 - _„Welche Kundengespräche warten auf meine Antwort? Entwirf eine Antwort auf das älteste und speichere sie als Entwurf.“_
 
 Der Antwort-Prompt braucht einen verbundenen Kanal in Customermates Cloud ab Pro; der Entwurf wartet in der Unterhaltung, bis Sie ihn prüfen und senden.
 
-Jeder Workspace legt seine eigenen Datensatztypen fest, etwa Contacts, Deals oder Tasks, und auch Attribute wie die Phase eines Deals oder die Priorität einer Task hängen von der Workspace-Konfiguration ab. Rufen Sie vor dem Schreiben `discover_record_types` und danach `get_record_model` für die relevanten Typ-IDs auf.
+Jeder Workspace legt seine eigenen Listen fest, etwa Kontakte, Deals oder Aufgaben, und auch Felder wie die Phase eines Deals oder die Priorität einer Aufgabe hängen von der Workspace-Konfiguration ab. Rufen Sie vor dem Schreiben `discover_record_types` und danach `get_record_model` für die relevanten Typ-IDs auf.
 
 ## Troubleshooting [#troubleshooting]
 
@@ -92,8 +92,8 @@ Jeder Workspace legt seine eigenen Datensatztypen fest, etwa Contacts, Deals ode
 | Claude Desktop | `npx: command not found`                                                                                                       | Kein Node im `PATH`                                                                                                                                                                                                                                                                                                                                          | Node 18+ von [nodejs.org](https://nodejs.org/en) installieren                                                                                                                    |
 | Claude Desktop | Tools-Panel nach Config-Änderung leer                                                                                          | Claude Desktop lädt MCP-Configs nicht hot                                                                                                                                                                                                                                                                                                                    | Vollständig beenden (⌘Q) und neu öffnen                                                                                                                                          |
 | Codex          | TOML-Parse-Fehler                                                                                                              | Inline-Tabellen nutzen `=`, nicht `:`                                                                                                                                                                                                                                                                                                                        | Die `env_http_headers = { ... }`-Zeile prüfen                                                                                                                                    |
-| Alle           | Der Client verbindet sich nicht oder listet keine Tools; der Server antwortet mit HTTP `401`                                   | Der Key ist falsch oder abgeschnitten, oder ein Key, der funktioniert hat, ist abgelaufen (Keys aus den **Schnellverbindungen** laufen nach 365 Tagen ab) oder wurde gelöscht. Der Server prüft den `x-api-key`-Header bei jeder Anfrage und antwortet mit `401` und einem `WWW-Authenticate`-Header, bevor er ein Tool listet, Doku-Abfragen eingeschlossen | Unter [Verbindungen](app:settings/api-keys) einen neuen Key anlegen, die vollständigen 64 Zeichen einfügen und den Client aktualisieren                                         |
-| Alle           | Eine Verbindung, die funktioniert hat, scheitert jetzt mit „Your account is inactive in this workspace. Ask an admin to reactivate it.“ | Der Eigentümer des Keys steht auf **Inaktiv**                                                                                                                                                                                                                                                                                                                | Ein Mitglied mit **Bearbeiten** auf **Mitglieder & Rollen** setzt ihn unter [Mitglieder](app:settings/members) wieder auf **Aktiv**; danach funktioniert der vorhandene Key wieder |
+| Alle           | Der Client verbindet sich nicht oder listet keine Tools; der Server antwortet mit HTTP `401`                                   | Der Schlüssel ist falsch oder abgeschnitten, oder ein Schlüssel, der funktioniert hat, ist abgelaufen (Schlüssel aus den **Schnellverbindungen** laufen nach 365 Tagen ab) oder wurde gelöscht. Der Server prüft den `x-api-key`-Header bei jeder Anfrage und antwortet mit `401` und einem `WWW-Authenticate`-Header, bevor er ein Tool listet, Doku-Abfragen eingeschlossen | Unter [Verbindungen](app:settings/api-keys) einen neuen Schlüssel anlegen, die vollständigen 64 Zeichen einfügen und den Client aktualisieren                                         |
+| Alle           | Eine Verbindung, die funktioniert hat, scheitert jetzt; der Server antwortet mit HTTP `403` und `error: inactive_user`         | Der Eigentümer des Schlüssels steht auf **Inaktiv**                                                                                                                                                                                                                                                                                                           | Ein Mitglied mit **Bearbeiten** auf **Mitglieder & Rollen** setzt ihn unter [Mitglieder](app:settings/members) wieder auf **Aktiv**; danach funktioniert der vorhandene Schlüssel wieder |
 | Alle           | Verknüpfung wird abgelehnt                                                                                                     | Eine Beziehungs-ID oder ein Endpunkt fehlt oder ist nicht zugänglich                                                                                                                                                                                                                                                                                         | Den Agenten bitten, `get_record_model` zu lesen und dann `mutate_crm_record` mit `link` oder `unlink` und stabilen Datensatzreferenzen zu verwenden                              |
 
 ## Weiter [#next]
