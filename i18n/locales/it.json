@@ -3655,13 +3655,13 @@
     "invalidInviteLink": "Il link di invito che hai usato non è valido o potrebbe essere stato alterato. Chiedi un nuovo link di invito a un amministratore dello spazio di lavoro per proseguire con la registrazione.",
     "invalidOnboardingIntent": "Questo link di configurazione non è valido. Torna alla configurazione o riapri il link di invito originale.",
     "inviteLinkExpired": "Il link di invito che hai provato a usare è scaduto e non può più essere utilizzato. Chiedi un nuovo link di invito a un amministratore dello spazio di lavoro per completare la configurazione del tuo account.",
-    "newVersion": "È disponibile una nuova versione di Customermates. Ricarica la pagina, quindi riprova.",
+    "newVersion": "Non è stato possibile caricare una parte della pagina. Forse la connessione si è interrotta, oppure c’è una nuova versione di Customermates. Ricarica la pagina.",
     "onboardingSessionExpired": "Questa sessione di configurazione è scaduta. Riapri il link di invito originale o scegli di nuovo come iniziare.",
     "reload": "Ricarica",
     "retry": "Riprova",
-    "subtitle": "Ops! Si è verificato un errore",
-    "title": "Che imbarazzo",
-    "transportInterrupted": "La connessione è stata interrotta. La modifica potrebbe essere già stata applicata. Controlla lo stato attuale prima di riprovare.",
+    "subtitle": "Non è stato possibile aprire la pagina.",
+    "title": "Si è verificato un errore",
+    "transportInterrupted": "La connessione è stata interrotta. Se avevi appena modificato o inviato qualcosa, controlla che sia andato a buon fine prima di riprovare.",
     "unexpectedError": "Si è verificato un errore imprevisto. Riprova."
   },
   "FAQSection": {

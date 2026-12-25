@@ -3655,13 +3655,13 @@
     "invalidInviteLink": "O link de convite que você usou não é válido ou pode ter sido alterado. Peça a um administrador do espaço de trabalho um novo link de convite para continuar com o seu cadastro.",
     "invalidOnboardingIntent": "Este link de onboarding não é válido. Volte ao onboarding ou abra novamente o link de convite original.",
     "inviteLinkExpired": "O link de convite que você tentou usar expirou e não pode mais ser utilizado. Peça a um administrador do espaço de trabalho um novo link de convite para concluir a configuração da sua conta.",
-    "newVersion": "Há uma nova versão do Customermates disponível. Recarregue a página e tente novamente.",
+    "newVersion": "Não foi possível carregar uma parte da página. A conexão pode ter caído, ou há uma nova versão do Customermates. Recarregue a página.",
     "onboardingSessionExpired": "Esta sessão de onboarding expirou. Abra novamente o link de convite original ou escolha de novo como quer começar.",
     "reload": "Recarregar",
     "retry": "Tentar novamente",
-    "subtitle": "Ops! Algo deu errado",
-    "title": "Bom, que situação constrangedora",
-    "transportInterrupted": "A conexão foi interrompida. A alteração pode já ter sido aplicada, então confira o estado atual antes de tentar novamente.",
+    "subtitle": "Não foi possível abrir a página.",
+    "title": "Algo deu errado",
+    "transportInterrupted": "A conexão foi interrompida. Se você tinha acabado de alterar ou enviar algo, confira se deu certo antes de tentar novamente.",
     "unexpectedError": "Ocorreu um erro inesperado. Tente novamente."
   },
   "FAQSection": {

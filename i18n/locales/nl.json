@@ -3655,13 +3655,13 @@
     "invalidInviteLink": "De uitnodigingslink die je hebt gebruikt is ongeldig of mogelijk aangepast. Vraag een beheerder om een nieuwe uitnodigingslink, zodat je je registratie kunt voortzetten.",
     "invalidOnboardingIntent": "Deze onboardinglink is ongeldig. Ga terug naar de onboarding of open de oorspronkelijke uitnodigingslink opnieuw.",
     "inviteLinkExpired": "De uitnodigingslink die je wilde gebruiken is verlopen en kan niet meer worden gebruikt. Vraag een beheerder om een nieuwe uitnodigingslink, zodat je de inrichting van je account kunt afronden.",
-    "newVersion": "Er is een nieuwe versie van Customermates beschikbaar. Laad de pagina opnieuw en probeer het dan nog een keer.",
+    "newVersion": "Een deel van de pagina kon niet worden geladen. Misschien viel de verbinding weg, of er is een nieuwe versie van Customermates. Laad de pagina opnieuw.",
     "onboardingSessionExpired": "Deze onboardingsessie is verlopen. Open de oorspronkelijke uitnodigingslink opnieuw of kies opnieuw hoe je wilt beginnen.",
     "reload": "Opnieuw laden",
     "retry": "Opnieuw proberen",
-    "subtitle": "Oeps! Er is iets misgegaan",
-    "title": "Nou, dit is gênant",
-    "transportInterrupted": "De verbinding is onderbroken. De wijziging is mogelijk al doorgevoerd, controleer dus de huidige stand voordat je het opnieuw probeert.",
+    "subtitle": "De pagina kon niet worden geopend.",
+    "title": "Er is iets misgegaan",
+    "transportInterrupted": "De verbinding is onderbroken. Had je net iets gewijzigd of verstuurd, controleer dan of het is aangekomen voordat je het opnieuw probeert.",
     "unexpectedError": "Er is een onverwachte fout opgetreden. Probeer het opnieuw."
   },
   "FAQSection": {
