@@ -21,21 +21,25 @@ The names follow your business, so your deals list may be called Opportunities o
 
 ## How is a deal's total value calculated? [#how-is-a-deals-total-value-calculated]
 
-When you sell products or services, the AI workspace setup gives your deals list **Line items**, a sub-list: each line belongs to one deal, is edited inside it, shares its access and is removed with it. Each line has an offering, a quantity, a unit price and an amount. **Line amount = quantity × unit price**. The deal value is the sum of the line amounts; without line items it is a plain money value. The same offering can appear on several lines. The unit price is always the offering's current price and cannot be typed over, see [Before you raise a price](#keep-the-prices-of-won-deals). Every money field carries its own currency, and amounts in different currencies are never silently added.
+When you sell products or services, the AI workspace setup gives your deals list **Line items**, a sub-list: each line belongs to one deal, is edited inside it, shares its access and is removed with it. Each line has an offering, a quantity, a unit price and an amount. **Line amount = quantity × unit price**. The deal value is the sum of the line amounts; without line items it is a plain money value. The same offering can appear on several lines. The unit price is saved when you choose the offering and can be typed over; in older workspaces it follows the offering, see [Before you raise a price](#keep-the-prices-of-won-deals). Every money field carries its own currency, and amounts in different currencies are never silently added.
 
 The total is a configured calculation, so a schema manager can change it or turn it into a manual value after previewing the affected records and widgets. A missing input, a value you may not see, zero and a calculation error are different states. See [weighted pipeline](#how-does-a-weighted-pipeline-work).
 
 ## Before you raise a price: keep the prices of won deals [#keep-the-prices-of-won-deals]
 
-When you change the price of an offering, the lines of all deals with that offering change too, also in deals you have already won. In workspaces created before the AI setup, lines can have a **Pricing** field: **Live price** follows the offering, **Saved price** keeps the price captured when you chose it. To raise a price without changing existing deals, leave the old offering as it is and add a second one:
+A line keeps the unit price it got when you chose its offering. When you change the price of an offering, existing deals stay as they are, and only lines where you choose the offering afterwards get the new price. If an open deal should get the new price, type it into the unit price of its line. Choosing another offering replaces the unit price, also one you typed. You can delete an offering you no longer sell: its lines stay, with their price.
 
-1. In your offerings list, add a record with the new price, for example **Consulting 2027**.
-2. In new deals, choose the new offering on the lines. Lines with the old offering keep their unit price, and their deals keep their value.
-3. If an open deal should get the new price, open its line, choose the new offering and click **Save**.
+**Workspaces set up earlier.** If you cannot type over the unit price of a line, it follows the offering, and a new price also changes the lines of deals you have already won. To keep their prices, change the field before you change a price:
 
-Do not change the price of the old offering afterwards, and do not delete it: its lines still take their price from it.
+1. In **Data model**, open **Line items**, then the **Unit price** field.
+2. Under **More options**, set **Updates** to **Saved when a linked record is chosen** and turn on **Let people type over it**.
+3. Click **Save**.
 
-If you would rather keep a single offering, you can save the price on each line instead. In **Data model**, open **Line items**, then the **Unit price** field, and under **More options** set **Updates** to **Saved on request** and turn on **Let people type over it**. Existing lines keep the price they have at that moment. From then on, every new line needs one more step: open it, choose the offering, click **Capture value** next to the unit price and then **Save**. A line without a captured or typed price has no unit price and is missing from the deal value.
+Every line keeps the price it shows at that moment; earlier prices do not come back. Deleting an offering can still delete its lines there. Before you delete one, open the relationship to your offerings in **Line items** and, under **When deleted**, set **When the linked record is deleted** to **Remove the link**.
+
+If you would rather not change the field, leave the old offering as it is, add a second one with the new price, for example **Consulting 2027**, and choose that one in new deals.
+
+In workspaces created before the AI setup, lines can have a **Pricing** field: **Live price** follows the offering, **Saved price** keeps the price captured when you chose it.
 
 ## How do relationships link records, for example a contact to several organizations? [#how-do-relationships-link-records]
 
@@ -75,7 +79,7 @@ The **Calculation** section draws the calculation from top to bottom with the sa
 
 The last box shows the result type and an example: a record of the list with the value this calculation gives it, and an arrow to show another record. Under the boxes one sentence says what the field does, for example "Value adds up the Amount of all linked Line items." While something is missing the sentence names it, such as "Pick which value to add up.", and **Save** marks the incomplete box.
 
-**More options** sets **Updates**: **Always up to date**, **Saved when the record is created**, **Saved when a field changes** (pick the field and the value that triggers it) or **Saved on request**. A saved value can allow **Let people type over it**. When linked records are involved, **Show to everyone who can see the Deal** lets people see this value even if they cannot open the linked records; for a single linked value or a total over one record they see that value exactly, so changing such a calculation needs an administrator's approval.
+**More options** sets **Updates**: **Always up to date**, **Saved when the record is created**, **Saved when a linked record is chosen** (for a calculation that follows a relationship of the record; choosing another one saves the value again), **Saved when a field changes** (pick the field and the value that triggers it) or **Saved on request** (click **Capture value** in the record, then **Save**). A saved value can allow **Let people type over it**. When linked records are involved, **Show to everyone who can see the Deal** lets people see this value even if they cannot open the linked records; for a single linked value or a total over one record they see that value exactly, so changing such a calculation needs an administrator's approval.
 
 ## How are calculated money values rounded? [#how-are-calculated-money-values-rounded]
 

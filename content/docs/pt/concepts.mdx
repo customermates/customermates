@@ -21,21 +21,25 @@ Os nomes seguem o seu negócio, então a sua lista de negócios pode se chamar O
 
 ## Como o valor total de um negócio é calculado? [#how-is-a-deals-total-value-calculated]
 
-Quando você vende produtos ou serviços, a configuração do espaço de trabalho com IA dá à sua lista de negócios **Itens de linha**, uma sublista: cada linha pertence a um negócio, é editada dentro dele, compartilha o acesso dele e é removida com ele. Cada linha tem uma oferta, uma quantidade, um preço unitário e um valor. **Valor da linha = quantidade × preço unitário**. O valor do negócio é a soma dos valores das linhas; sem itens de linha, é um simples valor monetário. A mesma oferta pode aparecer em várias linhas. O preço unitário é sempre o preço atual da oferta e não pode ser sobrescrito, veja [Antes de aumentar um preço](#keep-the-prices-of-won-deals). Todo campo monetário carrega a própria moeda, e valores em moedas diferentes nunca são somados em silêncio.
+Quando você vende produtos ou serviços, a configuração do espaço de trabalho com IA dá à sua lista de negócios **Itens de linha**, uma sublista: cada linha pertence a um negócio, é editada dentro dele, compartilha o acesso dele e é removida com ele. Cada linha tem uma oferta, uma quantidade, um preço unitário e um valor. **Valor da linha = quantidade × preço unitário**. O valor do negócio é a soma dos valores das linhas; sem itens de linha, é um simples valor monetário. A mesma oferta pode aparecer em várias linhas. O preço unitário é salvo quando você escolhe a oferta e pode ser sobrescrito; em espaços de trabalho mais antigos ele acompanha a oferta, veja [Antes de aumentar um preço](#keep-the-prices-of-won-deals). Todo campo monetário carrega a própria moeda, e valores em moedas diferentes nunca são somados em silêncio.
 
 O total é um cálculo configurado, então quem gerencia o esquema pode alterá-lo ou transformá-lo em um valor manual depois de ver a prévia dos registros e widgets afetados. Uma entrada ausente, um valor que você não pode ver, zero e um erro de cálculo são estados diferentes. Veja [pipeline ponderado](#how-does-a-weighted-pipeline-work).
 
 ## Antes de aumentar um preço: mantenha os preços dos negócios ganhos [#keep-the-prices-of-won-deals]
 
-Quando você muda o preço de uma oferta, as linhas de todos os negócios com essa oferta mudam também, inclusive em negócios já ganhos. Em espaços de trabalho criados antes da configuração com IA, as linhas podem ter um campo **Preço**: **Preço atual** acompanha a oferta, **Preço salvo** mantém o preço capturado no momento da escolha. Para aumentar um preço sem alterar os negócios existentes, deixe a oferta antiga como está e adicione uma segunda:
+Uma linha mantém o preço unitário que recebeu quando você escolheu a oferta dela. Se você muda o preço de uma oferta, os negócios existentes ficam como estão, e só recebem o novo preço as linhas em que você escolhe a oferta depois. Se um negócio em aberto deve receber o novo preço, digite-o no preço unitário da linha dele. Escolher outra oferta substitui o preço unitário, inclusive um que você digitou. Você pode excluir uma oferta que não vende mais: as linhas dela ficam, com o preço que têm.
 
-1. Na sua lista de ofertas, adicione um registro com o novo preço, por exemplo **Consultoria 2027**.
-2. Nos novos negócios, escolha a nova oferta nas linhas. As linhas com a oferta antiga mantêm o preço unitário, e os negócios delas mantêm o valor.
-3. Se um negócio em aberto deve receber o novo preço, abra a linha dele, escolha a nova oferta e clique em **Salvar**.
+**Espaços de trabalho configurados antes.** Se você não consegue digitar por cima do preço unitário de uma linha, ele acompanha a oferta, e um novo preço muda também as linhas dos negócios que você já ganhou. Para manter os preços deles, altere o campo antes de mudar um preço:
 
-Depois disso, não mude o preço da oferta antiga e não a exclua: as linhas dela ainda tiram o preço de lá.
+1. Em **Modelo de dados**, abra **Itens de linha** e depois o campo **Preço unitário**.
+2. Em **Mais opções**, defina **Atualizações** como **Salvo quando um registro vinculado é escolhido** e ative **Permitir que as pessoas o sobrescrevam**.
+3. Clique em **Salvar**.
 
-Se você prefere manter uma única oferta, pode salvar o preço em cada linha. Em **Modelo de dados**, abra **Itens de linha** e depois o campo **Preço unitário**; em **Mais opções**, defina **Atualizações** como **Salvo sob solicitação** e ative **Permitir que as pessoas o sobrescrevam**. As linhas existentes mantêm o preço que têm naquele momento. A partir daí, cada linha nova exige um passo a mais: abra a linha, escolha a oferta, clique em **Capturar valor** ao lado do preço unitário e depois em **Salvar**. Uma linha sem preço capturado ou digitado não tem preço unitário e falta no valor do negócio.
+Cada linha mantém o preço que mostra naquele momento; os preços anteriores não voltam. Ao excluir uma oferta, as linhas dela ainda podem ser excluídas junto nesses espaços. Antes de excluir uma, abra em **Itens de linha** o relacionamento com as suas ofertas e, em **Ao excluir**, defina **Quando o registro vinculado for excluído** como **Remover o vínculo**.
+
+Se você prefere não alterar o campo, deixe a oferta antiga como está, adicione uma segunda com o novo preço, por exemplo **Consultoria 2027**, e escolha essa nos novos negócios.
+
+Em espaços de trabalho criados antes da configuração com IA, as linhas podem ter um campo **Preço**: **Preço atual** acompanha a oferta, **Preço salvo** mantém o preço capturado no momento da escolha.
 
 ## Como os relacionamentos vinculam registros, por exemplo um contato a várias organizações? [#how-do-relationships-link-records]
 
@@ -75,7 +79,7 @@ A seção **Cálculo** desenha o cálculo de cima para baixo, com as mesmas caix
 
 A última caixa mostra o tipo do resultado e um exemplo: um registro da lista com o valor que este cálculo dá a ele, e uma seta para mostrar outro registro. Abaixo das caixas, uma frase diz o que o campo faz, por exemplo "Valor do negócio soma Valor de todos os Itens de linha vinculados." Enquanto algo estiver faltando, a frase o cita, como "Escolha qual valor somar.", e **Salvar** marca a caixa incompleta.
 
-**Mais opções** define **Atualizações**: **Sempre atualizado**, **Salvo quando o registro é criado**, **Salvo quando um campo muda** (escolha o campo e o valor que a aciona) ou **Salvo sob solicitação**. Um valor salvo pode ter a opção **Permitir que as pessoas o sobrescrevam**. Quando há registros vinculados envolvidos, **Mostrar para todos que podem ver Negócio** permite que as pessoas vejam este valor mesmo que não possam abrir os registros vinculados; para um único valor vinculado ou um total sobre um só registro, elas veem exatamente esse valor, então alterar um cálculo assim exige a aprovação de um administrador.
+**Mais opções** define **Atualizações**: **Sempre atualizado**, **Salvo quando o registro é criado**, **Salvo quando um registro vinculado é escolhido** (para um cálculo que segue um relacionamento do registro; ao escolher outro, o valor é salvo de novo), **Salvo quando um campo muda** (escolha o campo e o valor que a aciona) ou **Salvo sob solicitação** (clique em **Capturar valor** no registro e depois em **Salvar**). Um valor salvo pode ter a opção **Permitir que as pessoas o sobrescrevam**. Quando há registros vinculados envolvidos, **Mostrar para todos que podem ver Negócio** permite que as pessoas vejam este valor mesmo que não possam abrir os registros vinculados; para um único valor vinculado ou um total sobre um só registro, elas veem exatamente esse valor, então alterar um cálculo assim exige a aprovação de um administrador.
 
 ## Como os valores monetários calculados são arredondados? [#how-are-calculated-money-values-rounded]
 
