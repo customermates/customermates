@@ -211,6 +211,7 @@ test("an address that does not exist stays in the workspace, names the page and 
     await expect(breadcrumb.locator("[data-entity-crumb-loading]")).toHaveCount(0);
   }
 
+  await openSidebar(page, ["sidebar-trigger"]);
   for (const id of ["#nav-search", "#nav-add", ...(e2eAppMode() === "self-hosted" ? [] : ["#nav-assistant"])])
     await expect(page.locator(id)).not.toHaveAttribute("aria-disabled", "true");
   await page.locator("#nav-search").click();
