@@ -173,6 +173,7 @@ describe("NotificationPreferencesCard", () => {
       ),
     ).toEqual(["active", "inactive", "inactive"]);
     expect(container.textContent).toContain("Notifications.preferences.kind");
+    expect(container.querySelectorAll('[role="tab"][aria-controls]')).toHaveLength(0);
   });
 
   it("saves the one kind that changed and keeps the answer", async () => {
