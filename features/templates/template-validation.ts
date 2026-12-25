@@ -9,10 +9,9 @@ import {
 } from "@/features/workspace-setup/setup-anchors";
 import { SETUP_PLAN_LIMITS } from "@/features/workspace-setup/setup-plan.schema";
 
-import { camelFieldRef, camelKey, refList } from "./template-keys";
+import { SYSTEM_COLUMN_PATTERN, camelFieldRef, camelKey, refList } from "./template-keys";
 import { templateFieldIndex, templateRoleList } from "./template-fields";
 import { resolveTemplateRule } from "./template-rule-variants";
-import { SYSTEM_COLUMN_PATTERN } from "./template-spec.schema";
 
 type Path = (string | number)[];
 type Report = (path: Path, message: string) => void;
