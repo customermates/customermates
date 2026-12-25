@@ -7,10 +7,11 @@ import type { RecordMeasure } from "./record-measure.schema";
 import type { RecordAccessMap } from "./record-query.schema";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { compileRecordQuery, fieldReadPredicate } from "./record-query";
+import { compileRecordQuery } from "./record-query";
 import { RecordQuerySchema } from "./record-query.schema";
 import { recordPathJoins } from "./record-path-query";
 import { hasRecordMeasureGroupFilter } from "./record-measure.schema";
+import { fieldReadPredicate } from "./record-read-predicate";
 import type { RecordContributionGroup } from "./record-contribution.schema";
 
 export type MeasureRow = {

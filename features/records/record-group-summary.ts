@@ -6,7 +6,7 @@ import type { RecordModel, RecordGroupSummaryDefinition } from "./record-model.s
 import type { RecordAccessMap } from "./record-query.schema";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { fieldReadPredicate } from "./record-query";
+import { fieldReadPredicate } from "./record-read-predicate";
 
 export function recordGroupSummaryCtes(
   companyId: string,
