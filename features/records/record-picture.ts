@@ -3,7 +3,7 @@ import { Prisma } from "@/generated/prisma";
 import type { RecordModel } from "./record-model.schema";
 import type { RecordAccessMap } from "./record-query.schema";
 
-import { fieldReadPredicate } from "./record-query";
+import { fieldReadPredicate } from "./record-read-predicate";
 
 export function recordPictureField(model: Pick<RecordModel, "capabilities" | "fields">, typeId: string) {
   const fieldId = model.capabilities
