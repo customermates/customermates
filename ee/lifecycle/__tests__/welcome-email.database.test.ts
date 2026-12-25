@@ -45,6 +45,7 @@ const { EmailService } = await import("@/features/email/email.service");
 const { PrismaUserRepo } = await import("@/features/user/prisma-user.repository");
 const { RegisterUserInteractor } = await import("@/features/user/register/register-user.interactor");
 const { runWithTenant, runWithoutTenant } = await import("@/core/decorators/tenant-context");
+const { runInTransaction } = await import("@/core/decorators/transaction-runner");
 const { prisma } = await import("@/prisma/db");
 const { createTestWorkspaceRegistration } = await import("@/tests/helpers/workspace-registration");
 
@@ -278,7 +279,57 @@ describeDatabase("welcome email on PostgreSQL", { timeout: 120_000 }, () => {
     expect(mailsTo(colleague.email)).toHaveLength(1);
   });
 
-  it("welcomes a login with several workspaces once, about the one they were let into first", async () => {
+  it("sends nothing when the approval is rolled back", async () => {
+    const team = await workspace();
+    const colleague = await login();
+    const userId = await member(team, colleague.email, { status: "pendingAuthorization" });
+
+    await expect(
+      runWithTenant(team.admin, () =>
+        runInTransaction(async () => {
+          const approved = await getAdminUpdateUserDetailsInteractor().invoke({ userId, status: "active" });
+          expect(approved, JSON.stringify(approved)).toMatchObject({ ok: true });
+          throw new Error("rolled back");
+        }),
+      ),
+    ).rejects.toThrow("rolled back");
+
+    expect(afterResponseTasks).toEqual([]);
+    expect((await membershipsOf(colleague.email))[0].status).toBe("pendingAuthorization");
+  });
+
+  it("is sent once when a login is let into two workspaces at the same time", async () => {
+    const colleague = await login();
+    const userIds = [
+      await member(await workspace(), colleague.email),
+      await member(await workspace(), colleague.email.toUpperCase()),
+    ];
+
+    await Promise.all(userIds.map((userId) => getSendWelcomeAndDemoInteractor().invoke({ userId })));
+
+    const mails = [...mailsTo(colleague.email), ...mailsTo(colleague.email.toUpperCase())];
+    expect(mails).toHaveLength(1);
+  });
+
+  it("comes with the daily job when the mail about the first of two workspaces failed", async () => {
+    const colleague = await login();
+    const firstUserId = await member(await workspace(), colleague.email);
+    const secondUserId = await member(await workspace(), colleague.email);
+    send.mockImplementationOnce(async () => {
+      await getSendWelcomeAndDemoInteractor().invoke({ userId: secondUserId });
+      return false;
+    });
+
+    await getSendWelcomeAndDemoInteractor().invoke({ userId: firstUserId });
+    expect(mailsTo(colleague.email)).toHaveLength(1);
+    expect((await membershipsOf(colleague.email)).map((user) => user.welcomeEmailSentAt)).toEqual([null, null]);
+
+    await dailyJob();
+    await dailyJob();
+    expect(mailsTo(colleague.email)).toHaveLength(2);
+  });
+
+  it("welcomes a login with several workspaces once, about their oldest membership", async () => {
     const first = await workspace();
     const second = await workspace();
     const colleague = await login();

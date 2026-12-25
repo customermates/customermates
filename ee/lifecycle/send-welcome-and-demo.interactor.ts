@@ -30,14 +30,17 @@ export class SendWelcomeAndDemoInteractor {
 
     for (const [user, ...otherMemberships] of membershipsByLogin.values()) {
       const userIds = [user.id, ...otherMemberships.map((membership) => membership.id)];
-      const sentAt = new Date();
-      const claimed = await this.repo.claimWelcomeEmailForLoginUnscoped({ email: user.email, userIds, sentAt });
+      const claimed = await this.repo.claimWelcomeEmailForLoginUnscoped({
+        email: user.email,
+        userIds,
+        sentAt: new Date(),
+      });
       if (!claimed) continue;
 
       await sendClaimedEmail({
         kind: "trial-welcome",
         send: () => this.send(user),
-        release: () => this.repo.releaseWelcomeEmailClaimUnscoped({ userIds, sentAt }),
+        release: () => this.repo.releaseWelcomeEmailClaimForLoginUnscoped(user.email),
       });
     }
   }

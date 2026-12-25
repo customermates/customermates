@@ -41,6 +41,7 @@ import { type GetQueryParams } from "@/core/base/base-get.schema";
 import { QueryRepository } from "@/core/base/query-repository";
 import { memberListWhere, userAccessWhere } from "./user-access";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
+import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { Transaction } from "@/core/decorators/transaction.decorator";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operators";
@@ -923,14 +924,14 @@ export class PrismaUserRepo
     });
   }
 
-  async findProspectUsers(scope: { userId?: string } = {}) {
+  async findProspectUsers(scope?: { userId: string }) {
     const now = Date.now();
     const from = new Date(now - DAY_MS);
     const to = new Date(now);
 
     const users = await this.prisma.user.findMany({
       where: {
-        id: scope.userId,
+        id: scope?.userId,
         status: Status.active,
         leftAt: null,
         OR: [{ createdAt: { gt: from, lte: to } }, { welcomeEmailSentAt: null }],
@@ -1009,28 +1010,31 @@ export class PrismaUserRepo
   }
 
   @BypassTenantGuard
-  async claimWelcomeEmailForLoginUnscoped(args: { email: string; userIds: string[]; sentAt: Date }) {
+  claimWelcomeEmailForLoginUnscoped(args: { email: string; userIds: string[]; sentAt: Date }) {
     const { email, userIds, sentAt } = args;
-    const claimed = await this.prisma.user.updateMany({
-      where: { id: { in: userIds }, welcomeEmailSentAt: null },
-      data: { welcomeEmailSentAt: sentAt },
-    });
-    if (claimed.count === 0) return false;
+    const lock = `customermates:welcome-email:${email.toLowerCase()}`;
 
-    const welcomedEarlier = await this.prisma.user.count({
-      where: {
-        email: { equals: email, mode: "insensitive" },
-        welcomeEmailSentAt: { lt: sentAt },
+    return runInTransaction(
+      async () => {
+        await this.prisma.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${lock}, 0))`;
+        const welcomed = await this.prisma.user.count({
+          where: { email: { in: [email], mode: "insensitive" }, welcomeEmailSentAt: { not: null } },
+        });
+        const claimed = await this.prisma.user.updateMany({
+          where: { id: { in: userIds }, welcomeEmailSentAt: null },
+          data: { welcomeEmailSentAt: sentAt },
+        });
+
+        return welcomed === 0 && claimed.count > 0;
       },
-    });
-
-    return welcomedEarlier === 0;
+      { lockCompany: false },
+    );
   }
 
   @BypassTenantGuard
-  async releaseWelcomeEmailClaimUnscoped(args: { userIds: string[]; sentAt: Date }) {
+  async releaseWelcomeEmailClaimForLoginUnscoped(email: string) {
     await this.prisma.user.updateMany({
-      where: { id: { in: args.userIds }, welcomeEmailSentAt: args.sentAt },
+      where: { email: { in: [email], mode: "insensitive" } },
       data: { welcomeEmailSentAt: null },
     });
   }
