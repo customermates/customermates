@@ -156,7 +156,7 @@ describe("browser engine noise filters", () => {
     ).toBe(true);
   });
 
-  it("ignores only cancelled loopback page fetches and the ResizeObserver notice", () => {
+  it("ignores only cancelled loopback fetches of pages and map files, and the ResizeObserver notice", () => {
     expect(isBenignPageError("ResizeObserver loop completed with undelivered notifications.")).toBe(true);
     expect(
       isBenignPageError("Fetch API cannot load http://127.0.0.1:4127/en/dashboard?_rsc=RxfmFIOaYlZ7eL0a due to access control checks."),
@@ -166,6 +166,11 @@ describe("browser engine noise filters", () => {
     expect(ROUTING_LOCALES.length).toBeGreaterThan(5);
     for (const locale of ROUTING_LOCALES)
       expect(isBenignPageError(`/127.0.0.1:36675/${locale}/docs/mcp?_rsc=-yITRhulilRe5tjz due to access control checks.`), locale).toBe(true);
+    expect(isBenignPageError("/127.0.0.1:46657/maps/v1/world.json due to access control checks.")).toBe(true);
+    expect(
+      isBenignPageError("Fetch API cannot load http://127.0.0.1:46657/maps/v1/region-4-8-5.json due to access control checks."),
+    ).toBe(true);
+    expect(isBenignPageError("Fetch API cannot load https://example.com/maps/v1/world.json due to access control checks.")).toBe(false);
     expect(isBenignPageError("/127.0.0.1:36675/xx/docs/mcp?_rsc=-yITRhulilRe5tjz due to access control checks.")).toBe(false);
     expect(isBenignPageError("Fetch API cannot load http://127.0.0.1:4127/api/v1/records/query due to access control checks.")).toBe(false);
     expect(isBenignPageError("/127.0.0.1:4127/_next/static/chunks/app.js due to access control checks.")).toBe(false);
