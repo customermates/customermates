@@ -6,6 +6,9 @@ import { useId } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { HIT_HEIGHT_CLASS } from "@/components/ui/hit-area";
+import { cn } from "@/core/utils/cn";
+
 export function LiveDemoOffer({ href, ref }: { href: string; ref?: Ref<HTMLAnchorElement> }) {
   const t = useTranslations();
   const reasonId = useId();
@@ -22,7 +25,10 @@ export function LiveDemoOffer({ href, ref }: { href: string; ref?: Ref<HTMLAncho
       <a
         ref={ref}
         aria-describedby={reasonId}
-        className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-foreground hover:underline"
+        className={cn(
+          HIT_HEIGHT_CLASS,
+          "inline-flex shrink-0 items-center gap-1 text-xs font-medium text-foreground hover:underline",
+        )}
         href={href}
         rel="nofollow noopener noreferrer"
         target="_blank"

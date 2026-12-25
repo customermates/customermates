@@ -144,7 +144,7 @@ export async function SolutionProductStage({
 
     return [
       {
-        alt: t("alt", { area: label }),
+        alt: t("alt", { area: ownPoster ? label : tabLabel(t, SOLUTION_STAGE_MAIN_CAPTURE_TAB) }),
         area: TAB_AREAS[id],
         caption: tabCaption(t, id),
         demoPath,
