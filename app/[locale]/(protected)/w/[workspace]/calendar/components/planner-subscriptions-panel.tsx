@@ -16,6 +16,7 @@ import { Label } from "@/components/ui/label";
 import { SectionRows } from "@/components/ui/section-rows";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CopyableCode } from "@/components/shared/copyable-code";
+import { RetryNotice } from "@/components/shared/retry-notice";
 import { actionData } from "@/core/utils/action-data";
 import { runUserAction, reportApplicationError } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
@@ -168,9 +169,10 @@ export function PlannerSubscriptionsPanel({
         )}
 
         {failed ? (
-          <Button variant="secondary" onClick={() => setAttempt((value) => value + 1)}>
-            {t("ErrorCard.retry")}
-          </Button>
+          <RetryNotice
+            message={t("Planner.subscriptionsLoadFailed")}
+            onRetry={() => setAttempt((value) => value + 1)}
+          />
         ) : !state ? (
           <Skeleton className="h-9" />
         ) : (

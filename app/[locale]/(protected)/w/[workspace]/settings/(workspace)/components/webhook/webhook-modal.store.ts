@@ -12,6 +12,7 @@ import { z } from "zod";
 import { deleteWebhookAction, getWebhookEventOptionsAction, upsertWebhookAction } from "../../actions";
 
 import { BaseModalStore } from "@/core/base/base-modal.store";
+import { captureApplicationError } from "@/core/errors/report-application-error";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { parseWebhookHeaderLines } from "@/features/webhook/webhook-header-lines";
 import { WebhookEventSchema } from "@/features/webhook/webhook.schema";
@@ -46,6 +47,7 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
   modelLoading = false;
   modelLoadFailed = false;
   eventOptions: ReadonlyArray<WebhookDto["events"][number]> | null = null;
+  eventsLoadFailed = false;
   private modelRequest = 0;
   private awaitsFirstList = false;
 
@@ -58,6 +60,7 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
       modelLoading: observable,
       modelLoadFailed: observable,
       eventOptions: observable.ref,
+      eventsLoadFailed: observable,
       eventItems: computed,
       loadEventOptions: action,
       usesRecordTrigger: computed,
@@ -83,14 +86,16 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
   }
 
   loadEventOptions = async () => {
+    this.eventsLoadFailed = false;
     try {
       const options = await actionData(getWebhookEventOptionsAction());
       runInAction(() => {
         this.eventOptions = options;
       });
-    } catch {
+    } catch (error) {
+      captureApplicationError(error);
       runInAction(() => {
-        this.eventOptions = [];
+        this.eventsLoadFailed = true;
       });
     }
   };
@@ -173,8 +178,9 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
         this.recordModel = model;
         if (this.awaitsFirstList) this.followFirstList();
       });
-    } catch {
+    } catch (error) {
       if (request === this.modelRequest) {
+        captureApplicationError(error);
         runInAction(() => {
           this.modelLoadFailed = true;
         });

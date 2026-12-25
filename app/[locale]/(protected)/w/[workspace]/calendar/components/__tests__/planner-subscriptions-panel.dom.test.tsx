@@ -104,6 +104,18 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+it("says what could not be loaded and tries again", async () => {
+  harness.subscriptions.mockRejectedValueOnce(new Error("offline"));
+  await open();
+  const notice = host.querySelector('[role="alert"]');
+  expect(notice?.textContent).toContain("Planner.subscriptionsLoadFailed");
+  expect(harness.report).toHaveBeenCalledOnce();
+
+  await press(notice?.querySelector("button"));
+  expect(host.querySelector('[role="alert"]')).toBeNull();
+  expect(bins()).toHaveLength(2);
+});
+
 describe("revoking the address of a calendar", () => {
   it("asks first, names the day of the address and gives the keyboard back when nothing is revoked", async () => {
     await open();

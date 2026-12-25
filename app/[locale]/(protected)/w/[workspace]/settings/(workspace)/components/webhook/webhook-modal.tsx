@@ -14,6 +14,7 @@ import { Trash2 } from "lucide-react";
 import { AppModal } from "@/components/modal/app-modal";
 import { AppModalHeading } from "@/components/modal/app-modal-heading";
 import { Alert } from "@/components/shared/alert";
+import { RetryNotice } from "@/components/shared/retry-notice";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppForm } from "@/components/forms/form-context";
@@ -101,21 +102,22 @@ export const WebhookModal = observer(() => {
               {(item) => <span>{eventLabel(t, item.key)}</span>}
             </FormAutocomplete>
 
+            {webhookModalStore.eventsLoadFailed && (
+              <RetryNotice
+                message={t("WebhookModal.eventsLoadFailed")}
+                onRetry={() => runUserAction(webhookModalStore.loadEventOptions)}
+              />
+            )}
+
             {webhookModalStore.usesRecordTrigger && (
               <div className="space-y-4">
                 {webhookModalStore.modelLoading && <p role="status">{t("Loading.text")}</p>}
 
                 {webhookModalStore.modelLoadFailed && (
-                  <div className="space-y-2" role="alert">
-                    <p>{t("ErrorCard.title")}</p>
-
-                    <Button
-                      variant="secondary"
-                      onClick={() => runUserAction(() => webhookModalStore.loadRecordModel())}
-                    >
-                      {t("ErrorCard.retry")}
-                    </Button>
-                  </div>
+                  <RetryNotice
+                    message={t("RecordWidgets.schemaLoadFailed")}
+                    onRetry={() => runUserAction(webhookModalStore.loadRecordModel)}
+                  />
                 )}
 
                 {webhookModalStore.recordModel && (
