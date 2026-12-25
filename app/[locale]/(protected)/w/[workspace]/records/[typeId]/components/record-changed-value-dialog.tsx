@@ -8,6 +8,12 @@ import { useTranslations } from "next-intl";
 
 import { ConfirmDialog } from "@/components/modal/confirm-dialog";
 import { RecordValue } from "@/components/records/record-value";
+import { formattedTextExcerpt } from "@/features/records/record-presentation";
+
+function wholeText(result: CalculatedValue | undefined) {
+  if (result?.state !== "value" || result.value.kind !== "richText") return "";
+  return formattedTextExcerpt(result.value.documentJson);
+}
 
 export const RecordChangedValueDialog = observer(function RecordChangedValueDialog({
   store,
@@ -20,6 +26,8 @@ export const RecordChangedValueDialog = observer(function RecordChangedValueDial
   const { changedValue, field } = store;
   if (!changedValue) return null;
   const { row, mine } = changedValue;
+  const files = [...(row.files ?? []), ...store.uploads.uploaded];
+  const members = [...row.memberUsers, ...store.chosenMembers];
   const values: [string, CalculatedValue | undefined][] = [
     [t("RecordModel.changedValue.mine"), mine ? { state: "value", value: mine } : undefined],
     [t("RecordModel.changedValue.current"), row.fields.find(({ fieldId }) => fieldId === field.id)?.result],
@@ -43,8 +51,8 @@ export const RecordChangedValueDialog = observer(function RecordChangedValueDial
           <div key={label} className="space-y-1">
             <dt className="text-muted-foreground">{label}</dt>
 
-            <dd className="line-clamp-4 min-w-0 break-words">
-              <RecordValue wrap field={field} files={row.files} members={row.memberUsers} result={result} />
+            <dd className="max-h-40 min-w-0 overflow-y-auto break-words">
+              {wholeText(result) || <RecordValue wrap field={field} files={files} members={members} result={result} />}
             </dd>
           </div>
         ))}

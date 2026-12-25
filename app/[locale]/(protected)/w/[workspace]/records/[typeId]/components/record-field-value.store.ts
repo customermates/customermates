@@ -1,6 +1,12 @@
 import type { RootStore } from "@/core/stores/root.store";
-import type { RecordFieldView, RecordScalar, RecordScalarInput } from "@/features/records/record-model.schema";
+import type {
+  RecordFieldView,
+  RecordMember,
+  RecordScalar,
+  RecordScalarInput,
+} from "@/features/records/record-model.schema";
 import type { RecordRow } from "@/features/records/record-presentation";
+import type { KnownMember } from "./record-input-field";
 
 import equal from "fast-deep-equal/es6";
 import { action, makeObservable, observable, runInAction, toJS } from "mobx";
@@ -8,6 +14,7 @@ import { action, makeObservable, observable, runInAction, toJS } from "mobx";
 import { BaseFormStore } from "@/core/base/base-form.store";
 import { RecordFileUploadQueue } from "@/components/records/record-file-upload-queue";
 import { recordDraftValue, recordInputValue, recordWriteValue } from "@/features/records/record-input-value";
+import { sameRecordScalar } from "@/features/records/record-value-equality";
 import { recordValueIssueMessage } from "./record-value-issue-message";
 
 export type RecordFieldSaveOutcome = { saved: boolean; invalid?: string[] };
@@ -19,8 +26,9 @@ export class RecordFieldValueStore extends BaseFormStore<{ value: unknown }> {
   override readonly uploads = new RecordFileUploadQueue();
   changedValue: ChangedValue | null = null;
   asksWhichValue = false;
+  chosenMembers: RecordMember[] = [];
   private sent: { value: unknown } | null = null;
-  private knownValues: (RecordScalar | null)[];
+  private knownValues: { value: RecordScalar | null }[];
   private valueChosen: ((choice: ValueChoice) => void) | null = null;
 
   constructor(
@@ -32,7 +40,7 @@ export class RecordFieldValueStore extends BaseFormStore<{ value: unknown }> {
     private readonly rowChangedByOthers: () => RecordRow | null = () => null,
   ) {
     super(rootStore, { value: initialValue });
-    this.knownValues = [recordInputValue(initialValue, field)];
+    this.knownValues = [{ value: recordInputValue(initialValue, field) }];
     makeObservable<this, "sent" | "setSent" | "askWhichValue">(this, {
       changedValue: observable.ref,
       asksWhichValue: observable,
@@ -75,11 +83,12 @@ export class RecordFieldValueStore extends BaseFormStore<{ value: unknown }> {
           this.done();
         }
         if (choice !== "mine") return;
-        this.knownValues.push(changed.current);
+        this.knownValues.push({ value: changed.current });
       }
-      this.knownValues.push(value);
+      const own = { value };
+      this.knownValues.push(own);
       const outcome = await this.save(clear ? null : recordWriteValue(sent.value, this.field));
-      if (outcome.saved) this.knownValues = [value];
+      if (outcome.saved) this.knownValues = this.knownValues.slice(Math.max(this.knownValues.indexOf(own), 0));
       if (!outcome.saved) {
         if (outcome.invalid?.length && equal(toJS(this.form), sent)) this.showInvalid(outcome.invalid);
       } else if (this.sent === sent && this.isLoading) {
@@ -95,6 +104,9 @@ export class RecordFieldValueStore extends BaseFormStore<{ value: unknown }> {
     }
   };
   reopen = () => this.setIsLoading(false);
+  keepChosenMembers = (chosen: { data?: KnownMember }[]) => {
+    this.chosenMembers = chosen.flatMap(({ data }) => (data ? [{ ...data, avatarUrl: data.avatarUrl ?? null }] : []));
+  };
   chooseValue = (choice: ValueChoice) => {
     this.asksWhichValue = false;
     this.valueChosen?.(choice);
@@ -112,7 +124,8 @@ export class RecordFieldValueStore extends BaseFormStore<{ value: unknown }> {
     const result = row.fields.find(({ fieldId }) => fieldId === this.field.id)?.result;
     const stored = result?.state === "value" ? result.value : null;
     const current = recordInputValue(recordDraftValue(stored, this.field), this.field);
-    return [mine, ...this.knownValues].some((known) => equal(known, current)) ? null : { row, mine, current };
+    const isKnown = [{ value: mine }, ...this.knownValues].some(({ value }) => sameRecordScalar(value, current));
+    return isKnown ? null : { row, mine, current };
   }
   private setSent = (sent: { value: unknown } | null) => {
     this.sent = sent;

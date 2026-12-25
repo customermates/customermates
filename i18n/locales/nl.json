@@ -5655,7 +5655,7 @@
       "keepMine": "Mijn waarde behouden",
       "mine": "Jouw waarde",
       "takeCurrent": "Huidige waarde overnemen",
-      "title": "{field} is intussen gewijzigd"
+      "title": "Het veld “{field}” is intussen gewijzigd"
     },
     "channelsHelp": "Telefoonnummers, e-mailadressen en socialemediaprofielen die berichten aan dit record koppelen. Een telefoonnummer komt ook overeen met WhatsApp-chats vanaf hetzelfde nummer. Elk daarvan kan bij meerdere records horen.",
     "chooseOption": "Kies een van de opties van het veld.",

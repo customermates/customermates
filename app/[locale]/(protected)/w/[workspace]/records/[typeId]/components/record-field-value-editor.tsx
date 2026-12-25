@@ -79,6 +79,7 @@ export const RecordFieldValueEditor = observer(function RecordFieldValueEditor({
           members={members}
           multilineText={multilineText}
           onDatePicked={saveOnDatePick && !flush ? () => runUserAction(() => store.apply(false)) : undefined}
+          onMembersChosen={store.keepChosenMembers}
         />
 
         <div className={cn("flex items-center gap-2", flush && "border-t p-3")}>
