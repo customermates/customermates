@@ -14,6 +14,14 @@ export function isRefreshOf(page: Page, request: Request) {
 }
 
 /**
+ * Resolves once the next request that `matches` has ended. The app stops reading an answer when it has what it needs,
+ * and Chromium then calls the request failed, not finished.
+ */
+export async function requestEnd(page: Page, matches: (request: Request) => boolean) {
+  await Promise.race([page.waitForEvent("requestfinished", matches), page.waitForEvent("requestfailed", matches)]);
+}
+
+/**
  * Follows the refreshes of a page's server data (`router.refresh()` after a saved change) from the moment it is
  * called. Leaving or reloading the page while such a refresh is open makes Firefox abort the navigation, so a test
  * waits for `settledAfter` before it does. The events are taken in the order the browser sends them; no clock of the
