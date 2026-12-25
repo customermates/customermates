@@ -3263,6 +3263,7 @@
       "problems": {
         "empty": "Skoroszyt nie zawiera arkusza z wierszem nagłówka i danymi.",
         "tooLarge": "Skoroszyt jest większy niż 10 MB.",
+        "tooManyColumns": "Arkusz może zawierać maksymalnie 200 kolumn.",
         "tooManyRows": "Arkusz może zawierać maksymalnie 5000 wierszy.",
         "unreadable": "Nie udało się odczytać tego skoroszytu."
       },

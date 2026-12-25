@@ -129,6 +129,8 @@ export function useXlsxImportText() {
     switch (value) {
       case "tooLarge":
         return t("DataTransfer.xlsxImport.problems.tooLarge");
+      case "tooManyColumns":
+        return t("DataTransfer.xlsxImport.problems.tooManyColumns");
       case "tooManyRows":
         return t("DataTransfer.xlsxImport.problems.tooManyRows");
       case "empty":

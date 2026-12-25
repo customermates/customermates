@@ -3263,6 +3263,7 @@
       "problems": {
         "empty": "La cartella di lavoro non ha fogli con riga di intestazione e dati.",
         "tooLarge": "La cartella di lavoro supera i 10 MB.",
+        "tooManyColumns": "Un foglio può contenere al massimo 200 colonne.",
         "tooManyRows": "Un foglio può contenere al massimo 5000 righe.",
         "unreadable": "Impossibile leggere questa cartella di lavoro."
       },

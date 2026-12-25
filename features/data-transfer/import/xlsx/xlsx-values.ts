@@ -8,6 +8,7 @@ import {
   columnNumberLocale,
   matchOptionKey,
   parseDateTimeText,
+  parseSpreadsheetBoolean,
   parseSpreadsheetCurrency,
 } from "@/features/data-transfer/spreadsheet/spreadsheet-values";
 import { channelClass } from "@/features/records/record-identity-provider";
@@ -87,10 +88,6 @@ const PHONE_COUNTRY_CODE = /^\(?(?:\+|00)/;
 
 const PHONE_WITHOUT_PLUS = new Map([["de", /^49(?:[\s\-–.\/]*\d){9,}$/]]);
 
-const TRUE_WORDS = ["true", "yes", "y", "1", "x", "ja", "j", "oui", "si", "wahr", "vrai", "vero", "verdadero"];
-
-const FALSE_WORDS = ["false", "no", "n", "0", "nein", "non", "falsch", "faux", "falso"];
-
 function ok<T>(value: T): XlsxParsed<T> {
   return { ok: true, value };
 }
@@ -161,12 +158,9 @@ export function parseXlsxDecimal(
 }
 
 export function parseXlsxBoolean(cell: XlsxCell): boolean | null {
-  if (typeof cell === "boolean") return cell;
-  if (typeof cell === "number") return cell === 1 ? true : cell === 0 ? false : null;
-  const text = normalizeXlsxHeader(xlsxCellText(cell));
-  if (TRUE_WORDS.includes(text) || xlsxCellText(cell) === "✓") return true;
-  if (FALSE_WORDS.includes(text)) return false;
-  return null;
+  if (cell instanceof Date) return null;
+  if (typeof cell !== "string") return parseSpreadsheetBoolean(cell);
+  return parseSpreadsheetBoolean(cell) ?? parseSpreadsheetBoolean(normalizeXlsxHeader(cell));
 }
 
 function splitXlsxList(text: string, separators: RegExp = /[\n;,]/): string[] {
