@@ -390,22 +390,26 @@ test.describe("public pages on a narrow phone", () => {
     }
   });
 
-  test("open a mail with a tap on the support address, which breaks nowhere but after its @ sign", async ({
+  test("open a mail with a tap on the support address, which breaks nowhere but after its @ sign, on a tablet too", async ({
     browser,
   }, testInfo) => {
     const visitor = await anonymous(browser, testInfo);
     try {
       const { page } = visitor;
-      await page.setViewportSize({ width: 320, height: 568 });
-      for (const path of ["/contact", "/affiliate"]) {
+      for (const { path, reach, size } of [
+        { path: "/contact", reach: 21, size: { width: 320, height: 568 } },
+        { path: "/affiliate", reach: 21, size: { width: 320, height: 568 } },
+        { path: "/contact", reach: 11, size: { width: 768, height: 1024 } },
+      ]) {
+        await page.setViewportSize(size);
         await page.goto(publicPath(path));
         const address = page
           .locator(`main a[href="mailto:${SUPPORT_EMAIL}"]`, { hasText: SUPPORT_EMAIL })
           .filter({ visible: true })
           .first();
         await address.scrollIntoViewIfNeeded();
-        const shown = await address.evaluate((link) => {
-          const { left, top, width, height } = link.getBoundingClientRect();
+        const shown = await address.evaluate((link, reach) => {
+          const { left, right, top, width, height } = link.getBoundingClientRect();
           const [x, y] = [left + width / 2, top + height / 2];
           const linesOf = (part: ChildNode) => {
             const text = document.createRange();
@@ -413,11 +417,12 @@ test.describe("public pages on a narrow phone", () => {
             return text.getClientRects().length;
           };
           return {
+            fits: right <= link.parentElement!.getBoundingClientRect().right + 1,
             lines: [...link.childNodes].filter((part) => part.nodeType === Node.TEXT_NODE).map(linesOf),
-            takesTap: [-21, 0, 21].every((offset) => link.contains(document.elementFromPoint(x, y + offset))),
+            takesTap: [-reach, 0, reach].every((offset) => link.contains(document.elementFromPoint(x, y + offset))),
           };
-        });
-        expect(shown, path).toEqual({ lines: [1, 1], takesTap: true });
+        }, reach);
+        expect(shown, `${path} at ${size.width} px`).toEqual({ fits: true, lines: [1, 1], takesTap: true });
       }
       expect(visitor.errors).toEqual([]);
     } finally {
