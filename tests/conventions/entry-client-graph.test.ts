@@ -11,6 +11,7 @@ import { parseSource, readSourceText, REPO_ROOT, REPO_SCAN_TIMEOUT_MS } from "./
 // store with it, and shared code is typed against that store: a read of something only the big one has compiles and
 // fails in the browser.
 const ENTRY_STORE = join("app", "stores", "entry.store.ts");
+const SHARED_STORE = join("app", "stores", "signed-out.store.ts");
 
 const FORBIDDEN = [
   { id: join("app", "stores", "root.store.ts"), reason: "it imports every store of the signed-in app" },
@@ -69,7 +70,7 @@ function membersOfEntryStore(): Set<string> {
     if (ts.isParameterPropertyDeclaration(node, node.parent)) members.add(node.name.getText());
     ts.forEachChild(node, visit);
   };
-  visit(sourceOf(ENTRY_STORE));
+  for (const file of [SHARED_STORE, ENTRY_STORE]) visit(sourceOf(file));
   return members;
 }
 
