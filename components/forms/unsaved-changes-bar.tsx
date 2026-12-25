@@ -91,7 +91,6 @@ export const UnsavedChangesBar = observer(function UnsavedChangesBar({
   return (
     <div
       ref={containerRef}
-      aria-live="polite"
       className={cn(
         "z-20 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border bg-popover p-2 ps-3 text-popover-foreground shadow-lg",
         "animate-in fade-in-0 slide-in-from-bottom-2 motion-reduce:animate-none",
@@ -101,13 +100,14 @@ export const UnsavedChangesBar = observer(function UnsavedChangesBar({
           : "sticky bottom-[calc(0.625rem+var(--safe-bottom))]",
       )}
       data-slot="unsaved-changes-bar"
-      role="status"
     >
       {dirty ? (
         <span className={cn("flex min-w-0 items-center gap-2 text-sm font-medium", compact ? "w-full" : "flex-1")}>
           <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-primary" />
 
-          <span className="truncate">{t("Common.unsavedChanges")}</span>
+          <span aria-live="polite" className="truncate" role="status">
+            {t("Common.unsavedChanges")}
+          </span>
 
           <ShortcutKeys className="ms-1" id="save" />
         </span>

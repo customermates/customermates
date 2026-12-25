@@ -208,9 +208,7 @@ test("record drawer shows an unsaved-changes bar only while edits are pending an
 
   await input.fill(draft);
   await expect(bar).toBeVisible();
-  await expect(bar).toHaveAttribute("role", "status");
-  await expect(bar).toHaveAttribute("aria-live", "polite");
-  await expect(bar).toContainText("Unsaved changes");
+  await expect(bar.getByRole("status")).toHaveText("Unsaved changes");
   expect((await input.boundingBox())?.y).toBe(cleanTop);
   await page.screenshot({ path: testInfo.outputPath("record-drawer-unsaved-bar.png"), animations: "disabled" });
   await cancel.click();
