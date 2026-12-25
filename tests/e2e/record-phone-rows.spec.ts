@@ -95,7 +95,7 @@ test("the row's More actions trigger sits on a solid surface on keyboard focus a
   page,
   companyId,
 }) => {
-  desktopOnly("Touch shows no More actions trigger; a long press on the row opens the same menu");
+  desktopOnly("On touch the More actions trigger is always visible and has a place of its own");
   test.setTimeout(180000);
   const errors = collectPageErrors(page);
   const id = (key: string) => presetId(companyId, key);

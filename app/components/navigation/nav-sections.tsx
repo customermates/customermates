@@ -255,7 +255,14 @@ function SortableNavItem({
     />
   );
   const action = customizable && (
-    <ItemActionsTrigger align="start" modal={false} side="right" tooltip={false} trigger={<SidebarMenuAction />} />
+    <ItemActionsTrigger
+      hiddenOnTouch
+      align="start"
+      modal={false}
+      side="right"
+      tooltip={false}
+      trigger={<SidebarMenuAction />}
+    />
   );
 
   return (
@@ -422,6 +429,7 @@ function NavSection({
             </SidebarGroupLabel>
 
             <ItemActionsTrigger
+              hiddenOnTouch
               align="start"
               modal={false}
               side="right"
