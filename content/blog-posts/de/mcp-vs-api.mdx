@@ -54,7 +54,7 @@ Die [MCP-Spezifikation für Werkzeuge](https://modelcontextprotocol.io/specifica
 
 Bei Customermates liefert `discover_record_types` die zugänglichen Listen. `get_record_model` liefert Felder, Datentypen, Beziehungen und die Konfigurationsrevision. Ein sichtbarer Name wie „Aufgaben“ ersetzt keine ID. Die [REST-API von Customermates](/features/api) und die [MCP-Referenz](/docs/mcp) beschreiben die jeweiligen Verträge; was Claude damit erledigt, zeigt die Seite zum [CRM-MCP-Server](/features/claude-crm).
 
-Der lokale Test zeichnete `initialize`, `tools/list` und gezielte Werkzeugaufrufe auf. Kein Sprachmodell wählte die Werkzeuge aus. Der erste JSON-Block zeigt die aufgezeichnete Erkennungsanfrage, der zweite die SDK-Argumente zum Lesen des Arbeitsbereichsmodells:
+Der lokale Test zeichnete `initialize`, `tools/list` und gezielte Werkzeugaufrufe auf. Kein Sprachmodell wählte die Werkzeuge aus. Der erste JSON-Block zeigt die aufgezeichnete Erkennungsanfrage, der zweite die SDK-Argumente zum Lesen des Workspace-Modells:
 
 ```json
 {
@@ -75,7 +75,7 @@ Die Modellantwort enthielt Organization und Task bei Schemarevision `1`. Das pri
 
 ## Was ergab dieselbe Kundensuche über beide Zugänge?
 
-**Grenze des lokalen Tests:** Ausgeführt am 5. November 2026 von `05:32:59.558Z` bis `05:33:10.374Z`, mit einer neuen isolierten PostgreSQL-17.8-Testdatenbank und einer eigenen Anwendung auf der Loopback-Adresse. Die berechtigten Aufrufe verwendeten denselben temporären API-Schlüssel desselben fiktiven Administrators im selben Testarbeitsbereich. Ein weiterer fiktiver Benutzer mit Leserechten prüfte die Ablehnung. Es gab keine Produktivzugänge, externen Nachrichten oder Modellanbieter-Aufrufe. Der Testtransport blockierte ausgehende Verbindungen; beide Schlüssel wurden anschließend widerrufen.
+**Grenze des lokalen Tests:** Ausgeführt am 5. November 2026 von `05:32:59.558Z` bis `05:33:10.374Z`, mit einer neuen isolierten PostgreSQL-17.8-Testdatenbank und einer eigenen Anwendung auf der Loopback-Adresse. Die berechtigten Aufrufe verwendeten denselben temporären API-Schlüssel desselben fiktiven Administrators im selben Test-Workspace. Ein weiterer fiktiver Benutzer mit Leserechten prüfte die Ablehnung. Es gab keine Produktivzugänge, externen Nachrichten oder Modellanbieter-Aufrufe. Der Testtransport blockierte ausgehende Verbindungen; beide Schlüssel wurden anschließend widerrufen.
 
 Vor dem Start stimmten 3.797 Anwendungs-, Schema-, Berechtigungs-, Testdaten- und Abhängigkeitsdateien mit dem geprüften Quellstand `111f8a2e33f39975955e8f49d3f7c898fbbd3d05` überein; der Cloud-Build trug den Prüfwert `2912f7e6882ebccb`. Laufzeit: Node `24.18.0`, Next.js `16.3.2`, MCP-TypeScript-SDK `1.24.0` und `mcp-handler` `1.0.4`. Die aufgezeichnete Initialisierung schlug MCP `2025-06-18` vor; der Server akzeptierte diese Revision und meldete Customermates `1.1.0`. Das belegt diese Aushandlung, keinen Test der neuesten Spezifikation oder beliebiger Clients.
 
@@ -196,11 +196,11 @@ Der Umfang war eng: ein Kundentreffer, Seite `1` mit `pageSize: 25`, zwei neue A
 
 ## Wo greifen Berechtigungen und menschliche Freigaben?
 
-Die Anmeldung klärt die Identität. Die Anwendung entscheidet anhand ihrer Berechtigungen, welche Daten diese Person lesen oder ändern darf. Beide Zugänge arbeiten mit den Rechten des verbundenen Benutzers. Der zweite Testbenutzer hatte API-Zugriff sowie Leserechte auf Organization und Task, aber keine Berechtigung zum Ändern von Datensätzen. Seine REST-Identitätsabfrage und MCP-Kundensuche waren erfolgreich. Damit erreichte er nachweislich einen angemeldeten, lesbaren Arbeitsbereich.
+Die Anmeldung klärt die Identität. Die Anwendung entscheidet anhand ihrer Berechtigungen, welche Daten diese Person lesen oder ändern darf. Beide Zugänge arbeiten mit den Rechten des verbundenen Benutzers. Der zweite Testbenutzer hatte API-Zugriff sowie Leserechte auf Organization und Task, aber keine Berechtigung zum Ändern von Datensätzen. Seine REST-Identitätsabfrage und MCP-Kundensuche waren erfolgreich. Damit erreichte er nachweislich einen angemeldeten, lesbaren Workspace.
 
 Dieser Benutzer versuchte anschließend, den Namen der über REST erstellten Aufgabe zu ändern: einmal über REST und einmal über MCP, mit aktueller Schemarevision und Datensatzversion. REST lieferte HTTP `403`, `error.kind: authorization` und `customCode: permissionDenied`. Der MCP-Austausch lieferte HTTP `200`, aber das Werkzeugergebnis enthielt `isError: true`, `_meta.failure.kind: authorization` und denselben Fehlercode. Nach **jeder** Ablehnung las der Administrator die Aufgabe über beide Zugänge zurück. Der vollständige Datensatz, Name, Version `1` und Organisationslink waren unverändert. Das belegt diese beiden verweigerten Änderungen für diese Rolle und diese Testdaten, kein vollständiges Sicherheitsaudit.
 
-Eine Freigabe ist eine andere Kontrolle. Die Serveranweisungen von Customermates verlangen von externen MCP-Clients eine Bestätigung vor dem Senden, Löschen oder einem Zugriff außerhalb des Arbeitsbereichs. Der Client soll diese Bestätigung einholen. Der externe MCP-Server unterbricht einen berechtigten Aufruf dafür nicht selbst.
+Eine Freigabe ist eine andere Kontrolle. Die Serveranweisungen von Customermates verlangen von externen MCP-Clients eine Bestätigung vor dem Senden, Löschen oder einem Zugriff außerhalb des Workspace. Der Client soll diese Bestätigung einholen. Der externe MCP-Server unterbricht einen berechtigten Aufruf dafür nicht selbst.
 
 Hosted Mate hat eine eigene serverseitig durchgesetzte Freigabepolitik. Routinen besitzen eigene Ausführungs- und Freigaberegeln. Diese lassen sich nicht aus einer externen MCP-Verbindung ableiten. Mate in der Managed Cloud hängt außerdem vom berechtigten Tarif, verfügbaren Credits und globalen Kontrollen ab. Der [Leitfaden zu agentischem CRM](/blog/agentic-crm) erklärt die Abgrenzung.
 
