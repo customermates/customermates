@@ -435,9 +435,12 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
       this.releasePlaces();
     }
   };
-  protected async changeAccepted(result: RecordOperationResult): Promise<void> {
+  private async changeAccepted(result: RecordOperationResult): Promise<void> {
     if (result.status === "pending") this.setBoardOperation(result.operationId);
-    else await this.rootStore.recordWorkspaceStore.invalidate();
+    else await this.changeArrived();
+  }
+  protected async changeArrived(): Promise<void> {
+    await this.rootStore.recordWorkspaceStore.invalidate();
   }
   private listedRow(id: string) {
     return this.items.find((row) => row.id === id);
@@ -450,6 +453,10 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
     let version = row.version;
     while (replaced.includes(version)) version += 1;
     return version;
+  }
+  rowChangedByOthers(opened: RecordRow) {
+    const listed = this.listedRow(opened.id);
+    return listed && listed.version > this.versionAfterOwnChanges(opened) ? listed : null;
   }
   private isOutdated(row: RecordRow) {
     return row.version <= (this.replacedVersions.get(row.id)?.at(-1) ?? 0);
@@ -480,7 +487,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
   };
   boardOperationCompleted = async () => {
     this.setBoardOperation(null);
-    await this.rootStore.recordWorkspaceStore.invalidate();
+    await this.changeArrived();
   };
   boardOperationStopped = () => {
     this.setBoardOperation(null);

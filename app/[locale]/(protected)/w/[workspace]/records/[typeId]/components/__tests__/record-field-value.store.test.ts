@@ -1,5 +1,6 @@
 import type { RootStore } from "@/core/stores/root.store";
-import type { RecordFieldView } from "@/features/records/record-model.schema";
+import type { RecordFieldView, RecordScalar } from "@/features/records/record-model.schema";
+import type { RecordRow } from "@/features/records/record-presentation";
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -113,5 +114,69 @@ describe("inline record field validation", () => {
 
     expect(save.mock.calls).toEqual(saved.map((value) => [value]));
     expect(store.isLoading).toBe(false);
+  });
+});
+
+describe("inline record field and what others change in the meantime", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  function rowWith(value: RecordScalar) {
+    return { fields: [{ fieldId: field("text").id, result: { state: "value", value } }] } as unknown as RecordRow;
+  }
+
+  it("asks nothing about the own amount that the database writes in another way", async () => {
+    const save = vi.fn().mockResolvedValue({ saved: true });
+    let row: RecordRow | null = null;
+    const store = new RecordFieldValueStore(rootStore, field("currency"), undefined, save, vi.fn(), () => row);
+    store.onChange("value", "12.50");
+    await store.apply(false);
+
+    row = rowWith({ kind: "decimal", value: "12.5", currency: "EUR" });
+    store.onChange("value", "13");
+    await store.apply(false);
+
+    expect(store.asksWhichValue).toBe(false);
+    expect(save).toHaveBeenLastCalledWith({ kind: "decimal", value: "13", currency: "EUR" });
+  });
+
+  it("asks nothing about the second own value that was on its way when the first one was saved", async () => {
+    const answers: ((outcome: { saved: boolean }) => void)[] = [];
+    const save = vi.fn(() => new Promise<{ saved: boolean }>((resolve) => answers.push(resolve)));
+    let row: RecordRow | null = null;
+    const store = new RecordFieldValueStore(rootStore, field("text"), "Before", save, vi.fn(), () => row);
+    const write = (value: string) => {
+      store.reopen();
+      store.onChange("value", value);
+      return store.apply(false);
+    };
+    const first = write("First");
+    const second = write("Second");
+    answers[0]({ saved: true });
+    await first;
+
+    row = rowWith({ kind: "text", value: "Second" });
+    const third = write("Third");
+
+    expect(store.asksWhichValue).toBe(false);
+    answers.slice(1).forEach((answer) => answer({ saved: true }));
+    await Promise.all([second, third]);
+    expect(save).toHaveBeenLastCalledWith({ kind: "text", value: "Third" });
+  });
+
+  it("asks when somebody puts back the value that stood there before the own one", async () => {
+    const save = vi.fn().mockResolvedValue({ saved: true });
+    let row: RecordRow | null = null;
+    const store = new RecordFieldValueStore(rootStore, field("text"), "Before", save, vi.fn(), () => row);
+    store.onChange("value", "Mine");
+    await store.apply(false);
+
+    row = rowWith({ kind: "text", value: "Before" });
+    store.onChange("value", "Mine again");
+    const saving = store.apply(false);
+
+    expect(store.asksWhichValue).toBe(true);
+    store.chooseValue(null);
+    await saving;
+    expect(save).toHaveBeenCalledOnce();
   });
 });

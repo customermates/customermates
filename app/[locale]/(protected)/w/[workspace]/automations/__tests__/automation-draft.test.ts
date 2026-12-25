@@ -561,7 +561,7 @@ describe("opening a saved rule", () => {
     });
     const t = createTranslator({ locale: "en", messages: EN_MESSAGES });
     const sentence = (change: "any" | "cancelled" | "rescheduled") =>
-      triggerSentence({ ...opened.trigger, change }, MODEL, t as never);
+      triggerSentence({ ...opened.trigger, change }, MODEL, t as never, String);
     expect(sentence("cancelled")).toBe("When a booking is cancelled");
     expect(sentence("rescheduled")).toBe("When a booking is rescheduled");
     expect(sentence("any")).toBe("When a booking is cancelled or rescheduled");
@@ -584,7 +584,8 @@ describe("opening a saved rule", () => {
       false,
     );
     const t = createTranslator({ locale: "en", messages: EN_MESSAGES });
-    expect(triggerSentence(opened.trigger, MODEL, t as never)).toBe("Weekdays at 09:00 (Europe/Berlin)");
+    const formatTime = (date: Date) => (date.getHours() === 9 && date.getMinutes() === 0 ? "9:00 AM" : "");
+    expect(triggerSentence(opened.trigger, MODEL, t as never, formatTime)).toBe("Weekdays at 9:00 AM (Europe/Berlin)");
   });
 
   it("opens and saves an agent step with its runtime, model and runner", () => {

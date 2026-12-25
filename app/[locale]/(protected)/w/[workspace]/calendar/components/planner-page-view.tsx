@@ -53,6 +53,7 @@ import { useOverlayFocusReturn } from "@/components/ui/use-overlay-focus-return"
 import { PageState } from "@/components/page-state/page-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
+import { RecordOperationProgress } from "@/components/records/record-operation-progress";
 import { useRecordValueFormat } from "@/components/records/record-value";
 import { recordDisplayName } from "@/features/records/record-display-name";
 import { useRootStore } from "@/core/stores/root-store.provider";
@@ -61,8 +62,13 @@ import { encodeGetParams } from "@/core/utils/get-params";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { ViewMode } from "@/core/base/base-query-builder";
 import { ALL_VIEW_KEY } from "@/core/data-view/data-view-keys";
-import { browserTimeZone } from "@/core/utils/time-zone";
-import { sameTimeZone, timeZonePlace } from "@/core/utils/time-zone-names";
+import {
+  browserTimeZone,
+  currentTimeZoneName,
+  sameTimeZone,
+  timeZoneNames,
+  timeZonePlace,
+} from "@/core/utils/time-zone";
 import { getProviderIcon } from "@/ee/messaging/provider-icon";
 import { useClientReady } from "@/core/utils/use-client-ready";
 import { useIsWiderThan } from "@/hooks/use-media-query";
@@ -139,15 +145,12 @@ const PlannerPageViewContent = observer(function PlannerPageView({
   };
   const wide = useIsWiderThan("sm");
   const clientReady = useClientReady();
-  const timeZones = useMemo(
-    () => [UTC, ...Intl.supportedValuesOf("timeZone")].map((value) => ({ value, label: value.replace(/_/gu, " ") })),
-    [],
-  );
   const [settings] = useState(() => {
     const timeZone = clientReady && !options.saved ? browserTimeZone() : options.config.timeZone;
     return new PlannerSettingsStore({ ...options.config, timeZone });
   });
   const config = settings.config;
+  const timeZones = useMemo(() => timeZoneNames(config.timeZone), [config.timeZone]);
   const setConfig = settings.setConfig;
   const [anchor, setAnchor] = useState(() => zonedDate(new Date(), config.timeZone));
   const { data, refreshing, failed } = settings;
@@ -569,6 +572,19 @@ const PlannerPageViewContent = observer(function PlannerPageView({
           />
         )}
 
+        {[...stores].map(
+          ([sourceId, store]) =>
+            store.pendingBoardOperation && (
+              <div key={sourceId} className="px-3 py-2">
+                <RecordOperationProgress
+                  operationId={store.pendingBoardOperation}
+                  onCompleted={store.boardOperationCompleted}
+                  onStopped={store.boardOperationStopped}
+                />
+              </div>
+            ),
+        )}
+
         {failed && !data ? (
           <PageState
             action={
@@ -795,7 +811,7 @@ const PlannerPageViewContent = observer(function PlannerPageView({
             items={timeZones}
             label={t("Planner.timeZone")}
             renderValue={(items) => items.map((item) => item.data?.label ?? item.key).join("")}
-            value={config.timeZone}
+            value={currentTimeZoneName(config.timeZone)}
             onValueChange={(value) => {
               if (typeof value === "string" && value) setConfig((current) => ({ ...current, timeZone: value }));
             }}

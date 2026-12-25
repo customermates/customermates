@@ -2,7 +2,7 @@
 
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
-import { Copy, Loader2 } from "lucide-react";
+import { Copy } from "lucide-react";
 
 import type { AgentChatItem } from "./agent-chat.store";
 
@@ -26,6 +26,7 @@ import { agentMessageComponents, agentMessageRehypePlugins } from "./agent-messa
 import { cn } from "@/core/utils/cn";
 import { ITEM_REVEAL_CLASS, ITEM_REVEAL_GROUP_CLASS } from "@/components/ui/item-actions";
 import { lateFocus } from "@/components/ui/late-focus";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { dataViewNavigationHref } from "@/core/data-view/data-view-links";
 import { DataViewProposalSchema, type DataViewProposal } from "@/core/data-view/data-view-proposal.schema";
 import { ActionTooltip, ItemTime, TypingDots, agentComposerElement, chatUiCopy, focusAgentComposer } from "./chat-ui";
@@ -148,7 +149,7 @@ export const AgentChatItemView = observer(function AgentChatItemView({
         <p className="mt-3 text-xs text-muted-foreground">{t(`AgentChat.approval.${item.resolution}`)}</p>
       ) : item.submittedDecision ? (
         <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
-          <Loader2 aria-hidden="true" className="size-3.5 animate-spin" />
+          <ButtonSpinner className="size-3.5" />
 
           {t("AgentChat.approval.resuming")}
         </p>
@@ -163,7 +164,7 @@ export const AgentChatItemView = observer(function AgentChatItemView({
               size="sm"
               onClick={() => runUserAction(() => decideApproval(item, "approve"))}
             >
-              {item.pendingDecision === "approve" && <Loader2 aria-hidden="true" className="size-3.5 animate-spin" />}
+              {item.pendingDecision === "approve" && <ButtonSpinner className="size-3.5" />}
 
               {t("AgentChat.approval.approveOnceAction")}
             </Button>
@@ -175,7 +176,7 @@ export const AgentChatItemView = observer(function AgentChatItemView({
               variant="ghost"
               onClick={() => runUserAction(() => decideApproval(item, "reject"))}
             >
-              {item.pendingDecision === "reject" && <Loader2 aria-hidden="true" className="size-3.5 animate-spin" />}
+              {item.pendingDecision === "reject" && <ButtonSpinner className="size-3.5" />}
 
               {t("AgentChat.approval.rejectAction")}
             </Button>

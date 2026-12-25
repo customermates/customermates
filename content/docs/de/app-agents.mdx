@@ -23,7 +23,7 @@ Die Liste je Anbieter wird von Customermates gepflegt und zeigt die Modelle der 
 
 - **Anthropic:** Claude Sonnet 5.5 (der Standard), Claude Opus 5.5, Claude Haiku 5.5 und Claude Haiku 4.5.
 - **OpenAI:** GPT-6.1 Terra (der Standard), GPT-6.2 Sol und GPT-6 Luna.
-- **Google:** Gemini 2.5 Flash (der Standard), Gemini 2.5 Pro und Gemini 2.5 Flash-Lite.
+- **Google:** Gemini 3.5 Flash-Lite (der Standard), Gemini 3.8 Flash und Gemini 2.5 Flash-Lite.
 
 Ein Schritt, der ohne Modell gespeichert wird, behält von da an das Standardmodell des einzigen Anbieter-Schlüssels des Workspace. Bei mehreren Schlüsseln braucht der Schritt ein Modell, damit das Entfernen eines Schlüssels nie einen Schritt zu einem anderen Anbieter verschiebt. Wird das Modell eines Schritts oder eines Schlüssels nicht mehr angeboten, nutzt der Lauf dessen Nachfolger und vermerkt das im Protokoll. Customermates fragt nie nach einem Claude-Pro- oder Max-Login: Die Laufzeit mit eigenem Schlüssel funktioniert nur mit einem API-Schlüssel aus der Konsole des Anbieters.
 

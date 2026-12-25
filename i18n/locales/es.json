@@ -1703,6 +1703,7 @@
     "checking": "Comprobando el pago",
     "contactSupport": "Contactar con soporte",
     "description": "Lemon Squeezy está confirmando el pago de este espacio de trabajo. Esta página continuará sola en cuanto llegue.",
+    "descriptionStripe": "Stripe está confirmando el pago de este espacio de trabajo. Esta página continuará sola en cuanto llegue.",
     "overdue": "¿Todavía no ha llegado el pago?",
     "supportEmailSubject": "Pago no recibido",
     "title": "Estamos procesando el pago"
@@ -3841,6 +3842,9 @@
     "draftReview": {
       "attachments": "{count, plural, one {# archivo adjunto} other {# archivos adjuntos}}",
       "discard": "Descartar borrador",
+      "discardConfirmDescription": "El borrador para {name} se elimina definitivamente. Esta acción no se puede deshacer.",
+      "discardConfirmTitle": "¿Descartar este borrador?",
+      "discarded": "Borrador descartado",
       "doneBody": "Enviados: {sent}. Guardados para después: {kept}.",
       "doneTitle": "Todos los borradores revisados",
       "draftBadge": "Borrador",
@@ -5040,6 +5044,7 @@
     "eventMovedQuiet": "No se ha avisado a los asistentes.",
     "filterCount": "{count, plural, one {# filtro} other {# filtros}}",
     "filters": "Filtros",
+    "filtersLoadFailed": "No se pudieron cargar los filtros de esta lista.",
     "includePersonal": "Incluir eventos conectados seleccionados (puede duplicar un calendario existente).",
     "list": "Lista",
     "modes": {
@@ -5069,6 +5074,8 @@
     "readOnlyEvent": "Este evento procede de un calendario conectado. Edítalo en el calendario original.",
     "readOnlySeries": "Este evento periódico se sincronizó como serie sin sus ocurrencias individuales, por lo que solo puede cambiarse en Google Calendar u Outlook.",
     "removeSource": "Quitar fuente de fechas",
+    "revokeConfirmDescription": "Las apps de calendario que usan la dirección creada el {date} dejan de recibir actualizaciones. Para volver a suscribirse, cada una necesita una nueva URL de suscripción.",
+    "revokeConfirmTitle": "¿Revocar esta suscripción?",
     "revokeSubscription": "Revocar suscripción",
     "snapshot": "Descargar instantánea",
     "snapshotDescription": "Descarga el periodo mostrado y las fuentes activas. El archivo no se actualiza automáticamente.",
@@ -5081,6 +5088,8 @@
     "subscription": "Suscribirse a actualizaciones",
     "subscriptionCreated": "Creada el {date}",
     "subscriptionDescription": "Crea una URL privada para las fuentes y filtros activos. Incluye los últimos 30 días y los próximos 335. Tu app de calendario decide la frecuencia de actualización. Los cambios posteriores requieren una nueva URL.",
+    "subscriptionRevoked": "Suscripción revocada",
+    "subscriptionsLoadFailed": "No se pudieron cargar tus suscripciones.",
     "syncDescription": "Usa este calendario en Apple Calendar, Outlook, Google Calendar u otra app de calendario. Las actualizaciones van de Customermates a tu app; edita los registros en Customermates.",
     "timeZone": "Zona horaria",
     "title": "Calendario",
@@ -5655,6 +5664,14 @@
       "oneToOne": "Uno a uno"
     },
     "changeBlocked": "Este cambio todavía no se puede aplicar",
+    "changedValue": {
+      "current": "Valor actual",
+      "description": "El registro contiene ahora un valor distinto del que tenía cuando abriste este campo. Elige cuál conservar.",
+      "keepMine": "Conservar mi valor",
+      "mine": "Tu valor",
+      "takeCurrent": "Usar el valor actual",
+      "title": "El campo {field} ha cambiado mientras tanto"
+    },
     "channelsHelp": "Números de teléfono, direcciones de correo y perfiles sociales que asocian los mensajes con este registro. Un número de teléfono también asocia los chats de WhatsApp del mismo número. Cada dato puede vincularse con varios registros.",
     "chooseOption": "Elige una de las opciones del campo.",
     "clickAction": "Al hacer clic",
@@ -6236,6 +6253,7 @@
     },
     "relatedAny": "Coincide al menos un registro vinculado accesible",
     "relatedNone": "No coincide ningún registro vinculado accesible",
+    "schemaLoadFailed": "No se pudieron cargar las listas y los campos.",
     "search": "Buscar registros",
     "signedChart": "Los valores negativos se muestran en una lista. Elige un gráfico de barras para representarlos.",
     "source": "Registros de",
@@ -6697,6 +6715,16 @@
       "title": "Cambiar a {plan} en Lemon Squeezy",
       "where": "El plan se cambia en la página de facturación de Lemon Squeezy. Se abre con la sesión ya iniciada, sin importar con qué dirección de correo se haya pagado. Allí son tres pasos."
     },
+    "changeStripe": {
+      "billingNote": "Mejorar y Bajar muestran los pasos y abren la página de facturación de Stripe para esta suscripción, donde cambias el plan. «{billing}» abre la misma página para gestionar la tarjeta, las facturas y la cancelación. Cualquier administrador de este espacio de trabajo puede usar ambos, sin importar con qué dirección de correo se haya pagado.",
+      "charge": "Stripe aplica el cambio al instante. En un plan superior, cobra la diferencia del resto del periodo de facturación con el método de pago registrado; en un plan inferior, la descuenta de las próximas facturas. Facturación muestra el nuevo plan cuando vuelves.",
+      "open": "Abrir Stripe",
+      "stepConfirm": "Continúa, revisa el importe y confirma el cambio.",
+      "stepPlan": "Junto al plan actual, elige actualizar la suscripción.",
+      "stepSelect": "Selecciona {plan}. La cantidad se ajusta al número de miembros activos y no cambia.",
+      "title": "Cambiar a {plan} en Stripe",
+      "where": "El plan se cambia en la página de facturación de Stripe. Se abre con la sesión ya iniciada, sin importar con qué dirección de correo se haya pagado. Allí son tres pasos."
+    },
     "currentPeriodEnd": "El periodo actual termina el",
     "currentPlan": "Plan actual",
     "fieldHelp": {
@@ -6714,6 +6742,7 @@
     },
     "fileStorage": "Almacenamiento de archivos",
     "fileStorageUsage": "{used} de {limit}",
+    "manageBilling": "Gestionar facturación",
     "managedExternallyNote": "El plan Enterprise de este espacio de trabajo se abona mediante factura. Contacta con tu gestor de cuenta para hacer cambios.",
     "manageWithLemonSqueezy": "Gestionar con Lemon Squeezy",
     "picker": {
@@ -7205,6 +7234,7 @@
     "currentUser": "Tú",
     "disabled": "Desactivado",
     "enabled": "Activo",
+    "eventsLoadFailed": "No se pudieron cargar los eventos.",
     "headersDescription": "Cabeceras opcionales enviadas en cada entrega, una por línea como Nombre: valor. Úsalas para receptores que exigen su propia autenticación. Content-Type y la cabecera de firma no se pueden sobrescribir.",
     "newTitle": "Nuevo webhook",
     "ownerHelp": "Cada webhook tiene un propietario, al principio el miembro que lo creó. Cada entrega sigue el acceso actual del propietario, y el webhook se pausa cuando el propietario deja el espacio de trabajo o pierde el acceso.",

@@ -94,6 +94,7 @@ const press = (target: Locator) => (onPhone() ? target.tap() : target.click());
 const conversation = (page: Page) => page.getByRole("region", { name: "Conversation", exact: true });
 const replyButton = (page: Page) => page.locator("#inbox-reply-expand");
 const sendButton = (page: Page) => page.locator("#inbox-reply-send");
+/** The words are a notice when a record sends; an open conversation only says them to a screen reader. */
 const messageSent = (page: Page) => page.getByText("Message sent.", { exact: true });
 const retryButton = (page: Page) => page.getByRole("button", { name: "Try again", exact: true });
 
@@ -157,6 +158,8 @@ test("takes one chat message after the other in a field that stays open", async 
 
   await expect.poll(() => acceptedTexts(account)).toEqual(texts);
   for (const text of texts) await expect(conversation(page).getByText(text, { exact: true })).toBeVisible();
+  await expect(messageSent(page)).toBeVisible();
+  await expect(page.locator("[data-sonner-toast]")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
@@ -226,9 +229,10 @@ test("keeps the keyboard of a phone open while a chat message is on its way", as
 
   await page.keyboard.type("From the phone");
   await send(page);
-  await expect(page.getByText("Sending message", { exact: true })).toBeVisible();
+  await expect(conversation(page).getByText("Sending message", { exact: true })).toBeVisible();
   await expect(field).toHaveValue("");
   release();
+  await expect(conversation(page).getByText("Sending message", { exact: true })).toHaveCount(0);
   await expect(messageSent(page)).toBeVisible();
 
   expect(

@@ -8,6 +8,8 @@ import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 
 
 const harness = vi.hoisted(() => ({
   browserTimeZone: vi.fn(),
+  calculated: vi.fn(),
+  calculating: null as string | null,
   read: vi.fn(),
   rootStore: { appMode: "cloud", recordWorkspaceStore: { subscribe: () => () => undefined } },
 }));
@@ -22,7 +24,11 @@ vi.mock(import("@/core/utils/time-zone"), async (importOriginal) => ({
 }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => harness.rootStore }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({ useHydratedIntlStore: () => ({ formattingLocale: "en" }) }));
-vi.mock("@/core/errors/report-application-error", () => ({ reportApplicationError: vi.fn(), runUserAction: vi.fn() }));
+vi.mock("@/core/errors/report-application-error", () => ({
+  captureApplicationError: vi.fn(),
+  reportApplicationError: vi.fn(),
+  runUserAction: vi.fn(),
+}));
 vi.mock("@/app/components/topbar-actions-context", () => ({ useSetTopBarActions: () => undefined }));
 vi.mock("@/i18n/navigation", () => ({ IntlLink: () => null }));
 vi.mock("@/components/channels/connect-channel-menu", () => ({ ConnectChannelButton: () => null }));
@@ -41,7 +47,18 @@ vi.mock("../../../records/[typeId]/components/record-calendar-view", () => ({
   RecordCalendarView: ({ headingId }: { headingId?: string }) =>
     createElement("section", { "aria-labelledby": headingId, "data-calendar": "" }),
 }));
-vi.mock("../../../records/[typeId]/components/record-exploration.store", () => ({ RecordExplorationStore: vi.fn() }));
+vi.mock("../../../records/[typeId]/components/record-exploration.store", () => ({
+  RecordExplorationStore: class {
+    pendingBoardOperation = harness.calculating;
+    boardOperationCompleted = harness.calculated;
+    boardOperationStopped = () => undefined;
+    setCalendarTimeZone = () => undefined;
+  },
+}));
+vi.mock("@/components/records/record-operation-progress", () => ({
+  RecordOperationProgress: ({ operationId, onCompleted }: { operationId: string; onCompleted: () => void }) =>
+    createElement("button", { "data-operation": String(operationId), type: "button", onClick: onCompleted }),
+}));
 vi.mock("../booking/booking-panel", () => ({ BookingPanel: () => null }));
 vi.mock("../planner-event-modal", () => ({ PlannerEventModal: () => null }));
 vi.mock("../planner-move-dialog", () => ({ PlannerMoveDialog: () => null }));
@@ -173,5 +190,25 @@ describe("PlannerPageView", () => {
     const heading = document.getElementById(calendar.getAttribute("aria-labelledby") ?? "");
     expect(heading?.tagName).toBe("H2");
     expect(heading?.textContent).toBe("January 2027");
+  });
+
+  it.each([
+    ["follows the calculation that a moved entry has started", "operation-1"],
+    ["shows no calculation when none is running", null],
+  ])("%s", async (_title, calculating) => {
+    harness.calculating = calculating;
+    harness.calculated.mockReset();
+    const source = { id: "source-1", typeId: "type-1", calendar: { startFieldId: "field-1" } };
+    const presentation = { model: { types: [], fields: [] }, result: { items: [], calendarRange: null } };
+    harness.read.mockResolvedValue({
+      ok: true,
+      data: { sources: [{ status: "ready", source, presentation }], events: [], personalTruncated: false },
+    });
+    await openedMonth("Europe/Berlin");
+
+    const progress = host.querySelector<HTMLElement>("[data-operation]");
+    expect(progress?.dataset.operation).toBe(calculating ?? undefined);
+    act(() => progress?.click());
+    expect(harness.calculated).toHaveBeenCalledTimes(calculating ? 1 : 0);
   });
 });

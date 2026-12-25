@@ -11,9 +11,9 @@ import { ExternalLink, Send, X } from "lucide-react";
 import { AppChip } from "@/components/chip/app-chip";
 import { ContactValue, type ContactClickAction } from "@/components/records/contact-value";
 import { FormControlRow } from "@/components/forms/form-control-row";
-import { isTypingTarget } from "@/components/keyboard/key-matching";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
+import { writesElsewhere } from "@/components/ui/late-focus";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   byChannelGroup,
@@ -50,11 +50,6 @@ type Props = {
     inboxHref?: string;
   };
 };
-
-function writesElsewhere() {
-  const active = document.activeElement;
-  return isTypingTarget(active) && !active?.closest('[data-state="closed"]');
-}
 
 export const RecordChannels = observer(
   ({ label, action, emptyHint, headingEndAddon, controlStartAddon, hideHeading = false, recordChannels }: Props) => {
@@ -173,7 +168,7 @@ export const RecordChannels = observer(
         )}
 
         <FormControlRow startAddon={controlStartAddon}>
-          {identifiers.length === 0 && !canEditChannels && (
+          {identifiers.length === 0 && !recordChannels.addControl && (
             <p className="text-muted-foreground text-xs italic">{emptyHint ?? t("EntityChannels.emptyHint")}</p>
           )}
 
@@ -302,7 +297,7 @@ export const RecordChannels = observer(
               );
             })}
 
-            {canEditChannels && recordChannels.addControl}
+            {recordChannels.addControl}
           </div>
         </FormControlRow>
       </div>

@@ -259,10 +259,10 @@ describe("page-state ownership", () => {
 
     // An unknown or disabled form, shared link or booking token answers 404, so no loader may sit above those pages.
     for (const page of [
-      "app/[locale]/(public)/f/[token]/page.tsx",
+      "app/[locale]/(visitor)/f/[token]/page.tsx",
       "app/[locale]/(public)/p/[token]/page.tsx",
-      "app/[locale]/(public)/book/[token]/page.tsx",
-      "app/[locale]/(public)/book/manage/[token]/page.tsx",
+      "app/[locale]/(visitor)/book/[token]/page.tsx",
+      "app/[locale]/(visitor)/book/manage/[token]/page.tsx",
     ]) {
       expect(read(page), page).toMatch(/\bnotFound\(\)/);
       let segment = dirname(page);

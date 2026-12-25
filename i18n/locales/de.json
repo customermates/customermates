@@ -1703,6 +1703,7 @@
     "checking": "Zahlung wird geprüft",
     "contactSupport": "Support kontaktieren",
     "description": "Lemon Squeezy bestätigt gerade die Zahlung für diesen Workspace. Die Seite geht von selbst weiter, sobald die Zahlung bestätigt ist.",
+    "descriptionStripe": "Stripe bestätigt gerade die Zahlung für diesen Workspace. Die Seite geht von selbst weiter, sobald die Zahlung bestätigt ist.",
     "overdue": "Zahlung noch nicht angekommen?",
     "supportEmailSubject": "Zahlung nicht angekommen",
     "title": "Zahlung wird verarbeitet"
@@ -3841,6 +3842,9 @@
     "draftReview": {
       "attachments": "{count, plural, one {# Anhang} other {# Anhänge}}",
       "discard": "Entwurf verwerfen",
+      "discardConfirmDescription": "Der Entwurf für {name} wird endgültig gelöscht. Das lässt sich nicht rückgängig machen.",
+      "discardConfirmTitle": "Diesen Entwurf verwerfen?",
+      "discarded": "Entwurf verworfen",
       "doneBody": "Gesendet: {sent}. Für später behalten: {kept}.",
       "doneTitle": "Alle Entwürfe geprüft",
       "draftBadge": "Entwurf",
@@ -5040,6 +5044,7 @@
     "eventMovedQuiet": "Die Teilnehmer wurden nicht benachrichtigt.",
     "filterCount": "{count, plural, one {# Filter} other {# Filter}}",
     "filters": "Filter",
+    "filtersLoadFailed": "Die Filter dieser Liste konnten nicht geladen werden.",
     "includePersonal": "Auch ausgewählte verbundene Termine aufnehmen (kann vorhandene Termine verdoppeln).",
     "list": "Liste",
     "modes": {
@@ -5069,6 +5074,8 @@
     "readOnlyEvent": "Dieser Termin stammt aus einem verbundenen Kalender. Bearbeite ihn im ursprünglichen Kalender.",
     "readOnlySeries": "Diese Terminserie wurde ohne ihre einzelnen Termine synchronisiert. Du kannst sie deshalb nur in Google Kalender oder Outlook ändern.",
     "removeSource": "Datumsquelle entfernen",
+    "revokeConfirmDescription": "Kalender-Apps, die die am {date} erstellte Adresse verwenden, erhalten keine Aktualisierungen mehr. Um erneut zu abonnieren, braucht jede von ihnen eine neue Abonnement-URL.",
+    "revokeConfirmTitle": "Dieses Abonnement widerrufen?",
     "revokeSubscription": "Abonnement widerrufen",
     "snapshot": "Momentaufnahme herunterladen",
     "snapshotDescription": "Lade den angezeigten Zeitraum mit den eingeschalteten Quellen herunter. Die Datei wird nicht automatisch aktualisiert.",
@@ -5081,6 +5088,8 @@
     "subscription": "Aktualisierungen abonnieren",
     "subscriptionCreated": "Erstellt am {date}",
     "subscriptionDescription": "Erstelle eine private URL für die Filter und die eingeschalteten Quellen. Sie umfasst die letzten 30 und nächsten 335 Tage. Deine Kalender-App bestimmt, wie oft sie aktualisiert wird. Bei späteren Änderungen am Kalender ist eine neue Abonnement-URL nötig.",
+    "subscriptionRevoked": "Abonnement widerrufen",
+    "subscriptionsLoadFailed": "Deine Abonnements konnten nicht geladen werden.",
     "syncDescription": "Verwende diesen Kalender in Apple Kalender, Outlook, Google Kalender oder einer anderen Kalender-App. Änderungen werden von Customermates zur App übertragen. Bearbeite Datensätze in Customermates.",
     "timeZone": "Zeitzone",
     "title": "Kalender",
@@ -5655,6 +5664,14 @@
       "oneToOne": "Eins zu eins"
     },
     "changeBlocked": "Diese Änderung kann noch nicht übernommen werden",
+    "changedValue": {
+      "current": "Aktueller Wert",
+      "description": "Im Datensatz steht jetzt ein anderer Wert als beim Öffnen dieses Feldes. Wähle, welcher bleiben soll.",
+      "keepMine": "Meinen Wert behalten",
+      "mine": "Dein Wert",
+      "takeCurrent": "Aktuellen Wert übernehmen",
+      "title": "Das Feld „{field}“ wurde zwischenzeitlich geändert"
+    },
     "channelsHelp": "Telefonnummern, E-Mail-Adressen und Social-Media-Profile, über die Nachrichten diesem Datensatz zugeordnet werden. Eine Telefonnummer ordnet auch WhatsApp-Chats derselben Nummer zu. Jede Angabe kann zu mehreren Datensätzen gehören.",
     "chooseOption": "Wähle eine der Optionen des Felds.",
     "clickAction": "Beim Klicken",
@@ -6236,6 +6253,7 @@
     },
     "relatedAny": "Mindestens ein zugänglicher verknüpfter Datensatz trifft zu",
     "relatedNone": "Kein zugänglicher verknüpfter Datensatz trifft zu",
+    "schemaLoadFailed": "Die Listen und Felder konnten nicht geladen werden.",
     "search": "Datensätze suchen",
     "signedChart": "Negative Werte werden als Liste angezeigt. Wähle ein Balkendiagramm zur Darstellung.",
     "source": "Datensätze aus",
@@ -6697,6 +6715,16 @@
       "title": "In Lemon Squeezy zu {plan} wechseln",
       "where": "Den Tarif wechselst du auf der Abrechnungsseite von Lemon Squeezy. Sie öffnet sich angemeldet, egal mit welcher E-Mail-Adresse bezahlt wurde. Dort sind es drei Schritte."
     },
+    "changeStripe": {
+      "billingNote": "Upgrade und Downgrade zeigen die Schritte und öffnen die Abrechnungsseite von Stripe für dieses Abo, auf der du den Tarif wechselst. „{billing}“ öffnet dieselbe Seite für Karte, Rechnungen und Kündigung. Jeder Admin dieses Workspace kann beides nutzen, egal mit welcher E-Mail-Adresse bezahlt wurde.",
+      "charge": "Stripe wendet den Wechsel sofort an. Bei einem höheren Tarif wird die Differenz für den Rest des Abrechnungszeitraums über die hinterlegte Zahlungsmethode berechnet, bei einem niedrigeren mit den nächsten Rechnungen verrechnet. Wenn du zurückkommst, zeigt Abrechnung den neuen Tarif.",
+      "open": "Stripe öffnen",
+      "stepConfirm": "Fahre fort, prüfe den Betrag und bestätige den Wechsel.",
+      "stepPlan": "Wähle beim aktuellen Tarif, dass du das Abo aktualisieren möchtest.",
+      "stepSelect": "Wähle {plan}. Die Anzahl richtet sich nach den aktiven Mitgliedern und bleibt unverändert.",
+      "title": "In Stripe zu {plan} wechseln",
+      "where": "Den Tarif wechselst du auf der Abrechnungsseite von Stripe. Sie öffnet sich angemeldet, egal mit welcher E-Mail-Adresse bezahlt wurde. Dort sind es drei Schritte."
+    },
     "currentPeriodEnd": "Ende des aktuellen Abrechnungszeitraums",
     "currentPlan": "Aktueller Tarif",
     "fieldHelp": {
@@ -6714,6 +6742,7 @@
     },
     "fileStorage": "Dateispeicher",
     "fileStorageUsage": "{used} von {limit}",
+    "manageBilling": "Abrechnung verwalten",
     "managedExternallyNote": "Dieser Workspace nutzt einen Enterprise-Tarif mit Rechnungsstellung. Wende dich an deinen Ansprechpartner, um Änderungen vorzunehmen.",
     "manageWithLemonSqueezy": "Verwalten mit Lemon Squeezy",
     "picker": {
@@ -7205,6 +7234,7 @@
     "currentUser": "Du",
     "disabled": "Ausgeschaltet",
     "enabled": "Aktiv",
+    "eventsLoadFailed": "Die Ereignisse konnten nicht geladen werden.",
     "headersDescription": "Optionale Header, die bei jeder Zustellung mitgesendet werden, einer pro Zeile als Name: Wert. Nutze sie für Empfänger, die eine eigene Authentifizierung verlangen. Content-Type und der Signatur-Header lassen sich nicht überschreiben.",
     "newTitle": "Neuer Webhook",
     "ownerHelp": "Jeder Webhook hat einen Eigentümer, zunächst das Mitglied, das ihn erstellt hat. Jede Zustellung folgt dem aktuellen Zugriff des Eigentümers, und der Webhook pausiert, wenn der Eigentümer den Workspace verlässt oder den Zugriff verliert.",

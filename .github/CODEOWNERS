@@ -15,4 +15,5 @@
 /core/commercial/ @benjiwagner
 /features/billing-usage/ @benjiwagner
 /app/api/webhooks/lemonsqueezy/ @benjiwagner
+/app/api/webhooks/stripe/ @benjiwagner
 /app/**/settings/**/billing/ @benjiwagner

@@ -7,10 +7,11 @@ import type { RecordMeasure } from "./record-measure.schema";
 import type { RecordAccessMap } from "./record-query.schema";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { compileRecordQuery, fieldReadPredicate } from "./record-query";
-import { RecordQuerySchema } from "./record-query.schema";
+import { compileRecordQueryBase } from "./record-query-base";
+import { RecordQueryBaseSchema } from "./record-query-base.schema";
 import { recordPathJoins } from "./record-path-query";
 import { hasRecordMeasureGroupFilter } from "./record-measure.schema";
+import { fieldReadPredicate } from "./record-read-predicate";
 import type { RecordContributionGroup } from "./record-contribution.schema";
 
 export type MeasureRow = {
@@ -45,7 +46,7 @@ function scalarJson(field: RecordField, value: Prisma.Sql): Prisma.Sql {
 }
 
 function eligibleRecords(companyId: string, measure: RecordMeasure, model: RecordModel, access: RecordAccessMap) {
-  return compileRecordQuery(companyId, RecordQuerySchema.parse(measure.source), model, access).matching;
+  return compileRecordQueryBase(companyId, RecordQueryBaseSchema.parse(measure.source), model, access).matching;
 }
 
 function measureParts(companyId: string, measure: RecordMeasure, model: RecordModel, access: RecordAccessMap) {
@@ -97,7 +98,7 @@ function measureParts(companyId: string, measure: RecordMeasure, model: RecordMo
   const groupByRecord = measure.groupBy?.fieldId === null;
   const groupFilter = measure.groupBy?.filter;
   const groupSelection = hasRecordMeasureGroupFilter(measure)
-    ? Prisma.sql`${group}.id IN (${compileRecordQuery(companyId, RecordQuerySchema.parse({ ...groupFilter, typeId, locale: measure.source.locale }), model, access).matching})`
+    ? Prisma.sql`${group}.id IN (${compileRecordQueryBase(companyId, RecordQueryBaseSchema.parse({ ...groupFilter, typeId, locale: measure.source.locale }), model, access).matching})`
     : Prisma.sql`TRUE`;
   const groupReadable = groupField
     ? Prisma.sql`(${pathReadable} AND ${fieldReadPredicate(companyId, groupField, model, access, group)})`

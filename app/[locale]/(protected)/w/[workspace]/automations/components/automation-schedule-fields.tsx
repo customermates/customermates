@@ -3,10 +3,12 @@
 import type { RoutineSchedulePreset } from "@/ee/routines/routine-schedule-preset";
 import type { AutomationDraft } from "./automation-draft";
 
+import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { Input } from "@/components/ui/input";
+import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import {
   ROUTINE_SCHEDULE_PRESETS,
   ROUTINE_WEEKDAY_KEYS,
@@ -31,12 +33,13 @@ const MINUTES = Array.from({ length: 12 }, (_, step) => ({
 }));
 const DAYS_OF_MONTH = Array.from({ length: 28 }, (_, index) => ({ id: String(index + 1), label: String(index + 1) }));
 
-function clockTime(date: Date): string {
-  return `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
-}
-
-export function AutomationScheduleFields({ trigger, errorId, onChange }: Props) {
+export const AutomationScheduleFields = observer(function AutomationScheduleFields({
+  trigger,
+  errorId,
+  onChange,
+}: Props) {
   const t = useTranslations();
+  const intlStore = useHydratedIntlStore();
   const choose = t("AutomationRules.builder.choose");
   const schedule = scheduleFromCron(trigger.cronExpression);
   const [custom, setCustom] = useState(schedule.preset === "custom");
@@ -142,10 +145,10 @@ export function AutomationScheduleFields({ trigger, errorId, onChange }: Props) 
 
       <p className="text-xs text-muted-foreground">
         {t("AutomationRules.builder.scheduleSummary", {
-          schedule: describeRoutineSchedule(trigger.cronExpression, t, clockTime),
+          schedule: describeRoutineSchedule(trigger.cronExpression, t, (date) => intlStore.formatTime(date)),
           timezone: trigger.timezone || "UTC",
         })}
       </p>
     </div>
   );
-}
+});

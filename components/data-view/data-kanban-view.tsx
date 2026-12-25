@@ -43,6 +43,7 @@ import {
   ItemActionsTrigger,
 } from "@/components/ui/item-actions";
 import { Card, CardContent } from "@/components/ui/card";
+import { lateFocus } from "@/components/ui/late-focus";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { ChipColor } from "@/constants/chip-colors";
 import { NO_VALUE_GROUP_KEY } from "@/core/base/grouping/grouping.schema";
@@ -50,6 +51,7 @@ import { NO_VALUE_GROUP_KEY } from "@/core/base/grouping/grouping.schema";
 import { useNavigateToHref } from "@/components/shared/use-navigate-to-href";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
+import { useClickAfterDrag } from "@/hooks/use-click-after-drag";
 import { isInteractiveClick } from "./is-interactive-click";
 import type { RecordGroupSummaryResult } from "@/features/records/record-grouping.schema";
 import { BoardGroupingPrompt } from "./board-grouping-prompt";
@@ -84,6 +86,7 @@ type Props<E extends HasCustomFieldValues> = {
   className?: string;
 };
 
+const CLICK_AFTER_DROP_MS = 400;
 const KANBAN_KEYBOARD_CODES = { start: ["Space"], cancel: ["Escape"], end: ["Space", "Enter"] };
 
 function patchCustomFieldValue<E extends HasCustomFieldValues>(item: E, columnId: string, value: unknown): E {
@@ -163,7 +166,7 @@ function KanbanCard({
           else if (href && !(e.metaKey || e.ctrlKey || e.shiftKey)) navigateToHref(href);
         }}
         onClickCapture={(event) => {
-          if (!dropsClick()) return;
+          if (!dropsClick() || !event.currentTarget.contains(event.target as Node)) return;
           event.preventDefault();
           event.stopPropagation();
         }}
@@ -525,7 +528,7 @@ export const DataKanbanView = observer(function DataKanbanView<E extends HasCust
   const manualOrder = store.manualOrderActive;
   const [drag, setDrag] = useState<{ itemId: string; fromGroupKey: string; height: number } | null>(null);
   const [target, setTarget] = useState<DropTarget | null>(null);
-  const dropClickUntil = useRef(0);
+  const clicks = useClickAfterDrag(CLICK_AFTER_DROP_MS);
 
   const mouseSensor = useSensor(MouseSensor, {
     activationConstraint: { distance: 4 },
@@ -588,8 +591,9 @@ export const DataKanbanView = observer(function DataKanbanView<E extends HasCust
   }
 
   async function handleDragEnd(event: DragEndEvent) {
+    const moveFocus = event.activatorEvent instanceof KeyboardEvent ? lateFocus() : null;
     const resolved = event.active ? resolveTarget(event.active, event.over) : null;
-    dropClickUntil.current = Date.now() + 400;
+    clicks.dropped(String(event.active.id));
     setDrag(null);
     setTarget(null);
     if (!supportsDragWriteBack || !writeBackColumnId || !resolved) return;
@@ -616,14 +620,10 @@ export const DataKanbanView = observer(function DataKanbanView<E extends HasCust
       value: nextValue,
       ...(manualOrder ? { afterId: ids[beforeIndex - 1] ?? null, beforeId: resolved.beforeId } : {}),
     });
-    if (event.activatorEvent instanceof KeyboardEvent) {
-      requestAnimationFrame(() => {
-        const focused = document.activeElement;
-        if (focused && focused !== document.body && focused.getAttribute("data-item-id") !== itemId) return;
-        const card = boardRef.current?.querySelector<HTMLElement>(`[data-item-id="${CSS.escape(itemId)}"]`);
-        (card ?? boardRef.current)?.focus({ preventScroll: true });
-      });
-    }
+    moveFocus?.(
+      () => boardRef.current?.querySelector<HTMLElement>(`[data-item-id="${CSS.escape(itemId)}"]`) ?? boardRef.current,
+      { preventScroll: true },
+    );
   }
 
   const placement =
@@ -670,8 +670,8 @@ export const DataKanbanView = observer(function DataKanbanView<E extends HasCust
       collisionDetection={kanbanCollisionDetection}
       id={dndContextId}
       sensors={sensors}
-      onDragCancel={() => {
-        dropClickUntil.current = Date.now() + 400;
+      onDragCancel={(event) => {
+        if (!(event.activatorEvent instanceof KeyboardEvent)) clicks.cancelled(String(event.active.id));
         setDrag(null);
         setTarget(null);
       }}
@@ -756,7 +756,7 @@ export const DataKanbanView = observer(function DataKanbanView<E extends HasCust
                         dragState={drag?.itemId !== itemId ? "idle" : movedPlacement ? "moved" : "origin"}
                         draggable={supportsDragWriteBack && store.canMoveItemBetweenGroups?.(item) !== false}
                         dropTarget={supportsDragWriteBack && manualOrder && group.writable !== false}
-                        dropsClick={() => Date.now() < dropClickUntil.current}
+                        dropsClick={() => clicks.endsDrag(itemId)}
                         groupKey={group.key}
                         href={cardHref?.(item)}
                         itemId={itemId}

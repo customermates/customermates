@@ -129,13 +129,6 @@ describe("persistViewState rejection handling", () => {
 });
 
 describe("reporting for handled application errors", () => {
-  const setHostname = (hostname: string) => {
-    Object.defineProperty(window, "location", {
-      configurable: true,
-      value: { ...window.location, hostname },
-    });
-  };
-
   beforeEach(() => {
     captureException.mockClear();
     vi.stubEnv("NEXT_PUBLIC_ERROR_REPORTING_PROVIDER", "vercel");
@@ -143,11 +136,12 @@ describe("reporting for handled application errors", () => {
 
   afterEach(() => {
     vi.unstubAllEnvs();
+    delete document.documentElement.dataset.appMode;
   });
 
   it("reports an unexpected failure, because catching it hides it from the global handler", async () => {
     const { reportApplicationError } = await import("@/core/errors/report-application-error");
-    setHostname("app.customermates.com");
+    document.documentElement.dataset.appMode = "cloud";
 
     const boom = new Error("network down");
     reportApplicationError(boom);
@@ -155,9 +149,9 @@ describe("reporting for handled application errors", () => {
     await vi.waitFor(() => expect(captureException).toHaveBeenCalledExactlyOnceWith(boom));
   });
 
-  it("stays silent on the demo host, where the rejection is the expected demo guard", async () => {
+  it("stays silent in the demo, where the rejection is the expected demo guard", async () => {
     const { reportApplicationError } = await import("@/core/errors/report-application-error");
-    setHostname("demo.customermates.com");
+    document.documentElement.dataset.appMode = "demo";
 
     reportApplicationError(new Error("Saving is not available in demo mode."));
 

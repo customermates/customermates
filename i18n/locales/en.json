@@ -1703,6 +1703,7 @@
     "checking": "Checking the payment",
     "contactSupport": "Contact support",
     "description": "Lemon Squeezy is confirming the payment for this workspace. This page moves on by itself as soon as it arrives.",
+    "descriptionStripe": "Stripe is confirming the payment for this workspace. This page moves on by itself as soon as it arrives.",
     "overdue": "Payment not received yet?",
     "supportEmailSubject": "Payment not received",
     "title": "Payment is being processed"
@@ -3841,6 +3842,9 @@
     "draftReview": {
       "attachments": "{count, plural, one {# attachment} other {# attachments}}",
       "discard": "Discard draft",
+      "discardConfirmDescription": "The draft for {name} is deleted for good. This cannot be undone.",
+      "discardConfirmTitle": "Discard this draft?",
+      "discarded": "Draft discarded",
       "doneBody": "Sent: {sent}. Kept for later: {kept}.",
       "doneTitle": "All drafts reviewed",
       "draftBadge": "Draft",
@@ -5040,6 +5044,7 @@
     "eventMovedQuiet": "The attendees were not notified.",
     "filterCount": "{count, plural, one {# filter} other {# filters}}",
     "filters": "Filters",
+    "filtersLoadFailed": "The filters of this list could not be loaded.",
     "includePersonal": "Also include selected connected events (may duplicate an existing calendar).",
     "list": "List",
     "modes": {
@@ -5069,6 +5074,8 @@
     "readOnlyEvent": "This event comes from a connected calendar. Edit it in the original calendar.",
     "readOnlySeries": "This repeating event was synced as a series without its single occurrences, so it can only be changed in Google Calendar or Outlook.",
     "removeSource": "Remove date source",
+    "revokeConfirmDescription": "Calendar apps that use the address created {date} stop getting updates. To subscribe again, each of them needs a new subscription URL.",
+    "revokeConfirmTitle": "Revoke this subscription?",
     "revokeSubscription": "Revoke subscription",
     "snapshot": "Download a snapshot",
     "snapshotDescription": "Download the currently displayed period and the sources that are switched on. This file does not update automatically.",
@@ -5081,6 +5088,8 @@
     "subscription": "Subscribe to updates",
     "subscriptionCreated": "Created {date}",
     "subscriptionDescription": "Create a private URL for the filters and the sources that are switched on. It covers the past 30 days and next 335 days. Your calendar app decides how often it refreshes. Later changes to this calendar need a new subscription URL.",
+    "subscriptionRevoked": "Subscription revoked",
+    "subscriptionsLoadFailed": "Your subscriptions could not be loaded.",
     "syncDescription": "Use this calendar in Apple Calendar, Outlook, Google Calendar or another calendar app. Updates go from Customermates to your app; edit records in Customermates.",
     "timeZone": "Time zone",
     "title": "Calendar",
@@ -5655,6 +5664,14 @@
       "oneToOne": "One to one"
     },
     "changeBlocked": "This change can't be applied yet",
+    "changedValue": {
+      "current": "Current value",
+      "description": "The record holds a different value now than when you opened this field. Choose which one to keep.",
+      "keepMine": "Keep my value",
+      "mine": "Your value",
+      "takeCurrent": "Take the current value",
+      "title": "{field} changed in the meantime"
+    },
     "channelsHelp": "Phone numbers, email addresses and social profiles that match messages to this record. A phone number also matches WhatsApp chats from the same number. Each of them can belong to several records.",
     "chooseOption": "Choose one of the field's options.",
     "clickAction": "On click",
@@ -6236,6 +6253,7 @@
     },
     "relatedAny": "At least one accessible linked record matches",
     "relatedNone": "No accessible linked records match",
+    "schemaLoadFailed": "The lists and fields could not be loaded.",
     "search": "Search records",
     "signedChart": "Negative values are shown as a list. Choose a bar chart to plot them.",
     "source": "Records from",
@@ -6697,6 +6715,16 @@
       "title": "Change to {plan} in Lemon Squeezy",
       "where": "The plan is changed on Lemon Squeezy's billing page. It opens signed in, whichever email address paid. It takes three steps there."
     },
+    "changeStripe": {
+      "billingNote": "Upgrade and Downgrade show the steps and open Stripe's billing page for this subscription, where you change the plan. {billing} opens the same page for the card, invoices and cancelling. Every admin of this workspace can use both, whichever email address paid.",
+      "charge": "Stripe applies the change right away. For a higher plan it charges the difference for the rest of the billing period to the payment method on file; for a lower plan it credits the difference to the next invoices. Billing shows the new plan when you come back.",
+      "open": "Open Stripe",
+      "stepConfirm": "Continue, check the amount and confirm the change.",
+      "stepPlan": "Next to the current plan, choose to update the subscription.",
+      "stepSelect": "Select {plan}. The quantity follows the number of active members and stays as it is.",
+      "title": "Change to {plan} in Stripe",
+      "where": "The plan is changed on Stripe's billing page. It opens signed in, whichever email address paid. It takes three steps there."
+    },
     "currentPeriodEnd": "Current period ends",
     "currentPlan": "Current plan",
     "fieldHelp": {
@@ -6714,6 +6742,7 @@
     },
     "fileStorage": "File storage",
     "fileStorageUsage": "{used} of {limit}",
+    "manageBilling": "Manage billing",
     "managedExternallyNote": "This workspace is on an Enterprise plan billed by invoice. Contact your account manager to make changes.",
     "manageWithLemonSqueezy": "Manage with Lemon Squeezy",
     "picker": {
@@ -7205,6 +7234,7 @@
     "currentUser": "You",
     "disabled": "Switched off",
     "enabled": "Active",
+    "eventsLoadFailed": "The events could not be loaded.",
     "headersDescription": "Optional headers sent with every delivery, one per line as Name: value. Use them for receivers that require their own authentication. Content-Type and the signature header cannot be overridden.",
     "newTitle": "New webhook",
     "ownerHelp": "Every webhook has an owner, at first the member who created it. Every delivery follows the owner’s current access, and the webhook pauses when the owner leaves the workspace or loses access.",

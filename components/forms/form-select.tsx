@@ -16,7 +16,7 @@ import { cn } from "@/core/utils/cn";
 import { fieldDescribedBy } from "./field-ids";
 import { useAppForm } from "./form-context";
 import { FormFieldNotes } from "./form-field-notes";
-import { useFormFieldErrors, useResolvedFieldLabel } from "./use-form-field";
+import { useChoiceFieldLock, useFormFieldErrors, useResolvedFieldLabel } from "./use-form-field";
 import { SelectionOptionsSkeleton, SelectionValueSkeleton } from "./selection-loading";
 
 type FormSelectItem = {
@@ -82,10 +82,8 @@ export const FormSelect = observer(
     const value = raw == null ? "" : String(raw);
     const { hasError, message } = useFormFieldErrors(id);
     const selectedItem = items?.find((it) => it.value === value);
-    const isDisabled = Boolean(disabled) || Boolean(store?.isLoading);
-    const isReadOnly = !isDisabled && ((store?.isReadOnly ?? false) || Boolean(readOnly));
+    const { isDisabled, isSaving, isReadOnly, canEdit } = useChoiceFieldLock({ disabled, readOnly });
     const hasUnresolvedValue = value !== "" && selectedItem === undefined;
-    const canEdit = !isDisabled && !isReadOnly;
     const domId = inputId ?? id;
 
     useEffect(() => {
@@ -123,9 +121,10 @@ export const FormSelect = observer(
             <SelectTrigger
               aria-busy={optionsLoading || undefined}
               aria-describedby={fieldDescribedBy(domId, message, description)}
+              aria-disabled={isSaving || undefined}
               aria-invalid={hasError}
               aria-label={resolvedLabel ? undefined : ariaLabel}
-              aria-readonly={isReadOnly || undefined}
+              aria-readonly={isSaving || isReadOnly || undefined}
               className={cn(
                 "w-full",
                 className,

@@ -85,7 +85,7 @@ export class RecordChannelStore {
     this.searchError = false;
     this.isSearching = false;
     this.isResolving = false;
-    if (query.trim().length < 2 || this.editor.isDisabled) return;
+    if (query.trim().length < 2) return;
     const users = this.editor.rootStore.userStore;
     if (users.can("inboxMessages", "readAll") || users.can("inboxMessages", "readOwn")) {
       this.isSearching = true;
@@ -105,7 +105,7 @@ export class RecordChannelStore {
     return providers.length === 1 && isHandleProvider(providers[0]) ? providers[0] : null;
   }
   private current(generation: number, query: string) {
-    return this.open && this.generation === generation && this.query.trim() === query && !this.editor.isDisabled;
+    return this.open && this.generation === generation && this.query.trim() === query;
   }
   private refreshLocal = async () => {
     const query = this.query.trim(),
@@ -221,6 +221,7 @@ export class RecordChannelStore {
       const result = await checkRecordIdentityAction({ typeId, ...(recordId ? { recordId } : {}), identity });
       if (
         !this.current(generation, query) ||
+        this.editor.isDisabled ||
         this.editor.presentation.typeId !== typeId ||
         this.editor.record?.ref.recordId !== recordId
       )

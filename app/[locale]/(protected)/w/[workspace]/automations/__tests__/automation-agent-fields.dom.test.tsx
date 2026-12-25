@@ -15,6 +15,8 @@ vi.mock("next-intl", () => ({
 vi.mock("@/i18n/navigation", () => ({
   IntlLink: ({ children, href }: { children: ReactNode; href: string }) => <a href={href}>{children}</a>,
 }));
+vi.mock("@/components/shared/use-navigate-to-href", () => ({ useNavigateToHref: () => vi.fn() }));
+vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({ localeStore: {}, intlStore: {} }) }));
 vi.mock("@/components/ui/tooltip", () => ({
   Tooltip: ({ children }: { children: ReactNode }) => <>{children}</>,
   TooltipTrigger: ({ children }: { children: ReactNode }) => <>{children}</>,

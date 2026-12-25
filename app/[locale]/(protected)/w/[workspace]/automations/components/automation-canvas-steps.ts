@@ -50,6 +50,7 @@ export type RuleCanvasInput = {
   canAddEffect: boolean;
   invalid: (card: string) => boolean;
   marks: Readonly<Record<string, AutomationRunMark>> | null;
+  formatTime: (date: Date) => string;
   t: Translate;
 };
 
@@ -60,6 +61,7 @@ export function ruleCanvasSteps({
   canAddEffect,
   invalid,
   marks,
+  formatTime,
   t,
 }: RuleCanvasInput): AutomationCanvasStep[] {
   const trigger: AutomationCanvasStep = {
@@ -67,7 +69,7 @@ export function ruleCanvasSteps({
     tone: "trigger",
     icon: Zap,
     label: t("Automations.builder.when"),
-    sentence: triggerSentence(draft.trigger, model, t),
+    sentence: triggerSentence(draft.trigger, model, t, formatTime),
     fixed: true,
     invalid: invalid("trigger"),
     mark: marks?.trigger ?? null,

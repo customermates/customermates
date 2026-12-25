@@ -19,7 +19,8 @@ export const manageCalendarTool = {
     "read returns the configuration; while saved is false the caller sees a default with the first single date field of each list (else its first date range), up to twelve lists. " +
     "update changes only the config keys it receives: sources and calendarIds each replace the whole list, so a submitted list carries the current entries, including the id of every source that is kept. Source filters use the same filter fields as the saved views of the surface records:<typeId>. " +
     "The default timeZone is UTC; update returns the resulting configuration. reset removes the personal configuration, so the default applies again. " +
-    "These actions leave records, calendar events and other users' Calendar pages unchanged. subscriptions lists the caller's calendar subscription URLs; revoke permanently disables one and calendar apps subscribed to it stop updating.",
+    "These actions leave records, calendar events and other users' Calendar pages unchanged. " +
+    "subscriptions lists the caller's calendar subscriptions, each with its id and createdAt and without its URL, which the app shows once when the subscription is created; revoke permanently disables one and calendar apps subscribed to it stop updating.",
   annotations: {
     readOnlyHint: false,
     destructiveHint: true,

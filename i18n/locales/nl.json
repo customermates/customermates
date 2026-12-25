@@ -1703,6 +1703,7 @@
     "checking": "Betaling controleren",
     "contactSupport": "Contact opnemen met support",
     "description": "Lemon Squeezy bevestigt de betaling voor deze werkruimte. Deze pagina gaat vanzelf verder zodra de betaling binnen is.",
+    "descriptionStripe": "Stripe bevestigt de betaling voor deze werkruimte. Deze pagina gaat vanzelf verder zodra de betaling binnen is.",
     "overdue": "Betaling nog niet ontvangen?",
     "supportEmailSubject": "Betaling niet ontvangen",
     "title": "Betaling wordt verwerkt"
@@ -3841,6 +3842,9 @@
     "draftReview": {
       "attachments": "{count, plural, one {# bijlage} other {# bijlagen}}",
       "discard": "Concept weggooien",
+      "discardConfirmDescription": "Het concept voor {name} wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
+      "discardConfirmTitle": "Dit concept weggooien?",
+      "discarded": "Concept weggegooid",
       "doneBody": "Verstuurd: {sent}. Bewaard voor later: {kept}.",
       "doneTitle": "Alle concepten bekeken",
       "draftBadge": "Concept",
@@ -5040,6 +5044,7 @@
     "eventMovedQuiet": "De deelnemers hebben geen melding gekregen.",
     "filterCount": "{count, plural, one {# filter} other {# filters}}",
     "filters": "Filters",
+    "filtersLoadFailed": "De filters van deze lijst konden niet worden geladen.",
     "includePersonal": "Neem ook geselecteerde gekoppelde afspraken op (kan een bestaande agenda dupliceren).",
     "list": "Lijst",
     "modes": {
@@ -5069,6 +5074,8 @@
     "readOnlyEvent": "Deze afspraak komt uit een gekoppelde agenda. Bewerk hem in de oorspronkelijke agenda.",
     "readOnlySeries": "Deze terugkerende afspraak is als reeks zonder losse exemplaren gesynchroniseerd en kan daarom alleen in Google Agenda of Outlook worden gewijzigd.",
     "removeSource": "Datumbron verwijderen",
+    "revokeConfirmDescription": "Agenda-apps die het adres gebruiken dat op {date} is aangemaakt, krijgen geen updates meer. Om opnieuw te abonneren, heeft elke app een nieuwe abonnements-URL nodig.",
+    "revokeConfirmTitle": "Dit abonnement intrekken?",
     "revokeSubscription": "Abonnement intrekken",
     "snapshot": "Momentopname downloaden",
     "snapshotDescription": "Download de momenteel getoonde periode en de ingeschakelde bronnen. Dit bestand wordt niet automatisch bijgewerkt.",
@@ -5081,6 +5088,8 @@
     "subscription": "Abonneren op updates",
     "subscriptionCreated": "Aangemaakt op {date}",
     "subscriptionDescription": "Maak een privé-URL voor de ingeschakelde bronnen en filters. Die omvat de afgelopen 30 dagen en de komende 335 dagen. Je agenda-app bepaalt hoe vaak hij vernieuwt. Latere wijzigingen aan deze agenda vereisen een nieuwe abonnements-URL.",
+    "subscriptionRevoked": "Abonnement ingetrokken",
+    "subscriptionsLoadFailed": "Je abonnementen konden niet worden geladen.",
     "syncDescription": "Gebruik deze agenda in Apple Agenda, Outlook, Google Agenda of een andere agenda-app. Updates gaan van Customermates naar je app; bewerk records in Customermates.",
     "timeZone": "Tijdzone",
     "title": "Agenda",
@@ -5655,6 +5664,14 @@
       "oneToOne": "Een-op-een"
     },
     "changeBlocked": "Deze wijziging kan nog niet worden doorgevoerd",
+    "changedValue": {
+      "current": "Huidige waarde",
+      "description": "Het record bevat nu een andere waarde dan toen je dit veld opende. Kies welke je wilt behouden.",
+      "keepMine": "Mijn waarde behouden",
+      "mine": "Jouw waarde",
+      "takeCurrent": "Huidige waarde overnemen",
+      "title": "Het veld “{field}” is intussen gewijzigd"
+    },
     "channelsHelp": "Telefoonnummers, e-mailadressen en socialemediaprofielen die berichten aan dit record koppelen. Een telefoonnummer komt ook overeen met WhatsApp-chats vanaf hetzelfde nummer. Elk daarvan kan bij meerdere records horen.",
     "chooseOption": "Kies een van de opties van het veld.",
     "clickAction": "Bij klikken",
@@ -6236,6 +6253,7 @@
     },
     "relatedAny": "Minstens één toegankelijk gekoppeld record komt overeen",
     "relatedNone": "Geen enkel toegankelijk gekoppeld record komt overeen",
+    "schemaLoadFailed": "De lijsten en velden konden niet worden geladen.",
     "search": "Records zoeken",
     "signedChart": "Negatieve waarden worden als lijst getoond. Kies een staafdiagram om ze weer te geven.",
     "source": "Records uit",
@@ -6697,6 +6715,16 @@
       "title": "Overstappen naar {plan} in Lemon Squeezy",
       "where": "Het pakket wijzig je op de factureringspagina van Lemon Squeezy. De pagina opent al ingelogd, ongeacht met welk e-mailadres is betaald. Daar zijn het drie stappen."
     },
+    "changeStripe": {
+      "billingNote": "Upgraden en Downgraden tonen de stappen en openen de factureringspagina van Stripe voor dit abonnement, waar je het pakket wijzigt. Via {billing} open je dezelfde pagina voor de kaart, de facturen en het opzeggen. Elke beheerder van deze werkruimte kan beide gebruiken, ongeacht met welk e-mailadres is betaald.",
+      "charge": "Stripe past de wijziging direct toe. Bij een hoger pakket wordt het verschil voor de rest van de factureringsperiode afgerekend met de opgeslagen betaalmethode; bij een lager pakket wordt het verschil verrekend met de volgende facturen. Facturering toont het nieuwe pakket wanneer je terugkomt.",
+      "open": "Stripe openen",
+      "stepConfirm": "Ga verder, controleer het bedrag en bevestig de wijziging.",
+      "stepPlan": "Kies naast het huidige pakket om het abonnement bij te werken.",
+      "stepSelect": "Selecteer {plan}. Het aantal volgt het aantal actieve leden en blijft ongewijzigd.",
+      "title": "Overstappen naar {plan} in Stripe",
+      "where": "Het pakket wijzig je op de factureringspagina van Stripe. De pagina opent al ingelogd, ongeacht met welk e-mailadres is betaald. Daar zijn het drie stappen."
+    },
     "currentPeriodEnd": "Huidige periode eindigt",
     "currentPlan": "Huidig abonnement",
     "fieldHelp": {
@@ -6714,6 +6742,7 @@
     },
     "fileStorage": "Bestandsopslag",
     "fileStorageUsage": "{used} van {limit}",
+    "manageBilling": "Facturering beheren",
     "managedExternallyNote": "Deze werkruimte heeft een Enterprise-abonnement dat per factuur wordt betaald. Neem contact op met je accountmanager om wijzigingen door te voeren.",
     "manageWithLemonSqueezy": "Beheren met Lemon Squeezy",
     "picker": {
@@ -7205,6 +7234,7 @@
     "currentUser": "Jij",
     "disabled": "Uitgeschakeld",
     "enabled": "Actief",
+    "eventsLoadFailed": "De gebeurtenissen konden niet worden geladen.",
     "headersDescription": "Optionele headers die met elke bezorging worden meegestuurd, één per regel als Naam: waarde. Gebruik ze voor ontvangers die hun eigen authenticatie vereisen. Content-Type en de handtekeningheader kunnen niet worden overschreven.",
     "newTitle": "Nieuwe webhook",
     "ownerHelp": "Elke webhook heeft een eigenaar, in het begin het lid dat hem heeft aangemaakt. Elke bezorging volgt de huidige toegang van de eigenaar, en de webhook pauzeert wanneer de eigenaar de werkruimte verlaat of de toegang verliest.",

@@ -9,12 +9,13 @@ import { useState } from "react";
 import { Pencil, Send, Trash2 } from "lucide-react";
 import { Action, Resource } from "@/generated/prisma";
 
+import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { canManageThreadDrafts } from "@/ee/messaging/draft-thread";
 import { isEmailProvider } from "@/features/records/record-identity-provider";
-import { deriveMessageSender, displayableIdentifier } from "@/ee/messaging/thread-display";
+import { deriveMessageSender, deriveThreadDisplay, displayableIdentifier } from "@/ee/messaging/thread-display";
 import { cn } from "@/core/utils/cn";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
@@ -47,6 +48,7 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
     navigationGuard,
   } = useRootStore();
   const intlStore = useHydratedIntlStore();
+  const { showConfirmation } = useDeleteConfirmation();
   const [showRemoteImages, setShowRemoteImages] = useState(false);
 
   const isOutbound = message.direction === "outbound";
@@ -63,6 +65,24 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
     if (compose.hasUnsavedChanges) navigationGuard.tryNavigate(edit);
     else edit();
   };
+  const askToDiscard = (button: HTMLElement) => {
+    const { draftRevision } = message;
+    if (!draftRevision || !detail.thread) return;
+    const conversation = button.closest<HTMLElement>('[role="region"]');
+    showConfirmation({
+      title: t("Inbox.draftReview.discardConfirmTitle"),
+      message: t("Inbox.draftReview.discardConfirmDescription", {
+        name: deriveThreadDisplay(detail.thread, t).recipientName,
+      }),
+      confirmLabel: t("Inbox.draftReview.discard"),
+      successKey: "Inbox.draftReview.discarded",
+      focusAfterConfirm: () => {
+        conversation?.focus({ preventScroll: true });
+        return conversation !== null && conversation === document.activeElement;
+      },
+      onConfirm: () => compose.discardDraft(message.id, draftRevision),
+    });
+  };
 
   if (message.isEvent) {
     return (
@@ -70,9 +90,7 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
         <div className="bg-muted text-muted-foreground rounded-full px-3 py-1 text-micro italic">
           {message.bodyText?.trim() || t("Inbox.systemEvent")}
 
-          <span className="text-muted-foreground/70 ml-2">
-            {intlStore.formatNumericalShortDateTime(message.sentAt)}
-          </span>
+          <span className="ml-2">{intlStore.formatNumericalShortDateTime(message.sentAt)}</span>
         </div>
       </div>
     );
@@ -241,11 +259,7 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
                           size="icon-xs"
                           type="button"
                           variant="softDestructive"
-                          onClick={() => {
-                            const draftRevision = message.draftRevision;
-                            if (!draftRevision) return;
-                            runUserAction(() => compose.discardDraft(message.id, draftRevision));
-                          }}
+                          onClick={(event) => askToDiscard(event.currentTarget)}
                         >
                           <Trash2 />
                         </Button>
@@ -291,20 +305,20 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
           )}
         </MessageSurface>
 
-        {!isDraft && (!providerIsEmail || hasReactions) && (
+        {!isDraft && (isSending || !providerIsEmail || hasReactions) && (
           <div className="flex items-center gap-1.5 px-1">
             {!providerIsEmail && !isOutbound && (
               <span className="text-foreground/80 max-w-48 truncate text-xs font-medium">{resolvedName}</span>
             )}
 
-            {!providerIsEmail && (
+            {(isSending || !providerIsEmail) && (
               <span className="text-muted-foreground text-micro whitespace-nowrap">
-                {intlStore.formatTime(message.sentAt)}
+                {isSending ? t("Inbox.compose.sendStarted") : intlStore.formatTime(message.sentAt)}
               </span>
             )}
 
             {!providerIsEmail && isEdited && (
-              <span className="text-muted-foreground/70 text-[10px] italic">{t("Inbox.edited")}</span>
+              <span className="text-muted-foreground text-[10px] italic">{t("Inbox.edited")}</span>
             )}
 
             {hasReactions && !isDeleted && (

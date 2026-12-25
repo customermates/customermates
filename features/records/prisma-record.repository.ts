@@ -74,7 +74,7 @@ import { tenantStorage } from "@/core/decorators/tenant-context";
 import { wakeEventOutbox } from "@/features/event/event-outbox.repo";
 import type { BackgroundTaskService } from "@/core/utils/background-task.service";
 import { RecordModelSchema } from "./record-model.schema";
-import { compileRecordQuery, fieldReadPredicate, recordReadPredicate } from "./record-query";
+import { compileRecordQuery } from "./record-query";
 import { compileRecordMeasure, compileRecordMeasureWithTotal } from "./record-measure";
 import { encodeRecordValue, recordJson, titleResult } from "./record-storage";
 import { canonicalRecordJson } from "./record-json";
@@ -86,6 +86,7 @@ import { RecordQuerySchema } from "./record-query.schema";
 import { RecordDetailLayoutSchema, recordDetailKey } from "./record-detail-layout.schema";
 import { EntityDetailOptionsSchema } from "@/features/p13n/p13n.schema";
 import { configurationTrashBatchId } from "./configuration-trash-batch";
+import { fieldReadPredicate, recordReadPredicate } from "./record-read-predicate";
 import type { ProviderAvatarRecordRepo, RecordOperationUpdate } from "./provider-avatar-record.repo";
 import type { DueRecordOperation, RecordOperationQueueRepo } from "./record-operation-queue.repo";
 import type {

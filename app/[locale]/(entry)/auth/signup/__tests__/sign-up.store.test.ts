@@ -181,6 +181,44 @@ describe("SignUpStore signup journey", () => {
     expect(authActions.continueWithGoogleAction).toHaveBeenLastCalledWith("/onboarding", "/auth/signup", withTemplate);
   });
 
+  it.each(["/en/auth/signup", "/de/auth/verify-email", "/auth/signup?template=client-tracker"])(
+    "keeps the way a visitor came when the page is read again on the way back (%s)",
+    async (lastPage) => {
+      authActions.signUpWithEmailAction.mockResolvedValue({ ok: true, data: null });
+      const campaign = { source: "newsletter", medium: null, campaign: null, content: null, term: null };
+      const noted = { ...journey, lastPage: "/en/consultants", campaign };
+      const store = new SignUpStore(rootStore);
+      store.onInitOrRefresh({ onboardingIntent: undefined });
+      store.setSignupJourney(noted);
+
+      store.setSignupJourney({ ...journey, landingPath: "/en/auth/signup", lastPage, campaign: null });
+      await store.onSubmit();
+
+      expect(authActions.signUpWithEmailAction).toHaveBeenLastCalledWith(expect.any(Object), noted);
+    },
+  );
+
+  it("notes the way of a visitor who comes back from another page, and none for an invitation", () => {
+    const store = new SignUpStore(rootStore);
+    const again = { ...journey, lastPage: "/en/pricing" };
+    store.setSignupJourney({ ...journey, lastPage: "/en/consultants" });
+
+    store.setSignupJourney(again);
+    expect(store.signupJourney).toEqual(again);
+
+    store.setSignupJourney(null);
+    expect(store.signupJourney).toBeNull();
+  });
+
+  it("notes the sign-up page itself when nothing is known yet", () => {
+    const store = new SignUpStore(rootStore);
+    const direct = { ...journey, lastPage: "/en/auth/signup" };
+
+    store.setSignupJourney(direct);
+
+    expect(store.signupJourney).toEqual(direct);
+  });
+
   it("hands the job and landing page to email and social signup", async () => {
     authActions.signUpWithEmailAction.mockResolvedValue({ ok: true, data: null });
     authActions.continueWithGoogleAction.mockResolvedValue({ ok: true, data: null });

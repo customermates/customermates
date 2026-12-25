@@ -21,6 +21,7 @@ import { FormNumberInput } from "@/components/forms/form-number-input";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
+import { reportApplicationError } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { useRouter } from "@/i18n/navigation";
@@ -68,9 +69,7 @@ export const OperatorUserModal = observer(function OperatorUserModal({ user, onC
       .finally(() => {
         if (!cancelled) setIsLoading(false);
       })
-      .catch(() => {
-        if (!cancelled) setDetail(null);
-      });
+      .catch(reportApplicationError);
 
     return () => {
       cancelled = true;
@@ -93,7 +92,10 @@ export const OperatorUserModal = observer(function OperatorUserModal({ user, onC
         else toastZodErrorTree(res.error);
       })
       .finally(() => setIsLoading(false))
-      .catch(() => setDetail(null));
+      .catch((error: unknown) => {
+        setDetail(null);
+        reportApplicationError(error);
+      });
   };
 
   const applyCorrection = () => {

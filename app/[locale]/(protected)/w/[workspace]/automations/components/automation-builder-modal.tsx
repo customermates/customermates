@@ -54,7 +54,7 @@ export const AutomationBuilderModal = observer(function AutomationBuilderModal({
   };
 
   const readOnly = store.isReadOnly;
-  const view = ruleCanvasView(store, t);
+  const view = ruleCanvasView(store, t, (date) => intlStore.formatTime(date));
   if (!view) return null;
   const { steps, replay } = view;
 

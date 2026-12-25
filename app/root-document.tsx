@@ -1,6 +1,7 @@
 import { latin, mono } from "./fonts";
 import { Providers } from "./providers";
 
+import { env } from "@/env";
 import { sessionHintDocumentScript } from "@/features/auth/session-hint";
 import { PUBLIC_PAGE_MESSAGES, pickMessages } from "@/i18n/message-scopes";
 
@@ -15,6 +16,7 @@ export function RootDocument({ children, displayLanguage, messages }: Props) {
     <html
       suppressHydrationWarning
       className={`${latin.variable} ${mono.variable} ${latin.className}`}
+      data-app-mode={env.APP_MODE}
       data-scroll-behavior="smooth"
       lang={displayLanguage}
     >

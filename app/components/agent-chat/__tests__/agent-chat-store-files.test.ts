@@ -29,7 +29,6 @@ vi.mock("../actions", () => actionsMock);
 vi.mock("@/components/records/record-file-upload", () => transferMock);
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock("@/core/errors/report-application-error", () => ({
-  isDemoEnvironment: () => false,
   reportApplicationError: vi.fn(),
 }));
 

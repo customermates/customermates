@@ -23,7 +23,7 @@ La lista por proveedor la mantiene Customermates y muestra los modelos de los pr
 
 - **Anthropic:** Claude Sonnet 5.5 (el predeterminado), Claude Opus 5.5, Claude Haiku 5.5 y Claude Haiku 4.5.
 - **OpenAI:** GPT-6.1 Terra (el predeterminado), GPT-6.2 Sol y GPT-6 Luna.
-- **Google:** Gemini 2.5 Flash (el predeterminado), Gemini 2.5 Pro y Gemini 2.5 Flash-Lite.
+- **Google:** Gemini 3.5 Flash-Lite (el predeterminado), Gemini 3.8 Flash y Gemini 2.5 Flash-Lite.
 
 Un paso guardado sin modelo conserva desde entonces el modelo predeterminado de la única clave de proveedor del espacio de trabajo. Con varias claves el paso necesita un modelo, de modo que quitar una clave nunca mueve un paso a otro proveedor. Cuando el modelo de un paso o de una clave ya no se ofrece, la ejecución usa su sucesor y lo indica en su transcripción. Customermates nunca pide un acceso de Claude Pro o Max: el runtime con clave propia solo funciona con una clave de API de la consola del proveedor.
 

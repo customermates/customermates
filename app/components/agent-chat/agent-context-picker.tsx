@@ -4,7 +4,7 @@ import type { AgentContextAttachment } from "@/ee/agent-chat/agent-context";
 import { type RecordSearchHit, type RecordSearchResult } from "@/features/records/record-search.schema";
 import { recordDisplayName } from "@/features/records/record-display-name";
 
-import { Check, LayoutPanelTop, Loader2, Plus, List, Settings2, ChartColumn } from "lucide-react";
+import { Check, LayoutPanelTop, Plus, List, Settings2, ChartColumn } from "lucide-react";
 import { observer } from "mobx-react-lite";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { OVERLAY_TOPMOST_LAYER_CLASS } from "@/components/ui/overlay-contract";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { stripWorkspacePrefix } from "@/core/navigation/workspace-paths";
 import { recordSearchKey } from "@/features/records/record-search.schema";
@@ -257,7 +258,7 @@ export const AgentContextPicker = observer(function AgentContextPicker({
               className="flex items-center gap-2 border-b border-border px-3 py-2 text-xs text-muted-foreground"
               role="status"
             >
-              <Loader2 aria-hidden className="size-3.5 animate-spin" />
+              <ButtonSpinner className="size-3.5" />
 
               <span>{t("GlobalSearch.loading")}</span>
             </div>

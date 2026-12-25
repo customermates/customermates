@@ -453,7 +453,12 @@ describe("record channels and the one message they share", () => {
         usableSendersFor: () => [{ id: "account" }],
       },
       localeStore: { getTranslation: (key: string) => key },
-      messagingThreadDetailStore: { messages: [], removeMessageById: vi.fn() },
+      messagingThreadDetailStore: {
+        messages: [],
+        removeMessageById: vi.fn(),
+        showsMessage: () => false,
+        announce: vi.fn(),
+      },
       messagingThreadsStore: { refreshInBackground: vi.fn() },
       navigationGuard: guard,
     } as unknown as RootStore;
@@ -555,6 +560,35 @@ describe("record channels and the one message they share", () => {
     expect(isWriting("first")).toBe(false);
     expect(isWriting("second")).toBe(true);
     expect(compose.form).toMatchObject({ body: "", recipients: ["second"] });
+  });
+
+  it("closes the empty field of a record when a message to somebody else takes its place", async () => {
+    const { compose, isWriting, show, write } = sharedHarness();
+    await show("first");
+    await write("first", "");
+    expect(isWriting("first")).toBe(true);
+
+    act(() =>
+      compose.initializeNewThread({
+        provider: "linkedin",
+        connectedAccountId: "account",
+        recipients: [{ identifier: "second", displayName: null }],
+      }),
+    );
+
+    expect(isWriting("first")).toBe(false);
+    expect(compose.form.recipients).toEqual(["second"]);
+  });
+
+  it("closes the empty field of a record when a reply takes its place", async () => {
+    const { compose, isWriting, show, write } = sharedHarness();
+    await show("first");
+    await write("first", "");
+
+    act(() => compose.initialize({ provider: "linkedin", threadId: "thread" }));
+
+    expect(isWriting("first")).toBe(false);
+    expect(compose.form.threadId).toBe("thread");
   });
 
   it("closes the field of a record when somebody agrees to give its text up", async () => {

@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { Locator, Page, Request } from "@playwright/test";
+import type { Client } from "pg";
 import { presetId } from "../../features/records/crm-preset";
 import { recordColumns } from "../../features/records/record-columns";
 import { RecordDtoSchema, RecordModelSchema } from "../../features/records/record-model.schema";
@@ -111,6 +112,42 @@ async function createLabList(page: Page, contactTypeId: string) {
   return type.id;
 }
 
+async function createLabItems(page: Page, typeId: string, names: string[]) {
+  const model = await readModel(page);
+  const primaryFieldId = model.types.find((type) => type.id === typeId)?.primaryFieldId;
+  for (const name of names) {
+    await postOk(page, "/api/v1/records/mutate", {
+      expectedRevision: model.revision,
+      idempotencyKey: randomUUID(),
+      mutation: {
+        action: "create",
+        typeId,
+        fields: [{ fieldId: primaryFieldId, value: { kind: "text", value: name } }],
+      },
+    });
+  }
+}
+
+async function showColumns(
+  database: Client,
+  { companyId, userId }: { companyId: string; userId: string },
+  page: Page,
+  typeId: string,
+  labels: string[],
+) {
+  const columns = recordColumns(typeId, await readModel(page));
+  const shown = labels.map((label) => {
+    const column = columns.find((candidate) => candidate.label === label);
+    if (!column) throw new Error(`The column ${label} is missing`);
+    return column.id;
+  });
+  const hidden = columns.map(({ id }) => id).filter((id) => !shown.includes(id));
+  await database.query(
+    'INSERT INTO "P13n" (id,"companyId","userId","p13nId","columnOrder","hiddenColumns","updatedAt") VALUES ($1,$2,$3,$4,$5,$6,NOW())',
+    [randomUUID(), companyId, userId, `records:${typeId}`, shown, hidden],
+  );
+}
+
 const RECORD_ACTIONS = "app/[locale]/(protected)/w/[workspace]/records/actions.ts";
 
 function rowIds(rows: Locator) {
@@ -208,9 +245,7 @@ test("record drawer shows an unsaved-changes bar only while edits are pending an
 
   await input.fill(draft);
   await expect(bar).toBeVisible();
-  await expect(bar).toHaveAttribute("role", "status");
-  await expect(bar).toHaveAttribute("aria-live", "polite");
-  await expect(bar).toContainText("Unsaved changes");
+  await expect(drawer.getByRole("status").filter({ hasText: "Unsaved changes" })).toHaveCount(1);
   expect((await input.boundingBox())?.y).toBe(cleanTop);
   await page.screenshot({ path: testInfo.outputPath("record-drawer-unsaved-bar.png"), animations: "disabled" });
   await cancel.click();
@@ -523,6 +558,171 @@ test("keeps what is typed into four cells of two rows with the keyboard while th
   await expect(rows.locator("[data-in-place-editor]")).toHaveCount(0);
   await expect(rows.filter({ hasText: "Setup on site" })).toContainText("120.00");
   await expect(rows.filter({ hasText: "Training on site" })).toContainText("340.00");
+  expect(errors).toEqual([]);
+});
+
+test("shows every cell in full that Tab opens in a list wider and longer than its window", async ({
+  page,
+  database,
+  companyId,
+  workspace,
+}) => {
+  desktopOnly("Tab moves between the cells of the desktop table; phone rows render no table cells");
+  test.setTimeout(180000);
+  await page.setViewportSize({ width: 860, height: 480 });
+  await page.goto(companyPath(companyId, `/records/${presetId(companyId, "contact")}`));
+  const typeId = await createLabList(page, presetId(companyId, "contact"));
+  await createLabItems(page, typeId, Array.from({ length: 11 }, (_, index) => `Lab item ${index + 1}`));
+  await showColumns(database, { companyId, userId: workspace.userId }, page, typeId, ["Name", "Text", "Number", "Money", "Website"]);
+  await page.goto(companyPath(companyId, `/records/${typeId}`));
+  await expect(page.locator("#records-add")).toBeEnabled();
+  await page.waitForLoadState("networkidle");
+  const rows = page.locator("tbody [data-row-id]");
+  await expect(rows).toHaveCount(12);
+  const overflow = await page.locator('[data-slot="table-container"]').evaluate((frame) => ({
+    sideways: frame.scrollWidth > frame.clientWidth,
+    down: frame.querySelector("tbody")!.getBoundingClientRect().bottom > window.innerHeight,
+  }));
+  expect(overflow).toEqual({ sideways: true, down: true });
+
+  const cutCells = async (key: string, steps: number) => {
+    const cut: string[] = [];
+    for (let step = 1; step <= steps; step += 1) {
+      await page.keyboard.press(key);
+      const hidden = await page.evaluate(() => {
+        const cell = document.activeElement?.closest("td");
+        const frame = cell?.closest('[data-slot="table-container"]');
+        const head = frame?.querySelector("thead");
+        const actions = cell?.parentElement?.querySelector("td:last-child [data-item-actions-trigger]");
+        if (!cell || !frame || !head) return "no cell has the keyboard";
+        const place = cell.getBoundingClientRect();
+        const view = frame.getBoundingClientRect();
+        const right = actions ? actions.getBoundingClientRect().left : view.right;
+        const sides = {
+          left: place.left < view.left - 1,
+          right: place.right > right + 1,
+          top: place.top < head.getBoundingClientRect().bottom - 1,
+          bottom: place.bottom > Math.min(view.bottom, window.innerHeight) + 1,
+        };
+        return Object.entries(sides).filter(([, isCut]) => isCut).map(([side]) => side).join(", ");
+      });
+      if (hidden) cut.push(`${key} ${step}: ${hidden}`);
+    }
+    return cut;
+  };
+  await openFirstCell(rows);
+  expect(await cutCells("Tab", 45)).toEqual([]);
+  expect(await cutCells("Shift+Tab", 45)).toEqual([]);
+});
+
+test("takes the letters typed on a cell with a window into the search of that window", async ({
+  page,
+  database,
+  companyId,
+  workspace,
+}) => {
+  desktopOnly("Tab moves between the cells of the desktop table; phone rows render no table cells");
+  test.setTimeout(180000);
+  await page.goto(companyPath(companyId, `/records/${presetId(companyId, "contact")}`));
+  const typeId = await createLabList(page, presetId(companyId, "contact"));
+  await showColumns(database, { companyId, userId: workspace.userId }, page, typeId, ["Text", "Contacts", "Money", "Choice"]);
+  await page.goto(companyPath(companyId, `/records/${typeId}`));
+  await expect(page.locator("#records-add")).toBeEnabled();
+  await page.waitForLoadState("networkidle");
+  const errors = collectPageErrors(page);
+  const row = page.locator("tbody [data-row-id]");
+  await expect(row).toHaveCount(1);
+
+  await row.getByRole("button", { name: "Edit Text", exact: true }).press("Enter");
+  await expect(row.locator("[data-in-place-editor] textarea")).toBeFocused();
+  await page.keyboard.type("First note");
+  await page.keyboard.press("Tab");
+  await expect(row.getByRole("button", { name: "Edit Contacts", exact: true })).toBeFocused();
+  // "c" alone opens the menu that creates something.
+  await page.keyboard.type("contact");
+  const search = page.locator('[data-slot="popover-content"][data-state="open"] input');
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue("contact");
+  await page.getByRole("option", { name: "Lab contact", exact: true }).click();
+  await expect(search).toHaveCount(0);
+  await expect(row).toContainText("Lab contact");
+
+  await row.getByRole("button", { name: "Edit Money", exact: true }).press("Enter");
+  await expect(row.locator("[data-in-place-editor] input")).toBeFocused();
+  await page.keyboard.type("12");
+  await page.keyboard.press("Tab");
+  await expect(row.getByRole("button", { name: "Edit Choice", exact: true })).toBeFocused();
+  await page.keyboard.type("be");
+  await expect(page.getByRole("menuitemradio", { name: "Beta" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(row).toContainText("Beta");
+  await expect(row.getByRole("button", { name: "Edit Choice", exact: true })).toBeFocused();
+  await expect(row).toContainText("First note");
+  await expect(row).toContainText("€12.00");
+  expect(errors).toEqual([]);
+});
+
+test("asks which value to keep when somebody else changes a cell that is open", async ({
+  page,
+  database,
+  companyId,
+  workspace,
+}) => {
+  desktopOnly("Tab moves between the cells of the desktop table; phone rows render no table cells");
+  test.setTimeout(180000);
+  const typeId = presetId(companyId, "service");
+  const nameId = presetId(companyId, "service.name");
+  for (const name of ["Setup", "Training"]) await createRecord(page, companyId, "service", { name });
+  await page.goto(companyPath(companyId, `/records/${typeId}`));
+  await showColumns(database, { companyId, userId: workspace.userId }, page, typeId, ["Name"]);
+  await page.reload();
+  await expect(page.locator("#records-add")).toBeEnabled();
+  await page.waitForLoadState("networkidle");
+  const errors = collectPageErrors(page);
+  const rows = page.locator("tbody [data-row-id]");
+  await expect(rows).toHaveCount(2);
+  const order = await rowIds(rows);
+
+  const releaseSaves = await holdServerActions(page, serverActionIds(RECORD_ACTIONS, "mutateRecordAction"));
+  await openFirstCell(rows);
+  await typeOverCell(page, "First service");
+  await page.keyboard.press("Tab");
+  const cell = rows.nth(1).locator("[data-in-place-editor]").locator("input, textarea").first();
+  await expect(cell).toBeFocused();
+  await typeOverCell(page, "My name");
+  const model = await readModel(page);
+  await postOk(page, "/api/v1/records/mutate", {
+    expectedRevision: model.revision,
+    idempotencyKey: randomUUID(),
+    mutation: {
+      action: "update",
+      ref: { typeId, recordId: order[1] },
+      expectedVersion: 1,
+      fields: [{ fieldId: nameId, value: { kind: "text", value: "Their name" } }],
+    },
+  });
+  releaseSaves();
+  await expect(rows.first().locator("[data-in-place-editor]")).toHaveCount(0);
+  await expect(rows.first()).toContainText("First service");
+  await page.waitForLoadState("networkidle");
+
+  await page.keyboard.press("Enter");
+  const question = page.getByRole("alertdialog", { name: "Name changed in the meantime", exact: true });
+  await expect(question).toContainText("My name");
+  await expect(question).toContainText("Their name");
+  await question.getByRole("button", { name: "Cancel", exact: true }).click();
+  await expect(question).toHaveCount(0);
+  await expect(cell).toBeFocused();
+  await expect(cell).toHaveValue("My name");
+  expect(await storedValues(page, typeId, order, [nameId])).toEqual([["First service"], ["Their name"]]);
+
+  await page.keyboard.press("Enter");
+  await question.getByRole("button", { name: "Keep my value", exact: true }).click();
+  await expect
+    .poll(() => storedValues(page, typeId, order, [nameId]))
+    .toEqual([["First service"], ["My name"]]);
+  await expect(rows.locator("[data-in-place-editor]")).toHaveCount(0);
+  await expect(rows.nth(1).getByRole("button", { name: "Edit Name", exact: true })).toBeFocused();
   expect(errors).toEqual([]);
 });
 

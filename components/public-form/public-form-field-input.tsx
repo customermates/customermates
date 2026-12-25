@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 
 import { fieldErrorId } from "@/components/forms/field-ids";
 import { FormFieldError } from "@/components/forms/form-field-error";
+import { useSavingLock } from "@/components/forms/use-saving-lock";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,6 +21,7 @@ type Props = {
   value: FormValue | undefined;
   error: PublicFormFieldError | undefined;
   disabled: boolean;
+  sending: boolean;
   onChange: (value: FormValue) => void;
 };
 
@@ -29,21 +31,23 @@ type ControlProps = Pick<Props, "field" | "value" | "disabled" | "onChange"> & {
   describedBy: string | undefined;
 };
 
+type TextControlProps = Omit<ControlProps, "disabled"> & { lock: ReturnType<typeof useSavingLock> };
+
 function textOf(value: FormValue | undefined): string {
   return typeof value === "string" ? value : "";
 }
 
-function InputControl({ field, value, disabled, onChange, id, invalid, describedBy }: ControlProps) {
+function InputControl({ field, value, lock, onChange, id, invalid, describedBy }: TextControlProps) {
   const type = field.valueType === "url" ? "url" : field.valueType === "date" ? "date" : "text";
   const numeric = field.valueType === "number" || field.valueType === "currency";
 
   return (
     <Input
+      {...lock}
       aria-describedby={describedBy}
       aria-invalid={invalid}
       aria-required={field.required}
       autoComplete="off"
-      disabled={disabled}
       id={id}
       inputMode={numeric ? "decimal" : undefined}
       name={id}
@@ -126,29 +130,38 @@ function BooleanControl({ field, value, disabled, onChange, id, invalid, describ
   );
 }
 
-function Control(props: ControlProps) {
-  const { field } = props;
-  if (field.valueType === "boolean") return <BooleanControl {...props} />;
-  if (field.valueType === "select") return <ChoiceControl {...props} />;
-  if (field.valueType === "richText") {
-    return (
-      <Textarea
-        aria-describedby={props.describedBy}
-        aria-invalid={props.invalid}
-        aria-required={field.required}
-        disabled={props.disabled}
-        id={props.id}
-        name={props.id}
-        rows={4}
-        value={textOf(props.value)}
-        onChange={(event) => props.onChange(event.target.value)}
-      />
-    );
-  }
-  return <InputControl {...props} />;
+function TextareaControl({ field, value, lock, onChange, id, invalid, describedBy }: TextControlProps) {
+  return (
+    <Textarea
+      {...lock}
+      aria-describedby={describedBy}
+      aria-invalid={invalid}
+      aria-required={field.required}
+      id={id}
+      name={id}
+      rows={4}
+      value={textOf(value)}
+      onChange={(event) => onChange(event.target.value)}
+    />
+  );
 }
 
-export function PublicFormFieldInput({ field, value, error, disabled, onChange }: Props) {
+function Control({ disabled, sending, ...props }: ControlProps & Pick<Props, "sending">) {
+  const savingLock = useSavingLock(sending);
+  const lock = disabled ? { disabled: true, readOnly: false } : savingLock;
+  switch (props.field.valueType) {
+    case "boolean":
+      return <BooleanControl {...props} disabled={disabled || sending} />;
+    case "select":
+      return <ChoiceControl {...props} disabled={disabled || sending} />;
+    case "richText":
+      return <TextareaControl {...props} lock={lock} />;
+    default:
+      return <InputControl {...props} lock={lock} />;
+  }
+}
+
+export function PublicFormFieldInput({ field, value, error, disabled, sending, onChange }: Props) {
   const t = useTranslations();
   const id = `public-form-field-${field.fieldId}`;
   const describedBy = [field.helpText ? `${id}-help` : null, error ? fieldErrorId(id) : null].filter(Boolean).join(" ");
@@ -181,6 +194,7 @@ export function PublicFormFieldInput({ field, value, error, disabled, onChange }
         field={field}
         id={id}
         invalid={Boolean(error)}
+        sending={sending}
         value={value}
         onChange={onChange}
       />

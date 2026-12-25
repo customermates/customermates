@@ -3,7 +3,7 @@ import { recordChannelsEnabled } from "@/features/records/record-channels";
 import { Prisma } from "@/generated/prisma";
 import type { RecordModel, RecordRef } from "@/features/records/record-model.schema";
 import type { RecordAccessMap } from "@/features/records/record-query.schema";
-import { recordReadPredicate } from "@/features/records/record-query";
+import { recordReadPredicate } from "@/features/records/record-read-predicate";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import type { ActivityKind } from "./activity-kinds";
 import type { RecordActivitiesInput } from "./record-activities.schema";

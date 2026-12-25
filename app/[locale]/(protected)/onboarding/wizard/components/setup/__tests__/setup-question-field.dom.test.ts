@@ -271,6 +271,29 @@ describe("SetupQuestionField", () => {
     expect(onChange).toHaveBeenLastCalledWith({ format: "rankedPick", values: ["forecast", "pipelineValue"] });
   });
 
+  it.each<[string, SetupAnswerValue]>([
+    ["anythingMissed", { format: "shortText", value: "Nothing" }],
+    ["dealSize", { format: "range", min: 100, max: 500 }],
+    ["salesSteps", { format: "orderedList", items: [{ label: "Lead" }, { label: "Offer" }] }],
+  ])("keeps the cursor in the text of %s while the answers are saved", (part, value) => {
+    render(descriptorOf(part), value, { disabled: true });
+
+    const fields = [...container.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea")];
+    expect(fields.length).toBeGreaterThan(0);
+    for (const field of fields) expect([field.disabled, field.readOnly]).toEqual([false, true]);
+  });
+
+  it("keeps the cursor in an own entry while the answers are saved", () => {
+    const answer: SetupAnswerValue = { format: "multipleChoice", values: [], custom: [] };
+    render(descriptorOf("leadSources"), answer);
+    act(() => button("WorkspaceSetup.actions.addOwn").click());
+    render(descriptorOf("leadSources"), answer, { disabled: true });
+
+    const input = container.querySelector<HTMLInputElement>('input[aria-label="WorkspaceSetup.actions.addOwn"]');
+    expect(document.activeElement).toBe(input);
+    expect([input?.disabled, input?.readOnly]).toEqual([false, true]);
+  });
+
   it("reads a range in the workspace currency", () => {
     render(descriptorOf("dealSize"), null, { currency: "EUR" });
 

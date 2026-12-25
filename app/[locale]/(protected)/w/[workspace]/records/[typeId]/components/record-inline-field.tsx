@@ -15,6 +15,7 @@ import type { RecordChoice } from "@/features/records/get-record-choices.interac
 import type { RecordsStore } from "./records.store";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { Check, ChevronsUpDown, Pencil } from "lucide-react";
@@ -42,6 +43,7 @@ import { AppForm, AppFormProvider } from "@/components/forms/form-context";
 import { FormAutocompleteAvatar } from "@/components/forms/form-autocomplete-avatar";
 import { FormFooterActions } from "@/components/forms/form-footer-actions";
 import { SelectionOptionsSkeleton } from "@/components/forms/selection-loading";
+import { detectKeyboardPlatform, writesCharacter } from "@/components/keyboard/key-matching";
 import { toChipColor } from "@/constants/chip-colors";
 import { isInteractiveClick } from "@/components/data-view/is-interactive-click";
 import { useDataViewItemLayout } from "@/components/data-view/data-view-item-layout";
@@ -61,6 +63,7 @@ import type { SentenceModel } from "@/features/records/formula-references";
 
 import { expressionResolves, expressionSegments, sentenceText } from "@/features/records/calculation-sentence";
 import { InlineAssigneesStore } from "./inline-assignees.store";
+import { RecordChangedValueDialog } from "./record-changed-value-dialog";
 import { RecordFieldValueEditor, editsFlush } from "./record-field-value-editor";
 import { RecordFieldValueStore } from "./record-field-value.store";
 import { RecordInputField } from "./record-input-field";
@@ -73,7 +76,7 @@ const EDIT_SURFACE_CLASS =
   "gap-2 rounded-md px-2 py-1 -mx-2 transition-colors hover:bg-foreground/5 focus-within:bg-foreground/5 data-[state=open]:bg-foreground/5";
 const EDIT_TARGET_CLASS = cn(
   EDIT_SURFACE_CLASS,
-  "inline-flex min-h-6 min-w-0 cursor-pointer items-center text-left disabled:cursor-default",
+  "inline-flex min-h-6 min-w-0 cursor-pointer items-center text-left disabled:cursor-default aria-disabled:cursor-default",
   FOCUS_EDGE_CLASS,
 );
 export const EDIT_SPACE_BUTTON_CLASS = "sr-only";
@@ -206,9 +209,25 @@ function selectInput(editor: HTMLElement | null) {
 }
 
 function startEditing(target: HTMLElement) {
-  if (target.hasAttribute("data-edit-in-place")) target.click();
+  const tableCell = target.closest("td");
+  if (target.hasAttribute("data-edit-in-place")) flushSync(() => target.click());
   else if (target.matches(IN_PLACE_EDITOR_SELECTOR)) selectInput(target);
-  else target.focus();
+  else target.focus({ preventScroll: true });
+  (tableCell ?? document.activeElement)?.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+
+function openOnLetter(records: RecordsStore, open: () => void, busy = false) {
+  return (event: KeyboardEvent<HTMLElement>) => {
+    if (!writesCharacter(event.nativeEvent, detectKeyboardPlatform(navigator))) return;
+    if (records.selectedIds.size > 0) return;
+    if (busy) {
+      event.preventDefault();
+      return;
+    }
+    flushSync(open);
+    const menu = document.activeElement?.closest('[role="menu"]');
+    menu?.dispatchEvent(new window.KeyboardEvent("keydown", { key: event.key, bubbles: true }));
+  };
 }
 
 function movesInside(event: FocusEvent<HTMLElement>) {
@@ -276,6 +295,7 @@ function useFieldValueStore(records: RecordsStore, record: RecordRow, field: Rec
         });
       },
       onDone,
+      () => records.rowChangedByOthers(record),
     );
     return created;
   });
@@ -295,14 +315,18 @@ const InlineFieldForm = observer(function InlineFieldForm({
 }) {
   const { store } = useFieldValueStore(records, record, field, onDone);
   return (
-    <RecordFieldValueEditor
-      saveOnDatePick
-      files={record.files}
-      label={null}
-      members={record.memberUsers}
-      store={store}
-      onCancel={onDone}
-    />
+    <>
+      <RecordFieldValueEditor
+        saveOnDatePick
+        files={record.files}
+        label={null}
+        members={record.memberUsers}
+        store={store}
+        onCancel={onDone}
+      />
+
+      <RecordChangedValueDialog store={store} />
+    </>
   );
 });
 
@@ -372,6 +396,7 @@ export const RecordInlineAssignees = observer(function RecordInlineAssignees({
           data-inline-edit="system:assignedTo"
           type="button"
           {...selectionHandlers(records, record)}
+          onKeyDown={openOnLetter(records, () => setOpen(true))}
         >
           {record.assignedUserIds.length ? children : <EmptyValueTarget />}
         </button>
@@ -400,6 +425,7 @@ const InPlaceFieldInput = observer(function InPlaceFieldInput({
   const t = useTranslations();
   const inputId = useId();
   const container = useRef<HTMLDivElement>(null);
+  const comesBack = useRef(false);
   const { store, keepRow } = useFieldValueStore(records, record, field, () => onDone());
   const multilineText = field.valueType === "text" && field.id !== records.type?.primaryFieldId;
   const showHint = useInlineEditHint(multilineText);
@@ -408,7 +434,13 @@ const InPlaceFieldInput = observer(function InPlaceFieldInput({
     if (store.hasUnsavedChanges) runUserAction(() => store.apply(false));
     else onDone(goingOn);
   };
-  return (
+  const comeBack = (event: Event) => {
+    event.preventDefault();
+    comesBack.current = true;
+    container.current?.querySelector<HTMLElement>("input, textarea")?.focus({ preventScroll: true });
+    comesBack.current = false;
+  };
+  const editor = (
     <div
       ref={container}
       className={IN_PLACE_EDITOR_CLASS}
@@ -420,7 +452,7 @@ const InPlaceFieldInput = observer(function InPlaceFieldInput({
       }}
       onClick={(event) => event.stopPropagation()}
       onFocus={(event) => {
-        if (!store.isLoading || movesInside(event)) return;
+        if (!store.isLoading || comesBack.current || movesInside(event)) return;
         store.reopen();
         keepRow();
       }}
@@ -470,6 +502,13 @@ const InPlaceFieldInput = observer(function InPlaceFieldInput({
       </AppFormProvider>
     </div>
   );
+  return (
+    <>
+      {editor}
+
+      <RecordChangedValueDialog store={store} onCloseAutoFocus={comeBack} />
+    </>
+  );
 });
 
 const InlineSelect = observer(function InlineSelect({
@@ -484,19 +523,23 @@ const InlineSelect = observer(function InlineSelect({
   children: ReactNode;
 }) {
   const t = useTranslations();
+  const [open, setOpen] = useState(false);
   const { busy, save } = useInlineSave(records, record, field);
   const result = fieldResult(record, field);
   const current = result?.state === "value" && result.value.kind === "select" ? result.value.value : null;
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild disabled={busy}>
+    <DropdownMenu open={open} onOpenChange={(next) => setOpen(next && !busy)}>
+      <DropdownMenuTrigger asChild>
         <button
+          aria-busy={busy || undefined}
+          aria-disabled={busy || undefined}
           aria-label={t("RecordModel.editValue", { field: field.label })}
           className={EDIT_TARGET_CLASS}
           data-edit-target=""
           data-inline-edit={field.id}
           type="button"
           {...selectionHandlers(records, record)}
+          onKeyDown={openOnLetter(records, () => setOpen(true), busy)}
         >
           {current === null ? <EmptyValueTarget /> : children}
         </button>
@@ -607,8 +650,9 @@ const InPlaceField = observer(function InPlaceField({
           records={records}
           onDone={(goingOn) => {
             const focus = document.activeElement;
-            restoreFocus.current =
-              !goingOn && (focus === document.body || Boolean(focus && anchor.current?.contains(focus)));
+            const isHere = Boolean(focus && anchor.current?.contains(focus));
+            const isInQuestion = Boolean(focus?.closest('[data-slot="confirm-dialog"]'));
+            restoreFocus.current = !goingOn && (focus === document.body || isHere || isInQuestion);
             setEditing(false);
           }}
         />
@@ -733,6 +777,7 @@ const PopoverField = observer(function PopoverField({
       data-opener={holdsLinks || undefined}
       type="button"
       {...selectionHandlers(records, record)}
+      onKeyDown={openOnLetter(records, () => setOpen(true))}
     >
       {holdsLinks ? (
         t("RecordModel.edit")
@@ -1108,6 +1153,7 @@ export const RecordInlineRelationship = observer(function RecordInlineRelationsh
         data-opener={!empty || undefined}
         type="button"
         {...selectionHandlers(records, record)}
+        onKeyDown={openOnLetter(records, () => setOpen(true))}
       >
         {empty ? <EmptyValueTarget /> : t("RecordModel.edit")}
       </button>

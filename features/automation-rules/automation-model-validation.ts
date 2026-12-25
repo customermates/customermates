@@ -1,7 +1,7 @@
 import type { RecordFieldView, RecordModelView } from "@/features/records/record-model.schema";
 import type { AutomationCondition, AutomationEffect, AutomationTrigger } from "./automation-rule.schema";
 
-import { recordFieldFilterIsValid } from "@/features/records/record-query-validation";
+import { recordFieldFilterIsValid } from "@/features/records/record-query-base-validation";
 import { conditionRecordFilter, fieldChangedFilter } from "./automation-record-trigger";
 import { triggerTypeId } from "./automation-rule.schema";
 
