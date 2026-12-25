@@ -249,6 +249,11 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
   override isItemSelectable(_item: RecordRow) {
     return !this.isBulkMutating && !this.pendingBulkOperation;
   }
+  override itemName(item: RecordRow) {
+    const title = item.fields.find((field) => field.fieldId === this.type?.primaryFieldId)?.result;
+    if (title?.state !== "value" || title.value.kind !== "text") return null;
+    return title.value.value.trim() || null;
+  }
   get selectionTargets() {
     return [...this.selectedIds].map((id) => {
       const row = this.selectionRows.get(id);

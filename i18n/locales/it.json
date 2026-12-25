@@ -2888,6 +2888,7 @@
   "ConnectedApps": {
     "disconnectAccountDescription": "{name} perde subito l’accesso a tutto il tuo account, in ogni spazio di lavoro. Per usarla di nuovo, collegala ancora e approva l’accesso.",
     "disconnectDescription": "{name} perde subito l’accesso a questo spazio di lavoro. Per usarla di nuovo, collegala ancora e approva l’accesso.",
+    "disconnectNamed": "Scollega {name}",
     "disconnectTitle": "Scollegare questa app?",
     "empty": "Nessuna app di IA è ancora collegata. Collega Claude, ChatGPT o un’altra app di IA per lavorare da lì con questo spazio di lavoro.",
     "toastDisconnected": "App scollegata"
@@ -3347,6 +3348,7 @@
     "rowActions": "Azioni riga",
     "selectAllRows": "Seleziona tutte le righe",
     "selectGroup": "Seleziona il gruppo {group}",
+    "selectNamed": "Seleziona {name}",
     "selectRow": "Seleziona la riga {id}",
     "share": {
       "descriptionDashboard": "Il team vede gli stessi widget e lo stesso layout. Ogni numero è calcolato con il proprio accesso, quindi nessuno vede record che il suo ruolo nasconde.",
@@ -4350,6 +4352,7 @@
     },
     "markAllRead": "Segna tutte come lette",
     "markRead": "Segna come letta",
+    "markReadNamed": "Segna «{title}» come letta",
     "pageFilters": {
       "all": "Tutte",
       "dueToday": "In scadenza",

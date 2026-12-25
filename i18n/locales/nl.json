@@ -2888,6 +2888,7 @@
   "ConnectedApps": {
     "disconnectAccountDescription": "{name} verliest direct de toegang tot je hele account, in elke werkruimte. Koppel de app opnieuw en keur de toegang goed om hem weer te gebruiken.",
     "disconnectDescription": "{name} verliest direct de toegang tot deze werkruimte. Koppel de app opnieuw en keur de toegang goed om hem weer te gebruiken.",
+    "disconnectNamed": "{name} ontkoppelen",
     "disconnectTitle": "Deze app ontkoppelen?",
     "empty": "Er is nog geen AI-app gekoppeld. Koppel Claude, ChatGPT of een andere AI-app om van daaruit met deze werkruimte te werken.",
     "toastDisconnected": "App ontkoppeld"
@@ -3347,6 +3348,7 @@
     "rowActions": "Rijacties",
     "selectAllRows": "Alle rijen selecteren",
     "selectGroup": "Groep {group} selecteren",
+    "selectNamed": "{name} selecteren",
     "selectRow": "Rij {id} selecteren",
     "share": {
       "descriptionDashboard": "Teamgenoten zien dezelfde widgets en dezelfde lay-out. Elk getal wordt berekend met hun eigen toegang, zodat niemand records ziet die hun rol verbergt.",
@@ -4350,6 +4352,7 @@
     },
     "markAllRead": "Alles als gelezen markeren",
     "markRead": "Markeren als gelezen",
+    "markReadNamed": "“{title}” markeren als gelezen",
     "pageFilters": {
       "all": "Alle",
       "dueToday": "Deadline vandaag",

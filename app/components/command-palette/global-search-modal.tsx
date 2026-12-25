@@ -458,11 +458,11 @@ export const GlobalSearchModal = observer(() => {
   return (
     <CommandDialog
       commandProps={{ shouldFilter: false, value: selectedValue, onValueChange: setSelectedValue }}
-      description={t("GlobalSearch.placeholder")}
+      description={t("GlobalSearch.emptyTitle")}
       focusReturnFallback={globalSearchModalStore.focusReturnFallback}
       focusReturnTarget={globalSearchModalStore.focusReturnTarget}
       open={isOpen}
-      title={t("GlobalSearch.placeholder")}
+      title={t("NavigationBar.search")}
       onEscapeKeyDown={onEscapeKeyDown}
       onOpenChange={(next) => {
         if (!next) globalSearchModalStore.close();
@@ -482,6 +482,7 @@ export const GlobalSearchModal = observer(() => {
 
       <div className="shrink-0" id="global-search-input">
         <CommandInput
+          aria-label={t("NavigationBar.search")}
           pendingLabel={recordsPending && isLoading ? t("GlobalSearch.loading") : undefined}
           placeholder={t("GlobalSearch.placeholder")}
           value={searchTerm}

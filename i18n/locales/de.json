@@ -2888,6 +2888,7 @@
   "ConnectedApps": {
     "disconnectAccountDescription": "{name} verliert sofort den Zugriff auf dein ganzes Konto, in jedem Workspace. Um die App wieder zu nutzen, verbinde sie erneut und bestätige den Zugriff.",
     "disconnectDescription": "{name} verliert sofort den Zugriff auf diesen Workspace. Um die App wieder zu nutzen, verbinde sie erneut und bestätige den Zugriff.",
+    "disconnectNamed": "{name} trennen",
     "disconnectTitle": "Diese App trennen?",
     "empty": "Noch ist keine KI-App verbunden. Verbinde Claude, ChatGPT oder eine andere KI-App, um von dort aus mit diesem Workspace zu arbeiten.",
     "toastDisconnected": "App getrennt"
@@ -3347,6 +3348,7 @@
     "rowActions": "Zeilenaktionen",
     "selectAllRows": "Alle Zeilen auswählen",
     "selectGroup": "Gruppe {group} auswählen",
+    "selectNamed": "{name} auswählen",
     "selectRow": "Zeile {id} auswählen",
     "share": {
       "descriptionDashboard": "Teammitglieder sehen dieselben Widgets und dasselbe Layout. Jede Zahl wird mit ihrem eigenen Zugriff berechnet, sodass niemand Datensätze sieht, die seine Rolle verbirgt.",
@@ -4350,6 +4352,7 @@
     },
     "markAllRead": "Alle als gelesen markieren",
     "markRead": "Als gelesen markieren",
+    "markReadNamed": "„{title}“ als gelesen markieren",
     "pageFilters": {
       "all": "Alle",
       "dueToday": "Heute fällig",

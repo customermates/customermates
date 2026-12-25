@@ -263,6 +263,9 @@ describe("ConnectionsPageView", () => {
     await render();
 
     const button = container.querySelector<HTMLElement>('[data-connected-app="client-claude"] [data-disconnect-app]');
+    expect(button?.getAttribute("aria-label")).toBe(
+      "ConnectedApps.disconnectNamed(name=Claude, Claude Desktop · MacBook Pro)",
+    );
     expect(button?.dataset.variant).toBe("secondary");
     expect(button?.className).not.toContain("text-destructive");
 

@@ -2888,6 +2888,7 @@
   "ConnectedApps": {
     "disconnectAccountDescription": "{name} perd immédiatement l’accès à tout votre compte, dans chaque espace de travail. Pour l’utiliser à nouveau, reconnectez-la et approuvez l’accès.",
     "disconnectDescription": "{name} perd immédiatement l’accès à cet espace de travail. Pour l’utiliser à nouveau, reconnectez-la et approuvez l’accès.",
+    "disconnectNamed": "Déconnecter {name}",
     "disconnectTitle": "Déconnecter cette application\u00a0?",
     "empty": "Aucune application d’IA n’est encore connectée. Connectez Claude, ChatGPT ou une autre application d’IA pour travailler avec cet espace de travail depuis celle-ci.",
     "toastDisconnected": "Application déconnectée"
@@ -3347,6 +3348,7 @@
     "rowActions": "Actions de ligne",
     "selectAllRows": "Sélectionner toutes les lignes",
     "selectGroup": "Sélectionner le groupe {group}",
+    "selectNamed": "Sélectionner {name}",
     "selectRow": "Sélectionner la ligne {id}",
     "share": {
       "descriptionDashboard": "Votre équipe voit les mêmes widgets et la même disposition. Chaque chiffre est calculé avec ses propres accès\u00a0: personne ne voit les enregistrements que son rôle masque.",
@@ -4350,6 +4352,7 @@
     },
     "markAllRead": "Tout marquer comme lu",
     "markRead": "Marquer comme lue",
+    "markReadNamed": "Marquer «\u00a0{title}\u00a0» comme lue",
     "pageFilters": {
       "all": "Toutes",
       "dueToday": "Échéances",

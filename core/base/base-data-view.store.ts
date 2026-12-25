@@ -670,6 +670,10 @@ export abstract class BaseDataViewStore<Entity extends HasId> extends BaseStore 
     return true;
   }
 
+  itemName(_item: Entity): string | null {
+    return null;
+  }
+
   setSelectedIds = (keys: Set<string>) => {
     this.selectedIds.clear();
     this.onSelectionChanged();

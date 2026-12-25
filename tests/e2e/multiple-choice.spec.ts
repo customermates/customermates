@@ -82,7 +82,7 @@ test("creates a multiple choice field and edits, filters, bulk edits and groups 
   await expect(row(`Inline ${suffix}`)).toBeVisible();
 
   for (const name of [`Both ${suffix}`, `Inline ${suffix}`]) {
-    const box = row(name).getByRole("checkbox", { name: /^Select row/ });
+    const box = row(name).getByRole("checkbox", { name: `Select ${name}`, exact: true });
     await expect(async () => {
       await box.check();
       await expect(box).toBeChecked();
