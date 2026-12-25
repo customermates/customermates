@@ -28,7 +28,10 @@ vi.mock("@/core/errors/report-application-error", () => ({
   runUserAction: (action: () => unknown) => void action(),
   reportApplicationError: vi.fn(),
 }));
-vi.mock("@/core/utils/time-zone", () => ({ browserTimeZone: () => "UTC" }));
+vi.mock(import("@/core/utils/time-zone"), async (importOriginal) => ({
+  ...(await importOriginal()),
+  browserTimeZone: () => "UTC",
+}));
 
 import { PublicBookingManageView } from "../public-booking-manage-view";
 
@@ -120,5 +123,18 @@ describe("PublicBookingManageView", () => {
     expect(container.querySelector('[data-booking-manage="cancelled"]')).not.toBeNull();
     expect(when()).toContain("1:00 PM");
     expect(when()).not.toContain("12:00 PM");
+  });
+
+  it("keeps the cursor in the reason while the booking is cancelled", async () => {
+    harness.cancel.mockReturnValue(new Promise(() => {}));
+    await act(async () => {
+      root.render(createElement(PublicBookingManageView, { booking: BOOKING, manageToken: "manage_abcdefghijklmnop" }));
+      await Promise.resolve();
+    });
+    await click("[data-booking-cancel]");
+    await click("[data-booking-cancel-confirm]");
+
+    const reason = container.querySelector<HTMLTextAreaElement>("#booking-cancel-reason");
+    expect([reason?.disabled, reason?.readOnly]).toEqual([false, true]);
   });
 });
