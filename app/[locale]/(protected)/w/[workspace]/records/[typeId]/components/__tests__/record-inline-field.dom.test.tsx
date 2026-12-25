@@ -24,7 +24,7 @@ vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   }),
 }));
 vi.mock("@/hooks/use-media-query", async (original) => ({
-  ...(await original<typeof import("@/hooks/use-media-query")>()),
+  ...(await original<object>()),
   useIsWiderThan: () => screen.wide,
 }));
 vi.mock("@/components/forms/form-footer-actions", () => ({ FormFooterActions: () => null }));
@@ -293,6 +293,7 @@ describe.each([
 ])("a value that opens $name", ({ wide }) => {
   beforeEach(() => {
     screen.wide = wide;
+    document.head.replaceChildren();
     vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
     vi.stubGlobal(
       "ResizeObserver",
@@ -312,8 +313,8 @@ describe.each([
 
   async function expectFocusBackOnEscape() {
     await settle(() => press("Escape"));
-    await act(() => vi.waitFor(() => expect(overlay()).toBeNull()));
-    expect(document.activeElement).toBe(edit(FIELD));
+    expect(overlay()).toBeNull();
+    await vi.waitFor(() => expect(document.activeElement).toBe(edit(FIELD)));
   }
 
   it.each([
@@ -341,6 +342,21 @@ describe.each([
     await showField(valueType, value);
     await openWithKeyboard();
     expect(document.activeElement).toBe(overlay());
+    await expectFocusBackOnEscape();
+  });
+
+  it("keeps the links to its files beside the button that edits them", async () => {
+    await showField("file", { kind: "file", value: [RECORD] });
+    const link = document.createElement("a");
+    link.href = "#file";
+    const surface = document.querySelector<HTMLElement>("[data-edit-surface]");
+    surface?.firstElementChild?.append(link);
+
+    expect(edit(FIELD)?.contains(link)).toBe(false);
+    await settle(() => link.click());
+    expect(overlay()).toBeNull();
+    await settle(() => surface?.click());
+    expect(overlay()).not.toBeNull();
     await expectFocusBackOnEscape();
   });
 });
