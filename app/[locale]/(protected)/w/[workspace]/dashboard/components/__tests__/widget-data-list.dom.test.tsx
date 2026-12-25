@@ -14,6 +14,7 @@ const harness = vi.hoisted(() => ({
 }));
 
 vi.mock("@/app/components/create-palette/use-open-create-list", () => ({ useOpenCreateList: () => vi.fn() }));
+vi.mock("@/app/components/example-records/example-records-notice", () => ({ ExampleRecordsNotice: () => null }));
 vi.mock("@/app/components/workspace-setup/unfinished-setup-notice", () => ({ UnfinishedSetupNotice: () => null }));
 vi.mock("@/app/components/topbar-actions-context", () => ({ useSetTopBarActions: vi.fn() }));
 vi.mock("@/components/data-view/data-view-url-sync", () => ({ connectDataViewUrlSync: () => () => undefined }));

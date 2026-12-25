@@ -1055,6 +1055,48 @@ describeDatabase("AI workspace setup against the record engine", { timeout: 120_
     expect(await lineItems()).toBe(3);
   });
 
+  it("counts none of its own later writes as a change, so every example it built can be removed", async () => {
+    const ws = await workspace();
+    const { setupId, planRevision } = await planned(ws);
+    await ws.run(() => di.getConfirmWorkspaceSetupInteractor().invoke({ setupId, planRevision }));
+    await build(ws, setupId);
+    const examples = await ws.run(() => di.getWorkspaceSetupRepo().findExampleRecords());
+    const reference = await references(ws, setupId);
+    const notice = () => ws.run(() => di.getGetExampleRecordsNoticeInteractor().invoke());
+    const live = () =>
+      runWithoutTenant(() =>
+        prisma.crmRecord.findMany({
+          where: { companyId: ws.companyId, deletedAt: null },
+          select: { id: true, typeId: true },
+        }),
+      );
+    expect(examples).toHaveLength(15);
+    expect((await live()).filter((record) => record.typeId === reference("$list.lineItem"))).toHaveLength(3);
+    expect(await notice()).toEqual({ ok: true, data: { removable: 0 } });
+
+    const { revision } = await ws.run(() => createTestRecordRepo().getModel());
+    const own = await ws.run(() =>
+      di.getMutateRecordInteractor().invoke({
+        expectedRevision: revision,
+        idempotencyKey: randomUUID(),
+        mutation: {
+          action: "create",
+          typeId: reference("$list.organization"),
+          fields: [{ fieldId: reference("$list.organization.name"), value: { kind: "text", value: "Own company" } }],
+        },
+      }),
+    );
+    if (!own.ok || own.data.status !== "completed") throw new Error("The own record was not saved.");
+    expect(await notice()).toEqual({ ok: true, data: { removable: 15 } });
+
+    expect(await ws.run(() => di.getRemoveExampleRecordsInteractor().invoke())).toMatchObject({
+      ok: true,
+      data: { removed: 15 },
+    });
+    expect(await live()).toEqual(own.data.refs.map((ref) => ({ id: ref.recordId, typeId: ref.typeId })));
+    expect(await notice()).toEqual({ ok: true, data: null });
+  });
+
   it("writes the planned address of every sample record", async () => {
     state.plan = {
       ...agencyDashboardPlan,
