@@ -1662,6 +1662,144 @@ describe("ThreadComposeStore message field", () => {
     expect(actions.startChatAction).toHaveBeenLastCalledWith(expect.objectContaining(sent));
     expect(actions.sendChatMessageAction).not.toHaveBeenCalled();
   });
+
+  describe("and its draft for a new chat", () => {
+    beforeEach(() => {
+      for (const action of Object.values(actions)) action.mockReset();
+      actions.getMessagingThreadAction.mockResolvedValue(threadDetail([]));
+      actions.saveDraftAction.mockImplementation((data: { threadId?: string; body: string }) =>
+        Promise.resolve({
+          ok: true,
+          data: message({
+            provider: MessagingProvider.linkedin,
+            messagingThreadId: data.threadId ?? OWN_DRAFT_THREAD_ID,
+            bodyText: data.body,
+          }),
+        }),
+      );
+    });
+
+    const OWN_DRAFT_THREAD_ID = "00000000-0000-4000-8000-000000000009";
+    const savedInto = () =>
+      actions.saveDraftAction.mock.calls.map(([data]) => [data.threadId ?? data.connectedAccountId, data.body]);
+
+    function typeAndSave(store: ThreadComposeStore, body: string) {
+      store.onChange("body", body);
+      return store.saveDraft();
+    }
+
+    it.each([
+      { label: "a typed message", sendDraft: false },
+      { label: "a saved draft", sendDraft: true },
+    ])("saves into the conversation that $label is still starting and leads there", async ({ sendDraft }) => {
+      const started = deferred<{ ok: true; data: ReturnType<typeof chatStarted> }>();
+      actions.startChatAction.mockReturnValueOnce(started.promise);
+      const { onSent, store } = openDraftConversation(MessagingProvider.linkedin);
+      const sending = sendDraft ? store.sendDraft(coldDraft()) : typeAndSend(store, "First message");
+
+      const saving = typeAndSave(store, "For later");
+      expect(actions.saveDraftAction).not.toHaveBeenCalled();
+      started.resolve({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+      await Promise.all([sending, saving]);
+
+      expect(savedInto()).toEqual([[OTHER_THREAD_ID, "For later"]]);
+      expect(onSent).toHaveBeenCalledExactlyOnceWith(OTHER_THREAD_ID);
+      expect(store.form.body).toBe("");
+    });
+
+    it("does not touch a draft that already waits in the conversation it led to", async () => {
+      actions.startChatAction.mockResolvedValue({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+      actions.getMessagingThreadAction.mockResolvedValue(
+        threadDetail([message({ provider: MessagingProvider.linkedin, messagingThreadId: OTHER_THREAD_ID })]),
+      );
+      const { store } = openDraftConversation(MessagingProvider.linkedin, false);
+      await typeAndSend(store, "First message");
+
+      await typeAndSave(store, "For later");
+
+      expect(savedInto()).toEqual([[ACCOUNT_ID, "For later"]]);
+    });
+
+    it("holds one draft for a chat that has not started, and shows it", async () => {
+      actions.startChatAction.mockResolvedValue(outcomeUnknown);
+      const { detail, store } = openDraftConversation(MessagingProvider.linkedin);
+      await typeAndSend(store, "First message");
+      const shown = () => detail.messages.map(({ bodyText, isDraft }) => [bodyText, isDraft]);
+
+      await typeAndSave(store, "For later");
+      expect(shown()).toEqual([
+        ["First message", false],
+        ["For later", true],
+      ]);
+      await typeAndSave(store, "Said better");
+
+      expect(savedInto()).toEqual([
+        [ACCOUNT_ID, "For later"],
+        [OWN_DRAFT_THREAD_ID, "Said better"],
+      ]);
+      expect(shown()).toEqual([
+        ["First message", false],
+        ["Said better", true],
+      ]);
+    });
+
+    it("sends the draft it shows as the start of the chat", async () => {
+      actions.startChatAction
+        .mockResolvedValueOnce(outcomeUnknown)
+        .mockResolvedValueOnce({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+      const { detail, onSent, store } = openDraftConversation(MessagingProvider.linkedin);
+      await typeAndSend(store, "First message");
+      await typeAndSave(store, "For later");
+
+      await store.sendDraft(detail.messages[1]);
+
+      expect(actions.startChatAction).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          connectedAccountId: ACCOUNT_ID,
+          attendeeIdentifiers: [RECIPIENT],
+          text: "For later",
+          draftMessageId: DRAFT_ID,
+          draftRevision: DRAFT_REVISION,
+        }),
+      );
+      expect(actions.sendChatMessageAction).not.toHaveBeenCalled();
+      expect(onSent).toHaveBeenCalledExactlyOnceWith(OTHER_THREAD_ID);
+    });
+
+    it("sends a draft that was changed while it was saved to the conversation that holds it", async () => {
+      actions.startChatAction.mockResolvedValue({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+      actions.sendChatMessageAction.mockResolvedValue({ ok: true, data: sentResult(null) });
+      const { store } = openDraftConversation(MessagingProvider.linkedin, false);
+      await typeAndSend(store, "First message");
+      const saving = typeAndSave(store, "For later");
+      store.onChange("body", "For now");
+      await saving;
+
+      await store.send();
+
+      expect(actions.startChatAction).toHaveBeenCalledOnce();
+      expect(actions.sendChatMessageAction).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({
+          threadId: OTHER_THREAD_ID,
+          text: "For now",
+          draftMessageId: DRAFT_ID,
+          draftRevision: DRAFT_REVISION,
+        }),
+      );
+    });
+
+    it("saves the next email in a conversation of its own", async () => {
+      actions.sendEmailAction.mockResolvedValue({ ok: true, data: { ...sentResult(null), threadId: OTHER_THREAD_ID } });
+      const { store } = openDraftConversation(MessagingProvider.google, false);
+      store.onChange("subject", "First subject");
+      await typeAndSend(store, "First email");
+
+      store.onChange("subject", "Second subject");
+      await typeAndSave(store, "Second email");
+
+      expect(savedInto()).toEqual([[ACCOUNT_ID, "Second email"]]);
+    });
+  });
 });
 
 describe("ThreadComposeStore text of a chat message that was not sent", () => {
