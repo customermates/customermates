@@ -31,7 +31,7 @@ export function SettingsPanel({ id, title, description, action, footer, children
         {action}
       </div>
 
-      <div className="overflow-hidden rounded-xl border bg-card shadow-xs">{children}</div>
+      <div className="@container/panel overflow-hidden rounded-xl border bg-card shadow-xs">{children}</div>
 
       {footer}
     </section>

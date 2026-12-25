@@ -26,6 +26,17 @@ describe("long translated labels keep their meaning in narrow slots", () => {
     },
   );
 
+  it.each([
+    "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/api-keys-section.tsx",
+    "app/[locale]/(protected)/w/[workspace]/configure/components/configure-list-pane.tsx",
+    "components/agent-keys/agent-keys-card.tsx",
+    "components/agent-runners/agent-runners-card.tsx",
+  ])("lays the rows of %s out by the room beside the sidebar, not by the window", (list) => {
+    expect(read(list).match(/(?<=[\s"])(?:sm|md|lg):[^\s"]+/g) ?? []).toEqual(
+      list.includes("configure-list-pane") ? ["md:p-6", "md:p-6", "md:px-6"] : [],
+    );
+  });
+
   it("never wraps inside a hint label", () => {
     expect(read("components/keyboard/palette-hint.tsx")).toMatch(
       /function PaletteHint\([^)]*\) \{\s*return \(\s*<div className="[^"]*whitespace-nowrap[^"]*">/,

@@ -156,7 +156,11 @@ export const AgentRunnersCard = observer(({ runners }: Props) => {
             ) : undefined;
           return (
             <ItemActions key={runner.id} label={t("Runners.actions", { name: runner.name })} menu={menu}>
-              <SettingsPanelRow className="flex-wrap sm:flex-nowrap" data-agent-runner={runner.id} data-status={status}>
+              <SettingsPanelRow
+                className="flex-wrap @3xl/panel:flex-nowrap"
+                data-agent-runner={runner.id}
+                data-status={status}
+              >
                 <SettingsPanelLogo>
                   <Server aria-hidden className="size-5 text-muted-foreground" />
                 </SettingsPanelLogo>
@@ -204,7 +208,7 @@ export const AgentRunnersCard = observer(({ runners }: Props) => {
                 </span>
 
                 {canChange ? (
-                  <span className="flex basis-full items-center justify-between gap-2 sm:shrink-0 sm:basis-auto sm:justify-start">
+                  <span className="flex basis-full items-center justify-between gap-2 @3xl/panel:shrink-0 @3xl/panel:basis-auto @3xl/panel:justify-start">
                     <Label
                       className="text-xs font-normal text-muted-foreground"
                       htmlFor={`agent-runner-sending-${runner.id}`}
