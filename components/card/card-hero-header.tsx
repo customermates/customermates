@@ -1,10 +1,9 @@
 import type { ReactNode } from "react";
 
-import { Loader2 } from "lucide-react";
-
 import { ThemedImage } from "@/components/shared/themed-image";
 
 import { AppCardHeader } from "./app-card-header";
+import { ButtonSpinner } from "@/components/ui/spinner";
 
 type Props = {
   alt?: string;
@@ -17,7 +16,7 @@ export function CardHeroHeader({ alt = "", subtitle, title, isLoading }: Props) 
   return (
     <AppCardHeader className="text-center flex-col gap-2">
       {isLoading ? (
-        <Loader2 className="size-8 animate-spin" />
+        <ButtonSpinner className="size-8" />
       ) : (
         <ThemedImage
           alt={alt}

@@ -4,7 +4,9 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/core/utils/cn";
 
-const spinnerVariants = cva("animate-spin motion-reduce:animate-none", {
+const SPIN_CLASS = "animate-spin motion-reduce:animate-none";
+
+const spinnerVariants = cva(SPIN_CLASS, {
   variants: {
     size: {
       sm: "size-4",
@@ -35,7 +37,7 @@ function Spinner({
 }
 
 function ButtonSpinner({ className }: { className?: string }) {
-  return <Loader2Icon aria-hidden="true" className={cn("animate-spin motion-reduce:animate-none", className)} />;
+  return <Loader2Icon aria-hidden="true" className={cn(SPIN_CLASS, className)} />;
 }
 
-export { ButtonSpinner, Spinner };
+export { ButtonSpinner, SPIN_CLASS, Spinner };

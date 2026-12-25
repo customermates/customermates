@@ -11,7 +11,7 @@ import { useTranslations } from "next-intl";
 import { MateOrb } from "@/components/mate/mate-orb";
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { Button } from "@/components/ui/button";
-import { ButtonSpinner } from "@/components/ui/spinner";
+import { ButtonSpinner, SPIN_CLASS } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { cn } from "@/core/utils/cn";
@@ -22,7 +22,7 @@ import { SetupSupportButton, useSetupFailureMessage } from "./setup-plan-review"
 function PhaseIcon({ state }: { state: BuildPhaseState }) {
   const className = "size-4 shrink-0";
   if (state === "done") return <CircleCheck aria-hidden="true" className={cn(className, "text-success")} />;
-  const spinning = cn(className, "animate-spin text-primary motion-reduce:animate-none");
+  const spinning = cn(className, SPIN_CLASS, "text-primary");
   if (state === "active") return <Loader2 aria-hidden="true" className={spinning} />;
   if (state === "failed") return <CircleAlert aria-hidden="true" className={cn(className, "text-destructive")} />;
   if (state === "skipped") return <CircleSlash aria-hidden="true" className={cn(className, "text-muted-foreground")} />;

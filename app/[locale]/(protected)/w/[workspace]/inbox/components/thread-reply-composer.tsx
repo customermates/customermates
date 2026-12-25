@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
-import { Send, Loader2, Check, ChevronDown, Paperclip, Smile } from "lucide-react";
+import { Send, Check, ChevronDown, Paperclip, Smile } from "lucide-react";
 import { Action, Resource } from "@/generated/prisma";
 
 import type { MessagingProvider } from "@/generated/prisma";
@@ -42,6 +42,7 @@ import {
 import { focusLost, lateFocus, writesElsewhere } from "@/components/ui/late-focus";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useAfterOverlayClose } from "@/components/ui/use-after-overlay-close";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { cn } from "@/core/utils/cn";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useTouchInput } from "@/hooks/use-touch-input";
@@ -617,7 +618,7 @@ export const ThreadReplyComposer = observer(
               type="submit"
               onMouseDown={isEmail ? undefined : (event) => event.preventDefault()}
             >
-              {isLoading ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
+              {isLoading ? <ButtonSpinner className="size-4" /> : <Send className="size-4" />}
 
               <span>{t("Inbox.compose.send")}</span>
             </Button>
