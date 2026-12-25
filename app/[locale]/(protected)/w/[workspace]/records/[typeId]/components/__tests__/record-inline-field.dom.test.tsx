@@ -284,6 +284,31 @@ describe("a list cell that is being edited", () => {
       expect(document.activeElement?.textContent).toBe("Gamma");
     });
 
+    it("keeps the cursor on the cell while the chosen option is saved and opens nothing until then", async () => {
+      goOnTo(choice);
+      await finishSaving();
+      press("g");
+      await nextFrame();
+      press("Enter");
+      await nextFrame();
+
+      expect(updateRecordField).toHaveBeenLastCalledWith(expect.objectContaining({ id: RECORD }), REFERENCE, {
+        kind: "select",
+        value: "Gamma",
+      });
+      expect(document.activeElement).toBe(edit(REFERENCE));
+      expect(edit(REFERENCE)?.getAttribute("aria-busy")).toBe("true");
+      press("Enter");
+      press("a");
+      expect(document.querySelector('[role="menu"]')).toBeNull();
+
+      await finishSaving();
+      expect(document.activeElement).toBe(edit(REFERENCE));
+      expect(edit(REFERENCE)?.hasAttribute("aria-busy")).toBe(false);
+      press("a");
+      expect(document.querySelector('[role="menu"]')).not.toBeNull();
+    });
+
     it.each([
       ["a key that writes nothing", "F2", {}],
       ["a shortcut", "k", { ctrlKey: true }],

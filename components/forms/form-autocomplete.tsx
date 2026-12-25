@@ -22,7 +22,7 @@ import { cn } from "@/core/utils/cn";
 import { fieldDescribedBy } from "./field-ids";
 import { useAppForm } from "./form-context";
 import { FormFieldNotes } from "./form-field-notes";
-import { useFormFieldErrors, useResolvedFieldLabel } from "./use-form-field";
+import { useChoiceFieldLock, useFormFieldErrors, useResolvedFieldLabel } from "./use-form-field";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { SelectionOptionsSkeleton, SelectionValueSkeleton } from "./selection-loading";
 import { runUserAction } from "@/core/errors/report-application-error";
@@ -118,6 +118,7 @@ export const FormAutocomplete = observer(
     const resolvedEmptyContent = emptyContent ?? t("Common.inputs.emptyContent");
     const resolvedLabel = useResolvedFieldLabel(id, label);
     const [open, setOpen] = useState(false);
+    const [holdsFocus, setHoldsFocus] = useState(false);
     const [input, setInput] = useState("");
     const [optionResult, setOptionResult] = useState<{
       key: string;
@@ -136,9 +137,8 @@ export const FormAutocomplete = observer(
 
     const { hasError: hasOwnError, message } = useFormFieldErrors(id);
     const hasError = hasOwnError || Boolean(errorId);
-    const isDisabled = Boolean(disabled) || Boolean(store?.isLoading);
-    const isReadOnly = !isDisabled && (Boolean(readOnly) || Boolean(store?.isReadOnly));
-    const canEdit = !isReadOnly && !isDisabled;
+    const { isDisabled, isSaving, isReadOnly, canEdit } = useChoiceFieldLock({ disabled, readOnly });
+    const isPlainText = isReadOnly && !holdsFocus;
     const domId = inputId ?? id;
     const labelId = `${domId}-label`;
     const describedBy = errorId ?? fieldDescribedBy(domId, message);
@@ -333,7 +333,7 @@ export const FormAutocomplete = observer(
 
         const href = chipHref?.(itemKey);
 
-        if (isDisabled || (!onChipClick && !href)) {
+        if (isDisabled || isSaving || (!onChipClick && !href)) {
           return (
             <span key={itemKey} className="inline-flex min-w-0 max-w-full">
               {withClose}
@@ -386,7 +386,7 @@ export const FormAutocomplete = observer(
           </span>
         );
       });
-    }, [selectedItems, selectionMode, renderValue, onChipClick, canEdit, isDisabled, isOptionsLoading, t]);
+    }, [selectedItems, selectionMode, renderValue, onChipClick, canEdit, isDisabled, isSaving, isOptionsLoading, t]);
 
     const fieldClassName = cn(
       "w-full justify-between font-normal h-auto min-h-9 px-3 py-1.5",
@@ -417,8 +417,8 @@ export const FormAutocomplete = observer(
           autoFocus
           aria-describedby={inline ? describedBy : undefined}
           aria-invalid={(inline && hasError) || undefined}
-          disabled={isCreating}
           placeholder={t("Common.table.search")}
+          readOnly={isCreating}
           value={input}
           onKeyDown={(e) => {
             if (e.key === "Enter" && showCreate) {
@@ -503,7 +503,7 @@ export const FormAutocomplete = observer(
       <div className={cn("space-y-1.5", containerClassName)}>
         {resolvedLabel && (
           <div className="flex items-center gap-1.5">
-            <FormLabel fieldId={id} htmlFor={isReadOnly ? undefined : domId} id={labelId}>
+            <FormLabel fieldId={id} htmlFor={isPlainText ? undefined : domId} id={labelId}>
               {resolvedLabel}
 
               {required ? <span className="text-destructive"> *</span> : null}
@@ -514,7 +514,7 @@ export const FormAutocomplete = observer(
         )}
 
         <FormControlRow startAddon={controlStartAddon}>
-          {isReadOnly ? (
+          {isPlainText ? (
             <Button asChild className={fieldClassName} variant="field">
               <div
                 aria-busy={isOptionsLoading || undefined}
@@ -536,15 +536,19 @@ export const FormAutocomplete = observer(
                 <Button
                   aria-busy={isOptionsLoading || undefined}
                   aria-describedby={describedBy}
+                  aria-disabled={isSaving || isReadOnly || undefined}
                   aria-expanded={popoverOpen}
                   aria-invalid={hasError}
                   aria-label={resolvedLabel ? undefined : (ariaLabel ?? resolvedPlaceholder)}
+                  aria-readonly={isSaving || isReadOnly || undefined}
                   className={fieldClassName}
                   disabled={isDisabled}
                   id={domId}
                   role="combobox"
                   type="button"
                   variant="field"
+                  onBlur={() => setHoldsFocus(false)}
+                  onFocus={() => setHoldsFocus(true)}
                 >
                   {selectionContent}
 

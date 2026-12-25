@@ -72,7 +72,7 @@ const EDIT_SURFACE_CLASS =
   "gap-2 rounded-md px-2 py-1 -mx-2 transition-colors hover:bg-foreground/5 focus-within:bg-foreground/5 data-[state=open]:bg-foreground/5";
 const EDIT_TARGET_CLASS = cn(
   EDIT_SURFACE_CLASS,
-  "inline-flex min-h-6 min-w-0 cursor-pointer items-center text-left disabled:cursor-default",
+  "inline-flex min-h-6 min-w-0 cursor-pointer items-center text-left disabled:cursor-default aria-disabled:cursor-default",
   FOCUS_EDGE_CLASS,
 );
 export const EDIT_SPACE_BUTTON_CLASS = "sr-only";
@@ -490,16 +490,18 @@ const InlineSelect = observer(function InlineSelect({
   const result = fieldResult(record, field);
   const current = result?.state === "value" && result.value.kind === "select" ? result.value.value : null;
   return (
-    <DropdownMenu open={open} onOpenChange={setOpen}>
-      <DropdownMenuTrigger asChild disabled={busy}>
+    <DropdownMenu open={open} onOpenChange={(next) => setOpen(next && !busy)}>
+      <DropdownMenuTrigger asChild>
         <button
+          aria-busy={busy || undefined}
+          aria-disabled={busy || undefined}
           aria-label={t("RecordModel.editValue", { field: field.label })}
           className={EDIT_TARGET_CLASS}
           data-edit-target=""
           data-inline-edit={field.id}
           type="button"
           {...selectionHandlers(records, record)}
-          onKeyDown={openOnLetter(records, () => setOpen(true))}
+          onKeyDown={busy ? undefined : openOnLetter(records, () => setOpen(true))}
         >
           {current === null ? <EmptyValueTarget /> : children}
         </button>
