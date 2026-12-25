@@ -50,6 +50,7 @@ import { NO_VALUE_GROUP_KEY } from "@/core/base/grouping/grouping.schema";
 import { useNavigateToHref } from "@/components/shared/use-navigate-to-href";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
+import { useClickAfterDrag } from "@/hooks/use-click-after-drag";
 import { isInteractiveClick } from "./is-interactive-click";
 import type { RecordGroupSummaryResult } from "@/features/records/record-grouping.schema";
 import { BoardGroupingPrompt } from "./board-grouping-prompt";
@@ -526,9 +527,7 @@ export const DataKanbanView = observer(function DataKanbanView<E extends HasCust
   const manualOrder = store.manualOrderActive;
   const [drag, setDrag] = useState<{ itemId: string; fromGroupKey: string; height: number } | null>(null);
   const [target, setTarget] = useState<DropTarget | null>(null);
-  const lastDrop = useRef<{ itemId: string; at: number } | null>(null);
-  const wasDropped = (itemId: string) =>
-    lastDrop.current?.itemId === itemId && Date.now() - lastDrop.current.at < CLICK_AFTER_DROP_MS;
+  const clicks = useClickAfterDrag(CLICK_AFTER_DROP_MS);
 
   const mouseSensor = useSensor(MouseSensor, {
     activationConstraint: { distance: 4 },
@@ -592,7 +591,7 @@ export const DataKanbanView = observer(function DataKanbanView<E extends HasCust
 
   async function handleDragEnd(event: DragEndEvent) {
     const resolved = event.active ? resolveTarget(event.active, event.over) : null;
-    lastDrop.current = { itemId: String(event.active.id), at: Date.now() };
+    clicks.dropped(String(event.active.id));
     setDrag(null);
     setTarget(null);
     if (!supportsDragWriteBack || !writeBackColumnId || !resolved) return;
@@ -674,7 +673,7 @@ export const DataKanbanView = observer(function DataKanbanView<E extends HasCust
       id={dndContextId}
       sensors={sensors}
       onDragCancel={(event) => {
-        lastDrop.current = { itemId: String(event.active.id), at: Date.now() };
+        if (!(event.activatorEvent instanceof KeyboardEvent)) clicks.cancelled(String(event.active.id));
         setDrag(null);
         setTarget(null);
       }}
@@ -759,7 +758,7 @@ export const DataKanbanView = observer(function DataKanbanView<E extends HasCust
                         dragState={drag?.itemId !== itemId ? "idle" : movedPlacement ? "moved" : "origin"}
                         draggable={supportsDragWriteBack && store.canMoveItemBetweenGroups?.(item) !== false}
                         dropTarget={supportsDragWriteBack && manualOrder && group.writable !== false}
-                        dropsClick={() => wasDropped(itemId)}
+                        dropsClick={() => clicks.endsDrag(itemId)}
                         groupKey={group.key}
                         href={cardHref?.(item)}
                         itemId={itemId}
