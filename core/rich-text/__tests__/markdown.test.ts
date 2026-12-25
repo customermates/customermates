@@ -444,6 +444,62 @@ const heading = (...content: object[]) => ({ type: "heading", attrs: { level: 2 
 const written = (...content: object[]) => ({ type: "doc", content });
 const stored = (document: object) => parseMarkdownToJSON(serializeJSONToMarkdown(document));
 
+const bullets = (...items: string[]) => ({
+  type: "bulletList",
+  content: items.map((item) => ({ type: "listItem", content: [paragraph(text(item))] })),
+});
+const numbers = (start: number, ...items: string[]) => ({
+  type: "orderedList",
+  attrs: { start, type: null },
+  content: items.map((item) => ({ type: "listItem", content: [paragraph(text(item))] })),
+});
+const checks = (...items: Array<[string, boolean]>) => ({
+  type: "taskList",
+  content: items.map(([item, checked]) => ({ type: "taskItem", attrs: { checked }, content: [paragraph(text(item))] })),
+});
+
+describe("two lists in a row", () => {
+  const pairs: Array<[string, object, object]> = [
+    ["a check list after bullets", bullets("One"), checks(["Two", true], ["Three", false])],
+    ["bullets after a check list", checks(["One", true], ["Two", false]), bullets("Three")],
+    ["bullets after bullets", bullets("One"), bullets("Two")],
+    ["a check list after a check list", checks(["One", true]), checks(["Two", false])],
+    ["numbers after numbers", numbers(1, "One", "Two"), numbers(1, "Three")],
+    ["a check list after numbers", numbers(1, "One"), checks(["Two", true])],
+  ];
+
+  it.each(pairs)("stay two lists: %s", (_case, first, second) => {
+    expect(stored(written(first, second))).toEqual(written(first, second));
+  });
+
+  it.each(pairs)("stay two lists with an empty line between them: %s", (_case, first, second) => {
+    expect(stored(written(first, { type: "paragraph" }, second))).toEqual(written(first, second));
+  });
+
+  it("stay two lists inside a list and inside a quote", () => {
+    const lists = [bullets("One"), checks(["Two", true])];
+    const nested = written(
+      { type: "bulletList", content: [{ type: "listItem", content: [paragraph(text("Outer")), ...lists] }] },
+      { type: "blockquote", content: lists },
+    );
+
+    expect(stored(nested)).toEqual(nested);
+  });
+
+  it("stay as they are when there are three, and a list on its own keeps its sign", () => {
+    const document = written(
+      bullets("One"),
+      checks(["Two", true]),
+      bullets("Three"),
+      paragraph(text("Four")),
+      bullets("Five"),
+    );
+
+    expect(stored(document)).toEqual(document);
+    expect(serializeJSONToMarkdown(document)).toMatch(/^- One\n+\* \[x\] Two\n+- Three\n+Four\n+- Five$/);
+  });
+});
+
 describe("line break markdown", () => {
   it.each([
     ["at the end of a paragraph", paragraph(text("One"), lineBreak()), "One"],
