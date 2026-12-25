@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { chromium, type Browser, type Locator, type Page } from "@playwright/test";
 import ExcelJS from "exceljs";
 
+import { parseCaptureHomepageArgs } from "./lib/capture-homepage-options";
 import {
   newCaptureContext,
   openReadyPage,
@@ -14,7 +15,6 @@ import {
   type CaptureViewport,
 } from "./lib/capture-page";
 import { captureRevision } from "./lib/capture-revision";
-import { isLoopbackBaseUrl, valueAfter, workerCount } from "./lib/capture-solutions-options";
 
 import { DEMO_DEFAULT_RECORD_TYPE_IDS } from "@/components/marketing/product-demo-src";
 import { findSolution, solutionDataLocaleForUiLocale } from "@/core/solutions/solution-catalog";
@@ -742,25 +742,23 @@ function writeLists(captured: Map<string, Captured>, revision: string): void {
   writeFileSync(join(COMPONENT_ROOT, "homepage-capture-run.json"), `${JSON.stringify(run, null, 2)}\n`);
 }
 
-function argValue(flag: string): string | undefined {
-  const index = process.argv.indexOf(flag);
-  return index > 0 ? valueAfter(process.argv, index, flag) : undefined;
+function narrowed<T extends string>(kind: string, known: readonly T[], wanted: readonly string[]): T[] {
+  const unknown = wanted.filter((name) => !known.some((one) => one === name));
+  if (unknown.length > 0) throw new Error(`Unknown ${kind}: ${unknown.join(", ")}`);
+  return known.filter((name) => wanted.length === 0 || wanted.includes(name));
 }
 
 async function main(): Promise<void> {
-  const baseUrl = (argValue("--base-url") ?? "http://127.0.0.1:3000").replace(/\/+$/u, "");
-  if (!isLoopbackBaseUrl(baseUrl)) throw new Error(`--base-url must point at a local demo instance, got ${baseUrl}`);
-  const revision = captureRevision({
-    allowDirty: process.argv.includes("--allow-dirty"),
-    revision: argValue("--revision") ?? "",
-  });
-  const only = argValue("--only")?.split(",") ?? [];
-  const locales = (argValue("--locales")?.split(",") ?? ASSET_LOCALES).map((code) => {
-    const known = ASSET_LOCALES.find((locale) => locale === code);
-    if (!known) throw new Error(`--locales: ${code} is not an asset locale (${ASSET_LOCALES.join(", ")})`);
-    return known;
-  });
-  const shots = SHOTS.filter((shot) => only.length === 0 || only.includes(shot.name));
+  const options = parseCaptureHomepageArgs(process.argv.slice(2));
+  const { baseUrl } = options;
+  const revision = captureRevision(options);
+  const locales = narrowed("locales", ASSET_LOCALES, options.locales);
+  const names = narrowed(
+    "stills",
+    SHOTS.map((shot) => shot.name),
+    options.only,
+  );
+  const shots = SHOTS.filter((shot) => names.includes(shot.name));
   const looks: Look[] = shots.flatMap((shot) =>
     locales.flatMap((locale) => (["light", "dark"] as const).map((theme) => ({ locale, shot, theme }))),
   );
@@ -768,7 +766,7 @@ async function main(): Promise<void> {
   const browser = await chromium.launch();
 
   try {
-    await mapInParallel(looks, workerCount(argValue("--workers") ?? "1"), async (look) => {
+    await mapInParallel(looks, options.workers, async (look) => {
       const key = lookKey(look.theme, look.shot.name, look.locale);
       captured.set(key, await withRetries(key, () => captureLook(browser, baseUrl, look)));
     });
