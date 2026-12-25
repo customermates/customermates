@@ -5074,7 +5074,8 @@
     "title": "Calendar",
     "truncated": "Some events are outside the display limit. Choose a shorter period or filter a date source. Exports require a complete result.",
     "unavailableSource": "Unavailable date source",
-    "undoMove": "Undo"
+    "undoMove": "Undo",
+    "zoneNote": "Times in {zone}"
   },
   "PlanPause": {
     "banner": "{count, plural, one {# person is paused} other {# people are paused}}. Choose {plan} to bring them back.",

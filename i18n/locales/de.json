@@ -5074,7 +5074,8 @@
     "title": "Kalender",
     "truncated": "Einige Termine überschreiten das Anzeigelimit. Wähle einen kürzeren Zeitraum oder zusätzliche Filter. Exporte erfordern vollständige Ergebnisse.",
     "unavailableSource": "Datumsquelle nicht verfügbar",
-    "undoMove": "Rückgängig"
+    "undoMove": "Rückgängig",
+    "zoneNote": "Zeiten in {zone}"
   },
   "PlanPause": {
     "banner": "{count, plural, one {# Person ist pausiert} other {# Personen sind pausiert}}. Wähle {plan}, um sie zurückzuholen.",

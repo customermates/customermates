@@ -1,3 +1,5 @@
+import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
+
 export type TimeZoneOption = { value: string; label: string; offset: string };
 
 const CURRENT_NAMES: Record<string, string> = {
@@ -31,6 +33,20 @@ function offsetOf(timeZone: string, locale: string, at: Date): string {
   } catch {
     return "";
   }
+}
+
+export function sameTimeZone(left: string, right: string): boolean {
+  const [one, other] = [left, right].map((timeZone) =>
+    currentTimeZoneName(new Intl.DateTimeFormat(DEFAULT_LOCALE, { timeZone }).resolvedOptions().timeZone),
+  );
+  return one === other;
+}
+
+export function timeZonePlace(timeZone: string, locale: string, at: Date): string {
+  const label = timeZoneLabel(timeZone);
+  const place = label.slice(label.lastIndexOf("/") + 1);
+  const offset = offsetOf(timeZone, locale, at);
+  return offset && place !== "UTC" ? `${place} (${offset})` : place;
 }
 
 export function timeZoneMatches(value: string, search: string): number {
