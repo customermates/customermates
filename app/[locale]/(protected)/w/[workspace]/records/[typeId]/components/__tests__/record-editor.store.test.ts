@@ -10,7 +10,24 @@ const mocks = vi.hoisted(() => ({
   mutateRecordAction: vi.fn(),
   getRecordEditorAction: vi.fn(),
 }));
+const transfers = vi.hoisted(
+  () => [] as Array<{ finish: (outcome: { ok: boolean; message: null; aborted: boolean }) => void; aborted: boolean }>,
+);
 vi.mock("../../../actions", () => mocks);
+vi.mock("@/components/records/record-file-upload", () => ({
+  sendRecordFileBytes: () => {
+    const { promise, resolve } = Promise.withResolvers<{ ok: boolean; message: null; aborted: boolean }>();
+    const transfer = { finish: resolve, aborted: false };
+    transfers.push(transfer);
+    return {
+      done: promise,
+      abort: () => {
+        transfer.aborted = true;
+        resolve({ ok: false, message: null, aborted: true });
+      },
+    };
+  },
+}));
 vi.mock("@/core/utils/toast-zod-error-tree", () => ({ toastZodErrorTree: vi.fn() }));
 
 import { RecordEditorStore } from "../record-editor.store";
@@ -52,6 +69,124 @@ const record = (version = 1): RecordDto => ({
 });
 
 beforeEach(() => vi.resetAllMocks());
+
+describe("record editor uploads", () => {
+  const filesId = "22222222-2222-4222-8222-222222222222";
+  const withFiles = (): RecordEditorContext => {
+    const name = model.fields.find((field) => field.id === id("deal.name"));
+    if (!name) throw new Error("The preset has no deal name");
+    const files = { ...name, id: filesId, label: "Documents", valueType: "file" as const, multiple: true };
+    return { ...context("deal"), model: { ...model, fields: [...model.fields, { ...files, required: false }] } };
+  };
+
+  async function startUpload(store: RecordEditorStore) {
+    transfers.length = 0;
+    store.uploads.add([new File(["%PDF"], "contract.pdf")], {
+      fieldId: filesId,
+      room: 1,
+      refusal: "Too many files",
+      failure: "Upload failed",
+      start: () =>
+        Promise.resolve({
+          ok: true,
+          data: { fileId: "uploaded-1", upload: { url: "", method: "PUT" as const, headers: {}, expiresAt: "" } },
+        }),
+      complete: (fileId) => Promise.resolve({ ok: true, data: fileId }),
+      completed: (fileId) => store.onChange(`values.${filesId}`, [fileId]),
+    });
+    await vi.waitFor(() => expect(transfers).toHaveLength(1));
+    return transfers[0];
+  }
+
+  it.each([
+    ["a new record", null, false],
+    ["a record on its page", record(), true],
+  ])("saves %s once its file has arrived, not without it", async (_name, current, onItsPage) => {
+    const store = new RecordEditorStore(root, withFiles(), vi.fn(), onItsPage);
+    store.edit(withFiles(), current);
+    store.onChange(`values.${id("deal.name")}`, "Deal 2");
+    mocks.mutateRecordAction.mockResolvedValue({
+      ok: true,
+      data: { status: "completed", refs: [record().ref], schemaRevision: 1 },
+    });
+    mocks.getRecordEditorAction.mockResolvedValue({ ok: true, data: { ...withFiles(), record: record(2) } });
+    const transfer = await startUpload(store);
+
+    const saving = store.onSubmit();
+    void store.onSubmit();
+    await Promise.resolve();
+    expect(mocks.mutateRecordAction).not.toHaveBeenCalled();
+    expect(store.waitsForUploads).toBe(true);
+    expect(store.isDisabled).toBe(false);
+
+    transfer.finish({ ok: true, message: null, aborted: false });
+    await saving;
+
+    expect(mocks.mutateRecordAction).toHaveBeenCalledOnce();
+    expect(mocks.mutateRecordAction.mock.calls[0][0].mutation.fields).toContainEqual({
+      fieldId: filesId,
+      value: { kind: "file", value: ["uploaded-1"] },
+    });
+    expect(store.waitsForUploads).toBe(false);
+    expect(store.isLoading).toBe(false);
+  });
+
+  it("stays open with its changes when the file does not arrive", async () => {
+    const store = new RecordEditorStore(root, withFiles(), vi.fn());
+    store.edit(withFiles(), null);
+    store.onChange(`values.${id("deal.name")}`, "Deal 2");
+    const transfer = await startUpload(store);
+
+    const saving = store.onSubmit();
+    transfer.finish({ ok: false, message: null, aborted: false });
+    await saving;
+
+    expect(mocks.mutateRecordAction).not.toHaveBeenCalled();
+    expect(store.isOpen).toBe(true);
+    expect(store.waitsForUploads).toBe(false);
+    expect(store.getError(`values.${filesId}`)).toEqual(["Upload failed"]);
+    expect(store.hasUnsavedChanges).toBe(true);
+  });
+
+  it("counts a running upload as unsaved and stops it with the changes it belongs to", async () => {
+    const store = new RecordEditorStore(root, withFiles(), vi.fn());
+    store.edit(withFiles(), record());
+    const discarded = await startUpload(store);
+    expect(store.hasUnsavedChanges).toBe(true);
+    store.resetForm();
+    expect(discarded.aborted).toBe(true);
+    expect(store.hasUnsavedChanges).toBe(false);
+
+    const closed = await startUpload(store);
+    const saving = store.onSubmit();
+    store.close();
+    await saving;
+    expect(closed.aborted).toBe(true);
+    expect(mocks.mutateRecordAction).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["another record", { ...record(), ref: { ...record().ref, recordId: "33333333-3333-4333-8333-333333333333" } }],
+    ["a new record", null],
+  ])("leaves the uploads of a record behind when %s is opened", async (_name, next) => {
+    const store = new RecordEditorStore(root, withFiles(), vi.fn());
+    store.edit(withFiles(), record());
+    (await startUpload(store)).finish({ ok: false, message: null, aborted: false });
+    await vi.waitFor(() => expect(store.uploads.uploads[0].phase).toBe("failed"));
+    store.edit(withFiles(), record(2));
+    expect(store.uploads.uploads).toHaveLength(1);
+    const running = await startUpload(store);
+
+    store.edit(withFiles(), next);
+    running.finish({ ok: true, message: null, aborted: false });
+    await new Promise((resolve) => setTimeout(resolve));
+
+    expect(running.aborted).toBe(true);
+    expect(store.uploads.uploads).toEqual([]);
+    expect(store.form.values[filesId]).toBeUndefined();
+    expect(store.hasUnsavedChanges).toBe(false);
+  });
+});
 
 describe("record editor persistence", () => {
   it("does not claim a channel draft belonging to another editor of the same record", () => {

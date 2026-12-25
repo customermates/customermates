@@ -195,6 +195,7 @@ export class StartRoutineRunInteractor extends AuthenticatedInteractor<StartRout
             triggerPayload: trigger.payload,
             changedFieldLabels: await this.resolveChangedFieldLabels(run.companyId, trigger.payload),
           }),
+          timeZone: routine.timezone ?? undefined,
           retry: false,
         },
         { untrustedOrigin: run.untrustedOrigin },

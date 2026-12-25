@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
 
 import { CenteredCardPage } from "@/components/shared/centered-card-page";
+import { getAuthService } from "@/core/di";
 import { requireAccountState } from "@/features/auth/next/require";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
 import { NOINDEX_NOFOLLOW_METADATA } from "@/core/seo/noindex-metadata";
@@ -28,6 +29,7 @@ export default async function VerifyEmailPage({ searchParams }: Props) {
   const params = await searchParams;
   const onboardingIntent = await resolveOnboardingIntent(params[ONBOARDING_INTENT_QUERY_PARAM]);
   const locale = await getLocale();
+  const codeInServerLog = getAuthService().writesCodesToTheLog();
 
   const activeIntent = onboardingIntent.status === "valid" ? onboardingIntent : null;
   const invitation = activeIntent?.type === "invitation" ? activeIntent : null;
@@ -39,6 +41,7 @@ export default async function VerifyEmailPage({ searchParams }: Props) {
       return (
         <CenteredCardPage>
           <VerifyEmailCard
+            codeInServerLog={codeInServerLog}
             email={current.sessionUser.email}
             inviterName={invitation.inviterName}
             onboardingIntent={invitation.intent}
@@ -77,6 +80,7 @@ export default async function VerifyEmailPage({ searchParams }: Props) {
   return (
     <CenteredCardPage>
       <VerifyEmailCard
+        codeInServerLog={codeInServerLog}
         email={resolution.sessionUser?.email ?? (pendingSignup ? (pendingEmail ?? undefined) : undefined)}
         inviterName={invitation?.inviterName}
         onboardingIntent={activeIntent?.intent}

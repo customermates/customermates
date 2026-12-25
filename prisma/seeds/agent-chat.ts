@@ -18,15 +18,15 @@ type SeedConversation = {
 const ACTIVE_ANSWER = [
   "Here are the open deals worth your attention this quarter, ranked by weighted value:",
   "",
-  "| Deal | Organization | Stage | Value |",
-  "| --- | --- | --- | --- |",
-  "| Northgate Logistics – warehouse network and support | Northgate Logistics | Conversation | $16,000 |",
-  "| Kessler Dental – managed support renewal | Kessler Dental Practice | Proposal sent | $6,720 |",
-  "| Maple & Finch – office network setup | Maple & Finch Law | Proposal sent | $3,950 |",
-  "| Oakridge Property – support for three offices | Oakridge Property Management | New | $7,680 |",
-  "| Harbourview Hotel – managed support | Harbourview Hotel | New | $5,760 |",
+  "| Deal | Company | Stage | Value | Weighted |",
+  "| --- | --- | --- | --- | --- |",
+  "| Northgate Logistics – warehouse network and support | Northgate Logistics | Conversation | $16,000 | $6,400 |",
+  "| Kessler Dental – managed support renewal | Kessler Dental Practice | Proposal sent | $6,720 | $4,032 |",
+  "| Maple & Finch – office network setup | Maple & Finch Law | Proposal sent | $3,950 | $2,370 |",
+  "| Pinecrest Veterinary – email migration | Pinecrest Veterinary Clinic | Qualified | $3,150 | $788 |",
+  "| Oakridge Property – support for three offices | Oakridge Property Management | New | $7,680 | $768 |",
   "",
-  "Two things stand out: the Kessler renewal is due this month and Hannah still wants the updated workstation count, and the Northgate site visit is the step that decides your largest deal. I would send the Kessler summary first and prepare the walkthrough with Ethan.",
+  "Two things stand out: the next step on the Kessler renewal is overdue, because the workstation count is still open, and the Northgate site visit is the step that decides your largest deal. I would send the Kessler summary first and prepare the walkthrough with Ethan.",
 ].join("\n");
 
 const CONVERSATIONS: SeedConversation[] = [

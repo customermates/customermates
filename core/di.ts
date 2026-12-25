@@ -154,6 +154,7 @@ import { RecordTrashHandler } from "@/features/records/record-trash.handler";
 import { ConfigurationTrashHandler } from "@/features/records/configuration-trash.handler";
 import { PurgeExpiredTrashInteractor } from "@/features/trash/purge-expired-trash.interactor";
 import { PurgeCompanyTrashInteractor } from "@/features/trash/purge-company-trash.interactor";
+import { BeginScheduledJobsInteractor } from "@/features/scheduled-jobs/begin-scheduled-jobs.interactor";
 import { PrismaBillingUsageRepo } from "@/features/billing-usage/prisma-billing-usage.repository";
 import { ReconcileBillingUsageInteractor } from "@/features/billing-usage/reconcile-billing-usage.interactor";
 import { ReconcileWorkspaceBillingUsageInteractor } from "@/features/billing-usage/reconcile-workspace-billing-usage.interactor";
@@ -966,6 +967,8 @@ const entityTrashHandlers = (companyId?: string) => {
 };
 export const getPurgeExpiredTrashInteractor = () =>
   new PurgeExpiredTrashInteractor(getTrashRepo(), getBackgroundTaskService());
+export const getBeginScheduledJobsInteractor = () =>
+  new BeginScheduledJobsInteractor(getBackgroundTaskService(), getTrashRepo(), getAutomationRuleRepo());
 export const getPurgeCompanyTrashInteractor = () => new PurgeCompanyTrashInteractor(getTrashRepo, getTrashKindHandlers);
 export const getBillingUsageRepo = () => new PrismaBillingUsageRepo();
 export const getReconcileBillingUsageInteractor = () =>

@@ -83,6 +83,13 @@ export function resolvePostalCodeDataUrl(value: string | undefined): string | nu
   return resolveOptionalHttpUrl("POSTAL_CODE_DATA_URL", normalized) ?? null;
 }
 
+const TEMPLATE_RESEND_API_KEY = "xxx";
+
+export function resolveResendApiKey(source: Environment): string | undefined {
+  const key = source.RESEND_API_KEY?.trim();
+  return key && key.toLowerCase() !== TEMPLATE_RESEND_API_KEY ? key : undefined;
+}
+
 export function resolveOperatorEmail(source: Environment): string {
   return source.RESEND_OPERATOR_EMAIL?.trim() || source.RESEND_FROM_EMAIL?.trim() || "";
 }

@@ -66,6 +66,7 @@ import { DataViewProposalSchema } from "@/core/data-view/data-view-proposal.sche
 import { rememberViewProposal } from "@/core/data-view/view-query-drafts";
 import { actionData, actionDataOrNull } from "@/core/utils/action-data";
 import { actorScope, readStoredJson, writeStoredJson } from "@/core/utils/browser-storage";
+import { browserTimeZone } from "@/core/utils/time-zone";
 import { workspaceApiUrl } from "@/core/navigation/workspace-api-url";
 import { BREAKPOINT_QUERY } from "@/hooks/use-media-query";
 
@@ -97,6 +98,7 @@ export type AgentChatItem =
       pageRoute: string;
       contexts?: AgentContextAttachment[];
       retry?: boolean;
+      received?: boolean;
       at?: Date;
     }
   | {
@@ -405,6 +407,7 @@ export class AgentChatStore extends BaseStore {
       isAwaitingAssistantResponse: computed,
       isContinuingAfterApproval: computed,
       hasPendingComposerUploads: computed,
+      hasUnsentMessage: computed,
       canApplyRouteReload: computed,
       canInterrupt: computed,
       hasPendingRouteReload: computed,
@@ -507,6 +510,16 @@ export class AgentChatStore extends BaseStore {
       this.streamStatus === "working" &&
       latestItem?.kind === "approval" &&
       latestItem.resolution !== null
+    );
+  }
+
+  get hasUnsentMessage() {
+    const latestItem = this.items.at(-1);
+    return Boolean(
+      this.composerDraft.trim() ||
+        this.queuedPrompt ||
+        (this.isWorking && !this.activeTurnAdmissionConfirmed) ||
+        (latestItem?.kind === "turn_error" && !latestItem.retry && !latestItem.received),
     );
   }
 
@@ -1613,6 +1626,7 @@ export class AgentChatStore extends BaseStore {
             contexts,
             pageContext: { route: pageRoute },
             locale: appLocaleOrDefault(this.rootStore.localeStore.locale),
+            timeZone: browserTimeZone(),
             retry: Boolean(options.retry),
           }),
         },
@@ -1648,7 +1662,7 @@ export class AgentChatStore extends BaseStore {
             }
           });
           if (workspaceChanged) notifyWorkspaceChanged();
-          else reportApplicationError(new Error("The assistant cannot send messages in demo mode."));
+          else this.toastError("AgentChat.errors.demo");
           return;
         }
         const bodyConversationId =
@@ -1758,6 +1772,7 @@ export class AgentChatStore extends BaseStore {
             pageRoute,
             contexts,
             retry: this.activeTurnDisposition === "failed",
+            received: this.activeTurnAdmissionConfirmed,
             at: new Date(),
           });
         }
@@ -2332,6 +2347,7 @@ export class AgentChatStore extends BaseStore {
   private markActiveTurnRecoveryFailed(clientRequestId?: string) {
     const userIndex = this.items.findLastIndex((item) => item.kind === "user");
     const user = this.items[userIndex];
+    const received = this.activeTurnAdmissionConfirmed;
     this.requestRouteRefreshForActiveTurn(null, this.activeTurnHasSuccessfulMutation);
     this.activeTurnCompleted = true;
     this.activeTurnFailed = true;
@@ -2360,6 +2376,7 @@ export class AgentChatStore extends BaseStore {
       pageRoute: this.activeTurnPageRoute ?? this.currentPageRoute(),
       contexts: user.contexts ?? [],
       retry: false,
+      received,
       at: new Date(),
     });
   }

@@ -242,6 +242,28 @@ describeDatabase("Command resolver", { timeout: 240_000 }, () => {
     expect(prompt).not.toContain("Open pipeline");
   });
 
+  it.each([
+    ["2026-12-31T23:30:00.000Z", "Europe/Berlin", "2027-01-01"],
+    ["2026-12-31T11:30:00.000Z", "Pacific/Auckland", "2027-01-01"],
+    ["2027-01-01T09:00:00.000Z", "Pacific/Honolulu", "2026-12-31"],
+    ["2026-12-31T23:30:00.000Z", undefined, "2026-12-31"],
+  ])("tells the model at %s the day it is in %s", async (now, timeZone, today) => {
+    model.generate.mockResolvedValue({
+      output: { kind: "none", list: null, view: null, command: null, filters: [] },
+      charge: null,
+    });
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date(now) });
+    try {
+      await runWithTenant(actors.admin, () =>
+        resolver.invoke({ query: "deals closing this month", locale: "en", timeZone }),
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+    const [{ prompt }] = model.generate.mock.calls[0] as [Prompted];
+    expect(prompt).toContain(`Today: ${today}\n`);
+  });
+
   it("refuses without credits or hosted AI and calls no model", async () => {
     usage.prepareRetrieval.mockResolvedValue(null);
     usage.getUsageSummary.mockResolvedValue({ blockedReason: "credits_exhausted" });

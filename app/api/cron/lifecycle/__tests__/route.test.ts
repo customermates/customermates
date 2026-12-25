@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const invokes = vi.hoisted(() => Array.from({ length: 24 }, () => vi.fn(() => Promise.resolve())));
+const beginScheduledJobs = vi.hoisted(() => vi.fn(() => Promise.resolve({ keepRemovedFiles: false, datesFrom: null })));
 const sentry = vi.hoisted(() => ({ captureException: vi.fn() }));
 const mockEnv = vi.hoisted(() => ({
   APP_MODE: "cloud" as "cloud" | "demo" | "self-hosted",
@@ -13,6 +14,7 @@ vi.mock("@/env", () => ({ env: mockEnv }));
 vi.mock("@/core/observability/server", () => sentry);
 
 vi.mock("@/core/di", () => ({
+  getBeginScheduledJobsInteractor: () => ({ invoke: beginScheduledJobs }),
   getSendWelcomeAndDemoInteractor: () => ({ invoke: invokes[0] }),
   getSendTrialExtensionOfferInteractor: () => ({ invoke: invokes[1] }),
   getDeactivateUsersAfterSubscriptionGracePeriodInteractor: () => ({
@@ -51,6 +53,8 @@ import { UnipileRequestError } from "@/ee/messaging/unipile-request-error";
 
 const RETENTION_STEPS = [6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23];
 const UNIPILE_STEPS = [3, 4, 5];
+const PURGE_EXPIRED_TRASH = 9;
+const PURGE_EXPIRED_RECORD_FILES = 13;
 const EXPIRE_AD_ATTRIBUTION = 6;
 const UPLOAD_AD_CONVERSIONS = 22;
 
@@ -94,6 +98,7 @@ describe("lifecycle cron", () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ ok: true });
     expect(calledSteps()).toEqual(invokes.map((_, index) => index));
+    expect(beginScheduledJobs).not.toHaveBeenCalled();
   });
 
   it("runs only the retention steps on a self-hosted instance", async () => {
@@ -106,6 +111,23 @@ describe("lifecycle cron", () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ ok: true });
     expect(calledSteps()).toEqual(RETENTION_STEPS);
+  });
+
+  it("empties neither Trash nor removed files on a self-hosted instance before it knows since when the jobs run", async () => {
+    mockEnv.APP_MODE = "self-hosted";
+    mockEnv.VERCEL_ENV = undefined;
+    beginScheduledJobs.mockRejectedValueOnce(new Error("the database is away"));
+    await expect(callLifecycle()).rejects.toThrow(
+      "Lifecycle steps failed: purgeExpiredTrash (the database is away), purgeExpiredRecordFiles (the database is away)",
+    );
+    expect(calledSteps()).toEqual(
+      RETENTION_STEPS.filter((step) => step !== PURGE_EXPIRED_TRASH && step !== PURGE_EXPIRED_RECORD_FILES),
+    );
+
+    vi.clearAllMocks();
+    beginScheduledJobs.mockResolvedValueOnce({ keepRemovedFiles: true, datesFrom: null });
+    await callLifecycle();
+    expect(calledSteps()).toEqual(RETENTION_STEPS.filter((step) => step !== PURGE_EXPIRED_RECORD_FILES));
   });
 
   it("skips the Unipile cleanups when Unipile is not configured", async () => {

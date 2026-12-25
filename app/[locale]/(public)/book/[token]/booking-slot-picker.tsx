@@ -115,6 +115,11 @@ function monthStartOf(day: Date): string {
   return calendarDateOf(day.getFullYear(), day.getMonth() + 1, 1);
 }
 
+function monthOf(key: string): Date {
+  const { year, month } = calendarDateParts(key);
+  return new Date(year, month - 1, 1);
+}
+
 const CALENDAR_CLASS = cn(
   "w-full bg-transparent p-0 [--cell-size:2.75rem] @2xl/booking:[--cell-size:2.5rem]",
   "[&_button[data-day]]:aspect-auto [&_button[data-day]]:size-full [&_button[data-day]]:min-w-0 [&_button[data-day]]:text-sm",
@@ -201,7 +206,9 @@ export function BookingSlotPicker({
   const dates = useMemo(() => [...byDate.keys()].sort(), [byDate]);
   const selectedDate = date && byDate.has(date) ? date : (dates[0] ?? null);
   const selectedDay = parseLocalDay(selectedDate ?? undefined);
-  const shownMonth = month ?? selectedDay ?? openedAt;
+  const firstMonth = monthOf(zonedDate(openedAt, timeZone));
+  const lastMonth = monthOf(zonedDate(horizonEndsAt, timeZone));
+  const shownMonth = month ?? selectedDay ?? firstMonth;
   const shownMonthStart = monthStartOf(shownMonth);
   const shownMonthEnd = endOfCalendarMonth(shownMonthStart);
   const monthDates = dates.filter((key) => startOfCalendarMonth(key) === shownMonthStart);
@@ -209,8 +216,6 @@ export function BookingSlotPicker({
     selectedDate && startOfCalendarMonth(selectedDate) === shownMonthStart ? selectedDate : (monthDates[0] ?? null);
   const daySlots = dayDate ? (byDate.get(dayDate) ?? []) : [];
   const nextFreeDate = dates.find((key) => key > shownMonthEnd) ?? null;
-  const horizonEnd = new Date(horizonEndsAt);
-  const lastMonth = new Date(horizonEnd.getFullYear(), horizonEnd.getMonth(), 1);
   const dayHeading = daySlots[0]
     ? new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", timeZone }).format(
         new Date(daySlots[0].startsAt),
@@ -239,9 +244,8 @@ export function BookingSlotPicker({
   }
 
   function jumpTo(key: string) {
-    const { year, month: monthNumber } = calendarDateParts(key);
     setDate(key);
-    showMonthOf(new Date(year, monthNumber - 1, 1));
+    showMonthOf(monthOf(key));
     onSelect(null);
   }
 
@@ -258,7 +262,7 @@ export function BookingSlotPicker({
           mode="single"
           month={shownMonth}
           selected={parseLocalDay(dayDate ?? undefined)}
-          startMonth={openedAt}
+          startMonth={firstMonth}
           onMonthChange={showMonthOf}
           onSelect={(day) => {
             if (!day) return;

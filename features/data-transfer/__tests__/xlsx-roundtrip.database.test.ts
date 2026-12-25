@@ -223,6 +223,7 @@ describeRoundTrip("XLSX export and import round trip", () => {
         filters: [],
         relationships: [],
         sort: [],
+        timeZone: "Europe/Berlin",
       }),
     );
     if (!exported.ok) throw new Error("Workbook export failed");
@@ -261,6 +262,7 @@ describeRoundTrip("XLSX export and import round trip", () => {
           ? { ok: true, data: { records: result.data.records, total: result.data.total } }
           : { ok: false };
       },
+      readList: () => Promise.resolve(null),
       listMembers: () =>
         Promise.resolve({
           members: [seed.owner, seed.other].map((user) => ({
@@ -281,6 +283,8 @@ describeRoundTrip("XLSX export and import round trip", () => {
       {
         recordId: englishMessages.DataTransfer.xlsxImport.recordId,
         assignedTo: englishMessages.RecordModel.assignedTo,
+        firstName: englishMessages.Common.filters.fields.firstName,
+        lastName: englishMessages.Common.filters.fields.lastName,
         rangeStart: englishMessages.RecordModel.rangeStart,
         rangeEnd: englishMessages.RecordModel.rangeEnd,
         addressParts: {
@@ -294,6 +298,8 @@ describeRoundTrip("XLSX export and import round trip", () => {
       },
       ports,
       "de",
+      null,
+      "America/New_York",
     );
     const workbook = exported.data.workbook;
     await store.load(
@@ -314,7 +320,7 @@ describeRoundTrip("XLSX export and import round trip", () => {
     await store.advance(String);
     expect(store.previewRows.flatMap((row) => row.issues)).toEqual([]);
     await store.advance(String);
-    store.setMode("update");
+    await store.setMode("update");
     expect(store.matchKey).toBe("recordId");
     await store.advance((issue) => `${issue.code}:${issue.value ?? ""}`);
     expect(store.summary).toEqual({ created: 0, updated: 1, skipped: 0, failed: [], warned: [] });

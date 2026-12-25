@@ -7,6 +7,7 @@ export type AgentJobPromptContext = {
   locale: string;
   workspaceName: string | null;
   ruleName: string | null;
+  timeZone?: string;
   promptUntrusted: boolean;
   maxToolCalls: number;
   maxMinutes: number;
@@ -16,6 +17,7 @@ export function buildAgentJobSystemPrompt(context: AgentJobPromptContext): strin
   const base = agentSystemPromptParts({
     userName: context.userName,
     locale: context.locale,
+    timeZone: context.timeZone,
     surface: "routine",
     triggerEvent: null,
     webSearchEnabled: false,

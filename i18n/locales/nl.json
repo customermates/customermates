@@ -550,6 +550,7 @@
     },
     "errors": {
       "approvalFailed": "De goedkeuring kon niet worden bezorgd.",
+      "demo": "Mate antwoordt niet in deze gedeelde demo. De chats die je ziet zijn voorbeelden. Start je eigen workspace om Mate iets te vragen.",
       "limitReached": "Er zijn te weinig AI-credits over om nog een verzoek te starten.",
       "sendFailed": "Mate kon je bericht niet verwerken.",
       "stopFailed": "Mate kon niet worden gestopt. Er wordt opnieuw verbinding gemaakt, zodat je het nog eens kunt proberen.",
@@ -1993,6 +1994,7 @@
       "bookingHostsNotAllowed": "Alleen een beheerder kan andere leden als hosts toevoegen.",
       "bookingHostWithoutCalendar": "Dit lid heeft geen gekoppelde agenda en kan geen host van een boekingspagina zijn.",
       "bookingHoursInvalid": "Het einde moet na het begin liggen.",
+      "bookingHoursOverlap": "De tijden van één dag mogen elkaar niet overlappen.",
       "bookingImageRequired": "Upload een afbeelding, of kies een andere optie bij ‘Afbeelding’.",
       "bookingLinkHasUpcomingBookings": "Deze boekingspagina heeft nog aankomende boekingen ({count}). Pauzeer de pagina met de schakelaar of annuleer eerst deze boekingen.",
       "bookingLinkLimitReached": "Je kunt maximaal {limit} boekingspagina's hebben. Verwijder er een om een nieuwe te maken.",
@@ -3200,17 +3202,21 @@
       "column": "Kolom {name}",
       "create": "Nieuwe records",
       "created": "{count, plural, one {# record aangemaakt} other {# records aangemaakt}}",
+      "createdIn": "{count, plural, one {# record} other {# records}} aangemaakt in {list}",
       "createHint": "Elke geldige rij wordt een nieuw record.",
+      "createIn": "{count, plural, one {# nieuw record} other {# nieuwe records}} aanmaken in {list}",
       "duplicate": "Een andere kolom vult dit veld al.",
       "failed": "{count, plural, one {# rij mislukt} other {# rijen mislukt}}",
       "fields": "Velden",
       "fileHint": "Kies een Excel-werkmap (.xlsx), een CSV-bestand of een Customermates-JSON-export voor deze lijst.",
-      "importing": "{processed} van {total} rijen verwerkt",
-      "importProgress": "Verwerkte rijen",
+      "foreignRecordIds": "Geen enkel record dat je in deze lijst ziet, heeft een van de record-ID's uit het bestand. Die kolom wordt daarom niet gebruikt.",
+      "importing": "{processed} van {total} records verwerkt",
+      "importProgress": "Verwerkte records",
       "issues": {
+        "alreadyLinked": "Al gekoppeld aan een ander record, dus “{value}” is niet gekoppeld.",
         "ambiguousMatch": "Meerdere bestaande records komen overeen met deze rij.",
         "ambiguousMember": "Meerdere leden komen overeen met “{value}”.",
-        "ambiguousRecord": "Meerdere records heten “{value}”.",
+        "ambiguousRecord": "Meerdere records heten “{value}”, dus deze koppeling blijft leeg.",
         "currencyMismatch": "“{value}” gebruikt een andere valuta dan dit veld.",
         "duplicateMatch": "Een andere rij werkt al hetzelfde record bij.",
         "fileNotImportable": "Bestanden kunnen niet vanuit een spreadsheet worden geïmporteerd. Upload ze in plaats daarvan bij het record.",
@@ -3218,29 +3224,39 @@
         "invalidChannel": "“{value}” is geen e-mailadres, telefoonnummer of profiellink.",
         "invalidDate": "“{value}” is geen datum.",
         "invalidNumber": "“{value}” is geen getal.",
+        "invalidPhone": "“{value}” is geen geldig telefoonnummer, dus het wordt weggelaten.",
+        "invalidPhoneIn": "“{value}” is geen geldig telefoonnummer (land: {country}), dus het wordt weggelaten.",
         "invalidRecordId": "“{value}” is geen record-ID.",
         "invalidUrl": "“{value}” is geen webadres dat begint met http:// of https://.",
         "invalidValue": "“{value}” is geen geldige waarde.",
         "lookupUnavailable": "“{value}” kon niet worden gecontroleerd omdat het opzoeken is mislukt.",
         "missingMatchValue": "De kolom die voor het vergelijken wordt gebruikt, is leeg.",
         "noMatch": "Geen bestaand record komt overeen met deze rij.",
-        "required": "{value} is verplicht.",
+        "recordNotCreated": "“{value}” kon niet worden aangemaakt, dus deze koppeling blijft leeg. {reason}",
+        "required": "{value} is verplicht voor nieuwe records.",
         "restricted": "Je kunt niet alle velden van het overeenkomende record lezen.",
+        "singleRecord": "Hier kan maar één record worden gekoppeld, dus “{value}” wordt weggelaten.",
         "tooManyValues": "Een cel kan maximaal 100 waarden bevatten.",
         "unknownCountry": "“{value}” is geen land.",
         "unknownMember": "Geen lid komt overeen met “{value}”.",
         "unknownOption": "“{value}” is geen optie van dit veld.",
-        "unknownRecord": "Geen gekoppeld record heet “{value}”."
+        "unknownRecord": "Geen gekoppeld record heet “{value}”, dus deze koppeling blijft leeg."
       },
+      "leftOut": "{count, plural, one {# kolom wordt} other {# kolommen worden}} niet geïmporteerd: {columns}.",
+      "linksStayEmpty": "Die koppelingen blijven leeg.",
       "lookupFailed": "De bestaande records konden niet worden geladen. Sluit het dialoogvenster en probeer het opnieuw.",
       "mappingHint": "Kies het veld dat elke kolom vult. Kolommen die je overslaat, worden niet geïmporteerd.",
       "matchBy": "Bestaande records vergelijken op",
       "matchHint": "Rijen zonder overeenkomend record worden overgeslagen. Lege cellen behouden de huidige waarde.",
+      "missingFields": "Nieuwe records hebben {fields} nodig, maar geen enkele kolom vult {count, plural, one {dit veld} other {deze velden}}. Wijs een kolom toe of voeg er een toe aan je bestand.",
+      "more": "+{count} meer",
       "moreFailures": "{count, plural, one {# andere mislukte rij wordt} other {# andere mislukte rijen worden}} niet getoond.",
-      "moreWarnings": "{count, plural, one {# andere rij met een adreswaarschuwing wordt} other {# andere rijen met een adreswaarschuwing worden}} niet getoond.",
+      "moreWarnings": "{count, plural, one {# andere rij met een waarschuwing wordt} other {# andere rijen met een waarschuwing worden}} niet getoond.",
       "next": "Volgende",
       "noMatchColumn": "Wijs de record-ID of een tekst-, URL- of getalveld toe om bestaande records te vergelijken.",
+      "notInList": "{count, plural, one {# naam uit je bestand staat} other {# namen uit je bestand staan}} nog niet in {list}: {names}.",
       "other": "Meer",
+      "phoneCountry": "Land van {count, plural, one {# telefoonnummer} other {# telefoonnummers}} zonder landcode",
       "previewHint": "{count, plural, =0 {De eerste {rows} rijen hebben geen problemen.} one {# van de eerste {rows} rijen heeft een probleem.} other {# van de eerste {rows} rijen hebben problemen.}} Rijen met problemen worden niet geïmporteerd.",
       "problems": {
         "empty": "De werkmap heeft geen blad met een koptekstrij en gegevens.",
@@ -3265,9 +3281,11 @@
         "result": "Importeer de rijen"
       },
       "stepsLabel": "Importstappen",
+      "timeZone": "Tijden in {columns} worden gelezen in de tijdzone {timeZone}.",
+      "timeZoneShown": "Het voorbeeld toont ze in jouw tijdzone, {timeZone}.",
       "update": "Bestaande records",
       "updated": "{count, plural, one {# record bijgewerkt} other {# records bijgewerkt}}",
-      "warned": "{count, plural, one {# rij geïmporteerd met een adreswaarschuwing} other {# rijen geïmporteerd met adreswaarschuwingen}}"
+      "warned": "{count, plural, one {# rij geïmporteerd met een waarschuwing} other {# rijen geïmporteerd met waarschuwingen}}"
     }
   },
   "DataView": {
@@ -3426,7 +3444,9 @@
     }
   },
   "DemoSignup": {
-    "cta": "Start je eigen workspace"
+    "cta": "Start je eigen workspace",
+    "metaTitle": "Live demo, zonder registratie",
+    "note": "Gedeelde demo, er wordt niets opgeslagen."
   },
   "Diagrams": {
     "noData": "Geen gegevens beschikbaar",
@@ -3542,6 +3562,7 @@
     "errors": {
       "expired": "Die code is verlopen. Vraag een nieuwe aan.",
       "invalid": "Die code klopt niet. Controleer de nieuwste e-mail en probeer het opnieuw.",
+      "invalidServerLog": "Die code klopt niet. Gebruik de nieuwste code uit het applog.",
       "signedOut": "Je sessie is verlopen. Log opnieuw in om je e-mailadres te bevestigen.",
       "tooManyAttempts": "Te veel onjuiste pogingen. Vraag een nieuwe code aan."
     },
@@ -3551,6 +3572,7 @@
     "resend": "Nieuwe code sturen",
     "resendIn": "Nieuwe code over {seconds} s",
     "sent": "We hebben een nieuwe code naar {email} gestuurd.",
+    "sentToServerLog": "Er staat een nieuwe code in het applog.",
     "submit": "Bevestigen"
   },
   "EmailLayout": {
@@ -3693,6 +3715,7 @@
   },
   "ForgotPasswordForm": {
     "backToSignIn": "Weet je je wachtwoord weer? <backToSignInLink>Inloggen</backToSignInLink>",
+    "emailNotConfigured": "Op deze server is geen e-mailverzending ingesteld, dus hij kan je geen resetlink sturen. Wie de server beheert, kan e-mailverzending instellen.",
     "resetLinkInvalid": "De resetlink is verlopen. Vraag een nieuwe link aan.",
     "sendCta": "Resetlink verzenden",
     "sentBody": "We hebben een link om je wachtwoord opnieuw in te stellen naar {email} gestuurd. Open hem om een nieuw wachtwoord te kiezen.",
@@ -7116,7 +7139,9 @@
   },
   "VerifyEmailCard": {
     "body": "Voer de 6-cijferige code in die we naar <strong>{email}</strong> hebben gestuurd. Geen geldige code bij de hand? Vraag een nieuwe aan.",
+    "bodyServerLog": "Op deze server is geen e-mail ingesteld. De 6-cijferige code voor <strong>{email}</strong> staat in het applog, waar degene die de server beheert hem kan lezen:",
     "existingAccountNote": "Heeft dit adres al een account, dan hebben we in plaats van een code een inloglink gestuurd.",
+    "existingAccountNoteServerLog": "Heeft dit adres al een account, dan staat er geen nieuwe code in het log. Log dan in.",
     "invitationFrom": "Uitnodiging van {inviterName}",
     "retiredLink": "E-mailadressen worden nu bevestigd met een code in plaats van een link. Vraag een nieuwe code aan en voer hem hier in.",
     "retiredLinkSignedOut": "E-mailadressen worden nu bevestigd met een code in plaats van een link. Log in en voer daarna de code in die we je sturen.",

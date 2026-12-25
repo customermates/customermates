@@ -79,8 +79,6 @@ REQUIRED_VARS=(
   POSTGRES_PASSWORD
   POSTGRES_DB
   BETTER_AUTH_SECRET
-  RESEND_API_KEY
-  RESEND_OPERATOR_EMAIL
 )
 
 for VAR in "${REQUIRED_VARS[@]}"; do
@@ -90,9 +88,24 @@ for VAR in "${REQUIRED_VARS[@]}"; do
   fi
 done
 
+# "XXX" is the placeholder of templates before v1.7.1 and counts as no key.
+MAIL_KEY="${RESEND_API_KEY:-}"
+if [ "$MAIL_KEY" = "XXX" ]; then
+  MAIL_KEY=""
+fi
+
+if [ -n "$MAIL_KEY" ] && [ -z "${RESEND_OPERATOR_EMAIL:-}" ]; then
+  echo "ERROR: RESEND_OPERATOR_EMAIL is required in .env when RESEND_API_KEY is set"
+  exit 1
+fi
+
 docker compose pull app
 docker compose up -d postgres
 docker compose run --rm app npx prisma migrate deploy
 docker compose up -d app
 docker compose ps
 echo "Setup completed. Open ${BASE_URL}/auth/signup"
+if [ -z "$MAIL_KEY" ]; then
+  echo "RESEND_API_KEY is not set, so no email goes out. The confirmation code of a new account is in the app log:"
+  echo '  docker compose logs app | grep "Confirmation code"'
+fi

@@ -4,11 +4,14 @@ import { getTenantUser, isTenantGuardBypassed } from "@/core/decorators/tenant-c
 import { env } from "@/env";
 import { serializedPgAdapter } from "./serialized-pg-adapter";
 
+const CONNECTION_MAX_WAIT_MS = 20_000;
+
 const adapter = serializedPgAdapter(env.DATABASE_URL);
 
 const globalForPrisma = global as unknown as { prisma: PrismaClient };
 
-const basePrisma = globalForPrisma.prisma || new PrismaClient({ adapter });
+const basePrisma =
+  globalForPrisma.prisma || new PrismaClient({ adapter, transactionOptions: { maxWait: CONNECTION_MAX_WAIT_MS } });
 
 const COMPANY_MODEL = "Company";
 

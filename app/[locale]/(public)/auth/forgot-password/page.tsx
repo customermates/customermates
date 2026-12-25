@@ -5,6 +5,7 @@ import { getLocale } from "next-intl/server";
 
 import { ForgotPasswordForm } from "./forgot-password-form";
 
+import { getEmailService } from "@/core/di";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { requireUnauthenticated } from "@/features/auth/next/require";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
@@ -50,7 +51,11 @@ export default async function ForgotPasswordPage({ searchParams }: Props) {
 
   return (
     <CenteredCardPage>
-      <ForgotPasswordForm inviterName={invitation?.inviterName} onboardingIntent={activeIntent?.intent} />
+      <ForgotPasswordForm
+        emailConfigured={getEmailService().isConfigured()}
+        inviterName={invitation?.inviterName}
+        onboardingIntent={activeIntent?.intent}
+      />
     </CenteredCardPage>
   );
 }

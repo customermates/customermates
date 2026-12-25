@@ -6,6 +6,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { RootStore } from "@/core/stores/root.store";
 import type { NotificationDto, NotificationInbox } from "@/features/notifications/notification.schema";
 
 const harness = vi.hoisted(() => ({
@@ -93,7 +94,7 @@ const onNavigate = vi.fn();
 
 async function render(page: NotificationInbox, unreadCount = page.unreadCount) {
   harness.getNotificationsAction.mockResolvedValue({ ok: true, data: page });
-  store = new NotificationsStore();
+  store = new NotificationsStore({ appMode: "self-hosted" } as RootStore);
   runInAction(() => (store.unreadCount = unreadCount));
   await act(async () => {
     root.render(<NotificationsPanel settingsHref="/settings/profile#prefs" store={store} onNavigate={onNavigate} />);
@@ -150,7 +151,7 @@ afterEach(() => {
 describe("NotificationsPanel", () => {
   it("shows a skeleton until the newest notifications arrive", async () => {
     harness.getNotificationsAction.mockReturnValue(new Promise(() => undefined));
-    store = new NotificationsStore();
+    store = new NotificationsStore({ appMode: "self-hosted" } as RootStore);
     await act(async () => {
       root.render(<NotificationsPanel settingsHref="/settings" store={store} onNavigate={onNavigate} />);
       await Promise.resolve();

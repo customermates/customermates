@@ -1,5 +1,6 @@
 import { PermissionService } from "@/core/base/permission.service";
-import type { RecordScalar } from "@/features/records/record-model.schema";
+import type { Action } from "@/generated/prisma";
+import type { CalculatedValue, RecordModel, RecordScalar } from "@/features/records/record-model.schema";
 import type { RecordMutation } from "@/features/records/record-query.schema";
 import type { SpreadsheetLocale } from "@/features/data-transfer/spreadsheet/spreadsheet.schema";
 import type { XlsxWizardPorts } from "@/app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/xlsx-import-wizard.store";
@@ -11,6 +12,8 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 import { createMockUser } from "@/tests/helpers/mock-user";
 import { PrismaBillingUsageRepo } from "@/features/billing-usage/prisma-billing-usage.repository";
+import { labels } from "@/features/data-transfer/import/xlsx/__tests__/xlsx-fixture";
+import { xlsxNameOnlyField } from "@/features/data-transfer/import/xlsx/xlsx-linked-records";
 
 vi.mock("@/env", () => ({
   env: {
@@ -37,6 +40,10 @@ const { RecordWriteService } = await import("@/features/records/record-write.ser
 const { MutateRecordInteractor } = await import("@/features/records/mutate-record.interactor");
 const { QueryRecordsInteractor } = await import("@/features/records/query-records.interactor");
 const { GetRecordChoicesInteractor } = await import("@/features/records/get-record-choices.interactor");
+const { GetRecordEditorInteractor } = await import("@/features/records/get-record-editor.interactor");
+const { RecordDetailLayoutReader } = await import("@/features/records/record-detail-layout-reader");
+const { EmbeddedSublistReader } = await import("@/features/records/embedded-sublist-reader");
+const { PrismaP13nRepo } = await import("@/features/p13n/prisma-p13n.repository");
 const { ImportRecordsInteractor } = await import("@/features/data-transfer/import/import-records.interactor");
 const { createCrmPreset, presetId } = await import("@/features/records/crm-preset");
 const { XlsxImportWizardStore } = await import(
@@ -47,7 +54,7 @@ const describeDatabase = getLocalDatabaseTestUrl() ? describe : describe.skip;
 const companies: string[] = [];
 const text = (value: string): RecordScalar => ({ kind: "text", value });
 
-async function fixture() {
+async function fixture(prepare: (preset: RecordModel, id: (key: string) => string) => void = () => undefined) {
   const seed = await runWithoutTenant(async () => {
     const company = await prisma.company.create({ data: {} });
     companies.push(company.id);
@@ -89,13 +96,24 @@ async function fixture() {
   const query = new QueryRecordsInteractor(repo, policy);
   const importer = new ImportRecordsInteractor(repo, policy, writer);
   const choices = new GetRecordChoicesInteractor(repo, policy, query);
+  const personalization = new PrismaP13nRepo();
+  const editor = new GetRecordEditorInteractor(
+    repo,
+    policy,
+    new RecordDetailLayoutReader(personalization),
+    new EmbeddedSublistReader(query, personalization),
+  );
   const id = (key: string) => presetId(seed.company.id, key);
+  const preset = createCrmPreset(seed.company.id);
+  prepare(preset, id);
+  const allowMember = (key: string, actions: Action[]) =>
+    repo.setGrants(id(key), [{ roleId: seed.memberRole.id, actions }]);
   await runWithTenant(admin, () =>
     runInTransaction(
       async () => {
-        await repo.saveModel(createCrmPreset(seed.company.id), admin.id);
-        await repo.setGrants(id("deal"), [{ roleId: seed.memberRole.id, actions: ["readAll"] }]);
-        await repo.setGrants(id("organization"), [{ roleId: seed.memberRole.id, actions: ["readAll"] }]);
+        await repo.saveModel(preset, admin.id);
+        await allowMember("deal", ["readAll"]);
+        await allowMember("organization", ["readAll"]);
       },
       { timeout: 30000 },
     ),
@@ -132,6 +150,15 @@ async function fixture() {
       const result = await runWithTenant(user, () => choices.invoke({ typeId, page, pageSize }));
       return result.ok ? { ok: true, data: { records: result.data.records, total: result.data.total } } : { ok: false };
     },
+    readList: async (typeId) => {
+      const result = await runWithTenant(user, () => editor.invoke({ typeId }));
+      if (!result.ok) return null;
+      const { model: listModel, permittedActions } = result.data;
+      return {
+        label: listModel.types.find((type) => type.id === typeId)?.pluralLabel ?? "",
+        nameFieldId: permittedActions.includes("create") ? xlsxNameOnlyField(listModel, typeId) : null,
+      };
+    },
     importRecords: async (input) => {
       const result = await runWithTenant(user, () => importer.invoke(input));
       return result.ok ? { ok: true, data: result.data } : { ok: false, message: result.error.message, fatal: false };
@@ -141,7 +168,9 @@ async function fixture() {
     runWithoutTenant(() =>
       prisma.crmRecord.findMany({ where: { companyId: seed.company.id, typeId: id("deal") }, select: { id: true } }),
     );
-  return { seed, admin, member, id, model, full: stored, create, ports, query, deals };
+  const grant = (key: string, actions: Action[]) =>
+    runWithTenant(admin, () => runInTransaction(() => allowMember(key, actions)));
+  return { seed, admin, member, id, model, full: stored, create, ports, query, deals, grant };
 }
 
 async function workbook(rows: unknown[][]): Promise<ArrayBuffer> {
@@ -156,12 +185,14 @@ async function runWizard(
   store: InstanceType<typeof XlsxImportWizardStore>,
   file: ArrayBuffer,
   mode: "create" | "update" = "create",
+  createsIn: string[] = [],
 ) {
   await store.load("deals.xlsx", Promise.resolve(file));
   await store.advance(String);
   await store.advance(String);
+  for (const typeId of createsIn) store.setCreatesIn(typeId, true);
   await store.advance(String);
-  store.setMode(mode);
+  await store.setMode(mode);
   await store.advance((issue) => `${issue.code}:${issue.value ?? ""}`);
   return store.summary;
 }
@@ -178,20 +209,6 @@ describeDatabase("XLSX import through the generic record import", () => {
       typeId: f.id("organization"),
       fields: [{ fieldId: f.id("organization.name"), value: text("Acme GmbH") }],
     });
-    const labels = {
-      recordId: "Record ID",
-      assignedTo: "Assigned to",
-      rangeStart: "From",
-      rangeEnd: "Until",
-      addressParts: {
-        street: "Street and number",
-        line2: "Address line 2",
-        postalCode: "Postal code",
-        city: "City",
-        region: "State or region",
-        countryCode: "Country",
-      },
-    };
     const file = await workbook([
       ["Name", "Stage", "Organizations", "Notes", "Assigned to"],
       ["Atlas", "qualified", "ACME GmbH", "First line\nSecond line", f.seed.admin.email],
@@ -218,7 +235,7 @@ describeDatabase("XLSX import through the generic record import", () => {
       created: 2,
       updated: 0,
       skipped: 0,
-      failed: [{ sheetRow: 4, reasons: ["unknownOption:Unknown", "unknownRecord:Initech"] }],
+      failed: [{ sheetRow: 4, reasons: ["unknownOption:Unknown"] }],
       warned: [],
     });
 
@@ -289,6 +306,98 @@ describeDatabase("XLSX import through the generic record import", () => {
     expect(value(after.data.records[0], "deal.notes")).toEqual(value(atlas, "deal.notes"));
   }, 120_000);
 
+  it("creates each organization a file names once, only for a person who may create it, and keeps stored links", async () => {
+    const f = await fixture((preset, id) => {
+      const relation = preset.relationships.find((candidate) => candidate.id === id("deal.organizations"));
+      if (relation) relation.sourceCardinality = "one";
+    });
+    const organization = f.id("organization");
+    const relationId = f.id("deal.organizations");
+    await f.create({
+      action: "create",
+      typeId: organization,
+      fields: [{ fieldId: f.id("organization.name"), value: text("Acme GmbH") }],
+    });
+    await f.grant("deal", ["readAll", "create", "update"]);
+    const read = async (key: string) => {
+      const result = await runWithTenant(f.admin, () =>
+        f.query.invoke({
+          typeId: f.id(key),
+          filters: [],
+          relationships: [],
+          sort: [{ fieldId: f.id(`${key}.name`), direction: "asc" }],
+          page: 1,
+          pageSize: 25,
+          includeRelationships: key === "deal" ? [{ relationId, direction: "outgoing", limit: 5 }] : undefined,
+        }),
+      );
+      if (!result.ok) throw new Error(`${key} could not be read`);
+      const nameOf = (value: CalculatedValue | undefined) =>
+        value?.state === "value" && value.value.kind === "text" ? value.value.value : null;
+      return result.data.records.map((record) =>
+        [
+          nameOf(record.fields.find((field) => field.fieldId === f.id(`${key}.name`))?.result),
+          ...record.relationships.flatMap((related) => related.records.map((linked) => nameOf(linked.title))),
+        ].join(" > "),
+      );
+    };
+    const run = async (user: typeof f.admin, rows: string[][], mode: "create" | "update" = "create") => {
+      const store = new XlsxImportWizardStore(f.model, f.id("deal"), labels, f.ports(user), "en");
+      const file = await workbook([["Name", "Organizations"], ...rows]);
+      return { store, summary: await runWizard(store, file, mode, [organization]) };
+    };
+
+    const refused = await run(f.member, [
+      ["Atlas", "Initech"],
+      ["Borealis", "acme gmbh"],
+    ]);
+    expect(refused.store.unknownRecords).toEqual([
+      { typeId: organization, names: ["Initech"], label: "Organizations", creatable: false, create: true },
+    ]);
+    expect(refused.summary).toMatchObject({
+      created: 2,
+      failed: [],
+      warned: [{ sheetRow: 2, reasons: ["unknownRecord:Initech"] }],
+    });
+    expect(await read("organization")).toEqual(["Acme GmbH"]);
+
+    const allowed = await run(f.admin, [
+      ["Cyclone", "Initech"],
+      ["Dorado", " INITECH "],
+      ["Eclipse", "Umbrella"],
+    ]);
+    expect(allowed.summary).toMatchObject({ created: 3, failed: [], warned: [] });
+    expect(allowed.store.createdInLists).toEqual([{ label: "Organizations", count: 2 }]);
+    expect(await read("organization")).toEqual(["Acme GmbH", "Initech", "Umbrella"]);
+
+    const updated = await run(
+      f.admin,
+      [
+        ["Atlas", "Hooli"],
+        ["Borealis", "Vandelay"],
+        ["Cyclone", "Umbrella"],
+        ["Dorado", "Initech"],
+      ],
+      "update",
+    );
+    expect(updated.summary).toMatchObject({
+      created: 0,
+      failed: [],
+      warned: [
+        { sheetRow: 3, reasons: ["alreadyLinked:Vandelay"] },
+        { sheetRow: 4, reasons: ["alreadyLinked:Umbrella"] },
+      ],
+    });
+    expect(await read("organization")).toEqual(["Acme GmbH", "Hooli", "Initech", "Umbrella"]);
+    expect(await read("deal")).toEqual([
+      "Atlas > Hooli",
+      "Borealis > Acme GmbH",
+      "Cyclone > Initech",
+      "Dorado > Initech",
+      "Eclipse > Umbrella",
+    ]);
+  }, 120_000);
+
   it("imports phone columns into Channels in the importer's country and keeps a record's other channels", async () => {
     const f = await fixture();
     const contact = f.id("contact");
@@ -298,20 +407,6 @@ describeDatabase("XLSX import through the generic record import", () => {
       fields: [{ fieldId: f.id("contact.firstName"), value: text("Ada") }],
       identities: [{ provider: "mail", value: "ada@example.test" }],
     });
-    const labels = {
-      recordId: "Record ID",
-      assignedTo: "Assigned to",
-      rangeStart: "From",
-      rangeEnd: "Until",
-      addressParts: {
-        street: "Street and number",
-        line2: "Address line 2",
-        postalCode: "Postal code",
-        city: "City",
-        region: "State or region",
-        countryCode: "Country",
-      },
-    };
     const channels = async (recordId: string) =>
       (
         await runWithoutTenant(() =>
@@ -365,20 +460,6 @@ describeDatabase("XLSX import through the generic record import", () => {
 
   it("stores the amounts of a CSV file with thousands separators at their full size", async () => {
     const f = await fixture();
-    const labels = {
-      recordId: "Record ID",
-      assignedTo: "Assigned to",
-      rangeStart: "From",
-      rangeEnd: "Until",
-      addressParts: {
-        street: "Street and number",
-        line2: "Address line 2",
-        postalCode: "Postal code",
-        city: "City",
-        region: "State or region",
-        countryCode: "Country",
-      },
-    };
     const price = f.id("service.amount");
     const imported = async (locale: SpreadsheetLocale, name: string, amounts: string[]) => {
       const csv = ["Name;Price", ...amounts.map((amount, index) => `${name} ${index};${amount}`)].join("\n");

@@ -5,6 +5,7 @@ import type { ActivityEntryDto, RecordActivitiesResult } from "./activities.sche
 import type { DataViewStateRepo } from "@/core/data-view/data-view-state.repo";
 import type { RecordViewPolicy } from "@/features/records/record-view-policy";
 import type { GetRecordActivitiesInteractor } from "./get-record-activities.interactor";
+import { env } from "@/env";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { GetQueryParamsSchema } from "@/core/base/base-get.schema";
 import { RecordRefSchema } from "@/features/records/record-model.schema";
@@ -91,7 +92,7 @@ export class GetRecordActivityPresentationInteractor extends AuthenticatedIntera
             allState: persisted.allState,
             columns: activityViewColumns(types),
             filterableFields: activityViewFilterableFields(types, kinds),
-            viewPersistable: true,
+            viewPersistable: env.APP_MODE !== "demo",
           },
         };
       },

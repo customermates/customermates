@@ -115,7 +115,7 @@ const RecordEditorBody = observer(function RecordEditorBody({
     if (!ref) return;
     const root = store.rootStore;
     const href = `/records/${ref.typeId}/${ref.recordId}`;
-    if (store.isLoading || store.pendingOperationId) {
+    if (store.isLoading || store.pendingOperationId || store.uploads.unsaved) {
       root.navigationGuard.tryNavigate(() => router.push(href));
       return;
     }

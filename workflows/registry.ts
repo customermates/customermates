@@ -1,5 +1,6 @@
 import { runAgentTurn } from "./agent-turn";
 import { backfillConnectedAccount, sweepEmailPresence } from "./backfill-connected-account";
+import { beginScheduledJobs } from "./begin-scheduled-jobs";
 import { crawlWikiWebsite } from "./crawl-wiki-website";
 import { deliverWebhook } from "./deliver-webhook";
 import { indexDocsChunks } from "./index-docs-chunks";
@@ -25,6 +26,7 @@ import { buildWorkspaceSetup, planWorkspaceSetup } from "./workspace-setup";
 export const WORKFLOW_REGISTRY = {
   "agent-turn": runAgentTurn,
   "backfill-connected-account": backfillConnectedAccount,
+  "begin-scheduled-jobs": beginScheduledJobs,
   "crawl-wiki-website": crawlWikiWebsite,
   "deliver-webhook": deliverWebhook,
   "index-docs-chunks": indexDocsChunks,

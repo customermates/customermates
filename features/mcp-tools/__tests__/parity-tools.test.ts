@@ -138,7 +138,8 @@ describe("export_crm_records", () => {
   });
 
   it("keeps the Excel workbook a REST download", () => {
-    expect(exportCrmRecordsTool.inputSchema.safeParse({ typeId: TYPE_ID, format: "xlsx" }).success).toBe(false);
+    for (const extra of [{ format: "xlsx" }, { timeZone: "Europe/Berlin" }])
+      expect(exportCrmRecordsTool.inputSchema.safeParse({ typeId: TYPE_ID, ...extra }).success).toBe(false);
     expect(exportCrmRecordsTool.annotations.readOnlyHint).toBe(true);
   });
 });

@@ -666,14 +666,17 @@ describe("SubmitPublicFormInteractor", () => {
       });
     });
 
-    it("rejects an answer longer than the limit and more answers than the form has fields", async () => {
+    it("names an answer longer than the limit and rejects more answers than the form has fields", async () => {
       const { submit, writer } = setup();
-      const tooLong = { [NOTES_FIELD]: "x".repeat(ANSWER_LIMITS.maxRichTextChars + 1) };
+      const tooLong = { [NAME_FIELD]: "Ada", [NOTES_FIELD]: "x".repeat(ANSWER_LIMITS.maxRichTextChars + 1) };
       const tooMany = Object.fromEntries(
         Array.from({ length: PUBLIC_FORM_LIMITS.maxFields + 1 }, (_, index) => [fieldUuid(index), "x"]),
       );
 
-      expect(await submit.invoke(submission({ answers: tooLong }))).toEqual({ status: "invalid", errors: {} });
+      expect(await submit.invoke(submission({ answers: tooLong }))).toEqual({
+        status: "invalid",
+        errors: { [NOTES_FIELD]: "invalid" },
+      });
       expect(await submit.invoke(submission({ answers: tooMany }))).toEqual({ status: "invalid", errors: {} });
       expect(writer.invoke).not.toHaveBeenCalled();
     });

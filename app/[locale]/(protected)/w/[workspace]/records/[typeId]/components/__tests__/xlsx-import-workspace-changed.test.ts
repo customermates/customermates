@@ -65,12 +65,19 @@ function plannedRows(count: number): Parameters<typeof runXlsxImport>[0]["rows"]
     } as RecordDto,
     links: [],
     issues: [],
+    notes: [],
     skipped: null,
   }));
 }
 
 function wizard(mapping: string[]) {
-  const store = new XlsxImportWizardStore(model, PROJECT, labels, xlsxImportPorts("Import failed"), "en");
+  const store = new XlsxImportWizardStore(
+    model,
+    PROJECT,
+    labels,
+    xlsxImportPorts("Import failed", "Interrupted"),
+    "en",
+  );
   runInAction(() => {
     store.workbook = {
       sheets: [
@@ -103,7 +110,7 @@ describe("xlsx import after a workspace change", () => {
       schemaRevision: model.revision,
       sessionKey: "session",
       now: "2026-10-17T10:00:00.000Z",
-      importRecords: xlsxImportPorts("Import failed").importRecords,
+      importRecords: xlsxImportPorts("Import failed", "Interrupted").importRecords,
       describeIssue,
     });
 
@@ -131,7 +138,7 @@ describe("xlsx import after a workspace change", () => {
     const store = wizard(["recordId", `field:${fields.name.id}`]);
     await store.advance(describeIssue);
     await store.advance(describeIssue);
-    store.setMode("update");
+    await store.setMode("update");
 
     await store.advance(describeIssue);
 
@@ -147,7 +154,7 @@ describe("xlsx import after a workspace change", () => {
     const store = wizard(["recordId", `field:${fields.name.id}`]);
     await store.advance(describeIssue);
     await store.advance(describeIssue);
-    store.setMode("update");
+    await store.setMode("update");
 
     await store.advance(describeIssue);
 

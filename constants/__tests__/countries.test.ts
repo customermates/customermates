@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CountryCode } from "@/generated/prisma";
 
-import { COUNTRY_CODES, countryOptionsForLocale } from "../countries";
+import { browserCountry, COUNTRY_CODES, countryOptionsForLocale } from "../countries";
 import { APP_LOCALES, formattingTagFor, type AppLocale } from "@/i18n/locale-registry";
 
 const REPRESENTATIVE_COUNTRIES = ["ci", "de", "fr", "us"] as const;
@@ -17,6 +17,19 @@ const REPRESENTATIVE_NAMES = {
   pl: { de: "Niemcy", fr: "Francja", ci: "Côte d’Ivoire", us: "Stany Zjednoczone" },
   pt: { de: "Alemanha", fr: "França", ci: "Costa do Marfim", us: "Estados Unidos" },
 } satisfies Record<AppLocale, Record<RepresentativeCountry, string>>;
+
+describe("browserCountry", () => {
+  it.each([
+    [["de-DE", "de", "en-US", "en"], "de"],
+    [["fr", "fr-CH", "en-US"], "ch"],
+    [["zh-Hans-CN"], "cn"],
+    [["de", "en-US", "en"], null],
+    [["en-001"], null],
+    [[], null],
+  ])("takes the country of the preferred language from %j", (languages, country) => {
+    expect(browserCountry(languages)).toBe(country);
+  });
+});
 
 describe("countryOptionsForLocale", () => {
   it("keeps the browser country list aligned with the retained database enum", () => {

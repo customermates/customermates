@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-import { isSameSiteCampaignLink, isSameSiteSignupLink, signupLinkFromPage } from "@/features/acquisition/campaign-link";
+import { isSameSiteCampaignLink, signupLinkFromPage } from "@/features/acquisition/campaign-link";
 import { isRoutingLocale } from "@/i18n/locale-registry";
 import { useRouter } from "@/i18n/navigation";
 
@@ -46,8 +46,7 @@ export function CampaignLinkCarrier({ signupOrigins }: { signupOrigins?: readonl
       const campaign = rememberVisitCampaign();
       const next = signupLinkFromPage(anchor.href, window.location.href, { campaign, signupOrigins });
       if (next !== anchor.href) anchor.href = next;
-      if (isFollowingClick(event) && isSameSiteSignupLink(next, window.location.href))
-        trackSignupLink(next, window.location);
+      if (isFollowingClick(event)) trackSignupLink(next, window.location);
 
       if (!isPlainClick(event) || !opensInPlace(anchor) || !isSameSiteCampaignLink(next, window.location.href)) return;
       event.preventDefault();

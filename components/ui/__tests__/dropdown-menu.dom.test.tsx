@@ -38,9 +38,9 @@ function press(type: "pointerdown" | "pointercancel" | "click", pointerType: "to
   });
 }
 
-function tap() {
-  press("pointerdown", "touch");
-  press("click", "touch");
+function tap(pointerType: "touch" | "pen" = "touch") {
+  press("pointerdown", pointerType);
+  press("click", pointerType);
 }
 
 const isOpen = () => document.querySelector('[role="menu"]') !== null;
@@ -66,12 +66,16 @@ describe("DropdownMenu", () => {
     expect(isOpen()).toBe(true);
   });
 
-  it.each([true, false])("closes with a second tap (modal: %s)", async (modal) => {
+  it.each([
+    ["touch", true],
+    ["touch", false],
+    ["pen", false],
+  ] as const)("closes with a second tap (%s, modal: %s)", async (pointerType, modal) => {
     render({ modal });
-    tap();
+    tap(pointerType);
     expect(isOpen()).toBe(true);
     await act(() => new Promise((resolve) => setTimeout(resolve)));
-    tap();
+    tap(pointerType);
     expect(isOpen()).toBe(false);
   });
 

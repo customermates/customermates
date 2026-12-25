@@ -21,6 +21,9 @@ RUN find /app -path /app/node_modules -prune -o -exec chmod a+rX {} +
 # The image ships the packages installed for its own platform, so its licence inventory is generated from them here.
 RUN node scripts/licenses/third-party-licenses.mjs
 RUN yarn build
+# The preview tool for the email templates runs on a developer's machine only. It is 520 MB on disk and 150 MB of every
+# download.
+RUN rm -rf node_modules/@react-email/preview-server node_modules/react-email
 
 FROM base AS runner
 ENV APP_MODE=self-hosted
@@ -28,6 +31,7 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV CHECKPOINT_DISABLE=1
 ENV NPM_CONFIG_UPDATE_NOTIFIER=false
+ENV DOTENV_CONFIG_QUIET=true
 ENV _FUMADOCS_MDX=1
 COPY --from=builder /app/package.json ./package.json
 COPY --from=builder /app/yarn.lock ./yarn.lock
@@ -72,5 +76,5 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=180s --retries=3 \
 # inside the heap instead of the container being killed; no limit set keeps Node's default.
 # Scheduled jobs: the scheduler next to the app calls /api/cron with CRON_SECRET; without one in .env the container
 # makes its own random secret, so date automations, digests and Trash cleanup run without any setup.
-# SELF_HOSTED_SCHEDULER=off leaves the scheduler out for operators who call the routes themselves.
-CMD ["sh", "-c", "limit=$(cat /sys/fs/cgroup/memory.max 2>/dev/null || echo max); if [ -z \"${NODE_HEAP_MB:-}\" ] && [ \"$limit\" != max ]; then NODE_HEAP_MB=$((limit * 3 / 4 / 1048576)); fi; if [ -n \"${NODE_HEAP_MB:-}\" ]; then export NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=$NODE_HEAP_MB\"; fi; case \"${SELF_HOSTED_SCHEDULER:-on}\" in off|OFF|Off|false|FALSE|False|0) ;; *) if [ -z \"${CRON_SECRET:-}\" ]; then CRON_SECRET=$(node -p \"require('node:crypto').randomBytes(32).toString('hex')\"); export CRON_SECRET; fi; node scripts/self-hosted-scheduler.mjs & ;; esac; npx prisma migrate deploy && yarn workflow:setup && exec yarn start"]
+# SELF_HOSTED_SCHEDULER=off is for operators who call the routes themselves: then the script only writes the ready lines.
+CMD ["sh", "-c", "limit=$(cat /sys/fs/cgroup/memory.max 2>/dev/null || echo max); if [ -z \"${NODE_HEAP_MB:-}\" ] && [ \"$limit\" != max ]; then NODE_HEAP_MB=$((limit * 3 / 4 / 1048576)); fi; if [ -n \"${NODE_HEAP_MB:-}\" ]; then export NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=$NODE_HEAP_MB\"; fi; case \"${SELF_HOSTED_SCHEDULER:-on}\" in off|OFF|Off|false|FALSE|False|0) node scripts/self-hosted-scheduler.mjs --ready-lines-only & ;; *) if [ -z \"${CRON_SECRET:-}\" ]; then CRON_SECRET=$(node -p \"require('node:crypto').randomBytes(32).toString('hex')\"); export CRON_SECRET; fi; node scripts/self-hosted-scheduler.mjs & ;; esac; npx prisma migrate deploy && yarn workflow:setup && exec yarn start"]

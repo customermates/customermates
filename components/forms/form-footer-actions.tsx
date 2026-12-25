@@ -72,6 +72,7 @@ export const FormFooterActions = observer(
     const isEditable = editable ?? (store ? store.canManage && !store.isReadOnly : true);
     const dirty = dirtyProp ?? store?.hasUnsavedChanges ?? false;
     const saving = savingProp ?? store?.isLoading ?? false;
+    const waiting = saving || Boolean(store?.waitsForUploads);
     const isTopBar = placement === "topbar";
     const cancel = onRevert ?? onCancelProp ?? (isTopBar ? undefined : modalClose?.requestClose);
     const dismiss = onCancelProp ?? (onRevert ? undefined : cancel);
@@ -165,13 +166,13 @@ export const FormFooterActions = observer(
           </Button>
         )}
 
-        {(!isTopBar || creating || dirty || saving) && (
+        {(!isTopBar || creating || dirty || waiting) && (
           <Button
             ref={saveButtonRef}
-            aria-busy={saving || undefined}
+            aria-busy={waiting || undefined}
             aria-label={isTopBar ? (saveLabel ?? t("Common.actions.save")) : undefined}
             className={buttonClassName}
-            disabled={(!creating && !dirty) || saving}
+            disabled={(!creating && !dirty) || waiting}
             form={onSave ? undefined : formId}
             id={anchor("save")}
             size={buttonSize}
@@ -179,7 +180,7 @@ export const FormFooterActions = observer(
             variant="default"
             onClick={onSave ? save : undefined}
           >
-            {saving ? (
+            {waiting ? (
               <Spinner aria-label={t("Loading.text")} size="sm" />
             ) : (
               isTopBar && <Save aria-hidden className="size-4 sm:hidden" />

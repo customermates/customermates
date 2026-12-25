@@ -10,6 +10,7 @@ vi.mock("@/env", () => MOCK_ENV_MODULE);
 vi.mock("@/core/di", () => createMockDiModule(() => mockUser));
 vi.mock("@/core/validation/zod-error-map-server", () => MOCK_ZOD_MODULE);
 
+import { isAllowedInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { interactorFailureStatus } from "@/core/validation/validation.utils";
 
@@ -43,5 +44,9 @@ describe("SearchChannelCandidatesInteractor", () => {
 
     expect(result).toEqual({ ok: true, data: [] });
     expect(repo.searchChannelCandidates).toHaveBeenCalledWith("ada");
+  });
+
+  it("answers in the shared demo, because it only reads", () => {
+    expect(isAllowedInDemoMode(SearchChannelCandidatesInteractor)).toBe(true);
   });
 });

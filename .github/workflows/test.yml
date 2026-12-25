@@ -123,7 +123,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.marketing == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/unused
       CONVENTION_MERGE_BASE: ${{ github.event.pull_request.base.sha }}

@@ -436,6 +436,15 @@ export class PrismaAutomationRuleRepo
   }
 
   @BypassTenantGuard
+  async hasTimedRunBeforeUnscoped(before: Date): Promise<boolean> {
+    const run = await this.prisma.automationRuleRun.findFirst({
+      where: { triggerKind: { in: ["dateReached", "schedule"] }, createdAt: { lt: before } },
+      select: { id: true },
+    });
+    return run !== null;
+  }
+
+  @BypassTenantGuard
   async deleteRunsBeforeUnscoped(before: Date, limit: number): Promise<number> {
     const expired = await this.prisma.automationRuleRun.findMany({
       where: {

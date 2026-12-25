@@ -1410,6 +1410,32 @@ describe("sweeping date-reached rules", () => {
     });
   });
 
+  it("leaves out dates reached before the scheduled jobs first ran, except for rules created since", async () => {
+    const firstStart = new Date("2026-11-12T08:30:00.000Z");
+    repo.candidates = ["2026-11-10", "2026-11-13", "2026-11-14"].map((fieldValue, index) => ({
+      recordId: `44444444-4444-4444-8444-44444444444${index}`,
+      fieldValue,
+    }));
+
+    await expect(sweep.invoke(firstStart, firstStart)).resolves.toMatchObject({ automationRulesAdmitted: 0 });
+    await expect(sweep.invoke(new Date("2026-11-13T07:05:00.000Z"), firstStart)).resolves.toMatchObject({
+      automationRulesAdmitted: 1,
+    });
+
+    const createdAt = new Date("2026-11-13T08:00:00.000Z");
+    seedRule(repo, { id: RULE_B, triggerKind: "dateReached", trigger, createdAt });
+    await expect(sweep.invoke(new Date("2026-11-13T08:05:00.000Z"), firstStart)).resolves.toMatchObject({
+      automationRulesAdmitted: 3,
+    });
+  });
+
+  it("still runs a date that was reached within the hour before the scheduled jobs first ran", async () => {
+    const firstStart = new Date("2026-11-12T07:30:00.000Z");
+    repo.candidates = [{ recordId: RECORD, fieldValue: "2026-11-13" }];
+
+    await expect(sweep.invoke(firstStart, firstStart)).resolves.toMatchObject({ automationRulesAdmitted: 1 });
+  });
+
   it("reads the hour in the rule's time zone", async () => {
     seedRule(repo, {
       id: RULE_B,

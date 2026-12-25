@@ -49,8 +49,18 @@ export function addressFromText(text: string): RecordAddress | null {
   };
 }
 
+const countryNames = new Map<string, Intl.DisplayNames>();
+
+function countryNamesIn(locale: string): Intl.DisplayNames {
+  const cached = countryNames.get(locale);
+  if (cached) return cached;
+  const created = new Intl.DisplayNames([locale], { type: "region" });
+  countryNames.set(locale, created);
+  return created;
+}
+
 export function addressCountryLabel(countryCode: string, locale: string): string {
-  return new Intl.DisplayNames([locale], { type: "region" }).of(countryCode.toUpperCase()) ?? countryCode.toUpperCase();
+  return countryNamesIn(locale).of(countryCode.toUpperCase()) ?? countryCode.toUpperCase();
 }
 
 export function addressDisplayText(address: RecordAddress, locale: string): string {

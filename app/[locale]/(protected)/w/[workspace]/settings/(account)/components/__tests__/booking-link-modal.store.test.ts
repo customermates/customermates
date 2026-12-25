@@ -10,6 +10,8 @@ const bookingActions = vi.hoisted(() => ({
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/calendar/booking-actions", () => bookingActions);
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
+import { DEFAULT_WORKING_HOURS } from "@/ee/calendar/working-hours";
+
 import { BookingLinkModalStore, REMOVE_IMAGE } from "../booking-link-modal.store";
 import { bookingLink } from "../../../../calendar/components/__tests__/booking-fixtures";
 
@@ -155,16 +157,48 @@ describe("BookingLinkModalStore", () => {
     });
     const store = makeStore();
     store.start(bookingLink());
-    store.setDay("monday", { start: "17:00", end: "09:00" });
-    store.setDay("tuesday", { start: "17:00", end: "09:00" });
+    store.setHours("monday", 0, { start: "17:00", end: "09:00" });
+    store.setHours("tuesday", 0, { start: "17:00", end: "09:00" });
     await store.onSubmit();
     expect(store.getError("workingHours.monday[0].end")).toEqual(["The end is too early."]);
 
-    store.setDay("monday", { open: false });
-    store.setDay("monday", { open: true });
+    store.setDay("monday", false);
+    store.setDay("monday", true);
 
     expect(store.getError("workingHours.monday[0].end")).toBeUndefined();
     expect(store.getError("workingHours.tuesday[0].end")).toEqual(["The end is too early."]);
+  });
+
+  it("keeps the other hours of a day when one of its times changes", async () => {
+    const monday = [
+      { start: "09:00", end: "12:00" },
+      { start: "13:00", end: "17:00" },
+    ];
+    const store = makeStore();
+    store.start(bookingLink({ workingHours: { ...DEFAULT_WORKING_HOURS, monday } }));
+
+    store.setHours("monday", 0, { start: "08:30" });
+    store.setHours("monday", 1, { end: "16:00" });
+    await store.onSubmit();
+
+    expect(bookingActions.saveBookingLinkAction.mock.calls[0]?.[0].workingHours).toEqual({
+      ...DEFAULT_WORKING_HOURS,
+      monday: [
+        { start: "08:30", end: "12:00" },
+        { start: "13:00", end: "16:00" },
+      ],
+    });
+  });
+
+  it("closes a day, and opens it with the usual hours", () => {
+    const store = makeStore();
+    store.start(bookingLink());
+
+    store.setDay("monday", false);
+    expect(store.form.workingHours.monday).toEqual([]);
+
+    store.setDay("monday", true);
+    expect(store.form.workingHours.monday).toEqual(DEFAULT_WORKING_HOURS.monday);
   });
 
   it("sends an uploaded image, and null after the image is removed", async () => {

@@ -36,7 +36,7 @@ export class UserStore extends BaseStore {
   }
 
   updateTheme = async (theme: Theme): Promise<void> => {
-    if (!this.user) return;
+    if (!this.user || this.rootStore.appMode === "demo") return;
 
     const res = await updateUserAction({ theme });
     if (!res.ok) {
@@ -49,6 +49,7 @@ export class UserStore extends BaseStore {
 
   updateDisplayLanguage = async (displayLanguage: Locale, pathname: string): Promise<void> => {
     if (!this.user) return;
+    if (this.rootStore.appMode === "demo") return this.applyDisplayLanguage(displayLanguage, pathname);
 
     const res = await updateUserAction({ displayLanguage });
     if (!res.ok) {

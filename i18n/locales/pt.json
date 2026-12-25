@@ -550,6 +550,7 @@
     },
     "errors": {
       "approvalFailed": "Não foi possível entregar a aprovação.",
+      "demo": "O Mate não responde nesta demo compartilhada. Os chats que você vê são exemplos. Crie seu próprio workspace para fazer uma pergunta.",
       "limitReached": "Não restam créditos de IA suficientes para iniciar outra solicitação.",
       "sendFailed": "O Mate não conseguiu processar sua mensagem.",
       "stopFailed": "Não foi possível interromper o Mate. Ele está se reconectando para que você possa tentar novamente.",
@@ -1993,6 +1994,7 @@
       "bookingHostsNotAllowed": "Somente um administrador pode adicionar outros membros como anfitriões.",
       "bookingHostWithoutCalendar": "Este membro não tem um calendário conectado e não pode ser anfitrião de uma página de agendamento.",
       "bookingHoursInvalid": "O fim deve ser posterior ao início.",
+      "bookingHoursOverlap": "Os horários de um mesmo dia não podem se sobrepor.",
       "bookingImageRequired": "Envie uma imagem ou escolha outra opção em “Imagem”.",
       "bookingLinkHasUpcomingBookings": "Esta página de agendamento ainda tem agendamentos futuros ({count}). Pause a página com o interruptor ou cancele esses agendamentos primeiro.",
       "bookingLinkLimitReached": "Você pode ter no máximo {limit} páginas de agendamento. Exclua uma para criar outra.",
@@ -3200,17 +3202,21 @@
       "column": "Coluna {name}",
       "create": "Novos registros",
       "created": "{count, plural, one {# registro criado} other {# registros criados}}",
+      "createdIn": "{count, plural, one {# registro criado} other {# registros criados}} em {list}",
       "createHint": "Cada linha válida se torna um novo registro.",
+      "createIn": "Criar {count, plural, one {# novo registro} other {# novos registros}} em {list}",
       "duplicate": "Outra coluna já preenche este campo.",
       "failed": "{count, plural, one {# linha com falha} other {# linhas com falha}}",
       "fields": "Campos",
       "fileHint": "Escolha uma pasta de trabalho do Excel (.xlsx), um arquivo CSV ou uma exportação JSON do Customermates para esta lista.",
-      "importing": "{processed} de {total} linhas processadas",
-      "importProgress": "Linhas processadas",
+      "foreignRecordIds": "Nenhum registro que você vê nesta lista tem um dos IDs de registro do arquivo, então essa coluna não é usada.",
+      "importing": "{processed} de {total} registros processados",
+      "importProgress": "Registros processados",
       "issues": {
+        "alreadyLinked": "Já vinculado a outro registro, então “{value}” não foi vinculado.",
         "ambiguousMatch": "Vários registros existentes correspondem a esta linha.",
         "ambiguousMember": "Vários membros correspondem a “{value}”.",
-        "ambiguousRecord": "Vários registros têm o nome “{value}”.",
+        "ambiguousRecord": "Vários registros têm o nome “{value}”, então este vínculo fica vazio.",
         "currencyMismatch": "“{value}” usa uma moeda diferente da deste campo.",
         "duplicateMatch": "Outra linha já atualiza o mesmo registro.",
         "fileNotImportable": "Não é possível importar arquivos a partir de uma planilha. Faça o upload deles no registro.",
@@ -3218,29 +3224,39 @@
         "invalidChannel": "“{value}” não é um endereço de e-mail, um número de telefone nem um link de perfil.",
         "invalidDate": "“{value}” não é uma data.",
         "invalidNumber": "“{value}” não é um número.",
+        "invalidPhone": "“{value}” não é um número de telefone válido, então fica de fora.",
+        "invalidPhoneIn": "“{value}” não é um número de telefone válido (país: {country}), então fica de fora.",
         "invalidRecordId": "“{value}” não é um ID de registro.",
         "invalidUrl": "“{value}” não é um endereço web que começa com http:// ou https://.",
         "invalidValue": "“{value}” não é um valor válido.",
         "lookupUnavailable": "Não foi possível verificar “{value}” porque a busca falhou.",
         "missingMatchValue": "A coluna usada para a correspondência está vazia.",
         "noMatch": "Nenhum registro existente corresponde a esta linha.",
-        "required": "{value} é obrigatório.",
+        "recordNotCreated": "Não foi possível criar “{value}”, então este vínculo fica vazio. {reason}",
+        "required": "{value} é obrigatório para registros novos.",
         "restricted": "Você não pode ler todos os campos do registro correspondente.",
+        "singleRecord": "Aqui só é possível vincular um registro, então “{value}” fica de fora.",
         "tooManyValues": "Uma célula pode conter no máximo 100 valores.",
         "unknownCountry": "“{value}” não é um país.",
         "unknownMember": "Nenhum membro corresponde a “{value}”.",
         "unknownOption": "“{value}” não é uma opção deste campo.",
-        "unknownRecord": "Nenhum registro vinculado tem o nome “{value}”."
+        "unknownRecord": "Nenhum registro vinculado tem o nome “{value}”, então este vínculo fica vazio."
       },
+      "leftOut": "{count, plural, one {# coluna não será importada} other {# colunas não serão importadas}}: {columns}.",
+      "linksStayEmpty": "Esses vínculos ficam vazios.",
       "lookupFailed": "Não foi possível carregar os registros existentes. Feche a janela e tente de novo.",
       "mappingHint": "Escolha o campo que cada coluna preenche. As colunas que você ignorar não serão importadas.",
       "matchBy": "Encontrar registros existentes por",
       "matchHint": "Linhas sem registro correspondente são ignoradas. Células vazias mantêm o valor atual.",
+      "missingFields": "Registros novos precisam de {fields}, mas nenhuma coluna preenche {count, plural, one {esse campo} other {esses campos}}. Associe uma coluna ou adicione uma ao seu arquivo.",
+      "more": "+{count} mais",
       "moreFailures": "{count, plural, one {Mais # linha com falha não é exibida} other {Mais # linhas com falha não são exibidas}}.",
-      "moreWarnings": "{count, plural, one {Mais # linha com aviso de endereço não é exibida} other {Mais # linhas com avisos de endereço não são exibidas}}.",
+      "moreWarnings": "{count, plural, one {Mais # linha com aviso não é exibida} other {Mais # linhas com avisos não são exibidas}}.",
       "next": "Próximo",
       "noMatchColumn": "Associe o ID do registro ou um campo de texto, URL ou número para encontrar registros existentes.",
+      "notInList": "{count, plural, one {# nome do seu arquivo ainda não está} other {# nomes do seu arquivo ainda não estão}} em {list}: {names}.",
       "other": "Mais",
+      "phoneCountry": "País de {count, plural, one {# número de telefone} other {# números de telefone}} sem código do país",
       "previewHint": "{count, plural, =0 {As primeiras {rows} linhas não têm problemas.} one {# das primeiras {rows} linhas tem um problema.} other {# das primeiras {rows} linhas têm problemas.}} Linhas com problemas não são importadas.",
       "problems": {
         "empty": "A pasta de trabalho não tem nenhuma planilha com linha de cabeçalho e dados.",
@@ -3265,9 +3281,11 @@
         "result": "Importe as linhas"
       },
       "stepsLabel": "Etapas da importação",
+      "timeZone": "Os horários em {columns} são lidos no fuso horário {timeZone}.",
+      "timeZoneShown": "A pré-visualização os mostra no seu fuso horário, {timeZone}.",
       "update": "Registros existentes",
       "updated": "{count, plural, one {# registro atualizado} other {# registros atualizados}}",
-      "warned": "{count, plural, one {# linha importada com aviso de endereço} other {# linhas importadas com avisos de endereço}}"
+      "warned": "{count, plural, one {# linha importada com aviso} other {# linhas importadas com avisos}}"
     }
   },
   "DataView": {
@@ -3426,7 +3444,9 @@
     }
   },
   "DemoSignup": {
-    "cta": "Crie seu próprio workspace"
+    "cta": "Crie seu próprio workspace",
+    "metaTitle": "Demo ao vivo, sem cadastro",
+    "note": "Demo compartilhada, nada é salvo."
   },
   "Diagrams": {
     "noData": "Nenhum dado disponível",
@@ -3542,6 +3562,7 @@
     "errors": {
       "expired": "Esse código expirou. Envie um novo.",
       "invalid": "Esse código não está correto. Confira o e-mail mais recente e tente novamente.",
+      "invalidServerLog": "Esse código não está correto. Use o código mais recente do log do aplicativo.",
       "signedOut": "Sua sessão terminou. Faça login novamente para confirmar seu endereço de e-mail.",
       "tooManyAttempts": "Tentativas erradas demais. Envie um novo código."
     },
@@ -3551,6 +3572,7 @@
     "resend": "Enviar novo código",
     "resendIn": "Novo código em {seconds} s",
     "sent": "Enviamos um novo código para {email}.",
+    "sentToServerLog": "Há um novo código no log do aplicativo.",
     "submit": "Confirmar"
   },
   "EmailLayout": {
@@ -3693,6 +3715,7 @@
   },
   "ForgotPasswordForm": {
     "backToSignIn": "Lembrou da sua senha? <backToSignInLink>Entrar</backToSignInLink>",
+    "emailNotConfigured": "O envio de e-mail não está configurado neste servidor, por isso ele não pode enviar a você um link para redefinir sua senha. Quem administra o servidor pode configurar o envio de e-mail.",
     "resetLinkInvalid": "O link de redefinição expirou. Solicite um novo link.",
     "sendCta": "Enviar link de redefinição",
     "sentBody": "Enviamos um link para redefinir sua senha para {email}. Abra-o para escolher uma nova.",
@@ -7116,7 +7139,9 @@
   },
   "VerifyEmailCard": {
     "body": "Digite o código de 6 dígitos que enviamos para <strong>{email}</strong>. Não tem um código válido? Envie um novo.",
+    "bodyServerLog": "Este servidor não tem envio de e-mail configurado. O código de 6 dígitos para <strong>{email}</strong> está no log do aplicativo, onde quem administra o servidor pode lê-lo:",
     "existingAccountNote": "Se este endereço já tiver uma conta, enviamos um link de acesso em vez de um código.",
+    "existingAccountNoteServerLog": "Se este endereço já tiver uma conta, o log não mostra nenhum código novo. Nesse caso, faça login.",
     "invitationFrom": "Convite de {inviterName}",
     "retiredLink": "Agora os endereços de e-mail são confirmados com um código em vez de um link. Envie um novo código e digite-o aqui.",
     "retiredLinkSignedOut": "Agora os endereços de e-mail são confirmados com um código em vez de um link. Faça login e digite o código que enviaremos.",

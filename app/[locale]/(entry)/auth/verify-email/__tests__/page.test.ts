@@ -5,8 +5,12 @@ const mocks = vi.hoisted(() => ({
   resolveRequestAccountState: vi.fn(),
   resolveOnboardingIntent: vi.fn(),
   pendingSignupEmail: vi.fn(),
+  writesCodesToTheLog: vi.fn(),
 }));
 
+vi.mock("@/core/di", () => ({
+  getAuthService: () => ({ writesCodesToTheLog: mocks.writesCodesToTheLog }),
+}));
 vi.mock("next/navigation", () => ({
   redirect: (path: string) => {
     throw new Error(`REDIRECT:${path}`);
@@ -30,6 +34,7 @@ describe("VerifyEmailPage onboarding intent", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.pendingSignupEmail.mockResolvedValue(null);
+    mocks.writesCodesToTheLog.mockReturnValue(false);
     mocks.resolveRequestAccountState.mockResolvedValue({ sessionUser: null, emailVerified: null });
   });
 
@@ -55,6 +60,7 @@ describe("VerifyEmailPage onboarding intent", () => {
     const page = await VerifyEmailPage({ searchParams: Promise.resolve({ intent: "signed.intent" }) });
 
     expect(page.props.children.props).toEqual({
+      codeInServerLog: false,
       email: "microsoft@example.com",
       inviterName: "Invite Admin",
       onboardingIntent: "signed.intent",
@@ -99,6 +105,17 @@ describe("VerifyEmailPage onboarding intent", () => {
       expect.anything(),
     );
     expect(page.props.children.props).toMatchObject({ email: "new@example.com", pendingSignup: true });
+  });
+
+  it("sends the visitor to the app log for the code on a server that sends no email", async () => {
+    mocks.writesCodesToTheLog.mockReturnValue(true);
+    mocks.pendingSignupEmail.mockResolvedValue("first@example.com");
+    mocks.resolveOnboardingIntent.mockResolvedValue({ source: "absent", status: "absent" });
+    mocks.requireAccountState.mockResolvedValue({ sessionUser: null, state: "unauthenticated" });
+
+    const page = await VerifyEmailPage({ searchParams: Promise.resolve({}) });
+
+    expect(page.props.children.props).toMatchObject({ codeInServerLog: true, email: "first@example.com" });
   });
 
   it("preserves an invitation when the session expires before the page loads", async () => {
@@ -198,6 +215,7 @@ describe("VerifyEmailPage onboarding intent", () => {
     const result = await VerifyEmailPage({ searchParams: Promise.resolve({ verified: "1" }) });
 
     expect(result.props.children.props).toEqual({
+      codeInServerLog: false,
       email: undefined,
       inviterName: undefined,
       onboardingIntent: undefined,

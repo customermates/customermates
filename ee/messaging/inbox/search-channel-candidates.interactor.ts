@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import { MessagingProvider, Resource } from "@/generated/prisma";
 
+import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
@@ -26,6 +27,7 @@ const Schema = z.object({
 });
 export type SearchChannelCandidatesData = Data<typeof Schema>;
 
+@AllowInDemoMode
 @TenantInteractor({ resource: Resource.inboxMessages, read: true })
 export class SearchChannelCandidatesInteractor extends AuthenticatedInteractor<
   SearchChannelCandidatesData,

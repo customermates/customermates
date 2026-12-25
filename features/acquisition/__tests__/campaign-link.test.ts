@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   campaignParams,
+  isSameSiteAgentLink,
   isSameSiteCampaignLink,
   isSameSiteSignupLink,
   pathWithCampaign,
@@ -99,6 +100,14 @@ describe("signup links from a marketing page", () => {
     expect(isSameSiteSignupLink("https://demo.customermates.com/?utm_source=google", PAGE)).toBe(false);
     expect(isSameSiteSignupLink("/de/pricing", PAGE)).toBe(false);
     expect(isSameSiteSignupLink("/de/auth/signin", PAGE)).toBe(false);
+  });
+
+  it("recognise this site's page for agents with and without a language", () => {
+    expect(isSameSiteAgentLink("/de/connect-agent", PAGE)).toBe(true);
+    expect(isSameSiteAgentLink("/connect-agent", PAGE)).toBe(true);
+    expect(isSameSiteAgentLink("/de/docs/connect-agent", PAGE)).toBe(false);
+    expect(isSameSiteAgentLink("https://example.com/connect-agent", PAGE)).toBe(false);
+    expect(isSameSiteAgentLink("/de/auth/signup?job=agent", PAGE)).toBe(false);
   });
 });
 

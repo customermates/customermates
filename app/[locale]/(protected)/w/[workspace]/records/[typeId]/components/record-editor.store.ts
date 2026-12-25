@@ -16,7 +16,10 @@ import type { RecordLinkChange } from "@/features/records/record-query.schema";
 import type { RecordChoice } from "@/features/records/get-record-choices.interactor";
 import type { RecordIdentityInput } from "@/features/records/record-identity.schema";
 
+import { RecordFileUploadQueue } from "@/components/records/record-file-upload-queue";
 import { BaseModalStore } from "@/core/base/base-modal.store";
+import { errorAt } from "@/core/base/form-state";
+import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { rebaseModelChangeDraft } from "@/app/[locale]/(protected)/w/[workspace]/configure/components/model-change-rebase";
 import {
@@ -49,6 +52,7 @@ const STALE_WRITE_CODES: ReadonlySet<string> = new Set([
   CustomErrorCode.recordSchemaChanged,
 ]);
 export class RecordEditorStore extends BaseModalStore<RecordDraft> {
+  override readonly uploads = new RecordFileUploadQueue();
   record: RecordDto | null = null;
   presentation: RecordEditorContext;
   parentLink: {
@@ -118,7 +122,9 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
   captureNavigationDiscard = () => {
     const session = this.sessionGeneration;
     return () => {
-      if (session !== this.sessionGeneration || this.rootStore.recordWorkspaceStore?.editor !== this) return;
+      if (session !== this.sessionGeneration) return;
+      this.uploads.clear();
+      if (this.rootStore.recordWorkspaceStore?.editor !== this) return;
       this.resetForm();
       this.close();
     };
@@ -157,6 +163,7 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
   protected override prepareToClose() {
     this.sessionGeneration += 1;
     this.refreshGeneration += 1;
+    this.uploads.clear();
     return true;
   }
   get isTransactionBusy() {
@@ -189,6 +196,7 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
   ) => {
     this.sessionGeneration += 1;
     this.refreshGeneration += 1;
+    if (!record || record.ref.recordId !== this.record?.ref.recordId) this.uploads.clear();
     this.presentation = presentation;
     this.record = record;
     this.parentLink = parentLink;
@@ -488,20 +496,16 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
     const parsed = RecordScalarSchema.safeParse(value);
     return parsed.success ? { state: "value", value: parsed.data } : { state: "error", code: "type_mismatch" };
   };
-  onSubmit = async () => {
-    if (!this.isOpen || this.isReadOnly || this.isLoading || this.pendingOperationId) return;
-    const missing = this.fields.filter((field) => {
-      if (!field.required || field.behavior.kind !== "input") return false;
-      if (this.record?.fields.find((value) => value.fieldId === field.id)?.result.state === "restricted") return false;
-      if (
-        this.record &&
-        JSON.stringify(this.form.values[field.id]) === JSON.stringify(this.savedState.values[field.id])
-      )
-        return false;
-      const value = this.scalar(field);
-      return value === null || (value.kind === "text" && !value.value.trim());
-    });
-    const fields = this.fields
+  private isMissing(field: RecordFieldView): boolean {
+    if (!field.required || field.behavior.kind !== "input") return false;
+    if (this.record?.fields.find((value) => value.fieldId === field.id)?.result.state === "restricted") return false;
+    if (this.record && JSON.stringify(this.form.values[field.id]) === JSON.stringify(this.savedState.values[field.id]))
+      return false;
+    const value = this.scalar(field);
+    return value === null || (value.kind === "text" && !value.value.trim());
+  }
+  private changedFields() {
+    return this.fields
       .filter(
         (field) =>
           isRecordFieldWritable(field) &&
@@ -511,17 +515,40 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
             JSON.stringify(this.form.values[field.id]) !== JSON.stringify(this.savedState.values[field.id])),
       )
       .map((field) => ({ field, fieldId: field.id, value: this.scalar(field) }));
+  }
+  private get uploadErrors() {
+    return recordValuesErrorTree({ errors: [], fields: this.uploads.failures });
+  }
+  override getError = (id: string): string[] | undefined => errorAt(this.error, id) ?? errorAt(this.uploadErrors, id);
+  private refusesValues(): boolean {
+    const uploading = new Set(this.uploads.uploads.map((upload) => upload.fieldId));
     const invalid: Record<string, string[]> = Object.fromEntries(
-      missing.map((field) => [field.id, [this.rootStore.localeStore.getTranslation("RecordModel.required")]]),
+      this.fields
+        .filter((field) => !uploading.has(field.id) && this.isMissing(field))
+        .map((field) => [field.id, [this.rootStore.localeStore.getTranslation("RecordModel.required")]]),
     );
-    for (const { field, value } of fields) {
+    for (const { field, value } of this.changedFields()) {
       const message = value && !invalid[field.id] ? recordValueIssueMessage(this.rootStore, value, field) : null;
       if (message) invalid[field.id] = [message];
     }
-    if (Object.keys(invalid).length) {
-      this.setError(recordValuesErrorTree({ errors: [], fields: invalid }) as Parameters<typeof this.setError>[0]);
-      return;
+    if (!Object.keys(invalid).length) return false;
+    this.setError(recordValuesErrorTree({ errors: [], fields: invalid }) as Parameters<typeof this.setError>[0]);
+    return true;
+  }
+  private get canSubmit(): boolean {
+    return this.isOpen && !this.isReadOnly && !this.isLoading && !this.waitsForUploads && !this.pendingOperationId;
+  }
+  private async filesArrived(): Promise<boolean> {
+    if (!(await this.uploadsFinished())) {
+      toastZodErrorTree(this.uploadErrors);
+      return false;
     }
+    return this.canSubmit && (!this.record || this.hasUnsavedChanges) && !this.refusesValues();
+  }
+  onSubmit = async () => {
+    if (!this.canSubmit || this.refusesValues()) return;
+    if (this.uploads.unsaved && !(await this.filesArrived())) return;
+    const fields = this.changedFields();
     const session = this.sessionGeneration;
     const isCurrent = () => session === this.sessionGeneration && this.isOpen;
     this.setIsLoading(true);

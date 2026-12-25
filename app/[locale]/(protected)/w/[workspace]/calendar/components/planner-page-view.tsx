@@ -189,6 +189,7 @@ const PlannerPageViewContent = observer(function PlannerPageView({
     if (!options.saved) {
       const timeZone = browserTimeZone();
       setConfig((current) => ({ ...current, timeZone }), { persist: false });
+      setAnchor(zonedDate(new Date(), timeZone));
     }
   }, [options.saved, setConfig]);
   const result = data ?? EMPTY_RESULT;

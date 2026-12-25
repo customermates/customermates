@@ -118,7 +118,10 @@ describe("AutomationCreatePaletteStore", () => {
 
     expect(await store.compose()).toBe("drafted");
 
-    expect(actions.composeAutomationAction).toHaveBeenCalledWith({ sentence: "When a deal is created, tell me" });
+    expect(actions.composeAutomationAction).toHaveBeenCalledWith({
+      sentence: "When a deal is created, tell me",
+      timezone: "Europe/Berlin",
+    });
     expect(store.isOpen).toBe(false);
     expect(store.composing).toBe(false);
     const [, , options] = builder.openForCreate.mock.calls[0] as [unknown, unknown, Record<string, unknown>];

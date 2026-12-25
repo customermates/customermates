@@ -26,6 +26,7 @@ import type { RecordModelView } from "@/features/records/record-model.schema";
 import type { BookingLinkLookup } from "../booking-link.repo";
 import type { HostLoad } from "../booking-reservation.repo";
 
+import { BOOKING_ANSWER_MAX_CHARS } from "../booking.schema";
 import { SubmitPublicBookingInteractor } from "../submit-public-booking.interactor";
 import {
   type AccessOptions,
@@ -597,6 +598,14 @@ describe("SubmitPublicBookingInteractor", () => {
         answers: { [SOURCE]: "nope", [SIZE]: "twelve", [DAY]: "2026-02-30", [CONTACT]: "not an email" },
       }),
     ).toEqual({ status: "invalid", fields: [SOURCE, SIZE, DAY, CONTACT] });
+    expect(reservations.reserve).not.toHaveBeenCalled();
+  });
+
+  it("names the question whose answer is longer than the limit", async () => {
+    const { interactor, reservations } = build();
+    const answers = { [NOTE]: "x".repeat(BOOKING_ANSWER_MAX_CHARS + 1) };
+
+    expect(await interactor.invoke({ ...INPUT, answers })).toEqual({ status: "invalid", fields: [NOTE] });
     expect(reservations.reserve).not.toHaveBeenCalled();
   });
 

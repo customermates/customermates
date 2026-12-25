@@ -550,6 +550,7 @@
     },
     "errors": {
       "approvalFailed": "L’approbation n’a pas pu être transmise.",
+      "demo": "Mate ne répond pas dans cette démo partagée. Les discussions affichées sont des exemples. Créez votre propre espace de travail pour lui poser une question.",
       "limitReached": "Il ne reste pas assez de crédits IA pour lancer une autre demande.",
       "sendFailed": "Mate n’a pas pu traiter votre message.",
       "stopFailed": "Mate n’a pas pu être arrêté. La reconnexion est en cours pour vous permettre de réessayer.",
@@ -1993,6 +1994,7 @@
       "bookingHostsNotAllowed": "Seul un administrateur peut ajouter d’autres membres comme hôtes.",
       "bookingHostWithoutCalendar": "Ce membre n’a pas d’agenda connecté et ne peut pas être hôte d’une page de réservation.",
       "bookingHoursInvalid": "La fin doit être postérieure au début.",
+      "bookingHoursOverlap": "Les horaires d’une même journée ne doivent pas se chevaucher.",
       "bookingImageRequired": "Importez une image ou choisissez une autre option pour « Image ».",
       "bookingLinkHasUpcomingBookings": "Cette page de réservation a encore des réservations à venir ({count}). Mettez-la plutôt en pause avec l’interrupteur ou annulez d’abord ces réservations.",
       "bookingLinkLimitReached": "Vous pouvez avoir au maximum {limit} pages de réservation. Supprimez-en une pour en créer une autre.",
@@ -3200,17 +3202,21 @@
       "column": "Colonne {name}",
       "create": "Nouvelles fiches",
       "created": "{count, plural, one {# fiche créée} other {# fiches créées}}",
+      "createdIn": "{count, plural, one {# fiche créée} other {# fiches créées}} dans {list}",
       "createHint": "Chaque ligne valide devient une nouvelle fiche.",
+      "createIn": "Créer {count, plural, one {# nouvelle fiche} other {# nouvelles fiches}} dans {list}",
       "duplicate": "Une autre colonne remplit déjà ce champ.",
       "failed": "{count, plural, one {# ligne en échec} other {# lignes en échec}}",
       "fields": "Champs",
       "fileHint": "Choisissez un classeur Excel (.xlsx), un fichier CSV ou un export JSON Customermates pour cette liste.",
-      "importing": "{processed} lignes traitées sur {total}",
-      "importProgress": "Lignes traitées",
+      "foreignRecordIds": "Aucune fiche que vous voyez dans cette liste ne porte l’un des ID de fiche du fichier. Cette colonne n’est donc pas utilisée.",
+      "importing": "{processed} fiches traitées sur {total}",
+      "importProgress": "Fiches traitées",
       "issues": {
+        "alreadyLinked": "Cette fiche est déjà liée à une autre, «\u00a0{value}\u00a0» n’a donc pas été lié.",
         "ambiguousMatch": "Plusieurs fiches existantes correspondent à cette ligne.",
         "ambiguousMember": "Plusieurs membres correspondent à « {value} ».",
-        "ambiguousRecord": "Plusieurs fiches s’appellent « {value} ».",
+        "ambiguousRecord": "Plusieurs fiches s’appellent « {value} », ce lien reste donc vide.",
         "currencyMismatch": "« {value} » utilise une autre devise que ce champ.",
         "duplicateMatch": "Une autre ligne met déjà à jour la même fiche.",
         "fileNotImportable": "Les fichiers ne peuvent pas être importés depuis un tableur. Téléversez-les plutôt sur l’enregistrement.",
@@ -3218,29 +3224,39 @@
         "invalidChannel": "« {value} » n’est ni une adresse e-mail, ni un numéro de téléphone, ni un lien de profil.",
         "invalidDate": "« {value} » n’est pas une date.",
         "invalidNumber": "« {value} » n’est pas un nombre.",
+        "invalidPhone": "«\u00a0{value}\u00a0» n’est pas un numéro de téléphone valide, il est donc laissé de côté.",
+        "invalidPhoneIn": "«\u00a0{value}\u00a0» n’est pas un numéro de téléphone valide (pays\u00a0: {country}), il est donc laissé de côté.",
         "invalidRecordId": "« {value} » n’est pas un ID de fiche.",
         "invalidUrl": "« {value} » n’est pas une adresse web commençant par http:// ou https://.",
         "invalidValue": "« {value} » n’est pas une valeur valide.",
         "lookupUnavailable": "« {value} » n’a pas pu être vérifié, car la recherche a échoué.",
         "missingMatchValue": "La colonne utilisée pour la correspondance est vide.",
         "noMatch": "Aucune fiche existante ne correspond à cette ligne.",
-        "required": "{value} est obligatoire.",
+        "recordNotCreated": "«\u00a0{value}\u00a0» n’a pas pu être créé, ce lien reste donc vide. {reason}",
+        "required": "{value} est obligatoire pour une nouvelle fiche.",
         "restricted": "Vous ne pouvez pas lire tous les champs de la fiche correspondante.",
+        "singleRecord": "Une seule fiche peut être liée ici, «\u00a0{value}\u00a0» est donc laissé de côté.",
         "tooManyValues": "Une cellule peut contenir au plus 100 valeurs.",
         "unknownCountry": "« {value} » n’est pas un pays.",
         "unknownMember": "Aucun membre ne correspond à « {value} ».",
         "unknownOption": "« {value} » n’est pas une option de ce champ.",
-        "unknownRecord": "Aucune fiche liée ne s’appelle « {value} »."
+        "unknownRecord": "Aucune fiche liée ne s’appelle « {value} », ce lien reste donc vide."
       },
+      "leftOut": "{count, plural, one {# colonne n’est pas importée} other {# colonnes ne sont pas importées}} : {columns}.",
+      "linksStayEmpty": "Ces liens restent vides.",
       "lookupFailed": "Les fiches existantes n’ont pas pu être chargées. Fermez la fenêtre et réessayez.",
       "mappingHint": "Choisissez le champ que remplit chaque colonne. Les colonnes ignorées ne sont pas importées.",
       "matchBy": "Faire correspondre les fiches par",
       "matchHint": "Les lignes sans fiche correspondante sont ignorées. Les cellules vides conservent la valeur actuelle.",
+      "missingFields": "Une nouvelle fiche exige {fields}, mais aucune colonne ne remplit {count, plural, one {ce champ} other {ces champs}}. Associez une colonne ou ajoutez-en une à votre fichier.",
+      "more": "+{count} autres",
       "moreFailures": "{count, plural, one {# autre ligne en échec n’est pas affichée} other {# autres lignes en échec ne sont pas affichées}}.",
-      "moreWarnings": "{count, plural, one {# autre ligne avec un avertissement d’adresse n’est pas affichée} other {# autres lignes avec des avertissements d’adresse ne sont pas affichées}}.",
+      "moreWarnings": "{count, plural, one {# autre ligne avec un avertissement n’est pas affichée} other {# autres lignes avec des avertissements ne sont pas affichées}}.",
       "next": "Suivant",
       "noMatchColumn": "Associez l’ID de la fiche ou un champ texte, URL ou nombre pour retrouver les fiches existantes.",
+      "notInList": "{count, plural, one {# nom de votre fichier n’est pas encore} other {# noms de votre fichier ne sont pas encore}} dans {list} : {names}.",
       "other": "Autres",
+      "phoneCountry": "Pays de {count, plural, one {# numéro de téléphone} other {# numéros de téléphone}} sans indicatif de pays",
       "previewHint": "{count, plural, =0 {Les {rows} premières lignes ne posent aucun problème.} one {# des {rows} premières lignes pose un problème.} other {# des {rows} premières lignes posent problème.}} Les lignes en erreur ne sont pas importées.",
       "problems": {
         "empty": "Le classeur n’a aucune feuille avec une ligne d’en-tête et des données.",
@@ -3265,9 +3281,11 @@
         "result": "Importer les lignes"
       },
       "stepsLabel": "Étapes de l’importation",
+      "timeZone": "Les heures de {columns} sont lues dans le fuseau horaire {timeZone}.",
+      "timeZoneShown": "L’aperçu les affiche dans votre fuseau horaire, {timeZone}.",
       "update": "Fiches existantes",
       "updated": "{count, plural, one {# fiche mise à jour} other {# fiches mises à jour}}",
-      "warned": "{count, plural, one {# ligne importée avec un avertissement d’adresse} other {# lignes importées avec des avertissements d’adresse}}"
+      "warned": "{count, plural, one {# ligne importée avec un avertissement} other {# lignes importées avec des avertissements}}"
     }
   },
   "DataView": {
@@ -3426,7 +3444,9 @@
     }
   },
   "DemoSignup": {
-    "cta": "Créer votre propre espace de travail"
+    "cta": "Créer votre propre espace de travail",
+    "metaTitle": "Démo en direct, sans inscription",
+    "note": "Démo partagée, rien n’est enregistré."
   },
   "Diagrams": {
     "noData": "Aucune donnée disponible",
@@ -3542,6 +3562,7 @@
     "errors": {
       "expired": "Ce code a expiré. Demandez-en un nouveau.",
       "invalid": "Ce code n’est pas correct. Vérifiez le dernier e-mail et réessayez.",
+      "invalidServerLog": "Ce code n’est pas correct. Utilisez le code le plus récent du journal de l’application.",
       "signedOut": "Votre session a pris fin. Reconnectez-vous pour confirmer votre adresse e-mail.",
       "tooManyAttempts": "Trop d’essais incorrects. Demandez un nouveau code."
     },
@@ -3551,6 +3572,7 @@
     "resend": "Envoyer un nouveau code",
     "resendIn": "Nouveau code dans {seconds} s",
     "sent": "Nous avons envoyé un nouveau code à {email}.",
+    "sentToServerLog": "Un nouveau code figure dans le journal de l’application.",
     "submit": "Confirmer"
   },
   "EmailLayout": {
@@ -3693,6 +3715,7 @@
   },
   "ForgotPasswordForm": {
     "backToSignIn": "Vous vous souvenez de votre mot de passe ? <backToSignInLink>Connectez-vous</backToSignInLink>",
+    "emailNotConfigured": "L’envoi d’e-mails n’est pas configuré sur ce serveur : il ne peut donc pas vous envoyer de lien de réinitialisation. La personne qui gère le serveur peut configurer l’envoi d’e-mails.",
     "resetLinkInvalid": "Le lien de réinitialisation a expiré. Demandez-en un nouveau.",
     "sendCta": "Envoyer le lien de réinitialisation",
     "sentBody": "Nous avons envoyé un lien de réinitialisation du mot de passe à {email}. Ouvrez-le pour choisir un nouveau mot de passe.",
@@ -5025,7 +5048,7 @@
     "previous": "Période précédente",
     "privateUrl": "URL privée d’abonnement",
     "privateUrlDescription": "Toute personne disposant du lien peut lire ces évènements tant que vous y avez accès. Copiez-le maintenant ; il n’est affiché qu’une fois. Révoquez-le pour arrêter les actualisations.",
-    "quarterLabel": "{number}e trimestre · {year}",
+    "quarterLabel": "T{number} · {year}",
     "readOnlyEvent": "Cet évènement provient d’un calendrier connecté. Modifiez-le dans son calendrier d’origine.",
     "readOnlySeries": "Cet évènement récurrent a été synchronisé comme série sans ses occurrences individuelles. Il ne peut donc être modifié que dans Google Agenda ou Outlook.",
     "removeSource": "Retirer la source",
@@ -7116,7 +7139,9 @@
   },
   "VerifyEmailCard": {
     "body": "Saisissez le code à 6 chiffres envoyé à <strong>{email}</strong>. Pas de code valide sous la main ? Demandez-en un nouveau.",
+    "bodyServerLog": "L’envoi d’e-mails n’est pas configuré sur ce serveur. Le code à 6 chiffres pour <strong>{email}</strong> figure dans le journal de l’application. La personne qui gère le serveur peut l’y lire avec cette commande.",
     "existingAccountNote": "Si cette adresse a déjà un compte, nous avons envoyé un lien de connexion au lieu d’un code.",
+    "existingAccountNoteServerLog": "Si cette adresse a déjà un compte, le journal n’affiche aucun nouveau code. Dans ce cas, connectez-vous.",
     "invitationFrom": "Invitation de {inviterName}",
     "retiredLink": "Les adresses e-mail se confirment désormais avec un code et non plus avec un lien. Demandez un nouveau code et saisissez-le ici.",
     "retiredLinkSignedOut": "Les adresses e-mail se confirment désormais avec un code et non plus avec un lien. Connectez-vous, puis saisissez le code que nous vous envoyons.",

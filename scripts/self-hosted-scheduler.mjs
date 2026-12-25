@@ -1,14 +1,34 @@
 // Calls the scheduled routes inside the self-hosted image, which the cloud calls from Vercel Cron:
 // /api/cron/record-deliveries every five minutes (date automations, scheduled automations, retried deliveries) and
 // /api/cron/lifecycle once a day from 03:00 UTC (notification digests, emptying expired Trash, pruning). Without a
-// caller these never ran self-hosted. The Dockerfile starts it next to the app; SELF_HOSTED_SCHEDULER=off leaves it out
-// for operators who call the routes from their own scheduler. It depends on nothing but Node.
+// caller these never ran self-hosted. The Dockerfile starts it next to the app. It depends on nothing but Node.
+// It is also the first to know that the app answers, so it writes the address to open into the log. With
+// SELF_HOSTED_SCHEDULER=off, for operators who call the routes from their own scheduler, it does only that.
+import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 export const DELIVERIES_EVERY_MS = 5 * 60 * 1000;
 export const LIFECYCLE_FROM_UTC_HOUR = 3;
-const READY_POLL_MS = 10 * 1000;
+const READY_POLL_MS = 2 * 1000;
 const CALL_TIMEOUT_MS = 6 * 60 * 1000;
+
+/**
+ * The end of the start log: Next prints only its address inside the container, which nobody can open from outside, and
+ * a first try without a mail key has to know that the confirmation code stands in this log. The version is the one the
+ * image build writes into package.json, the number a security advisory names. "XXX" is the placeholder that templates
+ * before v1.7.1 shipped as the mail key.
+ * @param {{ version: string, baseUrl?: string, mailKey?: string }} settings
+ * @returns {string[]}
+ */
+export function readyLines({ version, baseUrl, mailKey }) {
+  const address = (baseUrl?.trim() || "http://localhost:4000").replace(/\/+$/u, "");
+  const lines = [
+    `[customermates] ready: version ${version} at ${address}, new accounts register at ${address}/auth/signup`,
+  ];
+  if (["", "xxx"].includes((mailKey ?? "").trim().toLowerCase()))
+    lines.push("[customermates] RESEND_API_KEY is not set: no email goes out, confirmation codes appear in this log");
+  return lines;
+}
 
 /**
  * The routes one tick calls: record deliveries always, the lifecycle once per UTC day from its hour on.
@@ -55,14 +75,20 @@ async function waitUntilReady(baseUrl) {
 }
 
 async function main() {
-  // Sent exactly as the app compares it (core/api/cron-authorization.ts); the app always listens on 4000 in the image.
+  // The app always listens on 4000 in the image.
+  const baseUrl = "http://127.0.0.1:4000";
+  await waitUntilReady(baseUrl);
+  const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  const { BASE_URL: publicUrl, RESEND_API_KEY: mailKey } = process.env;
+  for (const line of readyLines({ version, baseUrl: publicUrl, mailKey })) console.log(line);
+  if (process.argv.includes("--ready-lines-only")) return;
+
+  // Sent exactly as the app compares it (core/api/cron-authorization.ts).
   const secret = process.env.CRON_SECRET;
   if (!secret?.trim()) {
     console.log("[scheduler] CRON_SECRET is not set, so scheduled jobs do not run.");
     return;
   }
-  const baseUrl = "http://127.0.0.1:4000";
-  await waitUntilReady(baseUrl);
   console.log("[scheduler] started: record deliveries every 5 minutes, lifecycle daily from 03:00 UTC");
 
   let lifecycleDay = "";

@@ -49,7 +49,7 @@ type DragData = { recordId: string; edge: CalendarEdge; day: CalendarDate };
 type DayRef = { current: CalendarDate | null };
 type DragState = {
   pending: ReadonlyMap<string, CalendarEdit>;
-  wasDragged: () => boolean;
+  wasDragged: (recordId: string) => boolean;
 };
 
 const MINUTE_STEP = 15;
@@ -141,7 +141,7 @@ export function useCalendarEntryButton({ store, recordId, id, day, label, onOpen
     role: "button",
     tabIndex: 0,
     onClick: (event: ReactMouseEvent<HTMLElement>) => {
-      if (!drag.wasDragged()) onOpen(event.currentTarget);
+      if (!drag.wasDragged(recordId)) onOpen(event.currentTarget);
     },
     onKeyDown: (event: ReactKeyboardEvent<HTMLElement>) => {
       if (event.target !== event.currentTarget) return;
@@ -210,7 +210,7 @@ export function CalendarDrag({
   const [active, setActive] = useState<DragData | null>(null);
   const grabDay = useRef<CalendarDate | null>(null);
   const keyboardDay = useRef<CalendarDate | null>(null);
-  const endedAt = useRef(0);
+  const lastDrop = useRef<{ recordId: string; at: number } | null>(null);
   const pointerDrag = useRef(false);
   const dragged = useRef<DragData | null>(null);
   const [collisions] = useState(() => collisionDetection(keyboardDay));
@@ -263,11 +263,15 @@ export function CalendarDrag({
   function finish() {
     grabDay.current = null;
     keyboardDay.current = null;
-    if (pointerDrag.current) endedAt.current = Date.now();
+    if (pointerDrag.current && dragged.current)
+      lastDrop.current = { recordId: dragged.current.recordId, at: Date.now() };
     pointerDrag.current = false;
     dragged.current = null;
     setActive(null);
   }
+
+  const wasDragged = (recordId: string) =>
+    lastDrop.current?.recordId === recordId && Date.now() - lastDrop.current.at < CLICK_AFTER_DRAG_MS;
 
   function cancel() {
     if (active) show(active.recordId, null);
@@ -298,9 +302,7 @@ export function CalendarDrag({
   const activeItem = active && byId.get(active.recordId);
   const preview = activeItem && editCalendarEntry(activeItem.entry, pending.get(activeItem.record.id), timeZone);
   return (
-    <CalendarDragContext.Provider
-      value={{ pending, wasDragged: () => Date.now() - endedAt.current < CLICK_AFTER_DRAG_MS }}
-    >
+    <CalendarDragContext.Provider value={{ pending, wasDragged }}>
       <DndContext
         accessibility={{
           screenReaderInstructions: { draggable: t("DataView.calendar.keyboardInstructions") },
