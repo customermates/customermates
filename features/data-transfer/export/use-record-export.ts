@@ -6,6 +6,7 @@ import type { RecordPresentationResult } from "@/features/records/get-record-pre
 import { useCallback, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { captureApplicationError } from "@/core/errors/report-application-error";
 import { workspaceApiUrl } from "@/core/navigation/workspace-api-url";
 import { browserTimeZone } from "@/core/utils/time-zone";
 
@@ -54,7 +55,8 @@ export function useRecordExport(presentation: RecordPresentationResult, format: 
           count: Number(response.headers.get("x-export-row-count") ?? 0),
         }),
       );
-    } catch {
+    } catch (error) {
+      captureApplicationError(error);
       toast.error(translationRef.current("DataTransfer.export.failed"));
     }
   }, [format]);

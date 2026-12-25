@@ -23,6 +23,7 @@ const actionsMock = vi.hoisted(() => ({
   respondToUiCommandAction: vi.fn(),
 }));
 const toastMock = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
+const captureApplicationErrorMock = vi.hoisted(() => vi.fn());
 const reportApplicationErrorMock = vi.hoisted(() => vi.fn());
 const notifyWorkspaceChangedMock = vi.hoisted(() => vi.fn());
 
@@ -35,6 +36,7 @@ vi.mock("sonner", () => ({ toast: toastMock }));
 vi.mock("@/core/errors/report-application-error", () => ({
   isDemoEnvironment: () =>
     typeof window !== "undefined" && window.location.hostname.toLocaleLowerCase().includes("demo"),
+  captureApplicationError: captureApplicationErrorMock,
   reportApplicationError: reportApplicationErrorMock,
   notifyWorkspaceChanged: notifyWorkspaceChangedMock,
 }));
@@ -2673,6 +2675,30 @@ describe("AgentChatStore", () => {
     });
     expect(store.lastArchivedConversation).toBeNull();
     expect(store.conversationId).toBe(conversationId);
+  });
+
+  it.each([
+    ["archiveConversation", actionsMock.archiveAgentConversationAction],
+    ["restoreArchivedConversation", actionsMock.restoreAgentConversationAction],
+    ["deleteArchivedConversation", actionsMock.deleteAgentConversationAction],
+  ] as const)("says that %s went wrong and reports why", async (change, action) => {
+    const conversationId = "00000000-0000-4000-8000-000000000001";
+    const failure = new Error("offline");
+    const store = new AgentChatStore(root() as never);
+
+    action.mockRejectedValueOnce(failure);
+    expect(await store[change](conversationId)).toBe(false);
+    expect(captureApplicationErrorMock).toHaveBeenCalledExactlyOnceWith(failure);
+
+    action.mockResolvedValueOnce({
+      ok: false,
+      failure: { kind: "not_found", issues: [{ code: "custom", path: [], message: "unavailable" }] },
+    });
+    expect(await store[change](conversationId)).toBe(false);
+    expect(captureApplicationErrorMock).toHaveBeenLastCalledWith(expect.objectContaining({ message: "unavailable" }));
+
+    const sentence = en.Common.notifications.unexpectedError;
+    expect(toastMock.error.mock.calls.map(([message]) => message as string)).toEqual([sentence, sentence]);
   });
 
   it("preserves existing history and exposes an error when refresh fails", async () => {
