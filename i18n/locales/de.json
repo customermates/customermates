@@ -1158,10 +1158,12 @@
       "webhookNotSubscribed": "Der Webhook hat das Ereignis für Automatisierungen nicht ausgewählt."
     },
     "disabledReason": {
+      "adminPaused": "Von einem Admin ausgeschaltet. Nur die Person, der sie gehört, kann sie wieder einschalten.",
       "disabledByUser": "Ausgeschaltet.",
       "ownerInactive": "Ausgeschaltet, weil die Eigentümerin oder der Eigentümer kein aktives Mitglied mehr ist.",
       "ownerMissing": "Ausgeschaltet, weil sie keine Eigentümerin und keinen Eigentümer hat.",
-      "planPaused": "Ausgeschaltet, weil der Tarif weniger aktive Automatisierungen erlaubt. Sie schaltet sich wieder ein, sobald der Tarif es erlaubt."
+      "planPaused": "Ausgeschaltet, weil der Tarif weniger aktive Automatisierungen erlaubt. Sie schaltet sich wieder ein, sobald der Tarif es erlaubt.",
+      "repeatedFailures": "Ausgeschaltet, weil ihre letzten Läufe alle fehlgeschlagen sind. Sieh dir ihre Läufe an, behebe die Ursache und schalte sie wieder ein."
     },
     "effect": {
       "agent": "Agenten fragen",
@@ -1385,6 +1387,13 @@
         "title": "Feld setzen"
       },
       "title": "Schritt hinzufügen"
+    },
+    "pausedReason": {
+      "adminPaused": "Von einem Admin pausiert",
+      "ownerInactive": "Eigentümer nicht mehr aktiv",
+      "ownerMissing": "Ohne Eigentümer",
+      "planPaused": "Tarif erlaubt weniger",
+      "repeatedFailures": "Letzte Läufe fehlgeschlagen"
     },
     "preview": {
       "alreadyFired": "{count, plural, one {# Datensatz ist schon gelaufen} other {# Datensätze sind schon gelaufen}}",

@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import { REPO_ROOT, walkFiles } from "./walk";
 
 import { socialErrorMessageKeys } from "@/app/[locale]/(public)/auth/social-error-keys";
+import { AUTOMATION_PAUSED_REASONS } from "@/components/automations/automation-paused-reason";
 import { CHIP_COLORS } from "@/constants/chip-colors";
 import { RECORD_TYPE_ICON_KEYS } from "@/components/records/record-type-icon";
 import { ALL_LEGAL_DOCUMENTS } from "@/constants/legal-documents";
@@ -706,7 +707,18 @@ const AUTOMATION_SITE_CONSUMERS: ReadonlyArray<readonly [string, readonly string
   ],
   [
     `${AUTOMATIONS_DIRECTORY}/automation-builder-modal.tsx :: t :: disabledReason.\${disabledReason}`,
-    AUTOMATION_KEYS("disabledReason", ["disabledByUser", "ownerInactive", "ownerMissing", "planPaused"]),
+    AUTOMATION_KEYS("disabledReason", AUTOMATION_PAUSED_REASONS),
+  ],
+  [
+    "app/[locale]/(protected)/w/[workspace]/routines/components/routine-modal.tsx :: t :: disabledReason.${disabledReason}",
+    AUTOMATION_KEYS("disabledReason", AUTOMATION_PAUSED_REASONS),
+  ],
+  [
+    `${AUTOMATIONS_DIRECTORY}/use-automation-columns.tsx :: t :: pausedReason.\${pausedReason}`,
+    AUTOMATIONS_KEYS(
+      "pausedReason",
+      AUTOMATION_PAUSED_REASONS.filter((reason) => reason !== "disabledByUser"),
+    ),
   ],
   [
     `${NOTIFICATION_SETTINGS_FILE} :: t :: emailMode.\${mode}`,

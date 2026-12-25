@@ -1158,10 +1158,12 @@
       "webhookNotSubscribed": "The webhook has not selected the event for automations."
     },
     "disabledReason": {
+      "adminPaused": "Switched off by an admin. Only its owner can switch it on again.",
       "disabledByUser": "Switched off.",
       "ownerInactive": "Switched off because its owner is no longer an active member.",
       "ownerMissing": "Switched off because it has no owner.",
-      "planPaused": "Switched off because the plan allows fewer active automations. It switches on again when the plan does."
+      "planPaused": "Switched off because the plan allows fewer active automations. It switches on again when the plan does.",
+      "repeatedFailures": "Switched off because its last runs all failed. Look at its runs, fix the cause and switch it on again."
     },
     "effect": {
       "agent": "Ask an agent",
@@ -1385,6 +1387,13 @@
         "title": "Set a field"
       },
       "title": "Add a step"
+    },
+    "pausedReason": {
+      "adminPaused": "Paused by an admin",
+      "ownerInactive": "Owner no longer active",
+      "ownerMissing": "No owner",
+      "planPaused": "Plan allows fewer",
+      "repeatedFailures": "Last runs failed"
     },
     "preview": {
       "alreadyFired": "{count, plural, one {# record has already run} other {# records have already run}}",
