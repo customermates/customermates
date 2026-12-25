@@ -10,6 +10,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | --- | --- | --- |
 | Imports point down: `app` → `components` → `features`, `ee`, `workflows` → `core`. What a lower layer needs from above is passed in. | `docs/engineering/architecture.md` | `dependency-direction` |
 | One container wires everything, with one getter `get<ClassName>()` per interactor, repository and service. It is read inside functions, never at the top of a file. | `core/di.ts` | `di-boundaries` |
+| No file loads itself again through the files it imports; only the container may. What two files both need stands in a third that loads neither, as the query that a chart's measure and the record list both compile. | `features/records/record-query-base.ts` | `import-circles` |
 | A feature is one folder per business noun, its files lie flat. From about 50 files it gets folders per group of use cases, never per technical kind. | `features/webhook/` | review |
 | `<verb>-<noun>.interactor.ts` holds the input schema, its type and one class `<Verb><Noun>Interactor` with one public method `invoke`. | `features/webhook/upsert-webhook.interactor.ts` | review |
 | A constructor names exactly the methods it calls: a small port `<verb>-<noun>.repo.ts` with one abstract class, or a `Pick` of a wider one. | `features/webhook/upsert-webhook.repo.ts` | `repo-naming` |
