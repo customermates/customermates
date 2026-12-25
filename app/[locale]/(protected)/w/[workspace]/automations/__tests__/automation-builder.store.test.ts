@@ -103,7 +103,6 @@ const SAVED = {
 
 function makeStore(viewer: { id?: string; admin?: boolean } = {}) {
   return new AutomationBuilderStore({
-    registerModalStore: vi.fn(),
     userStore: {
       user: { id: viewer.id ?? "u", role: { isSystemRole: viewer.admin ?? false } },
       can: vi.fn(() => true),
@@ -247,7 +246,6 @@ describe("AutomationBuilderStore", () => {
   it("knows whether the member can open Settings, Agents, which needs workspace settings", () => {
     const granted = new Set<string>([`${Resource.routines}:${Action.create}`]);
     const store = new AutomationBuilderStore({
-      registerModalStore: vi.fn(),
       userStore: {
         user: { id: "u", role: { isSystemRole: false } },
         can: (resource: string, action: string) => granted.has(`${resource}:${action}`),
@@ -599,7 +597,6 @@ describe("AutomationBuilderStore", () => {
     function openSaved() {
       const refresh = vi.fn(() => Promise.resolve());
       const store = new AutomationBuilderStore({
-        registerModalStore: vi.fn(),
         userStore: { user: { id: "u", role: { isSystemRole: false } }, can: vi.fn(() => true) },
         localeStore: { getTranslation: (key: string) => key },
         automationsStore: { refresh },

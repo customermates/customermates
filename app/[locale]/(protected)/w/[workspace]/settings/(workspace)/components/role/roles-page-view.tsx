@@ -5,7 +5,7 @@ import type { GetResult } from "@/core/base/base-get.interactor";
 import type { RoleDto } from "@/features/role/get-roles.interactor";
 
 import { observer } from "mobx-react-lite";
-import { useCallback, useLayoutEffect, useMemo } from "react";
+import { useCallback, useLayoutEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { useSetTopBarActions } from "@/app/components/topbar-actions-context";
@@ -19,11 +19,13 @@ import { Button } from "@/components/ui/button";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
+import { useModalRegistration } from "@/components/modal/use-modal-registration";
 import { RowActions } from "@/components/data-view/row-actions";
 import { roleDisplayName } from "@/features/role/role-display-name";
 import { Action } from "@/generated/prisma";
 
 import { RoleModal } from "./role-modal";
+import { RoleModalStore } from "./role-modal.store";
 import { RolesPageSkeleton } from "./roles-page-skeleton";
 import { useRoleColumns } from "./use-role-columns";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
@@ -33,7 +35,11 @@ type Props = { initialRoles: GetResult<RoleDto> };
 const phoneRow = { details: ["description"], status: "type" };
 
 const RolesPageViewContent = observer(function RolesPageView({ initialRoles }: Props) {
-  const { roleModalStore, rolesStore } = useRootStore();
+  const root = useRootStore();
+  const { rolesStore } = root;
+  const [roleModalStore] = useState(() => new RoleModalStore(root));
+
+  useModalRegistration(roleModalStore);
   const columns = useRoleColumns();
   const t = useTranslations();
   useLayoutEffect(() => rolesStore.setItems(initialRoles), [initialRoles, rolesStore]);

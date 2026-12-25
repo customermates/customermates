@@ -37,6 +37,7 @@ type Props<T extends Identifiable> = {
   inputId?: string;
   label?: string | null;
   ariaLabel?: string;
+  errorId?: string;
   labelEndAddon?: ReactNode;
   controlStartAddon?: ReactNode;
   placeholder?: string;
@@ -84,6 +85,7 @@ export const FormAutocomplete = observer(
     inputId,
     label,
     ariaLabel,
+    errorId,
     labelEndAddon,
     controlStartAddon,
     placeholder,
@@ -132,12 +134,14 @@ export const FormAutocomplete = observer(
     const raw = controlledValue ?? (store?.getValue(id) as string | string[] | undefined);
     const selectedKeys = (raw === undefined ? [] : Array.isArray(raw) ? raw : [raw]).filter(Boolean);
 
-    const { hasError, message } = useFormFieldErrors(id);
+    const { hasError: hasOwnError, message } = useFormFieldErrors(id);
+    const hasError = hasOwnError || Boolean(errorId);
     const isDisabled = Boolean(disabled) || Boolean(store?.isLoading);
     const isReadOnly = !isDisabled && (Boolean(readOnly) || Boolean(store?.isReadOnly));
     const canEdit = !isReadOnly && !isDisabled;
     const domId = inputId ?? id;
     const labelId = `${domId}-label`;
+    const describedBy = errorId ?? fieldDescribedBy(domId, message);
 
     const itemsArray: T[] = useMemo(() => Array.from(items ?? []), [items]);
     const popoverOpen = canEdit && (open || inline);
@@ -411,7 +415,7 @@ export const FormAutocomplete = observer(
         <CommandInput
           ref={searchInputRef}
           autoFocus
-          aria-describedby={inline ? fieldDescribedBy(domId, message) : undefined}
+          aria-describedby={inline ? describedBy : undefined}
           aria-invalid={(inline && hasError) || undefined}
           disabled={isCreating}
           placeholder={t("Common.table.search")}
@@ -514,7 +518,7 @@ export const FormAutocomplete = observer(
             <Button asChild className={fieldClassName} variant="field">
               <div
                 aria-busy={isOptionsLoading || undefined}
-                aria-describedby={fieldDescribedBy(domId, message)}
+                aria-describedby={describedBy}
                 aria-label={resolvedLabel ? undefined : (ariaLabel ?? resolvedPlaceholder)}
                 aria-labelledby={resolvedLabel ? labelId : undefined}
                 data-field-state="read-only"
@@ -531,7 +535,7 @@ export const FormAutocomplete = observer(
               <PopoverTrigger asChild>
                 <Button
                   aria-busy={isOptionsLoading || undefined}
-                  aria-describedby={fieldDescribedBy(domId, message)}
+                  aria-describedby={describedBy}
                   aria-expanded={popoverOpen}
                   aria-invalid={hasError}
                   aria-label={resolvedLabel ? undefined : (ariaLabel ?? resolvedPlaceholder)}

@@ -42,7 +42,6 @@ function makeStore(role: RoleDto, signedInRoleId: string | null = null): RoleMod
     }),
   };
   const rootStore = {
-    registerModalStore: vi.fn(),
     rolesStore,
     userStore: {
       user: signedInRoleId ? { roleId: signedInRoleId } : null,

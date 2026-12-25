@@ -6,7 +6,9 @@ import type { XlsxImportWizardStore, XlsxPreviewValue } from "./xlsx-import-wiza
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
+import { fieldDescribedBy } from "@/components/forms/field-ids";
 import { FormAutocompleteCountry } from "@/components/forms/form-autocomplete-country";
+import { FormFieldNotes } from "@/components/forms/form-field-notes";
 import { RecordValue, useRecordValueFormat } from "@/components/records/record-value";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -416,7 +418,9 @@ const XlsxMappingStep = observer(function XlsxMappingStep({ store }: { store: Xl
             .filter(Boolean)
             .slice(0, 2);
           const labelId = `xlsx-import-column-${column}`;
+          const targetId = `xlsx-import-target-${column}`;
           const duplicate = key !== XLSX_SKIP_KEY && store.duplicates.includes(key);
+          const error = duplicate ? t("DataTransfer.xlsxImport.duplicate") : undefined;
           return (
             <li key={column} className="grid gap-1.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-center">
               <div className="min-w-0">
@@ -430,10 +434,11 @@ const XlsxMappingStep = observer(function XlsxMappingStep({ store }: { store: Xl
               <div className="min-w-0 space-y-1">
                 <Select value={key} onValueChange={(next) => store.setTarget(column, next)}>
                   <SelectTrigger
-                    aria-invalid={duplicate || undefined}
+                    aria-describedby={fieldDescribedBy(targetId, error)}
+                    aria-invalid={duplicate}
                     aria-labelledby={labelId}
                     className="w-full"
-                    id={`xlsx-import-target-${column}`}
+                    id={targetId}
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -477,7 +482,7 @@ const XlsxMappingStep = observer(function XlsxMappingStep({ store }: { store: Xl
                   </SelectContent>
                 </Select>
 
-                {duplicate && <p className="text-xs text-destructive">{t("DataTransfer.xlsxImport.duplicate")}</p>}
+                <FormFieldNotes domId={targetId} error={error} />
               </div>
             </li>
           );

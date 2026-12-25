@@ -8,6 +8,8 @@ import { useTranslations } from "next-intl";
 
 import { AutomationReplaySummary } from "@/components/automations/canvas/automation-replay-summary";
 import { AutomationStepPanel } from "@/components/automations/canvas/automation-step-panel";
+import { fieldDescribedBy } from "@/components/forms/field-ids";
+import { FormFieldNotes } from "@/components/forms/form-field-notes";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SegmentedControl, SegmentedControlPanel } from "@/components/ui/segmented-control";
@@ -40,6 +42,7 @@ export const AutomationRulePanel = observer(function AutomationRulePanel({
   const intlStore = useHydratedIntlStore();
   const { form, replay } = store;
   const readOnly = store.isReadOnly;
+  const nameError = store.isFlagged("name") ? t("Common.errors.mustNotBeBlank") : undefined;
   const selected = steps.find((step) => step.id === store.expanded) ?? null;
 
   if (selected) {
@@ -103,7 +106,8 @@ export const AutomationRulePanel = observer(function AutomationRulePanel({
           </Label>
 
           <Input
-            aria-invalid={store.isFlagged("name") || undefined}
+            aria-describedby={fieldDescribedBy("automation-name", nameError)}
+            aria-invalid={Boolean(nameError)}
             id="automation-name"
             maxLength={AUTOMATION_RULE_NAME_MAX_CHARS}
             placeholder={t("AutomationRules.builder.namePlaceholder")}
@@ -111,6 +115,8 @@ export const AutomationRulePanel = observer(function AutomationRulePanel({
             value={form.name}
             onChange={(event) => store.setName(event.target.value)}
           />
+
+          <FormFieldNotes domId="automation-name" error={nameError} />
         </div>
       </SegmentedControlPanel>
     </SegmentedControl>

@@ -60,7 +60,7 @@ export class RoleModalStore extends BaseModalStore<RoleForm> {
   private lastSubmission: { payload: string; key: string } | null = null;
 
   constructor(rootStore: RootStore) {
-    super(rootStore, roleForm(), Resource.users);
+    super(rootStore, roleForm(), Resource.users, { register: false });
     makeObservable(this, {
       context: observable.ref,
       loadFailed: observable,

@@ -2,15 +2,20 @@
 
 import type { ReactNode } from "react";
 
-import { useEffect, useLayoutEffect, useTransition } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useState, useTransition } from "react";
 
 import { useNavigationGuard } from "@/components/modal/use-navigation-guard";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { wikiPagePath } from "@/features/wiki/wiki-links";
 import { useRouter } from "@/i18n/navigation";
 
+import { WikiPageStore } from "./wiki-page.store";
+
+const WikiPageStoreContext = createContext<WikiPageStore | null>(null);
+
 export function WikiRouteScope({ children }: { children?: ReactNode }) {
-  const { wikiPageStore } = useRootStore();
+  const root = useRootStore();
+  const [wikiPageStore] = useState(() => new WikiPageStore(root, null));
   const router = useRouter();
   const [, startNavigation] = useTransition();
   useNavigationGuard(wikiPageStore);
@@ -27,5 +32,13 @@ export function WikiRouteScope({ children }: { children?: ReactNode }) {
     [router, wikiPageStore],
   );
   useEffect(() => () => wikiPageStore.releaseView(), [wikiPageStore]);
-  return children;
+  return <WikiPageStoreContext.Provider value={wikiPageStore}>{children}</WikiPageStoreContext.Provider>;
+}
+
+export function useWikiPageStore(): WikiPageStore {
+  const wikiPageStore = useContext(WikiPageStoreContext);
+
+  if (!wikiPageStore) throw new Error("useWikiPageStore must be used within a WikiRouteScope");
+
+  return wikiPageStore;
 }

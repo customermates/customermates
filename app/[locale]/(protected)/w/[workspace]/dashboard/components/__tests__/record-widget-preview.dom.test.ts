@@ -38,12 +38,10 @@ let container: HTMLElement;
 
 function widgetStore() {
   const root = {
-    registerModalStore: vi.fn(),
     userStore: { canAccess: () => true },
     widgetsStore: { items: [], layouts: {}, activeViewKey: "all" },
   } as unknown as RootStore;
-  const store = new WidgetModalStore(root);
-  store.setRecordTypes({
+  const store = new WidgetModalStore(root, {
     schemaRevision: model.revision,
     canManageSchema: true,
     total: model.types.length,
@@ -51,6 +49,7 @@ function widgetStore() {
       .filter((type) => !type.embedded)
       .map((type) => ({ ...type, fieldCount: 3, recordCount: 0, permittedActions: ["readAll" as const] })),
   });
+  store.connect();
   store.add();
   store.startFromKind(WidgetKind.chart);
   return store;

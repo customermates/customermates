@@ -77,6 +77,24 @@ describe("FormAutocomplete accessible name", () => {
   });
 });
 
+describe("a reason that stands outside the picker", () => {
+  it.each([
+    ["the picker", false, 'aria-invalid="true"'],
+    ["the read-only picker", true, 'data-invalid="true"'],
+  ])("is named by %s, which says that it is wrong", (_, readOnly, wrong) => {
+    form.isReadOnly = readOnly;
+    const markup = render({ errorId: "question-error", label: null });
+
+    expect(markup).toContain('aria-describedby="question-error"');
+    expect(markup).toContain(wrong);
+    expect(markup).toContain("border-destructive");
+
+    const right = render({ label: null });
+    expect(right).not.toContain("aria-describedby");
+    expect(right).not.toContain(wrong);
+  });
+});
+
 describe("stacked picker label ownership", () => {
   it.each([false, true])("binds identical form keys to their own DOM labels when readOnly=%s", (readOnly) => {
     form.isReadOnly = readOnly;

@@ -8,6 +8,8 @@ import { ArrowUpRight } from "lucide-react";
 
 import { MateOrb } from "@/components/mate/mate-orb";
 import { Button } from "@/components/ui/button";
+import { fieldDescribedBy } from "@/components/forms/field-ids";
+import { FormFieldNotes } from "@/components/forms/form-field-notes";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { focusFirstInvalidField } from "@/components/forms/focus-first-invalid-field";
 import { Input } from "@/components/ui/input";
@@ -58,7 +60,7 @@ export function ViewMetaOverlay({
     setBaseline({ open, name });
     setShowError(false);
   }
-  const invalid = showError && !trimmed;
+  const error = showError && !trimmed ? t("DataView.views.nameRequired") : undefined;
   const dirty = name !== baseline.name;
 
   function submit() {
@@ -134,8 +136,8 @@ export function ViewMetaOverlay({
           <Input
             autoFocus
             required
-            aria-describedby={invalid ? `${VIEW_META_NAME_INPUT_ID}-error` : undefined}
-            aria-invalid={invalid || undefined}
+            aria-describedby={fieldDescribedBy(VIEW_META_NAME_INPUT_ID, error)}
+            aria-invalid={Boolean(error)}
             id={VIEW_META_NAME_INPUT_ID}
             maxLength={DATA_VIEW_NAME_MAX_LENGTH}
             placeholder={t("DataView.views.namePlaceholder")}
@@ -143,11 +145,7 @@ export function ViewMetaOverlay({
             onChange={(event) => onChange({ name: event.target.value })}
           />
 
-          {invalid && (
-            <p className="text-xs text-destructive" id={`${VIEW_META_NAME_INPUT_ID}-error`}>
-              {t("DataView.views.nameRequired")}
-            </p>
-          )}
+          <FormFieldNotes domId={VIEW_META_NAME_INPUT_ID} error={error} />
         </div>
 
         {mode === "create" && onCreateWithAi && (

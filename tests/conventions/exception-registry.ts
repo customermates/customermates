@@ -10,7 +10,7 @@ function parse(path: string, source: string) {
   return ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
 }
 
-function unwrap(expression: ts.Expression): ts.Expression {
+export function unwrap(expression: ts.Expression): ts.Expression {
   if (
     ts.isAsExpression(expression) ||
     ts.isSatisfiesExpression(expression) ||

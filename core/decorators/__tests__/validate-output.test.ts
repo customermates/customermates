@@ -15,29 +15,9 @@ const NestedSchema = z.object({
   }),
 });
 
-function makeInteractor(result: unknown) {
+function makeInteractor(result: unknown, schema: z.ZodType = TestSchema) {
   class TestInteractor {
-    @ValidateOutput(TestSchema)
-    invoke() {
-      return result;
-    }
-  }
-  return new TestInteractor();
-}
-
-function makeArrayInteractor(result: unknown) {
-  class TestInteractor {
-    @ValidateOutput(TestSchema)
-    invoke() {
-      return result;
-    }
-  }
-  return new TestInteractor();
-}
-
-function makeNestedInteractor(result: unknown) {
-  class TestInteractor {
-    @ValidateOutput(NestedSchema)
+    @ValidateOutput(schema)
     invoke() {
       return result;
     }
@@ -59,7 +39,7 @@ describe("ValidateOutput", () => {
   });
 
   it("strips unknown fields from an array result", async () => {
-    const interactor = makeArrayInteractor({
+    const interactor = makeInteractor({
       ok: true,
       data: [
         { id: "1", name: "first", extra: "nope" },
@@ -115,14 +95,8 @@ describe("ValidateOutput", () => {
   });
 
   it("strips nested unknown fields", async () => {
-    const interactor = makeNestedInteractor({
-      ok: true,
-      data: {
-        id: "1",
-        profile: { email: "a@b.com", secret: "hidden" },
-        topLevelExtra: true,
-      },
-    });
+    const data = { id: "1", profile: { email: "a@b.com", secret: "hidden" }, topLevelExtra: true };
+    const interactor = makeInteractor({ ok: true, data }, NestedSchema);
 
     const result = await interactor.invoke();
 

@@ -40,22 +40,30 @@ vi.mock("@/components/ui/tooltip", () => ({
 }));
 vi.mock("@/components/forms/form-context", () => ({ useAppForm: () => undefined }));
 vi.mock("@/components/forms/form-autocomplete-country", () => ({
-  FormAutocompleteCountry: (props: { value?: string; onValueChange: (value: string) => void }) =>
+  FormAutocompleteCountry: (props: { value?: string; errorId?: string; onValueChange: (value: string) => void }) =>
     createElement("button", {
+      "aria-describedby": props.errorId,
+      "aria-invalid": Boolean(props.errorId),
       "data-autocomplete": "country",
       "data-value": props.value,
       onClick: () => props.onValueChange("at"),
     }),
 }));
 vi.mock("@/components/forms/form-autocomplete-currency", () => ({
-  FormAutocompleteCurrency: (props: { value?: string }) =>
-    createElement("span", { "data-autocomplete": "currency", "data-value": props.value }),
+  FormAutocompleteCurrency: (props: { value?: string; errorId?: string }) =>
+    createElement("button", {
+      "aria-describedby": props.errorId,
+      "aria-invalid": Boolean(props.errorId),
+      "data-autocomplete": "currency",
+      "data-value": props.value,
+    }),
 }));
 
 import { followUpDescriptor, partDescriptor } from "../setup-question-descriptor";
 import { SetupQuestionField } from "../setup-question-field";
 import { type SetupQuestionPart, setupPart } from "@/features/workspace-setup/setup-interview";
 import { APP_LOCALES } from "@/i18n/locale-registry";
+import { reasonsOfInvalidControls } from "@/tests/helpers/invalid-controls";
 
 let container: HTMLDivElement;
 let root: Root;
@@ -333,34 +341,63 @@ describe("SetupQuestionField", () => {
     expect(container.querySelector(".text-destructive")).toBeNull();
   });
 
-  it("marks a missing answer like other form fields: red label and invalid control, the message only in the toast", () => {
+  it("marks a missing answer like other form fields: red label, invalid control and the reason in words below", () => {
     render(descriptorOf("companyName"), { format: "shortText", value: "" }, { invalid: true });
 
     const group = container.querySelector<HTMLElement>('[aria-labelledby="setup-question-companyName"]');
-    expect(group?.hasAttribute("aria-describedby")).toBe(false);
     expect(group?.getAttribute("data-invalid")).toBe("true");
     expect(container.querySelector("#setup-question-companyName")?.className).toContain("text-destructive");
-    expect(container.querySelector("input")?.getAttribute("aria-invalid")).toBe("true");
-    expect(container.textContent).not.toContain("Common.errors.mustNotBeBlank");
+    expect(container.querySelector('[role="alert"]')?.textContent).toBe("Common.errors.mustNotBeBlank");
+    expect(reasonsOfInvalidControls(container)).toEqual(["Common.errors.mustNotBeBlank"]);
 
     render(descriptorOf("companyName"), { format: "shortText", value: "Acme" });
     expect(container.querySelector("input")?.hasAttribute("aria-invalid")).toBe(false);
+    expect(container.querySelector("input")?.hasAttribute("aria-describedby")).toBe(false);
+    expect(container.querySelector('[role="alert"]')).toBeNull();
   });
 
   it.each([
     ["customerKind", '[role="radio"]'],
     ["purpose", '[role="checkbox"]'],
     ["weeklyNumbers", "button[aria-pressed]"],
-  ])("marks every unpicked chip of a missing %s answer invalid without an inline message", (id, chip) => {
+  ])("marks every unpicked chip of a missing %s answer invalid and names the reason on each", (id, chip) => {
     render(descriptorOf(id), null, { invalid: true });
 
     const chips = [...container.querySelectorAll(chip)];
     expect(chips.length).toBeGreaterThan(0);
-    expect(chips.every((element) => element.getAttribute("aria-invalid") === "true")).toBe(true);
-    expect(container.textContent).not.toContain("Common.errors.mustNotBeBlank");
+    expect(reasonsOfInvalidControls(container)).toEqual(chips.map(() => "Common.errors.mustNotBeBlank"));
 
     render(descriptorOf(id), null);
     expect(container.querySelector('[aria-invalid="true"]')).toBeNull();
+  });
+
+  it.each([
+    ["country", 1],
+    ["currency", 1],
+    ["dealSize", 2],
+    ["salesCycle", 1],
+  ])("names the reason on every control of a missing %s answer", (id, controls) => {
+    render(descriptorOf(id), null, { invalid: true });
+    expect(reasonsOfInvalidControls(container)).toEqual(
+      Array.from({ length: controls }, () => "Common.errors.mustNotBeBlank"),
+    );
+
+    render(descriptorOf(id), null);
+    expect(container.querySelector('[aria-invalid="true"]')).toBeNull();
+  });
+
+  it("names the reason on the entries of an ordered list that are still empty, not on the others", () => {
+    render(
+      descriptorOf("salesSteps"),
+      { format: "orderedList", items: [{ label: "Lead" }, { label: " " }] },
+      { invalid: true },
+    );
+
+    expect([...container.querySelectorAll("input")].map((input) => input.getAttribute("aria-invalid"))).toEqual([
+      null,
+      "true",
+    ]);
+    expect(reasonsOfInvalidControls(container)).toEqual(["Common.errors.mustNotBeBlank"]);
   });
 
   it("marks a required question with the form asterisk", () => {

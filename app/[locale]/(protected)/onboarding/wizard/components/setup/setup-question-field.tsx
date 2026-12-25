@@ -18,8 +18,10 @@ import { Plus, X } from "lucide-react";
 import { useId, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
+import { fieldDescribedBy } from "@/components/forms/field-ids";
 import { FormAutocompleteCountry } from "@/components/forms/form-autocomplete-country";
 import { FormAutocompleteCurrency } from "@/components/forms/form-autocomplete-currency";
+import { FormFieldNotes } from "@/components/forms/form-field-notes";
 import { FormLabel } from "@/components/forms/form-label";
 import { DragHandle } from "@/components/shared/drag-handle";
 import { Button } from "@/components/ui/button";
@@ -63,15 +65,10 @@ type FieldProps<F extends SetupQuestionDescriptor["format"]> = {
   value: Extract<SetupAnswerValue, { format: F }> | null;
   onChange: (value: Extract<SetupAnswerValue, { format: F }>) => void;
   disabled?: boolean;
+  errorId?: string;
 };
 
-function SingleChoiceField({
-  descriptor,
-  value,
-  onChange,
-  disabled,
-  invalid,
-}: FieldProps<"singleChoice"> & { invalid?: boolean }) {
+function SingleChoiceField({ descriptor, value, onChange, disabled, errorId }: FieldProps<"singleChoice">) {
   const t = useTranslations();
   const select = (id: string) => onChange({ format: "singleChoice", value: id });
 
@@ -80,6 +77,7 @@ function SingleChoiceField({
       <FormAutocompleteCountry
         ariaLabel={descriptor.label}
         disabled={disabled}
+        errorId={errorId}
         id={`setup-${descriptor.id}`}
         label={null}
         value={value?.value.toLowerCase()}
@@ -95,6 +93,7 @@ function SingleChoiceField({
       <FormAutocompleteCurrency
         ariaLabel={descriptor.label}
         disabled={disabled}
+        errorId={errorId}
         id={`setup-${descriptor.id}`}
         label={null}
         value={value?.value.toLowerCase()}
@@ -124,8 +123,8 @@ function SingleChoiceField({
         <SetupRadioChip
           key={option.id}
           checked={value?.value === option.id}
+          errorId={errorId}
           icon={optionIcon(descriptor.id, option.id)}
-          invalid={invalid}
           segment={segments}
           value={option.id}
         >
@@ -136,13 +135,7 @@ function SingleChoiceField({
   );
 }
 
-function MultipleChoiceField({
-  descriptor,
-  value,
-  onChange,
-  disabled,
-  invalid,
-}: FieldProps<"multipleChoice"> & { invalid?: boolean }) {
+function MultipleChoiceField({ descriptor, value, onChange, disabled, errorId }: FieldProps<"multipleChoice">) {
   const values = value?.values ?? [];
   const custom = value?.custom ?? [];
   const answer = multipleChoiceAnswer(values, custom, onChange);
@@ -154,8 +147,8 @@ function MultipleChoiceField({
           key={option.id}
           checked={values.includes(option.id)}
           disabled={disabled}
+          errorId={errorId}
           icon={optionIcon(descriptor.id, option.id)}
-          invalid={invalid}
           onCheckedChange={(checked) => answer.toggle(option.id, checked)}
         >
           {option.label}
@@ -191,7 +184,7 @@ function OrderedListRow({
   item,
   index,
   disabled,
-  invalid,
+  errorId,
   onChange,
   onRemove,
 }: {
@@ -199,7 +192,7 @@ function OrderedListRow({
   item: OrderedItem;
   index: number;
   disabled?: boolean;
-  invalid?: boolean;
+  errorId?: string;
   onChange: (item: OrderedItem) => void;
   onRemove: () => void;
 }) {
@@ -216,7 +209,8 @@ function OrderedListRow({
       style={{ transform: CSS.Translate.toString(sortable.transform), transition: sortable.transition }}
     >
       <Input
-        aria-invalid={invalid && !item.label.trim() ? true : undefined}
+        aria-describedby={errorId}
+        aria-invalid={errorId ? true : undefined}
         aria-label={t("WorkspaceSetup.interview.entryLabel", { index: index + 1 })}
         disabled={disabled}
         maxLength={SETUP_CUSTOM_TEXT_MAX}
@@ -237,13 +231,7 @@ function OrderedListRow({
   );
 }
 
-function OrderedListField({
-  descriptor,
-  value,
-  onChange,
-  disabled,
-  invalid,
-}: FieldProps<"orderedList"> & { invalid?: boolean }) {
+function OrderedListField({ descriptor, value, onChange, disabled, errorId }: FieldProps<"orderedList">) {
   const t = useTranslations();
   const dndId = useId();
   const sensors = useSensors(
@@ -277,8 +265,8 @@ function OrderedListField({
                 <OrderedListRow
                   key={keys[index]}
                   disabled={disabled}
+                  errorId={item.label.trim() ? undefined : errorId}
                   index={index}
-                  invalid={invalid}
                   item={item}
                   rowKey={keys[index]}
                   onChange={(next) =>
@@ -317,13 +305,7 @@ function OrderedListField({
   );
 }
 
-function RankedPickField({
-  descriptor,
-  value,
-  onChange,
-  disabled,
-  invalid,
-}: FieldProps<"rankedPick"> & { invalid?: boolean }) {
+function RankedPickField({ descriptor, value, onChange, disabled, errorId }: FieldProps<"rankedPick">) {
   const t = useTranslations();
   const picks = value?.values ?? [];
   const full = picks.length >= descriptor.maxPicks;
@@ -337,7 +319,8 @@ function RankedPickField({
           return (
             <Toggle
               key={option.id}
-              aria-invalid={invalid && !picked ? true : undefined}
+              aria-describedby={picked ? undefined : errorId}
+              aria-invalid={errorId && !picked ? true : undefined}
               aria-label={
                 picked ? t("WorkspaceSetup.interview.rankedOption", { rank: rank + 1, label: option.label }) : undefined
               }
@@ -382,6 +365,7 @@ function RangeField({
   value,
   onChange,
   disabled,
+  errorId,
   currency,
 }: FieldProps<"range"> & { currency: string | null }) {
   const t = useTranslations();
@@ -425,6 +409,8 @@ function RangeField({
     <div className="flex flex-wrap items-center gap-2">
       <div className={cn("flex items-center gap-2", !descriptor.single && "min-w-48 flex-1 sm:flex-none")}>
         <Input
+          aria-describedby={errorId}
+          aria-invalid={errorId ? true : undefined}
           aria-label={descriptor.single ? descriptor.label : t("WorkspaceSetup.interview.rangeFrom")}
           className={boundClassName}
           disabled={disabled}
@@ -447,6 +433,8 @@ function RangeField({
             </span>
 
             <Input
+              aria-describedby={errorId}
+              aria-invalid={errorId ? true : undefined}
               aria-label={t("WorkspaceSetup.interview.rangeTo")}
               className={boundClassName}
               disabled={disabled}
@@ -470,16 +458,11 @@ function RangeField({
   );
 }
 
-function ShortTextField({
-  descriptor,
-  value,
-  onChange,
-  disabled,
-  invalid,
-}: FieldProps<"shortText"> & { invalid?: boolean }) {
+function ShortTextField({ descriptor, value, onChange, disabled, errorId }: FieldProps<"shortText">) {
   const t = useTranslations();
   const props = {
-    "aria-invalid": invalid || undefined,
+    "aria-describedby": errorId,
+    "aria-invalid": errorId ? true : undefined,
     "aria-label": descriptor.label,
     disabled,
     maxLength: descriptor.maxLength,
@@ -504,14 +487,16 @@ type Props = {
   invalid?: boolean;
 };
 
-function FieldBody({ descriptor, value, onChange, disabled, currency, invalid }: Omit<Props, "hideLabel">) {
+type BodyProps = Omit<Props, "hideLabel" | "invalid"> & { errorId?: string };
+
+function FieldBody({ descriptor, value, onChange, disabled, currency, errorId }: BodyProps) {
   switch (descriptor.format) {
     case "singleChoice":
       return (
         <SingleChoiceField
           descriptor={descriptor}
           disabled={disabled}
-          invalid={invalid}
+          errorId={errorId}
           value={value?.format === "singleChoice" ? value : null}
           onChange={onChange}
         />
@@ -521,7 +506,7 @@ function FieldBody({ descriptor, value, onChange, disabled, currency, invalid }:
         <MultipleChoiceField
           descriptor={descriptor}
           disabled={disabled}
-          invalid={invalid}
+          errorId={errorId}
           value={value?.format === "multipleChoice" ? value : null}
           onChange={onChange}
         />
@@ -531,7 +516,7 @@ function FieldBody({ descriptor, value, onChange, disabled, currency, invalid }:
         <OrderedListField
           descriptor={descriptor}
           disabled={disabled}
-          invalid={invalid}
+          errorId={errorId}
           value={value?.format === "orderedList" ? value : null}
           onChange={onChange}
         />
@@ -541,7 +526,7 @@ function FieldBody({ descriptor, value, onChange, disabled, currency, invalid }:
         <RankedPickField
           descriptor={descriptor}
           disabled={disabled}
-          invalid={invalid}
+          errorId={errorId}
           value={value?.format === "rankedPick" ? value : null}
           onChange={onChange}
         />
@@ -552,6 +537,7 @@ function FieldBody({ descriptor, value, onChange, disabled, currency, invalid }:
           currency={currency ?? null}
           descriptor={descriptor}
           disabled={disabled}
+          errorId={errorId}
           value={value?.format === "range" ? value : null}
           onChange={onChange}
         />
@@ -561,7 +547,7 @@ function FieldBody({ descriptor, value, onChange, disabled, currency, invalid }:
         <ShortTextField
           descriptor={descriptor}
           disabled={disabled}
-          invalid={invalid}
+          errorId={errorId}
           value={value?.format === "shortText" ? value : null}
           onChange={onChange}
         />
@@ -569,25 +555,29 @@ function FieldBody({ descriptor, value, onChange, disabled, currency, invalid }:
   }
 }
 
-export function SetupQuestionField({ descriptor, hideLabel = false, ...props }: Props) {
+export function SetupQuestionField({ descriptor, hideLabel = false, invalid, ...props }: Props) {
+  const t = useTranslations();
   const labelId = `setup-question-${descriptor.id}`;
+  const error = invalid ? t("Common.errors.mustNotBeBlank") : undefined;
   return (
     <div
       aria-label={hideLabel ? descriptor.label : undefined}
       aria-labelledby={hideLabel ? undefined : labelId}
       className="flex flex-col gap-1.5"
-      data-invalid={props.invalid || undefined}
+      data-invalid={invalid || undefined}
       role="group"
     >
       {hideLabel ? null : (
-        <FormLabel className={cn(props.invalid && "text-destructive")} id={labelId}>
+        <FormLabel className={cn(invalid && "text-destructive")} id={labelId}>
           {descriptor.label}
 
           {descriptor.optional ? null : <span className="text-destructive"> *</span>}
         </FormLabel>
       )}
 
-      <FieldBody descriptor={descriptor} {...props} />
+      <FieldBody descriptor={descriptor} errorId={fieldDescribedBy(labelId, error)} {...props} />
+
+      <FormFieldNotes domId={labelId} error={error} />
     </div>
   );
 }

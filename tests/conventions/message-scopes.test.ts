@@ -11,7 +11,7 @@ import {
   pickMessages,
 } from "@/i18n/message-scopes";
 
-import { clientGraph, routeSources } from "./client-graph";
+import { clientGraph, routeFiles, routeSources } from "./client-graph";
 import { parseSource, readSourceText, REPO_ROOT, REPO_SCAN_TIMEOUT_MS } from "./walk";
 
 // A page outside the signed-in app gets only the texts its browser files can show; server components read the
@@ -19,7 +19,6 @@ import { parseSource, readSourceText, REPO_ROOT, REPO_SCAN_TIMEOUT_MS } from "./
 // browser file uses but the scope omits would be visible in production with every static check green. This test
 // reads the texts out of the browser files themselves, so neither a missing nor an unused entry can stay.
 const LOCALE_ROOT = join("app", "[locale]");
-const ROUTE_FILE = /(?:^|\/)(?:default|error|layout|loading|not-found|page|template)\.tsx$/u;
 const WHOLE_CATALOGUE = /<(?:AppShell|ProtectedFrame)\b/u;
 
 const SCOPES: Record<string, readonly string[]> = {
@@ -40,7 +39,7 @@ function scopeOf(file: string): string | null {
   return "PUBLIC_PAGE_MESSAGES";
 }
 
-const localeRoutes = routeSources(LOCALE_ROOT).filter((file) => ROUTE_FILE.test(file));
+const localeRoutes = routeFiles(LOCALE_ROOT);
 const pagesOf = (name: string) => localeRoutes.filter((file) => scopeOf(file) === name);
 const ENTRIES = Object.keys(SCOPES).map((name) => ({
   name,
@@ -67,9 +66,8 @@ function isTranslationScope(node: ts.Node): boolean {
   return ts.isCallExpression(node.parent) && /^(?:use|get)Translations$/u.test(node.parent.expression.getText());
 }
 
-function messagePathsIn(file: string): Set<string> {
+function messagePathsIn(source: ts.SourceFile): Set<string> {
   const paths = new Set<string>();
-  const source = parseSource(file, readSourceText(join(REPO_ROOT, file)));
   const visit = (node: ts.Node) => {
     let path: string | null = null;
     if (ts.isStringLiteralLike(node) && (node.text.includes(".") || isTranslationScope(node)))
@@ -80,6 +78,32 @@ function messagePathsIn(file: string): Set<string> {
   };
   visit(source);
   return paths;
+}
+
+// The places where a file shows a text and does not say which one: all texts at once, a group that is chosen at run
+// time, or a key from outside in a file that names none. The lists could not be compared with those.
+function unnamedTextsIn(source: ts.SourceFile): string[] {
+  const found: string[] = [];
+  const translators = new Set<string>();
+  const namesTexts = messagePathsIn(source).size > 0;
+  const isNamed = (key: ts.Expression) =>
+    ts.isStringLiteralLike(key) || (ts.isTemplateExpression(key) && key.head.text.includes("."));
+  const isUnnamed = ({ arguments: [first], expression, parent }: ts.CallExpression): boolean => {
+    const called = expression.getText(source);
+    if (called === "useMessages") return true;
+    if (called !== "useTranslations")
+      return !namesTexts && first !== undefined && !isNamed(first) && translators.has(called.split(".")[0]);
+    if (first) return !isNamed(first);
+    if (!ts.isVariableDeclaration(parent) || !ts.isIdentifier(parent.name)) return true;
+    translators.add(parent.name.text);
+    return false;
+  };
+  const visit = (node: ts.Node) => {
+    if (ts.isCallExpression(node) && isUnnamed(node)) found.push(`${source.fileName}: ${node.getText(source)}`);
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return found;
 }
 
 describe("scopeOf", () => {
@@ -97,10 +121,35 @@ describe("scopeOf", () => {
   });
 });
 
+describe("unnamedTextsIn", () => {
+  it.each([
+    ["all texts at once", "const messages = useMessages();"],
+    ["a group from outside", "const t = useTranslations(namespace);"],
+    ["a group that is put together", "const t = useTranslations(`${page}Page`);"],
+    ["all groups, passed on", "const copy = copyOf(useTranslations());"],
+    ["a key from outside", "const t = useTranslations();\nt.rich(labelKey);"],
+  ])("reports %s", (_, text) => {
+    expect(unnamedTextsIn(parseSource("probe.tsx", text))).toHaveLength(1);
+  });
+
+  it.each([
+    ["a group by name", 'const t = useTranslations("Common");\nt(key);'],
+    ["a key that begins with its group", "const t = useTranslations();\nt(`Common.actions.${action}`);"],
+    ["a key that the file holds", 'const KEY = "Common.actions.save";\nconst t = useTranslations();\nt(KEY);'],
+  ])("lets %s pass", (_, text) => {
+    expect(unnamedTextsIn(parseSource("probe.tsx", text))).toEqual([]);
+  });
+});
+
 describe.each(ENTRIES)("$name", ({ entries, scope }) => {
+  const sources = [...clientGraph(entries, { followLazy: true }).files].map((file) => parseSource(file));
   const used = new Map<string, string>();
-  for (const file of clientGraph(entries, { followLazy: true }).files)
-    for (const path of messagePathsIn(file)) if (!used.has(path)) used.set(path, file);
+  for (const source of sources)
+    for (const path of messagePathsIn(source)) if (!used.has(path)) used.set(path, source.fileName);
+
+  it("belongs to browser files that name every text they show", () => {
+    expect(sources.flatMap(unnamedTextsIn), "write the group or the whole key into the file").toEqual([]);
+  });
 
   it(
     "holds every text a browser file of these pages can show",

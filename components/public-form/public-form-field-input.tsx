@@ -5,6 +5,8 @@ import type { FormValue } from "./public-form-state";
 
 import { useTranslations } from "next-intl";
 
+import { fieldErrorId } from "@/components/forms/field-ids";
+import { FormFieldError } from "@/components/forms/form-field-error";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -66,6 +68,7 @@ function ChoiceControl({ field, value, disabled, onChange, id, invalid, describe
         {field.options.map((option) => (
           <div key={option.id} className="flex items-center gap-2">
             <Checkbox
+              aria-describedby={invalid ? fieldErrorId(id) : undefined}
               aria-invalid={invalid}
               checked={selected.includes(option.id)}
               disabled={disabled}
@@ -148,7 +151,7 @@ function Control(props: ControlProps) {
 export function PublicFormFieldInput({ field, value, error, disabled, onChange }: Props) {
   const t = useTranslations();
   const id = `public-form-field-${field.fieldId}`;
-  const describedBy = [field.helpText ? `${id}-help` : null, error ? `${id}-error` : null].filter(Boolean).join(" ");
+  const describedBy = [field.helpText ? `${id}-help` : null, error ? fieldErrorId(id) : null].filter(Boolean).join(" ");
   const errorText =
     error === "required"
       ? t("PublicForm.errors.required")
@@ -188,11 +191,7 @@ export function PublicFormFieldInput({ field, value, error, disabled, onChange }
         </p>
       ) : null}
 
-      {errorText ? (
-        <p className="text-xs text-destructive" id={`${id}-error`} role="alert">
-          {errorText}
-        </p>
-      ) : null}
+      {errorText ? <FormFieldError id={fieldErrorId(id)}>{errorText}</FormFieldError> : null}
     </div>
   );
 }
