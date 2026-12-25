@@ -792,7 +792,7 @@ describe("ThreadComposeStore draft lifecycle", () => {
     const draft = message({ provider: MessagingProvider.google });
     const { detail, store } = makeHarness([draft]);
 
-    await expect(store.discardDraft(DRAFT_ID, DRAFT_REVISION)).resolves.toBeUndefined();
+    await expect(store.discardDraft(DRAFT_ID, DRAFT_REVISION)).resolves.toBe(false);
 
     expect(detail.messages).toEqual([draft]);
     expect(errors.reportApplicationError).toHaveBeenCalledExactlyOnceWith(failure);

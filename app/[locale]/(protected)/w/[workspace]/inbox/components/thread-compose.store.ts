@@ -1408,8 +1408,8 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     });
   };
 
-  discardDraft = async (messageId: string, draftRevision: string): Promise<void> => {
-    if (this.isLoading || this.pendingDeliveries.get(messageId)?.status === "sending") return;
+  discardDraft = async (messageId: string, draftRevision: string): Promise<boolean> => {
+    if (this.isLoading || this.pendingDeliveries.get(messageId)?.status === "sending") return false;
     const detail = this.rootStore.messagingThreadDetailStore;
     const generation = this.composeGeneration;
     const removed = detail.messages.find((message) => message.id === messageId);
@@ -1437,6 +1437,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
         });
         if (!notifyIfWorkspaceChanged(result)) this.toastError("Inbox.compose.draftDiscardFailed");
       }
+      return result.ok;
     } catch (error) {
       if (generation === this.composeGeneration) {
         runInAction(() => {
@@ -1444,6 +1445,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
         });
       }
       reportApplicationError(error);
+      return false;
     }
   };
 

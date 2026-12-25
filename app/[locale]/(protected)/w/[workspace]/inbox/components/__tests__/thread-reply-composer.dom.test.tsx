@@ -4,7 +4,8 @@ import type { EmailMarkdownEditorHandle } from "@/components/editor/email-markdo
 import type { RootStore } from "@/core/stores/root.store";
 import type { MessagingMessageDto } from "@/ee/messaging/inbox/inbox.schema";
 
-import { observable } from "mobx";
+import { observable, runInAction } from "mobx";
+import { observer } from "mobx-react-lite";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -14,6 +15,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MessagingProvider } from "@/generated/prisma";
 
 const actions = vi.hoisted(() => ({
+  discardDraftAction: vi.fn(),
   saveDraftAction: vi.fn(),
   sendChatMessageAction: vi.fn(),
   sendEmailAction: vi.fn(),
@@ -54,9 +56,12 @@ vi.mock("@/components/editor/email-markdown-editor", async () => {
   };
 });
 
+import { DeleteConfirmationModal } from "@/components/modal/delete-confirmation-modal";
+import { DeleteConfirmationModalStore } from "@/components/modal/delete-confirmation-modal.store";
 import { NavigationGuardController } from "@/core/stores/navigation-guard.controller";
 
 import { MessageItem } from "../message-item";
+import { MessagingThreadDetailStore } from "../messaging-thread-detail.store";
 import { ThreadComposeStore } from "../thread-compose.store";
 import { ThreadReplyComposer } from "../thread-reply-composer";
 
@@ -562,6 +567,103 @@ describe("the button that edits a saved draft", () => {
 
     expect(guard.isPending).toBe(false);
     expect(field().value).toBe("Prepared reply");
+  });
+});
+
+describe("the bin beside a saved draft", () => {
+  const settle = () => act(() => new Promise((resolve) => setTimeout(resolve, 80)));
+  const bin = () => host.querySelector<HTMLElement>('[data-message-actions] [aria-label="Common.actions.discard"]');
+  const question = () => document.querySelector('[data-slot="confirm-dialog"]');
+  const conversationRegion = () => host.querySelector<HTMLElement>('[role="region"]');
+  const press = async (target: HTMLElement | null) => {
+    if (target) click(target);
+    await settle();
+  };
+  let detail: MessagingThreadDetailStore;
+
+  const Conversation = observer(() => (
+    <div aria-label="Conversation" role="region" tabIndex={-1}>
+      {detail.messages.map((message) => (
+        <MessageItem key={message.id} isMine accountOwner={null} message={message} />
+      ))}
+    </div>
+  ));
+
+  beforeEach(() => {
+    vi.spyOn(HTMLElement.prototype, "getClientRects").mockReturnValue([{}] as unknown as DOMRectList);
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        observe = vi.fn();
+        unobserve = vi.fn();
+        disconnect = vi.fn();
+      },
+    );
+    Object.assign(harness.rootStore, { registerModalStore: vi.fn(), threadParticipantsStore: { setOpen: vi.fn() } });
+    const participant = { identifier: RECIPIENT, displayName: "Ada Example", isSelf: false };
+    detail = new MessagingThreadDetailStore(harness.rootStore as unknown as RootStore);
+    runInAction(() => {
+      detail.thread = {
+        id: THREAD_ID,
+        type: "single",
+        provider: MessagingProvider.linkedin,
+        participants: [participant],
+        isOwner: true,
+        accountShared: false,
+      } as never;
+      detail.messages = [
+        {
+          ...savedDraft(MessagingProvider.linkedin),
+          direction: "outbound",
+          sender: participant,
+          reactions: [],
+        } as unknown as MessagingMessageDto,
+      ];
+    });
+    harness.rootStore.messagingThreadDetailStore = detail;
+    harness.rootStore.deleteConfirmationModalStore = new DeleteConfirmationModalStore(
+      harness.rootStore as unknown as RootStore,
+    );
+    act(() =>
+      root.render(
+        <>
+          <Conversation />
+
+          <DeleteConfirmationModal />
+        </>,
+      ),
+    );
+  });
+
+  it("asks first and gives the keyboard back when the draft stays", async () => {
+    await press(bin());
+
+    expect(actions.discardDraftAction).not.toHaveBeenCalled();
+    expect(question()?.textContent).toContain("Inbox.draftReview.discardConfirmDescription");
+    await press(document.getElementById("confirm-delete-cancel"));
+
+    expect(question()).toBeNull();
+    expect(detail.messages).toHaveLength(1);
+    expect(document.activeElement).toBe(bin());
+  });
+
+  it("deletes the draft once it is confirmed and leaves the keyboard in the conversation", async () => {
+    await press(bin());
+    await press(document.getElementById("confirm-delete"));
+
+    expect(actions.discardDraftAction).toHaveBeenCalledOnce();
+    expect(question()).toBeNull();
+    expect(detail.messages).toHaveLength(0);
+    expect(document.activeElement).toBe(conversationRegion());
+  });
+
+  it("keeps the question open when the draft could not be discarded", async () => {
+    actions.discardDraftAction.mockResolvedValue(REFUSED);
+    await press(bin());
+    await press(document.getElementById("confirm-delete"));
+
+    expect(question()).not.toBeNull();
+    expect(detail.messages).toHaveLength(1);
   });
 });
 
