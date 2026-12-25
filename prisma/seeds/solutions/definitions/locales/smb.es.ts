@@ -5,8 +5,8 @@ export const es: Strings = {
   company: "Alameda Informática",
   website: "https://alameda-it.example",
   phones: {
-    mobile: { templates: ["+34 600 000 ###"], start: 0 },
-    office: { templates: ["+34 91 000 0###"], start: 0 },
+    mobile: { templates: ["+49 30 23125 0##"], start: 0 },
+    office: { templates: ["+49 30 23125 4##"], start: 0 },
   },
   accounts: ["google", "linkedin", "whatsapp", "instagram", "telegram", "outlook"],
   threadAccounts: { harbourview: "outlook", willow: "instagram", cobalt: "telegram" },
@@ -90,7 +90,6 @@ export const es: Strings = {
   },
   addresses: {
     kessler: address({
-      street: "Calle de Velázquez 62",
       postalCode: "28001",
       city: "Madrid",
       region: "M",
@@ -99,7 +98,6 @@ export const es: Strings = {
       lon: -3.6838,
     }),
     brookfield: address({
-      street: "Calle de Fuencarral 68",
       postalCode: "28004",
       city: "Madrid",
       region: "M",
@@ -108,7 +106,6 @@ export const es: Strings = {
       lon: -3.7012,
     }),
     maple: address({
-      street: "Calle Mayor 30",
       postalCode: "28801",
       city: "Alcalá de Henares",
       region: "M",
@@ -117,7 +114,6 @@ export const es: Strings = {
       lon: -3.3635,
     }),
     northgate: address({
-      street: "Avenida de San Pablo 40",
       postalCode: "28823",
       city: "Coslada",
       region: "M",
@@ -126,7 +122,6 @@ export const es: Strings = {
       lon: -3.556,
     }),
     riverside: address({
-      street: "Paseo de la Chopera 8",
       postalCode: "28045",
       city: "Madrid",
       region: "M",
@@ -135,7 +130,6 @@ export const es: Strings = {
       lon: -3.699,
     }),
     alder: address({
-      street: "Calle Gran Vía 20",
       postalCode: "28220",
       city: "Majadahonda",
       region: "M",
@@ -144,7 +138,6 @@ export const es: Strings = {
       lon: -3.8713,
     }),
     harbourview: address({
-      street: "Calle Floridablanca 30",
       postalCode: "28200",
       city: "San Lorenzo de El Escorial",
       region: "M",
@@ -153,7 +146,6 @@ export const es: Strings = {
       lon: -4.147,
     }),
     summit: address({
-      street: "Calle Sector Oficios 8",
       postalCode: "28760",
       city: "Tres Cantos",
       region: "M",
@@ -162,7 +154,6 @@ export const es: Strings = {
       lon: -3.708,
     }),
     willow: address({
-      street: "Calle de Embajadores 30",
       postalCode: "28012",
       city: "Madrid",
       region: "M",
@@ -171,7 +162,6 @@ export const es: Strings = {
       lon: -3.7008,
     }),
     cobalt: address({
-      street: "Calle de Santa Engracia 120",
       postalCode: "28003",
       city: "Madrid",
       region: "M",
@@ -180,7 +170,6 @@ export const es: Strings = {
       lon: -3.6985,
     }),
     pinecrest: address({
-      street: "Calle Madrid 30",
       postalCode: "28901",
       city: "Getafe",
       region: "M",
@@ -189,7 +178,6 @@ export const es: Strings = {
       lon: -3.7325,
     }),
     oakridge: address({
-      street: "Calle Real 20",
       postalCode: "28231",
       city: "Las Rozas de Madrid",
       region: "M",

@@ -32,6 +32,7 @@ import { RecordOperationProgress } from "@/components/records/record-operation-p
 import { recordTypeIcon } from "@/components/records/record-type-icon";
 import { Button } from "@/components/ui/button";
 import { DragHandle } from "@/components/shared/drag-handle";
+import { useSortableAnnouncements } from "@/components/shared/use-sortable-announcements";
 import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { ITEM_REVEAL_GROUP_CLASS } from "@/components/ui/item-actions";
 import { cn } from "@/core/utils/cn";
@@ -77,7 +78,7 @@ function ConfigureGroup({
   children: ReactNode;
 }) {
   return (
-    <section aria-label={title} className="flex flex-col gap-3">
+    <section aria-label={title} className="@container/group flex flex-col gap-3">
       {description && <p className="text-sm text-muted-foreground">{description}</p>}
 
       {framed ? <div className="overflow-hidden rounded-lg border border-border">{children}</div> : children}
@@ -87,14 +88,14 @@ function ConfigureGroup({
 
 function RowContent({ label, detail, status }: { label: string; detail?: string; status?: string | null }) {
   return (
-    <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-4">
-      <span className="flex min-w-0 items-center gap-2 sm:w-2/5 sm:shrink-0">
+    <span className="flex min-w-0 flex-1 flex-col gap-0.5 @lg/group:flex-row @lg/group:items-center @lg/group:gap-4">
+      <span className="flex min-w-0 flex-wrap items-center gap-x-2 @lg/group:w-2/5 @lg/group:shrink-0">
         <span className="truncate text-sm font-medium">{label}</span>
 
         {status && <span className="shrink-0 text-xs text-muted-foreground">{status}</span>}
       </span>
 
-      {detail && <span className="min-w-0 truncate text-xs text-muted-foreground sm:text-sm">{detail}</span>}
+      {detail && <span className="min-w-0 truncate text-xs text-muted-foreground @lg/group:text-sm">{detail}</span>}
     </span>
   );
 }
@@ -190,8 +191,8 @@ const GeneralSummary = observer(function GeneralSummary({ type }: { type: Record
   return (
     <dl className="divide-y divide-border">
       {rows.map(([label, value]) => (
-        <div key={label} className="flex flex-col gap-0.5 px-4 py-2.5 sm:flex-row sm:gap-4">
-          <dt className="text-sm text-muted-foreground sm:w-2/5 sm:shrink-0">{label}</dt>
+        <div key={label} className="flex flex-col gap-0.5 px-4 py-2.5 @lg/group:flex-row @lg/group:gap-4">
+          <dt className="text-sm text-muted-foreground @lg/group:w-2/5 @lg/group:shrink-0">{label}</dt>
 
           <dd className="min-w-0 text-sm break-words">{value}</dd>
         </div>
@@ -233,6 +234,7 @@ export const ConfigureListPane = observer(function ConfigureListPane({
     : model.fields.filter((field) => field.typeId === selected.id).map((field) => field.id);
   const fields = order.flatMap((id) => model.fields.filter((field) => field.id === id && field.typeId === selected.id));
   const reorderEnabled = editingGeneral && interactive && !general.isDisabled;
+  const accessibility = useSortableAnnouncements((id) => fields.find((field) => field.id === id)?.label);
   usePreviewBlockers(editingGeneral && general.hasUnsavedChanges ? general.preview : null, general.model);
   const relations = model.relationships.filter(
     (relation) => relation.sourceTypeId === selected.id || relation.targetTypeId === selected.id,
@@ -297,7 +299,13 @@ export const ConfigureListPane = observer(function ConfigureListPane({
       content: (
         <ConfigureGroup title={t("RecordModel.fields")}>
           {fields.length ? (
-            <DndContext collisionDetection={closestCenter} id={dndId} sensors={sensors} onDragEnd={handleDragEnd}>
+            <DndContext
+              accessibility={accessibility}
+              collisionDetection={closestCenter}
+              id={dndId}
+              sensors={sensors}
+              onDragEnd={handleDragEnd}
+            >
               <SortableContext items={fields.map((field) => field.id)} strategy={verticalListSortingStrategy}>
                 <ul className="divide-y divide-border">
                   {fields.map((field) => (

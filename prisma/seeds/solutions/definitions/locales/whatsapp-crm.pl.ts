@@ -3,7 +3,7 @@ import type { Strings } from "../whatsapp-crm";
 export const pl: Strings = {
   company: "Stolarnia Brzozowa",
   website: "https://stolarnia-brzozowa.example",
-  phones: { mobile: { templates: ["+48 500 000 ###"], start: 110 } },
+  phones: { mobile: { templates: ["+49 30 23125 ###"], start: 110 } },
   selfTitle: "Właściciel i stolarz",
   lists: {
     organization: [
@@ -492,18 +492,18 @@ export const pl: Strings = {
   },
   countryCode: "pl",
   addresses: {
-    copper: ["ul. Ząbkowska 17", "03-736", "Mazowieckie", 52.2547, 21.0385],
-    marlowe: ["ul. Francuska 11", "03-905", "Mazowieckie", 52.2378, 21.0578],
-    ninebean: ["ul. Puławska 40", "05-500", "Mazowieckie", 52.0723, 21.0229],
-    riverbend: ["ul. Solec 18", "00-410", "Mazowieckie", 52.2336, 21.0343],
-    lantern: ["ul. Kraszewskiego 8", "05-800", "Mazowieckie", 52.1693, 20.8051],
-    greyline: ["ul. Chmielna 21", "00-021", "Mazowieckie", 52.2323, 21.0164],
-    saltpine: ["ul. Mokotowska 33", "00-560", "Mazowieckie", 52.2217, 21.0204],
-    brightwell: ["ul. Piłsudskiego 36", "05-120", "Mazowieckie", 52.402, 20.927],
-    fieldstone: ["ul. Nowogrodzka 31", "00-511", "Mazowieckie", 52.2285, 21.0105],
-    linden: ["ul. Kościuszki 12", "05-500", "Mazowieckie", 52.0698, 21.0222],
-    hearth: ["ul. Mickiewicza 27", "01-553", "Mazowieckie", 52.27, 20.982],
-    oakleaf: ["ul. Warszawska 24", "05-510", "Mazowieckie", 52.0935, 21.112],
+    copper: ["03-736", "Mazowieckie", 52.2547, 21.0385],
+    marlowe: ["03-905", "Mazowieckie", 52.2378, 21.0578],
+    ninebean: ["05-500", "Mazowieckie", 52.0723, 21.0229],
+    riverbend: ["00-410", "Mazowieckie", 52.2336, 21.0343],
+    lantern: ["05-800", "Mazowieckie", 52.1693, 20.8051],
+    greyline: ["00-021", "Mazowieckie", 52.2323, 21.0164],
+    saltpine: ["00-560", "Mazowieckie", 52.2217, 21.0204],
+    brightwell: ["05-120", "Mazowieckie", 52.402, 20.927],
+    fieldstone: ["00-511", "Mazowieckie", 52.2285, 21.0105],
+    linden: ["05-500", "Mazowieckie", 52.0698, 21.0222],
+    hearth: ["01-553", "Mazowieckie", 52.27, 20.982],
+    oakleaf: ["05-510", "Mazowieckie", 52.0935, 21.112],
   },
   files: {
     copperDrawing: {

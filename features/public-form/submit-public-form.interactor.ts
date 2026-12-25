@@ -26,6 +26,7 @@ import * as ErrorReporter from "@/core/observability/server";
 import { HOUR_MS } from "@/core/utils/date";
 import { DomainEvent } from "@/features/event/domain-events";
 import { isAppLocale } from "@/i18n/locale-registry";
+import { deterministicId } from "@/features/records/deterministic-id";
 import { createPerson, findPersonByEmail, linkDirection } from "@/features/records/person-lookup";
 
 import { PUBLIC_FORM_UNAVAILABLE } from "./public-form-access";
@@ -53,6 +54,11 @@ function refusedAnswers(issues: z.core.$ZodIssue[]): Record<string, PublicFormFi
   return Object.fromEntries(refused.map(({ path }) => [String(path[1]), "invalid"]));
 }
 
+function submissionIdOf(form: PublicFormLookup, { fillId, answers, email, name }: Submission): string {
+  if (!fillId) return randomUUID();
+  return deterministicId(form.companyId, `form:${form.id}:${fillId}:${JSON.stringify([answers, email, name])}`);
+}
+
 @SystemInteractor
 export class SubmitPublicFormInteractor {
   constructor(
@@ -78,7 +84,7 @@ export class SubmitPublicFormInteractor {
         visitor: visitor ?? null,
         ipHash: visitorHash(visitor, this.access.authSecret),
         now: this.access.now(),
-        submissionId: randomUUID(),
+        submissionId: submissionIdOf(form, data),
       }),
     );
   }
@@ -120,6 +126,7 @@ export class SubmitPublicFormInteractor {
     const typeExists = model.types.some((entry) => entry.id === form.typeId && !entry.archived);
     if (!policy.actor || !policy.allowed(form.typeId, "create") || !typeExists) return PUBLIC_FORM_UNAVAILABLE;
 
+    if (data.fillId && (await this.forms.hasSubmission(form.id, context.submissionId))) return this.accepted(config);
     const blocked = await this.overLimit(context);
     if (blocked) return blocked;
     if (formCannotSaveRecords(config, model, form.typeId)) return this.failed(context, null);
@@ -161,10 +168,10 @@ export class SubmitPublicFormInteractor {
   }
 
   private async failed(context: Context, person: RecordRef | null): Promise<PublicFormSubmitResult> {
-    const { form, config, data, ipHash, submissionId } = context;
+    const { form, config, data, ipHash } = context;
     await this.forms
       .recordFailedSubmission({
-        id: submissionId,
+        id: randomUUID(),
         formId: form.id,
         personRecordId: person?.recordId ?? null,
         ipHash,
@@ -252,7 +259,7 @@ export class SubmitPublicFormInteractor {
     existing: RecordRef | null = null,
   ): Promise<void> {
     const { form, config, data, ipHash, now, submissionId } = context;
-    await this.forms.recordSubmission({
+    const isNew = await this.forms.recordSubmission({
       id: submissionId,
       formId: form.id,
       outcome,
@@ -263,6 +270,7 @@ export class SubmitPublicFormInteractor {
       consent: config.consent ? { text: config.consent.text, version: form.consentVersion, at: now } : null,
       answers: existing ? submissionAnswers(config, built) : null,
     });
+    if (!isNew) return;
     await this.events
       .publish(
         DomainEvent.FORM_SUBMITTED,

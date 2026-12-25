@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import { REPO_ROOT, walkFiles } from "./walk";
 
 import { socialErrorMessageKeys } from "@/app/[locale]/(public)/auth/social-error-keys";
+import { AUTOMATION_PAUSED_REASONS } from "@/components/automations/automation-paused-reason";
 import { CHIP_COLORS } from "@/constants/chip-colors";
 import { RECORD_TYPE_ICON_KEYS } from "@/components/records/record-type-icon";
 import { ALL_LEGAL_DOCUMENTS } from "@/constants/legal-documents";
@@ -689,6 +690,10 @@ const AUTOMATION_SITE_CONSUMERS: ReadonlyArray<readonly [string, readonly string
     AUTOMATION_KEYS("trigger", [...AUTOMATION_TRIGGER_KINDS, "formSubmitted", "webhookReceived", "bookingChanged"]),
   ],
   [
+    `${AUTOMATIONS_DIRECTORY}/automation-canvas-steps.ts :: t :: effect.\${kind}`,
+    AUTOMATION_KEYS("effect", AUTOMATION_EFFECT_KINDS),
+  ],
+  [
     `${AUTOMATIONS_DIRECTORY}/automation-runs-pane.tsx :: t :: effect.\${effect.kind}`,
     AUTOMATION_KEYS("effect", AUTOMATION_EFFECT_KINDS),
   ],
@@ -706,7 +711,18 @@ const AUTOMATION_SITE_CONSUMERS: ReadonlyArray<readonly [string, readonly string
   ],
   [
     `${AUTOMATIONS_DIRECTORY}/automation-builder-modal.tsx :: t :: disabledReason.\${disabledReason}`,
-    AUTOMATION_KEYS("disabledReason", ["disabledByUser", "ownerInactive", "ownerMissing", "planPaused"]),
+    AUTOMATION_KEYS("disabledReason", AUTOMATION_PAUSED_REASONS),
+  ],
+  [
+    "app/[locale]/(protected)/w/[workspace]/routines/components/routine-modal.tsx :: t :: disabledReason.${disabledReason}",
+    AUTOMATION_KEYS("disabledReason", AUTOMATION_PAUSED_REASONS),
+  ],
+  [
+    `${AUTOMATIONS_DIRECTORY}/use-automation-columns.tsx :: t :: pausedReason.\${pausedReason}`,
+    AUTOMATIONS_KEYS(
+      "pausedReason",
+      AUTOMATION_PAUSED_REASONS.filter((reason) => reason !== "disabledByUser"),
+    ),
   ],
   [
     `${NOTIFICATION_SETTINGS_FILE} :: t :: emailMode.\${mode}`,
@@ -757,6 +773,10 @@ const DYNAMIC_SITE_CONSUMERS = new Map<string, readonly string[]>([
     RECORD_TYPE_ICON_KEYS.map((key) => `RecordModel.icons.${key}`),
   ],
   ["ee/subscription/entitlement.service.ts :: t :: ConnectedAccountsCard.${code}", ENTITLEMENT_DENIAL_KEYS],
+  [
+    `${AUTOMATIONS_DIRECTORY}/automation-effect-fields.tsx :: t :: AutomationRules.effect.\${effect.effect.kind}`,
+    AUTOMATION_KEYS("effect", AUTOMATION_EFFECT_KINDS),
+  ],
   ...AUTOMATION_QUALIFIED_SITES,
 ]);
 
@@ -886,6 +906,7 @@ export const DYNAMIC_KEY_SITES = [
   "app/[locale]/(protected)/w/[workspace]/routines/components/routine-trigger-fields.tsx :: t :: RoutineWeekday.${key}",
   "app/[locale]/(protected)/w/[workspace]/automations/components/automation-schedule-fields.tsx :: t :: RoutineSchedulePreset.${item}",
   "app/[locale]/(protected)/w/[workspace]/automations/components/automation-schedule-fields.tsx :: t :: RoutineWeekday.${key}",
+  "app/[locale]/(protected)/w/[workspace]/automations/components/automation-effect-fields.tsx :: t :: AutomationRules.effect.${effect.effect.kind}",
   "app/[locale]/(protected)/w/[workspace]/routines/components/routine-run-detail.tsx :: t :: RoutineRunStatus.${run.status}",
   "app/[locale]/(protected)/w/[workspace]/routines/components/routine-run-trigger-card.tsx :: t :: RoutineTriggerKind.${run.triggerKind}",
   "app/[locale]/(protected)/w/[workspace]/routines/components/routine-runs-pane.tsx :: t :: RoutineRunStatus.${run.status}",
@@ -1001,6 +1022,10 @@ const NONLITERAL_T_CALL_SITES = new Map<string, number>([
     "app/[locale]/(protected)/onboarding/wizard/components/setup/setup-question-descriptor.ts :: t :: option.labelKey",
     1,
   ],
+  [
+    "app/[locale]/(protected)/onboarding/wizard/components/setup/setup-question-descriptor.ts :: t :: option.descriptionKey",
+    1,
+  ],
   ["app/[locale]/(protected)/onboarding/wizard/components/setup/setup-question-descriptor.ts :: t :: part.labelKey", 1],
   [
     "app/[locale]/(protected)/onboarding/wizard/components/setup/setup-question-descriptor.ts :: t :: part.placeholderKey",
@@ -1077,6 +1102,7 @@ const NONLITERAL_T_CALL_SITES = new Map<string, number>([
   ["core/base/store-toasts.ts :: t :: action.labelKey", 1],
   ["core/base/store-toasts.ts :: t :: descriptionKey", 1],
   ["core/base/store-toasts.ts :: t :: key", 1],
+  ["core/navigation/next/page-title.ts :: t :: labelKey", 1],
   ["core/validation/interactor-failure-server.ts :: t :: code", 1],
   ["core/validation/interactor-failure-server.ts :: t.raw :: code", 1],
   ["ee/agent-chat/agent-tools.ts :: t :: labelKey", 1],

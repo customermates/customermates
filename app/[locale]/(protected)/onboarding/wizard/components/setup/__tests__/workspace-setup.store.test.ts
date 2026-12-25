@@ -7,6 +7,7 @@ const actions = vi.hoisted(() => ({
   confirmWorkspaceSetupAction: vi.fn(),
   getWorkspaceSetupStatusAction: vi.fn(),
   planWorkspaceSetupAction: vi.fn(),
+  recordWorkspaceSetupQuestionAction: vi.fn(),
   retryWorkspaceSetupPhaseAction: vi.fn(),
   saveWorkspaceSetupAnswersAction: vi.fn(),
   startWorkspaceSetupAction: vi.fn(),
@@ -57,6 +58,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   actions.saveWorkspaceSetupAnswersAction.mockResolvedValue({ ok: true, data: { answers: {} } });
   actions.planWorkspaceSetupAction.mockResolvedValue({ ok: true, data: { planRevision: 1 } });
+  actions.recordWorkspaceSetupQuestionAction.mockResolvedValue({ ok: true, data: { recorded: true } });
   actions.adjustWorkspaceSetupAction.mockResolvedValue({ ok: true, data: { planRevision: 2 } });
   actions.getWorkspaceSetupStatusAction.mockResolvedValue({ ok: true, data: { available: true, setup: setupView() } });
 });
@@ -119,6 +121,75 @@ describe("WorkspaceSetupStore questions", () => {
     store.previousQuestion();
     expect(store.previousQuestion()).toBe(false);
     expect(store.currentQuestion.id).toBe("workWith");
+  });
+
+  it("saves the answers given so far with every question and never a preselected one", async () => {
+    const store = storeWith();
+    await store.recordQuestion();
+    expect(actions.saveWorkspaceSetupAnswersAction).not.toHaveBeenCalled();
+
+    store.setAnswer("workWith", { format: "singleChoice", value: "clients" });
+    store.nextQuestion();
+    await store.recordQuestion();
+    expect(actions.saveWorkspaceSetupAnswersAction).toHaveBeenLastCalledWith({
+      setupId: SETUP_ID,
+      answers: { workWith: { format: "singleChoice", value: "clients" } },
+      followUpAnswers: [],
+      draft: true,
+    });
+
+    store.setAnswer("purpose", { format: "multipleChoice", values: ["finances"], custom: [] });
+    store.nextQuestion();
+    await store.recordQuestion();
+    expect(store.currentQuestion.id).toBe("charge");
+    expect(actions.saveWorkspaceSetupAnswersAction).toHaveBeenLastCalledWith({
+      setupId: SETUP_ID,
+      answers: {
+        workWith: { format: "singleChoice", value: "clients" },
+        purpose: { format: "multipleChoice", values: ["finances"], custom: [] },
+      },
+      followUpAnswers: [],
+      draft: true,
+    });
+    expect(actions.recordWorkspaceSetupQuestionAction).toHaveBeenLastCalledWith({
+      setupId: SETUP_ID,
+      question: "charge",
+    });
+  });
+
+  it("continues at the first question without an answer after the tab was closed", () => {
+    const interview = (answers: ReturnType<typeof setupView>["interview"]["answers"]) =>
+      setupView({ interview: { ...setupView().interview, answers } });
+    const workWith = { ...confirmed, value: { format: "singleChoice" as const, value: "clients" } };
+    const purpose = { ...confirmed, value: { format: "multipleChoice" as const, values: ["deals"], custom: [] } };
+    const mainSteps = { ...confirmed, value: { format: "orderedList" as const, items: [{ label: "Inquiry" }] } };
+    const pricing = { ...confirmed, value: { format: "singleChoice" as const, value: "timeBased" } };
+
+    expect(storeWith(interview({ workWith })).currentQuestion.id).toBe("purpose");
+    expect(storeWith(interview({ workWith, purpose })).currentQuestion.id).toBe("mainSteps");
+    expect(storeWith(interview({ workWith, purpose, mainSteps })).currentQuestion.id).toBe("charge");
+    const complete = storeWith(interview({ workWith, purpose, mainSteps, pricing }));
+    expect(complete.currentQuestion.id).toBe("charge");
+    expect(complete.previousQuestion()).toBe(true);
+  });
+
+  it("waits for the answers on their way before it asks for the plan", async () => {
+    let finishSave: (value: unknown) => void = () => undefined;
+    const store = storeWith();
+    answerAll(store);
+    actions.saveWorkspaceSetupAnswersAction.mockImplementationOnce(
+      () => new Promise((resolve) => (finishSave = resolve)),
+    );
+    const recorded = store.recordQuestion();
+
+    const planned = store.showPlan();
+    await Promise.resolve();
+    expect(actions.saveWorkspaceSetupAnswersAction).toHaveBeenCalledOnce();
+
+    finishSave({ ok: true, data: { answers: {} } });
+    await Promise.all([recorded, planned]);
+    expect(actions.saveWorkspaceSetupAnswersAction).toHaveBeenCalledTimes(2);
+    expect(actions.planWorkspaceSetupAction).toHaveBeenCalledOnce();
   });
 
   it("saves only the asked answers with the preselected example records and asks for the plan", async () => {
@@ -213,7 +284,7 @@ describe("WorkspaceSetupStore questions", () => {
     expect(actions.planWorkspaceSetupAction).toHaveBeenCalledWith({ setupId: SETUP_ID });
   });
 
-  it("starts the setup with the locale only", async () => {
+  it("starts the setup with the locale and the time zone of the person", async () => {
     actions.startWorkspaceSetupAction.mockResolvedValue({ ok: true, data: { setupId: SETUP_ID } });
     const store = new WorkspaceSetupStore({ localeStore: { locale: "de" } } as RootStore);
     store.hydrate({ available: true, setup: null });
@@ -221,7 +292,10 @@ describe("WorkspaceSetupStore questions", () => {
 
     await store.start();
 
-    expect(actions.startWorkspaceSetupAction).toHaveBeenCalledExactlyOnceWith({ locale: "de" });
+    expect(actions.startWorkspaceSetupAction).toHaveBeenCalledExactlyOnceWith({
+      locale: "de",
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    });
   });
 });
 

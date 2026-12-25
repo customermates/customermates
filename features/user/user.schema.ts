@@ -5,6 +5,10 @@ import { z } from "zod";
 import { Status, Locale, Theme } from "@/generated/prisma";
 
 import { RoleDtoSchema } from "@/features/role/role.schema";
+import { DISPLAY_LANGUAGE_VALUES, FORMATTING_LOCALE_VALUES } from "@/i18n/user-locale";
+
+export const StoredDisplayLanguageSchema = z.enum(DISPLAY_LANGUAGE_VALUES);
+export const StoredFormattingLocaleSchema = z.enum(FORMATTING_LOCALE_VALUES);
 
 export const UserDtoSchema = z.object({
   id: z.uuid(),

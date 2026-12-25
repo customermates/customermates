@@ -5,8 +5,8 @@ export const pl: Strings = {
   company: "Latarnia IT",
   website: "https://latarnia-it.example",
   phones: {
-    mobile: { templates: ["+48 500 000 ###"], start: 0 },
-    office: { templates: ["+48 22 000 0###"], start: 0 },
+    mobile: { templates: ["+49 30 23125 0##"], start: 0 },
+    office: { templates: ["+49 30 23125 4##"], start: 0 },
   },
   accounts: ["google", "linkedin", "whatsapp", "instagram", "telegram", "outlook"],
   threadAccounts: { harbourview: "outlook", willow: "instagram", cobalt: "telegram" },
@@ -86,7 +86,6 @@ export const pl: Strings = {
   },
   addresses: {
     kessler: address({
-      street: "al. Grunwaldzka 82",
       postalCode: "80-244",
       city: "Gdańsk",
       countryCode: "pl",
@@ -94,7 +93,6 @@ export const pl: Strings = {
       lon: 18.6071,
     }),
     brookfield: address({
-      street: "ul. Długa 49",
       postalCode: "80-831",
       city: "Gdańsk",
       countryCode: "pl",
@@ -102,7 +100,6 @@ export const pl: Strings = {
       lon: 18.6523,
     }),
     maple: address({
-      street: "ul. Sobieskiego 245",
       postalCode: "84-200",
       city: "Wejherowo",
       countryCode: "pl",
@@ -110,7 +107,6 @@ export const pl: Strings = {
       lon: 18.2313,
     }),
     northgate: address({
-      street: "ul. Przemysłowa 14",
       postalCode: "83-000",
       city: "Pruszcz Gdański",
       countryCode: "pl",
@@ -118,7 +114,6 @@ export const pl: Strings = {
       lon: 18.6431,
     }),
     riverside: address({
-      street: "ul. Stągiewna 27",
       postalCode: "80-750",
       city: "Gdańsk",
       countryCode: "pl",
@@ -126,7 +121,6 @@ export const pl: Strings = {
       lon: 18.6577,
     }),
     alder: address({
-      street: "ul. Derdowskiego 12",
       postalCode: "84-230",
       city: "Rumia",
       countryCode: "pl",
@@ -134,7 +128,6 @@ export const pl: Strings = {
       lon: 18.3989,
     }),
     harbourview: address({
-      street: "ul. Portowa 3",
       postalCode: "84-120",
       city: "Władysławowo",
       countryCode: "pl",
@@ -142,7 +135,6 @@ export const pl: Strings = {
       lon: 18.4131,
     }),
     summit: address({
-      street: "ul. Morska 83",
       postalCode: "81-249",
       city: "Gdynia",
       countryCode: "pl",
@@ -150,7 +142,6 @@ export const pl: Strings = {
       lon: 18.5124,
     }),
     willow: address({
-      street: "ul. Wajdeloty 14",
       postalCode: "80-437",
       city: "Gdańsk",
       countryCode: "pl",
@@ -158,7 +149,6 @@ export const pl: Strings = {
       lon: 18.6083,
     }),
     cobalt: address({
-      street: "ul. Chmielna 24",
       postalCode: "80-748",
       city: "Gdańsk",
       countryCode: "pl",
@@ -166,7 +156,6 @@ export const pl: Strings = {
       lon: 18.6558,
     }),
     pinecrest: address({
-      street: "ul. Gdańska 31",
       postalCode: "84-240",
       city: "Reda",
       countryCode: "pl",
@@ -174,7 +163,6 @@ export const pl: Strings = {
       lon: 18.3516,
     }),
     oakridge: address({
-      street: "ul. Bohaterów Monte Cassino 54",
       postalCode: "81-753",
       city: "Sopot",
       countryCode: "pl",

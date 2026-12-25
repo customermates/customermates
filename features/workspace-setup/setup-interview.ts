@@ -16,7 +16,13 @@ export const SETUP_FOLLOW_UP_QUESTIONS = 1;
 
 export type SetupVisibility = { part: string; anyOf: string[] };
 
-export type SetupOption = { id: string; labelKey: string; preselected?: boolean; visibleWhen?: SetupVisibility };
+export type SetupOption = {
+  id: string;
+  labelKey: string;
+  descriptionKey?: string;
+  preselected?: boolean;
+  visibleWhen?: SetupVisibility;
+};
 
 type SetupPartBase = {
   id: string;
@@ -139,8 +145,22 @@ export const SETUP_QUESTIONS: SetupQuestion[] = [
         labelKey: "WorkspaceSetup.questions.existingData.label",
         format: "singleChoice",
         options: [
-          { id: "sampleData", labelKey: "WorkspaceSetup.options.existingData.sampleData", preselected: true },
-          { id: "empty", labelKey: "WorkspaceSetup.options.existingData.empty" },
+          {
+            id: "sampleData",
+            labelKey: "WorkspaceSetup.options.existingData.sampleData",
+            descriptionKey: "WorkspaceSetup.optionHints.existingData.sampleData",
+            preselected: true,
+          },
+          {
+            id: "ownList",
+            labelKey: "WorkspaceSetup.options.existingData.ownList",
+            descriptionKey: "WorkspaceSetup.optionHints.existingData.ownList",
+          },
+          {
+            id: "empty",
+            labelKey: "WorkspaceSetup.options.existingData.empty",
+            descriptionKey: "WorkspaceSetup.optionHints.existingData.empty",
+          },
         ],
       },
     ],

@@ -4,7 +4,6 @@ import type { WizardFlowOptions, WizardJobChoice } from "../onboarding-wizard.st
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const actions = vi.hoisted(() => ({
-  applyOnboardingPlaybookAction: vi.fn(),
   completeOnboardingSetupStepAction: vi.fn(),
   completeOnboardingWizardAction: vi.fn(),
   saveOnboardingWizardProgressAction: vi.fn(),
@@ -33,7 +32,6 @@ import {
 const TEAM: WizardFlowOptions = { ownerFlow: true, channelAvailable: true, teamInvite: true };
 const SOLO: WizardFlowOptions = { ownerFlow: true, channelAvailable: true, teamInvite: false };
 const WORKSPACE: WizardJobChoice = { job: "workspace", jobRecorded: true };
-const FOLLOWUP: WizardJobChoice = { job: "followup", jobRecorded: true, suggestedPlaybook: "consultants" };
 
 function makeStore() {
   return new OnboardingWizardStore({ localeStore: { locale: "de" } } as RootStore);
@@ -44,7 +42,6 @@ beforeEach(() => {
   actions.completeOnboardingWizardAction.mockResolvedValue({ ok: true, data: { redirectTo: "/dashboard" } });
   actions.completeOnboardingSetupStepAction.mockResolvedValue({ ok: true, data: { completed: true } });
   actions.selectOnboardingJobAction.mockResolvedValue({ ok: true, data: { job: "workspace", next: "setup" } });
-  actions.applyOnboardingPlaybookAction.mockResolvedValue({ ok: true, data: { redirectTo: "/settings/connections" } });
   channelActions.recordChannelSkippedAction.mockResolvedValue({ ok: true, data: {} });
   vi.stubGlobal("window", { location: { assign } });
   actions.saveOnboardingWizardProgressAction.mockImplementation(({ progress }) =>
@@ -54,7 +51,14 @@ beforeEach(() => {
 
 describe("the steps", () => {
   it("knows every step of the wizard", () => {
-    expect(WIZARD_STEPS).toEqual(["profile", "playbook", "setup", "invite", "channel", "finish"]);
+    expect(WIZARD_STEPS).toEqual(["profile", "setup", "invite", "channel", "finish"]);
+  });
+
+  it("asks an owner who came to follow up the same questions", () => {
+    const store = makeStore();
+    store.initialize(1, "owner-a", undefined, true, { job: "followup", jobRecorded: false }, TEAM);
+    expect(store.steps).toEqual(["profile", "setup", "invite", "channel", "finish"]);
+    expect(store.currentStep).toBe("setup");
   });
 
   it("gives an invited member only the profile and the finish", () => {
@@ -236,29 +240,30 @@ describe("finishing", () => {
     expect(assign).toHaveBeenCalledWith("/de/dashboard");
   });
 
+  it.each([
+    [true, 1],
+    [false, 0],
+  ])("completes the wizard for an AI app and opens its page, channel skipped: %s", async (skipped, records) => {
+    const store = makeStore();
+    store.initialize(2, "owner-a", { step: "channel", inviteTab: "link" }, true, WORKSPACE, SOLO);
+    await store.connectAgent(skipped);
+    expect(channelActions.recordChannelSkippedAction).toHaveBeenCalledTimes(records);
+    expect(actions.completeOnboardingWizardAction).toHaveBeenCalledTimes(1);
+    expect(assign).toHaveBeenCalledExactlyOnceWith("/de/connect-agent");
+  });
+
+  it("opens the page for an AI app only from the inbox step", async () => {
+    const store = makeStore();
+    store.initialize(1, "owner-a", undefined, true, WORKSPACE, SOLO);
+    await store.connectAgent(true);
+    expect(actions.completeOnboardingWizardAction).not.toHaveBeenCalled();
+  });
+
   it("stays when completing fails", async () => {
     actions.completeOnboardingWizardAction.mockResolvedValueOnce({ ok: false, failure: { kind: "validation" } });
     const store = makeStore();
     store.initialize(1, undefined, undefined, false);
     await store.complete();
     expect(assign).not.toHaveBeenCalled();
-  });
-});
-
-describe("the follow-up playbook", () => {
-  it("applies the suggested playbook and leaves the wizard", async () => {
-    const store = makeStore();
-    store.initialize(1, "owner-a", undefined, true, FOLLOWUP, TEAM);
-    expect(store.currentStep).toBe("playbook");
-    await store.applyPlaybook();
-    expect(actions.applyOnboardingPlaybookAction).toHaveBeenCalledWith({ playbook: "consultants" });
-    expect(assign).toHaveBeenCalledWith("/de/settings/connections");
-  });
-
-  it("skips the playbook without writing pages", async () => {
-    const store = makeStore();
-    store.initialize(1, "owner-a", undefined, true, FOLLOWUP, TEAM);
-    await store.applyPlaybook(true);
-    expect(actions.applyOnboardingPlaybookAction).toHaveBeenCalledWith({ playbook: null });
   });
 });

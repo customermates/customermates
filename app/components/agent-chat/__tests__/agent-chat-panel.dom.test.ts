@@ -245,6 +245,27 @@ describe("AgentChat panel", () => {
     expect(document.activeElement).toBe(note);
   });
 
+  it("gives the keyboard back to the place of the page it came from", async () => {
+    const getClientRects = Object.getOwnPropertyDescriptor(Element.prototype, "getClientRects");
+    Element.prototype.getClientRects = () => [new DOMRect(0, 0, 10, 10)] as unknown as DOMRectList;
+    try {
+      renderPanel([
+        createElement("button", { key: "assistant", id: "nav-assistant", type: "button" }),
+        createElement("button", { key: "row", type: "button", "data-row": "" }),
+      ]);
+      const row = document.querySelector<HTMLElement>("[data-row]");
+      act(() => row?.focus());
+      act(() => document.getElementById("agent-composer")?.focus());
+
+      setPanelOpen(false);
+      await nextFrame();
+
+      expect(document.activeElement).toBe(row);
+    } finally {
+      if (getClientRects) Object.defineProperty(Element.prototype, "getClientRects", getClientRects);
+    }
+  });
+
   it("moves the focus out of the closing panel to the button that opens it", async () => {
     renderPanel([createElement("button", { key: "assistant", id: "nav-assistant", type: "button" })]);
     act(() => document.getElementById("agent-composer")?.focus());

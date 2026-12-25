@@ -131,6 +131,7 @@ async function saveSlowly(answer: unknown = undefined) {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  Element.prototype.scrollIntoView = vi.fn();
   visit = new WorkspaceVisit(() => ({
     appMode: "cloud",
     navigationGuard: new NavigationGuardController(),

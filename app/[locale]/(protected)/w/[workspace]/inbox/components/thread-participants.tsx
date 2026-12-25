@@ -62,6 +62,7 @@ const ParticipantLinkSearch = observer(
       <Command shouldFilter={false}>
         <CommandInput
           autoFocus
+          aria-label={t("Inbox.participants.linkRecord")}
           placeholder={t("Common.table.search")}
           value={store.query}
           onKeyDown={(e) => {

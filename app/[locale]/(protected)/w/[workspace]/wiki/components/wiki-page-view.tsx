@@ -10,7 +10,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, use
 import { observer } from "mobx-react-lite";
 import { reaction } from "mobx";
 import { Action, Resource } from "@/generated/prisma";
-import { BookOpen, Loader2, Plus } from "lucide-react";
+import { BookOpen, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { upsertP13nAction } from "@/app/actions";
@@ -20,6 +20,7 @@ import { MateIcon } from "@/components/mate/mate-icon";
 import { PageState } from "@/components/page-state/page-state";
 import { Alert } from "@/components/shared/alert";
 import { Button } from "@/components/ui/button";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useNavigationGuard } from "@/components/modal/use-navigation-guard";
 import { runUserAction } from "@/core/errors/report-application-error";
@@ -299,7 +300,7 @@ const WikiPageViewContent = observer(function WikiPageView({
                 aria-live="polite"
                 className="py-2"
                 description={t("WikiSetup.status.backgroundBanner")}
-                icon={<Loader2 className="animate-spin motion-reduce:animate-none" />}
+                icon={<ButtonSpinner />}
                 role="status"
               />
             </div>

@@ -4,7 +4,8 @@ import type { EmailMarkdownEditorHandle } from "@/components/editor/email-markdo
 import type { RootStore } from "@/core/stores/root.store";
 import type { MessagingMessageDto } from "@/ee/messaging/inbox/inbox.schema";
 
-import { observable } from "mobx";
+import { observable, runInAction } from "mobx";
+import { observer } from "mobx-react-lite";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -14,6 +15,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MessagingProvider } from "@/generated/prisma";
 
 const actions = vi.hoisted(() => ({
+  discardDraftAction: vi.fn(),
   saveDraftAction: vi.fn(),
   sendChatMessageAction: vi.fn(),
   sendEmailAction: vi.fn(),
@@ -54,9 +56,12 @@ vi.mock("@/components/editor/email-markdown-editor", async () => {
   };
 });
 
+import { DeleteConfirmationModal } from "@/components/modal/delete-confirmation-modal";
+import { DeleteConfirmationModalStore } from "@/components/modal/delete-confirmation-modal.store";
 import { NavigationGuardController } from "@/core/stores/navigation-guard.controller";
 
 import { MessageItem } from "../message-item";
+import { MessagingThreadDetailStore } from "../messaging-thread-detail.store";
 import { ThreadComposeStore } from "../thread-compose.store";
 import { ThreadReplyComposer } from "../thread-reply-composer";
 
@@ -181,6 +186,17 @@ function savedDraft(provider: MessagingProvider) {
   } as unknown as MessagingMessageDto;
 }
 
+function stubResizeObserver() {
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = vi.fn();
+    },
+  );
+}
+
 beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   vi.clearAllMocks();
@@ -198,6 +214,8 @@ beforeEach(() => {
       removeMessageById: vi.fn(),
       setMessageStatus: vi.fn(),
       clearMessageStatus: vi.fn(),
+      showsMessage: () => false,
+      announce: vi.fn(),
       refresh: vi.fn(() => Promise.resolve()),
     },
     messagingThreadsStore: { refreshInBackground: vi.fn() },
@@ -453,6 +471,36 @@ describe("the message field of a chat", () => {
     expect(document.activeElement).toBe(element("elsewhere"));
   });
 
+  it.each([
+    { name: "goes on behind an emoji that was picked", goesOn: false },
+    { name: "leaves somebody alone who has gone on after picking an emoji", goesOn: true },
+  ])("$name", async ({ goesOn }) => {
+    stubResizeObserver();
+    open(MessagingProvider.linkedin);
+    click(replyButton());
+    type(field(), "Hi there");
+    field().setSelectionRange(2, 2);
+    const picker = host.querySelector<HTMLElement>('[aria-label="Inbox.compose.emojiPicker"]');
+    await act(async () => {
+      picker?.focus();
+      picker?.click();
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    });
+    const emoji = document.querySelector<HTMLElement>('[role="dialog"] button');
+    const picked = emoji?.textContent ?? "";
+    await act(async () => {
+      emoji?.focus();
+      emoji?.click();
+      if (goesOn) element("elsewhere").focus();
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    });
+
+    expect(picked).not.toBe("");
+    expect(field().value).toBe(`Hi${picked} there`);
+    expect(document.activeElement).toBe(goesOn ? element("elsewhere") : field());
+    if (!goesOn) expect(field().selectionStart).toBe(2 + picked.length);
+  });
+
   it("is closed again when the conversation is left and opened anew", () => {
     open(MessagingProvider.linkedin);
     click(replyButton());
@@ -563,6 +611,96 @@ describe("the button that edits a saved draft", () => {
   });
 });
 
+describe("the bin beside a saved draft", () => {
+  const settle = () => act(() => new Promise((resolve) => setTimeout(resolve, 80)));
+  const bin = () => host.querySelector<HTMLElement>('[data-message-actions] [aria-label="Common.actions.discard"]');
+  const question = () => document.querySelector('[data-slot="confirm-dialog"]');
+  const conversationRegion = () => host.querySelector<HTMLElement>('[role="region"]');
+  const press = async (target: HTMLElement | null) => {
+    if (target) click(target);
+    await settle();
+  };
+  let detail: MessagingThreadDetailStore;
+
+  const Conversation = observer(() => (
+    <div aria-label="Conversation" role="region" tabIndex={-1}>
+      {detail.messages.map((message) => (
+        <MessageItem key={message.id} isMine accountOwner={null} message={message} />
+      ))}
+    </div>
+  ));
+
+  beforeEach(() => {
+    vi.spyOn(HTMLElement.prototype, "getClientRects").mockReturnValue([{}] as unknown as DOMRectList);
+    stubResizeObserver();
+    Object.assign(harness.rootStore, { registerModalStore: vi.fn(), threadParticipantsStore: { setOpen: vi.fn() } });
+    const participant = { identifier: RECIPIENT, displayName: "Ada Example", isSelf: false };
+    detail = new MessagingThreadDetailStore(harness.rootStore as unknown as RootStore);
+    runInAction(() => {
+      detail.thread = {
+        id: THREAD_ID,
+        type: "single",
+        provider: MessagingProvider.linkedin,
+        participants: [participant],
+        isOwner: true,
+        accountShared: false,
+      } as never;
+      detail.messages = [
+        {
+          ...savedDraft(MessagingProvider.linkedin),
+          direction: "outbound",
+          sender: participant,
+          reactions: [],
+        } as unknown as MessagingMessageDto,
+      ];
+    });
+    harness.rootStore.messagingThreadDetailStore = detail;
+    harness.rootStore.deleteConfirmationModalStore = new DeleteConfirmationModalStore(
+      harness.rootStore as unknown as RootStore,
+    );
+    act(() =>
+      root.render(
+        <>
+          <Conversation />
+
+          <DeleteConfirmationModal />
+        </>,
+      ),
+    );
+  });
+
+  it("asks first and gives the keyboard back when the draft stays", async () => {
+    await press(bin());
+
+    expect(actions.discardDraftAction).not.toHaveBeenCalled();
+    expect(question()?.textContent).toContain("Inbox.draftReview.discardConfirmDescription");
+    await press(document.getElementById("confirm-delete-cancel"));
+
+    expect(question()).toBeNull();
+    expect(detail.messages).toHaveLength(1);
+    expect(document.activeElement).toBe(bin());
+  });
+
+  it("deletes the draft once it is confirmed and leaves the keyboard in the conversation", async () => {
+    await press(bin());
+    await press(document.getElementById("confirm-delete"));
+
+    expect(actions.discardDraftAction).toHaveBeenCalledOnce();
+    expect(question()).toBeNull();
+    expect(detail.messages).toHaveLength(0);
+    expect(document.activeElement).toBe(conversationRegion());
+  });
+
+  it("keeps the question open when the draft could not be discarded", async () => {
+    actions.discardDraftAction.mockResolvedValue(REFUSED);
+    await press(bin());
+    await press(document.getElementById("confirm-delete"));
+
+    expect(question()).not.toBeNull();
+    expect(detail.messages).toHaveLength(1);
+  });
+});
+
 describe("the reply to an email", () => {
   function sendEmail() {
     open(MessagingProvider.google);
@@ -607,6 +745,103 @@ describe("the reply to an email", () => {
 
     expect(emailField().value).toBe("");
     expect(document.activeElement).toBe(document.body);
+  });
+});
+
+describe("the message field of a record", () => {
+  const TEXT = "Not sent yet";
+
+  function write(provider: MessagingProvider, body: string) {
+    act(() => {
+      store.initializeNewThread({
+        sourceContextKey: "record:1",
+        provider,
+        connectedAccountId: ACCOUNT_ID,
+        recipients: [{ identifier: RECIPIENT, displayName: null }],
+      });
+      store.onChange("body", body);
+    });
+  }
+
+  function openWindow(provider: MessagingProvider, state = "open") {
+    act(() =>
+      root.render(
+        <>
+          <input id="elsewhere" />
+
+          <button id="opener" type="button" />
+
+          <div data-state={state}>
+            <ThreadReplyComposer bare provider={provider} />
+          </div>
+        </>,
+      ),
+    );
+  }
+
+  it.each([
+    { provider: MessagingProvider.linkedin, shown: field },
+    { provider: MessagingProvider.google, shown: emailField },
+  ])("opens with the cursor behind a $provider text that came back", ({ provider, shown }) => {
+    write(provider, TEXT);
+
+    openWindow(provider);
+
+    expect(shown().value).toBe(TEXT);
+    expect(document.activeElement).toBe(shown());
+    if (provider === MessagingProvider.linkedin) expect(field().selectionStart).toBe(TEXT.length);
+  });
+
+  it("leaves the focus where it is when it opens empty", () => {
+    write(MessagingProvider.linkedin, "");
+
+    openWindow(MessagingProvider.linkedin);
+
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it("does not open the keyboard of a phone for a text that came back", () => {
+    onPhone();
+    write(MessagingProvider.linkedin, TEXT);
+
+    openWindow(MessagingProvider.linkedin);
+
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it("gives the cursor back once a draft could not be saved", async () => {
+    write(MessagingProvider.linkedin, TEXT);
+    openWindow(MessagingProvider.linkedin);
+    actions.saveDraftAction.mockResolvedValueOnce({ ok: false, error: { errors: ["Synthetic refusal"] } });
+    act(() => field().blur());
+
+    await act(() => store.saveDraft());
+
+    expect(document.activeElement).toBe(field());
+  });
+
+  it("does not pull the cursor into a window that is closing", () => {
+    write(MessagingProvider.linkedin, TEXT);
+    openWindow(MessagingProvider.linkedin);
+    act(() => field().blur());
+    openWindow(MessagingProvider.linkedin, "closed");
+
+    act(() => void store.send());
+
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it("does not take the cursor from somebody who writes elsewhere", () => {
+    openWindow(MessagingProvider.linkedin);
+    write(MessagingProvider.linkedin, "");
+    element("elsewhere").focus();
+
+    write(MessagingProvider.linkedin, TEXT);
+    act(() => {
+      store.cursorVersion++;
+    });
+
+    expect(document.activeElement).toBe(element("elsewhere"));
   });
 });
 
@@ -715,5 +950,22 @@ describe("the reply while a record is open over its conversation", () => {
 
     act(() => store.discardNewThread());
     expect(store.form.threadId).toBe(THREAD_ID);
+  });
+});
+
+describe("the icons of the reply", () => {
+  it.each(["attachFiles", "emojiPicker", "moreSendOptions"])("names %s when the pointer rests on it", async (name) => {
+    stubResizeObserver();
+    open(MessagingProvider.linkedin);
+    click(replyButton());
+    const icon = document.querySelector(`[aria-label="Inbox.compose.${name}"]`);
+    if (!icon) throw new Error(`Missing ${name}`);
+
+    await act(async () => {
+      icon.dispatchEvent(new MouseEvent("pointermove", { bubbles: true }));
+      await new Promise((resolve) => setTimeout(resolve));
+    });
+
+    expect(document.querySelector('[role="tooltip"]')?.textContent).toBe(`Inbox.compose.${name}`);
   });
 });

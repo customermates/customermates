@@ -36,7 +36,13 @@ describe("record row actions (H9 item menu pattern)", () => {
     expect(markup).toContain("data-item-actions-trigger");
   });
 
-  it("hides the trigger with the shared input-capability rule, not a width or pointer variant of its own", () => {
+  it("holds a place for the trigger in a table, where it lies over the row", () => {
+    expect(render({}, "table")).toContain("data-row-actions-space");
+    expect(render({}, "row")).not.toContain("data-row-actions-space");
+    expect(render({}, "card")).not.toContain("data-row-actions-space");
+  });
+
+  it("decides about the trigger with the shared input-capability rule, not a width or pointer variant of its own", () => {
     const markup = render();
 
     for (const token of ITEM_ACTIONS_TRIGGER_CLASS.split(" ")) expect(markup).toContain(token);

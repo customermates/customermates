@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { TimeZoneSchema } from "@/core/validation/time-zone.schema";
 import { RecordRefSchema } from "@/features/records/record-model.schema";
 import type { SetupAnswers } from "@/features/workspace-setup/setup-answers.schema";
 import { SetupAnswerValueSchema } from "@/features/workspace-setup/setup-answers.schema";
@@ -147,6 +148,7 @@ export const StoredSetupInterviewSchema = z.object({
   planClaimedAt: IsoDateSchema.nullable().default(null),
   planQueuedAt: IsoDateSchema.nullable().default(null),
   templateSlug: z.string().max(48).nullable().default(null),
+  timeZone: TimeZoneSchema.nullable().catch(null),
 });
 export type StoredSetupInterview = z.infer<typeof StoredSetupInterviewSchema>;
 

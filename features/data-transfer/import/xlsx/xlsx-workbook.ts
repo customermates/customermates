@@ -53,6 +53,7 @@ export function isSpreadsheetFileName(name: string): boolean {
 
 type ReadableSheet = {
   name: string;
+  state: "visible" | "hidden" | "veryHidden";
   rowCount: number;
   getRow: (index: number) => { values: unknown };
 };
@@ -69,43 +70,45 @@ function rowCells(sheet: ReadableSheet, index: number): { cells: XlsxCell[]; bla
 }
 
 function readSheet(sheet: ReadableSheet): XlsxSheet | "tooManyColumns" | "tooManyRows" {
-  const { cells: headerCells, tooWide } = rowCells(sheet, 1);
-  if (tooWide) return "tooManyColumns";
-  const rows: XlsxRow[] = [];
-  let width = headerCells.length;
-  for (let index = 2; index <= sheet.rowCount; index += 1) {
+  const filled: XlsxRow[] = [];
+  let width = 0;
+  for (let index = 1; index <= sheet.rowCount; index += 1) {
     const { cells, blank, tooWide } = rowCells(sheet, index);
     if (blank) continue;
     if (tooWide) return "tooManyColumns";
-    if (rows.length >= XLSX_MAX_ROWS) return "tooManyRows";
+    if (filled.length > XLSX_MAX_ROWS) return "tooManyRows";
     width = Math.max(width, cells.length);
-    rows.push({ sheetRow: index, cells });
+    filled.push({ sheetRow: index, cells });
   }
-  const headers = Array.from({ length: width }, (_, index) => xlsxCellText(headerCells[index] ?? null));
-  return {
-    name: sheet.name,
-    headers,
-    rows: rows.map((row) => ({
-      sheetRow: row.sheetRow,
-      cells: Array.from({ length: width }, (_, index) => row.cells[index] ?? null),
-    })),
-  };
+  const [headings, ...rows] = filled.map(({ sheetRow, cells }) => ({
+    sheetRow,
+    cells: Array.from({ length: width }, (_, index) => cells[index] ?? null),
+  }));
+  return { name: sheet.name, headers: headings?.cells.map(xlsxCellText) ?? [], rows };
 }
 
 type WorkbookResult = { ok: true; workbook: XlsxWorkbook } | { ok: false; problem: XlsxFileProblem };
 
 function collectSheets(readable: ReadableSheet[]): WorkbookResult {
-  const sheets: XlsxSheet[] = [];
+  const ranked: { sheet: XlsxSheet; rank: number }[] = [];
   for (const sheet of readable) {
     const read = readSheet(sheet);
     if (typeof read === "string") return { ok: false, problem: read };
-    if (read.headers.some(Boolean) && read.rows.length > 0) sheets.push(read);
+    if (!read.headers.some(Boolean) || read.rows.length === 0) continue;
+    const startsBlank = rowCells(sheet, 1).blank;
+    ranked.push({ sheet: read, rank: (sheet.state === "visible" ? 0 : 2) + (startsBlank ? 1 : 0) });
   }
+  const sheets = ranked.sort((one, other) => one.rank - other.rank).map(({ sheet }) => sheet);
   return sheets.length ? { ok: true, workbook: { sheets } } : { ok: false, problem: "empty" };
 }
 
-function rowsSheet(name: string, rows: unknown[][]): ReadableSheet {
-  return { name, rowCount: rows.length, getRow: (index) => ({ values: [undefined, ...(rows[index - 1] ?? [])] }) };
+function rowsSheet(name: string, rows: unknown[][], hidden = false): ReadableSheet {
+  return {
+    name,
+    state: hidden ? "hidden" : "visible",
+    rowCount: rows.length,
+    getRow: (index) => ({ values: [undefined, ...(rows[index - 1] ?? [])] }),
+  };
 }
 
 function readCsvWorkbook(bytes: Uint8Array, name: string): WorkbookResult {
@@ -118,9 +121,9 @@ function readCsvWorkbook(bytes: Uint8Array, name: string): WorkbookResult {
 
 async function readLegacyWorkbook(bytes: Uint8Array): Promise<WorkbookResult> {
   const { readXlsBook } = await import("@/features/data-transfer/spreadsheet/spreadsheet-xls-book");
-  const book = readXlsBook(bytes);
-  if (!book) return { ok: false, problem: "unreadable" };
-  return collectSheets(book.sheetNames.map((name) => rowsSheet(name, book.rows(name))));
+  const sheets = readXlsBook(bytes);
+  if (!sheets) return { ok: false, problem: "unreadable" };
+  return collectSheets(sheets.map(({ name, rows, hidden }) => rowsSheet(name, rows, hidden)));
 }
 
 export async function readSpreadsheetWorkbook(name: string, buffer: ArrayBuffer): Promise<WorkbookResult> {

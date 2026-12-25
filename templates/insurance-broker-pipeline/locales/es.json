@@ -111,7 +111,7 @@
     "advice_documented_field": "Cada oportunidad registra cuándo se documentó el asesoramiento.",
     "renewal_date_field": "Cada póliza registra su vencimiento.",
     "renewals_board_view": "Las renovaciones se abren como tablero por fase.",
-    "advice_documentation_page": "La base de conocimiento contiene una página sobre la documentación del asesoramiento."
+    "advice_documentation_page": "La base de conocimientos contiene una página sobre la documentación del asesoramiento."
   },
   "page": {
     "metaTitle": "CRM de correduría de seguros: nuevo negocio y renovaciones",

@@ -3,7 +3,7 @@ import type { Strings } from "../whatsapp-crm";
 export const es: Strings = {
   company: "Carpintería Abedul",
   website: "https://carpinteriaabedul.example",
-  phones: { mobile: { templates: ["+34 600 000 ###"], start: 110 } },
+  phones: { mobile: { templates: ["+49 30 23125 ###"], start: 110 } },
   selfTitle: "Propietario y carpintero",
   lists: {
     organization: [
@@ -510,18 +510,18 @@ export const es: Strings = {
   },
   countryCode: "es",
   addresses: {
-    copper: ["Calle de Argumosa 14", "28012", "M", 40.4086, -3.6996],
-    marlowe: ["Calle de Fuencarral 78", "28004", "M", 40.4268, -3.7014],
-    ninebean: ["Calle Gran Vía 12", "28220", "M", 40.4734, -3.8723],
-    riverbend: ["Paseo de la Chopera 14", "28045", "M", 40.3938, -3.6955],
-    lantern: ["Calle Madrid 24", "28901", "M", 40.3057, -3.7316],
-    greyline: ["Calle de Velázquez 24", "28001", "M", 40.4246, -3.6868],
-    saltpine: ["Calle de Ponzano 30", "28003", "M", 40.4446, -3.6971],
-    brightwell: ["Calle Marqués de la Valdavia 20", "28100", "M", 40.5381, -3.6411],
-    fieldstone: ["Paseo de la Castellana 95", "28046", "M", 40.4508, -3.6896],
-    linden: ["Calle Mayor 50", "28801", "M", 40.4821, -3.3642],
-    hearth: ["Calle de Bravo Murillo 112", "28020", "M", 40.456, -3.703],
-    oakleaf: ["Calle Real 20", "28701", "M", 40.5452, -3.6259],
+    copper: ["28012", "M", 40.4086, -3.6996],
+    marlowe: ["28004", "M", 40.4268, -3.7014],
+    ninebean: ["28220", "M", 40.4734, -3.8723],
+    riverbend: ["28045", "M", 40.3938, -3.6955],
+    lantern: ["28901", "M", 40.3057, -3.7316],
+    greyline: ["28001", "M", 40.4246, -3.6868],
+    saltpine: ["28003", "M", 40.4446, -3.6971],
+    brightwell: ["28100", "M", 40.5381, -3.6411],
+    fieldstone: ["28046", "M", 40.4508, -3.6896],
+    linden: ["28801", "M", 40.4821, -3.3642],
+    hearth: ["28020", "M", 40.456, -3.703],
+    oakleaf: ["28701", "M", 40.5452, -3.6259],
   },
   files: {
     copperDrawing: {

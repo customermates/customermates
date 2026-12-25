@@ -3,12 +3,7 @@ import type { Strings } from "../startups";
 export const es: Strings = {
   company: "Calibra",
   website: "https://calibra-software.example",
-  phones: {
-    mobile: {
-      templates: ["+34 600 000 ###", "+34 91 000 0###"],
-      start: 300,
-    },
-  },
+  phones: { mobile: { templates: ["+49 30 23125 ###"], start: 300 } },
   selfTitle: "Cofundador y CEO",
   lists: {
     organization: ["Empresa", "Empresas", "Fabricantes a los que vendemos o con los que hablamos."],
@@ -569,18 +564,18 @@ export const es: Strings = {
   },
   countryCode: "es",
   addresses: {
-    precision: ["Avenida de Otaola 16", "20600", "SS", 43.1842, -2.4726],
-    castings: ["Avenida de España 42", "39300", "S", 43.3492, -4.048],
-    plastics: ["Calle San Nicolás 24", "03801", "A", 38.706, -0.474],
-    valves: ["Calle Portales 47", "26001", "LO", 42.4668, -2.4452],
-    packaging: ["Calle Santiago 23", "47001", "VA", 41.6529, -4.726],
-    springs: ["Rambla de Egara 112", "08221", "B", 41.5633, 2.0094],
-    pumps: ["Paseo de la Independencia 22", "50001", "Z", 41.649, -0.887],
-    optics: ["Calle Tetuán 20", "41001", "SE", 37.3911, -5.9937],
-    furniture: ["Calle Corredera 25", "30510", "MU", 38.6127, -1.1156],
-    coatings: ["Calle Estafeta 38", "31001", "NA", 42.8184, -1.6417],
-    gears: ["Calle Urzáiz 52", "36201", "PO", 42.2385, -8.7185],
-    molds: ["Paseo de Pere III 41", "08240", "B", 41.7279, 1.8266],
+    precision: ["20600", "SS", 43.1842, -2.4726],
+    castings: ["39300", "S", 43.3492, -4.048],
+    plastics: ["03801", "A", 38.706, -0.474],
+    valves: ["26001", "LO", 42.4668, -2.4452],
+    packaging: ["47001", "VA", 41.6529, -4.726],
+    springs: ["08221", "B", 41.5633, 2.0094],
+    pumps: ["50001", "Z", 41.649, -0.887],
+    optics: ["41001", "SE", 37.3911, -5.9937],
+    furniture: ["30510", "MU", 38.6127, -1.1156],
+    coatings: ["31001", "NA", 42.8184, -1.6417],
+    gears: ["36201", "PO", 42.2385, -8.7185],
+    molds: ["08240", "B", 41.7279, 1.8266],
   },
   files: {
     questionnaire: {

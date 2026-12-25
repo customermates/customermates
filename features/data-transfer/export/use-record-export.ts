@@ -6,8 +6,12 @@ import type { RecordPresentationResult } from "@/features/records/get-record-pre
 import { useCallback, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { captureApplicationError } from "@/core/errors/report-application-error";
 import { workspaceApiUrl } from "@/core/navigation/workspace-api-url";
+import { failureCode } from "@/core/utils/failure-code";
 import { browserTimeZone } from "@/core/utils/time-zone";
+import { CustomErrorCode } from "@/core/validation/validation.types";
+import { RECORD_EXPORT_LIMIT, RECORD_EXPORT_LINK_LIMIT } from "@/features/data-transfer/record-transfer.schema";
 
 const FILENAME_PATTERN = /filename="([^"]+)"/;
 
@@ -34,7 +38,17 @@ export function useRecordExport(presentation: RecordPresentationResult, format: 
           timeZone: format === "xlsx" ? browserTimeZone() : undefined,
         }),
       });
-      if (!response.ok) throw new Error(`Record export failed (${response.status})`);
+      if (!response.ok) {
+        const code = failureCode(await response.json().catch(() => null));
+        if (code !== CustomErrorCode.recordExportTooLarge) throw new Error(`Record export failed (${response.status})`);
+        toast.error(
+          translationRef.current("DataTransfer.export.tooLarge", {
+            records: RECORD_EXPORT_LIMIT,
+            links: RECORD_EXPORT_LINK_LIMIT,
+          }),
+        );
+        return;
+      }
       const blob = await response.blob();
       const url = URL.createObjectURL(blob);
       try {
@@ -54,7 +68,8 @@ export function useRecordExport(presentation: RecordPresentationResult, format: 
           count: Number(response.headers.get("x-export-row-count") ?? 0),
         }),
       );
-    } catch {
+    } catch (error) {
+      captureApplicationError(error);
       toast.error(translationRef.current("DataTransfer.export.failed"));
     }
   }, [format]);

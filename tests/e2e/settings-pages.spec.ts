@@ -1,12 +1,16 @@
+import type { Locator } from "@playwright/test";
+
 import { randomUUID } from "node:crypto";
 
 import {
   notificationUnsubscribeSecret,
   signNotificationUnsubscribe,
 } from "../../features/notifications/notification-unsubscribe-token";
+import { presetId } from "../../features/records/crm-preset";
 import { openAgentRuntime } from "./agents-page";
 import { appPath, companyPath, companyUrlPattern } from "./app-paths";
-import { collectPageErrors, expect, test } from "./fixtures";
+import { openConfigure, openConfigureTab } from "./configure";
+import { collectPageErrors, desktopOnly, expect, test } from "./fixtures";
 import { cutControls } from "./layout-checks";
 import { secondUser } from "./second-user";
 import { openSidebar } from "./sidebar";
@@ -24,6 +28,70 @@ function unsubscribePath(companyId: string, userId: string, kind: Kind, issuedAt
   const token = signNotificationUnsubscribe(secret, { userId, companyId, kind }, issuedAt);
   return `/api/notifications/unsubscribe?token=${encodeURIComponent(token)}`;
 }
+
+test("lists in the settings and the data model keep their names beside an open and a folded sidebar", async ({
+  page,
+  database,
+  companyId,
+  workspace,
+}) => {
+  desktopOnly("A phone has no sidebar beside the page");
+  test.skip(e2eAppMode() === "demo", "Demo mode signs every visitor in as the shared demo account");
+  test.setTimeout(240000);
+  const errors = collectPageErrors(page);
+  const name = "Export for the regional office in the north";
+  const runnerId = randomUUID();
+  const fieldId = presetId(companyId, "organization.name");
+  await database.query(
+    'INSERT INTO "Apikey" ("id","name","start","key","referenceId","companyId","configId","enabled","rateLimitEnabled","requestCount","createdAt","updatedAt") VALUES ($1,$2,\'cm_8f3\',$3,$4,$5,\'default\',TRUE,FALSE,0,NOW(),NOW())',
+    [randomUUID(), name, randomUUID(), workspace.authUserId, companyId],
+  );
+  await database.query(
+    'INSERT INTO "AgentRunner" (id,"companyId",name,"tokenHash","createdById","updatedAt") VALUES ($1,$2,$3,$4,$5,NOW())',
+    [runnerId, companyId, name, randomUUID(), workspace.userId],
+  );
+  const lists = [
+    {
+      list: "API keys",
+      open: () => page.goto(companyPath(companyId, "/settings/connections?section=keys")),
+      name: page.locator("[data-api-key]").getByText(name, { exact: true }),
+    },
+    {
+      list: "computers",
+      open: async () => {
+        await page.goto(companyPath(companyId, "/settings/agents"));
+        await openAgentRuntime(page, "runner");
+      },
+      name: page.locator(`[data-agent-runner="${runnerId}"]`).getByText(name, { exact: true }),
+    },
+    {
+      list: "fields",
+      open: async () => {
+        await openConfigure(page, presetId(companyId, "organization"));
+        await openConfigureTab(page, "Fields");
+      },
+      name: page.locator(`[data-configure-field="${fieldId}"] button .font-medium`),
+    },
+  ];
+  const sidebar = page.locator('[data-slot="sidebar"][data-state]').first();
+
+  for (const state of ["expanded", "collapsed"]) {
+    for (const { list, open, name: shownName } of lists) {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await open();
+      await expect(shownName).toBeVisible();
+      if ((await sidebar.getAttribute("data-state")) !== state) await page.keyboard.press("ControlOrMeta+Backslash");
+      await expect(sidebar).toHaveAttribute("data-state", state);
+      for (const width of [640, 768, 800, 900, 1024]) {
+        await page.setViewportSize({ width, height: 900 });
+        const readable = () =>
+          shownName.evaluate((element) => element.scrollWidth <= element.clientWidth || element.clientWidth >= 120);
+        await expect.soft.poll(readable, { message: `${list}, ${width} px, sidebar ${state}` }).toBe(true);
+      }
+    }
+  }
+  expect(errors).toEqual([]);
+});
 
 test("Agents and Incoming webhooks open as their own settings pages from the area nav", async ({ page, companyId }) => {
   const errors = collectPageErrors(page);
@@ -129,7 +197,7 @@ test("a turn-off link from a notification email asks first, then switches that k
       const result = await anonymous.get(`${target.pathname}${target.search}`, { maxRedirects: 0 });
       expect(result.status()).toBe(200);
       const resultText = await result.text();
-      expect(resultText).toContain("These emails are turned off");
+      expect(resultText).toContain("These emails are switched off");
       expect(resultText).toContain("•••@");
       expect(resultText).not.toContain(CONFIRMATION_FORM);
 
@@ -181,13 +249,13 @@ test("a turn-off link from a notification email asks first, then switches that k
       workspace.userId,
     ]);
     await page.goto(unsubscribePath(workspace.companyId, workspace.userId, "ruleAlert"));
-    await expect(page.getByRole("heading", { name: "Turn off these emails?" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Switch off these emails?" })).toBeVisible();
     await expect(page.getByText(/•••@\S+ will no longer get emails for “Automation alerts” from /)).toBeVisible();
     expect(await modeOf("ruleAlert")).toBeUndefined();
-    await page.getByRole("button", { name: "Turn off emails" }).click();
+    await page.getByRole("button", { name: "Switch off emails" }).click();
     await page.waitForLoadState("networkidle");
     await expect(page).toHaveURL(companyUrlPattern(workspace.companyId, "/settings/profile$"));
-    await expect(page.getByText("Emails for “Automation alerts” are turned off.")).toBeVisible();
+    await expect(page.getByText("Emails for “Automation alerts” are switched off.")).toBeVisible();
     await expect(
       page.locator('[data-notification-kind="ruleAlert"] [role="tab"][data-state="active"]'),
     ).toHaveText("No email");
@@ -284,6 +352,32 @@ test("a choice for notification emails and the pause keep the focus while they a
   await expectSaved("digest");
   await expect(choice("Daily digest")).toHaveAttribute("data-state", "active");
   expect(errors).toEqual([]);
+});
+
+test("the names in the list of workspaces and the row for a new one start at the same line", async ({
+  page,
+  workspace,
+}) => {
+  await page.goto(appPath(workspace.slug, "/settings/workspaces"));
+  const current = page.locator(`li[data-workspace-id="${workspace.companyId}"]`);
+  const left = async (name: Locator) => (await name.boundingBox())?.x;
+  const name = current.getByText("Browser workspace", { exact: true });
+  await expect(name).toBeVisible();
+  expect(await left(page.locator("#settings-workspaces-create").getByText("New workspace", { exact: true }))).toBe(
+    await left(name),
+  );
+});
+
+test("first and last name stay in one line when one of them shows an error", async ({ page, companyId }) => {
+  await page.setViewportSize({ width: 1024, height: 844 });
+  await page.goto(companyPath(companyId, "/settings/profile"));
+  const first = page.locator("#settings-profile-first-name");
+  await expectHydrated(first);
+  await first.fill("");
+  await first.press("Enter");
+  await expect(first).toHaveAttribute("aria-invalid", "true");
+  const top = async (field: Locator) => (await field.boundingBox())?.y;
+  expect(await top(page.locator("#settings-profile-last-name"))).toBe(await top(first));
 });
 
 test("a member without API access is offered Agents but none of the pages that need API access", async ({

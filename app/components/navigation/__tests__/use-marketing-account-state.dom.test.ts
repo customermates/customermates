@@ -37,6 +37,13 @@ async function render(props: { known?: MarketingAccount; enabled?: boolean; path
   return latest as Snapshot;
 }
 
+async function comeBack() {
+  await act(async () => {
+    document.dispatchEvent(new Event("visibilitychange"));
+    await Promise.resolve();
+  });
+}
+
 function clearCookies() {
   for (const entry of document.cookie.split(";")) {
     const name = entry.split("=")[0]?.trim();
@@ -115,6 +122,51 @@ describe("useMarketingAccountState", () => {
 
     expect((await render({ pathname: "/" })).accountState).toBe("unauthenticated");
     expect(mocks.readAccountState).toHaveBeenCalledOnce();
+  });
+
+  it("shows the signed-out navbar to somebody who signed out in another tab and comes back", async () => {
+    document.cookie = `${SESSION_HINT_COOKIE_NAME}=1; Path=/`;
+    mocks.readAccountState.mockResolvedValue({ state: "allowed", profile: PROFILE });
+    expect((await render()).accountState).toBe("allowed");
+
+    document.cookie = `${SESSION_HINT_COOKIE_NAME}=; Path=/; Max-Age=0`;
+    await comeBack();
+
+    expect(latest?.accountState).toBe("unauthenticated");
+    expect(latest?.profile).toBeNull();
+    expect(mocks.readAccountState).toHaveBeenCalledOnce();
+  });
+
+  it("shows the account to somebody who signed in in another tab and comes back", async () => {
+    expect((await render()).accountState).toBe("unauthenticated");
+
+    document.cookie = `${SESSION_HINT_COOKIE_NAME}=1; Path=/`;
+    mocks.readAccountState.mockResolvedValue({ state: "allowed", profile: PROFILE });
+    await comeBack();
+
+    expect(latest?.accountState).toBe("allowed");
+    expect(latest?.profile).toStrictEqual(PROFILE);
+  });
+
+  it("asks the server no second time when nobody signed in or out meanwhile", async () => {
+    document.cookie = `${SESSION_HINT_COOKIE_NAME}=1; Path=/`;
+    mocks.readAccountState.mockResolvedValue({ state: "allowed", profile: PROFILE });
+    await render();
+
+    await comeBack();
+    await comeBack();
+
+    expect(mocks.readAccountState).toHaveBeenCalledOnce();
+  });
+
+  it("asks nothing on the way back where the page brought the account or shows none", async () => {
+    await render({ known: { state: "pending", profile: PROFILE } });
+    document.cookie = `${SESSION_HINT_COOKIE_NAME}=1; Path=/`;
+    await comeBack();
+    await render({ enabled: false });
+    await comeBack();
+
+    expect(mocks.readAccountState).not.toHaveBeenCalled();
   });
 
   it("reports a failed lookup and keeps the signed-out navbar", async () => {

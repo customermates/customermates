@@ -7,6 +7,7 @@ import { Checkbox as CheckboxPrimitive, RadioGroup as RadioGroupPrimitive } from
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
+import { useSavingLock } from "@/components/forms/use-saving-lock";
 import { Button } from "@/components/ui/button";
 import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Input } from "@/components/ui/input";
@@ -115,12 +116,13 @@ export function SetupCustomEntry({ disabled, maxLength = SETUP_CUSTOM_TEXT_MAX, 
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const input = useRef<HTMLInputElement>(null);
+  const savingLock = useSavingLock(Boolean(disabled));
   useEffect(() => {
     if (open) input.current?.focus();
   }, [open]);
   const submit = () => {
     const value = draft.trim();
-    if (!value) return;
+    if (!value || disabled) return;
     onAdd(value);
     setDraft("");
   };
@@ -139,9 +141,9 @@ export function SetupCustomEntry({ disabled, maxLength = SETUP_CUSTOM_TEXT_MAX, 
     <div className="flex w-full items-center gap-2 sm:w-auto">
       <Input
         ref={input}
+        {...savingLock}
         aria-label={t("WorkspaceSetup.actions.addOwn")}
         className="sm:w-56"
-        disabled={disabled}
         maxLength={maxLength}
         placeholder={t("WorkspaceSetup.interview.customPlaceholder")}
         value={draft}

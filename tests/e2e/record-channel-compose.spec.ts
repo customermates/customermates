@@ -461,6 +461,10 @@ test("opens a list-qualified inbox and preserves, saves, edits and sends channel
     recipients[0],
   ]);
   await conversation.getByRole("button", { name: "Discard", exact: true }).click();
+  await page
+    .getByRole("alertdialog", { name: "Discard this draft?", exact: true })
+    .getByRole("button", { name: "Discard draft", exact: true })
+    .click();
   await expect.poll(async () => (await readDrafts()).length).toBe(0);
   await expect(conversation.getByRole("button", { name: "Edit", exact: true })).not.toBeVisible();
   await navigateType(typeId);
@@ -609,6 +613,10 @@ test("opens a list-qualified inbox and preserves, saves, edits and sends channel
   await page
     .getByRole("region", { name: "Conversation", exact: true })
     .getByRole("button", { name: "Discard", exact: true })
+    .click();
+  await page
+    .getByRole("alertdialog", { name: "Discard this draft?", exact: true })
+    .getByRole("button", { name: "Discard draft", exact: true })
     .click();
   await expect.poll(async () => (await readDrafts()).length).toBe(0);
   expect((await sentMessages()).length).toBe(1);

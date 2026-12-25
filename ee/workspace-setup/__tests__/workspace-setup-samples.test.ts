@@ -73,6 +73,17 @@ describe("sample record tables", () => {
       "EUR",
     );
     expect(organizations.titles).toEqual(["Alpha GmbH", "Beta AG"]);
+    expect(organizations.mapping.timeZone).toBe("UTC");
+    expect(
+      generatedSampleList(
+        organization,
+        [{ [organization.titleColumns[0]]: "Alpha GmbH" }],
+        new Map(),
+        "EUR",
+        undefined,
+        "America/Los_Angeles",
+      ).mapping.timeZone,
+    ).toBe("America/Los_Angeles");
     const link = deal.links[0].column;
     const deals = generatedSampleList(
       deal,

@@ -6,7 +6,7 @@ import { ChartColor, DisplayType, type WidgetDto } from "@/features/widget/widge
 import { WidgetKind } from "@/generated/prisma";
 import { randomUUID } from "node:crypto";
 import { runInAction } from "mobx";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { isRecordWidgetForm } from "../record-widget-form";
 import { WidgetModalStore } from "../widget-modal.store";
 
@@ -234,6 +234,91 @@ describe("generic widget modal", () => {
     expect(store.form).toMatchObject({ name: "Value", isTemplate: false });
     expect(store.form.id).toBeUndefined();
     expect(store.form.expectedVersion).toBeUndefined();
+  });
+  describe("time zone of the filters", () => {
+    beforeEach(() => vi.stubEnv("TZ", "Asia/Tokyo"));
+    afterEach(() => vi.unstubAllEnvs());
+
+    it.each([
+      [WidgetKind.chart, "measure"],
+      [WidgetKind.calendar, "calendarQuery"],
+      [WidgetKind.map, "mapQuery"],
+    ] as const)("starts a new %s in the zone of its maker and keeps it when the list changes", (kind, query) => {
+      const { store } = setup();
+      store.add();
+      store.startFromKind(kind);
+      expect(store.form).toMatchObject({ [query]: { source: { timeZone: "Asia/Tokyo" } } });
+      store.onChange(`${query}.source.typeId`, discovery.types[1].id);
+      expect(store.form).toMatchObject({
+        [query]: { source: { typeId: discovery.types[1].id, timeZone: "Asia/Tokyo" } },
+      });
+    });
+
+    it("gives a saved chart without a zone the reader's and does not count that as an edit", async () => {
+      const { store } = setup(),
+        old = chart();
+      mocks.getWidgetByIdAction.mockResolvedValueOnce({ ok: true, data: old });
+      await store.loadById(old.id);
+      expect(store.form).toMatchObject({ measure: { source: { timeZone: "Asia/Tokyo" } } });
+      expect(store.hasUnsavedChanges).toBe(false);
+    });
+
+    it.each(["loadById", "loadTemplate"] as const)(
+      "gives the filters and the intervals of a chart without a zone the same one: %s",
+      async (load) => {
+        const { store } = setup(),
+          old = chart();
+        old.measure.groupBy = { path: [], fieldId: "system:createdAt", dateInterval: "month" };
+        start(store);
+        mocks.getWidgetByIdAction.mockResolvedValueOnce({
+          ok: true,
+          data: { ...old, isTemplate: load === "loadTemplate" },
+        });
+        await store[load](old.id);
+        expect(store.form).toMatchObject({
+          name: old.name,
+          measure: { source: { timeZone: "Asia/Tokyo" }, groupBy: { timeZone: "Asia/Tokyo" } },
+        });
+      },
+    );
+
+    it("keeps one zone in a calendar when somebody elsewhere changes its list", () => {
+      const { store } = setup();
+      store.add();
+      store.startFromKind(WidgetKind.calendar);
+      store.onChange("calendarQuery.timeZone", "Europe/Berlin");
+      store.onChange("calendarQuery.source.typeId", discovery.types[1].id);
+      expect(store.form).toMatchObject({
+        calendarQuery: {
+          timeZone: "Europe/Berlin",
+          source: { typeId: discovery.types[1].id, timeZone: "Europe/Berlin" },
+        },
+      });
+    });
+
+    it("keeps the zone of a saved chart, but not in a copy of a template", async () => {
+      const { store } = setup(),
+        old = chart();
+      old.measure.source.timeZone = "Europe/Berlin";
+      old.measure.groupBy = {
+        path: [],
+        fieldId: "system:createdAt",
+        dateInterval: "month",
+        timeZone: "Europe/Berlin",
+      };
+      mocks.getWidgetByIdAction.mockResolvedValueOnce({ ok: true, data: old });
+      await store.loadById(old.id);
+      expect(store.form).toMatchObject({
+        measure: { source: { timeZone: "Europe/Berlin" }, groupBy: { timeZone: "Europe/Berlin" } },
+      });
+
+      start(store);
+      mocks.getWidgetByIdAction.mockResolvedValueOnce({ ok: true, data: { ...old, isTemplate: true } });
+      await store.loadTemplate(old.id);
+      expect(store.form).toMatchObject({
+        measure: { source: { timeZone: "Asia/Tokyo" }, groupBy: { timeZone: "Asia/Tokyo" } },
+      });
+    });
   });
   it("retains a requested editor section while hydrating", async () => {
     const { store } = setup(),

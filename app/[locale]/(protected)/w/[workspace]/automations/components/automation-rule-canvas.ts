@@ -20,7 +20,11 @@ export type RuleCanvasView = {
   replay: RuleRunReplay | null;
 };
 
-export function ruleCanvasView(store: AutomationBuilderStore, t: Translate): RuleCanvasView | null {
+export function ruleCanvasView(
+  store: AutomationBuilderStore,
+  t: Translate,
+  formatTime: (date: Date) => string,
+): RuleCanvasView | null {
   const { form, model, context } = store;
   if (!model || !context) return null;
   const readOnly = store.isReadOnly;
@@ -32,6 +36,7 @@ export function ruleCanvasView(store: AutomationBuilderStore, t: Translate): Rul
     canAddEffect: store.canAddEffect,
     invalid: (card) => store.isFlagged(card) || store.unavailableAt(card) !== undefined,
     marks: replay?.marks ?? null,
+    formatTime,
     t,
   });
   const { disabled, restricted } = paletteAvailability({

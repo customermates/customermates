@@ -76,17 +76,12 @@ describe("the steps", () => {
   });
 
   it("drops the setup once the owner starts empty", () => {
-    expect(wizardSteps(CLOUD_TEAM, "empty")).toEqual(["profile", "invite", "channel", "finish"]);
-    expect(wizardSteps(CLOUD_SOLO, "empty")).toEqual(["profile", "channel", "finish"]);
-  });
-
-  it("writes a playbook for the follow-up job", () => {
-    expect(wizardSteps(CLOUD_TEAM, "followup")).toEqual(["profile", "playbook"]);
+    expect(wizardSteps(CLOUD_TEAM, true)).toEqual(["profile", "invite", "channel", "finish"]);
+    expect(wizardSteps(CLOUD_SOLO, true)).toEqual(["profile", "channel", "finish"]);
   });
 
   it("finishes right after the profile on self-hosted and for invited members", () => {
     expect(wizardSteps(SELF_HOSTED)).toEqual(["profile", "finish"]);
-    expect(wizardSteps(SELF_HOSTED, "followup")).toEqual(["profile", "finish"]);
     expect(wizardSteps(INVITED)).toEqual(["profile", "finish"]);
   });
 
@@ -110,7 +105,7 @@ describe("going back", () => {
   });
 
   it("goes back between the invitations and the inbox after starting empty", () => {
-    const empty = wizardSteps(CLOUD_TEAM, "empty");
+    const empty = wizardSteps(CLOUD_TEAM, true);
     expect(wizardBackFloor(empty, "channel")).toBe(1);
     expect(wizardBackFloor(empty, "invite")).toBe(1);
   });
@@ -126,12 +121,6 @@ describe("resuming", () => {
   it("opens the setup while it is not done", () => {
     const resume = resolveWizardResume(owner);
     expect(resume.steps[resume.resumeStepIndex]).toBe("setup");
-    expect(resume.flow).toBe("workspace");
-  });
-
-  it("opens the playbook for the follow-up job", () => {
-    const resume = resolveWizardResume({ ...owner, job: "followup" });
-    expect(resume.steps[resume.resumeStepIndex]).toBe("playbook");
   });
 
   it("continues with the saved step after the setup", () => {

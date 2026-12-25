@@ -72,7 +72,8 @@ export abstract class PublicFormRepo {
   abstract updateForm(id: string, patch: PublicFormPatch): Promise<StoredPublicForm>;
   abstract countSubmissionsSince(since: Date): Promise<number>;
   abstract countFormSubmissionsSince(formId: string, since: Date, ipHash?: string): Promise<number>;
-  abstract recordSubmission(submission: NewPublicFormSubmission): Promise<{ id: string }>;
+  abstract hasSubmission(formId: string, id: string): Promise<boolean>;
+  abstract recordSubmission(submission: NewPublicFormSubmission): Promise<boolean>;
   abstract recordFailedSubmission(submission: FailedPublicFormSubmission): Promise<void>;
   abstract failedSubmissionsSince(formId: string, since: Date): Promise<PublicFormFailures>;
   abstract duplicateSubmissionsSince(formId: string, since: Date, limit: number): Promise<PublicFormDuplicates>;

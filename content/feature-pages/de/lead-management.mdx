@@ -116,7 +116,7 @@ Damit andere Systeme Leads mitverfolgen, sobald sich etwas ändert, senden Webho
 
 In Customermates Cloud arbeitet Mate, der gehostete Assistent, auf Zuruf mit Ihren Leads und verbraucht dabei gehostete KI-Credits: „Alle Leads mit Quelle LinkedIn und Vertriebsphase Kontaktiert anzeigen, die seit mehr als zwei Wochen nicht aktualisiert wurden, und für jeden im zugehörigen Gespräch eine kurze Nachfass-Nachricht entwerfen. Nichts versenden.“
 
-Eine [Routine](/docs/app-routines) führt eine gespeicherte Anweisung selbstständig aus. Wählen Sie als Auslöser **Wenn sich etwas ändert** mit dem Ereignis **Datensatz erstellt** für Kontakte und hinterlegen Sie zum Beispiel diese Anweisung:
+Eine [Routine](/docs/app-routines) führt eine gespeicherte Anweisung selbstständig aus. Wählen Sie als Auslöser **Wenn sich etwas ändert** mit dem Ereignis **Datensatz angelegt** für Kontakte und hinterlegen Sie zum Beispiel diese Anweisung:
 
 ```text
 Ein neuer Lead wurde angelegt. Den Kontakt und ein verknüpftes Gespräch lesen. Ist Quelle leer und zeigt das Gespräch, woher der Lead kommt, Quelle setzen. Ist Eignung leer, Unklar setzen. Im Gespräch eine Antwort entwerfen, aber nicht senden. Zugewiesen nicht ändern.

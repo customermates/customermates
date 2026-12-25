@@ -14,6 +14,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { cn } from "@/core/utils/cn";
 import { RECORD_LINK_FRAME_CLASS } from "@/app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-relationship-editor";
 import { SelectionOptionsSkeleton } from "@/components/forms/selection-loading";
+import { useSavingLock } from "@/components/forms/use-saving-lock";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { recordSearchKey } from "@/features/records/record-search.schema";
@@ -29,6 +30,7 @@ export const ThreadRecords = observer(({ threadId }: { threadId: string }) => {
   const list = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const focusAfterRemoval = useFocusAfterRemoval();
+  const savingLock = useSavingLock(store.pending);
   useEffect(() => {
     store.bind(threadId);
     return store.dispose;
@@ -161,7 +163,8 @@ export const ThreadRecords = observer(({ threadId }: { threadId: string }) => {
           <Command shouldFilter={false}>
             <CommandInput
               autoFocus
-              disabled={store.pending}
+              aria-label={t("Inbox.participants.linkRecord")}
+              {...savingLock}
               placeholder={t("Common.table.search")}
               value={store.query}
               onValueChange={store.setQuery}

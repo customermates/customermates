@@ -4,12 +4,7 @@ import type { Strings } from "../sales-pipeline";
 export const es: Strings = {
   company: "Ebroaire Sistemas de Aire Comprimido",
   website: "https://ebroaire.example",
-  phones: {
-    office: {
-      templates: ["+34 91 000 0###"],
-      start: 20,
-    },
-  },
+  phones: { office: { templates: ["+49 30 23125 5##"], start: 0 } },
   selfTitle: "Director comercial",
   money: (amount: number) => `${groupDigits(amount, ".", ",")} €`,
   lists: {
@@ -110,7 +105,6 @@ export const es: Strings = {
   },
   addresses: {
     halden: address({
-      street: "Calle Cogullada 28",
       postalCode: "50014",
       city: "Zaragoza",
       region: "Z",
@@ -119,7 +113,6 @@ export const es: Strings = {
       lon: -0.8621,
     }),
     corwin: address({
-      street: "Calle Tajonar 18",
       postalCode: "31012",
       city: "Pamplona",
       region: "NA",
@@ -128,7 +121,6 @@ export const es: Strings = {
       lon: -1.6681,
     }),
     ashby: address({
-      street: "Calle Cantabria 52",
       postalCode: "26007",
       city: "Logroño",
       region: "LO",
@@ -137,7 +129,6 @@ export const es: Strings = {
       lon: -2.4652,
     }),
     lakemont: address({
-      street: "Calle Los Herrán 40",
       postalCode: "01015",
       city: "Vitoria-Gasteiz",
       region: "VI",
@@ -146,7 +137,6 @@ export const es: Strings = {
       lon: -2.7031,
     }),
     pemberton: address({
-      street: "Avenida de Monzón 24",
       postalCode: "22006",
       city: "Huesca",
       region: "HU",
@@ -155,7 +145,6 @@ export const es: Strings = {
       lon: -0.3959,
     }),
     redfern: address({
-      street: "Avenida de Zaragoza 45",
       postalCode: "31500",
       city: "Tudela",
       region: "NA",
@@ -164,7 +153,6 @@ export const es: Strings = {
       lon: -1.6075,
     }),
     stoneleigh: address({
-      street: "Avenida de Santa Isabel 68",
       postalCode: "50016",
       city: "Zaragoza",
       region: "Z",
@@ -173,7 +161,6 @@ export const es: Strings = {
       lon: -0.8194,
     }),
     whitcombe: address({
-      street: "Calle Anguiano 12",
       postalCode: "09200",
       city: "Miranda de Ebro",
       region: "BU",
@@ -182,7 +169,6 @@ export const es: Strings = {
       lon: -2.9371,
     }),
     marlow: address({
-      street: "Avenida de Valladolid 60",
       postalCode: "42004",
       city: "Soria",
       region: "SO",
@@ -191,7 +177,6 @@ export const es: Strings = {
       lon: -2.4724,
     }),
     castleford: address({
-      street: "Calle Condado de Treviño 24",
       postalCode: "09001",
       city: "Burgos",
       region: "BU",
@@ -200,7 +185,6 @@ export const es: Strings = {
       lon: -3.7188,
     }),
     eastbrook: address({
-      street: "Calle Topacio 14",
       postalCode: "47012",
       city: "Valladolid",
       region: "VA",
@@ -209,7 +193,6 @@ export const es: Strings = {
       lon: -4.7064,
     }),
     fairhaven: address({
-      street: "Avenida de Navarra 34",
       postalCode: "50500",
       city: "Tarazona",
       region: "Z",
@@ -218,7 +201,6 @@ export const es: Strings = {
       lon: -1.7272,
     }),
     northgate: address({
-      street: "Avenida de San Juan el Real 38",
       postalCode: "50300",
       city: "Calatayud",
       region: "Z",
@@ -227,7 +209,6 @@ export const es: Strings = {
       lon: -1.6397,
     }),
     brookfield: address({
-      street: "Avenida del Segre 20",
       postalCode: "25191",
       city: "Lleida",
       region: "L",

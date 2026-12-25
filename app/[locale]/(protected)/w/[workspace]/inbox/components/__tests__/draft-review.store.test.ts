@@ -124,6 +124,41 @@ describe("draft review queue", () => {
     expect(root.messagingThreadsStore.refreshInBackground).toHaveBeenCalled();
   });
 
+  it("leaves it to the last page of the review to say that the last draft is sent", async () => {
+    const { store } = await opened([entry("last")]);
+    actions.sendEmailAction.mockResolvedValue(sent);
+
+    await store.send();
+
+    expect(store).toMatchObject({ current: null, sentCount: 1 });
+    expect(toast.success).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["was sent earlier", { ...sent.data, repeated: true }, "Inbox.compose.draftSentEarlier"],
+    ["has no copy yet", { ...sent.data, messageId: null }, "Inbox.compose.messageSentPendingSync"],
+  ])("still says that the last draft %s", async (_label, data, notice) => {
+    const { store } = await opened([entry("last")]);
+    actions.sendEmailAction.mockResolvedValue({ ok: true, data });
+
+    await store.send();
+
+    expect(toast.success).toHaveBeenCalledExactlyOnceWith(notice, { duration: 4000 });
+  });
+
+  it("says that the last draft is sent when the review was closed meanwhile", async () => {
+    const { store } = await opened([entry("last")]);
+    let release: (value: typeof sent) => void = () => undefined;
+    actions.sendEmailAction.mockReturnValue(new Promise<typeof sent>((resolve) => (release = resolve)));
+
+    const running = store.send();
+    store.close();
+    release(sent);
+    await running;
+
+    expect(toast.success).toHaveBeenCalledExactlyOnceWith("Inbox.compose.messageSent", { duration: 4000 });
+  });
+
   it("sends a draft for a new conversation from its account and a new chat to the saved recipient", async () => {
     const { store } = await opened([
       entry("mail", { newConversation: true }),
@@ -265,7 +300,7 @@ describe("draft review queue", () => {
     const { store } = await opened([entry("first"), entry("second")]);
     actions.discardDraftAction.mockResolvedValue({ ok: true, data: { threadId: "thread-first" } });
 
-    await store.discard();
+    await store.discard(entry("first"));
 
     expect(actions.discardDraftAction).toHaveBeenCalledWith({ messageId: "first", draftRevision: REVISION });
     expect(store.current?.draft.id).toBe("second");

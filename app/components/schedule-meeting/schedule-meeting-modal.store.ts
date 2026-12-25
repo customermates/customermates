@@ -276,7 +276,6 @@ export class ScheduleMeetingModalStore extends BaseModalStore<ScheduleMeetingFor
         this.form = {
           ...this.form,
           calendarId: options.calendars[0]?.id ?? "",
-          attendees: options.attendees.map((attendee) => attendee.email),
           followUpTypeId: followUp?.typeId ?? "",
           followUpDateFieldId: followUp?.dateFields[0]?.id ?? "",
         };
@@ -331,6 +330,14 @@ export class ScheduleMeetingModalStore extends BaseModalStore<ScheduleMeetingFor
 
   pickSlot = (slot: MeetingSlot) => {
     this.onChange("time", this.slotTime(slot));
+  };
+
+  toggleAttendee = (email: string) => {
+    const { attendees } = this.form;
+    this.onChange(
+      "attendees",
+      attendees.includes(email) ? attendees.filter((attendee) => attendee !== email) : [...attendees, email],
+    );
   };
 
   setFollowUpList = (typeId: string) => {

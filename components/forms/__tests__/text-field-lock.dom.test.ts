@@ -20,6 +20,7 @@ vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("../form-context", () => ({ useAppForm: () => form.current }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({ intlStore: intlStore.current }) }));
 
+import { FormAccentColor } from "../form-accent-color";
 import { FormDecimalInput } from "../form-decimal-input";
 import { FormInput } from "../form-input";
 import { FormInputChips } from "../form-input-chips";
@@ -148,6 +149,23 @@ describe("text fields while their form is saved", () => {
     lock(false);
 
     expect(field().disabled).toBe(false);
+  });
+
+  it("keep the cursor in the code of a colour, and the picker beside it takes nothing", () => {
+    render(FormAccentColor, "#112233", { editable: true, idPrefix: "field" });
+    act(() => field().focus());
+    lock(true);
+
+    expect(field().disabled).toBe(false);
+    expect(field().readOnly).toBe(true);
+    expect(host.querySelector<HTMLInputElement>("#field-picker")?.disabled).toBe(true);
+    expect(document.activeElement).toBe(field());
+
+    lock(false);
+    expect(field().readOnly).toBe(false);
+
+    render(FormAccentColor, "#112233", { editable: false, idPrefix: "field" });
+    expect(field().readOnly).toBe(true);
   });
 
   it.each(FIELDS)("stay locked in %s when the field itself is locked", (_name, component, value) => {

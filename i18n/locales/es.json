@@ -892,7 +892,7 @@
       "failed": "Fallida",
       "queued": "En cola",
       "running": "En curso",
-      "succeeded": "Completada",
+      "succeeded": "Correcta",
       "timedOut": "Tiempo agotado"
     },
     "title": "Últimas ejecuciones de agentes",
@@ -1111,11 +1111,11 @@
       "event": "Evento",
       "field": "Campo",
       "fixConditions": "Completa cada condición o elimínala.",
-      "fixEffect": "Completa esta acción.",
+      "fixEffect": "Completa este paso.",
       "fixTrigger": "Completa el disparador: elige un campo y un valor válido.",
       "incomplete": "Esta automatización aún no está completa.",
       "keptCondition": "Esta condición se definió fuera del editor. No se puede editar aquí y se mantiene como está.",
-      "keptEffect": "Esta acción ({kind}) se definió fuera del editor. No se puede editar aquí y se mantiene como está.",
+      "keptEffect": "Este paso ({kind}) se definió fuera del editor. No se puede editar aquí y se mantiene como está.",
       "keptTrigger": "Este disparador se definió fuera del editor. No se puede editar aquí y se mantiene como está.",
       "keptTriggerReplace": "Elegir otro disparador",
       "linkTo": "Vincular al registro que la disparó como",
@@ -1158,10 +1158,12 @@
       "webhookNotSubscribed": "El webhook no ha seleccionado el evento de las automatizaciones."
     },
     "disabledReason": {
+      "adminPaused": "Desactivada por un administrador. Solo su propietario puede activarla de nuevo.",
       "disabledByUser": "Desactivada.",
       "ownerInactive": "Desactivada porque su propietario ya no es un miembro activo.",
       "ownerMissing": "Desactivada porque no tiene propietario.",
-      "planPaused": "Desactivada porque el plan permite menos automatizaciones activas. Se activa de nuevo cuando el plan lo permite."
+      "planPaused": "Desactivada porque el plan no la permite. Se activa de nuevo cuando el plan lo permite.",
+      "repeatedFailures": "Desactivada porque sus últimas ejecuciones han fallado todas. Revisa sus ejecuciones, corrige la causa y actívala de nuevo."
     },
     "effect": {
       "agent": "Pedírselo a un agente",
@@ -1180,7 +1182,6 @@
       "title": "Ejecuciones de «{name}»"
     },
     "lastRun": "Última ejecución {time}",
-    "neverRun": "Aún no se ha ejecutado",
     "new": "Nueva automatización",
     "notificationKind": {
       "dueToday": "Vence hoy",
@@ -1217,7 +1218,7 @@
     },
     "remindBefore": "Recordarme {field}",
     "status": {
-      "applied": "Completada",
+      "applied": "Correcta",
       "failed": "Fallida",
       "queued": "En cola",
       "running": "En curso",
@@ -1298,10 +1299,9 @@
       "when": "Cuando"
     },
     "canvas": {
-      "addHere": "Añadir un paso aquí",
+      "addAfter": "Añadir un paso después de «{step}»",
       "addStep": "Añadir paso",
       "agentPlaceholder": "Escribe qué debe hacer el agente",
-      "agentStep": "Pedir al agente",
       "chooseEvents": "Elige los eventos que la inician",
       "closeStep": "Cerrar paso",
       "copyName": "{name} (copia)",
@@ -1385,6 +1385,13 @@
         "title": "Establecer un campo"
       },
       "title": "Añadir un paso"
+    },
+    "pausedReason": {
+      "adminPaused": "Pausada por un administrador",
+      "ownerInactive": "Propietario ya no activo",
+      "ownerMissing": "Sin propietario",
+      "planPaused": "El plan no la permite",
+      "repeatedFailures": "Últimas ejecuciones fallidas"
     },
     "preview": {
       "alreadyFired": "{count, plural, one {# registro ya se ha procesado} other {# registros ya se han procesado}}",
@@ -1860,6 +1867,7 @@
       "hidePassword": "Ocultar contraseña",
       "selectOption": "Selecciona una opción",
       "showPassword": "Mostrar contraseña",
+      "suggestions": "Sugerencias",
       "switchToBoardViewDisabled": "Esta lista no tiene ningún campo por el que agrupar",
       "switchToCalendarViewDisabled": "Esta lista no tiene ningún campo de fecha para un calendario",
       "themeSwitcher": "Selector de tema",
@@ -2163,7 +2171,7 @@
       "routineAdminRequired": "Solo un administrador puede pausar o eliminar automatizaciones programadas.",
       "routineAiWorkPaused": "Customermates ha pausado el trabajo de IA. Los administradores del espacio de trabajo no pueden reanudarlo. Inténtalo de nuevo cuando Customermates lo reactive.",
       "routineDeleteHasRunningRun": "Espera a que termine la ejecución activa antes de eliminar esta automatización.",
-      "routineEditNotOwner": "Solo el propietario puede cambiar la configuración o activación de esta automatización.",
+      "routineEditNotOwner": "Solo el propietario de una automatización puede modificarla o activarla.",
       "routineLimitReached": "Tu plan incluye {limit} automatizaciones programadas por usuario. Cambia de plan para obtener un límite mayor.",
       "routineNotFound": "ID de automatización no encontrado o no accesible.",
       "routineOwnerIneligible": "El propietario de la automatización debe ser un miembro activo de este espacio de trabajo.",
@@ -2171,7 +2179,7 @@
       "routineRunNotOwner": "Solo el propietario de esta automatización puede ejecutarla, porque consume sus créditos de IA.",
       "routineRunNowRequiresSchedule": "Solo las automatizaciones programadas se pueden probar manualmente.",
       "routineScheduleInvalid": "Esa programación no es una expresión cron válida.",
-      "routineScheduleRequired": "Elige una programación o una fecha única para esta automatización.",
+      "routineScheduleRequired": "Elige una programación para esta automatización.",
       "routineScheduleTooFrequent": "Esta programación se ejecuta con demasiada frecuencia. Las automatizaciones programadas pueden ejecutarse como máximo cada 15 minutos.",
       "routinesCloudOnly": "Las automatizaciones programadas solo están disponibles en Customermates Cloud. En una instancia autoalojada, usa las demás automatizaciones o conecta un cliente de IA a través del servidor MCP.",
       "routinesRequireCloud": "Las automatizaciones programadas se ejecutan en Customermates Cloud. Una instancia autoalojada no puede ejecutarlas.",
@@ -2494,7 +2502,7 @@
         "routines": "Nombre",
         "trash": "Nombre",
         "webhookDeliveries": "URL o evento",
-        "webhooks": "URL"
+        "webhooks": "URL o descripción"
       },
       "selectionLimit": "Puedes seleccionar hasta {count} valores.",
       "selectOperator": "Selecciona una condición…",
@@ -2628,6 +2636,7 @@
     "sidebar": {
       "description": "Muestra la barra lateral móvil.",
       "resize": "Redimensiona la barra lateral. Arrastra o usa las flechas; haz doble clic o pulsa Intro para restablecer.",
+      "skip": "Saltar al contenido",
       "title": "Barra lateral",
       "toggle": "Mostrar u ocultar la barra lateral"
     },
@@ -2653,7 +2662,7 @@
         "displayName": "Nombre para mostrar",
         "email": "Correo electrónico",
         "emailAddress": "Dirección de correo",
-        "enabled": "Activado",
+        "enabled": "Activa",
         "entity": "Registro",
         "event": "Evento",
         "events": "Eventos",
@@ -2706,7 +2715,9 @@
       "paginationRange": "{from}-{to} de {total}",
       "previousPage": "Página anterior",
       "rowsPerPage": "Filas por página",
-      "search": "Buscar…"
+      "search": "Buscar…",
+      "sortedAscending": "Ordenado por {column}, ascendente",
+      "sortedDescending": "Ordenado por {column}, descendente"
     },
     "themes": {
       "dark": "Oscuro",
@@ -2888,6 +2899,7 @@
   "ConnectedApps": {
     "disconnectAccountDescription": "{name} pierde el acceso a toda tu cuenta, en todos los espacios de trabajo, de inmediato. Para volver a usarla, conéctala de nuevo y aprueba el acceso.",
     "disconnectDescription": "{name} pierde el acceso a este espacio de trabajo de inmediato. Para volver a usarla, conéctala de nuevo y aprueba el acceso.",
+    "disconnectNamed": "Desconectar {name}",
     "disconnectTitle": "¿Desconectar esta app?",
     "empty": "Todavía no hay ninguna app de IA conectada. Conecta Claude, ChatGPT u otra app de IA para trabajar con este espacio de trabajo desde allí.",
     "toastDisconnected": "App desconectada"
@@ -3172,6 +3184,7 @@
       "action": "Exportar como JSON",
       "failed": "No se pudieron exportar los registros. Comprueba tus filtros y permisos.",
       "success": "Se exportaron {count, plural, one {# registro} other {# registros}}.",
+      "tooLarge": "Una exportación puede contener como máximo {records, number} registros y {links, number} vínculos. Filtra la lista y expórtala por partes.",
       "xlsxAction": "Exportar como Excel (.xlsx)"
     },
     "import": {
@@ -3347,6 +3360,7 @@
     "rowActions": "Acciones de fila",
     "selectAllRows": "Seleccionar todas las filas",
     "selectGroup": "Seleccionar el grupo {group}",
+    "selectNamed": "Seleccionar {name}",
     "selectRow": "Seleccionar fila {id}",
     "share": {
       "descriptionDashboard": "Tu equipo ve los mismos widgets y el mismo diseño. Cada cifra se calcula con su propio acceso, así que nadie ve registros que su rol oculta.",
@@ -3399,6 +3413,12 @@
       "workspace": "Todo este espacio de trabajo",
       "workspaceDescription": "Todos los miembros la ven junto a sus propias vistas."
     },
+    "sortCancelled": "Se ha cancelado el movimiento de {name}.",
+    "sortDropped": "Se ha colocado {name}.",
+    "sortInstructions": "Pulsa Espacio o Intro para seleccionar un elemento. Usa las flechas para moverlo, Espacio o Intro para soltarlo y Escape para cancelar.",
+    "sortMoved": "{name} está ahora en el lugar {place} de {total}.",
+    "sortMovedInGroup": "{name}: {group}, lugar {place} de {total}.",
+    "sortPickedUp": "Se ha seleccionado {name}.",
     "summaries": "Resúmenes",
     "views": {
       "activityCount": "{count, plural, one {# actividad} other {# actividades}}",
@@ -3621,17 +3641,12 @@
     "configureField": "Editar campo {field}",
     "donePersonalizing": "Listo",
     "editInConfigure": "Editar en Modelo de datos",
-    "fieldCancelled": "Se ha cancelado el movimiento de {field}.",
-    "fieldDropped": "Se ha colocado {field}.",
-    "fieldMoved": "Se ha movido {field} a {target}.",
-    "fieldPickedUp": "Se ha seleccionado {field}.",
     "hideField": "Ocultar {field} de los detalles",
     "overview": "Resumen",
     "panelSwitcher": "Paneles de detalle",
     "personalize": "Personalizar",
     "pinField": "Fijar {field} en el resumen",
     "pinMore": "Fijar o desfijar campos",
-    "reorderInstructions": "Pulsa Espacio o Intro para seleccionar un campo. Usa las flechas para moverlo, Espacio o Intro para soltarlo y Escape para cancelar.",
     "showField": "Mostrar {field} en los detalles",
     "unpinField": "Desfijar {field} del resumen"
   },
@@ -3657,14 +3672,21 @@
     "invalidInviteLink": "El enlace de invitación que has usado no es válido o puede haber sido alterado. Pide a un administrador del espacio de trabajo un enlace de invitación nuevo para continuar con tu registro.",
     "invalidOnboardingIntent": "Este enlace de incorporación no es válido. Vuelve a la incorporación o abre de nuevo el enlace de invitación original.",
     "inviteLinkExpired": "El enlace de invitación que has intentado usar ha caducado y ya no se puede utilizar. Pide a un administrador del espacio de trabajo un enlace de invitación nuevo para completar la configuración de tu cuenta.",
-    "newVersion": "Hay una nueva versión de Customermates disponible. Recarga la página e inténtalo de nuevo.",
+    "newVersion": "No se pudo cargar una parte de la página. Puede que se haya cortado la conexión o que haya una nueva versión de Customermates. Recarga la página.",
     "onboardingSessionExpired": "Esta sesión de incorporación ha caducado. Abre de nuevo el enlace de invitación original o vuelve a elegir cómo quieres empezar.",
     "reload": "Recargar",
     "retry": "Reintentar",
-    "subtitle": "¡Vaya! Algo ha fallado",
-    "title": "Qué incómodo",
-    "transportInterrupted": "La conexión se ha interrumpido. Es posible que el cambio ya se haya aplicado. Comprueba el estado actual antes de intentarlo de nuevo.",
+    "subtitle": "No se pudo abrir la página.",
+    "title": "Algo ha fallado",
+    "transportInterrupted": "La conexión se ha interrumpido. Si acababas de cambiar o enviar algo, comprueba que haya llegado antes de intentarlo de nuevo.",
     "unexpectedError": "Se ha producido un error inesperado. Inténtalo de nuevo."
+  },
+  "ExampleRecords": {
+    "confirmMessage": "{count, plural, one {# registro de ejemplo pasa} other {# registros de ejemplo pasan}} a la papelera. Puedes {count, plural, one {restaurarlo} other {restaurarlos}} allí durante 30 días. Tus propios registros se quedan, y los ejemplos que has cambiado también.",
+    "confirmTitle": "¿Quitar los ejemplos?",
+    "notice": "{count, plural, one {Todavía queda # registro de ejemplo de la configuración.} other {Todavía quedan # registros de ejemplo de la configuración.}}",
+    "remove": "Quitar los ejemplos",
+    "removed": "{count, plural, one {# ejemplo quitado} other {# ejemplos quitados}}"
   },
   "FAQSection": {
     "contactCta": "Contáctanos →",
@@ -3827,6 +3849,9 @@
     "draftReview": {
       "attachments": "{count, plural, one {# archivo adjunto} other {# archivos adjuntos}}",
       "discard": "Descartar borrador",
+      "discardConfirmDescription": "El borrador para {name} se elimina definitivamente. Esta acción no se puede deshacer.",
+      "discardConfirmTitle": "¿Descartar este borrador?",
+      "discarded": "Borrador descartado",
       "doneBody": "Enviados: {sent}. Guardados para después: {kept}.",
       "doneTitle": "Todos los borradores revisados",
       "draftBadge": "Borrador",
@@ -4305,6 +4330,7 @@
   "NotFoundPage": {
     "body": "Esta página no existe o se ha movido.",
     "ctaLabel": "Volver al inicio",
+    "dashboardLabel": "Abrir el panel",
     "documentTitle": "Página no encontrada | Customermates",
     "title": "Página no encontrada"
   },
@@ -4350,6 +4376,7 @@
     },
     "markAllRead": "Marcar todo como leído",
     "markRead": "Marcar como leída",
+    "markReadNamed": "Marcar «{title}» como leída",
     "pageFilters": {
       "all": "Todas",
       "dueToday": "Vencen hoy",
@@ -4361,7 +4388,6 @@
     "preferences": {
       "description": "La página Notificaciones siempre lo muestra todo. Elige aquí con qué frecuencia cada tipo de este espacio de trabajo te llega también por correo.",
       "emailNotConfigured": "En este servidor no está configurado el envío de correo, así que las notificaciones solo te llegan en la página Notificaciones. Quien administra el servidor puede configurar el envío de correo.",
-      "kind": "Tipo",
       "kindOffNotice": "Los correos de «{kind}» están desactivados.",
       "modeLabel": "Correo para {kind}",
       "pause": "Pausar los correos de este espacio de trabajo hasta",
@@ -4407,46 +4433,6 @@
     "agreeToTerms": "Estoy autorizado para actuar en nombre del cliente empresarial y acepto los <termsOfServiceLink>Términos</termsOfServiceLink> y el <dpaLink>DPA</dpaLink>. He leído la <dataPrivacyLink>Política de privacidad</dataPrivacyLink>.",
     "invitationFrom": "Invitación de {inviterName}",
     "invitedAgreeToTerms": "Acepto cumplir los <termsOfServiceLink>Términos</termsOfServiceLink> y he leído el <dpaLink>DPA</dpaLink> y la <dataPrivacyLink>Política de privacidad</dataPrivacyLink>."
-  },
-  "OnboardingPlaybooks": {
-    "agencies": {
-      "description": "Briefings, pitches y contratos recurrentes con varias personas del lado del cliente.",
-      "followUps": "Los briefings y los pitches se enfrían rápido. Cada conversación abierta tiene un responsable, un siguiente paso y una fecha.\n\n## Pasos\n1. Responder a un briefing o solicitud nueva en 1 día laborable.\n2. Tras una reunión, enviar el mismo día un resumen con decisiones, preguntas abiertas y el siguiente paso.\n3. Tras enviar una propuesta, hacer seguimiento a los 3 días laborables y ofrecer repasarla juntos.\n4. Si no hay respuesta, volver a escribir a los 7 días laborables con algo útil, por ejemplo un calendario o un ejemplo de trabajo similar.\n5. Tras un tercer mensaje sin respuesta, preguntar si se deja el tema en pausa y anotar un siguiente paso para dentro de 30 días.\n6. Si se pierde un pitch, dar las gracias, preguntar el motivo y anotarlo en la conversación.",
-      "label": "Agencias",
-      "salesPlaybook": "## Cómo ganamos proyectos\nLos proyectos nuevos llegan por briefings, recomendaciones y clientes actuales que quieren más. Los clientes compran un equipo en el que confían para entregar a tiempo.\n\n## Responder a un briefing o solicitud\n1. Confirmar la recepción y decir cuándo tendrán noticias nuestras.\n2. Preguntar lo que necesitamos para dimensionarlo: objetivo, plazo, rango de presupuesto, quién aprueba y cómo se mide el éxito.\n3. Proponer una llamada corta para repasar el briefing, con dos franjas horarias concretas.\n4. No dar un precio cerrado antes de que el alcance esté claro. Si lo piden, dar un rango y las suposiciones detrás.\n\n## Después de un pitch o propuesta\n- Enviar la propuesta a cada persona que decide, con un resumen breve y el siguiente paso.\n- Acordar en la reunión una fecha de decisión, si es posible.\n- Si el cliente deja de responder, seguir las reglas de seguimiento.\n\n## Clientes actuales\n- Responder a una petición de cambio confirmando qué cambia en alcance, plazo y coste antes de empezar.\n- No prometer nunca una fecha de entrega que la dirección del proyecto no haya confirmado.",
-      "toneOfVoice": "## Cómo sonamos\nCercanos, seguros y organizados. Escribimos como equipo: nosotros, no yo.\n\n## Reglas\n- Empezar por lo que el cliente necesita saber o decidir.\n- Usar listas para alcance, fechas y preguntas abiertas.\n- Mantener los mensajes de LinkedIn en pocas líneas y dejar los detalles para el correo o una llamada.\n- Tratar de usted a los contactos nuevos y adaptarse al cliente después.\n- Nada de jerga que el cliente no haya usado antes, nada de emojis en un primer mensaje.\n- Terminar cada mensaje con un siguiente paso claro."
-    },
-    "consultants": {
-      "description": "Primeras reuniones, propuestas y proyectos que nacen de las relaciones.",
-      "followUps": "El seguimiento mantiene las conversaciones en marcha sin presionar. Cada conversación abierta tiene un siguiente paso y una fecha.\n\n## Pasos\n1. Responder a cada mensaje nuevo de un cliente o posible cliente en 1 día laborable, aunque solo sea para decir cuándo llegará la respuesta completa.\n2. Tras una primera reunión, enviar el mismo día un resumen con el siguiente paso acordado.\n3. Tras enviar una propuesta, hacer seguimiento a los 3 días laborables con una pregunta breve, por ejemplo si el alcance encaja.\n4. Si sigue sin haber respuesta, escribir una vez más a los 7 días laborables y ofrecer ajustar el alcance o los plazos.\n5. Tras un tercer mensaje sin respuesta, parar y anotar un siguiente paso para dentro de 30 días, salvo que el cliente haya dado otra fecha.\n6. Cuando un cliente dice que no, darle las gracias, preguntar qué marcó la diferencia y cerrar la conversación.",
-      "label": "Consultores",
-      "salesPlaybook": "## Cómo ganamos proyectos\nLa mayoría de los proyectos llegan por recomendaciones y por personas que ya nos conocen. Una primera conversación trata del problema del cliente, no de nuestros servicios.\n\n## Responder a una solicitud\n1. Dar las gracias y resumir el problema con las palabras del cliente en una frase.\n2. Hacer las preguntas que necesitamos para dimensionarlo: objetivo, plazos y quién decide.\n3. Ofrecer una llamada corta con dos franjas horarias concretas en lugar de enviar un precio enseguida.\n4. Si piden una cifra aproximada, dar un rango y decir de qué depende. Usar solo tarifas que el responsable haya confirmado.\n\n## Después de una propuesta\n- Enviar la propuesta con un resumen de un párrafo de la opción recomendada.\n- Indicar el siguiente paso y la fecha en que volveremos a escribir.\n- Si el cliente deja de responder, seguir las reglas de seguimiento.\n\n## Lo que nunca hacemos\n- Prometer resultados, fechas o precios que el responsable no haya confirmado.\n- Hablar del trabajo de un cliente con otro cliente.",
-      "toneOfVoice": "## Cómo sonamos\nTranquilos, claros y concretos, como un asesor de confianza: párrafos cortos, palabras sencillas, sin palabras de moda.\n\n## Reglas\n- Empezar con el nombre de la persona e ir al grano en la primera frase.\n- Hacer una sola pregunta por mensaje cuando sea posible, para que responder sea fácil.\n- Usar las palabras del propio cliente para describir su problema.\n- Tratar de usted hasta que el cliente pase al tuteo.\n- Firmar con el nombre de pila y sin firmas largas en los mensajes de LinkedIn.\n- Sin signos de exclamación en un primer mensaje, sin emojis salvo que el cliente los use."
-    },
-    "followUpsWhenToUse": "Cuando una conversación con un cliente necesita una respuesta o un seguimiento, o una propuesta o presupuesto espera respuesta.",
-    "freelancers": {
-      "description": "Solicitudes de proyecto, presupuestos y clientes que atiendes por tu cuenta.",
-      "followUps": "Un seguimiento olvidado suele ser un proyecto perdido. Cada solicitud abierta tiene un siguiente paso y una fecha.\n\n## Pasos\n1. Responder a una solicitud nueva en 1 día laborable, aunque solo sea para decir cuándo llegará el presupuesto.\n2. Enviar el presupuesto en el plazo prometido.\n3. Hacer seguimiento 3 días laborables después del presupuesto con una pregunta breve.\n4. Escribir una vez más a los 7 días laborables y ofrecer una llamada o un primer paso más pequeño.\n5. Tras un tercer mensaje sin respuesta, parar y anotar un siguiente paso para dentro de 30 días.\n6. Al terminar un proyecto, pedir opinión y fijar una fecha para retomar el contacto por trabajos futuros.",
-      "label": "Freelancers",
-      "salesPlaybook": "## Cómo consigo proyectos\nLos proyectos llegan por recomendaciones, antiguos clientes, plataformas y LinkedIn. Los clientes quieren saber rápido si puedo hacer el trabajo, cuándo y más o menos por cuánto.\n\n## Responder a una solicitud de proyecto\n1. Responder rápido y de forma personal, mencionando un detalle de su mensaje.\n2. Preguntar lo que necesito para un presupuesto: alcance, plazo, rango de presupuesto y cómo quieren trabajar.\n3. Decir cuándo estoy disponible y proponer una llamada corta si el alcance no está claro.\n4. Enviar presupuesto solo con un alcance claro. Ante una pregunta aproximada, dar mi tarifa diaria o un rango y decir de qué depende, usando solo tarifas que yo haya confirmado.\n\n## Después de un presupuesto\n- Repetir qué está incluido y qué no.\n- Indicar el siguiente paso: una llamada, una firma o una fecha de inicio.\n- Si el cliente deja de responder, seguir las reglas de seguimiento.\n\n## Límites\n- Nada de trabajo sin pagar más allá de una llamada corta.\n- Nada de compromisos de fechas antes de que el proyecto esté confirmado.",
-      "toneOfVoice": "## Cómo sueno\nPersonal, directo y fiable. Escribo como yo, en primera persona.\n\n## Reglas\n- Mensajes cortos, un tema cada uno.\n- Tratar de usted hasta que el cliente tutee, y entonces hacer lo mismo.\n- Ser concreto con la disponibilidad, el precio y los siguientes pasos.\n- Cercano, pero sin párrafos de charla antes de ir al grano.\n- Sin emojis en un primer mensaje; después, adaptarse al cliente."
-    },
-    "guide": {
-      "intro": "Este espacio de trabajo empezó con el playbook {playbook}. Mate lee estas páginas antes de redactar una respuesta o proponer un siguiente paso. Edítalas hasta que suenen a ti: tus servicios, tus precios y tu forma de escribir."
-    },
-    "pages": {
-      "followUps": "Reglas de seguimiento",
-      "guide": "Guía operativa",
-      "salesPlaybook": "Playbook de ventas",
-      "toneOfVoice": "Tono de voz"
-    },
-    "smb": {
-      "description": "Consultas de clientes, presupuestos y clientes habituales por correo y chat.",
-      "followUps": "Una respuesta rápida a menudo decide quién se lleva el pedido. Cada consulta abierta tiene un siguiente paso y una fecha.\n\n## Pasos\n1. Responder a cada consulta en 1 día laborable.\n2. Enviar un presupuesto en 2 días laborables, o decir cuándo llegará.\n3. Hacer seguimiento 3 días laborables después de enviar un presupuesto y preguntar si algo no está claro.\n4. Antes de que caduque un presupuesto, escribir una vez más e indicar hasta cuándo es válido.\n5. Si sigue sin haber respuesta, cerrar la consulta y anotar el motivo.\n6. Al terminar un pedido, dar las gracias al cliente y preguntar si nos recomendaría.",
-      "label": "Pequeñas empresas",
-      "salesPlaybook": "## Cómo ganamos clientes\nLos clientes nos encuentran por nuestra web, recomendaciones y mensajes. Esperan una respuesta rápida y clara y un presupuesto justo.\n\n## Responder a una consulta o petición de presupuesto\n1. Dar las gracias y responder primero a la pregunta que hicieron.\n2. Preguntar solo lo necesario para el presupuesto: qué, cuánto, dónde y para cuándo.\n3. Enviar el presupuesto con lo que incluye, el precio de nuestra lista de precios y su validez.\n4. Si no podemos ayudar, decirlo con amabilidad y, si es posible, indicar quién puede.\n\n## Después de un presupuesto\n- Ofrecer resolver dudas por teléfono o por mensaje.\n- Indicar el siguiente paso, por ejemplo confirmar el pedido o reservar una fecha.\n- Si el cliente deja de responder, seguir las reglas de seguimiento.\n\n## Lo que nunca hacemos\n- Dar precios que no estén en nuestra lista de precios o que el responsable no haya confirmado.\n- Prometer fechas de entrega que no hemos comprobado.",
-      "toneOfVoice": "## Cómo sonamos\nAmables, serviciales y cercanos. Escribimos como hablamos con los clientes en persona.\n\n## Reglas\n- Saludar por el nombre y responder en la primera frase.\n- Palabras sencillas y una breve explicación de lo técnico.\n- Párrafos cortos, con listas para precios, fechas y opciones.\n- Tratar de usted salvo que el cliente escriba de forma informal.\n- Dar las gracias por el pedido, y por la paciencia cuando algo tarda más.\n- Emojis solo en apps de chat, y solo si el cliente los usa."
-    }
   },
   "OnboardingWizard": {
     "ai": {
@@ -4581,6 +4567,7 @@
     "change": "Cambiar",
     "channel": {
       "addAnother": "Añade otro canal si tus clientes también te escriben por otro medio.",
+      "agent": "¿Trabajas con Claude o ChatGPT? <connect>Conectar ahora</connect>",
       "captions": {
         "google": "Tu buzón de Google, privado para ti por defecto",
         "imap": "Cualquier otro buzón, privado para ti por defecto",
@@ -4593,6 +4580,7 @@
       "connectNamed": "Conectar {channel}",
       "finishing": "Terminando la conexión. Tu cuenta aparecerá aquí en unos segundos.",
       "later": "WhatsApp, Telegram y más canales están en los ajustes después de la configuración.",
+      "linkedin": "LinkedIn",
       "linkedinPlan": {
         "hint": {
           "linkedin": "Mensajes, contactos e invitaciones.",
@@ -4602,6 +4590,8 @@
         "label": "¿Qué LinkedIn usas?"
       },
       "optionsLabel": "Canales para conectar",
+      "otherEmail": "Otro correo (IMAP)",
+      "recommended": "Recomendado",
       "skip": "Omitir por ahora"
     },
     "confirmEmail": {
@@ -4612,26 +4602,6 @@
     },
     "continue": "Continuar",
     "finish": "Abrir el espacio de trabajo",
-    "goal": {
-      "channelsHint": {
-        "action": "Abrir el panel",
-        "connectedDescription": "Mate redactará respuestas en tu bandeja de entrada a medida que lleguen tus conversaciones. Los siguientes pasos aparecen en tu panel.",
-        "connectedEmailTitle": "Correo conectado",
-        "connectedLinkedinTitle": "LinkedIn conectado",
-        "description": "Mate lee tus conversaciones con clientes, redacta respuestas según tu playbook y pone los siguientes pasos en tu panel.",
-        "emailTitle": "O empieza con el correo",
-        "inboxAction": "Abrir la bandeja de entrada",
-        "later": "Puedes conectar más canales en esta página cuando quieras.",
-        "linkedinAction": "Conectar LinkedIn",
-        "linkedinDescription": "Aquí empiezan la mayoría de las conversaciones con clientes. Tus mensajes y contactos llegan y son privados por defecto.",
-        "linkedinTitle": "LinkedIn",
-        "otherEmail": "Otro correo (IMAP)",
-        "recommended": "Recomendado",
-        "salesNavigator": "¿Usas Sales Navigator? Conecta LinkedIn con Sales Navigator",
-        "title": "Conecta primero LinkedIn"
-      },
-      "suggested": "Sugerido"
-    },
     "invite": {
       "captions": {
         "email": "Una invitación por persona",
@@ -4651,13 +4621,6 @@
         "email": "Enviar correos",
         "link": "Compartir el enlace"
       }
-    },
-    "playbook": {
-      "continue": "Usar este playbook",
-      "optionsLabel": "Playbooks",
-      "skip": "Omitir por ahora",
-      "writesDescription": "{pages}. Mate lee estas páginas antes de redactar una respuesta o proponer un siguiente paso.",
-      "writesTitle": "Tres páginas de la base de conocimientos, listas para editar"
     },
     "profile": {
       "discovery": "¿Cómo nos encontraste? (opcional)",
@@ -4699,10 +4662,6 @@
       "invite": {
         "subtitle": "Comparte el enlace o invita por correo, ahora o más tarde. Tú apruebas a cada persona antes de que obtenga acceso.",
         "title": "Suma a tu equipo"
-      },
-      "playbook": {
-        "subtitle": "Mate redacta tus respuestas a partir de él. Lo guardamos en tu base de conocimientos y puedes editarlo cuando quieras.",
-        "title": "Elige el playbook para tu trabajo"
       },
       "profile": {
         "invitedSubtitle": "Completa tu perfil para solicitar acceso al espacio de trabajo al que te han invitado.",
@@ -5025,6 +4984,7 @@
     "eventMovedQuiet": "No se ha avisado a los asistentes.",
     "filterCount": "{count, plural, one {# filtro} other {# filtros}}",
     "filters": "Filtros",
+    "filtersLoadFailed": "No se pudieron cargar los filtros de esta lista.",
     "includePersonal": "Incluir eventos conectados seleccionados (puede duplicar un calendario existente).",
     "list": "Lista",
     "modes": {
@@ -5045,7 +5005,6 @@
     "next": "Periodo siguiente",
     "noEndDate": "Fecha única",
     "noSources": "Selecciona fechas de tus listas para crear tu calendario.",
-    "openList": "Abrir en la lista",
     "openProvider": "Abrir calendario conectado",
     "personalCalendars": "Mis calendarios conectados",
     "previous": "Periodo anterior",
@@ -5055,6 +5014,8 @@
     "readOnlyEvent": "Este evento procede de un calendario conectado. Edítalo en el calendario original.",
     "readOnlySeries": "Este evento periódico se sincronizó como serie sin sus ocurrencias individuales, por lo que solo puede cambiarse en Google Calendar u Outlook.",
     "removeSource": "Quitar fuente de fechas",
+    "revokeConfirmDescription": "Las apps de calendario que usan la dirección creada el {date} dejan de recibir actualizaciones. Para volver a suscribirse, cada una necesita una nueva URL de suscripción.",
+    "revokeConfirmTitle": "¿Revocar esta suscripción?",
     "revokeSubscription": "Revocar suscripción",
     "snapshot": "Descargar instantánea",
     "snapshotDescription": "Descarga el periodo mostrado y las fuentes activas. El archivo no se actualiza automáticamente.",
@@ -5067,12 +5028,15 @@
     "subscription": "Suscribirse a actualizaciones",
     "subscriptionCreated": "Creada el {date}",
     "subscriptionDescription": "Crea una URL privada para las fuentes y filtros activos. Incluye los últimos 30 días y los próximos 335. Tu app de calendario decide la frecuencia de actualización. Los cambios posteriores requieren una nueva URL.",
+    "subscriptionRevoked": "Suscripción revocada",
+    "subscriptionsLoadFailed": "No se pudieron cargar tus suscripciones.",
     "syncDescription": "Usa este calendario en Apple Calendar, Outlook, Google Calendar u otra app de calendario. Las actualizaciones van de Customermates a tu app; edita los registros en Customermates.",
     "timeZone": "Zona horaria",
     "title": "Calendario",
     "truncated": "Algunos eventos superan el límite. Reduce el periodo o filtra una fuente de fechas. Las exportaciones requieren resultados completos.",
     "unavailableSource": "Fuente de fechas no disponible",
-    "undoMove": "Deshacer"
+    "undoMove": "Deshacer",
+    "zoneNote": "Zona horaria: {zone}"
   },
   "PlanPause": {
     "banner": "{count, plural, one {# persona está en pausa} other {# personas están en pausa}}. Elige {plan} para que vuelvan.",
@@ -5178,7 +5142,6 @@
   },
   "PublicForm": {
     "afterSubmit": {
-      "add": "Nueva automatización",
       "createRecord": "Crear un registro en {list}",
       "noRules": "Ninguna automatización reacciona todavía a este formulario.",
       "notify": "Avisar a {who}",
@@ -5641,6 +5604,14 @@
       "oneToOne": "Uno a uno"
     },
     "changeBlocked": "Este cambio todavía no se puede aplicar",
+    "changedValue": {
+      "current": "Valor actual",
+      "description": "El registro contiene ahora un valor distinto del que tenía cuando abriste este campo. Elige cuál conservar.",
+      "keepMine": "Conservar mi valor",
+      "mine": "Tu valor",
+      "takeCurrent": "Usar el valor actual",
+      "title": "El campo {field} ha cambiado mientras tanto"
+    },
     "channelsHelp": "Números de teléfono, direcciones de correo y perfiles sociales que asocian los mensajes con este registro. Un número de teléfono también asocia los chats de WhatsApp del mismo número. Cada dato puede vincularse con varios registros.",
     "chooseOption": "Elige una de las opciones del campo.",
     "clickAction": "Al hacer clic",
@@ -5975,7 +5946,7 @@
     "onSourceDelete": "Al eliminar este registro",
     "onTargetDelete": "Al eliminar el registro vinculado",
     "openDetails": "Abrir detalles",
-    "openList": "Abrir lista",
+    "openList": "Abrir en la lista",
     "openPage": "Abrir página",
     "openRecord": "Abrir {name}",
     "operation": "Cálculo",
@@ -6222,6 +6193,7 @@
     },
     "relatedAny": "Coincide al menos un registro vinculado accesible",
     "relatedNone": "No coincide ningún registro vinculado accesible",
+    "schemaLoadFailed": "No se pudieron cargar las listas y los campos.",
     "search": "Buscar registros",
     "signedChart": "Los valores negativos se muestran en una lista. Elige un gráfico de barras para representarlos.",
     "source": "Registros de",
@@ -6331,7 +6303,6 @@
       },
       "title": "Aún no hay ejecuciones"
     },
-    "never": "Nunca",
     "owner": "Propietario",
     "ownerOnlyEdit": "Esta automatización es de solo lectura para ti. Solo se ejecuta como {owner}, quien puede editarla o pausarla. Los administradores solo pueden pausarla o eliminarla.",
     "ownerPermissionReadOnly": "Tu rol te permite ver esta automatización y sus ejecuciones, pero no modificarla ni probarla.",
@@ -6549,6 +6520,7 @@
       "occurrence": "Esta reunión",
       "series": "Todas las reuniones"
     },
+    "suggestedAttendees": "Sugerencias de este registro. Elige a quién invitar.",
     "title": "Programar reunión",
     "unavailable": {
       "demo": "Programar reuniones requiere un calendario conectado y no está disponible en el espacio de trabajo de demostración.",
@@ -6585,7 +6557,7 @@
     "dragSection": "Mover la sección {section}",
     "emptySection": "Arrastra elementos aquí o usa Mover a la sección",
     "hide": "Ocultar de la barra lateral",
-    "hint": "Arrastra los controles para reordenar elementos y secciones, o usa los menús con los tres puntos. Los elementos pueden estar en el nivel superior o dentro de una sección. Haz clic en el nombre de una sección para cambiarle el nombre.",
+    "hint": "Arrastra los controles para reordenar elementos y secciones, o usa los menús con los tres puntos; en una pantalla táctil, mantén pulsado un elemento para abrir su menú. Los elementos pueden estar en el nivel superior o dentro de una sección. Haz clic en el nombre de una sección para cambiarle el nombre.",
     "itemActions": "Opciones de {item}",
     "moveDown": "Bajar",
     "moveToSection": "Mover a la sección",
@@ -7013,12 +6985,14 @@
   },
   "TrialWelcome": {
     "body": "Me alegra tenerte aquí. Soy Ben, fundador de Customermates, y me encantaría ayudarte a empezar rápido y a que tus primeros pasos de configuración sean sencillos.",
+    "cta": "Abrir mi espacio de trabajo",
     "dismiss": "Si tienes alguna duda o quieres una demostración personalizada, responde a este correo. Llega directamente a mi bandeja de entrada.",
     "greeting": "Hola {firstName}:",
     "planNote": "Tu prueba incluye todo lo del plan Pro, así que puedes probar la experiencia de mensajería completa desde el primer momento.",
     "signoff": "Un saludo,\nBen",
     "subject": "Te damos la bienvenida a Customermates",
-    "title": "Te damos la bienvenida a tu prueba"
+    "title": "Te damos la bienvenida a tu prueba",
+    "workspaceReady": "Tu espacio de trabajo te espera aquí:"
   },
   "Upsell": {
     "askAdmin": "Solo los administradores del espacio de trabajo pueden cambiar el plan. Pide a un administrador que elija {plan}.",
@@ -7124,7 +7098,15 @@
   },
   "UserSettingsForm": {
     "displayLanguageHint": "Define el idioma de la interfaz: etiquetas, botones, etc.",
-    "formattingLocaleHint": "Define el formato de los números, las fechas y las monedas."
+    "formattingLocaleHint": "Define el formato de los números, las fechas y las monedas.",
+    "preferences": {
+      "description": "Idioma, formatos y tema, solo para ti.",
+      "title": "Preferencias"
+    },
+    "profile": {
+      "description": "Tu nombre y tu foto, tal como los ve tu equipo.",
+      "title": "Perfil"
+    }
   },
   "Validation": {
     "numberNotAbove": "Introduce un número mayor que {min, number}.",
@@ -7183,14 +7165,18 @@
     "bodyTemplateDescription": "Plantilla JSON opcional para el cuerpo de la solicitud, para receptores que esperan una forma fija. Déjala vacía para enviar el sobre de evento estándar.",
     "currentUser": "Tú",
     "disabled": "Desactivado",
-    "enabled": "Activado",
+    "enabled": "Activo",
+    "eventsLoadFailed": "No se pudieron cargar los eventos.",
     "headersDescription": "Cabeceras opcionales enviadas en cada entrega, una por línea como Nombre: valor. Úsalas para receptores que exigen su propia autenticación. Content-Type y la cabecera de firma no se pueden sobrescribir.",
     "newTitle": "Nuevo webhook",
     "ownerHelp": "Cada webhook tiene un propietario, al principio el miembro que lo creó. Cada entrega sigue el acceso actual del propietario, y el webhook se pausa cuando el propietario deja el espacio de trabajo o pierde el acceso.",
     "paused": "En pausa",
-    "pausedOwnerAccessLost": "Este webhook se pausó porque su propietario ya no puede leer los datos de uno de sus eventos. Vuelve a activarlo para hacerte cargo: las entregas seguirán entonces tu acceso.",
-    "pausedOwnerInactive": "Este webhook se pausó porque su propietario ya no es un miembro activo de este espacio de trabajo. Vuelve a activarlo para hacerte cargo: las entregas seguirán entonces tu acceso.",
-    "pausedTriggerFieldDeleted": "Este webhook se pausó porque se eliminó el campo que lo disparaba. Elige un nuevo disparador y vuelve a activarlo.",
+    "pausedAskAdmin": "Un administrador puede volver a activarlo.",
+    "pausedChooseTrigger": "Elige un nuevo disparador y vuelve a activarlo.",
+    "pausedOwnerAccessLost": "Este webhook se pausó porque su propietario ya no puede leer los datos de uno de sus eventos.",
+    "pausedOwnerInactive": "Este webhook se pausó porque su propietario ya no es un miembro activo de este espacio de trabajo.",
+    "pausedTakeOver": "Si puedes leer todos sus eventos, vuelve a activarlo para hacerte cargo: las entregas seguirán entonces tu acceso.",
+    "pausedTriggerFieldDeleted": "Este webhook se pausó porque se eliminó el campo que lo disparaba.",
     "recordOwner": "Miembro cuyos permisos se usan",
     "recordOwnerHelp": "Las entregas de registros usan los permisos actuales de este miembro. Solo un administrador puede elegir otro propietario. Los filtros se evalúan al cambiar el registro, no al eliminarlo.",
     "secretDescription": "Secreto de firma opcional que se usa para generar una firma HMAC-SHA256 enviada en la cabecera X-Webhook-Signature. Para verificarla, calcula el hash del cuerpo de la solicitud con este secreto usando HMAC-SHA256 y compáralo con el valor de la cabecera.",
@@ -7471,7 +7457,6 @@
     "create": "Crear espacio de trabajo",
     "createDescription": "Un nuevo espacio de trabajo empieza vacío, con sus propios registros, base de conocimientos, miembros y conexiones.",
     "current": "Actual",
-    "dangerZone": "Zona de peligro",
     "delete": "Eliminar espacio de trabajo",
     "deleteBlocked": {
       "billingActive": "Este espacio de trabajo aún tiene una suscripción que se puede cobrar o reanudar. Cancélala y espera a que termine, o contacta con soporte.",
@@ -7490,6 +7475,7 @@
       "subtitle": "Cada espacio de trabajo tiene su propio plan",
       "title": "Elige un plan para {name}"
     },
+    "generalDescription": "El nombre y la dirección que ve tu equipo.",
     "leave": "Salir del espacio de trabajo",
     "leaveConfirmDescription": "Pierdes el acceso a sus registros, su base de conocimientos y sus conexiones, y tus claves de API y conexiones MCP asociadas dejan de funcionar. Para volver, puedes pedir unirte de nuevo con un enlace de invitación y un administrador tendrá que aprobar tu solicitud.",
     "leaveConfirmTitle": "¿Salir de {name}?",
@@ -7497,6 +7483,10 @@
     "leaveInactiveConfirmDescription": "Tu acceso a este espacio de trabajo está desactivado y un administrador de este espacio de trabajo puede reactivarlo. Salir es definitivo: una reactivación posterior no te hará volver. Tus claves de API y conexiones MCP asociadas se eliminan. Para volver, puedes pedir unirte de nuevo con un enlace de invitación y un administrador tendrá que aprobar tu solicitud.",
     "leaveNamed": "Salir de {name}",
     "leaveNoAdminConfirmDescription": "La suscripción de este espacio de trabajo terminó y se desactivó el acceso de todos los miembros. Solo nuestro equipo de soporte puede restablecerlo. Salir es definitivo: un acceso restablecido no te hará volver. Tus claves de API y conexiones MCP asociadas se eliminan. Para volver hacen falta un enlace de invitación y un administrador que apruebe tu solicitud, y este espacio de trabajo no tiene ahora ningún administrador activo.",
+    "leaveOrDelete": {
+      "description": "Sal de este espacio de trabajo o elimínalo para todos.",
+      "title": "Salir o eliminar"
+    },
     "leavePausedConfirmDescription": "Tu acceso solo está en pausa y vuelve en cuanto este espacio de trabajo elige un plan de pago. Salir es definitivo: un cambio posterior a un plan de pago no te hará volver. Tus claves de API y conexiones MCP asociadas se eliminan. Para volver, puedes pedir unirte de nuevo con un enlace de invitación y un administrador tendrá que aprobar tu solicitud.",
     "leaveShort": "Salir",
     "listDescription": "Todos los espacios de trabajo a los que perteneces. Cada uno tiene sus propios registros, miembros, claves de API y conexiones.",
@@ -7598,10 +7588,18 @@
       "showMore": "Mostrar {count} más",
       "showPlan": "Ver mi plan"
     },
+    "optionHints": {
+      "existingData": {
+        "empty": "Tus listas se quedan vacías.",
+        "ownList": "La importación se abre en cuanto tu espacio de trabajo esté listo.",
+        "sampleData": "Para que puedas probarlo todo de inmediato."
+      }
+    },
     "options": {
       "existingData": {
-        "empty": "No, empezar sin registros",
-        "sampleData": "Sí, añadir ejemplos"
+        "empty": "Todavía nada",
+        "ownList": "Mi propia lista (Excel o CSV)",
+        "sampleData": "Registros de ejemplo"
       },
       "pricing": {
         "fixedPrice": "Un precio fijo por encargo",
@@ -7648,12 +7646,10 @@
         "underMinute": "Queda menos de un minuto"
       },
       "rows": {
-        "examples": "Registros de ejemplo",
-        "no": "No",
         "pricing": "Cómo cobras",
+        "start": "Empieza con",
         "steps": "{count, plural, one {# paso} other {# pasos}}",
-        "workWith": "Trabajas con",
-        "yes": "Sí"
+        "workWith": "Trabajas con"
       },
       "subtitle": "No se construye nada hasta que confirmes.",
       "title": "Tu espacio de trabajo, listo para construir",
@@ -7670,9 +7666,7 @@
         "label": "Moneda"
       },
       "existingData": {
-        "description": "Para que puedas probarlo todo de inmediato.",
-        "label": "Añadir registros de ejemplo",
-        "title": "¿Debe Mate añadir registros de ejemplo?"
+        "label": "¿Con qué debe empezar tu espacio de trabajo?"
       },
       "language": {
         "label": "Idioma"

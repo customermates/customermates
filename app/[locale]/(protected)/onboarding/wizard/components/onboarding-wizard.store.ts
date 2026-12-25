@@ -4,33 +4,31 @@ import equal from "fast-deep-equal/es6";
 import type { RootStore } from "@/core/stores/root.store";
 import type { OnboardingWizardProgress } from "@/features/onboarding-wizard/onboarding-wizard-progress.schema";
 import type { ConnectChannel } from "@/ee/messaging/connect/connect-channels";
-import type { WizardFlowContext, WizardFlowKey, WizardJob } from "./onboarding-wizard-flow";
+import type { WizardFlowContext, WizardJob } from "./onboarding-wizard-flow";
 
 import {
-  applyOnboardingPlaybookAction,
   completeOnboardingSetupStepAction,
   completeOnboardingWizardAction,
   saveOnboardingWizardProgressAction,
   selectOnboardingJobAction,
 } from "../actions";
 import { recordChannelSkippedAction, startOnboardingChannelConnectAction } from "../onboarding-channel-actions";
+import { CONNECT_AGENT_PATH } from "@/core/agent-start/connect-agent-path";
 import { leavePage } from "@/core/browser/leaving-page";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { serializedFailureErrorTree } from "@/core/validation/validation.utils";
 import { readOnboardingWizardProgress } from "@/features/onboarding-wizard/onboarding-wizard-progress.schema";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { buildLocalePath } from "@/i18n/locale-paths";
-import { parseOnboardingPlaybook, type OnboardingPlaybook } from "@/features/onboarding-funnel/onboarding-playbook";
 
 import { persistedWizardStep, wizardBackFloor, wizardSteps, type WizardStep } from "./onboarding-wizard-flow";
 
 export type WizardJobChoice = {
   job: WizardJob;
   jobRecorded: boolean;
-  suggestedPlaybook?: OnboardingPlaybook | null;
 };
 
-export type WizardFlowOptions = Omit<WizardFlowContext, "setupAvailable"> & { emptyChosen?: boolean };
+export type WizardFlowOptions = Omit<WizardFlowContext, "setupAvailable">;
 
 export class OnboardingWizardStore {
   currentStepIndex = 0;
@@ -43,8 +41,6 @@ export class OnboardingWizardStore {
   emptyChosen = false;
   job: WizardJob = "workspace";
   jobRecorded = true;
-  selectedPlaybook: OnboardingPlaybook | null = null;
-  suggestedPlaybook: OnboardingPlaybook | null = null;
   userId: string | undefined;
   savedProgress: OnboardingWizardProgress | null = null;
   private initializationVersion = 0;
@@ -58,12 +54,8 @@ export class OnboardingWizardStore {
     });
   }
 
-  get flowKey(): WizardFlowKey {
-    return this.emptyChosen ? "empty" : this.job;
-  }
-
   get steps(): WizardStep[] {
-    return wizardSteps(this.flowContext, this.flowKey);
+    return wizardSteps(this.flowContext, this.emptyChosen);
   }
 
   get currentStep(): WizardStep {
@@ -102,13 +94,10 @@ export class OnboardingWizardStore {
     jobChoice: WizardJobChoice = { job: "workspace", jobRecorded: true },
     flow: WizardFlowOptions = {},
   ) => {
-    const { emptyChosen = false, ...context } = flow;
-    this.flowContext = { ...context, setupAvailable };
-    this.emptyChosen = emptyChosen;
+    this.flowContext = { ...flow, setupAvailable };
+    this.emptyChosen = false;
     this.job = jobChoice.job;
     this.jobRecorded = jobChoice.jobRecorded;
-    this.suggestedPlaybook = jobChoice.suggestedPlaybook ?? null;
-    this.selectedPlaybook = this.suggestedPlaybook;
     this.initializationVersion += 1;
     this.userId = userId;
     this.savedProgress = resumeStepIndex > 0 ? readOnboardingWizardProgress(progress) : null;
@@ -123,28 +112,6 @@ export class OnboardingWizardStore {
     this.jobRecorded = true;
     const result = await selectOnboardingJobAction({ job: this.job });
     if (!result.ok) runInAction(() => (this.jobRecorded = false));
-  };
-
-  setSelectedPlaybook = (value: string) => {
-    const playbook = parseOnboardingPlaybook(value);
-    if (playbook && !this.isSubmitting) this.selectedPlaybook = playbook;
-  };
-
-  applyPlaybook = async (skip = false): Promise<void> => {
-    if (this.isSubmitting || this.currentStep !== "playbook") return;
-    const playbook = skip ? null : this.selectedPlaybook;
-    if (!skip && playbook === null) return;
-    this.setIsSubmitting(true);
-    try {
-      const result = await applyOnboardingPlaybookAction({ playbook });
-      if (!result.ok) {
-        toastZodErrorTree(serializedFailureErrorTree(result.failure));
-        return;
-      }
-      this.leaveWizard(result.data.redirectTo);
-    } finally {
-      this.setIsSubmitting(false);
-    }
   };
 
   startEmptyWorkspace = async (): Promise<void> => {
@@ -272,7 +239,15 @@ export class OnboardingWizardStore {
     });
   };
 
-  complete = async (): Promise<void> => {
+  complete = () => this.completeAndOpen();
+
+  connectAgent = async (channelSkipped: boolean): Promise<void> => {
+    if (this.isSubmitting || this.currentStep !== "channel") return;
+    if (channelSkipped) await recordChannelSkippedAction().catch(reportApplicationError);
+    await this.completeAndOpen(CONNECT_AGENT_PATH);
+  };
+
+  private async completeAndOpen(path?: string): Promise<void> {
     if (this.isSubmitting) return;
     this.setIsSubmitting(true);
     try {
@@ -282,14 +257,10 @@ export class OnboardingWizardStore {
         toastZodErrorTree(serializedFailureErrorTree(res.failure));
         return;
       }
-      this.leaveWizard(res.data.redirectTo);
+      leavePage(buildLocalePath(this.rootStore.localeStore.locale, path ?? res.data.redirectTo));
     } finally {
       this.setIsSubmitting(false);
     }
-  };
-
-  private leaveWizard(redirectTo: string) {
-    leavePage(buildLocalePath(this.rootStore.localeStore.locale, redirectTo));
   }
 
   setIsSubmitting = (isSubmitting: boolean) => {

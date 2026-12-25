@@ -150,6 +150,51 @@ describe("generic widget repository", () => {
       expect.objectContaining({ where: { userId: user.id, companyId: user.companyId, ...LIVE_WIDGET } }),
     );
   });
+  it.each([
+    {
+      name: "a chart takes the zone of its grouping",
+      stored: {
+        measure: {
+          source: { typeId },
+          aggregation: "count",
+          valueFieldId: null,
+          groupBy: { path: [], fieldId: "system:createdAt", dateInterval: "day", timeZone: "Asia/Tokyo" },
+        },
+      },
+      expected: { measure: { source: { timeZone: "Asia/Tokyo" } } },
+    },
+    {
+      name: "a chart keeps the zone of its own source",
+      stored: {
+        measure: {
+          source: { typeId, timeZone: "Europe/Berlin" },
+          aggregation: "count",
+          valueFieldId: null,
+          groupBy: { path: [], fieldId: "system:createdAt", dateInterval: "day", timeZone: "Asia/Tokyo" },
+        },
+      },
+      expected: { measure: { source: { timeZone: "Europe/Berlin" } } },
+    },
+    {
+      name: "a calendar takes the zone of its days",
+      stored: {
+        kind: "calendar",
+        measure: null,
+        calendarQuery: {
+          source: { typeId },
+          dateFieldId: randomUUID(),
+          layout: "month",
+          timeZone: "Asia/Tokyo",
+        },
+        displayOptions: { showFilters: true },
+      },
+      expected: { calendarQuery: { source: { timeZone: "Asia/Tokyo" } } },
+    },
+  ])("reads the filters of a saved card in one time zone: $name", async ({ stored, expected }) => {
+    mocks.findMany.mockResolvedValue([row(stored)]);
+    const [saved] = await scoped((repo) => repo.getWidgets());
+    expect(saved.widget).toMatchObject(expected);
+  });
   it("returns stored activity definitions as timelines", async () => {
     const stored = row({
       kind: "activityTimeline",

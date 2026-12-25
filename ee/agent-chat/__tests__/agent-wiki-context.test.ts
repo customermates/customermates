@@ -253,15 +253,15 @@ describe("Workspace Wiki provider context", () => {
   });
 
   it.each([
-    ["2026-12-31T23:30:00.000Z", "Europe/Berlin", "2027-01-01"],
-    ["2026-12-31T11:30:00.000Z", "Pacific/Auckland", "2027-01-01"],
-    ["2027-01-01T09:00:00.000Z", "Pacific/Honolulu", "2026-12-31"],
-    ["2026-12-31T23:30:00.000Z", undefined, "2026-12-31"],
-  ])("tells the model at %s the day it is in %s", (now, timeZone, today) => {
+    ["2026-12-31T23:30:00.000Z", "Europe/Berlin", "Today is 2027-01-01 in the time zone Europe/Berlin."],
+    ["2026-12-31T11:30:00.000Z", "Pacific/Auckland", "Today is 2027-01-01 in the time zone Pacific/Auckland."],
+    ["2027-01-01T09:00:00.000Z", "Pacific/Honolulu", "Today is 2026-12-31 in the time zone Pacific/Honolulu."],
+    ["2026-12-31T23:30:00.000Z", undefined, "Today is 2026-12-31 in UTC; the user's own time zone is not known"],
+  ])("tells the model at %s the day it is in %s, and the zone", (now, timeZone, today) => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date(now) });
     try {
       const { volatile } = agentSystemPromptParts({ userName: "Ada", locale: "en", surface: "chat", timeZone });
-      expect(volatile).toContain(`Today is ${today}.`);
+      expect(volatile).toContain(today);
     } finally {
       vi.useRealTimers();
     }

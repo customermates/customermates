@@ -128,7 +128,7 @@ export function WikiGraphCanvas({
                 key={node.id}
                 aria-label={nodeLabel(node)}
                 aria-pressed={selected}
-                className={cn("cursor-pointer outline-none transition-opacity", faded && "opacity-20")}
+                className={cn("group/wiki-node cursor-pointer outline-none transition-opacity", faded && "opacity-20")}
                 data-wiki-graph-node={node.id}
                 data-wiki-graph-pinned={node.pinned || undefined}
                 role="button"
@@ -147,6 +147,13 @@ export function WikiGraphCanvas({
                     strokeWidth={strokeWidth * 1.5}
                   />
                 )}
+
+                <circle
+                  className="invisible fill-none stroke-ring group-focus-visible/wiki-node:visible"
+                  data-wiki-graph-keyboard-ring=""
+                  r={radius + 4 / transform.k}
+                  strokeWidth={strokeWidth * 2}
+                />
 
                 <circle className="fill-background" r={radius} />
 

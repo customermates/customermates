@@ -9,6 +9,9 @@ const companyActions = vi.hoisted(() => ({
   getWebhookEventOptionsAction: vi.fn(),
 }));
 
+const captureApplicationError = vi.hoisted(() => vi.fn());
+
+vi.mock("@/core/errors/report-application-error", () => ({ captureApplicationError, reportApplicationError: vi.fn() }));
 vi.mock("../../../actions", () => companyActions);
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/records/actions", () => companyActions);
 
@@ -39,10 +42,10 @@ const SAVED_WEBHOOK = {
 const MEMBER_ID = "30000000-0000-4000-8000-000000000002";
 const OTHER_MEMBER_ID = "30000000-0000-4000-8000-000000000003";
 
-function makeStore(user = { id: MEMBER_ID, role: { isSystemRole: false } }) {
+function makeStore(user = { id: MEMBER_ID, role: { isSystemRole: false } }, can = true) {
   const rootStore = {
     registerModalStore: vi.fn(),
-    userStore: { user },
+    userStore: { user, can: () => can },
     webhooksStore: { upsertItem: vi.fn(), removeItem: vi.fn() },
   } as unknown as RootStore;
 
@@ -180,6 +183,41 @@ describe("WebhookModalStore delete", () => {
   ])("decides record access ownership for %s", (_label, user, recordOwnerUserId, owns) => {
     expect(makeStore(user).ownsRecordAccessOf({ recordOwnerUserId })).toBe(owns);
   });
+
+  it.each([
+    ["triggerFieldDeleted" as const, MEMBER_ID, "chooseTrigger"],
+    ["ownerInactive" as const, undefined, "takeOver"],
+    ["ownerAccessLost" as const, MEMBER_ID, "takeOver"],
+    ["triggerFieldDeleted" as const, OTHER_MEMBER_ID, "askAdmin"],
+    ["ownerInactive" as const, OTHER_MEMBER_ID, "askAdmin"],
+    ["ownerAccessLost" as const, OTHER_MEMBER_ID, "askAdmin"],
+    [null, OTHER_MEMBER_ID, null],
+  ])("for the pause %s of a webhook of %s the next step is %s", (pausedReason, recordOwnerUserId, nextStep) => {
+    const store = makeStore();
+    store.openWith({ ...SAVED_WEBHOOK, enabled: false, pausedReason, recordOwnerUserId });
+
+    expect(store.pausedNextStep).toBe(nextStep);
+  });
+
+  it.each([
+    [
+      "an admin takes over the webhook of somebody else",
+      { id: MEMBER_ID, role: { isSystemRole: true } },
+      true,
+      "takeOver",
+    ],
+    ["a role that may only read asks an admin", undefined, false, "askAdmin"],
+  ])("%s", (_name, user, can, nextStep) => {
+    const store = makeStore(user, can);
+    store.openWith({
+      ...SAVED_WEBHOOK,
+      enabled: false,
+      pausedReason: "ownerInactive",
+      recordOwnerUserId: can ? OTHER_MEMBER_ID : undefined,
+    });
+
+    expect(store.pausedNextStep).toBe(nextStep);
+  });
 });
 
 const COMPANY_ID = "30000000-0000-4000-8000-000000000010";
@@ -218,6 +256,29 @@ describe("WebhookModalStore event choices", () => {
     await store.loadEventOptions();
     expect(store.eventItems.map((item) => item.key)).toEqual(["messaging.message.received"]);
   });
+
+  it("says that the events could not be loaded, logs it, and loads them on the next try", async () => {
+    const store = makeStore();
+    const failure = new Error("offline");
+    companyActions.getWebhookEventOptionsAction.mockRejectedValueOnce(failure);
+    await store.loadEventOptions();
+    expect(store.eventsLoadFailed).toBe(true);
+    expect(captureApplicationError).toHaveBeenCalledExactlyOnceWith(failure);
+
+    companyActions.getWebhookEventOptionsAction.mockResolvedValue({ ok: true, data: ["record.created"] });
+    await store.loadEventOptions();
+    expect(store.eventsLoadFailed).toBe(false);
+    expect(store.eventItems.map((item) => item.key)).toEqual(["record.created"]);
+  });
+
+  it("logs why the lists and fields could not be loaded", async () => {
+    const store = makeStore();
+    const failure = new Error("offline");
+    companyActions.getRecordModelAction.mockRejectedValueOnce(failure);
+    await store.loadRecordModel();
+    expect(store.modelLoadFailed).toBe(true);
+    expect(captureApplicationError).toHaveBeenCalledExactlyOnceWith(failure);
+  });
 });
 
 describe("WebhookModalStore record triggers", () => {
@@ -237,6 +298,42 @@ describe("WebhookModalStore record triggers", () => {
       recordTrigger: trigger,
       expectedSchemaRevision: model.revision,
     });
+  });
+
+  it.each([
+    [
+      "leaves the record owner to the server when an admin takes a paused webhook over",
+      "ownerInactive",
+      true,
+      null,
+      undefined,
+    ],
+    ["sends the record owner an admin chose while taking over", "ownerInactive", true, MEMBER_ID, MEMBER_ID],
+    ["keeps the record owner while the webhook stays paused", "ownerInactive", false, null, OTHER_MEMBER_ID],
+    [
+      "keeps the record owner after a pause that has nothing to do with the owner",
+      "triggerFieldDeleted",
+      true,
+      null,
+      OTHER_MEMBER_ID,
+    ],
+  ] as const)("%s", async (_name, pausedReason, enabled, chosen, expected) => {
+    const store = makeStore({ id: MEMBER_ID, role: { isSystemRole: true } });
+    companyActions.getRecordModelAction.mockResolvedValue({ ok: true, data: model });
+    store.openWith({
+      ...SAVED_WEBHOOK,
+      events: ["record.created"],
+      enabled: false,
+      pausedReason,
+      recordOwnerUserId: OTHER_MEMBER_ID,
+    });
+    await store.loadRecordModel();
+    store.onChange("enabled", enabled);
+    if (chosen) store.onChange("recordOwnerUserId", chosen);
+    await store.onSubmit();
+
+    expect(submittedPayload()).toMatchObject({ enabled });
+    expect(submittedPayload().recordOwnerUserId).toBe(expected);
   });
 
   it("saves as soon as the lists are there when Save is pressed while they load", async () => {

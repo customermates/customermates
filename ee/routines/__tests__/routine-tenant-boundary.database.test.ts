@@ -1476,6 +1476,41 @@ describeDatabase("PrismaRoutineRepo tenant boundaries", () => {
     });
   });
 
+  it.each(["adminPaused", "repeatedFailures"])(
+    "keeps why a routine is paused when its owner saves another change: %s",
+    async (disabledReason) => {
+      const pausedRoutineId = randomUUID();
+      await insertRoutine(pausedRoutineId);
+      await client.query(`UPDATE "Routine" SET "enabled" = FALSE, "disabledReason" = $2 WHERE "id" = $1`, [
+        pausedRoutineId,
+        disabledReason,
+      ]);
+
+      const saved = await runWithTenant(tenant(ownerId), () =>
+        createTestRoutineRepo().upsertRoutineOrThrow({ id: pausedRoutineId, prompt: "Do more", enabled: false }),
+      );
+      expect(saved).toMatchObject({ prompt: "Do more", enabled: false, disabledReason });
+    },
+  );
+
+  it("leaves a routine paused by the plan for the plan to resume when its owner saves another change", async () => {
+    const pausedRoutineId = randomUUID();
+    await insertRoutine(pausedRoutineId);
+    await client.query(
+      `UPDATE "Routine" SET "enabled" = FALSE, "disabledReason" = 'planPaused', "pausedByPlanAt" = CURRENT_TIMESTAMP
+       WHERE "id" = $1`,
+      [pausedRoutineId],
+    );
+
+    const saved = await runWithTenant(tenant(ownerId), () =>
+      createTestRoutineRepo().upsertRoutineOrThrow({ id: pausedRoutineId, prompt: "Do more", enabled: false }),
+    );
+    expect(saved).toMatchObject({ prompt: "Do more", enabled: false, disabledReason: "planPaused" });
+
+    const stored = await client.query(`SELECT "pausedByPlanAt" FROM "Routine" WHERE "id" = $1`, [pausedRoutineId]);
+    expect(stored.rows[0]).toEqual({ pausedByPlanAt: expect.any(Date) });
+  });
+
   it("settles queued work without overwriting a newer routine outcome", async () => {
     const guardedRoutineId = randomUUID();
     const queuedRunId = randomUUID();

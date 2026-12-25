@@ -23,7 +23,9 @@ import { FormAutocompleteCountry } from "@/components/forms/form-autocomplete-co
 import { FormAutocompleteCurrency } from "@/components/forms/form-autocomplete-currency";
 import { FormFieldNotes } from "@/components/forms/form-field-notes";
 import { FormLabel } from "@/components/forms/form-label";
+import { useSavingLock } from "@/components/forms/use-saving-lock";
 import { DragHandle } from "@/components/shared/drag-handle";
+import { useSortableAnnouncements } from "@/components/shared/use-sortable-announcements";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
 import { Input } from "@/components/ui/input";
@@ -197,6 +199,7 @@ function OrderedListRow({
   onRemove: () => void;
 }) {
   const t = useTranslations();
+  const savingLock = useSavingLock(Boolean(disabled));
   const sortable = useSortable({ id: rowKey, disabled });
   const name = item.label.trim() || t("WorkspaceSetup.interview.entryLabel", { index: index + 1 });
   return (
@@ -209,10 +212,10 @@ function OrderedListRow({
       style={{ transform: CSS.Translate.toString(sortable.transform), transition: sortable.transition }}
     >
       <Input
+        {...savingLock}
         aria-describedby={errorId}
         aria-invalid={errorId ? true : undefined}
         aria-label={t("WorkspaceSetup.interview.entryLabel", { index: index + 1 })}
-        disabled={disabled}
         maxLength={SETUP_CUSTOM_TEXT_MAX}
         value={item.label}
         onChange={(event) => onChange({ ...item, label: event.target.value })}
@@ -243,6 +246,10 @@ function OrderedListField({ descriptor, value, onChange, disabled, errorId }: Fi
   const keys =
     rowKeys.length === items.length ? rowKeys : items.map((_, index) => rowKeys[index] ?? nextOrderedRowKey());
   if (keys !== rowKeys) setRowKeys(keys);
+  const accessibility = useSortableAnnouncements((id) => {
+    const index = keys.indexOf(id);
+    return items[index]?.label.trim() || t("WorkspaceSetup.interview.entryLabel", { index: index + 1 });
+  });
   const update = (next: OrderedItem[], nextKeys: string[]) => {
     setRowKeys(nextKeys);
     onChange({ format: "orderedList", items: next });
@@ -258,7 +265,13 @@ function OrderedListField({ descriptor, value, onChange, disabled, errorId }: Fi
   return (
     <div className="flex flex-col gap-2">
       <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2">
-        <DndContext collisionDetection={closestCenter} id={dndId} sensors={sensors} onDragEnd={handleDragEnd}>
+        <DndContext
+          accessibility={accessibility}
+          collisionDetection={closestCenter}
+          id={dndId}
+          sensors={sensors}
+          onDragEnd={handleDragEnd}
+        >
           <SortableContext items={keys} strategy={verticalListSortingStrategy}>
             <ol aria-label={descriptor.label} className="col-span-full grid grid-cols-subgrid gap-y-2">
               {items.map((item, index) => (
@@ -370,6 +383,7 @@ function RangeField({
 }: FieldProps<"range"> & { currency: string | null }) {
   const t = useTranslations();
   const locale = useLocale();
+  const savingLock = useSavingLock(Boolean(disabled));
   const [minText, setMinText] = useState(numberText(value?.min));
   const [maxText, setMaxText] = useState(numberText(value?.max));
   const [synced, setSynced] = useState(value);
@@ -385,6 +399,7 @@ function RangeField({
     if (min !== null) onChange({ format: "range", min, max: descriptor.single ? null : parse(nextMax) });
   };
   const settle = () => {
+    if (disabled) return;
     const rawMin = parse(minText);
     if (rawMin === null) {
       setMinText(numberText(value?.min));
@@ -409,11 +424,11 @@ function RangeField({
     <div className="flex flex-wrap items-center gap-2">
       <div className={cn("flex items-center gap-2", !descriptor.single && "min-w-48 flex-1 sm:flex-none")}>
         <Input
+          {...savingLock}
           aria-describedby={errorId}
           aria-invalid={errorId ? true : undefined}
           aria-label={descriptor.single ? descriptor.label : t("WorkspaceSetup.interview.rangeFrom")}
           className={boundClassName}
-          disabled={disabled}
           inputMode="decimal"
           max={descriptor.max}
           min={descriptor.min}
@@ -433,11 +448,11 @@ function RangeField({
             </span>
 
             <Input
+              {...savingLock}
               aria-describedby={errorId}
               aria-invalid={errorId ? true : undefined}
               aria-label={t("WorkspaceSetup.interview.rangeTo")}
               className={boundClassName}
-              disabled={disabled}
               inputMode="decimal"
               max={descriptor.max}
               min={descriptor.min}
@@ -460,11 +475,12 @@ function RangeField({
 
 function ShortTextField({ descriptor, value, onChange, disabled, errorId }: FieldProps<"shortText">) {
   const t = useTranslations();
+  const savingLock = useSavingLock(Boolean(disabled));
   const props = {
+    ...savingLock,
     "aria-describedby": errorId,
     "aria-invalid": errorId ? true : undefined,
     "aria-label": descriptor.label,
-    disabled,
     maxLength: descriptor.maxLength,
     placeholder:
       descriptor.placeholder ?? (descriptor.optional ? t("WorkspaceSetup.interview.optionalPlaceholder") : undefined),

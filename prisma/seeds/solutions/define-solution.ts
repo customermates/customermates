@@ -96,12 +96,11 @@ export const rangeAt = (offset: number, time: string, minutes: number): RangeAtR
 });
 
 /**
- * A typed-in address: real city and postal code with a common street, stored unverified at the approximate centre of
- * its postal code (`lat`/`lon`), as the server stores a typed address; maps place it there.
+ * A typed-in address: real city and postal code without a street, because somebody may live or work there, stored
+ * unverified at the approximate centre of its postal code (`lat`/`lon`), as the server stores a typed address; maps
+ * place it there.
  */
 export type AddressInput = {
-  street: string;
-  line2?: string;
   postalCode: string;
   city: string;
   region?: string;

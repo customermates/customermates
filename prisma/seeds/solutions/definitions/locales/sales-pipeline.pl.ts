@@ -4,12 +4,7 @@ import type { Strings } from "../sales-pipeline";
 export const pl: Strings = {
   company: "Wartair Technika Sprężonego Powietrza",
   website: "https://wartair.example",
-  phones: {
-    office: {
-      templates: ["+48 22 000 0###"],
-      start: 20,
-    },
-  },
+  phones: { office: { templates: ["+49 30 23125 5##"], start: 0 } },
   selfTitle: "Dyrektor sprzedaży",
   money: (amount: number) => `${groupDigits(amount, " ", ",")} zł`,
   lists: {
@@ -115,7 +110,6 @@ export const pl: Strings = {
   },
   addresses: {
     halden: address({
-      street: "ul. Forteczna 30",
       postalCode: "61-362",
       city: "Poznań",
       countryCode: "pl",
@@ -123,7 +117,6 @@ export const pl: Strings = {
       lon: 16.937,
     }),
     corwin: address({
-      street: "ul. Fordońska 130",
       postalCode: "85-720",
       city: "Bydgoszcz",
       countryCode: "pl",
@@ -131,7 +124,6 @@ export const pl: Strings = {
       lon: 18.0568,
     }),
     ashby: address({
-      street: "ul. Zemborzycka 55",
       postalCode: "20-445",
       city: "Lublin",
       countryCode: "pl",
@@ -139,7 +131,6 @@ export const pl: Strings = {
       lon: 22.5661,
     }),
     lakemont: address({
-      street: "ul. Kociewska 44",
       postalCode: "87-100",
       city: "Toruń",
       countryCode: "pl",
@@ -147,7 +138,6 @@ export const pl: Strings = {
       lon: 18.6509,
     }),
     pemberton: address({
-      street: "ul. Częstochowska 27",
       postalCode: "62-800",
       city: "Kalisz",
       countryCode: "pl",
@@ -155,7 +145,6 @@ export const pl: Strings = {
       lon: 18.0934,
     }),
     redfern: address({
-      street: "ul. Poznańska 25",
       postalCode: "62-020",
       city: "Swarzędz",
       countryCode: "pl",
@@ -163,7 +152,6 @@ export const pl: Strings = {
       lon: 17.0844,
     }),
     stoneleigh: address({
-      street: "ul. Strzegomska 56",
       postalCode: "54-428",
       city: "Wrocław",
       countryCode: "pl",
@@ -171,7 +159,6 @@ export const pl: Strings = {
       lon: 16.9798,
     }),
     whitcombe: address({
-      street: "ul. Toruńska 16",
       postalCode: "44-104",
       city: "Gliwice",
       countryCode: "pl",
@@ -179,7 +166,6 @@ export const pl: Strings = {
       lon: 18.675,
     }),
     marlow: address({
-      street: "ul. Kcyńska 10",
       postalCode: "62-100",
       city: "Wągrowiec",
       countryCode: "pl",
@@ -187,7 +173,6 @@ export const pl: Strings = {
       lon: 17.2173,
     }),
     castleford: address({
-      street: "ul. Wojska Polskiego 19",
       postalCode: "97-300",
       city: "Piotrków Trybunalski",
       countryCode: "pl",
@@ -195,7 +180,6 @@ export const pl: Strings = {
       lon: 19.6646,
     }),
     eastbrook: address({
-      street: "ul. Wielicka 280",
       postalCode: "30-663",
       city: "Kraków",
       countryCode: "pl",
@@ -203,7 +187,6 @@ export const pl: Strings = {
       lon: 20.0,
     }),
     fairhaven: address({
-      street: "ul. Przybyszewskiego 176",
       postalCode: "92-335",
       city: "Łódź",
       countryCode: "pl",
@@ -211,7 +194,6 @@ export const pl: Strings = {
       lon: 19.5227,
     }),
     northgate: address({
-      street: "ul. Dojazdowa 30",
       postalCode: "82-300",
       city: "Elbląg",
       countryCode: "pl",
@@ -219,7 +201,6 @@ export const pl: Strings = {
       lon: 19.3981,
     }),
     brookfield: address({
-      street: "ul. Oleska 78",
       postalCode: "45-235",
       city: "Opole",
       countryCode: "pl",

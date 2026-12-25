@@ -117,6 +117,17 @@ describe("TrashStore", () => {
     expect(sonner.toast.success).toHaveBeenLastCalledWith('Trash.restored:{"count":1}', expect.anything());
   });
 
+  it("says what the deleting surface moved when it names it", () => {
+    const { store } = makeStore();
+
+    store.announceMovedToTrash({ trashBatchId: BATCH_ID, message: "2 examples removed" });
+
+    expect(sonner.toast.success).toHaveBeenCalledExactlyOnceWith(
+      "2 examples removed",
+      expect.objectContaining({ action: expect.objectContaining({ label: "Trash.undo" }) }),
+    );
+  });
+
   it("says why nothing came back and reports dropped links", async () => {
     const { store } = makeStore();
     trashActions.restoreTrashAction.mockResolvedValueOnce({
@@ -295,7 +306,7 @@ describe("TrashStore", () => {
   });
 
   it("shows one toast for a background delete and turns it into Undo when the move completes", async () => {
-    const { store } = makeStore();
+    const { store, invalidate } = makeStore();
     recordActions.getRecordOperationAction.mockResolvedValue({
       ok: true,
       data: {
@@ -319,6 +330,7 @@ describe("TrashStore", () => {
     expect(message).toBe("Trash.movedToTrash");
     expect(options.id).toBe("toast-1");
     expect(options.action.label).toBe("Trash.undo");
+    expect(invalidate).toHaveBeenCalledOnce();
   });
 
   it("keeps items restoring until a background restore completes", async () => {

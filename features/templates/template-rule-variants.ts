@@ -2,7 +2,7 @@ import type { TemplateLocale, TemplateRule } from "./template-spec.schema";
 
 import { countryCodeFor } from "@/i18n/locale-registry";
 
-import { COUNTRY_PATTERN } from "./template-spec.schema";
+import { COUNTRY_PATTERN } from "./template-keys";
 
 type RuleCopy = TemplateLocale["rules"][string];
 

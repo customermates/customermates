@@ -7,17 +7,13 @@ import { toast } from "sonner";
 import type { NotificationPreferencesDto } from "@/features/notifications/notification.schema";
 
 import { NOTIFICATION_PREFERENCES_ANCHOR } from "@/app/components/notifications/notification-links";
-import { AppCard } from "@/components/card/app-card";
-import { AppCardBody } from "@/components/card/app-card-body";
-import { AppCardHeader } from "@/components/card/app-card-header";
+import { fieldHintId } from "@/components/forms/field-ids";
 import { FormIsoDatePicker } from "@/components/forms/form-iso-date-picker";
-import { Label } from "@/components/ui/label";
+import { SettingsPanel, SettingsPanelMessage, SettingsPanelSetting } from "@/components/shared/settings-panel";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Switch } from "@/components/ui/switch";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
-import { cn } from "@/core/utils/cn";
 import { browserTimeZone } from "@/core/utils/time-zone";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { NOTIFICATION_EMAIL_MODES } from "@/features/notifications/notification.schema";
@@ -32,7 +28,7 @@ type Preference = NotificationPreferencesDto["preferences"][number];
 type Answer = Awaited<ReturnType<typeof setNotificationPreferencesAction | typeof setNotificationPauseAction>>;
 
 const PAUSE_DEFAULT_DAYS = 7;
-const STACKED_CLASS = "@max-[40rem]/emails:block";
+const PAUSE_SWITCH_ID = "notification-pause";
 
 function withChoice(preferences: Preference[], choice: Preference) {
   return preferences.map((item) => (item.kind === choice.kind ? choice : item));
@@ -96,107 +92,82 @@ export function NotificationPreferencesCard({ initial }: Props) {
 
   if (initial.emailConfigured === false) {
     return (
-      <AppCard className="scroll-mt-20" id={NOTIFICATION_PREFERENCES_ANCHOR}>
-        <AppCardHeader className="flex-col items-start gap-1">
-          <h2 className="text-base font-semibold">{t("Notifications.preferences.title")}</h2>
-        </AppCardHeader>
-
-        <AppCardBody>
-          <p className="text-sm text-muted-foreground" data-notification-email-unconfigured="">
-            {t("Notifications.preferences.emailNotConfigured")}
-          </p>
-        </AppCardBody>
-      </AppCard>
+      <SettingsPanel id={NOTIFICATION_PREFERENCES_ANCHOR} title={t("Notifications.preferences.title")}>
+        <SettingsPanelMessage>
+          <span data-notification-email-unconfigured="">{t("Notifications.preferences.emailNotConfigured")}</span>
+        </SettingsPanelMessage>
+      </SettingsPanel>
     );
   }
 
   return (
-    <AppCard className="scroll-mt-20" id={NOTIFICATION_PREFERENCES_ANCHOR}>
-      <AppCardHeader className="flex-col items-start gap-1">
-        <h2 className="text-base font-semibold">{t("Notifications.preferences.title")}</h2>
+    <SettingsPanel
+      description={t("Notifications.preferences.description")}
+      id={NOTIFICATION_PREFERENCES_ANCHOR}
+      title={t("Notifications.preferences.title")}
+    >
+      {preferences.map((preference) => {
+        const kindLabel = t(`Notifications.kinds.${preference.kind}`);
+        const choiceId = `notification-${preference.kind}`;
 
-        <p className="text-sm text-muted-foreground">{t("Notifications.preferences.description")}</p>
-      </AppCardHeader>
+        return (
+          <SettingsPanelSetting
+            key={preference.kind}
+            data-notification-kind={preference.kind}
+            hint={t(`Notifications.kindHelp.${preference.kind}`)}
+            hintId={fieldHintId(choiceId)}
+            label={kindLabel}
+          >
+            <SegmentedControl
+              className="w-full @lg/panel:w-fit"
+              describedBy={fieldHintId(choiceId)}
+              idPrefix={choiceId}
+              items={NOTIFICATION_EMAIL_MODES.map((mode) => ({
+                value: mode,
+                label: t(`Notifications.emailMode.${mode}`),
+                disabled: pausedUntil !== null,
+                controls: false as const,
+              }))}
+              label={t("Notifications.preferences.modeLabel", { kind: kindLabel })}
+              listClassName="@max-lg/panel:h-auto @max-lg/panel:grid-flow-row @max-lg/panel:[&>*]:h-8 @lg/panel:w-max @lg/panel:auto-cols-max"
+              value={preference.emailMode}
+              onValueChange={(emailMode) => change({ ...preference, emailMode })}
+            />
+          </SettingsPanelSetting>
+        );
+      })}
 
-      <AppCardBody className="@container/emails">
-        <Table className={cn("w-full", STACKED_CLASS)}>
-          <TableHeader className="@max-[40rem]/emails:hidden">
-            <TableRow>
-              <TableHead>{t("Notifications.preferences.kind")}</TableHead>
+      <SettingsPanelSetting
+        aria-label={t("Notifications.preferences.pause")}
+        hint={t("Notifications.preferences.pauseHelp")}
+        htmlFor={PAUSE_SWITCH_ID}
+        label={t("Notifications.preferences.pause")}
+        role="group"
+      >
+        <Switch
+          aria-describedby={fieldHintId(PAUSE_SWITCH_ID)}
+          checked={pausedUntil !== null}
+          className="@xl/panel:order-last"
+          id={PAUSE_SWITCH_ID}
+          pending={pausing}
+          onCheckedChange={togglePause}
+        />
 
-              <TableHead>{t("Notifications.preferences.title")}</TableHead>
-            </TableRow>
-          </TableHeader>
-
-          <TableBody className={STACKED_CLASS}>
-            {preferences.map((preference) => {
-              const kindLabel = t(`Notifications.kinds.${preference.kind}`);
-
-              return (
-                <TableRow key={preference.kind} className={STACKED_CLASS} data-notification-kind={preference.kind}>
-                  <TableCell className={cn("align-middle whitespace-normal", STACKED_CLASS)}>
-                    <div className="flex min-w-0 flex-col gap-0.5">
-                      <span className="text-sm font-medium">{kindLabel}</span>
-
-                      <p className="text-xs text-muted-foreground">{t(`Notifications.kindHelp.${preference.kind}`)}</p>
-                    </div>
-                  </TableCell>
-
-                  <TableCell
-                    className={cn(
-                      "w-px align-middle @max-[40rem]/emails:w-full @max-[40rem]/emails:pt-0 @max-[40rem]/emails:pb-3",
-                      STACKED_CLASS,
-                    )}
-                  >
-                    <SegmentedControl
-                      idPrefix={`notification-${preference.kind}`}
-                      items={NOTIFICATION_EMAIL_MODES.map((mode) => ({
-                        value: mode,
-                        label: t(`Notifications.emailMode.${mode}`),
-                        disabled: pausedUntil !== null,
-                      }))}
-                      label={t("Notifications.preferences.modeLabel", { kind: kindLabel })}
-                      listClassName="@max-lg/emails:h-auto @max-lg/emails:grid-flow-row @max-lg/emails:[&>*]:h-8 @lg/emails:w-max @lg/emails:auto-cols-max"
-                      value={preference.emailMode}
-                      onValueChange={(emailMode) => change({ ...preference, emailMode })}
-                    />
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
-
-        <div className="flex flex-col gap-2 border-t border-border pt-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <Switch
-                checked={pausedUntil !== null}
-                id="notification-pause"
-                pending={pausing}
-                onCheckedChange={togglePause}
-              />
-
-              <Label htmlFor="notification-pause">{t("Notifications.preferences.pause")}</Label>
-            </div>
-
-            {pausedUntil ? (
-              <FormIsoDatePicker
-                className="w-56"
-                clearable={false}
-                id="notification-pause-until"
-                label={null}
-                min={addDaysToIso(isoDateOf(new Date()), 1)}
-                placeholder={t("Notifications.preferences.pauseDate")}
-                value={pausedUntil}
-                onValueChange={moveEnd}
-              />
-            ) : null}
+        {pausedUntil ? (
+          <div className="basis-full @xl/panel:basis-auto">
+            <FormIsoDatePicker
+              className="w-56"
+              clearable={false}
+              id="notification-pause-until"
+              label={null}
+              min={addDaysToIso(isoDateOf(new Date()), 1)}
+              placeholder={t("Notifications.preferences.pauseDate")}
+              value={pausedUntil}
+              onValueChange={moveEnd}
+            />
           </div>
-
-          <p className="text-xs text-muted-foreground">{t("Notifications.preferences.pauseHelp")}</p>
-        </div>
-      </AppCardBody>
-    </AppCard>
+        ) : null}
+      </SettingsPanelSetting>
+    </SettingsPanel>
   );
 }

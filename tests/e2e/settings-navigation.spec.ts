@@ -192,7 +192,7 @@ test("profile settings show the unsaved-changes bar only while edits are pending
 
   await firstName.fill(edited);
   await expect(bar).toBeVisible();
-  await expect(bar).toHaveAttribute("role", "status");
+  await expect(page.getByRole("status").filter({ hasText: "Unsaved changes" })).toHaveCount(1);
   await expect(bar).toContainText("Unsaved changes");
   expect((await firstName.boundingBox())?.y).toBe(cleanTop);
   await page.locator("#settings-profile-cancel").click();

@@ -22,12 +22,14 @@ import { isCanonicalInactiveErrorType } from "@/features/auth/account-state";
 import { clearSessionHintDocumentAttribute } from "@/features/auth/session-hint";
 import { ONBOARDING_INTENT_QUERY_PARAM } from "@/features/company/onboarding-intent-url";
 import { FallbackWorkspaceSlugProvider, usePathname, useRouter } from "@/i18n/navigation";
+import { MAIN_CONTENT_ID, SkipLink } from "@/components/layout/skip-link";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { AppLocalePreferenceSync } from "@/components/shared/app-locale-preference-sync";
 
 import { ProtectedEnhancementsProvider } from "./protected-enhancements-context";
 import { accountStateForPath } from "./account-state-for-path";
+import { BarePage } from "./bare-page";
 import { resolveNavigationShell } from "./navigation-shell";
 import { PublicScrollport } from "./public-scrollport";
 import { ControlFocus } from "@/components/focus/control-focus";
@@ -151,7 +153,7 @@ export function NavigationSwitch({
   ]);
 
   let shell: React.ReactNode;
-  if (shellMode === "bare") shell = <div className="flex h-dvh min-h-0 flex-col overflow-y-auto">{children}</div>;
+  if (shellMode === "bare") shell = <BarePage>{children}</BarePage>;
   else if (shellMode === "public") {
     shell = (
       <PublicScrollport
@@ -169,13 +171,15 @@ export function NavigationSwitch({
         defaultOpen={currentAccountState === "onboarding" ? false : defaultSidebarOpen}
         defaultWidth={defaultSidebarWidth}
       >
+        <SkipLink />
+
         {sidebarUser ? (
           <FallbackWorkspaceSlugProvider slug={workspaces.find((workspace) => workspace.isCurrent)?.slug ?? null}>
             <AppSidebar mode="restricted" user={sidebarUser} />
           </FallbackWorkspaceSlugProvider>
         ) : null}
 
-        <SidebarInset className="min-w-0 overflow-x-clip">
+        <SidebarInset className="min-w-0 overflow-x-clip" id={MAIN_CONTENT_ID}>
           <ShellHeader />
 
           <div className="flex flex-1 flex-col min-w-0 overflow-y-auto overflow-x-clip [--table-sticky-top:0px]">
@@ -187,6 +191,8 @@ export function NavigationSwitch({
   } else {
     shell = (
       <SidebarProvider defaultOpen={defaultSidebarOpen} defaultWidth={defaultSidebarWidth}>
+        <SkipLink />
+
         <AppSidebar
           channelsNeedingActionCount={channelsNeedingActionCount}
           emailVerified={emailVerified}
@@ -202,7 +208,7 @@ export function NavigationSwitch({
           user={sidebarUser}
         />
 
-        <SidebarInset className="min-w-0 overflow-x-clip">
+        <SidebarInset className="min-w-0 overflow-x-clip" id={MAIN_CONTENT_ID}>
           <TopBarActionsProvider>
             <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-clip overflow-y-auto [--table-sticky-top:4rem] [&:has([data-joins-top-bar])>header]:border-b-0">
               <AppTopBar operatorConsoleVisible={operatorConsoleVisible} />

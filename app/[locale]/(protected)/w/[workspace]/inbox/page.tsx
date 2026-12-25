@@ -1,3 +1,8 @@
+import type { Metadata } from "next";
+
+import { cache } from "react";
+import { getTranslations } from "next-intl/server";
+
 import { Resource } from "@/generated/prisma";
 
 import { InboxList } from "./components/inbox-list";
@@ -11,6 +16,8 @@ import {
   getGetMessagingThreadsInteractor,
   getListReviewDraftsInteractor,
 } from "@/core/di";
+import { openedTitle } from "@/core/navigation/opened-title";
+import { deriveThreadDisplay } from "@/ee/messaging/thread-display";
 import { requireAccess } from "@/features/auth/next/require";
 import { readSurfaceParams } from "@/core/data-view/next/read-surface-params";
 import { SURFACE } from "@/core/data-view/data-view-keys";
@@ -27,6 +34,19 @@ const LATEST_THREAD_ID = "latest";
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
+
+const readThread = cache((threadId: string) => getGetMessagingThreadInteractor().invoke({ threadId }));
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const t = await getTranslations();
+  const page = t("NavigationBar.inbox");
+  const { threadId } = await searchParams;
+  const opened = typeof threadId === "string" && threadId !== LATEST_THREAD_ID ? threadId : null;
+  if (!opened || env.APP_MODE === "self-hosted") return { title: page };
+  await requireAccess({ resource: Resource.inboxMessages });
+  const found = await readThread(opened);
+  return { title: found.ok ? openedTitle(deriveThreadDisplay(found.data.thread, t).displayName, page) : page };
+}
 
 export default async function InboxPage({ searchParams }: Props) {
   await requireAccess({ resource: Resource.inboxMessages });
@@ -60,7 +80,7 @@ export default async function InboxPage({ searchParams }: Props) {
 
   const threadId = requestedThreadId;
 
-  const threadResult = threadId ? await getGetMessagingThreadInteractor().invoke({ threadId }) : null;
+  const threadResult = threadId ? await readThread(threadId) : null;
 
   if (threadResult && !threadResult.ok) redirect(await appRedirectHref("/inbox"));
 

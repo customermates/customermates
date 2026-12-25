@@ -3,9 +3,7 @@ import type { Strings } from "../startups";
 export const nl: Strings = {
   company: "Keurwerk",
   website: "https://keurwerk-software.example",
-  phones: {
-    mobile: { templates: ["+31 6 0000 0###"], start: 10 },
-  },
+  phones: { mobile: { templates: ["+49 30 23125 ###"], start: 300 } },
   selfTitle: "Medeoprichter en CEO",
   lists: {
     organization: ["Bedrijf", "Bedrijven", "Fabrikanten aan wie we verkopen of met wie we praten."],
@@ -551,18 +549,18 @@ export const nl: Strings = {
   },
   countryCode: "nl",
   addresses: {
-    precision: ["Meerenakkerweg 10", "5652 AT", "Noord-Brabant", 51.4282, 5.4401],
-    castings: ["Edisonstraat 5", "7006 RA", "Gelderland", 51.9695, 6.261],
-    plastics: ["Twentepoort Oost 1", "7609 RG", "Overijssel", 52.3281, 6.6528],
-    valves: ["Industriestraat 13", "7553 CK", "Overijssel", 52.258, 6.7887],
-    packaging: ["Kanaal Zuid 6", "7332 BB", "Gelderland", 52.2084, 5.9767],
-    springs: ["Kanaaldijk N.O. 20", "5701 SB", "Noord-Brabant", 51.482, 5.6536],
-    pumps: ["Marsweg 1", "8013 PD", "Overijssel", 52.5034, 6.1203],
-    optics: ["Poortweg 12", "2612 PA", "Zuid-Holland", 52.0093, 4.3788],
-    furniture: ["Industrieweg 1", "8444 AR", "Friesland", 52.9358, 5.9454],
-    coatings: ["Marconistraat 10", "4702 SK", "Noord-Brabant", 51.5398, 4.4753],
-    gears: ["Kraaivenstraat 1", "5048 AB", "Noord-Brabant", 51.5888, 5.0665],
-    molds: ["Maasbreeseweg 215", "5927 NZ", "Limburg", 51.3657, 6.1148],
+    precision: ["5652 AT", "Noord-Brabant", 51.4282, 5.4401],
+    castings: ["7006 RA", "Gelderland", 51.9695, 6.261],
+    plastics: ["7609 RG", "Overijssel", 52.3281, 6.6528],
+    valves: ["7553 CK", "Overijssel", 52.258, 6.7887],
+    packaging: ["7332 BB", "Gelderland", 52.2084, 5.9767],
+    springs: ["5701 SB", "Noord-Brabant", 51.482, 5.6536],
+    pumps: ["8013 PD", "Overijssel", 52.5034, 6.1203],
+    optics: ["2612 PA", "Zuid-Holland", 52.0093, 4.3788],
+    furniture: ["8444 AR", "Friesland", 52.9358, 5.9454],
+    coatings: ["4702 SK", "Noord-Brabant", 51.5398, 4.4753],
+    gears: ["5048 AB", "Noord-Brabant", 51.5888, 5.0665],
+    molds: ["5927 NZ", "Limburg", 51.3657, 6.1148],
   },
   files: {
     questionnaire: {

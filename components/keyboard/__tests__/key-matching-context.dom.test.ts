@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { hasBlockingOverlay, isTypingTarget, singleKeyShortcutBlocked } from "../key-matching";
+import { hasBlockingOverlay, isTypingTarget, singleKeyShortcutBlocked, writesCharacter } from "../key-matching";
 
 function mount(html: string) {
   document.body.innerHTML = html;
@@ -65,6 +65,25 @@ describe("typing contexts", () => {
     expect(singleKeyShortcutBlocked(keydown(byId("option")), document)).toBe(true);
     expect(singleKeyShortcutBlocked(keydown(byId("mate")), document)).toBe(true);
     expect(singleKeyShortcutBlocked(keydown(byId("page"), { isComposing: true }), document)).toBe(true);
+  });
+});
+
+describe("a key that writes a character", () => {
+  it.each<[string, KeyboardEventInit, boolean, boolean]>([
+    ["a letter", {}, true, true],
+    ["a capital letter", { key: "C", shiftKey: true }, true, true],
+    ["a letter with AltGr", { key: "ć", ctrlKey: true, altKey: true, modifierAltGraph: true }, true, true],
+    ["a letter with Option, which other keyboards use for menus", { key: "ç", altKey: true }, true, false],
+    ["a shortcut with Ctrl", { ctrlKey: true }, false, false],
+    ["a shortcut with Cmd", { metaKey: true }, false, false],
+    ["the space bar", { key: " " }, false, false],
+    ["a key with a name", { key: "F2" }, false, false],
+    ["a letter that is still being composed", { isComposing: true }, false, false],
+  ])("is or is not %s", (_title, init, onMac, elsewhere) => {
+    const event = keydown(document.body, init);
+
+    expect(writesCharacter(event, "mac")).toBe(onMac);
+    expect(writesCharacter(event, "other")).toBe(elsewhere);
   });
 });
 

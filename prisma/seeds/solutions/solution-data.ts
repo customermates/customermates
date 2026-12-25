@@ -144,8 +144,8 @@ export function storyInstant(story: Pick<Story, "timeZone">, day: number, time: 
 
 function storyAddress(input: AddressInput): RecordAddress {
   const address = unverifiedRecordAddress({
-    street: input.street,
-    line2: input.line2 ?? null,
+    street: null,
+    line2: null,
     postalCode: input.postalCode,
     city: input.city,
     region: input.region ?? null,
@@ -154,7 +154,7 @@ function storyAddress(input: AddressInput): RecordAddress {
     location: null,
     verification: { status: "unverified", provider: null, checkedAt: null },
   });
-  if (!address) throw new Error(`Address ${input.street} has no parts`);
+  if (!address) throw new Error(`Address ${input.postalCode} has no parts`);
   const round = (value: number) => Math.round(value * 1e5) / 1e5;
   return { ...address, location: { lat: round(input.lat), lon: round(input.lon), precision: "postcode" } };
 }

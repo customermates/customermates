@@ -183,7 +183,7 @@ test("allows hiding and keyboard reordering the name column and persists both th
   await drag.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
   await page.keyboard.press("ArrowDown");
   const notesId = presetId(companyId, "organization.notes");
-  await expect(page.locator('[role="status"][aria-live="assertive"]').filter({ hasText: `Draggable item ${nameId}` })).toContainText(`was moved over droppable area ${notesId}`);
+  await expect(page.locator('[role="status"][aria-live="assertive"]').filter({ hasText: /Name is now at place 2 of \d+\./ })).toHaveCount(1);
   await page.keyboard.press("Space");
   await expect(drag).not.toHaveAttribute("aria-pressed", "true");
   await checkbox.uncheck();

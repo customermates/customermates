@@ -359,7 +359,7 @@ describeDatabase("Workspace Wiki authenticated MCP transport", () => {
       "Fetch every relevant wiki:<uuid> result at its returned offset",
     );
     expect(initialized.data?.result?.instructions).toContain(
-      "manage_wiki_pages lists and searches Knowledge Base pages",
+      "manage_wiki_pages: a search hit's offset is valid for its get action, not for fetch.",
     );
 
     const listedTools = await rpc(managerApiKey, mcpBody("tools/list", 2), initialized.sessionId);

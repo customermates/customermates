@@ -270,7 +270,9 @@ export const RecordWidgetEditor = observer(
               const interval = RECORD_MEASURE_DATE_INTERVALS.find((candidate) => candidate === value);
               store.onChange(
                 "measure.groupBy",
-                interval ? { ...grouping, dateInterval: interval, timeZone: browserTimeZone() } : grouping,
+                interval
+                  ? { ...grouping, dateInterval: interval, timeZone: measure.source.timeZone ?? browserTimeZone() }
+                  : grouping,
               );
               store.onChange(
                 "measure.groupLimit",

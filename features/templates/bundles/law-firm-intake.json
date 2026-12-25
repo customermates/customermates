@@ -2560,7 +2560,7 @@
         "conflict_check_field": "Cada consulta registra su comprobación de conflictos.",
         "urgent_deadline_field": "Cada consulta registra el plazo más próximo conocido.",
         "inquiries_board_view": "Las consultas se abren como tablero por fase.",
-        "conflict_check_page": "La base de conocimiento contiene una página sobre el conflicto de intereses."
+        "conflict_check_page": "La base de conocimientos contiene una página sobre el conflicto de intereses."
       },
       "page": {
         "metaTitle": "Alta de clientes en despachos: conflictos, plazos y encargo",

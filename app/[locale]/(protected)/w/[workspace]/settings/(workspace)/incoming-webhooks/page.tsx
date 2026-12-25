@@ -8,6 +8,7 @@ import {
 import { FREE_PLAN_ID } from "@/core/commercial/plan-catalog";
 import { FreePlanFeatureOverlay } from "@/app/components/upsell/free-plan-feature-overlay";
 import { IncomingWebhooksPageView } from "@/components/incoming-webhook/incoming-webhooks-page-view";
+import { pageTitle } from "@/core/navigation/next/page-title";
 import { requireAccess } from "@/features/auth/next/require";
 import { readSurfaceParams } from "@/core/data-view/next/read-surface-params";
 import { SURFACE } from "@/core/data-view/data-view-keys";
@@ -17,6 +18,8 @@ import { unwrapPage } from "@/core/validation/next/unwrap-page";
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
+
+export const generateMetadata = pageTitle("SettingsNav.incomingWebhooks");
 
 export default async function CompanyIncomingWebhooksPage({ searchParams }: Props) {
   await requireAccess({ resource: Resource.api });

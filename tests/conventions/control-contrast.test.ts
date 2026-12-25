@@ -19,7 +19,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Toggle } from "@/components/ui/toggle";
 
 import { ControlLook, THEMES } from "../helpers/control-look";
-import { ThemeColors, type Color, type Theme } from "../helpers/theme-colors";
+import { ThemeColors, contrast, over, type Color, type Theme } from "../helpers/theme-colors";
 import { classCombinations, possibleTexts } from "./class-combinations";
 import { REPO_SCAN_TIMEOUT_MS, isTestPath, readSourceText, repoFiles } from "./walk";
 
@@ -27,6 +27,8 @@ type ButtonKind = NonNullable<VariantProps<typeof buttonVariants>["variant"]>;
 
 const READABLE = 4.5;
 const NOTICEABLE = 3;
+const EDGE_OF_A_FIELD = 1.45;
+const ONE_STEP = 1.05;
 const BORDER_WIDTH = 1;
 const GROUNDS = ["--background", "--card", "--sidebar"];
 const STATES: Record<string, string[]> = {
@@ -197,6 +199,18 @@ describe("contrast of controls", () => {
       expect(below(READABLE, (theme, ground) => look.textContrast(theme, ground, ["hover"]))).toEqual([]);
     },
   );
+
+  it("the edge of a field can be seen on every ground and is stronger than the edge of a card", () => {
+    const strength = (edge: string, theme: Theme, ground: string) => {
+      const colours = new ThemeColors(theme);
+      const behind = colours.color(ground);
+      return contrast(over(colours.color(edge), behind), behind);
+    };
+    const field = (theme: Theme, ground: string) => strength("--input", theme, ground);
+    const card = (theme: Theme, ground: string) => strength("--border", theme, ground);
+    expect(below(EDGE_OF_A_FIELD, field)).toEqual([]);
+    expect(below(ONE_STEP, (theme, ground) => field(theme, ground) / card(theme, ground))).toEqual([]);
+  });
 
   it.each(CONTROLS.map((look) => [look.name, look] as const))("shows where the keyboard is: %s", (_name, look) => {
     expect(below(NOTICEABLE, (theme, ground) => look.keyboardMarkContrast(theme, ground))).toEqual([]);

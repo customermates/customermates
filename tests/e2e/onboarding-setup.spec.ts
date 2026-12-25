@@ -4,6 +4,7 @@ import type { Page } from "@playwright/test";
 import type { Client } from "pg";
 import type { BrowserWorkspace } from "./workspace";
 
+import { presetId } from "../../features/records/crm-preset";
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { moveWithKeyboard } from "./keyboard-drag";
@@ -19,9 +20,7 @@ cloudOnly("The guided workspace setup runs in the cloud only");
 
 const wizard = englishMessages.OnboardingWizard;
 const steps = wizard.steps;
-const goal = wizard.goal;
 const setup = englishMessages.WorkspaceSetup;
-const ONBOARDING_CONNECT_KEY = "customermates:onboarding-connect";
 
 /**
  * Skipping the last step can end in a full load of the dashboard. Firefox then reports the fonts the onboarding page
@@ -44,6 +43,12 @@ async function openWorkspaceWithTeam(
   teamSize: string,
 ) {
   const companyId = await openQuestionsOfNewWorkspace(page, database, workspace, name);
+  // A reload before the setup exists lets the next page record the job again, which opens a finished setup step again.
+  await expect
+    .poll(
+      async () => (await database.query('SELECT 1 FROM "WorkspaceSetup" WHERE "companyId"=$1', [companyId])).rowCount,
+    )
+    .toBe(1);
   await database.query('UPDATE "Company" SET "teamSize"=$1 WHERE id=$2', [teamSize, companyId]);
   await page.reload();
   await expect(heading(page, setup.questions.workWith.label)).toBeVisible();
@@ -135,8 +140,12 @@ test("the Mate path asks four questions one per screen and shows a short plan be
 
   await expect(heading(page, setup.questions.pricing.label)).toBeVisible();
   await clickHydrated(page.locator("#setup-pricing-timeBased"));
-  const examples = page.locator("#setup-existingData");
-  await expect(examples).toBeChecked();
+  const start = page.getByRole("radiogroup", { name: setup.questions.existingData.label, exact: true });
+  await expect(start.getByRole("radio")).toHaveCount(3);
+  await expect(page.locator("#setup-existingData-sampleData")).toBeChecked();
+  await clickHydrated(page.locator("#setup-existingData-ownList"));
+  await expect(page.locator("#setup-existingData-ownList")).toBeChecked();
+  await page.screenshot({ path: testInfo.outputPath("setup-question-start.png"), fullPage: true });
   await expect(page.locator("#setup-question-continue")).toHaveText(setup.interview.showPlan);
   await clickHydrated(page.locator("#setup-question-continue"));
 
@@ -148,7 +157,7 @@ test("the Mate path asks four questions one per screen and shows a short plan be
   await expect(review).toContainText(setup.options.workWith.clients);
   await expect(review).toContainText("5 steps");
   await expect(review).toContainText(setup.options.pricing.timeBased);
-  await expect(review).toContainText(setup.plan.rows.yes);
+  await expect(review).toContainText(setup.options.existingData.ownList);
   await expect(page.locator("#setup-plan-change-pipeline")).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("setup-plan-summary.png"), fullPage: true });
 
@@ -160,7 +169,7 @@ test("the Mate path asks four questions one per screen and shows a short plan be
        FROM "WorkspaceSetup" WHERE "companyId"=$1`,
     [companyId],
   );
-  expect(rows).toEqual([{ workWith: "clients", mainSteps: 5, language: "en", existingData: "sampleData" }]);
+  expect(rows).toEqual([{ workWith: "clients", mainSteps: 5, language: "en", existingData: "ownList" }]);
   expect(await onboardingState(database, companyId)).toEqual([{ wizard: null, setup: null }]);
   const lists = await database.query('SELECT 1 FROM "RecordTypeDefinition" WHERE "companyId"=$1', [companyId]);
   expect(lists.rowCount).toBe(0);
@@ -181,6 +190,92 @@ test("the questions go back one screen at a time and stop at the first question"
   await expect(page.locator("#setup-workWith-customers")).toBeChecked();
   await expect(page.locator("#setup-question-back")).toHaveCount(0);
   await expect(page.locator("#setup-start-empty")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("the answers are still there and the questions go on where the owner was when the tab is opened again", async ({
+  page,
+  database,
+  workspace,
+}) => {
+  const errors = collectPageErrors(page);
+  const companyId = await openQuestionsOfNewWorkspace(page, database, workspace, uniqueWorkspaceName("Closed Tab"));
+  await clickHydrated(page.locator("#setup-workWith-clients"));
+  await clickHydrated(page.locator("#setup-purpose-deals"));
+  await clickHydrated(page.locator("#setup-question-continue"));
+  await expect(heading(page, setup.questions.mainSteps.label)).toBeVisible();
+  await expect
+    .poll(async () => {
+      const { rows } = await database.query<{ workWith: string | null; purpose: string[] | null; start: unknown }>(
+        `SELECT answers->'workWith'->'value'->>'value' AS "workWith",
+                answers->'purpose'->'value'->'values' AS purpose,
+                answers->'existingData' AS start
+           FROM "WorkspaceSetup" WHERE "companyId"=$1`,
+        [companyId],
+      );
+      return rows;
+    })
+    .toEqual([{ workWith: "clients", purpose: ["deals"], start: null }]);
+
+  await page.reload();
+
+  await expect(heading(page, setup.questions.mainSteps.label)).toBeVisible();
+  await clickHydrated(page.locator("#setup-question-back"));
+  await expect(page.locator("#setup-purpose-deals")).toBeChecked();
+  await clickHydrated(page.locator("#setup-question-back"));
+  await expect(page.locator("#setup-workWith-clients")).toBeChecked();
+  expect(errors).toEqual([]);
+});
+
+test("a part of the setup that failed is built again from the dashboard", async ({
+  page,
+  database,
+  workspace,
+}, testInfo) => {
+  const errors = collectPageErrors(page);
+  const companyId = await openWorkspaceWithTeam(page, database, workspace, uniqueWorkspaceName("Try Again"), "solo");
+  await completeSetupStepInDatabase(page);
+  const now = new Date().toISOString();
+  const phases = Object.fromEntries(
+    ["knowledgeBase", "dataModel", "views", "records", "dashboard"].map((key) => [
+      key,
+      {
+        status: key === "knowledgeBase" ? "failed" : "completed",
+        error: key === "knowledgeBase" ? "generation" : null,
+        attempts: 1,
+        retryFrom: 0,
+        claimedAt: now,
+        startedAt: now,
+        finishedAt: now,
+      },
+    ]),
+  );
+  await database.query(
+    'UPDATE "WorkspaceSetup" SET status=\'completed\', phases=$2::jsonb, "confirmedAt"=NOW(), "finishedAt"=NOW() WHERE "companyId"=$1',
+    [companyId, JSON.stringify(phases)],
+  );
+  await page.reload();
+  await clickHydrated(page.locator("#onboarding-channel-skip"));
+  await expect(page).toHaveURL(appUrlPattern(await workspaceSlugOf(database, companyId), "/dashboard$"));
+  await dashboardLoaded(page);
+
+  const notice = page.locator('[data-unfinished-setup="failed"]');
+  await expect(notice).toContainText(setup.build.failedTitle);
+  const failedPart = notice.locator('[data-phase="knowledgeBase"]');
+  await expect(failedPart).toContainText(setup.build.phases.knowledgeBase);
+  await expect(failedPart).toContainText(setup.failures.generation);
+  await page.screenshot({ path: testInfo.outputPath("setup-unfinished-notice.png"), fullPage: true });
+  await clickHydrated(failedPart.getByRole("button"));
+
+  await expect
+    .poll(async () => {
+      const { rows } = await database.query<{ retryFrom: number }>(
+        `SELECT (phases->'knowledgeBase'->>'retryFrom')::int AS "retryFrom" FROM "WorkspaceSetup" WHERE "companyId"=$1`,
+        [companyId],
+      );
+      return rows;
+    })
+    .toEqual([{ retryFrom: 1 }]);
   expect(errors).toEqual([]);
 });
 
@@ -283,6 +378,56 @@ test("after the build a team is asked to invite, then to connect the inbox, and 
   expect(errors).toEqual([]);
 });
 
+test("an owner who starts with an own list lands in the import of the contacts once the lists are there", async ({
+  page,
+  database,
+  workspace,
+}, testInfo) => {
+  const errors = collectPageErrors(page);
+  const companyId = await openWorkspaceWithTeam(page, database, workspace, uniqueWorkspaceName("Own List"), "solo");
+  await completeSetupStepInDatabase(page);
+  const phases = (dataModel: string) =>
+    JSON.stringify(
+      Object.fromEntries(
+        ["knowledgeBase", "dataModel", "views", "records", "dashboard"].map((key) => {
+          const status = key === "dataModel" ? dataModel : "completed";
+          const now = new Date().toISOString();
+          return [
+            key,
+            { status, error: null, attempts: 1, retryFrom: 0, claimedAt: now, startedAt: now, finishedAt: null },
+          ];
+        }),
+      ),
+    );
+  await database.query(
+    `UPDATE "WorkspaceSetup" SET status='building', "confirmedAt"=NOW(), phases=$2::jsonb,
+       answers=jsonb_set(answers,'{existingData}','{"source":"user","confidence":1,"value":{"format":"singleChoice","value":"ownList"}}')
+     WHERE "companyId"=$1`,
+    [companyId, phases("running")],
+  );
+  await page.reload();
+  await expect(heading(page, steps.channel.title)).toBeVisible();
+  await clickHydrated(page.locator("#onboarding-channel-skip"));
+
+  await expect(heading(page, steps.finish.title)).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath("setup-own-list-waiting.png"), fullPage: true });
+  expect(await onboardingState(database, companyId)).toEqual([{ wizard: null, setup: expect.any(Date) }]);
+
+  await database.query('UPDATE "WorkspaceSetup" SET phases=$2::jsonb WHERE "companyId"=$1', [
+    companyId,
+    phases("completed"),
+  ]);
+  const contacts = presetId(companyId, "contact");
+  await expect(page).toHaveURL(
+    appUrlPattern(await workspaceSlugOf(database, companyId), `/records/${contacts}(?:\\?.*)?$`),
+    { timeout: 30_000 },
+  );
+  await expect(page.getByRole("dialog").locator('input[type="file"]')).toBeAttached();
+  await page.screenshot({ path: testInfo.outputPath("setup-own-list-import.png"), fullPage: true });
+  expect(await onboardingState(database, companyId)).toEqual([{ wizard: expect.any(Date), setup: expect.any(Date) }]);
+  expect(errors).toEqual([]);
+});
+
 test("starting empty as a solo owner skips the invitations and finishes after the inbox step", async ({
   page,
   database,
@@ -308,6 +453,28 @@ test("starting empty as a solo owner skips the invitations and finishes after th
   expect(await onboardingState(database, companyId)).toEqual([{ wizard: expect.any(Date), setup: expect.any(Date) }]);
   const events = await funnelEvents(database, companyId);
   expect(events.filter((event) => event.type !== "channelSkipped")).toEqual([{ type: "jobSelected", job: "workspace" }]);
+  expect(errors).toEqual([]);
+});
+
+test("someone who works with Claude or ChatGPT goes from the last step straight to connecting it", async ({
+  page,
+  database,
+  workspace,
+}, testInfo) => {
+  const errors = collectPageErrors(page);
+  const companyId = await openWorkspaceWithTeam(page, database, workspace, uniqueWorkspaceName("Agent Studio"), "solo");
+  await startEmpty(page);
+  await expect(heading(page, steps.channel.title)).toBeVisible();
+  const connect = page.locator("#onboarding-connect-agent");
+  await expect(connect).toHaveText("Connect it now");
+  await page.screenshot({ path: testInfo.outputPath("setup-channel-agent-line.png"), fullPage: true });
+  await clickHydrated(connect);
+
+  await expect(page).toHaveURL(/\/en\/connect-agent$/);
+  await dashboardLoaded(page);
+  await expect(page.locator("[data-connect-agent]")).toContainText(englishMessages.AgentStart.connect.title);
+  expect(await onboardingState(database, companyId)).toEqual([{ wizard: expect.any(Date), setup: expect.any(Date) }]);
+  expect((await funnelEvents(database, companyId)).map((event) => event.type)).toContain("channelSkipped");
   expect(errors).toEqual([]);
 });
 
@@ -347,11 +514,11 @@ test("after the last step on a slow line the setup stays until the workspace is 
   expect(errors).toEqual([]);
 });
 
-test("the follow-up signup job opens the playbook right after the profile, writes it and leads to connecting LinkedIn first", async ({
+test("an owner who signed up to follow up gets the same questions and keeps that reason", async ({
   page,
   database,
   workspace,
-}, testInfo) => {
+}) => {
   const errors = collectPageErrors(page);
   const companyId = await openQuestionsOfNewWorkspace(page, database, workspace, uniqueWorkspaceName("Follow Studio"));
   await expect.poll(() => funnelEvents(database, companyId)).toEqual([{ type: "jobSelected", job: "workspace" }]);
@@ -362,52 +529,11 @@ test("the follow-up signup job opens the playbook right after the profile, write
   );
   await page.reload();
 
-  const playbooks = englishMessages.OnboardingPlaybooks;
-  await expect(heading(page, steps.playbook.title)).toBeVisible();
-  await expect(page.locator("#onboarding-goal-continue")).toHaveCount(0);
-  const consultants = page.getByRole("radio", { name: new RegExp(`^${playbooks.consultants.label}`) });
-  await expect(consultants).toBeChecked();
-  await expect(page.locator('label[for="onboarding-playbook-consultants"]')).toContainText(goal.suggested);
-  await page.screenshot({ path: testInfo.outputPath("playbook-step.png"), fullPage: true });
+  await expect(heading(page, setup.questions.workWith.label)).toBeVisible();
   await expect.poll(() => funnelEvents(database, companyId)).toEqual([{ type: "jobSelected", job: "followup" }]);
-  await page.reload();
-  await expect(heading(page, steps.playbook.title)).toBeVisible();
-  await expect(page.locator("#onboarding-playbook-back")).toHaveCount(0);
-  await clickHydrated(page.getByRole("radio", { name: new RegExp(`^${playbooks.agencies.label}`) }));
-  await clickHydrated(page.locator("#onboarding-playbook-continue"));
-
-  await expect(page).toHaveURL(
-    appUrlPattern(await workspaceSlugOf(database, companyId), "/settings/connections\\?from=onboarding$"),
-  );
-  const hint = goal.channelsHint;
-  await expect(page.getByRole("heading", { level: 2, name: hint.title, exact: true })).toBeVisible();
-  await expect(page.locator("#onboarding-connect-linkedin")).toHaveText(hint.linkedinAction);
-  await expect(page.locator("#onboarding-connect-google")).toBeVisible();
-
-  const { rows: pages } = await database.query<{ title: string; kind: string; markdown: string }>(
-    'SELECT title, kind::text, markdown FROM "WikiPage" WHERE "companyId"=$1 AND "deletedAt" IS NULL ORDER BY "createdAt"',
-    [companyId],
-  );
-  expect(pages.map(({ title, kind }) => [title, kind])).toEqual([
-    [playbooks.pages.salesPlaybook, "knowledge"],
-    [playbooks.pages.toneOfVoice, "knowledge"],
-    [playbooks.pages.followUps, "procedure"],
-    [playbooks.pages.guide, "guide"],
-  ]);
-  expect(pages[3].markdown).toContain(playbooks.agencies.label);
-  expect(await onboardingState(database, companyId)).toEqual([{ wizard: expect.any(Date), setup: expect.any(Date) }]);
-
-  const slug = await workspaceSlugOf(database, companyId);
-  await page.evaluate(({ key, value }) => window.sessionStorage.setItem(key, value), {
-    key: ONBOARDING_CONNECT_KEY,
-    value: JSON.stringify({ channel: "linkedin", at: Date.now() }),
-  });
-  await page.goto(appPath(slug, "/settings/connections?account_id=e2e-linkedin&status=CREATION_SUCCESS"));
-  await expect(page).toHaveURL(appUrlPattern(slug, "/settings/connections\\?from=onboarding&connected=linkedin$"));
-  const connected = page.locator("#onboarding-channel-connected");
-  await expect(connected).toContainText(hint.connectedLinkedinTitle);
-  await clickHydrated(page.locator("#onboarding-open-dashboard"));
-  await expect(page).toHaveURL(appUrlPattern(slug, "/dashboard"));
+  await clickHydrated(page.locator("#setup-workWith-clients"));
+  await expect(heading(page, setup.questions.purpose.label)).toBeVisible();
+  expect(await onboardingState(database, companyId)).toEqual([{ wizard: null, setup: null }]);
   expect(errors).toEqual([]);
 });
 

@@ -55,10 +55,10 @@ describe("SelectOnboardingJobInteractor", () => {
     expect(setupStep.reopenOnboardingSetupStep).not.toHaveBeenCalled();
   });
 
-  it("continues to the job playbook for the follow-up job and keeps onboarding open", async () => {
+  it("records the follow-up job and continues to the same setup interview", async () => {
     await expect(interactor().invoke({ job: "followup" })).resolves.toEqual({
       ok: true,
-      data: { job: "followup", next: "playbook" },
+      data: { job: "followup", next: "setup" },
     });
     expect(funnel.recordFunnelEvent).toHaveBeenCalledExactlyOnceWith({
       type: "jobSelected",

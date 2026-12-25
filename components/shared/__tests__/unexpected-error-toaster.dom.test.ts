@@ -33,10 +33,7 @@ const originalLocation = window.location;
 
 beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-  Object.defineProperty(window, "location", {
-    configurable: true,
-    value: { ...originalLocation, hostname: "demo.customermates.com" },
-  });
+  document.documentElement.dataset.appMode = "demo";
   vi.stubGlobal(
     "matchMedia",
     vi.fn(() => ({
@@ -56,6 +53,7 @@ afterEach(() => {
     configurable: true,
     value: originalLocation,
   });
+  delete document.documentElement.dataset.appMode;
   vi.clearAllMocks();
   vi.unstubAllGlobals();
 });

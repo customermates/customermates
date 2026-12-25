@@ -212,6 +212,7 @@ export function generatedSampleList(
   titlesByList: ReadonlyMap<string, string[]>,
   currency: string,
   dates: SampleCalendarDates = { starts: new Set(), upcoming: new Set(), ends: new Map(), today: new Date() },
+  timeZone = "UTC",
 ): GeneratedSampleList {
   const headers = [...spec.columns.map((column) => column.column), ...spec.links.map((link) => link.column)];
   const kept = inCurrentMonth(spec, withDistinctTitles(spec, rows.slice(0, spec.count)), dates);
@@ -243,7 +244,7 @@ export function generatedSampleList(
   const mapping: SpreadsheetMapping = {
     typeId: spec.typeId,
     locale: "en",
-    timeZone: "UTC",
+    timeZone,
     columns: spec.columns.map((column) => ({
       column: column.column,
       fieldId: column.fieldId,
