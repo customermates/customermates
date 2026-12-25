@@ -5,7 +5,6 @@ import type { RecordPresentationResult } from "@/features/records/get-record-pre
 import type { RecordRef } from "@/features/records/record-model.schema";
 import type { RecordGroupSummaryResult } from "@/features/records/record-grouping.schema";
 import type { RecordQueryResult } from "@/features/records/record-query-result.schema";
-import type { RecordOperationResult } from "@/features/records/record-query.schema";
 import type { RecordRow } from "@/features/records/record-presentation";
 import type { EmbeddedSublistPage } from "@/features/records/embedded-sublist";
 
@@ -81,8 +80,8 @@ export class EmbeddedRecordsStore extends RecordsStore {
   override canUpdateRecord(record: RecordRow) {
     return super.canUpdateRecord(record) && this.parentEditable();
   }
-  protected override async changeAccepted(result: RecordOperationResult) {
-    await super.changeAccepted(result);
+  protected override async changeArrived() {
+    await super.changeArrived();
     await this.onChanged();
   }
   setLoadFailed = (failed: boolean) => {
@@ -224,7 +223,8 @@ export class EmbeddedRecordsStore extends RecordsStore {
     });
     if (notifyIfWorkspaceChanged(result)) throw new WorkspaceChangedError();
     if (!result.ok) return { created: false };
-    await this.onChanged();
+    if (result.data.status === "pending") this.setBoardOperation(result.data.operationId);
+    else await this.onChanged();
     return { created: true };
   };
   protected override async refreshAction(params?: GetQueryParams): Promise<GetResult<RecordRow>> {

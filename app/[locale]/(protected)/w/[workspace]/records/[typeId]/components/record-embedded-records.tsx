@@ -14,6 +14,7 @@ import { DataViewContent } from "@/components/data-view/data-view-content";
 import { DataViewPagination } from "@/components/data-view/header/data-view-pagination";
 import { ItemCount } from "@/components/data-view/item-count";
 import { useModalRegistration } from "@/components/modal/use-modal-registration";
+import { RecordOperationProgress } from "@/components/records/record-operation-progress";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { focusLost } from "@/components/ui/late-focus";
@@ -269,6 +270,16 @@ export const RecordEmbeddedRecords = observer(function RecordEmbeddedRecords({
               <Button size="sm" type="button" variant="secondary" onClick={() => runUserAction(() => list.load())}>
                 {t("ErrorCard.retry")}
               </Button>
+            </div>
+          )}
+
+          {list.pendingBoardOperation && (
+            <div className="p-3">
+              <RecordOperationProgress
+                operationId={list.pendingBoardOperation}
+                onCompleted={list.boardOperationCompleted}
+                onStopped={list.boardOperationStopped}
+              />
             </div>
           )}
 

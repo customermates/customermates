@@ -17,8 +17,10 @@ const actions = vi.hoisted(() => ({
 }));
 const showConfirmation = vi.hoisted(() => vi.fn());
 const p13n = vi.hoisted(() => ({ getP13nAction: vi.fn() }));
+const recordActions = vi.hoisted(() => ({ getRecordOperationAction: vi.fn() }));
 const rootStore = vi.hoisted(() => ({
   localeStore: { getTranslation: (key: string) => key },
+  recordActions,
   recordWorkspaceStore: { invalidate: () => Promise.resolve() },
   registerModalStore: () => undefined,
   unregisterModalStore: () => undefined,
@@ -277,6 +279,35 @@ async function changeOneLine() {
   write("0621 10");
   await press("Enter");
 }
+
+it.each([
+  ["changing a line", changeOneLine],
+  [
+    "adding a line",
+    async () => {
+      typeNewLine("Support");
+      await press("Enter");
+    },
+  ],
+])("can be edited again by itself once the calculation behind %s is done", async (_title, change) => {
+  const operation = Promise.withResolvers<object>();
+  recordActions.getRecordOperationAction.mockReturnValue(operation.promise);
+  actions.mutateRecordAction.mockResolvedValue({
+    ok: true,
+    data: { status: "pending", operationId: DEAL, schemaRevision: 1 },
+  });
+  await change();
+  expect(edit(TRAINING, PHONE)).toBeNull();
+  expect(document.body.textContent).toContain("RecordModel.operationPending");
+
+  stored.set(SETUP, { version: 2, values: { [PHONE]: "0621 10" } });
+  await settle(() => operation.resolve({ ok: true, data: { state: "completed", processed: 1, total: 1 } }));
+  await answerRead();
+
+  expect(edit(TRAINING, PHONE)).not.toBeNull();
+  expect(edit(SETUP, PHONE)?.textContent).toContain("0621 10");
+  expect(document.body.textContent).not.toContain("RecordModel.operationPending");
+});
 
 it("keeps the name typed for a new line while the record around the list is read again", async () => {
   await changeOneLine();
