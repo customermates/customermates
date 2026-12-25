@@ -184,19 +184,25 @@ describe("FormFooterActions (design rule 31)", () => {
     expect(harness.tryNavigate).not.toHaveBeenCalled();
   });
 
-  it("offers no Cancel in an overlay whose work is done", () => {
-    const close = vi.fn();
+  it("offers no Cancel once the work of an overlay is done, and lets the overlay close without a question", () => {
+    const guard: OverlayDismissGuard = { current: null };
     render(
       createElement(
-        AppModalCloseContext.Provider,
-        { value: { requestClose: close, guardsUnsavedChanges: true } },
-        createElement(FormFooterActions, { anchorScope: "f", dirty: true, onCancel: null, onSave: vi.fn() }),
+        OverlayDismissGuardContext.Provider,
+        { value: guard },
+        createElement(FormFooterActions, {
+          anchorScope: "f",
+          cancellable: false,
+          dirty: true,
+          onCancel: vi.fn(),
+          onSave: vi.fn(),
+        }),
       ),
     );
     expect(button("f-cancel")).toBeNull();
-    expect(button("f-reset")).toBeNull();
     expect(button("f-save")?.disabled).toBe(false);
-    expect(close).not.toHaveBeenCalled();
+    expect(guard.current?.()).toBe(false);
+    expect(button("discard-changes")).toBeNull();
   });
 
   it("routes an explicit Cancel of a store form through the shared navigation guard", () => {
