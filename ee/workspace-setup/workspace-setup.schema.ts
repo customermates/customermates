@@ -16,6 +16,11 @@ export const WORKSPACE_SETUP_STATUSES = [
   "failed",
 ] as const;
 export type WorkspaceSetupStatus = (typeof WORKSPACE_SETUP_STATUSES)[number];
+export const WORKSPACE_SETUP_BUILD_STATUSES: ReadonlySet<WorkspaceSetupStatus> = new Set([
+  "building",
+  "completed",
+  "failed",
+]);
 
 export const WORKSPACE_SETUP_PHASES = ["knowledgeBase", "dataModel", "views", "records", "dashboard"] as const;
 export type WorkspaceSetupPhase = (typeof WORKSPACE_SETUP_PHASES)[number];

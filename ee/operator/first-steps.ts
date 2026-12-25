@@ -2,6 +2,7 @@ import type { StoredSetupInterview, WorkspaceSetupStatus } from "@/ee/workspace-
 import type { OnboardingWizardProgress } from "@/features/onboarding-wizard/onboarding-wizard-progress.schema";
 import type { OperatorBillingUsageDto, WorkspaceActivationDto, WorkspaceBillingUsageDto } from "./billing-usage.schema";
 
+import { WORKSPACE_SETUP_BUILD_STATUSES } from "@/ee/workspace-setup/workspace-setup.schema";
 import { SETUP_QUESTION_IDS } from "@/features/workspace-setup/setup-interview";
 
 export const ONBOARDING_STEPS = [
@@ -28,14 +29,12 @@ export type OnboardingFacts = {
   lastRecordCreatedAt: Date | null;
 };
 
-const BUILD_STATUSES = new Set<WorkspaceSetupStatus>(["building", "completed", "failed"]);
-
 export function onboardingStep(facts: OnboardingFacts): OnboardingStep {
   const { wizardCompletedAt, setupStepCompletedAt, savedWizardStep, setup } = facts;
   if (wizardCompletedAt) return "finished";
   if (setupStepCompletedAt) return savedWizardStep ?? "invite";
   if (!setup) return savedWizardStep ?? "opened";
-  if (BUILD_STATUSES.has(setup.status)) return "build";
+  if (WORKSPACE_SETUP_BUILD_STATUSES.has(setup.status)) return "build";
   if (setup.status !== "interview" || setup.interview.plan !== "idle") return "plan";
   if (setup.interview.followUps === "completed") return "followUps";
   return setup.interview.reachedQuestion ?? "opened";
