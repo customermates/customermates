@@ -89,6 +89,22 @@ describe("CommandInput name", () => {
   });
 });
 
+describe("CommandList name", () => {
+  const list = () => document.querySelector("[cmdk-list]");
+
+  it("comes from the messages of the app", () => {
+    render(createElement(Command, null, createElement(CommandList)));
+
+    expect(list()?.getAttribute("aria-label")).toBe("Common.ariaLabels.suggestions");
+  });
+
+  it("is the name the list is given when it has one", () => {
+    render(createElement(Command, null, createElement(CommandList, { label: "Records" })));
+
+    expect(list()?.getAttribute("aria-label")).toBe("Records");
+  });
+});
+
 describe("CommandInput active option", () => {
   function results(values: string[]) {
     return createElement(

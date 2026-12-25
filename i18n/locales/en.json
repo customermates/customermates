@@ -1867,6 +1867,7 @@
       "hidePassword": "Hide password",
       "selectOption": "Choose an option",
       "showPassword": "Show password",
+      "suggestions": "Suggestions",
       "switchToBoardViewDisabled": "This list has no field to group by",
       "switchToCalendarViewDisabled": "This list has no date field for a calendar",
       "themeSwitcher": "Theme switcher",
