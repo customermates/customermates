@@ -23,7 +23,7 @@ Listę dla każdego dostawcy prowadzi Customermates i pokazuje modele dostawców
 
 - **Anthropic:** Claude Sonnet 5.5 (domyślny), Claude Opus 5.5, Claude Haiku 5.5 i Claude Haiku 4.5.
 - **OpenAI:** GPT-6.1 Terra (domyślny), GPT-6.2 Sol i GPT-6 Luna.
-- **Google:** Gemini 2.5 Flash (domyślny), Gemini 2.5 Pro i Gemini 2.5 Flash-Lite.
+- **Google:** Gemini 3.5 Flash-Lite (domyślny), Gemini 3.8 Flash i Gemini 2.5 Flash-Lite.
 
 Krok zapisany bez modelu zachowuje od tej chwili model domyślny jedynego klucza dostawcy w przestrzeni roboczej. Przy kilku kluczach krok potrzebuje modelu, dzięki czemu usunięcie klucza nigdy nie przenosi kroku do innego dostawcy. Gdy model kroku lub klucza nie jest już oferowany, uruchomienie używa jego następcy i odnotowuje to w zapisie. Customermates nigdy nie prosi o login Claude Pro ani Max: środowisko z własnym kluczem działa tylko z kluczem API z konsoli dostawcy.
 
