@@ -345,6 +345,7 @@ const markdownSerializer = new MarkdownSerializer(
     link: {
       open: "[",
       close: (_state, mark) => `](${mark.attrs.href as string})`,
+      mixable: true,
     },
   },
   { hardBreakNodeName: "hardBreak" },

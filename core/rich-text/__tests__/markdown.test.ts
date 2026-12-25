@@ -587,6 +587,79 @@ describe("line break markdown", () => {
   });
 });
 
+const link = {
+  type: "link",
+  attrs: {
+    href: "https://example.com/a",
+    target: null,
+    rel: "noopener noreferrer nofollow",
+    class: null,
+    title: null,
+  },
+};
+
+describe("bold, italic, crossed out and linked text", () => {
+  const marks: Array<[string, { type: string; attrs?: object }]> = [
+    ["bold", { type: "bold" }],
+    ["italic", { type: "italic" }],
+    ["crossed out", { type: "strike" }],
+    ["linked", link],
+  ];
+
+  it.each(marks)(
+    "ends %s text before the breaks at its end and starts it after the ones at its start",
+    (_name, mark) => {
+      for (const breaks of [1, 2, 3]) {
+        const plain = Array.from({ length: breaks }, () => lineBreak());
+        const marked = Array.from({ length: breaks }, () => lineBreak(mark));
+
+        expect(stored(written(paragraph(text("One", mark), ...marked, text("two"))))).toEqual(
+          written(paragraph(text("One", mark), ...plain, text("two"))),
+        );
+        expect(stored(written(paragraph(text("One"), ...marked, text("two", mark))))).toEqual(
+          written(paragraph(text("One"), ...plain, text("two", mark))),
+        );
+        expect(stored(written(paragraph(text("One"), ...marked, text("two"))))).toEqual(
+          written(paragraph(text("One"), ...plain, text("two"))),
+        );
+      }
+    },
+  );
+
+  it.each(marks)("keeps %s text one piece when breaks stand inside it", (_name, mark) => {
+    const document = written(paragraph(text("One", mark), lineBreak(mark), lineBreak(mark), text("two", mark)));
+
+    expect(stored(document)).toEqual(document);
+  });
+
+  it.each(marks.slice(0, 3))("keeps a link inside %s text", (_name, mark) => {
+    const document = written(paragraph(text("See ", mark), text("the page", link, mark), text(" today", mark)));
+    const atTheEdges = written(paragraph(text("One", link, mark), text(" two ", mark), text("three", link, mark)));
+
+    expect(sameApartFromBlanks(document, stored(document))).toBe(true);
+    expect(sameApartFromBlanks(atTheEdges, stored(atTheEdges))).toBe(true);
+  });
+
+  it("closes the mark that ends first inside the one that goes on", () => {
+    const [bold, italic] = [{ type: "bold" }, { type: "italic" }];
+    const document = written(paragraph(text("One", bold, italic), text(" two", italic)));
+
+    expect(serializeJSONToMarkdown(document)).toBe("***One** two*");
+    expect(stored(document)).toEqual(document);
+  });
+
+  it.each([
+    ["at its end", [text("Note:", { type: "bold" }), text("two")], "**Note**:two"],
+    ["at its start", [text("two"), text("(new)", { type: "bold" }), text(" three")], "two(**new)** three"],
+    ["and nothing else", [text("two"), text("!", { type: "bold" }), text("three")], "two!three"],
+  ])("shows no asterisks where a word touches bold text with a sign %s", (_place, content, markdown) => {
+    const document = written(paragraph(...content));
+
+    expect(serializeJSONToMarkdown(document)).toBe(markdown);
+    expect(roundTrip(markdown)).toBe(markdown);
+  });
+});
+
 describe("sameApartFromBlanks", () => {
   it.each([
     ["a blank at the end", written(paragraph(text("One ")))],
