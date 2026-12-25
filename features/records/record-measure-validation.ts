@@ -2,9 +2,8 @@ import type { RecordField, RecordModel } from "./record-model.schema";
 import type { RecordMeasure } from "./record-measure.schema";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { RecordQuerySchema } from "./record-query.schema";
-import { invalidRecordQueryPart } from "./record-query-validation";
-import { keepValidQueryParts } from "./record-query-base-validation";
+import { RecordQueryBaseSchema } from "./record-query-base.schema";
+import { invalidRecordQueryBasePart, keepValidQueryParts } from "./record-query-base-validation";
 
 type RecordMeasureIssue = { code: CustomErrorCode; path: string[] };
 
@@ -26,7 +25,7 @@ function recordMeasureGroupTypeId(measure: RecordMeasure, model: RecordModel): s
 export function recordMeasureIssue(measure: RecordMeasure, model: RecordModel): RecordMeasureIssue | null {
   const invalid = (): RecordMeasureIssue => ({ code: CustomErrorCode.recordValueInvalid, path: [] });
   if (!model.types.some((type) => type.id === measure.source.typeId && !type.archived)) return invalid();
-  if (invalidRecordQueryPart(RecordQuerySchema.parse(measure.source), model)) return invalid();
+  if (invalidRecordQueryBasePart(RecordQueryBaseSchema.parse(measure.source), model)) return invalid();
   const value = model.fields.find(
     (field) => field.id === measure.valueFieldId && field.typeId === measure.source.typeId && !field.archived,
   );
@@ -38,7 +37,7 @@ export function recordMeasureIssue(measure: RecordMeasure, model: RecordModel): 
   if (!measure.groupBy) return null;
   if (
     measure.groupBy.filter &&
-    invalidRecordQueryPart(RecordQuerySchema.parse({ ...measure.groupBy.filter, typeId }), model)
+    invalidRecordQueryBasePart(RecordQueryBaseSchema.parse({ ...measure.groupBy.filter, typeId }), model)
   )
     return invalid();
   const fieldId = measure.groupBy.fieldId;

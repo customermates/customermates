@@ -4,16 +4,18 @@ import { Prisma } from "@/generated/prisma";
 import { likePattern } from "@/core/utils/like-pattern";
 
 import type { RecordField, RecordModel, RecordScalar } from "./record-model.schema";
-import type { RecordAccessMap, RecordQuery, RecordReadScope } from "./record-query.schema";
+import type { RecordQueryBase } from "./record-query-base.schema";
+import type { RecordAccessMap, RecordReadScope } from "./record-query.schema";
 import { RecordSystemColumnSchema } from "./record-column.schema";
-import { RecordQuerySchema } from "./record-query.schema";
+import { RecordQueryBaseSchema } from "./record-query-base.schema";
 import { isTemporalRecordType } from "./record-temporal-filter";
 import { recordCollation } from "./record-collation";
 import { MANUAL_ORDER_SORT_KEY } from "./record-column.schema";
 import { recordManualOrderKey } from "./record-rank";
 import { recordFileContentMatch } from "@/features/record-file-index/record-file-content-query";
-import { compileRecordMeasure } from "./record-measure";
 import { fieldReadPredicate, recordAlias, recordReadPredicate } from "./record-read-predicate";
+
+export type CompiledRecordQuery = { ids: Prisma.Sql; count: Prisma.Sql; matching: Prisma.Sql; ordered: Prisma.Sql };
 
 const RICH_TEXT_NODES = Prisma.sql`jsonb_path_query(value."jsonValue", 'strict $.**.text') node(text)`;
 
@@ -57,7 +59,7 @@ function relativeCutoff(days: string, { timeZone, calendarDate }: TemporalZone):
 }
 
 function temporalFilter(
-  filter: RecordQuery["filters"][number],
+  filter: RecordQueryBase["filters"][number],
   start: Prisma.Sql,
   end = start,
   zone: TemporalZone = UTC_INSTANTS,
@@ -93,7 +95,7 @@ function temporalFilter(
 
 function systemFilter(
   companyId: string,
-  filter: RecordQuery["filters"][number],
+  filter: RecordQueryBase["filters"][number],
   record: Prisma.Sql,
   timeZone = "UTC",
 ): Prisma.Sql {
@@ -119,13 +121,14 @@ function systemFilter(
   return temporalFilter(filter, expression, expression, { timeZone, calendarDate: false });
 }
 
-export function compileRecordQuery(
+export function compileRecordQueryBase(
   companyId: string,
-  query: RecordQuery,
+  query: RecordQueryBase,
   model: RecordModel,
   access: RecordAccessMap,
   memberScope: RecordReadScope = { userId: "", access: "none" },
-): { ids: Prisma.Sql; count: Prisma.Sql; matching: Prisma.Sql; ordered: Prisma.Sql } {
+  onlyIds?: Prisma.Sql,
+): CompiledRecordQuery {
   const record = recordAlias(0);
   const fields = new Map(
     model.fields.filter((field) => field.typeId === query.typeId && !field.archived).map((field) => [field.id, field]),
@@ -391,9 +394,9 @@ export function compileRecordQuery(
     if (!last) throw new Error("Related filters require a relationship path");
     const matching =
       filter.filters.length || filter.relationships?.length || filter.search
-        ? compileRecordQuery(
+        ? compileRecordQueryBase(
             companyId,
-            RecordQuerySchema.parse({
+            RecordQueryBaseSchema.parse({
               typeId: last.typeId,
               filters: filter.filters,
               relationships: filter.relationships,
@@ -435,18 +438,7 @@ export function compileRecordQuery(
     const related = Prisma.sql`EXISTS (SELECT 1 FROM ${Prisma.join(joins, " ")} WHERE ${Prisma.join(predicates, " AND ")})`;
     conditions.push(filter.operator === "none" ? Prisma.sql`NOT (${related})` : related);
   }
-  if (query.contribution) {
-    const { measure, group } = query.contribution;
-    conditions.push(
-      Prisma.sql`${record}.id IN (${compileRecordMeasure(
-        companyId,
-        group ? measure : { ...measure, groupBy: null },
-        model,
-        access,
-        group,
-      )})`,
-    );
-  }
+  if (onlyIds) conditions.push(Prisma.sql`${record}.id IN (${onlyIds})`);
   const ordering = query.sort.map((sort) => {
     if (sort.fieldId === MANUAL_ORDER_SORT_KEY) return Prisma.sql`${recordManualOrderKey(record)} ASC`;
     if (sort.fieldId === "system:createdAt" || sort.fieldId === "system:updatedAt") {

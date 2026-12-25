@@ -1,19 +1,30 @@
 import { recordChannelsEnabled } from "./record-channels";
 import type { RecordField, RecordModel } from "./record-model.schema";
-import type { RecordQuery } from "./record-query.schema";
+import type { RecordQueryBase } from "./record-query-base.schema";
 
 import { scalarMatchesType } from "./record-model-validation";
 import { MANUAL_ORDER_SORT_KEY, RecordSystemColumnSchema } from "./record-column.schema";
-import { RecordQuerySchema } from "./record-query.schema";
+import { RecordQueryBaseSchema } from "./record-query-base.schema";
 import { recordFilterOperators } from "./record-filter";
 import { isTemporalRecordType, temporalFilterIsValid } from "./record-temporal-filter";
 import { resolveRecordGrouping } from "./record-grouping";
 import { isRecordSortField } from "./record-columns";
 import { resolveRecordPath } from "./record-relationship-path";
-import { recordMeasureIssue } from "./record-measure-validation";
+
+export type RecordQueryBasePart =
+  | "fields"
+  | "filters"
+  | "sort"
+  | "relationships"
+  | "includeRelationships"
+  | "includePaths"
+  | "includeIdentities"
+  | "relatedFilters"
+  | "grouping"
+  | "groupSummaries";
 
 export function recordFieldFilterIsValid(
-  filter: RecordQuery["filters"][number],
+  filter: RecordQueryBase["filters"][number],
   field: Pick<RecordField, "valueType" | "multiple" | "options">,
 ): boolean {
   if (!recordFilterOperators(field).includes(filter.operator)) return false;
@@ -35,27 +46,7 @@ export function recordFieldFilterIsValid(
   return filter.value !== undefined && filter.value !== null && scalarMatchesType(filter.value, field.valueType);
 }
 
-export function invalidRecordQueryPart(
-  query: RecordQuery,
-  model: RecordModel,
-):
-  | "fields"
-  | "filters"
-  | "sort"
-  | "relationships"
-  | "includeRelationships"
-  | "includePaths"
-  | "includeIdentities"
-  | "relatedFilters"
-  | "grouping"
-  | "groupSummaries"
-  | "contribution"
-  | null {
-  if (
-    query.contribution &&
-    (query.contribution.measure.source.typeId !== query.typeId || recordMeasureIssue(query.contribution.measure, model))
-  )
-    return "contribution";
+export function invalidRecordQueryBasePart(query: RecordQueryBase, model: RecordModel): RecordQueryBasePart | null {
   if (query.includeIdentities && !recordChannelsEnabled(model, query.typeId)) return "includeIdentities";
   if ((query.groupPage || query.groupSummaries) && !query.grouping) return "grouping";
   if (query.grouping && !resolveRecordGrouping(query.typeId, query.grouping, model)) return "grouping";
@@ -118,8 +109,8 @@ export function invalidRecordQueryPart(
       if (!model.types.some((type) => type.id === typeId && !type.archived)) return "relatedFilters";
     }
     if (
-      invalidRecordQueryPart(
-        RecordQuerySchema.parse({
+      invalidRecordQueryBasePart(
+        RecordQueryBaseSchema.parse({
           typeId,
           filters: filter.filters,
           relationships: filter.relationships,
@@ -159,17 +150,17 @@ export function invalidRecordQueryPart(
   return null;
 }
 
-type QueryParts = Pick<RecordQuery, "filters" | "relationships" | "relatedFilters">;
+type QueryParts = Pick<RecordQueryBase, "filters" | "relationships" | "relatedFilters">;
 
-export function keepValidQueryParts<T extends Partial<QueryParts> & { typeId: string }>(
+export function keepValidQueryParts<T extends Partial<QueryParts> & { typeId: string; contribution?: never }>(
   query: T,
   model: RecordModel,
 ): T {
-  const parsed = RecordQuerySchema.parse(query);
+  const parsed = RecordQueryBaseSchema.parse(query);
   const empty = { ...parsed, filters: [], relationships: [], relatedFilters: [] };
   const keeps = <K extends keyof QueryParts>(key: K) =>
     (query[key] as unknown[] | undefined)?.filter(
-      (item) => !invalidRecordQueryPart({ ...empty, [key]: [item] }, model),
+      (item) => !invalidRecordQueryBasePart({ ...empty, [key]: [item] }, model),
     );
   return {
     ...query,
