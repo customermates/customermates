@@ -655,8 +655,73 @@ test("takes the letters typed on a cell with a window into the search of that wi
   await expect(page.getByRole("menuitemradio", { name: "Beta" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(row).toContainText("Beta");
+  await expect(row.getByRole("button", { name: "Edit Choice", exact: true })).toBeFocused();
   await expect(row).toContainText("First note");
   await expect(row).toContainText("€12.00");
+  expect(errors).toEqual([]);
+});
+
+test("asks which value to keep when somebody else changes a cell that is open", async ({
+  page,
+  database,
+  companyId,
+  workspace,
+}) => {
+  desktopOnly("Tab moves between the cells of the desktop table; phone rows render no table cells");
+  test.setTimeout(180000);
+  const typeId = presetId(companyId, "service");
+  const nameId = presetId(companyId, "service.name");
+  for (const name of ["Setup", "Training"]) await createRecord(page, companyId, "service", { name });
+  await page.goto(companyPath(companyId, `/records/${typeId}`));
+  await showColumns(database, { companyId, userId: workspace.userId }, page, typeId, ["Name"]);
+  await page.reload();
+  await expect(page.locator("#records-add")).toBeEnabled();
+  await page.waitForLoadState("networkidle");
+  const errors = collectPageErrors(page);
+  const rows = page.locator("tbody [data-row-id]");
+  await expect(rows).toHaveCount(2);
+  const order = await rowIds(rows);
+
+  const releaseSaves = await holdServerActions(page, serverActionIds(RECORD_ACTIONS, "mutateRecordAction"));
+  await openFirstCell(rows);
+  await typeOverCell(page, "First service");
+  await page.keyboard.press("Tab");
+  const cell = rows.nth(1).locator("[data-in-place-editor]").locator("input, textarea").first();
+  await expect(cell).toBeFocused();
+  await typeOverCell(page, "My name");
+  const model = await readModel(page);
+  await postOk(page, "/api/v1/records/mutate", {
+    expectedRevision: model.revision,
+    idempotencyKey: randomUUID(),
+    mutation: {
+      action: "update",
+      ref: { typeId, recordId: order[1] },
+      expectedVersion: 1,
+      fields: [{ fieldId: nameId, value: { kind: "text", value: "Their name" } }],
+    },
+  });
+  releaseSaves();
+  await expect(rows.first().locator("[data-in-place-editor]")).toHaveCount(0);
+  await expect(rows.first()).toContainText("First service");
+  await page.waitForLoadState("networkidle");
+
+  await page.keyboard.press("Enter");
+  const question = page.getByRole("alertdialog", { name: "Name changed in the meantime", exact: true });
+  await expect(question).toContainText("My name");
+  await expect(question).toContainText("Their name");
+  await question.getByRole("button", { name: "Cancel", exact: true }).click();
+  await expect(question).toHaveCount(0);
+  await expect(cell).toBeFocused();
+  await expect(cell).toHaveValue("My name");
+  expect(await storedValues(page, typeId, order, [nameId])).toEqual([["First service"], ["Their name"]]);
+
+  await page.keyboard.press("Enter");
+  await question.getByRole("button", { name: "Keep my value", exact: true }).click();
+  await expect
+    .poll(() => storedValues(page, typeId, order, [nameId]))
+    .toEqual([["First service"], ["My name"]]);
+  await expect(rows.locator("[data-in-place-editor]")).toHaveCount(0);
+  await expect(rows.nth(1).getByRole("button", { name: "Edit Name", exact: true })).toBeFocused();
   expect(errors).toEqual([]);
 });
 

@@ -5641,6 +5641,14 @@
       "oneToOne": "Uno a uno"
     },
     "changeBlocked": "Este cambio todavía no se puede aplicar",
+    "changedValue": {
+      "current": "Valor actual",
+      "description": "El registro contiene ahora un valor distinto del que tenía cuando abriste este campo. Elige cuál conservar.",
+      "keepMine": "Conservar mi valor",
+      "mine": "Tu valor",
+      "takeCurrent": "Usar el valor actual",
+      "title": "El campo {field} ha cambiado mientras tanto"
+    },
     "channelsHelp": "Números de teléfono, direcciones de correo y perfiles sociales que asocian los mensajes con este registro. Un número de teléfono también asocia los chats de WhatsApp del mismo número. Cada dato puede vincularse con varios registros.",
     "chooseOption": "Elige una de las opciones del campo.",
     "clickAction": "Al hacer clic",

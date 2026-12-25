@@ -5641,6 +5641,14 @@
       "oneToOne": "One to one"
     },
     "changeBlocked": "This change can't be applied yet",
+    "changedValue": {
+      "current": "Current value",
+      "description": "The record holds a different value now than when you opened this field. Choose which one to keep.",
+      "keepMine": "Keep my value",
+      "mine": "Your value",
+      "takeCurrent": "Take the current value",
+      "title": "{field} changed in the meantime"
+    },
     "channelsHelp": "Phone numbers, email addresses and social profiles that match messages to this record. A phone number also matches WhatsApp chats from the same number. Each of them can belong to several records.",
     "chooseOption": "Choose one of the field's options.",
     "clickAction": "On click",

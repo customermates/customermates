@@ -5641,6 +5641,14 @@
       "oneToOne": "Eins zu eins"
     },
     "changeBlocked": "Diese Änderung kann noch nicht übernommen werden",
+    "changedValue": {
+      "current": "Aktueller Wert",
+      "description": "Im Datensatz steht jetzt ein anderer Wert als beim Öffnen dieses Feldes. Wähle, welcher bleiben soll.",
+      "keepMine": "Meinen Wert behalten",
+      "mine": "Dein Wert",
+      "takeCurrent": "Aktuellen Wert übernehmen",
+      "title": "{field} wurde zwischenzeitlich geändert"
+    },
     "channelsHelp": "Telefonnummern, E-Mail-Adressen und Social-Media-Profile, über die Nachrichten diesem Datensatz zugeordnet werden. Eine Telefonnummer ordnet auch WhatsApp-Chats derselben Nummer zu. Jede Angabe kann zu mehreren Datensätzen gehören.",
     "chooseOption": "Wähle eine der Optionen des Felds.",
     "clickAction": "Beim Klicken",
