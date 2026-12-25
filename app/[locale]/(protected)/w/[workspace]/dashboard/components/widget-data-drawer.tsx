@@ -17,7 +17,7 @@ import { ScopedRecordsSheet } from "@/components/records/scoped-records-sheet";
 import { Button } from "@/components/ui/button";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { actionData } from "@/core/utils/action-data";
-import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
+import { captureApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
 import { recordContributionFilter } from "@/features/records/record-contribution-link";
 import { DisplayType } from "@/features/widget/widget-display.schema";
@@ -229,7 +229,7 @@ function MeasureDataDrawer({
       setChartFailed(false);
     } catch (cause) {
       setChartFailed(true);
-      reportApplicationError(cause);
+      captureApplicationError(cause);
     }
   }, [selection.widget.id]);
   useEffect(() => root.recordWorkspaceStore.subscribe(readChart), [root, readChart]);

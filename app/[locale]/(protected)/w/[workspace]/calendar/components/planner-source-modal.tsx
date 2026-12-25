@@ -19,7 +19,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { FilterPaletteInline } from "@/components/data-view/filter-palette/filter-palette-inline";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { actionData } from "@/core/utils/action-data";
-import { reportApplicationError } from "@/core/errors/report-application-error";
+import { captureApplicationError } from "@/core/errors/report-application-error";
 import { ViewMode } from "@/core/base/base-query-builder";
 import { ALL_VIEW_KEY } from "@/core/data-view/data-view-keys";
 import { CHIP_COLORS } from "@/constants/chip-colors";
@@ -87,7 +87,7 @@ export const PlannerSourceModal = observer(function PlannerSourceModal({
       .catch((error: unknown) => {
         if (active) {
           setFailed(true);
-          reportApplicationError(error);
+          captureApplicationError(error);
         }
       });
     return () => {

@@ -22,7 +22,7 @@ vi.mock("sonner", () => ({ toast: { error: vi.fn(), success: harness.toastSucces
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => harness.rootStore }));
 vi.mock("@/core/errors/report-application-error", () => ({
   runUserAction: (action: () => unknown) => void action(),
-  reportApplicationError: harness.report,
+  captureApplicationError: harness.report,
 }));
 vi.mock("@/components/records/record-value", () => ({
   useRecordValueFormat: () => ({ date: (value: Date) => value.toISOString().slice(0, 10) }),

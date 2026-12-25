@@ -23,7 +23,7 @@ vi.mock("@/core/stores/root-store.provider", () => {
   return { useRootStore: () => ({ recordWorkspaceStore }) };
 });
 vi.mock("@/core/errors/report-application-error", () => ({
-  reportApplicationError: harness.report,
+  captureApplicationError: harness.report,
   runUserAction: (action: () => unknown) => void action(),
 }));
 vi.mock("@/components/records/scoped-records-sheet", () => ({

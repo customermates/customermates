@@ -18,7 +18,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { CopyableCode } from "@/components/shared/copyable-code";
 import { RetryNotice } from "@/components/shared/retry-notice";
 import { actionData } from "@/core/utils/action-data";
-import { runUserAction, reportApplicationError } from "@/core/errors/report-application-error";
+import { captureApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { serializedFailureErrorTree } from "@/core/validation/validation.utils";
@@ -65,7 +65,7 @@ export function PlannerSubscriptionsPanel({
       .catch((error: unknown) => {
         if (active) {
           setFailed(true);
-          reportApplicationError(error);
+          captureApplicationError(error);
         }
       });
     return () => {

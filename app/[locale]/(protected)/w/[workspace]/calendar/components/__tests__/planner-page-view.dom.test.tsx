@@ -21,7 +21,11 @@ vi.mock(import("@/core/utils/time-zone"), async (importOriginal) => ({
 }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => harness.rootStore }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({ useHydratedIntlStore: () => ({ formattingLocale: "en" }) }));
-vi.mock("@/core/errors/report-application-error", () => ({ reportApplicationError: vi.fn(), runUserAction: vi.fn() }));
+vi.mock("@/core/errors/report-application-error", () => ({
+  captureApplicationError: vi.fn(),
+  reportApplicationError: vi.fn(),
+  runUserAction: vi.fn(),
+}));
 vi.mock("@/app/components/topbar-actions-context", () => ({ useSetTopBarActions: () => undefined }));
 vi.mock("@/i18n/navigation", () => ({ IntlLink: () => null }));
 vi.mock("@/components/channels/connect-channel-menu", () => ({ ConnectChannelButton: () => null }));
