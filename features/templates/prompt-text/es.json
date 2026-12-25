@@ -50,7 +50,7 @@
     "connectedAccounts": "Rellenar las listas con mis cuentas conectadas",
     "dashboardWidgets": "Widgets del panel",
     "followUpRoutines": "Rutinas de seguimiento",
-    "knowledgePages": "Páginas de la base de conocimiento (solo esquemas, para rellenar con mis propios datos)",
+    "knowledgePages": "Páginas de la base de conocimientos (solo esquemas, para rellenar con mis propios datos)",
     "listsAndFields": "Listas y campos",
     "questions": "Preguntas para mí",
     "recordDetails": "Detalle de los registros",
@@ -69,7 +69,7 @@
     "askQuestions": "Haz primero las preguntas del final. Deja vacío todo lo que no sepas en lugar de adivinar.",
     "checkAccounts": "Comprueba qué cuentas están conectadas (connectedAccounts en get_workspace_context, o manage_connected_accounts con list): Gmail, Outlook, otro correo por IMAP y LinkedIn.",
     "describePlan": "Describe el plan de abajo con palabras sencillas, adaptado a mis respuestas, y espera mi aprobación antes de cambiar nada.",
-    "readContext": "Llama a get_workspace_context y lee la guía operativa, las listas, los campos, las vistas y las páginas de la base de conocimiento que ya existen.",
+    "readContext": "Llama a get_workspace_context y lee la guía operativa, las listas, los campos, las vistas y las páginas de la base de conocimientos que ya existen.",
     "reuse": "Reutiliza lo que ya existe. No crees nunca una segunda lista para algo que el espacio de trabajo ya registra."
   },
   "recordDetails": {
