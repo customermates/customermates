@@ -342,4 +342,19 @@ describe.each([
     expect(document.activeElement).toBe(overlay());
     await expectFocusBackOnEscape();
   });
+
+  it("keeps the links to its files beside the button that edits them", async () => {
+    await showField("file", { kind: "file", value: [RECORD] });
+    const link = document.createElement("a");
+    link.href = "#file";
+    const surface = document.querySelector<HTMLElement>("[data-edit-surface]");
+    surface?.firstElementChild?.append(link);
+
+    expect(edit(FIELD)?.contains(link)).toBe(false);
+    await settle(() => link.click());
+    expect(overlay()).toBeNull();
+    await settle(() => surface?.click());
+    expect(overlay()).not.toBeNull();
+    await expectFocusBackOnEscape();
+  });
 });

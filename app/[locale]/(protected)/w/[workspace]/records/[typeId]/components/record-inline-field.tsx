@@ -88,6 +88,16 @@ export function inlineEditorPopoverClass(field: Pick<RecordFieldView, "valueType
   return editsFlush(field) ? "w-80 p-0" : undefined;
 }
 
+const LINK_VALUE_TYPES: readonly RecordFieldView["valueType"][] = [...CLICK_ACTION_VALUE_TYPES, "file"];
+
+export function showsLinks(field: Pick<RecordFieldView, "valueType">) {
+  return LINK_VALUE_TYPES.includes(field.valueType);
+}
+
+export function isClickBesideLinks(event: MouseEvent<HTMLElement>) {
+  return event.currentTarget.contains(event.target as Node) && !isInteractiveClick(event);
+}
+
 export type RecordOpener = { href: string; onOpen: (trigger: HTMLElement) => void };
 
 export const RecordOpenLink = observer(function RecordOpenLink({
@@ -708,21 +718,23 @@ const PopoverField = observer(function PopoverField({
     onOpenChange?.(value);
   };
   const empty = isEmptyResult(fieldResult(record, field));
-  const contact = CLICK_ACTION_VALUE_TYPES.includes(field.valueType) && !empty;
+  const holdsLinks = showsLinks(field) && !empty;
+  const files = field.valueType === "file";
+  const opensOnClick = files || layout === "row";
   const label = t("RecordModel.editValue", { field: field.label });
   const trigger = (
     <button
       aria-label={label}
       className={
-        contact ? EDIT_SPACE_BUTTON_CLASS : cn(EDIT_TARGET_CLASS, field.valueType === "richText" && "max-w-full")
+        holdsLinks ? EDIT_SPACE_BUTTON_CLASS : cn(EDIT_TARGET_CLASS, field.valueType === "richText" && "max-w-full")
       }
       data-edit-target=""
       data-inline-edit={field.id}
-      data-opener={contact || undefined}
+      data-opener={holdsLinks || undefined}
       type="button"
       {...selectionHandlers(records, record)}
     >
-      {contact ? (
+      {holdsLinks ? (
         t("RecordModel.edit")
       ) : empty ? (
         <EmptyValueTarget />
@@ -735,24 +747,25 @@ const PopoverField = observer(function PopoverField({
     <ResponsiveOverlay
       hideTitle
       anchor={
-        contact
+        holdsLinks
           ? (editTrigger) => (
               <span
                 className={cn(
                   "flex min-h-6 min-w-0 items-center",
                   EDIT_SPACE_FOCUS_CLASS,
-                  layout === "row" && cn(EDIT_SURFACE_CLASS, "cursor-text"),
+                  opensOnClick && cn(EDIT_SURFACE_CLASS, files ? "inline-flex cursor-pointer text-left" : "cursor-text"),
                 )}
                 data-edit-surface=""
-                data-inline-edit-space={layout === "row" ? field.id : undefined}
+                data-inline-edit-space={opensOnClick ? field.id : undefined}
+                data-state={files && open ? "open" : undefined}
                 role="presentation"
                 onClick={(event: MouseEvent<HTMLSpanElement>) => {
-                  if (layout !== "row" || records.selectedIds.size > 0 || isInteractiveClick(event)) return;
+                  if (!opensOnClick || records.selectedIds.size > 0 || !isClickBesideLinks(event)) return;
                   event.stopPropagation();
                   setOpen(true);
                 }}
               >
-                <span className="-m-1 min-w-0 truncate p-1">{children}</span>
+                <span className={cn("min-w-0 truncate", !files && "-m-1 p-1")}>{children}</span>
 
                 {editTrigger}
               </span>
