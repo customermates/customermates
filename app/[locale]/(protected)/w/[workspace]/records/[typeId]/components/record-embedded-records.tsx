@@ -180,7 +180,7 @@ export const RecordEmbeddedRecords = observer(function RecordEmbeddedRecords({
     if (!key || (applied.current?.key === key && applied.current.page === firstPage)) return;
     const fresh = firstPage && applied.current?.page !== firstPage;
     applied.current = { key, page: firstPage };
-    if (fresh) list.hydrate(firstPage);
+    if (fresh && list.showsFirstPage) list.hydrate(firstPage);
     else void list.load().catch(reportApplicationError);
   }, [key, list, store.presentation, type.id, firstPage]);
   const editable = parentEditable();

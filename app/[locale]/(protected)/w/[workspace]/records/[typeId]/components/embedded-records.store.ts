@@ -54,6 +54,7 @@ export class EmbeddedRecordsStore extends RecordsStore {
   loadFailed = false;
   newChildName: string | null = null;
   columnChoice: string[] | null = null;
+  private pagedRecordId: string | null = null;
   private choiceRequest: Promise<void> | null = null;
   private choiceSaving: Promise<unknown> = Promise.resolve();
   constructor(
@@ -105,9 +106,19 @@ export class EmbeddedRecordsStore extends RecordsStore {
   get parentColumnId() {
     return relationshipColumnKey(this.parentRelationId, "outgoing");
   }
+  get showsFirstPage() {
+    const { page, pageSize } = this.pagination ?? { page: 1, pageSize: EMBEDDED_PAGE_SIZE };
+    return page === 1 && pageSize === EMBEDDED_PAGE_SIZE && !this.sortDescriptor;
+  }
   setParent = (parent: RecordRef | null) => {
     if (parent?.recordId !== this.parent?.recordId) this.newChildName = null;
     this.parent = parent;
+    if (!parent || parent.recordId === this.pagedRecordId) return;
+    if (this.pagedRecordId) {
+      this.pagination = undefined;
+      this.sortDescriptor = undefined;
+    }
+    this.pagedRecordId = parent.recordId;
   };
   setNewChildName = (name: string | null) => {
     this.newChildName = name;
