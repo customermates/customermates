@@ -7,9 +7,11 @@ import { readSourceText, REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./wa
 
 const PUBLIC_PLACES = [
   "app/[locale]/(static)",
+  "app/components/acquisition",
   "app/components/footer",
   "app/components/public-navigation",
   "components/acquisition",
+  "components/docs",
   "components/marketing",
   "components/shared/not-found-page-view.tsx",
   "content",

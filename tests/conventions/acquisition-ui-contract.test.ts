@@ -284,7 +284,7 @@ describe("public acquisition UI contract", () => {
   it("shows hubs, posts, templates and related pages in one link card without a picture", () => {
     const card = source("components/marketing/link-card.tsx");
     expect(card).toContain("mk-card mk-card-interactive");
-    expect(card).not.toContain("AppImage");
+    expect(card).not.toContain("ThemedImage");
     expect(card).not.toContain("placeholderLabel");
 
     for (const user of [
