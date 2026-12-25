@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const actions = vi.hoisted(() => ({
   getRecordAction: vi.fn(),
@@ -52,6 +52,7 @@ vi.mock("@/core/utils/toast-zod-error-tree", () => ({ toastZodErrorTree: vi.fn()
 vi.mock("@/hooks/use-media-query", () => ({ useIsWiderThan: () => true }));
 
 import { createCrmPreset, presetId } from "@/features/records/crm-preset";
+import { EMBEDDED_PAGE_SIZE } from "@/features/records/embedded-sublist";
 
 import { RecordEditorStore } from "../record-editor.store";
 import { RecordEmbeddedRecords } from "../record-embedded-records";
@@ -125,6 +126,13 @@ function parent(permittedActions: RecordEditorContext["permittedActions"] = ["re
   };
 }
 
+const line = (id: string) => record(lineType, id, structuredClone(stored.get(id)) ?? { version: 0, values: {} });
+
+function storedPage(page: number, pageSize: number) {
+  const ids = [...stored.keys()].slice((page - 1) * pageSize, page * pageSize);
+  return { records: ids.map(line), total: stored.size, page };
+}
+
 async function save({ mutation }: MutateRecordInput) {
   await new Promise<void>((answer) => saves.push(answer));
   const completed = (ref: RecordRef) => ({ ok: true, data: { status: "completed", refs: [ref], schemaRevision: 1 } });
@@ -176,7 +184,6 @@ beforeEach(async () => {
   stored = new Map([SETUP, TRAINING].map((id) => [id, { version: 1, values: {} }]));
   saves = [];
   reads = [];
-  const line = (id: string) => record(lineType, id, structuredClone(stored.get(id)) ?? { version: 0, values: {} });
   showConfirmation.mockReset();
   actions.mutateRecordAction.mockReset().mockImplementation(save);
   actions.getRecordAction
@@ -189,9 +196,7 @@ beforeEach(async () => {
   });
   actions.queryRecordsAction
     .mockReset()
-    .mockImplementation(() =>
-      Promise.resolve({ ok: true, data: { records: [...stored.keys()].map(line), total: stored.size, page: 1 } }),
-    );
+    .mockImplementation(({ page, pageSize }) => Promise.resolve({ ok: true, data: storedPage(page, pageSize) }));
   p13n.getP13nAction.mockResolvedValue({ ok: true, data: { settings: { columns: [PHONE, CITY], version: 2 } } });
   if (!type) throw new Error("The preset has no list inside a record");
   const list = type;
@@ -376,6 +381,65 @@ it.each([
   await answerSave();
 
   expect([...stored.keys()]).toEqual([other]);
+});
+
+describe("a list of more than two pages", () => {
+  const lineOf = (index: number) => `20000000-0000-4000-8000-0000000001${String(index).padStart(2, "0")}`;
+  const FIRST_OF_PAGE_3 = lineOf(2 * EMBEDDED_PAGE_SIZE);
+  const rows = () => [...document.querySelectorAll("[data-row-id]")].map((row) => row.getAttribute("data-row-id"));
+  const nextPage = () =>
+    settle(() => document.querySelector<HTMLElement>('[aria-label="Common.table.nextPage"]')?.click());
+  const withFirstPage = (recordId: string, version: number) => ({
+    ...parent(),
+    record: record(dealType, recordId, { version, values: {} }),
+    embedded: { [lineType]: { columns: [PHONE, CITY], totals: [], rows: storedPage(1, EMBEDDED_PAGE_SIZE) } },
+  });
+  const show = (recordId: string, version: number) =>
+    settle(() => {
+      const context = withFirstPage(recordId, version) as unknown as Parameters<typeof store.edit>[0];
+      store.edit(context, record(dealType, recordId, { version, values: {} }));
+    });
+
+  beforeEach(async () => {
+    const lines = Array.from({ length: 2 * EMBEDDED_PAGE_SIZE + 1 }, (_, index) => lineOf(index));
+    stored = new Map(lines.map((id) => [id, { version: 1, values: {} }]));
+    await show(DEAL, 2);
+    await nextPage();
+    await nextPage();
+    expect(rows()).toEqual([FIRST_OF_PAGE_3]);
+  });
+
+  it("stays on its page after a change", async () => {
+    act(() => edit(FIRST_OF_PAGE_3, PHONE)?.click());
+    write("0621 10");
+    await press("Enter");
+    await answerSave();
+    await answerRead({ ok: true, data: withFirstPage(DEAL, 3) });
+
+    expect(rows()).toEqual([FIRST_OF_PAGE_3]);
+    expect(edit(FIRST_OF_PAGE_3, PHONE)?.textContent).toContain("0621 10");
+  });
+
+  it("goes to the last page when its page is gone", async () => {
+    await chooseDeletion(FIRST_OF_PAGE_3);
+    await confirmDeletion();
+    await answerSave();
+    await answerRead({ ok: true, data: withFirstPage(DEAL, 3) });
+
+    expect(rows()[0]).toBe(lineOf(EMBEDDED_PAGE_SIZE));
+    expect(rows()).toHaveLength(EMBEDDED_PAGE_SIZE);
+  });
+
+  it.each([
+    ["at once", () => undefined],
+    ["after the first one was closed", () => store.close()],
+  ])("begins with the first page in another record that opens %s", async (_title, before) => {
+    await settle(before);
+    await show(OTHER_DEAL, 1);
+
+    expect(rows()[0]).toBe(lineOf(0));
+    expect(rows()).toHaveLength(EMBEDDED_PAGE_SIZE);
+  });
 });
 
 const leaving: [string, () => void][] = [
