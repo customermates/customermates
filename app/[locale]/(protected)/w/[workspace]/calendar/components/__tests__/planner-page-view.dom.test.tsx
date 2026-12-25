@@ -34,7 +34,10 @@ vi.mock("@/components/ui/popover", () => ({
 }));
 vi.mock("../../actions", () => ({ readPlannerAction: harness.read, savePlannerAction: vi.fn() }));
 vi.mock("../../schedule-actions", () => ({ moveMeetingAction: vi.fn() }));
-vi.mock("../../../records/[typeId]/components/record-calendar-view", () => ({ RecordCalendarView: () => null }));
+vi.mock("../../../records/[typeId]/components/record-calendar-view", () => ({
+  RecordCalendarView: ({ headingId }: { headingId?: string }) =>
+    createElement("section", { "aria-labelledby": headingId, "data-calendar": "" }),
+}));
 vi.mock("../../../records/[typeId]/components/record-exploration.store", () => ({ RecordExplorationStore: vi.fn() }));
 vi.mock("../booking/booking-panel", () => ({ BookingPanel: () => null }));
 vi.mock("../planner-event-modal", () => ({ PlannerEventModal: () => null }));
@@ -101,5 +104,17 @@ describe("PlannerPageView", () => {
     harness.browserTimeZone.mockReturnValue(browser);
 
     expect(await openedMonth(saved)).toBe(month);
+  });
+
+  it("names the calendar after the span its header shows", async () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-05T09:00:00.000Z") });
+    harness.browserTimeZone.mockReturnValue("Europe/Berlin");
+    await openedMonth("Europe/Berlin");
+
+    const heading = document.getElementById(
+      host.querySelector("[data-calendar]")?.getAttribute("aria-labelledby") ?? "",
+    );
+    expect(heading?.tagName).toBe("H2");
+    expect(heading?.textContent).toBe("January 2027");
   });
 });

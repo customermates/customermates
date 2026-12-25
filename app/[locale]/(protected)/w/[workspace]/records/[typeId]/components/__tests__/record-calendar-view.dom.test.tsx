@@ -575,6 +575,31 @@ describe("record calendar view", () => {
     expect(store.refreshQuery).toHaveBeenCalledOnce();
   });
 
+  it("says the day of a cell, which only a cell with a role does", () => {
+    const { host } = render(fakeStore());
+
+    const day = must(host.querySelector<HTMLElement>('[data-calendar-day="2026-10-21"]'));
+    expect(day.getAttribute("role")).toBe("group");
+    expect(day.getAttribute("aria-label")).toContain("21");
+  });
+
+  it("writes the span once: in its own header, or in the heading of the page around it", () => {
+    const own = render(fakeStore()).host;
+    expect(own.querySelectorAll("h2")).toHaveLength(1);
+    expect(must(own.querySelector("section")).getAttribute("aria-labelledby")).toBe(own.querySelector("h2")?.id);
+
+    const inPage = mount(
+      createElement(RecordCalendarView, {
+        headingId: "span-of-the-page",
+        store: fakeStore() as unknown as RecordsStore,
+        recordName: (record: RecordRow) => record.id,
+        onOpenRecord: vi.fn(),
+      }),
+    );
+    expect(inPage.querySelectorAll("h2")).toHaveLength(0);
+    expect(must(inPage.querySelector("section")).getAttribute("aria-labelledby")).toBe("span-of-the-page");
+  });
+
   it("steps by month and returns to today", () => {
     const store = fakeStore();
     const { host } = render(store);
