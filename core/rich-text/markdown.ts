@@ -209,6 +209,28 @@ function beginsNewLine(parent: Node, breakIndex: number): boolean {
     .some((node) => (node.isText ? node.text?.trim() : node.type.name !== "hardBreak"));
 }
 
+const LIST_MARKERS: Record<string, readonly [string, string]> = {
+  bulletList: ["-", "*"],
+  taskList: ["-", "*"],
+  orderedList: [".", ")"],
+};
+
+const leavesNoTrace = (node: Node) =>
+  node.type.name === "paragraph" &&
+  node.content.content.every((child) => (child.isText ? !child.text?.trim() : child.type.name === "hardBreak"));
+
+function listMarker(list: Node, parent: Node, index: number): string {
+  const markers = LIST_MARKERS[list.type.name];
+  let listsBefore = 0;
+  for (let position = index - 1; position >= 0; position--) {
+    const sibling = parent.child(position);
+    if (leavesNoTrace(sibling)) continue;
+    if (LIST_MARKERS[sibling.type.name]?.[0] !== markers[0]) break;
+    listsBefore++;
+  }
+  return markers[listsBefore % 2];
+}
+
 const markdownSerializer = new MarkdownSerializer(
   {
     blockquote: (state, node) => {
@@ -231,18 +253,21 @@ const markdownSerializer = new MarkdownSerializer(
       state.write("---");
       state.closeBlock(node);
     },
-    bulletList: (state, node) => {
-      state.renderList(node, "  ", () => "- ");
+    bulletList: (state, node, parent, index) => {
+      const marker = listMarker(node, parent, index);
+      state.renderList(node, "  ", () => `${marker} `);
     },
-    orderedList: (state, node) => {
+    orderedList: (state, node, parent, index) => {
       const start = (node.attrs.start as number) || 1;
-      state.renderList(node, "   ", (i) => `${start + i}. `);
+      const marker = listMarker(node, parent, index);
+      state.renderList(node, "   ", (i) => `${start + i}${marker} `);
     },
     listItem: (state, node) => {
       state.renderContent(node);
     },
-    taskList: (state, node) => {
-      state.renderList(node, "  ", () => "- ");
+    taskList: (state, node, parent, index) => {
+      const marker = listMarker(node, parent, index);
+      state.renderList(node, "  ", () => `${marker} `);
     },
     taskItem: (state, node) => {
       const checked = node.attrs.checked as boolean;
