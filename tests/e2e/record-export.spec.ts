@@ -177,8 +177,6 @@ test("round-trips deal line items and their calculated total through the transfe
   await page.keyboard.press("Enter");
   const line = recordItem(page, "Transfer line");
   await expect(line).toBeVisible();
-  // A nested create reloads the parent; until that reload lands it is read-only (no Add row) and a row click is lost.
-  await expect(dialogs.getByRole("button", { name: "Add Line item", exact: true })).toBeVisible();
   await openRecordDetails(page, "Transfer line");
   await expect(page.getByRole("dialog", { includeHidden: true })).toHaveCount(2);
   const child = dialogs.last();

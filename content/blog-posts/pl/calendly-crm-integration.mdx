@@ -14,7 +14,6 @@ hero:
 
 blogPost:
   author: Benjamin Wagner
-  backToBlog: Wróć do bloga
   by: autor Benjamin Wagner
   date: 2025-12-10
   updated: 2026-12-24
@@ -100,7 +99,7 @@ Działa to w każdym planie Customermates i w instalacji z samodzielnym hostingi
 
 <Steps>
 <Step title="Utwórz klucz API">
-W Customermates otwórz **Ustawienia › Klucze API i konektory**, kliknij **Nowy klucz API** i wybierz **Standardowy klucz API**. Klucz działa z Twoimi uprawnieniami. W n8n zapisz go jako dane uwierzytelniające Header Auth z nazwą nagłówka `x-api-key`. Zobacz [klucze API](/docs/api-keys).
+W Customermates otwórz **Ustawienia › Połączenia**, kliknij **Nowy klucz API** i wybierz **Standardowy klucz API**. Klucz działa z Twoimi uprawnieniami. W n8n zapisz go jako dane uwierzytelniające Header Auth z nazwą nagłówka `x-api-key`. Zobacz [klucze API](/docs/api-keys).
 </Step>
 <Step title="Przygotuj pola szansy sprzedaży">
 Otwórz Szanse sprzedaży w **Model danych** i dodaj opcje „Rozmowa umówiona” oraz „Anulowana” do pola **Etap**, które jest polem typu **Pojedynczy wybór**. Dodaj pole **Data i godzina** „Spotkanie”, pole **Pojedynczy wybór** „Źródło leada” z jedną opcją na każdy typ wydarzenia oraz pole **Tekst** „Rezerwacja Calendly”. `POST /api/v1/model/discover` znajduje identyfikatory typów Kontaktów i Szans sprzedaży, a `POST /api/v1/model/read` zwraca wersję schematu oraz identyfikatory pól, opcji i relacji, których oczekuje API. Te identyfikatory pozostają ważne, gdy ktoś zmieni nazwę listy lub pola.
@@ -123,13 +122,13 @@ Customermates nie blokuje drugiego kontaktu z tym samym adresem, bo jeden e-mail
 
 ### Droga 2: kalendarz, w Pro i wyższych w Customermates Cloud
 
-Jeśli Calendly jest ustawione na wysyłanie **Calendar Invitations**, kalendarz Google lub Outlook organizatora tworzy wydarzenie i dodaje osobę rezerwującą jako gościa. Podłącz to samo konto w Customermates w **Ustawienia › Kanały i kalendarze** przez **Połącz kanał**, a spotkanie dotrze bez żadnego narzędzia do przepływów. Wydarzenia kalendarza pojawiają się na [osi aktywności](/docs/app-dashboard) oraz w rekordzie kontaktu, którego e-mail pasuje do gościa. Customermates tylko czyta kalendarz. Nigdy nie umawia ani nie zmienia spotkań.
+Jeśli Calendly jest ustawione na wysyłanie **Calendar Invitations**, kalendarz Google lub Outlook organizatora tworzy wydarzenie i dodaje osobę rezerwującą jako gościa. Podłącz to samo konto w Customermates w sekcji **Ustawienia › Połączenia** przez **Połącz konto**, a spotkanie dotrze bez żadnego narzędzia do przepływów. Wydarzenia kalendarza pojawiają się na [osi aktywności](/docs/app-dashboard) oraz w rekordzie kontaktu, którego e-mail pasuje do gościa. Customermates tylko czyta kalendarz. Nigdy nie umawia ani nie zmienia spotkań.
 
 Żeby zamienić rezerwacje w rekordy, rutyna może przeglądać kalendarz. Rutyny działają tylko w Customermates Cloud i korzystają z hostowanych kredytów AI z miesięcznej puli właściciela. Wybierz **Według harmonogramu**, ustaw **Powtarza się** na **Co godzinę** i podaj instrukcje w rodzaju tych:
 
 > Spójrz na moje wydarzenia w kalendarzu, które zaczynają się w ciągu najbliższych 14 dni. Dla każdego wydarzenia z gościem, którego e-mail nie kończy się na @ourfirm.com, znajdź kontakt po tym e-mailu albo utwórz go z imieniem i nazwiskiem oraz e-mailem gościa. Jeśli ten kontakt nie ma szansy sprzedaży na etapie „Rozmowa umówiona”, utwórz ją o nazwie „[imię i nazwisko gościa], rozmowa wstępna”, ustaw „Spotkanie” na początek wydarzenia i przypisz ją do mnie. Skopiuj opis wydarzenia do notatek szansy sprzedaży. Nie wysyłaj żadnego e-maila ani wiadomości. Wypisz, co zostało utworzone.
 
-Dwa ostatnie zdania mają znaczenie. Rutyna działa jako jej właściciel, z jego kanałami, i może wysyłać wiadomości bez pytania, chyba że instrukcje mówią inaczej. Jest też wyzwalacz zdarzeniowy dla zmian w kalendarzu, **Wydarzenie w kalendarzu zmienione**. Uruchamia się przy każdej zmianie w podłączonym kalendarzu, a zdarzenia, które nadejdą krótko po rozpoczęciu uruchomienia, są ignorowane, więc dla rezerwacji bezpieczniejszy jest harmonogram. [Rutyny](/docs/app-routines) wymieniają aktualne limity.
+Dwa ostatnie zdania mają znaczenie. Rutyna działa jako jej właściciel, z jego kanałami, i może wysyłać wiadomości bez pytania, chyba że instrukcje mówią inaczej. Jest też wyzwalacz zdarzeniowy dla zmian w kalendarzu, **Spotkanie w kalendarzu zmienione**. Uruchamia się przy każdej zmianie w podłączonym kalendarzu, a zdarzenia, które nadejdą krótko po rozpoczęciu uruchomienia, są ignorowane, więc dla rezerwacji bezpieczniejszy jest harmonogram. [Rutyny](/docs/app-routines) wymieniają aktualne limity.
 
 ### Droga 3: Twój własny klient AI
 

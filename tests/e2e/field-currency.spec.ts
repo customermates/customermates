@@ -59,7 +59,7 @@ test("gives each money field its own currency, with no company settings page", a
     const currency = dialog.getByRole("combobox", { name: "Currency", exact: false });
     await expect(currency).toBeVisible();
     await currency.click();
-    await page.getByPlaceholder("Search...").fill("CHF");
+    await page.getByPlaceholder("Search…").fill("CHF");
     await page.getByRole("option", { name: /\(CHF\)$/ }).click();
     await expect(currency).toContainText("CHF");
     await saveDrawer(page);

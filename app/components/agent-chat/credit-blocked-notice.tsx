@@ -43,7 +43,7 @@ export function CreditBlockedNotice({ usage }: { usage: AgentUsageView }) {
         size="sm"
         variant="secondary"
         onClick={() => {
-          const supportHref = contact ? supportMailHref("Hosted Assistant credits") : null;
+          const supportHref = contact ? supportMailHref("Mate is unavailable") : null;
           if (supportHref) window.location.assign(supportHref);
           else router.push(settingsHref("billing"));
         }}

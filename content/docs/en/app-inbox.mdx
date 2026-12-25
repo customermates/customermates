@@ -5,7 +5,7 @@ description: "The Inbox puts email, LinkedIn, WhatsApp, Instagram, Telegram and 
 
 ## What is the Inbox? [#what-is-the-inbox]
 
-The [Inbox](app:inbox) is unified messaging on Customermates Cloud: email, LinkedIn, WhatsApp, Instagram, Telegram and Messenger conversations in one list, most recent activity first. Click a conversation to read it next to the list; on narrow screens the list and the conversation take turns. From a conversation you reply on its original channel, set its state, move an email to another folder, share it with your team and match its participants to records. Mate, or your own AI agent through [MCP](/docs/mcp), can leave a reply as a draft in the conversation; you review, edit and send it (see [drafts](#how-do-drafts-and-attachments-work)). You connect the accounts themselves on [Channels & calendars](app:settings/channels), see [App guide, Profile](/docs/app-profile).
+The [Inbox](app:inbox) is unified messaging on Customermates Cloud: email, LinkedIn, WhatsApp, Instagram, Telegram and Messenger conversations in one list, most recent activity first. Click a conversation to read it next to the list; on narrow screens the list and the conversation take turns. From a conversation you reply on its original channel, set its state, move an email to another folder, share it with your team and match its participants to records. Mate, or your own AI agent through [MCP](/docs/mcp), can leave a reply as a draft in the conversation; you review, edit and send it (see [drafts](#how-do-drafts-and-attachments-work)). You connect the accounts themselves on [Connections](app:settings/channels), see [App guide, Profile](/docs/app-profile).
 
 ## Who can use the Inbox, and why is it locked on Starter or missing in the self-hosted version? [#who-can-use-the-inbox]
 
@@ -20,13 +20,13 @@ While the plan or subscription locks the Inbox, the upgrade notice stays visible
 
 ## Do I need a connected channel? [#do-i-need-a-connected-channel]
 
-Not to open the Inbox: without a channel of your own you still see what teammates share. To send and receive on your own accounts you need one. An empty Inbox reads **Nothing here yet**; members with **Create** on **Inbox messages** get a **Channels** button below it (when Mate is available, starter prompts appear there instead). Add an email, LinkedIn, WhatsApp, Instagram, Telegram or Messenger account with [Connect channel](app:settings/channels?focus=connect), see [How do I connect a channel?](/docs/app-profile#how-do-i-connect-a-channel). Channels per member: Pro [[commercial.entitlement.pro.includedAccountsPerUser]], Business [[commercial.entitlement.business.includedAccountsPerUser]], Enterprise [[commercial.entitlement.enterprise.includedAccountsPerUser]]; a trial counts as Pro.
+Not to open the Inbox: without a channel of your own you still see what teammates share. To send and receive on your own accounts you need one. An empty Inbox reads **Nothing here yet**; members with **Create** on **Inbox messages** get a **Connect account** button below it (when Mate is available, starter prompts appear there instead). Add an email, LinkedIn, WhatsApp, Instagram, Telegram or Messenger account with [Connect account](app:settings/channels?focus=connect), see [How do I connect a channel?](/docs/app-profile#how-do-i-connect-a-channel). Channels per member: Pro [[commercial.entitlement.pro.includedAccountsPerUser]], Business [[commercial.entitlement.business.includedAccountsPerUser]], Enterprise [[commercial.entitlement.enterprise.includedAccountsPerUser]]; a trial counts as Pro.
 
 ## Which conversations do I see, and can an admin read my private ones? [#which-conversations-do-i-see]
 
 The list combines the channels you connected, channels a teammate shared with the whole workspace, and single conversations a teammate shared from a private channel. A teammate's private conversations never appear, whatever your role, **Admin** included.
 
-For email accounts, only folders switched on in the account's **Folders** tab on [Channels & calendars](app:settings/channels) appear. By default every folder is on except trash, junk or spam, drafts and the all-mail folder; if mail from an archive is missing, check its switch. A conversation without any message appears only while it holds a saved draft.
+For email accounts, only folders switched on in the account's **Folders** tab on [Connections](app:settings/channels) appear. By default every folder is on except trash, junk or spam, drafts and the all-mail folder; if mail from an archive is missing, check its switch. A conversation without any message appears only while it holds a saved draft.
 
 ## Which permissions does the Inbox need? [#which-permissions-does-the-inbox-need]
 
@@ -37,7 +37,7 @@ Roles are edited on [Roles](app:settings/roles). The Inbox uses the **Inbox mess
 | See the Inbox and read conversations                                                                       | **Inbox messages**: **Read access** **All**                           |
 | Reply, save or send drafts, start a conversation from a contact                                            | **Inbox messages**: **Create**                                        |
 | Discard a draft                                                                                            | **Inbox messages**: **Delete**                                        |
-| Change the state, move an email, **Refresh**, **Resync thread**, load older messages, share a conversation | **Inbox messages**: **Edit**                                          |
+| Change the state, move an email, **Refresh**, **Resync conversation**, load older messages, share a conversation | **Inbox messages**: **Edit**                                          |
 | Match a participant's address to a record, or create a record from it                                      | Read and edit access to that record; create access for a new record   |
 | Link a record to this one conversation                                                                     | **Inbox messages**: **Edit**, plus read and edit access to the record |
 | Add a Contact details field to a list                                                                      | **Data model**                                                        |
@@ -50,7 +50,7 @@ The top bar of the [Inbox](app:inbox) holds:
 
 - **Filter** searches and filters: type text and choose the **contains** entry to find conversations by subject, message text, conversation name, and participant names or addresses (F opens it). It also offers **State**, **Linked records**, **Participants** (**not fully linked** finds conversations with someone who has no matching record you can read), **Provider**, **Channel**, **Email folder**, **Draft** (**has some** finds conversations with a saved draft), **Last message** (**Sent** or **Received**), **Last message date** and **Last activity**.
 - **Refresh** pulls new messages right away (**Inbox refreshed.**) and reports channels that hit a rate limit, need reconnecting or could not be refreshed. Needs **Edit**. On a phone it is in **More actions**.
-- **Channels** opens [Channels & calendars](app:settings/channels), with a number when channels need attention. Needs **Create**. On a phone it moves to **More actions** while drafts are waiting.
+- **Connections** opens the [Connections](app:settings/channels) page, with a number when channels need attention. Needs **Create**. On a phone it moves to **More actions** while drafts are waiting.
 
 **Email folder** groups folders under their account, so folders with the same name stay apart; **in** finds conversations with a visible message in any selected folder, **not in** excludes them. **Last message** and **Last message date** use the latest real sent or received message; drafts, deleted messages and system events do not count. For mail from three to seven days ago, add two **Last message date** conditions: **Older than…** 3 days and **7 days**. **Last activity** includes saved drafts. All filters respect account sharing and the enabled folders.
 
@@ -60,7 +60,7 @@ The views row starts with **All conversations**, followed by your saved views an
 
 Click its row. The browser address then points to that conversation, so you can bookmark it or send it to a teammate who can see it; an address you cannot open brings you back to the Inbox. To find the conversations of one record, pick it in the **Linked records** filter: matching uses the record's contact details and still checks your access to each conversation. Mate does not open a single conversation for you: it opens the Inbox and names the conversation.
 
-With **Edit** on **Inbox messages**, scrolling to the top of a conversation fetches older messages from the provider, once per conversation until you reload. **Resync thread** in the header fetches the whole conversation again.
+With **Edit** on **Inbox messages**, scrolling to the top of a conversation fetches older messages from the provider, once per conversation until you reload. **Resync conversation** in the header fetches the whole conversation again.
 
 ## What is in the conversation header? [#what-is-in-the-conversation-header]
 
@@ -69,9 +69,9 @@ Next to the conversation's name, left to right:
 | Control                                                  | What it does                                                                                                |
 | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | **Move conversation to folder…** (IMAP and Outlook)      | Files the conversation in another folder; needs **Edit**                                                    |
-| **Resync thread**                                        | Fetches the conversation again; needs **Edit**                                                              |
-| **Private Thread** or **Shared Thread** chip             | Opens **Thread settings**                                                                                   |
-| **Some participants have no linked record you can read** | Opens **Thread settings**; shown when you can create or edit records in a list with a Contact details field |
+| **Resync conversation**                                  | Fetches the conversation again; needs **Edit**                                                              |
+| **Private conversation** or **Shared conversation** chip | Opens **Conversation settings**                                                                             |
+| **Some participants have no linked record you can read** | Opens **Conversation settings**; shown when you can create or edit records in a list with a Contact details field |
 | State chip                                               | **Unread**, **Open**, **Closed** or **Spam**                                                                |
 
 On narrow screens the chips show icons only. On a phone the first two are in **More actions** when the conversation can be moved.
@@ -97,21 +97,21 @@ You can keep working while the move runs. Messages moved into a folder that is s
 
 ## How do I share a single conversation? [#how-do-i-share-a-single-conversation]
 
-Click **Private Thread** or **Shared Thread** in the header to open **Thread settings**. The **Share with team** switch shares just this conversation with everyone whose role can read the Inbox (**Shared to CRM**); switching it off shows **Conversation is now private**. Only the channel owner can use it, on a plan with messaging and with **Edit**. Teammates can then read the conversation, change its state and resync it, but not move it, and only you can reply while the channel itself is private.
+Click **Private conversation** or **Shared conversation** in the header to open **Conversation settings**. The **Share with team** switch shares just this conversation with everyone whose role can read the Inbox (**Shared, visible to your whole team**); switching it off shows **Conversation is now private**. Only the channel owner can use it, on a plan with messaging and with **Edit**. Teammates can then read the conversation, change its state and resync it, but not move it, and only you can reply while the channel itself is private.
 
-To share every conversation of a channel, switch on **Visibility** on the channel's **Details** tab on [Channels & calendars](app:settings/channels) (Business, Max or Enterprise). The per-conversation switch then stays on and locked.
+To share every conversation of a channel, switch on **Visibility** on the channel's **Details** tab on [Connections](app:settings/channels) (Business, Max or Enterprise). The per-conversation switch then stays on and locked.
 
 ## How do I link participants and records? [#how-do-i-link-a-participant]
 
-Messages are matched to records through their contact details: a record whose Contact details field contains an email address, phone number or profile shows every conversation with that address. A phone number also matches WhatsApp chats from the same number. Open **Thread settings**. Under **People**, each participant shows the records you can see that match their address as chips. **Link** opens a search that adds the address to the contact details of a record in any list that has a Contact details field; the **✕** on a chip removes only that match. One address can belong to several records, for example a contact and an organization, and every other conversation with the same address follows. Ordinary text fields are never used for matching.
+Messages are matched to records through their contact details: a record whose Contact details field contains an email address, phone number or profile shows every conversation with that address. A phone number also matches WhatsApp chats from the same number. Open **Conversation settings**. Under **People**, each participant shows the records you can see that match their address as chips. **Link** opens a search that adds the address to the contact details of a record in any list that has a Contact details field; the **✕** on a chip removes only that match. One address can belong to several records, for example a contact and an organization, and every other conversation with the same address follows. Ordinary text fields are never used for matching.
 
 Under **Conversation records**, the field's picker (**Link record**) attaches only this conversation to a record, for example a deal in a list without a Contact details field; other conversations with the participant stay separate. Linking never grants access to private messages or restricted records.
 
 ## How do I reply to a conversation? [#how-do-i-reply-to-a-conversation]
 
-Click **Write a reply...** (email) or **Type a message...** (chat) below the conversation. Email replies show **Subject** and **To**, filled from the conversation; **Cc/Bcc** adds those fields, and any combination works as long as there is one valid recipient. You write email in a Markdown editor, and your signature, if switched on, is added when sending. Bcc recipients are never carried into a reply. Chat replies are plain text. Use **Attach files** and **Insert emoji** as needed, then **Send** or Cmd/Ctrl+Enter; **More send options** holds **Save as draft**.
+Click **Write a reply…** (email) or **Type a message…** (chat) below the conversation. Email replies show **Subject** and **To**, filled from the conversation; **Cc/Bcc** adds those fields, and any combination works as long as there is one valid recipient. You write email in a Markdown editor, and your signature, if switched on, is added when sending. Bcc recipients are never carried into a reply. Chat replies are plain text. Use **Attach files** and **Insert emoji** as needed, then **Send** or Cmd/Ctrl+Enter; **More send options** holds **Save as draft**.
 
-If sending fails, **Retry** appears only when trying again can help (rate limit, temporary outage). In a chat, a message that was not sent goes back into the message field instead, as long as you have not written anything else there. When the provider rejects a message, change it first; after a timeout, check the conversation, because the message may already have gone out. A channel that needs reconnecting is reported before anything is sent, and only its owner can reconnect it. Replies go out from the conversation's own channel, so you can answer only on channels you own or that are shared with the workspace.
+If sending fails, **Try again** appears only when another attempt can help (rate limit, temporary outage). In a chat, a message that was not sent goes back into the message field instead, as long as you have not written anything else there. When the provider rejects a message, change it first; after a timeout, check the conversation, because the message may already have gone out. A channel that needs reconnecting is reported before anything is sent, and only its owner can reconnect it. Replies go out from the conversation's own channel, so you can answer only on channels you own or that are shared with the workspace.
 
 ## How do I start a new conversation or write a new email to a contact? [#how-do-i-start-a-new-conversation]
 
@@ -121,7 +121,7 @@ The Inbox has no button for a new conversation. Open the person's record, for ex
 
 **Save as draft** keeps a message without sending it; while you edit a saved draft it reads **Update draft**. A reply draft sits in its conversation with **Send draft**, **Edit** and **Discard**. A draft for a new conversation appears in the list as its own conversation ("Draft saved. Find it in the inbox."), also when you already have a draft to the same people; the **Draft** filter with **has some** lists them all. A conversation holds one draft. A new LinkedIn InMail cannot be saved as a draft. Discarding cannot be undone. The app, the REST API and MCP share the same drafts.
 
-When drafts are waiting, **Review drafts** in the top bar shows how many and opens them one at a time: the recipient, the sending account, the latest messages of the conversation and the draft itself. **Send** sends the draft (swipe right or press the Right arrow key), **Keep** leaves it for later (swipe left or press the Left arrow key), **Edit** changes the text first (E), and **Discard draft** deletes it. The review lists the drafts you may send: those on your own channels and on channels shared with you. An Inbox link ending in `?review=drafts` opens the review directly.
+When drafts are waiting, **Review drafts** in the top bar shows how many and opens them one at a time: the recipient, the sending account, the latest messages of the conversation and the draft itself. **Send** sends the draft (swipe right or press Cmd/Ctrl+Enter), **Keep** leaves it for later (swipe left or press the Left arrow key), **Edit** changes the text first (E), and **Discard draft** deletes it. The review lists the drafts you may send: those on your own channels and on channels shared with you. An Inbox link ending in `?review=drafts` opens the review directly.
 
 Each saved draft version is sent at most once. If the draft changed after you opened it, for example in another tab, by Mate or by an agent, **Send** keeps your text and offers **Load latest version** or **Send mine**. If sending could not be confirmed, the draft is not sent again: check the conversation first, for email also your Sent folder, then edit and update the draft to send it anyway. For email, as soon as the sent copy of that earlier send arrives from your mailbox, the draft counts as sent and leaves the inbox; it is then not sent again, not even after an edit.
 
@@ -131,7 +131,7 @@ For this, every sent draft leaves a send record: its ids, its state and hashes o
 
 ## How do I set an email signature? [#how-do-i-set-an-email-signature]
 
-The signature belongs to each email account you own: on [Channels & calendars](app:settings/channels), open the Gmail, Outlook or IMAP account and use its **Email** tab. Set font, size and link style, switch on **Add a signature**, choose a layout with or without a logo and write the text in Markdown. While it is on, it is added below every email sent from that account, from the Inbox, the REST API or MCP, so do not paste it into the message; the composer previews it. All fields: [Email appearance and signature](/docs/app-profile#email-appearance-and-signature).
+The signature belongs to each email account you own: on [Connections](app:settings/channels), open the Gmail, Outlook or IMAP account and use its **Email** tab. Set font, size and link style, switch on **Add a signature**, choose a layout with or without a logo and write the text in Markdown. While it is on, it is added below every email sent from that account, from the Inbox, the REST API or MCP, so do not paste it into the message; the composer previews it. All fields: [Email appearance and signature](/docs/app-profile#email-appearance-and-signature).
 
 ## For agents [#tips-for-agents]
 

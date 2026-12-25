@@ -5,7 +5,7 @@ import type { ContactFormErrors, ContactFormField, ContactFormValues } from "./c
 
 import { CheckCircle2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { sendContactInquiryAction } from "./actions";
@@ -14,6 +14,7 @@ import { EMPTY_CONTACT_FORM, hasFieldError, isContactFormDirty, toContactInquiry
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
+import { marketingButtonClassName } from "@/components/marketing/marketing-button";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -26,19 +27,20 @@ import { runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 
+const CARD_CLASS = "product-card max-w-xl";
+const INPUT_CLASS = "h-12 md:text-base";
+
 type FieldLabelProps = {
   children: ReactNode;
+  className?: string;
   field: ContactFormField;
   invalid: boolean;
   required?: boolean;
 };
 
-function FieldLabel({ children, field, invalid, required }: FieldLabelProps) {
+function FieldLabel({ children, className, field, invalid, required }: FieldLabelProps) {
   return (
-    <Label
-      className={cn("gap-0 text-xs font-normal text-muted-foreground", invalid && "text-destructive")}
-      htmlFor={field}
-    >
+    <Label className={cn("gap-0 leading-snug", className, invalid && "text-destructive")} htmlFor={field}>
       {children}
 
       {required ? <span className="text-destructive"> *</span> : null}
@@ -53,7 +55,7 @@ type FieldErrorProps = {
 
 function FieldError({ field, message }: FieldErrorProps) {
   return (
-    <p className="text-xs text-destructive" id={`${field}-error`} role="alert">
+    <p className="text-sm text-destructive" id={`${field}-error`} role="alert">
       {message}
     </p>
   );
@@ -65,6 +67,7 @@ export function ContactForm() {
   const [errors, setErrors] = useState<ContactFormErrors>();
   const [isLoading, setIsLoading] = useState(false);
   const [isSent, setIsSent] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
   const isDirty = isContactFormDirty(form);
 
   useEffect(() => {
@@ -78,6 +81,10 @@ export function ContactForm() {
     window.addEventListener("beforeunload", handleBeforeUnload);
     return () => window.removeEventListener("beforeunload", handleBeforeUnload);
   }, [isDirty]);
+
+  useEffect(() => {
+    if (errors) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [errors]);
 
   function change<Field extends ContactFormField>(field: Field, value: ContactFormValues[Field]) {
     const next = { ...form, [field]: value };
@@ -127,7 +134,7 @@ export function ContactForm() {
       <UnexpectedErrorToaster />
 
       {isSent ? (
-        <AppCard className="product-card">
+        <AppCard className={CARD_CLASS}>
           <AppCardBody className="items-center gap-4 text-center py-10">
             <div className="flex size-12 items-center justify-center rounded-full bg-foreground/[0.06] text-foreground">
               <CheckCircle2 className="size-6" />
@@ -144,6 +151,7 @@ export function ContactForm() {
         </AppCard>
       ) : (
         <form
+          ref={formRef}
           noValidate
           className="contents"
           onSubmit={(event) => {
@@ -151,9 +159,9 @@ export function ContactForm() {
             runUserAction(submit);
           }}
         >
-          <AppCard className="product-card">
-            <AppCardBody>
-              <div className="flex items-center gap-4 pb-1">
+          <AppCard className={CARD_CLASS}>
+            <AppCardBody className="gap-5">
+              <div className="flex items-center gap-4">
                 <AppImage
                   alt={t("ContactPage.form.founderName")}
                   aria-hidden="true"
@@ -173,7 +181,7 @@ export function ContactForm() {
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <FieldLabel required field="name" invalid={invalid("name")}>
                     {t("Common.inputs.name")}
@@ -184,6 +192,7 @@ export function ContactForm() {
                     aria-describedby={describedBy("name")}
                     aria-invalid={invalid("name")}
                     autoComplete="name"
+                    className={INPUT_CLASS}
                     disabled={isLoading}
                     id="name"
                     value={form.name}
@@ -203,6 +212,7 @@ export function ContactForm() {
                     aria-describedby={describedBy("email")}
                     aria-invalid={invalid("email")}
                     autoComplete="email"
+                    className={INPUT_CLASS}
                     disabled={isLoading}
                     id="email"
                     type="email"
@@ -223,6 +233,7 @@ export function ContactForm() {
                   aria-describedby={describedBy("company")}
                   aria-invalid={invalid("company")}
                   autoComplete="organization"
+                  className={INPUT_CLASS}
                   disabled={isLoading}
                   id="company"
                   value={form.company}
@@ -243,6 +254,7 @@ export function ContactForm() {
                   required
                   aria-describedby={describedBy("message")}
                   aria-invalid={invalid("message")}
+                  className="min-h-36 md:text-base"
                   disabled={isLoading}
                   id="message"
                   placeholder={t("ContactPage.form.messagePlaceholder")}
@@ -255,18 +267,23 @@ export function ContactForm() {
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex items-center gap-2">
+                <div className="flex items-start gap-3">
                   <Checkbox
                     aria-required
                     aria-describedby={privacyInvalid ? "privacyAcknowledged-error" : undefined}
                     aria-invalid={privacyInvalid}
                     checked={form.privacyAcknowledged}
+                    className="mt-px size-5"
                     disabled={isLoading}
                     id="privacyAcknowledged"
                     onCheckedChange={(next) => change("privacyAcknowledged", next === true)}
                   />
 
-                  <FieldLabel field="privacyAcknowledged" invalid={privacyInvalid}>
+                  <FieldLabel
+                    className="text-base leading-snug font-normal"
+                    field="privacyAcknowledged"
+                    invalid={privacyInvalid}
+                  >
                     <span>
                       {t.rich("ContactPage.form.privacyAcknowledgement", {
                         dataPrivacyLink: (chunks) => (
@@ -282,17 +299,25 @@ export function ContactForm() {
                 </div>
 
                 {privacyInvalid ? (
-                  <p className="text-xs text-destructive" id="privacyAcknowledged-error" role="alert">
-                    {t("ContactPage.form.privacyAcknowledgementRequired")}
-                  </p>
+                  <FieldError
+                    field="privacyAcknowledged"
+                    message={t("ContactPage.form.privacyAcknowledgementRequired")}
+                  />
                 ) : null}
               </div>
             </AppCardBody>
 
             <AppCardFooter>
-              <Button className="mk-button mk-button-primary ml-auto" disabled={isLoading} type="submit">
+              <button
+                className={marketingButtonClassName({
+                  className: "w-full disabled:pointer-events-none disabled:opacity-50 sm:w-auto",
+                  size: "lg",
+                })}
+                disabled={isLoading}
+                type="submit"
+              >
                 {t("ContactPage.form.submit")}
-              </Button>
+              </button>
             </AppCardFooter>
           </AppCard>
         </form>

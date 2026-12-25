@@ -3,7 +3,7 @@ title: "Runners : agents avec votre propre Claude Code ou Codex"
 description: "Un runner exécute vos étapes d’agent avec votre propre Claude Code, Codex ou Gemini CLI sur votre machine : démarrage, portée, délais et révocation."
 ---
 
-Un runner permet à vos étapes d’agent de s’exécuter avec votre propre Claude Code, Codex ou Gemini CLI sur votre propre machine. C’est un petit programme, `customermates-runner`, qui demande à votre espace de travail vos tâches d’agent, lance la CLI dont vous avez ouvert la session, renvoie ce que fait la CLI sous forme de transcription et signale le résultat. Votre connexion à la CLI reste sur votre machine : Customermates ne la reçoit jamais. Les runners fonctionnent sur Customermates Cloud et sur les instances auto-hébergées.
+Un runner permet à vos étapes d’agent de s’exécuter avec votre propre Claude Code, Codex ou Gemini CLI sur votre propre machine. C’est un petit programme, `customermates-runner`, qui demande à votre espace de travail vos exécutions d’agent, appelées tâches sur cette page, lance la CLI dont vous avez ouvert la session, renvoie ce que fait la CLI sous forme de transcription et signale le résultat. Votre connexion à la CLI reste sur votre machine : Customermates ne la reçoit jamais. Les runners fonctionnent sur Customermates Cloud et sur les instances auto-hébergées.
 
 Vous gérez les runners sous **Paramètres**, **Agents**, dans la carte **Runners**. Pour ajouter ou révoquer un runner, il faut les mêmes accès de rôle que pour les [clés API](/docs/api-keys).
 
@@ -74,7 +74,7 @@ Plusieurs runners peuvent travailler dans un même espace de travail. Les tâche
 
 ### Comment donner plus de temps à un runner ? [#time-limit]
 
-Choisissez **Durée maximale par tâche** quand vous ajoutez le runner, ou modifiez-la à côté de votre runner sur la carte **Runners** : de 10 minutes, la valeur par défaut, jusqu’à 120 minutes. La nouvelle durée s’applique aux tâches que le runner confirme à partir de là, et la clé de la tâche reste valable aussi longtemps. Seul le membre qui a ajouté un runner peut en modifier la durée maximale. Un runner traite une tâche à la fois : une longue tâche retarde donc celles qui la suivent. La limite de 25 appels d’outils par tâche reste la même.
+Choisissez **Durée maximale par exécution** quand vous ajoutez le runner, ou modifiez-la à côté de votre runner sur la carte **Runners** : de 10 minutes, la valeur par défaut, jusqu’à 120 minutes. La nouvelle durée s’applique aux tâches que le runner confirme à partir de là, et la clé de la tâche reste valable aussi longtemps. Seul le membre qui a ajouté un runner peut en modifier la durée maximale. Un runner traite une tâche à la fois : une longue tâche retarde donc celles qui la suivent. La limite de 25 appels d’outils par tâche reste la même.
 
 ### Comment empêcher un runner d’envoyer ? [#sending-off]
 

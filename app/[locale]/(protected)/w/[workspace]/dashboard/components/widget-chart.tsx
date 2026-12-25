@@ -8,6 +8,7 @@ import dynamic from "next/dynamic";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
+import { Skeleton } from "@/components/ui/skeleton";
 import { ChartColor, DisplayType, widgetUsesGroupColors } from "@/features/widget/widget.schema";
 import {
   chipChartColor,
@@ -36,49 +37,56 @@ const RANK_SHADED_TYPES = new Set<DisplayType>([
   DisplayType.doughnutChart,
 ]);
 
+function ChartLoading() {
+  return <Skeleton className="size-full" />;
+}
+
 const VerticalBarChart = dynamic(
   () =>
     import("./vertical-bar-chart").then((mod) => ({
       default: mod.VerticalBarChart,
     })),
-  { ssr: false },
+  { ssr: false, loading: ChartLoading },
 );
 const HorizontalBarChart = dynamic(
   () =>
     import("./horizontal-bar-chart").then((mod) => ({
       default: mod.HorizontalBarChart,
     })),
-  { ssr: false },
+  { ssr: false, loading: ChartLoading },
 );
 const VerticalBarChartWithLabels = dynamic(
   () =>
     import("./vertical-bar-chart-with-labels").then((mod) => ({
       default: mod.VerticalBarChartWithLabels,
     })),
-  { ssr: false },
+  { ssr: false, loading: ChartLoading },
 );
 const HorizontalBarChartWithLabels = dynamic(
   () =>
     import("./horizontal-bar-chart-with-labels").then((mod) => ({
       default: mod.HorizontalBarChartWithLabels,
     })),
-  { ssr: false },
+  { ssr: false, loading: ChartLoading },
 );
 const AreaTimeChart = dynamic(() => import("./area-time-chart").then((mod) => ({ default: mod.AreaTimeChart })), {
   ssr: false,
+  loading: ChartLoading,
 });
 const FunnelChart = dynamic(() => import("./funnel-chart").then((mod) => ({ default: mod.FunnelChart })), {
   ssr: false,
+  loading: ChartLoading,
 });
 const DoughnutChart = dynamic(() => import("./doughnut-chart").then((mod) => ({ default: mod.DoughnutChart })), {
   ssr: false,
+  loading: ChartLoading,
 });
 const RadarChartComponent = dynamic(
   () =>
     import("./radar-chart").then((mod) => ({
       default: mod.RadarChartComponent,
     })),
-  { ssr: false },
+  { ssr: false, loading: ChartLoading },
 );
 
 type Props = {

@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 
 import { AppLink } from "@/components/shared/app-link";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { hubPageHref, hubPagerModel } from "@/core/seo/hub-pagination";
 import { cn } from "@/core/utils/cn";
 
@@ -13,8 +14,10 @@ type Props = {
   previousLabel: string;
 };
 
-const pageClassName =
-  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+const pageClassName = cn(
+  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border px-3 py-2 text-sm",
+  FOCUS_EDGE_CLASS,
+);
 
 export function HubPagination({ basePath, label, nextLabel, page, pageCount, previousLabel }: Props) {
   if (pageCount < 2) return null;
@@ -22,7 +25,7 @@ export function HubPagination({ basePath, label, nextLabel, page, pageCount, pre
   const model = hubPagerModel(page, pageCount);
 
   return (
-    <nav aria-label={label} className="w-full bg-sidebar pb-16 md:pb-24">
+    <nav aria-label={label} className="w-full">
       <ul className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-2 px-4">
         {model.previousPage ? (
           <li>

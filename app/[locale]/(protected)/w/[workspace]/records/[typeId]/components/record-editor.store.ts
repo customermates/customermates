@@ -145,6 +145,10 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
     const session = this.sessionGeneration;
     return () => this.isOpen && session === this.sessionGeneration;
   };
+  captureRecord = () => {
+    const recordId = this.record?.ref.recordId;
+    return () => this.isOpen && recordId === this.record?.ref.recordId;
+  };
   runAfterChannelDraft = (next: () => void) => {
     const compose = this.rootStore.threadComposeStore;
     if (compose?.sourceContextKey !== this.channelComposeKey) {

@@ -132,7 +132,7 @@ export const manageRoutinesTool = {
     "action create needs name, prompt and triggerKind, plus cronExpression for a schedule, or triggerEvents for an event. Record events (record.created, record.updated, record.deleted) also need recordTrigger for one list or recordSources for several lists; the query filters decide which records fire the routine, and record events can be combined with messaging events in one routine. " +
     "Omitting enabled on create saves a draft that does not run; pass enabled true to switch it on, and only when the user asked for a running routine. " +
     "action update changes only the fields supplied, but a change of triggerKind must arrive with that kind's schedule or events or validation fails. " +
-    "action pause disables a routine and settles its queued runs to skipped; re-enabling restores the schedule but not those runs. Only an active system administrator may pause. " +
+    "action pause disables a routine and settles its queued runs to skipped; re-enabling restores the schedule but not those runs. Only an active admin may pause. " +
     "action run_now starts a scheduled routine immediately. Manual test runs still have triggerKind schedule. It refuses an event routine, another owner's routine, a disabled routine, paused AI work, an inactive owner or exhausted credits before queuing and reports the reason. " +
     "action delete moves the routine to Trash, where it stops running; the returned trashBatchId identifies the Trash batch it can be restored from, and only deleting it permanently removes its history. " +
     "A routine whose owner has been deactivated cannot be enabled, and creating one may be refused when the owner has used their plan's per-user routine allowance.",

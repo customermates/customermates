@@ -5,7 +5,7 @@
 @import "fumadocs-ui/css/preset.css";
 @import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-openapi/css/preset.css";
-@import "./marketing.css";
+@import "./marketing.css" layer(components);
 
 /* Inter's fallback, sized so a font swap does not reflow text. Liberation Sans and Arimo share
    Arial's glyph widths, so the same overrides fit all three. See app/fonts.ts. */
@@ -48,6 +48,12 @@
 /* A surface that opens as a whole, for the control inside it that does so. A chip shows the mark of its own link, so
    the surface around the chip does not show it a second time. */
 @custom-variant focus-opener (&:has([data-opener]:focus-visible):not(:where(:has([data-slot="badge"] [data-opener]:focus-visible))));
+
+/* A control that a library draws inside a box of ours, where no class reaches it (components/ui/focus-parts.ts). Not for
+   a link in a text nor for the button that sends a form, which show the line around them. A panel lies below its code,
+   so the code shows the mark. */
+@custom-variant focus-part (& :is(:focus-visible:not(:where(.prose a, [type="submit"], [role="tabpanel"])), [role="tabpanel"]:focus-visible > figure));
+@custom-variant focus-part-filled (& [type="submit"]:focus-visible);
 
 @theme inline {
   --color-scrim: var(--scrim);
@@ -93,8 +99,6 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --radius-card: calc(var(--radius) + 12px);
-  --radius-panel: calc(var(--radius) + 16px);
   --breakpoint-nav: 56rem;
   --container-marketing: 80rem;
   --container-live-preview: 84rem;
@@ -109,7 +113,6 @@
     Consolas, "Liberation Mono", monospace;
   --font-terminal:
     ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-accent: var(--sidebar-accent);
@@ -479,8 +482,6 @@
   --radius: 0.5rem;
   --marketing-gutter: 1.25rem;
   --marketing-gutter-lg: 2rem;
-  --marketing-column-gap: 0.5rem;
-  --marketing-duration: 200ms;
   --marketing-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --background: #f6f6f8;
   --foreground: #000000;
@@ -648,7 +649,6 @@
   --sidebar-accent: rgb(0 0 0 / 5.5%);
   --sidebar-accent-foreground: #0a0a0b;
   --sidebar-border: var(--border);
-  --sidebar-ring: #0a0a0b;
 }
 
 .dark {
@@ -802,7 +802,6 @@
   --sidebar-accent: rgb(255 255 255 / 5.5%);
   --sidebar-accent-foreground: #fafafa;
   --sidebar-border: var(--border);
-  --sidebar-ring: #fafafa;
 }
 
 /* The contrast mode of Windows replaces every colour that is not one of the system's own. This one keeps the keyboard
@@ -811,6 +810,16 @@
   :root,
   .dark {
     --ring: Highlight;
+  }
+}
+
+/* nothing moves on paper: whatever enters or grows while the page scrolls stands where it ends, and a scene that would
+   look wrong without its animation has its resting state in "@media print, (prefers-reduced-motion: reduce)" */
+@media print {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
   }
 }
 
@@ -823,6 +832,12 @@
     overflow-wrap: break-word;
     hyphens: auto;
     hyphenate-limit-chars: 14 7 7;
+  }
+
+  @media (width < 22.5rem) {
+    :is(h1, h2, h3) {
+      hyphenate-limit-chars: 14 6 5;
+    }
   }
 
   * {
@@ -941,6 +956,7 @@ path:focus {
   .inline-link,
   .inline-links a:not([data-slot="button"]),
   .prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    @apply max-md:wrap-break-word;
     color: inherit;
     text-decoration-color: currentColor;
     text-decoration-line: underline;
@@ -1007,120 +1023,11 @@ path:focus {
   }
 
   .markdown-code {
-    @apply px-1.5 py-0.5 text-[0.9em] before:content-none after:content-none;
+    @apply px-1.5 py-0.5 text-[0.9em] before:content-none after:content-none max-md:wrap-break-word;
   }
 
   .text-subdued {
     @apply relative text-muted-foreground;
-  }
-
-  .marketing-container {
-    @apply mx-auto w-full max-w-marketing;
-    padding-inline: var(--marketing-gutter);
-  }
-
-  .marketing-container-wide {
-    max-width: 96rem;
-  }
-
-  @media (width >= 40rem) {
-    .marketing-container {
-      padding-inline: var(--marketing-gutter-lg);
-    }
-  }
-
-  .marketing-section {
-    @apply w-full;
-    padding-block: var(--mk-section-space);
-  }
-
-  .marketing-grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--marketing-column-gap);
-  }
-
-  @media (width >= 40rem) {
-    .marketing-grid {
-      --marketing-column-gap: 1rem;
-    }
-  }
-
-  @media (width >= 64rem) {
-    .marketing-grid {
-      --marketing-column-gap: 1.5rem;
-    }
-  }
-
-  .marketing-transition {
-    transition-property:
-      color, background-color, border-color, opacity, transform;
-    transition-duration: var(--marketing-duration);
-    transition-timing-function: var(--marketing-ease);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .marketing-transition {
-      transition: none;
-    }
-  }
-
-  .text-display {
-    @apply text-balance;
-    font-size: clamp(2.5rem, 1.55rem + 3.8vw, 4.5rem);
-    line-height: 1.04;
-    letter-spacing: -0.042em;
-    font-weight: 600;
-    color: var(--foreground);
-    hyphens: auto;
-    overflow-wrap: break-word;
-  }
-
-  .text-hero {
-    @apply text-balance;
-    font-size: clamp(2.5rem, 1.55rem + 3.8vw, 4.5rem);
-    line-height: 1.04;
-    letter-spacing: -0.042em;
-    font-weight: 600;
-    color: var(--foreground);
-    hyphens: auto;
-    overflow-wrap: break-word;
-  }
-
-  .text-display-sm {
-    @apply text-balance;
-    font-size: clamp(2rem, 1.55rem + 1.8vw, 3rem);
-    line-height: 1.08;
-    letter-spacing: -0.034em;
-    font-weight: 600;
-    color: var(--foreground);
-    hyphens: auto;
-    overflow-wrap: break-word;
-  }
-
-  .text-display-gradient {
-    color: var(--foreground);
-  }
-
-  :is(.text-display, .text-display-sm, .text-hero, .text-display-gradient) .text-muted-foreground {
-    color: var(--muted-foreground);
-  }
-
-  .text-lede {
-    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-    line-height: 1.6;
-    letter-spacing: -0.008em;
-    color: var(--muted-foreground);
-    text-wrap: pretty;
-    max-width: 40rem;
-  }
-
-  .text-eyebrow {
-    @apply text-sm font-medium text-muted-foreground;
-  }
-
-  .text-meta {
-    @apply text-xs leading-relaxed text-muted-foreground;
   }
 
   .interactive-surface {
@@ -1194,20 +1101,6 @@ path:focus {
   }
 }
 
-@utility glass-surface {
-  border: 1px solid
-    color-mix(in oklab, var(--foreground) 12%, transparent);
-  background-color: color-mix(
-    in oklab,
-    var(--background) 55%,
-    transparent
-  );
-  box-shadow:
-    inset 0 1px 0 0 rgb(255 255 255 / 0.1),
-    0 12px 32px -14px rgb(0 0 0 / 0.4);
-  backdrop-filter: blur(24px) saturate(180%);
-}
-
 @utility floating-panel {
   border: 1px solid
     color-mix(in oklab, var(--foreground) 12%, transparent);
@@ -1242,7 +1135,7 @@ path:focus {
 }
 
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media screen and (prefers-reduced-motion: no-preference) {
     [data-step-progress]::after {
       position: absolute;
       z-index: 0;
@@ -1499,16 +1392,18 @@ path:focus {
   opacity: 1;
 }
 
-[data-in-view="playing"] .desk-intent-done {
-  opacity: 0;
-}
+@media screen {
+  [data-in-view="playing"] .desk-intent-done {
+    opacity: 0;
+  }
 
-[data-in-view="waiting"] .desk-reveal {
-  opacity: 0;
-}
+  [data-in-view="waiting"] .desk-reveal {
+    opacity: 0;
+  }
 
-[data-in-view="waiting"] .desk-intent-done {
-  opacity: 0;
+  [data-in-view="waiting"] .desk-intent-done {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1531,7 +1426,7 @@ path:focus {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media print, (prefers-reduced-motion: reduce) {
   .desk-intent-working {
     opacity: 0;
   }
@@ -1592,6 +1487,16 @@ path:focus {
   .homepage-film {
     border-radius: 2rem;
   }
+}
+
+/* the frame would cut the keyboard's line around the film, so the line goes around the frame */
+.homepage-film:has(video:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.homepage-film video:focus-visible {
+  outline: none;
 }
 
 .homepage-tab {
@@ -1845,10 +1750,8 @@ path:focus {
 .homepage-hero-assurances,
 [data-homepage-section="hero"] .mk-hero,
 [data-marketing-hero] .mk-hero,
-[data-marketing-hero] .mk-lede,
-[data-page-hero] .mk-hero,
-[data-page-hero] .mk-display,
-[data-page-hero] .mk-lede {
+[data-marketing-hero] .mk-display,
+[data-marketing-hero] .mk-lede {
   text-shadow:
     0 0 4px var(--background),
     0 0 10px var(--background),
@@ -2210,7 +2113,7 @@ path:focus {
   left: calc((var(--drift-x0) + var(--drift-x1)) / 2);
   box-shadow: var(--mk-shadow-md);
   outline: 2px solid var(--ring);
-  outline-offset: 3px;
+  outline-offset: 2px;
   animation: none;
   scale: 1.08;
 }
@@ -2421,11 +2324,6 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
   box-shadow: 0 0 0 1.5px var(--foreground);
 }
 
-.homepage-hero-chip:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-}
-
 .homepage-hero-assurances {
   display: flex;
   flex-wrap: wrap;
@@ -2496,8 +2394,7 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
   background: var(--mk-logo-tint-neutral);
 }
 
-.mk-hero-footnotes,
-[data-page-hero] .mk-caption {
+.mk-hero-footnotes {
   font-size: 0.8125rem;
   line-height: 1.25rem;
   color: var(--mk-muted);
@@ -2507,19 +2404,11 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
     0 0 18px var(--background);
 }
 
-.homepage-hero-assurances[data-align="start"] {
-  justify-content: flex-start;
-}
-
 /* phones: every fact has a line of its own, so no line starts with a dot */
 @media (max-width: 39.99rem) {
   .homepage-hero-assurances {
     flex-direction: column;
     gap: 0.25rem;
-  }
-
-  .homepage-hero-assurances[data-align="start"] {
-    align-items: flex-start;
   }
 
   .homepage-hero-assurances > li + li::before {
@@ -2567,49 +2456,23 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
   color: var(--mk-muted);
 }
 
-.homepage-stack {
-  display: grid;
-  gap: 1.25rem;
-  margin-top: var(--mk-header-gap);
+.mk-fan-card[data-pillar="agents"] {
+  --fan-tint: var(--mk-tint-cool);
 }
 
-.homepage-stack-card {
-  display: grid;
-  /* minmax(0, 1fr): a scene's unbreakable rows must never widen the card past the screen */
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.75rem;
-  padding: 1.25rem;
-  border-radius: var(--mk-radius-xl);
-  background: var(--stack-tint, var(--card));
-  box-shadow: var(--mk-shadow-sm);
+.mk-fan-card[data-pillar="inbox"] {
+  --fan-tint: var(--mk-tint-mint);
 }
 
-.homepage-stack-card[data-pillar="agents"] {
-  --stack-tint: var(--mk-tint-cool);
+.mk-fan-card[data-pillar="data"] {
+  --fan-tint: var(--mk-tint-warm);
 }
 
-.homepage-stack-card[data-pillar="inbox"] {
-  --stack-tint: var(--mk-tint-mint);
+.mk-fan-card[data-pillar="knowledge"] {
+  --fan-tint: var(--mk-tint-sand);
 }
 
-.homepage-stack-card[data-pillar="data"] {
-  --stack-tint: var(--mk-tint-warm);
-}
-
-.homepage-stack-card[data-pillar="knowledge"] {
-  --stack-tint: var(--mk-tint-sand);
-}
-
-.homepage-stack-shot {
-  position: relative;
-  min-width: 0;
-  padding: 1rem 0.875rem 0.875rem;
-  border-radius: var(--mk-radius-lg);
-  background: color-mix(in oklab, var(--card) 72%, transparent);
-  box-shadow: var(--mk-shadow-ring);
-}
-
-.homepage-stack-tile {
+.homepage-pillar-tile {
   display: grid;
   place-items: center;
   height: 2.5rem;
@@ -2618,37 +2481,10 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
   box-shadow: var(--mk-shadow-sm);
 }
 
-.homepage-stack-tile[data-active] {
+.homepage-pillar-tile[data-active] {
   box-shadow:
     0 0 0 1.5px var(--foreground),
     var(--mk-shadow-sm);
-}
-
-@media (min-width: 40rem) {
-  .homepage-stack-card {
-    padding: 1.5rem;
-  }
-
-  .homepage-stack-shot {
-    padding: 1.25rem;
-  }
-}
-
-@media (min-width: 64rem) {
-  .homepage-stack {
-    gap: 2rem;
-  }
-
-  .homepage-stack-card {
-    position: sticky;
-    top: calc(var(--toc-sticky-top, 3.5rem) + 1.5rem + var(--stack-index, 0) * 1rem);
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    align-items: center;
-    gap: 3.5rem;
-    min-height: 26rem;
-    padding: 3rem 3.5rem;
-    box-shadow: var(--mk-shadow-md);
-  }
 }
 
 .homepage-agent-chip,
@@ -2775,7 +2611,7 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media print, (prefers-reduced-motion: reduce) {
   .homepage-marquee {
     justify-content: center;
     -webkit-mask-image: none;
@@ -2783,6 +2619,7 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
   }
 
   .homepage-marquee-track {
+    flex-shrink: 1;
     flex-wrap: wrap;
     justify-content: center;
     min-width: 0;
@@ -3003,68 +2840,71 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
   color: var(--muted-foreground);
 }
 
-.get-started-step {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2rem;
-  padding: 0.25rem 0.375rem;
-  font-size: 0.8125rem;
-  color: var(--foreground);
-  border-radius: 0.5rem;
-  text-decoration: none;
-}
+/* Below the utilities, so that the card can hide while the sidebar shows only icons. */
+@layer components {
+  .get-started-step {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2rem;
+    padding: 0.25rem 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--foreground);
+    border-radius: 0.5rem;
+    text-decoration: none;
+  }
 
-.get-started-step:hover {
-  background: var(--muted);
-}
+  .get-started-step:hover {
+    background: var(--muted);
+  }
 
-.get-started-trial {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2rem;
-  padding: 0.25rem 0.625rem;
-  font-size: 0.75rem;
-  color: var(--foreground);
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  background: var(--card);
-  text-decoration: none;
-}
+  .get-started-trial {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2rem;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.75rem;
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--card);
+    text-decoration: none;
+  }
 
-.get-started-trial:hover {
-  background: var(--muted);
-}
+  .get-started-trial:hover {
+    background: var(--muted);
+  }
 
-.get-started-trial-cta {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 0.25rem;
-  font-weight: 500;
-}
+  .get-started-trial-cta {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 500;
+  }
 
-.get-started-step-done {
-  color: var(--muted-foreground);
-  text-decoration: line-through;
-  text-decoration-color: color-mix(in oklab, var(--muted-foreground) 50%, transparent);
-}
+  .get-started-step-done {
+    color: var(--muted-foreground);
+    text-decoration: line-through;
+    text-decoration-color: color-mix(in oklab, var(--muted-foreground) 50%, transparent);
+  }
 
-.get-started-mark {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 1.125rem;
-  height: 1.125rem;
-  border: 1.5px dashed var(--border-strong, var(--border));
-  border-radius: 999px;
-}
+  .get-started-mark {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 1.5px dashed var(--border-strong, var(--border));
+    border-radius: 999px;
+  }
 
-.get-started-mark[data-done] {
-  color: var(--success-foreground);
-  border: 0;
-  background: var(--success);
+  .get-started-mark[data-done] {
+    color: var(--success-foreground);
+    border: 0;
+    background: var(--success);
+  }
 }
 
 .homepage-hero-agent-pill {

@@ -53,6 +53,7 @@ export class EmbeddedRecordsStore extends RecordsStore {
   totals: RecordGroupSummaryResult[] = [];
   total = 0;
   loadFailed = false;
+  newChildName: string | null = null;
   columnChoice: string[] | null = null;
   private choiceRequest: Promise<void> | null = null;
   private choiceSaving: Promise<unknown> = Promise.resolve();
@@ -69,10 +70,12 @@ export class EmbeddedRecordsStore extends RecordsStore {
       totals: observable.ref,
       total: observable,
       loadFailed: observable,
+      newChildName: observable,
       columnChoice: observable.ref,
       setParent: action,
       setTotals: action,
       setLoadFailed: action,
+      setNewChildName: action,
     });
   }
   override canUpdateRecord(record: RecordRow) {
@@ -104,7 +107,11 @@ export class EmbeddedRecordsStore extends RecordsStore {
     return relationshipColumnKey(this.parentRelationId, "outgoing");
   }
   setParent = (parent: RecordRef | null) => {
+    if (parent?.recordId !== this.parent?.recordId) this.newChildName = null;
     this.parent = parent;
+  };
+  setNewChildName = (name: string | null) => {
+    this.newChildName = name;
   };
   setTotals = (totals: RecordGroupSummaryResult[], total: number) => {
     this.totals = totals;

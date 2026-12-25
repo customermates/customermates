@@ -34,16 +34,16 @@ export function HomepageComposerText({ prompt }: { prompt: string }) {
       className="homepage-spotlight-text grid"
       data-composer-state={done ? "sent" : state === "playing" ? "typing" : "waiting"}
     >
-      <span aria-hidden className="invisible col-start-1 row-start-1">
+      <span aria-hidden className="invisible col-start-1 row-start-1 print:visible">
         {prompt}
       </span>
 
-      <span className="col-start-1 row-start-1">
-        <span className="sr-only">{prompt}</span>
+      <span className="sr-only">{prompt}</span>
 
-        <span aria-hidden>{typed}</span>
+      <span aria-hidden className="col-start-1 row-start-1 print:hidden">
+        {typed}
 
-        <span aria-hidden className="caret" />
+        <span className="caret" />
       </span>
     </p>
   );

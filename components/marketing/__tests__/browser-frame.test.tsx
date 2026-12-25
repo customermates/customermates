@@ -1,43 +1,35 @@
 import type { Root } from "react-dom/client";
 import type { ReactNode } from "react";
-import type * as ReactDOM from "react-dom";
 
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const resourceHints = vi.hoisted(() => ({
-  preconnect: vi.fn(),
-  prefetchDNS: vi.fn(),
-}));
 const appEnv = vi.hoisted(() => ({ APP_MODE: "cloud" as "cloud" | "self-hosted" }));
+const screen = vi.hoisted(() => ({ wide: true }));
 
 vi.mock("@/env", () => ({ env: appEnv }));
-
+vi.mock("@/hooks/use-media-query", () => ({ useIsWiderThan: () => screen.wide }));
 vi.mock("next-intl", () => ({
   useLocale: () => "en",
   useTranslations: () => (key: string) => key,
 }));
-vi.mock("react-dom", async (importOriginal) => ({
-  ...(await importOriginal<typeof ReactDOM>()),
-  preconnect: resourceHints.preconnect,
-  prefetchDNS: resourceHints.prefetchDNS,
-}));
 
-import { BrowserFrame } from "../browser-frame";
-import { DEMO_RECORD_LIST_PATHS, ProductDemo } from "../product-demo";
-import { DocsDemo } from "@/core/fumadocs/docs-demo";
+import { DEMO_READY_MESSAGE } from "@/core/marketing/demo-ready-message";
+
+import { DEMO_RECORD_LIST_PATHS, LiveDemo, ProductDemo } from "../product-demo";
 import { localProductDemoSrc } from "../product-demo-src";
+
+const DASHBOARD = "https://demo.customermates.com/en/w/small-business/dashboard?agentChat=closed";
 
 const observer = {
   callback: undefined as IntersectionObserverCallback | undefined,
   disconnect: vi.fn(),
   observe: vi.fn(),
-  options: undefined as IntersectionObserverInit | undefined,
 };
 const roots = new Set<Root>();
 
-function mount(node: ReactNode): HTMLElement {
+function mount(node: ReactNode) {
   const host = document.createElement("div");
   document.body.append(host);
   const root = createRoot(host);
@@ -45,7 +37,7 @@ function mount(node: ReactNode): HTMLElement {
 
   act(() => root.render(node));
 
-  return host;
+  return { host, root };
 }
 
 function setIntersection(isIntersecting: boolean): void {
@@ -54,21 +46,37 @@ function setIntersection(isIntersecting: boolean): void {
   });
 }
 
+function announceReady(frame: HTMLIFrameElement | null): void {
+  act(() => {
+    window.dispatchEvent(new MessageEvent("message", { data: DEMO_READY_MESSAGE, source: frame?.contentWindow }));
+  });
+}
+
+function picture(host: HTMLElement) {
+  const element = host.querySelector<HTMLElement>("[data-browser-frame-poster]");
+  if (!element) throw new Error("the frame has no picture");
+  return element;
+}
+
+const EMBEDS: [string, ReactNode][] = [
+  ["article", <ProductDemo key="article" path="/dashboard" />],
+  ["standalone", <ProductDemo key="standalone" path="/dashboard" presentation="standalone" />],
+  ["docs", <LiveDemo key="docs" src={DASHBOARD} title="Demo" />],
+];
+
 beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   appEnv.APP_MODE = "cloud";
+  screen.wide = true;
   observer.callback = undefined;
   observer.disconnect.mockReset();
   observer.observe.mockReset();
-  observer.options = undefined;
-  resourceHints.preconnect.mockReset();
-  resourceHints.prefetchDNS.mockReset();
+  vi.useFakeTimers();
   vi.stubGlobal(
     "IntersectionObserver",
     class {
-      constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+      constructor(callback: IntersectionObserverCallback) {
         observer.callback = callback;
-        observer.options = options;
       }
 
       disconnect = observer.disconnect;
@@ -81,52 +89,63 @@ afterEach(() => {
   for (const root of roots) act(() => root.unmount());
   roots.clear();
   document.body.replaceChildren();
+  vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
 });
 
 describe("BrowserFrame", () => {
-  it.each([
-    ["article", <ProductDemo key="article" path={DEMO_RECORD_LIST_PATHS.contacts} />],
-    ["standalone", <ProductDemo key="standalone" path={DEMO_RECORD_LIST_PATHS.contacts} presentation="standalone" />],
-    ["docs", <DocsDemo key="docs" src="https://demo.customermates.com/en/dashboard" title="Demo" />],
-  ])("shows the live app in the shared product window with one width cap on %s", (_, component) => {
-    const host = mount(component);
-    const frame = host.querySelector("[data-live-preview]");
-    expect(frame?.classList.contains("max-w-live-preview")).toBe(true);
-    expect(frame?.querySelector("[data-homepage-window]")).not.toBeNull();
-    expect(frame?.textContent).not.toContain("BrowserFrame.live");
-    expect(frame?.querySelector('a[target="_blank"]')).toBeNull();
-  });
-
-  it.each([
-    [
-      "load-ahead",
-      <BrowserFrame
-        key="load-ahead"
-        loadAhead
-        embed={false}
-        src="https://demo.customermates.com/en/dashboard?agentChat=open"
-        title="Demo"
-      />,
-    ],
-    ["article", <ProductDemo key="article" path={DEMO_RECORD_LIST_PATHS.contacts} />],
-    ["standalone", <ProductDemo key="standalone" path={DEMO_RECORD_LIST_PATHS.contacts} presentation="standalone" />],
-    ["docs", <DocsDemo key="docs" src="https://demo.customermates.com/en/dashboard" title="Demo" />],
-  ])("links to the hosted demo instead of loading it on a self-hosted instance (%s)", (_, component) => {
-    appEnv.APP_MODE = "self-hosted";
-    const host = mount(component);
-    setIntersection(true);
+  it.each(EMBEDS)("shows a still picture of the dashboard before anything of the demo loads (%s)", (_, component) => {
+    const { host } = mount(component);
+    const sources = [...picture(host).querySelectorAll("source, img")].map((image) =>
+      decodeURIComponent(image.getAttribute("srcset") ?? ""),
+    );
 
     expect(host.querySelector("iframe")).toBeNull();
-    expect(resourceHints.prefetchDNS).not.toHaveBeenCalled();
-    expect(resourceHints.preconnect).not.toHaveBeenCalled();
-    expect(
-      Array.from(host.querySelectorAll<HTMLAnchorElement>('a[target="_blank"]')).filter(
-        (link) =>
-          link.textContent?.includes("BrowserFrame.open") && link.href.startsWith("https://demo.customermates.com/"),
-      ),
-    ).toHaveLength(1);
+    expect(picture(host).getAttribute("aria-hidden")).toBeNull();
+    for (const theme of ["light", "dark"]) {
+      expect(sources.filter((source) => source.includes(`/captures/solutions/${theme}/smb-en.webp`))).toHaveLength(1);
+      expect(
+        sources.filter((source) => source.includes(`/captures/solutions/stage/phone/${theme}/smb-dashboard-en.webp`)),
+      ).toHaveLength(1);
+    }
+    expect([...picture(host).querySelectorAll("img")].map((image) => image.getAttribute("loading"))).toEqual([
+      "lazy",
+      "lazy",
+    ]);
+  });
+
+  it.each(EMBEDS)("shows the live app in the shared product window with one width cap (%s)", (_, component) => {
+    const { host } = mount(component);
+    const frame = host.querySelector("[data-live-preview]");
+
+    expect(frame?.classList.contains("max-w-live-preview")).toBe(true);
+    expect(frame?.querySelector("[data-homepage-window]")).not.toBeNull();
+  });
+
+  it.each(EMBEDS)("loads nothing of the demo on a narrow screen and links the picture to it (%s)", (_, component) => {
+    screen.wide = false;
+    const { host } = mount(component);
+    setIntersection(true);
+    const link = host.querySelector<HTMLAnchorElement>("[data-live-demo-link]");
+
+    expect(host.querySelector("iframe")).toBeNull();
+    expect(link?.textContent).toBe("SolutionStage.livePrompt");
+    expect(link?.href).toBe(DASHBOARD);
+    expect(link?.target).toBe("_blank");
+    expect(link?.rel).toBe("nofollow noopener noreferrer");
+    expect([...(link?.classList ?? [])]).toEqual(expect.arrayContaining(["lg:hidden", "lg:noscript:flex"]));
+  });
+
+  it.each(EMBEDS)("links to the hosted demo on every screen of a self-hosted instance (%s)", (_, component) => {
+    appEnv.APP_MODE = "self-hosted";
+    const { host } = mount(component);
+    setIntersection(true);
+    const link = host.querySelector<HTMLAnchorElement>("[data-live-demo-link]");
+
+    expect(host.querySelector("iframe")).toBeNull();
+    expect(link?.href).toBe(DASHBOARD);
+    expect(link?.classList).not.toContain("lg:hidden");
   });
 
   it("routes product previews locally only during development", () => {
@@ -139,81 +158,85 @@ describe("BrowserFrame", () => {
     expect(localProductDemoSrc(src)).toBe(src);
   });
 
-  it("keeps shared frames lazy until they intersect", () => {
-    const host = mount(<ProductDemo path="/dashboard" />);
+  it("loads the demo of a wide screen once the frame is in view", () => {
+    const { host } = mount(<ProductDemo path={DEMO_RECORD_LIST_PATHS.contacts} />);
 
-    expect(observer.options).toBeUndefined();
     expect(host.querySelector("iframe")).toBeNull();
-    expect(resourceHints.preconnect).not.toHaveBeenCalled();
-    expect(resourceHints.prefetchDNS).not.toHaveBeenCalled();
 
     setIntersection(false);
     expect(host.querySelector("iframe")).toBeNull();
 
     setIntersection(true);
     const frame = host.querySelector("iframe");
-    expect(frame?.getAttribute("loading")).toBe("lazy");
     expect(frame?.getAttribute("src")).toBe(
-      "https://demo.customermates.com/en/w/small-business/dashboard?agentChat=closed",
+      `https://demo.customermates.com/en/w/small-business${DEMO_RECORD_LIST_PATHS.contacts}?agentChat=closed`,
     );
+    expect(frame?.getAttribute("sandbox")).toBe("allow-scripts allow-same-origin allow-popups allow-forms");
     expect(observer.disconnect).toHaveBeenCalledOnce();
   });
 
-  it("warms the origin and eagerly mounts a load-ahead frame at the observer boundary", () => {
-    const host = mount(
-      <BrowserFrame loadAhead src="https://demo.customermates.com/en/dashboard?agentChat=open" title="Demo" />,
-    );
-
-    expect(observer.options).toStrictEqual({ rootMargin: "400px 0px" });
-    expect(resourceHints.prefetchDNS).toHaveBeenCalledWith("https://demo.customermates.com");
-    expect(resourceHints.preconnect).toHaveBeenCalledWith("https://demo.customermates.com");
-    expect(host.querySelector("iframe")).toBeNull();
-
+  it("names the picture after what it shows and the demo after the page it opens", () => {
+    const { host } = mount(<ProductDemo path={DEMO_RECORD_LIST_PATHS.contacts} />);
     setIntersection(true);
-    expect(host.querySelector("iframe")?.getAttribute("loading")).toBe("eager");
-  });
 
-  it("shows the solution capture first, then cross-fades into the solution workspace once the frame loads", () => {
-    vi.useFakeTimers();
-    try {
-      const host = mount(<ProductDemo path="/dashboard" solutionId="agencies" />);
-      const poster = host.querySelector<HTMLElement>("[data-browser-frame-poster]");
-
-      expect(host.querySelector('[data-product-demo-solution="agencies"]')).not.toBeNull();
-      expect(poster?.classList.contains("opacity-100")).toBe(true);
-      expect(poster?.querySelectorAll("img")).toHaveLength(2);
-      expect(poster?.querySelector('[data-browser-frame-poster-theme="dark"]')?.className).toContain("not-dark:hidden");
-      expect(host.querySelector(".animate-pulse")).toBeNull();
-      expect(host.querySelector("iframe")).toBeNull();
-
-      setIntersection(true);
-      const frame = host.querySelector("iframe");
-      expect(frame?.getAttribute("src")).toBe(
-        "https://demo.customermates.com/en/w/agencies/dashboard?agentChat=closed",
-      );
-      expect(frame?.getAttribute("sandbox")).toBe("allow-scripts allow-same-origin allow-popups allow-forms");
-      expect(frame?.getAttribute("loading")).toBe("lazy");
-
-      act(() => {
-        frame?.dispatchEvent(new Event("load"));
-        vi.advanceTimersByTime(500);
-      });
-      expect(frame?.classList.contains("opacity-100")).toBe(true);
-      expect(poster?.classList.contains("opacity-0")).toBe(true);
-      expect(poster?.getAttribute("aria-hidden")).toBe("true");
-    } finally {
-      vi.useRealTimers();
-    }
-  });
-
-  it("keeps the capture visible behind the hosted-demo link on a self-hosted instance", () => {
-    appEnv.APP_MODE = "self-hosted";
-    const host = mount(<ProductDemo path="/dashboard" solutionId="smb" />);
-
-    expect(host.querySelector("iframe")).toBeNull();
-    expect(host.querySelector("[data-browser-frame-poster]")?.classList.contains("opacity-100")).toBe(true);
-    expect(host.querySelector<HTMLAnchorElement>('a[target="_blank"]')?.href).toBe(
-      "https://demo.customermates.com/en/w/small-business/dashboard?agentChat=closed",
+    expect(new Set([...picture(host).querySelectorAll("img")].map((image) => image.alt))).toEqual(
+      new Set(["Customermates dashboard with synthetic sample data"]),
     );
+    expect(host.querySelector("iframe")?.title).toBe("Customermates contact list with synthetic sample data");
+  });
+
+  it("covers the picture only once the demo is ready, not when it has merely loaded", () => {
+    const { host } = mount(<ProductDemo path="/dashboard" solutionId="agencies" />);
+    setIntersection(true);
+    const frame = host.querySelector("iframe");
+
+    expect(host.querySelector('[data-product-demo-solution="agencies"]')).not.toBeNull();
+    expect(frame?.getAttribute("src")).toBe("https://demo.customermates.com/en/w/agencies/dashboard?agentChat=closed");
+    expect(picture(host).innerHTML).toContain("agencies-en.webp");
+
+    act(() => {
+      frame?.dispatchEvent(new Event("load"));
+    });
+    expect(frame?.classList).toContain("opacity-0");
+    expect(picture(host).getAttribute("aria-hidden")).toBeNull();
+
+    announceReady(frame);
+    expect(frame?.classList).toContain("opacity-100");
+    expect(picture(host).getAttribute("aria-hidden")).toBe("true");
+  });
+
+  it("offers a new tab when the demo takes too long, and takes the offer back once it is there", () => {
+    const { host } = mount(<LiveDemo src={DASHBOARD} title="Demo" />);
+    setIntersection(true);
+    expect(host.querySelector('[role="status"]')).toBeNull();
+
+    act(() => {
+      vi.advanceTimersByTime(12_000);
+    });
+    const offer = host.querySelector('[role="status"]');
+    expect(offer?.textContent).toContain("The embedded demo is taking longer than expected.");
+    expect(offer?.querySelector("a")?.href).toBe(DASHBOARD);
+    expect(offer?.querySelector("a")?.rel).toBe("nofollow noopener noreferrer");
+
+    announceReady(host.querySelector("iframe"));
+    expect(host.querySelector('[role="status"]')).toBeNull();
+  });
+
+  it("returns to the picture when the window gets narrow, and starts over when it gets wide again", () => {
+    const { host, root } = mount(<LiveDemo src={DASHBOARD} title="Demo" />);
+    setIntersection(true);
+    announceReady(host.querySelector("iframe"));
+    expect(picture(host).getAttribute("aria-hidden")).toBe("true");
+
+    screen.wide = false;
+    act(() => root.render(<LiveDemo src={DASHBOARD} title="Demo" />));
+    expect(host.querySelector("iframe")).toBeNull();
+    expect(picture(host).getAttribute("aria-hidden")).toBeNull();
+
+    screen.wide = true;
+    act(() => root.render(<LiveDemo src={DASHBOARD} title="Demo" />));
+    expect(host.querySelector("iframe")).toBeNull();
+    setIntersection(true);
+    expect(host.querySelector("iframe")?.classList).toContain("opacity-0");
   });
 });

@@ -14,7 +14,6 @@ hero:
 
 blogPost:
   author: Benjamin Wagner
-  backToBlog: Wróć do bloga
   by: "autor: Benjamin Wagner"
   date: 2026-11-11
   updated: 2026-11-11
@@ -129,7 +128,7 @@ To test każdej konfiguracji CRM: ktoś pisze „co o mnie masz?” albo „usu�
   <Step title="Zarejestruj wniosek i potwierdź, kto pyta">Zapisz datę otrzymania: od niej biegnie miesięczny termin z art. 12 ust. 3. Potwierdź tożsamość proporcjonalnie do danych, nie zbierając więcej, niż trzeba do tego celu.</Step>
   <Step title="Znajdź każdy rekord">Naciśnij Cmd lub Ctrl i K. Wyszukiwanie globalne przeszukuje każdą listę, którą możesz czytać, i znajduje kontakt po dowolnym adresie e-mail lub numerze telefonu w jego polu Dane kontaktowe; wyszukaj też nazwisko i otwórz powiązane organizacje i szanse sprzedaży. Rozmowy nie są częścią tego wyszukiwania: Skrzynka odbiorcza, dostępna od Pro z podłączonym kontem, ma własną wyszukiwarkę.</Step>
   <Step title="Zbierz dane">Przefiltruj każdą listę do tej osoby, a potem wybierz Eksportuj jako Excel (.xlsx) albo Eksportuj jako JSON z menu Więcej działań. Eksport zawiera to, co lista pokazuje z Twoimi filtrami, do 5000 rekordów, i tylko pola, które może odczytać Twoja rola. Customermates nie ma eksportu całego konta, więc powtórz to dla każdej listy, w której jest ta osoba, i dodaj to, co leży w Twojej poczcie, arkuszach i innych narzędziach.</Step>
-  <Step title="Popraw to, co jest błędne">Edytuj wartość w miejscu. To odpowiada na wniosek o sprostowanie z art. 16; Dziennik aktywności zapisuje zmianę z poprzednią wartością, autorem i czasem.</Step>
+  <Step title="Popraw to, co jest błędne">Edytuj wartość w miejscu. To odpowiada na wniosek o sprostowanie z art. 16; Dziennik audytu zapisuje zmianę z poprzednią wartością, autorem i czasem.</Step>
   <Step title="Usuń, a potem sprawdź kopie">Usuń przenosi rekord do Kosza i wyłącza go z list, wyszukiwania, widżetów i eksportów. Otwórz Kosz i wybierz Usuń trwale, aby usunąć go teraz, co usuwa też wartości pól rekordu z jego historii; w przeciwnym razie zniknie sam po 30 dniach. Wiadomości w podłączonej skrzynce odbiorczej są kopiami wiadomości z Twojego konta e-mail lub komunikatora, więc oryginał wymaga tej samej decyzji. Zapytaj, jak Twój dostawca traktuje kopie zapasowe: umowa powierzenia Customermates podaje najwyżej 90 dni dla usunięć, które obejmuje (sekcja 11).</Step>
   <Step title="Odpowiedz i zapisz, co zrobiono">Odpowiedz w ciągu miesiąca i zachowaj notatkę o wniosku, decyzji i dacie, żeby dało się to później wykazać (art. 5 ust. 2). W przypadku sprzeciwu wobec marketingu (art. 21 ust. 3) dodaj pole Tak/Nie, na przykład Sprzeciw wobec marketingu, i wyłącz te rekordy ze wszystkich list mailingowych.</Step>
 </Steps>
@@ -163,14 +162,14 @@ Zapewnia, według dokumentacji produktu i stron prawnych:
 - [umowę powierzenia](/dpa) i [listę podmiotów podprzetwarzających](/subprocessors) dla zarządzanej chmury, z opisanym wyżej procesem zmian;
 - role dla każdej listy, przełącznik dezaktywacji członków i rozdzielenie najemców według konta firmowego;
 - wyszukiwanie globalne po adresie e-mail lub numerze telefonu, poprawianie w miejscu, eksport do Excela i JSON dla każdej listy oraz Kosz z trwałym usuwaniem;
-- Dziennik aktywności zmian w rekordach CRM i konfiguracji przestrzeni roboczej, dostępny dla ról z dostępem; oraz
+- Dziennik audytu zmian w rekordach CRM i konfiguracji przestrzeni roboczej, dostępny dla ról z dostępem; oraz
 - Community Edition na licencji Sustainable Use License (source-available), którą możesz [hostować samodzielnie](/features/self-hosted).
 
 Nie zapewnia, więc szukaj tego gdzie indziej, jeśli potrzebujesz:
 
 - Customermates nie ma certyfikatu zgodności ani umownej gwarancji, że wszystkie dane zostają w jednym regionie;
 - nie ma uprawnień na poziomie pól ani eksportu całego konta jednym krokiem;
-- jego Dziennik aktywności nie obejmuje logowań, kluczy API ani treści skrzynki odbiorczej i nie ma przycisku eksportu.
+- jego Dziennik audytu nie obejmuje logowań, kluczy API ani treści skrzynki odbiorczej i nie ma przycisku eksportu.
 
 Self-hosting zmienia to, kto jest odpowiedzialny. Community Edition działa z Dockerem i PostgreSQL na Twojej infrastrukturze, a umowa powierzenia obejmuje tylko usługę zarządzaną: wybierasz hosting i dostawców, a własne umowy z art. 28 i zabezpieczenia transferów trzymasz sam. TLS i szyfrowanie w spoczynku musisz skonfigurować sam. Self-hosting używa zestawu funkcji Starter, bez skrzynki odbiorczej i bez Mate, i nie jest odizolowany od sieci: pierwszy wpis adresu dla danego kraju pobiera publiczny plik kodów pocztowych tego kraju z GeoNames, chyba że ustawisz `POSTAL_CODE_DATA_URL` na `off` albo na mirror. [Poradnik self-hostingu](/docs/self-hosting) zawiera szczegóły, a [strona o licencji i CRM self-hosted](/features/self-hosted) wyjaśnia granicę licencji.
 

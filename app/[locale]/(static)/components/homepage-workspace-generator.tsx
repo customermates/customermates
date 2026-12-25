@@ -102,7 +102,7 @@ export function WorkspaceBuildSteps({ steps }: { steps: HomepageGenerator["steps
   if (!steps) return null;
 
   return (
-    <ol className="mx-auto mt-10 grid max-w-[60rem] gap-5 sm:grid-cols-3 sm:gap-8" data-workspace-steps="">
+    <ol className="mx-auto grid max-w-[60rem] gap-5 sm:grid-cols-3 sm:gap-8" data-workspace-steps="">
       {steps.map((step, index) => (
         <li key={step.title} className="relative flex gap-3 text-left sm:block">
           <span

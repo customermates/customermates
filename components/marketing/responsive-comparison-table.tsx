@@ -8,6 +8,7 @@ import { Check, X } from "lucide-react";
 import { Icon } from "@/components/shared/icon";
 import { cn } from "@/core/utils/cn";
 import { MarketingTableFrame } from "@/components/marketing/marketing-table-frame";
+import { TextWithMailLink } from "@/components/marketing/text-with-mail-link";
 
 export type ComparisonColumn = {
   key: string;
@@ -47,7 +48,11 @@ function CellValue({ align = "center", value }: { align?: "center" | "start"; va
     );
   }
 
-  return <span className="text-sm leading-6 break-words hyphens-auto text-foreground/90">{value}</span>;
+  return (
+    <span className="text-sm leading-6 break-words hyphens-auto text-foreground/90">
+      <TextWithMailLink>{value}</TextWithMailLink>
+    </span>
+  );
 }
 
 const FEATURED_CELL =
@@ -67,7 +72,7 @@ function MobileComparison({ columns, sections }: Pick<ResponsiveComparisonTableP
               <li key={rowIndex} className="p-4">
                 <p className="text-sm font-medium text-foreground">{row.label}</p>
 
-                <dl className="mt-3 grid gap-2">
+                <dl className="mt-3 grid gap-2 max-[22.5rem]:-mx-2">
                   {row.values.map((value, valueIndex) => {
                     const column = columns[valueIndex];
 
@@ -75,7 +80,7 @@ function MobileComparison({ columns, sections }: Pick<ResponsiveComparisonTableP
                       <div
                         key={column?.key ?? valueIndex}
                         className={cn(
-                          "grid grid-cols-[6.5rem_1fr] items-start gap-3 rounded-lg px-3 py-2",
+                          "grid grid-cols-[6.5rem_1fr] items-start gap-3 rounded-lg px-3 py-2 max-[22.5rem]:grid-cols-[5.875rem_1fr] max-[22.5rem]:gap-2 max-[22.5rem]:px-2",
                           column?.featured
                             ? "bg-[var(--mk-wash)] ring-[1.5px] ring-foreground ring-inset"
                             : "bg-transparent",
@@ -120,7 +125,7 @@ export function ResponsiveComparisonTable({ header, columns, sections }: Respons
   const stickyHeaderEdge = pinned ? "border-b border-border" : "";
 
   return (
-    <MarketingTableFrame>
+    <MarketingTableFrame className="mk-long-words">
       <div ref={sentinelRef} aria-hidden className="absolute left-0 top-0 size-px" />
 
       <MobileComparison columns={columns} sections={sections} />

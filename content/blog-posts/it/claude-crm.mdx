@@ -14,7 +14,6 @@ hero:
 
 blogPost:
   author: Benjamin Wagner
-  backToBlog: Torna al blog
   by: di Benjamin Wagner
   date: 2026-05-08
   updated: 2026-12-24
@@ -126,7 +125,7 @@ I passaggi sono gli stessi per qualsiasi CRM con un server MCP remoto; la tabell
 
 ### Claude Code, anche con Pipedrive
 
-Claude Code aggiunge server MCP remoti dal terminale. Per Customermates, crea una chiave in **Impostazioni › Chiavi API e connettori** (**Nuova chiave API**, poi **Chiave API standard**; la chiave viene mostrata una sola volta) ed esegui:
+Claude Code aggiunge server MCP remoti dal terminale. Per Customermates, crea una chiave in **Impostazioni › Connessioni** (**Nuova chiave API**, poi **Chiave API standard**; la chiave viene mostrata una sola volta) ed esegui:
 
 ```bash
 claude mcp add --transport http customermates https://<your-customermates-address>/api/v1/mcp \
@@ -147,7 +146,7 @@ Customermates si collega come connettore personalizzato, che funziona su ogni pi
 
 <Steps>
   <Step title="Copia l’URL">
-    In Customermates apri **Impostazioni › Chiavi API e connettori**, clicca su **Nuova chiave API**, scegli **Claude** sotto **Connessioni rapide**, poi **Account Claude**. La finestra mostra l’URL con un pulsante per copiarlo. Per collegarti serve **Accesso in lettura Tutti** sulla riga **API e webhook** del tuo ruolo, come richiede anche la pagina [Chiavi API](/docs/api-keys); il ruolo Amministratore integrato ce l’ha.
+    In Customermates apri **Impostazioni › Connessioni**, clicca su **Nuova chiave API**, scegli **Claude** sotto **Connessioni rapide**, poi **Account Claude**. La finestra mostra l’URL con un pulsante per copiarlo. Per collegarti serve **Accesso in lettura Tutti** sulla riga **API e webhook** del tuo ruolo, come richiede anche la pagina [Chiavi API](/docs/api-keys); il ruolo Amministratore integrato ce l’ha.
   </Step>
   <Step title="Aggiungi il connettore in Claude">
     Apri **Customize › Connectors**, clicca su **+**, scegli **Add custom connector**, dagli un nome e incolla l’URL. Lascia l’autenticazione su OAuth: non c’è nessuna chiave da copiare. Il pulsante **Aggiungi a Claude** nella stessa finestra apre il modulo di Claude con l’URL già compilato (solo Claude sul web e Team).

@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 import { Button, type buttonVariants } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FOCUS_ENTRY_CLASS, FOCUS_FRAME_CLASS, FOCUS_OPENER_CLASS } from "@/components/ui/focus-line";
+import { FOCUS_PARTS_CLASS } from "@/components/ui/focus-parts";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectTrigger } from "@/components/ui/select";
@@ -75,6 +76,8 @@ const SURFACES = [
   new ControlLook("entry of an open menu under the pointer", FOCUS_ENTRY_CLASS, ["focus"]),
   new ControlLook("frame around a field", FOCUS_FRAME_CLASS, ["focus-frame"]),
   new ControlLook("surface that opens as a whole", FOCUS_OPENER_CLASS, ["focus-opener"]),
+  new ControlLook("control that a library draws", FOCUS_PARTS_CLASS, ["focus-part"]),
+  new ControlLook("filled button that a library draws", FOCUS_PARTS_CLASS, ["focus-part-filled"]),
 ];
 
 function below(minimum: number, measure: (theme: (typeof THEMES)[number], ground: string) => number): string[] {

@@ -146,7 +146,7 @@ describe("AgentTemplateRules", () => {
         describeAgentTool(internalToolIdentity("manage_rules"), { action: "create", ...(rule.input as object) }),
         english,
       );
-      expect(card.approval, rule.name).toContain("Ready to create the automation rule");
+      expect(card.approval, rule.name).toContain("Ready to create the automation");
       expect(card.approval, rule.name).toContain(rule.name.slice(0, 40));
       expect(card.detail, rule.name).toMatch(/^When .+, then .+ · Goes live at once$/);
     }

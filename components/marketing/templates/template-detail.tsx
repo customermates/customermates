@@ -165,7 +165,7 @@ export async function TemplateDetail({ locale, slug, visibility }: Props) {
         <MarketingSection className="mk-section-tight" headerAlign="start" id="related" title={t("relatedTitle")}>
           <MarketingCardGrid>
             {related.map((card) => (
-              <TemplateCard key={card.slug} copyLabel={t("copyPrompt")} data={card} worksWith={t("worksWith")} />
+              <TemplateCard key={card.slug} data={card} openLabel={t("proofOpen")} worksWith={t("worksWith")} />
             ))}
           </MarketingCardGrid>
         </MarketingSection>

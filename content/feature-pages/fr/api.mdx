@@ -15,7 +15,7 @@ sections:
   steps:
     items:
       - title: "Créez une clé"
-        description: "Ouvrez Paramètres → Clés API, cliquez sur Nouvelle clé API, choisissez Clé API standard, donnez-lui un nom comme ERP sync, production et copiez la clé. Elle n’est affichée qu’une fois."
+        description: "Ouvrez Paramètres → Connexions, cliquez sur Nouvelle clé API, choisissez Clé API standard, donnez-lui un nom comme ERP sync, production et copiez la clé. Elle n’est affichée qu’une fois."
       - title: "Lisez le schéma"
         description: "Récupérez /api/v1/openapi à l’adresse de votre espace de travail et importez-le dans Postman, Insomnia ou un générateur de clients."
       - title: "Interrogez"
@@ -105,7 +105,7 @@ Les livraisons ne sont pas strictement ordonnées. Deux modifications du même c
 ## Comment faire votre premier appel d’API
 
 <Steps>
-  <Step title="Créez une clé">Ouvrez **Paramètres → Clés API et connecteurs**, cliquez sur **Nouvelle clé API**, choisissez **Clé API standard**, donnez-lui un nom comme `ERP sync, production` et copiez la clé. Elle n’est affichée qu’une fois. Le [guide des clés API](/docs/api-keys) couvre l’expiration et la rotation.</Step>
+  <Step title="Créez une clé">Ouvrez **Paramètres → Connexions**, cliquez sur **Nouvelle clé API**, choisissez **Clé API standard**, donnez-lui un nom comme `ERP sync, production` et copiez la clé. Elle n’est affichée qu’une fois. Le [guide des clés API](/docs/api-keys) couvre l’expiration et la rotation.</Step>
   <Step title="Lisez le schéma">Récupérez `/api/v1/openapi` à l’adresse de votre espace de travail et importez-le dans Postman, Insomnia ou un générateur de clients. Envoyez ensuite `POST /api/v1/model/discover` avec `{"search":"deal"}` pour obtenir le `typeId` de vos affaires, et `POST /api/v1/model/read` avec `{"typeIds":["<deal-type-id>"]}` pour voir ses champs, les options d’étape et la `revision` du schéma.</Step>
   <Step title="Interrogez">Envoyez `POST /api/v1/records/query` avec l’en-tête `x-api-key` et un corps comme `{"typeId":"<deal-type-id>","filters":[{"fieldId":"system:updatedAt","operator":"inLastDays","value":{"kind":"decimal","value":"7","currency":null}}],"page":1,"pageSize":25}` pour lister les affaires modifiées la semaine dernière.</Step>
   <Step title="Écrivez">Faites passer une affaire à une autre étape avec `POST /api/v1/records/mutate` et `{"expectedRevision":<revision>,"idempotencyKey":"move-acme-to-demo","mutation":{"action":"update","ref":{"typeId":"<deal-type-id>","recordId":"<deal-id>"},"expectedVersion":<version>,"fields":[{"fieldId":"<stage-field-id>","value":{"kind":"select","value":"<option-id>"}}]}}`. Si votre utilisateur peut le faire dans l’application, la clé peut le faire via l’API.</Step>

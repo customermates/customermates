@@ -18,3 +18,6 @@ export const FOCUS_OPENER_CLASS =
 
 export const FOCUS_CARD_CLASS =
   "peer-focus-visible:outline-solid peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring";
+
+export const FOCUS_GROUP_CLASS =
+  "group-focus-visible:outline-solid group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ring";

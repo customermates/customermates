@@ -3,7 +3,7 @@ import { ForbiddenError } from "@/core/errors/app-errors";
 const WORKSPACE_PLAN_REQUIRED_BRAND = Symbol.for("customermates.workspacePlanRequired");
 
 export const WORKSPACE_PLAN_REQUIRED_MESSAGE =
-  "This workspace has no plan yet, so its API keys and MCP connections do not work. A workspace administrator can choose a plan in Customermates.";
+  "This workspace has no plan yet, so its API keys and MCP connections do not work. A workspace admin can choose a plan in Customermates.";
 
 export class WorkspacePlanRequiredError extends ForbiddenError {
   constructor() {

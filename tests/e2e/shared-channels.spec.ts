@@ -69,8 +69,8 @@ test("shares an indexed identifier across lists, unlinks one association and lin
       await database.query('INSERT INTO "MessagingMessage" (id,"companyId","messagingThreadId","connectedAccountId","unipileMessageId",provider,direction,origin,sender,recipients,"bodyText","sentAt","updatedAt") VALUES ($1,$2,$3,$4,$5,\'mail\',\'inbound\',\'unipile\',$6,$7,$8,NOW(),NOW())', [randomUUID(), companyId, threadId, accountId, randomUUID(), JSON.stringify({ attendeeId: email, identifier: email, displayName: "Shared Person" }), JSON.stringify({ to: [], cc: [], bcc: [] }), index === 0 ? "Linked conversation message" : "Other conversation message"]);
     }
     await page.goto(companyPath(companyId, `/inbox?threadId=${threadIds[0]}`));
-    await page.getByRole("button", { name: "Thread settings", exact: true }).and(page.locator('[data-slot="badge"]')).click();
-    const settings = page.getByRole("dialog", { name: "Thread settings", exact: true });
+    await page.getByRole("button", { name: "Conversation settings", exact: true }).and(page.locator('[data-slot="badge"]')).click();
+    const settings = page.getByRole("dialog", { name: "Conversation settings", exact: true });
     await expect(settings.getByRole("button", { name: "Open record: Shared Person", exact: true })).toBeVisible();
     await expect(settings.getByRole("button", { name: "Open record: Shared Organization", exact: true })).toBeVisible();
     await settings.getByRole("button", { name: "Unlink record: Shared Organization", exact: true }).click();

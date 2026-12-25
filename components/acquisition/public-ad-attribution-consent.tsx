@@ -201,7 +201,7 @@ export function PublicAdAttributionConsentCard() {
         aria-describedby="ad-attribution-consent-description"
         aria-labelledby="ad-attribution-consent-title"
         aria-live="polite"
-        className="flex max-h-[min(30dvh,9.5rem)] w-[min(72rem,calc(100dvw-var(--viewport-gutter)-var(--viewport-gutter)-var(--safe-left)-var(--safe-right)))] flex-col gap-2 overflow-hidden rounded-card bg-card p-3 text-card-foreground shadow-lg data-[keep-clear=covering]:invisible lg:max-h-[min(30dvh,12rem)] lg:flex-row lg:gap-6 lg:px-5"
+        className="flex max-h-[min(30dvh,9.5rem)] w-[min(72rem,calc(100dvw-var(--viewport-gutter)-var(--viewport-gutter)-var(--safe-left)-var(--safe-right)))] flex-col gap-2 overflow-hidden bg-card p-3 text-card-foreground shadow-lg data-[keep-clear=covering]:invisible lg:max-h-[min(30dvh,12rem)] lg:flex-row lg:gap-6 lg:px-5 print:hidden"
         data-keep-clear={coveringKeepClear ? "covering" : undefined}
         data-testid="ad-attribution-consent-card"
         role="dialog"
@@ -217,7 +217,7 @@ export function PublicAdAttributionConsentCard() {
           </h2>
 
           <p
-            className="min-h-0 overflow-y-auto overscroll-contain text-xs leading-5 text-subdued"
+            className="-mx-1 -mb-0.5 min-h-0 overflow-y-auto overscroll-contain px-1 pb-0.5 text-xs leading-5 text-subdued"
             data-testid="ad-attribution-consent-description"
             id="ad-attribution-consent-description"
             // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the full notice scrolls inside the bar when it does not fit and must be reachable by keyboard

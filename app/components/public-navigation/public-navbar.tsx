@@ -1,5 +1,6 @@
 "use client";
 
+import type { SyntheticEvent } from "react";
 import type { AccountState, MarketingAccountProfile } from "@/features/auth/account-state";
 import type { AppMode } from "@/core/config/environment";
 
@@ -23,6 +24,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { Skeleton } from "@/components/ui/skeleton";
 import { ThemeSwitcher } from "@/components/shared/theme-switcher";
 import { cn } from "@/core/utils/cn";
 import { HeaderTrialLink } from "./header-trial-link";
@@ -76,6 +78,10 @@ export function PublicNavbar({
 
   function isNavItemActive(href: string) {
     return pathname === href;
+  }
+
+  function keepOpenedTitleInView({ currentTarget: group }: SyntheticEvent<HTMLDetailsElement>) {
+    if (group.open) group.querySelector("summary")?.scrollIntoView({ block: "nearest" });
   }
 
   const publicNavGroups = resolvePublicNavGroups(t, locale);
@@ -258,7 +264,7 @@ export function PublicNavbar({
 
   return (
     <div className="border-b border-border">
-      <MarketingContainer className="grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-6 xl:h-14 xl:max-w-[75rem] xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-6">
+      <MarketingContainer className="grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-6 xl:h-14 xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-6">
         <div className="hidden justify-self-start xl:flex">{renderHomeButton()}</div>
 
         <PublicNavbarMenu
@@ -277,10 +283,7 @@ export function PublicNavbar({
             renderAccountMenu()
           ) : (
             <>
-              <span
-                aria-hidden
-                className="hidden size-8 animate-pulse rounded-lg bg-muted [[data-session-hint]_&]:block"
-              />
+              <Skeleton aria-hidden className="hidden size-8 rounded-lg [[data-session-hint]_&]:block" />
 
               {hasDesktopActions ? (
                 <div className="flex items-center gap-1 [[data-session-hint]_&]:hidden" data-public-nav-actions="">
@@ -295,7 +298,7 @@ export function PublicNavbar({
           )}
         </div>
 
-        <div className="col-span-3 flex w-full items-center justify-between xl:hidden">
+        <div className="col-span-3 flex w-full items-center justify-between gap-3 xl:hidden">
           {renderHomeButton()}
 
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
@@ -335,11 +338,11 @@ export function PublicNavbar({
               <nav
                 data-public-nav-mobile
                 aria-label={t("NavigationBar.public.primaryNavigation")}
-                className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+                className="min-h-0 flex-1 overflow-y-auto overscroll-contain pt-1"
               >
                 <MarketingContainer className="divide-y divide-border">
                   {publicNavGroups.map((group) => (
-                    <details key={group.id} className="group" name="public-nav-mobile">
+                    <details key={group.id} className="group" name="public-nav-mobile" onToggle={keepOpenedTitleInView}>
                       <summary
                         className={cn(
                           mobileOverviewRowClassName,

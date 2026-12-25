@@ -198,11 +198,13 @@ test("a long list of choices scrolls to its end while the chosen one at its star
   await expect(page.getByRole("option", { selected: true })).toBeFocused();
   const scrollToEnd = () =>
     page.locator("[data-radix-select-viewport]").evaluate((list) => list.scrollTo(0, list.scrollHeight));
+  const arrowDown = page.locator('[data-slot="select-scroll-down-button"]');
   await scrollToEnd();
-  // The arrow at the top brings the chosen entry into view once more when it appears.
+  // The arrow at the top brings the chosen entry into view once more when it appears, then the lower arrow is back.
   await expect(page.locator('[data-slot="select-scroll-up-button"]')).toBeVisible();
+  await expect(arrowDown).toBeVisible();
   await scrollToEnd();
-  await expect(page.locator('[data-slot="select-scroll-down-button"]')).toBeHidden();
+  await expect(arrowDown).toBeHidden();
   await expect(page.getByRole("option").last()).toBeInViewport();
   expect(errors).toEqual([]);
 });

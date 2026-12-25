@@ -294,6 +294,23 @@ describe("two changes of the same record", () => {
     expect(state.items.map(({ version }) => version)).toEqual([5]);
   });
 
+  it("goes on with a selected row on the version its own change has produced, before the list is read again", async () => {
+    const { state, first } = server();
+    const reading = Promise.withResolvers<undefined>();
+    mocks.invalidate.mockImplementation(() => reading.promise);
+    state.toggleItemSelection(item.id);
+
+    first.resolve(undefined);
+    const changing = change(state, "deal.name", "New roof");
+    await vi.waitFor(() => expect(mocks.invalidate).toHaveBeenCalledOnce());
+
+    expect(state.items[0].version).toBe(3);
+    expect(state.selectionTargets).toEqual([{ ref: item.ref, expectedVersion: 4 }]);
+    reading.resolve(undefined);
+    expect(await changing).toEqual({ saved: true });
+    expect(state.selectionTargets).toEqual([{ ref: item.ref, expectedVersion: 4 }]);
+  });
+
   it("keeps a newer row of the list when the record itself answers late", async () => {
     const { state, stored, first } = server();
     const read = Promise.withResolvers<undefined>();

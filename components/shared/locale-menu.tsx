@@ -123,6 +123,8 @@ export function LocaleMenu({ align = "start", appMode, className, side = "bottom
     event.currentTarget.href = visitHref(locale);
   }
 
+  if (offeredLocales.length < 2) return null;
+
   return (
     <details ref={menuRef} className={cn("relative", className)} onToggle={placeList}>
       <Button
@@ -166,6 +168,7 @@ export function LocaleMenu({ align = "start", appMode, className, side = "bottom
               data-selected={isSelected}
               href={buildLocalePath(locale, pathname)}
               hrefLang={locale}
+              lang={locale}
               onAuxClick={(event) => preserveVisit(event, locale)}
               onClick={(event) => handleSelect(event, locale)}
               onContextMenu={(event) => preserveVisit(event, locale)}

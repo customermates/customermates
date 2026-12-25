@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
+import { FOCUS_GROUP_CLASS } from "@/components/ui/focus-line";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
 import { whenPageRests } from "@/core/utils/when-page-rests";
@@ -21,6 +23,7 @@ const AUTOPLAY_VISIBILITY_THRESHOLD = HOMEPAGE_MOTION_VISIBILITY_AMOUNT;
 
 export function HomepageViewportVideo({ ariaLabel, className, durationLabel, playLabel, poster, src }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const playRef = useRef<HTMLButtonElement>(null);
   const isMeaningfullyVisibleRef = useRef(false);
   const automaticPlaybackRef = useRef(false);
   const resumeWhenVisibleRef = useRef(false);
@@ -114,6 +117,12 @@ export function HomepageViewportVideo({ ariaLabel, className, durationLabel, pla
     };
   }, []);
 
+  function showFilm() {
+    const isReached = playRef.current?.matches(":focus");
+    flushSync(() => setHasFrame(true));
+    if (isReached) videoRef.current?.focus({ preventScroll: true });
+  }
+
   return (
     <>
       <video
@@ -133,7 +142,7 @@ export function HomepageViewportVideo({ ariaLabel, className, durationLabel, pla
           automaticPlaybackRef.current = false;
           resumeWhenVisibleRef.current = false;
         }}
-        onLoadedData={() => setHasFrame(true)}
+        onLoadedData={showFilm}
         onPause={() => {
           if (programmaticActionRef.current === "pause") {
             programmaticActionRef.current = null;
@@ -156,7 +165,7 @@ export function HomepageViewportVideo({ ariaLabel, className, durationLabel, pla
           userPausedRef.current = false;
           resumeWhenVisibleRef.current = false;
         }}
-        onPlaying={() => setHasFrame(true)}
+        onPlaying={showFilm}
         onVolumeChange={(event) => {
           if (!event.currentTarget.muted) {
             userUnmutedRef.current = true;
@@ -168,8 +177,9 @@ export function HomepageViewportVideo({ ariaLabel, className, durationLabel, pla
 
       {hasFrame ? null : (
         <button
+          ref={playRef}
           aria-label={playLabel}
-          className="group absolute inset-0 flex items-center justify-center bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.10),transparent_60%)] p-4 dark:bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.35),transparent_60%)]"
+          className="group absolute inset-0 flex items-center justify-center outline-none bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.10),transparent_60%)] p-4 dark:bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.35),transparent_60%)]"
           data-film-play=""
           type="button"
           onClick={() => {
@@ -179,7 +189,12 @@ export function HomepageViewportVideo({ ariaLabel, className, durationLabel, pla
             runUserAction(() => video.play());
           }}
         >
-          <span className="flex items-center gap-3 rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.92),rgba(255,255,255,0.78))] py-2 pr-5 pl-2 text-base font-semibold tracking-[-0.01em] text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_0_0_1px_rgba(0,0,0,0.06),0_2px_4px_rgba(0,0,0,0.06),0_12px_32px_rgba(0,0,0,0.16),0_32px_64px_rgba(0,0,0,0.10)] backdrop-blur-xl backdrop-saturate-150 transition-transform group-hover:scale-[1.03] dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.16),rgba(255,255,255,0.06))] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_0_0_1px_rgba(255,255,255,0.12),0_2px_4px_rgba(0,0,0,0.06),0_12px_32px_rgba(0,0,0,0.5),0_32px_64px_rgba(0,0,0,0.35)] sm:py-2 sm:pr-6 sm:text-lg">
+          <span
+            className={cn(
+              "flex items-center gap-3 rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.92),rgba(255,255,255,0.78))] py-2 pr-5 pl-2 text-base font-semibold tracking-[-0.01em] text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_0_0_1px_rgba(0,0,0,0.06),0_2px_4px_rgba(0,0,0,0.06),0_12px_32px_rgba(0,0,0,0.16),0_32px_64px_rgba(0,0,0,0.10)] backdrop-blur-xl backdrop-saturate-150 transition-transform group-hover:scale-[1.03] dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.16),rgba(255,255,255,0.06))] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_0_0_1px_rgba(255,255,255,0.12),0_2px_4px_rgba(0,0,0,0.06),0_12px_32px_rgba(0,0,0,0.5),0_32px_64px_rgba(0,0,0,0.35)] sm:py-2 sm:pr-6 sm:text-lg",
+              FOCUS_GROUP_CLASS,
+            )}
+          >
             <span className="flex size-10 items-center justify-center rounded-full bg-foreground text-background sm:size-11">
               <svg aria-hidden className="ml-0.5 size-4 sm:size-5" fill="currentColor" viewBox="0 0 16 16">
                 <path d="M4 2.5v11a.5.5 0 0 0 .76.43l9-5.5a.5.5 0 0 0 0-.86l-9-5.5A.5.5 0 0 0 4 2.5Z" />

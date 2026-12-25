@@ -66,15 +66,15 @@ export async function TemplatesHub({ locale }: { locale: string }) {
         title={t("hubTitle")}
       />
 
-      <MarketingSection className="mk-section-tight pt-6 sm:pt-8" id="templates">
+      <MarketingSection className="mk-section-tight" id="templates" spaceTop="small">
         <TemplateGallery
           families={familyIds.map((id) => ({ id, label: families[id] ?? id }))}
           items={items}
           labels={{
             all: t("filterAll"),
-            copyPrompt: t("copyPrompt"),
             filterLabel: t("filterLabel"),
             noResults: t("noResults"),
+            open: t("proofOpen"),
             searchLabel: t("searchLabel"),
             searchPlaceholder: t("searchPlaceholder"),
             worksWith: t("worksWith"),

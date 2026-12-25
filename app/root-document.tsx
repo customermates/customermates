@@ -22,7 +22,7 @@ export function RootDocument({ children, displayLanguage, messages }: Props) {
         <script dangerouslySetInnerHTML={{ __html: sessionHintDocumentScript }} />
       </head>
 
-      <body className="h-svh flex flex-col font-sans antialiased">
+      <body className="h-svh flex flex-col font-sans antialiased print:block print:h-auto">
         <Providers displayLanguage={displayLanguage} messages={pickMessages(messages, PUBLIC_PAGE_MESSAGES)}>
           {children}
         </Providers>

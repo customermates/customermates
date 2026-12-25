@@ -33,12 +33,12 @@ export const GLOBAL_ERROR_COPY = {
   },
   es: {
     backLabel: "Volver al inicio",
-    body: "Vuelve a intentarlo. Si el problema continúa, contacta con soporte.",
-    retryLabel: "Inténtalo de nuevo",
+    body: "Inténtalo de nuevo. Si el problema continúa, contacta con soporte.",
+    retryLabel: "Reintentar",
     subtitle: "¡Vaya! Algo ha fallado",
     title: "Qué incómodo",
     unreportedBody:
-      "Vuelve a intentarlo. Si el problema continúa, contacta con la persona que administra esta instancia de Customermates.",
+      "Inténtalo de nuevo. Si el problema continúa, contacta con la persona que administra esta instancia de Customermates.",
   },
   fr: {
     backLabel: "Retour à l’accueil",
@@ -78,7 +78,7 @@ export const GLOBAL_ERROR_COPY = {
   },
   nl: {
     backLabel: "Terug naar home",
-    body: "Probeer het opnieuw. Blijft het probleem bestaan, neem dan contact op met de support.",
+    body: "Probeer het opnieuw. Blijft het probleem bestaan, neem dan contact op met support.",
     retryLabel: "Opnieuw proberen",
     subtitle: "Oeps! Er is iets misgegaan",
     title: "Nou, dit is gênant",

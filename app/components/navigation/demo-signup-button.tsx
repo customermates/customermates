@@ -5,6 +5,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { useSidebar } from "@/components/ui/sidebar";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { CLOUD_ORIGIN } from "@/core/config/brand";
 import { withCampaignParams } from "@/features/acquisition/campaign-link";
 import { cloudMateSignupUrl } from "@/features/onboarding-templates/cloud-signup-url";
@@ -14,6 +16,7 @@ let firstDemoUrl: string | null = null;
 export function DemoSignupButton() {
   const t = useTranslations();
   const locale = useLocale();
+  const { isMobile, state } = useSidebar();
   const [href, setHref] = useState<string | null>(null);
 
   useEffect(() => {
@@ -30,13 +33,26 @@ export function DemoSignupButton() {
         {t("DemoSignup.note")}
       </p>
 
-      <Button asChild className="w-full" size="sm" variant="ink">
-        <a data-demo-signup="" href={href}>
-          {t("DemoSignup.cta")}
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            asChild
+            className="h-auto min-h-8 w-full py-1.5 text-center text-balance whitespace-normal has-[>svg]:px-2"
+            size="sm"
+            variant="ink"
+          >
+            <a data-demo-signup="" href={href}>
+              <span className="group-data-[collapsible=icon]:sr-only">{t("DemoSignup.cta")}</span>
 
-          <ArrowRight aria-hidden />
-        </a>
-      </Button>
+              <ArrowRight aria-hidden />
+            </a>
+          </Button>
+        </TooltipTrigger>
+
+        <TooltipContent align="center" hidden={state !== "collapsed" || isMobile} side="right">
+          {t("DemoSignup.cta")}
+        </TooltipContent>
+      </Tooltip>
     </div>
   );
 }

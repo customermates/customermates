@@ -13,7 +13,7 @@ Add the plugin from the Cursor Directory, or copy the `mcpServers` block of `mcp
 
 ## Use an API key instead
 
-Create a key under Settings, API keys in Customermates (it works in the workspace it was created in and carries the permissions of the user who creates it), export it as `CUSTOMERMATES_API_KEY` before you start Cursor and use this block:
+Create a key under Settings, Connections in Customermates (it works in the workspace it was created in and carries the permissions of the user who creates it), export it as `CUSTOMERMATES_API_KEY` before you start Cursor and use this block:
 
 ```json
 {

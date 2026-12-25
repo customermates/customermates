@@ -7,6 +7,12 @@ import { MarketingTableFrame } from "@/components/marketing/marketing-table-fram
 import { DocsCodeBlock } from "./docs-code-block";
 import { cn } from "@/core/utils/cn";
 
+const LONG_TEXT_CLASS = "max-w-[59ch] text-base/7";
+
+const PAPER_CELL_CLASS = "print:min-w-0 print:px-2 print:hyphens-auto print:[&_:is(a,code)]:wrap-anywhere";
+
+const CELL_CLASS = cn("min-w-24 p-3 align-top text-foreground md:min-w-[130px] md:px-6", PAPER_CELL_CLASS);
+
 export const markdownBaseComponents: Pick<
   MDXComponents,
   | "h1"
@@ -16,7 +22,8 @@ export const markdownBaseComponents: Pick<
   | "h5"
   | "h6"
   | "p"
-  | "li"
+  | "ul"
+  | "ol"
   | "a"
   | "blockquote"
   | "code"
@@ -29,7 +36,7 @@ export const markdownBaseComponents: Pick<
   | "td"
 > = {
   h1: ({ className, children, ...props }) => (
-    <h1 className={cn("text-x-3xl text-display-gradient", className)} {...props}>
+    <h1 className={cn("text-foreground", className)} {...props}>
       {children}
     </h1>
   ),
@@ -59,14 +66,19 @@ export const markdownBaseComponents: Pick<
     </h6>
   ),
   p: ({ className, children, ...props }) => (
-    <p className={cn("text-x-md", className)} {...props}>
+    <p className={cn(LONG_TEXT_CLASS, className)} {...props}>
       {children}
     </p>
   ),
-  li: ({ className, children, ...props }) => (
-    <li className={cn("text-x-md", className)} {...props}>
+  ul: ({ className, children, ...props }) => (
+    <ul className={cn(LONG_TEXT_CLASS, className)} {...props}>
       {children}
-    </li>
+    </ul>
+  ),
+  ol: ({ className, children, ...props }) => (
+    <ol className={cn(LONG_TEXT_CLASS, className)} {...props}>
+      {children}
+    </ol>
   ),
   a: ({ className, children, ...props }) => (
     <AppLink inheritSize appearance="inline" className={className} {...(props as ComponentProps<typeof AppLink>)}>
@@ -107,22 +119,26 @@ export const markdownBaseComponents: Pick<
     </tr>
   ),
   th: ({ className, children, ...props }) => (
-    <th
-      className={cn(
-        "min-w-[130px] bg-card px-6 py-3 text-left text-x-sm font-semibold text-foreground align-top",
-        className,
-      )}
-      {...props}
-    >
+    <th className={cn(CELL_CLASS, "bg-card text-left font-semibold", className)} {...props}>
       {children}
     </th>
   ),
   td: ({ className, children, ...props }) => (
-    <td
-      className={cn("min-w-[130px] px-6 py-3 text-x-sm text-foreground align-top border-t border-border", className)}
-      {...props}
-    >
+    <td className={cn(CELL_CLASS, "border-t border-border", className)} {...props}>
       {children}
     </td>
+  ),
+};
+
+export const docsHeadings: Pick<MDXComponents, "h3" | "h4"> = {
+  h3: ({ className, children, ...props }) => (
+    <h3 className={cn("text-x-lg", className)} {...props}>
+      {children}
+    </h3>
+  ),
+  h4: ({ className, children, ...props }) => (
+    <h4 className={cn("text-x-md font-medium", className)} {...props}>
+      {children}
+    </h4>
   ),
 };

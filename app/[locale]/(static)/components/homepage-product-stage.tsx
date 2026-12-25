@@ -5,11 +5,10 @@ import type { HomepageStageTab } from "@/core/fumadocs/schemas/homepage";
 import type { SolutionStageTabId } from "@/core/solutions/solution-catalog";
 import type { AppLocale, ContentLocale } from "@/i18n/locale-registry";
 
-import { type FocusEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import { motion } from "framer-motion";
-import { preconnect } from "react-dom";
 import {
-  ArrowUpRight,
   BookOpen,
   Bot,
   CalendarDays,
@@ -25,17 +24,20 @@ import {
 } from "lucide-react";
 
 import { marketingTabTarget, useMarketingTabs } from "@/components/marketing/use-marketing-tabs";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { cn } from "@/core/utils/cn";
 
 import { HomepageCaptureImage } from "./homepage-capture-image";
+import { LiveDemoFrame } from "@/components/marketing/live-demo-frame";
+import { LiveDemoButton, LiveDemoLink } from "@/components/marketing/live-demo-link";
 import {
   DEMO_RECORD_LIST_PATHS,
   DEMO_RECORD_TYPE_IDS,
   demoWorkspacePath,
 } from "@/components/marketing/product-demo-src";
 import { ProductWindow } from "@/components/marketing/product-window";
+import { SolutionStageImage } from "@/components/marketing/solution-stage-image";
 import { useHomepageMotion } from "./homepage-motion";
-import { SolutionStageImage } from "./solution-stage-image";
 import { type ProductStageTab, isSolutionStageTab } from "./solution-stage-tab";
 import { type HomepageStageArea, PRODUCT_DEMO_ANCHOR, STAGE_AREAS, stageAreaFromHash } from "./homepage-stage-areas";
 
@@ -114,8 +116,6 @@ const liveStageMedia = mediaQueryStore(LIVE_STAGE_MEDIA);
 
 const phoneMedia = mediaQueryStore(PHONE_MEDIA);
 
-export const LIVE_REVEAL_DELAY_MS = 500;
-
 const LIVE_VIEWPORT = { maxWidth: 1440, minScale: 0.8, minWidth: 1120, ratio: 1.6 } as const;
 
 function liveViewportWidth(boxWidth: number) {
@@ -132,8 +132,14 @@ function tabVisibility(tabs: ProductStageTab[], phone: boolean) {
   return (index: number) => !phone || hasPhonePoster(tabs[index]);
 }
 
+function hasOwnPicture(tab: ProductStageTab, phone: boolean) {
+  return phone ? hasPhonePoster(tab) : !isSolutionStageTab(tab) || tab.hasOwnPoster;
+}
+
 function nextTabIndex(tabs: ProductStageTab[], index: number, phone: boolean) {
-  return marketingTabTarget("ArrowRight", index, tabs.length, tabVisibility(tabs, phone)) ?? (index + 1) % tabs.length;
+  const isPictured = (candidate: number) => hasOwnPicture(tabs[candidate], phone);
+
+  return marketingTabTarget("ArrowRight", index, tabs.length, isPictured) ?? (index + 1) % tabs.length;
 }
 
 const STAGE_MAX_TILT_DEG = 12;
@@ -192,23 +198,21 @@ export function HomepageProductStage({
   const [activeIndex, setActiveIndex] = useState(0);
   const [stopped, setStopped] = useState(false);
   const [hovered, setHovered] = useState(false);
-  const [loadedTabs, setLoadedTabs] = useState<ReadonlySet<number>>(() => new Set([0, 1]));
+  const [loadedTabs, setLoadedTabs] = useState<ReadonlySet<number>>(() => new Set([0, nextTabIndex(tabs, 0, false)]));
   const listRef = useRef<HTMLDivElement>(null);
   const phone = useSyncExternalStore(phoneMedia.subscribe, phoneMedia.getSnapshot, phoneMedia.getServerSnapshot);
   const tabVisible = tabVisibility(tabs, phone);
   const { baseId, onTabKeyDown, panelId, tabId, tabRef, tabRefs } = useMarketingTabs(tabs.length, select, tabVisible);
-  const [liveRequested, setLive] = useState(false);
+  const [liveRequested, setLiveRequested] = useState(false);
   const liveViewport = useSyncExternalStore(
     liveStageMedia.subscribe,
     liveStageMedia.getSnapshot,
     liveStageMedia.getServerSnapshot,
   );
-  const liveAllowed = embed && liveViewport;
-  const live = liveRequested && liveAllowed;
-  const [liveMounted, setLiveMounted] = useState<ReadonlySet<number>>(() => new Set());
+  const live = liveRequested && embed && liveViewport;
   const [liveShown, setLiveShown] = useState<ReadonlySet<number>>(() => new Set());
-  const revealTimers = useRef(new Map<number, number>());
   const liveBoxRef = useRef<HTMLDivElement>(null);
+  const liveButtonRef = useRef<HTMLButtonElement>(null);
   const [liveWidth, setLiveWidth] = useState<number>(LIVE_VIEWPORT.maxWidth);
   const [liveScale, setLiveScale] = useState(1);
   const activeTab = tabs[activeIndex];
@@ -216,24 +220,11 @@ export function HomepageProductStage({
   const autoAdvance = shouldAnimate && !stopped && !hovered;
   const phoneCaptures = hasPhonePoster(activeTab);
 
-  if (embed) preconnect(demoBaseUrl);
-
-  useEffect(() => {
-    if (liveAllowed) setLive(true);
-  }, [liveAllowed]);
-
   useEffect(() => {
     if (!live) return;
 
-    setLiveMounted((current) => (current.has(activeIndex) ? current : new Set([...current, activeIndex])));
-  }, [activeIndex, live]);
-
-  useEffect(() => {
-    if (!live || !liveShown.has(activeIndex)) return;
-
-    const upcoming = (activeIndex + 1) % tabs.length;
-    setLiveMounted((current) => (current.has(upcoming) ? current : new Set([...current, upcoming])));
-  }, [activeIndex, live, liveShown, tabs.length]);
+    return () => setLiveShown(new Set());
+  }, [live]);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -291,7 +282,7 @@ export function HomepageProductStage({
   }, [activeIndex, phone, tabs]);
 
   useEffect(() => {
-    const upcoming = (activeIndex + 1) % tabs.length;
+    const upcoming = nextTabIndex(tabs, activeIndex, phone);
 
     setLoadedTabs((current) =>
       current.has(activeIndex) && current.has(upcoming) ? current : new Set([...current, activeIndex, upcoming]),
@@ -306,7 +297,7 @@ export function HomepageProductStage({
       behavior: shouldReduceMotion ? "auto" : "smooth",
       left: tab.offsetLeft - Number.parseFloat(getComputedStyle(list).paddingLeft || "0"),
     });
-  }, [activeIndex, shouldReduceMotion, tabs.length]);
+  }, [activeIndex, phone, shouldReduceMotion, tabs]);
 
   useEffect(() => {
     function openArea(area: HomepageStageArea | null) {
@@ -314,7 +305,7 @@ export function HomepageProductStage({
 
       setStopped(true);
       if (index >= 0) setActiveIndex(index);
-      if (window.matchMedia?.(LIVE_STAGE_MEDIA).matches) setLive(true);
+      setLiveRequested(true);
     }
 
     function openFromHash() {
@@ -329,12 +320,6 @@ export function HomepageProductStage({
       window.removeEventListener("hashchange", openFromHash);
     };
   }, [tabs]);
-
-  useEffect(() => {
-    const timers = revealTimers.current;
-
-    return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, []);
 
   useEffect(() => {
     const box = liveBoxRef.current;
@@ -363,26 +348,16 @@ export function HomepageProductStage({
     return `${demoBaseUrl}${demoWorkspacePath(demoLocale, path)}${path.includes("?") ? "&" : "?"}agentChat=closed`;
   }
 
-  function revealLive(index: number) {
-    window.clearTimeout(revealTimers.current.get(index));
-    revealTimers.current.set(
-      index,
-      window.setTimeout(
-        () => setLiveShown((current) => (current.has(index) ? current : new Set([...current, index]))),
-        LIVE_REVEAL_DELAY_MS,
-      ),
-    );
-  }
-
-  function stopOnVisitorFocus(event: FocusEvent<HTMLDivElement>) {
-    if (event.target instanceof HTMLIFrameElement && !hovered) return;
-
-    setStopped(true);
-  }
-
   function select(index: number) {
     setStopped(true);
     setActiveIndex(index);
+    setLiveRequested(true);
+  }
+
+  function showLive(index: number, frame: HTMLIFrameElement) {
+    const isReached = liveButtonRef.current?.matches(":focus");
+    flushSync(() => setLiveShown((shown) => new Set([...shown, index])));
+    if (isReached) frame.focus({ preventScroll: true });
   }
 
   return (
@@ -391,7 +366,7 @@ export function HomepageProductStage({
       className={cn("mt-14 scroll-mt-20 sm:mt-16 lg:mt-20", className)}
       data-homepage-section="product-stage"
       id={PRODUCT_DEMO_ANCHOR}
-      onFocus={stopOnVisitorFocus}
+      onFocus={() => setStopped(true)}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
@@ -415,20 +390,19 @@ export function HomepageProductStage({
             className="pointer-events-none absolute inset-x-[12%] top-0 z-20 h-px bg-linear-to-r from-transparent via-white/40 to-transparent max-sm:hidden"
           />
 
-          <ProductWindow className="max-sm:rounded-[1.6rem]">
+          <ProductWindow phoneShaped>
             <div ref={liveBoxRef} className="relative">
               {tabs.map((tab, index) => (
                 <div
                   key={tabKey(tab)}
                   aria-labelledby={tabId(index)}
                   className={cn(
-                    "transition-opacity duration-300 ease-out focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none",
+                    "transition-opacity duration-300 ease-out motion-reduce:transition-none",
                     index === activeIndex ? "relative opacity-100" : "pointer-events-none absolute inset-0 opacity-0",
                   )}
                   id={panelId(index)}
                   inert={index !== activeIndex}
                   role="tabpanel"
-                  tabIndex={index === activeIndex ? 0 : -1}
                 >
                   {index === activeIndex || loadedTabs.has(index) ? (
                     isSolutionStageTab(tab) ? (
@@ -452,46 +426,38 @@ export function HomepageProductStage({
                       />
                     )
                   ) : null}
-
-                  {embed && !liveAllowed && index === activeIndex ? (
-                    <a
-                      className="absolute inset-0 z-10 flex items-end justify-center p-4 no-underline max-sm:bg-[linear-gradient(to_top,color-mix(in_oklab,var(--background)_88%,transparent),transparent_30%)]"
-                      data-homepage-stage-open-live=""
-                      href={liveSrcFor(tab)}
-                      rel="noreferrer noopener"
-                      target="_blank"
-                    >
-                      <span className="glass-surface inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-foreground shadow-md">
-                        {liveCopy.prompt}
-
-                        <ArrowUpRight aria-hidden className="size-4" />
-                      </span>
-                    </a>
-                  ) : null}
                 </div>
               ))}
 
+              {embed && !liveReady ? (
+                <>
+                  <LiveDemoLink embed href={liveSrcFor(activeTab)} label={liveCopy.prompt} />
+
+                  <LiveDemoButton
+                    ref={liveButtonRef}
+                    isLoading={live}
+                    label={liveCopy.prompt}
+                    onClick={() => select(activeIndex)}
+                  />
+                </>
+              ) : null}
+
               {tabs.map((tab, index) =>
-                live && liveMounted.has(index) ? (
-                  <iframe
+                live && (index === activeIndex || liveShown.has(index)) ? (
+                  <LiveDemoFrame
                     key={tabKey(tab)}
-                    className={cn(
-                      "absolute top-0 left-0 z-10 origin-top-left border-0 bg-sidebar transition-opacity duration-500 ease-out motion-reduce:transition-none",
-                      index === activeIndex && liveShown.has(index) ? "opacity-100" : "pointer-events-none opacity-0",
-                    )}
+                    className="z-10"
                     data-homepage-stage-iframe={index === activeIndex ? "active" : "standby"}
-                    inert={index !== activeIndex}
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+                    ready={liveShown.has(index)}
+                    shown={index === activeIndex && liveShown.has(index)}
                     src={liveSrcFor(tab)}
                     style={{
                       height: Math.round(liveWidth / LIVE_VIEWPORT.ratio),
                       transform: `scale(${liveScale})`,
                       width: liveWidth,
                     }}
-                    tabIndex={index === activeIndex ? 0 : -1}
                     title={`${liveCopy.prompt}: ${tab.label}`}
-                    onLoad={() => revealLive(index)}
+                    onReady={(frame) => showLive(index, frame)}
                   />
                 ) : null,
               )}
@@ -503,7 +469,7 @@ export function HomepageProductStage({
       <div
         ref={listRef}
         aria-label={label}
-        className="glass-surface relative z-10 mx-auto mt-8 flex w-fit max-w-full snap-x gap-0.5 overflow-x-auto rounded-full p-1 [scrollbar-width:none]"
+        className="mk-glass relative z-10 mx-auto mt-8 flex w-fit max-w-full snap-x gap-0.5 overflow-x-auto rounded-full p-1 [scrollbar-width:none] print:flex-wrap"
         role="tablist"
         onPointerDown={() => setStopped(true)}
       >
@@ -519,7 +485,8 @@ export function HomepageProductStage({
               aria-selected={isActive}
               className={cn(
                 !hasPhonePoster(tab) && "max-sm:hidden",
-                "relative isolate inline-flex shrink-0 snap-start items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium max-sm:gap-1.5 max-sm:px-2.5 max-sm:text-[0.8125rem] text-muted-foreground transition-colors duration-300 hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+                "relative isolate inline-flex shrink-0 snap-start items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium max-sm:gap-1.5 max-sm:px-2.5 max-sm:text-[0.8125rem] text-muted-foreground transition-colors duration-300 hover:text-foreground",
+                FOCUS_EDGE_CLASS,
                 isActive && "text-foreground",
               )}
               data-homepage-stage-tab={tabKey(tab)}

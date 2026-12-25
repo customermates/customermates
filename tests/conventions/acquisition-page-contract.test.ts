@@ -43,6 +43,7 @@ type Frontmatter = {
     description?: string;
     showOpenSourceBadge?: boolean;
     title?: string;
+    titleAccent?: string;
   };
   title?: string;
 };
@@ -223,7 +224,7 @@ describe("approved acquisition page contract", () => {
       "app/[locale]/(static)/for/page.tsx",
       "app/[locale]/(static)/compare/page.tsx",
       "components/marketing/related-pages.tsx",
-      "components/marketing/post-card.tsx",
+      "components/marketing/link-card.tsx",
       "app/[locale]/(static)/blog/blog-post-card.tsx",
     ]) {
       const source = readFileSync(join(REPO_ROOT, route), "utf8");
@@ -248,6 +249,13 @@ describe("approved acquisition page contract", () => {
     expect(schema).not.toContain("heroImage");
   });
 
+  it("reads the title of the page with all features as two sentences in every language", () => {
+    for (const locale of CONTENT_LOCALES) {
+      const { hero } = readPage(contentFile("features-all", locale, "all")).data;
+      expect(`${hero?.title} ${hero?.titleAccent}`, locale).toMatch(/^[^.]+\. \p{Lu}[^.]+\.$/u);
+    }
+  });
+
   it("does not show the source badge on the cloud-only unified inbox", () => {
     for (const locale of CONTENT_LOCALES) {
       const { data } = readPage(
@@ -256,14 +264,11 @@ describe("approved acquisition page contract", () => {
       expect(data.hero?.showOpenSourceBadge, locale).toBe(false);
     }
 
-    const source = readFileSync(
-      join(REPO_ROOT, "components/marketing/page-hero.tsx"),
-      "utf8",
-    );
-    expect(source).toContain("showOpenSourceBadge = true");
-    expect(source).toContain(
-      'showOpenSourceBadge ? <AiBadge className="mk-hero-chip mb-[24px]" /> : null',
-    );
+    const landingHero = readFileSync(join(REPO_ROOT, "components/marketing/landing-hero.tsx"), "utf8");
+    const hero = readFileSync(join(REPO_ROOT, "components/marketing/marketing-hero.tsx"), "utf8");
+    expect(landingHero).toContain("showOpenSourceBadge={hero.showOpenSourceBadge ?? true}");
+    expect(hero).toContain("showOpenSourceBadge = true");
+    expect(hero).toContain('<AiBadge className="mk-hero-chip" />');
   });
 
   it("binds the unified-inbox conversation and contact identities in every locale", () => {

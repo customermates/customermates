@@ -14,7 +14,6 @@ hero:
 
 blogPost:
   author: Benjamin Wagner
-  backToBlog: Zurück zum Blog
   by: von Benjamin Wagner
   date: 2026-11-11
   updated: 2026-11-11
@@ -115,7 +114,7 @@ Das ist der Praxistest für jedes CRM-Setup: Jemand schreibt „Was haben Sie ü
   <Step title="Anfrage notieren und Identität klären">Halten Sie das Eingangsdatum fest: Ab dann läuft die Monatsfrist nach Art. 12 Abs. 3. Klären Sie die Identität im Verhältnis zu den Daten, ohne dafür mehr Daten zu erheben, als nötig.</Step>
   <Step title="Alle Datensätze finden">Drücken Sie Cmd oder Strg und K. Die globale Suche durchsucht alle Listen, die Sie lesen dürfen, und findet einen Kontakt über jede E-Mail-Adresse oder Telefonnummer in seinen Kontaktdaten; suchen Sie auch nach dem Namen und öffnen Sie verknüpfte Organisationen und Deals. Gespräche gehören nicht zu dieser Suche: Der Posteingang, ab Pro mit verbundenem Konto, hat eine eigene Suche.</Step>
   <Step title="Daten zusammenstellen">Filtern Sie jede Liste auf die Person und wählen Sie unter Weitere Aktionen Als Excel exportieren oder Als JSON exportieren. Der Export enthält, was die Liste mit Ihren Filtern zeigt, bis zu 5.000 Datensätze, und nur Felder, die Ihre Rolle lesen darf. Customermates hat keinen Gesamtexport des Kontos; wiederholen Sie den Schritt deshalb für jede Liste, die die Person enthält, und ergänzen Sie, was in Ihren E-Mails, Tabellen und anderen Werkzeugen liegt.</Step>
-  <Step title="Falsches berichtigen">Ändern Sie den Wert direkt im Feld. Das beantwortet einen Berichtigungsantrag nach Art. 16; das Aktivitätsprotokoll hält die Änderung mit dem früheren Wert, der Person, die sie vorgenommen hat, und dem Zeitpunkt fest.</Step>
+  <Step title="Falsches berichtigen">Ändern Sie den Wert direkt im Feld. Das beantwortet einen Berichtigungsantrag nach Art. 16; das Audit-Log hält die Änderung mit dem früheren Wert, der Person, die sie vorgenommen hat, und dem Zeitpunkt fest.</Step>
   <Step title="Löschen und Kopien prüfen">Löschen verschiebt den Datensatz in den Papierkorb und aus Listen, Suche, Widgets und Exporten. Öffnen Sie den Papierkorb und wählen Sie Endgültig löschen, um sofort zu löschen; das entfernt auch die Feldwerte des Datensatzes aus seinem Verlauf. Sonst verschwindet er nach 30 Tagen von selbst. Nachrichten in einem verbundenen Posteingang sind Kopien von Nachrichten in Ihrem E-Mail- oder Messaging-Konto, das Original braucht also dieselbe Entscheidung. Fragen Sie, wie Ihr Anbieter Sicherungen behandelt: Der AVV von Customermates nennt höchstens 90 Tage für die Löschungen, die er abdeckt (Ziffer 11).</Step>
   <Step title="Antworten und festhalten, was Sie getan haben">Antworten Sie innerhalb des Monats und notieren Sie Anfrage, Entscheidung und Datum, damit Sie es später belegen können (Art. 5 Abs. 2). Bei einem Widerspruch gegen Werbung (Art. 21 Abs. 3) legen Sie ein Ja/Nein-Feld wie „Werbewiderspruch“ an und lassen diese Datensätze in jeder Versandliste weg.</Step>
 </Steps>
@@ -149,14 +148,14 @@ Geboten, nach Produktdokumentation und Rechtstexten:
 - der [AVV](/dpa) und die [Liste der Unterauftragsverarbeiter](/subprocessors) für die verwaltete Cloud, mit dem oben beschriebenen Änderungsverfahren;
 - Rollen je Liste, ein Schalter zum Deaktivieren von Mitgliedern und Mandantentrennung nach Unternehmenskonto;
 - globale Suche nach E-Mail-Adresse oder Telefonnummer, Berichtigung im Feld, Excel- und JSON-Export je Liste und ein Papierkorb mit endgültigem Löschen;
-- ein Aktivitätsprotokoll für Änderungen an CRM-Datensätzen und an der Workspace-Konfiguration, lesbar für Rollen mit Zugriff; und
+- ein Audit-Log für Änderungen an CRM-Datensätzen und an der Workspace-Konfiguration, lesbar für Rollen mit Zugriff; und
 - eine Community Edition unter der Sustainable Use License, die Sie [selbst hosten](/features/self-hosted) können.
 
 Nicht geboten, fragen Sie danach also woanders, wenn Sie es brauchen:
 
 - Customermates hat keine Compliance-Zertifizierung und keine vertragliche Zusage, dass alle Daten in einer Region bleiben;
 - es hat keine Berechtigungen auf Feldebene und keinen Export eines ganzen Kontos in einem Schritt;
-- sein Aktivitätsprotokoll erfasst keine Anmeldungen, API-Schlüssel oder Posteingangsinhalte und hat keine Export-Schaltfläche.
+- sein Audit-Log erfasst keine Anmeldungen, API-Schlüssel oder Posteingangsinhalte und hat keine Export-Schaltfläche.
 
 Selbst hosten verschiebt die Verantwortung. Die Community Edition läuft mit Docker und PostgreSQL auf Ihrer Infrastruktur, und der AVV deckt nur den verwalteten Dienst ab: Sie wählen Hosting und Dienstleister und halten Ihre eigenen Verträge nach Art. 28 und Garantien für Übermittlungen. TLS und Verschlüsselung im Ruhezustand richten Sie selbst ein. Selbst hosten nutzt den Starter-Funktionsumfang, ohne Posteingang und ohne Mate, und ist nicht von der Außenwelt abgeschnitten: Bei der ersten Adresseingabe für ein Land lädt die Instanz die öffentliche Postleitzahlen-Datei dieses Landes von GeoNames, es sei denn, Sie setzen `POSTAL_CODE_DATA_URL` auf `off` oder auf einen Mirror. Die [Anleitung zum Selbst-Hosting](/docs/self-hosting) nennt die Einzelheiten, die Seite [Self-Hosted CRM](/features/self-hosted) erklärt die Lizenzgrenze.
 

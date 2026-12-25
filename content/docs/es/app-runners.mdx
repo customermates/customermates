@@ -3,7 +3,7 @@ title: "Runners: agentes con tu propio Claude Code o Codex"
 description: "Un runner ejecuta tus pasos del agente con tu propio Claude Code, Codex o Gemini CLI en tu máquina: arranque, alcance, tiempos límite y revocación."
 ---
 
-Un runner permite que tus pasos del agente se ejecuten con tu propio Claude Code, Codex o Gemini CLI en tu propia máquina. Es un programa pequeño, `customermates-runner`, que pide a tu espacio de trabajo tus tareas del agente, inicia la CLI en la que has iniciado sesión, devuelve lo que hace la CLI como transcripción y comunica el resultado. Tu inicio de sesión de la CLI se queda en tu máquina: Customermates nunca lo recibe. Los runners funcionan en Customermates Cloud y en instancias autoalojadas.
+Un runner permite que tus pasos del agente se ejecuten con tu propio Claude Code, Codex o Gemini CLI en tu propia máquina. Es un programa pequeño, `customermates-runner`, que pide a tu espacio de trabajo tus ejecuciones de agente, llamadas tareas en esta página, inicia la CLI en la que has iniciado sesión, devuelve lo que hace la CLI como transcripción y comunica el resultado. Tu inicio de sesión de la CLI se queda en tu máquina: Customermates nunca lo recibe. Los runners funcionan en Customermates Cloud y en instancias autoalojadas.
 
 Gestionas los runners en **Ajustes**, **Agentes**, en la tarjeta **Runners**. Para añadir y revocar un runner hace falta el mismo acceso de rol que para las [claves de API](/docs/api-keys).
 
@@ -74,7 +74,7 @@ En un espacio de trabajo pueden trabajar varios runners. Las tareas de un miembr
 
 ### ¿Cómo doy más tiempo a un runner? [#time-limit]
 
-Elige **Límite de tiempo por tarea** al añadir el runner, o cámbialo junto a tu runner en la tarjeta **Runners**: desde 10 minutos, el valor predeterminado, hasta 120 minutos. El nuevo límite se aplica a las tareas que el runner confirme a partir de entonces, y la clave de la tarea sigue siendo válida durante ese tiempo. Solo el miembro que añadió un runner puede cambiar su límite. Un runner trabaja en una tarea a la vez, así que una tarea larga retrasa las que van detrás. El límite de 25 llamadas a herramientas por tarea no cambia.
+Elige **Límite de tiempo por ejecución** al añadir el runner, o cámbialo junto a tu runner en la tarjeta **Runners**: desde 10 minutos, el valor predeterminado, hasta 120 minutos. El nuevo límite se aplica a las tareas que el runner confirme a partir de entonces, y la clave de la tarea sigue siendo válida durante ese tiempo. Solo el miembro que añadió un runner puede cambiar su límite. Un runner trabaja en una tarea a la vez, así que una tarea larga retrasa las que van detrás. El límite de 25 llamadas a herramientas por tarea no cambia.
 
 ### ¿Cómo impido que un runner envíe? [#sending-off]
 

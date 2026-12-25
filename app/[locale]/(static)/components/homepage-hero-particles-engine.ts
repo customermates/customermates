@@ -30,7 +30,7 @@ export const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 const PALETTE_TOKENS = ["--mk-particle-teal", "--mk-particle-blue", "--mk-particle-amber", "--mk-particle-clay"];
 const INK_TOKEN = "--mk-particle-ink";
-const HERO_AREA_SELECTOR = "[data-homepage-hero], [data-marketing-hero], [data-page-hero]";
+const HERO_AREA_SELECTOR = "[data-homepage-hero], [data-marketing-hero]";
 const TILE_SELECTOR = "[data-homepage-drift-tile]";
 const TILES_SHOWN_QUERY = "(min-width: 80rem)";
 const MARK_ALPHA = { ink: 0.3, accent: 0.66 };

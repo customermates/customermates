@@ -6,7 +6,7 @@ import { getTranslations } from "next-intl/server";
 import { DocsPageHeader } from "./components/docs-page-header";
 
 import { env } from "@/env";
-import { DocsDemo } from "@/core/fumadocs/docs-demo";
+import { LiveDemo } from "@/components/marketing/product-demo";
 import { docsBodySource } from "@/core/fumadocs/body-sources/docs";
 import { getDocsMDXComponents } from "@/core/fumadocs/mdx-components";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
@@ -47,7 +47,7 @@ export default async function DocsOverviewPage({ params }: StaticLocaleProps) {
         ])}
       />
 
-      <PageContainer className="relative [--toc-anchor-offset:1rem]">
+      <PageContainer className="relative [--toc-anchor-offset:1rem] [--toc-viewport-offset:8.125rem]">
         <DocsPageHeader
           description={page.data.description}
           markdownUrl={markdownUrl}
@@ -55,10 +55,10 @@ export default async function DocsOverviewPage({ params }: StaticLocaleProps) {
           title={headline}
         />
 
-        {page.data.demo && <DocsDemo src={page.data.demo.src} title={page.data.demo.title} />}
+        {page.data.demo && <LiveDemo {...page.data.demo} />}
 
         <Toc items={page.data.toc}>
-          <div className="min-w-0 overflow-x-clip [--table-sticky-top:-1rem] md:[--table-sticky-top:-1.5rem] prose prose-sm prose-neutral dark:prose-invert max-w-none [&_.fd-codeblock]:mx-0 [&_.fd-codeblock]:w-full [&_pre]:mx-0 [&_pre]:w-full">
+          <div className="-mx-1 min-w-0 overflow-x-clip px-1 print:overflow-visible [--table-sticky-top:-1rem] md:[--table-sticky-top:-1.5rem] prose prose-sm prose-neutral dark:prose-invert max-w-none [&_.fd-codeblock]:mx-0 [&_.fd-codeblock]:w-full [&_pre]:mx-0 [&_pre]:w-full">
             <MDX components={components} />
           </div>
         </Toc>

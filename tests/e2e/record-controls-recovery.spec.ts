@@ -308,7 +308,7 @@ test("paginates and retries record and widget history, restores a personal timel
   await drawerHistory.locator("#global-data-views-menu").click();
   await page.getByRole("menuitem", { name: english.DataView.views.delete, exact: true }).click();
   await expect(page.getByRole("alertdialog")).toContainText(
-    'Are you sure you want to delete "Drawer history copy"? It moves to Trash, where you can restore it for 30 days.',
+    "Are you sure you want to delete “Drawer history copy”? It moves to Trash, where you can restore it for 30 days.",
   );
   await page.getByRole("alertdialog").locator("#confirm-delete").click();
   await expect(page.getByRole("alertdialog")).toHaveCount(0);
@@ -637,14 +637,14 @@ test("uses Average, Minimum and Maximum at record grain, groups through relation
       exact: true,
     }),
   ).not.toBeChecked();
-  await expect(dialog.getByRole("button", { name: "Colors", exact: true })).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Colours", exact: true })).toBeVisible();
   await dialog
     .getByRole("switch", {
       name: english.Common.inputs.displayOptions.useGroupColors,
       exact: true,
     })
     .check();
-  await expect(dialog.getByRole("button", { name: "Colors", exact: true })).toHaveCount(0);
+  await expect(dialog.getByRole("button", { name: "Colours", exact: true })).toHaveCount(0);
   await expectChartPreview(page, "€10.00", { New: "€5.00", Won: "€12.50" });
   const fills = async () => [
     ...new Set(

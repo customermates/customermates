@@ -47,7 +47,7 @@ test("copies contact details, opens links and edits them from empty cell space",
   await recordDrawer.getByRole("textbox", { name: "Name", exact: false }).fill(`Contact ${suffix}`);
   const addContact = recordDrawer.getByRole("combobox", { name: "Add phone, email or profile", exact: true });
   await addContact.fill(email);
-  await expect(page.getByRole("option", { name: `Add "${email}" as Email`, exact: true })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("option", { name: `Add “${email}” as Email`, exact: true })).toHaveAttribute("aria-selected", "true");
   await addContact.press("Enter");
   await expect(recordDrawer.getByRole("button", { name: email, exact: true })).toBeVisible();
   await recordDrawer.getByRole("textbox", { name: siteLabel, exact: true }).fill(site);

@@ -1,5 +1,10 @@
 import { SYNTHETIC_SEED_USER } from "../../core/config/synthetic-seed-user";
-import { SOLUTION_CATALOG, SOLUTION_DATA_LOCALES } from "../../core/solutions/solution-catalog";
+import {
+  SOLUTION_CATALOG,
+  SOLUTION_DATA_LOCALES,
+  demoDefaultWorkspaceSlug,
+} from "../../core/solutions/solution-catalog";
+import { APP_LOCALES } from "../../i18n/locale-registry";
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { companyPath, companyUrlPattern } from "./app-paths";
 import { collectPageErrors, expect, test } from "./fixtures";
@@ -72,4 +77,47 @@ test("the demo switches between the seeded workspaces but cannot create, rename 
     await database.query('UPDATE "AuthUser" SET "companyId"=$2 WHERE id=$1', [authUserId, lastUsed]);
   }
   expect(errors).toEqual([]);
+});
+
+test("the button to a workspace of one's own keeps its label inside in every language", async ({ page }) => {
+  test.slow();
+  const button = page.locator("[data-demo-signup]");
+  // How many pixels the label or the arrow stick out of the button.
+  const outside = () =>
+    button.evaluate((node) => {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const [content, box] = [range.getBoundingClientRect(), node.getBoundingClientRect()];
+      return Math.ceil(
+        Math.max(
+          0,
+          box.left - content.left,
+          content.right - box.right,
+          box.top - content.top,
+          content.bottom - box.bottom,
+        ),
+      );
+    });
+
+  const found: Record<string, number> = {};
+  for (const locale of APP_LOCALES) {
+    await page.goto(`/${locale}/w/${demoDefaultWorkspaceSlug(locale)}/automations`);
+    await expect(button).toBeVisible();
+    found[locale] = await outside();
+  }
+  expect(found).toEqual(Object.fromEntries(APP_LOCALES.map((locale) => [locale, 0])));
+
+  // The menu folded to its icons leaves room for the arrow only; the label stays the name of the button.
+  await page.goto(`/en/w/${demoDefaultWorkspaceSlug("en")}/automations`);
+  await expect(button).toBeVisible();
+  await clickHydrated(page.locator('[data-sidebar="trigger"]').first());
+  await expect
+    .poll(async () => {
+      const [box, arrow] = [await button.boundingBox(), await button.locator("svg").boundingBox()];
+      if (!box || !arrow) return "not there";
+      const aside = Math.abs(arrow.x + arrow.width / 2 - box.x - box.width / 2);
+      return `${box.width < 48 ? "narrow" : "wide"}, ${Math.round(box.height)} px high, arrow ${aside <= 1 ? "in the middle" : "aside"}`;
+    })
+    .toBe("narrow, 32 px high, arrow in the middle");
+  await expect(button).toHaveAccessibleName(englishMessages.DemoSignup.cta);
 });

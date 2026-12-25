@@ -5,7 +5,6 @@ import { acquisitionPageSchema, relatedHrefsSchema } from "./common";
 
 export const blogPostSchema = z.object({
   author: z.string(),
-  backToBlog: z.string(),
   by: z.string(),
   date: z.date().or(z.iso.date()),
   tags: z.array(z.string()),

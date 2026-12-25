@@ -17,7 +17,7 @@ There is one URL for your whole account:
 <BASE_URL>/api/v1/mcp
 ```
 
-`<BASE_URL>` is the address you open Customermates at, in the cloud or on your own instance. You do not have to put it together: Customermates shows it with a copy button under [API keys & connectors](app:settings/api-keys) when you click [New API key](app:settings/api-keys?focus=generate) and choose **Claude** and then **Claude account** (or **ChatGPT & Codex** and then **ChatGPT App**), and in the onboarding step **Connect the AI you already use**.
+`<BASE_URL>` is the address you open Customermates at, in the cloud or on your own instance. You do not have to put it together: Customermates shows it with a copy button under [Connections](app:settings/api-keys) when you click [New API key](app:settings/api-keys?focus=generate) and choose **Claude** and then **Claude account** (or **ChatGPT & Codex** and then **ChatGPT App**), and in the onboarding step **Connect the AI you already use**.
 
 One connector covers every workspace you belong to. You approve it once for your account, and your AI names the workspace on each call, or asks you which one you mean when you have several. A workspace you join or create later works without reconnecting. Connectors you added earlier with a workspace's own address keep working and stay locked to that workspace. So do connections you approved before account-wide connections existed: they stay locked to the workspace you chose then. To let such a connection choose among all your workspaces, remove the connector and connect again.
 
@@ -44,7 +44,7 @@ Back in Claude, Customermates appears with its tools listed.
 
 Add it once and it syncs to Claude on web, desktop, and mobile. The connection is tied to your Claude account, not one device, and refreshes in the background.
 
-One click instead: in Customermates, open [API keys & connectors](app:settings/api-keys), click [New API key](app:settings/api-keys?focus=generate), choose **Claude** under **Quick connections**, then **Claude account**, and click **Add to Claude**. It opens Claude's add-connector dialog pre-filled with the URL and the connector name **Customermates** (Claude web and Teams only). The onboarding step **Connect the AI you already use** offers the same button. **New API key** needs **Create** on **API & Webhooks**; without it, paste the URL as above.
+One click instead: in Customermates, open [Connections](app:settings/api-keys), click [New API key](app:settings/api-keys?focus=generate), choose **Claude** under **Quick connections**, then **Claude account**, and click **Add to Claude**. It opens Claude's add-connector dialog pre-filled with the URL and the connector name **Customermates** (Claude web and Teams only). The onboarding step **Connect the AI you already use** offers the same button. **New API key** needs **Create** on **API & Webhooks**; without it, paste the URL as above.
 
 ## How do I connect ChatGPT? [#chatgpt]
 
@@ -64,7 +64,7 @@ Yes. Add the connector the same way, but authenticate with a header:
 
 <Steps>
 <Step title="Create a key">
-In Customermates, open [API keys & connectors](app:settings/api-keys), click **New API key** and choose **Standard API key**. Copy the 64-character string immediately. It is shown once. Creating a key needs **Create** on the **API & Webhooks** row of your role, and the page itself needs **Read access** **All** on that row; the built-in **Admin** role has both. See [API keys](/docs/api-keys).
+In Customermates, open [Connections](app:settings/api-keys), click **New API key** and choose **Standard API key**. Copy the 64-character string immediately. It is shown once. Creating a key needs **Create** on the **API & Webhooks** row of your role, and the page itself needs **Read access** **All** on that row; the built-in **Admin** role has both. See [API keys](/docs/api-keys).
 </Step>
 <Step title="Authenticate with a header">
 In the connector form set **Authentication: Header**, **Header name: `x-api-key`**, **Header value:** your key.
@@ -101,7 +101,7 @@ The connector accepts any client, so the consent screen is the gate. Approve onl
 - It refreshes in the background. Use it within any 30-day window and you never re-authorize; go idle longer and you approve once more.
 - Every call runs as the Customermates user who approved, with that user's role in the workspace the call names. API keys work the same way: they inherit the owning user's permissions in the workspace they were created in, and there is no per-key scoping.
 - The workspace is chosen per call, not once. Every tool takes an optional `workspace` argument, the workspace's slug or id. With exactly one workspace the connection can use, a call without it uses that one. With several, a call without it is refused with a list of your workspaces and the request to pass `workspace`, so nothing lands in the wrong workspace by default. See [how an agent chooses the workspace](/docs/mcp#choosing-the-workspace) and [Workspaces](/docs/app-workspaces#which-workspace-do-api-keys-and-connections-use).
-- If that user is set to **Inactive** in a workspace, every call that names it and reads or changes workspace data fails with "Your user account is inactive. Contact a workspace administrator." until a member with **Edit** on **Users & Roles** sets them back to **Active**.
+- If that user is set to **Inactive** in a workspace, every call that names it and reads or changes workspace data fails with "Your account is inactive in this workspace. Ask an admin to reactivate it." until a member with **Edit** on **Members & Roles** sets them back to **Active**.
 
 ## What should I try first? [#try-your-first-prompt]
 
@@ -134,8 +134,8 @@ Leave every tool that is not read-only on *Ask*. The full list is in the [MCP to
 | The AI says it needs a `workspace` | You belong to several workspaces and the call named none | Name the workspace in your message, or ask the AI to call `list_workspaces` and pick one |
 | A workspace is refused as not usable | Your request to join is waiting, your access is deactivated, your role has no **Read access** **All** on **API & Webhooks**, the workspace has no active subscription, or updated terms are waiting | Fix the reason `list_workspaces` shows, for example ask an admin to approve you or to grant the permission; no reconnect is needed |
 | An API key is refused for another `workspace` | An API key stays bound to the workspace it was created in | Create a key in the workspace you want to work in; one key never reaches two workspaces |
-| The connector lists no tools and the server answers HTTP `401` (ChatGPT with a header) | The `x-api-key` value is wrong, truncated, expired or deleted | Create a new key under [API keys & connectors](app:settings/api-keys) and paste the full 64 characters |
-| Every call that reads or changes workspace data says "Your user account is inactive. Contact a workspace administrator." | Your Customermates user was set to **Inactive** | A member with **Edit** on **Users & Roles** sets you back to **Active** under [Members](app:settings/members) |
+| The connector lists no tools and the server answers HTTP `401` (ChatGPT with a header) | The `x-api-key` value is wrong, truncated, expired or deleted | Create a new key under [Connections](app:settings/api-keys) and paste the full 64 characters |
+| Every call that reads or changes workspace data says "Your account is inactive in this workspace. Ask an admin to reactivate it." | Your Customermates user was set to **Inactive** | A member with **Edit** on **Members & Roles** sets you back to **Active** under [Members](app:settings/members) |
 | No "Add custom connector" option | Plan or workspace policy | Claude Free allows one custom connector, so remove another one first. For ChatGPT, OpenAI names Business, Enterprise and Edu. See [the CLI method](/docs/connect-cli) |
 | Approved but nothing connects | You approved from a different account | Sign into the right Customermates account, then retry |
 | "Tool not found" | Stale connector cache | Remove and re-add the connector |
@@ -159,10 +159,10 @@ For ChatGPT, OpenAI names Business, Enterprise and Edu for custom MCP servers (C
 
 **Grok Bot:** under **Connect apps**, choose **Add a custom connector**, enter the name Customermates, pick the type **Remote HTTPS** and paste the URL as the **Server URL**. Add the HTTP header `x-api-key` with a standard API key ([API keys](/docs/api-keys)), then choose **Add plugin**. Grok Bot can also work in Customermates through its browser if you prefer that.
 
-In Customermates, [API keys & connectors](app:settings/api-keys) → **New API key** → **Grok** shows the URL with a copy button. Sources: the official [Grok connector guide](https://docs.grok.com/grok/connectors) and [Grok Bot app guide](https://docs.grok.com/grok-bot/computer-and-apps), checked on 24 November 2026.
+In Customermates, [Connections](app:settings/api-keys) → **New API key** → **Grok** shows the URL with a copy button. Sources: the official [Grok connector guide](https://docs.grok.com/grok/connectors) and [Grok Bot app guide](https://docs.grok.com/grok-bot/computer-and-apps), checked on 24 November 2026.
 
 ## Langdock [#langdock]
 
 In Langdock, add an MCP integration and paste the URL ([which URL](#the-url)). As the authentication method choose **OAuth 2.0 (Dynamic Client Registration)**, save and connect. A Customermates window opens: sign in and click **Approve**. Langdock lists the Customermates tools, and you select the ones it may use.
 
-Langdock blocks private and internal network addresses by default, so a self-hosted instance needs a public HTTPS address. In Customermates, [API keys & connectors](app:settings/api-keys) → **New API key** → **Langdock** shows the URL with a copy button. Source: the official [Langdock MCP guide](https://docs.langdock.com/en/using-langdock/guides/integrations/mcp/mcp), checked on 24 November 2026.
+Langdock blocks private and internal network addresses by default, so a self-hosted instance needs a public HTTPS address. In Customermates, [Connections](app:settings/api-keys) → **New API key** → **Langdock** shows the URL with a copy button. Source: the official [Langdock MCP guide](https://docs.langdock.com/en/using-langdock/guides/integrations/mcp/mcp), checked on 24 November 2026.

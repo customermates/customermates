@@ -5680,7 +5680,7 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
     expect(await f.run(() => f.repo.getState())).toMatchObject({ revision: 1 });
   });
 
-  it("role management requires the specific Users & Roles action for create, edit and delete", async () => {
+  it("role management requires the specific Members & Roles action for create, edit and delete", async () => {
     const f = await fixture();
     const target = await f.run(() => getUpsertRoleInteractor().invoke(roleInput({ name: "Target" })));
     if (!target.ok) throw target.error;

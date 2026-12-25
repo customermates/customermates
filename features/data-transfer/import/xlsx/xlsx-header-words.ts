@@ -271,6 +271,8 @@ export const ASSIGNED_WORDS = [
   "verantwortlich",
   "asignado",
   "assigne",
+  "assignea",
+  "attribuea",
   "assegnato",
 ];
 
@@ -278,6 +280,7 @@ export const RECORD_ID_WORDS = [
   "recordid",
   "datensatzid",
   "iddelregistro",
+  "iddelenregistrement",
   "iddelafiche",
   "idrecord",
   "idrekordu",

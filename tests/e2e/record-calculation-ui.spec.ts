@@ -173,8 +173,6 @@ test("configures lookup, rollup, snapshot and manual values, then builds a weigh
       await page.keyboard.press("Enter");
       const line = recordItem(page, name);
       await expect(line).toBeVisible();
-      // A nested create reloads the parent; until that reload lands it is read-only (no Add row) and a row click is lost.
-      await expect(dialog.getByRole("button", { name: "Add Line item", exact: true })).toBeVisible();
       await openRecordDetails(page, name);
       await expect(page.getByRole("dialog", { includeHidden: true })).toHaveCount(2);
       const child = dialog.last();
@@ -251,7 +249,7 @@ test("configures lookup, rollup, snapshot and manual values, then builds a weigh
     await expect(dialog).not.toBeVisible();
   });
 
-  await test.step("switch Deal Value to manual, retain its result, and continue weighting the entered amount", async () => {
+  await test.step("switch Deal value to manual, retain its result, and continue weighting the entered amount", async () => {
     await followConfigureLink(page);
     await openConfigureRow(page, "Fields", "Value");
     await chooseValueSource(page, "Entered manually");

@@ -119,7 +119,7 @@ function divergentGermanLabels(english: Messages, german: Messages, otherTransla
 const GERMAN_TERM_EXEMPTIONS: Allowlist = {
   Cancelled: "an aborted Mate action, a cancelled meeting and a terminated subscription",
   Contact: "the Contact list and the Contacted stage of a contact",
-  Layout: "the table layout and an email signature template",
+  Event: "a calendar event and something that happened",
   Number: "the Number field type and the single-number widget display",
 };
 
@@ -153,6 +153,14 @@ const RETIRED_TERMS: Readonly<Record<string, RegExp>> = {
   "activity-connection": /\bactivity connections?\b|\bAktivitätsverbindung\w*/i,
   "archive-configuration":
     /\barchiv(?:e|es|ing) (?:a |the |this )?(?:list|field|relationship)s?\b|\barchived (?:fields|relationships)\b|\b(?:Liste|Feld|Beziehung)\w* archiv\w*/i,
+  "connections-page":
+    /\bChannels & calendars\b|\bAPI keys & connectors\b|\bKanäle & Kalender\b|\bAPI-Schlüssel & Konnektoren\b/i,
+  admin:
+    /\bworkspace administrators?\b|\bWorkspace-Administrat\w*|\bAdministratorin\w*|\bUnternehmensadmins?\b|\bPerson(?:en)? mit Admin-Rechten\b/i,
+  approve: /genehmig/i,
+  conversation:
+    /\bKonversation|\b(?:Private|Shared|Resync|Select a) thread\b|\bthread settings\b|\bShared? to CRM\b|\bim CRM (?:ge)?teil/i,
+  "ai-credits": /\b(?:Assistant|Mate)[ -]credits?\b|\b(?:KI|Assistenten)-Guthaben\b/i,
 };
 
 type TextUnit = { file: string; text: string };
@@ -191,12 +199,29 @@ describe("rules 30, 33, 43, 50 and 51: retired UI names leave messages and docs"
         file: "b",
         text: "Öffne Mein Unternehmen und klicke auf Änderungen speichern.",
       },
+      { file: "c", text: "Connect it under Channels & calendars." },
+      { file: "d", text: "Verbinde es unter API-Schlüssel & Konnektoren." },
+      { file: "e", text: "Ask a workspace administrator." },
+      { file: "f", text: "Eine Person mit Admin-Rechten muss die Anfrage genehmigen." },
+      { file: "g", text: "Open Thread settings and choose Shared to CRM." },
+      { file: "h", text: "Diese Konversation ist privat." },
+      { file: "i", text: "Your Assistant credits ran out." },
+      { file: "j", text: "Mate verbraucht dein KI-Guthaben." },
     ];
     expect(retiredTermViolations(units)).toEqual([
       "a#archive-configuration",
       "a#my-profile",
       "b#my-company",
       "b#save-changes",
+      "c#connections-page",
+      "d#connections-page",
+      "e#admin",
+      "f#admin",
+      "f#approve",
+      "g#conversation",
+      "h#conversation",
+      "i#ai-credits",
+      "j#ai-credits",
     ]);
   });
 });

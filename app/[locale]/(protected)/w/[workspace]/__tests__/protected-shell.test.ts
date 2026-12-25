@@ -3,6 +3,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
+  appMode: "cloud" as "cloud" | "demo",
   pathname: "/legal-update",
   protectedEnhancementsAllowed: false,
   agentChatEnabled: false,
@@ -17,6 +18,7 @@ vi.mock("next/navigation", () => ({ usePathname: () => state.pathname }));
 vi.mock("@/core/stores/root-store.provider", () => ({
   useRootStore: () => ({
     agentChatEnabled: state.agentChatEnabled,
+    appMode: state.appMode,
     closeAllModals: state.closeAllModals,
     recordWorkspaceStore: { routeReady: () => true },
     get globalSearchModalStore() {
@@ -82,6 +84,9 @@ vi.mock("@/components/shared/unexpected-error-toaster", () => ({
 vi.mock("@/components/shared/translation-sync", () => ({
   TranslationSync: () => "translation-sync",
 }));
+vi.mock("@/components/shared/demo-ready-signal", () => ({
+  DemoReadySignal: () => "demo-ready-signal",
+}));
 vi.mock("@/app/components/keyboard-shortcuts/global-keyboard-shortcuts", () => ({
   GlobalKeyboardShortcuts: () => "global-keyboard-shortcuts",
 }));
@@ -113,6 +118,7 @@ let container: HTMLDivElement;
 let root: Root;
 
 beforeEach(() => {
+  state.appMode = "cloud";
   state.pathname = "/legal-update";
   state.protectedEnhancementsAllowed = false;
   state.agentChatEnabled = false;
@@ -208,6 +214,15 @@ describe("ProtectedLayout account-state boundary", () => {
     expect(container.textContent).not.toContain("import-wizard");
     expect(container.textContent).not.toContain("agent-chat");
     expect(state.getAgentChatStore).not.toHaveBeenCalled();
+  });
+
+  it("says when the page is ready in the demo only, which the public pages embed", async () => {
+    await renderLayout();
+    expect(container.textContent).not.toContain("demo-ready-signal");
+
+    state.appMode = "demo";
+    await renderLayout();
+    expect(container.textContent).toContain("demo-ready-signal");
   });
 
   it("mounts the assistant when its process gate is on", async () => {

@@ -18,6 +18,7 @@ import {
   findSolution,
 } from "@/core/solutions/solution-catalog";
 import { presetId } from "@/features/records/crm-preset";
+import { CONTENT_LOCALES } from "@/i18n/locale-registry";
 import { SEED_IDS } from "@/prisma/seeds/context";
 import { REPO_ROOT, walkFiles } from "./walk";
 
@@ -188,9 +189,21 @@ describe("seeded public product demo", () => {
     expect(componentRegistry).toMatch(/\n\s*ProductDemo,\n/u);
   });
 
-  it("keeps disclosure, accessibility, bounded preloading and sandboxing in the shared component", () => {
+  it("opens every embedded demo on the dashboard, the view that its still picture shows", () => {
+    expect(INLINE_PAGE_DEMOS.map(({ path }) => path)).toStrictEqual(INLINE_PAGE_DEMOS.map(() => "/dashboard"));
+
+    const docs = walkFiles(join(REPO_ROOT, "content/docs"), (path) => path.endsWith(".mdx")).flatMap((path) => {
+      const src = /^demo:\n {2}src: (?<src>\S+)$/mu.exec(readFileSync(path, "utf8"))?.groups?.src;
+      return src ? [{ file: relative(REPO_ROOT, path), src }] : [];
+    });
+    expect(docs).toHaveLength(CONTENT_LOCALES.length);
+    for (const { file, src } of docs) expect(src, file).toBe(buildProductDemoUrl(file.split("/")[2]!, "/dashboard"));
+  });
+
+  it("keeps disclosure, accessibility and sandboxing in the shared component", () => {
     const demo = read("components/marketing/product-demo.tsx");
     const frame = read("components/marketing/browser-frame.tsx");
+    const liveFrame = read("components/marketing/live-demo-frame.tsx");
     const proxy = read("proxy.ts");
     const navigationSwitch = read("app/components/navigation/navigation-switch.tsx");
 
@@ -207,26 +220,17 @@ describe("seeded public product demo", () => {
     expect(demo).toContain('presentation = "article"');
     expect(demo).toContain("data-product-demo-presentation={presentation}");
     expect(demo).toContain('presentation === "article" && "border-y border-border py-5"');
-    expect(demo).toContain("fallbackMessage={copy.fallback}");
     expect(demo).toContain("title={copy.titles[path]}");
     expect(demo).not.toContain("size={");
 
     expect(frame).toContain("<ProductWindow");
     expect(frame).toContain("DESKTOP_VIEWPORT = { height: 900, width: 1440 }");
-    expect(frame).toContain("BROWSER_FRAME_REVEAL_DELAY_MS = 500");
+    expect(frame).toContain("<LiveDemoFrame");
     expect(frame).not.toContain("BrowserFrame.live");
     expect(frame).toContain("IntersectionObserver");
-    expect(frame).toContain("loadAhead?: boolean");
-    expect(frame).toContain('const LOAD_AHEAD_MARGIN = "400px 0px"');
-    expect(frame).toContain("loadAhead ? { rootMargin: LOAD_AHEAD_MARGIN } : undefined");
-    expect(frame).toContain("prefetchDNS(origin)");
-    expect(frame).toContain("preconnect(origin)");
-    expect(frame).toContain('loading={loadAhead ? "eager" : "lazy"}');
-    expect(frame).toContain('sandbox="allow-scripts allow-same-origin allow-popups allow-forms"');
-    expect(frame).toContain('referrerPolicy="strict-origin-when-cross-origin"');
-    expect(frame).toContain("12_000");
-    expect(frame).toContain("motion-reduce:animate-none");
     expect(frame).toContain('target="_blank"');
+    expect(liveFrame).toContain('sandbox="allow-scripts allow-same-origin allow-popups allow-forms"');
+    expect(liveFrame).toContain('referrerPolicy="strict-origin-when-cross-origin"');
     expect(proxy).toContain(
       'if (env.APP_MODE !== "demo" && isAuthenticated && preferredLocale && preferredLocale !== currentLocale)',
     );

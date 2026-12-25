@@ -313,7 +313,7 @@ test("keeps appearance changes temporary with the shared bottom save bar and the
     await expect(target.locator('#global-data-views [data-focus-target^="view:"]:not(#global-data-views-all)[aria-current="page"]')).toHaveCount(0);
     await expect(target.locator("#global-data-views-all[data-view-modified]")).toHaveCount(0);
   };
-  const groupBy = page.getByRole("combobox", { name: "Group By", exact: true });
+  const groupBy = page.getByRole("combobox", { name: "Group by", exact: true });
   const appearanceSave = page.locator("#records-display-options-view-save");
   const appearanceCancel = page.locator("#records-display-options-view-cancel");
   const appearanceBar = page.locator('[role="dialog"] [data-slot="unsaved-changes-bar"]');
@@ -399,7 +399,7 @@ test("keeps appearance changes temporary with the shared bottom save bar and the
   await otherSession.goto(companyPath(companyId, `/records/${typeId}`));
   await withoutView(otherSession);
   await chooseTopBarAction(otherSession, "Appearance");
-  await expect(otherSession.getByRole("combobox", { name: "Group By", exact: true })).toContainText("Stage");
+  await expect(otherSession.getByRole("combobox", { name: "Group by", exact: true })).toContainText("Stage");
   await otherSession.close();
   expect(errors).toEqual([]);
 });

@@ -57,7 +57,7 @@ Kolejne wywołania dla tego konta są odrzucane, dopóki okno się nie odśwież
 
 Inne akcje formułują to inaczej:
 
-- **Zsynchronizuj wątek ponownie**, wczytywanie starszych wiadomości na górze rozmowy i pliki multimedialne w wiadomości: „Ten kanał osiągnął limit zapytań. Możesz spróbować ponownie za 2 minuty.” z linkiem **Dowiedz się więcej**.
+- **Zsynchronizuj rozmowę ponownie**, wczytywanie starszych wiadomości na górze rozmowy i pliki multimedialne w wiadomości: „Ten kanał osiągnął limit zapytań. Możesz spróbować ponownie za 2 minuty.” z linkiem **Dowiedz się więcej**.
 - **Odśwież** w [Skrzynce odbiorczej](app:inbox): „Niektóre kanały osiągnęły limit zapytań. Spróbuj ponownie za kilka minut.”
 - Przenoszenie e-maila do innego folderu: „Przenoszenie do `{folder}` zatrzymano, ponieważ dostawca ogranicza liczbę zapytań.” wraz z czasem oczekiwania dla pozostałych.
 
@@ -65,4 +65,4 @@ Czas oczekiwania pochodzi z wartości `Retry-After` w odpowiedzi o przekroczeniu
 
 ## Czy import historii wznawia się sam? [#does-the-history-import-resume-by-itself]
 
-Tak. Import pełnej historii wiadomości może wymagać mniej więcej jednego żądania na rozmowę. Jeśli limit zostanie osiągnięty w trakcie importu, importer działający w tle **robi przerwę i wznawia pracę automatycznie**, gdy okno się zwolni; oczekiwanie dłuższe niż dziesięć minut odkłada import do późniejszego przebiegu. Przy uprawnieniu **Edycja** do **Wiadomości w skrzynce odbiorczej** przewinięcie na początek rozmowy lub kliknięcie **Zsynchronizuj wątek ponownie** pobiera starsze wiadomości od dostawcy, a obie czynności wliczają się do tych samych limitów. Nowa aktywność dociera w czasie rzeczywistym przez webhooki.
+Tak. Import pełnej historii wiadomości może wymagać mniej więcej jednego żądania na rozmowę. Jeśli limit zostanie osiągnięty w trakcie importu, importer działający w tle **robi przerwę i wznawia pracę automatycznie**, gdy okno się zwolni; oczekiwanie dłuższe niż dziesięć minut odkłada import do późniejszego przebiegu. Przy uprawnieniu **Edycja** do **Wiadomości w skrzynce odbiorczej** przewinięcie na początek rozmowy lub kliknięcie **Zsynchronizuj rozmowę ponownie** pobiera starsze wiadomości od dostawcy, a obie czynności wliczają się do tych samych limitów. Nowa aktywność dociera w czasie rzeczywistym przez webhooki.

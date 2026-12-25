@@ -178,7 +178,7 @@ function BenchmarkThemePair({ brief, placement }: { brief: GoldenVisualBrief; pl
     <div className="grid gap-x-4 gap-y-6 md:grid-cols-2">
       {(["light", "dark"] as const).map((theme) => (
         <figure key={theme} className="m-0 min-w-0">
-          <figcaption className="text-meta mb-3 capitalize">{theme}</figcaption>
+          <figcaption className="mk-caption mb-3 capitalize">{theme}</figcaption>
 
           <GoldenStoryVisual brief={brief} placement={placement} theme={theme} />
         </figure>
@@ -213,17 +213,14 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
         id="families"
         title="Three honest outcomes"
       >
-        <div className="marketing-grid mt-12 gap-y-4">
+        <div className="grid gap-4 md:grid-cols-3">
           {FAMILY_COPY.map((family, index) => (
-            <article
-              key={family.kind}
-              className="col-span-12 rounded-card border border-border bg-card p-6 md:col-span-4"
-            >
+            <article key={family.kind} className="mk-card p-6">
               <p className="font-mono text-sm text-muted-foreground">{String(index + 1).padStart(2, "0")}</p>
 
-              <h3 className="mt-4 text-lg font-medium">{family.kind}</h3>
+              <h3 className="mk-title mt-4">{family.kind}</h3>
 
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{family.summary}</p>
+              <p className="mk-body mt-2">{family.summary}</p>
             </article>
           ))}
         </div>
@@ -234,7 +231,7 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
         id="machine-contract"
         title="A brief an agent can trust"
       >
-        <div className="mt-12 overflow-hidden rounded-card border border-border bg-card">
+        <div className="mk-card overflow-hidden">
           <ul className="divide-y divide-border">
             {CONTRACT_ROWS.map(([label, description]) => (
               <li key={label} className="grid gap-2 px-5 py-4 md:grid-cols-[10rem_1fr] md:items-baseline">
@@ -250,7 +247,7 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
           <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-8">
             <h3 className="text-lg font-medium">Native visual vocabulary</h3>
 
-            <p className="text-meta">Owned identity marks + synthetic local fixtures · never customer evidence</p>
+            <p className="mk-caption">Owned identity marks + synthetic local fixtures · never customer evidence</p>
           </div>
 
           <div className="mt-5 grid gap-4 lg:grid-cols-[1.25fr_0.75fr]">
@@ -280,7 +277,7 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
             <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-8">
               <h3 className="text-lg font-medium">Named AI providers</h3>
 
-              <p className="text-meta">
+              <p className="mk-caption">
                 Chosen explicitly from the approved catalogue · source wording need not dictate it
               </p>
             </div>
@@ -301,7 +298,7 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
             <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-8">
               <h3 className="text-lg font-medium">Automation providers</h3>
 
-              <p className="text-meta">A separate automation cue, never an AI-agent identity</p>
+              <p className="mk-caption">A separate automation cue, never an AI-agent identity</p>
             </div>
 
             <div className="mt-4 flex flex-wrap gap-3">
@@ -320,7 +317,7 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
             <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-8">
               <h3 className="text-lg font-medium">Responsive detail budget</h3>
 
-              <p className="text-meta">One support node still earns one readable fact at most</p>
+              <p className="mk-caption">One support node still earns one readable fact at most</p>
             </div>
 
             <div className="mt-4 grid gap-3 md:grid-cols-3">
@@ -329,7 +326,7 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
                   <div className="flex items-baseline justify-between gap-3">
                     <code className="font-mono text-sm text-muted-foreground">{entry.placement}</code>
 
-                    <span className="text-meta">{entry.budget}</span>
+                    <span className="mk-caption">{entry.budget}</span>
                   </div>
 
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{entry.rule}</p>
@@ -338,10 +335,10 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
             </div>
           </div>
 
-          <div className="mt-6 rounded-card border border-border bg-card p-5">
+          <div className="mk-card mt-6 p-5">
             <code className="font-mono text-sm">yarn marketing:visual-catalog</code>
 
-            <p className="text-meta mt-3">
+            <p className="mk-caption mt-3">
               Lists the approved AI and channel providers, role-safe synthetic people, seeded conversations and
               pairings, registered provider sets, deal boards, records and statuses from the committed demo catalogue.
               It never queries a runtime database.
@@ -355,7 +352,7 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
         id="connection-geometry"
         title="Connections meet cleanly"
       >
-        <div className="marketing-grid mt-12 items-center gap-y-8">
+        <div className="grid grid-cols-12 items-center gap-x-2 gap-y-8 sm:gap-x-4 lg:gap-x-6">
           <div className="col-span-12 lg:col-span-7">
             <VisualArtboard aria-label="Three sources merge into one focal record" className="aspect-[8/5]">
               <svg aria-hidden className="absolute inset-0 size-full" preserveAspectRatio="none" viewBox="0 0 800 500">
@@ -378,8 +375,8 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
                 </div>
               ))}
 
-              <div className="absolute top-[34%] left-[59.25%] w-[31%] rounded-card border border-border-strong bg-card p-5">
-                <p className="text-meta">Focal record</p>
+              <div className="absolute top-[34%] left-[59.25%] w-[31%] rounded-(--mk-radius-lg) border border-border-strong bg-card p-5">
+                <p className="mk-caption">Focal record</p>
 
                 <p className="mt-3 font-medium">One connected result</p>
               </div>
@@ -412,7 +409,7 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
         id="goldens"
         title="Three calibrated goldens"
       >
-        <div className="mt-14 space-y-20">
+        <div className="space-y-20">
           {GOLDEN_ORDER.map((pathway) => {
             const brief = getGoldenVisualBrief(pathway, locale);
 
@@ -425,7 +422,7 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
                     <h3 className="mt-2 text-xl font-medium">{brief.takeaway}</h3>
                   </div>
 
-                  <p className="text-meta">Registered golden benchmark</p>
+                  <p className="mk-caption">Registered golden benchmark</p>
                 </div>
 
                 <ResponsiveGoldenBenchmark brief={brief} />
@@ -440,30 +437,30 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
         id="responsive-benchmark"
         title="One benchmark, three responsive placements"
       >
-        <div className="mt-14 grid items-end gap-4 lg:grid-cols-12">
+        <div className="grid items-end gap-4 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="text-meta mb-3">wide</p>
+            <p className="mk-caption mb-3">wide</p>
 
             <GoldenStoryVisual brief={getGoldenVisualBrief("converge", locale)} placement="wide" theme="dark" />
           </div>
 
           <div className="lg:col-span-3">
-            <p className="text-meta mb-3">split</p>
+            <p className="mk-caption mb-3">split</p>
 
             <GoldenStoryVisual brief={getGoldenVisualBrief("converge", locale)} placement="split" theme="dark" />
           </div>
 
           <div className="lg:col-span-2">
-            <p className="text-meta mb-3">narrow</p>
+            <p className="mk-caption mb-3">narrow</p>
 
             <GoldenStoryVisual brief={getGoldenVisualBrief("converge", locale)} placement="narrow" theme="dark" />
           </div>
         </div>
 
-        <div className="mt-8 rounded-card border border-border bg-card p-5">
+        <div className="mk-card mt-8 p-5">
           <code className="font-mono text-sm">yarn marketing:visual-review --golden converge --locale en</code>
 
-          <p className="text-meta mt-3">
+          <p className="mk-caption mt-3">
             The golden command renders the one registered benchmark across themes and placements. A custom --input brief
             receives its pathway golden as a reference and remains free to author its own composition.
           </p>
@@ -475,7 +472,7 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
         id="profile-heroes"
         title="Profile heroes follow one recipe"
       >
-        <div className="mt-12 overflow-hidden rounded-card border border-border bg-card">
+        <div className="mk-card overflow-hidden">
           <ul className="divide-y divide-border">
             {PROFILE_HERO_ROWS.map(([label, description]) => (
               <li key={label} className="grid gap-2 px-5 py-4 md:grid-cols-[10rem_1fr] md:items-baseline">
@@ -524,7 +521,7 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
         id="product-stills"
         title="Product stills show one task"
       >
-        <div className="mt-12 overflow-hidden rounded-card border border-border bg-card">
+        <div className="mk-card overflow-hidden">
           <ul className="divide-y divide-border">
             {PRODUCT_STILL_ROWS.map(([label, description]) => (
               <li key={label} className="grid gap-2 px-5 py-4 md:grid-cols-[10rem_1fr] md:items-baseline">
@@ -542,12 +539,12 @@ export function VisualsChapter({ locale }: { locale: VisualLocale }) {
         id="failures"
         title="Fail closed"
       >
-        <div className="marketing-grid mt-12 gap-y-4">
+        <div className="grid gap-4 md:grid-cols-2">
           {FAILURES.map(([title, explanation]) => (
-            <article key={title} className="col-span-12 rounded-card border border-border bg-card p-6 md:col-span-6">
-              <h3 className="font-medium">{title}</h3>
+            <article key={title} className="mk-card p-6">
+              <h3 className="mk-title">{title}</h3>
 
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{explanation}</p>
+              <p className="mk-body mt-2">{explanation}</p>
             </article>
           ))}
         </div>

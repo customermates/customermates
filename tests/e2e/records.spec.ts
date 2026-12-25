@@ -145,7 +145,7 @@ test("creates a custom list and field through the UI, then persists a decimal re
   if (!testInfo.project.use.isMobile) await expect(budgetColumn()).toBeVisible();
   await chooseTopBarAction(page, "Appearance");
   await expect(page.getByText(englishMessages.DataView.summaries, { exact: true })).toHaveCount(0);
-  await page.getByRole("combobox", { name: "Group By", exact: true }).click();
+  await page.getByRole("combobox", { name: "Group by", exact: true }).click();
   await page.getByRole("option", { name: "Assigned to", exact: true }).click();
   await page.getByRole("button", { name: englishMessages.RecordModel.addGroupSummary, exact: true }).click();
   await expect(

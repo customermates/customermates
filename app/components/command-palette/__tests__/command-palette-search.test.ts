@@ -216,7 +216,7 @@ describe("reviewer queries (F22r2)", async () => {
   it("matches word prefixes and synonyms", () => {
     expect(labels("dark mode")).toContain("Switch to dark theme");
     expect(labels("api key")).toContain("Connections");
-    expect(labels("lang")).toContain("Display Language");
+    expect(labels("lang")).toContain("Display language");
   });
 
   it("keeps fuzzy matching for longer single words only", () => {

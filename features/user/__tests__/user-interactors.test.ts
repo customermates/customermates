@@ -1230,7 +1230,7 @@ describe("UpdateUserDetailsInteractor", () => {
   });
 });
 
-describe("own profile for a member whose role has no Users & Roles access", () => {
+describe("own profile for a member whose role has no Members & Roles access", () => {
   const member = { ...createMockUserWithPermissions([]), firstName: "Mia" };
 
   it("returns the member's own profile details", async () => {
