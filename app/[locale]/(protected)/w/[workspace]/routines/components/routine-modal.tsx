@@ -251,7 +251,7 @@ export const RoutineModal = observer(() => {
           runtime: { label: t("Automations.canvas.runtime.mate"), variant: "default" },
           lastRun: latestRunAt
             ? t("AutomationRules.lastRun", { time: intlStore.formatRelativeTime(latestRunAt) })
-            : t("AutomationRules.neverRun"),
+            : t("Automations.neverRun"),
         }}
         name={(form.name ?? "").trim() || t("AutomationRules.builder.titleNew")}
         notices={

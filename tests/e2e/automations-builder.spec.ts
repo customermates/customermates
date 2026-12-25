@@ -121,7 +121,7 @@ test("builds from scratch with an agent card whose runtime is unavailable and sh
   await page.locator('[data-automation-palette-item="agent"]').click();
 
   const card = step(builder, "effect-0");
-  await expect(card).toContainText("Ask the agent");
+  await expect(card).toContainText("Ask an agent");
   const fields = stepPanel(builder, "effect-0");
   const reason = fields.locator("[data-agent-reason]");
   if (e2eAppMode() === "self-hosted") {
@@ -282,7 +282,7 @@ test.describe("routines in the same list", () => {
 
     await expect(page.getByRole("dialog")).toHaveCount(1);
     const onEvent = page.getByRole("dialog", { name: "New automation", exact: true });
-    await expect(step(onEvent, "effect-0")).toContainText("Ask the agent");
+    await expect(step(onEvent, "effect-0")).toContainText("Ask an agent");
     await expect(await automationName(onEvent)).toHaveValue("Monday review");
   });
 

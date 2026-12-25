@@ -208,7 +208,7 @@ afterEach(() => {
 });
 
 describe("RoutineModal on the automation canvas", () => {
-  it("renders a routine as a schedule trigger and one Ask the agent node with the Mate badge", () => {
+  it("renders a routine as a schedule trigger and one Ask an agent node with the Mate badge", () => {
     render();
 
     expect(
@@ -217,7 +217,7 @@ describe("RoutineModal on the automation canvas", () => {
       ),
     ).toEqual(["trigger", "agent"]);
     expect(step("trigger")?.textContent).toContain("Automations.builder.when");
-    expect(step("agent")?.textContent).toContain("Automations.canvas.agentStep");
+    expect(step("agent")?.textContent).toContain("AutomationRules.effect.agent");
     expect(step("agent")?.textContent).toContain("Automations.runsOn.mate");
     expect(step("agent")?.textContent).toContain("Draft follow-ups for deals due today");
     expect(container.querySelector("[data-automation-add]")).toBeNull();

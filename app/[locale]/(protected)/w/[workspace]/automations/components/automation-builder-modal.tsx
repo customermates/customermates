@@ -81,7 +81,7 @@ export const AutomationBuilderModal = observer(function AutomationBuilderModal({
     runtime,
     lastRun: store.rule?.lastRunAt
       ? t("AutomationRules.lastRun", { time: intlStore.formatRelativeTime(new Date(store.rule.lastRunAt)) })
-      : t("AutomationRules.neverRun"),
+      : t("Automations.neverRun"),
   };
 
   const ownerName = store.rule?.owner ? memberName(store.rule.owner) : "";

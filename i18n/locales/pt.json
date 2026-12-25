@@ -892,7 +892,7 @@
       "failed": "Falhou",
       "queued": "Na fila",
       "running": "Em andamento",
-      "succeeded": "Concluída",
+      "succeeded": "Bem-sucedida",
       "timedOut": "Tempo esgotado"
     },
     "title": "Execuções recentes dos agentes",
@@ -1182,7 +1182,6 @@
       "title": "Execuções de “{name}”"
     },
     "lastRun": "Última execução {time}",
-    "neverRun": "Ainda não executada",
     "new": "Nova automação",
     "notificationKind": {
       "dueToday": "Vence hoje",
@@ -1219,7 +1218,7 @@
     },
     "remindBefore": "Lembrar-me de {field}",
     "status": {
-      "applied": "Concluída",
+      "applied": "Bem-sucedida",
       "failed": "Falhou",
       "queued": "Na fila",
       "running": "Em andamento",
@@ -1303,7 +1302,6 @@
       "addHere": "Adicionar uma etapa aqui",
       "addStep": "Adicionar etapa",
       "agentPlaceholder": "Escreva o que o agente deve fazer",
-      "agentStep": "Pedir ao agente",
       "chooseEvents": "Escolha os eventos que a iniciam",
       "closeStep": "Fechar etapa",
       "copyName": "{name} (cópia)",
@@ -2172,7 +2170,7 @@
       "routineAdminRequired": "Somente um administrador pode pausar ou excluir automações agendadas.",
       "routineAiWorkPaused": "O trabalho de IA está pausado pela Customermates. Administradores do espaço de trabalho não podem retomá-lo; tente novamente depois que a Customermates retomar o serviço.",
       "routineDeleteHasRunningRun": "Aguarde a execução ativa terminar antes de excluir esta automação.",
-      "routineEditNotOwner": "Somente o proprietário da automação pode alterar a configuração ou a ativação dela.",
+      "routineEditNotOwner": "Somente o proprietário de uma automação pode alterá-la ou ativá-la.",
       "routineLimitReached": "Seu plano inclui {limit} automações agendadas por usuário. Faça upgrade do plano para um limite maior.",
       "routineNotFound": "ID da automação não encontrado ou inacessível.",
       "routineOwnerIneligible": "O proprietário da automação deve ser um membro ativo deste espaço de trabalho.",
@@ -2662,7 +2660,7 @@
         "displayName": "Nome de exibição",
         "email": "E-mail",
         "emailAddress": "Endereço de e-mail",
-        "enabled": "Ativado",
+        "enabled": "Ativa",
         "entity": "Registro",
         "event": "Evento",
         "events": "Eventos",
@@ -5056,7 +5054,6 @@
     "next": "Próximo período",
     "noEndDate": "Data única",
     "noSources": "Escolha datas das suas listas para montar seu calendário.",
-    "openList": "Abrir na lista",
     "openProvider": "Abrir calendário conectado",
     "personalCalendars": "Meus calendários conectados",
     "previous": "Período anterior",
@@ -5190,7 +5187,6 @@
   },
   "PublicForm": {
     "afterSubmit": {
-      "add": "Nova automação",
       "createRecord": "Criar um registro em {list}",
       "noRules": "Nenhuma automação reage a este formulário ainda.",
       "notify": "Avisar {who}",
@@ -5987,7 +5983,7 @@
     "onSourceDelete": "Quando este registro for excluído",
     "onTargetDelete": "Quando o registro vinculado for excluído",
     "openDetails": "Abrir detalhes",
-    "openList": "Abrir lista",
+    "openList": "Abrir na lista",
     "openPage": "Abrir página",
     "openRecord": "Abrir {name}",
     "operation": "Cálculo",
@@ -6343,7 +6339,6 @@
       },
       "title": "Ainda não há execuções"
     },
-    "never": "Nunca",
     "owner": "Proprietário",
     "ownerOnlyEdit": "Esta automação é somente leitura para você. Ela só é executada como {owner}, que pode editá-la ou pausá-la. Os administradores só podem pausá-la ou excluí-la.",
     "ownerPermissionReadOnly": "Sua função permite ver esta automação e suas execuções, mas não alterá-la nem testá-la.",
@@ -7203,7 +7198,7 @@
     "bodyTemplateDescription": "Modelo JSON opcional para o corpo da solicitação, para destinatários que esperam um formato fixo. Deixe em branco para enviar o envelope de evento padrão.",
     "currentUser": "Você",
     "disabled": "Desativado",
-    "enabled": "Ativado",
+    "enabled": "Ativo",
     "headersDescription": "Cabeçalhos opcionais enviados em cada entrega, um por linha no formato Nome: valor. Use-os para destinatários que exigem a própria autenticação. Não é possível substituir o Content-Type nem o cabeçalho de assinatura.",
     "newTitle": "Novo webhook",
     "ownerHelp": "Cada webhook tem um proprietário, inicialmente o membro que o criou. Cada entrega segue o acesso atual do proprietário, e o webhook é pausado quando o proprietário sai do espaço de trabalho ou perde o acesso.",

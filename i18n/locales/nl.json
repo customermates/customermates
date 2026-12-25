@@ -892,7 +892,7 @@
       "failed": "Mislukt",
       "queued": "In de wachtrij",
       "running": "Bezig",
-      "succeeded": "Afgerond",
+      "succeeded": "Geslaagd",
       "timedOut": "Time-out"
     },
     "title": "Recente agentuitvoeringen",
@@ -1182,7 +1182,6 @@
       "title": "Uitvoeringen van “{name}”"
     },
     "lastRun": "Laatst uitgevoerd {time}",
-    "neverRun": "Nog niet uitgevoerd",
     "new": "Nieuwe automatisering",
     "notificationKind": {
       "dueToday": "Deadline vandaag",
@@ -1219,7 +1218,7 @@
     },
     "remindBefore": "Herinner me aan {field}",
     "status": {
-      "applied": "Voltooid",
+      "applied": "Geslaagd",
       "failed": "Mislukt",
       "queued": "In de wachtrij",
       "running": "Bezig",
@@ -1303,7 +1302,6 @@
       "addHere": "Hier een stap toevoegen",
       "addStep": "Stap toevoegen",
       "agentPlaceholder": "Schrijf wat de agent moet doen",
-      "agentStep": "Vraag de agent",
       "chooseEvents": "Kies de gebeurtenissen die de automatisering starten",
       "closeStep": "Stap sluiten",
       "copyName": "{name} (kopie)",
@@ -2172,7 +2170,7 @@
       "routineAdminRequired": "Alleen een beheerder kan geplande automatiseringen pauzeren of verwijderen.",
       "routineAiWorkPaused": "AI-werk is gepauzeerd door Customermates. Beheerders kunnen het niet hervatten; probeer het opnieuw nadat Customermates de dienst hervat.",
       "routineDeleteHasRunningRun": "Wacht tot de actieve uitvoering klaar is voordat je deze automatisering verwijdert.",
-      "routineEditNotOwner": "Alleen de eigenaar van de automatisering kan de instelling of activering wijzigen.",
+      "routineEditNotOwner": "Alleen de eigenaar van een automatisering kan deze wijzigen of inschakelen.",
       "routineLimitReached": "Je abonnement bevat {limit} geplande automatiseringen per gebruiker. Upgrade je abonnement voor een hogere limiet.",
       "routineNotFound": "Automatiserings-ID niet gevonden of niet toegankelijk.",
       "routineOwnerIneligible": "De eigenaar van de automatisering moet een actief lid van dit bedrijf zijn.",
@@ -2354,7 +2352,7 @@
         "allowed": "Openbare links toegestaan",
         "blocked": "Openbare links uitgeschakeld",
         "created": "Openbare link aangemaakt",
-        "revoked": "Openbare link ingetrokken"
+        "revoked": "Openbare link uitgeschakeld"
       },
       "record": {
         "created": "Record aangemaakt",
@@ -2662,7 +2660,7 @@
         "displayName": "Weergavenaam",
         "email": "E-mail",
         "emailAddress": "E-mailadres",
-        "enabled": "Ingeschakeld",
+        "enabled": "Actief",
         "entity": "Record",
         "event": "Gebeurtenis",
         "events": "Gebeurtenissen",
@@ -5056,7 +5054,6 @@
     "next": "Volgende periode",
     "noEndDate": "Enkele datum",
     "noSources": "Kies datums uit je lijsten om je agenda samen te stellen.",
-    "openList": "Openen in lijst",
     "openProvider": "Gekoppelde agenda openen",
     "personalCalendars": "Mijn gekoppelde agenda's",
     "previous": "Vorige periode",
@@ -5190,7 +5187,6 @@
   },
   "PublicForm": {
     "afterSubmit": {
-      "add": "Automatisering toevoegen",
       "createRecord": "Een record aanmaken in {list}",
       "noRules": "Nog geen automatisering reageert op dit formulier.",
       "notify": "{who} een melding sturen",
@@ -5987,7 +5983,7 @@
     "onSourceDelete": "Wanneer dit record wordt verwijderd",
     "onTargetDelete": "Wanneer het gekoppelde record wordt verwijderd",
     "openDetails": "Details openen",
-    "openList": "Lijst openen",
+    "openList": "Openen in lijst",
     "openPage": "Pagina openen",
     "openRecord": "{name} openen",
     "operation": "Berekening",
@@ -6343,7 +6339,6 @@
       },
       "title": "Nog geen uitvoeringen"
     },
-    "never": "Nooit",
     "owner": "Eigenaar",
     "ownerOnlyEdit": "Deze automatisering is voor jou alleen-lezen en wordt alleen uitgevoerd als {owner}. Die persoon kan de automatisering bewerken of pauzeren. Beheerders kunnen de automatisering alleen pauzeren of verwijderen.",
     "ownerPermissionReadOnly": "Met je rol kun je deze automatisering en de uitvoeringen bekijken, maar niet wijzigen of testen.",
@@ -7203,7 +7198,7 @@
     "bodyTemplateDescription": "Optionele JSON-sjabloon voor de body van het verzoek, voor ontvangers die een vaste structuur verwachten. Laat leeg om de standaardenvelop van de gebeurtenis te versturen.",
     "currentUser": "Jij",
     "disabled": "Uitgeschakeld",
-    "enabled": "Ingeschakeld",
+    "enabled": "Actief",
     "headersDescription": "Optionele headers die met elke bezorging worden meegestuurd, één per regel als Naam: waarde. Gebruik ze voor ontvangers die hun eigen authenticatie vereisen. Content-Type en de handtekeningheader kunnen niet worden overschreven.",
     "newTitle": "Nieuwe webhook",
     "ownerHelp": "Elke webhook heeft een eigenaar, in het begin het lid dat hem heeft aangemaakt. Elke bezorging volgt de huidige toegang van de eigenaar, en de webhook pauzeert wanneer de eigenaar de werkruimte verlaat of de toegang verliest.",

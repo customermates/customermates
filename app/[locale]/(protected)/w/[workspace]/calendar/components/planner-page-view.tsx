@@ -665,7 +665,7 @@ const PlannerPageViewContent = observer(function PlannerPageView({
                     <IntlLink href={sourceHref(source)}>
                       <ArrowUpRight aria-hidden className="size-4" />
 
-                      {t("Planner.openList")}
+                      {t("RecordModel.openList")}
                     </IntlLink>
                   </DropdownMenuItem>
 

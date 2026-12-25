@@ -892,7 +892,7 @@
       "failed": "Fallida",
       "queued": "En cola",
       "running": "En curso",
-      "succeeded": "Completada",
+      "succeeded": "Correcta",
       "timedOut": "Tiempo agotado"
     },
     "title": "Últimas ejecuciones de agentes",
@@ -1182,7 +1182,6 @@
       "title": "Ejecuciones de «{name}»"
     },
     "lastRun": "Última ejecución {time}",
-    "neverRun": "Aún no se ha ejecutado",
     "new": "Nueva automatización",
     "notificationKind": {
       "dueToday": "Vence hoy",
@@ -1219,7 +1218,7 @@
     },
     "remindBefore": "Recordarme {field}",
     "status": {
-      "applied": "Completada",
+      "applied": "Correcta",
       "failed": "Fallida",
       "queued": "En cola",
       "running": "En curso",
@@ -1303,7 +1302,6 @@
       "addHere": "Añadir un paso aquí",
       "addStep": "Añadir paso",
       "agentPlaceholder": "Escribe qué debe hacer el agente",
-      "agentStep": "Pedir al agente",
       "chooseEvents": "Elige los eventos que la inician",
       "closeStep": "Cerrar paso",
       "copyName": "{name} (copia)",
@@ -2172,7 +2170,7 @@
       "routineAdminRequired": "Solo un administrador puede pausar o eliminar automatizaciones programadas.",
       "routineAiWorkPaused": "Customermates ha pausado el trabajo de IA. Los administradores del espacio de trabajo no pueden reanudarlo. Inténtalo de nuevo cuando Customermates lo reactive.",
       "routineDeleteHasRunningRun": "Espera a que termine la ejecución activa antes de eliminar esta automatización.",
-      "routineEditNotOwner": "Solo el propietario puede cambiar la configuración o activación de esta automatización.",
+      "routineEditNotOwner": "Solo el propietario de una automatización puede modificarla o activarla.",
       "routineLimitReached": "Tu plan incluye {limit} automatizaciones programadas por usuario. Cambia de plan para obtener un límite mayor.",
       "routineNotFound": "ID de automatización no encontrado o no accesible.",
       "routineOwnerIneligible": "El propietario de la automatización debe ser un miembro activo de este espacio de trabajo.",
@@ -2662,7 +2660,7 @@
         "displayName": "Nombre para mostrar",
         "email": "Correo electrónico",
         "emailAddress": "Dirección de correo",
-        "enabled": "Activado",
+        "enabled": "Activa",
         "entity": "Registro",
         "event": "Evento",
         "events": "Eventos",
@@ -5056,7 +5054,6 @@
     "next": "Periodo siguiente",
     "noEndDate": "Fecha única",
     "noSources": "Selecciona fechas de tus listas para crear tu calendario.",
-    "openList": "Abrir en la lista",
     "openProvider": "Abrir calendario conectado",
     "personalCalendars": "Mis calendarios conectados",
     "previous": "Periodo anterior",
@@ -5190,7 +5187,6 @@
   },
   "PublicForm": {
     "afterSubmit": {
-      "add": "Nueva automatización",
       "createRecord": "Crear un registro en {list}",
       "noRules": "Ninguna automatización reacciona todavía a este formulario.",
       "notify": "Avisar a {who}",
@@ -5987,7 +5983,7 @@
     "onSourceDelete": "Al eliminar este registro",
     "onTargetDelete": "Al eliminar el registro vinculado",
     "openDetails": "Abrir detalles",
-    "openList": "Abrir lista",
+    "openList": "Abrir en la lista",
     "openPage": "Abrir página",
     "openRecord": "Abrir {name}",
     "operation": "Cálculo",
@@ -6343,7 +6339,6 @@
       },
       "title": "Aún no hay ejecuciones"
     },
-    "never": "Nunca",
     "owner": "Propietario",
     "ownerOnlyEdit": "Esta automatización es de solo lectura para ti. Solo se ejecuta como {owner}, quien puede editarla o pausarla. Los administradores solo pueden pausarla o eliminarla.",
     "ownerPermissionReadOnly": "Tu rol te permite ver esta automatización y sus ejecuciones, pero no modificarla ni probarla.",
@@ -7203,7 +7198,7 @@
     "bodyTemplateDescription": "Plantilla JSON opcional para el cuerpo de la solicitud, para receptores que esperan una forma fija. Déjala vacía para enviar el sobre de evento estándar.",
     "currentUser": "Tú",
     "disabled": "Desactivado",
-    "enabled": "Activado",
+    "enabled": "Activo",
     "headersDescription": "Cabeceras opcionales enviadas en cada entrega, una por línea como Nombre: valor. Úsalas para receptores que exigen su propia autenticación. Content-Type y la cabecera de firma no se pueden sobrescribir.",
     "newTitle": "Nuevo webhook",
     "ownerHelp": "Cada webhook tiene un propietario, al principio el miembro que lo creó. Cada entrega sigue el acceso actual del propietario, y el webhook se pausa cuando el propietario deja el espacio de trabajo o pierde el acceso.",

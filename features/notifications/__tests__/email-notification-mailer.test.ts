@@ -97,7 +97,7 @@ describe("the notification email footer", () => {
     const { props } = await sent((mailer) => mailer.sendInstant(recipient(), notification({ kind: "replyReceived" })));
 
     expect(props.turnOffLinks).toHaveLength(1);
-    expect(props.turnOffLinks[0].label).toBe("Turn off this kind");
+    expect(props.turnOffLinks[0].label).toBe("Switch off this kind");
     const url = new URL(props.turnOffLinks[0].href);
     expect(url.origin + url.pathname).toBe("http://localhost:4000/api/notifications/unsubscribe");
     expect(verifyNotificationUnsubscribe(SECRET, url.searchParams.get("token") ?? "", NOW)).toEqual({
@@ -135,8 +135,8 @@ describe("the notification email footer", () => {
     expect(message.subject).toBe("New updates in Customermates");
     expect(props.footerReason).toBe("You get this because Due today and Stale deals notified you.");
     expect(props.turnOffLinks.map((link: { label: string }) => link.label)).toEqual([
-      "Turn off Due today",
-      "Turn off Automation alerts",
+      "Switch off Due today",
+      "Switch off Automation alerts",
     ]);
     const kinds = props.turnOffLinks.map((link: { href: string }) => unsubscribeClaims(link.href).kind);
     expect(kinds).toEqual(["dueToday", "ruleAlert"]);

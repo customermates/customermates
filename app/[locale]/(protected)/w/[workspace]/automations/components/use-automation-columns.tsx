@@ -108,11 +108,7 @@ export function useAutomationColumns({ model, store, canToggle }: Options): Colu
         cell: ({ row }) => {
           const { lastRunAt, lastRunStatus } = row.original;
           if (!lastRunAt || !lastRunStatus) {
-            return (
-              <span className="text-subdued text-sm">
-                {row.original.kind === "routine" ? t("RoutineDetail.never") : t("Automations.neverRun")}
-              </span>
-            );
+            return <span className="text-subdued text-sm">{t("Automations.neverRun")}</span>;
           }
           return (
             <span className="flex items-center gap-2">
