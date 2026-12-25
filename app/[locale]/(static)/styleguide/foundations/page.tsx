@@ -51,7 +51,7 @@ const ACCENTS = [
 
 const TYPE_ROLES = [
   { className: "mk-hero", sample: "Follow up on every client conversation." },
-  { className: "mk-display", sample: "One description. A workspace your agent built." },
+  { className: "mk-display", sample: "Four questions. A workspace Mate built." },
   { className: "mk-heading", sample: "Related pages" },
   { className: "mk-title", sample: "Replies drafted and waiting for you" },
   {
