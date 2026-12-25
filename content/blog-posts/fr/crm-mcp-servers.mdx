@@ -16,6 +16,7 @@ blogPost:
   author: Benjamin Wagner
   by: par Benjamin Wagner
   date: 2026-12-23
+  updated: 2026-12-25
   tags:
     - Serveur MCP CRM
     - Claude
@@ -45,7 +46,7 @@ Le nom de chaque CRM renvoie à la page MCP de son éditeur. «&nbsp;Non précis
 | --- | --- | --- | --- | --- |
 | [ActiveCampaign](https://developers.activecampaign.com/page/mcp) | 454 | Seulement les modèles enregistrés | Oui, des campagnes et des modèles WhatsApp, avec une étape de confirmation | Starter, 15&nbsp;$ par mois pour 1&nbsp;000 contacts, facturation annuelle |
 | [Affinity](https://support.affinity.co/s/article/Getting-started-with-Affinity-MCP) | 113 | Oui, après confirmation | Non | Scale, 2&nbsp;300&nbsp;$ par utilisateur et par an |
-| [Attio](https://docs.attio.com/mcp/overview) | 54 | Seulement les tâches, les commentaires et les vues enregistrées | Non | Free, jusqu’à 3 sièges |
+| [Attio](https://docs.attio.com/mcp/overview) | 54, l’[outil SQL](https://docs.attio.com/sql/overview) seulement avec la formule Ultra | Seulement les tâches, les commentaires et les vues enregistrées | Non | Free, jusqu’à 3 sièges |
 | [Bitrix24](https://helpdesk.bitrix24.com/open/25866707/) | Non précisé | Non précisé | Oui, des e-mails | Basic Vibe+, 69&nbsp;$ par organisation et par mois, facturation annuelle |
 | [Breakcold](https://docs.breakcold.com/api/mcp) | 73 | Pas les fiches, qui sont archivées&nbsp;; les tâches, les notes et les champs, oui | Oui, par défaut après un aperçu | X1, 49&nbsp;$ par siège et par mois |
 | [Brevo](https://developers.brevo.com/docs/mcp-protocol) | 193 | Non précisé | Oui avec le serveur complet&nbsp;; les connecteurs prêts à l’emploi ne créent que des brouillons | Free |
@@ -57,9 +58,9 @@ Le nom de chaque CRM renvoie à la page MCP de son éditeur. «&nbsp;Non précis
 | [Dex](https://getdex.com/docs/ai/mcp-server), un CRM personnel | 92 | Oui, définitivement | Oui, des réponses par e-mail dans les conversations signalées par Dex | Premium, 12&nbsp;$ par mois, facturation annuelle, 100 opérations par mois |
 | [EspoCRM](https://github.com/espocrm/ext-mcp) | Au choix de votre administrateur | Oui | Non précisé | Extension gratuite pour votre propre EspoCRM, réservée aux clients IA compatibles MCP 2026-07-28 |
 | [Fluid CRM](https://fluidcrm.io/api-docs/) | 21 | Non | Non | 16&nbsp;$ par siège et par mois |
-| [folk](https://developer.folk.app/mcp/overview) | 70 | Ni les personnes, ni les entreprises, ni les affaires | Oui, des campagnes d’e-mails | Standard, 24&nbsp;$ par utilisateur et par mois, facturation annuelle |
+| [folk](https://developer.folk.app/mcp/overview) | 70, sans compter [six outils obsolètes](https://developer.folk.app/mcp/tools) | Ni les personnes, ni les entreprises, ni les affaires | Oui, des campagnes d’e-mails | Standard, 24&nbsp;$ par utilisateur et par mois, facturation annuelle |
 | [GoHighLevel](https://marketplace.gohighlevel.com/docs/other/mcp/) | 4, qui couvrent 717 actions | Oui | Oui | Non précisé |
-| [HubSpot](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server) | 49 | Seulement les segments | Uniquement en inscrivant un contact dans une séquence | Free |
+| [HubSpot](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server) | 49, dont [45 pour un connecteur personnalisé](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/remote-mcp-server-tools) | Seulement les segments | Uniquement en inscrivant un contact dans une séquence | Free |
 | [Kommo](https://developers.kommo.com/reference/kommo-mcp) | 90 | Ni les leads ni les contacts | Oui, des réponses dans les chats ouverts | Non précisé |
 | [Lightfield](https://docs.lightfield.app/help/settings/integrations/claude/) | 9 | Oui, avec restauration possible | Non précisé | Toutes les formules, pas de prix public |
 | [Microsoft Dynamics 365 Sales](https://learn.microsoft.com/en-us/dynamics365/sales/developer/connect-sales-mcp-server-agent365-tooling-gateway) | 59 | Non précisé | Oui, des e-mails | Non précisé |
@@ -179,7 +180,7 @@ Customermates n’a ni téléphonie, ni envoi d’e-mails en masse, ni séquence
 
 ## Comment avons-nous vérifié tout cela&nbsp;?
 
-Le 23 décembre 2026, nous avons lu la documentation, les pages d’aide et les pages tarifaires des éditeurs. Le nombre d’outils est celui qu’annonce l’éditeur ou le nombre d’entrées dans sa liste d’outils publiée&nbsp;; pour Affinity, Customermates et Dex, c’est le nombre renvoyé par le serveur. Les réponses sur la suppression et l’envoi découlent des outils publiés et des déclarations des éditeurs&nbsp;: un «&nbsp;Non&nbsp;» signifie donc qu’aucune action de ce type n’est documentée. Nous ne nous sommes connectés à aucun serveur d’un autre éditeur et n’avons lu aucune donnée client.
+Le 23 décembre 2026, nous avons lu la documentation, les pages d’aide et les pages tarifaires des éditeurs, puis nous avons relu les pages d’outils d’Attio, de folk et de HubSpot le 24 décembre 2026. Le nombre d’outils est celui qu’annonce l’éditeur ou le nombre d’entrées dans sa liste d’outils publiée&nbsp;; pour Affinity, Customermates et Dex, c’est le nombre renvoyé par le serveur. Les réponses sur la suppression et l’envoi découlent des outils publiés et des déclarations des éditeurs&nbsp;: un «&nbsp;Non&nbsp;» signifie donc qu’aucune action de ce type n’est documentée. Nous ne nous sommes connectés à aucun serveur d’un autre éditeur et n’avons lu aucune donnée client.
 
 Les listes d’outils changent souvent. Le 10 novembre 2026, Close ne documentait aucune action d’envoi&nbsp;; il en a désormais deux. Si une ligne est dépassée, [écrivez-nous](/contact)&nbsp;: nous la corrigeons en indiquant la date.
 
@@ -203,4 +204,4 @@ Le serveur MCP est le côté de l’éditeur&nbsp;: il propose les données et l
 </FaqItem>
 </Faq>
 
-Sources&nbsp;: les pages des éditeurs liées dans le premier tableau, la [spécification MCP](https://modelcontextprotocol.io/specification/2025-11-25) et nos propres requêtes aux 26 serveurs, le tout le 23 décembre 2026.
+Sources&nbsp;: les pages des éditeurs liées dans le premier tableau, la [spécification MCP](https://modelcontextprotocol.io/specification/2025-11-25) et nos propres requêtes aux 26 serveurs, le tout le 23 décembre 2026&nbsp;; les pages d’outils d’Attio, de folk et de HubSpot ont été relues le 24 décembre 2026.

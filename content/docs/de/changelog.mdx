@@ -5,6 +5,22 @@ description: "Datierte Liste ausgelieferter Änderungen: geteilte Ansichten, CSV
 
 Diese Seite listet datierte, ausgelieferte Änderungen mit Links zu ihrer Quelle, die neueste zuerst, und die vollständige Historie steht im [GitHub-Repository](https://github.com/customermates/customermates).
 
+## 25. Dezember 2026: Import, Export, schnelle Änderungen und E-Mail-Ordner [#2026-12-25-import-export]
+
+- Eine Liste mit Name, Firma, E-Mail und Telefon lässt sich auch in einem neuen Workspace beim ersten Versuch importieren. Der Import erkennt die Spalte mit dem Namen, egal wie Ihr Namensfeld heißt, fügt Vor- und Nachname zusammen und nennt ein fehlendes Pflichtfeld, bevor er startet. In Listen, die seit dem 19. Oktober bei der Einrichtung angelegt wurden, konnte bisher jede Zeile fehlschlagen. Spalten, für die Ihre Liste kein Feld hat, werden ausgelassen; das Fenster zeigt, welche.
+- Eine unbekannte Firma hält beim Import keine Zeile mehr auf. Die Vorschau nennt die Zahl der neuen und legt sie auf Wunsch an, wenn Sie in dieser Liste Datensätze erstellen dürfen und dort nur der Name Pflicht ist. Telefonnummern ohne Ländervorwahl liest der Import für das Land, das in der Vorschau steht und sich dort ändern lässt; seit dem 27. Oktober schlug ihre Zeile fehl. Eine Datensatz-ID aus einem anderen CRM wird nicht mehr mit unserer verwechselt.
+- Beim Import mit **Vorhandene Datensätze** muss das Vergleichsfeld jetzt genau übereinstimmen; nur Groß- und Kleinschreibung und überzählige Leerzeichen spielen keine Rolle. Dasselbe gilt für verknüpfte Datensätze, Auswahloptionen und Mitglieder. Seit dem 14. Oktober konnte die Nummer 12-3 den Datensatz 1-23 überschreiben. Was ein Import geändert hat, steht mit altem und neuem Wert im Audit-Log.
+- Zweistellige Jahre werden wie in Excel gelesen: 00 bis 29 als 2000 bis 2029, 30 bis 99 als 1930 bis 1999. Seit dem 14. Oktober wurde aus 65 das Jahr 2065. Eine Jahreszahl allein wird in einem Datumsfeld abgelehnt; bisher wurde daraus ein Tag im Jahr 1905.
+- Uhrzeiten werden in Ihrer Zeitzone importiert und exportiert. Die Vorschau nennt die Zeitzone, und in der exportierten Datei steht sie in der Spaltenüberschrift. Seit dem 2. September wurde eine Uhrzeit aus einer Excel-Datei als UTC gelesen, seit dem 2. November auch aus einer CSV-Datei: Aus 14:00 Uhr wurde in Deutschland 15:00 Uhr, im Sommer 16:00 Uhr. Um das zu korrigieren, importieren Sie dieselbe Datei noch einmal mit **Vorhandene Datensätze** und ordnen nur ein eindeutiges Feld und die Uhrzeit zu. In exportierten Dateien standen Uhrzeiten seit dem 14. Oktober in UTC, ohne dass es dabeistand. Über die API bleibt es bei UTC.
+- Texte mit `+`, `-` oder `@` am Anfang, etwa Telefonnummern, bekommen beim Export nach Excel und erneuten Import keinen Apostroph mehr. Betroffen waren Exporte seit dem 14. Dezember. Sie finden solche Texte mit dem Filter **Beginnt mit** und einem Apostroph.
+- Bricht die Verbindung während eines Imports ab, sendet der Assistent denselben Teil noch einmal, ohne Datensätze doppelt anzulegen. Wer seit dem 14. Oktober nach einem Abbruch noch einmal importiert hat, findet doppelte Datensätze am schnellsten, wenn die Liste nach **Erstellt am** sortiert ist.
+- Zwei schnelle Änderungen in derselben Zeile, zum Beispiel erst der Status und dann die Priorität, werden beide gespeichert. Seit dem 14. Oktober ging die zweite ohne Hinweis verloren, wenn die erste noch nicht gespeichert war.
+- **Speichern** wartet auf Dateien, die noch hochladen. Seit dem 25. Oktober wurde ein Datensatz in diesem Moment ohne die Datei gespeichert.
+- Ein Gast, der bei einem Termin gerade noch eingetippt wird, wird auch mit Strg+Enter oder Cmd+Enter eingeladen. Seit dem 20. November fehlte er dann.
+- Schalten Sie in einem E-Mail-Konto mehrere Ordner kurz nacheinander aus, sind jetzt alle aus. Seit dem 3. Juli konnte einer davon eingeschaltet bleiben; seine Nachrichten blieben sichtbar, in einem geteilten Konto auch für Ihr Team. Bitte sehen Sie einmal nach: Der Tab **Ordner** des Kontos unter [Verbindungen](app:settings/channels) zeigt, was wirklich gespeichert ist.
+
+Quelle: [Pull Request 478](https://github.com/customermates/customermates/pull/478).
+
 ## 24. Dezember 2026: Neue OpenAI-Modelle für Agenten mit Ihrem eigenen Schlüssel [#2026-12-24-own-key-models]
 
 Ein Agent-Schritt mit Ihrem eigenen OpenAI-Schlüssel läuft auf GPT-6.1 Terra (dem Standard), GPT-6.2 Sol oder GPT-6 Luna, und Sie zahlen dafür den Preis von OpenAI. Diese Modelle ersetzen GPT-5, GPT-5 mini und GPT-5 nano, die OpenAI am 11. Dezember 2026 abgeschaltet hat, sowie GPT-4.1 und GPT-4.1 mini, die am 14. Januar 2027 enden. Mit einem Anthropic-Schlüssel ersetzt Claude Sonnet 5.5 das Modell Claude Sonnet 4.5. Ein Schritt, der noch ein altes Modell nennt, läuft auf dessen Nachfolger, und das Protokoll des Laufs vermerkt das. Siehe [welche Modelle Sie verwenden können](/docs/app-agents#which-models-can-i-use).
@@ -16,6 +32,14 @@ Quelle: [Pull Request 461](https://github.com/customermates/customermates/pull/4
 In Zeitzonen westlich von UTC, zum Beispiel in New York oder São Paulo, zeigen und speichern Datumsbereiche und Datumsfilter jetzt den Tag, den Sie gewählt haben, und nicht mehr den Tag davor.
 
 Quelle: [Pull Request 461](https://github.com/customermates/customermates/pull/461).
+
+## 23. Dezember 2026: Importierte Beträge waren zu klein [#2026-12-23-import-amounts]
+
+Seit dem 2. September konnte ein Import einen Betrag mit Tausendertrennzeichen und ohne Cent tausendmal zu klein speichern: Aus `12.500` wurde 12,5. Prüfen Sie Zahlen- und Betragsspalten, die Sie aus einer CSV-Datei oder als Text aus Excel importiert haben, und seit dem 20. November auch Beträge aus öffentlichen Formularen, Buchungsseiten, Automatisierungsregeln und eingehenden Webhooks; ein falscher Betrag liegt immer unter 1.000. Seit dem 14. Oktober wurden importierte Datumsangaben mit Schrägstrichen wie `03/04/2026` mit dem Monat zuerst gelesen; wenn Sie den Tag zuerst schreiben, prüfen Sie importierte Datumsangaben bis zum 12. eines Monats.
+
+Der Fehler ist behoben, schon gespeicherte Werte ändern sich dadurch aber nicht. Um einen Import in einem Zug zu korrigieren, importieren Sie dieselbe Datei noch einmal, wählen **Vorhandene Datensätze**, gleichen über ein eindeutiges Feld wie den Namen ab und ordnen nur dieses Feld und die Spalte mit dem Betrag oder Datum zu; die Vorschau zeigt jetzt jeden Wert so, wie er gespeichert wird. Sind Tag und Monat dort noch vertauscht, ändern Sie vor dem Import Ihr [Regionales Format](app:settings/profile?focus=formatting-locale). Siehe [Datensätze importieren](/docs/app-records#how-do-i-import-or-export-records).
+
+Quelle: [Pull Request 451](https://github.com/customermates/customermates/pull/451).
 
 ## 20. Dezember 2026: Buchungsseiten mit eigener Darstellung und Verfügbarkeit [#2026-12-20-booking-pages]
 
@@ -35,6 +59,14 @@ Eine Automatisierung kann **Nach Zeitplan** starten, im Takt von 15 Minuten bis 
 
 Quelle: [Pull Request 366](https://github.com/customermates/customermates/pull/366).
 
+## 20. November 2026: Neue Lizenz für den Code außerhalb von `ee/` [#2026-11-20-licence]
+
+Seit dem 20. November 2026 steht der Code außerhalb von `ee/` unter der Sustainable Use License 1.0. Vorher galt die AGPL-3.0. Wir haben die Änderung damals nicht angekündigt; das holt dieser Eintrag vom 25. Dezember 2026 nach.
+
+Sie dürfen den Code weiterhin lesen, Customermates selbst betreiben und es für eigene interne Geschäftszwecke oder für nicht-kommerzielle und private Zwecke ändern, kostenlos. Nicht mehr erlaubt ist, es zu verkaufen, für andere zu hosten oder unter eigenem Namen anzubieten. Deshalb nennen wir Customermates quellverfügbar und nicht Open Source. Siehe [welche Lizenzen für Customermates gelten](/docs/licence).
+
+Code, den Sie vor der Änderung erhalten haben, bleibt für Sie unter der AGPL-3.0. Die letzte Fassung unter der AGPL-3.0 ist [Commit 944cda3 vom 19. November 2026](https://github.com/customermates/customermates/commit/944cda3349e37c033e94ab65bde60285e4dfb609), und das einzige Release aus dieser Zeit ist v1.1.0. Sicherheitskorrekturen gibt es nur in neueren Versionen, unter der neuen Lizenz.
+
 ## 8. November 2026: Gespeicherte Ansichten und Dashboards teilen [#2026-11-08-shared-views]
 
 Gespeicherte Listenansichten und Dashboard-Ansichten lassen sich teilen. Wählen Sie im Menü einer Ansicht **Teilen…**, um sie allen im Workspace oder ausgewählten Rollen zu zeigen, oder wählen Sie **Alle mit dem Link**, um einen öffentlichen Link nur zum Lesen zu veröffentlichen, der ohne Anmeldung öffnet. Jede Person sieht eine geteilte Ansicht mit ihrem eigenen Zugriff, und ein öffentlicher Link zeigt nie mehr, als sein Ersteller selbst sehen kann.
@@ -51,7 +83,7 @@ Quelle: [Pull Request 273](https://github.com/customermates/customermates/pull/2
 
 ## 1. November 2026: Allgemeine Verfügbarkeit [#2026-11-01-general-availability]
 
-Customermates ist allgemein verfügbar, nach Beta und Tests seit März 2026. Der Quellcode ist einsehbar: Code außerhalb von `ee/` steht unter der Sustainable Use License, und Dateien unter `ee/` unterliegen der Customermates Enterprise License. Der Quellcode liegt auf [GitHub](https://github.com/customermates/customermates), und die Lizenzbedingungen erklärt [Ist Self-Hosting kostenlos, und brauche ich eine Lizenz?](/docs/self-hosting#is-self-hosting-free-and-do-i-need-a-license).
+Customermates ist allgemein verfügbar, nach Beta und Tests seit März 2026. Der Quellcode ist öffentlich: Damals stand der Code außerhalb von `ee/` unter der AGPL-3.0, und für Dateien unter `ee/` galt die Customermates Commercial License. Die Lizenz [hat sich am 20. November geändert](#2026-11-20-licence). Der Quellcode liegt auf [GitHub](https://github.com/customermates/customermates), und die heutigen Bedingungen erklärt [Ist Self-Hosting kostenlos, und brauche ich eine Lizenz?](/docs/self-hosting#is-self-hosting-free-and-do-i-need-a-license).
 
 Sie können Customermates Cloud nutzen, das eine kostenlose Testphase hat, oder Customermates selbst mit Docker betreiben; siehe [Self-Hosting](/docs/self-hosting).
 

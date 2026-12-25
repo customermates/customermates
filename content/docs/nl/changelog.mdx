@@ -5,6 +5,22 @@ description: "Gedateerde lijst van wat Customermates heeft opgeleverd: weergaven
 
 Deze pagina toont gedateerde, opgeleverde wijzigingen met links naar hun bron, de nieuwste eerst; de volledige geschiedenis staat in de [GitHub-repository](https://github.com/customermates/customermates).
 
+## 25 december 2026: import, export, snelle wijzigingen en e-mailmappen [#2026-12-25-import-export]
+
+- Een lijst met naam, bedrijf, e-mail en telefoon importeer je bij de eerste poging, ook in een nieuwe werkruimte. De import herkent de kolom met de naam, hoe je naamveld ook heet, voegt voor- en achternaam samen en noemt een ontbrekend verplicht veld voordat hij begint. In lijsten die de configuratie sinds 19 oktober heeft aangemaakt, konden tot nu toe alle rijen mislukken. Kolommen waarvoor je lijst geen veld heeft, worden weggelaten; het venster toont welke.
+- Een onbekend bedrijf houdt geen rij van een import meer tegen. Het voorbeeld noemt hoeveel er nieuw zijn en maakt ze aan als je dat wilt, mits je in die lijst records mag aanmaken en daar alleen de naam verplicht is. Telefoonnummers zonder landcode worden gelezen voor het land dat in het voorbeeld staat en dat je daar kunt wijzigen; sinds 27 oktober mislukte hun rij. Een record-ID uit een ander CRM wordt niet meer voor een van de onze aangezien.
+- Als je importeert met **Bestaande records**, moet het veld waarop je vergelijkt nu precies overeenkomen; alleen hoofdletters, kleine letters en extra spaties maken geen verschil. Hetzelfde geldt voor gekoppelde records, opties van een keuzeveld en leden. Sinds 14 oktober kon nummer 12-3 record 1-23 overschrijven. Het auditlog toont wat een import heeft gewijzigd, met de oude en de nieuwe waarde.
+- Jaartallen van twee cijfers worden gelezen zoals in Excel: 00 tot en met 29 als 2000 tot en met 2029, 30 tot en met 99 als 1930 tot en met 1999. Sinds 14 oktober werd 65 het jaar 2065. Een datumveld weigert een los jaartal; tot nu toe werd dat een dag in 1905.
+- Tijden worden in jouw tijdzone geïmporteerd en geëxporteerd. Het voorbeeld noemt de tijdzone, en in een geëxporteerd bestand staat die in de kolomkop. Sinds 2 september werd een tijd uit een Excel-bestand als UTC gelezen, sinds 2 november ook uit een CSV-bestand: 14:00 werd 15:00 in Amsterdam (16:00 in de zomer) en 09:00 in New York (10:00 in de zomer). Om dat te corrigeren, importeer je hetzelfde bestand opnieuw met **Bestaande records** en koppel je alleen een uniek veld en de tijd. Sinds 14 oktober stonden de tijden in geëxporteerde bestanden in UTC zonder dat het erbij stond. Via de API blijven tijden in UTC.
+- Teksten die met `+`, `-` of `@` beginnen, zoals telefoonnummers, krijgen geen apostrof meer als een lijst naar Excel wordt geëxporteerd en weer wordt geïmporteerd. Het ging om exports sinds 14 december. Je vindt zulke teksten met het filter **Begint met** en een apostrof.
+- Valt de verbinding tijdens een import weg, dan stuurt de wizard hetzelfde deel opnieuw zonder records dubbel aan te maken. Heb je sinds 14 oktober na zo'n onderbreking opnieuw geïmporteerd, sorteer de lijst dan op **Aangemaakt op** om dubbele records te vinden.
+- Twee snelle wijzigingen in dezelfde rij, bijvoorbeeld eerst de status en dan de prioriteit, worden allebei opgeslagen. Sinds 14 oktober ging de tweede zonder melding verloren als de eerste nog werd opgeslagen.
+- **Opslaan** wacht op bestanden die nog worden geüpload. Sinds 25 oktober werd een record op dat moment zonder het bestand opgeslagen.
+- Een gast die je bij een afspraak nog aan het typen bent, wordt ook met Ctrl+Enter of Cmd+Enter uitgenodigd. Sinds 20 november viel die gast weg.
+- Zet je meerdere mappen van een e-mailaccount snel na elkaar uit, dan staan ze nu allemaal uit. Sinds 3 juli kon er een aan blijven; de berichten daarvan bleven zichtbaar, in een gedeeld account ook voor je team. Kijk het één keer na: het tabblad **Mappen** van het account onder [Koppelingen](app:settings/channels) toont wat er echt is opgeslagen.
+
+Opgeleverd in [pull request 478](https://github.com/customermates/customermates/pull/478).
+
 ## 24 december 2026: nieuwe OpenAI-modellen voor agents op je eigen sleutel [#2026-12-24-own-key-models]
 
 Een agentstap op je eigen OpenAI-sleutel draait op GPT-6.1 Terra (de standaard), GPT-6.2 Sol of GPT-6 Luna, en je betaalt de prijs die OpenAI voor het model rekent. Ze vervangen GPT-5, GPT-5 mini en GPT-5 nano, die OpenAI op 11 december 2026 heeft uitgeschakeld, en GPT-4.1 en GPT-4.1 mini, die op 14 januari 2027 stoppen. Op een Anthropic-sleutel vervangt Claude Sonnet 5.5 het model Claude Sonnet 4.5. Een stap die nog een oud model noemt, draait op de opvolger, en het transcript van de uitvoering vermeldt dat. Zie [welke modellen je kunt gebruiken](/docs/app-agents#which-models-can-i-use).
@@ -16,6 +32,14 @@ Opgeleverd in [pull request 461](https://github.com/customermates/customermates/
 In tijdzones ten westen van UTC, zoals New York of São Paulo, tonen en bewaren datumbereiken en datumfilters nu de dag die je hebt gekozen in plaats van de dag ervoor.
 
 Opgeleverd in [pull request 461](https://github.com/customermates/customermates/pull/461).
+
+## 23 december 2026: geïmporteerde bedragen waren te klein [#2026-12-23-import-amounts]
+
+Sinds 2 september kon een import een bedrag met een scheidingsteken voor duizendtallen en zonder centen duizend keer te klein opslaan: `12.500` werd 12,5. Controleer de getal- en bedragkolommen die je uit een CSV-bestand of als tekst uit Excel hebt geïmporteerd, en sinds 20 november ook bedragen uit openbare formulieren, boekingspagina's, automatiseringsregels en inkomende webhooks; een fout bedrag is altijd lager dan 1.000. Sinds 14 oktober werden geïmporteerde datums met schuine strepen, zoals `03/04/2026`, met de maand eerst gelezen; schrijf je de dag eerst, controleer dan geïmporteerde datums tot en met de 12e van een maand.
+
+De fout is hersteld, maar waarden die al zijn opgeslagen veranderen niet vanzelf. Om een import in één keer te corrigeren, importeer je hetzelfde bestand opnieuw, kies je **Bestaande records**, vergelijk je op een uniek veld, zoals de naam, en koppel je alleen dat veld en de kolom met het bedrag of de datum; het voorbeeld toont nu elke waarde zoals die wordt opgeslagen. Zijn dag en maand daar nog verwisseld, wijzig dan vóór het importeren je [Regionale opmaak](app:settings/profile?focus=formatting-locale). Zie [records importeren](/docs/app-records#how-do-i-import-or-export-records).
+
+Opgeleverd in [pull request 451](https://github.com/customermates/customermates/pull/451).
 
 ## 20 december 2026: boekingspagina's met een eigen weergave en beschikbaarheid [#2026-12-20-booking-pages]
 
@@ -35,6 +59,14 @@ Een automatisering kan **Volgens schema** starten, van elke 15 minuten tot eens 
 
 Opgeleverd in [pull request 366](https://github.com/customermates/customermates/pull/366).
 
+## 20 november 2026: nieuwe licentie voor de code buiten `ee/` [#2026-11-20-licence]
+
+Sinds 20 november 2026 valt de code buiten `ee/` onder de Sustainable Use License 1.0. Daarvoor gold de AGPL-3.0. We hebben de wijziging destijds niet aangekondigd; dat halen we in met dit bericht, dat op 25 december 2026 is toegevoegd.
+
+Je mag de code nog steeds lezen, Customermates zelf hosten en het aanpassen voor eigen interne bedrijfsdoeleinden of voor niet-commercieel en persoonlijk gebruik, gratis. Je mag het niet meer verkopen, voor anderen hosten of als white label aanbieden. Daarom noemen we Customermates source-available en niet open source. Zie [welke licenties voor Customermates gelden](/docs/licence).
+
+Code die je vóór de wijziging hebt ontvangen, blijft voor jou onder de AGPL-3.0 vallen. De laatste versie onder de AGPL-3.0 is [commit 944cda3 van 19 november 2026](https://github.com/customermates/customermates/commit/944cda3349e37c033e94ab65bde60285e4dfb609), en de enige release uit die tijd is v1.1.0. Beveiligingsupdates verschijnen alleen in nieuwere versies, onder de nieuwe licentie.
+
 ## 8 november 2026: opgeslagen weergaven en dashboards delen [#2026-11-08-shared-views]
 
 Opgeslagen lijstweergaven en dashboardweergaven kun je delen. Kies **Delen…** in het menu van een weergave om hem te tonen aan iedereen in de werkruimte of aan geselecteerde rollen, of kies **Iedereen met de link** om een openbare link met alleen-lezentoegang te publiceren die zonder inloggen opent. Iedereen ziet een gedeelde weergave met zijn eigen toegang, en een openbare link toont nooit meer dan de maker ervan zelf mag zien.
@@ -51,7 +83,7 @@ Opgeleverd in [pull request 273](https://github.com/customermates/customermates/
 
 ## 1 november 2026: algemene beschikbaarheid [#2026-11-01-general-availability]
 
-Customermates is algemeen beschikbaar, na bèta en testen sinds maart 2026. De broncode is beschikbaar (source-available): code buiten `ee/` valt onder de Sustainable Use License, en bestanden onder `ee/` gebruiken de Customermates Enterprise License. De broncode staat op [GitHub](https://github.com/customermates/customermates), en de licentievoorwaarden worden uitgelegd in [Is zelf hosten gratis, en heb ik een licentie nodig?](/docs/self-hosting#is-self-hosting-free-and-do-i-need-a-license).
+Customermates is algemeen beschikbaar, na bèta en testen sinds maart 2026. De broncode is openbaar: destijds viel de code buiten `ee/` onder de AGPL-3.0, en voor bestanden onder `ee/` gold de Customermates Commercial License. De licentie [is op 20 november gewijzigd](#2026-11-20-licence). De broncode staat op [GitHub](https://github.com/customermates/customermates), en de voorwaarden die nu gelden worden uitgelegd in [Is zelf hosten gratis, en heb ik een licentie nodig?](/docs/self-hosting#is-self-hosting-free-and-do-i-need-a-license).
 
 Je kunt Customermates Cloud gebruiken, met een gratis proefperiode, of Customermates zelf draaien met Docker; zie [Zelf hosten](/docs/self-hosting).
 

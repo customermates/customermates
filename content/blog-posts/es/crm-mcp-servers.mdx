@@ -16,6 +16,7 @@ blogPost:
   author: Benjamin Wagner
   by: por Benjamin Wagner
   date: 2026-12-23
+  updated: 2026-12-25
   tags:
     - Servidor MCP CRM
     - Claude
@@ -45,7 +46,7 @@ El nombre de cada CRM enlaza a la página de MCP del propio proveedor. «No se i
 | --- | --- | --- | --- | --- |
 | [ActiveCampaign](https://developers.activecampaign.com/page/mcp) | 454 | Solo las plantillas guardadas | Sí, campañas y plantillas de WhatsApp, con un paso de confirmación | Starter, 15 $ al mes por 1.000 contactos, facturación anual |
 | [Affinity](https://support.affinity.co/s/article/Getting-started-with-Affinity-MCP) | 113 | Sí, tras una confirmación | No | Scale, 2300 $ por usuario al año |
-| [Attio](https://docs.attio.com/mcp/overview) | 54 | Solo tareas, comentarios y vistas guardadas | No | Free, hasta 3 plazas |
+| [Attio](https://docs.attio.com/mcp/overview) | 54, la [herramienta de SQL](https://docs.attio.com/sql/overview) solo en el plan Ultra | Solo tareas, comentarios y vistas guardadas | No | Free, hasta 3 plazas |
 | [Bitrix24](https://helpdesk.bitrix24.com/open/25866707/) | No se indica | No se indica | Sí, correo | Basic Vibe+, 69 $ por organización al mes, facturación anual |
 | [Breakcold](https://docs.breakcold.com/api/mcp) | 73 | Los registros no, se archivan; las tareas, notas y campos sí | Sí, por defecto tras una vista previa | X1, 49 $ por plaza al mes |
 | [Brevo](https://developers.brevo.com/docs/mcp-protocol) | 193 | No se indica | Sí con el servidor completo; los conectores ya preparados solo crean borradores | Free |
@@ -57,9 +58,9 @@ El nombre de cada CRM enlaza a la página de MCP del propio proveedor. «No se i
 | [Dex](https://getdex.com/docs/ai/mcp-server), un CRM personal | 92 | Sí, de forma definitiva | Sí, respuestas por correo en las conversaciones que Dex ha marcado | Premium, 12 $ al mes, facturación anual, 100 operaciones al mes |
 | [EspoCRM](https://github.com/espocrm/ext-mcp) | Lo decide tu administrador | Sí | No se indica | Extensión gratuita para tu propio EspoCRM, solo para clientes de IA con MCP 2026-07-28 |
 | [Fluid CRM](https://fluidcrm.io/api-docs/) | 21 | No | No | 16 $ por plaza al mes |
-| [folk](https://developer.folk.app/mcp/overview) | 70 | Ni personas, ni empresas, ni oportunidades | Sí, campañas de correo | Standard, 24 $ por usuario al mes, facturación anual |
+| [folk](https://developer.folk.app/mcp/overview) | 70, sin contar [seis obsoletas](https://developer.folk.app/mcp/tools) | Ni personas, ni empresas, ni oportunidades | Sí, campañas de correo | Standard, 24 $ por usuario al mes, facturación anual |
 | [GoHighLevel](https://marketplace.gohighlevel.com/docs/other/mcp/) | 4, que cubren 717 acciones | Sí | Sí | No se indica |
-| [HubSpot](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server) | 49 | Solo segmentos | Solo al inscribir un contacto en una secuencia | Free |
+| [HubSpot](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server) | 49, de las que [un conector personalizado recibe 45](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/remote-mcp-server-tools) | Solo segmentos | Solo al inscribir un contacto en una secuencia | Free |
 | [Kommo](https://developers.kommo.com/reference/kommo-mcp) | 90 | Ni leads ni contactos | Sí, respuestas en chats abiertos | No se indica |
 | [Lightfield](https://docs.lightfield.app/help/settings/integrations/claude/) | 9 | Sí, se pueden restaurar | No se indica | Todos los planes, sin precio público |
 | [Microsoft Dynamics 365 Sales](https://learn.microsoft.com/en-us/dynamics365/sales/developer/connect-sales-mcp-server-agent365-tooling-gateway) | 59 | No se indica | Sí, correo | No se indica |
@@ -179,7 +180,7 @@ Customermates no tiene telefonía, envíos masivos ni secuencias de correo, y su
 
 ## ¿Cómo lo hemos comprobado?
 
-El 23 de diciembre de 2026 leímos la documentación, las páginas de ayuda y las páginas de precios de los proveedores. El número de herramientas es la cifra del propio proveedor o el número de entradas de su lista de herramientas publicada; en Affinity, Customermates y Dex es el número que devolvió el servidor. Las respuestas sobre eliminar y enviar se deducen de las herramientas publicadas y de lo que declara el proveedor, así que un «No» significa que no hay ninguna acción así documentada. No iniciamos sesión en el servidor de ningún otro proveedor ni leímos datos de clientes.
+El 23 de diciembre de 2026 leímos la documentación, las páginas de ayuda y las páginas de precios de los proveedores, y el 24 de diciembre de 2026 volvimos a leer las páginas de herramientas de Attio, folk y HubSpot. El número de herramientas es la cifra del propio proveedor o el número de entradas de su lista de herramientas publicada; en Affinity, Customermates y Dex es el número que devolvió el servidor. Las respuestas sobre eliminar y enviar se deducen de las herramientas publicadas y de lo que declara el proveedor, así que un «No» significa que no hay ninguna acción así documentada. No iniciamos sesión en el servidor de ningún otro proveedor ni leímos datos de clientes.
 
 Las listas de herramientas cambian a menudo. El 10 de noviembre de 2026 Close no documentaba ninguna acción de envío; ahora tiene dos. Si una fila está desactualizada, [escríbenos](/contact) y la corregimos indicando la fecha.
 
@@ -203,4 +204,4 @@ El servidor MCP es el lado del proveedor: ofrece los datos y las acciones. Un co
 </FaqItem>
 </Faq>
 
-Fuentes: las páginas de los proveedores enlazadas en la primera tabla, la [especificación de MCP](https://modelcontextprotocol.io/specification/2025-11-25) y nuestras propias solicitudes a los 26 servidores, todo el 23 de diciembre de 2026.
+Fuentes: las páginas de los proveedores enlazadas en la primera tabla, la [especificación de MCP](https://modelcontextprotocol.io/specification/2025-11-25) y nuestras propias solicitudes a los 26 servidores, todo el 23 de diciembre de 2026; las páginas de herramientas de Attio, folk y HubSpot, de nuevo el 24 de diciembre de 2026.

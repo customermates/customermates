@@ -16,6 +16,7 @@ blogPost:
   author: Benjamin Wagner
   by: di Benjamin Wagner
   date: 2026-12-23
+  updated: 2026-12-25
   tags:
     - Server MCP CRM
     - Claude
@@ -45,7 +46,7 @@ Il nome di ogni CRM rimanda alla pagina MCP del fornitore. «Non indicato» sign
 | --- | --- | --- | --- | --- |
 | [ActiveCampaign](https://developers.activecampaign.com/page/mcp) | 454 | Solo i modelli salvati | Sì, campagne e modelli WhatsApp, con un passaggio di conferma | Starter, $15 al mese per 1.000 contatti, fatturazione annuale |
 | [Affinity](https://support.affinity.co/s/article/Getting-started-with-Affinity-MCP) | 113 | Sì, dopo una conferma | No | Scale, $2.300 per utente all’anno |
-| [Attio](https://docs.attio.com/mcp/overview) | 54 | Solo attività, commenti e viste salvate | No | Free, fino a 3 posti |
+| [Attio](https://docs.attio.com/mcp/overview) | 54, lo [strumento SQL](https://docs.attio.com/sql/overview) solo con il piano Ultra | Solo attività, commenti e viste salvate | No | Free, fino a 3 posti |
 | [Bitrix24](https://helpdesk.bitrix24.com/open/25866707/) | Non indicato | Non indicato | Sì, e-mail | Basic Vibe+, $69 per organizzazione al mese, fatturazione annuale |
 | [Breakcold](https://docs.breakcold.com/api/mcp) | 73 | I record no, vengono archiviati; attività, note e campi sì | Sì, per impostazione predefinita dopo un’anteprima | X1, $49 per posto al mese |
 | [Brevo](https://developers.brevo.com/docs/mcp-protocol) | 193 | Non indicato | Sì con il server completo; i connettori pronti preparano solo bozze | Free |
@@ -57,9 +58,9 @@ Il nome di ogni CRM rimanda alla pagina MCP del fornitore. «Non indicato» sign
 | [Dex](https://getdex.com/docs/ai/mcp-server), un CRM personale | 92 | Sì, in modo definitivo | Sì, risposte via e-mail nelle conversazioni segnalate da Dex | Premium, $12 al mese, fatturazione annuale, 100 operazioni al mese |
 | [EspoCRM](https://github.com/espocrm/ext-mcp) | Lo decide il tuo amministratore | Sì | Non indicato | Estensione gratuita per il tuo EspoCRM, solo per client IA con MCP 2026-07-28 |
 | [Fluid CRM](https://fluidcrm.io/api-docs/) | 21 | No | No | $16 per posto al mese |
-| [folk](https://developer.folk.app/mcp/overview) | 70 | Non persone, aziende o trattative | Sì, campagne e-mail | Standard, $24 per utente al mese, fatturazione annuale |
+| [folk](https://developer.folk.app/mcp/overview) | 70, senza contare [sei strumenti deprecati](https://developer.folk.app/mcp/tools) | Non persone, aziende o trattative | Sì, campagne e-mail | Standard, $24 per utente al mese, fatturazione annuale |
 | [GoHighLevel](https://marketplace.gohighlevel.com/docs/other/mcp/) | 4, che coprono 717 azioni | Sì | Sì | Non indicato |
-| [HubSpot](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server) | 49 | Solo i segmenti | Solo inserendo un contatto in una sequenza | Free |
+| [HubSpot](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server) | 49, di cui [45 per un connettore personalizzato](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/remote-mcp-server-tools) | Solo i segmenti | Solo inserendo un contatto in una sequenza | Free |
 | [Kommo](https://developers.kommo.com/reference/kommo-mcp) | 90 | Non lead o contatti | Sì, risposte nelle chat aperte | Non indicato |
 | [Lightfield](https://docs.lightfield.app/help/settings/integrations/claude/) | 9 | Sì, ripristinabili | Non indicato | Ogni piano, nessun prezzo pubblico |
 | [Microsoft Dynamics 365 Sales](https://learn.microsoft.com/en-us/dynamics365/sales/developer/connect-sales-mcp-server-agent365-tooling-gateway) | 59 | Non indicato | Sì, e-mail | Non indicato |
@@ -179,7 +180,7 @@ Customermates non ha telefonia, invii di massa né sequenze di e-mail, e il pian
 
 ## Come abbiamo verificato?
 
-Il 23 dicembre 2026 abbiamo letto la documentazione, le pagine di assistenza e le pagine dei prezzi dei fornitori. Il numero di strumenti è quello dichiarato dal fornitore o il numero di voci nel suo elenco di strumenti pubblicato; per Affinity, Customermates e Dex è il numero restituito dal server. Le risposte su eliminazione e invio derivano dagli strumenti pubblicati e dalle dichiarazioni dei fornitori, quindi un «No» significa che nessuna azione del genere è documentata. Non abbiamo effettuato l’accesso a nessun server di altri fornitori e non abbiamo letto dati di clienti.
+Il 23 dicembre 2026 abbiamo letto la documentazione, le pagine di assistenza e le pagine dei prezzi dei fornitori, e il 24 dicembre 2026 abbiamo riletto le pagine degli strumenti di Attio, folk e HubSpot. Il numero di strumenti è quello dichiarato dal fornitore o il numero di voci nel suo elenco di strumenti pubblicato; per Affinity, Customermates e Dex è il numero restituito dal server. Le risposte su eliminazione e invio derivano dagli strumenti pubblicati e dalle dichiarazioni dei fornitori, quindi un «No» significa che nessuna azione del genere è documentata. Non abbiamo effettuato l’accesso a nessun server di altri fornitori e non abbiamo letto dati di clienti.
 
 Gli elenchi degli strumenti cambiano spesso. Il 10 novembre 2026 Close non documentava alcuna azione di invio; ora ne ha due. Se una riga è superata, [scrivici](/contact) e la correggiamo indicando la data.
 
@@ -203,4 +204,4 @@ Il server MCP è la parte del fornitore: offre i dati e le azioni. Un connettore
 </FaqItem>
 </Faq>
 
-Fonti: le pagine dei fornitori collegate nella prima tabella, la [specifica MCP](https://modelcontextprotocol.io/specification/2025-11-25) e le nostre richieste ai 26 server, tutto il 23 dicembre 2026.
+Fonti: le pagine dei fornitori collegate nella prima tabella, la [specifica MCP](https://modelcontextprotocol.io/specification/2025-11-25) e le nostre richieste ai 26 server, tutto il 23 dicembre 2026; le pagine degli strumenti di Attio, folk e HubSpot di nuovo il 24 dicembre 2026.

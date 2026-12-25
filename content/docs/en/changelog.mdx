@@ -5,6 +5,22 @@ description: "Dated list of what Customermates has shipped: view sharing, CSV an
 
 This page lists dated, shipped changes with links to their source, newest first, and the full history is in the [GitHub repository](https://github.com/customermates/customermates).
 
+## 25 December 2026: Import, export, quick changes and mail folders [#2026-12-25-import-export]
+
+- A list with name, company, email and phone can be imported at the first try, in a new workspace too. The import recognises the name column whatever your name field is called, joins first and last name, and names a missing required field before it starts. In lists created by the setup since 19 October, every row could fail until now. Columns your list has no field for are left out; the window shows which.
+- An unknown company no longer stops a row of an import. The preview says how many are new and creates them if you want, provided you may create records in that list and it requires nothing but the name. Phone numbers without a country code are read for the country shown in the preview, which you can change there; since 27 October their row failed. A record ID from another CRM is no longer mistaken for ours.
+- When you import with **Existing records**, the field you match by must now be exactly the same; only upper and lower case and extra spaces make no difference. The same holds for linked records, options of a choice field and members. Since 14 October, number 12-3 could overwrite record 1-23. The audit log shows what an import changed, with the old and the new value.
+- Two-digit years are read as in Excel: 00 to 29 as 2000 to 2029, 30 to 99 as 1930 to 1999. Since 14 October, 65 became 2065. A year alone is refused in a date field; until now it became a day in 1905.
+- Times are imported and exported in your time zone. The preview names the zone, and an exported file names it in the column heading. Since 2 September, a time from an Excel file was read as UTC, since 2 November from a CSV file too: 14:00 became 15:00 in Berlin (16:00 in summer) and 09:00 in New York (10:00 in summer). To correct it, import the same file again with **Existing records** and map only a unique field and the time. Since 14 October, exported files held times in UTC without saying so. The API stays with UTC.
+- Texts that start with `+`, `-` or `@`, such as phone numbers, no longer get an apostrophe when a list is exported to Excel and imported again. Exports since 14 December were affected. You find such texts with the filter **Starts with** and an apostrophe.
+- If the connection drops during an import, the wizard sends the same part again without creating records twice. If you imported again after such an interruption since 14 October, sort the list by **Created at** to find duplicates.
+- Two quick changes in the same row, for example the status and then the priority, are both saved. Since 14 October, the second one was lost without a word if the first was still being saved.
+- **Save** waits for files that are still uploading. Since 25 October, a record saved at that moment was saved without the file.
+- A guest you are still typing into a meeting is invited with Ctrl+Enter or Cmd+Enter too. Since 20 November the guest was left out.
+- If you switch off several folders of an email account in quick succession, all of them are now off. Since 3 July, one of them could stay on; its messages stayed visible, in a shared account for your team too. Please have a look once: the **Folders** tab of the account under [Connections](app:settings/channels) shows what is really stored.
+
+Shipped in [pull request 478](https://github.com/customermates/customermates/pull/478).
+
 ## 24 December 2026: New OpenAI models for agents on your own key [#2026-12-24-own-key-models]
 
 An agent step on your own OpenAI key runs on GPT-6.1 Terra (the default), GPT-6.2 Sol or GPT-6 Luna, and you pay OpenAI's own price for the model. They replace GPT-5, GPT-5 mini and GPT-5 nano, which OpenAI switched off on 11 December 2026, and GPT-4.1 and GPT-4.1 mini, which end on 14 January 2027. On an Anthropic key, Claude Sonnet 5.5 replaces Claude Sonnet 4.5. A step that still names an old model runs on its successor, and the transcript of the run says so. See [which models you can use](/docs/app-agents#which-models-can-i-use).
@@ -16,6 +32,14 @@ Shipped in [pull request 461](https://github.com/customermates/customermates/pul
 In time zones west of UTC, such as New York or São Paulo, date ranges and date filters now show and save the day you picked instead of the day before.
 
 Shipped in [pull request 461](https://github.com/customermates/customermates/pull/461).
+
+## 23 December 2026: Imported amounts were too small [#2026-12-23-import-amounts]
+
+Since 2 September, an import could store an amount written with a thousands separator and without cents 1,000 times too small: `12,500` became 12.5. Check number and amount columns you imported from a CSV file or as text from Excel, and amounts from public forms, booking pages, automation rules and incoming webhooks since 20 November; a wrong amount is always below 1,000. Since 14 October, imported dates with slashes such as `03/04/2026` were read month first; if you write the day first, check imported dates up to the 12th of a month.
+
+This is fixed, but values already saved do not change by themselves. To correct an import in one go, import the same file again, choose **Existing records**, match by a field that is unique, such as the name, and map only that field and the amount or date column; the preview now shows every value as it will be stored. If a date is still the wrong way round there, change your [Formatting Locale](app:settings/profile?focus=formatting-locale) before you import. See [how to import records](/docs/app-records#how-do-i-import-or-export-records).
+
+Shipped in [pull request 451](https://github.com/customermates/customermates/pull/451).
 
 ## 20 December 2026: Booking pages with their own look and availability [#2026-12-20-booking-pages]
 
@@ -35,6 +59,14 @@ An automation can start **On a schedule**, every 15 minutes up to once a month o
 
 Shipped in [pull request 366](https://github.com/customermates/customermates/pull/366).
 
+## 20 November 2026: New licence for the code outside `ee/` [#2026-11-20-licence]
+
+Since 20 November 2026 the code outside `ee/` is licensed under the Sustainable Use License 1.0. Before that it was licensed under AGPL-3.0. We did not announce the change at the time; this entry, added on 25 December 2026, makes up for that.
+
+You may still read the code, run Customermates yourself and change it for your own internal business purposes or for non-commercial and personal use, free of charge. You may no longer sell it, host it for others or white-label it. That is why we call Customermates source-available and not open source. See [which licences cover Customermates](/docs/licence).
+
+Code you received before the change stays under AGPL-3.0 for you. The last version under AGPL-3.0 is [commit 944cda3 of 19 November 2026](https://github.com/customermates/customermates/commit/944cda3349e37c033e94ab65bde60285e4dfb609), and the only release from that time is v1.1.0. Security fixes appear only in newer versions, under the new licence.
+
 ## 8 November 2026: Share saved views and dashboards [#2026-11-08-shared-views]
 
 Saved list views and dashboard views can be shared. Choose **Share…** in a view's menu to show it to everyone in the workspace or to selected roles, or choose **Anyone with the link** to publish a read-only public link that opens without signing in. Everyone sees a shared view with their own access, and a public link never shows more than its creator can see.
@@ -51,7 +83,7 @@ Shipped in [pull request 273](https://github.com/customermates/customermates/pul
 
 ## 1 November 2026: General availability [#2026-11-01-general-availability]
 
-Customermates is generally available, after beta and testing since March 2026. The source code is available: code outside `ee/` is licensed under the Sustainable Use License, and files under `ee/` use the Customermates Enterprise License. The source is on [GitHub](https://github.com/customermates/customermates), and the licensing terms are explained in [Is self-hosting free, and do I need a license?](/docs/self-hosting#is-self-hosting-free-and-do-i-need-a-license).
+Customermates is generally available, after beta and testing since March 2026. The source code is public: at that time the code outside `ee/` was licensed under AGPL-3.0, and files under `ee/` used the Customermates Commercial License. The licence [changed on 20 November](#2026-11-20-licence). The source is on [GitHub](https://github.com/customermates/customermates), and the terms that apply today are explained in [Is self-hosting free, and do I need a license?](/docs/self-hosting#is-self-hosting-free-and-do-i-need-a-license).
 
 You can use Customermates Cloud, which has a free trial, or run Customermates yourself with Docker; see [Self-hosting](/docs/self-hosting).
 

@@ -1,6 +1,6 @@
 ---
-title: "Outlook CRM Integration: Add-in, Sync or CRM Inbox"
-description: "How a CRM connects to Outlook: an add-in in Outlook, server-side email sync, or Outlook mail inside the CRM. What HubSpot, Dynamics 365 and Pipedrive offer."
+title: "Outlook CRM: Add-in, Sync or a CRM With Your Inbox"
+description: "An Outlook CRM works as an add-in, as email sync or with your mailbox inside the CRM. What HubSpot, Dynamics 365, Salesforce and Pipedrive offer."
 
 relatedHrefs:
   - /features/unified-inbox
@@ -9,14 +9,14 @@ relatedHrefs:
   - /blog/gmail-crm-integration
 
 hero:
-  title: "Outlook CRM Integration: Three Ways to Connect and Which Fits"
+  title: "Outlook CRM: three ways to connect, and which one fits"
   description: "What an Outlook add-in does and what server-side sync does, what HubSpot, Dynamics 365, Salesforce and Pipedrive offer for Outlook, why the new Outlook for Windows matters, and how to test it."
 
 blogPost:
   author: Benjamin Wagner
   by: by Benjamin Wagner
   date: 2025-12-18
-  updated: 2026-12-24
+  updated: 2026-12-25
   tags:
     - Outlook CRM Integration
     - Microsoft 365 CRM
@@ -25,7 +25,7 @@ blogPost:
 
 # Connecting Outlook to a CRM: add-in, server-side sync or the CRM's own inbox
 
-An Outlook CRM integration does one of two jobs, and good ones do both. It shows CRM records next to the email you are reading in Outlook, and it copies emails and meetings from your Microsoft 365 mailbox onto the right contact and deal. The first job is done by an Outlook add-in. The second runs on the CRM's servers, whether Outlook is open or not.
+An Outlook CRM is a CRM that works with your Outlook mailbox. It shows the client's record next to the email you are reading, or it copies emails and meetings onto the right contact and deal, and good ones do both. The first job is done by an add-in inside Outlook. The second runs on the CRM's servers, whether Outlook is open or not. Outlook has no CRM of its own: Microsoft sells one separately, Dynamics 365 Sales.
 
 So the real question is where your team wants to work. If people live in Outlook all day, pick a CRM with a solid add-in plus server-side sync. If they would rather answer email from the CRM, next to the deal and the other channels, pick a CRM that brings the mailbox in. One technical check applies to everyone: the new Outlook for Windows runs only web add-ins, so older COM or VSTO plug-ins stop working there.
 
@@ -47,7 +47,11 @@ Customermates publishes this guide. Customermates, an AI-native CRM, takes the t
 | Server-side sync | Connects the mailbox to the CRM through Exchange or Microsoft 365 and copies sent and received mail, and often meetings, to matching records | Outlook, with the CRM filling itself | Which folders sync, how fast, what happens to private mail, whether contacts and calendar sync in both directions |
 | Mailbox inside the CRM | Imports the mailbox into the CRM's inbox, where you read, reply and file mail next to the record | The CRM | Whether you can still use Outlook in parallel, whether replies go out from your real address, what happens to the calendar |
 
-Most CRMs in the next table combine the first two: an add-in for looking things up and server-side sync for completeness. The third type suits teams whose customer conversations are spread across email and chat channels, because the CRM then shows all of them in one list.
+Most CRMs in the [comparison below](#what-the-common-crms-offer-for-outlook) combine the first two: an add-in for looking things up and server-side sync for completeness. The third type suits teams whose customer conversations are spread across email and chat channels, because the CRM then shows all of them in one list.
+
+## Can you use Outlook as a CRM?
+
+For a handful of clients, partly. Outlook has contacts, categories, tasks and a calendar, and a folder per client gets you surprisingly far. What it lacks is a deal with a stage and a value, a list of open deals per person, and a history that a colleague can read when you are away. Microsoft's CRM is Dynamics 365 Sales, which is licensed separately from Microsoft 365. Once you track more than a few deals at once, a CRM connected to Outlook is less work than folders and categories.
 
 ## What the common CRMs offer for Outlook
 
@@ -133,10 +137,6 @@ There is no Outlook add-in, so CRM details are looked up in Customermates, not i
 5. Create a meeting in Outlook with a customer. Check where it shows up and whether editing it in the CRM changes Outlook.
 6. Open the add-in, if there is one, in every Outlook client your team uses, including the new Outlook for Windows.
 
-## Can you use Outlook as a CRM?
-
-For a handful of clients, partly. Outlook has contacts, categories, tasks and a calendar, and a folder per client gets you surprisingly far. What it lacks is a deal with a stage and a value, a list of open deals per person, and a history that a colleague can read when you are away. Microsoft's CRM is Dynamics 365 Sales, which is licensed separately from Microsoft 365. Once you track more than a few deals at once, a CRM connected to Outlook is less work than folders and categories.
-
 ## FAQ
 
 <Faq>
@@ -146,6 +146,10 @@ Most CRMs offer two parts. First connect your mailbox in the CRM's settings so e
 
 <FaqItem question="Is Microsoft Outlook a CRM, and does Microsoft 365 include one?">
 No. Outlook is an email and calendar client with contacts and tasks, but no deals, stages or pipeline. Microsoft's CRM is Dynamics 365 Sales, a separate subscription; Microsoft lists Sales Professional at $65 per user per month, paid yearly.
+</FaqItem>
+
+<FaqItem question="What is the best CRM for Outlook?">
+That depends on where your team works. If everyone stays in Outlook, compare the add-ins. HubSpot's runs in classic and new Outlook on Windows and Mac and on the web, but your settings for logging emails only apply while its side panel is open. Dynamics 365 Sales is Microsoft's own CRM and also synchronizes contacts with Exchange. If you would rather answer mail next to the deal and your other chats, look for a CRM that brings the mailbox in, as Customermates does on Pro and higher. The table [Which approach fits](#which-approach-fits) goes through six situations.
 </FaqItem>
 
 <FaqItem question="Do CRM add-ins work in the new Outlook for Windows?">

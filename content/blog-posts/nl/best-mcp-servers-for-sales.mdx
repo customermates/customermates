@@ -1,16 +1,16 @@
 ---
-title: "Beste MCP-servers voor sales: 8 gecontroleerd (2026)"
-description: "De beste MCP-servers voor sales, gerangschikt en gecontroleerd op 12 november 2026: HubSpot, Pipedrive, Attio, Salesforce, Gmail, Outlook, n8n, Customermates."
+title: "Beste MCP-servers voor sales: 8 gecontroleerd"
+description: "De beste MCP-servers voor sales, gecontroleerd op 12 november 2026: Attio, Customermates, Gmail, HubSpot, n8n, Outlook, Pipedrive en Salesforce."
 
 hero:
-  title: "Beste MCP-servers voor sales en klantwerk, gerangschikt en gecontroleerd"
-  description: "Acht MCP-servers voor sales en klantwerk, gerangschikt op vier controles: wie hem beheert, of hij algemeen beschikbaar is, wat hij bereikt en hoe een verkoper inlogt. Elke rij is gedateerd en van een bron voorzien."
+  title: "Beste MCP-servers voor sales en klantwerk, gecontroleerd"
+  description: "Acht MCP-servers voor sales en klantwerk, vergeleken op vier controles: wie hem beheert, of hij algemeen beschikbaar is, wat hij bereikt en hoe een verkoper inlogt. Elke rij is gedateerd en van een bron voorzien."
 
 blogPost:
   author: Benjamin Wagner
   by: door Benjamin Wagner
   date: 2026-11-12
-  updated: 2026-12-24
+  updated: 2026-12-25
   tags:
     - Beste MCP-servers
     - MCP
@@ -24,9 +24,9 @@ relatedHrefs:
   - /docs/mcp
 ---
 
-# Beste MCP-servers voor sales en klantwerk, gecontroleerd op 12 november 2026
+# Beste MCP-servers voor sales en klantwerk, gecontroleerd
 
-De beste MCP-servers voor sales zijn de servers die de leverancier van je CRM zelf beheert: de remote server van HubSpot, de gehoste servers van Pipedrive en Attio en, voor grote organisaties met beheerders, de Salesforce Hosted MCP Servers. Bij e-mail ligt het zwakker. De Gmail-server van Google is een previewversie voor ontwikkelaars die concepten maakt en labels zet maar niets verstuurt, en de Work IQ-server van Microsoft moet eerst door een tenantbeheerder worden ingeschakeld. Hieronder staan acht servers gerangschikt voor sales en klantwerk, met per server de beheerder, de hosting, de aanmelding en het schrijfbereik.
+De beste MCP-servers voor sales zijn de servers die de leverancier van je CRM zelf beheert: de remote server van HubSpot, de gehoste servers van Pipedrive en Attio en, voor grote organisaties met beheerders, de Salesforce Hosted MCP Servers. Bij e-mail ligt het zwakker. De Gmail-server van Google is een previewversie voor ontwikkelaars die concepten maakt en labels zet maar niets verstuurt, en de Work IQ-server van Microsoft moet eerst door een tenantbeheerder worden ingeschakeld. Hieronder vergelijken we acht servers voor sales en klantwerk, met per server de beheerder, de hosting, de aanmelding en het schrijfbereik.
 
 Openheid: Customermates, een source-available CRM met een eigen MCP-server, publiceert deze lijst en is een van de acht vermeldingen. Elke rij is op 12 november 2026 gecontroleerd in de documentatie of de officiële repository van de leverancier, gelinkt in de tabel. We hebben die pagina's gelezen en niet elke server draaien laten: een rij laat zien wat de leverancier documenteert, geen meting.
 
@@ -52,31 +52,33 @@ Openheid: Customermates, een source-available CRM met een eigen MCP-server, publ
   </SummaryItem>
 </ArticleSummary>
 
-## Hoe hebben we gerangschikt? [#how-we-ranked]
+## Hoe hebben we gecontroleerd? [#how-we-ranked]
 
 Vier controles, elk beantwoord met de eigen pagina's van de leverancier:
 
-1. **Wie beheert hem?** Een server die de leverancier zelf beheert, staat boven een communityproject.
-2. **Is hij algemeen beschikbaar?** Een preview, een bèta of een aankondiging van einde ondersteuning kost plaatsen.
+1. **Wie beheert hem?** Een server die de leverancier zelf beheert, telt; een communityproject telt niet.
+2. **Is hij algemeen beschikbaar?** Algemene beschikbaarheid telt; een preview, een bèta of een aankondiging van einde ondersteuning telt niet, en dat vermelden we.
 3. **Wat bereikt hij?** Klantrecords en activiteiten tellen mee, net als de gesprekken waar een verkoopweek van afhangt.
 4. **Hoe verbindt een verkoper hem?** Een OAuth-aanmelding telt; een cloudproject, een ticket bij de beheerder of een API-sleutel om te bewaken telt niet.
 
-De maatstaf is een klein team dat dicht bij klanten werkt: een paar plekken, lange e-mailgeschiedenissen, niemand die een platform beheert. Een grote Salesforce-organisatie met beheerders zou rij 5 bovenaan zetten onder de CRM-servers. Dit is een redactionele rangschikking, geen benchmark: we vergeleken documentatie, geen kwaliteit van antwoorden of snelheid. Servers voor ontwikkelaars (code, databases, browsers) laten we buiten beschouwing; voor de basis begin je bij [wat een MCP-server is](/blog/what-is-an-mcp-server).
+De maatstaf is een klein team dat dicht bij klanten werkt: een paar plekken, lange e-mailgeschiedenissen, niemand die een platform beheert. We vergeleken documentatie, geen kwaliteit van antwoorden of snelheid. Servers voor ontwikkelaars (code, databases, browsers) laten we buiten beschouwing; voor de basis begin je bij [wat een MCP-server is](/blog/what-is-an-mcp-server).
 
 ## Wat zijn de beste MCP-servers voor sales? [#ranking]
 
-| # | Server | Geschikt voor | Waar hij ophoudt |
-| --- | --- | --- | --- |
-| 1 | Remote MCP-server van HubSpot | Teams die HubSpot gebruiken en records, activiteiten en gesprekken in één server willen | Verwijdert alleen segmenten, geen records; gespreksgegevens worden geblokkeerd als gevoelige gegevens aan staan (gecontroleerd op 24 december 2026) |
-| 2 | MCP van Pipedrive | Pipelinegerichte salesteams, in elk Pipedrive-pakket | Verwijderen is niet gedocumenteerd; gebruik telt mee voor de tokenlimieten van het pakket |
-| 3 | MCP van Attio | Een eigen datamodel met lijsten, notities en taken | Verwijdert alleen taken, opmerkingen en opgeslagen weergaven (gecontroleerd op 23 december 2026); één SQL-tool zit niet in elk pakket |
-| 4 | MCP van Customermates (uitgever) | Kleine teams dicht bij klanten die de gesprekken naast de records willen, met een zelf te hosten Community Edition | Berichttools vragen Pro in de cloud; geen rechten op veldniveau; geen sequences, telefonie of facturatie |
-| 5 | Salesforce Hosted MCP Servers | Organisaties die al Salesforce gebruiken en beheerders hebben | Vraagt een beheerder, registratie van de agents en in productie verbruiksafhankelijke facturering; vanaf Starter Suite |
-| 6 | Microsoft Work IQ MCP | Outlook-mail, agenda en Teams binnen een Microsoft 365-tenant | Een globale beheerder richt hem in, plus een verbruiksafhankelijk factureringsplan in Copilot Studio |
-| 7 | Gmail-MCP-server (Google) | Threads lezen en antwoorden opstellen in Gmail | Previewversie voor ontwikkelaars; geen verzend- of verwijdertool vermeld; vraagt een eigen Google Cloud-project |
-| 8 | Instantie-MCP-server van n8n | Vaste workflows die je zelf bouwde starten vanuit een AI-client | Geen gegevensbron: bereikt alleen de workflows die je inschakelt |
+De tabel staat op alfabetische volgorde van product. Gebruik je al een van deze CRM's, begin dan met de server daarvan; [verderop](#which-fits) staan de acht per salestaak.
 
-Customermates staat vierde, niet eerste: HubSpot, Pipedrive en Attio doorstaan dezelfde vier controles en hebben veel meer gebruikers. Het staat alleen boven Salesforce vanwege de maatstaf van kleine teams. Zoek je meer CRM's met een Claude-connector, zoals Close, Breakcold, folk en Zoho CRM, dan behandelt de [ranglijst van CRM's voor Claude](/blog/claude-crm) ze. 33 CRM's in één tabel staan in [CRM voor Claude en ChatGPT](/blog/crm-mcp-servers).
+| Server | Geschikt voor | Waar hij ophoudt |
+| --- | --- | --- |
+| MCP van Attio | Een eigen datamodel met lijsten, notities en taken | Verwijdert alleen taken, opmerkingen en opgeslagen weergaven (gecontroleerd op 23 december 2026); de SQL-tool zit alleen in het [Ultra-pakket](https://docs.attio.com/sql/overview) (gecontroleerd op 24 december 2026) |
+| MCP van Customermates (uitgever) | Kleine teams dicht bij klanten die de gesprekken naast de records willen, met een zelf te hosten Community Edition | Berichttools vragen Pro in de cloud; geen rechten op veldniveau; geen sequences, telefonie of facturatie |
+| Gmail-MCP-server (Google) | Threads lezen en antwoorden opstellen in Gmail | Previewversie voor ontwikkelaars; geen verzend- of verwijdertool vermeld; vraagt een eigen Google Cloud-project |
+| Remote MCP-server van HubSpot | Teams die HubSpot gebruiken en records, activiteiten en gesprekken in één server willen | Verwijdert alleen segmenten, geen records; gespreksgegevens worden geblokkeerd als gevoelige gegevens aan staan (gecontroleerd op 24 december 2026) |
+| Microsoft Work IQ MCP | Outlook-mail, agenda en Teams binnen een Microsoft 365-tenant | Een globale beheerder richt hem in, plus een verbruiksafhankelijk factureringsplan in Copilot Studio |
+| Instantie-MCP-server van n8n | Vaste workflows die je zelf bouwde starten vanuit een AI-client | Geen gegevensbron: bereikt alleen de workflows die je inschakelt |
+| MCP van Pipedrive | Pipelinegerichte salesteams, in elk Pipedrive-pakket | Verwijderen is niet gedocumenteerd; gebruik telt mee voor de tokenlimieten van het pakket |
+| Salesforce Hosted MCP Servers | Organisaties die al Salesforce gebruiken en beheerders hebben | Vraagt een beheerder, registratie van de agents en in productie verbruiksafhankelijke facturering; vanaf Starter Suite |
+
+Zoek je meer CRM's met een Claude-connector, zoals Breakcold, Close, folk en Zoho CRM, dan behandelt de [vergelijking van CRM's voor Claude](/blog/claude-crm) ze. 33 CRM's in één tabel staan in [CRM voor Claude en ChatGPT](/blog/crm-mcp-servers).
 
 ## Welke feiten zitten achter elke rij? [#facts]
 
@@ -84,48 +86,48 @@ Gecontroleerd op 12 november 2026. "Officieel" betekent dat de leverancier zelf 
 
 | Server | Beheerder | Hosting | Aanmelding | Lezen en schrijven | Bron |
 | --- | --- | --- | --- | --- | --- |
-| HubSpot | HubSpot, officieel | Remote, `https://mcp.hubspot.com` | OAuth met PKCE, als de aangemelde gebruiker | Leest CRM-records, activiteiten, gesprekken en marketingcontent; schrijft records, activiteiten, landingspagina's, blogberichten, campagnes, e-mailconcepten, pipelines en eigenschappen; verwijdert alleen segmenten, geen records (gecontroleerd op 24 december 2026) | [Integratiegids](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server), [changelog over algemene beschikbaarheid](https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available) |
-| Pipedrive | Pipedrive, officieel | Remote, `https://mcp.pipedrive.ai/mcp` | OAuth, als jouw Pipedrive-gebruiker | Leest deals, personen, organisaties, leads en pipelinegegevens; maakt en werkt deals, contactpersonen en activiteiten bij, maakt en converteert leads; verwijderen is niet gedocumenteerd | [Functiepagina](https://www.pipedrive.com/en/features/mcp-server), [aankondiging van de lancering](https://www.pipedrive.com/en/newsroom/pipedrive-launches-native-mcp-server-bringing-crm-workflows-directly-into-ai-assistants), [ChatGPT-gids](https://support.pipedrive.com/en/article/mcp-chatgpt) |
 | Attio | Attio, officieel | Remote, `https://mcp.attio.com/mcp` | OAuth, geen API-sleutel | Zoekt, leest, maakt en werkt records, lijsten, notities, taken en opmerkingen bij; verwijdert alleen taken, opmerkingen en opgeslagen weergaven (gecontroleerd op 23 december 2026) | [MCP-documentatie van Attio](https://docs.attio.com/mcp/overview) |
-| Customermates | Customermates, officieel (ons eigen product) | Remote, in de cloud of op je eigen server | OAuth via een eigen connector in Claude en ChatGPT; API-sleutel voor CLI-clients | [[derived.mcp.tools.total]] tools: leest, maakt, werkt bij en verwijdert records in de lijsten die je inricht, plus notities, bestanden en de Kennisbank; vanaf Pro in de cloud ook berichten lezen, opstellen en versturen | [MCP-referentie](/docs/mcp), [gids voor de eigen connector](/docs/connect-custom-connector) |
-| Salesforce | Salesforce, officieel | Remote, gehost door Salesforce | OAuth; sinds 8 december 2026 registreert een beheerder elke agent, wat het aanmaken van een External Client App vervangt | Sinds december 2026 dekt één Salesforce MCP Server het hele platform (gecontroleerd op 24 december 2026); `platform/sobject-reads` is alleen-lezen; `platform/sobject-all` leest, schrijft en verwijdert; eigen servers zijn mogelijk | [Officiële repository](https://github.com/forcedotcom/mcp-hosted), [veelgestelde vragen](https://github.com/forcedotcom/mcp-hosted/wiki/FAQ), [snelstart](https://github.com/forcedotcom/mcp-hosted/wiki/Quick-Start-Guide) |
-| Microsoft Work IQ | Microsoft, officieel | Remote, één endpoint, per tenant beheerd | Microsoft Entra ID | Leest, maakt, werkt bij en verwijdert Microsoft 365-entiteiten zoals e-mails, agenda-items en Teams-chats; verstuurt e-mail via een actie | [Overzicht van Work IQ MCP](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview), [tenant inrichten](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/enable-work-iq) |
+| Customermates | Customermates, officieel (ons eigen product) | Remote, in de cloud of op je eigen server | OAuth via een eigen connector in Claude en ChatGPT; API-sleutel voor CLI-clients | Maximaal [[derived.mcp.tools.total]] tools: leest, maakt, werkt bij en verwijdert records in de lijsten die je inricht, plus notities, bestanden en de Kennisbank; vanaf Pro in de cloud ook berichten lezen, opstellen en versturen | [MCP-referentie](/docs/mcp), [gids voor de eigen connector](/docs/connect-custom-connector) |
 | Gmail | Google, officieel | Remote, `https://gmailmcp.googleapis.com/mcp/v1` | OAuth 2.0 met een OAuth-client uit je eigen Google Cloud-project | Zoekt en leest threads, toont labels en concepten, maakt concepten, voegt labels toe en haalt ze weg; een verzend- of verwijdertool wordt niet genoemd | [Configuratiegids](https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server), [MCP-referentie](https://developers.google.com/workspace/gmail/api/reference/mcp) |
+| HubSpot | HubSpot, officieel | Remote, `https://mcp.hubspot.com` | OAuth met PKCE, als de aangemelde gebruiker | Leest CRM-records, activiteiten, gesprekken en marketingcontent; schrijft records, activiteiten, landingspagina's, blogberichten, campagnes, e-mailconcepten, pipelines en eigenschappen; verwijdert alleen segmenten, geen records (gecontroleerd op 24 december 2026) | [Integratiegids](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server), [changelog over algemene beschikbaarheid](https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available) |
+| Microsoft Work IQ | Microsoft, officieel | Remote, één endpoint, per tenant beheerd | Microsoft Entra ID | Leest, maakt, werkt bij en verwijdert Microsoft 365-entiteiten zoals e-mails, agenda-items en Teams-chats; verstuurt e-mail via een actie | [Overzicht van Work IQ MCP](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview), [tenant inrichten](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/enable-work-iq) |
 | n8n | n8n, officieel | Remote, op je eigen n8n-instantie (Cloud of zelf gehost) | OAuth of een persoonlijk toegangstoken | Zoekt en start de workflows die je inschakelt; vanaf n8n 2.13.0 bouwt en bewerkt hij ook workflows | [n8n-documentatie](https://docs.n8n.io/connect/connect-to-n8n-mcp-server) |
+| Pipedrive | Pipedrive, officieel | Remote, `https://mcp.pipedrive.ai/mcp` | OAuth, als jouw Pipedrive-gebruiker | Leest deals, personen, organisaties, leads en pipelinegegevens; maakt en werkt deals, contactpersonen en activiteiten bij, maakt en converteert leads; verwijderen is niet gedocumenteerd | [Functiepagina](https://www.pipedrive.com/en/features/mcp-server), [aankondiging van de lancering](https://www.pipedrive.com/en/newsroom/pipedrive-launches-native-mcp-server-bringing-crm-workflows-directly-into-ai-assistants), [ChatGPT-gids](https://support.pipedrive.com/en/article/mcp-chatgpt) |
+| Salesforce | Salesforce, officieel | Remote, gehost door Salesforce | OAuth; sinds 8 december 2026 registreert een beheerder elke agent, wat het aanmaken van een External Client App vervangt | Sinds december 2026 dekt één Salesforce MCP Server het hele platform (gecontroleerd op 24 december 2026); `platform/sobject-reads` is alleen-lezen; `platform/sobject-all` leest, schrijft en verwijdert; eigen servers zijn mogelijk | [Officiële repository](https://github.com/forcedotcom/mcp-hosted), [veelgestelde vragen](https://github.com/forcedotcom/mcp-hosted/wiki/FAQ), [snelstart](https://github.com/forcedotcom/mcp-hosted/wiki/Quick-Start-Guide) |
 
 ## Wat moet je weten voordat je elke server verbindt? [#details]
 
-### HubSpot [#hubspot]
-
-De server van HubSpot is sinds 13 april 2026 algemeen beschikbaar voor alle HubSpot-accounts. Staan gevoelige gegevens in je account aan, dan worden gespreksgegevens via MCP geblokkeerd. Elke aanroep draait met de rechten van de aangemelde gebruiker. De CRM-zoekfunctie van HubSpot heeft geen vectorzoekopdracht: de AI vindt records via filters en eigenschappen, niet op betekenis, en sommige tools vragen betaalde hubs: offertes vragen Revenue Hub Professional of Enterprise. Routes, limieten en een uitrolchecklist staan in onze [gids over de HubSpot-MCP-server](/blog/hubspot-mcp).
-
-### Pipedrive [#pipedrive]
-
-Pipedrive kondigde zijn server op 30 juni 2026 aan voor klanten met elk pakket. Aanmelden gaat via OAuth, en de assistent ziet en wijzigt alleen wat jouw Pipedrive-gebruiker mag; acties komen in het wijzigingslogboek van Pipedrive. Het gebruik wordt beperkt door tokenbudgetten die aan je pakket hangen, en Pipedrive verkoopt extra tokens. Voor een handmatige verbinding in ChatGPT noemt de gids van Pipedrive een ChatGPT-pakket Pro, Business, Enterprise of Edu.
-
 ### Attio [#attio]
 
-Attio host zijn server op `mcp.attio.com/mcp`; je meldt je aan als jezelf en hebt geen API-sleutel nodig. De documentatie noemt Claude Desktop, Claude.ai, ChatGPT en Cursor en zegt dat schrijfacties om bevestiging vragen. Er staat geen tool in die records, lijsten of notities verwijdert (verwijderen kan alleen bij taken, opmerkingen en opgeslagen weergaven, gecontroleerd op 23 december 2026), en de tool `query-particle-sql` is niet in elk factureringspakket beschikbaar.
+Attio host zijn server op `mcp.attio.com/mcp`; je meldt je aan als jezelf en hebt geen API-sleutel nodig. De documentatie noemt Claude Desktop, Claude.ai, ChatGPT en Cursor en zegt dat schrijfacties om bevestiging vragen. Er staat geen tool in die records, lijsten of notities verwijdert (verwijderen kan alleen bij taken, opmerkingen en opgeslagen weergaven, gecontroleerd op 23 december 2026), en de tool `query-particle-sql` is alleen in het Ultra-pakket beschikbaar.
 
 ### Customermates [#customermates]
 
 Het endpoint hoort bij elk pakket, ook het gratis pakket, dat [[commercial.limit.free.apiRequestsPerMinute]] verzoeken per minuut en [[commercial.limit.free.apiRequestsPerDay]] per dag per werkruimte deelt, en het werkt ook op zelf gehoste installaties. Elke aanroep draait als de aangemelde gebruiker, met de rechten van diens rol. De server zegt tegen clients dat ze om bevestiging moeten vragen voor ze verwijderen of versturen, maar dat is een richtlijn voor de client: zodra een geautoriseerde client een tool aanroept, wordt die uitgevoerd, dus stel de goedkeuringen in je client in. De installatie kost vier stappen en staat in de [gids voor de eigen connector](/docs/connect-custom-connector).
 
-### Salesforce [#salesforce]
+### Gmail [#gmail]
 
-Een beheerder schakelt elke server in onder Setup, API Catalog, MCP Servers; standaard staan ze uit. Sinds december 2026 dekt één Salesforce MCP Server het hele platform, en agentregistratie vervangt het aanmaken van een External Client App. De agent krijgt de rechten van de aangemelde gebruiker, beveiliging op veldniveau inbegrepen, en de naam van die gebruiker staat in het auditspoor. Volgens het [prijsnieuws van 2 december 2026](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) brengt Salesforce gebruik door agents nu niet in rekening en blijven persoonlijke agents tot een maandelijks tegoed in de licenties inbegrepen; de details staan in onze [gids over Salesforce MCP](/blog/salesforce-mcp), gecontroleerd op 24 december 2026. Verwar de gehoste servers niet met de Salesforce DX-MCP-server (`@salesforce/mcp`): die lokale ontwikkelaarstool bereikte op 2 november 2026 het einde van de ondersteuning en de repository is gearchiveerd.
+De Gmail-server van Google is een Developer Preview in het Google Workspace Developer Preview Program. Je schakelt de Gmail API en de Gmail MCP API in binnen een Google Cloud-project, maakt een OAuth-client en toestemmingsscherm met de scopes `gmail.readonly` en `gmail.compose`, en verbindt vanuit een host zoals Claude. Volgens de gids van Google vraagt Claude op het web of op desktop een betaald Claude-pakket. Omdat geen enkele tool verstuurt, maakt de AI een concept en verstuur jij het vanuit Gmail.
+
+### HubSpot [#hubspot]
+
+De server van HubSpot is sinds 13 april 2026 algemeen beschikbaar voor alle HubSpot-accounts. Staan gevoelige gegevens in je account aan, dan worden gespreksgegevens via MCP geblokkeerd. Elke aanroep draait met de rechten van de aangemelde gebruiker. De CRM-zoekfunctie van HubSpot heeft geen vectorzoekopdracht: de AI vindt records via filters en eigenschappen, niet op betekenis, en sommige tools vragen betaalde hubs: offertes vragen Revenue Hub Professional of Enterprise. Routes, limieten en een uitrolchecklist staan in onze [gids over de HubSpot-MCP-server](/blog/hubspot-mcp).
 
 ### Microsoft Work IQ [#microsoft]
 
 Work IQ MCP biedt Microsoft 365 aan via enkele generieke tools die op resourcepaden werken: nieuwe workloads voegen paden toe, geen tools. Het voorbeeld van Microsoft voor het versturen van e-mail is `do_action /me/sendMail`. Het overzicht markeert alleen de tool `retrieve` als openbare preview. Een globale beheerder maakt het Work IQ-service-principal eenmalig aan, en Microsoft noemt een verbruiksafhankelijk factureringsplan in Copilot Studio als vereiste. De oudere toepassingsspecifieke Mail-server is een preview die de documentatie alleen voor achterwaartse compatibiliteit bedoelt; nieuwe projecten verwijst Microsoft naar Work IQ.
 
-### Gmail [#gmail]
-
-De Gmail-server van Google is een Developer Preview in het Google Workspace Developer Preview Program. Je schakelt de Gmail API en de Gmail MCP API in binnen een Google Cloud-project, maakt een OAuth-client en toestemmingsscherm met de scopes `gmail.readonly` en `gmail.compose`, en verbindt vanuit een host zoals Claude. Volgens de gids van Google vraagt Claude op het web of op desktop een betaald Claude-pakket. Omdat geen enkele tool verstuurt, maakt de AI een concept en verstuur jij het vanuit Gmail.
-
 ### n8n [#n8n]
 
 De server van n8n is een toegang tot je automatiseringen, niet tot klantgegevens. De eigenaar of een beheerder schakelt hem in onder Settings, Instance-level MCP, en toegang tot elke workflow is opt-in. Kies hem als een vaste reeks (klant opzoeken, taak aanmaken) telkens hetzelfde moet verlopen. Onze [gids over n8n MCP](/blog/n8n-mcp) laat een geteste uitwerking zien.
+
+### Pipedrive [#pipedrive]
+
+Pipedrive kondigde zijn server op 30 juni 2026 aan voor klanten met elk pakket. Aanmelden gaat via OAuth, en de assistent ziet en wijzigt alleen wat jouw Pipedrive-gebruiker mag; acties komen in het wijzigingslogboek van Pipedrive. Het gebruik wordt beperkt door tokenbudgetten die aan je pakket hangen, en Pipedrive verkoopt extra tokens. Voor een handmatige verbinding in ChatGPT noemt de gids van Pipedrive een ChatGPT-pakket Pro, Business, Enterprise of Edu.
+
+### Salesforce [#salesforce]
+
+Een beheerder schakelt elke server in onder Setup, API Catalog, MCP Servers; standaard staan ze uit. Sinds december 2026 dekt één Salesforce MCP Server het hele platform, en agentregistratie vervangt het aanmaken van een External Client App. De agent krijgt de rechten van de aangemelde gebruiker, beveiliging op veldniveau inbegrepen, en de naam van die gebruiker staat in het auditspoor. Volgens het [prijsnieuws van 2 december 2026](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) brengt Salesforce gebruik door agents nu niet in rekening en blijven persoonlijke agents tot een maandelijks tegoed in de licenties inbegrepen; de details staan in onze [gids over Salesforce MCP](/blog/salesforce-mcp), gecontroleerd op 24 december 2026. Verwar de gehoste servers niet met de Salesforce DX-MCP-server (`@salesforce/mcp`): die lokale ontwikkelaarstool bereikte op 2 november 2026 het einde van de ondersteuning en de repository is gearchiveerd.
 
 ## Waarom staat LinkedIn niet in de lijst? [#linkedin]
 
@@ -169,7 +171,7 @@ Een MCP-server bepaalt wat de AI mag bereiken; je client bepaalt wat hij zonder 
 
 <Faq>
 <FaqItem question="Wat zijn de beste MCP-servers voor sales?">
-Voor klantrecords staan de remote server van HubSpot, de server van Pipedrive en die van Attio volgens onze controles bovenaan, omdat elk door de leverancier wordt beheerd, met een OAuth-aanmelding te gebruiken is en kan lezen en schrijven. De Salesforce Hosted MCP Servers passen bij organisaties met beheerders, Customermates bij kleine teams dicht bij klanten. Bij e-mail is de Gmail-server van Google een preview en vraagt de Work IQ-server van Microsoft een tenantbeheerder.
+Voor klantrecords doorstaan de server van Attio, de remote server van HubSpot en de server van Pipedrive alle vier de controles: elk wordt door de leverancier beheerd, is algemeen beschikbaar, kan klantrecords lezen en schrijven en is met een OAuth-aanmelding te gebruiken. De Salesforce Hosted MCP Servers passen bij organisaties met beheerders, Customermates bij kleine teams dicht bij klanten. Bij e-mail is de Gmail-server van Google een preview en vraagt de Work IQ-server van Microsoft een tenantbeheerder.
 </FaqItem>
 
 <FaqItem question="Is er een officiële LinkedIn-MCP-server?">

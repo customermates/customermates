@@ -16,6 +16,7 @@ blogPost:
   author: Benjamin Wagner
   by: von Benjamin Wagner
   date: 2026-12-23
+  updated: 2026-12-25
   tags:
     - CRM MCP-Server
     - Claude
@@ -45,7 +46,7 @@ Der Name jedes CRM führt zur MCP-Seite des Herstellers. „Keine Angabe“ hei�
 | --- | --- | --- | --- | --- |
 | [ActiveCampaign](https://developers.activecampaign.com/page/mcp) | 454 | Nur gespeicherte Vorlagen | Ja, Kampagnen und WhatsApp-Vorlagen, mit Bestätigungsschritt | Starter, 15 USD im Monat für 1.000 Kontakte, jährlich abgerechnet |
 | [Affinity](https://support.affinity.co/s/article/Getting-started-with-Affinity-MCP) | 113 | Ja, nach einer Bestätigung | Nein | Scale, 2.300 USD pro Nutzer und Jahr |
-| [Attio](https://docs.attio.com/mcp/overview) | 54 | Nur Aufgaben, Kommentare und gespeicherte Ansichten | Nein | Free, bis 3 Plätze |
+| [Attio](https://docs.attio.com/mcp/overview) | 54, das [SQL-Werkzeug](https://docs.attio.com/sql/overview) nur im Tarif Ultra | Nur Aufgaben, Kommentare und gespeicherte Ansichten | Nein | Free, bis 3 Plätze |
 | [Bitrix24](https://helpdesk.bitrix24.com/open/25866707/) | Keine Angabe | Keine Angabe | Ja, E-Mail | Basic Vibe+, 69 USD pro Organisation und Monat, jährlich abgerechnet |
 | [Breakcold](https://docs.breakcold.com/api/mcp) | 73 | Datensätze nicht, die werden archiviert; Aufgaben, Notizen und Felder ja | Ja, standardmäßig nach einer Vorschau | X1, 49 USD pro Platz und Monat |
 | [Brevo](https://developers.brevo.com/docs/mcp-protocol) | 193 | Keine Angabe | Ja, über den vollen Server; die fertigen Connectors schreiben nur Entwürfe | Free |
@@ -57,9 +58,9 @@ Der Name jedes CRM führt zur MCP-Seite des Herstellers. „Keine Angabe“ hei�
 | [Dex](https://getdex.com/docs/ai/mcp-server), ein Personal CRM | 92 | Ja, endgültig | Ja, Antworten per E-Mail in Gesprächen, die Dex markiert hat | Premium, 12 USD im Monat, jährlich abgerechnet, 100 Vorgänge im Monat |
 | [EspoCRM](https://github.com/espocrm/ext-mcp) | Legt Ihr Admin fest | Ja | Keine Angabe | Kostenlose Erweiterung für Ihr eigenes EspoCRM, nur für KI-Clients mit MCP 2026-07-28 |
 | [Fluid CRM](https://fluidcrm.io/api-docs/) | 21 | Nein | Nein | 16 USD pro Platz und Monat |
-| [folk](https://developer.folk.app/mcp/overview) | 70 | Nicht Personen, Firmen oder Deals | Ja, E-Mail-Kampagnen | Standard, 24 USD pro Nutzer und Monat, jährlich abgerechnet |
+| [folk](https://developer.folk.app/mcp/overview) | 70, [sechs veraltete](https://developer.folk.app/mcp/tools) nicht mitgezählt | Nicht Personen, Firmen oder Deals | Ja, E-Mail-Kampagnen | Standard, 24 USD pro Nutzer und Monat, jährlich abgerechnet |
 | [GoHighLevel](https://marketplace.gohighlevel.com/docs/other/mcp/) | 4, sie decken 717 Aktionen ab | Ja | Ja | Keine Angabe |
-| [HubSpot](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server) | 49 | Nur Segmente | Nur, indem er einen Kontakt in eine Sequenz aufnimmt | Free |
+| [HubSpot](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server) | 49, davon [45 für einen eigenen Connector](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/remote-mcp-server-tools) | Nur Segmente | Nur, indem er einen Kontakt in eine Sequenz aufnimmt | Free |
 | [Kommo](https://developers.kommo.com/reference/kommo-mcp) | 90 | Nicht Leads oder Kontakte | Ja, Antworten in offenen Chats | Keine Angabe |
 | [Lightfield](https://docs.lightfield.app/help/settings/integrations/claude/) | 9 | Ja, wiederherstellbar | Keine Angabe | Jeder Tarif, kein öffentlicher Preis |
 | [Microsoft Dynamics 365 Sales](https://learn.microsoft.com/en-us/dynamics365/sales/developer/connect-sales-mcp-server-agent365-tooling-gateway) | 59 | Keine Angabe | Ja, E-Mail | Keine Angabe |
@@ -179,7 +180,7 @@ Customermates hat keine Telefonie, keinen Massenversand und keine E-Mail-Sequenz
 
 ## Wie haben wir geprüft?
 
-Wir haben am 23. Dezember 2026 die Dokumentationen, Hilfeseiten und Preisseiten der Hersteller gelesen. Die Zahl der Werkzeuge ist die Angabe des Herstellers oder die Zahl der Einträge in seiner veröffentlichten Werkzeugliste; bei Affinity, Customermates und Dex ist es die Zahl, die der Server geliefert hat. Die Antworten zum Löschen und Senden ergeben sich aus den veröffentlichten Werkzeugen und den Aussagen der Hersteller. Ein „Nein“ heißt also, dass keine solche Aktion dokumentiert ist. Wir haben uns bei keinem Server eines anderen Herstellers angemeldet und keine Kundendaten gelesen.
+Wir haben am 23. Dezember 2026 die Dokumentationen, Hilfeseiten und Preisseiten der Hersteller gelesen, die Werkzeugseiten von Attio, folk und HubSpot am 24. Dezember 2026 noch einmal. Die Zahl der Werkzeuge ist die Angabe des Herstellers oder die Zahl der Einträge in seiner veröffentlichten Werkzeugliste; bei Affinity, Customermates und Dex ist es die Zahl, die der Server geliefert hat. Die Antworten zum Löschen und Senden ergeben sich aus den veröffentlichten Werkzeugen und den Aussagen der Hersteller. Ein „Nein“ heißt also, dass keine solche Aktion dokumentiert ist. Wir haben uns bei keinem Server eines anderen Herstellers angemeldet und keine Kundendaten gelesen.
 
 Werkzeuglisten ändern sich oft. Am 10. November 2026 dokumentierte Close keine Aktion zum Senden, heute sind es zwei. Ist eine Zeile veraltet, [schreiben Sie uns](/contact), und wir korrigieren sie mit Datum.
 
@@ -203,4 +204,4 @@ Der MCP-Server ist die Seite des Herstellers: Er bietet die Daten und die Aktion
 </FaqItem>
 </Faq>
 
-Quellen: die in der ersten Tabelle verlinkten Seiten der Hersteller, die [MCP-Spezifikation](https://modelcontextprotocol.io/specification/2025-11-25) und unsere eigenen Anfragen an die 26 Server, alles am 23. Dezember 2026.
+Quellen: die in der ersten Tabelle verlinkten Seiten der Hersteller, die [MCP-Spezifikation](https://modelcontextprotocol.io/specification/2025-11-25) und unsere eigenen Anfragen an die 26 Server, alles am 23. Dezember 2026; die Werkzeugseiten von Attio, folk und HubSpot noch einmal am 24. Dezember 2026.

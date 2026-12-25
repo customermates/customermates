@@ -91,7 +91,7 @@ Only on Cloud:
 - Routines: Mate works on a schedule or when a record changes (paid plans and trial)
 - AI workspace setup in onboarding: you describe your business, and Mate builds lists, a pipeline and a dashboard to start from (paid plans and trial)
 
-Single sign-on and white-labelling are not built into either edition; both are available as contracted work under an enterprise agreement (see [Compare editions](https://customermates.com/docs/compare-editions)).
+Single sign-on and white-labelling are not built into either edition (see [Compare editions](https://customermates.com/docs/compare-editions)).
 
 ## Product film
 
@@ -115,7 +115,7 @@ Customermates runs Cloud for you. The Community Edition you host yourself, witho
 | Records | per plan; the Free plan has a record limit ([plans](https://customermates.com/pricing)) | unlimited |
 | Unified inbox and calendar sync | from the Pro plan | no (Cloud feature) |
 | Mate (hosted assistant), Routines, AI workspace setup | paid plans and trial | no (Cloud feature); your own AI client through MCP works |
-| Single sign-on, white-labelling | Not built in; contracted work by agreement | Not built in; contracted work by agreement |
+| Single sign-on, white-labelling | Not built in | Not built in |
 
 If you want the full decision guide, see the [Self-hosting docs](https://customermates.com/docs/self-hosting).
 
