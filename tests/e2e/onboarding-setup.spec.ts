@@ -187,6 +187,92 @@ test("the questions go back one screen at a time and stop at the first question"
   expect(errors).toEqual([]);
 });
 
+test("the answers are still there and the questions go on where the owner was when the tab is opened again", async ({
+  page,
+  database,
+  workspace,
+}) => {
+  const errors = collectPageErrors(page);
+  const companyId = await openQuestionsOfNewWorkspace(page, database, workspace, uniqueWorkspaceName("Closed Tab"));
+  await clickHydrated(page.locator("#setup-workWith-clients"));
+  await clickHydrated(page.locator("#setup-purpose-deals"));
+  await clickHydrated(page.locator("#setup-question-continue"));
+  await expect(heading(page, setup.questions.mainSteps.label)).toBeVisible();
+  await expect
+    .poll(async () => {
+      const { rows } = await database.query<{ workWith: string | null; purpose: string[] | null; start: unknown }>(
+        `SELECT answers->'workWith'->'value'->>'value' AS "workWith",
+                answers->'purpose'->'value'->'values' AS purpose,
+                answers->'existingData' AS start
+           FROM "WorkspaceSetup" WHERE "companyId"=$1`,
+        [companyId],
+      );
+      return rows;
+    })
+    .toEqual([{ workWith: "clients", purpose: ["deals"], start: null }]);
+
+  await page.reload();
+
+  await expect(heading(page, setup.questions.mainSteps.label)).toBeVisible();
+  await clickHydrated(page.locator("#setup-question-back"));
+  await expect(page.locator("#setup-purpose-deals")).toBeChecked();
+  await clickHydrated(page.locator("#setup-question-back"));
+  await expect(page.locator("#setup-workWith-clients")).toBeChecked();
+  expect(errors).toEqual([]);
+});
+
+test("a part of the setup that failed is built again from the dashboard", async ({
+  page,
+  database,
+  workspace,
+}, testInfo) => {
+  const errors = collectPageErrors(page);
+  const companyId = await openWorkspaceWithTeam(page, database, workspace, uniqueWorkspaceName("Try Again"), "solo");
+  await completeSetupStepInDatabase(page);
+  const now = new Date().toISOString();
+  const phases = Object.fromEntries(
+    ["knowledgeBase", "dataModel", "views", "records", "dashboard"].map((key) => [
+      key,
+      {
+        status: key === "knowledgeBase" ? "failed" : "completed",
+        error: key === "knowledgeBase" ? "generation" : null,
+        attempts: 1,
+        retryFrom: 0,
+        claimedAt: now,
+        startedAt: now,
+        finishedAt: now,
+      },
+    ]),
+  );
+  await database.query(
+    'UPDATE "WorkspaceSetup" SET status=\'completed\', phases=$2::jsonb, "confirmedAt"=NOW(), "finishedAt"=NOW() WHERE "companyId"=$1',
+    [companyId, JSON.stringify(phases)],
+  );
+  await page.reload();
+  await clickHydrated(page.locator("#onboarding-channel-skip"));
+  await expect(page).toHaveURL(appUrlPattern(await workspaceSlugOf(database, companyId), "/dashboard$"));
+  await dashboardLoaded(page);
+
+  const notice = page.locator('[data-unfinished-setup="failed"]');
+  await expect(notice).toContainText(setup.build.failedTitle);
+  const failedPart = notice.locator('[data-phase="knowledgeBase"]');
+  await expect(failedPart).toContainText(setup.build.phases.knowledgeBase);
+  await expect(failedPart).toContainText(setup.failures.generation);
+  await page.screenshot({ path: testInfo.outputPath("setup-unfinished-notice.png"), fullPage: true });
+  await clickHydrated(failedPart.getByRole("button"));
+
+  await expect
+    .poll(async () => {
+      const { rows } = await database.query<{ retryFrom: number }>(
+        `SELECT (phases->'knowledgeBase'->>'retryFrom')::int AS "retryFrom" FROM "WorkspaceSetup" WHERE "companyId"=$1`,
+        [companyId],
+      );
+      return rows;
+    })
+    .toEqual([{ retryFrom: 1 }]);
+  expect(errors).toEqual([]);
+});
+
 test("the suggested steps reorder by dragging and by keyboard", async ({ page, database, workspace }) => {
   const errors = collectPageErrors(page);
   await openQuestionsOfNewWorkspace(page, database, workspace, uniqueWorkspaceName("Drag Studio"));

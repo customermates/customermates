@@ -31,6 +31,7 @@ vi.mock("next/dynamic", () => ({
     },
 }));
 vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock("@/app/components/workspace-setup/unfinished-setup-notice", () => ({ UnfinishedSetupNotice: () => null }));
 vi.mock("@/app/components/topbar-actions-context", () => ({
   useSetTopBarActions: (actions: unknown) => harness.topBar.push(actions),
 }));

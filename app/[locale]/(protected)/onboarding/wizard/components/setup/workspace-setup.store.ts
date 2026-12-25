@@ -32,6 +32,8 @@ import { buildPhaseStillRunning } from "./setup-build-state";
 import {
   answersPayload,
   displayedFollowUpValue,
+  firstOpenQuestionIndex,
+  givenAnswersPayload,
   mergeServerAnswers,
   missingParts,
   answerComplete,
@@ -56,12 +58,14 @@ export class WorkspaceSetupStore {
   pending: SetupCommand | null = null;
   private hydratedSetupId: string | null | undefined = undefined;
   private refreshGeneration = 0;
+  private givenAnswersSaved: Promise<unknown> = Promise.resolve();
 
   constructor(public readonly rootStore: RootStore) {
-    makeAutoObservable<this, "hydratedSetupId" | "refreshGeneration">(this, {
+    makeAutoObservable<this, "hydratedSetupId" | "refreshGeneration" | "givenAnswersSaved">(this, {
       rootStore: false,
       hydratedSetupId: false,
       refreshGeneration: false,
+      givenAnswersSaved: false,
     });
   }
 
@@ -158,7 +162,7 @@ export class WorkspaceSetupStore {
       this.answers = setup?.interview.answers ?? {};
       this.touched.clear();
       this.followUpDrafts = {};
-      this.questionIndex = 0;
+      this.questionIndex = firstOpenQuestionIndex(this.questions, this.answers);
       this.adjusting = false;
       this.missingShown = false;
       return;
@@ -194,7 +198,15 @@ export class WorkspaceSetupStore {
 
   recordQuestion = async () => {
     if (!this.setup || this.adjusting) return;
-    await recordWorkspaceSetupQuestionAction({ setupId: this.setup.id, question: this.currentQuestion.id });
+    const setupId = this.setup.id;
+    const question = this.currentQuestion.id;
+    if (this.touched.size) {
+      const answers = toJS(givenAnswersPayload(toJS(this.answers)));
+      const saving = saveWorkspaceSetupAnswersAction({ setupId, answers, followUpAnswers: [] });
+      this.givenAnswersSaved = saving.catch(() => undefined);
+      await saving;
+    }
+    await recordWorkspaceSetupQuestionAction({ setupId, question });
   };
 
   get canChangeAnswers(): boolean {
@@ -250,6 +262,7 @@ export class WorkspaceSetupStore {
       const setup = this.setup;
       if (!setup || this.missingAnswers.length) return null;
       const answers = toJS(answersPayload(toJS(this.answers)));
+      await this.givenAnswersSaved;
       if (this.adjusting && setup.status === "planned") {
         const adjusted = await adjustWorkspaceSetupAction({ setupId: setup.id, answers, followUpAnswers: [] });
         if (adjusted.ok) await this.planRequested();

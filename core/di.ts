@@ -2935,6 +2935,7 @@ import { WorkspaceSetupInterviewService } from "@/ee/workspace-setup/workspace-s
 import { WorkspaceSetupPlanner } from "@/ee/workspace-setup/workspace-setup-planner";
 import { WorkspaceSetupBuildService } from "@/ee/workspace-setup/workspace-setup-build.service";
 import { StartWorkspaceSetupInteractor } from "@/ee/workspace-setup/start-workspace-setup.interactor";
+import { GetUnfinishedSetupInteractor } from "@/ee/workspace-setup/get-unfinished-setup.interactor";
 import { GetWorkspaceSetupStatusInteractor } from "@/ee/workspace-setup/get-workspace-setup-status.interactor";
 import { SaveWorkspaceSetupAnswersInteractor } from "@/ee/workspace-setup/save-workspace-setup-answers.interactor";
 import { RecordWorkspaceSetupQuestionInteractor } from "@/ee/workspace-setup/record-workspace-setup-question.interactor";
@@ -2990,6 +2991,8 @@ export const getStartWorkspaceSetupInteractor = () =>
   );
 export const getGetWorkspaceSetupStatusInteractor = () =>
   new GetWorkspaceSetupStatusInteractor(getWorkspaceSetupRepo(), getAgentUsageService(), getRecordRepo());
+export const getGetUnfinishedSetupInteractor = () =>
+  new GetUnfinishedSetupInteractor(getWorkspaceSetupRepo(), getPermissionService());
 export const getSaveWorkspaceSetupAnswersInteractor = () =>
   new SaveWorkspaceSetupAnswersInteractor(getWorkspaceSetupRepo());
 export const getRecordWorkspaceSetupQuestionInteractor = () =>

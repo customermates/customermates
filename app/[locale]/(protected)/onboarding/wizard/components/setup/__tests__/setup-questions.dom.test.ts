@@ -94,13 +94,22 @@ describe("SetupQuestions", () => {
     expect(store.currentQuestion.id).toBe("purpose");
   });
 
-  it("records which page the owner reached, without the answers", () => {
+  it("saves the answers with the next page and records which page the owner reached", async () => {
     render();
     expect(harness.recordQuestion).toHaveBeenCalledExactlyOnceWith({ setupId: SETUP_ID, question: "workWith" });
+    expect(harness.save).not.toHaveBeenCalled();
 
-    act(() => container.querySelector<HTMLButtonElement>("#setup-workWith-clients")?.click());
+    await act(async () => {
+      container.querySelector<HTMLButtonElement>("#setup-workWith-clients")?.click();
+      await Promise.resolve();
+    });
     act(() => container.querySelector<HTMLButtonElement>("#setup-purpose-deals")?.click());
 
+    expect(harness.save).toHaveBeenCalledExactlyOnceWith({
+      setupId: SETUP_ID,
+      answers: { workWith: { format: "singleChoice", value: "clients" } },
+      followUpAnswers: [],
+    });
     expect(harness.recordQuestion).toHaveBeenCalledTimes(2);
     expect(harness.recordQuestion).toHaveBeenLastCalledWith({ setupId: SETUP_ID, question: "purpose" });
   });
@@ -267,6 +276,7 @@ describe("SetupQuestions", () => {
     openLastQuestion("ownWork");
     expect(container.querySelector("#setup-pricing-fixedPrice")).toBeNull();
 
+    harness.save.mockClear();
     act(() => container.querySelector<HTMLButtonElement>(`#setup-existingData-${choice}`)?.click());
     expect(harness.save).not.toHaveBeenCalled();
     await showPlan();

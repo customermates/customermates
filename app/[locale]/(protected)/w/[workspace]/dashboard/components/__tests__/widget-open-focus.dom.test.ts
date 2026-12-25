@@ -24,6 +24,7 @@ vi.mock("next/dynamic", () => ({
     ({ children }: { children?: ReactNode }) =>
       createElement("div", { "data-responsive-grid": true }, children),
 }));
+vi.mock("@/app/components/workspace-setup/unfinished-setup-notice", () => ({ UnfinishedSetupNotice: () => null }));
 vi.mock("@/app/components/topbar-actions-context", () => ({ useSetTopBarActions: vi.fn() }));
 vi.mock("@/app/components/agent-chat/suggested-questions", () => ({ AgentStarterActions: () => null }));
 vi.mock("@/hooks/use-touch-input", () => ({ useTouchInput: () => false }));

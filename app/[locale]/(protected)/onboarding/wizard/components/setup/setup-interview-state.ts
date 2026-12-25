@@ -1,5 +1,5 @@
 import type { SetupAnswer, SetupAnswerValue, SetupAnswers } from "@/features/workspace-setup/setup-answers.schema";
-import type { SetupQuestionPart } from "@/features/workspace-setup/setup-interview";
+import type { SetupQuestion, SetupQuestionPart } from "@/features/workspace-setup/setup-interview";
 import type { WorkspaceSetupStatusView, WorkspaceSetupView } from "@/ee/workspace-setup/workspace-setup-status";
 import type { SetupFollowUpQuestion } from "@/ee/workspace-setup/workspace-setup.schema";
 
@@ -155,6 +155,21 @@ export function answersPayload(answers: SetupAnswers): Partial<Record<string, Se
     payload[part.id] = sanitizeAnswerValue(value);
   }
   return payload;
+}
+
+export function givenAnswersPayload(answers: SetupAnswers): Partial<Record<string, SetupAnswerValue | null>> {
+  const missing = new Set(missingParts(answers));
+  return Object.fromEntries(
+    Object.entries(answersPayload(answers)).filter(([id]) => answers[id] !== undefined && !missing.has(id)),
+  );
+}
+
+export function firstOpenQuestionIndex(questions: readonly SetupQuestion[], answers: SetupAnswers): number {
+  const missing = new Set(missingParts(answers));
+  const open = questions.findIndex(
+    ({ parts }) => parts.every((part) => !answers[part.id]) || parts.some((part) => missing.has(part.id)),
+  );
+  return open === -1 ? Math.max(questions.length - 1, 0) : open;
 }
 
 export function mergeServerAnswers(
