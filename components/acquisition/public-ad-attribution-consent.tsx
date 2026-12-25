@@ -201,7 +201,7 @@ export function PublicAdAttributionConsentCard() {
         aria-describedby="ad-attribution-consent-description"
         aria-labelledby="ad-attribution-consent-title"
         aria-live="polite"
-        className="flex max-h-[min(30dvh,9.5rem)] w-[min(72rem,calc(100dvw-var(--viewport-gutter)-var(--viewport-gutter)-var(--safe-left)-var(--safe-right)))] flex-col gap-2 overflow-hidden bg-card p-3 text-card-foreground shadow-lg data-[keep-clear=covering]:invisible lg:max-h-[min(30dvh,12rem)] lg:flex-row lg:gap-6 lg:px-5"
+        className="flex max-h-[min(30dvh,9.5rem)] w-[min(72rem,calc(100dvw-var(--viewport-gutter)-var(--viewport-gutter)-var(--safe-left)-var(--safe-right)))] flex-col gap-2 overflow-hidden bg-card p-3 text-card-foreground shadow-lg data-[keep-clear=covering]:invisible lg:max-h-[min(30dvh,12rem)] lg:flex-row lg:gap-6 lg:px-5 print:hidden"
         data-keep-clear={coveringKeepClear ? "covering" : undefined}
         data-testid="ad-attribution-consent-card"
         role="dialog"

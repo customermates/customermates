@@ -42,7 +42,7 @@ export function PublicScrollport({
     <div
       ref={scrollportRef}
       data-public-scrollport
-      className="relative flex h-svh flex-col overflow-y-auto bg-background [--table-sticky-top:4rem] [--toc-sticky-top:4rem] [--toc-anchor-offset:5rem] xl:[--table-sticky-top:3.5rem] xl:[--toc-sticky-top:3.5rem] xl:[--toc-anchor-offset:4.5rem]"
+      className="relative flex h-svh flex-col overflow-y-auto bg-background [--table-sticky-top:4rem] [--toc-sticky-top:4rem] [--toc-anchor-offset:5rem] xl:[--table-sticky-top:3.5rem] xl:[--toc-sticky-top:3.5rem] xl:[--toc-anchor-offset:4.5rem] print:block print:h-auto print:overflow-visible"
       onScroll={rememberPosition}
     >
       <header className="sticky top-0 z-50 flex shrink-0 flex-col bg-background">

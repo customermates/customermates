@@ -293,6 +293,9 @@ test.describe("ad consent bar", () => {
         const scrolled = await settledBar(page);
         expect(scrolled.visible, `${size}: bar shown below the hero`).toBe(true);
         expect(scrolled.covers, `${size}: below the hero`).toEqual([]);
+
+        await page.emulateMedia({ media: "print" });
+        await expect(page.getByTestId("ad-attribution-consent-card"), `${size}: on paper`).toBeHidden();
         expect(errors, size).toEqual([]);
       } finally {
         await context.close();

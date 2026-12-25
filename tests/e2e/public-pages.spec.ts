@@ -824,6 +824,38 @@ test.describe("the cards of the home page that lie on top of each other", () => 
   });
 });
 
+test.describe("a printed page", () => {
+  test("holds the whole text, and nothing lies over it", async ({ browser }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      await page.emulateMedia({ media: "print" });
+      for (const path of ["/privacy", "/blog/ai-crm", "/docs/app-records"]) {
+        await page.goto(publicPath(path));
+        await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+        const paper = await page.evaluate(() => {
+          const named = (element: Element) => `${element.localName} ${element.getAttribute("data-slot") ?? element.id}`;
+          const cut = [];
+          for (let box = document.querySelector("h1")!.parentElement!; box.parentElement; box = box.parentElement)
+            if (/auto|scroll/.test(getComputedStyle(box).overflowY) && box.scrollHeight > box.clientHeight + 1)
+              cut.push(named(box));
+          const over = [...document.body.querySelectorAll("*")]
+            .filter((element) => getComputedStyle(element).position === "fixed")
+            .filter((element) => element.checkVisibility() && element.clientHeight > 1)
+            .map(named);
+          return { cut, over, screens: document.documentElement.scrollHeight / window.innerHeight };
+        });
+        expect.soft(paper.cut, path).toEqual([]);
+        expect.soft(paper.over, path).toEqual([]);
+        expect.soft(paper.screens, path).toBeGreaterThan(5);
+      }
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+});
+
 test.describe("public page third parties", () => {
   test("a plain homepage visit requests no affiliate script and no outside badge or flag image", async ({
     browser,

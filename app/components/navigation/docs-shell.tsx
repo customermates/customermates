@@ -25,12 +25,12 @@ export function DocsShell({ appMode, children }: Props) {
   );
 
   return (
-    <SidebarProvider>
+    <SidebarProvider className="print:block print:h-auto">
       <DocsSidebar />
 
       <SidebarInset
         ref={columnRef}
-        className="min-w-0 overflow-y-auto overflow-x-clip"
+        className="min-w-0 overflow-y-auto overflow-x-clip print:block print:overflow-visible print:[&_#scroll-container]:overflow-visible"
         onScrollCapture={rememberPosition}
       >
         <DocsTopBar appMode={appMode} />

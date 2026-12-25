@@ -102,7 +102,7 @@ export const DocsSidebar = observer(() => {
   const closeMobileSidebar = () => setOpenMobile(false);
 
   return (
-    <Sidebar collapsible="icon" variant="inset">
+    <Sidebar className="print:hidden" collapsible="icon" variant="inset">
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
