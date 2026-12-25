@@ -30,6 +30,7 @@ import { useTranslations } from "next-intl";
 
 import { AppChip } from "@/components/chip/app-chip";
 import { ClickableChip } from "@/components/chip/clickable-chip";
+import { SelectionValueSkeleton } from "@/components/forms/selection-loading";
 import { RecordTypeGlyph } from "@/components/records/record-type-glyph";
 import { recordTypeIcon } from "@/components/records/record-type-icon";
 import { Button } from "@/components/ui/button";
@@ -220,34 +221,40 @@ function useFlowLabels(model: RecordModelView) {
 }
 
 function useCalculationExample(store: FieldModalStore) {
-  const [preview, setPreview] = useState<{ key: string; data: CalculationPreview } | null>(null);
+  const [answer, setAnswer] = useState<{ key: string; typeId: string; data: CalculationPreview | null } | null>(null);
   const [recordId, setRecordId] = useState<string | undefined>(undefined);
   const complete = store.isCalculated && store.calculationIssues.length === 0;
   const key = JSON.stringify([store.typeId, toJS(store.form.expression), recordId]);
   useEffect(() => {
     if (!complete) return;
     let current = true;
+    const [typeId, expression, id] = JSON.parse(key) as [string, CalculationExpression, string | undefined];
+    const settle = (data: CalculationPreview | null) => {
+      if (current) setAnswer({ key, typeId, data });
+    };
     const timer = setTimeout(() => {
-      const [typeId, expression, id] = JSON.parse(key) as [string, CalculationExpression, string | undefined];
       previewCalculationAction({ typeId, expression, ...(id ? { recordId: id } : {}) })
         .then((result) => {
-          if (current && result.ok) setPreview({ key, data: result.data });
-          else notifyIfWorkspaceChanged(result);
+          if (!result.ok) notifyIfWorkspaceChanged(result);
+          settle(result.ok ? result.data : null);
         })
-        .catch(reportApplicationError);
+        .catch((error) => {
+          settle(null);
+          reportApplicationError(error);
+        });
     }, 300);
     return () => {
       current = false;
       clearTimeout(timer);
     };
   }, [complete, key]);
-  const data = complete && preview?.key === key ? preview.data : null;
-  const next = () => {
-    if (!data?.recordId || data.examples.length < 2) return;
-    const index = data.examples.findIndex((example) => example.recordId === data.recordId);
-    setRecordId(data.examples[(index + 1) % data.examples.length].recordId);
-  };
-  return { complete, data, next };
+  const loading = complete && answer?.key !== key;
+  const data = complete && answer?.typeId === store.typeId ? answer.data : null;
+  const examples = data?.examples ?? [];
+  const shownId = (loading && recordId) || data?.recordId;
+  const shown = examples.findIndex((example) => example.recordId === shownId);
+  const next = () => setRecordId(examples[(shown + 1) % examples.length].recordId);
+  return { loading, data, title: examples[shown]?.title, next: examples.length > 1 ? next : undefined };
 }
 
 const CalculationComposer = observer(function CalculationComposer({ store }: { store: FieldModalStore }) {
@@ -538,9 +545,9 @@ export const CalculationFlow = observer(function CalculationFlow({ store }: { st
         name={fieldLabel}
       />
 
-      {example.data && (
-        <div data-calculation-example="">
-          {example.data?.value === null || example.data?.recordId === null ? (
+      {(example.data || example.loading) && (
+        <div aria-busy={example.loading || undefined} data-calculation-example="">
+          {!example.loading && example.data && (example.data.value === null || example.data.recordId === null) ? (
             <FlowRow>
               <span className="text-muted-foreground">
                 {example.data.value?.state === "restricted"
@@ -554,7 +561,9 @@ export const CalculationFlow = observer(function CalculationFlow({ store }: { st
             <FlowRow
               end={
                 <>
-                  {example.data?.value && (
+                  {example.loading && <SelectionValueSkeleton />}
+
+                  {!example.loading && example.data?.value && (
                     <RecordValue
                       field={{
                         ...store.inputDefinition,
@@ -570,11 +579,12 @@ export const CalculationFlow = observer(function CalculationFlow({ store }: { st
                     />
                   )}
 
-                  {(example.data?.examples.length ?? 0) > 1 && (
+                  {example.next && (
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Button
                           aria-label={t("RecordModel.calculationFlow.example.next")}
+                          className="-my-1"
                           size="icon-xs"
                           type="button"
                           variant="ghost"
@@ -590,10 +600,13 @@ export const CalculationFlow = observer(function CalculationFlow({ store }: { st
                 </>
               }
             >
-              <span className="truncate font-medium">
-                {example.data?.examples.find((candidate) => candidate.recordId === example.data?.recordId)?.title ??
-                  t("RecordModel.calculationFlow.example.title")}
-              </span>
+              {example.loading && example.title === undefined ? (
+                <SelectionValueSkeleton barClassName="w-32" />
+              ) : (
+                <span className="truncate font-medium">
+                  {example.title ?? t("RecordModel.calculationFlow.example.title")}
+                </span>
+              )}
             </FlowRow>
           )}
         </div>

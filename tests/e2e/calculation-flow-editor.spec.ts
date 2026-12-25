@@ -40,7 +40,7 @@ test("edits an existing snapshot as a lookup with an Updates mode and keeps its 
   await expect(flow.locator('[data-calculation-node="linked"]')).toContainText("Take");
   await expect(calculationChip(page, "value")).toHaveText("Price");
   await expect(flow.locator('[data-calculation-node="result"]')).toContainText("Money");
-  await expect(flow.locator("[data-calculation-example]")).toBeVisible();
+  await expect(flow.locator("[data-calculation-example]:not([aria-busy])")).toBeVisible();
   await expect(flow.locator("[data-calculation-sentence]")).toHaveText(
     "Quoted unit price shows the Price of the linked Service. It is saved when Pricing changes to Saved price. People can type over it.",
   );

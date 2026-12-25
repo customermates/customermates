@@ -39,6 +39,7 @@ export const domTestFiles = [
   "app/**/records/**/components/__tests__/use-record-deletion.dom.test.ts",
   "app/**/records/**/components/__tests__/record-import-dialog.dom.test.ts",
   "app/**/records/**/components/__tests__/xlsx-import-wizard.dom.test.ts",
+  "app/**/configure/components/__tests__/calculation-example.dom.test.tsx",
   "app/**/configure/components/__tests__/calculation-literal-input.dom.test.ts",
   "app/**/configure/components/__tests__/configure-graph-skeleton.dom.test.ts",
   "app/**/configure/components/__tests__/field-modal.dom.test.ts",
