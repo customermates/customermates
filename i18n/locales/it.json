@@ -1158,10 +1158,12 @@
       "webhookNotSubscribed": "Nel webhook non è selezionato l’evento delle automazioni."
     },
     "disabledReason": {
+      "adminPaused": "Disattivata da un amministratore. Solo il proprietario può riattivarla.",
       "disabledByUser": "Disattivata.",
       "ownerInactive": "Disattivata perché il proprietario non è più un membro attivo.",
       "ownerMissing": "Disattivata perché non ha un proprietario.",
-      "planPaused": "Disattivata perché il piano consente meno automazioni attive. Si riattiva quando il piano lo permette."
+      "planPaused": "Disattivata perché il piano consente meno automazioni attive. Si riattiva quando il piano lo permette.",
+      "repeatedFailures": "Disattivata perché le sue ultime esecuzioni sono tutte non riuscite. Guarda le esecuzioni, correggi la causa e riattivala."
     },
     "effect": {
       "agent": "Chiedi a un agente",
@@ -1385,6 +1387,13 @@
         "title": "Imposta un campo"
       },
       "title": "Aggiungi un passaggio"
+    },
+    "pausedReason": {
+      "adminPaused": "Messa in pausa da un amministratore",
+      "ownerInactive": "Proprietario non più attivo",
+      "ownerMissing": "Nessun proprietario",
+      "planPaused": "Il piano ne consente meno",
+      "repeatedFailures": "Ultime esecuzioni non riuscite"
     },
     "preview": {
       "alreadyFired": "{count, plural, one {# record è già stato elaborato} other {# record sono già stati elaborati}}",

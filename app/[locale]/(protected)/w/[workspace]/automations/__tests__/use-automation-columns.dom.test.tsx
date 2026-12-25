@@ -178,11 +178,37 @@ describe("automation list columns", () => {
   });
 
   it("shows a paused row with its plan note and disables the switch when not allowed", () => {
-    render({ entry: item({ enabled: false, disabledReason: "planPaused" }), canToggle: refused });
+    render({ entry: item({ kind: "routine", enabled: false, disabledReason: "planPaused" }), canToggle: refused });
 
     expect(cell("enabled")?.textContent).toContain("Automations.builder.paused");
     expect(cell("enabled")?.textContent).toContain("RoutineModal.planPaused");
     expect(switchOf().disabled).toBe(true);
+  });
+
+  it.each([
+    ["routine", "repeatedFailures", "repeatedFailures"],
+    ["routine", "adminPaused", "adminPaused"],
+    ["routine", "ownerUnavailable", "ownerInactive"],
+    ["rule", "ownerInactive", "ownerInactive"],
+    ["rule", "ownerMissing", "ownerMissing"],
+    ["rule", "planPaused", "planPaused"],
+  ] as const)("says under the switch why a %s was paused by %s", (kind, disabledReason, shown) => {
+    render({ entry: item({ kind, enabled: false, disabledReason }) });
+
+    expect(cell("enabled")?.querySelector("[data-automation-paused-reason]")?.textContent).toBe(
+      `Automations.pausedReason.${shown}`,
+    );
+  });
+
+  it.each([
+    ["the person switched it off", item({ enabled: false, disabledReason: "disabledByUser" })],
+    ["the owner switched it off", item({ kind: "routine", enabled: false, disabledReason: "ownerPaused" })],
+    ["the reason is not known", item({ enabled: false, disabledReason: "somethingNew" })],
+    ["it is on again", item({ enabled: true, disabledReason: "adminPaused" })],
+  ])("names no reason when %s", (_case, entry) => {
+    render({ entry });
+
+    expect(cell("enabled")?.querySelector("[data-automation-paused-reason]")).toBeNull();
   });
 
   it("keeps the same switch with its focus while a change is saved, and ignores a press meanwhile", () => {

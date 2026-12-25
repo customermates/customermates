@@ -1158,10 +1158,12 @@
       "webhookNotSubscribed": "L’évènement des automatisations n’est pas sélectionné dans le webhook."
     },
     "disabledReason": {
+      "adminPaused": "Désactivée par un administrateur. Seul son propriétaire peut la réactiver.",
       "disabledByUser": "Désactivée.",
       "ownerInactive": "Désactivée, car son propriétaire n’est plus un membre actif.",
       "ownerMissing": "Désactivée, car elle n’a pas de propriétaire.",
-      "planPaused": "Désactivée, car la formule autorise moins d’automatisations actives. Elle se réactive dès que la formule le permet."
+      "planPaused": "Désactivée, car la formule autorise moins d’automatisations actives. Elle se réactive dès que la formule le permet.",
+      "repeatedFailures": "Désactivée, car ses dernières exécutions ont toutes échoué. Consultez ses exécutions, corrigez la cause et réactivez-la."
     },
     "effect": {
       "agent": "Demander à un agent",
@@ -1385,6 +1387,13 @@
         "title": "Définir un champ"
       },
       "title": "Ajouter une étape"
+    },
+    "pausedReason": {
+      "adminPaused": "Mise en pause par un administrateur",
+      "ownerInactive": "Propriétaire plus actif",
+      "ownerMissing": "Aucun propriétaire",
+      "planPaused": "Formule trop limitée",
+      "repeatedFailures": "Dernières exécutions échouées"
     },
     "preview": {
       "alreadyFired": "{count, plural, one {# enregistrement a déjà été traité} other {# enregistrements ont déjà été traités}}",
