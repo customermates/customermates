@@ -18,6 +18,7 @@ const CLICK_AREA_EXCEPTIONS: Readonly<Record<string, string>> = {
     "the keyboard opens the whole widget here, the pointer clicks through it on what the widget shows",
   "components/data-view/data-phone-rows.tsx": "the whole row opens its record, the controls of the row lie above",
   "components/marketing/homepage-viewport-video.tsx": "the whole picture starts the film",
+  "components/marketing/live-demo-link.tsx": "the whole picture of the app starts the demo in its place",
 };
 
 const HANDLE_EXCEPTIONS: Readonly<Record<string, string>> = {
