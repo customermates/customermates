@@ -3666,7 +3666,7 @@
     "unexpectedError": "An unexpected error occurred. Please try again."
   },
   "ExampleRecords": {
-    "confirmMessage": "{count, plural, one {# example record goes to the trash. You can restore it there for 30 days.} other {# example records go to the trash. You can restore them there for 30 days.}} Your own records stay, and so do examples you have changed.",
+    "confirmMessage": "{count, plural, one {# example record goes} other {# example records go}} to the trash. You can restore {count, plural, one {it} other {them}} there for 30 days. Your own records stay, and so do examples you have changed.",
     "confirmTitle": "Remove the examples?",
     "notice": "{count, plural, one {# example record from the setup is still here.} other {# example records from the setup are still here.}}",
     "remove": "Remove the examples",

@@ -3666,7 +3666,7 @@
     "unexpectedError": "Er is een onverwachte fout opgetreden. Probeer het opnieuw."
   },
   "ExampleRecords": {
-    "confirmMessage": "{count, plural, one {# voorbeeldrecord gaat naar de prullenbak. Je kunt het daar 30 dagen herstellen.} other {# voorbeeldrecords gaan naar de prullenbak. Je kunt ze daar 30 dagen herstellen.}} Je eigen records blijven, en voorbeelden die je hebt gewijzigd ook.",
+    "confirmMessage": "{count, plural, one {# voorbeeldrecord gaat} other {# voorbeeldrecords gaan}} naar de prullenbak. Je kunt {count, plural, one {het} other {ze}} daar 30 dagen herstellen. Je eigen records blijven, en voorbeelden die je hebt gewijzigd ook.",
     "confirmTitle": "Voorbeelden verwijderen?",
     "notice": "{count, plural, one {Er is nog # voorbeeldrecord uit de inrichting.} other {Er zijn nog # voorbeeldrecords uit de inrichting.}}",
     "remove": "Voorbeelden verwijderen",

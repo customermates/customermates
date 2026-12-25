@@ -3666,7 +3666,7 @@
     "unexpectedError": "Une erreur inattendue s’est produite. Veuillez réessayer."
   },
   "ExampleRecords": {
-    "confirmMessage": "{count, plural, one {# enregistrement d’exemple est déplacé dans la Corbeille. Vous pouvez l’y restaurer pendant 30 jours.} other {# enregistrements d’exemple sont déplacés dans la Corbeille. Vous pouvez les y restaurer pendant 30 jours.}} Vos propres enregistrements restent, et les exemples que vous avez modifiés aussi.",
+    "confirmMessage": "{count, plural, one {# enregistrement d’exemple est déplacé} other {# enregistrements d’exemple sont déplacés}} dans la Corbeille. Vous pouvez {count, plural, one {l’y} other {les y}} restaurer pendant 30 jours. Vos propres enregistrements restent, et les exemples que vous avez modifiés aussi.",
     "confirmTitle": "Retirer les exemples\u00a0?",
     "notice": "{count, plural, one {Il reste encore # enregistrement d’exemple de la configuration.} other {Il reste encore # enregistrements d’exemple de la configuration.}}",
     "remove": "Retirer les exemples",

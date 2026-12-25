@@ -3666,7 +3666,7 @@
     "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es erneut."
   },
   "ExampleRecords": {
-    "confirmMessage": "{count, plural, one {# Beispieldatensatz kommt in den Papierkorb. Dort kannst du ihn 30 Tage lang wiederherstellen.} other {# Beispieldatensätze kommen in den Papierkorb. Dort kannst du sie 30 Tage lang wiederherstellen.}} Deine eigenen Datensätze bleiben, und Beispiele, die du geändert hast, auch.",
+    "confirmMessage": "{count, plural, one {# Beispieldatensatz kommt} other {# Beispieldatensätze kommen}} in den Papierkorb. Dort kannst du {count, plural, one {ihn} other {sie}} 30 Tage lang wiederherstellen. Deine eigenen Datensätze bleiben, und Beispiele, die du geändert hast, auch.",
     "confirmTitle": "Beispiele entfernen?",
     "notice": "{count, plural, one {# Beispieldatensatz aus der Einrichtung ist noch da.} other {# Beispieldatensätze aus der Einrichtung sind noch da.}}",
     "remove": "Beispiele entfernen",

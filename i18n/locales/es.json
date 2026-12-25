@@ -3666,7 +3666,7 @@
     "unexpectedError": "Se ha producido un error inesperado. Inténtalo de nuevo."
   },
   "ExampleRecords": {
-    "confirmMessage": "{count, plural, one {# registro de ejemplo pasa a la papelera. Puedes restaurarlo allí durante 30 días.} other {# registros de ejemplo pasan a la papelera. Puedes restaurarlos allí durante 30 días.}} Tus propios registros se quedan, y los ejemplos que has cambiado también.",
+    "confirmMessage": "{count, plural, one {# registro de ejemplo pasa} other {# registros de ejemplo pasan}} a la papelera. Puedes {count, plural, one {restaurarlo} other {restaurarlos}} allí durante 30 días. Tus propios registros se quedan, y los ejemplos que has cambiado también.",
     "confirmTitle": "¿Quitar los ejemplos?",
     "notice": "{count, plural, one {Todavía queda # registro de ejemplo de la configuración.} other {Todavía quedan # registros de ejemplo de la configuración.}}",
     "remove": "Quitar los ejemplos",
