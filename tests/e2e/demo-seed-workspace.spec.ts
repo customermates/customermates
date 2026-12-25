@@ -302,7 +302,7 @@ test("self-hosted keeps the seeded Inbox and routines out of reach and sends the
     const navigation = page.locator('[data-sidebar="sidebar"]');
     await expect(navigation.getByRole("link", { name: "Dashboard", exact: true })).toBeVisible();
     await expect(navigation.getByRole("link", { name: "Inbox", exact: true })).toHaveCount(0);
-    await expect(navigation.getByRole("link", { name: "Routines", exact: true })).toHaveCount(0);
+    await expect(navigation.locator('a[href*="routine"]')).toHaveCount(0);
   }
   expect(errors).toEqual([]);
 });

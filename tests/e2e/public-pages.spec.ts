@@ -883,7 +883,10 @@ test.describe("a printed page", () => {
             Math.min(one.bottom, other.bottom) - Math.max(one.top, other.top) > 2;
           const cuts = (box: Element) => {
             const { overflow } = getComputedStyle(box);
-            return /auto|scroll/.test(overflow) || (overflow !== "visible" && box.querySelector("table, pre") !== null);
+            return (
+              /auto|scroll/.test(overflow) ||
+              (overflow !== "visible" && box.matches(".homepage-marquee, :has(table, pre)"))
+            );
           };
           const holdsMore = (box: Element) =>
             box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1;
