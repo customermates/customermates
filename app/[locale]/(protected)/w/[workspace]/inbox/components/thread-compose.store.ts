@@ -1146,9 +1146,10 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
           });
         }
         await earlier;
-        if (chat.threadId && !editing && snapshot.linkedinProduct === "classic") {
+        const isDraftOfChat = !editing || target.draftThreadId === chat.threadId;
+        if (chat.threadId && isDraftOfChat && snapshot.linkedinProduct === "classic") {
           message.messagingThreadId = chat.threadId;
-          return sendChatMessageAction({ threadId: chat.threadId, text: snapshot.body, attachments });
+          return sendChatMessageAction({ threadId: chat.threadId, text: snapshot.body, attachments, ...draftBinding });
         }
         return startChatAction({
           connectedAccountId: target.connectedAccountId,
@@ -1187,7 +1188,11 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     }
     if (!this.returnedText) this.dismissRefusal();
     const detail = this.rootStore.messagingThreadDetailStore;
-    const newThread = detail.thread?.id === draft.messagingThreadId && isDraftThreadId(detail.thread.unipileThreadId);
+    const isInOpenThread = detail.thread?.id === draft.messagingThreadId || this.isShown(draft.id);
+    const newThread =
+      isInOpenThread &&
+      Boolean(detail.thread && isDraftThreadId(detail.thread.unipileThreadId)) &&
+      draft.messagingThreadId !== this.newChat.threadId;
     const generation = this.composeGeneration;
     const onSent = this.onNewThreadSent;
     const saved = { ...draft, draftRevision: draft.draftRevision };
@@ -1235,6 +1240,14 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     return chat.sending;
   };
 
+  private startedWithoutDraft = async (chat: NewChat): Promise<string | undefined> => {
+    await chat.sending;
+    if (!chat.threadId) return undefined;
+    const started = await getMessagingThreadAction(chat.threadId);
+    if (!started.ok || started.data.messages.some((message) => message.isDraft)) return undefined;
+    return chat.threadId;
+  };
+
   saveDraft = async (): Promise<void> => {
     if (this.isLoading || this.draftConflict) return;
     if (!this.form.body.trim()) return;
@@ -1246,13 +1259,14 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
 
     const target = this.newThreadTarget;
     const threadId = this.form.threadId;
-    const draftThreadId = threadId || target?.draftThreadId;
-    if (!draftThreadId && !target) return;
+    if (!threadId && !target) return;
     if (!this.validateEmails()) return;
 
     const detail = this.rootStore.messagingThreadDetailStore;
     const generation = this.composeGeneration;
     const onDone = this.onNewThreadDone;
+    const onSent = this.onNewThreadSent;
+    const chat = this.newChat;
     const snapshot = {
       provider: this.form.provider,
       recipients: [...this.form.recipients],
@@ -1266,6 +1280,8 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
 
     this.setIsLoading(true);
     try {
+      const draftThreadId =
+        threadId || target?.draftThreadId || (snapshot.isEmail ? undefined : await this.startedWithoutDraft(chat));
       const result = await saveDraftAction({
         ...(draftThreadId ? { threadId: draftThreadId } : { connectedAccountId: target?.connectedAccountId }),
         recipients: snapshot.recipients,
@@ -1300,14 +1316,14 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
         sameValues(fileIdsOf(this.draftFiles), snapshot.fileIds);
       runInAction(() => {
         this.draftConflict = false;
+        if (target && !threadId) this.newThreadTarget = { ...target, draftThreadId: draft.messagingThreadId };
         if (!draftUnchanged) {
           detail.removeMessageById(draft.id);
           this.editingDraftId = draft.id;
           this.editingDraftRevision = draft.draftRevision;
-          if (target && !threadId) this.newThreadTarget = { ...target, draftThreadId: draft.messagingThreadId };
           return;
         }
-        if (draftThreadId) {
+        if (draftThreadId || this.replyThreadId) {
           if (this.isShown(draft.id)) detail.replaceMessageById(draft.id, draft);
           else detail.appendMessage(draft);
         }
@@ -1325,7 +1341,11 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
 
       if (!threadId) {
         this.toastSuccess("Inbox.compose.draftSaved");
-        if (draftUnchanged) onDone?.();
+        if (draftUnchanged) {
+          onDone?.();
+          if (draft.messagingThreadId === chat.threadId && onSent?.(chat.threadId))
+            runInAction(() => (this.continuedThreadId = chat.threadId));
+        }
       }
     } finally {
       if (generation === this.composeGeneration) {
