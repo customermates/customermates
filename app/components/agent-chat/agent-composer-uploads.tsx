@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle, Loader2 } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
@@ -8,6 +8,7 @@ import { AppChip } from "@/components/chip/app-chip";
 
 import { useAgentChatStore } from "./agent-chat-store-context";
 import { AGENT_COMPOSER_CHIP_CLASS, AgentComposerChipRemove } from "./agent-composer-chip";
+import { ButtonSpinner } from "@/components/ui/spinner";
 
 export function AgentFileDropOverlay() {
   const t = useTranslations();
@@ -73,7 +74,7 @@ export const AgentComposerUploads = observer(function AgentComposerUploads() {
               failed ? (
                 <AlertCircle aria-hidden className="size-3 shrink-0" />
               ) : (
-                <Loader2 aria-hidden className="size-3 shrink-0 animate-spin motion-reduce:animate-none" />
+                <ButtonSpinner className="size-3 shrink-0" />
               )
             }
             variant={failed ? "destructive" : "secondary"}

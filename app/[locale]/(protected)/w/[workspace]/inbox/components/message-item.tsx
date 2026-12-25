@@ -90,9 +90,7 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
         <div className="bg-muted text-muted-foreground rounded-full px-3 py-1 text-micro italic">
           {message.bodyText?.trim() || t("Inbox.systemEvent")}
 
-          <span className="text-muted-foreground/70 ml-2">
-            {intlStore.formatNumericalShortDateTime(message.sentAt)}
-          </span>
+          <span className="ml-2">{intlStore.formatNumericalShortDateTime(message.sentAt)}</span>
         </div>
       </div>
     );
@@ -320,7 +318,7 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
             )}
 
             {!providerIsEmail && isEdited && (
-              <span className="text-muted-foreground/70 text-[10px] italic">{t("Inbox.edited")}</span>
+              <span className="text-muted-foreground text-[10px] italic">{t("Inbox.edited")}</span>
             )}
 
             {hasReactions && !isDeleted && (

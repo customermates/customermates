@@ -3,7 +3,7 @@
 import type { EmailFolder } from "@/ee/messaging/email-folders";
 import type { MessagingMessageDto } from "@/ee/messaging/inbox/inbox.schema";
 
-import { Check, ChevronDown, Folder, Loader2 } from "lucide-react";
+import { Check, ChevronDown, Folder } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
 
@@ -17,6 +17,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { FOCUS_LINE_CLASS } from "@/components/ui/focus-line";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { emailMoveTargets, isMovableEmailFolder } from "@/ee/messaging/email-folders";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { cn } from "@/core/utils/cn";
@@ -66,7 +67,7 @@ export const MessageFolderMenu = observer(({ message, folders, moving = false, o
           type="button"
           variant="ghost"
         >
-          {moving ? <Loader2 className="size-3 animate-spin" /> : <Folder className="size-3" />}
+          {moving ? <ButtonSpinner className="size-3" /> : <Folder className="size-3" />}
 
           <span className="min-w-0 truncate">{primary.name}</span>
 

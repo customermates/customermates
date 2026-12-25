@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
-import { Clock, LoaderCircle, Paperclip, Pencil, Send, Trash2 } from "lucide-react";
+import { Clock, Paperclip, Pencil, Send, Trash2 } from "lucide-react";
 
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
@@ -27,6 +27,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
@@ -420,11 +421,7 @@ const DecisionButtons = observer(function DecisionButtons({ onDiscard }: { onDis
         variant="default"
         onClick={() => runUserAction(() => store.send())}
       >
-        {store.busy ? (
-          <LoaderCircle aria-hidden className="size-5 animate-spin" />
-        ) : (
-          <Send aria-hidden className="size-5" />
-        )}
+        {store.busy ? <ButtonSpinner className="size-5" /> : <Send aria-hidden className="size-5" />}
       </RoundAction>
 
       <RoundAction disabled={store.busy} label={t("Inbox.compose.draftEdit")} size="sm" onClick={store.startEdit}>

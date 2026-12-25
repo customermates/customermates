@@ -265,11 +265,8 @@ const TimelineGrid = observer(function TimelineGrid({
               <span
                 key={date}
                 className={cn(
-                  "absolute top-6 flex h-6 items-center text-micro tabular-nums",
+                  "absolute top-6 flex h-6 items-center text-micro text-muted-foreground tabular-nums",
                   scale === "day" ? "justify-center" : "px-1.5",
-                  scale === "day" && calendarWeekdayIndex(date) >= 5
-                    ? "text-muted-foreground/70"
-                    : "text-muted-foreground",
                 )}
                 data-planner-timeline-tick={date}
                 style={{ left: calendarDayDifference(window.from, date) * dayWidth, width: tickWidth }}

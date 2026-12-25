@@ -4,12 +4,13 @@ import type { TrashedRecordInfo } from "@/features/trash/trash.schema";
 
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
-import { LoaderCircle, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 
 import { MemberChip } from "@/components/chip/member-chip";
 import { Alert } from "@/components/shared/alert";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { useRootStore } from "@/core/stores/root-store.provider";
+import { ButtonSpinner } from "@/components/ui/spinner";
 
 export const RecordTrashBanner = observer(function RecordTrashBanner({ trash }: { trash: TrashedRecordInfo }) {
   const t = useTranslations();
@@ -21,7 +22,7 @@ export const RecordTrashBanner = observer(function RecordTrashBanner({ trash }: 
       aria-busy={restoring || undefined}
       className="mx-4 my-3 w-auto md:mx-6"
       data-record-trash-banner=""
-      icon={restoring ? <LoaderCircle className="animate-spin" /> : <Trash2 />}
+      icon={restoring ? <ButtonSpinner /> : <Trash2 />}
       variant="warning"
     >
       <span className="flex min-h-5 flex-wrap items-center gap-x-1.5 gap-y-1 text-sm">
