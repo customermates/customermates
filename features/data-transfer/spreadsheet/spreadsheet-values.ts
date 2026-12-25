@@ -399,15 +399,21 @@ export function matchOptionIds(
   options: RecordField["options"],
   text: string,
 ): { ok: true; ids: string[] } | { ok: false; unknown: string } {
+  const singles = splitListValues(text).map((piece) => matchOptionId(options, piece));
+  if (singles.every((id) => id !== null)) return { ok: true, ids: [...new Set(singles)] };
+
   const pieces = text.split(LIST_PIECES);
   const keyOf = (parts: string[]) => parts.map(matchOptionKey).join(" ");
   const labels = options.map(({ id, label }) => ({ id, pieces: label.split(LIST_PIECES) }));
   const longest = Math.max(1, ...labels.map((label) => label.pieces.length));
-  const composed = new Map(labels.map((label) => [keyOf(label.pieces), label.id]));
-  const idAt = (start: number, length: number) =>
-    length === 1
-      ? matchOptionId(options, pieces[start].trim())
-      : composed.get(keyOf(pieces.slice(start, start + length)));
+  const idAt = (start: number, length: number) => {
+    const part = pieces.slice(start, start + length);
+    if (length === 1) return matchOptionId(options, part[0].trim());
+    const exact = part.join("").trim();
+    return (
+      options.find((option) => option.label === exact) ?? labels.find((label) => keyOf(label.pieces) === keyOf(part))
+    )?.id;
+  };
   const ids = new Set<string>();
   for (let start = 0; start < pieces.length; ) {
     let length = Math.min(longest, pieces.length - start);

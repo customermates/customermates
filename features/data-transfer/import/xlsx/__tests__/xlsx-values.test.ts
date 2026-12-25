@@ -342,6 +342,16 @@ describe("xlsx value parsing", () => {
     expect(read("Germany, Austria")).toEqual({ ok: false, code: "unknownOption", value: "Austria" });
   });
 
+  it("reads two choices where the cell could also name one, and takes the exact text of two that differ in case", () => {
+    const option = (id: string, label: string) => ({ id, label, color: null, attributes: [] });
+    const read = (text: string, ...labels: string[]) =>
+      parseXlsxFieldCell(text, { ...fields.tags, options: labels.map((label) => option(label, label)) }, null);
+    const chosen = (...ids: string[]) => ({ ok: true, value: { kind: "selectList", value: ids } });
+    expect(read("Germany, Austria", "Germany", "Austria", "Germany, Austria")).toEqual(chosen("Germany", "Austria"));
+    expect(read("Sales, EU", "Sales, EU", "sales, eu")).toEqual(chosen("Sales, EU"));
+    expect(read("sales, eu", "Sales, EU", "sales, eu")).toEqual(chosen("sales, eu"));
+  });
+
   it("reads booleans in several languages", () => {
     expect(parseXlsxBoolean(true)).toBe(true);
     expect(parseXlsxBoolean("Ja")).toBe(true);
