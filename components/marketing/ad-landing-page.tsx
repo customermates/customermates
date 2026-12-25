@@ -37,10 +37,10 @@ import { ProductWindow } from "./product-window";
 import { THEME_VARIANTS } from "./theme-variants";
 
 const PHONE_CAPTURES = {
+  "homepage-contacts": "homepage-usecase-contacts",
   "homepage-dashboard": "homepage-dashboard-mobile",
   "homepage-inbox": "homepage-inbox-mobile",
   "homepage-pipeline": "homepage-pipeline-mobile",
-  "homepage-record": "homepage-record-mobile",
   "homepage-usecase-import": "homepage-usecase-import",
 } as const satisfies Record<AdLandingCapture, HomepageCaptureName>;
 

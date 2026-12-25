@@ -692,7 +692,7 @@ export const nl: Strings = {
     codex:
       "Codex voert scripts uit op mijn gegevens: het importeert mijn oude klantenlijst, voegt dubbele contactpersonen samen en exporteert de projecthonoraria voor mijn boekhouding.",
     followUp:
-      "De routine “Dagelijkse opvolgconcepten voor aanvragen van vandaag” draait op werkdagochtenden om 8:00 uur. Ze leest de aanvragen waarvan de datum van de volgende stap vandaag of eerder is en bewaart een kort opvolgconcept wanneer de contactpersoon een e-mailadres heeft. De concepten wachten in de Inbox op mijn beoordeling; de routine verstuurt nooit iets en wijzigt geen fase of datum.",
+      "De automatisering “Dagelijkse opvolgconcepten voor aanvragen van vandaag” draait op werkdagochtenden om 8:00 uur. Ze leest de aanvragen waarvan de datum van de volgende stap vandaag of eerder is en bewaart een kort opvolgconcept wanneer de contactpersoon een e-mailadres heeft. De concepten wachten in de Inbox op mijn beoordeling; de automatisering verstuurt nooit iets en wijzigt geen fase of datum.",
   },
   mateRecords: {
     title: "Project voor het ja van Leerpad",

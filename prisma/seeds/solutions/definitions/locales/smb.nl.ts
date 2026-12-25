@@ -276,7 +276,7 @@ export const nl: Strings = {
     pipeline: "Pipeline",
     nextSteps: "Volgende stappen",
     customers: "Klanten",
-    allContacts: "Alle contactpersonen",
+    allContacts: "Wie is wie",
     dueSoon: "Binnenkort te doen",
     priceList: "Prijslijst",
     siteVisits: "Bezoeken op locatie",
@@ -394,7 +394,7 @@ export const nl: Strings = {
       title: "Weekafsluiting op vrijdag",
       whenToUse: "Wanneer het vrijdagmiddag is en de deals en taken van de week nog een laatste blik nodig hebben.",
       markdown: [
-        "Een kwartier op vrijdag houdt de pipeline eerlijk. De routine voor de weekafsluiting stelt de notities op; deze pagina zegt wat een persoon controleert voordat de week dicht gaat.",
+        "Een kwartier op vrijdag houdt de pipeline eerlijk. De automatisering voor de weekafsluiting stelt de notities op; deze pagina zegt wat een persoon controleert voordat de week dicht gaat.",
         "",
         "## Stappen",
         "1. Open de pipeline en lees de weekafsluiting van Mate in de notities van de deals. Verbeter wat niet klopt.",
@@ -450,7 +450,7 @@ export const nl: Strings = {
         "## Werkafspraken",
         "- Elke open deal heeft een volgende stap en een datum voor die stap.",
         "- Prijzen komen uit de lijst Diensten. Overleg met Max voordat je korting geeft; de pagina Prijslijst en kortingen bevat de regels.",
-        "- Vijf routines helpen Mate de dag voor te bereiden: een ochtendbriefing over de pipeline, een controle op verouderde deals, conceptantwoorden op nieuwe e-mails, opvolgconcepten voor deals die vandaag aan de beurt zijn en een vrijdagafsluiting in de notities van de deals. Ze bereiden concepten, taken en notities voor en versturen nooit iets.",
+        "- Vijf automatiseringen helpen Mate de dag voor te bereiden: een ochtendbriefing over de pipeline, een controle op verouderde deals, conceptantwoorden op nieuwe e-mails, opvolgconcepten voor deals die vandaag aan de beurt zijn en een vrijdagafsluiting in de notities van de deals. Ze bereiden concepten, taken en notities voor en versturen nooit iets.",
         "- Boekhouding, afspraken plannen en hardware bestellen blijven in hun eigen tools.",
       ],
     },
@@ -794,7 +794,7 @@ export const nl: Strings = {
     willowSetup:
       "Opties opgesteld door ChatGPT op basis van het bericht van Meike:\nOptie A: netwerkinrichting plus twee dagen op locatie (€ 4.700), winkel en kantoor in één keer voor de opening.\nOptie B: netwerkinrichting plus één dag op locatie (€ 3.950), de kantoorlaptop volgt na de opening.\nDe betaalterminals komen van haar betaalprovider, wij sluiten ze alleen aan.\nVoor beide opties hebben we eind maart de sleutels van de winkel nodig.",
     james:
-      "Samengevoegd door Codex (scriptrun op de CSV-export van het oude adresboek):\nHet dubbele contact Jeroen Fennema (dubbel) is naar de prullenbak verplaatst.\nE-mailadres en mobiel nummer waren identiek, dus er is niets overschreven.\nDeals en gesprekken blijven aan dit record gekoppeld.",
+      "Partner van het kantoor, tekent de netwerkofferte.\nWil een tweede access point voor de vergaderruimte, het signaal daar was zwak tijdens de rondgang.\nDe installatie duurt één dag, het liefst op een vrijdag, zodat het kantoor er geen last van heeft. Gwen regelt de datum.\nSamengevoegd door Codex: het dubbele contact had hetzelfde e-mailadres en mobiele nummer.",
     invoiceQuestion:
       "Aangemaakt door Claude op basis van de e-mail van Daniel over de laatste factuur:\nHij kan de dag op locatie op de 3e niet plaatsen.\nGeblokkeerd totdat Laura in het factureringsprogramma bevestigt waar de dag voor was.\nEen conceptantwoord staat klaar in de Inbox.",
   },
@@ -809,7 +809,7 @@ export const nl: Strings = {
     codex:
       "Codex draait scripts op exports uit onze oude systemen, bijvoorbeeld om dubbele contactpersonen samen te voegen, en schrijft in de notities wat het heeft gewijzigd.",
     followUp:
-      'De routine "Dagelijkse opvolgconcepten voor deals van vandaag" draait elke werkdag om 8.00 uur en is van Max. Voor elke open deal waarvan de datum van de volgende stap vandaag of eerder is, slaat ze een conceptantwoord op voor de laatste klantmail of, als het gesprek via WhatsApp, Instagram of Telegram loopt, een opvolgtaak. De concepten wachten in de Inbox tot een persoon ze heeft gelezen; de routine verstuurt nooit iets.',
+      'De automatisering "Dagelijkse opvolgconcepten voor deals van vandaag" draait elke werkdag om 8.00 uur en is van Max. Voor elke open deal waarvan de datum van de volgende stap vandaag of eerder is, slaat ze een conceptantwoord op voor de laatste klantmail of, als het gesprek via WhatsApp, Instagram of Telegram loopt, een opvolgtaak. De concepten wachten in de Inbox tot een persoon ze heeft gelezen; de automatisering verstuurt nooit iets.',
   },
   mateChatWalkthrough: {
     title: "Rondgang bij Hotel Havenzicht",

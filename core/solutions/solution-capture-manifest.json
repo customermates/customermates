@@ -3,13 +3,13 @@
     {
       "locale": "en",
       "main": {
-        "bytes": 146610,
+        "bytes": 146616,
         "height": 1800,
         "src": "/captures/solutions/light/smb-en.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 36572,
+        "bytes": 36298,
         "height": 600,
         "src": "/captures/solutions/light/smb-en-nav.webp",
         "width": 960
@@ -21,13 +21,13 @@
     {
       "locale": "en",
       "main": {
-        "bytes": 145690,
+        "bytes": 145444,
         "height": 1800,
         "src": "/captures/solutions/dark/smb-en.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 35678,
+        "bytes": 35334,
         "height": 600,
         "src": "/captures/solutions/dark/smb-en-nav.webp",
         "width": 960
@@ -39,13 +39,13 @@
     {
       "locale": "de",
       "main": {
-        "bytes": 154530,
+        "bytes": 154570,
         "height": 1800,
         "src": "/captures/solutions/light/smb-de.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 40012,
+        "bytes": 39494,
         "height": 600,
         "src": "/captures/solutions/light/smb-de-nav.webp",
         "width": 960
@@ -57,13 +57,13 @@
     {
       "locale": "de",
       "main": {
-        "bytes": 153668,
+        "bytes": 153922,
         "height": 1800,
         "src": "/captures/solutions/dark/smb-de.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 39480,
+        "bytes": 38974,
         "height": 600,
         "src": "/captures/solutions/dark/smb-de-nav.webp",
         "width": 960
@@ -75,13 +75,13 @@
     {
       "locale": "es",
       "main": {
-        "bytes": 154388,
+        "bytes": 157162,
         "height": 1800,
         "src": "/captures/solutions/light/smb-es.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 38874,
+        "bytes": 39468,
         "height": 600,
         "src": "/captures/solutions/light/smb-es-nav.webp",
         "width": 960
@@ -93,13 +93,13 @@
     {
       "locale": "es",
       "main": {
-        "bytes": 153498,
+        "bytes": 156162,
         "height": 1800,
         "src": "/captures/solutions/dark/smb-es.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 38392,
+        "bytes": 38896,
         "height": 600,
         "src": "/captures/solutions/dark/smb-es-nav.webp",
         "width": 960
@@ -111,13 +111,13 @@
     {
       "locale": "pt",
       "main": {
-        "bytes": 159312,
+        "bytes": 160082,
         "height": 1800,
         "src": "/captures/solutions/light/smb-pt.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 40664,
+        "bytes": 40952,
         "height": 600,
         "src": "/captures/solutions/light/smb-pt-nav.webp",
         "width": 960
@@ -129,13 +129,13 @@
     {
       "locale": "pt",
       "main": {
-        "bytes": 157522,
+        "bytes": 158508,
         "height": 1800,
         "src": "/captures/solutions/dark/smb-pt.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 40082,
+        "bytes": 40352,
         "height": 600,
         "src": "/captures/solutions/dark/smb-pt-nav.webp",
         "width": 960
@@ -147,13 +147,13 @@
     {
       "locale": "pl",
       "main": {
-        "bytes": 156262,
+        "bytes": 158742,
         "height": 1800,
         "src": "/captures/solutions/light/smb-pl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 39218,
+        "bytes": 40534,
         "height": 600,
         "src": "/captures/solutions/light/smb-pl-nav.webp",
         "width": 960
@@ -165,13 +165,13 @@
     {
       "locale": "pl",
       "main": {
-        "bytes": 155420,
+        "bytes": 158080,
         "height": 1800,
         "src": "/captures/solutions/dark/smb-pl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 38726,
+        "bytes": 39930,
         "height": 600,
         "src": "/captures/solutions/dark/smb-pl-nav.webp",
         "width": 960
@@ -183,13 +183,13 @@
     {
       "locale": "nl",
       "main": {
-        "bytes": 150596,
+        "bytes": 152792,
         "height": 1800,
         "src": "/captures/solutions/light/smb-nl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 37802,
+        "bytes": 38462,
         "height": 600,
         "src": "/captures/solutions/light/smb-nl-nav.webp",
         "width": 960
@@ -201,13 +201,13 @@
     {
       "locale": "nl",
       "main": {
-        "bytes": 149908,
+        "bytes": 151850,
         "height": 1800,
         "src": "/captures/solutions/dark/smb-nl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 37320,
+        "bytes": 37946,
         "height": 600,
         "src": "/captures/solutions/dark/smb-nl-nav.webp",
         "width": 960
@@ -219,13 +219,13 @@
     {
       "locale": "en",
       "main": {
-        "bytes": 140844,
+        "bytes": 142824,
         "height": 1800,
         "src": "/captures/solutions/light/consultants-en.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 27504,
+        "bytes": 28288,
         "height": 600,
         "src": "/captures/solutions/light/consultants-en-nav.webp",
         "width": 960
@@ -237,13 +237,13 @@
     {
       "locale": "en",
       "main": {
-        "bytes": 139068,
+        "bytes": 141316,
         "height": 1800,
         "src": "/captures/solutions/dark/consultants-en.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 27358,
+        "bytes": 28130,
         "height": 600,
         "src": "/captures/solutions/dark/consultants-en-nav.webp",
         "width": 960
@@ -255,13 +255,13 @@
     {
       "locale": "de",
       "main": {
-        "bytes": 155454,
+        "bytes": 157704,
         "height": 1800,
         "src": "/captures/solutions/light/consultants-de.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 29808,
+        "bytes": 30424,
         "height": 600,
         "src": "/captures/solutions/light/consultants-de-nav.webp",
         "width": 960
@@ -273,13 +273,13 @@
     {
       "locale": "de",
       "main": {
-        "bytes": 153802,
+        "bytes": 156114,
         "height": 1800,
         "src": "/captures/solutions/dark/consultants-de.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 29528,
+        "bytes": 30174,
         "height": 600,
         "src": "/captures/solutions/dark/consultants-de-nav.webp",
         "width": 960
@@ -291,13 +291,13 @@
     {
       "locale": "es",
       "main": {
-        "bytes": 153048,
+        "bytes": 155766,
         "height": 1800,
         "src": "/captures/solutions/light/consultants-es.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 30542,
+        "bytes": 31312,
         "height": 600,
         "src": "/captures/solutions/light/consultants-es-nav.webp",
         "width": 960
@@ -309,13 +309,13 @@
     {
       "locale": "es",
       "main": {
-        "bytes": 150966,
+        "bytes": 153846,
         "height": 1800,
         "src": "/captures/solutions/dark/consultants-es.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 30438,
+        "bytes": 31180,
         "height": 600,
         "src": "/captures/solutions/dark/consultants-es-nav.webp",
         "width": 960
@@ -327,13 +327,13 @@
     {
       "locale": "pt",
       "main": {
-        "bytes": 157470,
+        "bytes": 159578,
         "height": 1800,
         "src": "/captures/solutions/light/consultants-pt.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 32120,
+        "bytes": 32554,
         "height": 600,
         "src": "/captures/solutions/light/consultants-pt-nav.webp",
         "width": 960
@@ -345,13 +345,13 @@
     {
       "locale": "pt",
       "main": {
-        "bytes": 155286,
+        "bytes": 157624,
         "height": 1800,
         "src": "/captures/solutions/dark/consultants-pt.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 31978,
+        "bytes": 32434,
         "height": 600,
         "src": "/captures/solutions/dark/consultants-pt-nav.webp",
         "width": 960
@@ -363,13 +363,13 @@
     {
       "locale": "pl",
       "main": {
-        "bytes": 152922,
+        "bytes": 155696,
         "height": 1800,
         "src": "/captures/solutions/light/consultants-pl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 28990,
+        "bytes": 29852,
         "height": 600,
         "src": "/captures/solutions/light/consultants-pl-nav.webp",
         "width": 960
@@ -381,13 +381,13 @@
     {
       "locale": "pl",
       "main": {
-        "bytes": 151298,
+        "bytes": 154084,
         "height": 1800,
         "src": "/captures/solutions/dark/consultants-pl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 28890,
+        "bytes": 29644,
         "height": 600,
         "src": "/captures/solutions/dark/consultants-pl-nav.webp",
         "width": 960
@@ -399,13 +399,13 @@
     {
       "locale": "nl",
       "main": {
-        "bytes": 154812,
+        "bytes": 156844,
         "height": 1800,
         "src": "/captures/solutions/light/consultants-nl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 29434,
+        "bytes": 30170,
         "height": 600,
         "src": "/captures/solutions/light/consultants-nl-nav.webp",
         "width": 960
@@ -417,13 +417,13 @@
     {
       "locale": "nl",
       "main": {
-        "bytes": 153026,
+        "bytes": 155396,
         "height": 1800,
         "src": "/captures/solutions/dark/consultants-nl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 29440,
+        "bytes": 30218,
         "height": 600,
         "src": "/captures/solutions/dark/consultants-nl-nav.webp",
         "width": 960
@@ -435,13 +435,13 @@
     {
       "locale": "en",
       "main": {
-        "bytes": 141700,
+        "bytes": 143102,
         "height": 1800,
         "src": "/captures/solutions/light/agencies-en.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 33914,
+        "bytes": 34620,
         "height": 600,
         "src": "/captures/solutions/light/agencies-en-nav.webp",
         "width": 960
@@ -453,13 +453,13 @@
     {
       "locale": "en",
       "main": {
-        "bytes": 141932,
+        "bytes": 143186,
         "height": 1800,
         "src": "/captures/solutions/dark/agencies-en.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 33500,
+        "bytes": 34248,
         "height": 600,
         "src": "/captures/solutions/dark/agencies-en-nav.webp",
         "width": 960
@@ -471,13 +471,13 @@
     {
       "locale": "de",
       "main": {
-        "bytes": 152150,
+        "bytes": 153562,
         "height": 1800,
         "src": "/captures/solutions/light/agencies-de.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 37254,
+        "bytes": 37814,
         "height": 600,
         "src": "/captures/solutions/light/agencies-de-nav.webp",
         "width": 960
@@ -489,13 +489,13 @@
     {
       "locale": "de",
       "main": {
-        "bytes": 152924,
+        "bytes": 154018,
         "height": 1800,
         "src": "/captures/solutions/dark/agencies-de.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 36978,
+        "bytes": 37406,
         "height": 600,
         "src": "/captures/solutions/dark/agencies-de-nav.webp",
         "width": 960
@@ -507,13 +507,13 @@
     {
       "locale": "es",
       "main": {
-        "bytes": 154056,
+        "bytes": 154242,
         "height": 1800,
         "src": "/captures/solutions/light/agencies-es.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 38174,
+        "bytes": 38886,
         "height": 600,
         "src": "/captures/solutions/light/agencies-es-nav.webp",
         "width": 960
@@ -525,13 +525,13 @@
     {
       "locale": "es",
       "main": {
-        "bytes": 154540,
+        "bytes": 154420,
         "height": 1800,
         "src": "/captures/solutions/dark/agencies-es.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 37894,
+        "bytes": 38548,
         "height": 600,
         "src": "/captures/solutions/dark/agencies-es-nav.webp",
         "width": 960
@@ -543,13 +543,13 @@
     {
       "locale": "pt",
       "main": {
-        "bytes": 161786,
+        "bytes": 161162,
         "height": 1800,
         "src": "/captures/solutions/light/agencies-pt.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 38840,
+        "bytes": 39506,
         "height": 600,
         "src": "/captures/solutions/light/agencies-pt-nav.webp",
         "width": 960
@@ -561,13 +561,13 @@
     {
       "locale": "pt",
       "main": {
-        "bytes": 162250,
+        "bytes": 161478,
         "height": 1800,
         "src": "/captures/solutions/dark/agencies-pt.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 38410,
+        "bytes": 39048,
         "height": 600,
         "src": "/captures/solutions/dark/agencies-pt-nav.webp",
         "width": 960
@@ -579,13 +579,13 @@
     {
       "locale": "pl",
       "main": {
-        "bytes": 154240,
+        "bytes": 154490,
         "height": 1800,
         "src": "/captures/solutions/light/agencies-pl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 38132,
+        "bytes": 39364,
         "height": 600,
         "src": "/captures/solutions/light/agencies-pl-nav.webp",
         "width": 960
@@ -597,13 +597,13 @@
     {
       "locale": "pl",
       "main": {
-        "bytes": 156010,
+        "bytes": 154920,
         "height": 1800,
         "src": "/captures/solutions/dark/agencies-pl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 37688,
+        "bytes": 38932,
         "height": 600,
         "src": "/captures/solutions/dark/agencies-pl-nav.webp",
         "width": 960
@@ -615,13 +615,13 @@
     {
       "locale": "nl",
       "main": {
-        "bytes": 154150,
+        "bytes": 152128,
         "height": 1800,
         "src": "/captures/solutions/light/agencies-nl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 35824,
+        "bytes": 36790,
         "height": 600,
         "src": "/captures/solutions/light/agencies-nl-nav.webp",
         "width": 960
@@ -633,13 +633,13 @@
     {
       "locale": "nl",
       "main": {
-        "bytes": 153756,
+        "bytes": 152620,
         "height": 1800,
         "src": "/captures/solutions/dark/agencies-nl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 35626,
+        "bytes": 36288,
         "height": 600,
         "src": "/captures/solutions/dark/agencies-nl-nav.webp",
         "width": 960
@@ -651,13 +651,13 @@
     {
       "locale": "en",
       "main": {
-        "bytes": 131854,
+        "bytes": 130884,
         "height": 1800,
         "src": "/captures/solutions/light/freelancers-en.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 25074,
+        "bytes": 25946,
         "height": 600,
         "src": "/captures/solutions/light/freelancers-en-nav.webp",
         "width": 960
@@ -669,13 +669,13 @@
     {
       "locale": "en",
       "main": {
-        "bytes": 130628,
+        "bytes": 129502,
         "height": 1800,
         "src": "/captures/solutions/dark/freelancers-en.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 25062,
+        "bytes": 25908,
         "height": 600,
         "src": "/captures/solutions/dark/freelancers-en-nav.webp",
         "width": 960
@@ -687,13 +687,13 @@
     {
       "locale": "de",
       "main": {
-        "bytes": 144226,
+        "bytes": 143608,
         "height": 1800,
         "src": "/captures/solutions/light/freelancers-de.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 26892,
+        "bytes": 27574,
         "height": 600,
         "src": "/captures/solutions/light/freelancers-de-nav.webp",
         "width": 960
@@ -705,13 +705,13 @@
     {
       "locale": "de",
       "main": {
-        "bytes": 143012,
+        "bytes": 142108,
         "height": 1800,
         "src": "/captures/solutions/dark/freelancers-de.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 26878,
+        "bytes": 27426,
         "height": 600,
         "src": "/captures/solutions/dark/freelancers-de-nav.webp",
         "width": 960
@@ -723,13 +723,13 @@
     {
       "locale": "es",
       "main": {
-        "bytes": 139346,
+        "bytes": 142220,
         "height": 1800,
         "src": "/captures/solutions/light/freelancers-es.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 25722,
+        "bytes": 26456,
         "height": 600,
         "src": "/captures/solutions/light/freelancers-es-nav.webp",
         "width": 960
@@ -741,13 +741,13 @@
     {
       "locale": "es",
       "main": {
-        "bytes": 137712,
+        "bytes": 140528,
         "height": 1800,
         "src": "/captures/solutions/dark/freelancers-es.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 25636,
+        "bytes": 26368,
         "height": 600,
         "src": "/captures/solutions/dark/freelancers-es-nav.webp",
         "width": 960
@@ -759,13 +759,13 @@
     {
       "locale": "pt",
       "main": {
-        "bytes": 150336,
+        "bytes": 152124,
         "height": 1800,
         "src": "/captures/solutions/light/freelancers-pt.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 28032,
+        "bytes": 28868,
         "height": 600,
         "src": "/captures/solutions/light/freelancers-pt-nav.webp",
         "width": 960
@@ -777,13 +777,13 @@
     {
       "locale": "pt",
       "main": {
-        "bytes": 148722,
+        "bytes": 150500,
         "height": 1800,
         "src": "/captures/solutions/dark/freelancers-pt.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 27988,
+        "bytes": 28854,
         "height": 600,
         "src": "/captures/solutions/dark/freelancers-pt-nav.webp",
         "width": 960
@@ -795,13 +795,13 @@
     {
       "locale": "pl",
       "main": {
-        "bytes": 147156,
+        "bytes": 149772,
         "height": 1800,
         "src": "/captures/solutions/light/freelancers-pl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 26824,
+        "bytes": 27588,
         "height": 600,
         "src": "/captures/solutions/light/freelancers-pl-nav.webp",
         "width": 960
@@ -813,13 +813,13 @@
     {
       "locale": "pl",
       "main": {
-        "bytes": 145852,
+        "bytes": 148370,
         "height": 1800,
         "src": "/captures/solutions/dark/freelancers-pl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 26812,
+        "bytes": 27572,
         "height": 600,
         "src": "/captures/solutions/dark/freelancers-pl-nav.webp",
         "width": 960
@@ -831,13 +831,13 @@
     {
       "locale": "nl",
       "main": {
-        "bytes": 144368,
+        "bytes": 146360,
         "height": 1800,
         "src": "/captures/solutions/light/freelancers-nl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 28176,
+        "bytes": 29078,
         "height": 600,
         "src": "/captures/solutions/light/freelancers-nl-nav.webp",
         "width": 960
@@ -849,13 +849,13 @@
     {
       "locale": "nl",
       "main": {
-        "bytes": 143252,
+        "bytes": 144912,
         "height": 1800,
         "src": "/captures/solutions/dark/freelancers-nl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 28186,
+        "bytes": 28986,
         "height": 600,
         "src": "/captures/solutions/dark/freelancers-nl-nav.webp",
         "width": 960
@@ -867,13 +867,13 @@
     {
       "locale": "en",
       "main": {
-        "bytes": 143622,
+        "bytes": 144632,
         "height": 1800,
         "src": "/captures/solutions/light/startups-en.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 34824,
+        "bytes": 35084,
         "height": 600,
         "src": "/captures/solutions/light/startups-en-nav.webp",
         "width": 960
@@ -885,13 +885,13 @@
     {
       "locale": "en",
       "main": {
-        "bytes": 142486,
+        "bytes": 143304,
         "height": 1800,
         "src": "/captures/solutions/dark/startups-en.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 34416,
+        "bytes": 34600,
         "height": 600,
         "src": "/captures/solutions/dark/startups-en-nav.webp",
         "width": 960
@@ -903,13 +903,13 @@
     {
       "locale": "de",
       "main": {
-        "bytes": 156948,
+        "bytes": 156988,
         "height": 1800,
         "src": "/captures/solutions/light/startups-de.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 38050,
+        "bytes": 37788,
         "height": 600,
         "src": "/captures/solutions/light/startups-de-nav.webp",
         "width": 960
@@ -921,13 +921,13 @@
     {
       "locale": "de",
       "main": {
-        "bytes": 155606,
+        "bytes": 155884,
         "height": 1800,
         "src": "/captures/solutions/dark/startups-de.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 37678,
+        "bytes": 37474,
         "height": 600,
         "src": "/captures/solutions/dark/startups-de-nav.webp",
         "width": 960
@@ -939,13 +939,13 @@
     {
       "locale": "es",
       "main": {
-        "bytes": 153950,
+        "bytes": 154854,
         "height": 1800,
         "src": "/captures/solutions/light/startups-es.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 36648,
+        "bytes": 36702,
         "height": 600,
         "src": "/captures/solutions/light/startups-es-nav.webp",
         "width": 960
@@ -957,13 +957,13 @@
     {
       "locale": "es",
       "main": {
-        "bytes": 152568,
+        "bytes": 153516,
         "height": 1800,
         "src": "/captures/solutions/dark/startups-es.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 36118,
+        "bytes": 36156,
         "height": 600,
         "src": "/captures/solutions/dark/startups-es-nav.webp",
         "width": 960
@@ -975,13 +975,13 @@
     {
       "locale": "pt",
       "main": {
-        "bytes": 158350,
+        "bytes": 158740,
         "height": 1800,
         "src": "/captures/solutions/light/startups-pt.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 38244,
+        "bytes": 38192,
         "height": 600,
         "src": "/captures/solutions/light/startups-pt-nav.webp",
         "width": 960
@@ -993,13 +993,13 @@
     {
       "locale": "pt",
       "main": {
-        "bytes": 156482,
+        "bytes": 156808,
         "height": 1800,
         "src": "/captures/solutions/dark/startups-pt.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 37596,
+        "bytes": 37548,
         "height": 600,
         "src": "/captures/solutions/dark/startups-pt-nav.webp",
         "width": 960
@@ -1011,13 +1011,13 @@
     {
       "locale": "pl",
       "main": {
-        "bytes": 159252,
+        "bytes": 159794,
         "height": 1800,
         "src": "/captures/solutions/light/startups-pl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 38470,
+        "bytes": 38676,
         "height": 600,
         "src": "/captures/solutions/light/startups-pl-nav.webp",
         "width": 960
@@ -1029,13 +1029,13 @@
     {
       "locale": "pl",
       "main": {
-        "bytes": 158358,
+        "bytes": 158986,
         "height": 1800,
         "src": "/captures/solutions/dark/startups-pl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 38062,
+        "bytes": 38118,
         "height": 600,
         "src": "/captures/solutions/dark/startups-pl-nav.webp",
         "width": 960
@@ -1047,13 +1047,13 @@
     {
       "locale": "nl",
       "main": {
-        "bytes": 157730,
+        "bytes": 157702,
         "height": 1800,
         "src": "/captures/solutions/light/startups-nl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 37356,
+        "bytes": 37364,
         "height": 600,
         "src": "/captures/solutions/light/startups-nl-nav.webp",
         "width": 960
@@ -1065,13 +1065,13 @@
     {
       "locale": "nl",
       "main": {
-        "bytes": 156348,
+        "bytes": 156460,
         "height": 1800,
         "src": "/captures/solutions/dark/startups-nl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 36910,
+        "bytes": 36778,
         "height": 600,
         "src": "/captures/solutions/dark/startups-nl-nav.webp",
         "width": 960
@@ -1083,13 +1083,13 @@
     {
       "locale": "en",
       "main": {
-        "bytes": 153058,
+        "bytes": 154906,
         "height": 1800,
         "src": "/captures/solutions/light/client-management-en.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 38574,
+        "bytes": 39492,
         "height": 600,
         "src": "/captures/solutions/light/client-management-en-nav.webp",
         "width": 960
@@ -1101,13 +1101,13 @@
     {
       "locale": "en",
       "main": {
-        "bytes": 152326,
+        "bytes": 153780,
         "height": 1800,
         "src": "/captures/solutions/dark/client-management-en.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 38390,
+        "bytes": 39166,
         "height": 600,
         "src": "/captures/solutions/dark/client-management-en-nav.webp",
         "width": 960
@@ -1119,13 +1119,13 @@
     {
       "locale": "de",
       "main": {
-        "bytes": 163032,
+        "bytes": 164666,
         "height": 1800,
         "src": "/captures/solutions/light/client-management-de.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 39854,
+        "bytes": 40566,
         "height": 600,
         "src": "/captures/solutions/light/client-management-de-nav.webp",
         "width": 960
@@ -1137,13 +1137,13 @@
     {
       "locale": "de",
       "main": {
-        "bytes": 162568,
+        "bytes": 163738,
         "height": 1800,
         "src": "/captures/solutions/dark/client-management-de.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 39666,
+        "bytes": 40278,
         "height": 600,
         "src": "/captures/solutions/dark/client-management-de-nav.webp",
         "width": 960
@@ -1155,13 +1155,13 @@
     {
       "locale": "es",
       "main": {
-        "bytes": 167148,
+        "bytes": 170140,
         "height": 1800,
         "src": "/captures/solutions/light/client-management-es.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 38608,
+        "bytes": 39370,
         "height": 600,
         "src": "/captures/solutions/light/client-management-es-nav.webp",
         "width": 960
@@ -1173,13 +1173,13 @@
     {
       "locale": "es",
       "main": {
-        "bytes": 166108,
+        "bytes": 168438,
         "height": 1800,
         "src": "/captures/solutions/dark/client-management-es.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 38450,
+        "bytes": 39172,
         "height": 600,
         "src": "/captures/solutions/dark/client-management-es-nav.webp",
         "width": 960
@@ -1191,13 +1191,13 @@
     {
       "locale": "pt",
       "main": {
-        "bytes": 170264,
+        "bytes": 172178,
         "height": 1800,
         "src": "/captures/solutions/light/client-management-pt.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 39998,
+        "bytes": 40570,
         "height": 600,
         "src": "/captures/solutions/light/client-management-pt-nav.webp",
         "width": 960
@@ -1209,13 +1209,13 @@
     {
       "locale": "pt",
       "main": {
-        "bytes": 168988,
+        "bytes": 170476,
         "height": 1800,
         "src": "/captures/solutions/dark/client-management-pt.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 39790,
+        "bytes": 40348,
         "height": 600,
         "src": "/captures/solutions/dark/client-management-pt-nav.webp",
         "width": 960
@@ -1227,13 +1227,13 @@
     {
       "locale": "pl",
       "main": {
-        "bytes": 162532,
+        "bytes": 165304,
         "height": 1800,
         "src": "/captures/solutions/light/client-management-pl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 37692,
+        "bytes": 38664,
         "height": 600,
         "src": "/captures/solutions/light/client-management-pl-nav.webp",
         "width": 960
@@ -1245,13 +1245,13 @@
     {
       "locale": "pl",
       "main": {
-        "bytes": 161906,
+        "bytes": 164222,
         "height": 1800,
         "src": "/captures/solutions/dark/client-management-pl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 37456,
+        "bytes": 38318,
         "height": 600,
         "src": "/captures/solutions/dark/client-management-pl-nav.webp",
         "width": 960
@@ -1263,13 +1263,13 @@
     {
       "locale": "nl",
       "main": {
-        "bytes": 169064,
+        "bytes": 169436,
         "height": 1800,
         "src": "/captures/solutions/light/client-management-nl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 39096,
+        "bytes": 40036,
         "height": 600,
         "src": "/captures/solutions/light/client-management-nl-nav.webp",
         "width": 960
@@ -1281,13 +1281,13 @@
     {
       "locale": "nl",
       "main": {
-        "bytes": 166878,
+        "bytes": 168198,
         "height": 1800,
         "src": "/captures/solutions/dark/client-management-nl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 38816,
+        "bytes": 39672,
         "height": 600,
         "src": "/captures/solutions/dark/client-management-nl-nav.webp",
         "width": 960
@@ -1299,13 +1299,13 @@
     {
       "locale": "en",
       "main": {
-        "bytes": 138156,
+        "bytes": 140754,
         "height": 1800,
         "src": "/captures/solutions/light/sales-pipeline-en.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 48294,
+        "bytes": 49182,
         "height": 600,
         "src": "/captures/solutions/light/sales-pipeline-en-nav.webp",
         "width": 960
@@ -1317,13 +1317,13 @@
     {
       "locale": "en",
       "main": {
-        "bytes": 136546,
+        "bytes": 139284,
         "height": 1800,
         "src": "/captures/solutions/dark/sales-pipeline-en.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 48198,
+        "bytes": 48694,
         "height": 600,
         "src": "/captures/solutions/dark/sales-pipeline-en-nav.webp",
         "width": 960
@@ -1335,13 +1335,13 @@
     {
       "locale": "de",
       "main": {
-        "bytes": 154828,
+        "bytes": 157696,
         "height": 1800,
         "src": "/captures/solutions/light/sales-pipeline-de.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 53532,
+        "bytes": 54370,
         "height": 600,
         "src": "/captures/solutions/light/sales-pipeline-de-nav.webp",
         "width": 960
@@ -1353,13 +1353,13 @@
     {
       "locale": "de",
       "main": {
-        "bytes": 153450,
+        "bytes": 156208,
         "height": 1800,
         "src": "/captures/solutions/dark/sales-pipeline-de.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 52766,
+        "bytes": 53548,
         "height": 600,
         "src": "/captures/solutions/dark/sales-pipeline-de-nav.webp",
         "width": 960
@@ -1371,13 +1371,13 @@
     {
       "locale": "es",
       "main": {
-        "bytes": 148268,
+        "bytes": 150968,
         "height": 1800,
         "src": "/captures/solutions/light/sales-pipeline-es.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 54080,
+        "bytes": 54914,
         "height": 600,
         "src": "/captures/solutions/light/sales-pipeline-es-nav.webp",
         "width": 960
@@ -1389,13 +1389,13 @@
     {
       "locale": "es",
       "main": {
-        "bytes": 146394,
+        "bytes": 149098,
         "height": 1800,
         "src": "/captures/solutions/dark/sales-pipeline-es.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 53616,
+        "bytes": 54292,
         "height": 600,
         "src": "/captures/solutions/dark/sales-pipeline-es-nav.webp",
         "width": 960
@@ -1407,13 +1407,13 @@
     {
       "locale": "pt",
       "main": {
-        "bytes": 157006,
+        "bytes": 158600,
         "height": 1800,
         "src": "/captures/solutions/light/sales-pipeline-pt.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 55692,
+        "bytes": 57812,
         "height": 600,
         "src": "/captures/solutions/light/sales-pipeline-pt-nav.webp",
         "width": 960
@@ -1425,13 +1425,13 @@
     {
       "locale": "pt",
       "main": {
-        "bytes": 154954,
+        "bytes": 156780,
         "height": 1800,
         "src": "/captures/solutions/dark/sales-pipeline-pt.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 55256,
+        "bytes": 57038,
         "height": 600,
         "src": "/captures/solutions/dark/sales-pipeline-pt-nav.webp",
         "width": 960
@@ -1443,13 +1443,13 @@
     {
       "locale": "pl",
       "main": {
-        "bytes": 149310,
+        "bytes": 153038,
         "height": 1800,
         "src": "/captures/solutions/light/sales-pipeline-pl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 54502,
+        "bytes": 56268,
         "height": 600,
         "src": "/captures/solutions/light/sales-pipeline-pl-nav.webp",
         "width": 960
@@ -1461,13 +1461,13 @@
     {
       "locale": "pl",
       "main": {
-        "bytes": 148226,
+        "bytes": 151468,
         "height": 1800,
         "src": "/captures/solutions/dark/sales-pipeline-pl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 53880,
+        "bytes": 55644,
         "height": 600,
         "src": "/captures/solutions/dark/sales-pipeline-pl-nav.webp",
         "width": 960
@@ -1479,13 +1479,13 @@
     {
       "locale": "nl",
       "main": {
-        "bytes": 154140,
+        "bytes": 155564,
         "height": 1800,
         "src": "/captures/solutions/light/sales-pipeline-nl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 52550,
+        "bytes": 53580,
         "height": 600,
         "src": "/captures/solutions/light/sales-pipeline-nl-nav.webp",
         "width": 960
@@ -1497,13 +1497,13 @@
     {
       "locale": "nl",
       "main": {
-        "bytes": 152266,
+        "bytes": 154220,
         "height": 1800,
         "src": "/captures/solutions/dark/sales-pipeline-nl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 52476,
+        "bytes": 52976,
         "height": 600,
         "src": "/captures/solutions/dark/sales-pipeline-nl-nav.webp",
         "width": 960
@@ -1515,13 +1515,13 @@
     {
       "locale": "en",
       "main": {
-        "bytes": 132832,
+        "bytes": 135812,
         "height": 1800,
         "src": "/captures/solutions/light/linkedin-crm-en.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 54656,
+        "bytes": 55734,
         "height": 600,
         "src": "/captures/solutions/light/linkedin-crm-en-nav.webp",
         "width": 960
@@ -1533,13 +1533,13 @@
     {
       "locale": "en",
       "main": {
-        "bytes": 131176,
+        "bytes": 134252,
         "height": 1800,
         "src": "/captures/solutions/dark/linkedin-crm-en.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 54984,
+        "bytes": 56004,
         "height": 600,
         "src": "/captures/solutions/dark/linkedin-crm-en-nav.webp",
         "width": 960
@@ -1551,13 +1551,13 @@
     {
       "locale": "de",
       "main": {
-        "bytes": 147462,
+        "bytes": 149890,
         "height": 1800,
         "src": "/captures/solutions/light/linkedin-crm-de.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 60260,
+        "bytes": 62026,
         "height": 600,
         "src": "/captures/solutions/light/linkedin-crm-de-nav.webp",
         "width": 960
@@ -1569,13 +1569,13 @@
     {
       "locale": "de",
       "main": {
-        "bytes": 145782,
+        "bytes": 148600,
         "height": 1800,
         "src": "/captures/solutions/dark/linkedin-crm-de.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 60494,
+        "bytes": 62190,
         "height": 600,
         "src": "/captures/solutions/dark/linkedin-crm-de-nav.webp",
         "width": 960
@@ -1587,13 +1587,13 @@
     {
       "locale": "es",
       "main": {
-        "bytes": 145292,
+        "bytes": 149192,
         "height": 1800,
         "src": "/captures/solutions/light/linkedin-crm-es.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 59842,
+        "bytes": 60240,
         "height": 600,
         "src": "/captures/solutions/light/linkedin-crm-es-nav.webp",
         "width": 960
@@ -1605,13 +1605,13 @@
     {
       "locale": "es",
       "main": {
-        "bytes": 143652,
+        "bytes": 147484,
         "height": 1800,
         "src": "/captures/solutions/dark/linkedin-crm-es.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 60266,
+        "bytes": 60288,
         "height": 600,
         "src": "/captures/solutions/dark/linkedin-crm-es-nav.webp",
         "width": 960
@@ -1623,13 +1623,13 @@
     {
       "locale": "pt",
       "main": {
-        "bytes": 147456,
+        "bytes": 148852,
         "height": 1800,
         "src": "/captures/solutions/light/linkedin-crm-pt.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 60382,
+        "bytes": 60844,
         "height": 600,
         "src": "/captures/solutions/light/linkedin-crm-pt-nav.webp",
         "width": 960
@@ -1641,13 +1641,13 @@
     {
       "locale": "pt",
       "main": {
-        "bytes": 145602,
+        "bytes": 147208,
         "height": 1800,
         "src": "/captures/solutions/dark/linkedin-crm-pt.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 60600,
+        "bytes": 61048,
         "height": 600,
         "src": "/captures/solutions/dark/linkedin-crm-pt-nav.webp",
         "width": 960
@@ -1659,13 +1659,13 @@
     {
       "locale": "pl",
       "main": {
-        "bytes": 151786,
+        "bytes": 153612,
         "height": 1800,
         "src": "/captures/solutions/light/linkedin-crm-pl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 61462,
+        "bytes": 61652,
         "height": 600,
         "src": "/captures/solutions/light/linkedin-crm-pl-nav.webp",
         "width": 960
@@ -1677,13 +1677,13 @@
     {
       "locale": "pl",
       "main": {
-        "bytes": 150266,
+        "bytes": 152536,
         "height": 1800,
         "src": "/captures/solutions/dark/linkedin-crm-pl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 61820,
+        "bytes": 62104,
         "height": 600,
         "src": "/captures/solutions/dark/linkedin-crm-pl-nav.webp",
         "width": 960
@@ -1695,13 +1695,13 @@
     {
       "locale": "nl",
       "main": {
-        "bytes": 144024,
+        "bytes": 145594,
         "height": 1800,
         "src": "/captures/solutions/light/linkedin-crm-nl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 59692,
+        "bytes": 59698,
         "height": 600,
         "src": "/captures/solutions/light/linkedin-crm-nl-nav.webp",
         "width": 960
@@ -1713,13 +1713,13 @@
     {
       "locale": "nl",
       "main": {
-        "bytes": 142460,
+        "bytes": 144302,
         "height": 1800,
         "src": "/captures/solutions/dark/linkedin-crm-nl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 59858,
+        "bytes": 59948,
         "height": 600,
         "src": "/captures/solutions/dark/linkedin-crm-nl-nav.webp",
         "width": 960
@@ -1731,13 +1731,13 @@
     {
       "locale": "en",
       "main": {
-        "bytes": 130586,
+        "bytes": 127992,
         "height": 1800,
         "src": "/captures/solutions/light/whatsapp-crm-en.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 48612,
+        "bytes": 47530,
         "height": 600,
         "src": "/captures/solutions/light/whatsapp-crm-en-nav.webp",
         "width": 960
@@ -1749,13 +1749,13 @@
     {
       "locale": "en",
       "main": {
-        "bytes": 129754,
+        "bytes": 127176,
         "height": 1800,
         "src": "/captures/solutions/dark/whatsapp-crm-en.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 48470,
+        "bytes": 47686,
         "height": 600,
         "src": "/captures/solutions/dark/whatsapp-crm-en-nav.webp",
         "width": 960
@@ -1767,13 +1767,13 @@
     {
       "locale": "de",
       "main": {
-        "bytes": 142470,
+        "bytes": 140762,
         "height": 1800,
         "src": "/captures/solutions/light/whatsapp-crm-de.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 49046,
+        "bytes": 48982,
         "height": 600,
         "src": "/captures/solutions/light/whatsapp-crm-de-nav.webp",
         "width": 960
@@ -1785,13 +1785,13 @@
     {
       "locale": "de",
       "main": {
-        "bytes": 141446,
+        "bytes": 139686,
         "height": 1800,
         "src": "/captures/solutions/dark/whatsapp-crm-de.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 48624,
+        "bytes": 48604,
         "height": 600,
         "src": "/captures/solutions/dark/whatsapp-crm-de-nav.webp",
         "width": 960
@@ -1803,13 +1803,13 @@
     {
       "locale": "es",
       "main": {
-        "bytes": 142296,
+        "bytes": 141188,
         "height": 1800,
         "src": "/captures/solutions/light/whatsapp-crm-es.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 51486,
+        "bytes": 51682,
         "height": 600,
         "src": "/captures/solutions/light/whatsapp-crm-es-nav.webp",
         "width": 960
@@ -1821,13 +1821,13 @@
     {
       "locale": "es",
       "main": {
-        "bytes": 140978,
+        "bytes": 139952,
         "height": 1800,
         "src": "/captures/solutions/dark/whatsapp-crm-es.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 51128,
+        "bytes": 51396,
         "height": 600,
         "src": "/captures/solutions/dark/whatsapp-crm-es-nav.webp",
         "width": 960
@@ -1839,13 +1839,13 @@
     {
       "locale": "pt",
       "main": {
-        "bytes": 145418,
+        "bytes": 143880,
         "height": 1800,
         "src": "/captures/solutions/light/whatsapp-crm-pt.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 52226,
+        "bytes": 52258,
         "height": 600,
         "src": "/captures/solutions/light/whatsapp-crm-pt-nav.webp",
         "width": 960
@@ -1857,13 +1857,13 @@
     {
       "locale": "pt",
       "main": {
-        "bytes": 144160,
+        "bytes": 142682,
         "height": 1800,
         "src": "/captures/solutions/dark/whatsapp-crm-pt.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 52030,
+        "bytes": 51996,
         "height": 600,
         "src": "/captures/solutions/dark/whatsapp-crm-pt-nav.webp",
         "width": 960
@@ -1875,13 +1875,13 @@
     {
       "locale": "pl",
       "main": {
-        "bytes": 142382,
+        "bytes": 141336,
         "height": 1800,
         "src": "/captures/solutions/light/whatsapp-crm-pl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 51962,
+        "bytes": 52464,
         "height": 600,
         "src": "/captures/solutions/light/whatsapp-crm-pl-nav.webp",
         "width": 960
@@ -1893,13 +1893,13 @@
     {
       "locale": "pl",
       "main": {
-        "bytes": 141480,
+        "bytes": 140314,
         "height": 1800,
         "src": "/captures/solutions/dark/whatsapp-crm-pl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 51864,
+        "bytes": 52336,
         "height": 600,
         "src": "/captures/solutions/dark/whatsapp-crm-pl-nav.webp",
         "width": 960
@@ -1911,13 +1911,13 @@
     {
       "locale": "nl",
       "main": {
-        "bytes": 142908,
+        "bytes": 140956,
         "height": 1800,
         "src": "/captures/solutions/light/whatsapp-crm-nl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 49336,
+        "bytes": 49806,
         "height": 600,
         "src": "/captures/solutions/light/whatsapp-crm-nl-nav.webp",
         "width": 960
@@ -1929,13 +1929,13 @@
     {
       "locale": "nl",
       "main": {
-        "bytes": 142078,
+        "bytes": 140204,
         "height": 1800,
         "src": "/captures/solutions/dark/whatsapp-crm-nl.webp",
         "width": 2880
       },
       "nav": {
-        "bytes": 49372,
+        "bytes": 49538,
         "height": 600,
         "src": "/captures/solutions/dark/whatsapp-crm-nl-nav.webp",
         "width": 960

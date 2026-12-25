@@ -336,10 +336,10 @@ export const pt: Strings = {
         "- Uma conversa só pertence a uma oportunidade ou empresa quando alguém a vincula. Nada é vinculado automaticamente; a conversa com Karina Mendes ainda não está vinculada.",
         "- Cada mensagem é escrita por uma pessoa, uma conversa de cada vez. Não importamos listas de contatos nem escrevemos para muita gente de uma só vez.",
         "",
-        "## Rotinas",
+        "## Automações",
         "- **Pesquisar novas conexões do LinkedIn:** quando um pedido de conexão é aceito, o Mate pesquisa a pessoa, preenche os campos vazios que consegue confirmar e cria uma tarefa de acompanhamento, se preciso.",
         "- **Encontrar prospects semelhantes no LinkedIn:** toda segunda-feira o Mate busca no Sales Navigator empresas parecidas com as que ganhamos e as lista em uma tarefa de revisão.",
-        "- As rotinas só escrevem notas, tarefas e rascunhos; nunca enviam. Mais detalhes na página Como nossos agentes trabalham com este CRM.",
+        "- As automações só escrevem notas, tarefas e rascunhos; nunca enviam. Mais detalhes na página Como nossos agentes trabalham com este CRM.",
       ],
     },
     stages: {
@@ -671,7 +671,7 @@ export const pt: Strings = {
     codex:
       "Ele executa scripts em exportações, por exemplo para conferir o arquivo de resultados de uma simulação de phishing com os totais por departamento no registro da empresa.",
     followUp:
-      "A rotina “Rascunhos diários para oportunidades que vencem hoje” roda nas manhãs de dias úteis. Ela lê as oportunidades cuja data do próximo passo é hoje ou anterior, olha a conversa vinculada a cada uma e salva um rascunho curto de resposta quando o prospect foi o último a escrever. Os rascunhos ficam na Caixa de entrada até que o Max os leia e envie. A rotina nunca envia mensagem e nunca vincula uma conversa.",
+      "A automação “Rascunhos diários para oportunidades que vencem hoje” roda nas manhãs de dias úteis. Ela lê as oportunidades cuja data do próximo passo é hoje ou anterior, olha a conversa vinculada a cada uma e salva um rascunho curto de resposta quando o prospect foi o último a escrever. Os rascunhos ficam na Caixa de entrada até que o Max os leia e envie. A automação nunca envia mensagem e nunca vincula uma conversa.",
   },
   events: [
     "Ligação com Camila Araújo e José Henriques (Marques Corretora)",

@@ -204,6 +204,7 @@ describe("seeded public product demo", () => {
     const demo = read("components/marketing/product-demo.tsx");
     const frame = read("components/marketing/browser-frame.tsx");
     const liveFrame = read("components/marketing/live-demo-frame.tsx");
+    const offer = read("components/marketing/live-demo-offer.tsx");
     const proxy = read("proxy.ts");
     const navigationSwitch = read("app/components/navigation/navigation-switch.tsx");
 
@@ -228,7 +229,8 @@ describe("seeded public product demo", () => {
     expect(frame).toContain("<LiveDemoFrame");
     expect(frame).not.toContain("BrowserFrame.live");
     expect(frame).toContain("IntersectionObserver");
-    expect(frame).toContain('target="_blank"');
+    expect(frame).toContain("<LiveDemoOffer href={src} />");
+    expect(offer).toContain('target="_blank"');
     expect(liveFrame).toContain('sandbox="allow-scripts allow-same-origin allow-popups allow-forms"');
     expect(liveFrame).toContain('referrerPolicy="strict-origin-when-cross-origin"');
     expect(proxy).toContain(

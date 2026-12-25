@@ -346,7 +346,7 @@ export const pt: Strings = {
     upcomingReviews: "Próximas revisões",
     noRecentContact: "Sem contato recente",
     pipeline: "Oportunidades por etapa",
-    allContacts: "Todos os contatos",
+    allContacts: "Quem é quem",
     dueSoon: "Prazos próximos",
     reviewCalendar: "Calendário de revisões",
   },
@@ -626,7 +626,7 @@ export const pt: Strings = {
     codex:
       "Ele limpa exportações e importações por script, por exemplo unindo contatos duplicados como Tomás Nogueira, e escreve uma nota sobre o que mudou.",
     followUp:
-      "Todo dia útil às 8h, a rotina “Rascunhos diários para oportunidades com prazo hoje” olha as oportunidades cuja data do próximo passo é hoje ou anterior e salva um rascunho curto de follow-up por oportunidade na Caixa de entrada. O Max lê cada rascunho, edita e envia ele mesmo. A rotina nunca envia uma mensagem e nunca apaga nada.",
+      "Todo dia útil às 8h, a automação “Rascunhos diários para oportunidades com prazo hoje” olha as oportunidades cuja data do próximo passo é hoje ou anterior e salva um rascunho curto de follow-up por oportunidade na Caixa de entrada. O Max lê cada rascunho, edita e envia ele mesmo. A automação nunca envia uma mensagem e nunca apaga nada.",
   },
   notes: {
     halversonRenewal:

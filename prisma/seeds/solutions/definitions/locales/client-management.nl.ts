@@ -337,7 +337,7 @@ export const nl: Strings = {
     upcomingReviews: "Komende evaluaties",
     noRecentContact: "Lang geen contact",
     pipeline: "Verkoopkansen per fase",
-    allContacts: "Alle contactpersonen",
+    allContacts: "Wie is wie",
     dueSoon: "Deadline nadert",
     reviewCalendar: "Evaluatiekalender",
   },
@@ -617,7 +617,7 @@ export const nl: Strings = {
     codex:
       "Het ruimt exports en imports op met een script, bijvoorbeeld door dubbele contactpersonen zoals Thijs Oosterhuis samen te voegen, en schrijft een notitie over wat er is aangepast.",
     followUp:
-      'Elke werkdag om 8 uur kijkt de routine "Dagelijkse opvolgconcepten voor verkoopkansen van vandaag" naar de verkoopkansen waarvan de datum van de volgende stap vandaag of eerder is en slaat per verkoopkans één kort opvolgconcept op in de Inbox. Max leest elk concept, past het aan en verstuurt het zelf. De routine verstuurt nooit een bericht en verwijdert niets.',
+      'Elke werkdag om 8 uur kijkt de automatisering "Dagelijkse opvolgconcepten voor verkoopkansen van vandaag" naar de verkoopkansen waarvan de datum van de volgende stap vandaag of eerder is en slaat per verkoopkans één kort opvolgconcept op in de Inbox. Max leest elk concept, past het aan en verstuurt het zelf. De automatisering verstuurt nooit een bericht en verwijdert niets.',
   },
   notes: {
     halversonRenewal:

@@ -96,6 +96,13 @@ describe("a flexible table column", () => {
     expect(triggerCell.className).not.toContain("max-w-0");
   });
 
+  it("never gets narrower than the list asks for", () => {
+    const host = render((columnId) => (columnId === "name" ? { flexible: true, minWidth: 260 } : undefined));
+    const [name, trigger] = [...host.querySelectorAll<HTMLElement>("thead th")];
+    expect(name.style.minWidth).toBe("260px");
+    expect(trigger.style.minWidth).toBe("80px");
+  });
+
   it("changes nothing for a table that declares no flexible column", () => {
     const host = render();
     for (const cell of host.querySelectorAll<HTMLElement>("thead th, tbody td")) {

@@ -384,7 +384,7 @@ export const es: Strings = {
         "Mate prepara borradores para que las respuestas salgan rápido, y Max decide qué se envía. Esta página recoge qué revisar en un borrador y qué decide siempre Max.",
         "",
         "## Pasos",
-        "1. Abre el borrador en su conversación y léelo frente a todo el hilo. La rutina elige los encargos que vencen hoy y las conversaciones en las que escribió el cliente en último lugar, como explica [Cómo trabajan nuestros agentes con este CRM](wiki:agents).",
+        "1. Abre el borrador en su conversación y léelo frente a todo el hilo. La automatización elige los encargos que vencen hoy y las conversaciones en las que escribió el cliente en último lugar, como explica [Cómo trabajan nuestros agentes con este CRM](wiki:agents).",
         "2. Comprueba nombres, fechas y cifras con el encargo: los honorarios deben coincidir con la opción del encargo y los días con las [Tarifas diarias y opciones de honorarios](wiki:rates).",
         "3. Ajusta la redacción a nuestro [tono](wiki:voice) y borra todo lo que no hayamos prometido.",
         "4. Envíalo tú. Un borrador sin enviar no es una respuesta; si necesitas más tiempo, pon la fecha del próximo paso en mañana.",
@@ -745,7 +745,7 @@ export const es: Strings = {
     codex:
       "Limpia exportaciones e importaciones desde el terminal, por ejemplo una hoja de márgenes que ha enviado un cliente, y escribe el resultado como nota.",
     followUp:
-      "La rutina “Borradores diarios para encargos que vencen hoy” se ejecuta cada día laborable por la mañana. Busca los encargos cuya fecha del próximo paso es hoy o anterior y las conversaciones de correo en las que el cliente escribió el último mensaje, y guarda como máximo tres borradores de respuesta en esas conversaciones. Los borradores esperan en la Bandeja de entrada hasta que Max los lee, los edita y los envía; la rutina nunca envía nada y omite las conversaciones que ya terminan en un borrador.",
+      "La automatización “Borradores diarios para encargos que vencen hoy” se ejecuta cada día laborable por la mañana. Busca los encargos cuya fecha del próximo paso es hoy o anterior y las conversaciones de correo en las que el cliente escribió el último mensaje, y guarda como máximo tres borradores de respuesta en esas conversaciones. Los borradores esperan en la Bandeja de entrada hasta que Max los lee, los edita y los envía; la automatización nunca envía nada y omite las conversaciones que ya terminan en un borrador.",
   },
   mateReferences: {
     title: "Referencias de fusiones para Marín",

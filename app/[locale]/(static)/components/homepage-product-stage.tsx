@@ -30,6 +30,7 @@ import { cn } from "@/core/utils/cn";
 import { HomepageCaptureImage } from "./homepage-capture-image";
 import { LiveDemoFrame } from "@/components/marketing/live-demo-frame";
 import { LiveDemoButton, LiveDemoLink } from "@/components/marketing/live-demo-link";
+import { LiveDemoOffer } from "@/components/marketing/live-demo-offer";
 import {
   DEMO_RECORD_LIST_PATHS,
   DEMO_RECORD_TYPE_IDS,
@@ -211,8 +212,9 @@ export function HomepageProductStage({
   );
   const live = liveRequested && embed && liveViewport;
   const [liveShown, setLiveShown] = useState<ReadonlySet<number>>(() => new Set());
+  const [liveSilent, setLiveSilent] = useState(false);
   const liveBoxRef = useRef<HTMLDivElement>(null);
-  const liveButtonRef = useRef<HTMLButtonElement>(null);
+  const liveOfferRef = useRef<HTMLAnchorElement>(null);
   const [liveWidth, setLiveWidth] = useState<number>(LIVE_VIEWPORT.maxWidth);
   const [liveScale, setLiveScale] = useState(1);
   const activeTab = tabs[activeIndex];
@@ -223,7 +225,10 @@ export function HomepageProductStage({
   useEffect(() => {
     if (!live) return;
 
-    return () => setLiveShown(new Set());
+    return () => {
+      setLiveShown(new Set());
+      setLiveSilent(false);
+    };
   }, [live]);
 
   useEffect(() => {
@@ -355,9 +360,18 @@ export function HomepageProductStage({
   }
 
   function showLive(index: number, frame: HTMLIFrameElement) {
-    const isReached = liveButtonRef.current?.matches(":focus");
-    flushSync(() => setLiveShown((shown) => new Set([...shown, index])));
+    const isReached = liveBoxRef.current?.contains(document.activeElement);
+    flushSync(() => {
+      setLiveShown((shown) => new Set([...shown, index]));
+      setLiveSilent(false);
+    });
     if (isReached) frame.focus({ preventScroll: true });
+  }
+
+  function offerLive() {
+    const isReached = liveBoxRef.current?.contains(document.activeElement);
+    flushSync(() => setLiveSilent(true));
+    if (isReached) liveOfferRef.current?.focus({ preventScroll: true });
   }
 
   return (
@@ -383,7 +397,7 @@ export function HomepageProductStage({
             "relative mx-auto origin-[50%_0%] transition-transform duration-200 ease-out will-change-transform motion-reduce:transition-none sm:max-w-none lg:[transform:rotateX(var(--stage-tilt,0deg))_scale(var(--stage-scale,1))]",
             phoneCaptures && "max-w-[19rem]",
           )}
-          data-homepage-stage-live={liveReady ? "ready" : live ? "loading" : "idle"}
+          data-homepage-stage-live={liveReady ? "ready" : liveSilent ? "silent" : live ? "loading" : "idle"}
         >
           <div
             aria-hidden
@@ -429,16 +443,13 @@ export function HomepageProductStage({
                 </div>
               ))}
 
-              {embed && !liveReady ? (
+              {liveSilent && !liveReady ? <LiveDemoOffer ref={liveOfferRef} href={liveSrcFor(activeTab)} /> : null}
+
+              {embed && !liveReady && !liveSilent ? (
                 <>
                   <LiveDemoLink embed href={liveSrcFor(activeTab)} label={liveCopy.prompt} />
 
-                  <LiveDemoButton
-                    ref={liveButtonRef}
-                    isLoading={live}
-                    label={liveCopy.prompt}
-                    onClick={() => select(activeIndex)}
-                  />
+                  <LiveDemoButton isLoading={live} label={liveCopy.prompt} onClick={() => select(activeIndex)} />
                 </>
               ) : null}
 
@@ -458,6 +469,7 @@ export function HomepageProductStage({
                     }}
                     title={`${liveCopy.prompt}: ${tab.label}`}
                     onReady={(frame) => showLive(index, frame)}
+                    onSilent={offerLive}
                   />
                 ) : null,
               )}

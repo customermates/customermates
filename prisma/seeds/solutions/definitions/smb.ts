@@ -380,7 +380,7 @@ const en = {
     pipeline: "Pipeline",
     nextSteps: "Next steps",
     customers: "Customers",
-    allContacts: "All contacts",
+    allContacts: "Who's who",
     dueSoon: "Due soon",
     priceList: "Price list",
     siteVisits: "Site visits",
@@ -497,7 +497,7 @@ const en = {
       title: "Friday pipeline wrap-up",
       whenToUse: "When it is Friday afternoon and the week's deals and tasks need a last look before the weekend.",
       markdown: [
-        "Fifteen minutes on Friday keep the pipeline honest. The Friday wrap-up routine drafts the notes; this page says what a person checks before the week is closed.",
+        "Fifteen minutes on Friday keep the pipeline honest. The Friday wrap-up automation drafts the notes; this page says what a person checks before the week is closed.",
         "",
         "## Steps",
         "1. Open the Pipeline board and read Mate's wrap-up in the deal notes. Correct anything that is wrong.",
@@ -553,7 +553,7 @@ const en = {
         "## Working rules",
         "- Every open deal has a next step and a next step date.",
         "- Prices come from the Services list. Ask Max before giving a discount; the page Price list and discounts has the rules.",
-        "- Five routines help Mate prepare the day: a morning pipeline briefing, a check for stale deals, reply drafts for new emails, follow-up drafts for deals due today and a Friday wrap-up in the deal notes. They prepare drafts, tasks and notes and never send anything.",
+        "- Five automations help Mate prepare the day: a morning pipeline briefing, a check for stale deals, reply drafts for new emails, follow-up drafts for deals due today and a Friday wrap-up in the deal notes. They prepare drafts, tasks and notes and never send anything.",
         "- Accounting, booking and hardware ordering stay in their own tools.",
       ],
     },
@@ -897,7 +897,7 @@ const en = {
     willowSetup:
       "Options drafted by ChatGPT from Megan's message:\nOption A: network setup plus two on-site days ($4,700), shop and office in one go before the opening.\nOption B: network setup plus one on-site day ($3,950), the office laptop follows after the opening.\nThe card terminals come from her payment provider, we only connect them.\nBoth options need the keys to the shop by the end of March.",
     james:
-      "Merged by Codex (script run on the CSV export of the old address book):\nThe duplicate contact James Finch (duplicate) was moved to Trash.\nEmail and mobile number were identical, so nothing was overwritten.\nDeals and conversations stay linked to this record.",
+      "Partner at the firm, signs the network proposal.\nWants a second access point for the meeting room, the signal there was weak during the walkthrough.\nThe installation takes one day, best on a Friday so the office is not disturbed. Grace coordinates the date.\nMerged by Codex: the duplicate contact had the same email and mobile number.",
     invoiceQuestion:
       "Created by Claude from Daniel's email about the last invoice:\nHe cannot place the on-site day on the 3rd.\nBlocked until Laura confirms in the invoicing tool what the day was for.\nA reply draft is waiting in the Inbox.",
   },
@@ -912,7 +912,7 @@ const en = {
     codex:
       "It runs scripts on exports from our old systems, for example to merge duplicate contacts, and writes what it changed into the notes.",
     followUp:
-      'The routine "Every morning, draft follow-ups for deals due today" runs every weekday at 8:00 and belongs to Max. For every open deal whose next step date is today or earlier it saves a reply draft for the last customer email or, when the conversation runs on WhatsApp, Instagram or Telegram, a follow-up task. The drafts wait in the Inbox until a person has read them; the routine never sends anything.',
+      'The automation "Every morning, draft follow-ups for deals due today" runs every weekday at 8:00 and belongs to Max. For every open deal whose next step date is today or earlier it saves a reply draft for the last customer email or, when the conversation runs on WhatsApp, Instagram or Telegram, a follow-up task. The drafts wait in the Inbox until a person has read them; the automation never sends anything.',
   },
   mateChatWalkthrough: {
     title: "Walkthrough at Harbourview",
@@ -1181,7 +1181,7 @@ const de: Strings = {
     pipeline: "Pipeline",
     nextSteps: "Nächste Schritte",
     customers: "Kunden",
-    allContacts: "Alle Kontakte",
+    allContacts: "Wer ist wer",
     dueSoon: "Bald fällig",
     priceList: "Preisliste",
     siteVisits: "Einsätze vor Ort",
@@ -1300,7 +1300,7 @@ const de: Strings = {
       whenToUse:
         "Wenn Freitagnachmittag ist und die Deals und Aufgaben der Woche vor dem Wochenende noch einmal geprüft werden sollen.",
       markdown: [
-        "Fünfzehn Minuten am Freitag halten die Pipeline ehrlich. Die Routine für den Wochenabschluss entwirft die Notizen; diese Seite sagt, was ein Mensch prüft, bevor die Woche zu ist.",
+        "Fünfzehn Minuten am Freitag halten die Pipeline ehrlich. Die Automatisierung für den Wochenabschluss entwirft die Notizen; diese Seite sagt, was ein Mensch prüft, bevor die Woche zu ist.",
         "",
         "## Schritte",
         "1. Die Pipeline öffnen und den Wochenabschluss von Mate in den Notizen der Deals lesen. Alles Falsche korrigieren.",
@@ -1356,7 +1356,7 @@ const de: Strings = {
         "## Arbeitsregeln",
         "- Jeder offene Deal hat einen nächsten Schritt mit Datum.",
         "- Preise kommen aus der Liste der Leistungen. Rabatte vorher mit Max abstimmen; die Regeln stehen auf der Seite „Preisliste und Rabatte“.",
-        "- Fünf Routinen helfen Mate beim Tagesstart: ein Pipeline-Briefing am Morgen, eine Prüfung liegengebliebener Deals, Antwortentwürfe für neue E-Mails, Nachfass-Entwürfe für heute fällige Deals und ein Wochenabschluss in den Notizen der Deals. Sie bereiten Entwürfe, Aufgaben und Notizen vor und senden nie etwas.",
+        "- Fünf Automatisierungen helfen Mate beim Tagesstart: ein Pipeline-Briefing am Morgen, eine Prüfung liegengebliebener Deals, Antwortentwürfe für neue E-Mails, Nachfass-Entwürfe für heute fällige Deals und ein Wochenabschluss in den Notizen der Deals. Sie bereiten Entwürfe, Aufgaben und Notizen vor und senden nie etwas.",
         "- Buchhaltung, Terminbuchung und Hardwarebestellung bleiben in ihren eigenen Programmen.",
       ],
     },
@@ -1700,7 +1700,7 @@ const de: Strings = {
     willowSetup:
       "Varianten entworfen von ChatGPT nach der Nachricht von Melanie Hoffmann:\nVariante A: Netzwerkeinrichtung plus zwei Einsatztage (4.700 €), Filiale und Büro in einem Zug vor der Eröffnung.\nVariante B: Netzwerkeinrichtung plus ein Einsatztag (3.950 €), der Büro-Laptop folgt nach der Eröffnung.\nDie Kartenterminals kommen vom Zahlungsanbieter, wir verbinden sie nur.\nBeide Varianten brauchen die Schlüssel der Filiale bis Ende März.",
     james:
-      "Zusammengeführt von Codex (Skriptlauf auf dem CSV-Export des alten Adressbuchs):\nDer doppelte Kontakt Jakob Fink (Duplikat) wurde in den Papierkorb verschoben.\nE-Mail und Handynummer waren identisch, es wurde nichts überschrieben.\nDeals und Gespräche bleiben mit diesem Datensatz verknüpft.",
+      "Partner der Kanzlei, unterschreibt das Netzwerkangebot.\nWünscht einen zweiten Access Point für den Besprechungsraum, dort war das Signal bei der Begehung schwach.\nDie Installation dauert einen Tag, am besten an einem Freitag, damit der Kanzleibetrieb nicht gestört wird. Den Termin stimmt Frau Mahler ab.\nZusammengeführt von Codex: Der doppelte Kontakt hatte dieselbe E-Mail und Handynummer.",
     invoiceQuestion:
       "Angelegt von Claude aus der E-Mail von Daniel Richter zur letzten Rechnung:\nEr kann den Einsatztag am 3. nicht zuordnen.\nBlockiert, bis Laura im Rechnungsprogramm bestätigt, wofür der Tag war.\nEin Antwortentwurf liegt im Posteingang.",
   },
@@ -1715,7 +1715,7 @@ const de: Strings = {
     codex:
       "Codex lässt Skripte auf Exporten aus unseren alten Systemen laufen, zum Beispiel um doppelte Kontakte zusammenzuführen, und schreibt in die Notizen, was geändert wurde.",
     followUp:
-      "Die Routine „Jeden Morgen Nachfass-Entwürfe für fällige Deals“ läuft werktags um 8:00 Uhr und gehört Max. Für jeden offenen Deal, dessen Datum nächster Schritt heute oder früher ist, speichert sie einen Antwortentwurf zur letzten Kundenmail oder, wenn das Gespräch über WhatsApp, Instagram oder Telegram läuft, eine Aufgabe zum Nachfassen. Die Entwürfe warten im Posteingang, bis eine Person sie gelesen hat; die Routine sendet nie etwas.",
+      "Die Automatisierung „Jeden Morgen Nachfass-Entwürfe für fällige Deals“ läuft werktags um 8:00 Uhr und gehört Max. Für jeden offenen Deal, dessen Datum nächster Schritt heute oder früher ist, speichert sie einen Antwortentwurf zur letzten Kundenmail oder, wenn das Gespräch über WhatsApp, Instagram oder Telegram läuft, eine Aufgabe zum Nachfassen. Die Entwürfe warten im Posteingang, bis eine Person sie gelesen hat; die Automatisierung sendet nie etwas.",
   },
   mateChatWalkthrough: {
     title: "Begehung im Hotel Seeblick",

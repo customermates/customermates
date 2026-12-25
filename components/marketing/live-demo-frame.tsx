@@ -2,25 +2,27 @@
 
 import type { ComponentProps } from "react";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 import { DEMO_READY_MESSAGE } from "@/core/marketing/demo-ready-message";
 import { cn } from "@/core/utils/cn";
 
-export const LIVE_DEMO_PATIENCE_MS = 4_000;
+export const LIVE_DEMO_PATIENCE_MS = 12_000;
 
-type Props = Omit<ComponentProps<"iframe">, "inert" | "onLoad" | "ref" | "referrerPolicy" | "sandbox"> & {
+type Props = Omit<ComponentProps<"iframe">, "inert" | "ref" | "referrerPolicy" | "sandbox"> & {
   ready: boolean;
   shown: boolean;
   title: string;
   onReady: (frame: HTMLIFrameElement) => void;
+  onSilent: () => void;
 };
 
-export function LiveDemoFrame({ className, ready, shown, title, onReady, ...props }: Props) {
+export function LiveDemoFrame({ className, ready, shown, title, onReady, onSilent, ...props }: Props) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const readyRef = useRef(onReady);
   readyRef.current = onReady;
-  const [loads, setLoads] = useState(0);
+  const silentRef = useRef(onSilent);
+  silentRef.current = onSilent;
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -37,13 +39,13 @@ export function LiveDemoFrame({ className, ready, shown, title, onReady, ...prop
 
   useEffect(() => {
     const frame = frameRef.current;
-    if (!frame || ready || loads === 0) return;
+    if (!frame || ready) return;
 
     let patience = 0;
     const observer = new IntersectionObserver((entries) => {
       window.clearTimeout(patience);
       if (entries.at(-1)?.isIntersecting)
-        patience = window.setTimeout(() => readyRef.current(frame), LIVE_DEMO_PATIENCE_MS);
+        patience = window.setTimeout(() => silentRef.current(), LIVE_DEMO_PATIENCE_MS);
     });
     observer.observe(frame);
 
@@ -51,7 +53,7 @@ export function LiveDemoFrame({ className, ready, shown, title, onReady, ...prop
       observer.disconnect();
       window.clearTimeout(patience);
     };
-  }, [loads, ready]);
+  }, [ready]);
 
   return (
     <iframe
@@ -65,7 +67,6 @@ export function LiveDemoFrame({ className, ready, shown, title, onReady, ...prop
       referrerPolicy="strict-origin-when-cross-origin"
       sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
       title={title}
-      onLoad={() => setLoads((count) => count + 1)}
       {...props}
     />
   );

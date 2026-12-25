@@ -3,34 +3,29 @@
 import type { ReactNode } from "react";
 
 import { useEffect, useRef, useState } from "react";
-
-import { ArrowUpRight } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { flushSync } from "react-dom";
 
 import { useIsWiderThan } from "@/hooks/use-media-query";
 
 import { LiveDemoFrame } from "./live-demo-frame";
+import { LiveDemoOffer } from "./live-demo-offer";
 import { ProductWindow } from "./product-window";
 
 type Props = {
   children: ReactNode;
   embed: boolean;
-  fallbackMessage: string;
   src: string;
   title: string;
 };
 
 const DESKTOP_VIEWPORT = { height: 900, width: 1440 } as const;
 
-const FALLBACK_DELAY_MS = 12_000;
-
-export function BrowserFrame({ children, embed, fallbackMessage, src, title }: Props) {
-  const t = useTranslations();
+export function BrowserFrame({ children, embed, src, title }: Props) {
   const frameRef = useRef<HTMLDivElement | null>(null);
   const live = useIsWiderThan("lg") && embed;
   const [inView, setInView] = useState(false);
   const [ready, setReady] = useState(false);
-  const [timedOut, setTimedOut] = useState(false);
+  const [silent, setSilent] = useState(false);
   const [scale, setScale] = useState(1);
 
   useEffect(() => {
@@ -49,7 +44,7 @@ export function BrowserFrame({ children, embed, fallbackMessage, src, title }: P
       observer.disconnect();
       setInView(false);
       setReady(false);
-      setTimedOut(false);
+      setSilent(false);
     };
   }, [live]);
 
@@ -63,17 +58,10 @@ export function BrowserFrame({ children, embed, fallbackMessage, src, title }: P
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!inView || ready) return;
-
-    const timeout = window.setTimeout(() => setTimedOut(true), FALLBACK_DELAY_MS);
-
-    return () => window.clearTimeout(timeout);
-  }, [inView, ready]);
-
-  function reveal() {
-    setReady(true);
-    setTimedOut(false);
+  function showDemo(demo: HTMLIFrameElement) {
+    const isReached = frameRef.current?.contains(document.activeElement);
+    flushSync(() => setReady(true));
+    if (isReached) demo.focus({ preventScroll: true });
   }
 
   return (
@@ -88,25 +76,7 @@ export function BrowserFrame({ children, embed, fallbackMessage, src, title }: P
             {children}
           </div>
 
-          {timedOut ? (
-            <div
-              className="absolute inset-x-4 bottom-4 z-10 flex flex-col gap-3 rounded-xl border border-border-strong bg-background/95 p-4 shadow-lg backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between"
-              role="status"
-            >
-              <p className="max-w-xl text-xs leading-5 text-muted-foreground">{fallbackMessage}</p>
-
-              <a
-                className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-foreground hover:underline"
-                href={src}
-                rel="nofollow noopener noreferrer"
-                target="_blank"
-              >
-                {t("BrowserFrame.open")}
-
-                <ArrowUpRight aria-hidden className="size-3" />
-              </a>
-            </div>
-          ) : null}
+          {silent && !ready ? <LiveDemoOffer href={src} /> : null}
 
           {live && inView ? (
             <LiveDemoFrame
@@ -115,7 +85,8 @@ export function BrowserFrame({ children, embed, fallbackMessage, src, title }: P
               src={src}
               style={{ ...DESKTOP_VIEWPORT, transform: `scale(${scale})` }}
               title={title}
-              onReady={reveal}
+              onReady={showDemo}
+              onSilent={() => setSilent(true)}
             />
           ) : null}
         </div>

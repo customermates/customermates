@@ -1688,7 +1688,8 @@
     "rescheduledTitle": "Prenotazione riprogrammata"
   },
   "BrowserFrame": {
-    "open": "Apri in una nuova scheda"
+    "open": "Apri in una nuova scheda",
+    "slow": "La demo integrata impiega più del previsto a caricarsi. Aprila in una nuova scheda per continuare."
   },
   "CheckoutPending": {
     "abandon": "Non ho finito di pagare",

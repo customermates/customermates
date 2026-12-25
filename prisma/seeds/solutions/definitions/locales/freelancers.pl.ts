@@ -673,7 +673,7 @@ export const pl: Strings = {
     codex:
       "Uruchamia skrypty na moich danych: importuje moją starą tabelę klientów, scala zduplikowane kontakty i eksportuje honoraria projektów do mojej księgowości.",
     followUp:
-      "Rutyna „Codzienne szkice do zapytań z terminem na dziś” działa w dni robocze o 8:00. Czyta zapytania, których data następnego kroku to dziś lub wcześniej, i zapisuje krótki szkic wiadomości, jeśli kontakt ma adres e-mail. Szkice czekają w Skrzynce odbiorczej na mój przegląd; rutyna niczego nie wysyła i nie zmienia ani etapu, ani daty.",
+      "Automatyzacja „Codzienne szkice do zapytań z terminem na dziś” działa w dni robocze o 8:00. Czyta zapytania, których data następnego kroku to dziś lub wcześniej, i zapisuje krótki szkic wiadomości, jeśli kontakt ma adres e-mail. Szkice czekają w Skrzynce odbiorczej na mój przegląd; automatyzacja niczego nie wysyła i nie zmienia ani etapu, ani daty.",
   },
   mateRecords: {
     title: "Projekt po zgodzie Ścieżki Nauki",

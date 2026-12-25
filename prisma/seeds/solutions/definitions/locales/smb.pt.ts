@@ -279,7 +279,7 @@ export const pt: Strings = {
     pipeline: "Pipeline",
     nextSteps: "Próximos passos",
     customers: "Clientes",
-    allContacts: "Todos os contatos",
+    allContacts: "Quem é quem",
     dueSoon: "Vencem em breve",
     priceList: "Tabela de preços",
     siteVisits: "Visitas técnicas",
@@ -397,7 +397,7 @@ export const pt: Strings = {
       title: "Fechamento da semana na sexta-feira",
       whenToUse: "Quando é sexta-feira à tarde e os negócios e tarefas da semana precisam de uma última olhada.",
       markdown: [
-        "Quinze minutos na sexta-feira mantêm o pipeline honesto. A rotina de fechamento de sexta-feira redige as notas; esta página diz o que uma pessoa confere antes de encerrar a semana.",
+        "Quinze minutos na sexta-feira mantêm o pipeline honesto. A automação de fechamento de sexta-feira redige as notas; esta página diz o que uma pessoa confere antes de encerrar a semana.",
         "",
         "## Passos",
         "1. Abra o pipeline e leia o fechamento da semana do Mate nas notas dos negócios. Corrija o que estiver errado.",
@@ -453,7 +453,7 @@ export const pt: Strings = {
         "## Regras de trabalho",
         "- Todo negócio em aberto tem um próximo passo e uma data para ele.",
         "- Os preços vêm da lista de Serviços. Fale com o Max antes de dar desconto; as regras estão na página Tabela de preços e descontos.",
-        "- Cinco rotinas ajudam o Mate a preparar o dia: um briefing matinal do pipeline, uma verificação de negócios parados, rascunhos de resposta para novos e-mails, rascunhos de follow-up para negócios com prazo hoje e um fechamento de sexta-feira nas notas dos negócios. Elas preparam rascunhos, tarefas e notas e nunca enviam nada.",
+        "- Cinco automações ajudam o Mate a preparar o dia: um briefing matinal do pipeline, uma verificação de negócios parados, rascunhos de resposta para novos e-mails, rascunhos de follow-up para negócios com prazo hoje e um fechamento de sexta-feira nas notas dos negócios. Elas preparam rascunhos, tarefas e notas e nunca enviam nada.",
         "- Contabilidade, agendamento e compra de equipamentos ficam em ferramentas próprias.",
       ],
     },
@@ -797,7 +797,7 @@ export const pt: Strings = {
     willowSetup:
       "Opções redigidas pelo ChatGPT a partir da mensagem da Mariana:\nOpção A: instalação de rede mais duas diárias no local (R$ 4.700), loja e escritório de uma vez antes da inauguração.\nOpção B: instalação de rede mais uma diária no local (R$ 3.950), o notebook do escritório fica para depois da inauguração.\nAs maquininhas de cartão vêm da operadora de pagamento dela, nós apenas as conectamos.\nAs duas opções precisam das chaves da loja até o fim de março.",
     james:
-      "Mesclado pelo Codex (script executado na exportação CSV da antiga agenda de contatos):\nO contato duplicado João Fonseca (duplicado) foi movido para a Lixeira.\nE-mail e celular eram idênticos, então nada foi sobrescrito.\nOs negócios e as conversas continuam vinculados a este registro.",
+      "Sócio do escritório, assina a proposta de rede.\nQuer um segundo ponto de acesso para a sala de reuniões: o sinal lá estava fraco durante a visita.\nA instalação leva um dia, de preferência numa sexta-feira para não atrapalhar o expediente. A Gabriela combina a data.\nMesclado pelo Codex: o contato duplicado tinha o mesmo e-mail e celular.",
     invoiceQuestion:
       "Criada pelo Claude a partir do e-mail do André sobre a última nota fiscal:\nEle não consegue identificar a diária no local do dia 3.\nBloqueada até a Laura confirmar, no sistema de faturamento, do que se tratava o dia.\nUm rascunho de resposta aguarda na Caixa de entrada.",
   },
@@ -812,7 +812,7 @@ export const pt: Strings = {
     codex:
       "O Codex executa scripts em exportações dos nossos sistemas antigos, por exemplo para mesclar contatos duplicados, e registra nas notas o que alterou.",
     followUp:
-      "A rotina “Rascunhos diários para negócios com prazo hoje” roda todos os dias úteis às 8h e pertence ao Max. Para cada negócio em aberto cuja data do próximo passo é hoje ou anterior, ela salva um rascunho de resposta ao último e-mail do cliente ou, quando a conversa acontece no WhatsApp, no Instagram ou no Telegram, uma tarefa de follow-up. Os rascunhos ficam na Caixa de entrada até uma pessoa lê-los; a rotina nunca envia nada.",
+      "A automação “Rascunhos diários para negócios com prazo hoje” roda todos os dias úteis às 8h e pertence ao Max. Para cada negócio em aberto cuja data do próximo passo é hoje ou anterior, ela salva um rascunho de resposta ao último e-mail do cliente ou, quando a conversa acontece no WhatsApp, no Instagram ou no Telegram, uma tarefa de follow-up. Os rascunhos ficam na Caixa de entrada até uma pessoa lê-los; a automação nunca envia nada.",
   },
   mateChatWalkthrough: {
     title: "Visita ao Hotel Vista do Porto",

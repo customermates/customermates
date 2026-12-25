@@ -203,10 +203,10 @@ export const nl: Strings = {
         "- Een chat hoort alleen bij een project of klant als iemand hem koppelt. Er wordt niets automatisch gekoppeld: de nieuwe chat met Joost van Zout & Den is nog niet gekoppeld.",
         "- E-mails van Max, Instagram-berichten en LinkedIn-gesprekken werken op dezelfde manier.",
         "",
-        "## Routines",
+        "## Automatiseringen",
         "- **Berichten van onbekende contacten markeren** maakt een taak aan bij een bericht van een nummer dat bij geen enkele contactpersoon past.",
-        "- **Ochtendoverzicht van chats** noemt de chats die op ons wachten en slaat antwoordconcepten op. Max leest elk concept en verstuurt het zelf; routines versturen nooit.",
-        "- Twee andere routines stellen opvolgberichten op voor projecten van vandaag en maken de montagetaak aan zodra een project is gewonnen.",
+        "- **Ochtendoverzicht van chats** noemt de chats die op ons wachten en slaat antwoordconcepten op. Max leest elk concept en verstuurt het zelf; automatiseringen versturen nooit.",
+        "- Twee andere automatiseringen stellen opvolgberichten op voor projecten van vandaag en maken de montagetaak aan zodra een project is gewonnen.",
         "",
         "## Werkafspraken",
         "- Elk open project heeft een volgende stap en een datum.",
@@ -492,7 +492,7 @@ export const nl: Strings = {
     codex:
       "Codex schoont klantenlijsten op met scripts, bijvoorbeeld door dubbele contactpersonen samen te voegen, en schrijft een notitie over wat het heeft gewijzigd.",
     followUp:
-      "Elke werkdagochtend om 8 uur leest de routine “Dagelijkse opvolgconcepten voor projecten van vandaag” de projecten waarvan de volgende stap aan de beurt is, kijkt naar de laatste chat of e-mail en slaat per project één kort opvolgconcept op. De concepten wachten in de Inbox tot Max ze heeft gelezen, aangepast en zelf verstuurd; de routine verstuurt nooit een bericht en wijzigt nooit een project.",
+      "Elke werkdagochtend om 8 uur leest de automatisering “Dagelijkse opvolgconcepten voor projecten van vandaag” de projecten waarvan de volgende stap aan de beurt is, kijkt naar de laatste chat of e-mail en slaat per project één kort opvolgconcept op. De concepten wachten in de Inbox tot Max ze heeft gelezen, aangepast en zelf verstuurd; de automatisering verstuurt nooit een bericht en wijzigt nooit een project.",
   },
   countryCode: "nl",
   addresses: {

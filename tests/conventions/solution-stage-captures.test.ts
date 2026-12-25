@@ -15,13 +15,14 @@ import {
   type SolutionCaptureProvenance,
   checkSolutionCaptureManifest,
 } from "@/core/solutions/solution-captures";
-import { SOLUTION_CATALOG, SOLUTION_DATA_LOCALES } from "@/core/solutions/solution-catalog";
+import { HOMEPAGE_SOLUTION_IDS, SOLUTION_CATALOG, SOLUTION_DATA_LOCALES } from "@/core/solutions/solution-catalog";
 import {
   type SolutionStageCaptures,
   type SolutionStagePhoneCaptures,
   checkSolutionStageCaptures,
   checkSolutionStagePhoneCaptures,
 } from "@/core/solutions/solution-stage";
+import { CONTENT_LOCALES } from "@/i18n/locale-registry";
 import { solutionNavRouteForPlanItem, solutionTargetPath } from "@/scripts/lib/solution-nav-routes";
 
 function readFacts(src: string) {
@@ -45,6 +46,14 @@ describe("solution stage captures", () => {
           );
         }
       }
+    }
+  });
+
+  it("pictures the extra areas of exactly the businesses the home page offers", () => {
+    for (const locale of CONTENT_LOCALES) {
+      const homepage = readFileSync(join(REPO_ROOT, "content", "homepage", locale, "homepage.mdx"), "utf8");
+      const offered = [...homepage.matchAll(/^ {4}- solution: ([a-z-]+)$/gmu)].map(([, solution]) => solution);
+      expect(offered, locale).toEqual(HOMEPAGE_SOLUTION_IDS);
     }
   });
 

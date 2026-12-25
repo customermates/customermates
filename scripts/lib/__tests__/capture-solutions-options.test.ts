@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { parseCaptureHomepageArgs } from "../capture-homepage-options";
+import { parseCaptureSolutionStageArgs } from "../capture-solution-stage-options";
 import {
   DEFAULT_CAPTURE_BASE_URL,
   captureNavigationUrl,
@@ -18,7 +20,20 @@ describe("capture-solutions options", () => {
       navOnly: false,
       only: [],
       resetDatabase: false,
+      revision: "",
+      workers: 1,
     });
+  });
+
+  it("takes several captures at once in a copy that is told its commit", () => {
+    const args = ["--revision", "62036520a", "--workers", "5"];
+    const expected = { revision: "62036520a", workers: 5 };
+
+    expect(parseCaptureHomepageArgs(args)).toMatchObject(expected);
+    expect(parseCaptureSolutionsArgs(args)).toMatchObject(expected);
+    expect(parseCaptureSolutionStageArgs(args)).toMatchObject(expected);
+    expect(() => parseCaptureSolutionsArgs(["--workers", "0"])).toThrow("above zero");
+    expect(() => parseCaptureSolutionStageArgs(["--workers", "two"])).toThrow("above zero");
   });
 
   it("parses check, placeholder and capture flags", () => {
@@ -33,12 +48,17 @@ describe("capture-solutions options", () => {
     expect(parseCaptureSolutionsArgs(["--nav-only"]).navOnly).toBe(true);
   });
 
-  it("refuses remote hosts, unknown flags and missing values", () => {
+  it.each([
+    ["homepage", parseCaptureHomepageArgs],
+    ["solutions", parseCaptureSolutionsArgs],
+    ["solution stage", parseCaptureSolutionStageArgs],
+  ])("refuses remote hosts, unknown flags and missing values (%s)", (_, parse) => {
     expect(isLoopbackBaseUrl("https://demo.customermates.com")).toBe(false);
     expect(isLoopbackBaseUrl("http://127.0.0.1:3000")).toBe(true);
-    expect(() => parseCaptureSolutionsArgs(["--base-url", "https://demo.customermates.com"])).toThrow("local demo");
-    expect(() => parseCaptureSolutionsArgs(["--nope"])).toThrow("Unknown argument");
-    expect(() => parseCaptureSolutionsArgs(["--only"])).toThrow("needs a value");
+    expect(() => parse(["--base-url", "https://demo.customermates.com"])).toThrow("local demo");
+    expect(() => parse(["--nope"])).toThrow("Unknown argument");
+    expect(() => parse(["--only"])).toThrow("needs a value");
+    expect(() => parse(["--locales", ""])).toThrow("needs a value");
   });
 
   it("closes the assistant in the captured URL", () => {

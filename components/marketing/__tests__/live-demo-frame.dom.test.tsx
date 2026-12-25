@@ -10,13 +10,21 @@ import { LIVE_DEMO_PATIENCE_MS, LiveDemoFrame } from "../live-demo-frame";
 
 const observers = new Set<IntersectionObserverCallback>();
 const onReady = vi.fn();
+const onSilent = vi.fn();
 let host: HTMLDivElement;
 let root: Root;
 
 function render(ready = false, shown = ready) {
   act(() =>
     root.render(
-      <LiveDemoFrame ready={ready} shown={shown} src="https://demo.example" title="Demo" onReady={onReady} />,
+      <LiveDemoFrame
+        ready={ready}
+        shown={shown}
+        src="https://demo.example"
+        title="Demo"
+        onReady={onReady}
+        onSilent={onSilent}
+      />,
     ),
   );
   const frame = host.querySelector("iframe");
@@ -27,12 +35,6 @@ function render(ready = false, shown = ready) {
 function say(data: unknown, source: MessageEventSource | null) {
   act(() => {
     window.dispatchEvent(new MessageEvent("message", { data, source }));
-  });
-}
-
-function finishLoading(frame: HTMLIFrameElement) {
-  act(() => {
-    frame.dispatchEvent(new Event("load"));
   });
 }
 
@@ -52,6 +54,7 @@ function wait(milliseconds: number) {
 beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   onReady.mockReset();
+  onSilent.mockReset();
   vi.useFakeTimers();
   vi.stubGlobal(
     "IntersectionObserver",
@@ -107,45 +110,37 @@ describe("LiveDemoFrame", () => {
     expect(render(true).hasAttribute("inert")).toBe(false);
   });
 
-  it("shows a demo that says nothing once it has been in view for a while after loading", () => {
+  it("reports a demo as silent once it has said nothing in view for a while, whatever it has loaded", () => {
     const frame = render();
-
+    act(() => {
+      frame.dispatchEvent(new Event("load"));
+    });
     wait(LIVE_DEMO_PATIENCE_MS * 2);
-    expect(observers.size).toBe(0);
-
-    finishLoading(frame);
-    wait(LIVE_DEMO_PATIENCE_MS * 2);
-    expect(onReady).not.toHaveBeenCalled();
+    expect(onSilent).not.toHaveBeenCalled();
 
     scrollIntoView(true);
     wait(LIVE_DEMO_PATIENCE_MS - 1);
     scrollIntoView(false);
     wait(LIVE_DEMO_PATIENCE_MS);
-    expect(onReady).not.toHaveBeenCalled();
+    expect(onSilent).not.toHaveBeenCalled();
 
     scrollIntoView(true);
     wait(LIVE_DEMO_PATIENCE_MS);
-    expect(onReady).toHaveBeenCalledExactlyOnceWith(frame);
+    expect(onSilent).toHaveBeenCalledOnce();
+    expect(onReady).not.toHaveBeenCalled();
   });
 
-  it("starts to wait again when the demo loads another page", () => {
+  it("still takes the word of a demo that answers late", () => {
     const frame = render();
-    finishLoading(frame);
     scrollIntoView(true);
-    wait(LIVE_DEMO_PATIENCE_MS - 1);
+    wait(LIVE_DEMO_PATIENCE_MS);
 
-    finishLoading(frame);
-    scrollIntoView(true);
-    wait(LIVE_DEMO_PATIENCE_MS - 1);
-    expect(onReady).not.toHaveBeenCalled();
-
-    wait(1);
-    expect(onReady).toHaveBeenCalledOnce();
+    say(DEMO_READY_MESSAGE, frame.contentWindow);
+    expect(onReady).toHaveBeenCalledExactlyOnceWith(frame);
   });
 
   it("stops waiting and listening once the demo is ready", () => {
     const frame = render();
-    finishLoading(frame);
     scrollIntoView(true);
 
     render(true);
@@ -154,5 +149,6 @@ describe("LiveDemoFrame", () => {
 
     say(DEMO_READY_MESSAGE, frame.contentWindow);
     expect(onReady).not.toHaveBeenCalled();
+    expect(onSilent).not.toHaveBeenCalled();
   });
 });
