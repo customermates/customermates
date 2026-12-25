@@ -93,6 +93,35 @@ describe("paginateStep", () => {
     expect(result).toEqual({ nextCursor: null, done: true, complete: false });
   });
 
+  it("keeps the first page when telegram refuses the offset probe", async () => {
+    const fetchPage = vi
+      .fn()
+      .mockResolvedValueOnce(page(UNIPILE_MAX_LIMIT))
+      .mockRejectedValueOnce(
+        new UnipileRequestError(
+          400,
+          "provider/invalid_parameters",
+          '{"object":"Error","status":400,"type":"provider/invalid_parameters","title":"Invalid parameters","detail":"Offset-based pagination is not supported by telegram.","req_id":"req-uq"}',
+        ),
+      );
+    const handled: unknown[] = [];
+
+    const result = await paginateStep({
+      startCursor: null,
+      limit: UNIPILE_MAX_LIMIT,
+      fetchPage,
+      handleItem: (item) => {
+        handled.push(item);
+
+        return Promise.resolve();
+      },
+    });
+
+    expect(fetchPage.mock.calls[1][0]).toEqual({ offset: UNIPILE_MAX_LIMIT });
+    expect(result).toEqual({ nextCursor: null, done: true, complete: false });
+    expect(handled).toHaveLength(UNIPILE_MAX_LIMIT);
+  });
+
   it("still surfaces an unrelated bad-request failure", async () => {
     const fetchPage = vi
       .fn()

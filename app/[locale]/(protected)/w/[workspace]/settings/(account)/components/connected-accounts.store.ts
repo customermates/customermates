@@ -29,7 +29,7 @@ import { BaseDataViewStore } from "@/core/base/base-data-view.store";
 
 const SYNC_POLL_INTERVAL_MS = 2_000;
 const SYNC_POLL_MAX_MS = 10 * 60 * 1_000;
-const SYNC_POLL_GRACE_MS = 90_000;
+export const SYNC_POLL_GRACE_MS = 90_000;
 
 export class ConnectedAccountsStore extends BaseDataViewStore<ConnectedAccountDto> {
   private syncPollTimer: ReturnType<typeof setTimeout> | null = null;
@@ -207,17 +207,14 @@ export class ConnectedAccountsStore extends BaseDataViewStore<ConnectedAccountDt
   };
 
   setSelectedFolders = async (id: string, selectedFolderIds: string[]): Promise<ConnectedAccountDto | null> => {
-    const existing = this.items.find((account) => account.id === id);
-    if (existing) this.upsertItemLocal({ ...existing, selectedFolderIds });
-
     const res = await setSelectedFoldersAction(id, selectedFolderIds);
 
     if (!res.ok) {
-      if (existing) this.upsertItemLocal(existing);
       if (!notifyIfWorkspaceChanged(res)) this.toastError("ConnectedAccountsCard.foldersUpdateFailed");
       return null;
     }
 
+    const existing = this.items.find((account) => account.id === id);
     const merged = { ...existing, ...res.data };
     await this.upsertItem(merged);
 

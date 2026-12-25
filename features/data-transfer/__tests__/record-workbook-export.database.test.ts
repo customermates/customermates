@@ -132,9 +132,9 @@ async function workspace() {
     if (!ref) throw new Error("Created record missing");
     return ref;
   };
-  const exportWorkbook = async (typeId: string, as = admin) => {
+  const exportWorkbook = async (typeId: string, as = admin, timeZone?: string) => {
     const result = await run(
-      () => exporter.invoke({ typeId, filters: [], relationships: [], sort: [], format: "xlsx" }),
+      () => exporter.invoke({ typeId, filters: [], relationships: [], sort: [], format: "xlsx", timeZone }),
       as,
     );
     return result;
@@ -217,6 +217,32 @@ describeDatabase("record workbook export", () => {
     expect(lines.headers).not.toContain("Service");
     expect(JSON.stringify([...memberSheets.values()])).not.toContain("Private catalog");
     expect(JSON.stringify([...memberSheets.values()])).not.toContain("Other deal");
+  });
+
+  it("writes the times and the day in the file name in the time zone it is asked for, otherwise in UTC", async () => {
+    const f = await workspace();
+    await f.create("deal", "First deal");
+    const exported = async (timeZone?: string) => {
+      const result = await f.exportWorkbook(f.id("deal"), f.admin, timeZone);
+      if (!result.ok) throw new Error(JSON.stringify(result.error));
+      const deals = (await sheets(result.data.workbook)).get("Deals");
+      const column = deals?.headers.findIndex((header) => /createdAt|Created at/.test(header)) ?? -1;
+      return {
+        header: deals?.headers[column] ?? "",
+        createdAt: Number(deals?.rows[0][column]),
+        day: /\d{4}-\d{2}-\d{2}/.exec(result.data.fileName)?.[0] ?? "",
+      };
+    };
+    const [utc, west, east] = [
+      await exported(),
+      await exported("Pacific/Pago_Pago"),
+      await exported("Pacific/Kiritimati"),
+    ];
+    expect(west.header).toBe(`${utc.header} (Pacific/Pago_Pago)`);
+    expect(east.header).toBe(`${utc.header} (Pacific/Kiritimati)`);
+    expect(west.createdAt - utc.createdAt).toBeCloseTo(-11 * 3_600_000, -2);
+    expect(east.createdAt - utc.createdAt).toBeCloseTo(14 * 3_600_000, -2);
+    expect(Date.parse(east.day)).toBeGreaterThan(Date.parse(west.day));
   });
 
   it("records every Excel and JSON export as a records.exported event and none for a refused export", async () => {

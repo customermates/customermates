@@ -14,6 +14,7 @@ import {
   resolveVercelBranchOrigin,
 } from "@/core/config/environment";
 import { resolveRequestOrigin } from "@/core/config/request-origin";
+import { CONFIRMATION_CODE_LOG_COMMAND } from "@/features/auth/email-code";
 import { CONTENT_LOCALES } from "@/i18n/locale-registry";
 
 import { REPO_ROOT, walkFiles } from "./walk";
@@ -129,38 +130,11 @@ describe("environment configuration", () => {
     expect(allowedHosts).not.toContain("*.vercel.app");
   });
 
-  it("keeps live-data credentials ephemeral and restores fail-closed", () => {
+  it("offers no place for production database credentials in the template", () => {
     const template = readFileSync(new URL("../../.env.cloud.template", import.meta.url), "utf8");
-    const useLiveData = readFileSync(new URL("../../scripts/use-live-data.sh", import.meta.url), "utf8");
 
     expect(template).not.toContain("DATABASE_URL_PROD");
     expect(template).not.toContain("DATABASE_DIRECT_URL_PROD");
-    expect(useLiveData).not.toContain("DATABASE_URL_PROD");
-    expect(useLiveData).not.toContain("DATABASE_DIRECT_URL_PROD");
-    expect(useLiveData).toContain('read -r -s -p "Paste the Production direct database URL (input hidden): "');
-    expect(useLiveData).toContain("SHOW server_version_num");
-    expect(useLiveData).toContain("PostgreSQL client preflight failed");
-    expect(useLiveData).toContain("PGOPTIONS='-c default_transaction_read_only=on' pg_dump \"$production_url\"");
-    expect(useLiveData).toContain('pg_restore --list "$archive"');
-    expect(useLiveData).toContain("dropdb --if-exists --force");
-    expect(useLiveData.indexOf("SHOW server_version_num")).toBeLessThan(
-      useLiveData.indexOf("PGOPTIONS='-c default_transaction_read_only=on' pg_dump"),
-    );
-    expect(useLiveData.indexOf("PostgreSQL client preflight failed")).toBeLessThan(
-      useLiveData.indexOf("dropdb --if-exists --force"),
-    );
-    expect(useLiveData.indexOf('pg_restore --list "$archive"')).toBeLessThan(
-      useLiveData.indexOf("dropdb --if-exists --force"),
-    );
-    expect(useLiveData).toContain("--exit-on-error");
-    expect(useLiveData).toContain("FROM pg_extension e");
-    expect(useLiveData).toContain("CREATE EXTENSION IF NOT EXISTS");
-    expect(useLiveData).toContain('--use-list "$restore_list"');
-    expect(useLiveData.indexOf("FROM pg_extension e")).toBeLessThan(
-      useLiveData.indexOf("PGOPTIONS='-c default_transaction_read_only=on' pg_dump"),
-    );
-    expect(useLiveData).toContain('SET "enabled" = false');
-    expect(useLiveData).not.toContain("dumps/");
   });
 
   it("keeps the origin of a branch domain in redirects of a Preview", () => {
@@ -375,6 +349,29 @@ describe("self-hosted configuration", () => {
     }
   });
 
+  // The list in the docs left out four settings the template offers: the proxy hops, the heap and the background limits.
+  it("lists every variable the template offers in the docs of every language", () => {
+    for (const locale of CONTENT_LOCALES) {
+      const docs = readFileSync(join(REPO_ROOT, "content", "docs", locale, "self-hosting.mdx"), "utf8");
+      const section = docs.slice(docs.indexOf("[#env-values]"), docs.indexOf("[#base-url]"));
+      const missing = templateVariables.filter((name) => !name.startsWith("S3_") && !section.includes(`\`${name}\``));
+
+      expect(missing, `${locale} self-hosting docs`).toEqual([]);
+      expect(section, `${locale} self-hosting docs`).toContain("`S3_`");
+    }
+  });
+
+  // With fixed names a second instance on the same machine stopped with "The container name is already in use" and the
+  // advice to remove the first one.
+  it("names the containers after the Compose project, so instances in two folders run side by side", () => {
+    const names = [...compose.matchAll(/^\s+container_name: (\S+)$/gmu)].map((match) => match[1]);
+
+    expect(names).toEqual([
+      "${COMPOSE_PROJECT_NAME:-customermates}-postgres",
+      "${COMPOSE_PROJECT_NAME:-customermates}-app",
+    ]);
+  });
+
   // The Postgres workflow world defaults to 50 concurrent steps on a pool of 10 connections; on a small server a
   // burst of background work (or the open runs resumed after a restart) then exhausted memory.
   it("limits concurrent background steps and sizes their pool for a small server", () => {
@@ -428,6 +425,31 @@ describe("self-hosted configuration", () => {
 
     expect(required.length).toBeGreaterThan(0);
     for (const name of required) expect(activeTemplateVariables, `${name} is required at setup`).toContain(name);
+  });
+
+  // The script stopped with "RESEND_API_KEY is required" although the template leaves the key empty for a first try.
+  it("runs the setup script with the untouched template and says where the confirmation code is without a mail key", () => {
+    const required = /REQUIRED_VARS=\(([^)]*)\)/u.exec(setupScript)?.[1].trim().split(/\s+/u) ?? [];
+    const generated = /^for VAR in ([A-Z_ ]+); do$/mu.exec(setupScript)?.[1].split(" ") ?? [];
+    const emptyInTemplate = [...template.matchAll(/^([A-Z][A-Z0-9_]*)=$/gmu)].map((match) => match[1]);
+
+    expect(emptyInTemplate).toContain("RESEND_API_KEY");
+    expect(required.filter((name) => emptyInTemplate.includes(name) && !generated.includes(name))).toEqual([]);
+    expect(setupScript).toContain('MAIL_KEY="${RESEND_API_KEY:-}"');
+    expect(setupScript).toContain('if [ -z "$MAIL_KEY" ]; then');
+  });
+
+  it("gives the same command for the confirmation code in the app, the template, the script and the docs", () => {
+    const emailService = readFileSync(new URL("../../features/email/email.service.ts", import.meta.url), "utf8");
+    const searched = /grep "([^"]+)"/u.exec(CONFIRMATION_CODE_LOG_COMMAND)?.[1] ?? "";
+
+    expect(searched).not.toBe("");
+    expect(emailService).toContain(`${searched} for `);
+    for (const text of [template, setupScript, readme]) expect(text).toContain(CONFIRMATION_CODE_LOG_COMMAND);
+    for (const locale of CONTENT_LOCALES) {
+      const docs = readFileSync(join(REPO_ROOT, "content", "docs", locale, "self-hosting.mdx"), "utf8");
+      expect(docs, `${locale} self-hosting docs`).toContain(CONFIRMATION_CODE_LOG_COMMAND);
+    }
   });
 
   it("tells operators to apply .env changes with up and derives the protocol from BASE_URL", () => {

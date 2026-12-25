@@ -18,6 +18,7 @@ import { FormFooterActions } from "@/components/forms/form-footer-actions";
 import { ShortcutKeys, ShortcutTooltip, useKeyboardPlatform } from "@/components/keyboard/shortcut-keys";
 import { shortcutKeyLabels } from "@/components/keyboard/shortcut-registry";
 import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
+import { useRouteRefreshHold } from "@/components/modal/use-route-refresh-hold";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -501,6 +502,7 @@ export const DraftReviewDeck = observer(function DraftReviewDeck() {
   const { draftReviewStore: store } = useRootStore();
   const item = store.current;
   const isOpen = store.isOpen;
+  useRouteRefreshHold(store.editDirty);
 
   useEffect(() => {
     if (!isOpen) return;

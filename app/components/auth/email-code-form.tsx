@@ -22,12 +22,20 @@ const EMAIL_CODE_RESEND_SECONDS = 45;
 type Props = {
   idPrefix: string;
   email: string;
+  codeInServerLog?: boolean;
   sendOnMount?: boolean;
   startWithCooldown?: boolean;
   onVerified: () => void;
 };
 
-export function EmailCodeForm({ idPrefix, email, sendOnMount = false, startWithCooldown = false, onVerified }: Props) {
+export function EmailCodeForm({
+  idPrefix,
+  email,
+  codeInServerLog = false,
+  sendOnMount = false,
+  startWithCooldown = false,
+  onVerified,
+}: Props) {
   const t = useTranslations();
   const inputRef = useRef<HTMLInputElement>(null);
   const sentOnMount = useRef(false);
@@ -66,7 +74,7 @@ export function EmailCodeForm({ idPrefix, email, sendOnMount = false, startWithC
       setError(null);
       lastSubmitted.current = null;
       setSecondsLeft(EMAIL_CODE_RESEND_SECONDS);
-      toast.success(t("EmailCode.sent", { email }));
+      toast.success(codeInServerLog ? t("EmailCode.sentToServerLog") : t("EmailCode.sent", { email }));
       inputRef.current?.focus();
     } finally {
       setSending(false);
@@ -150,7 +158,9 @@ export function EmailCodeForm({ idPrefix, email, sendOnMount = false, startWithC
                 ? t("EmailCode.errors.tooManyAttempts")
                 : error === "signedOut"
                   ? t("EmailCode.errors.signedOut")
-                  : t("EmailCode.errors.invalid")}
+                  : codeInServerLog
+                    ? t("EmailCode.errors.invalidServerLog")
+                    : t("EmailCode.errors.invalid")}
           </p>
         ) : null}
 

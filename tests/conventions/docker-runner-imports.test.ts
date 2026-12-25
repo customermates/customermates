@@ -147,6 +147,19 @@ describe("Docker runner stage", () => {
     expect(readable).toBeGreaterThan(context);
   });
 
+  it("leaves the preview tool for the email templates out of the image", () => {
+    const [, builder = ""] = source("Dockerfile").split(/^FROM\s+\S+\s+AS\s+builder\s*$/imu);
+    const lines = builder.split(/^FROM\s/imu)[0].split("\n");
+    const build = lines.indexOf("RUN yarn build");
+    const removal = lines.indexOf("RUN rm -rf node_modules/@react-email/preview-server node_modules/react-email");
+    const { dependencies } = JSON.parse(source("package.json")) as { dependencies: Record<string, string> };
+
+    expect(build).toBeGreaterThanOrEqual(0);
+    expect(removal).toBeGreaterThan(build);
+    expect(Object.keys(dependencies)).not.toContain("react-email");
+    expect(Object.keys(dependencies)).not.toContain("@react-email/preview-server");
+  });
+
   it("lets the node user write what the app writes at run time", () => {
     expect(stage).toMatch(/^COPY\s+--from=builder\s+--chown=node:node\s+\/app\/\.next\s+\.\/\.next\s*$/mu);
     expect(stage).toMatch(/^RUN\s+chown\s+node:node\s+\/app\s*$/mu);
@@ -170,10 +183,21 @@ describe("Docker runner stage", () => {
     expect(stage).toMatch(
       /^COPY\s+--from=builder\s+\/app\/scripts\/self-hosted-scheduler\.mjs\s+\.\/scripts\/self-hosted-scheduler\.mjs\s*$/mu,
     );
-    expect(command).toContain('case \\"${SELF_HOSTED_SCHEDULER:-on}\\" in off|OFF|Off|false|FALSE|False|0) ;; *) if');
+    expect(command).toContain(
+      'case \\"${SELF_HOSTED_SCHEDULER:-on}\\" in off|OFF|Off|false|FALSE|False|0) node scripts/self-hosted-scheduler.mjs --ready-lines-only & ;; *) if',
+    );
     expect(command).toContain("randomBytes(32)");
     expect(command).toContain("export CRON_SECRET; fi; node scripts/self-hosted-scheduler.mjs & ;; esac;");
     expect(command.indexOf("self-hosted-scheduler.mjs &")).toBeLessThan(command.indexOf("exec yarn start"));
+  });
+
+  // A pull request builds and probes the image only when it changes one of the listed paths.
+  it("builds the image on a pull request that changes a script the image runs", () => {
+    const [triggers] = source(".github/workflows/docker-publish.yml").split("\njobs:\n");
+    const scripts = [...stage.matchAll(/^COPY\s+--from=builder\s+\/app\/(scripts\/\S+)/gmu)].map(([, path]) => path);
+
+    expect(scripts).not.toHaveLength(0);
+    for (const script of scripts) expect(triggers).toContain(`\n      - ${script}\n`);
   });
 
   it("reports its health from the public OpenAPI route without extra packages", () => {
@@ -194,6 +218,16 @@ describe("Docker runner stage", () => {
 
     expect(readFileSync(fumadocsNext, "utf8")).toMatch(/process\.env\._FUMADOCS_MDX !== ["']1["']/u);
     expect(stage).toMatch(/^ENV\s+_FUMADOCS_MDX=1\s*$/mu);
+  });
+
+  // The workflow set-up loads dotenv, which writes a random line about its own products into every start log.
+  it("keeps the messages of dotenv out of the start log", () => {
+    const requireFromSetup = createRequire(
+      createRequire(join(REPO_ROOT, "package.json")).resolve("@workflow/world-postgres"),
+    );
+
+    expect(readFileSync(requireFromSetup.resolve("dotenv"), "utf8")).toContain("DOTENV_CONFIG_QUIET");
+    expect(stage).toMatch(/^ENV\s+DOTENV_CONFIG_QUIET=true\s*$/mu);
   });
 
   // The browser suite and the page crawl start the same production server. Without the guard the content plugin reads

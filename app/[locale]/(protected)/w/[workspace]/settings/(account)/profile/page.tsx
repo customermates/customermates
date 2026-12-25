@@ -3,7 +3,7 @@ import { ProfileSettingsForm } from "../components/profile-settings-form";
 import { NotificationNoticeToast } from "../components/notification-notice-toast";
 import { NotificationPreferencesCard } from "../components/notification-preferences-card";
 
-import { getGetNotificationPreferencesInteractor, getGetUserDetailsInteractor } from "@/core/di";
+import { getAuthService, getGetNotificationPreferencesInteractor, getGetUserDetailsInteractor } from "@/core/di";
 import { requireAccess } from "@/features/auth/next/require";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
 import { PageContainer } from "@/components/shared/page-container";
@@ -26,7 +26,11 @@ export default async function ProfileSettingsPage() {
       <SettingsPage>
         <NotificationNoticeToast preferences={notificationPreferences.preferences} />
 
-        <ProfileSettingsForm emailVerified={emailVerified} userDetails={userDetails} />
+        <ProfileSettingsForm
+          codeInServerLog={getAuthService().writesCodesToTheLog()}
+          emailVerified={emailVerified}
+          userDetails={userDetails}
+        />
 
         <NotificationPreferencesCard initial={notificationPreferences} />
       </SettingsPage>

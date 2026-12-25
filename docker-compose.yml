@@ -1,7 +1,8 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: customermates-postgres
+    # The project name is the folder's name, so a second instance in another folder gets its own container names.
+    container_name: ${COMPOSE_PROJECT_NAME:-customermates}-postgres
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -19,7 +20,7 @@ services:
 
   app:
     image: ghcr.io/customermates/customermates:latest
-    container_name: customermates-app
+    container_name: ${COMPOSE_PROJECT_NAME:-customermates}-app
     depends_on:
       postgres:
         condition: service_healthy

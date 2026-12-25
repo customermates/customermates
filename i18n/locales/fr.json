@@ -550,6 +550,7 @@
     },
     "errors": {
       "approvalFailed": "L’approbation n’a pas pu être transmise.",
+      "demo": "Mate ne répond pas dans cette démo partagée. Les chats affichés sont des exemples. Créez votre propre espace de travail pour lui poser une question.",
       "limitReached": "Il ne reste pas assez de crédits IA pour lancer une autre demande.",
       "sendFailed": "Mate n’a pas pu traiter votre message.",
       "stopFailed": "Mate n’a pas pu être arrêté. La reconnexion est en cours pour vous permettre de réessayer.",
@@ -998,6 +999,7 @@
     "prompt": "Lisez {url}, connectez Customermates à l’adresse {mcp} et configurez-le pour mon entreprise. Utilisez mon espace de travail existant si j’en ai déjà un.",
     "sidebarDismiss": "Masquer",
     "stepAgent": "Connectez votre agent IA",
+    "stepContacts": "Ajoutez vos contacts",
     "stepInbox": "Connectez votre boîte de réception",
     "stepPlan": "Choisissez une formule"
   },
@@ -1993,6 +1995,7 @@
       "bookingHostsNotAllowed": "Seul un administrateur peut ajouter d’autres membres comme hôtes.",
       "bookingHostWithoutCalendar": "Ce membre n’a pas d’agenda connecté et ne peut pas être hôte d’une page de réservation.",
       "bookingHoursInvalid": "La fin doit être postérieure au début.",
+      "bookingHoursOverlap": "Les horaires d’une même journée ne doivent pas se chevaucher.",
       "bookingImageRequired": "Téléversez une image ou choisissez une autre option pour «\u00a0Image\u00a0».",
       "bookingLinkHasUpcomingBookings": "Cette page de réservation a encore des réservations à venir ({count}). Mettez-la plutôt en pause avec l’interrupteur ou annulez d’abord ces réservations.",
       "bookingLinkLimitReached": "Vous pouvez avoir au maximum {limit} pages de réservation. Supprimez-en une pour en créer une autre.",
@@ -3201,17 +3204,21 @@
       "column": "Colonne {name}",
       "create": "Nouveaux enregistrements",
       "created": "{count, plural, one {# enregistrement créé} other {# enregistrements créés}}",
+      "createdIn": "{count, plural, one {# enregistrement créé} other {# enregistrements créés}} dans {list}",
       "createHint": "Chaque ligne valide devient un nouvel enregistrement.",
+      "createIn": "Créer {count, plural, one {# nouvel enregistrement} other {# nouveaux enregistrements}} dans {list}",
       "duplicate": "Une autre colonne remplit déjà ce champ.",
       "failed": "{count, plural, one {# ligne en échec} other {# lignes en échec}}",
       "fields": "Champs",
       "fileHint": "Choisissez un classeur Excel (.xlsx), un fichier CSV ou un export JSON Customermates pour cette liste.",
-      "importing": "{processed} lignes traitées sur {total}",
-      "importProgress": "Lignes traitées",
+      "foreignRecordIds": "Aucun enregistrement que vous voyez dans cette liste ne porte l’un des ID d’enregistrement du fichier. Cette colonne n’est donc pas utilisée.",
+      "importing": "{processed} enregistrements traités sur {total}",
+      "importProgress": "Enregistrements traités",
       "issues": {
+        "alreadyLinked": "Cet enregistrement est déjà lié à un autre, «\u00a0{value}\u00a0» n’a donc pas été lié.",
         "ambiguousMatch": "Plusieurs enregistrements existants correspondent à cette ligne.",
         "ambiguousMember": "Plusieurs membres correspondent à « {value} ».",
-        "ambiguousRecord": "Plusieurs enregistrements s’appellent « {value} ».",
+        "ambiguousRecord": "Plusieurs enregistrements s’appellent « {value} », ce lien reste donc vide.",
         "currencyMismatch": "« {value} » utilise une autre devise que ce champ.",
         "duplicateMatch": "Une autre ligne met déjà à jour le même enregistrement.",
         "fileNotImportable": "Les fichiers ne peuvent pas être importés depuis un tableur. Téléversez-les plutôt sur l’enregistrement.",
@@ -3219,29 +3226,39 @@
         "invalidChannel": "« {value} » n’est ni une adresse e-mail, ni un numéro de téléphone, ni un lien de profil.",
         "invalidDate": "« {value} » n’est pas une date.",
         "invalidNumber": "« {value} » n’est pas un nombre.",
+        "invalidPhone": "«\u00a0{value}\u00a0» n’est pas un numéro de téléphone valide, il est donc laissé de côté.",
+        "invalidPhoneIn": "«\u00a0{value}\u00a0» n’est pas un numéro de téléphone valide (pays\u00a0: {country}), il est donc laissé de côté.",
         "invalidRecordId": "« {value} » n’est pas un ID d’enregistrement.",
         "invalidUrl": "« {value} » n’est pas une adresse web commençant par http:// ou https://.",
         "invalidValue": "« {value} » n’est pas une valeur valide.",
         "lookupUnavailable": "« {value} » n’a pas pu être vérifié, car la recherche a échoué.",
         "missingMatchValue": "La colonne utilisée pour la correspondance est vide.",
         "noMatch": "Aucun enregistrement existant ne correspond à cette ligne.",
-        "required": "{value} est obligatoire.",
+        "recordNotCreated": "«\u00a0{value}\u00a0» n’a pas pu être créé, ce lien reste donc vide. {reason}",
+        "required": "{value} est obligatoire pour un nouvel enregistrement.",
         "restricted": "Vous ne pouvez pas lire tous les champs de l’enregistrement correspondant.",
+        "singleRecord": "Un seul enregistrement peut être lié ici, «\u00a0{value}\u00a0» est donc laissé de côté.",
         "tooManyValues": "Une cellule peut contenir au plus 100 valeurs.",
         "unknownCountry": "« {value} » n’est pas un pays.",
         "unknownMember": "Aucun membre ne correspond à « {value} ».",
         "unknownOption": "« {value} » n’est pas une option de ce champ.",
-        "unknownRecord": "Aucun enregistrement lié ne s’appelle « {value} »."
+        "unknownRecord": "Aucun enregistrement lié ne s’appelle « {value} », ce lien reste donc vide."
       },
+      "leftOut": "{count, plural, one {# colonne n’est pas importée} other {# colonnes ne sont pas importées}} : {columns}.",
+      "linksStayEmpty": "Ces liens restent vides.",
       "lookupFailed": "Les enregistrements existants n’ont pas pu être chargés. Fermez la fenêtre et réessayez.",
       "mappingHint": "Choisissez le champ que remplit chaque colonne. Les colonnes ignorées ne sont pas importées.",
       "matchBy": "Faire correspondre les enregistrements par",
       "matchHint": "Les lignes sans enregistrement correspondant sont ignorées. Les cellules vides conservent la valeur actuelle.",
+      "missingFields": "Un nouvel enregistrement exige {fields}, mais aucune colonne ne remplit {count, plural, one {ce champ} other {ces champs}}. Associez une colonne ou ajoutez-en une à votre fichier.",
+      "more": "+{count} autres",
       "moreFailures": "{count, plural, one {# autre ligne en échec n’est pas affichée} other {# autres lignes en échec ne sont pas affichées}}.",
-      "moreWarnings": "{count, plural, one {# autre ligne avec un avertissement d’adresse n’est pas affichée} other {# autres lignes avec des avertissements d’adresse ne sont pas affichées}}.",
+      "moreWarnings": "{count, plural, one {# autre ligne avec un avertissement n’est pas affichée} other {# autres lignes avec des avertissements ne sont pas affichées}}.",
       "next": "Suivant",
       "noMatchColumn": "Associez l’ID de l’enregistrement ou un champ texte, URL ou nombre pour retrouver les enregistrements existants.",
+      "notInList": "{count, plural, one {# nom de votre fichier n’est pas encore} other {# noms de votre fichier ne sont pas encore}} dans {list} : {names}.",
       "other": "Autres",
+      "phoneCountry": "Pays de {count, plural, one {# numéro de téléphone} other {# numéros de téléphone}} sans indicatif de pays",
       "previewHint": "{count, plural, =0 {Les {rows} premières lignes ne posent aucun problème.} one {# des {rows} premières lignes pose un problème.} other {# des {rows} premières lignes posent problème.}} Les lignes en erreur ne sont pas importées.",
       "problems": {
         "empty": "Le classeur n’a aucune feuille avec une ligne d’en-tête et des données.",
@@ -3266,9 +3283,11 @@
         "result": "Importer les lignes"
       },
       "stepsLabel": "Étapes de l’import",
+      "timeZone": "Les heures de {columns} sont lues dans le fuseau horaire {timeZone}.",
+      "timeZoneShown": "L’aperçu les affiche dans votre fuseau horaire, {timeZone}.",
       "update": "Enregistrements existants",
       "updated": "{count, plural, one {# enregistrement mis à jour} other {# enregistrements mis à jour}}",
-      "warned": "{count, plural, one {# ligne importée avec un avertissement d’adresse} other {# lignes importées avec des avertissements d’adresse}}"
+      "warned": "{count, plural, one {# ligne importée avec un avertissement} other {# lignes importées avec des avertissements}}"
     }
   },
   "DataView": {
@@ -3427,7 +3446,9 @@
     }
   },
   "DemoSignup": {
-    "cta": "Créer votre propre espace de travail"
+    "cta": "Créer votre propre espace de travail",
+    "metaTitle": "Démo en direct, sans inscription",
+    "note": "Démo partagée, rien n’est enregistré."
   },
   "Diagrams": {
     "noData": "Aucune donnée disponible",
@@ -3543,6 +3564,7 @@
     "errors": {
       "expired": "Ce code a expiré. Demandez-en un nouveau.",
       "invalid": "Ce code n’est pas correct. Vérifiez le dernier e-mail et réessayez.",
+      "invalidServerLog": "Ce code n’est pas correct. Utilisez le code le plus récent du journal de l’application.",
       "signedOut": "Votre session a pris fin. Reconnectez-vous pour confirmer votre adresse e-mail.",
       "tooManyAttempts": "Trop d’essais incorrects. Demandez un nouveau code."
     },
@@ -3552,6 +3574,7 @@
     "resend": "Envoyer un nouveau code",
     "resendIn": "Nouveau code dans {seconds} s",
     "sent": "Nous avons envoyé un nouveau code à {email}.",
+    "sentToServerLog": "Un nouveau code figure dans le journal de l’application.",
     "submit": "Confirmer"
   },
   "EmailLayout": {
@@ -3694,6 +3717,7 @@
   },
   "ForgotPasswordForm": {
     "backToSignIn": "Vous vous souvenez de votre mot de passe ? <backToSignInLink>Connectez-vous</backToSignInLink>",
+    "emailNotConfigured": "L’envoi d’e-mails n’est pas configuré sur ce serveur : il ne peut donc pas vous envoyer de lien de réinitialisation. La personne qui gère le serveur peut configurer l’envoi d’e-mails.",
     "resetLinkInvalid": "Le lien de réinitialisation a expiré. Demandez-en un nouveau.",
     "sendCta": "Envoyer le lien de réinitialisation",
     "sentBody": "Nous avons envoyé un lien de réinitialisation du mot de passe à {email}. Ouvrez-le pour choisir un nouveau mot de passe.",
@@ -4556,10 +4580,10 @@
     "channel": {
       "addAnother": "Ajoutez un autre canal si vos clients vous écrivent aussi ailleurs.",
       "captions": {
-        "google": "Votre boîte Google",
-        "imap": "Toute autre boîte mail",
+        "google": "Votre boîte Google, privée par défaut",
+        "imap": "Toute autre boîte mail, privée par défaut",
         "linkedin": "Messages et contacts, privés par défaut",
-        "outlook": "Microsoft 365 ou Outlook.com"
+        "outlook": "Microsoft 365 ou Outlook.com, privé par défaut"
       },
       "connect": "Connecter",
       "connected": "Connecté",
@@ -4613,7 +4637,7 @@
       },
       "emailCount": "{current} sur {max} adresses · séparez-les par une virgule ou appuyez sur Entrée",
       "emailPlaceholder": "collegue@example.com",
-      "linkDescription": "Toute personne disposant de ce lien peut demander à rejoindre votre espace de travail. Un administrateur doit l’approuver. Le lien est valable pendant 7 jours.",
+      "linkDescription": "Toute personne disposant de ce lien peut demander à rejoindre votre espace de travail. Le lien est valable pendant 7 jours.",
       "linkFailed": "Impossible de créer le lien d’invitation.",
       "loadingLink": "Génération du lien…",
       "send": "Envoyer les invitations",
@@ -4671,7 +4695,7 @@
         "title": "Ouverture de votre espace de travail"
       },
       "invite": {
-        "subtitle": "Partagez le lien ou invitez par e-mail. Vous pouvez aussi le faire plus tard.",
+        "subtitle": "Partagez le lien ou invitez par e-mail, maintenant ou plus tard. Vous approuvez chaque personne avant qu’elle obtienne l’accès.",
         "title": "Faites venir votre équipe"
       },
       "playbook": {
@@ -5163,6 +5187,7 @@
       "rules": "{count, plural, one {# automatisation réagit à ce formulaire\u00a0:} other {# automatisations réagissent à ce formulaire\u00a0:}}",
       "title": "Une fois le formulaire soumis"
     },
+    "backToAnswers": "Revenir à vos réponses",
     "badge": "Créé avec Customermates",
     "blockedBody": "Votre message n’a pas pu être envoyé. Réessayez plus tard.",
     "builder": {
@@ -5508,6 +5533,7 @@
       "missing": {
         "average": "Choisissez la valeur dont faire la moyenne.",
         "input": "Choisissez une valeur de départ.",
+        "linked": "Utilisez une valeur d’un enregistrement lié ou choisissez un autre mode de mise à jour.",
         "max": "Choisissez la valeur dont prendre la plus grande.",
         "min": "Choisissez la valeur dont prendre la plus petite.",
         "mismatch": "Ces valeurs ne vont pas ensemble.",
@@ -5552,6 +5578,7 @@
         "savedOnRequest": "La valeur est enregistrée sur demande.",
         "savedWhenChanged": "La valeur est enregistrée quand {field} change.",
         "savedWhenChangedTo": "La valeur est enregistrée quand {field} passe à {value}.",
+        "savedWhenLinked": "La valeur est enregistrée quand un enregistrement lié est choisi et reste jusqu’au choix d’un autre.",
         "sum": "{field} additionne {value} de tous les {list} liés.",
         "throughList": "{list} de {via}",
         "typeOver": "On peut saisir une autre valeur par-dessus."
@@ -5595,7 +5622,8 @@
         "create": "Enregistré à la création de l’enregistrement",
         "explicit": "Enregistré sur demande",
         "live": "Toujours à jour",
-        "whenChanged": "Enregistré quand un champ change"
+        "whenChanged": "Enregistré quand un champ change",
+        "whenLinked": "Enregistré quand un enregistrement lié est choisi"
       },
       "updates": "Mise à jour"
     },
@@ -6141,7 +6169,8 @@
       "savedOnCreate": "Enregistré à la création de {list}",
       "savedOnRequest": "Enregistré sur demande",
       "savedWhenChanged": "Enregistré quand {field} change",
-      "savedWhenChangedTo": "Enregistré quand {field} passe à {value}"
+      "savedWhenChangedTo": "Enregistré quand {field} passe à {value}",
+      "savedWhenLinked": "Enregistré quand un enregistrement lié est choisi"
     },
     "valueType": "Type de valeur",
     "yes": "Oui"
@@ -7116,7 +7145,9 @@
   },
   "VerifyEmailCard": {
     "body": "Saisissez le code à 6 chiffres envoyé à <strong>{email}</strong>. Pas de code valide sous la main ? Demandez-en un nouveau.",
+    "bodyServerLog": "L’envoi d’e-mails n’est pas configuré sur ce serveur. Le code à 6 chiffres pour <strong>{email}</strong> figure dans le journal de l’application. La personne qui gère le serveur peut l’y lire avec cette commande.",
     "existingAccountNote": "Si cette adresse a déjà un compte, nous avons envoyé un lien de connexion au lieu d’un code.",
+    "existingAccountNoteServerLog": "Si cette adresse a déjà un compte, le journal n’affiche aucun nouveau code. Dans ce cas, connectez-vous.",
     "invitationFrom": "Invitation de {inviterName}",
     "retiredLink": "Les adresses e-mail se confirment désormais avec un code et non plus avec un lien. Demandez un nouveau code et saisissez-le ici.",
     "retiredLinkSignedOut": "Les adresses e-mail se confirment désormais avec un code et non plus avec un lien. Connectez-vous, puis saisissez le code que nous vous envoyons.",

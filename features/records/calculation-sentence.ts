@@ -19,6 +19,7 @@ export type SentenceSegment = string | SentenceReference;
 type SavedClause =
   | { kind: "create" }
   | { kind: "explicit" }
+  | { kind: "whenLinked" }
   | { kind: "whenChanged"; field: SentenceReference | null; value: string | null };
 type CalculationSentence = {
   sentence: SentenceSegment[] | null;

@@ -10,6 +10,7 @@ import { action, makeObservable, observable, reaction } from "mobx";
 import { BaseModalStore } from "@/core/base/base-modal.store";
 import { actorScope, readStoredJson, writeStoredJson } from "@/core/utils/browser-storage";
 import { Debouncer } from "@/core/utils/debounce";
+import { browserTimeZone } from "@/core/utils/time-zone";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
@@ -207,7 +208,7 @@ export class GlobalSearchModalStore extends BaseModalStore<{ searchTerm: string 
     this.setResolveNotice(null);
     this.setResolving(true);
     try {
-      const result = await resolveCommandAction({ query, locale: this.searchLocale });
+      const result = await resolveCommandAction({ query, locale: this.searchLocale, timeZone: browserTimeZone() });
       if (!current()) return { status: "stale" };
       if (result.ok)
         return result.data.kind === "none" ? { status: "none" } : { status: "resolved", resolution: result.data };

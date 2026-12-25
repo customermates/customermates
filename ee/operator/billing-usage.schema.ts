@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { SubscriptionPlan, SubscriptionStatus } from "@/generated/prisma";
 
+import { ONBOARDING_STEPS } from "./first-steps";
 import { NOT_ACTIVE_REASONS } from "./workspace-activation";
 import { OperatorReadReasonSchema } from "./operator.schema";
 import { PLAN_IDS } from "@/core/commercial/plan-catalog";
@@ -93,6 +94,8 @@ export const WorkspaceAcquisitionDtoSchema = z.object({
 export type WorkspaceAcquisitionDto = z.infer<typeof WorkspaceAcquisitionDtoSchema>;
 
 export const WorkspaceActivationDtoSchema = z.object({
+  onboardingStep: z.enum(ONBOARDING_STEPS),
+  ownRecordCreated: z.boolean(),
   firstValue: z.object({
     setupCompletedAt: z.date().nullable(),
     wizardCompletedAt: z.date().nullable(),
@@ -139,6 +142,17 @@ export const WorkspaceBillingUsageDtoSchema = z.object({
 });
 export type WorkspaceBillingUsageDto = z.infer<typeof WorkspaceBillingUsageDtoSchema>;
 
+const FirstStepsDtoSchema = z.object({
+  accountsWithoutWorkspace: z.object({ total: z.number().int().min(0), confirmed: z.number().int().min(0) }).nullable(),
+  workspacesOpened: z.number().int().min(0),
+  deletedSince: z.number().int().min(0),
+  standing: z.array(z.object({ step: z.enum(ONBOARDING_STEPS), workspaces: z.number().int().min(0) })),
+  ownRecordCreated: z.number().int().min(0),
+  channelConnected: z.number().int().min(0),
+  agentConnected: z.number().int().min(0),
+  paid: z.number().int().min(0),
+});
+
 export const OperatorBillingUsageDtoSchema = z.object({
   month: BillingUsageMonthSchema,
   from: z.date(),
@@ -159,6 +173,7 @@ export const OperatorBillingUsageDtoSchema = z.object({
       }),
     ),
   }),
+  firstSteps: FirstStepsDtoSchema,
   workspaces: z.array(WorkspaceBillingUsageDtoSchema),
 });
 export type OperatorBillingUsageDto = z.infer<typeof OperatorBillingUsageDtoSchema>;

@@ -5,9 +5,9 @@ import type { RecordPresentationResult } from "@/features/records/get-record-pre
 import type { RecordRef } from "@/features/records/record-model.schema";
 import type { RecordGroupSummaryResult } from "@/features/records/record-grouping.schema";
 import type { RecordQueryResult } from "@/features/records/record-query-result.schema";
+import type { RecordOperationResult } from "@/features/records/record-query.schema";
 import type { RecordRow } from "@/features/records/record-presentation";
 import type { EmbeddedSublistPage } from "@/features/records/embedded-sublist";
-import type { RecordFieldSaveOutcome } from "./record-field-value-editor";
 
 import { action, makeObservable, observable } from "mobx";
 
@@ -53,6 +53,7 @@ export class EmbeddedRecordsStore extends RecordsStore {
   totals: RecordGroupSummaryResult[] = [];
   total = 0;
   loadFailed = false;
+  newChildName: string | null = null;
   columnChoice: string[] | null = null;
   private choiceRequest: Promise<void> | null = null;
   private choiceSaving: Promise<unknown> = Promise.resolve();
@@ -69,24 +70,21 @@ export class EmbeddedRecordsStore extends RecordsStore {
       totals: observable.ref,
       total: observable,
       loadFailed: observable,
+      newChildName: observable,
       columnChoice: observable.ref,
       setParent: action,
       setTotals: action,
       setLoadFailed: action,
+      setNewChildName: action,
     });
-    const updateField = this.updateRecordField;
-    const updateLinks = this.updateRecordLinks;
-    this.updateRecordField = async (record, fieldId, value) =>
-      this.afterSave(await updateField(record, fieldId, value));
-    this.updateRecordLinks = async (record, changes) => this.afterSave(await updateLinks(record, changes));
   }
   override canUpdateRecord(record: RecordRow) {
     return super.canUpdateRecord(record) && this.parentEditable();
   }
-  private afterSave = async (outcome: RecordFieldSaveOutcome) => {
-    if (outcome.saved) await this.onChanged();
-    return outcome;
-  };
+  protected override async changeAccepted(result: RecordOperationResult) {
+    await super.changeAccepted(result);
+    await this.onChanged();
+  }
   setLoadFailed = (failed: boolean) => {
     this.loadFailed = failed;
   };
@@ -109,7 +107,11 @@ export class EmbeddedRecordsStore extends RecordsStore {
     return relationshipColumnKey(this.parentRelationId, "outgoing");
   }
   setParent = (parent: RecordRef | null) => {
+    if (parent?.recordId !== this.parent?.recordId) this.newChildName = null;
     this.parent = parent;
+  };
+  setNewChildName = (name: string | null) => {
+    this.newChildName = name;
   };
   setTotals = (totals: RecordGroupSummaryResult[], total: number) => {
     this.totals = totals;
@@ -158,14 +160,16 @@ export class EmbeddedRecordsStore extends RecordsStore {
     this.applyColumnChoice(columns);
     const needsRows = [...fetched()].some((id) => !before.has(id));
     const saved = this.choiceSaving.then(async () => {
-      const result = await upsertP13nAction({
-        p13nId: this.columnChoiceP13nId,
-        settings: columns ? { columns, version: 2 } : null,
-      });
-      if (!result.ok) {
-        this.applyColumnChoice(previous);
-        toastZodErrorTree(result.error);
-        return;
+      if (this.rootStore.appMode !== "demo") {
+        const result = await upsertP13nAction({
+          p13nId: this.columnChoiceP13nId,
+          settings: columns ? { columns, version: 2 } : null,
+        });
+        if (!result.ok) {
+          this.applyColumnChoice(previous);
+          toastZodErrorTree(result.error);
+          return;
+        }
       }
       if (needsRows && this.parent) await this.refresh();
     });

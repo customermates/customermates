@@ -14,6 +14,7 @@ import {
   type BillingUsageWorkspaceRow,
 } from "../billing-usage";
 import { billingUsageSummaryCsv } from "../billing-usage-csv";
+import { firstStepsSummary } from "../first-steps";
 
 const SEPTEMBER = billingUsageWindow("2026-09");
 
@@ -304,6 +305,7 @@ describe("workspace billing usage", () => {
       monthComplete: true,
       recordingStartedAt: null,
       subscriptions: { workspaces: 1, paying: 1, groups: [] },
+      firstSteps: firstStepsSummary({ workspaces: [], window: SEPTEMBER, accountsWithoutWorkspace: null }),
       workspaces: [
         workspaceBillingUsage({
           workspace: workspace({
@@ -325,6 +327,12 @@ describe("workspace billing usage", () => {
           window: SEPTEMBER,
           includeDetails: false,
         }),
+        workspaceBillingUsage({
+          workspace: workspace({ companyId: "00000000-0000-4000-8000-000000000012", workspaceLabel: "-2+3" }),
+          intervals: [],
+          window: SEPTEMBER,
+          includeDetails: false,
+        }),
       ],
     });
 
@@ -332,6 +340,7 @@ describe("workspace billing usage", () => {
       "month,workspace_id,workspace,workspace_deleted_at,seats,seats_complete,peak_channels,peak_channels_at,channels_complete,active_seats_now,connected_channels_now,recording_started_at,plan,subscription_status,billing,subscription_quantity,current_period_end,owner_email",
       "2026-09,00000000-0000-4000-8000-000000000010,'=cmd,,1,true,1,2026-09-03T00:00:00.000Z,true,3,2,,pro,active,lemonSqueezy,3,2026-10-12T00:00:00.000Z,ada@example.invalid",
       "2026-09,00000000-0000-4000-8000-000000000011,ada@example.invalid · 00000000,,0,true,0,,true,3,2,,,,,,,ada@example.invalid",
+      "2026-09,00000000-0000-4000-8000-000000000012,'-2+3,,0,true,0,,true,3,2,,,,,,,",
       "",
     ]);
   });

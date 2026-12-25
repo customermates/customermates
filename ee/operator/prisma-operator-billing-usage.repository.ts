@@ -7,6 +7,8 @@ import { TenantRepository } from "@/core/base/tenant-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { ConnectedAccountStatus, Status, SubscriptionStatus } from "@/generated/prisma";
 import { effectivePlanId } from "@/ee/subscription/entitlements";
+import { StoredSetupInterviewSchema } from "@/ee/workspace-setup/workspace-setup.schema";
+import { readOnboardingWizardProgress } from "@/features/onboarding-wizard/onboarding-wizard-progress.schema";
 
 import { OBSERVATION_LAG_MS } from "./billing-usage";
 import { OPERATOR_AUDIT_ACTION } from "./operator.schema";
@@ -16,6 +18,7 @@ import { workspaceLabelFor } from "./workspace-label";
 
 const SECOND_WEEK_QUERY_CHUNK = 10;
 const RECORD_CHANGE_EVENT_KINDS = ["record.created", "record.updated", "record.deleted", "record.restored"] as const;
+const SetupPositionSchema = StoredSetupInterviewSchema.pick({ reachedQuestion: true, followUps: true, plan: true });
 
 function deletedWorkspaceLabel(metadata: unknown): string | null {
   if (!metadata || typeof metadata !== "object") return null;
@@ -278,6 +281,7 @@ export class PrismaOperatorBillingUsageRepo extends TenantRepository implements 
             },
           },
           funnelEvents: { select: { type: true, occurredAt: true } },
+          workspaceSetup: { select: { status: true, interview: true, finishedAt: true } },
         },
       }),
       this.prisma.connectedAccount.groupBy({
@@ -303,31 +307,43 @@ export class PrismaOperatorBillingUsageRepo extends TenantRepository implements 
         by: ["companyId"],
         where: { companyId: { in: companyIds }, subjectKind: "record", kind: "record.created", actorId: { not: null } },
         _min: { createdAt: true },
+        _max: { createdAt: true },
       }),
       this.firstChangesInSecondWeek(workspaces, now),
       this.prisma.user.findMany({
         where: { companyId: { in: companyIds } },
-        select: { companyId: true, createdAt: true },
+        select: {
+          companyId: true,
+          createdAt: true,
+          onboardingWikiStepCompletedAt: true,
+          onboardingWizardProgress: true,
+          role: { select: { isSystemRole: true } },
+        },
         orderBy: { createdAt: "asc" },
       }),
     ]);
 
     const seatsSeen = new Map<string, number>();
     const secondSeat = new Map<string, Date>();
+    const firstOwner = new Map<string, (typeof members)[number]>();
     for (const member of members) {
       const seen = (seatsSeen.get(member.companyId) ?? 0) + 1;
       seatsSeen.set(member.companyId, seen);
       if (seen === 2) secondSeat.set(member.companyId, member.createdAt);
+      if (member.role?.isSystemRole && !firstOwner.has(member.companyId)) firstOwner.set(member.companyId, member);
     }
 
     const firstAccount = new Map(accounts.map((row) => [row.companyId, row._min.createdAt]));
     const firstOwnerWizard = new Map(owners.map((row) => [row.companyId, row._min.onboardingWizardCompletedAt]));
     const firstRevision = new Map(revisions.map((row) => [row.companyId, row._min.createdAt]));
     const firstRecord = new Map(records.map((row) => [row.companyId, row._min.createdAt]));
+    const lastRecord = new Map(records.map((row) => [row.companyId, row._max.createdAt]));
 
     return new Map(
       companies.map((company) => {
         const funnel = new Map(company.funnelEvents.map((event) => [event.type, event.occurredAt]));
+        const owner = firstOwner.get(company.id);
+        const setup = company.workspaceSetup;
         const row: WorkspaceMeasurementRow = {
           signupTemplate: company.signupTemplate,
           signupLastPage: company.signupLastPage,
@@ -348,14 +364,38 @@ export class PrismaOperatorBillingUsageRepo extends TenantRepository implements 
           funnelAgentConnectedAt: funnel.get("agentConnected") ?? null,
           funnelChannelConnectedAt: funnel.get("channelConnected") ?? null,
           wizardCompletedAt: firstOwnerWizard.get(company.id) ?? null,
+          setupStepCompletedAt: owner?.onboardingWikiStepCompletedAt ?? null,
+          savedWizardStep: owner?.onboardingWizardProgress
+            ? readOnboardingWizardProgress(owner.onboardingWizardProgress).step
+            : null,
+          setup: setup ? { ...setup, interview: SetupPositionSchema.parse(setup.interview) } : null,
           firstConnectedAccountAt: firstAccount.get(company.id) ?? null,
           firstModelChangeAt: firstRevision.get(company.id) ?? null,
           firstRecordCreatedAt: firstRecord.get(company.id) ?? null,
+          lastRecordCreatedAt: lastRecord.get(company.id) ?? null,
           changeInSecondWeekAt: secondWeek.get(company.id) ?? null,
         };
         return [company.id, row];
       }),
     );
+  }
+
+  @BypassTenantGuard
+  async countAccountsWithoutWorkspaceUnscoped(args: {
+    from: Date;
+    before: Date;
+  }): Promise<{ total: number; confirmed: number }> {
+    const logins = await this.prisma.authUser.findMany({
+      where: { createdAt: { gte: args.from, lt: args.before }, companyId: null, trialConsumedAt: null },
+      select: { email: true, emailVerified: true },
+    });
+    const members = await this.prisma.user.findMany({
+      where: { email: { in: logins.map(({ email }) => email) } },
+      select: { email: true },
+    });
+    const memberEmails = new Set(members.map(({ email }) => email));
+    const accounts = logins.filter(({ email }) => !memberEmails.has(email));
+    return { total: accounts.length, confirmed: accounts.filter(({ emailVerified }) => emailVerified).length };
   }
 
   private async firstChangesInSecondWeek(

@@ -21,21 +21,25 @@ De namen volgen je bedrijf, dus je dealslijst kan Kansen of Bestellingen heten. 
 
 ## Hoe wordt de totale waarde van een deal berekend? [#how-is-a-deals-total-value-calculated]
 
-Als je producten of diensten verkoopt, geeft de AI-setup je dealslijst **Regelitems**, een sublijst: elke regel hoort bij één deal, wordt erin bewerkt, deelt de toegang ervan en wordt er samen mee verwijderd. Elke regel heeft een aanbodonderdeel, een aantal, een eenheidsprijs en een bedrag. **Regelbedrag = aantal × eenheidsprijs**. De dealwaarde is de som van de regelbedragen; zonder regelitems is het een gewone geldwaarde. Hetzelfde aanbodonderdeel kan op meerdere regels voorkomen. De eenheidsprijs is altijd de actuele prijs van het aanbodonderdeel en kan niet worden overschreven: verandert de prijs van het aanbodonderdeel, dan verandert elke regel met dat onderdeel mee, ook in gewonnen deals, zie [Voordat je een prijs verhoogt](#keep-the-prices-of-won-deals). In werkruimtes die vóór de AI-setup zijn aangemaakt, kunnen regels een veld **Prijsstelling** hebben: **Actuele prijs** volgt het aanbodonderdeel, **Opgeslagen prijs** behoudt de prijs die bij die keuze is vastgelegd. Elk geldveld heeft zijn eigen valuta, en bedragen in verschillende valuta worden nooit stilzwijgend opgeteld.
+Als je producten of diensten verkoopt, geeft de AI-setup je dealslijst **Regelitems**, een sublijst: elke regel hoort bij één deal, wordt erin bewerkt, deelt de toegang ervan en wordt er samen mee verwijderd. Elke regel heeft een aanbodonderdeel, een aantal, een eenheidsprijs en een bedrag. **Regelbedrag = aantal × eenheidsprijs**. De dealwaarde is de som van de regelbedragen; zonder regelitems is het een gewone geldwaarde. Hetzelfde aanbodonderdeel kan op meerdere regels voorkomen. De eenheidsprijs komt van het onderdeel; [Voordat je een prijs verhoogt](#keep-the-prices-of-won-deals) legt uit wanneer hij verandert. Elk geldveld heeft zijn eigen valuta, en bedragen in verschillende valuta worden nooit stilzwijgend opgeteld.
 
 Het totaal is een geconfigureerde berekening, dus wie het schema beheert, kan het wijzigen of omzetten in een handmatige waarde nadat de betrokken records en widgets in de voorvertoning zijn bekeken. Een ontbrekende invoer, een waarde die je niet mag zien, nul en een rekenfout zijn verschillende toestanden. Zie [gewogen pipeline](#how-does-a-weighted-pipeline-work).
 
 ## Voordat je een prijs verhoogt: behoud de prijzen van gewonnen deals [#keep-the-prices-of-won-deals]
 
-Als je de prijs van een aanbodonderdeel wijzigt, veranderen de regels van alle deals met dat onderdeel mee, ook in deals die je al hebt gewonnen. Wil je een prijs verhogen zonder bestaande deals te wijzigen, laat het oude aanbodonderdeel dan zoals het is en voeg een tweede toe:
+Een regel behoudt de eenheidsprijs die hij kreeg toen je het aanbodonderdeel koos. Als je de prijs van een aanbodonderdeel wijzigt, blijven bestaande deals zoals ze zijn, en alleen regels waarop je het onderdeel daarna kiest, krijgen de nieuwe prijs. Moet een open deal de nieuwe prijs krijgen, typ die dan in de eenheidsprijs van de regel. Kies je een ander aanbodonderdeel, dan vervangt de prijs daarvan de eenheidsprijs, ook een die je zelf hebt ingetypt. Een aanbodonderdeel dat je niet meer verkoopt, kun je verwijderen: de regels ervan blijven staan, met hun prijs.
 
-1. Voeg in je aanbodlijst een record toe met de nieuwe prijs, bijvoorbeeld **Advies 2027**.
-2. Kies in nieuwe deals het nieuwe aanbodonderdeel op de regels. Regels met het oude onderdeel behouden hun eenheidsprijs, en hun deals behouden hun waarde.
-3. Moet een open deal de nieuwe prijs krijgen, open dan de regel, kies het nieuwe aanbodonderdeel en klik op **Opslaan**.
+**Eerder ingerichte werkruimtes.** Kun je de eenheidsprijs van een regel niet overschrijven, dan volgt die het aanbodonderdeel, en een nieuwe prijs verandert ook de regels van deals die je al hebt gewonnen. Wil je hun prijzen behouden, pas het veld dan aan voordat je een prijs wijzigt:
 
-Wijzig de prijs van het oude aanbodonderdeel daarna niet meer en verwijder het niet: de regels ervan halen hun prijs er nog steeds vandaan.
+1. Open in **Datamodel** de lijst **Regelitems** en daarna het veld **Eenheidsprijs**.
+2. Zet onder **Meer opties** de optie **Bijwerken** op **Opgeslagen wanneer een gekoppeld record wordt gekozen** en schakel **Laat mensen het overschrijven** in.
+3. Klik op **Opslaan**.
 
-Houd je liever één aanbodonderdeel aan, dan kun je de prijs op elke regel opslaan. Open in **Datamodel** de lijst **Regelitems** en daarna het veld **Eenheidsprijs**, zet onder **Meer opties** de optie **Bijwerken** op **Opgeslagen op verzoek** en schakel **Laat mensen het overschrijven** in. Bestaande regels behouden de prijs die ze op dat moment hebben. Vanaf dan vraagt elke nieuwe regel één stap extra: open de regel, kies het aanbodonderdeel, klik naast de eenheidsprijs op **Waarde vastleggen** en daarna op **Opslaan**. Een regel zonder vastgelegde of ingetypte prijs heeft geen eenheidsprijs en ontbreekt in de dealwaarde.
+Elke regel behoudt de prijs die hij op dat moment toont; eerdere prijzen komen niet terug. Als je een aanbodonderdeel verwijdert, kunnen daar nog steeds ook de regels ervan worden verwijderd. Open voordat je er een verwijdert in **Regelitems** de relatie met je aanbod en zet onder **Bij verwijderen** de optie **Wanneer het gekoppelde record wordt verwijderd** op **De koppeling verwijderen**.
+
+Wil je het veld liever niet aanpassen, laat het oude aanbodonderdeel dan zoals het is, voeg een tweede toe met de nieuwe prijs, bijvoorbeeld **Advies 2027**, en kies dat in nieuwe deals.
+
+In werkruimtes die vóór de AI-setup zijn aangemaakt, kunnen regels een veld **Prijsstelling** hebben: **Actuele prijs** volgt het aanbodonderdeel, **Opgeslagen prijs** behoudt de prijs die bij die keuze is vastgelegd.
 
 ## Hoe koppelen relaties records, bijvoorbeeld een contactpersoon aan meerdere organisaties? [#how-do-relationships-link-records]
 
@@ -75,7 +79,7 @@ Het onderdeel **Berekening** tekent de berekening van boven naar beneden met dez
 
 Het laatste vak toont het resultaattype en een voorbeeld: een record van de lijst met de waarde die deze berekening eraan geeft, en een pijl om een ander record te tonen. Onder de vakken zegt één zin wat het veld doet, bijvoorbeeld "Waarde telt de Bedrag van alle gekoppelde Regelitems op." Zolang er iets ontbreekt, noemt de zin het, zoals "Kies welke waarde je wilt optellen.", en **Opslaan** markeert het onvolledige vak.
 
-**Meer opties** stelt **Bijwerken** in: **Altijd actueel**, **Opgeslagen wanneer het record wordt aangemaakt**, **Opgeslagen wanneer een veld verandert** (kies het veld en de waarde die het activeert) of **Opgeslagen op verzoek**. Een opgeslagen waarde kan **Laat mensen het overschrijven** toestaan. Als gekoppelde records erbij betrokken zijn, laat **Tonen aan iedereen die de Deal kan zien** mensen deze waarde zien, ook als ze de gekoppelde records niet kunnen openen; bij één gekoppelde waarde of een totaal over één record zien ze die waarde precies, dus voor het wijzigen van zo'n berekening is de goedkeuring van een beheerder nodig.
+**Meer opties** stelt **Bijwerken** in: **Altijd actueel**, **Opgeslagen wanneer het record wordt aangemaakt**, **Opgeslagen wanneer een gekoppeld record wordt gekozen** (voor een berekening die een relatie van het record volgt; kies je een ander, dan wordt de waarde opnieuw opgeslagen), **Opgeslagen wanneer een veld verandert** (kies het veld en de waarde die het activeert) of **Opgeslagen op verzoek** (klik in het record op **Waarde vastleggen** en daarna op **Opslaan**). Een opgeslagen waarde kan **Laat mensen het overschrijven** toestaan. Als gekoppelde records erbij betrokken zijn, laat **Tonen aan iedereen die de Deal kan zien** mensen deze waarde zien, ook als ze de gekoppelde records niet kunnen openen; bij één gekoppelde waarde of een totaal over één record zien ze die waarde precies, dus voor het wijzigen van zo'n berekening is de goedkeuring van een beheerder nodig.
 
 ## Hoe worden berekende geldwaarden afgerond? [#how-are-calculated-money-values-rounded]
 

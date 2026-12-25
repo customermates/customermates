@@ -2,6 +2,7 @@ import { APP_LOCALES } from "@/i18n/locale-registry";
 
 import { z } from "zod";
 
+import { TimeZoneSchema } from "@/core/utils/time-zone";
 import { type Data } from "@/core/validation/validation.utils";
 
 import type { AgentActivityDescriptor } from "./agent-activity";
@@ -33,6 +34,7 @@ const SendAgentMessageObjectSchema = z.object({
   pageContext: AgentPageContextSchema.optional(),
   modelKey: z.string().min(1).max(50).optional(),
   locale: AgentAppLocaleSchema.optional(),
+  timeZone: TimeZoneSchema.optional(),
   retry: z.boolean().default(false),
 });
 
@@ -167,6 +169,7 @@ export function hasSuccessfulAgentMutation(parts: readonly AgentMessagePart[]) {
 
 export const AgentDataCountsSchema = z.object({
   records: z.boolean(),
+  ownRecords: z.boolean(),
   routines: z.boolean(),
   wiki: z.boolean(),
   widgets: z.boolean(),
@@ -174,6 +177,10 @@ export const AgentDataCountsSchema = z.object({
 });
 
 export type AgentDataCounts = Data<typeof AgentDataCountsSchema>;
+
+export const ContactsStepSchema = z.object({ typeId: z.uuid(), added: z.boolean() });
+
+export type ContactsStep = Data<typeof ContactsStepSchema>;
 
 export const AgentConversationSummarySchema = z.object({
   id: z.string(),

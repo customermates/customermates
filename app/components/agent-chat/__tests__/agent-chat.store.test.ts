@@ -27,6 +27,10 @@ const reportApplicationErrorMock = vi.hoisted(() => vi.fn());
 const notifyWorkspaceChangedMock = vi.hoisted(() => vi.fn());
 
 vi.mock("../actions", () => actionsMock);
+vi.mock(import("@/core/utils/time-zone"), async (importOriginal) => ({
+  ...(await importOriginal()),
+  browserTimeZone: () => "Pacific/Auckland",
+}));
 vi.mock("sonner", () => ({ toast: toastMock }));
 vi.mock("@/core/errors/report-application-error", () => ({
   isDemoEnvironment: () =>
@@ -62,6 +66,7 @@ const CONFIG = {
   },
   counts: {
     records: false,
+    ownRecords: false,
     routines: false,
     wiki: false,
     widgets: false,
@@ -735,6 +740,7 @@ describe("AgentChatStore", () => {
       text: "Update this view",
       contexts: [CONTACTS_VIEW_CONTEXT],
       pageContext: { route },
+      timeZone: "Pacific/Auckland",
     });
     expect(store.items).toContainEqual(
       expect.objectContaining({ kind: "user", text: "Update this view", contexts: [CONTACTS_VIEW_CONTEXT] }),
@@ -845,6 +851,22 @@ describe("AgentChatStore", () => {
     stubBrowser("/en/dashboard", { hostname, values, width: 390 });
     store.open();
     expect(new AgentChatStore(root() as never).isOpen).toBe(true);
+  });
+
+  it("says that the assistant does not answer in the shared demo and gives the typed text back", async () => {
+    stubBrowser("/en/dashboard", { hostname: "demo.customermates.test" });
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response(JSON.stringify({}), { status: 403 }));
+    const store = new AgentChatStore(root() as never);
+
+    await store.sendMessage("Which deals need my attention?");
+
+    expect(toastMock.error.mock.calls.map(([message]) => message as string)).toEqual([en.AgentChat.errors.demo]);
+    expect(reportApplicationErrorMock).not.toHaveBeenCalled();
+    expect(store.composerDraft).toBe("Which deals need my attention?");
+    expect(store.items).toEqual([]);
+    fetchMock.mockRestore();
   });
 
   it("retries transient and validation failures but latches off for an explicit denial code", async () => {

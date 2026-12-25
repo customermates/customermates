@@ -10,6 +10,7 @@ import { readSublistColumns } from "@/features/p13n/sublist-columns.schema";
 
 const mocks = vi.hoisted(() => ({
   mutateRecordAction: vi.fn(),
+  getRecordAction: vi.fn(),
   getRecordPresentationAction: vi.fn(),
   queryRecordsAction: vi.fn(),
   resetRecordViewAction: vi.fn(),
@@ -75,13 +76,19 @@ const WORKSPACE_CHANGED = {
   error: { errors: [], digest: "CUSTOMERMATES_WORKSPACE_CHANGED" },
 };
 
-function createStore(onChanged = async () => {}) {
+function createStore(onChanged = async () => {}, appMode: RootStore["appMode"] = "self-hosted") {
   const presentation = embeddedPresentation(editor, id("lineItem"), {
     "system:createdAt": "Created at",
     "system:updatedAt": "Updated at",
     "system:assignedTo": "Assigned to",
   });
-  const store = new EmbeddedRecordsStore(root, presentation, id("lineItem.deal"), () => true, onChanged);
+  const store = new EmbeddedRecordsStore(
+    { ...root, appMode } as RootStore,
+    presentation,
+    id("lineItem.deal"),
+    () => true,
+    onChanged,
+  );
   store.setParent({ typeId: id("deal"), recordId: randomUUID() });
   return store;
 }
@@ -180,6 +187,14 @@ describe("sub-list columns", () => {
     expect(store.visibleColumns.map((column) => column.uid)).toEqual([...ownFields, serviceColumnId]);
   });
 
+  it("keeps the choice in the shared demo without asking the server, which would refuse", async () => {
+    const store = createStore(undefined, "demo");
+    await store.refresh();
+    await store.setColumnChoice([id("lineItem.quantity")]);
+    expect(p13n.upsertP13nAction).not.toHaveBeenCalled();
+    expect(store.visibleColumns.map((column) => column.uid)).toEqual([id("lineItem.quantity")]);
+  });
+
   it("rolls the choice back when it cannot be saved", async () => {
     p13n.upsertP13nAction.mockResolvedValue({ ok: false, error: { formErrors: ["Denied"], fieldErrors: {} } });
     const store = createStore();
@@ -187,6 +202,36 @@ describe("sub-list columns", () => {
     await store.setColumnChoice([id("lineItem.quantity")]);
     expect(store.columnChoice).toBeNull();
     expect(store.visibleColumns.map((column) => column.uid)).toEqual([...ownFields, serviceColumnId]);
+  });
+});
+
+describe("two changes of the same row of a sub-list", () => {
+  it("saves the second one once the sub-list has been read again after the first", async () => {
+    const ref = { typeId: id("lineItem"), recordId: randomUUID() };
+    let version = 3;
+    mocks.queryRecordsAction.mockImplementation(() =>
+      Promise.resolve({
+        ok: true,
+        data: { records: [{ ref, version, fields: [], relationships: [] }], total: 1, page: 1 },
+      }),
+    );
+    mocks.mutateRecordAction.mockImplementation(({ mutation }) => {
+      if (mutation.expectedVersion !== version) return Promise.resolve({ ok: false, error: { errors: [] } });
+      version += 1;
+      return Promise.resolve({ ok: true, data: { status: "completed", refs: [ref], schemaRevision: 1 } });
+    });
+    const store: EmbeddedRecordsStore = createStore(() => store.refresh());
+    await store.refresh();
+    const [row] = store.items;
+
+    const changes = [
+      store.updateRecordField(row, id("lineItem.name"), { kind: "text", value: "Setup" }),
+      store.updateRecordField(row, id("lineItem.notes"), { kind: "text", value: "On site" }),
+    ];
+
+    expect(await Promise.all(changes)).toEqual([{ saved: true }, { saved: true }]);
+    expect(store.items[0].version).toBe(5);
+    expect(mocks.getRecordAction).not.toHaveBeenCalled();
   });
 });
 

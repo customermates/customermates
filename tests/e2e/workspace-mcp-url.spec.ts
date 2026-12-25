@@ -139,13 +139,14 @@ async function connectThroughWorkspaceUrl(
   return { provider, authorizationUrl };
 }
 
-test("the Claude quick connection shows the one account-wide MCP URL", async ({ page, workspace }) => {
+test("Connect an app leads through Claude to the one account-wide MCP URL", async ({ page, workspace }) => {
   const errors = collectPageErrors(page);
   const mcpUrl = `${localE2eEnvironment().baseUrl}/api/v1/mcp`;
 
-  await page.goto(appPath(workspace.slug, "/settings/api-keys"));
-  await clickHydrated(page.locator("#settings-api-keys-generate"));
+  await page.goto(appPath(workspace.slug, "/settings/connections"));
+  await clickHydrated(page.locator("#connections-ai-apps-connect"));
   const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: englishMessages.Connections.apps.connect })).toBeVisible();
   await dialog.locator("[data-provider='claude']").click();
   await dialog.locator("[data-claude-method='account']").click();
   const details = dialog.locator("#claude-account-details");

@@ -21,11 +21,12 @@ import { pathWithOnboardingIntent } from "@/features/company/onboarding-intent-u
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 
 type Props = {
+  emailConfigured: boolean;
   inviterName?: string;
   onboardingIntent?: string;
 };
 
-const ForgotPasswordFormContent = observer(({ inviterName, onboardingIntent }: Props) => {
+const ForgotPasswordFormContent = observer(({ emailConfigured, inviterName, onboardingIntent }: Props) => {
   const t = useTranslations();
 
   const searchParams = useSearchParams();
@@ -69,18 +70,26 @@ const ForgotPasswordFormContent = observer(({ inviterName, onboardingIntent }: P
             </Alert>
           ) : null}
 
-          {info === "RESET_LINK_INVALID" && (
+          {!emailConfigured && (
+            <Alert role="note">
+              <p className="text-x-sm">{t("ForgotPasswordForm.emailNotConfigured")}</p>
+            </Alert>
+          )}
+
+          {emailConfigured && info === "RESET_LINK_INVALID" && (
             <Alert className="mb-4" variant="warning">
               <p className="text-x-sm">{t("ForgotPasswordForm.resetLinkInvalid")}</p>
             </Alert>
           )}
 
-          {sentTo ? (
+          {emailConfigured && sentTo && (
             <EmailSentNotice
               body={t("ForgotPasswordForm.sentBody", { email: sentTo })}
               title={t("AuthMethods.magicLink.sentTitle")}
             />
-          ) : (
+          )}
+
+          {emailConfigured && !sentTo && (
             <>
               <FormInput required id="email" type="email" />
 
@@ -91,29 +100,31 @@ const ForgotPasswordFormContent = observer(({ inviterName, onboardingIntent }: P
           )}
         </AppCardBody>
 
-        <AppCardFooter>
-          {sentTo ? (
-            <div className="flex w-full flex-col gap-2">
-              <Button className="w-full" disabled={isLoading} type="submit" variant="secondary">
-                {t("AuthMethods.magicLink.resend")}
-              </Button>
+        {emailConfigured && (
+          <AppCardFooter>
+            {sentTo ? (
+              <div className="flex w-full flex-col gap-2">
+                <Button className="w-full" disabled={isLoading} type="submit" variant="secondary">
+                  {t("AuthMethods.magicLink.resend")}
+                </Button>
 
-              <Button
-                className="w-full"
-                disabled={isLoading}
-                type="button"
-                variant="ghost"
-                onClick={() => forgotPasswordStore.setSentTo(null)}
-              >
-                {t("AuthMethods.magicLink.useAnotherEmail")}
+                <Button
+                  className="w-full"
+                  disabled={isLoading}
+                  type="button"
+                  variant="ghost"
+                  onClick={() => forgotPasswordStore.setSentTo(null)}
+                >
+                  {t("AuthMethods.magicLink.useAnotherEmail")}
+                </Button>
+              </div>
+            ) : (
+              <Button className="w-full" disabled={isLoading} type="submit">
+                {t("ForgotPasswordForm.sendCta")}
               </Button>
-            </div>
-          ) : (
-            <Button className="w-full" disabled={isLoading} type="submit">
-              {t("ForgotPasswordForm.sendCta")}
-            </Button>
-          )}
-        </AppCardFooter>
+            )}
+          </AppCardFooter>
+        )}
       </AppCard>
     </AppForm>
   );

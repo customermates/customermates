@@ -85,9 +85,12 @@ function inputAssignments(row: ImportRow, fields: RecordField[], mode: ImportRec
     seen.add(field.id);
     const unreadable = entry.result.state === "restricted" || entry.result.state === "error";
     if (field.behavior.kind === "snapshot") {
-      if (unreadable) return { ok: false, path: ["fields", index, "result"] };
+      if (unreadable && mode === "create") return { ok: false, path: ["fields", index, "result"] };
+      const { capture, allowManualOverride } = field.behavior;
+      if (entry.result.state === "missing" && capture === "whenLinked" && allowManualOverride)
+        assignments.push({ fieldId: field.id, value: null });
       if (entry.result.state === "value") {
-        if (field.behavior.allowManualOverride) assignments.push({ fieldId: field.id, value: entry.result.value });
+        if (allowManualOverride) assignments.push({ fieldId: field.id, value: entry.result.value });
         else if (mode === "create") return { ok: false, path: ["fields", index, "result"] };
         else captured.push({ field, result: entry.result });
       }
@@ -213,8 +216,10 @@ export class ImportRecordsInteractor extends AuthenticatedInteractor<ImportMarke
         }
         const links = new Set<string>();
         const parentLinks = new Map<string, (typeof document.links)[number]>();
+        const linkKey = ({ relationId, source, target }: (typeof document.links)[number]) =>
+          `${relationId}:${recordKey(source)}:${recordKey(target)}`;
         for (const link of document.links) {
-          const key = `${link.relationId}:${link.source.typeId}:${link.source.recordId}:${link.target.typeId}:${link.target.recordId}`;
+          const key = linkKey(link);
           if (
             !assignments.has(recordKey(link.source)) ||
             links.has(key) ||
@@ -338,6 +343,7 @@ export class ImportRecordsInteractor extends AuthenticatedInteractor<ImportMarke
             writes.push(write);
           }
         }
+        const removed = new Set(document.unlinks.map(linkKey));
         let linked = 0;
         for (const link of document.links) {
           const existing = await this.records.linkedRecordsCompanyWide(link.source, link.relationId, "outgoing");
@@ -345,9 +351,17 @@ export class ImportRecordsInteractor extends AuthenticatedInteractor<ImportMarke
             existing.some((target) => target.typeId === link.target.typeId && target.recordId === link.target.recordId)
           )
             continue;
-          writes.push(
-            await writer.apply({ action: "link", ...link }, model, policy, undefined, { skipCalculations: true }),
-          );
+          const write = await writer.apply({ action: "link", ...link }, model, policy, undefined, {
+            skipCalculations: true,
+          });
+          writes.push({
+            ...write,
+            captures: write.captures.map(({ ref, fieldIds }) => {
+              const assigned = new Set(assignments.get(recordKey(ref))?.map(({ fieldId }) => fieldId));
+              const kept = removed.has(linkKey(link)) ? [] : fieldIds;
+              return { ref, fieldIds: kept.filter((fieldId) => !assigned.has(fieldId)) };
+            }),
+          });
           linked += 1;
         }
         let unlinked = 0;

@@ -119,14 +119,16 @@ const DRAFT = {
 function build(
   output: unknown,
   entitlement: unknown = null,
-  options: { refusal?: "credits" | "unavailable"; admit?: boolean } = {},
+  options: { refusal?: "credits" | "unavailable"; admit?: boolean; now?: Date } = {},
 ) {
   const caller = new FakeCaller(output, options.refusal);
   const entitlements = { require: vi.fn().mockResolvedValue(entitlement) };
   const records = { model: vi.fn().mockResolvedValue(MODEL) };
   const limiter = { admit: vi.fn().mockReturnValue({ allowed: options.admit ?? true }) };
-  const interactor = new ComposeAutomationInteractor(records, entitlements as never, caller, () => NOW, limiter);
-  const compose = (sentence: string) => runWithTenant(mockUser, () => interactor.invoke({ sentence }));
+  const clock = () => options.now ?? NOW;
+  const interactor = new ComposeAutomationInteractor(records, entitlements as never, caller, clock, limiter);
+  const compose = (sentence: string, timezone?: string) =>
+    runWithTenant(mockUser, () => interactor.invoke({ sentence, timezone }));
   return { caller, entitlements, records, limiter, compose };
 }
 
@@ -155,6 +157,17 @@ describe("composing an automation with Mate", () => {
     expect(call?.system).toContain(DEALS);
     expect(call?.system).toContain("Offer sent");
     expect(call?.prompt).toContain("Remind me about renewals");
+  });
+
+  it.each([
+    ["2026-12-31T23:30:00.000Z", "Europe/Berlin", "2027-01-01"],
+    ["2026-12-31T11:30:00.000Z", "Pacific/Auckland", "2027-01-01"],
+    ["2027-01-01T09:00:00.000Z", "Pacific/Honolulu", "2026-12-31"],
+    ["2026-12-31T23:30:00.000Z", undefined, "2026-12-31"],
+  ])("tells the model at %s the day it is in %s", async (now, timezone, today) => {
+    const { compose, caller } = build(DRAFT, null, { now: new Date(now) });
+    await compose("Remind me about renewals this month", timezone);
+    expect(caller.calls[0]?.system).toContain(`Today is ${today}.`);
   });
 
   it("runs every agent step on Mate whatever the model asked for", async () => {

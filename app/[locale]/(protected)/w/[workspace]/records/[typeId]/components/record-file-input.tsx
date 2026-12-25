@@ -275,12 +275,14 @@ export const RecordFileInput = observer(function RecordFileInput({
   const renaming = useRecordFileRename();
   const { openFiles, preview } = useRecordFilePreview({ rename: readOnly ? undefined : renaming });
   const picker = useRef<HTMLInputElement>(null);
-  const [queue] = useState(() => new RecordFileUploadQueue());
-  const [uploaded, setUploaded] = useState<KnownFile[]>([]);
-  const { hasError, message } = useFormFieldErrors(id);
+  const [ownQueue] = useState(() => new RecordFileUploadQueue());
+  const queue = store?.uploads instanceof RecordFileUploadQueue ? store.uploads : ownQueue;
+  const { uploads, pending } = queue.ofField(field.id);
+  const { hasError, message: fieldMessage } = useFormFieldErrors(id);
+  const message = uploads.some((upload) => upload.failure) ? undefined : fieldMessage;
   const ids = fileIdsOf(store?.getValue(id));
   const limit = field.multiple ? MAX_RECORD_FILES : 1;
-  const full = field.multiple && ids.length + queue.pending >= limit;
+  const full = field.multiple && ids.length + pending >= limit;
   const domId = inputId ?? id;
   const fieldLabel = label ?? field.label;
   const viewer = root.userStore.user;
@@ -288,13 +290,14 @@ export const RecordFileInput = observer(function RecordFileInput({
     viewer && !members.some((member) => member.id === viewer.id) ? [...members, viewer] : members,
   );
 
-  useEffect(() => () => queue.clear(), [queue]);
+  useEffect(() => () => ownQueue.clear(), [ownQueue]);
 
   const add = (picked: File[]) => {
     if (readOnly || !picked.length) return;
-    if (!field.multiple) queue.clear();
+    if (!field.multiple) for (const upload of uploads) queue.remove(upload.key);
     queue.add(picked, {
-      room: field.multiple ? Math.max(0, limit - ids.length - queue.pending) : 1,
+      fieldId: field.id,
+      room: field.multiple ? Math.max(0, limit - ids.length - pending) : 1,
       refusal: t("RecordModel.fileLimit", { count: limit }),
       failure: t("RecordModel.fileUploadFailed"),
       start: (file) => startRecordFileUpload({ typeId: field.typeId, fieldId: field.id, file }),
@@ -311,7 +314,7 @@ export const RecordFileInput = observer(function RecordFileInput({
           },
         }),
       completed: (file: KnownFile) => {
-        setUploaded((known) => [...known, file]);
+        queue.keep(file);
         const values = fileIdsOf(store?.getValue(id));
         store?.onChange(
           id,
@@ -328,7 +331,7 @@ export const RecordFileInput = observer(function RecordFileInput({
     );
 
   const details = (fileId: string) => {
-    const file = files.find((entry) => entry.id === fileId) ?? uploaded.find((entry) => entry.id === fileId);
+    const file = files.find((entry) => entry.id === fileId) ?? queue.uploaded.find((entry) => entry.id === fileId);
     return file && { ...file, name: renaming.nameOf(file) };
   };
   const known = ids.flatMap((fileId) => {
@@ -337,7 +340,7 @@ export const RecordFileInput = observer(function RecordFileInput({
   });
 
   const fileDrop = useFileDrop(!readOnly && !full, add);
-  const hasRows = ids.length > 0 || queue.uploads.length > 0;
+  const hasRows = ids.length > 0 || uploads.length > 0;
 
   return (
     <div aria-label={fieldLabel} className="space-y-1.5" data-record-file-input={field.id} id={domId} role="group">
@@ -381,7 +384,7 @@ export const RecordFileInput = observer(function RecordFileInput({
               />
             ))}
 
-            {queue.uploads.map((entry) => (
+            {uploads.map((entry) => (
               <UploadRow key={entry.key} entry={entry} onRemove={() => queue.remove(entry.key)} />
             ))}
 

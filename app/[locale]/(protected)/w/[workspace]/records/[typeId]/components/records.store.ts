@@ -6,7 +6,11 @@ import type { GetQueryParams } from "@/core/base/base-get.schema";
 import type { RootStore } from "@/core/stores/root.store";
 import type { RecordPresentationResult } from "@/features/records/get-record-presentation.interactor";
 import type { RecordRow } from "@/features/records/record-presentation";
-import type { MutateRecordInput, RecordLinkChange } from "@/features/records/record-query.schema";
+import type {
+  MutateRecordInput,
+  RecordLinkChange,
+  RecordOperationResult,
+} from "@/features/records/record-query.schema";
 import type { RecordFieldView, RecordScalarInput } from "@/features/records/record-model.schema";
 import type { RecordFieldSaveOutcome } from "./record-field-value-editor";
 
@@ -20,7 +24,8 @@ import { withFormulaReferences } from "@/features/records/formula-references";
 import { recordSummaryFields } from "@/features/records/record-grouping";
 import { MANUAL_ORDER_SORT_KEY } from "@/features/records/record-column.schema";
 import { recordColumnPresentation, recordDefaults } from "@/features/records/record-presentation";
-import { getRecordPresentationAction, mutateRecordAction, resetRecordViewAction } from "../../actions";
+import { keepRowPlaces, type RowPlaces, sameRowPlaces } from "./record-row-places";
+import { getRecordAction, getRecordPresentationAction, mutateRecordAction, resetRecordViewAction } from "../../actions";
 import { movedToTrashOr, movingToTrash } from "@/features/trash/moved-to-trash";
 import { focusHref } from "@/components/focus/focus-href";
 import { actionData } from "@/core/utils/action-data";
@@ -63,7 +68,10 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
   private bulkRefreshRetryNeeded = false;
   private readonly selectionRows = new Map<string, RecordRow>();
   private bulkRequest: { signature: string; input: MutateRecordInput } | null = null;
-  private readonly movingRecords = new Set<string>();
+  private readonly runningChanges = new Map<string, Promise<unknown>>();
+  private readonly replacedVersions = new Map<string, number[]>();
+  private readonly keptRows = observable.set<{ id: string }>([], { deep: false });
+  private placesKept = false;
   private readonly boardRequests = new Map<string, { signature: string; input: MutateRecordInput }>();
   private readonly loaded = new WeakMap<
     GetResult<RecordRow>,
@@ -89,6 +97,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
       moveItemBetweenGroups: action.bound,
       pendingBoardOperation: observable,
       setBoardOperation: action,
+      keepRow: action,
       calendarAnchor: observable,
       calendarDisplayMode: observable,
       calendarTimeZoneOverride: observable,
@@ -194,7 +203,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
     return Boolean(
       fields &&
         this.canUpdateRecord(record) &&
-        !this.movingRecords.has(record.id) &&
+        !this.runningChanges.has(record.id) &&
         [fields.start, fields.end].every((field) => !field || field.behavior.kind === "input"),
     );
   }
@@ -246,7 +255,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
       if (!row) throw new Error("A selected record must be reloaded before it can be changed.");
       return {
         ref: { typeId: row.ref.typeId, recordId: row.ref.recordId },
-        expectedVersion: row.version,
+        expectedVersion: this.versionAfterOwnChanges(row),
       };
     });
   }
@@ -329,18 +338,43 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
         fields: [{ fieldId, value }],
       }),
     );
-  canUpdateRecord(_record: RecordRow) {
+  canUpdateRecord(record: RecordRow) {
     return (
       this.presentation.permittedActions.includes("update") &&
-      !this.isBulkMutating &&
-      !this.pendingBulkOperation &&
-      !this.pendingBoardOperation
+      ((!this.isBulkMutating && !this.pendingBulkOperation && !this.pendingBoardOperation) || this.isKept(record.id))
     );
   }
-  updateRecordField = (record: RecordRow, fieldId: string, value: RecordScalarInput | null) =>
-    this.updateRecord(record, { fields: [{ fieldId, value }] });
+  keepRow = (id: string) => {
+    const row = { id };
+    this.keptRows.add(row);
+    return action(() => {
+      this.keptRows.delete(row);
+      queueMicrotask(this.releasePlaces);
+    });
+  };
+  private isKept = (id: string) => [...this.keptRows].some((row) => row.id === id);
+  private keepPlaces(shown: RowPlaces) {
+    const read = { items: this.items, grouping: this.groupingResult };
+    const kept = keepRowPlaces(shown, read, this.isKept);
+    if (sameRowPlaces(kept, read)) return;
+    this.placesKept = true;
+    this.items = kept.items;
+    this.groupingResult = kept.grouping;
+    const listed = new Set(read.items.map((row) => row.id));
+    for (const row of kept.items) {
+      if (!listed.has(row.id) && !this.runningChanges.has(row.id))
+        void this.readRow(row).catch(captureApplicationError);
+    }
+  }
+  private releasePlaces = () => {
+    if (!this.placesKept || this.keptRows.size > 0 || this.runningChanges.size > 0) return;
+    this.placesKept = false;
+    this.refreshInBackground();
+  };
+  updateRecordField = (record: RecordRow, fieldId: string, value: RecordScalarInput | null, onAccepted?: () => void) =>
+    this.updateRecord(record, { fields: [{ fieldId, value }] }, { latest: true, onAccepted });
   updateRecordLinks = (record: RecordRow, linkChanges: RecordLinkChange[]) =>
-    this.updateRecord(record, { fields: [], linkChanges });
+    this.updateRecord(record, { fields: [], linkChanges }, { latest: true });
   updateRecordAssignees = (record: RecordRow, assignedUserIds: string[]) =>
     this.updateRecord(record, { fields: [], assignedUserIds });
   private updateRecord = async (
@@ -350,17 +384,19 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
       linkChanges?: RecordLinkChange[];
       assignedUserIds?: string[];
     },
+    { latest = false, onAccepted }: { latest?: boolean; onAccepted?: () => void } = {},
   ): Promise<RecordFieldSaveOutcome> => {
-    if (!this.canUpdateRecord(record) || this.movingRecords.has(record.id)) return { saved: false };
-    this.movingRecords.add(record.id);
-    try {
+    if (!this.canUpdateRecord(record)) return { saved: false };
+    const row = (latest && this.listedRow(record.id)) || record;
+    return this.inTurn(row.id, async () => {
+      const expectedVersion = this.versionAfterOwnChanges(row);
       const result = await mutateRecordAction({
         expectedRevision: this.presentation.model.revision,
         idempotencyKey: crypto.randomUUID(),
         mutation: {
           action: "update",
-          ref: { typeId: record.ref.typeId, recordId: record.ref.recordId },
-          expectedVersion: record.version,
+          ref: { typeId: row.ref.typeId, recordId: row.ref.recordId },
+          expectedVersion,
           ...changes,
         },
       });
@@ -375,13 +411,65 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
         await this.refresh();
         return { saved: false };
       }
-      if (result.data.status === "pending") this.setBoardOperation(result.data.operationId);
-      else await this.rootStore.recordWorkspaceStore.invalidate();
+      if (result.data.status === "completed") this.versionReplaced(row.id, expectedVersion);
+      onAccepted?.();
+      await this.changeAccepted(result.data);
+      const listed = this.listedRow(row.id);
+      if (listed && this.isOutdated(listed)) await this.readRow(listed).catch(captureApplicationError);
       return { saved: true };
+    });
+  };
+  private inTurn = async <T>(id: string, change: () => Promise<T>): Promise<T> => {
+    const running = this.runningChanges.get(id);
+    const turn = running ? running.then(change, change) : change();
+    this.runningChanges.set(id, turn);
+    try {
+      return await turn;
     } finally {
-      this.movingRecords.delete(record.id);
+      if (this.runningChanges.get(id) === turn) this.runningChanges.delete(id);
+      this.releasePlaces();
     }
   };
+  protected async changeAccepted(result: RecordOperationResult): Promise<void> {
+    if (result.status === "pending") this.setBoardOperation(result.operationId);
+    else await this.rootStore.recordWorkspaceStore.invalidate();
+  }
+  private listedRow(id: string) {
+    return this.items.find((row) => row.id === id);
+  }
+  private versionReplaced(id: string, version: number) {
+    this.replacedVersions.set(id, [...(this.replacedVersions.get(id) ?? []), version]);
+  }
+  versionAfterOwnChanges(row: RecordRow) {
+    const replaced = this.replacedVersions.get(row.id) ?? [];
+    let version = row.version;
+    while (replaced.includes(version)) version += 1;
+    return version;
+  }
+  private isOutdated(row: RecordRow) {
+    return row.version <= (this.replacedVersions.get(row.id)?.at(-1) ?? 0);
+  }
+  private async readRow(row: RecordRow): Promise<void> {
+    const { includeRelationships, includePaths } = this.requiredData;
+    const result = await getRecordAction({
+      typeId: row.ref.typeId,
+      recordId: row.ref.recordId,
+      includeRelationships,
+      includePaths,
+    });
+    if (!result.ok) {
+      if (result.failure?.kind === "not_found" || result.failure?.kind === "authorization") {
+        runInAction(() => {
+          this.items = this.items.filter((item) => item.id !== row.id);
+        });
+      }
+      return;
+    }
+    const read = { ...result.data, id: row.id };
+    runInAction(() => {
+      this.items = this.items.map((item) => (item.id === row.id && item.version <= read.version ? read : item));
+    });
+  }
   setBoardOperation = (operationId: string | null) => {
     this.pendingBoardOperation = operationId;
   };
@@ -438,7 +526,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
       !this.canMoveItemBetweenGroups(params.item) ||
       !this.groupingResult?.supportsDragWriteBack ||
       this.pendingBoardOperation ||
-      this.movingRecords.has(params.item.id)
+      this.runningChanges.has(params.item.id)
     )
       return;
     const value = params.value?.startsWith("value:") ? params.value.slice(6) : null;
@@ -446,14 +534,13 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
     const crossing = params.fromGroupKey !== params.toGroupKey;
     const manual = this.manualOrderActive;
     if (!crossing && !manual) return;
-    this.movingRecords.add(params.item.id);
     const snapshot = this.moveInGrouping(
       params.item.id,
       params.fromGroupKey,
       params.toGroupKey,
       params.beforeId ?? null,
     );
-    try {
+    await this.inTurn(params.item.id, async () => {
       let input: MutateRecordInput = {
         expectedRevision: this.presentation.model.revision,
         idempotencyKey: crypto.randomUUID(),
@@ -496,11 +583,11 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
         if (snapshot) this.restoreGrouping(snapshot);
         toastZodErrorTree(result.error);
         await this.refresh();
-      } else if (result.data.status === "pending") this.setBoardOperation(result.data.operationId);
-      else await this.rootStore.recordWorkspaceStore.invalidate();
-    } finally {
-      this.movingRecords.delete(params.item.id);
-    }
+        return;
+      }
+      if (crossing && result.data.status === "completed") this.versionReplaced(params.item.id, params.item.version);
+      await this.changeAccepted(result.data);
+    });
   }
   resetLayout = async () => {
     await this.settleViewState();
@@ -661,9 +748,14 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
     this.presentation = presentation;
   };
   override setItems(args: GetResult<RecordRow>): void {
-    super.setItems(args);
     runInAction(() => {
-      if (!args.grouping?.partial) this.calendarRange = args.calendarRange ?? null;
+      const partial = Boolean(args.grouping?.partial);
+      const typing = this.keptRows.size > 0 && (partial || !this.isRefreshing);
+      const shown = { items: this.items, grouping: this.groupingResult };
+      super.setItems(args);
+      if (!partial) this.placesKept = false;
+      if (typing) this.keepPlaces(shown);
+      if (!partial) this.calendarRange = args.calendarRange ?? null;
       for (const row of args.items) if (this.selectedIds.has(row.id)) this.selectionRows.set(row.id, row);
     });
     queueMicrotask(() => {
@@ -686,27 +778,31 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
   get projectionColumns(): string[] {
     return this.recordColumns.filter((column) => !this.hiddenColumns.includes(column.id)).map((column) => column.id);
   }
-  get hasRequiredData(): boolean {
-    if (this.presentation.query.fields === undefined && this.presentation.query.includeRelationships === undefined)
-      return true;
-    const required = recordListProjection(this.presentation.typeId, this.presentation.model, {
+  private get requiredData() {
+    return recordListProjection(this.presentation.typeId, this.presentation.model, {
       hiddenColumns: this.hiddenColumns,
       viewMode: this.viewMode,
       grouping: this.grouping,
       calendar: this.calendar,
     });
+  }
+  get hasRequiredData(): boolean {
+    if (this.presentation.query.fields === undefined && this.presentation.query.includeRelationships === undefined)
+      return true;
+    const required = this.requiredData;
     return this.items.every(
       (row) =>
-        required.fields.every((id) => row.fields.some((field) => field.fieldId === id)) &&
-        required.includeRelationships.every((selection) =>
-          row.relationships.some(
-            (summary) => summary.relationId === selection.relationId && summary.direction === selection.direction,
-          ),
-        ) &&
-        required.includePaths.every((selection) =>
-          row.relationshipPaths?.some((summary) => summary.pathId === selection.pathId),
-        ) &&
-        (!required.includeIdentities || row.identities !== undefined),
+        (required.fields.every((id) => row.fields.some((field) => field.fieldId === id)) &&
+          required.includeRelationships.every((selection) =>
+            row.relationships.some(
+              (summary) => summary.relationId === selection.relationId && summary.direction === selection.direction,
+            ),
+          ) &&
+          required.includePaths.every((selection) =>
+            row.relationshipPaths?.some((summary) => summary.pathId === selection.pathId),
+          ) &&
+          (!required.includeIdentities || row.identities !== undefined)) ||
+        this.isKept(row.id),
     );
   }
   protected override get appearanceRequiresQuery() {

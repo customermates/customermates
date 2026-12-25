@@ -21,21 +21,25 @@ Los nombres siguen a tu negocio, así que tu lista de oportunidades puede llamar
 
 ## ¿Cómo se calcula el valor total de una oportunidad? [#how-is-a-deals-total-value-calculated]
 
-Cuando vendes productos o servicios, la configuración del espacio de trabajo con IA da a tu lista de oportunidades **Partidas**, una sublista: cada línea pertenece a una oportunidad, se edita dentro de ella, comparte su acceso y se elimina con ella. Cada línea tiene un elemento de la oferta, una cantidad, un precio unitario y un importe. **Importe de la línea = cantidad × precio unitario**. El valor de la oportunidad es la suma de los importes de las líneas; sin partidas, es un valor monetario simple. El mismo elemento de la oferta puede aparecer en varias líneas. El precio unitario es siempre el precio actual del elemento y no se puede sobrescribir: cuando cambia el precio del elemento, cambian también todas las líneas que lo llevan, incluso en oportunidades ganadas; consulta [Antes de subir un precio](#keep-the-prices-of-won-deals). En los espacios de trabajo creados antes de la configuración con IA, las líneas pueden tener un campo **Precio**: **Precio actual** sigue al elemento y **Precio guardado** conserva el precio capturado al elegirlo. Cada campo de importe lleva su propia moneda, y los importes en monedas distintas nunca se suman sin avisar.
+Cuando vendes productos o servicios, la configuración del espacio de trabajo con IA da a tu lista de oportunidades **Partidas**, una sublista: cada línea pertenece a una oportunidad, se edita dentro de ella, comparte su acceso y se elimina con ella. Cada línea tiene un elemento de la oferta, una cantidad, un precio unitario y un importe. **Importe de la línea = cantidad × precio unitario**. El valor de la oportunidad es la suma de los importes de las líneas; sin partidas, es un valor monetario simple. El mismo elemento de la oferta puede aparecer en varias líneas. El precio unitario viene del elemento; [Antes de subir un precio](#keep-the-prices-of-won-deals) explica cuándo cambia. Cada campo de importe lleva su propia moneda, y los importes en monedas distintas nunca se suman sin avisar.
 
 El total es un cálculo configurado, así que quien gestiona el esquema puede cambiarlo o convertirlo en un valor manual después de previsualizar los registros y widgets afectados. Una entrada que falta, un valor que no puedes ver, el cero y un error de cálculo son estados distintos. Consulta el [embudo ponderado](#how-does-a-weighted-pipeline-work).
 
 ## Antes de subir un precio: conserva los precios de las oportunidades ganadas [#keep-the-prices-of-won-deals]
 
-Cuando cambias el precio de un elemento de la oferta, cambian también las líneas de todas las oportunidades que lo llevan, incluso las que ya has ganado. Para subir un precio sin cambiar las oportunidades existentes, deja el elemento antiguo como está y añade otro:
+Una línea conserva el precio unitario que recibió cuando elegiste su elemento de la oferta. Si cambias el precio de un elemento, las oportunidades existentes se quedan como están, y solo reciben el precio nuevo las líneas en las que eliges el elemento después. Si una oportunidad abierta debe recibir el precio nuevo, escríbelo en el precio unitario de su línea. Elegir otro elemento sustituye el precio unitario, también el que hayas escrito. Puedes eliminar un elemento que ya no vendes: sus líneas se quedan, con su precio.
 
-1. En la lista de tu oferta, añade un registro con el precio nuevo, por ejemplo **Consultoría 2027**.
-2. En las oportunidades nuevas, elige el elemento nuevo en las líneas. Las líneas con el elemento antiguo conservan su precio unitario, y sus oportunidades conservan su valor.
-3. Si una oportunidad abierta debe recibir el precio nuevo, abre su línea, elige el elemento nuevo y haz clic en **Guardar**.
+**Espacios de trabajo configurados antes.** Si no puedes escribir encima del precio unitario de una línea, este sigue al elemento de la oferta, y un precio nuevo cambia también las líneas de las oportunidades que ya has ganado. Para conservar sus precios, cambia el campo antes de cambiar un precio:
 
-Después no cambies el precio del elemento antiguo ni lo elimines: sus líneas siguen tomando el precio de él.
+1. En **Modelo de datos**, abre **Partidas** y después el campo **Precio unitario**.
+2. En **Más opciones**, pon **Actualización** en **Se guarda al elegir un registro vinculado** y activa **Permitir escribir encima**.
+3. Haz clic en **Guardar**.
 
-Si prefieres mantener un solo elemento, puedes guardar el precio en cada línea. En **Modelo de datos**, abre **Partidas** y después el campo **Precio unitario**; en **Más opciones**, pon **Actualización** en **Se guarda bajo petición** y activa **Permitir escribir encima**. Las líneas existentes conservan el precio que tienen en ese momento. A partir de entonces, cada línea nueva necesita un paso más: ábrela, elige el elemento de la oferta, haz clic en **Capturar valor** junto al precio unitario y después en **Guardar**. Una línea sin precio capturado o escrito no tiene precio unitario y falta en el valor de la oportunidad.
+Cada línea conserva el precio que muestra en ese momento; los precios anteriores no vuelven. Al eliminar un elemento de la oferta, allí todavía se pueden eliminar también sus líneas. Antes de eliminar uno, abre en **Partidas** la relación con tu oferta y, en **Al eliminar**, pon **Al eliminar el registro vinculado** en **Quitar el vínculo**.
+
+Si prefieres no cambiar el campo, deja el elemento antiguo como está, añade otro con el precio nuevo, por ejemplo **Consultoría 2027**, y elige ese en las oportunidades nuevas.
+
+En los espacios de trabajo creados antes de la configuración con IA, las líneas pueden tener un campo **Precio**: **Precio actual** sigue al elemento y **Precio guardado** conserva el precio capturado al elegirlo.
 
 ## ¿Cómo vinculan las relaciones los registros, por ejemplo un contacto con varias organizaciones? [#how-do-relationships-link-records]
 
@@ -75,7 +79,7 @@ La sección **Cálculo** dibuja el cálculo de arriba abajo con los mismos recua
 
 El último recuadro muestra el tipo de resultado y un ejemplo: un registro de la lista con el valor que le da este cálculo, y una flecha para ver otro registro. Debajo de los recuadros, una frase explica lo que hace el campo, por ejemplo «Valor suma Importe de todas las Partidas vinculadas.». Mientras falta algo, la frase lo nombra, como «Elige qué valor sumar.», y **Guardar** marca el recuadro incompleto.
 
-**Más opciones** define **Actualización**: **Siempre actualizado**, **Se guarda al crear el registro**, **Se guarda cuando cambia un campo** (elige el campo y el valor que lo activa) o **Se guarda bajo petición**. Un valor guardado puede permitir **Permitir escribir encima**. Cuando intervienen registros vinculados, **Mostrar a todos los que pueden ver el registro (Oportunidades)** permite que las personas vean este valor aunque no puedan abrir los registros vinculados; para un único valor vinculado o un total sobre un solo registro, ven ese valor exactamente, así que cambiar un cálculo así requiere la aprobación de un administrador.
+**Más opciones** define **Actualización**: **Siempre actualizado**, **Se guarda al crear el registro**, **Se guarda al elegir un registro vinculado** (para un cálculo que sigue una relación del registro; al elegir otro, el valor se guarda de nuevo), **Se guarda cuando cambia un campo** (elige el campo y el valor que lo activa) o **Se guarda bajo petición** (haz clic en **Capturar valor** en el registro y después en **Guardar**). Un valor guardado puede permitir **Permitir escribir encima**. Cuando intervienen registros vinculados, **Mostrar a todos los que pueden ver el registro (Oportunidades)** permite que las personas vean este valor aunque no puedan abrir los registros vinculados; para un único valor vinculado o un total sobre un solo registro, ven ese valor exactamente, así que cambiar un cálculo así requiere la aprobación de un administrador.
 
 ## ¿Cómo se redondean los importes calculados? [#how-are-calculated-money-values-rounded]
 

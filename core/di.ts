@@ -154,6 +154,7 @@ import { RecordTrashHandler } from "@/features/records/record-trash.handler";
 import { ConfigurationTrashHandler } from "@/features/records/configuration-trash.handler";
 import { PurgeExpiredTrashInteractor } from "@/features/trash/purge-expired-trash.interactor";
 import { PurgeCompanyTrashInteractor } from "@/features/trash/purge-company-trash.interactor";
+import { BeginScheduledJobsInteractor } from "@/features/scheduled-jobs/begin-scheduled-jobs.interactor";
 import { PrismaBillingUsageRepo } from "@/features/billing-usage/prisma-billing-usage.repository";
 import { ReconcileBillingUsageInteractor } from "@/features/billing-usage/reconcile-billing-usage.interactor";
 import { ReconcileWorkspaceBillingUsageInteractor } from "@/features/billing-usage/reconcile-workspace-billing-usage.interactor";
@@ -517,6 +518,7 @@ import { DeleteAgentConversationInteractor } from "@/ee/agent-chat/delete-agent-
 import { GetAgentConfigInteractor } from "@/ee/agent-chat/get-agent-config.interactor";
 import { GetAgentConversationInteractor } from "@/ee/agent-chat/get-agent-conversation.interactor";
 import { GetAgentRunStreamInteractor } from "@/ee/agent-chat/get-agent-run-stream.interactor";
+import { GetContactsStepInteractor } from "@/ee/agent-chat/get-contacts-step.interactor";
 import { ListAgentConversationsInteractor } from "@/ee/agent-chat/list-agent-conversations.interactor";
 import { PrismaAgentChatRepo } from "@/ee/agent-chat/prisma-agent-chat.repository";
 import { RecordSuggestionSignals } from "@/ee/agent-chat/record-suggestion-signals";
@@ -966,6 +968,8 @@ const entityTrashHandlers = (companyId?: string) => {
 };
 export const getPurgeExpiredTrashInteractor = () =>
   new PurgeExpiredTrashInteractor(getTrashRepo(), getBackgroundTaskService());
+export const getBeginScheduledJobsInteractor = () =>
+  new BeginScheduledJobsInteractor(getBackgroundTaskService(), getTrashRepo(), getAutomationRuleRepo());
 export const getPurgeCompanyTrashInteractor = () => new PurgeCompanyTrashInteractor(getTrashRepo, getTrashKindHandlers);
 export const getBillingUsageRepo = () => new PrismaBillingUsageRepo();
 export const getReconcileBillingUsageInteractor = () =>
@@ -2645,13 +2649,18 @@ export const getReleaseOwnerRoutinesInteractor = () =>
 
 export const getPruneRoutineRunsInteractor = () => new PruneRoutineRunsInteractor(getRoutineRepo());
 
+const getRecordSuggestionSignals = () =>
+  new RecordSuggestionSignals(getRecordRepo(), getRecordAccessPolicy(), getWorkspaceSetupRepo());
+
 export const getGetAgentConfigInteractor = () =>
   new GetAgentConfigInteractor(
     getAgentChatRepo(),
     getAgentUsageService(),
     getEntitlementService(),
-    new RecordSuggestionSignals(getRecordRepo(), getRecordAccessPolicy()),
+    getRecordSuggestionSignals(),
   );
+
+export const getGetContactsStepInteractor = () => new GetContactsStepInteractor(getRecordSuggestionSignals());
 
 export const getRespondToApprovalInteractor = () =>
   new RespondToApprovalInteractor(getAgentChatRepo(), getEntitlementService(), getBackgroundTaskService());
@@ -2929,6 +2938,7 @@ import { WorkspaceSetupBuildService } from "@/ee/workspace-setup/workspace-setup
 import { StartWorkspaceSetupInteractor } from "@/ee/workspace-setup/start-workspace-setup.interactor";
 import { GetWorkspaceSetupStatusInteractor } from "@/ee/workspace-setup/get-workspace-setup-status.interactor";
 import { SaveWorkspaceSetupAnswersInteractor } from "@/ee/workspace-setup/save-workspace-setup-answers.interactor";
+import { RecordWorkspaceSetupQuestionInteractor } from "@/ee/workspace-setup/record-workspace-setup-question.interactor";
 import { PlanWorkspaceSetupInteractor } from "@/ee/workspace-setup/plan-workspace-setup.interactor";
 import { StartAgentWorkspaceSetupInteractor } from "@/ee/workspace-setup/start-agent-workspace-setup.interactor";
 import { BuildAgentWorkspaceSetupInteractor } from "@/ee/workspace-setup/build-agent-workspace-setup.interactor";
@@ -2983,6 +2993,8 @@ export const getGetWorkspaceSetupStatusInteractor = () =>
   new GetWorkspaceSetupStatusInteractor(getWorkspaceSetupRepo(), getAgentUsageService(), getRecordRepo());
 export const getSaveWorkspaceSetupAnswersInteractor = () =>
   new SaveWorkspaceSetupAnswersInteractor(getWorkspaceSetupRepo());
+export const getRecordWorkspaceSetupQuestionInteractor = () =>
+  new RecordWorkspaceSetupQuestionInteractor(getWorkspaceSetupRepo());
 export const getPlanWorkspaceSetupInteractor = () =>
   new PlanWorkspaceSetupInteractor(getWorkspaceSetupRepo(), getBackgroundTaskService(), getEntitlementService());
 export const getAdjustWorkspaceSetupInteractor = () =>

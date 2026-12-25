@@ -12,12 +12,14 @@ import { CircleCheck, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { focusFirstInvalidField } from "@/components/forms/focus-first-invalid-field";
+import { useRouteRefreshHold } from "@/components/modal/use-route-refresh-hold";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { CenteredCardPage } from "@/components/shared/centered-card-page";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { lateFocus } from "@/components/ui/late-focus";
 import { captureApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
 import { brandStyle } from "@/features/workspace-brand/brand-color";
@@ -105,7 +107,8 @@ function FormCard({ embedded, children }: { embedded: boolean; children: React.R
 
 export function PublicFormView({ form, token, locale, embedded, doneMessage, demo = false, onSubmit }: Props) {
   const t = useTranslations();
-  const [values, setValues] = useState<FormValues>(() => initialFormValues(form.fields));
+  const [emptyValues] = useState<FormValues>(() => initialFormValues(form.fields));
+  const [values, setValues] = useState(emptyValues);
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [consent, setConsent] = useState(false);
@@ -113,6 +116,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
   const [errors, setErrors] = useState<FormErrors>({});
   const [phase, setPhase] = useState<Phase>({ kind: "editing" });
   const [sending, setSending] = useState(false);
+  useRouteRefreshHold(values !== emptyValues || email !== "" || name !== "" || phase.kind !== "editing");
 
   const locked = sending || (!onSubmit && !demo);
 
@@ -213,6 +217,22 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
                   }}
                 >
                   {t("PublicForm.sendAnother")}
+                </Button>
+              ) : null}
+
+              {shown.kind === "blocked" ? (
+                <Button
+                  className="mt-1"
+                  id="public-form-back"
+                  type="button"
+                  variant="secondary"
+                  onClick={() => {
+                    const moveFocus = lateFocus();
+                    setPhase({ kind: "editing" });
+                    moveFocus(() => document.getElementById("public-form-submit"));
+                  }}
+                >
+                  {t("PublicForm.backToAnswers")}
                 </Button>
               ) : null}
             </div>
@@ -319,6 +339,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
                     disabled={locked}
                     id="public-form-email"
                     inputMode="email"
+                    maxLength={320}
                     name="email"
                     type="email"
                     value={email}
@@ -340,6 +361,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
                       autoComplete="name"
                       disabled={locked}
                       id="public-form-name"
+                      maxLength={200}
                       name="name"
                       type="text"
                       value={name}

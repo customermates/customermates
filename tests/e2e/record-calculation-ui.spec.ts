@@ -173,8 +173,6 @@ test("configures lookup, rollup, snapshot and manual values, then builds a weigh
       await page.keyboard.press("Enter");
       const line = recordItem(page, name);
       await expect(line).toBeVisible();
-      // A nested create reloads the parent; until that reload lands it is read-only (no Add row) and a row click is lost.
-      await expect(dialog.getByRole("button", { name: "Add Line item", exact: true })).toBeVisible();
       await openRecordDetails(page, name);
       await expect(page.getByRole("dialog", { includeHidden: true })).toHaveCount(2);
       const child = dialog.last();
@@ -244,6 +242,7 @@ test("configures lookup, rollup, snapshot and manual values, then builds a weigh
     await lookup.getByText("€1,200.00", { exact: true }).scrollIntoViewIfNeeded();
     await expect(lookup.getByText("€1,200.00", { exact: true })).toBeVisible();
     await expect(dialog.last().locator(`[id="values.${catalogPriceId}"]`)).toHaveCount(0);
+    await page.mouse.move(0, 0);
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog", { includeHidden: true })).toHaveCount(1);
     await page.keyboard.press("Escape");

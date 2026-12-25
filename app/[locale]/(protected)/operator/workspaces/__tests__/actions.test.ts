@@ -21,6 +21,7 @@ vi.mock("@/core/di", async () => {
         {
           readBillingUsageLedgerUnscoped: mocks.ledgerReads,
           readWorkspaceMeasurementsUnscoped: () => Promise.resolve(new Map()),
+          countAccountsWithoutWorkspaceUnscoped: () => Promise.resolve({ total: 0, confirmed: 0 }),
         },
         { recordReadUnscoped: () => Promise.resolve() },
       ),

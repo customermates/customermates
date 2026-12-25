@@ -30,7 +30,7 @@ O Customermates tem o código-fonte disponível (source-available, fair-code). O
 
 Toda instalação de hospedagem própria usa o conjunto de recursos do Starter. Estes recursos exclusivos do Cloud permanecem desativados, mesmo que você também pague por um plano Cloud: contas de mensagens conectadas (e-mail, LinkedIn, WhatsApp, Instagram, Telegram, Messenger), a Caixa de entrada unificada, calendários conectados e seus eventos, o agendamento de reuniões e as páginas de agendamento, o assistente hospedado Mate com os créditos de IA hospedada dele, as Rotinas, que o Mate executa, e a configuração do espaço de trabalho por IA no onboarding, então um novo espaço de trabalho começa sem listas. Clientes de IA externos continuam funcionando pelo MCP com o seu próprio provedor de IA. O SSO empresarial (SAML) e a marca própria (white-label) não estão implementados em nenhum dos dois modelos de implantação.
 
-O aplicativo oculta o que não se aplica: a barra lateral não mostra Caixa de entrada nem Rotinas, mas mostra Automações, as Configurações não têm a página Faturamento nem a Canais e calendários, e o editor de funções oculta a linha **Mensagens da caixa de entrada** e chama de **Automações** a linha das rotinas. Abrir uma dessas páginas pela URL leva você de volta ao Painel.
+O aplicativo oculta o que não se aplica: a barra lateral não mostra Caixa de entrada, Automações não oferece rotinas, as Configurações não têm a página Faturamento, **Conexões** não tem a seção **Caixa de entrada e calendário**, e o editor de funções oculta a linha **Mensagens da caixa de entrada**. Abrir a Caixa de entrada ou a página Faturamento pela URL leva você de volta ao Painel.
 
 Todo o resto funciona como no Cloud: listas e visualizações, importação e exportação do Excel, Modelo de dados, widgets do painel, membros e funções, o Registro de atividades, REST, webhooks e MCP.
 
@@ -38,7 +38,7 @@ Uma instância de hospedagem própria fica fora dos mecanismos de busca: o `robo
 
 ## Como instalo e hospedo o Customermates com Docker Compose? [#how-do-i-install-customermates-with-docker-compose]
 
-Você precisa do Docker com o Docker Compose v2; a imagem é compilada para `linux/amd64` e `linux/arm64`. Um nome de domínio só é necessário para HTTPS.
+Você precisa do Docker com o Docker Compose v2, de 2 GB de memória para o contêiner do aplicativo e de 15 GB de espaço livre em disco. A imagem é compilada para `linux/amd64` e `linux/arm64`; o download tem cerca de 1 GB e, no disco, ela ocupa cerca de 5 GB. Um nome de domínio só é necessário para HTTPS.
 
 <Steps>
 <Step title="Baixe os dois arquivos">
@@ -49,17 +49,24 @@ curl -fsSL https://raw.githubusercontent.com/customermates/customermates/main/.e
 ```
 </Step>
 <Step title="Preencha o .env">
-Substitua os valores de exemplo no `.env` antes da primeira inicialização: no mínimo `POSTGRES_PASSWORD`, `BETTER_AUTH_SECRET` (por exemplo, gerado com `openssl rand -hex 32`), `BASE_URL`, `RESEND_API_KEY` e `RESEND_OPERATOR_EMAIL`. `POSTGRES_PASSWORD` e `BETTER_AUTH_SECRET` vêm vazias no modelo: o Docker Compose não inicia enquanto as duas não estiverem definidas, e o aplicativo não inicia com uma `BETTER_AUTH_SECRET` com menos de 32 caracteres. Para um primeiro teste, `RESEND_API_KEY` pode ficar vazia: aí nenhum e-mail sai, e o log do aplicativo mostra no lugar o código de confirmação de cada conta nova.
+`POSTGRES_PASSWORD` e `BETTER_AUTH_SECRET` vêm vazias no modelo. Este comando grava um valor aleatório em cada uma e faz com que só você possa ler o arquivo:
+
+```bash
+sed -i.bak -e "s/^POSTGRES_PASSWORD=$/&$(openssl rand -hex 32)/" -e "s/^BETTER_AUTH_SECRET=$/&$(openssl rand -hex 32)/" .env && rm .env.bak
+chmod 600 .env
+```
+
+O Docker Compose não inicia enquanto as duas não estiverem definidas, e o aplicativo não inicia com uma `BETTER_AUTH_SECRET` com menos de 32 caracteres. Para um primeiro teste na mesma máquina, nada mais é necessário: o modelo define `BASE_URL` como `http://localhost:4000` e, enquanto `RESEND_API_KEY` estiver vazia, nenhum e-mail sai e o log do aplicativo mostra no lugar o código de confirmação de cada conta nova. Antes do uso real, defina `BASE_URL`, `RESEND_API_KEY` e `RESEND_OPERATOR_EMAIL`.
 </Step>
 <Step title="Inicie">
 ```bash
 docker compose up -d
 docker compose logs -f app
 ```
-A primeira inicialização leva cerca de um minuto, enquanto as migrações rodam. Depois, abra `<BASE_URL>/auth/signup`, por padrão `http://localhost:4000/auth/signup`.
+A primeira inicialização leva de um a dois minutos: ela baixa a imagem e roda as migrações. Depois, o log mostra `[customermates] ready` com a versão e o endereço. Abra `<BASE_URL>/auth/signup`, por padrão `http://localhost:4000/auth/signup`. O Docker publica a porta só em `127.0.0.1`: se ele roda em outra máquina, execute antes `ssh -L 4000:localhost:4000 <server>` no seu computador. Se a porta 4000 estiver ocupada, coloque outra em `APP_PORT` e em `BASE_URL`.
 </Step>
 <Step title="Cadastre-se">
-Cadastre-se, escolha **Criar um novo espaço de trabalho** e conclua o assistente; a sua conta se torna **Administrador**. Veja [Como crio a primeira conta na minha instância?](#how-do-i-create-the-first-account-on-my-instance).
+Cadastre-se, digite o código de confirmação (sem chave de e-mail, você o encontra com `docker compose logs app | grep "Confirmation code"`), escolha **Criar um novo espaço de trabalho** e conclua o assistente; a sua conta se torna **Administrador**. Veja [Como crio a primeira conta na minha instância?](#how-do-i-create-the-first-account-on-my-instance).
 </Step>
 </Steps>
 
@@ -74,12 +81,14 @@ Cadastre-se, escolha **Criar um novo espaço de trabalho** e conclua o assistent
 - `RESEND_API_KEY`, `RESEND_OPERATOR_EMAIL`: envio de e-mail. Enquanto `RESEND_API_KEY` estiver vazia, nenhum e-mail sai e o log do aplicativo mostra cada código de confirmação no lugar. Veja [Como configuro o e-mail com o Resend, e posso usar SMTP?](#how-do-i-set-up-email-with-resend-and-can-i-use-smtp).
 - `APP_MODE`: deixe em `self-hosted`; o arquivo Compose define esse valor para o próprio aplicativo.
 - `WEBHOOK_BLOCK_PRIVATE_DESTINATIONS`: opcional; defina `true` para bloquear requisições de webhook para endereços privados, de loopback e de link local. Os destinos privados são permitidos por padrão, para que os webhooks alcancem serviços na sua rede. Aceita apenas `true` ou `false`.
-- `CRON_SECRET`: opcional, comentado no modelo; o segredo que as chamadas de manutenção agendadas enviam. Sem ele, o contêiner do aplicativo cria o próprio segredo aleatório; defina-o só para chamar essas rotas também de fora, veja [Quais tarefas agendadas preciso executar?](#scheduled-jobs).
+- `CRON_SECRET`: opcional, comentado no modelo; o segredo que as chamadas de manutenção agendadas enviam. Sem ele, o contêiner do aplicativo cria o próprio segredo aleatório; defina-o só para chamar essas rotas também de fora, com um valor aleatório de pelo menos 32 caracteres (com um mais curto o aplicativo não inicia), veja [Quais tarefas agendadas preciso executar?](#scheduled-jobs).
 - `SELF_HOSTED_SCHEDULER`: opcional, comentado no modelo; `off` deixa o agendador fora do contêiner do aplicativo quando o seu próprio agendador chama as rotas, veja [Quais tarefas agendadas preciso executar?](#scheduled-jobs).
 - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `AZURE_AD_CLIENT_ID`, `AZURE_AD_CLIENT_SECRET`: opcionais, comentados no modelo, veja [Os usuários podem entrar com Google ou Microsoft?](#can-users-sign-in-with-google-or-microsoft).
 - `ADDRESS_LOOKUP_URL`: opcional, comentado no modelo; acrescenta a busca de endereços por um serviço Photon que você mesmo roda, veja [Como os endereços são conferidos e como acrescento a busca de endereços?](#address-lookup).
 - `POSTAL_CODE_DATA_URL`: opcional, comentado no modelo; a fonte dos códigos postais para as sugestões de cidade e região: o GeoNames quando não definida, a URL de um espelho ou `off`, veja [Como os endereços são conferidos e como acrescento a busca de endereços?](#address-lookup).
 - `FILE_STORAGE_DRIVER`, `FILE_MAX_UPLOAD_BYTES` e as variáveis `S3_`: opcionais, comentadas no modelo; onde os campos de arquivo guardam os arquivos e qual o tamanho máximo de cada um, veja [Onde os arquivos ficam guardados na hospedagem própria?](#file-storage).
+- `TRUSTED_PROXY_HOPS`: opcional, comentada no modelo; quantos proxies reversos ficam na frente do aplicativo, `1` por padrão, veja [Como coloco o Customermates atrás de um proxy reverso com HTTPS?](#how-do-i-put-customermates-behind-a-reverse-proxy-with-https).
+- `NODE_HEAP_MB`, `WORKFLOW_POSTGRES_WORKER_CONCURRENCY`, `WORKFLOW_POSTGRES_MAX_POOL_SIZE`: opcionais, comentadas no modelo; o heap do JavaScript em MB (por padrão, três quartos do limite de memória do contêiner ou, sem limite, o valor próprio do Node), quantas etapas em segundo plano rodam ao mesmo tempo (`8`) e o tamanho do pool de banco de dados delas (`10`). Aumente as duas últimas só com mais memória.
 
 Mantenha o `.env` fora do controle de versão. Aplique as alterações com `docker compose up -d`.
 
@@ -97,7 +106,7 @@ O Customermates monta estes endereços a partir de `BASE_URL`:
 
 Uma requisição que chega sob outro nome de host, endereço IP ou porta continua recebendo endereços que apontam para `BASE_URL`: depois de entrar na conta, os usuários podem cair no endereço errado, e **Send** na referência da API REST falha, porque o navegador não deixa uma página aberta sob outro endereço chamar a API em `BASE_URL`.
 
-Três endereços que o aplicativo mostra para você copiar usam, em vez disso, o endereço com que o navegador abriu o aplicativo: o **Link de convite** na aba **Compartilhar link** de **Convidar membros** e da etapa de convite do onboarding, o endereço MCP em **Conexões rápidas** e na etapa de onboarding **Conecte a IA que você já usa**, e os links de **Copiar link** em uma visualização salva. Copie-os de um navegador que use o endereço público.
+Três endereços que o aplicativo mostra para você copiar usam, em vez disso, o endereço com que o navegador abriu o aplicativo: o **Link de convite** na aba **Compartilhar link** de **Convidar membros**, o endereço MCP em **Conexões rápidas** e os links de **Copiar link** em uma visualização salva. Copie-os de um navegador que use o endereço público.
 
 Quando você mudar o domínio ou `APP_PORT`, atualize também `BASE_URL` e rode `docker compose up -d`. Com um endereço `https://`, os cookies de login são marcados como Secure, então o aplicativo precisa ser aberto por HTTPS.
 
@@ -129,7 +138,7 @@ O Customermates envia e-mail apenas pelo [Resend](https://resend.com); não há 
 - `RESEND_API_KEY`: a chave de API do Resend.
 - `RESEND_OPERATOR_EMAIL`: o endereço do remetente, em um domínio verificado no Resend. Todo e-mail sai como `Customermates <RESEND_OPERATOR_EMAIL>`. O mesmo endereço recebe um e-mail "New User Registration" quando alguém salva a etapa de perfil do assistente (veja [Quem pode se cadastrar](#who-can-sign-up-on-my-instance)) e as mensagens enviadas por **Enviar feedback** no menu pessoal.
 
-O aplicativo envia por e-mail códigos de confirmação, redefinições de senha e convites. Uma conta cadastrada com e-mail e senha só entra depois que o endereço é confirmado com o código. Quando um e-mail não consegue sair: **Esqueceu a senha?** não envia nada, **Enviar feedback** falha, e a aba **Compartilhar link** de **Convidar membros** continua funcionando.
+O aplicativo envia por e-mail códigos de confirmação, redefinições de senha e convites. Uma conta cadastrada com e-mail e senha só entra depois que o endereço é confirmado com o código. Quando um e-mail não consegue sair: **Esqueceu a senha?** não envia nada, **Link mágico** e **Enviar feedback** falham, e a aba **Compartilhar link** de **Convidar membros** continua funcionando.
 
 - Sem `RESEND_API_KEY`, o log do aplicativo mostra o código de confirmação de cada conta nova, em uma linha `[EmailService] No RESEND_API_KEY is set, so no email goes out. Confirmation code for <address>: <code>`. Encontre-o com `docker compose logs app | grep "Confirmation code"` e digite-o na etapa de confirmação em até 15 minutos. Todo outro envio falha com `RESEND_API_KEY is not configured` no log do aplicativo, e os convites por e-mail falham com um erro. Os e-mails de notificação nem são tentados: as notificações aparecem apenas na página Notificações, e o cartão **E-mails de notificação** informa que o envio de e-mail não está configurado.
 - Se o Resend rejeitar um e-mail, ou o servidor não conseguir alcançar o Resend de jeito nenhum, por exemplo atrás de um firewall que descarta o tráfego de saída ou sem acesso à internet, o envio desiste em no máximo 10 segundos e o log do aplicativo mostra `[EmailService] Email not sent` com o assunto, o domínio do destinatário e o motivo do Resend. **Enviar convites** então informa os convites que não puderam ser enviados e mantém no formulário apenas os endereços deles, e as chamadas de convite por REST e MCP retornam o número deles como `failed` e os endereços como `failedEmails`. Enviar um convite de novo, por exemplo depois de um tempo esgotado, não envia e-mail duas vezes para o mesmo endereço em 24 horas. Sem conexão com o Resend, o cadastro e **Esqueceu a senha?** levam esses 10 segundos.
@@ -138,7 +147,7 @@ Se os e-mails não estiverem chegando, confira o log do aplicativo, confira se o
 
 ## Como crio a primeira conta na minha instância? [#how-do-i-create-the-first-account-on-my-instance]
 
-Abra `<BASE_URL>/auth/signup` e cadastre-se com e-mail e senha em **Criar conta**, ou com Google ou Microsoft, se você os configurou. Na tela seguinte, escolha **Criar um novo espaço de trabalho**. A primeira etapa do assistente pede o seu nome, o seu sobrenome e o idioma de exibição e cria o espaço de trabalho; você pode pular as demais etapas e fechar o assistente com **Concluir**. A conta que cria o espaço de trabalho recebe a função integrada **Administrador**, que tem todas as permissões. O novo espaço de trabalho ainda não tem listas: crie as de que precisa em [Modelo de dados](app:configure), ou com **Nova lista** no Painel vazio; veja [Conceitos principais](/docs/concepts#which-five-record-types-exist).
+Abra `<BASE_URL>/auth/signup` e cadastre-se com e-mail e senha em **Criar conta**, ou com Google ou Microsoft, se você os configurou. Na tela seguinte, escolha **Criar um novo espaço de trabalho**. O assistente pede o seu nome, o seu sobrenome e, se você quiser, um nome para o espaço de trabalho, e usa o idioma de exibição do seu navegador; **Continuar** cria o espaço de trabalho e o abre. A conta que cria o espaço de trabalho recebe a função integrada **Administrador**, que tem todas as permissões. O novo espaço de trabalho ainda não tem listas: crie as de que precisa em [Modelo de dados](app:configure), ou com **Nova lista** no Painel vazio; veja [Conceitos principais](/docs/concepts#which-five-record-types-exist). Um cliente de IA conectado por MCP também pode configurar o espaço de trabalho a partir de um modelo do Customermates, com o [prompt `setup-from-template`](/docs/mcp#server-instructions-prompts-and-toolsets).
 
 Antes de o assistente abrir, digite o código de 6 dígitos do e-mail de confirmação no navegador em que você se cadastrou. O código vale por 15 minutos, e **Enviar novo código** envia outro. Sem `RESEND_API_KEY`, nenhum e-mail chega; onde encontrar o código está em [Como configuro o e-mail com o Resend, e posso usar SMTP?](#how-do-i-set-up-email-with-resend-and-can-i-use-smtp). Enquanto o endereço não for confirmado, a conta não consegue entrar com a senha.
 
@@ -146,7 +155,7 @@ Depois, abra [Membros](app:settings/members), convide colegas de equipe com [Con
 
 ## Quem pode se cadastrar na minha instância? [#who-can-sign-up-on-my-instance]
 
-Qualquer pessoa que consiga acessar o seu `BASE_URL` pode se cadastrar; o cadastro não pode ser desativado. Um novo usuário que escolhe **Criar um novo espaço de trabalho** recebe um espaço de trabalho separado, com o próprio **Administrador**, isolado do seu, mas guardado no seu banco de dados; só um **Administrador** de um espaço de trabalho pode excluí-lo, veja [Como excluo um espaço de trabalho?](/docs/app-workspaces#how-do-i-delete-a-workspace). Todo usuário conectado também pode adicionar espaços de trabalho a qualquer momento com **Novo espaço de trabalho** no menu de espaços de trabalho. Um e-mail "New User Registration" vai para `RESEND_OPERATOR_EMAIL` quando alguém salva a etapa de perfil do assistente e, em um login com Google ou Microsoft, também quando alguém entra antes de salvá-la. Quem se cadastra com e-mail e senha mas nunca salva essa etapa não envia nenhum, e a notificação só chega se o Resend a aceitar, então ela não é um registro completo dos cadastros.
+Qualquer pessoa que consiga acessar o seu `BASE_URL` pode se cadastrar; o cadastro não pode ser desativado. Um novo usuário que escolhe **Criar um novo espaço de trabalho** recebe um espaço de trabalho separado, com o próprio **Administrador**, isolado do seu, mas guardado no seu banco de dados; só um **Administrador** de um espaço de trabalho pode excluí-lo, veja [Como excluo um espaço de trabalho?](/docs/app-workspaces#how-do-i-delete-a-workspace). Todo usuário conectado também pode adicionar espaços de trabalho a qualquer momento com **Novo espaço de trabalho** no menu de espaços de trabalho. Um e-mail "New User Registration" vai para `RESEND_OPERATOR_EMAIL` quando alguém salva a etapa de perfil do assistente. Quem se cadastra ou entra mas nunca salva essa etapa não envia nenhum, e a notificação só chega se o Resend a aceitar, então ela não é um registro completo dos cadastros.
 
 Se a instância deve atender apenas uma equipe, limite quem pode alcançá-la, por exemplo com uma VPN, uma lista de IPs permitidos ou autenticação no proxy reverso; os clientes MCP e REST então precisam do mesmo acesso.
 
@@ -162,8 +171,8 @@ No `.env`, remova o `#` na frente das linhas dos provedores que você usa, preen
 
 O endpoint MCP é `<BASE_URL>/api/v1/mcp`, por exemplo `https://crm.example.com/api/v1/mcp`. Há duas formas de autenticar:
 
-- **Chave de API** no cabeçalho `x-api-key`, para clientes que rodam na sua máquina: Claude Code, Claude Desktop, Codex, Cursor e Gemini CLI. Crie a chave com [Nova chave de API](app:settings/api-keys?focus=generate) em [Chaves de API e conectores](app:settings/api-keys); **Conexões rápidas** ali mostra o trecho de configuração com o endereço sob o qual você abriu o aplicativo. O cliente só precisa alcançar a URL, então um endereço da rede local funciona. Veja [Conectar clientes de CLI e editores](/docs/connect-cli).
-- **Login por OAuth**, para clientes que se conectam a partir da nuvem do próprio provedor, como um conector personalizado do Claude. Eles exigem um `BASE_URL` acessível pela internet por HTTPS. Veja [Conectar o Claude e o ChatGPT](/docs/connect-custom-connector).
+- **Chave de API** no cabeçalho `x-api-key`, para clientes que rodam na sua máquina: Claude Code, Claude Desktop, Codex, Cursor e Gemini CLI. Crie a chave com [Nova chave de API](app:settings/api-keys?focus=generate) em [Conexões](app:settings/connections); **Conexões rápidas** ali mostra o trecho de configuração com o endereço sob o qual você abriu o aplicativo. O cliente só precisa alcançar a URL, então um endereço da rede local funciona. Veja [Conectar clientes de CLI e editores](/docs/connect-cli).
+- **Login por OAuth**, para clientes que se conectam a partir da nuvem do próprio provedor, como um conector personalizado do Claude. Eles exigem um `BASE_URL` acessível pela internet por HTTPS; o Claude aceita só a porta padrão 443. Veja [Conectar o Claude e o ChatGPT](/docs/connect-custom-connector).
 
 O Assistente hospedado no aplicativo é exclusivo do Cloud: o Mate não está disponível em instâncias de hospedagem própria. O MCP externo usa o seu próprio provedor de IA. O SSO empresarial e a marca própria (white-label) não estão implementados em nenhum dos dois modelos de implantação.
 
@@ -203,9 +212,13 @@ docker compose up -d
 docker compose ps
 ```
 
+Depois, o log do aplicativo informa a nova versão na linha `[customermates] ready`; `docker compose exec app node -p "require('./package.json').version"` mostra a versão em execução a qualquer momento. Uma atualização deixa a imagem antiga no disco, cerca de 5 GB cada: `docker image prune` a apaga, e uma imagem que você fixou pelo número sai com `docker image rm`.
+
 A tag `latest` é recompilada a partir da branch principal sempre que ela muda, então cada pull pode trazer novos recursos e migrações do banco de dados. As migrações rodam a cada inicialização e só avançam: iniciar uma imagem mais antiga depois de uma migração não é um rollback seguro. Para voltar atrás, restaure o backup feito antes da atualização e inicie a imagem anterior pelo número da versão ou pela tag `sha-` dela. `docker compose pull` também atualiza o `postgres:16-alpine` dentro do PostgreSQL 16.
 
 Para decidir quando as atualizações acontecem, fixe a imagem em `docker-compose.yml` em um número de versão em vez de `latest`: `ghcr.io/customermates/customermates:<version>`, com um número da [página de versões](https://github.com/customermates/customermates/releases) sem o `v` inicial, por exemplo `1.8.0` para `v1.8.0`. Uma imagem fixada não recebe correções sozinha, então acompanhe os [avisos de segurança](https://github.com/customermates/customermates/security/advisories): cada um indica a versão que corrige o problema. Toda imagem também recebe a tag `sha-` seguida do ID curto do commit.
+
+Se você baixar de novo o `docker-compose.yml` atual, os contêineres recebem o nome da pasta em que ele está: `customermates-app` e `customermates-postgres` em uma pasta chamada `customermates`, `crm-app` e `crm-postgres` em uma chamada `crm`. Se um proxy reverso ou uma tarefa de backup usa os nomes antigos dos contêineres, adapte-o. Os nomes de serviço `app` e `postgres` nos comandos desta página continuam os mesmos.
 
 **Atualização a partir de uma versão anterior a 14 de outubro de 2026:** a versão que tornou listas, campos e cálculos configuráveis converte os dados de CRM de cada espaço de trabalho quando a nova imagem inicia pela primeira vez. Registros, valores, vínculos, responsáveis, páginas da Base de conhecimento, membros, funções e chaves de API são mantidos. Todo widget do painel, as visualizações salvas e as configurações pessoais das listas de registros, a terminologia escolhida para as listas e o registro de auditoria são removidos, então o histórico recomeça na atualização, e todo webhook é desativado até você reativá-lo com os eventos de registro que ele deve enviar. Antes dessa atualização, faça o backup e rode o inventário somente leitura das [notas de migração](https://github.com/customermates/customermates/blob/main/prisma/migrations/20261010000000_dynamic_record_model/README.md#before-deploying), por exemplo em `docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" "$POSTGRES_DB"'`, para listar os webhooks que ela desativa. Se a conversão recusar dados que não consegue converter, ela não altera nada, o aplicativo não inicia e o log dele nomeia os campos e o número de valores recusados: restaure o backup, inicie a imagem anterior, corrija esses registros e atualize de novo.
 
@@ -217,7 +230,15 @@ docker compose pull
 docker compose up -d --remove-orphans
 ```
 
-A partir de um clone do repositório, `scripts/selfhost-update.sh` executa essa atualização para você: ele grava um backup em `backups/` e depois baixa as imagens e recria os contêineres. Ao lado dele, `scripts/selfhost-setup.sh` cria o `.env` a partir do modelo, confere os valores obrigatórios e inicia a instância, `scripts/selfhost-restart.sh` recria o contêiner do aplicativo para que ele assimile as mudanças do `.env`, e `scripts/selfhost-reset.sh` exclui todos os dados como `docker compose down -v` depois que você digita `RESET`.
+**Atualização a partir da v1.7.0 ou de uma versão mais antiga:** desde a v1.7.1, o contêiner do aplicativo executa sozinho as suas [tarefas agendadas](#scheduled-jobs). Se até agora nada as chamou no seu servidor, atualize direto para a v1.12.0 ou mais recente, porque o que a primeira inicialização faz depende da versão:
+
+- **A partir da v1.12.0, o passado fica intacto.** O que está agora na [Lixeira](/docs/app-trash) fica por mais 30 dias a partir dessa inicialização, assim como os arquivos removidos de registros e os envios de arquivos nunca salvos. Se houver algo na Lixeira, o log do aplicativo informa o dia a partir do qual o conteúdo é excluído. As automações por data que você já tem começam com as datas posteriores a essa inicialização.
+- **As versões anteriores, desde a v1.7.1, recuperam o passado em poucos minutos.** Elas excluem em definitivo os itens que estão na Lixeira há mais de 30 dias, os arquivos removidos de registros há mais de 30 dias e os envios de arquivos nunca salvos, e executam as automações por data dos últimos 7 dias. O que elas excluem só volta com o backup, então restaure o que você quer manter antes de atualizar para uma delas.
+- Todas as versões excluem as chamadas de webhook recebidas há mais de 30 dias, e as notificações e as execuções de automações com mais de 90 dias. Elas também enviam as chamadas de webhook que ainda esperavam e, se o e-mail estiver configurado, e-mails sobre notificações recentes não lidas.
+
+Para olhar primeiro e executar as tarefas depois, baixe o `docker-compose.yml` atual como acima, defina `SELF_HOSTED_SCHEDULER=off` no `.env` e atualize; quando estiver tudo pronto, remova a linha e execute `docker compose up -d`. Se um crontab no seu servidor chama `/api/cron/...`, remova essas linhas. Se o `.env` ainda tem `RESEND_API_KEY="XXX"` e você não tem uma chave, mude para `RESEND_API_KEY=`. O aplicativo não inicia com um `BETTER_AUTH_SECRET` de menos de 32 caracteres; um novo desconecta todos, e as chaves salvas de provedores de IA precisam ser inseridas de novo.
+
+A partir de um clone do repositório, `scripts/selfhost-update.sh` executa essa atualização para você: ele grava um backup em `backups/` e depois baixa as imagens e recria os contêineres. Ao lado dele, `scripts/selfhost-setup.sh` cria o `.env` a partir do modelo, preenche `POSTGRES_PASSWORD` e `BETTER_AUTH_SECRET` com valores aleatórios, confere os valores obrigatórios e inicia a instância, `scripts/selfhost-restart.sh` recria o contêiner do aplicativo para que ele assimile as mudanças do `.env`, e `scripts/selfhost-reset.sh` exclui todos os dados como `docker compose down -v` depois que você digita `RESET`.
 
 ## Como aplico as alterações do .env? [#apply-env-changes]
 
@@ -271,18 +292,18 @@ gunzip -c backups/customermates-20260923.sql.gz \
 docker compose up -d
 ```
 
-Teste a restauração com regularidade em uma máquina separada. Mudar para uma nova versão principal do PostgreSQL, que o arquivo Compose fixa em 16, também exige um dump e uma restauração na nova versão.
+Teste a restauração com regularidade em uma máquina separada. A cópia faz o que o original faz: com o mesmo `.env`, ela executa automações e chama os seus webhooks, então defina lá `SELF_HOSTED_SCHEDULER=off` e deixe `RESEND_API_KEY` vazio. Mudar para uma nova versão principal do PostgreSQL, que o arquivo Compose fixa em 16, também exige um dump e uma restauração na nova versão.
 
 ## Quais tarefas agendadas preciso executar? [#scheduled-jobs]
 
-Nenhuma à mão: o contêiner do aplicativo as executa sozinho. O Cloud chama dois endpoints de manutenção em um agendamento, e a imagem de hospedagem própria chama os mesmos dois a partir de um pequeno agendador que inicia junto com o aplicativo: assim que o aplicativo responde, `/api/cron/record-deliveries` a cada 5 minutos e `/api/cron/lifecycle` uma vez por dia a partir das 03:00 UTC (na hora, se o contêiner iniciar mais tarde no dia). As duas chamadas são necessárias: a de 5 em 5 minutos para as regras de data e as automações com agendamento, e a diária para os e-mails de resumo das notificações e a limpeza. Sem o diário, os itens da [Lixeira](/docs/app-trash) nunca são excluídos em definitivo depois dos 30 dias.
+Nenhuma à mão: o contêiner do aplicativo as executa sozinho. Um pequeno agendador que inicia junto com o aplicativo chama dois endpoints de manutenção: assim que o aplicativo responde, `/api/cron/record-deliveries` a cada 5 minutos e `/api/cron/lifecycle` uma vez por dia a partir das 03:00 UTC (na hora, se o contêiner iniciar mais tarde no dia). As duas chamadas são necessárias: a de 5 em 5 minutos para as regras de data e as automações com agendamento, e a diária para os e-mails de resumo das notificações e a limpeza. Sem o diário, os itens da [Lixeira](/docs/app-trash) nunca são excluídos em definitivo depois dos 30 dias.
 
 - `/api/cron/lifecycle`, uma vez por dia: exclui os itens da Lixeira cujos 30 dias passaram, os arquivos removidos de registros há 30 dias e os uploads que nunca foram salvos, envia os e-mails de resumo das notificações, exclui envios de formulários antigos, entregas de webhooks recebidos e agendamentos, e executa o restante da manutenção diária. Em uma instância de hospedagem própria, ele pula as tarefas do Cloud para testes, assinaturas e contas conectadas.
 - `/api/cron/record-deliveries`, a cada 5 minutos (obrigatório para as automações com data e as automações com agendamento): dispara as regras de data alcançadas e as regras com agendamento devidas, inicia as entregas de webhook devidas, o processamento de eventos, a extração de texto de arquivos anexados e outros trabalhos de registros em segundo plano que nenhuma tarefa em execução assumiu, por exemplo depois de uma reinicialização do contêiner. Também inicia as execuções de agentes que nunca começaram, encerra como expiradas as que foram interrompidas depois de começar e encerra as que esperaram mais de 15 minutos para começar (mais tempo para uma tarefa de runner enquanto um dos runners do dono tiver um limite de tempo acima de 10 minutos). Também envia os e-mails de notificação que não puderam ser enviados na hora.
 
 O log do aplicativo mostra `[scheduler] started` assim que o agendador roda, e depois a resposta de cada chamada diária do ciclo de vida e de cada chamada que falhou. Se essa linha nunca aparecer, a sua imagem é mais antiga que o agendador: atualize com `docker compose pull && docker compose up -d`. O agendador envia o `CRON_SECRET` do `.env`; se nenhum estiver definido, o contêiner cria o próprio segredo aleatório a cada início, então não há nada a configurar. As duas rotas respondem HTTP `401`, a menos que a requisição envie o segredo como `Authorization: Bearer <secret>`.
 
-Se você já chama as rotas a partir do host, remova essas chamadas ou desligue o agendador, para que cada tarefa rode uma vez só. Para usar o seu próprio agendador, defina no `.env` `SELF_HOSTED_SCHEDULER=off` e um `CRON_SECRET` aleatório longo, por exemplo gerado com `openssl rand -hex 32`; se o seu `docker-compose.yml` ainda não lista `SELF_HOSTED_SCHEDULER`, baixe-o de novo com o comando `curl` dos passos de instalação. Rode `docker compose up -d` e agende as chamadas no host, por exemplo com `crontab -e`:
+Se você já chama as rotas a partir do host, remova essas chamadas ou desligue o agendador, para que cada tarefa rode uma vez só. Para usar o seu próprio agendador, defina no `.env` `SELF_HOSTED_SCHEDULER=off` e um `CRON_SECRET` aleatório de pelo menos 32 caracteres, por exemplo gerado com `openssl rand -hex 32`; se o seu `docker-compose.yml` ainda não lista `SELF_HOSTED_SCHEDULER`, baixe-o de novo com o comando `curl` dos passos de instalação. Rode `docker compose up -d` e agende as chamadas no host, por exemplo com `crontab -e`:
 
 ```bash
 0 3 * * * curl -fsS -H "Authorization: Bearer YOUR_CRON_SECRET" http://localhost:4000/api/cron/lifecycle

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { RecordRefSchema } from "@/features/records/record-model.schema";
 import type { SetupAnswers } from "@/features/workspace-setup/setup-answers.schema";
 import { SetupAnswerValueSchema } from "@/features/workspace-setup/setup-answers.schema";
+import { SETUP_QUESTION_IDS } from "@/features/workspace-setup/setup-interview";
 import type { SetupPlan } from "@/features/workspace-setup/setup-plan.schema";
 import { SETUP_WIDGET_SKETCHES } from "@/features/workspace-setup/setup-plan.schema";
 
@@ -132,6 +133,7 @@ const GenerationStateSchema = z.enum(["idle", "queued", "running", "completed", 
 export type SetupGenerationState = z.infer<typeof GenerationStateSchema>;
 
 export const StoredSetupInterviewSchema = z.object({
+  reachedQuestion: z.enum(SETUP_QUESTION_IDS).nullable().catch(null),
   followUps: GenerationStateSchema.default("idle"),
   followUpQuestions: z.array(SetupFollowUpQuestionSchema).max(SETUP_FOLLOW_UP_IDS.length).default([]),
   followUpAnswers: z.array(SetupFollowUpAnswerSchema).max(SETUP_FOLLOW_UP_IDS.length).default([]),

@@ -16,6 +16,7 @@ import {
   ExpressionBudgetSchema,
   RecordNameSchema,
   StoredModelStringSchema,
+  SnapshotCaptureSchema,
 } from "./record-model.schema";
 
 const CONFIGURATION_TARGET_KINDS = ["type", "field", "relationship"] as const;
@@ -149,7 +150,7 @@ export function configurationSchemaWithExpression<T extends z.ZodType>(expressio
       .object({
         kind: z.literal("snapshot"),
         expression: expressionSchema,
-        capture: z.enum(["create", "explicit", "whenChanged"]),
+        capture: SnapshotCaptureSchema,
         allowManualOverride: z.boolean().optional(),
         triggerFieldId: ConfigurationReferenceSchema.optional(),
         triggerValue: RecordScalarSchema.optional(),
@@ -161,14 +162,14 @@ export function configurationSchemaWithExpression<T extends z.ZodType>(expressio
       kind: z.enum(["input", "formula", "lookup", "rollup", "snapshot"]),
       defaultValue: RecordScalarSchema.nullable().optional(),
       expression: expressionSchema.optional(),
-      capture: z.enum(["create", "explicit", "whenChanged"]).optional(),
+      capture: SnapshotCaptureSchema.optional(),
       allowManualOverride: z.boolean().optional(),
       triggerFieldId: ConfigurationReferenceSchema.optional(),
       triggerValue: RecordScalarSchema.optional(),
     })
     .strict()
     .describe(
-      "Input allows only kind and optional defaultValue. Formula, lookup and rollup require expression. Snapshot requires expression and capture; only snapshots allow override and trigger settings. Fields irrelevant to the kind are omitted.",
+      "Input allows only kind and optional defaultValue. Formula, lookup and rollup require expression. Snapshot requires expression and capture; only snapshots allow override and trigger settings. Capture whenLinked saves on creation and again when a record is linked through a relationship the expression itself follows from this record; a value sent in the same write wins. Fields irrelevant to the kind are omitted.",
     )
     .transform((value, context) => {
       const parsed = ValidatedBehaviorSchema.safeParse(value);

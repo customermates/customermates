@@ -8,6 +8,7 @@ import { observable, runInAction } from "mobx";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const harness = vi.hoisted(() => ({
+  locale: "en",
   rootStore: null as unknown,
   readSlots: vi.fn(),
   submit: vi.fn(),
@@ -16,7 +17,7 @@ const harness = vi.hoisted(() => ({
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string, values?: Record<string, unknown>) =>
     values ? `${key}:${JSON.stringify(values)}` : key,
-  useLocale: () => "en",
+  useLocale: () => harness.locale,
 }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => harness.rootStore }));
 vi.mock("@/app/[locale]/(public)/book/[token]/actions", () => ({
@@ -24,10 +25,22 @@ vi.mock("@/app/[locale]/(public)/book/[token]/actions", () => ({
   submitPublicBookingAction: harness.submit,
 }));
 vi.mock("@/components/ui/calendar", () => ({
-  Calendar: ({ endMonth, onMonthChange }: { endMonth?: Date; onMonthChange?: (month: Date) => void }) =>
+  Calendar: ({
+    startMonth,
+    endMonth,
+    onMonthChange,
+  }: {
+    startMonth?: Date;
+    endMonth?: Date;
+    onMonthChange?: (month: Date) => void;
+  }) =>
     createElement(
       "div",
-      { "data-day-picker": "", "data-end-month": endMonth?.toISOString() },
+      {
+        "data-day-picker": "",
+        "data-start-month": startMonth?.toISOString(),
+        "data-end-month": endMonth?.toISOString(),
+      },
       createElement("button", {
         type: "button",
         "data-later-month": "",
@@ -42,6 +55,7 @@ vi.mock("@/core/errors/report-application-error", () => ({
 
 import { BookingPreview } from "../booking/booking-preview";
 import { PublicBookingView } from "@/app/[locale]/(public)/book/[token]/public-booking-view";
+import { NavigationGuardController } from "@/core/stores/navigation-guard.controller";
 import { DEFAULT_WORKING_HOURS } from "@/ee/calendar/working-hours";
 
 import { READY_SETUP, bookingForm } from "./booking-fixtures";
@@ -196,9 +210,12 @@ describe("PublicBookingView on the live page", () => {
     return { startsAt, endsAt: new Date(Date.parse(startsAt) + 30 * 60_000).toISOString() };
   };
   const settle = () => act(() => new Promise<void>((resolve) => setTimeout(resolve, 0)));
+  let navigationGuard: NavigationGuardController;
 
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-11-10T09:00:00.000Z") });
+    navigationGuard = new NavigationGuardController();
+    harness.rootStore = { navigationGuard };
   });
 
   afterEach(() => {
@@ -310,6 +327,30 @@ describe("PublicBookingView on the live page", () => {
     expect(container.querySelector("[data-booking-calendar]")?.getAttribute("aria-busy")).toBe("false");
   });
 
+  it.each([
+    ["2027-01-01T05:00:00.000Z", "Pacific/Honolulu", "2027-02-01T05:00:00.000Z", [2026, 12], [2027, 1]],
+    ["2026-12-31T12:00:00.000Z", "Pacific/Auckland", "2027-01-31T12:00:00.000Z", [2027, 1], [2027, 2]],
+  ])("runs at %s from the first to the last month it is in %s", async (now, timeZone, horizonEndsAt, first, last) => {
+    vi.setSystemTime(new Date(now));
+    await act(async () => {
+      root.render(
+        createElement(PublicBookingView, {
+          page: { ...LIVE_PAGE, horizonEndsAt },
+          token: "tok_abcdefghijklmnop",
+          preview: { slots: [slotIn(1 / 24)], timeZone },
+        }),
+      );
+      await Promise.resolve();
+    });
+
+    const { startMonth, endMonth } = container.querySelector<HTMLElement>("[data-day-picker]")?.dataset ?? {};
+    const months = [startMonth, endMonth].map((iso) => {
+      const month = new Date(iso ?? "");
+      return [month.getFullYear(), month.getMonth() + 1];
+    });
+    expect(months).toEqual([first, last]);
+  });
+
   it("keeps looking in later ranges when the first weeks have no free time", async () => {
     const second = new Date(Date.now() + 31 * DAY_MS).toISOString();
     harness.readSlots
@@ -397,6 +438,74 @@ describe("PublicBookingView on the live page", () => {
 
     expect(container.querySelector("[data-booking-confirmed]")).not.toBeNull();
     expect(container.querySelector("[data-booking-manage-link]")).toBeNull();
+  });
+
+  it("holds a refresh of the page from the chosen time to the confirmation", async () => {
+    const refreshed = () => {
+      const refresh = vi.fn();
+      act(() => navigationGuard.requestRouteRefreshWhenSafe(refresh));
+      return refresh.mock.calls.length > 0;
+    };
+    harness.readSlots.mockResolvedValue({ status: "available", timeZone: "UTC", slots: [slotIn(2)], nextFrom: null });
+    harness.submit.mockResolvedValue({
+      status: "booked",
+      startsAt: slotIn(2).startsAt,
+      endsAt: slotIn(2).endsAt,
+      conferenceUrl: null,
+      title: "Intro call",
+      hostName: "Test User",
+      manageUrl: null,
+      successMessage: null,
+    });
+    await renderLive();
+    expect(refreshed()).toBe(true);
+
+    act(() => slotButtons()[0].click());
+    expect(refreshed()).toBe(false);
+
+    enter(VISITOR);
+    act(() => container.querySelector<HTMLButtonElement>("[data-booking-back]")?.click());
+    expect(refreshed()).toBe(false);
+
+    act(() => slotButtons()[0].click());
+    await book();
+    expect(container.querySelector("[data-booking-confirmed]")).not.toBeNull();
+    expect(refreshed()).toBe(false);
+  });
+
+  describe("an amount a visitor types", () => {
+    const budget: PublicBookingPage["questions"][number] = {
+      fieldId: "budget",
+      label: "Budget",
+      helpText: null,
+      required: true,
+      valueType: "currency",
+      multiple: false,
+      options: [],
+      currency: "EUR",
+    };
+
+    afterEach(() => {
+      harness.locale = "en";
+    });
+
+    it.each([
+      { locale: "de", typed: "12.500", sent: "12500" },
+      { locale: "de", typed: "12.500,50", sent: "12500.50" },
+      { locale: "en", typed: "12,500.50", sent: "12500.50" },
+      { locale: "en", typed: "a few", sent: "a few" },
+    ])("reads $typed on the $locale page as $sent", async ({ locale, typed, sent }) => {
+      harness.locale = locale;
+      harness.readSlots.mockResolvedValue({ status: "available", timeZone: "UTC", slots: [slotIn(2)], nextFrom: null });
+      harness.submit.mockResolvedValue({ status: "unavailable" });
+      await renderLive({ ...LIVE_PAGE, questions: [budget] });
+      act(() => slotButtons()[0].click());
+      enter({ ...VISITOR, "public-form-field-budget": typed });
+      await book();
+
+      expect(harness.submit).toHaveBeenCalledOnce();
+      expect(harness.submit.mock.calls[0][0].answers).toEqual({ budget: sent });
+    });
   });
 
   describe("what a visitor has to enter", () => {

@@ -56,6 +56,9 @@ async function dragBy(page: Page, handle: Locator, dx: number, dy: number) {
   await page.mouse.down();
   await page.mouse.move(x + Math.sign(dx) * 6, y + Math.sign(dy) * 6, { steps: 3 });
   await page.mouse.move(x + dx, y + dy, { steps: 12 });
+  await page.evaluate(
+    () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
+  );
   await page.mouse.up();
 }
 
@@ -332,6 +335,9 @@ test("an all-day event moves by whole days and opens with its days but no time",
   const calendar = new ConnectedCalendar(database);
   const unipileEventId = eventId();
   const day = today();
+  // The month ends with the week of its last day, so on a Sunday the next day can be missing: take the day before.
+  const sunday = new Date(`${day}T00:00:00.000Z`).getUTCDay() === 0;
+  const moved = shiftDate(day, sunday ? -1 : 1);
   try {
     await calendar.connect();
     const id = await calendar.seed(unipileEventId, {
@@ -343,9 +349,9 @@ test("an all-day event moves by whole days and opens with its days but no time",
     await openPlanner(page, "Month");
     const entry = page.locator(`[data-calendar-entry="event:${id}"]`).first();
     await expect(entry).toBeVisible();
-    const target = await page.locator(`[data-calendar-day="${shiftDate(day, 1)}"]`).first().boundingBox();
+    const target = await page.locator(`[data-calendar-day="${moved}"]`).first().boundingBox();
     const box = await entry.boundingBox();
-    if (!target || !box) throw new Error("The entry and the next day must be visible");
+    if (!target || !box) throw new Error("The entry and the day it moves to must be visible");
     await dragBy(page, entry, target.x + target.width / 2 - (box.x + box.width / 2), target.y + 30 - (box.y + 12));
     await expect
       .poll(() => writesFor(calendar.accountId).at(-1))
@@ -353,13 +359,11 @@ test("an all-day event moves by whole days and opens with its days but no time",
         eventId: unipileEventId,
         body: {
           notify: "none",
-          start: { type: "date", date: shiftDate(day, 1) },
-          end: { type: "date", date: shiftDate(day, 2) },
+          start: { type: "date", date: moved },
+          end: { type: "date", date: shiftDate(moved, 1) },
         },
       });
-    await expect
-      .poll(async () => (await calendar.row(id)).startsAt.toISOString())
-      .toBe(`${shiftDate(day, 1)}T00:00:00.000Z`);
+    await expect.poll(async () => (await calendar.row(id)).startsAt.toISOString()).toBe(`${moved}T00:00:00.000Z`);
     await page.screenshot({ path: testInfo.outputPath("1-all-day-moved.png") });
 
     const editor = page.getByRole("dialog", { name: "Edit meeting" });
@@ -467,13 +471,8 @@ test("an occurrence of a repeating meeting changes alone or with the whole serie
       .poll(async () => (await calendar.row(secondId)).startsAt.toISOString())
       .toBe(`${shiftDate(day, 7)}T08:00:00.000Z`);
 
-    const monthly = page.locator(`[data-planner-schedule-entry^="event:${seriesId}:"]`).first();
+    await page.locator(`[data-planner-schedule-entry^="event:${seriesId}:"]`).first().click();
     const detail = page.getByRole("dialog", { name: "Monthly board sync" });
-    // For a moment after a drag the calendar takes a click as the end of that drag.
-    await expect(async () => {
-      if (!(await detail.isVisible())) await monthly.click({ timeout: 1000 });
-      await expect(detail).toBeVisible({ timeout: 1000 });
-    }).toPass();
     await expect(detail.getByText("synced as a series without its single occurrences", { exact: false })).toBeVisible();
     await settled(page);
     await page.screenshot({ path: testInfo.outputPath("3-series-read-only.png") });

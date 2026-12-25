@@ -197,6 +197,7 @@ export interface RecordRepo {
   ): Promise<NonNullable<NonNullable<ConfigurationPreview["deletion"]>["removed"]>>;
   deleteDefinitions(deletion: RecordDefinitionDeletion): Promise<void>;
   countReadableRecordsByType(access: RecordAccessMap): Promise<Array<{ typeId: string; count: number }>>;
+  hasReadableRecord(typeId: string, scope: RecordReadScope, exceptIds?: string[]): Promise<boolean>;
   validRecordRolesCompanyWide(roleIds: string[]): Promise<boolean>;
   validateRelationshipCardinality(model: RecordModel): Promise<string[]>;
   saveModel(model: RecordModel, actorId: string, change?: RecordRevisionChange): Promise<void>;

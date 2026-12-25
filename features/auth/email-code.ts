@@ -12,6 +12,8 @@ export const EMAIL_CODE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
 
 export const EMAIL_CODE_PATTERN = /^\d{6}$/;
 
+export const CONFIRMATION_CODE_LOG_COMMAND = 'docker compose logs app | grep "Confirmation code"';
+
 export const RETIRED_VERIFICATION_LINK_PARAM = "link";
 
 export const RETIRED_VERIFICATION_LINK_VALUE = "retired";

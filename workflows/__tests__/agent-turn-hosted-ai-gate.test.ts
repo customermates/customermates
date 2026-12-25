@@ -377,9 +377,13 @@ vi.mock("@/ee/agent-chat/classifier/metered", () => ({
   }),
 }));
 vi.mock("@/ee/agent-chat/system-prompt", () => ({
-  agentSystemPromptParts: ({ loadedToolsets = [] }: { loadedToolsets?: string[] }) => ({
+  agentSystemPromptParts: ({ loadedToolsets = [], timeZone }: { loadedToolsets?: string[]; timeZone?: string }) => ({
     stable: "system",
-    volatile: loadedToolsets.length > 0 ? `volatile loaded=${loadedToolsets.join(",")}` : "volatile",
+    volatile: [
+      "volatile",
+      ...(loadedToolsets.length > 0 ? [`loaded=${loadedToolsets.join(",")}`] : []),
+      ...(timeZone ? [`timeZone=${timeZone}`] : []),
+    ].join(" "),
   }),
   routineTriggerEventOf: () => null,
 }));
@@ -599,6 +603,18 @@ describe("agent-turn hosted-AI provider gates", () => {
       expect(state.providerContexts[0]?.system).toEqual({ stable: "system", volatile: "volatile" });
     },
   );
+
+  it("writes the system prompt for the time zone the turn was sent from", async () => {
+    state.runTools = ({ messages }) =>
+      Promise.resolve({ finishReason: "stop", messages, steps: [streamedStep("Done.", "stop")] });
+
+    await runAgentTurn({ ...payload, timeZone: "Pacific/Auckland" });
+
+    expect(state.providerContexts[0]?.system).toEqual({
+      stable: "system",
+      volatile: "volatile timeZone=Pacific/Auckland",
+    });
+  });
 
   it("caches the core tools for an hour and the stable system block, and sends the per-user block after them", async () => {
     state.definitions.push(

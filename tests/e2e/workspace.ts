@@ -42,6 +42,7 @@ async function insertWorkspace(
   database: Client,
   workspace: { companyId: string; name: string; authUserId: string; userId: string },
   insertMember: (roleId: string) => Promise<unknown>,
+  starterLists = true,
 ) {
   const { companyId, userId } = workspace;
   const roleId = randomUUID();
@@ -58,6 +59,7 @@ async function insertWorkspace(
     'INSERT INTO "Subscription" (id,"companyId",status,"updatedAt") VALUES ($1,$2,\'active\',NOW())',
     [randomUUID(), companyId],
   );
+  if (!starterLists) return;
   const model = await insertStarterModel(database, companyId, userId);
   const organizationId = randomUUID();
   const organizationTypeId = presetId(companyId, "organization");
@@ -84,17 +86,21 @@ async function inTransaction<T>(database: Client, work: () => Promise<T>) {
   }
 }
 
-export async function createBrowserWorkspace(database: Client, name = "Browser workspace") {
+export async function createBrowserWorkspace(database: Client, name = "Browser workspace", starterLists = true) {
   const companyId = randomUUID();
   const userId = randomUUID();
   const authUserId = randomUUID();
   const email = `browser-${userId}@example.test`;
   return inTransaction(database, async () => {
-    await insertWorkspace(database, { companyId, name, authUserId, userId }, (roleId) =>
-      database.query(
-        'INSERT INTO "User" (id,"companyId","roleId",email,"firstName","lastName",status,"agreeToTerms","onboardingWizardCompletedAt","displayLanguage","formattingLocale","agentCreditActivatedAt","updatedAt") VALUES ($1,$2,$3,$4,\'Browser\',\'Administrator\',\'active\',true,NOW(),\'en\',\'en\',NOW(),NOW())',
-        [userId, companyId, roleId, email],
-      ),
+    await insertWorkspace(
+      database,
+      { companyId, name, authUserId, userId },
+      (roleId) =>
+        database.query(
+          'INSERT INTO "User" (id,"companyId","roleId",email,"firstName","lastName",status,"agreeToTerms","onboardingWizardCompletedAt","displayLanguage","formattingLocale","agentCreditActivatedAt","updatedAt") VALUES ($1,$2,$3,$4,\'Browser\',\'Administrator\',\'active\',true,NOW(),\'en\',\'en\',NOW(),NOW())',
+          [userId, companyId, roleId, email],
+        ),
+      starterLists,
     );
     await database.query(
       'INSERT INTO "AuthUser" (id,"companyId",email,name,"emailVerified","updatedAt") VALUES ($1,$2,$3,\'Browser Administrator\',true,NOW())',

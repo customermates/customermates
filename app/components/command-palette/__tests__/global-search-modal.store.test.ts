@@ -12,6 +12,10 @@ vi.mock("@/app/components/global-search/actions", () => ({
   commandSearchAction: vi.fn(),
   resolveCommandAction: vi.fn(),
 }));
+vi.mock(import("@/core/utils/time-zone"), async (importOriginal) => ({
+  ...(await importOriginal()),
+  browserTimeZone: () => "Pacific/Auckland",
+}));
 vi.mock("@/core/errors/workspace-changed-notice", async () => {
   const { isWorkspaceChangedError, isWorkspaceChangedFailure } = await import("@/core/errors/workspace-changed");
   return {
@@ -306,7 +310,11 @@ describe("command palette state", () => {
       status: "resolved",
       resolution: { kind: "command", key: "cmd:page.dashboard" },
     });
-    expect(resolveCommandAction).toHaveBeenLastCalledWith({ query: "open my overview", locale: "en" });
+    expect(resolveCommandAction).toHaveBeenLastCalledWith({
+      query: "open my overview",
+      locale: "en",
+      timeZone: "Pacific/Auckland",
+    });
 
     const changed = deferred<Awaited<ReturnType<typeof resolveCommandAction>>>();
     vi.mocked(resolveCommandAction).mockReturnValueOnce(changed.promise);

@@ -9,6 +9,7 @@ import { XIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { AppChip } from "@/components/chip/app-chip";
+import { isShortcutPress } from "@/components/keyboard/shortcut-registry";
 import { FOCUS_EDGE_CLASS, FOCUS_FRAME_CLASS } from "@/components/ui/focus-line";
 import { FormLabel } from "./form-label";
 import { cn } from "@/core/utils/cn";
@@ -239,6 +240,9 @@ export const FormInputChips = observer(
               onBlur={commitInput}
               onChange={(e) => handleInputChange(e.target.value)}
               onKeyDown={onKeyDown}
+              onKeyDownCapture={(event) => {
+                if (isShortcutPress(event.nativeEvent, "save")) commitInput();
+              }}
             />
           )}
         </div>

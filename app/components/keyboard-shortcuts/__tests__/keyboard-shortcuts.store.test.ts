@@ -10,8 +10,8 @@ vi.mock("@/core/utils/toast-zod-error-tree", () => ({ toastZodErrorTree: toastEr
 
 import { KeyboardShortcutsStore } from "../keyboard-shortcuts.store";
 
-function createStore() {
-  return new KeyboardShortcutsStore({ registerModalStore: () => undefined } as unknown as RootStore);
+function createStore(appMode = "cloud") {
+  return new KeyboardShortcutsStore({ appMode, registerModalStore: () => undefined } as unknown as RootStore);
 }
 
 beforeEach(() => {
@@ -47,6 +47,13 @@ describe("keyboard shortcuts store", () => {
     await store.setSingleKeyShortcuts(false);
     expect(upsert).toHaveBeenCalledWith({ p13nId: "keyboard", settings: { singleKeyShortcuts: false } });
     expect(store.singleKeyShortcutsEnabled).toBe(false);
+  });
+
+  it("changes the preference in the shared demo without asking the server, which would refuse", async () => {
+    const store = createStore("demo");
+    await store.setSingleKeyShortcuts(false);
+    expect(store.singleKeyShortcutsEnabled).toBe(false);
+    expect(upsert).not.toHaveBeenCalled();
   });
 
   it("rolls back when the save is refused or throws", async () => {

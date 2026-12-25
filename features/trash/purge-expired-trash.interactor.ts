@@ -8,7 +8,7 @@ const TRASH_PURGE_COMPANY_PAGE = 200;
 @SystemInteractor
 export class PurgeExpiredTrashInteractor {
   constructor(
-    private repo: ExpiredTrashRepo,
+    private repo: Pick<ExpiredTrashRepo, "findExpiredTrashCompaniesUnscoped">,
     private background: Pick<BackgroundTaskService, "dispatch">,
   ) {}
 

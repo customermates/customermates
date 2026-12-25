@@ -148,6 +148,20 @@ describe("AgentStarterActions", () => {
     expect(container.querySelector("[data-agent-focus-return]")).toBeNull();
   });
 
+  it.each([
+    { ownRecords: false, second: "AgentChat.suggestions.pages.default.empty.default-import.label" },
+    { ownRecords: true, second: "AgentChat.suggestions.pages.default.data.default-needs-attention.label" },
+  ])("asks about own records only once there are some: $ownRecords", ({ ownRecords, second }) => {
+    const store = harness.root as { agentChatStore: object };
+    store.agentChatStore = { ...store.agentChatStore, counts: { records: true, ownRecords } };
+
+    act(() => {
+      reactRoot.render(createElement(AgentStarterActions, { pageId: "default" }));
+    });
+
+    expect(container.querySelectorAll("button")[1]?.textContent).toBe(second);
+  });
+
   it("offers permission-safe Wiki guidance when the user cannot create pages", () => {
     harness.root = {
       agentChatStore: {

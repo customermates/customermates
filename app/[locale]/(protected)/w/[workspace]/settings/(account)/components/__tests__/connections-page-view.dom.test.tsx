@@ -14,7 +14,7 @@ const harness = vi.hoisted(() => ({
   searchParams: new URLSearchParams(),
   openAccount: vi.fn(),
   addKey: vi.fn(),
-  selectProvider: vi.fn(),
+  connectApp: vi.fn(),
   showConfirmation: vi.fn(),
 }));
 
@@ -118,11 +118,7 @@ function rootStore() {
     connectedAccountModalStore: { openWith: harness.openAccount },
     userStore: { can: () => true },
     apiKeysStore: { canManage: true, items: [KEY], dataRequest: { status: "ready" }, setItems: vi.fn() },
-    apiKeyModalStore: {
-      add: harness.addKey,
-      view: vi.fn(),
-      aiConnectionStore: { selectProvider: harness.selectProvider },
-    },
+    apiKeyModalStore: { add: harness.addKey, connectApp: harness.connectApp, view: vi.fn() },
     connectedAppsStore: { items: [APP], setItems: vi.fn(), disconnect: vi.fn() },
     workspacesStore: { current: { name: "Acme" } },
   };
@@ -247,8 +243,10 @@ describe("ConnectionsPageView", () => {
     expect(container.querySelector("#connections-ai-apps-connect")?.textContent).toContain("Connections.apps.connect");
 
     await click(container.querySelector<HTMLElement>('[data-connect-ai-app="gemini"]'));
-    expect(harness.addKey).toHaveBeenCalledTimes(1);
-    expect(harness.selectProvider).toHaveBeenCalledWith("gemini");
+    expect(harness.connectApp).toHaveBeenLastCalledWith("gemini");
+    await click(container.querySelector<HTMLElement>("#connections-ai-apps-connect"));
+    expect(harness.connectApp).toHaveBeenLastCalledWith();
+    expect(harness.addKey).not.toHaveBeenCalled();
   });
 
   it("warns that disconnecting an account-wide app ends its access to the whole account", async () => {

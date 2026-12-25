@@ -1,4 +1,5 @@
 import { SIGNIN_PATH, SIGNUP_FROM_QUERY_PARAM, SIGNUP_PATH } from "@/core/acquisition/signup-link";
+import { CONNECT_AGENT_PATH } from "@/core/agent-start/connect-agent-path";
 import { PUBLIC_DEMO_ORIGIN } from "@/core/config/brand";
 
 import { CAMPAIGN_QUERY_PARAMS, isCampaignValue } from "./campaign-query-params";
@@ -73,6 +74,16 @@ export function isSameSiteSignupLink(href: string, pageUrl: string): boolean {
     const page = new URL(pageUrl);
     const target = new URL(href, page);
     return target.origin === page.origin && isSignupPath(target.pathname);
+  } catch {
+    return false;
+  }
+}
+
+export function isSameSiteAgentLink(href: string, pageUrl: string): boolean {
+  try {
+    const page = new URL(pageUrl);
+    const target = new URL(href, page);
+    return target.origin === page.origin && target.pathname.replace(LOCALE_PREFIX, "") === CONNECT_AGENT_PATH;
   } catch {
     return false;
   }

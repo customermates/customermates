@@ -9,11 +9,14 @@ import { createCrmPreset, presetId } from "@/features/records/crm-preset";
 
 const mocks = vi.hoisted(() => ({
   mutateRecordAction: vi.fn(),
+  getRecordAction: vi.fn(),
   getRecordPresentationAction: vi.fn(),
   invalidate: vi.fn(),
+  toastZodErrorTree: vi.fn(),
 }));
 vi.mock("../../../actions", () => mocks);
 vi.mock("@/app/actions", () => ({}));
+vi.mock("@/core/utils/toast-zod-error-tree", () => ({ toastZodErrorTree: mocks.toastZodErrorTree }));
 
 import { RecordsStore } from "../records.store";
 
@@ -145,6 +148,288 @@ describe("inline record assignments", () => {
       invalid: ["Choose an active workspace member."],
     });
     expect(mocks.invalidate).not.toHaveBeenCalled();
+  });
+});
+
+describe("several saves in the same row", () => {
+  function savedRow(state: RecordsStore) {
+    const grouping = state.groupingResult;
+    const row = { version: item.version, sent: [] as unknown[], answers: [] as (() => void)[] };
+    mocks.getRecordPresentationAction.mockImplementation(() =>
+      Promise.resolve({
+        ok: true,
+        data: { ...presentation, result: { items: [{ ...item, version: row.version }], grouping } },
+      }),
+    );
+    mocks.mutateRecordAction.mockImplementation(({ mutation }: { mutation: { expectedVersion: number } }) => {
+      row.sent.push(mutation);
+      return new Promise((resolve) => {
+        row.answers.push(() => {
+          if (mutation.expectedVersion !== row.version) {
+            resolve({ ok: false, error: { errors: ["This record changed."] }, failure: { kind: "conflict" } });
+            return;
+          }
+          row.version += 1;
+          resolve({ ok: true, data: { status: "completed", refs: [item.ref], schemaRevision: 1 } });
+        });
+      });
+    });
+    state.setItems({ items: [item], grouping });
+    return row;
+  }
+  const answer = async (row: ReturnType<typeof savedRow>, position: number) => {
+    await vi.waitFor(() => expect(row.answers).toHaveLength(position + 1));
+    row.answers[position]();
+  };
+  const stage = (key: string) => ({ kind: "select" as const, value: id(`deal.stage.${key}`) });
+
+  it("sends each choice after the one before, with the version that one left behind", async () => {
+    const state = store();
+    const row = savedRow(state);
+    const members = [randomUUID()];
+    const saves = [
+      state.updateRecordField(item, id("deal.stage"), stage("qualified")),
+      state.updateRecordAssignees(item, members),
+      state.updateRecordField(item, id("deal.name"), { kind: "text", value: "Renewal" }),
+    ];
+
+    await answer(row, 0);
+    await answer(row, 1);
+    await answer(row, 2);
+
+    expect(await Promise.all(saves)).toEqual([{ saved: true }, { saved: true }, { saved: true }]);
+    expect(row.sent).toEqual([
+      expect.objectContaining({
+        expectedVersion: 3,
+        fields: [{ fieldId: id("deal.stage"), value: stage("qualified") }],
+      }),
+      expect.objectContaining({ expectedVersion: 4, fields: [], assignedUserIds: members }),
+      expect.objectContaining({
+        expectedVersion: 5,
+        fields: [{ fieldId: id("deal.name"), value: { kind: "text", value: "Renewal" } }],
+      }),
+    ]);
+  });
+
+  it("saves a choice made on a card that is still being moved", async () => {
+    const state = store();
+    const row = savedRow(state);
+    const moving = state.moveItemBetweenGroups(params);
+    const saving = state.updateRecordAssignees(item, []);
+
+    await answer(row, 0);
+    await moving;
+    await answer(row, 1);
+
+    expect(await saving).toEqual({ saved: true });
+    expect(row.sent).toEqual([
+      expect.objectContaining({ expectedVersion: 3 }),
+      expect.objectContaining({ expectedVersion: 4, assignedUserIds: [] }),
+    ]);
+  });
+
+  it("saves the next choice when the one before is refused or gets no answer", async () => {
+    const state = store();
+    savedRow(state);
+    mocks.mutateRecordAction
+      .mockResolvedValueOnce({ ok: false, failure: { kind: "validation", issues: [{ message: "Not allowed." }] } })
+      .mockRejectedValueOnce(new Error("Connection lost"))
+      .mockResolvedValueOnce({ ok: true, data: { status: "completed", refs: [item.ref], schemaRevision: 1 } });
+    const outcomes = await Promise.allSettled([
+      state.updateRecordField(item, id("deal.stage"), stage("won")),
+      state.updateRecordField(item, id("deal.stage"), stage("lost")),
+      state.updateRecordField(item, id("deal.stage"), stage("qualified")),
+    ]);
+
+    expect(outcomes).toEqual([
+      { status: "fulfilled", value: { saved: false, invalid: ["Not allowed."] } },
+      { status: "rejected", reason: new Error("Connection lost") },
+      { status: "fulfilled", value: { saved: true } },
+    ]);
+  });
+});
+
+describe("two changes of the same record", () => {
+  const change = (state: RecordsStore, field: string, value: string) =>
+    state.updateRecordField(item, id(field), { kind: "text", value });
+  const listed = (...items: RecordRow[]) => Promise.resolve({ ok: true, data: { ...presentation, result: { items } } });
+
+  function server() {
+    const state = store();
+    const stored = { ...item };
+    const first = Promise.withResolvers<undefined>();
+    state.items = [item];
+    mocks.getRecordAction.mockImplementation(() => Promise.resolve({ ok: true, data: { ...stored } }));
+    mocks.getRecordPresentationAction.mockImplementation(() => listed({ ...stored }));
+    mocks.mutateRecordAction.mockImplementation(async ({ mutation }) => {
+      if (mocks.mutateRecordAction.mock.calls.length === 1) await first.promise;
+      if (mutation.expectedVersion !== stored.version)
+        return { ok: false, error: { errors: ["Changed meanwhile"] }, failure: { kind: "conflict", issues: [] } };
+      stored.version += 1;
+      return { ok: true, data: { status: "completed", refs: [item.ref], schemaRevision: 1 } };
+    });
+    return { state, stored, first };
+  }
+
+  it("saves the second one after the first, on the version the first one has produced", async () => {
+    const { state, first } = server();
+    const changes = [change(state, "deal.name", "New roof"), change(state, "deal.notes", "Ask for photos")];
+    expect(mocks.mutateRecordAction).toHaveBeenCalledOnce();
+
+    first.resolve(undefined);
+
+    expect(await Promise.all(changes)).toEqual([{ saved: true }, { saved: true }]);
+    expect(state.items[0].version).toBe(5);
+    expect(mocks.getRecordAction).not.toHaveBeenCalled();
+  });
+
+  it("asks for the record itself when the list has not been read again", async () => {
+    const { state, first } = server();
+    mocks.invalidate.mockResolvedValue(undefined);
+    const changes = [change(state, "deal.name", "New roof"), change(state, "deal.notes", "Ask for photos")];
+
+    first.resolve(undefined);
+
+    expect(await Promise.all(changes)).toEqual([{ saved: true }, { saved: true }]);
+    expect(state.items.map(({ version }) => version)).toEqual([5]);
+  });
+
+  it("goes on with a selected row on the version its own change has produced, before the list is read again", async () => {
+    const { state, first } = server();
+    const reading = Promise.withResolvers<undefined>();
+    mocks.invalidate.mockImplementation(() => reading.promise);
+    state.toggleItemSelection(item.id);
+
+    first.resolve(undefined);
+    const changing = change(state, "deal.name", "New roof");
+    await vi.waitFor(() => expect(mocks.invalidate).toHaveBeenCalledOnce());
+
+    expect(state.items[0].version).toBe(3);
+    expect(state.selectionTargets).toEqual([{ ref: item.ref, expectedVersion: 4 }]);
+    reading.resolve(undefined);
+    expect(await changing).toEqual({ saved: true });
+    expect(state.selectionTargets).toEqual([{ ref: item.ref, expectedVersion: 4 }]);
+  });
+
+  it("keeps a newer row of the list when the record itself answers late", async () => {
+    const { state, stored, first } = server();
+    const read = Promise.withResolvers<undefined>();
+    mocks.invalidate.mockResolvedValue(undefined);
+    mocks.getRecordAction.mockImplementation(async () => {
+      const data = { ...stored };
+      await read.promise;
+      return { ok: true, data };
+    });
+    first.resolve(undefined);
+    const changing = change(state, "deal.name", "New roof");
+    await vi.waitFor(() => expect(mocks.getRecordAction).toHaveBeenCalledOnce());
+
+    stored.version += 1;
+    await state.refresh();
+    read.resolve(undefined);
+
+    expect(await changing).toEqual({ saved: true });
+    expect(state.items.map(({ version }) => version)).toEqual([5]);
+  });
+
+  it("saves the second one when the first one has taken the record out of the list", async () => {
+    const { state, first } = server();
+    mocks.getRecordPresentationAction.mockImplementation(() => listed());
+    const changes = [change(state, "deal.name", "New roof"), change(state, "deal.notes", "Ask for photos")];
+
+    first.resolve(undefined);
+
+    expect(await Promise.all(changes)).toEqual([{ saved: true }, { saved: true }]);
+    expect(state.items).toEqual([]);
+  });
+
+  it("says it when somebody else has changed the record in between", async () => {
+    const { state, stored, first } = server();
+    mocks.getRecordPresentationAction.mockImplementationOnce(() => {
+      const read = listed({ ...stored });
+      stored.version += 1;
+      return read;
+    });
+    const changes = [change(state, "deal.name", "New roof"), change(state, "deal.notes", "Ask for photos")];
+
+    first.resolve(undefined);
+
+    expect(await Promise.all(changes)).toEqual([{ saved: true }, { saved: false }]);
+    expect(mocks.toastZodErrorTree).toHaveBeenCalledExactlyOnceWith({ errors: ["Changed meanwhile"] });
+  });
+
+  it.each([
+    ["the list", () => undefined],
+    ["the record itself", () => mocks.invalidate.mockResolvedValue(undefined)],
+  ])("says it as well when %s has already brought the change of somebody else", async (_title, readWith) => {
+    const { state, stored, first } = server();
+    readWith();
+    const saving = change(state, "deal.name", "New roof");
+    const waiting = change(state, "deal.name", "New roof and gutter");
+    const read = (answer: () => unknown) => {
+      stored.version = 5;
+      return answer();
+    };
+    mocks.getRecordPresentationAction.mockImplementationOnce(() => read(() => listed({ ...stored })));
+    mocks.getRecordAction.mockImplementationOnce(() =>
+      Promise.resolve(read(() => ({ ok: true, data: { ...stored } }))),
+    );
+
+    first.resolve(undefined);
+
+    expect(await Promise.all([saving, waiting])).toEqual([{ saved: true }, { saved: false }]);
+    expect(stored.version).toBe(5);
+    expect(mocks.toastZodErrorTree).toHaveBeenCalledExactlyOnceWith({ errors: ["Changed meanwhile"] });
+  });
+
+  describe("when the window for its members has been open for a while", () => {
+    const assign = (state: RecordsStore) => state.updateRecordAssignees(item, [randomUUID()]);
+    const somebodyElse = async (state: RecordsStore, stored: RecordRow) => {
+      stored.version += 1;
+      await state.refresh();
+    };
+
+    it("says it when somebody else has changed the record, although the list shows that change", async () => {
+      const { state, stored, first } = server();
+      first.resolve(undefined);
+      await somebodyElse(state, stored);
+      expect(state.items[0].version).toBe(4);
+
+      expect(await assign(state)).toEqual({ saved: false });
+      expect(stored.version).toBe(4);
+      expect(mocks.toastZodErrorTree).toHaveBeenCalledExactlyOnceWith({ errors: ["Changed meanwhile"] });
+    });
+
+    it("saves the members after our own changes of the record", async () => {
+      const { state, first } = server();
+      first.resolve(undefined);
+      await change(state, "deal.name", "New roof");
+      await change(state, "deal.notes", "Ask for photos");
+
+      expect(await assign(state)).toEqual({ saved: true });
+    });
+
+    it("says it when somebody else has changed the record after our own change", async () => {
+      const { state, stored, first } = server();
+      first.resolve(undefined);
+      await change(state, "deal.name", "New roof");
+      await somebodyElse(state, stored);
+      await change(state, "deal.notes", "Ask for photos");
+
+      expect(await assign(state)).toEqual({ saved: false });
+      expect(mocks.toastZodErrorTree).toHaveBeenCalledExactlyOnceWith({ errors: ["Changed meanwhile"] });
+    });
+  });
+
+  it("does not move a card while a change of its record is being saved", async () => {
+    const { state, first } = server();
+    const changing = change(state, "deal.name", "New roof");
+
+    await state.moveItemBetweenGroups(params);
+    first.resolve(undefined);
+
+    expect(await changing).toEqual({ saved: true });
+    expect(mocks.mutateRecordAction).toHaveBeenCalledOnce();
   });
 });
 

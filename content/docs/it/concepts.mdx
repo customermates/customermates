@@ -21,21 +21,25 @@ I nomi seguono la tua attività, quindi la lista delle trattative può chiamarsi
 
 ## Come si calcola il valore totale di una trattativa? [#how-is-a-deals-total-value-calculated]
 
-Quando vendi prodotti o servizi, la configurazione dello spazio di lavoro con IA dà alla lista delle trattative **Voci**, una sottolista: ogni voce appartiene a una trattativa, si modifica al suo interno, ne condivide l’accesso e viene eliminata con essa. Ogni voce ha un articolo, una quantità, un prezzo unitario e un importo. **Importo della voce = quantità × prezzo unitario**. Il valore della trattativa è la somma degli importi delle voci; senza voci è un semplice importo. Lo stesso articolo può comparire su più voci. Il prezzo unitario è sempre il prezzo attuale dell’articolo e non si può sovrascrivere: quando il prezzo dell’articolo cambia, cambiano anche tutte le voci con quell’articolo, anche nelle trattative vinte, vedi [Prima di aumentare un prezzo](#keep-the-prices-of-won-deals). Negli spazi di lavoro creati prima della configurazione con IA le voci possono avere un campo **Prezzo**: **Prezzo attuale** segue l’articolo, **Prezzo salvato** mantiene il prezzo acquisito al momento della scelta. Ogni campo Importo ha la propria valuta, e importi in valute diverse non vengono mai sommati in silenzio.
+Quando vendi prodotti o servizi, la configurazione dello spazio di lavoro con IA dà alla lista delle trattative **Voci**, una sottolista: ogni voce appartiene a una trattativa, si modifica al suo interno, ne condivide l’accesso e viene eliminata con essa. Ogni voce ha un articolo, una quantità, un prezzo unitario e un importo. **Importo della voce = quantità × prezzo unitario**. Il valore della trattativa è la somma degli importi delle voci; senza voci è un semplice importo. Lo stesso articolo può comparire su più voci. Il prezzo unitario viene dall’articolo; [Prima di aumentare un prezzo](#keep-the-prices-of-won-deals) spiega quando cambia. Ogni campo Importo ha la propria valuta, e importi in valute diverse non vengono mai sommati in silenzio.
 
 Il totale è un calcolo configurato, quindi chi gestisce lo schema può modificarlo o trasformarlo in un valore manuale dopo aver visto l’anteprima dei record e dei widget interessati. Un input mancante, un valore che non si può vedere, lo zero e un errore di calcolo sono stati diversi. Vedi [pipeline ponderata](#how-does-a-weighted-pipeline-work).
 
 ## Prima di aumentare un prezzo: mantenere i prezzi delle trattative vinte [#keep-the-prices-of-won-deals]
 
-Quando cambi il prezzo di un articolo, cambiano anche le voci di tutte le trattative con quell’articolo, anche nelle trattative già vinte. Per aumentare un prezzo senza modificare le trattative esistenti, lascia il vecchio articolo com’è e aggiungine un secondo:
+Una voce mantiene il prezzo unitario che ha ricevuto quando hai scelto il suo articolo. Se cambi il prezzo di un articolo, le trattative esistenti restano come sono, e il nuovo prezzo arriva solo alle voci in cui scegli l’articolo in seguito. Se una trattativa aperta deve ricevere il nuovo prezzo, scrivilo nel prezzo unitario della sua voce. Scegliere un altro articolo sostituisce il prezzo unitario, anche quello che hai scritto tu. Puoi eliminare un articolo che non vendi più: le sue voci restano, con il loro prezzo.
 
-1. Nella lista degli articoli aggiungi un record con il nuovo prezzo, per esempio **Consulenza 2027**.
-2. Nelle nuove trattative scegli il nuovo articolo nelle voci. Le voci con il vecchio articolo mantengono il prezzo unitario, e le loro trattative mantengono il valore.
-3. Se una trattativa aperta deve ricevere il nuovo prezzo, apri la sua voce, scegli il nuovo articolo e fai clic su **Salva**.
+**Spazi di lavoro configurati in precedenza.** Se non puoi sovrascrivere il prezzo unitario di una voce, questo segue l’articolo, e un nuovo prezzo cambia anche le voci delle trattative che hai già vinto. Per mantenerne i prezzi, modifica il campo prima di cambiare un prezzo:
 
-In seguito non cambiare il prezzo del vecchio articolo e non eliminarlo: le sue voci prendono ancora il prezzo da lì.
+1. In **Modello dati** apri **Voci**, poi il campo **Prezzo unitario**.
+2. In **Altre opzioni** imposta **Aggiornamento** su **Salvato quando si sceglie un record collegato** e attiva **Consenti di sovrascriverlo**.
+3. Fai clic su **Salva**.
 
-Se preferisci tenere un solo articolo, puoi salvare il prezzo su ogni voce. In **Modello dati** apri **Voci**, poi il campo **Prezzo unitario**; in **Altre opzioni** imposta **Aggiornamento** su **Salvato su richiesta** e attiva **Consenti di sovrascriverlo**. Le voci esistenti mantengono il prezzo che hanno in quel momento. Da allora ogni nuova voce richiede un passaggio in più: aprila, scegli l’articolo, fai clic su **Acquisisci valore** accanto al prezzo unitario e poi su **Salva**. Una voce senza prezzo acquisito o digitato non ha un prezzo unitario e manca nel valore della trattativa.
+Ogni voce mantiene il prezzo che mostra in quel momento; i prezzi precedenti non tornano. Eliminando un articolo, lì possono ancora essere eliminate anche le sue voci. Prima di eliminarne uno, apri in **Voci** la relazione con i tuoi articoli e, in **All'eliminazione**, imposta **Quando il record collegato viene eliminato** su **Rimuovi il collegamento**.
+
+Se preferisci non modificare il campo, lascia il vecchio articolo com’è, aggiungine un secondo con il nuovo prezzo, per esempio **Consulenza 2027**, e scegli quello nelle nuove trattative.
+
+Negli spazi di lavoro creati prima della configurazione con IA le voci possono avere un campo **Prezzo**: **Prezzo attuale** segue l’articolo, **Prezzo salvato** mantiene il prezzo acquisito al momento della scelta.
 
 ## Come collegano i record le relazioni, per esempio un contatto a più organizzazioni? [#how-do-relationships-link-records]
 
@@ -75,7 +79,7 @@ La sezione **Calcolo** disegna il calcolo dall’alto verso il basso con le stes
 
 L’ultima casella mostra il tipo del risultato e un esempio: un record della lista con il valore che questo calcolo gli assegna, e una freccia per mostrarne un altro. Sotto le caselle una frase dice che cosa fa il campo, per esempio «Valore somma Importo di tutte le voci collegate.» Finché manca qualcosa, la frase lo indica, come «Scegli quale valore sommare.», e **Salva** segnala la casella incompleta.
 
-**Altre opzioni** imposta **Aggiornamento**: **Sempre aggiornato**, **Salvato alla creazione del record**, **Salvato quando cambia un campo** (scegli il campo e il valore che lo attiva) oppure **Salvato su richiesta**. Un valore salvato può consentire **Consenti di sovrascriverlo**. Quando sono coinvolti record collegati, **Mostra a chiunque possa vedere il record (Trattativa)** permette di vedere questo valore anche a chi non può aprire i record collegati; per un singolo valore collegato o un totale su un solo record si vede esattamente quel valore, quindi modificare un calcolo di questo tipo richiede l’approvazione di un amministratore.
+**Altre opzioni** imposta **Aggiornamento**: **Sempre aggiornato**, **Salvato alla creazione del record**, **Salvato quando si sceglie un record collegato** (per un calcolo che segue una relazione del record; scegliendone un altro il valore viene salvato di nuovo), **Salvato quando cambia un campo** (scegli il campo e il valore che lo attiva) oppure **Salvato su richiesta** (fai clic su **Acquisisci valore** nel record e poi su **Salva**). Un valore salvato può consentire **Consenti di sovrascriverlo**. Quando sono coinvolti record collegati, **Mostra a chiunque possa vedere il record (Trattativa)** permette di vedere questo valore anche a chi non può aprire i record collegati; per un singolo valore collegato o un totale su un solo record si vede esattamente quel valore, quindi modificare un calcolo di questo tipo richiede l’approvazione di un amministratore.
 
 ## Come vengono arrotondati i valori in denaro calcolati? [#how-are-calculated-money-values-rounded]
 

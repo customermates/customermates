@@ -104,6 +104,17 @@ describe("sign-up link event", () => {
     expect(mocks.track).toHaveBeenCalledWith(SIGNUP_LINK_EVENT, { page: "/de/lp/statt-excel", job: "agent" });
   });
 
+  it("counts the button that leads agents in as a way to the sign-up, and leaves its link as it is", () => {
+    window.history.pushState({}, "", "/de");
+    const anchor = link("/de/connect-agent");
+
+    anchor.click();
+
+    expect(mocks.track).toHaveBeenCalledExactlyOnceWith(SIGNUP_LINK_EVENT, { page: "/de", job: "agent" });
+    expect(new URL(anchor.href).pathname + new URL(anchor.href).search).toBe("/de/connect-agent");
+    expect(mocks.push).not.toHaveBeenCalled();
+  });
+
   it("does not count other links, the context menu or Enter (Enter fires its own click)", () => {
     const signup = link("/de/auth/signup?job=workspace");
     const pricing = link("/de/pricing");

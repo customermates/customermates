@@ -1,10 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
-const { hookNotFound, resumeHookMock, startMock, workflowFn } = vi.hoisted(() => ({
+const { hookNotFound, listRunsMock, resumeHookMock, startMock, workflowFn } = vi.hoisted(() => ({
   hookNotFound: new Error("hook not found"),
+  listRunsMock: vi.fn(),
   resumeHookMock: vi.fn(),
   startMock: vi.fn().mockResolvedValue({ runId: "run_test" }),
-  workflowFn: vi.fn(),
+  workflowFn: Object.assign(vi.fn(), { workflowId: "workflow//some-task" }),
 }));
 
 vi.mock("@/workflows/registry", () => ({
@@ -15,6 +16,7 @@ vi.mock("workflow/api", () => ({
   resumeHook: resumeHookMock,
   start: startMock,
 }));
+vi.mock("workflow/runtime", () => ({ getWorld: () => Promise.resolve({ runs: { list: listRunsMock } }) }));
 vi.mock("workflow/errors", () => ({
   HookNotFoundError: { is: (error: unknown) => error === hookNotFound },
 }));
@@ -85,6 +87,23 @@ describe("BackgroundTaskService.dispatch", () => {
     expect(startMock).toHaveBeenCalledTimes(1);
     expect(startMock).toHaveBeenCalledWith(workflowFn, [{ foo: "bar" }], {
       region: "fra1",
+    });
+  });
+});
+
+describe("BackgroundTaskService.firstStartedAt", () => {
+  it("reads the start of the oldest run of that task, or nothing when it never ran", async () => {
+    const service = new BackgroundTaskService();
+    const createdAt = new Date("2026-12-24T10:00:00.000Z");
+    listRunsMock.mockResolvedValueOnce({ data: [{ createdAt }] }).mockResolvedValueOnce({ data: [] });
+
+    await expect(service.firstStartedAt("some-task" as never)).resolves.toEqual(createdAt);
+    await expect(service.firstStartedAt("some-task" as never)).resolves.toBeNull();
+
+    expect(listRunsMock).toHaveBeenCalledWith({
+      workflowName: "workflow//some-task",
+      pagination: { limit: 1, sortOrder: "asc" },
+      resolveData: "none",
     });
   });
 });

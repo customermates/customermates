@@ -23,6 +23,7 @@ import { ownLanguageNameFor } from "@/i18n/locale-registry";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 
 type Props = {
+  codeInServerLog: boolean;
   userDetails: UserDetails;
   emailVerified: boolean;
 };
@@ -38,7 +39,7 @@ function resolveFormattingLanguageName(): string {
   return ownLanguageNameFor(resolvedLocale.split("-")[0]);
 }
 
-const ProfileSettingsFormContent = observer(({ userDetails, emailVerified }: Props) => {
+const ProfileSettingsFormContent = observer(({ codeInServerLog, userDetails, emailVerified }: Props) => {
   const t = useTranslations();
   const pathname = usePathname();
   const { setTheme, systemTheme } = useTheme();
@@ -49,8 +50,8 @@ const ProfileSettingsFormContent = observer(({ userDetails, emailVerified }: Pro
   useEffect(() => setMounted(true), []);
 
   const topBarActions = useMemo(
-    () => (emailVerified ? null : <VerifyEmailAction email={userDetails.email} />),
-    [emailVerified, userDetails.email],
+    () => (emailVerified ? null : <VerifyEmailAction codeInServerLog={codeInServerLog} email={userDetails.email} />),
+    [codeInServerLog, emailVerified, userDetails.email],
   );
   useSetTopBarActions(topBarActions);
 

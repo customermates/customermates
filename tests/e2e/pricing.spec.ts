@@ -53,8 +53,6 @@ test("edits duplicate embedded items, live and saved prices, and weighted totals
     await page.keyboard.press("Enter");
     const line = recordItem(page, name);
     await expect(line).toBeVisible();
-    // A nested create reloads the parent; until that reload lands it is read-only (no Add row) and a row click is lost.
-    await expect(dialogs.getByRole("button", { name: "Add Line item", exact: true })).toBeVisible();
     await openRecordLink(recordItem(page, name));
     await expect(page.getByRole("dialog", { includeHidden: true })).toHaveCount(2);
     const child = dialogs.last();
@@ -206,8 +204,6 @@ test("edits duplicate embedded items, live and saved prices, and weighted totals
     await child.getByRole("textbox", { name: "Saved unit price", exact: false }).fill("1000");
     await child.getByRole("button", { name: "Save", exact: true }).click();
     await expect(page.getByRole("dialog", { includeHidden: true })).toHaveCount(1);
-    // A nested save reloads the parent in the same way as a nested create.
-    await expect(dialogs.getByRole("button", { name: "Add Line item", exact: true })).toBeVisible();
   }
   await expect.poll(totals).toEqual({ Value: "2600", Quantity: "5", "Weighted value": "1560" });
   await openRecordLink(recordItem(page, "B"));

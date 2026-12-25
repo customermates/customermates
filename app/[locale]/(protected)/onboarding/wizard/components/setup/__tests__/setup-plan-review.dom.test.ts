@@ -28,6 +28,7 @@ vi.mock("../../../workspace-setup-actions", () => ({
 
 import { WorkspaceSetupStore } from "../workspace-setup.store";
 import { SetupPlanReview, SetupPlanReviewFooter } from "../setup-plan-review";
+import { useSetupHeading } from "../use-setup-heading";
 import { PLAN_PROGRESS, SETUP_ID, setupPlan, setupView } from "./setup-view-fixture";
 
 let container: HTMLDivElement;
@@ -46,6 +47,11 @@ function view(overrides: Partial<WorkspaceSetupView>) {
   return setupView({ interview: { ...setupView().interview, answers: ANSWERS }, ...overrides });
 }
 
+function Heading() {
+  const { title, arrivesByItself = false } = useSetupHeading();
+  return createElement("h1", { "data-arrives-by-itself": arrivesByItself }, title);
+}
+
 function render(setup: WorkspaceSetupView) {
   const store = new WorkspaceSetupStore({ localeStore: { locale: "en" } } as never);
   store.hydrate({ available: true, setup });
@@ -54,9 +60,25 @@ function render(setup: WorkspaceSetupView) {
     onboardingWizardStore: { isSubmitting: false, completeSetupStep: vi.fn() },
   };
   act(() =>
-    root.render(createElement(Fragment, null, createElement(SetupPlanReview), createElement(SetupPlanReviewFooter))),
+    root.render(
+      createElement(
+        Fragment,
+        null,
+        createElement(Heading),
+        createElement(SetupPlanReview),
+        createElement(SetupPlanReviewFooter),
+      ),
+    ),
   );
   return store;
+}
+
+function headingText() {
+  return container.querySelector("h1")?.textContent;
+}
+
+function headingArrivesByItself() {
+  return container.querySelector("h1")?.dataset.arrivesByItself === "true";
 }
 
 function rowValue(key: string) {
@@ -78,6 +100,32 @@ afterEach(() => {
   container.remove();
 });
 
+describe("the heading of a screen that Mate's work brings", () => {
+  const followUp = { id: "followUp1" as const, label: "Which?", format: "shortText" as const, maxLength: 80 };
+  const asked = { ...setupView().interview, answers: ANSWERS, followUps: "completed" as const };
+
+  it.each([
+    ["the plan", { status: "planned" }, "WorkspaceSetup.plan.title"],
+    ["the failed plan", { plan: { ...setupView().plan, status: "failed" } }, "WorkspaceSetup.plan.failedTitle"],
+    [
+      "the follow-up questions",
+      { interview: { ...asked, followUpQuestions: [followUp] } },
+      "WorkspaceSetup.interview.followUpsTitle",
+    ],
+  ] satisfies [string, Partial<WorkspaceSetupView>, string][])("says that %s arrives by itself", (_, setup, title) => {
+    render(view(setup));
+
+    expect(headingText()).toBe(title);
+    expect(headingArrivesByItself()).toBe(true);
+  });
+
+  it("does not say so of the draft, which follows a click", () => {
+    render(view({ status: "planning" }));
+
+    expect(headingArrivesByItself()).toBe(false);
+  });
+});
+
 describe("SetupPlanReview", () => {
   it("summarises the answers and the planned lists with a Change link per row", () => {
     render(
@@ -87,6 +135,7 @@ describe("SetupPlanReview", () => {
       }),
     );
 
+    expect(headingText()).toBe("WorkspaceSetup.plan.title");
     expect(rowValue("workWith")).toContain("WorkspaceSetup.options.workWith.clients");
     expect(rowValue("lists")).toContain("Contacts, Deals, Tasks, Projects");
     expect(rowValue("pipeline")).toContain("WorkspaceSetup.plan.rows.steps 3");
@@ -129,8 +178,9 @@ describe("SetupPlanReview", () => {
   it("names the answers but keeps Build and Change disabled while Mate drafts the plan", () => {
     render(view({ status: "planning" }));
 
+    expect(headingText()).toBe("WorkspaceSetup.plan.planningTitle");
     expect(rowValue("lists")).toContain("WorkspaceSetup.options.purpose.deals");
-    expect(container.querySelector("#setup-plan-drafting")).not.toBeNull();
+    expect(container.querySelector("#setup-plan-drafting")?.textContent).toMatch(/^WorkspaceSetup\.plan\.progress\./);
     expect(container.querySelector<HTMLButtonElement>("#setup-plan-build")?.disabled).toBe(true);
     expect(container.querySelector<HTMLButtonElement>("#setup-plan-change-workWith")?.disabled).toBe(true);
   });
@@ -138,7 +188,8 @@ describe("SetupPlanReview", () => {
   it("offers a new attempt when the plan failed", async () => {
     render(view({ plan: { status: "failed", error: "generation", revision: 1, plan: null, ...PLAN_PROGRESS } }));
 
-    expect(container.textContent).toContain("WorkspaceSetup.plan.failedTitle");
+    expect(headingText()).toBe("WorkspaceSetup.plan.failedTitle");
+    expect(container.querySelector('[role="alert"]')?.textContent).toBe("WorkspaceSetup.failures.generation");
     await act(() => {
       container.querySelector<HTMLButtonElement>("#setup-plan-retry")?.click();
       return Promise.resolve();

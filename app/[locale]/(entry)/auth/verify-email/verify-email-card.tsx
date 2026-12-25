@@ -1,5 +1,7 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 import { Button } from "@/components/ui/button";
 import { useTranslations } from "next-intl";
 
@@ -11,14 +13,17 @@ import { AppCardFooter } from "@/components/card/app-card-footer";
 import { CardHeroHeader } from "@/components/card/card-hero-header";
 import { AppLink } from "@/components/shared/app-link";
 import { Alert } from "@/components/shared/alert";
+import { CopyableCode } from "@/components/shared/copyable-code";
 import { reloadPage } from "@/core/browser/leaving-page";
 import { useRouter } from "@/i18n/navigation";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
+import { CONFIRMATION_CODE_LOG_COMMAND } from "@/features/auth/email-code";
 import { pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
 import { EmailCodeForm } from "@/app/components/auth/email-code-form";
 import { useRefreshOnTabReturn } from "@/hooks/use-refresh-on-tab-return";
 
 type Props = {
+  codeInServerLog?: boolean;
   email?: string;
   inviterName?: string;
   onboardingIntent?: string;
@@ -26,7 +31,18 @@ type Props = {
   pendingSignup?: boolean;
 };
 
-function VerifyEmailCardContent({ email, inviterName, onboardingIntent, retiredLink, pendingSignup }: Props) {
+function strong(chunks: ReactNode) {
+  return <strong className="font-medium text-foreground">{chunks}</strong>;
+}
+
+function VerifyEmailCardContent({
+  codeInServerLog,
+  email,
+  inviterName,
+  onboardingIntent,
+  retiredLink,
+  pendingSignup,
+}: Props) {
   const t = useTranslations();
   const router = useRouter();
   const linksWait = !usePageRests();
@@ -66,19 +82,29 @@ function VerifyEmailCardContent({ email, inviterName, onboardingIntent, retiredL
         ) : (
           <>
             <p className="text-x-sm text-center">
-              {t.rich("VerifyEmailCard.body", {
-                email,
-                strong: (chunks) => <strong className="font-medium text-foreground">{chunks}</strong>,
-              })}
+              {codeInServerLog
+                ? t.rich("VerifyEmailCard.bodyServerLog", { email, strong })
+                : t.rich("VerifyEmailCard.body", { email, strong })}
             </p>
+
+            {codeInServerLog ? (
+              <CopyableCode className="w-full" id="verify-email-log-command" value={CONFIRMATION_CODE_LOG_COMMAND} />
+            ) : null}
 
             {pendingSignup ? (
               <p className="text-x-sm text-center text-muted-foreground" id="verify-email-existing-account">
-                {t("VerifyEmailCard.existingAccountNote")}
+                {codeInServerLog
+                  ? t("VerifyEmailCard.existingAccountNoteServerLog")
+                  : t("VerifyEmailCard.existingAccountNote")}
               </p>
             ) : null}
 
-            <EmailCodeForm email={email} idPrefix="verify-email" onVerified={reloadPage} />
+            <EmailCodeForm
+              codeInServerLog={codeInServerLog}
+              email={email}
+              idPrefix="verify-email"
+              onVerified={reloadPage}
+            />
           </>
         )}
       </AppCardBody>

@@ -411,7 +411,7 @@ export class RootStore {
   }
 
   get notificationsStore() {
-    return (this._notificationsStore ??= new NotificationsStore());
+    return (this._notificationsStore ??= new NotificationsStore(this));
   }
 
   get webhookModalStore() {

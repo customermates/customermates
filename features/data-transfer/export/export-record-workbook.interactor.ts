@@ -12,6 +12,7 @@ import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator"
 import { Validate } from "@/core/decorators/validate.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { unwoundFailure } from "@/core/validation/unwound-failure";
+import { zonedDate } from "@/features/record-calendar/zoned-time";
 import { withMemberUsersAndFiles } from "@/features/records/record-dto";
 import { DomainEvent } from "@/features/event/domain-events";
 
@@ -95,7 +96,8 @@ export class ExportRecordWorkbookInteractor extends AuthenticatedInteractor<Expo
     ]);
     if (!collected.ok) return collected;
     const { model, records, typeId, policy } = collected.data;
-    const sheets = recordWorkbookSheets(model, typeId, records, labels, policy.canReadType);
+    const { timeZone } = input;
+    const sheets = recordWorkbookSheets(model, typeId, records, { ...labels, timeZone }, policy.canReadType);
     const type = model.types.find((candidate) => candidate.id === typeId);
     const workbook = await writeRecordWorkbook(sheets);
     await this.events.publish(DomainEvent.RECORDS_EXPORTED, recordsExportedEvent(typeId, records.length));
@@ -103,7 +105,7 @@ export class ExportRecordWorkbookInteractor extends AuthenticatedInteractor<Expo
       ok: true,
       data: {
         typeId,
-        fileName: `${fileStem(type?.pluralLabel ?? "records")}-${new Date().toISOString().slice(0, 10)}.xlsx`,
+        fileName: `${fileStem(type?.pluralLabel ?? "records")}-${zonedDate(new Date(), timeZone ?? "UTC")}.xlsx`,
         rowCount: records.length,
         workbook,
       },

@@ -45,7 +45,7 @@ export const AppForm = observer(({ store, onSubmit, className, children, ...prop
         onSubmit={(event) => {
           if (event.target !== event.currentTarget) return;
           event.preventDefault();
-          if (!handleSubmit || store.isLoading) return;
+          if (!handleSubmit || store.isLoading || store.waitsForUploads) return;
           const formElement = event.currentTarget;
           wroteOn.current = false;
           runUserAction(async () => {

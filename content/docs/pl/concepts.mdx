@@ -21,21 +21,25 @@ Nazwy odpowiadają Twojej firmie, więc lista szans sprzedaży może nazywać si
 
 ## Jak obliczana jest łączna wartość szansy sprzedaży? [#how-is-a-deals-total-value-calculated]
 
-Gdy sprzedajesz produkty lub usługi, konfiguracja przestrzeni roboczej z AI dodaje do listy szans sprzedaży **Pozycje**, czyli podlistę: każdy wiersz należy do jednej szansy sprzedaży, jest edytowany w jej wnętrzu, ma jej dostęp i jest usuwany razem z nią. Każdy wiersz ma element oferty, ilość, cenę jednostkową i kwotę. **Kwota pozycji = ilość × cena jednostkowa**. Wartość szansy sprzedaży to suma kwot pozycji; bez pozycji jest to zwykła wartość pieniężna. Ten sam element oferty może występować w kilku wierszach. Cena jednostkowa to zawsze bieżąca cena elementu oferty i nie można jej nadpisać: gdy zmienia się cena elementu oferty, zmienia się też każdy wiersz z tym elementem, także w wygranych szansach sprzedaży, zobacz [Zanim podniesiesz cenę](#keep-the-prices-of-won-deals). W przestrzeniach roboczych utworzonych przed konfiguracją z AI wiersze mogą mieć pole **Wycena**: **Cena bieżąca** podąża za elementem oferty, a **Cena zapisana** zachowuje cenę pobraną w chwili tego wyboru. Każde pole kwoty ma własną walutę, a kwoty w różnych walutach nigdy nie są po cichu dodawane.
+Gdy sprzedajesz produkty lub usługi, konfiguracja przestrzeni roboczej z AI dodaje do listy szans sprzedaży **Pozycje**, czyli podlistę: każdy wiersz należy do jednej szansy sprzedaży, jest edytowany w jej wnętrzu, ma jej dostęp i jest usuwany razem z nią. Każdy wiersz ma element oferty, ilość, cenę jednostkową i kwotę. **Kwota pozycji = ilość × cena jednostkowa**. Wartość szansy sprzedaży to suma kwot pozycji; bez pozycji jest to zwykła wartość pieniężna. Ten sam element oferty może występować w kilku wierszach. Cena jednostkowa pochodzi z elementu oferty, a [Zanim podniesiesz cenę](#keep-the-prices-of-won-deals) wyjaśnia, kiedy się zmienia. Każde pole kwoty ma własną walutę, a kwoty w różnych walutach nigdy nie są po cichu dodawane.
 
 Suma jest skonfigurowanym obliczeniem, więc osoba zarządzająca schematem może ją zmienić lub zamienić na wartość ręczną po obejrzeniu podglądu dotkniętych rekordów i widżetów. Brakujące dane wejściowe, wartość, której nie możesz zobaczyć, zero i błąd obliczenia to różne stany. Zobacz [ważony pipeline sprzedaży](#how-does-a-weighted-pipeline-work).
 
 ## Zanim podniesiesz cenę: zachowaj ceny wygranych szans sprzedaży [#keep-the-prices-of-won-deals]
 
-Gdy zmienisz cenę elementu oferty, zmienią się też wiersze we wszystkich szansach sprzedaży z tym elementem, także w już wygranych. Aby podnieść cenę bez zmieniania istniejących szans sprzedaży, zostaw stary element oferty bez zmian i dodaj drugi:
+Wiersz zachowuje cenę jednostkową z chwili, w której wybrano jego element oferty. Gdy zmienisz cenę elementu oferty, istniejące szanse sprzedaży pozostają bez zmian, a nową cenę dostają tylko wiersze, w których wybierzesz ten element później. Jeśli otwarta szansa sprzedaży ma dostać nową cenę, wpisz ją jako cenę jednostkową w jej wierszu. Wybranie innego elementu oferty zastępuje cenę jednostkową, także wpisaną ręcznie. Element oferty, którego już nie sprzedajesz, możesz usunąć: jego wiersze zostają razem ze swoją ceną.
 
-1. Na liście oferty dodaj rekord z nową ceną, na przykład **Doradztwo 2027**.
-2. W nowych szansach sprzedaży wybieraj w wierszach nowy element oferty. Wiersze ze starym elementem zachowują cenę jednostkową, a ich szanse sprzedaży zachowują wartość.
-3. Jeśli otwarta szansa sprzedaży ma dostać nową cenę, otwórz jej wiersz, wybierz nowy element oferty i kliknij **Zapisz**.
+**Przestrzenie robocze skonfigurowane wcześniej.** Jeśli nie możesz nadpisać ceny jednostkowej w wierszu, podąża ona za elementem oferty, a nowa cena zmienia też wiersze w już wygranych szansach sprzedaży. Aby zachować ich ceny, przestaw pole, zanim zmienisz cenę:
 
-Później nie zmieniaj ceny starego elementu oferty i nie usuwaj go: jego wiersze nadal biorą z niego cenę.
+1. W sekcji **Model danych** otwórz **Pozycje**, a potem pole **Cena jednostkowa**.
+2. W sekcji **Więcej opcji** ustaw **Aktualizacje** na **Zapisywane po wybraniu powiązanego rekordu** i włącz **Pozwól nadpisywać ręcznie**.
+3. Kliknij **Zapisz**.
 
-Jeśli wolisz zostać przy jednym elemencie oferty, możesz zapisywać cenę w każdym wierszu. W sekcji **Model danych** otwórz **Pozycje**, a potem pole **Cena jednostkowa**; w sekcji **Więcej opcji** ustaw **Aktualizacje** na **Zapisywane na żądanie** i włącz **Pozwól nadpisywać ręcznie**. Istniejące wiersze zachowują cenę, którą mają w tej chwili. Od tego momentu każdy nowy wiersz wymaga jednego kroku więcej: otwórz go, wybierz element oferty, kliknij **Zapamiętaj wartość** obok ceny jednostkowej, a potem **Zapisz**. Wiersz bez zapamiętanej lub wpisanej ceny nie ma ceny jednostkowej i brakuje go w wartości szansy sprzedaży.
+Każdy wiersz zachowuje cenę, którą pokazuje w tej chwili; wcześniejsze ceny nie wracają. Usunięcie elementu oferty może tam nadal usuwać także jego wiersze. Zanim jakiś usuniesz, otwórz na liście **Pozycje** relację z ofertą i w polu **Po usunięciu** ustaw **Gdy powiązany rekord zostanie usunięty** na **Usuń powiązanie**.
+
+Jeśli wolisz nie zmieniać pola, zostaw stary element oferty bez zmian, dodaj drugi z nową ceną, na przykład **Doradztwo 2027**, i wybieraj go w nowych szansach sprzedaży.
+
+W przestrzeniach roboczych utworzonych przed konfiguracją z AI wiersze mogą mieć pole **Wycena**: **Cena bieżąca** podąża za elementem oferty, a **Cena zapisana** zachowuje cenę pobraną w chwili tego wyboru.
 
 ## Jak relacje łączą rekordy, na przykład kontakt z kilkoma organizacjami? [#how-do-relationships-link-records]
 
@@ -75,7 +79,7 @@ Sekcja **Obliczenie** rysuje obliczenie od góry do dołu tymi samymi blokami co
 
 Ostatni blok pokazuje typ wyniku i przykład: rekord listy z wartością, którą daje mu to obliczenie, oraz strzałkę do pokazania innego rekordu. Pod blokami jedno zdanie mówi, co robi pole, na przykład „Pole Wartość sumuje wartości pola Kwota we wszystkich rekordach powiązanej listy Pozycje.” Gdy czegoś brakuje, zdanie to nazywa, na przykład „Wybierz wartość do zsumowania.”, a **Zapisz** zaznacza niekompletny blok.
 
-**Więcej opcji** ustawia **Aktualizacje**: **Zawsze aktualne**, **Zapisywane przy tworzeniu rekordu**, **Zapisywane przy zmianie pola** (wybierz pole i wartość, która to uruchamia) albo **Zapisywane na żądanie**. Przy zapisanej wartości możesz włączyć **Pozwól nadpisywać ręcznie**. Gdy w grę wchodzą powiązane rekordy, **Pokaż każdemu, kto widzi listę Szanse sprzedaży** pozwala ludziom zobaczyć tę wartość, nawet jeśli nie mogą otworzyć powiązanych rekordów; dla pojedynczej wartości z powiązanego rekordu lub sumy z jednego rekordu widzą dokładnie tę wartość, więc zmiana takiego obliczenia wymaga zgody administratora.
+**Więcej opcji** ustawia **Aktualizacje**: **Zawsze aktualne**, **Zapisywane przy tworzeniu rekordu**, **Zapisywane po wybraniu powiązanego rekordu** (dla obliczenia, które korzysta z relacji tego rekordu; wybranie innego zapisuje wartość ponownie), **Zapisywane przy zmianie pola** (wybierz pole i wartość, która to uruchamia) albo **Zapisywane na żądanie** (kliknij w rekordzie **Zapamiętaj wartość**, a potem **Zapisz**). Przy zapisanej wartości możesz włączyć **Pozwól nadpisywać ręcznie**. Gdy w grę wchodzą powiązane rekordy, **Pokaż każdemu, kto widzi listę Szanse sprzedaży** pozwala ludziom zobaczyć tę wartość, nawet jeśli nie mogą otworzyć powiązanych rekordów; dla pojedynczej wartości z powiązanego rekordu lub sumy z jednego rekordu widzą dokładnie tę wartość, więc zmiana takiego obliczenia wymaga zgody administratora.
 
 ## Jak zaokrąglane są obliczane kwoty pieniężne? [#how-are-calculated-money-values-rounded]
 
