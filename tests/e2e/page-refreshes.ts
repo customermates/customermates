@@ -14,8 +14,8 @@ export function isRefreshOf(page: Page, request: Request) {
 }
 
 /**
- * Resolves once the next request that `matches` has ended. The app stops reading an answer when it has what it needs,
- * and Chromium then calls the request failed, not finished.
+ * Resolves once the next request that `matches` has ended. Chromium reports some requests whose answer the page did
+ * receive as failed (`net::ERR_ABORTED`), not as finished, so both events count.
  */
 export async function requestEnd(page: Page, matches: (request: Request) => boolean) {
   await Promise.race([page.waitForEvent("requestfinished", matches), page.waitForEvent("requestfailed", matches)]);

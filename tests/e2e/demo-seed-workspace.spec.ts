@@ -297,6 +297,9 @@ test("self-hosted keeps the seeded Inbox and routines out of reach and sends the
   await expect(page).toHaveURL(appUrlPattern(DEMO_SLUG, "/dashboard$"));
   await page.goto(appPath(DEMO_SLUG, "/routines"));
   await expect(page).toHaveURL(appUrlPattern(DEMO_SLUG, "/automations\\?filters=automationKind%3Ain%3Aroutine$"));
+  // The empty list proves that it has loaded; only then does the absence of the seeded routines say something.
+  await expect(page.getByText("No matches", { exact: true })).toBeVisible();
+  for (const name of ROUTINES) await expect(recordRows(page).filter({ hasText: name })).toHaveCount(0);
   // The phone sidebar is a closed sheet; the desktop sidebar shows the navigation without either entry.
   if (!testInfo.project.use.isMobile) {
     const navigation = page.locator('[data-sidebar="sidebar"]');
