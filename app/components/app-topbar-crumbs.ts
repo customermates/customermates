@@ -32,6 +32,20 @@ export function buildAppTopbarCrumbs(
   inboxThreadId: string | null = null,
   operatorConsoleVisible = false,
 ): { crumbs: AppTopbarCrumb[] } {
+  const { crumbs } = crumbsOfPath(pathname, t, runtimeIdentity, inboxThreadId, operatorConsoleVisible);
+  if (runtimeIdentity?.scope !== "missing") return { crumbs };
+
+  const known = crumbs.filter((crumb) => !crumb.isLoading);
+  return { crumbs: known.length > 0 && known.length === crumbs.length ? crumbs : [...known, { label: runtimeIdentity.title }] };
+}
+
+function crumbsOfPath(
+  pathname: string,
+  t: (key: string) => string,
+  runtimeIdentity: RuntimeIdentity | null,
+  inboxThreadId: string | null,
+  operatorConsoleVisible: boolean,
+): { crumbs: AppTopbarCrumb[] } {
   const segments = pathname.split("/").filter(Boolean);
   if (segments.length <= 1) return { crumbs: [] };
   const parts = segments.slice(1);

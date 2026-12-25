@@ -4303,6 +4303,7 @@
   "NotFoundPage": {
     "body": "Esta página não existe ou foi movida.",
     "ctaLabel": "Voltar ao início",
+    "dashboardLabel": "Abrir o painel",
     "documentTitle": "Página não encontrada | Customermates",
     "title": "Página não encontrada"
   },

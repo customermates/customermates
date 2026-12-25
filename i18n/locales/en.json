@@ -4303,6 +4303,7 @@
   "NotFoundPage": {
     "body": "This page does not exist or has moved.",
     "ctaLabel": "Back to home",
+    "dashboardLabel": "Open dashboard",
     "documentTitle": "Page not found | Customermates",
     "title": "Page not found"
   },
