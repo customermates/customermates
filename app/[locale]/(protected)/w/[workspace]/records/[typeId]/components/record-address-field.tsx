@@ -110,6 +110,7 @@ export const RecordAddressField = observer(function RecordAddressField({ field, 
           open
           sheet
           titleInContent
+          bodyClassName="flex flex-col overflow-hidden px-0"
           focusReturnTarget={selection.opener}
           size="xl"
           title={title}

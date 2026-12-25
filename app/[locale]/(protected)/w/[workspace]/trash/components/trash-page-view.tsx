@@ -42,7 +42,7 @@ const trashFocusKey = (item: TrashItemDto) =>
 const recordHref = (item: TrashItemDto) =>
   item.kind === "record" && item.typeId ? `/records/${item.typeId}/${item.targetId}` : undefined;
 
-const phoneRow = { details: ["kind", "deletedBy", "expiresAt"], labelled: ["deletedBy"] };
+const phoneRow = { details: ["kind", "deletedBy", "expiresAt"], labelled: ["deletedBy"], stacked: true };
 
 const TrashPageViewContent = observer(function TrashPageView({ initialTrash }: Props) {
   const { trashStore: store } = useRootStore();

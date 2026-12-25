@@ -21,6 +21,7 @@ type Props<Value extends string> = {
   value: Value;
   items: readonly SegmentedControlItem<Value>[];
   label: string;
+  describedBy?: string;
   idPrefix?: string;
   orientation?: "horizontal" | "vertical";
   className?: string;
@@ -42,6 +43,7 @@ function Segments<Value extends string>({
   value,
   items,
   label,
+  describedBy,
   idPrefix,
   className,
   listClassName,
@@ -65,6 +67,7 @@ function Segments<Value extends string>({
         onValueChange={(next) => onValueChange(next as Value)}
       >
         <TabsPrimitive.List
+          aria-describedby={describedBy}
           aria-label={label}
           className={cn(
             sidebar

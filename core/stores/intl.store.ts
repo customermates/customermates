@@ -175,10 +175,10 @@ export class IntlStore {
     return this.formatZoned(date, DATE_TIME_FORMATS.monthYear, options?.timeZone);
   }
 
-  formatDayMonth(date: Date | undefined): string {
+  formatDayMonth(date: Date | undefined, options?: { timeZone?: string }): string {
     if (date === undefined) return "";
 
-    return new Intl.DateTimeFormat(this.formattingLocale, DATE_TIME_FORMATS.dayMonth).format(date);
+    return new Intl.DateTimeFormat(this.formattingLocale, { ...DATE_TIME_FORMATS.dayMonth, ...options }).format(date);
   }
 
   formatDescriptiveLongDate(date: Date | undefined, options?: { timeZone?: string }): string {
@@ -201,8 +201,8 @@ export class IntlStore {
     return this.formatZoned(date, DATE_TIME_FORMATS.descriptiveLongDateTime);
   }
 
-  formatTime(date: Date | undefined): string {
-    return this.formatZoned(date, DATE_TIME_FORMATS.time);
+  formatTime(date: Date | undefined, options?: { timeZone?: string }): string {
+    return this.formatZoned(date, DATE_TIME_FORMATS.time, options?.timeZone);
   }
 
   formatClockTime(date: Date, timeZone: string): string {

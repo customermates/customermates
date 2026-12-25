@@ -18,6 +18,7 @@ import { workspaceSetupUnavailability } from "./workspace-setup-availability";
 import { followUpAnswerIssue } from "./workspace-setup-wire";
 
 const EDITABLE = new Set(["interview", "planned"]);
+const DRAFTABLE = new Set(["interview"]);
 
 @TenantInteractor({ resource: Resource.dataModel, manage: "update" })
 export class SaveWorkspaceSetupAnswersInteractor extends AuthenticatedInteractor<
@@ -47,7 +48,7 @@ export class SaveWorkspaceSetupAnswersInteractor extends AuthenticatedInteractor
         return fail(CustomErrorCode.workspaceSetupAnswerInvalid, ["followUpAnswers", index]);
     }
     const saved = await this.repo.mutate(data.setupId, (current) => {
-      if (!EDITABLE.has(current.status)) return null;
+      if (!(data.draft ? DRAFTABLE : EDITABLE).has(current.status)) return null;
       const followUpAnswers = [
         ...current.interview.followUpAnswers.filter(
           (answer) => !data.followUpAnswers.some((next) => next.id === answer.id),

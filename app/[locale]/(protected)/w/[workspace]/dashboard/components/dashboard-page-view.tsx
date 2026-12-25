@@ -2,6 +2,8 @@
 
 import type { DiscoveredRecordTypes } from "@/features/records/discover-record-types.interactor";
 import type { DashboardWidgets } from "@/features/widget/get-widgets.interactor";
+import type { UnfinishedSetup } from "@/ee/workspace-setup/unfinished-setup";
+import type { ExampleRecordsNotice as ExampleRecords } from "@/ee/workspace-setup/example-record.schema";
 import type { ComponentType, ReactNode } from "react";
 import type { Layout, ResponsiveLayouts } from "react-grid-layout/legacy";
 
@@ -18,7 +20,9 @@ import type { CalendarDate } from "@/features/record-calendar/calendar-date";
 import "@/styles/react-grid-layout.css";
 
 import { AgentStarterActions } from "@/app/components/agent-chat/suggested-questions";
+import { ExampleRecordsNotice } from "@/app/components/example-records/example-records-notice";
 import { useSetTopBarActions } from "@/app/components/topbar-actions-context";
+import { UnfinishedSetupNotice } from "@/app/components/workspace-setup/unfinished-setup-notice";
 import { TopBarPrimaryButton } from "@/components/shared/top-bar-action-buttons";
 import { useModalRegistration } from "@/components/modal/use-modal-registration";
 import { PageState } from "@/components/page-state/page-state";
@@ -66,6 +70,8 @@ const ResponsiveGridLayout = dynamic(
 type Props = {
   dashboard: DashboardWidgets;
   recordTypes?: DiscoveredRecordTypes;
+  unfinishedSetup?: UnfinishedSetup | null;
+  examples?: ExampleRecords | null;
 };
 
 const WIDGET_FOCUS_KINDS: FocusKind[] = ["widget"];
@@ -78,7 +84,12 @@ function layoutGeometry(layout: Layout) {
   );
 }
 
-const DashboardPageViewContent = observer(function DashboardPageView({ dashboard, recordTypes }: Props) {
+const DashboardPageViewContent = observer(function DashboardPageView({
+  dashboard,
+  recordTypes,
+  unfinishedSetup = null,
+  examples = null,
+}: Props) {
   const root = useRootStore();
   const { widgetsStore, recordWorkspaceStore } = root;
   const [widgetModalStore] = useState(() => new WidgetModalStore(root, recordTypes));
@@ -386,6 +397,10 @@ const DashboardPageViewContent = observer(function DashboardPageView({ dashboard
         }}
         store={widgetsStore}
       />
+
+      <UnfinishedSetupNotice className="mx-4 mt-3 w-auto md:mx-6" initial={unfinishedSetup} />
+
+      <ExampleRecordsNotice className="mx-4 mt-3 w-auto md:mx-6" initial={examples} onChanged={widgetsStore.refresh} />
 
       <div ref={gridHost} className="relative flex w-full flex-1 flex-col gap-4 p-4 md:gap-6 md:p-6">
         {body}

@@ -25,7 +25,7 @@ import { actionData } from "@/core/utils/action-data";
 import { RecordAddressField } from "./record-address-field";
 import { RecordFileInput } from "./record-file-input";
 
-type KnownMember = Pick<RecordMember, "id" | "firstName" | "lastName"> & { avatarUrl?: string | null };
+export type KnownMember = Pick<RecordMember, "id" | "firstName" | "lastName"> & { avatarUrl?: string | null };
 
 export function knownMembers(
   members: RecordMember[],
@@ -47,6 +47,7 @@ export const RecordInputField = observer(function RecordInputField({
   members = [],
   files,
   onDatePicked,
+  onMembersChosen,
   onSelectOpenChange,
   collapsibleText = false,
   multilineText = false,
@@ -59,6 +60,7 @@ export const RecordInputField = observer(function RecordInputField({
   members?: RecordMember[];
   files?: RecordFileSummary[];
   onDatePicked?: () => void;
+  onMembersChosen?: (chosen: { data?: KnownMember }[]) => void;
   onSelectOpenChange?: (open: boolean) => void;
   collapsibleText?: boolean;
   multilineText?: boolean;
@@ -147,6 +149,7 @@ export const RecordInputField = observer(function RecordInputField({
         inline={flush}
         items={knownMembers(members, root.userStore.user, store?.getValue(id))}
         onOpenChange={onSelectOpenChange}
+        onSelectionDataChange={onMembersChosen}
       />
     );
   }

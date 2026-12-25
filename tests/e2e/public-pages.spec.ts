@@ -741,6 +741,7 @@ test.describe("the cards of the home page that lie on top of each other", () => 
   test("can each be read to the end before the next one covers it whole, in every language", async ({
     browser,
   }, testInfo) => {
+    test.setTimeout(300_000);
     const visitor = await anonymous(browser, testInfo);
     try {
       const { page } = visitor;

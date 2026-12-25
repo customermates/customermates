@@ -3,7 +3,7 @@ import { z } from "zod";
 import { CalculatedValueSchema, RecordRefSchema } from "./record-model.schema";
 import { RecordQueryBaseSchema } from "./record-query-base.schema";
 import { RecordFieldKeySchema } from "./record-column.schema";
-import { TimeZoneSchema } from "@/core/utils/time-zone";
+import { TimeZoneSchema } from "@/core/validation/time-zone.schema";
 
 export const RECORD_MEASURE_DATE_INTERVALS = ["day", "week", "month", "quarter", "year"] as const;
 export type RecordMeasureDateInterval = (typeof RECORD_MEASURE_DATE_INTERVALS)[number];

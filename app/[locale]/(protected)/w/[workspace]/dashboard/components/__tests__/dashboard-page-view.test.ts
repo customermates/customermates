@@ -37,6 +37,7 @@ vi.mock("next/dynamic", () => ({
   },
 }));
 
+vi.mock("@/app/components/workspace-setup/unfinished-setup-notice", () => ({ UnfinishedSetupNotice: () => null }));
 vi.mock("@/app/components/topbar-actions-context", () => ({
   useSetTopBarActions: harness.setTopBarActions,
 }));

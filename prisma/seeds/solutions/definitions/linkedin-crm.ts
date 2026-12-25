@@ -660,19 +660,19 @@ const en = {
   },
   countryCode: "gb",
   addresses: {
-    hollis: ["14 Pontefract Lane", "LS9 8AA", "West Yorkshire", 53.7961, -1.5163],
-    marlow: ["22 Victoria Street", "BS1 6AA", "Bristol", 51.4527, -2.5867],
-    cedarline: ["8 Norfolk Street", "S1 2HE", "South Yorkshire", 53.3803, -1.4672],
-    brightford: ["Unit 3, Sandy Lane", "CV1 4DX", "West Midlands", 52.4192, -1.5123],
-    quayside: ["5 Water Street", "L2 0RG", "Merseyside", 53.4056, -2.9935],
-    ashcombe: ["31 Pride Park Way", "DE24 8AA", "Derbyshire", 52.9152, -1.4508],
-    tidewell: ["40 Bargate Street", "SO14 1HF", "Hampshire", 50.9045, -1.4049],
-    kingsgate: ["17 Castle Boulevard", "NG7 1FB", "Nottinghamshire", 52.9476, -1.1555],
-    fenwick: ["9 Micklegate", "YO1 6JH", "North Yorkshire", 53.9568, -1.0866],
-    larchmont: ["60 Trafford Wharf Road", "M17 1AA", "Greater Manchester", 53.4681, -2.2965],
-    northmere: ["2 Grey Street", "NE1 6AE", "Tyne and Wear", 54.9714, -1.6114],
-    whitcombe: ["12 Prince of Wales Road", "NR1 1LB", "Norfolk", 52.6289, 1.3002],
-  } satisfies Record<OrganizationKey, readonly [string, string, string, number, number]>,
+    hollis: ["LS9 8AA", "West Yorkshire", 53.7961, -1.5163],
+    marlow: ["BS1 6AA", "Bristol", 51.4527, -2.5867],
+    cedarline: ["S1 2HE", "South Yorkshire", 53.3803, -1.4672],
+    brightford: ["CV1 4DX", "West Midlands", 52.4192, -1.5123],
+    quayside: ["L2 0RG", "Merseyside", 53.4056, -2.9935],
+    ashcombe: ["DE24 8AA", "Derbyshire", 52.9152, -1.4508],
+    tidewell: ["SO14 1HF", "Hampshire", 50.9045, -1.4049],
+    kingsgate: ["NG7 1FB", "Nottinghamshire", 52.9476, -1.1555],
+    fenwick: ["YO1 6JH", "North Yorkshire", 53.9568, -1.0866],
+    larchmont: ["M17 1AA", "Greater Manchester", 53.4681, -2.2965],
+    northmere: ["NE1 6AE", "Tyne and Wear", 54.9714, -1.6114],
+    whitcombe: ["NR1 1LB", "Norfolk", 52.6289, 1.3002],
+  } satisfies Record<OrganizationKey, readonly [string, string, number, number]>,
   files: {
     hollisProposal: {
       name: "Proposal – Hollis Freight annual program.pdf",
@@ -1348,18 +1348,18 @@ const de: Strings = {
   },
   countryCode: "de",
   addresses: {
-    hollis: ["Am Speicher XI 4", "28217", "Bremen", 53.0929, 8.7678],
-    marlow: ["Ballindamm 17", "20095", "Hamburg", 53.5527, 9.9968],
-    cedarline: ["Mönchebergstraße 41", "34125", "Hessen", 51.3233, 9.5052],
-    brightford: ["Eckendorfer Straße 92", "33609", "Nordrhein-Westfalen", 52.0336, 8.5559],
-    quayside: ["Am Sandtorkai 50", "20457", "Hamburg", 53.5432, 9.9887],
-    ashcombe: ["Heilbronner Straße 86", "70191", "Baden-Württemberg", 48.7971, 9.1841],
-    tidewell: ["Breite Straße 29", "23552", "Schleswig-Holstein", 53.8686, 10.6866],
-    kingsgate: ["Königstraße 44", "30175", "Niedersachsen", 52.3755, 9.7477],
-    fenwick: ["Ludgeristraße 56", "48143", "Nordrhein-Westfalen", 51.96, 7.6286],
-    larchmont: ["Am Güterverkehrszentrum 6", "99092", "Thüringen", 50.9701, 10.9604],
-    northmere: ["Holstenstraße 52", "24103", "Schleswig-Holstein", 54.3216, 10.1326],
-    whitcombe: ["Prager Straße 120", "04317", "Sachsen", 51.3277, 12.4086],
+    hollis: ["28217", "Bremen", 53.0929, 8.7678],
+    marlow: ["20095", "Hamburg", 53.5527, 9.9968],
+    cedarline: ["34125", "Hessen", 51.3233, 9.5052],
+    brightford: ["33609", "Nordrhein-Westfalen", 52.0336, 8.5559],
+    quayside: ["20457", "Hamburg", 53.5432, 9.9887],
+    ashcombe: ["70191", "Baden-Württemberg", 48.7971, 9.1841],
+    tidewell: ["23552", "Schleswig-Holstein", 53.8686, 10.6866],
+    kingsgate: ["30175", "Niedersachsen", 52.3755, 9.7477],
+    fenwick: ["48143", "Nordrhein-Westfalen", 51.96, 7.6286],
+    larchmont: ["99092", "Thüringen", 50.9701, 10.9604],
+    northmere: ["24103", "Schleswig-Holstein", 54.3216, 10.1326],
+    whitcombe: ["04317", "Sachsen", 51.3277, 12.4086],
   },
   files: {
     hollisProposal: {
@@ -2095,13 +2095,13 @@ export default defineSolution<Strings>({
     const organization: RecordSpec[] = ORGANIZATIONS.map((key) => {
       const facts = ORGANIZATION_FACTS[key];
       const [name, city, domain] = t.organizations[key];
-      const [street, postalCode, region, lat, lon] = t.addresses[key];
+      const [postalCode, region, lat, lon] = t.addresses[key];
       return {
         key,
         values: {
           name,
           industry: facts.industry,
-          address: address({ street, postalCode, city, region, countryCode: t.countryCode, lat, lon }),
+          address: address({ postalCode, city, region, countryCode: t.countryCode, lat, lon }),
           website: `https://${domain}`,
           employees: facts.employees,
           ...noteOf(t.agentNotes.organization, key),

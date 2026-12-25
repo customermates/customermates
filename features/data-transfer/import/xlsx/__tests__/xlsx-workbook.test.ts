@@ -18,6 +18,15 @@ async function buffer(build: (workbook: ExcelJS.Workbook) => void): Promise<Arra
   return new Uint8Array(written as ArrayBuffer).slice().buffer;
 }
 
+type WrittenSheet = { name: string; rows: unknown[][]; hidden?: 0 | 1 | 2 };
+
+function written(sheets: WrittenSheet[], bookType: "csv" | "xlsx" | "biff8"): ArrayBuffer {
+  const book = XLSX.utils.book_new();
+  for (const { name, rows } of sheets) XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet(rows), name);
+  book.Workbook = { Sheets: sheets.map(({ hidden = 0 }) => ({ Hidden: hidden })) };
+  return new Uint8Array(XLSX.write(book, { bookType, type: "array" }) as ArrayBuffer).slice().buffer;
+}
+
 describe("xlsx workbook reading", () => {
   it("reads every sheet with a header row and skips empty rows", async () => {
     const result = await readXlsxWorkbook(
@@ -162,6 +171,33 @@ describe("xlsx workbook reading", () => {
     },
   );
 
+  it("reads date cells that hold a written date instead of a day number, in Node and the browser reader", async () => {
+    const day = (value: string) => ({ t: "d", v: new Date(value), z: "yyyy-mm-dd" });
+    const book = XLSX.utils.book_new();
+    const cells = [
+      day("2026-03-04T00:00:00Z"),
+      day("1965-03-15T09:30:00Z"),
+      { ...day("2026-05-06T00:00:00Z"), f: "A2+63" },
+      { t: "s", v: "open", f: 'IF(A2>A3,"open",A2)', z: "yyyy-mm-dd" },
+    ];
+    XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet([["Start"], ...cells.map((cell) => [cell])]), "List");
+    const bytes = new Uint8Array(
+      XLSX.write(book, { bookType: "xlsx", type: "array", cellDates: true }) as ArrayBuffer,
+    ).slice().buffer;
+    const values = cells.map((cell) => [cell.v]);
+
+    const result = await readSpreadsheetWorkbook("list.xlsx", bytes);
+    expect(result.ok && result.workbook.sheets[0].rows.map((row) => row.cells)).toEqual(values);
+
+    const require = createRequire(import.meta.url);
+    const { browser } = require("exceljs/package.json") as { browser: string };
+    const BrowserExcelJS = require(`exceljs/${browser}`) as typeof ExcelJS;
+    const workbook = new BrowserExcelJS.Workbook();
+    await workbook.xlsx.load(bytes);
+    const rows = cells.map((_, index) => workbook.worksheets[0].getRow(index + 2).values as unknown[]);
+    expect(rows.map((row) => row.slice(1).map(xlsxCellValue))).toEqual(values);
+  });
+
   const contacts = [
     ["Jürgen", "Müller", "juergen.mueller@example.test", "+49 170 1111111", "Bäckerei Größl", "Grüße aus Köln"],
     ["Ölaf", "Strauß", "oelaf@example.test", "+49 170 2222222", "Äpfel & Söhne", "Straße 5, München"],
@@ -247,6 +283,84 @@ describe("xlsx workbook reading", () => {
       expect(await read([row(201), row(1)])).toEqual({ ok: false, problem: "tooManyColumns" });
       expect(await read([row(3), row(3), row(201)])).toEqual({ ok: false, problem: "tooManyColumns" });
     }
+  });
+
+  it.each([
+    ["list.csv", "csv"],
+    ["list.xlsx", "xlsx"],
+    ["list.xls", "biff8"],
+  ] as const)("takes the first row of %s that is not blank as the headings", async (file, bookType) => {
+    const result = await readSpreadsheetWorkbook(
+      file,
+      written([{ name: "list", rows: [[], [null, " "], ["Name", "City"], [], ["Atlas", "Köln"]] }], bookType),
+    );
+    expect(result.ok && result.workbook.sheets).toEqual([
+      { name: "list", headers: ["Name", "City"], rows: [{ sheetRow: 5, cells: ["Atlas", "Köln"] }] },
+    ]);
+  });
+
+  it.each([
+    ["list.xlsx", "xlsx"],
+    ["list.xls", "biff8"],
+  ] as const)("offers the sheets of %s that can be seen before the hidden ones", async (file, bookType) => {
+    const sheet = (name: string, hidden: 0 | 1 | 2) => ({ name, hidden, rows: [["Name"], [name]] });
+    const result = await readSpreadsheetWorkbook(
+      file,
+      written([sheet("Lists", 1), sheet("Contacts", 0), sheet("Settings", 2), sheet("Companies", 0)], bookType),
+    );
+    expect(result.ok && result.workbook.sheets.map((read) => read.name)).toEqual([
+      "Contacts",
+      "Companies",
+      "Lists",
+      "Settings",
+    ]);
+  });
+
+  it("offers a list with headings in the first row before a cover that begins with a blank row", async () => {
+    const cover = { name: "Cover", rows: [[], ["Export of our contacts"], ["Made on 4 March"]] };
+    const list = {
+      name: "Contacts",
+      rows: [
+        ["Name", "City"],
+        ["Atlas", "Köln"],
+      ],
+    };
+    const result = await readSpreadsheetWorkbook("list.xlsx", written([cover, list], "xlsx"));
+    expect(result.ok && result.workbook.sheets.map((read) => read.name)).toEqual(["Contacts", "Cover"]);
+  });
+
+  it("reads a written date with a space or an hour alone, and leaves as text what is no plain date", async () => {
+    const texts = [
+      "2026-03-04 09:30:00",
+      "2026-03-04T09",
+      "2026-03-04Z",
+      "2026-02-30",
+      "2026-03-04T23:30:00-05:00",
+      "2026-03-04 at nine",
+      "09:30 or later",
+    ];
+    const zip = XLSX.CFB.read(
+      new Uint8Array(written([{ name: "List", rows: [["Start"], ...texts.map(() => [0])] }], "xlsx")),
+      {
+        type: "buffer",
+      },
+    );
+    const sheet = XLSX.CFB.find(zip, "/xl/worksheets/sheet1.xml");
+    if (!sheet) throw new Error("the file holds no sheet");
+    const cells = texts.map(
+      (text, index) => `<row r="${index + 2}"><c r="A${index + 2}" t="d"><v>${text}</v></c></row>`,
+    );
+    const xml = new TextDecoder().decode(Uint8Array.from(sheet.content));
+    sheet.content = Buffer.from(xml.replace(/<row r="2".*<\/row>/s, cells.join("")));
+    const bytes = XLSX.CFB.write(zip, { type: "buffer", fileType: "zip" }) as Uint8Array;
+
+    const result = await readSpreadsheetWorkbook("list.xlsx", new Uint8Array(bytes).slice().buffer);
+    expect(result.ok && result.workbook.sheets[0].rows.map((row) => row.cells[0])).toEqual([
+      new Date("2026-03-04T09:30:00Z"),
+      new Date("2026-03-04T09:00:00Z"),
+      new Date("2026-03-04T00:00:00Z"),
+      ...texts.slice(3),
+    ]);
   });
 
   it("names a CSV sheet after its file and rejects an empty one", async () => {

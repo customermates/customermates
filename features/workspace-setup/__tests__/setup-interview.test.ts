@@ -71,7 +71,7 @@ describe("workspace setup interview", () => {
     expect(setupPartVisible("teamSize", {})).toBe(true);
   });
 
-  it("requires only who the owner works with, what they track and the example records", () => {
+  it("requires only who the owner works with, what they track and what the workspace starts with", () => {
     expect(SETUP_QUESTION_PARTS.filter((part) => !part.optional).map((part) => part.id)).toEqual([
       "workWith",
       "purpose",
@@ -81,6 +81,7 @@ describe("workspace setup interview", () => {
       format: "singleChoice",
       options: [
         { id: "sampleData", labelKey: "WorkspaceSetup.options.existingData.sampleData", preselected: true },
+        { id: "ownList", labelKey: "WorkspaceSetup.options.existingData.ownList" },
         { id: "empty", labelKey: "WorkspaceSetup.options.existingData.empty" },
       ],
     });

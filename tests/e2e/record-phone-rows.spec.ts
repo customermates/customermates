@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import type { Page } from "@playwright/test";
+import { devices, type Page } from "@playwright/test";
 
 import { test, expect, collectPageErrors, desktopOnly } from "./fixtures";
 import { presetId } from "../../features/records/crm-preset";
@@ -63,6 +63,39 @@ test("phone rows load more per group until every record of the group is reachabl
   expect(errors).toEqual([]);
 });
 
+for (const [device, expected] of [
+  ["iPhone 13", { table: false, phoneRows: true }],
+  ["Desktop Chrome", { table: true, phoneRows: false }],
+] as const)
+  test.describe(`a list opened by a link, ${device}`, () => {
+    const { defaultBrowserType: _browser, ...use } = devices[device];
+    test.skip(({ browserName }) => browserName !== "chromium", "Only Chromium turns any project into another device");
+    test.use(use);
+
+    test("the page of the server already holds the layout of the device", async ({ page, companyId }) => {
+      const errors = collectPageErrors(page);
+      const typeId = presetId(companyId, "deal");
+      const name = "Deal of the first drawing";
+      await page.goto(pagePath(page, `/records/${typeId}`));
+      await create(page, {
+        typeId,
+        fields: [{ fieldId: presetId(companyId, "deal.name"), value: { kind: "text", value: name } }],
+      });
+
+      const html = await (await page.request.get(pagePath(page, `/records/${typeId}`))).text();
+      expect(html).toContain(name);
+      expect({
+        table: /<table[^>]*data-slot="table"/.test(html),
+        phoneRows: /<ul[^>]*data-phone-rows/.test(html),
+      }).toEqual(expected);
+
+      await page.reload();
+      await expect(recordItem(page, name)).toBeVisible();
+      await expect(page.locator("ul[data-phone-rows]")).toHaveCount(expected.phoneRows ? 1 : 0);
+      expect(errors).toEqual([]);
+    });
+  });
+
 test("sub-list phone rows open the record on tap", async ({ page, companyId }) => {
   test.setTimeout(180000);
   const errors = collectPageErrors(page);
@@ -95,7 +128,7 @@ test("the row's More actions trigger sits on a solid surface on keyboard focus a
   page,
   companyId,
 }) => {
-  desktopOnly("Touch shows no More actions trigger; a long press on the row opens the same menu");
+  desktopOnly("On touch the More actions trigger is always visible and has a place of its own");
   test.setTimeout(180000);
   const errors = collectPageErrors(page);
   const id = (key: string) => presetId(companyId, key);

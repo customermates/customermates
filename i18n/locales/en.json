@@ -49,7 +49,7 @@
       "debounceSeconds": "Debounce",
       "delete": "Moved to Trash",
       "deletePermanently": "Permanently deleted",
-      "disabledReason": "Disabled reason",
+      "disabledReason": "Reason for switching off",
       "effectiveAt": "Effective from",
       "isNewCompany": "First user in the workspace",
       "leftAt": "Left the workspace",
@@ -826,7 +826,7 @@
       "history": "Chat history",
       "imageNotAvailable": "Image not available",
       "linkCopied": "Link copied",
-      "loadChatFailed": "The chat couldn’t be loaded. Select it again to retry.",
+      "loadChatFailed": "The chat couldn’t be loaded. Choose it again to retry.",
       "loadingChat": "Loading chat…",
       "loadingOlderMessages": "Loading older messages",
       "loadMoreChats": "Load more chats",
@@ -876,7 +876,7 @@
       "planRequired": "Running agents on your own key is not included in the current plan",
       "provider": "The provider returned an error ({code})",
       "queueExpired": "No runner or agent picked the run up within 15 minutes",
-      "ruleInactive": "The automation was turned off or deleted before the run started",
+      "ruleInactive": "The automation was switched off or deleted before the run started",
       "runnerFailed": "The CLI on the runner failed",
       "runnerFailedDetail": "The CLI on the runner failed: {detail}",
       "runnerRevoked": "The runner was revoked",
@@ -892,7 +892,7 @@
       "failed": "Failed",
       "queued": "Queued",
       "running": "Running",
-      "succeeded": "Completed",
+      "succeeded": "Succeeded",
       "timedOut": "Timed out"
     },
     "title": "Recent agent runs",
@@ -966,7 +966,7 @@
   },
   "AgentsPage": {
     "allRuns": "All runs in Automations",
-    "description": "Pick one per automation. Set up as many as you like here.",
+    "description": "Choose one per automation. Set up as many as you like here.",
     "keyChecked": "checked {date}",
     "keyCount": "{count, plural, one {# key} other {# keys}}",
     "keyLastUsed": "last used {date}",
@@ -1001,7 +1001,7 @@
     "stepAgent": "Connect your AI agent",
     "stepContacts": "Add your contacts",
     "stepInbox": "Connect your inbox",
-    "stepPlan": "Pick a plan"
+    "stepPlan": "Choose a plan"
   },
   "ApiKeyModal": {
     "addDescription": "Create a key for your own integration, or choose an AI client for guided setup.",
@@ -1011,7 +1011,7 @@
     "keyCreated": "API key created successfully",
     "keyWarning": "Make sure to copy this key now. You won't be able to see it again. The key should only be used with caution because others could impersonate you if the key gets lost.",
     "newTitle": "New API key",
-    "quickDescription": "Pick the AI you use and we'll show only the setup it needs.",
+    "quickDescription": "Choose the AI you use and we'll show only the setup it needs.",
     "quickTitle": "Quick connections",
     "standardDescription": "Choose a name and an optional expiration date.",
     "standardTitle": "Standard API key",
@@ -1069,7 +1069,7 @@
     "oauthCodeVerificationFailed": "The sign-in could not be verified. Please try again.",
     "oauthProviderNotFound": "This sign-in provider is not available.",
     "payloadExpired": "The sign-in took too long. Please try again.",
-    "signupDisabled": "Registration with this provider is disabled.",
+    "signupDisabled": "Registration with this provider is switched off.",
     "stateMismatch": "The sign-in session did not match. Please try again.",
     "unableToCreateSession": "Your session could not be created. Please try again.",
     "unableToCreateUser": "Your account could not be created. Please try again.",
@@ -1111,11 +1111,11 @@
       "event": "Event",
       "field": "Field",
       "fixConditions": "Complete every condition or remove it.",
-      "fixEffect": "Complete this action.",
+      "fixEffect": "Complete this step.",
       "fixTrigger": "Complete the trigger: choose a field and a valid value.",
       "incomplete": "This automation is not complete yet.",
       "keptCondition": "This condition was set outside the builder. It cannot be edited here and stays as it is.",
-      "keptEffect": "This action ({kind}) was set outside the builder. It cannot be edited here and stays as it is.",
+      "keptEffect": "This step ({kind}) was set outside the builder. It cannot be edited here and stays as it is.",
       "keptTrigger": "This trigger was set outside the builder. It cannot be edited here and stays as it is.",
       "keptTriggerReplace": "Choose a different trigger",
       "linkTo": "Link to the triggering record as",
@@ -1155,13 +1155,15 @@
       "unexpectedError": "Something went wrong on our side.",
       "webhookDisabled": "The webhook is switched off.",
       "webhookMissing": "The webhook no longer exists.",
-      "webhookNotSubscribed": "The webhook has not selected the event for automations."
+      "webhookNotSubscribed": "The webhook does not subscribe to the event for automations."
     },
     "disabledReason": {
+      "adminPaused": "Switched off by an admin. Only its owner can switch it on again.",
       "disabledByUser": "Switched off.",
       "ownerInactive": "Switched off because its owner is no longer an active member.",
       "ownerMissing": "Switched off because it has no owner.",
-      "planPaused": "Switched off because the plan allows fewer active automations. It switches on again when the plan does."
+      "planPaused": "Switched off because the plan does not allow it. It switches on again when the plan does.",
+      "repeatedFailures": "Switched off because its last runs all failed. Look at its runs, fix the cause and switch it on again."
     },
     "effect": {
       "agent": "Ask an agent",
@@ -1180,7 +1182,6 @@
       "title": "Runs of “{name}”"
     },
     "lastRun": "Last run {time}",
-    "neverRun": "Not run yet",
     "new": "New automation",
     "notificationKind": {
       "dueToday": "Due today",
@@ -1217,7 +1218,7 @@
     },
     "remindBefore": "Remind me about {field}",
     "status": {
-      "applied": "Done",
+      "applied": "Succeeded",
       "failed": "Failed",
       "queued": "Queued",
       "running": "Running",
@@ -1293,15 +1294,14 @@
       "runsTab": "Runs",
       "switchOn": "Switch on",
       "webhook": "Webhook",
-      "webhookNoneSubscribed": "No webhook has selected the event for automations yet. Select it in the settings of a webhook.",
+      "webhookNoneSubscribed": "No webhook subscribes to the event for automations yet. Choose it in the settings of a webhook.",
       "webhookRestricted": "Your role cannot see the webhooks of this workspace, so this step keeps the webhook it has.",
       "when": "When"
     },
     "canvas": {
-      "addHere": "Add a step here",
+      "addAfter": "Add a step after “{step}”",
       "addStep": "Add step",
       "agentPlaceholder": "Write what the agent should do",
-      "agentStep": "Ask the agent",
       "chooseEvents": "Choose the events that start it",
       "closeStep": "Close step",
       "copyName": "{name} (copy)",
@@ -1385,6 +1385,13 @@
         "title": "Set a field"
       },
       "title": "Add a step"
+    },
+    "pausedReason": {
+      "adminPaused": "Paused by an admin",
+      "ownerInactive": "Owner no longer active",
+      "ownerMissing": "No owner",
+      "planPaused": "Plan does not allow it",
+      "repeatedFailures": "Last runs failed"
     },
     "preview": {
       "alreadyFired": "{count, plural, one {# record has already run} other {# records have already run}}",
@@ -1521,7 +1528,7 @@
       "option": "An option used here is no longer available. Choose another one.",
       "runner": "The runner chosen here is no longer available. Choose another one.",
       "webhook": "The webhook chosen here is switched off or no longer exists. Choose another one.",
-      "webhookEvent": "The webhook chosen here has not selected the event for automations, so this step would be skipped. Select the event on the webhook or choose another one."
+      "webhookEvent": "The webhook chosen here does not subscribe to the event for automations, so this step would be skipped. Choose the event on the webhook or choose another one."
     }
   },
   "Booking": {
@@ -1742,7 +1749,7 @@
     },
     "resolve": "Go to “{query}”",
     "resolveNoCredits": "You have no AI credits left, so this request can't be resolved.",
-    "resolveUnavailable": "Resolving requests isn't available right now. Pick a result or try again later.",
+    "resolveUnavailable": "Resolving requests isn't available right now. Choose a result or try again later.",
     "resolving": "Finding the best match…",
     "synonyms": {
       "action": {
@@ -1858,8 +1865,9 @@
       "breadcrumb": "Breadcrumb",
       "explainField": "About {field}",
       "hidePassword": "Hide password",
-      "selectOption": "Select an option",
+      "selectOption": "Choose an option",
       "showPassword": "Show password",
+      "suggestions": "Suggestions",
       "switchToBoardViewDisabled": "This list has no field to group by",
       "switchToCalendarViewDisabled": "This list has no date field for a calendar",
       "themeSwitcher": "Theme switcher",
@@ -2163,7 +2171,7 @@
       "routineAdminRequired": "Only an admin can pause or delete scheduled automations.",
       "routineAiWorkPaused": "AI work is paused by Customermates. Workspace admins cannot resume it; try again after Customermates resumes service.",
       "routineDeleteHasRunningRun": "Wait for the active run to finish before deleting this automation.",
-      "routineEditNotOwner": "Only the automation owner can change its setup or activation.",
+      "routineEditNotOwner": "Only the owner of an automation can change it or switch it on.",
       "routineLimitReached": "Your plan includes {limit} scheduled automations per user. Upgrade your plan for a higher allowance.",
       "routineNotFound": "Automation ID not found or not accessible.",
       "routineOwnerIneligible": "The owner of the automation must be an active member of this workspace.",
@@ -2171,14 +2179,14 @@
       "routineRunNotOwner": "Only the owner of this automation can run it, because it spends their AI credits.",
       "routineRunNowRequiresSchedule": "Only automations on a schedule can be tested manually.",
       "routineScheduleInvalid": "That schedule is not a valid cron expression.",
-      "routineScheduleRequired": "Choose a schedule or a one-off date for this automation.",
+      "routineScheduleRequired": "Choose a schedule for this automation.",
       "routineScheduleTooFrequent": "This schedule runs too often. Scheduled automations can run at most once every 15 minutes.",
       "routinesCloudOnly": "Scheduled automations are available on Customermates Cloud only. On a self-hosted instance, use other automations or connect an AI client through the MCP server.",
       "routinesRequireCloud": "Scheduled automations run on Customermates Cloud. A self-hosted instance cannot run them.",
       "routinesRequirePlan": "Scheduled automations are not included in the Free plan. Upgrade to Starter ({price} per user per month) to use them.",
       "routineTestRequiresEnabled": "Switch on the automation before testing it.",
       "routineTimeZoneInvalid": "That time zone is not supported.",
-      "routineTriggerEventsRequired": "Select at least one event for this automation.",
+      "routineTriggerEventsRequired": "Choose at least one event for this automation.",
       "salesNavigatorNotAvailable": "This LinkedIn account doesn't have Sales Navigator connected.",
       "salesNavigatorRequiresLinkedin": "Sales Navigator requires a connected LinkedIn account, but this account is {provider}.",
       "sendEmailTargetRequired": "Choose a conversation or an account to send from.",
@@ -2221,9 +2229,9 @@
       "webhookDeliveryInProgress": "This delivery is still being sent. Resend it once it has succeeded or failed.",
       "webhookDeliveryNotFound": "Webhook delivery ID not found or not accessible.",
       "webhookDestinationNotAllowed": "This destination is not allowed. Use a public address.",
-      "webhookDisabled": "This webhook is turned off or no longer subscribes to this event. Turn it on or subscribe to the event, then resend.",
+      "webhookDisabled": "This webhook is switched off or no longer subscribes to this event. Switch it on or subscribe to the event, then resend.",
       "webhookEndpointInvalid": "Enter an HTTP or HTTPS webhook URL with a valid host and no username or password.",
-      "webhookEventsRequired": "Select at least one event.",
+      "webhookEventsRequired": "Choose at least one event.",
       "webhookHeaderNameInvalid": "Header names may only contain letters, digits and HTTP token characters.",
       "webhookHeaderNameReserved": "This header is set automatically and cannot be overridden.",
       "webhookHeadersRequireHttps": "Custom headers require an HTTPS endpoint.",
@@ -2231,9 +2239,9 @@
       "webhookHeadersTooMany": "Too many headers.",
       "webhookHeaderValueInvalid": "Header values may only contain Latin-1 text, without line breaks or control characters.",
       "webhookNotFound": "Webhook ID not found or not accessible.",
-      "webhookTriggerRequired": "Choose which field changes or conditions trigger this webhook before turning it back on.",
+      "webhookTriggerRequired": "Choose which field changes or conditions trigger this webhook before switching it back on.",
       "webhookUrlTooLong": "Use a webhook URL with at most {maximum} characters.",
-      "widgetDisplayTypeUnsupported": "This chart style does not fit the selected grouping. Choose another style or change the grouping.",
+      "widgetDisplayTypeUnsupported": "This chart style does not fit the chosen grouping. Choose another style or change the grouping.",
       "widgetKindImmutable": "A widget's type cannot be changed after it is created.",
       "widgetLayoutChanged": "The dashboard changed in the meantime. It was reloaded, so arrange the widgets again.",
       "widgetLayoutOverlap": "This position overlaps another widget. Choose a free spot on the 12-column grid or leave the layout out to place the widget automatically.",
@@ -2343,9 +2351,9 @@
       },
       "public_link": {
         "allowed": "Public links allowed",
-        "blocked": "Public links turned off",
+        "blocked": "Public links switched off",
         "created": "Public link created",
-        "revoked": "Public link turned off"
+        "revoked": "Public link switched off"
       },
       "record": {
         "created": "Record created",
@@ -2494,10 +2502,10 @@
         "routines": "Name",
         "trash": "Name",
         "webhookDeliveries": "URL or event",
-        "webhooks": "URL"
+        "webhooks": "URL or description"
       },
-      "selectionLimit": "You can select up to {count} values.",
-      "selectOperator": "Select a condition…",
+      "selectionLimit": "You can choose up to {count} values.",
+      "selectOperator": "Choose a condition…",
       "unavailableValue": "Filter not available"
     },
     "imageAlt": {
@@ -2513,8 +2521,8 @@
       "confirmEmail": "Confirm email",
       "confirmPassword": "Confirm password",
       "country": "Country",
-      "datePlaceholder": "Pick a date",
-      "dateRangePlaceholder": "Pick a range",
+      "datePlaceholder": "Choose a date",
+      "dateRangePlaceholder": "Choose a range",
       "description": "Description",
       "displayLanguage": "Display language",
       "displayOptions": {
@@ -2628,6 +2636,7 @@
     "sidebar": {
       "description": "Displays the mobile sidebar.",
       "resize": "Resize sidebar. Drag or use arrow keys to resize; double-click or press Enter to reset.",
+      "skip": "Skip to content",
       "title": "Sidebar",
       "toggle": "Toggle sidebar"
     },
@@ -2653,7 +2662,7 @@
         "displayName": "Display name",
         "email": "Email",
         "emailAddress": "Email address",
-        "enabled": "Enabled",
+        "enabled": "Active",
         "entity": "Record",
         "event": "Event",
         "events": "Events",
@@ -2706,7 +2715,9 @@
       "paginationRange": "{from}-{to} of {total}",
       "previousPage": "Previous page",
       "rowsPerPage": "Rows per page",
-      "search": "Search…"
+      "search": "Search…",
+      "sortedAscending": "Sorted by {column}, ascending",
+      "sortedDescending": "Sorted by {column}, descending"
     },
     "themes": {
       "dark": "Dark",
@@ -2888,6 +2899,7 @@
   "ConnectedApps": {
     "disconnectAccountDescription": "{name} loses access to your whole account, in every workspace, at once. To use it again, connect it again and approve the access.",
     "disconnectDescription": "{name} loses access to this workspace at once. To use it again, connect it again and approve the access.",
+    "disconnectNamed": "Disconnect {name}",
     "disconnectTitle": "Disconnect this app?",
     "empty": "No AI app is connected yet. Connect Claude, ChatGPT or another AI app to work with this workspace from there.",
     "toastDisconnected": "App disconnected"
@@ -3010,7 +3022,7 @@
     "automation": {
       "agent": "Agent",
       "ai": "Create with AI",
-      "blankDescription": "An empty chain. Pick a trigger, then add steps.",
+      "blankDescription": "An empty chain. Choose a trigger, then add steps.",
       "exact": "Exact",
       "placeholder": "Describe what should happen, or search templates"
     },
@@ -3081,7 +3093,7 @@
       "kind": {
         "activityTimelineDescription": "Follow record changes, messages, and account or calendar activity in time order.",
         "change": "Choose another widget",
-        "description": "Pick a format and choose the data yourself.",
+        "description": "Choose a format and the data yourself.",
         "scratchTitle": "Start from scratch",
         "title": "Choose a widget"
       },
@@ -3172,6 +3184,7 @@
       "action": "Export as JSON",
       "failed": "The records could not be exported. Check your filters and permissions.",
       "success": "{count, plural, one {# record exported} other {# records exported}}.",
+      "tooLarge": "One export can hold at most {records, number} records and {links, number} links. Filter the list and export it in parts.",
       "xlsxAction": "Export as Excel (.xlsx)"
     },
     "import": {
@@ -3248,7 +3261,7 @@
       "leftOut": "{count, plural, one {# column is} other {# columns are}} left out: {columns}.",
       "linksStayEmpty": "Those links stay empty.",
       "lookupFailed": "The existing records could not be loaded. Close the dialog and try again.",
-      "mappingHint": "Pick the field each column fills. Columns you skip are not imported.",
+      "mappingHint": "Choose the field each column fills. Columns you skip are not imported.",
       "matchBy": "Match existing records by",
       "matchHint": "Rows without a matching record are skipped. Empty cells keep the current value.",
       "missingFields": "New records need {fields}, but no column fills {count, plural, one {it} other {them}}. Map a column or add one to your file.",
@@ -3297,7 +3310,7 @@
     "board": {
       "chooseField": "Group by field",
       "createField": "Create a single-choice field",
-      "promptBody": "Pick a field to group by. Each value becomes a column on the board.",
+      "promptBody": "Choose a field to group by. Each value becomes a column on the board.",
       "promptTitle": "Choose how to group this board"
     },
     "boardKeyboardInstructions": "Press Enter to open a record. Press Space to pick it up. Use the left and right arrow keys to choose a group, then press Space to move it. Press Escape to cancel.",
@@ -3347,6 +3360,7 @@
     "rowActions": "Row actions",
     "selectAllRows": "Select all rows",
     "selectGroup": "Select group {group}",
+    "selectNamed": "Select {name}",
     "selectRow": "Select row {id}",
     "share": {
       "descriptionDashboard": "Teammates see the same widgets and layout. Every number is calculated with their own access, so nobody sees records their role hides.",
@@ -3379,9 +3393,9 @@
         "optionDescriptionList": "Public, no sign-in: anyone with the link sees this table with its visible columns. Everyone in this workspace sees it too.",
         "permissionDenied": "Your role may not publish views by public link. Ask an admin.",
         "published": "Public link created",
-        "revoked": "Public link turned off",
+        "revoked": "Public link switched off",
         "saveToCreate": "Save to create the link.",
-        "workspaceDisabled": "Public links are turned off for this workspace in Settings › General."
+        "workspaceDisabled": "Public links are switched off for this workspace in Settings › General."
       },
       "readOnly": "Shared by {name} · read-only",
       "roles": "Selected roles",
@@ -3399,6 +3413,12 @@
       "workspace": "Everyone in this workspace",
       "workspaceDescription": "All members see it next to their own views."
     },
+    "sortCancelled": "Cancelled moving {name}.",
+    "sortDropped": "Placed {name}.",
+    "sortInstructions": "Press Space or Enter to pick up an entry. Use the arrow keys to move it, Space or Enter to drop it, and Escape to cancel.",
+    "sortMoved": "{name} is now at place {place} of {total}.",
+    "sortMovedInGroup": "{name}: {group}, place {place} of {total}.",
+    "sortPickedUp": "Picked up {name}.",
     "summaries": "Summaries",
     "views": {
       "activityCount": "{count, plural, one {# activity} other {# activities}}",
@@ -3621,17 +3641,12 @@
     "configureField": "Edit field {field}",
     "donePersonalizing": "Done",
     "editInConfigure": "Edit in Data model",
-    "fieldCancelled": "Cancelled moving {field}.",
-    "fieldDropped": "Placed {field}.",
-    "fieldMoved": "Moved {field} to {target}.",
-    "fieldPickedUp": "Picked up {field}.",
     "hideField": "Hide {field} from details",
     "overview": "Overview",
     "panelSwitcher": "Detail panels",
     "personalize": "Customize",
     "pinField": "Pin {field} to the overview",
     "pinMore": "Pin or unpin fields",
-    "reorderInstructions": "Press Space or Enter to pick up a field. Use the arrow keys to move it, Space or Enter to drop, and Escape to cancel.",
     "showField": "Show {field} in details",
     "unpinField": "Unpin {field} from the overview"
   },
@@ -3657,14 +3672,21 @@
     "invalidInviteLink": "The invitation link you used is not valid or may have been altered. Ask a workspace admin for a new invitation link to continue your registration.",
     "invalidOnboardingIntent": "This onboarding link is not valid. Return to onboarding or reopen the original invitation link.",
     "inviteLinkExpired": "The invitation link you tried to use has expired and can no longer be used. Ask a workspace admin for a new invitation link to complete your account setup.",
-    "newVersion": "A new version of Customermates is available. Reload the page, then try again.",
+    "newVersion": "Part of the page could not be loaded. The connection may have broken off, or there is a new version of Customermates. Reload the page.",
     "onboardingSessionExpired": "This onboarding session has expired. Reopen the original invitation link or choose how to get started again.",
     "reload": "Reload",
     "retry": "Try again",
-    "subtitle": "Oops! Something went wrong",
-    "title": "Well, that's awkward",
-    "transportInterrupted": "The connection was interrupted. The change may already have been applied, so check the current state before trying again.",
+    "subtitle": "The page could not be opened.",
+    "title": "Something went wrong",
+    "transportInterrupted": "The connection was interrupted. If you had just changed or sent something, check whether it went through before you try again.",
     "unexpectedError": "An unexpected error occurred. Please try again."
+  },
+  "ExampleRecords": {
+    "confirmMessage": "{count, plural, one {# example record goes} other {# example records go}} to the trash. You can restore {count, plural, one {it} other {them}} there for 30 days. Your own records stay, and so do examples you have changed.",
+    "confirmTitle": "Remove the examples?",
+    "notice": "{count, plural, one {# example record from the setup is still here.} other {# example records from the setup are still here.}}",
+    "remove": "Remove the examples",
+    "removed": "{count, plural, one {# example removed} other {# examples removed}}"
   },
   "FAQSection": {
     "contactCta": "Contact us →",
@@ -3827,6 +3849,9 @@
     "draftReview": {
       "attachments": "{count, plural, one {# attachment} other {# attachments}}",
       "discard": "Discard draft",
+      "discardConfirmDescription": "The draft for {name} is deleted for good. This cannot be undone.",
+      "discardConfirmTitle": "Discard this draft?",
+      "discarded": "Draft discarded",
       "doneBody": "Sent: {sent}. Kept for later: {kept}.",
       "doneTitle": "All drafts reviewed",
       "draftBadge": "Draft",
@@ -3898,7 +3923,7 @@
     "resyncThread": "Resync conversation",
     "resyncThreadDone": "Conversation refreshed",
     "resyncThreadFailed": "Could not refresh the conversation",
-    "selectThread": "Select a conversation from the inbox",
+    "selectThread": "Choose a conversation from the inbox",
     "senderUnknown": "Unknown",
     "senderUnknownSender": "Unknown sender",
     "senderYou": "You",
@@ -4053,7 +4078,7 @@
     "searchLabel": "Search shortcuts",
     "searchPlaceholder": "Search shortcuts…",
     "singleKey": {
-      "description": "C, /, V, ? and the G sequences. Turn them off if you use speech input or press keys by accident.",
+      "description": "C, /, V, ? and the G sequences. Switch them off if you use speech input or press keys by accident.",
       "label": "Single-key shortcuts"
     },
     "then": "then",
@@ -4305,6 +4330,7 @@
   "NotFoundPage": {
     "body": "This page does not exist or has moved.",
     "ctaLabel": "Back to home",
+    "dashboardLabel": "Open dashboard",
     "documentTitle": "Page not found | Customermates",
     "title": "Page not found"
   },
@@ -4318,8 +4344,8 @@
     "instantIntro": "Something needs your attention in Customermates:",
     "manageNotifications": "Manage notifications",
     "title": "News from your workspace",
-    "turnOffKind": "Turn off this kind",
-    "turnOffNamedKind": "Turn off {kind}"
+    "turnOffKind": "Switch off this kind",
+    "turnOffNamedKind": "Switch off {kind}"
   },
   "Notifications": {
     "bellLabelUnread": "Notifications, {count} unread",
@@ -4350,6 +4376,7 @@
     },
     "markAllRead": "Mark all as read",
     "markRead": "Mark as read",
+    "markReadNamed": "Mark “{title}” as read",
     "pageFilters": {
       "all": "All",
       "dueToday": "Due today",
@@ -4361,8 +4388,7 @@
     "preferences": {
       "description": "The Notifications page always shows everything. Choose here how often each kind from this workspace also reaches you by email.",
       "emailNotConfigured": "Email is not configured on this server, so notifications reach you on the Notifications page only. The person who runs the server can set up email delivery.",
-      "kind": "Kind",
-      "kindOffNotice": "Emails for “{kind}” are turned off.",
+      "kindOffNotice": "Emails for “{kind}” are switched off.",
       "modeLabel": "Email for {kind}",
       "pause": "Pause emails from this workspace until",
       "pauseDate": "Date until which emails are paused",
@@ -4375,15 +4401,15 @@
     "settings": "Notification settings",
     "turnOff": {
       "body": "{email} will no longer get emails for “{kind}” from {workspace}. They can be switched back on under Profile & preferences.",
-      "confirm": "Turn off emails",
+      "confirm": "Switch off emails",
       "doneBody": "{email} no longer gets emails for “{kind}” from {workspace}. Sign in to switch them back on under Profile & preferences.",
-      "doneTitle": "These emails are turned off",
+      "doneTitle": "These emails are switched off",
       "expiredBody": "Links in notification emails work for 30 days. Open the link in a newer email, or sign in and change your emails under Profile & preferences.",
       "expiredTitle": "This link has expired",
       "invalidBody": "Open the link from the notification email again, or sign in and change your emails under Profile & preferences.",
       "invalidTitle": "This link is not valid",
       "openSettings": "Open Profile & preferences",
-      "title": "Turn off these emails?"
+      "title": "Switch off these emails?"
     },
     "unread": "Unread"
   },
@@ -4408,51 +4434,11 @@
     "invitationFrom": "Invitation from {inviterName}",
     "invitedAgreeToTerms": "I agree to comply with the <termsOfServiceLink>Terms</termsOfServiceLink> and have read the <dpaLink>DPA</dpaLink> and <dataPrivacyLink>Privacy Policy</dataPrivacyLink>."
   },
-  "OnboardingPlaybooks": {
-    "agencies": {
-      "description": "Briefs, pitches and retainers with several people on the client side.",
-      "followUps": "Briefs and pitches go cold quickly. Every open conversation has an owner, a next step and a date.\n\n## Steps\n1. Reply to a new brief or request within 1 business day.\n2. After a call, send a recap with decisions, open questions and the next step the same day.\n3. After sending a proposal, check in after 3 business days and offer to walk through it.\n4. If there is no answer, follow up after 7 business days with one useful addition, for example a timeline or an example of similar work.\n5. After a third message without an answer, ask whether to close the topic for now and note a next step for 30 days later.\n6. When a pitch is lost, thank them, ask for the reason and note it on the conversation.",
-      "label": "Agencies",
-      "salesPlaybook": "## How we win work\nNew projects come from briefs, referrals and existing clients asking for more. Clients buy a team they trust to deliver on time.\n\n## Answering a brief or scope request\n1. Confirm we received it and say when they will hear from us.\n2. Ask what we need to scope it: goal, deadline, budget range, who signs off and what success looks like.\n3. Suggest a short call to go through the brief, with two concrete time slots.\n4. Do not quote a fixed price before the scope is clear. If asked, give a range and the assumptions behind it.\n\n## After a pitch or proposal\n- Send the proposal to every decision maker we know of, with a short summary and the next step.\n- Agree on a decision date during the call if possible.\n- When the client goes quiet, follow the follow-up rules.\n\n## Existing clients\n- Answer a change request by confirming what changes in scope, timeline and cost before work starts.\n- Never promise a delivery date the project lead has not confirmed.",
-      "toneOfVoice": "## How we sound\nFriendly, confident and organised. We write as one team: we, not I.\n\n## Rules\n- Lead with what the client needs to know or decide.\n- Use bullet points for scope, dates and open questions.\n- Keep LinkedIn messages to a few lines and move details to email or a call.\n- Start formal with new contacts and match the client after that.\n- No jargon the client did not use first, no emojis in a first message.\n- End every message with a clear next step."
-    },
-    "consultants": {
-      "description": "Discovery calls, proposals and engagements that start from relationships.",
-      "followUps": "Follow-ups keep conversations moving without pushing. Every open conversation has a next step and a date.\n\n## Steps\n1. Reply to every new message from a client or prospect within 1 business day, even if only to say when the full answer comes.\n2. After a discovery call, send a summary with the agreed next step the same day.\n3. After sending a proposal, check in after 3 business days with one short question, for example whether the scope fits.\n4. If there is still no answer, follow up once more after 7 business days and offer to adjust the scope or the timing.\n5. After a third message without an answer, stop and note a next step for 30 days later, unless the client named another date.\n6. When a client says no, thank them, ask what made the difference and close the conversation.",
-      "label": "Consultants",
-      "salesPlaybook": "## How we win work\nMost work comes from introductions and people who already know us. A first conversation is about the client's problem, not about our services.\n\n## Answering a scope request\n1. Thank them and repeat the problem in their words in one sentence.\n2. Ask the questions we need before we can scope: goal, timeline and who decides.\n3. Offer a short call with two concrete time slots instead of sending a price straight away.\n4. If they ask for a rough figure, give a range and say what it depends on. Only use rates the owner has confirmed.\n\n## After a proposal\n- Send the proposal with a one-paragraph summary of the recommended option.\n- Name the next step and the date we will check in.\n- When the client goes quiet, follow the follow-up rules.\n\n## What we never do\n- Promise results, dates or prices the owner has not confirmed.\n- Talk about one client's work with another client.",
-      "toneOfVoice": "## How we sound\nCalm, clear and specific, like a trusted advisor: short paragraphs, plain words, no buzzwords.\n\n## Rules\n- Open with the person's name and get to the point in the first sentence.\n- Ask one question per message where possible, so the reply is easy.\n- Use the client's own words for their problem.\n- Stay formal until the client switches to first names.\n- Sign off with the first name and keep LinkedIn messages free of long signatures.\n- No exclamation marks in a first message, no emojis unless the client uses them."
-    },
-    "followUpsWhenToUse": "When a client conversation needs a reply or a follow-up, or a proposal or quote is waiting for an answer.",
-    "freelancers": {
-      "description": "Project requests, quotes and clients you look after on your own.",
-      "followUps": "A missed follow-up is often a missed project. Every open request has a next step and a date.\n\n## Steps\n1. Reply to a new request within 1 business day, even if only to say when the quote comes.\n2. Send the quote by the time I promised.\n3. Check in 3 business days after the quote with one short question.\n4. Follow up once more after 7 business days and offer a call or a smaller first step.\n5. After a third message without an answer, stop and note a next step for 30 days later.\n6. When a project ends, ask for feedback and set a check-in for future work.",
-      "label": "Freelancers",
-      "salesPlaybook": "## How I win work\nWork comes from referrals, past clients, platforms and LinkedIn. Clients want to know quickly whether I can do the job, when, and roughly for how much.\n\n## Answering a project request\n1. Reply quickly and personally, and mention one detail from their message.\n2. Ask what I need for a quote: scope, deadline, budget range and how they want to work together.\n3. Say when I am available and suggest a short call if the scope is unclear.\n4. Send a quote only for a clear scope. For a rough question, give my day rate or a range and say what it depends on, using only rates I have confirmed.\n\n## After a quote\n- Restate what is included and what is not.\n- Name the next step: a call, a signature or a start date.\n- When the client goes quiet, follow the follow-up rules.\n\n## Boundaries\n- No unpaid work beyond a short call.\n- No commitment to dates before the project is confirmed.",
-      "toneOfVoice": "## How I sound\nPersonal, direct and reliable. I write as myself, in the first person.\n\n## Rules\n- Short messages, one topic each.\n- Stay formal until the client uses first names, then do the same.\n- Be concrete about availability, price and next steps.\n- Friendly, but no paragraphs of small talk before the point.\n- No emojis in a first message; mirror the client after that."
-    },
-    "guide": {
-      "intro": "This workspace started from the {playbook} playbook. Mate reads these pages before it drafts a reply or suggests a next step. Edit them until they sound like you: your services, your prices and your way of writing."
-    },
-    "pages": {
-      "followUps": "Follow-up rules",
-      "guide": "Operating Guide",
-      "salesPlaybook": "Sales playbook",
-      "toneOfVoice": "Tone of voice"
-    },
-    "smb": {
-      "description": "Customer enquiries, quotes and repeat customers across email and chat.",
-      "followUps": "A quick answer often decides who gets the order. Every open enquiry has a next step and a date.\n\n## Steps\n1. Reply to every enquiry within 1 business day.\n2. Send a quote within 2 business days, or say when it will come.\n3. Check in 3 business days after sending a quote and ask whether anything is unclear.\n4. Before a quote expires, write once more and mention until when it is valid.\n5. If there is still no answer, close the enquiry and note the reason.\n6. After an order is done, thank the customer and ask whether they would recommend us.",
-      "label": "Small businesses",
-      "salesPlaybook": "## How we win customers\nCustomers find us through our website, recommendations and messages. They expect a quick, clear answer and a fair quote.\n\n## Answering an enquiry or quote request\n1. Thank them and answer the question they asked first.\n2. Ask only for what we need to quote: what, how many, where and by when.\n3. Send the quote with what is included, the price from our price list and how long it is valid.\n4. If we cannot help, say so politely and, where possible, suggest who can.\n\n## After a quote\n- Offer to answer questions by phone or message.\n- Name the next step, for example confirming the order or booking a date.\n- When the customer goes quiet, follow the follow-up rules.\n\n## What we never do\n- Quote prices that are not in our price list or confirmed by the owner.\n- Promise delivery dates we have not checked.",
-      "toneOfVoice": "## How we sound\nFriendly, helpful and down to earth. We write the way we talk to customers in person.\n\n## Rules\n- Greet by name and answer in the first sentence.\n- Use plain words and explain anything technical briefly.\n- Short paragraphs, with lists for prices, dates and options.\n- Stay formal unless the customer writes informally.\n- Thank customers for their order, and for their patience when something takes longer.\n- Emojis only in chat apps, and only when the customer uses them."
-    }
-  },
   "OnboardingWizard": {
     "ai": {
       "app": {
         "grok": {
-          "botSteps": "Grok Bot: under Connect apps, choose Add a custom connector, pick Remote HTTPS and paste the URL as the Server URL. Add the HTTP header x-api-key with a standard API key from Settings › Connections.",
+          "botSteps": "Grok Bot: under Connect apps, choose Add a custom connector, then Remote HTTPS, and paste the URL as the Server URL. Add the HTTP header x-api-key with a standard API key from Settings › Connections.",
           "description": "Grok chat signs in to Customermates with OAuth, so no API key is needed.",
           "steps": "Open grok.com/connectors, click New Connector, choose Custom and paste the URL. Sign in to Customermates and approve access. On Grok Business or Enterprise, a team admin adds the connector in the xAI console first.",
           "title": "Add Customermates as a custom connector in Grok"
@@ -4487,7 +4473,7 @@
       },
       "connector": {
         "chatgptDescription": "In the ChatGPT desktop app, add Customermates as a Streamable HTTP MCP server. Authentication uses OAuth.",
-        "chatgptSteps": "Open Settings → MCP servers → Add server, choose Streamable HTTP, and paste the URL. Save, restart the app, then select Authenticate next to Customermates. Sign in and approve access.",
+        "chatgptSteps": "Open Settings → MCP servers → Add server, choose Streamable HTTP, and paste the URL. Save, restart the app, then choose Authenticate next to Customermates. Sign in and approve access.",
         "chatgptTitle": "Add Customermates as an MCP server",
         "claudeButton": "Add to Claude",
         "claudeDescription": "Open Claude's prefilled custom-connector dialog, then sign in to Customermates and approve access.",
@@ -4581,6 +4567,7 @@
     "change": "Change",
     "channel": {
       "addAnother": "Add another channel if your clients also write to you elsewhere.",
+      "agent": "Do you work with Claude or ChatGPT? <connect>Connect it now</connect>",
       "captions": {
         "google": "Your Google mailbox, private to you by default",
         "imap": "Any other mailbox, private to you by default",
@@ -4593,6 +4580,7 @@
       "connectNamed": "Connect {channel}",
       "finishing": "Finishing the connection. Your account appears here in a few seconds.",
       "later": "WhatsApp, Telegram and more channels are in the settings after setup.",
+      "linkedin": "LinkedIn",
       "linkedinPlan": {
         "hint": {
           "linkedin": "Messages, contacts and invitations.",
@@ -4602,6 +4590,8 @@
         "label": "Which LinkedIn do you use?"
       },
       "optionsLabel": "Channels to connect",
+      "otherEmail": "Other email (IMAP)",
+      "recommended": "Recommended",
       "skip": "Skip for now"
     },
     "confirmEmail": {
@@ -4612,26 +4602,6 @@
     },
     "continue": "Continue",
     "finish": "Open workspace",
-    "goal": {
-      "channelsHint": {
-        "action": "Open dashboard",
-        "connectedDescription": "Mate will draft replies in your inbox as your conversations come in. The next steps land on your dashboard.",
-        "connectedEmailTitle": "Email connected",
-        "connectedLinkedinTitle": "LinkedIn connected",
-        "description": "Mate reads your client conversations, drafts replies from your playbook and puts the next steps on your dashboard.",
-        "emailTitle": "Or start with email",
-        "inboxAction": "Open inbox",
-        "later": "You can connect more channels any time on this page.",
-        "linkedinAction": "Connect LinkedIn",
-        "linkedinDescription": "Most client conversations start here. Your messages and contacts come in, private to you by default.",
-        "linkedinTitle": "LinkedIn",
-        "otherEmail": "Other email (IMAP)",
-        "recommended": "Recommended",
-        "salesNavigator": "Using Sales Navigator? Connect LinkedIn with Sales Navigator instead",
-        "title": "Connect LinkedIn first"
-      },
-      "suggested": "Suggested"
-    },
     "invite": {
       "captions": {
         "email": "One invitation per person",
@@ -4651,13 +4621,6 @@
         "email": "Send emails",
         "link": "Share link"
       }
-    },
-    "playbook": {
-      "continue": "Use this playbook",
-      "optionsLabel": "Playbooks",
-      "skip": "Skip for now",
-      "writesDescription": "{pages}. Mate reads these pages before it drafts a reply or suggests a next step.",
-      "writesTitle": "Three Knowledge Base pages, ready to edit"
     },
     "profile": {
       "discovery": "How did you find us? (optional)",
@@ -4699,10 +4662,6 @@
       "invite": {
         "subtitle": "Share the link or invite by email, now or later. You approve each person before they get access.",
         "title": "Bring your team in"
-      },
-      "playbook": {
-        "subtitle": "Mate drafts your replies from it. We write it into your Knowledge Base, and you can edit it any time.",
-        "title": "Pick the playbook for your work"
       },
       "profile": {
         "invitedSubtitle": "Complete your profile to request access to the workspace you were invited to.",
@@ -4779,7 +4738,7 @@
       "upload": "Send to Google Ads",
       "uploadAmbiguous": "Google's answer for {count} conversions was unclear. They will not be sent again automatically; check the upload in Google Ads first.",
       "uploadAuthorizationFailed": "Google did not accept the upload credentials. Nothing was sent.",
-      "uploadDisabled": "The Google Ads upload is turned off on this instance. Nothing was sent.",
+      "uploadDisabled": "The Google Ads upload is switched off on this instance. Nothing was sent.",
       "uploadIncomplete": "The Google Ads upload is missing configuration: {names}. Nothing was sent.",
       "uploadNothing": "No conversion is waiting to be sent. Already sent: {count}",
       "uploadRejected": "Google rejected {count} conversions. They can be sent again once the cause is fixed.",
@@ -5025,6 +4984,7 @@
     "eventMovedQuiet": "The attendees were not notified.",
     "filterCount": "{count, plural, one {# filter} other {# filters}}",
     "filters": "Filters",
+    "filtersLoadFailed": "The filters of this list could not be loaded.",
     "includePersonal": "Also include selected connected events (may duplicate an existing calendar).",
     "list": "List",
     "modes": {
@@ -5045,7 +5005,6 @@
     "next": "Next period",
     "noEndDate": "Single date",
     "noSources": "Choose dates from your lists to build your calendar.",
-    "openList": "Open in list",
     "openProvider": "Open connected calendar",
     "personalCalendars": "My connected calendars",
     "previous": "Previous period",
@@ -5055,9 +5014,11 @@
     "readOnlyEvent": "This event comes from a connected calendar. Edit it in the original calendar.",
     "readOnlySeries": "This repeating event was synced as a series without its single occurrences, so it can only be changed in Google Calendar or Outlook.",
     "removeSource": "Remove date source",
+    "revokeConfirmDescription": "Calendar apps that use the address created {date} stop getting updates. To subscribe again, each of them needs a new subscription URL.",
+    "revokeConfirmTitle": "Revoke this subscription?",
     "revokeSubscription": "Revoke subscription",
     "snapshot": "Download a snapshot",
-    "snapshotDescription": "Download the currently displayed period and enabled sources. This file does not update automatically.",
+    "snapshotDescription": "Download the currently displayed period and the sources that are switched on. This file does not update automatically.",
     "sourceActions": "Actions for {source}",
     "sourceColor": "Source colour",
     "sources": "Date sources",
@@ -5066,13 +5027,16 @@
     "startDate": "Start or date range",
     "subscription": "Subscribe to updates",
     "subscriptionCreated": "Created {date}",
-    "subscriptionDescription": "Create a private URL for the enabled sources and filters. It covers the past 30 days and next 335 days. Your calendar app decides how often it refreshes. Later changes to this calendar need a new subscription URL.",
+    "subscriptionDescription": "Create a private URL for the filters and the sources that are switched on. It covers the past 30 days and next 335 days. Your calendar app decides how often it refreshes. Later changes to this calendar need a new subscription URL.",
+    "subscriptionRevoked": "Subscription revoked",
+    "subscriptionsLoadFailed": "Your subscriptions could not be loaded.",
     "syncDescription": "Use this calendar in Apple Calendar, Outlook, Google Calendar or another calendar app. Updates go from Customermates to your app; edit records in Customermates.",
     "timeZone": "Time zone",
     "title": "Calendar",
     "truncated": "Some events are outside the display limit. Choose a shorter period or filter a date source. Exports require a complete result.",
     "unavailableSource": "Unavailable date source",
-    "undoMove": "Undo"
+    "undoMove": "Undo",
+    "zoneNote": "Times in {zone}"
   },
   "PlanPause": {
     "banner": "{count, plural, one {# person is paused} other {# people are paused}}. Choose {plan} to bring them back.",
@@ -5178,7 +5142,6 @@
   },
   "PublicForm": {
     "afterSubmit": {
-      "add": "Add an automation",
       "createRecord": "Create a record in {list}",
       "noRules": "No automation reacts to this form yet.",
       "notify": "Notify {who}",
@@ -5227,7 +5190,7 @@
       "noAutomations": "No automation yet",
       "noFields": "This list has no fields a form can use.",
       "noQuestions": "No questions yet. Add the fields visitors should fill in.",
-      "notLiveBody": "Pick the questions and the wording, then publish. The link appears here once the form is live.",
+      "notLiveBody": "Choose the questions and the wording, then publish. The link appears here once the form is live.",
       "notLiveTitle": "Not live yet",
       "openLink": "Open",
       "optional": "Optional",
@@ -5275,7 +5238,7 @@
       "usageLimited": "{count} of {limit} this month in this workspace",
       "viewEdit": "Edit",
       "viewMode": "Show",
-      "workspaceDisabled": "Public links and forms are turned off in this workspace's settings."
+      "workspaceDisabled": "Public links and forms are switched off in this workspace's settings."
     },
     "byline": "Sent to {workspace}",
     "demoBody": "This is the demo, so nothing was sent. Start for free to collect real answers.",
@@ -5308,7 +5271,7 @@
     "sending": "Sending…",
     "sentTitle": "Thank you",
     "toHome": "Go to customermates.com",
-    "unavailableBody": "The form may have been turned off or the link mistyped. Ask the person who shared it for a new one.",
+    "unavailableBody": "The form may have been switched off or the link mistyped. Ask the person who shared it for a new one.",
     "unavailableSubtitle": "This page cannot be opened",
     "unavailableTitle": "Form not available"
   },
@@ -5340,7 +5303,7 @@
     "readOnly": "Read-only",
     "searchLabel": "Text in the visible columns",
     "toHome": "Go to customermates.com",
-    "unavailableBody": "The link may have been turned off, expired or mistyped. Ask the person who shared it for a new one.",
+    "unavailableBody": "The link may have been switched off, expired or mistyped. Ask the person who shared it for a new one.",
     "unavailableSubtitle": "This page cannot be opened",
     "unavailableTitle": "Link not available",
     "upsell": {
@@ -5413,7 +5376,7 @@
   },
   "RecordModel": {
     "access": "Access",
-    "accessDescription": "Only admins can access this list unless you select an approved access preset.",
+    "accessDescription": "Only admins can access this list unless you choose an approved access preset.",
     "addAttribute": "Add attribute",
     "addEmbedded": "Add {type}",
     "addField": "Add field",
@@ -5533,18 +5496,18 @@
       "inputs": "Inputs",
       "linkedList": "Linked list",
       "missing": {
-        "average": "Pick which value to average.",
-        "input": "Pick a value to start with.",
-        "linked": "Use a value from a linked record, or pick another way to update.",
-        "max": "Pick which value to find the largest of.",
-        "min": "Pick which value to find the smallest of.",
+        "average": "Choose which value to average.",
+        "input": "Choose a value to start with.",
+        "linked": "Use a value from a linked record, or choose another way to update.",
+        "max": "Choose which value to find the largest of.",
+        "min": "Choose which value to find the smallest of.",
         "mismatch": "These values don't fit together.",
-        "relationship": "Pick which linked records to use.",
-        "step": "Pick the values for {operation}.",
-        "sum": "Pick which value to add up.",
-        "take": "Pick which value to take.",
-        "trigger": "Pick the field that triggers saving.",
-        "triggerValue": "Pick the value that triggers saving."
+        "relationship": "Choose which linked records to use.",
+        "step": "Choose the values for {operation}.",
+        "sum": "Choose which value to add up.",
+        "take": "Choose which value to take.",
+        "trigger": "Choose the field that triggers saving.",
+        "triggerValue": "Choose the value that triggers saving."
       },
       "moreOptions": "More options",
       "of": "of",
@@ -5563,9 +5526,9 @@
         "relationships": "Linked records",
         "use": "Use this value"
       },
-      "pickField": "Pick a field",
-      "pickRelationship": "Pick a relationship",
-      "pickValue": "Pick a value",
+      "pickField": "Choose a field",
+      "pickRelationship": "Choose a relationship",
+      "pickValue": "Choose a value",
       "private": "Private",
       "removeInputNamed": "Remove {input}",
       "removeStep": "Remove step",
@@ -5641,6 +5604,14 @@
       "oneToOne": "One to one"
     },
     "changeBlocked": "This change can't be applied yet",
+    "changedValue": {
+      "current": "Current value",
+      "description": "The record holds a different value now than when you opened this field. Choose which one to keep.",
+      "keepMine": "Keep my value",
+      "mine": "Your value",
+      "takeCurrent": "Take the current value",
+      "title": "{field} changed in the meantime"
+    },
     "channelsHelp": "Phone numbers, email addresses and social profiles that match messages to this record. A phone number also matches WhatsApp chats from the same number. Each of them can belong to several records.",
     "chooseOption": "Choose one of the field's options.",
     "clickAction": "On click",
@@ -5687,7 +5658,7 @@
         "nameFieldNone": "No field in {consumers} can name its records any more, so they show as “Untitled {singular}”.",
         "personalLayouts": "{target} is removed from {count, plural, one {# personal layout} other {# personal layouts}}.",
         "view": "{count, plural, one {{target} is removed from the view {consumers}.} other {{target} is removed from # views: {consumers}.}}",
-        "webhookPaused": "{count, plural, one {The webhook {consumers} is paused, because {target} was its only trigger. Choose a new trigger before turning it back on.} other {# webhooks are paused, because {target} was their only trigger: {consumers}. Choose a new trigger before turning them back on.}}",
+        "webhookPaused": "{count, plural, one {The webhook {consumers} is paused, because {target} was its only trigger. Choose a new trigger before switching it back on.} other {# webhooks are paused, because {target} was their only trigger: {consumers}. Choose a new trigger before switching them back on.}}",
         "webhookTrigger": "{count, plural, one {{target} is removed from the trigger of the webhook {consumers}.} other {{target} is removed from the trigger of # webhooks: {consumers}.}}",
         "widget": "{count, plural, one {{target} is removed from the filters or grouping of the widget {consumers}.} other {{target} is removed from the filters or grouping of # widgets: {consumers}.}}",
         "widgetCount": "{count, plural, one {The widget {consumers} counts records instead of measuring {target}.} other {# widgets count records instead of measuring {target}: {consumers}.}}",
@@ -5817,8 +5788,8 @@
       "controls": "Graph controls",
       "fitView": "Fit view",
       "handle": "Connection point",
-      "help": "Select a list or field to edit it, select the chip on a line to edit a relationship, or drag from the dot on one list to another to connect them.",
-      "helpReadOnly": "Select a list to open it. Lines show how lists are related and where calculated values come from.",
+      "help": "Choose a list or field to edit it, choose the chip on a line to edit a relationship, or drag from the dot on one list to another to connect them.",
+      "helpReadOnly": "Choose a list to open it. Lines show how lists are related and where calculated values come from.",
       "label": "Graph of lists, fields and connected accounts",
       "moreAccounts": "{count, plural, one {# more account} other {# more accounts}}",
       "moreFields": "{count, plural, one {# more field} other {# more fields}}",
@@ -5975,7 +5946,7 @@
     "onSourceDelete": "When this record is deleted",
     "onTargetDelete": "When the linked record is deleted",
     "openDetails": "Open details",
-    "openList": "Open list",
+    "openList": "Open in list",
     "openPage": "Open page",
     "openRecord": "Open {name}",
     "operation": "Calculation",
@@ -6222,6 +6193,7 @@
     },
     "relatedAny": "At least one accessible linked record matches",
     "relatedNone": "No accessible linked records match",
+    "schemaLoadFailed": "The lists and fields could not be loaded.",
     "search": "Search records",
     "signedChart": "Negative values are shown as a list. Choose a bar chart to plot them.",
     "source": "Records from",
@@ -6314,7 +6286,7 @@
           "filters": "The record must also match every configured filter.",
           "filtersWithDeletion": "The record must also match every configured filter. For a deleted record, the values it had before count.",
           "ownerAccess": "The automation owner must still be active and able to access the connected account or record.",
-          "paused": "Activate and save this automation before triggering an event.",
+          "paused": "Switch on and save this automation before triggering an event.",
           "suppression": "Events caused by this kind of automation do not trigger it again.",
           "unsaved": "Save these changes first. Until then, events use the last saved configuration.",
           "watchedFields": "For update events, at least one watched field must really change: {fields}."
@@ -6323,7 +6295,7 @@
         "instructionsLabel": "Ways to trigger this automation"
       },
       "schedule": {
-        "activateFirst": "Activate and save the automation before using Test trigger.",
+        "activateFirst": "Switch on and save the automation before using Test trigger.",
         "description": "It will run on this schedule:",
         "ownerOnly": "Only the automation owner can use Test trigger. The schedule still runs automatically while the automation is active.",
         "saveFirst": "Save these changes before using Test trigger.",
@@ -6331,7 +6303,6 @@
       },
       "title": "No runs yet"
     },
-    "never": "Never",
     "owner": "Owner",
     "ownerOnlyEdit": "This automation is read-only for you. It runs only as {owner}, who can edit or pause it. Admins can only pause or delete it.",
     "ownerPermissionReadOnly": "Your role lets you view this automation and its runs, but not change or test it.",
@@ -6348,7 +6319,7 @@
     "runsLoadErrorTitle": "Could not load runs",
     "runStarting": "This run is starting. Its transcript will appear shortly.",
     "testTrigger": "Test trigger",
-    "testTriggerEnableFirst": "Activate this automation before testing it.",
+    "testTriggerEnableFirst": "Switch on this automation before testing it.",
     "testTriggerEventUnavailable": "Event triggers need real event data. Trigger a matching event in your workspace to test this automation.",
     "testTriggerSaveFirst": "Save your changes before testing this automation.",
     "testTriggerStarted": "Test run started.",
@@ -6549,6 +6520,7 @@
       "occurrence": "This meeting",
       "series": "All meetings"
     },
+    "suggestedAttendees": "Suggested from this record. Choose who to invite.",
     "title": "Schedule meeting",
     "unavailable": {
       "demo": "Scheduling meetings needs a connected calendar and is not available in the demo workspace.",
@@ -6585,7 +6557,7 @@
     "dragSection": "Move section {section}",
     "emptySection": "Drag items here or use Move to section",
     "hide": "Hide from sidebar",
-    "hint": "Drag the handles to reorder items and sections, or use the menus with the three dots. Items can sit at the top level or inside a section. Click a section's name to rename it.",
+    "hint": "Drag the handles to reorder items and sections, or use the menus with the three dots; on a touch screen, hold an item to open its menu. Items can sit at the top level or inside a section. Click a section's name to rename it.",
     "itemActions": "Options for {item}",
     "moveDown": "Move down",
     "moveToSection": "Move to section",
@@ -6838,7 +6810,7 @@
     "hubSteps": {
       "approve": "Approve the plan",
       "paste": "Paste it into your agent",
-      "pick": "Pick a template"
+      "pick": "Choose a template"
     },
     "hubTitle": "Paste a template. Your AI agent builds the CRM.",
     "knowledgeLead": "Outlines for your own Knowledge Base, filled in with your facts. They are starting points, not finished policies.",
@@ -7013,12 +6985,14 @@
   },
   "TrialWelcome": {
     "body": "Great to have you here. I'm Ben, founder of Customermates, and I'd love to help you get started quickly and make your first setup steps easy.",
+    "cta": "Open my workspace",
     "dismiss": "If you have any questions or would like a personal walkthrough, just reply to this email. It lands directly in my inbox.",
     "greeting": "Hi {firstName},",
     "planNote": "Your trial includes everything in the Pro plan, so you can try the full messaging experience right away.",
     "signoff": "Best regards,\nBen",
     "subject": "Welcome to Customermates",
-    "title": "Welcome to your trial"
+    "title": "Welcome to your trial",
+    "workspaceReady": "Your workspace is ready for you here:"
   },
   "Upsell": {
     "askAdmin": "Only workspace admins can change the plan. Ask an admin to choose {plan}.",
@@ -7124,7 +7098,15 @@
   },
   "UserSettingsForm": {
     "displayLanguageHint": "Controls the UI language: labels, buttons, etc.",
-    "formattingLocaleHint": "Controls how numbers, dates, and currencies are formatted."
+    "formattingLocaleHint": "Controls how numbers, dates, and currencies are formatted.",
+    "preferences": {
+      "description": "Language, formats and theme, for you only.",
+      "title": "Preferences"
+    },
+    "profile": {
+      "description": "Your name and picture as your team sees them.",
+      "title": "Profile"
+    }
   },
   "Validation": {
     "numberNotAbove": "Enter a number greater than {min, number}.",
@@ -7182,15 +7164,19 @@
     "allAccessibleTypes": "All accessible lists",
     "bodyTemplateDescription": "Optional JSON template for the request body, for receivers that expect a fixed shape. Leave it empty to send the standard event envelope.",
     "currentUser": "You",
-    "disabled": "Disabled",
-    "enabled": "Enabled",
+    "disabled": "Switched off",
+    "enabled": "Active",
+    "eventsLoadFailed": "The events could not be loaded.",
     "headersDescription": "Optional headers sent with every delivery, one per line as Name: value. Use them for receivers that require their own authentication. Content-Type and the signature header cannot be overridden.",
     "newTitle": "New webhook",
     "ownerHelp": "Every webhook has an owner, at first the member who created it. Every delivery follows the owner’s current access, and the webhook pauses when the owner leaves the workspace or loses access.",
     "paused": "Paused",
-    "pausedOwnerAccessLost": "This webhook was paused because its owner can no longer read the data of one of its events. Turn it back on to take it over: deliveries then follow your access.",
-    "pausedOwnerInactive": "This webhook was paused because its owner is no longer an active member of this workspace. Turn it back on to take it over: deliveries then follow your access.",
-    "pausedTriggerFieldDeleted": "This webhook was paused because the field that triggered it was deleted. Choose a new trigger, then turn it back on.",
+    "pausedAskAdmin": "An admin can switch it on again.",
+    "pausedChooseTrigger": "Choose a new trigger, then switch it on again.",
+    "pausedOwnerAccessLost": "This webhook was paused because its owner can no longer read the data of one of its events.",
+    "pausedOwnerInactive": "This webhook was paused because its owner is no longer an active member of this workspace.",
+    "pausedTakeOver": "If you can read all of its events, switch it on again to take it over: deliveries then follow your access.",
+    "pausedTriggerFieldDeleted": "This webhook was paused because the field that triggered it was deleted.",
     "recordOwner": "Record access owner",
     "recordOwnerHelp": "Record deliveries use this member’s current permissions. Only an admin can choose another owner. Filters match when a record changes; deleted records do not apply filters.",
     "secretDescription": "Optional secret used to generate an HMAC-SHA256 signature sent in the X-Webhook-Signature header. To verify, hash the request body with this secret using HMAC-SHA256 and compare it with the header value.",
@@ -7471,7 +7457,6 @@
     "create": "Create workspace",
     "createDescription": "A new workspace starts empty, with its own records, Knowledge Base, members and connections.",
     "current": "Current",
-    "dangerZone": "Danger zone",
     "delete": "Delete workspace",
     "deleteBlocked": {
       "billingActive": "This workspace still has a subscription that can be billed or resumed. Cancel it and wait until it ends, or contact support.",
@@ -7490,6 +7475,7 @@
       "subtitle": "Each workspace has its own plan",
       "title": "Choose a plan for {name}"
     },
+    "generalDescription": "The name and the address your team sees.",
     "leave": "Leave workspace",
     "leaveConfirmDescription": "You lose access to its records, Knowledge Base and connections, and your API keys and MCP connections for it stop working. To come back, you can ask to join again with an invitation link, and an admin has to approve your request.",
     "leaveConfirmTitle": "Leave {name}?",
@@ -7497,6 +7483,10 @@
     "leaveInactiveConfirmDescription": "Your access to this workspace is deactivated, and an admin of this workspace can reactivate it. Leaving is final: a later reactivation does not bring you back. Your API keys and MCP connections for it are removed. To come back, you can ask to join again with an invitation link, and an admin has to approve your request.",
     "leaveNamed": "Leave {name}",
     "leaveNoAdminConfirmDescription": "The subscription of this workspace ended, and the access of every member was deactivated. Only our support team can restore it. Leaving is final: restored access does not bring you back. Your API keys and MCP connections for it are removed. Coming back needs an invitation link and an admin who approves your request, and this workspace has no active admin right now.",
+    "leaveOrDelete": {
+      "description": "Leave this workspace yourself or delete it for everyone.",
+      "title": "Leave or delete"
+    },
     "leavePausedConfirmDescription": "Your access is only paused and comes back as soon as this workspace chooses a paid plan. Leaving is final: a later upgrade does not bring you back. Your API keys and MCP connections for it are removed. To come back, you can ask to join again with an invitation link, and an admin has to approve your request.",
     "leaveShort": "Leave",
     "listDescription": "Every workspace you belong to. Each one keeps its own records, members, API keys and connections.",
@@ -7508,8 +7498,8 @@
     "publicLinks": {
       "activeCount": "{count, plural, =0 {No public link is active} one {# public link is active} other {# public links are active}}",
       "allowed": "Public links allowed",
-      "blocked": "Public links turned off",
-      "description": "Members whose role may publish can share a dashboard or list view by a link anyone can open without signing in. Turning this off stops every public link at once.",
+      "blocked": "Public links switched off",
+      "description": "Members whose role may publish can share a dashboard or list view by a link anyone can open without signing in. Switching this off stops every public link at once.",
       "offCount": "{count, plural, =0 {No public links} one {# link is paused until you allow public links again} other {# links are paused until you allow public links again}}",
       "title": "Allow public links"
     },
@@ -7590,18 +7580,26 @@
       "followUpsSubtitle": "Some answers could mean more than one thing. These questions settle it.",
       "followUpsTitle": "A few more details",
       "optionalPlaceholder": "Leave empty if nothing comes to mind",
-      "pickOne": "Pick one to continue",
+      "pickOne": "Choose one to continue",
       "rangeFrom": "From",
       "rangeTo": "Up to",
-      "rankedHint": "{count} of {max} picked, in order of importance",
+      "rankedHint": "{count} of {max} chosen, in order of importance",
       "rankedOption": "Rank {rank}: {label}",
       "showMore": "Show {count} more",
       "showPlan": "Show my plan"
     },
+    "optionHints": {
+      "existingData": {
+        "empty": "Your lists stay empty.",
+        "ownList": "The import opens as soon as your workspace is ready.",
+        "sampleData": "So you can click around right away."
+      }
+    },
     "options": {
       "existingData": {
-        "empty": "No, start without records",
-        "sampleData": "Yes, add examples"
+        "empty": "Nothing yet",
+        "ownList": "My own list (Excel or CSV)",
+        "sampleData": "Example records"
       },
       "pricing": {
         "fixedPrice": "A fixed price per job",
@@ -7648,12 +7646,10 @@
         "underMinute": "Less than a minute left"
       },
       "rows": {
-        "examples": "Example records",
-        "no": "No",
         "pricing": "How you charge",
+        "start": "Starts with",
         "steps": "{count, plural, one {# step} other {# steps}}",
-        "workWith": "You work with",
-        "yes": "Yes"
+        "workWith": "You work with"
       },
       "subtitle": "Nothing is built until you confirm.",
       "title": "Your workspace, ready to build",
@@ -7670,9 +7666,7 @@
         "label": "Currency"
       },
       "existingData": {
-        "description": "So you can click around right away.",
-        "label": "Add example records",
-        "title": "Should Mate add example records?"
+        "label": "What should your workspace start with?"
       },
       "language": {
         "label": "Language"

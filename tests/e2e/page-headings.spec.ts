@@ -38,15 +38,16 @@ test("every page of the app has one first-level heading: its name in the top bar
   test.setTimeout(240_000);
   const errors = collectPageErrors(page);
   const contacts = presetId(companyId, "contact");
-  const pages = [
+  const pages: [path: string, heading: string, title?: string][] = [
     ...PAGES,
     ...(e2eAppMode() === "self-hosted" ? [] : CLOUD_PAGES),
     [`/records/${contacts}`, "Contacts"],
-    [`/configure?typeId=${contacts}`, "Contacts"],
+    [`/configure?typeId=${contacts}`, "Contacts", RecordModel.configure],
   ];
 
-  for (const [path, heading] of pages) {
+  for (const [path, heading, title = heading] of pages) {
     await page.goto(companyPath(companyId, path));
+    if (path !== "/settings/billing") await expect(page, path).toHaveTitle(`${title} | Customermates`);
     await expect(page.locator("h1"), path).toHaveText([heading]);
     await expect(page.getByRole("navigation", { name: "Breadcrumb" }).locator("h1"), path).toBeVisible();
   }
@@ -62,6 +63,8 @@ test("a name that is too long for the top bar ends with dots and pushes no butto
   const { recordId } = await createRecord(page, companyId, "organization", { name });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "organization")}/${recordId}`));
+
+  expect((await page.title()).startsWith(`${name} · `)).toBe(true);
 
   const bar = page.locator("header.sticky");
   const label = bar.locator("h1").getByText(name, { exact: true });

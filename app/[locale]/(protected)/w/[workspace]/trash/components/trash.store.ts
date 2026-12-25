@@ -94,6 +94,10 @@ export class TrashStore extends BaseDataViewStore<TrashItemDto> {
     return true;
   }
 
+  override itemName(item: TrashItemDto) {
+    return item.label.trim() || null;
+  }
+
   get isAdmin() {
     return Boolean(this.rootStore.userStore.user?.role?.isSystemRole);
   }
@@ -147,8 +151,13 @@ export class TrashStore extends BaseDataViewStore<TrashItemDto> {
     }
   }
 
-  private offerUndo(trashBatchId: string, onRestored?: () => unknown, toastId?: string | number) {
-    toast.success(this.t("Trash.movedToTrash"), {
+  private offerUndo(
+    trashBatchId: string,
+    message = this.t("Trash.movedToTrash"),
+    onRestored?: () => unknown,
+    toastId?: string | number,
+  ) {
+    toast.success(message, {
       id: toastId,
       duration: UNDO_TOAST_DURATION_MS,
       action: {
@@ -160,16 +169,17 @@ export class TrashStore extends BaseDataViewStore<TrashItemDto> {
 
   announceMovedToTrash = (receipt: MovedToTrash, onRestored?: () => unknown) => {
     if ("trashBatchId" in receipt) {
-      this.offerUndo(receipt.trashBatchId, onRestored);
+      this.offerUndo(receipt.trashBatchId, receipt.message, onRestored);
       return;
     }
     const toastId = toast.loading(this.t("Trash.moving", { count: receipt.count }));
     this.finishedOperation(receipt.trashOperationId)
-      .then((status) => {
+      .then(async (status) => {
         const completed = status?.state === "completed" ? status.result : null;
-        if (completed?.status === "completed" && completed.trashBatchId)
-          this.offerUndo(completed.trashBatchId, onRestored, toastId);
-        else if (hasWorkspaceChanged()) toast.dismiss(toastId);
+        if (completed?.status === "completed" && completed.trashBatchId) {
+          this.offerUndo(completed.trashBatchId, receipt.message, onRestored, toastId);
+          await this.rootStore.recordWorkspaceStore.invalidate();
+        } else if (hasWorkspaceChanged()) toast.dismiss(toastId);
         else toast.error(this.t("RecordModel.operationFailed"), { id: toastId });
       })
       .catch(reportApplicationError);

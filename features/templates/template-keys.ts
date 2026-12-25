@@ -1,4 +1,6 @@
 export const MAX_PLAN_KEY_LENGTH = 24;
+export const SYSTEM_COLUMN_PATTERN = /^system:/;
+export const COUNTRY_PATTERN = /^[A-Z]{2}$/;
 
 export function camelKey(key: string): string {
   return key.replace(/_([a-z0-9])/g, (_match, char: string) => char.toUpperCase());

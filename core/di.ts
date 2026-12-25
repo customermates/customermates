@@ -173,6 +173,7 @@ import { GetTrashedRecordInteractor } from "@/features/trash/get-trashed-record.
 import { QueryRecordMeasureInteractor } from "@/features/records/query-record-measure.interactor";
 import { QueryRecordsInteractor } from "@/features/records/query-records.interactor";
 import { GetRecordInteractor } from "@/features/records/get-record.interactor";
+import { GetRecordHeadingInteractor } from "@/features/records/get-record-heading.interactor";
 import { RecordAccessPolicy } from "@/features/records/record-access";
 import { PermissionService } from "@/core/base/permission.service";
 import { RecordCalculationService } from "@/features/records/record-calculation.service";
@@ -255,7 +256,6 @@ import { DecideAdAttributionConsentInteractor } from "@/features/acquisition/dec
 import { PrismaOnboardingFunnelRepo } from "@/features/onboarding-funnel/prisma-onboarding-funnel.repository";
 import { GetOnboardingJobChoiceInteractor } from "@/features/onboarding-funnel/get-onboarding-job-choice.interactor";
 import { SelectOnboardingJobInteractor } from "@/features/onboarding-funnel/select-onboarding-job.interactor";
-import { ApplyOnboardingPlaybookInteractor } from "@/features/onboarding-funnel/apply-onboarding-playbook.interactor";
 import { RecordAgentConnectedInteractor } from "@/features/onboarding-funnel/record-agent-connected.interactor";
 import { RecordAgentFirstCallInteractor } from "@/features/onboarding-funnel/record-agent-first-call.interactor";
 import { RecordDiscoveryAnswerInteractor } from "@/features/onboarding-funnel/record-discovery-answer.interactor";
@@ -508,6 +508,8 @@ import { ExpireAdAttributionInteractor } from "@/ee/lifecycle/expire-ad-attribut
 import { SendLegalDocumentNoticesInteractor } from "@/ee/lifecycle/send-legal-document-notices.interactor";
 import { SendTrialExtensionOfferInteractor } from "@/ee/lifecycle/send-trial-extension-offer.interactor";
 import { SendWelcomeAndDemoInteractor } from "@/ee/lifecycle/send-welcome-and-demo.interactor";
+import { WelcomeEmailDispatcher } from "@/ee/lifecycle/welcome-email-dispatcher";
+import { WelcomeEmailListener } from "@/ee/lifecycle/welcome-email.listener";
 import { AcceptLegalDocumentsInteractor } from "@/features/legal/accept-legal-documents.interactor";
 import { GetLegalStatusInteractor } from "@/features/legal/get-legal-status.interactor";
 import { DeliverWebhookInteractor } from "@/features/webhook/deliver-webhook.interactor";
@@ -826,6 +828,8 @@ export const getImportRecordsInteractor = () =>
 export const getImportSpreadsheetInteractor = () =>
   new ImportSpreadsheetInteractor(getRecordRepo(), getQueryRecordsInteractor(), getImportRecordsInteractor());
 export const getGetRecordInteractor = () => new GetRecordInteractor(getRecordRepo(), getRecordAccessPolicy());
+export const getGetRecordHeadingInteractor = () =>
+  new GetRecordHeadingInteractor(getRecordRepo(), getRecordAccessPolicy());
 export const getEmbeddedSublistReader = () => new EmbeddedSublistReader(getQueryRecordsInteractor(), getP13nRepo());
 export const getGetRecordEditorInteractor = () =>
   new GetRecordEditorInteractor(
@@ -1263,6 +1267,10 @@ export const getSearchRecordFilesInteractor = () =>
 export const getReadRecordFileContentInteractor = () =>
   new ReadRecordFileContentInteractor(getRecordFileAccessService(), getRecordFileSearchRepo());
 
+export const getSendWelcomeAndDemoInteractor = () => new SendWelcomeAndDemoInteractor(getUserRepo(), getEmailService());
+export const getWelcomeEmailDispatcher = () => new WelcomeEmailDispatcher(getSendWelcomeAndDemoInteractor());
+export const getWelcomeEmailListener = () => new WelcomeEmailListener(getWelcomeEmailDispatcher());
+
 const EXPECTED_EVENT_LISTENERS = [
   {
     factory: getWikiSemanticIndexListener,
@@ -1271,6 +1279,10 @@ const EXPECTED_EVENT_LISTENERS = [
   {
     factory: getWebhookOwnerAccessListener,
     events: [DomainEvent.USER_UPDATED, DomainEvent.ROLE_UPDATED, DomainEvent.ROLE_DELETED],
+  },
+  {
+    factory: getWelcomeEmailListener,
+    events: [DomainEvent.USER_REGISTERED, DomainEvent.USER_UPDATED],
   },
 ] as const;
 
@@ -1381,7 +1393,11 @@ export const getUpdateUserDetailsInteractor = () =>
   new UpdateUserDetailsInteractor(getUserRepo(), getEventService(), getAuthService());
 
 export const getCompleteOnboardingWizardInteractor = () =>
-  new CompleteOnboardingWizardInteractor(getUserRepo(), getRouteGuardService());
+  new CompleteOnboardingWizardInteractor(
+    getUserRepo(),
+    getRouteGuardService(),
+    new OwnListImport(getWorkspaceSetupRepo(), getRecordSuggestionSignals()),
+  );
 export const getCompleteOnboardingSetupStepInteractor = () =>
   new CompleteOnboardingSetupStepInteractor(getUserRepo(), getRouteGuardService(), getOnboardingFunnelRepo());
 
@@ -1390,14 +1406,6 @@ export const getGetOnboardingJobChoiceInteractor = () =>
   new GetOnboardingJobChoiceInteractor(getOnboardingFunnelRepo());
 export const getSelectOnboardingJobInteractor = () =>
   new SelectOnboardingJobInteractor(getOnboardingFunnelRepo(), getUserRepo(), getRouteGuardService());
-export const getApplyOnboardingPlaybookInteractor = () =>
-  new ApplyOnboardingPlaybookInteractor(
-    getCreateWikiPagesInteractor(),
-    getUserRepo(),
-    getUserRepo(),
-    getRouteGuardService(),
-    getUpdateWikiPageInteractor(),
-  );
 export const getRecordAgentConnectedInteractor = () => new RecordAgentConnectedInteractor(getOnboardingFunnelRepo());
 export const getRecordAgentFirstCallInteractor = () => new RecordAgentFirstCallInteractor(getCompanyRepo());
 export const getRecordChannelSkippedInteractor = () =>
@@ -2531,8 +2539,6 @@ export const getRefreshSubscriptionInteractor = () =>
     getFreePlanPauseService(),
   );
 
-export const getSendWelcomeAndDemoInteractor = () => new SendWelcomeAndDemoInteractor(getUserRepo(), getEmailService());
-
 export const getSendTrialExtensionOfferInteractor = () =>
   new SendTrialExtensionOfferInteractor(getUserRepo(), getEmailService());
 
@@ -2730,7 +2736,11 @@ export const getGetOperatorUserDetailInteractor = () =>
   new GetOperatorUserDetailInteractor(getOperatorRepo(), getOperatorRepo());
 
 export const getUpdateOperatorUserStatusInteractor = () =>
-  new UpdateOperatorUserStatusInteractor(getOperatorRepo(), getReleaseOwnerRoutinesInteractor());
+  new UpdateOperatorUserStatusInteractor(
+    getOperatorRepo(),
+    getReleaseOwnerRoutinesInteractor(),
+    getWelcomeEmailDispatcher(),
+  );
 
 export const getOperatorUsersRepo = () => new PrismaOperatorUsersRepo(getAgentChatRepo());
 
@@ -2932,6 +2942,7 @@ export const getPostalCodeService = () =>
 const getAddressCheckService = () => new AddressCheckService(getPostalCodeService());
 export const getCheckAddressInteractor = () => new CheckAddressInteractor(getAddressCheckService());
 
+import { OwnListImport } from "@/ee/workspace-setup/own-list-import";
 import { PrismaWorkspaceSetupRepo } from "@/ee/workspace-setup/prisma-workspace-setup.repository";
 import { WorkspaceSetupModelService } from "@/ee/workspace-setup/workspace-setup-model.service";
 import { WORKSPACE_SETUP_BUDGETS, type WorkspaceSetupBudgetKind } from "@/ee/workspace-setup/workspace-setup-spend";
@@ -2939,6 +2950,7 @@ import { WorkspaceSetupInterviewService } from "@/ee/workspace-setup/workspace-s
 import { WorkspaceSetupPlanner } from "@/ee/workspace-setup/workspace-setup-planner";
 import { WorkspaceSetupBuildService } from "@/ee/workspace-setup/workspace-setup-build.service";
 import { StartWorkspaceSetupInteractor } from "@/ee/workspace-setup/start-workspace-setup.interactor";
+import { GetUnfinishedSetupInteractor } from "@/ee/workspace-setup/get-unfinished-setup.interactor";
 import { GetWorkspaceSetupStatusInteractor } from "@/ee/workspace-setup/get-workspace-setup-status.interactor";
 import { SaveWorkspaceSetupAnswersInteractor } from "@/ee/workspace-setup/save-workspace-setup-answers.interactor";
 import { RecordWorkspaceSetupQuestionInteractor } from "@/ee/workspace-setup/record-workspace-setup-question.interactor";
@@ -2948,6 +2960,10 @@ import { BuildAgentWorkspaceSetupInteractor } from "@/ee/workspace-setup/build-a
 import { AdjustWorkspaceSetupInteractor } from "@/ee/workspace-setup/adjust-workspace-setup.interactor";
 import { ConfirmWorkspaceSetupInteractor } from "@/ee/workspace-setup/confirm-workspace-setup.interactor";
 import { RetryWorkspaceSetupPhaseInteractor } from "@/ee/workspace-setup/retry-workspace-setup-phase.interactor";
+import { PrismaExampleRecordRepo } from "@/ee/workspace-setup/prisma-example-record.repository";
+import { ExampleRecordsService } from "@/ee/workspace-setup/example-records.service";
+import { GetExampleRecordsNoticeInteractor } from "@/ee/workspace-setup/get-example-records-notice.interactor";
+import { RemoveExampleRecordsInteractor } from "@/ee/workspace-setup/remove-example-records.interactor";
 
 export const getWorkspaceSetupRepo = () => new PrismaWorkspaceSetupRepo(getOnboardingFunnelRepo());
 export const getWorkspaceSetupModelService = (budget: WorkspaceSetupBudgetKind) =>
@@ -2994,6 +3010,8 @@ export const getStartWorkspaceSetupInteractor = () =>
   );
 export const getGetWorkspaceSetupStatusInteractor = () =>
   new GetWorkspaceSetupStatusInteractor(getWorkspaceSetupRepo(), getAgentUsageService(), getRecordRepo());
+export const getGetUnfinishedSetupInteractor = () =>
+  new GetUnfinishedSetupInteractor(getWorkspaceSetupRepo(), getPermissionService());
 export const getSaveWorkspaceSetupAnswersInteractor = () =>
   new SaveWorkspaceSetupAnswersInteractor(getWorkspaceSetupRepo());
 export const getRecordWorkspaceSetupQuestionInteractor = () =>
@@ -3026,6 +3044,19 @@ export const getBuildAgentWorkspaceSetupInteractor = () =>
   new BuildAgentWorkspaceSetupInteractor(getWorkspaceSetupRepo(), getConfirmWorkspaceSetupInteractor());
 export const getRetryWorkspaceSetupPhaseInteractor = () =>
   new RetryWorkspaceSetupPhaseInteractor(getWorkspaceSetupRepo(), getBackgroundTaskService(), getEntitlementService());
+const getExampleRecordsService = () =>
+  new ExampleRecordsService(
+    getWorkspaceSetupRepo(),
+    getRecordRepo(),
+    getRecordAccessPolicy(),
+    new PrismaExampleRecordRepo(),
+    getRecordSuggestionSignals(),
+    getRecordWriteService(),
+  );
+export const getGetExampleRecordsNoticeInteractor = () =>
+  new GetExampleRecordsNoticeInteractor(getExampleRecordsService());
+export const getRemoveExampleRecordsInteractor = () =>
+  new RemoveExampleRecordsInteractor(getExampleRecordsService(), getMutateRecordInteractor());
 
 import { PrismaPlannerPersonalEventsRepo } from "@/ee/calendar/prisma-planner-personal-events.repository";
 import { ReadPlannerInteractor } from "@/features/planner/read-planner.interactor";

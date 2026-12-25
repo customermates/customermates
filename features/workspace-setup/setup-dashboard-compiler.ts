@@ -166,7 +166,9 @@ export function compileSetupDashboard(
         ? {
             path: groupPath,
             fieldId: groupField,
-            ...(chart.groupBy.dateInterval ? { dateInterval: chart.groupBy.dateInterval } : {}),
+            ...(chart.groupBy.dateInterval
+              ? { dateInterval: chart.groupBy.dateInterval, timeZone: context.timeZone }
+              : {}),
           }
         : null,
       groupLimit: 100,

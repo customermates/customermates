@@ -3,11 +3,9 @@ import { dataViewPath } from "@/core/data-view/data-view-paths";
 import { ALL_VIEW_KEY } from "@/core/data-view/data-view-keys";
 import { AiManageableDataViewSurfaceKeySchema } from "@/core/data-view/ai-manageable-surfaces";
 import { ViewKeySchema } from "@/core/data-view/data-view-identity.schema";
-import { isJsonObject, jsonObject } from "@/core/utils/json-object";
+import { jsonObject } from "@/core/utils/json-object";
 
-function unwrapToolOutput(output: unknown) {
-  return isJsonObject(output) && "value" in output ? output.value : output;
-}
+import { unwrapToolOutput } from "./agent-tool-output";
 
 export function agentToolSavedViewHref(toolName: string | undefined, output: unknown) {
   if (toolName !== "manage_data_views") return null;

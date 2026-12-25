@@ -121,7 +121,7 @@ const ChannelRowItem = ({
           <span className="flex flex-wrap items-center gap-2">
             <span className="text-sm font-medium">{row.label}</span>
 
-            {primary ? <Badge>{t("OnboardingWizard.goal.channelsHint.recommended")}</Badge> : null}
+            {primary ? <Badge>{t("OnboardingWizard.channel.recommended")}</Badge> : null}
           </span>
 
           <span className="text-xs text-muted-foreground">{row.caption}</span>
@@ -167,7 +167,7 @@ export const StepChannel = observer(({ email }: { email: string }) => {
     imap: {
       key: "imap",
       icon: "mail",
-      label: t("OnboardingWizard.goal.channelsHint.otherEmail"),
+      label: t("OnboardingWizard.channel.otherEmail"),
       caption: t("OnboardingWizard.channel.captions.imap"),
     },
   };
@@ -212,7 +212,7 @@ export const StepChannel = observer(({ email }: { email: string }) => {
   const linkedinRow: ChannelRow = {
     key: "linkedin",
     icon: "linkedin",
-    label: t("OnboardingWizard.goal.channelsHint.linkedinTitle"),
+    label: t("OnboardingWizard.channel.linkedin"),
     caption: t("OnboardingWizard.channel.captions.linkedin"),
   };
   rows.splice(2, 0, linkedinRow);
@@ -312,6 +312,23 @@ export const StepChannel = observer(({ email }: { email: string }) => {
 
         <p className="text-xs text-muted-foreground">{t("OnboardingWizard.channel.later")}</p>
       </div>
+
+      <p className="text-xs text-muted-foreground">
+        {t.rich("OnboardingWizard.channel.agent", {
+          connect: (chunks) => (
+            <Button
+              className="h-auto p-0 text-xs"
+              disabled={disabled}
+              id="onboarding-connect-agent"
+              type="button"
+              variant="link"
+              onClick={() => runUserAction(() => store.connectAgent(connected.length === 0))}
+            >
+              {chunks}
+            </Button>
+          ),
+        })}
+      </p>
     </div>
   );
 });

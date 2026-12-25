@@ -250,6 +250,7 @@ const press = (key: string, init: KeyboardEventInit = {}) =>
 
 beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+  Element.prototype.scrollIntoView = vi.fn();
   fields = [phone, city];
   relationships = [];
   shownSystemColumns = [];
@@ -793,5 +794,161 @@ describe("a cell that is open while its list is read again", () => {
 
     expect(rows()).toEqual([ADA, CLARA]);
     expect(actions.getRecordPresentationAction).toHaveBeenCalledOnce();
+  });
+});
+
+describe("a cell that is open while somebody else changes its record", () => {
+  const question = () => document.querySelector('[role="alertdialog"]');
+  const reply = async (choice: "keepMine" | "takeCurrent" | "cancel") => {
+    await settle(() =>
+      [...(question()?.querySelectorAll("button") ?? [])]
+        .find(({ textContent }) => textContent?.endsWith(choice))
+        ?.click(),
+    );
+    await settle();
+  };
+  function somebodyElseWrites(id: string, value: string) {
+    const record = stored.get(ADA);
+    stored.set(ADA, { version: (record?.version ?? 0) + 1, values: { ...record?.values, [id]: value } });
+  }
+  const phoneOf = (record: string) => stored.get(record)?.values[PHONE];
+
+  async function meetsAnotherValue() {
+    showList();
+    open(ADA, PHONE);
+    write("0621 mine");
+    somebodyElseWrites(PHONE, "0621 theirs");
+    await readAgain();
+    await press("Enter");
+  }
+
+  beforeEach(() => {
+    stored.set(ADA, { version: 1, values: { [PHONE]: "0621 before", [CITY]: "Mannheim" } });
+  });
+
+  it("shows both values before anything is sent", async () => {
+    await meetsAnotherValue();
+
+    expect(question()?.textContent).toContain("0621 mine");
+    expect(question()?.textContent).toContain("0621 theirs");
+    expect(actions.mutateRecordAction).not.toHaveBeenCalled();
+    expect(cell(ADA, PHONE)?.value).toBe("0621 mine");
+  });
+
+  it("saves the own value if that is what the person wants, and closes the cell", async () => {
+    await meetsAnotherValue();
+    await reply("keepMine");
+    await answerAll();
+
+    expect(question()).toBeNull();
+    expect(actions.mutateRecordAction).toHaveBeenCalledOnce();
+    expect(phoneOf(ADA)).toBe("0621 mine");
+    expect(cell(ADA, PHONE)).toBeNull();
+    expect(document.activeElement).toBe(edit(ADA, PHONE));
+  });
+
+  it("takes the value of the other person without sending anything", async () => {
+    await meetsAnotherValue();
+    await reply("takeCurrent");
+
+    expect(question()).toBeNull();
+    expect(actions.mutateRecordAction).not.toHaveBeenCalled();
+    expect(edit(ADA, PHONE)?.textContent).toContain("0621 theirs");
+    expect(document.activeElement).toBe(edit(ADA, PHONE));
+  });
+
+  it("goes back to the text with Cancel and asks again at the next attempt", async () => {
+    await meetsAnotherValue();
+    await reply("cancel");
+
+    expect(question()).toBeNull();
+    expect(cell(ADA, PHONE)?.value).toBe("0621 mine");
+    expect(cell(ADA, PHONE)?.readOnly).toBe(false);
+    expect(document.activeElement).toBe(cell(ADA, PHONE));
+
+    await press("Enter");
+    expect(question()).not.toBeNull();
+    expect(actions.mutateRecordAction).not.toHaveBeenCalled();
+  });
+
+  it("asks once more when the value changes again while the question is open", async () => {
+    await meetsAnotherValue();
+    somebodyElseWrites(PHONE, "0621 later");
+    await readAgain();
+    await reply("keepMine");
+
+    expect(question()?.textContent).toContain("0621 later");
+    expect(actions.mutateRecordAction).not.toHaveBeenCalled();
+
+    await reply("keepMine");
+    await answerAll();
+    expect(phoneOf(ADA)).toBe("0621 mine");
+  });
+
+  it("asks after the server has refused a change the list had not read yet", async () => {
+    showList();
+    open(ADA, PHONE);
+    write("0621 mine");
+    somebodyElseWrites(PHONE, "0621 theirs");
+    await press("Enter");
+    expect(question()).toBeNull();
+    await answerAll();
+    expect(phoneOf(ADA)).toBe("0621 theirs");
+    expect(cell(ADA, PHONE)?.value).toBe("0621 mine");
+
+    await press("Enter");
+    expect(question()?.textContent).toContain("0621 theirs");
+    expect(phoneOf(ADA)).toBe("0621 theirs");
+  });
+
+  it("asks in a cell that opens a window as well", async () => {
+    fields = [{ ...phone, multiple: true }, city];
+    showList();
+    await settle(() => edit(ADA, PHONE)?.click());
+    write("0621 mine");
+    somebodyElseWrites(PHONE, "0621 theirs");
+    await readAgain();
+    await press("Enter");
+
+    expect(question()?.textContent).toContain("0621 mine");
+    expect(question()?.textContent).toContain("0621 theirs");
+    expect(actions.mutateRecordAction).not.toHaveBeenCalled();
+
+    await reply("takeCurrent");
+    expect(document.querySelector('[role="dialog"]')).toBeNull();
+    expect(actions.mutateRecordAction).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["another field has changed", CITY, "Berlin"],
+    ["the other person has written the same", PHONE, "0621 mine"],
+  ])("asks nothing when %s", async (_title, id, value) => {
+    showList();
+    open(ADA, PHONE);
+    write("0621 mine");
+    somebodyElseWrites(id, value);
+    await readAgain();
+    await press("Enter");
+    await answerAll();
+
+    expect(question()).toBeNull();
+    expect(phoneOf(ADA)).toBe("0621 mine");
+  });
+
+  it("asks nothing about the own value when somebody goes back and corrects it", async () => {
+    showList();
+    open(ADA, PHONE);
+    write("0621 1");
+    await press("Tab");
+    await press("Tab", { shiftKey: true });
+    write("0621 10");
+    await answer();
+    somebodyElseWrites(CITY, "Berlin");
+    await readAgain();
+    await press("Enter");
+    await answerAll();
+
+    expect(question()).toBeNull();
+    expect(phoneOf(ADA)).toBe("0621 10");
   });
 });

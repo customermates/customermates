@@ -16,6 +16,7 @@ const harness = vi.hoisted(() => ({
   addKey: vi.fn(),
   connectApp: vi.fn(),
   showConfirmation: vi.fn(),
+  allowed: [] as string[],
 }));
 
 vi.mock("next-intl", () => ({
@@ -118,7 +119,12 @@ function rootStore() {
     connectedAccountModalStore: { openWith: harness.openAccount },
     userStore: { can: () => true },
     apiKeysStore: { canManage: true, items: [KEY], dataRequest: { status: "ready" }, setItems: vi.fn() },
-    apiKeyModalStore: { add: harness.addKey, connectApp: harness.connectApp, view: vi.fn() },
+    apiKeyModalStore: {
+      add: harness.addKey,
+      connectApp: harness.connectApp,
+      view: vi.fn(),
+      allows: (action: string) => harness.allowed.includes(action),
+    },
     connectedAppsStore: { items: [APP], setItems: vi.fn(), disconnect: vi.fn() },
     workspacesStore: { current: { name: "Acme" } },
   };
@@ -159,6 +165,7 @@ beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   vi.clearAllMocks();
   harness.searchParams = new URLSearchParams();
+  harness.allowed = ["create", "update", "delete"];
   harness.rootStore = rootStore();
   container = document.createElement("div");
   document.body.append(container);
@@ -227,6 +234,24 @@ describe("ConnectionsPageView", () => {
     expect(harness.openAccount).toHaveBeenCalledWith(ACCOUNT);
   });
 
+  it.each([
+    ["offers Delete in the menu of an API key to whoever may delete", ["create", "delete"], true],
+    ["leaves Delete out of the menu of an API key when the role may only create", ["create"], false],
+  ])("%s", async (_name, allowed, offered) => {
+    harness.allowed = allowed;
+    await render();
+    const row = container.querySelector<HTMLElement>(`[data-api-key="${KEY.id}"]`);
+
+    await act(async () => {
+      row?.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 2 }));
+      await Promise.resolve();
+    });
+    const entries = [...document.querySelectorAll('[role="menuitem"]')].map((entry) => entry.textContent);
+
+    expect(entries).toContain("RecordModel.openDetails");
+    expect(entries.includes("Common.actions.delete")).toBe(offered);
+  });
+
   it("shows a connected AI app and offers only the apps that are not connected yet", async () => {
     await render();
     const app = container.querySelector<HTMLElement>('[data-connected-app="client-claude"]');
@@ -263,6 +288,9 @@ describe("ConnectionsPageView", () => {
     await render();
 
     const button = container.querySelector<HTMLElement>('[data-connected-app="client-claude"] [data-disconnect-app]');
+    expect(button?.getAttribute("aria-label")).toBe(
+      "ConnectedApps.disconnectNamed(name=Claude, Claude Desktop · MacBook Pro)",
+    );
     expect(button?.dataset.variant).toBe("secondary");
     expect(button?.className).not.toContain("text-destructive");
 

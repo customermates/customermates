@@ -59,15 +59,19 @@ export const RecordActivityWidgetCard = observer(
       ready: timeline.loaded || timeline.error,
       requestedSources: requested,
     });
+    const { showFilters } = widget.displayOptions;
     return (
       <AppCard className="h-full cursor-pointer overflow-hidden">
         <AppCardHeader className={WIDGET_CARD_HEADER_CLASS}>
           <WidgetTitle
             name={widget.name}
-            notes={widget.displayOptions.showFilters ? [t("Dashboard.widgetEditor.tabs.filtersLabel", { count })] : []}
+            notes={showFilters ? [t("Dashboard.widgetEditor.tabs.filtersLabel", { count })] : []}
           />
 
-          <WidgetSubtitle text={t("Dashboard.activityWidget.activityCount", { count: timeline.items.length })} />
+          <WidgetSubtitle
+            reserve
+            text={showFilters ? t("Dashboard.activityWidget.activityCount", { count: timeline.items.length }) : null}
+          />
         </AppCardHeader>
 
         <AppCardBody

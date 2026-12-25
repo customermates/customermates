@@ -13,6 +13,7 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { DragHandle } from "@/components/shared/drag-handle";
+import { useSortableAnnouncements } from "@/components/shared/use-sortable-announcements";
 import { useTranslations } from "next-intl";
 import { createContext, useContext, useId } from "react";
 
@@ -96,7 +97,7 @@ export function EntityDetailFields({ fields }: { fields: Field[] }) {
     (id) => !enabled || !applyFieldVisibility || isPersonalizing || !hiddenFieldIds.includes(id),
   );
   const t = useTranslations();
-  const label = (id: string | number) => fieldsById.get(String(id))?.label ?? t("EntityDetail.overview");
+  const accessibility = useSortableAnnouncements((id) => fieldsById.get(id)?.label ?? t("EntityDetail.overview"));
 
   function handleDragEnd({ active, over }: DragEndEvent) {
     if (!enabled || !isPersonalizing || !over || active.id === over.id) return;
@@ -109,16 +110,7 @@ export function EntityDetailFields({ fields }: { fields: Field[] }) {
 
   return (
     <DndContext
-      accessibility={{
-        screenReaderInstructions: { draggable: t("EntityDetail.reorderInstructions") },
-        announcements: {
-          onDragStart: ({ active }) => t("EntityDetail.fieldPickedUp", { field: label(active.id) }),
-          onDragOver: ({ active, over }) =>
-            over ? t("EntityDetail.fieldMoved", { field: label(active.id), target: label(over.id) }) : undefined,
-          onDragEnd: ({ active }) => t("EntityDetail.fieldDropped", { field: label(active.id) }),
-          onDragCancel: ({ active }) => t("EntityDetail.fieldCancelled", { field: label(active.id) }),
-        },
-      }}
+      accessibility={accessibility}
       collisionDetection={closestCenter}
       id={contextId}
       sensors={sensors}

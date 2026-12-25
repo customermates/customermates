@@ -37,11 +37,13 @@ import {
   ItemActionsTrigger,
 } from "@/components/ui/item-actions";
 import { AppLink } from "@/components/shared/app-link";
+import { useSortableAnnouncements } from "@/components/shared/use-sortable-announcements";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
 import { SIDEBAR_SECTION_NAME_MAX } from "@/features/p13n/sidebar-layout.schema";
+import { useClickAfterDrag } from "@/hooks/use-click-after-drag";
 
 import { NAV_ITEM_ACTION_PADDING, NavBadge, NavPlanTag } from "./nav-main";
 import { NavLinkPendingIcon } from "./nav-link-pending-icon";
@@ -66,6 +68,8 @@ import {
   sidebarLayoutOf,
   updateSidebarSection,
 } from "./sidebar-layout";
+
+const CLICK_AFTER_DROP_MS = 400;
 
 type Props = {
   groups: NavGroup[];
@@ -255,7 +259,14 @@ function SortableNavItem({
     />
   );
   const action = customizable && (
-    <ItemActionsTrigger align="start" modal={false} side="right" tooltip={false} trigger={<SidebarMenuAction />} />
+    <ItemActionsTrigger
+      hiddenOnTouch
+      align="start"
+      modal={false}
+      side="right"
+      tooltip={false}
+      trigger={<SidebarMenuAction />}
+    />
   );
 
   return (
@@ -422,6 +433,7 @@ function NavSection({
             </SidebarGroupLabel>
 
             <ItemActionsTrigger
+              hiddenOnTouch
               align="start"
               modal={false}
               side="right"
@@ -446,13 +458,14 @@ export const NavSections = observer(({ groups, customizable, selectedKey, onNavi
   const [dragging, setDragging] = useState<ResolvedSidebar | null>(null);
   const { editingSection, setEditingSection } = sidebarLayoutStore;
   const deleteSection = useDeleteSidebarSection(groups);
-  const dropClickUntil = useRef(0);
+  const clicks = useClickAfterDrag(CLICK_AFTER_DROP_MS);
   const resolved = customizable ? (dragging ?? stored) : resolveSidebar(sidebarDefaults(groups), null);
   const items = useMemo(
     () => new Map(groups.flatMap((group) => group.items.map((item) => [item.key, item]))),
     [groups],
   );
   const sensors = useSensors(useSensor(MouseSensor, { activationConstraint: { distance: 6 } }));
+  const accessibility = useSortableAnnouncements((id) => items.get(id)?.title);
 
   const isItemShown = (item: string) => items.has(item) && !resolved.hidden.has(item);
   const visibleItemsOf = (ids: string[]) => ids.filter(isItemShown);
@@ -494,7 +507,7 @@ export const NavSections = observer(({ groups, customizable, selectedKey, onNavi
   }
 
   function handleDragEnd({ active, over }: DragEndEvent) {
-    dropClickUntil.current = Date.now() + 400;
+    clicks.dropped(String(active.id));
     const current = dragging;
     setDragging(null);
     if (!current) return;
@@ -513,7 +526,7 @@ export const NavSections = observer(({ groups, customizable, selectedKey, onNavi
       <SortableNavItem
         key={key}
         customizable={customizable}
-        dropsClick={() => Date.now() < dropClickUntil.current}
+        dropsClick={() => clicks.endsDrag(key)}
         isActive={selectedKey === key}
         isShown={isItemShown}
         item={item}
@@ -528,10 +541,11 @@ export const NavSections = observer(({ groups, customizable, selectedKey, onNavi
 
   return (
     <DndContext
+      accessibility={accessibility}
       collisionDetection={closestCenter}
       sensors={sensors}
-      onDragCancel={() => {
-        dropClickUntil.current = Date.now() + 400;
+      onDragCancel={({ active }) => {
+        clicks.cancelled(String(active.id));
         setDragging(null);
       }}
       onDragEnd={handleDragEnd}

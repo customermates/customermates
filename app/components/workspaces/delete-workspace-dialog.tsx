@@ -1,6 +1,7 @@
 "use client";
 
 import type { WorkspaceDeleteRefusal } from "@/features/workspace/workspace-deletion-refusal";
+import type { WorkspaceButtonVariant } from "./blockable-workspace-action";
 
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
@@ -18,12 +19,12 @@ type Props = {
 };
 
 type ButtonProps = {
-  className?: string;
+  describedBy?: string;
   fullWidth?: boolean;
   id: string;
   refusal: WorkspaceDeleteRefusal | null;
   size?: "sm" | "default";
-  variant?: "secondary" | "ghostDestructive";
+  variant: WorkspaceButtonVariant;
   onClick: () => void;
 };
 
@@ -64,13 +65,13 @@ export function DeleteWorkspaceReason({ className, id, refusal }: ReasonProps) {
   );
 }
 
-export function DeleteWorkspaceButton({ className, fullWidth, id, refusal, size, variant, onClick }: ButtonProps) {
+export function DeleteWorkspaceButton({ describedBy, fullWidth, id, refusal, size, variant, onClick }: ButtonProps) {
   const t = useTranslations();
 
   return (
     <BlockableWorkspaceButton
       blocker={useDeleteBlocker(refusal)}
-      className={className}
+      describedBy={describedBy}
       fullWidth={fullWidth}
       id={id}
       label={t("Workspaces.delete")}

@@ -12,9 +12,10 @@ import { z } from "zod";
 import { deleteWebhookAction, getWebhookEventOptionsAction, upsertWebhookAction } from "../../actions";
 
 import { BaseModalStore } from "@/core/base/base-modal.store";
+import { captureApplicationError } from "@/core/errors/report-application-error";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { parseWebhookHeaderLines } from "@/features/webhook/webhook-header-lines";
-import { WebhookEventSchema } from "@/features/webhook/webhook.schema";
+import { WebhookEventSchema, isWebhookOwnerPauseReason } from "@/features/webhook/webhook.schema";
 import { omit } from "lodash";
 import { actionData } from "@/core/utils/action-data";
 
@@ -46,6 +47,7 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
   modelLoading = false;
   modelLoadFailed = false;
   eventOptions: ReadonlyArray<WebhookDto["events"][number]> | null = null;
+  eventsLoadFailed = false;
   private modelRequest = 0;
   private awaitsFirstList = false;
 
@@ -58,6 +60,7 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
       modelLoading: observable,
       modelLoadFailed: observable,
       eventOptions: observable.ref,
+      eventsLoadFailed: observable,
       eventItems: computed,
       loadEventOptions: action,
       usesRecordTrigger: computed,
@@ -66,6 +69,7 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
       canManage: override,
       isReadOnly: override,
       isDisabled: override,
+      pausedNextStep: computed,
       loadRecordModel: action,
       cancelModelLoad: action,
 
@@ -83,14 +87,16 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
   }
 
   loadEventOptions = async () => {
+    this.eventsLoadFailed = false;
     try {
       const options = await actionData(getWebhookEventOptionsAction());
       runInAction(() => {
         this.eventOptions = options;
       });
-    } catch {
+    } catch (error) {
+      captureApplicationError(error);
       runInAction(() => {
-        this.eventOptions = [];
+        this.eventsLoadFailed = true;
       });
     }
   };
@@ -118,6 +124,22 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
 
   override get isReadOnly() {
     return !this.canManage;
+  }
+
+  get pausedNextStep(): "askAdmin" | "chooseTrigger" | "takeOver" | null {
+    const reason = this.form.pausedReason;
+    if (!reason) return null;
+    if (!this.canManage) return "askAdmin";
+    return isWebhookOwnerPauseReason(reason) ? "takeOver" : "chooseTrigger";
+  }
+
+  private get takesOver() {
+    const { enabled, pausedReason, recordOwnerUserId } = this.form;
+    return (
+      Boolean(enabled) &&
+      isWebhookOwnerPauseReason(pausedReason) &&
+      recordOwnerUserId === this.savedState.recordOwnerUserId
+    );
   }
 
   override get isDisabled() {
@@ -173,8 +195,9 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
         this.recordModel = model;
         if (this.awaitsFirstList) this.followFirstList();
       });
-    } catch {
+    } catch (error) {
       if (request === this.modelRequest) {
+        captureApplicationError(error);
         runInAction(() => {
           this.modelLoadFailed = true;
         });
@@ -244,7 +267,7 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
               ? (form.recordTrigger ?? null)
               : null,
         recordSources: this.usesRecordTrigger ? form.recordSources : null,
-        recordOwnerUserId: this.usesRecordTrigger ? form.recordOwnerUserId : undefined,
+        recordOwnerUserId: this.usesRecordTrigger && !this.takesOver ? form.recordOwnerUserId : undefined,
         expectedSchemaRevision: this.usesRecordTrigger ? this.recordModel?.revision : undefined,
         secret: secret === "" && !this.savedState.secret ? undefined : secret,
         bodyTemplate: !bodyTemplate?.trim() && !this.savedState.bodyTemplate ? undefined : bodyTemplate,

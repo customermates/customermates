@@ -23,7 +23,7 @@ The list per provider is maintained in Customermates and shows the models of the
 
 - **Anthropic:** Claude Sonnet 5.5 (the default), Claude Opus 5.5, Claude Haiku 5.5 and Claude Haiku 4.5.
 - **OpenAI:** GPT-6.1 Terra (the default), GPT-6.2 Sol and GPT-6 Luna.
-- **Google:** Gemini 2.5 Flash (the default), Gemini 2.5 Pro and Gemini 2.5 Flash-Lite.
+- **Google:** Gemini 3.5 Flash-Lite (the default), Gemini 3.8 Flash and Gemini 2.5 Flash-Lite.
 
 A step saved without a model keeps the default model of the workspace's only provider key from then on. With several keys the step needs a model, so removing a key never moves a step to another provider. When the model of a step or a key is no longer offered, the run uses its successor and says so in its transcript. Customermates never asks for a Claude Pro or Max login: the own-key runtime works only with an API key from the provider's console.
 
@@ -37,7 +37,7 @@ A run has two caps: at most 25 tool calls and 10 minutes, or on your own runner 
 
 **Recent agent runs** on the **Agents** page lists the 25 newest runs. Each row shows the status as a coloured dot, the name of the automation, the result or the reason it failed, where it ran and, on a computer, the date and time. Click a run to read its transcript: the instruction, every tool the agent called with a short digest of the arguments, a short summary of each result and the final report.
 
-For older runs, click **All runs in Automations**, open the automation and choose **Runs**. In a run there, **Show the agent run** opens the status and the transcript of the agent step. The status is **Queued**, **Starting**, **Running**, **Completed**, **Failed**, **Timed out** or **Cancelled**.
+For older runs, click **All runs in Automations**, open the automation and choose **Runs**. In a run there, **Show the agent run** opens the status and the transcript of the agent step. The status is **Queued**, **Starting**, **Running**, **Succeeded**, **Failed**, **Timed out** or **Cancelled**.
 
 Runs are kept for 90 days. People who see all automations see all runs, everyone else sees the runs of their own automations. The instruction, the transcript and the final report of a run are shown only to the owner of the automation and to admins; everyone else who sees the run sees its status, where it ran and when.
 

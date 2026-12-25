@@ -121,7 +121,7 @@ test("builds from scratch with an agent card whose runtime is unavailable and sh
   await page.locator('[data-automation-palette-item="agent"]').click();
 
   const card = step(builder, "effect-0");
-  await expect(card).toContainText("Ask the agent");
+  await expect(card).toContainText("Ask an agent");
   const fields = stepPanel(builder, "effect-0");
   const reason = fields.locator("[data-agent-reason]");
   if (e2eAppMode() === "self-hosted") {
@@ -282,7 +282,7 @@ test.describe("routines in the same list", () => {
 
     await expect(page.getByRole("dialog")).toHaveCount(1);
     const onEvent = page.getByRole("dialog", { name: "New automation", exact: true });
-    await expect(step(onEvent, "effect-0")).toContainText("Ask the agent");
+    await expect(step(onEvent, "effect-0")).toContainText("Ask an agent");
     await expect(await automationName(onEvent)).toHaveValue("Monday review");
   });
 
@@ -475,12 +475,18 @@ test("a member with automation access but no API access opens Automations withou
       const card = stepPanel(builder, "effect-0");
       await card.locator('[data-agent-runtime="runner"]').click();
       // The member has no runner, so this way of running is not set up and the card says what to do about it.
-      // Reading the workspace settings is part of every role, so the card links to them: the sentence that names an
-      // administrator is only for a member who cannot open them, and no role is like that.
+      // Every member adds their own runner, so the card links to the settings, which every role can open.
       const reason = card.locator("[data-agent-reason]");
       await expect(reason.getByRole("link")).toHaveAttribute("href", /\/settings\/agents$/);
       await expect(reason.locator("[data-agent-settings-ask]")).toHaveCount(0);
       agentSettingsHref = (await reason.getByRole("link").getAttribute("href")) ?? "";
+
+      // A provider key is the workspace's own, and this role may not change the workspace.
+      await card.locator('[data-agent-runtime="ownKey"]').click();
+      await expect(reason.locator("[data-agent-settings-ask]")).toHaveText(
+        "An admin can set this up under Settings › Agents.",
+      );
+      await expect(reason.getByRole("link")).toHaveCount(0);
     });
 
     await test.step("removing the step moves the focus to the add button, not to nowhere", async () => {

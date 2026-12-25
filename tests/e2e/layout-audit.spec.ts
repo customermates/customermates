@@ -4,12 +4,14 @@ import type { Locator, Page, TestInfo } from "@playwright/test";
 import type { Client } from "pg";
 
 import { signedIdToken } from "../../core/utils/signed-id";
+import { APP_LOCALES } from "../../i18n/locale-registry";
 import { appPath, publicPath } from "./app-paths";
 import { addBooking, addBookingPage, addCalendar, connectCalendarAccount } from "./booking-pages";
 import { expectNotFoundDocuments } from "./browser-diagnostics";
 import { expect, test } from "./fixtures";
 import { cutControls, LAYOUT_VIEWPORTS as VIEWPORTS, sidewaysOverflow } from "./layout-checks";
 import { anonymous } from "./view-sharing-helpers";
+import { addBrowserWorkspace } from "./workspace";
 import { e2eAppMode } from "./workspace-switching";
 
 const SCHEMES = ["light", "dark"] as const;
@@ -245,5 +247,39 @@ test.describe("layout audit", () => {
     }
 
     expect(problems).toEqual([]);
+  });
+
+  test("no settings page cuts a control on a narrow screen, however long the words of a language are", async ({
+    page,
+    database,
+    workspace,
+  }) => {
+    test.setTimeout(300_000);
+    const main = page.locator("main");
+    const everyPage = expect.configure({ soft: true, timeout: 2_000 });
+    // The row of another workspace on a trial is the longest one: its plan with the days left, "Switch" and "Leave".
+    const other = await addBrowserWorkspace(database, workspace);
+    await database.query(
+      `UPDATE "Subscription" SET status='trial',"trialEndDate"=NOW() + INTERVAL '12 days' WHERE "companyId"=ANY($1::text[])`,
+      [[workspace.companyId, other.companyId]],
+    );
+    for (const language of APP_LOCALES) {
+      await database.query('UPDATE "User" SET "displayLanguage"=$1::"Locale" WHERE id=$2', [
+        language,
+        workspace.userId,
+      ]);
+      for (const name of ["general", "profile", "workspaces", "connections", "agents"]) {
+        await page.goto(appPath(workspace.slug, `/settings/${name}`, language));
+        await expect(page.locator("html")).toHaveAttribute("lang", language);
+        await expect(main.locator("[data-settings-panel]").first()).toBeVisible();
+        await page.waitForLoadState("networkidle");
+        for (const viewport of VIEWPORTS.filter(({ width }) => width === 360 || width === 768)) {
+          await page.setViewportSize(viewport);
+          await everyPage
+            .poll(() => cutControls(main), { message: `${name}, ${language}, ${viewport.width} px` })
+            .toEqual([]);
+        }
+      }
+    }
   });
 });

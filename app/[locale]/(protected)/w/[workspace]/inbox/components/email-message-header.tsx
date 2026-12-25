@@ -114,6 +114,7 @@ export const EmailMessageHeader = observer(
 
               {!message.isDeleted && (
                 <ItemActionsTrigger
+                  hiddenOnTouch
                   tooltip={false}
                   trigger={<Button className="text-muted-foreground" size="icon-xs" type="button" variant="ghost" />}
                 />

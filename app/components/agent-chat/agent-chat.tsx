@@ -33,8 +33,6 @@ import { AgentRouteReloadBridge } from "./agent-route-reload";
 import { useAgentChatConfig } from "./use-agent-chat-config";
 import { AgentUpgradePanel } from "./agent-upgrade-panel";
 
-const PAGE_OVERLAY_SELECTOR = "[data-overlay-surface], [data-slot='popover-content']";
-
 export const AgentChat = observer(function AgentChat() {
   const { agentChatStore: store, agentUiControlStore } = useRootStore();
   const router = useRouter();
@@ -42,7 +40,7 @@ export const AgentChat = observer(function AgentChat() {
   const pathnameRef = useRef(pathname);
   const routerRef = useRef(router);
   const wasOpenRef = useRef(store.isOpen);
-  const pageOverlayFocusRef = useRef<OverlayFocusTarget | null>(null);
+  const pageFocusRef = useRef<OverlayFocusTarget | null>(null);
   const pendingNavigationRef = useRef<{
     path: string;
     resolve: (outcome: "navigated" | "timeout") => void;
@@ -107,12 +105,12 @@ export const AgentChat = observer(function AgentChat() {
     if (!targetId) return;
     const opening = store.isOpen && !wasOpen;
     const closing = !store.isOpen;
-    const pageOverlayFocus = closing ? pageOverlayFocusRef.current : null;
-    if (closing) pageOverlayFocusRef.current = null;
+    const pageFocus = closing ? pageFocusRef.current : null;
+    if (closing) pageFocusRef.current = null;
     requestAnimationFrame(() => {
       const inPanel = Boolean(document.activeElement?.closest("#agent-panel-dialog"));
       if (!opening && !inPanel && !focusLost()) return;
-      if (focusOverlayTarget(pageOverlayFocus)) return;
+      if (focusOverlayTarget(pageFocus)) return;
       const target =
         document.getElementById(targetId) ??
         (targetId === "nav-assistant"
@@ -122,10 +120,9 @@ export const AgentChat = observer(function AgentChat() {
     });
   }, [store.isHistoryOpen, store.isOpen]);
 
-  function rememberPageOverlayFocus(from: EventTarget | null) {
+  function rememberPageFocus(from: EventTarget | null) {
     const target = from instanceof Element && !from.closest("[data-agent-surface]") ? from : null;
-    if (target?.closest(PAGE_OVERLAY_SELECTOR) && usableOverlayFocusTarget(target))
-      pageOverlayFocusRef.current = captureOverlayFocusTarget(target);
+    if (usableOverlayFocusTarget(target)) pageFocusRef.current = captureOverlayFocusTarget(target);
   }
 
   if (store.enabled !== true) {
@@ -138,7 +135,7 @@ export const AgentChat = observer(function AgentChat() {
     <>
       <AgentRouteReloadBridge />
 
-      {store.isOpen && <AgentChatPanel onFocusEnter={rememberPageOverlayFocus} />}
+      {store.isOpen && <AgentChatPanel onFocusEnter={rememberPageFocus} />}
 
       <AgentStatusAnnouncer />
 

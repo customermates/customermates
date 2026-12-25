@@ -269,6 +269,11 @@ test("opens the review from a link and discards a draft without sending it", asy
   await expect(page).not.toHaveURL(/review=drafts/);
 
   await deck.getByRole("button", { name: "Discard draft", exact: true }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Cancel", exact: true }).click();
+  await expect(deck.getByRole("button", { name: "Discard draft", exact: true })).toBeFocused();
+  expect(await draftRows(database, [draft.id])).toHaveLength(1);
+  await page.keyboard.press("Enter");
+  await page.getByRole("alertdialog").getByRole("button", { name: "Discard draft", exact: true }).click();
   await expect(deck.getByText("No drafts waiting")).toBeVisible();
   await expect.poll(() => draftRows(database, [draft.id])).toEqual([]);
   expect(acceptedEmails(subject)).toHaveLength(0);

@@ -156,7 +156,11 @@ export const AgentRunnersCard = observer(({ runners }: Props) => {
             ) : undefined;
           return (
             <ItemActions key={runner.id} label={t("Runners.actions", { name: runner.name })} menu={menu}>
-              <SettingsPanelRow className="flex-wrap sm:flex-nowrap" data-agent-runner={runner.id} data-status={status}>
+              <SettingsPanelRow
+                className="flex-wrap @3xl/panel:flex-nowrap"
+                data-agent-runner={runner.id}
+                data-status={status}
+              >
                 <SettingsPanelLogo>
                   <Server aria-hidden className="size-5 text-muted-foreground" />
                 </SettingsPanelLogo>
@@ -204,7 +208,7 @@ export const AgentRunnersCard = observer(({ runners }: Props) => {
                 </span>
 
                 {canChange ? (
-                  <span className="flex basis-full items-center justify-between gap-2 sm:shrink-0 sm:basis-auto sm:justify-start">
+                  <span className="flex basis-full items-center justify-between gap-2 @max-3xl/panel:order-1 @3xl/panel:shrink-0 @3xl/panel:basis-auto @3xl/panel:justify-start">
                     <Label
                       className="text-xs font-normal text-muted-foreground"
                       htmlFor={`agent-runner-sending-${runner.id}`}
@@ -224,7 +228,7 @@ export const AgentRunnersCard = observer(({ runners }: Props) => {
                 {canChange ? (
                   <FormSelect
                     ariaLabel={t("Runners.jobMinutesFor", { name: runner.name })}
-                    containerClassName="w-28 shrink-0"
+                    containerClassName="w-28 shrink-0 @max-3xl/panel:order-1"
                     id={`agent-runner-job-minutes-${runner.id}`}
                     items={jobMinuteItems(runner.maxJobMinutes)}
                     label={null}
@@ -234,7 +238,12 @@ export const AgentRunnersCard = observer(({ runners }: Props) => {
                 ) : null}
 
                 {status === "revoked" ? null : (
-                  <Button size="sm" variant="secondary" onClick={() => runUserAction(copyStartCommand)}>
+                  <Button
+                    className={cn(canChange && "@max-3xl/panel:order-1")}
+                    size="sm"
+                    variant="secondary"
+                    onClick={() => runUserAction(copyStartCommand)}
+                  >
                     <Copy aria-hidden />
 
                     {t("Runners.startCommand")}

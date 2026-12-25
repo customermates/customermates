@@ -1981,7 +1981,7 @@
         "limits": [
           "No es un sistema telefónico ni de SMS ni un widget de chat en vivo. Los tickets salen de mensajes de correo, WhatsApp, LinkedIn, Instagram y Telegram en la bandeja de entrada, o de tu agente.",
           "Hoy Customermates no tiene portal de clientes ni formulario público de tickets. Los clientes no pueden iniciar sesión para seguir un ticket.",
-          "No calcula horarios laborables ni festivos. Los plazos salen de la tabla de planes de soporte de tu base de conocimiento, fijados por una regla o por tu agente.",
+          "No calcula horarios laborables ni festivos. Los plazos salen de la tabla de planes de soporte de tu base de conocimientos, fijados por una regla o por tu agente.",
           "No es un gestor ITIL de cambios o activos, ni una página de estado, ni una herramienta de envío masivo, y no tiene SSO. Para mucho volumen o grandes empresas encajan mejor Zendesk, Freshdesk o Zammad.",
           "Las respuestas son borradores que revisas y envías tú. Los recordatorios salen de reglas de automatización y notificaciones, o de una rutina que tu agente ejecuta según un calendario; la plantilla los propone y tú decides cuáles activar.",
           "Deja fuera de los tickets números de tarjeta, contraseñas, copias de documentos de identidad y datos de salud. Una solicitud de acceso guarda la verificación de identidad como sí o no con una fecha, no como copias.",

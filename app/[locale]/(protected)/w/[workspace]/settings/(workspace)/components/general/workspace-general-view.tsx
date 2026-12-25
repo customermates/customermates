@@ -10,21 +10,12 @@ import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
-import {
-  DeleteWorkspaceButton,
-  DeleteWorkspaceDialog,
-  DeleteWorkspaceReason,
-} from "@/app/components/workspaces/delete-workspace-dialog";
-import {
-  LeaveWorkspaceButton,
-  LeaveWorkspaceDialog,
-  LeaveWorkspaceReason,
-} from "@/app/components/workspaces/leave-workspace-dialog";
 import { WorkspaceAvatar } from "@/app/components/workspaces/workspace-avatar";
 import { AppForm } from "@/components/forms/form-context";
 import { FormInput } from "@/components/forms/form-input";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { Alert } from "@/components/shared/alert";
+import { SettingsPanel, SettingsPanelField, SettingsPanelRow } from "@/components/shared/settings-panel";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 import { WORKSPACE_PATH_SEGMENT } from "@/core/navigation/workspace-paths";
@@ -33,6 +24,7 @@ import { WORKSPACE_SLUG_MAX_LENGTH } from "@/features/workspace/workspace-slug";
 import { workspaceDisplayName } from "@/features/workspace/workspace-display-name";
 
 import { BrandingSetting } from "./branding-setting";
+import { LeaveOrDeleteSetting } from "./leave-or-delete-setting";
 import { PublicLinksSetting } from "./public-links-setting";
 
 type Props = {
@@ -47,8 +39,6 @@ const WorkspaceGeneralViewContent = observer((props: Props) => {
   const { brand, deleteRefusal, leaveRefusal, publicLinks, workspace } = props;
   const t = useTranslations();
   const { appMode, workspaceGeneralStore: store, workspacesStore } = useRootStore();
-  const [confirmingLeave, setConfirmingLeave] = useState(false);
-  const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   const accentColor = brand?.accentColor ?? "";
 
@@ -70,8 +60,12 @@ const WorkspaceGeneralViewContent = observer((props: Props) => {
   return (
     <>
       <AppForm store={store}>
-        <div className="flex flex-col gap-6">
-          <div className="flex min-w-0 items-center gap-3">
+        <SettingsPanel
+          description={t("Workspaces.generalDescription")}
+          id="settings-general-workspace"
+          title={t("SettingsNav.workspace")}
+        >
+          <SettingsPanelRow>
             <WorkspaceAvatar
               companyId={workspace.companyId}
               logoUrl={(workspacesStore.current ?? workspace).logoUrl}
@@ -88,108 +82,64 @@ const WorkspaceGeneralViewContent = observer((props: Props) => {
                 </span>
               )}
             </div>
-          </div>
+          </SettingsPanelRow>
 
-          {unnamed && editable ? (
-            <Alert
-              description={t("Workspaces.unnamedPrompt.description")}
-              id="settings-general-unnamed"
-              role="note"
-              title={t("Workspaces.unnamedPrompt.title")}
+          <SettingsPanelField className="space-y-3">
+            {unnamed && editable ? (
+              <Alert
+                description={t("Workspaces.unnamedPrompt.description")}
+                id="settings-general-unnamed"
+                role="note"
+                title={t("Workspaces.unnamedPrompt.title")}
+              />
+            ) : null}
+
+            <FormInput
+              description={editable ? t("Workspaces.nameDescription") : t("Workspaces.renameReadOnly")}
+              id="name"
+              inputId="settings-general-name"
+              label={t("Workspaces.nameLabel")}
+              maxLength={WORKSPACE_NAME_MAX_LENGTH}
+              readOnly={!editable}
+              required={editable}
             />
-          ) : null}
+          </SettingsPanelField>
 
-          <FormInput
-            description={editable ? t("Workspaces.nameDescription") : t("Workspaces.renameReadOnly")}
-            id="name"
-            inputId="settings-general-name"
-            label={t("Workspaces.nameLabel")}
-            maxLength={WORKSPACE_NAME_MAX_LENGTH}
-            readOnly={!editable}
-            required={editable}
-          />
-
-          <FormInput
-            autoCapitalize="none"
-            autoComplete="off"
-            description={
-              editable
-                ? t("Workspaces.slugDescription", { path: workspacePath })
-                : t("Workspaces.slugReadOnly", { path: workspacePath })
-            }
-            id="slug"
-            inputId="settings-general-slug"
-            label={t("Workspaces.slugLabel")}
-            maxLength={WORKSPACE_SLUG_MAX_LENGTH}
-            readOnly={!editable}
-            required={editable}
-            spellCheck={false}
-          />
-
-          <UnsavedChangesBar anchorScope="settings-general" editable={editable} placement="sticky" store={store} />
-        </div>
+          <SettingsPanelField>
+            <FormInput
+              autoCapitalize="none"
+              autoComplete="off"
+              description={
+                editable
+                  ? t("Workspaces.slugDescription", { path: workspacePath })
+                  : t("Workspaces.slugReadOnly", { path: workspacePath })
+              }
+              id="slug"
+              inputId="settings-general-slug"
+              label={t("Workspaces.slugLabel")}
+              maxLength={WORKSPACE_SLUG_MAX_LENGTH}
+              readOnly={!editable}
+              required={editable}
+              spellCheck={false}
+            />
+          </SettingsPanelField>
+        </SettingsPanel>
 
         {publicLinks && !demo ? <PublicLinksSetting editable={editable} initial={publicLinks} /> : null}
 
         {brand && !demo ? <BrandingSetting editable={editable} initial={brand} workspaceName={name} /> : null}
 
-        {demo ? null : (
-          <section aria-labelledby="settings-general-danger-zone" className="flex flex-col gap-3">
-            <h2 className="text-sm font-medium" id="settings-general-danger-zone">
-              {t("Workspaces.dangerZone")}
-            </h2>
-
-            <Alert
-              description={t("Workspaces.leaveDescription")}
-              role="note"
-              title={t("Workspaces.leave")}
-              variant="destructive"
-            >
-              <LeaveWorkspaceButton
-                className="mt-2"
-                id="settings-general-leave"
-                label={t("Workspaces.leave")}
-                refusal={leaveRefusal}
-                onClick={() => setConfirmingLeave(true)}
-              />
-
-              <LeaveWorkspaceReason className="mt-1" id="settings-general-leave" refusal={leaveRefusal} />
-            </Alert>
-
-            {workspace.isAdmin ? (
-              <Alert
-                description={t("Workspaces.deleteDescription")}
-                role="note"
-                title={t("Workspaces.delete")}
-                variant="destructive"
-              >
-                <DeleteWorkspaceButton
-                  className="mt-2"
-                  id="settings-general-delete"
-                  refusal={deleteRefusal}
-                  onClick={() => setConfirmingDelete(true)}
-                />
-
-                <DeleteWorkspaceReason className="mt-1" id="settings-general-delete" refusal={deleteRefusal} />
-              </Alert>
-            ) : null}
-          </section>
-        )}
+        <UnsavedChangesBar anchorScope="settings-general" editable={editable} placement="sticky" store={store} />
       </AppForm>
 
-      <LeaveWorkspaceDialog
-        anchorScope="settings-general-leave-confirm"
-        name={name}
-        open={confirmingLeave}
-        onClose={() => setConfirmingLeave(false)}
-      />
-
-      <DeleteWorkspaceDialog
-        anchorScope="settings-general-delete-confirm"
-        name={name}
-        open={confirmingDelete}
-        onClose={() => setConfirmingDelete(false)}
-      />
+      {demo ? null : (
+        <LeaveOrDeleteSetting
+          deleteRefusal={deleteRefusal}
+          isAdmin={workspace.isAdmin}
+          leaveRefusal={leaveRefusal}
+          workspaceName={name}
+        />
+      )}
     </>
   );
 });

@@ -196,6 +196,36 @@ test("an unknown list or record answers 404 while a known list still opens", asy
   expect(errors).toEqual([]);
 });
 
+test("an address that does not exist stays in the workspace, names the page and leads to its dashboard", async ({
+  page,
+  workspace,
+}) => {
+  const errors = collectPageErrors(page);
+  expectNotFoundDocuments(page);
+  const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb" });
+  for (const path of ["/", "/reports", "/reports/2026", "/settings/colours", `/records/${randomUUID()}`]) {
+    const response = await page.goto(appPath(workspace.slug, path));
+    expect(response?.status(), path).toBe(404);
+    await expect(page.getByRole("heading", { name: NOT_FOUND, exact: true })).toBeVisible();
+    await expect(page, path).toHaveTitle(englishMessages.NotFoundPage.documentTitle);
+    await expect(breadcrumb.getByText(NOT_FOUND, { exact: true })).toBeVisible();
+    await expect(breadcrumb.locator("[data-entity-crumb-loading]")).toHaveCount(0);
+  }
+
+  await openSidebar(page, ["sidebar-trigger"]);
+  for (const id of ["#nav-search", "#nav-add", ...(e2eAppMode() === "self-hosted" ? [] : ["#nav-assistant"])])
+    await expect(page.locator(id)).not.toHaveAttribute("aria-disabled", "true");
+  await page.locator("#nav-search").click();
+  await expect(page.locator("#global-search-input")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#global-search-input")).toBeHidden();
+
+  await page.getByRole("link", { name: englishMessages.NotFoundPage.dashboardLabel, exact: true }).click();
+  await expect(page).toHaveURL(appUrlPattern(workspace.slug, "/dashboard$"));
+  await expectCurrentWorkspace(page, "Browser workspace");
+  expect(errors).toEqual([]);
+});
+
 test("a forged workspace request header never selects another workspace", async ({
   context,
   page,

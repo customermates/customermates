@@ -2,6 +2,7 @@ import type { CreateRecordFileUploadResult, RecordFileDto } from "@/features/rec
 
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { workspaceApiUrl } from "@/core/navigation/workspace-api-url";
+import { failureCode } from "@/core/utils/failure-code";
 
 export type RecordFileRequest<T> = { ok: true; data: T } | { ok: false; message: string | null; code?: string };
 
@@ -17,12 +18,6 @@ function failureMessage(body: unknown): string | null {
   const issues = (body as { error?: { issues?: Array<{ message?: unknown }> } }).error?.issues;
   const message = issues?.[0]?.message;
   return typeof message === "string" && message.trim() ? message : null;
-}
-
-function failureCode(body: unknown): string | undefined {
-  if (!body || typeof body !== "object") return undefined;
-  const code = (body as { error?: { issues?: Array<{ customCode?: unknown }> } }).error?.issues?.[0]?.customCode;
-  return typeof code === "string" ? code : undefined;
 }
 
 function workspaceChanged(status: number, body: unknown) {

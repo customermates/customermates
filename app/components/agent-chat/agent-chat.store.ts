@@ -25,7 +25,7 @@ import {
 } from "@/ee/agent-chat/agent-activity";
 
 import {
-  isDemoEnvironment,
+  captureApplicationError,
   notifyWorkspaceChanged,
   reportApplicationError,
 } from "@/core/errors/report-application-error";
@@ -66,7 +66,7 @@ import { DataViewProposalSchema } from "@/core/data-view/data-view-proposal.sche
 import { rememberViewProposal } from "@/core/data-view/view-query-drafts";
 import { actionData, actionDataOrNull } from "@/core/utils/action-data";
 import { actorScope, readStoredJson, writeStoredJson } from "@/core/utils/browser-storage";
-import { browserTimeZone } from "@/core/utils/time-zone";
+import { knownBrowserTimeZone } from "@/core/utils/time-zone";
 import { workspaceApiUrl } from "@/core/navigation/workspace-api-url";
 import { MINUTE_MS } from "@/core/utils/date";
 import { BREAKPOINT_QUERY } from "@/hooks/use-media-query";
@@ -1351,7 +1351,7 @@ export class AgentChatStore extends BaseStore {
         await this.loadConversation(config.conversationId);
       if (
         this.openOverride === null &&
-        isDemoEnvironment() &&
+        this.rootStore.appMode === "demo" &&
         !this.isOpen &&
         this.openPreference !== false &&
         !this.demoOpeningDecided
@@ -1455,13 +1455,9 @@ export class AgentChatStore extends BaseStore {
       this.historyMutationPending = true;
     });
     try {
-      const result = await archiveAgentConversationAction({
-        conversationId: id,
-      });
-      if (notifyIfWorkspaceChanged(result)) return false;
-      if (!result?.ok) throw new Error();
+      const history = await actionData(archiveAgentConversationAction({ conversationId: id }));
       this.historyRefreshVersion += 1;
-      const conversations = result.data.conversations.map((conversation) => ({
+      const conversations = history.conversations.map((conversation) => ({
         ...conversation,
         updatedAt: new Date(conversation.updatedAt),
       }));
@@ -1469,7 +1465,7 @@ export class AgentChatStore extends BaseStore {
         this.historyRefreshPending = false;
         this.historyLoadMorePending = null;
         this.conversations = conversations;
-        this.conversationNextCursor = result.data.nextCursor;
+        this.conversationNextCursor = history.nextCursor;
         this.lastArchivedConversation = archivedConversation;
         if (archivedConversation) {
           this.archivedConversations = [
@@ -1479,14 +1475,14 @@ export class AgentChatStore extends BaseStore {
         }
       });
       if (this.conversationId === id) {
-        const fallback = result.data.activeConversationId;
+        const fallback = history.activeConversationId;
         if (fallback) await this.loadConversation(fallback);
         else runInAction(() => this.beginNewConversation());
       }
       await this.loadConfig();
       return true;
-    } catch {
-      this.toastError("AgentChat.errors.sendFailed");
+    } catch (error) {
+      this.reportHistoryChange(error);
       return false;
     } finally {
       runInAction(() => {
@@ -1509,13 +1505,9 @@ export class AgentChatStore extends BaseStore {
       this.historyMutationPending = true;
     });
     try {
-      const result = await restoreAgentConversationAction({
-        conversationId: id,
-      });
-      if (notifyIfWorkspaceChanged(result)) return false;
-      if (!result?.ok) throw new Error();
+      const history = await actionData(restoreAgentConversationAction({ conversationId: id }));
       this.historyRefreshVersion += 1;
-      const conversations = result.data.conversations.map((conversation) => ({
+      const conversations = history.conversations.map((conversation) => ({
         ...conversation,
         updatedAt: new Date(conversation.updatedAt),
       }));
@@ -1523,14 +1515,14 @@ export class AgentChatStore extends BaseStore {
         this.historyRefreshPending = false;
         this.historyLoadMorePending = null;
         this.conversations = conversations;
-        this.conversationNextCursor = result.data.nextCursor;
+        this.conversationNextCursor = history.nextCursor;
         this.archivedConversations = this.archivedConversations.filter((conversation) => conversation.id !== id);
         if (this.lastArchivedConversation?.id === id) this.lastArchivedConversation = null;
       });
-      await this.loadConversation(result.data.activeConversationId);
+      await this.loadConversation(history.activeConversationId);
       return true;
-    } catch {
-      this.toastError("AgentChat.errors.sendFailed");
+    } catch (error) {
+      this.reportHistoryChange(error);
       return false;
     } finally {
       runInAction(() => {
@@ -1545,11 +1537,7 @@ export class AgentChatStore extends BaseStore {
       this.historyMutationPending = true;
     });
     try {
-      const result = await deleteAgentConversationAction({
-        conversationId: id,
-      });
-      if (notifyIfWorkspaceChanged(result)) return false;
-      if (!result?.ok) throw new Error();
+      await actionData(deleteAgentConversationAction({ conversationId: id }));
       this.historyRefreshVersion += 1;
       runInAction(() => {
         this.historyRefreshPending = false;
@@ -1558,8 +1546,8 @@ export class AgentChatStore extends BaseStore {
         if (this.lastArchivedConversation?.id === id) this.lastArchivedConversation = null;
       });
       return true;
-    } catch {
-      this.toastError("AgentChat.errors.sendFailed");
+    } catch (error) {
+      this.reportHistoryChange(error);
       return false;
     } finally {
       runInAction(() => {
@@ -1567,6 +1555,12 @@ export class AgentChatStore extends BaseStore {
       });
     }
   };
+
+  private reportHistoryChange(error: unknown) {
+    if (notifyIfWorkspaceChanged(error)) return;
+    captureApplicationError(error);
+    this.toastError("Common.notifications.unexpectedError");
+  }
 
   sendMessage = async (
     text: string,
@@ -1627,7 +1621,7 @@ export class AgentChatStore extends BaseStore {
             contexts,
             pageContext: { route: pageRoute },
             locale: appLocaleOrDefault(this.rootStore.localeStore.locale),
-            timeZone: browserTimeZone(),
+            timeZone: knownBrowserTimeZone(),
             retry: Boolean(options.retry),
           }),
         },
@@ -1648,7 +1642,7 @@ export class AgentChatStore extends BaseStore {
       if (!response.ok || !response.body) {
         const message = await response.json().catch(() => null);
         const workspaceChanged = response.status === 409 && isWorkspaceChangedFailure(message);
-        if (workspaceChanged || (response.status === 403 && isDemoEnvironment())) {
+        if (workspaceChanged || (response.status === 403 && this.rootStore.appMode === "demo")) {
           runInAction(() => {
             if (options.appendUser !== false)
               this.items = this.items.filter((item) => !(item.kind === "user" && item.messageId === messageId));

@@ -892,7 +892,7 @@
       "failed": "Échec",
       "queued": "En attente",
       "running": "En cours",
-      "succeeded": "Terminée",
+      "succeeded": "Réussie",
       "timedOut": "Délai dépassé"
     },
     "title": "Dernières exécutions d’agent",
@@ -948,7 +948,7 @@
     "available": "Disponible",
     "names": {
       "mate": "Mate",
-      "ownKey": "Votre clé de fournisseur",
+      "ownKey": "Votre clé",
       "runner": "Votre runner"
     },
     "reasons": {
@@ -1111,11 +1111,11 @@
       "event": "Évènement",
       "field": "Champ",
       "fixConditions": "Complétez chaque condition ou retirez-la.",
-      "fixEffect": "Complétez cette action.",
+      "fixEffect": "Complétez cette étape.",
       "fixTrigger": "Complétez le déclencheur\u00a0: choisissez un champ et une valeur valide.",
       "incomplete": "Cette automatisation n’est pas encore complète.",
       "keptCondition": "Cette condition a été définie en dehors de l’éditeur. Elle ne peut pas être modifiée ici et reste telle quelle.",
-      "keptEffect": "Cette action ({kind}) a été définie en dehors de l’éditeur. Elle ne peut pas être modifiée ici et reste telle quelle.",
+      "keptEffect": "Cette étape ({kind}) a été définie en dehors de l’éditeur. Elle ne peut pas être modifiée ici et reste telle quelle.",
       "keptTrigger": "Ce déclencheur a été défini en dehors de l’éditeur. Il ne peut pas être modifié ici et reste tel quel.",
       "keptTriggerReplace": "Choisir un autre déclencheur",
       "linkTo": "Lier à l’enregistrement déclencheur comme",
@@ -1158,10 +1158,12 @@
       "webhookNotSubscribed": "L’évènement des automatisations n’est pas sélectionné dans le webhook."
     },
     "disabledReason": {
+      "adminPaused": "Désactivée par un administrateur. Seul son propriétaire peut la réactiver.",
       "disabledByUser": "Désactivée.",
       "ownerInactive": "Désactivée, car son propriétaire n’est plus un membre actif.",
       "ownerMissing": "Désactivée, car elle n’a pas de propriétaire.",
-      "planPaused": "Désactivée, car la formule autorise moins d’automatisations actives. Elle se réactive dès que la formule le permet."
+      "planPaused": "Désactivée, car la formule ne l’autorise pas. Elle se réactive dès que la formule le permet.",
+      "repeatedFailures": "Désactivée, car ses dernières exécutions ont toutes échoué. Consultez ses exécutions, corrigez la cause et réactivez-la."
     },
     "effect": {
       "agent": "Demander à un agent",
@@ -1180,7 +1182,6 @@
       "title": "Exécutions de «\u00a0{name}\u00a0»"
     },
     "lastRun": "Dernière exécution {time}",
-    "neverRun": "Pas encore exécutée",
     "new": "Nouvelle automatisation",
     "notificationKind": {
       "dueToday": "À faire aujourd’hui",
@@ -1217,7 +1218,7 @@
     },
     "remindBefore": "Me rappeler {field}",
     "status": {
-      "applied": "Terminée",
+      "applied": "Réussie",
       "failed": "Échec",
       "queued": "En attente",
       "running": "En cours",
@@ -1298,10 +1299,9 @@
       "when": "Quand"
     },
     "canvas": {
-      "addHere": "Ajouter une étape ici",
+      "addAfter": "Ajouter une étape après «\u00a0{step}\u00a0»",
       "addStep": "Ajouter une étape",
       "agentPlaceholder": "Écrivez ce que l’agent doit faire",
-      "agentStep": "Demander à l’agent",
       "chooseEvents": "Choisissez les évènements qui la lancent",
       "closeStep": "Fermer l’étape",
       "copyName": "{name} (copie)",
@@ -1385,6 +1385,13 @@
         "title": "Définir un champ"
       },
       "title": "Ajouter une étape"
+    },
+    "pausedReason": {
+      "adminPaused": "Mise en pause par un administrateur",
+      "ownerInactive": "Propriétaire plus actif",
+      "ownerMissing": "Aucun propriétaire",
+      "planPaused": "Formule trop limitée",
+      "repeatedFailures": "Dernières exécutions échouées"
     },
     "preview": {
       "alreadyFired": "{count, plural, one {# enregistrement a déjà été traité} other {# enregistrements ont déjà été traités}}",
@@ -1860,6 +1867,7 @@
       "hidePassword": "Masquer le mot de passe",
       "selectOption": "Sélectionner une option",
       "showPassword": "Afficher le mot de passe",
+      "suggestions": "Suggestions",
       "switchToBoardViewDisabled": "Cette liste ne contient aucun champ de regroupement",
       "switchToCalendarViewDisabled": "Cette liste ne contient aucun champ de date pour un calendrier",
       "themeSwitcher": "Sélecteur de thème",
@@ -2163,7 +2171,7 @@
       "routineAdminRequired": "Seul un administrateur de l’espace de travail peut mettre en pause ou supprimer des automatisations planifiées.",
       "routineAiWorkPaused": "Customermates a mis en pause le travail de l’IA. Les administrateurs de l’espace de travail ne peuvent pas le reprendre. Réessayez après sa reprise par Customermates.",
       "routineDeleteHasRunningRun": "Attendez la fin de l’exécution active avant de supprimer cette automatisation.",
-      "routineEditNotOwner": "Seul le propriétaire peut modifier la configuration ou l’activation de cette automatisation.",
+      "routineEditNotOwner": "Seul le propriétaire d’une automatisation peut la modifier ou l’activer.",
       "routineLimitReached": "Votre formule inclut {limit} automatisations planifiées par utilisateur. Changez de formule pour augmenter cette limite.",
       "routineNotFound": "ID d’automatisation introuvable ou inaccessible.",
       "routineOwnerIneligible": "Le propriétaire de l’automatisation doit être un membre actif de cet espace de travail.",
@@ -2171,7 +2179,7 @@
       "routineRunNotOwner": "Seul le propriétaire de cette automatisation peut l’exécuter, car elle consomme ses crédits IA.",
       "routineRunNowRequiresSchedule": "Seules les automatisations planifiées peuvent être testées manuellement.",
       "routineScheduleInvalid": "Cette planification n’est pas une expression cron valide.",
-      "routineScheduleRequired": "Choisissez une planification ou une date unique pour cette automatisation.",
+      "routineScheduleRequired": "Choisissez une planification pour cette automatisation.",
       "routineScheduleTooFrequent": "Cette planification s’exécute trop souvent. Les automatisations planifiées peuvent s’exécuter au maximum toutes les 15 minutes.",
       "routinesCloudOnly": "Les automatisations planifiées ne sont disponibles que sur Customermates Cloud. Sur une instance auto-hébergée, utilisez les autres automatisations ou connectez un client d’IA via le serveur MCP.",
       "routinesRequireCloud": "Les automatisations planifiées s’exécutent sur Customermates Cloud. Une instance auto-hébergée ne peut pas les exécuter.",
@@ -2494,7 +2502,7 @@
         "routines": "Nom",
         "trash": "Nom",
         "webhookDeliveries": "URL ou évènement",
-        "webhooks": "URL"
+        "webhooks": "URL ou description"
       },
       "selectionLimit": "Vous pouvez sélectionner jusqu’à {count} valeurs.",
       "selectOperator": "Sélectionner une condition…",
@@ -2628,6 +2636,7 @@
     "sidebar": {
       "description": "Affiche la barre latérale mobile.",
       "resize": "Redimensionner la barre latérale. Faites glisser ou utilisez les touches fléchées ; double-cliquez ou appuyez sur Entrée pour réinitialiser.",
+      "skip": "Aller au contenu",
       "title": "Barre latérale",
       "toggle": "Afficher ou masquer la barre latérale"
     },
@@ -2653,7 +2662,7 @@
         "displayName": "Nom affiché",
         "email": "E-mail",
         "emailAddress": "Adresse e-mail",
-        "enabled": "Activé",
+        "enabled": "Active",
         "entity": "Enregistrement",
         "event": "Évènement",
         "events": "Évènements",
@@ -2706,7 +2715,9 @@
       "paginationRange": "{from}-{to} sur {total}",
       "previousPage": "Page précédente",
       "rowsPerPage": "Lignes par page",
-      "search": "Rechercher…"
+      "search": "Rechercher…",
+      "sortedAscending": "Trié par {column}, ordre croissant",
+      "sortedDescending": "Trié par {column}, ordre décroissant"
     },
     "themes": {
       "dark": "Sombre",
@@ -2888,6 +2899,7 @@
   "ConnectedApps": {
     "disconnectAccountDescription": "{name} perd immédiatement l’accès à tout votre compte, dans chaque espace de travail. Pour l’utiliser à nouveau, reconnectez-la et approuvez l’accès.",
     "disconnectDescription": "{name} perd immédiatement l’accès à cet espace de travail. Pour l’utiliser à nouveau, reconnectez-la et approuvez l’accès.",
+    "disconnectNamed": "Déconnecter {name}",
     "disconnectTitle": "Déconnecter cette application\u00a0?",
     "empty": "Aucune application d’IA n’est encore connectée. Connectez Claude, ChatGPT ou une autre application d’IA pour travailler avec cet espace de travail depuis celle-ci.",
     "toastDisconnected": "Application déconnectée"
@@ -2926,7 +2938,7 @@
       },
       "connect": "Connecter un compte",
       "connectHint": "E-mail, agenda, WhatsApp, LinkedIn, Telegram et plus",
-      "description": "Les boîtes mail, messageries et agendas que lisent votre boîte de réception et votre agenda. Privés tant que vous ne les partagez pas.",
+      "description": "Les boîtes mail, messageries et agendas que lisent votre boîte de réception et votre calendrier. Privés tant que vous ne les partagez pas.",
       "empty": "Aucun compte connecté pour l’instant. Connectez votre e-mail, votre agenda ou une messagerie pour remplir votre boîte de réception.",
       "privacyNote": "En connectant un compte, vous nous autorisez à traiter ses messages, contacts et son agenda pour vous. Consultez notre <dataPrivacyLink>politique de confidentialité</dataPrivacyLink>, nos <subprocessorsLink>sous-traitants</subprocessorsLink> et nos <termsOfServiceLink>conditions générales</termsOfServiceLink>.",
       "sharedBy": "partagé par {name}",
@@ -3172,6 +3184,7 @@
       "action": "Exporter en JSON",
       "failed": "Les enregistrements n’ont pas pu être exportés. Vérifiez vos filtres et vos autorisations.",
       "success": "{count, plural, one {# enregistrement exporté} other {# enregistrements exportés}}.",
+      "tooLarge": "Un export peut contenir au maximum {records, number} enregistrements et {links, number} liens. Filtrez la liste et exportez-la en plusieurs parties.",
       "xlsxAction": "Exporter en Excel (.xlsx)"
     },
     "import": {
@@ -3347,6 +3360,7 @@
     "rowActions": "Actions de ligne",
     "selectAllRows": "Sélectionner toutes les lignes",
     "selectGroup": "Sélectionner le groupe {group}",
+    "selectNamed": "Sélectionner {name}",
     "selectRow": "Sélectionner la ligne {id}",
     "share": {
       "descriptionDashboard": "Votre équipe voit les mêmes widgets et la même disposition. Chaque chiffre est calculé avec ses propres accès\u00a0: personne ne voit les enregistrements que son rôle masque.",
@@ -3399,6 +3413,12 @@
       "workspace": "Tout l’espace de travail",
       "workspaceDescription": "Tous les membres la voient à côté de leurs propres vues."
     },
+    "sortCancelled": "Déplacement de {name} annulé.",
+    "sortDropped": "Élément déposé\u00a0: {name}.",
+    "sortInstructions": "Appuyez sur Espace ou Entrée pour saisir un élément. Utilisez les flèches pour le déplacer, Espace ou Entrée pour le déposer et Échap pour annuler.",
+    "sortMoved": "{name} est maintenant à la place {place} sur {total}.",
+    "sortMovedInGroup": "{name}\u00a0: {group}, place {place} sur {total}.",
+    "sortPickedUp": "Élément saisi\u00a0: {name}.",
     "summaries": "Synthèses",
     "views": {
       "activityCount": "{count, plural, one {# activité} other {# activités}}",
@@ -3621,17 +3641,12 @@
     "configureField": "Modifier le champ {field}",
     "donePersonalizing": "Terminé",
     "editInConfigure": "Modifier dans Modèle de données",
-    "fieldCancelled": "Déplacement de {field} annulé.",
-    "fieldDropped": "Champ {field} déposé.",
-    "fieldMoved": "Champ {field} déplacé vers {target}.",
-    "fieldPickedUp": "Champ {field} saisi.",
     "hideField": "Masquer {field} dans les détails",
     "overview": "Vue d’ensemble",
     "panelSwitcher": "Panneaux de détail",
     "personalize": "Personnaliser",
     "pinField": "Épingler {field} à la vue d’ensemble",
     "pinMore": "Épingler ou désépingler des champs",
-    "reorderInstructions": "Appuyez sur Espace ou Entrée pour saisir un champ. Utilisez les flèches pour le déplacer, Espace ou Entrée pour le déposer et Échap pour annuler.",
     "showField": "Afficher {field} dans les détails",
     "unpinField": "Désépingler {field} de la vue d’ensemble"
   },
@@ -3657,14 +3672,21 @@
     "invalidInviteLink": "Le lien d’invitation utilisé n’est pas valide ou a peut-être été modifié. Demandez un nouveau lien d’invitation à un administrateur de l’espace de travail pour poursuivre votre inscription.",
     "invalidOnboardingIntent": "Ce lien de configuration n’est pas valide. Revenez à la configuration ou rouvrez le lien d’invitation d’origine.",
     "inviteLinkExpired": "Le lien d’invitation que vous avez utilisé a expiré et ne peut plus servir. Demandez un nouveau lien d’invitation à un administrateur de l’espace de travail pour terminer la configuration de votre compte.",
-    "newVersion": "Une nouvelle version de Customermates est disponible. Rechargez la page, puis réessayez.",
+    "newVersion": "Une partie de la page n’a pas pu être chargée. La connexion a peut-être été interrompue, ou une nouvelle version de Customermates est disponible. Rechargez la page.",
     "onboardingSessionExpired": "Cette session de configuration a expiré. Rouvrez le lien d’invitation d’origine ou choisissez à nouveau comment commencer.",
     "reload": "Recharger",
     "retry": "Réessayer",
-    "subtitle": "Oups ! Une erreur est survenue",
-    "title": "Voilà qui est gênant",
-    "transportInterrupted": "La connexion a été interrompue. La modification a peut-être déjà été appliquée. Vérifiez l’état actuel avant de réessayer.",
+    "subtitle": "La page n’a pas pu être ouverte.",
+    "title": "Une erreur est survenue",
+    "transportInterrupted": "La connexion a été interrompue : si vous veniez de modifier ou d’envoyer quelque chose, vérifiez que tout est bien passé avant de réessayer.",
     "unexpectedError": "Une erreur inattendue s’est produite. Veuillez réessayer."
+  },
+  "ExampleRecords": {
+    "confirmMessage": "{count, plural, one {# enregistrement d’exemple est déplacé} other {# enregistrements d’exemple sont déplacés}} dans la Corbeille. Vous pouvez {count, plural, one {l’y} other {les y}} restaurer pendant 30 jours. Vos propres enregistrements restent, et les exemples que vous avez modifiés aussi.",
+    "confirmTitle": "Retirer les exemples\u00a0?",
+    "notice": "{count, plural, one {Il reste encore # enregistrement d’exemple de la configuration.} other {Il reste encore # enregistrements d’exemple de la configuration.}}",
+    "remove": "Retirer les exemples",
+    "removed": "{count, plural, one {# exemple retiré} other {# exemples retirés}}"
   },
   "FAQSection": {
     "contactCta": "Nous contacter →",
@@ -3719,7 +3741,7 @@
   },
   "ForgotPasswordForm": {
     "backToSignIn": "Vous vous souvenez de votre mot de passe ? <backToSignInLink>Connectez-vous</backToSignInLink>",
-    "emailNotConfigured": "L’envoi d’e-mails n’est pas configuré sur ce serveur : il ne peut donc pas vous envoyer de lien de réinitialisation. La personne qui gère le serveur peut configurer l’envoi d’e-mails.",
+    "emailNotConfigured": "L’envoi d’e-mails n’est pas configuré sur ce serveur : il ne peut donc pas vous envoyer de lien de réinitialisation. La personne qui gère le serveur peut configurer l’envoi d’e-mails.",
     "resetLinkInvalid": "Le lien de réinitialisation a expiré. Demandez-en un nouveau.",
     "sendCta": "Envoyer le lien de réinitialisation",
     "sentBody": "Nous avons envoyé un lien de réinitialisation du mot de passe à {email}. Ouvrez-le pour choisir un nouveau mot de passe.",
@@ -3827,6 +3849,9 @@
     "draftReview": {
       "attachments": "{count, plural, one {# pièce jointe} other {# pièces jointes}}",
       "discard": "Supprimer le brouillon",
+      "discardConfirmDescription": "Le brouillon pour {name} est supprimé définitivement. Cette action est irréversible.",
+      "discardConfirmTitle": "Supprimer ce brouillon ?",
+      "discarded": "Brouillon supprimé",
       "doneBody": "Envoyés\u00a0: {sent}. Gardés pour plus tard\u00a0: {kept}.",
       "doneTitle": "Tous les brouillons sont relus",
       "draftBadge": "Brouillon",
@@ -4305,6 +4330,7 @@
   "NotFoundPage": {
     "body": "Cette page n’existe pas ou a été déplacée.",
     "ctaLabel": "Retour à l’accueil",
+    "dashboardLabel": "Ouvrir le tableau de bord",
     "documentTitle": "Page introuvable | Customermates",
     "title": "Page introuvable"
   },
@@ -4350,6 +4376,7 @@
     },
     "markAllRead": "Tout marquer comme lu",
     "markRead": "Marquer comme lue",
+    "markReadNamed": "Marquer «\u00a0{title}\u00a0» comme lue",
     "pageFilters": {
       "all": "Toutes",
       "dueToday": "Échéances",
@@ -4361,7 +4388,6 @@
     "preferences": {
       "description": "La page des notifications affiche toujours tout. Choisissez ici à quelle fréquence chaque type de cet espace de travail vous parvient aussi par e-mail.",
       "emailNotConfigured": "L’envoi d’e-mails n’est pas configuré sur ce serveur\u00a0: les notifications vous parviennent donc uniquement sur la page des notifications. La personne qui gère le serveur peut configurer l’envoi d’e-mails.",
-      "kind": "Type",
       "kindOffNotice": "Les e-mails «\u00a0{kind}\u00a0» sont désactivés.",
       "modeLabel": "E-mail pour {kind}",
       "pause": "Mettre en pause les e-mails de cet espace de travail jusqu’au",
@@ -4407,46 +4433,6 @@
     "agreeToTerms": "Je suis habilité à agir pour le client professionnel et j’accepte les <termsOfServiceLink>conditions générales</termsOfServiceLink> et le <dpaLink>DPA</dpaLink>. J’ai lu la <dataPrivacyLink>politique de confidentialité</dataPrivacyLink>.",
     "invitationFrom": "Invitation de {inviterName}",
     "invitedAgreeToTerms": "J’accepte de respecter les <termsOfServiceLink>conditions générales</termsOfServiceLink> et j’ai lu le <dpaLink>DPA</dpaLink> ainsi que la <dataPrivacyLink>politique de confidentialité</dataPrivacyLink>."
-  },
-  "OnboardingPlaybooks": {
-    "agencies": {
-      "description": "Briefs, pitchs et contrats récurrents avec plusieurs interlocuteurs côté client.",
-      "followUps": "Les briefs et les pitchs refroidissent vite. Chaque conversation ouverte a un responsable, une prochaine étape et une date.\n\n## Étapes\n1. Répondre à un nouveau brief ou à une demande sous 1 jour ouvré.\n2. Après un rendez-vous, envoyer le jour même un récapitulatif avec les décisions, les questions ouvertes et la prochaine étape.\n3. Après l’envoi d’une proposition, relancer au bout de 3 jours ouvrés et proposer de la parcourir ensemble.\n4. Sans réponse, relancer au bout de 7 jours ouvrés avec un apport utile, par exemple un calendrier ou un exemple de travail similaire.\n5. Après un troisième message sans réponse, demander s’il faut mettre le sujet en pause et noter une prochaine étape dans 30 jours.\n6. Quand un pitch est perdu, remercier, demander la raison et la noter sur la conversation.",
-      "label": "Agences",
-      "salesPlaybook": "## Comment nous gagnons des projets\nLes nouveaux projets viennent de briefs, de recommandations et de clients existants qui en veulent plus. Les clients achètent une équipe à qui ils font confiance pour livrer à temps.\n\n## Répondre à un brief ou à une demande\n1. Confirmer la réception et dire quand ils auront de nos nouvelles.\n2. Demander ce qu’il faut pour cadrer : objectif, échéance, fourchette de budget, qui valide et à quoi se mesure le succès.\n3. Proposer un court rendez-vous pour parcourir le brief, avec deux créneaux précis.\n4. Ne pas annoncer de prix fixe avant que le périmètre soit clair. Si on nous le demande, donner une fourchette et les hypothèses.\n\n## Après un pitch ou une proposition\n- Envoyer la proposition à chaque décideur connu, avec un court résumé et la prochaine étape.\n- Convenir si possible d’une date de décision pendant le rendez-vous.\n- Quand le client ne répond plus, suivre les règles de relance.\n\n## Clients existants\n- Répondre à une demande de modification en confirmant ce qui change en périmètre, délai et coût avant de commencer.\n- Ne jamais promettre une date de livraison que le chef de projet n’a pas confirmée.",
-      "toneOfVoice": "## Notre ton\nAimable, sûr de lui et organisé. Nous écrivons en équipe : nous, pas je.\n\n## Règles\n- Commencer par ce que le client doit savoir ou décider.\n- Utiliser des listes pour le périmètre, les dates et les questions ouvertes.\n- Limiter les messages LinkedIn à quelques lignes et passer les détails par e-mail ou en rendez-vous.\n- Vouvoyer les nouveaux contacts, puis s’adapter au client.\n- Pas de jargon que le client n’a pas employé, pas d’emojis dans un premier message.\n- Terminer chaque message par une prochaine étape claire."
-    },
-    "consultants": {
-      "description": "Premiers rendez-vous, propositions et missions qui naissent des relations.",
-      "followUps": "Les relances font avancer les conversations sans forcer. Chaque conversation ouverte a une prochaine étape et une date.\n\n## Étapes\n1. Répondre à chaque nouveau message d’un client ou prospect sous 1 jour ouvré, ne serait-ce que pour dire quand la réponse complète arrivera.\n2. Après un premier rendez-vous, envoyer le jour même un résumé avec la prochaine étape convenue.\n3. Après l’envoi d’une proposition, relancer au bout de 3 jours ouvrés avec une courte question, par exemple si le périmètre convient.\n4. Toujours sans réponse, relancer une dernière fois au bout de 7 jours ouvrés et proposer d’ajuster le périmètre ou le calendrier.\n5. Après un troisième message sans réponse, s’arrêter et noter une prochaine étape dans 30 jours, sauf si le client a donné une autre date.\n6. Quand un client refuse, le remercier, demander ce qui a fait la différence et clore la conversation.",
-      "label": "Consultants",
-      "salesPlaybook": "## Comment nous gagnons des missions\nLa plupart des missions viennent de recommandations et de personnes qui nous connaissent déjà. Un premier échange porte sur le problème du client, pas sur nos services.\n\n## Répondre à une demande\n1. Remercier et reformuler le problème avec les mots du client, en une phrase.\n2. Poser les questions nécessaires pour cadrer : objectif, calendrier et qui décide.\n3. Proposer un court rendez-vous avec deux créneaux précis au lieu d’envoyer un prix tout de suite.\n4. Si le client demande un ordre de grandeur, donner une fourchette et dire de quoi elle dépend. N’utiliser que des tarifs confirmés par le responsable.\n\n## Après une proposition\n- Envoyer la proposition avec un résumé d’un paragraphe de l’option recommandée.\n- Indiquer la prochaine étape et la date à laquelle nous reprendrons contact.\n- Quand le client ne répond plus, suivre les règles de relance.\n\n## Ce que nous ne faisons jamais\n- Promettre des résultats, des dates ou des prix que le responsable n’a pas confirmés.\n- Parler du travail d’un client avec un autre client.",
-      "toneOfVoice": "## Notre ton\nCalme, clair et précis, comme un conseiller de confiance : paragraphes courts, mots simples, pas de jargon à la mode.\n\n## Règles\n- Commencer par le nom de la personne et aller à l’essentiel dès la première phrase.\n- Poser si possible une seule question par message, pour faciliter la réponse.\n- Reprendre les mots du client pour décrire son problème.\n- Vouvoyer tant que le client ne propose pas le tutoiement.\n- Signer avec le prénom, sans longue signature dans les messages LinkedIn.\n- Pas de point d’exclamation dans un premier message, pas d’emojis sauf si le client en utilise."
-    },
-    "followUpsWhenToUse": "Quand une conversation client attend une réponse ou une relance, ou qu’une proposition ou un devis attend un retour.",
-    "freelancers": {
-      "description": "Demandes de projet, devis et clients que vous suivez seul.",
-      "followUps": "Une relance oubliée, c’est souvent un projet perdu. Chaque demande ouverte a une prochaine étape et une date.\n\n## Étapes\n1. Répondre à une nouvelle demande sous 1 jour ouvré, ne serait-ce que pour dire quand le devis arrivera.\n2. Envoyer le devis dans le délai promis.\n3. Relancer 3 jours ouvrés après le devis avec une courte question.\n4. Relancer une dernière fois au bout de 7 jours ouvrés en proposant un appel ou une première étape plus petite.\n5. Après un troisième message sans réponse, s’arrêter et noter une prochaine étape dans 30 jours.\n6. À la fin d’un projet, demander un retour et prévoir un point pour de futurs projets.",
-      "label": "Freelances",
-      "salesPlaybook": "## Comment je gagne des projets\nLes projets viennent de recommandations, d’anciens clients, de plateformes et de LinkedIn. Les clients veulent savoir vite si je peux faire le travail, quand, et à peu près pour quel prix.\n\n## Répondre à une demande de projet\n1. Répondre vite et personnellement, en reprenant un détail de leur message.\n2. Demander ce qu’il me faut pour un devis : périmètre, échéance, fourchette de budget et mode de collaboration souhaité.\n3. Dire quand je suis disponible et proposer un court appel si le périmètre n’est pas clair.\n4. N’envoyer un devis que pour un périmètre clair. Pour une question approximative, donner mon taux journalier ou une fourchette et dire de quoi elle dépend, uniquement avec des tarifs que j’ai confirmés.\n\n## Après un devis\n- Rappeler ce qui est inclus et ce qui ne l’est pas.\n- Indiquer la prochaine étape : un appel, une signature ou une date de démarrage.\n- Quand le client ne répond plus, suivre les règles de relance.\n\n## Limites\n- Pas de travail non rémunéré au-delà d’un court appel.\n- Pas d’engagement sur des dates avant la confirmation du projet.",
-      "toneOfVoice": "## Mon ton\nPersonnel, direct et fiable. J’écris en mon nom, à la première personne.\n\n## Règles\n- Messages courts, un sujet à la fois.\n- Vouvoyer jusqu’à ce que le client tutoie, puis faire de même.\n- Être concret sur la disponibilité, le prix et les prochaines étapes.\n- Aimable, mais sans paragraphes de bavardage avant l’essentiel.\n- Pas d’emojis dans un premier message, puis s’adapter au client."
-    },
-    "guide": {
-      "intro": "Cet espace de travail a démarré avec le playbook {playbook}. Mate lit ces pages avant de rédiger une réponse ou de proposer une prochaine étape. Modifiez-les jusqu’à ce qu’elles vous ressemblent : vos services, vos prix et votre façon d’écrire."
-    },
-    "pages": {
-      "followUps": "Règles de relance",
-      "guide": "Guide opérationnel",
-      "salesPlaybook": "Playbook commercial",
-      "toneOfVoice": "Ton et style"
-    },
-    "smb": {
-      "description": "Demandes clients, devis et clients réguliers par e-mail et messagerie.",
-      "followUps": "Une réponse rapide décide souvent qui obtient la commande. Chaque demande ouverte a une prochaine étape et une date.\n\n## Étapes\n1. Répondre à chaque demande sous 1 jour ouvré.\n2. Envoyer un devis sous 2 jours ouvrés, ou dire quand il arrivera.\n3. Relancer 3 jours ouvrés après l’envoi d’un devis et demander si quelque chose n’est pas clair.\n4. Avant l’expiration d’un devis, écrire une dernière fois en précisant jusqu’à quand il est valable.\n5. Toujours sans réponse, clore la demande et noter la raison.\n6. Une fois la commande terminée, remercier le client et lui demander s’il nous recommanderait.",
-      "label": "Petites entreprises",
-      "salesPlaybook": "## Comment nous gagnons des clients\nLes clients nous trouvent par notre site, des recommandations et des messages. Ils attendent une réponse rapide et claire et un devis juste.\n\n## Répondre à une demande ou à une demande de devis\n1. Remercier et répondre d’abord à la question posée.\n2. Demander seulement ce qu’il faut pour le devis : quoi, combien, où et pour quand.\n3. Envoyer le devis avec ce qui est inclus, le prix de notre grille tarifaire et sa durée de validité.\n4. Si nous ne pouvons pas aider, le dire poliment et, si possible, indiquer qui peut le faire.\n\n## Après un devis\n- Proposer de répondre aux questions par téléphone ou par message.\n- Indiquer la prochaine étape, par exemple confirmer la commande ou réserver une date.\n- Quand le client ne répond plus, suivre les règles de relance.\n\n## Ce que nous ne faisons jamais\n- Annoncer des prix absents de notre grille tarifaire ou non confirmés par le responsable.\n- Promettre des dates de livraison que nous n’avons pas vérifiées.",
-      "toneOfVoice": "## Notre ton\nAimable, serviable et simple. Nous écrivons comme nous parlons aux clients en face à face.\n\n## Règles\n- Saluer par le nom et répondre dès la première phrase.\n- Des mots simples, et une brève explication pour tout ce qui est technique.\n- Paragraphes courts, listes pour les prix, les dates et les options.\n- Vouvoyer, sauf si le client écrit de façon familière.\n- Remercier pour la commande, et pour la patience quand quelque chose prend plus de temps.\n- Des emojis seulement dans les messageries, et seulement si le client en utilise."
-    }
   },
   "OnboardingWizard": {
     "ai": {
@@ -4581,6 +4567,7 @@
     "change": "Modifier",
     "channel": {
       "addAnother": "Ajoutez un autre canal si vos clients vous écrivent aussi ailleurs.",
+      "agent": "Vous travaillez avec Claude ou ChatGPT\u00a0? <connect>Connecter maintenant</connect>",
       "captions": {
         "google": "Votre boîte Google, privée par défaut",
         "imap": "Toute autre boîte mail, privée par défaut",
@@ -4593,6 +4580,7 @@
       "connectNamed": "Connecter {channel}",
       "finishing": "Connexion en cours de finalisation. Votre compte apparaîtra ici dans quelques secondes.",
       "later": "WhatsApp, Telegram et d’autres canaux se trouvent dans les paramètres après la configuration.",
+      "linkedin": "LinkedIn",
       "linkedinPlan": {
         "hint": {
           "linkedin": "Messages, contacts et invitations.",
@@ -4602,6 +4590,8 @@
         "label": "Quel LinkedIn utilisez-vous\u00a0?"
       },
       "optionsLabel": "Canaux à connecter",
+      "otherEmail": "Autre e-mail (IMAP)",
+      "recommended": "Recommandé",
       "skip": "Passer pour l’instant"
     },
     "confirmEmail": {
@@ -4612,26 +4602,6 @@
     },
     "continue": "Continuer",
     "finish": "Ouvrir l’espace de travail",
-    "goal": {
-      "channelsHint": {
-        "action": "Ouvrir le tableau de bord",
-        "connectedDescription": "Mate rédigera des réponses dans votre boîte de réception à mesure que vos conversations arrivent. Les prochaines étapes apparaissent sur votre tableau de bord.",
-        "connectedEmailTitle": "E-mail connecté",
-        "connectedLinkedinTitle": "LinkedIn connecté",
-        "description": "Mate lit vos conversations clients, rédige des réponses à partir de votre playbook et place les prochaines étapes sur votre tableau de bord.",
-        "emailTitle": "Ou commencez par l’e-mail",
-        "inboxAction": "Ouvrir la boîte de réception",
-        "later": "Vous pouvez connecter d’autres canaux à tout moment sur cette page.",
-        "linkedinAction": "Connecter LinkedIn",
-        "linkedinDescription": "La plupart des conversations clients commencent ici. Vos messages et contacts arrivent, privés par défaut.",
-        "linkedinTitle": "LinkedIn",
-        "otherEmail": "Autre e-mail (IMAP)",
-        "recommended": "Recommandé",
-        "salesNavigator": "Vous utilisez Sales Navigator ? Connectez plutôt LinkedIn avec Sales Navigator",
-        "title": "Connectez d’abord LinkedIn"
-      },
-      "suggested": "Suggéré"
-    },
     "invite": {
       "captions": {
         "email": "Une invitation par personne",
@@ -4651,13 +4621,6 @@
         "email": "Envoyer des e-mails",
         "link": "Partager un lien"
       }
-    },
-    "playbook": {
-      "continue": "Utiliser ce playbook",
-      "optionsLabel": "Playbooks",
-      "skip": "Passer pour l’instant",
-      "writesDescription": "{pages}. Mate lit ces pages avant de rédiger une réponse ou de proposer une prochaine étape.",
-      "writesTitle": "Trois pages de base de connaissances, prêtes à modifier"
     },
     "profile": {
       "discovery": "Comment nous avez-vous trouvés\u00a0? (facultatif)",
@@ -4699,10 +4662,6 @@
       "invite": {
         "subtitle": "Partagez le lien ou invitez par e-mail, maintenant ou plus tard. Vous approuvez chaque personne avant qu’elle obtienne l’accès.",
         "title": "Faites venir votre équipe"
-      },
-      "playbook": {
-        "subtitle": "Mate s’appuie dessus pour rédiger vos réponses. Nous l’ajoutons à votre base de connaissances, et vous pouvez le modifier à tout moment.",
-        "title": "Choisissez le playbook de votre métier"
       },
       "profile": {
         "invitedSubtitle": "Complétez votre profil pour demander l’accès à l’espace de travail auquel vous avez été invité.",
@@ -5025,6 +4984,7 @@
     "eventMovedQuiet": "Les participants n’ont pas été prévenus.",
     "filterCount": "{count, plural, one {# filtre} other {# filtres}}",
     "filters": "Filtres",
+    "filtersLoadFailed": "Les filtres de cette liste n’ont pas pu être chargés.",
     "includePersonal": "Inclure les évènements connectés sélectionnés (peut créer des doublons).",
     "list": "Liste",
     "modes": {
@@ -5045,7 +5005,6 @@
     "next": "Période suivante",
     "noEndDate": "Date unique",
     "noSources": "Choisissez des dates dans vos listes pour créer votre calendrier.",
-    "openList": "Ouvrir dans la liste",
     "openProvider": "Ouvrir l’agenda connecté",
     "personalCalendars": "Mes agendas connectés",
     "previous": "Période précédente",
@@ -5055,6 +5014,8 @@
     "readOnlyEvent": "Cet évènement provient d’un agenda connecté. Modifiez-le dans son agenda d’origine.",
     "readOnlySeries": "Cet évènement récurrent a été synchronisé comme série sans ses occurrences individuelles. Il ne peut donc être modifié que dans Google Agenda ou Outlook.",
     "removeSource": "Retirer la source",
+    "revokeConfirmDescription": "Les applications d’agenda qui utilisent l’adresse créée le {date} ne reçoivent plus de mises à jour. Pour s’abonner à nouveau, chacune a besoin d’une nouvelle URL d’abonnement.",
+    "revokeConfirmTitle": "Révoquer cet abonnement ?",
     "revokeSubscription": "Révoquer l’abonnement",
     "snapshot": "Télécharger un instantané",
     "snapshotDescription": "Téléchargez la période affichée et les sources actives. Le fichier ne se met pas à jour automatiquement.",
@@ -5067,12 +5028,15 @@
     "subscription": "S’abonner aux mises à jour",
     "subscriptionCreated": "Créé le {date}",
     "subscriptionDescription": "Créez une URL privée pour les sources et filtres actifs. Elle couvre les 30 derniers jours et les 335 prochains. Votre application choisit la fréquence d’actualisation. Les modifications ultérieures nécessitent une nouvelle URL.",
+    "subscriptionRevoked": "Abonnement révoqué",
+    "subscriptionsLoadFailed": "Vos abonnements n’ont pas pu être chargés.",
     "syncDescription": "Utilisez ce calendrier dans Apple Calendrier, Outlook, Google Agenda ou une autre application. Les mises à jour vont de Customermates vers l’application ; modifiez les enregistrements dans Customermates.",
     "timeZone": "Fuseau horaire",
     "title": "Calendrier",
     "truncated": "Certains évènements dépassent la limite. Réduisez la période ou filtrez une source. Les exports exigent des résultats complets.",
     "unavailableSource": "Source indisponible",
-    "undoMove": "Annuler"
+    "undoMove": "Annuler",
+    "zoneNote": "Fuseau horaire : {zone}"
   },
   "PlanPause": {
     "banner": "{count, plural, one {# personne est en pause} other {# personnes sont en pause}}. Choisissez {plan} pour les faire revenir.",
@@ -5178,7 +5142,6 @@
   },
   "PublicForm": {
     "afterSubmit": {
-      "add": "Ajouter une automatisation",
       "createRecord": "Créer un enregistrement dans {list}",
       "noRules": "Aucune automatisation ne réagit encore à ce formulaire.",
       "notify": "Prévenir {who}",
@@ -5641,6 +5604,14 @@
       "oneToOne": "Un à un"
     },
     "changeBlocked": "Cette modification ne peut pas encore être appliquée",
+    "changedValue": {
+      "current": "Valeur actuelle",
+      "description": "L’enregistrement contient maintenant une autre valeur qu’à l’ouverture de ce champ. Choisissez celle à garder.",
+      "keepMine": "Garder ma valeur",
+      "mine": "Votre valeur",
+      "takeCurrent": "Reprendre la valeur actuelle",
+      "title": "Le champ {field} a changé entre-temps"
+    },
     "channelsHelp": "Numéros de téléphone, adresses e-mail et profils sociaux qui associent les messages à cet enregistrement. Un numéro de téléphone associe aussi les conversations WhatsApp du même numéro. Chaque coordonnée peut être liée à plusieurs enregistrements.",
     "chooseOption": "Choisissez l’une des options du champ.",
     "clickAction": "Au clic",
@@ -5975,7 +5946,7 @@
     "onSourceDelete": "À la suppression de cet enregistrement",
     "onTargetDelete": "À la suppression de l’enregistrement lié",
     "openDetails": "Ouvrir les détails",
-    "openList": "Ouvrir la liste",
+    "openList": "Ouvrir dans la liste",
     "openPage": "Ouvrir la page",
     "openRecord": "Ouvrir {name}",
     "operation": "Calcul",
@@ -6222,6 +6193,7 @@
     },
     "relatedAny": "Au moins un enregistrement lié accessible correspond",
     "relatedNone": "Aucun enregistrement lié accessible ne correspond",
+    "schemaLoadFailed": "Les listes et les champs n’ont pas pu être chargés.",
     "search": "Rechercher des enregistrements",
     "signedChart": "Les valeurs négatives sont affichées dans une liste. Choisissez un graphique à barres pour les tracer.",
     "source": "Enregistrements de",
@@ -6331,7 +6303,6 @@
       },
       "title": "Aucune exécution pour le moment"
     },
-    "never": "Jamais",
     "owner": "Propriétaire",
     "ownerOnlyEdit": "Cette automatisation est en lecture seule pour vous. Elle s’exécute uniquement sous l’identité de {owner}, qui peut la modifier ou la mettre en pause. Les administrateurs de l’espace de travail peuvent uniquement la mettre en pause ou la supprimer.",
     "ownerPermissionReadOnly": "Votre rôle vous permet de consulter cette automatisation et ses exécutions, mais pas de la modifier ni de la tester.",
@@ -6549,6 +6520,7 @@
       "occurrence": "Cet évènement",
       "series": "Tous les évènements"
     },
+    "suggestedAttendees": "Suggestions issues de cet enregistrement. Choisissez qui inviter.",
     "title": "Planifier une réunion",
     "unavailable": {
       "demo": "La planification de réunions nécessite un agenda connecté et n’est pas disponible dans l’espace de travail de démo.",
@@ -6585,7 +6557,7 @@
     "dragSection": "Déplacer la section {section}",
     "emptySection": "Glissez des éléments ici ou utilisez Déplacer vers la section",
     "hide": "Masquer de la barre latérale",
-    "hint": "Faites glisser les poignées pour réorganiser les éléments et les sections, ou utilisez les menus à trois points. Les éléments peuvent se trouver au niveau supérieur ou dans une section. Cliquez sur le nom d’une section pour la renommer.",
+    "hint": "Faites glisser les poignées pour réorganiser les éléments et les sections, ou utilisez les menus à trois points ; sur un écran tactile, maintenez le doigt sur un élément pour ouvrir son menu. Les éléments peuvent se trouver au niveau supérieur ou dans une section. Cliquez sur le nom d’une section pour la renommer.",
     "itemActions": "Options pour {item}",
     "moveDown": "Descendre",
     "moveToSection": "Déplacer vers la section",
@@ -7013,12 +6985,14 @@
   },
   "TrialWelcome": {
     "body": "Ravi de vous compter parmi nous. Je suis Ben, fondateur de Customermates, et j’aimerais vous aider à démarrer rapidement et à simplifier vos premières étapes de configuration.",
+    "cta": "Ouvrir mon espace de travail",
     "dismiss": "Si vous avez des questions ou souhaitez une présentation personnalisée, répondez simplement à cet e-mail. Il arrive directement dans ma boîte de réception.",
     "greeting": "Bonjour {firstName},",
     "planNote": "Votre essai comprend toutes les fonctionnalités de la formule Pro ; vous pouvez donc tester immédiatement l’expérience de messagerie complète.",
     "signoff": "Cordialement,\nBen",
     "subject": "Bienvenue chez Customermates",
-    "title": "Bienvenue dans votre essai"
+    "title": "Bienvenue dans votre essai",
+    "workspaceReady": "Votre espace de travail vous attend ici\u00a0:"
   },
   "Upsell": {
     "askAdmin": "Seuls les administrateurs de l’espace de travail peuvent changer de formule. Demandez à un administrateur de choisir {plan}.",
@@ -7124,7 +7098,15 @@
   },
   "UserSettingsForm": {
     "displayLanguageHint": "Détermine la langue de l’interface : libellés, boutons, etc.",
-    "formattingLocaleHint": "Détermine le format des nombres, des dates et des devises."
+    "formattingLocaleHint": "Détermine le format des nombres, des dates et des devises.",
+    "preferences": {
+      "description": "Langue, formats et thème, pour vous seulement.",
+      "title": "Préférences"
+    },
+    "profile": {
+      "description": "Votre nom et votre photo, tels que votre équipe les voit.",
+      "title": "Profil"
+    }
   },
   "Validation": {
     "numberNotAbove": "Saisissez un nombre supérieur à {min, number}.",
@@ -7183,14 +7165,18 @@
     "bodyTemplateDescription": "Modèle JSON facultatif pour le corps de la requête, pour les destinataires attendant une forme fixe. Laissez vide pour envoyer l’enveloppe d’évènement standard.",
     "currentUser": "Vous",
     "disabled": "Désactivé",
-    "enabled": "Activé",
+    "enabled": "Actif",
+    "eventsLoadFailed": "Les évènements n’ont pas pu être chargés.",
     "headersDescription": "En-têtes facultatifs envoyés à chaque livraison, un par ligne sous la forme Nom : valeur. Utilisez-les pour les destinataires exigeant leur propre authentification. Content-Type et l’en-tête de signature ne peuvent pas être remplacés.",
     "newTitle": "Nouveau webhook",
     "ownerHelp": "Chaque webhook a un propriétaire, au départ le membre qui l’a créé. Chaque livraison suit l’accès actuel du propriétaire, et le webhook est mis en pause lorsque le propriétaire quitte l’espace de travail ou perd l’accès.",
     "paused": "En pause",
-    "pausedOwnerAccessLost": "Ce webhook a été mis en pause, car son propriétaire ne peut plus lire les données de l’un de ses évènements. Réactivez-le pour le reprendre\u00a0: les livraisons suivront alors votre accès.",
-    "pausedOwnerInactive": "Ce webhook a été mis en pause, car son propriétaire n’est plus un membre actif de cet espace de travail. Réactivez-le pour le reprendre\u00a0: les livraisons suivront alors votre accès.",
-    "pausedTriggerFieldDeleted": "Ce webhook a été mis en pause, car le champ qui le déclenchait a été supprimé. Choisissez un nouveau déclencheur, puis réactivez-le.",
+    "pausedAskAdmin": "Un administrateur peut le réactiver.",
+    "pausedChooseTrigger": "Choisissez un nouveau déclencheur, puis réactivez-le.",
+    "pausedOwnerAccessLost": "Ce webhook a été mis en pause, car son propriétaire ne peut plus lire les données de l’un de ses évènements.",
+    "pausedOwnerInactive": "Ce webhook a été mis en pause, car son propriétaire n’est plus un membre actif de cet espace de travail.",
+    "pausedTakeOver": "Si vous pouvez lire tous ses évènements, réactivez-le pour le reprendre\u00a0: les livraisons suivront alors votre accès.",
+    "pausedTriggerFieldDeleted": "Ce webhook a été mis en pause, car le champ qui le déclenchait a été supprimé.",
     "recordOwner": "Membre dont les autorisations sont utilisées",
     "recordOwnerHelp": "Les livraisons utilisent les autorisations actuelles de ce membre. Seul un administrateur peut choisir un autre membre. Les filtres sont évalués à la modification, pas à la suppression.",
     "secretDescription": "Secret de signature facultatif, utilisé pour générer une signature HMAC-SHA256 envoyée dans l’en-tête X-Webhook-Signature. Pour la vérifier, hachez le corps de la requête avec ce secret en HMAC-SHA256 et comparez le résultat à la valeur de l’en-tête.",
@@ -7471,7 +7457,6 @@
     "create": "Créer un espace de travail",
     "createDescription": "Un nouvel espace de travail démarre vide, avec ses propres enregistrements, sa base de connaissances, ses membres et ses connexions.",
     "current": "Actuel",
-    "dangerZone": "Zone de danger",
     "delete": "Supprimer l’espace de travail",
     "deleteBlocked": {
       "billingActive": "Cet espace de travail a encore un abonnement qui peut être facturé ou repris. Résiliez-le et attendez qu’il prenne fin, ou contactez l’assistance.",
@@ -7490,6 +7475,7 @@
       "subtitle": "Chaque espace de travail a sa propre formule",
       "title": "Choisissez une formule pour {name}"
     },
+    "generalDescription": "Le nom et l’adresse que voit votre équipe.",
     "leave": "Quitter l’espace de travail",
     "leaveConfirmDescription": "Vous perdez l’accès à ses enregistrements, à sa base de connaissances et à ses connexions, et vos clés API et connexions MCP associées cessent de fonctionner. Pour revenir, vous pourrez redemander à le rejoindre avec un lien d’invitation, et un administrateur devra approuver votre demande.",
     "leaveConfirmTitle": "Quitter {name} ?",
@@ -7497,6 +7483,10 @@
     "leaveInactiveConfirmDescription": "Votre accès à cet espace de travail est désactivé, et un administrateur de cet espace de travail peut le réactiver. Quitter est définitif\u00a0: une réactivation ultérieure ne vous fera pas revenir. Vos clés API et connexions MCP associées sont supprimées. Pour revenir, vous pourrez redemander à le rejoindre avec un lien d’invitation, et un administrateur devra approuver votre demande.",
     "leaveNamed": "Quitter {name}",
     "leaveNoAdminConfirmDescription": "L’abonnement de cet espace de travail a pris fin et l’accès de tous les membres a été désactivé. Seule notre assistance peut le rétablir. Quitter est définitif\u00a0: un accès rétabli ne vous fera pas revenir. Vos clés API et connexions MCP associées sont supprimées. Pour revenir, il faut un lien d’invitation et un administrateur qui approuve votre demande, et cet espace de travail n’a actuellement aucun administrateur actif.",
+    "leaveOrDelete": {
+      "description": "Quittez vous-même cet espace de travail ou supprimez-le pour tout le monde.",
+      "title": "Quitter ou supprimer"
+    },
     "leavePausedConfirmDescription": "Votre accès est seulement en pause et revient dès que cet espace de travail choisit une formule payante. Quitter est définitif\u00a0: un passage ultérieur à une formule payante ne vous fera pas revenir. Vos clés API et connexions MCP associées sont supprimées. Pour revenir, vous pourrez redemander à le rejoindre avec un lien d’invitation, et un administrateur devra approuver votre demande.",
     "leaveShort": "Quitter",
     "listDescription": "Tous les espaces de travail dont vous êtes membre. Chacun a ses propres enregistrements, membres, clés API et connexions.",
@@ -7598,10 +7588,18 @@
       "showMore": "Afficher {count} de plus",
       "showPlan": "Voir mon plan"
     },
+    "optionHints": {
+      "existingData": {
+        "empty": "Vos listes restent vides.",
+        "ownList": "L’import s’ouvre dès que votre espace de travail est prêt.",
+        "sampleData": "Pour pouvoir tout essayer tout de suite."
+      }
+    },
     "options": {
       "existingData": {
-        "empty": "Non, commencer sans données",
-        "sampleData": "Oui, ajouter des exemples"
+        "empty": "Rien pour l’instant",
+        "ownList": "Ma propre liste (Excel ou CSV)",
+        "sampleData": "Des exemples"
       },
       "pricing": {
         "fixedPrice": "Un prix fixe par mission",
@@ -7648,12 +7646,10 @@
         "underMinute": "Moins d’une minute restante"
       },
       "rows": {
-        "examples": "Exemples",
-        "no": "Non",
         "pricing": "Votre facturation",
+        "start": "Démarre avec",
         "steps": "{count, plural, one {# étape} other {# étapes}}",
-        "workWith": "Vous travaillez avec",
-        "yes": "Oui"
+        "workWith": "Vous travaillez avec"
       },
       "subtitle": "Rien n’est construit avant votre confirmation.",
       "title": "Votre espace de travail, prêt à être construit",
@@ -7670,9 +7666,7 @@
         "label": "Devise"
       },
       "existingData": {
-        "description": "Pour pouvoir tout essayer tout de suite.",
-        "label": "Ajouter des exemples",
-        "title": "Mate doit-il ajouter des exemples\u00a0?"
+        "label": "Avec quoi votre espace de travail doit-il démarrer\u00a0?"
       },
       "language": {
         "label": "Langue"

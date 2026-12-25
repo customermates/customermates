@@ -4,6 +4,7 @@ import { useId } from "react";
 import { useTranslations } from "next-intl";
 
 import type { AgentRuntimeAvailability } from "@/features/automation-rules/agent-runtime-availability";
+import type { AgentRuntimeKind } from "@/features/automation-rules/automation-rule.schema";
 import type { AutomationBuilderModel } from "./automation-builder-model";
 import type { DraftEffect, DraftTrigger, DraftUnavailableKind } from "./automation-draft";
 import type { WebhookOption } from "./automation-webhook-options";
@@ -26,7 +27,7 @@ type Props = {
   flagged: boolean;
   unavailable?: DraftUnavailableKind;
   ownRule?: boolean;
-  canOpenAgentSettings?: boolean;
+  canSetUpRuntime?: (runtime: AgentRuntimeKind) => boolean;
   onChange: (effect: DraftEffect) => void;
 };
 
@@ -39,7 +40,7 @@ export function AutomationEffectFields({
   flagged,
   unavailable,
   ownRule = true,
-  canOpenAgentSettings = true,
+  canSetUpRuntime,
   onChange,
 }: Props) {
   const t = useTranslations();
@@ -59,7 +60,7 @@ export function AutomationEffectFields({
 
       {effect.kind === "kept" && (
         <p className="text-sm text-muted-foreground" data-automation-kept="effect">
-          {t("AutomationRules.builder.keptEffect", { kind: effect.effect.kind })}
+          {t("AutomationRules.builder.keptEffect", { kind: t(`AutomationRules.effect.${effect.effect.kind}`) })}
         </p>
       )}
 
@@ -106,7 +107,7 @@ export function AutomationEffectFields({
 
       {effect.kind === "agent" && (
         <AutomationAgentFields
-          canOpenSettings={canOpenAgentSettings}
+          canOpenSettings={canSetUpRuntime?.(effect.runtime)}
           effect={effect}
           errorId={promptNamesError ? errorId : undefined}
           ownRule={ownRule}

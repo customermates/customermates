@@ -161,15 +161,15 @@ const en = {
     juniper: ["Juniper Trails", "San Diego", "juniper-trails.example", "Ask Alex for current usage numbers"],
   } satisfies Record<OrganizationKey, readonly [string, string, string, string]>,
   addresses: {
-    tidewater: ["60 Seaport Blvd", "02210", "MA", 42.34817, -71.04142],
-    brightpath: ["500 W 2nd St", "78701", "TX", 30.27045, -97.74212],
-    corvid: ["1000 W Fulton Market", "60607", "IL", 41.87561, -87.66417],
-    meadow: ["280 Trumbull St", "06103", "CT", 41.76712, -72.67521],
-    quill: ["101 S Jackson St", "98104", "WA", 47.60129, -122.32763],
-    fernhill: ["1300 NW Northrup St", "97209", "OR", 45.53071, -122.68459],
-    atlas: ["1550 Wewatta St", "80202", "CO", 39.75192, -104.99918],
-    juniper: ["600 W Broadway", "92101", "CA", 32.71925, -117.16302],
-  } satisfies Record<OrganizationKey, readonly [string, string, string, number, number]>,
+    tidewater: ["02210", "MA", 42.34817, -71.04142],
+    brightpath: ["78701", "TX", 30.27045, -97.74212],
+    corvid: ["60607", "IL", 41.87561, -87.66417],
+    meadow: ["06103", "CT", 41.76712, -72.67521],
+    quill: ["98104", "WA", 47.60129, -122.32763],
+    fernhill: ["97209", "OR", 45.53071, -122.68459],
+    atlas: ["80202", "CO", 39.75192, -104.99918],
+    juniper: ["92101", "CA", 32.71925, -117.16302],
+  } satisfies Record<OrganizationKey, readonly [string, string, number, number]>,
   contacts: {
     priya: ["Priya", "Raman", "Head of Product"],
     marcus: ["Marcus", "Webb", "Engineering lead"],
@@ -845,14 +845,14 @@ const de: Strings = {
     ],
   },
   addresses: {
-    tidewater: ["Am Sandtorkai 41", "20457", "", 53.54331, 9.98912],
-    brightpath: ["Nikolaistraße 28", "04109", "", 51.34103, 12.37475],
-    corvid: ["Am Wall 175", "28195", "", 53.07768, 8.80572],
-    meadow: ["Königstraße 26", "70173", "", 48.77781, 9.17953],
-    quill: ["Zeil 81", "60311", "", 50.11174, 8.68332],
-    fernhill: ["Bertoldstraße 45", "79098", "", 47.99502, 7.84773],
-    atlas: ["Holstenstraße 64", "24103", "", 54.32118, 10.13221],
-    juniper: ["Sendlinger Straße 12", "80331", "", 48.13513, 11.57193],
+    tidewater: ["20457", "", 53.54331, 9.98912],
+    brightpath: ["04109", "", 51.34103, 12.37475],
+    corvid: ["28195", "", 53.07768, 8.80572],
+    meadow: ["70173", "", 48.77781, 9.17953],
+    quill: ["60311", "", 50.11174, 8.68332],
+    fernhill: ["79098", "", 47.99502, 7.84773],
+    atlas: ["24103", "", 54.32118, 10.13221],
+    juniper: ["80331", "", 48.13513, 11.57193],
   },
   contacts: {
     priya: ["Katrin", "Vogt", "Leiterin Produkt"],
@@ -1914,7 +1914,7 @@ export default defineSolution<Strings>({
     const organization: RecordSpec[] = ORGANIZATIONS.map((key) => {
       const facts = ORGANIZATION_FACTS[key];
       const [name, city, domain, nextAction] = t.organizations[key];
-      const [street, postalCode, region, lat, lon] = t.addresses[key];
+      const [postalCode, region, lat, lon] = t.addresses[key];
       const notes = t.notes.organizations[key];
       return {
         key,
@@ -1923,7 +1923,6 @@ export default defineSolution<Strings>({
           relationship: facts.relationship,
           ...(notes ? { notes } : {}),
           address: address({
-            street,
             postalCode,
             city,
             ...(region ? { region } : {}),

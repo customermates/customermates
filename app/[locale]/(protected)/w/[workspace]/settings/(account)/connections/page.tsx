@@ -2,7 +2,6 @@ import { Resource } from "@/generated/prisma";
 
 import { ConnectionsPageView } from "../components/connections-page-view";
 import { ConnectedAccountsStatusToast } from "../components/connected-accounts-status-toast";
-import { OnboardingChannelsHint } from "../components/onboarding-channels-hint";
 
 import { redirect } from "next/navigation";
 
@@ -13,6 +12,7 @@ import {
   getGetSubscriptionInteractor,
 } from "@/core/di";
 import { appRedirectHref } from "@/features/auth/next/app-redirect";
+import { pageTitle } from "@/core/navigation/next/page-title";
 import { requireAccess } from "@/features/auth/next/require";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
 import { accessRedirectForAccountState } from "@/features/auth/route-guard.service";
@@ -37,6 +37,8 @@ async function loadApi() {
   return { apiKeys, connectedApps };
 }
 
+export const generateMetadata = pageTitle("SettingsNav.connections");
+
 export default async function ConnectionsPage() {
   await requireAccess();
 
@@ -52,13 +54,7 @@ export default async function ConnectionsPage() {
   return (
     <PageContainer>
       <SettingsPage>
-        {inbox && !inbox.locked ? (
-          <>
-            <ConnectedAccountsStatusToast />
-
-            <OnboardingChannelsHint />
-          </>
-        ) : null}
+        {inbox && !inbox.locked ? <ConnectedAccountsStatusToast /> : null}
 
         <ConnectionsPageView api={api} inbox={inbox} />
       </SettingsPage>

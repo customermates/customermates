@@ -1,9 +1,13 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, HTMLAttributes, ReactNode } from "react";
 
 import { Plus } from "lucide-react";
 
+import { fieldHintId } from "@/components/forms/field-ids";
 import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
+import { Label } from "@/components/ui/label";
 import { cn } from "@/core/utils/cn";
+
+export const SETTINGS_PANEL_CARD_CLASS = "overflow-hidden rounded-xl border bg-card shadow-xs";
 
 type PanelProps = {
   id: string;
@@ -18,7 +22,7 @@ export function SettingsPanel({ id, title, description, action, footer, children
   const titleId = `${id}-title`;
 
   return (
-    <section aria-labelledby={titleId} className="flex flex-col gap-3" data-settings-panel="" id={id}>
+    <section aria-labelledby={titleId} className="flex scroll-mt-6 flex-col gap-3" data-settings-panel="" id={id}>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex min-w-0 flex-1 basis-64 flex-col gap-0.5">
           <h2 className="text-x-lg" id={titleId}>
@@ -31,16 +35,56 @@ export function SettingsPanel({ id, title, description, action, footer, children
         {action}
       </div>
 
-      <div className="overflow-hidden rounded-xl border bg-card shadow-xs">{children}</div>
+      <div className={cn("@container/panel", SETTINGS_PANEL_CARD_CLASS)}>{children}</div>
 
       {footer}
     </section>
   );
 }
 
-export function SettingsPanelRow({ className, ...props }: ComponentProps<"div">) {
+type RowProps = HTMLAttributes<HTMLElement> & { as?: "div" | "li" };
+
+export function SettingsPanelRow({ as: Row = "div", className, ...props }: RowProps) {
   return (
-    <div className={cn("flex min-w-0 items-center gap-3 border-b px-4 py-3 last:border-b-0", className)} {...props} />
+    <Row className={cn("flex min-w-0 items-center gap-3 border-b px-4 py-3 last:border-b-0", className)} {...props} />
+  );
+}
+
+export function SettingsPanelField({ className, ...props }: RowProps) {
+  return <SettingsPanelRow className={cn("block items-start", className)} {...props} />;
+}
+
+type SettingProps = RowProps & { label: string; hint?: ReactNode; hintId?: string; htmlFor?: string };
+
+export function SettingsPanelSetting({
+  label,
+  hint,
+  htmlFor,
+  hintId = htmlFor && fieldHintId(htmlFor),
+  className,
+  children,
+  ...props
+}: SettingProps) {
+  return (
+    <SettingsPanelRow className={cn("flex-wrap gap-y-2", className)} {...props}>
+      <div className="flex min-w-0 flex-1 basis-56 flex-col gap-0.5">
+        {htmlFor ? (
+          <Label className="leading-5" htmlFor={htmlFor}>
+            {label}
+          </Label>
+        ) : (
+          <span className="text-sm font-medium">{label}</span>
+        )}
+
+        {hint ? (
+          <span className="text-xs text-muted-foreground" id={hintId}>
+            {hint}
+          </span>
+        ) : null}
+      </div>
+
+      {children}
+    </SettingsPanelRow>
   );
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2, MessageSquare } from "lucide-react";
+import { MessageSquare } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
 import { useLayoutEffect, type ReactNode } from "react";
@@ -12,6 +12,7 @@ import { useRootStore } from "@/core/stores/root-store.provider";
 import { deriveReplyRecipients } from "@/ee/messaging/reply-recipients";
 import { PageState } from "@/components/page-state/page-state";
 
+import { ConversationAnnouncer } from "./conversation-announcer";
 import { InboxPageSkeleton } from "./inbox-page-skeleton";
 import { MessageItem } from "./message-item";
 import { MessageDateSeparator, isSameDay } from "./message-date-separator";
@@ -25,6 +26,7 @@ import { isDraftThreadId } from "@/ee/messaging/provider";
 import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { participantAvatar } from "@/ee/messaging/thread-display";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
+import { ButtonSpinner } from "@/components/ui/spinner";
 
 type Props = {
   threadDetail: ThreadDetail | null;
@@ -140,6 +142,8 @@ const ThreadPanelContent = observer(({ threadDetail, locked = false }: Props) =>
         <div className="animate-page-result-in flex h-full flex-col motion-reduce:animate-none">
           <ThreadAutoMarkRead state={thread.state} threadId={thread.id} />
 
+          <ConversationAnnouncer threadId={thread.id} />
+
           <ThreadTopBar thread={thread} />
 
           <MessagesScrollContainer
@@ -152,7 +156,7 @@ const ThreadPanelContent = observer(({ threadDetail, locked = false }: Props) =>
             <div className="flex flex-col gap-1">
               {store.loadingOlder ? (
                 <div className="flex justify-center py-2">
-                  <Loader2 className="text-muted-foreground size-4 animate-spin" />
+                  <ButtonSpinner className="text-muted-foreground size-4" />
                 </div>
               ) : null}
 

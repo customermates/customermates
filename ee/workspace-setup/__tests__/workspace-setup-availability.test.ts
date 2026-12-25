@@ -122,6 +122,7 @@ describe("workspace setup availability", () => {
     });
     expect(repo.create).toHaveBeenCalledWith({
       templateSlug: null,
+      timeZone: null,
       answers: {
         language: choice("de"),
         currency: choice(localeDefaultCurrency("de")),

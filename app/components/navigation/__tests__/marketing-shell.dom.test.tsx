@@ -53,7 +53,13 @@ describe("the account in the header of the public pages", () => {
     expect(headerOn("/auth/verify-email", "unauthenticated")).toBe("unauthenticated, signed out");
   });
 
-  it.each(["unregistered", "overdueVerification", "allowed"] as const)("is shown as it is elsewhere (%s)", (state) => {
-    expect(headerOn("/pricing", state)).toBe(`${state}, signed in`);
+  it.each([
+    ["/pricing", "unregistered"],
+    ["/pricing", "overdueVerification"],
+    ["/pricing", "allowed"],
+    ["/auth/signin", "allowed"],
+    ["/auth/signup", "allowed"],
+  ] as const)("is shown as it is elsewhere (%s, %s)", (pathname, state) => {
+    expect(headerOn(pathname, state)).toBe(`${state}, signed in`);
   });
 });

@@ -15,6 +15,8 @@ vi.mock("next-intl", () => ({
 vi.mock("@/i18n/navigation", () => ({
   IntlLink: ({ children, href }: { children: ReactNode; href: string }) => <a href={href}>{children}</a>,
 }));
+vi.mock("@/components/shared/use-navigate-to-href", () => ({ useNavigateToHref: () => vi.fn() }));
+vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({ localeStore: {}, intlStore: {} }) }));
 vi.mock("@/components/ui/tooltip", () => ({
   Tooltip: ({ children }: { children: ReactNode }) => <>{children}</>,
   TooltipTrigger: ({ children }: { children: ReactNode }) => <>{children}</>,
@@ -165,6 +167,22 @@ describe("the Ask an agent card", () => {
     expect(reason?.querySelector("[data-agent-settings-ask]")?.textContent).toBe("Automations.agent.askAdmin");
     expect(reason?.textContent).toContain("Automations.agent.reason.noKey");
   });
+
+  it.each(["selfHosted", "plan", "notConfigured"] as const)(
+    "sends nobody to an admin who could not set it up there either: %s",
+    (cause) => {
+      mount(
+        <AutomationAgentFields
+          canOpenSettings={false}
+          effect={blankAgentEffect("mate")}
+          runtimes={runtimes({ mate: UNAVAILABLE(cause) })}
+          onChange={vi.fn()}
+        />,
+      );
+
+      expect(container.querySelector("[data-agent-reason]")?.textContent).toBe(`Automations.agent.reason.${cause}`);
+    },
+  );
 
   it("shows the reason of every unavailable runtime in turn, and none for an available one", () => {
     const reasons = {
@@ -719,7 +737,18 @@ describe("a step card", () => {
     mount(step({ kind: "kept", effect }));
 
     expect(container.querySelector('[data-automation-kept="effect"]')?.textContent).toBe(
-      "AutomationRules.builder.keptEffect:setField",
+      "AutomationRules.builder.keptEffect:AutomationRules.effect.setField",
     );
+  });
+
+  it("links to the settings only for the runtimes the member can set up", () => {
+    const canSetUpRuntime = (runtime: string) => runtime === "runner";
+
+    mount(step(blankAgentEffect("runner"), { canSetUpRuntime }));
+    expect(container.querySelector("[data-agent-reason] a")?.getAttribute("href")).toBe("/settings/agents");
+
+    mount(step(blankAgentEffect("ownKey"), { canSetUpRuntime }));
+    expect(container.querySelector("[data-agent-reason] a")).toBeNull();
+    expect(container.querySelector("[data-agent-settings-ask]")?.textContent).toBe("Automations.agent.askAdmin");
   });
 });

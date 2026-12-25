@@ -4,7 +4,7 @@ import type { Locator, Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 
 import { appPath } from "./app-paths";
-import { DEMO_COMPANY_ID, DEMO_MEMBERS, DEMO_SLUG, expect, test } from "./demo-seed";
+import { DEMO_COMPANY_ID, DEMO_MEMBERS, DEMO_SLUG, demoId, expect, test } from "./demo-seed";
 import { cloudOnly, desktopOnly } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
 import { readLocalCalendarWrites, seedLocalCalendarEvent } from "./local-calendar-provider.mjs";
@@ -14,6 +14,7 @@ const HOUR_HEIGHT = 48;
 const OWNER_EMAIL = "max@example.com";
 const GUEST_EMAIL = "sam@example.com";
 const USER_ID = DEMO_MEMBERS.maxBergmann.userId;
+const COMPANY_WITH_CONTACTS = "70000000-0000-4000-8000-000000000001";
 
 type CalendarWrite = { accountId: string; eventId: string; method: string; body?: Record<string, unknown> };
 type Seed = {
@@ -198,6 +199,52 @@ async function openPlanner(page: Page, mode?: "Month") {
 
 // The planner shows the current week in Europe/Berlin; between 23:00 and 24:00 UTC the UTC date is the day before.
 const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date());
+
+test("a meeting from a record invites only the people chosen from its suggestions", async ({
+  page,
+  database,
+  errors,
+}, testInfo) => {
+  skipOutsideDesktopCloud();
+  const calendar = new ConnectedCalendar(database);
+  const title = `Check-in ${randomUUID()}`;
+  try {
+    await calendar.connect();
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto(appPath(DEMO_SLUG, `/records/${demoId("organization")}/${COMPANY_WITH_CONTACTS}`));
+    await page.getByRole("button", { name: "Schedule meeting" }).click();
+
+    const editor = page.getByRole("dialog", { name: "Schedule meeting" });
+    const block = editor.locator("[data-schedule-meeting-suggestions]");
+    const suggestions = block.getByRole("button");
+    await expect(suggestions).toHaveCount(3);
+    await expect(block.getByRole("button", { pressed: true })).toHaveCount(0);
+    await suggestions.first().click();
+    await expect(suggestions.first()).toHaveAttribute("aria-pressed", "true");
+    const chosen = /\(([^)]+)\)$/u.exec((await suggestions.first().textContent()) ?? "")?.[1];
+    if (!chosen) throw new Error("A suggestion names the address it adds");
+    await settled(page);
+    await page.screenshot({ path: testInfo.outputPath("1-one-chosen.png") });
+
+    await editor.getByRole("textbox", { name: /^Title/u }).fill(title);
+    await editor.getByRole("combobox", { name: /^Calendar/u }).click();
+    await page.getByRole("option", { name: /^Editable meetings/u }).click();
+    await editor.getByRole("combobox", { name: "Create a follow-up Action in" }).click();
+    await page.getByRole("option", { name: "No follow-up" }).click();
+    await editor.getByRole("button", { name: "Save", exact: true }).click();
+    await expect(page.getByText("Meeting scheduled")).toBeVisible();
+
+    const created = await database.query(
+      'SELECT "attendeeEmails" FROM "CalendarEvent" WHERE title=$1 AND "companyId"=$2',
+      [title, DEMO_COMPANY_ID],
+    );
+    expect(created.rows).toHaveLength(1);
+    expect(created.rows[0].attendeeEmails.filter((email: string) => email !== OWNER_EMAIL)).toEqual([chosen]);
+    expect(errors).toEqual([]);
+  } finally {
+    await calendar.disconnect();
+  }
+});
 
 test("a meeting opens for editing and is cancelled from the header action after a confirmation", async ({
   page,

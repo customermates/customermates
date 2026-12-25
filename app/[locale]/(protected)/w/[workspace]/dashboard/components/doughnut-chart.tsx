@@ -4,7 +4,7 @@ import { chartPointAction } from "./chart-point-action";
 
 import type { ChartDataPoint } from "./chart.types";
 
-import { Cell, Pie, PieChart } from "recharts";
+import { Cell, Pie, PieChart, Sector } from "recharts";
 import { observer } from "mobx-react-lite";
 import { useReducedMotion } from "framer-motion";
 
@@ -33,7 +33,7 @@ export const DoughnutChart = observer(({ currency, chartData, showLegend = true 
       <div className="flex size-full min-h-0 flex-col gap-3 overflow-hidden @sm/doughnut:flex-row @sm/doughnut:items-center @sm/doughnut:gap-6">
         <div className="relative min-h-0 flex-1 @sm/doughnut:h-full">
           <DashboardChartContainer>
-            <PieChart>
+            <PieChart accessibilityLayer={false}>
               <ChartTooltip currency={currency} />
 
               <Pie
@@ -45,6 +45,8 @@ export const DoughnutChart = observer(({ currency, chartData, showLegend = true 
                 nameKey="label"
                 outerRadius="100%"
                 paddingAngle={slices > 1 ? 2 : 0}
+                rootTabIndex={-1}
+                shape={(slice) => <Sector {...slice} tabIndex={chartData[slice.index]?.onSelect ? 0 : undefined} />}
                 stroke="var(--background)"
                 strokeWidth={2}
               >

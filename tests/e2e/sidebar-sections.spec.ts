@@ -117,7 +117,12 @@ test("the customize dialog reorders, renames and deletes sections with visible h
     .locator("[data-customize-item]")
     .filter({ has: page.getByRole("button", { name: "Move Tasks", exact: true }) })
     .getAttribute("data-customize-item");
-  await moveWithKeyboard(page, dialog.getByRole("button", { name: "Move Tasks", exact: true }), "ArrowUp");
+  const announced = await moveWithKeyboard(
+    page,
+    dialog.getByRole("button", { name: "Move Tasks", exact: true }),
+    "ArrowUp",
+  );
+  expect(announced).toContain(`Tasks: Data, place ${before.indexOf(tasks)} of ${before.length}.`);
   await expect.poll(async () => (await dataItems()).indexOf(tasks)).toBe(before.indexOf(tasks) - 1);
 
   await page.getByRole("button", { name: "New section", exact: true }).click();
@@ -146,8 +151,10 @@ test("the customize dialog reorders, renames and deletes sections with visible h
     await expect(later.locator("[data-customize-item]")).toHaveCount(1);
   } else {
     await openItemMenu(page, dialog.getByRole("button", { name: "Options for Contacts", exact: true }));
-    await page.getByRole("menuitem", { name: "Move to section", exact: true }).click();
-    await page.getByRole("menuitem", { name: "Later", exact: true }).click();
+    // A click moves a mouse in one jump from the entry to the submenu on its left, and a submenu closes when the mouse
+    // leaves it like that. A finger taps.
+    await page.getByRole("menuitem", { name: "Move to section", exact: true }).tap();
+    await page.getByRole("menuitem", { name: "Later", exact: true }).tap();
     await expect(later.locator("[data-customize-item]")).toHaveCount(1);
   }
 

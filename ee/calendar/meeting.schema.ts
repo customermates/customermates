@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { TimeZoneSchema } from "@/core/utils/time-zone";
 import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
+import { TimeZoneSchema } from "@/core/validation/time-zone.schema";
 import { RecordRefSchema } from "@/features/records/record-model.schema";
 import { MessagingProviderSchema } from "@/ee/messaging/messaging.schema";
 

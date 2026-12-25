@@ -20,7 +20,7 @@ const PROVIDERS = [
     path: "/v1/models",
     header: "authorization",
     rejected: 401,
-    body: { object: "list", data: [{ id: "gpt-5-mini", object: "model" }] },
+    body: { object: "list", data: [{ id: "gpt-6.1-terra", object: "model" }] },
   },
   {
     provider: "google",
@@ -28,7 +28,7 @@ const PROVIDERS = [
     path: "/v1beta/models",
     header: "x-goog-api-key",
     rejected: 400,
-    body: { models: [{ name: "models/gemini-2.5-flash" }] },
+    body: { models: [{ name: "models/gemini-3.5-flash-lite" }] },
   },
 ];
 

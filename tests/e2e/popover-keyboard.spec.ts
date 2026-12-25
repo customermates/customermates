@@ -40,7 +40,7 @@ test("the steps of an automation open at their + and give the keyboard back to i
   await clickHydrated(page.locator("#automations-add"));
   await page.locator('[data-create-palette-template="welcomeSubmission"]').click();
   const builder = page.getByRole("dialog", { name: "New automation" });
-  const add = builder.getByRole("button", { name: Automations.canvas.addHere, exact: true }).first();
+  const add = builder.getByRole("button", { name: Automations.canvas.addAfter.replace("“{step}”", "") }).first();
   await walkPopover(page, add);
   await expect(builder).toBeVisible();
   expect(errors).toEqual([]);

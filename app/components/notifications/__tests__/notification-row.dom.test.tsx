@@ -7,7 +7,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { NotificationDto } from "@/features/notifications/notification.schema";
 
-vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
+vi.mock("next-intl", () => ({
+  useTranslations: () => (key: string, values?: { title?: string }) =>
+    values?.title ? `${key}(${values.title})` : key,
+}));
 vi.mock("@/components/ui/tooltip", () => ({
   Tooltip: ({ children }: { children: ReactNode }) => <>{children}</>,
   TooltipTrigger: ({ children }: { children: ReactNode }) => <>{children}</>,
@@ -62,7 +65,7 @@ function render(item: NotificationDto) {
 }
 
 function markReadButton() {
-  return container.querySelector<HTMLButtonElement>("button[aria-label='Notifications.markRead']");
+  return container.querySelector<HTMLButtonElement>("button[aria-label^='Notifications.markRead']");
 }
 
 function tile() {
@@ -104,6 +107,14 @@ describe("NotificationRow", () => {
 
     expect(onMarkRead).toHaveBeenCalledWith("00000000-0000-4000-8000-000000000001");
     expect(onOpen).not.toHaveBeenCalled();
+  });
+
+  it("says which notification its button marks as read", () => {
+    render(notification());
+
+    expect(markReadButton()?.getAttribute("aria-label")).toBe(
+      "Notifications.markReadNamed(Renewal closes in three weeks)",
+    );
   });
 
   it("marks the row read and reports the open when the row is opened", () => {

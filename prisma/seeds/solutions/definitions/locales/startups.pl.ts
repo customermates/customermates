@@ -3,9 +3,7 @@ import type { Strings } from "../startups";
 export const pl: Strings = {
   company: "Wymiar",
   website: "https://wymiar-software.example",
-  phones: {
-    mobile: { templates: ["+48 500 000 ###"], start: 100 },
-  },
+  phones: { mobile: { templates: ["+49 30 23125 ###"], start: 300 } },
   selfTitle: "Współzałożyciel i prezes zarządu",
   lists: {
     organization: ["Firma", "Firmy", "Producenci, którym sprzedajemy lub z którymi rozmawiamy."],
@@ -562,18 +560,18 @@ export const pl: Strings = {
   },
   countryCode: "pl",
   addresses: {
-    precision: ["ul. Cieszyńska 18", "43-300", "Śląskie", 49.8204, 19.053],
-    castings: ["ul. Jagiellońska 41", "42-200", "Śląskie", 50.8107, 19.1161],
-    plastics: ["ul. Grudziądzka 159", "87-100", "Kujawsko-Pomorskie", 53.0212, 18.6235],
-    valves: ["ul. Sienkiewicza 54", "25-501", "Świętokrzyskie", 50.873, 20.6229],
-    packaging: ["ul. Dąbrowskiego 79", "60-529", "Wielkopolskie", 52.4138, 16.8992],
-    springs: ["ul. Krakowska 30", "33-100", "Małopolskie", 50.0158, 20.9769],
-    pumps: ["ul. Powstańców Śląskich 28", "53-333", "Dolnośląskie", 51.0948, 17.023],
-    optics: ["ul. Długa 45", "80-831", "Pomorskie", 54.3497, 18.6507],
-    furniture: ["ul. Poznańska 21", "62-020", "Wielkopolskie", 52.4042, 17.0712],
-    coatings: ["ul. Zwycięstwa 22", "44-100", "Śląskie", 50.2909, 18.6667],
-    gears: ["ul. Żeromskiego 33", "26-600", "Mazowieckie", 51.3993, 21.1526],
-    molds: ["ul. 3 Maja 14", "35-030", "Podkarpackie", 50.0357, 22.001],
+    precision: ["43-300", "Śląskie", 49.8204, 19.053],
+    castings: ["42-200", "Śląskie", 50.8107, 19.1161],
+    plastics: ["87-100", "Kujawsko-Pomorskie", 53.0212, 18.6235],
+    valves: ["25-501", "Świętokrzyskie", 50.873, 20.6229],
+    packaging: ["60-529", "Wielkopolskie", 52.4138, 16.8992],
+    springs: ["33-100", "Małopolskie", 50.0158, 20.9769],
+    pumps: ["53-333", "Dolnośląskie", 51.0948, 17.023],
+    optics: ["80-831", "Pomorskie", 54.3497, 18.6507],
+    furniture: ["62-020", "Wielkopolskie", 52.4042, 17.0712],
+    coatings: ["44-100", "Śląskie", 50.2909, 18.6667],
+    gears: ["26-600", "Mazowieckie", 51.3993, 21.1526],
+    molds: ["35-030", "Podkarpackie", 50.0357, 22.001],
   },
   files: {
     questionnaire: {

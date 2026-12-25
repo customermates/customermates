@@ -59,7 +59,7 @@ function RuntimeReason({
     <p className="flex flex-wrap gap-x-1 text-xs text-warning-soft-foreground" data-agent-reason={reason} role="status">
       <span>{t(`Automations.agent.reason.${reason}`)}</span>
 
-      <AgentSettingsLink canOpen={canOpenSettings} />
+      {(canOpenSettings || reason === "noKey") && <AgentSettingsLink canOpen={canOpenSettings} />}
     </p>
   );
 }

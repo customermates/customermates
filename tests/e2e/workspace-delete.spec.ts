@@ -74,7 +74,7 @@ async function expectBlockedDelete(page: Page, testInfo: TestInfo, id: string, r
   const button = page.locator(`#${id}`);
   await expect(button).toBeDisabled();
   const trigger = page.locator('[data-slot="delete-workspace-blocked"]');
-  await expect(trigger).toHaveAttribute("aria-describedby", `${id}-reason`);
+  await expect(trigger).toHaveAttribute("aria-describedby", new RegExp(`(?:^| )${id}-reason$`));
   if (testInfo.project.use.hasTouch) {
     await expect(page.locator(`#${id}-reason`)).toHaveText(reason);
     return;

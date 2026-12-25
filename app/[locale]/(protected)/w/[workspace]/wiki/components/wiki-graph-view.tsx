@@ -235,25 +235,6 @@ export function WikiGraphView({ graph, positions, query, found, selectedId, canP
 
   return (
     <div ref={container} className="relative flex min-h-0 flex-1 overflow-hidden bg-background" data-wiki-graph-view="">
-      <WikiGraphCanvas
-        focus={focus}
-        focusId={focusId}
-        label={t("Wiki.graph.canvasLabel")}
-        links={graph.links}
-        nodeLabel={(node) => t("Wiki.graph.nodeLabel", { title: node.title, kind: kindLabels[node.kind] })}
-        nodes={nodes}
-        selectedId={selectedId}
-        svgRef={svg}
-        transform={transform}
-        visible={visible}
-        onNodeHover={setHoverId}
-        onNodeKeyDown={onNodeKeyDown}
-        onPointerCancel={onPointerCancel}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-      />
-
       <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start gap-2 p-3">
         <SegmentedControl
           className="pointer-events-auto min-w-0"
@@ -285,6 +266,25 @@ export function WikiGraphView({ graph, positions, query, found, selectedId, canP
           </Tooltip>
         </div>
       </div>
+
+      <WikiGraphCanvas
+        focus={focus}
+        focusId={focusId}
+        label={t("Wiki.graph.canvasLabel")}
+        links={graph.links}
+        nodeLabel={(node) => t("Wiki.graph.nodeLabel", { title: node.title, kind: kindLabels[node.kind] })}
+        nodes={nodes}
+        selectedId={selectedId}
+        svgRef={svg}
+        transform={transform}
+        visible={visible}
+        onNodeHover={setHoverId}
+        onNodeKeyDown={onNodeKeyDown}
+        onPointerCancel={onPointerCancel}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+      />
 
       <p className="pointer-events-none absolute bottom-3 left-3 max-w-xl text-xs text-muted-foreground">
         {graph.truncated

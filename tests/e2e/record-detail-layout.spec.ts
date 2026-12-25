@@ -123,7 +123,7 @@ test("persists personal detail pins, visibility and keyboard order without losin
   await drag.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
   await page.keyboard.press("ArrowUp");
   await expect(drawer.locator('[role="status"][aria-live="assertive"]')).toContainText(
-    "Moved Created at to Assigned to.",
+    /Created at is now at place \d+ of \d+\./,
   );
   await page.keyboard.press("Space");
   await expect(drag).not.toHaveAttribute("aria-pressed", "true");

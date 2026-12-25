@@ -456,7 +456,7 @@
 
    BORDER — alpha, not opaque, so one value per tier is correct on all three rungs.
      --border         ~1.18–1.22:1  container rims and rules: panel, card, table, separators
-     --input          ~1.32–1.37:1  a control edge at rest
+     --input          ~1.46–1.56:1  a control edge at rest
      --border-strong  ~1.68–1.74:1  control hover, selected, floating-surface rim
    Two jobs only: delineation (where a container ends) and affordance (what you can
    click into). Never hierarchy — that is primary, neutral, destructive, ghost. The
@@ -550,7 +550,7 @@
   --info: #007aff;
   --border: rgb(0 0 0 / 7.5%);
   --border-strong: rgb(0 0 0 / 22.3%);
-  --input: rgb(0 0 0 / 12.9%);
+  --input: rgb(0 0 0 / 18.5%);
   --input-background: var(--card);
   --ring: #0a0a0b;
   /* Field option chips are user-chosen data colours and keep their hue; "Blue" is its own token,
@@ -709,7 +709,7 @@
   --info: #60a5fa;
   --border: rgb(255 255 255 / 7.5%);
   --border-strong: rgb(255 255 255 / 18.1%);
-  --input: rgb(255 255 255 / 11.2%);
+  --input: rgb(255 255 255 / 15%);
   --input-background: var(--card);
   --ring: #fafafa;
   --chip-blue: #7c6df2;

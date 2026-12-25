@@ -15,6 +15,7 @@ const config: PlannerConfig = { sources: [], calendarIds: [], timeZone: "UTC", m
 
 beforeEach(() => {
   vi.useFakeTimers();
+  reported.mockClear();
   save.mockReset();
   save.mockResolvedValue({ ok: true, data: null });
 });
@@ -45,6 +46,23 @@ describe("planner settings", () => {
     expect(save).toHaveBeenCalledExactlyOnceWith({ ...config, timeZone: "Europe/Berlin", mode: "agenda" });
     vi.runAllTimers();
     expect(save).toHaveBeenCalledOnce();
+  });
+
+  it("sends a change again on the next occasion when saving it failed", async () => {
+    const store = new PlannerSettingsStore(config);
+    save.mockRejectedValueOnce(new Error("offline"));
+    store.setConfig((current) => ({ ...current, mode: "week" }));
+    store.flush();
+    await vi.runAllTimersAsync();
+    expect(save).toHaveBeenCalledOnce();
+
+    store.flush();
+    await vi.runAllTimersAsync();
+    expect(save).toHaveBeenCalledTimes(2);
+    expect(save).toHaveBeenLastCalledWith({ ...config, mode: "week" });
+
+    store.flush();
+    expect(save).toHaveBeenCalledTimes(2);
   });
 
   it("keeps the answer of the newest read and marks a failed read", async () => {

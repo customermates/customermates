@@ -6,6 +6,7 @@ import type { AgentProgressPhase } from "./agent-chat.store";
 import type { AgentChatUiTargets } from "./agent-chat-store-context";
 
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
+import { lateFocus } from "@/components/ui/late-focus";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { OVERLAY_TOPMOST_LAYER_CLASS } from "@/components/ui/overlay-contract";
 
@@ -79,7 +80,7 @@ export function agentComposerElement({ composerId, fallbackFocusId }: AgentCompo
 export function focusAgentComposer(
   targets: AgentComposerTargets = { composerId: "agent-composer", fallbackFocusId: "agent-panel-dialog" },
 ) {
-  requestAnimationFrame(() => agentComposerElement(targets)?.focus());
+  lateFocus()(() => agentComposerElement(targets));
 }
 
 export const ItemTime = observer(function ItemTime({ at }: { at?: Date }) {

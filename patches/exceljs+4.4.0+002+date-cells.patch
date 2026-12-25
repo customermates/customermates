@@ -1,0 +1,97 @@
+diff --git a/node_modules/exceljs/dist/exceljs.js b/node_modules/exceljs/dist/exceljs.js
+--- a/node_modules/exceljs/dist/exceljs.js
++++ b/node_modules/exceljs/dist/exceljs.js
+@@ -8828,6 +8828,15 @@
+       return cell.type;
+   }
+ }
++// A date cell (t="d") holds ISO 8601 text instead of a day number.
++// Its clock time counts as written, like that of a day number. Text that names no date stays text.
++function isoToDate(text) {
++  const [, day, hour = '00', clock] =
++    /^(\d{4}-\d\d-\d\d)?(?:(?:^T?|[T ])(\d\d)(:\d\d(?::\d\d(?:\.\d+)?)?)?)?Z?$/.exec(text) || [];
++  const date = new Date(day || clock ? `${day || '1899-12-30'}T${hour}${clock || ':00'}Z` : NaN);
++  const rolledOver = day && !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) !== day;
++  return rolledOver || Number.isNaN(date.getTime()) ? text : date;
++}
+ class CellXform extends BaseXform {
+   constructor() {
+     super();
+@@ -9104,6 +9113,8 @@
+                 model.result = {
+                   error: model.value
+                 };
++              } else if (this.t === 'd') {
++                model.result = isoToDate(model.value);
+               } else {
+                 model.result = parseFloat(model.value);
+               }
+@@ -9132,6 +9143,10 @@
+                   error: model.value
+                 };
+                 break;
++              case 'd':
++                model.type = Enums.ValueType.Date;
++                model.value = isoToDate(model.value);
++                break;
+               default:
+                 model.type = Enums.ValueType.Number;
+                 model.value = parseFloat(model.value);
+@@ -9197,7 +9212,7 @@
+         }
+         break;
+       case Enums.ValueType.Formula:
+-        if (model.result !== undefined && style && utils.isDateFmt(style.numFmt)) {
++        if (typeof model.result === 'number' && style && utils.isDateFmt(style.numFmt)) {
+           model.result = utils.excelToDate(model.result, options.date1904);
+         }
+         if (model.shareType === 'shared') {
+diff --git a/node_modules/exceljs/lib/xlsx/xform/sheet/cell-xform.js b/node_modules/exceljs/lib/xlsx/xform/sheet/cell-xform.js
+--- a/node_modules/exceljs/lib/xlsx/xform/sheet/cell-xform.js
++++ b/node_modules/exceljs/lib/xlsx/xform/sheet/cell-xform.js
+@@ -42,6 +42,16 @@
+   }
+ }
+ 
++// A date cell (t="d") holds ISO 8601 text instead of a day number.
++// Its clock time counts as written, like that of a day number. Text that names no date stays text.
++function isoToDate(text) {
++  const [, day, hour = '00', clock] =
++    /^(\d{4}-\d\d-\d\d)?(?:(?:^T?|[T ])(\d\d)(:\d\d(?::\d\d(?:\.\d+)?)?)?)?Z?$/.exec(text) || [];
++  const date = new Date(day || clock ? `${day || '1899-12-30'}T${hour}${clock || ':00'}Z` : NaN);
++  const rolledOver = day && !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) !== day;
++  return rolledOver || Number.isNaN(date.getTime()) ? text : date;
++}
++
+ class CellXform extends BaseXform {
+   constructor() {
+     super();
+@@ -355,6 +365,8 @@
+               model.result = parseInt(model.value, 10) !== 0;
+             } else if (this.t === 'e') {
+               model.result = {error: model.value};
++            } else if (this.t === 'd') {
++              model.result = isoToDate(model.value);
+             } else {
+               model.result = parseFloat(model.value);
+             }
+@@ -381,6 +393,10 @@
+               model.type = Enums.ValueType.Error;
+               model.value = {error: model.value};
+               break;
++            case 'd':
++              model.type = Enums.ValueType.Date;
++              model.value = isoToDate(model.value);
++              break;
+             default:
+               model.type = Enums.ValueType.Number;
+               model.value = parseFloat(model.value);
+@@ -454,7 +470,7 @@
+         break;
+ 
+       case Enums.ValueType.Formula:
+-        if (model.result !== undefined && style && utils.isDateFmt(style.numFmt)) {
++        if (typeof model.result === 'number' && style && utils.isDateFmt(style.numFmt)) {
+           model.result = utils.excelToDate(model.result, options.date1904);
+         }
+         if (model.shareType === 'shared') {

@@ -19,4 +19,8 @@ Each file holds the same two German contacts, unless noted. The files test that 
 
 The namespace pairs differ only in XML namespace prefixes. The prefixed variants use `x:` for SpreadsheetML tags, `link:` for relationship attributes, `pkg:` for package relationships and `ct:` for content types. They exercise shared strings, blank source rows, multiple worksheets, styles, a date, a boolean, a cached formula result, combining marks and emoji. Text containing `x:`, XML metacharacters and umlauts must survive unchanged. ZIP timestamps are fixed so regeneration is deterministic.
 
-`patches/exceljs+4.4.0.patch` resolves the SpreadsheetML and package element names by namespace URI and canonicalizes relationship attributes for ExcelJS's existing transforms. Other namespace names and cell text are preserved. It patches the Node reader and the separately distributed browser reader. The package's browser entry uses the readable distribution so this small patch can be reviewed; Next.js minifies the final browser bundle as usual.
+`patches/exceljs+4.4.0+001+namespaces.patch` resolves the SpreadsheetML and package element names by namespace URI and canonicalizes relationship attributes for ExcelJS's existing transforms. Other namespace names and cell text are preserved. The package's browser entry uses the readable distribution so the patches can be reviewed; Next.js minifies the final browser bundle as usual.
+
+`patches/exceljs+4.4.0+002+date-cells.patch` reads a date cell that holds ISO 8601 text (`t="d"`, as SheetJS writes it with `cellDates`) as that date, not as the number its text begins with. The text or boolean result of a formula stays what it is in a cell with a date format.
+
+Both patch the Node reader and the separately distributed browser reader. A further change gets a patch of its own with the next number: `patch-package` applies it on top of a restored `node_modules`, while it fails there on a patch that was changed.

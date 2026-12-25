@@ -69,6 +69,17 @@ describe("widget series helpers", () => {
     expect(bucketStartOf("2026-11-15", "year")).toBe("2026-01-01");
   });
 
+  it("keeps a year before 100 in its own century", () => {
+    for (const interval of ["day", "week", "month", "quarter", "year"] as const)
+      expect(bucketStartOf("0024-05-20", interval), interval).toMatch(/^0024-/);
+    expect(shiftBucketStart("0024-12-31", "day")).toBe("0025-01-01");
+    expect(shiftBucketStart("0024-12-30", "week")).toBe("0025-01-06");
+    expect(shiftBucketStart("0024-12-01", "month")).toBe("0025-01-01");
+    expect(shiftBucketStart("0024-10-01", "quarter")).toBe("0025-01-01");
+    expect(shiftBucketStart("0024-01-01", "year")).toBe("0025-01-01");
+    expect(isoWeek("0024-01-01")).toEqual({ week: 1, year: 24 });
+  });
+
   it("covers the whole window around the periods with records", () => {
     expect(
       fillTimeSeries([{ start: "2026-10-29", item: 4 }], "day", undefined, { first: "2026-10-27", last: "2026-10-31" }),
@@ -233,11 +244,15 @@ describe("widget series helpers", () => {
     const lateEvening = new Date("2026-10-31T23:30:00.000Z");
     expect(measureTimeWindow(build(lastDays), lateEvening)).toEqual({ first: "2026-10-28", last: "2026-10-31" });
     expect(measureTimeWindow(build(lastDays, "Europe/Berlin"), lateEvening)).toEqual({
-      first: "2026-10-28",
+      first: "2026-10-29",
       last: "2026-11-01",
     });
+    expect(measureTimeWindow(build(lastDays, "America/New_York"), new Date("2026-10-31T01:00:00.000Z"))).toEqual({
+      first: "2026-10-27",
+      last: "2026-10-30",
+    });
     expect(measureTimeWindow(build(lastDays, "Europe/Berlin"), new Date("2026-10-24T22:30:00.000Z"))).toEqual({
-      first: "2026-10-21",
+      first: "2026-10-22",
       last: "2026-10-25",
     });
     expect(measureTimeWindow(build(lastDays, "Europe/Berlin"), new Date("2026-10-25T22:30:00.000Z"))).toEqual({

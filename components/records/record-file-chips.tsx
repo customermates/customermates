@@ -1,6 +1,7 @@
 "use client";
 
-import type { RecordFileSummary, RecordMember } from "@/features/records/record-model.schema";
+import type { RecordMember } from "@/features/records/record-model.schema";
+import type { PreviewFile } from "./use-record-file-preview";
 
 import { useTranslations } from "next-intl";
 
@@ -20,7 +21,7 @@ export function RecordFileChips({
   overflowMenu = true,
 }: {
   fileIds: string[];
-  files: RecordFileSummary[];
+  files: PreviewFile[];
   group?: string;
   members?: RecordMember[];
   compact?: boolean;
@@ -44,7 +45,9 @@ export function RecordFileChips({
       <AppChipStack
         chipHref={(item) => (item.file ? recordFileContentUrl(item.file.id) : undefined)}
         chipLabel={(item) =>
-          item.file ? t("RecordModel.fileOpen", { name: item.file.name, size: fileSize(item.file.size) }) : item.label
+          item.file
+            ? t("RecordModel.fileOpen", { name: item.file.name, size: fileSize(item.file.size ?? 0) })
+            : item.label
         }
         fill={!compact}
         items={items}

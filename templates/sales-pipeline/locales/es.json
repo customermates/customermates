@@ -233,7 +233,7 @@
     "pipeline_board_view": "La lista de oportunidades se abre como tablero por etapa, con totales.",
     "funnel_widget": "El panel muestra las oportunidades abiertas por etapa como embudo.",
     "proposal_follow_up_rule": "Una oportunidad que llega a Presupuesto enviado recibe una tarea de seguimiento.",
-    "stages_page": "La base de conocimiento contiene las etapas y sus criterios de salida."
+    "stages_page": "La base de conocimientos contiene las etapas y sus criterios de salida."
   },
   "page": {
     "metaTitle": "Pipeline de ventas: el siguiente paso de cada oportunidad",

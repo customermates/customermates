@@ -15,20 +15,15 @@ vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams(h
 vi.mock("sonner", () => ({ toast: { success: harness.success, error: harness.error } }));
 
 import { ConnectedAccountsStatusToast } from "../connected-accounts-status-toast";
-import {
-  ONBOARDING_CONNECT_STORAGE_KEY,
-  readOnboardingConnect,
-  rememberOnboardingConnect,
-} from "../onboarding-connect-return";
 
-const CHANNELS_PATH = "/en/w/atlas/settings/channels";
+const CONNECTIONS_PATH = "/en/w/atlas/settings/connections";
 
 let container: HTMLDivElement;
 let root: Root;
 
 async function returnFromProvider(search: string) {
   harness.search = search;
-  window.history.replaceState(null, "", `${CHANNELS_PATH}?${search}`);
+  window.history.replaceState(null, "", `${CONNECTIONS_PATH}?${search}`);
   await act(async () => {
     root.render(createElement(ConnectedAccountsStatusToast));
     await Promise.resolve();
@@ -39,7 +34,6 @@ async function returnFromProvider(search: string) {
 beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   vi.clearAllMocks();
-  window.sessionStorage.clear();
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
@@ -51,39 +45,27 @@ afterEach(() => {
 });
 
 describe("ConnectedAccountsStatusToast", () => {
-  it("brings a connection started from onboarding back to the onboarding card in its connected state", async () => {
-    rememberOnboardingConnect("linkedin");
-
+  it("confirms a new connection and cleans the address", async () => {
     await returnFromProvider("account_id=acc_1&status=CREATION_SUCCESS");
 
     expect(harness.success).toHaveBeenCalledOnce();
-    expect(window.location.pathname + window.location.search).toBe(
-      `${CHANNELS_PATH}?from=onboarding&connected=linkedin`,
-    );
-    expect(window.sessionStorage.getItem(ONBOARDING_CONNECT_STORAGE_KEY)).toBeNull();
+    expect(harness.error).not.toHaveBeenCalled();
+    expect(window.location.pathname + window.location.search).toBe(CONNECTIONS_PATH);
   });
 
-  it("keeps the onboarding card after a failed connection so the user can try again", async () => {
-    rememberOnboardingConnect("google");
-
-    await returnFromProvider("error_type=errors/expired_link");
+  it("names a failed connection and keeps the rest of the address", async () => {
+    await returnFromProvider("error_type=errors/expired_link&tab=inbox");
 
     expect(harness.error).toHaveBeenCalledOnce();
-    expect(window.location.search).toBe("?from=onboarding");
+    expect(harness.success).not.toHaveBeenCalled();
+    expect(window.location.search).toBe("?tab=inbox");
   });
 
-  it("leaves a connection started on the plain Channels page as it was", async () => {
-    await returnFromProvider("account_id=acc_1");
+  it("stays quiet without a result of the provider", async () => {
+    await returnFromProvider("tab=inbox");
 
-    expect(harness.success).toHaveBeenCalledOnce();
-    expect(window.location.search).toBe("");
-  });
-
-  it("ignores an onboarding marker older than the hosted connection link", async () => {
-    rememberOnboardingConnect("linkedin", Date.now() - 31 * 60_000);
-
-    expect(readOnboardingConnect()).toBeNull();
-    await returnFromProvider("account_id=acc_1");
-    expect(window.location.search).toBe("");
+    expect(harness.success).not.toHaveBeenCalled();
+    expect(harness.error).not.toHaveBeenCalled();
+    expect(window.location.search).toBe("?tab=inbox");
   });
 });

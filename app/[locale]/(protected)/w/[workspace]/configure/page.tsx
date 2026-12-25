@@ -6,6 +6,7 @@ import {
   getGetMessagingAccountsStateInteractor,
   getGetP13nInteractor,
 } from "@/core/di";
+import { pageTitle } from "@/core/navigation/next/page-title";
 import { requireAccess } from "@/features/auth/next/require";
 import { unwrapPage } from "@/core/validation/next/unwrap-page";
 import { PageContainer } from "@/components/shared/page-container";
@@ -33,6 +34,8 @@ async function loadSavedLayout() {
   const entry = await unwrapPage(getGetP13nInteractor().invoke({ p13nId: CONFIGURE_GRAPH_P13N_ID }));
   return readP13nSettings(CONFIGURE_GRAPH_P13N_ID, entry?.settings);
 }
+
+export const generateMetadata = pageTitle("RecordModel.configure");
 
 export default async function ConfigurePage() {
   await requireAccess();

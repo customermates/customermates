@@ -586,19 +586,19 @@ const en = {
   } satisfies AgentsPageText,
   countryCode: "us",
   addresses: {
-    copper: ["3721 Butler Street", "15201", "PA", 40.4718, -79.9589],
-    marlowe: ["1820 Penn Avenue", "15222", "PA", 40.4497, -79.9932],
-    ninebean: ["412 Beaver Street", "15143", "PA", 40.5368, -80.1843],
-    riverbend: ["2100 East Carson Street", "15203", "PA", 40.4284, -79.9762],
-    lantern: ["650 Washington Road", "15228", "PA", 40.3739, -80.0452],
-    greyline: ["301 Grant Street", "15219", "PA", 40.4406, -79.9959],
-    saltpine: ["5900 Penn Avenue", "15206", "PA", 40.4669, -79.9221],
-    brightwell: ["5280 Library Road", "15102", "PA", 40.3243, -80.0394],
-    fieldstone: ["436 Seventh Avenue", "15219", "PA", 40.4417, -79.9981],
-    linden: ["520 Broad Street", "15143", "PA", 40.5379, -80.182],
-    hearth: ["4600 Liberty Avenue", "15224", "PA", 40.464, -79.9483],
-    oakleaf: ["10500 Perry Highway", "15090", "PA", 40.6262, -80.0557],
-  } satisfies Record<OrganizationKey, readonly [string, string, string, number, number]>,
+    copper: ["15201", "PA", 40.4718, -79.9589],
+    marlowe: ["15222", "PA", 40.4497, -79.9932],
+    ninebean: ["15143", "PA", 40.5368, -80.1843],
+    riverbend: ["15203", "PA", 40.4284, -79.9762],
+    lantern: ["15228", "PA", 40.3739, -80.0452],
+    greyline: ["15219", "PA", 40.4406, -79.9959],
+    saltpine: ["15206", "PA", 40.4669, -79.9221],
+    brightwell: ["15102", "PA", 40.3243, -80.0394],
+    fieldstone: ["15219", "PA", 40.4417, -79.9981],
+    linden: ["15143", "PA", 40.5379, -80.182],
+    hearth: ["15224", "PA", 40.464, -79.9483],
+    oakleaf: ["15090", "PA", 40.6262, -80.0557],
+  } satisfies Record<OrganizationKey, readonly [string, string, number, number]>,
   files: {
     copperDrawing: {
       name: "Counter drawing v2.pdf",
@@ -1177,18 +1177,18 @@ const de: Strings = {
   },
   countryCode: "de",
   addresses: {
-    copper: ["Wrangelstraße 41", "10997", "Berlin", 52.5011, 13.4339],
-    marlowe: ["Kastanienallee 12", "10435", "Berlin", 52.5378, 13.4086],
-    ninebean: ["Lindenstraße 48", "14467", "Brandenburg", 52.3989, 13.0544],
-    riverbend: ["Holzmarktstraße 25", "10243", "Berlin", 52.5118, 13.4232],
-    lantern: ["Weserstraße 160", "12045", "Berlin", 52.483, 13.4369],
-    greyline: ["Linienstraße 140", "10115", "Berlin", 52.5296, 13.3925],
-    saltpine: ["Boxhagener Straße 76", "10245", "Berlin", 52.504, 13.4606],
-    brightwell: ["Potsdamer Straße 30", "14513", "Brandenburg", 52.4011, 13.2701],
-    fieldstone: ["Kurfürstendamm 52", "10707", "Berlin", 52.5, 13.3138],
-    linden: ["Brandenburger Straße 19", "14467", "Brandenburg", 52.4006, 13.0558],
-    hearth: ["Schönhauser Allee 98", "10439", "Berlin", 52.5485, 13.4126],
-    oakleaf: ["Hohe Kiefer 14", "14532", "Brandenburg", 52.4013, 13.2268],
+    copper: ["10997", "Berlin", 52.5011, 13.4339],
+    marlowe: ["10435", "Berlin", 52.5378, 13.4086],
+    ninebean: ["14467", "Brandenburg", 52.3989, 13.0544],
+    riverbend: ["10243", "Berlin", 52.5118, 13.4232],
+    lantern: ["12045", "Berlin", 52.483, 13.4369],
+    greyline: ["10115", "Berlin", 52.5296, 13.3925],
+    saltpine: ["10245", "Berlin", 52.504, 13.4606],
+    brightwell: ["14513", "Brandenburg", 52.4011, 13.2701],
+    fieldstone: ["10707", "Berlin", 52.5, 13.3138],
+    linden: ["14467", "Brandenburg", 52.4006, 13.0558],
+    hearth: ["10439", "Berlin", 52.5485, 13.4126],
+    oakleaf: ["14532", "Brandenburg", 52.4013, 13.2268],
   },
   files: {
     copperDrawing: {
@@ -1870,14 +1870,14 @@ export default defineSolution<Strings>({
     const organization: RecordSpec[] = ORGANIZATIONS.map((key) => {
       const facts = ORGANIZATION_FACTS[key];
       const [name, city, domain] = t.organizations[key];
-      const [street, postalCode, region, lat, lon] = t.addresses[key];
+      const [postalCode, region, lat, lon] = t.addresses[key];
       return {
         key,
         values: {
           name,
           venueType: facts.venueType,
           customerStatus: facts.status,
-          address: address({ street, postalCode, city, region, countryCode: t.countryCode, lat, lon }),
+          address: address({ postalCode, city, region, countryCode: t.countryCode, lat, lon }),
           website: `https://${domain}`,
         },
         owner: "maxBergmann",

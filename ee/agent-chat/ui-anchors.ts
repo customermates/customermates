@@ -91,7 +91,7 @@ export const FORM_PAGES: FormAnchorPage[] = [
     scope: "routine-modal",
     route: "/automations",
     label:
-      "dialog of a scheduled automation that Mate carries out (open it first: New automation, Start blank, then On a schedule under How it starts)",
+      "dialog of a scheduled automation that Mate carries out (open it first: New automation, Start blank, then On a schedule at the top of the first step)",
     opener: "automations-add",
     discard: "cancel",
   },
@@ -105,7 +105,7 @@ export const CONTROL_PAGES: ControlPage[] = [
       {
         control: "kind",
         description:
-          "Widget type cards (chart or activity timeline) on step 1 of the add-widget dialog; picking one continues to the widget settings and their Save button",
+          "Widget type cards (a number, a ranked table and the charts, a calendar as upcoming days or as a month, a map and the activity timeline) on step 1 of the add-widget dialog; picking one continues to the widget settings and their Save button",
         prerequisite: "dashboard-add-widget",
       },
     ],
@@ -171,7 +171,7 @@ export const CONTROL_PAGES: ControlPage[] = [
     controls: [
       {
         control: "create",
-        description: "Top bar button New workspace, which opens the dialog of that name (not in the demo)",
+        description: "New workspace row at the end of the list, which opens the dialog of that name (not in the demo)",
       },
       {
         control: "leave",
@@ -191,7 +191,7 @@ export const CONTROL_PAGES: ControlPage[] = [
       {
         control: "leave",
         description:
-          "Leave workspace button in the danger zone, which asks for confirmation; disabled with the reason for the only active admin (not in the demo)",
+          "Leave workspace button in the last panel, which asks for confirmation; disabled with the reason for the only active admin (not in the demo)",
       },
     ],
   },

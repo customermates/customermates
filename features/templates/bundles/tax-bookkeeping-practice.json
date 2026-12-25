@@ -2692,7 +2692,7 @@
         "job_status_field": "Cada expediente tiene un estado, incluido a la espera de documentación.",
         "deadline_due_field": "Cada plazo indica su fecha.",
         "deadline_verifier_field": "Cada plazo indica quién lo verificó.",
-        "deadline_control_page": "La base de conocimiento contiene una página sobre el control de plazos."
+        "deadline_control_page": "La base de conocimientos contiene una página sobre el control de plazos."
       },
       "page": {
         "metaTitle": "CRM contable: plantilla para despachos fiscales y contables",

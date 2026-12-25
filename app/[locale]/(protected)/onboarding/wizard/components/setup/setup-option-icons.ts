@@ -2,6 +2,7 @@ import {
   BriefcaseBusiness,
   Building2,
   Clock,
+  FileSpreadsheet,
   Gift,
   Handshake,
   Hammer,
@@ -49,6 +50,7 @@ const OPTION_ICONS: Record<string, LucideIcon> = {
   "teamSize.small": UsersRound,
   "teamSize.large": Building2,
   "existingData.sampleData": Sparkles,
+  "existingData.ownList": FileSpreadsheet,
   "existingData.empty": SquareDashed,
 };
 
