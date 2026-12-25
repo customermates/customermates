@@ -3666,6 +3666,13 @@
     "transportInterrupted": "The connection was interrupted. The change may already have been applied, so check the current state before trying again.",
     "unexpectedError": "An unexpected error occurred. Please try again."
   },
+  "ExampleRecords": {
+    "confirmMessage": "{count, plural, one {# example record goes to the trash. You can restore it there for 30 days.} other {# example records go to the trash. You can restore them there for 30 days.}} Your own records stay, and so do examples you have changed.",
+    "confirmTitle": "Remove the examples?",
+    "notice": "{count, plural, one {# example record from the setup is still here.} other {# example records from the setup are still here.}}",
+    "remove": "Remove the examples",
+    "removed": "{count, plural, one {# example removed} other {# examples removed}}"
+  },
   "FAQSection": {
     "contactCta": "Contact us →",
     "contactIntro": "Can't find what you need?",

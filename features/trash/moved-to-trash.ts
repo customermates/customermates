@@ -1,4 +1,6 @@
-export type MovedToTrash = { trashBatchId: string } | { trashOperationId: string; count: number };
+export type MovedToTrash = ({ trashBatchId: string } | { trashOperationId: string; count: number }) & {
+  message?: string;
+};
 
 export const isMovedToTrash = (value: unknown): value is MovedToTrash =>
   typeof value === "object" &&

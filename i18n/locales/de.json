@@ -3666,6 +3666,13 @@
     "transportInterrupted": "Die Verbindung wurde unterbrochen. Die Änderung wurde möglicherweise bereits übernommen. Prüfe den aktuellen Stand, bevor du es erneut versuchst.",
     "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es erneut."
   },
+  "ExampleRecords": {
+    "confirmMessage": "{count, plural, one {# Beispieldatensatz kommt in den Papierkorb. Dort kannst du ihn 30 Tage lang wiederherstellen.} other {# Beispieldatensätze kommen in den Papierkorb. Dort kannst du sie 30 Tage lang wiederherstellen.}} Deine eigenen Datensätze bleiben, und Beispiele, die du geändert hast, auch.",
+    "confirmTitle": "Beispiele entfernen?",
+    "notice": "{count, plural, one {# Beispieldatensatz aus der Einrichtung ist noch da.} other {# Beispieldatensätze aus der Einrichtung sind noch da.}}",
+    "remove": "Beispiele entfernen",
+    "removed": "{count, plural, one {# Beispiel entfernt} other {# Beispiele entfernt}}"
+  },
   "FAQSection": {
     "contactCta": "Kontakt aufnehmen →",
     "contactIntro": "Nichts Passendes gefunden?",

@@ -3666,6 +3666,13 @@
     "transportInterrupted": "A conexão foi interrompida. A alteração pode já ter sido aplicada, então confira o estado atual antes de tentar novamente.",
     "unexpectedError": "Ocorreu um erro inesperado. Tente novamente."
   },
+  "ExampleRecords": {
+    "confirmMessage": "{count, plural, one {# registro de exemplo vai para a lixeira. Você pode restaurá-lo lá durante 30 dias.} other {# registros de exemplo vão para a lixeira. Você pode restaurá-los lá durante 30 dias.}} Seus próprios registros ficam, e os exemplos que você alterou também.",
+    "confirmTitle": "Remover os exemplos?",
+    "notice": "{count, plural, one {Ainda há # registro de exemplo da configuração.} other {Ainda há # registros de exemplo da configuração.}}",
+    "remove": "Remover os exemplos",
+    "removed": "{count, plural, one {# exemplo removido} other {# exemplos removidos}}"
+  },
   "FAQSection": {
     "contactCta": "Fale conosco →",
     "contactIntro": "Não encontrou o que procura?",
