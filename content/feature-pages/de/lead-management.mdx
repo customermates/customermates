@@ -78,7 +78,7 @@ Für eine Beratung, eine Agentur oder ein gründergeführtes Unternehmen mit ein
 ## Wie Leads in Customermates kommen
 
 - **Von Hand.** In der Kontaktliste auf **Kontakt anlegen**, ein paar Felder ausfüllen, fertig.
-- **Aus einem Gespräch (ab Pro).** Schreibt eine unbekannte Adresse an Ihr verbundenes Postfach, öffnen Sie die **Konversationseinstellungen**, klicken bei der Person auf **Verknüpfen** und wählen **„…“ erstellen**. Jede weitere Nachricht dieser Adresse erscheint am neuen Kontakt. Mehr dazu beim [einheitlichen Posteingang](/features/unified-inbox).
+- **Aus einem Gespräch (ab Pro).** Schreibt eine unbekannte Adresse an Ihr verbundenes Postfach, öffnen Sie die **Einstellungen der Unterhaltung**, klicken bei der Person auf **Verknüpfen** und wählen **„…“ erstellen**. Jede weitere Nachricht dieser Adresse erscheint am neuen Kontakt. Mehr dazu beim [einheitlichen Posteingang](/features/unified-inbox).
 - **Aus einer Tabelle.** Speichern Sie Ihre Liste als .xlsx-Datei und nutzen Sie **Weitere Aktionen › Aus Datei hinzufügen**, erst die Organisationen, dann die Kontakte. Leads, die Ihnen ein externer Dienstleister für Leadgenerierung liefert, übernehmen Sie auf demselben Weg.
 - **Aus einem Formular auf Ihrer Website.** Ihr Formular-Tool oder ein separater [n8n-Workflow](/features/workflow-automation) ruft die REST-API auf und legt den Kontakt mit seiner Quelle an. Customermates hat auch eigene öffentliche Formulare mit Link oder Einbettungscode, die den Datensatz direkt anlegen.
 - **Über Ihren KI-Client.** Claude, ChatGPT oder ein anderer MCP-Client legt Kontakte aus einer E-Mail-Signatur oder einer Teilnehmerliste an, mit [[derived.mcp.tools.total]] verfügbaren Tools.
@@ -110,7 +110,7 @@ Geben Sie jeder Deal-Phase eine Gewichtung, zum Beispiel 10, 20, 40, 60 und 80 P
 
 Auf dem Dashboard zeigt ein Diagramm-Widget über Kontakte, gruppiert nach **Quelle**, wie viele Leads jeder Kanal gebracht hat. Dasselbe Diagramm über Deals, mit einem Feld Quelle am Deal und summiertem **Wert**, zeigt, welche Kanäle Umsatz bringen. Ein **Trichter**-Diagramm zeigt die aktuellen Datensätze je Phase mit der Umwandlung von Schritt zu Schritt; Konversion im Zeitverlauf erfasst Customermates nicht, dafür exportieren Sie die Liste nach Excel.
 
-Damit andere Systeme Leads mitverfolgen, sobald sich etwas ändert, senden Webhooks unter anderem `record.created` und `record.updated` für die Listen Kontakte und Deals, insgesamt gibt es [[derived.webhooks.events.total]] Ereignisse. Eine Slack-Nachricht zu einem neuen Lead läuft über n8n oder Ihren eigenen Endpunkt; eine native Slack-Integration gibt es nicht. Jede Änderung an einem Lead landet in seinem Verlauf, sichtbar für Rollen mit Lesezugriff auf das **Aktivitätsprotokoll**.
+Damit andere Systeme Leads mitverfolgen, sobald sich etwas ändert, senden Webhooks unter anderem `record.created` und `record.updated` für die Listen Kontakte und Deals, insgesamt gibt es [[derived.webhooks.events.total]] Ereignisse. Eine Slack-Nachricht zu einem neuen Lead läuft über n8n oder Ihren eigenen Endpunkt; eine native Slack-Integration gibt es nicht. Jede Änderung an einem Lead landet in seinem Verlauf, sichtbar für Rollen mit Lesezugriff auf das **Audit-Log**.
 
 ## Mate und Routinen für neue Leads (Customermates Cloud)
 
