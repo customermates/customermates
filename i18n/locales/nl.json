@@ -1299,7 +1299,7 @@
       "when": "Wanneer"
     },
     "canvas": {
-      "addHere": "Hier een stap toevoegen",
+      "addAfter": "Stap toevoegen na “{step}”",
       "addStep": "Stap toevoegen",
       "agentPlaceholder": "Schrijf wat de agent moet doen",
       "chooseEvents": "Kies de gebeurtenissen die de automatisering starten",

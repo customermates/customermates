@@ -1299,7 +1299,7 @@
       "when": "Quando"
     },
     "canvas": {
-      "addHere": "Aggiungi un passaggio qui",
+      "addAfter": "Aggiungi un passaggio dopo «{step}»",
       "addStep": "Aggiungi passaggio",
       "agentPlaceholder": "Scrivi cosa deve fare l’agente",
       "chooseEvents": "Scegli gli eventi che la avviano",

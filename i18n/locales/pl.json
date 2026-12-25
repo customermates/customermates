@@ -1299,7 +1299,7 @@
       "when": "Gdy"
     },
     "canvas": {
-      "addHere": "Dodaj tutaj krok",
+      "addAfter": "Dodaj krok po „{step}”",
       "addStep": "Dodaj krok",
       "agentPlaceholder": "Napisz, co ma zrobić agent",
       "chooseEvents": "Wybierz zdarzenia, które ją uruchamiają",

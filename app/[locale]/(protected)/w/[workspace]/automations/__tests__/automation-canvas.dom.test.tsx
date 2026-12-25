@@ -11,7 +11,7 @@ import { observer } from "mobx-react-lite";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next-intl", () => ({
-  useTranslations: () => (key: string) => key,
+  useTranslations: () => (key: string, values?: { step?: string }) => (values?.step ? `${key}(${values.step})` : key),
 }));
 vi.mock("@/i18n/navigation", () => ({ IntlLink: "a" }));
 vi.mock("@/hooks/use-media-query", () => ({
@@ -188,6 +188,79 @@ describe("the automation canvas", () => {
     });
     expect(palette()).toBeNull();
     expect(document.activeElement).toBe(add(1));
+  });
+
+  it("names each + after the step before it", () => {
+    const store = makeStore();
+    act(() => {
+      store.addEffect("notify", 0);
+      store.addEffect("agent", 1);
+    });
+    mount(store);
+
+    const sentence = (id: string) => step(id)?.lastElementChild?.textContent;
+    expect(sentence("trigger")).toBeTruthy();
+    expect(add(1)?.getAttribute("aria-label")).toBe(`Automations.canvas.addAfter(${sentence("trigger")})`);
+    expect(add(2)?.getAttribute("aria-label")).toBe(`Automations.canvas.addAfter(${sentence("effect-0")})`);
+  });
+
+  it("walks the list of steps with the arrow keys from its search and adds one with Enter", () => {
+    Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { configurable: true, value: vi.fn() });
+    const store = makeStore({ webhooks: null });
+    act(() => store.addEffect("notify", 0));
+    mount(store);
+    act(() => add(1)?.click());
+
+    const search = palette()?.querySelector("input");
+    const press = (key: string) =>
+      act(() => {
+        search?.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+      });
+    const reached = () =>
+      document
+        .getElementById(search?.getAttribute("aria-activedescendant") ?? "")
+        ?.getAttribute("data-automation-palette-item");
+
+    press("Enter");
+    expect(palette()).not.toBeNull();
+    expect(reached()).toBeUndefined();
+    press("ArrowDown");
+    expect(reached()).toBe("condition");
+    press("End");
+    expect(reached()).toBe("agent");
+    press("ArrowUp");
+    expect(reached()).toBe("notify");
+    expect(palette()?.querySelectorAll('[aria-selected="true"]')).toHaveLength(1);
+    press("Enter");
+
+    expect(palette()).toBeNull();
+    expect(store.form.effects.map((effect) => effect.kind)).toEqual(["notify", "notify"]);
+    Reflect.deleteProperty(HTMLElement.prototype, "scrollIntoView");
+  });
+
+  it("gives the keyboard back to the step when its panel closes", () => {
+    const store = makeStore();
+    act(() => store.addEffect("notify", 0));
+    const Editor = observer(function Editor() {
+      const view = ruleCanvasView(store, useTranslations());
+      if (!view) return null;
+      return (
+        <>
+          <AutomationCanvas actions={view.actions} steps={view.steps} />
+
+          <AutomationRulePanel replayMatched steps={view.steps} store={store} />
+        </>
+      );
+    });
+    act(() => root.render(<Editor />));
+    act(() => step("trigger")?.click());
+
+    const close = container.querySelector<HTMLButtonElement>('[aria-label="Automations.canvas.closeStep"]');
+    act(() => close?.focus());
+    act(() => close?.click());
+
+    expect(store.expanded).toBeNull();
+    expect(document.activeElement).toBe(step("trigger"));
   });
 
   it("keeps a condition with the conditions when it is added between two actions", () => {
