@@ -541,6 +541,7 @@ test("refuses to save a postal code that does not fit the country", async ({ pag
   await chooseOption(page, address, "Country", "Germany");
   await addressPart(address, "Postal code").fill("682591");
   await addressPart(address, "City").fill("Mannheim");
+  await expect(address.locator('[data-address-issue="postalCodeInvalid"]')).toBeVisible();
   await applyAddress(page);
   await drawer.getByRole("button", { name: "Save", exact: true }).click();
   await expect(

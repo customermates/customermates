@@ -56,6 +56,9 @@ async function dragBy(page: Page, handle: Locator, dx: number, dy: number) {
   await page.mouse.down();
   await page.mouse.move(x + Math.sign(dx) * 6, y + Math.sign(dy) * 6, { steps: 3 });
   await page.mouse.move(x + dx, y + dy, { steps: 12 });
+  await page.evaluate(
+    () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
+  );
   await page.mouse.up();
 }
 

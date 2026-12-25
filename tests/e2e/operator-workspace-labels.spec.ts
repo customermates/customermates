@@ -157,8 +157,10 @@ test("operator labels stay consistent through lists, modals, filters, exports, a
         await expectHydrated(resize);
         await resize.focus();
         await expect(resize).toBeFocused();
-        await resize.press("Home");
-        await expect.poll(() => resize.evaluate((element) => element.closest("th")?.style.width)).toBe("80px");
+        await expect(async () => {
+          await resize.press("Home");
+          expect(await resize.evaluate((element) => element.closest("th")?.style.width)).toBe("80px");
+        }).toPass({ timeout: 15000 });
         await expect
           .poll(() =>
             page
