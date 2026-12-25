@@ -9,12 +9,13 @@ import { isPageImagePath } from "../page-image-paths";
 import { requestAddress } from "@/core/network/request-address";
 import { TokenBucketRateLimiter } from "@/core/network/token-bucket-rate-limiter";
 import { OG_IMAGE_PATH, ogImagePath, ogImageText } from "@/core/seo/og-image-url";
+import { MINUTE_MS } from "@/core/utils/date";
 
 const OG_IMAGE_CACHE_CONTROL = "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=604800";
 const ORDINARY_IMAGE_CACHE_CONTROL = "public, max-age=3600, s-maxage=86400";
 const OG_RENDERS_PER_VISITOR_PER_MINUTE = 60;
 
-const renderLimiter = new TokenBucketRateLimiter(OG_RENDERS_PER_VISITOR_PER_MINUTE, 60_000);
+const renderLimiter = new TokenBucketRateLimiter(OG_RENDERS_PER_VISITOR_PER_MINUTE, MINUTE_MS);
 
 const logoDataUrlPromise = readFile(join(process.cwd(), "public/images/light/customermates-square.svg"), "utf8").then(
   (svg) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`,

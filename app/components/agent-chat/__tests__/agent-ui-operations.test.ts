@@ -19,7 +19,7 @@ const RECORD_TYPES = [
 ];
 beforeEach(() => vi.mocked(getRecordAction).mockResolvedValue({ ok: true, data: {} } as never));
 
-import { AgentUiControlStore, findAgentTargetElement } from "../ui-control.store";
+import { AgentUiControlStore, findAgentTargetElement } from "../agent-ui-control.store";
 
 function controlStore({
   appMode = "cloud",

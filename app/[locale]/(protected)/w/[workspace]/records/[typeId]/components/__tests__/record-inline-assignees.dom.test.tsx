@@ -13,7 +13,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({}) }
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions", () => ({
   getActiveUsersAction: vi.fn(),
 }));
-vi.mock("../../../actions", () => ({ getRecordChoicesAction: vi.fn() }));
+vi.mock("../../../actions", () => ({ checkAddressAction: vi.fn() }));
 vi.mock("@/components/modal/responsive-overlay", () => ({
   ResponsiveOverlay: ({ children, onOpenChange }: { children: ReactNode; onOpenChange: (open: boolean) => void }) =>
     createElement(
@@ -123,7 +123,7 @@ import type { BaseFormStore } from "@/core/base/base-form.store";
 
 import { RecordInlineAssignees, canEditAssignees, canEditInline } from "../record-inline-field";
 import { createCrmPreset, presetId } from "@/features/records/crm-preset";
-import { RecordCardContent } from "../record-chip-row";
+import { RecordCardContent } from "../record-card-content";
 
 let root: Root | undefined;
 let host: HTMLDivElement | undefined;

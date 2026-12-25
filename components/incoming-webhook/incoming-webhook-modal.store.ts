@@ -10,7 +10,6 @@ import { action, computed, makeObservable, observable, runInAction } from "mobx"
 
 import { Resource } from "@/generated/prisma";
 
-import { manageIncomingWebhookAction } from "./incoming-webhook-actions";
 import {
   type IncomingWebhookForm,
   EMPTY_MAPPING_ROW,
@@ -107,7 +106,10 @@ export class IncomingWebhookModalStore extends BaseModalStore<IncomingWebhookFor
     const { typeId } = this.form;
     const request = ++this.fieldsRequest;
     if (!typeId) return;
-    const result = await manageIncomingWebhookAction({ action: "fields", typeId });
+    const result = await this.rootStore.incomingWebhookActions.manageIncomingWebhookAction({
+      action: "fields",
+      typeId,
+    });
     if (request !== this.fieldsRequest) return;
     if (result.ok) runInAction(() => (this.fields = result.data.fields ?? []));
     else toastZodErrorTree(result.error);
@@ -120,7 +122,7 @@ export class IncomingWebhookModalStore extends BaseModalStore<IncomingWebhookFor
   private save = async (): Promise<IncomingWebhookDto | null> => {
     const { request } = this;
     if (!request) return null;
-    const result = await manageIncomingWebhookAction(request);
+    const result = await this.rootStore.incomingWebhookActions.manageIncomingWebhookAction(request);
     if (!result.ok) {
       this.setError(result.error as never);
       return null;
@@ -160,7 +162,7 @@ export class IncomingWebhookModalStore extends BaseModalStore<IncomingWebhookFor
       const webhook = await this.save();
       const sample = parseSample(this.form.sample);
       if (!webhook || !sample.ok || !sample.value) return;
-      const result = await manageIncomingWebhookAction({
+      const result = await this.rootStore.incomingWebhookActions.manageIncomingWebhookAction({
         action: "test",
         id: webhook.id,
         payload: sample.value as never,
@@ -172,7 +174,11 @@ export class IncomingWebhookModalStore extends BaseModalStore<IncomingWebhookFor
   rotate = () =>
     this.run(async () => {
       if (!this.form.id) return;
-      const result = await manageIncomingWebhookAction({ action: "update", id: this.form.id, rotateUrl: true });
+      const result = await this.rootStore.incomingWebhookActions.manageIncomingWebhookAction({
+        action: "update",
+        id: this.form.id,
+        rotateUrl: true,
+      });
       if (!result.ok) {
         toastZodErrorTree(result.error);
         return;
@@ -186,7 +192,7 @@ export class IncomingWebhookModalStore extends BaseModalStore<IncomingWebhookFor
     });
 
   deleteById = async (id: string): Promise<boolean> => {
-    const result = await manageIncomingWebhookAction({ action: "delete", id });
+    const result = await this.rootStore.incomingWebhookActions.manageIncomingWebhookAction({ action: "delete", id });
     if (!result.ok) {
       toastZodErrorTree(result.error);
       return false;

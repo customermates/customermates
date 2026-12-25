@@ -6,15 +6,21 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
   accountState: "unauthenticated" as "unauthenticated" | "unregistered" | "allowed",
-  appMode: "cloud" as "cloud" | "demo",
+  appMode: "cloud" as "cloud" | "demo" | "self-hosted",
   cookies: [] as string[],
   user: null as null | { companyId: string; role: PermissionRole },
   messages: { SignInForm: { signInTitle: "Sign in" }, Common: { actions: { save: "Save" } } },
-  loaders: null as null | { pendingMemberCount: () => Promise<number>; setupProgress: () => Promise<unknown> },
+  loaders: null as null | {
+    pendingMemberCount: () => Promise<number>;
+    setupProgress: () => Promise<unknown>;
+    planCard: (subscription: unknown, trialDaysLeft: number | null) => Promise<unknown>;
+  },
   countPendingMembers: vi.fn(),
   connectedApps: vi.fn(),
   connectedAccounts: vi.fn(),
   contactsStep: vi.fn(),
+  planUsage: vi.fn(),
+  planFit: vi.fn(),
   captureException: vi.fn(),
 }));
 
@@ -31,6 +37,8 @@ vi.mock("@/core/di", () => ({
   getGetConnectedAppsInteractor: () => ({ invoke: state.connectedApps }),
   getGetMyConnectedAccountsInteractor: () => ({ invoke: state.connectedAccounts }),
   getGetContactsStepInteractor: () => ({ invoke: state.contactsStep }),
+  getGetPlanUsageInteractor: () => ({ invoke: state.planUsage }),
+  getGetPlanFitInteractor: () => ({ invoke: state.planFit }),
   getGetSubscriptionInteractor: vi.fn(),
   getGetUnreadThreadCountInteractor: vi.fn(),
   getCountChannelsNeedingActionInteractor: vi.fn(),
@@ -60,9 +68,10 @@ vi.mock("@/env", () => ({
 }));
 vi.mock("@/app/stores/root-store.provider", () => ({ RootStoreProvider: () => null }));
 vi.mock("../navigation-switch", () => ({ NavigationSwitch: () => null }));
-vi.mock("../sidebar-user", () => ({ toSidebarUser: () => null }));
 
 import { AppShell } from "../app-shell";
+import { FREE_PLAN_USAGE_LIMITS } from "@/core/commercial/plan-catalog";
+import { EMPTY_PLAN_FIT_USAGE } from "@/core/commercial/plan-fit";
 import { ForbiddenError } from "@/core/errors/app-errors";
 
 async function renderShell() {
@@ -215,5 +224,93 @@ describe("AppShell setup checklist", () => {
 
     await expect(state.loaders?.setupProgress()).resolves.toBeNull();
     expect(state.captureException).toHaveBeenCalledWith(failure, { tags: { kind: "setup-progress" } });
+  });
+});
+
+describe("AppShell plan card", () => {
+  const TRIAL = { status: "trial", hasActiveSubscription: false, checkout: "none", onFreePlan: false };
+  const FREE = { ...TRIAL, onFreePlan: true };
+  const PAID = { ...TRIAL, status: "active", hasActiveSubscription: true };
+  const USAGE = {
+    plan: "free",
+    limits: FREE_PLAN_USAGE_LIMITS,
+    usage: { members: 1, pausedMembers: 0, records: 120, storageBytes: 0, apiRequestsToday: 35 },
+  };
+  const FIT = { ...EMPTY_PLAN_FIT_USAGE, members: 2, webhooks: 1 };
+  const MEMBER = { companyId: "company-1", role: { isSystemRole: false, permissions: [] } };
+
+  async function planCard(subscription: unknown, trialDaysLeft: number | null) {
+    await renderShell();
+    return state.loaders?.planCard(subscription, trialDaysLeft);
+  }
+
+  beforeEach(() => {
+    state.accountState = "allowed";
+    state.appMode = "cloud";
+    state.cookies = [];
+    state.user = { companyId: "company-1", role: { isSystemRole: true, permissions: [] } };
+    state.captureException.mockReset();
+    state.planUsage.mockReset().mockResolvedValue({ ok: true, data: USAGE });
+    state.planFit.mockReset().mockResolvedValue({ ok: true, data: FIT });
+  });
+
+  it("brings along what a workspace on Free has used", async () => {
+    await expect(planCard(FREE, 0)).resolves.toEqual({ kind: "free", usage: USAGE });
+    expect(state.planFit).not.toHaveBeenCalled();
+  });
+
+  it("brings along what would stop in the last days of a trial", async () => {
+    await expect(planCard(TRIAL, 3)).resolves.toEqual({ kind: "trial", daysLeft: 3, fit: FIT });
+    expect(state.planUsage).not.toHaveBeenCalled();
+  });
+
+  it.each<[string, unknown, number, Partial<typeof state>]>([
+    ["a paid plan", PAID, 0, {}],
+    ["a trial with more than four days left", TRIAL, 5, {}],
+    ["the demo", FREE, 0, { appMode: "demo" }],
+    ["a workspace on a server of its own", FREE, 0, { appMode: "self-hosted" }],
+    ["a member who may not open Billing", FREE, 0, { user: MEMBER }],
+    ["a closed Free card", FREE, 0, { cookies: ["free_card_dismissed_company-1"] }],
+    ["a closed trial card", TRIAL, 3, { cookies: ["trial_card_dismissed_company-1"] }],
+  ])("asks for nothing for %s", async (_, subscription, trialDaysLeft, situation) => {
+    Object.assign(state, situation);
+
+    await expect(planCard(subscription, trialDaysLeft)).resolves.toBeNull();
+    expect(state.planUsage).not.toHaveBeenCalled();
+    expect(state.planFit).not.toHaveBeenCalled();
+  });
+
+  it("keeps the card of a workspace when the one of another workspace was closed", async () => {
+    state.cookies = ["free_card_dismissed_company-2"];
+
+    await expect(planCard(FREE, 0)).resolves.toEqual({ kind: "free", usage: USAGE });
+  });
+
+  it("comes back on the last day of the trial until it is closed again", async () => {
+    state.cookies = ["trial_card_dismissed_company-1"];
+    await expect(planCard(TRIAL, 1)).resolves.toEqual({ kind: "trial", daysLeft: 1, fit: FIT });
+
+    state.cookies = ["trial_card_dismissed_company-1", "trial_card_dismissed_company-1_last_day"];
+    await expect(planCard(TRIAL, 1)).resolves.toBeNull();
+  });
+
+  it("stays closed on the last day of the trial when nothing would stop", async () => {
+    state.cookies = ["trial_card_dismissed_company-1"];
+    state.planFit.mockResolvedValue({ ok: true, data: EMPTY_PLAN_FIT_USAGE });
+
+    await expect(planCard(TRIAL, 1)).resolves.toBeNull();
+  });
+
+  it("opens the page with a card without figures when these cannot be read, and reports that", async () => {
+    const failure = new Error("database unavailable");
+    state.planUsage.mockRejectedValue(failure);
+    state.planFit.mockRejectedValue(failure);
+
+    await expect(planCard(FREE, 0)).resolves.toEqual({ kind: "free", usage: null });
+    await expect(planCard(TRIAL, 3)).resolves.toEqual({ kind: "trial", daysLeft: 3, fit: null });
+    expect(state.captureException.mock.calls).toEqual([
+      [failure, { tags: { kind: "plan-card" } }],
+      [failure, { tags: { kind: "plan-card" } }],
+    ]);
   });
 });

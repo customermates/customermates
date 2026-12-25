@@ -7,6 +7,7 @@ import Feedback from "@/components/emails/feedback";
 import { DEFAULT_EMAIL_LAYOUT_COPY } from "@/components/emails/base/email-layout-copy";
 import { env } from "@/env";
 import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
+import { memberName } from "@/core/utils/member-name";
 
 type FeedbackSender = Pick<TenantUser, "email" | "firstName" | "lastName">;
 
@@ -20,7 +21,7 @@ export class FeedbackCreator {
   constructor(private readonly emailService: EmailService) {}
 
   async create(data: FeedbackCreatorData): Promise<void> {
-    const userName = `${data.user.firstName} ${data.user.lastName}`;
+    const userName = memberName(data.user);
 
     const sent = await this.emailService.send({
       to: env.RESEND_OPERATOR_EMAIL,

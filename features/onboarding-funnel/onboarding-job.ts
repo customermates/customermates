@@ -3,7 +3,6 @@ import { z } from "zod";
 export const ONBOARDING_JOBS = ["workspace", "followup", "agent"] as const;
 export type OnboardingJob = (typeof ONBOARDING_JOBS)[number];
 
-export const DEFAULT_ONBOARDING_JOB: OnboardingJob = "workspace";
 export const PRESELECTED_ONBOARDING_JOB: OnboardingJob = "agent";
 export const ONBOARDING_ORIGIN_QUERY_PARAM = "from";
 export const ONBOARDING_ORIGIN_VALUE = "onboarding";

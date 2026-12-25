@@ -21,6 +21,7 @@ import { env } from "@/env";
 import { currentSectionRanker } from "@/core/retrieval/retrieval-context";
 import { fuseFullTextAndSemantic, keepsResults, rerankSections } from "@/core/retrieval/retrieval-pipeline";
 import { RetrievalStopwatch } from "@/core/retrieval/retrieval-stopwatch";
+import { MINUTE_MS } from "@/core/utils/date";
 
 import { externalizeWikiPageLinks } from "./wiki-markdown-links";
 import type { WorkspaceSlugResolver } from "@/features/workspace/workspace-slug-resolver";
@@ -31,7 +32,7 @@ import { WikiPageSearchResultSchema, WikiPageSearchSchema } from "./wiki.schema"
 
 const WIKI_RERANK_CANDIDATES = 10;
 const WIKI_SEMANTIC_CANDIDATES = 30;
-const WIKI_SEARCH_ORDER_TTL_MS = 5 * 60 * 1000;
+const WIKI_SEARCH_ORDER_TTL_MS = 5 * MINUTE_MS;
 export const sharedWikiSearchOrders = new WikiSearchOrders();
 
 type WikiSemanticRetrieval = {

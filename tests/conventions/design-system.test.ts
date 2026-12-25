@@ -316,8 +316,6 @@ const PALETTE_COLOR =
 const LITERAL_COLOR =
   /(?<=^|[[(:,\s=])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])|\b(?:rgba?|hsla?|oklch)\(/;
 
-const COLOR_OWNERS = new Set<string>();
-
 const COLOR_EXEMPTIONS: Allowlist = {
   "features/messaging/email-frame.tsx": "styles the sandboxed email document, which cannot read app tokens",
   "ee/messaging/email-settings.ts": "outgoing email HTML, rendered by mail clients without app tokens",
@@ -353,10 +351,9 @@ const isStyledByAppTokens = (node: ts.Node) => !isBrowserThemeColor(node);
 
 describe("rule 58: colors only through design tokens", () => {
   it("uses no Tailwind palette colors or literal color values outside the token owners", () => {
-    const sources = sourcesExcept(COLOR_OWNERS);
     const findings = [
-      ...stringLiteralFindings(sources, PALETTE_COLOR, isStyledByAppTokens),
-      ...stringLiteralFindings(sources, LITERAL_COLOR, isStyledByAppTokens),
+      ...stringLiteralFindings(PRODUCT_SOURCES, PALETTE_COLOR, isStyledByAppTokens),
+      ...stringLiteralFindings(PRODUCT_SOURCES, LITERAL_COLOR, isStyledByAppTokens),
     ];
 
     enforce(findings, COLOR_EXEMPTIONS);
@@ -448,6 +445,7 @@ const TITLE_PROP_COMPONENTS = new Set([
   "SettingsPanel",
   "Step",
   "TimelineRow",
+  "UnavailableCard",
   "UpsellCardHeader",
 ]);
 const TITLE_EXEMPT_TAGS = new Set(["iframe", "title", "svg"]);

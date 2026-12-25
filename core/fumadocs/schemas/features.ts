@@ -29,7 +29,6 @@ const heroSchema = z.object({
   title: z.string(),
   titleAccent: z.string().optional(),
 });
-export type Hero = z.infer<typeof heroSchema>;
 
 const whySchema = z.object({
   description: z.string(),

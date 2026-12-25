@@ -35,7 +35,7 @@ export class QueryParamsPrecheckInteractor {
     fields: StrictFields,
     data: { filters?: Filter[]; sortDescriptor?: SortDescriptor },
     ctx: z.RefinementCtx,
-  ) {
+  ): Promise<void> {
     const { filterableFields, sortableFields } = fields;
 
     if (data.filters) {

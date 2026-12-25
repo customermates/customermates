@@ -3,7 +3,9 @@ import { createWriteStream } from "node:fs";
 import { createConnection } from "node:net";
 import { resolve } from "node:path";
 
-const READY_TIMEOUT_MS = 180_000;
+import { MINUTE_MS } from "@/core/utils/date";
+
+const READY_TIMEOUT_MS = 3 * MINUTE_MS;
 
 export const SERVER_LOG = ".next/agent-e2e-server.log";
 

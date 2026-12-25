@@ -15,6 +15,7 @@ import { renderEmailMarkdown } from "@/ee/messaging/outbound/render-signature";
 
 import { addCalendarDays, calendarWeekdayIndex } from "@/features/record-calendar/calendar-date";
 import { zonedDate, zonedInstant } from "@/features/record-calendar/zoned-time";
+import { MINUTE_MS } from "@/core/utils/date";
 
 import { workspaceFixtureId } from "../helpers";
 import { SYNTHETIC_SEED_TIMELINE } from "../timeline";
@@ -30,8 +31,6 @@ type DemoAttendee = {
   pictureUrl: string;
   profileUrl?: string;
 };
-
-const MINUTE = 60_000;
 
 /** Minutes between the messages of a conversation: recent ones span a day or two, older ones about a week. */
 export function messageGapMinutes(fixture: Pick<ThreadFixture, "latestMinutesAgo">): number {
@@ -54,7 +53,7 @@ export function officeClock(now: Date, timeZone: string): Date {
 /** `minutes` of office time (weekdays, 08:00 to 18:00 local) before `at`, so a conversation never steps into a night or weekend. */
 export function officeMinutesBefore(at: Date, minutes: number, timeZone: string): Date {
   let cursor = at.getTime();
-  let left = minutes * MINUTE;
+  let left = minutes * MINUTE_MS;
   for (;;) {
     const day = zonedDate(new Date(cursor), timeZone);
     const weekday = calendarWeekdayIndex(day);
@@ -254,9 +253,9 @@ export async function seedWorkspaceMessaging(
     orderBy: { id: "asc" },
     select: { lastSyncedAt: true },
   });
-  const anchorWindow = 5 * MINUTE;
+  const anchorWindow = 5 * MINUTE_MS;
   const anchor = persistedAnchor?.lastSyncedAt
-    ? new Date(persistedAnchor.lastSyncedAt.getTime() + 5 * MINUTE)
+    ? new Date(persistedAnchor.lastSyncedAt.getTime() + 5 * MINUTE_MS)
     : new Date(Math.floor(Date.now() / anchorWindow) * anchorWindow);
   // Conversations, meetings and activities follow the office clock, not the hour the seed happened to run at.
   const clock = officeClock(anchor, fixtures.timeZone);
@@ -299,7 +298,7 @@ export async function seedWorkspaceMessaging(
       sentFolderIds: email ? [EMAIL_FOLDER_IDS[provider].sent] : [],
       folders: inputJson(email ? folderCounts(provider) : []),
       selectedFolderIds: email ? [EMAIL_FOLDER_IDS[provider].inbox, EMAIL_FOLDER_IDS[provider].sent] : [],
-      foldersSyncedAt: email ? new Date(anchor.getTime() - 5 * MINUTE) : null,
+      foldersSyncedAt: email ? new Date(anchor.getTime() - 5 * MINUTE_MS) : null,
       ...(email
         ? { signature: workspaceSignature(fixtures), signatureFields: inputJson(workspaceEmailSettings()) }
         : {}),
@@ -307,7 +306,7 @@ export async function seedWorkspaceMessaging(
       shared: false,
       syncing: false,
       ownerAvatarUrl: fixtures.self.avatarPath,
-      lastSyncedAt: new Date(anchor.getTime() - 5 * MINUTE),
+      lastSyncedAt: new Date(anchor.getTime() - 5 * MINUTE_MS),
     };
     const unipileAccountId = messagingUnipileAccountId(tag, provider);
     const account = await prisma.connectedAccount.upsert({
@@ -359,7 +358,7 @@ export async function seedWorkspaceMessaging(
         isOrganizer: false,
       }));
       if (attendees.some(({ email }) => !email)) throw new Error("Missing demo calendar attendee email");
-      const startsAt = new Date(clock.getTime() - event.startsMinutesAgo * MINUTE);
+      const startsAt = new Date(clock.getTime() - event.startsMinutesAgo * MINUTE_MS);
       const unipileEventId = `demo-fixture-calendar-event-${index + 1}`;
       const eventData = {
         companyId,
@@ -370,7 +369,7 @@ export async function seedWorkspaceMessaging(
         location: null,
         conferenceUrl: null,
         startsAt,
-        endsAt: new Date(startsAt.getTime() + event.durationMinutes * MINUTE),
+        endsAt: new Date(startsAt.getTime() + event.durationMinutes * MINUTE_MS),
         allDay: false,
         timezone: fixtures.calendar.timezone,
         recurrenceRule: null,
@@ -401,7 +400,7 @@ export async function seedWorkspaceMessaging(
         profileUrl: entry.profileUrl,
         pictureUrl: entry.avatarPath ?? null,
       }),
-      occurredAt: new Date(clock.getTime() - activity.occurredMinutesAgo * MINUTE),
+      occurredAt: new Date(clock.getTime() - activity.occurredMinutesAgo * MINUTE_MS),
     };
     await prisma.accountActivity.upsert({
       where: {
@@ -434,7 +433,7 @@ export async function seedWorkspaceMessaging(
     const self = selfAttendee(provider);
     const attendees = [self, ...fixture.participants.map((key) => personAttendee(key, provider))];
     const latestAt = officeMinutesBefore(
-      new Date(clock.getTime() - fixture.latestMinutesAgo * MINUTE),
+      new Date(clock.getTime() - fixture.latestMinutesAgo * MINUTE_MS),
       0,
       fixtures.timeZone,
     );

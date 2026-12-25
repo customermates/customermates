@@ -31,6 +31,11 @@ describe("zoned time", () => {
     expect(zonedOffsetMinutes(new Date("2026-10-16T12:00:00Z"), "Asia/Kolkata")).toBe(330);
   });
 
+  it("has no offset in UTC, whatever the year", () => {
+    expect(zonedOffsetMinutes(new Date("2026-10-16T12:00:00Z"), "UTC")).toBe(0);
+    expect(zonedOffsetMinutes(new Date("0050-10-16T12:00:00Z"), "UTC")).toBe(0);
+  });
+
   it("finds the instant of a local wall time, shifting a skipped hour forward", () => {
     expect(zonedInstant("2026-10-16", noon, "Europe/Berlin").toISOString()).toBe("2026-10-16T10:00:00.000Z");
     expect(zonedInstant("2026-12-16", noon, "Europe/Berlin").toISOString()).toBe("2026-12-16T11:00:00.000Z");
@@ -48,6 +53,18 @@ describe("zoned time", () => {
     expect(zonedDayEndText("2026-10-25", "Europe/Berlin")).toBe("2026-10-25T23:59:59.999999+01:00");
     expect(zonedDayEndText("2026-10-16", "UTC")).toBe("2026-10-16T23:59:59.999999+00:00");
     expect(zonedDayStartText("2026-10-16", "Asia/Kolkata")).toBe("2026-10-16T00:00:00.000+05:30");
+  });
+
+  it("takes a year before 100 as it is written, so that a day and its window agree", () => {
+    expect(zonedOffsetMinutes(new Date("0026-03-15T12:00:00Z"), "Etc/GMT-2")).toBe(120);
+    expect(zonedInstant("0026-03-15", noon, "Etc/GMT-2").toISOString()).toBe("0026-03-15T10:00:00.000Z");
+    expect(zonedDayStart("0026-03-15", "UTC").toISOString()).toBe("0026-03-15T00:00:00.000Z");
+    expect(zonedDate(zonedDayStart("0026-03-15", "Europe/Berlin"), "Europe/Berlin")).toBe("0026-03-15");
+    expect(zonedDayStartText("0001-01-01", "Etc/GMT-2")).toBe("0001-01-01T00:00:00.000+02:00");
+    expect(zonedDayEndText("0026-12-31", "Etc/GMT-2")).toBe("0026-12-31T23:59:59.999999+02:00");
+    expect(moveInstantToDate("0026-03-15T08:00:00.000Z", "0026-03-20", "Etc/GMT-2")).toBe(
+      "0026-03-20T10:00:00.000+02:00",
+    );
   });
 
   it("moves a date-time to another day keeping its local time across DST", () => {

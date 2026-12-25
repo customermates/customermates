@@ -41,7 +41,7 @@ const { createCrmPreset, presetId } = await import("@/features/records/crm-prese
 const { createTestRecordOperationService, createTestRecordRepo, preloadTestRecordRepo } = await import(
   "@/tests/helpers/record-repository"
 );
-const { RecordConfigurationService } = await import("@/features/records/configuration.service");
+const { RecordConfigurationService } = await import("@/features/records/record-configuration.service");
 const { CancelRecordOperationInteractor } = await import("@/features/records/cancel-record-operation.interactor");
 const { WebhookPauseNotifier } = await import("@/features/webhook/webhook-pause-notifier");
 const { RecordFileQuotaService } = await import("../record-file-quota.service");

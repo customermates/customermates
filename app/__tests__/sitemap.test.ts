@@ -9,13 +9,13 @@ vi.mock("@/env", async (importOriginal) => {
   return { env: Object.assign(mockEnv, { ...actual.env, BASE_URL: "https://crm.example.com", APP_MODE: "cloud" }) };
 });
 
-vi.mock("@/core/fumadocs/route-source-map", () => {
+vi.mock("../public-route-sources", () => {
   const source = {
     getPage: () => ({ data: {} }),
     getPages: (locale: string) => [{ url: `/${locale}/blog/first-post`, data: {} }],
   };
 
-  return { ROUTE_SOURCE_MAP: new Proxy({}, { get: () => ({ path: [], source }) }) };
+  return { PUBLIC_ROUTE_SOURCES: new Proxy({}, { get: () => ({ path: [], source }) }) };
 });
 
 import * as route from "../sitemap";

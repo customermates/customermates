@@ -5,9 +5,10 @@ import { createHmac, randomBytes, randomUUID } from "node:crypto";
 import { PrismaPg } from "@prisma/adapter-pg";
 
 import { PrismaClient } from "@/generated/prisma";
+import { DAY_MS } from "@/core/utils/date";
 
 const COOKIE_NAME = "app.session_token";
-const SESSION_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000;
+const SESSION_LIFETIME_MS = 7 * DAY_MS;
 const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
 
 function resolveEmail(argv: readonly string[]): string {

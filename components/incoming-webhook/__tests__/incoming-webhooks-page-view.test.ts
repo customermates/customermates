@@ -11,10 +11,7 @@ import { ViewMode } from "@/core/base/base-query-builder";
 const harness = vi.hoisted(() => ({
   contentProps: vi.fn(),
   root: undefined as unknown,
-  actions: {
-    manageIncomingWebhookAction: vi.fn(),
-    getIncomingWebhooksAction: vi.fn(),
-  },
+  actions: { manageIncomingWebhookAction: vi.fn() },
 }));
 
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
@@ -34,7 +31,6 @@ vi.mock("@/components/data-view/data-view-content", () => ({
 vi.mock("../use-incoming-webhook-columns", () => ({ useIncomingWebhookColumns: () => [] }));
 vi.mock("../incoming-webhook-modal", () => ({ IncomingWebhookModal: () => null }));
 vi.mock("../incoming-webhook-deliveries", () => ({ IncomingWebhookDeliveries: () => null }));
-vi.mock("../incoming-webhook-actions", () => harness.actions);
 
 import { DeleteConfirmationModalStore } from "@/components/modal/delete-confirmation-modal.store";
 import { IncomingWebhookModalStore } from "../incoming-webhook-modal.store";
@@ -76,6 +72,7 @@ function render(item: IncomingWebhookDto, options: { canDelete?: boolean; lists?
     localeStore: { getTranslation: (key: string) => key },
     trashStore: { announceMovedToTrash: vi.fn() },
     userStore: { user: { id: "u", role: { isSystemRole: false } }, can: () => options.canDelete ?? true },
+    incomingWebhookActions: harness.actions,
     incomingWebhooksStore: {
       canBoard: false,
       dataRequest: { status: "ready" },

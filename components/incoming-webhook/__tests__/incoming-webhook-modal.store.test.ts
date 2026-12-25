@@ -3,16 +3,11 @@ import type { IncomingWebhookDto } from "@/features/incoming-webhook/incoming-we
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const actions = vi.hoisted(() => ({
-  manageIncomingWebhookAction: vi.fn(),
-  getIncomingWebhooksAction: vi.fn(),
-}));
-
-vi.mock("../incoming-webhook-actions", () => actions);
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 import { IncomingWebhookModalStore } from "../incoming-webhook-modal.store";
 
+const actions = { manageIncomingWebhookAction: vi.fn() };
 const LEADS = "10000000-0000-4000-8000-000000000001";
 const DEALS = "10000000-0000-4000-8000-000000000002";
 const EMAIL_FIELD = "20000000-0000-4000-8000-000000000001";
@@ -50,6 +45,7 @@ function makeStore() {
     registerModalStore: vi.fn(),
     localeStore: { getTranslation: (key: string) => key },
     userStore: { user: { id: "u", role: { isSystemRole: true } }, can: () => true },
+    incomingWebhookActions: actions,
     incomingWebhooksStore: list,
   } as unknown as RootStore;
   const store = new IncomingWebhookModalStore(rootStore);

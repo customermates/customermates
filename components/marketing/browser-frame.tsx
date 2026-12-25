@@ -80,7 +80,7 @@ export function BrowserFrame({ children, embed, fallbackMessage, src, title }: P
     <div
       data-live-preview
       data-reveal
-      className="not-prose relative mx-auto w-full max-w-live-preview max-sm:max-w-[19rem]"
+      className="not-prose relative mx-auto w-full max-w-live-preview max-sm:max-w-76"
     >
       <ProductWindow phoneShaped>
         <div ref={frameRef} className="relative">

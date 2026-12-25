@@ -13,6 +13,7 @@ import { TenantRepository } from "@/core/base/tenant-repository";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { isBusyDatabaseError } from "@/core/errors/prisma-client-error";
 import * as ErrorReporter from "@/core/observability/server";
+import { isJsonObject, jsonObjectOrEmpty } from "@/core/utils/json-object";
 
 import { extractWikiLinkTargets } from "./wiki-link-targets";
 
@@ -21,11 +22,10 @@ const LINK_SELECT = { pageId: true, targetKind: true, targetId: true, targetType
 const SYNC_LOCK_WAIT_MS = 100;
 
 function positionsFromJson(value: Prisma.JsonValue): WikiGraphPositions {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
   const positions: WikiGraphPositions = {};
-  for (const [id, stored] of Object.entries(value)) {
-    if (!stored || typeof stored !== "object" || Array.isArray(stored)) continue;
-    const { x, y, pinned } = stored as { x?: unknown; y?: unknown; pinned?: unknown };
+  for (const [id, stored] of Object.entries(jsonObjectOrEmpty(value))) {
+    if (!isJsonObject(stored)) continue;
+    const { x, y, pinned } = stored;
     if (typeof x !== "number" || typeof y !== "number") continue;
     positions[id] = pinned === true ? { x, y, pinned: true } : { x, y };
   }

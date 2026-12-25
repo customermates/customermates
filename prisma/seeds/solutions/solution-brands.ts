@@ -1,10 +1,11 @@
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import type { SolutionId } from "@/core/solutions/solution-catalog";
 import type { PrismaClient } from "@/generated/prisma";
+
+import { sha256Hex } from "@/core/utils/hmac";
 
 import type { SolutionWorkspace } from "./solution-workspaces";
 
@@ -31,7 +32,7 @@ function solutionLogo(id: SolutionId) {
   const cached = logos.get(id);
   if (cached) return cached;
   const bytes = new Uint8Array(readFileSync(join(SOLUTION_BRAND_DIRECTORY, `${id}.png`)));
-  const logo = { bytes, digest: createHash("sha256").update(bytes).digest("hex").slice(0, 16) };
+  const logo = { bytes, digest: sha256Hex(bytes).slice(0, 16) };
   logos.set(id, logo);
   return logo;
 }

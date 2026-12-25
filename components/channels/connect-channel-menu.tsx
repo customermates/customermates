@@ -15,7 +15,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { connectedChannels } from "@/components/keyboard/connect-intent";
+import { connectedChannels } from "@/core/navigation/connect-intent";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { captureApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";

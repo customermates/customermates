@@ -16,7 +16,7 @@ export async function SourceBadge({ className }: Props) {
   const formattingTag = formattingTagFor(contentLocaleOrDefault(locale));
 
   return (
-    <div className={`homepage-hero-badge mb-[24px] ${className ?? ""}`} data-source-badge="">
+    <div className={`homepage-hero-badge mb-6 ${className ?? ""}`} data-source-badge="">
       <AppLink
         external
         appearance="unstyled"

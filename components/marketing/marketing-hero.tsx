@@ -62,7 +62,7 @@ export function MarketingHero({
         <div
           className={cn(
             "mk-enter flex flex-col",
-            visual ? "min-w-0 items-start" : "mx-auto max-w-[60rem] items-center text-center",
+            visual ? "min-w-0 items-start" : "mx-auto max-w-(--mk-panel) items-center text-center",
           )}
           {...CONSENT_KEEP_CLEAR}
         >

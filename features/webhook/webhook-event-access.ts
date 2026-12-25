@@ -3,6 +3,7 @@ import type { RecordReaderAccess } from "@/features/records/record-recipient-rea
 import type { WebhookOwnerPauseReason } from "./webhook.schema";
 
 import { Resource } from "@/generated/prisma";
+import { jsonObjectOrEmpty } from "@/core/utils/json-object";
 
 import { WEBHOOK_EVENTS } from "./webhook-event-registry";
 import { WEBHOOK_PAUSE_REASON_OWNER_ACCESS_LOST, WEBHOOK_PAUSE_REASON_OWNER_INACTIVE } from "./webhook-pause-reason";
@@ -34,8 +35,7 @@ export function readableWebhookEvents(access: RecordReaderAccess): WebhookEvent[
 }
 
 function payloadTypeId(payload: unknown): string | null {
-  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return null;
-  const typeId = (payload as Record<string, unknown>).typeId;
+  const { typeId } = jsonObjectOrEmpty(payload);
   return typeof typeId === "string" ? typeId : null;
 }
 

@@ -40,7 +40,7 @@ export function TemplateCopyPrompt({ labels, prompt }: Props) {
           readOnly
           aria-label={labels.promptLabel}
           className={cn(
-            "block h-[28rem] w-full resize-none rounded-lg border border-border bg-muted p-4 text-left font-mono text-xs leading-relaxed text-foreground",
+            "block h-112 w-full resize-none rounded-lg border border-border bg-muted p-4 text-left font-mono text-xs leading-relaxed text-foreground",
             FOCUS_EDGE_CLASS,
           )}
           value={prompt}

@@ -11,8 +11,8 @@ import {
   forPagesSource,
 } from "@/core/fumadocs/source";
 import { compareDisplayTitle } from "@/core/seo/compare-title";
-import { pagePublicationOptions } from "@/core/templates/template-deployment";
-import { templateVisibilityBySlug } from "@/core/templates/template-publication";
+import { pagePublicationOptions } from "@/features/templates/template-deployment";
+import { templateVisibilityBySlug } from "@/features/templates/template-publication";
 import { DEFAULT_LOCALE, isMarketingPathPublished } from "@/i18n/locale-registry";
 import { type RelatedRouteSegment, type RelatedTargetResolver, resolveRelatedTarget } from "./related-target";
 

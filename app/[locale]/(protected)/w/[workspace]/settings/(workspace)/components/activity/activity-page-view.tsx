@@ -9,8 +9,8 @@ import { useSetTopBarActions } from "@/app/components/topbar-actions-context";
 import { DataViewEmpty } from "@/components/data-view/data-view-empty";
 import { DataViewLayout } from "@/components/data-view/data-view-layout";
 import { DataViewToolbar } from "@/components/data-view/data-view-toolbar";
-import { ActivityTimelineSkeleton } from "@/features/messaging/activities/activity-timeline-skeleton";
-import { ActivitiesFeed, useRecordActivityViews } from "@/features/messaging/activities/record-activities-panel";
+import { ActivityTimelineSkeleton } from "@/components/activities/activity-timeline-skeleton";
+import { ActivitiesFeed, useRecordActivityViews } from "@/components/activities/record-activities-panel";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 
 const ActivityPageViewContent = observer(function ActivityPageView() {

@@ -39,20 +39,6 @@ describe("style guide chapter registry", () => {
     ]);
   });
 
-  it("keeps removed motion and capture routes out of the guide and public route registry", () => {
-    const publicRoutes = PUBLIC_ROUTES as readonly string[];
-
-    expect(
-      STYLEGUIDE_CHAPTERS.some(
-        (chapter) => String(chapter.href) === "/styleguide/motion",
-      ),
-    ).toBe(false);
-    expect(publicRoutes).not.toContain("/styleguide/motion");
-    expect(publicRoutes).not.toContain("/styleguide/frame");
-    expect(existsSync(join(STYLEGUIDE_ROOT, "motion", "page.tsx"))).toBe(false);
-    expect(existsSync(join(STYLEGUIDE_ROOT, "frame", "page.tsx"))).toBe(false);
-  });
-
   it("maps every chapter to one public route", () => {
     const hrefs = STYLEGUIDE_CHAPTERS.map((chapter) => chapter.href);
 

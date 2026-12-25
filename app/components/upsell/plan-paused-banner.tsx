@@ -30,7 +30,7 @@ function PausedMembersBanner({ count }: { count: number }) {
   return (
     <PlanBanner
       action={
-        <Button asChild size="sm" variant="ink">
+        <Button asChild size="sm">
           <IntlLink href={billingHref(plan)}>{t("Upsell.upgradeTo", { plan: planName })}</IntlLink>
         </Button>
       }

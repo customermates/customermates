@@ -14,7 +14,8 @@ import { ResponsiveOverlay } from "@/components/modal/responsive-overlay";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useRecordDeletion } from "./use-record-deletion";
 import { isRecordFieldWritable, recordDraftValue } from "@/features/records/record-input-value";
-import { RecordFieldValueEditor, RecordFieldValueStore } from "./record-field-value-editor";
+import { RecordFieldValueEditor } from "./record-field-value-editor";
+import { RecordFieldValueStore } from "./record-field-value.store";
 
 const BulkFieldEditor = observer(function BulkFieldEditor({
   records,

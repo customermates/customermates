@@ -6,7 +6,9 @@ import type { QueryParamsPrecheckInteractor } from "@/core/base/query-params-pre
 import type { EntitlementService } from "@/ee/subscription/entitlement.service";
 
 import type { MessagingThread } from "../messaging.schema";
+import type { GetResult } from "@/core/base/base-get.interactor";
 import type { GetQueryParams } from "@/core/base/base-get.schema";
+import type { Validated } from "@/core/validation/validation.utils";
 
 import { Resource } from "@/generated/prisma";
 
@@ -34,7 +36,7 @@ export class GetMessagingThreadsInteractor extends BaseGetInteractor<MessagingTh
 
   @Validate(GetQueryParamsSchema)
   @ValidateOutput(createGetResultSchema(MessagingThreadSchema))
-  async invoke(params: GetQueryParams = {}) {
+  async invoke(params: GetQueryParams = {}): Validated<GetResult<MessagingThread>> {
     const denied = await this.entitlements.require("messaging");
     if (denied) return denied;
 

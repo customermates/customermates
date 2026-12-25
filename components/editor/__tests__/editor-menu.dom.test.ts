@@ -11,7 +11,7 @@ vi.mock("../editor-floating-menu", () => ({
   EditorFloatingMenu: ({ children }: { children: ReactNode }) => createElement("div", null, children),
 }));
 
-import { baseExtensions } from "../editor-extensions";
+import { baseExtensions } from "@/core/rich-text/document-schema";
 import { BubbleMenu } from "../bubble-menu";
 import { SlashMenu } from "../slash-menu";
 import { TableMenu } from "../table-menu";

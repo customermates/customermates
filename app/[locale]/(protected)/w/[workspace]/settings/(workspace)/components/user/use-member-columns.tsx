@@ -12,6 +12,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { USER_STATUS_COLORS_MAP } from "@/constants/user-statuses";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
+import { memberName } from "@/core/utils/member-name";
 import { roleDisplayName } from "@/features/role/role-display-name";
 
 export function useMemberColumns(): ColumnDef<MemberDto>[] {
@@ -33,7 +34,7 @@ export function useMemberColumns(): ColumnDef<MemberDto>[] {
               <Avatar name={[item.firstName, item.lastName]} src={item.avatarUrl} />
 
               <div className="max-w-full overflow-hidden">
-                <div className="truncate text-sm">{`${item.firstName} ${item.lastName}`.trim()}</div>
+                <div className="truncate text-sm">{memberName(item)}</div>
 
                 <div className="truncate text-xs font-normal text-muted-foreground">{item.email}</div>
               </div>

@@ -21,6 +21,7 @@ import { tenantStorage } from "@/core/decorators/tenant-context";
 import { resolveActiveTenantUser } from "@/core/decorators/resolve-tenant-user";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FilterOperatorKey } from "@/core/base/base-query-builder";
+import { memberName } from "@/core/utils/member-name";
 
 import {
   fetchMcpPage,
@@ -185,7 +186,7 @@ export const manageRoutinesTool = {
                   owner: routine.owner
                     ? {
                         id: routine.owner.id,
-                        name: `${routine.owner.firstName} ${routine.owner.lastName}`.trim(),
+                        name: memberName(routine.owner),
                       }
                     : null,
                   trigger: {

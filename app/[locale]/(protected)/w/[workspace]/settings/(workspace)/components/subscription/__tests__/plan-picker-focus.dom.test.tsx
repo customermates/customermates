@@ -85,7 +85,7 @@ describe("plan picker focus", () => {
 
     expect(card("starter")?.getAttribute("data-focused")).toBe("true");
     expect(card("starter")?.getAttribute("data-featured")).toBe("true");
-    expect(card("starter")?.querySelector("[data-variant='ink']")).not.toBeNull();
+    expect(card("starter")?.querySelector("[data-variant='default']")).not.toBeNull();
     expect(card("pro")?.getAttribute("data-featured")).toBeNull();
     expect(card("pro")?.textContent).toContain("Subscription.picker.bestForFollowUp");
     expect(container.querySelectorAll("[data-focused]")).toHaveLength(1);

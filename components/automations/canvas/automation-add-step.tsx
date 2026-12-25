@@ -16,7 +16,7 @@ import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { focusOverlaySearch } from "@/components/ui/overlay-focus-target";
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/core/utils/cn";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useIsMobile } from "@/hooks/use-is-mobile";
 
 export const AUTOMATION_QUICK_STEP_KINDS: readonly AutomationPaletteKind[] = [
   "agent",
@@ -27,7 +27,7 @@ export const AUTOMATION_QUICK_STEP_KINDS: readonly AutomationPaletteKind[] = [
 ];
 
 const QUICK_ITEM_CLASS = cn(
-  "nodrag nopan flex min-w-0 items-center gap-2 rounded-lg border bg-card px-2 py-1.5 text-start text-xs font-medium transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50",
+  "nodrag nopan flex min-w-0 items-center gap-2 rounded-lg border bg-card px-2 py-1.5 text-start text-xs font-medium transition-colors hover:bg-card-hover disabled:cursor-not-allowed disabled:opacity-50",
   FOCUS_EDGE_CLASS,
 );
 
@@ -55,7 +55,7 @@ export function AutomationAddStep({
         <Button
           aria-label={t("Automations.canvas.addHere")}
           className={cn(
-            "nodrag nopan rounded-full bg-background shadow-xs",
+            "nodrag nopan rounded-full bg-background shadow-xs hover:bg-background-hover",
             !open && "opacity-80 hover:opacity-100",
             open && "border-ring/60",
           )}
@@ -148,7 +148,7 @@ export function AutomationAddStep({
       <PopoverContent
         align="center"
         aria-label={t("Automations.palette.title")}
-        className="max-h-(--radix-popover-content-available-height) w-[34rem] max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain border-0 bg-transparent p-0 shadow-none"
+        className="max-h-(--radix-popover-content-available-height) w-136 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain border-0 bg-transparent p-0 shadow-none"
         side={isMobile ? "bottom" : "right"}
         sideOffset={isMobile ? 8 : 14}
         onClick={(event) => event.stopPropagation()}

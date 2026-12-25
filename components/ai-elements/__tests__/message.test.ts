@@ -46,7 +46,7 @@ describe("MessageResponse tables", () => {
     expect(markup).toContain('aria-label="AgentChat.ui.downloadTable"');
     expect(markup).toContain("justify-start");
     expect(markup).not.toContain("justify-end");
-    expect(markup).toContain("text-[11px] font-medium uppercase tracking-wide");
+    expect(markup).toContain("text-micro font-medium uppercase tracking-wide");
     expect(markup).not.toContain('data-streamdown="table-wrapper"');
     expect(markup).not.toContain("View fullscreen");
   });

@@ -1,14 +1,13 @@
 import type { PlanUsageLimits } from "@/core/commercial/plan-catalog";
 import type { ApiRateLimitRepo } from "./api-rate-limit.repo";
 
+import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
+
 export type ApiRateLimitRefusal = {
   window: "minute" | "day";
   limit: number;
   retryAfterSeconds: number;
 };
-
-const MINUTE_MS = 60_000;
-const DAY_MS = 86_400_000;
 
 function windowStart(now: Date, size: number): Date {
   return new Date(Math.floor(now.getTime() / size) * size);

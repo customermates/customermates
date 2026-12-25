@@ -28,7 +28,7 @@ vi.mock("@/components/data-view/data-view-layout", () => ({
 }));
 vi.mock("@/components/data-view/views/data-view-views-rail", () => ({ DataViewViewsRail: () => null }));
 vi.mock("@/components/data-view/header/filter-popover", () => ({ FilterPopover: () => null }));
-vi.mock("@/features/messaging/activities/activities-list", () => ({
+vi.mock("@/components/activities/activities-list", () => ({
   ActivitiesList: () => null,
   TimelineEmptyState: ({ label }: { label: string }) => <p>{label}</p>,
   TimelineNotice: ({ label }: { label: string }) => <p>{label}</p>,

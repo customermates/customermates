@@ -175,7 +175,7 @@ export const DataViewViewsRail = observer(function DataViewViewsRail<E extends H
       <span className="block font-medium">{name}</span>
 
       {isActive && store.pagination && (
-        <span className="block text-[11px] text-muted-foreground">
+        <span className="block text-micro text-muted-foreground">
           {(countLabel ?? ((count: number) => t("DataView.views.recordCount", { count })))(store.pagination.total ?? 0)}
         </span>
       )}
@@ -211,7 +211,7 @@ export const DataViewViewsRail = observer(function DataViewViewsRail<E extends H
         <span className="flex min-w-0 flex-col">
           <span className="text-xs">{t("DataView.share.sharedBy", { name: view.sharedBy?.name ?? "" })}</span>
 
-          <span className="text-[11px] text-muted-foreground">{sharedScope(view)}</span>
+          <span className="text-micro text-muted-foreground">{sharedScope(view)}</span>
         </span>
       </DropdownMenuLabel>
 
@@ -326,22 +326,22 @@ export const DataViewViewsRail = observer(function DataViewViewsRail<E extends H
                   <>
                     {previewFor(chip.view.name, chip.isActive)}
 
-                    <span className="block text-[11px] text-muted-foreground">
+                    <span className="block text-micro text-muted-foreground">
                       {t("DataView.share.sharedBy", { name: chip.view.sharedBy.name })}
                     </span>
 
-                    <span className="block text-[11px] text-muted-foreground">{sharedScope(chip.view)}</span>
+                    <span className="block text-micro text-muted-foreground">{sharedScope(chip.view)}</span>
                   </>
                 ) : chip.view.isPublic || isSharedByMe(chip.view) ? (
                   <>
                     {previewFor(chip.view.name, chip.isActive)}
 
                     {isSharedByMe(chip.view) ? (
-                      <span className="block text-[11px] text-muted-foreground">{t("DataView.share.ownShared")}</span>
+                      <span className="block text-micro text-muted-foreground">{t("DataView.share.ownShared")}</span>
                     ) : null}
 
                     {chip.view.isPublic ? (
-                      <span className="block text-[11px] text-muted-foreground">{t("DataView.share.public.chip")}</span>
+                      <span className="block text-micro text-muted-foreground">{t("DataView.share.public.chip")}</span>
                     ) : null}
                   </>
                 ) : (

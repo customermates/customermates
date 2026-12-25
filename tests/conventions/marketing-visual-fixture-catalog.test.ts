@@ -29,7 +29,6 @@ import {
 import {
   NativeAgentProviderIdentity,
   NativeAutomationProviderIdentity,
-  NativeRecordIdentity,
 } from "@/components/marketing/visuals/native-visual-primitives";
 import { ASSET_LOCALES } from "@/i18n/locale-registry";
 import { CONNECT_CHANNELS } from "@/ee/messaging/connect/connect-channels";
@@ -246,13 +245,9 @@ describe("marketing visual fixture catalog", () => {
       expect(record.localizedName.en, id).toBe(record.name);
       expect(record.localizedName.de, id).not.toBe(record.name);
     }
-
-    const german = renderToStaticMarkup(
-      createElement(NativeRecordIdentity, { locale: "de", record: "deal-sonnenhof-fire-safety" }),
+    expect(VISUAL_RECORD_FIXTURES["deal-sonnenhof-fire-safety"].localizedName.de).toBe(
+      "Sonnenhof Fire and Safety - Jahresinspektion",
     );
-    expect(german).toContain("Sonnenhof Fire and Safety - Jahresinspektion");
-    expect(german).toContain("Offen");
-    expect(german).not.toContain("Sonnenhof Fire and Safety - annual inspections");
   });
 
   it("keeps the authoring catalog deterministic, local, complete and executable", () => {

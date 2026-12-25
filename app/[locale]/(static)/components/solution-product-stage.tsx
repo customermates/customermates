@@ -3,6 +3,7 @@ import type { HomepageStageArea } from "./homepage-stage-areas";
 
 import { getTranslations } from "next-intl/server";
 
+import { HOMEPAGE_CAPTURES, homepageCaptureSrc } from "@/components/marketing/homepage-captures";
 import solutionCaptureManifest from "@/core/solutions/solution-capture-manifest.json";
 import solutionStageCaptures from "@/core/solutions/solution-stage-captures.json";
 import solutionStagePhoneCaptures from "@/core/solutions/solution-stage-phone-captures.json";
@@ -19,14 +20,12 @@ import {
   SOLUTION_STAGE_MAIN_CAPTURE_TAB,
   type SolutionStageCaptures,
   type SolutionStagePhoneCaptures,
-  solutionStagePhonePoster,
   solutionStagePoster,
   solutionStageRoute,
 } from "@/core/solutions/solution-stage";
 import { env } from "@/env";
 import { appLocaleOrDefault, assetLocaleFor, contentLocaleOrDefault } from "@/i18n/locale-registry";
 
-import { HOMEPAGE_CAPTURES, homepageCaptureSrc } from "./homepage-captures";
 import { homepageDemoBaseUrl } from "./homepage-demo-url";
 import { HomepageProductStage } from "./homepage-product-stage";
 
@@ -148,12 +147,17 @@ export async function SolutionProductStage({
     const label = tabLabel(t, tab.id);
     const area = TAB_AREAS[tab.id];
     const phonePoster =
-      solutionStagePhonePoster(solutionStagePhoneCaptures as SolutionStagePhoneCaptures, solutionId, tab.id, locale) ??
-      undefined;
+      solutionStagePoster(
+        "phone",
+        solutionStagePhoneCaptures as SolutionStagePhoneCaptures,
+        solutionId,
+        tab.id,
+        locale,
+      ) ?? undefined;
     const ownPoster =
       tab.id === SOLUTION_STAGE_MAIN_CAPTURE_TAB
         ? fallbackPoster
-        : solutionStagePoster(captures, solutionId, tab.id, locale);
+        : solutionStagePoster("desktop", captures, solutionId, tab.id, locale);
 
     return [
       {

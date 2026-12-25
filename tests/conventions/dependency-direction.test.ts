@@ -12,7 +12,7 @@ import {
   moduleReferences,
   repositoryGraph,
 } from "./module-graph";
-import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
+import { hasDirective, REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 
 const RULE = "import/no-restricted-paths";
 const ESLINT_CONFIG = ".eslintrc.json";
@@ -30,9 +30,16 @@ const FORBIDDEN_SOURCES: Readonly<Record<string, readonly string[]>> = {
 const COMPOSITION_ROOTS: Readonly<Record<string, readonly string[]>> = {
   "core/di.ts": ["features", "ee"],
   "core/openapi/openapi-spec.ts": ["features", "ee"],
+  "core/fumadocs/mdx-components.tsx": ["components", "features"],
 };
 
-type Zone = { from: string; target: string; message?: string };
+/** A mail template is rendered on the server and is no screen, so the domain reads this one folder of the components. */
+const READABLE_FOLDERS: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> = {
+  features: { components: ["./emails"] },
+  ee: { components: ["./emails"] },
+};
+
+type Zone = { except?: string[]; from: string; target: string; message?: string };
 type RuleSetting = "off" | ["error", { zones: Zone[] }];
 type Override = { excludedFiles?: string[]; files: string[]; rules?: Record<string, unknown> };
 type EslintConfig = { overrides?: Override[] };
@@ -72,14 +79,21 @@ function targetOf(graph: ModuleGraph, file: string, specifier: string): string |
   return graph.exists(specifier) ? specifier : undefined;
 }
 
+function isReadable(layer: string, target: string): boolean {
+  const source = layerOf(target);
+  return (READABLE_FOLDERS[layer]?.[source] ?? []).some((folder) =>
+    target.startsWith(`${posix.join(source, folder)}/`),
+  );
+}
+
 function layerEdges(graph: ModuleGraph, filesOf: (layer: string) => readonly string[]): Set<string> {
   const edges = new Set<string>();
   for (const [layer, forbidden] of Object.entries(FORBIDDEN_SOURCES))
     for (const file of filesOf(layer))
       for (const { specifier } of moduleReferences(graph.source(file))) {
-        const source = targetOf(graph, file, specifier)?.split("/")[0];
-        if (source && forbidden.includes(source) && !COMPOSITION_ROOTS[file]?.includes(source))
-          edges.add(edge(file, source));
+        const target = targetOf(graph, file, specifier);
+        if (!target || !forbidden.includes(layerOf(target)) || isReadable(layer, target)) continue;
+        if (!COMPOSITION_ROOTS[file]?.includes(layerOf(target))) edges.add(edge(file, layerOf(target)));
       }
   return edges;
 }
@@ -201,6 +215,27 @@ describe("dependency direction resolves modules like TypeScript", () => {
       }),
     ).toEqual([`${root} -> app`]);
   });
+
+  it("lets features and ee read the mail templates and no other folder of the components", () => {
+    expect(
+      edgesOf({
+        "components/emails/invite.tsx": "export const Invite = 1;\n",
+        "components/emails-preview/invite.tsx": "export const Invite = 1;\n",
+        "components/ui/button.tsx": "export const Button = 1;\n",
+        "features/company/invite.ts": 'export { Invite } from "@/components/emails/invite";\n',
+        "features/company/preview.ts": 'export { Invite } from "@/components/emails-preview/invite";\n',
+        "features/company/button.ts": 'export { Button } from "@/components/ui/button";\n',
+        "ee/calendar/booking.ts": 'export { Invite } from "../../components/emails/invite";\n',
+        "workflows/invite.ts": 'export { Invite } from "@/components/emails/invite";\n',
+        "core/invite.ts": 'export { Invite } from "@/components/emails/invite";\n',
+      }),
+    ).toEqual([
+      "core/invite.ts -> components",
+      "features/company/button.ts -> components",
+      "features/company/preview.ts -> components",
+      "workflows/invite.ts -> components",
+    ]);
+  });
 });
 
 describe("dependency direction", () => {
@@ -216,6 +251,7 @@ describe("dependency direction", () => {
       const zones = zonesOf(ruleSetting(override!)!);
       expect(zones.map(zoneSource)).toEqual([...forbidden]);
       expect(zones.every((zone) => zone.target === `./${layer}`)).toBe(true);
+      expect(zones.map((zone) => zone.except)).toEqual(forbidden.map((source) => READABLE_FOLDERS[layer]?.[source]));
     }
   });
 
@@ -224,16 +260,26 @@ describe("dependency direction", () => {
     expect(unlinted, `write these modules in TypeScript (${LINTED_EXTENSIONS.join(", ")})`).toEqual([]);
   });
 
-  it("names the composition root once and lets it reach only features and ee", () => {
+  it("keeps the server actions in app, from where the root store hands them to a lower layer", () => {
+    const isServerAction = (file: string) => hasDirective(file, "use server");
+    const below = Object.keys(FORBIDDEN_SOURCES).flatMap((layer) => layerModules(layer).filter(isServerAction));
+    expect(isServerAction("app/actions.ts")).toBe(true);
+    expect(below, "move the actions beside the page and hand them over in app/stores/root.store.ts").toEqual([]);
+  });
+
+  it("names each composition root once and lets it reach only the layers it puts together", () => {
     const roots = (config.overrides ?? []).filter(
       (override) => ruleSetting(override) !== undefined && isCompositionRootOverride(override),
     );
-    expect(roots).toHaveLength(1);
-    expect([...roots[0].files].sort()).toEqual(Object.keys(COMPOSITION_ROOTS).sort());
-    for (const [file, permitted] of Object.entries(COMPOSITION_ROOTS)) {
-      expect(existsSync(join(REPO_ROOT, file)), `${file} no longer exists`).toBe(true);
-      const enforced = zonesOf(ruleSetting(roots[0])!).map(zoneSource);
-      expect(enforced).toEqual(FORBIDDEN_SOURCES[layerOf(file)].filter((source) => !permitted.includes(source)));
+    expect(roots.flatMap((override) => override.files).sort()).toEqual(Object.keys(COMPOSITION_ROOTS).sort());
+    for (const override of roots) {
+      const enforced = zonesOf(ruleSetting(override)!).map(zoneSource);
+      for (const file of override.files) {
+        expect(existsSync(join(REPO_ROOT, file)), `${file} no longer exists`).toBe(true);
+        expect(enforced, file).toEqual(
+          FORBIDDEN_SOURCES[layerOf(file)].filter((source) => !COMPOSITION_ROOTS[file].includes(source)),
+        );
+      }
     }
   });
 
@@ -249,6 +295,7 @@ describe("dependency direction", () => {
       for (const zone of zonesOf(ruleSetting(override)!)) {
         expect(FORBIDDEN_SOURCES[layer]).toContain(zoneSource(zone));
         expect(zone.target).toBe(`./${layer}`);
+        expect(zone.except).toEqual(READABLE_FOLDERS[layer]?.[zoneSource(zone)]);
       }
     }
   });

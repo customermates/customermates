@@ -130,8 +130,8 @@ describeDatabase("connected-account reads that every role runs", { timeout: 120_
       getCountChannelsNeedingActionInteractor().invoke(),
     );
 
-    expect(readAll.data).toBe(2);
-    expect(readOwn.data).toBe(2);
+    expect(readAll).toEqual({ ok: true, data: 2 });
+    expect(readOwn).toEqual({ ok: true, data: 2 });
   });
 
   it("counts for a system role, as the connected-accounts list does", async () => {
@@ -139,7 +139,7 @@ describeDatabase("connected-account reads that every role runs", { timeout: 120_
       getCountChannelsNeedingActionInteractor().invoke(),
     );
 
-    expect(result.data).toBe(2);
+    expect(result).toEqual({ ok: true, data: 2 });
   });
 
   it("returns zero instead of failing for a role without inbox access, so every page still renders", async () => {

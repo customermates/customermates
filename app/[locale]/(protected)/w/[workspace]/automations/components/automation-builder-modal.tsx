@@ -21,6 +21,7 @@ import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confi
 import { Alert } from "@/components/shared/alert";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
+import { memberName } from "@/core/utils/member-name";
 
 import { agentRuntimeLabel, effectKindOf } from "./automation-canvas-steps";
 import { unavailableMessage } from "./automation-draft-sentence";
@@ -64,12 +65,12 @@ export const AutomationBuilderModal = observer(function AutomationBuilderModal({
         ? agentEffect.effect.runtime
         : null;
   const runtime: AutomationRuntimeBadge = agentRuntime
-    ? { label: agentRuntimeLabel(agentRuntime, t), variant: agentRuntime === "mate" ? "ink" : "outline" }
+    ? { label: agentRuntimeLabel(agentRuntime, t), variant: agentRuntime === "mate" ? "default" : "outline" }
     : { label: t("Automations.canvas.runtime.free"), variant: "secondary" };
   const meta: AutomationDrawerMeta = {
     owner: owner
       ? {
-          name: `${owner.firstName} ${owner.lastName}`.trim(),
+          name: memberName(owner),
           firstName: owner.firstName,
           lastName: owner.lastName,
           avatarUrl: owner.avatarUrl,
@@ -81,7 +82,7 @@ export const AutomationBuilderModal = observer(function AutomationBuilderModal({
       : t("AutomationRules.neverRun"),
   };
 
-  const ownerName = store.rule?.owner ? `${store.rule.owner.firstName} ${store.rule.owner.lastName}`.trim() : "";
+  const ownerName = store.rule?.owner ? memberName(store.rule.owner) : "";
   const disabledReason = store.rule?.disabledReason;
   const notices = (
     <>

@@ -1,6 +1,6 @@
-import { createHash } from "node:crypto";
-
 import type { SectionRanker, SectionRanking } from "@/core/retrieval/retrieval-context";
+
+import { sha256Hex } from "@/core/utils/hmac";
 import type { DocsLocale, DocsSource } from "./docs-manifest";
 
 export const DOCS_RANKING_CACHE_SIZE = 256;
@@ -21,17 +21,15 @@ export function stableDocsRanker(args: {
   }
   const entries = cache;
   return async (query, candidates) => {
-    const key = createHash("sha256")
-      .update(
-        JSON.stringify({
-          buildHash: args.buildHash,
-          locale: args.locale,
-          source: args.source,
-          query: query.normalize("NFC").replace(/\s+/gu, " ").trim(),
-          candidates,
-        }),
-      )
-      .digest("hex");
+    const key = sha256Hex(
+      JSON.stringify({
+        buildHash: args.buildHash,
+        locale: args.locale,
+        source: args.source,
+        query: query.normalize("NFC").replace(/\s+/gu, " ").trim(),
+        candidates,
+      }),
+    );
     const known = entries.get(key);
     if (known) {
       entries.delete(key);

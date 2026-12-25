@@ -8,7 +8,7 @@ import { type Data, type Validated } from "@/core/validation/validation.utils";
 import type { FeedbackCreator } from "@/features/feedback/feedback.creator";
 
 import { formatSupportTranscript, SUPPORT_TRANSCRIPT_MESSAGE_LIMIT } from "./agent-chat.schema";
-import type { PrismaAgentChatRepo } from "./prisma-agent-chat.repository";
+import type { AgentConversationRepo } from "./agent-conversation.repo";
 import { failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
@@ -32,7 +32,7 @@ export class CreateChatSupportTicketInteractor extends AuthenticatedInteractor<
   SupportRequestResult
 > {
   constructor(
-    private repo: PrismaAgentChatRepo,
+    private repo: Pick<AgentConversationRepo, "findInteractiveConversation" | "listRecentMessages">,
     private feedbackCreator: FeedbackCreator,
   ) {
     super();

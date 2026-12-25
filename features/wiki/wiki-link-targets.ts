@@ -1,4 +1,4 @@
-import { parseMarkdownToJSON } from "@/components/editor/editor.utils";
+import { parseMarkdownToJSON } from "@/core/rich-text/markdown";
 import { isWorkspaceSlugSegment } from "@/core/navigation/workspace-paths";
 import { routingLocaleFromUrlSegment } from "@/i18n/locale-paths";
 

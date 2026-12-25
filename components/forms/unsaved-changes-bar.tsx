@@ -9,7 +9,7 @@ import { useTranslations } from "next-intl";
 import { ShortcutKeys } from "@/components/keyboard/shortcut-keys";
 import { cn } from "@/core/utils/cn";
 
-import { useBottomBarClearance } from "./bottom-bar-clearance";
+import { useBottomBarClearance } from "./use-bottom-bar-clearance";
 import { FormFooterActions } from "./form-footer-actions";
 
 type UnsavedChangesMode = "bar" | "none";

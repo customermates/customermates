@@ -20,7 +20,7 @@ import type {
 } from "./routine-event-access";
 import { MESSAGE_EVENTS, CHAT_EVENTS } from "./routine-event-access";
 
-export class PrismaRoutineEventAccess extends TenantRepository implements RoutineEventAccess {
+export class PrismaRoutineEventAccessRepo extends TenantRepository implements RoutineEventAccess {
   constructor(private readonly records: RecordRecipientReader) {
     super();
   }

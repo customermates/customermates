@@ -2,10 +2,9 @@ import { wikiSourceText } from "./wiki-source-text";
 import type { WikiCrawlCandidate, WikiCrawlTarget } from "./website-discovery";
 import type { WikiSourceQa } from "./website-source-extract";
 
-import { createHash } from "node:crypto";
-
 import { fetchWebsiteResource } from "./website-fetch";
 import { parsePublicPageUrl } from "@/features/wiki/wiki-homepage";
+import { sha256Hex } from "@/core/utils/hmac";
 
 import {
   alignCrawlUrlHost,
@@ -137,6 +136,6 @@ export async function fetchWikiSource(
     title: document.title,
     text,
     qaPairs: document.qaPairs.filter(({ question, answer }) => text.includes(question) && text.includes(answer)),
-    contentHash: createHash("sha256").update(text).digest("hex"),
+    contentHash: sha256Hex(text),
   };
 }

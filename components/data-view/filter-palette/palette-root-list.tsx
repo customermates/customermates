@@ -19,10 +19,10 @@ import { useFilterFieldLabel } from "@/components/data-view/use-filter-field-lab
 import { useFilterOperatorLabel } from "@/components/data-view/filter-palette/use-filter-operator-label";
 import { RECORD_CONTRIBUTION_FILTER } from "@/features/records/record-contribution-link";
 
-const ZONE_LABEL_CLASS = "px-2 py-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground";
+const ZONE_LABEL_CLASS = "px-2 py-1.5 text-micro font-medium uppercase tracking-wide text-muted-foreground";
 
 const PALETTE_GROUP_CLASS =
-  "**:[[cmdk-group-heading]]:text-[11px] **:[[cmdk-group-heading]]:tracking-wide **:[[cmdk-group-heading]]:uppercase";
+  "**:[[cmdk-group-heading]]:text-micro **:[[cmdk-group-heading]]:tracking-wide **:[[cmdk-group-heading]]:uppercase";
 
 type Props = {
   store: FilterTarget;
@@ -90,7 +90,7 @@ export const PaletteRootList = observer(function PaletteRootList({
                 variant="ink"
                 onClick={() => search.apply(undefined)}
               >
-                <span className="truncate text-[11px]">
+                <span className="truncate text-micro">
                   {t("Common.filters.palette.searchContains", { field: search.label, text: activeSearch })}
                 </span>
               </ClickableChip>
@@ -126,7 +126,7 @@ export const PaletteRootList = observer(function PaletteRootList({
                   variant="ink"
                   onClick={pickable ? () => onPickFilter(index) : undefined}
                 >
-                  <span className="truncate text-[11px]">
+                  <span className="truncate text-micro">
                     <FilterChipValue
                       customColumns={store.filterColumns}
                       filter={filter}

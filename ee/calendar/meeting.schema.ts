@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { TimeZoneSchema } from "@/core/utils/time-zone";
+import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
 import { RecordRefSchema } from "@/features/records/record-model.schema";
 import { MessagingProviderSchema } from "@/ee/messaging/messaging.schema";
 
@@ -23,7 +24,6 @@ export const MeetingAttendeeInputSchema = z
     name: z.string().trim().max(200).optional(),
   })
   .strict();
-export type MeetingAttendeeInput = z.infer<typeof MeetingAttendeeInputSchema>;
 
 export const MeetingActionTargetSchema = z
   .object({
@@ -134,7 +134,7 @@ export const UpdateMeetingSchema = z
   .refine(
     (data) => {
       if (!data.startDate || !data.endDate) return true;
-      const days = (Date.parse(data.endDate) - Date.parse(data.startDate)) / 86_400_000;
+      const days = (Date.parse(data.endDate) - Date.parse(data.startDate)) / DAY_MS;
       return days >= 0 && days < MEETING_MAX_ALL_DAY_SPAN_DAYS;
     },
     {
@@ -145,7 +145,7 @@ export const UpdateMeetingSchema = z
   .refine(
     (data) => {
       if (!data.startsAt || !data.endsAt) return true;
-      const minutes = (new Date(data.endsAt).getTime() - new Date(data.startsAt).getTime()) / 60_000;
+      const minutes = (new Date(data.endsAt).getTime() - new Date(data.startsAt).getTime()) / MINUTE_MS;
       return minutes >= MEETING_MIN_MINUTES && minutes <= MEETING_MAX_MINUTES;
     },
     {

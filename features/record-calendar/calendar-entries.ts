@@ -7,6 +7,8 @@ import type {
   RecordScalarInput,
 } from "@/features/records/record-model.schema";
 
+import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
+
 import { addCalendarDays, calendarDayDifference, compareCalendarDates, isCalendarDate } from "./calendar-date";
 import { formatZonedInstant, moveInstantToDate, zonedDate, zonedDayStartText, zonedInstant } from "./zoned-time";
 
@@ -105,8 +107,6 @@ export type CalendarEdge = "move" | "start" | "end";
 
 export type CalendarEdit = { edge: CalendarEdge; days: number; minutes: number };
 
-const MINUTE_MS = 60_000;
-const DAY_MS = 86_400_000;
 const MIN_TIMED_MS = 15 * MINUTE_MS;
 const DEFAULT_START_MINUTES = 9 * 60;
 

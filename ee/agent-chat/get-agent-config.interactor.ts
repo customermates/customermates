@@ -9,7 +9,7 @@ import type { EntitlementService } from "@/ee/subscription/entitlement.service";
 
 import type { AgentUsageService } from "./agent-usage.service";
 import { AgentUsageViewSchema, toAgentUsageView } from "./agent-usage.service";
-import type { PrismaAgentChatRepo } from "./prisma-agent-chat.repository";
+import type { AgentConversationRepo } from "./agent-conversation.repo";
 import type { RecordSuggestionSignals } from "./record-suggestion-signals";
 
 import { AgentConversationSummarySchema, AgentDataCountsSchema } from "./agent-chat.schema";
@@ -36,7 +36,10 @@ type AgentConfig = Data<typeof OutputSchema>;
 @TenantInteractor()
 export class GetAgentConfigInteractor extends AuthenticatedInteractor<void, AgentConfig> {
   constructor(
-    private repo: PrismaAgentChatRepo,
+    private repo: Pick<
+      AgentConversationRepo,
+      "findMyConversation" | "getSuggestionSignals" | "listConversationPage" | "normalizeExpiredAgentRunLease"
+    >,
     private usageService: AgentUsageService,
     private entitlements: EntitlementService,
     private recordSignals: RecordSuggestionSignals,

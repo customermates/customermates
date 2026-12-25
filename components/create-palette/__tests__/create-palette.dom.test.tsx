@@ -26,7 +26,7 @@ const TEMPLATES: CreatePaletteTemplate[] = [
     title: "Answer new enquiries",
     description: "An agent drafts a reply",
     icon: Mail,
-    badge: { label: "Agent", tone: "ink" },
+    badge: { label: "Agent", tone: "default" },
   },
 ];
 

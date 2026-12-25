@@ -4,9 +4,7 @@ import type { ReactNode } from "react";
 
 import { useTranslations } from "next-intl";
 
-import { ErrorPageView } from "@/components/shared/error-page-view";
 import { MadeWithBadge } from "@/components/public-form/made-with-badge";
-import { publicPageHomeHref } from "@/components/shared/public-page-home-href";
 import { useRootStore } from "@/core/stores/root-store.provider";
 
 type Props = {
@@ -25,7 +23,7 @@ export function PublicLinkFrame({ kind, name, workspaceName, expiresAt, children
 
   return (
     <div className="min-h-full w-full bg-background" data-public-kind={kind} id="public-link">
-      <main className="mx-auto flex w-full max-w-[1600px] flex-col gap-5 px-4 py-6 md:px-8 md:py-10">
+      <main className="mx-auto flex w-full max-w-400 flex-col gap-5 px-4 py-6 md:px-8 md:py-10">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div className="flex min-w-0 flex-col gap-1">
             <h1 className="text-2xl font-semibold tracking-tight" id="public-link-title">
@@ -68,19 +66,5 @@ export function PublicLinkFrame({ kind, name, workspaceName, expiresAt, children
 
       {after}
     </div>
-  );
-}
-
-export function PublicLinkUnavailable({ rateLimited }: { rateLimited: boolean }) {
-  const t = useTranslations();
-  const { appMode } = useRootStore();
-  return (
-    <ErrorPageView
-      backHref={publicPageHomeHref(appMode)}
-      backLabel={t("PublicLink.toHome")}
-      body={rateLimited ? t("PublicLink.rateLimitedBody") : t("PublicLink.unavailableBody")}
-      subtitle={rateLimited ? t("PublicLink.rateLimitedSubtitle") : t("PublicLink.unavailableSubtitle")}
-      title={rateLimited ? t("PublicLink.rateLimitedTitle") : t("PublicLink.unavailableTitle")}
-    />
   );
 }

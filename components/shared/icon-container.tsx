@@ -6,22 +6,16 @@ import { cn } from "@/core/utils/cn";
 
 import { Icon } from "./icon";
 
-const iconContainerVariants = cva("rounded-lg flex items-center justify-center", {
+const iconContainerVariants = cva("rounded-lg flex items-center justify-center bg-primary/8", {
   variants: {
     size: {
       sm: "size-6",
       md: "size-9",
       lg: "size-11",
     },
-    color: {
-      primary: "bg-primary/8",
-      muted: "bg-muted",
-      accent: "bg-accent",
-    },
   },
   defaultVariants: {
     size: "md",
-    color: "primary",
   },
 });
 
@@ -32,18 +26,11 @@ type Props = {
   className?: string;
 } & VariantProps<typeof iconContainerVariants>;
 
-export function IconContainer({
-  icon,
-  iconClassName,
-  iconSize = "md",
-  className,
-  size = "md",
-  color = "primary",
-}: Props) {
+export function IconContainer({ icon, iconClassName, iconSize = "md", className, size = "md" }: Props) {
   const iconColorClass = "text-foreground";
 
   return (
-    <div aria-hidden className={cn(iconContainerVariants({ size, color }), className)}>
+    <div aria-hidden className={cn(iconContainerVariants({ size }), className)}>
       <Icon className={cn(iconColorClass, iconClassName)} icon={icon} size={iconSize} />
     </div>
   );

@@ -3,7 +3,7 @@ import type { MessagingIngestRepo } from "../messaging-ingest.repo";
 import type { MessagingAttendee, IngestMessage } from "../../messaging.schema";
 import type { ConnectedAccount, MessagingThreadType } from "@/generated/prisma";
 import type { UnipileChat, UnipileMessage } from "../../unipile.schema";
-import type { BackfillConnectedAccountRepo } from "./backfill.repo";
+import type { BackfillConnectedAccountRepo } from "./backfill-connected-account.repo";
 import type { PageResult } from "./paginate";
 
 import { z } from "zod";

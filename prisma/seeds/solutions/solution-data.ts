@@ -4,6 +4,7 @@ import { identityKeys, normalizedIdentity } from "@/features/records/record-iden
 import type { RecordAddress, RecordModel, RecordScalar } from "@/features/records/record-model.schema";
 import type { RecordIdentityProvider } from "@/generated/prisma";
 import { eventVia, type EventVia } from "@/core/types/event-via";
+import { MINUTE_MS } from "@/core/utils/date";
 
 import { fixtureId, workspaceFixtureId } from "../helpers";
 import { TEAM_MEMBER_IDS } from "../team";
@@ -213,7 +214,7 @@ function scalar(
       return {
         kind: "range",
         start: start.toISOString(),
-        end: new Date(start.getTime() + input.minutes * 60_000).toISOString(),
+        end: new Date(start.getTime() + input.minutes * MINUTE_MS).toISOString(),
       };
     }
     case "address":

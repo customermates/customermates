@@ -31,7 +31,7 @@ function FailedPaymentStrip({ plan }: { plan: SubscriptionDto["plan"] }) {
   return (
     <PlanBanner
       action={
-        <Button asChild size="sm" variant="ink">
+        <Button asChild size="sm">
           <IntlLink href={settingsHref("billing")}>{t("PlanBanner.reviewPayment")}</IntlLink>
         </Button>
       }

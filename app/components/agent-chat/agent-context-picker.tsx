@@ -23,7 +23,7 @@ import { reportApplicationError, runUserAction } from "@/core/errors/report-appl
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { actorScope } from "@/core/utils/browser-storage";
 import { cn } from "@/core/utils/cn";
-import { useDebouncedValue } from "@/core/utils/use-debounced-value";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import {
   AGENT_CONTEXT_ATTACHMENT_LIMIT,
   agentContextAttachmentKey,
@@ -356,7 +356,7 @@ function ContextRow({
 
       <span className="min-w-0 flex-1 truncate">{displayLabel ?? candidate.context.label}</span>
 
-      {typeLabel && <span className="shrink-0 text-[11px] text-muted-foreground">{typeLabel}</span>}
+      {typeLabel && <span className="shrink-0 text-micro text-muted-foreground">{typeLabel}</span>}
 
       {selected && <Check aria-hidden className="size-3.5 text-primary" />}
     </CommandItem>

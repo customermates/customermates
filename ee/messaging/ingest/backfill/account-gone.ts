@@ -1,4 +1,4 @@
-import type { BackfillConnectedAccountRepo } from "./backfill.repo";
+import type { BackfillConnectedAccountRepo } from "./backfill-connected-account.repo";
 import type { PageResult } from "./paginate";
 
 import { ConnectedAccountStatus } from "@/generated/prisma";

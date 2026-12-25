@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 
-import { PrismaRoutineEventAccess } from "../prisma-routine-event-access.repository";
+import { PrismaRoutineEventAccessRepo } from "../prisma-routine-event-access.repository";
 
 const databaseUrl = getLocalDatabaseTestUrl();
 const describeDatabase = databaseUrl ? describe : describe.skip;
@@ -25,7 +25,7 @@ describeDatabase("routine event access against PostgreSQL", () => {
   const inactiveOwnerId = randomUUID();
   const crossCompanyOwnerId = randomUUID();
 
-  const access = new PrismaRoutineEventAccess(createTestRecordRecipientReader());
+  const access = new PrismaRoutineEventAccessRepo(createTestRecordRecipientReader());
 
   beforeAll(async () => {
     await client.connect();

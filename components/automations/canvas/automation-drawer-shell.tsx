@@ -18,7 +18,7 @@ import { useIsWiderThan } from "@/hooks/use-media-query";
 
 export type AutomationRuntimeBadge = {
   label: string;
-  variant: "secondary" | "ink" | "outline";
+  variant: "secondary" | "default" | "outline";
 };
 
 export type AutomationDrawerMeta = {
@@ -138,7 +138,7 @@ export const AutomationDrawerShell = observer(function AutomationDrawerShell({
         {notices && <div className="flex flex-col gap-2 px-6 pt-4">{notices}</div>}
 
         {wide ? (
-          <div className="grid h-[min(40rem,calc(100dvh-16rem))] min-h-[28rem] grid-cols-[minmax(0,1fr)_22.5rem]">
+          <div className="grid h-[min(40rem,calc(100dvh-16rem))] min-h-112 grid-cols-[minmax(0,1fr)_22.5rem]">
             <div className="relative min-h-0 border-e pb-[var(--unsaved-changes-bar-space,0px)]">{canvas}</div>
 
             <aside

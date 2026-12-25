@@ -1,6 +1,6 @@
 import type { Subscription } from "@/generated/prisma";
 
-export abstract class CreateCheckoutCompanyRepo {
+export abstract class CreateCheckoutSessionRepo {
   abstract getSubscriptionOrThrow(): Promise<Subscription>;
 
   abstract claimCheckoutStart(args: {

@@ -50,7 +50,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({
 
 vi.mock("@/components/data-view/use-data-view-sync", () => ({ useDataViewSync: vi.fn() }));
 
-vi.mock("@/hooks/use-mobile", () => ({ useIsMobile: () => harness.isMobile }));
+vi.mock("@/hooks/use-is-mobile", () => ({ useIsMobile: () => harness.isMobile }));
 
 vi.mock("@/components/data-view/data-view-toolbar", () => ({
   DataViewToolbar: ({ actions }: { actions: { id: string; label: string }[] }) =>
@@ -61,7 +61,7 @@ vi.mock("@/components/data-view/data-view-toolbar", () => ({
     ),
 }));
 
-vi.mock("@/components/data-view/header/pagination", () => ({
+vi.mock("@/components/data-view/header/data-view-pagination", () => ({
   DataViewPagination: () => createElement("div", { "data-pagination": true }),
 }));
 

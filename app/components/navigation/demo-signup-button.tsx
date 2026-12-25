@@ -30,7 +30,7 @@ export function DemoSignupButton() {
         {t("DemoSignup.note")}
       </p>
 
-      <Button asChild className="w-full" size="sm" variant="ink">
+      <Button asChild className="w-full" size="sm">
         <a data-demo-signup="" href={href}>
           {t("DemoSignup.cta")}
 

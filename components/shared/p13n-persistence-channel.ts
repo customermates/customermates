@@ -1,8 +1,10 @@
+import type { RootStore } from "@/core/stores/root.store";
 import type { UpsertP13nData } from "@/features/p13n/upsert-p13n.interactor";
 
-import { upsertP13nAction } from "@/app/actions";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
+
+type SaveP13n = RootStore["p13nActions"]["upsertP13nAction"];
 
 type PersistenceChannel = {
   latest: UpsertP13nData;
@@ -17,7 +19,7 @@ export function latestP13nSnapshot<T extends UpsertP13nData>(channelKey: string)
   return persistenceChannels.get(channelKey)?.latest as T | undefined;
 }
 
-function flushP13nPersistence(channelKey: string) {
+function flushP13nPersistence(channelKey: string, save: SaveP13n) {
   const channel = persistenceChannels.get(channelKey);
   if (!channel) return;
 
@@ -34,17 +36,17 @@ function flushP13nPersistence(channelKey: string) {
   channel.running = true;
   void Promise.resolve()
     .then(async () => {
-      const result = await upsertP13nAction(snapshot);
+      const result = await save(snapshot);
       if (!result.ok) toastZodErrorTree(result.error);
     })
     .catch(reportApplicationError)
     .finally(() => {
       channel.running = false;
-      if (channel.pending && channel.timer === null) flushP13nPersistence(channelKey);
+      if (channel.pending && channel.timer === null) flushP13nPersistence(channelKey, save);
     });
 }
 
-export function scheduleP13nPersistence(channelKey: string, snapshot: UpsertP13nData, delayMs = 0) {
+export function scheduleP13nPersistence(channelKey: string, snapshot: UpsertP13nData, save: SaveP13n, delayMs = 0) {
   let channel = persistenceChannels.get(channelKey);
   if (!channel) {
     channel = { latest: snapshot, pending: null, running: false, timer: null };
@@ -56,8 +58,8 @@ export function scheduleP13nPersistence(channelKey: string, snapshot: UpsertP13n
   if (channel.timer !== null) window.clearTimeout(channel.timer);
   channel.timer = null;
   if (delayMs <= 0) {
-    flushP13nPersistence(channelKey);
+    flushP13nPersistence(channelKey, save);
     return;
   }
-  channel.timer = window.setTimeout(() => flushP13nPersistence(channelKey), delayMs);
+  channel.timer = window.setTimeout(() => flushP13nPersistence(channelKey, save), delayMs);
 }

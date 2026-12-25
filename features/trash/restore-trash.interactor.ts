@@ -9,6 +9,7 @@ import { INTERACTIVE_COMPANY_LOCK_WAIT_MS, runInTransaction } from "@/core/decor
 import { failNotFound } from "@/core/validation/interactor-failure-server";
 import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { MINUTE_MS } from "@/core/utils/date";
 import {
   RestoreTrashSchema,
   type RestoreTrashData,
@@ -17,7 +18,7 @@ import {
 } from "./trash.schema";
 import { itemsByHandler, trashVisibility } from "./trash-handlers";
 
-const RESTORE_TIMEOUT_MS = 60000;
+const RESTORE_TIMEOUT_MS = MINUTE_MS;
 
 @TenantInteractor()
 export class RestoreTrashInteractor extends AuthenticatedInteractor<RestoreTrashData, TrashRestoreResult> {

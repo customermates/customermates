@@ -261,7 +261,7 @@ try {
   }
   let stagedOperation: Record<string, number | boolean> | null = null;
   if (values.staged) {
-    const { RecordConfigurationService } = await import("../features/records/configuration.service");
+    const { RecordConfigurationService } = await import("../features/records/record-configuration.service");
     const { ApplyRecordConfigurationInteractor } = await import("../features/records/apply-record-configuration.interactor");
     const { RecordConfigurationWriter } = await import("../features/records/record-configuration-writer");
     const { ConfigurationChangeSchema } = await import("../features/records/configuration.schema");

@@ -224,7 +224,6 @@ export const UnipileCalendarSchema = z.looseObject({
   color: z.string().nullish(),
   timezone: z.string().nullish(),
 });
-export type UnipileCalendar = z.infer<typeof UnipileCalendarSchema>;
 
 export const UnipileInboxSchema = z.looseObject({
   id: z.string(),

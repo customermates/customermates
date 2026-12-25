@@ -20,6 +20,7 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { MINUTE_MS } from "@/core/utils/date";
 import { retryAfterPhrase } from "../retry-after.server";
 import { isUnipileResourceNotFound, isUnipileTimeout } from "../messaging.service";
 import { isDraftThreadId } from "../provider";
@@ -41,7 +42,7 @@ import type { SendEmailRepo } from "./send-email.repo";
 import type { EmailFileAttachments } from "./email-file-attachments";
 import { EMAIL_FILE_ATTACHMENTS_MAX_COUNT } from "./email-file-attachments";
 
-const DUPLICATE_OUTBOUND_WINDOW_MS = 60_000;
+const DUPLICATE_OUTBOUND_WINDOW_MS = MINUTE_MS;
 const ADOPT_EMAIL_TIMEOUT_MS = 5_000;
 
 const AttendeeSchema = z.object({

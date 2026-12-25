@@ -5,7 +5,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { RootDocument } from "@/app/root-document";
-import { PublicAdAttributionConsentCard } from "@/components/acquisition/public-ad-attribution-consent";
+import { PublicAdAttributionConsent } from "@/app/components/acquisition/public-ad-attribution-consent";
 import { editionRobotsMetadata } from "@/core/seo/edition-robots";
 import { env } from "@/env";
 import { ROUTING_LOCALES, isContentLocale } from "@/i18n/locale-registry";
@@ -44,7 +44,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <RootDocument displayLanguage={locale} messages={messages}>
       {children}
 
-      {env.APP_MODE === "cloud" && isContentLocale(locale) ? <PublicAdAttributionConsentCard /> : null}
+      {env.APP_MODE === "cloud" && isContentLocale(locale) ? <PublicAdAttributionConsent /> : null}
     </RootDocument>
   );
 }

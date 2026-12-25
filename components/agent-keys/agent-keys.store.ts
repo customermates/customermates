@@ -9,12 +9,6 @@ import { BaseStore } from "@/core/base/base.store";
 import { actionData } from "@/core/utils/action-data";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 
-import {
-  deleteAgentProviderKeyAction,
-  refreshAgentProviderKeysAction,
-  testAgentProviderKeyAction,
-} from "./agent-key-actions";
-
 export class AgentKeysStore extends BaseStore {
   items: AgentProviderKeyDto[] = [];
   busyId: string | null = null;
@@ -40,7 +34,7 @@ export class AgentKeysStore extends BaseStore {
   };
 
   refresh = async () => {
-    const { keys } = await actionData(refreshAgentProviderKeysAction());
+    const { keys } = await actionData(this.rootStore.agentKeyActions.refreshAgentProviderKeysAction());
     runInAction(() => this.setItems(keys));
   };
 
@@ -49,7 +43,7 @@ export class AgentKeysStore extends BaseStore {
       this.busyId = id;
     });
     try {
-      const result = await testAgentProviderKeyAction({ id });
+      const result = await this.rootStore.agentKeyActions.testAgentProviderKeyAction({ id });
       if (!result.ok) {
         toastZodErrorTree(result.error);
         return false;
@@ -66,7 +60,7 @@ export class AgentKeysStore extends BaseStore {
 
   remove = async (id: string): Promise<boolean> => {
     return this.rootStore.loadingOverlayStore.withLoading(async () => {
-      const result = await deleteAgentProviderKeyAction({ id });
+      const result = await this.rootStore.agentKeyActions.deleteAgentProviderKeyAction({ id });
       if (!result.ok) {
         toastZodErrorTree(result.error);
         return false;

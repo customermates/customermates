@@ -4,12 +4,12 @@ import type { CSSProperties } from "react";
 import { getImageProps } from "next/image";
 import { useLocale } from "next-intl";
 
+import { Linkedin, Whatsapp } from "@/components/icons/channel-icon";
 import {
   HOMEPAGE_CAPTURES,
   type HomepageCaptureName,
   homepageCaptureSrc,
-} from "@/app/[locale]/(static)/components/homepage-captures";
-import { Linkedin, Whatsapp } from "@/components/icons/channel-icon";
+} from "@/components/marketing/homepage-captures";
 import { THEME_VARIANTS } from "@/components/marketing/theme-variants";
 import { ASSET_LOCALES, type AssetLocale, assetLocaleFor, contentLocaleOrDefault } from "@/i18n/locale-registry";
 

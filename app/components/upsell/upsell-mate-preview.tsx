@@ -1,7 +1,7 @@
 import { ArrowUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { AppImage } from "@/components/shared/app-image";
+import { ThemedImage } from "@/components/shared/themed-image";
 
 import { UpsellPreviewFrame, UpsellPreviewTitle } from "./upsell-preview-frame";
 
@@ -24,7 +24,7 @@ export function UpsellMatePreview({ className }: Props) {
         </div>
 
         <div className="flex items-start gap-2">
-          <AppImage
+          <ThemedImage
             alt=""
             className="mt-0.5 size-4 shrink-0 rounded-[3px]"
             height={16}

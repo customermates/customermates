@@ -1,24 +1,32 @@
+import { DAY_MS } from "@/core/utils/date";
+
 export type CalendarDate = string;
 
 const CALENDAR_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
-const DAY_MS = 86_400_000;
 
-export function isCalendarDate(value: string): boolean {
-  const match = CALENDAR_DATE.exec(value);
-  if (!match) return false;
-  const [, year, month, day] = match.map(Number);
-  const date = new Date(Date.UTC(year, month - 1, day));
-  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+export function utcTime(year: number, month: number, day: number): number {
+  return new Date(0).setUTCFullYear(year, month - 1, day);
 }
 
 function utcDay(date: CalendarDate): number {
   const match = CALENDAR_DATE.exec(date);
   if (!match) throw new Error(`Invalid calendar date ${date}`);
-  return Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  return utcTime(Number(match[1]), Number(match[2]), Number(match[3]));
 }
 
 function fromUtcDay(time: number): CalendarDate {
   return new Date(time).toISOString().slice(0, 10);
+}
+
+export function calendarDateOrNull(year: number, month: number, day: number): CalendarDate | null {
+  if (year < 1 || year > 9999) return null;
+  const date = new Date(utcTime(year, month, day));
+  return date.getUTCMonth() === month - 1 && date.getUTCDate() === day ? fromUtcDay(date.getTime()) : null;
+}
+
+export function isCalendarDate(value: string): boolean {
+  const match = CALENDAR_DATE.exec(value);
+  return match !== null && calendarDateOrNull(Number(match[1]), Number(match[2]), Number(match[3])) !== null;
 }
 
 export function calendarDateInstant(date: CalendarDate): Date {
@@ -31,7 +39,7 @@ export function calendarDateParts(date: CalendarDate): { year: number; month: nu
 }
 
 export function calendarDateOf(year: number, month: number, day: number): CalendarDate {
-  return fromUtcDay(Date.UTC(year, month - 1, day));
+  return fromUtcDay(utcTime(year, month, day));
 }
 
 export function addCalendarDays(date: CalendarDate, days: number): CalendarDate {

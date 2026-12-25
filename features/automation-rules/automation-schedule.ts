@@ -2,10 +2,11 @@ import type { ScheduleTriggerSchema } from "./automation-rule.schema";
 import type { z } from "zod";
 
 import { nextCronOccurrence, parseCronExpression } from "@/ee/routines/routine-schedule";
+import { HOUR_MS } from "@/core/utils/date";
 
 type ScheduleTrigger = Pick<z.output<typeof ScheduleTriggerSchema>, "cronExpression" | "timezone">;
 
-export const AUTOMATION_SCHEDULE_CATCH_UP_MS = 60 * 60 * 1000;
+export const AUTOMATION_SCHEDULE_CATCH_UP_MS = HOUR_MS;
 
 export function nextScheduleFireAt(trigger: ScheduleTrigger, after: Date): Date | null {
   const parsed = parseCronExpression(trigger.cronExpression);

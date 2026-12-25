@@ -1,5 +1,7 @@
-export const CHECKOUT_PENDING_MS = 15 * 60 * 1000;
-export const CHECKOUT_OVERDUE_MS = 24 * 60 * 60 * 1000;
+import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
+
+export const CHECKOUT_PENDING_MS = 15 * MINUTE_MS;
+export const CHECKOUT_OVERDUE_MS = DAY_MS;
 export const CHECKOUT_POLL_INTERVAL_MS = 3_000;
 
 export const CHECKOUT_STATES = ["none", "pending", "overdue"] as const;

@@ -4,10 +4,10 @@ import {
   getManageDataViewsInteractor,
   getQueryTrashInteractor,
 } from "@/core/di";
+import { jsonObjectOrEmpty } from "@/core/utils/json-object";
 import { AgentActivityContextSchema } from "./agent-activity-context";
 import { describeAgentTool, type AgentActivityDescriptor } from "./agent-activity";
 import { internalToolIdentity } from "./tool-identity";
-import { jsonObjectOrEmpty } from "./agent-json";
 
 export type ResolvedAgentApprovalTarget = {
   activity: AgentActivityDescriptor;

@@ -27,6 +27,7 @@ import type { RecordModel } from "@/features/records/record-model.schema";
 import { recordDto } from "@/features/records/record-dto";
 import { untrustedRecordText, untrustedText } from "@/features/mcp-tools/untrusted-record-content";
 import { containsMarkerToken, markerTokenPath } from "@/core/validation/untrusted-markers";
+import { MINUTE_MS } from "@/core/utils/date";
 import { recordRequestHash } from "@/features/records/record-request-hash";
 import { RecordJournal } from "@/features/records/record-journal";
 import { recordCauseBy } from "@/features/records/record-event-cause";
@@ -390,7 +391,7 @@ export class ImportRecordsInteractor extends AuthenticatedInteractor<ImportMarke
         await this.records.saveReceipt(input.idempotencyKey, this.userId, hash, data);
         return { ok: true as const, data };
       },
-      { timeout: 120_000, companyLockWait: INTERACTIVE_COMPANY_LOCK_WAIT_MS },
+      { timeout: 2 * MINUTE_MS, companyLockWait: INTERACTIVE_COMPANY_LOCK_WAIT_MS },
     ).catch(unwoundFailure);
   }
 

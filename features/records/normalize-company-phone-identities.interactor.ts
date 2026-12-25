@@ -5,11 +5,12 @@ import { z } from "zod";
 import { Enforce } from "@/core/decorators/enforce.decorator";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
+import { MINUTE_MS } from "@/core/utils/date";
 
 import { renormalizedPhoneIdentityValue } from "./phone-identity-value";
 
 const PHONE_IDENTITY_REPAIR_BATCH = 200;
-const PHONE_IDENTITY_REPAIR_TIMEOUT_MS = 60_000;
+const PHONE_IDENTITY_REPAIR_TIMEOUT_MS = MINUTE_MS;
 
 const NormalizeCompanyPhoneIdentitiesSchema = z
   .object({ companyId: z.uuid(), after: z.string().min(1).max(200).nullable() })

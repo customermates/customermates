@@ -15,7 +15,6 @@ import type { PauseRoutineRepo } from "./pause-routine.repo";
 import type { ReconcileRoutineRunsRepo } from "./reconcile-routine-runs.repo";
 import type { ReleaseOwnerRoutinesRepo } from "./release-owner-routines.repo";
 import type { RoutineRunPage } from "./routine-history";
-import { encodeRoutineRunCursor, type RoutineRunCursor } from "./routine-run-cursor";
 import type { RoutineDto, RoutineRunDto } from "./routine.schema";
 import type { RunRoutineNowRepo } from "./run-routine-now.repo";
 import type { StartRoutineRunRepo } from "./start-routine-run.repo";
@@ -48,6 +47,9 @@ import { Transaction } from "@/core/decorators/transaction.decorator";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operators";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { HOUR_MS } from "@/core/utils/date";
+import { encodeDateIdCursor, type DateIdCursor } from "@/core/utils/date-id-cursor";
+import { memberName } from "@/core/utils/member-name";
 import { isAgentTurnStopReason } from "@/ee/agent-chat/agent-turn-request";
 import type { RecordEventSubscriptionRepo } from "@/features/records/record-event-subscription.repo";
 import { userAccessWhere } from "@/features/user/user-access";
@@ -119,10 +121,6 @@ const ROUTINE_RUN_SELECT = {
   updatedAt: true,
   _count: { select: { wikiProposals: true } },
 } as const;
-
-function ownerName(owner: { firstName: string; lastName: string }): string {
-  return `${owner.firstName} ${owner.lastName}`.trim();
-}
 
 function storedRoutineFilters(value: unknown): Filter[] {
   const parsed = FilterSchema.array().safeParse(value);
@@ -406,12 +404,7 @@ export class PrismaRoutineRepo
       select: { id: true, firstName: true, lastName: true, avatarUrl: true },
     });
 
-    return new Map(
-      users.map((user) => [
-        user.id,
-        { label: [user.firstName, user.lastName].filter(Boolean).join(" "), avatarUrl: user.avatarUrl },
-      ]),
-    );
+    return new Map(users.map((user) => [user.id, { label: memberName(user), avatarUrl: user.avatarUrl }]));
   }
 
   private groupWhere({ spec, key, bucket, now }: GroupScope): Prisma.RoutineWhereInput {
@@ -492,7 +485,7 @@ export class PrismaRoutineRepo
     return new Map(rows.map((row) => [row.routineId, row._count._all]));
   }
 
-  async getRoutineRuns(routineId: string, limit: number, decoded: RoutineRunCursor | null): Promise<RoutineRunPage> {
+  async getRoutineRuns(routineId: string, limit: number, decoded: DateIdCursor | null): Promise<RoutineRunPage> {
     const rows = await this.prisma.routineRun.findMany({
       where: {
         routineId,
@@ -557,8 +550,7 @@ export class PrismaRoutineRepo
 
     return {
       runs,
-      nextCursor:
-        rows.length > limit && last ? encodeRoutineRunCursor({ createdAt: last.createdAt, id: last.id }) : null,
+      nextCursor: rows.length > limit && last ? encodeDateIdCursor({ createdAt: last.createdAt, id: last.id }) : null,
     };
   }
 
@@ -905,7 +897,7 @@ export class PrismaRoutineRepo
         companyId: this.companyId,
         routineId: routine.id,
         executedByUserId,
-        executedByName: ownerName(routine.owner),
+        executedByName: memberName(routine.owner),
         status: RoutineRunStatus.queued,
         triggerKind: RoutineTriggerKind.schedule,
         scheduledFor: now,
@@ -1000,7 +992,7 @@ export class PrismaRoutineRepo
           companyId: routine.companyId,
           routineId: args.routineId,
           executedByUserId: routine.ownerUserId,
-          executedByName: ownerName(routine.owner),
+          executedByName: memberName(routine.owner),
           status: RoutineRunStatus.queued,
           triggerKind: routine.triggerKind,
           scheduledFor: args.expectedNextRunAt,
@@ -1368,7 +1360,7 @@ export class PrismaRoutineRepo
         const hourlyCount = await this.prisma.routineRun.count({
           where: {
             routineId: routine.id,
-            createdAt: { gt: new Date(args.now.getTime() - 3_600_000) },
+            createdAt: { gt: new Date(args.now.getTime() - HOUR_MS) },
             status: { not: RoutineRunStatus.skipped },
           },
         });
@@ -1379,7 +1371,7 @@ export class PrismaRoutineRepo
             companyId: args.companyId,
             routineId: routine.id,
             executedByUserId: routine.ownerUserId,
-            executedByName: ownerName(routine.owner),
+            executedByName: memberName(routine.owner),
             status: RoutineRunStatus.queued,
             triggerKind: RoutineTriggerKind.event,
             triggerEvent: args.event,

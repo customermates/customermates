@@ -13,7 +13,15 @@ const WIDTHS: Record<"border" | "ring" | "outline", RegExp> = {
 };
 const LINE_STYLE = /^outline-(solid|none|hidden)$/;
 const LINE_INSIDE = /^-outline-offset-\d+$/;
+const STATE_OF_ANOTHER = /^(?:peer|group)-/;
+const ATTRIBUTE = /^(?:aria|data)-/;
 const KEYBOARD = ["focus-visible"];
+
+/** Among equals the style sheet ends with what counts: a neighbour or parent, then pointer and keyboard, then attributes. */
+function strengthOf(condition: string): number {
+  if (STATE_OF_ANOTHER.test(condition)) return 0.9;
+  return ATTRIBUTE.test(condition) ? 1.1 : 1;
+}
 
 export const THEMES = Object.keys(COLOURS) as Theme[];
 
@@ -33,6 +41,11 @@ export class ControlLook {
         const parts = className.match(PARTS) ?? [];
         return { conditions: parts.slice(0, -1), utility: parts.at(-1) ?? "" };
       });
+  }
+
+  /** The colour the control paints itself. Null: it lies on the surface under it. */
+  ground(theme: Theme, state: string[] = []): Color | null {
+    return this.paint("bg", theme, state);
   }
 
   textContrast(theme: Theme, ground: string, state: string[] = []): number {
@@ -109,7 +122,8 @@ export class ControlLook {
     let winner: { value: Value; strength: number } | null = null;
     for (const { conditions, utility } of this.matching(theme, state)) {
       const value = read(utility);
-      if (value && conditions.length >= (winner?.strength ?? 0)) winner = { value, strength: conditions.length };
+      const strength = conditions.reduce((sum, condition) => sum + strengthOf(condition), 0);
+      if (value && strength >= (winner?.strength ?? 0)) winner = { value, strength };
     }
     return winner?.value ?? null;
   }

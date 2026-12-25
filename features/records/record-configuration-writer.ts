@@ -1,6 +1,6 @@
 import { unwindFailure } from "@/core/validation/failure-unwind";
 import type { RecordRepo } from "./record.repo";
-import type { PreparedConfiguration } from "./configuration.service";
+import type { PreparedConfiguration } from "./record-configuration.service";
 import type { RecordModel, RecordRef } from "./record-model.schema";
 import type { WebhookPauseNotifier } from "@/features/webhook/webhook-pause-notifier";
 import { CustomErrorCode } from "@/core/validation/validation.types";

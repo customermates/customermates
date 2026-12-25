@@ -1,5 +1,5 @@
 import type { RecordRepo } from "./record.repo";
-import type { PreparedConfiguration } from "./configuration.service";
+import type { PreparedConfiguration } from "./record-configuration.service";
 import type { RecordModel, RecordRef } from "./record-model.schema";
 import type { RecordEventPayload, RecordOperationCause } from "./record-event.schema";
 

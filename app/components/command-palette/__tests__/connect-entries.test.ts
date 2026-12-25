@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import type { CommandEnvironment } from "@/components/keyboard/command-registry";
+import type { CommandEnvironment } from "@/core/navigation/command-registry";
 import type { PaletteTranslator } from "../palette-entries";
 
 import messages from "@/i18n/locales/en.json";
 import { Action, Resource } from "@/generated/prisma";
-import { CONNECT_INTENT_AI_CLIENTS, connectedChannels, readConnectIntent } from "@/components/keyboard/connect-intent";
+import { CONNECT_INTENT_AI_CLIENTS, connectedChannels, readConnectIntent } from "@/core/navigation/connect-intent";
 import { markConnectedEntries, staticEntries } from "../palette-entries";
 import { rankCandidates } from "../command-palette-search";
 

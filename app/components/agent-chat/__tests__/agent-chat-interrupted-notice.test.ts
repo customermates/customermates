@@ -19,7 +19,7 @@ vi.mock("next-intl", async (importOriginal) => ({
 vi.mock("@/core/stores/root-store.provider", () => ({
   useRootStore: () => ({ agentChatStore: {} }),
 }));
-vi.mock("@/core/utils/use-copy-to-clipboard", () => ({
+vi.mock("@/hooks/use-copy-to-clipboard", () => ({
   useCopyToClipboard: () => vi.fn(),
 }));
 vi.mock("@/components/ai-elements/message", () => ({

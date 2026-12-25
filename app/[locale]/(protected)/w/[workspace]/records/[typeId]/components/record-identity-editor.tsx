@@ -31,7 +31,7 @@ import { EntityDetailFieldDragHandle } from "@/components/entity-detail/entity-d
 import { CHANNEL_GROUPS, channelGroup, channelLabelKey } from "@/features/records/record-identity-provider";
 import { SelectionOptionsSkeleton } from "@/components/forms/selection-loading";
 import { runUserAction } from "@/core/errors/report-application-error";
-import { useClientReady } from "@/hooks/use-client-ready";
+import { useClientReady } from "@/core/utils/use-client-ready";
 import { encodeGetParams } from "@/core/utils/get-params";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FilterOperatorKey } from "@/core/base/base-query-builder";

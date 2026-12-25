@@ -1,6 +1,8 @@
 import type { JsonSchema } from "../tool-definitions";
 
-import { SCHEMA_MAPS, VALUE_KEYWORDS, isObject } from "./schema-keywords";
+import { isJsonObject } from "@/core/utils/json-object";
+
+import { SCHEMA_MAPS, VALUE_KEYWORDS } from "./schema-keywords";
 
 const NO_NUL_PATTERN = "^[^\\u0000]*$";
 const LENGTH_LIMIT_WORTH_ADVERTISING = 100_000;
@@ -15,7 +17,7 @@ function isRedundant(key: string, value: unknown, node: Record<string, unknown>)
 
 function slimNode(node: unknown): unknown {
   if (Array.isArray(node)) return node.map(slimNode);
-  if (!isObject(node)) return node;
+  if (!isJsonObject(node)) return node;
   return Object.fromEntries(
     Object.entries(node)
       .filter(([key, value]) => !isRedundant(key, value, node))
@@ -27,7 +29,7 @@ function slimNode(node: unknown): unknown {
 }
 
 function slimMap(map: unknown): unknown {
-  if (!isObject(map)) return map;
+  if (!isJsonObject(map)) return map;
   return Object.fromEntries(Object.entries(map).map(([name, schema]) => [name, slimNode(schema)]));
 }
 

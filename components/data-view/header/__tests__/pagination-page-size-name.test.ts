@@ -7,7 +7,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("mobx-react-lite", () => ({ observer: <T>(component: T) => component }));
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 
-import { DataViewPagination } from "../pagination";
+import { DataViewPagination } from "../data-view-pagination";
 
 type Item = { id: string };
 

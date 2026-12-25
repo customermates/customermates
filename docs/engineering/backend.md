@@ -21,18 +21,18 @@ No-tenant system example: `features/contact/send-contact-inquiry.interactor.ts`.
 | Decorator | Use |
 | --- | --- |
 | `@TenantInteractor(permission?)` | Establishes user, company, RBAC and tenant context |
-| `@SystemInteractor` | Public forms, crons, webhooks, workflow steps |
+| `@SystemInteractor` | Public forms, crons, webhooks, workflow steps, and a step that members, operators and jobs share (`ee/routines/release-owner-routines.interactor.ts`) |
 | `@OperatorInteractor` | Platform operator console (`ee/operator/`); requires a fresh interactive operator session |
 | `@OperatorReadInteractor` | Operator reads that an operator API key may also call |
 | `@AllowInDemoMode` | Marks an interactor as callable in demo mode; without it `@TenantInteractor` and `@SystemInteractor` refuse the call there. On reads, never on writes |
-| `@Validate` | Async Zod parse plus async `superRefine`; required for untrusted MCP, REST and public input |
+| `@Validate` | Async Zod parse plus async `superRefine`; the check for what a route, an MCP tool or a server action hands in |
 | `@ValidateOutput` | Parses the returned data with the DTO schema; a mismatch throws |
 | `@Enforce` | Sync parse for trusted internal calls only; throws on invalid input and cannot run a schema with an async refinement |
 | `@Transaction` | Runs the method in the request transaction (joins an open one), takes the per-workspace advisory lock and rolls back on a failure result |
 | `@Write` | Mutation sequence: parse, optional existence precheck, transaction, optional output parse |
 | `@BypassTenantGuard` | Runs one repository method without tenant context; only on methods whose name carries `Unscoped` |
 
-Before its schema runs, `@Validate` (and so `@Write`) refuses any string value or object key with a null character (`mustNotContainNullChars`) or an incomplete UTF-16 character (`mustNotContainInvalidChars`) at its path (`core/validation/text-input-guard.ts`), because PostgreSQL cannot store either; incoming webhook bodies get the same check and are logged as `rejected_payload`. `@Validate` and `@Write` return `Validated<T>`: input, precheck and expected business failures come back as structured Zod results, `{ ok: false, error: ZodError }`. Callers that do not branch may use `unwrapValidated`. Repositories never create business errors. Interactors called by an `app/api` route or MCP tool never use `@Enforce`, so malformed input there (for example a bad id) is a failure result, not a thrown error. Server actions are outside that guarantee.
+Before its schema runs, `@Validate` (and so `@Write`) refuses any string value or object key with a null character (`mustNotContainNullChars`) or an incomplete UTF-16 character (`mustNotContainInvalidChars`) at its path (`core/validation/text-input-guard.ts`), because PostgreSQL cannot store either; incoming webhook bodies get the same check and are logged as `rejected_payload`. `@Validate` and `@Write` return `Validated<T>`: input, precheck and expected business failures come back as structured Zod results, `{ ok: false, error: ZodError }`. Callers that do not branch may use `unwrapValidated`. Repositories never create business errors. Interactors called by an `app/api` route, an MCP tool or a server action never use `@Enforce`, so malformed input there (for example a bad id) is a failure result, not a thrown error. The interactors behind a shared booking, form or list page parse their input themselves and answer with a result of their own.
 
 Wiki mutation server actions return `{ ok: true, data }` or `{ ok: false, failure }` via `serializeTypedResult`, preserving failure kind and issues. A transaction admission conflict unwinds with a standard `Error` and typed cause, never message matching or a feature-specific subclass.
 
@@ -156,7 +156,7 @@ A workspace names its own lists. Each record type carries `label` and `pluralLab
 - Inject repositories into interactor constructors, never through helper parameters. One class per file, including abstract ports, dispatchers, listeners and test helpers. Keep constructor signatures and runtime identities; use plain factory test doubles where inheritance is unnecessary.
 - Format with `eslint --fix`; Prettier runs through ESLint and reads `.prettierrc.json` (`printWidth: 120`).
 - Demo mode hides nothing: render every write control; the interactor refuses the write and the client shows a toast. Never gate UI on `appMode === "demo"`. Reads may refresh derived indexes, also in demo mode: the Knowledge Base reads sync stale links and sections and save the map layout (`features/wiki/get-wiki-graph.interactor.ts`, `search-wiki-pages.interactor.ts`).
-- No comments in product code (`tests/conventions/no-comments.test.ts`): the test scans `app`, `components`, `features`, `ee`, `core`, `workflows`, `i18n`, `constants`, `hooks` and `packages` and allows only tool directives (`eslint-`, `@ts-`, `prettier-`) and triple-slash references. Tests, scripts, `prisma/` and root configuration files are outside the scan; comments there explain what the code cannot, such as why a convention test or a configuration value exists.
+- No comments in product code (`tests/conventions/no-comments.test.ts`): the test scans `app`, `components`, `features`, `ee`, `core`, `workflows`, `i18n`, `constants`, `hooks` and `packages` and allows only tool directives (`eslint-`, `@ts-`, `prettier-`) and triple-slash references. `tests/`, scripts, `prisma/` and root configuration files are outside the scan; comments there explain what the code cannot, such as why a convention test or a configuration value exists.
 - No `console.*` as production observability. Expected outcomes are typed return values or persisted retry state; a handled unexpected failure is captured once with tenant-safe context.
 - Keep user-visible errors localized and actionable. Match the nearest established surface before adding a pattern.
 - When review establishes a durable rule, encode it as a convention test if it can be checked mechanically, then update this page only if the test cannot carry the reason.

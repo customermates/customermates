@@ -4,7 +4,7 @@ import type { OnboardingTemplateCard } from "@/features/onboarding-templates/onb
 
 import { getLocale } from "next-intl/server";
 
-import { templateDeployment } from "@/core/templates/template-deployment";
+import { templateDeployment } from "@/features/templates/template-deployment";
 import { offeredTemplateCards } from "@/features/onboarding-templates/onboarding-template-offer";
 import { appLocaleOrDefault } from "@/i18n/locale-registry";
 

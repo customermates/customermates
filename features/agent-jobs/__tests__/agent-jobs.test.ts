@@ -34,7 +34,7 @@ import type { AgentRuntimeAvailability } from "@/features/automation-rules/agent
 import { runInCausation } from "@/core/decorators/causation-context";
 import { runWithTenant } from "@/core/decorators/tenant-context";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { encodeAgentJobCursor } from "../agent-job-cursor";
+import { encodeDateIdCursor } from "@/core/utils/date-id-cursor";
 import { composeAgentJobPrompt } from "../agent-job-prompt";
 import { AutomationRunTriggerSource } from "../agent-job-trigger-source";
 import {
@@ -616,7 +616,7 @@ describe("reading the run history", () => {
     const bad = await list({ cursor: "not-a-cursor" });
     expect(bad.ok).toBe(false);
     expect(issue(bad).error).toBe(CustomErrorCode.agentJobCursorInvalid);
-    expect((await list({ cursor: encodeAgentJobCursor({ createdAt: NOW, id: "x" }) })).ok).toBe(true);
+    expect((await list({ cursor: encodeDateIdCursor({ createdAt: NOW, id: "x" }) })).ok).toBe(true);
   });
 
   it("shows a member their own runs and an administrator everyone's", async () => {

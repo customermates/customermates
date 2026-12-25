@@ -62,7 +62,7 @@ export const DEMO_RECORD_LIST_PATHS = {
   tasks: `/records/${DEMO_RECORD_TYPE_IDS.tasks}`,
 } as const;
 
-export function demoWorkspaceSlug(uiLocale: string, solutionId: SolutionId = DEMO_DEFAULT_SOLUTION_ID): string {
+function demoWorkspaceSlug(uiLocale: string, solutionId: SolutionId = DEMO_DEFAULT_SOLUTION_ID): string {
   return findSolution(solutionId).workspaceSlugs[solutionDataLocaleForUiLocale(uiLocale)];
 }
 

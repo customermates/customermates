@@ -10,8 +10,8 @@ const mockEnv = vi.hoisted(() => ({
 
 vi.mock("@/env", () => ({ env: mockEnv }));
 vi.mock("@/app/root-document", () => ({ RootDocument: () => null }));
-vi.mock("@/components/acquisition/public-ad-attribution-consent", () => ({
-  PublicAdAttributionConsentCard: () => null,
+vi.mock("@/app/components/acquisition/public-ad-attribution-consent", () => ({
+  PublicAdAttributionConsent: () => null,
 }));
 
 import { ROUTING_LOCALES } from "@/i18n/locale-registry";

@@ -16,6 +16,7 @@ import {
 } from "@/ee/agent-chat/agent-credit-policy";
 import { env } from "@/env";
 import { GIB } from "@/core/commercial/plan-catalog";
+import { memberName } from "@/core/utils/member-name";
 import type { AgentUsageRepo } from "@/ee/agent-chat/agent-usage.repo";
 import { isAwaitingFirstPlan } from "@/ee/subscription/entitlements";
 
@@ -402,7 +403,7 @@ export class PrismaOperatorRepo
       userId: user.id,
       companyId: user.companyId,
       email: user.email,
-      displayName: `${user.firstName} ${user.lastName}`.trim(),
+      displayName: memberName(user),
       status: user.status,
       isPlatformOperator: identity?.isPlatformOperator ?? false,
       authEmailVerified: identity?.emailVerified ?? false,

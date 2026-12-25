@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { Avatar } from "@/components/ui/avatar";
 import { AppChip } from "@/components/chip/app-chip";
+import { memberName } from "@/core/utils/member-name";
 
 import { FormAutocomplete } from "./form-autocomplete";
 import { FormAutocompleteItem } from "./form-autocomplete-item";
@@ -20,10 +21,6 @@ type Props = Omit<ComponentProps<typeof FormAutocomplete<MultiSelectAvatarItem>>
   onChipClick?: (key: string) => void;
 };
 
-function fullName(first?: string | null, last?: string | null): string {
-  return `${first ?? ""} ${last ?? ""}`.trim();
-}
-
 export function FormAutocompleteAvatar({ items = [], onChipClick, ...props }: Props) {
   const t = useTranslations();
   return (
@@ -37,7 +34,7 @@ export function FormAutocompleteAvatar({ items = [], onChipClick, ...props }: Pr
               <Avatar name={[item.data?.firstName, item.data?.lastName]} size="sm" src={item.data?.avatarUrl} />
             }
           >
-            {fullName(item.data?.firstName, item.data?.lastName) || t("Common.inputs.unavailableSelection")}
+            {memberName(item.data ?? {}) || t("Common.inputs.unavailableSelection")}
           </AppChip>
         ))
       }
@@ -46,13 +43,13 @@ export function FormAutocompleteAvatar({ items = [], onChipClick, ...props }: Pr
     >
       {(item) =>
         FormAutocompleteItem({
-          textValue: fullName(item.firstName, item.lastName),
+          textValue: memberName(item),
 
           children: (
             <div className="flex items-center">
               <Avatar className="mr-3" name={[item.firstName, item.lastName]} size="sm" src={item.avatarUrl} />
 
-              <span className="block truncate">{fullName(item.firstName, item.lastName)}</span>
+              <span className="block truncate">{memberName(item)}</span>
             </div>
           ),
         })

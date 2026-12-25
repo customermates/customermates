@@ -4,10 +4,11 @@ import type { SearchCatalogIndexScheduler } from "@/features/command-palette/sea
 import * as ErrorReporter from "@/core/observability/server";
 
 import { UserAccessor } from "@/core/base/user-accessor";
+import { MINUTE_MS } from "@/core/utils/date";
 
 import { isWikiSemanticSearchAvailable } from "./wiki-embedding.service";
 
-const SEARCH_CATALOG_REDISPATCH_MS = 600_000;
+const SEARCH_CATALOG_REDISPATCH_MS = 10 * MINUTE_MS;
 const lastDispatch = new Map<string, number>();
 
 export class SearchCatalogIndexDispatcher extends UserAccessor implements SearchCatalogIndexScheduler {

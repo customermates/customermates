@@ -2,8 +2,9 @@ import type { BackgroundTaskService } from "@/core/utils/background-task.service
 import type { RecordFileIndexRepo } from "./record-file-index.repo";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
+import { MINUTE_MS } from "@/core/utils/date";
 
-const RECORD_FILE_INDEX_STALL_MS = 10 * 60_000;
+const RECORD_FILE_INDEX_STALL_MS = 10 * MINUTE_MS;
 const RECORD_FILE_INDEX_SWEEP_WORKSPACES = 50;
 
 @SystemInteractor

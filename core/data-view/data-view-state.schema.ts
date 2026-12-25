@@ -10,7 +10,7 @@ import { zx } from "@/core/validation/validation.utils";
 import { SurfaceKeySchema } from "./data-view-identity.schema";
 import { CalendarViewConfigSchema } from "./calendar-view-config.schema";
 
-export { SurfaceKeySchema, ViewKeySchema, type ViewKey } from "./data-view-identity.schema";
+export { SurfaceKeySchema, ViewKeySchema } from "./data-view-identity.schema";
 
 export const DATA_VIEW_PAGE_SIZES = [5, 10, 25, 100] as const;
 

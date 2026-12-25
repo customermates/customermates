@@ -10,7 +10,7 @@ import { parseCaptureSolutionsArgs, type CaptureSolutionsOptions } from "./lib/c
 import { solutionNavPreview, solutionNavRouteForPlanItem } from "./lib/solution-nav-routes";
 
 import { SIDEBAR_MIN_WIDTH, SIDEBAR_WIDTH_COOKIE_NAME } from "@/components/layout/sidebar-width";
-import { HOMEPAGE_CAPTURE_PROVENANCE } from "@/app/[locale]/(static)/components/homepage-capture-provenance";
+import { HOMEPAGE_CAPTURE_PROVENANCE } from "@/components/marketing/homepage-capture-provenance";
 import {
   SOLUTION_CAPTURE_VIEWPORT,
   SOLUTION_NAV_CAPTURE_CLIP,

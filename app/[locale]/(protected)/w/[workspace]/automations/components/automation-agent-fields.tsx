@@ -32,7 +32,7 @@ type Props = {
   onChange: (effect: DraftAgent) => void;
 };
 
-export function AgentSettingsLink({ canOpen }: { canOpen: boolean }) {
+function AgentSettingsLink({ canOpen }: { canOpen: boolean }) {
   const t = useTranslations();
   if (!canOpen) return <span data-agent-settings-ask="">{t("Automations.agent.askAdmin")}</span>;
   return (

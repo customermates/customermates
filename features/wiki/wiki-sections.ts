@@ -1,11 +1,10 @@
-import { createHash } from "node:crypto";
-
 import {
   retrievalEmbeddingText,
   retrievalSectionLabel,
   retrievalSectionParts,
 } from "@/core/retrieval/retrieval-sections";
 import { slugifyHeading } from "@/core/utils/search-text";
+import { sha256Hex } from "@/core/utils/hmac";
 
 import { wikiMarkdownSections } from "./wiki-markdown-sections";
 
@@ -21,12 +20,8 @@ export type WikiSectionRow = {
   embeddingText: string;
 };
 
-function sha256(value: string): string {
-  return createHash("sha256").update(value).digest("hex");
-}
-
 export function wikiContentHash(page: { title: string; markdown: string }): string {
-  return sha256(`${page.title}\n${page.markdown}`);
+  return sha256Hex(`${page.title}\n${page.markdown}`);
 }
 
 export function wikiSectionRows(page: { title: string; markdown: string }, summary: string | null): WikiSectionRow[] {
@@ -39,7 +34,7 @@ export function wikiSectionRows(page: { title: string; markdown: string }, summa
       headingPath,
       anchor: headingPath.length > 0 ? slugifyHeading(headingPath.at(-1) ?? "") : "",
       text,
-      contentHash: sha256(embeddingText),
+      contentHash: sha256Hex(embeddingText),
       embeddingText,
     });
   };

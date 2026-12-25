@@ -1,9 +1,8 @@
 import "server-only";
 
 import type { $ZodErrorTree } from "zod/v4/core";
-import type { Validated } from "../validation/validation.utils";
-import type { Redirect } from "@/core/auth/auth-outcome";
-import type { InteractorFailure, SerializedInteractorFailure } from "../validation/validation.utils";
+import type { ActionOutcome, Redirect } from "@/core/auth/auth-outcome";
+import type { InteractorFailure, InteractorOutcome, SerializedInteractorFailure } from "../validation/validation.utils";
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -32,14 +31,14 @@ type ActionResult<T> = { ok: true; data: T } | ActionFailure;
 
 export type TypedActionResult<T> = { ok: true; data: T } | { ok: false; failure: SerializedInteractorFailure };
 
-type ActionInput<T> = Validated<T> | Awaited<Validated<T>> | Promise<Awaited<Validated<T>> | Redirect> | Redirect;
+type ActionInput<T> = ActionOutcome<T> | InteractorOutcome<T> | Redirect;
 
 async function workspaceRedirectTarget(path: string): Promise<string> {
   return withWorkspaceHref(path, requestedWorkspaceSlug(await headers()));
 }
 
-export async function settleActionResult<T>(result: ActionInput<T>): Promise<Awaited<Validated<T>> | Redirect> {
-  return settleOutcome<Awaited<Validated<T>> | Redirect>(result);
+export async function settleActionResult<T>(result: ActionInput<T>): ActionOutcome<T> {
+  return settleOutcome<InteractorOutcome<T> | Redirect>(result);
 }
 
 export async function settleOutcome<R>(result: R | Promise<R>): Promise<R | InteractorFailure | Redirect> {

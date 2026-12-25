@@ -10,10 +10,9 @@ import { useTranslations } from "next-intl";
 
 import { AppModal } from "@/components/modal/app-modal";
 import { reportApplicationError } from "@/core/errors/report-application-error";
+import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
-
-import { manageIncomingWebhookAction } from "./incoming-webhook-actions";
 
 type Props = {
   webhook: IncomingWebhookDto | null;
@@ -42,6 +41,7 @@ function outcomeText(t: ReturnType<typeof useTranslations>, outcome: IncomingWeb
 export function IncomingWebhookDeliveries({ webhook, onClose }: Props) {
   const t = useTranslations();
   const intl = useHydratedIntlStore();
+  const { incomingWebhookActions } = useRootStore();
   const [deliveries, setDeliveries] = useState<IncomingWebhookDeliveryDto[] | null>(null);
   const id = webhook?.id ?? null;
 
@@ -49,7 +49,8 @@ export function IncomingWebhookDeliveries({ webhook, onClose }: Props) {
     if (!id) return;
     let active = true;
     setDeliveries(null);
-    manageIncomingWebhookAction({ action: "deliveries", id, limit: 50 })
+    incomingWebhookActions
+      .manageIncomingWebhookAction({ action: "deliveries", id, limit: 50 })
       .then((result) => {
         if (!active) return;
         if (result.ok) setDeliveries(result.data.deliveries ?? []);
@@ -59,7 +60,7 @@ export function IncomingWebhookDeliveries({ webhook, onClose }: Props) {
     return () => {
       active = false;
     };
-  }, [id]);
+  }, [id, incomingWebhookActions]);
 
   if (!webhook) return null;
 

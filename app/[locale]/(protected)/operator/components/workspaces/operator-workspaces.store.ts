@@ -24,6 +24,7 @@ import {
 } from "../../workspaces/actions";
 
 import { BaseDataViewStore } from "@/core/base/base-data-view.store";
+import { actionData } from "@/core/utils/action-data";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 
 export class OperatorWorkspacesStore extends BaseDataViewStore<OperatorWorkspaceRowDto> {
@@ -135,6 +136,6 @@ export class OperatorWorkspacesStore extends BaseDataViewStore<OperatorWorkspace
   };
 
   protected async refreshAction(params?: GetQueryParams) {
-    return getOperatorWorkspacesAction(params);
+    return actionData(getOperatorWorkspacesAction(params));
   }
 }

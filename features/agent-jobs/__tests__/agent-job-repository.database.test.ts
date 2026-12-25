@@ -7,7 +7,7 @@ import { runWithTenant } from "@/core/decorators/tenant-context";
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 import { createMockUser } from "@/tests/helpers/mock-user";
 
-import { encodeAgentJobCursor } from "../agent-job-cursor";
+import { encodeDateIdCursor } from "@/core/utils/date-id-cursor";
 import { PrismaAgentJobRepo } from "../prisma-agent-job.repository";
 
 const databaseUrl = getLocalDatabaseTestUrl();
@@ -249,7 +249,7 @@ describeDatabase("PrismaAgentJobRepo", () => {
         sourceId: source,
       });
       expect(second.map((job) => job.id)).toEqual([created[1], created[0]]);
-      expect(encodeAgentJobCursor({ createdAt: last.createdAt, id: last.id })).toEqual(expect.any(String));
+      expect(encodeDateIdCursor({ createdAt: last.createdAt, id: last.id })).toEqual(expect.any(String));
 
       const failed = await repo().findPage({ sourceKind: "paging", status: ["failed"], cursor: null, limit: 10 });
       expect(failed.map((job) => job.id)).toEqual([created[4]]);

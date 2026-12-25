@@ -1,7 +1,7 @@
 import { recordChannelsEnabled } from "./record-channels";
 import { recordInvariant } from "./record-invariant";
 
-import { createHash, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 
 import type { RecordAccess, RecordAccessPolicy } from "./record-access";
 import type { RecordRepo, StoredRecord } from "./record.repo";
@@ -24,7 +24,8 @@ import type { InteractorFailureKind } from "@/core/validation/validation.utils";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { unwindFailure } from "@/core/validation/failure-unwind";
 import { MAX_RICH_TEXT_JSON_SIZE } from "@/core/validation/rich-text-document";
-import { parseMarkdownToJSON, serializeJSONToMarkdown } from "@/components/editor/editor.utils";
+import { sha256Hex } from "@/core/utils/hmac";
+import { parseMarkdownToJSON, serializeJSONToMarkdown } from "@/core/rich-text/markdown";
 import { normalizeRecordScalar, sameRecordResult } from "./record-value-normalization";
 import { valueResult } from "./calculation";
 import { decodeRecordValue } from "./record-storage";
@@ -282,15 +283,13 @@ export class RecordWriteService {
       }
     }
     if ([...restrictions].some((key) => !deleted.has(key))) reject(CustomErrorCode.recordDependencies, "conflict");
-    const impactHash = createHash("sha256")
-      .update(
-        JSON.stringify({
-          revision: model.revision,
-          records: [...deleted].map(([key, row]) => `${key}:${row.version}`).sort(),
-          links: [...links.keys()].sort(),
-        }),
-      )
-      .digest("hex");
+    const impactHash = sha256Hex(
+      JSON.stringify({
+        revision: model.revision,
+        records: [...deleted].map(([key, row]) => `${key}:${row.version}`).sort(),
+        links: [...links.keys()].sort(),
+      }),
+    );
     if (mutation.expectedImpactHash && mutation.expectedImpactHash !== impactHash)
       reject(CustomErrorCode.recordVersionChanged, "conflict");
     return { deleted, affected, links, impactHash, rootOf };

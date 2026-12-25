@@ -15,10 +15,6 @@ export function workspaceAvatarStyle(companyId: string): CSSProperties {
   return { backgroundColor: getChartColors()[color], color: getChartTextColors()[color] };
 }
 
-export function workspaceDisplayName(name: string | null | undefined, fallback: string): string {
-  return name?.trim() || fallback;
-}
-
 type ListedWorkspace = { companyId: string; name: string | null; createdAt: Date };
 
 export function workspaceListName(

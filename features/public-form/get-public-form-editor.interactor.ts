@@ -14,13 +14,14 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { DAY_MS } from "@/core/utils/date";
 import { Action, Resource } from "@/generated/prisma";
 
 import { formBlockingFields, formFieldOptions, formPeopleLists } from "./public-form-config-validation";
 import { readPublicFormUsage, toPublicFormDto } from "./public-form-dto";
 import { GetPublicFormEditorSchema, PublicFormEditorSchema } from "./public-form.schema";
 
-const FAILURE_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
+const FAILURE_WINDOW_MS = 30 * DAY_MS;
 const DUPLICATE_LIST_LIMIT = 20;
 
 @AllowInDemoMode

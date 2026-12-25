@@ -48,7 +48,7 @@ vi.mock("@/core/errors/report-application-error", () => ({
   reportApplicationError: vi.fn(),
 }));
 vi.mock("@/core/utils/toast-zod-error-tree", () => ({ toastZodErrorTree: harness.toastError }));
-vi.mock("@/core/utils/use-copy-to-clipboard", () => ({ useCopyToClipboard: () => harness.copy }));
+vi.mock("@/hooks/use-copy-to-clipboard", () => ({ useCopyToClipboard: () => harness.copy }));
 vi.mock("@/components/modal/hooks/use-delete-confirmation", () => ({
   useDeleteConfirmation: () => ({
     showDeleteConfirmation: (confirm: () => Promise<boolean>) => {
