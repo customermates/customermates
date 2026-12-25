@@ -2635,6 +2635,7 @@
     "sidebar": {
       "description": "Wyświetla pasek boczny na urządzeniach mobilnych.",
       "resize": "Zmień rozmiar paska bocznego. Przeciągnij lub użyj klawiszy strzałek, aby zmienić rozmiar; kliknij dwukrotnie lub naciśnij Enter, aby zresetować.",
+      "skip": "Przejdź do treści",
       "title": "Pasek boczny",
       "toggle": "Przełącz pasek boczny"
     },

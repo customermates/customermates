@@ -2635,6 +2635,7 @@
     "sidebar": {
       "description": "Toont de mobiele zijbalk.",
       "resize": "Formaat van zijbalk wijzigen. Sleep of gebruik de pijltoetsen om het formaat te wijzigen; dubbelklik of druk op Enter om te resetten.",
+      "skip": "Naar de inhoud",
       "title": "Zijbalk",
       "toggle": "Zijbalk in- of uitklappen"
     },
