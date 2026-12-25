@@ -179,6 +179,17 @@ describe("running an agent job on the workspace's own key", () => {
     expect(loop.mock.calls[0][0].system).toContain("Today is 2027-01-01 in the time zone Europe/Berlin.");
   });
 
+  it("says that the time zone is not known when the automation names none", async () => {
+    const { jobs, loop, rules, run } = await world();
+    rules.findRunUnscoped.mockResolvedValue({
+      rule: { name: "New deals", trigger: { kind: "recordCreated", typeId: "00000000-0000-4000-8000-0000000000b1" } },
+    });
+    const job = jobs.add({ runtime: "ownKey", sourceId: "00000000-0000-4000-8000-0000000000a1" });
+    await run(job.id);
+
+    expect(loop.mock.calls[0][0].system).toContain("the user's own time zone is not known");
+  });
+
   it("leaves a job queued while five hosted jobs of the workspace run, and runs it once one of them is done", async () => {
     const { jobs, loop, run } = await world();
     const busy = Array.from({ length: AGENT_JOB_MAX_HOSTED_RUNNING_PER_WORKSPACE }, (_, index) =>

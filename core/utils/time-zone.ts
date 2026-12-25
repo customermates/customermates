@@ -25,13 +25,17 @@ export function isIanaTimeZone(timeZone: string): boolean {
   }
 }
 
-export function browserTimeZone(): string {
+export function knownBrowserTimeZone(): string | undefined {
   try {
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    return zone && isIanaTimeZone(zone) ? zone : "UTC";
+    return zone && isIanaTimeZone(zone) ? zone : undefined;
   } catch {
-    return "UTC";
+    return undefined;
   }
+}
+
+export function browserTimeZone(): string {
+  return knownBrowserTimeZone() ?? "UTC";
 }
 
 export function currentTimeZoneName(timeZone: string): string {

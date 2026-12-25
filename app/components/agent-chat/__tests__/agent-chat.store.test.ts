@@ -30,7 +30,7 @@ const notifyWorkspaceChangedMock = vi.hoisted(() => vi.fn());
 vi.mock("../actions", () => actionsMock);
 vi.mock(import("@/core/utils/time-zone"), async (importOriginal) => ({
   ...(await importOriginal()),
-  browserTimeZone: () => "Pacific/Auckland",
+  knownBrowserTimeZone: () => "Pacific/Auckland",
 }));
 vi.mock("sonner", () => ({ toast: toastMock }));
 vi.mock("@/core/errors/report-application-error", () => ({
