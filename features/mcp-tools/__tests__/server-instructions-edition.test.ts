@@ -6,11 +6,14 @@ import {
   getStartedPrompt,
   GET_STARTED_PROMPT,
   MCP_CLIENT_CONFIRMATION_INSTRUCTION,
+  MCP_UNTRUSTED_CONTENT_INSTRUCTION,
   PLAN_UPSELL_INSTRUCTION,
 } from "../server-instructions";
 import { DIRECTORY_PLAN_INSTRUCTION, DIRECTORY_PRICING_URL } from "../directory/plan-refusal";
 import { ALL_DIRECTORY_MCP_TOOLS } from "../directory/directory-edition";
 import { ALL_MCP_TOOLS, MCP_TOOL_GROUPS, mcpAlwaysOnToolsForAppMode, mcpToolGroupsForAppMode } from "../tool-registry";
+
+const CLAUDE_CODE_INSTRUCTION_LIMIT = 4096;
 
 function editionSurface(appMode: "cloud" | "self-hosted") {
   const groups = mcpToolGroupsForAppMode(appMode);
@@ -74,5 +77,23 @@ describe("MCP server instructions per edition", () => {
     expect(instructions).not.toContain(PLAN_UPSELL_INSTRUCTION);
     expect(plans).toContain(DIRECTORY_PRICING_URL);
     expect(plans).not.toMatch(/trialDaysLeft|keepsItRunning|lostOnFree|choosePlanUrl|upgrade|mention it once/u);
+  });
+
+  it.each([
+    { name: "standard", tools: ALL_MCP_TOOLS, edition: undefined },
+    { name: "directory", tools: ALL_DIRECTORY_MCP_TOOLS, edition: "directory" as const },
+  ])("puts both safety rules of the $name text where Claude Code still reads them", (surface) => {
+    const names = surface.tools.map((tool) => tool.name);
+    const instructions = buildMcpServerInstructions(names, {
+      plans: true,
+      offeredToolNames: new Set(names),
+      edition: surface.edition,
+    });
+    const read = instructions.slice(0, CLAUDE_CODE_INSTRUCTION_LIMIT);
+
+    expect(read).toContain(MCP_UNTRUSTED_CONTENT_INSTRUCTION);
+    expect(read).toMatch(
+      /Get your user's confirmation yourself, .+ before a call that deletes, sends, .+ Name the exact records or recipients in the same message\./u,
+    );
   });
 });
