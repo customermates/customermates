@@ -15,6 +15,7 @@ import type { RecordChoice } from "@/features/records/get-record-choices.interac
 import type { RecordsStore } from "./records.store";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { Check, ChevronsUpDown, Pencil } from "lucide-react";
@@ -192,9 +193,22 @@ function selectInput(editor: HTMLElement | null) {
 }
 
 function startEditing(target: HTMLElement) {
-  if (target.hasAttribute("data-edit-in-place")) target.click();
+  const place = target.closest("td") ?? target;
+  if (target.hasAttribute("data-edit-in-place")) flushSync(() => target.click());
   else if (target.matches(IN_PLACE_EDITOR_SELECTOR)) selectInput(target);
-  else target.focus();
+  else target.focus({ preventScroll: true });
+  place.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+
+function openOnLetter(records: RecordsStore, open: () => void) {
+  return (event: KeyboardEvent<HTMLElement>) => {
+    const { key, ctrlKey, metaKey, altKey, nativeEvent } = event;
+    if (key.length !== 1 || key === " " || ctrlKey || metaKey || altKey || nativeEvent.isComposing) return;
+    if (records.selectedIds.size > 0) return;
+    flushSync(open);
+    const menu = document.activeElement?.closest('[role="menu"]');
+    menu?.dispatchEvent(new window.KeyboardEvent("keydown", { key, bubbles: true }));
+  };
 }
 
 function movesInside(event: FocusEvent<HTMLElement>) {
@@ -358,6 +372,7 @@ export const RecordInlineAssignees = observer(function RecordInlineAssignees({
           data-inline-edit="system:assignedTo"
           type="button"
           {...selectionHandlers(records, record)}
+          onKeyDown={openOnLetter(records, () => setOpen(true))}
         >
           {record.assignedUserIds.length ? children : <EmptyValueTarget />}
         </button>
@@ -470,11 +485,12 @@ const InlineSelect = observer(function InlineSelect({
   children: ReactNode;
 }) {
   const t = useTranslations();
+  const [open, setOpen] = useState(false);
   const { busy, save } = useInlineSave(records, record, field);
   const result = fieldResult(record, field);
   const current = result?.state === "value" && result.value.kind === "select" ? result.value.value : null;
   return (
-    <DropdownMenu>
+    <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild disabled={busy}>
         <button
           aria-label={t("RecordModel.editValue", { field: field.label })}
@@ -483,6 +499,7 @@ const InlineSelect = observer(function InlineSelect({
           data-inline-edit={field.id}
           type="button"
           {...selectionHandlers(records, record)}
+          onKeyDown={openOnLetter(records, () => setOpen(true))}
         >
           {current === null ? <EmptyValueTarget /> : children}
         </button>
@@ -717,6 +734,7 @@ const PopoverField = observer(function PopoverField({
       data-opener={contact || undefined}
       type="button"
       {...selectionHandlers(records, record)}
+      onKeyDown={openOnLetter(records, () => setOpen(true))}
     >
       {contact ? (
         t("RecordModel.edit")
@@ -1090,6 +1108,7 @@ export const RecordInlineRelationship = observer(function RecordInlineRelationsh
         data-opener={!empty || undefined}
         type="button"
         {...selectionHandlers(records, record)}
+        onKeyDown={openOnLetter(records, () => setOpen(true))}
       >
         {empty ? <EmptyValueTarget /> : t("RecordModel.edit")}
       </button>
