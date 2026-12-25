@@ -22,6 +22,7 @@ import {
 import { BOOKING_TOUCH_TARGET } from "../../[token]/booking-touch-target";
 import { BookingSummary, PublicBookingFrame, useBookingWhen } from "../../[token]/public-booking-view";
 
+import { useSavingLock } from "@/components/forms/use-saving-lock";
 import { Alert } from "@/components/shared/alert";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -50,6 +51,7 @@ export function PublicBookingManageView({
   const [reason, setReason] = useState("");
   const [slot, setSlot] = useState<BookingSlot | null>(null);
   const [busy, setBusy] = useState(false);
+  const savingLock = useSavingLock(busy);
   const [problem, setProblem] = useState<Problem | null>(null);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [movedStartsAt, setMovedStartsAt] = useState<string | null>(null);
@@ -245,7 +247,7 @@ export function PublicBookingManageView({
               <Label htmlFor="booking-cancel-reason">{t("PublicBooking.cancelReason")}</Label>
 
               <Textarea
-                disabled={busy}
+                {...savingLock}
                 id="booking-cancel-reason"
                 maxLength={REASON_MAX_CHARS}
                 rows={3}

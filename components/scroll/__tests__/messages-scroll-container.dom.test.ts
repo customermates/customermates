@@ -161,6 +161,34 @@ describe("MessagesScrollContainer latest-item following", () => {
     reply.remove();
   });
 
+  it.each([
+    { name: "moves the focus to the messages after the jump to the latest one", goesOn: false },
+    { name: "leaves the focus in a field somebody has gone on to after the jump", goesOn: true },
+  ])("$name", async ({ goesOn }) => {
+    vi.stubGlobal("matchMedia", () => ({ matches: false }));
+    const reply = document.createElement("textarea");
+    document.body.append(reply);
+    render("assistant-1", "Assistant response");
+    const region = container.querySelector<HTMLElement>('[role="region"]');
+    if (!region) throw new Error("expected scroll region");
+    setScrollMetrics(region, { height: 700, top: 100, viewport: 200 });
+    region.scrollTo = vi.fn();
+    act(() => {
+      region.dispatchEvent(new Event("scroll"));
+    });
+
+    const jump = container.querySelector<HTMLButtonElement>('[aria-label="Jump to latest"]');
+    await act(async () => {
+      jump?.focus();
+      jump?.click();
+      if (goesOn) reply.focus();
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    });
+
+    expect(document.activeElement).toBe(goesOn ? reply : region);
+    reply.remove();
+  });
+
   it("delegates following and scroll tracking to an external scroll owner", () => {
     const scrollContainerRef = createRef<HTMLDivElement>();
     const renderExternal = (latestItemKey: string, content: string) => {

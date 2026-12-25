@@ -142,6 +142,20 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+it("keeps the cursor in the text of a draft while it is saved", async () => {
+  actions.saveDraftAction.mockReturnValue(new Promise(() => {}));
+  act(() => store.startEdit());
+  act(() => store.setEditBody("A better text"));
+  await act(async () => {
+    void store.saveEdit();
+    await Promise.resolve();
+  });
+
+  const field = document.querySelector<HTMLTextAreaElement>('[aria-label="Inbox.draftReview.editLabel"]');
+  expect(store.busy).toBe(true);
+  expect([field?.disabled, field?.readOnly]).toEqual([false, true]);
+});
+
 describe("discarding a draft in the review", () => {
   it("asks first and gives the keyboard back when the draft stays", async () => {
     await press(discardButton());

@@ -186,6 +186,17 @@ function savedDraft(provider: MessagingProvider) {
   } as unknown as MessagingMessageDto;
 }
 
+function stubResizeObserver() {
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = vi.fn();
+    },
+  );
+}
+
 beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   vi.clearAllMocks();
@@ -458,6 +469,36 @@ describe("the message field of a chat", () => {
     expect(document.activeElement).toBe(element("elsewhere"));
   });
 
+  it.each([
+    { name: "goes on behind an emoji that was picked", goesOn: false },
+    { name: "leaves somebody alone who has gone on after picking an emoji", goesOn: true },
+  ])("$name", async ({ goesOn }) => {
+    stubResizeObserver();
+    open(MessagingProvider.linkedin);
+    click(replyButton());
+    type(field(), "Hi there");
+    field().setSelectionRange(2, 2);
+    const picker = host.querySelector<HTMLElement>('[aria-label="Inbox.compose.emojiPicker"]');
+    await act(async () => {
+      picker?.focus();
+      picker?.click();
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    });
+    const emoji = document.querySelector<HTMLElement>('[role="dialog"] button');
+    const picked = emoji?.textContent ?? "";
+    await act(async () => {
+      emoji?.focus();
+      emoji?.click();
+      if (goesOn) element("elsewhere").focus();
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    });
+
+    expect(picked).not.toBe("");
+    expect(field().value).toBe(`Hi${picked} there`);
+    expect(document.activeElement).toBe(goesOn ? element("elsewhere") : field());
+    if (!goesOn) expect(field().selectionStart).toBe(2 + picked.length);
+  });
+
   it("is closed again when the conversation is left and opened anew", () => {
     open(MessagingProvider.linkedin);
     click(replyButton());
@@ -589,14 +630,7 @@ describe("the bin beside a saved draft", () => {
 
   beforeEach(() => {
     vi.spyOn(HTMLElement.prototype, "getClientRects").mockReturnValue([{}] as unknown as DOMRectList);
-    vi.stubGlobal(
-      "ResizeObserver",
-      class {
-        observe = vi.fn();
-        unobserve = vi.fn();
-        disconnect = vi.fn();
-      },
-    );
+    stubResizeObserver();
     Object.assign(harness.rootStore, { registerModalStore: vi.fn(), threadParticipantsStore: { setOpen: vi.fn() } });
     const participant = { identifier: RECIPIENT, displayName: "Ada Example", isSelf: false };
     detail = new MessagingThreadDetailStore(harness.rootStore as unknown as RootStore);
