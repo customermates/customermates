@@ -35,6 +35,8 @@ function workspace(companyId: string, createdAt: string, deletedAt: string | nul
     companyId,
     workspaceLabel,
     ownerEmail: null,
+    ownerFirstName: null,
+    ownerLanguage: null,
     createdAt: new Date(createdAt),
     deletedAt: deletedAt ? new Date(deletedAt) : null,
     seatsRecordedFrom: null,
@@ -112,6 +114,8 @@ function measurement(overrides: Partial<WorkspaceMeasurementRow> = {}): Workspac
     firstModelChangeAt: null,
     firstRecordCreatedAt: null,
     lastRecordCreatedAt: null,
+    lastImportAt: null,
+    lastUnrecordedImportAt: null,
     changeInSecondWeekAt: null,
     ...overrides,
   };
