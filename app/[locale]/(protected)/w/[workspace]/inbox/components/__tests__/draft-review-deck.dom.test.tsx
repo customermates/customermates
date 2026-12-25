@@ -186,6 +186,16 @@ describe("discarding a draft in the review", () => {
     expect(document.activeElement?.textContent).toBe("Common.actions.close");
   });
 
+  it("discards the draft it asked about, also when another one has come to the front", async () => {
+    await press(discardButton());
+    act(() => store.bringToFront("second"));
+    await press(document.getElementById("discard-draft"));
+
+    expect(actions.discardDraftAction).toHaveBeenCalledOnce();
+    expect(actions.discardDraftAction).toHaveBeenCalledWith({ messageId: "first", draftRevision: REVISION });
+    expect(store.queue.map((entry) => entry.draft.id)).toEqual(["second"]);
+  });
+
   it("closes the question when the draft could not be discarded, because another one may stand in front", async () => {
     actions.discardDraftAction.mockResolvedValue({ ok: false, error: { errors: ["Synthetic refusal"] } });
     actions.listReviewDraftsAction.mockResolvedValue({ ok: true, data: { items: [draft("second")], total: 1 } });

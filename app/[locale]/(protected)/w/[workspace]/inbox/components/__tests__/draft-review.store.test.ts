@@ -300,7 +300,7 @@ describe("draft review queue", () => {
     const { store } = await opened([entry("first"), entry("second")]);
     actions.discardDraftAction.mockResolvedValue({ ok: true, data: { threadId: "thread-first" } });
 
-    await store.discard();
+    await store.discard(entry("first"));
 
     expect(actions.discardDraftAction).toHaveBeenCalledWith({ messageId: "first", draftRevision: REVISION });
     expect(store.current?.draft.id).toBe("second");

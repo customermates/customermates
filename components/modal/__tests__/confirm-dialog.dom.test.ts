@@ -77,6 +77,34 @@ describe("ConfirmDialog", () => {
     expect(confirmButton()?.disabled).toBe(false);
   });
 
+  it("takes no second yes while it closes", () => {
+    const onConfirm = vi.fn();
+    let animationName = "fade-in";
+    const computed = window.getComputedStyle.bind(window);
+    vi.spyOn(window, "getComputedStyle").mockImplementation((element) =>
+      Object.assign(Object.create(computed(element)) as CSSStyleDeclaration, { animationName }),
+    );
+    render({ onConfirm });
+    animationName = "fade-out";
+    act(() =>
+      root?.render(
+        createElement(ConfirmDialog, {
+          anchorScope: "confirm",
+          description: "Are you sure?",
+          open: false,
+          title: "Delete",
+          onConfirm,
+        }),
+      ),
+    );
+
+    const fading = confirmButton();
+    vi.restoreAllMocks();
+    expect(fading).not.toBeNull();
+    act(() => fading?.click());
+    expect(onConfirm).not.toHaveBeenCalled();
+  });
+
   it("starts every opening with an empty typed-name confirmation", () => {
     const props = {
       anchorScope: "confirm",

@@ -287,9 +287,8 @@ export class DraftReviewStore extends BaseStore {
     }
   };
 
-  discard = async (): Promise<void> => {
-    const item = this.current;
-    if (!item || this.busy || !item.draft.draftRevision) return;
+  discard = async (item: ReviewDraft): Promise<void> => {
+    if (this.busy || !item.draft.draftRevision) return;
 
     const generation = this.generation;
     runInAction(() => {

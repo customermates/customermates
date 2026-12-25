@@ -76,7 +76,7 @@ export function ConfirmDialog({
   const confirmationMissing = confirmationText !== undefined && typedValue.trim() !== confirmationText.trim();
 
   function run(action: (() => unknown) | undefined) {
-    if (!action || busy) return;
+    if (!action || busy || !open) return;
     runUserAction(async () => {
       setPending(true);
       try {

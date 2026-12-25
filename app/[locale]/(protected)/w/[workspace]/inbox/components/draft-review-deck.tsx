@@ -501,7 +501,10 @@ export const DraftReviewDeck = observer(function DraftReviewDeck() {
   const { draftReviewStore: store } = useRootStore();
   const item = store.current;
   const isOpen = store.isOpen;
-  const [discarding, setDiscarding] = useState({ open: false, name: "" });
+  const [discarding, setDiscarding] = useState<{ open: boolean; asked: ReviewDraft | null }>({
+    open: false,
+    asked: null,
+  });
   const closeButton = useRef<HTMLButtonElement>(null);
   useRouteRefreshHold(store.editDirty);
 
@@ -521,7 +524,7 @@ export const DraftReviewDeck = observer(function DraftReviewDeck() {
   }, [isOpen, store]);
 
   function closeQuestion() {
-    setDiscarding((asked) => ({ ...asked, open: false }));
+    setDiscarding((question) => ({ ...question, open: false }));
   }
 
   const reviewed = store.sentCount + store.keptCount;
@@ -570,11 +573,7 @@ export const DraftReviewDeck = observer(function DraftReviewDeck() {
 
                 {!store.editing && (
                   <div className="flex shrink-0 flex-col items-center gap-2 pb-1" data-draft-review-actions="">
-                    <DecisionButtons
-                      onDiscard={() =>
-                        setDiscarding({ open: true, name: deriveThreadDisplay(item.thread, t).recipientName })
-                      }
-                    />
+                    <DecisionButtons onDiscard={() => setDiscarding({ open: true, asked: item })} />
 
                     <p className="text-muted-foreground text-center text-xs max-sm:hidden short:hidden">
                       {t("Inbox.draftReview.hint", { sendKeys: shortcutKeyLabels("save", platform).join(" ") })}
@@ -618,7 +617,9 @@ export const DraftReviewDeck = observer(function DraftReviewDeck() {
       <ConfirmDialog
         anchorScope="discard-draft"
         confirmLabel={t("Inbox.draftReview.discard")}
-        description={t("Inbox.draftReview.discardConfirmDescription", { name: discarding.name })}
+        description={t("Inbox.draftReview.discardConfirmDescription", {
+          name: discarding.asked ? deriveThreadDisplay(discarding.asked.thread, t).recipientName : "",
+        })}
         open={discarding.open}
         title={t("Inbox.draftReview.discardConfirmTitle")}
         onCancel={closeQuestion}
@@ -628,7 +629,7 @@ export const DraftReviewDeck = observer(function DraftReviewDeck() {
           closeButton.current.focus({ preventScroll: true });
         }}
         onConfirm={async () => {
-          await store.discard();
+          if (discarding.asked) await store.discard(discarding.asked);
           closeQuestion();
         }}
       />
