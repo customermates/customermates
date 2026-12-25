@@ -92,6 +92,7 @@ export function Editor({
   const [tableAnchorRect, setTableAnchorRect] = useState<EditorAnchorRect | null>(null);
   const [tableAnchorPos, setTableAnchorPos] = useState<number | null>(null);
   const isSettingContentRef = useRef(false);
+  const toolbarKeyRef = useRef(false);
 
   const showBubbleMenuForSelection = useCallback(
     (view: EditorView) => {
@@ -237,7 +238,11 @@ export function Editor({
       setShowBubbleMenu(false);
       setShowSlashMenu(false);
       setShowTableMenu(false);
-    } else if (autoFocus) editor.commands.focus("end");
+    } else if (autoFocus) {
+      if (toolbarKeyRef.current) editor.commands.setTextSelection(editor.state.doc.content.size);
+      else editor.commands.focus("end");
+    }
+    toolbarKeyRef.current = false;
   }, [autoFocus, editor, readOnly]);
 
   useEffect(() => {
@@ -333,7 +338,9 @@ export function Editor({
         <div
           role="presentation"
           onKeyDownCapture={(event) => {
-            if (readOnly && (event.key === "Enter" || event.key === " ")) onToolbarActivate?.();
+            if (!readOnly || !onToolbarActivate || (event.key !== "Enter" && event.key !== " ")) return;
+            toolbarKeyRef.current = true;
+            onToolbarActivate();
           }}
           onPointerDownCapture={() => {
             if (readOnly) onToolbarActivate?.();

@@ -40,6 +40,7 @@ export function DragHandle({
         reveal && ITEM_REVEAL_CLASS,
         className,
       )}
+      data-local-escape={attributes?.["aria-pressed"] ? "" : undefined}
       type="button"
     >
       <GripVertical aria-hidden="true" className="size-3.5" />

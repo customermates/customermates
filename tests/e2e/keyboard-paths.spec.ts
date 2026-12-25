@@ -8,6 +8,7 @@ import { createRecord, postOk } from "./api";
 import { companyPath } from "./app-paths";
 import { configureSaveBar, openConfigure } from "./configure";
 import { collectPageErrors, desktopOnly, expect, test } from "./fixtures";
+import { openCustomize } from "./sidebar";
 import { expectHydrated } from "./workspace-switching";
 
 const { Common, Planner } = englishMessages;
@@ -59,6 +60,59 @@ test("the first key skips the sidebar and the next one reaches the page", async 
   await page.keyboard.press("Tab");
   const reached = page.locator("#main-content").locator(":focus");
   await expect(reached).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
+test("Escape ends the moving of an entry and leaves the window open", async ({ page, companyId }) => {
+  desktopOnly("A phone has no keyboard");
+  const errors = collectPageErrors(page);
+  await page.goto(companyPath(companyId, "/dashboard"));
+  await expectHydrated(page.locator("#nav-workspace-menu"));
+  const dialog = await openCustomize(page);
+  const handle = dialog.getByRole("button", { name: "Move Tasks", exact: true });
+  await handle.focus();
+  await page.keyboard.press("Space");
+  await expect(handle).toHaveAttribute("aria-pressed", "true");
+
+  await page.keyboard.press("Escape");
+  await expect(handle).not.toHaveAttribute("aria-pressed", "true");
+  await expect(dialog).toBeVisible();
+  await expect(handle).toBeFocused();
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+test("the names of the sections are no stops of the keyboard while the sidebar is folded", async ({
+  page,
+  companyId,
+}) => {
+  desktopOnly("A phone has no folded sidebar");
+  await page.goto(companyPath(companyId, "/dashboard"));
+  await expectHydrated(page.locator("#nav-workspace-menu"));
+  const names = page.locator("[data-sidebar-section-header] button[aria-expanded]");
+  await expect(names.first()).toBeVisible();
+  const count = await names.count();
+
+  await page.locator("#sidebar-trigger").click();
+  for (let index = 0; index < count; index++) await expect(names.nth(index)).toBeHidden();
+});
+
+test("Link opens with the first press while a text is not being edited yet", async ({ page, companyId }) => {
+  desktopOnly("A phone has no keyboard");
+  const errors = collectPageErrors(page);
+  const { recordId, typeId } = await createRecord(page, companyId, "organization", { name: "Linked company" });
+  await page.goto(companyPath(companyId, `/records/${typeId}/${recordId}`));
+  const details = page.getByRole("main").locator('[data-detail-panel="details"]');
+  await expectHydrated(details.getByRole("heading").getByRole("textbox", { name: "Name", exact: true }));
+  await details.getByRole("button", { name: "Link", exact: true }).first().focus();
+  await page.keyboard.press("Enter");
+
+  const address = page.locator('[data-slot="popover-content"][data-editor-menu]').getByRole("textbox");
+  await expect(address).toBeFocused();
+  await page.keyboard.type("https://example.com");
+  await expect(address).toHaveValue("https://example.com");
   expect(errors).toEqual([]);
 });
 
