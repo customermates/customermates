@@ -5074,7 +5074,8 @@
     "title": "Calendrier",
     "truncated": "Certains évènements dépassent la limite. Réduisez la période ou filtrez une source. Les exports exigent des résultats complets.",
     "unavailableSource": "Source indisponible",
-    "undoMove": "Annuler"
+    "undoMove": "Annuler",
+    "zoneNote": "Fuseau horaire : {zone}"
   },
   "PlanPause": {
     "banner": "{count, plural, one {# personne est en pause} other {# personnes sont en pause}}. Choisissez {plan} pour les faire revenir.",

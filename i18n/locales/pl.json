@@ -5074,7 +5074,8 @@
     "title": "Kalendarz",
     "truncated": "Niektóre wpisy wykraczają poza limit wyświetlania. Wybierz krótszy okres lub przefiltruj źródło dat. Eksport wymaga kompletnego wyniku.",
     "unavailableSource": "Niedostępne źródło dat",
-    "undoMove": "Cofnij"
+    "undoMove": "Cofnij",
+    "zoneNote": "Strefa czasowa: {zone}"
   },
   "PlanPause": {
     "banner": "{count, plural, one {# osoba jest wstrzymana} few {# osoby są wstrzymane} many {# osób jest wstrzymanych} other {# osoby są wstrzymane}}. Wybierz plan {plan}, aby przywrócić ich dostęp.",

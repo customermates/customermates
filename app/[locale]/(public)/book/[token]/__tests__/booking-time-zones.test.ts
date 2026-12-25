@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { currentTimeZoneName, timeZoneLabel, timeZoneMatches, timeZoneOptions } from "../booking-time-zones";
+import {
+  currentTimeZoneName,
+  sameTimeZone,
+  timeZoneLabel,
+  timeZoneMatches,
+  timeZoneOptions,
+  timeZonePlace,
+} from "../booking-time-zones";
 
 describe("booking time zones", () => {
   it("maps legacy zone names to their current names and leaves current names alone", () => {
@@ -12,6 +19,14 @@ describe("booking time zones", () => {
   it("labels a zone with its current name and spaces instead of underscores", () => {
     expect(timeZoneLabel("America/New_York")).toBe("America/New York");
     expect(timeZoneLabel("Asia/Saigon")).toBe("Asia/Ho Chi Minh");
+  });
+
+  it("names the place and its offset on that day, and knows a zone under its former name", () => {
+    expect(timeZonePlace("America/New_York", "en", new Date("2027-01-15T12:00:00.000Z"))).toBe("New York (GMT-5)");
+    expect(timeZonePlace("America/New_York", "en", new Date("2027-07-15T12:00:00.000Z"))).toBe("New York (GMT-4)");
+    expect(timeZonePlace("UTC", "en", new Date("2027-01-15T12:00:00.000Z"))).toBe("UTC");
+    expect(sameTimeZone("Asia/Calcutta", "Asia/Kolkata")).toBe(true);
+    expect(sameTimeZone("Europe/Berlin", "America/New_York")).toBe(false);
   });
 
   it("matches every search word anywhere in the value, ignoring case and underscores", () => {
