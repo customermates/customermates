@@ -8,7 +8,7 @@ import type { AgentRunnerStatus } from "./agent-runner-status";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { Copy, Plus, Server, Trash2 } from "lucide-react";
-import { useEffect, useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { AiClientLogo } from "@/components/ai-connection/ai-client-logo";
@@ -25,6 +25,7 @@ import { ItemActions, ItemActionsTrigger } from "@/components/ui/item-actions";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
+import { useModalRegistration } from "@/components/modal/use-modal-registration";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { copyToClipboard } from "@/core/utils/clipboard";
 import { cn } from "@/core/utils/cn";
@@ -36,6 +37,7 @@ import { runnerStartCommand } from "./agent-runner-commands";
 import { startAgentRunnerRefresh } from "./agent-runner-refresh";
 import { agentRunnerStatus } from "./agent-runner-status";
 import { AgentRunnerModal } from "./agent-runner-modal";
+import { AgentRunnerModalStore } from "./agent-runner-modal.store";
 
 type Props = { runners: ListedAgentRunner[] | null };
 
@@ -63,7 +65,9 @@ const STATUS_TEXT: Record<AgentRunnerStatus, string> = {
 
 export const AgentRunnersCard = observer(({ runners }: Props) => {
   const t = useTranslations();
-  const { agentRunnersStore: store, agentRunnerModalStore: modal } = useRootStore();
+  const root = useRootStore();
+  const { agentRunnersStore: store } = root;
+  const [modal] = useState(() => new AgentRunnerModalStore(root));
   const intlStore = useHydratedIntlStore();
   const { showConfirmation } = useDeleteConfirmation();
   const { canManage, canRevoke, hasLiveRunner } = store;
@@ -74,6 +78,7 @@ export const AgentRunnersCard = observer(({ runners }: Props) => {
     gemini: t("Runners.clientNames.gemini"),
   };
 
+  useModalRegistration(modal);
   useLayoutEffect(() => store.setItems({ items: runners ?? NO_RUNNERS }), [runners, store]);
 
   useEffect(() => {
@@ -133,7 +138,7 @@ export const AgentRunnersCard = observer(({ runners }: Props) => {
         ) : null
       }
       description={t("Runners.description")}
-      footer={<AgentRunnerModal />}
+      footer={<AgentRunnerModal store={modal} />}
       id="agent-runners"
       title={t("Runners.computersTitle")}
     >

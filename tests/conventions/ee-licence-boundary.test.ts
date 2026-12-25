@@ -9,7 +9,7 @@ import {
   isModuleSource,
   isTestFile,
   repositoryGraph,
-  runtimeSpecifiers,
+  runtimeTargets,
 } from "./module-graph";
 import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 
@@ -46,12 +46,6 @@ function sourceFiles(root: string): string[] {
     .map(toRepoPath)
     .filter((file) => !isTestFile(file))
     .sort();
-}
-
-function runtimeTargets(graph: ModuleGraph, file: string): string[] {
-  return runtimeSpecifiers(graph.source(file))
-    .map((specifier) => graph.resolve(file, specifier))
-    .filter(isModuleSource);
 }
 
 function directEnterpriseEdges(graph: ModuleGraph, files: readonly string[]): string[] {

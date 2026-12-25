@@ -31,7 +31,6 @@ vi.mock("@/core/errors/workspace-changed-notice", async () => {
 import { WorkspaceSetupStore } from "../workspace-setup.store";
 import { PLAN_PROGRESS, SETUP_ID, phaseView, settledPhases, setupPlan, setupView } from "./setup-view-fixture";
 
-const MESSAGE = "Must not be blank.";
 const confirmed = { source: "user" as const, confidence: 1 };
 
 function storeWith(view = setupView()) {
@@ -76,13 +75,13 @@ describe("WorkspaceSetupStore questions", () => {
   it("keeps the owner on a question until it is answered", () => {
     const store = storeWith();
 
-    expect(store.nextQuestion(MESSAGE)).toBe(false);
-    expect(toast).toHaveBeenCalledWith({ errors: [MESSAGE] });
+    expect(store.nextQuestion()).toBe(false);
     expect(store.answerMissing("workWith")).toBe(true);
+    expect(toast).not.toHaveBeenCalled();
     expect(store.questionNumber).toBe(1);
 
     store.setAnswer("workWith", { format: "singleChoice", value: "clients" });
-    expect(store.nextQuestion(MESSAGE)).toBe(false);
+    expect(store.nextQuestion()).toBe(false);
     expect(store.currentQuestion.id).toBe("purpose");
     expect(store.answerMissing("workWith")).toBe(false);
   });
@@ -90,13 +89,13 @@ describe("WorkspaceSetupStore questions", () => {
   it("stores the suggested steps when the owner moves on without editing them", () => {
     const store = storeWith();
     store.setAnswer("workWith", { format: "singleChoice", value: "clients" });
-    store.nextQuestion(MESSAGE);
+    store.nextQuestion();
     store.setAnswer("purpose", { format: "multipleChoice", values: ["deals"], custom: [] });
-    store.nextQuestion(MESSAGE);
+    store.nextQuestion();
     expect(store.currentQuestion.id).toBe("mainSteps");
     expect(store.stepSuggestion).toBe("dealsClients");
 
-    store.nextQuestion(MESSAGE, ["Inquiry", "Won"]);
+    store.nextQuestion(["Inquiry", "Won"]);
 
     expect(store.answers.mainSteps?.value).toEqual({
       format: "orderedList",
@@ -110,10 +109,10 @@ describe("WorkspaceSetupStore questions", () => {
     const store = storeWith();
     answerAll(store);
     store.setAnswer("purpose", { format: "multipleChoice", values: ["finances"], custom: [] });
-    store.nextQuestion(MESSAGE);
-    store.nextQuestion(MESSAGE);
+    store.nextQuestion();
+    store.nextQuestion();
     expect(store.isLastQuestion).toBe(true);
-    expect(store.nextQuestion(MESSAGE)).toBe(true);
+    expect(store.nextQuestion()).toBe(true);
 
     expect(store.previousQuestion()).toBe(true);
     expect(store.currentQuestion.id).toBe("purpose");
@@ -350,7 +349,7 @@ describe("WorkspaceSetupStore commands", () => {
       }),
     );
     store.setAnswer("workWith", { format: "singleChoice", value: "clients" });
-    store.nextQuestion(MESSAGE);
+    store.nextQuestion();
     expect(store.answers.companyName?.value).toEqual({ format: "shortText", value: "Acme" });
 
     store.hydrate({ available: true, setup: setupView({ id: "0a7a2d6e-0c4f-4b8e-9f43-8f0f3b1f0b11" }) });

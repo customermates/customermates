@@ -22,6 +22,7 @@ import {
   PROJECT_COMPANY,
 } from "@/features/data-transfer/import/xlsx/__tests__/xlsx-fixture";
 import { XLSX_SKIP_KEY } from "@/features/data-transfer/import/xlsx/xlsx-mapping";
+import { reasonsOfInvalidControls } from "@/tests/helpers/invalid-controls";
 
 const harness = vi.hoisted(() => ({ intlStore: null as unknown }));
 
@@ -54,7 +55,7 @@ function render(store: XlsxImportWizardStore, locale: AppLocale = "en") {
   act(() => root.render(createElement(XlsxImportWizard, { store })));
 }
 
-async function preview(
+async function mapping(
   locale: AppLocale,
   rows: string[],
   header = "Name;Budget;Start date;Active;Notes",
@@ -65,6 +66,11 @@ async function preview(
   await store.load("projects.csv", Promise.resolve(new TextEncoder().encode(csv).buffer as ArrayBuffer));
   await store.advance(String);
   expect(store.mapping).toEqual(header.split(";").map((label) => keyOf.get(label)));
+  return store;
+}
+
+async function preview(...[locale, ...file]: Parameters<typeof mapping>) {
+  const store = await mapping(locale, ...file);
   await store.advance(String);
   render(store, locale);
   return tableCells();
@@ -87,6 +93,23 @@ afterEach(() => {
   act(() => root.unmount());
   container.remove();
   vi.unstubAllGlobals();
+});
+
+describe("the columns of a spreadsheet import", () => {
+  it("says at both columns that go to the same field what is wrong", async () => {
+    const store = await mapping("en", ["Atlas;12.500;03/04/2026;yes;Hello"]);
+    render(store);
+    expect(reasonsOfInvalidControls(container)).toEqual([]);
+
+    act(() => store.setTarget(4, `field:${fields.name.id}`));
+
+    const duplicate = "DataTransfer.xlsxImport.duplicate";
+    expect([...container.querySelectorAll('[aria-invalid="true"]')].map(({ id }) => id)).toEqual([
+      "xlsx-import-target-0",
+      "xlsx-import-target-4",
+    ]);
+    expect(reasonsOfInvalidControls(container)).toEqual([duplicate, duplicate]);
+  });
 });
 
 describe("spreadsheet import preview", () => {

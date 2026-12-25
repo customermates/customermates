@@ -9,6 +9,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const harness = vi.hoisted(() => ({
   add: vi.fn(),
+  availableKinds: [] as string[],
   getRootStore: vi.fn(),
   gridLoading: (() => null) as ComponentType,
   gridProps: vi.fn(),
@@ -75,6 +76,12 @@ vi.mock("../widget-modal", () => ({
   WidgetModal: () => createElement("div", { "data-widget-modal": true }),
 }));
 
+vi.mock("../widget-modal.store", () => ({
+  WidgetModalStore: vi.fn(function widgetModalStore() {
+    return { add: harness.add, availableKinds: harness.availableKinds };
+  }),
+}));
+
 import { DashboardPageView } from "../dashboard-page-view";
 
 type RequestStatus = "uninitialized" | "ready" | "refresh-error";
@@ -105,16 +112,9 @@ function renderDashboard(
     refreshQuery: harness.refreshQuery,
     setItems: vi.fn(),
   };
-  const widgetModalStore = {
-    add: harness.add,
-    availableEntityTypes: options.canAdd === false ? [] : ["contact"],
-    availableKinds: options.canAdd === false ? [] : [WidgetKind.chart],
-    loadById: vi.fn(),
-    setExpandedSection: vi.fn(),
-  };
+  harness.availableKinds = options.canAdd === false ? [] : [WidgetKind.chart];
   harness.isTouchDevice = options.touch ?? false;
   harness.getRootStore.mockReturnValue({
-    widgetModalStore,
     widgetsStore,
     recordWorkspaceStore: { navigation: options.navigation ?? null },
   });

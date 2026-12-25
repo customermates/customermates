@@ -1,5 +1,7 @@
 "use client";
 
+import type { WebhookDeliveryModalStore } from "./webhook-delivery-modal.store";
+
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { RefreshCw } from "lucide-react";
@@ -11,15 +13,17 @@ import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardHeader } from "@/components/card/app-card-header";
 import { InfoRow } from "@/components/shared/info-row";
-import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { AppChip } from "@/components/chip/app-chip";
 import { CodeBlockAccordion } from "@/components/shared/code-block-accordion";
 import { eventLabel } from "@/features/event/event-label";
 
-export const WebhookDeliveryModal = observer(() => {
+type Props = {
+  store: WebhookDeliveryModalStore;
+};
+
+export const WebhookDeliveryModal = observer(({ store }: Props) => {
   const t = useTranslations();
-  const { webhookDeliveryModalStore: store } = useRootStore();
   const intlStore = useHydratedIntlStore();
   const delivery = store.form;
 

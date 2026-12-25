@@ -35,7 +35,6 @@ vi.mock("@/core/stores/root-store.provider", () => ({
       setItems: harness.setItems,
       revoke: harness.revoke,
     },
-    agentRunnerModalStore: { add: harness.add },
   }),
 }));
 
@@ -48,6 +47,11 @@ vi.mock("@/components/modal/hooks/use-delete-confirmation", () => ({
 }));
 
 vi.mock("../agent-runner-modal", () => ({ AgentRunnerModal: () => createElement("div", { "data-modal": true }) }));
+vi.mock("../agent-runner-modal.store", () => ({
+  AgentRunnerModalStore: vi.fn(function agentRunnerModalStore() {
+    return { add: harness.add };
+  }),
+}));
 
 vi.mock("@/i18n/navigation", () => ({
   IntlLink: (props: Record<string, unknown>) => createElement("a", props),

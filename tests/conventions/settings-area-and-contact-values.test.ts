@@ -8,16 +8,12 @@ import {
   PRODUCT_SOURCES,
   type Finding,
   type SourceFile,
+  expectNoFindings,
   finding,
-  formatFindings,
   sourceFromText,
   visit,
 } from "./design-system-scan";
 import { REPO_ROOT, walkFiles } from "./walk";
-
-function expectNoFindings(findings: Finding[]) {
-  expect(formatFindings(findings)).toEqual([]);
-}
 
 function literalFindings(sources: SourceFile[], pattern: RegExp) {
   const findings: Finding[] = [];

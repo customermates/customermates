@@ -6,24 +6,20 @@ import { CompanyInviteModalStore } from "@/app/[locale]/(protected)/w/[workspace
 import { InviteByEmailStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/company-invite/invite-by-email.store";
 import { IncomingWebhookModalStore } from "@/components/incoming-webhook/incoming-webhook-modal.store";
 import { IncomingWebhooksStore } from "@/components/incoming-webhook/incoming-webhooks.store";
-import { AgentRunnerModalStore } from "@/components/agent-runners/agent-runner-modal.store";
 import { AgentRunnersStore } from "@/components/agent-runners/agent-runners.store";
 import { SidebarLayoutStore } from "@/app/components/navigation/sidebar-layout.store";
 import { AddPickerStore } from "@/app/components/navigation/add-picker.store";
 import { ViewPickerStore } from "@/components/data-view/views/view-picker.store";
 import { KeyboardShortcutsStore } from "@/app/components/keyboard-shortcuts/keyboard-shortcuts.store";
 import { FeedbackModalStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/feedback/feedback-modal.store";
-import { RoleModalStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/role/role-modal.store";
 import { RolesStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/role/roles.store";
 import { SubscriptionStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/subscription.store";
 import { UserModalStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/user/user-modal.store";
 import { UsersStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/user/users.store";
 import { WebhookDeliveriesStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhook-deliveries.store";
-import { WebhookDeliveryModalStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhook-delivery-modal.store";
 import { WebhookModalStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhook-modal.store";
 import { WebhooksStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhooks.store";
 import { WorkspaceGeneralStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/general/workspace-general.store";
-import { WidgetModalStore } from "@/app/[locale]/(protected)/w/[workspace]/dashboard/components/widget-modal.store";
 import { WidgetsStore } from "@/app/[locale]/(protected)/w/[workspace]/dashboard/components/widgets.store";
 import { MessagingThreadDetailStore } from "@/app/[locale]/(protected)/w/[workspace]/inbox/components/messaging-thread-detail.store";
 import { MessagingThreadsStore } from "@/app/[locale]/(protected)/w/[workspace]/inbox/components/messaging-threads.store";
@@ -46,7 +42,6 @@ import { ConnectedAccountsStore } from "@/app/[locale]/(protected)/w/[workspace]
 import { ProfileSettingsStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(account)/components/profile-settings.store";
 import { UserStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(account)/components/user.store";
 import { RoutineModalStore } from "@/app/[locale]/(protected)/w/[workspace]/routines/components/routine-modal.store";
-import { AutomationBuilderStore } from "@/app/[locale]/(protected)/w/[workspace]/automations/components/automation-builder.store";
 import { AutomationsStore } from "@/app/[locale]/(protected)/w/[workspace]/automations/components/automations.store";
 import { TrashStore } from "@/app/[locale]/(protected)/w/[workspace]/trash/components/trash.store";
 import { NotificationsStore } from "@/app/[locale]/(protected)/w/[workspace]/notifications/components/notifications.store";
@@ -62,7 +57,6 @@ import { IntlStore } from "@/core/stores/intl.store";
 import { LocaleStore } from "@/core/stores/locale.store";
 import { TimelineDetailModalStore } from "@/components/activities/timeline-detail-modal.store";
 import { RecordWorkspaceStore } from "./record-workspace.store";
-import { WikiPageStore } from "@/app/[locale]/(protected)/w/[workspace]/wiki/components/wiki-page.store";
 import { CreateWorkspaceModalStore } from "@/app/components/workspaces/create-workspace-modal.store";
 import { ScheduleMeetingModalStore } from "@/app/components/schedule-meeting/schedule-meeting-modal.store";
 import { BookingLinkModalStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(account)/components/booking-link-modal.store";
@@ -239,9 +233,7 @@ export class RootStore {
   private _webhooksStore?: WebhooksStore;
   private _incomingWebhooksStore?: IncomingWebhooksStore;
   private _agentRunnersStore?: AgentRunnersStore;
-  private _agentRunnerModalStore?: AgentRunnerModalStore;
   private _automationsStore?: AutomationsStore;
-  private _automationBuilderStore?: AutomationBuilderStore;
   private _trashStore?: TrashStore;
   private _notificationsStore?: NotificationsStore;
   private _widgetsGridStore?: WidgetsStore;
@@ -259,7 +251,6 @@ export class RootStore {
   private _onboardingWizardStore?: OnboardingWizardStore;
   private _workspaceSetupStore?: WorkspaceSetupStore;
   private _resetPasswordStore?: ResetPasswordStore;
-  private _wikiPageStore?: WikiPageStore;
   private _subscriptionStore?: SubscriptionStore;
   private _subscriptionExpiredStore?: SubscriptionExpiredStore;
   private _legalUpdateStore?: LegalUpdateStore;
@@ -276,14 +267,11 @@ export class RootStore {
   private _deleteConfirmationModalStore?: DeleteConfirmationModalStore;
   private _globalSearchModalStore?: GlobalSearchModalStore;
   private _recordWorkspaceStore?: RecordWorkspaceStore;
-  private _roleModalStore?: RoleModalStore;
   private _userModalStore?: UserModalStore;
-  private _webhookDeliveryModalStore?: WebhookDeliveryModalStore;
   private _webhookModalStore?: WebhookModalStore;
   private _incomingWebhookModalStore?: IncomingWebhookModalStore;
   private _routineModalStore?: RoutineModalStore;
   private _routineRunChatStore?: AgentChatStore;
-  private _widgetModalStore?: WidgetModalStore;
   private _feedbackModalStore?: FeedbackModalStore;
   private _timelineDetailModalStore?: TimelineDetailModalStore;
   private _agentChatStore?: AgentChatStore;
@@ -301,10 +289,6 @@ export class RootStore {
 
   get layoutStore() {
     return (this._layoutStore ??= new LayoutStore());
-  }
-
-  get wikiPageStore() {
-    return (this._wikiPageStore ??= new WikiPageStore(this, null));
   }
 
   get userStore() {
@@ -487,16 +471,8 @@ export class RootStore {
     return (this._companyInviteModalStore ??= new CompanyInviteModalStore(this));
   }
 
-  get roleModalStore() {
-    return (this._roleModalStore ??= new RoleModalStore(this));
-  }
-
   get deleteConfirmationModalStore() {
     return (this._deleteConfirmationModalStore ??= new DeleteConfirmationModalStore(this));
-  }
-
-  get widgetModalStore() {
-    return (this._widgetModalStore ??= new WidgetModalStore(this));
   }
 
   get globalSearchModalStore() {
@@ -519,10 +495,6 @@ export class RootStore {
 
   get automationsStore() {
     return (this._automationsStore ??= new AutomationsStore(this));
-  }
-
-  get automationBuilderStore() {
-    return (this._automationBuilderStore ??= new AutomationBuilderStore(this));
   }
 
   get trashStore() {
@@ -553,16 +525,8 @@ export class RootStore {
     return (this._agentRunnersStore ??= new AgentRunnersStore(this));
   }
 
-  get agentRunnerModalStore() {
-    return (this._agentRunnerModalStore ??= new AgentRunnerModalStore(this));
-  }
-
   get webhookDeliveriesStore() {
     return (this._webhookDeliveriesStore ??= new WebhookDeliveriesStore(this));
-  }
-
-  get webhookDeliveryModalStore() {
-    return (this._webhookDeliveryModalStore ??= new WebhookDeliveryModalStore(this));
   }
 
   get operatorUsersStore() {

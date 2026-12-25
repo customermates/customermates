@@ -26,7 +26,7 @@ const PREVIOUS_KEYS = ["ArrowLeft", "ArrowUp"];
 type Props = {
   effect: DraftAgent;
   runtimes: AgentRuntimeAvailability;
-  flagged: boolean;
+  errorId?: string;
   ownRule?: boolean;
   canOpenSettings?: boolean;
   onChange: (effect: DraftAgent) => void;
@@ -67,7 +67,7 @@ function RuntimeReason({
 export function AutomationAgentFields({
   effect,
   runtimes,
-  flagged,
+  errorId,
   ownRule = true,
   canOpenSettings = true,
   onChange,
@@ -166,7 +166,8 @@ export function AutomationAgentFields({
 
       <Labeled label={t("Automations.agent.prompt")}>
         <Textarea
-          aria-invalid={flagged || undefined}
+          aria-describedby={errorId}
+          aria-invalid={errorId ? true : undefined}
           maxLength={AUTOMATION_AGENT_PROMPT_MAX_CHARS}
           placeholder={t("Automations.agent.promptPlaceholder")}
           rows={4}

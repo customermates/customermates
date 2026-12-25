@@ -21,6 +21,7 @@ import { Alert } from "@/components/shared/alert";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { Button } from "@/components/ui/button";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
+import { useModalRegistration } from "@/components/modal/use-modal-registration";
 import { useRecordRouteReady } from "@/components/records/use-record-route-ready";
 
 import { discoverRecordTypesAction } from "../../records/actions";
@@ -136,13 +137,9 @@ const ConfigurePageViewContent = observer(function ConfigurePageView({
   useEffect(() => {
     for (const modal of [typeModal, general, fieldModal, relationModal]) modal.setCanRenewSummaries(canPublishSummary);
   }, [canPublishSummary, typeModal, general, fieldModal, relationModal]);
-  useEffect(() => {
-    const stores = [typeModal, fieldModal, relationModal];
-    for (const modal of stores) root.registerModalStore(modal);
-    return () => {
-      for (const modal of stores) root.unregisterModalStore(modal);
-    };
-  }, [root, typeModal, fieldModal, relationModal]);
+  useModalRegistration(typeModal);
+  useModalRegistration(fieldModal);
+  useModalRegistration(relationModal);
 
   const consumedCreate = useRef(false);
   useEffect(() => {

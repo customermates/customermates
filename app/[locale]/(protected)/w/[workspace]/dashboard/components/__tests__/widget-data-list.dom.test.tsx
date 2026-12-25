@@ -44,6 +44,11 @@ vi.mock("../widget-card", () => ({
   ),
 }));
 vi.mock("../widget-modal", () => ({ WidgetModal: () => null }));
+vi.mock("../widget-modal.store", () => ({
+  WidgetModalStore: vi.fn(function widgetModalStore(rootStore: unknown) {
+    return { rootStore, availableKinds: [], connect: () => () => undefined };
+  }),
+}));
 
 import { RecordMeasureSchema } from "@/features/records/record-measure.schema";
 
@@ -89,8 +94,9 @@ beforeEach(() => {
     { deep: false },
   );
   harness.root = {
+    registerModalStore: vi.fn(),
+    unregisterModalStore: vi.fn(),
     widgetsStore,
-    widgetModalStore: { availableKinds: [] },
     recordWorkspaceStore: {
       navigation: null,
       subscribe: (listener: () => Promise<void>) => {

@@ -36,6 +36,7 @@ vi.mock("@/components/data-view/data-view-content", () => ({
   },
 }));
 vi.mock("../use-webhook-columns", () => ({ useWebhookColumns: () => [] }));
+vi.mock("../webhook-modal", () => ({ WebhookModal: () => null }));
 vi.mock("../../../actions", () => harness.actions);
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/records/actions", () => harness.actions);
 

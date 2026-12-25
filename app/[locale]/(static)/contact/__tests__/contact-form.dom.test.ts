@@ -200,6 +200,7 @@ describe("contact form", () => {
     expect(query("#email").getAttribute("aria-describedby")).toBe("email-error");
     expect(query("#email-error").textContent).toBe("ContactPage.form.errors.email");
     expect(query("#privacyAcknowledged-error").textContent).toBe("ContactPage.form.privacyAcknowledgementRequired");
+    expect(query("#privacyAcknowledged-error").getAttribute("role")).toBe("alert");
     expect(document.querySelector("#name-error")).toBeNull();
     expect(harness.toastError).toHaveBeenCalledTimes(1);
     expect(harness.toastError).toHaveBeenCalledWith("ContactPage.form.errors.checkFields");

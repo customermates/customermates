@@ -85,6 +85,7 @@ export const EmailMarkdownEditor = forwardRef<EmailMarkdownEditorHandle, Props>(
       attributes: {
         id: id ?? "",
         "aria-label": ariaLabel,
+        ...(ariaDescribedBy ? { "aria-describedby": ariaDescribedBy } : {}),
         "aria-invalid": String(invalid),
         "aria-multiline": "true",
         class: "tiptap max-w-none min-h-24 px-3 py-2.5 outline-none",
@@ -160,7 +161,6 @@ export const EmailMarkdownEditor = forwardRef<EmailMarkdownEditorHandle, Props>(
 
   return (
     <div
-      aria-invalid={invalid}
       className={cn(
         "email-markdown-editor bg-card overflow-hidden rounded-md border border-input",
         FOCUS_FRAME_CLASS,

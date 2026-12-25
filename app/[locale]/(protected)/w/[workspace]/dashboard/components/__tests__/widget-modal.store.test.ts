@@ -19,8 +19,9 @@ const mocks = vi.hoisted(() => ({
   upsertRecordCalendarWidgetAction: vi.fn(),
   upsertRecordMapWidgetAction: vi.fn(),
 }));
+const records = vi.hoisted(() => ({ getRecordModelAction: vi.fn(() => new Promise(() => undefined)) }));
 vi.mock("../../actions", () => mocks);
-vi.mock("../../../records/actions", () => ({ getRecordModelAction: vi.fn(() => new Promise(() => undefined)) }));
+vi.mock("../../../records/actions", () => records);
 vi.mock("@/app/components/global-search/actions", () => ({
   resolveSearchReferencesAction: vi.fn(() => new Promise(() => undefined)),
 }));
@@ -83,14 +84,13 @@ function setup() {
     removeItem = vi.fn().mockResolvedValue(undefined),
     items: WidgetDto[] = [];
   const root = {
-    registerModalStore: vi.fn(),
     localeStore: { getTranslation: (key: string) => key },
     userStore: { canAccess: vi.fn(() => true) },
     widgetsStore: { items, refresh, removeItem },
   } as unknown as RootStore;
-  const store = new WidgetModalStore(root);
-  store.setRecordTypes(discovery);
-  return { store, root, refresh, removeItem, items };
+  const store = new WidgetModalStore(root, discovery);
+  const stop = store.connect();
+  return { store, root, refresh, removeItem, items, stop };
 }
 function start(store: WidgetModalStore) {
   store.add();
@@ -550,6 +550,19 @@ describe("calendar and map starters", () => {
     await Promise.resolve();
     expect(store.form).toMatchObject({ calendarQuery: { source: { typeId: other.id }, dateFieldId: "" } });
     expect(store.calendarDateFieldMissing).toBe(true);
+  });
+
+  it("asks for the fields of another list only until the dashboard is left", () => {
+    const { store, stop } = setup();
+    start(store);
+    records.getRecordModelAction.mockClear();
+
+    store.onChange("measure.source.typeId", model.types[1].id);
+    expect(records.getRecordModelAction).toHaveBeenCalledOnce();
+
+    stop();
+    store.onChange("measure.source.typeId", model.types[0].id);
+    expect(records.getRecordModelAction).toHaveBeenCalledOnce();
   });
 
   it("offers the map only with the record kinds and starts without optional fields", () => {

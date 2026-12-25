@@ -2,32 +2,24 @@ import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
 import {
+  PAGE_SOURCES,
   PRODUCT_SOURCES,
+  type Allowlist,
   type Finding,
   type SourceFile,
   attributesOf,
+  enforce,
+  expectNoFindings,
   finding,
-  formatFindings,
-  outsideAllowlist,
   patternFindings,
+  placesOf,
   sourceFromText,
-  staleAllowlistEntries,
   tagNameOf,
   visit,
 } from "./design-system-scan";
 import { unreviewedExceptionAdditions } from "./exception-membership";
+import { openPlacesOfPublicPages } from "./open-places";
 import { REPO_SCAN_TIMEOUT_MS } from "./walk";
-
-type Allowlist = Readonly<Record<string, string>>;
-
-function enforce(findings: Finding[], allowlist: Allowlist) {
-  expect(outsideAllowlist(findings, allowlist)).toEqual([]);
-  expect(staleAllowlistEntries(findings, allowlist)).toEqual([]);
-}
-
-function expectNoFindings(findings: Finding[]) {
-  expect(formatFindings(findings)).toEqual([]);
-}
 
 const LIST_ICON_FACTORY = "recordTypeIcon";
 const LIST_ICON_COMPONENTS = new Set(["RecordTypeGlyph", "RecordChipIcon"]);
@@ -114,7 +106,7 @@ function animatedBlurFindings(sources: SourceFile[]) {
 
 describe("rule 12: overlays never animate a blur", () => {
   it("never combines a blur or backdrop blur with an animation or transition on one element", () => {
-    expectNoFindings(animatedBlurFindings(PRODUCT_SOURCES));
+    expect(openPlacesOfPublicPages("animated-blurs", placesOf(animatedBlurFindings(PAGE_SOURCES)))).toEqual([]);
   });
 
   it("recognizes an animated blur and ignores a static one", () => {

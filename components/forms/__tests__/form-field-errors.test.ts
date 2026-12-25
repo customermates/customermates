@@ -106,6 +106,11 @@ function describedBy(markup: string): string[] {
   return invalid.map((tag) => /aria-describedby="([^"]*)"/.exec(tag)?.[1] ?? "").filter(Boolean);
 }
 
+function wrongWithoutReason(markup: string): string[] {
+  const wrong = markup.match(/<[a-z]+[^>]*aria-invalid="true"[^>]*>/g) ?? [];
+  return wrong.filter((tag) => !tag.includes("aria-describedby="));
+}
+
 beforeEach(() => {
   form.errors = {};
   form.values = {};
@@ -119,6 +124,7 @@ describe("form field errors", () => {
 
     expect(markup).toContain(`id="${errorId}" role="alert">Enter a value.</p>`);
     expect(describedBy(markup)).toContain(errorId);
+    expect(wrongWithoutReason(markup)).toEqual([]);
   });
 
   it.each(FIELDS)("$name shows no error text while it is valid", (field) => {

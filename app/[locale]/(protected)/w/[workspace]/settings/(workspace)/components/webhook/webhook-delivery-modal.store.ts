@@ -29,6 +29,7 @@ export class WebhookDeliveryModalStore extends BaseModalStore<WebhookDeliveryDto
         createdAt: new Date(),
       },
       Resource.api,
+      { register: false },
     );
 
     makeObservable(this, {

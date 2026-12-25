@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { useTranslations } from "next-intl";
 
 import type { AgentRuntimeAvailability } from "@/features/automation-rules/agent-runtime-availability";
@@ -7,9 +8,13 @@ import type { AutomationBuilderModel } from "./automation-builder-model";
 import type { DraftEffect, DraftTrigger, DraftUnavailableKind } from "./automation-draft";
 import type { WebhookOption } from "./automation-webhook-options";
 
+import { fieldErrorId } from "@/components/forms/field-ids";
+import { FormFieldError } from "@/components/forms/form-field-error";
+
 import { draftHasRecord, fieldTakesValue, listOf, pickableWebhooks } from "./automation-draft";
 import { AutomationAgentFields } from "./automation-agent-fields";
 import { Choose, Labeled, UnavailableNote } from "./automation-builder-fields";
+import { effectKindOf, effectLabel } from "./automation-canvas-steps";
 import { CreateRecordEditor, NotifyEditor, SetFieldEditor } from "./automation-effect-editors";
 
 type Props = {
@@ -38,12 +43,19 @@ export function AutomationEffectFields({
   onChange,
 }: Props) {
   const t = useTranslations();
+  const errorId = fieldErrorId(useId());
   const hasRecord = draftHasRecord(trigger);
   const triggerList = listOf(model, trigger.typeId);
+  const promptNamesError = effect.kind === "agent" && flagged;
 
   return (
-    <div className="flex flex-col gap-3">
-      <UnavailableNote what={unavailable} />
+    <div
+      aria-describedby={(flagged || unavailable) && !promptNamesError ? errorId : undefined}
+      aria-label={effectLabel(effectKindOf(effect), t)}
+      className="flex flex-col gap-3"
+      role="group"
+    >
+      <UnavailableNote id={errorId} what={unavailable} />
 
       {effect.kind === "kept" && (
         <p className="text-sm text-muted-foreground" data-automation-kept="effect">
@@ -96,14 +108,16 @@ export function AutomationEffectFields({
         <AutomationAgentFields
           canOpenSettings={canOpenAgentSettings}
           effect={effect}
-          flagged={flagged}
+          errorId={promptNamesError ? errorId : undefined}
           ownRule={ownRule}
           runtimes={runtimes}
           onChange={onChange}
         />
       )}
 
-      {flagged && !unavailable && <p className="text-xs text-destructive">{t("AutomationRules.builder.fixEffect")}</p>}
+      {flagged && !unavailable && (
+        <FormFieldError id={errorId}>{t("AutomationRules.builder.fixEffect")}</FormFieldError>
+      )}
     </div>
   );
 }
