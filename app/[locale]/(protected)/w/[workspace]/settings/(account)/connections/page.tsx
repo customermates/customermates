@@ -13,6 +13,7 @@ import {
   getGetSubscriptionInteractor,
 } from "@/core/di";
 import { appRedirectHref } from "@/features/auth/next/app-redirect";
+import { pageTitle } from "@/core/navigation/next/page-title";
 import { requireAccess } from "@/features/auth/next/require";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
 import { accessRedirectForAccountState } from "@/features/auth/route-guard.service";
@@ -36,6 +37,8 @@ async function loadApi() {
   ]);
   return { apiKeys, connectedApps };
 }
+
+export const generateMetadata = pageTitle("SettingsNav.connections");
 
 export default async function ConnectionsPage() {
   await requireAccess();
