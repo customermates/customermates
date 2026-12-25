@@ -562,6 +562,35 @@ describe("record channels and the one message they share", () => {
     expect(compose.form).toMatchObject({ body: "", recipients: ["second"] });
   });
 
+  it("closes the empty field of a record when a message to somebody else takes its place", async () => {
+    const { compose, isWriting, show, write } = sharedHarness();
+    await show("first");
+    await write("first", "");
+    expect(isWriting("first")).toBe(true);
+
+    act(() =>
+      compose.initializeNewThread({
+        provider: "linkedin",
+        connectedAccountId: "account",
+        recipients: [{ identifier: "second", displayName: null }],
+      }),
+    );
+
+    expect(isWriting("first")).toBe(false);
+    expect(compose.form.recipients).toEqual(["second"]);
+  });
+
+  it("closes the empty field of a record when a reply takes its place", async () => {
+    const { compose, isWriting, show, write } = sharedHarness();
+    await show("first");
+    await write("first", "");
+
+    act(() => compose.initialize({ provider: "linkedin", threadId: "thread" }));
+
+    expect(isWriting("first")).toBe(false);
+    expect(compose.form.threadId).toBe("thread");
+  });
+
   it("closes the field of a record when somebody agrees to give its text up", async () => {
     const { compose, guard, isWriting, show, write } = sharedHarness();
     await show("first");
