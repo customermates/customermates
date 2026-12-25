@@ -14,7 +14,6 @@ import { OperatorTagsCell } from "../tags/operator-tags-cell";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
 import { adProviderDisplayName, isAdProvider } from "@/core/acquisition/ad-provider-registry";
-import { SUBSCRIPTION_STATUS_COLOR_MAP } from "@/constants/subscription-statuses";
 
 export function useOperatorWorkspaceColumns(): ColumnDef<OperatorWorkspaceRowDto>[] {
   const intlStore = useHydratedIntlStore();

@@ -4,8 +4,8 @@ import type { SubscriptionPlan, SubscriptionStatus } from "@/generated/prisma";
 
 import { useTranslations } from "next-intl";
 
-import { SUBSCRIPTION_STATUS_COLOR_MAP } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/subscription-panel";
 import { AppChip } from "@/components/chip/app-chip";
+import { SUBSCRIPTION_STATUS_COLOR_MAP } from "@/constants/subscription-statuses";
 
 export function OperatorPlanCell({ plan }: { plan: SubscriptionPlan | null }) {
   const t = useTranslations();
