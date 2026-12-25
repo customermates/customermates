@@ -440,7 +440,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
   private versionReplaced(id: string, version: number) {
     this.replacedVersions.set(id, [...(this.replacedVersions.get(id) ?? []), version]);
   }
-  private versionAfterOwnChanges(row: RecordRow) {
+  versionAfterOwnChanges(row: RecordRow) {
     const replaced = this.replacedVersions.get(row.id) ?? [];
     let version = row.version;
     while (replaced.includes(version)) version += 1;

@@ -129,6 +129,7 @@ export const domTestFiles = [
   "components/data-view/__tests__/data-column-phone-rows.dom.test.tsx",
   "components/data-view/__tests__/data-table-grouping.test.tsx",
   "components/data-view/__tests__/data-table-flexible-column.test.tsx",
+  "components/data-view/__tests__/data-table-row-menu.dom.test.tsx",
   "components/data-view/__tests__/data-kanban-order.test.tsx",
   "components/data-view/__tests__/board-drag-gating.test.tsx",
   "components/data-view/__tests__/group-summaries.test.tsx",

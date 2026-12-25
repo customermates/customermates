@@ -599,6 +599,35 @@ test("keeps what is typed into the list inside a record while the record around 
   expect(errors).toEqual([]);
 });
 
+test("keeps the name typed for the next line while the first line of the list inside a record arrives", async ({
+  page,
+  companyId,
+}) => {
+  const deal = await createRecord(page, companyId, "deal", { name: "No lines yet" });
+  await page.goto(companyPath(companyId, `/records/${deal.typeId}/${deal.recordId}`));
+  const main = page.getByRole("main");
+  await page.waitForLoadState("networkidle");
+  const overview = main.getByRole("tab", { name: "Overview", exact: true });
+  if (await overview.isVisible()) await overview.click();
+  const lines = main.getByRole("region", { name: "Line items", exact: true });
+  const add = lines.getByRole("button", { name: "Add Line item", exact: true });
+  const errors = collectPageErrors(page);
+
+  const releaseSaves = await holdServerActions(page, serverActionIds(RECORD_ACTIONS, "mutateRecordAction"));
+  await add.click();
+  await page.keyboard.type("Setup");
+  await page.keyboard.press("Enter");
+  await add.click();
+  await page.keyboard.type("Train");
+  releaseSaves();
+  await expect(recordItem(page, "Setup")).toBeVisible();
+  await page.keyboard.type("ing");
+  await page.keyboard.press("Enter");
+
+  await expect(recordItem(page, "Training")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test("board cards show one chip row with icons, hide empty and grouped values and add empty fields", async ({
   page,
   companyId,

@@ -22,7 +22,7 @@ export function useRecordDeletion({
 }: {
   onDeleted: () => Promise<void>;
   onPending: (operationId: string) => void;
-  sessionKey?: number;
+  sessionKey?: number | string;
   captureSession?: () => () => boolean;
   onInvalidated?: () => Promise<void>;
   canDelete?: () => boolean;

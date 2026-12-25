@@ -47,7 +47,7 @@ export async function openItemContextMenu(page: Page, area: Locator) {
 }
 
 export async function runItemAction(page: Page, trigger: Locator, label: string) {
-  // A row that re-renders while its menu opens (a nested create reloads its parent) closes the menu; open it again.
+  // A list that is read again shows placeholders for a moment, and an open menu goes with its row; open it again.
   await expect(async () => {
     const menu = await openItemMenu(page, trigger);
     await menu.getByRole("menuitem", { name: label, exact: true }).click({ timeout: 3000 });

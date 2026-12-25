@@ -111,20 +111,18 @@ export const DataTable = observer(function DataTable<E extends HasId>({
   );
 
   const canBulkAct = store.supportsSelection;
+  const hasRowActions = rowActions !== undefined;
   const actionsColumn = useMemo<ColumnDef<E> | null>(
     () =>
-      rowActions
+      hasRowActions
         ? {
             id: "__actions",
             header: () => <span className="sr-only">{t("DataView.rowActions")}</span>,
             enableSorting: false,
             enableResizing: false,
-            cell: ({ row }) => (
-              <DataViewItemLayout.Provider value="table">{rowActions(row.original)}</DataViewItemLayout.Provider>
-            ),
           }
         : null,
-    [rowActions, t],
+    [hasRowActions, t],
   );
   const allColumns = useMemo(
     () => [...(canBulkAct ? [selectionColumn] : []), ...columns, ...(actionsColumn ? [actionsColumn] : [])],
@@ -175,7 +173,12 @@ export const DataTable = observer(function DataTable<E extends HasId>({
             const isSelectionCell = columnId === "__select" || columnId === "__actions";
             const isNameCell = columnId === store.primaryColumnId;
             const liveWidth = getColumnWidth(columnId);
-            const content = flexRender(cell.column.columnDef.cell, cell.getContext());
+            const content =
+              columnId === "__actions" ? (
+                <DataViewItemLayout.Provider value="table">{rowActions?.(row.original)}</DataViewItemLayout.Provider>
+              ) : (
+                flexRender(cell.column.columnDef.cell, cell.getContext())
+              );
             const rowHref = onRowHref?.(row.original);
             const wrapped =
               isNameCell && rowHref ? (
