@@ -479,6 +479,7 @@ function EditorItem({ item, droppable, resolved, targets, isShown, onChange, onN
         />
 
         <ItemActionsTrigger
+          className="touch-input:ml-1"
           modal={false}
           tooltip={false}
           trigger={<Button size="icon-xs" type="button" variant="ghost" />}
