@@ -188,7 +188,7 @@ Reading it needs **Audit log** read access **All**. Record changes follow your r
 
 [Webhooks](app:settings/webhooks) sends workspace events to your systems; payloads, signatures and retries are on [Webhooks](/docs/webhooks). Opening it needs **API & Webhooks** read access **All**; adding needs **Create**, editing **Edit**, deleting **Delete**. Available on every paid plan and self-hosted, not on Free.
 
-Click [New webhook](app:settings/webhooks?focus=add), or a row to edit. The dialog has **URL**, **Description**, **Events**, **Signing secret**, **Custom headers**, **Body template** and **Enabled**. For record events you also choose the lists and filters, and **Record access owner**: deliveries use that member's current permissions, and only an admin can choose someone else. Clearing **Enabled** pauses deliveries without deleting the webhook. Without **Edit**, the secret and header values show as `********`. **Delete** asks for confirmation; past deliveries stay. Searching in [Filter](app:settings/webhooks?focus=filter) matches the URL.
+Click [New webhook](app:settings/webhooks?focus=add), or a row to edit. The dialog has **URL**, **Description**, **Events**, **Signing secret**, **Custom headers**, **Body template** and **Active**. For record events you also choose the lists and filters, and **Record access owner**: deliveries use that member's current permissions, and only an admin can choose someone else. Clearing **Active** pauses deliveries without deleting the webhook. Without **Edit**, the secret and header values show as `********`. **Delete** asks for confirmation; past deliveries stay. Searching in [Filter](app:settings/webhooks?focus=filter) matches the URL.
 
 ### Where do I see webhook deliveries? [#deliveries-tab]
 
