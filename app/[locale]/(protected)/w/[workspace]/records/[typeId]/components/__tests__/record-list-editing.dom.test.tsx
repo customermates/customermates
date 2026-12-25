@@ -250,6 +250,7 @@ const press = (key: string, init: KeyboardEventInit = {}) =>
 
 beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+  Element.prototype.scrollIntoView = vi.fn();
   fields = [phone, city];
   relationships = [];
   shownSystemColumns = [];

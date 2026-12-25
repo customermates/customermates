@@ -14,6 +14,10 @@ vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions",
   getActiveUsersAction: vi.fn(),
 }));
 vi.mock("../../../actions", () => ({ checkAddressAction: vi.fn() }));
+vi.mock("@/hooks/use-media-query", async (original) => ({
+  ...(await original<object>()),
+  useIsWiderThan: () => true,
+}));
 
 import { RecordInlineField } from "../record-inline-field";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
@@ -43,6 +47,7 @@ let root: Root;
 let elsewhere: HTMLInputElement;
 let answerSave: (outcome: RecordFieldSaveOutcome) => void;
 const updateRecordField = vi.fn();
+const scrollIntoView = vi.fn();
 
 function List({ fields, rows }: { fields: RecordFieldView[]; rows: string[] }) {
   const items = rows.map(
@@ -98,9 +103,11 @@ function writeRemarks() {
   act(() => type(cell(REMARKS), "Call back on Monday"));
 }
 
-function press(key: string) {
+function press(key: string, init: KeyboardEventInit = {}) {
   act(() => {
-    document.activeElement?.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+    document.activeElement?.dispatchEvent(
+      new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init }),
+    );
   });
 }
 
@@ -115,6 +122,15 @@ async function finishSaving() {
 beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   vi.stubGlobal("CSS", { escape: (value: string) => value });
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
+  Object.defineProperty(Element.prototype, "scrollIntoView", { configurable: true, value: scrollIntoView });
   updateRecordField.mockReset().mockImplementation(
     () =>
       new Promise<RecordFieldSaveOutcome>((resolve) => {
@@ -138,6 +154,20 @@ afterEach(() => {
 });
 
 describe("a list cell that is being edited", () => {
+  it.each([
+    ["is written into", textField(REFERENCE, "Reference")],
+    ["opens a list", { ...textField(REFERENCE, "Reference"), valueType: "select" as const }],
+  ])("brings the next cell into view with Tab when it %s", (_title, next) => {
+    act(() => root.render(<List fields={[textField(REMARKS, "Remarks"), next]} rows={[RECORD]} />));
+    scrollIntoView.mockClear();
+    press("Tab");
+
+    expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: "nearest", inline: "nearest" });
+    const [revealed] = scrollIntoView.mock.contexts;
+    expect(revealed).toBe(document.activeElement?.closest("td"));
+    expect(document.activeElement).toBe(cell(REFERENCE) ?? edit(REFERENCE));
+  });
+
   it("goes on to the next cell with Tab while the value is being saved", async () => {
     press("Tab");
     expect(updateRecordField).toHaveBeenCalledExactlyOnceWith(
@@ -217,6 +247,53 @@ describe("a list cell that is being edited", () => {
 
     expect(cell(REMARKS)).toBeNull();
     expect(document.activeElement).toBe(edit(REMARKS));
+  });
+
+  describe("and the next one opens a window", () => {
+    const options = ["Alpha", "Beta", "Gamma"].map((label) => ({
+      id: label,
+      label,
+      color: "secondary" as const,
+      attributes: [],
+    }));
+    const choice = { ...textField(REFERENCE, "Reference"), valueType: "select" as const, options };
+    const names = { ...textField(REFERENCE, "Reference"), multiple: true };
+    const goOnTo = (next: RecordFieldView) => {
+      act(() => root.render(<List fields={[textField(REMARKS, "Remarks"), next]} rows={[RECORD]} />));
+      press("Tab");
+      expect(document.activeElement).toBe(edit(REFERENCE));
+    };
+
+    it("puts the cursor into the field of the window as soon as a letter is typed", async () => {
+      goOnTo(names);
+      press("a");
+
+      const field = document.activeElement;
+      expect(field?.matches("input, textarea")).toBe(true);
+      expect(field?.closest('[role="dialog"]')).not.toBeNull();
+      await finishSaving();
+      expect(document.activeElement).toBe(field);
+    });
+
+    it("goes to the option that begins with the letters", async () => {
+      goOnTo(choice);
+      press("g");
+      await nextFrame();
+
+      expect(document.activeElement?.getAttribute("role")).toBe("menuitemradio");
+      expect(document.activeElement?.textContent).toBe("Gamma");
+    });
+
+    it.each([
+      ["a key that writes nothing", "F2", {}],
+      ["a shortcut", "k", { ctrlKey: true }],
+    ])("stays closed for %s", (_title, key, modifiers) => {
+      goOnTo(names);
+      press(key, modifiers);
+
+      expect(document.activeElement).toBe(edit(REFERENCE));
+      expect(document.querySelector('[role="dialog"]')).toBeNull();
+    });
   });
 
   it.each(["Enter", "Escape"])("closes only the next cell when %s follows Tab during the save", async (key) => {

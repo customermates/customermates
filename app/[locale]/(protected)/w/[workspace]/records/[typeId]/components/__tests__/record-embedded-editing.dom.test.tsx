@@ -181,6 +181,7 @@ function write(value: string) {
 
 beforeEach(async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+  Element.prototype.scrollIntoView = vi.fn();
   stored = new Map([SETUP, TRAINING].map((id) => [id, { version: 1, values: {} }]));
   saves = [];
   reads = [];
