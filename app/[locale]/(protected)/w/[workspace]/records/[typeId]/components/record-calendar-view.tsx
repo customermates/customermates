@@ -79,7 +79,7 @@ export type RecordCalendarViewStore = Pick<
 };
 type Props = {
   store: RecordCalendarViewStore;
-  hideToolbar?: boolean;
+  headingId?: string;
   recordName: (record: RecordRow) => string;
   onOpenRecord: (record: RecordRow, returnFocusTo?: HTMLElement | null) => void;
 };
@@ -235,6 +235,7 @@ const CalendarDayCell = observer(function CalendarDayCell({
       )}
       data-calendar-day={date}
       data-today={today || undefined}
+      role="group"
       style={{ gridColumn: column + 1, gridRow: "1 / -1" }}
       tabIndex={-1}
       onDoubleClick={(event) => {
@@ -624,7 +625,7 @@ export const RecordCalendarView = observer(function RecordCalendarView({
   store,
   recordName,
   onOpenRecord,
-  hideToolbar = false,
+  headingId,
 }: Props) {
   const t = useTranslations();
   const formats = useCalendarFormats(store.calendarWindow?.timeZone);
@@ -682,16 +683,12 @@ export const RecordCalendarView = observer(function RecordCalendarView({
     <CalendarDrag items={items} store={store} timeZone={timeZone}>
       <section
         aria-busy={refreshing || undefined}
-        aria-labelledby={titleId}
+        aria-labelledby={headingId ?? titleId}
         className="flex h-full min-h-0 flex-col animate-page-result-in motion-reduce:animate-none"
         data-calendar-mode={mode}
         data-slot="calendar-root"
       >
-        {hideToolbar ? (
-          <h2 className="sr-only" id={titleId}>
-            {title}
-          </h2>
-        ) : (
+        {!headingId && (
           <div className="flex shrink-0 flex-wrap items-center gap-2 border-b px-3 py-2">
             <div className="flex items-center gap-2">
               <IconButton

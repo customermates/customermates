@@ -6,7 +6,7 @@ import type { PlannerQuery, PlannerSource } from "@/features/planner/planner.sch
 import type { PlannerResult } from "@/features/planner/read-planner.interactor";
 import type { PlannerEntry } from "@/features/planner/planner-entries";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { observer } from "mobx-react-lite";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -152,6 +152,7 @@ const PlannerPageViewContent = observer(function PlannerPageView({
   const [anchor, setAnchor] = useState(() => zonedDate(new Date(), config.timeZone));
   const { data, refreshing, failed } = settings;
   const [sourceEditor, setSourceEditor] = useState<{ source: PlannerSource; creating: boolean } | null>(null);
+  const headingId = useId();
   const [jumping, setJumping] = useState(false);
   const [panel, setPanel] = useState<PlannerPanel | null>(bookingRequested ? "booking" : null);
   useEffect(() => {
@@ -498,7 +499,7 @@ const PlannerPageViewContent = observer(function PlannerPageView({
           />
 
           <Popover open={jumping} onOpenChange={setJumping}>
-            <h2 aria-live="polite" className="min-w-0">
+            <h2 aria-live="polite" className="min-w-0" id={headingId}>
               <PopoverTrigger asChild>
                 <Button className="text-sm font-semibold" data-planner-jump="" size="sm" variant="ghost">
                   {title}
@@ -615,7 +616,7 @@ const PlannerPageViewContent = observer(function PlannerPageView({
           <div className="flex min-h-0 flex-1 flex-col" data-planner-week="">
             <div className="max-h-[40dvh] shrink-0 overflow-auto pl-12" data-planner-all-day="">
               <RecordCalendarView
-                hideToolbar
+                headingId={headingId}
                 recordName={recordName}
                 store={{
                   ...adapter,
@@ -638,7 +639,7 @@ const PlannerPageViewContent = observer(function PlannerPageView({
             />
           </div>
         ) : (
-          <RecordCalendarView hideToolbar recordName={recordName} store={adapter} onOpenRecord={openRow} />
+          <RecordCalendarView headingId={headingId} recordName={recordName} store={adapter} onOpenRecord={openRow} />
         )}
       </div>
 

@@ -37,7 +37,10 @@ vi.mock("@/components/ui/popover", () => ({
 }));
 vi.mock("../../actions", () => ({ readPlannerAction: harness.read, savePlannerAction: vi.fn() }));
 vi.mock("../../schedule-actions", () => ({ moveMeetingAction: vi.fn() }));
-vi.mock("../../../records/[typeId]/components/record-calendar-view", () => ({ RecordCalendarView: () => null }));
+vi.mock("../../../records/[typeId]/components/record-calendar-view", () => ({
+  RecordCalendarView: ({ headingId }: { headingId?: string }) =>
+    createElement("section", { "aria-labelledby": headingId, "data-calendar": "" }),
+}));
 vi.mock("../../../records/[typeId]/components/record-exploration.store", () => ({ RecordExplorationStore: vi.fn() }));
 vi.mock("../booking/booking-panel", () => ({ BookingPanel: () => null }));
 vi.mock("../planner-event-modal", () => ({ PlannerEventModal: () => null }));
@@ -56,26 +59,26 @@ import { PlannerPageView } from "../planner-page-view";
 let host: HTMLDivElement;
 let root: Root;
 
-function options(savedTimeZone: string | null): PlannerOptions {
+function options(savedTimeZone: string | null, calendarIds: string[]): PlannerOptions {
   return {
     model: { types: [], fields: [] } as never,
-    config: { sources: [], calendarIds: [], timeZone: savedTimeZone ?? "UTC", mode: "month" },
+    config: { sources: [], calendarIds, timeZone: savedTimeZone ?? "UTC", mode: "month" },
     saved: savedTimeZone !== null,
     personalAvailable: false,
     calendars: [],
   };
 }
 
-const plannerPage = (savedTimeZone: string | null) =>
+const plannerPage = (savedTimeZone: string | null, calendarIds: string[] = []) =>
   createElement(PlannerPageView, {
-    options: options(savedTimeZone),
+    options: options(savedTimeZone, calendarIds),
     booking: { status: "unavailable", reason: "locked" },
     bookingRequested: false,
   });
 
-async function openedMonth(savedTimeZone: string | null) {
+async function openedMonth(savedTimeZone: string | null, calendarIds: string[] = []) {
   await act(async () => {
-    root.render(plannerPage(savedTimeZone));
+    root.render(plannerPage(savedTimeZone, calendarIds));
     await Promise.resolve();
   });
   return host.querySelector("[data-planner-jump]")?.textContent;
@@ -155,5 +158,20 @@ describe("PlannerPageView", () => {
 
     expect(frames.length).toBeGreaterThan(0);
     expect(frames).not.toContain(true);
+  });
+
+  it("names the calendar after the span its header shows", async () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-05T09:00:00.000Z") });
+    harness.browserTimeZone.mockReturnValue("Europe/Berlin");
+    await openedMonth("Europe/Berlin", ["calendar-1"]);
+    const calendar = await vi.waitFor(() => {
+      const shown = host.querySelector("[data-calendar]");
+      if (!shown) throw new Error("The calendar is still loading");
+      return shown;
+    });
+
+    const heading = document.getElementById(calendar.getAttribute("aria-labelledby") ?? "");
+    expect(heading?.tagName).toBe("H2");
+    expect(heading?.textContent).toBe("January 2027");
   });
 });
