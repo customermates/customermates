@@ -6,7 +6,7 @@ import type { RecordRepo } from "@/features/records/record.repo";
 import type { RecordAccessPolicy } from "@/features/records/record-access";
 import { createCrmPreset, presetId } from "@/features/records/crm-preset";
 import { recordRequestHash } from "@/features/records/record-request-hash";
-import { MutateThreadRecordsInteractor } from "../thread-records.interactor";
+import { MutateThreadRecordsInteractor } from "../mutate-thread-records.interactor";
 import { ReadThreadRecordsInteractor } from "../read-thread-records.interactor";
 
 const user = createMockUser();

@@ -293,10 +293,10 @@ const en = {
         "- A chat belongs to a project or customer only when someone links it. Nothing is linked automatically: the new chat with Jordan from Salt & Pine is not linked yet.",
         "- Emails from Max's mailbox, the café messages on Instagram and LinkedIn conversations with architects and owners work the same way.",
         "",
-        "## Routines",
+        "## Automations",
         "- **Flag messages from unknown contacts** creates a task when a message comes from a number that matches no contact.",
-        "- **Morning chat summary** lists the chats waiting for us and saves reply drafts. Max reads every draft and sends it himself; routines never send.",
-        "- Two more routines draft follow-ups for projects due today and create the installation task when a project is won; the page on our agents explains them.",
+        "- **Morning chat summary** lists the chats waiting for us and saves reply drafts. Max reads every draft and sends it himself; automations never send.",
+        "- Two more automations draft follow-ups for projects due today and create the installation task when a project is won; the page on our agents explains them.",
         "",
         "## Working rules",
         "- Every open project has a next step and a next step date.",
@@ -582,7 +582,7 @@ const en = {
     codex:
       "Codex cleans up customer lists with scripts, for example by merging duplicate contacts, and writes a note about what it changed.",
     followUp:
-      'Every weekday morning at 8 the routine "Every morning, draft follow-ups for projects due today" reads the projects whose next step is due, looks at the last chat or email and saves one short follow-up draft per project. The drafts wait in the Inbox until Max has read, changed and sent them himself; the routine never sends a message and never changes a project.',
+      'Every weekday morning at 8 the automation "Every morning, draft follow-ups for projects due today" reads the projects whose next step is due, looks at the last chat or email and saves one short follow-up draft per project. The drafts wait in the Inbox until Max has read, changed and sent them himself; the automation never sends a message and never changes a project.',
   } satisfies AgentsPageText,
   countryCode: "us",
   addresses: {
@@ -884,10 +884,10 @@ const de: Strings = {
         "- Ein Chat gehört nur dann zu einem Auftrag oder Kunden, wenn jemand ihn verknüpft. Nichts wird automatisch verknüpft: Der neue Chat mit Jonas von Salz & Kiefer ist noch nicht verknüpft.",
         "- E-Mails, Instagram-Nachrichten von Cafés und LinkedIn-Nachrichten funktionieren genauso.",
         "",
-        "## Routinen",
+        "## Automatisierungen",
         "- **Nachrichten unbekannter Absender markieren** legt eine Aufgabe an, wenn eine Nachricht von einer Nummer kommt, die zu keinem Kontakt passt.",
-        "- **Chat-Übersicht am Morgen** listet die Chats, die auf uns warten, und speichert Antwortentwürfe. Max liest jeden Entwurf und sendet ihn selbst; Routinen senden nie.",
-        "- Zwei weitere Routinen entwerfen Nachfass-Nachrichten und legen bei Gewinn die Montageaufgabe an.",
+        "- **Chat-Übersicht am Morgen** listet die Chats, die auf uns warten, und speichert Antwortentwürfe. Max liest jeden Entwurf und sendet ihn selbst; Automatisierungen senden nie.",
+        "- Zwei weitere entwerfen Nachfass-Nachrichten und legen bei Gewinn die Montageaufgabe an.",
         "",
         "## Arbeitsregeln",
         "- Jeder offene Auftrag hat einen nächsten Schritt mit Datum.",
@@ -1173,7 +1173,7 @@ const de: Strings = {
     codex:
       "Codex bereinigt Kundenlisten mit Skripten, zum Beispiel durch das Zusammenführen doppelter Kontakte, und schreibt eine Notiz, was es geändert hat.",
     followUp:
-      "Jeden Werktag um 8 Uhr liest die Routine „Jeden Morgen Nachfass-Entwürfe für fällige Aufträge“ die Aufträge, deren nächster Schritt fällig ist, sieht sich den letzten Chat oder die letzte E-Mail an und speichert pro Auftrag einen kurzen Nachfass-Entwurf. Die Entwürfe warten im Posteingang, bis Max sie gelesen, geändert und selbst gesendet hat; die Routine sendet nie eine Nachricht und ändert keinen Auftrag.",
+      "Jeden Werktag um 8 Uhr liest die Automatisierung „Jeden Morgen Nachfass-Entwürfe für fällige Aufträge“ die Aufträge, deren nächster Schritt fällig ist, sieht sich den letzten Chat oder die letzte E-Mail an und speichert pro Auftrag einen kurzen Nachfass-Entwurf. Die Entwürfe warten im Posteingang, bis Max sie gelesen, geändert und selbst gesendet hat; die Automatisierung sendet nie eine Nachricht und ändert keinen Auftrag.",
   },
   countryCode: "de",
   addresses: {

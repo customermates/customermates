@@ -2,8 +2,9 @@ import type { MessagingService } from "@/ee/messaging/messaging.service";
 import type { DeleteOrphanedUnipileAccountsRepo } from "./delete-orphaned-unipile-accounts.repo";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
+import { DAY_MS } from "@/core/utils/date";
 
-const ORPHAN_MIN_AGE_MS = 24 * 60 * 60 * 1000;
+const ORPHAN_MIN_AGE_MS = DAY_MS;
 const MAX_DELETIONS_PER_RUN = 20;
 
 @SystemInteractor

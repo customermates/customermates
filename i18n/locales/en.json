@@ -22,7 +22,7 @@
     "workspaceDeleted": "Workspace deleted"
   },
   "AccountsRemovedNotice": {
-    "body": "Your plan changed to {plan}, so I removed the following connected account(s) to stay within your plan's limit: {accounts}. Your messages and contacts are all still there. Reconnect anytime from your connected accounts page.",
+    "body": "Your plan changed to {plan}, so I removed connected accounts to stay within your plan's limit: {accounts}. Your messages and contacts are all still there. Reconnect anytime under Settings › Connections.",
     "cta": "View connected accounts",
     "greeting": "Hi {firstName},",
     "signoff": "Best regards,\nBen",
@@ -97,8 +97,8 @@
           "delete": "Ready to move the scheduled automation and its history to Trash"
         },
         "rules": {
-          "create": "Ready to create the automation rule",
-          "manage": "Ready to change an automation rule"
+          "create": "Ready to create the automation",
+          "manage": "Ready to change an automation"
         },
         "support": {
           "escalate": "Ready to email your request to support"
@@ -138,13 +138,13 @@
         "routineDelete": "Move the selected scheduled automation and its run history to Trash, where you can restore it for 30 days",
         "routinePause": "Pause the selected scheduled automation",
         "routineRun": "Run the selected scheduled automation now",
-        "ruleDelete": "Permanently delete the selected rule and its run history",
-        "ruleDisable": "Switch off the selected rule",
+        "ruleDelete": "Permanently delete the selected automation and its run history",
+        "ruleDisable": "Switch off the selected automation",
         "ruleDraft": "Saved as a draft, not live",
-        "ruleEnable": "Switch on the selected rule",
+        "ruleEnable": "Switch on the selected automation",
         "ruleLive": "Goes live at once",
         "ruleSummary": "When {when}, then {then}",
-        "ruleUpdate": "Change the selected rule",
+        "ruleUpdate": "Change the selected automation",
         "salesListSave": "Add the selected prospect to a Sales Navigator list",
         "salesListSaveTarget": "Add {target} to Sales Navigator list {list}",
         "socialAccept": "Accept the selected connection request",
@@ -157,7 +157,7 @@
         "socialPublish": "Publish a post from the connected account",
         "socialRepost": "Repost a post from the connected account",
         "teamInvite": "Send invitation emails to the selected people",
-        "teamInviteTarget": "Send {count} invitation email(s) to: {target}",
+        "teamInviteTarget": "Send invitations by email ({count}) to: {target}",
         "teamRemove": "Remove the selected team member from this workspace",
         "teamUpdate": "Change the selected team member’s role or status",
         "threadMove": "Move the conversation to another folder in the mailbox",
@@ -218,9 +218,9 @@
         },
         "customFields": {
           "read": {
-            "done": "Reviewed custom fields",
-            "error": "Couldn’t review custom fields",
-            "running": "Reviewing custom fields"
+            "done": "Reviewed fields",
+            "error": "Couldn’t review fields",
+            "running": "Reviewing fields"
           }
         },
         "docs": {
@@ -369,9 +369,9 @@
             "running": "Creating a scheduled automation"
           },
           "delete": {
-            "done": "Removed the scheduled automation",
-            "error": "Couldn’t remove the scheduled automation",
-            "running": "Removing the scheduled automation"
+            "done": "Deleted the scheduled automation",
+            "error": "Couldn’t delete the scheduled automation",
+            "running": "Deleting the scheduled automation"
           },
           "read": {
             "done": "Read scheduled automations",
@@ -386,14 +386,14 @@
         },
         "rules": {
           "create": {
-            "done": "Created the automation rule",
-            "error": "Couldn’t create the automation rule",
-            "running": "Creating the automation rule"
+            "done": "Created the automation",
+            "error": "Couldn’t create the automation",
+            "running": "Creating the automation"
           },
           "manage": {
-            "done": "Changed the automation rule",
-            "error": "Couldn’t change the automation rule",
-            "running": "Changing the automation rule"
+            "done": "Changed the automation",
+            "error": "Couldn’t change the automation",
+            "running": "Changing the automation"
           }
         },
         "support": {
@@ -460,9 +460,9 @@
             "running": "Creating a dashboard widget"
           },
           "delete": {
-            "done": "Removed a dashboard widget",
-            "error": "Couldn’t remove the dashboard widget",
-            "running": "Removing a dashboard widget"
+            "done": "Deleted a dashboard widget",
+            "error": "Couldn’t delete the dashboard widget",
+            "running": "Deleting a dashboard widget"
           },
           "read": {
             "done": "Reviewed dashboard widgets",
@@ -502,7 +502,7 @@
       "reject": "Rejected",
       "rejectAction": "Cancel",
       "resuming": "Decision saved. Mate is continuing…",
-      "retryResume": "Mate could not resume yet. Retry the same decision.",
+      "retryResume": "Mate could not resume yet. Try the same decision again.",
       "timeout": "Timed out without a response",
       "title": "Mate wants to run:"
     },
@@ -535,10 +535,10 @@
     },
     "credits": {
       "blocked": {
-        "configuration_unavailable": "The hosted Assistant is temporarily unavailable. Your history remains accessible.",
+        "configuration_unavailable": "Mate is temporarily unavailable. Your history remains accessible.",
         "credits_exhausted": "You have used this month's Mate usage. New requests resume on {resetAt}; your history remains accessible.",
-        "self_hosted": "The hosted Assistant is cloud-only. Self-hosted workspaces can continue to use external MCP clients with their own AI provider.",
-        "subscription_unavailable": "A current cloud subscription is required for new hosted Assistant requests. Your history remains accessible."
+        "self_hosted": "Mate is cloud-only. Self-hosted workspaces can continue to use external MCP clients with their own AI provider.",
+        "subscription_unavailable": "Mate needs an active cloud subscription for new requests. Your history remains accessible."
       },
       "contact": "Contact us",
       "plan": "{plan} plan",
@@ -575,8 +575,8 @@
       "cancelled": "This response was stopped.",
       "contentFilter": "The AI provider blocked part of this response. Nothing further was changed. Try rephrasing the request.",
       "contextLimit": "I had to stop because this request needed more working space than I have for one answer. No further action was taken; check the activity above, then ask for a smaller step or start a new chat.",
-      "creditLimit": "I completed part of this request, but stopped because your Assistant credits ran out. Completed work remains in place; credits reset at the start of your next period.",
-      "creditLimitNoWrite": "I stopped before making any changes because your Assistant credits ran out. Nothing was created, updated, or sent. Credits reset at the start of your next period.",
+      "creditLimit": "I completed part of this request, but stopped because your AI credits ran out. Completed work remains in place; credits reset at the start of your next period.",
+      "creditLimitNoWrite": "I stopped before making any changes because your AI credits ran out. Nothing was created, updated, or sent. Credits reset at the start of your next period.",
       "emptyReply": "I couldn't produce a response. Please try again.",
       "hostedAiUnavailable": "Hosted AI is temporarily unavailable. Please try again later.",
       "interruptedTurn": "This turn stopped before I could confirm its outcome. Check the activity above and the current records before trying again.",
@@ -813,7 +813,7 @@
       "copyLink": "Copy link",
       "copyTable": "Copy table",
       "deleteChat": "Delete chat",
-      "deleteChatBody": "This permanently deletes the chat’s messages, approvals, and assistant actions. AI usage and billing records and CRM records created through the chat remain. Support emails already sent are not recalled.",
+      "deleteChatBody": "This permanently deletes the chat’s messages, approvals, and the log of Mate’s actions. AI usage and billing records and CRM records created through the chat remain. Support emails already sent are not recalled.",
       "deleteChatTitle": "Permanently delete this chat?",
       "deletePermanently": "Delete permanently",
       "downloadFile": "Download file",
@@ -948,8 +948,8 @@
     "available": "Available",
     "names": {
       "mate": "Mate",
-      "ownKey": "Your own AI key",
-      "runner": "Your own computer"
+      "ownKey": "Your own key",
+      "runner": "Your own runner"
     },
     "reasons": {
       "noKey": "Add a provider key",
@@ -961,7 +961,7 @@
     "summary": {
       "mate": "The hosted agent of Customermates, paid with your AI credits.",
       "ownKey": "An agent in our cloud that uses your provider key. The provider bills you.",
-      "runner": "Claude Code or Codex on your own machine, under your own login."
+      "runner": "Claude Code, Codex or Gemini CLI on your own computer, under your own login."
     }
   },
   "AgentsPage": {
@@ -974,7 +974,7 @@
       "description": "The agent hosted by Customermates. Its runs use your workspace's AI credits.",
       "notInPlan": "Your plan does not include Mate yet.",
       "ready": "Mate is ready for the agent steps of your automations.",
-      "seePlans": "See plans",
+      "seePlans": "View plans",
       "selfHosted": "Mate runs in the Customermates cloud, so it is not part of a self-hosted instance.",
       "usage": "Plan and credits"
     },
@@ -1161,7 +1161,7 @@
       "disabledByUser": "Switched off.",
       "ownerInactive": "Switched off because its owner is no longer an active member.",
       "ownerMissing": "Switched off because it has no owner.",
-      "planPaused": "Switched off because the plan allows fewer active rules. It switches on again when the plan does."
+      "planPaused": "Switched off because the plan allows fewer active automations. It switches on again when the plan does."
     },
     "effect": {
       "agent": "Ask an agent",
@@ -1248,10 +1248,10 @@
   "Automations": {
     "agent": {
       "anyRunner": "Any online runner",
-      "askAdmin": "An administrator can set this up under Settings, Agents.",
+      "askAdmin": "An admin can set this up under Settings › Agents.",
       "defaultModel": "Default model of the key",
       "model": "Model",
-      "openSettings": "Open Settings, Agents",
+      "openSettings": "Open Settings › Agents",
       "ownerRunner": "Runs on a runner of the automation's owner. Runners are personal, so yours are not listed here.",
       "prompt": "What should the agent do?",
       "promptPlaceholder": "For example: Draft a short, friendly reply and save it for review.",
@@ -1285,7 +1285,7 @@
       "needsStep": "Add at least one step that does something.",
       "panesLabel": "Runs and settings",
       "paused": "Paused",
-      "readOnlyAdminPause": "As an administrator you can still pause it with the switch.",
+      "readOnlyAdminPause": "As an admin you can still pause it with the switch.",
       "readOnlyNoOwner": "This automation has no owner any more, so nobody can change it.",
       "readOnlyOwner": "Only its owner, {owner}, can change this automation.",
       "readOnlyRole": "Your role lets you view this automation and its runs, but not change it.",
@@ -1324,7 +1324,7 @@
       "runtime": {
         "free": "Free · exact steps",
         "mate": "Mate · agent",
-        "ownKey": "Own AI key · agent",
+        "ownKey": "Own key · agent",
         "runner": "Own runner · agent"
       },
       "settingsTab": "Settings",
@@ -1496,10 +1496,10 @@
     },
     "start": {
       "refusal": {
-        "credits": "Your Mate credits are used up for this period. Pick a recipe or start from scratch.",
+        "credits": "Your AI credits are used up for this period. Choose a template or start blank.",
         "invalid": "The draft did not fit your workspace. Try naming the list or the field.",
-        "rateLimited": "You have composed a lot in the last hour. Try again in a while, or pick a recipe.",
-        "unavailable": "Mate is not available right now. Pick a recipe or start from scratch.",
+        "rateLimited": "You have asked for many drafts in the last hour. Try again in a while, or choose a template.",
+        "unavailable": "Mate is not available right now. Choose a template or start blank.",
         "unclear": "Mate could not tell what should happen. Say what sets it off and what it should do.",
         "unsupported": "An automation cannot do that yet. Describe it as a trigger and exact steps."
       }
@@ -1533,7 +1533,7 @@
       "image": {
         "hostPhoto": "Host photo",
         "initials": "Initials",
-        "none": "None",
+        "none": "No image",
         "uploaded": "Uploaded image",
         "workspaceLogo": "Workspace logo"
       },
@@ -1542,7 +1542,7 @@
         "custom": "Custom text",
         "host": "Host",
         "hostAndWorkspace": "Host · workspace",
-        "none": "None",
+        "none": "No name",
         "workspace": "Workspace"
       },
       "nameShown": "Name shown",
@@ -1611,8 +1611,8 @@
       "menu": "Actions for the booking with {name}",
       "noSlots": "This page has no other free times.",
       "reschedule": "Reschedule",
-      "rescheduleConfirm": "Move booking",
-      "rescheduled": "Booking moved. {name} gets an email.",
+      "rescheduleConfirm": "Reschedule booking",
+      "rescheduled": "Booking rescheduled. {name} gets an email.",
       "rescheduleTitle": "New time for {name}"
     },
     "hostNotice": {
@@ -1620,7 +1620,7 @@
       "bookedTitle": "{name} booked a meeting",
       "cancelledTitle": "{name} cancelled a meeting",
       "reason": "Reason: {reason}",
-      "rescheduledTitle": "{name} moved a meeting"
+      "rescheduledTitle": "{name} rescheduled a meeting"
     },
     "minutes": "{minutes} min",
     "new": "New booking page",
@@ -1688,7 +1688,8 @@
     "rescheduledTitle": "Booking rescheduled"
   },
   "BrowserFrame": {
-    "open": "Open in new tab"
+    "open": "Open in new tab",
+    "slow": "The embedded demo is taking longer than expected. Open it in a new tab to keep exploring."
   },
   "CheckoutPending": {
     "abandon": "I didn't finish paying",
@@ -1727,7 +1728,7 @@
         "telegram": "Connect Telegram",
         "whatsapp": "Connect WhatsApp"
       },
-      "connectChannel": "Connect a channel",
+      "connectChannel": "Connect account",
       "switchWorkspace": "Switch workspace…",
       "themeDark": "Switch to dark theme",
       "themeLight": "Switch to light theme",
@@ -1766,7 +1767,7 @@
         "inbox": "messages, email, mail, conversations, chats, unified inbox, DMs, LinkedIn messages, WhatsApp",
         "knowledgeBase": "wiki, notes, pages, articles, docs, playbook, handbook, SOPs, company info",
         "notifications": "alerts, bell, reminders, unread, mark as read, updates",
-        "routines": "automations, schedules, recurring tasks, workflows, triggers, automation rules",
+        "routines": "routines, automations, schedules, recurring tasks, workflows, triggers, automation rules",
         "settings": "preferences, options, account, workspace",
         "trash": "deleted items, recycle bin, restore, undo delete"
       },
@@ -1779,7 +1780,7 @@
           "openai": "ChatGPT, Codex, OpenAI, MCP, connector, AI"
         },
         "channels": {
-          "connect": "connect email, add account, LinkedIn, WhatsApp",
+          "connect": "connect channel, connect email, add account, LinkedIn, WhatsApp",
           "facebook": "Messenger, Facebook chat, Facebook Pages, Meta, social",
           "google": "Google Calendar, Gmail, Google Workspace, email, calendar",
           "imap": "email, mail server, custom domain, mailbox",
@@ -1849,7 +1850,7 @@
       "save": "Save",
       "showLess": "Show less",
       "showMore": "Show more",
-      "signIn": "Login",
+      "signIn": "Sign in",
       "startTrial": "Start free trial",
       "startTrialShort": "Try free"
     },
@@ -1870,7 +1871,7 @@
       "default": "Blue",
       "destructive": "Red",
       "info": "Sky",
-      "secondary": "Gray",
+      "secondary": "Grey",
       "success": "Green",
       "warning": "Yellow"
     },
@@ -1896,10 +1897,10 @@
     },
     "defaultData": {
       "contact": {
-        "columnLabel": "Sales Pipeline",
+        "columnLabel": "Sales pipeline",
         "options": {
           "contact": "Contact",
-          "inProgress": "In Progress",
+          "inProgress": "In progress",
           "lost": "Lost",
           "new": "New",
           "qualified": "Qualified",
@@ -1924,18 +1925,18 @@
           "archived": "Archived",
           "blocked": "Blocked",
           "done": "Done",
-          "inProgress": "In Progress",
-          "onHold": "On Hold",
+          "inProgress": "In progress",
+          "onHold": "On hold",
           "open": "Open"
         }
       }
     },
     "deleteConfirmation": {
       "blocked": "Resolve these first:",
-      "message": "Are you sure you want to delete this item? This action cannot be undone.",
-      "messageWithName": "Are you sure you want to delete \"{name}\"? This action cannot be undone.",
-      "title": "Confirm Deletion",
-      "trashMessageWithName": "Are you sure you want to delete \"{name}\"? It moves to Trash, where you can restore it for 30 days.",
+      "message": "Are you sure you want to delete this item? This cannot be undone.",
+      "messageWithName": "Are you sure you want to delete “{name}”? This cannot be undone.",
+      "title": "Confirm deletion",
+      "trashMessageWithName": "Are you sure you want to delete “{name}”? It moves to Trash, where you can restore it for 30 days.",
       "typeToConfirm": "Type {name} to confirm"
     },
     "details": "Details",
@@ -1958,15 +1959,15 @@
       "addressLookupRateLimited": "Too many address searches in a short time. Wait a few seconds and try again.",
       "addressLookupUnavailable": "Address search is not available right now. Enter the address yourself or try again later.",
       "agentApprovalUnavailable": "This approval request is unavailable or has expired.",
-      "agentConversationNotFound": "This conversation was not found or is no longer accessible.",
-      "agentJobClosed": "This job is already finished, timed out or cancelled.",
+      "agentConversationNotFound": "This chat was not found or is no longer accessible.",
+      "agentJobClosed": "This run is already finished, timed out or cancelled.",
       "agentJobCursorInvalid": "That page link for the agent runs is no longer valid. Reload the runs and try again.",
       "agentJobNotFound": "Agent run ID not found or not accessible.",
       "agentLimitReached": "Not enough AI credits remain to start another request.",
-      "agentModelUnavailable": "That Assistant model is not available.",
-      "agentOwnKeyPlanRequired": "Running agents on your own AI key is included in the paid plans. Upgrade your plan to add a key.",
+      "agentModelUnavailable": "That model is not available. Choose another one.",
+      "agentOwnKeyPlanRequired": "Running agents on your own key is included in the paid plans. Upgrade your plan to add a key.",
       "agentProviderKeyInvalid": "The provider did not accept this key. Check that you copied the whole key and that it is active.",
-      "agentProviderKeyNotFound": "This AI key was not found in this workspace.",
+      "agentProviderKeyNotFound": "This provider key was not found in this workspace.",
       "agentProviderKeyUnreachable": "The provider could not be reached to check this key. Try again in a moment.",
       "agentProviderKeyUnreadable": "This key cannot be read with this server's secret. Save the key again.",
       "agentProviderKeyUnverified": "The provider does not let this key list its models, so it cannot be checked here. An agent run shows whether it works.",
@@ -1974,15 +1975,15 @@
       "agentRunnerNotFound": "This runner was not found in this workspace.",
       "agentRuntimeUnavailable": "This way of running agents is not available for this workspace right now.",
       "agentServiceUnavailable": "Hosted AI is temporarily unavailable. Please try again later.",
-      "agentTurnAlreadyRunning": "Another Assistant turn is already running.",
+      "agentTurnAlreadyRunning": "Mate is still working on another request. Wait until it is done.",
       "apiKeyMaxExpiration": "API key expiration cannot exceed 365 days.",
       "apiKeyMinExpiration": "API key expiration must be at least 1 day.",
       "apiKeyNameLength": "API key names must be between 1 and 255 characters long.",
       "apiKeyNotFound": "This API key was not found in this workspace.",
       "apiRateLimitReached": "This workspace reached the API and MCP request limit of the Free plan. Wait and retry, or upgrade to Starter to remove the limit.",
-      "automationRuleAdminRequired": "Only the owner of an automation or an administrator can switch it off or delete it.",
+      "automationRuleAdminRequired": "Only the owner of an automation or an admin can switch it off or delete it.",
       "automationRuleEditNotOwner": "Only the owner of an automation can change it or switch it on.",
-      "automationRuleInvalid": "This automation does not fit the workspace: a list, field or relationship it uses is missing or does not suit its trigger or effects.",
+      "automationRuleInvalid": "This automation does not fit the workspace: a list, field or relationship it uses is missing or does not suit its trigger or actions.",
       "automationRuleLimitReached": "Your plan includes {limit} active automations. Upgrade your plan (from {price} per user per month) or switch another automation off.",
       "automationRuleNotFound": "Automation ID not found or not accessible.",
       "automationRuleOwnerIneligible": "The owner of an automation must be an active member of this workspace.",
@@ -1992,29 +1993,29 @@
       "bookingCalendarNotHosted": "This calendar does not belong to a host of this booking page. Take the ids from conflictCalendars.",
       "bookingCustomNameRequired": "Enter the name to show, or choose another option for Name shown.",
       "bookingDatesInvalid": "Bookable until must be on or after Bookable from.",
-      "bookingHostsNotAllowed": "Only an administrator can add other members as hosts.",
+      "bookingHostsNotAllowed": "Only an admin can add other members as hosts.",
       "bookingHostWithoutCalendar": "This member has no connected calendar and cannot host a booking page.",
       "bookingHoursInvalid": "The end must be after the start.",
       "bookingHoursOverlap": "The hours of one day must not overlap.",
       "bookingImageRequired": "Upload an image, or choose another option for Image.",
       "bookingLinkHasUpcomingBookings": "This booking page still has upcoming bookings ({count}). Pause it with the switch instead, or cancel those bookings first.",
-      "bookingLinkLimitReached": "You can have at most {limit} booking links. Delete one to create another.",
-      "bookingLinkNotFound": "Booking link ID not found or not accessible.",
+      "bookingLinkLimitReached": "You can have at most {limit} booking pages. Delete one to create another.",
+      "bookingLinkNotFound": "Booking page ID not found or not accessible.",
       "bookingListInvalid": "This list or field cannot be used for bookings.",
       "bookingRateLimited": "Too many booking attempts. Try again later.",
       "bookingSlotTaken": "This time is no longer available. Choose another time.",
       "bookingUnavailable": "This booking page is not available right now.",
       "botDetected": "We couldn't verify this request. Reload the page and try again.",
       "calendarEventChangeUnsupported": "This change does not fit the event. All-day events take dates, timed events take times, and only an occurrence of a repeating event can be changed for all occurrences.",
-      "calendarEventNotFound": "Calendar event ID not found or not accessible.",
+      "calendarEventNotFound": "Meeting ID not found or not accessible.",
       "calendarExportIncomplete": "This period has more entries than one export can include. Choose a shorter period or narrower source filters.",
-      "calendarNeedsReconnect": "Reconnect your Google or Microsoft account under Channels & calendars to allow calendar changes, then try again.",
+      "calendarNeedsReconnect": "Reconnect your Google or Microsoft account under Settings › Connections to allow calendar changes, then try again.",
       "calendarNotFound": "Calendar ID not found or not accessible.",
       "calendarSubscriptionLimitReached": "You can have up to {limit} calendar subscriptions. Revoke one to create another.",
       "calendarSubscriptionNotFound": "This calendar subscription no longer exists.",
-      "calendarWriteUnavailable": "No connected Google or Microsoft calendar can be changed. Connect a calendar under Channels & calendars first.",
+      "calendarWriteUnavailable": "No connected Google or Microsoft calendar can be changed. Connect a calendar under Settings › Connections first.",
       "channelAlreadyLinked": "This phone number, email address or profile is already linked to another record.",
-      "chatThreadRequired": "This is an email thread. Send an email to reply to it instead of a chat message.",
+      "chatThreadRequired": "This is an email conversation. Reply to it with an email instead of a chat message.",
       "connectedAccountEmailChangeRequired": "Pass a signature, email settings or both.",
       "connectedAccountNotFound": "Channel ID not found or not accessible.",
       "contactInquiryNotDelivered": "The message could not be sent. Try again in a few minutes.",
@@ -2035,7 +2036,7 @@
       "draftTargetMismatch": "This draft belongs to another conversation or channel.",
       "draftThreadNotSent": "This conversation exists only as a saved draft. Send it with its draftMessageId and draftRevision.",
       "draftToRecipientsLocked": "A saved new message keeps its To recipients. Discard the draft and start a new message to address someone else.",
-      "duplicateOutboundSuppressed": "An identical message was sent to this thread moments ago. Change the text or wait a minute before retrying.",
+      "duplicateOutboundSuppressed": "An identical message was sent to this conversation moments ago. Change the text or wait a minute before trying again.",
       "duplicateWebhookEvents": "Duplicate events are not allowed.",
       "duplicateWebhookHeaders": "Duplicate header names are not allowed.",
       "emailAlreadyExists": "An account with this email already exists.",
@@ -2044,17 +2045,17 @@
       "emailFolderNotMovable": "This folder cannot receive moved email.",
       "emailLinkColourInvalid": "Enter # followed by 6 hexadecimal characters (0–9, A–F), for example #1A2B3C.",
       "emailMismatch": "Email addresses must match.",
-      "emailNotVerified": "Email not verified.",
+      "emailNotVerified": "Your email address is not confirmed yet. Confirm it under Settings › Profile & preferences. We email you a code for it.",
       "emailRecipientsRequired": "Add at least one recipient in To, Cc or Bcc.",
-      "emailVerificationRequired": "Verify your email address to keep using this account. Sign in to the app and request a new verification link.",
+      "emailVerificationRequired": "Confirm your email address to keep using this account. Sign in to the app and request a new confirmation code.",
       "enterpriseCheckoutUnavailable": "Enterprise workspaces are billed manually and cannot start self-service checkout.",
       "filterBetweenInvalidArrayLength": "The 'between' operator requires an array with exactly 2 elements.",
-      "generic": "An error occurred.",
+      "generic": "Something went wrong. Please try again.",
       "incomingWebhookMappingInvalid": "Review the field mapping: every mapped field must be a field of this list that a webhook can fill, and upsert needs a mapped match field.",
       "incomingWebhookNotFound": "This incoming webhook was not found.",
       "inmailSignatureRequired": "Add a signature for the Recruiter InMail.",
       "inmailSubjectRequired": "Add a subject for the InMail.",
-      "insufficientPermissions": "Using API keys or MCP connections requires Read access All on API & Webhooks for your role. Ask a workspace administrator to grant it.",
+      "insufficientPermissions": "Using API keys or MCP connections requires Read access All on API & Webhooks for your role. Ask a workspace admin to grant it.",
       "invalidCallbackUrl": "The sign-in link is invalid. Please try again.",
       "invalidChannelValue": "This isn't a valid email address, phone number, or handle.",
       "invalidCredentials": "Invalid email or password.",
@@ -2115,7 +2116,7 @@
       "recordDateRangeInvalid": "Enter a valid range whose end is not before its start.",
       "recordDependencies": "Update the dependent fields, views, widgets, or bindings first.",
       "recordExportTooLarge": "One export can hold at most {records} records and {links} links. Filter the list or export it page by page.",
-      "recordFieldRequiredMissingValues": "{count, plural, one {One existing record has} other {# existing records have}} no value in {field}. Fill in those records first or keep the field optional.",
+      "recordFieldRequiredMissingValues": "{count, plural, one {One existing record has} other {# existing records have}} no value in {field}. Fill in the missing values first or keep the field optional.",
       "recordFileAlreadyUploaded": "This file has already been uploaded. Start a new upload to change its content.",
       "recordFileContentInvalid": "Send the file content as base64.",
       "recordFileLinkInvalid": "This file link is invalid or has expired. Open the file again to get a new link.",
@@ -2136,51 +2137,51 @@
       "recordOperationFailed": "The background operation failed. Try again.",
       "recordOperationNotFound": "This background operation is unavailable.",
       "recordOperationSettled": "This background operation already finished.",
-      "recordOptionInvalid": "\"{value}\" is not an option of {field} ({fieldId}). Use one of these option IDs: {validValues}.",
+      "recordOptionInvalid": "“{value}” is not an option of {field} ({fieldId}). Use one of these option IDs: {validValues}.",
       "recordProtected": "This record is managed by a system workflow.",
       "recordQueryFieldUnknown": "Field {fieldId} is unknown or not yet published for this list. Pass fields as an array of live field IDs from the current record model.",
       "recordReadOnlyField": "This field is calculated. Change its definition to enter values manually.",
       "recordRelationConflict": "This link does not match the relationship rules.",
-      "recordSavedViewIncompatible": "The saved view \"{viewName}\" ({viewId}) still uses \"{columnLabel}\" ({columnId}). Update or delete that view, then try again.",
+      "recordSavedViewIncompatible": "The saved view “{viewName}” ({viewId}) still uses “{columnLabel}” ({columnId}). Update or delete that view, then try again.",
       "recordSchemaChanged": "The data model changed. Refresh and try again.",
       "recordSublistNested": "A sub-list cannot have sub-lists of its own. Link the list to the sub-list's parent instead.",
       "recordTransactionEnded": "The change took too long and was not saved. Try a smaller change or contact support.",
-      "recordTypeNotFound": "This record type is unavailable.",
+      "recordTypeNotFound": "This list is not available.",
       "recordValueInvalid": "Review the highlighted record values.",
       "recordValueRequired": "{field} needs a value.",
       "recordValueTypeMismatch": "This value doesn't match the field's type.",
       "recordVersionChanged": "This record changed. Refresh before saving again.",
       "recordWritePaused": "The workspace is updating its data model. Your draft is preserved; try again when the update finishes.",
       "roleAccessPresetInUse": "This role is used by an access preset. Update the preset before deleting the role.",
-      "roleAssignedCannotDelete": "A role assigned to users cannot be deleted.",
+      "roleAssignedCannotDelete": "A role assigned to members cannot be deleted.",
       "roleExceedsOwnPermissions": "You can only grant, assign or manage permissions and record access that your own role has. Only an admin can assign the admin role.",
       "roleNameTaken": "A role with this name already exists.",
       "roleNotFound": "Role ID not found or not accessible.",
       "roleSelfEditForbidden": "You cannot change the permissions of the role assigned to you.",
       "roleSystemImmutable": "System roles cannot be edited.",
-      "roleSystemRequired": "At least one user must be a system administrator.",
-      "routineAdminRequired": "Only a company administrator can pause or delete scheduled automations.",
-      "routineAiWorkPaused": "AI work is paused by Customermates. Workspace administrators cannot resume it; try again after Customermates resumes service.",
+      "roleSystemRequired": "At least one member must be an admin.",
+      "routineAdminRequired": "Only an admin can pause or delete scheduled automations.",
+      "routineAiWorkPaused": "AI work is paused by Customermates. Workspace admins cannot resume it; try again after Customermates resumes service.",
       "routineDeleteHasRunningRun": "Wait for the active run to finish before deleting this automation.",
       "routineEditNotOwner": "Only the automation owner can change its setup or activation.",
       "routineLimitReached": "Your plan includes {limit} scheduled automations per user. Upgrade your plan for a higher allowance.",
       "routineNotFound": "Automation ID not found or not accessible.",
-      "routineOwnerIneligible": "The automation owner must be an active member of this company.",
+      "routineOwnerIneligible": "The owner of the automation must be an active member of this workspace.",
       "routineRunCursorInvalid": "That page link for the run history is no longer valid. Reload the history and try again.",
-      "routineRunNotOwner": "Only the person who owns this automation can run it, because it spends their AI credits.",
+      "routineRunNotOwner": "Only the owner of this automation can run it, because it spends their AI credits.",
       "routineRunNowRequiresSchedule": "Only automations on a schedule can be tested manually.",
       "routineScheduleInvalid": "That schedule is not a valid cron expression.",
       "routineScheduleRequired": "Choose a schedule or a one-off date for this automation.",
       "routineScheduleTooFrequent": "This schedule runs too often. Scheduled automations can run at most once every 15 minutes.",
-      "routinesCloudOnly": "Routines are available on Customermates Cloud only. On a self-hosted instance, use automations or connect an AI client through the MCP server.",
+      "routinesCloudOnly": "Scheduled automations are available on Customermates Cloud only. On a self-hosted instance, use other automations or connect an AI client through the MCP server.",
       "routinesRequireCloud": "Scheduled automations run on Customermates Cloud. A self-hosted instance cannot run them.",
       "routinesRequirePlan": "Scheduled automations are not included in the Free plan. Upgrade to Starter ({price} per user per month) to use them.",
-      "routineTestRequiresEnabled": "Activate the automation before testing it.",
+      "routineTestRequiresEnabled": "Switch on the automation before testing it.",
       "routineTimeZoneInvalid": "That time zone is not supported.",
       "routineTriggerEventsRequired": "Select at least one event for this automation.",
       "salesNavigatorNotAvailable": "This LinkedIn account doesn't have Sales Navigator connected.",
       "salesNavigatorRequiresLinkedin": "Sales Navigator requires a connected LinkedIn account, but this account is {provider}.",
-      "sendEmailTargetRequired": "Select a thread or an account to send from.",
+      "sendEmailTargetRequired": "Choose a conversation or an account to send from.",
       "serviceBusy": "The workspace is busy with another change, such as an import. Try again in a moment.",
       "signInRateLimited": "Too many failed sign-in attempts for this email. Wait 15 minutes or sign in another way.",
       "socialActionRequiresSocialAccount": "This action requires a LinkedIn or Instagram connected account, but this account is {provider}.",
@@ -2190,12 +2191,12 @@
       "storageQuotaExceededTopPlan": "Your workspace uses {used} of its {limit} file storage, the most this plan includes. Contact support to add more, or remove files.",
       "subjectRequired": "Add a subject.",
       "termsNotAgreed": "You must agree to the terms and conditions.",
-      "threadNotFound": "Thread ID not found or not accessible.",
+      "threadNotFound": "Conversation ID not found or not accessible.",
       "tooManyRequests": "Too many requests. Try again in a few minutes.",
       "trashChanged": "Trash changed in the meantime. Review what will be deleted and try again.",
       "trashItemNotFound": "This item is no longer in Trash.",
       "unipileAccountRestricted": "The provider has restricted this channel. Reconnecting won't fix it; resolve the restriction with the provider first.",
-      "unipileDisconnectedAccount": "The channel is disconnected. Its owner needs to reconnect it under Channels & calendars before it can be used again.",
+      "unipileDisconnectedAccount": "The channel is disconnected. Its owner needs to reconnect it under Settings › Connections before it can be used again.",
       "unipileFeatureUnavailable": "This is not available on this channel. Retrying will not help; the team has been notified.",
       "unipileInvalidRequest": "The provider rejected the request as invalid. Check the identifiers and parameters.",
       "unipileMessagingUnavailable": "Email is unavailable for this account. Choose a connected email channel; calendar access is separate.",
@@ -2204,17 +2205,17 @@
       "unipileRateLimit": "This channel reached its limit for now. You can try again {retryAfter}. Learn more at https://customermates.com/docs/messaging-rate-limits.",
       "unipileReadTimeout": "The provider did not answer in time. Nothing was changed; please try again shortly.",
       "unipileRequestTimeout": "The request timed out. The action may still have completed, please check before retrying.",
-      "unipileResourceNotFound": "The recipient or thread couldn't be found on this channel.",
+      "unipileResourceNotFound": "The recipient or conversation couldn't be found on this channel.",
       "unipileSendOutcomeUnknown": "The provider reported an error, but the message may still have gone out. Check the conversation before sending it again.",
       "unipileSendUnconfirmed": "The provider accepted the message, but Customermates couldn't record it. Check the conversation before sending it again.",
       "unipileServiceUnavailable": "The messaging service is temporarily unavailable. Please try again shortly.",
       "unipileUnknown": "Something went wrong between Customermates and the provider. Retrying unchanged probably won't help; contact support if it keeps happening.",
       "untrustedMarkerInInput": "This value contains an untrusted-content marker copied from a tool result. Send the value without the markers.",
-      "userInactive": "Your user account is inactive. Contact a workspace administrator.",
-      "userNotFound": "User ID not found or not accessible.",
+      "userInactive": "Your account is inactive in this workspace. Ask an admin to reactivate it.",
+      "userNotFound": "Member ID not found or not accessible.",
       "userPlatformOperatorStatusForbidden": "This is the only active account of the last Customermates platform operator, so it cannot be deactivated here. Contact Customermates support.",
       "userRoleRequired": "This member has no role yet. Choose a role together with the change.",
-      "userSelfAdminUpdateForbidden": "You cannot update your own account through team administration.",
+      "userSelfAdminUpdateForbidden": "You cannot change your own role or status. Ask another admin. You change your name under Settings › Profile & preferences.",
       "userStatusRequired": "This member is waiting for approval. Choose active or inactive together with the change.",
       "webhookBodyTemplateInvalid": "The body template must produce a valid JSON object.",
       "webhookDeliveryInProgress": "This delivery is still being sent. Resend it once it has succeeded or failed.",
@@ -2284,67 +2285,67 @@
     "events": {
       "automation": {
         "rule": {
-          "fired": "Automation Rule Fired"
+          "fired": "Automation started"
         }
       },
       "booking": {
-        "changed": "Booking Changed"
+        "changed": "Booking changed"
       },
       "connected_account": {
-        "created": "Account Connected",
-        "deleted": "Account Disconnected",
-        "reconnected": "Account Reconnected",
-        "resynced": "Account Resynced",
-        "updated": "Account Visibility Changed"
+        "created": "Account connected",
+        "deleted": "Account disconnected",
+        "reconnected": "Account reconnected",
+        "resynced": "Account resynced",
+        "updated": "Account visibility changed"
       },
       "form": {
-        "submitted": "Form Submitted"
+        "submitted": "Form submitted"
       },
       "legal": {
-        "documents_accepted": "Legal Documents Accepted",
-        "notice_sent": "Legal Notice Sent"
+        "documents_accepted": "Legal documents accepted",
+        "notice_sent": "Legal notice sent"
       },
       "messaging": {
         "calendar": {
-          "changed": "Calendar Changed"
+          "changed": "Calendar changed"
         },
         "calendar_event": {
-          "changed": "Calendar Event Changed"
+          "changed": "Calendar event changed"
         },
         "chat": {
-          "deleted": "Chat Deleted",
-          "updated": "Chat Updated"
+          "deleted": "Chat deleted",
+          "updated": "Chat updated"
         },
         "email": {
-          "deleted": "Email Deleted",
-          "received": "Email Received"
+          "deleted": "Email deleted",
+          "received": "Email received"
         },
         "message": {
-          "deleted": "Message Deleted",
-          "reaction": "Message Reaction",
-          "received": "Message Received",
-          "updated": "Message Updated"
+          "deleted": "Message deleted",
+          "reaction": "Message reaction",
+          "received": "Message received",
+          "updated": "Message updated"
         },
         "relation": {
-          "created": "Relation Created"
+          "created": "Relation created"
         }
       },
       "operator": {
         "billing_usage": {
-          "read": "Billing Usage Viewed"
+          "read": "Billing usage viewed"
         },
         "users": {
-          "detail": "Member Account Viewed"
+          "detail": "Member account viewed"
         },
         "workspace": {
-          "read": "Workspace Viewed"
+          "read": "Workspace viewed"
         }
       },
       "public_link": {
-        "allowed": "Public Links Allowed",
-        "blocked": "Public Links Turned Off",
-        "created": "Public Link Created",
-        "revoked": "Public Link Revoked"
+        "allowed": "Public links allowed",
+        "blocked": "Public links turned off",
+        "created": "Public link created",
+        "revoked": "Public link turned off"
       },
       "record": {
         "created": "Record created",
@@ -2361,36 +2362,36 @@
         "updated": "Data model changed"
       },
       "records": {
-        "exported": "Records Exported"
+        "exported": "Records exported"
       },
       "role": {
-        "created": "Role Created",
-        "deleted": "Role Deleted",
-        "updated": "Role Updated"
+        "created": "Role created",
+        "deleted": "Role deleted",
+        "updated": "Role updated"
       },
       "routine": {
-        "created": "Scheduled Automation Created",
-        "deleted": "Scheduled Automation Moved to Trash",
-        "deletedPermanently": "Scheduled Automation Deleted Permanently",
-        "restored": "Scheduled Automation Restored",
-        "updated": "Scheduled Automation Updated"
+        "created": "Scheduled automation created",
+        "deleted": "Scheduled automation moved to Trash",
+        "deletedPermanently": "Scheduled automation deleted permanently",
+        "restored": "Scheduled automation restored",
+        "updated": "Scheduled automation updated"
       },
       "user": {
-        "registered": "User Registered",
-        "updated": "User Updated"
+        "registered": "Member registered",
+        "updated": "Member updated"
       },
       "webhook": {
-        "created": "Webhook Created",
-        "deleted": "Webhook Deleted",
-        "received": "Webhook Received",
-        "updated": "Webhook Updated"
+        "created": "Webhook created",
+        "deleted": "Webhook deleted",
+        "received": "Webhook received",
+        "updated": "Webhook updated"
       },
       "wiki_page": {
-        "created": "Knowledge Base Page Created",
-        "deleted": "Knowledge Base Page Moved to Trash",
-        "deletedPermanently": "Knowledge Base Page Deleted Permanently",
-        "restored": "Knowledge Base Page Restored",
-        "updated": "Knowledge Base Page Updated"
+        "created": "Knowledge Base page created",
+        "deleted": "Knowledge Base page moved to Trash",
+        "deletedPermanently": "Knowledge Base page deleted permanently",
+        "restored": "Knowledge Base page restored",
+        "updated": "Knowledge Base page updated"
       }
     },
     "filters": {
@@ -2456,10 +2457,10 @@
         "isNull": "is empty",
         "lt": "<",
         "lte": "≤",
-        "notEquals": "Does not equal",
+        "notEquals": "does not equal",
         "notIn": "not in",
         "notInLastDays": "older than",
-        "startsWith": "Starts with"
+        "startsWith": "starts with"
       },
       "palette": {
         "activeGroup": "Active filters",
@@ -2504,25 +2505,25 @@
       "logo": "Customermates logo"
     },
     "inputs": {
-      "addOption": "Add \"{value}\"",
+      "addOption": "Add “{value}”",
       "avatarUrl": "Avatar URL",
       "bodyTemplate": "Body template",
       "changedFields": "Changed fields",
       "company": "Company",
-      "confirmEmail": "Confirm Email",
-      "confirmPassword": "Confirm Password",
+      "confirmEmail": "Confirm email",
+      "confirmPassword": "Confirm password",
       "country": "Country",
       "datePlaceholder": "Pick a date",
       "dateRangePlaceholder": "Pick a range",
       "description": "Description",
-      "displayLanguage": "Display Language",
+      "displayLanguage": "Display language",
       "displayOptions": {
         "reverseXAxis": "Reverse X-axis",
         "reverseYAxis": "Reverse Y-axis",
         "showLegend": "Show legend",
         "showWholePeriod": "Show whole time period",
         "smoothLine": "Smooth line",
-        "useGroupColors": "Use option colors"
+        "useGroupColors": "Use option colours"
       },
       "email": "Email",
       "emails": "Emails",
@@ -2530,10 +2531,10 @@
       "enabled": "Active",
       "events": "Events",
       "feedback": "Feedback",
-      "firstName": "First Name",
-      "formattingLocale": "Formatting Locale",
+      "firstName": "First name",
+      "formattingLocale": "Formatting locale",
       "headers": "Custom headers",
-      "lastName": "Last Name",
+      "lastName": "Last name",
       "message": "Message",
       "name": "Name",
       "password": "Password",
@@ -2544,7 +2545,7 @@
       "scheduleMinute": "Minute",
       "schedulePreset": "Repeats",
       "scheduleWeekday": "Weekday",
-      "secret": "Secret",
+      "secret": "Signing secret",
       "status": "Status",
       "theme": "Theme",
       "time": "Time",
@@ -2583,19 +2584,19 @@
       }
     },
     "locales": {
-      "de": "German",
+      "de": "Deutsch",
       "en": "English",
-      "es": "Spanish",
-      "fr": "French",
-      "it": "Italian",
-      "nl": "Dutch",
-      "pl": "Polish",
-      "pt": "Portuguese",
+      "es": "Español",
+      "fr": "Français",
+      "it": "Italiano",
+      "nl": "Nederlands",
+      "pl": "Polski",
+      "pt": "Português",
       "system": "System"
     },
     "navigationGuard": {
       "message": "You have unsaved changes. Are you sure you want to leave this page? Your changes will be lost.",
-      "title": "Unsaved Changes"
+      "title": "Unsaved changes"
     },
     "never": "Never",
     "none": "None",
@@ -2607,6 +2608,7 @@
       "updated": "Updated"
     },
     "pageNumber": "Page {page}",
+    "pageTitle": "{title}, page {page}",
     "providers": {
       "facebook": "Messenger",
       "google": "Gmail",
@@ -2652,15 +2654,15 @@
         "email": "Email",
         "emailAddress": "Email address",
         "enabled": "Enabled",
-        "entity": "Element",
+        "entity": "Record",
         "event": "Event",
         "events": "Events",
         "expiresAt": "Expires at",
-        "firstName": "First Name",
+        "firstName": "First name",
         "firstValue": "First value",
         "isSystemRole": "System role",
         "lastActiveAt": "Last active",
-        "lastName": "Last Name",
+        "lastName": "Last name",
         "lastRequest": "Last used",
         "lastRunAt": "Last run",
         "members": "Members",
@@ -2677,22 +2679,22 @@
         "signupSource": "Signup",
         "source": "Source",
         "status": "Status",
-        "statusCode": "Status Code",
+        "statusCode": "Status code",
         "subscription": "Subscription",
         "tags": "Tags",
         "target": "Target",
-        "totalQuantity": "Service Quantity",
-        "totalValue": "Deal Value",
+        "totalQuantity": "Service quantity",
+        "totalValue": "Deal value",
         "trialEnd": "Trial ends",
         "trigger": "Trigger",
         "type": "Type",
         "updatedAt": "Updated at",
         "url": "URL",
-        "weightedValue": "Weighted Value",
+        "weightedValue": "Weighted value",
         "workspace": "Workspace"
       },
       "fields": "Fields",
-      "groupBy": "Group By",
+      "groupBy": "Group by",
       "layout": "Layout",
       "layouts": {
         "board": "Board",
@@ -2704,7 +2706,7 @@
       "paginationRange": "{from}-{to} of {total}",
       "previousPage": "Previous page",
       "rowsPerPage": "Rows per page",
-      "search": "Search..."
+      "search": "Search…"
     },
     "themes": {
       "dark": "Dark",
@@ -2731,22 +2733,22 @@
     "subjectNamed": "Join {workspace} on Customermates"
   },
   "CompanyInviteModal": {
-    "description": "Share this link with users you want to invite to your company.",
+    "description": "Share this link with people you want to invite to your workspace.",
     "expiresAt": "Expires on {date}.",
-    "generating": "Generating link...",
+    "generating": "Creating the link…",
     "label": "Invitation link"
   },
   "CompanyUserModal": {
-    "activeUserWarning": "You can edit your own user account in your <settingsLink>settings</settingsLink>."
+    "activeUserWarning": "You can edit your own account in your <settingsLink>settings</settingsLink>."
   },
   "ComparePage": {
     "alternativeTitle": "{competitor} alternative"
   },
   "ConnectedAccountsCard": {
     "accountLimitReached": "You reached the connected-account limit for this plan. Contact us about Enterprise for unlimited accounts.",
-    "agentChatDisabled": "The Assistant is temporarily unavailable.",
-    "agentChatRequiresCloud": "The Assistant is available on Customermates Cloud.",
-    "agentChatRequiresPlan": "The Assistant is not available on your current plan.",
+    "agentChatDisabled": "Mate is temporarily unavailable.",
+    "agentChatRequiresCloud": "Mate is available on Customermates Cloud.",
+    "agentChatRequiresPlan": "Mate is not available on your current plan.",
     "agentChatRequiresSubscription": "Mate needs an active subscription or a trial that hasn't expired.",
     "alreadyExistsToastDescription": "This account is already connected by a member of your workspace. Ask them to share it with the workspace so the inbox does not show duplicate messages.",
     "alreadyExistsToastTitle": "Account already connected",
@@ -2759,11 +2761,11 @@
     },
     "checkpointToastDescription": "The security verification could not be completed. Start the connection again, and contact support if it keeps happening.",
     "checkpointToastTitle": "Verification failed",
-    "connectAccount": "Connect channel",
+    "connectAccount": "Connect account",
     "connectedAt": "Connected",
     "connectedNote": "Connected",
     "connectedToastDescription": "Importing your history in the background. This can take a few minutes, feel free to keep working.",
-    "connectedToastTitle": "Channel connected",
+    "connectedToastTitle": "Account connected",
     "disconnect": "Disconnect",
     "disconnectedToastDescription": "This account is no longer connected at the provider. Reconnect it with your current login details.",
     "disconnectedToastTitle": "Account disconnected",
@@ -2819,7 +2821,7 @@
     "expiredLinkToastDescription": "This connection link has expired. Generate a new one from this page and try again.",
     "expiredLinkToastTitle": "Link expired",
     "failedToastDescription": "Something went wrong. Try again or contact support if it keeps happening.",
-    "failedToastTitle": "Channel connection failed",
+    "failedToastTitle": "Account not connected",
     "folderHidden": "Hidden",
     "folders": "Folders",
     "foldersShown": "{shown} of {total} synced",
@@ -2864,7 +2866,7 @@
       "permissions": "Permission issue",
       "stopped": "Stopped"
     },
-    "subTypeBoth": "Email & Calendar",
+    "subTypeBoth": "Email & calendar",
     "subTypeCalendar": "Calendar",
     "subTypeEmail": "Email",
     "syncing": "Syncing in background",
@@ -2875,7 +2877,7 @@
       "foldersCount": "Folders {shown}/{total}",
       "label": "Account sections"
     },
-    "title": "Channels",
+    "title": "Connections",
     "upgradeToBusinessForMoreAccounts": "You've reached your included connected accounts for the Pro plan. Upgrade to Business to connect more.",
     "upsellDialogTitle": "Upgrade to connect more accounts",
     "visibility": "Visibility",
@@ -3042,7 +3044,7 @@
       "title": "Recent activity"
     },
     "addCard": "Add widget",
-    "deleteView": "Delete \"{name}\"? {count, plural, =0 {It has no widgets.} one {Its widget moves to Trash with it:} other {Its # widgets move to Trash with it:}}",
+    "deleteView": "Delete “{name}”? {count, plural, =0 {It has no widgets.} one {Its widget moves to Trash with it:} other {Its # widgets move to Trash with it:}}",
     "displayTypeRequirements": {
       "grouping": "Choose a grouping to rank groups.",
       "noGrouping": "Set Group by to No grouping to show one number.",
@@ -3051,23 +3053,23 @@
     },
     "displayTypes": {
       "areaChart": "Area over time",
-      "doughnutChart": "Doughnut Chart",
+      "doughnutChart": "Doughnut chart",
       "funnelChart": "Funnel",
-      "horizontalBarChart": "Horizontal Bar Chart",
-      "horizontalBarChartWithLabels": "Horizontal Bar Chart with Labels",
+      "horizontalBarChart": "Horizontal bar chart",
+      "horizontalBarChartWithLabels": "Horizontal bar chart with labels",
       "number": "Number",
-      "radarChart": "Radar Chart",
+      "radarChart": "Radar chart",
       "rankedTable": "Ranked table",
-      "verticalBarChart": "Vertical Bar Chart",
-      "verticalBarChartWithLabels": "Vertical Bar Chart with Labels"
+      "verticalBarChart": "Vertical bar chart",
+      "verticalBarChartWithLabels": "Vertical bar chart with labels"
     },
     "mainView": "Main",
     "widgetEditor": {
       "addTitle": "Add widget",
       "appearance": {
         "chartStyle": "Chart style",
-        "colorOption": "Color {number}",
-        "colors": "Colors",
+        "colorOption": "Colour {number}",
+        "colors": "Colours",
         "showFilters": "Show activity count and filters",
         "showOverall": "Show overall total",
         "showSourceAndFilters": "Show source and filters"
@@ -3262,6 +3264,7 @@
       "problems": {
         "empty": "The workbook has no sheet with a header row and data.",
         "tooLarge": "The workbook is larger than 10 MB.",
+        "tooManyColumns": "A sheet can hold at most 200 columns.",
         "tooManyRows": "A sheet can hold at most 5000 rows.",
         "unreadable": "That workbook could not be read."
       },
@@ -3293,7 +3296,7 @@
     "addToGroup": "Add to {group}",
     "board": {
       "chooseField": "Group by field",
-      "createField": "Create a single-select field",
+      "createField": "Create a single-choice field",
       "promptBody": "Pick a field to group by. Each value becomes a column on the board.",
       "promptTitle": "Choose how to group this board"
     },
@@ -3303,7 +3306,7 @@
     "boardMoveTarget": "Move record to {group}.",
     "boardPickedUp": "Record picked up.",
     "calendar": {
-      "colorField": "Color by",
+      "colorField": "Colour by",
       "createOn": "New record on {date}",
       "dateField": "Date field",
       "emptyRange": "Nothing scheduled in this period.",
@@ -3354,7 +3357,7 @@
       "hide": "Hide from my tabs",
       "link": "Link",
       "linkPrivate": "Only you can open this link until you share the view.",
-      "linkShared": "Teammates who can see this view open it with this link. Others see that it isn't shared with them.",
+      "linkShared": "Teammates who can see this view open it with this link. Others see the page without this view.",
       "menu": "Share",
       "menuItem": "Share…",
       "ownShared": "Shared",
@@ -3374,11 +3377,11 @@
         "option": "Anyone with the link",
         "optionDescriptionDashboard": "Public, no sign-in: anyone with the link sees the charts and the records behind them. Everyone in this workspace sees it too.",
         "optionDescriptionList": "Public, no sign-in: anyone with the link sees this table with its visible columns. Everyone in this workspace sees it too.",
-        "permissionDenied": "Your role may not publish views by public link. Ask an administrator.",
+        "permissionDenied": "Your role may not publish views by public link. Ask an admin.",
         "published": "Public link created",
         "revoked": "Public link turned off",
         "saveToCreate": "Save to create the link.",
-        "workspaceDisabled": "Public links are turned off for this workspace in Settings, General."
+        "workspaceDisabled": "Public links are turned off for this workspace in Settings › General."
       },
       "readOnly": "Shared by {name} · read-only",
       "roles": "Selected roles",
@@ -3411,7 +3414,7 @@
         "members": "All members",
         "records": "All {list}",
         "roles": "All roles",
-        "users": "All users",
+        "users": "All members",
         "webhooks": "All webhooks",
         "workspaces": "All workspaces"
       },
@@ -3421,10 +3424,10 @@
       "copyLink": "Copy link",
       "createTitle": "New view",
       "createWithAi": "Create with AI",
-      "createWithAiDescription": "Open AI chat with this view attached, then describe what you want to see.",
+      "createWithAiDescription": "Open Mate with this view attached, then describe what you want to see.",
       "delete": "Delete view",
       "duplicate": "Duplicate as new view",
-      "duplicateName": "{name} copy",
+      "duplicateName": "{name} (copy)",
       "editTitle": "Edit view",
       "linkCopied": "Link copied",
       "menu": "View actions",
@@ -3460,9 +3463,9 @@
     "connectToCursor": "Connect to Cursor",
     "connectToVsCode": "Connect to VS Code",
     "copyFailed": "Failed to copy.",
-    "copyMcpCommand": "Copy MCP Command",
-    "copyMcpConfig": "Copy MCP Config",
-    "copyPage": "Copy Page",
+    "copyMcpCommand": "Copy MCP command",
+    "copyMcpConfig": "Copy MCP config",
+    "copyPage": "Copy page",
     "englishOnlyAlert": "The technical API endpoint documentation is only available in English. This is because API documentation requires precise technical terminology and consistency with industry standards.",
     "liveDataAlert": "Performing operations in the API playground will affect your live data.",
     "markdownCopied": "Copied page to clipboard.",
@@ -3480,33 +3483,33 @@
     "viewAsMarkdown": "View as Markdown"
   },
   "DocsSidebar": {
-    "apiKeys": "API Keys",
+    "apiKeys": "API keys",
     "appAgents": "Agents",
-    "appAssistant": "Assistant",
+    "appAssistant": "Mate",
     "appAutomations": "Automations",
     "appCalendar": "Calendar",
     "appCompany": "Company",
     "appDashboard": "Dashboard",
     "appGuide": "App guide",
     "appInbox": "Inbox",
-    "appOnboarding": "Onboarding Wizard",
+    "appOnboarding": "Onboarding wizard",
     "appProfile": "Profile",
     "appRecords": "Records",
-    "appRoutines": "Routines",
+    "appRoutines": "Scheduled automations",
     "appRunners": "Runners",
-    "appSearch": "Global Search",
+    "appSearch": "Global search",
     "appTrash": "Trash",
     "appWorkspaces": "Workspaces",
-    "architectureSecurity": "Architecture & Security",
+    "architectureSecurity": "Architecture & security",
     "changelog": "Changelog",
     "compareEditions": "Compare editions",
-    "concepts": "Core Concepts",
+    "concepts": "Core concepts",
     "connectCli": "CLI & editors",
     "connectConnector": "Custom connector",
     "connectYourAi": "Connect your AI",
-    "filterSyntax": "Filter Syntax",
-    "getStarted": "Get Started",
-    "gettingStarted": "Getting Started",
+    "filterSyntax": "Filter syntax",
+    "getStarted": "Get started",
+    "gettingStarted": "Getting started",
     "goBack": "Go back",
     "integrations": "Integrations",
     "introduction": "Introduction",
@@ -3519,16 +3522,16 @@
     "openapi": "OpenAPI 3.1.0",
     "quickstart": "Quickstart",
     "releases": "Releases",
-    "selfHosting": "Self-Hosting",
+    "selfHosting": "Self-hosting",
     "webhooks": "Webhooks"
   },
   "Editor": {
-    "blockQuote": "Block Quote",
+    "blockQuote": "Block quote",
     "bold": "Bold",
-    "bulletList": "Bullet List",
+    "bulletList": "Bullet list",
     "code": "Code",
-    "codeBlock": "Code Block",
-    "confirm": "Apply Link",
+    "codeBlock": "Code block",
+    "confirm": "Apply link",
     "divider": "Divider",
     "formatting": "Formatting",
     "heading": "Heading",
@@ -3541,10 +3544,10 @@
     "link": "Link",
     "loadRemoteImage": "Load image from {host}",
     "noResults": "No results",
-    "normalText": "Normal Text",
-    "numberedList": "Numbered List",
-    "placeholder": "Type '/' for commands...",
-    "removeLink": "Remove Link",
+    "normalText": "Normal text",
+    "numberedList": "Numbered list",
+    "placeholder": "Type / for commands…",
+    "removeLink": "Remove link",
     "strikethrough": "Strikethrough",
     "table": "Table",
     "tableAddColumn": "Add column",
@@ -3552,9 +3555,9 @@
     "tableDelete": "Delete table",
     "tableDeleteColumn": "Delete column",
     "tableDeleteRow": "Delete row",
-    "taskList": "Task List",
+    "taskList": "Task list",
     "underline": "Underline",
-    "urlPlaceholder": "Enter URL..."
+    "urlPlaceholder": "Enter URL…"
   },
   "EditorTabs": {
     "invalid": "Contains errors"
@@ -3582,13 +3585,13 @@
   "EmailVerification": {
     "dialogBody": "We are emailing a 6-digit code to {email}. Enter it below.",
     "dialogTitle": "Confirm your email address",
-    "notVerified": "Email not verified",
-    "verified": "Email verified",
-    "verify": "Verify email address"
+    "notVerified": "Email not confirmed",
+    "verified": "Email confirmed",
+    "verify": "Confirm email address"
   },
   "EntityChannels": {
     "addChannel": {
-      "addAs": "Add \"{value}\" as {provider}",
+      "addAs": "Add “{value}” as {provider}",
       "addAsLabel": "Add as",
       "noResults": "No matches found.",
       "searching": "Searching…",
@@ -3600,7 +3603,7 @@
     "ariaStartThread": "Compose {provider} message",
     "ariaUnlink": "Unlink {provider}",
     "compose": {
-      "noAccount": "No usable {provider} account is connected. Connect one under Settings › Channels & calendars."
+      "noAccount": "No usable {provider} account is connected. Connect one under Settings › Connections."
     },
     "emptyHint": "No contact details yet. Phone numbers, email addresses and social profiles that match messages to this record.",
     "groups": {
@@ -3651,9 +3654,9 @@
     "contactSupport": "Please try again. If the problem continues, contact support.",
     "ctaLabel": "Back to home",
     "demoModeError": "Saving, deleting and changing data is not available in demo mode. <link>Start for free now</link> to access all features.",
-    "invalidInviteLink": "The invitation link you used is not valid or may have been altered. Please reach out to your administrator to request a new, valid invitation link so you can proceed with your registration.",
+    "invalidInviteLink": "The invitation link you used is not valid or may have been altered. Ask a workspace admin for a new invitation link to continue your registration.",
     "invalidOnboardingIntent": "This onboarding link is not valid. Return to onboarding or reopen the original invitation link.",
-    "inviteLinkExpired": "The invitation link you tried to use has expired and can no longer be used. Please contact your administrator and ask them to generate a fresh invitation link for you to complete your account setup.",
+    "inviteLinkExpired": "The invitation link you tried to use has expired and can no longer be used. Ask a workspace admin for a new invitation link to complete your account setup.",
     "newVersion": "A new version of Customermates is available. Reload the page, then try again.",
     "onboardingSessionExpired": "This onboarding session has expired. Reopen the original invitation link or choose how to get started again.",
     "reload": "Reload",
@@ -3671,8 +3674,8 @@
   },
   "feedback": {
     "general": {
-      "description": "Your feedback helps us improve. Share ideas, report issues, or tell us what's working well so we can build a better product for you",
-      "title": "Share Your Feedback"
+      "description": "Your feedback helps us improve. Share ideas, report issues, or tell us what's working well so we can build a better product for you.",
+      "title": "Share your feedback"
     },
     "success": "Feedback received. You're officially part of the build crew."
   },
@@ -3735,9 +3738,9 @@
     "hintAskMate": "Ask Mate",
     "hintNavigate": "Navigate",
     "hintOpen": "Open",
-    "loading": "Searching...",
+    "loading": "Searching…",
     "noResults": "No results found",
-    "placeholder": "Search...",
+    "placeholder": "Search…",
     "staleItem": "This item no longer exists and was removed from your recent items."
   },
   "HomepageIntegrations": {
@@ -3756,10 +3759,10 @@
     "sendTo": "Send to"
   },
   "InactiveCard": {
-    "body": "Once your access is active again, refresh this page to continue.",
+    "body": "Once your access is active again, reload this page to continue.",
     "otherWorkspaces": "Your other workspaces stay as they are. Switch to one of them in the workspace menu.",
-    "subtitle": "An administrator of this workspace can reactivate it",
-    "supportBody": "The access of every member of this workspace is deactivated, including all administrators, for example because its subscription ended. Nobody can renew the subscription or reactivate members from inside the workspace. Contact our support team to restore access, then refresh this page.",
+    "subtitle": "An admin of this workspace can reactivate it",
+    "supportBody": "The access of every member of this workspace is deactivated, including all admins, for example because its subscription ended. Nobody can renew the subscription or reactivate members from inside the workspace. Contact our support team to restore access, then reload this page.",
     "supportSubtitle": "Only our support team can restore it",
     "title": "Your access to {workspace} is inactive"
   },
@@ -3779,7 +3782,7 @@
       "bccLabel": "Bcc",
       "ccBccToggle": "Cc/Bcc",
       "ccLabel": "Cc",
-      "createContact": "Create \"{query}\"",
+      "createContact": "Create “{query}”",
       "draftAttachmentsUnsupported": "Remove attachments before saving this draft.",
       "draftChangedNotice": "This draft changed after you opened it. Your text is still here: load the latest version or send yours.",
       "draftDiscardFailed": "Couldn't discard the draft",
@@ -3798,7 +3801,7 @@
       "messageSentPendingSync": "Message sent. It appears in the inbox once your mailbox syncs it.",
       "moreSendOptions": "More send options",
       "noContacts": "No records.",
-      "retry": "Retry",
+      "retry": "Try again",
       "saveDraft": "Save as draft",
       "send": "Send",
       "sendAs": "Send as",
@@ -3812,10 +3815,10 @@
       "textKeptHere": "Your message is not saved anywhere else.",
       "textRestored": "Your message is back in the message field.",
       "toLabel": "To",
-      "typeMessage": "Type a message...",
+      "typeMessage": "Type a message…",
       "unnamed": "Unnamed",
       "updateDraft": "Update draft",
-      "writeReply": "Write a reply..."
+      "writeReply": "Write a reply…"
     },
     "conversationRegion": "Conversation",
     "copyAddress": "Copy {address}",
@@ -3832,7 +3835,7 @@
       "emptyBody": "Drafts saved by you, Mate or your own AI agent wait here until you send them.",
       "emptyTitle": "No drafts waiting",
       "from": "from {account}",
-      "hint": "Swipe right or press → to send. Swipe left or press ← to keep it for later. Press E to edit.",
+      "hint": "Swipe right or press {sendKeys} to send. Swipe left or press ← to keep it for later. Press E to edit.",
       "keep": "Keep",
       "loadFailed": "Your drafts could not be loaded.",
       "newConversation": "New conversation",
@@ -3843,7 +3846,7 @@
     },
     "edited": "(edited)",
     "emailActions": "Email actions",
-    "emptyState": "No messages yet. Connect a channel in your profile to start receiving messages.",
+    "emptyState": "No messages yet. Connect an account under Settings › Connections to start receiving messages.",
     "folders": {
       "messageLocations": "Email folders and labels",
       "messageOptions": "Folder options: {folders}",
@@ -3852,9 +3855,9 @@
       "movedHidden": "Moved to {folder}. It no longer appears in your inbox.",
       "moveMessage": "Move this email to…",
       "moveNothing": "Nothing to move to {folder}.",
-      "movePartial": "Moved part of this conversation to {folder}. {failed} message(s) could not be moved.",
+      "movePartial": "Moved part of this conversation to {folder}. Messages that could not be moved: {failed}.",
       "moveRateLimited": "Stopped filing into {folder} because the provider is rate limiting. Try the rest again {retryAfter, select, later {later} other {{retryAfter}}}.",
-      "moveStopped": "Moved {moved} email(s) to {folder}, then stopped: {reason}"
+      "moveStopped": "Emails moved to {folder}: {moved}. Then it stopped: {reason}"
     },
     "groupThread": "Group ({count, plural, one {# member} other {# members}})",
     "hideQuotedText": "Hide quoted text",
@@ -3889,10 +3892,10 @@
     "previewVoice": "🎙️ Voice message",
     "rateLimited": "This channel hit its rate limit. You can try again {retryAfter, select, later {later} other {{retryAfter}}}.",
     "refreshDone": "Inbox refreshed.",
-    "refreshNeedsReconnect": "{count, plural, one {# channel needs} other {# channels need}} reconnecting before it can sync. Open Channels & calendars to reconnect.",
+    "refreshNeedsReconnect": "{count, plural, one {# channel needs} other {# channels need}} reconnecting before it can sync. Open Settings › Connections to reconnect.",
     "refreshPartial": "{count, plural, one {# channel} other {# channels}} couldn't be refreshed. The inbox shows what was synced before.",
     "refreshRateLimited": "Some channels hit their rate limit. Try again in a few minutes.",
-    "resyncThread": "Resync thread",
+    "resyncThread": "Resync conversation",
     "resyncThreadDone": "Conversation refreshed",
     "resyncThreadFailed": "Could not refresh the conversation",
     "selectThread": "Select a conversation from the inbox",
@@ -3901,17 +3904,17 @@
     "senderYou": "You",
     "settings": {
       "people": "People",
-      "title": "Thread settings",
+      "title": "Conversation settings",
       "tooltip": "Manage visibility and people",
-      "visibilityHint": "Private conversations are only visible to you. Share to CRM makes just this conversation visible to your whole team.",
+      "visibilityHint": "Private conversations are only visible to you. Sharing with the team makes just this conversation visible to your whole team.",
       "visibilityTitle": "Share with team"
     },
-    "shareToCrmActive": "Shared to CRM, visible to your whole team",
+    "shareToCrmActive": "Shared, visible to your whole team",
     "shareToCrmPermissionDenied": "Your Inbox permission changed. You can no longer change this conversation's visibility.",
-    "shareToCrmPrivate": "Private Thread",
+    "shareToCrmPrivate": "Private conversation",
     "shareToCrmPrivateToast": "Conversation is now private",
-    "shareToCrmShared": "Shared Thread",
-    "shareToCrmSharedToast": "Shared to CRM",
+    "shareToCrmShared": "Shared conversation",
+    "shareToCrmSharedToast": "Conversation is now shared with your team",
     "shareToCrmUpdateFailed": "Could not update visibility",
     "shareToCrmViaAccount": "This account is shared with your team, so all its conversations are visible",
     "showQuotedText": "Show quoted text",
@@ -3938,7 +3941,7 @@
     "deleted": "Incoming webhook deleted",
     "deliveries": "Deliveries",
     "deliveriesTitle": "Deliveries of {name}",
-    "emptyBody": "Create an endpoint for a list, map the fields of the JSON body and paste the address into the other system.",
+    "emptyBody": "Create an incoming webhook for a list, map the fields of the JSON body and paste the address into the other system.",
     "emptyTitle": "No incoming webhooks yet",
     "enabled": "Accepting requests",
     "field": "Field",
@@ -3953,7 +3956,7 @@
     "neverReceived": "No request yet",
     "newTitle": "New incoming webhook",
     "noDeliveries": "No requests received yet.",
-    "noLists": "Create a list first. Every endpoint fills one list.",
+    "noLists": "Create a list first. Every incoming webhook fills one list.",
     "outcomes": {
       "created": "Record created",
       "failed": "Failed",
@@ -3988,7 +3991,7 @@
   "InvitationCard": {
     "inviter": "Invitation from {inviterName}",
     "joinAction": "Continue",
-    "joinBody": "Continue to set up your profile and request access. A workspace administrator must approve you before you can join.",
+    "joinBody": "Continue to set up your profile and request access. A workspace admin must approve you before you can join.",
     "joinSubtitle": "You are signed in as {email}",
     "joinTitle": "Accept your invitation",
     "joinTitleNamed": "Join {workspace}"
@@ -4000,7 +4003,7 @@
     "safeTitle": "No workspace has been created",
     "steps": {
       "complete": {
-        "body": "Then wait for a workspace administrator to approve your access.",
+        "body": "Then wait for a workspace admin to approve your access.",
         "title": "Complete your profile"
       },
       "open": {
@@ -4008,12 +4011,12 @@
         "title": "Open the invitation link"
       },
       "request": {
-        "body": "Send this email address to a workspace administrator.",
+        "body": "Send this email address to a workspace admin.",
         "title": "Request an invitation"
       }
     },
     "stepsTitle": "How to join",
-    "subtitle": "A workspace administrator needs to invite {email}.",
+    "subtitle": "A workspace admin needs to invite {email}.",
     "title": "Join an existing workspace"
   },
   "KeyboardShortcuts": {
@@ -4026,11 +4029,11 @@
       "goInbox": "Inbox",
       "goKnowledgeBase": "Knowledge Base",
       "goList": "Lists by their position in your sidebar",
-      "goRoutines": "Routines",
+      "goRoutines": "Automations",
       "goSettings": "Settings",
       "goWorkspaces": "Switch workspace",
       "openFilters": "Open filters on a list",
-      "save": "Save the open form",
+      "save": "Save the open form or send the message",
       "search": "Search",
       "searchAlias": "Search",
       "shortcuts": "Show keyboard shortcuts",
@@ -4066,7 +4069,7 @@
     "stepsEyebrow": "How it works",
     "stepsTitle": "{name} in {count} steps.",
     "switch": {
-      "connectDescription": "From Pro, connect LinkedIn, Gmail, Outlook or WhatsApp under Settings, Channels & calendars. Each conversation shows on the linked contact.",
+      "connectDescription": "From Pro, connect LinkedIn, Gmail, Outlook or WhatsApp under Settings › Connections. Each conversation shows on the linked contact.",
       "connectTitle": "Connect LinkedIn and email",
       "eyebrow": "Switching over",
       "importDescription": "Export contacts and deals from your current CRM as Excel or CSV, then use Add from file, one list at a time.",
@@ -4122,7 +4125,7 @@
     "title": "Legal documents updated"
   },
   "Loading": {
-    "text": "Loading..."
+    "text": "Loading…"
   },
   "MagicLinkEmail": {
     "cta": "Sign in to Customermates",
@@ -4166,12 +4169,12 @@
     "accountHint": "{client} chooses the workspace for each request. If you leave a workspace or are removed from it, {client} loses access to it.",
     "accountTitle": "Allow {client} to use your Customermates account",
     "fixed": {
-      "hint": "This older connection URL only reaches {workspace}. Connections added from Settings → API keys & connectors reach all your workspaces.",
-      "notMember": "This MCP URL belongs to a workspace you are not a member of. Sign in with the account you use there, or connect again with the URL from Settings → API keys & connectors.",
+      "hint": "This older connection URL only reaches {workspace}. Connections added from Settings › Connections reach all your workspaces.",
+      "notMember": "This MCP URL belongs to a workspace you are not a member of. Sign in with the account you use there, or connect again with the URL from Settings › Connections.",
       "unavailable": {
-        "inactive": "Your access to {workspace} is deactivated. Ask a workspace administrator to reactivate it.",
-        "pending": "Your request to join {workspace} is still waiting for approval. Connect again once an administrator has approved it.",
-        "permission": "Your role in {workspace} does not allow MCP connections. Connecting through MCP requires Read access All on API & Webhooks. Ask a workspace administrator to grant it.",
+        "inactive": "Your access to {workspace} is deactivated. Ask a workspace admin to reactivate it.",
+        "pending": "Your request to join {workspace} is still waiting for approval. Connect again once an admin has approved it.",
+        "permission": "Your role in {workspace} does not allow MCP connections. Connecting through MCP requires Read access All on API & Webhooks. Ask a workspace admin to grant it.",
         "plan": "{workspace} has no active subscription. Connect again once it has a plan.",
         "terms": "Updated terms need to be accepted before you can connect {workspace}. Open Customermates, accept them, then connect again."
       }
@@ -4215,7 +4218,7 @@
   },
   "NavigationBar": {
     "addPickerTitle": "Create new…",
-    "affiliate": "Affiliate Program",
+    "affiliate": "Affiliate program",
     "automations": "Automations",
     "dashboard": "Dashboard",
     "data": "Data",
@@ -4230,7 +4233,7 @@
     "public": {
       "agenciesAndVas": "Agencies and VAs",
       "agenticCrm": "Agentic CRM",
-      "aiAgents": "AI Agents",
+      "aiAgents": "AI agents",
       "allFeatures": "All features",
       "allIntegrations": "All integrations",
       "allTeams": "All teams",
@@ -4293,18 +4296,17 @@
       "templates": "Templates",
       "whatsappCrm": "WhatsApp CRM"
     },
-    "routines": "Routines",
+    "routines": "Scheduled automations",
     "search": "Search",
     "settings": "Settings",
     "trash": "Trash",
     "wiki": "Knowledge Base"
   },
   "NotFoundPage": {
-    "body": "We've been automatically notified that this page went on vacation. We'll track it down and bring it back soon!",
+    "body": "This page does not exist or has moved.",
     "ctaLabel": "Back to home",
     "documentTitle": "Page not found | Customermates",
-    "subtitle": "This page went on vacation without telling us",
-    "title": "Oops! You've entered the void"
+    "title": "Page not found"
   },
   "NotificationEmail": {
     "cta": "Open Customermates",
@@ -4393,7 +4395,7 @@
     },
     "footnote": "No workspace is created until you choose Create and complete your profile.",
     "join": {
-      "description": "Join a team that already uses Customermates. You will need an invitation from a workspace administrator.",
+      "description": "Join a team that already uses Customermates. You will need an invitation from a workspace admin.",
       "note": "No workspace will be created",
       "title": "Join an existing workspace"
     },
@@ -4450,7 +4452,7 @@
     "ai": {
       "app": {
         "grok": {
-          "botSteps": "Grok Bot: under Connect apps, choose Add a custom connector, pick Remote HTTPS and paste the URL as the Server URL. Add the HTTP header x-api-key with a standard API key from the API keys page.",
+          "botSteps": "Grok Bot: under Connect apps, choose Add a custom connector, pick Remote HTTPS and paste the URL as the Server URL. Add the HTTP header x-api-key with a standard API key from Settings › Connections.",
           "description": "Grok chat signs in to Customermates with OAuth, so no API key is needed.",
           "steps": "Open grok.com/connectors, click New Connector, choose Custom and paste the URL. Sign in to Customermates and approve access. On Grok Business or Enterprise, a team admin adds the connector in the xAI console first.",
           "title": "Add Customermates as a custom connector in Grok"
@@ -4460,7 +4462,7 @@
           "steps": "In Langdock, add an MCP integration and paste the URL. As the authentication method choose OAuth 2.0 (Dynamic Client Registration), save, then connect, sign in to Customermates and approve access.",
           "title": "Add Customermates as an MCP integration in Langdock"
         },
-        "subtitle": "Add Customermates to {provider} with this workspace's URL and sign in."
+        "subtitle": "Add Customermates to {provider} with this URL and sign in."
       },
       "captions": {
         "claude": "Claude app, web or Claude Code",
@@ -4508,7 +4510,7 @@
           "cursor": "In Cursor, open Settings → Tools & MCP → Add new MCP server, then paste:",
           "gemini": "Add this to ~/.gemini/settings.json (merge into mcpServers if it already exists):"
         },
-        "keyNote": "Copy this setup now. The API key is shown once and can be revoked later from your profile. <guide>Read the full setup guide</guide>.",
+        "keyNote": "Copy this setup now. The API key is shown once. You can delete it later under Settings › Connections. <guide>Read the full setup guide</guide>.",
         "label": "Connect Customermates to {tool}"
       },
       "local": {
@@ -4637,8 +4639,8 @@
       },
       "emailCount": "{current} of {max} emails · separate with a comma or press Enter",
       "emailPlaceholder": "colleague@example.com",
-      "linkDescription": "Anyone with this link can ask to join your team. The link is valid for 7 days.",
-      "linkFailed": "Could not create the invite link.",
+      "linkDescription": "Anyone with this link can ask to join your workspace. The link is valid for 7 days.",
+      "linkFailed": "Could not create the invitation link.",
       "loadingLink": "Generating link…",
       "send": "Send invitations",
       "sendFailed": "{failed, plural, one {The invitation could not be sent.} other {The # invitations could not be sent.}}",
@@ -4712,7 +4714,7 @@
   "OperatorAudit": {
     "emptyBody": "Adjust the search or filters to widen the log.",
     "emptyTitle": "No audit events match these filters",
-    "navigation": "Audit Log",
+    "navigation": "Audit log",
     "values": {
       "action": {
         "adConversionExportRead": "Ad conversions exported",
@@ -4809,7 +4811,7 @@
       "ofCap": "{percent}% of the {cap} monthly cap"
     },
     "users": {
-      "description": "{active} active, {pending} awaiting authorization",
+      "description": "{active} active, {pending} waiting for approval",
       "label": "Users"
     },
     "workspaces": {
@@ -4960,7 +4962,7 @@
       }
     },
     "stats": {
-      "assistantConversations": "Assistant chats",
+      "assistantConversations": "Mate chats",
       "connectedAccounts": "Connected accounts",
       "lastActive": "Last sign-in",
       "lastActivity": "Last recorded change",
@@ -4994,11 +4996,11 @@
     "loading": "Loading page"
   },
   "PendingCard": {
-    "body": "You can work in this workspace once an administrator approves your request.",
-    "subtitle": "An administrator is reviewing your request to join {workspace}",
-    "title": "Waiting for Approval",
+    "body": "You can work in this workspace once an admin approves your request.",
+    "subtitle": "An admin is reviewing your request to join {workspace}",
+    "title": "Waiting for approval",
     "withdraw": "Withdraw request",
-    "withdrawConfirmDescription": "The administrators no longer see your request. To join later, you can ask again with an invitation link, and an admin has to approve it.",
+    "withdrawConfirmDescription": "The admins no longer see your request. To join later, you can ask again with an invitation link, and an admin has to approve it.",
     "withdrawConfirmTitle": "Withdraw your request to join {name}?",
     "withdrawShort": "Withdraw"
   },
@@ -5057,7 +5059,7 @@
     "snapshot": "Download a snapshot",
     "snapshotDescription": "Download the currently displayed period and enabled sources. This file does not update automatically.",
     "sourceActions": "Actions for {source}",
-    "sourceColor": "Source color",
+    "sourceColor": "Source colour",
     "sources": "Date sources",
     "sourceSettings": "Date source settings",
     "sourceUnavailable": "A date source is unavailable. Check its fields, filters or permissions.",
@@ -5282,9 +5284,9 @@
       "copyLink": "Copy form link",
       "description": "People fill it in from a link or on your website, and each entry becomes a record in this list.",
       "linkCopied": "Form link copied",
-      "loading": "Checking the form …",
+      "loading": "Checking the form…",
       "menu": "Public form",
-      "none": "Collect entries from a link or your website",
+      "none": "Collect submissions from a link or your website",
       "status": "{state, select, on {On} other {Off}} · {count, plural, one {# submission} other {# submissions}}",
       "title": "Public form for {list}"
     },
@@ -5324,7 +5326,7 @@
         "share": "Share them with a link like this one"
       },
       "body": "Create a Customermates workspace to download {count, plural, =0 {lists like this one} one {this record} other {these # records}} as Excel or JSON.",
-      "cta": "Start trial",
+      "cta": "Start free trial",
       "label": "Export",
       "title": "Download this list"
     },
@@ -5348,15 +5350,15 @@
   },
   "RecordActivityWidgets": {
     "after": "From",
-    "allRecords": "Leave records empty to include every accessible record of this type.",
+    "allRecords": "Leave records empty to include every accessible record of this list.",
     "before": "Until",
     "filterKinds": {
       "provider": "Provider"
     },
     "records": "Records",
     "savedFilters": "Saved scope filters",
-    "scopeHelp": "Leave the scope empty for all accessible activity. Selected types and records are combined; additional filters must all match.",
-    "types": "Record types"
+    "scopeHelp": "Leave the scope empty for all accessible activity. Selected lists and records are combined; additional filters must all match.",
+    "types": "Lists"
   },
   "RecordCalendarWidgets": {
     "amountColumn": "Amount column",
@@ -5391,8 +5393,8 @@
     "addressField": "Address field",
     "attribution": "Map data: Natural Earth",
     "cluster": "{count, plural, one {# record, zoom in} other {# records, zoom in}}",
-    "colorBy": "Color by",
-    "colorSummary": "colored by {field}",
+    "colorBy": "Colour by",
+    "colorSummary": "coloured by {field}",
     "detailField": "Detail field",
     "failed": "The map could not be loaded.",
     "label": "Map of {name}",
@@ -5411,7 +5413,7 @@
   },
   "RecordModel": {
     "access": "Access",
-    "accessDescription": "Only administrators can access this list unless you select an approved access preset.",
+    "accessDescription": "Only admins can access this list unless you select an approved access preset.",
     "addAttribute": "Add attribute",
     "addEmbedded": "Add {type}",
     "addField": "Add field",
@@ -5664,7 +5666,7 @@
         "open": "Open link"
       }
     },
-    "color": "Color",
+    "color": "Colour",
     "configurationDeletion": {
       "blockedMessage": "{name} can't be deleted while other parts of your setup still use it.",
       "blockers": {
@@ -5672,7 +5674,7 @@
         "parentAccess": "{source} gets its access through {target}.",
         "requiresRestore": "Restore {target} first, {source} belongs to it.",
         "routine": "The automation {source} reacts to {target}.",
-        "rule": "The automation rule {source} reacts to {target}.",
+        "rule": "The automation {source} reacts to {target}.",
         "snapshotTrigger": "{source} saves its value when {target} changes.",
         "webhook": "The webhook {source} sends changes of {target}.",
         "widget": "The widget {source} measures {target}."
@@ -5691,7 +5693,7 @@
         "widgetCount": "{count, plural, one {The widget {consumers} counts records instead of measuring {target}.} other {# widgets count records instead of measuring {target}: {consumers}.}}",
         "widgetTrashed": "{count, plural, one {The widget {consumers} moves to Trash with {target}.} other {# widgets move to Trash with {target}: {consumers}.}}"
       },
-      "configureActions": "Configure actions",
+      "configureActions": "Data model actions",
       "deleteColumn": "Delete column",
       "deleteColumnMessage": "The related-record column {name} is removed from {list}.",
       "deleteColumnTitle": "Delete column {name}?",
@@ -5704,7 +5706,7 @@
         "dependency": "{subject} depends on this change. Update it first.",
         "detailLayout": "Personal record layouts still use {subject}.",
         "existingValues": "Some existing values of {subject} don't fit the change.",
-        "existingValuesDetail": "{count, plural, one {# record has a value} other {# records have values}} in {subject} that don't fit the change, for example {examples}. Correct or clear them first.",
+        "existingValuesDetail": "Values of {subject} don't fit the change in {count, plural, one {# record} other {# records}}, for example {examples}. Correct or clear them first.",
         "readAll": "{subject} still contains records you can't see. Only someone who can read all of its records, or an admin, can delete it permanently.",
         "recordNameField": "{subject} is the record name, so it must stay a single-value text field. Choose another Record name under General first.",
         "savedView": "Saved views or personal layouts still use {subject}.",
@@ -5791,7 +5793,7 @@
       "unsupported": "Download this file to open it in a compatible app."
     },
     "filePreviewRow": "Row",
-    "filePreviewSheets": "Worksheets",
+    "filePreviewSheets": "Sheets",
     "filePreviewTruncated": "Only part of this file is shown. Download it to see the complete file.",
     "filePreviewUnavailable": "PDF preview is unavailable in this browser",
     "filePreviewUnavailableDescription": "Download the file to open it in your PDF app.",
@@ -5875,7 +5877,7 @@
       "handshake": "Growth",
       "hardDrive": "Storage",
       "headset": "Service desk",
-      "heart": "Favorite",
+      "heart": "Favourite",
       "home": "Property",
       "hotel": "Hotel",
       "idCard": "ID card",
@@ -5946,8 +5948,8 @@
     },
     "lineItem": "Line item",
     "lineItems": "Line items",
-    "linkColor": "Linked record color",
-    "linkColorHelp": "Color used for links to records from this list throughout the app.",
+    "linkColor": "Linked record colour",
+    "linkColorHelp": "Colour used for links to records from this list throughout the app.",
     "linkedRecordCount": "{count} linked records",
     "linkedRecordsSummary": "{count, plural, one {# record} other {# records}} linked to {name}",
     "linkedType": "Link to",
@@ -5978,7 +5980,7 @@
     "openRecord": "Open {name}",
     "operation": "Calculation",
     "operationCancelled": "The change was cancelled.",
-    "operationFailed": "The change failed. The previous complete state is still active.",
+    "operationFailed": "The change failed. Everything is as it was before. Please try again.",
     "operationNamed": "Calculation: {operation}",
     "operationPending": "Changes are being prepared. Existing data remains available.",
     "operationProgress": "{processed} of {total} prepared",
@@ -6016,7 +6018,7 @@
       "live": "Live price",
       "saved": "Saved price"
     },
-    "privateAccess": "Administrators only",
+    "privateAccess": "Admins only",
     "probability": "Probability %",
     "probabilityNeedsNumber": "Probability is a number attribute. Add it with Add attribute instead.",
     "progressUnavailable": "Could not load progress. Your draft is retained.",
@@ -6074,7 +6076,7 @@
     "resetSublistColumns": "Reset to default",
     "restricted": "Restricted",
     "resume": "Resume",
-    "retry": "Retry",
+    "retry": "Try again",
     "returnToDraft": "Return to draft",
     "saveBeforeEmbedded": "Save this record before changing linked items.",
     "savingDetailLayout": "Saving layout…",
@@ -6116,7 +6118,7 @@
     "sublistSentence": "Sub-list of {list} · each entry lives inside one {parent}, shares its access and is removed with it.",
     "suggestedAttribute": "Suggested",
     "summaryAggregation": "Calculation",
-    "summaryApprovalRequired": "This summary is published. An administrator must approve changes to its calculation inputs.",
+    "summaryApprovalRequired": "This summary is published. An admin must approve changes to its calculation inputs.",
     "summaryField": "Summary field",
     "systemActors": {
       "messaging": "Messaging sync",
@@ -6224,7 +6226,7 @@
     "signedChart": "Negative values are shown as a list. Choose a bar chart to plot them.",
     "source": "Records from",
     "unavailable": "This measure is unavailable. Review its configuration or access.",
-    "unavailableMember": "Unavailable user",
+    "unavailableMember": "Unavailable member",
     "unplacedGroups": "Some records are restricted or could not be calculated and are not shown.",
     "value": "Value field",
     "viewData": "View data",
@@ -6254,23 +6256,23 @@
     "edit": "Edit",
     "manageAccess": "Manage",
     "newTitle": "New role",
-    "ownRoleAlert": "This role is assigned to you and cannot be edited. Ask another administrator to change it.",
+    "ownRoleAlert": "This role is assigned to you and cannot be edited. Ask another admin to change it.",
     "readAccess": "Read access",
     "readAll": "All",
     "readNone": "None",
     "readOwn": "Assigned",
-    "recordTypes": "Record types",
-    "recordTypesHint": "New types start without access. Embedded items inherit access from their parent record.",
+    "recordTypes": "Lists",
+    "recordTypesHint": "New lists start without access. Embedded items inherit access from their parent record.",
     "resourceHeader": "Resource",
     "resources": {
-      "activityLog": "Activity log",
+      "activityLog": "Audit log",
       "api": "API & Webhooks",
       "company": "Company",
       "dataModel": "Data model",
       "inboxMessages": "Inbox messages",
       "publicLinks": "Public links",
       "routines": "Automations",
-      "users": "Users & Roles",
+      "users": "Members & Roles",
       "wiki": "Knowledge Base"
     },
     "systemAlert": "This is a system role and cannot be edited or deleted.",
@@ -6284,11 +6286,11 @@
     "system": "System"
   },
   "RoutineAdministration": {
-    "help": "As a company administrator, you can pause or delete this automation, but you cannot edit, test, or run it.",
+    "help": "As an admin, you can pause or delete this automation, but you cannot edit, test, or run it.",
     "pause": "Pause automation",
     "pauseConfirmation": "Pause “{name}”? Any queued runs will be skipped.",
     "pauseTitle": "Pause automation",
-    "title": "Administrator controls"
+    "title": "Admin controls"
   },
   "RoutineDetail": {
     "empty": {
@@ -6310,7 +6312,7 @@
         },
         "conditions": {
           "filters": "The record must also match every configured filter.",
-          "filtersWithDeletion": "Configured filters apply to created and updated records. Deleted records use their deletion snapshot and bypass these filters.",
+          "filtersWithDeletion": "The record must also match every configured filter. For a deleted record, the values it had before count.",
           "ownerAccess": "The automation owner must still be active and able to access the connected account or record.",
           "paused": "Activate and save this automation before triggering an event.",
           "suppression": "Events caused by this kind of automation do not trigger it again.",
@@ -6331,16 +6333,16 @@
     },
     "never": "Never",
     "owner": "Owner",
-    "ownerOnlyEdit": "This automation is read-only for you. It runs only as {owner}, who can edit or pause it. Company administrators can only pause or delete it.",
+    "ownerOnlyEdit": "This automation is read-only for you. It runs only as {owner}, who can edit or pause it. Admins can only pause or delete it.",
     "ownerPermissionReadOnly": "Your role lets you view this automation and its runs, but not change or test it.",
     "ownerUnavailable": "Owner unavailable",
-    "ownerUnavailableReadOnly": "This automation has no available owner, so it stays paused and read-only. A company administrator can delete it.",
+    "ownerUnavailableReadOnly": "This automation has no available owner, so it stays paused and read-only. An admin can delete it.",
     "ranAs": "Ran as {owner}",
     "readOnlyTitle": "Read-only access",
     "reviewWikiProposals": "Review",
     "runDetails": "Run details",
     "runNoTranscript": "No transcript is available for this run.",
-    "runQueued": "This run is queued. Its transcript will appear when the assistant starts.",
+    "runQueued": "This run is queued. Its transcript will appear when Mate starts.",
     "runs": "Runs",
     "runsLoadErrorDescription": "The run history could not be loaded. Try again.",
     "runsLoadErrorTitle": "Could not load runs",
@@ -6371,25 +6373,25 @@
     "pausedHelp": "This automation is currently paused and will not be executed.",
     "planPaused": "Paused, Free plan",
     "promptExampleEvent": "Read the record that changed and reply with one sentence on what it means.",
-    "promptExampleSchedule": "Summarise the deals that moved since yesterday and reply with a short list.",
+    "promptExampleSchedule": "Summarize the deals that moved since yesterday and reply with a short list.",
     "scheduleTimeZone": "Times are shown in {timezone}.",
     "tabsLabel": "Automation sections",
     "useSchedulePreset": "Switch to a preset"
   },
   "RoutineRunReason": {
-    "adminPaused": "A workspace administrator paused this automation",
+    "adminPaused": "An admin paused this automation",
     "agentAlreadyCompleted": "This run had already finished",
-    "agentAlreadyRunning": "The assistant was already busy with another run",
-    "agentTurnConflict": "Another run claimed the assistant first",
-    "agentTurnFailed": "The assistant could not start the run",
-    "agentTurnUncertain": "The assistant could not confirm the run had started",
+    "agentAlreadyRunning": "Mate was already busy with another run",
+    "agentTurnConflict": "Another run claimed Mate first",
+    "agentTurnFailed": "Mate could not start the run",
+    "agentTurnUncertain": "Mate could not confirm the run had started",
     "filtersNotMatched": "The record did not match the filters",
     "hourlyRunLimit": "The hourly run limit was reached",
     "ownerInactive": "The automation owner's account is no longer active",
     "ownerPaused": "The owner paused the automation",
     "ownerUnavailable": "The automation owner is no longer available",
     "planPaused": "The workspace moved to the Free plan",
-    "platformPaused": "Customermates paused AI work; workspace administrators cannot resume it",
+    "platformPaused": "Customermates paused AI work; workspace admins cannot resume it",
     "routineDisabled": "The automation was paused",
     "startAbandoned": "The run was interrupted before it started",
     "startFailed": "The run could not be started",
@@ -6408,15 +6410,15 @@
     "cancelled": "The run was cancelled.",
     "contentFilter": "The AI provider blocked part of this run, so no further changes were made.",
     "contextLimit": "The run stopped because its context could not fit within the model provider's limit, even after compaction.",
-    "creditLimit": "The run stopped because its available Assistant credits ran out.",
+    "creditLimit": "The run stopped because its available AI credits ran out.",
     "hostedAiUnavailable": "Hosted AI became unavailable before the run could finish.",
     "policyBreach": "The AI provider exceeded the reserved credit budget, so the run was stopped.",
     "providerError": "The AI provider returned an error before the run could finish.",
     "runCreditLimit": "The run stopped at its per-run limit of {share, number, percent} of a Starter allowance.",
-    "turnError": "The assistant could not complete this run."
+    "turnError": "Mate could not complete this run."
   },
   "RoutinesCard": {
-    "emptyBody": "Mate can work while you are away. For example: summarise the deals that moved every weekday morning, or draft a thank-you email when one is won.",
+    "emptyBody": "Mate can work while you are away. For example: summarize the deals that moved every weekday morning, or draft a thank-you email when one is won.",
     "emptyTitle": "No scheduled automations yet"
   },
   "RoutineSchedule": {
@@ -6454,7 +6456,7 @@
   "Runners": {
     "actions": "Options for {name}",
     "add": "Add runner",
-    "addDescription": "Name the machine the runner will run on. You receive a token once, and the runner uses it to pick up your agent jobs in this workspace.",
+    "addDescription": "Name the machine the runner will run on. You receive a token once, and the runner uses it to pick up your agent runs in this workspace.",
     "addTitle": "Add a runner",
     "clientNames": {
       "claude": "Claude Code",
@@ -6462,26 +6464,26 @@
       "gemini": "Gemini CLI"
     },
     "computersTitle": "Your computers",
-    "description": "A runner lets your agent steps run with your own Claude Code, Codex or Gemini CLI on your machine. It picks up the jobs of the automations you own, runs the CLI you are signed in to and reports back. Customermates never receives your CLI login.",
+    "description": "A runner lets your agent steps run with your own Claude Code, Codex or Gemini CLI on your machine. It picks up the agent runs of the automations you own, starts the CLI you are signed in to and reports back. Customermates never receives your CLI login.",
     "dockerDescription": "Runs the same runner in a container. Mount the login folder of your CLI so it stays signed in. On macOS Claude Code keeps its login in the Keychain: pass its API key or token as a variable there.",
     "dockerTitle": "Run with Docker",
     "empty": "You have no runner yet. Add one to run agent steps with your own CLI.",
     "installDescription": "Needs Node 24 and one of Claude Code, Codex or Gemini CLI, signed in on that machine.",
     "installTitle": "Run with Node",
-    "jobMinutes": "Time limit per job",
-    "jobMinutesDescription": "How long one job may run before the runner stops it, from 10 to 120 minutes. Jobs that wait behind a long job also wait longer before they end as timed out.",
-    "jobMinutesFor": "Time limit per job on {name}",
-    "jobMinutesMeta": "up to {minutes} min per job",
+    "jobMinutes": "Time limit per run",
+    "jobMinutesDescription": "How long one run may take before the runner stops it, from 10 to 120 minutes. Runs that wait behind a long run also wait longer before they end as timed out.",
+    "jobMinutesFor": "Time limit per run on {name}",
+    "jobMinutesMeta": "up to {minutes} min per run",
     "jobMinutesValue": "{minutes} min",
     "noClients": "No CLI found",
     "offline": {
-      "body": "Your agent jobs are waiting, and no runner of yours that could take them has connected in the last 10 minutes. Start your runner or check the machine it runs on. A job that waits longer than 15 minutes ends as timed out.",
+      "body": "Your agent runs are waiting, and no runner of yours that could take them has connected in the last 10 minutes. Start your runner or check the machine it runs on. A run that waits longer than 15 minutes ends as timed out.",
       "title": "Your runner is offline"
     },
     "offlineSince": "Offline since {date}",
     "owner": "Added by",
     "revoke": "Revoke",
-    "revokeDescription": "{name} can no longer pick up jobs, and the jobs it is running or that wait for it end as cancelled. This cannot be undone. Add a new runner to connect the machine again.",
+    "revokeDescription": "{name} can no longer pick up runs, and the runs it is working on or that wait for it end as cancelled. This cannot be undone. Add a new runner to connect the machine again.",
     "revokeTitle": "Revoke this runner?",
     "sending": "Allow sending",
     "sendingFor": "Allow sending on {name}",
@@ -6498,15 +6500,15 @@
     "toastRevoked": "Runner revoked",
     "tokenCreated": "Runner added. Copy the token now, it is shown only once.",
     "tokenLabel": "Runner token",
-    "tokenWarning": "Anyone with this token can pick up your runner jobs in this workspace. Revoke the runner if the token leaks.",
+    "tokenWarning": "Anyone with this token can pick up your agent runs in this workspace. Revoke the runner if the token leaks.",
     "withheld": "Your role cannot see runners, so none are listed here."
   },
   "ScheduleMeeting": {
     "action": "Schedule meeting",
     "attendeesPlaceholder": "Add an email address and press Enter",
     "blocked": {
-      "needsReconnect": "Your Google or Microsoft account needs to be reconnected under Channels & calendars before meetings can be created.",
-      "noCalendar": "Connect a Google or Microsoft calendar under Channels & calendars to schedule meetings."
+      "needsReconnect": "Your Google or Microsoft account needs to be reconnected under Settings › Connections before meetings can be created.",
+      "noCalendar": "Connect a Google or Microsoft calendar under Settings › Connections to schedule meetings."
     },
     "cancelAction": "Cancel meeting",
     "cancelConfirmDescription": "Google or Outlook cancels the meeting for every attendee and tells them. This cannot be undone.",
@@ -6543,9 +6545,9 @@
     "noFreeSlots": "No free times on this day. You can still enter a start time.",
     "partial": "The meeting was created, but linking it or creating the follow-up Action did not complete.",
     "scope": {
-      "label": "Which events",
-      "occurrence": "This event",
-      "series": "All events"
+      "label": "Which meetings",
+      "occurrence": "This meeting",
+      "series": "All meetings"
     },
     "title": "Schedule meeting",
     "unavailable": {
@@ -6583,7 +6585,7 @@
     "dragSection": "Move section {section}",
     "emptySection": "Drag items here or use Move to section",
     "hide": "Hide from sidebar",
-    "hint": "Drag the handles to reorder items and sections, or use the … menus. Items can sit at the top level or inside a section. Click a section's name to rename it.",
+    "hint": "Drag the handles to reorder items and sections, or use the menus with the three dots. Items can sit at the top level or inside a section. Click a section's name to rename it.",
     "itemActions": "Options for {item}",
     "moveDown": "Move down",
     "moveToSection": "Move to section",
@@ -6609,7 +6611,7 @@
     "inviteSubtitle": "{inviterName} invited you to join a workspace. Sign in to review the invitation.",
     "inviteSubtitleNamed": "{inviterName} invited you to join {workspace}. Sign in to review the invitation.",
     "rememberMe": "Remember me",
-    "signInCta": "Sign In",
+    "signInCta": "Sign in",
     "signInTitle": "Sign in to your account",
     "switchToSignUp": "New to Customermates? <registerLink>Create an account →</registerLink>"
   },
@@ -6620,16 +6622,16 @@
     "buttonLabel": "Register with {provider}",
     "inviteSubtitle": "{inviterName} invited you to join a workspace on Customermates. Choose how you want to create your account.",
     "inviteSubtitleNamed": "{inviterName} invited you to join {workspace} on Customermates. Choose how you want to create your account.",
-    "inviteTitle": "Accept Company Invitation",
+    "inviteTitle": "Accept workspace invitation",
     "signUpCta": "Create account",
     "switchToSignIn": "Already have an account? <signInLink>Sign in →</signInLink>",
-    "title": "Create a Customermates Account"
+    "title": "Create a Customermates account"
   },
   "SolutionStage": {
     "alt": "{area} in the example workspace, using demo data",
     "captions": {
       "agents": "Where agent steps run: Mate, your own key or your own computer",
-      "automations": "Automations and routines that run on their own",
+      "automations": "Automations that run on their own",
       "calendar": "Dates from your records in one calendar",
       "clientOverview": "Every client with status and owner at a glance",
       "clients": "Every client with the work you are doing for them",
@@ -6662,7 +6664,7 @@
   },
   "StructuredData": {
     "breadcrumb": {
-      "allFeatures": "All Features",
+      "allFeatures": "All features",
       "blog": "Blog",
       "compare": "Compare",
       "features": "Features",
@@ -6686,16 +6688,16 @@
     "currentPlan": "Current plan",
     "fieldHelp": {
       "currentPeriodEndManage": "Set by the current billing cycle. Use {billing} to make subscription changes.",
-      "currentPeriodEndReadOnly": "Set by the current billing cycle. Ask a workspace administrator to make changes.",
+      "currentPeriodEndReadOnly": "Set by the current billing cycle. Ask a workspace admin to make changes.",
       "currentPeriodEndUnavailable": "Set by the current billing cycle. Contact support to make changes.",
       "fileStorage": "All files in file fields count here, removed files for 30 more days. Each active user adds storage to the workspace; at the limit, new uploads are refused and nothing is deleted.",
       "planManage": "Synced from billing. Change it with the plan cards below.",
       "planPicker": "Choose a plan below to start or change the subscription.",
-      "planReadOnly": "Synced from billing. Ask a workspace administrator to make changes.",
-      "quantity": "Synced to the number of active workspace members. Workspace administrators can activate or deactivate members in {members}.",
+      "planReadOnly": "Synced from billing. Ask a workspace admin to make changes.",
+      "quantity": "Synced to the number of active workspace members. Workspace admins can activate or deactivate members in {members}.",
       "trialEndsManage": "Set by the trial period. Use {billing} to manage the subscription.",
       "trialEndsPicker": "Set by the trial period. Choose a plan before this date to keep paid features; otherwise the workspace moves to the Free plan.",
-      "trialEndsReadOnly": "Set by the trial period. Ask a workspace administrator to manage the subscription."
+      "trialEndsReadOnly": "Set by the trial period. Ask a workspace admin to manage the subscription."
     },
     "fileStorage": "File storage",
     "fileStorageUsage": "{used} of {limit}",
@@ -6706,7 +6708,7 @@
       "choose": "Choose {plan}",
       "connectedAccountsPerUser": "{accounts, plural, one {# connected account per user} other {# connected accounts per user}}",
       "creditNote": "Mate usage is shown as a multiple of the Starter allowance (Starter 1x, Pro 3x, Business 10x, Max 20x) and refreshes monthly; unused usage does not roll over. Each request counts its exact provider cost. External MCP clients bill model use through your own AI provider. Server-side semantic searches can count toward Mate usage.",
-      "downgradeRemovesAccounts": "{kept, plural, =0 {{plan} includes no connected accounts, so all of them are disconnected} one {{plan} keeps # connected account per user, so the newest beyond that are disconnected} other {{plan} keeps # connected accounts per user, so the newest beyond that are disconnected}} when the change takes effect. Administrators get an email listing them.",
+      "downgradeRemovesAccounts": "{kept, plural, =0 {{plan} includes no connected accounts, so all of them are disconnected} one {{plan} keeps # connected account per user, so the newest beyond that are disconnected} other {{plan} keeps # connected accounts per user, so the newest beyond that are disconnected}} when the change takes effect. Admins get an email listing them.",
       "downgradeTo": "Downgrade to {plan}",
       "downgradeUnsharesAccounts": "On {plan}, accounts shared with the team become private for their owners.",
       "features": {
@@ -6771,14 +6773,14 @@
     "trialEnds": "Trial ends"
   },
   "SubscriptionExpiredView": {
-    "administratorRequiredDescription": "A company administrator must restore the subscription. Retry after they have done so, or contact our support team for help.",
-    "contactSupportCta": "Contact Support",
-    "manualEnterpriseBillingDescription": "Your enterprise workspace is billed manually. Contact our support team to restore access, then retry.",
-    "retry": "Retry",
+    "administratorRequiredDescription": "An admin must restore the subscription. Try again after they have done so, or contact our support team for help.",
+    "contactSupportCta": "Contact support",
+    "manualEnterpriseBillingDescription": "Your enterprise workspace is billed manually. Contact our support team to restore access, then try again.",
+    "retry": "Try again",
     "selfServiceCheckoutDescription": "Your workspace no longer has an active subscription. Choose a plan to continue using Customermates, or contact our support team if you have any questions.",
     "subtitle": "Workspace access is paused",
-    "supportEmailSubject": "Subscription Inquiry",
-    "title": "Subscription Required"
+    "supportEmailSubject": "Subscription inquiry",
+    "title": "Subscription required"
   },
   "SubscriptionInactivationNotice": {
     "body": "Your account is now inactive because your subscription has been unpaid or expired for more than 3 days. If you want to continue, I can help you restore access quickly.",
@@ -6852,7 +6854,7 @@
     "promptOwnInstance": "Running your own instance? The same prompt works there.",
     "promptTitle": "The prompt",
     "proofLead": "Copy this setup into your AI agent and it builds it in your CRM for you to approve.",
-    "proofOpen": "Open the template",
+    "proofOpen": "Open template",
     "proofSetsUp": "Sets up",
     "proofTitle": "Start from a ready-made template",
     "relatedTitle": "More templates in this area",
@@ -6860,7 +6862,7 @@
     "ruleAgent": "Runs through your agent",
     "ruleDueAfter": "{days, plural, one {Due after # day} other {Due after # days}}",
     "ruleDueSame": "Due the same day",
-    "ruleEngine": "Automation rule",
+    "ruleEngine": "Automation",
     "rulesTitle": "Follow-up rules",
     "searchLabel": "Search templates",
     "searchPlaceholder": "Search by job or profession",
@@ -6981,13 +6983,13 @@
     "permanentViewWidgets": "For a dashboard view, its widgets are also deleted permanently.",
     "restore": "Restore",
     "restoreBlocked": {
-      "incompatible": "{count, plural, one {# item stays} other {# items stay}} in Trash because they no longer fit the current setup or data.",
-      "listDeleted": "{count, plural, one {# item stays} other {# items stay}} in Trash because their list is in Trash. Restore the list first.",
-      "nameTaken": "{count, plural, one {# item stays} other {# items stay}} in Trash because another item now uses their name or place.",
-      "notFound": "{count, plural, one {# item} other {# items}} no longer exist and left Trash.",
-      "operationPending": "{count, plural, one {# item stays} other {# items stay}} in Trash while the restore finishes in the background. Restore them again when it is done.",
-      "parentDeleted": "{count, plural, one {# item stays} other {# items stay}} in Trash because what they belong to is in Trash. Restore that first.",
-      "requiresRestore": "{count, plural, one {# item stays} other {# items stay}} in Trash because something they need is in Trash. Restore that first.",
+      "incompatible": "{count, plural, one {# item stays in Trash because it no longer fits} other {# items stay in Trash because they no longer fit}} the current setup or data.",
+      "listDeleted": "{count, plural, one {# item stays in Trash because its list is in Trash} other {# items stay in Trash because their list is in Trash}}. Restore the list first.",
+      "nameTaken": "{count, plural, one {# item stays in Trash because another item now uses its name or place} other {# items stay in Trash because another item now uses their name or place}}.",
+      "notFound": "{count, plural, one {# item no longer exists} other {# items no longer exist}} and left Trash.",
+      "operationPending": "{count, plural, one {# item stays} other {# items stay}} in Trash while the restore finishes in the background. Try again when it is done.",
+      "parentDeleted": "{count, plural, one {# item stays in Trash because what it belongs to} other {# items stay in Trash because what they belong to}} is in Trash. Restore that first.",
+      "requiresRestore": "{count, plural, one {# item stays in Trash because something it needs} other {# items stay in Trash because something they need}} is in Trash. Restore that first.",
       "routineLimitReached": "{count, plural, one {# scheduled automation stays} other {# scheduled automations stay}} in Trash because the owner already has all the scheduled automations their plan includes."
     },
     "restored": "{count, plural, one {# item restored} other {# items restored}}",
@@ -7117,7 +7119,7 @@
     "language": "Language",
     "menu": "Personal menu",
     "sendFeedback": "Send feedback",
-    "signOut": "Sign Out",
+    "signOut": "Sign out",
     "theme": "Theme"
   },
   "UserSettingsForm": {
@@ -7152,34 +7154,34 @@
     "retiredLink": "Email addresses are now confirmed with a code instead of a link. Send a new code and enter it here.",
     "retiredLinkSignedOut": "Email addresses are now confirmed with a code instead of a link. Sign in, then enter the code we email you.",
     "signedOutBody": "Sign in to your account to get a new confirmation code.",
-    "subtitle": "Verify your email address to continue.",
-    "title": "Email Verification"
+    "subtitle": "Confirm your email address to continue.",
+    "title": "Email confirmation"
   },
   "WebhookDeliveriesCard": {
     "emptyBody": "Delivery attempts appear here once a webhook fires.",
     "emptyTitle": "No deliveries yet"
   },
   "WebhookDeliveryModal": {
-    "createdAt": "Created At",
+    "createdAt": "Created at",
     "deliveryStatus": {
       "failed": "Failed",
       "pending": "Pending",
       "processing": "Sending",
       "success": "Delivered"
     },
-    "entity": "Element",
+    "entity": "Record",
     "event": "Event",
     "eventPayload": "Event payload",
     "resend": "Resend",
-    "responseMessage": "Response Message",
-    "statusCode": "Status Code",
+    "responseMessage": "Response message",
+    "statusCode": "Status code",
     "title": "Event details",
     "url": "URL"
   },
   "WebhookModal": {
-    "allAccessibleTypes": "All accessible types",
+    "allAccessibleTypes": "All accessible lists",
     "bodyTemplateDescription": "Optional JSON template for the request body, for receivers that expect a fixed shape. Leave it empty to send the standard event envelope.",
-    "currentUser": "Current user",
+    "currentUser": "You",
     "disabled": "Disabled",
     "enabled": "Enabled",
     "headersDescription": "Optional headers sent with every delivery, one per line as Name: value. Use them for receivers that require their own authentication. Content-Type and the signature header cannot be overridden.",
@@ -7190,7 +7192,7 @@
     "pausedOwnerInactive": "This webhook was paused because its owner is no longer an active member of this workspace. Turn it back on to take it over: deliveries then follow your access.",
     "pausedTriggerFieldDeleted": "This webhook was paused because the field that triggered it was deleted. Choose a new trigger, then turn it back on.",
     "recordOwner": "Record access owner",
-    "recordOwnerHelp": "Record deliveries use this member’s current permissions. Only an administrator can choose another owner. Filters match when a record changes; deleted records do not apply filters.",
+    "recordOwnerHelp": "Record deliveries use this member’s current permissions. Only an admin can choose another owner. Filters match when a record changes; deleted records do not apply filters.",
     "secretDescription": "Optional secret used to generate an HMAC-SHA256 signature sent in the X-Webhook-Signature header. To verify, hash the request body with this secret using HMAC-SHA256 and compare it with the header value.",
     "title": "Webhook",
     "urlDescription": "The endpoint URL where webhook events will be sent via POST requests."
@@ -7272,7 +7274,7 @@
       "approved": "Proposal approved",
       "back": "All proposals",
       "current": "Current",
-      "deleteNotice": "Approving permanently deletes this page.",
+      "deleteNotice": "Approving moves this page to Trash.",
       "description": "Changes Mate suggested while running automations. The Knowledge Base changes only when you approve one.",
       "empty": "No proposals are waiting for review.",
       "entry": "Proposals",
@@ -7351,7 +7353,7 @@
         "formal": "Address customers formally: use their surname and a polite, professional tone.",
         "heading": "Form of address",
         "informal": "Address customers informally: use their first name and a friendly, direct tone.",
-        "source": "The owner set this during the workspace setup."
+        "source": "Set during the workspace setup."
       },
       "answersSource": "Answers given during the workspace setup ({date})",
       "competitor": {
@@ -7400,20 +7402,17 @@
     "ErrorCard": {
       "contactSupport": "Please try again. If the problem continues, contact the person who runs this Customermates instance.",
       "unexpectedError": "An unexpected error occurred. Please try again."
-    },
-    "NotFoundPage": {
-      "body": "This page does not exist or has moved. Check the address or go back to the start page."
     }
   },
   "WorkspaceInvitation": {
     "inactive": {
-      "body": "An administrator deactivated your access to this workspace. Ask them to reactivate it.",
-      "bodyNamed": "An administrator deactivated your access to {workspace}. Ask them to reactivate it.",
+      "body": "An admin deactivated your access to this workspace. Ask them to reactivate it.",
+      "bodyNamed": "An admin deactivated your access to {workspace}. Ask them to reactivate it.",
       "title": "Your access is deactivated"
     },
     "join": {
       "action": "Join workspace",
-      "body": "An administrator approves your request before you get access. Your other workspaces stay as they are.",
+      "body": "An admin approves your request before you get access. Your other workspaces stay as they are.",
       "title": "Join this workspace",
       "titleNamed": "Join {workspace}"
     },
@@ -7426,8 +7425,8 @@
     "otherAccount": "Use another account",
     "pending": {
       "action": "Show status",
-      "body": "An administrator of this workspace still has to approve your request.",
-      "bodyNamed": "An administrator of {workspace} still has to approve your request.",
+      "body": "An admin of this workspace still has to approve your request.",
+      "bodyNamed": "An admin of {workspace} still has to approve your request.",
       "title": "Your request is waiting for approval"
     }
   },
@@ -7482,7 +7481,7 @@
       "notCreator": "Only the admin who created this workspace can delete it.",
       "platformOperator": "Deleting this workspace would leave no Customermates platform operator with an active account, so it cannot be deleted here. Contact Customermates support."
     },
-    "deleteConfirmDescription": "This permanently deletes its records, Knowledge Base, automations, webhooks and connected accounts. Every member loses access, and their API keys and MCP connections for it stop working. This can't be undone.",
+    "deleteConfirmDescription": "This permanently deletes its records, Knowledge Base, automations, webhooks and connected accounts. Every member loses access, and their API keys and MCP connections for it stop working. This cannot be undone.",
     "deleteConfirmTitle": "Delete {name}?",
     "deleteDescription": "Permanently delete this workspace and everything in it for every member.",
     "fallbackName": "Workspace",
@@ -7527,7 +7526,7 @@
     },
     "unnamedCreated": "{name} (created {date})",
     "unnamedPrompt": {
-      "description": "It has no name yet, so the workspace menu only shows \"Workspace\". A name helps every member tell your workspaces apart.",
+      "description": "It has no name yet, so the workspace menu only shows “Workspace”. A name helps every member tell your workspaces apart.",
       "title": "Give this workspace a name"
     }
   },
@@ -7544,7 +7543,7 @@
       "completedBody": "Everything is in place.",
       "completedTitle": "Your workspace is ready",
       "eyebrow": "Mate is building",
-      "failedBody": "Everything that finished is kept. Retry the part that did not finish to complete your workspace.",
+      "failedBody": "Everything that finished is kept. Try the unfinished part again to complete your workspace.",
       "failedTitle": "Part of the setup did not finish",
       "keepsRunning": "You can continue. The build finishes in the background.",
       "phases": {
@@ -7555,7 +7554,7 @@
         "views": "List views"
       },
       "progressLabel": "Build progress",
-      "retry": "Retry",
+      "retry": "Try again",
       "summaries": {
         "dashboard": "{count, plural, =0 {No widgets added} one {# widget added} other {# widgets added}}",
         "dataModel": "{count, plural, =0 {No lists created} one {# list ready} other {# lists ready}}",

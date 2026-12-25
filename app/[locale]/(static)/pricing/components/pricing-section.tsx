@@ -10,7 +10,7 @@ import { ArrowRight } from "lucide-react";
 
 import { AppLink } from "@/components/shared/app-link";
 
-import { PricingCardComponent } from "./pricing-card";
+import { PricingCard } from "./pricing-card";
 import {
   FREE_PLAN_ID,
   formatCommercialAmount,
@@ -74,7 +74,7 @@ export function PricingSection({
     });
 
     return (
-      <PricingCardComponent
+      <PricingCard
         key={card.plan}
         card={card}
         compact={compact}
@@ -86,7 +86,7 @@ export function PricingSection({
 
   return (
     <>
-      <div className="mx-auto flex w-full max-w-xl items-center gap-5 rounded-card border border-border bg-card px-5 py-3">
+      <div className="mx-auto flex w-full max-w-xl items-center gap-5 rounded-(--mk-radius-lg) border border-border bg-card px-5 py-3">
         <p className="m-0 flex shrink-0 items-baseline gap-2 text-sm text-muted-foreground">
           {users}
 
@@ -120,12 +120,12 @@ export function PricingSection({
 
       {freeCard ? (
         <p
-          className="mk-body mt-5 flex flex-wrap items-baseline justify-center gap-x-2 text-center text-sm"
+          className="mk-body mt-5 flex flex-wrap items-baseline justify-center gap-x-2 text-center"
           data-pricing-plan={freeCard.plan}
         >
           <span>{freeCard.description}</span>
 
-          <AppLink className="mk-link" href={freeCard.buttonHref}>
+          <AppLink className="mk-link text-foreground" href={freeCard.buttonHref}>
             {freeCard.buttonText}
 
             <ArrowRight aria-hidden />
@@ -145,7 +145,7 @@ export function PricingSection({
         <p className="mk-body mt-10 flex flex-wrap items-baseline justify-center gap-x-2 text-center">
           <span>{selfHost.text}</span>
 
-          <AppLink className="mk-link" href={selfHost.href}>
+          <AppLink className="mk-link text-foreground" href={selfHost.href}>
             {selfHost.linkLabel}
 
             <ArrowRight aria-hidden />

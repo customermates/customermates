@@ -12,7 +12,7 @@ export function BaseFeaturesSection({ features, index, subtitle, title }: Props)
 
   return (
     <MarketingSection className="mk-section-tight">
-      <div className="marketing-grid gap-y-10">
+      <div className="grid grid-cols-12 gap-x-2 gap-y-10 sm:gap-x-4 lg:gap-x-6">
         <div className="col-span-12 lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
           <SectionHeader align="start" description={subtitle} eyebrow={numberLabel} title={title} />
         </div>

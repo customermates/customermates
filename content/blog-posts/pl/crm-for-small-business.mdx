@@ -14,7 +14,6 @@ hero:
 
 blogPost:
   author: Benjamin Wagner
-  backToBlog: Wróć do bloga
   by: autor Benjamin Wagner
   date: 2026-03-20
   updated: 2026-12-24
@@ -123,7 +122,7 @@ W Customermates Cloud Mate przygotowuje podsumowania i szkice odpowiedzi oraz ak
     Użyj arkusza jako skoroszytu Excel (`.xlsx`) albo pliku CSV. Na każdej liście **Więcej działań › Dodaj z pliku** pozwala dopasować kolumny arkusza do pól. Zaimportuj najpierw organizacje, potem kontakty, potem szanse, bo kolumny powiązań dopasowują istniejące rekordy po nazwie. Limity wierszy i rozmiaru są w [przewodniku po rekordach](/docs/app-records).
   </Step>
   <Step title="Podłącz kanały, w których piszą klienci">
-    Każda osoba podłącza konta w **Ustawienia › Kanały i kalendarze**: [[commercial.entitlement.pro.includedAccountsPerUser]] na użytkownika w planie Pro, [[commercial.entitlement.business.includedAccountsPerUser]] w planie Business. W rozmowie otwórz **Ustawienia wątku** z chipa w nagłówku i kliknij **Powiąż** przy uczestniku, aby przypisać adres do kontaktu. Każda rozmowa z tym adresem pojawia się wtedy na osi czasu kontaktu.
+    Każda osoba podłącza konta w sekcji **Ustawienia › Połączenia**: [[commercial.entitlement.pro.includedAccountsPerUser]] na użytkownika w planie Pro, [[commercial.entitlement.business.includedAccountsPerUser]] w planie Business. W rozmowie otwórz **Ustawienia rozmowy** z chipa w nagłówku i kliknij **Powiąż** przy uczestniku, aby przypisać adres do kontaktu. Każda rozmowa z tym adresem pojawia się wtedy na osi czasu kontaktu.
   </Step>
   <Step title="Ogranicz to, co widzą freelancerzy">
     W **Ustawienia › Role** ustaw **Dostęp do odczytu** na **Przypisane** dla roli freelancera. Osoby z tą rolą widzą tylko rekordy, do których są przypisane. Szanse mają przypisanych użytkowników, a nie jednego właściciela, więc starszy konsultant i freelancer mogą dzielić jedną szansę.
@@ -133,7 +132,7 @@ W Customermates Cloud Mate przygotowuje podsumowania i szkice odpowiedzi oraz ak
   </Step>
 </Steps>
 
-**Tylko w Customermates Cloud:** [rutyna](/docs/app-routines) wyzwalana zdarzeniem może przejąć przekazanie po wygranej. W sekcji **Rutyny** kliknij **Nowa automatyzacja**, wybierz **Gdy coś się zmieni**, wskaż zdarzenie **Rekord zaktualizowany** dla szans, ustaw **Zmienione pola** na Etap i dodaj filtr rekordów: Etap to Wygrana. Przykładowa instrukcja:
+**Tylko w Customermates Cloud:** [rutyna](/docs/app-routines) wyzwalana zdarzeniem może przejąć przekazanie po wygranej. W sekcji **Automatyzacje** kliknij **Nowa automatyzacja**, wybierz **Gdy coś się zmieni**, wskaż zdarzenie **Rekord zaktualizowany** dla szans, ustaw **Zmienione pola** na Etap i dodaj filtr rekordów: Etap to Wygrana. Przykładowa instrukcja:
 
 > Ta szansa właśnie przeszła do etapu Wygrana. Utwórz zadanie „Start współpracy: nazwa szansy” powiązane z szansą, jej organizacją i jej kontaktami, i przypisz je użytkownikom przypisanym do szansy. Potem przeczytaj najnowszą rozmowę z głównym kontaktem i dodaj do notatek szansy trzywierszowe podsumowanie ustaleń. Nie wysyłaj żadnych wiadomości.
 

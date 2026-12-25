@@ -108,6 +108,7 @@ export const WorkspaceActivationDtoSchema = z.object({
     firstModelChangeAt: z.date().nullable(),
     firstRecordCreatedAt: z.date().nullable(),
   }),
+  imports: z.object({ lastAt: z.date().nullable(), lastUnrecordedAt: z.date().nullable() }),
   agentLastCallAt: z.date().nullable(),
   active: z.boolean(),
   activeSince: z.date().nullable(),
@@ -119,6 +120,8 @@ export const WorkspaceBillingUsageDtoSchema = z.object({
   companyId: z.uuid(),
   workspaceLabel: z.string(),
   ownerEmail: z.string().nullable(),
+  ownerFirstName: z.string().nullable(),
+  ownerLanguage: z.string().nullable(),
   createdAt: z.date(),
   deletedAt: z.date().nullable(),
   seats: z.object({

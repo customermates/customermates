@@ -8,15 +8,17 @@ import { APP_LOCALES } from "@/i18n/locale-registry";
 const ROOT = join(__dirname, "..", "..", "..");
 const LOCALES = APP_LOCALES;
 
+const withPlainSpaces = (text: string) => text.replaceAll("\u00a0", " ");
+
 function page(locale: string): string {
-  return readFileSync(join(ROOT, "content", "docs", locale, "app-runners.mdx"), "utf8");
+  return withPlainSpaces(readFileSync(join(ROOT, "content", "docs", locale, "app-runners.mdx"), "utf8"));
 }
 
 function noRunnerText(locale: string): string {
   const messages = JSON.parse(readFileSync(join(ROOT, "i18n", "locales", `${locale}.json`), "utf8")) as {
     Automations: { agent: { reason: { noRunner: string } } };
   };
-  return messages.Automations.agent.reason.noRunner;
+  return withPlainSpaces(messages.Automations.agent.reason.noRunner);
 }
 
 describe("the runners docs page", () => {

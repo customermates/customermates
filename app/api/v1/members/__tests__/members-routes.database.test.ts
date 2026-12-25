@@ -176,7 +176,7 @@ describeDatabase("member and profile REST routes", () => {
     });
   });
 
-  it("refuses invitations and role or status changes from a member without Users & Roles Manage", async () => {
+  it("refuses invitations and role or status changes from a member without Members & Roles Manage", async () => {
     const invited = await call(inviteMembers, memberKey, "members/invite", { emails: ["blocked@example.invalid"] });
     expect(invited.status).toBe(403);
     expect(invited.body).toMatchObject({ error: { kind: "authorization" } });

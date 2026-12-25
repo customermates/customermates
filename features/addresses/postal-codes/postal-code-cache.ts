@@ -1,6 +1,8 @@
 import type { PostalCodeRow } from "./geonames-postal-codes";
 import type { PostalCodeCountryState } from "./postal-code.repo";
 
+import { MINUTE_MS } from "@/core/utils/date";
+
 type Expiring<T> = { value: T; expiresAt: number };
 
 export class PostalCodeCache {
@@ -9,8 +11,8 @@ export class PostalCodeCache {
   private readonly scheduled = new Map<string, number>();
 
   constructor(
-    private readonly stateTtlMs = 60_000,
-    private readonly placesTtlMs = 10 * 60_000,
+    private readonly stateTtlMs = MINUTE_MS,
+    private readonly placesTtlMs = 10 * MINUTE_MS,
     private readonly maxPlaces = 2_000,
     private readonly now: () => number = () => Date.now(),
   ) {}

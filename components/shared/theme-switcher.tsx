@@ -2,7 +2,7 @@
 
 import type { Theme } from "@/generated/prisma";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useTranslations } from "next-intl";
@@ -11,6 +11,7 @@ import { Icon } from "@/components/shared/icon";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/core/utils/cn";
 import { runUserAction } from "@/core/errors/report-application-error";
+import { useClientReady } from "@/core/utils/use-client-ready";
 
 type Props = {
   className?: string;
@@ -20,9 +21,7 @@ type Props = {
 export function ThemeSwitcher({ className, onThemeChange }: Props) {
   const t = useTranslations();
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  const clientReady = useClientReady();
 
   const handleThemeChange = useCallback(
     async (newTheme: Theme) => {
@@ -33,7 +32,7 @@ export function ThemeSwitcher({ className, onThemeChange }: Props) {
     [setTheme, onThemeChange],
   );
 
-  if (!mounted) {
+  if (!clientReady) {
     return (
       <div
         aria-hidden

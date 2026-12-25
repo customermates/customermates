@@ -16,7 +16,7 @@ import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { recordSearchHit } from "@/features/records/search-records.interactor";
 import { ReadThreadRecordsSchema, ThreadRecordsResultSchema } from "./thread-records.schema";
-import { canReadInbox } from "./thread-records.interactor";
+import { canReadInbox } from "./mutate-thread-records.interactor";
 
 @AllowInDemoMode
 @TenantInteractor()

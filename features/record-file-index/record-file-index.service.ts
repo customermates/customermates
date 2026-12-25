@@ -4,6 +4,7 @@ import type { RecordFileSemanticIndexer } from "./record-file-semantic-indexer";
 
 import * as ErrorReporter from "@/core/observability/server";
 import { readCappedStream } from "@/core/storage/read-capped-stream";
+import { MINUTE_MS } from "@/core/utils/date";
 
 import { recordFileChunks } from "./record-file-chunks";
 import { extractRecordFileText, RECORD_FILE_TEXT_MAX_BYTES } from "./record-file-text";
@@ -11,7 +12,7 @@ import { recordFileTextFormat } from "./record-file-text-format";
 
 export const RECORD_FILE_INDEX_BATCH_FILES = 4;
 export const RECORD_FILE_INDEX_MAX_ATTEMPTS = 3;
-const RECORD_FILE_INDEX_STEP_BUDGET_MS = 60_000;
+const RECORD_FILE_INDEX_STEP_BUDGET_MS = MINUTE_MS;
 
 export type RecordFileIndexOutcome = { extracted: number; embedded: number; remaining: boolean };
 

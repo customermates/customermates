@@ -14,7 +14,6 @@ hero:
 
 blogPost:
   author: Benjamin Wagner
-  backToBlog: Zurück zum Blog
   by: von Benjamin Wagner
   date: 2026-11-13
   updated: 2026-12-24
@@ -167,7 +166,7 @@ Alles, was ein Tool zurückgibt, wird Teil der Unterhaltung und geht damit an An
 | `query_crm_records`, `search_crm_records` | Die Felder der gefundenen Datensätze (die Abfrage kann sie mit `fields` begrenzen) und die Suchbegriffe, die Claude formuliert |
 | `read_crm_record` | Der ganze Datensatz: Feldwerte, Notizen und Verknüpfungen |
 | `export_crm_records` | Eine ganze Liste als JSON, bis zu 5.000 Datensätze, soweit die Rolle sie lesen darf |
-| `get_messaging_threads` (Cloud, ab Pro, Rolle mit Berechtigung Inbox-Nachrichten) | Der Text ganzer Gesprächsverläufe, die Claude öffnet |
+| `get_messaging_threads` (Cloud, ab Pro, Rolle mit Berechtigung „Nachrichten im Posteingang“) | Der Text ganzer Gesprächsverläufe, die Claude öffnet |
 | `search`, `fetch` | Treffer und Text aus der Wissensdatenbank, aus Dateien an lesbaren Datensätzen (extrahierter Text) und aus Datensätzen |
 | Nie | Listen und Datensätze, die Ihre Rolle nicht lesen darf, und Datensätze, die Claude nicht abruft. Auch Ihr Customermates-Passwort nicht: Die Anmeldung läuft per OAuth im Fenster von Customermates |
 
@@ -182,16 +181,16 @@ Die Schritte folgen der [Connector-Anleitung](/docs/connect-custom-connector), d
     Notieren Sie, was Claude tun soll, zum Beispiel Gesprächsnotizen dem richtigen Kontakt zuordnen, und welche Listen und Felder es dafür braucht. Das ist der Zweck aus Schritt 1 der Checkliste.
   </Step>
   <Step title="Rolle mit engem Zugriff anlegen">
-    Öffnen Sie **Einstellungen › Rollen** und klicken Sie auf **Neue Rolle**. Im Tab **Datensatztypen** vergeben Sie nur die Listen, die die Aufgabe braucht, mit **Lesen** **Alle** (oder **Zugewiesen**, dann nur Datensätze, die dem Nutzer zugewiesen sind) und ohne **Erstellen**, **Bearbeiten** und **Löschen**. Neue Rollen starten ohne Datensatzzugriff. Im Tab **Workspace** braucht die Rolle **Lesen** **Alle** in der Zeile **API & Webhooks**, sonst verweigert der MCP-Server die Verbindung; setzen Sie **Inbox-Nachrichten** und **Benutzer & Rollen** auf **Keine**. Berechtigungen auf Feldebene gibt es nicht: Die Rolle gilt für alle Felder einer Liste. Legen Sie Sensibles in eine eigene Liste, die die Rolle nicht lesen darf.
+    Öffnen Sie **Einstellungen › Rollen** und klicken Sie auf **Neue Rolle**. Im Tab **Listen** vergeben Sie nur die Listen, die die Aufgabe braucht, mit **Lesen** **Alle** (oder **Zugewiesen**, dann nur Datensätze, die dem Nutzer zugewiesen sind) und ohne **Erstellen**, **Bearbeiten** und **Löschen**. Neue Rollen starten ohne Datensatzzugriff. Im Tab **Workspace** braucht die Rolle **Lesen** **Alle** in der Zeile **API & Webhooks**, sonst verweigert der MCP-Server die Verbindung; setzen Sie **Nachrichten im Posteingang** und **Mitglieder & Rollen** auf **Keine**. Berechtigungen auf Feldebene gibt es nicht: Die Rolle gilt für alle Felder einer Liste. Legen Sie Sensibles in eine eigene Liste, die die Rolle nicht lesen darf.
   </Step>
   <Step title="Eigenen Nutzer für Claude anlegen">
     Laden Sie unter **Einstellungen › Mitglieder** einen Nutzer mit dieser Rolle ein; er belegt einen Platz. Eine Verbindung trägt die Rechte des Nutzers, der zugelassen hat, ohne Scope je Key: Mit Ihrem eigenen Nutzer sähe Claude alles, was Sie sehen. Setzen Sie ein Mitglied auf **Inaktiv**, sperrt das auch seine MCP-Verbindungen.
   </Step>
   <Step title="URL kopieren und Toolsets setzen">
-    Öffnen Sie **Einstellungen › API-Schlüssel & Konnektoren**, klicken Sie auf **Neuer API-Schlüssel** und wählen Sie unter **Schnellverbindungen** **Claude** und dann **Claude-Konto**. Kopieren Sie die URL und hängen Sie `?toolsets=records` an. Dann bietet der Server nur die Datensatz-Tools an (dazu Papierkorb und Vorgangsstatus): Messaging, Rollen- und Mitgliederverwaltung, Webhooks und Routinen fehlen. `search` und `fetch` bleiben immer an. Wenn Claude auch die Wissensdatenbank lesen soll, ergänzen Sie `wiki`: `?toolsets=records,wiki`. Die [MCP-Referenz](/docs/mcp#narrowing-with-toolsets) listet alle Toolsets.
+    Öffnen Sie **Einstellungen › Verbindungen**, klicken Sie auf **Neuer API-Schlüssel** und wählen Sie unter **Schnellverbindungen** **Claude** und dann **Claude-Konto**. Kopieren Sie die URL und hängen Sie `?toolsets=records` an. Dann bietet der Server nur die Datensatz-Tools an (dazu Papierkorb und Vorgangsstatus): Messaging, Rollen- und Mitgliederverwaltung, Webhooks und Routinen fehlen. `search` und `fetch` bleiben immer an. Wenn Claude auch die Wissensdatenbank lesen soll, ergänzen Sie `wiki`: `?toolsets=records,wiki`. Die [MCP-Referenz](/docs/mcp#narrowing-with-toolsets) listet alle Toolsets.
   </Step>
   <Step title="Connector in Claude hinzufügen">
-    Öffnen Sie in Claude **Customize › Connectors**, klicken Sie auf **+ Add**, wählen Sie **Add custom connector**, vergeben Sie einen Namen und fügen Sie die URL ein. Lassen Sie die Authentifizierung auf OAuth. Im Customermates-Fenster melden Sie sich mit dem Claude-Nutzer an (in einem privaten Browserfenster, wenn Sie sonst als sich selbst angemeldet sind), prüfen unter **Verbindungsziel** den Host und klicken auf **Zulassen**. In Team und Enterprise fügt ein Owner den Connector einmal hinzu, danach verbindet sich jedes Mitglied einzeln.
+    Öffnen Sie in Claude **Customize › Connectors**, klicken Sie auf **+ Add**, wählen Sie **Add custom connector**, vergeben Sie einen Namen und fügen Sie die URL ein. Lassen Sie die Authentifizierung auf OAuth. Im Customermates-Fenster melden Sie sich mit dem Claude-Nutzer an (in einem privaten Browserfenster, wenn Sie sonst als sich selbst angemeldet sind), prüfen unter **Verbindungsziel** den Host und klicken auf **Freigeben**. In Team und Enterprise fügt ein Owner den Connector einmal hinzu, danach verbindet sich jedes Mitglied einzeln.
   </Step>
   <Step title="Tool permissions setzen">
     Öffnen Sie in Claude **Customize › Connectors › Customermates** und stellen Sie die Tool permissions ein. Erlauben Sie lesende Tools einzeln mit Always allow, nicht die ganze Lese-Gruppe: `export_crm_records` trägt ebenfalls die Lese-Kennzeichnung, liefert aber eine ganze Liste. Lassen Sie ihn und jedes Tool, das schreibt oder sendet, auf Needs approval. Der Server erzwingt keine Rückfrage vor dem Löschen oder Senden, Claude tut es.
@@ -214,7 +213,7 @@ Um es mit Ihrem eigenen Claude-Konto auszuprobieren, [testen Sie [[commercial.tr
 | Was Claude liest, liegt bei Anthropic | Löschen Sie einen Datensatz im CRM, bleibt der Chat bei Anthropic bis zur dortigen Löschung; Customermates kann ihn nicht löschen | Chats nach der Aufbewahrung Ihres Tarifs löschen; in Enterprise eigene Frist setzen |
 | Keine Berechtigungen auf Feldebene | Lesen heißt: alle Felder einer Liste | Sensibles in eine eigene Liste legen |
 | Der Server erzwingt keine Rückfrage vor dem Löschen oder Senden | Ein erlaubter Aufruf läuft, und E-Mails gehen sofort hinaus | Rolle ohne Schreibrechte verwenden, Needs approval setzen, Entwürfe speichern lassen |
-| Das Aktivitätsprotokoll dokumentiert Änderungen | Lesezugriffe stehen nicht unter den dokumentierten Ereignissen | Aufrufe im Claude-Chat prüfen |
+| Das Audit-Log dokumentiert Änderungen | Lesezugriffe stehen nicht unter den dokumentierten Ereignissen | Aufrufe im Claude-Chat prüfen |
 | Selbst hosten ändert nur den Ort der Datenbank | Was Claude liest, geht trotzdem an Anthropic; der Server muss laut Anthropic für dessen IP-Bereiche aus dem Internet erreichbar sein | [Selbst-Hosting](/features/self-hosted) nur wählen, wenn das zu Ihrer Infrastruktur passt |
 | Mate ist ein anderer Weg | Der KI-Assistent in Customermates Cloud schickt Anfragen über Vercel AI Gateway an Claude-Modelle auf Google Cloud Vertex AI und an weitere Anbieter, nicht direkt an Anthropic; die Liste der Unterauftragsverarbeiter nennt Anbieter und Orte | Dort nachlesen, bevor Sie Mate mit Kundendaten nutzen |
 | Free-Tarif | REST und MCP teilen sich [[commercial.limit.free.apiRequestsPerMinute]] Anfragen pro Minute und [[commercial.limit.free.apiRequestsPerDay]] pro Tag je Workspace | Für den Alltag einen bezahlten Tarif wählen |

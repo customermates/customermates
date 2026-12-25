@@ -1,6 +1,7 @@
 import type { NotificationKind } from "@/generated/prisma";
 
 import { hmacSha256Hex, purposeSigningSecret, verifyHmacSha256Hex } from "@/core/utils/hmac";
+import { DAY_MS } from "@/core/utils/date";
 
 import { NOTIFICATION_KINDS } from "./notification.schema";
 
@@ -8,7 +9,6 @@ export const NOTIFICATION_UNSUBSCRIBE_PURPOSE = "notification-unsubscribe";
 export const NOTIFICATION_UNSUBSCRIBE_DAYS = 30;
 export const NO_PREFERENCE_VERSION = 0;
 
-const DAY_MS = 24 * 60 * 60 * 1000;
 const TOKEN_PATTERN = /^(\d{1,12})\.([0-9a-f-]{36})\.([0-9a-f-]{36})\.([A-Za-z]{1,32})\.(\d{1,16})\.([0-9a-f]{64})$/u;
 
 export type NotificationUnsubscribeClaims = {

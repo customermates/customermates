@@ -46,7 +46,13 @@ const protectedLoaders = protectedPages
   .filter((page) => !inPageLoadingPages.some((entry) => entry.page === page))
   .map((page) => join(protectedRoot, dirname(page), "loading.tsx"));
 
+const operatorListPage = "app/[locale]/(protected)/operator/components/operator-list-page.tsx";
+
+const pageStateOwner = (pageView: string) =>
+  read(pageView).includes("<OperatorListPage") ? operatorListPage : pageView;
+
 const collectionViews = [
+  operatorListPage,
   "app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/records-page-view.tsx",
   "app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/user/members-page-view.tsx",
   "app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/role/roles-page-view.tsx",
@@ -64,11 +70,11 @@ const pureSkeletons = [
   "app/[locale]/(protected)/w/[workspace]/dashboard/components/dashboard-page-skeleton.tsx",
   "app/[locale]/(protected)/w/[workspace]/dashboard/components/widget-skeletons.tsx",
   "app/[locale]/(protected)/w/[workspace]/inbox/components/inbox-page-skeleton.tsx",
-  "features/messaging/activities/activity-timeline-skeleton.tsx",
+  "components/activities/activity-timeline-skeleton.tsx",
 ] as const;
 
 const featureSkeletons = [
-  "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/profile-resource-page-skeleton.tsx",
+  "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/connected-accounts-page-skeleton.tsx",
   "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/profile-settings-page-skeleton.tsx",
   "app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/subscription-page-skeleton.tsx",
   "app/[locale]/(protected)/onboarding/wizard/components/onboarding-page-skeleton.tsx",
@@ -147,12 +153,12 @@ describe("page-state ownership", () => {
     }
   });
 
-  it("gives every protected page view its own exhaustive page-state switch", () => {
+  it("gives every protected page view an exhaustive page-state switch, the operator lists one together", () => {
     const pageViews = filesUnder(protectedRoot).filter((path) => path.endsWith("-page-view.tsx"));
     const missing = pageViews
       .filter((path) => !PAGE_VIEW_SWITCH_EXCEPTIONS.has(path))
       .filter((path) => {
-        const source = read(path);
+        const source = read(pageStateOwner(path));
         return !source.includes("switch (pageState") || !source.includes("const exhaustive: never = pageState");
       });
     const stale = [...PAGE_VIEW_SWITCH_EXCEPTIONS.keys()].filter(

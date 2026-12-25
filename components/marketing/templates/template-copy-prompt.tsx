@@ -4,9 +4,11 @@ import { Check, Clipboard } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Icon } from "@/components/shared/icon";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { copyToClipboard } from "@/core/utils/clipboard";
+import { cn } from "@/core/utils/cn";
 
 export type TemplateCopyPromptLabels = {
   copied: string;
@@ -32,14 +34,19 @@ export function TemplateCopyPrompt({ labels, prompt }: Props) {
   }
 
   return (
-    <div className="mk-card w-full overflow-hidden" data-template-prompt="">
+    <div className="mk-card w-full overflow-hidden print:overflow-visible" data-template-prompt="">
       <div className="p-4">
         <textarea
           readOnly
           aria-label={labels.promptLabel}
-          className="block h-[28rem] w-full resize-none rounded-lg border border-border bg-muted p-4 text-left font-mono text-xs leading-relaxed text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+          className={cn(
+            "block h-112 w-full resize-none rounded-lg border border-border bg-muted p-4 text-left font-mono text-xs leading-relaxed text-foreground print:hidden",
+            FOCUS_EDGE_CLASS,
+          )}
           value={prompt}
         />
+
+        <p className="hidden whitespace-pre-wrap font-mono text-xs leading-relaxed print:block">{prompt}</p>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3">

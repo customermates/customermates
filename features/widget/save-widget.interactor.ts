@@ -1,10 +1,10 @@
-import type { UpsertRecordActivityWidgetInteractor } from "./record-activity-widget.interactor";
+import type { UpsertRecordActivityWidgetInteractor } from "./upsert-record-activity-widget.interactor";
 import type { RecordActivityWidgetInput } from "./record-activity-widget.schema";
-import type { UpsertRecordCalendarWidgetInteractor } from "./record-calendar-widget.interactor";
+import type { UpsertRecordCalendarWidgetInteractor } from "./upsert-record-calendar-widget.interactor";
 import type { RecordCalendarWidgetInput } from "./record-calendar-widget.schema";
-import type { UpsertRecordMapWidgetInteractor } from "./record-map-widget.interactor";
+import type { UpsertRecordMapWidgetInteractor } from "./upsert-record-map-widget.interactor";
 import type { RecordMapWidgetInput } from "./record-map-widget.schema";
-import type { UpsertRecordWidgetInteractor } from "./record-widget.interactor";
+import type { UpsertRecordWidgetInteractor } from "./upsert-record-widget.interactor";
 import type { GenericRecordWidgetDto, RecordWidgetInput } from "./record-widget.schema";
 import type { Validated } from "@/core/validation/validation.utils";
 import type { FindOwnedWidgetKindRepo } from "./find-owned-widget-kind.repo";

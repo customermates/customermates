@@ -1,6 +1,10 @@
-import { createHash } from "node:crypto";
+import { sha256Hex } from "@/core/utils/hmac";
+
+export function idFromText(text: string): string {
+  const hash = sha256Hex(text);
+  return `${hash.slice(0, 8)}-${hash.slice(8, 12)}-8${hash.slice(13, 16)}-8${hash.slice(17, 20)}-${hash.slice(20, 32)}`;
+}
 
 export function deterministicId(companyId: string, key: string): string {
-  const hash = createHash("sha256").update(`customermates:records:v2:${companyId}:${key}`).digest("hex");
-  return `${hash.slice(0, 8)}-${hash.slice(8, 12)}-8${hash.slice(13, 16)}-8${hash.slice(17, 20)}-${hash.slice(20, 32)}`;
+  return idFromText(`customermates:records:v2:${companyId}:${key}`);
 }

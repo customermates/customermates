@@ -19,11 +19,11 @@ describe("marketing media contract", () => {
   });
 
   it("keeps shared theme images independent of content locale and of a server-read theme", () => {
-    const appImage = readFileSync(join(REPO_ROOT, "components", "shared", "app-image.tsx"), "utf8");
+    const themedImage = readFileSync(join(REPO_ROOT, "components", "shared", "themed-image.tsx"), "utf8");
 
-    expect(appImage).not.toContain("isLocalized");
-    expect(appImage).not.toContain("useLocale");
-    expect(appImage).toContain("/images/light/${src as string}");
-    expect(appImage).toContain("/images/dark/${src as string}");
+    expect(themedImage).not.toContain("isLocalized");
+    expect(themedImage).not.toContain("useLocale");
+    expect(themedImage).toContain("/images/light/${src as string}");
+    expect(themedImage).toContain("/images/dark/${src as string}");
   });
 });

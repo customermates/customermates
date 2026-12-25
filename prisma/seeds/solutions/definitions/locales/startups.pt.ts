@@ -804,7 +804,7 @@ export const pt: Strings = {
     codex:
       "O Codex cuida dos trabalhos com scripts: importar listas de leads de feiras, unificar duplicatas e exportar os números mensais de uso para os clientes.",
     followUp:
-      "Todo dia útil às 8h, a rotina “Rascunhos diários para oportunidades com prazo hoje” lê as oportunidades cuja data do próximo passo é hoje ou anterior e salva um rascunho curto de follow-up por oportunidade na conversa vinculada; onde não há conversa vinculada, ela cria uma tarefa. Os rascunhos aguardam na Caixa de entrada, o Max os lê, edita e envia ele mesmo, e a rotina nunca envia nada.",
+      "Todo dia útil às 8h, a automação “Rascunhos diários para oportunidades com prazo hoje” lê as oportunidades cuja data do próximo passo é hoje ou anterior e salva um rascunho curto de follow-up por oportunidade na conversa vinculada; onde não há conversa vinculada, ela cria uma tarefa. Os rascunhos aguardam na Caixa de entrada, o Max os lê, edita e envia ele mesmo, e a automação nunca envia nada.",
   },
   mateChatPlant: {
     title: "Criar a segunda fábrica da Brandão",

@@ -153,7 +153,7 @@ export class AutomationBuilderStore extends BaseModalStore<AutomationDraft> {
   private openGeneration = 0;
 
   constructor(rootStore: RootStore) {
-    super(rootStore, BLANK_DRAFT, Resource.routines);
+    super(rootStore, BLANK_DRAFT, Resource.routines, { register: false });
 
     makeObservable(this, {
       context: observable.ref,
@@ -446,6 +446,7 @@ export class AutomationBuilderStore extends BaseModalStore<AutomationDraft> {
 
   setName = (name: string) => {
     this.form.name = name;
+    if (name.trim()) this.invalid = this.invalid.filter((issue) => issue !== "name");
   };
 
   setEnabled = (enabled: boolean) => {

@@ -87,7 +87,7 @@ export const ItemTime = observer(function ItemTime({ at }: { at?: Date }) {
   if (!at) return null;
 
   return (
-    <time suppressHydrationWarning className="text-[11px] whitespace-nowrap text-muted-foreground">
+    <time suppressHydrationWarning className="text-micro whitespace-nowrap text-muted-foreground">
       {intlStore.formatTime(at)}
     </time>
   );

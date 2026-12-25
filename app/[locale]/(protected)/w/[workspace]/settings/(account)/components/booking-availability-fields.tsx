@@ -6,8 +6,8 @@ import { XIcon } from "lucide-react";
 
 import { AppChip } from "@/components/chip/app-chip";
 import { FormIsoDatePicker } from "@/components/forms/form-iso-date-picker";
-import { parseLocalDay } from "@/components/forms/iso-date-values";
 import { Checkbox } from "@/components/ui/checkbox";
+import { parseLocalDay } from "@/components/ui/iso-date-values";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 

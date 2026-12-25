@@ -27,7 +27,7 @@ vi.mock("next-intl/server", () => ({
 }));
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { interactorFailureCodes } from "@/core/validation/validation.utils";
+import { interactorFailureCodes, unwrapValidated } from "@/core/validation/validation.utils";
 import { PrismaBillingUsageRepo } from "@/features/billing-usage/prisma-billing-usage.repository";
 
 const databaseUrl = getLocalDatabaseTestUrl();
@@ -353,7 +353,7 @@ describeDatabase("leaving a workspace in which the membership is inactive", { ti
 
     const { getLeaveInactiveWorkspaceInteractor, getListWorkspaceLeavesInteractor } = await import("@/core/di");
     asSession();
-    const { data: leaves } = await getListWorkspaceLeavesInteractor().invoke();
+    const leaves = await unwrapValidated(getListWorkspaceLeavesInteractor().invoke());
     expect(leaves).toEqual(
       expect.arrayContaining([
         { companyId: fixture.companies.own, refusal: "lastAdmin" },

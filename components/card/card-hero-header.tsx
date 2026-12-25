@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { Loader2 } from "lucide-react";
 
-import { AppImage } from "@/components/shared/app-image";
+import { ThemedImage } from "@/components/shared/themed-image";
 
 import { AppCardHeader } from "./app-card-header";
 
@@ -19,7 +19,7 @@ export function CardHeroHeader({ alt = "", subtitle, title, isLoading }: Props) 
       {isLoading ? (
         <Loader2 className="size-8 animate-spin" />
       ) : (
-        <AppImage
+        <ThemedImage
           alt={alt}
           className="inline-block rounded-lg object-contain select-none"
           height={48}

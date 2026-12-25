@@ -14,7 +14,6 @@ hero:
 
 blogPost:
   author: Benjamin Wagner
-  backToBlog: Volver al blog
   by: por Benjamin Wagner
   date: 2025-12-10
   updated: 2026-12-24
@@ -100,7 +99,7 @@ Funciona en todos los planes de Customermates y en una instalación autoalojada.
 
 <Steps>
 <Step title="Crea una clave de API">
-En Customermates, abre **Ajustes › Claves de API y conectores**, haz clic en **Nueva clave de API** y elige **Clave de API estándar**. La clave actúa con tus permisos. En n8n, guárdala como credencial Header Auth con el nombre de cabecera `x-api-key`. Consulta [claves de API](/docs/api-keys).
+En Customermates, abre **Ajustes › Conexiones**, haz clic en **Nueva clave de API** y elige **Clave de API estándar**. La clave actúa con tus permisos. En n8n, guárdala como credencial Header Auth con el nombre de cabecera `x-api-key`. Consulta [claves de API](/docs/api-keys).
 </Step>
 <Step title="Prepara los campos de la oportunidad">
 Abre Oportunidades en **Modelo de datos** y añade una opción «Llamada reservada» y otra «Cancelada» al campo **Etapa**, que es un campo de **Selección única**. Añade un campo **Fecha y hora** «Reunión», un campo de **Selección única** «Origen del lead» con una opción por tipo de evento y un campo **Texto** «Reserva de Calendly». `POST /api/v1/model/discover` encuentra los ID de tipo de Contactos y Oportunidades, y `POST /api/v1/model/read` devuelve la revisión del esquema y los ID de campos, opciones y relaciones que espera la API. Estos ID siguen siendo válidos aunque alguien cambie el nombre de una lista o de un campo.
@@ -123,9 +122,9 @@ Customermates no bloquea un segundo contacto con la misma dirección, porque un 
 
 ### Vía 2: el calendario, en Pro o superior en Customermates Cloud
 
-Si Calendly está configurado para enviar **Calendar Invitations**, el calendario de Google o Outlook del anfitrión crea el evento y añade al invitado como asistente. Conecta esa misma cuenta en Customermates en **Ajustes › Canales y calendarios** con **Conectar un canal**, y la reunión llega sin ninguna herramienta de flujos. Los eventos del calendario aparecen en una [cronología de actividad](/docs/app-dashboard) y en el registro de un contacto cuyo correo coincide con un asistente. Customermates solo lee el calendario. Nunca reserva ni modifica reuniones.
+Si Calendly está configurado para enviar **Calendar Invitations**, el calendario de Google o Outlook del anfitrión crea el evento y añade al invitado como asistente. Conecta esa misma cuenta en Customermates en **Ajustes › Conexiones** con **Conectar cuenta**, y la reunión llega sin ninguna herramienta de flujos. Los eventos del calendario aparecen en una [cronología de actividad](/docs/app-dashboard) y en el registro de un contacto cuyo correo coincide con un asistente. Customermates solo lee el calendario. Nunca reserva ni modifica reuniones.
 
-Para convertir las reservas en registros, una rutina puede revisar el calendario. Las rutinas se ejecutan solo en Customermates Cloud y usan créditos de IA alojados de la asignación mensual del propietario. Elige **Según un horario**, define **Se repite** en **Cada hora** y dale instrucciones como estas:
+Para convertir las reservas en registros, una rutina puede revisar el calendario. Las rutinas se ejecutan solo en Customermates Cloud y usan créditos de IA alojados de la asignación mensual del propietario. Elige **Según una programación**, define **Se repite** en **Cada hora** y dale instrucciones como estas:
 
 > Mira los eventos de mi calendario que empiecen en los próximos 14 días. Para cada evento con un asistente cuyo correo no termine en @tuempresa.com, busca el contacto por ese correo o crea uno con el nombre y el correo del asistente. Si ese contacto no tiene ninguna oportunidad en la etapa «Llamada reservada», crea una oportunidad llamada «[nombre del asistente], llamada de presentación», define «Reunión» con el inicio del evento y asígnamela. Copia la descripción del evento en las notas de la oportunidad. No envíes ningún correo ni mensaje. Enumera lo que hayas creado.
 

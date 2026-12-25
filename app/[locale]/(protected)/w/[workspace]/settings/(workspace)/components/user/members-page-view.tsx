@@ -26,9 +26,10 @@ import { runUserAction } from "@/core/errors/report-application-error";
 
 import { MembersPageSkeleton } from "./members-page-skeleton";
 import { SeatSwapDialog } from "./seat-swap-dialog";
-import { memberName, useMemberRemovalConfirmation } from "./user-modal";
+import { useMemberRemovalConfirmation } from "./user-modal";
 import { useMemberColumns } from "./use-member-columns";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
+import { memberNameOrEmail } from "@/core/utils/member-name";
 
 type Props = {
   initialRoles: GetResult<RoleDto>;
@@ -129,7 +130,7 @@ const MembersPageViewContent = observer(function MembersPageView({ initialRoles,
               }
               deleteIcon={UserMinus}
               deleteLabel={t("MemberRemoval.action")}
-              name={memberName(user)}
+              name={memberNameOrEmail(user)}
               onDelete={
                 userModalStore.offersRemovalFor(user)
                   ? async () => {
@@ -137,7 +138,7 @@ const MembersPageViewContent = observer(function MembersPageView({ initialRoles,
                       if (userModalStore.loadedUserId === user.id && userModalStore.showsRemoval) {
                         confirmRemoval(
                           {
-                            name: memberName(user),
+                            name: memberNameOrEmail(user),
                             pending: userModalStore.loadedStatus === Status.pendingAuthorization,
                           },
                           user.id,
@@ -149,7 +150,7 @@ const MembersPageViewContent = observer(function MembersPageView({ initialRoles,
               onOpen={() => runUserAction(() => userModalStore.loadById(user.id))}
             />
           )}
-          rowLabel={memberName}
+          rowLabel={memberNameOrEmail}
           store={usersStore}
           view={view}
           onRowClick={(user) => runUserAction(() => userModalStore.loadById(user.id))}

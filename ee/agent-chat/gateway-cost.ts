@@ -1,4 +1,4 @@
-import { jsonObject } from "./agent-json";
+import { jsonObject } from "@/core/utils/json-object";
 
 const MICROCENT_DECIMALS = 8;
 

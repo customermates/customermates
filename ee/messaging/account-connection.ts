@@ -2,6 +2,7 @@ import type { UnipileAccount } from "./unipile.schema";
 import { parseAccountConnectionDetails, type AccountConnectionDetails } from "./account-connection.schema";
 
 import { ConnectedAccountStatus } from "@/generated/prisma";
+import { jsonObject } from "@/core/utils/json-object";
 
 import { deriveAccountFeatures, mapUnipileStatus } from "./unipile.mappers";
 
@@ -26,9 +27,9 @@ function providerReason(value: unknown): string | null {
         .slice(0, 1000) || null
     );
   }
-  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const reason = jsonObject(value);
+  if (!reason) return null;
 
-  const reason = value as Record<string, unknown>;
   return (
     [reason.type, reason.code, reason.description, reason.message]
       .map((part) => (typeof part === "string" ? providerReason(part) : null))

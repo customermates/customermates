@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { Footer } from "@/app/components/footer/footer";
 import { LandingArticle } from "@/components/marketing/landing-article";
-import { PageHero } from "@/components/marketing/page-hero";
+import { MarketingHero } from "@/components/marketing/marketing-hero";
 import { JsonLd } from "@/components/seo/json-ld";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { getMDXComponents } from "@/core/fumadocs/mdx-components";
@@ -29,7 +29,7 @@ export default async function AboutPage({ params }: StaticLocaleProps) {
     <div className="flex flex-col items-center justify-center">
       <JsonLd schema={founderProfileSchema(locale)} />
 
-      <PageHero
+      <MarketingHero
         description={page.data.description}
         showOpenSourceBadge={false}
         title={page.data.heading ?? page.data.title}

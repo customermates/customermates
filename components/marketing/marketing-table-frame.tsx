@@ -1,9 +1,10 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, FocusEvent, ReactNode } from "react";
 
 import { useEffect, useRef, useState } from "react";
 
+import { FOCUS_FRAME_CLASS, FOCUS_IN_FRAME_CLASS } from "@/components/ui/focus-line";
 import { cn } from "@/core/utils/cn";
 
 type Props = {
@@ -37,12 +38,29 @@ export function MarketingTableFrame({ className, children }: Props) {
     };
   }, []);
 
+  function revealFocused({ currentTarget, target }: FocusEvent<HTMLDivElement>) {
+    if (target === currentTarget || !target.matches(":focus-visible")) return;
+
+    target.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+
   return (
-    <div className={cn("relative overflow-clip rounded-xl border border-border bg-card", className)}>
+    <div
+      className={cn(
+        "relative overflow-clip rounded-xl border border-border bg-card print:w-fit print:min-w-full",
+        FOCUS_FRAME_CLASS,
+        className,
+      )}
+    >
       <div
         ref={scrollRef}
-        className={cn("relative", overflowing ? "overflow-x-auto" : "overflow-x-clip")}
+        className={cn(
+          "relative [&_:focus-visible]:scroll-mx-10 [&_tbody_:focus-visible]:scroll-mt-[calc(max(var(--table-sticky-top,0px),0px)+5rem)]",
+          FOCUS_IN_FRAME_CLASS,
+          overflowing ? "overflow-x-auto" : "overflow-x-clip",
+        )}
         style={overflowing ? ({ "--table-sticky-top": "0px" } as CSSProperties) : undefined}
+        onFocus={revealFocused}
       >
         {children}
       </div>
@@ -51,7 +69,7 @@ export function MarketingTableFrame({ className, children }: Props) {
         <div
           aria-hidden
           data-table-scroll-hint
-          className="pointer-events-none absolute inset-y-0 right-0 z-20 w-10 bg-gradient-to-l from-card to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 z-20 w-10 bg-gradient-to-l from-card to-transparent print:hidden"
         />
       ) : null}
     </div>

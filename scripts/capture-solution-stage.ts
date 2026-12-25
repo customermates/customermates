@@ -4,7 +4,16 @@ import { dirname, join } from "node:path";
 
 import { chromium, type Browser } from "@playwright/test";
 
-import { newCaptureContext, openReadyPage, sha256, withRetries, workspaceTimeZone } from "./lib/capture-page";
+import {
+  type CaptureViewport,
+  newCaptureContext,
+  openReadyPage,
+  sha256,
+  takeStill,
+  withRetries,
+  workspaceTimeZone,
+} from "./lib/capture-page";
+import { captureRevision } from "./lib/capture-revision";
 import { parseCaptureSolutionStageArgs, type CaptureSolutionStageOptions } from "./lib/capture-solution-stage-options";
 import { solutionTargetPath, solutionNavRouteForPlanItem } from "./lib/solution-nav-routes";
 
@@ -16,20 +25,16 @@ import {
   checkSolutionCaptureManifest,
 } from "@/core/solutions/solution-captures";
 import { SOLUTION_CATALOG, SOLUTION_DATA_LOCALES, solutionDataLocales } from "@/core/solutions/solution-catalog";
+import { mapInParallel } from "@/core/utils/map-in-parallel";
 import { ASSET_LOCALES } from "@/i18n/locale-registry";
 import {
-  SOLUTION_STAGE_CAPTURE_VIEWPORT,
-  SOLUTION_STAGE_IMAGE_SIZE,
-  SOLUTION_STAGE_PHONE_IMAGE_SIZE,
-  SOLUTION_STAGE_PHONE_VIEWPORT,
+  SOLUTION_STAGE_SIZES,
   type SolutionStageCaptureEntry,
   type SolutionStageCaptures,
   type SolutionStagePhoneCaptures,
   type SolutionStagePlanItem,
   type SolutionStageRoutes,
   checkSolutionStageCaptures,
-  checkSolutionStagePhoneCaptures,
-  solutionStagePhonePlan,
   solutionStagePlan,
 } from "@/core/solutions/solution-stage";
 
@@ -73,10 +78,6 @@ function sortKeys(value: unknown): unknown {
 
 function writeJson(path: string, value: unknown): void {
   writeFileSync(path, `${JSON.stringify(sortKeys(value), null, 2)}\n`);
-}
-
-function git(args: string[]): string {
-  return execFileSync("git", args, { cwd: ROOT, encoding: "utf8" }).trim();
 }
 
 function readStage(): SolutionStageCaptures {
@@ -135,7 +136,7 @@ function selectedPlan(
   only: readonly string[],
   locales: readonly string[] = [],
 ): SolutionStagePlanItem[] {
-  return narrowPlan(solutionStagePlan(routes), only, locales);
+  return narrowPlan(solutionStagePlan("desktop", routes), only, locales);
 }
 
 function mainCaptureFiles(only: readonly string[], locales: readonly string[]): string[] {
@@ -167,21 +168,21 @@ type CaptureVariant = {
   image: { height: number; width: number };
   minQuality: number;
   quality: number;
-  viewport: typeof SOLUTION_STAGE_CAPTURE_VIEWPORT | typeof SOLUTION_STAGE_PHONE_VIEWPORT;
+  viewport: CaptureViewport;
 };
 
 const DESKTOP_VARIANT: CaptureVariant = {
-  image: SOLUTION_STAGE_IMAGE_SIZE,
+  image: SOLUTION_STAGE_SIZES.desktop.image,
   minQuality: MIN_WEBP_QUALITY,
   quality: WEBP_QUALITY,
-  viewport: SOLUTION_STAGE_CAPTURE_VIEWPORT,
+  viewport: SOLUTION_STAGE_SIZES.desktop.viewport,
 };
 
 const PHONE_VARIANT: CaptureVariant = {
-  image: SOLUTION_STAGE_PHONE_IMAGE_SIZE,
+  image: SOLUTION_STAGE_SIZES.phone.image,
   minQuality: PHONE_MIN_WEBP_QUALITY,
   quality: PHONE_WEBP_QUALITY,
-  viewport: SOLUTION_STAGE_PHONE_VIEWPORT,
+  viewport: SOLUTION_STAGE_SIZES.phone.viewport,
 };
 
 function readPhone(): SolutionStagePhoneCaptures {
@@ -216,7 +217,7 @@ async function captureItem(
   );
   try {
     const page = await openReadyPage(context, baseUrl, item.key, item.route);
-    const png = await page.screenshot({ animations: "disabled", caret: "hide", type: "png" });
+    const png = await takeStill(page);
     const { data, quality } = await encode(png, cap, variant);
     mkdirSync(dirname(publicFile(item.src)), { recursive: true });
     writeFileSync(publicFile(item.src), new Uint8Array(data));
@@ -238,7 +239,7 @@ async function captureItem(
 function refreshRoutes(): SolutionStageCaptures {
   const stage = readStage();
   const routes = resolveRoutes();
-  const plan = new Map(solutionStagePlan(routes).map((item) => [item.key, item]));
+  const plan = new Map(solutionStagePlan("desktop", routes).map((item) => [item.key, item]));
   const entries = stage.entries.filter((entry) => plan.get(entry.key)?.route === entry.route);
   const dropped = stage.entries.length - entries.length;
   if (dropped > 0) console.warn(`dropped ${dropped} stage captures whose route changed; recapture them`);
@@ -248,18 +249,19 @@ function refreshRoutes(): SolutionStageCaptures {
 }
 
 function stageBytes(): number {
-  return checkSolutionStageCaptures(readStage(), { baseBytes: 0, readFile: readFacts, requireAll: false }).totalBytes;
+  const stage = readStage();
+  const options = { baseBytes: 0, readFile: readFacts, requireAll: false };
+  return checkSolutionStageCaptures("desktop", stage, stage.routes, options).totalBytes;
 }
 
-async function capturePhone(options: CaptureSolutionStageOptions, dirty: string): Promise<void> {
+async function capturePhone(options: CaptureSolutionStageOptions, revision: string): Promise<void> {
   const { routes } = readStage();
-  const fullPlan = solutionStagePhonePlan(routes);
+  const fullPlan = solutionStagePlan("phone", routes);
   const plan = narrowPlan(fullPlan, options.only, options.locales);
   const cap = Math.floor((SOLUTION_CAPTURE_BUDGET_BYTES - mainCaptureBytes() - stageBytes()) / fullPlan.length);
   const phone = readPhone();
   const entries = new Map(phone.entries.map((entry) => [entry.key, entry]));
   const order = fullPlan.map((item) => item.key);
-  const revision = `${git(["rev-parse", "--short=9", "HEAD"])}${dirty ? "-dirty" : ""}`;
   const persist = () =>
     writeJson(PHONE_PATH, {
       capturedOn: new Date().toISOString().slice(0, 10),
@@ -271,11 +273,11 @@ async function capturePhone(options: CaptureSolutionStageOptions, dirty: string)
   console.log(`per-image cap ${cap} bytes for ${fullPlan.length} phone stage captures`);
   const browser = await chromium.launch();
   try {
-    for (const item of plan) {
+    await mapInParallel(plan, options.workers, async (item) => {
       const entry = await withRetries(item.key, () => captureItem(browser, options.baseUrl, item, cap, PHONE_VARIANT));
       entries.set(item.key, entry);
       persist();
-    }
+    });
   } finally {
     await browser.close();
   }
@@ -283,14 +285,12 @@ async function capturePhone(options: CaptureSolutionStageOptions, dirty: string)
 }
 
 async function capture(options: CaptureSolutionStageOptions): Promise<void> {
-  const dirty = git(["status", "--porcelain", "--untracked-files=no"]);
-  if (dirty && !options.allowDirty)
-    throw new Error("Commit or stash tracked changes before capturing (or pass --allow-dirty)");
-
-  if (options.phone) return capturePhone(options, dirty);
+  const revision = captureRevision(options);
+  if (options.phone) return capturePhone(options, revision);
 
   if (options.withMain) {
-    const args = ["tsx", "scripts/capture-solutions.ts", "--base-url", options.baseUrl, "--allow-dirty"];
+    const args = ["tsx", "scripts/capture-solutions.ts", "--base-url", options.baseUrl, "--revision", revision];
+    args.push("--workers", String(options.workers));
     if (options.only.length > 0) args.push("--only", options.only.join(","));
     if (options.locales.length > 0) args.push("--locales", options.locales.join(","));
     execFileSync("npx", args, { cwd: ROOT, stdio: "inherit" });
@@ -298,13 +298,12 @@ async function capture(options: CaptureSolutionStageOptions): Promise<void> {
 
   const stage = refreshRoutes();
   const plan = selectedPlan(stage.routes, options.only, options.locales);
-  const fullPlan = solutionStagePlan(stage.routes);
+  const fullPlan = solutionStagePlan("desktop", stage.routes);
   const cap = Math.floor(
     (SOLUTION_CAPTURE_BUDGET_BYTES - mainCaptureBytes() - PHONE_STAGE_RESERVE_BYTES) / fullPlan.length,
   );
   const entries = new Map(stage.entries.map((entry) => [entry.key, entry]));
   const order = fullPlan.map((item) => item.key);
-  const revision = `${git(["rev-parse", "--short=9", "HEAD"])}${dirty ? "-dirty" : ""}`;
   const written: string[] = [];
 
   const persist = () =>
@@ -319,12 +318,12 @@ async function capture(options: CaptureSolutionStageOptions): Promise<void> {
   console.log(`per-image cap ${cap} bytes for ${fullPlan.length} stage captures`);
   const browser = await chromium.launch();
   try {
-    for (const item of plan) {
+    await mapInParallel(plan, options.workers, async (item) => {
       const entry = await withRetries(item.key, () => captureItem(browser, options.baseUrl, item, cap));
       entries.set(item.key, entry);
       written.push(`public${item.src}`);
       persist();
-    }
+    });
   } finally {
     await browser.close();
   }
@@ -337,7 +336,8 @@ async function capture(options: CaptureSolutionStageOptions): Promise<void> {
 function check(options: CaptureSolutionStageOptions): void {
   if (options.phone) return checkPhone(options);
   const baseBytes = mainCaptureBytes();
-  const result = checkSolutionStageCaptures(readStage(), {
+  const stage = readStage();
+  const result = checkSolutionStageCaptures("desktop", stage, stage.routes, {
     baseBytes,
     readFile: readFacts,
     requireAll: options.requireAll,
@@ -351,7 +351,7 @@ function check(options: CaptureSolutionStageOptions): void {
 
 function checkPhone(options: CaptureSolutionStageOptions): void {
   const baseBytes = mainCaptureBytes() + stageBytes();
-  const result = checkSolutionStagePhoneCaptures(readPhone(), readStage().routes, {
+  const result = checkSolutionStageCaptures("phone", readPhone(), readStage().routes, {
     baseBytes,
     readFile: readFacts,
     requireAll: options.requireAll,

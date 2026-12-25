@@ -65,7 +65,7 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/generated ./generated
 COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/core/fumadocs ./core/fumadocs
-COPY --from=builder /app/core/templates/bundles ./core/templates/bundles
+COPY --from=builder /app/features/templates/bundles ./features/templates/bundles
 COPY --from=builder /app/scripts/self-hosted-scheduler.mjs ./scripts/self-hosted-scheduler.mjs
 RUN chown node:node /app
 USER node

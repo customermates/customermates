@@ -50,7 +50,7 @@ export const ConnectUpsellModal = observer(() => {
           </Button>
 
           {canChangePlan ? (
-            <Button asChild variant="ink">
+            <Button asChild>
               <AppLink appearance="unstyled" href={billingHref(form.plan)} onClick={close}>
                 {t("Upsell.upgradeTo", { plan: planName })}
               </AppLink>

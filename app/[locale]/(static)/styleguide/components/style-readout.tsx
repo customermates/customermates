@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 
+import { useClientReady } from "@/core/utils/use-client-ready";
 import { BREAKPOINT_QUERY } from "@/hooks/use-media-query";
 
 type TokenRow = {
@@ -36,10 +37,8 @@ function useViewportWidth() {
 export function TokenTable({ rows }: { rows: TokenRow[] }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [values, setValues] = useState<Record<string, string>>({});
-  const [mounted, setMounted] = useState(false);
+  const clientReady = useClientReady();
   const { resolvedTheme } = useTheme();
-
-  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -51,11 +50,11 @@ export function TokenTable({ rows }: { rows: TokenRow[] }) {
   }, [rows, resolvedTheme]);
 
   return (
-    <div ref={hostRef} className="overflow-hidden rounded-card border border-border bg-card">
-      <div className="text-eyebrow flex items-center justify-between border-b border-border px-5 py-3">
+    <div ref={hostRef} className="mk-card overflow-hidden">
+      <div className="mk-eyebrow flex items-center justify-between border-b border-border px-5 py-3">
         <span>Resolved in the browser</span>
 
-        <span>{mounted ? (resolvedTheme ?? "—") : "—"}</span>
+        <span>{clientReady ? (resolvedTheme ?? "—") : "—"}</span>
       </div>
 
       <ul className="divide-y divide-border">
@@ -68,7 +67,7 @@ export function TokenTable({ rows }: { rows: TokenRow[] }) {
 
             <code className="w-40 shrink-0 font-mono text-sm">{row.name}</code>
 
-            <code className="text-meta w-32 shrink-0 font-mono">{values[row.name] || "…"}</code>
+            <code className="mk-caption w-32 shrink-0 font-mono">{values[row.name] || "…"}</code>
 
             <span className="min-w-40 flex-1 text-sm text-muted-foreground">{row.role}</span>
           </li>
@@ -106,9 +105,9 @@ export function TypeTable({ rows }: { rows: TypeRow[] }) {
           <div className="mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
             <code className="font-mono text-sm">.{row.className}</code>
 
-            <code className="text-meta font-mono">{values[row.className] || "…"}</code>
+            <code className="mk-caption font-mono">{values[row.className] || "…"}</code>
 
-            <span className="text-meta">size / weight / tracking / leading</span>
+            <span className="mk-caption">size / weight / tracking / leading</span>
           </div>
 
           <div className={row.className} data-type-role={row.className}>
@@ -165,7 +164,7 @@ export function GridReadout() {
 
   return (
     <div>
-      <div ref={hostRef} className="marketing-grid h-24">
+      <div ref={hostRef} className="grid h-24 grid-cols-12 gap-x-2 sm:gap-x-4 lg:gap-x-6">
         {Array.from({ length: 12 }, (_, index) => (
           <div key={index} className="rounded-md bg-muted" />
         ))}
@@ -179,9 +178,9 @@ export function GridReadout() {
           { label: "column width", value: readout.column },
         ].map((entry) => (
           <div key={entry.label}>
-            <dt className="text-eyebrow">{entry.label}</dt>
+            <dt className="mk-eyebrow">{entry.label}</dt>
 
-            <dd className="mt-1.5 font-mono text-sm">{entry.value}</dd>
+            <dd className="mt-1 font-mono text-sm">{entry.value}</dd>
           </div>
         ))}
       </dl>

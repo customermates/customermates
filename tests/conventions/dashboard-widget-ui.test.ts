@@ -39,8 +39,8 @@ describe("generic dashboard widget UI", () => {
     }
   });
   it("keeps linked-record chips in the activity detail header", () => {
-    const chips = read("features/messaging/activities/activity-record-chips.tsx");
-    const row = read("features/messaging/activities/activities-row.tsx");
+    const chips = read("components/activities/activity-record-chips.tsx");
+    const row = read("components/activities/activities-row.tsx");
     expect(chips).toContain("<AppChipStack");
     expect(chips).toContain("chipHref={(item) => item.href}");
     expect(chips).toContain("/records/${ref.ref.typeId}/${ref.ref.recordId}");
@@ -50,7 +50,7 @@ describe("generic dashboard widget UI", () => {
       "<ActivityRecordChips context={records} />",
     );
     expect(row.slice(row.indexOf("export function TimelineRow"))).not.toContain("ActivityRecordChips");
-    expect(read("features/messaging/activities/audit-detail.tsx")).toContain('size="xl"');
+    expect(read("components/activities/audit-detail.tsx")).toContain('size="xl"');
   });
   it("uses host-owned shared palettes for chart, activity and trigger filters", () => {
     const chart = component("record-widget-editor.tsx");
@@ -95,7 +95,7 @@ describe("generic dashboard widget UI", () => {
   });
   it("keeps activity loading and empty states on the shared skeleton", () => {
     const card = component("record-activity-widget-card.tsx");
-    const panel = read("features/messaging/activities/record-activities-panel.tsx");
+    const panel = read("components/activities/record-activities-panel.tsx");
     expect(card).toContain("<ActivityTimelineSkeleton />");
     expect(card).toContain("<ActivityTimelineSkeleton animated={false}");
     // The card header already names the widget, so the empty state's heading says why there is nothing to show.

@@ -8,9 +8,21 @@ import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, isTestPath, repoFiles, walkFiles } fro
 import { errorClasses, introducedErrorClasses, type SourceFile } from "./error-subclass-introduction";
 import { listBaseFiles, readBaseSource } from "./review-base";
 import { problemsOf } from "./rules/finding";
-import { interactorDecoratorFindings, thrownFailureFindings } from "./rules/interactor-contract";
+import {
+  interactorDecoratorFindings,
+  interactorEntryFindings,
+  thrownFailureFindings,
+} from "./rules/interactor-contract";
 
 const SOURCE_ROOTS = ["core", "features", "ee"];
+const ENTRY_ROOTS = ["features", "ee"];
+const ENTRY_DECORATORS = ["TenantInteractor", "SystemInteractor", "OperatorInteractor", "OperatorReadInteractor"];
+const UNDECORATED_ALLOWLIST = new Map([
+  [
+    "ee/operator/get/get-operator-console-visibility.interactor.ts",
+    "tells every member whether the operator console is theirs to see, so there is nobody to refuse",
+  ],
+]);
 const ACCESS_ERROR_CONSTRUCTORS = new Set([
   "AuthError",
   "ForbiddenError",
@@ -60,7 +72,8 @@ function parse(path: string) {
   );
 }
 
-const interactorFiles = () => repoFiles(SOURCE_ROOTS, /\.interactor\.ts$/).filter((file) => !isTestPath(file));
+const interactorFiles = (roots = SOURCE_ROOTS) =>
+  repoFiles(roots, /\.interactor\.ts$/).filter((file) => !isTestPath(file));
 
 function accessErrorSourceFiles() {
   return ACCESS_ERROR_ROOTS.flatMap((root) =>
@@ -98,6 +111,14 @@ describe("interactor error contract", () => {
     expect(violations).toEqual([]);
     expect([...CLIENT_ACCESS_ERROR_ALLOWLIST.keys()].filter((file) => !constructingFiles.has(file))).toEqual([]);
   }, REPO_SCAN_TIMEOUT_MS);
+
+  it("says on every interactor who may call it, with exactly one decorator and one method", () => {
+    const findings = interactorFiles(ENTRY_ROOTS).flatMap((file) => interactorEntryFindings(file, ENTRY_DECORATORS));
+    const undecorated = new Set(findings.map(({ place }) => place));
+
+    expect(problemsOf(findings.filter(({ place }) => !UNDECORATED_ALLOWLIST.has(place)))).toEqual([]);
+    expect([...UNDECORATED_ALLOWLIST.keys()].filter((file) => !undecorated.has(file))).toEqual([]);
+  });
 
   it("requires tenant interactors to return expected failures instead of throwing them", () => {
     const files = interactorFiles();

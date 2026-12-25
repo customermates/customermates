@@ -9,10 +9,10 @@ import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator"
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
+import { decodeDateIdCursor, encodeDateIdCursor } from "@/core/utils/date-id-cursor";
 import { fail, failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
-import { decodeAutomationRunCursor, encodeAutomationRunCursor } from "./automation-run-cursor";
 import { toAutomationRuleRunDto } from "./automation-rule-dto";
 import { canSeeRule } from "./automation-rule-visibility";
 import {
@@ -39,7 +39,7 @@ export class GetAutomationRuleRunsInteractor extends AuthenticatedInteractor<
   async invoke(data: GetAutomationRuleRunsData): Validated<AutomationRuleRunPage> {
     const rule = await this.repo.findRule(data.id);
     if (!rule || !canSeeRule(this.user, rule)) return failNotFound(CustomErrorCode.automationRuleNotFound, ["id"]);
-    const decoded = decodeAutomationRunCursor(data.cursor);
+    const decoded = decodeDateIdCursor(data.cursor);
     if (!decoded.valid) return fail(CustomErrorCode.automationRuleRunCursorInvalid, ["cursor"]);
     const rows = await this.repo.findRuns({
       ruleId: data.id,
@@ -59,7 +59,7 @@ export class GetAutomationRuleRunsInteractor extends AuthenticatedInteractor<
         runs: page.map((run) => toAutomationRuleRunDto(run, run.recordId !== null && readable.has(run.recordId))),
         nextCursor:
           rows.length > AUTOMATION_RUN_PAGE_SIZE && last
-            ? encodeAutomationRunCursor({ createdAt: last.createdAt, id: last.id })
+            ? encodeDateIdCursor({ createdAt: last.createdAt, id: last.id })
             : null,
       },
     };

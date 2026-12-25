@@ -106,6 +106,8 @@ describeDatabase("operator billing usage read model", { timeout: 120_000 }, () =
               : "ledger.example.invalid",
         activeSeats: 0,
         ownerEmail: null,
+        ownerFirstName: null,
+        ownerLanguage: null,
       });
       expect(ledger.workspaces[0].deletedAt).toBeInstanceOf(Date);
 
@@ -163,6 +165,8 @@ describeDatabase("operator billing usage read model", { timeout: 120_000 }, () =
     expect((await readLedger(companyId)).workspaces[0]).toMatchObject({
       workspaceLabel: `${email} · ${companyId.slice(0, 8)}`,
       ownerEmail: email,
+      ownerFirstName: "Ledger",
+      ownerLanguage: "system",
       deletedAt: null,
       activeSeats: 1,
       connectedChannels: 1,

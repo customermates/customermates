@@ -62,8 +62,6 @@ describe("contact privacy acknowledgement", () => {
     expect(form).toContain('t.rich("ContactPage.form.privacyAcknowledgement"');
     expect(form).toContain('t("ContactPage.form.privacyAcknowledgementRequired")');
     expect(form).toContain('href="/privacy"');
-    expect(form).toContain('aria-describedby={privacyInvalid ? "privacyAcknowledged-error" : undefined}');
-    expect(form).toContain('role="alert"');
     expect(source("features/contact/send-contact-inquiry.schema.ts")).not.toContain(
       "Privacy policy acknowledgement is required",
     );

@@ -7,9 +7,9 @@ import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { LayoutStore } from "@/components/layout/layout.store";
+import { SETTINGS_SECTIONS } from "@/core/navigation/settings-sections";
 
 import { OPERATOR_SUBROUTES } from "../navigation/operator-sections";
-import { SETTINGS_SECTIONS } from "../navigation/settings-sections";
 
 const route = vi.hoisted(() => ({
   pathname: "/en/w/acme/dashboard",

@@ -13,14 +13,6 @@ const harness = vi.hoisted(() => ({
 }));
 
 vi.mock("sonner", () => ({ toast: { error: harness.toastError, success: harness.toastSuccess } }));
-vi.mock("../agent-key-actions", () => ({
-  saveAgentProviderKeyAction: harness.saveAgentProviderKeyAction,
-  testAgentProviderKeyAction: harness.testAgentProviderKeyAction,
-  deleteAgentProviderKeyAction: harness.deleteAgentProviderKeyAction,
-  refreshAgentProviderKeysAction: harness.refreshAgentProviderKeysAction,
-  getAgentJobAction: vi.fn(),
-  getAgentJobsAction: vi.fn(),
-}));
 
 import { AgentKeyModalStore } from "../agent-key-modal.store";
 import { AgentKeysStore } from "../agent-keys.store";
@@ -39,6 +31,7 @@ const KEY: AgentProviderKeyDto = {
 function rootStore(canUpdate = true) {
   const keysStore: { refresh: ReturnType<typeof vi.fn> } = { refresh: vi.fn().mockResolvedValue(undefined) };
   const root = {
+    agentKeyActions: harness,
     agentKeysStore: keysStore,
     registerModalStore: vi.fn(),
     localeStore: { getTranslation: (key: string) => key },
@@ -158,7 +151,7 @@ describe("AgentKeysStore", () => {
 
     harness.deleteAgentProviderKeyAction.mockResolvedValueOnce({
       ok: false,
-      error: { errors: [], properties: { id: { errors: ["This AI key was not found in this workspace."] } } },
+      error: { errors: [], properties: { id: { errors: ["This provider key was not found in this workspace."] } } },
     });
     expect(await store.remove(KEY.id)).toBe(false);
     expect(store.items).toEqual([KEY]);

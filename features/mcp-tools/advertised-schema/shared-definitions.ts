@@ -1,8 +1,10 @@
 import { createHash } from "node:crypto";
 
+import { isJsonObject } from "@/core/utils/json-object";
+
 import type { JsonSchema } from "../tool-definitions";
 
-import { DEFINITIONS, SCHEMA_LISTS, SCHEMA_MAPS, SCHEMA_VALUES, isObject } from "./schema-keywords";
+import { DEFINITIONS, SCHEMA_LISTS, SCHEMA_MAPS, SCHEMA_VALUES } from "./schema-keywords";
 
 const SHARED_DEFINITION_MIN_CHARS = 200;
 const REFERENCE_CHARS = 40;
@@ -13,19 +15,19 @@ type Fingerprint = { hash: string; size: number };
 
 function schemaSlots(node: Record<string, unknown>, path: string[], slots: Slot[]) {
   for (const [key, value] of Object.entries(node)) {
-    if (SCHEMA_MAPS.has(key) && isObject(value)) {
+    if (SCHEMA_MAPS.has(key) && isJsonObject(value)) {
       for (const [name, child] of Object.entries(value)) {
-        if (!isObject(child)) continue;
+        if (!isJsonObject(child)) continue;
         slots.push({ parent: value, key: name, path: [...path, name], definition: key === DEFINITIONS });
         schemaSlots(child, [...path, name], slots);
       }
     } else if (SCHEMA_LISTS.has(key) && Array.isArray(value)) {
       value.forEach((child, index) => {
-        if (!isObject(child)) return;
+        if (!isJsonObject(child)) return;
         slots.push({ parent: value, key: index, path, definition: false });
         schemaSlots(child, path, slots);
       });
-    } else if (SCHEMA_VALUES.has(key) && isObject(value)) {
+    } else if (SCHEMA_VALUES.has(key) && isJsonObject(value)) {
       const childPath = key === "items" ? [...path, "item"] : path;
       slots.push({ parent: node, key, path: childPath, definition: false });
       schemaSlots(value, childPath, slots);
@@ -101,7 +103,7 @@ function largestRepeat(root: Record<string, unknown>): Slot[] | undefined {
 export function withSharedDefinitions(schema: JsonSchema): JsonSchema {
   const root = structuredClone(schema) as Record<string, unknown>;
   for (let repeat = largestRepeat(root); repeat; repeat = largestRepeat(root)) {
-    const definitions = isObject(root[DEFINITIONS]) ? root[DEFINITIONS] : {};
+    const definitions = isJsonObject(root[DEFINITIONS]) ? root[DEFINITIONS] : {};
     const name = definitionName(repeat[0].path, definitions);
     root[DEFINITIONS] = { ...definitions, [name]: structuredClone(slotValue(repeat[0])) };
     for (const slot of repeat)

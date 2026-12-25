@@ -5,7 +5,8 @@
    sparkle in ink with a label, never by a colour. Signal colours carry state only. */
 
 :root,
-.light {
+.light,
+.dark {
   --mk-ink: var(--foreground);
   --mk-muted: var(--muted-foreground);
   --mk-agent: var(--foreground);
@@ -53,6 +54,7 @@
   --mk-section-space: clamp(5rem, 3.6rem + 5.6vw, 8.5rem);
   --mk-header-gap: clamp(2.5rem, 2rem + 2vw, 4rem);
   --mk-measure: 40rem;
+  --mk-panel: 60rem;
 }
 
 .dark {
@@ -102,6 +104,15 @@
   color: var(--mk-ink);
 }
 
+.mk-heading {
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  text-wrap: balance;
+  color: var(--mk-ink);
+}
+
 .mk-title {
   font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
   line-height: 1.25;
@@ -134,6 +145,24 @@
   }
 }
 
+/* On the narrowest phones and on a low screen, such as a phone held sideways, the largest title steps down on every
+   page: a long word stays inside the margins, and the title leaves room for what follows it. */
+@media (width < 22.5rem), (height < 30rem) {
+  .mk-hero {
+    font-size: 2rem;
+    line-height: 1.08;
+    letter-spacing: -0.034em;
+  }
+}
+
+/* The closing card is narrower than the page. On the narrowest phones its heading steps down too, so that a long word
+   fits. */
+@media (width < 22.5rem) {
+  [data-cta-section] .mk-display {
+    font-size: 1.75rem;
+  }
+}
+
 .mk-body {
   font-size: 0.9375rem;
   line-height: 1.6;
@@ -157,7 +186,20 @@
   color: var(--mk-muted);
 }
 
-/* Buttons. Ink is the only filled colour; Apple-size touch targets on phones. */
+/* Long words in the narrow columns of phones and tablets. Only a word of 14 letters or more goes on in the next line
+   with a hyphen, a shorter one moves there whole. Safari has names of its own for the two inner limits. */
+@media (width < 64rem) {
+  .mk-long-words {
+    overflow-wrap: break-word;
+    hyphens: auto;
+    hyphenate-limit-chars: 14 6 5;
+    -webkit-hyphenate-limit-before: 6;
+    -webkit-hyphenate-limit-after: 5;
+  }
+}
+
+/* Buttons. Ink is the only filled colour; Apple-size touch targets on phones. A long label takes a second line
+   there instead of running out of its button. */
 
 .mk-button {
   display: inline-flex;
@@ -181,12 +223,8 @@
   transform: scale(0.98);
 }
 
-.mk-button:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-}
-
 .mk-button svg {
+  flex-shrink: 0;
   width: 1rem;
   height: 1rem;
   transition: transform var(--mk-duration) var(--mk-ease);
@@ -203,10 +241,15 @@
 }
 
 .mk-button-lg {
-  height: 2.875rem;
-  padding: 0 1.375rem;
+  height: auto;
+  min-height: 2.875rem;
+  padding: 0.5rem 1.375rem;
   border-radius: 0.75rem;
   font-size: 0.9375rem;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  white-space: normal;
 }
 
 .mk-button-primary {
@@ -237,8 +280,18 @@
 }
 
 @media (max-width: 39.99rem) {
+  .mk-button:not(.mk-button-sm, .mk-button-lg) {
+    height: auto;
+    min-height: 2.5rem;
+    padding-block: 0.5rem;
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+    white-space: normal;
+  }
+
   .mk-button-lg {
-    height: 3rem;
+    min-height: 3rem;
   }
 }
 
@@ -273,9 +326,20 @@
 }
 
 .mk-card-interactive:has(:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* A small control that floats over a picture: the tabs of the live stage, the link on a still of the demo.
+   Never the ground of a card, and never across the edge between a light and a dark section. */
+
+.mk-glass {
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  background: color-mix(in oklab, var(--background) 55%, transparent);
   box-shadow:
-    0 0 0 2px var(--ring),
-    0 22px 48px -28px rgb(0 0 0 / 0.4);
+    inset 0 1px 0 0 rgb(255 255 255 / 0.1),
+    0 12px 32px -14px rgb(0 0 0 / 0.4);
+  backdrop-filter: blur(24px) saturate(180%);
 }
 
 .mk-stage {
@@ -284,6 +348,115 @@
     radial-gradient(60% 45% at 50% 0%, rgb(255 255 255 / 0.08), transparent),
     #0c0c0d;
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+/* Cards that lie on top of each other. While the page scrolls each one stops below the header, one step lower than the
+   card before it, and the cards behind narrow into the depth, so every one keeps a coloured edge in view. All are as
+   high as the highest, or a higher one would look out below the card in front of it. A window in which a card would not
+   fit below the header, a phone and paper show them one below the other: nothing is covered before it could be read.
+   A browser without scroll-driven animations keeps all cards equally wide. */
+
+.mk-fan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  isolation: isolate;
+}
+
+.mk-fan-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  border-radius: var(--mk-radius-xl);
+  padding: 1.25rem;
+  background: var(--fan-tint, var(--card));
+  box-shadow: var(--mk-shadow-sm);
+}
+
+.mk-fan-title {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  text-wrap: balance;
+  color: var(--mk-ink);
+}
+
+.mk-fan-visual {
+  min-width: 0;
+  border-radius: var(--mk-radius-lg);
+  background: color-mix(in oklab, var(--card) 72%, transparent);
+  box-shadow: var(--mk-shadow-ring);
+}
+
+.mk-fan-visual[data-kind="panel"] {
+  padding: 1.25rem;
+}
+
+@media (width >= 40rem) {
+  .mk-fan-card {
+    padding: 1.5rem;
+  }
+}
+
+@media (width >= 64rem) {
+  .mk-fan {
+    grid-auto-rows: 1fr;
+    gap: 2rem;
+  }
+
+  .mk-fan-card {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 3.5rem;
+    min-height: 26rem;
+    padding: 2.5rem 2.5rem 2.5rem 3.5rem;
+    box-shadow:
+      var(--mk-shadow-ring),
+      0 24px 48px -32px rgb(0 0 0 / 0.35);
+  }
+}
+
+@media screen and (width >= 64rem) and (height >= 40rem) {
+  .mk-fan-card {
+    position: sticky;
+    top: calc(var(--toc-sticky-top, 3.5rem) + 1.5rem + var(--fan-index, 0) * 1rem);
+  }
+
+  .mk-fan-card:has(:focus-visible) {
+    z-index: 1;
+  }
+}
+
+@media (forced-colors: active) {
+  .mk-fan-card {
+    border: 1px solid CanvasText;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media screen and (width >= 64rem) and (height >= 40rem) and (prefers-reduced-motion: no-preference) {
+    .mk-fan {
+      view-timeline: --mk-fan block;
+    }
+
+    .mk-fan-card {
+      transform-origin: 50% 0;
+      animation: mk-fan-recede linear both;
+      animation-timeline: --mk-fan;
+      animation-range: exit-crossing calc(var(--fan-index, 0) * 26% + 4%) exit-crossing 78%;
+    }
+
+    .mk-fan-card:last-child {
+      animation: none;
+    }
+  }
+}
+
+@keyframes mk-fan-recede {
+  to {
+    transform: scale(calc(0.88 + var(--fan-index, 0) * 0.04));
+  }
 }
 
 .mk-badge {
@@ -386,6 +559,28 @@ button.mk-chip[aria-pressed="true"]:hover {
 }
 
 /* Layout */
+
+.marketing-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-marketing);
+  padding-inline: var(--marketing-gutter);
+}
+
+.marketing-container-wide {
+  max-width: 96rem;
+}
+
+@media (width >= 40rem) {
+  .marketing-container {
+    padding-inline: var(--marketing-gutter-lg);
+  }
+}
+
+.marketing-section {
+  width: 100%;
+  padding-block: var(--mk-section-space);
+}
 
 .mk-section {
   padding-block: var(--mk-section-space);

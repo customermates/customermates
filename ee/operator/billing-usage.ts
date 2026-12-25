@@ -8,6 +8,7 @@ import type {
 } from "./billing-usage.schema";
 
 import { SubscriptionStatus } from "@/generated/prisma";
+import { HOUR_MS } from "@/core/utils/date";
 
 import { BILLING_USAGE_MONTH_PATTERN } from "./billing-usage.schema";
 import { operatorCollator } from "./operator-collator";
@@ -31,6 +32,8 @@ export type BillingUsageWorkspaceRow = {
   companyId: string;
   workspaceLabel: string;
   ownerEmail: string | null;
+  ownerFirstName: string | null;
+  ownerLanguage: string | null;
   createdAt: Date;
   deletedAt: Date | null;
   seatsRecordedFrom: Date | null;
@@ -184,7 +187,7 @@ function billedChannels(
     }));
 }
 
-export const OBSERVATION_LAG_MS = 72 * 60 * 60 * 1000;
+export const OBSERVATION_LAG_MS = 72 * HOUR_MS;
 
 function startsJustAfter(interval: BillingUsageIntervalRow, window: BillingUsageWindow): boolean {
   return interval.startedAt >= window.to && interval.startedAt.getTime() < window.to.getTime() + OBSERVATION_LAG_MS;
@@ -222,6 +225,8 @@ export function workspaceBillingUsage(args: {
     companyId: workspace.companyId,
     workspaceLabel: workspace.workspaceLabel,
     ownerEmail: workspace.ownerEmail,
+    ownerFirstName: workspace.ownerFirstName,
+    ownerLanguage: workspace.ownerLanguage,
     createdAt: workspace.createdAt,
     deletedAt: workspace.deletedAt,
     seats: {

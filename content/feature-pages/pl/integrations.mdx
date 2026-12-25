@@ -98,7 +98,7 @@ Utwórz webhook w sekcji **Ustawienia → Webhooki → Nowy webhook**, wklej adr
 
 Szczegóły, które mają znaczenie, gdy budujesz na webhookach:
 
-- **Podpisy.** Ustaw tajny klucz, a każda dostawa niesie podpis HMAC-SHA256 z treści żądania, więc odbiorca może odrzucić sfałszowane wywołania.
+- **Podpisy.** Ustaw sekret podpisu, a każda dostawa niesie podpis HMAC-SHA256 z treści żądania, więc odbiorca może odrzucić sfałszowane wywołania.
 - **Ponowienia.** Przekroczenia czasu, błędy sieci, odpowiedzi 5xx oraz 408, 425 i 429 są ponawiane automatycznie, łącznie do 10 prób. Inne odpowiedzi 4xx nie są.
 - **Dziennik dostaw.** **Ustawienia → Dziennik webhooków** pokazuje każdą dostawę z kodem statusu i ładunkiem, a stamtąd możesz wysłać ją ponownie.
 - **Własne nagłówki i szablony treści.** Nagłówki pozwalają uwierzytelnić się u odbiorcy. Szablon treści zastępuje standardową kopertę JSON kształtem, jakiego oczekuje odbiorca, z użyciem symboli zastępczych takich jak `{{event}}` i `{{data.record.ref.recordId}}`.
@@ -148,7 +148,7 @@ Customermates nie ma aplikacji Slack, kanału Slack w skrzynce odbiorczej ani ek
 2. **Zapisz mapowanie pól.** `POST /api/v1/model/read` zwraca Twoje pola i identyfikatory ich opcji; **Etap** to konfigurowalne pole, więc mapujesz identyfikatory opcji, a nie stałe nazwy.
 3. **Uporządkuj dane przed pierwszą wysyłką:** zdublowane kontakty, puste pola i różne zapisy tej samej firmy przeniosą się do drugiego systemu razem z resztą.
 4. **Przetestuj na kilku rekordach.** Utwórz testową szansę sprzedaży i sprawdź w sekcji **Dziennik webhooków** kod statusu odbiorcy; stamtąd możesz też wysłać dostawę ponownie.
-5. **Zadbaj o uprawnienia.** Klucz API dziedziczy uprawnienia użytkownika, który go utworzył, więc zrób go z konta o roli pasującej do integracji, a tajny klucz webhooka traktuj jak hasło.
+5. **Zadbaj o uprawnienia.** Klucz API dziedziczy uprawnienia użytkownika, który go utworzył, więc zrób go z konta o roli pasującej do integracji, a sekret podpisu webhooka traktuj jak hasło.
 6. **Pamiętaj o danych osobowych.** Każde kolejne narzędzie, do którego trafiają dane klientów, staje się odbiorcą danych osobowych; sprawdź je pod kątem RODO, w tym umowę powierzenia przetwarzania. To ogólna wskazówka, nie porada prawna.
 
 ## Czego nie ma

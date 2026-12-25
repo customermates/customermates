@@ -1,3 +1,5 @@
+import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
+
 import { isUnipileCursorPaginationRequired } from "../../messaging.service";
 
 export const UNIPILE_MAX_LIMIT = 25;
@@ -6,10 +8,9 @@ export const UNIPILE_CALENDAR_EVENT_MAX_LIMIT = 100;
 export const UNIPILE_EMAIL_MAX_LIMIT = 100;
 export const BACKFILL_EMAIL_TIMEOUT_MS = 90_000;
 export const BACKFILL_EMAIL_PAGE_BUDGET = 10;
-export const BACKFILL_EMAIL_STEP_BUDGET_MS = 3 * 60_000;
+export const BACKFILL_EMAIL_STEP_BUDGET_MS = 3 * MINUTE_MS;
 const PAGE_SAFETY = 200;
 
-const DAY_MS = 24 * 60 * 60 * 1000;
 const BACKFILL_SINCE_DAYS = 365;
 
 export function backfillSince(): Date {

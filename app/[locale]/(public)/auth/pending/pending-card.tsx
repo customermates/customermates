@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Status } from "@/generated/prisma";
 
-import { workspaceDisplayName } from "@/app/components/workspaces/workspace-identity";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
@@ -14,6 +13,7 @@ import { ConfirmDialog } from "@/components/modal/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
+import { workspaceDisplayName } from "@/features/workspace/workspace-display-name";
 
 const PendingCardContent = observer(() => {
   const t = useTranslations();

@@ -1,6 +1,6 @@
 import type { AgentActivityDescriptor } from "./agent-activity";
 
-import { jsonObjectOrEmpty } from "./agent-json";
+import { jsonObjectOrEmpty } from "@/core/utils/json-object";
 
 type ApprovalTargetRequest = { toolName: string; input: unknown };
 

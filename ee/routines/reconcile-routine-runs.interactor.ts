@@ -1,11 +1,12 @@
 import type { ReconcileRoutineRunsRepo } from "./reconcile-routine-runs.repo";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
+import { MINUTE_MS } from "@/core/utils/date";
 
 import { ROUTINE_CONSECUTIVE_FAILURE_LIMIT, ROUTINE_DISABLED_REASON_REPEATED_FAILURES } from "./routine-run-limits";
 
 const RECONCILE_BATCH_LIMIT = 200;
-const ORPHANED_RUN_GRACE_MS = 10 * 60 * 1000;
+const ORPHANED_RUN_GRACE_MS = 10 * MINUTE_MS;
 
 @SystemInteractor
 export class ReconcileRoutineRunsInteractor {

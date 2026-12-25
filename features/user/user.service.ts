@@ -21,8 +21,9 @@ import { EmailVerificationRequiredError } from "@/core/auth/email-verification-r
 import { admitsAgentJobKey } from "@/features/agent-runners/agent-job-request-context";
 import { mustVerifyEmail } from "@/features/auth/email-verification-grace";
 import { WorkspacePlanRequiredError } from "@/core/auth/workspace-plan-required-error";
+import { MINUTE_MS } from "@/core/utils/date";
 
-export const LAST_ACTIVE_RESOLUTION_MS = 15 * 60 * 1000;
+export const LAST_ACTIVE_RESOLUTION_MS = 15 * MINUTE_MS;
 
 export class UserService {
   constructor(

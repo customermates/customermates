@@ -39,13 +39,13 @@ No. Enterprise single sign-on with your own identity provider over SAML or OIDC 
 
 ## How is authorization decided? [#how-is-authorization-decided]
 
-A role in [Roles](app:settings/roles) grants **Create**, **Edit**, **Delete** and **Read access** **All**, **Assigned** or **None** separately for each list, including lists you created. Editing and deleting require both the action permission and access to the record. Workspace permissions use the same columns, with a dash where an action does not apply. **Edit** on **Data model** is separate from record access and role administration: a schema manager cannot expand grants without **Edit** on **Users & Roles**. The built-in **Admin** role has every permission. Record and configuration writes recheck permissions and revisions inside the workspace transaction. API keys inherit their owner's current permissions; there is no per-key scoping.
+A role in [Roles](app:settings/roles) grants **Create**, **Edit**, **Delete** and **Read access** **All**, **Assigned** or **None** separately for each list, including lists you created. Editing and deleting require both the action permission and access to the record. Workspace permissions use the same columns, with a dash where an action does not apply. **Edit** on **Data model** is separate from record access and role administration: a schema manager cannot expand grants without **Edit** on **Members & Roles**. The built-in **Admin** role has every permission. Record and configuration writes recheck permissions and revisions inside the workspace transaction. API keys inherit their owner's current permissions; there is no per-key scoping.
 
 ## How do I stop the API keys of a former member? [#how-do-i-stop-the-api-keys-of-a-former-member]
 
 The **API & Webhooks** permission controls the **API keys** and **AI apps** sections of [Connections](app:settings/connections), the [Webhooks](app:settings/webhooks) and [Webhook log](app:settings/webhook-deliveries) pages and the key and webhook operations behind them. MCP connections and REST calls, with a key or an OAuth token, also need its **Read access** **All**; signed-in use of the web app does not. Each call is checked against the owner's permissions on the records it touches. Removing **API & Webhooks** from a role therefore hides its members' keys and stops them for MCP and REST alike.
 
-To stop a member's keys, open the member in [Members](app:settings/members), set **Status** to **Inactive** and click **Save**. This needs **Edit** and **Read access** **All** on **Users & Roles**; you cannot deactivate yourself, and the last active member with the **Admin** role cannot be deactivated. Every call with an inactive member's keys that reads or changes workspace data is refused. Nobody can list or delete another member's keys.
+To stop a member's keys, open the member in [Members](app:settings/members), set **Status** to **Inactive** and click **Save**. This needs **Edit** and **Read access** **All** on **Members & Roles**; you cannot deactivate yourself, and the last active member with the **Admin** role cannot be deactivated. Every call with an inactive member's keys that reads or changes workspace data is refused. Nobody can list or delete another member's keys.
 
 ## How does external AI access work? [#how-does-external-ai-access-work]
 
@@ -103,7 +103,7 @@ Messaging events are not part of the Activity log; they are kept only as deliver
 
 ## Who can read the Activity log, and where? [#who-can-read-the-audit-log-and-where]
 
-Open [Audit log](app:settings/activity); see [Audit log](/docs/app-company#activity-tab). Access needs **Read access** **All** on the **Activity log** row of your role, which offers no **Create**, **Edit** or **Delete**; the **Admin** role always has it. The page shows record changes, admin and system events and configuration changes, and can be filtered by kind. Record changes follow the reader's record access. The same permission shows the Activity log in a record's **Activities** view.
+Open [Audit log](app:settings/activity); see [Audit log](/docs/app-company#activity-tab). Access needs **Read access** **All** on the **Audit log** row of your role, which offers no **Create**, **Edit** or **Delete**; the **Admin** role always has it. The page shows record changes, admin and system events and configuration changes, and can be filtered by kind. Record changes follow the reader's record access. The same permission shows the Activity log in a record's **Activities** view.
 
 ## How long are Activity log entries kept, and can I export them? [#how-long-are-audit-entries-kept-and-can-i-export-them]
 

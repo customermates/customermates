@@ -795,7 +795,7 @@ export const nl: Strings = {
     codex:
       "Codex doet het scriptwerk: leadlijsten van beurzen importeren, dubbele records samenvoegen en de maandelijkse gebruikscijfers voor klanten exporteren.",
     followUp:
-      "Elke werkdag om 08.00 uur leest de routine “Dagelijkse opvolgconcepten voor verkoopkansen van vandaag” de verkoopkansen waarvan de datum van de volgende stap vandaag of eerder is en slaat per verkoopkans één kort follow-upconcept op in het gekoppelde gesprek; waar geen gesprek is gekoppeld, maakt ze een taak aan. De concepten wachten in de Inbox, Max leest, bewerkt en verstuurt ze zelf, en de routine verstuurt nooit iets.",
+      "Elke werkdag om 08.00 uur leest de automatisering “Dagelijkse opvolgconcepten voor verkoopkansen van vandaag” de verkoopkansen waarvan de datum van de volgende stap vandaag of eerder is en slaat per verkoopkans één kort follow-upconcept op in het gekoppelde gesprek; waar geen gesprek is gekoppeld, maakt ze een taak aan. De concepten wachten in de Inbox, Max leest, bewerkt en verstuurt ze zelf, en de automatisering verstuurt nooit iets.",
   },
   mateChatPlant: {
     title: "Tweede vestiging van Brinkman aanmaken",

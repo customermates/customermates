@@ -261,7 +261,7 @@ export const pl: Strings = {
     retainers: "Retainery wg odnowienia",
     nextSteps: "Następne kroki",
     clients: "Klienci",
-    allContacts: "Wszystkie kontakty",
+    allContacts: "Kto jest kim",
     dueSoon: "Zbliżające się terminy",
     production: "Kalendarz produkcji",
   },
@@ -812,13 +812,13 @@ export const pl: Strings = {
   agents: {
     company: "Studio Wrzos",
     records: "pitche, klientów, projekty i retainery",
-    mate: "Pytamy go o stan pitchu, każemy mu tworzyć zadania i zapisywać szkice odpowiedzi, a nasze rutyny działają przez niego.",
+    mate: "Pytamy go o stan pitchu, każemy mu tworzyć zadania i zapisywać szkice odpowiedzi, a nasze automatyzacje działają przez niego.",
     claude: "Po rozmowie czyta pitch, klienta i powiązane e-maile i wpisuje podsumowanie do notatek pitchu.",
     chatgpt: "Zamienia brief klienta w pierwszy zarys pitchu i wpisuje go do notatek pitchu do przeglądu.",
     codex:
       "Uruchamia skrypty na CRM: porządkuje zaimportowane kontakty, scala duplikaty i eksportuje liczby do miesięcznego raportu.",
     followUp:
-      "Rutyna „Codzienne szkice do pitchów z terminem na dziś” działa w każdy dzień roboczy rano. Czyta pitche, których data następnego kroku przypada na dziś albo wcześniej, znajduje najnowszy wątek e-mail z ich kontaktami i zapisuje jeden krótki szkic odpowiedzi, jeśli jeszcze go nie ma. Szkice czekają w skrzynce odbiorczej, aż Max lub Julia je przejrzy i wyśle; rutyna nigdy nie wysyła i nie zmienia pitchu.",
+      "Automatyzacja „Codzienne szkice do pitchów z terminem na dziś” działa w każdy dzień roboczy rano. Czyta pitche, których data następnego kroku przypada na dziś albo wcześniej, znajduje najnowszy wątek e-mail z ich kontaktami i zapisuje jeden krótki szkic odpowiedzi, jeśli jeszcze go nie ma. Szkice czekają w skrzynce odbiorczej, aż Max lub Julia je przejrzy i wyśle; automatyzacja nigdy nie wysyła i nie zmienia pitchu.",
   },
   mateOrchard: {
     title: "Zadanie na rozmowę wstępną z Centrum Stomatologii Sadowa",

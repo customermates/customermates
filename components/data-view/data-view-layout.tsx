@@ -11,7 +11,7 @@ import { useScrollReturn } from "@/components/scroll/use-scroll-return";
 
 import { DATA_VIEW_PAGE_CLASS_NAME } from "./data-view-geometry";
 
-import { DataViewPagination } from "./header/pagination";
+import { DataViewPagination } from "./header/data-view-pagination";
 import { DataViewViewsRail } from "./views/data-view-views-rail";
 
 type Props<E extends HasId> = {

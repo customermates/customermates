@@ -5,8 +5,10 @@ import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight, Loader2 } from "lucide-react";
 
+import { fieldDescribedBy } from "@/components/forms/field-ids";
 import { FormCheckbox } from "@/components/forms/form-checkbox";
 import { AppForm } from "@/components/forms/form-context";
+import { FormFieldNotes } from "@/components/forms/form-field-notes";
 import { FormSelect } from "@/components/forms/form-select";
 import { FormInput } from "@/components/forms/form-input";
 import { LEGAL_DOCUMENT_LINKS } from "@/components/shared/legal-document-links";
@@ -60,6 +62,7 @@ export const StepProfile = observer(
     });
     const { isLoading } = store;
     const asksOwnerQuestions = appMode === "cloud" && !isInvited;
+    const teamSizeError = store.teamSizeMissing ? t("OnboardingWizard.profile.teamSize.required") : undefined;
     const teamSizeLabels: Record<TeamSize, string> = {
       solo: t("OnboardingWizard.profile.teamSize.solo"),
       small: t("OnboardingWizard.profile.teamSize.small"),
@@ -121,10 +124,7 @@ export const StepProfile = observer(
           {asksOwnerQuestions ? (
             <fieldset className="flex min-w-0 flex-col gap-2" id="onboarding-team-size">
               <legend
-                className={cn(
-                  "mb-2 text-xs font-normal text-muted-foreground",
-                  store.teamSizeMissing && "text-destructive",
-                )}
+                className={cn("mb-2 text-xs font-normal text-muted-foreground", teamSizeError && "text-destructive")}
               >
                 {t("OnboardingWizard.profile.teamSize.label")}
 
@@ -134,6 +134,8 @@ export const StepProfile = observer(
               </legend>
 
               <RadioGroup
+                aria-describedby={fieldDescribedBy("onboarding-team-size", teamSizeError)}
+                aria-invalid={Boolean(teamSizeError)}
                 aria-label={t("OnboardingWizard.profile.teamSize.label")}
                 aria-required="true"
                 className="grid grid-cols-2 gap-2 sm:grid-cols-4"
@@ -155,11 +157,7 @@ export const StepProfile = observer(
                 ))}
               </RadioGroup>
 
-              {store.teamSizeMissing ? (
-                <p className="text-xs text-destructive" id="onboarding-team-size-error" role="alert">
-                  {t("OnboardingWizard.profile.teamSize.required")}
-                </p>
-              ) : null}
+              <FormFieldNotes domId="onboarding-team-size" error={teamSizeError} />
             </fieldset>
           ) : null}
 

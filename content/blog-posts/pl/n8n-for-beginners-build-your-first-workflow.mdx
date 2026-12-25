@@ -14,7 +14,6 @@ hero:
 
 blogPost:
   author: Benjamin Wagner
-  backToBlog: Wróć do bloga
   by: autor Benjamin Wagner
   date: 2025-11-18
   updated: 2026-12-24
@@ -147,7 +146,7 @@ Użyteczna wersja pierwszego workflow zapisuje zapytanie tam, gdzie pracuje Twó
 
 <Steps>
   <Step title="Utwórz klucz API">
-    W Customermates otwórz **Ustawienia → Klucze API i konektory**, kliknij **Nowy klucz API** i wybierz **Standardowy klucz API**. Klucz działa z uprawnieniami użytkownika, który go utworzył, więc utwórz go jako użytkownik, który może tworzyć kontakty. Szczegóły znajdziesz w [kluczach API](/docs/api-keys).
+    W Customermates otwórz **Ustawienia › Połączenia**, kliknij **Nowy klucz API** i wybierz **Standardowy klucz API**. Klucz działa z uprawnieniami użytkownika, który go utworzył, więc utwórz go jako użytkownik, który może tworzyć kontakty. Szczegóły znajdziesz w [kluczach API](/docs/api-keys).
   </Step>
   <Step title="Zapisz go jako poświadczenie n8n">
     W n8n utwórz poświadczenie **Header Auth** z nazwą nagłówka `x-api-key` i kluczem jako wartością. Korzysta z niego każdy węzeł rozmawiający z CRM, więc zmieniony klucz podmieniasz w jednym miejscu.

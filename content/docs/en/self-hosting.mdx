@@ -99,7 +99,7 @@ Set `BASE_URL` to exactly the address people type into the browser: scheme, host
 Customermates builds these addresses from `BASE_URL`:
 
 - sign-in redirects, the links in invitation and other emails, and the MCP OAuth address;
-- on a documentation page, the MCP address in the install snippets and behind **Copy MCP Config**, **Copy MCP Command**, **Connect to Cursor** and **Connect to VS Code**, and the page address that **Open in ChatGPT** and **Open in Claude** pass on;
+- on a documentation page, the MCP address in the install snippets and behind **Copy MCP config**, **Copy MCP command**, **Connect to Cursor** and **Connect to VS Code**, and the page address that **Open in ChatGPT** and **Open in Claude** pass on;
 - in the REST API reference, the **Server URL**, the code samples and the address that **Send** calls;
 - the links in `llms.txt` and `llms-full.txt` (raw markdown pages) and the canonical links of the public pages; a self-hosted instance serves no `sitemap.xml`, and its `robots.txt` blocks every path without naming an address;
 - the `url` that `search_docs`, `get_docs_page`, `search` and `fetch` return, whose origin agents put in front of an app route to build a full link.
@@ -159,7 +159,7 @@ Anyone who can reach your `BASE_URL` can register; registration cannot be switch
 
 If the instance should serve one team only, limit who can reach it, for example with a VPN, an IP allowlist or authentication at the reverse proxy; MCP and REST clients then need the same access.
 
-Teammates join through an invitation: [Invite members](app:settings/members?focus=add) on [Members](app:settings/members) opens a dialog with a **Share link** tab and a **Send emails** tab. New members wait with status **Waiting for approval** until a member with **Edit** on **Users & Roles** opens them, gives them a **Role** and sets **Status** to **Active**.
+Teammates join through an invitation: [Invite members](app:settings/members?focus=add) on [Members](app:settings/members) opens a dialog with a **Share link** tab and a **Send emails** tab. New members wait with status **Waiting for approval** until a member with **Edit** on **Members & Roles** opens them, gives them a **Role** and sets **Status** to **Active**.
 
 ## Can users sign in with Google or Microsoft? [#can-users-sign-in-with-google-or-microsoft]
 

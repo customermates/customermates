@@ -35,18 +35,19 @@ const BREAKPOINTS = [
 ];
 
 const TYPE_LADDER = [
-  { at1440: "72px", at375: "40px", at768: "54px", role: ".text-hero" },
-  { at1440: "72px", at375: "40px", at768: "54px", role: ".text-display" },
-  { at1440: "48px", at375: "32px", at768: "38.6px", role: ".text-display-sm" },
-  { at1440: "19px", at375: "17px", at768: "17.9px", role: ".text-lede" },
+  { at1440: "72px", at375: "40px", at768: "54px", role: ".mk-hero" },
+  { at1440: "48px", at375: "32px", at768: "38.6px", role: ".mk-display" },
+  { at1440: "34px", at375: "24px", at768: "27.7px", role: ".mk-heading" },
+  { at1440: "22px", at375: "19px", at768: "20.3px", role: ".mk-title" },
+  { at1440: "19px", at375: "17px", at768: "17.9px", role: ".mk-lede" },
 ];
 
 const COLLAPSE = [
-  { at: "md · 768px", pattern: "S-01 Feature pair", rule: "12 → 6 / 6" },
+  { at: "md · 768px", pattern: "S-01 Feature pair", rule: "1 → 2" },
   {
     at: "sm · 640px, then lg · 1024px",
     pattern: "S-02 Capability grid",
-    rule: "12 → 6 → 3",
+    rule: "1 → 2 → 4",
   },
   {
     at: "lg · 1024px",
@@ -58,7 +59,7 @@ const COLLAPSE = [
     pattern: "S-05 Proof rail",
     rule: "2 → 5; fifth spans the narrow row",
   },
-  { at: "md · 768px", pattern: "S-06 Two-column verdict", rule: "12 → 6 / 6" },
+  { at: "md · 768px", pattern: "S-06 Two-column verdict", rule: "1 → 2" },
   {
     at: "never",
     pattern: "S-08 Numbered sequence",
@@ -90,14 +91,14 @@ export function ResponsiveContract() {
   return (
     <>
       <MarketingSection
-        description="Twelve columns at every width, with the gutter stepping instead of the count. A two-up, three-up or four-up row is a span change, so rows stay optically aligned with the rows above them."
+        description="Text beside a picture stands on twelve columns: the gap between them grows with the window, their number stays. Cards of equal weight need no spans: they stand in two, three or four columns with one gap of 1rem."
         title="The grid"
       >
-        <div className="mt-14 lg:mt-16">
+        <div>
           <GridReadout />
         </div>
 
-        <p className="text-meta mx-auto mt-8 max-w-3xl text-center">
+        <p className="mk-caption mx-auto mt-8 max-w-3xl text-center">
           Resize the window and the four figures above change. They are read off the live grid, not written down.
         </p>
       </MarketingSection>
@@ -106,19 +107,19 @@ export function ResponsiveContract() {
         description="Five boundaries, and nothing else. A layout that needs a sixth is the wrong layout."
         title="What changes, and where"
       >
-        <div className="mt-14 overflow-x-auto rounded-card border border-border bg-card lg:mt-16">
-          <table className="w-full min-w-[42rem] border-collapse text-sm">
+        <div className="mk-card overflow-x-auto">
+          <table className="w-full min-w-168 border-collapse text-sm">
             <thead>
               <tr className="border-b border-border">
-                <th className="text-eyebrow px-5 py-3.5 text-left font-medium">variant</th>
+                <th className="mk-eyebrow px-5 py-3.5 text-left">variant</th>
 
-                <th className="text-eyebrow px-5 py-3.5 text-left font-medium">from</th>
+                <th className="mk-eyebrow px-5 py-3.5 text-left">from</th>
 
-                <th className="text-eyebrow px-5 py-3.5 text-left font-medium">page gutter</th>
+                <th className="mk-eyebrow px-5 py-3.5 text-left">page gutter</th>
 
-                <th className="text-eyebrow px-5 py-3.5 text-left font-medium">column gap</th>
+                <th className="mk-eyebrow px-5 py-3.5 text-left">column gap</th>
 
-                <th className="text-eyebrow px-5 py-3.5 text-left font-medium">navigation</th>
+                <th className="mk-eyebrow px-5 py-3.5 text-left">navigation</th>
               </tr>
             </thead>
 
@@ -140,27 +141,27 @@ export function ResponsiveContract() {
           </table>
         </div>
 
-        <p className="text-meta mx-auto mt-8 max-w-3xl text-center">
-          The target marketing boundary is 56rem and drives this guide switcher. The existing public navbar remains on
-          its current 48rem boundary until a future rollout explicitly adopts the target contract.
+        <p className="mk-caption mx-auto mt-8 max-w-3xl text-center">
+          The last column is the chapter bar of this guide. The navigation of the website holds more: it is a drawer
+          below 80rem and a bar from there on.
         </p>
       </MarketingSection>
 
       <MarketingSection
-        description="Neither display size is a round number. Both are straight lines fitted through measured points, so the headline keeps moving across phone and tablet widths instead of sitting on its minimum."
+        description="Five sizes grow with the window. Each is a straight line between a smallest and a largest size, so a heading grows on tablets too instead of jumping at a breakpoint."
         title="The type ladder across widths"
       >
-        <div className="mt-14 overflow-x-auto rounded-card border border-border bg-card lg:mt-16">
-          <table className="w-full min-w-[36rem] border-collapse text-sm">
+        <div className="mk-card overflow-x-auto">
+          <table className="w-full min-w-144 border-collapse text-sm">
             <thead>
               <tr className="border-b border-border">
-                <th className="text-eyebrow px-5 py-3.5 text-left font-medium">role</th>
+                <th className="mk-eyebrow px-5 py-3.5 text-left">role</th>
 
-                <th className="text-eyebrow px-5 py-3.5 text-left font-medium">375</th>
+                <th className="mk-eyebrow px-5 py-3.5 text-left">375</th>
 
-                <th className="text-eyebrow px-5 py-3.5 text-left font-medium">768</th>
+                <th className="mk-eyebrow px-5 py-3.5 text-left">768</th>
 
-                <th className="text-eyebrow px-5 py-3.5 text-left font-medium">1440</th>
+                <th className="mk-eyebrow px-5 py-3.5 text-left">1440</th>
               </tr>
             </thead>
 
@@ -180,9 +181,10 @@ export function ResponsiveContract() {
           </table>
         </div>
 
-        <p className="text-meta mx-auto mt-8 max-w-3xl text-center">
-          Section headings pass through 37.9px at 768 and 48px at 1440 because that is what the reference site renders
-          at those widths. The values in the stylesheet are the fitted line, not these three samples.
+        <p className="mk-caption mx-auto mt-8 max-w-3xl text-center">
+          Three sizes stay the same at every width: .mk-body 15px, .mk-eyebrow 14px and .mk-caption 13px. In the hero of
+          a landing page .mk-hero steps down to 32px on a phone, so that the main button stays on the first screen.
+          Below 360px, and on a screen lower than 480px such as a phone held sideways, it does so on every page.
         </p>
       </MarketingSection>
 
@@ -190,15 +192,15 @@ export function ResponsiveContract() {
         description="Every pattern collapses at a stated width. A pattern with no entry here has not been checked, which is the same as being broken."
         title="Where each pattern collapses"
       >
-        <div className="mt-14 overflow-hidden rounded-card border border-border bg-card lg:mt-16">
+        <div className="mk-card overflow-hidden">
           <ul className="divide-y divide-border">
             {COLLAPSE.map((row) => (
               <li key={row.pattern} className="flex flex-col gap-1 px-5 py-4 md:flex-row md:items-baseline md:gap-6">
                 <span className="w-64 shrink-0 text-sm font-medium">{row.pattern}</span>
 
-                <code className="text-meta w-64 shrink-0 font-mono">{row.rule}</code>
+                <code className="mk-caption w-64 shrink-0 font-mono">{row.rule}</code>
 
-                <span className="text-meta">at {row.at}</span>
+                <span className="mk-caption">at {row.at}</span>
               </li>
             ))}
           </ul>

@@ -11,7 +11,7 @@ import { PrismaRoutineRepo } from "@/ee/routines/prisma-routine.repository";
 import { PrismaAgentChatRepo } from "@/ee/agent-chat/prisma-agent-chat.repository";
 import { PrismaWikiPageRepo } from "@/features/wiki/prisma-wiki-page.repository";
 import { type RoutineEventAccess } from "@/ee/routines/routine-event-access";
-import { PrismaRoutineEventAccess } from "@/ee/routines/prisma-routine-event-access.repository";
+import { PrismaRoutineEventAccessRepo } from "@/ee/routines/prisma-routine-event-access.repository";
 import { PrismaBillingUsageRepo } from "@/features/billing-usage/prisma-billing-usage.repository";
 
 export const createTestRecordRecipientReader = () =>
@@ -23,7 +23,7 @@ export const createTestWebhookOwnerGuard = (notify: (ids: string[]) => Promise<v
   new WebhookOwnerGuard(createTestRecordRecipientReader(), createTestWebhookRepo(), () => ({ notify }));
 export const createTestRoutineRepo = (access?: RoutineEventAccess): PrismaRoutineRepo => {
   const routines: PrismaRoutineRepo = new PrismaRoutineRepo(
-    access ?? new PrismaRoutineEventAccess(createTestRecordRecipientReader()),
+    access ?? new PrismaRoutineEventAccessRepo(createTestRecordRecipientReader()),
     createTestRecordEventSubscriptionRepo(),
     new PermissionService(),
     () => new PrismaAgentChatRepo(new PrismaWikiPageRepo(new PermissionService()), new PermissionService(), routines),

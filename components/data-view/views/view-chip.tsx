@@ -8,7 +8,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { cn } from "@/core/utils/cn";
 
 const VIEW_SURFACE_CLASS =
-  "border border-border bg-secondary text-muted-foreground shadow-xs hover:bg-accent hover:text-foreground";
+  "border border-border bg-secondary text-muted-foreground shadow-xs hover:bg-secondary-hover hover:text-foreground";
 
 export const VIEW_TAB_CLASS = cn(
   buttonVariants({ variant: "ghost", size: "sm" }),

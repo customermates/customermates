@@ -9,8 +9,9 @@ vi.mock("next-intl", () => ({
   useTranslations: () => (key: string, values?: { host?: string }) => (values?.host ? `${key} ${values.host}` : key),
 }));
 
+import { forgetLoadedRemoteImages } from "@/core/rich-text/remote-image";
+
 import { Editor } from "../editor";
-import { forgetLoadedRemoteImages } from "../remote-image";
 
 const roots = new Set<Root>();
 

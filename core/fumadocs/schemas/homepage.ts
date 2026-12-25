@@ -36,7 +36,6 @@ export const benefitsSchema = z.object({
   subtitle: z.string(),
   title: z.string(),
 });
-export type Benefits = z.infer<typeof benefitsSchema>;
 
 export type HomepageStageCapture = Extract<
   LandingCapture,
@@ -166,14 +165,12 @@ const walkthroughSchema = z.object({
   title: z.string(),
   titleAccent: z.string(),
 });
-export type Walkthrough = z.infer<typeof walkthroughSchema>;
 
 const homepageFlowSchema = z.object({
   eyebrow: z.string(),
   steps: z.array(z.object({ description: z.string(), title: z.string() })).length(3),
   title: z.string(),
 });
-export type HomepageFlow = z.infer<typeof homepageFlowSchema>;
 
 const homepageStorySchema = z.object({
   capture: z.object({
@@ -186,7 +183,6 @@ const homepageStorySchema = z.object({
   points: z.array(z.string()).length(3),
   title: z.string(),
 });
-export type HomepageStory = z.infer<typeof homepageStorySchema>;
 
 const homepageRoutinesSchema = z.object({
   alt: z.string(),
@@ -195,7 +191,6 @@ const homepageRoutinesSchema = z.object({
   points: z.array(z.string()).length(3),
   title: z.string(),
 });
-export type HomepageRoutines = z.infer<typeof homepageRoutinesSchema>;
 
 const pricingTitleSchema = z.object({
   subtitle: z.string(),

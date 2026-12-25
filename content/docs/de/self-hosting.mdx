@@ -30,7 +30,7 @@ Der Quellcode von Customermates ist einsehbar (Fair-Code), aber nicht Open Sourc
 
 Jede Self-Hosted-Installation umfasst den Funktionsumfang von Starter. Diese Cloud-Funktionen bleiben ausgeschaltet, auch wenn Sie zusätzlich einen Cloud-Tarif bezahlen: verbundene Messaging-Konten (E-Mail, LinkedIn, WhatsApp, Instagram, Telegram, Messenger), der einheitliche Posteingang, verbundene Kalender und ihre Ereignisse, das Planen von Terminen und Buchungsseiten, der gehostete Assistent Mate mit seinen gehosteten KI-Credits, Routinen, die Mate ausführt, und die KI-Einrichtung im Onboarding, daher startet ein neuer Workspace ohne Listen. Externe KI-Clients funktionieren weiterhin über MCP mit Ihrem eigenen KI-Anbieter. Enterprise-SSO (SAML) und White-Labeling sind in keiner Variante implementiert.
 
-Die App blendet aus, was nicht gilt: Die Seitenleiste zeigt keinen Posteingang, Automatisierungen bietet keine Routinen an, die Einstellungen haben keine Seite Abrechnung, **Verbindungen** hat keinen Abschnitt **Posteingang & Kalender**, und der Rolleneditor blendet die Zeile **Inbox-Nachrichten** aus. Wer den Posteingang oder die Abrechnung per URL öffnet, landet wieder auf dem Dashboard.
+Die App blendet aus, was nicht gilt: Die Seitenleiste zeigt keinen Posteingang, Automatisierungen bietet keine Routinen an, die Einstellungen haben keine Seite Abrechnung, **Verbindungen** hat keinen Abschnitt **Posteingang & Kalender**, und der Rolleneditor blendet die Zeile **Nachrichten im Posteingang** aus. Wer den Posteingang oder die Abrechnung per URL öffnet, landet wieder auf dem Dashboard.
 
 Alles andere funktioniert wie in der Cloud: Listen und Ansichten, Excel-Import und -Export, Datenmodell, Dashboard-Widgets, Mitglieder und Rollen, das Aktivitätsprotokoll, REST, Webhooks und MCP.
 
@@ -99,7 +99,7 @@ Setzen Sie `BASE_URL` auf genau die Adresse, die im Browser eingegeben wird: Sch
 Customermates bildet diese Adressen aus `BASE_URL`:
 
 - Anmelde-Weiterleitungen, die Links in Einladungs- und anderen E-Mails und die MCP-OAuth-Adresse;
-- auf einer Doku-Seite die MCP-Adresse in den Installations-Snippets und hinter **MCP-Config kopieren**, **MCP-Command kopieren**, **Mit Cursor verbinden** und **Mit VS Code verbinden** sowie die Seitenadresse, die **In ChatGPT öffnen** und **In Claude öffnen** weitergeben;
+- auf einer Doku-Seite die MCP-Adresse in den Installations-Snippets und hinter **MCP-Konfiguration kopieren**, **MCP-Befehl kopieren**, **Mit Cursor verbinden** und **Mit VS Code verbinden** sowie die Seitenadresse, die **In ChatGPT öffnen** und **In Claude öffnen** weitergeben;
 - in der REST-API-Referenz die **Server URL**, die Codebeispiele und die Adresse, die **Send** aufruft;
 - die Links in `llms.txt` und `llms-full.txt` (Seiten als Raw-Markdown) und die Canonical-Links der öffentlichen Seiten; eine Self-Hosted-Instanz liefert keine `sitemap.xml` aus, und ihre `robots.txt` sperrt jeden Pfad, ohne eine Adresse zu nennen;
 - die `url`, die `search_docs`, `get_docs_page`, `search` und `fetch` zurückgeben und deren Ursprung Agents vor eine App-Route setzen, um einen vollständigen Link zu bilden.
@@ -159,7 +159,7 @@ Jede Person, die Ihre `BASE_URL` erreicht, kann sich registrieren; die Registrie
 
 Soll die Instanz nur einem Team dienen, beschränken Sie den Zugang, zum Beispiel mit einem VPN, einer IP-Allowlist oder einer Authentifizierung am Reverse-Proxy; MCP- und REST-Clients brauchen dann denselben Zugang.
 
-Teammitglieder kommen über eine Einladung hinzu: [Mitglieder einladen](app:settings/members?focus=add) unter [Mitglieder](app:settings/members) öffnet einen Dialog mit den Tabs **Link teilen** und **E-Mails senden**. Neue Mitglieder warten mit dem Status **Wartet auf Genehmigung**, bis ein Mitglied mit **Bearbeiten** bei **Benutzer & Rollen** sie öffnet, ihnen eine **Rolle** gibt und **Status** auf **Aktiv** setzt.
+Teammitglieder kommen über eine Einladung hinzu: [Mitglieder einladen](app:settings/members?focus=add) unter [Mitglieder](app:settings/members) öffnet einen Dialog mit den Tabs **Link teilen** und **E-Mails senden**. Neue Mitglieder warten mit dem Status **Wartet auf Freigabe**, bis ein Mitglied mit **Bearbeiten** bei **Mitglieder & Rollen** sie öffnet, ihnen eine **Rolle** gibt und **Status** auf **Aktiv** setzt.
 
 ## Können sich Nutzer mit Google oder Microsoft anmelden? [#can-users-sign-in-with-google-or-microsoft]
 

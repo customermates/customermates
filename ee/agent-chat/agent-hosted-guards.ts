@@ -1,4 +1,4 @@
-import { jsonObject } from "./agent-json";
+import { jsonObject } from "@/core/utils/json-object";
 
 export const ROUTINE_DRAFT_GUARD_MESSAGE =
   "A routine created by the assistant must state enabled explicitly: pass enabled false to save it as a draft the user can activate, or enabled true only when the user explicitly asked to activate it.";

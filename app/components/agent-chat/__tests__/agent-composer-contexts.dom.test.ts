@@ -118,7 +118,7 @@ describe("AgentComposerContexts", () => {
     for (const chip of chips) {
       expect(chip.className).toContain("me-1.5");
       expect(chip.className).toContain("my-px");
-      expect(chip.className).toContain("px-[5px]");
+      expect(chip.className).toContain("px-1.25");
     }
     expect(group?.textContent).toContain("Ada Lovelace");
     expect(group?.textContent).not.toContain("Contact:");

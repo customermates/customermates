@@ -389,7 +389,7 @@ export const pt: Strings = {
         "O Mate prepara rascunhos para que as respostas saiam rápido, e o Max decide o que é enviado. Esta página lista o que conferir em um rascunho e o que é sempre decisão do Max.",
         "",
         "## Passos",
-        "1. Abra o rascunho na própria conversa e leia-o diante de todo o histórico. A rotina escolhe os projetos com vencimento hoje e as conversas em que o cliente escreveu por último, como explica [Como nossos agentes trabalham com este CRM](wiki:agents).",
+        "1. Abra o rascunho na própria conversa e leia-o diante de todo o histórico. A automação escolhe os projetos com vencimento hoje e as conversas em que o cliente escreveu por último, como explica [Como nossos agentes trabalham com este CRM](wiki:agents).",
         "2. Confira nomes, datas e números com o projeto: os honorários devem corresponder à opção do projeto e os dias às [Diárias e opções de honorários](wiki:rates).",
         "3. Ajuste o texto ao nosso [tom de voz](wiki:voice) e apague tudo o que não prometemos.",
         "4. Envie você mesmo. Um rascunho não enviado não é uma resposta; se precisar de mais tempo, coloque a data do próximo passo para amanhã.",
@@ -750,7 +750,7 @@ export const pt: Strings = {
     codex:
       "Ele organiza exportações e importações pelo terminal, por exemplo uma planilha de margens enviada por um cliente, e grava o resultado como nota.",
     followUp:
-      "A rotina “Toda manhã, rascunhar follow-ups dos projetos com prazo hoje” roda todo dia útil de manhã. Ela procura projetos cuja data do próximo passo é hoje ou anterior e conversas por e-mail em que o cliente escreveu por último, e salva no máximo três rascunhos de resposta nessas conversas. Os rascunhos ficam na Caixa de entrada até o Max ler, editar e enviar; a rotina nunca envia nada e pula uma conversa que já termina em rascunho.",
+      "A automação “Toda manhã, rascunhar follow-ups dos projetos com prazo hoje” roda todo dia útil de manhã. Ela procura projetos cuja data do próximo passo é hoje ou anterior e conversas por e-mail em que o cliente escreveu por último, e salva no máximo três rascunhos de resposta nessas conversas. Os rascunhos ficam na Caixa de entrada até o Max ler, editar e enviar; a automação nunca envia nada e pula uma conversa que já termina em rascunho.",
   },
   mateReferences: {
     title: "Referências de fusões para a Marinho",

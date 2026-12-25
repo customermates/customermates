@@ -11,16 +11,18 @@ import { ASSET_LOCALES } from "@/i18n/locale-registry";
 import {
   HOMEPAGE_CAPTURE_EVIDENCE,
   HOMEPAGE_CAPTURE_PROVENANCE,
-} from "@/app/[locale]/(static)/components/homepage-capture-provenance";
-import { HOMEPAGE_CAPTURES, type HomepageCaptureName } from "@/app/[locale]/(static)/components/homepage-captures";
+  HOMEPAGE_CAPTURE_SHA256,
+} from "@/components/marketing/homepage-capture-provenance";
+import { HOMEPAGE_CAPTURES, type HomepageCaptureName } from "@/components/marketing/homepage-captures";
 
 const HOMEPAGE_ROOT = join(REPO_ROOT, "app", "[locale]", "(static)");
 const COMPONENT_ROOT = join(HOMEPAGE_ROOT, "components");
+const MARKETING_ROOT = join(REPO_ROOT, "components", "marketing");
 const CAPTURE_ROOT = join(REPO_ROOT, "public", "captures");
 const globalStyles = readFileSync(join(REPO_ROOT, "styles", "globals.css"), "utf8");
 const englishHomepage = readFileSync(join(REPO_ROOT, "content", "homepage", "en", "homepage.mdx"), "utf8");
 const germanHomepage = readFileSync(join(REPO_ROOT, "content", "homepage", "de", "homepage.mdx"), "utf8");
-const motionSource = readFileSync(join(COMPONENT_ROOT, "homepage-motion.ts"), "utf8");
+const motionSource = readFileSync(join(MARKETING_ROOT, "homepage-motion.ts"), "utf8");
 const previewBoundarySource = [
   readFileSync(join(REPO_ROOT, "proxy.ts"), "utf8"),
   readFileSync(join(REPO_ROOT, "app", "components", "navigation", "navigation-switch.tsx"), "utf8"),
@@ -28,6 +30,10 @@ const previewBoundarySource = [
 
 function readComponent(file: string) {
   return readFileSync(join(COMPONENT_ROOT, file), "utf8");
+}
+
+function readMarketingComponent(file: string) {
+  return readFileSync(join(MARKETING_ROOT, file), "utf8");
 }
 
 function readOpeningElementContaining(source: string, marker: string) {
@@ -48,22 +54,23 @@ function pngDimensions(file: Buffer) {
 
 const page = readFileSync(join(HOMEPAGE_ROOT, "page.tsx"), "utf8");
 const components = [
-  "homepage-capture-image.tsx",
-  "homepage-closing.tsx",
-  "homepage-follow-up-desk.tsx",
-  "homepage-follow-up.tsx",
-  "homepage-hero.tsx",
-  "homepage-hero-drift.tsx",
-  "homepage-hero-particles.tsx",
-  "homepage-hero-picker.tsx",
-  "homepage-mate-bubble.tsx",
-  "homepage-pillars.tsx",
-  "homepage-plans.tsx",
-  "homepage-product-stage.tsx",
-  "homepage-proof-partners.tsx",
-  "homepage-viewport-video.tsx",
-  "homepage-workspace-generator.tsx",
-].map(readComponent);
+  ...[
+    "homepage-capture-image.tsx",
+    "homepage-closing.tsx",
+    "homepage-follow-up-desk.tsx",
+    "homepage-follow-up.tsx",
+    "homepage-hero.tsx",
+    "homepage-hero-drift.tsx",
+    "homepage-hero-picker.tsx",
+    "homepage-mate-bubble.tsx",
+    "homepage-pillars.tsx",
+    "homepage-plans.tsx",
+    "homepage-product-stage.tsx",
+    "homepage-proof-partners.tsx",
+    "homepage-workspace-generator.tsx",
+  ].map(readComponent),
+  ...["homepage-hero-particles.tsx", "homepage-viewport-video.tsx"].map(readMarketingComponent),
+];
 const componentSource = components.join("\n");
 const captureNames = Object.keys(HOMEPAGE_CAPTURES) as HomepageCaptureName[];
 
@@ -119,7 +126,7 @@ describe("homepage visual-system adoption", () => {
           const file = readFileSync(join(CAPTURE_ROOT, theme, `${name}-${locale}.png`));
 
           expect(createHash("sha256").update(new Uint8Array(file)).digest("hex"), `${theme}/${name}-${locale}`).toBe(
-            evidence.sha256[locale][theme],
+            HOMEPAGE_CAPTURE_SHA256[name][locale][theme],
           );
           expect(pngDimensions(file), `${theme}/${name}-${locale}`).toEqual(HOMEPAGE_CAPTURES[name][locale]);
         }
@@ -128,8 +135,10 @@ describe("homepage visual-system adoption", () => {
   });
 
   it("keeps capture evidence out of the client bundle", () => {
-    expect(readComponent("homepage-captures.ts")).not.toMatch(/sha256|scenario|[0-9a-f]{64}/u);
-    expect(componentSource).not.toContain("homepage-capture-provenance");
+    for (const file of ["homepage-captures.ts", "homepage-captures.json"]) {
+      expect(readMarketingComponent(file), file).not.toMatch(/capture-run|sha256|scenario|[0-9a-f]{64}/u);
+    }
+    expect(componentSource).not.toMatch(/homepage-capture-(?:provenance|run)/u);
   });
 
   it("renders captures in both themes and swaps to phone captures on small screens", () => {
@@ -156,17 +165,16 @@ describe("homepage visual-system adoption", () => {
     expect(stage).toContain("PRODUCT_STAGE_INTERVAL_MS = 6_000");
     expect(stage).toContain("useHomepageMotion<HTMLDivElement>()");
     expect(stage).toContain("const autoAdvance = shouldAnimate && !stopped && !hovered;");
-    expect(stage).toContain("window.matchMedia?.(LIVE_STAGE_MEDIA)");
+    expect(stage).toContain("const live = liveRequested && embed && liveViewport;");
     expect(solutionStage).toContain("demoBaseUrl={homepageDemoBaseUrl()}");
     expect(stage).toContain('role="tablist"');
     expect(stage).toContain('role="tab"');
     expect(stage).toContain('role="tabpanel"');
     expect(stage).toContain("aria-selected={isActive}");
     expect(stage).toContain("inert={index !== activeIndex}");
-    expect(stage).toContain("tabIndex={index === activeIndex ? 0 : -1}");
+    expect(stage).toContain("tabIndex={isActive ? 0 : -1}");
     expect(stage).toContain("index === activeIndex || loadedTabs.has(index)");
-    expect(stage).toContain("onFocus={stopOnVisitorFocus}");
-    expect(stage).toContain("if (event.target instanceof HTMLIFrameElement && !hovered) return;");
+    expect(stage).toContain("onFocus={() => setStopped(true)}");
     expect(stage).toContain("onMouseEnter={() => setHovered(true)}");
     expect(stage).toContain("list.scrollTo(");
     expect(stage).not.toContain("scrollIntoView");
@@ -174,13 +182,12 @@ describe("homepage visual-system adoption", () => {
     expect(stage).toContain("autoAdvance && !shouldReduceMotion");
     expect(stage).not.toContain("aria-live");
     expect(stage).toContain("eager={index === 0}");
-    expect(stage).toContain("if (window.matchMedia?.(LIVE_STAGE_MEDIA).matches) setLive(true);");
-    expect(stage).not.toContain("glass-surface pointer-events-none absolute");
+    expect(stage).not.toContain("mk-glass pointer-events-none absolute");
     expect(stage).toContain("STAGE_MAX_TILT_DEG = 12");
     expect(stage).toContain("STAGE_MIN_SCALE = 0.94");
     expect(stage).toContain("lg:[transform:rotateX(var(--stage-tilt,0deg))_scale(var(--stage-scale,1))]");
     expect(stage).toContain('frame.closest("[data-public-scrollport]") ?? window');
-    expect(stage).not.toMatch(/MousePointerClick|onPointerEnter=\{goLive\}/u);
+    expect(stage).not.toMatch(/onPointerEnter|preconnect/u);
     expect(motionSource).toContain("HOMEPAGE_MOTION_VISIBILITY_AMOUNT = 0.35");
     expect(motionSource).toContain("useInView");
     expect(motionSource).toContain("useReducedMotion");
@@ -191,8 +198,8 @@ describe("homepage visual-system adoption", () => {
   it("opens with a centered hero: the claim and template picker over a large particle C, app icons drifting beside it", () => {
     const hero = readComponent("homepage-hero.tsx");
     const picker = readComponent("homepage-hero-picker.tsx");
-    const particles = readComponent("homepage-hero-particles.tsx");
-    const engine = readComponent("homepage-hero-particles-engine.ts");
+    const particles = readMarketingComponent("homepage-hero-particles.tsx");
+    const engine = readMarketingComponent("homepage-hero-particles-engine.ts");
 
     expect(hero.match(/<h1\b/gu)).toHaveLength(1);
     expect(hero).not.toContain("<MarketingHero");
@@ -264,7 +271,7 @@ describe("homepage visual-system adoption", () => {
   });
 
   it("autoplays the walkthrough only while it is meaningfully visible", () => {
-    const viewportVideo = readComponent("homepage-viewport-video.tsx");
+    const viewportVideo = readMarketingComponent("homepage-viewport-video.tsx");
 
     expect(viewportVideo).toContain("IntersectionObserver");
     expect(viewportVideo).toContain("AUTOPLAY_VISIBILITY_THRESHOLD = HOMEPAGE_MOTION_VISIBILITY_AMOUNT");
@@ -280,32 +287,29 @@ describe("homepage visual-system adoption", () => {
 
   it("keeps one live workspace in the product stage and links every capture to it", () => {
     const stage = readComponent("homepage-product-stage.tsx");
-    const proof = readFileSync(join(REPO_ROOT, "components", "marketing", "product-film.tsx"), "utf8");
-    const viewportVideo = readComponent("homepage-viewport-video.tsx");
-    const hero = readComponent("homepage-hero.tsx");
+    const proof = readMarketingComponent("product-film.tsx");
+    const viewportVideo = readMarketingComponent("homepage-viewport-video.tsx");
 
     expect(existsSync(join(COMPONENT_ROOT, "homepage-live-demo.tsx"))).toBe(false);
     expect(existsSync(join(COMPONENT_ROOT, "hero-demo-iframe.tsx"))).toBe(false);
-    expect(componentSource.match(/<iframe\b/gu)).toHaveLength(1);
+    expect(componentSource).not.toMatch(/<iframe\b/u);
+    expect(componentSource.match(/<LiveDemoFrame\b/gu)).toHaveLength(1);
+    expect(stage).toContain("<LiveDemoFrame");
     expect(stage).toContain("id={PRODUCT_DEMO_ANCHOR}");
-    expect(stage).toContain('sandbox="allow-scripts allow-same-origin allow-popups allow-forms"');
     expect(stage).toContain("agentChat=closed");
     expect(stage).toContain('window.addEventListener("hashchange", openFromHash)');
     expect(proof).not.toMatch(/tone=/u);
     expect(proof.match(/<HomepageViewportVideo\b/gu)).toHaveLength(1);
     expect(proof).not.toMatch(/<iframe\b/u);
     expect(viewportVideo.match(/<video\b/gu)).toHaveLength(1);
-    expect(hero).not.toMatch(/<iframe\b/u);
   });
 
   it("frames every product capture in one window language on a lit panel", () => {
     const stage = readComponent("homepage-product-stage.tsx");
-    const productWindow = readFileSync(join(REPO_ROOT, "components", "marketing", "product-window.tsx"), "utf8");
+    const productWindow = readMarketingComponent("product-window.tsx");
 
     expect(stage).toContain("<ProductWindow");
-    expect(stage).toContain("LIVE_REVEAL_DELAY_MS = 500");
-    expect(stage).toContain("onLoad={() => revealLive(index)}");
-    expect(stage).toContain("live && liveMounted.has(index)");
+    expect(stage).toContain("live && (index === activeIndex || liveShown.has(index))");
     expect(productWindow).not.toContain("data-homepage-window-chrome");
     expect(stage).toContain("LIVE_VIEWPORT = { maxWidth: 1440, minScale: 0.8, minWidth: 1120, ratio: 1.6 }");
     expect(stage).toContain('inbox: "/inbox?threadId=latest"');

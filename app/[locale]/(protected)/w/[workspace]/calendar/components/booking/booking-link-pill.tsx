@@ -6,7 +6,7 @@ import { Check, Copy } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { runUserAction } from "@/core/errors/report-application-error";
-import { useCopyToClipboard } from "@/core/utils/use-copy-to-clipboard";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 
 const COPIED_MS = 2000;
 

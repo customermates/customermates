@@ -16,11 +16,11 @@ export async function SourceBadge({ className }: Props) {
   const formattingTag = formattingTagFor(contentLocaleOrDefault(locale));
 
   return (
-    <div className={`homepage-hero-badge mb-[24px] ${className ?? ""}`} data-source-badge="">
+    <div className={`homepage-hero-badge mb-6 ${className ?? ""}`} data-source-badge="">
       <AppLink
         external
         appearance="unstyled"
-        className="inline-flex items-center gap-2 transition-colors hover:text-foreground focus-visible:text-foreground"
+        className="inline-flex items-center gap-2 rounded-full transition-colors hover:text-foreground focus-visible:text-foreground"
         href={GITHUB_REPOSITORY_URL}
       >
         <span aria-hidden className="homepage-hero-badge-icon">

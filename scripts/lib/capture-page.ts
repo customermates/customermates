@@ -8,16 +8,19 @@ import { captureNavigationUrl } from "./capture-solutions-options";
 import { isPathInside } from "./path-boundary";
 
 import { solutionDataLocaleForUiLocale, type SolutionId } from "@/core/solutions/solution-catalog";
+import { MINUTE_MS } from "@/core/utils/date";
 import { formattingTagFor, isLocaleCode } from "@/i18n/locale-registry";
 import { SYNTHETIC_AVATAR_ORIGIN } from "@/prisma/seeds/avatars";
 import { SOLUTION_DEFINITIONS } from "@/prisma/seeds/solutions/definitions";
 
-const READY_TIMEOUT_MS = 60_000;
+const READY_TIMEOUT_MS = MINUTE_MS;
 const STABLE_SAMPLES = 3;
 const STABLE_SAMPLE_INTERVAL_MS = 400;
 const NAVIGATION_TIMEOUT_MS = 90_000;
 const CAPTURE_ATTEMPTS = 3;
-const HIDE_DEV_OVERLAY_CSS = "nextjs-portal { display: none !important; }";
+// The overlay of the development server, and the demo's invitation at the foot of the side menu: the live demo that opens
+// over a still runs in a frame, where the invitation is not shown.
+export const HIDE_CSS = "nextjs-portal, div:has(> [data-demo-signup]) { display: none !important; }";
 const PUBLIC_ROOT = join(process.cwd(), "public");
 const AVATAR_ROOT = join(PUBLIC_ROOT, "demo", "avatars");
 
@@ -55,6 +58,15 @@ async function waitForStableGeometry(page: Page): Promise<void> {
   await page.mouse.move(0, 0);
 }
 
+// A conversation whose mails grow while it opens can stop above its end; the button it then shows leads there.
+async function goToTheNewestMessage(page: Page): Promise<void> {
+  const button = page.locator('main [data-scroll-return="bottom"]');
+  if (!(await button.isVisible())) return;
+  await button.click();
+  await button.waitFor({ state: "detached", timeout: READY_TIMEOUT_MS });
+  await waitForStableGeometry(page);
+}
+
 export async function newCaptureContext(
   browser: Browser,
   look: CaptureLook,
@@ -90,7 +102,7 @@ export async function openReadyPage(
   const landed = new URL(page.url()).pathname;
   if (landed !== expected) throw new Error(`${key}: landed on ${landed}, expected ${expected}`);
 
-  await page.addStyleTag({ content: HIDE_DEV_OVERLAY_CSS });
+  await page.addStyleTag({ content: HIDE_CSS });
   await page.waitForFunction(
     (visible) =>
       document.fonts.status === "loaded" &&
@@ -104,7 +116,16 @@ export async function openReadyPage(
     { timeout: READY_TIMEOUT_MS },
   );
   await waitForStableGeometry(page);
+  await goToTheNewestMessage(page);
   return page;
+}
+
+// The rule goes with every picture as well: one that was only added to the page is gone after the next navigation.
+export function takeStill(
+  page: Page,
+  clip?: { height: number; width: number; x: number; y: number },
+): Promise<Buffer> {
+  return page.screenshot({ animations: "disabled", caret: "hide", clip, style: HIDE_CSS, type: "png" });
 }
 
 export async function withRetries<T>(key: string, run: () => Promise<T>): Promise<T> {

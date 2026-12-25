@@ -47,7 +47,7 @@ export function reviewBaseSha(): string {
 
 export function mergeBaseSha(): string {
   const supplied = process.env.CONVENTION_MERGE_BASE?.trim();
-  if (supplied) return verifiedCommit(supplied, "CONVENTION_MERGE_BASE", "migration order");
+  if (supplied) return verifiedCommit(supplied, "CONVENTION_MERGE_BASE", "what this change adds");
   try {
     return git("merge-base", "HEAD", MAIN_BRANCH).trim();
   } catch {
@@ -70,8 +70,15 @@ export function listMergeBaseFiles(dir: string): string[] {
   return filesAt(mergeBaseSha(), dir);
 }
 
+function sourceAt(commit: string, path: string): string | undefined {
+  if (!git("ls-tree", "--name-only", commit, "--", path).trim()) return undefined;
+  return git("show", `${commit}:${path}`);
+}
+
 export function readBaseSource(path: string): string | undefined {
-  const base = reviewBaseSha();
-  if (!git("ls-tree", "--name-only", base, "--", path).trim()) return undefined;
-  return git("show", `${base}:${path}`);
+  return sourceAt(reviewBaseSha(), path);
+}
+
+export function readMergeBaseSource(path: string): string | undefined {
+  return sourceAt(mergeBaseSha(), path);
 }

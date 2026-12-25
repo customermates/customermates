@@ -101,7 +101,7 @@ test("renders change values with the shared value renderers on every activity su
   await page.goto(companyPath(companyId, "/settings/activity"));
   const feed = page.locator('[data-slot="feed-container"]');
 
-  const { detail: userEntry, ...userEntryOpened } = await openEntry(page, feed, /User Updated .*Invited Member/);
+  const { detail: userEntry, ...userEntryOpened } = await openEntry(page, feed, /Member updated .*Invited Member/);
   await expect(chip(userEntry, "Waiting for approval")).toHaveAttribute("data-variant", "warning");
   await expect(chip(userEntry, "Active")).toHaveAttribute("data-variant", "success");
   await expect(userEntry.locator("[data-change-arrow]")).not.toHaveCount(0);
@@ -109,19 +109,19 @@ test("renders change values with the shared value renderers on every activity su
   await userEntry.screenshot({ path: testInfo.outputPath("user-updated.png"), animations: "disabled" });
   await closeEntry(page, userEntryOpened);
 
-  const { detail: webhookEntry, ...webhookEntryOpened } = await openEntry(page, feed, /Webhook Updated/);
+  const { detail: webhookEntry, ...webhookEntryOpened } = await openEntry(page, feed, /Webhook updated/);
   await expect(webhookEntry.getByText("Yes", { exact: true })).toBeVisible();
   await expect(webhookEntry.getByText("No", { exact: true })).toBeVisible();
   await closeEntry(page, webhookEntryOpened);
 
-  const { detail: createdWebhook, ...createdWebhookOpened } = await openEntry(page, feed, /Webhook Created/);
+  const { detail: createdWebhook, ...createdWebhookOpened } = await openEntry(page, feed, /Webhook created/);
   await expect(chip(createdWebhook, "Record created")).toBeVisible();
   await expect(createdWebhook.locator("[data-change-arrow]")).toHaveCount(0);
   await expect(createdWebhook.locator("[data-empty-value]")).toHaveCount(0);
   await expect(createdWebhook.getByText("—", { exact: true })).toHaveCount(0);
   await closeEntry(page, createdWebhookOpened);
 
-  const { detail: roleEntry, ...roleEntryOpened } = await openEntry(page, feed, /Role Created .*Value readers/);
+  const { detail: roleEntry, ...roleEntryOpened } = await openEntry(page, feed, /Role created .*Value readers/);
   await expect(chip(roleEntry, "Value readers")).toBeVisible();
   await closeEntry(page, roleEntryOpened);
 
@@ -148,7 +148,7 @@ test("renders change values with the shared value renderers on every activity su
   const editor = page.getByRole("dialog");
   await editor.locator("#widget-kind-activityTimeline").click();
   await editor.getByRole("textbox", { name: "Name", exact: false }).fill("Value history");
-  await editor.getByRole("combobox", { name: "Record types", exact: true }).click();
+  await editor.getByRole("combobox", { name: "Lists", exact: true }).click();
   await page.locator('[data-slot="popover-content"]').getByRole("combobox").fill("Deals");
   await page.getByRole("option", { name: "Deals", exact: true }).click();
   await page.keyboard.press("Escape");

@@ -1,5 +1,5 @@
 import type { RouteGuardService } from "@/features/auth/route-guard.service";
-import type { Redirect } from "@/core/auth/auth-outcome";
+import type { ActionOutcome } from "@/core/auth/auth-outcome";
 import type { CompleteOnboardingWizardRepo } from "./complete-onboarding-wizard.repo";
 
 import { runWithTenant } from "@/core/decorators/tenant-context";
@@ -14,7 +14,7 @@ export class CompleteOnboardingWizardInteractor {
     private routeGuardService: RouteGuardService,
   ) {}
 
-  async invoke(): Promise<{ ok: true; data: { redirectTo: "/" } } | Redirect> {
+  async invoke(): ActionOutcome<{ redirectTo: "/" }> {
     const resolution = await this.routeGuardService.resolveAccountState();
     if (resolution.state !== "onboarding") return redirectTo(accountStateRedirect(resolution.state) ?? "/");
     const user = resolution.user;

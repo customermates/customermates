@@ -3,11 +3,11 @@ import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { UNLIMITED_PLAN_LIMITS, type PlanLimitsService } from "@/ee/subscription/plan-limits.service";
 import type { RegisterUserCompanyRepo } from "./register-user-company.repo";
 import type { RegisterUserRepo } from "./register-user.repo";
-import type { Data, Validated } from "@/core/validation/validation.utils";
+import type { Data } from "@/core/validation/validation.utils";
 import type { AuthService } from "@/features/auth/auth.service";
 import type { EventService } from "@/features/event/event.service";
 import type { RouteGuardService } from "@/features/auth/route-guard.service";
-import type { Redirect } from "@/core/auth/auth-outcome";
+import type { ActionOutcome } from "@/core/auth/auth-outcome";
 import type { WorkspaceRegistrationService } from "./workspace-registration.service";
 import type { OnboardingFunnelRepo } from "@/features/onboarding-funnel/onboarding-funnel.repo";
 
@@ -35,6 +35,7 @@ import {
 } from "@/features/acquisition/ad-attribution.schema";
 import { RegistrationSignupSourceSchema, type RegistrationSignupSource } from "@/features/acquisition/signup-source";
 import { TEMPLATE_SLUGS, type TemplateSlug } from "@/core/templates/template-slugs";
+import { memberName } from "@/core/utils/member-name";
 import { startsWithTrial } from "@/features/workspace/workspace-trial-policy";
 import { workspaceCreationRefusal } from "@/features/workspace/workspace-creation-limit";
 import { WorkspaceNameSchema } from "@/features/workspace/workspace.schema";
@@ -109,10 +110,7 @@ export class RegisterUserInteractor {
     private funnel?: Pick<OnboardingFunnelRepo, "recordFunnelEventUnscoped">,
   ) {}
 
-  async invoke(
-    data: RegisterUserData,
-    context: RegistrationContext,
-  ): Promise<Awaited<Validated<RegisterUserResult>> | Redirect> {
+  async invoke(data: RegisterUserData, context: RegistrationContext): ActionOutcome<RegisterUserResult> {
     const resolution = await this.routeGuardService.resolveAccountState();
     if (!resolution.sessionUser) return redirectTo("/auth/signin");
     if (resolution.state !== "unregistered") return redirectTo(accountStateRedirect(resolution.state) ?? "/");
@@ -132,7 +130,7 @@ export class RegisterUserInteractor {
   }
 
   @Validate(RegistrationSchema)
-  private async register(data: RegistrationData): Promise<Awaited<Validated<RegisterUserResult>> | Redirect> {
+  private async register(data: RegistrationData): ActionOutcome<RegisterUserResult> {
     const plannedCompanyId =
       data.target.type === "invitation"
         ? data.target.companyId
@@ -150,7 +148,7 @@ export class RegisterUserInteractor {
   private async registerLocked(
     data: RegistrationData,
     plannedCompanyId: string | null | undefined,
-  ): Promise<Awaited<Validated<RegisterUserResult>> | Redirect> {
+  ): ActionOutcome<RegisterUserResult> {
     const {
       sessionUserId,
       sessionEmailVerified,
@@ -278,7 +276,7 @@ export class RegisterUserInteractor {
       runAfterResponse(() =>
         this.authService.sendNewUserNotificationEmail({
           email: tenantUser.email,
-          name: `${tenantUser.firstName} ${tenantUser.lastName}`,
+          name: memberName(tenantUser),
           signup:
             target.type === "createCompany"
               ? {

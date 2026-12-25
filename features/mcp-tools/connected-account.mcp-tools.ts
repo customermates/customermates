@@ -96,7 +96,7 @@ export const manageConnectedAccountsTool = {
   name: "manage_connected_accounts",
   title: "Manage connected accounts",
   description:
-    "Lists and changes the settings of connected email and chat accounts, as on the Channels & calendars settings page. " +
+    "Lists and changes the settings of connected email and chat accounts, as on the Connections settings page. " +
     "list returns the caller's connected accounts with status, owner, sharing, email folders, the folder ids that sync, the signature and emailSettings. " +
     "lastSyncedAt is the time the account's last history import finished, not the time of its newest message: a message that arrives later leaves it unchanged. " +
     "The other actions change only accounts owned by the caller: set_folders replaces the synced folder ids, and newly enabled folders sync in the background; " +

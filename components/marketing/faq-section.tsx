@@ -5,6 +5,7 @@ import { AppLink } from "@/components/shared/app-link";
 import { Faq, FaqItem } from "./faq";
 import { MarketingSection } from "./marketing-section";
 import { SectionHeader } from "./section-header";
+import { TextWithMailLink } from "./text-with-mail-link";
 
 type FAQItem = {
   content: string;
@@ -24,14 +25,18 @@ export async function FAQSection({ faqs, showHeader = true, title }: Props) {
   const t = await getTranslations();
 
   return (
-    <MarketingSection className={showHeader ? "mk-section" : "mk-section-tight pt-0"} id="faq">
+    <MarketingSection
+      className={showHeader ? "mk-section" : "mk-section-tight"}
+      id="faq"
+      spaceTop={showHeader ? undefined : "none"}
+    >
       {showHeader ? <SectionHeader eyebrow={t("FAQSection.label")} title={title ?? t("FAQSection.title")} /> : null}
 
-      <div className="mx-auto max-w-[48rem]">
+      <div className="mx-auto max-w-3xl">
         <Faq>
           {faqs.map((faq) => (
             <FaqItem key={faq.id} question={faq.title}>
-              {faq.content}
+              <TextWithMailLink>{faq.content}</TextWithMailLink>
             </FaqItem>
           ))}
         </Faq>

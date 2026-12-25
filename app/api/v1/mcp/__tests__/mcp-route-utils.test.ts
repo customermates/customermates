@@ -58,10 +58,6 @@ vi.mock("@/core/observability/server", () => sentry);
 vi.mock("@/ee/subscription/integration-request-limiter", () => requestLimit);
 vi.mock("@/env", () => ({ env: { BASE_URL: "http://localhost:4105" } }));
 vi.mock("@/core/di", () => ({
-  getUpsertCustomColumnInteractor: vi.fn(),
-  getGetCustomColumnsInteractor: vi.fn(),
-  getGetCustomColumnsByEntityTypeInteractor: vi.fn(),
-  getDeleteCustomColumnInteractor: vi.fn(),
   getAuthService: () => apiKeys,
   getMcpWorkspaceAccessService: () => access,
   getAuthorizeMcpConnectionInteractor: () => ({ invoke: apiKeys.authorize }),

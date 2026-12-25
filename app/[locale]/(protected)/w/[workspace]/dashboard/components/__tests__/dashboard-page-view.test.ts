@@ -1,6 +1,6 @@
 import type { PageStateProps } from "@/components/page-state/page-state";
 import type { WidgetDto } from "@/features/widget/widget.schema";
-import type { ReactElement, ReactNode } from "react";
+import type { ComponentType, ReactElement, ReactNode } from "react";
 
 import { WidgetKind } from "@/generated/prisma";
 import { createElement } from "react";
@@ -9,7 +9,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const harness = vi.hoisted(() => ({
   add: vi.fn(),
+  availableKinds: [] as string[],
   getRootStore: vi.fn(),
+  gridLoading: (() => null) as ComponentType,
   gridProps: vi.fn(),
   isTouchDevice: false,
   onLayoutChange: vi.fn(),
@@ -26,12 +28,13 @@ vi.mock("next-intl", () => ({
 }));
 
 vi.mock("next/dynamic", () => ({
-  default:
-    () =>
-    ({ children, ...props }: { children?: ReactNode }) => {
+  default: (_load: unknown, { loading }: { loading?: ComponentType }) => {
+    if (loading) harness.gridLoading = loading;
+    return ({ children, ...props }: { children?: ReactNode }) => {
       harness.gridProps(props);
       return createElement("div", { "data-responsive-grid": true }, children);
-    },
+    };
+  },
 }));
 
 vi.mock("@/app/components/topbar-actions-context", () => ({
@@ -73,6 +76,12 @@ vi.mock("../widget-modal", () => ({
   WidgetModal: () => createElement("div", { "data-widget-modal": true }),
 }));
 
+vi.mock("../widget-modal.store", () => ({
+  WidgetModalStore: vi.fn(function widgetModalStore() {
+    return { add: harness.add, availableKinds: harness.availableKinds };
+  }),
+}));
+
 import { DashboardPageView } from "../dashboard-page-view";
 
 type RequestStatus = "uninitialized" | "ready" | "refresh-error";
@@ -103,16 +112,9 @@ function renderDashboard(
     refreshQuery: harness.refreshQuery,
     setItems: vi.fn(),
   };
-  const widgetModalStore = {
-    add: harness.add,
-    availableEntityTypes: options.canAdd === false ? [] : ["contact"],
-    availableKinds: options.canAdd === false ? [] : [WidgetKind.chart],
-    loadById: vi.fn(),
-    setExpandedSection: vi.fn(),
-  };
+  harness.availableKinds = options.canAdd === false ? [] : [WidgetKind.chart];
   harness.isTouchDevice = options.touch ?? false;
   harness.getRootStore.mockReturnValue({
-    widgetModalStore,
     widgetsStore,
     recordWorkspaceStore: { navigation: options.navigation ?? null },
   });
@@ -151,6 +153,17 @@ describe("DashboardPageView", () => {
     expect(html).toContain("data-skeleton-motion");
     expect(html).toContain('data-widget-modal="true"');
     expect(latestTopBar()).toBeNull();
+  });
+
+  it("keeps the placeholders until the code of the grid has loaded, and does not build them up again", () => {
+    const html = renderToStaticMarkup(createElement(harness.gridLoading));
+
+    expect(html).toContain('data-page-state="loading"');
+    expect(html).toContain('role="status"');
+    expect(html).toContain('data-dashboard-page-skeleton="true"');
+    expect(html).toContain("data-loading-shape");
+    expect(html).not.toContain("data-page-skeleton-loading");
+    expect(html).not.toContain("data-page-skeleton-empty");
   });
 
   it("renders an actionable error branch and keeps the modal mounted", () => {

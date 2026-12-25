@@ -222,6 +222,33 @@ describe("xlsx workbook reading", () => {
     expect(await readSpreadsheetWorkbook("far-over.csv", csv(60000))).toEqual({ ok: false, problem: "tooManyRows" });
   });
 
+  it("takes a sheet up to the column limit, with blank columns behind it, and refuses a value beyond it", async () => {
+    const row = (columns: number, blanks = 0) => [
+      ...Array.from({ length: columns }, (_, index) => `Value ${index + 1}`),
+      ...Array.from({ length: blanks }, () => ""),
+    ];
+    const csv = (rows: string[][]) =>
+      readSpreadsheetWorkbook(
+        "list.csv",
+        new TextEncoder().encode(rows.map((cells) => cells.join(";")).join("\n")).buffer,
+      );
+    const xlsx = async (rows: string[][]) =>
+      readSpreadsheetWorkbook(
+        "list.xlsx",
+        await buffer((workbook) => {
+          const sheet = workbook.addWorksheet("list");
+          for (const cells of rows) sheet.addRow(cells);
+        }),
+      );
+    for (const read of [csv, xlsx]) {
+      const full = await read([row(200, 30), row(200, 30)]);
+      expect(full.ok && full.workbook.sheets[0].headers).toEqual(row(200));
+      expect(full.ok && full.workbook.sheets[0].rows[0].cells).toEqual(row(200));
+      expect(await read([row(201), row(1)])).toEqual({ ok: false, problem: "tooManyColumns" });
+      expect(await read([row(3), row(3), row(201)])).toEqual({ ok: false, problem: "tooManyColumns" });
+    }
+  });
+
   it("names a CSV sheet after its file and rejects an empty one", async () => {
     const csv = new TextEncoder().encode("Name;Notes\nAtlas;\n").buffer;
     const result = await readSpreadsheetWorkbook("Leads.csv", csv);
@@ -229,6 +256,42 @@ describe("xlsx workbook reading", () => {
     expect(await readSpreadsheetWorkbook("Leads.csv", new TextEncoder().encode("Name\n").buffer)).toEqual({
       ok: false,
       problem: "empty",
+    });
+  });
+
+  it("keeps the separators, quotation marks and line breaks inside a quoted CSV cell", async () => {
+    const csv = 'Name,Notes,Amount\r\n"Müller, Anna","She said ""hi""\nthen left",12\r\nBob,,3\r\n';
+    const result = await readSpreadsheetWorkbook("contacts.csv", new TextEncoder().encode(csv).buffer);
+    expect(result.ok && result.workbook.sheets).toEqual([
+      {
+        name: "contacts",
+        headers: ["Name", "Notes", "Amount"],
+        rows: [
+          { sheetRow: 2, cells: ["Müller, Anna", 'She said "hi"\nthen left', "12"] },
+          { sheetRow: 3, cells: ["Bob", null, "3"] },
+        ],
+      },
+    ]);
+  });
+
+  it("reads a tab separated UTF-16 file and a CSV file that names its separator", async () => {
+    const utf16 = Uint16Array.from("\uFEFFName\tCity\nJürgen\tKöln\n", (character) => character.charCodeAt(0)).buffer;
+    const tabs = await readSpreadsheetWorkbook("unicode.csv", utf16);
+    expect(tabs.ok && tabs.workbook.sheets[0]).toMatchObject({
+      headers: ["Name", "City"],
+      rows: [{ cells: ["Jürgen", "Köln"] }],
+    });
+    const named = await readSpreadsheetWorkbook("named.csv", new TextEncoder().encode("sep=|\nA|B\nx,y|z\n").buffer);
+    expect(named.ok && named.workbook.sheets[0]).toMatchObject({
+      headers: ["A", "B"],
+      rows: [{ cells: ["x,y", "z"] }],
+    });
+  });
+
+  it("refuses a CSV file whose bytes are not text", async () => {
+    expect(await readSpreadsheetWorkbook("Leads.csv", Uint8Array.of(0x00, 0x01, 0x02, 0x00).buffer)).toEqual({
+      ok: false,
+      problem: "unreadable",
     });
   });
 

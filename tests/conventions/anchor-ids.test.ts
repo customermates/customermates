@@ -71,10 +71,7 @@ describe("interface anchor id fidelity", () => {
     const sidebar = ["app-sidebar.tsx", "navigation/nav-header.tsx", "navigation/nav-user.tsx"]
       .map((file) => readFileSync(join(REPO_ROOT, "app", "components", file), "utf8"))
       .join("\n");
-    const settingsSections = readFileSync(
-      join(REPO_ROOT, "app", "components", "navigation", "settings-sections.ts"),
-      "utf8",
-    );
+    const settingsSections = readFileSync(join(REPO_ROOT, "core", "navigation", "settings-sections.ts"), "utf8");
     for (const key of NAV_KEYS) {
       const sectionMatch = /^settings-(.+)$/.exec(key);
       const declared = sectionMatch

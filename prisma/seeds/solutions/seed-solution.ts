@@ -6,6 +6,7 @@ import { RecordModelSchema, type RecordModel } from "@/features/records/record-m
 import { compareRecordKey } from "@/features/records/record-json";
 import { encodeRecordValue } from "@/features/records/record-storage";
 import { Prisma, type PrismaClient } from "@/generated/prisma";
+import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
 
 import type { SeedContext } from "../context";
 import {
@@ -35,7 +36,12 @@ import {
 } from "./solution-data";
 import { seedSolutionAgentApps } from "./solution-agent-apps";
 import { seedSolutionAgentRunners } from "./solution-agent-runners";
-import { seedSolutionMateChats, seedSolutionPlanner, seedSolutionTrash } from "./solution-extras";
+import {
+  seedSolutionAutomationList,
+  seedSolutionMateChats,
+  seedSolutionPlanner,
+  seedSolutionTrash,
+} from "./solution-extras";
 import { seedSolutionFiles, solutionFileValues } from "./solution-files";
 import { buildSolutionExampleForm, seedSolutionExampleForm } from "./solution-forms";
 import { buildTeamPlatformFixtures, seedSolutionPlatform } from "./solution-platform";
@@ -73,8 +79,6 @@ export function solutionWorkspaceCreatedAt(workspace: SolutionWorkspace, content
   );
   return storyMoment(oldest + 14, Number.parseInt(workspace.tag, 10) % 600);
 }
-
-const DAY = 86_400_000;
 
 /**
  * A new demo workspace gets its catalog slug in the same insert, so its URL works from the moment it exists, also
@@ -139,15 +143,15 @@ async function seedWorkspaceShell(context: SeedContext, workspace: SolutionWorks
     agreeToTerms: true,
     leftAt: null,
     agentCreditActivatedAt: createdAt,
-    onboardingWizardCompletedAt: new Date(createdAt.getTime() + 35 * 60_000),
+    onboardingWizardCompletedAt: new Date(createdAt.getTime() + 35 * MINUTE_MS),
     createdAt,
-    updatedAt: new Date(createdAt.getTime() + 30 * 60_000),
+    updatedAt: new Date(createdAt.getTime() + 30 * MINUTE_MS),
   } satisfies Prisma.UserUncheckedCreateInput;
   await reconcileDomainUserId(context, member.id, member);
   await prisma.user.upsert({ where: { id: member.id }, update: member, create: member });
 
   const colleagues = (content.members ?? []).map((colleague, index) => {
-    const joined = new Date(createdAt.getTime() + (index + 1) * DAY);
+    const joined = new Date(createdAt.getTime() + (index + 1) * DAY_MS);
     return {
       id: solutionColleagueId(workspace, colleague.key),
       companyId: workspace.companyId,
@@ -162,9 +166,9 @@ async function seedWorkspaceShell(context: SeedContext, workspace: SolutionWorks
       agreeToTerms: true,
       leftAt: null,
       agentCreditActivatedAt: joined,
-      onboardingWizardCompletedAt: new Date(joined.getTime() + 35 * 60_000),
+      onboardingWizardCompletedAt: new Date(joined.getTime() + 35 * MINUTE_MS),
       createdAt: joined,
-      updatedAt: new Date(joined.getTime() + 30 * 60_000),
+      updatedAt: new Date(joined.getTime() + 30 * MINUTE_MS),
     } satisfies Prisma.UserUncheckedCreateInput;
   });
   for (const colleague of colleagues) {
@@ -473,7 +477,7 @@ export async function seedSolutionWiki(
       where: { companyId, kind: "guide", id: { notIn: pages.map(({ id }) => id) } },
       select: { id: true },
     });
-    const created = new Date(createdAt.getTime() + (workspace.team ? 0 : DAY));
+    const created = new Date(createdAt.getTime() + (workspace.team ? 0 : DAY_MS));
     const timeline = { createdAt: created, updatedAt: created };
     const seededGuide = pages.find((page) => page.kind === "guide");
     const guideLink = (id: string) => `/wiki?page=${id})`;
@@ -502,7 +506,7 @@ async function writePresentation(
   const { companyId, tag } = workspace;
   const views = buildSolutionViews(workspace, content, model);
   await upsertFixturesById(views, ({ id, state, ...rest }) => {
-    const createdAt = new Date(solutionWorkspaceCreatedAt(workspace, content).getTime() + 2 * DAY);
+    const createdAt = new Date(solutionWorkspaceCreatedAt(workspace, content).getTime() + 2 * DAY_MS);
     const data = { companyId, ...rest, ...writeStoredState(state), createdAt, deletedAt: null };
     return prisma.dataView.upsert({ where: { id }, update: data, create: { id, ...data } });
   });
@@ -510,7 +514,7 @@ async function writePresentation(
     where: { companyId, id: { startsWith: `${SOLUTION_VIEW_GROUP}-${tag}-`, notIn: views.map(({ id }) => id) } },
   });
 
-  const widgetsCreatedAt = new Date(solutionWorkspaceCreatedAt(workspace, content).getTime() + 2 * DAY);
+  const widgetsCreatedAt = new Date(solutionWorkspaceCreatedAt(workspace, content).getTime() + 2 * DAY_MS);
   const widgets = buildSolutionWidgets(workspace, content).map((widget) => ({
     ...widget,
     createdAt: widgetsCreatedAt,
@@ -632,6 +636,7 @@ export async function seedSolutionWorkspace(
     content.webhooks ?? [],
   );
   await seedSolutionRoutines(prisma, workspace, content, data);
+  await seedSolutionAutomationList(prisma, workspace);
   await seedSolutionApiKeys(prisma, workspace, content);
   await seedSolutionAgentApps(prisma, workspace, content);
   await seedSolutionAgentRunners(prisma, workspace, content);

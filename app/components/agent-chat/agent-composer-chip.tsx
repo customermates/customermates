@@ -5,7 +5,7 @@ import type { ComponentProps } from "react";
 import { X } from "lucide-react";
 
 export const AGENT_COMPOSER_CHIP_CLASS =
-  "me-1.5 my-px h-5 max-w-full px-[5px] py-0 align-middle text-sm leading-5 font-normal";
+  "me-1.5 my-px h-5 max-w-full px-1.25 py-0 align-middle text-sm leading-5 font-normal";
 
 type RemoveProps = Omit<ComponentProps<"button">, "children" | "className" | "type" | "onClick" | "onMouseDown"> & {
   label: string;

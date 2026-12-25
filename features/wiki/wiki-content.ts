@@ -1,5 +1,5 @@
-import { editorSchema } from "@/components/editor/editor-extensions";
-import { parseMarkdownToJSON } from "@/components/editor/editor.utils";
+import { editorSchema } from "@/core/rich-text/document-schema";
+import { parseMarkdownToJSON } from "@/core/rich-text/markdown";
 
 export const WIKI_EXCERPT_MAX_LENGTH = 200;
 

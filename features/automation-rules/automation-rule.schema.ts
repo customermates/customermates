@@ -49,7 +49,6 @@ export const AUTOMATION_CONDITION_OPERATORS = [
   "before",
   "after",
 ] as const;
-export type AutomationConditionOperator = (typeof AUTOMATION_CONDITION_OPERATORS)[number];
 
 export const AUTOMATION_NOTIFY_KINDS = NOTIFICATION_KINDS;
 
@@ -462,7 +461,6 @@ export const AutomationRuleRunDtoSchema = z.object({
 export type AutomationRuleRunDto = Data<typeof AutomationRuleRunDtoSchema>;
 
 export const AUTOMATION_RUN_PAGE_SIZE = 25;
-export const AUTOMATION_RULE_PAGE_SIZE = 25;
 
 export const GetAutomationRuleRunsSchema = z
   .object({

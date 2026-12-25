@@ -41,7 +41,7 @@ export async function HomepageWorkspacePrompt({
   const t = await getTranslations("HomepageWorkspacePrompt");
 
   return (
-    <div data-homepage-prompt className="mx-auto mt-10 max-w-[48rem]">
+    <div data-homepage-prompt className="mx-auto mt-10 max-w-3xl">
       <figure data-homepage-composer className="homepage-spotlight">
         <figcaption className="sr-only">{promptLabel}</figcaption>
 
@@ -102,7 +102,7 @@ export function WorkspaceBuildSteps({ steps }: { steps: HomepageGenerator["steps
   if (!steps) return null;
 
   return (
-    <ol className="mx-auto mt-10 grid max-w-[60rem] gap-5 sm:grid-cols-3 sm:gap-8" data-workspace-steps="">
+    <ol className="mx-auto grid max-w-(--mk-panel) gap-5 sm:grid-cols-3 sm:gap-8" data-workspace-steps="">
       {steps.map((step, index) => (
         <li key={step.title} className="relative flex gap-3 text-left sm:block">
           <span

@@ -1,9 +1,14 @@
 import { describe, expect, it } from "vitest";
 
 import { SOLUTION_CAPTURE_BUDGET_BYTES } from "@/core/solutions/solution-captures";
-import { SOLUTION_CATALOG, findSolution, solutionDataLocales } from "@/core/solutions/solution-catalog";
 import {
-  SOLUTION_STAGE_IMAGE_SIZE,
+  SOLUTION_CATALOG,
+  type SolutionId,
+  findSolution,
+  solutionDataLocales,
+} from "@/core/solutions/solution-catalog";
+import {
+  SOLUTION_STAGE_SIZES,
   type SolutionStageCaptureEntry,
   type SolutionStageCaptures,
   type SolutionStageRoutes,
@@ -48,8 +53,8 @@ const routes: SolutionStageRoutes = {
 };
 
 function captured(bytes = 10): SolutionStageCaptures {
-  const entries: SolutionStageCaptureEntry[] = solutionStagePlan(routes, catalog).map((item) => ({
-    ...SOLUTION_STAGE_IMAGE_SIZE,
+  const entries: SolutionStageCaptureEntry[] = solutionStagePlan("desktop", routes, catalog).map((item) => ({
+    ...SOLUTION_STAGE_SIZES.desktop.image,
     bytes,
     key: item.key,
     route: item.route,
@@ -75,12 +80,30 @@ describe("solution product stage", () => {
   });
 
   it("captures every tab but the dashboard per asset locale of the public locales and theme", () => {
-    const plan = solutionStagePlan(routes, catalog);
-    expect(plan).toHaveLength(3 * solutionDataLocales(consultants).length * 2);
+    const plan = solutionStagePlan("desktop", routes, catalog);
+    expect(plan).toHaveLength(5 * solutionDataLocales(consultants).length * 2);
     expect(plan.some((item) => item.tab === "dashboard")).toBe(false);
     expect(plan.find((item) => item.key === "consultants:engagements:de:dark")?.src).toBe(
-      solutionStageCaptureSrc("consultants", "engagements", "de", "dark"),
+      solutionStageCaptureSrc("desktop", "consultants", "engagements", "de", "dark"),
     );
+  });
+
+  it("captures the Knowledge Base and the automations of the businesses on the home page only", () => {
+    const tabs = (id: SolutionId) =>
+      new Set(solutionStagePlan("desktop", routes, [findSolution(id)]).map((item) => item.tab));
+    expect(tabs("consultants")).toEqual(new Set(["engagements", "inbox", "calendar", "knowledge", "automations"]));
+    expect(tabs("whatsapp-crm")).toEqual(new Set(["pipeline", "inbox", "calendar"]));
+    expect(solutionStageRoute(routes, consultants, "knowledge", "de")).toBe("/de/w/beratung/wiki");
+    expect(solutionStageRoute(routes, consultants, "automations", "fr")).toBe("/fr/w/consultants/automations");
+  });
+
+  it("captures the dashboard as well for a phone, beside the desktop captures and under keys of its own", () => {
+    const plan = solutionStagePlan("phone", routes, catalog);
+    expect(plan).toHaveLength(4 * solutionDataLocales(consultants).length * 2);
+    expect(plan.find((item) => item.key === "consultants:dashboard:de:dark:phone")?.src).toBe(
+      "/captures/solutions/stage/phone/dark/consultants-dashboard-de.webp",
+    );
+    expect(solutionStagePoster("phone", captured(), "consultants", "calendar", "en")).toBeNull();
   });
 
   it("opens each tab in the workspace of the page's data locale", () => {
@@ -91,43 +114,49 @@ describe("solution product stage", () => {
 
   it("returns a poster only when both themes were captured", () => {
     const captures = captured();
-    expect(solutionStagePoster(captures, "consultants", "calendar", "en")?.dark.src).toBe(
-      solutionStageCaptureSrc("consultants", "calendar", "en", "dark"),
+    expect(solutionStagePoster("desktop", captures, "consultants", "calendar", "en")?.dark.src).toBe(
+      solutionStageCaptureSrc("desktop", "consultants", "calendar", "en", "dark"),
     );
     const lightOnly = {
       ...captures,
       entries: captures.entries.filter((entry) => entry.key !== "consultants:calendar:en:dark"),
     };
-    expect(solutionStagePoster(lightOnly, "consultants", "calendar", "en")).toBeNull();
+    expect(solutionStagePoster("desktop", lightOnly, "consultants", "calendar", "en")).toBeNull();
   });
 
   it("accepts missing captures as fallbacks unless every capture is required", () => {
     const empty = { ...captured(), entries: [] };
-    const relaxed = checkSolutionStageCaptures(empty, {
-      baseBytes: 0,
-      catalog,
-      readFile: () => null,
-      requireAll: false,
-    });
+    const options = { baseBytes: 0, catalog, readFile: () => null };
+    const relaxed = checkSolutionStageCaptures("desktop", empty, routes, { ...options, requireAll: false });
     expect(relaxed.problems).toEqual([]);
-    expect(relaxed.missing).toHaveLength(solutionStagePlan(routes, catalog).length);
-    const strict = checkSolutionStageCaptures(empty, { baseBytes: 0, catalog, readFile: () => null, requireAll: true });
+    expect(relaxed.missing).toHaveLength(solutionStagePlan("desktop", routes, catalog).length);
+    const strict = checkSolutionStageCaptures("desktop", empty, routes, { ...options, requireAll: true });
     expect(strict.problems.length).toBe(relaxed.missing.length);
+  });
+
+  it.each(["desktop", "phone"] as const)("names every %s picture whose tab has no route", (size) => {
+    const withoutCalendar = { consultants: { ...routes.consultants, calendar: undefined } };
+    const options = { baseBytes: 0, catalog, readFile: () => null, requireAll: false };
+    const { problems } = checkSolutionStageCaptures(size, { entries: [] }, withoutCalendar, options);
+    const { keySuffix } = SOLUTION_STAGE_SIZES[size];
+    expect(problems).toHaveLength(solutionDataLocales(consultants).length * 2);
+    expect(problems).toContain(`consultants:calendar:de:light${keySuffix}: no resolved route`);
   });
 
   it("counts the stage against the shared solution capture budget", () => {
     const captures = captured(100);
     const options = { catalog, readFile: readFileFor(captures), requireAll: true };
-    expect(checkSolutionStageCaptures(captures, { ...options, baseBytes: 0 }).problems).toEqual([]);
-    const over = checkSolutionStageCaptures(captures, { ...options, baseBytes: SOLUTION_CAPTURE_BUDGET_BYTES });
-    expect(over.problems.some((problem) => problem.includes("budget"))).toBe(true);
+    const problemsWith = (baseBytes: number) =>
+      checkSolutionStageCaptures("desktop", captures, routes, { ...options, baseBytes }).problems;
+    expect(problemsWith(0)).toEqual([]);
+    expect(problemsWith(SOLUTION_CAPTURE_BUDGET_BYTES).some((problem) => problem.includes("budget"))).toBe(true);
   });
 
   it("flags captures of a stale route or the wrong size", () => {
     const captures = captured();
     const [first, ...rest] = captures.entries;
     const stale = { ...captures, entries: [{ ...first, route: "/en/w/other/calendar", width: 10 }, ...rest] };
-    const result = checkSolutionStageCaptures(stale, {
+    const result = checkSolutionStageCaptures("desktop", stale, routes, {
       baseBytes: 0,
       catalog,
       readFile: readFileFor(captures),

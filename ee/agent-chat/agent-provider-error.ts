@@ -1,3 +1,5 @@
+import { jsonObject } from "@/core/utils/json-object";
+
 import { readAgentProviderCharge, readGatewayCostMicrocents } from "./gateway-cost";
 
 type AgentProviderErrorCharge = {
@@ -18,14 +20,8 @@ type ProviderReceipt = {
   unreadableReason?: string;
 };
 
-function gatewayFailureRecord(value: unknown): Record<string, unknown> | null {
-  return value !== null && typeof value === "object" && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
-    : null;
-}
-
 function boundedGatewayFailureMetadata(value: unknown): Record<string, unknown> | null {
-  const gateway = gatewayFailureRecord(gatewayFailureRecord(value)?.gateway);
+  const gateway = jsonObject(jsonObject(value)?.gateway);
   if (!gateway) return null;
   const projected: Record<string, unknown> = {};
   for (const field of ["gatewayCost", "cost", "surchargeCost", "upstreamInferenceCost"] as const) {
@@ -39,7 +35,7 @@ function boundedGatewayFailureMetadata(value: unknown): Record<string, unknown> 
   if ("serviceTier" in gateway) projected.serviceTier = true;
   if (typeof gateway.generationId === "string" && gateway.generationId.length > 0 && gateway.generationId.length <= 128)
     projected.generationId = gateway.generationId;
-  const routing = gatewayFailureRecord(gateway.routing);
+  const routing = jsonObject(gateway.routing);
   if (routing) {
     const modelAttempts = routing.modelAttempts;
     projected.routing = {
@@ -48,13 +44,13 @@ function boundedGatewayFailureMetadata(value: unknown): Record<string, unknown> 
       modelAttempts:
         Array.isArray(modelAttempts) && modelAttempts.length <= 16
           ? modelAttempts.map((modelAttempt) => {
-              const model = gatewayFailureRecord(modelAttempt);
+              const model = jsonObject(modelAttempt);
               const attempts = model?.providerAttempts;
               return {
                 providerAttempts:
                   Array.isArray(attempts) && attempts.length <= 16
                     ? attempts.map((attempt) => {
-                        const parsed = gatewayFailureRecord(attempt);
+                        const parsed = jsonObject(attempt);
                         return {
                           success: typeof parsed?.success === "boolean" ? parsed.success : null,
                           provider:
@@ -80,7 +76,7 @@ function boundedGatewayFailureMetadata(value: unknown): Record<string, unknown> 
 function providerReceipt(value: unknown, expectedProvider: string): ProviderReceipt {
   const metadata = boundedGatewayFailureMetadata(value);
   const charge = readAgentProviderCharge(metadata, expectedProvider);
-  const gateway = gatewayFailureRecord(metadata?.gateway);
+  const gateway = jsonObject(metadata?.gateway);
   return {
     outcome: charge.outcome,
     costMicrocents:
@@ -95,7 +91,7 @@ function unreadableProviderReceipt(reason: string): ProviderReceipt {
 }
 
 function currentProviderReceipt(value: unknown, expectedProvider: string): ProviderReceipt {
-  const current = gatewayFailureRecord(value);
+  const current = jsonObject(value);
   if (!current) return unreadableProviderReceipt("the current provider attempt was unavailable");
   const finish = "finishMetadata" in current ? providerReceipt(current.finishMetadata, expectedProvider) : null;
   if (finish && finish.outcome !== "unreadable") return finish;
@@ -185,10 +181,10 @@ function readProviderReceiptEnvelope(
 
 function providerFailureEnvelope(error: unknown): Record<string, unknown> | null {
   const seen = new Set<unknown>();
-  let current = gatewayFailureRecord(error);
+  let current = jsonObject(error);
   for (let depth = 0; depth < 8 && current && !seen.has(current); depth += 1) {
     seen.add(current);
-    const cause = gatewayFailureRecord(current.cause);
+    const cause = jsonObject(current.cause);
     if (cause?.kind === "ai-sdk-workflow-provider-error" && cause.version === 1) return cause;
     current = cause;
   }
@@ -231,8 +227,8 @@ export function readAgentProviderRoundCharge(
   metadata: unknown,
   expectedProvider: string,
 ): AgentProviderRoundCharge | null {
-  const workflow = gatewayFailureRecord(gatewayFailureRecord(metadata)?.workflow);
-  const envelope = gatewayFailureRecord(workflow?.providerReceipt);
+  const workflow = jsonObject(jsonObject(metadata)?.workflow);
+  const envelope = jsonObject(workflow?.providerReceipt);
   if (envelope?.kind !== "ai-sdk-workflow-provider-error" || envelope.version !== 1) return null;
   return readProviderReceiptEnvelope(envelope, expectedProvider);
 }

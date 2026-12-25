@@ -18,6 +18,7 @@ vi.mock("next-intl/server", () => ({
 const { PublishSocialPostInteractor, SOCIAL_POST_ATTACHMENTS_MAX_BYTES } = await import(
   "../publish-social-post.interactor"
 );
+const { SocialAccountService } = await import("../social-account.service");
 
 const ACCOUNT_ID = "11111111-1111-4111-8111-111111111111";
 const FILE_A = "22222222-2222-4222-8222-222222222222";
@@ -85,9 +86,8 @@ function make(provider = "linkedin", status = "ok") {
   const drivers = vi.fn(() => ({ read }));
 
   const interactor = new PublishSocialPostInteractor(
-    accountRepo as never,
+    new SocialAccountService(accountRepo as never, entitlements),
     messagingService as never,
-    entitlements as never,
     records as never,
     files as never,
     drivers as never,

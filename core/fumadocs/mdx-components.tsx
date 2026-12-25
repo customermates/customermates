@@ -3,6 +3,9 @@ import type { ComponentProps, ReactNode } from "react";
 
 import defaultMdxComponents from "fumadocs-ui/mdx";
 
+import { docsHeadings, markdownBaseComponents } from "@/components/docs/markdown-base-components";
+import { McpInstallSnippet } from "@/components/docs/mcp-install-snippet";
+import { StatusAvailable, StatusPartial, StatusUnavailable } from "@/components/docs/status-icon";
 import {
   AcquisitionCallout,
   ArticleSummary,
@@ -14,11 +17,7 @@ import { Faq, FaqItem } from "@/components/marketing/faq";
 import { ProductDemo } from "@/components/marketing/product-demo";
 import { Step, Steps } from "@/components/marketing/process-steps";
 import { SwitchKit } from "@/components/marketing/templates/switch-kit";
-
-import { markdownBaseComponents } from "./markdown-base-components";
-import { McpInstallSnippet } from "./mcp-install-snippet";
 import { APP_LINK_SCHEME, publicAppLinkHref } from "@/features/docs/app-links";
-import { StatusAvailable, StatusPartial, StatusUnavailable } from "./status-icon";
 
 function ProgressSteps(props: ComponentProps<typeof Steps>) {
   return <Steps data-step-progress {...props} />;
@@ -53,5 +52,5 @@ function DocsLink({ href, ...props }: ComponentProps<"a">) {
 }
 
 export function getDocsMDXComponents(components?: MDXComponents): MDXComponents {
-  return getMDXComponents({ McpInstallSnippet, a: DocsLink, ...components });
+  return getMDXComponents({ ...docsHeadings, McpInstallSnippet, a: DocsLink, ...components });
 }

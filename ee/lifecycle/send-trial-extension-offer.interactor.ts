@@ -1,7 +1,7 @@
 import type { EmailService } from "@/features/email/email.service";
 
 import type { LifecycleRecipient } from "./lifecycle-recipient";
-import type { SendTrialExtensionOfferActionRepo } from "./send-trial-extension-offer.repo";
+import type { SendTrialExtensionOfferRepo } from "./send-trial-extension-offer.repo";
 
 import { sendClaimedEmail } from "./claimed-email";
 
@@ -16,7 +16,7 @@ import { env } from "@/env";
 @SystemInteractor
 export class SendTrialExtensionOfferInteractor {
   constructor(
-    private repo: SendTrialExtensionOfferActionRepo,
+    private repo: SendTrialExtensionOfferRepo,
     private emailService: EmailService,
   ) {}
 

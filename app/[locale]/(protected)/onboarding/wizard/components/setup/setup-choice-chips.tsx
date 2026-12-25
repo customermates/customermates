@@ -57,16 +57,17 @@ export function SetupChoiceGroup({ label, value, disabled, segments, onValueChan
 type RadioChipProps = {
   value: string;
   checked: boolean;
-  invalid?: boolean;
+  errorId?: string;
   icon?: ReactNode;
   segment?: boolean;
   children: ReactNode;
 };
 
-export function SetupRadioChip({ value, checked, invalid, icon, segment, children }: RadioChipProps) {
+export function SetupRadioChip({ value, checked, errorId, icon, segment, children }: RadioChipProps) {
   return (
     <RadioGroupPrimitive.Item
-      aria-invalid={invalid || undefined}
+      aria-describedby={errorId}
+      aria-invalid={errorId ? true : undefined}
       className={segment ? SETUP_SEGMENT_CLASS : SETUP_CHOICE_CLASS}
       value={value}
     >
@@ -80,16 +81,17 @@ export function SetupRadioChip({ value, checked, invalid, icon, segment, childre
 type CheckChipProps = {
   checked: boolean;
   disabled?: boolean;
-  invalid?: boolean;
+  errorId?: string;
   icon?: ReactNode;
   onCheckedChange: (checked: boolean) => void;
   children: ReactNode;
 };
 
-export function SetupCheckChip({ checked, disabled, invalid, icon, onCheckedChange, children }: CheckChipProps) {
+export function SetupCheckChip({ checked, disabled, errorId, icon, onCheckedChange, children }: CheckChipProps) {
   return (
     <CheckboxPrimitive.Root
-      aria-invalid={invalid || undefined}
+      aria-describedby={errorId}
+      aria-invalid={errorId ? true : undefined}
       checked={checked}
       className={SETUP_CHOICE_CLASS}
       disabled={disabled}

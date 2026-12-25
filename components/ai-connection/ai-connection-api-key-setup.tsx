@@ -6,6 +6,7 @@ import type { McpTool } from "@/features/docs/mcp-install-snippet";
 import { useTranslations } from "next-intl";
 import { ArrowRight, KeyRound, Loader2 } from "lucide-react";
 
+import { FormFieldError } from "@/components/forms/form-field-error";
 import { Button } from "@/components/ui/button";
 import { AppLink } from "@/components/shared/app-link";
 import { CopyableCode } from "@/components/shared/copyable-code";
@@ -94,11 +95,7 @@ export function AiConnectionApiKeySetup({
           )}
         </Button>
 
-        {hasError ? (
-          <p className="text-xs text-destructive" id={errorId} role="alert">
-            {t("OnboardingWizard.ai.errors.createFailed")}
-          </p>
-        ) : null}
+        {hasError ? <FormFieldError id={errorId}>{t("OnboardingWizard.ai.errors.createFailed")}</FormFieldError> : null}
       </div>
     );
   }

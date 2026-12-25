@@ -3,9 +3,9 @@ title: "Runnery: agenci z Twoim własnym Claude Code lub Codex"
 description: "Runner uruchamia Twoje kroki agenta z Twoim własnym Claude Code, Codex lub Gemini CLI na Twojej maszynie: start, zasięg, limity czasu i unieważnienie."
 ---
 
-Runner sprawia, że Twoje kroki agenta działają z Twoim własnym Claude Code, Codex lub Gemini CLI na Twojej własnej maszynie. To mały program, `customermates-runner`, który pyta Twoją przestrzeń roboczą o Twoje zadania agenta, uruchamia CLI, w którym masz aktywne logowanie, odsyła to, co robi CLI, jako transkrypcję i zgłasza wynik. Twoje logowanie do CLI zostaje na Twojej maszynie: Customermates nigdy go nie otrzymuje. Runnery działają w Customermates Cloud i na instancjach self-hosted.
+Runner sprawia, że Twoje kroki agenta działają z Twoim własnym Claude Code, Codex lub Gemini CLI na Twojej własnej maszynie. To mały program, `customermates-runner`, który pyta Twoją przestrzeń roboczą o uruchomienia Twoich agentów, na tej stronie nazywane zadaniami, uruchamia CLI, w którym masz aktywne logowanie, odsyła to, co robi CLI, jako transkrypcję i zgłasza wynik. Twoje logowanie do CLI zostaje na Twojej maszynie: Customermates nigdy go nie otrzymuje. Runnery działają w Customermates Cloud i na instancjach self-hosted.
 
-Runnerami zarządzasz w **Ustawieniach**, **Agenci**, na karcie **Runnery**. Dodanie i unieważnienie runnera wymaga tego samego dostępu roli co [klucze API](/docs/api-keys).
+Runnerami zarządzasz w sekcji **Ustawienia › Agenci** na karcie **Runnery**. Dodanie i unieważnienie runnera wymaga tego samego dostępu roli co [klucze API](/docs/api-keys).
 
 ## Co robi runner? [#what-does-a-runner-do]
 
@@ -74,7 +74,7 @@ W jednej przestrzeni roboczej może pracować kilka runnerów. Zadania członka 
 
 ### Jak dać runnerowi więcej czasu? [#time-limit]
 
-Wybierz **Limit czasu na zadanie** przy dodawaniu runnera albo zmień go przy swoim runnerze na karcie **Runnery**: od 10 minut, czyli wartości domyślnej, do 120 minut. Nowy limit obowiązuje zadania, które runner potwierdzi od tej chwili, a klucz zadania pozostaje ważny przez tyle samo czasu. Limit może zmienić tylko członek, który dodał danego runnera. Runner wykonuje jedno zadanie naraz, więc długie zadanie opóźnia kolejne. Limit 25 wywołań narzędzi na zadanie pozostaje bez zmian.
+Wybierz **Limit czasu na uruchomienie** przy dodawaniu runnera albo zmień go przy swoim runnerze na karcie **Runnery**: od 10 minut, czyli wartości domyślnej, do 120 minut. Nowy limit obowiązuje zadania, które runner potwierdzi od tej chwili, a klucz zadania pozostaje ważny przez tyle samo czasu. Limit może zmienić tylko członek, który dodał danego runnera. Runner wykonuje jedno zadanie naraz, więc długie zadanie opóźnia kolejne. Limit 25 wywołań narzędzi na zadanie pozostaje bez zmian.
 
 ### Jak zablokować wysyłanie przez runnera? [#sending-off]
 

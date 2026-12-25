@@ -1,30 +1,25 @@
-import { join, relative } from "node:path";
-
-import postcss, { type Rule } from "postcss";
+import postcss from "postcss";
 import { describe, expect, it } from "vitest";
 
 import { UI_DIRECTORIES } from "./scan-directories";
-import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, readSourceText, walkFiles } from "./walk";
+import { REPO_SCAN_TIMEOUT_MS, isTestPath, readSourceText, repoFiles } from "./walk";
 
-const MARKS = "components/ui/focus-line.ts";
-const STYLE_SHEET = "styles/globals.css";
-/** The public pages have a look of their own and still draw their own marks; this test covers the app. */
-const PUBLIC_PAGES = ["app/[locale]/(static)/", "components/marketing/"];
+const MARKS = ["components/ui/focus-line.ts", "components/ui/focus-parts.ts"];
+const STYLE_SHEETS = ["styles/globals.css", "styles/marketing.css"];
+const LINE = { outline: "2px solid var(--ring)", "outline-offset": "2px" };
 
 const OWN_MARK = /[^\s"'`]*focus[^\s"'`]*:-?(?:ring|outline|border|shadow)(?!\w)[^\s"'`]*/g;
 const LINE_AT_REST = /(?<![\w:-])outline-hidden(?![\w-])/g;
 
 type Source = { file: string; text: string };
 
-function appSources(): Source[] {
-  return UI_DIRECTORIES.flatMap((directory) =>
-    walkFiles(join(REPO_ROOT, directory), (path) => /\.tsx?$/.test(path) && !path.includes("__tests__")),
-  )
-    .map((path) => ({ file: relative(REPO_ROOT, path), text: readSourceText(path) }))
-    .filter(({ file }) => file !== MARKS && !PUBLIC_PAGES.some((page) => file.startsWith(page)));
+function sourcesWithoutTheMarks(): Source[] {
+  return repoFiles(UI_DIRECTORIES, /\.tsx?$/)
+    .filter((file) => !MARKS.includes(file) && !isTestPath(file))
+    .map((file) => ({ file, text: readSourceText(file) }));
 }
 
-function classesMatching(pattern: RegExp, sources = appSources()) {
+function classesMatching(pattern: RegExp, sources = sourcesWithoutTheMarks()) {
   return sources.flatMap(({ file, text }) =>
     text
       .split("\n")
@@ -32,23 +27,33 @@ function classesMatching(pattern: RegExp, sources = appSources()) {
   );
 }
 
-function valueOf(rule: Rule, property: string) {
-  const [found] = rule.nodes.flatMap((node) => (node.type === "decl" && node.prop === property ? [node.value] : []));
-  return found ?? "";
+/** What all rules of a style sheet together say about each selector that belongs to the keyboard. */
+function marksIn(css: string) {
+  const marks = new Map<string, Record<string, string>>();
+  postcss.parse(css).walkRules(/:focus-visible/, (rule) => {
+    const declared = rule.nodes.flatMap((node) => (node.type === "decl" ? [[node.prop, node.value]] : []));
+    for (const selector of rule.selectors.filter((each) => each.includes(":focus-visible")))
+      marks.set(selector, { ...marks.get(selector), ...Object.fromEntries(declared) });
+  });
+  return [...marks].map(([selector, mark]) => ({ selector, mark }));
 }
 
 function ringsWithoutLine(css: string) {
-  const found: string[] = [];
-  postcss.parse(css).walkRules(/:focus-visible/, (rule) => {
-    const ring = valueOf(rule, "box-shadow");
-    if (ring && ring !== "none" && !/\bsolid\b/.test(valueOf(rule, "outline"))) found.push(rule.selector);
-  });
-  return found;
+  return marksIn(css)
+    .filter(({ mark }) => (mark["box-shadow"] ?? "none") !== "none" && !/\bsolid\b/.test(mark.outline ?? ""))
+    .map(({ selector }) => selector);
+}
+
+function linesOfTheirOwn(css: string) {
+  return marksIn(css)
+    .filter(({ mark }) => (mark.outline ?? "none") !== "none")
+    .filter(({ mark }) => mark.outline !== LINE.outline || mark["outline-offset"] !== LINE["outline-offset"])
+    .map(({ selector }) => selector);
 }
 
 describe("one always sees where the keyboard is", () => {
   it(
-    `takes every mark from ${MARKS}, never a ring, line or edge of its own`,
+    `takes every mark from ${MARKS.join(" or ")}, never a ring, line or edge of its own`,
     () => {
       expect(classesMatching(OWN_MARK)).toEqual([]);
     },
@@ -75,16 +80,25 @@ describe("one always sees where the keyboard is", () => {
     expect(classesMatching(LINE_AT_REST, sources)).toEqual(["field.tsx:4: outline-hidden"]);
   });
 
-  it("draws a line wherever the style sheet draws a ring, because the contrast mode drops shadows", () => {
-    expect(ringsWithoutLine(readSourceText(join(REPO_ROOT, STYLE_SHEET)))).toEqual([]);
-  });
+  it.each(STYLE_SHEETS)(
+    "draws a line wherever %s draws a ring, because the contrast mode drops shadows, and always the same line",
+    (styleSheet) => {
+      const css = readSourceText(styleSheet);
+      expect(ringsWithoutLine(css)).toEqual([]);
+      expect(linesOfTheirOwn(css)).toEqual([]);
+    },
+  );
 
-  it("recognizes a ring in the style sheet that has no line", () => {
+  it("recognizes a ring in the style sheet that has no line, and a line that differs from the others", () => {
     const css = `
       .tab:focus-visible { box-shadow: 0 0 0 3px var(--ring); outline: none; }
       .link:focus-visible { box-shadow: 0 0 0 3px var(--ring); outline: 1px solid var(--ring); }
       .chip:focus-visible { box-shadow: none; }
+      .tile:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+      .card:hover, .card:has(:focus-visible) { box-shadow: var(--shadow-hover); }
+      .card:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
     `;
     expect(ringsWithoutLine(css)).toEqual([".tab:focus-visible"]);
+    expect(linesOfTheirOwn(css)).toEqual([".link:focus-visible", ".tile:focus-visible"]);
   });
 });

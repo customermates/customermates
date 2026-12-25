@@ -14,7 +14,7 @@ import { StackDropdownItem } from "@/components/shared/stack-dropdown-item";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { contactHref } from "@/core/utils/contact-href";
-import { useCopyToClipboard } from "@/core/utils/use-copy-to-clipboard";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { byChannelGroup, channelLabelKey } from "@/features/records/record-identity-provider";
 import { getChannelIcon } from "@/ee/messaging/provider-icon";
 import { channelContact } from "@/ee/messaging/thread-display";
@@ -86,9 +86,9 @@ export const ChannelIconStack = observer(function ChannelIconStack({
               <Icon className="size-6" />
 
               <div className="flex w-full min-w-0 flex-col items-start space-y-0">
-                <span className="text-muted-foreground text-[11px] font-medium">{providerLabel}</span>
+                <span className="text-muted-foreground text-micro font-medium">{providerLabel}</span>
 
-                <span className="max-w-[18rem] truncate text-sm font-medium">{primaryLabel}</span>
+                <span className="max-w-2xs truncate text-sm font-medium">{primaryLabel}</span>
               </div>
             </StackDropdownItem>
 

@@ -8,6 +8,7 @@ import LegalDocumentNoticeContract from "@/components/emails/legal-document-noti
 import LegalDocumentNoticeInformation from "@/components/emails/legal-document-notice-information";
 import { getEmailLayoutCopy } from "@/components/emails/base/email-layout-copy";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
+import { DAY_MS } from "@/core/utils/date";
 import {
   CONTRACT_LEGAL_DOCUMENTS,
   INFORMATION_LEGAL_DOCUMENTS,
@@ -22,8 +23,6 @@ import type { LegalAuditRepo } from "@/features/legal/legal-audit.repo";
 import { getTranslator } from "@/i18n/get-translator";
 import { resolveUserFormattingTag, resolveUserLocale } from "@/i18n/user-locale";
 import { env } from "@/env";
-
-const DAY_IN_MS = 86_400_000;
 
 type VersionEvidence = {
   createdAt: Date;
@@ -142,7 +141,7 @@ export class SendLegalDocumentNoticesInteractor {
       let effectiveAt: string | null = null;
 
       if (includesContract) {
-        contractEffectiveAt ??= new Date(now.getTime() + 14 * DAY_IN_MS).toISOString();
+        contractEffectiveAt ??= new Date(now.getTime() + 14 * DAY_MS).toISOString();
         effectiveAt = contractEffectiveAt;
         if (includesSubprocessors) {
           subprocessorEffectiveAt ??= this.resolveSupplierSubprocessorObjectionDeadline(
@@ -196,7 +195,7 @@ export class SendLegalDocumentNoticesInteractor {
   }
 
   private resolveSupplierSubprocessorObjectionDeadline(now: Date, configuredDeadline: string | null): string {
-    if (configuredDeadline === null) return new Date(now.getTime() + 14 * DAY_IN_MS).toISOString();
+    if (configuredDeadline === null) return new Date(now.getTime() + 14 * DAY_MS).toISOString();
 
     const deadline = new Date(configuredDeadline);
     if (Number.isNaN(deadline.getTime())) throw new Error("The supplier subprocessor objection deadline is invalid");

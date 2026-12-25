@@ -1,3 +1,5 @@
+import { DAY_MS } from "@/core/utils/date";
+
 export const SECOND_WEEK_FIRST_DAY_OFFSET = 7;
 export const SECOND_WEEK_LAST_DAY_OFFSET = 14;
 
@@ -20,8 +22,6 @@ export type ActiveWorkspaceFacts = {
 export type ActiveWorkspaceResult =
   | { active: true; activeSince: Date; notActiveBecause: null }
   | { active: false; activeSince: null; notActiveBecause: NotActiveReason };
-
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 export function secondWeekWindow(createdAt: Date): { from: Date; to: Date } {
   return {

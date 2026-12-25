@@ -28,7 +28,7 @@ describe("eventLabel", () => {
     const { onError, t } = translator("en");
 
     expect(eventLabel(t, "record.created")).toBe("Record created");
-    expect(eventLabel(t, "messaging.email.received")).toBe("Email Received");
+    expect(eventLabel(t, "messaging.email.received")).toBe("Email received");
     expect(onError).not.toHaveBeenCalled();
   });
 

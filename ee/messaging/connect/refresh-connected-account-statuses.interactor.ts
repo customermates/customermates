@@ -4,10 +4,11 @@ import type { RefreshConnectedAccountStatusesRepo } from "./refresh-connected-ac
 import * as ErrorReporter from "@/core/observability/server";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
+import { MINUTE_MS } from "@/core/utils/date";
 import { deriveAccountConnection } from "../account-connection";
 import { isUnipileRateLimit, isUnipileTransientError } from "../messaging.service";
 
-const STATUS_REFRESH_INTERVAL_MS = 15 * 60 * 1000;
+const STATUS_REFRESH_INTERVAL_MS = 15 * MINUTE_MS;
 const STATUS_REFRESH_BATCH_SIZE = 100;
 
 @SystemInteractor

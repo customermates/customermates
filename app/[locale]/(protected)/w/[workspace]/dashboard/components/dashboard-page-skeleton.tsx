@@ -4,7 +4,7 @@ import { DASHBOARD_GRID_MARGIN, DASHBOARD_ROW_HEIGHT } from "./grid.constants";
 import { WIDGET_CARD_BODY_CLASS, WIDGET_CARD_HEADER_CLASS } from "./widget-card-frame";
 import { cn } from "@/core/utils/cn";
 
-type Props = { animated?: boolean };
+type Props = { animated?: boolean; entrance?: boolean };
 
 const NUMBER_ROWS = 2;
 const CHART_ROWS = 7;
@@ -20,14 +20,14 @@ function cardHeight(rows: number) {
 
 const CARD_CLASS = "flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-xs";
 
-export function DashboardPageSkeleton({ animated = true }: Props) {
+export function DashboardPageSkeleton({ animated = true, entrance = true }: Props) {
   return (
     <div
       data-dashboard-page-skeleton
       aria-hidden="true"
       className="grid grid-cols-2 content-start lg:grid-cols-12"
       data-page-skeleton-empty={!animated || undefined}
-      data-page-skeleton-loading={animated || undefined}
+      data-page-skeleton-loading={(animated && entrance) || undefined}
       data-skeleton-kind="dashboard"
       style={{ gap: DASHBOARD_GRID_MARGIN }}
     >

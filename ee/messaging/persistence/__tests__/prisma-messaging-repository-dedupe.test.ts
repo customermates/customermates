@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 
-vi.mock("@/core/di", () => ({ getContactRepo: () => ({}) }));
+vi.mock("@/core/di", () => ({}));
 
 const { fakeDb } = vi.hoisted(() => {
   const messages: any[] = [];

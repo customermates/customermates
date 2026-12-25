@@ -145,7 +145,7 @@ Une seconde routine peut réagir à un évènement : quand l’étape d’une a
 Il n’existe pas de connecteur natif vers les assureurs, les comparateurs ou un AMS. Trois façons de garder le CRM à jour :
 
 - **Votre propre intégration.** Si votre comparateur ou votre AMS peut appeler une API ou envoyer des webhooks, un script ou un [workflow n8n](/features/workflow-automation) que vous exploitez séparément peut mettre à jour l’affaire via l’[API REST](/features/api) : passer l’étape à Devis envoyé et écrire la référence du devis et la prime. Customermates envoie des webhooks pour [[derived.webhooks.events.records]] évènements de fiches : une affaire souscrite peut donc déclencher une étape dans l’autre sens.
-- **Des allers-retours Excel.** Exportez depuis l’AMS, enregistrez en .xlsx et importez un type de fiche à la fois. Une colonne associée à l’ID de la fiche met à jour les fiches existantes au lieu de créer des doublons.
+- **Des allers-retours Excel.** Exportez depuis l’AMS, enregistrez en .xlsx et importez un type de fiche à la fois. Une colonne associée à l’ID de l’enregistrement met à jour les fiches existantes au lieu de créer des doublons.
 - **Un client IA.** Claude, ChatGPT ou un autre client peut créer et mettre à jour des fiches via [MCP](/docs/mcp) sur toutes les formules, l’usage du modèle étant facturé par votre fournisseur d’IA.
 
 ## Ce qu’il ne fait pas, et ce qu’il faut regarder à la place
@@ -190,7 +190,7 @@ Non. Il couvre la vente et les relations : prospects, révisions de renouvellem
 </FaqItem>
 
 <FaqItem question="Comment une agence peut-elle relier l’activité de devis aux fiches du CRM ?">
-Le devis est produit dans votre comparateur ou le portail de l’assureur. Si cet outil a une API ou envoie des webhooks, un workflow n8n exploité séparément ou un court script peut mettre à jour l’affaire correspondante via l’API REST de Customermates, par exemple l’étape Devis envoyé plus la référence et la prime du devis. Sans API, saisissez le devis à la main ou importez un export .xlsx avec une colonne ID de la fiche.
+Le devis est produit dans votre comparateur ou le portail de l’assureur. Si cet outil a une API ou envoie des webhooks, un workflow n8n exploité séparément ou un court script peut mettre à jour l’affaire correspondante via l’API REST de Customermates, par exemple l’étape Devis envoyé plus la référence et la prime du devis. Sans API, saisissez le devis à la main ou importez un export .xlsx avec une colonne ID de l’enregistrement.
 </FaqItem>
 
 <FaqItem question="Combien coûte un CRM pour agents d’assurance ?">

@@ -163,7 +163,7 @@ test("never sends a draft twice after the provider accepted it but its answer wa
       "The provider reported an error, but the message may still have gone out. Check the conversation before sending it again.",
     ),
   ).toBeVisible();
-  await expect(page.getByRole("button", { name: "Retry", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Try again", exact: true })).toHaveCount(0);
 
   draftActions = await openDraftConversation(page, draft);
   await draftActions.getByRole("button", { name: "Send draft", exact: true }).click();
@@ -260,7 +260,7 @@ test("lets the user load the agent's latest version or send their own after the 
   const subject = `Agent draft ${randomUUID()}`;
   const draft = await saveNewEmailDraft(page, accountId, subject);
   const conversation = page.getByRole("region", { name: "Conversation", exact: true });
-  const reply = page.getByRole("textbox", { name: "Write a reply...", exact: true });
+  const reply = page.getByRole("textbox", { name: "Write a reply…", exact: true });
   const send = page.locator("#inbox-reply-send");
   const conflict = page.getByRole("status").filter({ hasText: "This draft changed after you opened it." });
 
@@ -336,7 +336,7 @@ test("keeps a draft's PDF while editing and removes it as a new revision before 
 
   await edit();
   await expect(page.getByRole("button", { name: /invoice\.pdf/ })).toBeVisible();
-  await page.getByRole("textbox", { name: "Write a reply...", exact: true }).fill("Owner reviewed this invoice");
+  await page.getByRole("textbox", { name: "Write a reply…", exact: true }).fill("Owner reviewed this invoice");
   await update();
   await expect.poll(async () => (await stored()).bodyText).toBe("Owner reviewed this invoice");
   expect((await stored()).attachmentsMeta).toEqual([expect.objectContaining({ fileId: upload.fileId })]);

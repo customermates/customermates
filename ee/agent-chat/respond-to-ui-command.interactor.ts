@@ -6,7 +6,7 @@ import { Write } from "@/core/decorators/write.decorator";
 import { type Data, type Validated } from "@/core/validation/validation.utils";
 import type { EntitlementService } from "@/ee/subscription/entitlement.service";
 
-import type { PrismaAgentChatRepo } from "./prisma-agent-chat.repository";
+import type { AgentConversationRepo } from "./agent-conversation.repo";
 import { agentUiCommandHookToken } from "./agent-ui-command";
 import { failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
@@ -33,7 +33,7 @@ export class RespondToUiCommandInteractor extends AuthenticatedInteractor<
   { resolved: true; resumed: boolean }
 > {
   constructor(
-    private repo: PrismaAgentChatRepo,
+    private repo: Pick<AgentConversationRepo, "findInteractiveConversation" | "recordUiCommandResult">,
     private entitlements: EntitlementService,
     private backgroundTaskService: BackgroundTaskService,
   ) {

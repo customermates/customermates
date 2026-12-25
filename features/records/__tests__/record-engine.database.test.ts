@@ -101,7 +101,7 @@ const { GetRecordChoicesInteractor, RecordChoicesSchema } = await import("../get
 const { RecordMeasureSchema } = await import("../record-measure.schema");
 const { RecordQuerySchema } = await import("../record-query.schema");
 const { RecordScalarSchema } = await import("../record-model.schema");
-const { RecordConfigurationService } = await import("../configuration.service");
+const { RecordConfigurationService } = await import("../record-configuration.service");
 const { calculationDependencyHash } = await import("../calculation-dependency-hash");
 const { ConfigureRecordsProviderInteractor } = await import("../configure-records-provider.interactor");
 const { ApplyRecordConfigurationInteractor } = await import("../apply-record-configuration.interactor");
@@ -124,7 +124,7 @@ const { ValidateWebhookDeliveryIdsInteractor } = await import(
   "@/core/validation/validators/validate-webhook-delivery-ids.interactor"
 );
 const { RoutineAdmission } = await import("@/ee/routines/routine-admission");
-const { PrismaRoutineEventAccess } = await import("@/ee/routines/prisma-routine-event-access.repository");
+const { PrismaRoutineEventAccessRepo } = await import("@/ee/routines/prisma-routine-event-access.repository");
 const { ProcessEventInteractor } = await import("@/features/event/process-event.interactor");
 const { ProcessDueEventsInteractor } = await import("@/features/event/process-due-events.interactor");
 const { PrismaEventLogRepo } = await import("@/features/event/prisma-event-log.repository");
@@ -182,10 +182,12 @@ const { manageRecordDetailLayoutTool } = await import("@/features/mcp-tools/reco
 const { createTestRecordOperationService, createTestRecordRepo, createTestDataViewRepo } = await import(
   "@/tests/helpers/record-repository"
 );
-const { UpsertRecordWidgetInteractor } = await import("@/features/widget/record-widget.interactor");
+const { UpsertRecordWidgetInteractor } = await import("@/features/widget/upsert-record-widget.interactor");
 const { RecordWidgetReader } = await import("@/features/widget/record-widget-reader");
 
-const { UpsertRecordActivityWidgetInteractor } = await import("@/features/widget/record-activity-widget.interactor");
+const { UpsertRecordActivityWidgetInteractor } = await import(
+  "@/features/widget/upsert-record-activity-widget.interactor"
+);
 const { RecordActivityWidgetReader } = await import("@/features/widget/record-activity-widget-reader");
 const { RecordActivityQuerySchema } = await import("@/features/activities/record-activities.schema");
 const { createTestWorkspaceRegistration } = await import("@/tests/helpers/workspace-registration");
@@ -1992,7 +1994,7 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
       companyId: f.company.id,
       ownerUserId: f.admin.id,
     });
-    const access = new PrismaRoutineEventAccess(createTestRecordRecipientReader());
+    const access = new PrismaRoutineEventAccessRepo(createTestRecordRecipientReader());
     const args = {
       event: "record.updated",
       entityId: service.recordId,
@@ -5680,7 +5682,7 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
     expect(await f.run(() => f.repo.getState())).toMatchObject({ revision: 1 });
   });
 
-  it("role management requires the specific Users & Roles action for create, edit and delete", async () => {
+  it("role management requires the specific Members & Roles action for create, edit and delete", async () => {
     const f = await fixture();
     const target = await f.run(() => getUpsertRoleInteractor().invoke(roleInput({ name: "Target" })));
     if (!target.ok) throw target.error;

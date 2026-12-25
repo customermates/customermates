@@ -1,6 +1,7 @@
 import type { MessagingDraftSendState } from "@/generated/prisma";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { HOUR_MS, MINUTE_MS } from "@/core/utils/date";
 
 export const DRAFT_REFUSAL_CODES: ReadonlySet<string> = new Set<string>([
   CustomErrorCode.draftChanged,
@@ -12,7 +13,7 @@ export const DRAFT_REFUSAL_CODES: ReadonlySet<string> = new Set<string>([
   CustomErrorCode.draftTargetMismatch,
 ]);
 
-export const DRAFT_SEND_STALE_AFTER_MS = 5 * 60_000;
+export const DRAFT_SEND_STALE_AFTER_MS = 5 * MINUTE_MS;
 
 export const DRAFT_SEND_RETENTION_DAYS = 30;
 
@@ -20,9 +21,9 @@ export const DRAFT_SEND_PRUNE_BATCH_LIMIT = 500;
 
 export const DRAFT_SEND_PRUNE_MAX_BATCHES = 10;
 
-export const DRAFT_SEND_COPY_EARLIEST_MS = 2 * 60_000;
+export const DRAFT_SEND_COPY_EARLIEST_MS = 2 * MINUTE_MS;
 
-export const DRAFT_SEND_COPY_LATEST_MS = 60 * 60_000;
+export const DRAFT_SEND_COPY_LATEST_MS = HOUR_MS;
 
 export const DRAFT_SEND_COPY_CANDIDATE_LIMIT = 100;
 

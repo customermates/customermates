@@ -25,6 +25,7 @@ import { countCurrentRequestTowardIntegrationLimitAs } from "@/ee/subscription/i
 import { MCP_ENDPOINT_PATH, mcpProtectedResourceMetadataUrl } from "@/features/auth/mcp-resource";
 import { AGENT_RECORD_WRITE_TOOLS } from "@/features/onboarding-funnel/agent-record-write-tools";
 import { runInCausation } from "@/core/decorators/causation-context";
+import { MINUTE_MS } from "@/core/utils/date";
 import { agentJobToolRefusal } from "@/features/agent-runners/agent-job-tool-gate";
 import {
   agentJobRequestCausation,
@@ -360,7 +361,7 @@ function insufficientPermissions() {
     JSON.stringify({
       error: "insufficient_permissions",
       message:
-        "Connecting through MCP requires Read access All on API & Webhooks for your role. Ask a workspace administrator to grant it.",
+        "Connecting through MCP requires Read access All on API & Webhooks for your role. Ask a workspace admin to grant it.",
       requiredPermission: { resource: "api", action: "readAll" },
     }),
     {
@@ -692,8 +693,8 @@ export function createMcpRoute(
     );
   }
 
-  const discoveryLimiter = new TokenBucketRateLimiter(ANONYMOUS_DISCOVERY_MESSAGES_PER_MINUTE, 60_000);
-  const accountToolLimiter = new TokenBucketRateLimiter(ACCOUNT_TOOL_CALLS_PER_MINUTE, 60_000);
+  const discoveryLimiter = new TokenBucketRateLimiter(ANONYMOUS_DISCOVERY_MESSAGES_PER_MINUTE, MINUTE_MS);
+  const accountToolLimiter = new TokenBucketRateLimiter(ACCOUNT_TOOL_CALLS_PER_MINUTE, MINUTE_MS);
 
   function anonymousDiscovery(request: Request, messages: number) {
     if (messages > ANONYMOUS_MESSAGES_PER_REQUEST) return tooManyMessages(ANONYMOUS_MESSAGES_PER_REQUEST);

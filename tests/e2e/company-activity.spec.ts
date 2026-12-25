@@ -101,7 +101,7 @@ test("shows admin and configuration history on the workspace activity page and f
   await expect(role).not.toBeVisible();
 
   await page.goto(companyPath(companyId, "/settings/activity"));
-  const admin = page.getByRole("button", { name: /Role Created/ }).first();
+  const admin = page.getByRole("button", { name: /Role created/ }).first();
   const configuration = page.getByRole("button", { name: /Record access changed .*Activity auditors/ }).first();
   await expect(admin).toBeVisible();
   await expect(configuration).toBeVisible();
@@ -136,7 +136,7 @@ test("shows admin and configuration history on the workspace activity page and f
     if (await sheet.first().isVisible()) await page.keyboard.press("Escape");
     await expect(sheet).toHaveCount(0, { timeout: 1000 });
   }).toPass();
-  await expect(page.getByRole("button", { name: /Role Created/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Role created/ })).toHaveCount(0);
   await expect(configuration).toBeVisible();
   await expect(page.locator("#global-data-views-all")).toHaveAttribute("data-view-modified", "");
   await expect

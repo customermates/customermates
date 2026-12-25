@@ -1,11 +1,11 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
 import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 
-type UnitKind = "frontmatter" | "prose" | "product-table-cell" | "product-source" | "json-value";
+type UnitKind = "frontmatter" | "prose" | "product-table-cell" | "json-value";
 
 type ClaimUnit = {
   file: string;
@@ -89,7 +89,7 @@ const RETIRED_CLAIMS: readonly RetiredClaim[] = [
       /\b(?:single[- ]select|custom field|eigene\w* Feld|benutzerdefinierte\w* Feld)\b/iu,
     ],
     why: "Use custom single-select fields; there is no record-tag model",
-    authority: "prisma/schema.prisma, features/custom-columns",
+    authority: "prisma/schema.prisma, features/records/record-model.schema.ts",
   },
   {
     id: "native-task-scheduling",
@@ -101,7 +101,7 @@ const RETIRED_CLAIMS: readonly RetiredClaim[] = [
       AUTOMATION_REMINDER,
     ],
     why: "Tasks have relations, assignees, notes, and custom fields, but no native scheduling/status/reminder semantics",
-    authority: "prisma/schema.prisma model Task",
+    authority: "features/records/crm-preset.ts",
   },
   {
     id: "outreach-sequences",
@@ -183,14 +183,14 @@ const RETIRED_CLAIMS: readonly RetiredClaim[] = [
       /\b(?:field[- ]level|per[- ]field|column[- ]level|feldebene|feldbasiert\w*|spaltenbasiert\w*)[^.!?;|]{0,20}\b(?:permissions?|access|security|Berechtigungen?|Zugriff)\b/iu,
     permittedContext: NO_OR_EXTERNAL,
     why: "Permissions are resource/action based with own/all scope, not field-level",
-    authority: "features/roles, prisma/schema.prisma",
+    authority: "features/role, prisma/schema.prisma",
   },
   {
     id: "or-filtering",
     pattern: /(?:\bOR\b|\bODER\b)[ -]?(?:filters?|operators?|logic|conditions?|Filter|Operator|Logik|Bedingungen?)/u,
     permittedContext: [...NO_OR_EXTERNAL, /\bAND[- ]only\b|\bnur UND\b/iu],
     why: "The user-facing filter builder combines conditions with AND",
-    authority: "features/views",
+    authority: "features/records/record-query.ts",
   },
   {
     id: "shipped-white-label-or-sso",
@@ -234,7 +234,6 @@ const RETIRED_CLAIMS: readonly RetiredClaim[] = [
   },
 ];
 
-const MIXED_SECTIONS = new Set(["blog-posts", "compare-pages", "for-pages"]);
 // These are the canonical first-party surfaces owned by this recurrence guard.
 // Long-form blog, comparison, and vertical landing pages are handled by their
 // dedicated SEO review; this guard avoids reinterpreting competitor/editorial copy.
@@ -261,11 +260,6 @@ const UNAVAILABLE_VALUE =
 
 function normalized(file: string): string {
   return file.split(sep).join("/");
-}
-
-function mixedSurface(file: string): boolean {
-  const [, section] = normalized(file).split("/");
-  return MIXED_SECTIONS.has(section);
 }
 
 function stripMarkup(text: string): string {
@@ -317,11 +311,8 @@ function splitAssertions(line: string): string[] {
 function extractMdxUnits(file: string, source: string): ClaimUnit[] {
   const units: ClaimUnit[] = [];
   const lines = source.split("\n");
-  const isMixed = mixedSurface(file);
   let inFence = false;
   let inFrontmatter = lines[0]?.trim() === "---";
-  let pendingName: { text: string; line: number } | undefined;
-  let productHeadingDepth: number | undefined;
 
   for (let index = 0; index < lines.length; index += 1) {
     const raw = lines[index];
@@ -341,31 +332,14 @@ function extractMdxUnits(file: string, source: string): ClaimUnit[] {
     }
 
     if (inFrontmatter) {
-      const name = raw.match(/^\s*-?\s*name:\s*(.+?)\s*$/u);
-      if (name) pendingName = { text: stripMarkup(name[1]), line };
-      const sourceValue = raw.match(/^\s*source:\s*(.+?)\s*$/u);
-      if (isMixed && sourceValue && pendingName) {
-        const value = stripMarkup(sourceValue[1]);
+      const value = scalarValue(raw);
+      if (value)
         units.push({
           file,
-          locator: String(pendingName.line),
-          kind: "product-source",
-          text: `${pendingName.text} — Customermates: ${value}`,
-          productValue: value,
+          locator: String(line),
+          kind: "frontmatter",
+          text: value,
         });
-        pendingName = undefined;
-        continue;
-      }
-      if (!isMixed) {
-        const value = scalarValue(raw);
-        if (value)
-          units.push({
-            file,
-            locator: String(line),
-            kind: "frontmatter",
-            text: value,
-          });
-      }
       continue;
     }
 
@@ -385,7 +359,7 @@ function extractMdxUnits(file: string, source: string): ClaimUnit[] {
             text: `${cells[0] ?? "Feature"} — Customermates: ${value}`,
             productValue: value,
           });
-        } else if (!isMixed) {
+        } else {
           units.push({
             file,
             locator: String(index + 1),
@@ -397,28 +371,15 @@ function extractMdxUnits(file: string, source: string): ClaimUnit[] {
       continue;
     }
 
-    const heading = raw.match(/^(#{1,6})\s+(.+)$/u);
-    if (heading) {
-      const depth = heading[1].length;
-      if (productHeadingDepth !== undefined && depth <= productHeadingDepth) productHeadingDepth = undefined;
-      if (/^(?:Customermates\b|What is Customermates\b|Was ist Customermates\b)/iu.test(stripMarkup(heading[2]))) {
-        productHeadingDepth = depth;
-      }
-    }
-
     if (!trimmed || /^\s*\|/u.test(raw)) continue;
-    const assertions = splitAssertions(raw.replace(/^\s*(?:[-*+] |\d+\. )/u, ""));
-    const lineMentionsProduct = assertions.some((assertion) => PRODUCT.test(assertion));
-    for (const assertion of assertions) {
-      if (!assertion || (COMPETITOR.test(assertion) && !PRODUCT.test(assertion))) continue;
-      if (!isMixed || lineMentionsProduct || productHeadingDepth !== undefined) {
-        units.push({
-          file,
-          locator: String(line),
-          kind: "prose",
-          text: assertion,
-        });
-      }
+    for (const assertion of splitAssertions(raw.replace(/^\s*(?:[-*+] |\d+\. )/u, ""))) {
+      if (COMPETITOR.test(assertion) && !PRODUCT.test(assertion)) continue;
+      units.push({
+        file,
+        locator: String(line),
+        kind: "prose",
+        text: assertion,
+      });
     }
   }
   return units;
@@ -494,6 +455,12 @@ describe("retired claims stay retired", () => {
     expect(new Set(RETIRED_CLAIMS.map((claim) => claim.id)).size).toBe(RETIRED_CLAIMS.length);
     expect(RETIRED_CLAIMS.every((claim) => claim.why && claim.authority)).toBe(true);
     expect(RETIRED_CLAIMS.every((claim) => !claim.pattern.global && !claim.pattern.sticky)).toBe(true);
+  });
+
+  it("names a place in the repository that shows why each claim is wrong", () => {
+    const places = RETIRED_CLAIMS.flatMap((claim) => claim.authority.split(", ")).map((place) => place.split(" ")[0]);
+
+    expect(places.filter((place) => !existsSync(join(REPO_ROOT, place)))).toEqual([]);
   });
 
   it("scans first-party content units independent of their collection", () => {
@@ -593,10 +560,10 @@ describe("retired claims stay retired", () => {
     expect(findViolationsInSource(`content/features/${locale}/example.mdx`, affirmed)).toHaveLength(1);
   });
 
-  it("attributes mixed prose and tables only to Customermates", () => {
+  it("attributes prose and tables that name other products only to Customermates", () => {
     const prose =
       "HubSpot includes native AI. Customermates has no built-in AI and connects external clients through MCP.";
-    expect(findViolationsInSource("content/blog-posts/en/example.mdx", prose)).toEqual([]);
+    expect(findViolationsInSource("content/compare/en/example.mdx", prose)).toEqual([]);
 
     const table = [
       "| Feature | Customermates | Rival |",
@@ -604,19 +571,9 @@ describe("retired claims stay retired", () => {
       "| Mobile app | Responsive web only | Native iOS app |",
       "| Slack integration | Included | Included |",
     ].join("\n");
-    const violations = findViolationsInSource("content/compare-pages/en/example.mdx", table);
+    const violations = findViolationsInSource("content/compare/en/example.mdx", table);
     expect(violations).toHaveLength(1);
     expect(violations[0]).toContain("native-slack-integration");
-  });
-
-  it("carries same-line Customermates attribution across split assertions", () => {
-    const firstParty = "Customermates stores contacts; a Slack integration is included.";
-    const violations = findViolationsInSource("content/blog-posts/en/example.mdx", firstParty);
-    expect(violations).toHaveLength(1);
-    expect(violations[0]).toContain("native-slack-integration");
-
-    const competitor = "Customermates has no built-in AI; HubSpot includes native AI.";
-    expect(findViolationsInSource("content/blog-posts/en/example.mdx", competitor)).toEqual([]);
   });
 
   it("preserves status components when evaluating product tables", () => {
@@ -728,18 +685,6 @@ describe("retired claims stay retired", () => {
         "Customermates berechnet deterministische phasengewichtete Deal-Werte und Pipeline-Summen aus konfigurierten Wahrscheinlichkeiten.",
       ),
     ).toEqual([]);
-  });
-
-  it("combines compare frontmatter names with source values", () => {
-    const source = [
-      "---",
-      "features:",
-      "  - name: Email sequences",
-      "    source: true",
-      "    competitor: false",
-      "---",
-    ].join("\n");
-    expect(findViolationsInSource("content/compare-pages/en/example.mdx", source)).toHaveLength(1);
   });
 
   it("scans JSON values rather than key names", () => {

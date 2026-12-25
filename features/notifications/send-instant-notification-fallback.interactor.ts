@@ -3,6 +3,7 @@ import type { NotificationPauseRepo } from "./notification-pause.repo";
 import type { NotificationRepo } from "./notification.repo";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
+import { HOUR_MS, MINUTE_MS } from "@/core/utils/date";
 
 import { emailPendingNotifications } from "./pending-notification-email";
 import { NOTIFICATION_DIGEST_WINDOW_HOURS, NOTIFICATION_INSTANT_FALLBACK_MINUTES } from "./notification.schema";
@@ -10,9 +11,7 @@ import { NOTIFICATION_DIGEST_WINDOW_HOURS, NOTIFICATION_INSTANT_FALLBACK_MINUTES
 export const INSTANT_FALLBACK_MEMBERS_PER_TICK = 500;
 export const INSTANT_FALLBACK_MAILS_PER_TICK = 100;
 
-const INSTANT_FALLBACK_TIME_BUDGET_MS = 60_000;
-const MINUTE_MS = 60 * 1000;
-const HOUR_MS = 60 * MINUTE_MS;
+const INSTANT_FALLBACK_TIME_BUDGET_MS = MINUTE_MS;
 
 @SystemInteractor
 export class SendInstantNotificationFallbackInteractor {

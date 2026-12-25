@@ -34,7 +34,7 @@ export function CTASection({
     <MarketingSection className="relative isolate overflow-hidden border-b-0" id={id}>
       <div
         data-reveal
-        className="mk-card-raised relative mx-auto max-w-[60rem] overflow-hidden px-6 py-14 text-center sm:px-12 sm:py-20"
+        className="mk-card-raised relative mx-auto max-w-(--mk-panel) overflow-hidden px-6 py-14 text-center max-[22.5rem]:px-4 max-[22.5rem]:py-10 sm:px-12 sm:py-20"
         data-cta-section=""
       >
         <div
@@ -52,7 +52,7 @@ export function CTASection({
 
           <p className="mk-eyebrow">{eyebrow ?? BRAND_NAME}</p>
 
-          <h2 className="mk-display mx-auto mt-3 max-w-[40rem]">{action}</h2>
+          <h2 className="mk-display mx-auto mt-3 max-w-(--mk-measure)">{action}</h2>
 
           <p className="mk-lede mx-auto mt-5">{description}</p>
 

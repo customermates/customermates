@@ -43,9 +43,12 @@ type Props<E extends HasId> = {
   footer?: ReactNode;
 };
 
-export type DataTableColumnStyle = { align?: "end"; emphasis?: boolean; flexible?: boolean };
+export type DataTableColumnStyle = { align?: "end"; emphasis?: boolean; flexible?: boolean; minWidth?: number };
 
 const FLEXIBLE_COLUMN_MIN_WIDTH = 160;
+
+const leastColumnWidth = (style?: DataTableColumnStyle) =>
+  style?.minWidth ?? (style?.flexible ? FLEXIBLE_COLUMN_MIN_WIDTH : MIN_COLUMN_WIDTH);
 
 const fixedWidthStyle = (width: number) => ({
   width,
@@ -111,20 +114,18 @@ export const DataTable = observer(function DataTable<E extends HasId>({
   );
 
   const canBulkAct = store.supportsSelection;
+  const hasRowActions = rowActions !== undefined;
   const actionsColumn = useMemo<ColumnDef<E> | null>(
     () =>
-      rowActions
+      hasRowActions
         ? {
             id: "__actions",
             header: () => <span className="sr-only">{t("DataView.rowActions")}</span>,
             enableSorting: false,
             enableResizing: false,
-            cell: ({ row }) => (
-              <DataViewItemLayout.Provider value="table">{rowActions(row.original)}</DataViewItemLayout.Provider>
-            ),
           }
         : null,
-    [rowActions, t],
+    [hasRowActions, t],
   );
   const allColumns = useMemo(
     () => [...(canBulkAct ? [selectionColumn] : []), ...columns, ...(actionsColumn ? [actionsColumn] : [])],
@@ -175,7 +176,12 @@ export const DataTable = observer(function DataTable<E extends HasId>({
             const isSelectionCell = columnId === "__select" || columnId === "__actions";
             const isNameCell = columnId === store.primaryColumnId;
             const liveWidth = getColumnWidth(columnId);
-            const content = flexRender(cell.column.columnDef.cell, cell.getContext());
+            const content =
+              columnId === "__actions" ? (
+                <DataViewItemLayout.Provider value="table">{rowActions?.(row.original)}</DataViewItemLayout.Provider>
+              ) : (
+                flexRender(cell.column.columnDef.cell, cell.getContext())
+              );
             const rowHref = onRowHref?.(row.original);
             const wrapped =
               isNameCell && rowHref ? (
@@ -298,7 +304,7 @@ export const DataTable = observer(function DataTable<E extends HasId>({
                     liveWidth != null
                       ? fixedWidthStyle(liveWidth)
                       : canResize
-                        ? { minWidth: columnStyle?.(columnId)?.flexible ? FLEXIBLE_COLUMN_MIN_WIDTH : MIN_COLUMN_WIDTH }
+                        ? { minWidth: leastColumnWidth(columnStyle?.(columnId)) }
                         : undefined
                   }
                 >

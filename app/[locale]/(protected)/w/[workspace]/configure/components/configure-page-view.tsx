@@ -2,7 +2,7 @@
 
 import type { RecordModelView } from "@/features/records/record-model.schema";
 import type { ConfigureGraphLayout } from "@/features/p13n/p13n-settings.schema";
-import type { ConfigureAddKind } from "./configure-actions";
+import type { ConfigureAddKind } from "./configure-top-bar-actions";
 import type { ConfigureGraphAccounts } from "./configure-graph";
 import type { ConfigureGraphCatalog } from "./configure-graph-model";
 
@@ -12,7 +12,7 @@ import dynamic from "next/dynamic";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
-import { useClientReady } from "@/hooks/use-client-ready";
+import { useClientReady } from "@/core/utils/use-client-ready";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { RecordAiAction } from "@/app/components/agent-chat/record-ai-action";
 import { useRouter } from "@/i18n/navigation";
@@ -21,10 +21,11 @@ import { Alert } from "@/components/shared/alert";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { Button } from "@/components/ui/button";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
+import { useModalRegistration } from "@/components/modal/use-modal-registration";
 import { useRecordRouteReady } from "@/components/records/use-record-route-ready";
 
 import { discoverRecordTypesAction } from "../../records/actions";
-import { ConfigureTopBarActions } from "./configure-actions";
+import { ConfigureTopBarActions } from "./configure-top-bar-actions";
 import { ConfigureGraphSkeleton } from "./configure-graph-skeleton";
 import { ConfigureListPane } from "./configure-list-pane";
 import { isResolvedField } from "./configure-model";
@@ -136,13 +137,9 @@ const ConfigurePageViewContent = observer(function ConfigurePageView({
   useEffect(() => {
     for (const modal of [typeModal, general, fieldModal, relationModal]) modal.setCanRenewSummaries(canPublishSummary);
   }, [canPublishSummary, typeModal, general, fieldModal, relationModal]);
-  useEffect(() => {
-    const stores = [typeModal, fieldModal, relationModal];
-    for (const modal of stores) root.registerModalStore(modal);
-    return () => {
-      for (const modal of stores) root.unregisterModalStore(modal);
-    };
-  }, [root, typeModal, fieldModal, relationModal]);
+  useModalRegistration(typeModal);
+  useModalRegistration(fieldModal);
+  useModalRegistration(relationModal);
 
   const consumedCreate = useRef(false);
   useEffect(() => {
@@ -283,7 +280,7 @@ const ConfigurePageViewContent = observer(function ConfigurePageView({
 
   return (
     <div
-      className="flex h-[calc(100svh-4rem)] min-h-0 flex-col md:h-[calc(100svh-5rem)]"
+      className="flex h-(--app-body-block) min-h-0 flex-col"
       data-configure-page=""
       data-configure-revision={model.revision}
     >

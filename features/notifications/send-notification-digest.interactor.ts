@@ -3,14 +3,13 @@ import type { NotificationPauseRepo } from "./notification-pause.repo";
 import type { NotificationCursor, NotificationRepo } from "./notification.repo";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
+import { HOUR_MS, MINUTE_MS } from "@/core/utils/date";
 
 import { emailPendingNotifications } from "./pending-notification-email";
 import { NOTIFICATION_DIGEST_WINDOW_HOURS, NOTIFICATION_INSTANT_FALLBACK_MINUTES } from "./notification.schema";
 
 const DIGEST_PAGE_SIZE = 500;
-const DIGEST_TIME_BUDGET_MS = 240_000;
-const MINUTE_MS = 60 * 1000;
-const HOUR_MS = 60 * MINUTE_MS;
+const DIGEST_TIME_BUDGET_MS = 4 * MINUTE_MS;
 
 @SystemInteractor
 export class SendNotificationDigestInteractor {

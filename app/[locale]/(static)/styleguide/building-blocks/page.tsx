@@ -84,13 +84,14 @@ const RULES = {
   buttons: [
     "Primary is ink. One per section, always the trial or the page's main action, with the arrow.",
     "Secondary is a white card button for the human or low-risk alternative (film, demo, talk to Ben).",
-    "Ghost is for navigation-weight actions such as Login. Never two primaries side by side.",
+    "Ghost is for navigation-weight actions such as Sign in. Never two primaries side by side.",
     "Large (46 px, 48 px on phones) in heroes and closing panels; medium in cards; small in the navigation bar.",
   ],
   cards: [
     "mk-card for static content, mk-card-raised for a panel that should float (closing panel, popovers).",
     "Add mk-card-interactive only when the whole card is a link; it lifts 2 px and strengthens its ring.",
     "mk-card-featured marks the one card we want chosen, such as the Pro plan, with an ink ring, not a tint.",
+    "mk-fan with mk-fan-card for a few large cards that lie on top of each other while the page scrolls, each on a light tint; no card is higher than 32rem, so it fits below the header.",
     "Padding 24 px (p-6), 28 px from sm up for content-heavy cards; radius always from the token.",
   ],
 } as const;
@@ -123,7 +124,7 @@ export default async function BuildingBlocksPage({ params }: StaticLocaleProps) 
             <MarketingButton href="/pricing">Compare plans</MarketingButton>
 
             <MarketingButton href="/auth/signin" variant="ghost">
-              Login
+              Sign in
             </MarketingButton>
           </Specimen>
 
@@ -144,7 +145,7 @@ export default async function BuildingBlocksPage({ params }: StaticLocaleProps) 
       </MarketingSection>
 
       <MarketingSection
-        description="SectionHeader opens every section: optional eyebrow, a two-tone title split at the first full stop, and a lede. MarketingSection renders it when given a title."
+        description="SectionHeader opens every section: optional eyebrow, a two-tone title split at the first full stop, and a lede. MarketingSection renders it when given a title. Right below the head of a page the space above a section goes: spaceTop is small before cards and none before a list."
         eyebrow="components/marketing/section-header.tsx"
         id="section-header"
         title="Section header. Ink, then grey."
@@ -170,7 +171,7 @@ export default async function BuildingBlocksPage({ params }: StaticLocaleProps) 
       </MarketingSection>
 
       <MarketingSection
-        description="MarketingHero is the top of every landing page (the homepage builds its own hero in homepage-hero.tsx): GitHub chip, eyebrow, headline, lede, the two actions and up to two footnote lines. LandingHero builds it from the hero frontmatter of features, comparisons, solutions and hubs; PageHero is left for utility pages such as pricing, contact and about."
+        description="MarketingHero is the top of every landing page (the homepage builds its own hero in homepage-hero.tsx): GitHub chip, eyebrow, headline, lede, the two actions and up to two footnote lines. LandingHero builds it from the hero fields of features, comparisons, solutions, hubs, pricing and the affiliate page. With a visual, such as the form on the contact page, the text stands at the left and the visual beside it from 1024 px; without one everything is centred."
         eyebrow="components/marketing/marketing-hero.tsx"
         id="hero"
         title="Hero. One promise, one action."
@@ -397,7 +398,7 @@ export default async function BuildingBlocksPage({ params }: StaticLocaleProps) 
             [
               "Live stage",
               "homepage-product-stage.tsx",
-              "The real demo workspace in an iframe with tabs, only from 1024 px where it renders at a readable scale. Tablets get the desktop still, phones a 390 px still of the same tab.",
+              "Stills of the demo workspace with tabs. From 1024 px, where it renders at a readable scale, a click opens the real workspace in place; tablets and phones open it in a new tab. Phones get a 390 px still of the same tab.",
             ],
             [
               "Follow-up desk",
@@ -407,7 +408,7 @@ export default async function BuildingBlocksPage({ params }: StaticLocaleProps) 
             [
               "Stacked benefit cards",
               "homepage-pillars.tsx",
-              "Four cards on light tints (Agents, Inbox, Data, Knowledge) that stack while you scroll on desktop, each with a small product shot and a Mate speech bubble.",
+              "Four cards on light tints (Agents, Inbox, Data, Knowledge) that stack while you scroll on desktop, the ones behind narrower step by step, each with a small product shot and a Mate speech bubble.",
             ],
           ].map(([name, file, body]) => (
             <li key={name} data-reveal className="mk-card p-6">

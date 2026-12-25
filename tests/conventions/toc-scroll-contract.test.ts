@@ -13,6 +13,10 @@ const scrollportSource = readFileSync(
   join(REPO_ROOT, "app", "components", "navigation", "public-scrollport.tsx"),
   "utf8",
 );
+const readingPositionSource = readFileSync(
+  join(REPO_ROOT, "app", "components", "navigation", "use-reading-position.ts"),
+  "utf8",
+);
 const layoutSource = readFileSync(join(REPO_ROOT, "app", "root-document.tsx"), "utf8");
 const globalStyles = readFileSync(
   join(REPO_ROOT, "styles", "globals.css"),
@@ -56,9 +60,9 @@ describe("shared table-of-contents scroll contract", () => {
     const smoothRules = globalStyles.match(/[^{};]+\{\s*scroll-behavior: smooth;/gu) ?? [];
     expect(smoothRules).toHaveLength(1);
     expect(smoothRules[0]).not.toContain("data-public-scrollport");
-    expect(scrollportSource).not.toMatch(/scroll-smooth|"smooth"/u);
+    expect(`${scrollportSource}${readingPositionSource}`).not.toMatch(/scroll-smooth|"smooth"/u);
     expect(layoutSource).toContain('data-scroll-behavior="smooth"');
-    expect(scrollportSource).toContain('scrollport.scrollTo({ behavior: "instant", top: leftAt ?? 0 })');
+    expect(readingPositionSource).toContain('scrollport.scrollTo({ behavior: "instant", top: leftAt ?? 0 })');
   });
 
   it("lets Fumadocs manage active-item scrolling without a polling workaround", () => {

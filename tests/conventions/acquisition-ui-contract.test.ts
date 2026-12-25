@@ -15,25 +15,24 @@ describe("public acquisition UI contract", () => {
     const staticLayout = source("app/[locale]/(static)/layout.tsx");
     const contactPage = source("app/[locale]/(static)/contact/page.tsx");
 
-    expect(localeLayout).toContain("<PublicAdAttributionConsentCard />");
+    expect(localeLayout).toContain("<PublicAdAttributionConsent />");
     expect(localeLayout).toContain('env.APP_MODE === "cloud" && isContentLocale(locale)');
-    expect(staticLayout).not.toContain("PublicAdAttributionConsentCard");
-    expect(contactPage).not.toContain("PublicAdAttributionConsentCard");
+    expect(staticLayout).not.toContain("PublicAdAttributionConsent");
+    expect(contactPage).not.toContain("PublicAdAttributionConsent");
   });
 
   it("uses the current marketing system for shared heroes and closing panels", () => {
-    const hero = source("components/marketing/page-hero.tsx");
+    const hero = source("components/marketing/marketing-hero.tsx");
     expect(hero).not.toContain("<GridPattern");
-    expect(hero).toContain('<div aria-hidden className="mk-hero-light" />');
+    expect(hero).toContain('<div aria-hidden className="mk-hero-light"');
     expect(hero).toContain("<MarketingContainer");
-    expect(hero).toContain('visual ? "mk-display" : "mk-hero max-w-[60rem]"');
+    expect(hero).toContain('visual ? "mk-display" : "mk-hero"');
     expect(hero).toContain("visual?: ReactNode");
+    expect(hero).toContain("{...CONSENT_KEEP_CLEAR}");
     expect(hero).not.toContain("WaveDecoration");
     expect(hero).not.toContain("var(--font-serif)");
-    expect(hero).toContain("type HeroWithoutActions");
-    expect(hero).toContain("function hasHeroActions");
-    expect(hero).toContain("<MarketingButton arrow href={actions.buttonLeftHref} size=\"lg\">");
-    expect(hero).toContain("{actions ? (");
+    expect(hero).toContain('<MarketingButton arrow href={primary.href} size="lg">');
+    expect(hero).toContain("{primary || secondary ? (");
 
     const button = source("components/marketing/marketing-button.tsx");
     expect(button).toContain('return href.startsWith("https://") || href.startsWith("http://");');
@@ -53,11 +52,13 @@ describe("public acquisition UI contract", () => {
 
   it("keeps retired public decoration code and assets out of every marketing shell", () => {
     for (const route of [
-      "app/[locale]/(static)/contact/page.tsx",
+      "app/[locale]/(static)/about/page.tsx",
       "app/[locale]/(static)/affiliate/page.tsx",
+      "app/[locale]/(static)/contact/page.tsx",
       "app/[locale]/(static)/help-and-feedback/page.tsx",
+      "app/[locale]/(static)/pricing/page.tsx",
     ]) {
-      expect(source(route), route).toContain("<PageHero");
+      expect(source(route), route).toMatch(/<(?:LandingHero|MarketingHero)\b/u);
     }
 
     const runtimeFiles = ["app", "components", "styles"].flatMap((directory) =>
@@ -73,9 +74,11 @@ describe("public acquisition UI contract", () => {
     expect(runtimeSource).not.toContain("wave-decoration");
     expect(runtimeSource).not.toContain("/decorations/");
     expect(runtimeSource).not.toContain("text-x-4xl");
+    expect(runtimeSource).not.toContain("data-page-hero");
 
     for (const retiredPath of [
       "app/[locale]/(static)/affiliate/components/affiliate-hero.tsx",
+      "components/marketing/page-hero.tsx",
       "components/marketing/wave-decoration.tsx",
       "public/decorations/elements.svg",
       "public/decorations/wave-1.svg",
@@ -91,10 +94,21 @@ describe("public acquisition UI contract", () => {
     expect(tableFrame).not.toContain("shadow-");
   });
 
+  it("leaves only a small space between the head of a page and the section right below it", () => {
+    for (const path of ["components/marketing/hub-grid.tsx", "components/marketing/post-grid-shell.tsx"])
+      expect(source(path), path).toContain('spaceTop={shortTitle ? undefined : "small"}');
+
+    expect(source("components/marketing/templates/template-hub.tsx")).toMatch(
+      /<MarketingSection [^>]*spaceTop="small"/u,
+    );
+    expect(source("components/marketing/faq-section.tsx")).toContain('spaceTop={showHeader ? undefined : "none"}');
+    expect(source("app/[locale]/(static)/contact/page.tsx")).toMatch(/<MarketingSection [^>]*spaceTop="none"/u);
+  });
+
   it("keeps the contact form personal without adding another contact card", () => {
     const form = source("app/[locale]/(static)/contact/contact-form.tsx");
 
-    expect(form).toContain("<AppImage");
+    expect(form).toContain("<ThemedImage");
     expect(form).toContain('src="benjamin-wagner.png"');
     expect(form).toContain('sizes="48px"');
     expect(form).toContain("ContactPage.form.founderName");
@@ -116,7 +130,7 @@ describe("public acquisition UI contract", () => {
       "components/marketing/responsive-comparison-table.tsx",
     );
 
-    expect(section).toContain("rounded-card border border-border bg-card");
+    expect(section).toContain("rounded-(--mk-radius-lg) border border-border bg-card");
     expect(section).toContain("<output");
     expect(section).toContain('htmlFor="pricing-user-count"');
     expect(section).toContain('id="pricing-user-count"');
@@ -140,9 +154,7 @@ describe("public acquisition UI contract", () => {
       "app/[locale]/(static)/n8n-crm/components/automation-benefits.tsx",
     ]) {
       const section = source(route);
-      expect(section, route).toContain(
-        "rounded-card border border-border bg-card",
-      );
+      expect(section, route).toContain("rounded-(--mk-radius-lg) border border-border bg-card");
       expect(section, route).not.toContain("grid border-y border-border");
     }
   });
@@ -151,7 +163,6 @@ describe("public acquisition UI contract", () => {
     const article = source("components/marketing/landing-article.tsx");
     expect(article).not.toContain('tone="canvas"');
     expect(article).toContain("mx-auto max-w-[96ch]");
-    expect(article).toContain("[&>p]:max-w-[82ch]");
     expect(article).toContain("lg:mx-0 lg:max-w-none");
     expect(article).toContain("prose-headings:font-semibold");
     expect(article).toContain(
@@ -159,8 +170,10 @@ describe("public acquisition UI contract", () => {
     );
     expect(article).toContain("[--toc-sticky-top:5.5rem]");
     expect(article).toContain("[--toc-anchor-offset:5.5rem]");
-    expect(article).not.toContain("rounded-panel");
     expect(article).not.toContain("shadow-sm");
+
+    for (const frame of [article, source("app/[locale]/(static)/components/legal-mdx-page.tsx")])
+      expect(frame).not.toMatch(/ (?:text|leading)-/u);
 
     for (const route of [
       "app/[locale]/(static)/features/[slug]/page.tsx",
@@ -232,10 +245,8 @@ describe("public acquisition UI contract", () => {
     expect(related).not.toContain("presentation");
     expect(related).not.toContain("HubPostCard");
     expect(related).not.toContain("imageSrc");
-    expect(related).toContain("<ArrowUpRight");
     expect(related).toContain("target.description");
     expect(related).toContain("target.title");
-    expect(related).toContain("border-t border-border");
 
     for (const route of [
       "app/[locale]/(static)/features/[slug]/page.tsx",
@@ -268,12 +279,23 @@ describe("public acquisition UI contract", () => {
     expect(blocks).toContain("icon: ALERT_ICONS.neutral");
     expect(blocks).not.toContain("size-8 shrink-0 place-items-center");
     expect(alert).toContain("export const ALERT_ICONS");
+  });
 
-    const postCard = source("components/marketing/post-card.tsx");
-    expect(postCard).toContain("mk-card mk-card-interactive");
-    expect(postCard).not.toContain("AppImage");
-    expect(postCard).not.toContain("placeholderLabel");
-    expect(postCard).not.toContain("from-primary/25 via-primary/10");
+  it("shows hubs, posts, templates and related pages in one link card without a picture", () => {
+    const card = source("components/marketing/link-card.tsx");
+    expect(card).toContain("mk-card mk-card-interactive");
+    expect(card).not.toContain("ThemedImage");
+    expect(card).not.toContain("placeholderLabel");
+
+    for (const user of [
+      "app/[locale]/(static)/blog/blog-post-card.tsx",
+      "components/marketing/hub-grid.tsx",
+      "components/marketing/related-pages.tsx",
+      "components/marketing/templates/template-card.tsx",
+    ]) {
+      expect(source(user), user).toContain("<LinkCard");
+      expect(source(user), user).not.toMatch(/\bmk-card\b|\bafter:inset-0\b/u);
+    }
   });
 
   it("keeps article summaries balanced on every breakpoint", () => {
@@ -285,7 +307,7 @@ describe("public acquisition UI contract", () => {
 
   it("keeps the blog header text-led and delegates social imagery to the generated OG schema", () => {
     const blog = source("app/[locale]/(static)/blog/[slug]/page.tsx");
-    const heading = blog.indexOf('<h1 className="mk-display m-0 max-w-[48rem]">');
+    const heading = blog.indexOf('<h1 className="mk-display m-0 max-w-3xl">');
     const timestamp = blog.indexOf("<time", heading);
 
     expect(heading).toBeGreaterThan(-1);

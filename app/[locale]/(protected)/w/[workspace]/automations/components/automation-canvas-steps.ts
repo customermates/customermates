@@ -26,7 +26,7 @@ export function effectKindOf(effect: DraftEffect): EffectKind {
   return effect.kind === "kept" ? effect.effect.kind : effect.kind;
 }
 
-function effectLabel(kind: EffectKind, t: Translate): string {
+export function effectLabel(kind: EffectKind, t: Translate): string {
   switch (kind) {
     case "setField":
       return t("AutomationRules.effect.setField");

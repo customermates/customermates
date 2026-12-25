@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import type { RecordRepo } from "./record.repo";
 import type { ConfigurationChange, ConfigurationPreview, DeletionReference } from "./configuration.schema";
 import type { RecordModel } from "./record-model.schema";
-import type { RecordConfigurationService } from "./configuration.service";
+import type { RecordConfigurationService } from "./record-configuration.service";
 import type { RecordConfigurationWriter } from "./record-configuration-writer";
 import type { BackgroundTaskService } from "@/core/utils/background-task.service";
 import type { TrashItem, TrashRepo } from "@/features/trash/trash.repo";

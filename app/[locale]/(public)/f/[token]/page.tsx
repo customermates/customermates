@@ -4,9 +4,9 @@ import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
 import { submitPublicFormAction } from "./actions";
-import { PublicFormUnavailable } from "./public-form-unavailable";
 
 import { PublicFormView } from "@/components/public-form/public-form-view";
+import { UnavailableCard } from "@/components/shared/unavailable-card";
 import { getReadPublicFormInteractor } from "@/core/di";
 import { visitorKey } from "@/core/network/visitor-key";
 import { TOKEN_PAGE_METADATA } from "@/core/seo/noindex-metadata";
@@ -28,7 +28,17 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PublicFormPage({ params, searchParams }: Props) {
   const [{ token, locale }, { embed }] = await Promise.all([params, searchParams]);
   const result = await getReadPublicFormInteractor().invoke({ token, visitor: await visitorKey() });
-  if (result.status === "rateLimited") return <PublicFormUnavailable rateLimited />;
+  if (result.status === "rateLimited") {
+    const t = await getTranslations();
+    return (
+      <UnavailableCard
+        body={t("PublicForm.rateLimitedBody")}
+        homeLabel={t("PublicForm.toHome")}
+        subtitle={t("PublicForm.rateLimitedSubtitle")}
+        title={t("PublicForm.rateLimitedTitle")}
+      />
+    );
+  }
   if (result.status !== "available") notFound();
 
   const { form } = result;

@@ -1,6 +1,6 @@
 import type { ComparisonColumn } from "@/components/marketing/responsive-comparison-table";
 
-import { AppImage } from "@/components/shared/app-image";
+import { ThemedImage } from "@/components/shared/themed-image";
 import { BRAND_NAME } from "@/core/config/brand";
 import { ResponsiveComparisonTable } from "@/components/marketing/responsive-comparison-table";
 import { MarketingSection } from "@/components/marketing/marketing-section";
@@ -33,9 +33,9 @@ export function ComparisonTable({ competitor2Name, competitorName, eyebrow, sect
       key: "source",
       label: BRAND_NAME,
       header: (
-        <AppImage
+        <ThemedImage
           alt={BRAND_NAME}
-          className="mx-auto h-auto w-full max-w-[130px]"
+          className="mx-auto h-auto w-full max-w-32.5"
           height={27}
           src="customermates.svg"
           width={150}
@@ -60,7 +60,7 @@ export function ComparisonTable({ competitor2Name, competitorName, eyebrow, sect
     <MarketingSection className="mk-section" id="comparison">
       <SectionHeader eyebrow={eyebrow} title={title} />
 
-      <div className="mx-auto mt-12 max-w-5xl">
+      <div className="mx-auto max-w-5xl">
         <ResponsiveComparisonTable columns={columns} sections={mappedSections} />
       </div>
     </MarketingSection>

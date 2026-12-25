@@ -144,7 +144,7 @@ test("configures and persists every field type, multiple values and calendar con
         await dialog.getByRole("button", { name: "Add attribute", exact: true }).click();
         await popover.getByRole("button", { name: "Probability %", exact: true }).click();
         await dialog.getByRole("textbox", { name: "Probability %", exact: true }).fill("0");
-        await dialog.getByRole("combobox", { name: "Color", exact: true }).click();
+        await dialog.getByRole("combobox", { name: "Colour", exact: true }).click();
         await page.getByRole("option", { name: "Green", exact: true }).click();
         await addAttribute("priority");
         await dialog.getByRole("textbox", { name: "priority", exact: true }).fill("2.25");
@@ -209,7 +209,7 @@ test("configures and persists every field type, multiple values and calendar con
   const addContact = dialog.getByRole("combobox", { name: "Add phone, email or profile", exact: true });
   for (const email of ["one@example.test", "two@example.test"]) {
     await addContact.fill(email);
-    await expect(page.getByRole("option", { name: `Add "${email}" as Email`, exact: true })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("option", { name: `Add “${email}” as Email`, exact: true })).toHaveAttribute("aria-selected", "true");
     await addContact.press("Enter");
     await expect(row("Contact details").getByRole("link", { name: email, exact: true })).toHaveAttribute("href", `mailto:${email}`);
   }

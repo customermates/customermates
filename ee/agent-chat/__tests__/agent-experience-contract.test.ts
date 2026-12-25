@@ -203,7 +203,7 @@ describe("agent experience contract", () => {
         "Éléments d’interface disponibles vérifiés",
       ],
       it: [
-        "Dettagli dell’area di lavoro controllati",
+        "Dettagli dello spazio di lavoro controllati",
         "Documentazione consultata · webhook signatures",
         "Guida pertinente consultata",
         "Comandi disponibili controllati",
@@ -235,23 +235,23 @@ describe("agent experience contract", () => {
     });
     const expectedDoneLabels = {
       de: [
-        "Benutzerdefinierte Felder wurden geprüft",
+        "Felder wurden geprüft",
         "Dashboard-Widgets wurden geprüft",
         "Dashboard-Widget wurde erstellt · Private widget",
         "Dashboard-Widget wurde aktualisiert · Private widget",
-        "Dashboard-Widget wurde entfernt",
+        "Dashboard-Widget wurde gelöscht",
         "Profil wurde aktualisiert",
       ],
       en: [
-        "Reviewed custom fields",
+        "Reviewed fields",
         "Reviewed dashboard widgets",
         "Created a dashboard widget · Private widget",
         "Updated a dashboard widget · Private widget",
-        "Removed a dashboard widget",
+        "Deleted a dashboard widget",
         "Updated your profile",
       ],
       es: [
-        "Campos personalizados revisados",
+        "Campos revisados",
         "Widgets del panel revisados",
         "Widget del panel creado · Private widget",
         "Widget del panel actualizado · Private widget",
@@ -259,7 +259,7 @@ describe("agent experience contract", () => {
         "Perfil actualizado",
       ],
       fr: [
-        "Champs personnalisés vérifiés",
+        "Champs vérifiés",
         "Widgets du tableau de bord vérifiés",
         "Widget du tableau de bord créé · Private widget",
         "Widget du tableau de bord mis à jour · Private widget",
@@ -267,11 +267,11 @@ describe("agent experience contract", () => {
         "Profil mis à jour",
       ],
       it: [
-        "Campi personalizzati controllati",
+        "Campi controllati",
         "Widget della dashboard controllati",
         "Widget della dashboard creato · Private widget",
         "Widget della dashboard aggiornato · Private widget",
-        "Widget della dashboard rimosso",
+        "Widget della dashboard eliminato",
         "Profilo aggiornato",
       ],
     } as const;
@@ -311,7 +311,7 @@ describe("agent experience contract", () => {
   it("summarizes mixed activity groups with the truthful localized result counts", () => {
     const statuses = ["done", "done", "done", "done", "done", "done", "error"] as const;
     const expected = {
-      de: "6 Arbeitsschritte abgeschlossen · 1 Arbeitsschritt benötigt Aufmerksamkeit",
+      de: "6 Schritte abgeschlossen · 1 Schritt benötigt Aufmerksamkeit",
       en: "6 steps completed · 1 step needs attention",
       es: "6 pasos completados · 1 paso requiere atención",
       fr: "6 étapes terminées · 1 étape nécessite votre attention",
@@ -380,9 +380,9 @@ describe("agent experience contract", () => {
         "Kontaktanfrage von Grace Hopper annehmen",
         "Kontaktanfrage mit Linus Torvalds zurückziehen oder ablehnen",
         "Margaret Hamilton zur Sales-Navigator-Liste Priority Leads hinzufügen",
-        "Einen Post über das verbundene Konto veröffentlichen · Vorschau: We shipped it.",
-        "Einen Post über das verbundene Konto erneut teilen",
-        "Einen Post über das verbundene Konto kommentieren · Vorschau: Congratulations!",
+        "Einen Beitrag über das verbundene Konto veröffentlichen · Vorschau: We shipped it.",
+        "Einen Beitrag über das verbundene Konto erneut teilen",
+        "Einen Beitrag über das verbundene Konto kommentieren · Vorschau: Congratulations!",
       ],
       es: [
         "Enviar una solicitud de conexión a Ada Lovelace · Vista previa: Let's connect.",
@@ -406,10 +406,10 @@ describe("agent experience contract", () => {
         "Inviare una richiesta di collegamento a Ada Lovelace · Anteprima: Let's connect.",
         "Accettare la richiesta di collegamento di Grace Hopper",
         "Ritirare o rifiutare la richiesta di collegamento relativa a Linus Torvalds",
-        "Aggiungere Margaret Hamilton all'elenco Sales Navigator Priority Leads",
-        "Pubblicare un post dall'account collegato · Anteprima: We shipped it.",
-        "Ricondividere un post dall'account collegato",
-        "Commentare un post dall'account collegato · Anteprima: Congratulations!",
+        "Aggiungere Margaret Hamilton all’elenco Sales Navigator Priority Leads",
+        "Pubblicare un post dall’account collegato · Anteprima: We shipped it.",
+        "Ricondividere un post dall’account collegato",
+        "Commentare un post dall’account collegato · Anteprima: Congratulations!",
       ],
     } as const;
 

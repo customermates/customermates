@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
 
-import { ArrowUpRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { AppLink } from "@/components/shared/app-link";
+import { LinkCard } from "@/components/marketing/link-card";
 import {
   blogPostsSource,
   comparePagesSource,
@@ -12,8 +11,8 @@ import {
   forPagesSource,
 } from "@/core/fumadocs/source";
 import { compareDisplayTitle } from "@/core/seo/compare-title";
-import { pagePublicationOptions } from "@/core/templates/template-deployment";
-import { templateVisibilityBySlug } from "@/core/templates/template-publication";
+import { pagePublicationOptions } from "@/features/templates/template-deployment";
+import { templateVisibilityBySlug } from "@/features/templates/template-publication";
 import { DEFAULT_LOCALE, isMarketingPathPublished } from "@/i18n/locale-registry";
 import { type RelatedRouteSegment, type RelatedTargetResolver, resolveRelatedTarget } from "./related-target";
 
@@ -84,9 +83,9 @@ export async function RelatedPages({ children }: { children: ReactNode }) {
 
   return (
     <section>
-      <h2 className="mk-title text-2xl tracking-tight text-balance">{t("Common.relatedPages")}</h2>
+      <h2 className="mk-heading">{t("Common.relatedPages")}</h2>
 
-      <div className="not-prose mt-6 grid auto-rows-fr grid-cols-1 gap-6 sm:grid-cols-2">{children}</div>
+      <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">{children}</ul>
     </section>
   );
 }
@@ -112,23 +111,8 @@ export async function RelatedPage({ href }: { href: string }) {
   }[segment];
 
   return (
-    <AppLink
-      appearance="unstyled"
-      className="group flex min-h-40 min-w-0 flex-col border-t border-border py-5 text-foreground"
-      href={href}
-    >
-      <div className="flex items-center justify-between gap-3 text-xs font-medium uppercase tracking-wide text-subdued">
-        <span>{category}</span>
-
-        <ArrowUpRight
-          aria-hidden
-          className="size-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-        />
-      </div>
-
-      <h3 className="mt-5 text-lg font-semibold leading-snug text-balance">{target.title}</h3>
-
-      <p className="mt-2 line-clamp-3 text-sm leading-6 text-subdued">{target.description}</p>
-    </AppLink>
+    <li>
+      <LinkCard heading="h3" href={href} meta={category} text={target.description} title={target.title} />
+    </li>
   );
 }

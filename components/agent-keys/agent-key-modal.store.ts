@@ -10,8 +10,6 @@ import { Action, Resource } from "@/generated/prisma";
 import { BaseModalStore } from "@/core/base/base-modal.store";
 import { AGENT_PROVIDER_DEFAULT_MODEL } from "@/ee/agent-keys/agent-provider-models";
 
-import { saveAgentProviderKeyAction } from "./agent-key-actions";
-
 export type AgentKeyForm = {
   provider: AgentProviderId;
   label: string;
@@ -55,7 +53,12 @@ export class AgentKeyModalStore extends BaseModalStore<AgentKeyForm> {
 
     try {
       const { provider, label, apiKey, defaultModel } = this.form;
-      const result = await saveAgentProviderKeyAction({ provider, label, apiKey, defaultModel });
+      const result = await this.rootStore.agentKeyActions.saveAgentProviderKeyAction({
+        provider,
+        label,
+        apiKey,
+        defaultModel,
+      });
       if (!result.ok) {
         this.setError(result.error);
         return;

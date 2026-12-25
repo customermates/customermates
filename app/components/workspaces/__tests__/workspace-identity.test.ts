@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  workspaceAvatarHue,
-  workspaceAvatarStyle,
-  workspaceDisplayName,
-  workspaceListName,
-} from "../workspace-identity";
+import { workspaceAvatarHue, workspaceAvatarStyle, workspaceListName } from "../workspace-identity";
 import { workspacePlanChip } from "../workspace-plan-chip";
 
 const t = (key: string, values?: Record<string, string | number>) =>
@@ -25,12 +20,6 @@ describe("workspace identity", () => {
       backgroundColor: `var(--chart-${hues[0]}-3)`,
       color: `var(--chart-${hues[0]}-text)`,
     });
-  });
-
-  it("falls back to the localized name for an unnamed workspace", () => {
-    expect(workspaceDisplayName("  Taxes  ", "Workspace")).toBe("Taxes");
-    expect(workspaceDisplayName(null, "Workspace")).toBe("Workspace");
-    expect(workspaceDisplayName("   ", "Workspace")).toBe("Workspace");
   });
 
   it("adds the creation day only when several listed workspaces have no name", () => {

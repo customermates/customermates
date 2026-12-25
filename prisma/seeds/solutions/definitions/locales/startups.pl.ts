@@ -813,7 +813,7 @@ export const pl: Strings = {
     codex:
       "Codex zajmuje się zadaniami skryptowymi: importuje listy leadów z targów, scala duplikaty i eksportuje miesięczne dane o użyciu dla klientów.",
     followUp:
-      "Każdego dnia roboczego o 08:00 rutyna „Codzienne szkice dla szans sprzedaży z terminem na dziś” odczytuje szanse sprzedaży, których termin następnego kroku to dziś lub wcześniej, i zapisuje po jednym krótkim szkicu follow-upu na szansę w powiązanej rozmowie; tam, gdzie żadna nie jest powiązana, tworzy zadanie. Szkice czekają w Skrzynce odbiorczej, Max czyta je, poprawia i wysyła sam, a rutyna nigdy niczego nie wysyła.",
+      "Każdego dnia roboczego o 08:00 automatyzacja „Codzienne szkice dla szans sprzedaży z terminem na dziś” odczytuje szanse sprzedaży, których termin następnego kroku to dziś lub wcześniej, i zapisuje po jednym krótkim szkicu follow-upu na szansę w powiązanej rozmowie; tam, gdzie żadna nie jest powiązana, tworzy zadanie. Szkice czekają w Skrzynce odbiorczej, Max czyta je, poprawia i wysyła sam, a automatyzacja nigdy niczego nie wysyła.",
   },
   mateChatPlant: {
     title: "Utwórz drugi zakład Odlewni Bielecki",

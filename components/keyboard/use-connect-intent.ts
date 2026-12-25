@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 
-import { CONNECT_INTENT_PARAM, readConnectIntent } from "./connect-intent";
+import { CONNECT_INTENT_PARAM, readConnectIntent } from "@/core/navigation/connect-intent";
 
 export function useConnectIntent<T extends string>(
   allowed: readonly T[],

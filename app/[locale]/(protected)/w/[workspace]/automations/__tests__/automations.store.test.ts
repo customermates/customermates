@@ -1,5 +1,6 @@
 import type { RootStore } from "@/core/stores/root.store";
 import type { AutomationListItemDto } from "@/features/automation-rules/automations-list.schema";
+import type { PrismaClient } from "@/generated/prisma";
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -17,6 +18,9 @@ vi.mock("@/app/actions", () => ({
   updateEntityCustomFieldValueAction: vi.fn(),
   upsertP13nAction: vi.fn(),
 }));
+
+import { seedSolutionAutomationList } from "@/prisma/seeds/solutions/solution-extras";
+import { SOLUTION_WORKSPACES } from "@/prisma/seeds/solutions/solution-workspaces";
 
 import { AutomationsStore } from "../components/automations.store";
 
@@ -69,6 +73,16 @@ describe("the automations list store", () => {
     await store.refresh();
 
     expect(store.truncated).toBe(true);
+  });
+
+  it("has every column the saved list of the demo names", async () => {
+    const upsert = vi.fn();
+    await seedSolutionAutomationList({ p13n: { upsert } } as unknown as PrismaClient, SOLUTION_WORKSPACES[0]);
+    const { columnWidths, hiddenColumns } = upsert.mock.calls[0][0].create;
+
+    expect(makeStore().columnsDefinition.map(({ uid }) => uid)).toEqual(
+      expect.arrayContaining([...Object.keys(columnWidths), ...hiddenColumns]),
+    );
   });
 });
 

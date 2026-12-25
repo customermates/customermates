@@ -28,7 +28,7 @@ import {
   RETRIEVAL_TYPO_TRANSPOSITION_MIN_LENGTH,
 } from "@/core/retrieval/full-text-typo";
 import { RETRIEVAL_SEMANTIC_MIN_SIMILARITY } from "@/core/retrieval/retrieval-pipeline";
-import { sectionEmbeddingAvailableSql } from "@/core/retrieval/section-search-sql";
+import { semanticIndexAvailable } from "@/core/retrieval/semantic-index-available";
 import { fieldReadPredicate, recordReadPredicate } from "@/features/records/record-query";
 
 import { RECORD_FILE_FULL_TEXT_CONFIGS } from "./record-file-content-query";
@@ -43,8 +43,6 @@ type RankedFileRow = {
   text: string | null;
   matched: number[] | null;
 };
-
-let embeddingColumn: Promise<boolean> | undefined;
 
 export class PrismaRecordFileSearchRepo
   extends TenantRepository
@@ -286,7 +284,7 @@ export class PrismaRecordFileSearchRepo
     scope: RecordFileSearchScope,
     limit: number,
   ): Promise<RecordFileSemanticCandidates | null> {
-    if (!(await this.semanticIndexAvailable())) return null;
+    if (!(await semanticIndexAvailable(this.prisma, "RecordFileChunk"))) return null;
     const readable = this.readableFiles(scope);
     if (!readable) return { keys: [], similarity: null, sections: new Map(), stale: false };
     const embedding = `[${vector.join(",")}]`;
@@ -327,16 +325,5 @@ export class PrismaRecordFileSearchRepo
       sections: new Map(rows.map((row) => [row.id, { offset: row.offset, heading: row.heading, text: row.text }])),
       stale: isStale,
     };
-  }
-
-  private semanticIndexAvailable(): Promise<boolean> {
-    embeddingColumn ??= this.prisma
-      .$queryRaw<Array<{ available: boolean }>>(sectionEmbeddingAvailableSql("RecordFileChunk"))
-      .then((rows) => rows[0]?.available === true)
-      .catch((error: unknown) => {
-        embeddingColumn = undefined;
-        throw error;
-      });
-    return embeddingColumn;
   }
 }

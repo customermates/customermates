@@ -51,13 +51,13 @@ Operationen ohne eigene Zeile, etwa das Senden einer LinkedIn-Nachricht oder InM
 
 ## Was passiert, wenn ein Limit erreicht wird? [#what-happens-when-a-limit-is-reached]
 
-Weitere Aufrufe für dieses Konto werden abgelehnt, bis sich das Fenster erneuert, und die Aktion nennt die Wartezeit. Beim Senden einer Nachricht oder Starten einer Konversation erscheint:
+Weitere Aufrufe für dieses Konto werden abgelehnt, bis sich das Fenster erneuert, und die Aktion nennt die Wartezeit. Beim Senden einer Nachricht oder Starten einer Unterhaltung erscheint:
 
 > Dieser Kanal hat sein Limit vorerst erreicht. Bitte in 2 Minuten erneut versuchen. Mehr unter `https://customermates.com/docs/messaging-rate-limits`.
 
 Andere Aktionen formulieren es anders:
 
-- **Konversation neu synchronisieren**, ältere Nachrichten am Anfang einer Konversation und Medien in einer Nachricht: „Das Rate-Limit dieses Kanals wurde erreicht.“ mit der Wartezeit und **Mehr erfahren**.
+- **Unterhaltung neu synchronisieren**, ältere Nachrichten am Anfang einer Unterhaltung und Medien in einer Nachricht: „Das Rate-Limit dieses Kanals wurde erreicht.“ mit der Wartezeit und **Mehr erfahren**.
 - **Aktualisieren** im [Posteingang](app:inbox): „Einige Kanäle haben ihr Rate-Limit erreicht. Bitte in ein paar Minuten erneut versuchen.“
 - Eine E-Mail in einen anderen Ordner verschieben: „Ablegen in `{folder}` gestoppt, weil der Anbieter die Rate begrenzt.“ mit der Wartezeit für den Rest.
 
@@ -65,4 +65,4 @@ Die Wartezeit stammt aus dem `Retry-After`-Wert der Rate-Limit-Antwort, die Unip
 
 ## Setzt der Verlaufsimport von selbst fort? [#does-the-history-import-resume-by-itself]
 
-Ja. Der Import des gesamten Nachrichtenverlaufs braucht etwa eine Anfrage pro Unterhaltung. Wird mitten im Import ein Limit erreicht, **pausiert der Hintergrund-Import und setzt automatisch fort**, sobald sich das Fenster erneuert; eine Wartezeit von mehr als zehn Minuten verschiebt den Import auf einen späteren Durchlauf. Mit **Bearbeiten** bei **Inbox-Nachrichten** lädt Scrollen bis zum Anfang einer Unterhaltung oder **Konversation neu synchronisieren** ältere Nachrichten vom Anbieter, und beides zählt gegen dieselben Limits. Neue Aktivität trifft in Echtzeit über Webhooks ein.
+Ja. Der Import des gesamten Nachrichtenverlaufs braucht etwa eine Anfrage pro Unterhaltung. Wird mitten im Import ein Limit erreicht, **pausiert der Hintergrund-Import und setzt automatisch fort**, sobald sich das Fenster erneuert; eine Wartezeit von mehr als zehn Minuten verschiebt den Import auf einen späteren Durchlauf. Mit **Bearbeiten** bei **Nachrichten im Posteingang** lädt Scrollen bis zum Anfang einer Unterhaltung oder **Unterhaltung neu synchronisieren** ältere Nachrichten vom Anbieter, und beides zählt gegen dieselben Limits. Neue Aktivität trifft in Echtzeit über Webhooks ein.

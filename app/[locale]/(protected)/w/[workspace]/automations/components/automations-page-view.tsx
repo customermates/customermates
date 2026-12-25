@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import type { GetResult } from "@/core/base/base-get.interactor";
 import type { AutomationRecipe } from "@/features/automation-rules/recipes";
 import type { AutomationListItemDto } from "@/features/automation-rules/automations-list.schema";
-import type { AutomationBuilderContext } from "./automation-builder.store";
 import type { AutomationBuilderModel } from "./automation-builder-model";
 import type { WebhookOption } from "./automation-webhook-options";
 import type { AgentRuntimeAvailability } from "@/features/automation-rules/agent-runtime-availability";
@@ -25,6 +24,7 @@ import { RowActions } from "@/components/data-view/row-actions";
 import { useDataViewSync } from "@/components/data-view/use-data-view-sync";
 import { useFocusTarget } from "@/components/focus/focus-target";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
+import { useModalRegistration } from "@/components/modal/use-modal-registration";
 import { PageState } from "@/components/page-state/page-state";
 import { Button } from "@/components/ui/button";
 import { Action, Resource } from "@/generated/prisma";
@@ -36,6 +36,7 @@ import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 
 import { deleteAutomationRuleAction, getAutomationRoutineAction } from "../actions";
 import { AutomationBuilderModal } from "./automation-builder-modal";
+import { type AutomationBuilderContext, AutomationBuilderStore } from "./automation-builder.store";
 import { AutomationCreatePalette } from "./automation-create-palette";
 import { AutomationCreatePaletteStore } from "./automation-create-palette.store";
 import { openFocusedRoutine } from "./automation-focus";
@@ -63,7 +64,11 @@ type Props = {
 const FOCUS_KINDS: FocusKind[] = ["routine"];
 
 const columnStyle = (columnId: string) =>
-  columnId === "name" ? { emphasis: true, flexible: true } : columnId === "starts" ? { flexible: true } : undefined;
+  columnId === "name"
+    ? { emphasis: true, flexible: true, minWidth: 260 }
+    : columnId === "starts"
+      ? { flexible: true }
+      : undefined;
 
 const phoneRow = { details: ["starts", "lastRunAt"], labelled: ["lastRunAt"], status: "enabled" };
 
@@ -77,12 +82,15 @@ const AutomationsPageViewContent = observer(function AutomationsPageView({
   canCreateRoutine,
   prefill,
 }: Props) {
-  const { automationsStore, automationBuilderStore, routineModalStore, userStore } = useRootStore();
+  const root = useRootStore();
+  const { automationsStore, routineModalStore, userStore } = root;
   const t = useTranslations();
   const { showConfirmation, showTrashConfirmation } = useDeleteConfirmation();
   const prefillApplied = useRef(false);
+  const [automationBuilderStore] = useState(() => new AutomationBuilderStore(root));
   const [createPalette] = useState(() => new AutomationCreatePaletteStore(automationBuilderStore));
 
+  useModalRegistration(automationBuilderStore);
   useDataViewSync(automationsStore, initial);
 
   const context = useCallback(

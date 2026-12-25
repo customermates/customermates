@@ -39,7 +39,7 @@ export function PlanUsageBar({ id, label, value, used, limit, warnApproaching, c
       data-usage-level={level}
       data-usage-tone={tone}
     >
-      <span className={cn("flex items-baseline justify-between gap-2", compact ? "text-[11px] leading-4" : "text-sm")}>
+      <span className={cn("flex items-baseline justify-between gap-2", compact ? "text-micro leading-4" : "text-sm")}>
         <span className={compact ? "text-muted-foreground" : "text-foreground"}>{label}</span>
 
         <span

@@ -71,11 +71,9 @@ export function LegalUpdateAlert({ status, onNavigate }: Props) {
                 <span className="flex min-w-0 flex-1 flex-col gap-1 whitespace-normal group-data-[collapsible=icon]:hidden">
                   <span className="text-xs font-semibold leading-4 whitespace-normal">{contractModel.title}</span>
 
-                  <span className="text-[11px] leading-4 whitespace-normal opacity-90">
-                    {contractModel.description}
-                  </span>
+                  <span className="text-micro leading-4 whitespace-normal opacity-90">{contractModel.description}</span>
 
-                  <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium">
+                  <span className="mt-0.5 inline-flex items-center gap-1 text-micro font-medium">
                     {contractModel.action}
 
                     <ArrowRight className="size-3" />

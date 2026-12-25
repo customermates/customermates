@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/core/utils/use-is-truncated", () => ({ useIsTruncated: () => false }));
+vi.mock("@/hooks/use-is-truncated", () => ({ useIsTruncated: () => false }));
 vi.mock("@/components/shared/use-navigate-to-href", () => ({ useNavigateToHref: () => vi.fn() }));
 
 import { AppChipStack } from "../app-chip-stack";

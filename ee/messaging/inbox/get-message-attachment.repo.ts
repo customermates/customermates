@@ -1,6 +1,6 @@
 import type { MessagingProvider } from "@/generated/prisma";
 
-export abstract class GetMessageAttachmentMetaRepo {
+export abstract class GetMessageAttachmentRepo {
   abstract findAttachmentForMessageOrThrow(args: { messageId: string; attachmentId: string }): Promise<{
     unipileAccountId: string;
     unipileThreadId: string;

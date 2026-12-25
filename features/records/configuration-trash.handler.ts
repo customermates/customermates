@@ -1,5 +1,4 @@
 import { unwindFailure, unwindInteractorFailure } from "@/core/validation/failure-unwind";
-import { createHash } from "node:crypto";
 import type { RecordRepo } from "./record.repo";
 import type { RecordAccessPolicy } from "./record-access";
 import type { ConfigurationChange, ConfigurationTarget } from "./configuration.schema";
@@ -14,6 +13,7 @@ import type { ConfigurationSystemPurge } from "./configuration-system-purge";
 import { Prisma } from "@/generated/prisma";
 import { runInSavepoint } from "@/core/decorators/transaction-runner";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { sha256Hex } from "@/core/utils/hmac";
 import { DroppedViewReferencesSchema } from "@/features/trash/trash.schema";
 import { recordInvariant } from "./record-invariant";
 import { isCalculationBudgetExceeded } from "./record-calculation.service";
@@ -70,12 +70,7 @@ export class ConfigurationTrashHandler implements TrashKindHandler {
 
   private async change(items: TrashItem[], operation: "restore" | "deletePermanently"): Promise<ConfigurationChange> {
     const revision = (await this.records.getState())?.revision ?? 0;
-    const key =
-      items.length === 1
-        ? recordInvariant(items[0]).id
-        : createHash("sha256")
-            .update(items.map((item) => item.id).join(":"))
-            .digest("hex");
+    const key = items.length === 1 ? recordInvariant(items[0]).id : sha256Hex(items.map((item) => item.id).join(":"));
     return {
       expectedRevision: revision,
       idempotencyKey: `trash:${operation}:${key}:${revision}`,

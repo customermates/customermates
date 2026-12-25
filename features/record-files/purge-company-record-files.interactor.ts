@@ -6,10 +6,11 @@ import { z } from "zod";
 import { Enforce } from "@/core/decorators/enforce.decorator";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
+import { MINUTE_MS } from "@/core/utils/date";
 import { orphanedRecordFileCutoff, recordFileExpiry } from "./record-file-retention";
 
 const RECORD_FILE_PURGE_BATCH_SIZE = 100;
-const RECORD_FILE_PURGE_TIMEOUT_MS = 60_000;
+const RECORD_FILE_PURGE_TIMEOUT_MS = MINUTE_MS;
 
 const PurgeCompanyRecordFilesSchema = z
   .object({ companyId: z.uuid(), now: z.iso.datetime(), detachOrphans: z.boolean() })

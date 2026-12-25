@@ -2,6 +2,8 @@ import { APIError } from "better-auth/api";
 
 import { passwordProblem } from "@/core/validation/password-policy";
 
+import { requestField } from "./request-field";
+
 export const PASSWORD_INVALID_CODE = "PASSWORD_INVALID";
 export const PASSWORD_GUESSABLE_CODE = "PASSWORD_GUESSABLE";
 
@@ -13,29 +15,23 @@ type PasswordSource = {
   sessionEmail: () => Promise<string | null>;
 };
 
-function field(source: unknown, key: string): string | undefined {
-  if (!source || typeof source !== "object") return undefined;
-  const value = (source as Record<string, unknown>)[key];
-  return typeof value === "string" ? value : undefined;
-}
-
 export async function weakPasswordRefusal(source: PasswordSource): Promise<APIError | null> {
-  let password: string | undefined;
+  let password: string | null;
   let email: string | null = null;
 
   if (source.path === "/sign-up/email") {
-    password = field(source.body, "password");
-    email = field(source.body, "email") ?? null;
+    password = requestField(source.body, "password");
+    email = requestField(source.body, "email");
   } else if (source.path === "/reset-password") {
-    password = field(source.body, "newPassword");
-    const token = field(source.body, "token") ?? field(source.query, "token");
-    if (password !== undefined && token) email = await source.emailForResetToken(token);
+    password = requestField(source.body, "newPassword");
+    const token = requestField(source.body, "token") ?? requestField(source.query, "token");
+    if (password !== null && token) email = await source.emailForResetToken(token);
   } else if (source.path === "/change-password") {
-    password = field(source.body, "newPassword");
-    if (password !== undefined) email = await source.sessionEmail();
+    password = requestField(source.body, "newPassword");
+    if (password !== null) email = await source.sessionEmail();
   } else return null;
 
-  if (password === undefined) return null;
+  if (password === null) return null;
   const problem = passwordProblem(password, email);
   if (problem === "invalid") {
     return new APIError("BAD_REQUEST", {

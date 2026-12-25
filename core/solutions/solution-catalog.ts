@@ -285,6 +285,15 @@ export const DEMO_DEFAULT_SOLUTION_ID: SolutionId = "smb";
 
 export const PROFESSIONAL_SERVICES_SOLUTION_ID: SolutionId = "smb";
 
+export const HOMEPAGE_SOLUTION_IDS: readonly SolutionId[] = [
+  "consultants",
+  "agencies",
+  "smb",
+  "freelancers",
+  "startups",
+  "linkedin-crm",
+];
+
 export function solutionDataLocaleForUiLocale(uiLocale: string): SolutionDataLocale {
   return assetLocaleFor(isLocaleCode(uiLocale) ? uiLocale : DEFAULT_LOCALE);
 }

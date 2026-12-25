@@ -63,7 +63,7 @@ export const AiConnectionClaudeSetup = observer(function AiConnectionClaudeSetup
           {t(`OnboardingWizard.ai.methods.${candidate}.description`)}
         </span>
 
-        <span className="mt-auto pt-2 text-[11px] font-normal leading-relaxed text-muted-foreground">
+        <span className="mt-auto pt-2 text-micro font-normal leading-relaxed text-muted-foreground">
           {t(`OnboardingWizard.ai.methods.${candidate}.note`)}
         </span>
       </Button>
@@ -90,7 +90,6 @@ export const AiConnectionClaudeSetup = observer(function AiConnectionClaudeSetup
 
       {method === "local" ? (
         <div
-          aria-invalid={store.hasError || undefined}
           className={cn(
             "flex flex-col gap-3 rounded-xl border bg-muted p-4",
             store.hasError && "border-destructive bg-destructive/5",
@@ -118,7 +117,7 @@ export const AiConnectionClaudeSetup = observer(function AiConnectionClaudeSetup
                   aria-pressed={isSelected}
                   className={cn(
                     "h-auto min-h-9 w-full whitespace-normal xs:w-fit",
-                    isSelected && "border-primary bg-primary/5",
+                    isSelected && "border-primary bg-primary/5 hover:bg-primary/10",
                   )}
                   data-claude-client={candidate}
                   disabled={disabled}

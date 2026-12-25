@@ -104,12 +104,29 @@ const MARQUEE_STYLES = `
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
   mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
 }
-.footer-badges-track:focus-within {
+.footer-badges-mask:has(:focus-visible) {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.footer-badges-track:has(:focus-visible) {
   animation: none !important;
   transform: translateX(0) !important;
 }
-@media (prefers-reduced-motion: reduce) {
+@media print, (prefers-reduced-motion: reduce) {
   .footer-badges-track { animation: none !important; }
+}
+@media print, (prefers-reduced-motion: reduce) and (width < 64rem) {
+  .footer-badges-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .footer-badges-track {
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+    justify-content: center;
+    width: auto;
+  }
+  .footer-badges-track > [aria-hidden] { display: none; }
 }
 `;
 
@@ -144,7 +161,10 @@ function BadgeImages({ alt, badge }: { alt: string; badge: Badge }) {
 function BadgeLink({ badge, label }: { badge: Badge; label: string }) {
   return (
     <a
-      className={cn(BADGE_CLASS, "transition-[opacity,filter] duration-200 hover:opacity-100 hover:grayscale-0")}
+      className={cn(
+        BADGE_CLASS,
+        "transition-[opacity,filter] duration-200 hover:opacity-100 hover:grayscale-0 focus-visible:opacity-100 focus-visible:grayscale-0",
+      )}
       href={badge.href}
       rel={badge.nofollow ? "nofollow noopener noreferrer" : "noopener noreferrer"}
       target="_blank"
@@ -171,7 +191,7 @@ export function FooterBadges() {
       <div className="border-t border-border pt-6 pb-4">
         <p className="mb-5 text-center text-xs uppercase tracking-[0.2em] text-subdued">{t("Footer.featuredOn")}</p>
 
-        <div className="footer-badges-mask overflow-hidden">
+        <div className="footer-badges-mask -m-1 overflow-hidden p-1">
           <div className="footer-badges-track flex w-max items-center gap-10 animate-[footer-badges-marquee_25s_linear_infinite] hover:[animation-play-state:paused]">
             {BADGES.map((badge) => (
               <BadgeLink

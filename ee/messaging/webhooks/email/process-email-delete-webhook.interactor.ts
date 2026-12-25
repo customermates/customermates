@@ -19,6 +19,7 @@ import { getUnipileStatus } from "../../messaging.service";
 import { EmailFolderSchema, isSkippedEmailFolder } from "../../email-folders";
 import { UnipileEmailSchema } from "../../unipile.schema";
 import { DeferredWebhookError } from "@/core/errors/deferred-webhook-error";
+import { MINUTE_MS } from "@/core/utils/date";
 
 const Schema = z.object({
   type: z.literal("email.delete"),
@@ -32,11 +33,11 @@ const Schema = z.object({
 });
 type Payload = z.infer<typeof Schema>;
 
-const BURST_WINDOW_MS = 60_000;
-const RETRY_MIN_AGE_MS = 60_000;
+const BURST_WINDOW_MS = MINUTE_MS;
+const RETRY_MIN_AGE_MS = MINUTE_MS;
 const BURST_LIMIT = 10;
 const SEARCH_WINDOW_MS = 1_000;
-const SENT_SEARCH_WINDOW_MS = 120_000;
+const SENT_SEARCH_WINDOW_MS = 2 * MINUTE_MS;
 const RELOCATION_GRACE_MS = 8_000;
 const SEARCH_LIMIT = 25;
 

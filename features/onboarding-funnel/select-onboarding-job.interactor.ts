@@ -1,6 +1,5 @@
 import type { RouteGuardService } from "@/features/auth/route-guard.service";
-import type { Redirect } from "@/core/auth/auth-outcome";
-import type { Validated } from "@/core/validation/validation.utils";
+import type { ActionOutcome } from "@/core/auth/auth-outcome";
 import type { CompleteOnboardingSetupStepRepo } from "@/features/onboarding-wizard/complete-onboarding-setup-step.repo";
 import type { OnboardingFunnelRepo } from "./onboarding-funnel.repo";
 import type { OnboardingJob } from "./onboarding-job";
@@ -31,7 +30,7 @@ export class SelectOnboardingJobInteractor {
   ) {}
 
   @Validate(Schema)
-  async invoke(data: SelectOnboardingJobData): Promise<Awaited<Validated<SelectOnboardingJobResult>> | Redirect> {
+  async invoke(data: SelectOnboardingJobData): ActionOutcome<SelectOnboardingJobResult> {
     const resolution = await this.routeGuardService.resolveAccountState();
     if (resolution.state !== "onboarding") return redirectTo(accountStateRedirect(resolution.state) ?? "/");
     const user = resolution.user;

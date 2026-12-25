@@ -1,8 +1,7 @@
+import type { EmailLayoutSharedProps } from "@/components/emails/base/email-layout";
+
 import enMessages from "@/i18n/locales/en.json";
-import { EmailButton } from "@/components/emails/base/email-button";
-import { EmailLayout, type EmailLayoutSharedProps } from "@/components/emails/base/email-layout";
-import { EmailSection } from "@/components/emails/base/email-section";
-import { EmailText } from "@/components/emails/base/email-text";
+import { NoticeEmail } from "@/components/emails/base/notice-email";
 import { PREVIEW_EMAIL_LAYOUT_PROPS } from "@/components/emails/preview-layout-props";
 import { env } from "@/env";
 import { settingsHref } from "@/core/navigation/settings-routes";
@@ -20,29 +19,8 @@ type Props = EmailLayoutSharedProps & {
   href: string;
 };
 
-export default function AccountsRemovedNotice({
-  greeting,
-  body,
-  cta,
-  signoff,
-  subject,
-  title,
-  href,
-  ...layoutProps
-}: Props) {
-  return (
-    <EmailLayout {...layoutProps} preview={subject} title={title}>
-      <EmailText>{greeting}</EmailText>
-
-      <EmailText>{body}</EmailText>
-
-      <EmailSection>
-        <EmailButton href={href}>{cta}</EmailButton>
-      </EmailSection>
-
-      <EmailText preLine>{signoff}</EmailText>
-    </EmailLayout>
-  );
+export default function AccountsRemovedNotice({ greeting, body, cta, href, ...notice }: Props) {
+  return <NoticeEmail {...notice} button={{ label: cta, href }} paragraphs={[greeting, body]} />;
 }
 
 const t = enMessages.AccountsRemovedNotice;

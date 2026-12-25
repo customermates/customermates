@@ -9,11 +9,10 @@ import { reportApplicationError } from "@/core/errors/report-application-error";
 
 import { getPlanFitAction } from "./actions";
 
-export function usePlanFit(enabled: boolean): PlanFitUsage | null {
+export function usePlanFit(): PlanFitUsage | null {
   const [fit, setFit] = useState<PlanFitUsage | null>(null);
 
   useEffect(() => {
-    if (!enabled) return;
     let active = true;
     actionDataOrNull(getPlanFitAction())
       .then((result) => {
@@ -23,7 +22,7 @@ export function usePlanFit(enabled: boolean): PlanFitUsage | null {
     return () => {
       active = false;
     };
-  }, [enabled]);
+  }, []);
 
   return fit;
 }

@@ -1,15 +1,13 @@
-import { CustomErrorCode } from "@/core/validation/validation.types";
-import { fail, failUnavailable } from "@/core/validation/interactor-failure-server";
+import { fail } from "@/core/validation/interactor-failure-server";
 import type { Data, Validated } from "@/core/validation/validation.utils";
 
 import type { MessagingService } from "../messaging.service";
-import type { FindUsableAccountRepo } from "../persistence/find-usable-account.repo";
+import type { SalesNavigatorAccountService } from "./sales-navigator-account.service";
 import type { SalesListItemPage } from "./sales-navigator.schema";
-import type { EntitlementService } from "@/ee/subscription/entitlement.service";
 
 import { z } from "zod";
 
-import { Resource, MessagingProvider } from "@/generated/prisma";
+import { Resource } from "@/generated/prisma";
 
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";
@@ -33,9 +31,8 @@ export class LinkedinBrowseSalesListInteractor extends AuthenticatedInteractor<
   SalesListItemPage
 > {
   constructor(
-    private accountRepo: FindUsableAccountRepo,
+    private accounts: Pick<SalesNavigatorAccountService, "usableAccount">,
     private messagingService: MessagingService,
-    private entitlements: EntitlementService,
   ) {
     super();
   }
@@ -43,19 +40,11 @@ export class LinkedinBrowseSalesListInteractor extends AuthenticatedInteractor<
   @Validate(LinkedinBrowseSalesListSchema)
   @ValidateOutput(SalesListItemPageSchema)
   async invoke(data: LinkedinBrowseSalesListData): Validated<SalesListItemPage> {
-    const denied = await this.entitlements.require("messaging");
-    if (denied) return denied;
-
-    const account = await this.accountRepo.findUsableAccountByIdOrThrow(data.connectedAccountId);
-
-    if (account.provider !== MessagingProvider.linkedin)
-      return fail(CustomErrorCode.salesNavigatorRequiresLinkedin, [], { provider: account.provider });
-
-    if (account.linkedinProducts.length > 0 && !account.linkedinProducts.includes("sales_navigator"))
-      return failUnavailable(CustomErrorCode.salesNavigatorNotAvailable);
+    const usable = await this.accounts.usableAccount(data.connectedAccountId);
+    if (!usable.ok) return usable;
 
     const res = await this.messagingService.browseSalesList({
-      accountId: account.unipileAccountId,
+      accountId: usable.data.unipileAccountId,
       kind: data.kind,
       listId: data.listId,
       offset: data.offset,

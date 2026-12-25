@@ -8,7 +8,7 @@ import { Download, X } from "lucide-react";
 
 import { Icon } from "@/components/shared/icon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useIsTruncated } from "@/core/utils/use-is-truncated";
+import { useIsTruncated } from "@/hooks/use-is-truncated";
 import { cn } from "@/core/utils/cn";
 
 import { attachmentRowClass } from "./attachment-classify";
@@ -50,7 +50,7 @@ export function AttachmentRow({
           {name}
         </span>
 
-        {subtitle ? <span className="text-muted-foreground truncate text-[11px]">{subtitle}</span> : null}
+        {subtitle ? <span className="text-muted-foreground truncate text-micro">{subtitle}</span> : null}
       </span>
     </>
   );

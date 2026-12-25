@@ -172,7 +172,6 @@ const faqItemSchema = z.object({
   title: z.string(),
   content: z.string(),
 });
-export type FAQItem = z.infer<typeof faqItemSchema>;
 
 export const faqSchema = z.object({
   faqs: z.array(faqItemSchema),
@@ -192,4 +191,3 @@ export const featuresSchema = z.object({
   subtitle: z.string(),
   title: z.string(),
 });
-export type Features = z.infer<typeof featuresSchema>;

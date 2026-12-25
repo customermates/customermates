@@ -1,10 +1,11 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { type RegistryShape, exceptionNamedConstants, registryMembers } from "./exception-registry";
-import { readBaseSource, reviewBaseSha } from "./review-base";
+import { OPEN_PLACES_FOLDER, risenPlaces } from "./open-places";
+import { readBaseSource, readMergeBaseSource, reviewBaseSha } from "./review-base";
 import { REPO_ROOT } from "./walk";
 
 const CONVENTIONS = "tests/conventions";
@@ -30,20 +31,24 @@ export const REGISTRY_FILES: Readonly<Record<string, readonly Registry[]>> = {
   "raw-sql-tenancy.test.ts": registries("ALLOWLIST"),
   "ui-wording.test.ts": registries("SHARED_ACTION_WORD_EXEMPTIONS", "GERMAN_TERM_EXEMPTIONS"),
   "i18n-parity.test.ts": registries("ALLOWED_LOCALIZED_NUMBERS", "ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS"),
-  "interactor-error-contract.test.ts": registries("CLIENT_ACCESS_ERROR_ALLOWLIST"),
+  "interactor-error-contract.test.ts": [
+    ...registries("CLIENT_ACCESS_ERROR_ALLOWLIST"),
+    {
+      name: "UNDECORATED_ALLOWLIST",
+      base: { file: "operator-access-boundary.test.ts", name: "UNDECORATED_ALLOWLIST" },
+    },
+  ],
   "locale-consumer-audit.test.ts": registries(
     "ALLOWED",
     "ALLOWED_AMBIENT_FORMATTING_SITES",
     "ALLOWED_VISIBLE_COPY_SITES",
-    "ALLOWED_LOCALE_BRANCHING",
     "ALLOWED_LOCALE_KEYED_TABLES",
   ),
   "di-boundaries.test.ts": registries("STEP_REPOSITORY_ALLOWLIST"),
   "migration-order.test.ts": registries("SHARED_TIMESTAMP_EXCEPTIONS"),
-  "docs-app-links.test.ts": registries("NOT_YET_CONVERTED"),
   "docs-fixed-host.test.ts": registries("ALLOWED"),
-  "operator-access-boundary.test.ts": registries("UNDECORATED_ALLOWLIST"),
   "overlay-contract.test.ts": registries("FIXED_SURFACE_ALLOWLIST", "DETACHED_PANEL_EXEMPTIONS"),
+  "native-controls.test.ts": registries("CLICK_AREA_EXCEPTIONS", "HANDLE_EXCEPTIONS"),
   "page-state-contract.test.ts": registries("PAGE_VIEW_SWITCH_EXCEPTIONS"),
   "prisma-tenant-fk.test.ts": registries("TENANT_FK_ALLOWLIST", "TENANT_KEY_EXCEPTIONS"),
   "radix-id-references.test.ts": registries("PANELLESS_SEGMENT_ALLOWLIST"),
@@ -57,6 +62,8 @@ const RULE_PARAMETER_CONSTANTS: Readonly<Record<string, string>> = {
     "applicability: iframe, svg and its title element need a title attribute or element, it is not a tooltip",
   "exception-membership.ts#REVIEWED_EXCEPTION_ALLOWLIST":
     "the reviewed-addition ledger of this check; the pipeline allowlist count rejects its growth",
+  "public-vocabulary.test.ts#APP_TYPE_EXEMPT_PLACES":
+    "applicability: the documentation and the card inside the app show the type of the app, not the one of the public pages",
   "raw-sql-tenancy.test.ts#ALLOWLIST_CEILING": "a size ceiling, not a member list",
   "walk.ts#SKIPPED_NAMES": "dependencies, build output and run artifacts that are not repository sources",
   "walk.ts#SKIPPED_PATHS": "generated routes and folders at the root that are not repository sources",
@@ -64,6 +71,7 @@ const RULE_PARAMETER_CONSTANTS: Readonly<Record<string, string>> = {
 
 const RAW_SQL_REASON_IN_TEST = "unresolved C06: the reason is the entry's value in raw-sql-tenancy.test.ts";
 const TENANT_KEY_REASON_IN_TEST = "unresolved C06: the reason is the entry's value in prisma-tenant-fk.test.ts";
+const NATIVE_CONTROL_REASON_IN_TEST = "justified: the reason is the entry's value in native-controls.test.ts";
 const PAGE_VIEW_SWITCH_FOLLOW_UP =
   "unresolved C02: a page view without its own page-state switch, found when the list became a glob on 2026-12-14";
 const STEP_REPOSITORY_FOLLOW_UP =
@@ -86,6 +94,20 @@ const REVIEWED_EXCEPTION_ALLOWLIST: Readonly<Record<string, string>> = {
     "unresolved C09: Dutch uses the English loanword or unit (record, filter, tone of voice)",
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: fr:AgentChat.activity.counted.messages":
     "unresolved C09: French spells the plural count of conversations exactly as English does",
+  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: fr:DataView.views.conversationCount":
+    "unresolved C09: French spells the plural count of conversations exactly as English does",
+  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: it:DocsSidebar.selfHosting":
+    "unresolved C09: Italian uses the English word self-hosting",
+  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: pt:Automations.agent.runnerOffline":
+    "unresolved C09: Portuguese, Polish and Dutch use the English words offline and agent",
+  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: pl:Automations.agent.runnerOffline":
+    "unresolved C09: Portuguese, Polish and Dutch use the English words offline and agent",
+  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: pl:Automations.canvas.runtime.mate":
+    "unresolved C09: Portuguese, Polish and Dutch use the English words offline and agent",
+  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:Automations.agent.runnerOffline":
+    "unresolved C09: Portuguese, Polish and Dutch use the English words offline and agent",
+  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:Automations.canvas.runtime.mate":
+    "unresolved C09: Portuguese, Polish and Dutch use the English words offline and agent",
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:Common.filters.palette.appliedCount":
     "unresolved C09: Dutch uses the English loanword or unit (record, filter, tone of voice)",
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:ConnectedAccountsCard.channels.linkedinClassic":
@@ -184,6 +206,23 @@ const REVIEWED_EXCEPTION_ALLOWLIST: Readonly<Record<string, string>> = {
     "unresolved C02: resize and row-menu reveals need active-drag and coarse-pointer states",
   "design-unification.test.ts#HAND_BUILT_REVEAL_ALLOWLIST: components/layout/resizable-panels.tsx":
     "unresolved C02: resize and row-menu reveals need active-drag and coarse-pointer states",
+  "native-controls.test.ts#CLICK_AREA_EXCEPTIONS: app/[locale]/(protected)/w/[workspace]/dashboard/components/widget-card.tsx":
+    NATIVE_CONTROL_REASON_IN_TEST,
+  "native-controls.test.ts#CLICK_AREA_EXCEPTIONS: app/[locale]/(protected)/w/[workspace]/inbox/components/lazy-media.tsx":
+    NATIVE_CONTROL_REASON_IN_TEST,
+  "native-controls.test.ts#CLICK_AREA_EXCEPTIONS: app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-file-input.tsx":
+    NATIVE_CONTROL_REASON_IN_TEST,
+  "native-controls.test.ts#CLICK_AREA_EXCEPTIONS: app/[locale]/(public)/p/[token]/public-dashboard-view.tsx":
+    NATIVE_CONTROL_REASON_IN_TEST,
+  "native-controls.test.ts#CLICK_AREA_EXCEPTIONS: components/data-view/data-phone-rows.tsx":
+    NATIVE_CONTROL_REASON_IN_TEST,
+  "native-controls.test.ts#CLICK_AREA_EXCEPTIONS: components/marketing/homepage-viewport-video.tsx":
+    NATIVE_CONTROL_REASON_IN_TEST,
+  "native-controls.test.ts#CLICK_AREA_EXCEPTIONS: components/marketing/live-demo-link.tsx":
+    NATIVE_CONTROL_REASON_IN_TEST,
+  "native-controls.test.ts#HANDLE_EXCEPTIONS: components/data-view/column-resize-handle.tsx":
+    NATIVE_CONTROL_REASON_IN_TEST,
+  "native-controls.test.ts#HANDLE_EXCEPTIONS: components/shared/drag-handle.tsx": NATIVE_CONTROL_REASON_IN_TEST,
   "form-footer-actions.test.ts#EXEMPT: app/[locale]/(protected)/w/[workspace]/inbox/components/thread-reply-composer.tsx [rules: submit-button]":
     "unresolved C03: message composer whose submit sends the message",
   "form-footer-actions.test.ts#EXEMPT: app/[locale]/(protected)/w/[workspace]/settings/(account)/components/connect-upsell-modal.tsx [rules: cancel-label]":
@@ -273,7 +312,7 @@ const REVIEWED_EXCEPTION_ALLOWLIST: Readonly<Record<string, string>> = {
     "unresolved C08: German-only homonym the other locales do not distinguish",
   "ui-wording.test.ts#GERMAN_TERM_EXEMPTIONS: Contact":
     "unresolved C08: German-only homonym the other locales do not distinguish",
-  "ui-wording.test.ts#GERMAN_TERM_EXEMPTIONS: Layout":
+  "ui-wording.test.ts#GERMAN_TERM_EXEMPTIONS: Event":
     "unresolved C08: German-only homonym the other locales do not distinguish",
   "ui-wording.test.ts#GERMAN_TERM_EXEMPTIONS: Number":
     "unresolved C08: German-only homonym the other locales do not distinguish",
@@ -456,7 +495,17 @@ export function staleRuleParameterConstants(): string[] {
   });
 }
 
-const FOLLOW_UP = /^(?:I\d+ \(C\d{2}\)|unresolved C\d{2}: .+)$/;
+/** The files for which a list of open places names more than on the commit this change started from. */
+export function longerPlaceLists(): string[] {
+  return readdirSync(join(REPO_ROOT, OPEN_PLACES_FOLDER)).flatMap((name) => {
+    const path = `${OPEN_PLACES_FOLDER}/${name}`;
+    const list = readFileSync(join(REPO_ROOT, path), "utf8");
+    return risenPlaces(name, list, readMergeBaseSource(path), (file) => existsSync(join(REPO_ROOT, file)));
+  });
+}
+
+/** An addition names the item that takes it out again, the question that is still open, or the reason why it stays. */
+const FOLLOW_UP = /^(?:I\d+ \(C\d{2}\)|unresolved C\d{2}: .+|justified: .+)$/;
 
 export function reviewedAdditionsWithoutFollowUp(): string[] {
   return Object.entries(REVIEWED_EXCEPTION_ALLOWLIST)

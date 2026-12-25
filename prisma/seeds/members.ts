@@ -1,6 +1,7 @@
 import type { Prisma, Status } from "@/generated/prisma";
 
 import { SYNTHETIC_COMPANY_USERS } from "@/core/config/synthetic-seed-user";
+import { MINUTE_MS } from "@/core/utils/date";
 
 import type { SeedContext } from "./context";
 
@@ -70,13 +71,13 @@ export async function seedCompanyMembers(context: SeedContext): Promise<void> {
   const keys = Object.keys(TEAM_MEMBER_IDS) as Array<keyof typeof TEAM_MEMBER_IDS>;
   for (const [index, { avatarPath, ...definition }] of SYNTHETIC_COMPANY_MEMBER_DEFINITIONS.entries()) {
     const joined = storyMoment(TEAM_MEMBER_JOINED_DAYS_AGO[keys[index]]);
-    const timeline = { createdAt: joined, updatedAt: new Date(joined.getTime() + 30 * 60_000) };
+    const timeline = { createdAt: joined, updatedAt: new Date(joined.getTime() + 30 * MINUTE_MS) };
     const user = {
       ...definition,
       agentCreditActivatedAt: timeline.createdAt,
       avatarUrl: avatarPath,
       companyId: context.ids.company,
-      onboardingWizardCompletedAt: new Date(timeline.updatedAt.getTime() + 5 * 60_000),
+      onboardingWizardCompletedAt: new Date(timeline.updatedAt.getTime() + 5 * MINUTE_MS),
       ...timeline,
     } satisfies Prisma.UserUncheckedCreateInput;
 

@@ -3,7 +3,6 @@ import type { AgentUsageService } from "@/ee/agent-chat/agent-usage.service";
 import type { RecordRepo } from "@/features/records/record.repo";
 import type { WorkspaceSetupRepo } from "./workspace-setup.repo";
 import type { WorkspaceSetupStatusView } from "./workspace-setup-status";
-import type { WorkspaceSetupStatus } from "./workspace-setup.schema";
 
 import { Resource } from "@/generated/prisma";
 
@@ -14,8 +13,7 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { workspaceSetupUnavailability } from "./workspace-setup-availability";
 import { WORKSPACE_SETUP_BUDGETS } from "./workspace-setup-spend";
 import { workspaceSetupView } from "./workspace-setup-status";
-
-const BUILD_STATUSES: ReadonlySet<WorkspaceSetupStatus> = new Set(["building", "completed", "failed"]);
+import { WORKSPACE_SETUP_BUILD_STATUSES } from "./workspace-setup.schema";
 
 @AllowInDemoMode
 @TenantInteractor({ resource: Resource.dataModel, manage: "update" })
@@ -38,7 +36,7 @@ export class GetWorkspaceSetupStatusInteractor extends AuthenticatedInteractor<v
         ? { ok: true, data: { available: false, reason: "configured", setup: null } }
         : { ok: true, data: { available: true, setup: null } };
     }
-    const budget = WORKSPACE_SETUP_BUDGETS[BUILD_STATUSES.has(setup.status) ? "build" : "plan"];
+    const budget = WORKSPACE_SETUP_BUDGETS[WORKSPACE_SETUP_BUILD_STATUSES.has(setup.status) ? "build" : "plan"];
     const spend = await this.usage.workspacePlatformSpend({ companyId: this.companyId, purpose: budget.purpose });
     return {
       ok: true,

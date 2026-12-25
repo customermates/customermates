@@ -61,7 +61,7 @@ export function SolutionLanding({ landing, locale, solutionId, useCases }: Props
       <MarketingSection className="mk-section w-full" id="follow-up">
         <SectionHeader description={followUp.description} eyebrow={followUp.eyebrow} title={followUp.title} />
 
-        <div className="mx-auto mt-12 max-w-[68rem]">
+        <div className="mx-auto max-w-272">
           <HomepageFollowUpDesk desk={followUp.desk} />
         </div>
       </MarketingSection>
@@ -69,13 +69,13 @@ export function SolutionLanding({ landing, locale, solutionId, useCases }: Props
       <MarketingSection className="mk-section w-full" id="before-after">
         <SectionHeader description={beforeAfter.description} eyebrow={beforeAfter.eyebrow} title={beforeAfter.title} />
 
-        <div className="mx-auto mt-12 grid max-w-[60rem] gap-4 md:grid-cols-2">
+        <div className="mx-auto grid max-w-(--mk-panel) gap-4 md:grid-cols-2">
           <div className="mk-card p-6 sm:p-7">
             <p className="text-sm font-semibold text-muted-foreground">{beforeAfter.before.label}</p>
 
             <ul className="mt-5 space-y-3.5">
               {beforeAfter.before.points.map((point) => (
-                <li key={point} className="flex items-start gap-3 text-[0.9375rem] leading-6 text-muted-foreground">
+                <li key={point} className="mk-body flex items-start gap-3">
                   <Minus aria-hidden className="mt-1 size-4 shrink-0" />
 
                   {point}
@@ -105,7 +105,7 @@ export function SolutionLanding({ landing, locale, solutionId, useCases }: Props
       <MarketingSection className="mk-section w-full" id="plan">
         <SectionHeader description={plan.description} eyebrow={plan.eyebrow} title={plan.title} />
 
-        <div className="mt-9 flex justify-center">
+        <div className="flex justify-center">
           <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
             <MarketingButton arrow href={plan.primaryCta.href} size="lg">
               {plan.primaryCta.label}
@@ -117,7 +117,7 @@ export function SolutionLanding({ landing, locale, solutionId, useCases }: Props
           </div>
         </div>
 
-        <p className="mx-auto mt-6 max-w-[40rem] text-center text-sm text-muted-foreground">{plan.limits}</p>
+        <p className="mx-auto mt-6 max-w-(--mk-measure) text-center text-sm text-muted-foreground">{plan.limits}</p>
       </MarketingSection>
     </>
   );

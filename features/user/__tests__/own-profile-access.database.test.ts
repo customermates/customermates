@@ -36,7 +36,7 @@ async function workspace() {
   return w;
 }
 
-describeDatabase("own profile for a member without Users & Roles access on PostgreSQL", () => {
+describeDatabase("own profile for a member without Members & Roles access on PostgreSQL", () => {
   it("loads the member's own profile in the app and over REST", async () => {
     const w = await workspace();
     expect(w.member.role?.permissions).toEqual([]);

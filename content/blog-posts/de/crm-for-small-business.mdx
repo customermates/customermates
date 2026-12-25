@@ -14,7 +14,6 @@ hero:
 
 blogPost:
   author: Benjamin Wagner
-  backToBlog: Zurück zum Blog
   by: von Benjamin Wagner
   date: 2026-03-20
   updated: 2026-12-24
@@ -119,7 +118,7 @@ In Customermates Cloud erstellt Mate Zusammenfassungen und Antwortentwürfe und 
     Nehmen Sie die Tabelle als Excel-Arbeitsmappe (`.xlsx`) oder als CSV-Datei. In jeder Liste ordnet **Weitere Aktionen › Aus Datei hinzufügen** die Tabellenspalten den Feldern zu. Importieren Sie zuerst Organisationen, dann Kontakte, dann Deals, weil Verknüpfungsspalten bestehende Datensätze über den Namen finden. Zeilen- und Größengrenzen stehen in der [Anleitung zu Datensätzen](/docs/app-records).
   </Step>
   <Step title="Die Kanäle verbinden, auf denen Kunden schreiben">
-    Jede Person verbindet ihre Konten unter **Einstellungen › Kanäle & Kalender**: [[commercial.entitlement.pro.includedAccountsPerUser]] pro Nutzer in Pro, [[commercial.entitlement.business.includedAccountsPerUser]] in Business. Öffnen Sie in einer Konversation die **Konversationseinstellungen** über den Chip in der Kopfleiste und klicken Sie bei einem Teilnehmer auf **Verknüpfen**, um die Adresse einem Kontakt zuzuordnen. Danach erscheint jede Konversation mit dieser Adresse auf der Timeline des Kontakts.
+    Jede Person verbindet ihre Konten unter **Einstellungen › Verbindungen**: [[commercial.entitlement.pro.includedAccountsPerUser]] pro Nutzer in Pro, [[commercial.entitlement.business.includedAccountsPerUser]] in Business. Öffnen Sie in einer Konversation die **Einstellungen der Unterhaltung** über den Chip in der Kopfleiste und klicken Sie bei einem Teilnehmer auf **Verknüpfen**, um die Adresse einem Kontakt zuzuordnen. Danach erscheint jede Konversation mit dieser Adresse auf der Timeline des Kontakts.
   </Step>
   <Step title="Sichtbarkeit für freie Mitarbeiter begrenzen">
     Stellen Sie unter **Einstellungen › Rollen** für eine Rolle für freie Mitarbeiter **Lesen** auf **Zugewiesen**. Wer diese Rolle hat, sieht nur die Datensätze, denen er zugewiesen ist. Deals haben zugewiesene Nutzer statt eines einzelnen Verantwortlichen, ein erfahrener Berater und eine freie Mitarbeiterin können sich also einen Deal teilen.
@@ -129,7 +128,7 @@ In Customermates Cloud erstellt Mate Zusammenfassungen und Antwortentwürfe und 
   </Step>
 </Steps>
 
-**Nur in Customermates Cloud:** Eine ereignisgesteuerte [Routine](/docs/app-routines) kann die Übergabe nach einem Abschluss übernehmen. Klicken Sie unter **Routinen** auf **Neue Automatisierung**, wählen Sie **Wenn sich etwas ändert** und das Ereignis **Datensatz aktualisiert** für Deals, setzen Sie **Geänderte Felder** auf Phase und als **Datensatzfilter** Phase ist Gewonnen. Beispielanweisung:
+**Nur in Customermates Cloud:** Eine ereignisgesteuerte [Routine](/docs/app-routines) kann die Übergabe nach einem Abschluss übernehmen. Klicken Sie unter **Automatisierungen** auf **Neue Automatisierung**, wählen Sie **Wenn sich etwas ändert** und das Ereignis **Datensatz aktualisiert** für Deals, setzen Sie **Geänderte Felder** auf Phase und als **Datensatzfilter** Phase ist Gewonnen. Beispielanweisung:
 
 > Dieser Deal steht jetzt auf Gewonnen. Eine Aufgabe „Kickoff: Deal-Name“ anlegen, mit dem Deal, seiner Organisation und seinen Kontakten verknüpfen und den zugewiesenen Nutzern des Deals zuweisen. Danach die letzte Konversation mit dem Hauptkontakt lesen und in den Notizen des Deals in drei Zeilen festhalten, was vereinbart wurde. Keine Nachrichten senden.
 

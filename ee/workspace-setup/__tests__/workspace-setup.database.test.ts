@@ -412,7 +412,7 @@ describeDatabase("AI workspace setup against the record engine", { timeout: 120_
   });
 
   it("plans from the chosen template without the model and builds its record model", async () => {
-    const { loadTemplate } = await import("@/core/templates/template-registry");
+    const { loadTemplate } = await import("@/features/templates/template-registry");
     const ws = await workspace();
     const started = await ws.run(() =>
       di.getStartWorkspaceSetupInteractor().invoke({ templateSlug: "sales-pipeline" }),
@@ -476,7 +476,7 @@ describeDatabase("AI workspace setup against the record engine", { timeout: 120_
     const ws = await workspace();
     const { setupId, planRevision } = await planned(ws);
     await ws.run(() => di.getConfirmWorkspaceSetupInteractor().invoke({ setupId, planRevision }));
-    const { UpsertRecordWidgetInteractor } = await import("@/features/widget/record-widget.interactor");
+    const { UpsertRecordWidgetInteractor } = await import("@/features/widget/upsert-record-widget.interactor");
     const { fail } = await import("@/core/validation/interactor-failure-server");
     const { CustomErrorCode } = await import("@/core/validation/validation.types");
     const spy = vi

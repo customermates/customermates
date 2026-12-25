@@ -1,6 +1,6 @@
 import { Resource } from "@/generated/prisma";
 
-import { SETTINGS_SECTIONS, type SettingsSection } from "@/app/components/navigation/settings-sections";
+import { SETTINGS_SECTIONS, type SettingsSection } from "@/core/navigation/settings-sections";
 import { type SettingsSlug, settingsHref, WEBHOOK_DELIVERIES_HREF } from "@/core/navigation/settings-routes";
 
 export type AnchorPage = {
@@ -27,7 +27,7 @@ export type ControlPage = {
 };
 
 export const TOOLBAR_PAGES_WITH_ADD: AnchorPage[] = [
-  { scope: "automations", route: "/automations", label: "automations (rules and routines)" },
+  { scope: "automations", route: "/automations", label: "automations" },
   {
     scope: "settings-members",
     route: settingsHref("members"),
@@ -90,7 +90,8 @@ export const FORM_PAGES: FormAnchorPage[] = [
   {
     scope: "routine-modal",
     route: "/automations",
-    label: "routine dialog (open it first: New, then Routine in its menu)",
+    label:
+      "dialog of a scheduled automation that Mate carries out (open it first: New automation, Start blank, then On a schedule under How it starts)",
     opener: "automations-add",
     discard: "cancel",
   },
@@ -249,12 +250,12 @@ export const CONTROL_PAGES: ControlPage[] = [
       },
       {
         control: "link",
-        description: "Read-only invite link on the Share link tab of the invite dialog",
+        description: "Read-only invitation link on the Share link tab of the invite dialog",
         prerequisite: "settings-members-add",
       },
       {
         control: "copy-link",
-        description: "Button that copies the invite link on the Share link tab of the invite dialog",
+        description: "Button that copies the invitation link on the Share link tab of the invite dialog",
         prerequisite: "settings-members-add",
       },
       {
@@ -489,7 +490,8 @@ export const PRIMARY_NAV_PAGES: PrimaryNavPage[] = [
   {
     key: "automations",
     route: "/automations",
-    description: "Sidebar link to Automations, one list of the workspace's rules and scheduled assistant routines",
+    description:
+      "Sidebar link to Automations, one list of everything that runs on its own: automations started by an event and scheduled ones",
     labelKeys: ["NavigationBar.automations"],
     resource: Resource.routines,
   },

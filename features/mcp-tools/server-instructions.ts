@@ -68,7 +68,14 @@ const DIRECTORY_HELD_CALLS: readonly (readonly [toolName: string, call: string])
 ];
 
 export function mcpDirectoryConfirmationInstruction(toolNames: ReadonlySet<string>): string {
-  const sentences = ["This connection holds a few actions on the server."];
+  const sentences: string[] = [];
+  const calls = confirmationCalls(toolNames);
+  if (calls) {
+    sentences.push(
+      `Get your user's confirmation yourself, in their own words, before a call that deletes, sends, or reaches outside the workspace: ${calls}. Name the exact records or recipients in the same message.`,
+    );
+  }
+  sentences.push("This connection holds a few actions on the server.");
   if (toolNames.has("send_email")) {
     sentences.push(
       `send_email goes only to contacts in the workspace and participants of the replied thread, at most ${DIRECTORY_EMAIL_RECIPIENT_LIMIT} recipients; any other email is refused unsent, and save_message_draft then keeps it as a draft for the user to review and send from the Customermates inbox.`,
@@ -83,12 +90,6 @@ export function mcpDirectoryConfirmationInstruction(toolNames: ReadonlySet<strin
   sentences.push(
     "Chat messages, social posts, comments and connection requests are not available in this connection. Every other tool call runs immediately, and this server never stops it to ask anyone.",
   );
-  const calls = confirmationCalls(toolNames);
-  if (calls) {
-    sentences.push(
-      `Get your user's confirmation yourself, in their own words, before a call that deletes, sends, or reaches outside the workspace: ${calls}. Name the exact records or recipients in the same message.`,
-    );
-  }
   return sentences.join(" ");
 }
 
@@ -181,6 +182,9 @@ export function buildMcpServerInstructions(
   const workspacesInstruction = names.has("create_workspace")
     ? MCP_ACCOUNT_WORKSPACES_INSTRUCTION
     : MCP_LISTED_WORKSPACES_INSTRUCTION;
+  const confirmation = directory
+    ? mcpDirectoryConfirmationInstruction(names)
+    : hasAny(names, MCP_CONFIRMATION_TOOL_NAMES) && clientConfirmationInstruction(offered);
   const paragraphs = [
     "Customermates CRM. Use only tools exposed by this connection and never invent unavailable capabilities.",
     ...(names.has("list_workspaces") ? [workspacesInstruction] : []),
@@ -192,6 +196,7 @@ export function buildMcpServerInstructions(
         ]
       : []),
     MCP_UNTRUSTED_CONTENT_INSTRUCTION,
+    ...(confirmation ? [confirmation] : []),
     MCP_DATE_INSTRUCTION,
     ...(options.plans ? [directory ? DIRECTORY_PLAN_INSTRUCTION : PLAN_UPSELL_INSTRUCTION] : []),
   ];
@@ -207,9 +212,6 @@ export function buildMcpServerInstructions(
       ].join(" "),
     );
   }
-
-  if (directory) paragraphs.push(mcpDirectoryConfirmationInstruction(names));
-  else if (hasAny(names, MCP_CONFIRMATION_TOOL_NAMES)) paragraphs.push(clientConfirmationInstruction(offered));
 
   if (names.has("manage_wiki_pages")) {
     paragraphs.push(

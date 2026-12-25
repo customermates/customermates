@@ -104,6 +104,16 @@ describe("xlsx column auto-mapping", () => {
     ]);
   });
 
+  it("knows the headings of a French export from before and after its labels changed", () => {
+    for (const headers of [
+      ["Attribué à", "ID de la fiche"],
+      ["Assigné à", "ID de l’enregistrement"],
+    ]) {
+      const mapped = autoMapXlsxColumns(headers, options, sheetRows(["", RECORD_ID]));
+      expect(mapped, headers.join()).toEqual(["assignedTo", "recordId"]);
+    }
+  });
+
   it("prefers an exact label over a synonym and never maps two columns to one target", () => {
     expect(autoMapXlsxColumns(["Title", "Name", "name"], options)).toEqual([
       XLSX_SKIP_KEY,

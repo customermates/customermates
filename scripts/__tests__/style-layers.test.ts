@@ -33,6 +33,12 @@ function declarationsOf(css: string, selector: string): Record<string, string> {
   return found;
 }
 
+function layerOf(rule: postcss.Rule): string | undefined {
+  let parent: postcss.Node["parent"] = rule.parent;
+  while (parent && !(parent instanceof postcss.AtRule && parent.name === "layer")) parent = parent.parent;
+  return parent instanceof postcss.AtRule ? parent.params : undefined;
+}
+
 function sixDigits(color: string): string {
   return color.length === 4 ? `#${[...color.slice(1)].map((digit) => digit + digit).join("")}` : color;
 }
@@ -107,18 +113,24 @@ describe("route stylesheet behavior", () => {
       const visibility: { selector: string; layer: string | undefined }[] = [];
       postcss.parse(css).walkRules((rule) => {
         if (![".hidden", ".xl\\:flex"].includes(rule.selector)) return;
-        let parent: postcss.Node["parent"] = rule.parent;
-        while (parent && !(parent instanceof postcss.AtRule && parent.name === "layer")) parent = parent.parent;
-        visibility.push({
-          selector: rule.selector,
-          layer: parent instanceof postcss.AtRule ? parent.params : undefined,
-        });
+        visibility.push({ selector: rule.selector, layer: layerOf(rule) });
       });
       expect(visibility).toEqual([
         { selector: ".hidden", layer: "utilities" },
         { selector: ".xl\\:flex", layer: "utilities" },
       ]);
     }
+  });
+
+  it.each([
+    ["the start card, so that the card hides in the collapsed sidebar", "application", /\.get-started-/],
+    ["the public pages, so that a utility beside one of them works", "public", /^\.mk-section$/],
+  ])("keeps the classes of %s below the utilities", (_, sheet, classes) => {
+    const layers = new Set<string | undefined>();
+    postcss.parse(compiled[sheet]).walkRules(classes, (rule) => {
+      layers.add(layerOf(rule));
+    });
+    expect([...layers]).toEqual(["components"]);
   });
 
   it("opens and closes overlays without animating a filter", () => {

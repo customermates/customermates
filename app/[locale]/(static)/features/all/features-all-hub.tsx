@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
@@ -8,14 +6,8 @@ import { HubPagination } from "@/components/marketing/hub-pagination";
 import { HubGrid, type HubGridItem } from "@/components/marketing/hub-grid";
 import { CTASection } from "@/components/marketing/cta-section";
 import { JsonLd } from "@/components/seo/json-ld";
-import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { featurePagesSource, featuresAllSource } from "@/core/fumadocs/source";
-import {
-  hubPageCountForSource,
-  hubPageHref,
-  paginateLocalizedHubPages,
-  resolveHubPageSegment,
-} from "@/core/seo/hub-pagination";
+import { hubPageCountForSource, paginateLocalizedHubPages, resolveHubPageSegment } from "@/core/seo/hub-pagination";
 import { breadcrumbListSchema } from "@/core/seo/schemas";
 import { DEFAULT_LOCALE, contentLocaleOrDefault, formattingTagFor } from "@/i18n/locale-registry";
 
@@ -29,19 +21,6 @@ export function featuresAllHubPageFromSegment(raw: string): number {
   if (resolution.kind === "not-found") notFound();
 
   return resolution.page;
-}
-
-export async function generateFeaturesAllHubMetadata(locale: string, pageNumber: number): Promise<Metadata> {
-  const t = await getTranslations({ locale });
-
-  return generateMetadataFromMeta({
-    canonicalPath: hubPageHref("/features/all", pageNumber),
-    locale,
-    route: "/features/all",
-    descriptionSuffix: pageNumber > 1 ? t("Common.pageNumber", { page: pageNumber }) : undefined,
-    titleSuffix: pageNumber > 1 ? t("Common.pageNumber", { page: pageNumber }) : undefined,
-    noindex: pageNumber > 1,
-  });
 }
 
 export async function renderFeaturesAllHub(rawLocale: string, pageNumber: number) {
@@ -85,14 +64,13 @@ export async function renderFeaturesAllHub(rawLocale: string, pageNumber: number
       />
 
       <HubGrid
-        hero={{
-          ...page.data.hero,
-          title:
-            pageNumber > 1
-              ? `${page.data.hero.title} - ${t("Common.pageNumber", { page: pageNumber })}`
-              : page.data.hero.title,
-        }}
+        hero={page.data.hero}
         items={items}
+        shortTitle={
+          pageNumber > 1
+            ? t("Common.pageTitle", { page: pageNumber, title: t("StructuredData.breadcrumb.allFeatures") })
+            : undefined
+        }
       />
 
       <HubPagination

@@ -5,17 +5,14 @@ import { isObservable, observable } from "mobx";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ALL_VIEW_KEY, SURFACE } from "@/core/data-view/data-view-keys";
 
-const harness = vi.hoisted(() => ({ upsertDataViewAction: vi.fn(), deleteDataViewAction: vi.fn() }));
-
-vi.mock("@/app/actions", () => ({
-  deleteDataViewAction: (...args: unknown[]) => harness.deleteDataViewAction(...args),
-  upsertDataViewAction: (...args: unknown[]) => harness.upsertDataViewAction(...args),
-}));
 vi.mock("@/core/utils/toast-zod-error-tree", () => ({ toastZodErrorTree: vi.fn(() => true) }));
 
 import { deleteView, duplicateView, selectView, updateViewMeta, viewHref, viewLink } from "../view-actions";
 
 type Item = { id: string };
+
+const dataViewActions = { upsertDataViewAction: vi.fn(), deleteDataViewAction: vi.fn() };
+const rootStore = { dataViewActions };
 
 const VIEW: DataViewChipDto = {
   id: "v-a",
@@ -25,15 +22,19 @@ const VIEW: DataViewChipDto = {
 };
 
 function observableStore() {
-  return observable({
-    p13nId: "deals-card-store",
-    refresh: () => Promise.resolve(),
-    views: [VIEW],
-  }) as unknown as BaseDataViewStore<Item>;
+  return observable(
+    {
+      p13nId: "deals-card-store",
+      refresh: () => Promise.resolve(),
+      rootStore,
+      views: [VIEW],
+    },
+    { rootStore: false },
+  ) as unknown as BaseDataViewStore<Item>;
 }
 
 function sentPayload(): { name: string; position?: number; state: unknown } {
-  return harness.upsertDataViewAction.mock.calls[0][0] as { name: string; position?: number; state: unknown };
+  return dataViewActions.upsertDataViewAction.mock.calls[0][0] as { name: string; position?: number; state: unknown };
 }
 
 describe("scoped record activity view links", () => {
@@ -45,7 +46,7 @@ describe("scoped record activity view links", () => {
   beforeEach(() => {
     browser.history.pushState.mockClear();
     browser.history.replaceState.mockClear();
-    harness.deleteDataViewAction
+    dataViewActions.deleteDataViewAction
       .mockReset()
       .mockResolvedValue({ ok: true, data: { id: "view", trashBatchId: "40000000-0000-4000-8000-0000000000b1" } });
     vi.stubGlobal("window", browser);
@@ -92,6 +93,7 @@ describe("scoped record activity view links", () => {
   it("replaces a deleted active full-page timeline URL with explicit All", async () => {
     const store = {
       p13nId: SURFACE.entityTimeline,
+      rootStore,
       viewPathname: path,
       viewSyncToUrl: true,
       activeViewKey: VIEW.id,
@@ -113,13 +115,14 @@ describe("scoped record activity view links", () => {
 
   it("does not replace a newer selection when an earlier active-view deletion finishes", async () => {
     let finish = (_value: { ok: true; data: { id: string; trashBatchId: string } }) => {};
-    harness.deleteDataViewAction.mockReturnValue(
+    dataViewActions.deleteDataViewAction.mockReturnValue(
       new Promise<{ ok: true; data: { id: string; trashBatchId: string } }>((resolve) => {
         finish = resolve;
       }),
     );
     const store = {
       p13nId: SURFACE.entityTimeline,
+      rootStore,
       viewPathname: path,
       viewSyncToUrl: true,
       activeViewKey: VIEW.id,
@@ -140,7 +143,7 @@ describe("scoped record activity view links", () => {
 
 describe("view actions send plain objects to the server", () => {
   beforeEach(() => {
-    harness.upsertDataViewAction.mockReset().mockResolvedValue({ data: { ...VIEW, id: "v-new" }, ok: true });
+    dataViewActions.upsertDataViewAction.mockReset().mockResolvedValue({ data: { ...VIEW, id: "v-new" }, ok: true });
   });
 
   it("strips the observable wrapper from the state when renaming or moving a view", async () => {
@@ -168,13 +171,17 @@ describe("view actions send plain objects to the server", () => {
       viewMode: "table",
     };
     const viewStateSnapshot = vi.fn(() => snapshot);
-    const store = observable({
-      activeViewKey: "v-a",
-      p13nId: "deals-card-store",
-      refresh: () => Promise.resolve(),
-      views: [VIEW],
-      viewStateSnapshot,
-    }) as unknown as BaseDataViewStore<Item>;
+    const store = observable(
+      {
+        activeViewKey: "v-a",
+        p13nId: "deals-card-store",
+        refresh: () => Promise.resolve(),
+        rootStore,
+        views: [VIEW],
+        viewStateSnapshot,
+      },
+      { rootStore: false },
+    ) as unknown as BaseDataViewStore<Item>;
 
     await updateViewMeta(store, store.views[0], { name: "Renamed" });
 
@@ -197,6 +204,7 @@ describe("view actions send plain objects to the server", () => {
   const plainStore = (extra: Record<string, unknown>) => ({
     p13nId: "deals-card-store",
     refresh: () => Promise.resolve(),
+    rootStore,
     views: [VIEW],
     ...extra,
   });

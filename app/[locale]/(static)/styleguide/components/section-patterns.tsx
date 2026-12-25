@@ -4,11 +4,11 @@ import { Bot, Code2, Database, Inbox, PenLine } from "lucide-react";
 
 import { PatternHeader, type PatternSpec } from "./pattern-header";
 
+import { MarketingButton } from "@/components/marketing/marketing-button";
 import { MarketingSection } from "@/components/marketing/marketing-section";
 import { Step, Steps } from "@/components/marketing/process-steps";
 import { ProductPanel, ProductWindow } from "@/components/marketing/product-window";
-import { SectionGlow } from "@/components/marketing/section-glow";
-import { Button } from "@/components/ui/button";
+import { SectionHeader } from "@/components/marketing/section-header";
 import { cn } from "@/core/utils/cn";
 
 const CAPABILITIES = [
@@ -84,7 +84,7 @@ const ASPECT_CLASS: Record<PatternMediaSlotProps["aspect"], string> = {
   "4:3": "aspect-[4/3]",
 };
 
-export function PatternMediaSlot({ aspect, collapse, crop, placementRole }: PatternMediaSlotProps) {
+function PatternMediaSlot({ aspect, collapse, crop, placementRole }: PatternMediaSlotProps) {
   const details = [
     ["Aspect", aspect],
     ["Role", placementRole],
@@ -96,16 +96,16 @@ export function PatternMediaSlot({ aspect, collapse, crop, placementRole }: Patt
     <div
       aria-label={`Neutral media slot: ${aspect}, ${placementRole}`}
       className={cn(
-        "flex min-h-64 w-full flex-col justify-between overflow-hidden rounded-card border border-dashed border-input bg-placeholder p-5",
+        "flex min-h-64 w-full flex-col justify-between overflow-hidden rounded-(--mk-radius-lg) border border-dashed border-input bg-placeholder p-5",
         ASPECT_CLASS[aspect],
       )}
     >
-      <span className="text-eyebrow">Neutral media slot</span>
+      <span className="mk-eyebrow">Neutral media slot</span>
 
       <dl className="grid gap-x-5 gap-y-3 border-t border-border pt-4 sm:grid-cols-2">
         {details.map(([term, value]) => (
           <div key={term} className="min-w-0">
-            <dt className="text-meta font-mono">{term}</dt>
+            <dt className="mk-caption font-mono">{term}</dt>
 
             <dd className="mt-1 text-sm leading-snug">{value}</dd>
           </div>
@@ -115,10 +115,10 @@ export function PatternMediaSlot({ aspect, collapse, crop, placementRole }: Patt
   );
 }
 
-function IconChip({ icon: Icon }: { icon: typeof Inbox }) {
+function CardIcon({ icon: Icon }: { icon: typeof Inbox }) {
   return (
-    <span className="flex size-10 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-      <Icon className="size-[18px]" strokeWidth={1.75} />
+    <span className="mk-icon-tile">
+      <Icon aria-hidden className="size-4" strokeWidth={1.75} />
     </span>
   );
 }
@@ -135,17 +135,17 @@ function MediaCard({
   title: string;
 }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-card border border-border bg-card">
-      <div className="border-b border-border bg-card p-3">
+    <article className="mk-card overflow-hidden">
+      <div className="border-b border-border p-3">
         <PatternMediaSlot {...media} />
       </div>
 
-      <div className="flex flex-1 flex-col p-7">
-        <IconChip icon={icon} />
+      <div className="p-6 sm:p-7">
+        <CardIcon icon={icon} />
 
-        <h3 className="mt-8 text-xl font-medium leading-tight tracking-tight">{title}</h3>
+        <h3 className="mk-title mt-8">{title}</h3>
 
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{body}</p>
+        <p className="mk-body mt-2">{body}</p>
       </div>
     </article>
   );
@@ -174,34 +174,30 @@ export function SectionPatterns() {
           description="Email, LinkedIn, WhatsApp, Instagram and Telegram arrive in one surface, each message already attached to the contact and the deal it concerns."
           title="Every conversation lands on the record it belongs to"
         >
-          <div className="marketing-grid mt-14 gap-y-4 lg:mt-16">
-            <div className="col-span-12 md:col-span-6">
-              <MediaCard
-                body="Threads from supported channels, each linked to the record it belongs to."
-                icon={Inbox}
-                media={{
-                  aspect: "8:5",
-                  collapse: "Cards stack before md",
-                  crop: "Recompose inside each card",
-                  placementRole: "Capability evidence",
-                }}
-                title="One inbox, five channels"
-              />
-            </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            <MediaCard
+              body="Threads from supported channels, each linked to the record it belongs to."
+              icon={Inbox}
+              media={{
+                aspect: "8:5",
+                collapse: "Cards stack before md",
+                crop: "Recompose inside each card",
+                placementRole: "Capability evidence",
+              }}
+              title="One inbox, five channels"
+            />
 
-            <div className="col-span-12 md:col-span-6">
-              <MediaCard
-                body="ChatGPT prepares the reply in your voice. It waits in the thread until you send it."
-                icon={PenLine}
-                media={{
-                  aspect: "8:5",
-                  collapse: "Cards stack before md",
-                  crop: "Recompose inside each card",
-                  placementRole: "Capability evidence",
-                }}
-                title="Drafts you approve"
-              />
-            </div>
+            <MediaCard
+              body="ChatGPT prepares the reply in your voice. It waits in the thread until you send it."
+              icon={PenLine}
+              media={{
+                aspect: "8:5",
+                collapse: "Cards stack before md",
+                crop: "Recompose inside each card",
+                placementRole: "Capability evidence",
+              }}
+              title="Drafts you approve"
+            />
           </div>
         </MarketingSection>
       </PatternBlock>
@@ -216,17 +212,14 @@ export function SectionPatterns() {
           description="Four things change on day one."
           title="A CRM that stops asking you to maintain it"
         >
-          <div className="marketing-grid mt-14 gap-y-4 lg:mt-16">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {CAPABILITIES.map((item) => (
-              <article
-                key={item.title}
-                className="marketing-transition col-span-12 rounded-card border border-border bg-card p-7 hover:border-border-strong sm:col-span-6 lg:col-span-3"
-              >
-                <IconChip icon={item.icon} />
+              <article key={item.title} className="mk-card p-6">
+                <CardIcon icon={item.icon} />
 
-                <h3 className="mt-7 font-medium leading-snug">{item.title}</h3>
+                <h3 className="mk-title mt-8">{item.title}</h3>
 
-                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+                <p className="mk-body mt-2">{item.body}</p>
               </article>
             ))}
           </div>
@@ -240,22 +233,23 @@ export function SectionPatterns() {
         when="One idea that needs a paragraph and a picture"
       >
         <MarketingSection>
-          <div className="marketing-grid items-center gap-y-10">
+          <div className="grid grid-cols-12 items-center gap-x-2 gap-y-10 sm:gap-x-4 lg:gap-x-6">
             <div className="col-span-12 lg:col-span-5">
-              <h2 className="text-display-sm m-0">The record updates itself</h2>
+              <SectionHeader
+                align="start"
+                description="Claude can use allowed CRM and inbox operations through MCP. You review its changes and drafts in Customermates."
+                title="The record updates itself"
+              >
+                <div className="flex flex-wrap gap-3">
+                  <MarketingButton arrow href="/auth/signup" size="lg">
+                    Start a 14-day trial for 0€
+                  </MarketingButton>
 
-              <p className="text-lede mt-5">
-                Claude can use allowed CRM and inbox operations through MCP. You review its changes and drafts in
-                Customermates.
-              </p>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button size="lg">Start a 14-day trial for 0€</Button>
-
-                <Button className="glass-surface" size="lg" variant="ghost">
-                  Read the MCP docs
-                </Button>
-              </div>
+                  <MarketingButton href="/docs/mcp" size="lg" variant="secondary">
+                    Read the MCP docs
+                  </MarketingButton>
+                </div>
+              </SectionHeader>
             </div>
 
             <div className="col-span-12 lg:col-start-8 lg:col-end-13">
@@ -281,7 +275,7 @@ export function SectionPatterns() {
         when="The alternate of S-03 — never two of the same handedness in a row"
       >
         <MarketingSection>
-          <div className="marketing-grid items-center gap-y-10">
+          <div className="grid grid-cols-12 items-center gap-x-2 gap-y-10 sm:gap-x-4 lg:gap-x-6">
             <div className="col-span-12 lg:col-span-5 lg:row-start-1">
               <ProductPanel className="p-6 sm:p-8">
                 <ProductWindow>
@@ -296,12 +290,11 @@ export function SectionPatterns() {
             </div>
 
             <div className="col-span-12 lg:col-start-8 lg:col-end-13 lg:row-start-1">
-              <h2 className="text-display-sm m-0">You decide what Gemini may touch</h2>
-
-              <p className="text-lede mt-5">
-                Gemini connects as a user and inherits the role of that user. Roles split reading from writing per
-                record type, so a read-only role lets it read the pipeline without changing it.
-              </p>
+              <SectionHeader
+                align="start"
+                description="Gemini connects as a user and inherits the role of that user. Roles split reading from writing per record type, so a read-only role lets it read the pipeline without changing it."
+                title="You decide what Gemini may touch"
+              />
             </div>
           </div>
         </MarketingSection>
@@ -336,7 +329,7 @@ export function SectionPatterns() {
       </PatternBlock>
 
       <PatternBlock
-        columns="1 → 6 / 6 at md"
+        columns="1 → 2 at md"
         id="S-06"
         name="Two-column verdict"
         when="Two sets being weighed against each other"
@@ -345,10 +338,10 @@ export function SectionPatterns() {
           description="The system settles everything on the left. Everything on the right is still yours."
           title="What is decided once, and what is not"
         >
-          <div className="marketing-grid mt-14 gap-y-4 lg:mt-16">
-            <div className="col-span-12 overflow-hidden rounded-card border border-border bg-card md:col-span-6">
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="mk-card overflow-hidden">
               <div className="bg-foreground px-7 py-5">
-                <h3 className="m-0 font-medium text-background">Decided by the system</h3>
+                <h3 className="font-medium text-background">Decided by the system</h3>
               </div>
 
               <ul className="divide-y divide-border">
@@ -360,9 +353,9 @@ export function SectionPatterns() {
               </ul>
             </div>
 
-            <div className="col-span-12 overflow-hidden rounded-card border border-border bg-card md:col-span-6">
+            <div className="mk-card overflow-hidden">
               <div className="bg-muted px-7 py-5">
-                <h3 className="m-0 font-medium">Left to the page</h3>
+                <h3 className="font-medium">Left to the page</h3>
               </div>
 
               <ul className="divide-y divide-border">
@@ -385,14 +378,11 @@ export function SectionPatterns() {
       >
         <MarketingSection>
           <div className="flex flex-col items-center gap-8 border-y border-border py-14">
-            <p className="text-meta">Channels a connected account can carry</p>
+            <p className="mk-caption">Channels a connected account can carry</p>
 
             <div className="flex flex-wrap items-center justify-center gap-2.5">
               {["Email", "LinkedIn", "WhatsApp", "Instagram", "Telegram"].map((channel) => (
-                <span
-                  key={channel}
-                  className="marketing-transition rounded-full border border-border bg-card px-4 py-2 text-sm hover:border-border-strong"
-                >
+                <span key={channel} className="mk-chip">
                   {channel}
                 </span>
               ))}
@@ -400,14 +390,14 @@ export function SectionPatterns() {
               {["X", "Messenger"].map((channel) => (
                 <span
                   key={channel}
-                  className="rounded-full border border-dashed border-input px-4 py-2 text-sm text-muted-foreground"
+                  className="mk-chip border border-dashed border-input bg-transparent text-muted-foreground shadow-none"
                 >
                   {channel}
                 </span>
               ))}
             </div>
 
-            <p className="text-meta">A dashed rim means conceptual, not connected</p>
+            <p className="mk-caption">A dashed rim means conceptual, not connected</p>
           </div>
         </MarketingSection>
       </PatternBlock>
@@ -419,7 +409,7 @@ export function SectionPatterns() {
         when="Steps that only make sense in order"
       >
         <MarketingSection description="Three steps, once." title="How the connection is set up">
-          <Steps data-step-progress className="mt-14 mb-0 max-w-3xl lg:mt-16">
+          <Steps data-step-progress className="mt-(--mk-header-gap) mb-0 max-w-3xl">
             {STEPS.map((step, index) => (
               <Step key={step.title} id={`S-08-step-${index + 1}`} title={step.title}>
                 <p>{step.body}</p>
@@ -438,10 +428,10 @@ export function SectionPatterns() {
         <MarketingSection>
           <figure className="mx-auto flex max-w-3xl flex-col items-center border-y border-border py-16 text-center">
             <blockquote className="m-0">
-              <p className="text-display-sm m-0">A wash carries state, never resting elevation.</p>
+              <p className="mk-display">A wash carries state, never resting elevation.</p>
             </blockquote>
 
-            <figcaption className="text-meta mt-8">
+            <figcaption className="mk-caption mt-8">
               The rule every surface decision on this page comes back to
             </figcaption>
           </figure>
@@ -465,29 +455,27 @@ export function SectionPatterns() {
         <MarketingSection>
           <div
             data-reveal
-            className="relative isolate overflow-hidden rounded-card border border-border bg-sidebar px-6 py-14 text-center sm:px-10 sm:py-16"
+            className="mk-card-raised mx-auto max-w-(--mk-panel) px-6 py-14 text-center sm:px-12 sm:py-20"
           >
-            <SectionGlow />
+            <p className="mk-eyebrow">Closing panel</p>
 
-            <div className="mx-auto max-w-3xl">
-              <p className="text-eyebrow">Closing panel</p>
+            <h3 className="mk-display mx-auto mt-3 max-w-160">One panel ends every page</h3>
 
-              <h3 className="text-display-sm mt-5">One panel ends every page</h3>
+            <p className="mk-lede mx-auto mt-5">
+              CTASection builds it: a raised card with one heading, one sentence, two buttons and a hint.
+            </p>
 
-              <p className="text-lede mx-auto mt-5 max-w-2xl">
-                It sits on the canvas rung, so it reads as the end of the page in both themes without a second palette.
-              </p>
+            <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+              <MarketingButton arrow href="#S-11" size="lg">
+                Primary action
+              </MarketingButton>
 
-              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                <Button size="lg">Primary action</Button>
-
-                <Button className="glass-surface" size="lg" variant="ghost">
-                  Secondary action
-                </Button>
-              </div>
-
-              <p className="text-meta mt-5">Structure only · no logo or marketing artwork</p>
+              <MarketingButton href="#S-11" size="lg" variant="secondary">
+                Secondary action
+              </MarketingButton>
             </div>
+
+            <p className="mk-caption mt-5">Structure only · no logo or marketing artwork</p>
           </div>
         </MarketingSection>
       </PatternBlock>

@@ -5,7 +5,7 @@ import type { ContactFormErrors, ContactFormField, ContactFormValues } from "./c
 
 import { CheckCircle2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { sendContactInquiryAction } from "./actions";
@@ -14,48 +14,39 @@ import { EMPTY_CONTACT_FORM, hasFieldError, isContactFormDirty, toContactInquiry
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
+import { fieldDescribedBy } from "@/components/forms/field-ids";
+import { FormFieldNotes } from "@/components/forms/form-field-notes";
+import { marketingButtonClassName } from "@/components/marketing/marketing-button";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { AppImage } from "@/components/shared/app-image";
+import { ThemedImage } from "@/components/shared/themed-image";
 import { AppLink } from "@/components/shared/app-link";
 import { UnexpectedErrorToaster } from "@/components/shared/unexpected-error-toaster";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 
+const CARD_CLASS = "product-card max-w-xl";
+const INPUT_CLASS = "h-12 md:text-base";
+
 type FieldLabelProps = {
   children: ReactNode;
+  className?: string;
   field: ContactFormField;
   invalid: boolean;
   required?: boolean;
 };
 
-function FieldLabel({ children, field, invalid, required }: FieldLabelProps) {
+function FieldLabel({ children, className, field, invalid, required }: FieldLabelProps) {
   return (
-    <Label
-      className={cn("gap-0 text-xs font-normal text-muted-foreground", invalid && "text-destructive")}
-      htmlFor={field}
-    >
+    <Label className={cn("gap-0 leading-snug", className, invalid && "text-destructive")} htmlFor={field}>
       {children}
 
       {required ? <span className="text-destructive"> *</span> : null}
     </Label>
-  );
-}
-
-type FieldErrorProps = {
-  field: ContactFormField;
-  message: string;
-};
-
-function FieldError({ field, message }: FieldErrorProps) {
-  return (
-    <p className="text-xs text-destructive" id={`${field}-error`} role="alert">
-      {message}
-    </p>
   );
 }
 
@@ -65,6 +56,7 @@ export function ContactForm() {
   const [errors, setErrors] = useState<ContactFormErrors>();
   const [isLoading, setIsLoading] = useState(false);
   const [isSent, setIsSent] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
   const isDirty = isContactFormDirty(form);
 
   useEffect(() => {
@@ -78,6 +70,10 @@ export function ContactForm() {
     window.addEventListener("beforeunload", handleBeforeUnload);
     return () => window.removeEventListener("beforeunload", handleBeforeUnload);
   }, [isDirty]);
+
+  useEffect(() => {
+    if (errors) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [errors]);
 
   function change<Field extends ContactFormField>(field: Field, value: ContactFormValues[Field]) {
     const next = { ...form, [field]: value };
@@ -115,19 +111,25 @@ export function ContactForm() {
   }
 
   const invalid = (field: ContactFormField) => hasFieldError(errors, field);
-  const privacyInvalid = invalid("privacyAcknowledged");
-  const describedBy = (field: ContactFormField) => (invalid(field) ? `${field}-error` : undefined);
-  const messageError =
-    form.message.trim().length >= 10
-      ? t("ContactPage.form.errors.messageTooLong")
-      : t("ContactPage.form.errors.messageTooShort");
+  const errorTexts: Record<ContactFormField, string> = {
+    name: t("ContactPage.form.errors.name"),
+    email: t("ContactPage.form.errors.email"),
+    company: t("ContactPage.form.errors.company"),
+    message:
+      form.message.trim().length >= 10
+        ? t("ContactPage.form.errors.messageTooLong")
+        : t("ContactPage.form.errors.messageTooShort"),
+    privacyAcknowledged: t("ContactPage.form.privacyAcknowledgementRequired"),
+  };
+  const errorOf = (field: ContactFormField) => (invalid(field) ? errorTexts[field] : undefined);
+  const describedBy = (field: ContactFormField) => fieldDescribedBy(field, errorOf(field));
 
   return (
     <>
       <UnexpectedErrorToaster />
 
       {isSent ? (
-        <AppCard className="product-card">
+        <AppCard className={CARD_CLASS}>
           <AppCardBody className="items-center gap-4 text-center py-10">
             <div className="flex size-12 items-center justify-center rounded-full bg-foreground/[0.06] text-foreground">
               <CheckCircle2 className="size-6" />
@@ -144,6 +146,7 @@ export function ContactForm() {
         </AppCard>
       ) : (
         <form
+          ref={formRef}
           noValidate
           className="contents"
           onSubmit={(event) => {
@@ -151,10 +154,10 @@ export function ContactForm() {
             runUserAction(submit);
           }}
         >
-          <AppCard className="product-card">
-            <AppCardBody>
-              <div className="flex items-center gap-4 pb-1">
-                <AppImage
+          <AppCard className={CARD_CLASS}>
+            <AppCardBody className="gap-5">
+              <div className="flex items-center gap-4">
+                <ThemedImage
                   alt={t("ContactPage.form.founderName")}
                   aria-hidden="true"
                   className="size-12 shrink-0 rounded-full object-cover"
@@ -173,7 +176,7 @@ export function ContactForm() {
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <FieldLabel required field="name" invalid={invalid("name")}>
                     {t("Common.inputs.name")}
@@ -184,13 +187,14 @@ export function ContactForm() {
                     aria-describedby={describedBy("name")}
                     aria-invalid={invalid("name")}
                     autoComplete="name"
+                    className={INPUT_CLASS}
                     disabled={isLoading}
                     id="name"
                     value={form.name}
                     onChange={(event) => change("name", event.target.value)}
                   />
 
-                  {invalid("name") ? <FieldError field="name" message={t("ContactPage.form.errors.name")} /> : null}
+                  <FormFieldNotes domId="name" error={errorOf("name")} />
                 </div>
 
                 <div className="space-y-1.5">
@@ -203,6 +207,7 @@ export function ContactForm() {
                     aria-describedby={describedBy("email")}
                     aria-invalid={invalid("email")}
                     autoComplete="email"
+                    className={INPUT_CLASS}
                     disabled={isLoading}
                     id="email"
                     type="email"
@@ -210,7 +215,7 @@ export function ContactForm() {
                     onChange={(event) => change("email", event.target.value)}
                   />
 
-                  {invalid("email") ? <FieldError field="email" message={t("ContactPage.form.errors.email")} /> : null}
+                  <FormFieldNotes domId="email" error={errorOf("email")} />
                 </div>
               </div>
 
@@ -223,15 +228,14 @@ export function ContactForm() {
                   aria-describedby={describedBy("company")}
                   aria-invalid={invalid("company")}
                   autoComplete="organization"
+                  className={INPUT_CLASS}
                   disabled={isLoading}
                   id="company"
                   value={form.company}
                   onChange={(event) => change("company", event.target.value)}
                 />
 
-                {invalid("company") ? (
-                  <FieldError field="company" message={t("ContactPage.form.errors.company")} />
-                ) : null}
+                <FormFieldNotes domId="company" error={errorOf("company")} />
               </div>
 
               <div className="space-y-1.5">
@@ -243,6 +247,7 @@ export function ContactForm() {
                   required
                   aria-describedby={describedBy("message")}
                   aria-invalid={invalid("message")}
+                  className="min-h-36 md:text-base"
                   disabled={isLoading}
                   id="message"
                   placeholder={t("ContactPage.form.messagePlaceholder")}
@@ -251,22 +256,27 @@ export function ContactForm() {
                   onChange={(event) => change("message", event.target.value)}
                 />
 
-                {invalid("message") ? <FieldError field="message" message={messageError} /> : null}
+                <FormFieldNotes domId="message" error={errorOf("message")} />
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex items-center gap-2">
+                <div className="flex items-start gap-3">
                   <Checkbox
                     aria-required
-                    aria-describedby={privacyInvalid ? "privacyAcknowledged-error" : undefined}
-                    aria-invalid={privacyInvalid}
+                    aria-describedby={describedBy("privacyAcknowledged")}
+                    aria-invalid={invalid("privacyAcknowledged")}
                     checked={form.privacyAcknowledged}
+                    className="mt-px size-5"
                     disabled={isLoading}
                     id="privacyAcknowledged"
                     onCheckedChange={(next) => change("privacyAcknowledged", next === true)}
                   />
 
-                  <FieldLabel field="privacyAcknowledged" invalid={privacyInvalid}>
+                  <FieldLabel
+                    className="text-base leading-snug font-normal"
+                    field="privacyAcknowledged"
+                    invalid={invalid("privacyAcknowledged")}
+                  >
                     <span>
                       {t.rich("ContactPage.form.privacyAcknowledgement", {
                         dataPrivacyLink: (chunks) => (
@@ -281,18 +291,21 @@ export function ContactForm() {
                   </FieldLabel>
                 </div>
 
-                {privacyInvalid ? (
-                  <p className="text-xs text-destructive" id="privacyAcknowledged-error" role="alert">
-                    {t("ContactPage.form.privacyAcknowledgementRequired")}
-                  </p>
-                ) : null}
+                <FormFieldNotes domId="privacyAcknowledged" error={errorOf("privacyAcknowledged")} />
               </div>
             </AppCardBody>
 
             <AppCardFooter>
-              <Button className="mk-button mk-button-primary ml-auto" disabled={isLoading} type="submit">
+              <button
+                className={marketingButtonClassName({
+                  className: "w-full disabled:pointer-events-none disabled:opacity-50 sm:w-auto",
+                  size: "lg",
+                })}
+                disabled={isLoading}
+                type="submit"
+              >
                 {t("ContactPage.form.submit")}
-              </Button>
+              </button>
             </AppCardFooter>
           </AppCard>
         </form>

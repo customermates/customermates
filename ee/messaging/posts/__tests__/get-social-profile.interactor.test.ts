@@ -17,6 +17,7 @@ vi.mock("next-intl/server", () => ({
 }));
 
 const { GetSocialProfileInteractor } = await import("../get-social-profile.interactor");
+const { SocialAccountService } = await import("../social-account.service");
 
 const INPUT = {
   connectedAccountId: "11111111-1111-4111-8111-111111111111",
@@ -40,9 +41,8 @@ function make(provider: "linkedin" | "instagram") {
   const entitlements = { require: vi.fn().mockResolvedValue(null) };
 
   const interactor = new GetSocialProfileInteractor(
-    accountRepo as never,
+    new SocialAccountService(accountRepo as never, entitlements),
     messagingService as never,
-    entitlements as never,
   );
 
   return { interactor, messagingService };

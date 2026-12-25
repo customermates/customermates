@@ -18,7 +18,7 @@ import { env } from "@/env";
 import { getCommercialOfferOrThrow, PURCHASABLE_PLAN_IDS } from "@/core/commercial/plan-catalog";
 import { failConflict, failUnavailable } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import type { CreateCheckoutCompanyRepo } from "./create-checkout-session.repo";
+import type { CreateCheckoutSessionRepo } from "./create-checkout-session.repo";
 import type { FreePlanMemberRepo } from "./free-plan-member.repo";
 import { checkoutExpiresAt, checkoutPendingSince } from "./checkout-state";
 import { hasLiveSubscription, isSubscriptionExpired } from "./entitlements";
@@ -42,7 +42,7 @@ const SUBSCRIPTION_ACTIVE: CheckoutNotStarted = { ok: true, data: { checkout: "a
 export class CreateCheckoutSessionInteractor extends UserAccessor {
   constructor(
     private lemonSqueezyService: SubscriptionService,
-    private repo: CreateCheckoutCompanyRepo,
+    private repo: CreateCheckoutSessionRepo,
     private userRepo: CountActiveUsersRepo,
     private companyRepo: GetCompanyRepo,
     private pauses: Pick<FreePlanMemberRepo, "countPlanPausedMembersUnscoped">,

@@ -10,14 +10,11 @@ import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
 import { adProviderDisplayName, isAdProvider } from "@/core/acquisition/ad-provider-registry";
 import { AppChip } from "@/components/chip/app-chip";
+import { OperatorPlanCell, OperatorSubscriptionStatusCell } from "../operator-subscription-cells";
 import { OperatorTagsCell } from "../tags/operator-tags-cell";
 import { USER_STATUS_COLORS_MAP } from "@/constants/user-statuses";
 import { agentMicrocentsToCredits } from "@/core/commercial/agent-credits";
-import { SUBSCRIPTION_STATUS_COLOR_MAP } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/subscription-panel";
-
-function displayName(user: OperatorUserRowDto): string {
-  return `${user.firstName} ${user.lastName}`.trim() || user.email;
-}
+import { memberNameOrEmail } from "@/core/utils/member-name";
 
 export function useOperatorUserColumns(): ColumnDef<OperatorUserRowDto>[] {
   const intlStore = useHydratedIntlStore();
@@ -28,7 +25,7 @@ export function useOperatorUserColumns(): ColumnDef<OperatorUserRowDto>[] {
       {
         id: "name",
         header: t("Common.table.columns.name"),
-        cell: ({ row }) => <span className="text-sm font-medium">{displayName(row.original)}</span>,
+        cell: ({ row }) => <span className="text-sm font-medium">{memberNameOrEmail(row.original)}</span>,
       },
       {
         id: "email",
@@ -59,26 +56,12 @@ export function useOperatorUserColumns(): ColumnDef<OperatorUserRowDto>[] {
       {
         id: "plan",
         header: t("Common.table.columns.plan"),
-        cell: ({ row }) =>
-          row.original.plan ? (
-            <AppChip size="sm" variant="secondary">
-              {t(`Subscription.planNames.${row.original.plan}`)}
-            </AppChip>
-          ) : (
-            <span className="text-sm text-muted-foreground">{t("OperatorUsers.values.noSubscription")}</span>
-          ),
+        cell: ({ row }) => <OperatorPlanCell plan={row.original.plan} />,
       },
       {
         id: "subscription",
         header: t("Common.table.columns.subscription"),
-        cell: ({ row }) =>
-          row.original.subscriptionStatus ? (
-            <AppChip size="sm" variant={SUBSCRIPTION_STATUS_COLOR_MAP[row.original.subscriptionStatus]}>
-              {t(`Subscription.status.${row.original.subscriptionStatus}`)}
-            </AppChip>
-          ) : (
-            <span className="text-sm text-muted-foreground">{t("OperatorUsers.values.noSubscription")}</span>
-          ),
+        cell: ({ row }) => <OperatorSubscriptionStatusCell status={row.original.subscriptionStatus} />,
       },
       {
         id: "operator",
@@ -118,7 +101,7 @@ export function useOperatorUserColumns(): ColumnDef<OperatorUserRowDto>[] {
             <span className="flex max-w-40 flex-col">
               <span className="truncate text-sm">{adProviderDisplayName(provider)}</span>
 
-              <span className="text-[11px] uppercase text-muted-foreground">{row.original.adIdentifierKind}</span>
+              <span className="text-micro uppercase text-muted-foreground">{row.original.adIdentifierKind}</span>
             </span>
           );
         },

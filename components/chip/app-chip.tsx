@@ -7,15 +7,14 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useIsTruncated } from "@/core/utils/use-is-truncated";
+import { useIsTruncated } from "@/hooks/use-is-truncated";
 import { cn } from "@/core/utils/cn";
 
 const chipVariants = cva("", {
   variants: {
     size: {
-      sm: "px-1.5 py-0.5 text-[11px] h-[22px] [&>svg]:size-3",
-      md: "px-2 py-0.5 text-xs h-[26px] [&>svg]:size-3.5",
-      lg: "px-2.5 py-0.5 text-sm h-[30px] [&>svg]:size-4",
+      sm: "px-1.5 py-0.5 text-micro h-5.5 [&>svg]:size-3",
+      md: "px-2 py-0.5 text-xs h-6.5 [&>svg]:size-3.5",
       inline: "h-[1lh] gap-1 px-1 py-0 align-top text-[length:inherit] [&>svg]:size-[1em]",
     },
   },
@@ -24,16 +23,25 @@ const chipVariants = cva("", {
   },
 });
 
-const NEUTRAL_CHIP_VARIANTS = new Set(["secondary", "outline", "ghost", "link"]);
+const NEUTRAL_CHIP_VARIANTS = new Set(["secondary", "outline"]);
 const TINTED_CHIP_PARTS_CLASS_NAME = "[&_[data-chip-part]]:text-current/70";
 
-type Props = Omit<ComponentProps<typeof Badge>, "children"> & {
+type BadgeVariant = ComponentProps<typeof Badge>["variant"];
+type ChipVariant = BadgeVariant | "ink";
+
+type Props = Omit<ComponentProps<typeof Badge>, "children" | "variant"> & {
+  variant?: ChipVariant;
   children: ReactNode;
   startContent?: ReactNode;
   endContent?: ReactNode;
   tooltip?: ReactNode;
   focusableTooltip?: boolean;
 } & VariantProps<typeof chipVariants>;
+
+function badgeVariant(variant: ChipVariant): BadgeVariant {
+  if (variant === "default") return "blue";
+  return variant === "ink" ? "default" : variant;
+}
 
 function labelText(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
@@ -73,7 +81,7 @@ export function AppChip({
       interactive={interactive}
       // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a truncated, noninteractive chip needs a keyboard focus target for its tooltip
       tabIndex={tabIndex ?? keyboardTooltipTabIndex}
-      variant={variant === "default" ? "blue" : variant}
+      variant={badgeVariant(variant)}
       {...props}
     >
       {startContent}

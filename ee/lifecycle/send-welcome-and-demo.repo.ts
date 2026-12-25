@@ -1,6 +1,6 @@
 import type { User } from "@/generated/prisma";
 
-export abstract class SendWelcomeAndDemoActionRepo {
+export abstract class SendWelcomeAndDemoRepo {
   abstract findProspectUsers(): Promise<User[]>;
   abstract claimWelcomeEmailForLoginUnscoped(args: {
     email: string;

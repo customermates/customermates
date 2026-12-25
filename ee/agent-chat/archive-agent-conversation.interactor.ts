@@ -7,7 +7,7 @@ import type { Data, Validated } from "@/core/validation/validation.utils";
 import type { EntitlementService } from "@/ee/subscription/entitlement.service";
 
 import { AgentConversationSummarySchema } from "./agent-chat.schema";
-import type { PrismaAgentChatRepo } from "./prisma-agent-chat.repository";
+import type { AgentConversationRepo } from "./agent-conversation.repo";
 import { failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
@@ -30,7 +30,7 @@ export class ArchiveAgentConversationInteractor extends AuthenticatedInteractor<
   ArchiveAgentConversationResult
 > {
   constructor(
-    private repo: PrismaAgentChatRepo,
+    private repo: Pick<AgentConversationRepo, "archiveConversation" | "findMyConversation" | "listConversationPage">,
     private entitlements: EntitlementService,
   ) {
     super();

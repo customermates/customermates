@@ -40,18 +40,6 @@ vi.mock("next-intl", () => ({
 vi.mock("@/app/components/global-search/actions", () => ({
   globalSearchAction: harness.globalSearchAction,
 }));
-vi.mock("@/components/entity-detail/entity-relations", () => ({
-  ENTITY_ICON: {
-    contact: () => null,
-    organization: () => null,
-    deal: () => null,
-    service: () => null,
-    task: () => null,
-  },
-}));
-vi.mock("@/components/entity-detail/entity-search-result-label", () => ({
-  entitySearchResultLabel: (item: { name: string }) => item.name,
-}));
 vi.mock("@/components/ui/command", () => ({
   Command: ({ children }: { children?: ReactNode }) => children ?? null,
   CommandEmpty: ({ children }: { children?: ReactNode }) => children ?? null,

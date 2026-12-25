@@ -1,0 +1,369 @@
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { extname, join, resolve } from "node:path";
+
+import {
+  BookOpen,
+  Bot,
+  Boxes,
+  BriefcaseBusiness,
+  Cable,
+  Compass,
+  Database,
+  Handshake,
+  Inbox,
+  Laptop,
+  Linkedin,
+  Megaphone,
+  MessageSquareReply,
+  Plug,
+  Presentation,
+  HardDrive,
+  Server,
+  Store,
+  Users,
+} from "lucide-react";
+import { describe, expect, it } from "vitest";
+
+import { resolvePublicNavGroups } from "@/app/components/public-navigation/public-navbar-model";
+import { DEFAULT_LOCALE, PARTIAL_MARKETING_LOCALES, isMarketingPathPublished } from "@/i18n/locale-registry";
+
+const REPO_ROOT = process.cwd();
+
+const HEADER_SHELLS = {
+  navbar: "app/components/public-navigation/public-navbar.tsx",
+  docsTopBar: "app/[locale]/(static)/docs/components/docs-topbar.tsx",
+} as const;
+
+const FOOTER = "app/components/footer/footer-content.tsx";
+
+function read(file: string): string {
+  return readFileSync(join(REPO_ROOT, file), "utf8");
+}
+
+const translationKey = ((key: string) => key) as unknown as Parameters<typeof resolvePublicNavGroups>[0];
+const publicNavGroups = resolvePublicNavGroups(translationKey, DEFAULT_LOCALE);
+
+function publicNavGroup(id: string) {
+  const group = publicNavGroups.find((candidate) => candidate.id === id);
+  if (!group) throw new Error(`public navigation group ${id} is missing`);
+
+  return group;
+}
+
+function sourceFiles(): string[] {
+  const found: string[] = [];
+  const skip = new Set(["node_modules", ".next", ".git", "generated", "__tests__"]);
+
+  function walk(directory: string) {
+    for (const entry of readdirSync(directory)) {
+      if (skip.has(entry)) continue;
+      const full = join(directory, entry);
+      if (statSync(full).isDirectory()) walk(full);
+      else if ([".ts", ".tsx"].includes(extname(entry))) found.push(full);
+    }
+  }
+
+  for (const top of ["app", "components", "core", "features", "ee"]) {
+    const directory = resolve(REPO_ROOT, top);
+    if (existsSync(directory)) walk(directory);
+  }
+
+  return found;
+}
+
+describe("public navigation preferences", () => {
+  it("offers both preference controls in every public shell", () => {
+    const navbar = read(HEADER_SHELLS.navbar);
+
+    expect(navbar.match(/<LocaleMenu/g)).toHaveLength(1);
+    expect(navbar.match(/<ThemeSwitcher/g)).toHaveLength(1);
+    expect(navbar.match(/\{renderPreferenceButtons\(\)\}/g)).toHaveLength(2);
+    expect(navbar, "language, theme, login and the trial button sit in one evenly spaced row").toContain(
+      'className="hidden items-center gap-1 justify-self-end xl:flex"',
+    );
+    expect(navbar).toContain('className="flex items-center gap-1 [[data-session-hint]_&]:hidden"');
+    expect(navbar).toContain('className="col-span-3 flex w-full items-center justify-between gap-3 xl:hidden"');
+    expect(navbar).toContain('<MarketingContainer className="flex flex-col gap-3 py-4">');
+    expect(navbar).not.toContain("border-y");
+    expect(navbar).not.toContain("github.com/customermates/customermates");
+
+    for (const [name, file] of Object.entries(HEADER_SHELLS)) {
+      const source = read(file);
+      expect(source, `${name} is missing the locale menu`).toContain("<LocaleMenu");
+      expect(source, `${name} is missing the theme switcher`).toContain("<ThemeSwitcher");
+    }
+
+    const footer = read(FOOTER);
+    expect(footer, "the header menu already links every locale").not.toContain("<LocaleMenu");
+    expect(footer, "the theme switcher belongs to the header shells").not.toContain("<ThemeSwitcher");
+    expect(footer, "https://viesearch.com/ is missing below the Featured On rail").toContain("https://viesearch.com/");
+    expect(footer.indexOf("<FooterBadges />")).toBeLessThan(footer.indexOf("https://viesearch.com/"));
+    expect(footer, "comparison details belong behind the comparison hub").not.toContain("CompetitorLinks");
+    expect(footer, "the resource column should use concise directory labels").toContain(
+      't("NavigationBar.public.articlesAndGuides")',
+    );
+    expect(footer, "the resource column should expose one comparison directory link").toContain(
+      't("NavigationBar.public.compare")',
+    );
+    expect(footer).not.toContain('t("Footer.blogViewAll")');
+    expect(footer).not.toContain('t("Footer.compareViewAll")');
+  });
+
+  it("keeps the flat marketing map restrained", () => {
+    const groupShape = publicNavGroups.map((group) => [group.id, group.activeHref, group.columns, group.title]);
+    expect(groupShape).toEqual([
+      ["product", "/features", 3, "NavigationBar.public.product"],
+      ["solutions", "/for", 2, "NavigationBar.public.solutions"],
+      ["ai-agents", "/features/claude-crm", 3, "NavigationBar.public.aiAgents"],
+    ]);
+
+    const hrefs = publicNavGroups.flatMap((group) => group.links.map((link) => link.href));
+    for (const href of [
+      "/blog/agentic-crm",
+      "/features/follow-up",
+      "/features/integrations",
+      "/features/knowledge-base",
+      "/features/cloud-crm",
+      "/features/self-hosted",
+      "/features/unified-inbox",
+      "/for/professional-services",
+      "/for/agencies",
+    ])
+      expect(hrefs, `${href} is missing from the sitewide navigation`).toContain(href);
+
+    for (const group of publicNavGroups) {
+      expect(["activeHref", "columns", "id", "links", "sections", "title"]).toEqual(
+        expect.arrayContaining(Object.keys(group)),
+      );
+      for (const link of group.links) {
+        expect(
+          ["activeMatch", "description", "footer", "href", "icon", "mark", "preview", "section", "title"],
+          `${link.href} carries a field the flat map does not render`,
+        ).toEqual(expect.arrayContaining(Object.keys(link)));
+      }
+    }
+    expect(publicNavGroups.flatMap((group) => group.links.map((link) => link.title))).not.toContain(
+      "NavigationBar.public.allIntegrations",
+    );
+
+    const iconLinks = (id: string) => publicNavGroup(id).links.map((link) => [link.href, link.icon]);
+    expect(iconLinks("product")).toEqual([
+      ["/features/knowledge-base", BookOpen],
+      ["/features/contact-management", Users],
+      ["/features/unified-inbox", Inbox],
+      ["/features/integrations", Plug],
+      ["/features/cloud-crm", Server],
+      ["/features/self-hosted", HardDrive],
+      ["/features#all-features", Boxes],
+    ]);
+    const solutionLinks = [
+      ["/features/follow-up", "job"],
+      ["/for/agencies", "job"],
+      ["/features/contact-management", "job"],
+      ["/features/linkedin-integration", "job"],
+      ["/for/consultants", "team"],
+      ["/for/agencies", "team"],
+      ["/for/smb", "team"],
+      ["/for/freelancers", "team"],
+      ["/for/professional-services", "team"],
+      ["/for", "team"],
+    ];
+    expect(publicNavGroup("solutions").links.map((link) => [link.href, link.section])).toEqual(solutionLinks);
+    expect(iconLinks("solutions").filter(([, icon]) => icon)).toEqual([
+      ["/features/follow-up", MessageSquareReply],
+      ["/for/agencies", Handshake],
+      ["/features/contact-management", Database],
+      ["/for/consultants", Presentation],
+      ["/for/agencies", Megaphone],
+      ["/for/smb", Store],
+      ["/for/freelancers", Laptop],
+      ["/for/professional-services", BriefcaseBusiness],
+      ["/for", Compass],
+    ]);
+    expect(publicNavGroup("solutions").links.filter((link) => link.preview)).toHaveLength(7);
+    expect(hrefs).not.toContain("/for/recruiting");
+    expect(hrefs).not.toContain("/for/law-firms");
+
+    for (const locale of PARTIAL_MARKETING_LOCALES) {
+      const solutionHrefs = resolvePublicNavGroups(translationKey, locale)
+        .find((group) => group.id === "solutions")
+        ?.links.map((link) => link.href);
+      expect(solutionHrefs).toEqual(
+        solutionLinks.map(([href]) => href).filter((href) => href === "/for" || isMarketingPathPublished(locale, href)),
+      );
+    }
+    const agents = publicNavGroup("ai-agents").links;
+    expect(agents.map((link) => [link.href, link.mark ?? link.icon, link.title])).toEqual([
+      ["/features/claude-crm", { kind: "agent", provider: "claude" }, "NavigationBar.public.claudeCrm"],
+      ["/features/claude-linkedin", Linkedin, "NavigationBar.public.claudeLinkedIn"],
+      [
+        "/docs/connect-custom-connector#chatgpt",
+        { kind: "agent", provider: "chatgpt" },
+        "NavigationBar.public.providerChatGPT",
+      ],
+      ["/docs/connect-cli#codex", { kind: "agent", provider: "codex" }, "NavigationBar.public.providerCodex"],
+      ["/docs/connect-cli#gemini-cli", { kind: "agent", provider: "gemini" }, "NavigationBar.public.providerGemini"],
+      ["/docs/connect-cli#cursor", { kind: "agent", provider: "cursor" }, "NavigationBar.public.providerCursor"],
+      [
+        "/docs/connect-custom-connector#grok-bot",
+        { kind: "agent", provider: "grok" },
+        "NavigationBar.public.providerGrok",
+      ],
+      ["/docs/mcp", Cable, "NavigationBar.public.mcpDocs"],
+      ["/blog/agentic-crm", Bot, "NavigationBar.public.agenticCrm"],
+    ]);
+  });
+
+  it("shares the marketing map between the desktop menu and the mobile sheet", () => {
+    const navbar = read(HEADER_SHELLS.navbar);
+    const menu = read("app/components/public-navigation/public-navbar-menu.tsx");
+    const mobile = navbar.slice(navbar.indexOf("<SheetContent"), navbar.indexOf("</SheetContent>"));
+
+    expect(navbar.match(/publicNavGroups\.map/gu)).toHaveLength(1);
+    expect(navbar, "the mobile disclosure has to be native to render closed").toContain("<details");
+    expect(navbar, "one mobile group open at a time").toContain('name="public-nav-mobile"');
+    expect(navbar, "a disclosure list does not need an overlay primitive").not.toContain("<Accordion");
+    expect(navbar).toContain("<MarketingContainer");
+    expect(menu).toContain("<Popover");
+    expect(menu).toContain("<PopoverAnchor");
+    expect(menu).toContain("<PopoverContent");
+    expect(menu).toContain("forceMount");
+    expect(menu).toContain("portalled={false}");
+    expect(menu).not.toContain("NavigationMenu");
+    expect(menu).not.toContain('className="fixed');
+    expect(menu).not.toContain("DropdownMenu");
+    expect(menu).not.toMatch(/bg-(?:red|orange|amber|yellow|green|blue|violet|purple)-/u);
+
+    expect(navbar).not.toContain('href="/docs"');
+    expect(navbar).toContain("group.links.map");
+    expect(navbar).not.toContain("group.sections");
+    expect(navbar).not.toContain("group.description");
+
+    expect(menu).toContain("links.map((link) =>");
+    expect(menu).toContain('group.columns === 3 ? "grid-cols-3 gap-x-1" : "grid-cols-2 gap-x-1"');
+    expect(menu).toContain("? renderSectionedPanel(group, group.sections, expanded)");
+    expect(menu).toContain(": renderGridPanel(group, expanded)");
+    expect(publicNavGroups.filter((group) => group.sections).map((group) => group.id)).toEqual(["solutions"]);
+    expect(menu).not.toContain("group.description");
+    expect(menu).not.toContain("<section");
+    expect(menu).not.toContain("<footer");
+    expect(menu).not.toContain("GroupIcon");
+    expect(menu).toContain("<ProviderMark");
+    expect(menu).toContain("<AiClientLogo");
+    expect(menu).toContain("<PublicNavLinkMark mark={link.mark} />");
+    expect(menu).toContain("<PublicNavLinkIcon icon={link.icon} />");
+    expect(menu).toContain('data-public-nav-icon="true"');
+    expect(menu).toContain('<span className="min-w-0 truncate">{link.title}</span>');
+    expect(menu).not.toContain("group.featured");
+    expect(menu).toContain('"floating-panel overflow-hidden rounded-2xl p-1.5"');
+    expect(menu).toContain('"grid gap-px"');
+    expect(menu).toContain('"group/link flex gap-2 rounded-md px-2');
+    expect(menu).toContain('linkActive ? "bg-foreground/[0.05] text-foreground" : "text-subdued"');
+    expect(menu).not.toContain("mark-glow");
+
+    expect(mobile.match(/mobileOverviewRowClassName/gu), "group summary, templates and pricing").toHaveLength(3);
+    expect(mobile, "a group row has to look like the flat mobile links beside it").toMatch(
+      /<summary\s+className=\{cn\(\s*mobileOverviewRowClassName/u,
+    );
+    for (const href of ["/templates", "/pricing"]) {
+      const hrefIndex = mobile.indexOf(`href="${href}"`);
+      const linkStart = mobile.lastIndexOf("<AppLink", hrefIndex);
+      expect(mobile.slice(linkStart, hrefIndex)).toContain('appearance="unstyled"');
+      expect(mobile.slice(linkStart, hrefIndex)).toContain("mobileOverviewRowClassName");
+      expect(mobile.slice(linkStart, hrefIndex)).not.toContain("border-t border-border");
+    }
+    expect(mobile, "the mobile menu is text only, like the reference sites").not.toMatch(
+      /CircleDollarSign|PublicNavLinkIcon|PublicNavLinkMark|floating-panel|mark-glow/u,
+    );
+    expect(mobile).not.toContain('href="/docs"');
+    expect(mobile, "the mobile menu covers the screen below its own header").toContain('side="top"');
+    expect(mobile).toContain("showCloseButton={false}");
+    expect(mobile).toContain('linkActive ? "font-semibold text-foreground" : "text-subdued"');
+    expect(mobile).not.toContain('cn("py-3 text-base"');
+
+    const groupsEnd = mobile.lastIndexOf("</details>");
+    const pricingIndex = mobile.indexOf('href="/pricing"');
+    const preferencesIndex = mobile.indexOf("{renderPreferenceButtons()}");
+    expect(groupsEnd).toBeGreaterThan(-1);
+    expect(pricingIndex).toBeGreaterThan(groupsEnd);
+    expect(preferencesIndex).toBeGreaterThan(pricingIndex);
+  });
+
+  it("keeps the six official theme-aware Featured On badges and outbound destinations", () => {
+    const badges = read("app/components/footer/footer-badges.tsx");
+
+    for (const href of [
+      "https://www.uneed.best/tool/customermates",
+      "https://sourceforge.net/software/product/Customermates/",
+      "https://twelve.tools",
+      "https://wired.business",
+      "https://startupfa.me/s/customermates",
+      "https://open-launch.com/projects/customermates",
+    ])
+      expect(badges, `${href} is missing from the Featured On proof rail`).toContain(href);
+
+    for (const badgeAsset of [
+      "/images/light/uneed-badge.png",
+      "/images/dark/uneed-badge.png",
+      "/images/light/sourceforge-badge.svg",
+      "/images/light/twelve-tools-badge.svg",
+      "/images/dark/wired-business-badge.svg",
+      "/images/light/startup-fame-badge.webp",
+      "/images/dark/open-launch-badge.svg",
+    ])
+      expect(badges, `${badgeAsset} is missing from the official badge rail`).toContain(badgeAsset);
+
+    expect(badges).toContain("<img");
+    expect(badges).toContain("dark:hidden");
+    expect(badges).toContain("not-dark:hidden");
+    expect(badges).not.toContain("useTheme");
+    expect(badges).toContain("MARQUEE_COPIES");
+    expect(badges).toContain("prefers-reduced-motion");
+    expect(badges).toContain(".footer-badges-track:has(:focus-visible)");
+    expect(badges).toContain("transform: translateX(0) !important");
+  });
+
+  it("keeps the locale menu renderable without JavaScript", () => {
+    const menu = read("components/shared/locale-menu.tsx");
+
+    expect(menu, "a portalled menu ships no anchors to a crawler").not.toContain("DropdownMenu");
+    expect(menu, "the disclosure has to be native to render closed").toContain("<details");
+    expect(menu, "the trigger has to be native to render closed").toContain("<summary");
+    expect(menu, "each locale needs a real anchor, not a button").toContain("hrefLang={locale}");
+    expect(menu, "the anchor must resolve to this page in the other locale").toContain(
+      "buildLocalePath(locale, pathname)",
+    );
+    expect(menu, "a modified click must still open a new tab").toContain("event.metaKey");
+    expect(menu, "the unsaved-changes guard still owns same-tab navigation").toContain("navigationGuard.tryNavigate");
+    expect(menu, "the trigger is a globe like the other icon buttons").toContain("<Globe");
+    expect(menu, "the trigger still names the locale it is on").toContain(
+      '`${t("Common.language")}: ${currentLocaleLabel}`',
+    );
+    expect(menu, "the flag must not be fetched until the menu opens").toContain('loading="lazy"');
+    expect(menu, "the flag still comes from the locale registry").toContain("flagCodeFor(locale)");
+    expect(menu, "a flag that fails to load keeps its slot but paints nothing").toContain(
+      'event.currentTarget.style.visibility = "hidden"',
+    );
+    expect(menu, "a portalled avatar primitive ships a request for a menu nobody opened").not.toContain(
+      "FormAutocompleteCountryItem",
+    );
+  });
+
+  it("leaves no import of the retired dropdown-based selector", () => {
+    expect(existsSync(join(REPO_ROOT, "components/shared/language-selector.tsx"))).toBe(false);
+
+    const stragglers = sourceFiles().filter((file) => readFileSync(file, "utf8").includes("language-selector"));
+    expect(stragglers.map((file) => file.replace(REPO_ROOT + "/", ""))).toEqual([]);
+  });
+
+  it("toggles directly between the resolved light and dark themes", () => {
+    const themeSwitcher = read("components/shared/theme-switcher.tsx");
+
+    expect(themeSwitcher).toContain('resolvedTheme === "dark" ? "dark" : "light"');
+    expect(themeSwitcher).toContain('selectedTheme === "dark" ? "light" : "dark"');
+    expect(themeSwitcher).toContain('import type { Theme } from "@/generated/prisma"');
+    expect(themeSwitcher).not.toContain('import { Theme } from "@/generated/prisma"');
+    expect(themeSwitcher).toContain('${t("Common.ariaLabels.themeSwitcher")}: ${selectedThemeLabel}');
+    expect(themeSwitcher).not.toContain("DropdownMenu");
+  });
+});

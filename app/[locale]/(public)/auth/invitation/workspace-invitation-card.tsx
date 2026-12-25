@@ -12,7 +12,6 @@ import { WorkspaceInvitationStore } from "./workspace-invitation.store";
 import { joinWorkspaceAction } from "../actions";
 
 import { LeaveInactiveWorkspaceDialog } from "@/app/components/workspaces/leave-inactive-workspace-dialog";
-import { workspaceDisplayName } from "@/app/components/workspaces/workspace-identity";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
@@ -24,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { signOutWithOnboardingIntentAction } from "@/app/[locale]/actions";
+import { workspaceDisplayName } from "@/features/workspace/workspace-display-name";
 
 type Props = {
   companyId: string;

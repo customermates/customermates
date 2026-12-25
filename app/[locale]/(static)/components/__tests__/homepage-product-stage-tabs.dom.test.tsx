@@ -1,15 +1,10 @@
 import type { ProductStageTab } from "../solution-stage-tab";
-import type * as ReactDOM from "react-dom";
 
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("react-dom", async (importOriginal) => ({
-  ...(await importOriginal<typeof ReactDOM>()),
-  preconnect: vi.fn(),
-}));
-vi.mock("../homepage-motion", () => ({
+vi.mock("@/components/marketing/homepage-motion", () => ({
   useHomepageMotion: () => ({ ref: { current: null }, isInView: true, shouldAnimate: false, shouldReduceMotion: true }),
 }));
 vi.mock("framer-motion", () => {
@@ -44,6 +39,7 @@ function solutionTab(id: "dashboard" | "engagements" | "knowledge" | "agents", p
     alt: `${id}, using demo data`,
     caption: `${id} caption`,
     demoPath: `/en/w/consultants/${id}`,
+    hasOwnPoster: true,
     icon: id,
     id,
     kind: "solution",

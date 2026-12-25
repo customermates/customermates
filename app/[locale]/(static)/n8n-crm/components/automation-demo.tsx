@@ -21,7 +21,7 @@ export function AutomationDemo({ architecture }: Props) {
 
   return (
     <MarketingSection description={description} id="architecture" title={title}>
-      <VisualArtboard aria-label={title} className="mx-auto mt-10 min-h-0 max-w-5xl p-5 sm:p-8">
+      <VisualArtboard aria-label={title} className="mx-auto min-h-0 max-w-5xl p-5 sm:p-8">
         <div
           aria-hidden
           className="absolute inset-0 opacity-40 [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:36px_36px] [mask-image:radial-gradient(ellipse_85%_90%_at_50%_50%,black,transparent_95%)]"
@@ -39,7 +39,7 @@ export function AutomationDemo({ architecture }: Props) {
           <div className="product-card rounded-xl p-5">
             <RadioTower aria-hidden className="size-5 text-subdued" strokeWidth={1.75} />
 
-            <p className="mt-5 text-meta">{interfaceTitle}</p>
+            <p className="mt-5 text-xs leading-relaxed text-muted-foreground">{interfaceTitle}</p>
 
             <div className="mt-3 flex flex-wrap gap-2">
               {["REST", "Webhooks", "MCP"].map((label) => (

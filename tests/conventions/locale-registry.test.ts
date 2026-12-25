@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { REPO_ROOT } from "./walk";
 
+import { AD_LANDING_LOCALE, AD_LANDING_ROUTE, AD_LANDING_SLUGS } from "@/core/marketing/ad-landing-pages";
 import { buildLocalePath, routingLocaleFromUrlSegment, stripLocalePrefix } from "@/i18n/locale-paths";
 import {
   APP_LOCALES,
@@ -24,6 +25,8 @@ import {
   isMarketingLocale,
   isMarketingPathPublished,
   isRoutingLocale,
+  marketingLocalesForPath,
+  ownLanguageNameFor,
   partialMarketingPaths,
   validationTagFor,
 } from "@/i18n/locale-registry";
@@ -89,6 +92,23 @@ describe("locale registry", () => {
     }
 
     expect(problems, `language labels missing:\n${problems.join("\n")}`).toEqual([]);
+  });
+
+  it("names every language in the language itself, whatever language the page is in", () => {
+    expect(["en", "de", "fr", "pl", "sv"].map(ownLanguageNameFor)).toEqual([
+      "English",
+      "Deutsch",
+      "Français",
+      "Polski",
+      "Svenska",
+    ]);
+
+    const languages = [...new Set([...ROUTING_LOCALES, ...FORMATTING_LOCALES])];
+    const ownNames = Object.fromEntries(languages.map((language) => [language, ownLanguageNameFor(language)]));
+    for (const bundleLocale of ROUTING_LOCALES) {
+      const messages = localeMessages(bundleLocale) as { Common: { locales: Record<string, string> } };
+      expect(messages.Common.locales, `${bundleLocale}.json`).toMatchObject(ownNames);
+    }
   });
 
   it("keeps every app locale representable in the persisted display-language column", () => {
@@ -194,6 +214,11 @@ describe("locale registry", () => {
       expect(existsSync(file), path).toBe(true);
       expect(locales, path).toContain(DEFAULT_LOCALE);
     }
+  });
+
+  it("knows the one language of the ad landing pages", () => {
+    for (const slug of AD_LANDING_SLUGS)
+      expect(marketingLocalesForPath(`${AD_LANDING_ROUTE}/${slug}`), slug).toEqual([AD_LANDING_LOCALE]);
   });
 });
 

@@ -3,6 +3,8 @@ import { randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it, vi } from "vitest";
 
 import { runWithoutTenant } from "@/core/decorators/tenant-context";
+import { ImportRecordsResultSchema } from "@/features/data-transfer/record-transfer.schema";
+import { setupIdempotencyKey } from "@/features/workspace-setup/setup-references";
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 
 vi.mock("@/env", () => ({
@@ -190,6 +192,76 @@ describeDatabase("operator workspace measurement read", { timeout: 120_000 }, ()
     const used = (await read(companyId, createdAt)).get(companyId);
 
     expect(used).toMatchObject({ firstRecordCreatedAt: at(0.05), lastRecordCreatedAt: at(1) });
+  });
+
+  it("reads the latest import from its receipt and an earlier one from records created together", async () => {
+    const createdAt = new Date("2026-08-01T10:00:00.000Z");
+    const { companyId, userId } = await workspace(createdAt);
+    const untouched = await workspace(createdAt);
+    const importedAt = new Date("2026-11-03T09:00:00.000Z");
+    const typeId = randomUUID();
+    const lineTypeId = randomUUID();
+    const receipt = (result: object, at: Date, idempotencyKey: string = randomUUID()) => ({
+      companyId,
+      userId,
+      idempotencyKey,
+      requestHash: "hash",
+      result,
+      createdAt: at,
+    });
+    const imported = (counts: { created: number; updated: number; linked: number }) =>
+      ImportRecordsResultSchema.parse({ ...counts, unlinked: 0, schemaRevision: 1 });
+    const setupKey = (part: string) => setupIdempotencyKey("setup-1", part);
+    const recordAt = (type: string, at: string) => ({ companyId, typeId: type, createdAt: new Date(at) });
+    await runWithoutTenant(async () => {
+      await prisma.recordMutationReceipt.createMany({
+        data: [
+          receipt(imported({ created: 80, updated: 0, linked: 0 }), new Date("2026-10-20")),
+          receipt(imported({ created: 0, updated: 12, linked: 3 }), importedAt, setupKey("import:0")),
+          receipt(imported({ created: 5, updated: 0, linked: 0 }), new Date("2026-11-30"), setupKey("sample:people:0")),
+          receipt({ status: "completed", refs: [], schemaRevision: 1 }, new Date("2026-12-01")),
+          receipt({ ref: {}, linked: true, schemaRevision: 1 }, new Date("2026-12-02")),
+        ],
+      });
+      await prisma.recordTypeDefinition.createMany({
+        data: [
+          { companyId, id: typeId, label: "Company", pluralLabel: "Companies", position: 0, definition: {} },
+          {
+            companyId,
+            id: lineTypeId,
+            label: "Line",
+            pluralLabel: "Lines",
+            position: 1,
+            definition: {},
+            embedded: true,
+          },
+        ],
+      });
+      await prisma.crmRecord.createMany({
+        data: [
+          recordAt(typeId, "2026-09-10T08:00:00.900Z"),
+          recordAt(typeId, "2026-09-10T08:00:01.100Z"),
+          recordAt(typeId, "2026-09-20T08:00:00.000Z"),
+          recordAt(typeId, "2026-09-20T08:00:02.000Z"),
+          recordAt(lineTypeId, "2026-09-25T08:00:00.000Z"),
+          recordAt(lineTypeId, "2026-09-25T08:00:00.000Z"),
+          recordAt(typeId, "2026-11-03T09:00:00.000Z"),
+          recordAt(typeId, "2026-11-03T09:00:00.000Z"),
+        ],
+      });
+    });
+
+    const row = (await read(companyId, createdAt)).get(companyId);
+    if (!row) throw new Error("expected the workspace measurement");
+
+    expect(workspaceActivation({ row, createdAt, now: new Date() }).imports).toEqual({
+      lastAt: importedAt,
+      lastUnrecordedAt: new Date("2026-09-10T08:00:01.100Z"),
+    });
+    expect((await read(untouched.companyId, createdAt)).get(untouched.companyId)).toMatchObject({
+      lastImportAt: null,
+      lastUnrecordedImportAt: null,
+    });
   });
 
   it("counts the logins of a month that never had a workspace, without invited people who left", async () => {

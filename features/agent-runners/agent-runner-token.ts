@@ -1,4 +1,6 @@
-import { createHash, randomBytes } from "node:crypto";
+import { randomBytes } from "node:crypto";
+
+import { sha256Hex } from "@/core/utils/hmac";
 
 export const AGENT_RUNNER_TOKEN_PREFIX = "cmr_";
 
@@ -11,7 +13,7 @@ export function generateAgentRunnerToken(): string {
 }
 
 export function hashAgentRunnerToken(token: string): string {
-  return createHash("sha256").update(token).digest("hex");
+  return sha256Hex(token);
 }
 
 export function agentRunnerTokenFromHeader(authorization: string | null | undefined): string | null {

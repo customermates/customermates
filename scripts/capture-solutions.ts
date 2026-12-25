@@ -5,12 +5,20 @@ import { dirname, join } from "node:path";
 import { chromium, type Browser } from "@playwright/test";
 
 import { assertLocalDatabaseEnvironment } from "./local-database-safety";
-import { newCaptureContext, openReadyPage, sha256, withRetries, workspaceTimeZone } from "./lib/capture-page";
+import {
+  newCaptureContext,
+  openReadyPage,
+  sha256,
+  takeStill,
+  withRetries,
+  workspaceTimeZone,
+} from "./lib/capture-page";
+import { captureRevision } from "./lib/capture-revision";
 import { parseCaptureSolutionsArgs, type CaptureSolutionsOptions } from "./lib/capture-solutions-options";
 import { solutionNavPreview, solutionNavRouteForPlanItem } from "./lib/solution-nav-routes";
 
 import { SIDEBAR_MIN_WIDTH, SIDEBAR_WIDTH_COOKIE_NAME } from "@/components/layout/sidebar-width";
-import { HOMEPAGE_CAPTURE_PROVENANCE } from "@/app/[locale]/(static)/components/homepage-capture-provenance";
+import { HOMEPAGE_CAPTURE_PROVENANCE } from "@/components/marketing/homepage-capture-provenance";
 import {
   SOLUTION_CAPTURE_VIEWPORT,
   SOLUTION_NAV_CAPTURE_CLIP,
@@ -27,6 +35,7 @@ import {
   solutionCapturePlan,
 } from "@/core/solutions/solution-captures";
 import { solutionDataLocaleForUiLocale } from "@/core/solutions/solution-catalog";
+import { mapInParallel } from "@/core/utils/map-in-parallel";
 
 const ROOT = process.cwd();
 const PUBLIC_ROOT = join(ROOT, "public");
@@ -44,10 +53,6 @@ function readFacts(src: string): SolutionCaptureFileFacts | null {
   if (!existsSync(file)) return null;
   const buffer = readFileSync(file);
   return { bytes: buffer.byteLength, sha256: sha256(buffer) };
-}
-
-function git(args: string[]): string {
-  return execFileSync("git", args, { cwd: ROOT, encoding: "utf8" }).trim();
 }
 
 function writeJson(path: string, value: unknown): void {
@@ -133,7 +138,7 @@ async function captureMain(browser: Browser, baseUrl: string, item: SolutionCapt
   );
   try {
     const page = await openReadyPage(context, baseUrl, item.key, item.route);
-    const png = await page.screenshot({ animations: "disabled", caret: "hide", type: "png" });
+    const png = await takeStill(page);
     const { default: sharp } = await import("sharp");
     const main = await sharp(png).webp({ quality: MAIN_WEBP_QUALITY }).toBuffer({ resolveWithObject: true });
     return writeWebp(item.mainSrc, main.data, main.info.width, main.info.height);
@@ -156,11 +161,11 @@ async function captureNav(
   await context.addCookies([{ name: SIDEBAR_WIDTH_COOKIE_NAME, url: baseUrl, value: String(SIDEBAR_MIN_WIDTH) }]);
   try {
     const page = await openReadyPage(context, baseUrl, item.key, route, SOLUTION_NAV_CAPTURE_CLIP);
-    const png = await page.screenshot({
-      animations: "disabled",
-      caret: "hide",
-      clip: { height: SOLUTION_NAV_CAPTURE_CLIP.height, width: SOLUTION_NAV_CAPTURE_CLIP.width, x: 0, y: 0 },
-      type: "png",
+    const png = await takeStill(page, {
+      height: SOLUTION_NAV_CAPTURE_CLIP.height,
+      width: SOLUTION_NAV_CAPTURE_CLIP.width,
+      x: 0,
+      y: 0,
     });
     const { default: sharp } = await import("sharp");
     const nav = await sharp(png)
@@ -210,9 +215,7 @@ async function captureItem(
 }
 
 async function capture(options: CaptureSolutionsOptions): Promise<void> {
-  const dirty = git(["status", "--porcelain", "--untracked-files=no"]);
-  if (dirty && !options.allowDirty)
-    throw new Error("Commit or stash tracked changes before capturing (or pass --allow-dirty)");
+  const revision = captureRevision(options);
   if (options.resetDatabase) resetDatabase();
 
   const plan = selectedPlan(options);
@@ -225,7 +228,6 @@ async function capture(options: CaptureSolutionsOptions): Promise<void> {
     const order = solutionCapturePlan().map((item) => item.key);
     const sorted = <T>(map: Map<string, T>) => order.filter((key) => map.has(key)).map((key) => map.get(key)!);
     const today = new Date().toISOString().slice(0, 10);
-    const revision = `${git(["rev-parse", "--short=9", "HEAD"])}${dirty ? "-dirty" : ""}`;
     const environment =
       "Local APP_MODE=demo instance on a freshly reset and seeded PostgreSQL database; Chromium via Playwright";
     const keepMain = options.navOnly && previous;
@@ -254,7 +256,7 @@ async function capture(options: CaptureSolutionsOptions): Promise<void> {
 
   const browser = await chromium.launch();
   try {
-    for (const item of plan) {
+    await mapInParallel(plan, options.workers, async (item) => {
       const result = await captureItem(browser, options, item, {
         entry: entries.get(item.key),
         evidence: evidence.get(item.key),
@@ -263,7 +265,7 @@ async function capture(options: CaptureSolutionsOptions): Promise<void> {
       evidence.set(item.key, result.evidence);
       persist();
       console.log(`captured ${item.key} ${result.entry.main.bytes + result.entry.nav.bytes} bytes`);
-    }
+    });
   } finally {
     await browser.close();
   }

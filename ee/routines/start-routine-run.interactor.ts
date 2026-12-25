@@ -18,6 +18,7 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { composeRoutinePrompt } from "./routine-prompt";
 import { changedFieldsOf } from "./routine-event-filter";
 import { isCustomField } from "@/core/utils/custom-field";
+import { HOUR_MS } from "@/core/utils/date";
 import { isRoutineRunErrorCode, type RoutineRunErrorCode, type RoutineRunReason } from "./routine-run-outcome";
 import { DEFAULT_ROUTINE_MAX_CREDITS_PER_RUN, DEFAULT_ROUTINE_MAX_RUNS_PER_HOUR } from "./routine-run-limits";
 import { RecordQuerySchema } from "@/features/records/record-query.schema";
@@ -281,7 +282,7 @@ export class StartRoutineRunInteractor extends AuthenticatedInteractor<StartRout
   ): Promise<Extract<RoutineRunReason, "routineDisabled" | "hourlyRunLimit"> | null> {
     if (!routine.enabled) return "routineDisabled";
 
-    const recent = await this.repo.countRecentRoutineRunsUnscoped(routine.id, new Date(now.getTime() - 3_600_000));
+    const recent = await this.repo.countRecentRoutineRunsUnscoped(routine.id, new Date(now.getTime() - HOUR_MS));
     if (recent > DEFAULT_ROUTINE_MAX_RUNS_PER_HOUR) return "hourlyRunLimit";
 
     return null;

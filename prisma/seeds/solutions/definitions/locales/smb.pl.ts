@@ -258,7 +258,7 @@ export const pl: Strings = {
     pipeline: "Pipeline",
     nextSteps: "Następne kroki",
     customers: "Klienci",
-    allContacts: "Wszystkie kontakty",
+    allContacts: "Kto jest kim",
     dueSoon: "Zbliżające się terminy",
     priceList: "Cennik",
     siteVisits: "Wizyty u klientów",
@@ -376,7 +376,7 @@ export const pl: Strings = {
       whenToUse:
         "Gdy jest piątkowe popołudnie i szanse oraz zadania z całego tygodnia trzeba przejrzeć po raz ostatni.",
       markdown: [
-        "Piętnaście minut w piątek utrzymuje pipeline w zgodzie z prawdą. Rutyna piątkowego podsumowania przygotowuje notatki; ta strona mówi, co człowiek sprawdza, zanim tydzień się zamknie.",
+        "Piętnaście minut w piątek utrzymuje pipeline w zgodzie z prawdą. Automatyzacja piątkowego podsumowania przygotowuje notatki; ta strona mówi, co człowiek sprawdza, zanim tydzień się zamknie.",
         "",
         "## Kroki",
         "1. Otwórz pipeline i przeczytaj piątkowe podsumowanie Mate w notatkach szans. Popraw to, co jest błędne.",
@@ -432,7 +432,7 @@ export const pl: Strings = {
         "## Zasady pracy",
         "- Każda otwarta szansa sprzedaży ma następny krok i jego datę.",
         "- Ceny pochodzą z listy Usługi. Zanim zaproponujesz rabat, zapytaj Maxa; zasady opisuje strona „Cennik i rabaty”.",
-        "- Pięć rutyn pomaga Mate przygotować dzień: poranny przegląd pipeline’u, kontrola zalegających szans, szkice odpowiedzi na nowe e-maile, szkice follow-upów dla szans z dzisiejszym terminem i piątkowe podsumowanie w notatkach szans. Przygotowują szkice, zadania i notatki i niczego nie wysyłają.",
+        "- Pięć automatyzacji pomaga Mate przygotować dzień: poranny przegląd pipeline’u, kontrola zalegających szans, szkice odpowiedzi na nowe e-maile, szkice follow-upów dla szans z dzisiejszym terminem i piątkowe podsumowanie w notatkach szans. Przygotowują szkice, zadania i notatki i niczego nie wysyłają.",
         "- Księgowość, rezerwacje terminów i zamawianie sprzętu zostają w swoich własnych programach.",
       ],
     },
@@ -776,7 +776,7 @@ export const pl: Strings = {
     willowSetup:
       "Opcje przygotowane przez ChatGPT na podstawie wiadomości Moniki:\nOpcja A: konfiguracja sieci plus dwa dni pracy u klienta (4700 zł), sklep i biuro za jednym razem przed otwarciem.\nOpcja B: konfiguracja sieci plus jeden dzień pracy u klienta (3950 zł), laptop do biura po otwarciu.\nTerminale płatnicze dostarcza jej operator płatności, my tylko je podłączamy.\nObie opcje wymagają kluczy do sklepu do końca marca.",
     james:
-      "Scalone przez Codex (uruchomienie skryptu na eksporcie CSV starej książki adresowej):\nDuplikat kontaktu Jakub Wieczorek (duplikat) został przeniesiony do kosza.\nE-mail i numer komórkowy były identyczne, więc nic nie zostało nadpisane.\nSzanse sprzedaży i rozmowy pozostają powiązane z tym rekordem.",
+      "Wspólnik kancelarii, podpisuje ofertę na sieć.\nChce drugi access point do sali konferencyjnej, podczas wizyty sygnał był tam słaby.\nInstalacja zajmuje jeden dzień, najlepiej w piątek, żeby nie zakłócać pracy kancelarii. Termin uzgadnia Gabriela.\nScalone przez Codex: duplikat kontaktu miał ten sam e-mail i numer komórkowy.",
     invoiceQuestion:
       "Utworzone przez Claude na podstawie e-maila Michała o ostatniej fakturze:\nNie potrafi przypisać dnia pracy u klienta z trzeciego.\nZablokowane, dopóki Laura nie potwierdzi w programie do fakturowania, czego dotyczył ten dzień.\nSzkic odpowiedzi czeka w skrzynce odbiorczej.",
   },
@@ -791,7 +791,7 @@ export const pl: Strings = {
     codex:
       "Uruchamia skrypty na eksportach z naszych starych systemów, na przykład żeby scalić zduplikowane kontakty, i zapisuje w notatkach, co zmienił.",
     followUp:
-      "Rutyna „Codzienne szkice dla szans z terminem na dziś” działa w dni robocze o 8:00 i należy do Maxa. Dla każdej otwartej szansy sprzedaży, której data następnego kroku to dziś lub wcześniej, zapisuje szkic odpowiedzi na ostatniego e-maila klienta albo, gdy rozmowa toczy się przez WhatsApp, Instagram lub Telegram, zadanie follow-up. Szkice czekają w skrzynce odbiorczej, aż przeczyta je człowiek; rutyna niczego nie wysyła.",
+      "Automatyzacja „Codzienne szkice dla szans z terminem na dziś” działa w dni robocze o 8:00 i należy do Maxa. Dla każdej otwartej szansy sprzedaży, której data następnego kroku to dziś lub wcześniej, zapisuje szkic odpowiedzi na ostatniego e-maila klienta albo, gdy rozmowa toczy się przez WhatsApp, Instagram lub Telegram, zadanie follow-up. Szkice czekają w skrzynce odbiorczej, aż przeczyta je człowiek; automatyzacja niczego nie wysyła.",
   },
   mateChatWalkthrough: {
     title: "Wizyta w Hotelu Przystań",

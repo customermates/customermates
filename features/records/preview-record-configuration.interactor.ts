@@ -8,7 +8,7 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { PublicConfigurationChangeSchema } from "./configuration.schema";
-import { type RecordConfigurationService } from "./configuration.service";
+import { type RecordConfigurationService } from "./record-configuration.service";
 import { unwoundFailure } from "@/core/validation/unwound-failure";
 
 @AllowInDemoMode

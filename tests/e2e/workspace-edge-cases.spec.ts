@@ -158,7 +158,7 @@ test("an invitation to a workspace that deactivated the login explains it and of
     page.getByRole("heading", { level: 1, name: englishMessages.WorkspaceInvitation.inactive.title, exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByText("An administrator deactivated your access to Bergmann Steuern. Ask them to reactivate it.", {
+    page.getByText("An admin deactivated your access to Bergmann Steuern. Ask them to reactivate it.", {
       exact: true,
     }),
   ).toBeVisible();

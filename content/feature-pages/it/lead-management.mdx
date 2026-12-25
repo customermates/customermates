@@ -103,7 +103,7 @@ Per seguire i lead in altri sistemi man mano che cambiano, i webhook scattano su
 
 In Customermates Cloud, Mate, l’assistente ospitato, usa crediti IA ospitati e lavora sui lead in linguaggio naturale: «Mostrami ogni lead con Origine LinkedIn e Pipeline di vendita Contatto aggiornato l’ultima volta più di due settimane fa, e prepara un breve follow up nella conversazione di ciascun lead. Non inviare nulla.»
 
-Una [routine](/docs/app-routines) esegue da sola un’istruzione salvata. Imposta l’attivatore su **Quando qualcosa cambia** con l’evento **Record creato** per i Contatti, e dalle un’istruzione come questa:
+Una [routine](/docs/app-routines) esegue da sola un’istruzione salvata. Imposta il trigger su **Quando qualcosa cambia** con l’evento **Record creato** per i Contatti, e dalle un’istruzione come questa:
 
 ```text
 È stato appena creato un nuovo lead. Leggi il contatto e l'eventuale conversazione collegata. Se Origine è vuota e la conversazione mostra da dove arrivano, imposta Origine. Imposta Idoneità su Incerta se è vuota. Prepara una risposta nella conversazione ma non inviarla. Non modificare Assegnato a.

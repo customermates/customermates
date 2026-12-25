@@ -3,16 +3,16 @@ import type { Metadata } from "next";
 import type { ComponentProps, ReactNode } from "react";
 
 import { notFound } from "next/navigation";
-import { Calendar, ChevronLeft } from "lucide-react";
+import { Calendar } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { articleOfferTopic } from "../article-offer-topic";
 
-import { IntlLink } from "@/i18n/navigation";
 import { blogPostsSource, blogSource } from "@/core/fumadocs/source";
 import { blogPostsBodySource } from "@/core/fumadocs/body-sources/blog-posts";
 import { Footer } from "@/app/components/footer/footer";
 import { ArticleOffer } from "@/components/marketing/article-offer";
+import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { HeadingText } from "@/components/marketing/heading-text";
 import { LandingArticle } from "@/components/marketing/landing-article";
 import { MarketingContainer } from "@/components/marketing/marketing-container";
@@ -22,12 +22,12 @@ import { ProductFilm } from "@/components/marketing/product-film";
 import { Icon } from "@/components/shared/icon";
 import { Badge } from "@/components/ui/badge";
 import { JsonLd } from "@/components/seo/json-ld";
-import { markdownBaseComponents } from "@/core/fumadocs/markdown-base-components";
+import { markdownBaseComponents } from "@/components/docs/markdown-base-components";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { getMDXComponents } from "@/core/fumadocs/mdx-components";
 import { ringOrder, selectRelatedSlugs } from "@/core/seo/related-selection";
-import { AppImage } from "@/components/shared/app-image";
-import { articleSchema, breadcrumbListSchema } from "@/core/seo/schemas";
+import { ThemedImage } from "@/components/shared/themed-image";
+import { articleSchema } from "@/core/seo/schemas";
 import { formattingTagFor } from "@/i18n/locale-registry";
 import { enableStaticLocale } from "@/i18n/static-locale";
 import { localizedSlugParams } from "@/core/fumadocs/static-params";
@@ -65,7 +65,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
 
   const MDX = page.data.body;
   const { hero, blogPost } = page.data;
-  const { backToBlog, date, by, tags } = blogPost;
+  const { date, by, tags } = blogPost;
   const updated = resolvePostUpdate(page.data);
   const offer = blog.data.offers[articleOfferTopic(slug)];
   const firstSection = page.data.toc.find((item) => item.depth === 2)?.url;
@@ -118,32 +118,22 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
         })}
       />
 
-      <JsonLd
-        schema={breadcrumbListSchema([
-          { name: t("StructuredData.breadcrumb.home"), path: `/${locale}` },
-          {
-            name: t("StructuredData.breadcrumb.blog"),
-            path: `/${locale}/blog`,
-          },
-          { name: hero.title, path: `/${locale}/blog/${slug}` },
-        ])}
-      />
-
       <section className="relative isolate w-full overflow-hidden bg-background">
         <div aria-hidden className="mk-hero-light" data-align="start" />
 
         <MarketingContainer className="relative z-10">
           <header className="pt-14 pb-6 sm:pt-18 sm:pb-8 lg:grid lg:grid-cols-[minmax(0,96ch)_15rem] lg:justify-center lg:gap-6 lg:pt-24 lg:text-sm">
             <div className="min-w-0">
-              <IntlLink className="text-meta inline-flex items-center hover:text-foreground" href="/blog">
-                <Icon className="mr-2" icon={ChevronLeft} size="sm" />
-
-                {backToBlog}
-              </IntlLink>
+              <Breadcrumbs
+                items={[
+                  { name: t("StructuredData.breadcrumb.blog"), path: "/blog" },
+                  { name: hero.title, path: `/blog/${slug}` },
+                ]}
+              />
 
               <div className="mt-8 max-w-5xl">
                 <div>
-                  <h1 className="mk-display m-0 max-w-[48rem]">
+                  <h1 className="mk-display m-0 max-w-3xl">
                     <HeadingText text={hero.title} />
                   </h1>
 
@@ -176,7 +166,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                     </span>
 
                     <span className="flex items-center gap-2">
-                      <AppImage
+                      <ThemedImage
                         alt={t("ContactPage.form.founderName")}
                         className="size-4.5 min-h-4.5 min-w-4.5 shrink-0 rounded-full"
                         height={800}
@@ -192,7 +182,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                   {tags.length > 0 ? (
                     <div className="mt-5 flex flex-wrap gap-2">
                       {tags.map((tag: string) => (
-                        <Badge key={tag} className="h-[22px] rounded-md px-1.5 py-0.5 text-[11px]" variant="secondary">
+                        <Badge key={tag} className="h-5.5 rounded-md px-1.5 py-0.5 text-micro" variant="secondary">
                           {tag}
                         </Badge>
                       ))}

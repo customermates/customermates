@@ -31,7 +31,7 @@ vi.mock("next-intl", () => ({
 vi.mock("@/core/stores/root-store.provider", () => ({
   useRootStore: () => ({ workspacesStore: { current: harness.current, withdrawCurrentRequest: vi.fn() } }),
 }));
-vi.mock("@/components/shared/app-image", () => ({ AppImage: () => null }));
+vi.mock("@/components/shared/themed-image", () => ({ ThemedImage: () => null }));
 vi.mock("@/components/modal/confirm-dialog", () => ({
   ConfirmDialog: (props: Record<string, unknown>) => {
     harness.dialogs.push(props);

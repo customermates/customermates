@@ -5,9 +5,11 @@ import type { AgentE2eCase, TurnObservation } from "./cases";
 import type { Fixture } from "./fixture";
 import type { SseFrame, SseTiming } from "./sse";
 
+import { MINUTE_MS } from "@/core/utils/date";
+
 import { readSseFrames } from "./sse";
 
-const TURN_TIMEOUT_MS = 5 * 60 * 1000;
+const TURN_TIMEOUT_MS = 5 * MINUTE_MS;
 
 export type ApprovalResponder = (
   conversationId: string,

@@ -1,5 +1,6 @@
 "use client";
 
+import type { SyntheticEvent } from "react";
 import type { AccountState, MarketingAccountProfile } from "@/features/auth/account-state";
 import type { AppMode } from "@/core/config/environment";
 
@@ -9,7 +10,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { usePathname } from "@/i18n/navigation";
 import { AppLink } from "@/components/shared/app-link";
-import { AppImage } from "@/components/shared/app-image";
+import { ThemedImage } from "@/components/shared/themed-image";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/shared/icon";
@@ -23,6 +24,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { Skeleton } from "@/components/ui/skeleton";
 import { ThemeSwitcher } from "@/components/shared/theme-switcher";
 import { cn } from "@/core/utils/cn";
 import { HeaderTrialLink } from "./header-trial-link";
@@ -78,6 +80,10 @@ export function PublicNavbar({
     return pathname === href;
   }
 
+  function keepOpenedTitleInView({ currentTarget: group }: SyntheticEvent<HTMLDetailsElement>) {
+    if (group.open) group.querySelector("summary")?.scrollIntoView({ block: "nearest" });
+  }
+
   const publicNavGroups = resolvePublicNavGroups(t, locale);
   const templatesLabel = templatesInNav ? t("NavigationBar.public.templates") : undefined;
 
@@ -86,9 +92,9 @@ export function PublicNavbar({
   function renderHomeButton() {
     return (
       <AppLink aria-label={`${logoAlt} ${homeLabel}`} href="/" onNavigate={closeMenu}>
-        <AppImage
+        <ThemedImage
           alt=""
-          className="h-[18px] w-auto object-contain select-none"
+          className="h-4.5 w-auto object-contain select-none"
           height={23}
           loading="eager"
           src="customermates.svg"
@@ -258,7 +264,7 @@ export function PublicNavbar({
 
   return (
     <div className="border-b border-border">
-      <MarketingContainer className="grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-6 xl:h-14 xl:max-w-[75rem] xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-6">
+      <MarketingContainer className="grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-6 xl:h-14 xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-6">
         <div className="hidden justify-self-start xl:flex">{renderHomeButton()}</div>
 
         <PublicNavbarMenu
@@ -277,10 +283,7 @@ export function PublicNavbar({
             renderAccountMenu()
           ) : (
             <>
-              <span
-                aria-hidden
-                className="hidden size-8 animate-pulse rounded-lg bg-muted [[data-session-hint]_&]:block"
-              />
+              <Skeleton aria-hidden className="hidden size-8 rounded-lg [[data-session-hint]_&]:block" />
 
               {hasDesktopActions ? (
                 <div className="flex items-center gap-1 [[data-session-hint]_&]:hidden" data-public-nav-actions="">
@@ -295,7 +298,7 @@ export function PublicNavbar({
           )}
         </div>
 
-        <div className="col-span-3 flex w-full items-center justify-between xl:hidden">
+        <div className="col-span-3 flex w-full items-center justify-between gap-3 xl:hidden">
           {renderHomeButton()}
 
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
@@ -335,11 +338,11 @@ export function PublicNavbar({
               <nav
                 data-public-nav-mobile
                 aria-label={t("NavigationBar.public.primaryNavigation")}
-                className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+                className="min-h-0 flex-1 overflow-y-auto overscroll-contain pt-1"
               >
                 <MarketingContainer className="divide-y divide-border">
                   {publicNavGroups.map((group) => (
-                    <details key={group.id} className="group" name="public-nav-mobile">
+                    <details key={group.id} className="group" name="public-nav-mobile" onToggle={keepOpenedTitleInView}>
                       <summary
                         className={cn(
                           mobileOverviewRowClassName,

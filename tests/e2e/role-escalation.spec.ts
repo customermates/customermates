@@ -28,7 +28,7 @@ const refused = {
   },
 };
 
-test("a member with Users & Roles cannot raise another member or a role above their own permissions", async ({
+test("a member with Members & Roles cannot raise another member or a role above their own permissions", async ({
   browser,
   page,
   database,

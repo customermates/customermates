@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { jsonObjectOrEmpty } from "@/core/utils/json-object";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
 import { allowsPrivateWebhookDestinations } from "./webhook-destination";
@@ -72,9 +73,7 @@ export const WebhookHeadersSchema = z.record(z.string(), z.string()).superRefine
 });
 
 export function parseStoredWebhookHeaders(value: unknown): Record<string, string> {
-  if (value === null || typeof value !== "object" || Array.isArray(value)) return {};
-
-  const entries = Object.entries(value as Record<string, unknown>).filter(([name, headerValue]) =>
+  const entries = Object.entries(jsonObjectOrEmpty(value)).filter(([name, headerValue]) =>
     isUsableHeader(name, headerValue),
   );
 

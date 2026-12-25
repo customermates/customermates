@@ -377,7 +377,7 @@ export const nl: Strings = {
         "Mate bereidt concepten voor zodat antwoorden snel de deur uit gaan, en Max beslist wat er wordt verstuurd. Deze pagina zegt wat je in een concept controleert en wat altijd een besluit van Max is.",
         "",
         "## Stappen",
-        "1. Open het concept in zijn gesprek en lees het naast de hele thread. De routine kiest opdrachten waarvan de volgende stap vandaag is en gesprekken waarin de klant het laatst schreef, zoals [Zo werken onze agents met deze CRM](wiki:agents) uitlegt.",
+        "1. Open het concept in zijn gesprek en lees het naast de hele thread. De automatisering kiest opdrachten waarvan de volgende stap vandaag is en gesprekken waarin de klant het laatst schreef, zoals [Zo werken onze agents met deze CRM](wiki:agents) uitlegt.",
         "2. Controleer namen, data en cijfers aan de hand van de opdracht: het honorarium moet bij de optie in de opdracht passen en de dagen bij de [Dagtarieven en honorariumopties](wiki:rates).",
         "3. Pas de formulering aan onze [toon](wiki:voice) aan en schrap alles wat we niet hebben toegezegd.",
         "4. Verstuur het zelf. Een niet verstuurd concept is geen antwoord; heb je meer tijd nodig, zet dan de datum van de volgende stap op morgen.",
@@ -738,7 +738,7 @@ export const nl: Strings = {
     codex:
       "Het ruimt exports en imports op vanuit de terminal, bijvoorbeeld een margespreadsheet die een klant stuurde, en schrijft het resultaat als notitie.",
     followUp:
-      "De routine “Dagelijkse opvolgconcepten voor opdrachten van vandaag” draait elke werkdagochtend. Ze zoekt opdrachten waarvan de datum van de volgende stap vandaag of eerder is en e-mailgesprekken waarin de klant als laatste schreef, en bewaart maximaal drie conceptantwoorden in die gesprekken. De concepten wachten in de Inbox tot Max ze heeft gelezen, aangepast en verstuurd; de routine verstuurt nooit iets en slaat een gesprek over dat al met een concept eindigt.",
+      "De automatisering “Dagelijkse opvolgconcepten voor opdrachten van vandaag” draait elke werkdagochtend. Ze zoekt opdrachten waarvan de datum van de volgende stap vandaag of eerder is en e-mailgesprekken waarin de klant als laatste schreef, en bewaart maximaal drie conceptantwoorden in die gesprekken. De concepten wachten in de Inbox tot Max ze heeft gelezen, aangepast en verstuurd; de automatisering verstuurt nooit iets en slaat een gesprek over dat al met een concept eindigt.",
   },
   mateReferences: {
     title: "Fusiereferenties voor Marwijk",

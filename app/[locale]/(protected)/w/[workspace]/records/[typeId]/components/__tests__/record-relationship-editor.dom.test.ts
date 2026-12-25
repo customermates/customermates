@@ -9,7 +9,9 @@ import type { RecordChoice, RecordChoicesResult } from "@/features/records/get-r
 vi.mock("@/components/shared/use-navigate-to-href", () => ({ useNavigateToHref: () => vi.fn() }));
 
 const actions = vi.hoisted(() => ({ choices: vi.fn() }));
-vi.mock("../../../actions", () => ({ getRecordChoicesAction: (...args: unknown[]) => actions.choices(...args) }));
+vi.mock("@/core/stores/root-store.provider", () => ({
+  useRootStore: () => ({ recordActions: { getRecordChoicesAction: actions.choices } }),
+}));
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string, values?: { count?: number }) =>
     key === "RecordModel.moreRecords" ? `+${values?.count} more` : key,

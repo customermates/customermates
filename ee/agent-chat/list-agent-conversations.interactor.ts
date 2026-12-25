@@ -12,7 +12,7 @@ import {
   type ListAgentConversationsData,
   ListAgentConversationsSchema,
 } from "./agent-history";
-import type { PrismaAgentChatRepo } from "./prisma-agent-chat.repository";
+import type { AgentConversationRepo } from "./agent-conversation.repo";
 
 @AllowInDemoMode
 @TenantInteractor()
@@ -21,7 +21,7 @@ export class ListAgentConversationsInteractor extends AuthenticatedInteractor<
   AgentConversationHistoryResult
 > {
   constructor(
-    private repo: PrismaAgentChatRepo,
+    private repo: Pick<AgentConversationRepo, "listConversationPage">,
     private entitlements: EntitlementService,
   ) {
     super();

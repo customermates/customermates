@@ -336,18 +336,22 @@ export function planOperatorAuditFilters(filters: Filter[] | undefined): Operato
   return { sources, workspaceIds, createdAt };
 }
 
+type WorkspaceOwner = { id: string; email: string; firstName: string; displayLanguage: string };
+
 export async function resolveWorkspaceOwners(
   prisma: AppPrismaClient,
   companyIds: string[],
-): Promise<Map<string, { id: string; email: string }>> {
-  const owners = new Map<string, { id: string; email: string }>();
+): Promise<Map<string, WorkspaceOwner>> {
+  const owners = new Map<string, WorkspaceOwner>();
   if (companyIds.length === 0) return owners;
 
-  const rows = await prisma.$queryRaw<Array<{ companyId: string; id: string; email: string }>>`
+  const rows = await prisma.$queryRaw<Array<WorkspaceOwner & { companyId: string }>>`
     SELECT DISTINCT ON (u."companyId")
       u."companyId" AS "companyId",
       u."id" AS "id",
-      u."email" AS "email"
+      u."email" AS "email",
+      u."firstName" AS "firstName",
+      u."displayLanguage"::text AS "displayLanguage"
     FROM "User" AS u
     LEFT JOIN "UserRole" AS r ON r."id" = u."roleId" AND r."companyId" = u."companyId"
     WHERE u."companyId" = ANY(${companyIds}::text[])
@@ -359,7 +363,7 @@ export async function resolveWorkspaceOwners(
       u."id" ASC
   `;
 
-  for (const row of rows) owners.set(row.companyId, { id: row.id, email: row.email });
+  for (const { companyId, ...owner } of rows) owners.set(companyId, owner);
 
   return owners;
 }

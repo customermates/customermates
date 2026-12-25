@@ -6,9 +6,10 @@ import { ChevronDown, Plus, Search } from "lucide-react";
 
 import { ActiveShortcutKeys } from "@/app/components/keyboard-shortcuts/active-shortcut-keys";
 import { WorkspaceAvatar } from "@/app/components/workspaces/workspace-avatar";
-import { AppImage } from "@/components/shared/app-image";
+import { ThemedImage } from "@/components/shared/themed-image";
 import { MateOrb } from "@/components/mate/mate-orb";
 import { NavBadge } from "@/app/components/navigation/nav-main";
+import { ShortcutTooltip } from "@/components/keyboard/shortcut-keys";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
 
@@ -59,9 +60,9 @@ export function NavHeader({
       {workspace ? (
         <WorkspaceAvatar companyId={workspace.companyId} logoUrl={workspace.logoUrl} name={workspace.name} size="sm" />
       ) : (
-        <AppImage
+        <ThemedImage
           alt={logoAlt}
-          className="size-4 shrink-0 rounded-[4px]"
+          className="size-4 shrink-0 rounded-sm"
           height={16}
           loading="eager"
           src="customermates-square.svg"
@@ -191,15 +192,5 @@ export function NavHeader({
         </SidebarMenu>
       )}
     </SidebarHeader>
-  );
-}
-
-function ShortcutTooltip({ label, shortcut }: { label: string; shortcut: ReactNode }) {
-  return (
-    <span className="flex items-center gap-2">
-      {label}
-
-      {shortcut}
-    </span>
   );
 }

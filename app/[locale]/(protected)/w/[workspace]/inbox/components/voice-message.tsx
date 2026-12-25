@@ -98,7 +98,7 @@ export function VoiceMessage({ src, durationSeconds }: Props) {
           <span
             key={index}
             className={cn(
-              "w-[3px] shrink-0 rounded-full transition-colors",
+              "w-0.75 shrink-0 rounded-full transition-colors",
               index / BAR_COUNT <= progress ? "bg-primary" : "bg-border-strong",
             )}
             style={{ height: `${Math.round(height * 100)}%` }}
@@ -106,7 +106,7 @@ export function VoiceMessage({ src, durationSeconds }: Props) {
         ))}
       </button>
 
-      <span className="text-muted-foreground shrink-0 text-[11px] tabular-nums">
+      <span className="text-muted-foreground shrink-0 text-micro tabular-nums">
         {formatClock(playing || current > 0 ? current : effectiveDuration)}
       </span>
 

@@ -344,7 +344,7 @@ test("keeps an entry in its place while the records are still being searched", a
   );
   expect(await places.evaluate((seen) => [...seen])).toHaveLength(1);
 
-  const waiting = dialog.getByRole("status", { name: "Searching..." });
+  const waiting = dialog.getByRole("status", { name: "Searching…" });
   await expect(waiting).toBeVisible();
   answerSearch();
   await expect(waiting).toHaveCount(0);

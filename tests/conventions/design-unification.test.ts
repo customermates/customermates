@@ -2,32 +2,24 @@ import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
 import {
+  PAGE_SOURCES,
   PRODUCT_SOURCES,
+  type Allowlist,
   type Finding,
   type SourceFile,
   attributesOf,
+  enforce,
+  expectNoFindings,
   finding,
-  formatFindings,
-  outsideAllowlist,
   patternFindings,
+  placesOf,
   sourceFromText,
-  staleAllowlistEntries,
   tagNameOf,
   visit,
 } from "./design-system-scan";
 import { unreviewedExceptionAdditions } from "./exception-membership";
+import { openPlacesOfPublicPages } from "./open-places";
 import { REPO_SCAN_TIMEOUT_MS } from "./walk";
-
-type Allowlist = Readonly<Record<string, string>>;
-
-function enforce(findings: Finding[], allowlist: Allowlist) {
-  expect(outsideAllowlist(findings, allowlist)).toEqual([]);
-  expect(staleAllowlistEntries(findings, allowlist)).toEqual([]);
-}
-
-function expectNoFindings(findings: Finding[]) {
-  expect(formatFindings(findings)).toEqual([]);
-}
 
 const LIST_ICON_FACTORY = "recordTypeIcon";
 const LIST_ICON_COMPONENTS = new Set(["RecordTypeGlyph", "RecordChipIcon"]);
@@ -114,7 +106,7 @@ function animatedBlurFindings(sources: SourceFile[]) {
 
 describe("rule 12: overlays never animate a blur", () => {
   it("never combines a blur or backdrop blur with an animation or transition on one element", () => {
-    expectNoFindings(animatedBlurFindings(PRODUCT_SOURCES));
+    expect(openPlacesOfPublicPages("animated-blurs", placesOf(animatedBlurFindings(PAGE_SOURCES)))).toEqual([]);
   });
 
   it("recognizes an animated blur and ignores a static one", () => {
@@ -195,7 +187,7 @@ function rowMenuItemLabels(source: SourceFile) {
   return labels;
 }
 
-const TABLE_TAG = "DataViewContent";
+const TABLE_TAGS = new Set(["DataViewContent", "OperatorListPage"]);
 
 const DELETE_CAPABILITY = /\bdelete[A-Z]\w*|\buseDeleteConfirmation\b|["'`]Common\.actions\.delete["'`]/;
 
@@ -217,7 +209,8 @@ function tablesWithoutRowMenuFindings(sources: SourceFile[], surfaces: SourceFil
   for (const source of sources) {
     if (source.file.startsWith(ROW_MENU_PLUMBING) || !surfaceOffersDeletion(source, surfaces)) continue;
     visit(source.ast, (node) => {
-      if (tagNameOf(node) !== TABLE_TAG || !(ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node))) return;
+      if ((!ts.isJsxElement(node) && !ts.isJsxSelfClosingElement(node)) || !TABLE_TAGS.has(tagNameOf(node) ?? ""))
+        return;
       const hasRowMenu = attributesOf(node).properties.some(
         (property) => ts.isJsxAttribute(property) && property.name.getText(source.ast) === "rowActions",
       );

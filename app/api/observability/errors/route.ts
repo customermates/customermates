@@ -6,6 +6,7 @@ import { errorReportingEnabled } from "@/core/errors/reporting-provider";
 import { requestAddress } from "@/core/network/request-address";
 import { safeErrorPath, safeIdentifier, scrubErrorText } from "@/core/observability/error-text";
 import { publishServerError } from "@/core/observability/publish-error";
+import { MINUTE_MS } from "@/core/utils/date";
 import { requestErrorContext } from "@/features/auth/request-context";
 
 export const runtime = "nodejs";
@@ -80,7 +81,7 @@ export async function POST(request: Request): Promise<Response> {
   const now = Date.now();
   for (const [key, admission] of admissions) if (admission.until <= now) admissions.delete(key);
   const admission = admissions.get(visitor) ?? {
-    until: now + 60_000,
+    until: now + MINUTE_MS,
     count: 0,
   };
   if (admission.count >= limit || (!admissions.has(visitor) && admissions.size >= 1000))

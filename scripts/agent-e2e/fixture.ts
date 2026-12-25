@@ -2,10 +2,12 @@ import { createHmac, randomBytes, randomUUID } from "node:crypto";
 
 import type { PrismaClient } from "@/generated/prisma";
 
+import { DAY_MS, HOUR_MS } from "@/core/utils/date";
+
 import { e2eRecordFixtures } from "./record-fixtures";
 
 const COOKIE_NAME = "app.session_token";
-const SESSION_LIFETIME_MS = 6 * 60 * 60 * 1000;
+const SESSION_LIFETIME_MS = 6 * HOUR_MS;
 const FIXTURE_TAG = "agent-e2e";
 const CREDIT_ANCHOR = new Date("2020-01-01T00:00:00.000Z");
 
@@ -201,7 +203,7 @@ export async function seedAgentE2eFixture(
         triggerKind: "schedule",
         cronExpression: "0 6 1 1 *",
         timezone: "Europe/Berlin",
-        nextRunAt: new Date(now.getTime() + 300 * 24 * 60 * 60 * 1000),
+        nextRunAt: new Date(now.getTime() + 300 * DAY_MS),
       },
     });
   });

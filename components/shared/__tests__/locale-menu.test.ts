@@ -10,7 +10,7 @@ vi.mock("@/i18n/navigation", () => ({ usePathname: () => route.pathname }));
 
 import { LocaleMenu } from "../locale-menu";
 
-import { CONTENT_LOCALES } from "@/i18n/locale-registry";
+import { CONTENT_LOCALES, marketingLocalesForPath } from "@/i18n/locale-registry";
 
 function markup(appMode: "cloud" | "self-hosted") {
   return renderToStaticMarkup(createElement(LocaleMenu, { appMode }));
@@ -40,5 +40,21 @@ describe("LocaleMenu", () => {
       expect(html, pathname).not.toContain('hrefLang="ja"');
     }
     route.pathname = "/pricing";
+  });
+
+  it("offers only the languages a page exists in, and shows no menu on a page in one language", () => {
+    route.pathname = "/blog/crm-with-linkedin-and-email";
+    const offered = [...markup("cloud").matchAll(/hrefLang="([a-z]+)"/g)].map(([, locale]) => locale);
+    expect(offered).toEqual([...marketingLocalesForPath(route.pathname)]);
+    expect(offered.length).toBeLessThan(CONTENT_LOCALES.length);
+
+    route.pathname = "/lp/crm-system";
+    expect(markup("cloud")).toBe("");
+    route.pathname = "/pricing";
+  });
+
+  it("marks each name with the language it is written in, so that a screen reader reads it out correctly", () => {
+    const html = markup("cloud");
+    for (const locale of CONTENT_LOCALES) expect(html).toContain(`hrefLang="${locale}" lang="${locale}"`);
   });
 });

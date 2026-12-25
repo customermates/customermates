@@ -7,8 +7,8 @@ import type { WorkspaceSetupRecord } from "@/ee/workspace-setup/workspace-setup.
 
 import { describe, expect, it, vi } from "vitest";
 
-import { compileTemplate } from "@/core/templates/compile-template";
-import { getTemplate, getTemplateText } from "@/core/templates/__tests__/template-fixtures";
+import { compileTemplate } from "@/features/templates/compile-template";
+import { getTemplate, getTemplateText } from "@/features/templates/__tests__/template-fixtures";
 import { agentActivityCopy, describeAgentTool } from "@/ee/agent-chat/agent-activity";
 import { isApprovalFreeActionCall } from "@/ee/agent-chat/gated-tools";
 import {
@@ -146,7 +146,7 @@ describe("AgentTemplateRules", () => {
         describeAgentTool(internalToolIdentity("manage_rules"), { action: "create", ...(rule.input as object) }),
         english,
       );
-      expect(card.approval, rule.name).toContain("Ready to create the automation rule");
+      expect(card.approval, rule.name).toContain("Ready to create the automation");
       expect(card.approval, rule.name).toContain(rule.name.slice(0, 40));
       expect(card.detail, rule.name).toMatch(/^When .+, then .+ · Goes live at once$/);
     }

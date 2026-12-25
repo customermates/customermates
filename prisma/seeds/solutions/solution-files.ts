@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,6 +6,7 @@ import { presetId } from "@/features/records/crm-preset";
 import { recordFileChunks } from "@/features/record-file-index/record-file-chunks";
 import { extractRecordFileText } from "@/features/record-file-index/record-file-text";
 import { recordFileTextFormat } from "@/features/record-file-index/record-file-text-format";
+import { sha256Hex } from "@/core/utils/hmac";
 import type { PrismaClient } from "@/generated/prisma";
 
 import { csvDocument, docxDocument, pdfDocument, xlsxDocument } from "../document-builders";
@@ -140,7 +140,7 @@ export async function seedSolutionFiles(
         name: spec.name,
         mimeType,
         size: BigInt(bytes.byteLength),
-        sha256: createHash("sha256").update(bytes).digest("hex"),
+        sha256: sha256Hex(bytes),
         status: "ready" as const,
         uploadedById: solutionMemberId(workspace, spec.by),
         extractionStatus: text ? ("done" as const) : ("unsupported" as const),

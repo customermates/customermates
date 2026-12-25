@@ -158,7 +158,7 @@ test("a visitor books a time, moves it and cancels it through the private link",
   );
   expect(notices.rows.map((row) => row.title)).toEqual([
     "Vera Visitor booked a meeting",
-    "Vera Visitor moved a meeting",
+    "Vera Visitor rescheduled a meeting",
     "Vera Visitor cancelled a meeting",
   ]);
 

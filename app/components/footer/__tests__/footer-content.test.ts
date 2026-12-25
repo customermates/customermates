@@ -43,6 +43,14 @@ describe("FooterContent", () => {
     expect(rail.match(/<img\b/g)?.length).toBeGreaterThan(targets.length * 2);
   });
 
+  it("stops the moving row for the keyboard and shows the badge whole, but moves nothing away under a click", () => {
+    const styles = /<style>([^]*?)<\/style>/.exec(footerMarkup("cloud"))?.[1] ?? "";
+
+    expect(styles).toMatch(/\.footer-badges-track:has\(:focus-visible\) \{\s*animation: none !important;/);
+    expect(styles).toMatch(/\.footer-badges-mask:has\(:focus-visible\) \{\s*-webkit-mask-image: none;/);
+    expect(styles).not.toContain(":focus-within");
+  });
+
   it("passes no ranking credit to a directory that lists us without a link back", () => {
     const markup = footerMarkup("cloud");
     const relOf = (host: string) =>

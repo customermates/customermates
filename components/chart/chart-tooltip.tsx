@@ -65,7 +65,7 @@ const TooltipContent = observer((props: TooltipContentProps) => {
   const total = payload.reduce((sum, entry) => sum + (typeof entry.value === "number" ? entry.value : 0), 0);
 
   return (
-    <div className={cn(BASE_CLASS, "min-w-[180px]")}>
+    <div className={cn(BASE_CLASS, "min-w-45")}>
       {label && <div className="mb-2 text-sm font-semibold">{String(label)}</div>}
 
       <div className="flex flex-col gap-1.5">

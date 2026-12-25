@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
@@ -8,14 +6,8 @@ import { HubPagination } from "@/components/marketing/hub-pagination";
 import { HubGrid, type HubGridGroup, type HubGridItem } from "@/components/marketing/hub-grid";
 import { CTASection } from "@/components/marketing/cta-section";
 import { JsonLd } from "@/components/seo/json-ld";
-import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { featurePagesSource, forPagesSource, forSource } from "@/core/fumadocs/source";
-import {
-  hubPageCountForSource,
-  hubPageHref,
-  paginateLocalizedHubPages,
-  resolveHubPageSegment,
-} from "@/core/seo/hub-pagination";
+import { hubPageCountForSource, paginateLocalizedHubPages, resolveHubPageSegment } from "@/core/seo/hub-pagination";
 import { breadcrumbListSchema } from "@/core/seo/schemas";
 import { SOLUTION_CATALOG, type SolutionGroup } from "@/core/solutions/solution-catalog";
 import {
@@ -74,19 +66,6 @@ export function forHubPageFromSegment(raw: string): number {
   return resolution.page;
 }
 
-export async function generateForHubMetadata(locale: string, pageNumber: number): Promise<Metadata> {
-  const t = await getTranslations({ locale });
-
-  return generateMetadataFromMeta({
-    canonicalPath: hubPageHref("/for", pageNumber),
-    locale,
-    route: "/for",
-    descriptionSuffix: pageNumber > 1 ? t("Common.pageNumber", { page: pageNumber }) : undefined,
-    titleSuffix: pageNumber > 1 ? t("Common.pageNumber", { page: pageNumber }) : undefined,
-    noindex: pageNumber > 1,
-  });
-}
-
 export async function renderForHub(rawLocale: string, pageNumber: number) {
   const locale = marketingLocaleOrDefault(rawLocale);
   const page = forSource.getPage(["for"], locale);
@@ -131,15 +110,14 @@ export async function renderForHub(rawLocale: string, pageNumber: number) {
             ? forHubSolutionGroups(locale, { team: t("ForHub.byTeam"), workflow: t("ForHub.byWorkflow") })
             : []
         }
-        hero={{
-          ...page.data.hero,
-          title:
-            pageNumber > 1
-              ? `${page.data.hero.title} - ${t("Common.pageNumber", { page: pageNumber })}`
-              : page.data.hero.title,
-        }}
+        hero={page.data.hero}
         items={items}
         resultsTitle={paginated.page === 1 ? t("ForHub.allGuides") : undefined}
+        shortTitle={
+          pageNumber > 1
+            ? t("Common.pageTitle", { page: pageNumber, title: t("StructuredData.breadcrumb.industries") })
+            : undefined
+        }
       />
 
       <HubPagination

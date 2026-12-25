@@ -1,6 +1,6 @@
 ---
 title: "Agenten: Anbieter-Schlüssel, Laufzeiten und Agentenläufe"
-description: "Agent-Schritte laufen auf Mate, mit Ihrem eigenen KI-Schlüssel oder auf Ihrem eigenen Runner: Schlüssel hinzufügen, Modelle, Limits und Verlauf der Läufe."
+description: "Agent-Schritte laufen auf Mate, mit Ihrem eigenen Schlüssel oder auf Ihrem eigenen Runner: Schlüssel hinzufügen, Modelle, Limits und Verlauf der Läufe."
 ---
 
 Ein Agent ist eine KI, die den Agent-Schritt einer [Automatisierung](/docs/app-automations) ausführt: Sie liest den Datensatz, der die Automatisierung gestartet hat, nutzt dieselben CRM-Werkzeuge wie Mate und berichtet, was sie getan hat. Wo ein Agent läuft, ist die **Laufzeit** des Schritts: **Mate** (der gehostete Agent von Customermates, bezahlt mit den KI-Credits Ihres Tarifs, nur in der Cloud), **Dein eigener Schlüssel** (ein Agent in der Customermates-Cloud oder auf Ihrer selbst gehosteten Instanz, der einen API-Schlüssel Ihres KI-Anbieters nutzt und vom Anbieter abgerechnet wird) oder **Dein eigener Runner** (Claude Code oder Codex auf Ihrem eigenen Rechner, mit Ihrem eigenen Login).
@@ -35,7 +35,7 @@ Ein Lauf hat zwei Grenzen: höchstens 25 Werkzeugaufrufe und 10 Minuten, auf Ihr
 
 ## Wo sehe ich, was ein Agent getan hat? [#where-do-i-see-what-an-agent-did]
 
-**Letzte Agentenläufe** auf der Seite **Agenten** listet die Läufe, neueste zuerst, mit dem Status (**In Warteschlange**, **Startet**, **Läuft**, **Erledigt**, **Fehlgeschlagen**, **Zeitüberschreitung** oder **Abgebrochen**), der Laufzeit, dem Modell, den Tokens und bei Mate den verbrauchten Credits. Öffnen Sie einen Lauf, um sein Protokoll zu lesen: die Anweisung, jedes aufgerufene Werkzeug mit einer kurzen Zusammenfassung der Argumente, eine kurze Zusammenfassung jedes Ergebnisses und den Abschlussbericht. Läufe werden 90 Tage aufbewahrt. Wer alle Automatisierungen sieht, sieht alle Läufe, alle anderen sehen die Läufe ihrer eigenen Automatisierungen. Die Anweisung, das Protokoll und den Abschlussbericht eines Laufs sehen nur der Eigentümer der Automatisierung und Administratoren; alle anderen, die den Lauf sehen, sehen Status, Laufzeit, Modell, Tokens und Zeiten.
+**Letzte Agentenläufe** auf der Seite **Agenten** listet die Läufe, neueste zuerst, mit dem Status (**In Warteschlange**, **Startet**, **Läuft**, **Erledigt**, **Fehlgeschlagen**, **Zeitüberschreitung** oder **Abgebrochen**), der Laufzeit, dem Modell, den Tokens und bei Mate den verbrauchten Credits. Öffnen Sie einen Lauf, um sein Protokoll zu lesen: die Anweisung, jedes aufgerufene Werkzeug mit einer kurzen Zusammenfassung der Argumente, eine kurze Zusammenfassung jedes Ergebnisses und den Abschlussbericht. Läufe werden 90 Tage aufbewahrt. Wer alle Automatisierungen sieht, sieht alle Läufe, alle anderen sehen die Läufe ihrer eigenen Automatisierungen. Die Anweisung, das Protokoll und den Abschlussbericht eines Laufs sehen nur der Eigentümer der Automatisierung und Admins; alle anderen, die den Lauf sehen, sehen Status, Laufzeit, Modell, Tokens und Zeiten.
 
 ## Für Agenten [#for-agents]
 
@@ -48,7 +48,7 @@ Der Agent-Schritt ist der Effekt `agent` einer Regel in `manage_rules` über [MC
 Nein. Customermates führt Agenten mit einem API-Schlüssel aus der Konsole des Anbieters aus, den der Anbieter nach Nutzung abrechnet. Ein Claude-Pro- oder Max-Login gehört zu Claude selbst und wird von Customermates nicht verwendet.
 </FaqItem>
 <FaqItem question="Ist mein Schlüssel sicher?">
-Der Schlüssel wird beim Anbieter geprüft, verschlüsselt gespeichert und nirgends wieder angezeigt, auch nicht für Administratoren. Er wird nur für die Dauer eines Laufs geöffnet, für dessen Aufrufe beim Anbieter, und nie in den Verlauf der Läufe geschrieben.
+Der Schlüssel wird beim Anbieter geprüft, verschlüsselt gespeichert und nirgends wieder angezeigt, auch nicht für Admins. Er wird nur für die Dauer eines Laufs geöffnet, für dessen Aufrufe beim Anbieter, und nie in den Verlauf der Läufe geschrieben.
 </FaqItem>
 <FaqItem question="Warum ist Dein eigener Schlüssel nicht verfügbar?">
 Die Seite **Agenten** nennt den Grund neben jeder Laufzeit: Ihr Tarif enthält sie nicht, oder es wurde noch kein Anbieter-Schlüssel hinzugefügt. Ein Runner ist verfügbar, wenn einer in den letzten zwei Minuten gesehen wurde.

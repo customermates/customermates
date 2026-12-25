@@ -8,7 +8,6 @@ import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
 import { WorkspaceAvatar } from "@/app/components/workspaces/workspace-avatar";
-import { workspaceDisplayName } from "@/app/components/workspaces/workspace-identity";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
@@ -21,6 +20,7 @@ import { useRootStore } from "@/core/stores/root-store.provider";
 import { leavePage } from "@/core/browser/leaving-page";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
+import { workspaceDisplayName } from "@/features/workspace/workspace-display-name";
 
 type Props = {
   clientName: string;
