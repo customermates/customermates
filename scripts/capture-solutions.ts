@@ -5,7 +5,14 @@ import { dirname, join } from "node:path";
 import { chromium, type Browser } from "@playwright/test";
 
 import { assertLocalDatabaseEnvironment } from "./local-database-safety";
-import { newCaptureContext, openReadyPage, sha256, withRetries, workspaceTimeZone } from "./lib/capture-page";
+import {
+  newCaptureContext,
+  openReadyPage,
+  sha256,
+  takeStill,
+  withRetries,
+  workspaceTimeZone,
+} from "./lib/capture-page";
 import { captureRevision } from "./lib/capture-revision";
 import { parseCaptureSolutionsArgs, type CaptureSolutionsOptions } from "./lib/capture-solutions-options";
 import { solutionNavPreview, solutionNavRouteForPlanItem } from "./lib/solution-nav-routes";
@@ -131,7 +138,7 @@ async function captureMain(browser: Browser, baseUrl: string, item: SolutionCapt
   );
   try {
     const page = await openReadyPage(context, baseUrl, item.key, item.route);
-    const png = await page.screenshot({ animations: "disabled", caret: "hide", type: "png" });
+    const png = await takeStill(page);
     const { default: sharp } = await import("sharp");
     const main = await sharp(png).webp({ quality: MAIN_WEBP_QUALITY }).toBuffer({ resolveWithObject: true });
     return writeWebp(item.mainSrc, main.data, main.info.width, main.info.height);
@@ -154,11 +161,11 @@ async function captureNav(
   await context.addCookies([{ name: SIDEBAR_WIDTH_COOKIE_NAME, url: baseUrl, value: String(SIDEBAR_MIN_WIDTH) }]);
   try {
     const page = await openReadyPage(context, baseUrl, item.key, route, SOLUTION_NAV_CAPTURE_CLIP);
-    const png = await page.screenshot({
-      animations: "disabled",
-      caret: "hide",
-      clip: { height: SOLUTION_NAV_CAPTURE_CLIP.height, width: SOLUTION_NAV_CAPTURE_CLIP.width, x: 0, y: 0 },
-      type: "png",
+    const png = await takeStill(page, {
+      height: SOLUTION_NAV_CAPTURE_CLIP.height,
+      width: SOLUTION_NAV_CAPTURE_CLIP.width,
+      x: 0,
+      y: 0,
     });
     const { default: sharp } = await import("sharp");
     const nav = await sharp(png)

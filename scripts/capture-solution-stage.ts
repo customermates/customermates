@@ -4,7 +4,14 @@ import { dirname, join } from "node:path";
 
 import { chromium, type Browser } from "@playwright/test";
 
-import { newCaptureContext, openReadyPage, sha256, withRetries, workspaceTimeZone } from "./lib/capture-page";
+import {
+  newCaptureContext,
+  openReadyPage,
+  sha256,
+  takeStill,
+  withRetries,
+  workspaceTimeZone,
+} from "./lib/capture-page";
 import { captureRevision } from "./lib/capture-revision";
 import { parseCaptureSolutionStageArgs, type CaptureSolutionStageOptions } from "./lib/capture-solution-stage-options";
 import { solutionTargetPath, solutionNavRouteForPlanItem } from "./lib/solution-nav-routes";
@@ -214,7 +221,7 @@ async function captureItem(
   );
   try {
     const page = await openReadyPage(context, baseUrl, item.key, item.route);
-    const png = await page.screenshot({ animations: "disabled", caret: "hide", type: "png" });
+    const png = await takeStill(page);
     const { data, quality } = await encode(png, cap, variant);
     mkdirSync(dirname(publicFile(item.src)), { recursive: true });
     writeFileSync(publicFile(item.src), new Uint8Array(data));

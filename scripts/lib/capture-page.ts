@@ -19,7 +19,7 @@ const NAVIGATION_TIMEOUT_MS = 90_000;
 const CAPTURE_ATTEMPTS = 3;
 // The overlay of the development server, and the demo's invitation at the foot of the side menu: the live demo that opens
 // over a still runs in a frame, where the invitation is not shown.
-const HIDE_CSS = "nextjs-portal, div:has(> [data-demo-signup]) { display: none !important; }";
+export const HIDE_CSS = "nextjs-portal, div:has(> [data-demo-signup]) { display: none !important; }";
 const PUBLIC_ROOT = join(process.cwd(), "public");
 const AVATAR_ROOT = join(PUBLIC_ROOT, "demo", "avatars");
 
@@ -117,6 +117,14 @@ export async function openReadyPage(
   await waitForStableGeometry(page);
   await goToTheNewestMessage(page);
   return page;
+}
+
+// The rule goes with every picture as well: one that was only added to the page is gone after the next navigation.
+export function takeStill(
+  page: Page,
+  clip?: { height: number; width: number; x: number; y: number },
+): Promise<Buffer> {
+  return page.screenshot({ animations: "disabled", caret: "hide", clip, style: HIDE_CSS, type: "png" });
 }
 
 export async function withRetries<T>(key: string, run: () => Promise<T>): Promise<T> {

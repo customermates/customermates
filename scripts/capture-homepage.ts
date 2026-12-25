@@ -7,9 +7,11 @@ import ExcelJS from "exceljs";
 
 import { parseCaptureHomepageArgs } from "./lib/capture-homepage-options";
 import {
+  HIDE_CSS,
   newCaptureContext,
   openReadyPage,
   sha256,
+  takeStill,
   withRetries,
   workspaceTimeZone,
   type CaptureViewport,
@@ -349,7 +351,7 @@ async function openRow(page: Page, position: number): Promise<void> {
   if (!href) throw new Error(`${page.url()}: row ${position} has no record link`);
   const workspace = page.url().replace(/\/records\/.*$/u, "");
   await page.goto(`${workspace}${href}`, { waitUntil: "networkidle" });
-  await page.addStyleTag({ content: "nextjs-portal { display: none !important; }" });
+  await page.addStyleTag({ content: HIDE_CSS });
   await settle(page);
 }
 
@@ -701,7 +703,7 @@ async function captureLook(browser: Browser, baseUrl: string, { locale, shot, th
         clip.width,
         typeof shot.clipWidth === "number" ? shot.clipWidth : await shot.clipWidth(page),
       );
-    const png = await page.screenshot({ animations: "disabled", caret: "hide", clip, type: "png" });
+    const png = await takeStill(page, clip);
     const file = join(process.cwd(), "public", "captures", `${key}.png`);
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, new Uint8Array(png));
