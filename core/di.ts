@@ -2945,6 +2945,10 @@ import { BuildAgentWorkspaceSetupInteractor } from "@/ee/workspace-setup/build-a
 import { AdjustWorkspaceSetupInteractor } from "@/ee/workspace-setup/adjust-workspace-setup.interactor";
 import { ConfirmWorkspaceSetupInteractor } from "@/ee/workspace-setup/confirm-workspace-setup.interactor";
 import { RetryWorkspaceSetupPhaseInteractor } from "@/ee/workspace-setup/retry-workspace-setup-phase.interactor";
+import { PrismaExampleRecordRepo } from "@/ee/workspace-setup/prisma-example-record.repository";
+import { ExampleRecordsService } from "@/ee/workspace-setup/example-records.service";
+import { GetExampleRecordsNoticeInteractor } from "@/ee/workspace-setup/get-example-records-notice.interactor";
+import { RemoveExampleRecordsInteractor } from "@/ee/workspace-setup/remove-example-records.interactor";
 
 export const getWorkspaceSetupRepo = () => new PrismaWorkspaceSetupRepo(getOnboardingFunnelRepo());
 export const getWorkspaceSetupModelService = (budget: WorkspaceSetupBudgetKind) =>
@@ -3025,6 +3029,19 @@ export const getBuildAgentWorkspaceSetupInteractor = () =>
   new BuildAgentWorkspaceSetupInteractor(getWorkspaceSetupRepo(), getConfirmWorkspaceSetupInteractor());
 export const getRetryWorkspaceSetupPhaseInteractor = () =>
   new RetryWorkspaceSetupPhaseInteractor(getWorkspaceSetupRepo(), getBackgroundTaskService(), getEntitlementService());
+const getExampleRecordsService = () =>
+  new ExampleRecordsService(
+    getWorkspaceSetupRepo(),
+    getRecordRepo(),
+    getRecordAccessPolicy(),
+    new PrismaExampleRecordRepo(),
+    getRecordSuggestionSignals(),
+    getRecordWriteService(),
+  );
+export const getGetExampleRecordsNoticeInteractor = () =>
+  new GetExampleRecordsNoticeInteractor(getExampleRecordsService());
+export const getRemoveExampleRecordsInteractor = () =>
+  new RemoveExampleRecordsInteractor(getExampleRecordsService(), getMutateRecordInteractor());
 
 import { PrismaPlannerPersonalEventsRepo } from "@/ee/calendar/prisma-planner-personal-events.repository";
 import { ReadPlannerInteractor } from "@/features/planner/read-planner.interactor";
