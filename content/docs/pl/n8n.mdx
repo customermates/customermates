@@ -58,7 +58,7 @@ Bazowy adres URL to adres, pod którym otwierasz Customermates. Mutacja zawiera 
 
 ## Jak wywoływać narzędzia MCP z n8n? [#how-do-i-call-mcp-tools-from-n8n]
 
-Wyślij `POST <BASE_URL>/api/v1/mcp` z `Content-Type: application/json`, `Accept: application/json, text/event-stream` i swoim poświadczeniem `x-api-key`. Na przykład, aby odkryć typy rekordów:
+Wyślij `POST <BASE_URL>/api/v1/mcp` z `Content-Type: application/json`, `Accept: application/json, text/event-stream` i swoim poświadczeniem `x-api-key`. Na przykład, aby znaleźć swoje listy:
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"discover_record_types","arguments":{}}}
@@ -68,7 +68,7 @@ Wynik może nadejść jako zdarzenie wysyłane przez serwer (server-sent event);
 
 ## Jak uruchamiać zadania według harmonogramu? [#how-do-i-run-scheduled-jobs]
 
-Wyzwalacz harmonogramu w n8n razem z API rekordów może znaleźć rekordy pasujące do zapisanego zapytania, wyeksportować je albo zastosować zweryfikowaną mutację. [Rutyna Customermates](/docs/app-routines) może natomiast uruchamiać Mate według harmonogramu wewnątrz produktu. Etapy szans sprzedaży, priorytety zadań i Twoje własne listy to konfiguracja przestrzeni roboczej; odkryj ich identyfikatory, zanim zaczniesz filtrować lub zapisywać.
+Wyzwalacz harmonogramu w n8n razem z API rekordów może znaleźć rekordy pasujące do zapisanego zapytania, wyeksportować je albo zastosować zweryfikowaną mutację. [Zaplanowana automatyzacja](/docs/app-routines) w Customermates może natomiast uruchamiać Mate według harmonogramu wewnątrz produktu. Etapy szans sprzedaży, priorytety zadań i Twoje własne listy to konfiguracja przestrzeni roboczej; odkryj ich identyfikatory, zanim zaczniesz filtrować lub zapisywać.
 
 ## Jak działa uwierzytelnianie? [#how-does-authentication-work]
 

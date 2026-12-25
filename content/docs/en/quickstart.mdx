@@ -10,7 +10,7 @@ Create an account, connect an AI client and start asking. Claude and ChatGPT con
 
 [Sign up](/auth/signup) without a credit card. The first [[commercial.trial.days]] days are a free trial of the Pro plan.
 
-On Customermates Cloud, onboarding then asks what to do first. **Set up my client workspace** takes a description of your business and a few answers: Mate designs your lists, pipeline, dashboard and Knowledge Base pages, and builds them once you confirm the plan. **Follow up client conversations** writes a playbook for your kind of work into your Knowledge Base and opens Channels to connect LinkedIn or email, so Mate can draft replies for you to review and send. Details: [Onboarding Wizard](/docs/app-onboarding).
+On Customermates Cloud, your profile comes first. Then Mate asks you a few questions: who you work with, what you want to keep track of, which steps that work goes through and how you charge. Mate shows you a plan and, once you confirm it, builds your lists, your pipeline, a dashboard and your Knowledge Base. After that you can connect the mailbox or the LinkedIn account your clients write to. You can also start with an empty workspace. Details: [Onboarding wizard](/docs/app-onboarding).
 
 The workspace moves to the Free plan for one person when the trial ends; anyone else in it is paused until you choose a plan. To keep Pro features after the trial, choose a plan on [Billing](app:settings/billing?focus=plan-picker) in Settings before it ends; see [what happens when the trial ends](/docs/app-company#what-happens-when-the-trial-ends-or-a-payment-fails) and [which plans there are](/docs/app-company#which-plans-are-there). Choosing a plan needs **Edit** on the **Company** row of your role. The **Admin** role, which the person who creates the workspace gets, has it. A [self-hosted](/docs/self-hosting) instance has no trial and no plan.
 
@@ -19,9 +19,9 @@ The workspace moves to the Free plan for one person when the trial ends; anyone 
 Add a custom connector:
 
 - **Claude** (web, desktop, mobile): **Customize → Connectors → Add → Add custom connector**.
-- **ChatGPT**: **Plugins → + → Add custom MCP server**, with **Authentication** set to OAuth.
+- **ChatGPT** on the web: **Plugins → + → Add custom MCP server**, with **Authentication** set to OAuth. In the desktop app: **Settings → MCP servers → Add server** with **Streamable HTTP**.
 
-Paste the MCP URL, which Customermates shows with a copy button in the onboarding step **Connect the AI you already use** and under [Connections](app:settings/api-keys), sign in, and click **Approve** on the consent screen. It is the address you open Customermates at followed by `/api/v1/mcp`, and one connector covers all your workspaces: your AI names the workspace on each call. Full steps: [Connect with a custom connector](/docs/connect-custom-connector#the-url).
+Paste the MCP URL. Customermates shows it with a copy button on [Connections](app:settings/api-keys): click **Connect an app**, then **Claude** and **Claude account**, or **ChatGPT & Codex** and **ChatGPT App**. You see the button only if your role has **Create** on the **API & Webhooks** row; the **Admin** role has it. Sign in and click **Approve** on the consent screen. The URL is the address you open Customermates at followed by `/api/v1/mcp`, and one connector covers all your workspaces: your AI names the workspace on each call. Full steps: [Connect with a custom connector](/docs/connect-custom-connector#the-url).
 
 On connect the server briefs the client on its tools and your workspace. In clients that support MCP prompts, such as Claude, the built-in `get-started` prompt adds a personal start: your name, your role and a first summary of your workspace.
 

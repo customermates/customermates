@@ -153,7 +153,7 @@ Le déploiement suivi contient :
 - les enregistrements de base pour les contacts, les organisations, les affaires, les services et les tâches, plus les listes que vous ajoutez ; et
 - REST, les webhooks et l’[accès MCP pour les clients IA externes](/docs/mcp).
 
-Le fichier Compose n’inclut ni n8n, ni modèle d’IA, ni fournisseur d’envoi d’e-mails, ni service de travail distinct. Les e-mails d’authentification demandent toujours le service d’envoi externe configuré. Si vous connectez un fournisseur, vous exploitez cette intégration séparément et devez examiner les données qu’il reçoit.
+Le fichier Compose n’inclut ni n8n, ni modèle d’IA, ni fournisseur d’envoi d’e-mails, ni service de travail distinct. Sans clé Resend, aucun e-mail ne part, et le journal de l’application affiche chaque code de confirmation. Si vous connectez un fournisseur, vous exploitez cette intégration séparément et devez examiner les données qu’il reçoit.
 
 <AcquisitionCallout
   title="Le périmètre du déploiement est plus étroit que le périmètre complet du système"

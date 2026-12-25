@@ -57,11 +57,11 @@ As chamadas seguintes dessa conta são rejeitadas até que a janela seja renovad
 
 Outras ações usam outro texto:
 
-- **Ressincronizar conversa**, o carregamento de mensagens mais antigas no alto de uma conversa e as mídias de uma mensagem: "Este canal atingiu o limite de requisições. Você pode tentar novamente em 2 minutos." com **Saiba mais**.
-- **Atualizar** na [Caixa de entrada](app:inbox): "Alguns canais atingiram o limite de requisições. Tente novamente em alguns minutos."
-- Mover um e-mail para outra pasta: "O arquivamento em `{folder}` foi interrompido porque o provedor está limitando as requisições." com o tempo de espera para o restante.
+- **Ressincronizar conversa**, o carregamento de mensagens mais antigas no alto de uma conversa e as mídias de uma mensagem: "Este canal atingiu o limite de solicitações. Você pode tentar novamente em 2 minutos." com **Saiba mais**.
+- **Atualizar** na [Caixa de entrada](app:inbox): "Alguns canais atingiram o limite de solicitações. Tente novamente em alguns minutos."
+- Mover um e-mail para outra pasta: "A movimentação para `{folder}` foi interrompida porque o provedor está limitando as solicitações." com o tempo de espera para o restante.
 
-O tempo de espera vem do valor `Retry-After` da resposta de limite de taxa que o Unipile devolve; sem ele, a mensagem diz "mais tarde" em vez de um tempo de espera. O Customermates não repete a ação por você: tente de novo depois que a janela passar. Nada se perde nesse meio-tempo. Pela API REST e pelo MCP, a chamada falha com a mesma mensagem: a API REST responde com o status HTTP 429 e um cabeçalho `Retry-After` de 30 segundos, e o MCP devolve uma falha do tipo `rate_limit` cujo problema em `_meta.failure` tem `customCode: "unipileRateLimit"`.
+O tempo de espera vem do valor `Retry-After` da resposta de limite de taxa que o Unipile devolve; sem ele, a mensagem diz "mais tarde" em vez de um tempo de espera. O Customermates não repete a ação por você: tente de novo depois que a janela passar. Nada se perde nesse meio-tempo. Pela API REST e pelo MCP, a chamada falha com a mesma mensagem: a API REST responde com o status HTTP 429 e um cabeçalho `Retry-After` de 30 segundos, e o MCP devolve uma falha do tipo `rate_limit` cujo problema em `_meta.failure` tem `customCode: "unipileRateLimit"`. Mover uma conversa de e-mail é a exceção: se o limite for atingido depois que parte dos e-mails dela já foi movida, a chamada é concluída com sucesso e o resultado informa isso com `rateLimited: true`, `movedCount` e `retryAfter`; repita a chamada mais tarde para o restante.
 
 ## A importação do histórico é retomada sozinha? [#does-the-history-import-resume-by-itself]
 

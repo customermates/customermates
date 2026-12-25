@@ -11,7 +11,7 @@ Customermates est le CRM source-available et IA native. Une fois connecté, votr
 
 Dans Customermates, ouvrez [Connexions](app:settings/api-keys), cliquez sur [Nouvelle clé API](app:settings/api-keys?focus=generate) et choisissez **Clé API standard**. Donnez-lui le nom du client (par exemple `Claude Code`) ; sans date dans **Expire dans**, elle n’expire jamais. La clé de 64 caractères n’est affichée qu’une seule fois : copiez-la immédiatement. **Connexions rapides**, dans la même boîte de dialogue, s’en charge pour vous : elle nomme la clé d’après le client, la fait expirer au bout de 365 jours et affiche l’extrait de configuration avec la clé déjà renseignée, sa date d’expiration figurant en dessous.
 
-Créer une clé exige **Créer** sur la ligne **API et webhooks** de votre rôle, et la page elle-même exige l’**Accès en lecture** **Tous** sur cette ligne ; le rôle intégré **Administrateur** a les deux. Une clé hérite des autorisations de l’utilisateur qui l’a créée ; il n’existe pas de restriction par clé. Créez une clé par client pour pouvoir en révoquer une sans toucher aux autres ; le journal d’audit enregistre l’utilisateur auquel appartient une clé, pas la clé elle-même. Les clés API et MCP fonctionnent avec toutes les offres et sur les instances auto-hébergées. Détails : [Clés API](/docs/api-keys).
+Créer une clé exige **Créer** sur la ligne **API et webhooks** de votre rôle, et la section **Clés API** n’apparaît qu’avec l’**Accès en lecture** **Tous** sur cette ligne ; le rôle intégré **Administrateur** a les deux. Une clé hérite des autorisations de l’utilisateur qui l’a créée ; il n’existe pas de restriction par clé. Créez une clé par client pour pouvoir en supprimer une sans toucher aux autres ; le **Journal d’audit** et l’historique d’un enregistrement montrent l’utilisateur auquel appartient une clé et, après « via », le nom de la clé. Les clés API et MCP fonctionnent avec toutes les formules et sur les instances auto-hébergées. Détails : [Clés API](/docs/api-keys).
 
 ## Claude Code [#claude-code]
 
@@ -57,7 +57,7 @@ Si `mcpServers` contient déjà des entrées, ajoutez `customermates` à côté 
 
 ## Claude Desktop (fichier de configuration) [#claude-desktop-config-file]
 
-La voie recommandée pour Claude Desktop est le [connecteur](/docs/connect-custom-connector#claude) : OAuth, sans clé, synchronisé sur tous vos appareils. Avec une offre gratuite, ou si vous préférez une clé statique, le fichier de configuration ci-dessous fonctionne aussi.
+La voie recommandée pour Claude Desktop est le [connecteur](/docs/connect-custom-connector#claude) : OAuth, sans clé, synchronisé sur tous vos appareils. Avec une formule gratuite, ou si vous préférez une clé statique, le fichier de configuration ci-dessous fonctionne aussi.
 
 Ouvrez **Claude → Paramètres → Développeur → Modifier la configuration**, ou le fichier directement :
 
@@ -83,7 +83,7 @@ Le serveur fournit des instructions de connexion qui décrivent sa surface d’o
 
 Le prompt de réponse demande un canal connecté sur Customermates Cloud à partir de Pro ; le brouillon attend dans la conversation que vous le relisiez et l’envoyiez.
 
-Chaque espace de travail définit ses propres types d’enregistrements, comme les contacts, les affaires ou les tâches, et les attributs, comme l’étape d’une affaire ou la priorité d’une tâche, dépendent eux aussi de la configuration de l’espace de travail. Appelez `discover_record_types`, puis `get_record_model` pour les identifiants de type concernés, avant d’écrire.
+Chaque espace de travail définit ses propres listes, comme les contacts, les affaires ou les tâches, et les champs, comme l’étape d’une affaire ou la priorité d’une tâche, dépendent eux aussi de la configuration de l’espace de travail. Appelez `discover_record_types`, puis `get_record_model` pour les identifiants de type concernés, avant d’écrire.
 
 ## Dépannage [#troubleshooting]
 
@@ -93,7 +93,7 @@ Chaque espace de travail définit ses propres types d’enregistrements, comme l
 | Claude Desktop | Panneau des outils vide après une modification de la configuration | Claude Desktop ne recharge pas à chaud les configurations MCP | Quittez complètement (⌘Q) et rouvrez |
 | Codex | Erreur d’analyse TOML | Les valeurs de table en ligne utilisent `=`, pas `:` | Vérifiez la ligne `env_http_headers = { ... }` |
 | Tous | Le client ne parvient pas à se connecter ou n’affiche aucun outil ; le serveur répond HTTP `401` | La clé est erronée ou tronquée, ou une clé qui fonctionnait a expiré (les clés créées avec **Connexions rapides** expirent au bout de 365 jours) ou a été supprimée. Le serveur vérifie l’en-tête `x-api-key` à chaque requête et répond `401` avec un en-tête `WWW-Authenticate` avant de lister le moindre outil, recherches dans la documentation comprises | Créez une nouvelle clé sous [Connexions](app:settings/api-keys), collez les 64 caractères en entier et mettez à jour le client |
-| Tous | Une connexion qui fonctionnait échoue désormais avec « Votre compte est inactif dans cet espace de travail. Demandez à un administrateur de le réactiver. » | Le propriétaire de la clé a été passé sur **Inactif** | Un membre disposant de **Modifier** sur **Membres et rôles** le repasse sur **Actif** sous [Membres](app:settings/members), et la clé existante refonctionne |
+| Tous | Une connexion qui fonctionnait échoue désormais ; le serveur répond HTTP `403` avec `error: inactive_user` | Le propriétaire de la clé a été passé sur **Inactif** | Un membre disposant de **Modifier** sur **Membres et rôles** le repasse sur **Actif** sous [Membres](app:settings/members), et la clé existante refonctionne |
 | Tous | Mise à jour de relation rejetée | Un identifiant de relation ou un point d’extrémité est manquant ou inaccessible | Demandez à l’agent de lire `get_record_model`, puis d’utiliser `mutate_crm_record` avec `link` ou `unlink` et des références d’enregistrement stables |
 
 ## Suite [#next]

@@ -476,7 +476,7 @@ describe("query-focused section-ranking evidence", () => {
     expect(question.options.s0).toContain(
       "They cover configurable records, record-model management, workspace, saved views, the Knowledge Base, messaging",
     );
-    expect(question.options.s0).toContain("widgets, routines, webhooks, admin and support");
+    expect(question.options.s0).toContain("widgets, automations, webhooks, admin and support");
     expect(question.options.s0).toContain("MCP tools, all enabled by default");
     expect(optionEvidence(question.options.s0).length).toBeLessThanOrEqual(wholeEvidenceBound(section.text));
     expect(optionEvidence(question.options.s119).length).toBeLessThanOrEqual(RETRIEVAL_RERANK_TAIL_CHARS);
@@ -791,7 +791,7 @@ describe("complete record procedures in bounded classifier evidence", () => {
       anchor: "how-do-i-change-a-deal-stage-or-a-task-status-on-the-board",
       controls: [
         "Stage and status are Single choice fields.",
-        "To edit the stages or their probabilities, open the field on the configure page of the list in Data model",
+        "To edit the stages or their probabilities, open the list in Data model and click the field",
         "Drag the card to another column on the board of your deals or tasks list",
       ],
     },
@@ -801,7 +801,7 @@ describe("complete record procedures in bounded classifier evidence", () => {
       anchor: "how-do-i-change-a-deal-stage-or-a-task-status-on-the-board",
       controls: [
         "Phase und Status sind Felder vom Typ Einzelauswahl.",
-        "Um Phasen oder ihre Wahrscheinlichkeiten zu bearbeiten, öffnen Sie das Feld auf der Konfigurationsseite der Liste unter Datenmodell",
+        "Um Phasen oder ihre Wahrscheinlichkeiten zu bearbeiten, öffnen Sie die Liste unter Datenmodell und klicken Sie auf das Feld",
         "Ziehen Sie die Karte auf dem Board Ihrer Deal- oder Aufgabenliste in eine andere Spalte",
       ],
     },
@@ -819,7 +819,7 @@ describe("complete record procedures in bounded classifier evidence", () => {
       query: "Wie sortiere ich Aufgaben nach Fälligkeit?",
       anchor: "how-do-i-switch-between-table-and-board-view",
       controls: [
-        "Wählen Sie unter Darstellung in der Toolbar der Liste Tabelle, Board oder Kalender.",
+        "Wählen Sie unter Darstellung in der Werkzeugleiste der Liste Tabelle, Board oder Kalender.",
         "Sortieren nach sortiert nach jedem Feld, auch nach benutzerdefinierten und berechneten",
       ],
     },

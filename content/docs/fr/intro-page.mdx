@@ -6,7 +6,7 @@ demo:
   title: Démo Customermates
 ---
 
-Customermates est un CRM à code source disponible pour les petites équipes au contact des clients. Sur Customermates Cloud à partir de Pro, vous connectez l’e-mail et LinkedIn, ainsi que WhatsApp, Instagram, Telegram et Messenger, et les conversations se trouvent sur la fiche du client quand les coordonnées correspondent ou que vous les liez. Mate, l’assistant intégré à Customermates Cloud, ou votre propre agent IA rédige la réponse et la prochaine étape ; vous relisez, modifiez et envoyez. Claude, ChatGPT, Cursor et tout autre client qui parle le Model Context Protocol lisent et écrivent directement dans votre CRM via un point d’accès MCP natif, sans copier-coller, sur toutes les formules et en auto-hébergement.
+Customermates est un CRM à code source disponible pour les petites équipes au contact des clients. Sur Customermates Cloud à partir de Pro, vous connectez l’e-mail et LinkedIn, ainsi que WhatsApp, Instagram, Telegram et Messenger, et les conversations se trouvent sur la fiche du client quand les coordonnées correspondent ou que vous les liez. Mate, l’assistant intégré à Customermates Cloud, ou votre propre agent IA rédige la réponse et la prochaine étape ; vous relisez, modifiez et envoyez. Claude, ChatGPT, Cursor et tout autre client qui parle le Model Context Protocol lisent et écrivent directement dans votre CRM via un point d’accès MCP natif, sans copier-coller, sur toutes les formules et en auto-hébergement. Ce que ce serveur MCP de CRM apporte à une équipe qui utilise Claude se trouve sur la page [CRM pour Claude](/features/claude-crm) ; la configuration suit ci-dessous.
 
 ## Choisir votre client et démarrer [#pick-your-client-and-start]
 
@@ -21,15 +21,15 @@ Chaque page couvre les étapes de connexion et vos premières commandes, et le s
 
 ## Ce qu’est Customermates [#what-customermates-is]
 
-Un CRM avec des listes, des champs, des relations et des calculs configurables, des vues en tableau et en board, et des tableaux de bord. Sur Customermates Cloud, vous décrivez votre activité, répondez à quelques questions, et Mate conçoit vos listes, votre pipeline, votre tableau de bord et vos pages de base de connaissances, que vous relisez avant que rien ne soit créé ; vous pouvez tout modifier et ajouter vos propres listes. Et aussi :
+Un CRM avec des listes, des champs, des relations et des calculs configurables, des vues en tableau et en board, et des tableaux de bord. Sur Customermates Cloud, vous répondez à quelques questions sur votre travail, et Mate planifie vos listes et votre pipeline. Vous relisez le plan avant que rien ne soit créé ; Mate construit ensuite le tout, avec un tableau de bord et des pages de la base de connaissances. Vous pouvez tout modifier et ajouter vos propres listes. Et aussi :
 
 - **Point d’accès MCP natif** sur `/api/v1/mcp` : un client MCP découvre et appelle les opérations du CRM sans module d’extension.
 - **Code source disponible** sous Sustainable Use License (pas open source au sens de l’OSI) ; les composants entreprise (`ee/`) relèvent de la Customermates Enterprise License. Auto-hébergez gratuitement la Community Edition ou utilisez le cloud géré.
 - **Cloud géré** avec sa base de données dans la région AWS de Francfort, un [DPA](/dpa), et chaque sous-traitant, fournisseurs américains compris, listé sur la [page des sous-traitants](/subprocessors).
-- **Webhooks** avec des charges utiles signées en option, des nouvelles tentatives et un journal des envois.
+- **Webhooks** avec des charges utiles signées en option, des nouvelles tentatives et un journal des livraisons.
 - **Spécification OpenAPI 3.1** de toute l’interface REST sur `/api/v1/openapi`.
 - **Mate**, l’assistant IA intégré à l’application sur Customermates Cloud : pas de client IA externe ni de configuration, il utilise les crédits inclus dans votre formule. Demandez-lui une réponse et il enregistre un brouillon dans la conversation, que vous relisez et envoyez. Voir [Mate](/docs/app-assistant).
-- **Automatisations planifiées** qui exécutent Mate selon une planification ou lorsqu’un enregistrement change, sur Customermates Cloud. Voir [Automatisations planifiées](/docs/app-routines).
+- **Automatisations planifiées** (l’API les appelle routines) qui exécutent Mate selon une planification ou lorsqu’un enregistrement change, sur Customermates Cloud. Voir [Automatisations planifiées](/docs/app-routines).
 - **Boîte de réception** pour l’e-mail et les comptes LinkedIn, WhatsApp, Instagram, Telegram et Messenger connectés, sur Customermates Cloud à partir de Pro. Voir [Boîte de réception](/docs/app-inbox).
 - **Rôles** qui décident, liste par liste, qui peut lire tous les enregistrements, seulement ceux qui lui sont assignés ou aucun, et qui peut les créer, les modifier ou les supprimer. Voir [Entreprise](/docs/app-company).
 
@@ -42,7 +42,7 @@ Un CRM avec des listes, des champs, des relations et des calculs configurables, 
 | Réagir aux changements du CRM dans Slack, un outil de séquences, la BI ou votre entrepôt de données | [Webhooks](/docs/webhooks) |
 | Composer des workflows visuellement sans code | [n8n](/docs/n8n) |
 
-MCP, OpenAPI et n8n s’authentifient avec une clé d’API ; les clients MCP comme Claude et ChatGPT peuvent aussi se connecter en OAuth sans clé. Voir [Clés API](/docs/api-keys). Les webhooks fonctionnent dans l’autre sens : Customermates envoie chaque livraison à votre URL et, si le webhook a un secret, la signe, de sorte que votre récepteur vérifie cette signature ou un en-tête personnalisé que vous définissez sur le webhook.
+MCP, OpenAPI et n8n s’authentifient avec une clé API ; les clients MCP comme Claude et ChatGPT peuvent aussi se connecter en OAuth sans clé. Voir [Clés API](/docs/api-keys). Les webhooks fonctionnent dans l’autre sens : Customermates envoie chaque livraison à votre URL et, si le webhook a un secret, la signe, de sorte que votre récepteur vérifie cette signature ou un en-tête personnalisé que vous définissez sur le webhook.
 
 ## Serveur MCP pour les conversations du support client [#mcp-server-for-customer-support]
 
@@ -56,12 +56,13 @@ Customermates traite le client IA comme un utilisateur à part entière. Les out
 
 ## Comment la documentation est organisée [#how-the-docs-are-organized]
 
-- **Premiers pas** : [Démarrage rapide](/docs/quickstart), [Concepts](/docs/concepts).
+- **Premiers pas** : [Démarrage rapide](/docs/quickstart), [Concepts clés](/docs/concepts).
 - **Connecter votre IA** : [Connecteur personnalisé](/docs/connect-custom-connector), [CLI et éditeurs](/docs/connect-cli), [Limites de débit](/docs/messaging-rate-limits).
-- **Guide de l’application** : [Mate](/docs/app-assistant), [Tableau de bord](/docs/app-dashboard), [Boîte de réception](/docs/app-inbox), [Enregistrements](/docs/app-records), [Automatisations planifiées](/docs/app-routines), [Profil](/docs/app-profile), [Recherche globale](/docs/app-search), l’[Assistant de configuration](/docs/app-onboarding), [Entreprise](/docs/app-company), [Clés API](/docs/api-keys) et [Syntaxe des filtres](/docs/filter-syntax). Les emplacements de l’application sont des liens : dans l’application, ils ouvrent la page et mettent en évidence le contrôle qu’ils nomment.
-- **Intégrations** : [MCP](/docs/mcp), [Webhooks](/docs/webhooks), [OpenAPI](/docs/openapi), [n8n](/docs/n8n).
-- **Auto-hébergement** : [Démarrer et administrer](/docs/self-hosting), [Architecture et sécurité](/docs/architecture-security).
-- **Référence** : [Catalogue des outils MCP](/docs/mcp#tool-catalog), [Syntaxe des filtres](/docs/filter-syntax), [Clés API](/docs/api-keys).
+- **Intégrations** : [MCP](/docs/mcp) avec son [catalogue des outils](/docs/mcp#tool-catalog), [Webhooks](/docs/webhooks), [OpenAPI](/docs/openapi), [n8n](/docs/n8n).
+- **Auto-hébergement** : [Démarrer](/docs/self-hosting), [Architecture et sécurité](/docs/architecture-security).
+- **Licences** : [Licence](/docs/licence), [FAQ sur la licence](/docs/licence-faq), [Comparer les éditions](/docs/compare-editions).
+- **Guide de l’application** : [Mate](/docs/app-assistant), [Tableau de bord](/docs/app-dashboard), [Calendrier](/docs/app-calendar), [Boîte de réception](/docs/app-inbox), [Enregistrements](/docs/app-records), [Automatisations planifiées](/docs/app-routines), [Automatisations](/docs/app-automations), [Agents](/docs/app-agents), [Runners](/docs/app-runners), [Profil](/docs/app-profile), [Recherche globale](/docs/app-search), [Corbeille](/docs/app-trash), [Assistant de configuration](/docs/app-onboarding), [Entreprise](/docs/app-company), [Espaces de travail](/docs/app-workspaces), [Clés API](/docs/api-keys) et [Syntaxe des filtres](/docs/filter-syntax). Les emplacements de l’application sont des liens : dans l’application, ils ouvrent la page et mettent en évidence le contrôle qu’ils nomment.
+- **Versions** : [Journal des modifications](/docs/changelog).
 
 ## Essayer [#try-it]
 

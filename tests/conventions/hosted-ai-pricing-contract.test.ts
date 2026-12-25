@@ -183,14 +183,14 @@ describe("hosted AI pricing contract", () => {
       `A search costs about ${shares.search}% of a Starter allowance on top of the model cost.`,
     );
     expect(assistantEn).toContain(
-      `reserves ${shares.reservePerSearch}% of a Starter allowance per search still allowed (up to ${shares.chatSearches}% in a chat, ${shares.routineSearches}% in a routine run)`,
+      `reserves ${shares.reservePerSearch}% of a Starter allowance per search still allowed (up to ${shares.chatSearches}% in a chat, ${shares.routineSearches}% in a run of a scheduled automation)`,
     );
     expect(assistantEn).toContain(
       `with Mate's chat model that is at most about ${shares.round}% of a Starter allowance.`,
     );
     expect(assistantDe).toContain(`Eine Suche kostet etwa ${shares.search} % eines Starter-Kontingents zusätzlich`);
     expect(assistantDe).toContain(
-      `reserviert Mate ${de(shares.reservePerSearch)} % eines Starter-Kontingents je noch erlaubter Suche (bis zu ${de(shares.chatSearches)} % im Chat, ${de(shares.routineSearches)} % in einem Routinenlauf)`,
+      `reserviert Mate ${de(shares.reservePerSearch)} % eines Starter-Kontingents je noch erlaubter Suche (bis zu ${de(shares.chatSearches)} % im Chat, ${de(shares.routineSearches)} % in einem Lauf einer geplanten Automatisierung)`,
     );
     expect(assistantDe).toContain(
       `mit dem Chat-Modell von Mate sind das höchstens etwa ${de(shares.round)} % eines Starter-Kontingents.`,

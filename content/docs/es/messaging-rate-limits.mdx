@@ -59,9 +59,9 @@ Otras acciones lo expresan de otra manera:
 
 - **Resincronizar la conversación**, la carga de mensajes anteriores en la parte superior de una conversación y los archivos multimedia de un mensaje: «Este canal ha alcanzado su límite de frecuencia. Puedes reintentar en 2 minutos.» con **Saber más**.
 - **Actualizar** en la [Bandeja de entrada](app:inbox): «Algunos canales han alcanzado su límite de frecuencia. Inténtalo de nuevo en unos minutos.»
-- Mover un correo a otra carpeta: «Se detuvo el archivado en `{folder}` porque el proveedor limita la tasa.» con el tiempo de espera para el resto.
+- Mover un correo a otra carpeta: «Se detuvo el traslado a `{folder}` porque el proveedor limita la frecuencia.» con el tiempo de espera para el resto.
 
-El tiempo de espera sale del valor `Retry-After` de la respuesta de limitación que devuelve Unipile; si no lo trae, el mensaje dice «más tarde» en lugar de un tiempo de espera. Customermates no repite la acción por ti: vuelve a intentarlo cuando haya pasado la ventana. Mientras tanto no se pierde nada. Por la API REST y por MCP la llamada falla con el mismo mensaje: la API REST responde con el estado HTTP 429 y un encabezado `Retry-After` de 30 segundos, y MCP devuelve un fallo de tipo `rate_limit` cuyo problema en `_meta.failure` tiene `customCode: "unipileRateLimit"`.
+El tiempo de espera sale del valor `Retry-After` de la respuesta de limitación que devuelve Unipile; si no lo trae, el mensaje dice «más tarde» en lugar de un tiempo de espera. Customermates no repite la acción por ti: vuelve a intentarlo cuando haya pasado la ventana. Mientras tanto no se pierde nada. Por la API REST y por MCP la llamada falla con el mismo mensaje: la API REST responde con el estado HTTP 429 y un encabezado `Retry-After` de 30 segundos, y MCP devuelve un fallo de tipo `rate_limit` cuyo problema en `_meta.failure` tiene `customCode: "unipileRateLimit"`. Mover una conversación de correo es la excepción: si el límite se alcanza cuando ya se han movido algunos de sus correos, la llamada termina bien y su resultado lo indica con `rateLimited: true`, `movedCount` y `retryAfter`; repite la llamada más tarde para el resto.
 
 ## ¿La importación del historial se reanuda sola? [#does-the-history-import-resume-by-itself]
 

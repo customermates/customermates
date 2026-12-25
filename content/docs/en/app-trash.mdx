@@ -1,32 +1,32 @@
 ---
 title: "Trash: Undo Deletes and Restore Deleted Items"
-description: "Deleted records, lists, fields, views, widgets, routines and pages wait 30 days in Trash, where you restore them or delete them permanently."
+description: "Deleted records, lists, fields, views, widgets, scheduled automations and pages wait 30 days in Trash, where you restore them or delete them permanently."
 ---
 
-Deleting in Customermates moves the item to [Trash](app:trash) instead of removing it at once. Right after a delete, a message with **Undo** appears for a few seconds; **Undo** brings the item back immediately. A large delete runs in the background: the message shows **Moving to Trash…** and offers **Undo** once it is done. After that, the item waits in Trash for 30 days and is then deleted permanently by itself.
+Deleting in Customermates moves the item to [Trash](app:trash) instead of removing it at once. Right after a delete, a message with **Undo** appears for a few seconds; **Undo** brings the item back immediately. A large delete runs in the background: the message shows **Moving … items to Trash…** and offers **Undo** once it is done. After that, the item waits in Trash for 30 days and is then deleted permanently by itself.
 
 ## What goes to Trash? [#what-goes-to-trash]
 
 - Records of every list, for example a contact or a deal. Rows of a sub-list and the record's links go with their record and come back with it.
 - Lists, fields, relationships and Contact details fields deleted in [Data model](app:configure).
 - Saved views, dashboard views and dashboard widgets.
-- Routines and [Knowledge Base](app:wiki) pages.
+- [Scheduled automations](/docs/app-routines) and [Knowledge Base](app:wiki) pages.
 
-Members, invitations, roles, API keys, webhooks and connected accounts are not moved to Trash: deleting them changes access, so it takes effect immediately.
+Members, invitations, roles, API keys, webhooks and connected accounts are not moved to Trash: deleting them changes access, so it takes effect immediately. The other [automations](/docs/app-automations), which run a chain of steps, do not go to Trash either: deleting one removes it and its run history for good. Switch it off instead if you may need it again.
 
-While an item is in Trash it is gone everywhere else: lists, search, totals and calculations, widgets, filters, exports, Mate, the API and MCP no longer see it, and routines and webhooks do not fire for it.
+While an item is in Trash it is gone everywhere else: lists, search, totals and calculations, widgets, filters, exports, Mate, the API and MCP no longer see it, and automations and webhooks do not start for it.
 
 ## Who sees what in Trash? [#who-sees-what]
 
-Everyone finds **Trash** in the sidebar. You see the items you could see and delete: records and configuration you may delete, Knowledge Base pages if your role may delete them, routines if you have the **Admin** role, and your own saved views and widgets, which stay personal in Trash too. Each row shows the item, its kind, who deleted it, when, and how many days are left before it is deleted permanently. In [Filter](app:trash?focus=filter), search for items and narrow them by kind or list.
+Everyone finds **Trash** in the sidebar. You see the items you could see and delete: records and configuration you may delete, Knowledge Base pages if your role may delete them, scheduled automations if you have the **Admin** role, and your own saved views and widgets, which stay personal in Trash too. Each row shows the item, its kind, who deleted it, when, and how many days are left before it is deleted permanently. In [Filters](app:trash?focus=filter), search for items and narrow them by kind or list.
 
 ## How do I restore a deleted item? [#how-do-i-restore]
 
-Open [Trash](app:trash), hover the row and click **Restore**, or select several rows and click **Restore** in the selection bar. Restoring needs the same access as deleting did. A restored record comes back with its values, links and sub-list rows. A link to a record that was deleted permanently in the meantime cannot come back; the message after restoring says how many links were dropped. A large restore runs in the background: the record shows **Restoring…** until it is done. A record whose list is itself in Trash can be restored only after its list, and a routine stays in Trash while its owner already has all the routines their plan includes.
+Open [Trash](app:trash), open the menu of the row with the **···** button that appears when you hover it, with a right-click or, on a touch screen, with a long press, and choose **Restore**; or select several rows and click **Restore** in the selection bar. Restoring needs the same access as deleting did. A restored record comes back with its values, links and sub-list rows. A link to a record that was deleted permanently in the meantime cannot come back; the message after restoring says how many links were dropped. A large restore runs in the background: the record shows **Restoring…** until it is done. A record whose list is itself in Trash can be restored only after its list, and a scheduled automation stays in Trash while its owner already has all the scheduled automations their plan includes.
 
-If another workspace change holds the write lock, restore returns a busy response after about five seconds without changing the Trash item. Try again after that change finishes.
+If another large change is running in the workspace, the restore stops after about five seconds and nothing changes. Try again when that change is done.
 
-Deleting a field in [Data model](app:configure) removes saved-view filters, columns, sorts and grouping that use it. The delete preview and result name the affected views and widgets. Restoring the field does not recreate those settings. If you restore a saved view after its field was deleted, `droppedViewReferences` reports what was removed; the Trash message shows the counts. Recreate the settings after restoring the field.
+Deleting a field in [Data model](app:configure) removes saved-view filters, columns, sorts and grouping that use it. The delete preview and result name the affected views and widgets. Restoring the field does not recreate those settings. If you restore a saved view after its field was deleted, the Trash message shows how many settings were removed (over REST and MCP, `droppedViewReferences` lists them). Recreate the settings after restoring the field.
 
 A restored calculated field gets its values again from the current values and links of each record, including changes made while it was in Trash; a field that saves its value at a moment, such as when the record is created, keeps the values it saved before. A calculated field stays in Trash while a field, relationship or list it reads is still there, and so does an item that no longer fits the current setup or data, for example a required field that records created in the meantime leave empty. Select a calculated field together with what it reads and restore them in one step, in any order. When the restore recalculates many records it runs in the background, and records, views or other items selected with it stay in Trash until it is done; restore them again afterwards.
 
@@ -38,7 +38,7 @@ A link to a list that is in Trash, for example a bookmark of a deleted Projects 
 
 ## How do I delete something permanently? [#how-do-i-delete-permanently]
 
-In [Trash](app:trash), hover the row and click **Delete permanently**, or select several rows and click **Delete permanently** in the selection bar. The confirmation lists exactly what disappears, such as the number of records per list and links. Permanent deletion cannot be undone. It also erases the record's field values from its history; the history keeps only who changed it and when.
+In [Trash](app:trash), open the menu of the row (**···**, a right-click or a long press) and choose **Delete permanently**, or select several rows and click **Delete permanently** in the selection bar. The confirmation lists exactly what disappears, such as the number of records per list and links. Permanent deletion cannot be undone. It also erases the record's field values from its history; the history keeps only who changed it and when.
 
 Members with the **Admin** role can remove everything they see in Trash at once with **Empty trash** in the **More actions** menu of [Trash](app:trash), shown only while Trash has items. To confirm, type **empty trash**.
 

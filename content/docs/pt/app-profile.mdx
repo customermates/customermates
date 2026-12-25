@@ -23,15 +23,15 @@ Altere qualquer campo em [Perfil e preferências](app:settings/profile) e clique
 | [Formato regional](app:settings/profile?focus=formatting-locale) | As mesmas opções; define como números, datas e valores são escritos, independentemente do idioma de exibição. **Sistema** segue o idioma de exibição |
 | [Tema](app:settings/profile?focus=theme) | **Sistema**, **Escuro** ou **Claro** |
 
-**Tema** e **Idioma** também podem ser alterados no menu pessoal. O cabeçalho acima do formulário mostra seu e-mail, o status de verificação, o status de membro e a função; aqui eles são somente leitura. A função e o status, assim como seu nome e avatar, também podem ser definidos por um membro com **Editar** em **Membros e funções** em [Membros](app:settings/members); essa alteração vale apenas naquele espaço de trabalho.
+**Tema** e **Idioma** também podem ser alterados no menu pessoal. O cabeçalho acima do formulário mostra seu e-mail e se ele está confirmado, o status de membro e a função; aqui eles são somente leitura. A função e o status, assim como seu nome e avatar, também podem ser definidos por um membro com **Editar** em **Membros e funções** em [Membros](app:settings/members); essa alteração vale apenas naquele espaço de trabalho.
 
 ### Como desativo os atalhos de uma tecla? [#keyboard-shortcut-preferences]
 
 Desative **Atalhos de uma tecla** na caixa de diálogo **Atalhos de teclado** (pressione ? ou escolha **Atalhos de teclado** no menu pessoal). Isso desativa C, /, V, ? e as sequências com G, o que ajuda com entrada por voz ou teclas pressionadas sem querer. Os atalhos com Cmd/Ctrl e Esc continuam funcionando. A lista completa está em [Atalhos de teclado](/docs/app-dashboard#keyboard-shortcuts).
 
-### Como verifico meu endereço de e-mail ou reenvio o e-mail de verificação? [#how-do-i-verify-my-email-address]
+### Como confirmo meu endereço de e-mail ou reenvio o e-mail de confirmação? [#how-do-i-verify-my-email-address]
 
-Enquanto seu endereço não estiver confirmado, seu avatar na barra lateral e a entrada **Perfil e preferências** no menu pessoal mostram **E-mail não confirmado**; Perfil e preferências então oferece [Confirmar endereço de e-mail](app:settings/profile?focus=verify-email), que envia um código de 6 dígitos por e-mail e abre um campo para digitá-lo. O código vale por 15 minutos, e **Enviar novo código** envia outro. Uma conta nova funciona por 24 horas sem confirmação; depois disso, todas as páginas levam à tela de confirmação até você digitar um código nela.
+Com e-mail e senha, você confirma seu endereço uma única vez, antes do primeiro login: digite o código de 6 dígitos do e-mail de confirmação no navegador em que você se cadastrou. O código vale por 15 minutos, e **Enviar novo código** envia outro. Até lá, o login com a senha é recusado com a mesma mensagem de uma senha errada. Se a página que pede o código não estiver mais aberta, escolha **Link mágico** na página de login: o link que você recebe por e-mail faz o login e também confirma o endereço. O Google e a Microsoft normalmente confirmam o endereço por conta própria. Se você entrou com um endereço não confirmado, seu avatar na barra lateral e a entrada **Perfil e preferências** no menu pessoal mostram **E-mail não confirmado**; Perfil e preferências então oferece [Confirmar endereço de e-mail](app:settings/profile?focus=verify-email), que envia um código por e-mail e abre um campo para digitá-lo. Assim você pode usar o aplicativo até 24 horas depois da criação da conta; depois disso, todas as páginas levam à tela **Confirmação de e-mail** até você digitar um código nela.
 
 ### O que não posso alterar aqui, como minha senha? [#what-can-i-not-change-here]
 
@@ -39,26 +39,26 @@ Não há configuração para senha, endereço de e-mail, fuso horário nem para 
 
 ## E-mails de notificação [#notification-emails]
 
-O cartão **E-mails de notificação** em [Perfil e preferências](app:settings/profile) é uma tabela com uma linha por tipo de notificação: **Vencem hoje**, **Respostas recebidas** e **Alertas de automação**. Cada linha oferece três escolhas, **E-mail imediato**, **Resumo diário** e **Sem e-mail**, e uma mudança é salva na hora. **Pausar os e-mails deste espaço de trabalho até** retém todos os e-mails de notificação deste espaço de trabalho até o dia escolhido. A pausa vale em todos os seus dispositivos, suas escolhas acima continuam como estão e os e-mails voltam quando esse dia começa no seu fuso horário. As escolhas e a pausa valem para este espaço de trabalho; seus outros espaços de trabalho mantêm as próprias. Todo e-mail de notificação termina com o motivo de você recebê-lo e dois links, **Desativar este tipo** e **Gerenciar notificações**; veja [Como funcionam as notificações e as preferências de e-mail?](/docs/app-automations#how-do-notifications-work).
+O cartão **E-mails de notificação** em [Perfil e preferências](app:settings/profile) é uma tabela com uma linha por tipo de notificação: **Vencem hoje**, **Respostas recebidas** e **Alertas de automação**. Cada linha oferece três escolhas, **E-mail imediato**, **Resumo diário** e **Sem e-mail**, e uma mudança é salva na hora. **Pausar os e-mails deste espaço de trabalho até** retém todos os e-mails de notificação deste espaço de trabalho até o dia escolhido. A pausa vale em todos os seus dispositivos, suas escolhas acima continuam como estão e os e-mails voltam quando esse dia começa no seu fuso horário. As escolhas e a pausa valem para este espaço de trabalho; seus outros espaços de trabalho mantêm as próprias. Todo e-mail de notificação termina com o motivo de você recebê-lo, um link que desativa o tipo dele (**Desativar este tipo** ou, em um e-mail sobre vários tipos, um link por tipo, como "Desativar: Vencem hoje") e **Gerenciar notificações**; veja [Como funcionam as notificações e as preferências de e-mail?](/docs/app-automations#how-do-notifications-work).
 
 ## Chaves de API [#api--connectors-tab]
 
 [Chaves de API](app:settings/api-keys), em Conexões, lista apenas as suas próprias chaves do espaço de trabalho atual, e cada chave age somente no espaço de trabalho em que foi criada. Clique em [Nova chave de API](app:settings/api-keys?focus=generate) (exige **Criar** em **API e webhooks**) e escolha um dos dois caminhos:
 
 - **Chave de API padrão**: um **Nome** e uma data opcional em **Expira em**, de 1 a 365 dias à frente (padrão **Nunca expira**). A chave aparece uma única vez, então copie-a imediatamente.
-- **Conexões rápidas**: blocos para **Claude**, **ChatGPT & Codex**, **Cursor** e **Gemini**. As configurações locais (Claude Code ou Desktop, Codex, Cursor, Gemini) criam uma chave com o nome do cliente que expira após 365 dias e mostram o trecho de configuração com a chave já preenchida. Os métodos da conta do Claude e do aplicativo do ChatGPT usam o conector hospedado e não criam chave.
+- **Conexões rápidas**: escolha **Claude**, **ChatGPT & Codex**, **Cursor**, **Gemini**, **Grok**, **Langdock** ou **Outro cliente MCP**. As configurações locais (Claude Code ou Desktop, Codex, Cursor, Gemini) criam uma chave com o nome do cliente que expira após 365 dias e mostram o trecho de configuração com a chave já preenchida. As demais configurações mostram a URL para colar, conectam por OAuth e não criam chave.
 
-O cartão de uma chave mostra **Criado em**, **Expira em** e **Último uso**; abra-o para **Excluir** a chave (exige **Excluir**), o que a interrompe na hora. Para fazer a rotação, crie uma nova chave, atualize o cliente e depois exclua a antiga. Remover **Acesso de leitura** **Todos** em **API e webhooks** de uma função interrompe as chaves dos membros dela, tanto para MCP quanto para REST; definir um membro como **Inativo** em [Membros](app:settings/members) também interrompe todas as chaves dele. Regras completas: [Chaves de API](/docs/api-keys).
+A lista mostra quando cada chave foi criada, os primeiros caracteres dela, **Último uso** e **Expira**. Clique em uma chave para ver os detalhes; **Excluir** ali ou no menu no fim da linha dela (exige **Excluir**) a interrompe na hora. Para fazer a rotação, crie uma nova chave, atualize o cliente e depois exclua a antiga. Remover **Acesso de leitura** **Todos** em **API e webhooks** de uma função interrompe as chaves dos membros dela, tanto para MCP quanto para REST; definir um membro como **Inativo** em [Membros](app:settings/members) também interrompe todas as chaves dele. Regras completas: [Chaves de API](/docs/api-keys).
 
 ## Caixa de entrada e calendário [#channels-tab]
 
 Conectar um canal aqui, por exemplo o WhatsApp, traz as conversas dele para a [Caixa de entrada](app:inbox).
 
-[Caixa de entrada e calendário](app:settings/channels), em Conexões, lista primeiro suas contas de e-mail, LinkedIn, WhatsApp, Instagram, Telegram e Messenger, depois todos os canais que um colega compartilhou. Quando canais mostram **Reconexão necessária**, **Problema de permissão** ou **Erro**, a entrada Conexões mostra a quantidade. Clicar em um cartão abre a caixa de diálogo do canal com as abas **Detalhes** (provedor, status, **Visibilidade**, proprietário, pastas, conectado e última sincronização), **E-mail** e **Pastas**. Qualquer que seja sua função, você só pode alterar canais que são seus. Cada canal pertence ao espaço de trabalho em que você o conectou.
+[Caixa de entrada e calendário](app:settings/channels), em Conexões, lista primeiro suas contas de e-mail, LinkedIn, WhatsApp, Instagram, Telegram e Messenger, depois todos os canais que um colega compartilhou. Quando canais mostram **Reconexão necessária**, **Problema de permissão** ou **Erro**, a entrada Conexões mostra a quantidade. Clicar em uma linha abre a caixa de diálogo do canal com as abas **Detalhes** (provedor, status, **Visibilidade**, proprietário, pastas, conectado e última sincronização), **E-mail** e **Pastas**. Qualquer que seja sua função, você só pode alterar canais que são seus. Cada canal pertence ao espaço de trabalho em que você o conectou.
 
 ### Quem pode conectar contas? [#who-can-use-channels]
 
-Ver **Caixa de entrada e calendário** exige **Acesso de leitura** **Todos** em **Mensagens da caixa de entrada**; conectar exige **Criar**, alterar, reativar ou ressincronizar exige **Editar**, e desconectar exige **Excluir**. O plano precisa incluir mensagens (Pro, Business, Max, Enterprise ou um período de teste); no Starter, a página mostra **Faça upgrade do seu plano**, que abre [Faturamento](app:settings/billing). Toda ação, exceto desconectar, também exige uma assinatura ativa ou um período de teste em andamento. Instalações com hospedagem própria não têm **Caixa de entrada e calendário**.
+Ver **Caixa de entrada e calendário** exige **Acesso de leitura** **Todos** em **Mensagens da caixa de entrada**; conectar exige **Criar**, alterar, reativar ou ressincronizar exige **Editar**, e desconectar exige **Excluir**. O plano precisa incluir mensagens (Pro, Business, Max, Enterprise ou um período de teste); no Free e no Starter, a seção mostra **Faça follow-up pelo LinkedIn e por e-mail** com **Fazer upgrade para o plano Pro**, que abre [Faturamento](app:settings/billing). Toda ação, exceto desconectar, também exige uma assinatura ativa ou um período de teste em andamento. Instalações com hospedagem própria não têm **Caixa de entrada e calendário**.
 
 ### Como conecto um canal? [#how-do-i-connect-a-channel]
 
@@ -66,7 +66,7 @@ Clique em [Conectar conta](app:settings/channels?focus=connect) e escolha uma en
 
 | Entrada | Conecta |
 |---|---|
-| **Gmail**, **Outlook** | E-mail, calendário ou ambos; o **Provedor** no cartão indica qual |
+| **Gmail**, **Outlook** | E-mail, calendário ou ambos; as etiquetas **E-mail** e **Calendário** na linha da conta indicam qual |
 | **IMAP** | Qualquer outra conta de e-mail por IMAP e SMTP |
 | **WhatsApp** | Sua conta do WhatsApp, por QR code |
 | **LinkedIn (Classic)**, **LinkedIn (Classic e Sales Navigator)**, **LinkedIn (Classic e Recruiter)** | Sua conta do LinkedIn, opcionalmente com Sales Navigator ou Recruiter |
@@ -77,7 +77,7 @@ A aba atual vai para uma página de conexão segura (30 minutos para concluir) e
 
 ### Quantos canais posso conectar? [#how-many-channels-can-i-connect]
 
-Por membro: Starter [[commercial.entitlement.starter.includedAccountsPerUser]], Pro [[commercial.entitlement.pro.includedAccountsPerUser]], Business [[commercial.entitlement.business.includedAccountsPerUser]], Max [[commercial.entitlement.max.includedAccountsPerUser]], Enterprise [[commercial.entitlement.enterprise.includedAccountsPerUser]]; um período de teste conta como Pro. Todo canal que é seu conta até você desconectá-lo, exceto os canais com status **Excluída**; os canais compartilhados por colegas nunca contam. No limite do Pro, **Conectar conta** oferece **Ver planos**, que abre [Faturamento](app:settings/billing). Após um downgrade, os canais mais recentes de cada membro acima da cota passam ao status **Excluída** e os membros com a função **Administrador** recebem um e-mail.
+Por membro: Starter [[commercial.entitlement.starter.includedAccountsPerUser]], Pro [[commercial.entitlement.pro.includedAccountsPerUser]], Business [[commercial.entitlement.business.includedAccountsPerUser]], Max [[commercial.entitlement.max.includedAccountsPerUser]], Enterprise [[commercial.entitlement.enterprise.includedAccountsPerUser]]; um período de teste conta como Pro. Todo canal que é seu conta até você desconectá-lo, exceto os canais com status **Excluída**; os canais compartilhados por colegas nunca contam. No limite do Pro, escolher uma entrada em **Conectar conta** abre **Faça upgrade para conectar mais contas** com **Fazer upgrade para o plano Business**, que abre [Faturamento](app:settings/billing). Após um downgrade, os canais mais recentes de cada membro acima da cota passam ao status **Excluída** e os membros com a função **Administrador** recebem um e-mail.
 
 ### O que cada status de canal significa? [#what-does-each-status-mean]
 
@@ -98,7 +98,7 @@ Para contas de e-mail que informam pastas, a aba **Pastas** tem uma chave por pa
 
 ### Como altero a fonte, a cor dos links e a assinatura dos e-mails enviados? [#email-appearance-and-signature]
 
-A aba **E-mail** aparece nas contas Gmail, Outlook e IMAP que são suas (editar exige **Editar**) e é gravada com **Salvar configurações de e-mail**.
+A aba **E-mail** aparece nas contas Gmail, Outlook e IMAP que são suas (editar exige **Editar**) e é gravada com **Salvar**.
 
 | Campo | Opções (padrão) |
 |---|---|

@@ -155,7 +155,7 @@ La distribuzione tracciata contiene:
 - i record di base per contatti, organizzazioni, trattative, servizi e attività, più le liste che aggiungi; e
 - REST, webhook e [accesso MCP per client IA esterni](/docs/mcp).
 
-Il file Compose non include n8n, un modello IA, un fornitore per l’invio delle e-mail né un worker separato. Le e-mail di autenticazione richiedono comunque il servizio di invio esterno configurato. Se colleghi un fornitore, gestisci quell’integrazione separatamente e dovresti controllare i dati che riceve.
+Il file Compose non include n8n, un modello IA, un fornitore per l’invio delle e-mail né un worker separato. Senza una chiave Resend non parte alcuna e-mail, e il log dell’app mostra ogni codice di conferma. Se colleghi un fornitore, gestisci quell’integrazione separatamente e dovresti controllare i dati che riceve.
 
 <AcquisitionCallout
   title="Il confine della distribuzione è più piccolo del confine dell’intero sistema"

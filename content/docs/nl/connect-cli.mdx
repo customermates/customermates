@@ -11,7 +11,7 @@ Customermates is het source-available, AI-native CRM. Na het koppelen leest en s
 
 Open in Customermates [Koppelingen](app:settings/api-keys), klik op [Nieuwe API-sleutel](app:settings/api-keys?focus=generate) en kies **Standaard API-sleutel**. Geef de sleutel de naam van de client (bijvoorbeeld `Claude Code`); zonder waarde bij **Verloopt over** verloopt hij nooit. De sleutel van 64 tekens wordt maar één keer getoond, dus kopieer hem meteen. **Snelle koppelingen** in hetzelfde dialoogvenster doet dit voor je: het geeft de sleutel de naam van de client, laat hem na 365 dagen verlopen en toont het installatiefragment met de sleutel al ingevuld en de vervaldatum eronder.
 
-Om een sleutel aan te maken heb je **Aanmaken** nodig op de rij **API en webhooks** van je rol, en voor de pagina zelf **Leestoegang** **Alle** op die rij; de ingebouwde rol **Beheerder** heeft beide. Een sleutel erft de rechten van de gebruiker die hem heeft aangemaakt; je kunt rechten niet per sleutel beperken. Maak één sleutel per client aan, zodat je er één kunt intrekken zonder de andere aan te raken; het auditlog noteert de gebruiker van wie een sleutel is, niet de sleutel zelf. API-sleutels en MCP werken op elk abonnement en op zelf gehoste instanties. Details: [API-sleutels](/docs/api-keys).
+Om een sleutel aan te maken heb je **Aanmaken** nodig op de rij **API en webhooks** van je rol, en het onderdeel **API-sleutels** verschijnt alleen met **Leestoegang** **Alle** op die rij; de ingebouwde rol **Beheerder** heeft beide. Een sleutel erft de rechten van de gebruiker die hem heeft aangemaakt; je kunt rechten niet per sleutel beperken. Maak één sleutel per client aan, zodat je er één kunt verwijderen zonder de andere aan te raken; het **Auditlog** en de geschiedenis van een record tonen de gebruiker van wie een sleutel is en, na "via", de naam van de sleutel. API-sleutels en MCP werken op elk abonnement en op zelf gehoste instanties. Details: [API-sleutels](/docs/api-keys).
 
 ## Claude Code [#claude-code]
 
@@ -83,7 +83,7 @@ De server levert verbindingsinstructies die zijn toolaanbod, de veiligheidsregel
 
 Voor de antwoordprompt moet je op Customermates Cloud vanaf Pro een kanaal hebben gekoppeld; het concept blijft in het gesprek staan tot jij het controleert en verstuurt.
 
-Elke werkruimte definieert zijn eigen recordtypen, zoals contacten, deals of taken, en ook attributen zoals de fase van een deal of de prioriteit van een taak hangen af van de configuratie van de werkruimte. Roep `discover_record_types` aan en daarna `get_record_model` voor de relevante type-ID's voordat je schrijft.
+Elke werkruimte definieert zijn eigen lijsten, zoals contacten, deals of taken, en ook velden zoals de fase van een deal of de prioriteit van een taak hangen af van de configuratie van de werkruimte. Roep `discover_record_types` aan en daarna `get_record_model` voor de relevante type-ID's voordat je schrijft.
 
 ## Problemen oplossen [#troubleshooting]
 
@@ -93,7 +93,7 @@ Elke werkruimte definieert zijn eigen recordtypen, zoals contacten, deals of tak
 | Claude Desktop | Toolspaneel leeg na het wijzigen van de configuratie | Claude Desktop herlaadt MCP-configuraties niet direct | Sluit de app helemaal af (⌘Q) en open hem opnieuw |
 | Codex | TOML-parseerfout | Waarden in inline-tabellen gebruiken `=`, geen `:` | Controleer de regel `env_http_headers = { ... }` |
 | Alle | De client kan geen verbinding maken of toont geen tools; de server antwoordt met HTTP `401` | De sleutel is onjuist of afgekapt, of een sleutel die werkte is verlopen (sleutels uit **Snelle koppelingen** verlopen na 365 dagen) of verwijderd. De server controleert de header `x-api-key` bij elk verzoek en antwoordt met `401` en een `WWW-Authenticate`-header voordat er een tool wordt getoond, ook voor het opzoeken van documentatie | Maak een nieuwe sleutel aan onder [Koppelingen](app:settings/api-keys), plak alle 64 tekens en werk de client bij |
-| Alle | Een verbinding die werkte mislukt nu met "Je account is inactief in deze werkruimte. Vraag een beheerder om het opnieuw te activeren." | De eigenaar van de sleutel is op **Inactief** gezet | Een lid met **Bewerken** op **Leden & rollen** zet die persoon onder [Leden](app:settings/members) terug op **Actief**, en de bestaande sleutel werkt weer |
+| Alle | Een verbinding die werkte, mislukt nu; de server antwoordt met HTTP `403` en `error: inactive_user` | De eigenaar van de sleutel is op **Inactief** gezet | Een lid met **Bewerken** op **Leden & rollen** zet die persoon onder [Leden](app:settings/members) terug op **Actief**, en de bestaande sleutel werkt weer |
 | Alle | Het bijwerken van een relatie wordt geweigerd | Een relatie-ID of eindpunt ontbreekt of is niet toegankelijk | Vraag de agent om `get_record_model` te lezen en daarna `mutate_crm_record` te gebruiken met `link` of `unlink` en stabiele recordverwijzingen |
 
 ## Volgende stappen [#next]

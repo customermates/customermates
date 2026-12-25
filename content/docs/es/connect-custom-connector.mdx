@@ -3,7 +3,7 @@ title: Conectar Claude y ChatGPT (conector personalizado)
 description: "Añade Customermates a Claude (web, escritorio, móvil) o ChatGPT como conector MCP personalizado: acceso con OAuth, sin clave de API y alternativa de cabecera."
 ---
 
-Customermates es un CRM autoalojable pensado para la IA, que tu IA maneja directamente por MCP. El conector personalizado es la forma más sencilla de conectarte: pega una URL, inicia sesión en Customermates y aprueba el acceso. No hay ninguna clave de API que copiar, ningún archivo de configuración que editar ni ningún adaptador que instalar. Autorizas una vez y la conexión se mantiene.
+Customermates es un CRM autoalojable pensado para la IA, que tu IA maneja directamente por MCP. El conector personalizado es la forma más sencilla de conectarte: pega una URL, inicia sesión en Customermates y aprueba el acceso. No hay ninguna clave de API que copiar, ningún archivo de configuración que editar ni ningún adaptador que instalar. Autorizas una vez y la conexión se mantiene. Lo que Claude puede hacer en tu CRM una vez conectado está en la página [CRM para Claude](/features/claude-crm), y la lectura de tus conversaciones de LinkedIn se explica en [conectar LinkedIn con Claude](/features/claude-linkedin).
 
 Es la vía recomendada para **Claude** (web, escritorio y móvil) y **ChatGPT**. En una CLI o en un editor (Claude Code, Codex, Cursor, Gemini CLI), usa en su lugar [el método con clave de API](/docs/connect-cli).
 
@@ -17,7 +17,7 @@ Hay una sola URL para toda tu cuenta:
 <BASE_URL>/api/v1/mcp
 ```
 
-`<BASE_URL>` es la dirección con la que abres Customermates, en la nube o en tu propia instancia. No hace falta que la armes tú: Customermates la muestra con un botón de copiar en [Conexiones](app:settings/api-keys) cuando haces clic en [Nueva clave de API](app:settings/api-keys?focus=generate) y eliges **Claude** y después **Cuenta de Claude** (o **ChatGPT & Codex** y después **App de ChatGPT**), y en el paso inicial **Conecta la IA que ya utilizas**.
+`<BASE_URL>` es la dirección con la que abres Customermates, en la nube o en tu propia instancia. No hace falta que la armes tú: Customermates la muestra con un botón de copiar en [Conexiones](app:settings/api-keys) cuando haces clic en **Conectar una app** y eliges **Claude** → **Cuenta de Claude**, **ChatGPT & Codex** → **App de ChatGPT**, **Grok**, **Langdock** u **Otro cliente MCP**. El texto para copiar en `<BASE_URL>/connect-agent` también la contiene.
 
 Un solo conector cubre todos los espacios de trabajo a los que perteneces. Lo apruebas una vez para tu cuenta, y tu IA indica el espacio de trabajo en cada llamada, o te pregunta cuál quieres decir cuando tienes varios. Un espacio de trabajo al que te unes o que creas más adelante funciona sin volver a conectar. Los conectores que añadiste antes con la dirección propia de un espacio de trabajo siguen funcionando y quedan fijados a ese espacio. Lo mismo ocurre con las conexiones que aprobaste antes de que existieran las conexiones de toda la cuenta: quedan fijadas al espacio de trabajo que elegiste entonces. Para que una conexión así pueda elegir entre todos tus espacios de trabajo, elimina el conector y vuelve a conectarlo.
 
@@ -44,7 +44,7 @@ De vuelta en Claude, Customermates aparece con sus herramientas en la lista.
 
 Añádelo una vez y se sincroniza con Claude en la web, en el escritorio y en el móvil. La conexión está vinculada a tu cuenta de Claude, no a un solo dispositivo, y se renueva en segundo plano.
 
-Con un solo clic: en Customermates, abre [Conexiones](app:settings/api-keys), haz clic en [Nueva clave de API](app:settings/api-keys?focus=generate), elige **Claude** en **Conexiones rápidas**, después **Cuenta de Claude**, y haz clic en **Añadir a Claude**. Se abre el cuadro de Claude para añadir un conector, ya rellenado con la URL y el nombre de conector **Customermates** (solo Claude web y Teams). El paso inicial **Conecta la IA que ya utilizas** ofrece el mismo botón. **Nueva clave de API** requiere **Crear** en **API y webhooks**; sin ese permiso, pega la URL como se explica arriba.
+Con un solo clic: en Customermates, abre [Conexiones](app:settings/api-keys), haz clic en **Conectar una app**, elige **Claude**, después **Cuenta de Claude**, y haz clic en **Añadir a Claude**. Se abre el cuadro de Claude para añadir un conector, ya rellenado con la URL y el nombre de conector **Customermates** (solo Claude web y Teams). En `<BASE_URL>/connect-agent`, **Abrir en Claude** inicia un chat con un prompt que contiene la URL. **Nueva clave de API** requiere **Crear** en **API y webhooks**; sin ese permiso, pega la URL como se explica arriba.
 
 ## ¿Cómo conecto ChatGPT? [#chatgpt]
 
@@ -64,7 +64,7 @@ Sí. Añade el conector de la misma manera, pero autentícate con una cabecera:
 
 <Steps>
 <Step title="Crea una clave">
-En Customermates, abre [Conexiones](app:settings/api-keys), haz clic en **Nueva clave de API** y elige **Clave de API estándar**. Copia de inmediato la cadena de 64 caracteres: se muestra una sola vez. Para crear una clave necesitas **Crear** en la fila **API y webhooks** de tu rol, y para la propia página necesitas **Acceso de lectura** **Todos** en esa fila; el rol integrado **Administrador** tiene ambos. Consulta [Claves de API](/docs/api-keys).
+En Customermates, abre [Conexiones](app:settings/api-keys), haz clic en **Nueva clave de API** y elige **Clave de API estándar**. Copia de inmediato la cadena de 64 caracteres: se muestra una sola vez. Para crear una clave necesitas **Crear** en la fila **API y webhooks** de tu rol, y la sección **Claves de API** solo aparece con **Acceso de lectura** **Todos** en esa fila; el rol integrado **Administrador** tiene ambos. Consulta [Claves de API](/docs/api-keys).
 </Step>
 <Step title="Autentícate con una cabecera">
 En el formulario del conector, define **Authentication: Header**, **Header name: `x-api-key`** y **Header value:** tu clave.
@@ -91,7 +91,7 @@ Haz clic en **Aprobar**, o en **Denegar** para rechazar.
 
 Vuelves a tu IA, conectada, con las herramientas de Customermates en la lista.
 
-Un espacio de trabajo que la aplicación no puede usar aparece con el motivo: tu solicitud para unirte está esperando aprobación, tu acceso está desactivado, tu rol no tiene **Acceso de lectura** **Todos** en **API y webhooks**, el espacio de trabajo no tiene una suscripción activa, o hay que aceptar unas condiciones actualizadas. Aun así puedes aprobar, y también cuando todavía no tienes ningún espacio de trabajo: un acceso sin ningún espacio de trabajo también puede aprobar y, en Cloud, acepta las condiciones en la pantalla de consentimiento. En Cloud, tu IA puede entonces crear el primer espacio de trabajo por ti.
+Un espacio de trabajo que la aplicación no puede usar aparece con el motivo: tu solicitud para unirte está esperando aprobación, tu acceso está desactivado, tu rol no tiene **Acceso de lectura** **Todos** en **API y webhooks**, el espacio de trabajo no tiene una suscripción activa, o hay que aceptar unas condiciones actualizadas. Aun así puedes aprobar mientras la aplicación pueda usar al menos uno de tus espacios de trabajo. Si no puede usar ninguno, la pantalla no tiene el botón **Aprobar** y dice «Ninguno de tus espacios de trabajo se puede usar por MCP en este momento. El motivo aparece junto a cada uno.» También puedes aprobar antes de tener un espacio de trabajo: en Cloud aceptas las condiciones en la pantalla de consentimiento y después tu IA puede crear el primer espacio de trabajo por ti.
 
 El conector acepta cualquier cliente, así que la pantalla de consentimiento es el filtro. Aprueba solo una conexión que hayas iniciado tú y haz clic en **Denegar** ante cualquier otra que no hayas iniciado. Conectar por OAuth no requiere una clave de API, pero en cada espacio de trabajo tu rol necesita **Acceso de lectura** **Todos** en **API y webhooks**, como en toda conexión MCP; un espacio donde falta aparece como uno que la aplicación no puede usar.
 
@@ -101,7 +101,7 @@ El conector acepta cualquier cliente, así que la pantalla de consentimiento es 
 - Se renueva en segundo plano. Úsala dentro de cualquier ventana de 30 días y nunca tendrás que volver a autorizar; si pasa más tiempo inactiva, apruebas una vez más.
 - Cada llamada se ejecuta como el usuario de Customermates que aprobó, con el rol de ese usuario en el espacio de trabajo que nombra la llamada. Las claves de API funcionan igual: heredan los permisos del usuario propietario en el espacio de trabajo en el que se crearon, y no existe un alcance por clave.
 - El espacio de trabajo se elige en cada llamada, no una sola vez. Toda herramienta admite un argumento opcional `workspace`, el slug o el id del espacio de trabajo. Si la conexión puede usar exactamente un espacio, una llamada sin él usa ese. Si puede usar varios, una llamada sin él se rechaza con una lista de tus espacios de trabajo y la petición de indicar `workspace`, así que nada acaba por defecto en el espacio equivocado. Consulta [cómo elige el agente el espacio de trabajo](/docs/mcp#choosing-the-workspace) y [Espacios de trabajo](/docs/app-workspaces#which-workspace-do-api-keys-and-connections-use).
-- Si ese usuario pasa a **Inactivo** en un espacio de trabajo, toda llamada que lo nombre y lea o cambie datos del espacio falla con «Tu cuenta está inactiva en este espacio de trabajo. Pide a un administrador que la reactive.» hasta que un miembro con **Editar** en **Miembros y roles** lo vuelva a poner en **Activo**.
+- Si ese usuario pasa a **Inactivo** en un espacio de trabajo, toda llamada que nombre ese espacio y lea o cambie sus datos se rechaza hasta que un miembro con **Editar** en **Miembros y roles** vuelva a poner al usuario en **Activo**. Una conexión de toda la cuenta responde con «The workspace … cannot be used through MCP: your access to it is deactivated.»; una clave de API o una conexión fijada a ese espacio recibe HTTP `403` con `error: inactive_user`.
 
 ## ¿Qué pruebo primero? [#try-your-first-prompt]
 
@@ -114,15 +114,15 @@ El servidor envía sus instrucciones a tu IA al conectarse, así que el cliente 
 
 El prompt de respuesta necesita un canal conectado en Customermates Cloud a partir del plan Pro; el borrador queda esperando en la conversación hasta que lo revisas y lo envías.
 
-Cada espacio de trabajo define sus propios tipos de registro, como contactos, oportunidades o tareas, y los campos, como la etapa de una oportunidad o la prioridad de una tarea, también se configuran por espacio de trabajo. Pide a tu IA que llame a `discover_record_types` y a `get_record_model` para ver los campos pertinentes y los valores permitidos antes de escribir.
+Cada espacio de trabajo define sus propias listas, como contactos, oportunidades o tareas, y los campos, como la etapa de una oportunidad o la prioridad de una tarea, también se configuran por espacio de trabajo. Pide a tu IA que llame a `discover_record_types` y a `get_record_model` para ver los campos pertinentes y los valores permitidos antes de escribir.
 
 ## Confirmar llamadas a herramientas: ¿cuáles puedo permitir siempre? [#confirming-tool-calls]
 
 Customermates nunca interrumpe una llamada a una herramienta para pedir confirmación; lo hace tu cliente, y ahí lo controlas tú. En Claude: **Customize → Connectors → Customermates**, y define cada herramienta (o el grupo de solo lectura) en *Always allow* o *Ask*.
 
 - Las lecturas (`get_*`, `list_*`, `search_*`) llevan la marca de solo lectura, así que es seguro permitirlas.
-- Las herramientas que pueden eliminar llevan la marca destructiva e indican `IRREVERSIBLE`.
-- Las herramientas que solo crean, cambian o envían no llevan ninguna de las dos marcas; las herramientas combinadas con una acción de eliminación, como `manage_webhooks`, llevan la marca destructiva, y también `manage_team`, cuyo `remove_member` revoca el acceso de un miembro. Entre las herramientas sin marca están `send_email`, `send_chat_message`, `request_support`, `manage_social_relations`, `publish_social_post` y `comment_on_social_post`, que llegan a personas reales, y `move_email_thread`, que mueve correo en el buzón real.
+- Las herramientas que pueden eliminar o reemplazar algo, o que llegan a personas reales, llevan la marca destructiva, por ejemplo `mutate_crm_record`, `manage_webhooks`, `manage_team` (cuyo `remove_member` revoca el acceso de un miembro), `send_email`, `send_chat_message`, `request_support`, `manage_social_relations`, `publish_social_post` y `comment_on_social_post`. Cuando un efecto no se puede deshacer, la descripción lo dice con `IRREVERSIBLE` o `permanently`.
+- Las demás herramientas, como `save_message_draft`, `update_messaging_thread`, `create_workspace` y `move_email_thread` (que mueve correo en el buzón real), crean o cambian algo sin eliminarlo y no llevan ninguna de las dos marcas.
 
 Deja en *Ask* toda herramienta que no sea de solo lectura. La lista completa está en el [catálogo de herramientas MCP](/docs/mcp#tool-catalog).
 
@@ -135,13 +135,13 @@ Deja en *Ask* toda herramienta que no sea de solo lectura. La lista completa est
 | Se rechaza un espacio de trabajo por no ser utilizable | Tu solicitud para unirte está esperando, tu acceso está desactivado, tu rol no tiene **Acceso de lectura** **Todos** en **API y webhooks**, el espacio de trabajo no tiene una suscripción activa, o hay unas condiciones actualizadas pendientes | Corrige el motivo que muestra `list_workspaces`, por ejemplo pide a un administrador que te apruebe o que te dé el permiso; no hace falta volver a conectar |
 | Se rechaza una clave de API para otro `workspace` | Una clave de API queda fijada al espacio de trabajo en el que se creó | Crea una clave en el espacio de trabajo en el que quieres trabajar; una clave nunca llega a dos espacios |
 | El conector no lista ninguna herramienta y el servidor responde con HTTP `401` (ChatGPT con cabecera) | El valor de `x-api-key` es incorrecto, está truncado, caducado o eliminado | Crea una clave nueva en [Conexiones](app:settings/api-keys) y pega los 64 caracteres completos |
-| Toda llamada que lee o cambia datos del espacio de trabajo dice «Tu cuenta está inactiva en este espacio de trabajo. Pide a un administrador que la reactive.» | Tu usuario de Customermates se puso en **Inactivo** | Un miembro con **Editar** en **Miembros y roles** te vuelve a poner en **Activo** en [Miembros](app:settings/members) |
+| Toda llamada que lee o cambia datos del espacio de trabajo dice «… cannot be used through MCP: your access to it is deactivated.» o falla con HTTP `403` y `error: inactive_user` | Tu usuario de Customermates se puso en **Inactivo** | Un miembro con **Editar** en **Miembros y roles** te vuelve a poner en **Activo** en [Miembros](app:settings/members) |
 | No aparece la opción «Add custom connector» | Plan o política del espacio de trabajo | Claude Free permite un conector personalizado, así que quita antes otro. Para ChatGPT, OpenAI indica los planes Business, Enterprise y Edu. Consulta [el método CLI](/docs/connect-cli) |
 | Aprobado, pero no se conecta nada | Aprobaste desde otra cuenta | Inicia sesión en la cuenta de Customermates correcta y vuelve a intentarlo |
 | «Tool not found» | Caché del conector desactualizada | Quita el conector y vuelve a añadirlo |
 | El servidor rechaza una actualización de relación | Falta el ID de la relación o de un extremo, o no es accesible | Pide al agente que lea `get_record_model` y después use `mutate_crm_record` con `link` o `unlink` |
 | Se rechaza un campo de selección | El valor no está en la lista de opciones del campo | Pide al agente que llame antes a `get_record_model` |
-| Una herramienta de mensajería, calendario o redes sociales se rechaza con un mensaje sobre el plan | El espacio de trabajo no tiene un plan con mensajería (Starter, autoalojado, o sin suscripción ni prueba activas) | En Cloud, un miembro con **Editar** en **Empresa** elige Pro o superior en [Facturación](app:settings/billing). Las instancias autoalojadas no tienen mensajería; para estas herramientas usa Customermates Cloud |
+| Una herramienta de mensajería, calendario o redes sociales se rechaza con un mensaje sobre el plan | El espacio de trabajo no tiene un plan con mensajería (Free o Starter, o sin suscripción ni prueba activas) | En Cloud, un miembro con **Editar** en **Empresa** elige Pro o superior en [Facturación](app:settings/billing). Un servidor autoalojado no ofrece estas herramientas; para ellas usa Customermates Cloud |
 
 ## ¿Con un plan gratuito o en una CLI? [#on-a-free-plan-or-in-a-cli]
 
@@ -159,10 +159,10 @@ Para ChatGPT, OpenAI indica los planes Business, Enterprise y Edu para los servi
 
 **Grok Bot:** en **Connect apps**, elige **Add a custom connector**, escribe el nombre Customermates, elige el tipo **Remote HTTPS** y pega la URL como **Server URL**. Añade la cabecera HTTP `x-api-key` con una clave de API estándar ([claves de API](/docs/api-keys)) y elige **Add plugin**. Si lo prefieres, Grok Bot también puede trabajar en Customermates a través de su navegador.
 
-En Customermates, [Conexiones](app:settings/api-keys) → **Nueva clave de API** → **Grok** muestra la URL con un botón para copiarla. Fuentes: la [guía oficial de conectores de Grok](https://docs.grok.com/grok/connectors) y la [guía oficial de Grok Bot](https://docs.grok.com/grok-bot/computer-and-apps), comprobadas el 24 de noviembre de 2026.
+En Customermates, [Conexiones](app:settings/api-keys) → **Conectar una app** → **Grok** muestra la URL con un botón para copiarla. Fuentes: la [guía oficial de conectores de Grok](https://docs.grok.com/grok/connectors) y la [guía oficial de Grok Bot](https://docs.grok.com/grok-bot/computer-and-apps), comprobadas el 24 de noviembre de 2026.
 
 ## Langdock [#langdock]
 
 En Langdock, añade una integración MCP y pega la URL ([qué URL](#the-url)). Como método de autenticación elige **OAuth 2.0 (Dynamic Client Registration)**, guarda y conecta. Se abre una ventana de Customermates: inicia sesión y haz clic en **Aprobar**. Langdock muestra las herramientas de Customermates y eliges cuáles puede usar.
 
-Langdock bloquea por defecto las direcciones de red privadas e internas, así que una instancia autoalojada necesita una dirección HTTPS pública. En Customermates, [Conexiones](app:settings/api-keys) → **Nueva clave de API** → **Langdock** muestra la URL con un botón para copiarla. Fuente: la [guía oficial de MCP de Langdock](https://docs.langdock.com/en/using-langdock/guides/integrations/mcp/mcp), comprobada el 24 de noviembre de 2026.
+Langdock bloquea por defecto las direcciones de red privadas e internas, así que una instancia autoalojada necesita una dirección HTTPS pública. En Customermates, [Conexiones](app:settings/api-keys) → **Conectar una app** → **Langdock** muestra la URL con un botón para copiarla. Fuente: la [guía oficial de MCP de Langdock](https://docs.langdock.com/en/using-langdock/guides/integrations/mcp/mcp), comprobada el 24 de noviembre de 2026.

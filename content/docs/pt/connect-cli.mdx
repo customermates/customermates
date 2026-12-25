@@ -11,7 +11,7 @@ O Customermates é o CRM com hospedagem própria pensado para a IA. Depois de co
 
 No Customermates, abra [Conexões](app:settings/api-keys), clique em [Nova chave de API](app:settings/api-keys?focus=generate) e escolha **Chave de API padrão**. Dê a ela o nome do cliente (por exemplo `Claude Code`); sem uma data em **Expira em**, ela nunca expira. A chave de 64 caracteres aparece uma única vez, então copie-a na hora. **Conexões rápidas**, na mesma janela, faz isso por você: dá à chave o nome do cliente, define que ela expira em 365 dias e mostra o trecho de configuração com a chave já preenchida e a data de expiração logo abaixo.
 
-Criar uma chave exige **Criar** na linha **API e webhooks** da sua função, e a própria página exige **Acesso de leitura** **Todos** nessa linha; a função integrada **Administrador** tem as duas coisas. Uma chave herda as permissões do usuário que a criou; não há escopo por chave. Crie uma chave por cliente para poder revogar uma sem mexer nas outras; o registro de atividades anota o usuário a quem a chave pertence, não a chave em si. Chaves de API e MCP funcionam em todos os planos e em instâncias com hospedagem própria. Detalhes: [Chaves de API](/docs/api-keys).
+Criar uma chave exige **Criar** na linha **API e webhooks** da sua função, e a seção **Chaves de API** só aparece com **Acesso de leitura** **Todos** nessa linha; a função integrada **Administrador** tem as duas coisas. Uma chave herda as permissões do usuário que a criou; não há escopo por chave. Crie uma chave por cliente para poder excluir uma sem mexer nas outras; o **Registro de auditoria** e o histórico de um registro mostram o usuário a quem a chave pertence e, depois de "via", o nome da chave. Chaves de API e MCP funcionam em todos os planos e em instâncias com hospedagem própria. Detalhes: [Chaves de API](/docs/api-keys).
 
 ## Claude Code [#claude-code]
 
@@ -83,7 +83,7 @@ O servidor fornece instruções de conexão que descrevem o conjunto de ferramen
 
 O prompt de resposta precisa de um canal conectado no Customermates Cloud a partir do Pro; o rascunho fica na conversa até você revisar e enviar.
 
-Cada espaço de trabalho define os próprios tipos de registro, como contatos, negócios ou tarefas, e atributos como a etapa de um negócio ou a prioridade de uma tarefa também dependem da configuração do espaço de trabalho. Chame `discover_record_types` e depois `get_record_model` para obter os IDs de tipo relevantes antes de gravar.
+Cada espaço de trabalho define as próprias listas, como contatos, negócios ou tarefas, e campos como a etapa de um negócio ou a prioridade de uma tarefa também dependem da configuração do espaço de trabalho. Chame `discover_record_types` e depois `get_record_model` para obter os IDs de tipo relevantes antes de gravar.
 
 ## Solução de problemas [#troubleshooting]
 
@@ -93,7 +93,7 @@ Cada espaço de trabalho define os próprios tipos de registro, como contatos, n
 | Claude Desktop | O painel de ferramentas fica vazio depois de editar a configuração | O Claude Desktop não recarrega automaticamente as configurações de MCP | Feche por completo (⌘Q) e abra de novo |
 | Codex | Erro de análise de TOML | Os valores de tabelas inline usam `=`, não `:` | Confira a linha `env_http_headers = { ... }` |
 | Todos | O cliente não consegue se conectar ou não lista nenhuma ferramenta; o servidor responde HTTP `401` | A chave está errada ou truncada, ou uma chave que funcionava expirou (as chaves de **Conexões rápidas** expiram em 365 dias) ou foi excluída. O servidor confere o cabeçalho `x-api-key` em cada requisição e responde `401` com um cabeçalho `WWW-Authenticate` antes de listar qualquer ferramenta, inclusive as consultas à documentação | Crie uma chave nova em [Conexões](app:settings/api-keys), cole os 64 caracteres completos e atualize o cliente |
-| Todos | Uma conexão que funcionava agora falha com "Sua conta está inativa neste espaço de trabalho. Peça a um administrador para reativá-la." | O dono da chave foi definido como **Inativo** | Um membro com **Editar** em **Membros e funções** volta o usuário para **Ativo** em [Membros](app:settings/members), e a chave existente volta a funcionar |
+| Todos | Uma conexão que funcionava agora falha; o servidor responde HTTP `403` com `error: inactive_user` | O proprietário da chave foi definido como **Inativo** | Um membro com **Editar** em **Membros e funções** volta o usuário para **Ativo** em [Membros](app:settings/members), e a chave existente volta a funcionar |
 | Todos | A atualização de uma relação é rejeitada | Falta um ID de relação ou de extremidade, ou ele está inacessível | Peça ao agente para ler `get_record_model` e depois usar `mutate_crm_record` com `link` ou `unlink` e referências de registro estáveis |
 
 ## Próximos passos [#next]

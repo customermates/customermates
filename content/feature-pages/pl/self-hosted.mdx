@@ -155,7 +155,7 @@ Opisane w repozytorium wdrożenie CRM z Dockerem zawiera:
 - podstawowe rekordy: kontakty, organizacje, szanse sprzedaży, usługi i zadania, a do tego listy, które dodasz sam; oraz
 - REST, webhooki i [dostęp MCP dla zewnętrznych klientów AI](/docs/mcp).
 
-Plik Compose nie zawiera n8n, modelu AI, dostawcy wysyłki e-maili ani osobnego workera. E-maile uwierzytelniające nadal wymagają skonfigurowanej zewnętrznej usługi wysyłki. Jeśli podłączysz jakiegokolwiek dostawcę, tę integrację prowadzisz osobno i warto sprawdzić, jakie dane ona otrzymuje.
+Plik Compose nie zawiera n8n, modelu AI, dostawcy wysyłki e-maili ani osobnego workera. Bez klucza Resend nie wychodzi żaden e-mail, a log aplikacji pokazuje każdy kod potwierdzający. Jeśli podłączysz jakiegokolwiek dostawcę, tę integrację prowadzisz osobno i warto sprawdzić, jakie dane ona otrzymuje.
 
 <AcquisitionCallout
   title="Granica wdrożenia jest węższa niż granica całego systemu"

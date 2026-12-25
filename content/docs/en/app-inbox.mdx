@@ -1,5 +1,5 @@
 ---
-title: "Customermates CRM Inbox: Threads and Replies"
+title: "Customermates CRM Inbox: Conversations and Replies"
 description: "The Inbox puts email, LinkedIn, WhatsApp, Instagram, Telegram and Messenger conversations in one list: read, reply, triage, share and match them to records."
 ---
 
@@ -12,11 +12,11 @@ The [Inbox](app:inbox) is unified messaging on Customermates Cloud: email, Linke
 All four conditions must hold:
 
 - **Customermates Cloud.** Self-hosted installations have no Inbox: the sidebar entry is hidden and opening it leads to the Dashboard.
-- **A plan with messaging:** Pro, Business, Max, Enterprise or a trial. On Starter the Inbox stays in the sidebar but shows **Upgrade to unlock messaging**, and **Upgrade your plan** opens [Billing](app:settings/billing).
-- **A usable subscription:** status **Active** or a trial that has not ended. While the status is **Past Due** or **Cancelled**, the Inbox is locked the same way.
+- **A plan with messaging:** Pro, Business, Max, Enterprise or a trial. On Starter the Inbox stays in the sidebar, but shows what it would add and **Upgrade to Pro**, which opens [Billing](app:settings/billing); if you may not change the plan, it tells you to ask an admin.
+- **A usable subscription:** status **Active**, a trial that has not ended, or **Cancelled** until the paid period ends. While the status is **Past Due**, or once the paid period of a cancelled subscription is over, the Inbox is locked the same way.
 - **Your role:** **Inbox messages** with **Read access** set to **All**. With **None** the sidebar entry is hidden and opening the Inbox leads to the Dashboard. The **Admin** role always has access.
 
-While the plan or subscription locks the Inbox, the upgrade notice stays visible and background thread and unread-count refreshes stop. When access returns, reopening the Inbox loads the conversations again. Private conversations keep their visibility settings throughout.
+While the plan or subscription locks the Inbox, the upgrade notice stays visible, and the conversations and the unread count are no longer refreshed in the background. When access returns, reopening the Inbox loads the conversations again. Private conversations keep their visibility settings throughout.
 
 ## Do I need a connected channel? [#do-i-need-a-connected-channel]
 
@@ -48,7 +48,7 @@ Without **Create** the reply box is hidden. Without **Edit** the move action is 
 
 The top bar of the [Inbox](app:inbox) holds:
 
-- **Filter** searches and filters: type text and choose the **contains** entry to find conversations by subject, message text, conversation name, and participant names or addresses (F opens it). It also offers **State**, **Linked records**, **Participants** (**not fully linked** finds conversations with someone who has no matching record you can read), **Provider**, **Channel**, **Email folder**, **Draft** (**has some** finds conversations with a saved draft), **Last message** (**Sent** or **Received**), **Last message date** and **Last activity**.
+- **Filters** searches and filters: type text and choose **Subject, message or participant contains “…”** to find conversations by subject, message text, conversation name, and participant names or addresses (F opens it). It also offers **State**, **Linked records**, **Participants** (**not fully linked** finds conversations with someone who has no matching record you can read), **Provider**, **Channel**, **Email folder**, **Draft** (**has some** finds conversations with a saved draft), **Last message** (**Sent** or **Received**), **Last message date** and **Last activity**.
 - **Refresh** pulls new messages right away (**Inbox refreshed.**) and reports channels that hit a rate limit, need reconnecting or could not be refreshed. Needs **Edit**. On a phone it is in **More actions**.
 - **Connections** opens the [Connections](app:settings/channels) page, with a number when channels need attention. Needs **Create**. On a phone it moves to **More actions** while drafts are waiting.
 
@@ -71,14 +71,14 @@ Next to the conversation's name, left to right:
 | **Move conversation to folder…** (IMAP and Outlook)      | Files the conversation in another folder; needs **Edit**                                                    |
 | **Resync conversation**                                  | Fetches the conversation again; needs **Edit**                                                              |
 | **Private conversation** or **Shared conversation** chip | Opens **Conversation settings**                                                                             |
-| **Some participants have no linked record you can read** | Opens **Conversation settings**; shown when you can create or edit records in a list with a Contact details field |
+| Person icon with a number on that chip                   | How many participants have no linked record you can read; shown when you can create or edit records in a list with a Contact details field |
 | State chip                                               | **Unread**, **Open**, **Closed** or **Spam**                                                                |
 
 On narrow screens the chips show icons only. On a phone the first two are in **More actions** when the conversation can be moved.
 
-Incoming messages sit on the left, outgoing on the right. An email's compact header shows sender, time and first recipient; **Details** (also under **Email actions**) shows **From**, **To**, **Cc** and **Bcc**. Bcc is visible only on outgoing mail, to the account owner and teammates with access to the whole account; sharing a single conversation never reveals it. Click an address to copy it. A folder button below the recipients shows where that email is filed. Emails written in Customermates and plain-text emails use the app's colors and font and follow your light or dark theme. Received HTML that brings its own dark mode is shown in your theme; other received HTML keeps the sender's layout and colors on a light background. Remote images load only after **Load remote images**.
+Incoming messages sit on the left, outgoing on the right. An email's compact header shows sender, time and first recipient; **Details** (or **Message details** in the **···** menu of the email) shows **From**, **To**, **Cc** and **Bcc**. Bcc is visible only on outgoing mail, to the account owner and teammates with access to the whole account; sharing a single conversation never reveals it. Click an address to copy it. A folder button below the recipients shows where that email is filed. Emails written in Customermates and plain-text emails use the app's colours and font and follow your light or dark theme. Received HTML that brings its own dark mode is shown in your theme; other received HTML keeps the sender's layout and colours on a light background. Remote images load only after **Load remote images**.
 
-## What do the thread states mean? [#what-do-the-thread-states-mean]
+## What do the conversation states mean? [#what-do-the-thread-states-mean]
 
 | State      | Meaning                       |
 | ---------- | ----------------------------- |
@@ -109,7 +109,7 @@ Under **Conversation records**, the field's picker (**Link record**) attaches on
 
 ## How do I reply to a conversation? [#how-do-i-reply-to-a-conversation]
 
-Click **Write a reply…** (email) or **Type a message…** (chat) below the conversation. Email replies show **Subject** and **To**, filled from the conversation; **Cc/Bcc** adds those fields, and any combination works as long as there is one valid recipient. You write email in a Markdown editor, and your signature, if switched on, is added when sending. Bcc recipients are never carried into a reply. Chat replies are plain text. Use **Attach files** and **Insert emoji** as needed, then **Send** or Cmd/Ctrl+Enter; **More send options** holds **Save as draft**.
+Click **Write a reply…** (email) or **Type a message…** (chat) below the conversation. Email replies show **Subject** and **To**, filled from the conversation; **Cc/Bcc** adds those fields, and any combination works as long as there is one valid recipient. You write email in a Markdown editor, and your signature, if switched on, is added when sending. Bcc recipients are never carried into a reply. Chat replies are plain text. Use the paper clip (**Attach files**) and the smiley (**Insert emoji**) as needed, then **Send** or Cmd/Ctrl+Enter; the arrow beside **Send** (**More send options**) holds **Save as draft**.
 
 If sending fails, **Try again** appears only when another attempt can help (rate limit, temporary outage). In a chat, a message that was not sent goes back into the message field instead, as long as you have not written anything else there. When the provider rejects a message, change it first; after a timeout, check the conversation, because the message may already have gone out. A channel that needs reconnecting is reported before anything is sent, and only its owner can reconnect it. Replies go out from the conversation's own channel, so you can answer only on channels you own or that are shared with the workspace.
 
@@ -127,7 +127,7 @@ Each saved draft version is sent at most once. If the draft changed after you op
 
 For this, every sent draft leaves a send record: its ids, its state and hashes of the sent content, never the content itself. For email the hashes cover To, Cc, subject, text and attachment names, and for the exact send also Bcc and the attachment contents; for chat they cover the text and attachments. The record is deleted 30 days after its last change once its draft is gone. While the draft still exists, for example after a send that could not be confirmed, the record stays, so the draft cannot go out twice. Disconnecting the channel deletes its records.
 
-**Attach files** adds up to 20 files per message, 15 MB together. Drafts cannot keep attachments ("Remove attachments before saving this draft."). In received messages supported media opens inline, other files download, and unsupported items show **Unsupported**.
+**Attach files** adds up to 20 files per message, 15 MB together. Files you add this way cannot be kept in a draft ("Remove attachments before saving this draft."). An email draft that Mate or your own AI agent wrote can carry files that are stored in Customermates: they show in the draft, and with **Edit** you can remove them before you send it. In received messages supported media opens inline, other files download, and unsupported items show **Unsupported**.
 
 ## How do I set an email signature? [#how-do-i-set-an-email-signature]
 

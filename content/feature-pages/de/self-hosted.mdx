@@ -153,7 +153,7 @@ Das offizielle Deployment umfasst:
 - die Kerndatensätze für Kontakte, Unternehmen, Deals, Services und Aufgaben, dazu eigene Listen; sowie
 - REST, Webhooks und [MCP für externe KI-Clients](/docs/mcp).
 
-Die Compose-Datei enthält weder n8n noch ein KI-Modell, einen E-Mail-Versanddienst oder einen separaten Worker. Authentifizierungs-E-Mails benötigen weiterhin den konfigurierten externen Versanddienst. Wenn Sie einen Anbieter verbinden, betreiben Sie diese Integration separat und sollten prüfen, welche Daten sie erhält.
+Die Compose-Datei enthält weder n8n noch ein KI-Modell, einen E-Mail-Versanddienst oder einen separaten Worker. Ohne Resend-Schlüssel geht keine E-Mail hinaus, und das Log der App zeigt jeden Bestätigungscode. Wenn Sie einen Anbieter verbinden, betreiben Sie diese Integration separat und sollten prüfen, welche Daten sie erhält.
 
 <AcquisitionCallout
   title="Die Deployment-Grenze ist kleiner als die gesamte Systemgrenze"

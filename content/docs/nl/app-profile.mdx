@@ -31,7 +31,7 @@ Zet **Sneltoetsen met één toets** uit in het dialoogvenster **Sneltoetsen** (d
 
 ### Hoe bevestig ik mijn e-mailadres of vraag ik een nieuwe code aan? [#how-do-i-verify-my-email-address]
 
-Zolang je adres niet is bevestigd, tonen je avatar in de zijbalk en het item **Profiel & voorkeuren** in het persoonlijke menu **E-mailadres niet bevestigd**; Profiel & voorkeuren biedt dan [E-mailadres bevestigen](app:settings/profile?focus=verify-email) aan: je krijgt een 6-cijferige code per e-mail en voert die in het veld in dat opengaat. De code is 15 minuten geldig, en **Nieuwe code sturen** stuurt een nieuwe. Een nieuw account werkt 24 uur zonder bevestiging; daarna leidt elke pagina naar het bevestigingsscherm, totdat je daar een code invoert.
+Met e-mail en wachtwoord bevestig je je adres één keer, voordat je voor het eerst inlogt: voer de 6-cijferige code uit de bevestigingsmail in de browser in waarmee je je hebt geregistreerd. De code is 15 minuten geldig, en **Nieuwe code sturen** stuurt een nieuwe. Tot die tijd wordt inloggen met het wachtwoord geweigerd, met dezelfde melding als bij een verkeerd wachtwoord. Is de pagina die om de code vraagt niet meer open, kies dan **Magic link** op de inlogpagina: de link die je per e-mail krijgt, logt je in en bevestigt ook het adres. Google en Microsoft bevestigen het adres normaal gesproken zelf. Ben je ingelogd met een adres dat niet is bevestigd, dan tonen je avatar in de zijbalk en het item **Profiel & voorkeuren** in het persoonlijke menu **E-mailadres niet bevestigd**; Profiel & voorkeuren biedt dan [E-mailadres bevestigen](app:settings/profile?focus=verify-email) aan: je krijgt een code per e-mail en voert die in het veld in dat opengaat. Zo kun je de app gebruiken tot 24 uur nadat het account is aangemaakt; daarna leidt elke pagina naar **E-mailadres bevestigen**, totdat je daar een code invoert.
 
 ### Wat kan ik hier niet wijzigen, zoals mijn wachtwoord? [#what-can-i-not-change-here]
 
@@ -39,26 +39,26 @@ Er is geen instelling voor wachtwoord, e-mailadres, tijdzone of het verwijderen 
 
 ## E-mails over meldingen [#notification-emails]
 
-De kaart **E-mails over meldingen** op [Profiel & voorkeuren](app:settings/profile) is een tabel met één rij per soort melding: **Deadline vandaag**, **Ontvangen antwoorden** en **Meldingen van automatiseringen**. Elke rij biedt drie keuzes, **Direct per e-mail**, **Dagelijkse samenvatting** en **Geen e-mail**, en een wijziging wordt meteen opgeslagen. **E-mails uit deze werkruimte pauzeren tot** houdt elke e-mail over meldingen uit deze werkruimte vast tot de dag die je kiest. De pauze geldt op al je apparaten, je keuzes hierboven blijven staan en de e-mails komen weer zodra die dag in jouw tijdzone begint. De keuzes en de pauze horen bij deze werkruimte; andere werkruimtes waarvan je lid bent, houden hun eigen instellingen. Elke e-mail over een melding eindigt met de reden waarom je hem krijgt en twee links, **Deze soort uitschakelen** en **Meldingen beheren**; zie [Hoe werken meldingen en e-mailvoorkeuren?](/docs/app-automations#how-do-notifications-work).
+De kaart **E-mails over meldingen** op [Profiel & voorkeuren](app:settings/profile) is een tabel met één rij per soort melding: **Deadline vandaag**, **Ontvangen antwoorden** en **Meldingen van automatiseringen**. Elke rij biedt drie keuzes, **Direct per e-mail**, **Dagelijkse samenvatting** en **Geen e-mail**, en een wijziging wordt meteen opgeslagen. **E-mails uit deze werkruimte pauzeren tot** houdt elke e-mail over meldingen uit deze werkruimte vast tot de dag die je kiest. De pauze geldt op al je apparaten, je keuzes hierboven blijven staan en de e-mails komen weer zodra die dag in jouw tijdzone begint. De keuzes en de pauze horen bij deze werkruimte; andere werkruimtes waarvan je lid bent, houden hun eigen instellingen. Elke e-mail over een melding eindigt met de reden waarom je hem krijgt, een link die de soort uitschakelt (**Deze soort uitschakelen** of, in een e-mail over meerdere soorten, één link per soort, zoals "Deadline vandaag uitschakelen") en **Meldingen beheren**; zie [Hoe werken meldingen en e-mailvoorkeuren?](/docs/app-automations#how-do-notifications-work).
 
 ## API-sleutels [#api--connectors-tab]
 
 [API-sleutels](app:settings/api-keys) op Koppelingen toont alleen je eigen sleutels van de huidige werkruimte, en elke sleutel werkt alleen in de werkruimte waarin hij is aangemaakt. Klik op [Nieuwe API-sleutel](app:settings/api-keys?focus=generate) (vraagt **Aanmaken** op **API en webhooks**) en kies een van de twee routes:
 
 - **Standaard API-sleutel**: een **Naam** en een optionele vervaldatum bij **Verloopt over**, 1 tot 365 dagen vooruit (standaard **Verloopt nooit**). De sleutel wordt één keer getoond, dus kopieer hem meteen.
-- **Snelle koppelingen**: tegels voor **Claude**, **ChatGPT & Codex**, **Cursor** en **Gemini**. Lokale opstellingen (Claude Code of Desktop, Codex, Cursor, Gemini) maken een sleutel aan die naar de client is genoemd en na 365 dagen verloopt, en tonen het configuratiefragment met de sleutel al ingevuld. De methoden met een Claude-account en de ChatGPT-app gebruiken de gehoste connector en maken geen sleutel aan.
+- **Snelle koppelingen**: kies **Claude**, **ChatGPT & Codex**, **Cursor**, **Gemini**, **Grok**, **Langdock** of **Andere MCP-client**. Lokale opstellingen (Claude Code of Desktop, Codex, Cursor, Gemini) maken een sleutel aan die naar de client is genoemd en na 365 dagen verloopt, en tonen het configuratiefragment met de sleutel al ingevuld. De andere opstellingen tonen de URL die je plakt, maken verbinding via OAuth en maken geen sleutel aan.
 
-Een sleutelkaart toont **Aangemaakt op**, **Verloopt op** en **Laatst gebruikt**; open de kaart om de sleutel te **Verwijderen** (vraagt **Verwijderen**), waarmee hij meteen stopt. Om te roteren maak je een nieuwe sleutel aan, werk je de client bij en verwijder je daarna de oude. Als je bij een rol **Leestoegang** **Alle** op **API en webhooks** weghaalt, stoppen de sleutels van de leden met die rol, zowel voor MCP als voor REST; een lid op **Inactief** zetten bij [Leden](app:settings/members) stopt ook al zijn sleutels. Alle regels: [API-sleutels](/docs/api-keys).
+De lijst toont wanneer elke sleutel is aangemaakt, de eerste tekens ervan, **Laatst gebruikt** en **Verloopt**. Klik op een sleutel voor de details; met **Verwijderen** daar of in het menu aan het einde van de rij (vraagt **Verwijderen**) stopt hij meteen. Om te roteren maak je een nieuwe sleutel aan, werk je de client bij en verwijder je daarna de oude. Als je bij een rol **Leestoegang** **Alle** op **API en webhooks** weghaalt, stoppen de sleutels van de leden met die rol, zowel voor MCP als voor REST; een lid op **Inactief** zetten bij [Leden](app:settings/members) stopt ook al zijn sleutels. Alle regels: [API-sleutels](/docs/api-keys).
 
 ## Inbox & agenda [#channels-tab]
 
 Een hier gekoppeld kanaal, bijvoorbeeld WhatsApp, brengt zijn gesprekken in de [Inbox](app:inbox).
 
-[Inbox & agenda](app:settings/channels) op Koppelingen toont eerst je e-mail-, LinkedIn-, WhatsApp-, Instagram-, Telegram- en Messenger-accounts, daarna elk kanaal dat een teamgenoot heeft gedeeld. Als kanalen **Opnieuw koppelen nodig**, **Probleem met rechten** of **Fout** tonen, laat het item Koppelingen hun aantal zien. Een klik op een kaart opent het kanaaldialoogvenster met de tabbladen **Details** (provider, status, **Zichtbaarheid**, eigenaar, mappen, gekoppeld en laatst gesynchroniseerd), **E-mail** en **Mappen**. Welke rol je ook hebt, je kunt alleen kanalen wijzigen die van jou zijn. Elk kanaal hoort bij de werkruimte waarin je het hebt gekoppeld.
+[Inbox & agenda](app:settings/channels) op Koppelingen toont eerst je e-mail-, LinkedIn-, WhatsApp-, Instagram-, Telegram- en Messenger-accounts, daarna elk kanaal dat een teamgenoot heeft gedeeld. Als kanalen **Opnieuw koppelen nodig**, **Probleem met rechten** of **Fout** tonen, laat het item Koppelingen hun aantal zien. Een klik op een rij opent het kanaaldialoogvenster met de tabbladen **Details** (provider, status, **Zichtbaarheid**, eigenaar, mappen, gekoppeld en laatst gesynchroniseerd), **E-mail** en **Mappen**. Welke rol je ook hebt, je kunt alleen kanalen wijzigen die van jou zijn. Elk kanaal hoort bij de werkruimte waarin je het hebt gekoppeld.
 
 ### Wie kan accounts koppelen? [#who-can-use-channels]
 
-**Inbox & agenda** zien vraagt **Leestoegang** **Alle** op **Inboxberichten**; koppelen vraagt **Aanmaken**, wijzigen, opnieuw activeren of opnieuw synchroniseren **Bewerken**, ontkoppelen **Verwijderen**. Het abonnement moet berichten bevatten (Pro, Business, Max, Enterprise of een proefperiode); bij Starter toont de pagina **Upgrade je abonnement**, dat [Facturering](app:settings/billing) opent. Elke actie behalve ontkoppelen vraagt ook een actief abonnement of een lopende proefperiode. Zelf gehoste installaties hebben geen **Inbox & agenda**.
+**Inbox & agenda** zien vraagt **Leestoegang** **Alle** op **Inboxberichten**; koppelen vraagt **Aanmaken**, wijzigen, opnieuw activeren of opnieuw synchroniseren **Bewerken**, ontkoppelen **Verwijderen**. Het abonnement moet berichten bevatten (Pro, Business, Max, Enterprise of een proefperiode); bij Free en Starter toont het onderdeel **Volg op vanuit LinkedIn en e-mail** met **Upgraden naar Pro**, dat [Facturering](app:settings/billing) opent. Elke actie behalve ontkoppelen vraagt ook een actief abonnement of een lopende proefperiode. Zelf gehoste installaties hebben geen **Inbox & agenda**.
 
 ### Hoe koppel ik een kanaal? [#how-do-i-connect-a-channel]
 
@@ -66,7 +66,7 @@ Klik op [Account koppelen](app:settings/channels?focus=connect) en kies een item
 
 | Item | Koppelt |
 |---|---|
-| **Gmail**, **Outlook** | E-mail, agenda of beide; de **Aanbieder** op de kaart laat zien welke |
+| **Gmail**, **Outlook** | E-mail, agenda of beide; de chips **E-mail** en **Agenda** in de rij laten zien welke |
 | **IMAP** | Elk ander e-mailaccount via IMAP en SMTP |
 | **WhatsApp** | Je WhatsApp-account, met een QR-code |
 | **LinkedIn (Classic)**, **LinkedIn (Classic & Sales Navigator)**, **LinkedIn (Classic & Recruiter)** | Je LinkedIn-account, optioneel met Sales Navigator of Recruiter |
@@ -77,7 +77,7 @@ Het huidige tabblad gaat naar een beveiligde koppelpagina (30 minuten om af te r
 
 ### Hoeveel kanalen kan ik koppelen? [#how-many-channels-can-i-connect]
 
-Per lid: Starter [[commercial.entitlement.starter.includedAccountsPerUser]], Pro [[commercial.entitlement.pro.includedAccountsPerUser]], Business [[commercial.entitlement.business.includedAccountsPerUser]], Max [[commercial.entitlement.max.includedAccountsPerUser]], Enterprise [[commercial.entitlement.enterprise.includedAccountsPerUser]]; een proefperiode telt als Pro. Elk kanaal dat van jou is, telt mee totdat je het ontkoppelt, behalve kanalen met de status **Verwijderd**; gedeelde kanalen van teamgenoten tellen nooit mee. Bij de limiet op Pro biedt **Account koppelen** de knop **Abonnementen bekijken** aan, die [Facturering](app:settings/billing) opent. Na een downgrade worden de nieuwste kanalen van elk lid boven het toegestane aantal **Verwijderd** en krijgen leden met de rol **Beheerder** een e-mail.
+Per lid: Starter [[commercial.entitlement.starter.includedAccountsPerUser]], Pro [[commercial.entitlement.pro.includedAccountsPerUser]], Business [[commercial.entitlement.business.includedAccountsPerUser]], Max [[commercial.entitlement.max.includedAccountsPerUser]], Enterprise [[commercial.entitlement.enterprise.includedAccountsPerUser]]; een proefperiode telt als Pro. Elk kanaal dat van jou is, telt mee totdat je het ontkoppelt, behalve kanalen met de status **Verwijderd**; gedeelde kanalen van teamgenoten tellen nooit mee. Bij de limiet op Pro opent een keuze onder **Account koppelen** het venster **Upgrade om meer accounts te koppelen** met de knop **Upgraden naar Business**, die [Facturering](app:settings/billing) opent. Na een downgrade worden de nieuwste kanalen van elk lid boven het toegestane aantal **Verwijderd** en krijgen leden met de rol **Beheerder** een e-mail.
 
 ### Wat betekent elke kanaalstatus? [#what-does-each-status-mean]
 
@@ -98,7 +98,7 @@ Bij e-mailaccounts die mappen melden, heeft het tabblad **Mappen** een schakelaa
 
 ### Hoe wijzig ik het lettertype, de linkkleur en de handtekening van uitgaande e-mails? [#email-appearance-and-signature]
 
-Het tabblad **E-mail** verschijnt bij Gmail-, Outlook- en IMAP-accounts die van jou zijn (bewerken vraagt **Bewerken**) en wordt opgeslagen met **E-mailinstellingen opslaan**.
+Het tabblad **E-mail** verschijnt bij Gmail-, Outlook- en IMAP-accounts die van jou zijn (bewerken vraagt **Bewerken**) en wordt opgeslagen met **Opslaan**.
 
 | Veld | Opties (standaard) |
 |---|---|

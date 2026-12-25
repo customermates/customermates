@@ -59,9 +59,9 @@ Inne akcje formułują to inaczej:
 
 - **Zsynchronizuj rozmowę ponownie**, wczytywanie starszych wiadomości na górze rozmowy i pliki multimedialne w wiadomości: „Ten kanał osiągnął limit zapytań. Możesz spróbować ponownie za 2 minuty.” z linkiem **Dowiedz się więcej**.
 - **Odśwież** w [Skrzynce odbiorczej](app:inbox): „Niektóre kanały osiągnęły limit zapytań. Spróbuj ponownie za kilka minut.”
-- Przenoszenie e-maila do innego folderu: „Przenoszenie do `{folder}` zatrzymano, ponieważ dostawca ogranicza liczbę zapytań.” wraz z czasem oczekiwania dla pozostałych.
+- Przenoszenie e-maila do innego folderu: „Przenoszenie do folderu `{folder}` zatrzymano, ponieważ dostawca ogranicza liczbę zapytań.” wraz z czasem oczekiwania dla pozostałych.
 
-Czas oczekiwania pochodzi z wartości `Retry-After` w odpowiedzi o przekroczeniu limitu, którą zwraca Unipile; gdy jej brak, komunikat mówi „później” zamiast podawać czas oczekiwania. Customermates nie ponawia akcji za Ciebie: spróbuj ponownie, gdy okno minie. W międzyczasie nic nie ginie. Przez REST API i MCP wywołanie kończy się tym samym komunikatem: REST API odpowiada statusem HTTP 429 i nagłówkiem `Retry-After` o wartości 30 sekund, a MCP zwraca błąd rodzaju `rate_limit`, którego opis problemu w `_meta.failure` zawiera `customCode: "unipileRateLimit"`.
+Czas oczekiwania pochodzi z wartości `Retry-After` w odpowiedzi o przekroczeniu limitu, którą zwraca Unipile; gdy jej brak, komunikat mówi „później” zamiast podawać czas oczekiwania. Customermates nie ponawia akcji za Ciebie: spróbuj ponownie, gdy okno minie. W międzyczasie nic nie ginie. Przez REST API i MCP wywołanie kończy się tym samym komunikatem: REST API odpowiada statusem HTTP 429 i nagłówkiem `Retry-After` o wartości 30 sekund, a MCP zwraca błąd rodzaju `rate_limit`, którego opis problemu w `_meta.failure` zawiera `customCode: "unipileRateLimit"`. Wyjątkiem jest przenoszenie rozmowy e-mail: jeśli limit zostanie osiągnięty po przeniesieniu części jej e-maili, wywołanie się powiedzie, a jego wynik poinformuje o tym przez `rateLimited: true`, `movedCount` i `retryAfter`; powtórz wywołanie później, aby przenieść resztę.
 
 ## Czy import historii wznawia się sam? [#does-the-history-import-resume-by-itself]
 

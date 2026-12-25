@@ -31,7 +31,7 @@ Wyłącz **Skróty jednoklawiszowe** w oknie **Skróty klawiszowe** (naciśnij ?
 
 ### Jak potwierdzić adres e-mail albo wysłać nowy kod? [#how-do-i-verify-my-email-address]
 
-Dopóki adres nie jest potwierdzony, Twój awatar na pasku bocznym i pozycja **Profil i preferencje** w menu osobistym pokazują **Adres e-mail niepotwierdzony**; Profil i preferencje oferują wtedy [Potwierdź adres e-mail](app:settings/profile?focus=verify-email), które wysyła e-mailem 6-cyfrowy kod i otwiera pole do jego wpisania. Kod jest ważny przez 15 minut, a **Wyślij nowy kod** wysyła kolejny. Nowe konto działa 24 godziny bez potwierdzenia; potem każda strona prowadzi do ekranu potwierdzenia, dopóki nie wpiszesz tam kodu.
+Przy koncie z adresem e-mail i hasłem potwierdzasz adres raz, przed pierwszym logowaniem: wpisz 6-cyfrowy kod z e-maila potwierdzającego w przeglądarce użytej do rejestracji. Kod jest ważny przez 15 minut, a **Wyślij nowy kod** wysyła kolejny. Do tego czasu logowanie hasłem jest odrzucane z takim samym komunikatem jak przy błędnym haśle. Jeśli strona z polem na kod nie jest już otwarta, wybierz **Magiczny link** na stronie logowania: link z e-maila loguje Cię i potwierdza też adres. Google i Microsoft zwykle same potwierdzają adres. Jeśli po zalogowaniu adres nadal nie jest potwierdzony, Twój awatar na pasku bocznym i pozycja **Profil i preferencje** w menu osobistym pokazują **Adres e-mail niepotwierdzony**; Profil i preferencje oferują wtedy [Potwierdź adres e-mail](app:settings/profile?focus=verify-email), które wysyła e-mailem kod i otwiera pole do jego wpisania. Tak możesz korzystać z aplikacji do 24 godzin po utworzeniu konta; potem każda strona prowadzi do ekranu **Potwierdzenie adresu e-mail**, dopóki nie wpiszesz tam kodu.
 
 ### Czego nie można tu zmienić, na przykład hasła? [#what-can-i-not-change-here]
 
@@ -39,26 +39,26 @@ Nie ma ustawienia hasła, adresu e-mail, strefy czasowej ani usuwania konta. Aby
 
 ## E-maile z powiadomieniami [#notification-emails]
 
-Karta **E-maile z powiadomieniami** w sekcji [Profil i preferencje](app:settings/profile) to tabela z jednym wierszem na rodzaj powiadomienia: **Termin dziś**, **Otrzymane odpowiedzi** i **Alerty automatyzacji**. Każdy wiersz ma trzy opcje, **E-mail od razu**, **Dzienne podsumowanie** i **Bez e-maila**, a zmiana zapisuje się od razu. **Wstrzymaj e-maile z tej przestrzeni roboczej do** zatrzymuje wszystkie e-maile z powiadomieniami z tej przestrzeni roboczej do wybranego dnia. Wstrzymanie działa na każdym urządzeniu, Twoje wybory powyżej zostają bez zmian, a e-maile wracają, gdy ten dzień zaczyna się w Twojej strefie czasowej. Wybory i wstrzymanie dotyczą tej przestrzeni roboczej; inne przestrzenie robocze, do których należysz, zachowują własne. Każdy e-mail z powiadomieniem kończy się powodem, dla którego go dostajesz, i dwoma linkami, **Wyłącz ten rodzaj** oraz **Zarządzaj powiadomieniami**; zobacz [Jak działają powiadomienia i ustawienia e-maili?](/docs/app-automations#how-do-notifications-work).
+Karta **E-maile z powiadomieniami** w sekcji [Profil i preferencje](app:settings/profile) to tabela z jednym wierszem na rodzaj powiadomienia: **Termin dziś**, **Otrzymane odpowiedzi** i **Alerty automatyzacji**. Każdy wiersz ma trzy opcje, **E-mail od razu**, **Dzienne podsumowanie** i **Bez e-maila**, a zmiana zapisuje się od razu. **Wstrzymaj e-maile z tej przestrzeni roboczej do** zatrzymuje wszystkie e-maile z powiadomieniami z tej przestrzeni roboczej do wybranego dnia. Wstrzymanie działa na każdym urządzeniu, Twoje wybory powyżej zostają bez zmian, a e-maile wracają, gdy ten dzień zaczyna się w Twojej strefie czasowej. Wybory i wstrzymanie dotyczą tej przestrzeni roboczej; inne przestrzenie robocze, do których należysz, zachowują własne. Każdy e-mail z powiadomieniem kończy się powodem, dla którego go dostajesz, linkiem wyłączającym jego rodzaj (**Wyłącz ten rodzaj**, a w e-mailu o kilku rodzajach po jednym linku na rodzaj, na przykład „Wyłącz: Termin dziś”) oraz linkiem **Zarządzaj powiadomieniami**; zobacz [Jak działają powiadomienia i ustawienia e-maili?](/docs/app-automations#how-do-notifications-work).
 
 ## Klucze API [#api--connectors-tab]
 
 Sekcja [Klucze API](app:settings/api-keys) na stronie Połączenia wymienia tylko Twoje własne klucze z bieżącej przestrzeni roboczej, a każdy klucz działa wyłącznie w przestrzeni roboczej, w której został utworzony. Kliknij [Nowy klucz API](app:settings/api-keys?focus=generate) (wymaga uprawnienia **Tworzenie** w zasobie **API i webhooki**) i wybierz jedną z dwóch dróg:
 
 - **Standardowy klucz API**: **Nazwa** i opcjonalna data **Wygasa za** od 1 do 365 dni naprzód (domyślnie **Nigdy nie wygasa**). Klucz jest pokazywany tylko raz, więc skopiuj go od razu.
-- **Szybkie połączenia**: kafelki **Claude**, **ChatGPT & Codex**, **Cursor** i **Gemini**. Konfiguracje lokalne (Claude Code lub Desktop, Codex, Cursor, Gemini) tworzą klucz nazwany po kliencie, który wygasa po 365 dniach, i pokazują fragment konfiguracji z wstawionym kluczem. Metody z kontem Claude i aplikacją ChatGPT korzystają z hostowanego konektora i nie tworzą klucza.
+- **Szybkie połączenia**: wybierz **Claude**, **ChatGPT & Codex**, **Cursor**, **Gemini**, **Grok**, **Langdock** albo **Inny klient MCP**. Konfiguracje lokalne (Claude Code lub Desktop, Codex, Cursor, Gemini) tworzą klucz nazwany po kliencie, który wygasa po 365 dniach, i pokazują fragment konfiguracji z wstawionym kluczem. Pozostałe konfiguracje pokazują adres URL do wklejenia, łączą się przez OAuth i nie tworzą klucza.
 
-Karta klucza pokazuje **Utworzono**, **Wygasa** i **Ostatnie użycie**; otwórz ją, aby usunąć klucz przyciskiem **Usuń** (wymaga uprawnienia **Usuń**), co natychmiast go zatrzymuje. Aby wymienić klucz, utwórz nowy, zaktualizuj klienta, a potem usuń stary. Jeśli rola traci ustawienie **Dostęp do odczytu** **Wszystkie** w zasobie **API i webhooki**, klucze jej członków przestają działać zarówno dla MCP, jak i REST; ustawienie członka jako **Nieaktywny** w sekcji [Członkowie](app:settings/members) również zatrzymuje wszystkie jego klucze. Pełne zasady: [Klucze API](/docs/api-keys).
+Lista pokazuje, kiedy utworzono każdy klucz, jego pierwsze znaki, **Ostatnie użycie** i **Wygasa**. Kliknij klucz, aby zobaczyć jego szczegóły; **Usuń** w tym oknie albo w menu na końcu jego wiersza (wymaga uprawnienia **Usuń**) natychmiast go zatrzymuje. Aby wymienić klucz, utwórz nowy, zaktualizuj klienta, a potem usuń stary. Jeśli rola traci ustawienie **Dostęp do odczytu** **Wszystkie** w zasobie **API i webhooki**, klucze jej członków przestają działać zarówno dla MCP, jak i REST; ustawienie członka jako **Nieaktywny** w sekcji [Członkowie](app:settings/members) również zatrzymuje wszystkie jego klucze. Pełne zasady: [Klucze API](/docs/api-keys).
 
 ## Skrzynka i kalendarz [#channels-tab]
 
 Połączenie kanału w tym miejscu, na przykład WhatsApp, sprowadza jego rozmowy do [Skrzynki odbiorczej](app:inbox).
 
-Sekcja [Skrzynka i kalendarz](app:settings/channels) na stronie Połączenia wymienia najpierw Twoje konta e-mail, LinkedIn, WhatsApp, Instagram, Telegram i Messenger, a potem każdy kanał udostępniony przez współpracownika. Gdy kanały pokazują **Wymagane ponowne połączenie**, **Problem z uprawnieniami** albo **Błąd**, pozycja Połączenia pokazuje ich liczbę. Kliknięcie karty otwiera okno kanału z zakładkami **Szczegóły** (dostawca, status, **Widoczność**, właściciel, foldery, połączono i ostatnia synchronizacja), **E-mail** i **Foldery**. Niezależnie od roli możesz zmieniać tylko kanały, których jesteś właścicielem. Każdy kanał należy do przestrzeni roboczej, w której go połączono.
+Sekcja [Skrzynka i kalendarz](app:settings/channels) na stronie Połączenia wymienia najpierw Twoje konta e-mail, LinkedIn, WhatsApp, Instagram, Telegram i Messenger, a potem każdy kanał udostępniony przez współpracownika. Gdy kanały pokazują **Wymagane ponowne połączenie**, **Problem z uprawnieniami** albo **Błąd**, pozycja Połączenia pokazuje ich liczbę. Kliknięcie wiersza otwiera okno kanału z zakładkami **Szczegóły** (dostawca, status, **Widoczność**, właściciel, foldery, połączono i ostatnia synchronizacja), **E-mail** i **Foldery**. Niezależnie od roli możesz zmieniać tylko kanały, których jesteś właścicielem. Każdy kanał należy do przestrzeni roboczej, w której go połączono.
 
 ### Kto może łączyć konta? [#who-can-use-channels]
 
-Aby zobaczyć sekcję **Skrzynka i kalendarz**, potrzebne jest ustawienie **Dostęp do odczytu** **Wszystkie** w zasobie **Wiadomości w skrzynce odbiorczej**; łączenie wymaga uprawnienia **Tworzenie**, zmiana, ponowna aktywacja i ponowna synchronizacja wymagają uprawnienia **Edycja**, a rozłączanie uprawnienia **Usuń**. Plan musi obejmować wiadomości (Pro, Business, Max, Enterprise albo okres próbny); w planie Starter strona pokazuje **Ulepsz plan**, co otwiera [Rozliczenia](app:settings/billing). Każda czynność poza rozłączaniem wymaga też aktywnej subskrypcji albo trwającego okresu próbnego. Instalacje self-hosted nie mają sekcji **Skrzynka i kalendarz**.
+Aby zobaczyć sekcję **Skrzynka i kalendarz**, potrzebne jest ustawienie **Dostęp do odczytu** **Wszystkie** w zasobie **Wiadomości w skrzynce odbiorczej**; łączenie wymaga uprawnienia **Tworzenie**, zmiana, ponowna aktywacja i ponowna synchronizacja wymagają uprawnienia **Edycja**, a rozłączanie uprawnienia **Usuń**. Plan musi obejmować wiadomości (Pro, Business, Max, Enterprise albo okres próbny); w planach Free i Starter sekcja pokazuje **Prowadź follow-upy z LinkedIn i e-maila** z przyciskiem **Przejdź na plan Pro**, który otwiera [Rozliczenia](app:settings/billing). Każda czynność poza rozłączaniem wymaga też aktywnej subskrypcji albo trwającego okresu próbnego. Samodzielnie hostowane instalacje nie mają sekcji **Skrzynka i kalendarz**.
 
 ### Jak połączyć kanał? [#how-do-i-connect-a-channel]
 
@@ -66,7 +66,7 @@ Kliknij [Połącz konto](app:settings/channels?focus=connect) i wybierz pozycję
 
 | Pozycja | Łączy |
 |---|---|
-| **Gmail**, **Outlook** | E-mail, kalendarz albo oba; pole **Dostawca** na karcie pokazuje, co jest połączone |
+| **Gmail**, **Outlook** | E-mail, kalendarz albo oba; plakietki **E-mail** i **Kalendarz** w jego wierszu pokazują, co jest połączone |
 | **IMAP** | Dowolne inne konto e-mail przez IMAP i SMTP |
 | **WhatsApp** | Twoje konto WhatsApp, kodem QR |
 | **LinkedIn (Classic)**, **LinkedIn (Classic i Sales Navigator)**, **LinkedIn (Classic i Recruiter)** | Twoje konto LinkedIn, opcjonalnie z Sales Navigator albo Recruiter |
@@ -77,7 +77,7 @@ Bieżąca karta przechodzi na bezpieczną stronę połączenia (masz 30 minut na
 
 ### Ile kanałów mogę połączyć? [#how-many-channels-can-i-connect]
 
-Na członka: Starter [[commercial.entitlement.starter.includedAccountsPerUser]], Pro [[commercial.entitlement.pro.includedAccountsPerUser]], Business [[commercial.entitlement.business.includedAccountsPerUser]], Max [[commercial.entitlement.max.includedAccountsPerUser]], Enterprise [[commercial.entitlement.enterprise.includedAccountsPerUser]]; okres próbny liczy się jak Pro. Każdy kanał, którego jesteś właścicielem, liczy się, dopóki go nie rozłączysz, z wyjątkiem kanałów **Usunięte**; kanały współpracowników udostępnione Tobie nigdy się nie liczą. Przy limicie w planie Pro **Połącz konto** oferuje **Zobacz plany**, co otwiera [Rozliczenia](app:settings/billing). Po obniżeniu planu najnowsze kanały każdego członka ponad limit zmieniają status na **Usunięte**, a członkowie z rolą **Administrator** dostają e-mail.
+Na członka: Starter [[commercial.entitlement.starter.includedAccountsPerUser]], Pro [[commercial.entitlement.pro.includedAccountsPerUser]], Business [[commercial.entitlement.business.includedAccountsPerUser]], Max [[commercial.entitlement.max.includedAccountsPerUser]], Enterprise [[commercial.entitlement.enterprise.includedAccountsPerUser]]; okres próbny liczy się jak Pro. Każdy kanał, którego jesteś właścicielem, liczy się, dopóki go nie rozłączysz, z wyjątkiem kanałów **Usunięte**; kanały współpracowników udostępnione Tobie nigdy się nie liczą. Przy limicie w planie Pro wybranie pozycji w **Połącz konto** otwiera okno **Przejdź na wyższy plan, aby połączyć więcej kont** z przyciskiem **Przejdź na plan Business**, który otwiera [Rozliczenia](app:settings/billing). Po obniżeniu planu najnowsze kanały każdego członka ponad limit zmieniają status na **Usunięte**, a członkowie z rolą **Administrator** dostają e-mail.
 
 ### Co oznacza każdy status kanału? [#what-does-each-status-mean]
 
@@ -98,7 +98,7 @@ Dla kont e-mail, które zgłaszają foldery, zakładka **Foldery** ma jeden prze
 
 ### Jak zmienić czcionkę, kolor linków i podpis wychodzących e-maili? [#email-appearance-and-signature]
 
-Zakładka **E-mail** pojawia się przy kontach Gmail, Outlook i IMAP, których jesteś właścicielem (do edycji potrzebujesz uprawnienia **Edycja**), a zapisuje się ją przyciskiem **Zapisz ustawienia e-maila**.
+Zakładka **E-mail** pojawia się przy kontach Gmail, Outlook i IMAP, których jesteś właścicielem (do edycji potrzebujesz uprawnienia **Edycja**), a zapisuje się ją przyciskiem **Zapisz**.
 
 | Pole | Opcje (domyślnie) |
 |---|---|
