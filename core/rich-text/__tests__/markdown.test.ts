@@ -660,6 +660,72 @@ describe("bold, italic, crossed out and linked text", () => {
   });
 });
 
+describe("signs Markdown reads in its own way", () => {
+  const code = (value: string) => ({ type: "codeBlock", attrs: { language: null }, content: [text(value)] });
+
+  it("keeps the second paragraph and the inner list of a point with two or more digits inside its point", () => {
+    const document = written({
+      type: "orderedList",
+      attrs: { start: 9, type: null },
+      content: ["Nine", "Ten", "Eleven"].map((item) => ({
+        type: "listItem",
+        content: [paragraph(text(item)), paragraph(text("More")), bullets("Inside")],
+      })),
+    });
+
+    expect(stored(document)).toEqual(document);
+  });
+
+  it.each(["a\n```\nb", "````\na\n````", "```ts"])("keeps a code block whole that shows a fence: %j", (value) => {
+    const document = written(code(value), paragraph(text("After")));
+
+    expect(stored(document)).toEqual(document);
+  });
+
+  it.each(["a`b", "`a`", "`", "``a`b", " a ", " `a` "])(
+    "keeps the backticks and blanks of code in a line: %j",
+    (value) => {
+      const document = written(paragraph(text("See "), text(value, { type: "code" }), text(" here")));
+
+      expect(stored(document)).toEqual(document);
+    },
+  );
+
+  it.each([
+    "Ada <ada@example.com>",
+    "<https://example.com>",
+    "&amp; and &copy; and &#35;",
+    "a < b > c & d",
+    "AT&T; R&D",
+  ])("keeps %j as it was typed", (value) => {
+    const document = written(paragraph(text(value)), heading(text(value)), bullets(value));
+
+    expect(stored(document)).toEqual(document);
+  });
+
+  it.each(["C #", "Plan ##"])("keeps the sign at the end of the heading %j", (value) => {
+    const document = written(heading(text(value)));
+
+    expect(stored(document)).toEqual(document);
+  });
+
+  it.each([
+    ["https://example.com/a b", "https://example.com/a%20b"],
+    ["https://example.com/a)", "https://example.com/a)"],
+    ["https://example.com/(a", "https://example.com/(a"],
+    ["https://example.com/a_(b)", "https://example.com/a_(b)"],
+  ])("keeps the link to %s a link", (href, read) => {
+    const linked = (target: string) =>
+      written(paragraph(text("One", { ...link, attrs: { ...link.attrs, href: target } }), text(" two")));
+
+    expect(stored(linked(href))).toEqual(linked(read));
+  });
+
+  it("writes a link with a pair of brackets as before", () => {
+    expect(roundTrip("[One](https://example.com/a_(b))")).toBe("[One](https://example.com/a_(b))");
+  });
+});
+
 describe("sameApartFromBlanks", () => {
   it.each([
     ["a blank at the end", written(paragraph(text("One ")))],

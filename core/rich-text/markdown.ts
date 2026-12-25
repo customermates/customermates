@@ -5,7 +5,15 @@ import { MarkdownParser, MarkdownSerializer } from "prosemirror-markdown";
 import { Node } from "@tiptap/pm/model";
 
 import { editorSchema } from "./document-schema";
-import { beginsMarkdownLine, carriesWords, escapeLineStart, withMarkdownInlines } from "./markdown-inlines";
+import {
+  carriesWords,
+  codeSigns,
+  escapeWithBackslash,
+  imageTarget,
+  linkTarget,
+  markdownText,
+  withMarkdownInlines,
+} from "./markdown-inlines";
 
 type MdToken = {
   type: string;
@@ -235,10 +243,12 @@ const markdownSerializer = new MarkdownSerializer(
     },
     codeBlock: (state, node) => {
       const language = (node.attrs.language as string) || "";
-      state.write(`\`\`\`${language}\n`);
+      const fences = node.textContent.match(/`{3,}/g) ?? [];
+      const fence = "`".repeat(fences.reduce((longest, ticks) => Math.max(longest, ticks.length + 1), 3));
+      state.write(`${fence}${language}\n`);
       state.text(node.textContent, false);
       state.ensureNewLine();
-      state.write("```");
+      state.write(fence);
       state.closeBlock(node);
     },
     heading: (state, node) => {
@@ -257,7 +267,10 @@ const markdownSerializer = new MarkdownSerializer(
     orderedList: (state, node, parent, index) => {
       const start = (node.attrs.start as number) || 1;
       const marker = listMarker(node, parent, index);
-      state.renderList(node, "   ", (i) => `${start + i}${marker} `);
+      node.forEach((item, _offset, position) => {
+        const number = `${start + position}${marker} `;
+        state.wrapBlock(" ".repeat(number.length), number, node, () => state.render(item, node, position));
+      });
     },
     listItem: (state, node) => {
       state.renderContent(node);
@@ -279,19 +292,11 @@ const markdownSerializer = new MarkdownSerializer(
       state.write(parent.type.name === "heading" ? " " : "\\\n");
     },
     text: (state, node, parent, index) => {
-      const text = state.esc(node.text ?? "");
-      state.text(beginsMarkdownLine(parent, index, node) ? escapeLineStart(text) : text, false);
+      state.text(markdownText(state.esc(node.text ?? ""), node, parent, index), false);
     },
     image: (state, node) => {
-      const escapeWithBackslash = (value: string, specials: RegExp) =>
-        value.replace(/\\/g, "\\\\").replace(specials, "\\$&");
-
       const alt = state.esc((node.attrs.alt as string) || "");
-      const rawSrc = (node.attrs.src as string) || "";
-      const srcNeedsAngleBrackets = /\s/.test(rawSrc);
-      const src = srcNeedsAngleBrackets
-        ? `<${escapeWithBackslash(rawSrc, /[<>]/g)}>`
-        : escapeWithBackslash(rawSrc, /[()]/g);
+      const src = imageTarget((node.attrs.src as string) || "");
       const title = node.attrs.title ? ` "${escapeWithBackslash(node.attrs.title as string, /"/g)}"` : "";
       state.write(`![${alt}](${src}${title})`);
     },
@@ -341,10 +346,14 @@ const markdownSerializer = new MarkdownSerializer(
     bold: { open: "**", close: "**", mixable: true, expelEnclosingWhitespace: true },
     italic: { open: "*", close: "*", mixable: true, expelEnclosingWhitespace: true },
     strike: { open: "~~", close: "~~", mixable: true, expelEnclosingWhitespace: true },
-    code: { open: "`", close: "`", escape: false },
+    code: {
+      open: (_state, _mark, parent, index) => codeSigns(parent.child(index)).open,
+      close: (_state, _mark, parent, index) => codeSigns(parent.child(index - 1)).close,
+      escape: false,
+    },
     link: {
       open: "[",
-      close: (_state, mark) => `](${mark.attrs.href as string})`,
+      close: (_state, mark) => `](${linkTarget((mark.attrs.href as string) || "")})`,
       mixable: true,
     },
   },
