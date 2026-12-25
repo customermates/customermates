@@ -5,6 +5,7 @@ import type { StripeBindings } from "./stripe-binding-contract";
 import type { SyncedSubscription, SyncedWorkspace } from "./synced-subscription";
 
 import { SubscriptionStatus } from "@/generated/prisma";
+import { MINUTE_MS } from "@/core/utils/date";
 
 import { stripeOfferOf } from "./stripe-binding-contract";
 import { stripeSubscriptionState, type StripeSubscriptionState } from "./stripe-subscription";
@@ -27,7 +28,7 @@ export type StripeCheckoutOptions = {
   idempotencyKey: string;
 };
 
-export const STRIPE_MINIMUM_CHECKOUT_LIFETIME_MS = 31 * 60 * 1000;
+export const STRIPE_MINIMUM_CHECKOUT_LIFETIME_MS = 31 * MINUTE_MS;
 
 const COMPANY_ID_FOR_SEARCH = /^[A-Za-z0-9_-]{1,200}$/;
 const SEARCH_PAGE_SIZE = 100;
