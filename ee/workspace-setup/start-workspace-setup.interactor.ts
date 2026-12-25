@@ -47,14 +47,13 @@ export class StartWorkspaceSetupInteractor extends AuthenticatedInteractor<
     if (existing && existing.status !== "failed" && existing.status !== "interview")
       return failConflict(CustomErrorCode.workspaceSetupConflict);
 
-    const answers = await this.profileAnswers(data);
+    const start = { answers: await this.profileAnswers(data), templateSlug, timeZone: data.timeZone ?? null };
     let setupId: string;
     if (existing) {
-      if (!(await this.repo.restart(existing.id, { answers, templateSlug })))
-        return failConflict(CustomErrorCode.workspaceSetupConflict);
+      if (!(await this.repo.restart(existing.id, start))) return failConflict(CustomErrorCode.workspaceSetupConflict);
       setupId = existing.id;
     } else {
-      const created = await this.repo.create({ answers, templateSlug });
+      const created = await this.repo.create(start);
       if (!created) return failConflict(CustomErrorCode.workspaceSetupConflict);
       setupId = created.id;
     }

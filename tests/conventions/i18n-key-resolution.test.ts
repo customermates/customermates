@@ -1001,6 +1001,10 @@ const NONLITERAL_T_CALL_SITES = new Map<string, number>([
     "app/[locale]/(protected)/onboarding/wizard/components/setup/setup-question-descriptor.ts :: t :: option.labelKey",
     1,
   ],
+  [
+    "app/[locale]/(protected)/onboarding/wizard/components/setup/setup-question-descriptor.ts :: t :: option.descriptionKey",
+    1,
+  ],
   ["app/[locale]/(protected)/onboarding/wizard/components/setup/setup-question-descriptor.ts :: t :: part.labelKey", 1],
   [
     "app/[locale]/(protected)/onboarding/wizard/components/setup/setup-question-descriptor.ts :: t :: part.placeholderKey",

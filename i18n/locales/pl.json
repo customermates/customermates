@@ -3666,6 +3666,13 @@
     "transportInterrupted": "Połączenie zostało przerwane. Zmiana mogła już zostać zastosowana, więc sprawdź aktualny stan, zanim spróbujesz ponownie.",
     "unexpectedError": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie."
   },
+  "ExampleRecords": {
+    "confirmMessage": "{count, plural, one {# przykładowy rekord trafi} few {# przykładowe rekordy trafią} many {# przykładowych rekordów trafi} other {# przykładowego rekordu trafi}} do Kosza. Możesz {count, plural, one {go} few {je} many {je} other {je}} tam przywrócić w ciągu 30 dni. Twoje własne rekordy zostaną, a przykłady zmienione przez Ciebie też.",
+    "confirmTitle": "Usunąć przykłady?",
+    "notice": "{count, plural, one {Nadal jest tu # przykładowy rekord z konfiguracji.} few {Nadal są tu # przykładowe rekordy z konfiguracji.} many {Nadal jest tu # przykładowych rekordów z konfiguracji.} other {Nadal jest tu # przykładowego rekordu z konfiguracji.}}",
+    "remove": "Usuń przykłady",
+    "removed": "{count, plural, one {Usunięto # przykład} few {Usunięto # przykłady} many {Usunięto # przykładów} other {Usunięto # przykładu}}"
+  },
   "FAQSection": {
     "contactCta": "Skontaktuj się z nami →",
     "contactIntro": "Nie możesz znaleźć tego, czego szukasz?",
@@ -4408,46 +4415,6 @@
     "invitationFrom": "Zaproszenie od: {inviterName}",
     "invitedAgreeToTerms": "Zobowiązuję się przestrzegać <termsOfServiceLink>Regulaminu</termsOfServiceLink> i potwierdzam zapoznanie się z <dpaLink>DPA</dpaLink> oraz <dataPrivacyLink>Polityką prywatności</dataPrivacyLink>."
   },
-  "OnboardingPlaybooks": {
-    "agencies": {
-      "description": "Briefy, pitche i abonamenty z udziałem kilku osób po stronie klienta.",
-      "followUps": "Briefy i pitche szybko stygną. Każda otwarta rozmowa ma właściciela, kolejny krok i termin.\n\n## Kroki\n1. Odpowiadaj na nowy brief lub zapytanie w ciągu 1 dnia roboczego.\n2. Po rozmowie wyślij tego samego dnia podsumowanie z decyzjami, otwartymi pytaniami i kolejnym krokiem.\n3. Po wysłaniu oferty odezwij się po 3 dniach roboczych i zaproponuj, że ją omówisz.\n4. Jeśli nie ma odpowiedzi, po 7 dniach roboczych napisz ponownie, dodając coś przydatnego, na przykład harmonogram lub przykład podobnej realizacji.\n5. Po trzeciej wiadomości bez odpowiedzi zapytaj, czy na razie zamknąć temat, i zapisz kolejny krok za 30 dni.\n6. Gdy przegrasz pitch, podziękuj, zapytaj o powód i zapisz go przy rozmowie.",
-      "label": "Agencje",
-      "salesPlaybook": "## Jak zdobywamy zlecenia\nNowe projekty pochodzą z briefów, poleceń i od obecnych klientów, którzy chcą więcej. Klienci kupują zespół, któremu ufają, że dowiezie na czas.\n\n## Odpowiedź na brief lub zapytanie o zakres\n1. Potwierdź, że go otrzymaliśmy, i napisz, kiedy się odezwiemy.\n2. Zapytaj o to, czego potrzebujemy do określenia zakresu: cel, termin, przedział budżetu, kto akceptuje i jak wygląda sukces.\n3. Zaproponuj krótką rozmowę o briefie, z dwoma konkretnymi terminami.\n4. Nie podawaj stałej ceny, zanim zakres będzie jasny. Jeśli ktoś o nią pyta, podaj przedział i założenia, które za nim stoją.\n\n## Po pitchu lub ofercie\n- Wyślij ofertę każdej znanej nam osobie decyzyjnej, z krótkim podsumowaniem i kolejnym krokiem.\n- Jeśli to możliwe, ustal termin decyzji już podczas rozmowy.\n- Gdy klient milknie, stosuj zasady follow-upów.\n\n## Obecni klienci\n- Na prośbę o zmianę odpowiedz, potwierdzając, co zmienia się w zakresie, harmonogramie i koszcie, zanim ruszy praca.\n- Nigdy nie obiecuj terminu dostawy, którego nie potwierdził kierownik projektu.",
-      "toneOfVoice": "## Jak brzmimy\nPrzyjaźnie, pewnie i uporządkowanie. Piszemy jako jeden zespół: my, nie ja.\n\n## Zasady\n- Zacznij od tego, co klient musi wiedzieć lub zdecydować.\n- Zakres, terminy i otwarte pytania zapisuj w punktach.\n- Wiadomości na LinkedIn ogranicz do kilku linijek, a szczegóły przenieś do e-maila lub rozmowy.\n- Z nowymi kontaktami zaczynaj formalnie, potem dopasuj się do klienta.\n- Żadnego żargonu, którego klient nie użył pierwszy, żadnych emoji w pierwszej wiadomości.\n- Każdą wiadomość kończ jasnym kolejnym krokiem."
-    },
-    "consultants": {
-      "description": "Rozmowy rozpoznawcze, oferty i zlecenia, które zaczynają się od relacji.",
-      "followUps": "Follow-upy podtrzymują rozmowy bez naciskania. Każda otwarta rozmowa ma kolejny krok i termin.\n\n## Kroki\n1. Odpowiadaj na każdą nową wiadomość od klienta lub potencjalnego klienta w ciągu 1 dnia roboczego, nawet jeśli tylko po to, by napisać, kiedy przyjdzie pełna odpowiedź.\n2. Po rozmowie rozpoznawczej wyślij tego samego dnia podsumowanie z ustalonym kolejnym krokiem.\n3. Po wysłaniu oferty odezwij się po 3 dniach roboczych z jednym krótkim pytaniem, na przykład czy zakres pasuje.\n4. Jeśli nadal brak odpowiedzi, napisz jeszcze raz po 7 dniach roboczych i zaproponuj dostosowanie zakresu lub terminu.\n5. Po trzeciej wiadomości bez odpowiedzi przestań pisać i zapisz kolejny krok za 30 dni, chyba że klient podał inną datę.\n6. Gdy klient odmawia, podziękuj, zapytaj, co przeważyło, i zamknij rozmowę.",
-      "label": "Konsultanci",
-      "salesPlaybook": "## Jak zdobywamy zlecenia\nWiększość pracy pochodzi z poleceń i od osób, które już nas znają. Pierwsza rozmowa dotyczy problemu klienta, a nie naszych usług.\n\n## Odpowiedź na zapytanie o zakres\n1. Podziękuj i powtórz problem w jednym zdaniu, jego słowami.\n2. Zadaj pytania potrzebne do określenia zakresu: cel, harmonogram i kto decyduje.\n3. Zamiast od razu wysyłać cenę, zaproponuj krótką rozmowę z dwoma konkretnymi terminami.\n4. Jeśli ktoś prosi o orientacyjną kwotę, podaj przedział i napisz, od czego zależy. Używaj wyłącznie stawek potwierdzonych przez właściciela.\n\n## Po ofercie\n- Wyślij ofertę z jednoakapitowym podsumowaniem rekomendowanej opcji.\n- Nazwij kolejny krok i datę, kiedy się odezwiemy.\n- Gdy klient milknie, stosuj zasady follow-upów.\n\n## Czego nigdy nie robimy\n- Nie obiecujemy wyników, terminów ani cen, których nie potwierdził właściciel.\n- Nie rozmawiamy o pracy dla jednego klienta z innym klientem.",
-      "toneOfVoice": "## Jak brzmimy\nSpokojnie, jasno i konkretnie, jak zaufany doradca: krótkie akapity, proste słowa, bez modnych haseł.\n\n## Zasady\n- Zacznij od imienia rozmówcy i przejdź do sedna już w pierwszym zdaniu.\n- Jeśli to możliwe, zadawaj jedno pytanie na wiadomość, żeby łatwo było odpowiedzieć.\n- Używaj własnych słów klienta, opisując jego problem.\n- Zachowuj formalny ton, dopóki klient nie przejdzie na imiona.\n- Podpisuj się imieniem i unikaj długich podpisów w wiadomościach na LinkedIn.\n- Bez wykrzykników w pierwszej wiadomości, bez emoji, chyba że używa ich klient."
-    },
-    "followUpsWhenToUse": "Gdy rozmowa z klientem wymaga odpowiedzi lub follow-upu albo oferta czy wycena czeka na odpowiedź.",
-    "freelancers": {
-      "description": "Zapytania o projekty, wyceny i klienci, którymi opiekujesz się samodzielnie.",
-      "followUps": "Pominięty follow-up to często stracony projekt. Każde otwarte zapytanie ma kolejny krok i termin.\n\n## Kroki\n1. Odpowiadaj na nowe zapytanie w ciągu 1 dnia roboczego, nawet jeśli tylko po to, by napisać, kiedy przyjdzie wycena.\n2. Wyślij wycenę w obiecanym przeze mnie terminie.\n3. Odezwij się 3 dni robocze po wycenie z jednym krótkim pytaniem.\n4. Napisz jeszcze raz po 7 dniach roboczych i zaproponuj rozmowę lub mniejszy pierwszy krok.\n5. Po trzeciej wiadomości bez odpowiedzi przestań pisać i zapisz kolejny krok za 30 dni.\n6. Gdy projekt się kończy, poproś o opinię i ustaw kontakt w sprawie przyszłej współpracy.",
-      "label": "Freelancerzy",
-      "salesPlaybook": "## Jak zdobywam zlecenia\nPraca pochodzi z poleceń, od dawnych klientów, z platform i z LinkedIn. Klienci chcą szybko wiedzieć, czy dam radę wykonać zlecenie, kiedy i mniej więcej za ile.\n\n## Odpowiedź na zapytanie o projekt\n1. Odpowiedz szybko i osobiście, wspominając jeden szczegół z ich wiadomości.\n2. Zapytaj o to, czego potrzebuję do wyceny: zakres, termin, przedział budżetu i sposób współpracy.\n3. Napisz, kiedy mam wolne terminy, i zaproponuj krótką rozmowę, jeśli zakres jest niejasny.\n4. Wyślij wycenę tylko dla jasnego zakresu. Przy luźnym pytaniu podaj moją stawkę dzienną lub przedział i napisz, od czego zależy, używając wyłącznie potwierdzonych przeze mnie stawek.\n\n## Po wycenie\n- Powtórz, co jest w cenie, a co nie.\n- Nazwij kolejny krok: rozmowę, podpis lub datę rozpoczęcia.\n- Gdy klient milknie, stosuj zasady follow-upów.\n\n## Granice\n- Żadnej darmowej pracy poza krótką rozmową.\n- Żadnych zobowiązań co do terminów, zanim projekt zostanie potwierdzony.",
-      "toneOfVoice": "## Jak brzmię\nOsobiście, bezpośrednio i rzetelnie. Piszę jako ja, w pierwszej osobie.\n\n## Zasady\n- Krótkie wiadomości, jeden temat w każdej.\n- Zachowuj formalny ton, dopóki klient nie przejdzie na imiona, potem rób to samo.\n- Pisz konkretnie o dostępności, cenie i kolejnych krokach.\n- Przyjaźnie, ale bez akapitów pogawędki przed przejściem do sedna.\n- Bez emoji w pierwszej wiadomości; potem dopasuj się do klienta."
-    },
-    "guide": {
-      "intro": "Ta przestrzeń robocza powstała na bazie playbooka „{playbook}”. Mate czyta te strony, zanim napisze szkic odpowiedzi lub zaproponuje kolejny krok. Edytuj je, aż zabrzmią jak Ty: Twoje usługi, Twoje ceny i Twój sposób pisania."
-    },
-    "pages": {
-      "followUps": "Zasady follow-upów",
-      "guide": "Przewodnik operacyjny",
-      "salesPlaybook": "Playbook sprzedaży",
-      "toneOfVoice": "Ton komunikacji"
-    },
-    "smb": {
-      "description": "Zapytania klientów, wyceny i stali klienci w e-mailu i czacie.",
-      "followUps": "Szybka odpowiedź często decyduje, kto dostanie zamówienie. Każde otwarte zapytanie ma kolejny krok i termin.\n\n## Kroki\n1. Odpowiadaj na każde zapytanie w ciągu 1 dnia roboczego.\n2. Wyślij wycenę w ciągu 2 dni roboczych albo napisz, kiedy przyjdzie.\n3. Odezwij się 3 dni robocze po wysłaniu wyceny i zapytaj, czy coś jest niejasne.\n4. Zanim wycena wygaśnie, napisz jeszcze raz i podaj, do kiedy obowiązuje.\n5. Jeśli nadal brak odpowiedzi, zamknij zapytanie i zapisz powód.\n6. Po zrealizowaniu zamówienia podziękuj klientowi i zapytaj, czy by nas polecił.",
-      "label": "Małe firmy",
-      "salesPlaybook": "## Jak zdobywamy klientów\nKlienci znajdują nas przez naszą stronę, polecenia i wiadomości. Oczekują szybkiej, jasnej odpowiedzi i uczciwej wyceny.\n\n## Odpowiedź na zapytanie lub prośbę o wycenę\n1. Podziękuj i najpierw odpowiedz na zadane pytanie.\n2. Pytaj tylko o to, co potrzebne do wyceny: co, ile, gdzie i na kiedy.\n3. Wyślij wycenę z informacją, co obejmuje, ceną z naszego cennika i okresem ważności.\n4. Jeśli nie możemy pomóc, powiedz to uprzejmie i, jeśli to możliwe, wskaż, kto może.\n\n## Po wycenie\n- Zaoferuj odpowiedzi na pytania telefonicznie lub w wiadomości.\n- Nazwij kolejny krok, na przykład potwierdzenie zamówienia lub umówienie terminu.\n- Gdy klient milknie, stosuj zasady follow-upów.\n\n## Czego nigdy nie robimy\n- Nie podajemy cen, których nie ma w naszym cenniku ani nie potwierdził właściciel.\n- Nie obiecujemy terminów dostawy, których nie sprawdziliśmy.",
-      "toneOfVoice": "## Jak brzmimy\nPrzyjaźnie, pomocnie i po ludzku. Piszemy tak, jak rozmawiamy z klientami na żywo.\n\n## Zasady\n- Zwracaj się po imieniu i odpowiadaj już w pierwszym zdaniu.\n- Używaj prostych słów i krótko wyjaśniaj wszystko, co techniczne.\n- Krótkie akapity, a ceny, terminy i opcje w listach.\n- Zachowuj formalny ton, chyba że klient pisze nieformalnie.\n- Dziękuj klientom za zamówienie i za cierpliwość, gdy coś trwa dłużej.\n- Emoji tylko w komunikatorach i tylko wtedy, gdy używa ich klient."
-    }
-  },
   "OnboardingWizard": {
     "ai": {
       "app": {
@@ -4581,6 +4548,7 @@
     "change": "Zmień",
     "channel": {
       "addAnother": "Dodaj kolejny kanał, jeśli klienci piszą do Ciebie także gdzie indziej.",
+      "agent": "Pracujesz z Claude lub ChatGPT? <connect>Połącz teraz</connect>",
       "captions": {
         "google": "Twoja skrzynka Google, domyślnie prywatna",
         "imap": "Dowolna inna skrzynka, domyślnie prywatna",
@@ -4593,6 +4561,7 @@
       "connectNamed": "Połącz {channel}",
       "finishing": "Kończymy łączenie. Twoje konto pojawi się tutaj za kilka sekund.",
       "later": "WhatsApp, Telegram i inne kanały znajdziesz w ustawieniach po konfiguracji.",
+      "linkedin": "LinkedIn",
       "linkedinPlan": {
         "hint": {
           "linkedin": "Wiadomości, kontakty i zaproszenia.",
@@ -4602,6 +4571,8 @@
         "label": "Z którego LinkedIn korzystasz?"
       },
       "optionsLabel": "Kanały do połączenia",
+      "otherEmail": "Inny e-mail (IMAP)",
+      "recommended": "Zalecane",
       "skip": "Pomiń na razie"
     },
     "confirmEmail": {
@@ -4612,26 +4583,6 @@
     },
     "continue": "Kontynuuj",
     "finish": "Otwórz przestrzeń roboczą",
-    "goal": {
-      "channelsHint": {
-        "action": "Otwórz pulpit",
-        "connectedDescription": "Mate będzie przygotowywać odpowiedzi w Twojej skrzynce, gdy będą napływać rozmowy. Kolejne kroki trafią na Twój pulpit.",
-        "connectedEmailTitle": "E-mail połączony",
-        "connectedLinkedinTitle": "LinkedIn połączony",
-        "description": "Mate czyta Twoje rozmowy z klientami, przygotowuje odpowiedzi na podstawie Twojego playbooka i umieszcza kolejne kroki na pulpicie.",
-        "emailTitle": "Albo zacznij od e-maila",
-        "inboxAction": "Otwórz skrzynkę",
-        "later": "Kolejne kanały możesz połączyć w dowolnym momencie na tej stronie.",
-        "linkedinAction": "Połącz LinkedIn",
-        "linkedinDescription": "Tu zaczyna się większość rozmów z klientami. Twoje wiadomości i kontakty trafiają tutaj i domyślnie są prywatne.",
-        "linkedinTitle": "LinkedIn",
-        "otherEmail": "Inny e-mail (IMAP)",
-        "recommended": "Zalecane",
-        "salesNavigator": "Używasz Sales Navigator? Połącz zamiast tego LinkedIn z Sales Navigator",
-        "title": "Najpierw połącz LinkedIn"
-      },
-      "suggested": "Sugerowane"
-    },
     "invite": {
       "captions": {
         "email": "Jedno zaproszenie na osobę",
@@ -4651,13 +4602,6 @@
         "email": "Wyślij e-maile",
         "link": "Udostępnij link"
       }
-    },
-    "playbook": {
-      "continue": "Użyj tego playbooka",
-      "optionsLabel": "Playbooki",
-      "skip": "Pomiń na razie",
-      "writesDescription": "{pages}. Mate czyta te strony, zanim przygotuje odpowiedź lub zasugeruje kolejny krok.",
-      "writesTitle": "Trzy strony Bazy wiedzy, gotowe do edycji"
     },
     "profile": {
       "discovery": "Skąd o nas wiesz? (opcjonalnie)",
@@ -4699,10 +4643,6 @@
       "invite": {
         "subtitle": "Udostępnij link lub zaproś przez e-mail, teraz lub później. Zatwierdzasz każdą osobę, zanim uzyska dostęp.",
         "title": "Zaproś swój zespół"
-      },
-      "playbook": {
-        "subtitle": "Mate przygotowuje na jego podstawie Twoje odpowiedzi. Zapisujemy go w Twojej Bazie wiedzy i możesz go edytować w dowolnym momencie.",
-        "title": "Wybierz playbook do swojej pracy"
       },
       "profile": {
         "invitedSubtitle": "Uzupełnij profil, aby poprosić o dostęp do przestrzeni roboczej, do której Cię zaproszono.",
@@ -7598,10 +7538,18 @@
       "showMore": "Pokaż jeszcze {count}",
       "showPlan": "Pokaż mój plan"
     },
+    "optionHints": {
+      "existingData": {
+        "empty": "Twoje listy pozostaną puste.",
+        "ownList": "Import otworzy się, gdy tylko Twoja przestrzeń robocza będzie gotowa.",
+        "sampleData": "Aby od razu wszystko wypróbować."
+      }
+    },
     "options": {
       "existingData": {
-        "empty": "Nie, zacznij bez rekordów",
-        "sampleData": "Tak, dodaj przykłady"
+        "empty": "Na razie nic",
+        "ownList": "Moja własna lista (Excel lub CSV)",
+        "sampleData": "Przykładowe rekordy"
       },
       "pricing": {
         "fixedPrice": "Stała cena za zlecenie",
@@ -7648,12 +7596,10 @@
         "underMinute": "Zostało mniej niż minuta"
       },
       "rows": {
-        "examples": "Przykładowe rekordy",
-        "no": "Nie",
         "pricing": "Sposób rozliczania",
+        "start": "Na początek",
         "steps": "{count, plural, one {# etap} few {# etapy} many {# etapów} other {# etapu}}",
-        "workWith": "Pracujesz z",
-        "yes": "Tak"
+        "workWith": "Pracujesz z"
       },
       "subtitle": "Nic nie powstanie, dopóki nie potwierdzisz.",
       "title": "Twoja przestrzeń robocza, gotowa do zbudowania",
@@ -7670,9 +7616,7 @@
         "label": "Waluta"
       },
       "existingData": {
-        "description": "Aby od razu wszystko wypróbować.",
-        "label": "Dodaj przykładowe rekordy",
-        "title": "Czy Mate ma dodać przykładowe rekordy?"
+        "label": "Od czego ma zacząć się Twoja przestrzeń robocza?"
       },
       "language": {
         "label": "Język"

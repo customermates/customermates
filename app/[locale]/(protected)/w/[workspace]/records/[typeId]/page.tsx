@@ -6,11 +6,13 @@ import { appRedirectHref } from "@/features/auth/next/app-redirect";
 import { RecordRefSchema } from "@/features/records/record-model.schema";
 
 import {
+  getGetExampleRecordsNoticeInteractor,
   getGetPlanUsageInteractor,
   getGetRecordModelInteractor,
   getGetRecordPresentationInteractor,
   getQueryTrashInteractor,
 } from "@/core/di";
+import { ExampleRecordsNotice } from "@/app/components/example-records/example-records-notice";
 import { PlanLimitNotice } from "@/app/components/upsell/plan-limit-notice";
 import { requireAccess } from "@/features/auth/next/require";
 import { readSurfaceParams } from "@/core/data-view/next/read-surface-params";
@@ -94,7 +96,10 @@ async function RecordsPageContent({ typeId, searchParams }: { typeId: string; se
   const presentation = await unwrapPage(Promise.resolve(outcome));
   if (query.viewId !== undefined && presentation.result.activeViewKey !== query.viewId)
     redirect(await appRedirectHref(`/records/${typeId}${withoutView(raw)}`));
-  const usage = await unwrapPage(getGetPlanUsageInteractor().invoke());
+  const [usage, examples] = await Promise.all([
+    unwrapPage(getGetPlanUsageInteractor().invoke()),
+    unwrapPage(getGetExampleRecordsNoticeInteractor().invoke()),
+  ]);
   return (
     <PageContainer padded={false}>
       {usage.limits ? (
@@ -105,6 +110,8 @@ async function RecordsPageContent({ typeId, searchParams }: { typeId: string; se
           used={usage.usage.records}
         />
       ) : null}
+
+      <ExampleRecordsNotice className="mx-4 mt-3 w-auto md:mx-6" initial={examples} />
 
       <RecordsPageView key={typeId} presentation={presentation} />
     </PageContainer>

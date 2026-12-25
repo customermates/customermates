@@ -14,9 +14,11 @@ import { CompleteOnboardingWizardInteractor } from "../complete-onboarding-wizar
 describe("CompleteOnboardingWizardInteractor", () => {
   let repo: { markOnboardingWizardCompleted: ReturnType<typeof vi.fn> };
   let routeGuardService: { resolveAccountState: ReturnType<typeof vi.fn> };
+  const ownListImport = { path: vi.fn() };
 
   beforeEach(() => {
     vi.clearAllMocks();
+    ownListImport.path.mockResolvedValue(null);
     (MOCK_ENV_MODULE.env as { APP_MODE: "cloud" | "demo" | "self-hosted" }).APP_MODE = "self-hosted";
     repo = {
       markOnboardingWizardCompleted: vi.fn().mockResolvedValue(undefined),
@@ -27,8 +29,22 @@ describe("CompleteOnboardingWizardInteractor", () => {
   });
 
   function createInteractor() {
-    return new CompleteOnboardingWizardInteractor(repo as never, routeGuardService as never);
+    return new CompleteOnboardingWizardInteractor(repo as never, routeGuardService as never, ownListImport);
   }
+
+  it("opens the import of the owner's list in the workspace once the onboarding is done", async () => {
+    ownListImport.path.mockResolvedValue("/records/contacts?import=true");
+    routeGuardService.resolveAccountState.mockResolvedValue({
+      state: "onboarding",
+      user: { ...mockUser, company: { slug: "studio" } },
+    });
+
+    await expect(createInteractor().invoke()).resolves.toEqual({
+      ok: true,
+      data: { redirectTo: "/w/studio/records/contacts?import=true" },
+    });
+    expect(repo.markOnboardingWizardCompleted).toHaveBeenCalledOnce();
+  });
 
   it("completes onboarding for the canonical onboarding state", async () => {
     await expect(createInteractor().invoke()).resolves.toEqual({

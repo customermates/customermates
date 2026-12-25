@@ -3666,6 +3666,13 @@
     "transportInterrupted": "La connexion a été interrompue. La modification a peut-être déjà été appliquée. Vérifiez l’état actuel avant de réessayer.",
     "unexpectedError": "Une erreur inattendue s’est produite. Veuillez réessayer."
   },
+  "ExampleRecords": {
+    "confirmMessage": "{count, plural, one {# enregistrement d’exemple est déplacé} other {# enregistrements d’exemple sont déplacés}} dans la Corbeille. Vous pouvez {count, plural, one {l’y} other {les y}} restaurer pendant 30 jours. Vos propres enregistrements restent, et les exemples que vous avez modifiés aussi.",
+    "confirmTitle": "Retirer les exemples\u00a0?",
+    "notice": "{count, plural, one {Il reste encore # enregistrement d’exemple de la configuration.} other {Il reste encore # enregistrements d’exemple de la configuration.}}",
+    "remove": "Retirer les exemples",
+    "removed": "{count, plural, one {# exemple retiré} other {# exemples retirés}}"
+  },
   "FAQSection": {
     "contactCta": "Nous contacter →",
     "contactIntro": "Vous ne trouvez pas ce que vous cherchez ?",
@@ -4408,46 +4415,6 @@
     "invitationFrom": "Invitation de {inviterName}",
     "invitedAgreeToTerms": "J’accepte de respecter les <termsOfServiceLink>conditions générales</termsOfServiceLink> et j’ai lu le <dpaLink>DPA</dpaLink> ainsi que la <dataPrivacyLink>politique de confidentialité</dataPrivacyLink>."
   },
-  "OnboardingPlaybooks": {
-    "agencies": {
-      "description": "Briefs, pitchs et contrats récurrents avec plusieurs interlocuteurs côté client.",
-      "followUps": "Les briefs et les pitchs refroidissent vite. Chaque conversation ouverte a un responsable, une prochaine étape et une date.\n\n## Étapes\n1. Répondre à un nouveau brief ou à une demande sous 1 jour ouvré.\n2. Après un rendez-vous, envoyer le jour même un récapitulatif avec les décisions, les questions ouvertes et la prochaine étape.\n3. Après l’envoi d’une proposition, relancer au bout de 3 jours ouvrés et proposer de la parcourir ensemble.\n4. Sans réponse, relancer au bout de 7 jours ouvrés avec un apport utile, par exemple un calendrier ou un exemple de travail similaire.\n5. Après un troisième message sans réponse, demander s’il faut mettre le sujet en pause et noter une prochaine étape dans 30 jours.\n6. Quand un pitch est perdu, remercier, demander la raison et la noter sur la conversation.",
-      "label": "Agences",
-      "salesPlaybook": "## Comment nous gagnons des projets\nLes nouveaux projets viennent de briefs, de recommandations et de clients existants qui en veulent plus. Les clients achètent une équipe à qui ils font confiance pour livrer à temps.\n\n## Répondre à un brief ou à une demande\n1. Confirmer la réception et dire quand ils auront de nos nouvelles.\n2. Demander ce qu’il faut pour cadrer : objectif, échéance, fourchette de budget, qui valide et à quoi se mesure le succès.\n3. Proposer un court rendez-vous pour parcourir le brief, avec deux créneaux précis.\n4. Ne pas annoncer de prix fixe avant que le périmètre soit clair. Si on nous le demande, donner une fourchette et les hypothèses.\n\n## Après un pitch ou une proposition\n- Envoyer la proposition à chaque décideur connu, avec un court résumé et la prochaine étape.\n- Convenir si possible d’une date de décision pendant le rendez-vous.\n- Quand le client ne répond plus, suivre les règles de relance.\n\n## Clients existants\n- Répondre à une demande de modification en confirmant ce qui change en périmètre, délai et coût avant de commencer.\n- Ne jamais promettre une date de livraison que le chef de projet n’a pas confirmée.",
-      "toneOfVoice": "## Notre ton\nAimable, sûr de lui et organisé. Nous écrivons en équipe : nous, pas je.\n\n## Règles\n- Commencer par ce que le client doit savoir ou décider.\n- Utiliser des listes pour le périmètre, les dates et les questions ouvertes.\n- Limiter les messages LinkedIn à quelques lignes et passer les détails par e-mail ou en rendez-vous.\n- Vouvoyer les nouveaux contacts, puis s’adapter au client.\n- Pas de jargon que le client n’a pas employé, pas d’emojis dans un premier message.\n- Terminer chaque message par une prochaine étape claire."
-    },
-    "consultants": {
-      "description": "Premiers rendez-vous, propositions et missions qui naissent des relations.",
-      "followUps": "Les relances font avancer les conversations sans forcer. Chaque conversation ouverte a une prochaine étape et une date.\n\n## Étapes\n1. Répondre à chaque nouveau message d’un client ou prospect sous 1 jour ouvré, ne serait-ce que pour dire quand la réponse complète arrivera.\n2. Après un premier rendez-vous, envoyer le jour même un résumé avec la prochaine étape convenue.\n3. Après l’envoi d’une proposition, relancer au bout de 3 jours ouvrés avec une courte question, par exemple si le périmètre convient.\n4. Toujours sans réponse, relancer une dernière fois au bout de 7 jours ouvrés et proposer d’ajuster le périmètre ou le calendrier.\n5. Après un troisième message sans réponse, s’arrêter et noter une prochaine étape dans 30 jours, sauf si le client a donné une autre date.\n6. Quand un client refuse, le remercier, demander ce qui a fait la différence et clore la conversation.",
-      "label": "Consultants",
-      "salesPlaybook": "## Comment nous gagnons des missions\nLa plupart des missions viennent de recommandations et de personnes qui nous connaissent déjà. Un premier échange porte sur le problème du client, pas sur nos services.\n\n## Répondre à une demande\n1. Remercier et reformuler le problème avec les mots du client, en une phrase.\n2. Poser les questions nécessaires pour cadrer : objectif, calendrier et qui décide.\n3. Proposer un court rendez-vous avec deux créneaux précis au lieu d’envoyer un prix tout de suite.\n4. Si le client demande un ordre de grandeur, donner une fourchette et dire de quoi elle dépend. N’utiliser que des tarifs confirmés par le responsable.\n\n## Après une proposition\n- Envoyer la proposition avec un résumé d’un paragraphe de l’option recommandée.\n- Indiquer la prochaine étape et la date à laquelle nous reprendrons contact.\n- Quand le client ne répond plus, suivre les règles de relance.\n\n## Ce que nous ne faisons jamais\n- Promettre des résultats, des dates ou des prix que le responsable n’a pas confirmés.\n- Parler du travail d’un client avec un autre client.",
-      "toneOfVoice": "## Notre ton\nCalme, clair et précis, comme un conseiller de confiance : paragraphes courts, mots simples, pas de jargon à la mode.\n\n## Règles\n- Commencer par le nom de la personne et aller à l’essentiel dès la première phrase.\n- Poser si possible une seule question par message, pour faciliter la réponse.\n- Reprendre les mots du client pour décrire son problème.\n- Vouvoyer tant que le client ne propose pas le tutoiement.\n- Signer avec le prénom, sans longue signature dans les messages LinkedIn.\n- Pas de point d’exclamation dans un premier message, pas d’emojis sauf si le client en utilise."
-    },
-    "followUpsWhenToUse": "Quand une conversation client attend une réponse ou une relance, ou qu’une proposition ou un devis attend un retour.",
-    "freelancers": {
-      "description": "Demandes de projet, devis et clients que vous suivez seul.",
-      "followUps": "Une relance oubliée, c’est souvent un projet perdu. Chaque demande ouverte a une prochaine étape et une date.\n\n## Étapes\n1. Répondre à une nouvelle demande sous 1 jour ouvré, ne serait-ce que pour dire quand le devis arrivera.\n2. Envoyer le devis dans le délai promis.\n3. Relancer 3 jours ouvrés après le devis avec une courte question.\n4. Relancer une dernière fois au bout de 7 jours ouvrés en proposant un appel ou une première étape plus petite.\n5. Après un troisième message sans réponse, s’arrêter et noter une prochaine étape dans 30 jours.\n6. À la fin d’un projet, demander un retour et prévoir un point pour de futurs projets.",
-      "label": "Freelances",
-      "salesPlaybook": "## Comment je gagne des projets\nLes projets viennent de recommandations, d’anciens clients, de plateformes et de LinkedIn. Les clients veulent savoir vite si je peux faire le travail, quand, et à peu près pour quel prix.\n\n## Répondre à une demande de projet\n1. Répondre vite et personnellement, en reprenant un détail de leur message.\n2. Demander ce qu’il me faut pour un devis : périmètre, échéance, fourchette de budget et mode de collaboration souhaité.\n3. Dire quand je suis disponible et proposer un court appel si le périmètre n’est pas clair.\n4. N’envoyer un devis que pour un périmètre clair. Pour une question approximative, donner mon taux journalier ou une fourchette et dire de quoi elle dépend, uniquement avec des tarifs que j’ai confirmés.\n\n## Après un devis\n- Rappeler ce qui est inclus et ce qui ne l’est pas.\n- Indiquer la prochaine étape : un appel, une signature ou une date de démarrage.\n- Quand le client ne répond plus, suivre les règles de relance.\n\n## Limites\n- Pas de travail non rémunéré au-delà d’un court appel.\n- Pas d’engagement sur des dates avant la confirmation du projet.",
-      "toneOfVoice": "## Mon ton\nPersonnel, direct et fiable. J’écris en mon nom, à la première personne.\n\n## Règles\n- Messages courts, un sujet à la fois.\n- Vouvoyer jusqu’à ce que le client tutoie, puis faire de même.\n- Être concret sur la disponibilité, le prix et les prochaines étapes.\n- Aimable, mais sans paragraphes de bavardage avant l’essentiel.\n- Pas d’emojis dans un premier message, puis s’adapter au client."
-    },
-    "guide": {
-      "intro": "Cet espace de travail a démarré avec le playbook {playbook}. Mate lit ces pages avant de rédiger une réponse ou de proposer une prochaine étape. Modifiez-les jusqu’à ce qu’elles vous ressemblent : vos services, vos prix et votre façon d’écrire."
-    },
-    "pages": {
-      "followUps": "Règles de relance",
-      "guide": "Guide opérationnel",
-      "salesPlaybook": "Playbook commercial",
-      "toneOfVoice": "Ton et style"
-    },
-    "smb": {
-      "description": "Demandes clients, devis et clients réguliers par e-mail et messagerie.",
-      "followUps": "Une réponse rapide décide souvent qui obtient la commande. Chaque demande ouverte a une prochaine étape et une date.\n\n## Étapes\n1. Répondre à chaque demande sous 1 jour ouvré.\n2. Envoyer un devis sous 2 jours ouvrés, ou dire quand il arrivera.\n3. Relancer 3 jours ouvrés après l’envoi d’un devis et demander si quelque chose n’est pas clair.\n4. Avant l’expiration d’un devis, écrire une dernière fois en précisant jusqu’à quand il est valable.\n5. Toujours sans réponse, clore la demande et noter la raison.\n6. Une fois la commande terminée, remercier le client et lui demander s’il nous recommanderait.",
-      "label": "Petites entreprises",
-      "salesPlaybook": "## Comment nous gagnons des clients\nLes clients nous trouvent par notre site, des recommandations et des messages. Ils attendent une réponse rapide et claire et un devis juste.\n\n## Répondre à une demande ou à une demande de devis\n1. Remercier et répondre d’abord à la question posée.\n2. Demander seulement ce qu’il faut pour le devis : quoi, combien, où et pour quand.\n3. Envoyer le devis avec ce qui est inclus, le prix de notre grille tarifaire et sa durée de validité.\n4. Si nous ne pouvons pas aider, le dire poliment et, si possible, indiquer qui peut le faire.\n\n## Après un devis\n- Proposer de répondre aux questions par téléphone ou par message.\n- Indiquer la prochaine étape, par exemple confirmer la commande ou réserver une date.\n- Quand le client ne répond plus, suivre les règles de relance.\n\n## Ce que nous ne faisons jamais\n- Annoncer des prix absents de notre grille tarifaire ou non confirmés par le responsable.\n- Promettre des dates de livraison que nous n’avons pas vérifiées.",
-      "toneOfVoice": "## Notre ton\nAimable, serviable et simple. Nous écrivons comme nous parlons aux clients en face à face.\n\n## Règles\n- Saluer par le nom et répondre dès la première phrase.\n- Des mots simples, et une brève explication pour tout ce qui est technique.\n- Paragraphes courts, listes pour les prix, les dates et les options.\n- Vouvoyer, sauf si le client écrit de façon familière.\n- Remercier pour la commande, et pour la patience quand quelque chose prend plus de temps.\n- Des emojis seulement dans les messageries, et seulement si le client en utilise."
-    }
-  },
   "OnboardingWizard": {
     "ai": {
       "app": {
@@ -4581,6 +4548,7 @@
     "change": "Modifier",
     "channel": {
       "addAnother": "Ajoutez un autre canal si vos clients vous écrivent aussi ailleurs.",
+      "agent": "Vous travaillez avec Claude ou ChatGPT\u00a0? <connect>Connecter maintenant</connect>",
       "captions": {
         "google": "Votre boîte Google, privée par défaut",
         "imap": "Toute autre boîte mail, privée par défaut",
@@ -4593,6 +4561,7 @@
       "connectNamed": "Connecter {channel}",
       "finishing": "Connexion en cours de finalisation. Votre compte apparaîtra ici dans quelques secondes.",
       "later": "WhatsApp, Telegram et d’autres canaux se trouvent dans les paramètres après la configuration.",
+      "linkedin": "LinkedIn",
       "linkedinPlan": {
         "hint": {
           "linkedin": "Messages, contacts et invitations.",
@@ -4602,6 +4571,8 @@
         "label": "Quel LinkedIn utilisez-vous\u00a0?"
       },
       "optionsLabel": "Canaux à connecter",
+      "otherEmail": "Autre e-mail (IMAP)",
+      "recommended": "Recommandé",
       "skip": "Passer pour l’instant"
     },
     "confirmEmail": {
@@ -4612,26 +4583,6 @@
     },
     "continue": "Continuer",
     "finish": "Ouvrir l’espace de travail",
-    "goal": {
-      "channelsHint": {
-        "action": "Ouvrir le tableau de bord",
-        "connectedDescription": "Mate rédigera des réponses dans votre boîte de réception à mesure que vos conversations arrivent. Les prochaines étapes apparaissent sur votre tableau de bord.",
-        "connectedEmailTitle": "E-mail connecté",
-        "connectedLinkedinTitle": "LinkedIn connecté",
-        "description": "Mate lit vos conversations clients, rédige des réponses à partir de votre playbook et place les prochaines étapes sur votre tableau de bord.",
-        "emailTitle": "Ou commencez par l’e-mail",
-        "inboxAction": "Ouvrir la boîte de réception",
-        "later": "Vous pouvez connecter d’autres canaux à tout moment sur cette page.",
-        "linkedinAction": "Connecter LinkedIn",
-        "linkedinDescription": "La plupart des conversations clients commencent ici. Vos messages et contacts arrivent, privés par défaut.",
-        "linkedinTitle": "LinkedIn",
-        "otherEmail": "Autre e-mail (IMAP)",
-        "recommended": "Recommandé",
-        "salesNavigator": "Vous utilisez Sales Navigator ? Connectez plutôt LinkedIn avec Sales Navigator",
-        "title": "Connectez d’abord LinkedIn"
-      },
-      "suggested": "Suggéré"
-    },
     "invite": {
       "captions": {
         "email": "Une invitation par personne",
@@ -4651,13 +4602,6 @@
         "email": "Envoyer des e-mails",
         "link": "Partager un lien"
       }
-    },
-    "playbook": {
-      "continue": "Utiliser ce playbook",
-      "optionsLabel": "Playbooks",
-      "skip": "Passer pour l’instant",
-      "writesDescription": "{pages}. Mate lit ces pages avant de rédiger une réponse ou de proposer une prochaine étape.",
-      "writesTitle": "Trois pages de base de connaissances, prêtes à modifier"
     },
     "profile": {
       "discovery": "Comment nous avez-vous trouvés\u00a0? (facultatif)",
@@ -4699,10 +4643,6 @@
       "invite": {
         "subtitle": "Partagez le lien ou invitez par e-mail, maintenant ou plus tard. Vous approuvez chaque personne avant qu’elle obtienne l’accès.",
         "title": "Faites venir votre équipe"
-      },
-      "playbook": {
-        "subtitle": "Mate s’appuie dessus pour rédiger vos réponses. Nous l’ajoutons à votre base de connaissances, et vous pouvez le modifier à tout moment.",
-        "title": "Choisissez le playbook de votre métier"
       },
       "profile": {
         "invitedSubtitle": "Complétez votre profil pour demander l’accès à l’espace de travail auquel vous avez été invité.",
@@ -7598,10 +7538,18 @@
       "showMore": "Afficher {count} de plus",
       "showPlan": "Voir mon plan"
     },
+    "optionHints": {
+      "existingData": {
+        "empty": "Vos listes restent vides.",
+        "ownList": "L’import s’ouvre dès que votre espace de travail est prêt.",
+        "sampleData": "Pour pouvoir tout essayer tout de suite."
+      }
+    },
     "options": {
       "existingData": {
-        "empty": "Non, commencer sans données",
-        "sampleData": "Oui, ajouter des exemples"
+        "empty": "Rien pour l’instant",
+        "ownList": "Ma propre liste (Excel ou CSV)",
+        "sampleData": "Des exemples"
       },
       "pricing": {
         "fixedPrice": "Un prix fixe par mission",
@@ -7648,12 +7596,10 @@
         "underMinute": "Moins d’une minute restante"
       },
       "rows": {
-        "examples": "Exemples",
-        "no": "Non",
         "pricing": "Votre facturation",
+        "start": "Démarre avec",
         "steps": "{count, plural, one {# étape} other {# étapes}}",
-        "workWith": "Vous travaillez avec",
-        "yes": "Oui"
+        "workWith": "Vous travaillez avec"
       },
       "subtitle": "Rien n’est construit avant votre confirmation.",
       "title": "Votre espace de travail, prêt à être construit",
@@ -7670,9 +7616,7 @@
         "label": "Devise"
       },
       "existingData": {
-        "description": "Pour pouvoir tout essayer tout de suite.",
-        "label": "Ajouter des exemples",
-        "title": "Mate doit-il ajouter des exemples\u00a0?"
+        "label": "Avec quoi votre espace de travail doit-il démarrer\u00a0?"
       },
       "language": {
         "label": "Langue"

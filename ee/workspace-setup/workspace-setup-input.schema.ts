@@ -3,6 +3,7 @@ import type { Data } from "@/core/validation/validation.utils";
 import { z } from "zod";
 
 import { TEMPLATE_SLUGS } from "@/core/templates/template-slugs";
+import { TimeZoneSchema } from "@/core/utils/time-zone";
 import { SetupAnswerValueSchema } from "@/features/workspace-setup/setup-answers.schema";
 import { SETUP_PART_IDS, SETUP_QUESTION_IDS } from "@/features/workspace-setup/setup-interview";
 import { APP_LOCALES } from "@/i18n/locale-registry";
@@ -13,6 +14,7 @@ export const StartWorkspaceSetupSchema = z
   .object({
     locale: z.enum(APP_LOCALES).optional(),
     templateSlug: z.enum(TEMPLATE_SLUGS).optional(),
+    timeZone: TimeZoneSchema.optional(),
   })
   .strict();
 export type StartWorkspaceSetupData = Data<typeof StartWorkspaceSetupSchema>;

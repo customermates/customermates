@@ -3666,6 +3666,13 @@
     "transportInterrupted": "De verbinding is onderbroken. De wijziging is mogelijk al doorgevoerd, controleer dus de huidige stand voordat je het opnieuw probeert.",
     "unexpectedError": "Er is een onverwachte fout opgetreden. Probeer het opnieuw."
   },
+  "ExampleRecords": {
+    "confirmMessage": "{count, plural, one {# voorbeeldrecord gaat} other {# voorbeeldrecords gaan}} naar de prullenbak. Je kunt {count, plural, one {het} other {ze}} daar 30 dagen herstellen. Je eigen records blijven, en voorbeelden die je hebt gewijzigd ook.",
+    "confirmTitle": "Voorbeelden verwijderen?",
+    "notice": "{count, plural, one {Er is nog # voorbeeldrecord uit de inrichting.} other {Er zijn nog # voorbeeldrecords uit de inrichting.}}",
+    "remove": "Voorbeelden verwijderen",
+    "removed": "{count, plural, one {# voorbeeld verwijderd} other {# voorbeelden verwijderd}}"
+  },
   "FAQSection": {
     "contactCta": "Neem contact met ons op →",
     "contactIntro": "Niet gevonden wat je zoekt?",
@@ -4408,46 +4415,6 @@
     "invitationFrom": "Uitnodiging van {inviterName}",
     "invitedAgreeToTerms": "Ik stem ermee in me aan de <termsOfServiceLink>Voorwaarden</termsOfServiceLink> te houden en heb de <dpaLink>DPA</dpaLink> en het <dataPrivacyLink>Privacybeleid</dataPrivacyLink> gelezen."
   },
-  "OnboardingPlaybooks": {
-    "agencies": {
-      "description": "Briefings, pitches en retainers met meerdere personen aan de kant van de klant.",
-      "followUps": "Briefs en pitches koelen snel af. Elk open gesprek heeft een eigenaar, een volgende stap en een datum.\n\n## Stappen\n1. Reageer binnen 1 werkdag op een nieuwe brief of aanvraag.\n2. Stuur na een gesprek nog dezelfde dag een samenvatting met beslissingen, open vragen en de volgende stap.\n3. Vraag na het versturen van een voorstel na 3 werkdagen hoe het ervoor staat en bied aan het samen door te nemen.\n4. Is er geen antwoord, volg dan na 7 werkdagen op met één nuttige toevoeging, bijvoorbeeld een planning of een voorbeeld van vergelijkbaar werk.\n5. Vraag na een derde bericht zonder antwoord of je het onderwerp voorlopig mag afsluiten en noteer een volgende stap voor 30 dagen later.\n6. Bedank bij een verloren pitch, vraag naar de reden en noteer die bij het gesprek.",
-      "label": "Bureaus",
-      "salesPlaybook": "## Hoe we opdrachten binnenhalen\nNieuwe projecten komen voort uit briefs, doorverwijzingen en bestaande klanten die meer vragen. Klanten kiezen een team waarvan ze vertrouwen dat het op tijd levert.\n\n## Een brief of scopeverzoek beantwoorden\n1. Bevestig dat we het hebben ontvangen en laat weten wanneer ze van ons horen.\n2. Vraag wat we nodig hebben om de scope te bepalen: doel, deadline, budgetbereik, wie akkoord geeft en hoe succes eruitziet.\n3. Stel een kort gesprek voor om de brief door te nemen, met twee concrete tijdsloten.\n4. Noem geen vaste prijs voordat de scope duidelijk is. Als ernaar gevraagd wordt, geef dan een bereik en de aannames erachter.\n\n## Na een pitch of voorstel\n- Stuur het voorstel naar elke beslisser die we kennen, met een korte samenvatting en de volgende stap.\n- Spreek tijdens het gesprek zo mogelijk een beslisdatum af.\n- Als de klant niets meer laat horen, volg dan de opvolgregels.\n\n## Bestaande klanten\n- Beantwoord een wijzigingsverzoek door te bevestigen wat er verandert in scope, planning en kosten voordat het werk begint.\n- Beloof nooit een opleverdatum die de projectleider niet heeft bevestigd.",
-      "toneOfVoice": "## Hoe we klinken\nVriendelijk, zelfverzekerd en georganiseerd. We schrijven als één team: wij, niet ik.\n\n## Regels\n- Begin met wat de klant moet weten of beslissen.\n- Gebruik opsommingstekens voor scope, data en open vragen.\n- Houd LinkedIn-berichten tot een paar regels en verplaats details naar e-mail of een gesprek.\n- Begin formeel bij nieuwe contacten en pas je daarna aan de klant aan.\n- Geen jargon dat de klant niet eerst zelf gebruikte, geen emoji's in een eerste bericht.\n- Sluit elk bericht af met een duidelijke volgende stap."
-    },
-    "consultants": {
-      "description": "Kennismakingsgesprekken, voorstellen en opdrachten die voortkomen uit relaties.",
-      "followUps": "Opvolging houdt gesprekken in beweging zonder te pushen. Elk open gesprek heeft een volgende stap en een datum.\n\n## Stappen\n1. Reageer binnen 1 werkdag op elk nieuw bericht van een klant of prospect, al is het alleen om te laten weten wanneer het volledige antwoord komt.\n2. Stuur na een kennismakingsgesprek nog dezelfde dag een samenvatting met de afgesproken volgende stap.\n3. Vraag na het versturen van een voorstel na 3 werkdagen met één korte vraag hoe het ervoor staat, bijvoorbeeld of de scope past.\n4. Is er nog steeds geen antwoord, volg dan na 7 werkdagen nog één keer op en bied aan de scope of de timing aan te passen.\n5. Stop na een derde bericht zonder antwoord en noteer een volgende stap voor 30 dagen later, tenzij de klant een andere datum noemde.\n6. Bedank een klant die nee zegt, vraag wat de doorslag gaf en sluit het gesprek af.",
-      "label": "Consultants",
-      "salesPlaybook": "## Hoe we opdrachten binnenhalen\nHet meeste werk komt via introducties en mensen die ons al kennen. Een eerste gesprek gaat over het probleem van de klant, niet over onze diensten.\n\n## Een scopeverzoek beantwoorden\n1. Bedank en herhaal het probleem in één zin, in hun eigen woorden.\n2. Stel de vragen die we nodig hebben om de scope te bepalen: doel, planning en wie beslist.\n3. Bied een kort gesprek aan met twee concrete tijdsloten in plaats van meteen een prijs te sturen.\n4. Vragen ze om een globaal bedrag, geef dan een bereik en zeg waar het van afhangt. Gebruik alleen tarieven die de eigenaar heeft bevestigd.\n\n## Na een voorstel\n- Stuur het voorstel met een samenvatting van één alinea over de aanbevolen optie.\n- Noem de volgende stap en de datum waarop we terugkomen.\n- Als de klant niets meer laat horen, volg dan de opvolgregels.\n\n## Wat we nooit doen\n- Resultaten, data of prijzen beloven die de eigenaar niet heeft bevestigd.\n- Met een klant praten over het werk voor een andere klant.",
-      "toneOfVoice": "## Hoe we klinken\nRustig, helder en specifiek, als een vertrouwde adviseur: korte alinea's, gewone woorden, geen buzzwoorden.\n\n## Regels\n- Begin met de naam van de persoon en kom in de eerste zin ter zake.\n- Stel waar mogelijk één vraag per bericht, zodat antwoorden makkelijk is.\n- Gebruik de eigen woorden van de klant voor hun probleem.\n- Blijf formeel tot de klant op voornaam overgaat.\n- Onderteken met je voornaam en houd lange handtekeningen uit LinkedIn-berichten.\n- Geen uitroeptekens in een eerste bericht, geen emoji's tenzij de klant ze gebruikt."
-    },
-    "followUpsWhenToUse": "Wanneer een klantgesprek een antwoord of opvolging nodig heeft, of een voorstel of offerte op antwoord wacht.",
-    "freelancers": {
-      "description": "Projectaanvragen, offertes en klanten die je zelfstandig begeleidt.",
-      "followUps": "Een gemiste opvolging is vaak een gemist project. Elke open aanvraag heeft een volgende stap en een datum.\n\n## Stappen\n1. Reageer binnen 1 werkdag op een nieuwe aanvraag, al is het alleen om te zeggen wanneer de offerte komt.\n2. Stuur de offerte op het moment dat ik heb beloofd.\n3. Vraag 3 werkdagen na de offerte met één korte vraag hoe het ervoor staat.\n4. Volg na 7 werkdagen nog één keer op en bied een gesprek of een kleinere eerste stap aan.\n5. Stop na een derde bericht zonder antwoord en noteer een volgende stap voor 30 dagen later.\n6. Vraag aan het einde van een project om feedback en plan een check-in voor toekomstig werk.",
-      "label": "Freelancers",
-      "salesPlaybook": "## Hoe ik opdrachten binnenhaal\nWerk komt via doorverwijzingen, eerdere klanten, platforms en LinkedIn. Klanten willen snel weten of ik de klus kan doen, wanneer en ongeveer voor hoeveel.\n\n## Een projectaanvraag beantwoorden\n1. Reageer snel en persoonlijk en noem één detail uit hun bericht.\n2. Vraag wat ik nodig heb voor een offerte: scope, deadline, budgetbereik en hoe ze willen samenwerken.\n3. Zeg wanneer ik beschikbaar ben en stel een kort gesprek voor als de scope onduidelijk is.\n4. Stuur alleen een offerte bij een duidelijke scope. Bij een globale vraag geef ik mijn dagtarief of een bereik en zeg ik waar het van afhangt, met uitsluitend tarieven die ik heb bevestigd.\n\n## Na een offerte\n- Herhaal wat inbegrepen is en wat niet.\n- Noem de volgende stap: een gesprek, een handtekening of een startdatum.\n- Als de klant niets meer laat horen, volg dan de opvolgregels.\n\n## Grenzen\n- Geen onbetaald werk buiten een kort gesprek.\n- Geen toezegging over data voordat het project is bevestigd.",
-      "toneOfVoice": "## Hoe ik klink\nPersoonlijk, direct en betrouwbaar. Ik schrijf als mezelf, in de ik-vorm.\n\n## Regels\n- Korte berichten, elk over één onderwerp.\n- Blijf formeel tot de klant voornamen gebruikt en doe dan hetzelfde.\n- Wees concreet over beschikbaarheid, prijs en volgende stappen.\n- Vriendelijk, maar geen alinea's small talk voordat ik ter zake kom.\n- Geen emoji's in een eerste bericht; spiegel daarna de klant."
-    },
-    "guide": {
-      "intro": "Deze werkruimte is gestart vanuit het playbook {playbook}. Mate leest deze pagina's voordat Mate een antwoord opstelt of een volgende stap voorstelt. Pas ze aan tot ze klinken als jij: jouw diensten, jouw prijzen en jouw manier van schrijven."
-    },
-    "pages": {
-      "followUps": "Opvolgregels",
-      "guide": "Werkhandleiding",
-      "salesPlaybook": "Salesplaybook",
-      "toneOfVoice": "Tone of voice"
-    },
-    "smb": {
-      "description": "Klantaanvragen, offertes en terugkerende klanten via e-mail en chat.",
-      "followUps": "Een snel antwoord bepaalt vaak wie de opdracht krijgt. Elke open aanvraag heeft een volgende stap en een datum.\n\n## Stappen\n1. Reageer binnen 1 werkdag op elke aanvraag.\n2. Stuur binnen 2 werkdagen een offerte, of laat weten wanneer die komt.\n3. Vraag 3 werkdagen nadat je een offerte hebt gestuurd of er iets onduidelijk is.\n4. Schrijf voordat een offerte verloopt nog één keer en noem tot wanneer die geldig is.\n5. Is er nog steeds geen antwoord, sluit de aanvraag dan af en noteer de reden.\n6. Bedank de klant nadat een opdracht is afgerond en vraag of ze ons zouden aanbevelen.",
-      "label": "Kleine bedrijven",
-      "salesPlaybook": "## Hoe we klanten winnen\nKlanten vinden ons via onze website, aanbevelingen en berichten. Ze verwachten een snel, duidelijk antwoord en een eerlijke offerte.\n\n## Een aanvraag of offerteverzoek beantwoorden\n1. Bedank en beantwoord eerst de vraag die ze stelden.\n2. Vraag alleen wat we nodig hebben om een offerte te maken: wat, hoeveel, waar en tegen wanneer.\n3. Stuur de offerte met wat erin zit, de prijs uit onze prijslijst en hoe lang die geldig is.\n4. Kunnen we niet helpen, zeg dat dan beleefd en geef waar mogelijk aan wie wel kan helpen.\n\n## Na een offerte\n- Bied aan vragen telefonisch of per bericht te beantwoorden.\n- Noem de volgende stap, bijvoorbeeld de opdracht bevestigen of een datum inplannen.\n- Als de klant niets meer laat horen, volg dan de opvolgregels.\n\n## Wat we nooit doen\n- Prijzen noemen die niet in onze prijslijst staan of niet door de eigenaar zijn bevestigd.\n- Opleverdata beloven die we niet hebben gecontroleerd.",
-      "toneOfVoice": "## Hoe we klinken\nVriendelijk, behulpzaam en nuchter. We schrijven zoals we in persoon met klanten praten.\n\n## Regels\n- Begroet met naam en geef antwoord in de eerste zin.\n- Gebruik gewone woorden en leg technische zaken kort uit.\n- Korte alinea's, met lijstjes voor prijzen, data en opties.\n- Blijf formeel, tenzij de klant informeel schrijft.\n- Bedank klanten voor hun opdracht, en voor hun geduld als iets langer duurt.\n- Emoji's alleen in chat-apps, en alleen als de klant ze gebruikt."
-    }
-  },
   "OnboardingWizard": {
     "ai": {
       "app": {
@@ -4581,6 +4548,7 @@
     "change": "Wijzigen",
     "channel": {
       "addAnother": "Voeg nog een kanaal toe als je klanten je ook ergens anders schrijven.",
+      "agent": "Werk je met Claude of ChatGPT? <connect>Nu koppelen</connect>",
       "captions": {
         "google": "Je Google-mailbox, standaard alleen voor jou",
         "imap": "Elke andere mailbox, standaard alleen voor jou",
@@ -4593,6 +4561,7 @@
       "connectNamed": "{channel} koppelen",
       "finishing": "De koppeling wordt afgerond. Je account verschijnt hier binnen enkele seconden.",
       "later": "WhatsApp, Telegram en meer kanalen vind je na de inrichting in de instellingen.",
+      "linkedin": "LinkedIn",
       "linkedinPlan": {
         "hint": {
           "linkedin": "Berichten, contacten en uitnodigingen.",
@@ -4602,6 +4571,8 @@
         "label": "Welke LinkedIn gebruik je?"
       },
       "optionsLabel": "Kanalen om te koppelen",
+      "otherEmail": "Andere e-mail (IMAP)",
+      "recommended": "Aanbevolen",
       "skip": "Voorlopig overslaan"
     },
     "confirmEmail": {
@@ -4612,26 +4583,6 @@
     },
     "continue": "Doorgaan",
     "finish": "Werkruimte openen",
-    "goal": {
-      "channelsHint": {
-        "action": "Dashboard openen",
-        "connectedDescription": "Mate schrijft conceptantwoorden in je inbox zodra er gesprekken binnenkomen. De volgende stappen verschijnen op je dashboard.",
-        "connectedEmailTitle": "E-mail gekoppeld",
-        "connectedLinkedinTitle": "LinkedIn gekoppeld",
-        "description": "Mate leest je klantgesprekken, schrijft conceptantwoorden op basis van je playbook en zet de volgende stappen op je dashboard.",
-        "emailTitle": "Of begin met e-mail",
-        "inboxAction": "Inbox openen",
-        "later": "Je kunt op elk moment op deze pagina meer kanalen koppelen.",
-        "linkedinAction": "LinkedIn koppelen",
-        "linkedinDescription": "De meeste klantgesprekken beginnen hier. Je berichten en contactpersonen komen binnen, standaard privé voor jou.",
-        "linkedinTitle": "LinkedIn",
-        "otherEmail": "Andere e-mail (IMAP)",
-        "recommended": "Aanbevolen",
-        "salesNavigator": "Gebruik je Sales Navigator? Koppel LinkedIn dan met Sales Navigator",
-        "title": "Koppel eerst LinkedIn"
-      },
-      "suggested": "Voorgesteld"
-    },
     "invite": {
       "captions": {
         "email": "Eén uitnodiging per persoon",
@@ -4651,13 +4602,6 @@
         "email": "E-mails versturen",
         "link": "Link delen"
       }
-    },
-    "playbook": {
-      "continue": "Dit playbook gebruiken",
-      "optionsLabel": "Playbooks",
-      "skip": "Voorlopig overslaan",
-      "writesDescription": "{pages}. Mate leest deze pagina's en stelt pas daarna een antwoord op of een volgende stap voor.",
-      "writesTitle": "Drie Kennisbankpagina's, klaar om te bewerken"
     },
     "profile": {
       "discovery": "Hoe heb je ons gevonden? (optioneel)",
@@ -4699,10 +4643,6 @@
       "invite": {
         "subtitle": "Deel de link of nodig uit per e-mail, nu of later. Je keurt elke persoon goed voordat die toegang krijgt.",
         "title": "Haal je team erbij"
-      },
-      "playbook": {
-        "subtitle": "Mate schrijft je antwoorden op basis hiervan. Wij zetten het in je Kennisbank en je kunt het op elk moment bewerken.",
-        "title": "Kies het playbook voor jouw werk"
       },
       "profile": {
         "invitedSubtitle": "Vul je profiel aan om toegang te vragen tot de werkruimte waarvoor je bent uitgenodigd.",
@@ -7598,10 +7538,18 @@
       "showMore": "Nog {count} tonen",
       "showPlan": "Mijn plan tonen"
     },
+    "optionHints": {
+      "existingData": {
+        "empty": "Je lijsten blijven leeg.",
+        "ownList": "De import opent zodra je werkruimte klaar is.",
+        "sampleData": "Zo kun je meteen alles uitproberen."
+      }
+    },
     "options": {
       "existingData": {
-        "empty": "Nee, beginnen zonder records",
-        "sampleData": "Ja, voorbeelden toevoegen"
+        "empty": "Nog niets",
+        "ownList": "Mijn eigen lijst (Excel of CSV)",
+        "sampleData": "Voorbeeldrecords"
       },
       "pricing": {
         "fixedPrice": "Een vaste prijs per opdracht",
@@ -7648,12 +7596,10 @@
         "underMinute": "Nog minder dan een minuut"
       },
       "rows": {
-        "examples": "Voorbeeldrecords",
-        "no": "Nee",
         "pricing": "Hoe je rekent",
+        "start": "Begint met",
         "steps": "{count, plural, one {# stap} other {# stappen}}",
-        "workWith": "Je werkt met",
-        "yes": "Ja"
+        "workWith": "Je werkt met"
       },
       "subtitle": "Er wordt niets gebouwd voordat je bevestigt.",
       "title": "Je werkruimte, klaar om te bouwen",
@@ -7670,9 +7616,7 @@
         "label": "Valuta"
       },
       "existingData": {
-        "description": "Zo kun je meteen alles uitproberen.",
-        "label": "Voorbeeldrecords toevoegen",
-        "title": "Moet Mate voorbeeldrecords toevoegen?"
+        "label": "Waarmee moet je werkruimte beginnen?"
       },
       "language": {
         "label": "Taal"

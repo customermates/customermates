@@ -140,7 +140,7 @@ describe("SetupPlanReview", () => {
     expect(rowValue("lists")).toContain("Contacts, Deals, Tasks, Projects");
     expect(rowValue("pipeline")).toContain("WorkspaceSetup.plan.rows.steps 3");
     expect(rowValue("pricing")).toContain("WorkspaceSetup.options.pricing.timeBased");
-    expect(rowValue("examples")).toContain("WorkspaceSetup.plan.rows.no");
+    expect(rowValue("start")).toContain("WorkspaceSetup.options.existingData.empty");
     expect(container.querySelector<HTMLButtonElement>("#setup-plan-build")?.disabled).toBe(false);
   });
 
