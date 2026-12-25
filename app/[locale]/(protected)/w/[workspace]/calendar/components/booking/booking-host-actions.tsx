@@ -32,19 +32,25 @@ import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { ItemActionsTrigger } from "@/components/ui/item-actions";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { browserTimeZone } from "@/core/utils/time-zone";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { BOOKING_CANCEL_REASON_MAX_CHARS } from "@/ee/calendar/booking.schema";
 
 type Props = {
   booking: UpcomingBookingDto;
   horizonEndsAt: string;
+  timeZone: string;
   onChanged: () => void;
 };
 
-function BookingRescheduleDialog({ booking, horizonEndsAt, onChanged, onClose }: Props & { onClose: () => void }) {
+function BookingRescheduleDialog({
+  booking,
+  horizonEndsAt,
+  timeZone: calendarTimeZone,
+  onChanged,
+  onClose,
+}: Props & { onClose: () => void }) {
   const t = useTranslations();
-  const [timeZone, setTimeZone] = useState(browserTimeZone);
+  const [timeZone, setTimeZone] = useState(calendarTimeZone);
   const [slot, setSlot] = useState<BookingSlot | null>(null);
   const [busy, setBusy] = useState(false);
   const read = useCallback<BookingSlotReader>(
@@ -130,6 +136,7 @@ function BookingRescheduleDialog({ booking, horizonEndsAt, onChanged, onClose }:
 export function BookingHostActions({
   booking,
   horizonEndsAt,
+  timeZone,
   onChanged,
   disabled = false,
 }: Props & { disabled?: boolean }) {
@@ -201,6 +208,7 @@ export function BookingHostActions({
         <BookingRescheduleDialog
           booking={booking}
           horizonEndsAt={horizonEndsAt}
+          timeZone={timeZone}
           onChanged={onChanged}
           onClose={() => setMode(null)}
         />

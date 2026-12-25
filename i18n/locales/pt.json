@@ -5073,7 +5073,8 @@
     "title": "Calendário",
     "truncated": "Alguns eventos estão fora do limite de exibição. Escolha um período mais curto ou filtre uma fonte de datas. As exportações exigem um resultado completo.",
     "unavailableSource": "Fonte de datas indisponível",
-    "undoMove": "Desfazer"
+    "undoMove": "Desfazer",
+    "zoneNote": "Fuso horário: {zone}"
   },
   "PlanPause": {
     "banner": "{count, plural, one {# pessoa está pausada} other {# pessoas estão pausadas}}. Escolha {plan} para reativá-las.",

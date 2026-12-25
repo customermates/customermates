@@ -5073,7 +5073,8 @@
     "title": "Agenda",
     "truncated": "Sommige afspraken vallen buiten de weergavelimiet. Kies een kortere periode of filter een datumbron. Voor exports is een volledig resultaat nodig.",
     "unavailableSource": "Datumbron niet beschikbaar",
-    "undoMove": "Ongedaan maken"
+    "undoMove": "Ongedaan maken",
+    "zoneNote": "Tijden in {zone}"
   },
   "PlanPause": {
     "banner": "{count, plural, one {# persoon is gepauzeerd} other {# personen zijn gepauzeerd}}. Kies {plan} om ze terug te halen.",

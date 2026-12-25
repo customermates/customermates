@@ -12,7 +12,10 @@ const harness = vi.hoisted(() => ({
   rootStore: { appMode: "cloud", recordWorkspaceStore: { subscribe: () => () => undefined } },
 }));
 
-vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key, useLocale: () => "en" }));
+vi.mock("next-intl", () => ({
+  useTranslations: () => (key: string, values?: { zone?: string }) => (values?.zone ? `${key} ${values.zone}` : key),
+  useLocale: () => "en",
+}));
 vi.mock(import("@/core/utils/time-zone"), async (importOriginal) => ({
   ...(await importOriginal()),
   browserTimeZone: harness.browserTimeZone,
@@ -39,7 +42,10 @@ vi.mock("../../../records/[typeId]/components/record-exploration.store", () => (
 vi.mock("../booking/booking-panel", () => ({ BookingPanel: () => null }));
 vi.mock("../planner-event-modal", () => ({ PlannerEventModal: () => null }));
 vi.mock("../planner-move-dialog", () => ({ PlannerMoveDialog: () => null }));
-vi.mock("../planner-side-panel", () => ({ PlannerSidePanel: () => null }));
+vi.mock("../planner-side-panel", () => ({ PlannerSidePanel: ({ children }: { children: ReactNode }) => children }));
+vi.mock("@/components/forms/form-autocomplete", () => ({
+  FormAutocomplete: ({ id }: { id: string }) => createElement("input", { id }),
+}));
 vi.mock("../planner-source-modal", () => ({ PlannerSourceModal: () => null }));
 vi.mock("../planner-subscriptions-panel", () => ({ PlannerSubscriptionsPanel: () => null }));
 vi.mock("../planner-timeline", () => ({ PlannerTimeline: () => null }));
@@ -101,5 +107,27 @@ describe("PlannerPageView", () => {
     harness.browserTimeZone.mockReturnValue(browser);
 
     expect(await openedMonth(saved)).toBe(month);
+  });
+
+  it("names the zone of its times when the computer has another one, and leads to the place that changes it", async () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-15T09:00:00.000Z") });
+    harness.browserTimeZone.mockReturnValue("Europe/Berlin");
+    await openedMonth("America/New_York");
+
+    const note = host.querySelector<HTMLButtonElement>("[data-planner-time-zone]");
+    expect(note?.textContent).toBe("Planner.zoneNote New York (GMT-5)");
+
+    act(() => {
+      note?.focus();
+      note?.click();
+    });
+    await vi.waitFor(() => expect(document.activeElement?.id).toBe("planner-time-zone"));
+  });
+
+  it.each(["Europe/Berlin", null])("names no zone when the saved one is %s, as on the computer", async (saved) => {
+    harness.browserTimeZone.mockReturnValue("Europe/Berlin");
+    await openedMonth(saved);
+
+    expect(host.querySelector("[data-planner-time-zone]")).toBeNull();
   });
 });
