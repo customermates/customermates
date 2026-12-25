@@ -1696,6 +1696,7 @@
     "checking": "Verificando o pagamento",
     "contactSupport": "Falar com o suporte",
     "description": "O Lemon Squeezy está confirmando o pagamento deste espaço de trabalho. Esta página avança sozinha assim que ele chegar.",
+    "descriptionStripe": "O Stripe está confirmando o pagamento deste espaço de trabalho. Esta página avança sozinha assim que ele chegar.",
     "overdue": "O pagamento ainda não chegou?",
     "supportEmailSubject": "Pagamento não recebido",
     "title": "O pagamento está sendo processado"
@@ -6701,6 +6702,16 @@
       "title": "Trocar para {plan} no Lemon Squeezy",
       "where": "O plano é trocado na página de cobrança do Lemon Squeezy. Ela abre já conectada, não importa com qual endereço de e-mail o pagamento foi feito. Lá são três passos."
     },
+    "changeStripe": {
+      "billingNote": "Upgrade e Downgrade mostram os passos e abrem a página de cobrança do Stripe para esta assinatura, onde você troca o plano. Com {billing}, você acessa a mesma página para o cartão, as faturas e o cancelamento. Todo administrador deste espaço de trabalho pode usar os dois, não importa com qual endereço de e-mail o pagamento foi feito.",
+      "charge": "O Stripe aplica a alteração na hora. Em um plano superior, cobra a diferença do restante do período de cobrança na forma de pagamento cadastrada; em um plano inferior, abate a diferença das próximas faturas. O Faturamento mostra o novo plano quando você volta.",
+      "open": "Abrir Stripe",
+      "stepConfirm": "Continue, confira o valor e confirme a alteração.",
+      "stepPlan": "Ao lado do plano atual, escolha atualizar a assinatura.",
+      "stepSelect": "Selecione {plan}. A quantidade acompanha o número de membros ativos e não muda.",
+      "title": "Trocar para {plan} no Stripe",
+      "where": "O plano é trocado na página de cobrança do Stripe. Ela abre já conectada, não importa com qual endereço de e-mail o pagamento foi feito. Lá são três passos."
+    },
     "currentPeriodEnd": "O período atual termina em",
     "currentPlan": "Plano atual",
     "fieldHelp": {
@@ -6718,6 +6729,7 @@
     },
     "fileStorage": "Armazenamento de arquivos",
     "fileStorageUsage": "{used} de {limit}",
+    "manageBilling": "Gerenciar cobrança",
     "managedExternallyNote": "Este espaço de trabalho está em um plano Enterprise faturado por fatura. Entre em contato com seu gerente de conta para fazer alterações.",
     "manageWithLemonSqueezy": "Gerenciar com Lemon Squeezy",
     "picker": {

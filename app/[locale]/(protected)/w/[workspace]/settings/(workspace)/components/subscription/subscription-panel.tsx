@@ -59,6 +59,9 @@ export const SubscriptionPanel = observer((props: Props) => {
   const hasActiveSubscription = subscription?.hasActiveSubscription ?? false;
   const canManageCompany = userStore.can(Resource.company, Action.update);
   const hasBillingPortal = Boolean(subscription?.hasBillingPortal);
+  const billingProvider = subscription?.billingProvider;
+  const billingLabel =
+    billingProvider === "stripe" ? t("Subscription.manageBilling") : t("Subscription.manageWithLemonSqueezy");
   const checkout = subscription?.checkout ?? "none";
   const changeablePlan =
     hasActiveSubscription &&
@@ -75,11 +78,11 @@ export const SubscriptionPanel = observer((props: Props) => {
       ? t("Subscription.fieldHelp.planReadOnly")
       : changeablePlan
         ? t("Subscription.fieldHelp.planManage")
-        : t("Subscription.change.notActive", { billing: t("Subscription.manageWithLemonSqueezy") });
+        : t("Subscription.change.notActive", { billing: billingLabel });
   const currentPeriodEndHelp = !canManageCompany
     ? t("Subscription.fieldHelp.currentPeriodEndReadOnly")
     : hasBillingPortal
-      ? t("Subscription.fieldHelp.currentPeriodEndManage", { billing: t("Subscription.manageWithLemonSqueezy") })
+      ? t("Subscription.fieldHelp.currentPeriodEndManage", { billing: billingLabel })
       : t("Subscription.fieldHelp.currentPeriodEndUnavailable");
   const sizeLabel = useRecordFileSize();
   const trialEndHelp = !hasActiveSubscription
@@ -88,7 +91,7 @@ export const SubscriptionPanel = observer((props: Props) => {
       : t("Subscription.fieldHelp.trialEndsReadOnly")
     : !canManageCompany
       ? t("Subscription.fieldHelp.trialEndsReadOnly")
-      : t("Subscription.fieldHelp.trialEndsManage", { billing: t("Subscription.manageWithLemonSqueezy") });
+      : t("Subscription.fieldHelp.trialEndsManage", { billing: billingLabel });
   const storageRow =
     storage?.limitBytes && !onFreePlan ? (
       <FormOutputField
@@ -180,11 +183,14 @@ export const SubscriptionPanel = observer((props: Props) => {
               />
 
               <p className="text-xs text-muted-foreground">
-                {t("Subscription.change.billingNote", { billing: t("Subscription.manageWithLemonSqueezy") })}
+                {billingProvider === "stripe"
+                  ? t("Subscription.changeStripe.billingNote", { billing: billingLabel })
+                  : t("Subscription.change.billingNote", { billing: billingLabel })}
               </p>
 
               <PlanChangeDialog
                 plan={planChangeTarget}
+                provider={billingProvider}
                 onCancel={() => setPlanChangeTarget(null)}
                 onOpen={() => subscriptionStore.handleManageBilling()}
               />
@@ -192,10 +198,7 @@ export const SubscriptionPanel = observer((props: Props) => {
           )}
 
           {hasActiveSubscription && canManageCompany && subscription && PAUSED_BILLING.has(subscription.status) && (
-            <Alert
-              description={t("Subscription.change.notActive", { billing: t("Subscription.manageWithLemonSqueezy") })}
-              variant="info"
-            />
+            <Alert description={t("Subscription.change.notActive", { billing: billingLabel })} variant="info" />
           )}
 
           {!hasActiveSubscription && canManageCompany && (
@@ -206,6 +209,7 @@ export const SubscriptionPanel = observer((props: Props) => {
               focusPlan={focusPlan}
               isLoading={loadingOverlayStore.isLoading}
               pausedSeats={subscription?.pausedMembers ?? 0}
+              provider={billingProvider}
               recommendedPlan={recommendedPlan}
               onAbandon={() => runUserAction(() => subscriptionStore.handleAbandon())}
               onSelect={(plan) => runUserAction(() => subscriptionStore.handleSubscribe(plan))}

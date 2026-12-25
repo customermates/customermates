@@ -8,8 +8,9 @@ import {
 } from "@lemonsqueezy/lemonsqueezy.js";
 import { SubscriptionStatus } from "@/generated/prisma";
 
-import type { SubscriptionPlan } from "@/generated/prisma";
 import type { SubscriptionRepo } from "./subscription.repo";
+import type { StripeBillingService } from "./stripe-billing.service";
+import type { SyncedSubscription, SyncedWorkspace } from "./synced-subscription";
 
 import { z } from "zod";
 
@@ -17,6 +18,11 @@ import { env } from "@/env";
 import { CLOUD_TRIAL, type CommercialOffer } from "@/core/commercial/plan-catalog";
 
 import { offerToVariant, variantToOffer } from "./lemon-squeezy-bindings";
+import { isStripeSubscriptionId } from "./stripe-subscription";
+
+export type { SyncedWorkspace } from "./synced-subscription";
+
+const StripeCheckoutClaim = z.object({ company_id: z.string().min(1), company_signature: z.string().min(1) });
 
 const ProviderSubscriptionSchema = z.looseObject({
   id: z.string().min(1),
@@ -42,17 +48,13 @@ const MAX_SUBSCRIPTION_PAGES = 10;
 
 export type LemonSqueezySubscription = { data: z.infer<typeof ProviderSubscriptionSchema> };
 
-export type SyncedWorkspace = {
-  companyId: string;
-  plan: SubscriptionPlan;
-  lemonSqueezyId: string | null;
-  status?: SubscriptionStatus;
-};
-
 export class SubscriptionService {
   private isConfigured = false;
 
-  constructor(private subscriptionRepo: SubscriptionRepo) {
+  constructor(
+    private subscriptionRepo: SubscriptionRepo,
+    private stripe: StripeBillingService | null = null,
+  ) {
     if (env.LEMONSQUEEZY_API_KEY) {
       lemonSqueezySetup({ apiKey: env.LEMONSQUEEZY_API_KEY });
       this.isConfigured = true;
@@ -68,6 +70,7 @@ export class SubscriptionService {
     redirectUrl?: string;
     expiresAt: Date;
   }) {
+    if (env.BILLING_PROVIDER === "stripe") return this.createStripeCheckoutOrThrow(options);
     this.ensureConfigured();
 
     const storeId = env.LEMONSQUEEZY_STORE_ID;
@@ -113,6 +116,8 @@ export class SubscriptionService {
   }
 
   async getBillingPortalUrlOrThrowUnscoped(subscriptionId: string): Promise<string | null> {
+    if (isStripeSubscriptionId(subscriptionId))
+      return this.stripeOrThrow().getBillingPortalUrlOrThrowUnscoped(subscriptionId);
     const { urls } = (await this.getSubscriptionOrThrowUnscoped(subscriptionId)).data.attributes;
 
     return urls?.customer_portal || null;
@@ -143,13 +148,7 @@ export class SubscriptionService {
   async syncSubscription(
     workspace: SyncedWorkspace,
     subscription: LemonSqueezySubscription,
-  ): Promise<{
-    companyId: string;
-    changedPlan: SubscriptionPlan | null;
-    active: boolean;
-    becameActive: boolean;
-    plan: SubscriptionPlan;
-  } | null> {
+  ): Promise<SyncedSubscription | null> {
     const attributes = subscription.data.attributes;
     const status = this.mapLemonSqueezyStatusToSubscriptionStatus(attributes.status);
     const renewsAt = attributes.renews_at ? new Date(attributes.renews_at) : undefined;
@@ -190,7 +189,14 @@ export class SubscriptionService {
     };
   }
 
+  async syncStripeSubscriptionUnscoped(workspace: SyncedWorkspace & { lemonSqueezyId: string }) {
+    const stripe = this.stripeOrThrow();
+    return stripe.syncSubscription(workspace, await stripe.getSubscriptionOrThrowUnscoped(workspace.lemonSqueezyId));
+  }
+
   async updateSubscriptionQuantityOrThrow(subscriptionId: string, quantity: number): Promise<void> {
+    if (isStripeSubscriptionId(subscriptionId))
+      return this.stripeOrThrow().updateSubscriptionQuantityOrThrow(subscriptionId, quantity);
     this.ensureConfigured();
 
     const subscriptionItemsResult = await listSubscriptionItems({
@@ -235,6 +241,30 @@ export class SubscriptionService {
       case "unpaid":
         return SubscriptionStatus.unPaid;
     }
+  }
+
+  private async createStripeCheckoutOrThrow(options: Parameters<SubscriptionService["createCheckoutOrThrow"]>[0]) {
+    const claim = StripeCheckoutClaim.parse(options.custom);
+    if (!options.redirectUrl) throw new Error("A Stripe checkout needs the URL the payer returns to");
+
+    const url = await this.stripeOrThrow().createCheckoutUrlOrThrow({
+      offer: options.offer,
+      quantity: options.quantity,
+      ...(options.email ? { email: options.email } : {}),
+      ...(options.productName ? { workspaceName: options.productName } : {}),
+      companyId: claim.company_id,
+      companySignature: claim.company_signature,
+      returnUrl: options.redirectUrl,
+      expiresAt: options.expiresAt,
+      idempotencyKey: `checkout:${claim.company_id}:${options.expiresAt.getTime()}`,
+    });
+
+    return { data: { attributes: { url } } };
+  }
+
+  private stripeOrThrow(): StripeBillingService {
+    if (!this.stripe?.isConfigured) throw new Error("STRIPE_SECRET_KEY is not configured");
+    return this.stripe;
   }
 
   private ensureConfigured(): void {
