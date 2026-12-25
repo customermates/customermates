@@ -4,8 +4,8 @@ import { MOCK_ENV_MODULE } from "@/tests/helpers/interactor-test-setup";
 
 vi.mock("@/env", () => MOCK_ENV_MODULE);
 
-import { hasTemplateText } from "@/core/templates/__tests__/template-fixtures";
-import { TEMPLATE_SLUGS } from "@/core/templates/template-registry";
+import { hasTemplateText } from "@/features/templates/__tests__/template-fixtures";
+import { TEMPLATE_SLUGS } from "@/features/templates/template-registry";
 import { APP_LOCALES } from "@/i18n/locale-registry";
 
 import { planXlsxImport } from "../xlsx-import-plan";
