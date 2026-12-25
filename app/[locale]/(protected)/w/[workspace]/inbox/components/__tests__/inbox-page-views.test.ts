@@ -255,7 +255,10 @@ describe("Inbox page-state owners", () => {
 
     const content = renderInboxList("ready", { withItem: true });
     expect(content).toMatch(
-      new RegExp(`<ul aria-label="NavigationBar.inbox"><li[^>]*><div data-thread-row="${thread.id}"></div></li></ul>`, "u"),
+      new RegExp(
+        `<ul aria-label="NavigationBar.inbox"><li[^>]*><div data-thread-row="${thread.id}"></div></li></ul>`,
+        "u",
+      ),
     );
     expect(content).toContain('data-pagination="true"');
     expect(content).toContain("animate-page-result-in");

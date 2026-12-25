@@ -245,9 +245,7 @@ describe("WikiGraphView", () => {
     const page = nodeButton("Refunds");
     const ring = page?.querySelector("[data-wiki-graph-keyboard-ring]");
     expect(page?.getAttribute("class")).toContain("group/wiki-node");
-    expect(ring?.getAttribute("class")).toBe(
-      "invisible fill-none stroke-ring group-focus-visible/wiki-node:visible",
-    );
+    expect(ring?.getAttribute("class")).toBe("invisible fill-none stroke-ring group-focus-visible/wiki-node:visible");
     expect(Number(ring?.getAttribute("r"))).toBeGreaterThan(7);
   });
 

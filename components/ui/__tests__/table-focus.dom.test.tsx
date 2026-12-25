@@ -3,7 +3,7 @@ import type { Root } from "react-dom/client";
 
 import { act } from "react";
 import { createRoot } from "react-dom/client";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { Table, TableBody, TableCell, TableRow } from "../table";
 
@@ -32,13 +32,15 @@ function mount({ left, width, cell }: { left: number; width: number; cell?: CSSP
       </Table>,
     );
   });
-  const frame = host.querySelector<HTMLElement>('[data-slot="table-container"]')!;
-  const control = host.querySelector<HTMLElement>("button")!;
+  const frame = host.querySelector<HTMLElement>('[data-slot="table-container"]');
+  const control = host.querySelector<HTMLElement>("button");
+  if (!frame || !control) throw new Error("Expected a table with a control");
   frame.style.scrollPaddingLeft = "12px";
   frame.style.scrollPaddingRight = "48px";
   Object.defineProperty(frame, "clientWidth", { value: FRAME.width });
   frame.getBoundingClientRect = () => new DOMRect(FRAME.left, 0, FRAME.width, 200);
   control.getBoundingClientRect = () => new DOMRect(left, 40, width, 24);
+  control.matches = (selector: string) => selector === ":focus-visible" || (selector === ":active" && pressed);
   frame.scrollLeft = 200;
   act(() => control.focus());
   return frame.scrollLeft - 200;
@@ -46,19 +48,12 @@ function mount({ left, width, cell }: { left: number; width: number; cell?: CSSP
 
 beforeEach(() => {
   pressed = false;
-  const { matches } = Element.prototype;
-  vi.spyOn(Element.prototype, "matches").mockImplementation(function (this: Element, selector: string) {
-    if (selector === ":focus-visible") return this === document.activeElement;
-    if (selector === ":active") return pressed;
-    return matches.call(this, selector);
-  });
 });
 
 afterEach(() => {
   act(() => root?.unmount());
   root = undefined;
   document.body.innerHTML = "";
-  vi.restoreAllMocks();
 });
 
 describe("a control in a table that takes the keyboard", () => {
