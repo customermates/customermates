@@ -36,14 +36,17 @@ describe("NotFoundPageView", () => {
     },
   );
 
-  it.each(["card", "marketing"] as const)("says 404, what happened and the way back as %s", async (variant) => {
+  it.each([
+    ["card", /<a href="\/dashboard"[^>]*>NotFoundPage\.dashboardLabel/u],
+    ["marketing", /<a href="\/"[^>]*>NotFoundPage\.ctaLabel/u],
+  ] as const)("says 404, what happened and the way on as %s", async (variant, wayOn) => {
     const html = await render({ variant });
 
     expect(html).toContain(">404<");
     expect(html.match(/<h1\b/gu)).toHaveLength(1);
     expect(html).toContain("NotFoundPage.title</h1>");
     expect(html).toContain("NotFoundPage.body");
-    expect(html).toMatch(/<a href="\/"[^>]*>NotFoundPage\.ctaLabel/u);
+    expect(html).toMatch(wayOn);
   });
 
   it("opens the public page like any page head: at the left, with the way to a person as second button", async () => {

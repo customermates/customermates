@@ -4307,6 +4307,7 @@
   "NotFoundPage": {
     "body": "Ta strona nie istnieje lub została przeniesiona.",
     "ctaLabel": "Wróć na stronę główną",
+    "dashboardLabel": "Otwórz pulpit",
     "documentTitle": "Nie znaleziono strony | Customermates",
     "title": "Nie znaleziono strony"
   },

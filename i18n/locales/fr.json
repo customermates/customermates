@@ -4307,6 +4307,7 @@
   "NotFoundPage": {
     "body": "Cette page n’existe pas ou a été déplacée.",
     "ctaLabel": "Retour à l’accueil",
+    "dashboardLabel": "Ouvrir le tableau de bord",
     "documentTitle": "Page introuvable | Customermates",
     "title": "Page introuvable"
   },
