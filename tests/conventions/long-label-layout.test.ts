@@ -26,6 +26,15 @@ describe("long translated labels keep their meaning in narrow slots", () => {
     },
   );
 
+  it("gives the copy icon its own room on touch, so an address is cut only where there is none", () => {
+    const source = read("components/shared/copyable-text.tsx");
+    expect(source).toMatch(/const containerClass =\s*"[^"]* touch-input:pr-\[1\.25em\]"/);
+    expect(source.match(/[^\s"]*:max-w-\[calc\(100%_-_1\.25em\)\]/g)).toEqual([
+      "fine-hover:group-hover/copyable-text:max-w-[calc(100%_-_1.25em)]",
+      "fine-hover:group-focus-within/copyable-text:max-w-[calc(100%_-_1.25em)]",
+    ]);
+  });
+
   it("never wraps inside a hint label", () => {
     expect(read("components/keyboard/palette-hint.tsx")).toMatch(
       /function PaletteHint\([^)]*\) \{\s*return \(\s*<div className="[^"]*whitespace-nowrap[^"]*">/,
