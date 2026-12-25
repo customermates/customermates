@@ -10,7 +10,7 @@ Crea un account, collega un client IA e inizia a fare domande. Claude e ChatGPT 
 
 [Registrati](/auth/signup) senza carta di credito. I primi [[commercial.trial.days]] giorni sono una prova gratuita del piano Pro.
 
-Su Customermates Cloud, la configurazione iniziale chiede poi da dove cominciare. **Configurare il mio spazio clienti** richiede una descrizione della tua attività e alcune risposte: Mate progetta liste, pipeline, dashboard e pagine della Base di conoscenza e li crea non appena confermi il piano. **Seguire le conversazioni con i clienti** scrive nella Base di conoscenza un playbook adatto al tuo tipo di lavoro e apre Canali per collegare LinkedIn o l’e-mail, così Mate può preparare risposte da rivedere e inviare. Dettagli: [Procedura di configurazione](/docs/app-onboarding).
+Su Customermates Cloud, prima compili il tuo profilo. Poi Mate ti fa alcune domande: con chi lavori, che cosa vuoi tenere sotto controllo, quali fasi attraversa quel lavoro e come ti fai pagare. Mate ti mostra un piano e, appena lo confermi, costruisce le tue liste, la tua pipeline, una dashboard e la tua Base di conoscenza. Dopo puoi collegare la casella o l’account LinkedIn su cui ti scrivono i clienti. Puoi anche iniziare con uno spazio di lavoro vuoto. Dettagli: [Procedura di configurazione](/docs/app-onboarding).
 
 Alla fine della prova lo spazio di lavoro passa al piano Free per una persona; tutte le altre persone restano in pausa finché non scegli un piano. Per mantenere le funzioni Pro dopo la prova, scegli un piano in [Fatturazione](app:settings/billing?focus=plan-picker) nelle Impostazioni prima che termini; vedi [che cosa succede alla fine della prova](/docs/app-company#what-happens-when-the-trial-ends-or-a-payment-fails) e [quali piani esistono](/docs/app-company#which-plans-are-there). Per scegliere un piano serve **Modifica** sulla riga **Azienda** del tuo ruolo. Il ruolo **Amministratore**, che spetta a chi crea lo spazio di lavoro, ce l’ha. Un’istanza [self-hosted](/docs/self-hosting) non ha né prova né piano.
 
@@ -19,9 +19,9 @@ Alla fine della prova lo spazio di lavoro passa al piano Free per una persona; t
 Aggiungi un connettore personalizzato:
 
 - **Claude** (web, desktop, mobile): **Customize → Connectors → Add → Add custom connector**.
-- **ChatGPT**: **Plugins → + → Add custom MCP server**, con **Authentication** impostato su OAuth.
+- **ChatGPT** sul web: **Plugins → + → Add custom MCP server**, con **Authentication** impostato su OAuth. Nell’app desktop: **Settings → MCP servers → Add server** con **Streamable HTTP**.
 
-Incolla l’URL MCP, che Customermates mostra con un pulsante di copia nel passaggio iniziale **Collega l’IA che usi già** e in [Connessioni](app:settings/api-keys), accedi e fai clic su **Approva** nella schermata di consenso. È l’indirizzo con cui apri Customermates seguito da `/api/v1/mcp`, e un solo connettore copre tutti i tuoi spazi di lavoro: la tua IA indica lo spazio di lavoro a ogni chiamata. Passaggi completi: [Collegati con un connettore personalizzato](/docs/connect-custom-connector#the-url).
+Incolla l’URL MCP. Customermates lo mostra con un pulsante di copia in [Connessioni](app:settings/api-keys): fai clic su **Collega un’app**, poi su **Claude** e **Account Claude**, oppure su **ChatGPT & Codex** e **App ChatGPT**. Vedi il pulsante solo se il tuo ruolo ha **Crea** sulla riga **API e webhook**; il ruolo **Amministratore** ce l’ha. Accedi e fai clic su **Approva** nella schermata di consenso. L’URL è l’indirizzo con cui apri Customermates seguito da `/api/v1/mcp`, e un solo connettore copre tutti i tuoi spazi di lavoro: la tua IA indica lo spazio di lavoro a ogni chiamata. Passaggi completi: [Collegati con un connettore personalizzato](/docs/connect-custom-connector#the-url).
 
 Al collegamento il server presenta al client i propri strumenti e il tuo spazio di lavoro. Nei client che supportano i prompt MCP, come Claude, il prompt integrato `get-started` aggiunge un avvio personalizzato: il tuo nome, il tuo ruolo e un primo riepilogo del tuo spazio di lavoro.
 
