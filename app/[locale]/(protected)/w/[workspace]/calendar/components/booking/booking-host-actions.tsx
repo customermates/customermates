@@ -1,6 +1,6 @@
 "use client";
 
-import type { BookingSlot } from "@/app/[locale]/(public)/book/[token]/booking-slot-pages";
+import type { BookingSlot } from "@/app/[locale]/(visitor)/book/[token]/booking-slot-pages";
 import type { UpcomingBookingDto } from "@/ee/calendar/booking.schema";
 
 import { useCallback, useId, useState } from "react";
@@ -14,13 +14,13 @@ import {
   rescheduleHostedBookingAction,
 } from "../../booking-actions";
 
-import { BOOKING_SLOT_DAYS } from "@/app/[locale]/(public)/book/[token]/booking-slot-pages";
+import { BOOKING_SLOT_DAYS } from "@/app/[locale]/(visitor)/book/[token]/booking-slot-pages";
 import {
   type BookingSlotReader,
   BookingSlotPicker,
   BookingSlotsSkeleton,
   useBookingSlots,
-} from "@/app/[locale]/(public)/book/[token]/booking-slot-picker";
+} from "@/app/[locale]/(visitor)/book/[token]/booking-slot-picker";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardHeader } from "@/components/card/app-card-header";

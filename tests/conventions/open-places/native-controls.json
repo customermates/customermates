@@ -33,7 +33,7 @@
   "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/email-link-color-field.tsx": 1,
   "app/[locale]/(protected)/w/[workspace]/wiki/components/wiki-page-sheet.tsx": 1,
   "app/[locale]/(protected)/w/[workspace]/wiki/components/wiki-proposals.tsx": 1,
-  "app/[locale]/(public)/book/[token]/public-booking-view.tsx": 1,
+  "app/[locale]/(visitor)/book/[token]/public-booking-view.tsx": 1,
   "app/[locale]/(static)/components/homepage-hero-picker.tsx": 1,
   "app/[locale]/(static)/components/homepage-product-stage.tsx": 1,
   "app/[locale]/(static)/components/homepage-workspace-tabs.tsx": 1,

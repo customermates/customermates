@@ -250,7 +250,7 @@
     "app/[locale]/(public)/auth/pending/__tests__/pending-card.test.ts": 91,
     "app/[locale]/(public)/auth/reset-password/__tests__/reset-password-form.dom.test.ts": 121,
     "app/[locale]/(public)/auth/reset-password/__tests__/reset-password.store.test.ts": 11,
-    "app/[locale]/(public)/book/[token]/__tests__/booking-slot-pages.test.ts": 11,
+    "app/[locale]/(visitor)/book/[token]/__tests__/booking-slot-pages.test.ts": 11,
     "app/[locale]/(public)/invitation/[token]/__tests__/route.test.ts": 19,
     "app/[locale]/(public)/notification-emails/turn-off/__tests__/turn-off-notification-emails-view.test.tsx": 49,
     "app/[locale]/(public)/raw/[source]/[slug].md/__tests__/route.test.ts": 6016,
