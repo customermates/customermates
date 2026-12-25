@@ -924,7 +924,7 @@ export const RecordLinkPicker = observer(function RecordLinkPicker({
       <CommandInput aria-label={label} value={search} onValueChange={setSearch} />
 
       <CommandList>
-        {options.loading || linked === null ? (
+        {options.loading || search !== debounced || linked === null ? (
           <SelectionOptionsSkeleton label={t("Loading.text")} />
         ) : options.failed || failed ? (
           <div className="flex items-center gap-2 p-3 text-sm" role="alert">
