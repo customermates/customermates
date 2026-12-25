@@ -279,14 +279,8 @@ describe("custom ids on Radix parts", () => {
 });
 
 const PANELLESS_SEGMENT_ALLOWLIST: Record<string, string> = {
-  "app/[locale]/(protected)/w/[workspace]/notifications/components/notifications-page-view.tsx":
-    "the notification filter segments render no panel and still announce aria-controls",
-  "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/notification-preferences-card.tsx":
-    "the email mode segments render no panel and still announce aria-controls",
   "app/[locale]/(protected)/w/[workspace]/wiki/components/wiki-graph-view.tsx":
     "the graph kind filter segments render no panel and still announce aria-controls",
-  "app/components/notifications/notifications-panel.tsx":
-    "the unread and all segments render no panel and still announce aria-controls",
 };
 
 describe("segmented controls without a panel", () => {

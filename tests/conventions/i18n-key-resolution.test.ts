@@ -1077,6 +1077,7 @@ const NONLITERAL_T_CALL_SITES = new Map<string, number>([
   ["core/base/store-toasts.ts :: t :: action.labelKey", 1],
   ["core/base/store-toasts.ts :: t :: descriptionKey", 1],
   ["core/base/store-toasts.ts :: t :: key", 1],
+  ["core/navigation/next/page-title.ts :: t :: labelKey", 1],
   ["core/validation/interactor-failure-server.ts :: t :: code", 1],
   ["core/validation/interactor-failure-server.ts :: t.raw :: code", 1],
   ["ee/agent-chat/agent-tools.ts :: t :: labelKey", 1],

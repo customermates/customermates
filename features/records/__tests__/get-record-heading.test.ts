@@ -1,5 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 
+vi.mock("next-intl/server", () => ({
+  getTranslations: () => {
+    const t = (key: string) => key;
+    return Promise.resolve(Object.assign(t, { raw: t }));
+  },
+}));
 vi.mock("@/core/decorators/transaction-runner", () => ({
   runInTransaction: (fn: () => Promise<unknown>) => fn(),
 }));

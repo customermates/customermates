@@ -261,12 +261,6 @@ const REVIEWED_EXCEPTION_ALLOWLIST: Readonly<Record<string, string>> = {
     RAW_SQL_REASON_IN_TEST,
   "prisma-tenant-fk.test.ts#TENANT_FK_ALLOWLIST: DocsSection":
     "unresolved C06: DocsSection replaces the reviewed DocsChunk table, the platform-wide docs corpus without companyId",
-  "radix-id-references.test.ts#PANELLESS_SEGMENT_ALLOWLIST: app/[locale]/(protected)/w/[workspace]/notifications/components/notifications-page-view.tsx":
-    PANELLESS_SEGMENT_FOLLOW_UP,
-  "radix-id-references.test.ts#PANELLESS_SEGMENT_ALLOWLIST: app/[locale]/(protected)/w/[workspace]/settings/(account)/components/notification-preferences-card.tsx":
-    PANELLESS_SEGMENT_FOLLOW_UP,
-  "radix-id-references.test.ts#PANELLESS_SEGMENT_ALLOWLIST: app/components/notifications/notifications-panel.tsx":
-    PANELLESS_SEGMENT_FOLLOW_UP,
   "radix-id-references.test.ts#PANELLESS_SEGMENT_ALLOWLIST: app/[locale]/(protected)/w/[workspace]/wiki/components/wiki-graph-view.tsx":
     PANELLESS_SEGMENT_FOLLOW_UP,
   "overlay-contract.test.ts#DETACHED_PANEL_EXEMPTIONS: app/[locale]/(protected)/w/[workspace]/calendar/components/planner-timeline.tsx":

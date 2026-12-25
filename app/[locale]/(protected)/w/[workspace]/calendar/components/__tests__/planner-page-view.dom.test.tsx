@@ -53,21 +53,21 @@ import { PlannerPageView } from "../planner-page-view";
 let host: HTMLDivElement;
 let root: Root;
 
-function options(savedTimeZone: string | null): PlannerOptions {
+function options(savedTimeZone: string | null, calendarIds: string[]): PlannerOptions {
   return {
     model: { types: [], fields: [] } as never,
-    config: { sources: [], calendarIds: [], timeZone: savedTimeZone ?? "UTC", mode: "month" },
+    config: { sources: [], calendarIds, timeZone: savedTimeZone ?? "UTC", mode: "month" },
     saved: savedTimeZone !== null,
     personalAvailable: false,
     calendars: [],
   };
 }
 
-async function openedMonth(savedTimeZone: string | null) {
+async function openedMonth(savedTimeZone: string | null, calendarIds: string[] = []) {
   await act(async () => {
     root.render(
       createElement(PlannerPageView, {
-        options: options(savedTimeZone),
+        options: options(savedTimeZone, calendarIds),
         booking: { status: "unavailable", reason: "locked" },
         bookingRequested: false,
       }),
@@ -109,11 +109,14 @@ describe("PlannerPageView", () => {
   it("names the calendar after the span its header shows", async () => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-05T09:00:00.000Z") });
     harness.browserTimeZone.mockReturnValue("Europe/Berlin");
-    await openedMonth("Europe/Berlin");
+    await openedMonth("Europe/Berlin", ["calendar-1"]);
+    const calendar = await vi.waitFor(() => {
+      const shown = host.querySelector("[data-calendar]");
+      if (!shown) throw new Error("The calendar is still loading");
+      return shown;
+    });
 
-    const heading = document.getElementById(
-      host.querySelector("[data-calendar]")?.getAttribute("aria-labelledby") ?? "",
-    );
+    const heading = document.getElementById(calendar.getAttribute("aria-labelledby") ?? "");
     expect(heading?.tagName).toBe("H2");
     expect(heading?.textContent).toBe("January 2027");
   });
