@@ -41,10 +41,6 @@ vi.mock("@/core/utils/toast-zod-error-tree", () => ({
   toastZodErrorTree: feedback.toastZodErrorTree,
 }));
 
-vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(account)/actions", () => ({
-  createApiKeyAction: vi.fn(),
-}));
-
 import { AiConnectionAppSetup } from "../ai-connection-app-setup";
 import { AiConnectionClaudeSetup } from "../ai-connection-claude-setup";
 import { AiConnectionConnectorSetup } from "../ai-connection-connector-setup";

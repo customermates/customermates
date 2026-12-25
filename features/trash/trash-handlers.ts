@@ -1,5 +1,3 @@
-import { createHash } from "node:crypto";
-
 import type { TrashItem } from "./trash.repo";
 import type { TrashKindHandler } from "./trash-kind-handler";
 import type { TrashDeletionPreview } from "./trash.schema";
@@ -7,6 +5,7 @@ import type { TrashDeletionPreview } from "./trash.schema";
 import { Prisma } from "@/generated/prisma";
 import { TRASH_ITEM_ALIAS } from "./trash-item-alias";
 import { compareRecordKey } from "@/features/records/record-json";
+import { sha256Hex } from "@/core/utils/hmac";
 
 export async function trashVisibility(handlers: TrashKindHandler[]): Promise<Prisma.Sql> {
   const predicates = await Promise.all(handlers.map((handler) => handler.visibility(TRASH_ITEM_ALIAS)));
@@ -39,14 +38,12 @@ export async function trashDeletionPreview(
     removedRecords: [...removedRecords.values()].sort((left, right) => compareRecordKey(left.typeId, right.typeId)),
     removedLinks,
   };
-  const impactHash = createHash("sha256")
-    .update(
-      JSON.stringify({
-        items: items.map((item) => item.id).sort(),
-        removedRecords: preview.removedRecords,
-        removedLinks,
-      }),
-    )
-    .digest("hex");
+  const impactHash = sha256Hex(
+    JSON.stringify({
+      items: items.map((item) => item.id).sort(),
+      removedRecords: preview.removedRecords,
+      removedLinks,
+    }),
+  );
   return { ...preview, impactHash };
 }

@@ -13,6 +13,7 @@ import type {
 import type { NotifyMembersInput } from "./notification.schema";
 
 import * as ErrorReporter from "@/core/observability/server";
+import { HOUR_MS } from "@/core/utils/date";
 
 import { isNotificationPaused } from "./notification-pause";
 import {
@@ -20,8 +21,6 @@ import {
   NOTIFICATION_INSTANT_EMAILS_PER_HOUR,
   NotifyMembersSchema,
 } from "./notification.schema";
-
-const HOUR_MS = 60 * 60 * 1000;
 
 type Preferences = ReadonlyMap<string, ReadonlyMap<NotificationKind, NotificationEmailMode>>;
 

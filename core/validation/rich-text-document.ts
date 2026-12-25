@@ -1,6 +1,7 @@
 import { Node } from "@tiptap/pm/model";
 
-import { editorSchema } from "@/components/editor/editor-extensions";
+import { editorSchema } from "@/core/rich-text/document-schema";
+import { isJsonObject } from "@/core/utils/json-object";
 
 export const MAX_RICH_TEXT_JSON_SIZE = 262_144;
 export const MAX_RICH_TEXT_MARKDOWN_LENGTH = 65_535;
@@ -12,7 +13,7 @@ export function validateRichTextDocument(documentJson: string): object | null {
   } catch {
     return null;
   }
-  if (!document || typeof document !== "object" || Array.isArray(document)) return null;
+  if (!isJsonObject(document)) return null;
   try {
     Node.fromJSON(editorSchema, document);
   } catch {

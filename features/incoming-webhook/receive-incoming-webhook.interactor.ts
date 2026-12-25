@@ -15,6 +15,7 @@ import { admitAll } from "@/core/network/public-access";
 import * as ErrorReporter from "@/core/observability/server";
 import { DomainEvent } from "@/features/event/domain-events";
 import { eventVia } from "@/core/types/event-via";
+import { isJsonObject } from "@/core/utils/json-object";
 
 import { parseIncomingMapping } from "./incoming-webhook-dto";
 import { checkIncomingWebhookSignature } from "./incoming-webhook-signature";
@@ -57,7 +58,7 @@ const SIGNATURE_ERRORS = {
 function parseBody(body: string): Parsed {
   try {
     const value: unknown = JSON.parse(body);
-    return value !== null && typeof value === "object" && !Array.isArray(value) ? { ok: true, value } : { ok: false };
+    return isJsonObject(value) ? { ok: true, value } : { ok: false };
   } catch {
     return { ok: false };
   }

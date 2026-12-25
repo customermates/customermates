@@ -3,6 +3,7 @@ import type { AppLocale } from "@/i18n/locale-registry";
 import type { Fixture, Stage } from "./fixture";
 
 import { presetId } from "@/features/records/crm-preset";
+import { MINUTE_MS } from "@/core/utils/date";
 
 import { ROUTINE, SEEDED_ORGANIZATIONS, WIKI_FACT } from "./fixture";
 import { e2eRecordModelSnapshot, e2eRecordSnapshot } from "./record-fixtures";
@@ -30,7 +31,7 @@ export type AgentE2eCase = {
 };
 
 const ROUTINE_TERMINAL = new Set(["succeeded", "partial", "failed", "skipped", "blocked"]);
-const ROUTINE_WAIT_MS = 240_000;
+const ROUTINE_WAIT_MS = 4 * MINUTE_MS;
 const MODEL_WAIT_MS = 30_000;
 const RECORD_READ_TOOLS = ["query_crm_records", "query_crm_measure", "search_crm_records", "read_crm_record"] as const;
 const RECORD_COUNT_TOOLS = ["query_crm_records", "query_crm_measure"] as const;

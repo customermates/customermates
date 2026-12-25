@@ -5,6 +5,7 @@ import type { RecordNavigation } from "@/features/records/record-navigation.sche
 import type { SidebarLayout } from "@/features/p13n/sidebar-layout.schema";
 import type { KeyboardPreferences } from "@/features/p13n/keyboard-preferences.schema";
 import type { WorkspaceSummary } from "@/features/workspace/workspace.schema";
+import type { PlanCard } from "./plan-card";
 
 import { isRestrictedAccountState } from "@/features/auth/account-state";
 
@@ -16,13 +17,17 @@ export type SetupProgress = {
   inboxConnected: boolean | null;
 };
 
-type NavigationData = {
+type PlanData = {
+  subscription: SubscriptionDto | null;
+  trialDaysLeft: number | null;
+  planCard: PlanCard | null;
+};
+
+type NavigationData = PlanData & {
   records: RecordNavigation | null;
   sidebarLayout: SidebarLayout | null;
   keyboardPreferences: KeyboardPreferences | null;
   setupProgress: SetupProgress | null;
-  subscription: SubscriptionDto | null;
-  trialDaysLeft: number | null;
   pendingMemberCount: number;
   unreadThreadCount: number;
   channelsNeedingActionCount: number;
@@ -35,6 +40,7 @@ export type NavigationDataLoaders = {
   keyboardPreferences: () => Promise<KeyboardPreferences | null>;
   setupProgress: () => Promise<SetupProgress | null>;
   subscription: () => Promise<SubscriptionDto | null>;
+  planCard: (subscription: SubscriptionDto | null, trialDaysLeft: number | null) => Promise<PlanCard | null>;
   pendingMemberCount: () => Promise<number>;
   unreadThreadCount: () => Promise<number>;
   channelsNeedingActionCount: () => Promise<number>;
@@ -48,11 +54,18 @@ const EMPTY_NAVIGATION_DATA: NavigationData = {
   setupProgress: null,
   subscription: null,
   trialDaysLeft: null,
+  planCard: null,
   pendingMemberCount: 0,
   unreadThreadCount: 0,
   channelsNeedingActionCount: 0,
   workspaces: [],
 };
+
+async function loadPlan(loaders: Pick<NavigationDataLoaders, "subscription" | "planCard">): Promise<PlanData> {
+  const subscription = await loaders.subscription();
+  const daysLeft = trialDaysLeft(subscription?.trialEndDate ?? null);
+  return { subscription, trialDaysLeft: daysLeft, planCard: await loaders.planCard(subscription, daysLeft) };
+}
 
 export async function loadNavigationData(
   accountState: AccountState,
@@ -63,7 +76,7 @@ export async function loadNavigationData(
   if (accountState !== "allowed") return { ...EMPTY_NAVIGATION_DATA };
 
   const [
-    subscription,
+    plan,
     pendingMemberCount,
     unreadThreadCount,
     channelsNeedingActionCount,
@@ -73,7 +86,7 @@ export async function loadNavigationData(
     setupProgress,
     workspaces,
   ] = await Promise.all([
-    loaders.subscription(),
+    loadPlan(loaders),
     loaders.pendingMemberCount(),
     loaders.unreadThreadCount(),
     loaders.channelsNeedingActionCount(),
@@ -84,12 +97,11 @@ export async function loadNavigationData(
     loaders.workspaces(),
   ]);
   return {
+    ...plan,
     records,
     sidebarLayout,
     keyboardPreferences,
     setupProgress,
-    subscription,
-    trialDaysLeft: trialDaysLeft(subscription?.trialEndDate ?? null),
     pendingMemberCount,
     unreadThreadCount,
     channelsNeedingActionCount,

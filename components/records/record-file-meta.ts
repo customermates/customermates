@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import { fileKind, fileTypeLabelKey } from "@/components/files/file-kind";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { formatBytes } from "@/core/utils/format-bytes";
+import { memberName } from "@/core/utils/member-name";
 
 type MetaFile = Pick<RecordFileSummary, "name" | "mimeType"> &
   Partial<Pick<RecordFileSummary, "size" | "uploadedAt" | "uploadedById" | "pageCount">>;
@@ -15,7 +16,7 @@ type MetaFile = Pick<RecordFileSummary, "name" | "mimeType"> &
 export function uploaderNameOf(members: Array<Pick<RecordMember, "id" | "firstName" | "lastName">>) {
   return (userId: string) => {
     const member = members.find((candidate) => candidate.id === userId);
-    return member ? `${member.firstName} ${member.lastName}`.trim() || null : null;
+    return member ? memberName(member) || null : null;
   };
 }
 

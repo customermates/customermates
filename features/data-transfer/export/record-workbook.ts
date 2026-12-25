@@ -2,7 +2,6 @@ import type {
   CalculatedValue,
   RecordDto,
   RecordField,
-  RecordMember,
   RecordModel,
   RecordRelationship,
   RecordScalar,
@@ -12,6 +11,8 @@ import { PassThrough } from "node:stream";
 
 import { zonedOffsetMinutes } from "@/features/record-calendar/zoned-time";
 import { addressDisplayText } from "@/features/records/record-address-value";
+import { MINUTE_MS } from "@/core/utils/date";
+import { memberName } from "@/core/utils/member-name";
 
 export const SPREADSHEET_CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
@@ -76,10 +77,6 @@ function joined(values: string[]): RecordWorkbookCell {
   return text(values.filter((value) => value.length > 0).join(LIST_SEPARATOR));
 }
 
-function memberName(member: Pick<RecordMember, "firstName" | "lastName">): string {
-  return `${member.firstName} ${member.lastName}`.trim();
-}
-
 function utcDate(value: string): Date | null {
   const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00.000Z` : value);
   return Number.isNaN(date.getTime()) ? null : date;
@@ -88,7 +85,7 @@ function utcDate(value: string): Date | null {
 function wallClockDate(value: string, timeZone = "UTC"): Date | null {
   const date = utcDate(value);
   if (!date || !value.includes("T")) return date;
-  return new Date(date.getTime() + zonedOffsetMinutes(date, timeZone) * 60_000);
+  return new Date(date.getTime() + zonedOffsetMinutes(date, timeZone) * MINUTE_MS);
 }
 
 function zonedHeader(header: string, { timeZone }: RecordWorkbookLabels): string {

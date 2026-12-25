@@ -21,11 +21,11 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { cn } from "@/core/utils/cn";
 import { Button } from "@/components/ui/button";
 import { DataViewToolbar } from "@/components/data-view/data-view-toolbar";
-import { DataViewPagination } from "@/components/data-view/header/pagination";
+import { DataViewPagination } from "@/components/data-view/header/data-view-pagination";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useSetTopBarActions } from "@/app/components/topbar-actions-context";
 import { TopBarPrimaryButton } from "@/components/shared/top-bar-action-buttons";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useIsMobile } from "@/hooks/use-is-mobile";
 import { PageState } from "@/components/page-state/page-state";
 import { resolveDataViewPageState, type DataViewPageState } from "@/components/data-view/data-view-state";
 

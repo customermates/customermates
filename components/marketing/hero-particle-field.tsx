@@ -1,4 +1,4 @@
-import { HomepageHeroParticles } from "@/app/[locale]/(static)/components/homepage-hero-particles";
+import { HomepageHeroParticles } from "./homepage-hero-particles";
 
 export function HeroParticleField({ mark = true }: { mark?: boolean }) {
   return (

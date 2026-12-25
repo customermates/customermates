@@ -10,7 +10,7 @@ import {
 import { applyPaletteSearch, clearPaletteSearch } from "./filter-palette";
 import { chooseTopBarAction } from "./top-bar";
 import { presetId } from "../../features/records/crm-preset";
-import { serializeJSONToMarkdown } from "@/components/editor/editor.utils";
+import { serializeJSONToMarkdown } from "@/core/rich-text/markdown";
 import { expectHydrated } from "./workspace-switching";
 
 async function post(page: Page, path: string, data: unknown) {

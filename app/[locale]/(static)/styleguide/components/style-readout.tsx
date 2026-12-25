@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 
+import { useClientReady } from "@/core/utils/use-client-ready";
 import { BREAKPOINT_QUERY } from "@/hooks/use-media-query";
 
 type TokenRow = {
@@ -36,10 +37,8 @@ function useViewportWidth() {
 export function TokenTable({ rows }: { rows: TokenRow[] }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [values, setValues] = useState<Record<string, string>>({});
-  const [mounted, setMounted] = useState(false);
+  const clientReady = useClientReady();
   const { resolvedTheme } = useTheme();
-
-  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -55,7 +54,7 @@ export function TokenTable({ rows }: { rows: TokenRow[] }) {
       <div className="mk-eyebrow flex items-center justify-between border-b border-border px-5 py-3">
         <span>Resolved in the browser</span>
 
-        <span>{mounted ? (resolvedTheme ?? "—") : "—"}</span>
+        <span>{clientReady ? (resolvedTheme ?? "—") : "—"}</span>
       </div>
 
       <ul className="divide-y divide-border">

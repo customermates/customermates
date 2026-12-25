@@ -1,9 +1,10 @@
 import type { BackgroundTaskService } from "@/core/utils/background-task.service";
 import type { DocsSectionRepo } from "@/features/mcp-tools/docs-section.repo";
 import * as ErrorReporter from "@/core/observability/server";
+import { MINUTE_MS } from "@/core/utils/date";
 import { isWikiSemanticSearchAvailable } from "./wiki-embedding.service";
 import { WIKI_EMBEDDING_VERSION } from "./wiki-embedding-model";
-const DOCS_INDEX_SCHEDULE_INTERVAL_MS = 60_000;
+const DOCS_INDEX_SCHEDULE_INTERVAL_MS = MINUTE_MS;
 let lastSchedule = 0;
 
 export class DocsSemanticIndexDispatcher {

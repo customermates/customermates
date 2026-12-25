@@ -32,7 +32,7 @@ type ConfirmDialogProps = {
   children?: ReactNode;
   confirmLabel?: ReactNode;
   cancelLabel?: ReactNode;
-  confirmVariant?: "default" | "destructive" | "ink";
+  confirmVariant?: "default" | "destructive";
   confirmDisabled?: boolean;
   confirmationText?: string;
   busy?: boolean;

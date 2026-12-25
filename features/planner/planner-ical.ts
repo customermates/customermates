@@ -1,6 +1,7 @@
 import type { PlannerEntry } from "./planner-entries";
 
 import { addCalendarDays } from "@/features/record-calendar/calendar-date";
+import { HOUR_MS } from "@/core/utils/date";
 
 function escapeText(value: string): string {
   return value
@@ -62,7 +63,7 @@ export function plannerICalendar(
       const end =
         item.entry.endTime && new Date(item.entry.endTime) > new Date(item.entry.time)
           ? item.entry.endTime
-          : new Date(new Date(item.entry.time).getTime() + 3_600_000).toISOString();
+          : new Date(new Date(item.entry.time).getTime() + HOUR_MS).toISOString();
       lines.push(`DTSTART:${instant(item.entry.time)}`, `DTEND:${instant(end)}`);
     } else {
       lines.push(

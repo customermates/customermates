@@ -1,3 +1,5 @@
+import { isJsonObject } from "@/core/utils/json-object";
+
 type ClassifierJson = string | number | boolean | null | ClassifierJson[] | { [key: string]: ClassifierJson };
 
 export type ClassifierState = { [key: string]: ClassifierJson };
@@ -55,9 +57,9 @@ function unitInterval(value: unknown): number | null {
 }
 
 function probabilityRecord(value: unknown, allowedKeys: readonly string[]): Record<string, number> | null {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  if (!isJsonObject(value)) return null;
   const out: Record<string, number> = {};
-  for (const [key, raw] of Object.entries(value as Record<string, unknown>)) {
+  for (const [key, raw] of Object.entries(value)) {
     const probability = unitInterval(raw);
     if (!allowedKeys.includes(key) || probability === null) return null;
     out[key] = probability;

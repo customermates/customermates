@@ -51,7 +51,7 @@ import {
 import { ROUTING_LOCALES } from "@/i18n/locale-registry";
 import { PLAN_IDS } from "@/core/commercial/plan-catalog";
 import { SHORTCUTS, SHORTCUT_GROUPS } from "@/components/keyboard/shortcut-registry";
-import { STATIC_COMMANDS } from "@/components/keyboard/command-registry";
+import { STATIC_COMMANDS } from "@/core/navigation/command-registry";
 import { WIKI_PAGE_KINDS } from "@/features/wiki/wiki.schema";
 import { TRASH_KINDS } from "@/features/trash/trash.schema";
 
@@ -898,7 +898,7 @@ export const DYNAMIC_KEY_SITES = [
   "app/components/agent-chat/agent-chat-items.tsx :: t :: AgentChat.approval.${item.resolution}",
   "app/components/agent-chat/credit-blocked-notice.tsx :: t :: AgentChat.credits.blocked.${reason}",
   "app/components/agent-chat/usage-ring.tsx :: t :: Subscription.planNames.${usage.plan}",
-  "components/keyboard/command-registry.ts :: t :: CommandPalette.synonyms.${id}",
+  "core/navigation/command-registry.ts :: t :: CommandPalette.synonyms.${id}",
   "app/components/keyboard-shortcuts/keyboard-shortcuts-dialog.tsx :: t :: KeyboardShortcuts.actions.${entry.id}",
   "app/components/keyboard-shortcuts/keyboard-shortcuts-dialog.tsx :: t :: KeyboardShortcuts.groups.${group}",
   "app/components/navigation/plan-subtitle.ts :: t :: Subscription.planNames.${plan}",
@@ -978,21 +978,21 @@ export const DYNAMIC_KEY_SITES = [
   "ee/subscription/entitlement.service.ts :: t :: ConnectedAccountsCard.${code}",
   "features/auth/sign-in-with-email.interactor.ts :: t :: Common.errors.${res.error}",
   "features/auth/sign-up-with-email.interactor.ts :: t :: Common.errors.${res.error}",
-  "features/messaging/activities/activities-detail-modal.tsx :: t :: Common.providers.${event.provider}",
-  "features/messaging/activities/activities-detail-modal.tsx :: t :: Common.providers.${message.provider}",
-  "features/messaging/activities/activities-list.tsx :: t :: Common.providers.${ev.provider}",
-  "features/messaging/activities/activities-list.tsx :: t :: Common.providers.${message.provider}",
-  "features/messaging/activities/change-value.tsx :: t :: AccountRemovalReason.${code}",
-  "features/messaging/activities/change-value.tsx :: t :: Common.providers.${code}",
-  "features/messaging/activities/change-value.tsx :: t :: Common.userStatuses.${code}",
-  "features/messaging/activities/change-value.tsx :: t :: LegalDocumentNotice.documents.${code}",
-  "features/messaging/activities/change-value.tsx :: t :: Wiki.kind.${code}",
-  "features/messaging/activities/change-value.tsx :: t :: RoleModal.resources.${code}",
-  "features/messaging/activities/change-value.tsx :: t.has :: RoleModal.resources.${code}",
-  "features/messaging/activities/change-value.tsx :: t.has :: AccountRemovalReason.${code}",
-  "features/messaging/activities/change-value.tsx :: t.has :: Common.providers.${code}",
-  "features/messaging/activities/change-value.tsx :: t.has :: Common.userStatuses.${code}",
-  "features/messaging/activities/change-value.tsx :: t.has :: LegalDocumentNotice.documents.${code}",
+  "components/activities/timeline-detail-modal.tsx :: t :: Common.providers.${event.provider}",
+  "components/activities/timeline-detail-modal.tsx :: t :: Common.providers.${message.provider}",
+  "components/activities/activities-list.tsx :: t :: Common.providers.${ev.provider}",
+  "components/activities/activities-list.tsx :: t :: Common.providers.${message.provider}",
+  "components/activities/change-value.tsx :: t :: AccountRemovalReason.${code}",
+  "components/activities/change-value.tsx :: t :: Common.providers.${code}",
+  "components/activities/change-value.tsx :: t :: Common.userStatuses.${code}",
+  "components/activities/change-value.tsx :: t :: LegalDocumentNotice.documents.${code}",
+  "components/activities/change-value.tsx :: t :: Wiki.kind.${code}",
+  "components/activities/change-value.tsx :: t :: RoleModal.resources.${code}",
+  "components/activities/change-value.tsx :: t.has :: RoleModal.resources.${code}",
+  "components/activities/change-value.tsx :: t.has :: AccountRemovalReason.${code}",
+  "components/activities/change-value.tsx :: t.has :: Common.providers.${code}",
+  "components/activities/change-value.tsx :: t.has :: Common.userStatuses.${code}",
+  "components/activities/change-value.tsx :: t.has :: LegalDocumentNotice.documents.${code}",
   "features/records/record-detail-layout-reader.ts :: t :: RecordModel.${column.label}",
   "features/records/workspace-record-preset.ts :: t :: Common.defaultData.${preset.entityType}.columnLabel",
   "features/records/workspace-record-preset.ts :: t :: Common.defaultData.${preset.entityType}.options.${option.key}",
@@ -1020,8 +1020,6 @@ const NONLITERAL_T_CALL_SITES = new Map<string, number>([
   ["app/[locale]/(protected)/w/[workspace]/configure/components/calculation-flow-editor.tsx :: t :: key", 1],
   ["app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-inline-field.tsx :: t :: key", 1],
   ["app/[locale]/(protected)/w/[workspace]/configure/components/field-options-editor.tsx :: t :: key", 2],
-  ["core/validation/interactor-failure-server.ts :: t.raw :: code", 1],
-  ["features/mcp-tools/mcp-tool.ts :: t.raw :: customCode", 1],
   [
     'app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-editor-fields.tsx :: t :: captureStaged ? "RecordModel.captureOnSave" : "RecordModel.captureValue"',
     1,
@@ -1090,13 +1088,13 @@ const NONLITERAL_T_CALL_SITES = new Map<string, number>([
   ["ee/workspace-setup/workspace-setup-prompts.ts :: t :: key as never", 1],
   ["features/mcp-tools/mcp-tool.ts :: t.raw :: customCode", 1],
   ["features/mcp-tools/utils.ts :: t.raw :: code", 1],
-  ["features/messaging/activities/activities-detail-modal.tsx :: t :: responseKey as never", 1],
+  ["components/activities/timeline-detail-modal.tsx :: t :: responseKey as never", 1],
   [
-    "features/messaging/activities/activities-list.tsx :: t :: PREVIEW_KIND_LABEL[classifyAttachment(firstAttachment)]",
+    "components/activities/activities-list.tsx :: t :: PREVIEW_KIND_LABEL[classifyAttachment(firstAttachment)]",
     1,
   ],
   [
-    'features/messaging/activities/change-value.tsx :: t :: action === "update" ? "RoleModal.edit" : action === "delete" ? "Common.actions.delete" : "RoleModal.create"',
+    'components/activities/change-value.tsx :: t :: action === "update" ? "RoleModal.edit" : action === "delete" ? "Common.actions.delete" : "RoleModal.create"',
     1,
   ],
   ["features/records/workspace-record-preset.ts :: t :: key", 1],
@@ -1249,7 +1247,7 @@ const INDIRECT_KEY_CONSUMERS: readonly IndirectKeyConsumer[] = [
     ),
   },
   {
-    file: "features/messaging/activities/activities-detail-modal.tsx",
+    file: "components/activities/timeline-detail-modal.tsx",
     keys: [
       "ContactHistory.calendarResponseMaybe",
       "ContactHistory.calendarResponseNo",

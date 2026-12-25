@@ -18,7 +18,7 @@ import { CommandEmpty, CommandGroup, CommandItem, CommandList } from "@/componen
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { cn } from "@/core/utils/cn";
-import { useDebouncedValue } from "@/core/utils/use-debounced-value";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { TruncatedText } from "@/components/shared/truncated-text";
 
 type OptionResult = {

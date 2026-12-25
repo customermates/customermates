@@ -5,7 +5,7 @@ import type { Validated } from "@/core/validation/validation.utils";
 import { failConflict, failNotFound, failUnavailable } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { OperatorInteractor } from "@/core/decorators/operator-interactor.decorator";
-import { Enforce } from "@/core/decorators/enforce.decorator";
+import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { AgentCreditAdjustmentDtoSchema, CreateAgentCreditAdjustmentSchema } from "./operator.schema";
 
@@ -13,7 +13,7 @@ import { AgentCreditAdjustmentDtoSchema, CreateAgentCreditAdjustmentSchema } fro
 export class CreateAgentCreditAdjustmentInteractor {
   constructor(private readonly repo: OperatorRepo) {}
 
-  @Enforce(CreateAgentCreditAdjustmentSchema)
+  @Validate(CreateAgentCreditAdjustmentSchema)
   @ValidateOutput(AgentCreditAdjustmentDtoSchema)
   async invoke(data: CreateAgentCreditAdjustmentData): Validated<AgentCreditAdjustmentDto> {
     const result = await this.repo.createCreditAdjustmentUnscoped(data);

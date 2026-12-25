@@ -1,12 +1,14 @@
 import type { GetOperatorAuditLogsRepo } from "./get-operator-audit-logs.repo";
 import type { DataViewStateRepo } from "@/core/data-view/data-view-state.repo";
+import type { GetResult } from "@/core/base/base-get.interactor";
 import type { GetQueryParams } from "@/core/base/base-get.schema";
+import type { Validated } from "@/core/validation/validation.utils";
 import type { OperatorAuditRowDto } from "../operator-lists.schema";
 import type { OperatorReadAuditRepo } from "../operator-read-audit.repo";
 
 import { BaseGetInteractor } from "@/core/base/base-get.interactor";
 import { GetQueryParamsSchema, createGetResultSchema } from "@/core/base/base-get.schema";
-import { Enforce } from "@/core/decorators/enforce.decorator";
+import { Validate } from "@/core/decorators/validate.decorator";
 import { OperatorInteractor } from "@/core/decorators/operator-interactor.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 
@@ -26,9 +28,9 @@ export class GetOperatorAuditLogsInteractor extends BaseGetInteractor<OperatorAu
     });
   }
 
-  @Enforce(GetQueryParamsSchema)
+  @Validate(GetQueryParamsSchema)
   @ValidateOutput(createGetResultSchema(OperatorAuditRowDtoSchema))
-  async invoke(params: GetQueryParams = {}) {
+  async invoke(params: GetQueryParams = {}): Validated<GetResult<OperatorAuditRowDto>> {
     const result = await super.invoke(params);
     if (result.ok) await this.audit.recordReadUnscoped({ action: OPERATOR_AUDIT_ACTION.auditRead });
 

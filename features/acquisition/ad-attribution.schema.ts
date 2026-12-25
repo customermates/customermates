@@ -13,9 +13,6 @@ export const AdIdentifierKindSchema = z.enum(AD_IDENTIFIER_KINDS as [AdIdentifie
 export {
   PUBLIC_AD_ATTRIBUTION_COOKIE_MAX_AGE_SECONDS,
   PUBLIC_AD_ATTRIBUTION_COOKIE_NAME,
-  PUBLIC_AD_ATTRIBUTION_PENDING_FUTURE_SKEW_SECONDS,
-  PUBLIC_AD_ATTRIBUTION_PENDING_MAX_AGE_SECONDS,
-  PUBLIC_AD_ATTRIBUTION_PENDING_PARAM,
 } from "@/core/acquisition/ad-attribution.constants";
 
 const adIdentifierValueSchema = z

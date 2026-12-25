@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { recordValueDescriptor } from "@/features/messaging/activities/change-value-descriptor";
+import { recordValueDescriptor } from "@/components/activities/change-value-descriptor";
 import { ProviderConfigurationChangeSchema } from "../configuration-provider.schema";
 import {
   ConfigurationContractSchema,

@@ -4,7 +4,7 @@ import type { UpsertRoleRepo } from "./upsert-role.repo";
 import type { DeleteRoleRepo } from "./delete-role.repo";
 import type { RecordRepo } from "@/features/records/record.repo";
 import type { RecordAccessPolicy } from "@/features/records/record-access";
-import type { RecordConfigurationService } from "@/features/records/configuration.service";
+import type { RecordConfigurationService } from "@/features/records/record-configuration.service";
 import type { RecordConfigurationWriter } from "@/features/records/record-configuration-writer";
 import type { ConfigurationChange } from "@/features/records/configuration.schema";
 import type { EventService } from "@/features/event/event.service";

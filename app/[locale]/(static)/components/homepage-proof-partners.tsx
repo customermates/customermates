@@ -14,7 +14,7 @@ export function HomepageProofPartners({ content }: { content: HomepageProof }) {
         <div className="min-w-0">
           <p className="mk-eyebrow">{partners.eyebrow}</p>
 
-          <h2 className="mt-4 text-[1.5rem] leading-[1.15] font-semibold tracking-[-0.03em] text-balance text-foreground sm:text-[1.75rem]">
+          <h2 className="mt-4 text-2xl leading-[1.15] font-semibold tracking-[-0.03em] text-balance text-foreground sm:text-[1.75rem]">
             {partners.title}
           </h2>
 

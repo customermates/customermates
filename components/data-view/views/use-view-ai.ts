@@ -5,7 +5,7 @@ import type { AgentContextAttachment } from "@/ee/agent-chat/agent-context";
 
 import { useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef } from "react";
 
 import { focusAgentComposer } from "@/app/components/agent-chat/chat-ui";
 import { isAiManageableDataViewSurface } from "@/core/data-view/ai-manageable-surfaces";
@@ -13,12 +13,9 @@ import { SURFACE } from "@/core/data-view/data-view-keys";
 import { SurfaceKeySchema } from "@/core/data-view/data-view-identity.schema";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { stripWorkspacePrefix } from "@/core/navigation/workspace-paths";
+import { useClientReady } from "@/core/utils/use-client-ready";
 
 import { viewAiTypeLabel } from "./view-ai-type-label";
-
-const subscribeToHydration = () => () => undefined;
-const clientSnapshot = () => true;
-const serverSnapshot = () => false;
 
 type Options = {
   registerPageContext?: boolean;
@@ -38,7 +35,7 @@ export function useViewAi<E extends HasId>(
   const { agentChatStore } = useRootStore();
   const pathname = usePathname();
   const t = useTranslations();
-  const hydrated = useSyncExternalStore(subscribeToHydration, clientSnapshot, serverSnapshot);
+  const clientReady = useClientReady();
   const releaseActionContext = useRef<(() => void) | null>(null);
 
   useEffect(() => {
@@ -112,7 +109,7 @@ export function useViewAi<E extends HasId>(
 
   const surface = SurfaceKeySchema.safeParse(store.p13nId);
   const available =
-    hydrated &&
+    clientReady &&
     store.isReady &&
     surface.success &&
     isAiManageableDataViewSurface(surface.data) &&

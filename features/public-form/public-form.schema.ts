@@ -5,12 +5,13 @@ import { z } from "zod";
 
 import { isAppLocale } from "@/i18n/locale-registry";
 import { ANSWER_LIMITS, ANSWERABLE_VALUE_TYPES } from "@/features/records/record-value-coercion";
+import { MINUTE_MS } from "@/core/utils/date";
 
 export const PUBLIC_FORM_LIMITS = {
   maxFields: 40,
-  ipBucket: { capacity: 5, windowMs: 10 * 60_000 },
-  formBucket: { capacity: 60, windowMs: 10 * 60_000 },
-  viewBucket: { capacity: 120, windowMs: 60_000 },
+  ipBucket: { capacity: 5, windowMs: 10 * MINUTE_MS },
+  formBucket: { capacity: 60, windowMs: 10 * MINUTE_MS },
+  viewBucket: { capacity: 120, windowMs: MINUTE_MS },
   perIpPerHour: 20,
   perFormPerHour: 300,
 } as const;
@@ -27,7 +28,6 @@ export const PublicFormFieldConfigSchema = z
     required: z.boolean(),
   })
   .strict();
-export type PublicFormFieldConfig = z.infer<typeof PublicFormFieldConfigSchema>;
 
 export const PublicFormPersonSchema = z
   .object({
@@ -41,7 +41,6 @@ export const PublicFormPersonSchema = z
       .describe("The text field of the people list that receives the name. Null stores no name."),
   })
   .strict();
-export type PublicFormPerson = z.infer<typeof PublicFormPersonSchema>;
 
 export const PublicFormConsentSchema = z
   .object({

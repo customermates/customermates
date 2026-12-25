@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const state = vi.hoisted(() => ({ mobile: false }));
 
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
-vi.mock("@/hooks/use-mobile", () => ({ useIsMobile: () => state.mobile }));
+vi.mock("@/hooks/use-is-mobile", () => ({ useIsMobile: () => state.mobile }));
 
 import { SidebarMenuButton, SidebarProvider, SidebarTrigger } from "../sidebar";
 

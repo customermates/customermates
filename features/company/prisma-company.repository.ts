@@ -6,7 +6,7 @@ import type { RepoArgs } from "@/core/utils/types";
 import type { CreateAuthLinkSubscriptionRepo } from "@/ee/messaging/connect/create-auth-link-subscription.repo";
 import type { UpsertRoutineSubscriptionRepo } from "@/ee/routines/upsert-routine-subscription.repo";
 import type { AbandonCheckoutRepo } from "@/ee/subscription/abandon-checkout.repo";
-import type { CreateCheckoutCompanyRepo } from "@/ee/subscription/create-checkout-session.repo";
+import type { CreateCheckoutSessionRepo } from "@/ee/subscription/create-checkout-session.repo";
 import type { EntitlementSubscriptionRepo } from "@/ee/subscription/entitlement-subscription.repo";
 import type { WorkspacePlanRepo } from "@/ee/subscription/workspace-plan.repo";
 import type { GetBillingPortalUrlRepo } from "@/ee/subscription/get-billing-portal-url.repo";
@@ -16,7 +16,7 @@ import type { SubscriptionRepo } from "@/ee/subscription/subscription.repo";
 import type { ProcessLemonSqueezyWebhookRepo } from "@/ee/subscription/process-lemon-squeezy-webhook.repo";
 import type { BillingUsageRepo } from "@/features/billing-usage/billing-usage.repo";
 import type { RouteGuardCompanyRepo } from "@/features/auth/route-guard-company.repo";
-import type { InviteTokenRepo } from "@/features/company/invite-token-validation.repo";
+import type { InviteTokenValidationRepo } from "@/features/company/invite-token-validation.repo";
 import type { RecordAgentFirstCallRepo } from "@/features/onboarding-funnel/record-agent-first-call.repo";
 import type { DiscoveryAnswerRepo, DiscoveryAnswerWrite } from "@/features/onboarding-funnel/discovery-answer.repo";
 import type { RegisterUserCompanyRepo } from "@/features/user/register/register-user-company.repo";
@@ -52,12 +52,12 @@ export class PrismaCompanyRepo
     PublicLinkSettingsRepo,
     UpdateWorkspaceSlugRepo,
     GetOrCreateInviteTokenRepo,
-    InviteTokenRepo,
+    InviteTokenValidationRepo,
     SubscriptionRepo,
     ProcessLemonSqueezyWebhookRepo,
     GetSubscriptionRepo,
     RefreshSubscriptionRepo,
-    CreateCheckoutCompanyRepo,
+    CreateCheckoutSessionRepo,
     AbandonCheckoutRepo,
     GetBillingPortalUrlRepo,
     AdminUpdateUserSubscriptionRepo,
@@ -247,7 +247,7 @@ export class PrismaCompanyRepo
     });
   }
 
-  async claimCheckoutStart(args: RepoArgs<CreateCheckoutCompanyRepo, "claimCheckoutStart">) {
+  async claimCheckoutStart(args: RepoArgs<CreateCheckoutSessionRepo, "claimCheckoutStart">) {
     const { startedAt, pendingSince, lemonSqueezyId, email } = args;
     const { companyId } = this;
 
@@ -272,7 +272,7 @@ export class PrismaCompanyRepo
     return { OR: [{ deletingAt: null }, { deletingAt: { lte: workspaceDeletionMarkerCutoff() } }] };
   }
 
-  async releaseCheckoutStart(args: RepoArgs<CreateCheckoutCompanyRepo, "releaseCheckoutStart">) {
+  async releaseCheckoutStart(args: RepoArgs<CreateCheckoutSessionRepo, "releaseCheckoutStart">) {
     await this.prisma.subscription.updateMany({
       where: { companyId: this.companyId, checkoutStartedAt: args.startedAt },
       data: { checkoutStartedAt: args.previous },

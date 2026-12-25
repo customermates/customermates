@@ -12,10 +12,11 @@ import { Markdown } from "tiptap-markdown";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { editorExtensions } from "./editor-extensions";
+import { editorExtensions } from "@/core/rich-text/document-schema";
+import { findPastedImageUrl } from "@/core/rich-text/image-extension";
+import { hasMarkdownBlockStructure, parseMarkdownToJSON } from "@/core/rich-text/markdown";
+
 import { headingAnchors } from "./heading-anchor-extension";
-import { findPastedImageUrl } from "./image-extension";
-import { hasMarkdownBlockStructure, parseMarkdownToJSON } from "./editor.utils";
 import { opensSlashMenuAt } from "./slash-trigger";
 
 import { BubbleMenu } from "./bubble-menu";

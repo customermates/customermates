@@ -108,7 +108,7 @@ export function ResponsiveContract() {
         title="What changes, and where"
       >
         <div className="mk-card overflow-x-auto">
-          <table className="w-full min-w-[42rem] border-collapse text-sm">
+          <table className="w-full min-w-168 border-collapse text-sm">
             <thead>
               <tr className="border-b border-border">
                 <th className="mk-eyebrow px-5 py-3.5 text-left">variant</th>
@@ -152,7 +152,7 @@ export function ResponsiveContract() {
         title="The type ladder across widths"
       >
         <div className="mk-card overflow-x-auto">
-          <table className="w-full min-w-[36rem] border-collapse text-sm">
+          <table className="w-full min-w-144 border-collapse text-sm">
             <thead>
               <tr className="border-b border-border">
                 <th className="mk-eyebrow px-5 py-3.5 text-left">role</th>

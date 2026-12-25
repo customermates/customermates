@@ -6,8 +6,9 @@ import {
 import type { ProcessUnipileWebhookInteractor } from "../webhooks/process-unipile-webhook.interactor";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
+import { MINUTE_MS } from "@/core/utils/date";
 
-const REPROCESS_MIN_AGE_MS = 5 * 60 * 1000;
+const REPROCESS_MIN_AGE_MS = 5 * MINUTE_MS;
 const REPROCESS_BATCH_LIMIT = 500;
 
 @SystemInteractor

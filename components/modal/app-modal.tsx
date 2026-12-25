@@ -15,7 +15,7 @@ import { OVERLAY_SIDE_SHEET_CLASS, OVERLAY_TOPMOST_LAYER_CLASS } from "@/compone
 import { useOverlayFocusReturn } from "@/components/ui/use-overlay-focus-return";
 import { cn } from "@/core/utils/cn";
 import { useIsWiderThan } from "@/hooks/use-media-query";
-import { useClientReady } from "@/hooks/use-client-ready";
+import { useClientReady } from "@/core/utils/use-client-ready";
 
 import { DiscardChangesDialog } from "./confirm-dialog";
 import { AppModalCloseContext } from "./app-modal-close-context";

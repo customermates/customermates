@@ -1,3 +1,4 @@
+import type { Validated } from "@/core/validation/validation.utils";
 import type { AuthService } from "@/features/auth/auth.service";
 import type { WorkspaceMembershipRepo } from "./workspace-membership.repo";
 
@@ -18,7 +19,7 @@ export class GetTrialEligibilityInteractor {
   ) {}
 
   @ValidateOutput(OutputSchema)
-  async invoke(): Promise<{ ok: true; data: TrialEligibility }> {
+  async invoke(): Validated<TrialEligibility> {
     const session = await this.authService.getInteractiveSession();
     if (!session) return { ok: true as const, data: { eligible: false } };
 

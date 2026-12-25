@@ -140,7 +140,7 @@ export function isMarketingTest(path) {
     TESTS_THAT_READ_CONTENT.has(path) ||
     // The docs search. The marketing job has no database, so docs-*.database.test.ts stays out.
     /^(?:ee\/agent-chat|features\/mcp-tools)\/__tests__\/docs-[^/.]+\.test\.ts$/.test(path) ||
-    /^(?:tests\/conventions\/|core\/(?:seo|fumadocs)\/|components\/(?:marketing|seo)\/|app\/\[locale\]\/\(static\)\/)/.test(
+    /^(?:tests\/conventions\/|core\/(?:seo|fumadocs)\/|components\/(?:docs|marketing|seo)\/|app\/\[locale\]\/\(static\)\/)/.test(
       path,
     ) ||
     path === "app/__tests__/sitemap.test.ts" ||

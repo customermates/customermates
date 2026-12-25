@@ -13,6 +13,7 @@ import { ALL_VIEW_KEY } from "@/core/data-view/data-view-keys";
 
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { runAsViewOwner } from "@/core/data-view/view-owner-context";
+import { memberName } from "@/core/utils/member-name";
 import { activePublicLinkWhere } from "@/features/public-link/active-public-link";
 
 import { sharedWithViewerWhere } from "./shared-view-where";
@@ -140,7 +141,7 @@ function toSurfaceChip(row: SurfaceViewRow, userId: string, sharedIndex: number)
     };
   }
 
-  const name = [row.user.firstName, row.user.lastName].filter(Boolean).join(" ").trim();
+  const name = memberName(row.user);
   return {
     ...chip,
     position: SHARED_VIEW_POSITION_OFFSET + sharedIndex,

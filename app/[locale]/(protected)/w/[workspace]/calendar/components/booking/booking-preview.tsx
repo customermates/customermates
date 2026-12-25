@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 
 import { PublicBookingView } from "@/app/[locale]/(public)/book/[token]/public-booking-view";
 import { useRootStore } from "@/core/stores/root-store.provider";
+import { memberName } from "@/core/utils/member-name";
 
 import { bookingPreviewPage, bookingPreviewSlots } from "./booking-preview-model";
 
@@ -16,7 +17,7 @@ export const BookingPreview = observer(function BookingPreview() {
   const user = root.userStore.user;
   const [now] = useState(() => new Date());
   const page = bookingPreviewPage(form, setup, {
-    hostName: `${user?.firstName ?? ""} ${user?.lastName ?? ""}`.trim(),
+    hostName: memberName(user ?? {}),
     hostAvatarUrl: user?.avatarUrl ?? null,
     workspaceName: root.workspacesStore.current?.name ?? null,
     fallbackTitle: t("Booking.pagePreviewTitle"),

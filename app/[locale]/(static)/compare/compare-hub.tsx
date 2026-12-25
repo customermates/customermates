@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
@@ -8,14 +6,8 @@ import { HubPagination } from "@/components/marketing/hub-pagination";
 import { HubGrid, type HubGridItem } from "@/components/marketing/hub-grid";
 import { CTASection } from "@/components/marketing/cta-section";
 import { JsonLd } from "@/components/seo/json-ld";
-import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { comparePagesSource, compareSource } from "@/core/fumadocs/source";
-import {
-  hubPageCountForSource,
-  hubPageHref,
-  paginateLocalizedHubPages,
-  resolveHubPageSegment,
-} from "@/core/seo/hub-pagination";
+import { hubPageCountForSource, paginateLocalizedHubPages, resolveHubPageSegment } from "@/core/seo/hub-pagination";
 import { compareDisplayTitle } from "@/core/seo/compare-title";
 import { breadcrumbListSchema } from "@/core/seo/schemas";
 import { DEFAULT_LOCALE, contentLocaleOrDefault, formattingTagFor } from "@/i18n/locale-registry";
@@ -30,19 +22,6 @@ export function compareHubPageFromSegment(raw: string): number {
   if (resolution.kind === "not-found") notFound();
 
   return resolution.page;
-}
-
-export async function generateCompareHubMetadata(locale: string, pageNumber: number): Promise<Metadata> {
-  const t = await getTranslations({ locale });
-
-  return generateMetadataFromMeta({
-    canonicalPath: hubPageHref("/compare", pageNumber),
-    locale,
-    route: "/compare",
-    descriptionSuffix: pageNumber > 1 ? t("Common.pageNumber", { page: pageNumber }) : undefined,
-    titleSuffix: pageNumber > 1 ? t("Common.pageNumber", { page: pageNumber }) : undefined,
-    noindex: pageNumber > 1,
-  });
 }
 
 export async function renderCompareHub(rawLocale: string, pageNumber: number) {

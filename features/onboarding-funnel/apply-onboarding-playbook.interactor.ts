@@ -1,6 +1,5 @@
 import type { RouteGuardService } from "@/features/auth/route-guard.service";
-import type { Redirect } from "@/core/auth/auth-outcome";
-import type { Validated } from "@/core/validation/validation.utils";
+import type { ActionOutcome } from "@/core/auth/auth-outcome";
 import type { CompleteOnboardingSetupStepRepo } from "@/features/onboarding-wizard/complete-onboarding-setup-step.repo";
 import type { CompleteOnboardingWizardRepo } from "@/features/onboarding-wizard/complete-onboarding-wizard.repo";
 import type { CreateWikiPagesInteractor } from "@/features/wiki/create-wiki-pages.interactor";
@@ -49,9 +48,7 @@ export class ApplyOnboardingPlaybookInteractor {
   ) {}
 
   @Validate(Schema)
-  async invoke(
-    data: ApplyOnboardingPlaybookData,
-  ): Promise<Awaited<Validated<ApplyOnboardingPlaybookResult>> | Redirect> {
+  async invoke(data: ApplyOnboardingPlaybookData): ActionOutcome<ApplyOnboardingPlaybookResult> {
     const resolution = await this.routeGuardService.resolveAccountState();
     if (resolution.state !== "onboarding") return redirectTo(accountStateRedirect(resolution.state) ?? "/");
     const user = resolution.user;

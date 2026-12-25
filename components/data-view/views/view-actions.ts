@@ -3,17 +3,17 @@ import type { BaseDataViewStore, HasId } from "@/core/base/base-data-view.store"
 import type { DataViewSurfaceKey } from "@/core/data-view/data-view-keys";
 import type { DataViewChipDto } from "@/core/data-view/data-view-state.schema";
 import type { SharedView } from "@/core/data-view/shared-view-link";
+import type { RootStore } from "@/core/stores/root.store";
 
 import { toJS } from "mobx";
 
-import { deleteDataViewAction, hideSharedDataViewAction, upsertDataViewAction } from "@/app/actions";
 import { ALL_VIEW_KEY } from "@/core/data-view/data-view-keys";
 import { SHARED_VIEW_PARAM, encodeSharedView } from "@/core/data-view/shared-view-link";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 
 import { sortViewsByPosition } from "./view-rail-model";
 
-type UpsertResult = Awaited<ReturnType<typeof upsertDataViewAction>>;
+type UpsertResult = Awaited<ReturnType<RootStore["dataViewActions"]["upsertDataViewAction"]>>;
 
 export function surfaceKeyOf<E extends HasId>(store: BaseDataViewStore<E>): DataViewSurfaceKey {
   return store.p13nId as DataViewSurfaceKey;
@@ -63,7 +63,7 @@ export async function createViewFromCurrent<E extends HasId>(
 ): Promise<DataViewChipDto | null> {
   const state = store.viewStateSnapshot({ includeQuery: true });
   const created = unwrap(
-    await upsertDataViewAction({
+    await store.rootStore.dataViewActions.upsertDataViewAction({
       name: args.name,
       state: store.activeViewKey === ALL_VIEW_KEY ? { ...state, searchTerm: store.searchTerm ?? "" } : state,
       surfaceKey: surfaceKeyOf(store),
@@ -88,7 +88,12 @@ export async function duplicateView<E extends HasId>(
       ? { ...store.viewStateSnapshot({ includeQuery: true }), searchTerm: store.searchTerm ?? "" }
       : toJS(isAll ? store.allViewState : source.state);
   const copy = unwrap(
-    await upsertDataViewAction({ name: args.name, state, surfaceKey: surfaceKeyOf(store), copyOf: source.id }),
+    await store.rootStore.dataViewActions.upsertDataViewAction({
+      name: args.name,
+      state,
+      surfaceKey: surfaceKeyOf(store),
+      copyOf: source.id,
+    }),
   );
   if (!copy) return null;
 
@@ -103,7 +108,7 @@ export async function updateViewMeta<E extends HasId>(
   changes: { name?: string; position?: number },
 ): Promise<boolean> {
   const updated = unwrap(
-    await upsertDataViewAction({
+    await store.rootStore.dataViewActions.upsertDataViewAction({
       id: view.id,
       name: changes.name ?? view.name,
       position: changes.position,
@@ -138,7 +143,7 @@ export async function deleteView<E extends HasId>(
   const isActive = store.activeViewKey === view.id;
   if (isActive) store.discardPendingViewState();
 
-  const result = await deleteDataViewAction({ id: view.id });
+  const result = await store.rootStore.dataViewActions.deleteDataViewAction({ id: view.id });
   if (!result.ok) {
     toastZodErrorTree(result.error);
     return false;
@@ -154,7 +159,7 @@ export async function hideSharedView<E extends HasId>(store: BaseDataViewStore<E
   const isActive = store.activeViewKey === view.id;
   if (isActive) store.discardPendingViewState();
 
-  const result = await hideSharedDataViewAction({ id: view.id, hidden: true });
+  const result = await store.rootStore.dataViewActions.hideSharedDataViewAction({ id: view.id, hidden: true });
   if (!result.ok) {
     toastZodErrorTree(result.error);
     return false;

@@ -1,4 +1,4 @@
-import { jsonObjectOrEmpty } from "./agent-json";
+import { jsonObjectOrEmpty } from "@/core/utils/json-object";
 
 type ReadResult = {
   ok: boolean;

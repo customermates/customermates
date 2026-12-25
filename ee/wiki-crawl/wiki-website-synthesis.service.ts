@@ -12,6 +12,7 @@ import type { WikiSynthesisBrief, WikiSynthesisBriefSource } from "./wiki-synthe
 
 import { UserAccessor } from "@/core/base/user-accessor";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
+import { MINUTE_MS } from "@/core/utils/date";
 import { classifyMetered } from "@/ee/agent-chat/classifier/metered";
 import { classifierReservationMicrocents } from "@/ee/agent-chat/classifier/classifier-reservation";
 import { JEV_MODEL_ID, type ClassifierFailure } from "@/ee/agent-chat/classifier/jev-runner";
@@ -87,8 +88,8 @@ const FALLBACK_CATEGORIES: Record<WikiSynthesisRole, WikiCrawlCategory[]> = {
 };
 
 const TOPIC_TAKEN = new Error("Knowledge Base synthesis topic was settled by another delivery.");
-const TOPIC_CLAIM_STALE_MS = 20 * 60 * 1_000;
-const TOPIC_WAIT_MS = 12 * 60 * 1_000;
+const TOPIC_CLAIM_STALE_MS = 20 * MINUTE_MS;
+const TOPIC_WAIT_MS = 12 * MINUTE_MS;
 const TOPIC_POLL_MS = 2_000;
 const REVIEW_RETRY_DELAYS_MS = [2_000, 6_000] as const;
 const TRANSIENT_REVIEW_FAILURES = new Set<ClassifierFailure | "unanswered">([

@@ -14,7 +14,7 @@ vi.mock("@/core/di", () => ({ ...createMockDiModule(() => mockUser) }));
 vi.mock("@/core/validation/zod-error-map-server", () => MOCK_ZOD_MODULE);
 vi.mock("@/prisma/db", () => MOCK_PRISMA_DB_MODULE);
 
-import type { EmailSighting } from "../backfill.repo";
+import type { EmailSighting } from "../backfill-connected-account.repo";
 
 import { SweepEmailPresenceInteractor } from "../sweep-email-presence.interactor";
 import { BACKFILL_EMAIL_PAGE_BUDGET } from "../paginate";

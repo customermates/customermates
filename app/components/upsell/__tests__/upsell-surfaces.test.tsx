@@ -206,7 +206,7 @@ describe("messaging upsell overlay", () => {
 
     expect(html).toContain("data-upsell-preview");
     expect(html).toContain("data-upsell-highlights");
-    expect(html).toContain('data-variant="ink"');
+    expect(html).toContain('data-variant="default"');
     expect(html).toContain('href="/settings/billing?plan=pro"');
     expect(html.match(/data-slot="button"/g)).toHaveLength(1);
   });
@@ -251,7 +251,7 @@ describe("upsell call to action", () => {
     harness.canUpdateCompany = true;
     const html = renderToStaticMarkup(<UpsellCta plan="business" />);
 
-    expect(html).toContain('data-variant="ink"');
+    expect(html).toContain('data-variant="default"');
     expect(html).toContain('href="/settings/billing?plan=business"');
     expect(html).toContain("Upsell.upgradeTo(Subscription.planNames.business)");
   });

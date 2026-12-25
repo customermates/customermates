@@ -1,6 +1,6 @@
 import type { MessagingService } from "../../messaging.service";
 import type { ConnectedAccount } from "@/generated/prisma";
-import type { BackfillConnectedAccountRepo } from "./backfill.repo";
+import type { BackfillConnectedAccountRepo } from "./backfill-connected-account.repo";
 
 import { z } from "zod";
 import * as ErrorReporter from "@/core/observability/server";

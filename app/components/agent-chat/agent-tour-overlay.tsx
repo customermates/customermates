@@ -13,7 +13,7 @@ import { Popover, PopoverAnchor, PopoverContent, PopoverTitle } from "@/componen
 import { OVERLAY_TOPMOST_LAYER_CLASS } from "@/components/ui/overlay-contract";
 import { usableOverlayFocusTarget } from "@/components/ui/overlay-focus-target";
 import { cn } from "@/core/utils/cn";
-import { findAgentTargetElement, findAgentTargetMenu } from "./ui-control.store";
+import { findAgentTargetElement, findAgentTargetMenu } from "./agent-ui-control.store";
 
 export function AgentTourNote({ note, hint }: { note: string; hint?: string }) {
   return (

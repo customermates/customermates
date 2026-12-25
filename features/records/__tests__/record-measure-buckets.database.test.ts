@@ -7,6 +7,7 @@ import { randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it, vi } from "vitest";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { unwrapValidated } from "@/core/validation/validation.utils";
 import { ALL_VIEW_KEY, SURFACE } from "@/core/data-view/data-view-keys";
 import { zonedDate } from "@/features/record-calendar/zoned-time";
 import { DisplayType } from "@/features/widget/widget-display.schema";
@@ -49,7 +50,7 @@ const { PrismaWidgetRepo } = await import("@/features/widget/prisma-widget.repos
 const { GetWidgetsInteractor } = await import("@/features/widget/get-widgets.interactor");
 const { getWidgetDtoReader } = await import("@/core/di");
 const { RecordWidgetReader } = await import("@/features/widget/record-widget-reader");
-const { UpsertRecordWidgetInteractor } = await import("@/features/widget/record-widget.interactor");
+const { UpsertRecordWidgetInteractor } = await import("@/features/widget/upsert-record-widget.interactor");
 
 const describeDatabase = getLocalDatabaseTestUrl() ? describe : describe.skip;
 const companies: string[] = [];
@@ -951,20 +952,22 @@ describeDatabase("time-bucketed record measures", () => {
     expect(sharedOnView?.viewId).toBeNull();
 
     const read = (viewId?: string, allViews?: boolean) =>
-      f.run(() =>
-        new GetWidgetsInteractor(new PrismaWidgetRepo(), createTestDataViewRepo(), getWidgetDtoReader()).invoke({
-          viewId,
-          allViews,
-        }),
+      unwrapValidated(
+        f.run(() =>
+          new GetWidgetsInteractor(new PrismaWidgetRepo(), createTestDataViewRepo(), getWidgetDtoReader()).invoke({
+            viewId,
+            allViews,
+          }),
+        ),
       );
     const supportView = await read(support.id);
-    expect(supportView.data).toMatchObject({ p13nId: SURFACE.dashboard, activeViewKey: support.id });
-    expect(supportView.data.items.map((widget) => widget.name).sort()).toEqual(["Current view", "Sales total"]);
-    expect((await read(ALL_VIEW_KEY)).data.items.map((widget) => widget.name)).toEqual(["Main"]);
-    expect((await read(undefined, true)).data.items).toHaveLength(3);
+    expect(supportView).toMatchObject({ p13nId: SURFACE.dashboard, activeViewKey: support.id });
+    expect(supportView.items.map((widget) => widget.name).sort()).toEqual(["Current view", "Sales total"]);
+    expect((await read(ALL_VIEW_KEY)).items.map((widget) => widget.name)).toEqual(["Main"]);
+    expect((await read(undefined, true)).items).toHaveLength(3);
 
     await runWithoutTenant(() => prisma.dataView.delete({ where: { id: support.id } }));
-    expect((await read(ALL_VIEW_KEY)).data.items.map((widget) => widget.name).sort()).toEqual([
+    expect((await read(ALL_VIEW_KEY)).items.map((widget) => widget.name).sort()).toEqual([
       "Current view",
       "Main",
       "Sales total",

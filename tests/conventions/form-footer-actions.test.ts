@@ -33,8 +33,7 @@ const SHARED_SAVE_KEY = "Common.actions.save";
 const RULE_PATTERNS: Record<Rule, RegExp> = {
   "save-label": /["'`]Common\.actions\.save["'`]/,
   "cancel-label": /["'`]Common\.actions\.cancel["'`]/,
-  "footer-primitive":
-    /\b(?:AppCardFooter|DialogFooter|DrawerFooter|SheetFooter|AlertDialogFooter|PopoverFooter)\b(?![-\w])/,
+  "footer-primitive": /\b(?:AppCardFooter|DialogFooter|DrawerFooter|SheetFooter|PopoverFooter)\b(?![-\w])/,
   "overlay-footer": /<ResponsiveOverlay\b[^]*?\bfooter=\{/,
   "submit-button": /<Button\b(?:=>|[^>])*\btype="submit"/,
   "confirm-primitive": /from "[^"]*\/ui\/alert-dialog"/,

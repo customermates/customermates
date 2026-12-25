@@ -1,5 +1,7 @@
 import type { PublicBookingSlotsResult } from "@/ee/calendar/booking.schema";
 
+import { DAY_MS } from "@/core/utils/date";
+
 export type BookingSlot = { startsAt: string; endsAt: string };
 
 export const BOOKING_SLOT_DAYS = 31;
@@ -16,7 +18,6 @@ type LoadArgs = {
 };
 
 const MAX_REQUESTS_PER_LOAD = 30;
-const DAY_MS = 86_400_000;
 
 export function bookingMonthEnd(month: Date): number {
   return new Date(month.getFullYear(), month.getMonth() + 1, 1).getTime() + DAY_MS;

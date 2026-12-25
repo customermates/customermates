@@ -1,8 +1,9 @@
 import { z } from "zod";
 
 import { hmacSha256Hex, purposeSigningSecret, verifyHmacSha256Hex } from "@/core/utils/hmac";
+import { HOUR_MS } from "@/core/utils/date";
 
-export const ONBOARDING_INTENT_MAX_AGE_MS = 2 * 60 * 60 * 1_000;
+export const ONBOARDING_INTENT_MAX_AGE_MS = 2 * HOUR_MS;
 export const ONBOARDING_INTENT_VALUE_MAX_BYTES = 2_048;
 
 const InvitationPayloadSchema = z.object({

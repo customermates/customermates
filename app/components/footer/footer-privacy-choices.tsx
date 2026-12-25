@@ -1,6 +1,6 @@
 "use client";
 
-import { OPEN_PRIVACY_CHOICES_EVENT } from "@/components/acquisition/privacy-choices-event";
+import { OPEN_PRIVACY_CHOICES_EVENT } from "@/app/components/acquisition/privacy-choices-event";
 
 type Props = {
   className?: string;

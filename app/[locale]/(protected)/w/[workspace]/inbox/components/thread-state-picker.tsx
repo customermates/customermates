@@ -16,7 +16,7 @@ import { useRootStore } from "@/core/stores/root-store.provider";
 import { cn } from "@/core/utils/cn";
 import { runUserAction } from "@/core/errors/report-application-error";
 
-import { THREAD_STATE_CHIP_COLOR, ThreadStateDot } from "./thread-state-visuals";
+import { THREAD_STATE_CHIP_COLOR, ThreadStateDot } from "@/components/messaging/thread-state-visuals";
 
 type Props = {
   state: MessagingThreadState;

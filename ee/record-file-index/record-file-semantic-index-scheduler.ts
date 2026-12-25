@@ -6,8 +6,9 @@ import type { RecordFileSemanticIndexRepo } from "./record-file-semantic-index.r
 import * as ErrorReporter from "@/core/observability/server";
 
 import { UserAccessor } from "@/core/base/user-accessor";
+import { MINUTE_MS } from "@/core/utils/date";
 
-const RECORD_FILE_INDEX_SCHEDULE_INTERVAL_MS = 60_000;
+const RECORD_FILE_INDEX_SCHEDULE_INTERVAL_MS = MINUTE_MS;
 const lastSchedule = new Map<string, number>();
 
 export class RecordFileSemanticIndexScheduler extends UserAccessor implements RecordFileIndexScheduler {

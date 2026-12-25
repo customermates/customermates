@@ -21,6 +21,7 @@ import {
 import { SETUP_WORKSPACE_QUERY_PARAM } from "@/ee/workspace-setup/workspace-setup-link";
 import { runWithTenant } from "@/core/decorators/tenant-context";
 import { isRedirect } from "@/core/auth/auth-outcome";
+import { unwrapPage } from "@/core/validation/next/unwrap-page";
 import type { WorkspaceSetupStatusView } from "@/ee/workspace-setup/workspace-setup-status";
 import type { OnboardingJobChoiceView } from "@/features/onboarding-funnel/get-onboarding-job-choice.interactor";
 
@@ -96,7 +97,7 @@ export default async function OnboardingWizardPage({ searchParams }: Props) {
   }
   let jobChoice: OnboardingJobChoiceView | undefined;
   if (user?.role?.isSystemRole && ownerFlow)
-    jobChoice = (await runWithTenant(user, () => getGetOnboardingJobChoiceInteractor().invoke())).data;
+    jobChoice = await unwrapPage(runWithTenant(user, () => getGetOnboardingJobChoiceInteractor().invoke()));
 
   const sessionName = sessionUser.name ?? "";
   const isEmail = sessionName.includes("@");
@@ -128,7 +129,7 @@ export default async function OnboardingWizardPage({ searchParams }: Props) {
         jobChoice={jobChoice}
         onboardingIntent={effectiveIntent?.intent}
         profileCompleted={Boolean(user)}
-        savedProgress={savedProgress?.data}
+        savedProgress={savedProgress?.ok ? savedProgress.data : undefined}
         sessionAvatarUrl={sessionAvatarUrl}
         sessionEmail={sessionUser.email}
         sessionFirstName={sessionFirstName}

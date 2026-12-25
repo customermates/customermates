@@ -12,9 +12,9 @@ import { AppCardHeader } from "@/components/card/app-card-header";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { PageState } from "@/components/page-state/page-state";
 import { Button } from "@/components/ui/button";
-import { ActivitiesList, TimelineNotice } from "@/features/messaging/activities/activities-list";
-import { ActivityTimelineSkeleton } from "@/features/messaging/activities/activity-timeline-skeleton";
-import { useRecordActivities } from "@/features/messaging/activities/use-record-activities";
+import { ActivitiesList, TimelineNotice } from "@/components/activities/activities-list";
+import { ActivityTimelineSkeleton } from "@/components/activities/activity-timeline-skeleton";
+import { useRecordActivities } from "@/components/activities/use-record-activities";
 import { ACTIVITY_KINDS, isChangeActivityKind } from "@/features/activities/activity-kinds";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import {

@@ -25,7 +25,7 @@ import { cn } from "@/core/utils/cn";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { recordDisplayName } from "@/features/records/record-display-name";
-import { useDebouncedValue } from "@/core/utils/use-debounced-value";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useRecordChoices } from "@/components/records/use-record-choices";
 import { EntityDetailFieldShell } from "@/components/entity-detail/entity-detail-field-shell";
 import { EmptyValue } from "@/components/shared/empty-value";

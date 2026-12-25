@@ -23,6 +23,7 @@ import { SystemInteractor } from "@/core/decorators/system-interactor.decorator"
 import { looksAutomated, renderTokenIssuedTo, visitorHash } from "@/core/network/public-submit-guard";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import * as ErrorReporter from "@/core/observability/server";
+import { HOUR_MS } from "@/core/utils/date";
 import { DomainEvent } from "@/features/event/domain-events";
 import { isAppLocale } from "@/i18n/locale-registry";
 import { createPerson, findPersonByEmail, linkDirection } from "@/features/records/person-lookup";
@@ -46,8 +47,6 @@ type Context = {
 };
 
 type Created = { status: "created"; recordId: string | null } | { status: "failed"; result: PublicFormSubmitResult };
-
-const HOUR_MS = 60 * 60_000;
 
 function refusedAnswers(issues: z.core.$ZodIssue[]): Record<string, PublicFormFieldError> {
   const refused = issues.filter(({ code, path }) => path[0] === "answers" && path.length > 1 && code !== "invalid_key");

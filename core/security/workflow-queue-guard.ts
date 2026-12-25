@@ -1,6 +1,6 @@
-import { timingSafeEqual } from "node:crypto";
-
 import { hmacSha256Hex, purposeSigningSecret } from "@/core/utils/hmac";
+
+import { constantTimeEqual } from "./constant-time-equal";
 
 export const WORKFLOW_QUEUE_KEY_HEADER = "x-cm-workflow-queue-key";
 
@@ -20,9 +20,7 @@ export function workflowQueueKey(authSecret: string | undefined): string {
 }
 
 function carriesKey(request: Request, key: string): boolean {
-  const presented = new Uint8Array(Buffer.from(request.headers.get(WORKFLOW_QUEUE_KEY_HEADER) ?? "", "utf8"));
-  const expected = new Uint8Array(Buffer.from(key, "utf8"));
-  return presented.length === expected.length && timingSafeEqual(presented, expected);
+  return constantTimeEqual(request.headers.get(WORKFLOW_QUEUE_KEY_HEADER) ?? "", key);
 }
 
 export function guardWorkflowQueue<World extends QueueWorld>(world: World, key: string): World {

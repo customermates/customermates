@@ -27,6 +27,7 @@ import type { AgentRunnerClient } from "@/features/agent-runners/agent-runner.sc
 
 import { AGENT_JOB_SOURCE_AUTOMATION } from "@/features/agent-jobs/agent-job.schema";
 import { AGENT_JOB_DETAILED_ERROR, AGENT_JOB_ERROR_TEXT_KEY } from "@/features/agent-jobs/agent-job-dto";
+import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
 
 import { workspaceFixtureId } from "../helpers";
 import { messagingUnipileAccountId } from "../messaging/seed";
@@ -51,8 +52,6 @@ export const PLATFORM_ID_GROUPS = {
   runner: "7b100000",
   agentJob: "7b200000",
 } as const;
-
-const MINUTE = 60_000;
 
 type RecordRef = { typeId: string; recordId: string };
 
@@ -272,7 +271,7 @@ export function buildTeamPlatformFixtures(
   };
   const recordHref = (record: RecordRef) => `/records/${record.typeId}/${record.recordId}`;
   const max = TEAM_MEMBER_IDS.maxBergmann;
-  const minutesAfter = (moment: Date, minutes: number) => new Date(moment.getTime() + minutes * MINUTE);
+  const minutesAfter = (moment: Date, minutes: number) => new Date(moment.getTime() + minutes * MINUTE_MS);
 
   const clara = TEAM_MEMBER_IDS.claraNeumann;
   const hostCalendars: PlatformHostCalendar[] = [
@@ -804,7 +803,7 @@ export function buildTeamPlatformFixtures(
     const deal = ref("deal", dealKey);
     const close = dateOf(deal, "deal.closeDate");
     const trigger = closeDateReminder.trigger as Extract<AutomationTrigger, { kind: "dateReached" }>;
-    const fireDay = Math.round((Date.parse(close) - Date.parse(storyDay(0))) / 86_400_000) - trigger.days;
+    const fireDay = Math.round((Date.parse(close) - Date.parse(storyDay(0))) / DAY_MS) - trigger.days;
     return run(closeDateReminder, storyInstant(content, fireDay, "06:00"), deal, status, effects, {
       ...(reason ? { reason } : {}),
       occurrenceKey: dateOccurrenceKey(trigger, deal.recordId, close),

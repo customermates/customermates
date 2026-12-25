@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const state = vi.hoisted(() => ({ pathname: "" }));
 
 vi.mock("@/i18n/navigation", () => ({ usePathname: () => state.pathname }));
-vi.mock("@/hooks/use-mobile", () => ({ useIsMobile: () => false }));
+vi.mock("@/hooks/use-is-mobile", () => ({ useIsMobile: () => false }));
 vi.mock("@/app/[locale]/(static)/docs/components/docs-sidebar", () => ({ DocsSidebar: () => null }));
 vi.mock("@/app/[locale]/(static)/docs/components/docs-topbar", () => ({ DocsTopBar: () => null }));
 

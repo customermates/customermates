@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { STATIC_COMMANDS } from "@/components/keyboard/command-registry";
+import { STATIC_COMMANDS } from "@/core/navigation/command-registry";
 import { createCrmPreset, presetId } from "@/features/records/crm-preset";
 import { parseRecordSearchTerm } from "@/features/records/search-records.interactor";
 import { APP_LOCALES } from "@/i18n/locale-registry";

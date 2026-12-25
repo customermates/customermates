@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { jsonObjectOrEmpty } from "@/core/utils/json-object";
+
 import { SETUP_PART_IDS, setupPart } from "./setup-interview";
 
 export const SETUP_CUSTOM_TEXT_MAX = 80;
@@ -86,9 +88,10 @@ export const SetupAnswersSchema = z
 export type SetupAnswers = z.infer<typeof SetupAnswersSchema>;
 
 export function storedSetupAnswers(value: unknown): SetupAnswers {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
   return Object.fromEntries(
-    Object.entries(value).filter(([id, answer]) => SetupAnswersSchema.safeParse({ [id]: answer }).success),
+    Object.entries(jsonObjectOrEmpty(value)).filter(
+      ([id, answer]) => SetupAnswersSchema.safeParse({ [id]: answer }).success,
+    ),
   ) as SetupAnswers;
 }
 

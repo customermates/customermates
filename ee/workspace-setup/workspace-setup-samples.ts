@@ -3,9 +3,9 @@ import type { SpreadsheetMapping, SpreadsheetTable } from "@/features/data-trans
 
 import { importableSpreadsheetField } from "@/features/data-transfer/spreadsheet/spreadsheet-conversion";
 import { SETUP_PLAN_LIMITS } from "@/features/workspace-setup/setup-plan.schema";
+import { DAY_MS } from "@/core/utils/date";
 
 const MAX_COLUMNS = 24;
-const DAY_MS = 86_400_000;
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}/;
 const LINK_SEPARATOR = "; ";
 

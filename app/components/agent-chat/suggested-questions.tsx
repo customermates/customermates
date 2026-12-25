@@ -3,7 +3,6 @@
 import type { ReactNode } from "react";
 
 import { observer } from "mobx-react-lite";
-import { useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Compass, Globe2, Link2, Plus, Search, Sparkles } from "lucide-react";
 import { Action, Resource } from "@/generated/prisma";
@@ -13,6 +12,7 @@ import { agentPageActions, agentPageState, WIKI_WEBSITE_SETUP_ACTION_ID } from "
 
 import { usePathname } from "@/i18n/navigation";
 import { useRootStore } from "@/core/stores/root-store.provider";
+import { useClientReady } from "@/core/utils/use-client-ready";
 
 import { Button } from "@/components/ui/button";
 
@@ -38,14 +38,10 @@ type Props = {
   surface?: "chat" | "page";
 };
 
-const subscribeToHydration = () => () => undefined;
-const clientHydrationSnapshot = () => true;
-const serverHydrationSnapshot = () => false;
-
 export const AgentStarterActions = observer(function AgentStarterActions({ fallback, ...props }: Props) {
   const store = useAgentChatStore();
-  const hydrated = useSyncExternalStore(subscribeToHydration, clientHydrationSnapshot, serverHydrationSnapshot);
-  if (!hydrated || !store.enabled || store.usage?.blockedReason || (!props.state && !store.counts))
+  const clientReady = useClientReady();
+  if (!clientReady || !store.enabled || store.usage?.blockedReason || (!props.state && !store.counts))
     return fallback ?? null;
 
   return <AvailableAgentStarterActions {...props} />;

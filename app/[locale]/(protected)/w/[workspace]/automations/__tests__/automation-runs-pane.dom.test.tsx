@@ -20,7 +20,7 @@ vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
 
 const agentActions = vi.hoisted(() => ({ getAgentJobAction: vi.fn() }));
 
-vi.mock("@/components/agent-keys/agent-key-actions", () => agentActions);
+vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/agent-job-actions", () => agentActions);
 
 import { AutomationRunsPane } from "../components/automation-runs-pane";
 

@@ -24,7 +24,7 @@ export function PlannerSidePanel({ title, onClose, actions, children, className,
       visibleTitle
       actions={actions}
       bodyClassName="flex flex-col pr-[var(--safe-right)] pb-[var(--safe-bottom)] pl-[var(--safe-left)]"
-      layerClassName={cn("bg-card sm:max-w-[440px]", className)}
+      layerClassName={cn("bg-card sm:max-w-110", className)}
       title={title}
       onClose={onClose}
     >

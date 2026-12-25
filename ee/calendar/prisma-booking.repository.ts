@@ -7,6 +7,9 @@ import { BookingActor, BookingAssignment, BookingStatus } from "@/generated/pris
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
+import { MINUTE_MS } from "@/core/utils/date";
+import { jsonObjectOrEmpty } from "@/core/utils/json-object";
+import { memberName } from "@/core/utils/member-name";
 
 import type { StoredBrandLogo } from "@/features/workspace-brand/workspace-brand.repo";
 import type { BookingLinkRow, WorkspaceBookingLinkRow } from "./booking.schema";
@@ -31,7 +34,7 @@ import type { BusyInterval } from "./free-slots";
 
 import { BOOKING_REMINDER_LEAD_MS } from "./booking.schema";
 
-const RESERVATION_TTL_MS = 10 * 60_000;
+const RESERVATION_TTL_MS = 10 * MINUTE_MS;
 const OPEN_STATUSES = [BookingStatus.reserved, BookingStatus.confirmed];
 
 function reminderMark(startsAt: Date, now: Date): Date | null {
@@ -44,10 +47,6 @@ function upcomingWhere(now: Date): Prisma.BookingWhereInput {
 
 function upcomingConfirmedWhere(now: Date): Prisma.BookingWhereInput {
   return { status: BookingStatus.confirmed, startsAt: { gt: now } };
-}
-
-function memberName(user: { firstName: string; lastName: string }): string {
-  return `${user.firstName} ${user.lastName}`.trim();
 }
 
 function linkSelect(now: Date) {
@@ -180,9 +179,7 @@ const bookingSelect = {
 type BookingRecord = Prisma.BookingGetPayload<{ select: typeof bookingSelect }>;
 
 function storedAnswers(value: unknown): Record<string, string> {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
-
-  return Object.fromEntries(Object.entries(value).map(([key, answer]) => [key, String(answer)]));
+  return Object.fromEntries(Object.entries(jsonObjectOrEmpty(value)).map(([key, answer]) => [key, String(answer)]));
 }
 
 function toBooking({ host, link, company, answers, ...booking }: BookingRecord): BookingRow {

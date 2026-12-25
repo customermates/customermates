@@ -11,12 +11,6 @@ const harness = vi.hoisted(() => ({
 }));
 
 vi.mock("sonner", () => ({ toast: { error: harness.toastError, success: vi.fn() } }));
-vi.mock("../actions", () => ({
-  createAgentRunnerAction: vi.fn(),
-  refreshAgentRunnersAction: harness.refreshAgentRunnersAction,
-  revokeAgentRunnerAction: harness.revokeAgentRunnerAction,
-  updateAgentRunnerAction: harness.updateAgentRunnerAction,
-}));
 vi.mock("@/app/actions", () => ({
   bulkDeleteEntitiesAction: vi.fn(),
   bulkUpdateCustomFieldValuesAction: vi.fn(),
@@ -48,6 +42,7 @@ function runner(overrides: Partial<AgentRunnerDto> = {}): AgentRunnerDto {
 
 function makeStore(can: (resource: string, action: string) => boolean = () => true) {
   const rootStore = {
+    agentRunnerActions: harness,
     loadingOverlayStore: { isLoading: false, withLoading: <T>(fn: () => Promise<T>) => fn() },
     localeStore: { getTranslation: (key: string) => key },
     userStore: { user: { id: "u", role: { isSystemRole: true } }, can },

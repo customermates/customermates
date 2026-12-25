@@ -21,7 +21,7 @@ import { IconButton } from "@/components/ui/icon-button";
 import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
 
-import { IncomingWebhookPreviewTable } from "./incoming-webhook-preview";
+import { IncomingWebhookPreview } from "./incoming-webhook-preview";
 
 export const IncomingWebhookModal = observer(() => {
   const t = useTranslations();
@@ -206,7 +206,7 @@ export const IncomingWebhookModal = observer(() => {
                 </Button>
               </div>
 
-              {preview ? <IncomingWebhookPreviewTable preview={preview} /> : null}
+              {preview ? <IncomingWebhookPreview preview={preview} /> : null}
             </section>
 
             <FormSwitch id="enabled" inputId="incoming-webhook-enabled" label={t("IncomingWebhooks.enabled")} />

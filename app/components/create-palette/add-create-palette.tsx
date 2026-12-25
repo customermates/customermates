@@ -3,7 +3,7 @@
 import type { LucideIcon } from "lucide-react";
 import type { CreatePaletteTemplate } from "@/components/create-palette/create-palette";
 import type { OnboardingTemplateCard } from "@/features/onboarding-templates/onboarding-template-offer";
-import type { TemplateSpec } from "@/core/templates/template-spec.schema";
+import type { TemplateSpec } from "@/features/templates/template-spec.schema";
 
 import {
   Briefcase,

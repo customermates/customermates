@@ -350,8 +350,6 @@ function hardCodedLocaleComparisonsInSource(source: string, repoPath: string): s
   return found;
 }
 
-const ALLOWED_LOCALE_BRANCHING = new Map<string, string>([]);
-
 const ALLOWED_LOCALE_KEYED_TABLES = new Map([
   ["scripts/audit-i18n.ts", "The translation glossary is reference data for auditing catalogs, never rendered copy."],
   [
@@ -525,9 +523,7 @@ describe("locale consumer audit", () => {
   });
 
   it("branches on no language prefix and narrows to no two-locale literal", () => {
-    const found = scanProductionSources(localeBranchingInSource).filter(
-      (site) => !ALLOWED_LOCALE_BRANCHING.has(site.split(":")[0]),
-    );
+    const found = scanProductionSources(localeBranchingInSource);
     expect(
       found,
       `language-prefix branching (resolve the locale through the registry and keep every app locale reachable):\n${found.join("\n")}`,

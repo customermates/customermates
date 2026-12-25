@@ -1,6 +1,6 @@
 import type { FormUploads } from "@/core/base/base-form.store";
-import type { PreviewFile } from "./record-file-preview";
 import type { RecordFileRequest, RecordFileTransfer, RecordFileUploadStart } from "./record-file-upload";
+import type { PreviewFile } from "./use-record-file-preview";
 
 import { action, computed, makeObservable, observable, runInAction, when } from "mobx";
 

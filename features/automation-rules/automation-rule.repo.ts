@@ -2,7 +2,7 @@ import type { AutomationRunStatus, AutomationTriggerKind, Prisma, Status } from 
 import type { RecordModel } from "@/features/records/record-model.schema";
 import type { RecordAccessMap, RecordQuery } from "@/features/records/record-query.schema";
 import type { RuleRecordTrigger } from "./automation-record-trigger";
-import type { AutomationRunCursor } from "./automation-run-cursor";
+import type { DateIdCursor } from "@/core/utils/date-id-cursor";
 
 export type StoredAutomationRule = {
   id: string;
@@ -114,7 +114,7 @@ export abstract class AutomationRuleRepo {
   abstract countActiveRules(excludeId?: string): Promise<number>;
   abstract findRuns(args: {
     ruleId: string;
-    cursor: AutomationRunCursor | null;
+    cursor: DateIdCursor | null;
     limit: number;
   }): Promise<StoredAutomationRuleRun[]>;
   abstract countRunsSince(ruleIds: string[], since: Date): Promise<Map<string, number>>;

@@ -7,7 +7,7 @@ import { FooterPrivacyChoices } from "./footer-privacy-choices";
 
 import { GITHUB_REPOSITORY_URL } from "@/components/marketing/github-repository";
 import { MarketingContainer } from "@/components/marketing/marketing-container";
-import { AppImage } from "@/components/shared/app-image";
+import { ThemedImage } from "@/components/shared/themed-image";
 import { AppLink } from "@/components/shared/app-link";
 import { HIT_HEIGHT_CLASS } from "@/components/ui/hit-area";
 import { cn } from "@/core/utils/cn";
@@ -56,9 +56,9 @@ export function FooterContent({
               className={HIT_HEIGHT_CLASS}
               href="/"
             >
-              <AppImage
+              <ThemedImage
                 alt={t("Common.imageAlt.logo")}
-                className="h-[18px] w-auto"
+                className="h-4.5 w-auto"
                 height={23}
                 src="customermates.svg"
                 width={229}

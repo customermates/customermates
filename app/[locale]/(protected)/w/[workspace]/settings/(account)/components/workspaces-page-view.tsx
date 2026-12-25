@@ -16,7 +16,7 @@ import {
   LeaveWorkspaceReason,
 } from "@/app/components/workspaces/leave-workspace-dialog";
 import { WorkspaceAvatar } from "@/app/components/workspaces/workspace-avatar";
-import { workspaceDisplayName, workspaceListName } from "@/app/components/workspaces/workspace-identity";
+import { workspaceListName } from "@/app/components/workspaces/workspace-identity";
 import { workspacePlanChip } from "@/app/components/workspaces/workspace-plan-chip";
 import { WorkspaceStatusChip } from "@/app/components/workspaces/workspace-status-chip";
 import { AppCard } from "@/components/card/app-card";
@@ -28,6 +28,7 @@ import { SectionRows } from "@/components/ui/section-rows";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 import { roleDisplayName } from "@/features/role/role-display-name";
+import { workspaceDisplayName } from "@/features/workspace/workspace-display-name";
 
 type Props = {
   leaves: WorkspaceLeave[];

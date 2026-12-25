@@ -12,7 +12,7 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { Validate } from "@/core/decorators/validate.decorator";
 import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
-import type { GetMessageAttachmentMetaRepo } from "./get-message-attachment.repo";
+import type { GetMessageAttachmentRepo } from "./get-message-attachment.repo";
 
 import {
   failConflict,
@@ -41,7 +41,7 @@ export class GetMessageAttachmentInteractor extends AuthenticatedInteractor<
   MessageAttachment
 > {
   constructor(
-    private repo: GetMessageAttachmentMetaRepo,
+    private repo: GetMessageAttachmentRepo,
     private messagingService: MessagingService,
     private entitlements: EntitlementService,
     private files: Pick<EmailFileAttachments, "file">,

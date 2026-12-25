@@ -7,8 +7,6 @@ import { REPO_ROOT, walkFiles } from "./walk";
 
 const read = (path: string) => readFileSync(join(REPO_ROOT, path), "utf8");
 
-const UNDECORATED_ALLOWLIST = new Set(["ee/operator/get/get-operator-console-visibility.interactor.ts"]);
-
 const READS_WITHOUT_WORKSPACE_DATA = new Set([
   "ee/operator/get/get-operator-console-visibility.interactor.ts",
   "ee/operator/get/get-operator-workspace-tags.interactor.ts",
@@ -21,15 +19,12 @@ function operatorInteractors() {
 }
 
 describe("operator access boundary", () => {
-  it("authorizes every operator interactor through the operator decorator", () => {
-    const undecorated = operatorInteractors().filter(
-      (path) =>
-        !UNDECORATED_ALLOWLIST.has(path) &&
-        !/@OperatorInteractor\b/.test(read(path)) &&
-        !/@OperatorReadInteractor\b/.test(read(path)),
-    );
+  // interactor-error-contract asks every interactor for exactly one decorator, so what is left here is an operator's.
+  it("opens no operator interactor to a member or to a job", () => {
+    const interactors = operatorInteractors();
 
-    expect(undecorated).toEqual([]);
+    expect(interactors.length).toBeGreaterThan(0);
+    expect(interactors.filter((path) => /@(?:Tenant|System)Interactor\b/.test(read(path)))).toEqual([]);
   });
 
   it("admits integration credentials only on read interactors", () => {

@@ -23,7 +23,7 @@ import { unwindFailure } from "@/core/validation/failure-unwind";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
 import { TenantRepository } from "@/core/base/tenant-repository";
-import { sectionEmbeddingAvailableSql } from "@/core/retrieval/section-search-sql";
+import { semanticIndexAvailable } from "@/core/retrieval/semantic-index-available";
 import { BULK_WRITE_TRANSACTION } from "@/core/decorators/bulk-write-transaction";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { Transaction } from "@/core/decorators/transaction.decorator";
@@ -32,8 +32,6 @@ import { RECORD_FILE_PURGED_AT } from "./record-file-purge.repo";
 
 const RECORD_FILE_INDEX_CLAIM_SECONDS = 300;
 const RECORD_FILE_CHUNK_INSERT_BATCH = 200;
-
-let semanticIndexColumn: Promise<boolean> | undefined;
 
 const STORED_FILE_SELECT = {
   id: true,
@@ -287,14 +285,7 @@ export class PrismaRecordFileRepo
   }
 
   async semanticIndexAvailable(): Promise<boolean> {
-    semanticIndexColumn ??= this.prisma
-      .$queryRaw<Array<{ available: boolean }>>(sectionEmbeddingAvailableSql("RecordFileChunk"))
-      .then((rows) => rows[0]?.available === true)
-      .catch((error: unknown) => {
-        semanticIndexColumn = undefined;
-        throw error;
-      });
-    return semanticIndexColumn;
+    return semanticIndexAvailable(this.prisma, "RecordFileChunk");
   }
 
   async claimUnembeddedFiles(model: string, limit: number): Promise<string[]> {

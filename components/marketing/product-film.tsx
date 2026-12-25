@@ -1,7 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { HomepageViewportVideo } from "@/app/[locale]/(static)/components/homepage-viewport-video";
-
+import { HomepageViewportVideo } from "./homepage-viewport-video";
 import { productFilmFor } from "./product-film-assets";
 import { filmPosterImageProps } from "./product-film-poster-blur";
 import { THEME_VARIANTS } from "./theme-variants";
@@ -17,7 +16,7 @@ export async function ProductFilm() {
 
   return (
     <section data-product-film aria-label={t("title")} className="w-full px-4 sm:px-8" id="film">
-      <div className="homepage-film-frame mx-auto max-w-[72rem]">
+      <div className="homepage-film-frame mx-auto max-w-6xl">
         <div className="homepage-film">
           <div className="relative aspect-video w-full">
             {posters.map(({ className, props, theme }) => (
@@ -46,7 +45,7 @@ export async function ProductFilm() {
         </div>
       </div>
 
-      <p className="mk-caption mx-auto mt-5 max-w-[40rem] text-center">{t("caption")}</p>
+      <p className="mk-caption mx-auto mt-5 max-w-(--mk-measure) text-center">{t("caption")}</p>
     </section>
   );
 }

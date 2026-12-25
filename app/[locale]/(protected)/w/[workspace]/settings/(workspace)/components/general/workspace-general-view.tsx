@@ -21,7 +21,6 @@ import {
   LeaveWorkspaceReason,
 } from "@/app/components/workspaces/leave-workspace-dialog";
 import { WorkspaceAvatar } from "@/app/components/workspaces/workspace-avatar";
-import { workspaceDisplayName } from "@/app/components/workspaces/workspace-identity";
 import { AppForm } from "@/components/forms/form-context";
 import { FormInput } from "@/components/forms/form-input";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
@@ -31,6 +30,7 @@ import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 import { WORKSPACE_PATH_SEGMENT } from "@/core/navigation/workspace-paths";
 import { WORKSPACE_NAME_MAX_LENGTH } from "@/features/workspace/workspace.schema";
 import { WORKSPACE_SLUG_MAX_LENGTH } from "@/features/workspace/workspace-slug";
+import { workspaceDisplayName } from "@/features/workspace/workspace-display-name";
 
 import { BrandingSetting } from "./branding-setting";
 import { PublicLinksSetting } from "./public-links-setting";

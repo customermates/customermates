@@ -20,7 +20,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { AppImage } from "@/components/shared/app-image";
+import { ThemedImage } from "@/components/shared/themed-image";
 import { AppLink } from "@/components/shared/app-link";
 import { UnexpectedErrorToaster } from "@/components/shared/unexpected-error-toaster";
 import { runUserAction } from "@/core/errors/report-application-error";
@@ -162,7 +162,7 @@ export function ContactForm() {
           <AppCard className={CARD_CLASS}>
             <AppCardBody className="gap-5">
               <div className="flex items-center gap-4">
-                <AppImage
+                <ThemedImage
                   alt={t("ContactPage.form.founderName")}
                   aria-hidden="true"
                   className="size-12 shrink-0 rounded-full object-cover"

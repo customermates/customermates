@@ -2,7 +2,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { BrowserFrame } from "./browser-frame";
 import { LiveDemoLink } from "./live-demo-link";
-import { DEMO_RECORD_LIST_PATHS, demoWorkspacePath, demoWorkspaceSlug, localProductDemoSrc } from "./product-demo-src";
+import { DEMO_RECORD_LIST_PATHS, demoWorkspacePath, localProductDemoSrc } from "./product-demo-src";
 import { SolutionStageImage } from "./solution-stage-image";
 import { PUBLIC_DEMO_ORIGIN } from "@/core/config/brand";
 import { cn } from "@/core/utils/cn";
@@ -15,7 +15,7 @@ import { DEMO_DEFAULT_SOLUTION_ID, type SolutionId } from "@/core/solutions/solu
 import {
   SOLUTION_STAGE_MAIN_CAPTURE_TAB,
   type SolutionStagePhoneCaptures,
-  solutionStagePhonePoster,
+  solutionStagePoster,
 } from "@/core/solutions/solution-stage";
 
 export { DEMO_RECORD_LIST_PATHS, DEMO_RECORD_TYPE_IDS } from "./product-demo-src";
@@ -583,13 +583,10 @@ export function buildProductDemoUrl(locale: string, path: string, solutionId?: S
   return `${PUBLIC_DEMO_ORIGIN}${demoWorkspacePath(locale, demoPath, solutionId)}?${query}`;
 }
 
-export function solutionDemoWorkspaceSlug(solutionId: SolutionId, uiLocale: string): string {
-  return demoWorkspaceSlug(uiLocale, solutionId);
-}
-
 function dashboardPosters(solutionId: SolutionId, pageLocale: string) {
   const pair = solutionCapturePair(solutionCaptureManifest as SolutionCaptureManifest, solutionId, pageLocale);
-  const phonePoster = solutionStagePhonePoster(
+  const phonePoster = solutionStagePoster(
+    "phone",
     solutionStagePhoneCaptures as SolutionStagePhoneCaptures,
     solutionId,
     SOLUTION_STAGE_MAIN_CAPTURE_TAB,

@@ -32,10 +32,11 @@ import {
   scheduleFromCron,
 } from "@/ee/routines/routine-schedule-preset";
 import { actionData } from "@/core/utils/action-data";
+import { MINUTE_MS } from "@/core/utils/date";
 
 export const ROUTINE_RUN_POLL_INTERVAL_MS = 2_000;
 export const ROUTINE_RUN_POLL_GRACE_MS = 30_000;
-export const ROUTINE_RUN_POLL_MAX_MS = 10 * 60 * 1_000;
+export const ROUTINE_RUN_POLL_MAX_MS = 10 * MINUTE_MS;
 
 type RoutineRunsRequestState = "idle" | "loading" | "ready" | "error";
 

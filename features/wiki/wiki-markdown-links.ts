@@ -1,4 +1,4 @@
-import { parseMarkdownToJSON, serializeJSONToMarkdown } from "@/components/editor/editor.utils";
+import { parseMarkdownToJSON, serializeJSONToMarkdown } from "@/core/rich-text/markdown";
 
 import { isWikiTargetInWorkspace, parseWikiPageHref, wikiPageFetchId, wikiPagePath, wikiPageUrl } from "./wiki-links";
 

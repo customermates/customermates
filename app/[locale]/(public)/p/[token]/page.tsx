@@ -4,9 +4,9 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { PublicDashboardView } from "./public-dashboard-view";
-import { PublicLinkUnavailable } from "./public-link-frame";
 import { PublicListView } from "./public-list-view";
 
+import { UnavailableCard } from "@/components/shared/unavailable-card";
 import { getReadPublicLinkInteractor } from "@/core/di";
 import { visitorKey } from "@/core/network/visitor-key";
 import { TOKEN_PAGE_METADATA } from "@/core/seo/noindex-metadata";
@@ -34,6 +34,15 @@ export default async function PublicLinkPage({ params }: Props) {
       <PublicDashboardView dashboard={result.dashboard} token={token} />
     );
   }
-  if (result.status === "rateLimited") return <PublicLinkUnavailable rateLimited />;
-  notFound();
+  if (result.status !== "rateLimited") notFound();
+
+  const t = await getTranslations();
+  return (
+    <UnavailableCard
+      body={t("PublicLink.rateLimitedBody")}
+      homeLabel={t("PublicLink.toHome")}
+      subtitle={t("PublicLink.rateLimitedSubtitle")}
+      title={t("PublicLink.rateLimitedTitle")}
+    />
+  );
 }

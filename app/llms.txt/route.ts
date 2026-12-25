@@ -2,8 +2,8 @@ import { env } from "@/env";
 import { DOC_NAV_GROUPS } from "@/features/docs/docs-nav";
 import { rawDocsManifest } from "@/features/mcp-tools/raw-docs-manifest";
 import { offeredMcpToolCount } from "@/features/mcp-tools/tool-registry";
-import { pagePublicationOptions } from "@/core/templates/template-deployment";
-import { templateLlmsLines } from "@/core/templates/template-llms";
+import { pagePublicationOptions } from "@/features/templates/template-deployment";
+import { templateLlmsLines } from "@/features/templates/template-llms";
 import { CONTENT_LOCALES, DEFAULT_LOCALE } from "@/i18n/locale-registry";
 
 export function GET() {

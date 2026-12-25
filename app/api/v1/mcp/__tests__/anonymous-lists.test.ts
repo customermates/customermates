@@ -48,7 +48,7 @@ vi.mock("@/core/di", () => {
 });
 
 import { POST as serveDirectory } from "@/app/api/mcp/directory/route";
-import { listOfferedTemplates } from "@/core/templates/template-registry";
+import { listOfferedTemplates } from "@/features/templates/template-registry";
 
 import { POST as serveMain } from "../route";
 import { POST as serveWorkspace } from "../w/[workspaceId]/route";

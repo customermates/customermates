@@ -19,7 +19,10 @@ export function AutomationReplayBanner({ when, onBack }: { when: string; onBack:
       {t("Automations.canvas.replay.showing", { time: when })}
 
       <button
-        className={cn("rounded-md border bg-card px-2 py-0.5 text-xs font-medium hover:bg-accent", FOCUS_EDGE_CLASS)}
+        className={cn(
+          "rounded-md border bg-card px-2 py-0.5 text-xs font-medium hover:bg-card-hover",
+          FOCUS_EDGE_CLASS,
+        )}
         data-automation-replay-back=""
         type="button"
         onClick={onBack}

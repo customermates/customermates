@@ -1,4 +1,4 @@
-import type { PricingCard } from "@/core/fumadocs/schemas/pricing";
+import type { PricingCard as PricingCardContent } from "@/core/fumadocs/schemas/pricing";
 
 import { Check, Minus } from "lucide-react";
 
@@ -6,13 +6,13 @@ import { MarketingButton } from "@/components/marketing/marketing-button";
 import { cn } from "@/core/utils/cn";
 
 type Props = {
-  card: PricingCard;
+  card: PricingCardContent;
   compact?: boolean;
   displayPrice: string;
   priceSubtext?: string;
 };
 
-export function PricingCardComponent({ card, compact = false, displayPrice, priceSubtext }: Props) {
+export function PricingCard({ card, compact = false, displayPrice, priceSubtext }: Props) {
   const featured = card.featured === true;
   const buttonVariant = featured || card.plan === "enterprise" ? "primary" : "secondary";
 

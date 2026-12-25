@@ -7,6 +7,7 @@ import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
+import { memberName } from "@/core/utils/member-name";
 
 import type { BookingAvailability } from "./booking-availability";
 import type { BookingLinkRepo } from "./booking-link.repo";
@@ -36,7 +37,7 @@ export class GetWorkspaceBookingLinksInteractor extends AuthenticatedInteractor<
     if (denied) return denied;
 
     const now = this.now();
-    const own = `${this.user.firstName} ${this.user.lastName}`.trim();
+    const own = memberName(this.user);
     const rows = this.user.role?.isSystemRole
       ? await this.repo.listWorkspace()
       : (await this.repo.list()).map((row) => ({ ...row, ownerName: own }));

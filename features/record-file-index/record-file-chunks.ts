@@ -1,11 +1,10 @@
-import { createHash } from "node:crypto";
-
 import {
   codePointBoundary,
   RETRIEVAL_SECTION_MAX_LENGTH,
   retrievalEmbeddingText,
   retrievalSectionLabel,
 } from "@/core/retrieval/retrieval-sections";
+import { sha256Hex } from "@/core/utils/hmac";
 import { boundedWikiSectionLabel, wikiMarkdownSections } from "@/features/wiki/wiki-markdown-sections";
 
 export const RECORD_FILE_MAX_CHUNKS = 1_000;
@@ -22,10 +21,6 @@ export type RecordFileChunkDraft = {
 };
 
 type TextChunk = { offset: number; section: string | null; text: string; contentHash: string };
-
-function sha256(value: string): string {
-  return createHash("sha256").update(value).digest("hex");
-}
 
 export function retrievalWindows(text: string): Array<{ offset: number; text: string }> {
   if (text.length <= RETRIEVAL_SECTION_MAX_LENGTH) return [{ offset: 0, text }];
@@ -80,10 +75,10 @@ export function markdownTextChunks(title: string, markdown: string): TextChunk[]
     for (const { text: part } of retrievalWindows(content)) {
       if (chunks.length >= RECORD_FILE_MAX_CHUNKS) break;
       const text = retrievalEmbeddingText(label, part);
-      chunks.push({ offset: section.offset, section: path.join(" > ") || null, text, contentHash: sha256(text) });
+      chunks.push({ offset: section.offset, section: path.join(" > ") || null, text, contentHash: sha256Hex(text) });
     }
   }
-  return chunks.length > 0 ? chunks : [{ offset: 0, section: null, text: title, contentHash: sha256(title) }];
+  return chunks.length > 0 ? chunks : [{ offset: 0, section: null, text: title, contentHash: sha256Hex(title) }];
 }
 
 function windowBody(chunkText: string): string {

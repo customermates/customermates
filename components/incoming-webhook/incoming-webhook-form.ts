@@ -4,6 +4,7 @@ import type {
 } from "@/features/incoming-webhook/incoming-webhook.schema";
 
 import { IncomingWebhookMappingSchema } from "@/features/incoming-webhook/incoming-webhook.schema";
+import { isJsonObject } from "@/core/utils/json-object";
 
 export type MappingRow = { path: string; fieldId: string };
 
@@ -64,9 +65,7 @@ export function parseSample(text: string): { ok: true; value: Record<string, unk
   if (text.trim().length === 0) return { ok: true, value: null };
   try {
     const value: unknown = JSON.parse(text);
-    return value !== null && typeof value === "object" && !Array.isArray(value)
-      ? { ok: true, value: value as Record<string, unknown> }
-      : { ok: false };
+    return isJsonObject(value) ? { ok: true, value } : { ok: false };
   } catch {
     return { ok: false };
   }

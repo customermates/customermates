@@ -147,6 +147,7 @@ test("every public-page test and the entire convention suite are included withou
     "tests/conventions/env-config.test.ts",
     "core/seo/__tests__/sitemap.test.ts",
     "core/fumadocs/__tests__/metadata.test.ts",
+    "components/docs/__tests__/markdown-base-components.test.ts",
     "components/marketing/__tests__/hero.test.tsx",
     "app/[locale]/(static)/__tests__/static-layout.test.ts",
     "app/__tests__/sitemap.test.ts",

@@ -14,9 +14,9 @@ import { ArrowUpRight } from "lucide-react";
 import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
 import { DataViewContent } from "@/components/data-view/data-view-content";
 import { FilterPopover } from "@/components/data-view/header/filter-popover";
-import { DataViewDisplayOptions } from "@/components/data-view/header/display-options";
+import { DataViewDisplayOptions } from "@/components/data-view/header/data-view-display-options";
 import { AppCardHeader } from "@/components/card/app-card-header";
-import { DataViewPagination } from "@/components/data-view/header/pagination";
+import { DataViewPagination } from "@/components/data-view/header/data-view-pagination";
 import { PageState } from "@/components/page-state/page-state";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -28,7 +28,6 @@ import { actionData } from "@/core/utils/action-data";
 import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { recordDisplayName } from "@/features/records/record-display-name";
 import { recordListHref } from "@/features/records/record-list-href";
-import { getRecordPresentationAction } from "@/app/[locale]/(protected)/w/[workspace]/records/actions";
 import { RecordExplorationStore } from "@/app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-exploration.store";
 import {
   useRecordCardRenderer,
@@ -142,7 +141,7 @@ export const ScopedRecordsSheet = observer(function ScopedRecordsSheet({
     setError(!filter);
     if (!filter) return;
     actionData(
-      getRecordPresentationAction(typeId, {
+      root.recordActions.getRecordPresentationAction(typeId, {
         filters: [filter],
         searchTerm: "",
         viewMode: ViewMode.table,

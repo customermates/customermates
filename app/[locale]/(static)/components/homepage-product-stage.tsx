@@ -36,8 +36,8 @@ import {
   demoWorkspacePath,
 } from "@/components/marketing/product-demo-src";
 import { ProductWindow } from "@/components/marketing/product-window";
+import { useHomepageMotion } from "@/components/marketing/homepage-motion";
 import { SolutionStageImage } from "@/components/marketing/solution-stage-image";
-import { useHomepageMotion } from "./homepage-motion";
 import { type ProductStageTab, isSolutionStageTab } from "./solution-stage-tab";
 import { type HomepageStageArea, PRODUCT_DEMO_ANCHOR, STAGE_AREAS, stageAreaFromHash } from "./homepage-stage-areas";
 
@@ -381,7 +381,7 @@ export function HomepageProductStage({
           data-homepage-stage-frame
           className={cn(
             "relative mx-auto origin-[50%_0%] transition-transform duration-200 ease-out will-change-transform motion-reduce:transition-none sm:max-w-none lg:[transform:rotateX(var(--stage-tilt,0deg))_scale(var(--stage-scale,1))]",
-            phoneCaptures && "max-w-[19rem]",
+            phoneCaptures && "max-w-76",
           )}
           data-homepage-stage-live={liveReady ? "ready" : live ? "loading" : "idle"}
         >

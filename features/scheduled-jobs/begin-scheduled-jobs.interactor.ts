@@ -4,6 +4,7 @@ import type { ExpiredTrashRepo } from "@/features/trash/expired-trash.repo";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { logRuntimeEvent } from "@/core/utils/audit-log";
+import { DAY_MS } from "@/core/utils/date";
 import { TRASH_RETENTION_DAYS } from "@/features/trash/trash-retention";
 
 export type ScheduledJobsStart = { keepRemovedFiles: boolean; datesFrom: Date | null };
@@ -21,9 +22,7 @@ export class BeginScheduledJobsInteractor {
     const startedAt = begun ?? now;
     const purgedAt = await this.background.firstStartedAt("purge-trash");
     const keepUntil =
-      purgedAt && purgedAt < startedAt
-        ? null
-        : new Date(startedAt.getTime() + TRASH_RETENTION_DAYS * 24 * 60 * 60 * 1000);
+      purgedAt && purgedAt < startedAt ? null : new Date(startedAt.getTime() + TRASH_RETENTION_DAYS * DAY_MS);
 
     if (!begun) {
       if (keepUntil) await this.keepTrash(keepUntil);

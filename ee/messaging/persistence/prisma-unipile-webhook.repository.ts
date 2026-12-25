@@ -6,6 +6,7 @@ import type { UnusableProviderItemRepo } from "../ingest/unusable-provider-item.
 
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
+import { DAY_MS } from "@/core/utils/date";
 import { WEBHOOK_INBOUND_SOURCE } from "../webhooks/webhook-event.repo";
 
 export class PrismaUnipileWebhookRepo extends TenantRepository implements WebhookEventRepo, UnusableProviderItemRepo {
@@ -20,17 +21,6 @@ export class PrismaUnipileWebhookRepo extends TenantRepository implements Webhoo
     });
 
     return row;
-  }
-
-  @BypassTenantGuard
-  async listConnectedAccountIdsUnscoped(unipileAccountId: string) {
-    const rows = await this.prisma.connectedAccount.findMany({
-      where: { unipileAccountId },
-      select: { id: true },
-      orderBy: { createdAt: "asc" },
-    });
-
-    return rows.map((row) => row.id);
   }
 
   @BypassTenantGuard
@@ -88,7 +78,7 @@ export class PrismaUnipileWebhookRepo extends TenantRepository implements Webhoo
         attemptCount: { lt: args.maxAttempts },
         receivedAt: {
           lte: args.olderThan,
-          gte: new Date(Date.now() - args.maxAgeDays * 86_400_000),
+          gte: new Date(Date.now() - args.maxAgeDays * DAY_MS),
         },
       },
       orderBy: { receivedAt: "asc" },

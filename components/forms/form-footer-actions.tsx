@@ -18,7 +18,7 @@ import { runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { cn } from "@/core/utils/cn";
 
-import { useBottomBarClearance } from "./bottom-bar-clearance";
+import { useBottomBarClearance } from "./use-bottom-bar-clearance";
 import { focusFirstInvalidField } from "./focus-first-invalid-field";
 import { useAppForm } from "./form-context";
 import { shortcutScope, useFormFooterKeyboard } from "./use-form-footer-keyboard";

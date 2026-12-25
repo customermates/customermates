@@ -42,7 +42,7 @@ import { RecordOperationProgress } from "@/components/records/record-operation-p
 import { useRecordExport } from "@/features/data-transfer/export/use-record-export";
 import { RecordImportDialog } from "./record-import-dialog";
 import { RecordCalendarView } from "./record-calendar-view";
-import { useClientReady } from "@/hooks/use-client-ready";
+import { useClientReady } from "@/core/utils/use-client-ready";
 import { RecordMassActions } from "./record-mass-actions";
 import { automationOffers } from "./record-offers";
 import { canStartAutomation } from "@/app/[locale]/(protected)/w/[workspace]/automations/components/automation-prefill";

@@ -34,7 +34,7 @@ type Props = {
   recordHref?: (record: RecordRef) => string;
 };
 
-const SECTION_HEADING_CLASS = "pb-1 text-[11px] font-semibold uppercase tracking-wide";
+const SECTION_HEADING_CLASS = "pb-1 text-micro font-semibold uppercase tracking-wide";
 
 export const CalendarWidgetUpcoming = observer(function CalendarWidgetUpcoming({
   data,
@@ -197,7 +197,7 @@ export const CalendarWidgetUpcoming = observer(function CalendarWidgetUpcoming({
                     <Fragment key={`${item.record.recordId}:${item.date}`}>
                       {startsMonth && (
                         <li
-                          className="pb-1 pt-3 text-[11px] font-medium uppercase tracking-wide text-muted-foreground"
+                          className="pb-1 pt-3 text-micro font-medium uppercase tracking-wide text-muted-foreground"
                           data-calendar-month={month}
                         >
                           {valueFormat.date(calendarDateInstant(item.date), {

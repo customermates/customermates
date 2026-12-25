@@ -1,11 +1,11 @@
+import type { RootStore } from "@/core/stores/root.store";
+
 import { isObservable, observable } from "mobx";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const getRecordChoicesAction = vi.fn();
+const rootStore = { recordActions: { getRecordChoicesAction } } as unknown as RootStore;
 
-vi.mock("@/app/[locale]/(protected)/w/[workspace]/records/actions", () => ({
-  getRecordChoicesAction: (input: unknown) => getRecordChoicesAction(input),
-}));
 vi.mock("@/core/errors/report-application-error", () => ({ reportApplicationError: vi.fn() }));
 
 const workspace = vi.hoisted(() => ({ notify: vi.fn() }));
@@ -37,7 +37,7 @@ describe("RecordChoicesStore", () => {
       pageSize: 100,
       linkedTo: { ref, relationId: "relation-1", direction: "outgoing" as const },
     };
-    const store = new RecordChoicesStore();
+    const store = new RecordChoicesStore(rootStore);
 
     await store.load(recordChoicesKey(input, 0), input);
 
@@ -54,7 +54,7 @@ describe("RecordChoicesStore", () => {
     });
     const input = { typeId: "type-2", page: 1, pageSize: 100 };
     const key = recordChoicesKey(input, 0);
-    const store = new RecordChoicesStore();
+    const store = new RecordChoicesStore(rootStore);
 
     await store.load(key, input);
 
@@ -66,7 +66,7 @@ describe("RecordChoicesStore", () => {
     getRecordChoicesAction.mockResolvedValue({ ok: false, error: { errors: ["Unavailable"] } });
     const input = { typeId: "type-2", page: 1, pageSize: 100 };
     const key = recordChoicesKey(input, 0);
-    const store = new RecordChoicesStore();
+    const store = new RecordChoicesStore(rootStore);
 
     await store.load(key, input);
 

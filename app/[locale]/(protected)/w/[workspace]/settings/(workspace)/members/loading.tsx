@@ -2,7 +2,6 @@ import { getTranslations } from "next-intl/server";
 
 import { PageState } from "@/components/page-state/page-state";
 import { PageContainer } from "@/components/shared/page-container";
-import { DATA_VIEW_PAGE_HEIGHT_CLASS_NAME } from "@/components/data-view/data-view-geometry";
 import { MembersPageSkeleton } from "../components/user/members-page-skeleton";
 
 export default async function Loading() {
@@ -11,7 +10,7 @@ export default async function Loading() {
     <PageContainer padded={false}>
       <PageState
         background={<MembersPageSkeleton />}
-        className={DATA_VIEW_PAGE_HEIGHT_CLASS_NAME}
+        className="h-(--app-body-block)"
         label={t("loading")}
         state="loading"
       />

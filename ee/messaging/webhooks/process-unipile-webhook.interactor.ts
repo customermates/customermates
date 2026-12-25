@@ -5,6 +5,7 @@ import { z } from "zod";
 import * as ErrorReporter from "@/core/observability/server";
 
 import { WEBHOOK_REPROCESS_MAX_ATTEMPTS, type WebhookEventRepo } from "./webhook-event.repo";
+import type { ListAccountIdsByUnipileIdUnscopedRepo } from "./list-account-ids-by-unipile-id-unscoped.repo";
 import type { UnipileWebhookEnvelope } from "../unipile.schema";
 
 import { UnipileWebhookEnvelopeSchema } from "../unipile.schema";
@@ -39,6 +40,7 @@ function isRetryableUnipileWebhookError(err: unknown): boolean {
 export class ProcessUnipileWebhookInteractor {
   constructor(
     private events: WebhookEventRepo,
+    private accounts: ListAccountIdsByUnipileIdUnscopedRepo,
     private handlers: UnipileWebhookHandlerMap,
   ) {}
 
@@ -120,7 +122,7 @@ export class ProcessUnipileWebhookInteractor {
 
   private async targets(envelope: UnipileWebhookEnvelope): Promise<Array<{ connectedAccountId?: string }>> {
     if (!envelope.account_id || ACCOUNT_CREATING_EVENTS.has(envelope.type)) return [{}];
-    const ids = await this.events.listConnectedAccountIdsUnscoped(envelope.account_id);
+    const ids = await this.accounts.listAccountIdsByUnipileIdUnscoped(envelope.account_id);
 
     return ids.length === 0 ? [{}] : ids.map((connectedAccountId) => ({ connectedAccountId }));
   }

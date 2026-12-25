@@ -11,7 +11,6 @@ import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
-import { getDataViewShareOptionsAction, managePublicLinkAction, shareDataViewAction } from "@/app/actions";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardHeader } from "@/components/card/app-card-header";
@@ -51,7 +50,7 @@ function sameRoles(left: readonly string[], right: readonly string[]) {
 
 export const ShareViewDialog = observer(function ShareViewDialog({ kind, link, view, onOpenChange, onShared }: Props) {
   const t = useTranslations();
-  const { appMode } = useRootStore();
+  const { appMode, dataViewActions } = useRootStore();
   const publishable = appMode !== "demo";
   const [visibility, setVisibility] = useState<Scope>("private");
   const [publicStatus, setPublicStatus] = useState<PublicLinkStatus | null>(null);
@@ -73,7 +72,8 @@ export const ShareViewDialog = observer(function ShareViewDialog({ kind, link, v
   useEffect(() => {
     if (!viewId || !publishable) return;
     let active = true;
-    managePublicLinkAction({ action: "read", viewId })
+    dataViewActions
+      .managePublicLinkAction({ action: "read", viewId })
       .then((result) => {
         if (!active) return;
         if (!result.ok) return toastZodErrorTree(result.error);
@@ -85,12 +85,13 @@ export const ShareViewDialog = observer(function ShareViewDialog({ kind, link, v
     return () => {
       active = false;
     };
-  }, [publishable, viewId]);
+  }, [dataViewActions, publishable, viewId]);
 
   useEffect(() => {
     if (!view || roles !== null) return;
     let active = true;
-    getDataViewShareOptionsAction()
+    dataViewActions
+      .getDataViewShareOptionsAction()
       .then((result) => {
         if (!active) return;
         if (result.ok) setRoles(result.data.roles);
@@ -100,7 +101,7 @@ export const ShareViewDialog = observer(function ShareViewDialog({ kind, link, v
     return () => {
       active = false;
     };
-  }, [roles, view]);
+  }, [dataViewActions, roles, view]);
 
   const publicLink = publicStatus?.link ?? null;
   const publicBlocked = publicStatus !== null && !publicStatus.allowed && !publicLink;
@@ -140,7 +141,7 @@ export const ShareViewDialog = observer(function ShareViewDialog({ kind, link, v
 
   const share = async (target: DataViewVisibility) => {
     if (!view) return false;
-    const result = await shareDataViewAction({
+    const result = await dataViewActions.shareDataViewAction({
       id: view.id,
       visibility: target,
       roleIds: target === "roles" ? roleIds : [],
@@ -151,7 +152,7 @@ export const ShareViewDialog = observer(function ShareViewDialog({ kind, link, v
 
   const publish = async () => {
     if (!view) return null;
-    const result = await managePublicLinkAction({ action: "publish", viewId: view.id, expiresAt });
+    const result = await dataViewActions.managePublicLinkAction({ action: "publish", viewId: view.id, expiresAt });
     if (!result.ok) {
       toastZodErrorTree(result.error);
       return null;
@@ -183,7 +184,7 @@ export const ShareViewDialog = observer(function ShareViewDialog({ kind, link, v
         return;
       }
       if (publicLink) {
-        const revoked = await managePublicLinkAction({ action: "revoke", viewId: view.id });
+        const revoked = await dataViewActions.managePublicLinkAction({ action: "revoke", viewId: view.id });
         if (!revoked.ok) {
           toastZodErrorTree(revoked.error);
           return;

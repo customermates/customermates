@@ -1,11 +1,9 @@
-import { useMemo, useSyncExternalStore } from "react";
+import { useMemo } from "react";
 
 import type { IntlStore } from "./intl.store";
+import { useClientReady } from "@/core/utils/use-client-ready";
 import { useRootStore } from "./root-store.provider";
 
-const subscribe = () => () => undefined;
-const clientSnapshot = () => true;
-const serverSnapshot = () => false;
 const emptyFormatter = () => "";
 
 const EMPTY_DATE_FORMAT_MAP: IntlStore["dateFormatMap"] = {
@@ -52,8 +50,8 @@ function beforeHydration(store: IntlStore): HydrationSafeIntlStore {
 
 export function useHydratedIntlStore(): HydrationSafeIntlStore {
   const { intlStore } = useRootStore();
-  const hydrated = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
+  const clientReady = useClientReady();
   const serverView = useMemo(() => beforeHydration(intlStore), [intlStore]);
 
-  return (hydrated ? intlStore : serverView) as HydrationSafeIntlStore;
+  return (clientReady ? intlStore : serverView) as HydrationSafeIntlStore;
 }

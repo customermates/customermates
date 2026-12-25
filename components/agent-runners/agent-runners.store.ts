@@ -11,8 +11,6 @@ import { BaseDataViewStore } from "@/core/base/base-data-view.store";
 import { actionData } from "@/core/utils/action-data";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 
-import { refreshAgentRunnersAction, revokeAgentRunnerAction, updateAgentRunnerAction } from "./actions";
-
 export class AgentRunnersStore extends BaseDataViewStore<ListedAgentRunner> {
   constructor(rootStore: RootStore) {
     super(rootStore, Resource.api);
@@ -36,7 +34,7 @@ export class AgentRunnersStore extends BaseDataViewStore<ListedAgentRunner> {
 
   private update = (data: UpdateAgentRunnerData): Promise<boolean> =>
     this.rootStore.loadingOverlayStore.withLoading(async () => {
-      const result = await updateAgentRunnerAction(data);
+      const result = await this.rootStore.agentRunnerActions.updateAgentRunnerAction(data);
       if (!result.ok) {
         toastZodErrorTree(result.error);
         return false;
@@ -60,7 +58,7 @@ export class AgentRunnersStore extends BaseDataViewStore<ListedAgentRunner> {
 
   revoke = (id: string): Promise<boolean> =>
     this.rootStore.loadingOverlayStore.withLoading(async () => {
-      const result = await revokeAgentRunnerAction({ id });
+      const result = await this.rootStore.agentRunnerActions.revokeAgentRunnerAction({ id });
       if (!result.ok) {
         toastZodErrorTree(result.error);
         return false;
@@ -71,7 +69,7 @@ export class AgentRunnersStore extends BaseDataViewStore<ListedAgentRunner> {
     });
 
   protected async refreshAction(_params?: GetQueryParams) {
-    const { runners } = await actionData(refreshAgentRunnersAction());
+    const { runners } = await actionData(this.rootStore.agentRunnerActions.refreshAgentRunnersAction());
 
     return { items: runners };
   }

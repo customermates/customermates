@@ -1,4 +1,4 @@
-import { timingSafeEqual } from "node:crypto";
+import { constantTimeEqual } from "@/core/security/constant-time-equal";
 
 import { hmacSha256Hex, purposeSigningSecret } from "./hmac";
 
@@ -43,9 +43,7 @@ export function signedTokenValid(
   salt?: string | number,
 ): boolean {
   if (unverifiedIdOfSignedToken(token) !== id) return false;
-  const expected = Buffer.from(signature(purpose, id, authSecret, salt), "utf8");
-  const given = Buffer.from(token.slice(ID_LENGTH), "utf8");
-  return given.length === expected.length && timingSafeEqual(new Uint8Array(given), new Uint8Array(expected));
+  return constantTimeEqual(token.slice(ID_LENGTH), signature(purpose, id, authSecret, salt));
 }
 
 export function idOfSignedToken(purpose: string, token: string, authSecret: string | undefined): string | null {

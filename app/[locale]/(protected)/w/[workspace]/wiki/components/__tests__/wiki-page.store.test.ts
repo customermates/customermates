@@ -23,7 +23,7 @@ vi.mock("@/core/utils/toast-zod-error-tree", () => ({
   toastZodErrorTree: actions.toast,
 }));
 
-import { parseMarkdownToJSON } from "@/components/editor/editor.utils";
+import { parseMarkdownToJSON } from "@/core/rich-text/markdown";
 
 import { WikiPageStore } from "../wiki-page.store";
 

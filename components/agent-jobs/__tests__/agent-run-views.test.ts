@@ -18,10 +18,6 @@ vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
 vi.mock("@/i18n/navigation", () => ({
   IntlLink: (props: Record<string, unknown>) => createElement("a", props),
 }));
-vi.mock("@/components/agent-keys/agent-key-actions", () => ({
-  getAgentJobAction: vi.fn(),
-  getAgentJobsAction: vi.fn(),
-}));
 vi.mock("next-intl", () => ({
   useLocale: () => "en",
   useTranslations: () =>

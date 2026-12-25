@@ -10,19 +10,19 @@ import {
   getGetOperatorWorkspaceTagsInteractor,
   getUploadAdConversionsInteractor,
 } from "@/core/di";
-import { serializeResult } from "@/core/utils/action-result";
+import { serializeResult, serializeTypedResult } from "@/core/utils/action-result";
 import { unwrapValidated } from "@/core/validation/validation.utils";
 
 export async function getOperatorUsersAction(params?: GetQueryParams) {
-  return unwrapValidated(getGetOperatorUsersInteractor().invoke(params));
+  return serializeTypedResult(getGetOperatorUsersInteractor().invoke(params));
 }
 
 export async function getOperatorWorkspacesAction(params?: GetQueryParams) {
-  return unwrapValidated(getGetOperatorWorkspacesInteractor().invoke(params));
+  return serializeTypedResult(getGetOperatorWorkspacesInteractor().invoke(params));
 }
 
 export async function getOperatorAuditAction(params?: GetQueryParams) {
-  return unwrapValidated(getGetOperatorAuditLogsInteractor().invoke(params));
+  return serializeTypedResult(getGetOperatorAuditLogsInteractor().invoke(params));
 }
 
 export async function getAdConversionExportAction() {

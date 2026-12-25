@@ -10,6 +10,7 @@ import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator"
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
+import { memberName } from "@/core/utils/member-name";
 
 import { toAgentRunnerDto } from "./agent-runner-dto";
 import { AgentRunnerDtoSchema } from "./agent-runner.schema";
@@ -21,7 +22,7 @@ export const ListedAgentRunnersSchema = z.object({ runners: z.array(ListedAgentR
 export type ListedAgentRunners = Data<typeof ListedAgentRunnersSchema>;
 
 function nameOf(user: UserSummary | undefined): string | null {
-  return user ? `${user.firstName} ${user.lastName}`.trim() || null : null;
+  return user ? memberName(user) || null : null;
 }
 
 @AllowInDemoMode

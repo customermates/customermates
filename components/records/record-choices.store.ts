@@ -1,8 +1,8 @@
 import { action, makeObservable, observable, runInAction } from "mobx";
 
+import type { RootStore } from "@/core/stores/root.store";
 import type { RecordChoicesInput, RecordChoicesResult } from "@/features/records/get-record-choices.interactor";
 
-import { getRecordChoicesAction } from "@/app/[locale]/(protected)/w/[workspace]/records/actions";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 
@@ -16,7 +16,7 @@ export class RecordChoicesStore {
   response: RecordChoicesResponse | null = null;
   private requestKey: string | null = null;
 
-  constructor() {
+  constructor(private readonly rootStore: RootStore) {
     makeObservable(this, { response: observable.ref, load: action, cancel: action });
   }
 
@@ -28,7 +28,8 @@ export class RecordChoicesStore {
   load = async (key: string, input: RecordChoicesInput) => {
     this.requestKey = key;
     try {
-      const result = await getRecordChoicesAction(JSON.parse(JSON.stringify(input)) as RecordChoicesInput);
+      const plainInput = JSON.parse(JSON.stringify(input)) as RecordChoicesInput;
+      const result = await this.rootStore.recordActions.getRecordChoicesAction(plainInput);
       if (notifyIfWorkspaceChanged(result)) return;
       runInAction(() => {
         if (this.requestKey === key) this.response = { key, data: result.ok ? result.data : null, failed: !result.ok };

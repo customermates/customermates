@@ -5,7 +5,7 @@ import { ROUTE_SOURCE_MAP } from "@/core/fumadocs/route-source-map";
 import { homepageSource } from "@/core/fumadocs/source";
 import { AD_LANDING_LOCALE, AD_LANDING_PAGES } from "@/core/marketing/ad-landing-pages";
 import { ogImagePath } from "@/core/seo/og-image-url";
-import { getTemplateIndex } from "@/core/templates/template-index";
+import { getTemplateIndex } from "@/features/templates/template-index";
 import { MARKETING_LOCALES } from "@/i18n/locale-registry";
 
 let pageImagePaths: Promise<ReadonlySet<string>> | undefined;

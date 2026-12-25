@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { afterAll, describe, expect, it, vi } from "vitest";
 
+import { unwrapValidated } from "@/core/validation/validation.utils";
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 import { createMockUser } from "@/tests/helpers/mock-user";
 
@@ -117,18 +118,20 @@ describeDatabase("connected AI apps against the database", { timeout: 120_000 },
     await token({ userId: colleague.id, companyId: workspace, clientId: cursor });
     await token({ userId: me.id, companyId: null, clientId: chatgpt });
 
-    const result = await inWorkspace(workspace, me, () =>
-      new GetConnectedAppsInteractor(new PrismaConnectedAppRepo(), signedIn(me)).invoke(),
+    const apps = await unwrapValidated(
+      inWorkspace(workspace, me, () =>
+        new GetConnectedAppsInteractor(new PrismaConnectedAppRepo(), signedIn(me)).invoke(),
+      ),
     );
 
-    expect(result.data.map((app) => app.name).sort()).toEqual(["ChatGPT", "Claude", "Cursor"]);
-    expect(result.data.find((app) => app.id === claude)).toMatchObject({
+    expect(apps.map((app) => app.name).sort()).toEqual(["ChatGPT", "Claude", "Cursor"]);
+    expect(apps.find((app) => app.id === claude)).toMatchObject({
       accountWide: false,
       connectedAt: firstConnected,
       lastActiveAt: lastRefreshed,
     });
-    expect(result.data.find((app) => app.id === cursor)?.accountWide).toBe(true);
-    expect(result.data.find((app) => app.id === chatgpt)?.accountWide).toBe(false);
+    expect(apps.find((app) => app.id === cursor)?.accountWide).toBe(true);
+    expect(apps.find((app) => app.id === chatgpt)?.accountWide).toBe(false);
   });
 
   it("disconnects one app of one member across the account and forgets its consent", async () => {

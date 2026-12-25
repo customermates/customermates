@@ -27,6 +27,7 @@ vi.mock("next-intl/server", () => ({
 }));
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { unwrapValidated } from "@/core/validation/validation.utils";
 
 import { DEMO_EXAMPLE_VISITOR } from "../demo-connected-apps";
 import { DisconnectConnectedAppInteractor } from "../disconnect-connected-app.interactor";
@@ -112,9 +113,9 @@ describe("GetConnectedAppsInteractor", () => {
       token({ clientId: "chatgpt" }),
     ]);
 
-    const result = await interactor.invoke();
+    const apps = await unwrapValidated(interactor.invoke());
 
-    expect(result.data.map((app) => app.id)).toEqual(["chatgpt"]);
+    expect(apps.map((app) => app.id)).toEqual(["chatgpt"]);
   });
 
   it("never shows another member's connections and shows the member's account-wide connections in every workspace", async () => {
@@ -125,10 +126,10 @@ describe("GetConnectedAppsInteractor", () => {
       token(),
     ]);
 
-    const result = await interactor.invoke();
+    const apps = await unwrapValidated(interactor.invoke());
 
-    expect(result.data.map((app) => app.id).sort()).toEqual(["chatgpt", "claude", "grok"]);
-    expect(Object.fromEntries(result.data.map((app) => [app.id, app.accountWide]))).toEqual({
+    expect(apps.map((app) => app.id).sort()).toEqual(["chatgpt", "claude", "grok"]);
+    expect(Object.fromEntries(apps.map((app) => [app.id, app.accountWide]))).toEqual({
       chatgpt: false,
       claude: false,
       grok: true,
@@ -167,23 +168,25 @@ describe("GetConnectedAppsInteractor", () => {
         getInteractiveSession: vi.fn().mockResolvedValue({ session: { id: sessionId }, user: OWN }),
       });
 
-      const first = await list(tokens, visitor("visitor-a")).interactor.invoke();
-      const second = await list(tokens, visitor("visitor-b")).interactor.invoke();
+      const first = await unwrapValidated(list(tokens, visitor("visitor-a")).interactor.invoke());
+      const second = await unwrapValidated(list(tokens, visitor("visitor-b")).interactor.invoke());
 
-      expect(first.data.map((app) => app.id).sort()).toEqual(["claude", "cursor"]);
-      expect(second.data.map((app) => app.id).sort()).toEqual(["chatgpt", "cursor"]);
+      expect(first.map((app) => app.id).sort()).toEqual(["claude", "cursor"]);
+      expect(second.map((app) => app.id).sort()).toEqual(["chatgpt", "cursor"]);
     } finally {
       Object.assign(env, { APP_MODE: mode });
     }
   });
 
   it("keeps listing every app of the login outside the demo", async () => {
-    const result = await list([
+    const { interactor } = list([
       token({ clientId: "claude", visitorSessionId: "visitor-a" }),
       token({ clientId: "chatgpt", visitorSessionId: null }),
-    ]).interactor.invoke();
+    ]);
 
-    expect(result.data.map((app) => app.id).sort()).toEqual(["chatgpt", "claude"]);
+    const apps = await unwrapValidated(interactor.invoke());
+
+    expect(apps.map((app) => app.id).sort()).toEqual(["chatgpt", "claude"]);
   });
 });
 

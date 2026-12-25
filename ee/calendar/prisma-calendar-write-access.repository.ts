@@ -3,6 +3,7 @@ import type { Prisma } from "@/generated/prisma";
 import { ConnectedAccountStatus, Status } from "@/generated/prisma";
 
 import { TenantRepository } from "@/core/base/tenant-repository";
+import { memberName } from "@/core/utils/member-name";
 
 import type {
   CalendarWriteAccessRepo,
@@ -43,10 +44,6 @@ function toRow({ connectedAccount, ...calendar }: CalendarRow): WritableCalendar
     accountStatus: connectedAccount.status,
     accountLabel: connectedAccount.emailAddress ?? connectedAccount.displayName,
   };
-}
-
-function memberName(user: { firstName: string; lastName: string }): string {
-  return `${user.firstName} ${user.lastName}`.trim();
 }
 
 export class PrismaCalendarWriteAccessRepo extends TenantRepository implements CalendarWriteAccessRepo {

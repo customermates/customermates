@@ -1,6 +1,8 @@
 import { z } from "zod";
 import type { EventLog } from "@/generated/prisma";
 
+import { jsonObjectOrEmpty } from "@/core/utils/json-object";
+
 export const EventEnvelopeSchema = z
   .object({
     event: z.string(),
@@ -25,14 +27,12 @@ export function subjectKindOf(kind: string): string {
 }
 
 export function eventEnvelope(event: EventLog): EventEnvelope {
-  const payload =
-    event.payload && typeof event.payload === "object" && !Array.isArray(event.payload) ? event.payload : {};
   return {
     event: event.kind,
     id: event.id,
     timestamp: event.createdAt.toISOString(),
     companyId: event.companyId,
     actorId: envelopeActorId(event.actorId),
-    data: { entityId: event.subjectId, ...payload },
+    data: { entityId: event.subjectId, ...jsonObjectOrEmpty(event.payload) },
   };
 }

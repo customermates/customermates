@@ -79,7 +79,7 @@ describe("connect upsell modal", () => {
     const html = render();
 
     const billingLink = html.match(/<a [^>]*href="\/settings\/billing\?plan=business"[^>]*>/)?.[0];
-    expect(billingLink).toContain('data-variant="ink"');
+    expect(billingLink).toContain('data-variant="default"');
     expect(html).toContain("Upsell.upgradeTo(Subscription.planNames.business)");
     expect(html).toMatch(/<button [^>]*data-variant="ghost"[^>]*>Common\.actions\.cancel<\/button>/);
   });

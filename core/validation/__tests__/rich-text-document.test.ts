@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parseMarkdownToJSON } from "@/components/editor/editor.utils";
+import { parseMarkdownToJSON } from "@/core/rich-text/markdown";
 
 import { MAX_RICH_TEXT_JSON_SIZE, validateRichTextDocument } from "../rich-text-document";
 
