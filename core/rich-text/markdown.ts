@@ -5,6 +5,7 @@ import { MarkdownParser, MarkdownSerializer } from "prosemirror-markdown";
 import { Node } from "@tiptap/pm/model";
 
 import { editorSchema } from "./document-schema";
+import { beginsMarkdownLine, carriesWords, escapeLineStart, withMarkdownInlines } from "./markdown-inlines";
 
 type MdToken = {
   type: string;
@@ -204,9 +205,7 @@ export function parseMarkdownToJSON(markdown: string): object {
 }
 
 function beginsNewLine(parent: Node, breakIndex: number): boolean {
-  return parent.content.content
-    .slice(breakIndex + 1)
-    .some((node) => (node.isText ? node.text?.trim() : node.type.name !== "hardBreak"));
+  return parent.content.content.slice(breakIndex + 1).some(carriesWords);
 }
 
 const LIST_MARKERS: Record<string, readonly [string, string]> = {
@@ -215,9 +214,7 @@ const LIST_MARKERS: Record<string, readonly [string, string]> = {
   orderedList: [".", ")"],
 };
 
-const leavesNoTrace = (node: Node) =>
-  node.type.name === "paragraph" &&
-  node.content.content.every((child) => (child.isText ? !child.text?.trim() : child.type.name === "hardBreak"));
+const leavesNoTrace = (node: Node) => node.type.name === "paragraph" && !node.content.content.some(carriesWords);
 
 function listMarker(list: Node, parent: Node, index: number): string {
   const markers = LIST_MARKERS[list.type.name];
@@ -246,7 +243,7 @@ const markdownSerializer = new MarkdownSerializer(
     },
     heading: (state, node) => {
       state.write(`${"#".repeat(node.attrs.level as number)} `);
-      state.renderInline(node);
+      state.renderInline(withMarkdownInlines(node));
       state.closeBlock(node);
     },
     horizontalRule: (state, node) => {
@@ -275,14 +272,15 @@ const markdownSerializer = new MarkdownSerializer(
       state.renderContent(node);
     },
     paragraph: (state, node) => {
-      state.renderInline(node);
+      state.renderInline(withMarkdownInlines(node));
       state.closeBlock(node);
     },
-    hardBreak: (state, _node, parent, index) => {
-      if (beginsNewLine(parent, index)) state.write(parent.type.name === "heading" ? " " : "\\\n");
+    hardBreak: (state, _node, parent) => {
+      state.write(parent.type.name === "heading" ? " " : "\\\n");
     },
-    text: (state, node) => {
-      state.text(node.text ?? "");
+    text: (state, node, parent, index) => {
+      const text = state.esc(node.text ?? "");
+      state.text(beginsMarkdownLine(parent, index, node) ? escapeLineStart(text) : text, false);
     },
     image: (state, node) => {
       const escapeWithBackslash = (value: string, specials: RegExp) =>
@@ -343,7 +341,6 @@ const markdownSerializer = new MarkdownSerializer(
     bold: { open: "**", close: "**", mixable: true, expelEnclosingWhitespace: true },
     italic: { open: "*", close: "*", mixable: true, expelEnclosingWhitespace: true },
     strike: { open: "~~", close: "~~", mixable: true, expelEnclosingWhitespace: true },
-    underline: { open: "", close: "", mixable: true },
     code: { open: "`", close: "`", escape: false },
     link: {
       open: "[",

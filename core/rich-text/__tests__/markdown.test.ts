@@ -516,6 +516,64 @@ describe("line break markdown", () => {
     expect(stored(document)).toEqual(document);
   });
 
+  const looksLikeMarkdown = [
+    "- two",
+    "-",
+    "+ two",
+    "+",
+    "* two",
+    "1. two",
+    "1) two",
+    "1986.",
+    "# two",
+    "#",
+    "> two",
+    "===",
+    "---",
+    "--",
+    "- - -",
+    "```",
+    "| two |",
+    ":--|--:",
+  ];
+
+  it.each(looksLikeMarkdown)("keeps %j a line of its paragraph after a break", (line) => {
+    const bold = { type: "bold" };
+    const document = written(
+      paragraph(text("One | two"), lineBreak(), text(line)),
+      paragraph(text("One"), lineBreak(), text(line), lineBreak(), text("three")),
+      paragraph(text("One", bold), lineBreak(bold), text(line, bold)),
+      numbers(1, "One"),
+      { type: "blockquote", content: [paragraph(text("One"), lineBreak(), text(line))] },
+    );
+
+    expect(stored(document)).toEqual(document);
+    expect(stored(stored(document))).toEqual(document);
+  });
+
+  it.each(looksLikeMarkdown)("keeps %j a paragraph when nothing else stands in it", (line) => {
+    const document = written(paragraph(text(line)), bullets(line), checks([line, true]));
+
+    expect(stored(document)).toEqual(document);
+  });
+
+  it.each(["- two", "1. two", "# two"])("keeps an underlined %j a line, though Markdown has no underline", (line) => {
+    const underline = { type: "underline" };
+
+    expect(
+      stored(written(paragraph(text(line, underline)), paragraph(text("One"), lineBreak(), text(line, underline)))),
+    ).toEqual(written(paragraph(text(line)), paragraph(text("One"), lineBreak(), text(line))));
+  });
+
+  it.each(["    ", "\t", " "])(
+    "leaves out blanks at the start of a line instead of making it a code block: %j",
+    (blanks) => {
+      expect(
+        stored(written(paragraph(text(`${blanks}One`)), paragraph(text("Two"), lineBreak(), text(`${blanks}- three`)))),
+      ).toEqual(written(paragraph(text("One")), paragraph(text("Two"), lineBreak(), text("- three"))));
+    },
+  );
+
   it("ends bold text before a break that ends it", () => {
     const bold = { type: "bold" };
 
