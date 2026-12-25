@@ -77,7 +77,7 @@ Einen Webhook legen Sie unter **Einstellungen → Webhooks → Neuer Webhook** a
 
 Worauf es beim Aufbau ankommt:
 
-- **Signaturen.** Mit einem **Secret** trägt jede Zustellung eine HMAC-SHA256-Signatur über den Request-Body. Der Empfänger kann gefälschte Aufrufe so abweisen.
+- **Signaturen.** Mit einem **Signaturgeheimnis** trägt jede Zustellung eine HMAC-SHA256-Signatur über den Request-Body. Der Empfänger kann gefälschte Aufrufe so abweisen.
 - **Wiederholungen.** Timeouts, Netzwerkfehler, 5xx-Antworten sowie 408, 425 und 429 werden automatisch wiederholt, mit bis zu 10 Versuchen insgesamt. Andere 4xx-Antworten nicht.
 - **Zustellprotokoll.** **Einstellungen → Webhook-Protokoll** zeigt jede Zustellung mit Statuscode und Payload. Von dort lässt sie sich erneut senden.
 - **Eigene Header und Body-Vorlagen.** Header authentifizieren Sie beim Empfänger. Eine **Body-Vorlage** ersetzt den Standard-JSON-Umschlag durch das Format, das der Empfänger erwartet, mit Platzhaltern wie `{{event}}` und `{{data.record.ref.recordId}}`.
