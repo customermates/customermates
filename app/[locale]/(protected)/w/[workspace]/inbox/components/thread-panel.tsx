@@ -12,6 +12,7 @@ import { useRootStore } from "@/core/stores/root-store.provider";
 import { deriveReplyRecipients } from "@/ee/messaging/reply-recipients";
 import { PageState } from "@/components/page-state/page-state";
 
+import { ConversationAnnouncer } from "./conversation-announcer";
 import { InboxPageSkeleton } from "./inbox-page-skeleton";
 import { MessageItem } from "./message-item";
 import { MessageDateSeparator, isSameDay } from "./message-date-separator";
@@ -139,6 +140,8 @@ const ThreadPanelContent = observer(({ threadDetail, locked = false }: Props) =>
       body = (
         <div className="animate-page-result-in flex h-full flex-col motion-reduce:animate-none">
           <ThreadAutoMarkRead state={thread.state} threadId={thread.id} />
+
+          <ConversationAnnouncer threadId={thread.id} />
 
           <ThreadTopBar thread={thread} />
 

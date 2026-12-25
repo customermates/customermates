@@ -291,15 +291,15 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
           )}
         </MessageSurface>
 
-        {!isDraft && (!providerIsEmail || hasReactions) && (
+        {!isDraft && (isSending || !providerIsEmail || hasReactions) && (
           <div className="flex items-center gap-1.5 px-1">
             {!providerIsEmail && !isOutbound && (
               <span className="text-foreground/80 max-w-48 truncate text-xs font-medium">{resolvedName}</span>
             )}
 
-            {!providerIsEmail && (
+            {(isSending || !providerIsEmail) && (
               <span className="text-muted-foreground text-micro whitespace-nowrap">
-                {intlStore.formatTime(message.sentAt)}
+                {isSending ? t("Inbox.compose.sendStarted") : intlStore.formatTime(message.sentAt)}
               </span>
             )}
 
