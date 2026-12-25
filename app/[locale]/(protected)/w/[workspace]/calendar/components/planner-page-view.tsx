@@ -52,6 +52,7 @@ import { useOverlayFocusReturn } from "@/components/ui/use-overlay-focus-return"
 import { PageState } from "@/components/page-state/page-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
+import { RecordOperationProgress } from "@/components/records/record-operation-progress";
 import { useRecordValueFormat } from "@/components/records/record-value";
 import { recordDisplayName } from "@/features/records/record-display-name";
 import { useRootStore } from "@/core/stores/root-store.provider";
@@ -541,6 +542,19 @@ const PlannerPageViewContent = observer(function PlannerPageView({
             role="status"
             variant="warning"
           />
+        )}
+
+        {[...stores].map(
+          ([sourceId, store]) =>
+            store.pendingBoardOperation && (
+              <div key={sourceId} className="px-3 py-2">
+                <RecordOperationProgress
+                  operationId={store.pendingBoardOperation}
+                  onCompleted={store.boardOperationCompleted}
+                  onStopped={store.boardOperationStopped}
+                />
+              </div>
+            ),
         )}
 
         {failed && !data ? (
