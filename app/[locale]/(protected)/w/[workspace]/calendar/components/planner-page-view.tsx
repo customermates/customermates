@@ -62,6 +62,7 @@ import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { ViewMode } from "@/core/base/base-query-builder";
 import { ALL_VIEW_KEY } from "@/core/data-view/data-view-keys";
 import { browserTimeZone } from "@/core/utils/time-zone";
+import { sameTimeZone, timeZonePlace } from "@/core/utils/time-zone-names";
 import { getProviderIcon } from "@/ee/messaging/provider-icon";
 import { useClientReady } from "@/core/utils/use-client-ready";
 import { useIsWiderThan } from "@/hooks/use-media-query";
@@ -73,7 +74,6 @@ import { calendarDateInstant, calendarDateOf, calendarDateParts } from "@/featur
 import { calendarWindowRange, shiftCalendarAnchor } from "@/features/record-calendar/calendar-window";
 import { zonedDate } from "@/features/record-calendar/zoned-time";
 import { isCalendarDateField } from "@/features/record-calendar/record-calendar-query";
-import { sameTimeZone, timeZonePlace } from "@/app/[locale]/(public)/book/[token]/booking-time-zones";
 import { RecordCalendarView } from "../../records/[typeId]/components/record-calendar-view";
 import { RecordExplorationStore } from "../../records/[typeId]/components/record-exploration.store";
 import { calendarSwatchStyle } from "../../records/[typeId]/components/record-calendar-layout";

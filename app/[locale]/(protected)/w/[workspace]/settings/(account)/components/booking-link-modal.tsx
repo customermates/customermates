@@ -23,7 +23,7 @@ import { IconButton } from "@/components/ui/icon-button";
 import { Switch } from "@/components/ui/switch";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useIsWiderThan } from "@/hooks/use-media-query";
-import { timeZoneLabel } from "@/app/[locale]/(public)/book/[token]/booking-time-zones";
+import { timeZoneLabel } from "@/core/utils/time-zone-names";
 import { BookingPreview } from "../../../calendar/components/booking/booking-preview";
 import { BookingAppearanceFields } from "./booking-appearance-fields";
 import { BookingAvailabilityFields } from "./booking-availability-fields";

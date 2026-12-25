@@ -9,8 +9,8 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { focusOverlaySearch } from "@/components/ui/overlay-focus-target";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/core/utils/cn";
+import { currentTimeZoneName, timeZoneLabel, timeZoneMatches, timeZoneOptions } from "@/core/utils/time-zone-names";
 
-import { currentTimeZoneName, timeZoneLabel, timeZoneMatches, timeZoneOptions } from "./booking-time-zones";
 import { BOOKING_TOUCH_TARGET } from "./booking-touch-target";
 
 export function BookingTimeZonePicker({

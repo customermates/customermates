@@ -24,7 +24,6 @@ import {
   BookingSlotsSkeleton,
   useBookingSlots,
 } from "./booking-slot-picker";
-import { timeZoneLabel } from "./booking-time-zones";
 import { BOOKING_TOUCH_TARGET } from "./booking-touch-target";
 
 import { AppCard } from "@/components/card/app-card";
@@ -45,6 +44,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
 import { browserTimeZone } from "@/core/utils/time-zone";
+import { timeZoneLabel } from "@/core/utils/time-zone-names";
 import { brandStyle } from "@/features/workspace-brand/brand-color";
 
 type Confirmed = Extract<PublicBookingSubmitResult, { status: "booked" }>;

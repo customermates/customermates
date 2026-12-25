@@ -7,9 +7,9 @@ import {
   timeZoneMatches,
   timeZoneOptions,
   timeZonePlace,
-} from "../booking-time-zones";
+} from "../time-zone-names";
 
-describe("booking time zones", () => {
+describe("time zone names", () => {
   it("maps legacy zone names to their current names and leaves current names alone", () => {
     expect(currentTimeZoneName("Asia/Calcutta")).toBe("Asia/Kolkata");
     expect(currentTimeZoneName("Europe/Kiev")).toBe("Europe/Kyiv");
