@@ -132,8 +132,6 @@ const REVIEWED_EXCEPTION_ALLOWLIST: Readonly<Record<string, string>> = {
     "unresolved C09: product or brand name, URL or person name identical in every language (locale launch)",
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:NavigationBar.public.whatsappCrm":
     "unresolved C09: product or brand name, URL or person name identical in every language (locale launch)",
-  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:OnboardingPlaybooks.pages.toneOfVoice":
-    "unresolved C09: Dutch uses the English loanword or unit (record, filter, tone of voice)",
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:OnboardingWizard.ai.choices.claudeDesktop":
     "unresolved C09: product or brand name, URL or person name identical in every language (locale launch)",
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:OnboardingWizard.ai.choices.openai":

@@ -255,7 +255,6 @@ import { DecideAdAttributionConsentInteractor } from "@/features/acquisition/dec
 import { PrismaOnboardingFunnelRepo } from "@/features/onboarding-funnel/prisma-onboarding-funnel.repository";
 import { GetOnboardingJobChoiceInteractor } from "@/features/onboarding-funnel/get-onboarding-job-choice.interactor";
 import { SelectOnboardingJobInteractor } from "@/features/onboarding-funnel/select-onboarding-job.interactor";
-import { ApplyOnboardingPlaybookInteractor } from "@/features/onboarding-funnel/apply-onboarding-playbook.interactor";
 import { RecordAgentConnectedInteractor } from "@/features/onboarding-funnel/record-agent-connected.interactor";
 import { RecordAgentFirstCallInteractor } from "@/features/onboarding-funnel/record-agent-first-call.interactor";
 import { RecordDiscoveryAnswerInteractor } from "@/features/onboarding-funnel/record-discovery-answer.interactor";
@@ -1394,14 +1393,6 @@ export const getGetOnboardingJobChoiceInteractor = () =>
   new GetOnboardingJobChoiceInteractor(getOnboardingFunnelRepo());
 export const getSelectOnboardingJobInteractor = () =>
   new SelectOnboardingJobInteractor(getOnboardingFunnelRepo(), getUserRepo(), getRouteGuardService());
-export const getApplyOnboardingPlaybookInteractor = () =>
-  new ApplyOnboardingPlaybookInteractor(
-    getCreateWikiPagesInteractor(),
-    getUserRepo(),
-    getUserRepo(),
-    getRouteGuardService(),
-    getUpdateWikiPageInteractor(),
-  );
 export const getRecordAgentConnectedInteractor = () => new RecordAgentConnectedInteractor(getOnboardingFunnelRepo());
 export const getRecordAgentFirstCallInteractor = () => new RecordAgentFirstCallInteractor(getCompanyRepo());
 export const getRecordChannelSkippedInteractor = () =>

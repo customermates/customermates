@@ -4408,46 +4408,6 @@
     "invitationFrom": "Convite de {inviterName}",
     "invitedAgreeToTerms": "Concordo em cumprir os <termsOfServiceLink>Termos</termsOfServiceLink> e li o <dpaLink>DPA</dpaLink> e a <dataPrivacyLink>Política de Privacidade</dataPrivacyLink>."
   },
-  "OnboardingPlaybooks": {
-    "agencies": {
-      "description": "Briefings, pitches e contratos recorrentes com várias pessoas do lado do cliente.",
-      "followUps": "Briefings e pitches esfriam rápido. Toda conversa em aberto tem um responsável, um próximo passo e uma data.\n\n## Passos\n1. Responder a um novo briefing ou pedido em até 1 dia útil.\n2. Depois de uma reunião, enviar no mesmo dia um resumo com as decisões, as dúvidas em aberto e o próximo passo.\n3. Depois de enviar uma proposta, fazer follow-up após 3 dias úteis e oferecer para passar por ela juntos.\n4. Se não houver resposta, escrever de novo após 7 dias úteis com algo útil a mais, por exemplo um cronograma ou um exemplo de trabalho parecido.\n5. Depois de uma terceira mensagem sem resposta, perguntar se o assunto pode ser encerrado por ora e anotar um próximo passo para 30 dias depois.\n6. Quando um pitch for perdido, agradecer, perguntar o motivo e registrá-lo na conversa.",
-      "label": "Agências",
-      "salesPlaybook": "## Como conquistamos projetos\nNovos projetos vêm de briefings, indicações e clientes atuais que pedem mais. Os clientes contratam uma equipe em que confiam para entregar no prazo.\n\n## Responder a um briefing ou pedido de escopo\n1. Confirmar o recebimento e dizer quando terão retorno nosso.\n2. Perguntar o que precisamos para dimensionar: objetivo, prazo, faixa de orçamento, quem aprova e como o sucesso será medido.\n3. Sugerir uma reunião rápida para passar pelo briefing, com dois horários concretos.\n4. Não passar um preço fechado antes de o escopo estar claro. Se pedirem, dar uma faixa e as premissas por trás dela.\n\n## Depois de um pitch ou proposta\n- Enviar a proposta a todos os decisores que conhecemos, com um resumo curto e o próximo passo.\n- Combinar uma data de decisão durante a reunião, se possível.\n- Quando o cliente sumir, seguir as regras de follow-up.\n\n## Clientes atuais\n- Responder a um pedido de mudança confirmando o que muda em escopo, prazo e custo antes de começar o trabalho.\n- Nunca prometer uma data de entrega que o líder do projeto não tenha confirmado.",
-      "toneOfVoice": "## Nosso jeito de escrever\nSimpáticos, seguros e organizados. Escrevemos como uma equipe: nós, não eu.\n\n## Regras\n- Começar pelo que o cliente precisa saber ou decidir.\n- Usar tópicos para escopo, datas e dúvidas em aberto.\n- Manter as mensagens do LinkedIn em poucas linhas e deixar os detalhes para o e-mail ou uma reunião.\n- Começar de forma formal com novos contatos e acompanhar o tom do cliente depois.\n- Sem jargões que o cliente não tenha usado primeiro, sem emojis em uma primeira mensagem.\n- Terminar toda mensagem com um próximo passo claro."
-    },
-    "consultants": {
-      "description": "Reuniões de descoberta, propostas e projetos que nascem de relacionamentos.",
-      "followUps": "O follow-up mantém as conversas andando sem pressionar. Toda conversa em aberto tem um próximo passo e uma data.\n\n## Passos\n1. Responder a toda mensagem nova de um cliente ou prospect em até 1 dia útil, mesmo que seja só para dizer quando virá a resposta completa.\n2. Depois de uma reunião de descoberta, enviar no mesmo dia um resumo com o próximo passo combinado.\n3. Depois de enviar uma proposta, fazer follow-up após 3 dias úteis com uma pergunta curta, por exemplo se o escopo faz sentido.\n4. Se ainda não houver resposta, escrever mais uma vez após 7 dias úteis e oferecer ajustar o escopo ou o prazo.\n5. Depois de uma terceira mensagem sem resposta, parar e anotar um próximo passo para 30 dias depois, a menos que o cliente tenha indicado outra data.\n6. Quando um cliente disser não, agradecer, perguntar o que fez a diferença e encerrar a conversa.",
-      "label": "Consultores",
-      "salesPlaybook": "## Como conquistamos projetos\nA maior parte do trabalho vem de indicações e de pessoas que já nos conhecem. Uma primeira conversa é sobre o problema do cliente, não sobre os nossos serviços.\n\n## Responder a um pedido de escopo\n1. Agradecer e repetir o problema com as palavras do cliente em uma frase.\n2. Fazer as perguntas de que precisamos antes de dimensionar: objetivo, prazo e quem decide.\n3. Oferecer uma reunião rápida com dois horários concretos em vez de enviar um preço de imediato.\n4. Se pedirem um valor aproximado, dar uma faixa e dizer de que ela depende. Usar apenas valores que o proprietário tenha confirmado.\n\n## Depois de uma proposta\n- Enviar a proposta com um resumo de um parágrafo da opção recomendada.\n- Indicar o próximo passo e a data em que voltaremos a falar.\n- Quando o cliente sumir, seguir as regras de follow-up.\n\n## O que nunca fazemos\n- Prometer resultados, datas ou preços que o proprietário não tenha confirmado.\n- Falar sobre o trabalho de um cliente com outro cliente.",
-      "toneOfVoice": "## Nosso jeito de escrever\nCalmos, claros e específicos, como um consultor de confiança: parágrafos curtos, palavras simples, sem jargões da moda.\n\n## Regras\n- Abrir com o nome da pessoa e ir direto ao ponto na primeira frase.\n- Fazer uma pergunta por mensagem sempre que possível, para facilitar a resposta.\n- Usar as próprias palavras do cliente para descrever o problema dele.\n- Manter o tom formal até o cliente passar a usar o primeiro nome.\n- Assinar com o primeiro nome e evitar assinaturas longas nas mensagens do LinkedIn.\n- Sem pontos de exclamação em uma primeira mensagem, sem emojis, a menos que o cliente os use."
-    },
-    "followUpsWhenToUse": "Quando uma conversa com um cliente precisa de resposta ou follow-up, ou quando uma proposta ou orçamento aguarda resposta.",
-    "freelancers": {
-      "description": "Pedidos de projeto, orçamentos e clientes que você atende por conta própria.",
-      "followUps": "Um follow-up esquecido costuma ser um projeto perdido. Todo pedido em aberto tem um próximo passo e uma data.\n\n## Passos\n1. Responder a um novo pedido em até 1 dia útil, mesmo que seja só para dizer quando o orçamento chega.\n2. Enviar o orçamento no prazo que prometi.\n3. Entrar em contato 3 dias úteis depois do orçamento, com uma pergunta curta.\n4. Fazer mais um follow-up após 7 dias úteis e oferecer uma conversa ou um primeiro passo menor.\n5. Depois de uma terceira mensagem sem resposta, parar e anotar um próximo passo para 30 dias depois.\n6. Quando um projeto terminar, pedir feedback e marcar um contato para trabalhos futuros.",
-      "label": "Freelancers",
-      "salesPlaybook": "## Como conquisto projetos\nOs projetos vêm de indicações, antigos clientes, plataformas e LinkedIn. Os clientes querem saber rápido se consigo fazer o trabalho, quando e, mais ou menos, por quanto.\n\n## Responder a um pedido de projeto\n1. Responder rápido e de forma pessoal, mencionando um detalhe da mensagem.\n2. Perguntar o que preciso para um orçamento: escopo, prazo, faixa de orçamento e como querem trabalhar juntos.\n3. Dizer quando estou disponível e sugerir uma reunião rápida se o escopo não estiver claro.\n4. Enviar orçamento apenas para um escopo claro. Para uma pergunta aproximada, informar minha diária ou uma faixa e dizer de que ela depende, usando apenas valores que eu tenha confirmado.\n\n## Depois de um orçamento\n- Repetir o que está incluído e o que não está.\n- Indicar o próximo passo: uma reunião, uma assinatura ou uma data de início.\n- Quando o cliente sumir, seguir as regras de follow-up.\n\n## Limites\n- Nenhum trabalho não remunerado além de uma conversa rápida.\n- Nenhum compromisso com datas antes de o projeto estar confirmado.",
-      "toneOfVoice": "## Meu jeito de escrever\nPessoal, direto e confiável. Escrevo em meu próprio nome, na primeira pessoa.\n\n## Regras\n- Mensagens curtas, um assunto por mensagem.\n- Manter o tom formal até o cliente usar o primeiro nome e, então, fazer o mesmo.\n- Ser concreto sobre disponibilidade, preço e próximos passos.\n- Simpático, mas sem parágrafos de conversa fiada antes do ponto principal.\n- Sem emojis em uma primeira mensagem; depois, acompanhar o cliente."
-    },
-    "guide": {
-      "intro": "Este espaço de trabalho começou com o playbook {playbook}. O Mate lê estas páginas antes de redigir uma resposta ou sugerir um próximo passo. Edite-as até soarem como você: seus serviços, seus preços e seu jeito de escrever."
-    },
-    "pages": {
-      "followUps": "Regras de follow-up",
-      "guide": "Guia operacional",
-      "salesPlaybook": "Playbook de vendas",
-      "toneOfVoice": "Tom de voz"
-    },
-    "smb": {
-      "description": "Consultas de clientes, orçamentos e clientes recorrentes por e-mail e chat.",
-      "followUps": "Uma resposta rápida muitas vezes decide quem fecha o pedido. Toda consulta em aberto tem um próximo passo e uma data.\n\n## Passos\n1. Responder a toda consulta em até 1 dia útil.\n2. Enviar um orçamento em até 2 dias úteis ou dizer quando ele virá.\n3. Fazer follow-up 3 dias úteis depois de enviar um orçamento e perguntar se algo ficou pouco claro.\n4. Antes de um orçamento expirar, escrever mais uma vez e informar até quando ele é válido.\n5. Se ainda não houver resposta, encerrar a consulta e anotar o motivo.\n6. Depois de concluir um pedido, agradecer ao cliente e perguntar se ele nos recomendaria.",
-      "label": "Pequenas empresas",
-      "salesPlaybook": "## Como conquistamos clientes\nOs clientes nos encontram pelo nosso site, por indicações e por mensagens. Eles esperam uma resposta rápida e clara e um orçamento justo.\n\n## Responder a uma consulta ou pedido de orçamento\n1. Agradecer e responder primeiro à pergunta que fizeram.\n2. Pedir apenas o que precisamos para orçar: o quê, quantos, onde e para quando.\n3. Enviar o orçamento com o que está incluído, o preço da nossa tabela de preços e por quanto tempo ele é válido.\n4. Se não pudermos ajudar, dizer isso com educação e, quando possível, sugerir quem pode.\n\n## Depois de um orçamento\n- Oferecer-se para tirar dúvidas por telefone ou mensagem.\n- Indicar o próximo passo, por exemplo confirmar o pedido ou marcar uma data.\n- Quando o cliente sumir, seguir as regras de follow-up.\n\n## O que nunca fazemos\n- Informar preços que não estejam na nossa tabela de preços ou que o proprietário não tenha confirmado.\n- Prometer datas de entrega que não verificamos.",
-      "toneOfVoice": "## Nosso jeito de escrever\nSimpáticos, prestativos e naturais. Escrevemos do jeito que falamos com os clientes pessoalmente.\n\n## Regras\n- Cumprimentar pelo nome e responder já na primeira frase.\n- Usar palavras simples e explicar brevemente qualquer termo técnico.\n- Parágrafos curtos, com listas para preços, datas e opções.\n- Manter o tom formal, a menos que o cliente escreva de modo informal.\n- Agradecer ao cliente pelo pedido e pela paciência quando algo demora mais.\n- Emojis só em apps de chat, e só quando o cliente os usar."
-    }
-  },
   "OnboardingWizard": {
     "ai": {
       "app": {
@@ -4594,6 +4554,7 @@
       "connectNamed": "Conectar {channel}",
       "finishing": "Finalizando a conexão. Sua conta aparece aqui em alguns segundos.",
       "later": "WhatsApp, Telegram e outros canais ficam nas configurações depois da configuração inicial.",
+      "linkedin": "LinkedIn",
       "linkedinPlan": {
         "hint": {
           "linkedin": "Mensagens, contatos e convites.",
@@ -4603,6 +4564,8 @@
         "label": "Qual LinkedIn você usa?"
       },
       "optionsLabel": "Canais para conectar",
+      "otherEmail": "Outro e-mail (IMAP)",
+      "recommended": "Recomendado",
       "skip": "Pular por enquanto"
     },
     "confirmEmail": {
@@ -4613,26 +4576,6 @@
     },
     "continue": "Continuar",
     "finish": "Abrir o espaço de trabalho",
-    "goal": {
-      "channelsHint": {
-        "action": "Abrir painel",
-        "connectedDescription": "O Mate vai redigir respostas na sua caixa de entrada conforme suas conversas chegarem. Os próximos passos aparecem no seu painel.",
-        "connectedEmailTitle": "E-mail conectado",
-        "connectedLinkedinTitle": "LinkedIn conectado",
-        "description": "O Mate lê suas conversas com clientes, redige respostas com base no seu playbook e coloca os próximos passos no seu painel.",
-        "emailTitle": "Ou comece pelo e-mail",
-        "inboxAction": "Abrir caixa de entrada",
-        "later": "Você pode conectar mais canais a qualquer momento nesta página.",
-        "linkedinAction": "Conectar LinkedIn",
-        "linkedinDescription": "A maioria das conversas com clientes começa aqui. Suas mensagens e contatos chegam e, por padrão, são privados para você.",
-        "linkedinTitle": "LinkedIn",
-        "otherEmail": "Outro e-mail (IMAP)",
-        "recommended": "Recomendado",
-        "salesNavigator": "Você usa o Sales Navigator? Conecte o LinkedIn com o Sales Navigator em vez disso",
-        "title": "Conecte o LinkedIn primeiro"
-      },
-      "suggested": "Sugerido"
-    },
     "invite": {
       "captions": {
         "email": "Um convite por pessoa",
@@ -4652,13 +4595,6 @@
         "email": "Enviar e-mails",
         "link": "Compartilhar link"
       }
-    },
-    "playbook": {
-      "continue": "Usar este playbook",
-      "optionsLabel": "Playbooks",
-      "skip": "Pular por enquanto",
-      "writesDescription": "{pages}. O Mate lê estas páginas antes de redigir uma resposta ou sugerir um próximo passo.",
-      "writesTitle": "Três páginas da base de conhecimento, prontas para editar"
     },
     "profile": {
       "discovery": "Como você nos encontrou? (opcional)",
@@ -4700,10 +4636,6 @@
       "invite": {
         "subtitle": "Compartilhe o link ou convide por e-mail, agora ou depois. Você aprova cada pessoa antes de ela ter acesso.",
         "title": "Traga sua equipe"
-      },
-      "playbook": {
-        "subtitle": "O Mate redige suas respostas a partir dele. Nós o gravamos na sua base de conhecimento, e você pode editá-lo quando quiser.",
-        "title": "Escolha o playbook para o seu trabalho"
       },
       "profile": {
         "invitedSubtitle": "Complete seu perfil para solicitar acesso ao espaço de trabalho para o qual você foi convidado.",

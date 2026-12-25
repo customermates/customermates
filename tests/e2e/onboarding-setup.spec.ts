@@ -20,9 +20,7 @@ cloudOnly("The guided workspace setup runs in the cloud only");
 
 const wizard = englishMessages.OnboardingWizard;
 const steps = wizard.steps;
-const goal = wizard.goal;
 const setup = englishMessages.WorkspaceSetup;
-const ONBOARDING_CONNECT_KEY = "customermates:onboarding-connect";
 
 /**
  * Skipping the last step can end in a full load of the dashboard. Firefox then reports the fonts the onboarding page
@@ -424,11 +422,11 @@ test("after the last step on a slow line the setup stays until the workspace is 
   expect(errors).toEqual([]);
 });
 
-test("the follow-up signup job opens the playbook right after the profile, writes it and leads to connecting LinkedIn first", async ({
+test("an owner who signed up to follow up gets the same questions and keeps that reason", async ({
   page,
   database,
   workspace,
-}, testInfo) => {
+}) => {
   const errors = collectPageErrors(page);
   const companyId = await openQuestionsOfNewWorkspace(page, database, workspace, uniqueWorkspaceName("Follow Studio"));
   await expect.poll(() => funnelEvents(database, companyId)).toEqual([{ type: "jobSelected", job: "workspace" }]);
@@ -439,52 +437,11 @@ test("the follow-up signup job opens the playbook right after the profile, write
   );
   await page.reload();
 
-  const playbooks = englishMessages.OnboardingPlaybooks;
-  await expect(heading(page, steps.playbook.title)).toBeVisible();
-  await expect(page.locator("#onboarding-goal-continue")).toHaveCount(0);
-  const consultants = page.getByRole("radio", { name: new RegExp(`^${playbooks.consultants.label}`) });
-  await expect(consultants).toBeChecked();
-  await expect(page.locator('label[for="onboarding-playbook-consultants"]')).toContainText(goal.suggested);
-  await page.screenshot({ path: testInfo.outputPath("playbook-step.png"), fullPage: true });
+  await expect(heading(page, setup.questions.workWith.label)).toBeVisible();
   await expect.poll(() => funnelEvents(database, companyId)).toEqual([{ type: "jobSelected", job: "followup" }]);
-  await page.reload();
-  await expect(heading(page, steps.playbook.title)).toBeVisible();
-  await expect(page.locator("#onboarding-playbook-back")).toHaveCount(0);
-  await clickHydrated(page.getByRole("radio", { name: new RegExp(`^${playbooks.agencies.label}`) }));
-  await clickHydrated(page.locator("#onboarding-playbook-continue"));
-
-  await expect(page).toHaveURL(
-    appUrlPattern(await workspaceSlugOf(database, companyId), "/settings/connections\\?from=onboarding$"),
-  );
-  const hint = goal.channelsHint;
-  await expect(page.getByRole("heading", { level: 2, name: hint.title, exact: true })).toBeVisible();
-  await expect(page.locator("#onboarding-connect-linkedin")).toHaveText(hint.linkedinAction);
-  await expect(page.locator("#onboarding-connect-google")).toBeVisible();
-
-  const { rows: pages } = await database.query<{ title: string; kind: string; markdown: string }>(
-    'SELECT title, kind::text, markdown FROM "WikiPage" WHERE "companyId"=$1 AND "deletedAt" IS NULL ORDER BY "createdAt"',
-    [companyId],
-  );
-  expect(pages.map(({ title, kind }) => [title, kind])).toEqual([
-    [playbooks.pages.salesPlaybook, "knowledge"],
-    [playbooks.pages.toneOfVoice, "knowledge"],
-    [playbooks.pages.followUps, "procedure"],
-    [playbooks.pages.guide, "guide"],
-  ]);
-  expect(pages[3].markdown).toContain(playbooks.agencies.label);
-  expect(await onboardingState(database, companyId)).toEqual([{ wizard: expect.any(Date), setup: expect.any(Date) }]);
-
-  const slug = await workspaceSlugOf(database, companyId);
-  await page.evaluate(({ key, value }) => window.sessionStorage.setItem(key, value), {
-    key: ONBOARDING_CONNECT_KEY,
-    value: JSON.stringify({ channel: "linkedin", at: Date.now() }),
-  });
-  await page.goto(appPath(slug, "/settings/connections?account_id=e2e-linkedin&status=CREATION_SUCCESS"));
-  await expect(page).toHaveURL(appUrlPattern(slug, "/settings/connections\\?from=onboarding&connected=linkedin$"));
-  const connected = page.locator("#onboarding-channel-connected");
-  await expect(connected).toContainText(hint.connectedLinkedinTitle);
-  await clickHydrated(page.locator("#onboarding-open-dashboard"));
-  await expect(page).toHaveURL(appUrlPattern(slug, "/dashboard"));
+  await clickHydrated(page.locator("#setup-workWith-clients"));
+  await expect(heading(page, setup.questions.purpose.label)).toBeVisible();
+  expect(await onboardingState(database, companyId)).toEqual([{ wizard: null, setup: null }]);
   expect(errors).toEqual([]);
 });
 

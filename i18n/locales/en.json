@@ -4408,46 +4408,6 @@
     "invitationFrom": "Invitation from {inviterName}",
     "invitedAgreeToTerms": "I agree to comply with the <termsOfServiceLink>Terms</termsOfServiceLink> and have read the <dpaLink>DPA</dpaLink> and <dataPrivacyLink>Privacy Policy</dataPrivacyLink>."
   },
-  "OnboardingPlaybooks": {
-    "agencies": {
-      "description": "Briefs, pitches and retainers with several people on the client side.",
-      "followUps": "Briefs and pitches go cold quickly. Every open conversation has an owner, a next step and a date.\n\n## Steps\n1. Reply to a new brief or request within 1 business day.\n2. After a call, send a recap with decisions, open questions and the next step the same day.\n3. After sending a proposal, check in after 3 business days and offer to walk through it.\n4. If there is no answer, follow up after 7 business days with one useful addition, for example a timeline or an example of similar work.\n5. After a third message without an answer, ask whether to close the topic for now and note a next step for 30 days later.\n6. When a pitch is lost, thank them, ask for the reason and note it on the conversation.",
-      "label": "Agencies",
-      "salesPlaybook": "## How we win work\nNew projects come from briefs, referrals and existing clients asking for more. Clients buy a team they trust to deliver on time.\n\n## Answering a brief or scope request\n1. Confirm we received it and say when they will hear from us.\n2. Ask what we need to scope it: goal, deadline, budget range, who signs off and what success looks like.\n3. Suggest a short call to go through the brief, with two concrete time slots.\n4. Do not quote a fixed price before the scope is clear. If asked, give a range and the assumptions behind it.\n\n## After a pitch or proposal\n- Send the proposal to every decision maker we know of, with a short summary and the next step.\n- Agree on a decision date during the call if possible.\n- When the client goes quiet, follow the follow-up rules.\n\n## Existing clients\n- Answer a change request by confirming what changes in scope, timeline and cost before work starts.\n- Never promise a delivery date the project lead has not confirmed.",
-      "toneOfVoice": "## How we sound\nFriendly, confident and organised. We write as one team: we, not I.\n\n## Rules\n- Lead with what the client needs to know or decide.\n- Use bullet points for scope, dates and open questions.\n- Keep LinkedIn messages to a few lines and move details to email or a call.\n- Start formal with new contacts and match the client after that.\n- No jargon the client did not use first, no emojis in a first message.\n- End every message with a clear next step."
-    },
-    "consultants": {
-      "description": "Discovery calls, proposals and engagements that start from relationships.",
-      "followUps": "Follow-ups keep conversations moving without pushing. Every open conversation has a next step and a date.\n\n## Steps\n1. Reply to every new message from a client or prospect within 1 business day, even if only to say when the full answer comes.\n2. After a discovery call, send a summary with the agreed next step the same day.\n3. After sending a proposal, check in after 3 business days with one short question, for example whether the scope fits.\n4. If there is still no answer, follow up once more after 7 business days and offer to adjust the scope or the timing.\n5. After a third message without an answer, stop and note a next step for 30 days later, unless the client named another date.\n6. When a client says no, thank them, ask what made the difference and close the conversation.",
-      "label": "Consultants",
-      "salesPlaybook": "## How we win work\nMost work comes from introductions and people who already know us. A first conversation is about the client's problem, not about our services.\n\n## Answering a scope request\n1. Thank them and repeat the problem in their words in one sentence.\n2. Ask the questions we need before we can scope: goal, timeline and who decides.\n3. Offer a short call with two concrete time slots instead of sending a price straight away.\n4. If they ask for a rough figure, give a range and say what it depends on. Only use rates the owner has confirmed.\n\n## After a proposal\n- Send the proposal with a one-paragraph summary of the recommended option.\n- Name the next step and the date we will check in.\n- When the client goes quiet, follow the follow-up rules.\n\n## What we never do\n- Promise results, dates or prices the owner has not confirmed.\n- Talk about one client's work with another client.",
-      "toneOfVoice": "## How we sound\nCalm, clear and specific, like a trusted advisor: short paragraphs, plain words, no buzzwords.\n\n## Rules\n- Open with the person's name and get to the point in the first sentence.\n- Ask one question per message where possible, so the reply is easy.\n- Use the client's own words for their problem.\n- Stay formal until the client switches to first names.\n- Sign off with the first name and keep LinkedIn messages free of long signatures.\n- No exclamation marks in a first message, no emojis unless the client uses them."
-    },
-    "followUpsWhenToUse": "When a client conversation needs a reply or a follow-up, or a proposal or quote is waiting for an answer.",
-    "freelancers": {
-      "description": "Project requests, quotes and clients you look after on your own.",
-      "followUps": "A missed follow-up is often a missed project. Every open request has a next step and a date.\n\n## Steps\n1. Reply to a new request within 1 business day, even if only to say when the quote comes.\n2. Send the quote by the time I promised.\n3. Check in 3 business days after the quote with one short question.\n4. Follow up once more after 7 business days and offer a call or a smaller first step.\n5. After a third message without an answer, stop and note a next step for 30 days later.\n6. When a project ends, ask for feedback and set a check-in for future work.",
-      "label": "Freelancers",
-      "salesPlaybook": "## How I win work\nWork comes from referrals, past clients, platforms and LinkedIn. Clients want to know quickly whether I can do the job, when, and roughly for how much.\n\n## Answering a project request\n1. Reply quickly and personally, and mention one detail from their message.\n2. Ask what I need for a quote: scope, deadline, budget range and how they want to work together.\n3. Say when I am available and suggest a short call if the scope is unclear.\n4. Send a quote only for a clear scope. For a rough question, give my day rate or a range and say what it depends on, using only rates I have confirmed.\n\n## After a quote\n- Restate what is included and what is not.\n- Name the next step: a call, a signature or a start date.\n- When the client goes quiet, follow the follow-up rules.\n\n## Boundaries\n- No unpaid work beyond a short call.\n- No commitment to dates before the project is confirmed.",
-      "toneOfVoice": "## How I sound\nPersonal, direct and reliable. I write as myself, in the first person.\n\n## Rules\n- Short messages, one topic each.\n- Stay formal until the client uses first names, then do the same.\n- Be concrete about availability, price and next steps.\n- Friendly, but no paragraphs of small talk before the point.\n- No emojis in a first message; mirror the client after that."
-    },
-    "guide": {
-      "intro": "This workspace started from the {playbook} playbook. Mate reads these pages before it drafts a reply or suggests a next step. Edit them until they sound like you: your services, your prices and your way of writing."
-    },
-    "pages": {
-      "followUps": "Follow-up rules",
-      "guide": "Operating Guide",
-      "salesPlaybook": "Sales playbook",
-      "toneOfVoice": "Tone of voice"
-    },
-    "smb": {
-      "description": "Customer enquiries, quotes and repeat customers across email and chat.",
-      "followUps": "A quick answer often decides who gets the order. Every open enquiry has a next step and a date.\n\n## Steps\n1. Reply to every enquiry within 1 business day.\n2. Send a quote within 2 business days, or say when it will come.\n3. Check in 3 business days after sending a quote and ask whether anything is unclear.\n4. Before a quote expires, write once more and mention until when it is valid.\n5. If there is still no answer, close the enquiry and note the reason.\n6. After an order is done, thank the customer and ask whether they would recommend us.",
-      "label": "Small businesses",
-      "salesPlaybook": "## How we win customers\nCustomers find us through our website, recommendations and messages. They expect a quick, clear answer and a fair quote.\n\n## Answering an enquiry or quote request\n1. Thank them and answer the question they asked first.\n2. Ask only for what we need to quote: what, how many, where and by when.\n3. Send the quote with what is included, the price from our price list and how long it is valid.\n4. If we cannot help, say so politely and, where possible, suggest who can.\n\n## After a quote\n- Offer to answer questions by phone or message.\n- Name the next step, for example confirming the order or booking a date.\n- When the customer goes quiet, follow the follow-up rules.\n\n## What we never do\n- Quote prices that are not in our price list or confirmed by the owner.\n- Promise delivery dates we have not checked.",
-      "toneOfVoice": "## How we sound\nFriendly, helpful and down to earth. We write the way we talk to customers in person.\n\n## Rules\n- Greet by name and answer in the first sentence.\n- Use plain words and explain anything technical briefly.\n- Short paragraphs, with lists for prices, dates and options.\n- Stay formal unless the customer writes informally.\n- Thank customers for their order, and for their patience when something takes longer.\n- Emojis only in chat apps, and only when the customer uses them."
-    }
-  },
   "OnboardingWizard": {
     "ai": {
       "app": {
@@ -4594,6 +4554,7 @@
       "connectNamed": "Connect {channel}",
       "finishing": "Finishing the connection. Your account appears here in a few seconds.",
       "later": "WhatsApp, Telegram and more channels are in the settings after setup.",
+      "linkedin": "LinkedIn",
       "linkedinPlan": {
         "hint": {
           "linkedin": "Messages, contacts and invitations.",
@@ -4603,6 +4564,8 @@
         "label": "Which LinkedIn do you use?"
       },
       "optionsLabel": "Channels to connect",
+      "otherEmail": "Other email (IMAP)",
+      "recommended": "Recommended",
       "skip": "Skip for now"
     },
     "confirmEmail": {
@@ -4613,26 +4576,6 @@
     },
     "continue": "Continue",
     "finish": "Open workspace",
-    "goal": {
-      "channelsHint": {
-        "action": "Open dashboard",
-        "connectedDescription": "Mate will draft replies in your inbox as your conversations come in. The next steps land on your dashboard.",
-        "connectedEmailTitle": "Email connected",
-        "connectedLinkedinTitle": "LinkedIn connected",
-        "description": "Mate reads your client conversations, drafts replies from your playbook and puts the next steps on your dashboard.",
-        "emailTitle": "Or start with email",
-        "inboxAction": "Open inbox",
-        "later": "You can connect more channels any time on this page.",
-        "linkedinAction": "Connect LinkedIn",
-        "linkedinDescription": "Most client conversations start here. Your messages and contacts come in, private to you by default.",
-        "linkedinTitle": "LinkedIn",
-        "otherEmail": "Other email (IMAP)",
-        "recommended": "Recommended",
-        "salesNavigator": "Using Sales Navigator? Connect LinkedIn with Sales Navigator instead",
-        "title": "Connect LinkedIn first"
-      },
-      "suggested": "Suggested"
-    },
     "invite": {
       "captions": {
         "email": "One invitation per person",
@@ -4652,13 +4595,6 @@
         "email": "Send emails",
         "link": "Share link"
       }
-    },
-    "playbook": {
-      "continue": "Use this playbook",
-      "optionsLabel": "Playbooks",
-      "skip": "Skip for now",
-      "writesDescription": "{pages}. Mate reads these pages before it drafts a reply or suggests a next step.",
-      "writesTitle": "Three Knowledge Base pages, ready to edit"
     },
     "profile": {
       "discovery": "How did you find us? (optional)",
@@ -4700,10 +4636,6 @@
       "invite": {
         "subtitle": "Share the link or invite by email, now or later. You approve each person before they get access.",
         "title": "Bring your team in"
-      },
-      "playbook": {
-        "subtitle": "Mate drafts your replies from it. We write it into your Knowledge Base, and you can edit it any time.",
-        "title": "Pick the playbook for your work"
       },
       "profile": {
         "invitedSubtitle": "Complete your profile to request access to the workspace you were invited to.",

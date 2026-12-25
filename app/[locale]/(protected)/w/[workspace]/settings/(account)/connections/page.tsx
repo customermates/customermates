@@ -2,7 +2,6 @@ import { Resource } from "@/generated/prisma";
 
 import { ConnectionsPageView } from "../components/connections-page-view";
 import { ConnectedAccountsStatusToast } from "../components/connected-accounts-status-toast";
-import { OnboardingChannelsHint } from "../components/onboarding-channels-hint";
 
 import { redirect } from "next/navigation";
 
@@ -52,13 +51,7 @@ export default async function ConnectionsPage() {
   return (
     <PageContainer>
       <SettingsPage>
-        {inbox && !inbox.locked ? (
-          <>
-            <ConnectedAccountsStatusToast />
-
-            <OnboardingChannelsHint />
-          </>
-        ) : null}
+        {inbox && !inbox.locked ? <ConnectedAccountsStatusToast /> : null}
 
         <ConnectionsPageView api={api} inbox={inbox} />
       </SettingsPage>

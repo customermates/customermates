@@ -54,7 +54,6 @@ describeDatabase("onboarding funnel events and signup source on PostgreSQL", () 
     await expect(runWithTenant(tenant(), () => repo.findOnboardingJobChoice())).resolves.toEqual({
       selectedJob: null,
       signupJob: "followup",
-      signupLandingPath: "/en/consultants",
       discoveryResolved: false,
       teamSize: null,
     });
@@ -96,7 +95,6 @@ describeDatabase("onboarding funnel events and signup source on PostgreSQL", () 
     await expect(runWithTenant(tenant(), () => repo.findOnboardingJobChoice())).resolves.toEqual({
       selectedJob: "workspace",
       signupJob: "followup",
-      signupLandingPath: "/en/consultants",
       discoveryResolved: false,
       teamSize: null,
     });
@@ -106,7 +104,6 @@ describeDatabase("onboarding funnel events and signup source on PostgreSQL", () 
     await expect(runWithTenant(tenant(otherCompanyId), () => repo.findOnboardingJobChoice())).resolves.toEqual({
       selectedJob: null,
       signupJob: null,
-      signupLandingPath: null,
       discoveryResolved: false,
       teamSize: null,
     });

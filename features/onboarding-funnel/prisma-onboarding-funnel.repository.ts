@@ -19,7 +19,7 @@ export class PrismaOnboardingFunnelRepo extends TenantRepository implements Onbo
     const { companyId } = this.user;
     const [selectedJob, source, company] = await Promise.all([
       this.selectedJob(companyId),
-      this.prisma.companySignupSource.findFirst({ where: { companyId }, select: { job: true, landingPath: true } }),
+      this.prisma.companySignupSource.findFirst({ where: { companyId }, select: { job: true } }),
       this.prisma.company.findUnique({
         where: { id: companyId },
         select: { discoveryAnsweredAt: true, createdByAuthUserId: true, teamSize: true },
@@ -31,7 +31,6 @@ export class PrismaOnboardingFunnelRepo extends TenantRepository implements Onbo
     return {
       selectedJob,
       signupJob: source?.job ?? null,
-      signupLandingPath: source?.landingPath ?? null,
       discoveryResolved,
       teamSize: parseTeamSize(company?.teamSize),
     };

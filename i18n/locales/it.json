@@ -4408,46 +4408,6 @@
     "invitationFrom": "Invito da {inviterName}",
     "invitedAgreeToTerms": "Accetto di rispettare i <termsOfServiceLink>Termini</termsOfServiceLink> e ho letto il <dpaLink>DPA</dpaLink> e l’<dataPrivacyLink>Informativa sulla privacy</dataPrivacyLink>."
   },
-  "OnboardingPlaybooks": {
-    "agencies": {
-      "description": "Brief, pitch e contratti continuativi con più persone dal lato del cliente.",
-      "followUps": "Brief e pitch si raffreddano in fretta. Ogni conversazione aperta ha un responsabile, un prossimo passo e una data.\n\n## Passi\n1. Rispondere a un nuovo brief o a una richiesta entro 1 giorno lavorativo.\n2. Dopo un incontro, inviare lo stesso giorno un riepilogo con decisioni, domande aperte e prossimo passo.\n3. Dopo aver inviato una proposta, farsi sentire dopo 3 giorni lavorativi e offrire di esaminarla insieme.\n4. Senza risposta, scrivere di nuovo dopo 7 giorni lavorativi con un contributo utile, per esempio un calendario o un esempio di lavoro simile.\n5. Dopo un terzo messaggio senza risposta, chiedere se mettere in pausa l’argomento e annotare un prossimo passo tra 30 giorni.\n6. Quando un pitch è perso, ringraziare, chiedere il motivo e annotarlo sulla conversazione.",
-      "label": "Agenzie",
-      "salesPlaybook": "## Come vinciamo i progetti\nI nuovi progetti arrivano da brief, segnalazioni e clienti esistenti che vogliono di più. I clienti scelgono un team di cui si fidano per consegnare in tempo.\n\n## Rispondere a un brief o a una richiesta\n1. Confermare la ricezione e dire quando avranno nostre notizie.\n2. Chiedere ciò che serve per definire il progetto: obiettivo, scadenza, fascia di budget, chi approva e come si misura il successo.\n3. Proporre una breve call per esaminare il brief, con due fasce orarie precise.\n4. Non indicare un prezzo fisso prima che il perimetro sia chiaro. Se richiesto, dare una forchetta e le ipotesi alla base.\n\n## Dopo un pitch o una proposta\n- Inviare la proposta a ogni decisore noto, con un breve riepilogo e il prossimo passo.\n- Se possibile, concordare una data di decisione durante l’incontro.\n- Quando il cliente non risponde più, seguire le regole di follow-up.\n\n## Clienti esistenti\n- Rispondere a una richiesta di modifica confermando cosa cambia in perimetro, tempi e costi prima di iniziare.\n- Non promettere mai una data di consegna che il responsabile del progetto non ha confermato.",
-      "toneOfVoice": "## Come suoniamo\nCordiali, sicuri e organizzati. Scriviamo come un team: noi, non io.\n\n## Regole\n- Iniziare da ciò che il cliente deve sapere o decidere.\n- Usare elenchi puntati per perimetro, date e domande aperte.\n- Tenere i messaggi LinkedIn in poche righe e spostare i dettagli su e-mail o call.\n- Dare del lei ai nuovi contatti e poi adattarsi al cliente.\n- Niente gergo che il cliente non abbia usato per primo, niente emoji in un primo messaggio.\n- Chiudere ogni messaggio con un prossimo passo chiaro."
-    },
-    "consultants": {
-      "description": "Primi colloqui, proposte e incarichi che nascono dalle relazioni.",
-      "followUps": "I follow-up fanno avanzare le conversazioni senza mettere pressione. Ogni conversazione aperta ha un prossimo passo e una data.\n\n## Passi\n1. Rispondere a ogni nuovo messaggio di un cliente o potenziale cliente entro 1 giorno lavorativo, anche solo per dire quando arriverà la risposta completa.\n2. Dopo un primo colloquio, inviare lo stesso giorno un riepilogo con il prossimo passo concordato.\n3. Dopo aver inviato una proposta, farsi sentire dopo 3 giorni lavorativi con una breve domanda, per esempio se il perimetro va bene.\n4. Se ancora non c’è risposta, scrivere un’ultima volta dopo 7 giorni lavorativi e offrire di adattare perimetro o tempi.\n5. Dopo un terzo messaggio senza risposta, fermarsi e annotare un prossimo passo tra 30 giorni, salvo che il cliente abbia indicato un’altra data.\n6. Quando un cliente dice di no, ringraziarlo, chiedere cosa ha fatto la differenza e chiudere la conversazione.",
-      "label": "Consulenti",
-      "salesPlaybook": "## Come vinciamo gli incarichi\nLa maggior parte degli incarichi arriva da segnalazioni e da persone che ci conoscono già. Una prima conversazione riguarda il problema del cliente, non i nostri servizi.\n\n## Rispondere a una richiesta\n1. Ringraziare e riassumere il problema con le parole del cliente in una frase.\n2. Fare le domande che servono per definire l’incarico: obiettivo, tempi e chi decide.\n3. Offrire una breve call con due fasce orarie precise invece di inviare subito un prezzo.\n4. Se chiedono una cifra indicativa, dare una forchetta e dire da cosa dipende. Usare solo tariffe confermate dal titolare.\n\n## Dopo una proposta\n- Inviare la proposta con un riepilogo di un paragrafo dell’opzione consigliata.\n- Indicare il prossimo passo e la data in cui ci faremo sentire.\n- Quando il cliente non risponde più, seguire le regole di follow-up.\n\n## Cosa non facciamo mai\n- Promettere risultati, date o prezzi che il titolare non ha confermato.\n- Parlare del lavoro di un cliente con un altro cliente.",
-      "toneOfVoice": "## Come suoniamo\nCalmi, chiari e concreti, come un consulente di fiducia: paragrafi brevi, parole semplici, niente parole di moda.\n\n## Regole\n- Iniziare con il nome della persona e arrivare al punto nella prima frase.\n- Fare una sola domanda per messaggio quando possibile, così rispondere è facile.\n- Usare le parole del cliente per descrivere il suo problema.\n- Dare del lei finché il cliente non passa al tu.\n- Firmare con il nome di battesimo, senza firme lunghe nei messaggi LinkedIn.\n- Niente punti esclamativi in un primo messaggio, niente emoji a meno che il cliente non le usi."
-    },
-    "followUpsWhenToUse": "Quando una conversazione con un cliente richiede una risposta o un follow-up, o una proposta o un preventivo aspetta un riscontro.",
-    "freelancers": {
-      "description": "Richieste di progetto, preventivi e clienti che segui da solo.",
-      "followUps": "Un follow-up mancato spesso è un progetto perso. Ogni richiesta aperta ha un prossimo passo e una data.\n\n## Passi\n1. Rispondere a una nuova richiesta entro 1 giorno lavorativo, anche solo per dire quando arriverà il preventivo.\n2. Inviare il preventivo entro il termine promesso.\n3. Farsi sentire 3 giorni lavorativi dopo il preventivo con una breve domanda.\n4. Scrivere un’ultima volta dopo 7 giorni lavorativi offrendo una call o un primo passo più piccolo.\n5. Dopo un terzo messaggio senza risposta, fermarsi e annotare un prossimo passo tra 30 giorni.\n6. A fine progetto, chiedere un feedback e fissare un momento per risentirsi per lavori futuri.",
-      "label": "Freelance",
-      "salesPlaybook": "## Come trovo i progetti\nI progetti arrivano da segnalazioni, ex clienti, piattaforme e LinkedIn. I clienti vogliono sapere in fretta se posso fare il lavoro, quando e più o meno a che prezzo.\n\n## Rispondere a una richiesta di progetto\n1. Rispondere presto e in modo personale, riprendendo un dettaglio del loro messaggio.\n2. Chiedere ciò che mi serve per un preventivo: perimetro, scadenza, fascia di budget e modalità di collaborazione.\n3. Dire quando sono disponibile e proporre una breve call se il perimetro non è chiaro.\n4. Inviare un preventivo solo per un perimetro chiaro. Per una domanda indicativa, dare la mia tariffa giornaliera o una forchetta e dire da cosa dipende, usando solo tariffe che ho confermato.\n\n## Dopo un preventivo\n- Ripetere cosa è incluso e cosa no.\n- Indicare il prossimo passo: una call, una firma o una data di inizio.\n- Quando il cliente non risponde più, seguire le regole di follow-up.\n\n## Limiti\n- Niente lavoro non pagato oltre una breve call.\n- Nessun impegno sulle date prima che il progetto sia confermato.",
-      "toneOfVoice": "## Come suono\nPersonale, diretto e affidabile. Scrivo come me stesso, in prima persona.\n\n## Regole\n- Messaggi brevi, un argomento ciascuno.\n- Dare del lei finché il cliente non passa al tu, poi fare lo stesso.\n- Essere concreti su disponibilità, prezzo e prossimi passi.\n- Cordiale, ma senza paragrafi di chiacchiere prima del punto.\n- Niente emoji in un primo messaggio; dopo, adattarsi al cliente."
-    },
-    "guide": {
-      "intro": "Questo spazio di lavoro è partito dal playbook {playbook}. Mate legge queste pagine prima di scrivere una bozza di risposta o proporre un prossimo passo. Modificale finché non suonano come te: i tuoi servizi, i tuoi prezzi e il tuo modo di scrivere."
-    },
-    "pages": {
-      "followUps": "Regole di follow-up",
-      "guide": "Guida operativa",
-      "salesPlaybook": "Playbook di vendita",
-      "toneOfVoice": "Tono di voce"
-    },
-    "smb": {
-      "description": "Richieste dei clienti, preventivi e clienti abituali via e-mail e chat.",
-      "followUps": "Una risposta rapida spesso decide chi ottiene l’ordine. Ogni richiesta aperta ha un prossimo passo e una data.\n\n## Passi\n1. Rispondere a ogni richiesta entro 1 giorno lavorativo.\n2. Inviare un preventivo entro 2 giorni lavorativi, o dire quando arriverà.\n3. Farsi sentire 3 giorni lavorativi dopo l’invio di un preventivo e chiedere se qualcosa non è chiaro.\n4. Prima che un preventivo scada, scrivere ancora una volta indicando fino a quando è valido.\n5. Se ancora non c’è risposta, chiudere la richiesta e annotare il motivo.\n6. A ordine concluso, ringraziare il cliente e chiedere se ci consiglierebbe.",
-      "label": "Piccole imprese",
-      "salesPlaybook": "## Come troviamo clienti\nI clienti ci trovano tramite il nostro sito, il passaparola e i messaggi. Si aspettano una risposta rapida e chiara e un preventivo onesto.\n\n## Rispondere a una richiesta o a una richiesta di preventivo\n1. Ringraziare e rispondere prima alla domanda posta.\n2. Chiedere solo ciò che serve per il preventivo: cosa, quanto, dove ed entro quando.\n3. Inviare il preventivo con cosa è incluso, il prezzo del nostro listino e la sua validità.\n4. Se non possiamo aiutare, dirlo con gentilezza e, se possibile, indicare chi può farlo.\n\n## Dopo un preventivo\n- Offrirsi di rispondere alle domande per telefono o per messaggio.\n- Indicare il prossimo passo, per esempio confermare l’ordine o prenotare una data.\n- Quando il cliente non risponde più, seguire le regole di follow-up.\n\n## Cosa non facciamo mai\n- Indicare prezzi che non sono nel nostro listino o non confermati dal titolare.\n- Promettere date di consegna che non abbiamo verificato.",
-      "toneOfVoice": "## Come suoniamo\nCordiali, disponibili e alla mano. Scriviamo come parliamo con i clienti di persona.\n\n## Regole\n- Salutare per nome e rispondere nella prima frase.\n- Parole semplici e una breve spiegazione per ciò che è tecnico.\n- Paragrafi brevi, con elenchi per prezzi, date e opzioni.\n- Dare del lei, a meno che il cliente non scriva in modo informale.\n- Ringraziare per l’ordine, e per la pazienza quando qualcosa richiede più tempo.\n- Emoji solo nelle app di chat, e solo se il cliente le usa."
-    }
-  },
   "OnboardingWizard": {
     "ai": {
       "app": {
@@ -4594,6 +4554,7 @@
       "connectNamed": "Collega {channel}",
       "finishing": "Stiamo completando la connessione. Il tuo account comparirà qui tra pochi secondi.",
       "later": "WhatsApp, Telegram e altri canali sono nelle impostazioni dopo la configurazione.",
+      "linkedin": "LinkedIn",
       "linkedinPlan": {
         "hint": {
           "linkedin": "Messaggi, contatti e inviti.",
@@ -4603,6 +4564,8 @@
         "label": "Quale LinkedIn usi?"
       },
       "optionsLabel": "Canali da collegare",
+      "otherEmail": "Altra e-mail (IMAP)",
+      "recommended": "Consigliato",
       "skip": "Salta per ora"
     },
     "confirmEmail": {
@@ -4613,26 +4576,6 @@
     },
     "continue": "Continua",
     "finish": "Apri lo spazio di lavoro",
-    "goal": {
-      "channelsHint": {
-        "action": "Apri la dashboard",
-        "connectedDescription": "Mate scriverà bozze di risposta nella tua posta in arrivo man mano che arrivano le conversazioni. I prossimi passi compaiono sulla tua dashboard.",
-        "connectedEmailTitle": "E-mail collegata",
-        "connectedLinkedinTitle": "LinkedIn collegato",
-        "description": "Mate legge le conversazioni con i clienti, scrive bozze di risposta secondo il tuo playbook e mette i prossimi passi sulla tua dashboard.",
-        "emailTitle": "Oppure inizia con l’e-mail",
-        "inboxAction": "Apri la posta in arrivo",
-        "later": "Puoi collegare altri canali da questa pagina quando vuoi.",
-        "linkedinAction": "Collega LinkedIn",
-        "linkedinDescription": "Qui iniziano la maggior parte delle conversazioni con i clienti. Messaggi e contatti arrivano e sono privati per impostazione predefinita.",
-        "linkedinTitle": "LinkedIn",
-        "otherEmail": "Altra e-mail (IMAP)",
-        "recommended": "Consigliato",
-        "salesNavigator": "Usi Sales Navigator? Collega invece LinkedIn con Sales Navigator",
-        "title": "Collega prima LinkedIn"
-      },
-      "suggested": "Consigliato"
-    },
     "invite": {
       "captions": {
         "email": "Un invito per persona",
@@ -4652,13 +4595,6 @@
         "email": "Invia e-mail",
         "link": "Condividi il link"
       }
-    },
-    "playbook": {
-      "continue": "Usa questo playbook",
-      "optionsLabel": "Playbook",
-      "skip": "Salta per ora",
-      "writesDescription": "{pages}. Mate legge queste pagine prima di scrivere una bozza di risposta o proporre un prossimo passo.",
-      "writesTitle": "Tre pagine della base di conoscenza, pronte da modificare"
     },
     "profile": {
       "discovery": "Come ci hai trovato? (facoltativo)",
@@ -4700,10 +4636,6 @@
       "invite": {
         "subtitle": "Condividi il link o invita via e-mail, ora o più tardi. Approvi ogni persona prima che ottenga l’accesso.",
         "title": "Coinvolgi il tuo team"
-      },
-      "playbook": {
-        "subtitle": "Mate scrive le bozze delle tue risposte partendo da qui. Lo salviamo nella tua base di conoscenza e puoi modificarlo quando vuoi.",
-        "title": "Scegli il playbook per il tuo lavoro"
       },
       "profile": {
         "invitedSubtitle": "Completa il profilo per richiedere l’accesso allo spazio di lavoro a cui sei stato invitato.",

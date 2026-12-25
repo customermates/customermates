@@ -16,7 +16,6 @@ export type FunnelEventType = (typeof FUNNEL_EVENT_TYPES)[number];
 export type OnboardingJobChoice = {
   selectedJob: OnboardingJob | null;
   signupJob: OnboardingJob | null;
-  signupLandingPath: string | null;
   discoveryResolved: boolean;
   teamSize: TeamSize | null;
 };

@@ -1,7 +1,6 @@
 {
   "app/[locale]/(protected)/onboarding/wizard/components/setup/setup-build-view.tsx": 1,
   "app/[locale]/(protected)/onboarding/wizard/components/step-channel.tsx": 1,
-  "app/[locale]/(protected)/onboarding/wizard/components/step-playbook.tsx": 1,
   "app/[locale]/(protected)/w/[workspace]/automations/components/automation-agent-fields.tsx": 1,
   "app/[locale]/(protected)/w/[workspace]/automations/components/automation-rule-step-editor.tsx": 1,
   "app/[locale]/(protected)/w/[workspace]/automations/components/use-automation-columns.tsx": 1,
