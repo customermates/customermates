@@ -26,7 +26,6 @@ import {
 
 import {
   captureApplicationError,
-  isDemoEnvironment,
   notifyWorkspaceChanged,
   reportApplicationError,
 } from "@/core/errors/report-application-error";
@@ -1352,7 +1351,7 @@ export class AgentChatStore extends BaseStore {
         await this.loadConversation(config.conversationId);
       if (
         this.openOverride === null &&
-        isDemoEnvironment() &&
+        this.rootStore.appMode === "demo" &&
         !this.isOpen &&
         this.openPreference !== false &&
         !this.demoOpeningDecided
@@ -1643,7 +1642,7 @@ export class AgentChatStore extends BaseStore {
       if (!response.ok || !response.body) {
         const message = await response.json().catch(() => null);
         const workspaceChanged = response.status === 409 && isWorkspaceChangedFailure(message);
-        if (workspaceChanged || (response.status === 403 && isDemoEnvironment())) {
+        if (workspaceChanged || (response.status === 403 && this.rootStore.appMode === "demo")) {
           runInAction(() => {
             if (options.appendUser !== false)
               this.items = this.items.filter((item) => !(item.kind === "user" && item.messageId === messageId));

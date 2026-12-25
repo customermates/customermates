@@ -86,7 +86,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 
 | Rule | Copy | Checked by |
 | --- | --- | --- |
-| Server code reads a setting from `env`, which refuses a value of the wrong form. What a production server cannot run without is checked when it starts, in `core/config/start-refusal.ts`, and not when it is built. The edition is `env.APP_MODE`. | `env.ts` | `env-config` |
+| Server code reads a setting from `env`, which refuses a value of the wrong form. What a production server cannot run without is checked when it starts, in `core/config/start-refusal.ts`, and not when it is built. The edition is `env.APP_MODE`, in the browser `rootStore.appMode` or, where there is no store, `data-app-mode` on the document. The address never says it. | `env.ts` | `env-config` |
 | Our name, domain and addresses stand in one file, and everything else imports them from there. | `core/config/brand.ts` | `site-config-single-source` |
 | A secret is sealed with a binding and compared in constant time. | `core/security/secret-box.ts` | review |
 | Minutes, hours and days in milliseconds come from one file. A test may write them by hand, and so may the runner package, which cannot import that file. A date without a reader's time zone names its zone. | `core/utils/date.ts` | ESLint with `time-spans`, `hydration-safe-intl` |
