@@ -93,15 +93,45 @@ export function withMarkdownInlines(block: Node): Node {
   return block.copy(Fragment.from(nestedByReach(readable)));
 }
 
-export function beginsMarkdownLine(parent: Node, index: number, text: Node): boolean {
+function beginsMarkdownLine(parent: Node, index: number, text: Node): boolean {
   if (index === 0) return text.marks.length === 0;
 
   const previous = parent.child(index - 1);
   return isLineBreak(previous) && text.marks.every((mark) => mark.isInSet(previous.marks));
 }
 
-export function escapeLineStart(text: string): string {
+function escapeLineStart(text: string): string {
   return text
     .replace(/^(?:[->]|\+(?=\s|$)|#{1,6}(?=\s|$)|=+\s*$|[|:][-:|\s]*$)/, "\\$&")
     .replace(/^(\d+)([.)])(?=\s|$)/, "$1\\$2");
+}
+
+export function markdownText(escaped: string, node: Node, parent: Node, index: number): string {
+  const text = escaped.replace(/&(?=#?\w+;)/g, "\\&").replace(/<(?=[a-z][a-z\d+.-]*:|[^\s<>@]+@)/gi, "\\<");
+  const line = beginsMarkdownLine(parent, index, node) ? escapeLineStart(text) : text;
+  const endsHeading = parent.type.name === "heading" && index === parent.childCount - 1;
+
+  return endsHeading ? line.replace(/(\s)(#+\s*)$/, "$1\\$2") : line;
+}
+
+export function codeSigns(node: Node): { open: string; close: string } {
+  const text = node.text ?? "";
+  const longest = (text.match(/`+/g) ?? []).reduce((length, run) => Math.max(length, run.length), 0);
+  const ticks = "`".repeat(longest + 1);
+  const losesBlanks = text.startsWith(" ") && text.endsWith(" ") && text.trim().length > 0;
+  const blank = text.startsWith("`") || text.endsWith("`") || losesBlanks ? " " : "";
+
+  return { open: `${ticks}${blank}`, close: `${blank}${ticks}` };
+}
+
+export const escapeWithBackslash = (value: string, specials: RegExp) =>
+  value.replace(/\\/g, "\\\\").replace(specials, "\\$&");
+
+const inAngleBrackets = (address: string) => `<${escapeWithBackslash(address, /[<>]/g)}>`;
+
+export const imageTarget = (src: string) => (/\s/.test(src) ? inAngleBrackets(src) : escapeWithBackslash(src, /[()]/g));
+
+export function linkTarget(href: string): string {
+  const hasLoneBracket = /[()]/.test(href.replace(/\([^()]*\)/g, ""));
+  return hasLoneBracket || /\s/.test(href) ? inAngleBrackets(href) : href.replace(/\\/g, "\\\\");
 }
