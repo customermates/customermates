@@ -20,7 +20,7 @@ import { AreaTimeChart } from "../area-time-chart";
 import { HorizontalBarChart } from "../horizontal-bar-chart";
 import { DoughnutChart } from "../doughnut-chart";
 import { FunnelChart } from "../funnel-chart";
-import { RadarChartComponent } from "../radar-chart";
+import { RadarChart } from "../radar-chart";
 import { VerticalBarChart } from "../vertical-bar-chart";
 import { VerticalBarChartWithLabels } from "../vertical-bar-chart-with-labels";
 import { TruncatedTick, categoryXAxisLayout } from "../chart-theme";
@@ -160,7 +160,7 @@ describe("time series and funnel charts", () => {
     ["bars with labels", VerticalBarChartWithLabels],
     ["bars lying down", HorizontalBarChart],
     ["doughnut", DoughnutChart],
-    ["radar", RadarChartComponent],
+    ["radar", RadarChart],
   ] as const)("stops the keyboard at the values of a chart, not at the drawing (%s)", async (_name, chart) => {
     const onSelect = vi.fn();
     await act(async () => {
