@@ -45,6 +45,8 @@ type Props = {
   templatesInNav?: boolean;
 };
 
+const SIGN_UP_PATHS = new Set(["/auth/signup", "/auth/verify-email"]);
+
 const mobileOverviewRowClassName =
   "flex min-h-14 w-full items-center justify-between gap-4 py-4 text-left text-lg font-medium text-foreground no-underline hover:no-underline";
 
@@ -128,7 +130,7 @@ export function PublicNavbar({
     );
   }
 
-  const offersTrial = cta?.label === "signIn" && pathname !== "/auth/signup";
+  const offersTrial = cta?.label === "signIn" && !SIGN_UP_PATHS.has(pathname);
 
   function renderTrialButton(className?: string) {
     if (!offersTrial) return null;

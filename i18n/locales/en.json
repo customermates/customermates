@@ -999,6 +999,7 @@
     "prompt": "Read {url}, connect Customermates at {mcp} and set it up for my business. Use my existing workspace if I have one.",
     "sidebarDismiss": "Hide",
     "stepAgent": "Connect your AI agent",
+    "stepContacts": "Add your contacts",
     "stepInbox": "Connect your inbox",
     "stepPlan": "Pick a plan"
   },
@@ -4579,10 +4580,10 @@
     "channel": {
       "addAnother": "Add another channel if your clients also write to you elsewhere.",
       "captions": {
-        "google": "Your Google mailbox",
-        "imap": "Any other mailbox",
+        "google": "Your Google mailbox, private to you by default",
+        "imap": "Any other mailbox, private to you by default",
         "linkedin": "Messages and contacts, private to you by default",
-        "outlook": "Microsoft 365 or Outlook.com"
+        "outlook": "Microsoft 365 or Outlook.com, private to you by default"
       },
       "connect": "Connect",
       "connected": "Connected",
@@ -4636,7 +4637,7 @@
       },
       "emailCount": "{current} of {max} emails · separate with a comma or press Enter",
       "emailPlaceholder": "colleague@example.com",
-      "linkDescription": "Anyone with this link can join your team. The link is valid for 7 days.",
+      "linkDescription": "Anyone with this link can ask to join your team. The link is valid for 7 days.",
       "linkFailed": "Could not create the invite link.",
       "loadingLink": "Generating link…",
       "send": "Send invitations",
@@ -4694,7 +4695,7 @@
         "title": "Opening your workspace"
       },
       "invite": {
-        "subtitle": "Share the link or invite by email. You can do this later.",
+        "subtitle": "Share the link or invite by email, now or later. You approve each person before they get access.",
         "title": "Bring your team in"
       },
       "playbook": {
@@ -5186,6 +5187,7 @@
       "rules": "{count, plural, one {# automation reacts to this form:} other {# automations react to this form:}}",
       "title": "After submit"
     },
+    "backToAnswers": "Back to your answers",
     "badge": "Made with Customermates",
     "blockedBody": "Your message could not be sent. Try again later.",
     "builder": {
@@ -5531,6 +5533,7 @@
       "missing": {
         "average": "Pick which value to average.",
         "input": "Pick a value to start with.",
+        "linked": "Use a value from a linked record, or pick another way to update.",
         "max": "Pick which value to find the largest of.",
         "min": "Pick which value to find the smallest of.",
         "mismatch": "These values don't fit together.",
@@ -5575,6 +5578,7 @@
         "savedOnRequest": "It is saved when someone asks for it.",
         "savedWhenChanged": "It is saved when {field} changes.",
         "savedWhenChangedTo": "It is saved when {field} changes to {value}.",
+        "savedWhenLinked": "It is saved when a linked record is chosen and stays until another one is chosen.",
         "sum": "{field} adds up the {value} of all linked {list}.",
         "throughList": "{list} of the {via}",
         "typeOver": "People can type over it."
@@ -5618,7 +5622,8 @@
         "create": "Saved when the record is created",
         "explicit": "Saved on request",
         "live": "Always up to date",
-        "whenChanged": "Saved when a field changes"
+        "whenChanged": "Saved when a field changes",
+        "whenLinked": "Saved when a linked record is chosen"
       },
       "updates": "Updates"
     },
@@ -6164,7 +6169,8 @@
       "savedOnCreate": "Saved when the {list} is created",
       "savedOnRequest": "Saved on request",
       "savedWhenChanged": "Saved when {field} changes",
-      "savedWhenChangedTo": "Saved when {field} changes to {value}"
+      "savedWhenChangedTo": "Saved when {field} changes to {value}",
+      "savedWhenLinked": "Saved when a linked record is chosen"
     },
     "valueType": "Value type",
     "yes": "Yes"

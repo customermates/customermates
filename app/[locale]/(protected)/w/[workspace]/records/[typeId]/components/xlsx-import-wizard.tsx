@@ -298,14 +298,14 @@ export const XlsxImportWizard = observer(function XlsxImportWizard({ store }: { 
             <TableBody>
               {previewRows.map(({ sheetRow, cells, issues, notes, values }) => (
                 <TableRow key={sheetRow} data-invalid={issues.length > 0 ? "true" : undefined}>
-                  <TableCell className="text-muted-foreground">{sheetRow}</TableCell>
+                  <TableCell className="align-top text-muted-foreground">{sheetRow}</TableCell>
 
                   {store.mapping.map((key, column) => {
                     if (key === XLSX_SKIP_KEY) return null;
                     const issue = issues.find((candidate) => candidate.columnIndex === column);
                     return (
-                      <TableCell key={column} className="max-w-60 align-top">
-                        <span className="line-clamp-2 break-words">
+                      <TableCell key={column} className="max-w-60 align-top whitespace-normal wrap-anywhere">
+                        <span className="line-clamp-2">
                           <XlsxPreviewText cell={cells[column]} preview={issue ? null : values[column]} />
                         </span>
 

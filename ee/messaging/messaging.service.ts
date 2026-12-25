@@ -274,7 +274,7 @@ export function isUnipileCursorPaginationRequired(err: unknown): boolean {
   if (!(err instanceof UnipileRequestError) || err.status !== 400) return false;
   if (!(err.errorType ?? "").endsWith("/invalid_parameters")) return false;
 
-  return /cursor for pagination|offset is not supported|use cursor instead/i.test(err.bodyText);
+  return /cursor for pagination|offset(?:-based pagination)? is not supported|use cursor instead/i.test(err.bodyText);
 }
 
 function isUnipileInvalidSocialIdentifier(err: unknown): boolean {

@@ -12,7 +12,7 @@ import { aggregateOf, hopTargetTypeId, linkedFlow, type LinkedFlow } from "@/fea
 
 export type CalculationSource = "formula" | "lookup" | "rollup";
 export type ValueSource = "input" | CalculationSource;
-export type CalculationUpdates = "live" | "create" | "whenChanged" | "explicit";
+export type CalculationUpdates = "live" | "create" | "whenLinked" | "whenChanged" | "explicit";
 export type Aggregate = "sum" | "average" | "min" | "max" | "count";
 export type ExpressionPath = number[];
 type Related = Extract<CalculationExpression, { kind: "related" }>;
@@ -22,7 +22,7 @@ type CalculatedBehavior = Exclude<RecordField["behavior"], { kind: "input" }>;
 type Translate = (key: string, values?: Record<string, string>) => string;
 
 export const VALUE_SOURCES: ValueSource[] = ["input", "formula", "lookup", "rollup"];
-export const CALCULATION_UPDATES: CalculationUpdates[] = ["live", "create", "whenChanged", "explicit"];
+export const CALCULATION_UPDATES: CalculationUpdates[] = ["live", "create", "whenLinked", "whenChanged", "explicit"];
 export const AGGREGATES: Aggregate[] = ["sum", "average", "min", "max", "count"];
 export const OPERATOR_GROUPS: Array<{ group: "math" | "compare" | "logic" | "text" | "dates"; operators: Operator[] }> =
   [

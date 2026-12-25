@@ -26,14 +26,18 @@ export function invokesServerAction(request: Request, ids: ReadonlySet<string>) 
   return id !== undefined && ids.has(id);
 }
 
-/** Holds these server actions back until the returned function is called, so that a test can act while they run. */
-export async function holdServerActions(page: Page, ids: ReadonlySet<string>) {
+/**
+ * Holds these server actions back until the returned function is called, so that a test can act while they run.
+ * With `from`, the calls before that one still get their answer.
+ */
+export async function holdServerActions(page: Page, ids: ReadonlySet<string>, { from = 1 } = {}) {
   let release!: () => void;
+  let calls = 0;
   const released = new Promise<void>((done) => {
     release = done;
   });
   await page.route("**/*", async (route) => {
-    if (invokesServerAction(route.request(), ids)) await released;
+    if (invokesServerAction(route.request(), ids) && ++calls >= from) await released;
     await route.fallback();
   });
   return release;

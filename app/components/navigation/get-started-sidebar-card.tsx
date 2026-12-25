@@ -6,16 +6,18 @@ import type { SetupProgress } from "./navigation-data";
 import { ArrowRight, Check, X } from "lucide-react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
-import { useCallback, useLayoutEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { TRIAL_END_WINDOW_DAYS } from "@/core/commercial/plan-fit";
 import { useRootStore } from "@/core/stores/root-store.provider";
+import { actionData } from "@/core/utils/action-data";
 import { cn } from "@/core/utils/cn";
 import { IntlLink } from "@/i18n/navigation";
 
 import { billingHref, settingsHref } from "@/core/navigation/settings-routes";
 
+import { getContactsStepAction } from "./actions";
 import { rememberGetStartedDismissed, wasGetStartedDismissed } from "./get-started-dismissal";
 
 function connectedByNow(onPageLoad: boolean | null, list: { isReady: boolean; items: unknown[] }) {
@@ -70,8 +72,9 @@ type Props = {
 export const GetStartedSidebarCard = observer(
   ({ workspaceKey, setupProgress, trialDaysLeft, canOpenBilling, onNavigate }: Props) => {
     const t = useTranslations();
-    const { connectedAppsStore, connectedAccountsStore } = useRootStore();
+    const { connectedAppsStore, connectedAccountsStore, recordWorkspaceStore } = useRootStore();
     const [dismissedKey, setDismissedKey] = useState<string | null>(null);
+    const [contactsAddedKey, setContactsAddedKey] = useState<string | null>(null);
 
     const dismiss = useCallback(() => {
       rememberGetStartedDismissed(workspaceKey);
@@ -82,12 +85,23 @@ export const GetStartedSidebarCard = observer(
       if (wasGetStartedDismissed(workspaceKey)) dismiss();
     }, [dismiss, workspaceKey]);
 
+    const contacts = setupProgress?.contacts ?? null;
+    const contactsAdded = contacts && (contacts.added || contactsAddedKey === workspaceKey);
     const agentConnected = connectedByNow(setupProgress?.agentConnected ?? null, connectedAppsStore);
     const inboxConnected = connectedByNow(setupProgress?.inboxConnected ?? null, connectedAccountsStore);
     const showPlan = trialDaysLeft !== null && trialDaysLeft > TRIAL_END_WINDOW_DAYS && canOpenBilling;
-    const setupSteps = [agentConnected, inboxConnected].filter((connected) => connected !== null);
+    const setupSteps = [contactsAdded, agentConnected, inboxConnected].filter((done) => done !== null);
     const setupDone = setupSteps.filter(Boolean).length;
     const checklistOpen = dismissedKey !== workspaceKey && setupDone < setupSteps.length;
+    const awaitsContacts = checklistOpen && contactsAdded === false;
+
+    useEffect(() => {
+      if (!awaitsContacts) return;
+      return recordWorkspaceStore.subscribe(async () => {
+        const step = await actionData(getContactsStepAction());
+        if (step?.added) setContactsAddedKey(workspaceKey);
+      });
+    }, [awaitsContacts, recordWorkspaceStore, workspaceKey]);
 
     if (!checklistOpen) {
       return showPlan ? (
@@ -139,6 +153,16 @@ export const GetStartedSidebarCard = observer(
             <X aria-hidden />
           </Button>
         </div>
+
+        {contacts === null || contactsAdded === null ? null : (
+          <StepLink
+            done={contactsAdded}
+            href={contactsAdded ? `/records/${contacts.typeId}` : `/records/${contacts.typeId}?import=true`}
+            onNavigate={onNavigate}
+          >
+            {t("AgentStart.stepContacts")}
+          </StepLink>
+        )}
 
         {agentConnected === null ? null : (
           <StepLink done={agentConnected} href={settingsHref("connections")} onNavigate={onNavigate}>

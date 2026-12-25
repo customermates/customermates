@@ -184,6 +184,27 @@ describe("FormFooterActions (design rule 31)", () => {
     expect(harness.tryNavigate).not.toHaveBeenCalled();
   });
 
+  it("offers no Cancel once the work of an overlay is done, and lets the overlay close without a question", () => {
+    const guard: OverlayDismissGuard = { current: null };
+    render(
+      createElement(
+        OverlayDismissGuardContext.Provider,
+        { value: guard },
+        createElement(FormFooterActions, {
+          anchorScope: "f",
+          cancellable: false,
+          dirty: true,
+          onCancel: vi.fn(),
+          onSave: vi.fn(),
+        }),
+      ),
+    );
+    expect(button("f-cancel")).toBeNull();
+    expect(button("f-save")?.disabled).toBe(false);
+    expect(guard.current?.()).toBe(false);
+    expect(button("discard-changes")).toBeNull();
+  });
+
   it("routes an explicit Cancel of a store form through the shared navigation guard", () => {
     const store = fakeStore({ hasUnsavedChanges: true });
     const onCancel = vi.fn();

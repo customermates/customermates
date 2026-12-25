@@ -244,6 +244,7 @@ test("configures lookup, rollup, snapshot and manual values, then builds a weigh
     await lookup.getByText("€1,200.00", { exact: true }).scrollIntoViewIfNeeded();
     await expect(lookup.getByText("€1,200.00", { exact: true })).toBeVisible();
     await expect(dialog.last().locator(`[id="values.${catalogPriceId}"]`)).toHaveCount(0);
+    await page.mouse.move(0, 0);
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog", { includeHidden: true })).toHaveCount(1);
     await page.keyboard.press("Escape");

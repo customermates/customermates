@@ -999,6 +999,7 @@
     "prompt": "Leggi {url}, collega Customermates all'indirizzo {mcp} e configuralo per la mia attività. Usa il mio spazio di lavoro esistente, se ne ho già uno.",
     "sidebarDismiss": "Nascondi",
     "stepAgent": "Collega il tuo agente IA",
+    "stepContacts": "Aggiungi i tuoi contatti",
     "stepInbox": "Collega la tua casella di posta",
     "stepPlan": "Scegli un piano"
   },
@@ -4579,10 +4580,10 @@
     "channel": {
       "addAnother": "Aggiungi un altro canale se i clienti ti scrivono anche altrove.",
       "captions": {
-        "google": "La tua casella Google",
-        "imap": "Qualsiasi altra casella",
+        "google": "La tua casella Google, privata per impostazione predefinita",
+        "imap": "Qualsiasi altra casella, privata per impostazione predefinita",
         "linkedin": "Messaggi e contatti, privati per impostazione predefinita",
-        "outlook": "Microsoft 365 o Outlook.com"
+        "outlook": "Microsoft 365 o Outlook.com, privato per impostazione predefinita"
       },
       "connect": "Collega",
       "connected": "Collegato",
@@ -4636,7 +4637,7 @@
       },
       "emailCount": "{current} di {max} e-mail · separale con una virgola o premi Invio",
       "emailPlaceholder": "collega@esempio.com",
-      "linkDescription": "Chiunque abbia questo link può unirsi al tuo team. Il link è valido per 7 giorni.",
+      "linkDescription": "Chiunque abbia questo link può chiedere di unirsi al tuo team. Il link è valido per 7 giorni.",
       "linkFailed": "Impossibile creare il link di invito.",
       "loadingLink": "Generazione del link…",
       "send": "Invia gli inviti",
@@ -4694,7 +4695,7 @@
         "title": "Apertura del tuo spazio di lavoro"
       },
       "invite": {
-        "subtitle": "Condividi il link o invita via email. Puoi farlo anche più tardi.",
+        "subtitle": "Condividi il link o invita via email, ora o più tardi. Approvi ogni persona prima che ottenga l'accesso.",
         "title": "Coinvolgi il tuo team"
       },
       "playbook": {
@@ -5186,6 +5187,7 @@
       "rules": "{count, plural, one {# automazione reagisce a questo modulo:} other {# automazioni reagiscono a questo modulo:}}",
       "title": "Una volta inviato il modulo"
     },
+    "backToAnswers": "Torna alle tue risposte",
     "badge": "Creato con Customermates",
     "blockedBody": "Non è stato possibile inviare il tuo messaggio. Riprova più tardi.",
     "builder": {
@@ -5531,6 +5533,7 @@
       "missing": {
         "average": "Scegli di quale valore fare la media.",
         "input": "Scegli un valore di partenza.",
+        "linked": "Usa un valore di un record collegato o scegli un altro modo di aggiornamento.",
         "max": "Scegli di quale valore prendere il massimo.",
         "min": "Scegli di quale valore prendere il minimo.",
         "mismatch": "Questi valori non si combinano.",
@@ -5575,6 +5578,7 @@
         "savedOnRequest": "Viene salvato su richiesta.",
         "savedWhenChanged": "Viene salvato quando cambia {field}.",
         "savedWhenChangedTo": "Viene salvato quando {field} diventa {value}.",
+        "savedWhenLinked": "Viene salvato quando si sceglie un record collegato e resta fino alla scelta di un altro.",
         "sum": "{field} somma {value} di tutti i {list} collegati.",
         "throughList": "{list} di {via}",
         "typeOver": "Si può sovrascrivere."
@@ -5618,7 +5622,8 @@
         "create": "Salvato alla creazione del record",
         "explicit": "Salvato su richiesta",
         "live": "Sempre aggiornato",
-        "whenChanged": "Salvato quando cambia un campo"
+        "whenChanged": "Salvato quando cambia un campo",
+        "whenLinked": "Salvato quando si sceglie un record collegato"
       },
       "updates": "Aggiornamento"
     },
@@ -6164,7 +6169,8 @@
       "savedOnCreate": "Salvato alla creazione di {list}",
       "savedOnRequest": "Salvato su richiesta",
       "savedWhenChanged": "Salvato quando {field} cambia",
-      "savedWhenChangedTo": "Salvato quando {field} diventa {value}"
+      "savedWhenChangedTo": "Salvato quando {field} diventa {value}",
+      "savedWhenLinked": "Salvato quando si sceglie un record collegato"
     },
     "valueType": "Tipo di valore",
     "yes": "Sì"

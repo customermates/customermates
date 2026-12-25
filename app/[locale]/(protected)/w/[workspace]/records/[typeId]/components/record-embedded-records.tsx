@@ -120,7 +120,7 @@ export const RecordEmbeddedRecords = observer(function RecordEmbeddedRecords({
       "system:assignedTo": t("RecordModel.assignedTo"),
     });
   const parentEditable = () =>
-    Boolean(store.record) && !store.isReadOnly && !store.hasUnsavedChanges && !store.isLoading;
+    Boolean(store.record) && store.acceptsNestedChanges && !store.hasUnsavedChanges && !store.isLoading;
   const [list] = useState(() => {
     const created: EmbeddedRecordsStore = new EmbeddedRecordsStore(
       store.rootStore,
@@ -178,7 +178,7 @@ export const RecordEmbeddedRecords = observer(function RecordEmbeddedRecords({
     else void list.load().catch(reportApplicationError);
   }, [key, list, store.presentation, type.id, firstPage]);
   const parentType = store.presentation.model.types.find((candidate) => candidate.id === parent?.ref.typeId);
-  const editable = parentEditable();
+  const editable = parentEditable() && !store.isReadOnly;
   const canDelete = editable && list.presentation.permittedActions.includes("delete");
   const canCreate = editable && list.presentation.permittedActions.includes("create");
   const canOpen = !store.hasUnsavedChanges && !store.isLoading;

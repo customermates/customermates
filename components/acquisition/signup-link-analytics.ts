@@ -1,3 +1,5 @@
+import type { OnboardingJob } from "@/features/onboarding-funnel/onboarding-job";
+
 import { track } from "@vercel/analytics";
 
 import { SIGNUP_JOB_QUERY_PARAM } from "@/core/acquisition/signup-link";
@@ -5,7 +7,7 @@ import { isSameSiteAgentLink, isSameSiteSignupLink } from "@/features/acquisitio
 
 export const SIGNUP_LINK_EVENT = "Sign-up link";
 
-const AGENT_JOB = "agent";
+const AGENT_JOB: OnboardingJob = "agent";
 
 export function trackSignupLink(href: string, page: Location): void {
   if (isSameSiteAgentLink(href, page.href)) {

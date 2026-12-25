@@ -58,24 +58,43 @@ function TooltipProvider({ delayDuration = 0, ...props }: React.ComponentProps<t
   );
 }
 
+const QUIET_FRAMES_AFTER_FOCUS = 3;
+
+function whenScrollHasSettled(control: Element, onSettled: () => void) {
+  let quietFrames = 0;
+  let frame = requestAnimationFrame(countFrame);
+  function countFrame() {
+    quietFrames += 1;
+    if (quietFrames < QUIET_FRAMES_AFTER_FOCUS) frame = requestAnimationFrame(countFrame);
+    else onSettled();
+  }
+  function startAgain({ target }: Event) {
+    if (target instanceof Node && target.contains(control)) quietFrames = 0;
+  }
+  window.addEventListener("scroll", startAgain, { capture: true });
+  return () => {
+    cancelAnimationFrame(frame);
+    window.removeEventListener("scroll", startAgain, { capture: true });
+  };
+}
+
 const TooltipRootContext = React.createContext({
   hasContent: false,
   isScrollingToFocus: false,
-  waitForFocusScroll: () => {},
+  waitForFocusScroll: (_control: Element) => {},
 });
 
 function Tooltip({ children, ...props }: React.ComponentProps<typeof TooltipPrimitive.Root>) {
   const hasContent = React.Children.toArray(children).some(
     (child) => React.isValidElement(child) && child.type === TooltipContent,
   );
-  const [isScrollingToFocus, setIsScrollingToFocus] = React.useState(false);
+  const [focusedControl, setFocusedControl] = React.useState<Element | null>(null);
   React.useEffect(() => {
-    if (!isScrollingToFocus) return;
-    const frame = requestAnimationFrame(() => setIsScrollingToFocus(false));
-    return () => cancelAnimationFrame(frame);
-  }, [isScrollingToFocus]);
+    if (focusedControl) return whenScrollHasSettled(focusedControl, () => setFocusedControl(null));
+  }, [focusedControl]);
+  const isScrollingToFocus = focusedControl !== null;
   const context = React.useMemo(
-    () => ({ hasContent, isScrollingToFocus, waitForFocusScroll: () => setIsScrollingToFocus(true) }),
+    () => ({ hasContent, isScrollingToFocus, waitForFocusScroll: setFocusedControl }),
     [hasContent, isScrollingToFocus],
   );
   const root = (
@@ -96,7 +115,7 @@ function TooltipTrigger({ onFocus, onPointerMove, ...props }: React.ComponentPro
       onFocus={(event) => {
         if (!event.target.matches(":focus-visible") || eventsClaimedByTooltip.has(event.nativeEvent))
           event.preventDefault();
-        else if (hasContent) waitForFocusScroll();
+        else if (hasContent) waitForFocusScroll(event.currentTarget);
         if (hasContent) eventsClaimedByTooltip.add(event.nativeEvent);
         onFocus?.(event);
       }}

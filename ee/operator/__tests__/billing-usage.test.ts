@@ -14,6 +14,7 @@ import {
   type BillingUsageWorkspaceRow,
 } from "../billing-usage";
 import { billingUsageSummaryCsv } from "../billing-usage-csv";
+import { firstStepsSummary } from "../first-steps";
 
 const SEPTEMBER = billingUsageWindow("2026-09");
 
@@ -304,6 +305,7 @@ describe("workspace billing usage", () => {
       monthComplete: true,
       recordingStartedAt: null,
       subscriptions: { workspaces: 1, paying: 1, groups: [] },
+      firstSteps: firstStepsSummary({ workspaces: [], window: SEPTEMBER, accountsWithoutWorkspace: null }),
       workspaces: [
         workspaceBillingUsage({
           workspace: workspace({

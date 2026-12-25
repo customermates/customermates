@@ -1905,7 +1905,7 @@ const GOLDEN_RESTORE = [
     label: "the service of 104 of them deleted permanently meanwhile",
     records: "537 6c0c1a69d7bd3b37",
     values: "2721 57161ff0c70912cd",
-    dependencies: "2809 4bd2cbd86c27a485",
+    dependencies: "2599 6638d567988a94c1",
     events: "546 654c7b5d7da42b21",
     readable: [
       'Organization/Acme Organization.organization.dealSum r1 {"state":"value","value":{"kind":"decimal","value":"60","currency":null}}',

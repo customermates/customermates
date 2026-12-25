@@ -29,9 +29,13 @@ function row(overrides: Partial<WorkspaceMeasurementRow> = {}): WorkspaceMeasure
     funnelAgentConnectedAt: null,
     funnelChannelConnectedAt: null,
     wizardCompletedAt: null,
+    setupStepCompletedAt: null,
+    savedWizardStep: null,
+    setup: null,
     firstConnectedAccountAt: null,
     firstModelChangeAt: null,
     firstRecordCreatedAt: null,
+    lastRecordCreatedAt: null,
     changeInSecondWeekAt: null,
     ...overrides,
   };

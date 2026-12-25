@@ -999,6 +999,7 @@
     "prompt": "Lis {url}, connecte Customermates à l'adresse {mcp} et configure-le pour mon entreprise. Utilise mon espace de travail existant si j'en ai déjà un.",
     "sidebarDismiss": "Masquer",
     "stepAgent": "Connectez votre agent IA",
+    "stepContacts": "Ajoutez vos contacts",
     "stepInbox": "Connectez votre boîte de réception",
     "stepPlan": "Choisissez une offre"
   },
@@ -4579,10 +4580,10 @@
     "channel": {
       "addAnother": "Ajoutez un autre canal si vos clients vous écrivent aussi ailleurs.",
       "captions": {
-        "google": "Votre boîte Google",
-        "imap": "Toute autre boîte mail",
+        "google": "Votre boîte Google, privée par défaut",
+        "imap": "Toute autre boîte mail, privée par défaut",
         "linkedin": "Messages et contacts, privés par défaut",
-        "outlook": "Microsoft 365 ou Outlook.com"
+        "outlook": "Microsoft 365 ou Outlook.com, privé par défaut"
       },
       "connect": "Connecter",
       "connected": "Connecté",
@@ -4636,7 +4637,7 @@
       },
       "emailCount": "{current} sur {max} adresses · séparez-les par une virgule ou appuyez sur Entrée",
       "emailPlaceholder": "collegue@example.com",
-      "linkDescription": "Toute personne disposant de ce lien peut rejoindre votre équipe. Le lien est valable pendant 7 jours.",
+      "linkDescription": "Toute personne disposant de ce lien peut demander à rejoindre votre équipe. Le lien est valable pendant 7 jours.",
       "linkFailed": "Impossible de créer le lien d’invitation.",
       "loadingLink": "Génération du lien…",
       "send": "Envoyer les invitations",
@@ -4694,7 +4695,7 @@
         "title": "Ouverture de votre espace de travail"
       },
       "invite": {
-        "subtitle": "Partagez le lien ou invitez par e-mail. Vous pouvez aussi le faire plus tard.",
+        "subtitle": "Partagez le lien ou invitez par e-mail, maintenant ou plus tard. Vous approuvez chaque personne avant qu’elle obtienne l’accès.",
         "title": "Faites venir votre équipe"
       },
       "playbook": {
@@ -5186,6 +5187,7 @@
       "rules": "{count, plural, one {# automatisation réagit à ce formulaire :} other {# automatisations réagissent à ce formulaire :}}",
       "title": "Une fois le formulaire soumis"
     },
+    "backToAnswers": "Revenir à vos réponses",
     "badge": "Créé avec Customermates",
     "blockedBody": "Votre message n'a pas pu être envoyé. Réessayez plus tard.",
     "builder": {
@@ -5531,6 +5533,7 @@
       "missing": {
         "average": "Choisissez la valeur dont faire la moyenne.",
         "input": "Choisissez une valeur de départ.",
+        "linked": "Utilisez une valeur d’un enregistrement lié ou choisissez un autre mode de mise à jour.",
         "max": "Choisissez la valeur dont prendre la plus grande.",
         "min": "Choisissez la valeur dont prendre la plus petite.",
         "mismatch": "Ces valeurs ne vont pas ensemble.",
@@ -5575,6 +5578,7 @@
         "savedOnRequest": "La valeur est enregistrée sur demande.",
         "savedWhenChanged": "La valeur est enregistrée quand {field} change.",
         "savedWhenChangedTo": "La valeur est enregistrée quand {field} passe à {value}.",
+        "savedWhenLinked": "La valeur est enregistrée quand un enregistrement lié est choisi et reste jusqu’au choix d’un autre.",
         "sum": "{field} additionne {value} de tous les {list} liés.",
         "throughList": "{list} de {via}",
         "typeOver": "On peut saisir une autre valeur par-dessus."
@@ -5618,7 +5622,8 @@
         "create": "Enregistré à la création de l’enregistrement",
         "explicit": "Enregistré sur demande",
         "live": "Toujours à jour",
-        "whenChanged": "Enregistré quand un champ change"
+        "whenChanged": "Enregistré quand un champ change",
+        "whenLinked": "Enregistré quand un enregistrement lié est choisi"
       },
       "updates": "Mise à jour"
     },
@@ -6164,7 +6169,8 @@
       "savedOnCreate": "Enregistré à la création de {list}",
       "savedOnRequest": "Enregistré sur demande",
       "savedWhenChanged": "Enregistré quand {field} change",
-      "savedWhenChangedTo": "Enregistré quand {field} passe à {value}"
+      "savedWhenChangedTo": "Enregistré quand {field} passe à {value}",
+      "savedWhenLinked": "Enregistré quand un enregistrement lié est choisi"
     },
     "valueType": "Type de valeur",
     "yes": "Oui"

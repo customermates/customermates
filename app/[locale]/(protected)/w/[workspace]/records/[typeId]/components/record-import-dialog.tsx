@@ -290,6 +290,7 @@ export const RecordImportDialog = observer(function RecordImportDialog({
           <FormFooterActions
             editable
             anchorScope="xlsx-import"
+            cancellable={!wizard.summary}
             dirty={wizard.canAdvance}
             saveLabel={
               wizard.step === "result"
@@ -299,8 +300,7 @@ export const RecordImportDialog = observer(function RecordImportDialog({
                   : t("DataTransfer.xlsxImport.next")
             }
             saving={wizard.loading || wizard.running}
-            onCancel={wizard.summary ? undefined : () => close(false)}
-            onRevert={wizard.summary ? () => close(false) : undefined}
+            onCancel={() => close(false)}
             onSave={advanceWizard}
           />
         ) : (

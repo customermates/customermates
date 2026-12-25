@@ -49,7 +49,7 @@ afterAll(async () => {
 });
 
 describeDatabase("record read rule parity", () => {
-  it("agrees between canRead and the SQL read predicate across roles, assignments and parent scopes", async () => {
+  it("agrees between canRead, the SQL read predicate and the search for one readable record across roles, assignments and parent scopes", async () => {
     const seed = await runWithoutTenant(async () => {
       const company = await prisma.company.create({ data: {} });
       companies.push(company.id);
@@ -134,12 +134,15 @@ describeDatabase("record read rule parity", () => {
       const actor = { id: role.user.id, status: role.user.status, role: { ...role.role, permissions: [] } };
       const policy = recordAccessForActor({ actor, grants, model, records: repo, companyId, userId: role.user.id });
       const access = policy.access(model.types.map((type) => type.id));
+      const readable = new Map<string, string[]>();
       for (const ref of refs) {
         const scope = access.get(ref.typeId);
         if (!scope) throw new Error("Missing read scope");
         const stored = await runWithTenant(admin, () => repo.getRecordCompanyWide(ref, { includeTrash: true }));
         if (!stored) throw new Error("Missing record");
         const javascript = await runWithTenant(admin, () => policy.canRead(stored));
+        const inList = readable.get(ref.typeId) ?? [];
+        readable.set(ref.typeId, javascript && !stored.deletedAt ? [...inList, ref.recordId] : inList);
         const record = Prisma.raw('"parity_record"');
         const rows = await runWithoutTenant(() =>
           prisma.$queryRaw<Array<{ readable: boolean }>>(Prisma.sql`
@@ -149,6 +152,16 @@ describeDatabase("record read rule parity", () => {
         compared += 1;
         if (rows[0]?.readable !== javascript)
           mismatches.push(`${role.name} / ${ref.label}: canRead=${javascript} sql=${rows[0]?.readable}`);
+      }
+      for (const [typeId, recordIds] of readable) {
+        const scope = access.get(typeId);
+        if (!scope) throw new Error("Missing read scope");
+        const has = (exceptIds?: string[]) =>
+          runWithTenant(admin, () => repo.hasReadableRecord(typeId, scope, exceptIds));
+        const found = [await has(), await has(recordIds.slice(1)), await has(recordIds)];
+        const expected = [recordIds.length > 0, recordIds.length > 0, false];
+        if (found.join() !== expected.join())
+          mismatches.push(`${role.name} / ${typeId}: hasReadableRecord=${found.join()} expected=${expected.join()}`);
       }
     }
     expect(compared).toBe(ROLES.length * refs.length);

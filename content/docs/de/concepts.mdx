@@ -21,21 +21,25 @@ Die Namen richten sich nach Ihrem Geschäft, Ihre Deal-Liste kann also auch Oppo
 
 ## Wie wird der Gesamtwert eines Deals berechnet? [#how-is-a-deals-total-value-calculated]
 
-Verkaufen Sie Produkte oder Leistungen, gibt die KI-Einrichtung Ihrer Deal-Liste **Positionen**, eine Unterliste: Jede Position gehört zu einem Deal, wird darin bearbeitet, teilt seinen Zugriff und wird mit ihm entfernt. Jede Position hat Angebot, Menge, Einzelpreis und Betrag. **Positionswert = Menge × Einzelpreis**. Der Deal-Wert ist die Summe der Positionswerte; ohne Positionen ist er ein einfacher Geldbetrag. Dasselbe Angebot darf auf mehreren Positionen stehen. Der Einzelpreis ist immer der aktuelle Preis des Angebots und lässt sich nicht überschreiben, siehe [Bevor Sie einen Preis erhöhen](#keep-the-prices-of-won-deals). Jedes Geldfeld trägt seine eigene Währung, und Beträge in verschiedenen Währungen werden nie stillschweigend addiert.
+Verkaufen Sie Produkte oder Leistungen, gibt die KI-Einrichtung Ihrer Deal-Liste **Positionen**, eine Unterliste: Jede Position gehört zu einem Deal, wird darin bearbeitet, teilt seinen Zugriff und wird mit ihm entfernt. Jede Position hat Angebot, Menge, Einzelpreis und Betrag. **Positionswert = Menge × Einzelpreis**. Der Deal-Wert ist die Summe der Positionswerte; ohne Positionen ist er ein einfacher Geldbetrag. Dasselbe Angebot darf auf mehreren Positionen stehen. Den Einzelpreis gibt das Angebot vor; wann er sich ändert, steht unter [Bevor Sie einen Preis erhöhen](#keep-the-prices-of-won-deals). Jedes Geldfeld trägt seine eigene Währung, und Beträge in verschiedenen Währungen werden nie stillschweigend addiert.
 
 Die Summe ist eine konfigurierte Berechnung. Ein Schema-Verwalter kann sie nach einer Vorschau der betroffenen Datensätze und Widgets ändern oder in einen manuellen Wert umwandeln. Fehlender Eingangswert, ein Wert, den Sie nicht sehen dürfen, Null und Berechnungsfehler sind unterschiedliche Zustände. Siehe [gewichtete Pipeline](#how-does-a-weighted-pipeline-work).
 
 ## Bevor Sie einen Preis erhöhen: die Preise gewonnener Deals behalten [#keep-the-prices-of-won-deals]
 
-Ändern Sie den Preis eines Angebots, ändern sich die Positionen aller Deals mit diesem Angebot, auch in Deals, die Sie schon gewonnen haben. In Arbeitsbereichen, die vor der KI-Einrichtung entstanden sind, können Positionen ein Feld **Preisberechnung** haben: **Aktueller Preis** folgt dem Angebot, **Gespeicherter Preis** behält den Preis, der bei der Auswahl erfasst wurde. Um einen Preis zu erhöhen, ohne bestehende Deals zu verändern, lassen Sie das alte Angebot, wie es ist, und legen ein zweites an:
+Eine Position behält den Einzelpreis, den sie bei der Wahl ihres Angebots bekommen hat. Ändern Sie den Preis eines Angebots, bleiben bestehende Deals, wie sie sind; den neuen Preis bekommen nur Positionen, bei denen Sie das Angebot danach wählen. Soll ein offener Deal den neuen Preis bekommen, tippen Sie ihn in den Einzelpreis seiner Position ein. Wählen Sie ein anderes Angebot, ersetzt dessen Preis den Einzelpreis, auch einen eingetippten. Ein Angebot, das Sie nicht mehr verkaufen, können Sie löschen: Seine Positionen bleiben mit ihrem Preis erhalten.
 
-1. Legen Sie in Ihrer Angebotsliste einen Datensatz mit dem neuen Preis an, zum Beispiel **Beratung 2027**.
-2. Wählen Sie in neuen Deals bei den Positionen das neue Angebot. Positionen mit dem alten Angebot behalten ihren Einzelpreis, und ihre Deals behalten ihren Wert.
-3. Soll ein offener Deal den neuen Preis bekommen, öffnen Sie seine Position, wählen das neue Angebot und klicken auf **Speichern**.
+**Früher eingerichtete Workspaces.** Lässt sich der Einzelpreis einer Position nicht überschreiben, folgt er dem Angebot, und ein neuer Preis ändert auch die Positionen von Deals, die Sie schon gewonnen haben. Damit deren Preise bleiben, stellen Sie das Feld um, bevor Sie einen Preis ändern:
 
-Ändern Sie den Preis des alten Angebots danach nicht mehr und löschen Sie es nicht: Seine Positionen beziehen ihren Preis weiterhin von dort.
+1. Öffnen Sie unter **Datenmodell** die Liste **Positionen** und dort das Feld **Einzelpreis**.
+2. Stellen Sie unter **Weitere Optionen** die **Aktualisierung** auf **Gespeichert, wenn ein verknüpfter Datensatz gewählt wird** und schalten Sie **Überschreiben erlauben** ein.
+3. Klicken Sie auf **Speichern**.
 
-Möchten Sie lieber bei einem einzigen Angebot bleiben, können Sie den Preis stattdessen auf jeder Position speichern. Öffnen Sie unter **Datenmodell** die Liste **Positionen** und dort das Feld **Einzelpreis**, stellen Sie unter **Weitere Optionen** die **Aktualisierung** auf **Auf Anfrage gespeichert** und schalten Sie **Überschreiben erlauben** ein. Bestehende Positionen behalten den Preis, den sie in diesem Moment haben. Danach braucht jede neue Position einen Schritt mehr: Öffnen Sie sie, wählen Sie das Angebot, klicken Sie neben dem Einzelpreis auf **Wert erfassen** und dann auf **Speichern**. Eine Position ohne erfassten oder eingetippten Preis hat keinen Einzelpreis und fehlt im Deal-Wert.
+Jede Position behält den Preis, den sie in diesem Moment zeigt; frühere Preise kommen nicht zurück. Wird ein Angebot gelöscht, können dort weiterhin auch seine Positionen gelöscht werden. Öffnen Sie deshalb vor dem Löschen in **Positionen** die Beziehung zu Ihren Angeboten und stellen Sie unter **Beim Löschen** die Auswahl **Beim Löschen des verknüpften Datensatzes** auf **Verknüpfung entfernen**.
+
+Möchten Sie das Feld lieber nicht ändern, lassen Sie das alte Angebot, wie es ist, legen ein zweites mit dem neuen Preis an, zum Beispiel **Beratung 2027**, und wählen in neuen Deals dieses.
+
+In Workspaces, die vor der KI-Einrichtung entstanden sind, können Positionen ein Feld **Preisberechnung** haben: **Aktueller Preis** folgt dem Angebot, **Gespeicherter Preis** behält den Preis, der bei der Auswahl erfasst wurde.
 
 ## Wie verknüpfen Beziehungen Datensätze, etwa einen Kontakt mit mehreren Organisationen? [#how-do-relationships-link-records]
 
@@ -75,7 +79,7 @@ Der Abschnitt **Berechnung** zeichnet die Berechnung von oben nach unten mit den
 
 Der letzte Kasten zeigt den Ergebnistyp und ein Beispiel: einen Datensatz der Liste mit dem Wert, den diese Berechnung ergibt, und einen Pfeil für einen anderen Datensatz. Unter den Kästen beschreibt ein Satz, was das Feld tut, zum Beispiel „Wert summiert Betrag aller verknüpften Positionen.“ Solange etwas fehlt, nennt der Satz es, etwa „Wähle, welcher Wert summiert wird.“, und **Speichern** markiert den unvollständigen Kasten.
 
-**Weitere Optionen** legt die **Aktualisierung** fest: **Immer aktuell**, **Beim Anlegen des Datensatzes gespeichert**, **Gespeichert, wenn sich ein Feld ändert** (mit dem Feld und dem Wert, der es auslöst) oder **Auf Anfrage gespeichert**. Ein gespeicherter Wert kann **Überschreiben erlauben**. Sind verknüpfte Datensätze beteiligt, zeigt **Allen zeigen, die diesen Datensatz (Deal) sehen können** den Wert auch Personen, die die verknüpften Datensätze nicht öffnen dürfen; bei einem einzelnen verknüpften Wert oder einer Summe über einen Datensatz sehen sie genau diesen Wert, deshalb braucht eine Änderung einer solchen Berechnung die Freigabe eines Administrators.
+**Weitere Optionen** legt die **Aktualisierung** fest: **Immer aktuell**, **Beim Anlegen des Datensatzes gespeichert**, **Gespeichert, wenn ein verknüpfter Datensatz gewählt wird** (für eine Berechnung, die einer Beziehung des Datensatzes folgt; die Wahl eines anderen speichert den Wert neu), **Gespeichert, wenn sich ein Feld ändert** (mit dem Feld und dem Wert, der es auslöst) oder **Auf Anfrage gespeichert** (im Datensatz auf **Wert erfassen** und dann auf **Speichern** klicken). Ein gespeicherter Wert kann **Überschreiben erlauben**. Sind verknüpfte Datensätze beteiligt, zeigt **Allen zeigen, die diesen Datensatz (Deal) sehen können** den Wert auch Personen, die die verknüpften Datensätze nicht öffnen dürfen; bei einem einzelnen verknüpften Wert oder einer Summe über einen Datensatz sehen sie genau diesen Wert, deshalb braucht eine Änderung einer solchen Berechnung die Freigabe eines Administrators.
 
 ## Wie werden berechnete Geldbeträge gerundet? [#how-are-calculated-money-values-rounded]
 

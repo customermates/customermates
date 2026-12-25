@@ -64,6 +64,7 @@ vi.mock("@/components/records/record-operation-progress", () => ({ RecordOperati
 vi.mock("@/features/data-transfer/export/use-record-export", () => ({ useRecordExport: () => vi.fn() }));
 vi.mock("../records-page-skeleton", () => ({ RecordsPageSkeleton: nothing }));
 vi.mock("../record-table-columns", () => ({ useRecordCardRenderer: () => nothing, useRecordTableColumns: () => [] }));
+vi.mock("../use-import-request", () => ({ useImportRequest: vi.fn() }));
 vi.mock("../use-record-deletion", () => ({ useRecordDeletion: () => ({ requestDeletion: vi.fn() }) }));
 vi.mock("../record-import-dialog", () => ({ RecordImportDialog: nothing }));
 vi.mock("../record-calendar-view", () => ({ RecordCalendarView: nothing }));

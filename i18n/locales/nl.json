@@ -999,6 +999,7 @@
     "prompt": "Lees {url}, koppel Customermates via {mcp} en richt het in voor mijn bedrijf. Gebruik mijn bestaande werkruimte als ik er al een heb.",
     "sidebarDismiss": "Verbergen",
     "stepAgent": "Koppel je AI-agent",
+    "stepContacts": "Voeg je contactpersonen toe",
     "stepInbox": "Koppel je inbox",
     "stepPlan": "Kies een abonnement"
   },
@@ -4579,10 +4580,10 @@
     "channel": {
       "addAnother": "Voeg nog een kanaal toe als je klanten je ook ergens anders schrijven.",
       "captions": {
-        "google": "Je Google-mailbox",
-        "imap": "Elke andere mailbox",
+        "google": "Je Google-mailbox, standaard alleen voor jou",
+        "imap": "Elke andere mailbox, standaard alleen voor jou",
         "linkedin": "Berichten en contacten, standaard alleen voor jou",
-        "outlook": "Microsoft 365 of Outlook.com"
+        "outlook": "Microsoft 365 of Outlook.com, standaard alleen voor jou"
       },
       "connect": "Koppelen",
       "connected": "Gekoppeld",
@@ -4636,7 +4637,7 @@
       },
       "emailCount": "{current} van {max} e-mailadressen · scheid ze met een komma of druk op Enter",
       "emailPlaceholder": "collega@voorbeeld.nl",
-      "linkDescription": "Iedereen met deze link kan lid worden van je team. De link is 7 dagen geldig.",
+      "linkDescription": "Iedereen met deze link kan vragen om lid te worden van je team. De link is 7 dagen geldig.",
       "linkFailed": "De uitnodigingslink kon niet worden gemaakt.",
       "loadingLink": "Link wordt gegenereerd…",
       "send": "Uitnodigingen versturen",
@@ -4694,7 +4695,7 @@
         "title": "Je workspace wordt geopend"
       },
       "invite": {
-        "subtitle": "Deel de link of nodig uit per e-mail. Dat kan ook later.",
+        "subtitle": "Deel de link of nodig uit per e-mail, nu of later. Je keurt elke persoon goed voordat die toegang krijgt.",
         "title": "Haal je team erbij"
       },
       "playbook": {
@@ -5186,6 +5187,7 @@
       "rules": "{count, plural, one {# automatisering reageert op dit formulier:} other {# automatiseringen reageren op dit formulier:}}",
       "title": "Zodra het formulier is verzonden"
     },
+    "backToAnswers": "Terug naar je antwoorden",
     "badge": "Gemaakt met Customermates",
     "blockedBody": "Je bericht kon niet worden verzonden. Probeer het later opnieuw.",
     "builder": {
@@ -5531,6 +5533,7 @@
       "missing": {
         "average": "Kies van welke waarde je het gemiddelde wilt nemen.",
         "input": "Kies een waarde om mee te beginnen.",
+        "linked": "Gebruik een waarde uit een gekoppeld record of kies een andere manier van bijwerken.",
         "max": "Kies van welke waarde je de grootste wilt vinden.",
         "min": "Kies van welke waarde je de kleinste wilt vinden.",
         "mismatch": "Deze waarden passen niet bij elkaar.",
@@ -5575,6 +5578,7 @@
         "savedOnRequest": "Wordt opgeslagen wanneer iemand erom vraagt.",
         "savedWhenChanged": "Wordt opgeslagen wanneer {field} verandert.",
         "savedWhenChangedTo": "Wordt opgeslagen wanneer {field} verandert naar {value}.",
+        "savedWhenLinked": "Wordt opgeslagen wanneer een gekoppeld record wordt gekozen en blijft staan tot een ander wordt gekozen.",
         "sum": "{field} telt {value} van alle gekoppelde {list} bij elkaar op.",
         "throughList": "{list} van de {via}",
         "typeOver": "Mensen kunnen het overschrijven."
@@ -5618,7 +5622,8 @@
         "create": "Opgeslagen wanneer het record wordt aangemaakt",
         "explicit": "Opgeslagen op verzoek",
         "live": "Altijd actueel",
-        "whenChanged": "Opgeslagen wanneer een veld verandert"
+        "whenChanged": "Opgeslagen wanneer een veld verandert",
+        "whenLinked": "Opgeslagen wanneer een gekoppeld record wordt gekozen"
       },
       "updates": "Bijwerken"
     },
@@ -6164,7 +6169,8 @@
       "savedOnCreate": "Opgeslagen wanneer de {list} wordt aangemaakt",
       "savedOnRequest": "Opgeslagen op verzoek",
       "savedWhenChanged": "Opgeslagen wanneer {field} verandert",
-      "savedWhenChangedTo": "Opgeslagen wanneer {field} verandert naar {value}"
+      "savedWhenChangedTo": "Opgeslagen wanneer {field} verandert naar {value}",
+      "savedWhenLinked": "Opgeslagen wanneer een gekoppeld record wordt gekozen"
     },
     "valueType": "Waardetype",
     "yes": "Ja"

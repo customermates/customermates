@@ -19,6 +19,7 @@ import { runUserAction } from "@/core/errors/report-application-error";
 import { MCP_ENDPOINT_PATH } from "@/features/auth/mcp-resource";
 
 type Props = {
+  afterProviders?: ReactNode;
   backLabel?: string;
   beforeProviders?: ReactNode;
   disabled?: boolean;
@@ -30,6 +31,7 @@ type Props = {
 
 export const AiConnectionFlow = observer(
   ({
+    afterProviders,
     backLabel,
     beforeProviders,
     disabled = false,
@@ -83,6 +85,8 @@ export const AiConnectionFlow = observer(
             onSelect={store.selectProvider}
             onSelectOther={store.selectOtherClient}
           />
+
+          {afterProviders}
         </div>
       );
     }

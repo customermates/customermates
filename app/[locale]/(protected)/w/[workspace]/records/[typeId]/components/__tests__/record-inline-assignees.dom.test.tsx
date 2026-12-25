@@ -164,7 +164,11 @@ it("retains the draft's original version and assignment baseline after a backgro
     assignedUsers: [{ id: "A", firstName: "Original", lastName: "Assignee" }],
   } as unknown as RecordRow;
   const updateRecordAssignees = vi.fn().mockResolvedValue({ saved: false });
-  const records = { items: [initial], updateRecordAssignees } as unknown as RecordsStore;
+  const records = {
+    items: [initial],
+    keepRow: () => () => undefined,
+    updateRecordAssignees,
+  } as unknown as RecordsStore;
   host = document.createElement("div");
   document.body.append(host);
   root = createRoot(host);
@@ -232,6 +236,7 @@ it.each([true, false])(
     const updateRecordAssignees = vi.fn().mockResolvedValue({ saved: false });
     const records = {
       items: [initial],
+      keepRow: () => () => undefined,
       updateRecordAssignees,
       canUpdateRecord: () => true,
       recordColumns: [column],
