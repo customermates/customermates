@@ -171,6 +171,33 @@ describe("xlsx workbook reading", () => {
     },
   );
 
+  it("reads date cells that hold a written date instead of a day number, in Node and the browser reader", async () => {
+    const day = (value: string) => ({ t: "d", v: new Date(value), z: "yyyy-mm-dd" });
+    const book = XLSX.utils.book_new();
+    const cells = [
+      day("2026-03-04T00:00:00Z"),
+      day("1965-03-15T09:30:00Z"),
+      { ...day("2026-05-06T00:00:00Z"), f: "A2+63" },
+      { t: "s", v: "open", f: 'IF(A2>A3,"open",A2)', z: "yyyy-mm-dd" },
+    ];
+    XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet([["Start"], ...cells.map((cell) => [cell])]), "List");
+    const bytes = new Uint8Array(
+      XLSX.write(book, { bookType: "xlsx", type: "array", cellDates: true }) as ArrayBuffer,
+    ).slice().buffer;
+    const values = cells.map((cell) => [cell.v]);
+
+    const result = await readSpreadsheetWorkbook("list.xlsx", bytes);
+    expect(result.ok && result.workbook.sheets[0].rows.map((row) => row.cells)).toEqual(values);
+
+    const require = createRequire(import.meta.url);
+    const { browser } = require("exceljs/package.json") as { browser: string };
+    const BrowserExcelJS = require(`exceljs/${browser}`) as typeof ExcelJS;
+    const workbook = new BrowserExcelJS.Workbook();
+    await workbook.xlsx.load(bytes);
+    const rows = cells.map((_, index) => workbook.worksheets[0].getRow(index + 2).values as unknown[]);
+    expect(rows.map((row) => row.slice(1).map(xlsxCellValue))).toEqual(values);
+  });
+
   const contacts = [
     ["Jürgen", "Müller", "juergen.mueller@example.test", "+49 170 1111111", "Bäckerei Größl", "Grüße aus Köln"],
     ["Ölaf", "Strauß", "oelaf@example.test", "+49 170 2222222", "Äpfel & Söhne", "Straße 5, München"],
