@@ -311,13 +311,17 @@ async function showContactColumns(page: Page): Promise<void> {
   await page.waitForTimeout(800);
 }
 
+const WIKI_TITLE = "#wiki-document-panel input#title";
+
+// the Knowledge Base opens as a map; its list opens a first page by itself, so the scene chooses its own page after that one
 async function openKnowledgePage(page: Page): Promise<void> {
   const dayRates = label("dayRates");
+  await page.locator("#wiki-view-tab-pages").click();
+  await page.locator(WIKI_TITLE).waitFor({ state: "visible", timeout: 20_000 });
   await page.locator("#wiki-pages-panel").getByText(dayRates).first().click();
   await page.waitForFunction(
-    (source) =>
-      new RegExp(source, "iu").test(document.querySelector<HTMLTextAreaElement>("textarea#title")?.value ?? ""),
-    dayRates.source,
+    ({ field, source }) => new RegExp(source, "iu").test(document.querySelector<HTMLInputElement>(field)?.value ?? ""),
+    { field: WIKI_TITLE, source: dayRates.source },
     { timeout: 20_000 },
   );
   await page.waitForTimeout(800);
@@ -326,11 +330,11 @@ async function openKnowledgePage(page: Page): Promise<void> {
 // the width a clip needs to keep the whole wiki page title (a Spanish title is wider than the usual 560 px) with the gutter
 // of that clip on both sides
 async function wikiTitleClipWidth(page: Page, gutter: number): Promise<number> {
-  const textWidth = await page.locator("textarea#title").evaluate((node) => {
+  const textWidth = await page.locator(WIKI_TITLE).evaluate((node) => {
     const style = getComputedStyle(node);
     const context = document.createElement("canvas").getContext("2d")!;
     context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-    return context.measureText((node as HTMLTextAreaElement).value).width + Number.parseFloat(style.paddingLeft);
+    return context.measureText((node as HTMLInputElement).value).width + Number.parseFloat(style.paddingLeft);
   });
   return Math.ceil(textWidth) + 2 * gutter;
 }
@@ -633,7 +637,7 @@ const SHOTS: Shot[] = [
   },
   {
     clip: async (page) => [
-      page.locator("textarea#title"),
+      page.locator(WIKI_TITLE),
       page.locator("#wiki-document-panel .ProseMirror ul.tight").first(),
     ],
     clipWidth: async (page) => Math.max(560, await wikiTitleClipWidth(page, 24)),
@@ -643,7 +647,8 @@ const SHOTS: Shot[] = [
     route: inSolution(CONSULTANTS)("wiki"),
     solution: CONSULTANTS,
     viewport: DESKTOP,
-    within: (page) => page.locator("#wiki-document-panel"),
+    // the document beside the list of pages, so the line between the two stays out of the still
+    within: (page) => page.locator("#wiki-document-panel [data-wiki-document]"),
   },
 ];
 
