@@ -146,6 +146,8 @@ describe("operator MCP tools", () => {
       companyId,
       workspaceLabel: `owner@example.invalid · ${companyId.slice(0, 8)}`,
       ownerEmail: "owner@example.invalid",
+      ownerFirstName: "Olivia",
+      ownerLanguage: "en" as const,
       createdAt: new Date("2026-01-01T00:00:00.000Z"),
       deletedAt: null,
       seatsRecordedFrom: null,
@@ -197,6 +199,7 @@ describe("operator MCP tools", () => {
         ownerEmail: "owner@example.invalid",
       },
     ]);
+    expect(workspaces[0]).toMatchObject({ ownerFirstName: "Olivia", ownerLanguage: "en" });
   });
 
   it("rejects the call server-side with the operator guard when access is revoked after listing", async () => {

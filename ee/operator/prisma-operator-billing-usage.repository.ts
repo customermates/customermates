@@ -17,6 +17,7 @@ import { earliestOf, secondWeekWindow } from "./workspace-activation";
 import { workspaceLabelFor } from "./workspace-label";
 
 const SECOND_WEEK_QUERY_CHUNK = 10;
+const IMPORTS_RECORDED_FROM = new Date("2026-10-14T20:00:00.000Z");
 const RECORD_CHANGE_EVENT_KINDS = ["record.created", "record.updated", "record.deleted", "record.restored"] as const;
 const SetupPositionSchema = StoredSetupInterviewSchema.pick({ reachedQuestion: true, followUps: true, plan: true });
 
@@ -233,7 +234,9 @@ export class PrismaOperatorBillingUsageRepo extends TenantRepository implements 
             : (recordedLabels.get(workspace.companyId) ??
               deletedLabels.get(workspace.companyId) ??
               workspace.companyId.slice(0, 8)),
-        ownerEmail: workspace.deletedAt === null ? (owners.get(workspace.companyId)?.email ?? null) : null,
+        ownerEmail: owners.get(workspace.companyId)?.email ?? null,
+        ownerFirstName: owners.get(workspace.companyId)?.firstName ?? null,
+        ownerLanguage: owners.get(workspace.companyId)?.displayLanguage ?? null,
         createdAt: workspace.createdAt,
         deletedAt: workspace.deletedAt,
         seatsRecordedFrom: workspace.seatsRecordedFrom,
@@ -254,7 +257,7 @@ export class PrismaOperatorBillingUsageRepo extends TenantRepository implements 
     if (workspaces.length === 0) return new Map();
     const companyIds = workspaces.map((workspace) => workspace.companyId);
     const now = new Date();
-    const [companies, accounts, owners, revisions, records, secondWeek, members] = await Promise.all([
+    const [companies, accounts, owners, revisions, records, imports, batches, secondWeek, members] = await Promise.all([
       this.prisma.company.findMany({
         where: { id: { in: companyIds } },
         select: {
@@ -309,6 +312,29 @@ export class PrismaOperatorBillingUsageRepo extends TenantRepository implements 
         _min: { createdAt: true },
         _max: { createdAt: true },
       }),
+      this.prisma.recordMutationReceipt.groupBy({
+        by: ["companyId"],
+        where: {
+          companyId: { in: companyIds },
+          AND: [{ result: { path: ["updated"], gte: 0 } }, { result: { path: ["linked"], gte: 0 } }],
+          NOT: { idempotencyKey: { startsWith: "workspace-setup:", contains: ":sample:" } },
+        },
+        _max: { createdAt: true },
+      }),
+      this.prisma.$queryRaw<Array<{ companyId: string; createdAt: Date }>>`
+        SELECT record."companyId", max(record."createdAt") AS "createdAt"
+        FROM (
+          SELECT
+            r."companyId",
+            r."createdAt",
+            r."createdAt" - lag(r."createdAt") OVER (PARTITION BY r."companyId" ORDER BY r."createdAt") AS "gap"
+          FROM "CrmRecord" AS r
+          JOIN "RecordTypeDefinition" AS t ON t."companyId" = r."companyId" AND t."id" = r."typeId" AND NOT t."embedded"
+          WHERE r."companyId" = ANY(${companyIds}::text[]) AND r."createdAt" < ${IMPORTS_RECORDED_FROM}::timestamp
+        ) AS record
+        WHERE record."gap" <= interval '1 second'
+        GROUP BY record."companyId"
+      `,
       this.firstChangesInSecondWeek(workspaces, now),
       this.prisma.user.findMany({
         where: { companyId: { in: companyIds } },
@@ -338,6 +364,8 @@ export class PrismaOperatorBillingUsageRepo extends TenantRepository implements 
     const firstRevision = new Map(revisions.map((row) => [row.companyId, row._min.createdAt]));
     const firstRecord = new Map(records.map((row) => [row.companyId, row._min.createdAt]));
     const lastRecord = new Map(records.map((row) => [row.companyId, row._max.createdAt]));
+    const lastImport = new Map(imports.map((row) => [row.companyId, row._max.createdAt]));
+    const lastBatch = new Map(batches.map((row) => [row.companyId, row.createdAt]));
 
     return new Map(
       companies.map((company) => {
@@ -373,6 +401,8 @@ export class PrismaOperatorBillingUsageRepo extends TenantRepository implements 
           firstModelChangeAt: firstRevision.get(company.id) ?? null,
           firstRecordCreatedAt: firstRecord.get(company.id) ?? null,
           lastRecordCreatedAt: lastRecord.get(company.id) ?? null,
+          lastImportAt: lastImport.get(company.id) ?? null,
+          lastUnrecordedImportAt: lastBatch.get(company.id) ?? null,
           changeInSecondWeekAt: secondWeek.get(company.id) ?? null,
         };
         return [company.id, row];

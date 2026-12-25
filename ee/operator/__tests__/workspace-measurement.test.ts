@@ -36,6 +36,8 @@ function row(overrides: Partial<WorkspaceMeasurementRow> = {}): WorkspaceMeasure
     firstModelChangeAt: null,
     firstRecordCreatedAt: null,
     lastRecordCreatedAt: null,
+    lastImportAt: null,
+    lastUnrecordedImportAt: null,
     changeInSecondWeekAt: null,
     ...overrides,
   };
