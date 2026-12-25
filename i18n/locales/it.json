@@ -2627,6 +2627,7 @@
     "sidebar": {
       "description": "Mostra la barra laterale per dispositivi mobili.",
       "resize": "Ridimensiona la barra laterale. Trascina o usa i tasti freccia; fai doppio clic o premi Invio per reimpostarla.",
+      "skip": "Vai al contenuto",
       "title": "Barra laterale",
       "toggle": "Mostra o nascondi la barra laterale"
     },
