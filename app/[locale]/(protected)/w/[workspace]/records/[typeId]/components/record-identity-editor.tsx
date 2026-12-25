@@ -30,6 +30,7 @@ import { EntityDetailFieldActions } from "@/components/entity-detail/entity-deta
 import { EntityDetailFieldDragHandle } from "@/components/entity-detail/entity-detail-fields";
 import { CHANNEL_GROUPS, channelGroup, channelLabelKey } from "@/features/records/record-identity-provider";
 import { SelectionOptionsSkeleton } from "@/components/forms/selection-loading";
+import { useTextFieldLock } from "@/components/forms/use-form-field";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useClientReady } from "@/core/utils/use-client-ready";
 import { encodeGetParams } from "@/core/utils/get-params";
@@ -43,7 +44,15 @@ const SOURCE_HINT_KEYS = {
 } as const;
 
 const AddChannelSearchField = observer(
-  ({ store, expanded, disabled }: { store: RecordChannelStore; expanded: boolean; disabled: boolean }) => {
+  ({
+    store,
+    expanded,
+    lock,
+  }: {
+    store: RecordChannelStore;
+    expanded: boolean;
+    lock: ReturnType<typeof useTextFieldLock>;
+  }) => {
     const t = useTranslations();
     const fieldRef = useRef<HTMLDivElement>(null);
     const ready = useClientReady();
@@ -63,8 +72,9 @@ const AddChannelSearchField = observer(
           <CommandPrimitive.Input
             aria-label={t("EntityChannels.addChannel.trigger")}
             className="placeholder:text-muted-foreground flex-1 bg-transparent text-sm outline-none"
-            disabled={disabled || !ready}
+            disabled={lock.isDisabled || !ready}
             placeholder={t("EntityChannels.addChannel.searchPlaceholder")}
+            readOnly={lock.isReadOnly}
             value={store.query}
             onClick={() => store.setOpen(true)}
             onFocus={() => store.setOpen(true)}
@@ -88,6 +98,7 @@ const AddChannelSearchField = observer(
 export const RecordChannelPopover = observer(function RecordChannelPopover({ editor }: { editor: RecordEditorStore }) {
   const t = useTranslations();
   const [store] = useState(() => new RecordChannelStore(editor));
+  const lock = useTextFieldLock({});
 
   useEffect(() => {
     store.reset();
@@ -107,7 +118,7 @@ export const RecordChannelPopover = observer(function RecordChannelPopover({ edi
   return (
     <CommandPrimitive label={t("EntityChannels.addChannel.trigger")} shouldFilter={false}>
       <Popover open={showList} onOpenChange={(next) => store.setOpen(next)}>
-        <AddChannelSearchField disabled={editor.isDisabled} expanded={showList} store={store} />
+        <AddChannelSearchField expanded={showList} lock={lock} store={store} />
 
         <PopoverContent
           align="start"
@@ -271,7 +282,7 @@ export const RecordIdentityEditor = observer(function RecordIdentityEditor({
               );
             }
           },
-          addControl: <RecordChannelPopover editor={store} />,
+          addControl: store.isPermissionReadOnly ? null : <RecordChannelPopover editor={store} />,
         }}
       />
     </EntityDetailField>

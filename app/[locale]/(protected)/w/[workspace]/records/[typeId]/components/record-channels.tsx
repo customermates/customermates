@@ -173,7 +173,7 @@ export const RecordChannels = observer(
         )}
 
         <FormControlRow startAddon={controlStartAddon}>
-          {identifiers.length === 0 && !canEditChannels && (
+          {identifiers.length === 0 && !recordChannels.addControl && (
             <p className="text-muted-foreground text-xs italic">{emptyHint ?? t("EntityChannels.emptyHint")}</p>
           )}
 
@@ -302,7 +302,7 @@ export const RecordChannels = observer(
               );
             })}
 
-            {canEditChannels && recordChannels.addControl}
+            {recordChannels.addControl}
           </div>
         </FormControlRow>
       </div>
