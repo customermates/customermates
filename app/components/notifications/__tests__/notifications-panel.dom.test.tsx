@@ -189,11 +189,18 @@ describe("NotificationsPanel", () => {
     expect(rows()).toHaveLength(1);
   });
 
+  it("offers its filter without pointing to a panel that does not exist", async () => {
+    await render(inbox([notification(1)]));
+
+    expect(container.querySelectorAll("[role='tab']")).toHaveLength(2);
+    expect(container.querySelectorAll("[role='tab'][aria-controls]")).toHaveLength(0);
+  });
+
   it("marks one row read from its inline button and drops it from Unread", async () => {
     harness.markNotificationsReadAction.mockResolvedValue({ ok: true, data: { marked: 1 } });
     await render(inbox([notification(1), notification(2)]));
 
-    await click(rows()[0].querySelector<HTMLButtonElement>("button[aria-label='Notifications.markRead']"));
+    await click(rows()[0].querySelector<HTMLButtonElement>("button[aria-label='Notifications.markReadNamed']"));
 
     expect(harness.markNotificationsReadAction).toHaveBeenCalledWith({ ids: [notification(1).id] });
     expect(rows().map((row) => row.textContent)).toEqual([expect.stringContaining("Title 2")]);

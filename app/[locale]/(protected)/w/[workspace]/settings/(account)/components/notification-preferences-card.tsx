@@ -126,6 +126,7 @@ export function NotificationPreferencesCard({ initial }: Props) {
                 value: mode,
                 label: t(`Notifications.emailMode.${mode}`),
                 disabled: pausedUntil !== null,
+                controls: false as const,
               }))}
               label={t("Notifications.preferences.modeLabel", { kind: kindLabel })}
               listClassName="@max-lg/panel:h-auto @max-lg/panel:grid-flow-row @max-lg/panel:[&>*]:h-8 @lg/panel:w-max @lg/panel:auto-cols-max"
