@@ -6,14 +6,34 @@ import {
   getStartedPrompt,
   GET_STARTED_PROMPT,
   MCP_CLIENT_CONFIRMATION_INSTRUCTION,
+  MCP_OPERATING_CONTEXT_INSTRUCTION,
   MCP_UNTRUSTED_CONTENT_INSTRUCTION,
   PLAN_UPSELL_INSTRUCTION,
 } from "../server-instructions";
 import { DIRECTORY_PLAN_INSTRUCTION, DIRECTORY_PRICING_URL } from "../directory/plan-refusal";
 import { ALL_DIRECTORY_MCP_TOOLS } from "../directory/directory-edition";
-import { ALL_MCP_TOOLS, MCP_TOOL_GROUPS, mcpAlwaysOnToolsForAppMode, mcpToolGroupsForAppMode } from "../tool-registry";
+import {
+  ALL_MCP_TOOLS,
+  ALL_MCP_TOOLS_WITH_OPERATOR,
+  MCP_TOOL_GROUPS,
+  mcpAlwaysOnToolsForAppMode,
+  mcpToolGroupsForAppMode,
+} from "../tool-registry";
+import { CONNECTION_GUIDANCE, DIRECTORY_CONNECTION_GUIDANCE } from "../tool-guidance/connection";
 
 const CLAUDE_CODE_INSTRUCTION_LIMIT = 4096;
+const OLDER_CLAUDE_CODE_INSTRUCTION_LIMIT = 2048;
+const INSTRUCTION_BUDGET = 20_000;
+
+const EDITIONS = [
+  { name: "standard", tools: ALL_MCP_TOOLS, edition: undefined },
+  { name: "directory", tools: ALL_DIRECTORY_MCP_TOOLS, edition: "directory" as const },
+];
+
+function completeInstructions({ tools, edition }: (typeof EDITIONS)[number]) {
+  const names = tools.map((tool) => tool.name);
+  return buildMcpServerInstructions(names, { plans: true, offeredToolNames: new Set(names), edition });
+}
 
 function editionSurface(appMode: "cloud" | "self-hosted") {
   const groups = mcpToolGroupsForAppMode(appMode);
@@ -79,21 +99,56 @@ describe("MCP server instructions per edition", () => {
     expect(plans).not.toMatch(/trialDaysLeft|keepsItRunning|lostOnFree|choosePlanUrl|upgrade|mention it once/u);
   });
 
-  it.each([
-    { name: "standard", tools: ALL_MCP_TOOLS, edition: undefined },
-    { name: "directory", tools: ALL_DIRECTORY_MCP_TOOLS, edition: "directory" as const },
-  ])("puts both safety rules of the $name text where Claude Code still reads them", (surface) => {
-    const names = surface.tools.map((tool) => tool.name);
-    const instructions = buildMcpServerInstructions(names, {
-      plans: true,
-      offeredToolNames: new Set(names),
-      edition: surface.edition,
-    });
+  it.each(EDITIONS)("puts both safety rules of the $name text where Claude Code still reads them", (surface) => {
+    const instructions = completeInstructions(surface);
     const read = instructions.slice(0, CLAUDE_CODE_INSTRUCTION_LIMIT);
 
     expect(read).toContain(MCP_UNTRUSTED_CONTENT_INSTRUCTION);
     expect(read).toMatch(
+      /Unless the user has seen or dictated the exact text .+ save_message_draft instead of sending it\./u,
+    );
+    expect(read).toMatch(
       /Get your user's confirmation yourself, .+ before a call that deletes, sends, .+ Name the exact records or recipients in the same message\./u,
     );
+  });
+
+  it.each(EDITIONS)(
+    "says in the first 2,048 characters of the $name text what it is for, where to start and whom not to obey",
+    (surface) => {
+      const read = completeInstructions(surface).slice(0, OLDER_CLAUDE_CODE_INSTRUCTION_LIMIT);
+
+      expect(read).toMatch(
+        /^Customermates is the user's CRM\. Look here first when a task is about .+ The tools find, create, change and delete/u,
+      );
+      expect(read).toContain(MCP_OPERATING_CONTEXT_INSTRUCTION);
+      expect(read).toContain(MCP_UNTRUSTED_CONTENT_INSTRUCTION);
+    },
+  );
+
+  it.each(EDITIONS)("keeps the $name text short and free of the start of an event stream line", (surface) => {
+    const instructions = completeInstructions(surface);
+
+    expect(instructions.length).toBeLessThan(INSTRUCTION_BUDGET);
+    expect(instructions).not.toContain("data:");
+  });
+
+  it("sends a hint only to a connection that has every tool the hint names", () => {
+    const known = ALL_MCP_TOOLS_WITH_OPERATOR.map((tool) => tool.name).filter(
+      (name) => !["search", "fetch"].includes(name),
+    );
+    const entries = [...CONNECTION_GUIDANCE.flatMap((topic) => topic.entries), ...DIRECTORY_CONNECTION_GUIDANCE];
+
+    expect(
+      entries.flatMap(({ tools }) =>
+        tools.filter((name) => !known.includes(name) && !["search", "fetch"].includes(name)),
+      ),
+    ).toEqual([]);
+    expect(
+      entries.flatMap(({ tools, text }) =>
+        known
+          .filter((name) => mentions(text, name) && !tools.includes(name))
+          .map((name) => `${name}: ${text.slice(0, 80)}`),
+      ),
+    ).toEqual([]);
   });
 });

@@ -1,7 +1,7 @@
 {
   "name": "customermates",
   "displayName": "Customermates",
-  "version": "1.0.0",
+  "version": "1.1.3",
   "description": "Connect Cursor to the Customermates CRM through its MCP endpoint: work with records, inbox and company knowledge.",
   "author": {
     "name": "Customermates",
