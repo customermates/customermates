@@ -2,6 +2,8 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 
+import { usePhoneRequest } from "./phone-request-context";
+
 export const BREAKPOINT_QUERY = {
   sm: "(min-width: 40rem)",
   md: "(min-width: 48rem)",
@@ -23,6 +25,7 @@ function mediaQueryList(query: string) {
 }
 
 export function useMediaQuery(query: string): boolean {
+  const phone = usePhoneRequest();
   const subscribe = useCallback(
     (onStoreChange: () => void) => {
       const list = mediaQueryList(query);
@@ -35,7 +38,7 @@ export function useMediaQuery(query: string): boolean {
   return useSyncExternalStore(
     subscribe,
     () => mediaQueryList(query).matches,
-    () => true,
+    () => !phone,
   );
 }
 
