@@ -107,9 +107,8 @@ export function useAutomationColumns({ model, store, canToggle }: Options): Colu
         header: t("Common.table.columns.lastRunAt"),
         cell: ({ row }) => {
           const { lastRunAt, lastRunStatus } = row.original;
-          if (!lastRunAt || !lastRunStatus) {
+          if (!lastRunAt || !lastRunStatus)
             return <span className="text-subdued text-sm">{t("Automations.neverRun")}</span>;
-          }
           return (
             <span className="flex items-center gap-2">
               <AppChip size="sm" variant={ROUTINE_RUN_STATUS_CHIP_COLOR[lastRunStatus]}>
