@@ -84,7 +84,7 @@ const RULES = {
   buttons: [
     "Primary is ink. One per section, always the trial or the page's main action, with the arrow.",
     "Secondary is a white card button for the human or low-risk alternative (film, demo, talk to Ben).",
-    "Ghost is for navigation-weight actions such as Login. Never two primaries side by side.",
+    "Ghost is for navigation-weight actions such as Sign in. Never two primaries side by side.",
     "Large (46 px, 48 px on phones) in heroes and closing panels; medium in cards; small in the navigation bar.",
   ],
   cards: [
@@ -124,7 +124,7 @@ export default async function BuildingBlocksPage({ params }: StaticLocaleProps) 
             <MarketingButton href="/pricing">Compare plans</MarketingButton>
 
             <MarketingButton href="/auth/signin" variant="ghost">
-              Login
+              Sign in
             </MarketingButton>
           </Specimen>
 
