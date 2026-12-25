@@ -55,6 +55,15 @@ async function waitForStableGeometry(page: Page): Promise<void> {
   await page.mouse.move(0, 0);
 }
 
+// A conversation whose mails grow while it opens can stop above its end; the button it then shows leads there.
+async function goToTheNewestMessage(page: Page): Promise<void> {
+  const button = page.locator('main [data-scroll-return="bottom"]');
+  if (!(await button.isVisible())) return;
+  await button.click();
+  await button.waitFor({ state: "detached", timeout: READY_TIMEOUT_MS });
+  await waitForStableGeometry(page);
+}
+
 export async function newCaptureContext(
   browser: Browser,
   look: CaptureLook,
@@ -104,6 +113,7 @@ export async function openReadyPage(
     { timeout: READY_TIMEOUT_MS },
   );
   await waitForStableGeometry(page);
+  await goToTheNewestMessage(page);
   return page;
 }
 
