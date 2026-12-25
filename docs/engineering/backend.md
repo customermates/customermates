@@ -83,6 +83,21 @@ Wiki mutation server actions return `{ ok: true, data }` or `{ ok: false, failur
 - Since Next 16.4 (the fix for GHSA-pc58-hwjq-p385), `next/dist/server/send-response.js` drops `Content-Length`, `Content-Encoding` and `Transfer-Encoding` from every app route handler response, so a body always goes out chunked. A media player then cannot tell a video's size and treats it as a live stream (WebKit shows an infinite duration and cannot seek). `GET /api/v1/files/[id]/content` therefore answers a browser session's range request for an inline video with a 307 to a presigned storage link (`FileStorageDriver.downloadLink`, S3 and Vercel Blob, 15 minutes, `no-store`) after the usual access check. S3 sets the media type on the link itself; Vercel Blob serves the stored type, so it offers a link only when that type matches the file's (blobs the app wrote before `writeStream` took the media type are stored as `application/octet-stream` and stay served by the app); the database driver has no such link and keeps serving the bytes itself (documented in the self-hosting docs). Do not add a `pages/` directory for this: it switches the App Router navigation hooks to their nullable Pages types across the whole app.
 - On Next 16, `patchFetch` rebuilds a `Request` that is passed together with an init and drops the middle one, and undici's signal following keeps only a `WeakRef` to each `Request`'s controller, so after garbage collection an abort or timeout signal never arrives. In route handlers call `fetch(url, init)` with the signal inside `init`, never `fetch(request, { signal })`, including inside SDK wrappers.
 
+### MCP protocol versions
+
+The server speaks the versions that begin with `initialize` (2025-11-25 and older, the list of `@modelcontextprotocol/sdk` 1.x). The version 2026-07-28 has no such greeting: every request carries its version, and `server/discover` tells what a server offers. Our answer to that call is a refusal on purpose: HTTP 400 with the code `-32000` and the versions we speak. The [standard](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning#backward-compatibility-with-initialization-based-versions) takes exactly this, a 4xx without one of its new error codes, as the sign of an older server, and the client goes on with `initialize`.
+
+- Do not answer with a `DiscoverResult` that lists only the older versions. It would be true, but the standard takes any such result as the sign of a new server. The TypeScript, Python, Go and C# clients still go back to `initialize`; the automatic mode of the Rust client (`rmcp` 3.17; Goose uses it, and Codex when its 2026-07-28 option is on) stops with `NoCompatibleProtocolVersion`, or goes on without `initialize` when it also prefers 2025-11-25. The error `-32022` with a list of older versions stops it as well.
+- Never list 2026-07-28 before the server speaks it: the client then sends every request in the new form and each one is refused.
+
+Speaking 2026-07-28 is a change of its own, and `server/discover` comes with it from the library:
+
+1. `mcp-handler` 2.x with `@modelcontextprotocol/server` 2.x in place of `mcp-handler` 1.x and `@modelcontextprotocol/sdk` 1.x. It serves both kinds of clients from one handler. Tools, prompts and resources are registered in a new form.
+2. The answers we write ourselves in `mcp-route-utils.ts` (rate limits, plan, workspace, too many messages) in both forms: `resultType` in results, the new error codes, 404 for an unknown method.
+3. `ttlMs` and `cacheScope` on `server/discover`, the lists and `resources/read`. The scope is `private` wherever the answer depends on the caller, such as operator tools.
+4. The headers `MCP-Protocol-Version`, `Mcp-Method` and `Mcp-Name` compared with the body, also behind the rewrite of the directory edition.
+5. Transport and browser tests with a client of each kind, on the main, the directory and the workspace address.
+
 ### REST JSON boundary
 
 A documented `application/json` body is required. A named REST handler parses it once, as a straight-line declaration inside its sole outer error boundary:
