@@ -75,11 +75,8 @@ import { approvalTargetRefusal } from "@/ee/agent-chat/agent-approval-guard";
 import { retryAgentFinalization } from "@/ee/agent-chat/agent-finalize-retry";
 import { agentTurnFailureMessageKind, terminalAgentToolFailureMessage } from "@/ee/agent-chat/agent-failure-message";
 import { shouldResumeAgentStreamFailure, shouldRetryAgentStreamFailure } from "@/ee/agent-chat/agent-stream-retry";
-import {
-  agentToolOutcomeStatus,
-  unwrapToolOutput,
-  AGENT_TRANSCRIPT_FORWARDED_EVENTS,
-} from "@/ee/agent-chat/agent-durable-stream";
+import { agentToolOutcomeStatus, AGENT_TRANSCRIPT_FORWARDED_EVENTS } from "@/ee/agent-chat/agent-durable-stream";
+import { unwrapToolOutput } from "@/ee/agent-chat/agent-tool-output";
 import { toAgentContinuationStep, type AgentToolOutcome } from "@/ee/agent-chat/agent-run-limits";
 import {
   AGENT_CONTINUATION_RETAINED_RESPONSE_STEPS,

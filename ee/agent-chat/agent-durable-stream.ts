@@ -7,6 +7,7 @@ import type { AgentActivityStatus } from "./agent-turn-transcript";
 import { AgentVisibleTextStreamSanitizer } from "./agent-output-safety";
 import { internalToolIdentity } from "./tool-identity";
 import { isAgentToolCancellation } from "./agent-tool-cancellation";
+import { isAgentToolErrorOutput, unwrapToolOutput } from "./agent-tool-output";
 import { agentToolProposalHref, agentToolSavedViewHref, agentToolViewProposal } from "./agent-tool-navigation";
 
 export const AGENT_TRANSCRIPT_FORWARDED_EVENTS = [
@@ -30,14 +31,6 @@ type AgentClientEvent = {
   payload: Record<string, unknown>;
 };
 
-const TOOL_ERROR_OUTPUT_TYPES: ReadonlySet<string> = new Set(["error-text", "error-json"]);
-
-function isAgentToolErrorOutput(output: unknown): boolean {
-  if (!output || typeof output !== "object" || Array.isArray(output)) return false;
-  const type = (output as { type?: unknown }).type;
-  return typeof type === "string" && TOOL_ERROR_OUTPUT_TYPES.has(type);
-}
-
 export function agentToolOutcomeStatus(output: unknown): {
   status: AgentActivityStatus;
   failed: boolean;
@@ -51,11 +44,6 @@ export function agentToolOutcomeStatus(output: unknown): {
     return { status: "cancelled", failed: false };
   const failed = Boolean(unwrapped && typeof unwrapped === "object" && (unwrapped as { ok?: unknown }).ok === false);
   return { status: failed ? "error" : "done", failed };
-}
-
-export function unwrapToolOutput(output: unknown) {
-  if (isAgentToolErrorOutput(output)) return output;
-  return output && typeof output === "object" && "value" in output ? (output as { value: unknown }).value : output;
 }
 
 export class AgentDurableStreamReader {
