@@ -13,6 +13,7 @@ import { Action, RoutineTriggerKind } from "@/generated/prisma";
 
 import { AgentChatStoreProvider } from "@/app/components/agent-chat/agent-chat-store-context";
 import { AgentRouteReloadBridge } from "@/app/components/agent-chat/agent-route-reload";
+import { automationPausedReason } from "@/components/automations/automation-paused-reason";
 import { AutomationCanvas } from "@/components/automations/canvas/automation-canvas";
 import { AutomationDrawerShell } from "@/components/automations/canvas/automation-drawer-shell";
 import { AutomationReplayBanner } from "@/components/automations/canvas/automation-replay-summary";
@@ -146,6 +147,10 @@ export const RoutineModal = observer(() => {
   const canPause = routineModalStore.canAdministerOtherRoutine && Boolean(form.enabled);
   const owner = form.owner ?? (isExistingRoutine ? null : routineModalStore.rootStore.userStore.user);
   const latestRunAt = routineModalStore.latestRunAt;
+  const disabledReason = automationPausedReason({
+    enabled: form.enabled,
+    disabledReason: routineModalStore.disabledReason,
+  });
 
   const settings = <RoutineConfigurationPane store={routineModalStore} onPause={confirmPause} />;
   const panel = openRun ? (
@@ -249,6 +254,13 @@ export const RoutineModal = observer(() => {
             : t("AutomationRules.neverRun"),
         }}
         name={(form.name ?? "").trim() || t("AutomationRules.builder.titleNew")}
+        notices={
+          disabledReason && (
+            <p className="text-xs text-warning-soft-foreground" data-automation-paused-reason={disabledReason}>
+              {t(`AutomationRules.disabledReason.${disabledReason}`)}
+            </p>
+          )
+        }
         panel={<AppForm store={routineModalStore}>{panel}</AppForm>}
         panelLabel={t("RoutineModal.tabsLabel")}
         sheetOpen={selected !== null}

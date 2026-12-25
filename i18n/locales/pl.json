@@ -1158,10 +1158,12 @@
       "webhookNotSubscribed": "Webhook nie ma wybranego zdarzenia automatyzacji."
     },
     "disabledReason": {
+      "adminPaused": "Wyłączona przez administratora. Ponownie włączyć może ją tylko jej właściciel.",
       "disabledByUser": "Wyłączona.",
       "ownerInactive": "Wyłączona, bo jej właściciel nie jest już aktywnym członkiem.",
       "ownerMissing": "Wyłączona, bo nie ma właściciela.",
-      "planPaused": "Wyłączona, bo plan pozwala na mniej aktywnych automatyzacji. Włączy się ponownie, gdy plan na to pozwoli."
+      "planPaused": "Wyłączona, bo plan pozwala na mniej aktywnych automatyzacji. Włączy się ponownie, gdy plan na to pozwoli.",
+      "repeatedFailures": "Wyłączona, bo wszystkie ostatnie uruchomienia się nie powiodły. Sprawdź uruchomienia, usuń przyczynę i włącz ją ponownie."
     },
     "effect": {
       "agent": "Poproś agenta",
@@ -1385,6 +1387,13 @@
         "title": "Ustaw pole"
       },
       "title": "Dodaj krok"
+    },
+    "pausedReason": {
+      "adminPaused": "Wstrzymana przez administratora",
+      "ownerInactive": "Właściciel już nieaktywny",
+      "ownerMissing": "Brak właściciela",
+      "planPaused": "Plan pozwala na mniej",
+      "repeatedFailures": "Ostatnie uruchomienia nieudane"
     },
     "preview": {
       "alreadyFired": "{count, plural, one {# rekord został już obsłużony} few {# rekordy zostały już obsłużone} many {# rekordów zostało już obsłużonych} other {# rekordu zostało już obsłużonych}}",

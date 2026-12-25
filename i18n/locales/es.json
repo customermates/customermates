@@ -1158,10 +1158,12 @@
       "webhookNotSubscribed": "El webhook no ha seleccionado el evento de las automatizaciones."
     },
     "disabledReason": {
+      "adminPaused": "Desactivada por un administrador. Solo su propietario puede activarla de nuevo.",
       "disabledByUser": "Desactivada.",
       "ownerInactive": "Desactivada porque su propietario ya no es un miembro activo.",
       "ownerMissing": "Desactivada porque no tiene propietario.",
-      "planPaused": "Desactivada porque el plan permite menos automatizaciones activas. Se activa de nuevo cuando el plan lo permite."
+      "planPaused": "Desactivada porque el plan permite menos automatizaciones activas. Se activa de nuevo cuando el plan lo permite.",
+      "repeatedFailures": "Desactivada porque sus últimas ejecuciones han fallado todas. Revisa sus ejecuciones, corrige la causa y actívala de nuevo."
     },
     "effect": {
       "agent": "Pedírselo a un agente",
@@ -1385,6 +1387,13 @@
         "title": "Establecer un campo"
       },
       "title": "Añadir un paso"
+    },
+    "pausedReason": {
+      "adminPaused": "Pausada por un administrador",
+      "ownerInactive": "Propietario ya no activo",
+      "ownerMissing": "Sin propietario",
+      "planPaused": "El plan permite menos",
+      "repeatedFailures": "Últimas ejecuciones fallidas"
     },
     "preview": {
       "alreadyFired": "{count, plural, one {# registro ya se ha procesado} other {# registros ya se han procesado}}",

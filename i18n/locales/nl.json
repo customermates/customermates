@@ -1158,10 +1158,12 @@
       "webhookNotSubscribed": "De webhook heeft de gebeurtenis voor automatiseringen niet geselecteerd."
     },
     "disabledReason": {
+      "adminPaused": "Uitgeschakeld door een beheerder. Alleen de eigenaar kan de automatisering weer inschakelen.",
       "disabledByUser": "Uitgeschakeld.",
       "ownerInactive": "Uitgeschakeld omdat de eigenaar geen actief lid meer is.",
       "ownerMissing": "Uitgeschakeld omdat de automatisering geen eigenaar heeft.",
-      "planPaused": "Uitgeschakeld omdat het abonnement minder actieve automatiseringen toestaat. De automatisering wordt weer ingeschakeld zodra het abonnement dat toelaat."
+      "planPaused": "Uitgeschakeld omdat het abonnement minder actieve automatiseringen toestaat. De automatisering wordt weer ingeschakeld zodra het abonnement dat toelaat.",
+      "repeatedFailures": "Uitgeschakeld omdat de laatste uitvoeringen allemaal zijn mislukt. Bekijk de uitvoeringen, verhelp de oorzaak en schakel de automatisering weer in."
     },
     "effect": {
       "agent": "Een agent vragen",
@@ -1385,6 +1387,13 @@
         "title": "Een veld instellen"
       },
       "title": "Een stap toevoegen"
+    },
+    "pausedReason": {
+      "adminPaused": "Gepauzeerd door een beheerder",
+      "ownerInactive": "Eigenaar niet meer actief",
+      "ownerMissing": "Geen eigenaar",
+      "planPaused": "Abonnement staat minder toe",
+      "repeatedFailures": "Laatste uitvoeringen mislukt"
     },
     "preview": {
       "alreadyFired": "{count, plural, one {# record is al uitgevoerd} other {# records zijn al uitgevoerd}}",
