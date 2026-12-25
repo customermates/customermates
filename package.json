@@ -190,7 +190,7 @@
     "agent:refresh-pricing": "tsx scripts/refresh-agent-model-pricing.ts",
     "basemap:generate": "node scripts/generate-basemap.mjs",
     "billing:migration-dry-run": "tsx scripts/billing/migration-dry-run.ts",
-    "billing:migration-rebind": "tsx scripts/billing/migration-rebind.ts",
+    "billing:migration-rebind": "tsx --import ./scripts/lib/register-script-hooks.mjs scripts/billing/migration-rebind.ts",
     "billing:stripe-catalog": "tsx scripts/billing/stripe-catalog.ts",
     "billing:verify-catalog": "tsx scripts/verify-billing-catalog.ts",
     "build": "prisma generate && yarn openapi:generate && yarn raw-docs:generate && yarn mcp:generate-card && yarn templates:generate && NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=${NEXT_BUILD_HEAP_MB:-9216}\" next build --webpack",
