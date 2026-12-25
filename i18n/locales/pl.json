@@ -892,7 +892,7 @@
       "failed": "Niepowodzenie",
       "queued": "W kolejce",
       "running": "W toku",
-      "succeeded": "Zakończono",
+      "succeeded": "Zakończone sukcesem",
       "timedOut": "Przekroczono czas"
     },
     "title": "Ostatnie uruchomienia agentów",
@@ -1182,7 +1182,6 @@
       "title": "Uruchomienia „{name}”"
     },
     "lastRun": "Ostatnie uruchomienie {time}",
-    "neverRun": "Jeszcze nie uruchomiona",
     "new": "Nowa automatyzacja",
     "notificationKind": {
       "dueToday": "Termin dziś",
@@ -1219,7 +1218,7 @@
     },
     "remindBefore": "Przypomnij mi: {field}",
     "status": {
-      "applied": "Zakończone",
+      "applied": "Zakończone sukcesem",
       "failed": "Niepowodzenie",
       "queued": "W kolejce",
       "running": "W toku",
@@ -1303,7 +1302,6 @@
       "addHere": "Dodaj tutaj krok",
       "addStep": "Dodaj krok",
       "agentPlaceholder": "Napisz, co ma zrobić agent",
-      "agentStep": "Poproś agenta",
       "chooseEvents": "Wybierz zdarzenia, które ją uruchamiają",
       "closeStep": "Zamknij krok",
       "copyName": "{name} (kopia)",
@@ -2172,7 +2170,7 @@
       "routineAdminRequired": "Tylko administrator może wstrzymywać lub usuwać zaplanowane automatyzacje.",
       "routineAiWorkPaused": "Praca AI jest wstrzymana przez Customermates. Administratorzy nie mogą jej wznowić; spróbuj ponownie po wznowieniu usługi przez Customermates.",
       "routineDeleteHasRunningRun": "Zanim usuniesz tę automatyzację, poczekaj na zakończenie aktywnego uruchomienia.",
-      "routineEditNotOwner": "Tylko właściciel automatyzacji może zmieniać jej konfigurację oraz ją włączać i wyłączać.",
+      "routineEditNotOwner": "Tylko właściciel automatyzacji może ją zmienić lub włączyć.",
       "routineLimitReached": "Limit zaplanowanych automatyzacji w Twoim planie to {limit} na użytkownika. Przejdź na wyższy plan, aby mieć większy limit.",
       "routineNotFound": "Nie znaleziono ID automatyzacji lub brak do niej dostępu.",
       "routineOwnerIneligible": "Właściciel automatyzacji musi być aktywnym członkiem tej przestrzeni roboczej.",
@@ -2354,7 +2352,7 @@
         "allowed": "Linki publiczne dozwolone",
         "blocked": "Linki publiczne wyłączone",
         "created": "Link publiczny utworzony",
-        "revoked": "Link publiczny cofnięty"
+        "revoked": "Link publiczny wyłączony"
       },
       "record": {
         "created": "Rekord utworzony",
@@ -2662,7 +2660,7 @@
         "displayName": "Nazwa wyświetlana",
         "email": "E-mail",
         "emailAddress": "Adres e-mail",
-        "enabled": "Włączony",
+        "enabled": "Aktywna",
         "entity": "Rekord",
         "event": "Zdarzenie",
         "events": "Zdarzenia",
@@ -5056,7 +5054,6 @@
     "next": "Następny okres",
     "noEndDate": "Jedna data",
     "noSources": "Wybierz daty z list, aby zbudować kalendarz.",
-    "openList": "Otwórz na liście",
     "openProvider": "Otwórz połączony kalendarz",
     "personalCalendars": "Moje połączone kalendarze",
     "previous": "Poprzedni okres",
@@ -5190,7 +5187,6 @@
   },
   "PublicForm": {
     "afterSubmit": {
-      "add": "Dodaj automatyzację",
       "createRecord": "Utwórz rekord na liście {list}",
       "noRules": "Żadna automatyzacja nie reaguje jeszcze na ten formularz.",
       "notify": "Powiadom: {who}",
@@ -5987,7 +5983,7 @@
     "onSourceDelete": "Gdy ten rekord zostanie usunięty",
     "onTargetDelete": "Gdy powiązany rekord zostanie usunięty",
     "openDetails": "Otwórz szczegóły",
-    "openList": "Otwórz listę",
+    "openList": "Otwórz na liście",
     "openPage": "Otwórz stronę",
     "openRecord": "Otwórz: {name}",
     "operation": "Obliczenie",
@@ -6343,7 +6339,6 @@
       },
       "title": "Brak uruchomień"
     },
-    "never": "Nigdy",
     "owner": "Właściciel",
     "ownerOnlyEdit": "Ta automatyzacja jest dla Ciebie tylko do odczytu. Działa wyłącznie jako {owner}, a ta osoba może ją edytować lub wstrzymać. Administratorzy mogą ją jedynie wstrzymać lub usunąć.",
     "ownerPermissionReadOnly": "Twoja rola pozwala przeglądać tę automatyzację i jej uruchomienia, ale nie zmieniać jej ani testować.",
@@ -7203,7 +7198,7 @@
     "bodyTemplateDescription": "Opcjonalny szablon JSON dla treści żądania, dla odbiorców oczekujących stałej struktury. Pozostaw puste, aby wysyłać standardową kopertę zdarzenia.",
     "currentUser": "Ty",
     "disabled": "Wyłączony",
-    "enabled": "Włączony",
+    "enabled": "Aktywny",
     "headersDescription": "Opcjonalne nagłówki wysyłane z każdą dostawą, po jednym w wierszu w formacie Nazwa: wartość. Używaj ich dla odbiorców wymagających własnego uwierzytelniania. Nagłówka Content-Type i nagłówka podpisu nie można nadpisać.",
     "newTitle": "Nowy webhook",
     "ownerHelp": "Każdy webhook ma właściciela, początkowo członka, który go utworzył. Każda dostawa podlega bieżącemu dostępowi właściciela, a webhook zostaje wstrzymany, gdy właściciel opuści przestrzeń roboczą lub straci dostęp.",

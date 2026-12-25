@@ -690,6 +690,10 @@ const AUTOMATION_SITE_CONSUMERS: ReadonlyArray<readonly [string, readonly string
     AUTOMATION_KEYS("trigger", [...AUTOMATION_TRIGGER_KINDS, "formSubmitted", "webhookReceived", "bookingChanged"]),
   ],
   [
+    `${AUTOMATIONS_DIRECTORY}/automation-canvas-steps.ts :: t :: effect.\${kind}`,
+    AUTOMATION_KEYS("effect", AUTOMATION_EFFECT_KINDS),
+  ],
+  [
     `${AUTOMATIONS_DIRECTORY}/automation-runs-pane.tsx :: t :: effect.\${effect.kind}`,
     AUTOMATION_KEYS("effect", AUTOMATION_EFFECT_KINDS),
   ],

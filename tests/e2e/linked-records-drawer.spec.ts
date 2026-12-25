@@ -48,7 +48,7 @@ test("shows a relationship's linked records in a drawer table and opens them or 
     await drawer.getByRole("button", { name: "Close", exact: true }).click();
   }
   await clickHydrated(page.getByRole("button", { name: /^\+\d+ more$/ }));
-  await drawer.getByRole("link", { name: "Open list", exact: true }).click();
+  await drawer.getByRole("link", { name: "Open in list", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/records/${dealTypeId}\\?`));
   await expect(drawer).toHaveCount(0);
   await expect(page.getByText(isMobile ? /of 30/ : "1-25 of 30")).toBeVisible();

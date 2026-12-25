@@ -19,7 +19,7 @@ vi.mock("next-intl", () => ({
   useTranslations: () => (key: string, values?: { count?: number; value?: string }) => {
     const translations: Record<string, string> = {
       "Common.actions.remove": "Remove",
-      "Common.ariaLabels.selectOption": "Select an option",
+      "Common.ariaLabels.selectOption": "Choose an option",
       "Common.filters.selectionLimit": `Select up to ${values?.count ?? 0}`,
       "Common.filters.unavailableValue": "Filter not available",
       "Common.inputs.addOption": `Add ${values?.value ?? ""}`,

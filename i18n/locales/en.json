@@ -49,7 +49,7 @@
       "debounceSeconds": "Debounce",
       "delete": "Moved to Trash",
       "deletePermanently": "Permanently deleted",
-      "disabledReason": "Disabled reason",
+      "disabledReason": "Reason for switching off",
       "effectiveAt": "Effective from",
       "isNewCompany": "First user in the workspace",
       "leftAt": "Left the workspace",
@@ -826,7 +826,7 @@
       "history": "Chat history",
       "imageNotAvailable": "Image not available",
       "linkCopied": "Link copied",
-      "loadChatFailed": "The chat couldn’t be loaded. Select it again to retry.",
+      "loadChatFailed": "The chat couldn’t be loaded. Choose it again to retry.",
       "loadingChat": "Loading chat…",
       "loadingOlderMessages": "Loading older messages",
       "loadMoreChats": "Load more chats",
@@ -876,7 +876,7 @@
       "planRequired": "Running agents on your own key is not included in the current plan",
       "provider": "The provider returned an error ({code})",
       "queueExpired": "No runner or agent picked the run up within 15 minutes",
-      "ruleInactive": "The automation was turned off or deleted before the run started",
+      "ruleInactive": "The automation was switched off or deleted before the run started",
       "runnerFailed": "The CLI on the runner failed",
       "runnerFailedDetail": "The CLI on the runner failed: {detail}",
       "runnerRevoked": "The runner was revoked",
@@ -892,7 +892,7 @@
       "failed": "Failed",
       "queued": "Queued",
       "running": "Running",
-      "succeeded": "Completed",
+      "succeeded": "Succeeded",
       "timedOut": "Timed out"
     },
     "title": "Recent agent runs",
@@ -966,7 +966,7 @@
   },
   "AgentsPage": {
     "allRuns": "All runs in Automations",
-    "description": "Pick one per automation. Set up as many as you like here.",
+    "description": "Choose one per automation. Set up as many as you like here.",
     "keyChecked": "checked {date}",
     "keyCount": "{count, plural, one {# key} other {# keys}}",
     "keyLastUsed": "last used {date}",
@@ -1001,7 +1001,7 @@
     "stepAgent": "Connect your AI agent",
     "stepContacts": "Add your contacts",
     "stepInbox": "Connect your inbox",
-    "stepPlan": "Pick a plan"
+    "stepPlan": "Choose a plan"
   },
   "ApiKeyModal": {
     "addDescription": "Create a key for your own integration, or choose an AI client for guided setup.",
@@ -1011,7 +1011,7 @@
     "keyCreated": "API key created successfully",
     "keyWarning": "Make sure to copy this key now. You won't be able to see it again. The key should only be used with caution because others could impersonate you if the key gets lost.",
     "newTitle": "New API key",
-    "quickDescription": "Pick the AI you use and we'll show only the setup it needs.",
+    "quickDescription": "Choose the AI you use and we'll show only the setup it needs.",
     "quickTitle": "Quick connections",
     "standardDescription": "Choose a name and an optional expiration date.",
     "standardTitle": "Standard API key",
@@ -1069,7 +1069,7 @@
     "oauthCodeVerificationFailed": "The sign-in could not be verified. Please try again.",
     "oauthProviderNotFound": "This sign-in provider is not available.",
     "payloadExpired": "The sign-in took too long. Please try again.",
-    "signupDisabled": "Registration with this provider is disabled.",
+    "signupDisabled": "Registration with this provider is switched off.",
     "stateMismatch": "The sign-in session did not match. Please try again.",
     "unableToCreateSession": "Your session could not be created. Please try again.",
     "unableToCreateUser": "Your account could not be created. Please try again.",
@@ -1155,7 +1155,7 @@
       "unexpectedError": "Something went wrong on our side.",
       "webhookDisabled": "The webhook is switched off.",
       "webhookMissing": "The webhook no longer exists.",
-      "webhookNotSubscribed": "The webhook has not selected the event for automations."
+      "webhookNotSubscribed": "The webhook does not subscribe to the event for automations."
     },
     "disabledReason": {
       "adminPaused": "Switched off by an admin. Only its owner can switch it on again.",
@@ -1182,7 +1182,6 @@
       "title": "Runs of “{name}”"
     },
     "lastRun": "Last run {time}",
-    "neverRun": "Not run yet",
     "new": "New automation",
     "notificationKind": {
       "dueToday": "Due today",
@@ -1219,7 +1218,7 @@
     },
     "remindBefore": "Remind me about {field}",
     "status": {
-      "applied": "Done",
+      "applied": "Succeeded",
       "failed": "Failed",
       "queued": "Queued",
       "running": "Running",
@@ -1295,7 +1294,7 @@
       "runsTab": "Runs",
       "switchOn": "Switch on",
       "webhook": "Webhook",
-      "webhookNoneSubscribed": "No webhook has selected the event for automations yet. Select it in the settings of a webhook.",
+      "webhookNoneSubscribed": "No webhook subscribes to the event for automations yet. Choose it in the settings of a webhook.",
       "webhookRestricted": "Your role cannot see the webhooks of this workspace, so this step keeps the webhook it has.",
       "when": "When"
     },
@@ -1303,7 +1302,6 @@
       "addHere": "Add a step here",
       "addStep": "Add step",
       "agentPlaceholder": "Write what the agent should do",
-      "agentStep": "Ask the agent",
       "chooseEvents": "Choose the events that start it",
       "closeStep": "Close step",
       "copyName": "{name} (copy)",
@@ -1530,7 +1528,7 @@
       "option": "An option used here is no longer available. Choose another one.",
       "runner": "The runner chosen here is no longer available. Choose another one.",
       "webhook": "The webhook chosen here is switched off or no longer exists. Choose another one.",
-      "webhookEvent": "The webhook chosen here has not selected the event for automations, so this step would be skipped. Select the event on the webhook or choose another one."
+      "webhookEvent": "The webhook chosen here does not subscribe to the event for automations, so this step would be skipped. Choose the event on the webhook or choose another one."
     }
   },
   "Booking": {
@@ -1751,7 +1749,7 @@
     },
     "resolve": "Go to “{query}”",
     "resolveNoCredits": "You have no AI credits left, so this request can't be resolved.",
-    "resolveUnavailable": "Resolving requests isn't available right now. Pick a result or try again later.",
+    "resolveUnavailable": "Resolving requests isn't available right now. Choose a result or try again later.",
     "resolving": "Finding the best match…",
     "synonyms": {
       "action": {
@@ -1867,7 +1865,7 @@
       "breadcrumb": "Breadcrumb",
       "explainField": "About {field}",
       "hidePassword": "Hide password",
-      "selectOption": "Select an option",
+      "selectOption": "Choose an option",
       "showPassword": "Show password",
       "switchToBoardViewDisabled": "This list has no field to group by",
       "switchToCalendarViewDisabled": "This list has no date field for a calendar",
@@ -2172,7 +2170,7 @@
       "routineAdminRequired": "Only an admin can pause or delete scheduled automations.",
       "routineAiWorkPaused": "AI work is paused by Customermates. Workspace admins cannot resume it; try again after Customermates resumes service.",
       "routineDeleteHasRunningRun": "Wait for the active run to finish before deleting this automation.",
-      "routineEditNotOwner": "Only the automation owner can change its setup or activation.",
+      "routineEditNotOwner": "Only the owner of an automation can change it or switch it on.",
       "routineLimitReached": "Your plan includes {limit} scheduled automations per user. Upgrade your plan for a higher allowance.",
       "routineNotFound": "Automation ID not found or not accessible.",
       "routineOwnerIneligible": "The owner of the automation must be an active member of this workspace.",
@@ -2187,7 +2185,7 @@
       "routinesRequirePlan": "Scheduled automations are not included in the Free plan. Upgrade to Starter ({price} per user per month) to use them.",
       "routineTestRequiresEnabled": "Switch on the automation before testing it.",
       "routineTimeZoneInvalid": "That time zone is not supported.",
-      "routineTriggerEventsRequired": "Select at least one event for this automation.",
+      "routineTriggerEventsRequired": "Choose at least one event for this automation.",
       "salesNavigatorNotAvailable": "This LinkedIn account doesn't have Sales Navigator connected.",
       "salesNavigatorRequiresLinkedin": "Sales Navigator requires a connected LinkedIn account, but this account is {provider}.",
       "sendEmailTargetRequired": "Choose a conversation or an account to send from.",
@@ -2230,9 +2228,9 @@
       "webhookDeliveryInProgress": "This delivery is still being sent. Resend it once it has succeeded or failed.",
       "webhookDeliveryNotFound": "Webhook delivery ID not found or not accessible.",
       "webhookDestinationNotAllowed": "This destination is not allowed. Use a public address.",
-      "webhookDisabled": "This webhook is turned off or no longer subscribes to this event. Turn it on or subscribe to the event, then resend.",
+      "webhookDisabled": "This webhook is switched off or no longer subscribes to this event. Switch it on or subscribe to the event, then resend.",
       "webhookEndpointInvalid": "Enter an HTTP or HTTPS webhook URL with a valid host and no username or password.",
-      "webhookEventsRequired": "Select at least one event.",
+      "webhookEventsRequired": "Choose at least one event.",
       "webhookHeaderNameInvalid": "Header names may only contain letters, digits and HTTP token characters.",
       "webhookHeaderNameReserved": "This header is set automatically and cannot be overridden.",
       "webhookHeadersRequireHttps": "Custom headers require an HTTPS endpoint.",
@@ -2240,9 +2238,9 @@
       "webhookHeadersTooMany": "Too many headers.",
       "webhookHeaderValueInvalid": "Header values may only contain Latin-1 text, without line breaks or control characters.",
       "webhookNotFound": "Webhook ID not found or not accessible.",
-      "webhookTriggerRequired": "Choose which field changes or conditions trigger this webhook before turning it back on.",
+      "webhookTriggerRequired": "Choose which field changes or conditions trigger this webhook before switching it back on.",
       "webhookUrlTooLong": "Use a webhook URL with at most {maximum} characters.",
-      "widgetDisplayTypeUnsupported": "This chart style does not fit the selected grouping. Choose another style or change the grouping.",
+      "widgetDisplayTypeUnsupported": "This chart style does not fit the chosen grouping. Choose another style or change the grouping.",
       "widgetKindImmutable": "A widget's type cannot be changed after it is created.",
       "widgetLayoutChanged": "The dashboard changed in the meantime. It was reloaded, so arrange the widgets again.",
       "widgetLayoutOverlap": "This position overlaps another widget. Choose a free spot on the 12-column grid or leave the layout out to place the widget automatically.",
@@ -2352,9 +2350,9 @@
       },
       "public_link": {
         "allowed": "Public links allowed",
-        "blocked": "Public links turned off",
+        "blocked": "Public links switched off",
         "created": "Public link created",
-        "revoked": "Public link turned off"
+        "revoked": "Public link switched off"
       },
       "record": {
         "created": "Record created",
@@ -2505,8 +2503,8 @@
         "webhookDeliveries": "URL or event",
         "webhooks": "URL"
       },
-      "selectionLimit": "You can select up to {count} values.",
-      "selectOperator": "Select a condition…",
+      "selectionLimit": "You can choose up to {count} values.",
+      "selectOperator": "Choose a condition…",
       "unavailableValue": "Filter not available"
     },
     "imageAlt": {
@@ -2522,8 +2520,8 @@
       "confirmEmail": "Confirm email",
       "confirmPassword": "Confirm password",
       "country": "Country",
-      "datePlaceholder": "Pick a date",
-      "dateRangePlaceholder": "Pick a range",
+      "datePlaceholder": "Choose a date",
+      "dateRangePlaceholder": "Choose a range",
       "description": "Description",
       "displayLanguage": "Display language",
       "displayOptions": {
@@ -2662,7 +2660,7 @@
         "displayName": "Display name",
         "email": "Email",
         "emailAddress": "Email address",
-        "enabled": "Enabled",
+        "enabled": "Active",
         "entity": "Record",
         "event": "Event",
         "events": "Events",
@@ -3021,7 +3019,7 @@
     "automation": {
       "agent": "Agent",
       "ai": "Create with AI",
-      "blankDescription": "An empty chain. Pick a trigger, then add steps.",
+      "blankDescription": "An empty chain. Choose a trigger, then add steps.",
       "exact": "Exact",
       "placeholder": "Describe what should happen, or search templates"
     },
@@ -3092,7 +3090,7 @@
       "kind": {
         "activityTimelineDescription": "Follow record changes, messages, and account or calendar activity in time order.",
         "change": "Choose another widget",
-        "description": "Pick a format and choose the data yourself.",
+        "description": "Choose a format and the data yourself.",
         "scratchTitle": "Start from scratch",
         "title": "Choose a widget"
       },
@@ -3259,7 +3257,7 @@
       "leftOut": "{count, plural, one {# column is} other {# columns are}} left out: {columns}.",
       "linksStayEmpty": "Those links stay empty.",
       "lookupFailed": "The existing records could not be loaded. Close the dialog and try again.",
-      "mappingHint": "Pick the field each column fills. Columns you skip are not imported.",
+      "mappingHint": "Choose the field each column fills. Columns you skip are not imported.",
       "matchBy": "Match existing records by",
       "matchHint": "Rows without a matching record are skipped. Empty cells keep the current value.",
       "missingFields": "New records need {fields}, but no column fills {count, plural, one {it} other {them}}. Map a column or add one to your file.",
@@ -3308,7 +3306,7 @@
     "board": {
       "chooseField": "Group by field",
       "createField": "Create a single-choice field",
-      "promptBody": "Pick a field to group by. Each value becomes a column on the board.",
+      "promptBody": "Choose a field to group by. Each value becomes a column on the board.",
       "promptTitle": "Choose how to group this board"
     },
     "boardKeyboardInstructions": "Press Enter to open a record. Press Space to pick it up. Use the left and right arrow keys to choose a group, then press Space to move it. Press Escape to cancel.",
@@ -3390,9 +3388,9 @@
         "optionDescriptionList": "Public, no sign-in: anyone with the link sees this table with its visible columns. Everyone in this workspace sees it too.",
         "permissionDenied": "Your role may not publish views by public link. Ask an admin.",
         "published": "Public link created",
-        "revoked": "Public link turned off",
+        "revoked": "Public link switched off",
         "saveToCreate": "Save to create the link.",
-        "workspaceDisabled": "Public links are turned off for this workspace in Settings › General."
+        "workspaceDisabled": "Public links are switched off for this workspace in Settings › General."
       },
       "readOnly": "Shared by {name} · read-only",
       "roles": "Selected roles",
@@ -3909,7 +3907,7 @@
     "resyncThread": "Resync conversation",
     "resyncThreadDone": "Conversation refreshed",
     "resyncThreadFailed": "Could not refresh the conversation",
-    "selectThread": "Select a conversation from the inbox",
+    "selectThread": "Choose a conversation from the inbox",
     "senderUnknown": "Unknown",
     "senderUnknownSender": "Unknown sender",
     "senderYou": "You",
@@ -4064,7 +4062,7 @@
     "searchLabel": "Search shortcuts",
     "searchPlaceholder": "Search shortcuts…",
     "singleKey": {
-      "description": "C, /, V, ? and the G sequences. Turn them off if you use speech input or press keys by accident.",
+      "description": "C, /, V, ? and the G sequences. Switch them off if you use speech input or press keys by accident.",
       "label": "Single-key shortcuts"
     },
     "then": "then",
@@ -4330,8 +4328,8 @@
     "instantIntro": "Something needs your attention in Customermates:",
     "manageNotifications": "Manage notifications",
     "title": "News from your workspace",
-    "turnOffKind": "Turn off this kind",
-    "turnOffNamedKind": "Turn off {kind}"
+    "turnOffKind": "Switch off this kind",
+    "turnOffNamedKind": "Switch off {kind}"
   },
   "Notifications": {
     "bellLabelUnread": "Notifications, {count} unread",
@@ -4373,7 +4371,7 @@
     "preferences": {
       "description": "The Notifications page always shows everything. Choose here how often each kind from this workspace also reaches you by email.",
       "emailNotConfigured": "Email is not configured on this server, so notifications reach you on the Notifications page only. The person who runs the server can set up email delivery.",
-      "kindOffNotice": "Emails for “{kind}” are turned off.",
+      "kindOffNotice": "Emails for “{kind}” are switched off.",
       "modeLabel": "Email for {kind}",
       "pause": "Pause emails from this workspace until",
       "pauseDate": "Date until which emails are paused",
@@ -4386,15 +4384,15 @@
     "settings": "Notification settings",
     "turnOff": {
       "body": "{email} will no longer get emails for “{kind}” from {workspace}. They can be switched back on under Profile & preferences.",
-      "confirm": "Turn off emails",
+      "confirm": "Switch off emails",
       "doneBody": "{email} no longer gets emails for “{kind}” from {workspace}. Sign in to switch them back on under Profile & preferences.",
-      "doneTitle": "These emails are turned off",
+      "doneTitle": "These emails are switched off",
       "expiredBody": "Links in notification emails work for 30 days. Open the link in a newer email, or sign in and change your emails under Profile & preferences.",
       "expiredTitle": "This link has expired",
       "invalidBody": "Open the link from the notification email again, or sign in and change your emails under Profile & preferences.",
       "invalidTitle": "This link is not valid",
       "openSettings": "Open Profile & preferences",
-      "title": "Turn off these emails?"
+      "title": "Switch off these emails?"
     },
     "unread": "Unread"
   },
@@ -4463,7 +4461,7 @@
     "ai": {
       "app": {
         "grok": {
-          "botSteps": "Grok Bot: under Connect apps, choose Add a custom connector, pick Remote HTTPS and paste the URL as the Server URL. Add the HTTP header x-api-key with a standard API key from Settings › Connections.",
+          "botSteps": "Grok Bot: under Connect apps, choose Add a custom connector, then Remote HTTPS, and paste the URL as the Server URL. Add the HTTP header x-api-key with a standard API key from Settings › Connections.",
           "description": "Grok chat signs in to Customermates with OAuth, so no API key is needed.",
           "steps": "Open grok.com/connectors, click New Connector, choose Custom and paste the URL. Sign in to Customermates and approve access. On Grok Business or Enterprise, a team admin adds the connector in the xAI console first.",
           "title": "Add Customermates as a custom connector in Grok"
@@ -4498,7 +4496,7 @@
       },
       "connector": {
         "chatgptDescription": "In the ChatGPT desktop app, add Customermates as a Streamable HTTP MCP server. Authentication uses OAuth.",
-        "chatgptSteps": "Open Settings → MCP servers → Add server, choose Streamable HTTP, and paste the URL. Save, restart the app, then select Authenticate next to Customermates. Sign in and approve access.",
+        "chatgptSteps": "Open Settings → MCP servers → Add server, choose Streamable HTTP, and paste the URL. Save, restart the app, then choose Authenticate next to Customermates. Sign in and approve access.",
         "chatgptTitle": "Add Customermates as an MCP server",
         "claudeButton": "Add to Claude",
         "claudeDescription": "Open Claude's prefilled custom-connector dialog, then sign in to Customermates and approve access.",
@@ -4713,7 +4711,7 @@
       },
       "playbook": {
         "subtitle": "Mate drafts your replies from it. We write it into your Knowledge Base, and you can edit it any time.",
-        "title": "Pick the playbook for your work"
+        "title": "Choose the playbook for your work"
       },
       "profile": {
         "invitedSubtitle": "Complete your profile to request access to the workspace you were invited to.",
@@ -4790,7 +4788,7 @@
       "upload": "Send to Google Ads",
       "uploadAmbiguous": "Google's answer for {count} conversions was unclear. They will not be sent again automatically; check the upload in Google Ads first.",
       "uploadAuthorizationFailed": "Google did not accept the upload credentials. Nothing was sent.",
-      "uploadDisabled": "The Google Ads upload is turned off on this instance. Nothing was sent.",
+      "uploadDisabled": "The Google Ads upload is switched off on this instance. Nothing was sent.",
       "uploadIncomplete": "The Google Ads upload is missing configuration: {names}. Nothing was sent.",
       "uploadNothing": "No conversion is waiting to be sent. Already sent: {count}",
       "uploadRejected": "Google rejected {count} conversions. They can be sent again once the cause is fixed.",
@@ -5056,7 +5054,6 @@
     "next": "Next period",
     "noEndDate": "Single date",
     "noSources": "Choose dates from your lists to build your calendar.",
-    "openList": "Open in list",
     "openProvider": "Open connected calendar",
     "personalCalendars": "My connected calendars",
     "previous": "Previous period",
@@ -5068,7 +5065,7 @@
     "removeSource": "Remove date source",
     "revokeSubscription": "Revoke subscription",
     "snapshot": "Download a snapshot",
-    "snapshotDescription": "Download the currently displayed period and enabled sources. This file does not update automatically.",
+    "snapshotDescription": "Download the currently displayed period and the sources that are switched on. This file does not update automatically.",
     "sourceActions": "Actions for {source}",
     "sourceColor": "Source colour",
     "sources": "Date sources",
@@ -5077,7 +5074,7 @@
     "startDate": "Start or date range",
     "subscription": "Subscribe to updates",
     "subscriptionCreated": "Created {date}",
-    "subscriptionDescription": "Create a private URL for the enabled sources and filters. It covers the past 30 days and next 335 days. Your calendar app decides how often it refreshes. Later changes to this calendar need a new subscription URL.",
+    "subscriptionDescription": "Create a private URL for the filters and the sources that are switched on. It covers the past 30 days and next 335 days. Your calendar app decides how often it refreshes. Later changes to this calendar need a new subscription URL.",
     "syncDescription": "Use this calendar in Apple Calendar, Outlook, Google Calendar or another calendar app. Updates go from Customermates to your app; edit records in Customermates.",
     "timeZone": "Time zone",
     "title": "Calendar",
@@ -5190,7 +5187,6 @@
   },
   "PublicForm": {
     "afterSubmit": {
-      "add": "Add an automation",
       "createRecord": "Create a record in {list}",
       "noRules": "No automation reacts to this form yet.",
       "notify": "Notify {who}",
@@ -5239,7 +5235,7 @@
       "noAutomations": "No automation yet",
       "noFields": "This list has no fields a form can use.",
       "noQuestions": "No questions yet. Add the fields visitors should fill in.",
-      "notLiveBody": "Pick the questions and the wording, then publish. The link appears here once the form is live.",
+      "notLiveBody": "Choose the questions and the wording, then publish. The link appears here once the form is live.",
       "notLiveTitle": "Not live yet",
       "openLink": "Open",
       "optional": "Optional",
@@ -5287,7 +5283,7 @@
       "usageLimited": "{count} of {limit} this month in this workspace",
       "viewEdit": "Edit",
       "viewMode": "Show",
-      "workspaceDisabled": "Public links and forms are turned off in this workspace's settings."
+      "workspaceDisabled": "Public links and forms are switched off in this workspace's settings."
     },
     "byline": "Sent to {workspace}",
     "demoBody": "This is the demo, so nothing was sent. Start for free to collect real answers.",
@@ -5320,7 +5316,7 @@
     "sending": "Sending…",
     "sentTitle": "Thank you",
     "toHome": "Go to customermates.com",
-    "unavailableBody": "The form may have been turned off or the link mistyped. Ask the person who shared it for a new one.",
+    "unavailableBody": "The form may have been switched off or the link mistyped. Ask the person who shared it for a new one.",
     "unavailableSubtitle": "This page cannot be opened",
     "unavailableTitle": "Form not available"
   },
@@ -5352,7 +5348,7 @@
     "readOnly": "Read-only",
     "searchLabel": "Text in the visible columns",
     "toHome": "Go to customermates.com",
-    "unavailableBody": "The link may have been turned off, expired or mistyped. Ask the person who shared it for a new one.",
+    "unavailableBody": "The link may have been switched off, expired or mistyped. Ask the person who shared it for a new one.",
     "unavailableSubtitle": "This page cannot be opened",
     "unavailableTitle": "Link not available",
     "upsell": {
@@ -5425,7 +5421,7 @@
   },
   "RecordModel": {
     "access": "Access",
-    "accessDescription": "Only admins can access this list unless you select an approved access preset.",
+    "accessDescription": "Only admins can access this list unless you choose an approved access preset.",
     "addAttribute": "Add attribute",
     "addEmbedded": "Add {type}",
     "addField": "Add field",
@@ -5545,18 +5541,18 @@
       "inputs": "Inputs",
       "linkedList": "Linked list",
       "missing": {
-        "average": "Pick which value to average.",
-        "input": "Pick a value to start with.",
-        "linked": "Use a value from a linked record, or pick another way to update.",
-        "max": "Pick which value to find the largest of.",
-        "min": "Pick which value to find the smallest of.",
+        "average": "Choose which value to average.",
+        "input": "Choose a value to start with.",
+        "linked": "Use a value from a linked record, or choose another way to update.",
+        "max": "Choose which value to find the largest of.",
+        "min": "Choose which value to find the smallest of.",
         "mismatch": "These values don't fit together.",
-        "relationship": "Pick which linked records to use.",
-        "step": "Pick the values for {operation}.",
-        "sum": "Pick which value to add up.",
-        "take": "Pick which value to take.",
-        "trigger": "Pick the field that triggers saving.",
-        "triggerValue": "Pick the value that triggers saving."
+        "relationship": "Choose which linked records to use.",
+        "step": "Choose the values for {operation}.",
+        "sum": "Choose which value to add up.",
+        "take": "Choose which value to take.",
+        "trigger": "Choose the field that triggers saving.",
+        "triggerValue": "Choose the value that triggers saving."
       },
       "moreOptions": "More options",
       "of": "of",
@@ -5575,9 +5571,9 @@
         "relationships": "Linked records",
         "use": "Use this value"
       },
-      "pickField": "Pick a field",
-      "pickRelationship": "Pick a relationship",
-      "pickValue": "Pick a value",
+      "pickField": "Choose a field",
+      "pickRelationship": "Choose a relationship",
+      "pickValue": "Choose a value",
       "private": "Private",
       "removeInputNamed": "Remove {input}",
       "removeStep": "Remove step",
@@ -5699,7 +5695,7 @@
         "nameFieldNone": "No field in {consumers} can name its records any more, so they show as “Untitled {singular}”.",
         "personalLayouts": "{target} is removed from {count, plural, one {# personal layout} other {# personal layouts}}.",
         "view": "{count, plural, one {{target} is removed from the view {consumers}.} other {{target} is removed from # views: {consumers}.}}",
-        "webhookPaused": "{count, plural, one {The webhook {consumers} is paused, because {target} was its only trigger. Choose a new trigger before turning it back on.} other {# webhooks are paused, because {target} was their only trigger: {consumers}. Choose a new trigger before turning them back on.}}",
+        "webhookPaused": "{count, plural, one {The webhook {consumers} is paused, because {target} was its only trigger. Choose a new trigger before switching it back on.} other {# webhooks are paused, because {target} was their only trigger: {consumers}. Choose a new trigger before switching them back on.}}",
         "webhookTrigger": "{count, plural, one {{target} is removed from the trigger of the webhook {consumers}.} other {{target} is removed from the trigger of # webhooks: {consumers}.}}",
         "widget": "{count, plural, one {{target} is removed from the filters or grouping of the widget {consumers}.} other {{target} is removed from the filters or grouping of # widgets: {consumers}.}}",
         "widgetCount": "{count, plural, one {The widget {consumers} counts records instead of measuring {target}.} other {# widgets count records instead of measuring {target}: {consumers}.}}",
@@ -5829,8 +5825,8 @@
       "controls": "Graph controls",
       "fitView": "Fit view",
       "handle": "Connection point",
-      "help": "Select a list or field to edit it, select the chip on a line to edit a relationship, or drag from the dot on one list to another to connect them.",
-      "helpReadOnly": "Select a list to open it. Lines show how lists are related and where calculated values come from.",
+      "help": "Choose a list or field to edit it, choose the chip on a line to edit a relationship, or drag from the dot on one list to another to connect them.",
+      "helpReadOnly": "Choose a list to open it. Lines show how lists are related and where calculated values come from.",
       "label": "Graph of lists, fields and connected accounts",
       "moreAccounts": "{count, plural, one {# more account} other {# more accounts}}",
       "moreFields": "{count, plural, one {# more field} other {# more fields}}",
@@ -5987,7 +5983,7 @@
     "onSourceDelete": "When this record is deleted",
     "onTargetDelete": "When the linked record is deleted",
     "openDetails": "Open details",
-    "openList": "Open list",
+    "openList": "Open in list",
     "openPage": "Open page",
     "openRecord": "Open {name}",
     "operation": "Calculation",
@@ -6326,7 +6322,7 @@
           "filters": "The record must also match every configured filter.",
           "filtersWithDeletion": "The record must also match every configured filter. For a deleted record, the values it had before count.",
           "ownerAccess": "The automation owner must still be active and able to access the connected account or record.",
-          "paused": "Activate and save this automation before triggering an event.",
+          "paused": "Switch on and save this automation before triggering an event.",
           "suppression": "Events caused by this kind of automation do not trigger it again.",
           "unsaved": "Save these changes first. Until then, events use the last saved configuration.",
           "watchedFields": "For update events, at least one watched field must really change: {fields}."
@@ -6335,7 +6331,7 @@
         "instructionsLabel": "Ways to trigger this automation"
       },
       "schedule": {
-        "activateFirst": "Activate and save the automation before using Test trigger.",
+        "activateFirst": "Switch on and save the automation before using Test trigger.",
         "description": "It will run on this schedule:",
         "ownerOnly": "Only the automation owner can use Test trigger. The schedule still runs automatically while the automation is active.",
         "saveFirst": "Save these changes before using Test trigger.",
@@ -6343,7 +6339,6 @@
       },
       "title": "No runs yet"
     },
-    "never": "Never",
     "owner": "Owner",
     "ownerOnlyEdit": "This automation is read-only for you. It runs only as {owner}, who can edit or pause it. Admins can only pause or delete it.",
     "ownerPermissionReadOnly": "Your role lets you view this automation and its runs, but not change or test it.",
@@ -6360,7 +6355,7 @@
     "runsLoadErrorTitle": "Could not load runs",
     "runStarting": "This run is starting. Its transcript will appear shortly.",
     "testTrigger": "Test trigger",
-    "testTriggerEnableFirst": "Activate this automation before testing it.",
+    "testTriggerEnableFirst": "Switch on this automation before testing it.",
     "testTriggerEventUnavailable": "Event triggers need real event data. Trigger a matching event in your workspace to test this automation.",
     "testTriggerSaveFirst": "Save your changes before testing this automation.",
     "testTriggerStarted": "Test run started.",
@@ -6850,7 +6845,7 @@
     "hubSteps": {
       "approve": "Approve the plan",
       "paste": "Paste it into your agent",
-      "pick": "Pick a template"
+      "pick": "Choose a template"
     },
     "hubTitle": "Paste a template. Your AI agent builds the CRM.",
     "knowledgeLead": "Outlines for your own Knowledge Base, filled in with your facts. They are starting points, not finished policies.",
@@ -7202,15 +7197,15 @@
     "allAccessibleTypes": "All accessible lists",
     "bodyTemplateDescription": "Optional JSON template for the request body, for receivers that expect a fixed shape. Leave it empty to send the standard event envelope.",
     "currentUser": "You",
-    "disabled": "Disabled",
-    "enabled": "Enabled",
+    "disabled": "Switched off",
+    "enabled": "Active",
     "headersDescription": "Optional headers sent with every delivery, one per line as Name: value. Use them for receivers that require their own authentication. Content-Type and the signature header cannot be overridden.",
     "newTitle": "New webhook",
     "ownerHelp": "Every webhook has an owner, at first the member who created it. Every delivery follows the owner’s current access, and the webhook pauses when the owner leaves the workspace or loses access.",
     "paused": "Paused",
-    "pausedOwnerAccessLost": "This webhook was paused because its owner can no longer read the data of one of its events. Turn it back on to take it over: deliveries then follow your access.",
-    "pausedOwnerInactive": "This webhook was paused because its owner is no longer an active member of this workspace. Turn it back on to take it over: deliveries then follow your access.",
-    "pausedTriggerFieldDeleted": "This webhook was paused because the field that triggered it was deleted. Choose a new trigger, then turn it back on.",
+    "pausedOwnerAccessLost": "This webhook was paused because its owner can no longer read the data of one of its events. Switch it back on to take it over: deliveries then follow your access.",
+    "pausedOwnerInactive": "This webhook was paused because its owner is no longer an active member of this workspace. Switch it back on to take it over: deliveries then follow your access.",
+    "pausedTriggerFieldDeleted": "This webhook was paused because the field that triggered it was deleted. Choose a new trigger, then switch it back on.",
     "recordOwner": "Record access owner",
     "recordOwnerHelp": "Record deliveries use this member’s current permissions. Only an admin can choose another owner. Filters match when a record changes; deleted records do not apply filters.",
     "secretDescription": "Optional secret used to generate an HMAC-SHA256 signature sent in the X-Webhook-Signature header. To verify, hash the request body with this secret using HMAC-SHA256 and compare it with the header value.",
@@ -7532,8 +7527,8 @@
     "publicLinks": {
       "activeCount": "{count, plural, =0 {No public link is active} one {# public link is active} other {# public links are active}}",
       "allowed": "Public links allowed",
-      "blocked": "Public links turned off",
-      "description": "Members whose role may publish can share a dashboard or list view by a link anyone can open without signing in. Turning this off stops every public link at once.",
+      "blocked": "Public links switched off",
+      "description": "Members whose role may publish can share a dashboard or list view by a link anyone can open without signing in. Switching this off stops every public link at once.",
       "offCount": "{count, plural, =0 {No public links} one {# link is paused until you allow public links again} other {# links are paused until you allow public links again}}",
       "title": "Allow public links"
     },
@@ -7614,10 +7609,10 @@
       "followUpsSubtitle": "Some answers could mean more than one thing. These questions settle it.",
       "followUpsTitle": "A few more details",
       "optionalPlaceholder": "Leave empty if nothing comes to mind",
-      "pickOne": "Pick one to continue",
+      "pickOne": "Choose one to continue",
       "rangeFrom": "From",
       "rangeTo": "Up to",
-      "rankedHint": "{count} of {max} picked, in order of importance",
+      "rankedHint": "{count} of {max} chosen, in order of importance",
       "rankedOption": "Rank {rank}: {label}",
       "showMore": "Show {count} more",
       "showPlan": "Show my plan"

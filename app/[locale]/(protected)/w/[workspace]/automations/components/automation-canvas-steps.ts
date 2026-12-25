@@ -27,18 +27,7 @@ export function effectKindOf(effect: DraftEffect): EffectKind {
 }
 
 export function effectLabel(kind: EffectKind, t: Translate): string {
-  switch (kind) {
-    case "setField":
-      return t("AutomationRules.effect.setField");
-    case "createRecord":
-      return t("AutomationRules.effect.createRecord");
-    case "notify":
-      return t("AutomationRules.effect.notify");
-    case "callWebhook":
-      return t("AutomationRules.effect.callWebhook");
-    case "agent":
-      return t("Automations.canvas.agentStep");
-  }
+  return t(`AutomationRules.effect.${kind}`);
 }
 
 export function agentRuntimeLabel(runtime: string, t: Translate): string {

@@ -156,7 +156,7 @@ describe("automation list columns", () => {
     expect(cell("steps")?.querySelector("[data-automation-steps]")?.getAttribute("data-automation-steps")).toBe("1");
     expect(cell("runsOn")?.textContent).toBe("Automations.runsOn.mate");
     expect(cell("runsOn")?.querySelector("[data-chip]")?.getAttribute("data-chip")).toBe("info");
-    expect(cell("lastRunAt")?.textContent).toBe("RoutineDetail.never");
+    expect(cell("lastRunAt")?.textContent).toBe("Automations.neverRun");
   });
 
   it("says a rule has not run yet", () => {

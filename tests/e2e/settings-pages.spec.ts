@@ -197,7 +197,7 @@ test("a turn-off link from a notification email asks first, then switches that k
       const result = await anonymous.get(`${target.pathname}${target.search}`, { maxRedirects: 0 });
       expect(result.status()).toBe(200);
       const resultText = await result.text();
-      expect(resultText).toContain("These emails are turned off");
+      expect(resultText).toContain("These emails are switched off");
       expect(resultText).toContain("•••@");
       expect(resultText).not.toContain(CONFIRMATION_FORM);
 
@@ -249,13 +249,13 @@ test("a turn-off link from a notification email asks first, then switches that k
       workspace.userId,
     ]);
     await page.goto(unsubscribePath(workspace.companyId, workspace.userId, "ruleAlert"));
-    await expect(page.getByRole("heading", { name: "Turn off these emails?" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Switch off these emails?" })).toBeVisible();
     await expect(page.getByText(/•••@\S+ will no longer get emails for “Automation alerts” from /)).toBeVisible();
     expect(await modeOf("ruleAlert")).toBeUndefined();
-    await page.getByRole("button", { name: "Turn off emails" }).click();
+    await page.getByRole("button", { name: "Switch off emails" }).click();
     await page.waitForLoadState("networkidle");
     await expect(page).toHaveURL(companyUrlPattern(workspace.companyId, "/settings/profile$"));
-    await expect(page.getByText("Emails for “Automation alerts” are turned off.")).toBeVisible();
+    await expect(page.getByText("Emails for “Automation alerts” are switched off.")).toBeVisible();
     await expect(
       page.locator('[data-notification-kind="ruleAlert"] [role="tab"][data-state="active"]'),
     ).toHaveText("No email");
