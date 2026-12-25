@@ -2705,7 +2705,9 @@
       "paginationRange": "{from}-{to} of {total}",
       "previousPage": "Previous page",
       "rowsPerPage": "Rows per page",
-      "search": "Search…"
+      "search": "Search…",
+      "sortedAscending": "Sorted by {column}, ascending",
+      "sortedDescending": "Sorted by {column}, descending"
     },
     "themes": {
       "dark": "Dark",

@@ -265,7 +265,7 @@ export const DataTable = observer(function DataTable<E extends HasId>({
   const overflow = store.groupingResult?.overflow;
 
   return (
-    <Table className={className} footer={footer}>
+    <Table aria-busy={store.isRefreshing || undefined} className={className} footer={footer}>
       <TableHeader className="sticky top-0 z-10 bg-[var(--row-surface,var(--background))]">
         {table.getHeaderGroups().map((headerGroup) => (
           <TableRow key={headerGroup.id}>
@@ -366,7 +366,7 @@ export const DataTable = observer(function DataTable<E extends HasId>({
         ))}
       </TableHeader>
 
-      <TableBody>
+      <TableBody className={cn("transition-opacity", store.isRefreshing && "opacity-60 delay-200")}>
         {!store.isGrouped
           ? table.getRowModel().rows.map(renderRow)
           : groups.map((group) => {

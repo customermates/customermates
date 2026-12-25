@@ -2705,7 +2705,9 @@
       "paginationRange": "{from}-{to} van {total}",
       "previousPage": "Vorige pagina",
       "rowsPerPage": "Rijen per pagina",
-      "search": "Zoeken…"
+      "search": "Zoeken…",
+      "sortedAscending": "Gesorteerd op {column}, oplopend",
+      "sortedDescending": "Gesorteerd op {column}, aflopend"
     },
     "themes": {
       "dark": "Donker",

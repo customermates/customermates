@@ -2705,7 +2705,9 @@
       "paginationRange": "{from}-{to} z {total}",
       "previousPage": "Poprzednia strona",
       "rowsPerPage": "Wierszy na stronie",
-      "search": "Szukaj…"
+      "search": "Szukaj…",
+      "sortedAscending": "Sortowanie: {column}, rosnąco",
+      "sortedDescending": "Sortowanie: {column}, malejąco"
     },
     "themes": {
       "dark": "Ciemny",
