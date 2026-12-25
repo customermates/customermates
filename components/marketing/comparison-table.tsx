@@ -60,7 +60,7 @@ export function ComparisonTable({ competitor2Name, competitorName, eyebrow, sect
     <MarketingSection className="mk-section" id="comparison">
       <SectionHeader eyebrow={eyebrow} title={title} />
 
-      <div className="mx-auto mt-12 max-w-5xl">
+      <div className="mx-auto max-w-5xl">
         <ResponsiveComparisonTable columns={columns} sections={mappedSections} />
       </div>
     </MarketingSection>

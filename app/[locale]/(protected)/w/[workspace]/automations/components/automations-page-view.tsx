@@ -63,7 +63,11 @@ type Props = {
 const FOCUS_KINDS: FocusKind[] = ["routine"];
 
 const columnStyle = (columnId: string) =>
-  columnId === "name" ? { emphasis: true, flexible: true } : columnId === "starts" ? { flexible: true } : undefined;
+  columnId === "name"
+    ? { emphasis: true, flexible: true, minWidth: 260 }
+    : columnId === "starts"
+      ? { flexible: true }
+      : undefined;
 
 const phoneRow = { details: ["starts", "lastRunAt"], labelled: ["lastRunAt"], status: "enabled" };
 

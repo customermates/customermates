@@ -9,6 +9,7 @@ import { GITHUB_REPOSITORY_URL } from "@/components/marketing/github-repository"
 import { MarketingContainer } from "@/components/marketing/marketing-container";
 import { AppImage } from "@/components/shared/app-image";
 import { AppLink } from "@/components/shared/app-link";
+import { HIT_HEIGHT_CLASS } from "@/components/ui/hit-area";
 import { cn } from "@/core/utils/cn";
 import { isContentLocale } from "@/i18n/locale-registry";
 
@@ -26,7 +27,10 @@ type FooterProps = {
   industries?: LinkItem[];
 };
 
-const FOOTER_LINK_CLASS = "text-subdued transition-colors hover:text-foreground focus-visible:text-foreground";
+const FOOTER_LINK_CLASS = cn(
+  HIT_HEIGHT_CLASS,
+  "text-subdued transition-colors hover:text-foreground focus-visible:text-foreground",
+);
 
 export function FooterContent({
   appMode,
@@ -41,11 +45,17 @@ export function FooterContent({
   const showsDirectories = directoryListings && appMode !== "self-hosted";
 
   return (
-    <footer className={cn("mt-auto w-full overflow-hidden border-t border-border bg-background text-sm", className)}>
+    <footer
+      className={cn("mt-auto w-full shrink-0 overflow-hidden border-t border-border bg-background text-sm", className)}
+    >
       <MarketingContainer className="py-14 md:py-16">
         <div className="flex flex-col gap-8 border-b border-border pb-10 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-col items-start gap-5">
-            <AppLink aria-label={`${t("Common.imageAlt.logo")} ${t("UserAvatar.home")}`} href="/">
+            <AppLink
+              aria-label={`${t("Common.imageAlt.logo")} ${t("UserAvatar.home")}`}
+              className={HIT_HEIGHT_CLASS}
+              href="/"
+            >
               <AppImage
                 alt={t("Common.imageAlt.logo")}
                 className="h-[18px] w-auto"
@@ -114,7 +124,7 @@ export function FooterContent({
           </nav>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:grid-cols-3 xl:grid-cols-6">
+        <div className="mk-long-words grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:grid-cols-3 xl:grid-cols-6">
           <div className="space-y-4">
             <h2 className="font-semibold text-foreground">{t("Footer.product")}</h2>
 
@@ -277,7 +287,10 @@ export function FooterContent({
 
               {appMode === "cloud" && isContentLocale(locale) ? (
                 <li>
-                  <FooterPrivacyChoices className={FOOTER_LINK_CLASS} label={t("Footer.privacyChoices")} />
+                  <FooterPrivacyChoices
+                    className={cn(FOOTER_LINK_CLASS, "max-w-full text-left")}
+                    label={t("Footer.privacyChoices")}
+                  />
                 </li>
               ) : null}
 

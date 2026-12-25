@@ -29,7 +29,7 @@ test("creates a custom-type activity widget, previews history, edits it and pres
   await page.locator("#dashboard-add-widget").click();
   await dialog.locator("#widget-kind-activityTimeline").click();
   await dialog.getByRole("textbox", { name: "Name", exact: false }).fill("Tender activity");
-  await dialog.getByRole("combobox", { name: "Record types", exact: true }).click();
+  await dialog.getByRole("combobox", { name: "Lists", exact: true }).click();
   await page.locator('[data-slot="popover-content"]').getByRole("combobox").fill("Tenders");
   await page.getByRole("option", { name: "Tenders", exact: true }).click();
   await page.keyboard.press("Escape");

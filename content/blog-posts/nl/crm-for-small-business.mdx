@@ -14,7 +14,6 @@ hero:
 
 blogPost:
   author: Benjamin Wagner
-  backToBlog: Terug naar de blog
   by: door Benjamin Wagner
   date: 2026-03-20
   updated: 2026-12-24
@@ -118,17 +117,17 @@ In Customermates Cloud maakt Mate samenvattingen en conceptantwoorden en werkt r
     Gebruik de sheet als Excel-werkmap (`.xlsx`) of als CSV-bestand. Met **Meer acties › Toevoegen uit bestand** op elke lijst koppel je spreadsheetkolommen aan velden. Importeer eerst organisaties, dan contactpersonen, dan deals, omdat koppelkolommen bestaande records op naam herkennen. De limieten voor rijen en grootte staan in de [gids over records](/docs/app-records).
   </Step>
   <Step title="Koppel de kanalen waar klanten schrijven">
-    Iedereen koppelt accounts onder **Instellingen › Kanalen & agenda's**: [[commercial.entitlement.pro.includedAccountsPerUser]] per gebruiker op Pro, [[commercial.entitlement.business.includedAccountsPerUser]] op Business. Open in een gesprek **Gespreksinstellingen** via het label in de kop en klik op **Koppelen** naast een deelnemer om het adres aan een contactpersoon te koppelen. Elk gesprek met dat adres verschijnt dan op de tijdlijn van de contactpersoon.
+    Iedereen koppelt accounts onder **Instellingen › Koppelingen**: [[commercial.entitlement.pro.includedAccountsPerUser]] per gebruiker op Pro, [[commercial.entitlement.business.includedAccountsPerUser]] op Business. Open in een gesprek **Gespreksinstellingen** via het label in de kop en klik op **Koppelen** naast een deelnemer om het adres aan een contactpersoon te koppelen. Elk gesprek met dat adres verschijnt dan op de tijdlijn van de contactpersoon.
   </Step>
   <Step title="Beperk wat freelancers zien">
     Stel onder **Instellingen › Rollen** de **Leestoegang** voor een freelancerrol in op **Toegewezen**. Mensen met die rol zien alleen de records die aan hen zijn toegewezen. Deals hebben toegewezen gebruikers in plaats van één eigenaar, dus een senior consultant en een freelancer kunnen een deal delen.
   </Step>
   <Step title="Sla één weergave per persoon op">
-    Klik bij **Deals** op **Nieuwe weergave**, filter **Toegewezen aan** op je eigen naam en kies onder **Weergave** voor **Bord** gegroepeerd op Fase. Elke collega kan een eigen weergave opslaan, of je deelt er een met het hele team.
+    Klik bij **Deals** op **Nieuwe weergave**, filter **Toegewezen aan** op je eigen naam en kies onder **Uiterlijk** voor **Bord** gegroepeerd op Fase. Elke collega kan een eigen weergave opslaan, of je deelt er een met het hele team.
   </Step>
 </Steps>
 
-**Alleen Customermates Cloud:** een [routine](/docs/app-routines) op basis van een gebeurtenis kan na een gewonnen deal de overdracht overnemen. Klik onder **Routines** op **Nieuwe automatisering**, kies **Wanneer er iets verandert**, kies de gebeurtenis **Record bijgewerkt** voor Deals, stel **Gewijzigde velden** in op Fase en voeg een recordfilter toe voor Fase is Gewonnen. Voorbeeldinstructie:
+**Alleen Customermates Cloud:** een [routine](/docs/app-routines) op basis van een gebeurtenis kan na een gewonnen deal de overdracht overnemen. Klik onder **Automatiseringen** op **Nieuwe automatisering**, kies **Wanneer er iets verandert**, kies de gebeurtenis **Record bijgewerkt** voor Deals, stel **Gewijzigde velden** in op Fase en voeg een recordfilter toe voor Fase is Gewonnen. Voorbeeldinstructie:
 
 > Deze deal is zojuist op Gewonnen gezet. Maak een taak "Kickoff: dealnaam" aan, gekoppeld aan de deal, de organisatie en de contactpersonen, en wijs die toe aan de toegewezen gebruikers van de deal. Lees daarna het laatste gesprek met de belangrijkste contactpersoon en voeg een samenvatting van drie regels van wat is afgesproken toe aan de dealnotities. Verstuur geen berichten.
 

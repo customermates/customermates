@@ -15,13 +15,13 @@ sections:
   steps:
     items:
       - title: "Aggiungi la routine"
-        description: "Apri Routine, clicca su Nuova automazione e chiamala «Controllo della pipeline del lunedì»."
-      - title: "Imposta l’attivatore"
+        description: "Apri Automazioni, clicca su Nuova automazione e chiamala «Controllo della pipeline del lunedì»."
+      - title: "Imposta il trigger"
         description: "Scegli Secondo una pianificazione, poi Ripetizione: Ogni settimana, lunedì, 08:00."
       - title: "Incolla l’istruzione"
         description: "Incolla la tua istruzione con i nomi delle tue fasi e salva."
       - title: "Provala una volta"
-        description: "Clicca su Testa l'attivazione. Dettagli dell'esecuzione mostra la risposta di Mate, i record che ha letto e i crediti che ha usato."
+        description: "Clicca su Testa il trigger. Dettagli dell’esecuzione mostra la risposta di Mate, i record che ha letto e i crediti che ha usato."
   highlights:
     title: "In breve"
     capture: homepage-routines
@@ -94,10 +94,10 @@ I cambi di fase mostrano entrambe le strade. Una routine su **Record aggiornato*
 
 ## Come automatizzano le routine il lavoro del CRM a orari fissi o su un evento di un record?
 
-Le routine esistono solo in Customermates Cloud. Una routine è un nome, un’istruzione fino a 5.000 caratteri e un attivatore. Quando l’attivatore scatta, Mate avvia una nuova conversazione con quell’istruzione e lavora da solo, come proprietario della routine: vede ciò che vede il proprietario e spende i crediti del proprietario. Le modifiche fatte da una routine non attivano mai altre routine, quindi non possono andare in ciclo. La [guida alle routine](/docs/app-routines) tratta ogni opzione.
+Le routine esistono solo in Customermates Cloud. Una routine è un nome, un’istruzione fino a 5.000 caratteri e un trigger. Quando il trigger scatta, Mate avvia una nuova conversazione con quell’istruzione e lavora da solo, come proprietario della routine: vede ciò che vede il proprietario e spende i crediti del proprietario. Le modifiche fatte da una routine non attivano mai altre routine, quindi non possono andare in ciclo. La [guida alle routine](/docs/app-routines) tratta ogni opzione.
 
 - **Secondo una pianificazione:** ogni 15 o 30 minuti, ogni ora, ogni giorno, ogni settimana o ogni mese. Mate può anche impostare una pianificazione cron personalizzata, per esempio nei giorni feriali alle 09:00.
-- **Quando qualcosa cambia:** qualsiasi evento di un record su qualsiasi elenco, da contatti, organizzazioni, trattative, servizi e attività fino ai tuoi elenchi, più gli eventi della posta in arrivo tranne le e-mail e le chat eliminate e le eliminazioni definitive. **Campi modificati** restringe un attivatore di aggiornamento a campi come la **Fase** della trattativa, e **Filtri sui record** a record come le trattative assegnate a te.
+- **Quando qualcosa cambia:** qualsiasi evento di un record su qualsiasi elenco, da contatti, organizzazioni, trattative, servizi e attività fino ai tuoi elenchi, più gli eventi della posta in arrivo tranne le e-mail e le chat eliminate e le eliminazioni definitive. **Campi modificati** restringe un trigger di aggiornamento a campi come la **Fase** della trattativa, e **Filtri sui record** a record come le trattative assegnate a te.
 
 | Limite | Valore attuale |
 |---|---|
@@ -116,10 +116,10 @@ Le attività non hanno una scadenza integrata. Un’automazione su un campo data
 
 <Steps>
   <Step title="Aggiungi il campo data">In **Modello dati**, aggiungi alle **Trattative** un campo di tipo **Data** chiamato «Prossimo contatto» e impostalo sulle trattative che vuoi seguire.</Step>
-  <Step title="Aggiungi la routine">Apri **Routine**, clicca su **Nuova automazione** e chiamala «Promemoria di follow up».</Step>
-  <Step title="Imposta l’attivatore">Scegli **Secondo una pianificazione**, poi **Ripetizione**: **Ogni giorno**, 08:00. Solo per i giorni feriali, chiedi a Mate di impostare una pianificazione personalizzata.</Step>
+  <Step title="Aggiungi la routine">Apri **Automazioni**, clicca su **Nuova automazione** e chiamala «Promemoria di follow up».</Step>
+  <Step title="Imposta il trigger">Scegli **Secondo una pianificazione**, poi **Ripetizione**: **Ogni giorno**, 08:00. Solo per i giorni feriali, chiedi a Mate di impostare una pianificazione personalizzata.</Step>
   <Step title="Incolla l’istruzione">Usa il testo qui sotto con i nomi delle tue fasi e salva.</Step>
-  <Step title="Provala una volta">Clicca su **Testa l'attivazione**. È un’esecuzione reale e crea attività reali, quindi controlla l’elenco delle attività dopo. **Dettagli dell'esecuzione** mostra con quale identità ha agito l’esecuzione e la quota della disponibilità mensile che ha usato; il proprietario può aprire anche la trascrizione completa.</Step>
+  <Step title="Provala una volta">Clicca su **Testa il trigger**. È un’esecuzione reale e crea attività reali, quindi controlla l’elenco delle attività dopo. **Dettagli dell’esecuzione** mostra con quale identità ha agito l’esecuzione e la quota della disponibilità mensile che ha usato; il proprietario può aprire anche la trascrizione completa.</Step>
 </Steps>
 
 ```text
@@ -128,14 +128,14 @@ Trova ogni trattativa che non è in Vinta o Persa e la cui data Prossimo contatt
 
 La data nel nome dell’attività impedisce alla routine di creare due volte la stessa attività. Quando la persona sposta la data di Prossimo contatto, la scadenza successiva ottiene una propria attività.
 
-Uso dei crediti: una pianificazione giornaliera sono 30 o 31 esecuzioni al mese e ogni esecuzione si ferma a 10 crediti, quindi il tetto è circa 300 crediti al mese. Controlla la quota mensile del tuo piano nella [pagina dei prezzi](/pricing) prima di eseguirla ogni giorno; una pianificazione settimanale ha un tetto di 50. Un credito è un centesimo di dollaro statunitense di costo misurato del fornitore. La routine non avvisa nessuno: le attività aspettano nell’elenco delle attività, e un’automazione sulla stessa data può aggiungere una notifica. Se ti serve un messaggio push nella chat del tuo team quando una data passa, esegui quel controllo dall’attivatore pianificato di n8n sull’API REST.
+Uso dei crediti: una pianificazione giornaliera sono 30 o 31 esecuzioni al mese e ogni esecuzione si ferma a 10 crediti, quindi il tetto è circa 300 crediti al mese. Controlla la quota mensile del tuo piano nella [pagina dei prezzi](/pricing) prima di eseguirla ogni giorno; una pianificazione settimanale ha un tetto di 50. Un credito è un centesimo di dollaro statunitense di costo misurato del fornitore. La routine non avvisa nessuno: le attività aspettano nell’elenco delle attività, e un’automazione sulla stessa data può aggiungere una notifica. Se ti serve un messaggio push nella chat del tuo team quando una data passa, esegui quel controllo dal trigger pianificato di n8n sull’API REST.
 
 ## Come preparo le risposte quando un cliente scrive un’e-mail?
 
 Serve la [Posta in arrivo unificata](/features/unified-inbox), che parte da Pro.
 
 <Steps>
-  <Step title="Collega una casella di posta">Collega Gmail, Outlook o IMAP in **Impostazioni › Canali e calendari**.</Step>
+  <Step title="Collega una casella di posta">Collega Gmail, Outlook o IMAP in **Impostazioni › Connessioni**.</Step>
   <Step title="Aggiungi la routine">Scegli **Quando qualcosa cambia** e l’evento **E-mail ricevuta**. Per WhatsApp o LinkedIn, scegli **Messaggio ricevuto**.</Step>
   <Step title="Incolla l’istruzione">Usa il testo qui sotto e salva.</Step>
   <Step title="Rivedi le bozze">Nella posta in arrivo, imposta il filtro **Bozza** su **ne ha almeno uno**. Modifica una bozza e clicca su **Invia la bozza**, oppure scartala.</Step>
@@ -152,10 +152,10 @@ Uso dei crediti: ogni esecuzione che parte usa crediti, comprese quelle in cui M
 Customermates invia una POST JSON per ciascuno dei [[derived.webhooks.events.total]] tipi di evento: [[derived.webhooks.events.records]] eventi dei record e [[derived.webhooks.events.messaging]] eventi della posta in arrivo. Gli eventi dei record coprono ogni elenco, compresi i tuoi. La **Fase** della trattativa è un campo a scelta singola configurabile, quindi un cambio di fase arriva come `record.updated` per l’elenco Trattative, e una nuova trattativa come `record.created`. Il [riferimento sui webhook](/docs/webhooks) elenca ogni payload.
 
 <Steps>
-  <Step title="Aggiungi l’attivatore in n8n">Aggiungi un nodo Webhook e copia il suo URL. Con il nodo della community, versione 2 o successiva, un nodo Customermates Trigger crea la sottoscrizione per te quando il workflow viene attivato, e puoi saltare il passo successivo.</Step>
-  <Step title="Iscriviti in Customermates">In **Impostazioni › Webhook**, clicca su **Nuovo webhook**, incolla l’URL, scegli **Record creato**, seleziona **Trattative** in **Record da** e imposta un **Segreto**.</Step>
+  <Step title="Aggiungi il trigger in n8n">Aggiungi un nodo Webhook e copia il suo URL. Con il nodo della community, versione 2 o successiva, un nodo Customermates Trigger crea la sottoscrizione per te quando il workflow viene attivato, e puoi saltare il passo successivo.</Step>
+  <Step title="Iscriviti in Customermates">In **Impostazioni › Webhook**, clicca su **Nuovo webhook**, incolla l’URL, scegli **Record creato**, seleziona **Trattative** in **Record da** e imposta un **Segreto di firma**.</Step>
   <Step title="Verifica e deduplica">Controlla l’intestazione `X-Webhook-Signature`, un HMAC-SHA256 del corpo grezzo. Le consegne possono arrivare fuori ordine o due volte, quindi deduplica sull’`id` dell’evento.</Step>
-  <Step title="Leggi la trattativa">Crea una chiave API in **Impostazioni › Chiavi API e connettori** e salvala in n8n come credenziale Header Auth chiamata `x-api-key`. Un nodo HTTP Request chiama poi `POST /api/v1/records/read` con il `typeId` e il `recordId` di `data.record.ref`.</Step>
+  <Step title="Leggi la trattativa">Crea una chiave API in **Impostazioni › Connessioni** e salvala in n8n come credenziale Header Auth chiamata `x-api-key`. Un nodo HTTP Request chiama poi `POST /api/v1/records/read` con il `typeId` e il `recordId` di `data.record.ref`.</Step>
   <Step title="Pubblica nel canale">Usa il nodo Slack di n8n, oppure un nodo HTTP Request verso l’URL del webhook in entrata del canale, con nome, valore e responsabile della trattativa. Customermates non ha un’integrazione nativa con Slack, quindi la strada è n8n.</Step>
   <Step title="Attiva il workflow">Attese, pianificazioni, log e limiti di esecuzione appartengono a n8n. Customermates conserva i record e il registro delle consegne.</Step>
 </Steps>
@@ -171,7 +171,7 @@ Le consegne vengono ritentate automaticamente in caso di timeout ed errori del s
 Il server MCP dà a client IA come Claude o ChatGPT fino a [[derived.mcp.tools.total]] strumenti sugli stessi dati, in ogni piano e anche in self-hosting. Il tuo fornitore di IA fattura l’uso del modello. È la strada per gli aggiornamenti che chiedi in linguaggio naturale, come scrivere il resoconto di una chiamata.
 
 <Steps>
-  <Step title="Collega il client">Claude e ChatGPT si collegano tramite un connettore personalizzato con OAuth, quindi non c’è nessuna chiave da gestire. I client CLI e degli editor usano una chiave API da **Impostazioni › Chiavi API e connettori**. La configurazione per ogni client è nel [riferimento MCP](/docs/mcp).</Step>
+  <Step title="Collega il client">Claude e ChatGPT si collegano tramite un connettore personalizzato con OAuth, quindi non c’è nessuna chiave da gestire. I client CLI e degli editor usano una chiave API da **Impostazioni › Connessioni**. La configurazione per ogni client è nel [riferimento MCP](/docs/mcp).</Step>
   <Step title="Restringi gli strumenti">Facoltativamente aggiungi `?toolsets=records` all’URL dell’endpoint, così il client vede solo gli strumenti per i record più `search` e `fetch`.</Step>
   <Step title="Chiedi l’aggiornamento">Di’ al client cosa è successo, per esempio con il prompt qui sotto. Cerca gli ID dell’elenco e dei campi, trova la trattativa, legge la sua versione attuale e scrive la modifica con `mutate_crm_record`.</Step>
   <Step title="Controlla il risultato">Apri la cronologia delle attività della trattativa. Le modifiche via MCP contano come quelle fatte nell’app: un webhook sottoscritto riceve un evento `record.updated`, e le routine su evento possono attivarsi.</Step>
@@ -234,7 +234,7 @@ In parte. Le automazioni si costruiscono con schede di trigger, condizioni e azi
 </FaqItem>
 
 <FaqItem question="Un CRM può aggiornarsi da solo in automatico?">
-In parte. Cronologia delle attività, eventi dei webhook e valori ponderati della pipeline si aggiornano da soli, e da Pro in su un indirizzo e-mail collegato porta le conversazioni successive nella cronologia del contatto. Scrivere note o cambiare trattative in base a ciò che è stato detto richiede l’IA: Mate quando lo chiedi, una routine su un attivatore, o il tuo client IA tramite MCP.
+In parte. Cronologia delle attività, eventi dei webhook e valori ponderati della pipeline si aggiornano da soli, e da Pro in su un indirizzo e-mail collegato porta le conversazioni successive nella cronologia del contatto. Scrivere note o cambiare trattative in base a ciò che è stato detto richiede l’IA: Mate quando lo chiedi, una routine su un trigger, o il tuo client IA tramite MCP.
 </FaqItem>
 
 <FaqItem question="Qual è la differenza tra CRM workflow automation e marketing automation?">

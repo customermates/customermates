@@ -198,7 +198,7 @@ describeDatabase("Command resolver", { timeout: 240_000 }, () => {
       data: { kind: "command", key: "cmd:setting.profile.theme" },
     });
     const [{ prompt }] = model.generate.mock.calls[0] as [Prompted];
-    expect(prompt).not.toContain("Sign Out");
+    expect(prompt).not.toContain("Sign out");
   });
 
   it("rejects invented aliases and operators a field does not allow, and still settles", async () => {

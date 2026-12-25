@@ -2,7 +2,7 @@
 
 import type { UserDetails } from "@/features/user/get/get-user-details.interactor";
 import { observer } from "mobx-react-lite";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { useTheme } from "next-themes";
 import { Locale, Theme } from "@/generated/prisma";
@@ -19,6 +19,7 @@ import { useSetTopBarActions } from "@/app/components/topbar-actions-context";
 import { usePathname } from "@/i18n/navigation";
 import { DISPLAY_LANGUAGE_VALUES, FORMATTING_LOCALE_VALUES } from "@/i18n/user-locale";
 import { browserAppLocale } from "@/i18n/locale-preference";
+import { ownLanguageNameFor } from "@/i18n/locale-registry";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 
 type Props = {
@@ -32,17 +33,15 @@ function detectBrowserUiLocale() {
   return browserAppLocale(languages);
 }
 
-function resolveFormattingLanguageName(uiLocale: string): string {
+function resolveFormattingLanguageName(): string {
   const resolvedLocale = new Intl.DateTimeFormat().resolvedOptions().locale;
-  const baseLanguage = resolvedLocale.split("-")[0];
 
-  return new Intl.DisplayNames([uiLocale], { type: "language" }).of(baseLanguage) ?? resolvedLocale;
+  return ownLanguageNameFor(resolvedLocale.split("-")[0]);
 }
 
 const ProfileSettingsFormContent = observer(({ codeInServerLog, userDetails, emailVerified }: Props) => {
   const t = useTranslations();
   const pathname = usePathname();
-  const currentLocale = useLocale();
   const { setTheme, systemTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const { profileSettingsStore: store, userStore } = useRootStore();
@@ -88,7 +87,7 @@ const ProfileSettingsFormContent = observer(({ codeInServerLog, userDetails, ema
     : t("Common.locales.system");
 
   const systemFormattingLocaleLabel = mounted
-    ? `${t("Common.locales.system")} (${resolveFormattingLanguageName(currentLocale)})`
+    ? `${t("Common.locales.system")} (${resolveFormattingLanguageName()})`
     : t("Common.locales.system");
 
   const themeItems = [Theme.system, Theme.dark, Theme.light].map((key) => ({

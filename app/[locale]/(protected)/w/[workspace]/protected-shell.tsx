@@ -23,6 +23,7 @@ import { DeleteConfirmationModal } from "@/components/modal/delete-confirmation-
 import { NavigationGuardModal } from "@/components/modal/navigation-guard-modal";
 import { UnexpectedErrorToaster } from "@/components/shared/unexpected-error-toaster";
 import { TranslationSync } from "@/components/shared/translation-sync";
+import { DemoReadySignal } from "@/components/shared/demo-ready-signal";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useProtectedEnhancementsAllowed } from "@/app/components/navigation/protected-enhancements-context";
 import { GlobalKeyboardShortcuts } from "@/app/components/keyboard-shortcuts/global-keyboard-shortcuts";
@@ -74,6 +75,8 @@ export function ProtectedShell({ children }: { children: React.ReactNode }) {
       <TranslationSync />
 
       <CreateWorkspaceModal />
+
+      {rootStore.appMode === "demo" ? <DemoReadySignal /> : null}
 
       {protectedEnhancementsAllowed ? (
         <>

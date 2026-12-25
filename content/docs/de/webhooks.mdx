@@ -19,7 +19,7 @@ Webhooks lassen andere Systeme auf CRM-Änderungen reagieren, ohne zu pollen, et
 | **URL** | Pflichtfeld. Ein HTTP- oder HTTPS-Endpunkt mit gültigem Host und ohne Benutzername oder Passwort erhält für jedes abonnierte Ereignis einen `POST`. Eine URL ohne Schema wird mit vorangestelltem `https://` gespeichert. Internationale Hostnamen und Pfade werden in ihrer ASCII-URL-Form gespeichert. Andere URL-Schemata wie `mailto:` und `tel:` werden abgelehnt. |
 | **Beschreibung** | Optional, bis zu 500 Zeichen. Erscheint in der Liste. |
 | **Ereignisse** | Pflichtfeld. Ein oder mehrere Ereignisse aus dem [Katalog](#which-events-exist). |
-| **Secret** | Optional, 1 bis 256 Zeichen. Signiert jede Zustellung (siehe [Wie prüfe ich die Signatur?](#how-do-i-verify-the-signature)). |
+| **Signaturgeheimnis** | Optional, 1 bis 256 Zeichen. Signiert jede Zustellung (siehe [Wie prüfe ich die Signatur?](#how-do-i-verify-the-signature)). |
 | **Eigene Header** | Optional. Ein `Name: Wert` pro Zeile (siehe [Eigene Header und Body-Vorlagen](#custom-headers-and-body-templates)). |
 | **Body-Vorlage** | Optionales JSON-Dokument, das den Standardumschlag ersetzt. |
 | **Aktiviert** | Standardmäßig eingeschaltet. Ein deaktivierter Webhook erhält nichts und behält seine Konfiguration, Sie können ihn also pausieren, ohne ihn zu löschen. |
@@ -34,7 +34,7 @@ Customermates Cloud und Demo erlauben nur öffentliche Ziele. Private, Loopback-
 
 ## Welche Datensätze lösen einen Webhook aus, und mit wessen Zugriff wird zugestellt? [#record-event-sources]
 
-Sobald Sie ein Datensatzereignis wählen, zeigt der Dialog die Datensatzquelle: Wählen Sie unter **Datensätze aus** die Liste (oder **Alle zugänglichen Typen**) und bei Bedarf **Geänderte Felder**, **Datensätze suchen** sowie **Datensatzfilter** auf Feldern und Beziehungen. Zugestellt wird mit dem Datensatzzugriff des Mitglieds unter **Zugriffsberechtigtes Mitglied**, standardmäßig des Mitglieds, das den Webhook anlegt; nur ein Administrator kann ein anderes Mitglied wählen. Ältere migrierte Webhooks können mehrere Quellen behalten, die als Chips erscheinen.
+Sobald Sie ein Datensatzereignis wählen, zeigt der Dialog die Datensatzquelle: Wählen Sie unter **Datensätze aus** die Liste (oder **Alle zugänglichen Listen**) und bei Bedarf **Geänderte Felder**, **Datensätze suchen** sowie **Datensatzfilter** auf Feldern und Beziehungen. Zugestellt wird mit dem Datensatzzugriff des Mitglieds unter **Zugriffsberechtigtes Mitglied**, standardmäßig des Mitglieds, das den Webhook anlegt; nur ein Admin kann ein anderes Mitglied wählen. Ältere migrierte Webhooks können mehrere Quellen behalten, die als Chips erscheinen.
 
 Über MCP benötigen Datensatzabonnements in `manage_webhooks` außerdem `expectedSchemaRevision` aus `get_record_model`. `recordTrigger` enthält eine Abfrage mit stabilen Typ- und Feld-IDs und optionalen `changedFieldIds`; `null` wählt alle zugänglichen Typen. `recordOwnerUserId` legt optional den Eigentümer für die Zustellung fest. Lassen Sie diese Einstellungen bei einem Update weg, um sie zu behalten; Änderungen an Quelle oder Eigentümer benötigen die aktuelle Schema-Revision. Ein Webhook, der mehreren Listen folgt, nutzt statt `recordTrigger` die Einstellung `recordSources`: bis zu 50 Quellen mit jeweils eigener `query`, eigenen `changedFieldIds` und `events`; beide lassen sich nicht kombinieren, und `null` entfernt die Quellen. Die REST-API nimmt dieselben Einstellungen.
 
@@ -56,7 +56,7 @@ Sobald Sie ein Datensatzereignis wählen, zeigt der Dialog die Datensatzquelle: 
 
 Jeder Webhook hat einen Eigentümer: das Mitglied, das ihn erstellt hat. Jede Zustellung folgt dem aktuellen Zugriff des Eigentümers, der vor jedem Versuch erneut geprüft wird, auch bei Wiederholungen und erneutem Senden; ein Ereignis, das der Eigentümer nicht mehr lesen kann, wird nicht gesendet. Verlässt der Eigentümer den Workspace, wird er deaktiviert oder verliert er den Lesezugriff auf eines der Ereignisse des Webhooks, pausiert Customermates den Webhook: Sein **Status** zeigt **Pausiert**, der Dialog nennt den Grund, und die Zustellung, die es festgestellt hat, schlägt mit Status 422 und einer Meldung fehl, die den Grund nennt.
 
-Schalten Sie einen so pausierten Webhook wieder ein, werden Sie sein Eigentümer, und seine Zustellungen folgen ab dann Ihrem Zugriff; bei Datensatz-Ereignissen werden Sie auch sein **Zugriffsberechtigtes Mitglied**. Hat ein Administrator ein anderes **Zugriffsberechtigtes Mitglied** gewählt, muss dieses aktiv bleiben, und ein Datensatz-Ereignis erreicht den Webhook nur, wenn auch sein Eigentümer den Datensatz lesen kann. Webhooks, die es schon vor der Einführung von Eigentümern gab, gehören dem ersten Administrator des Workspace.
+Schalten Sie einen so pausierten Webhook wieder ein, werden Sie sein Eigentümer, und seine Zustellungen folgen ab dann Ihrem Zugriff; bei Datensatz-Ereignissen werden Sie auch sein **Zugriffsberechtigtes Mitglied**. Hat ein Admin ein anderes **Zugriffsberechtigtes Mitglied** gewählt, muss dieses aktiv bleiben, und ein Datensatz-Ereignis erreicht den Webhook nur, wenn auch sein Eigentümer den Datensatz lesen kann. Webhooks, die es schon vor der Einführung von Eigentümern gab, gehören dem ersten Admin des Workspace.
 
 Über MCP und REST nennt `ownerUserId` den Eigentümer, und `pausedReason` ist bei einer solchen Pause `ownerInactive` oder `ownerAccessLost`.
 
@@ -67,12 +67,12 @@ Den Zugriff legt die Zeile **API & Webhooks** einer Rolle unter [Rollen](app:set
 | Einstellung bei **API & Webhooks** | Was Mitglieder mit dieser Rolle tun können |
 | --- | --- |
 | **Lesen** **Keine** (Standard für eine neue Rolle) | Webhooks sind ausgeblendet; wer die Seite direkt öffnet, landet auf dem Dashboard. |
-| **Lesen** **Alle**, keine Checkbox angehakt | Webhooks und die Zustellungen öffnen, jeden Webhook schreibgeschützt öffnen und **Ereignis-Details** zu jeder Zustellung öffnen. Ein gespeichertes **Secret** und jeder Wert unter **Eigene Header** erscheinen als `********`; die Header-Namen bleiben sichtbar. |
+| **Lesen** **Alle**, keine Checkbox angehakt | Webhooks und die Zustellungen öffnen, jeden Webhook schreibgeschützt öffnen und **Ereignis-Details** zu jeder Zustellung öffnen. Ein gespeichertes **Signaturgeheimnis** und jeder Wert unter **Eigene Header** erscheinen als `********`; die Header-Namen bleiben sichtbar. |
 | **Lesen** **Alle** plus **Erstellen** | Webhooks anlegen und Zustellungen erneut senden. |
-| **Lesen** **Alle** plus **Bearbeiten** | Webhooks bearbeiten und gespeicherte Werte von **Secret** und **Eigene Header** sehen. |
+| **Lesen** **Alle** plus **Bearbeiten** | Webhooks bearbeiten und gespeicherte Werte von **Signaturgeheimnis** und **Eigene Header** sehen. |
 | **Lesen** **Alle** plus **Löschen** | Webhooks löschen. |
 
-Dieselbe Zeile steuert auch [API-Schlüssel & Konnektoren](app:settings/api-keys). Eine Rolle, die eigene API-Keys anlegen oder löschen darf, darf also auch jeden Webhook im Workspace anlegen oder löschen. Die Rolle **Admin** darf alles. Webhooks funktionieren in jedem bezahlten Cloud-Tarif, während der Testphase und selbstgehostet, nicht aber im Free-Tarif ([Details](#webhooks-on-the-free-plan)). Dieselben Berechtigungen gelten für `manage_webhooks` über MCP und in Mate; dort fragt das Löschen eines Webhooks oder das erneute Senden einer Zustellung vorher nach Ihrer Freigabe. Jedes Ereignis braucht außerdem Lesezugriff auf die Daten, die es sendet: Datensatz-Ereignisse, Formulareinsendungen und Aufrufe eingehender Webhooks brauchen Lesezugriff auf mindestens eine Liste, Messaging- und Buchungsereignisse **Lesen** bei **Inbox-Nachrichten** und Regel-Ereignisse **Lesen** bei **Automatisierungen**, sowohl zum Anlegen als auch zum Ändern eines Webhooks, und der Dialog bietet nur diese Ereignisse an.
+Dieselbe Zeile steuert auch [API-Schlüssel](app:settings/api-keys). Eine Rolle, die eigene API-Keys anlegen oder löschen darf, darf also auch jeden Webhook im Workspace anlegen oder löschen. Die Rolle **Admin** darf alles. Webhooks funktionieren in jedem bezahlten Cloud-Tarif, während der Testphase und selbstgehostet, nicht aber im Free-Tarif ([Details](#webhooks-on-the-free-plan)). Dieselben Berechtigungen gelten für `manage_webhooks` über MCP und in Mate; dort fragt das Löschen eines Webhooks oder das erneute Senden einer Zustellung vorher nach Ihrer Freigabe. Jedes Ereignis braucht außerdem Lesezugriff auf die Daten, die es sendet: Datensatz-Ereignisse, Formulareinsendungen und Aufrufe eingehender Webhooks brauchen Lesezugriff auf mindestens eine Liste, Messaging- und Buchungsereignisse **Lesen** bei **Nachrichten im Posteingang** und Regel-Ereignisse **Lesen** bei **Automatisierungen**, sowohl zum Anlegen als auch zum Ändern eines Webhooks, und der Dialog bietet nur diese Ereignisse an.
 
 ## Wie sieht der Payload aus? [#what-does-the-payload-look-like]
 
@@ -150,7 +150,7 @@ Platzhalter sind `{{event}}`, `{{id}}`, `{{timestamp}}`, `{{companyId}}`, `{{act
 
 Die Vorlage darf bis zu 8.192 Zeichen lang sein, muss ein JSON-Objekt ergeben und wird beim Speichern geprüft. Eine Zustellung, deren Vorlage nicht gerendert werden kann oder deren gerenderter Body 131.072 Zeichen überschreitet, wird als fehlgeschlagen erfasst, ohne gesendet zu werden, und nicht wiederholt. Die Signatur wird über den tatsächlich gesendeten Body berechnet, prüfen Sie sie also gegen den gerenderten Body.
 
-**Secret oder Vorlage entfernen.** Ist **Secret** oder **Body-Vorlage** einmal gesetzt, lehnt der Dialog das Speichern mit leerem Feld ab. Aktualisieren Sie den Webhook über `manage_webhooks` oder `PATCH /api/v1/webhooks/{id}` mit `secret: null` oder `bodyTemplate: null`, oder löschen Sie ihn und legen ihn neu an.
+**Signaturgeheimnis oder Vorlage entfernen.** Ist **Signaturgeheimnis** oder **Body-Vorlage** einmal gesetzt, lehnt der Dialog das Speichern mit leerem Feld ab. Aktualisieren Sie den Webhook über `manage_webhooks` oder `PATCH /api/v1/webhooks/{id}` mit `secret: null` oder `bodyTemplate: null`, oder löschen Sie ihn und legen ihn neu an.
 
 Zustellungen werden mit dem Ereignis-Payload erfasst, nicht mit dem gerenderten Body. **Ereignis-Details** zeigt also das ausgelöste Ereignis und nicht die exakt gesendeten Bytes.
 
@@ -223,7 +223,7 @@ Ein Empfänger, der weder eigene Authentifizierung noch eine feste Body-Struktur
 
 ## Wie prüfe ich die Signatur? [#how-do-i-verify-the-signature]
 
-Hat der Webhook ein **Secret**, enthält jede Request:
+Hat der Webhook ein **Signaturgeheimnis**, enthält jede Request:
 
 ```
 X-Webhook-Signature: <hex>
@@ -252,13 +252,13 @@ Wiederholungen laufen innerhalb derselben Zustellung und erzeugen keine weiteren
 
 ## Wo sehe ich vergangene Zustellungen? [#where-do-i-see-past-deliveries]
 
-Jede Zustellung wird auf der Seite [Webhook-Protokoll](app:settings/webhook-deliveries) protokolliert, die neueste zuerst, mit **URL**, **Ereignis**, **Element** (dem betroffenen Datensatz), **Status**, **Status-Code** und **Erstellt am**. Unter [Filter](app:settings/webhook-deliveries?focus=filter) durchsucht die Suche Ereignis und URL, die Filter decken Ereignis, URL und Erstellungsdatum ab. Über MCP nutzen Sie `manage_webhooks` mit `action: "list_deliveries"`; über REST listet `GET /api/v1/webhooks/deliveries` die Zustellungen aller Webhooks und `GET /api/v1/webhooks/{id}/deliveries` die eines Webhooks, die neueste zuerst. Zustellungen bleiben erhalten, solange der Workspace besteht.
+Jede Zustellung wird auf der Seite [Webhook-Protokoll](app:settings/webhook-deliveries) protokolliert, die neueste zuerst, mit **URL**, **Ereignis**, **Datensatz**, **Status**, **Status-Code** und **Erstellt am**. Unter [Filter](app:settings/webhook-deliveries?focus=filter) durchsucht die Suche Ereignis und URL, die Filter decken Ereignis, URL und Erstellungsdatum ab. Über MCP nutzen Sie `manage_webhooks` mit `action: "list_deliveries"`; über REST listet `GET /api/v1/webhooks/deliveries` die Zustellungen aller Webhooks und `GET /api/v1/webhooks/{id}/deliveries` die eines Webhooks, die neueste zuerst. Zustellungen bleiben erhalten, solange der Workspace besteht.
 
-Ein Klick auf eine Zeile öffnet **Ereignis-Details**: Status (**Ausstehend**, **Wird gesendet**, **Zugestellt** oder **Fehlgeschlagen**), **URL**, **Ereignis**, **Element**, **Erstellt am**, **Status-Code**, **Antwort-Nachricht** und **Ereignis-Payload**. Der Payload eines Messaging-Ereignisses erscheint so, wie er gesendet wurde. Der Payload eines Datensatzereignisses wird mit Ihren aktuellen Rechten neu gelesen: Werte, die Sie nicht lesen dürfen, erscheinen als eingeschränkt, und ohne Zugriff auf den Datensatz bleibt der Payload leer.
+Ein Klick auf eine Zeile öffnet **Ereignis-Details**: Status (**Ausstehend**, **Wird gesendet**, **Zugestellt** oder **Fehlgeschlagen**), **URL**, **Ereignis**, **Datensatz**, **Erstellt am**, **Status-Code**, **Antwort-Nachricht** und **Ereignis-Payload**. Der Payload eines Messaging-Ereignisses erscheint so, wie er gesendet wurde. Der Payload eines Datensatzereignisses wird mit Ihren aktuellen Rechten neu gelesen: Werte, die Sie nicht lesen dürfen, erscheinen als eingeschränkt, und ohne Zugriff auf den Datensatz bleibt der Payload leer.
 
 ## Wie sende ich eine Zustellung erneut? [#how-do-i-resend-a-delivery]
 
-Zum erneuten Senden klicken Sie oben in **Ereignis-Details** auf **Erneut senden**. Die Aktion erscheint, sobald die Zustellung **Zugestellt** oder **Fehlgeschlagen** ist, für Rollen mit **Erstellen** bei **API & Webhooks**; über MCP nutzen Sie `manage_webhooks` mit `action: "resend_delivery"` und der Id der Zustellung, über REST `POST /api/v1/webhooks/{id}/deliveries/{deliveryId}/resend`. Ein erneutes Senden erzeugt einen neuen Zustellungseintrag mit der aktuellen URL, dem aktuellen Secret, den aktuellen Headern und der aktuellen Vorlage des Webhooks; das Original bleibt unverändert. Ein Messaging-Ereignis wird aus seinem gespeicherten Event erneut gesendet. Ein Datensatzereignis wird mit den aktuellen Rechten des Webhook-Eigentümers neu gelesen, nur dieser Eigentümer oder ein Administrator kann es erneut senden, und das erneute Senden wird abgelehnt, wenn sich die Datensatzquellen des Webhooks seit der ursprünglichen Zustellung geändert haben. Der Webhook muss noch existieren, aktiviert sein und das Ereignis abonnieren; Zustellungen stillgelegter typspezifischer Ereignisse lassen sich nicht erneut senden. Die Seiten Webhooks und Webhook-Protokoll zeigen ein solches Ereignis mit **(veraltet)**, etwa **Kontakt erstellt (veraltet)**.
+Zum erneuten Senden klicken Sie oben in **Ereignis-Details** auf **Erneut senden**. Die Aktion erscheint, sobald die Zustellung **Zugestellt** oder **Fehlgeschlagen** ist, für Rollen mit **Erstellen** bei **API & Webhooks**; über MCP nutzen Sie `manage_webhooks` mit `action: "resend_delivery"` und der Id der Zustellung, über REST `POST /api/v1/webhooks/{id}/deliveries/{deliveryId}/resend`. Ein erneutes Senden erzeugt einen neuen Zustellungseintrag mit der aktuellen URL, dem aktuellen Secret, den aktuellen Headern und der aktuellen Vorlage des Webhooks; das Original bleibt unverändert. Ein Messaging-Ereignis wird aus seinem gespeicherten Event erneut gesendet. Ein Datensatzereignis wird mit den aktuellen Rechten des Webhook-Eigentümers neu gelesen, nur dieser Eigentümer oder ein Admin kann es erneut senden, und das erneute Senden wird abgelehnt, wenn sich die Datensatzquellen des Webhooks seit der ursprünglichen Zustellung geändert haben. Der Webhook muss noch existieren, aktiviert sein und das Ereignis abonnieren; Zustellungen stillgelegter typspezifischer Ereignisse lassen sich nicht erneut senden. Die Seiten Webhooks und Webhook-Protokoll zeigen ein solches Ereignis mit **(veraltet)**, etwa **Kontakt erstellt (veraltet)**.
 
 ## Sind Zustellungen geordnet, und kommen Webhooks in der richtigen Reihenfolge an? [#are-deliveries-ordered]
 
@@ -283,7 +283,7 @@ Der Wert eines Felds vom Typ Formatierter Text ist in Payloads ein `richText`-We
 
 ## Welche Ereignisse gibt es? [#which-events-exist]
 
-Ein Webhook kann [[derived.webhooks.events.total]] Ereignisse abonnieren: [[derived.webhooks.events.records]] Datensatzereignisse, [[derived.webhooks.events.messaging]] Messaging-Ereignisse und [[derived.webhooks.events.other]] Ereignisse von Formularen, Buchungsseiten, eingehenden Webhooks und Automatisierungsregeln. Für einen CRM-Webhook wählen Sie **Datensatz erstellt**, **Datensatz aktualisiert**, **Datensatz in den Papierkorb verschoben**, **Datensatz wiederhergestellt** oder **Datensatz endgültig gelöscht** (`record.created`, `record.updated`, `record.deleted`, `record.restored`, `record.deletedPermanently`) und legen die [Datensatzquelle](#record-event-sources) fest; das gilt auch für Listen, die Sie selbst angelegt haben. Alle nutzen den [Standardumschlag](#what-does-the-payload-look-like). Routinen können durch dieselben Ereignisse ausgelöst werden, mit Ausnahme von **Datensatz endgültig gelöscht** (`record.deletedPermanently`), **E-Mail gelöscht** (`messaging.email.deleted`) und **Chat gelöscht** (`messaging.chat.deleted`); **Nachricht gelöscht** (`messaging.message.deleted`) löst Routinen aus. Siehe [Routinen](/docs/app-routines#how-do-event-triggers-work).
+Ein Webhook kann [[derived.webhooks.events.total]] Ereignisse abonnieren: [[derived.webhooks.events.records]] Datensatzereignisse, [[derived.webhooks.events.messaging]] Messaging-Ereignisse und [[derived.webhooks.events.other]] Ereignisse von Formularen, Buchungsseiten, eingehenden Webhooks und Automatisierungen. Für einen CRM-Webhook wählen Sie **Datensatz erstellt**, **Datensatz aktualisiert**, **Datensatz in den Papierkorb verschoben**, **Datensatz wiederhergestellt** oder **Datensatz endgültig gelöscht** (`record.created`, `record.updated`, `record.deleted`, `record.restored`, `record.deletedPermanently`) und legen die [Datensatzquelle](#record-event-sources) fest; das gilt auch für Listen, die Sie selbst angelegt haben. Alle nutzen den [Standardumschlag](#what-does-the-payload-look-like). Routinen können durch dieselben Ereignisse ausgelöst werden, mit Ausnahme von **Datensatz endgültig gelöscht** (`record.deletedPermanently`), **E-Mail gelöscht** (`messaging.email.deleted`) und **Chat gelöscht** (`messaging.chat.deleted`); **Nachricht gelöscht** (`messaging.message.deleted`) löst Routinen aus. Siehe [Routinen](/docs/app-routines#how-do-event-triggers-work).
 
 ### Record-Events [#record-events]
 
@@ -317,7 +317,7 @@ Fünfzehn typspezifische Bezeichner sind stillgelegt. Sie bleiben nur erhalten, 
 
 ### Messaging-Events [#messaging-events]
 
-Messaging-Ereignisse feuern bei eingehender Provider-Aktivität auf verbundenen Konten. **Ereignisse** bietet sie in jedem Workspace an, sie feuern aber nur, wo [Kanäle & Kalender](app:settings/channels) verbunden sind, und das setzt die Cloud und einen Tarif mit Messaging voraus. `actorId` ist `null`. `data` referenziert Provider-Records per id (`entityId` für die betroffene Nachricht, den Thread, Kalender, Kalendertermin oder die Verbindung, dazu `connectedAccountId`, `provider`, `providerMessageId`, `threadId` und ähnliche), statt CRM-Datensätze einzubetten. Ein Messaging-Ereignis wird nur gespeichert, solange ein Webhook oder eine Event-Routine es abonniert.
+Messaging-Ereignisse feuern bei eingehender Provider-Aktivität auf verbundenen Konten. **Ereignisse** bietet sie in jedem Workspace an, sie feuern aber nur, wo [Konten](app:settings/channels) verbunden sind, und das setzt die Cloud und einen Tarif mit Messaging voraus. `actorId` ist `null`. `data` referenziert Provider-Records per id (`entityId` für die betroffene Nachricht, den Thread, Kalender, Kalendertermin oder die Verbindung, dazu `connectedAccountId`, `provider`, `providerMessageId`, `threadId` und ähnliche), statt CRM-Datensätze einzubetten. Ein Messaging-Ereignis wird nur gespeichert, solange ein Webhook oder eine Event-Routine es abonniert.
 
 | Event | Wann es feuert |
 | --- | --- |
@@ -333,18 +333,18 @@ Messaging-Ereignisse feuern bei eingehender Provider-Aktivität auf verbundenen 
 | `messaging.calendar_event.changed` | Ein Kalender-Event ändert sich |
 | `messaging.relation.created` | Eine neue Provider-Relation wird erstellt |
 
-### Events von Formularen, Buchungsseiten, eingehenden Webhooks und Automatisierungsregeln [#other-events]
+### Events von Formularen, Buchungsseiten, eingehenden Webhooks und Automatisierungen [#other-events]
 
-Diese Events nutzen den [Standardumschlag](#what-does-the-payload-look-like). Customermates speichert eines nur, solange ein Webhook es abonniert oder eine Automatisierungsregel es verwendet, und Routinen lassen sich damit nicht auslösen.
+Diese Events nutzen den [Standardumschlag](#what-does-the-payload-look-like). Customermates speichert eines nur, solange ein Webhook es abonniert oder eine Automatisierung es verwendet, und Routinen lassen sich damit nicht auslösen.
 
 | Event | Wann es feuert | `data` |
 | --- | --- | --- |
 | `form.submitted` | Ein öffentliches Formular oder eine Buchungsseite erhält eine Übermittlung | `source`, `formId`, `formName`, `typeId`, `submissionId`, `outcome`, `recordId`, `personRecordId` und die `answers` nach Feldbezeichnung |
 | `webhook.received` | Ein [eingehender Webhook](#incoming-webhooks) erstellt oder aktualisiert einen Datensatz | `webhookId`, `webhookName`, `typeId`, `deliveryId`, `outcome` und `recordId` |
 | `booking.changed` | Eine Buchung über eine Buchungsseite wird storniert oder verschoben | `bookingId`, `bookingLinkId`, `bookingLinkName`, `change` (`cancelled` oder `rescheduled`), `by` (`invitee` oder `host`), `typeId`, `recordId`, `personRecordId`, `hostUserId` und die `answers`: `name` und `email` des Besuchers, `startsAt`, `endsAt` und `timeZone` (nach einer Verschiebung die neue Zeit), `previousStartsAt` nach einer Verschiebung, ein `reason`, falls einer angegeben wurde, und die Antworten des Besuchers nach Feldbezeichnung |
-| `automation.rule.fired` | Eine Automatisierungsregel mit dem Effekt **Webhook aufrufen** feuert | `ruleId`, `ruleName`, `runId`, `trigger`, `firedAt` und der `record`, der die Regel gestartet hat |
+| `automation.rule.fired` | Eine Automatisierung mit dem Schritt **Webhook aufrufen** startet | `ruleId`, `ruleName`, `runId`, `trigger`, `firedAt` und der `record`, der die Automatisierung gestartet hat |
 
-Bei allen außer `automation.rule.fired` ist `actorId` `null`. `automation.rule.fired` erreicht nur den Webhook, den die Regel benennt, und nur wenn dieser Webhook das Event ausgewählt hat; `actorId` ist der Besitzer der Regel. Eine Zustellung wird wie jede andere protokolliert, mit Wiederholungen und erneutem Senden.
+Bei allen außer `automation.rule.fired` ist `actorId` `null`. `automation.rule.fired` erreicht nur den Webhook, den die Automatisierung benennt, und nur wenn dieser Webhook das Event ausgewählt hat; `actorId` ist der Eigentümer der Automatisierung. Eine Zustellung wird wie jede andere protokolliert, mit Wiederholungen und erneutem Senden.
 
 ## Wie empfange ich Daten aus anderen Tools mit einem eingehenden Webhook? [#incoming-webhooks]
 

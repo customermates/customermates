@@ -7,12 +7,12 @@ export function heroAssuranceItems(text: string): string[] {
     .filter(Boolean);
 }
 
-export function HeroAssurances({ text, align = "center" }: { text: string; align?: "center" | "start" }) {
+export function HeroAssurances({ text }: { text: string }) {
   const items = heroAssuranceItems(text);
   if (items.length < 2) return <p>{text}</p>;
 
   return (
-    <ul className="homepage-hero-assurances" data-align={align} data-hero-assurances="">
+    <ul className="homepage-hero-assurances" data-hero-assurances="">
       {items.map((item) => (
         <li key={item}>{item}</li>
       ))}

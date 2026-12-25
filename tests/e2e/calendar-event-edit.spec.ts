@@ -56,6 +56,9 @@ async function dragBy(page: Page, handle: Locator, dx: number, dy: number) {
   await page.mouse.down();
   await page.mouse.move(x + Math.sign(dx) * 6, y + Math.sign(dy) * 6, { steps: 3 });
   await page.mouse.move(x + dx, y + dy, { steps: 12 });
+  await page.evaluate(
+    () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
+  );
   await page.mouse.up();
 }
 
@@ -426,8 +429,8 @@ test("an occurrence of a repeating meeting changes alone or with the whole serie
     await occurrence.click();
     let editor = page.getByRole("dialog", { name: "Edit meeting" });
     const scope = editor.locator("[data-meeting-scope]");
-    await expect(scope.getByRole("radio", { name: "This event" })).toBeChecked();
-    await expect(scope.getByRole("radio", { name: "All events" })).not.toBeChecked();
+    await expect(scope.getByRole("radio", { name: "This meeting" })).toBeChecked();
+    await expect(scope.getByRole("radio", { name: "All meetings" })).not.toBeChecked();
     await expect(scope.getByText("This and following", { exact: false })).toHaveCount(0);
     await editor.getByRole("textbox", { name: /^Title/u }).fill("Pipeline review (customer visit)");
     await settled(page);
@@ -442,7 +445,7 @@ test("an occurrence of a repeating meeting changes alone or with the whole serie
 
     await occurrence.click();
     editor = page.getByRole("dialog", { name: "Edit meeting" });
-    await editor.locator("[data-meeting-scope]").getByRole("radio", { name: "All events" }).click();
+    await editor.locator("[data-meeting-scope]").getByRole("radio", { name: "All meetings" }).click();
     await editor.getByRole("textbox", { name: /^Title/u }).fill("Weekly pipeline sync");
     await editor.locator("#schedule-meeting-modal-save").click();
     await expect(editor).toHaveCount(0);
@@ -454,7 +457,7 @@ test("an occurrence of a repeating meeting changes alone or with the whole serie
 
     await dragBy(page, occurrence, 0, HOUR_HEIGHT);
     const ask = page.getByRole("alertdialog", { name: "Move repeating event" });
-    await ask.getByRole("radio", { name: "All events" }).click();
+    await ask.getByRole("radio", { name: "All meetings" }).click();
     await settled(page);
     await page.screenshot({ path: testInfo.outputPath("2-series-move-question.png") });
     await ask.getByRole("button", { name: "Move", exact: true }).click();

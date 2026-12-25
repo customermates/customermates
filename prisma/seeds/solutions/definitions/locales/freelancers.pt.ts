@@ -698,7 +698,7 @@ export const pt: Strings = {
     codex:
       "O Codex roda scripts nos meus dados: importa minha planilha antiga de clientes, une contatos duplicados e exporta os honorários dos projetos para a minha contabilidade.",
     followUp:
-      'A rotina "Rascunhos diários para solicitações com prazo hoje" roda nas manhãs de dias úteis, às 8h. Ela lê as solicitações cuja data do próximo passo é hoje ou anterior e salva um rascunho curto de follow-up quando o contato tem e-mail. Os rascunhos aguardam na Caixa de entrada para a minha revisão; a rotina nunca envia nada e não altera etapa nem data.',
+      'A automação "Rascunhos diários para solicitações com prazo hoje" roda nas manhãs de dias úteis, às 8h. Ela lê as solicitações cuja data do próximo passo é hoje ou anterior e salva um rascunho curto de follow-up quando o contato tem e-mail. Os rascunhos aguardam na Caixa de entrada para a minha revisão; a automação nunca envia nada e não altera etapa nem data.',
   },
   mateRecords: {
     title: "Projeto para o sim da Trilha Certa",

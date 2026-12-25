@@ -360,7 +360,7 @@ function insufficientPermissions() {
     JSON.stringify({
       error: "insufficient_permissions",
       message:
-        "Connecting through MCP requires Read access All on API & Webhooks for your role. Ask a workspace administrator to grant it.",
+        "Connecting through MCP requires Read access All on API & Webhooks for your role. Ask a workspace admin to grant it.",
       requiredPermission: { resource: "api", action: "readAll" },
     }),
     {

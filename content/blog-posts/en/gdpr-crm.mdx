@@ -14,7 +14,6 @@ hero:
 
 blogPost:
   author: Benjamin Wagner
-  backToBlog: Back to blog
   by: by Benjamin Wagner
   date: 2026-11-11
   updated: 2026-11-11
@@ -115,7 +114,7 @@ This is the test of any CRM setup: someone writes "what do you hold about me?" o
   <Step title="Log the request and confirm who is asking">Note the date you received it: the one-month period of Art. 12(3) starts then. Confirm identity in proportion to the data, without collecting more than you need to do so.</Step>
   <Step title="Find every record">Press Cmd or Ctrl and K. Global search looks through every list you can read and finds a contact by any email address or phone number in their Contact details; search the name as well, and open linked organizations and deals. Conversations are not part of this search: the Inbox, available from Pro with a connected account, has its own search.</Step>
   <Step title="Collect the data">Filter each list to the person, then choose Export as Excel or Export as JSON from More actions. The export contains what the list shows with your filters, up to 5,000 records, and only fields your role can read. Customermates has no whole-account export, so repeat this per list that holds the person, and add what sits in your email, spreadsheets and other tools.</Step>
-  <Step title="Correct what is wrong">Edit the value in place. That answers a rectification request under Art. 16; the Activity log records the change with the previous value, who made it and when.</Step>
+  <Step title="Correct what is wrong">Edit the value in place. That answers a rectification request under Art. 16; the Audit log records the change with the previous value, who made it and when.</Step>
   <Step title="Erase, then check the copies">Delete moves the record to Trash and out of lists, search, widgets and exports. Open Trash and choose Delete permanently to erase it now, which also removes the record's field values from its history; otherwise it goes by itself after 30 days. Messages in a connected inbox are copies of messages in your email or messaging account, so the original needs the same decision. Ask how your vendor treats backups: the Customermates DPA names at most 90 days for the deletions it covers (Section 11).</Step>
   <Step title="Answer and record what you did">Reply within the month and keep a note of the request, the decision and the date, so you can show it later (Art. 5(2)). For an objection to marketing (Art. 21(3)), add a Yes/No field such as Objected to marketing and leave those records out of every mailing list.</Step>
 </Steps>
@@ -149,14 +148,14 @@ Provided, from the product documentation and the legal pages:
 - the [DPA](/dpa) and the [subprocessor list](/subprocessors) for the managed cloud, with the change process described above;
 - roles per list, a deactivation switch for members and tenant separation by company account;
 - global search by email address or phone number, in-place correction, Excel and JSON export per list, and Trash with permanent deletion;
-- an Activity log for changes to CRM records and workspace configuration, readable by roles that have access; and
+- an Audit log for changes to CRM records and workspace configuration, readable by roles that have access; and
 - a source-available Community Edition under the Sustainable Use License that you can [self-host](/features/self-hosted).
 
 Not provided, so ask for it elsewhere if you need it:
 
 - Customermates has no compliance certification and no contractual guarantee that all data stays in one region;
 - it has no field-level permissions and no export of a whole account in one step;
-- its Activity log does not cover sign-ins, API keys or inbox content, and it has no export button.
+- its Audit log does not cover sign-ins, API keys or inbox content, and it has no export button.
 
 Self-hosting changes who is responsible. The Community Edition runs with Docker and PostgreSQL on your infrastructure, and the DPA covers only the managed service: you pick the hosting and the providers and you hold your own Art. 28 contracts and transfer safeguards. TLS and encryption at rest are yours to set up. Self-hosting uses the Starter feature set, without the inbox and without Mate, and it is not air-gapped: the first address entry for a country downloads that country's public postal-code file from GeoNames unless you set `POSTAL_CODE_DATA_URL` to `off` or to a mirror. The [self-hosting guide](/docs/self-hosting) has the details, and the [self-hosted CRM page](/features/self-hosted) explains the licence boundary.
 

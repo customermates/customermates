@@ -227,8 +227,7 @@ export const automationRuleApiPaths = {
     post: ruleOperation({
       operationId: "disableRule",
       summary: "Switch an automation rule off",
-      description:
-        "Switches a rule off; its history is kept. The owner may do this, and so may a system administrator.",
+      description: "Switches a rule off; its history is kept. The owner may do this, and so may an admin.",
       permission: "update permission on routines",
       input: AutomationRuleIdSchema,
       inputExample: { id: RULE_ID },
@@ -242,7 +241,7 @@ export const automationRuleApiPaths = {
       operationId: "deleteRule",
       summary: "Delete an automation rule",
       description:
-        "Deletes a rule and its run history permanently; this cannot be undone, so prefer disable. The owner may do this, and so may a system administrator.",
+        "Deletes a rule and its run history permanently; this cannot be undone, so prefer disable. The owner may do this, and so may an admin.",
       permission: "delete permission on routines",
       input: AutomationRuleIdSchema,
       inputExample: { id: RULE_ID },

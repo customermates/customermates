@@ -124,6 +124,57 @@ describe("contact form", () => {
     expect(query<HTMLFormElement>("form").noValidate).toBe(true);
   });
 
+  it("has the labels, the text size and the width of a public form", () => {
+    for (const id of ["name", "email", "company", "message"]) {
+      const label = query(`label[for=${id}]`).classList;
+      expect([...label], id).toEqual(expect.arrayContaining(["text-sm", "font-medium"]));
+      expect([...label], id).not.toContain("text-muted-foreground");
+
+      const field = query(`#${id}`).classList;
+      expect([...field], id).toEqual(expect.arrayContaining(["text-base", "md:text-base"]));
+      expect([...field], id).not.toContain("md:text-sm");
+    }
+
+    expect([...query("form [data-uid=app-card]").classList]).toContain("max-w-xl");
+  });
+
+  it("ties every mistake to its field in words", async () => {
+    const mistake = { errors: ["Invalid"] };
+    harness.sendContactInquiryAction.mockResolvedValue({
+      ok: false,
+      error: {
+        errors: [],
+        properties: {
+          company: mistake,
+          email: mistake,
+          message: mistake,
+          name: mistake,
+          privacyAcknowledged: mistake,
+        },
+      },
+    });
+
+    await submit();
+
+    for (const id of ["name", "email", "company", "message", "privacyAcknowledged"]) {
+      expect(query(`#${id}`).getAttribute("aria-invalid"), id).toBe("true");
+      expect(query(`#${id}`).getAttribute("aria-describedby"), id).toBe(`${id}-error`);
+      expect(query(`#${id}-error`).textContent, id).toContain("ContactPage.form.");
+    }
+  });
+
+  it("leads to the first mistake once the answer is there", async () => {
+    const mistake = { errors: ["Invalid"] };
+    harness.sendContactInquiryAction.mockResolvedValue({
+      ok: false,
+      error: { errors: [], properties: { email: mistake, message: mistake } },
+    });
+
+    await submit();
+
+    expect(document.activeElement?.id).toBe("email");
+  });
+
   it("shows the server's validation errors on the fields and in a toast", async () => {
     const error = {
       errors: [],

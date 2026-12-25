@@ -333,7 +333,7 @@ describe("AdminUpdateUserDetailsInteractor partial member update", () => {
     );
   });
 
-  it("refuses a caller without Users & Roles Edit before looking the member up", async () => {
+  it("refuses a caller without Members & Roles Edit before looking the member up", async () => {
     const { interactor, userRepo } = harness(Status.active);
 
     await expect(

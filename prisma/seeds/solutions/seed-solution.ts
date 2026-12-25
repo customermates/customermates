@@ -35,7 +35,12 @@ import {
 } from "./solution-data";
 import { seedSolutionAgentApps } from "./solution-agent-apps";
 import { seedSolutionAgentRunners } from "./solution-agent-runners";
-import { seedSolutionMateChats, seedSolutionPlanner, seedSolutionTrash } from "./solution-extras";
+import {
+  seedSolutionAutomationList,
+  seedSolutionMateChats,
+  seedSolutionPlanner,
+  seedSolutionTrash,
+} from "./solution-extras";
 import { seedSolutionFiles, solutionFileValues } from "./solution-files";
 import { buildSolutionExampleForm, seedSolutionExampleForm } from "./solution-forms";
 import { buildTeamPlatformFixtures, seedSolutionPlatform } from "./solution-platform";
@@ -632,6 +637,7 @@ export async function seedSolutionWorkspace(
     content.webhooks ?? [],
   );
   await seedSolutionRoutines(prisma, workspace, content, data);
+  await seedSolutionAutomationList(prisma, workspace);
   await seedSolutionApiKeys(prisma, workspace, content);
   await seedSolutionAgentApps(prisma, workspace, content);
   await seedSolutionAgentRunners(prisma, workspace, content);

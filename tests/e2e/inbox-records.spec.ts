@@ -43,14 +43,14 @@ test("creates, unlinks and relinks a generic person from the inbox", async ({
   );
   await page.goto(companyPath(companyId, `/inbox?threadId=${threadId}`));
   const settingsControl = page
-    .getByRole("button", { name: "Thread settings", exact: true })
+    .getByRole("button", { name: "Conversation settings", exact: true })
     .and(page.locator('[data-slot="badge"]'));
   if (testInfo.project.name === "mobile") await settingsControl.click();
   else await settingsControl.press("Enter");
-  const settings = page.getByRole("dialog", { name: "Thread settings", exact: true });
+  const settings = page.getByRole("dialog", { name: "Conversation settings", exact: true });
   await expect(settings).toBeVisible();
   await settings.getByRole("button", { name: "Link", exact: true }).click();
-  await page.locator('[data-slot="popover-content"]').getByRole("option", { name: 'Create "Inbox Person"', exact: true }).click();
+  await page.locator('[data-slot="popover-content"]').getByRole("option", { name: "Create “Inbox Person”", exact: true }).click();
   await expect(settings.getByRole("button", { name: "Unlink record: Inbox Person", exact: true })).toBeVisible();
   const stored = await database.query(
     'SELECT i.id,l."typeId",l."recordId",i.value FROM "RecordIdentity" i JOIN "RecordIdentityLink" l ON l."companyId"=i."companyId" AND l."identityId"=i.id WHERE i."companyId"=$1',

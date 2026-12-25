@@ -10,7 +10,7 @@ export function ArticleSummary({ children, title }: { children: ReactNode; title
       className="not-prose my-10 overflow-hidden rounded-xl border border-border bg-background"
     >
       <div className="border-b border-border bg-sidebar px-5 py-4 sm:px-6">
-        <p className="text-eyebrow">{title}</p>
+        <p className="mk-eyebrow leading-5">{title}</p>
       </div>
 
       <dl className="grid sm:grid-cols-2">{children}</dl>
@@ -21,7 +21,7 @@ export function ArticleSummary({ children, title }: { children: ReactNode; title
 export function SummaryItem({ children, label }: { children: ReactNode; label: string }) {
   return (
     <div className="border-b border-border p-5 last:border-b-0 sm:border-r sm:p-6 sm:[&:nth-last-child(-n+2)]:border-b-0 sm:[&:nth-child(even)]:border-r-0">
-      <dt className="text-meta">{label}</dt>
+      <dt className="mk-caption">{label}</dt>
 
       <dd className="mt-2 text-sm leading-6 text-foreground/85">{children}</dd>
     </div>

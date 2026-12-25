@@ -7,7 +7,8 @@ import { DEMO_DEFAULT_SOLUTION_ID, findSolution } from "@/core/solutions/solutio
 import { buildLocalePath } from "@/i18n/locale-paths";
 
 export type AdLandingCapture =
-  | Extract<LandingCapture, "homepage-dashboard" | "homepage-inbox" | "homepage-pipeline" | "homepage-record">
+  | Extract<LandingCapture, "homepage-dashboard" | "homepage-inbox" | "homepage-pipeline">
+  | "homepage-contacts"
   | "homepage-usecase-import";
 
 export type AdLandingProof = { title: string; text: string };
@@ -161,8 +162,9 @@ export const AD_LANDING_PAGES = {
     title: "CRM-System für kleine Teams",
     description:
       "CRM-System für Teams von 2 bis 20: Kunden, Angebote und Aufgaben an einem Ort. Ab [[commercial.price.starter.monthly]] pro Nutzer und Monat, Datenbank in Frankfurt.",
-    capture: "homepage-record",
-    captureAlt: "Kundendatensatz in Customermates mit Kontaktdaten und den E-Mail- und WhatsApp-Gesprächen daneben",
+    capture: "homepage-dashboard",
+    captureAlt:
+      "Dashboard in Customermates mit offener Pipeline, nächsten Schritten und den letzten E-Mails und WhatsApp-Nachrichten der Kunden",
     proofTitle: "Was das CRM-System heute kann",
     proof: [PROOF.lists, PROOF.conversations, PROOF.templates, PROOF.automations],
     faq: [
@@ -290,8 +292,8 @@ export const AD_LANDING_PAGES = {
     title: "Kundendatenbank für Teams",
     description:
       "Kundendatenbank für Teams von 2 bis 20: Kontakte und Organisationen an einem Ort, Datenbank in Frankfurt, Gespräche am Kunden ab Pro.",
-    capture: "homepage-record",
-    captureAlt: "Kontakt in Customermates mit E-Mail, Telefon, Notizen und den Gesprächen mit diesem Kunden",
+    capture: "homepage-contacts",
+    captureAlt: "Kontaktliste in Customermates mit den Kontakten und ihren Firmen",
     proofTitle: "Was die Kundendatenbank heute kann",
     proof: [
       {

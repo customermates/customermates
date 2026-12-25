@@ -37,10 +37,10 @@ import { ProductWindow } from "./product-window";
 import { THEME_VARIANTS } from "./theme-variants";
 
 const PHONE_CAPTURES = {
+  "homepage-contacts": "homepage-usecase-contacts",
   "homepage-dashboard": "homepage-dashboard-mobile",
   "homepage-inbox": "homepage-inbox-mobile",
   "homepage-pipeline": "homepage-pipeline-mobile",
-  "homepage-record": "homepage-record-mobile",
   "homepage-usecase-import": "homepage-usecase-import",
 } as const satisfies Record<AdLandingCapture, HomepageCaptureName>;
 
@@ -157,7 +157,7 @@ export function AdLandingPageView({ locale, slug }: Props) {
               {AD_LANDING_AUDIENCE}
             </p>
 
-            <h1 className="mk-display mt-3 text-balance">{page.h1}</h1>
+            <h1 className="mk-display mt-3">{page.h1}</h1>
 
             <p className="mk-lede mt-4">{page.lede}</p>
 
@@ -205,7 +205,7 @@ export function AdLandingPageView({ locale, slug }: Props) {
       </MarketingSection>
 
       <MarketingSection className="mk-section" title={page.proofTitle}>
-        <ul className="mx-auto mt-10 grid max-w-[60rem] gap-3 sm:grid-cols-2 sm:gap-4" data-ad-landing-proof="">
+        <ul className="mx-auto grid max-w-[60rem] gap-3 sm:grid-cols-2 sm:gap-4" data-ad-landing-proof="">
           {page.proof.map((item) => (
             <li key={item.title} className="mk-card flex gap-3 p-5">
               <Check aria-hidden className="mt-1 size-4 shrink-0 text-foreground" />
@@ -230,7 +230,7 @@ export function AdLandingPageView({ locale, slug }: Props) {
           className="mk-card-raised relative mx-auto max-w-[48rem] px-6 py-12 text-center sm:px-12 sm:py-16"
           data-ad-landing-cta=""
         >
-          <h2 className="mk-display mx-auto max-w-[36rem] text-balance">{page.ctaTitle}</h2>
+          <h2 className="mk-display mx-auto max-w-[36rem]">{page.ctaTitle}</h2>
 
           <p className="mk-lede mx-auto mt-4">{AD_LANDING_CTA_DESCRIPTION}</p>
 

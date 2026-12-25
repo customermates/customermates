@@ -158,7 +158,7 @@ describe("AgentKeysStore", () => {
 
     harness.deleteAgentProviderKeyAction.mockResolvedValueOnce({
       ok: false,
-      error: { errors: [], properties: { id: { errors: ["This AI key was not found in this workspace."] } } },
+      error: { errors: [], properties: { id: { errors: ["This provider key was not found in this workspace."] } } },
     });
     expect(await store.remove(KEY.id)).toBe(false);
     expect(store.items).toEqual([KEY]);

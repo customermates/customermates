@@ -3,7 +3,7 @@ import { AppErrorCode, ForbiddenError } from "@/core/errors/app-errors";
 const EMAIL_VERIFICATION_REQUIRED_BRAND = Symbol.for("customermates.emailVerificationRequired");
 
 export const EMAIL_VERIFICATION_REQUIRED_MESSAGE =
-  "Verify your email address to keep using this account. Sign in to the app and request a new verification link.";
+  "Confirm your email address to keep using this account. Sign in to the app and request a new confirmation code.";
 
 export class EmailVerificationRequiredError extends ForbiddenError {
   constructor() {

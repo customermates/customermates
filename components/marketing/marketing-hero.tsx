@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Play } from "lucide-react";
 
 import { CONSENT_KEEP_CLEAR } from "@/components/acquisition/consent-keep-clear";
+import { cn } from "@/core/utils/cn";
 
 import { AiBadge } from "./ai-badge";
 import { HeroParticleField } from "./hero-particle-field";
@@ -27,6 +28,7 @@ type Props = {
   sourceBadge?: boolean;
   title: string;
   titleAccent?: string;
+  visual?: ReactNode;
 };
 
 export function MarketingHero({
@@ -40,15 +42,30 @@ export function MarketingHero({
   sourceBadge = false,
   title,
   titleAccent,
+  visual,
 }: Props) {
+  const hasEyebrow = Boolean(eyebrow) && !sourceBadge;
+  const hasChip = sourceBadge || (showOpenSourceBadge && !eyebrow);
+
   return (
     <section className="mk-hero-section relative isolate w-full" data-marketing-hero="">
       <div aria-hidden className="mk-hero-light" data-extend={children ? "" : undefined} />
 
-      <HeroParticleField />
+      <HeroParticleField mark={!visual} />
 
-      <MarketingContainer className="relative pt-8 pb-10 sm:pt-20 sm:pb-12 lg:pt-24">
-        <div className="mk-enter mx-auto flex max-w-[60rem] flex-col items-center text-center" {...CONSENT_KEEP_CLEAR}>
+      <MarketingContainer
+        className={cn(
+          "relative pt-8 pb-10 sm:pt-20 sm:pb-12 lg:pt-24",
+          visual && "grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-16",
+        )}
+      >
+        <div
+          className={cn(
+            "mk-enter flex flex-col",
+            visual ? "min-w-0 items-start" : "mx-auto max-w-[60rem] items-center text-center",
+          )}
+          {...CONSENT_KEEP_CLEAR}
+        >
           {sourceBadge ? (
             <SourceBadge className="mk-hero-chip" />
           ) : eyebrow ? (
@@ -56,10 +73,12 @@ export function MarketingHero({
               {eyebrow}
             </p>
           ) : showOpenSourceBadge ? (
-            <AiBadge className="mk-hero-chip mb-[24px]" />
+            <AiBadge className="mk-hero-chip" />
           ) : null}
 
-          <h1 className={eyebrow && !sourceBadge ? "mk-hero mt-3 sm:mt-6" : "mk-hero mt-3 sm:mt-4"}>
+          <h1
+            className={cn(visual ? "mk-display" : "mk-hero", hasChip && "mt-3 sm:mt-4", hasEyebrow && "mt-3 sm:mt-6")}
+          >
             {titleAccent ? (
               <>
                 {`${title} `}
@@ -74,7 +93,12 @@ export function MarketingHero({
           <p className="mk-lede mt-3 sm:mt-6">{description}</p>
 
           {primary || secondary ? (
-            <div className="mt-5 flex w-full flex-col items-stretch gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
+            <div
+              className={cn(
+                "mt-5 flex w-full flex-col items-stretch gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4",
+                !visual && "sm:justify-center",
+              )}
+            >
               {primary ? (
                 <MarketingButton arrow href={primary.href} size="lg">
                   {primary.label}
@@ -110,6 +134,8 @@ export function MarketingHero({
 
           {footnotes ? <div className="mk-hero-footnotes mt-5 grid gap-1">{footnotes}</div> : null}
         </div>
+
+        {visual ? <div className="min-w-0">{visual}</div> : null}
 
         {children}
       </MarketingContainer>

@@ -59,7 +59,11 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | The server page delivers the first data. A later request takes a number, and an answer with an old number is dropped. | `app/[locale]/(protected)/w/[workspace]/inbox/components/thread-records.store.ts` | `technical-id-loading-contract` |
 | A click that starts work goes through `runUserAction`, so a failure is always seen. | `core/errors/report-application-error.ts` | `user-action-boundary` |
 | After a server action the app leaves a page through `leavePage` or `reloadPage`, never through `window.location`. The browser cuts off what is still on its way, and while the next page is coming that is no error. Only the public form keeps `window.location`: its answer carries no page, and "back" has to show that it was sent. | `core/browser/leaving-page.ts` | `leaving-a-page` |
+| A public page takes type, corners, cards and motion from the `mk-*` classes and `--mk-*` tokens, and from plain utilities where none fits. The documentation keeps the type of the app. | `styles/marketing.css` | `public-vocabulary` |
 | A public page ships no Zod, no database code and only the texts it uses. Of the public pages only the docs ship a store library, for their sidebar. | `i18n/message-scopes.ts` | `marketing-client-graph`, `message-scopes` |
+| A card of a public page that leads to another page is `LinkCard`. Its heading holds the only link, and the link covers the whole card. | `components/marketing/link-card.tsx` | `acquisition-ui-contract` |
+| A public page that shows its path does so with `Breadcrumbs`. The structured data come from the same list, so both name the same pages. | `app/[locale]/(static)/blog/[slug]/page.tsx` | review |
+| A long text (article, legal page, docs) gets its size, line height and width from its paragraphs and lists, never from the frame around them. | `core/fumadocs/markdown-base-components.tsx` | `acquisition-ui-contract` |
 | The sign-in page, the sign-up page and the page for the code share a small store and get only their own texts. | `app/stores/entry.store.ts` | `entry-client-graph`, `message-scopes` |
 | A page that mounts neither the app shell nor a shell of the public pages hands out its own texts in its layout. | `app/[locale]/(protected)/connect-agent/layout.tsx` | `message-scopes` |
 | Work that can wait until a page is loaded and quiet goes through `whenPageRests`. The function it returns calls the work off when the component leaves. | `core/utils/when-page-rests.ts` | review |
@@ -70,7 +74,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | Below `sm` a list shows rows, no table. Its page says in `phoneRow` which column is the status and which ones stand below the name. | `app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhooks-page-view.tsx` | `design-system` |
 | A cell of a list stays the same component while the list is open. A new cell function throws away the control in it, with the focus and with a click that has begun. So what a column hook gets from outside is stable, and state that changes per row is read inside the cell. | `app/[locale]/(protected)/w/[workspace]/automations/components/automation-switch.tsx` | `design-system` for functions written into the call, otherwise review |
 | A settings page is one column, `SettingsPage`. Its sections have no width of their own. | `components/shared/settings-page.tsx` | `settings-area-and-contact-values` |
-| The mark that shows where the keyboard is comes from one file, never from a component's own classes. | `components/ui/focus-line.ts` | `focus-mark`, `control-contrast` |
+| The mark that shows where the keyboard is comes from the shared classes, never from a component's own. | `components/ui/focus-line.ts` | `focus-mark`, `control-contrast` |
 | A focus set after a frame or an answer goes through `lateFocus`, after a removal through `useFocusAfterRemoval`. It moves only if nobody has gone on to another place meanwhile, so whoever writes keeps the cursor. | `components/ui/late-focus.ts` | review |
 
 ## Everywhere

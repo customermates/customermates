@@ -8,12 +8,10 @@ import solutionStageCaptures from "@/core/solutions/solution-stage-captures.json
 import solutionStagePhoneCaptures from "@/core/solutions/solution-stage-phone-captures.json";
 import { type SolutionCaptureManifest, solutionCapturePair } from "@/core/solutions/solution-captures";
 import {
-  SOLUTION_EXTRA_TAB_PATHS,
   type SolutionExtraTabId,
   type SolutionId,
   type SolutionStageTabId,
   findSolution,
-  solutionDataLocaleForUiLocale,
 } from "@/core/solutions/solution-catalog";
 import {
   SOLUTION_STAGE_MAIN_CAPTURE_TAB,
@@ -129,44 +127,34 @@ export async function SolutionProductStage({
         light: { ...homepageSize, src: homepageCaptureSrc("homepage-dashboard", assetLocale, "light") },
       };
 
-  const workspaceSlug = solution.workspaces[solutionDataLocaleForUiLocale(locale)].slug;
-  const extra = (id: SolutionExtraTabId) => ({
-    demoPath: `/${locale}/w/${workspaceSlug}${SOLUTION_EXTRA_TAB_PATHS[id]}`,
-    id,
-  });
-  const stageTabs: { demoPath: string | undefined; id: SolutionStageTabId }[] = [];
-  for (const tab of solution.stage) {
-    stageTabs.push({ demoPath: solutionStageRoute(captures.routes, solution, tab.id, locale), id: tab.id });
-    if (tab.id === SOLUTION_STAGE_MAIN_CAPTURE_TAB && extraTabs.includes("knowledge"))
-      stageTabs.push(extra("knowledge"));
-  }
-  for (const id of extraTabs) if (id !== "knowledge") stageTabs.push(extra(id));
+  const stageTabs = solution.stage.flatMap((tab): SolutionStageTabId[] =>
+    tab.id === SOLUTION_STAGE_MAIN_CAPTURE_TAB && extraTabs.includes("knowledge") ? [tab.id, "knowledge"] : [tab.id],
+  );
+  stageTabs.push(...extraTabs.filter((id) => id !== "knowledge"));
 
-  const tabs = stageTabs.flatMap(({ demoPath, id }): SolutionStageTab[] => {
-    const tab = { id };
+  const tabs = stageTabs.flatMap((id): SolutionStageTab[] => {
+    const demoPath = solutionStageRoute(captures.routes, solution, id, locale);
     if (!demoPath) return [];
-    const label = tabLabel(t, tab.id);
-    const area = TAB_AREAS[tab.id];
+    const label = tabLabel(t, id);
     const phonePoster =
-      solutionStagePhonePoster(solutionStagePhoneCaptures as SolutionStagePhoneCaptures, solutionId, tab.id, locale) ??
+      solutionStagePhonePoster(solutionStagePhoneCaptures as SolutionStagePhoneCaptures, solutionId, id, locale) ??
       undefined;
-    const poster =
-      tab.id === SOLUTION_STAGE_MAIN_CAPTURE_TAB
-        ? fallbackPoster
-        : (solutionStagePoster(captures, solutionId, tab.id, locale) ?? fallbackPoster);
+    const ownPoster =
+      id === SOLUTION_STAGE_MAIN_CAPTURE_TAB ? fallbackPoster : solutionStagePoster(captures, solutionId, id, locale);
 
     return [
       {
-        alt: t("alt", { area: label }),
-        area,
-        caption: tabCaption(t, tab.id),
+        alt: t("alt", { area: ownPoster ? label : tabLabel(t, SOLUTION_STAGE_MAIN_CAPTURE_TAB) }),
+        area: TAB_AREAS[id],
+        caption: tabCaption(t, id),
         demoPath,
-        icon: tab.id,
-        id: tab.id,
+        hasOwnPoster: ownPoster !== null,
+        icon: id,
+        id,
         kind: "solution",
         label,
         phonePoster,
-        poster,
+        poster: ownPoster ?? fallbackPoster,
       },
     ];
   });

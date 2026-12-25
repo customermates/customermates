@@ -5,6 +5,8 @@ import { cn } from "@/core/utils/cn";
 import { MarketingContainer } from "./marketing-container";
 import { SectionHeader } from "./section-header";
 
+const SPACE_TOP_CLASS = { none: "pt-0", small: "pt-6 sm:pt-8" };
+
 type Props = {
   children?: ReactNode;
   className?: string;
@@ -15,6 +17,7 @@ type Props = {
   headingAs?: ElementType;
   headingClassName?: string;
   id?: string;
+  spaceTop?: "none" | "small";
   title?: string;
 };
 
@@ -28,6 +31,7 @@ export function MarketingSection({
   headingAs,
   headingClassName,
   id,
+  spaceTop,
   title,
 }: Props) {
   const Heading = headingAs ?? "h2";
@@ -56,7 +60,14 @@ export function MarketingSection({
   );
 
   return (
-    <section className={cn("marketing-section bg-background text-foreground", className)} id={id}>
+    <section
+      className={cn(
+        "marketing-section bg-background text-foreground",
+        spaceTop && SPACE_TOP_CLASS[spaceTop],
+        className,
+      )}
+      id={id}
+    >
       {content}
     </section>
   );

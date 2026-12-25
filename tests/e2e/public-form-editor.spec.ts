@@ -8,7 +8,7 @@ import { presetId } from "../../features/records/crm-preset";
 import { postOk, readModel } from "./api";
 import { companyPath } from "./app-paths";
 import { collectPageErrors, expect, test } from "./fixtures";
-import { isRefreshOf } from "./page-refreshes";
+import { isRefreshOf, requestEnd } from "./page-refreshes";
 import { switchTabAndReturn } from "./tabs";
 import { openShareMenu } from "./top-bar";
 import { anonymous } from "./view-sharing-helpers";
@@ -441,12 +441,13 @@ test("keeps what a visitor typed into the form when they come back from another 
   await expect(link).toHaveAttribute("data-value", /\/f\/[0-9a-f]{64}$/u);
   const { pathname } = new URL((await link.getAttribute("data-value")) ?? "");
 
-  // As long as nothing is typed, the page refreshes itself when the visitor comes back.
+  // As long as nothing is typed, the page refreshes itself when the visitor comes back. Leaving before that answer has
+  // arrived in full would make the app load the page again, in the middle of the next step.
   const visitor = await anonymous(browser, testInfo);
   const input = visitor.page.locator("#public-form [data-field-id] input").first();
   await visitor.page.goto(pathname);
   await expectHydrated(input);
-  const refreshed = visitor.page.waitForResponse((response) => isRefreshOf(visitor.page, response.request()));
+  const refreshed = requestEnd(visitor.page, (request) => isRefreshOf(visitor.page, request));
   await switchTabAndReturn(visitor.page);
   await refreshed;
 

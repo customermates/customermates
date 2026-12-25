@@ -1,3 +1,4 @@
+import { rehypeCodeDefaultOptions } from "fumadocs-core/mdx-plugins";
 import jsonSchema from "fumadocs-mdx/plugins/json-schema";
 import lastModified from "fumadocs-mdx/plugins/last-modified";
 import { defineConfig, defineCollections } from "fumadocs-mdx/config";
@@ -150,6 +151,21 @@ export const affiliate = defineCollections({
 });
 
 export default defineConfig({
+  mdxOptions: {
+    rehypeCodeOptions: {
+      ...rehypeCodeDefaultOptions,
+      defaultLanguage: "text",
+      transformers: [
+        ...(rehypeCodeDefaultOptions.transformers ?? []),
+        {
+          name: "language-attribute",
+          pre(element) {
+            element.properties["data-language"] = this.options.lang;
+          },
+        },
+      ],
+    },
+  },
   plugins: [
     commercialTokens(),
     jsonSchema(),

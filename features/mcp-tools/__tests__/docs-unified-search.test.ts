@@ -843,9 +843,9 @@ describe("authoritative action and condition excerpts", () => {
       anchor: "how-do-i-connect-a-channel",
       query: "Fehler beim Verbinden des Gmail-Kanals",
       facts: [
-        "Klicken Sie auf [Kanal verbinden](http://localhost:4000/dashboard?open=%2Fsettings%2Fconnections%3Ffocus%3Dcontrol%253Asettings-channels-connect)",
+        "Klicken Sie auf [Konto verbinden](http://localhost:4000/dashboard?open=%2Fsettings%2Fconnections%3Ffocus%3Dcontrol%253Asettings-channels-connect)",
         "**Konto bereits verbunden** heißt, ein Mitglied des Workspace hat es schon verbunden",
-        "Bei jedem anderen Fehler beginnen Sie erneut mit **Kanal verbinden**",
+        "Bei jedem anderen Fehler beginnen Sie erneut mit **Konto verbinden**",
       ],
     },
     {
@@ -857,7 +857,7 @@ describe("authoritative action and condition excerpts", () => {
         "Die Verbindung hängt an Ihrem Claude-Konto, nicht an einem Gerät",
         "erneuert sich im Hintergrund",
         "ohne diese Berechtigung fügen Sie die URL wie oben ein",
-        "[API-Schlüssel & Konnektoren](http://localhost:4000/dashboard?open=%2Fsettings%2Fconnections)",
+        "[Verbindungen](http://localhost:4000/dashboard?open=%2Fsettings%2Fconnections)",
       ],
     },
     {
@@ -868,7 +868,7 @@ describe("authoritative action and condition excerpts", () => {
       facts: [
         "**Zugewiesen** (dem Mitglied zugewiesene Datensätze oder seine eigene Mitgliedszeile oder Routinen) oder **Keine**",
         "Datensätze bearbeiten oder löschen erfordert zusätzlich Zugriff auf den jeweiligen Datensatz",
-        "**Datensatztypen**: eine Zeile je Liste unter ihrem aktuellen Namen",
+        "**Listen**: eine Zeile je Liste unter ihrem aktuellen Namen",
         "Klicken Sie auf [Neue Rolle](http://localhost:4000/dashboard?open=%2Fsettings%2Froles%3Ffocus%3Dcontrol%253Asettings-roles-add)",
       ],
     },

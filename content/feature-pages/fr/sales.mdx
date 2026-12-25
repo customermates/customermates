@@ -23,7 +23,7 @@ sections:
       - title: "Enregistrer les vues de la revue"
         description: "« Mes affaires ouvertes » en board, « À clôturer bientôt », « Sans prochaine étape » et « En sommeil » (Mis à jour le plus ancien que 14 jours). Partagez-les avec l’équipe pour que chacun passe en revue les mêmes affaires."
       - title: "Connecter votre boîte de réception (Pro et supérieures)"
-        description: "Sous Paramètres › Canaux, connectez la boîte aux lettres ou le compte LinkedIn depuis lequel vous vendez."
+        description: "Sous Paramètres › Connexions, connectez la boîte aux lettres ou le compte LinkedIn depuis lequel vous vendez."
   highlights:
     title: "En bref"
     capture: homepage-pipeline
@@ -74,13 +74,13 @@ Douze chiffres couvrent la plupart des décisions d’une équipe qui a quelques
 | À clôturer bientôt | Affaires ouvertes dont la **Clôture prévue** tombe dans les 30 prochains jours | Un widget **À venir** sur Clôture prévue, réglé sur 30 jours, ou une vue enregistrée triée par Clôture prévue |
 | Sans prochaine étape | Affaires ouvertes dont la **Prochaine étape** est vide | Une vue enregistrée : Prochaine étape est vide, Étape n’est ni Gagnée ni Perdue |
 | Affaires en sommeil | Affaires ouvertes que personne n’a modifiées depuis 14 jours | Une vue enregistrée : **Mis à jour le** plus ancien que 14 jours, Étape n’est ni Gagnée ni Perdue. Elle voit les modifications de l’affaire, pas les messages. |
-| Affaires par personne | Nombre, valeur et valeur pondérée par responsable | Le board des affaires groupé par **Attribué à**. Il est en lecture seule, et une affaire avec deux personnes attribuées apparaît sous les deux. |
+| Affaires par personne | Nombre, valeur et valeur pondérée par responsable | Le board des affaires groupé par **Assigné à**. Il est en lecture seule, et une affaire avec deux personnes attribuées apparaît sous les deux. |
 
 **Chaque mois : qu’avons-nous gagné, et pourquoi ?**
 
 | Ce qu’il faut suivre | Comment on le calcule | Où le trouver dans Customermates |
 |---|---|---|
-| Gagné ce mois-ci | Nombre et somme de la Valeur des affaires à l’Étape Gagnée et **Clôturée le** dans le mois | Deux widgets **Nombre** avec un filtre sur Clôturée le, ou un graphique **Aire dans le temps** de la Valeur groupée par Clôturée le, intervalle de temps réglé sur le mois |
+| Gagné ce mois-ci | Nombre et somme de la Valeur des affaires à l’Étape Gagnée et **Clôturée le** dans le mois | Deux widgets **Nombre** avec un filtre sur Clôturée le, ou un **Graphique en aires** de la Valeur groupée par Clôturée le, intervalle de temps réglé sur le mois |
 | Taux de gain | Gagnées divisées par (Gagnées plus Perdues) parmi les affaires clôturées sur la période | Deux widgets **Nombre**, le nombre de Gagnées et le nombre de Perdues sur la même période, divisés à la main. Dans Customermates Cloud, Mate peut le calculer. |
 | Affaire gagnée moyenne | Moyenne de la Valeur lorsque l’Étape est Gagnée | Un widget **Nombre** avec l’agrégation moyenne |
 | D’où viennent les gains | Valeur des affaires gagnées par **Source du prospect** | Un diagramme en barres ou **Anneau**, groupé par Source du prospect et filtré sur l’Étape Gagnée |
@@ -101,7 +101,7 @@ Une liste ne vaut que par ses colonnes. Voici les onze dont une liste d’affair
 | Étape | Choix unique, chaque option avec une **Probabilité %** | Pipeline, pipeline pondéré, entonnoir |
 | Valeur | Devise, ou calculée à partir des lignes : chacune un service multiplié par sa quantité | Valeur du pipeline, affaire gagnée moyenne |
 | Valeur pondérée | Calculée : Valeur multipliée par la Probabilité % de l’étape | Pipeline pondéré |
-| Responsable | **Attribué à**, un utilisateur ou plusieurs | Affaires par personne |
+| Responsable | **Assigné à**, un utilisateur ou plusieurs | Affaires par personne |
 | Clôture prévue | Date | À clôturer bientôt |
 | Prochaine étape | Date, avec une tâche ou une note qui dit de quoi il s’agit | Sans prochaine étape, widget À venir |
 | Source du prospect | Choix unique : Recommandation, LinkedIn, Site web, Évènement | D’où viennent les gains |
@@ -117,9 +117,9 @@ Un nouvel espace de travail démarre sans listes. Dans Customermates Cloud, la c
   <Step title="Créer vos services">Ajoutez ce que vous vendez sous **Services**, chacun avec un prix : un contrat récurrent, une journée d’atelier, une licence. Les lignes des affaires, et donc leurs valeurs, sont construites à partir de ceux-ci.</Step>
   <Step title="Ajouter les cinq champs de suivi">Sur Affaires, utilisez **Ajouter › Champ** pour Clôture prévue, Prochaine étape et Clôturée le (Date), Source du prospect (Choix unique avec Recommandation, LinkedIn, Site web et Évènement) et Motif de perte (Choix unique avec Prix, Calendrier, A choisi un concurrent et Pas de décision).</Step>
   <Step title="Importer ce que vous avez déjà">Utilisez **Ajouter depuis un fichier** avec un classeur Excel ou un fichier CSV, un type d’enregistrement à la fois : d’abord les organisations, puis les contacts, puis les affaires. Les colonnes de liens sont associées par le nom de l’enregistrement : une organisation doit donc exister avant qu’une affaire puisse la désigner.</Step>
-  <Step title="Enregistrer les vues de la revue">« Mes affaires ouvertes » : Attribué à est vous, Étape n’est ni Gagnée ni Perdue, trié par valeur, affiché en board. « À clôturer bientôt » : Étape n’est ni Gagnée ni Perdue, trié par Clôture prévue, affiché en tableau. « Sans prochaine étape » et « En sommeil » comme dans le tableau ci-dessus. Les règles d’un filtre se combinent avec ET : une vue qui porte les deux règles n’affiche que les affaires en sommeil qui n’ont en plus aucune prochaine étape. Créez donc deux vues. Partagez les vues avec toute l’équipe ou avec des rôles choisis.</Step>
+  <Step title="Enregistrer les vues de la revue">« Mes affaires ouvertes » : Assigné à est vous, Étape n’est ni Gagnée ni Perdue, trié par valeur, affiché en board. « À clôturer bientôt » : Étape n’est ni Gagnée ni Perdue, trié par Clôture prévue, affiché en tableau. « Sans prochaine étape » et « En sommeil » comme dans le tableau ci-dessus. Les règles d’un filtre se combinent avec ET : une vue qui porte les deux règles n’affiche que les affaires en sommeil qui n’ont en plus aucune prochaine étape. Créez donc deux vues. Partagez les vues avec toute l’équipe ou avec des rôles choisis.</Step>
   <Step title="Ajouter les widgets du tableau de bord">Un widget **Nombre** pour le pipeline pondéré, un diagramme en barres de la Valeur pondérée par Étape, un widget **À venir** sur Prochaine étape et un graphique de la Valeur des affaires gagnées par Source du prospect.</Step>
-  <Step title="Connecter votre boîte de réception (Pro et supérieures)">Sous **Paramètres › Canaux et agendas**, connectez la boîte aux lettres ou le compte LinkedIn depuis lequel vous vendez.</Step>
+  <Step title="Connecter votre boîte de réception (Pro et supérieures)">Sous **Paramètres › Connexions**, connectez la boîte aux lettres ou le compte LinkedIn depuis lequel vous vendez.</Step>
 </Steps>
 
 Le [guide des enregistrements](/docs/app-records) couvre pas à pas l’import, les vues et le board, et le [guide du tableau de bord](/docs/app-dashboard) liste chaque widget avec ses options. La [page du pipeline](/features/pipeline) présente le board plus en détail.
@@ -240,7 +240,7 @@ Non, pas au sens prédictif. Il calcule un pipeline pondéré : la valeur de ch
 </FaqItem>
 
 <FaqItem question="Puis-je voir le pipeline de chaque commercial ?">
-Oui. Groupez le board des affaires par **Attribué à** et chaque personne obtient une colonne avec ses affaires, leur nombre, leur valeur totale et leur valeur pondérée.
+Oui. Groupez le board des affaires par **Assigné à** et chaque personne obtient une colonne avec ses affaires, leur nombre, leur valeur totale et leur valeur pondérée.
 </FaqItem>
 </Faq>
 

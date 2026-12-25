@@ -17,7 +17,7 @@ C’è un solo URL per tutto il tuo account:
 <BASE_URL>/api/v1/mcp
 ```
 
-`<BASE_URL>` è l’indirizzo con cui apri Customermates, nel cloud o sulla tua istanza. Non devi comporlo a mano: Customermates lo mostra con un pulsante di copia in [Chiavi API e connettori](app:settings/api-keys) quando fai clic su [Nuova chiave API](app:settings/api-keys?focus=generate) e scegli **Claude** e poi **Account Claude** (oppure **ChatGPT & Codex** e poi **App ChatGPT**), e nel passaggio iniziale **Collega l’IA che usi già**.
+`<BASE_URL>` è l’indirizzo con cui apri Customermates, nel cloud o sulla tua istanza. Non devi comporlo a mano: Customermates lo mostra con un pulsante di copia in [Connessioni](app:settings/api-keys) quando fai clic su [Nuova chiave API](app:settings/api-keys?focus=generate) e scegli **Claude** e poi **Account Claude** (oppure **ChatGPT & Codex** e poi **App ChatGPT**), e nel passaggio iniziale **Collega l’IA che usi già**.
 
 Un solo connettore copre tutti gli spazi di lavoro di cui fai parte. Lo approvi una volta per il tuo account, e la tua IA indica lo spazio di lavoro a ogni chiamata, oppure ti chiede quale intendi quando ne hai più di uno. Uno spazio di lavoro a cui ti unisci o che crei più avanti funziona senza ricollegare. I connettori che hai aggiunto in precedenza con l’indirizzo proprio di uno spazio di lavoro continuano a funzionare e restano legati a quello spazio di lavoro. Lo stesso vale per i collegamenti che hai approvato prima dell’esistenza dei collegamenti validi per tutto l’account: restano legati allo spazio di lavoro scelto allora. Perché un collegamento del genere possa scegliere tra tutti i tuoi spazi di lavoro, rimuovi il connettore e collegalo di nuovo.
 
@@ -44,7 +44,7 @@ Tornato in Claude, Customermates compare con l’elenco dei suoi strumenti.
 
 Aggiunto una volta, si sincronizza con Claude su web, desktop e mobile. Il collegamento è legato al tuo account Claude, non a un solo dispositivo, e si rinnova in background.
 
-Con un solo clic: in Customermates apri [Chiavi API e connettori](app:settings/api-keys), fai clic su [Nuova chiave API](app:settings/api-keys?focus=generate), scegli **Claude** in **Connessioni rapide**, poi **Account Claude**, e fai clic su **Aggiungi a Claude**. Si apre la finestra di aggiunta del connettore di Claude già compilata con l’URL e con il nome del connettore **Customermates** (solo Claude web e Teams). Il passaggio iniziale **Collega l’IA che usi già** offre lo stesso pulsante. **Nuova chiave API** richiede **Crea** su **API e webhook**; senza questo permesso, incolla l’URL come descritto sopra.
+Con un solo clic: in Customermates apri [Connessioni](app:settings/api-keys), fai clic su [Nuova chiave API](app:settings/api-keys?focus=generate), scegli **Claude** in **Connessioni rapide**, poi **Account Claude**, e fai clic su **Aggiungi a Claude**. Si apre la finestra di aggiunta del connettore di Claude già compilata con l’URL e con il nome del connettore **Customermates** (solo Claude web e Teams). Il passaggio iniziale **Collega l’IA che usi già** offre lo stesso pulsante. **Nuova chiave API** richiede **Crea** su **API e webhook**; senza questo permesso, incolla l’URL come descritto sopra.
 
 ## Come collego ChatGPT? [#chatgpt]
 
@@ -64,7 +64,7 @@ Sì. Aggiungi il connettore nello stesso modo, ma autenticati con un’intestazi
 
 <Steps>
 <Step title="Crea una chiave">
-In Customermates apri [Chiavi API e connettori](app:settings/api-keys), fai clic su **Nuova chiave API** e scegli **Chiave API standard**. Copia subito la stringa di 64 caratteri: viene mostrata una sola volta. Per creare una chiave serve **Crea** sulla riga **API e webhook** del tuo ruolo, e per la pagina stessa serve **Accesso in lettura** **Tutti** su quella riga; il ruolo integrato **Amministratore** ha entrambi. Vedi [Chiavi API](/docs/api-keys).
+In Customermates apri [Connessioni](app:settings/api-keys), fai clic su **Nuova chiave API** e scegli **Chiave API standard**. Copia subito la stringa di 64 caratteri: viene mostrata una sola volta. Per creare una chiave serve **Crea** sulla riga **API e webhook** del tuo ruolo, e per la pagina stessa serve **Accesso in lettura** **Tutti** su quella riga; il ruolo integrato **Amministratore** ha entrambi. Vedi [Chiavi API](/docs/api-keys).
 </Step>
 <Step title="Autenticati con un’intestazione">
 Nel modulo del connettore imposta **Authentication: Header**, **Header name: `x-api-key`**, **Header value:** la tua chiave.
@@ -101,7 +101,7 @@ Il connettore accetta qualsiasi client, quindi la schermata di consenso è il fi
 - Si rinnova in background. Usalo entro una qualsiasi finestra di 30 giorni e non devi mai autorizzare di nuovo; resta inattivo più a lungo e approvi ancora una volta.
 - Ogni chiamata viene eseguita come l’utente Customermates che ha approvato, con il ruolo di quell’utente nello spazio di lavoro che la chiamata indica. Le chiavi API funzionano allo stesso modo: ereditano i permessi dell’utente proprietario nello spazio di lavoro in cui sono state create, e non esiste un ambito per singola chiave.
 - Lo spazio di lavoro si sceglie a ogni chiamata, non una volta sola. Ogni strumento accetta un argomento facoltativo `workspace`, lo slug o l’id dello spazio di lavoro. Se il collegamento può usare esattamente uno spazio di lavoro, una chiamata senza l’argomento usa quello. Se ne può usare più di uno, una chiamata senza l’argomento viene rifiutata con l’elenco dei tuoi spazi di lavoro e la richiesta di indicare `workspace`, così nulla finisce per impostazione predefinita nello spazio di lavoro sbagliato. Vedi [come l’agente sceglie lo spazio di lavoro](/docs/mcp#choosing-the-workspace) e [Spazi di lavoro](/docs/app-workspaces#which-workspace-do-api-keys-and-connections-use).
-- Se quell’utente viene impostato su **Inattivo** in uno spazio di lavoro, ogni chiamata che lo indica e legge o modifica i dati dello spazio di lavoro fallisce con «Il tuo account utente è inattivo. Contatta un amministratore dello spazio di lavoro.» finché un membro con **Modifica** su **Utenti e ruoli** non lo reimposta su **Attivo**.
+- Se quell’utente viene impostato su **Inattivo** in uno spazio di lavoro, ogni chiamata che lo indica e legge o modifica i dati dello spazio di lavoro fallisce con «Il tuo account è inattivo in questo spazio di lavoro. Chiedi a un amministratore di riattivarlo.» finché un membro con **Modifica** su **Membri e ruoli** non lo reimposta su **Attivo**.
 
 ## Che cosa provo per prima cosa? [#try-your-first-prompt]
 
@@ -134,8 +134,8 @@ Lascia su *Ask* ogni strumento che non sia di sola lettura. L’elenco completo 
 | L’IA dice che le serve un `workspace` | Fai parte di più spazi di lavoro e la chiamata non ne ha indicato nessuno | Indica lo spazio di lavoro nel tuo messaggio, oppure chiedi all’IA di chiamare `list_workspaces` e sceglierne uno |
 | Uno spazio di lavoro viene rifiutato perché non utilizzabile | La tua richiesta di adesione è in attesa, il tuo accesso è disattivato, il tuo ruolo non ha **Accesso in lettura** **Tutti** su **API e webhook**, lo spazio di lavoro non ha un abbonamento attivo, oppure ci sono condizioni aggiornate in sospeso | Risolvi il motivo che mostra `list_workspaces`, per esempio chiedi a un amministratore di approvarti o di concederti il permesso; non serve ricollegare |
 | Una chiave API viene rifiutata per un altro `workspace` | Una chiave API resta legata allo spazio di lavoro in cui è stata creata | Crea una chiave nello spazio di lavoro in cui vuoi lavorare; una chiave non raggiunge mai due spazi di lavoro |
-| Il connettore non elenca alcuno strumento e il server risponde con HTTP `401` (ChatGPT con intestazione) | Il valore di `x-api-key` è errato, troncato, scaduto o eliminato | Crea una nuova chiave in [Chiavi API e connettori](app:settings/api-keys) e incolla tutti i 64 caratteri |
-| Ogni chiamata che legge o modifica i dati dello spazio di lavoro dice «Il tuo account utente è inattivo. Contatta un amministratore dello spazio di lavoro.» | Il tuo utente Customermates è stato impostato su **Inattivo** | Un membro con **Modifica** su **Utenti e ruoli** ti reimposta su **Attivo** in [Membri](app:settings/members) |
+| Il connettore non elenca alcuno strumento e il server risponde con HTTP `401` (ChatGPT con intestazione) | Il valore di `x-api-key` è errato, troncato, scaduto o eliminato | Crea una nuova chiave in [Connessioni](app:settings/api-keys) e incolla tutti i 64 caratteri |
+| Ogni chiamata che legge o modifica i dati dello spazio di lavoro dice «Il tuo account è inattivo in questo spazio di lavoro. Chiedi a un amministratore di riattivarlo.» | Il tuo utente Customermates è stato impostato su **Inattivo** | Un membro con **Modifica** su **Membri e ruoli** ti reimposta su **Attivo** in [Membri](app:settings/members) |
 | Nessuna opzione «Add custom connector» | Piano o regola dello spazio di lavoro | Claude Free consente un connettore personalizzato, quindi rimuovine prima un altro. Per ChatGPT, OpenAI indica i piani Business, Enterprise ed Edu. Vedi [il metodo CLI](/docs/connect-cli) |
 | Approvato, ma non si collega nulla | Hai approvato da un altro account | Accedi con l’account Customermates giusto, poi riprova |
 | «Tool not found» | Cache del connettore non aggiornata | Rimuovi e aggiungi di nuovo il connettore |
@@ -159,10 +159,10 @@ Per ChatGPT, OpenAI indica i piani Business, Enterprise ed Edu per i server MCP 
 
 **Grok Bot:** in **Connect apps** scegli **Add a custom connector**, inserisci il nome Customermates, scegli il tipo **Remote HTTPS** e incolla l’URL come **Server URL**. Aggiungi l’header HTTP `x-api-key` con una chiave API standard ([chiavi API](/docs/api-keys)), poi scegli **Add plugin**. Se preferisci, Grok Bot può lavorare in Customermates anche tramite il proprio browser.
 
-In Customermates, [Chiavi API e connettori](app:settings/api-keys) → **Nuova chiave API** → **Grok** mostra l’URL con un pulsante per copiarlo. Fonti: la [guida ufficiale ai connettori Grok](https://docs.grok.com/grok/connectors) e la [guida ufficiale a Grok Bot](https://docs.grok.com/grok-bot/computer-and-apps), verificate il 24 novembre 2026.
+In Customermates, [Connessioni](app:settings/api-keys) → **Nuova chiave API** → **Grok** mostra l’URL con un pulsante per copiarlo. Fonti: la [guida ufficiale ai connettori Grok](https://docs.grok.com/grok/connectors) e la [guida ufficiale a Grok Bot](https://docs.grok.com/grok-bot/computer-and-apps), verificate il 24 novembre 2026.
 
 ## Langdock [#langdock]
 
 In Langdock aggiungi un’integrazione MCP e incolla l’URL ([quale URL](#the-url)). Come metodo di autenticazione scegli **OAuth 2.0 (Dynamic Client Registration)**, salva e connetti. Si apre una finestra di Customermates: accedi e fai clic su **Approva**. Langdock elenca gli strumenti di Customermates e scegli quali può usare.
 
-Langdock blocca per impostazione predefinita gli indirizzi di rete privati e interni, quindi un’istanza self-hosted ha bisogno di un indirizzo HTTPS pubblico. In Customermates, [Chiavi API e connettori](app:settings/api-keys) → **Nuova chiave API** → **Langdock** mostra l’URL con un pulsante per copiarlo. Fonte: la [guida MCP ufficiale di Langdock](https://docs.langdock.com/en/using-langdock/guides/integrations/mcp/mcp), verificata il 24 novembre 2026.
+Langdock blocca per impostazione predefinita gli indirizzi di rete privati e interni, quindi un’istanza self-hosted ha bisogno di un indirizzo HTTPS pubblico. In Customermates, [Connessioni](app:settings/api-keys) → **Nuova chiave API** → **Langdock** mostra l’URL con un pulsante per copiarlo. Fonte: la [guida MCP ufficiale di Langdock](https://docs.langdock.com/en/using-langdock/guides/integrations/mcp/mcp), verificata il 24 novembre 2026.

@@ -57,7 +57,7 @@ Further calls for that account are rejected until the window rolls over, and the
 
 Other actions word it differently:
 
-- **Resync thread**, older messages loading at the top of a conversation, and media in a message: "This channel hit its rate limit. You can try again in 2 minutes." with **Learn more**.
+- **Resync conversation**, older messages loading at the top of a conversation, and media in a message: "This channel hit its rate limit. You can try again in 2 minutes." with **Learn more**.
 - **Refresh** in the [Inbox](app:inbox): "Some channels hit their rate limit. Try again in a few minutes."
 - Moving an email to another folder: "Stopped filing into `{folder}` because the provider is rate limiting." with the waiting time for the rest.
 
@@ -65,4 +65,4 @@ The waiting time comes from the `Retry-After` value of the rate-limited response
 
 ## Does the history import resume by itself? [#does-the-history-import-resume-by-itself]
 
-Yes. Importing a full message history can take roughly one request per conversation. If a limit is reached mid-import, the background importer **pauses and resumes automatically** when the window frees up; a wait longer than ten minutes defers the import to a later sweep. With **Edit** on **Inbox messages**, scrolling to the top of a conversation or pressing **Resync thread** fetches older messages from the provider, and both count against the same limits. New activity arrives in real time over webhooks.
+Yes. Importing a full message history can take roughly one request per conversation. If a limit is reached mid-import, the background importer **pauses and resumes automatically** when the window frees up; a wait longer than ten minutes defers the import to a later sweep. With **Edit** on **Inbox messages**, scrolling to the top of a conversation or pressing **Resync conversation** fetches older messages from the provider, and both count against the same limits. New activity arrives in real time over webhooks.

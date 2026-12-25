@@ -93,8 +93,8 @@ vi.mock("@/core/fumadocs/metadata", () => ({
 }));
 vi.mock("next-intl/server", () => ({
   getLocale: async () => "en",
-  getTranslations: async () => (key: string, values?: { page?: number }) =>
-    key.endsWith("pageNumber") ? `Page ${values?.page}` : key,
+  getTranslations: async () => (key: string, values?: { page?: number; title?: string }) =>
+    key.endsWith("pageTitle") ? `${values?.title}, page ${values?.page}` : key,
   setRequestLocale: () => undefined,
 }));
 vi.mock("next/navigation", () => ({
@@ -116,18 +116,6 @@ vi.mock("@/components/marketing/landing-hero", () => ({
   LandingHero: ({ hero }: { hero: { title: string } }) => createElement("h1", null, hero.title),
 }));
 vi.mock("@/components/seo/json-ld", () => ({ JsonLd: () => null }));
-vi.mock("@/components/marketing/hub-grid", async () => {
-  const { createElement } = await import("react");
-  return {
-    HubGrid: ({ hero, items }: { hero: { title: string }; items: { href: string }[] }) =>
-      createElement(
-        "div",
-        { "data-hub-results": "" },
-        createElement("h1", null, hero.title),
-        items.map((item) => createElement("a", { href: item.href, key: item.href }, item.href)),
-      ),
-  };
-});
 vi.mock("@/app/[locale]/(static)/blog/blog-post-card", async () => {
   const { createElement } = await import("react");
   return {
@@ -394,15 +382,18 @@ async function expectCanonicalResponse(
 }
 
 describe("hub pagination and rendered reachability", () => {
-  it.each(["/blog", "/compare", "/for"] as const)("gives %s pages distinct visible headings", async (hubPath) => {
-    const first = await (await HUB_PAGE_LOADERS[hubPath]()).default({ params: Promise.resolve({ locale: "en" }) });
-    const second = await (
-      await PAGINATED_HUB_PAGE_LOADERS[hubPath]()
-    ).default({ params: Promise.resolve({ locale: "en", page: "2" }) });
-    const heading = (element: ReactNode) =>
-      new JSDOM(renderToStaticMarkup(element)).window.document.querySelector("h1")?.textContent;
-    expect(heading(first)).toBeTruthy();
-    expect(heading(second)).toBe(`${heading(first)} - Page 2`);
+  it.each([
+    ["/blog", "Blog", "blog, page 2"],
+    ["/compare", "Compare", "NavigationBar.public.compare, page 2"],
+    ["/for", "Industries", "StructuredData.breadcrumb.industries, page 2"],
+  ] as const)("opens %s with its hero and page 2 with a short title in its place", async (hubPath, first, second) => {
+    const titles = async (page: number) =>
+      [...new JSDOM(await renderProductionHub(hubPath, page)).window.document.querySelectorAll("h1")].map(
+        (heading) => heading.textContent,
+      );
+
+    expect(await titles(1)).toEqual([first]);
+    expect(await titles(2)).toEqual([second]);
   });
 
   it("strictly resolves the page path segment", () => {
@@ -489,8 +480,7 @@ describe("hub pagination and rendered reachability", () => {
     );
     const hrefs = renderedPagerHrefs("/blog", 37, 94);
 
-    expect(html).toContain('<nav aria-label="Blog"');
-    expect(html).toContain('class="w-full bg-sidebar pb-16 md:pb-24"');
+    expect(html).toContain('<nav aria-label="Blog" class="w-full">');
     expect(html).toContain('aria-current="page"');
     expect(html).toContain('rel="prev"');
     expect(html).toContain('rel="next"');

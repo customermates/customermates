@@ -40,7 +40,7 @@ The commercial plan catalog and subscription entitlement service govern limits.
 
 ## Draft review deck
 
-The Inbox top bar shows **Review drafts** with the number of saved drafts the signed-in user may send (own channels and channels shared with them; a draft already handed to the provider is left out until edited). It opens them one card at a time with the last two messages: swipe right or → sends, swipe left or ← keeps it for later, E edits, Discard deletes. Sending goes through the normal draft send path (`sendSavedDraft`), so each draft version is sent at most once. `?review=drafts` on the Inbox URL opens the deck directly, so an integration can point its user at the drafts it prepared. Code: `app/[locale]/(protected)/w/[workspace]/inbox/components/draft-review-*`, `ee/messaging/outbound/list-review-drafts.*`. Since PR #328 on 2026-11-18.
+The Inbox top bar shows **Review drafts** with the number of saved drafts the signed-in user may send (own channels and channels shared with them; a draft already handed to the provider is left out until edited). It opens them one card at a time with the last two messages: swipe right or Cmd/Ctrl+Enter sends, swipe left or ← keeps it for later, E edits, Discard deletes. Sending goes through the normal draft send path (`sendSavedDraft`), so each draft version is sent at most once. `?review=drafts` on the Inbox URL opens the deck directly, so an integration can point its user at the drafts it prepared. Code: `app/[locale]/(protected)/w/[workspace]/inbox/components/draft-review-*`, `ee/messaging/outbound/list-review-drafts.*`. Since PR #328 on 2026-11-18.
 
 ## Publishing posts
 

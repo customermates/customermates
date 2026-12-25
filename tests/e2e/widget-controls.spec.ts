@@ -76,10 +76,10 @@ test("persists every chart style, appearance, a copied template, resizing and de
         if (displayType !== DisplayType.areaChart)
           await dialog.getByRole("switch", { name: "Reverse Y-axis", exact: true }).check();
       }
-      await dialog.getByRole("button", { name: "Colors", exact: true }).click();
-      const secondColor = page.getByRole("menuitemcheckbox", { name: "Color 2", exact: true });
+      await dialog.getByRole("button", { name: "Colours", exact: true }).click();
+      const secondColor = page.getByRole("menuitemcheckbox", { name: "Colour 2", exact: true });
       if ((await secondColor.getAttribute("aria-checked")) !== "true") await secondColor.click();
-      const firstColor = page.getByRole("menuitemcheckbox", { name: "Color 4", exact: true });
+      const firstColor = page.getByRole("menuitemcheckbox", { name: "Colour 4", exact: true });
       if ((await firstColor.getAttribute("aria-checked")) === "true") await firstColor.click();
       await page.keyboard.press("Escape");
       const save = dialog.getByRole("button", { name: "Save", exact: true });
@@ -206,7 +206,7 @@ test("persists every chart style, appearance, a copied template, resizing and de
   await edit("Edited copied chart");
   await dialog.getByRole("button", { name: "Delete widget Edited copied chart", exact: true }).click();
   const confirmation = page.getByRole("alertdialog");
-  await expect(confirmation).toContainText('Are you sure you want to delete "Edited copied chart"?');
+  await expect(confirmation).toContainText("Are you sure you want to delete “Edited copied chart”?");
   await expect(confirmation).toContainText("It moves to Trash, where you can restore it for 30 days.");
   const beforeCancel = await read("Edited copied chart");
   const originalBeforeCancel = await read("Complete chart controls");
@@ -249,7 +249,7 @@ test("preserves widget previews and accessible draft confirmations across respon
   await expect(recordDrawer).toHaveCount(0);
   await page.getByRole("link", { name: "Dashboard", exact: true }).click();
   const preview = page.locator('[data-widget-editor="split"] svg.recharts-surface');
-  const guard = page.getByRole("alertdialog", { name: "Unsaved Changes", exact: true });
+  const guard = page.getByRole("alertdialog", { name: "Unsaved changes", exact: true });
   for (const [initialWidth, changedWidth, surface] of [
     [1100, 600, "dialog"],
     [600, 1100, "drawer"],

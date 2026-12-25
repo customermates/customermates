@@ -15,7 +15,7 @@ sections:
   steps:
     items:
       - title: "Key anlegen"
-        description: "Öffnen Sie Einstellungen → API-Schlüssel, klicken Sie auf Neuer API-Schlüssel, wählen Sie Standard-API-Key, vergeben Sie einen Namen wie ERP-Sync, Produktion und kopieren Sie den Key. Er wird nur einmal angezeigt."
+        description: "Öffnen Sie Einstellungen → Verbindungen, klicken Sie auf Neuer API-Schlüssel, wählen Sie Standard-API-Schlüssel, vergeben Sie einen Namen wie ERP-Sync, Produktion und kopieren Sie den Key. Er wird nur einmal angezeigt."
       - title: "Schema laden"
         description: "Rufen Sie /api/v1/openapi unter Ihrer Workspace-Adresse ab und importieren Sie das Dokument in Postman, Insomnia oder einen Client-Generator."
       - title: "Abfragen"
@@ -105,7 +105,7 @@ Zustellungen kommen nicht garantiert in Reihenfolge an. Zwei Änderungen am selb
 ## So senden Sie den ersten API-Aufruf
 
 <Steps>
-  <Step title="Key anlegen">Öffnen Sie **Einstellungen → API-Schlüssel & Konnektoren**, klicken Sie auf **Neuer API-Schlüssel**, wählen Sie **Standard-API-Key**, vergeben Sie einen Namen wie `ERP-Sync, Produktion` und kopieren Sie den Key. Er wird nur einmal angezeigt. Ablauf und Rotation erklärt die [Anleitung zu API-Keys](/docs/api-keys).</Step>
+  <Step title="Key anlegen">Öffnen Sie **Einstellungen → Verbindungen**, klicken Sie auf **Neuer API-Schlüssel**, wählen Sie **Standard-API-Schlüssel**, vergeben Sie einen Namen wie `ERP-Sync, Produktion` und kopieren Sie den Key. Er wird nur einmal angezeigt. Ablauf und Rotation erklärt die [Anleitung zu API-Keys](/docs/api-keys).</Step>
   <Step title="Schema laden">Rufen Sie `/api/v1/openapi` unter Ihrer Workspace-Adresse ab und importieren Sie das Dokument in Postman, Insomnia oder einen Client-Generator. Senden Sie danach `POST /api/v1/model/discover` mit `{"search":"deal"}`, um die `typeId` Ihrer Deals zu erhalten, und `POST /api/v1/model/read` mit `{"typeIds":["<deal-type-id>"]}`, um Felder, Phasen-Optionen und Schema-`revision` zu sehen.</Step>
   <Step title="Abfragen">Senden Sie `POST /api/v1/records/query` mit dem Header `x-api-key` und einem Body wie `{"typeId":"<deal-type-id>","filters":[{"fieldId":"system:updatedAt","operator":"inLastDays","value":{"kind":"decimal","value":"7","currency":null}}],"page":1,"pageSize":25}`. Die Antwort enthält alle Deals, die in den letzten sieben Tagen geändert wurden.</Step>
   <Step title="Schreiben">Setzen Sie einen Deal mit `POST /api/v1/records/mutate` in eine andere Phase: `{"expectedRevision":<revision>,"idempotencyKey":"move-acme-to-demo","mutation":{"action":"update","ref":{"typeId":"<deal-type-id>","recordId":"<deal-id>"},"expectedVersion":<version>,"fields":[{"fieldId":"<stage-field-id>","value":{"kind":"select","value":"<option-id>"}}]}}`. Was Ihr Nutzer in der App darf, darf der Key auch über die API.</Step>

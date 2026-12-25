@@ -14,7 +14,6 @@ hero:
 
 blogPost:
   author: Benjamin Wagner
-  backToBlog: Voltar ao blog
   by: por Benjamin Wagner
   date: 2026-03-20
   updated: 2026-12-24
@@ -116,7 +115,7 @@ No Customermates Cloud, o Mate prepara resumos e rascunhos de resposta e atualiz
     Use a planilha como uma pasta de trabalho do Excel (`.xlsx`) ou um arquivo CSV. Em cada lista, **Mais ações › Adicionar de um arquivo** permite associar as colunas da planilha aos campos. Importe primeiro as organizações, depois os contatos, depois os negócios, porque as colunas de vínculo associam registros existentes pelo nome. Os limites de linhas e de tamanho estão no [guia de registros](/docs/app-records).
   </Step>
   <Step title="Conecte os canais em que os clientes escrevem">
-    Cada pessoa conecta contas em **Configurações › Canais e calendários**: [[commercial.entitlement.pro.includedAccountsPerUser]] por usuário no Pro, [[commercial.entitlement.business.includedAccountsPerUser]] no Business. Em uma conversa, abra **Configurações da conversa** pelo chip no cabeçalho e clique em **Vincular** ao lado de um participante para associar o endereço a um contato. Toda conversa com esse endereço passa então a aparecer na linha do tempo do contato.
+    Cada pessoa conecta contas em **Configurações › Conexões**: [[commercial.entitlement.pro.includedAccountsPerUser]] por usuário no Pro, [[commercial.entitlement.business.includedAccountsPerUser]] no Business. Em uma conversa, abra **Configurações da conversa** pelo chip no cabeçalho e clique em **Vincular** ao lado de um participante para associar o endereço a um contato. Toda conversa com esse endereço passa então a aparecer na linha do tempo do contato.
   </Step>
   <Step title="Limite o que os freelancers veem">
     Em **Configurações › Funções**, defina **Acesso de leitura** como **Atribuídos** para uma função de freelancer. Quem tem essa função vê apenas os registros que lhe são atribuídos. Os negócios têm usuários atribuídos em vez de um único proprietário, então um consultor sênior e um freelancer podem compartilhar um negócio.
@@ -126,7 +125,7 @@ No Customermates Cloud, o Mate prepara resumos e rascunhos de resposta e atualiz
   </Step>
 </Steps>
 
-**Somente no Customermates Cloud:** uma [rotina](/docs/app-routines) orientada a eventos pode assumir a passagem de bastão depois de um ganho. Em **Rotinas**, clique em **Nova automação**, escolha **Quando algo muda**, selecione o evento **Registro atualizado** para Negócios, defina **Campos alterados** como Etapa e adicione um filtro de registro para Etapa é Ganho. Exemplo de instrução:
+**Somente no Customermates Cloud:** uma [rotina](/docs/app-routines) orientada a eventos pode assumir a passagem de bastão depois de um ganho. Em **Automações**, clique em **Nova automação**, escolha **Quando algo muda**, selecione o evento **Registro atualizado** para Negócios, defina **Campos alterados** como Etapa e adicione um filtro de registro para Etapa é Ganho. Exemplo de instrução:
 
 > Este negócio acabou de passar para Ganho. Crie uma tarefa "Kickoff: nome do negócio" vinculada ao negócio, à sua organização e aos seus contatos, e atribua-a aos usuários atribuídos ao negócio. Depois leia a conversa mais recente com o contato principal e adicione às anotações do negócio um resumo de três linhas do que foi combinado. Não envie nenhuma mensagem.
 

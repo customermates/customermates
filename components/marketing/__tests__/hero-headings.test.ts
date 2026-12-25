@@ -13,7 +13,13 @@ vi.mock("@/components/marketing/source-badge", () => ({ SourceBadge: () => null 
 vi.mock("@/components/marketing/ai-badge", () => ({ AiBadge: () => null }));
 
 import { HomepageHero } from "@/app/[locale]/(static)/components/homepage-hero";
-import { PageHero } from "../page-hero";
+import { MarketingHero } from "../marketing-hero";
+
+const HERO = { description: "Description", title: "Follow up on every client" };
+
+function headingClasses(html: string): string[] {
+  return (/<h1 class="([^"]*)"/u.exec(html)?.[1] ?? "").split(" ");
+}
 
 function textOutsideTags(markup: string): string {
   let text = "";
@@ -67,6 +73,7 @@ describe("hero headings", () => {
     );
 
     expect(headingText(html)).toBe("Follow up on every client conversation.");
+    expect(html.slice(0, html.indexOf("<h1"))).toContain('data-consent-keep-clear=""');
     expect(html).toContain('href="#film"');
     expect(html).toContain("Start free with Sales leads");
     expect(html).toContain("job=followup&amp;template=sales-pipeline");
@@ -74,16 +81,42 @@ describe("hero headings", () => {
     expect(html).not.toContain("github.com");
   });
 
-  it("keeps a page hero's accent phrase beside the h1 rather than inside it", () => {
+  it("keeps the accent phrase of a page inside its one h1", () => {
     const html = renderToStaticMarkup(
-      createElement(PageHero, {
+      createElement(MarketingHero, {
         description: "Description",
-        title: "Start with the customer workflow",
-        titleAccent: "see what fits.",
+        title: "One price per person.",
+        titleAccent: "Start with Pro for 14 days.",
       }),
     );
 
-    expect(headingText(html)).toBe("Start with the customer workflow");
-    expect(html).toContain("see what fits.");
+    expect(headingText(html)).toBe("One price per person. Start with Pro for 14 days.");
+    expect(html).toContain('<span class="mk-quiet">Start with Pro for 14 days.</span>');
+  });
+
+  it("centres the claim, and sets it smaller at the left once something stands beside it", () => {
+    const centred = renderToStaticMarkup(createElement(MarketingHero, HERO));
+    const beside = renderToStaticMarkup(createElement(MarketingHero, { ...HERO, visual: createElement("form") }));
+
+    expect(headingClasses(centred)).toContain("mk-hero");
+    expect(centred).toContain("text-center");
+    expect(centred).not.toContain("lg:grid-cols-2");
+    expect(centred).not.toContain('data-particle-mark="off"');
+
+    expect(headingClasses(beside)).toContain("mk-display");
+    expect(beside).not.toContain("text-center");
+    expect(beside).toContain("lg:grid-cols-2");
+    expect(beside).toContain('data-particle-mark="off"');
+    expect(beside.indexOf("<form")).toBeGreaterThan(beside.indexOf("Description"));
+  });
+
+  it("starts with the title when no line stands above it", () => {
+    const plain = renderToStaticMarkup(createElement(MarketingHero, { ...HERO, showOpenSourceBadge: false }));
+    const withLine = renderToStaticMarkup(createElement(MarketingHero, { ...HERO, eyebrow: "Templates" }));
+    const withChip = renderToStaticMarkup(createElement(MarketingHero, HERO));
+
+    expect(headingClasses(plain)).toEqual(["mk-hero"]);
+    expect(headingClasses(withLine)).toEqual(["mk-hero", "mt-3", "sm:mt-6"]);
+    expect(headingClasses(withChip)).toEqual(["mk-hero", "mt-3", "sm:mt-4"]);
   });
 });

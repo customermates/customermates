@@ -1,4 +1,4 @@
-import { DEFAULT_CAPTURE_BASE_URL, isLoopbackBaseUrl } from "./capture-solutions-options";
+import { DEFAULT_CAPTURE_BASE_URL, isLoopbackBaseUrl, valueAfter, workerCount } from "./capture-solutions-options";
 
 export type CaptureSolutionStageMode = "capture" | "check" | "list" | "routes";
 
@@ -11,14 +11,12 @@ export type CaptureSolutionStageOptions = {
   only: string[];
   phone: boolean;
   requireAll: boolean;
+  // commit of an exported copy; read from Git when empty
+  revision: string;
   withMain: boolean;
+  // captures taken at the same time
+  workers: number;
 };
-
-function valueAfter(args: readonly string[], index: number, flag: string): string {
-  const value = args[index + 1];
-  if (value === undefined || value.startsWith("--")) throw new Error(`${flag} needs a value`);
-  return value;
-}
 
 export function parseCaptureSolutionStageArgs(args: readonly string[]): CaptureSolutionStageOptions {
   const options: CaptureSolutionStageOptions = {
@@ -29,7 +27,9 @@ export function parseCaptureSolutionStageArgs(args: readonly string[]): CaptureS
     only: [],
     phone: false,
     requireAll: false,
+    revision: "",
     withMain: false,
+    workers: 1,
   };
 
   for (let index = 0; index < args.length; index++) {
@@ -44,6 +44,8 @@ export function parseCaptureSolutionStageArgs(args: readonly string[]): CaptureS
     else if (arg === "--base-url") options.baseUrl = valueAfter(args, index++, arg).replace(/\/+$/u, "");
     else if (arg === "--only") options.only = valueAfter(args, index++, arg).split(",").filter(Boolean);
     else if (arg === "--locales") options.locales = valueAfter(args, index++, arg).split(",").filter(Boolean);
+    else if (arg === "--revision") options.revision = valueAfter(args, index++, arg);
+    else if (arg === "--workers") options.workers = workerCount(valueAfter(args, index++, arg));
     else throw new Error(`Unknown argument ${arg}`);
   }
 

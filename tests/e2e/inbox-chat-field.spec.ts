@@ -95,7 +95,7 @@ const conversation = (page: Page) => page.getByRole("region", { name: "Conversat
 const replyButton = (page: Page) => page.locator("#inbox-reply-expand");
 const sendButton = (page: Page) => page.locator("#inbox-reply-send");
 const messageSent = (page: Page) => page.getByText("Message sent.", { exact: true });
-const retryButton = (page: Page) => page.getByRole("button", { name: "Retry", exact: true });
+const retryButton = (page: Page) => page.getByRole("button", { name: "Try again", exact: true });
 
 async function pageReady(page: Page) {
   await expect(page.locator("#sidebar-trigger")).toHaveAttribute("aria-disabled", "false");
@@ -391,10 +391,10 @@ test("sends a reply to its own conversation after a message was written from a r
   );
   await openConversation(page, threadId);
   await page
-    .getByRole("button", { name: "Thread settings", exact: true })
+    .getByRole("button", { name: "Conversation settings", exact: true })
     .and(page.locator('[data-slot="badge"]'))
     .press("Enter");
-  const settings = page.getByRole("dialog", { name: "Thread settings", exact: true });
+  const settings = page.getByRole("dialog", { name: "Conversation settings", exact: true });
   await settings.getByRole("button", { name: `Open record: ${ROBIN.name}`, exact: true }).click();
   const record = page.getByRole("dialog", { name: "Contact", exact: true });
   await record
@@ -430,7 +430,7 @@ test("closes the reply to an email once and leaves the focus on its button", asy
   });
   await openConversation(page, threadId);
   await press(replyButton(page));
-  const reply = page.getByRole("textbox", { name: "Write a reply...", exact: true });
+  const reply = page.getByRole("textbox", { name: "Write a reply…", exact: true });
   await press(reply);
   await page.keyboard.type("Nine suits me well");
 

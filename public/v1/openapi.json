@@ -54067,7 +54067,7 @@
             "apiKeyAuth": []
           }
         ],
-        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Reads change nothing and return only what the caller may read.\n\nRequires: delete access to each item: to its list for records, data-model management for lists, fields and relationships, Knowledge Base delete access for pages, an administrator role for routines, and ownership for personal views and widgets. Items without access are not listed.",
+        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Reads change nothing and return only what the caller may read.\n\nRequires: delete access to each item: to its list for records, data-model management for lists, fields and relationships, Knowledge Base delete access for pages, the Admin role for routines, and ownership for personal views and widgets. Items without access are not listed.",
         "requestBody": {
           "required": true,
           "content": {
@@ -54444,7 +54444,7 @@
             "apiKeyAuth": []
           }
         ],
-        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Writes require their documented revision and idempotency preconditions; pending results refer to a durable operation.\n\nRequires: delete access to each item: to its list for records, data-model management for lists, fields and relationships, Knowledge Base delete access for pages, an administrator role for routines, and ownership for personal views and widgets.",
+        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Writes require their documented revision and idempotency preconditions; pending results refer to a durable operation.\n\nRequires: delete access to each item: to its list for records, data-model management for lists, fields and relationships, Knowledge Base delete access for pages, the Admin role for routines, and ownership for personal views and widgets.",
         "requestBody": {
           "required": true,
           "content": {
@@ -54869,7 +54869,7 @@
             "apiKeyAuth": []
           }
         ],
-        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Reads change nothing and return only what the caller may read.\n\nRequires: delete access to each item: to its list for records, data-model management for lists, fields and relationships, Knowledge Base delete access for pages, an administrator role for routines, and ownership for personal views and widgets.",
+        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Reads change nothing and return only what the caller may read.\n\nRequires: delete access to each item: to its list for records, data-model management for lists, fields and relationships, Knowledge Base delete access for pages, the Admin role for routines, and ownership for personal views and widgets.",
         "requestBody": {
           "required": true,
           "content": {
@@ -55118,7 +55118,7 @@
             "apiKeyAuth": []
           }
         ],
-        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Writes require their documented revision and idempotency preconditions; pending results refer to a durable operation.\n\nRequires: delete access to each item: to its list for records, data-model management for lists, fields and relationships, Knowledge Base delete access for pages, an administrator role for routines, and ownership for personal views and widgets.",
+        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Writes require their documented revision and idempotency preconditions; pending results refer to a durable operation.\n\nRequires: delete access to each item: to its list for records, data-model management for lists, fields and relationships, Knowledge Base delete access for pages, the Admin role for routines, and ownership for personal views and widgets.",
         "requestBody": {
           "required": true,
           "content": {
@@ -55284,7 +55284,7 @@
     "/v1/trash/empty": {
       "post": {
         "operationId": "emptyTrash",
-        "summary": "Empty Trash (administrators)",
+        "summary": "Empty Trash (admins)",
         "tags": [
           "trash"
         ],
@@ -55293,7 +55293,7 @@
             "apiKeyAuth": []
           }
         ],
-        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Writes require their documented revision and idempotency preconditions; pending results refer to a durable operation.\n\nRequires: an administrator.",
+        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Writes require their documented revision and idempotency preconditions; pending results refer to a durable operation.\n\nRequires: an admin.",
         "requestBody": {
           "required": true,
           "content": {
@@ -57614,7 +57614,7 @@
             "apiKeyAuth": []
           }
         ],
-        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Reads change nothing and return only what the caller may read.\n\nRequires: the user who started the operation, or an administrator.",
+        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Reads change nothing and return only what the caller may read.\n\nRequires: the user who started the operation, or an admin.",
         "requestBody": {
           "required": true,
           "content": {
@@ -58345,7 +58345,7 @@
             "apiKeyAuth": []
           }
         ],
-        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Writes require their documented revision and idempotency preconditions; pending results refer to a durable operation.\n\nRequires: the user who started the operation, or an administrator.",
+        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Writes require their documented revision and idempotency preconditions; pending results refer to a durable operation.\n\nRequires: the user who started the operation, or an admin.",
         "requestBody": {
           "required": true,
           "content": {
@@ -58484,7 +58484,7 @@
             "apiKeyAuth": []
           }
         ],
-        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Writes require their documented revision and idempotency preconditions; pending results refer to a durable operation.\n\nRequires: the user who started the operation, or an administrator when the operation saves profile pictures from a connected provider.",
+        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Writes require their documented revision and idempotency preconditions; pending results refer to a durable operation.\n\nRequires: the user who started the operation, or an admin when the operation saves profile pictures from a connected provider.",
         "requestBody": {
           "required": true,
           "content": {
@@ -61078,7 +61078,7 @@
       "post": {
         "operationId": "inviteMembers",
         "summary": "Invite members by email",
-        "description": "Sends a workspace invitation email with the workspace's invitation link to each address, 1 to 20 per call; duplicate addresses receive one email. An invited person joins with no role until an administrator assigns one through POST /v1/members/update. Returns how many emails were sent, how many the email service did not accept (failed) and their addresses (failedEmails); share the link from POST /v1/members/invite-link with those people instead. Sending the same invitation to an address again within 24 hours does not email it twice. Requires: Users & Roles Create.",
+        "description": "Sends a workspace invitation email with the workspace's invitation link to each address, 1 to 20 per call; duplicate addresses receive one email. An invited person joins with no role until an admin assigns one through POST /v1/members/update. Returns how many emails were sent, how many the email service did not accept (failed) and their addresses (failedEmails); share the link from POST /v1/members/invite-link with those people instead. Sending the same invitation to an address again within 24 hours does not email it twice. Requires: Members & Roles Create.",
         "tags": [
           "members"
         ],
@@ -61243,7 +61243,7 @@
       "post": {
         "operationId": "getInvitationLink",
         "summary": "Get the workspace invitation link",
-        "description": "Returns the workspace invitation link and when it expires, as the Share link tab of the Invite dialog shows it. The link is reused until it expires after 7 days; the first call after that creates a new one. Anyone who opens it can register and joins with status Waiting for approval and no role. Requires: Users & Roles Create.",
+        "description": "Returns the workspace invitation link and when it expires, as the Share link tab of the Invite dialog shows it. The link is reused until it expires after 7 days; the first call after that creates a new one. Anyone who opens it can register and joins with status Waiting for approval and no role. Requires: Members & Roles Create.",
         "tags": [
           "members"
         ],
@@ -61383,7 +61383,7 @@
       "post": {
         "operationId": "updateMember",
         "summary": "Change a member's role or status",
-        "description": "Saves another member's profile, role and status in one call, as the members settings page and the MCP update_member action do. Name the member by userId or email (both must match when you send both) and send the fields to change; omitted fields keep their current values. status inactive deactivates the member and frees their seat, active reactivates them; a member waiting for approval needs a status, and a member without a role needs a roleId. An unknown member or roleId answers 404. You cannot update your own membership, the only active membership of the last Customermates platform operator cannot be deactivated, and the workspace always keeps an active member with a system role (roleSystemRequired). Requires: Users & Roles Edit.",
+        "description": "Saves another member's profile, role and status in one call, as the members settings page and the MCP update_member action do. Name the member by userId or email (both must match when you send both) and send the fields to change; omitted fields keep their current values. status inactive deactivates the member and frees their seat, active reactivates them; a member waiting for approval needs a status, and a member without a role needs a roleId. An unknown member or roleId answers 404. You cannot update your own membership, the only active membership of the last Customermates platform operator cannot be deactivated, and the workspace always keeps an active member with a system role (roleSystemRequired). Requires: Members & Roles Edit.",
         "tags": [
           "members"
         ],
@@ -61622,7 +61622,7 @@
       "post": {
         "operationId": "removeMember",
         "summary": "Remove a member from the workspace",
-        "description": "Removes another member from this workspace, as Remove from workspace in the members settings and the MCP remove_member action do. Name the member by userId or email (both must match when you send both). Works for active, inactive and waiting-for-approval members; removing a member waiting for approval declines the request. The member's status becomes inactive and they are shown as left (a declined request is no longer listed), their API keys and MCP connections for this workspace stop working, the mailboxes and LinkedIn accounts they connected here are disconnected, their routines pause, and an active member's seat is freed. The member gets an email that they were removed; a declined request sends none. Records they own and their history stay. To come back they ask to join again with an invitation link, and an admin has to approve the request. Returns the removed member and the status they had. You cannot remove yourself (leave the workspace in the app instead), the only active membership of the last Customermates platform operator, a member who already left, or the last active member with the Admin role. Requires: Users & Roles Edit.",
+        "description": "Removes another member from this workspace, as Remove from workspace in the members settings and the MCP remove_member action do. Name the member by userId or email (both must match when you send both). Works for active, inactive and waiting-for-approval members; removing a member waiting for approval declines the request. The member's status becomes inactive and they are shown as left (a declined request is no longer listed), their API keys and MCP connections for this workspace stop working, the mailboxes and LinkedIn accounts they connected here are disconnected, their routines pause, and an active member's seat is freed. The member gets an email that they were removed; a declined request sends none. Records they own and their history stay. To come back they ask to join again with an invitation link, and an admin has to approve the request. Returns the removed member and the status they had. You cannot remove yourself (leave the workspace in the app instead), the only active membership of the last Customermates platform operator, a member who already left, or the last active member with the Admin role. Requires: Members & Roles Edit.",
         "tags": [
           "members"
         ],
@@ -122957,7 +122957,7 @@
       "post": {
         "operationId": "pauseRoutine",
         "summary": "Pause a routine",
-        "description": "Disables a routine and settles its queued runs as skipped. Resuming restores the schedule but never those runs. Only an active system administrator may pause. Routines run on Customermates Cloud only; a self-hosted instance answers 404 with routinesCloudOnly. Requires: delete permission on routines and the system administrator role.",
+        "description": "Disables a routine and settles its queued runs as skipped. Resuming restores the schedule but never those runs. Only an active admin may pause. Routines run on Customermates Cloud only; a self-hosted instance answers 404 with routinesCloudOnly. Requires: delete permission on routines and the Admin role.",
         "tags": [
           "routines"
         ],
@@ -123450,7 +123450,7 @@
       "post": {
         "operationId": "deleteRoutine",
         "summary": "Delete a routine",
-        "description": "Moves a routine to Trash, where it stops running. Restore it through the trash API with the returned trashBatchId; only permanent deletion removes its history. A routine with a running run answers 409. Only an active system administrator may delete. Routines run on Customermates Cloud only; a self-hosted instance answers 404 with routinesCloudOnly. Requires: delete permission on routines and the system administrator role.",
+        "description": "Moves a routine to Trash, where it stops running. Restore it through the trash API with the returned trashBatchId; only permanent deletion removes its history. A routine with a running run answers 409. Only an active admin may delete. Routines run on Customermates Cloud only; a self-hosted instance answers 404 with routinesCloudOnly. Requires: delete permission on routines and the Admin role.",
         "tags": [
           "routines"
         ],
@@ -139019,7 +139019,7 @@
       "post": {
         "operationId": "disableRule",
         "summary": "Switch an automation rule off",
-        "description": "Switches a rule off; its history is kept. The owner may do this, and so may a system administrator. Requires: update permission on routines.",
+        "description": "Switches a rule off; its history is kept. The owner may do this, and so may an admin. Requires: update permission on routines.",
         "tags": [
           "rules"
         ],
@@ -141556,7 +141556,7 @@
       "post": {
         "operationId": "deleteRule",
         "summary": "Delete an automation rule",
-        "description": "Deletes a rule and its run history permanently; this cannot be undone, so prefer disable. The owner may do this, and so may a system administrator. Requires: delete permission on routines.",
+        "description": "Deletes a rule and its run history permanently; this cannot be undone, so prefer disable. The owner may do this, and so may an admin. Requires: delete permission on routines.",
         "tags": [
           "rules"
         ],
@@ -147943,7 +147943,7 @@
       "post": {
         "operationId": "createConnectLink",
         "summary": "Create a link to connect a messaging channel",
-        "description": "Creates a secure link that connects a messaging channel to the inbox of the key's owner, as Connect on the Channels & calendars settings page and the MCP connect_messaging_account tool do. The connection cannot be completed over the API: open the url in a browser and finish there, by scanning the QR code for WhatsApp or signing in for email and LinkedIn; the new account then appears in GET /v1/messaging/connected-accounts. The link works once and expires after 30 minutes. Each member gets a number of connected accounts from the plan: Pro 1, Business 3, Enterprise unlimited, Starter none. Without a free slot or without a plan that includes messaging the request answers 400. Requires: Inbox messages Create and a plan that includes messaging.",
+        "description": "Creates a secure link that connects a messaging channel to the inbox of the key's owner, as Connect account on the Connections settings page and the MCP connect_messaging_account tool do. The connection cannot be completed over the API: open the url in a browser and finish there, by scanning the QR code for WhatsApp or signing in for email and LinkedIn; the new account then appears in GET /v1/messaging/connected-accounts. The link works once and expires after 30 minutes. Each member gets a number of connected accounts from the plan: Pro 1, Business 3, Enterprise unlimited, Starter none. Without a free slot or without a plan that includes messaging the request answers 400. Requires: Inbox messages Create and a plan that includes messaging.",
         "tags": [
           "messaging"
         ],

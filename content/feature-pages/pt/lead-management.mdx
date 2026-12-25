@@ -135,7 +135,7 @@ Dê um peso a cada etapa do negócio, por exemplo 10, 20, 40, 60 e 80 por cento 
 
 No painel, um widget de gráfico sobre contatos agrupados por **Origem** mostra quantos leads cada canal trouxe. O mesmo gráfico sobre negócios, com um campo Origem nos negócios e somando **Valor**, mostra quais canais trazem dinheiro. Um gráfico de **Funil** mostra os registros atuais por etapa, o funil de leads, com a conversão de uma etapa para a seguinte; a conversão ao longo do tempo não é acompanhada, então exporte a lista para o Excel se quiser isso.
 
-Para acompanhar leads em outros sistemas conforme as mudanças acontecem, os webhooks disparam em `record.created` e `record.updated` para as listas Contatos e Negócios, entre [[derived.webhooks.events.total]] eventos. Uma mensagem no Slack sobre um novo lead passa pelo n8n ou pelo seu próprio endpoint; não há integração nativa com o Slack. Toda alteração em um lead vai para o histórico dele, que as funções com acesso de leitura ao **Registro de atividades** podem ver.
+Para acompanhar leads em outros sistemas conforme as mudanças acontecem, os webhooks disparam em `record.created` e `record.updated` para as listas Contatos e Negócios, entre [[derived.webhooks.events.total]] eventos. Uma mensagem no Slack sobre um novo lead passa pelo n8n ou pelo seu próprio endpoint; não há integração nativa com o Slack. Toda alteração em um lead vai para o histórico dele, que as funções com acesso de leitura ao **Registro de auditoria** podem ver.
 
 ## O Mate e as rotinas nos leads novos (Customermates Cloud)
 

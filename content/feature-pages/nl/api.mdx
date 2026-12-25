@@ -15,7 +15,7 @@ sections:
   steps:
     items:
       - title: "Maak een sleutel aan"
-        description: "Open Instellingen → API-sleutels & connectoren, kies Nieuwe API-sleutel, kies Standaard API-sleutel, geef de sleutel een naam zoals ERP-sync, productie en kopieer hem. Hij wordt maar één keer getoond."
+        description: "Open Instellingen → Koppelingen, kies Nieuwe API-sleutel, kies Standaard API-sleutel, geef de sleutel een naam zoals ERP-sync, productie en kopieer hem. Hij wordt maar één keer getoond."
       - title: "Lees het schema"
         description: "Haal /api/v1/openapi op via het adres van je werkruimte en importeer het in Postman, Insomnia of een clientgenerator."
       - title: "Vraag op"
@@ -114,7 +114,7 @@ Bezorgingen komen niet strikt in volgorde aan. Twee updates van dezelfde contact
 ## Zo doe je je eerste API-aanroep
 
 <Steps>
-  <Step title="Maak een sleutel aan">Open **Instellingen → API-sleutels & connectoren**, kies **Nieuwe API-sleutel**, kies **Standaard API-sleutel**, geef de sleutel een naam zoals `ERP-sync, productie` en kopieer hem. Hij wordt maar één keer getoond. De [gids over API-sleutels](/docs/api-keys) behandelt verloop en rotatie.</Step>
+  <Step title="Maak een sleutel aan">Open **Instellingen → Koppelingen**, kies **Nieuwe API-sleutel**, kies **Standaard API-sleutel**, geef de sleutel een naam zoals `ERP-sync, productie` en kopieer hem. Hij wordt maar één keer getoond. De [gids over API-sleutels](/docs/api-keys) behandelt verloop en rotatie.</Step>
   <Step title="Lees het schema">Haal `/api/v1/openapi` op via het adres van je werkruimte en importeer het in Postman, Insomnia of een clientgenerator. Stuur daarna `POST /api/v1/model/discover` met `{"search":"deal"}` om het `typeId` van je deals te krijgen, en `POST /api/v1/model/read` met `{"typeIds":["<deal-type-id>"]}` om de velden, de faseopties en de schema-`revision` te zien.</Step>
   <Step title="Vraag op">Stuur `POST /api/v1/records/query` met de header `x-api-key` en een body zoals `{"typeId":"<deal-type-id>","filters":[{"fieldId":"system:updatedAt","operator":"inLastDays","value":{"kind":"decimal","value":"7","currency":null}}],"page":1,"pageSize":25}` om de deals op te vragen die de afgelopen week zijn gewijzigd.</Step>
   <Step title="Schrijf">Verplaats een deal naar een andere fase met `POST /api/v1/records/mutate` en `{"expectedRevision":<revision>,"idempotencyKey":"move-acme-to-demo","mutation":{"action":"update","ref":{"typeId":"<deal-type-id>","recordId":"<deal-id>"},"expectedVersion":<version>,"fields":[{"fieldId":"<stage-field-id>","value":{"kind":"select","value":"<option-id>"}}]}}`. Wat je gebruiker in de app kan, kan de sleutel via de API.</Step>

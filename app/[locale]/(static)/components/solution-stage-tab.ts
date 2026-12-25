@@ -1,21 +1,20 @@
+import type { SolutionStagePictures } from "@/components/marketing/solution-stage-image";
 import type { HomepageStageTab } from "@/core/fumadocs/schemas/homepage";
-import type { SolutionCaptureTheme } from "@/core/solutions/solution-captures";
 import type { SolutionStageTabId } from "@/core/solutions/solution-catalog";
 import type { HomepageStageArea } from "./homepage-stage-areas";
-
-export type SolutionStageImage = { height: number; src: string; width: number };
 
 export type SolutionStageTab = {
   alt: string;
   area?: HomepageStageArea;
   caption: string;
   demoPath: string;
+  hasOwnPoster: boolean;
   icon: SolutionStageTabId;
   id: string;
   kind: "solution";
   label: string;
-  phonePoster?: Record<SolutionCaptureTheme, SolutionStageImage>;
-  poster: Record<SolutionCaptureTheme, SolutionStageImage>;
+  phonePoster?: SolutionStagePictures;
+  poster: SolutionStagePictures;
 };
 
 export type ProductStageTab = HomepageStageTab | SolutionStageTab;

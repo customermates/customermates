@@ -525,6 +525,48 @@ test("keeps what is typed into four cells of two rows with the keyboard while th
   expect(errors).toEqual([]);
 });
 
+test("offers to delete a row right after its cell was changed, alone and as a selection, while the list is still read again", async ({
+  page,
+  companyId,
+}) => {
+  desktopOnly("Cells are edited in the desktop table; phone rows render no table cells");
+  const typeId = presetId(companyId, "service");
+  await createRecord(page, companyId, "service", { name: "Setup" });
+  await page.goto(companyPath(companyId, `/records/${typeId}`));
+  await expect(page.locator("#records-add")).toBeEnabled();
+  await page.waitForLoadState("networkidle");
+  const errors = collectPageErrors(page);
+  const question = page.getByRole("alertdialog");
+  const reads = serverActionIds(RECORD_ACTIONS, "getRecordPresentationAction");
+  const changeName = async (value: string) => {
+    await openFirstCell(page.locator("tbody [data-row-id]"));
+    await typeOverCell(page, value);
+    const releaseList = await holdServerActions(page, reads);
+    // The page reads the list again as soon as the change is saved.
+    const listAskedFor = page.waitForRequest((request) => invokesServerAction(request, reads));
+    await page.keyboard.press("Enter");
+    await listAskedFor;
+    return releaseList;
+  };
+
+  const releaseFirst = await changeName("Setup on site");
+  await runRowAction(page, recordItem(page, "Setup"), "Setup", "Delete");
+  releaseFirst();
+  await expect(question).toContainText("Services: 1");
+  await question.getByRole("button", { name: "Cancel", exact: true }).click();
+  await expect(question).toHaveCount(0);
+  await expect(recordItem(page, "Setup on site")).toBeVisible();
+
+  const releaseSecond = await changeName("Setup and training");
+  await recordItem(page, "Setup on site").getByRole("checkbox").click();
+  await page.locator("#mass-delete").click();
+  releaseSecond();
+  await question.getByRole("button", { name: "Delete", exact: true }).click();
+
+  await expect(page.locator("tbody [data-row-id]")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test("keeps what is typed into the list inside a record while the record around it is read again", async ({
   page,
   database,
@@ -596,6 +638,35 @@ test("keeps what is typed into the list inside a record while the record around 
   await expect(rows.locator("[data-in-place-editor]")).toHaveCount(0);
   await expect(rows.filter({ hasText: "Setup on site" })).toContainText("12");
   await expect(rows.filter({ hasText: "Training on site" })).toContainText("34");
+  expect(errors).toEqual([]);
+});
+
+test("keeps the name typed for the next line while the first line of the list inside a record arrives", async ({
+  page,
+  companyId,
+}) => {
+  const deal = await createRecord(page, companyId, "deal", { name: "No lines yet" });
+  await page.goto(companyPath(companyId, `/records/${deal.typeId}/${deal.recordId}`));
+  const main = page.getByRole("main");
+  await page.waitForLoadState("networkidle");
+  const overview = main.getByRole("tab", { name: "Overview", exact: true });
+  if (await overview.isVisible()) await overview.click();
+  const lines = main.getByRole("region", { name: "Line items", exact: true });
+  const add = lines.getByRole("button", { name: "Add Line item", exact: true });
+  const errors = collectPageErrors(page);
+
+  const releaseSaves = await holdServerActions(page, serverActionIds(RECORD_ACTIONS, "mutateRecordAction"));
+  await add.click();
+  await page.keyboard.type("Setup");
+  await page.keyboard.press("Enter");
+  await add.click();
+  await page.keyboard.type("Train");
+  releaseSaves();
+  await expect(recordItem(page, "Setup")).toBeVisible();
+  await page.keyboard.type("ing");
+  await page.keyboard.press("Enter");
+
+  await expect(recordItem(page, "Training")).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -833,7 +904,7 @@ test("board columns keep a one-line header, one fixed width and collapse into st
   await expect(page.locator("#records-add")).toBeEnabled();
   await chooseTopBarAction(page, "Appearance");
   await page.locator("#records-layout-board").click();
-  await page.getByRole("combobox", { name: "Group By", exact: true }).click();
+  await page.getByRole("combobox", { name: "Group by", exact: true }).click();
   await page.getByRole("option", { name: "Stage", exact: true }).click();
   if (testInfo.project.name === "mobile") await page.locator('[data-slot="drawer-close"]').click();
   else await page.keyboard.press("Escape");

@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 
 import { FilterOperatorKey } from "@/core/base/base-query-builder";
+import { SURFACE } from "@/core/data-view/data-view-keys";
 import { PLANNER_P13N_ID, PlannerConfigSchema } from "@/features/planner/planner.schema";
 import { presetId } from "@/features/records/crm-preset";
 import { encodeRecordValue } from "@/features/records/record-storage";
@@ -15,6 +16,7 @@ import type { SolutionWorkspace } from "./solution-workspaces";
 const DAY = 86_400_000;
 const MINUTE = 60_000;
 
+const AUTOMATION_LIST_GROUP = "4e100000";
 const PLANNER_GROUP = "4e200000";
 const PLANNER_SOURCE_GROUP = "4e300000";
 const FEED_GROUP = "4e400000";
@@ -90,6 +92,24 @@ export async function seedSolutionPlanner(
     };
     await prisma.calendarSubscription.upsert({ where: { id: feedId }, create: { id: feedId, ...feed }, update: feed });
   } else await prisma.calendarSubscription.deleteMany({ where: { companyId, id: feedId } });
+}
+
+/** Max's list of automations leaves out four columns and gives the names their room, the starts take what is left. */
+export async function seedSolutionAutomationList(prisma: PrismaClient, workspace: SolutionWorkspace): Promise<void> {
+  const { companyId, memberId: userId } = workspace;
+  const p13nId = SURFACE.routines;
+  const data = {
+    companyId,
+    userId,
+    p13nId,
+    columnWidths: { name: 444 },
+    hiddenColumns: ["steps", "runs30d", "createdAt", "owner"],
+  };
+  await prisma.p13n.upsert({
+    where: { companyId_userId_p13nId: { companyId, userId, p13nId } },
+    create: { id: workspaceFixtureId(AUTOMATION_LIST_GROUP, workspace.tag, 1), ...data },
+    update: data,
+  });
 }
 
 /**

@@ -255,7 +255,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
       if (!row) throw new Error("A selected record must be reloaded before it can be changed.");
       return {
         ref: { typeId: row.ref.typeId, recordId: row.ref.recordId },
-        expectedVersion: row.version,
+        expectedVersion: this.versionAfterOwnChanges(row),
       };
     });
   }
@@ -440,7 +440,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
   private versionReplaced(id: string, version: number) {
     this.replacedVersions.set(id, [...(this.replacedVersions.get(id) ?? []), version]);
   }
-  private versionAfterOwnChanges(row: RecordRow) {
+  versionAfterOwnChanges(row: RecordRow) {
     const replaced = this.replacedVersions.get(row.id) ?? [];
     let version = row.version;
     while (replaced.includes(version)) version += 1;

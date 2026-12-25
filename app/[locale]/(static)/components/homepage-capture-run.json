@@ -1,0 +1,656 @@
+{
+  "capturedOn": "2026-12-25",
+  "productRef": "39d8d1f3f498aae2df871a908e3e06fe3573989d",
+  "sha256": {
+    "homepage-configure": {
+      "de": {
+        "dark": "d745502247e16b30fb2cc4d6993c2753d626becdd279e76b8d9525176faf2f6d",
+        "light": "bef3fbe7cfebe9249f8bbcdc2d5a4b8516652638968cbe5a56737a56c00701aa"
+      },
+      "en": {
+        "dark": "13b9734ee355a36407ad0ad1e8f91fb8f14c0238257993d037ce4dcd77667bdd",
+        "light": "abb018c6da8a529f0b97b18a042c17cfd142cd951fcc323f6202103a909be7bc"
+      },
+      "es": {
+        "dark": "55f2efbee2c92a18d9eb1f980f9a469b7f73039325414335df838cceef355c19",
+        "light": "4d3cdca211b8d9484ce8819643fc3ed800842d317432e9147a96be73a30bf0fd"
+      },
+      "nl": {
+        "dark": "5a20670d3f19591de06a62509e30b646ca3b83aa2aad2c24d901d0d4fb271a52",
+        "light": "058d733d84575a4348bc119fa3fd7721059c49888a03ae5d801e08b068326286"
+      },
+      "pl": {
+        "dark": "6fc6b657a036290b549a528173dfb1a580a830fa2f6ae22e68523ad94f100259",
+        "light": "a0a832dd422b39b0f1c6ebd3073f2c4a47ed5e2122619e69ced315f38f514bda"
+      },
+      "pt": {
+        "dark": "629dad2cb62486da8f89daf74bba03d15e0807149a16165f9dd3ce7f78a9896c",
+        "light": "bacd546799461dbc1971f0ee863c5cf32ee5e7bad355b29f9125bfaa0f9b1b58"
+      }
+    },
+    "homepage-configure-mobile": {
+      "de": {
+        "dark": "fc1df079aef7c00cbd7568d0f67cce5dacce208b116988b7a86d34d19de8c211",
+        "light": "c73e8d65f898dd0f32b2293a7999b9507904c3b2d99a72398336471fa96c18e1"
+      },
+      "en": {
+        "dark": "bcf135a3932eeb6fc881caa8e067f892bc8c49aa154c91887b1a287b77178f40",
+        "light": "8a55bc7e442b121c34ffaa8b79e828777a4b640e681efd7f806e90cb7796c491"
+      },
+      "es": {
+        "dark": "2cd3a541214be233314c203db6e284ee2cdf0491c65290d044e285833c177cc7",
+        "light": "c544377188189d93a9762870752ce20b4a430f07711828ff1823891eb2c28a9c"
+      },
+      "nl": {
+        "dark": "4fbb9cc9665ddb844ba603050822c7418773285ab889f54b3e3b49cebbc29e3c",
+        "light": "e4692cfccb2c69e90c457701b815b5cfc30b877f031aa0465b1acfbcc7f0f2c0"
+      },
+      "pl": {
+        "dark": "b67580029435f1dc9d95c61d7838798ff3b6014a0c90730ee66867ed0e001b80",
+        "light": "aabc7f869c323736469089f2da90900b888b9a70dadbd9abd8cb8b26de8d1055"
+      },
+      "pt": {
+        "dark": "b63836676a13ddfd53800cabc9580d455fdca12c2dc26c38395d38476d985457",
+        "light": "1b87f18b231064ffd2278f896a5dca1a1cfc59030fb2fba354dfe424b5edea22"
+      }
+    },
+    "homepage-contacts": {
+      "de": {
+        "dark": "e268e4f72b3584804d60bf7d76cd75c983392b9fa187fd494d055b3ed90240c2",
+        "light": "0182bdededdaec9acb310d69749867dea9cb4360cb6bcf92ca3e382b04b95054"
+      },
+      "en": {
+        "dark": "11a6ab61357039f43b73814c39d840857166e7c954443f58317ea4d827e44cbe",
+        "light": "bbea06c6bcb48ec55271635873adf9785511b59c6ebb74f1175fbdbbcea23556"
+      },
+      "es": {
+        "dark": "6e7a3bc39b4fdaa38a2cc82cecf968b99a4ac17b11f62bf4e77ffb2cdd4144a1",
+        "light": "e64b3c3006bcff5321aab96360d290ac612d9c21315559300a90f285eab59caa"
+      },
+      "nl": {
+        "dark": "d55583b67a03b8d60b344a297b009f637144f94084b469156b86e5f4361bc613",
+        "light": "f6198470de7e1db4fbe22e966497f603dc897c48c00427d06527b97b66fc499a"
+      },
+      "pl": {
+        "dark": "57ae4ff9fe815d4f80004a6b97f8c7c7d36902419a4558f803e3e23ef191073b",
+        "light": "813b3e4b2bab8ac22fa4f013c6b08ae28a10d25c0ed4a181a5e779213b62a39c"
+      },
+      "pt": {
+        "dark": "d8c862ca3bc7612cacc0303b4c2c9813af06ac5180afc2c679cf280f51958f8a",
+        "light": "1d7860c622e94808bc2d3e52a83476a433a84a834920d0aaac13de8a352d0269"
+      }
+    },
+    "homepage-dashboard": {
+      "de": {
+        "dark": "065dc2f719529ef39f64913cb0366eb2af42a123fb199cbf81cb208a0ac799f3",
+        "light": "df2c4f81faee91de2899b160ed603b335f354da805a8142fc09213db911aa0ce"
+      },
+      "en": {
+        "dark": "6a4190f85957b2f68badc8709c0a7dc17ab7a0f12ec474c64becdec3d68336a4",
+        "light": "a40512f9d1a0c05c39e83e98774d4b1ca52733a75738ef1bcaa4da8526b4c6de"
+      },
+      "es": {
+        "dark": "b2feaadef1cb55a3878e0091e6f1633750227482b8b4a0826c2218ddba757eb8",
+        "light": "a60c39d36083d961d59606a4ce93bc330652790834c29a9af6de844ed9ccfcd5"
+      },
+      "nl": {
+        "dark": "9d4493dba9a098c4254fb4aba6f1a0024c7ee6881961e57d7a3352c072ad3381",
+        "light": "ab643d6a74b7f4fdec2939ed05b0164a7f7f04e31b16d2c47eefd83a46df383a"
+      },
+      "pl": {
+        "dark": "559a72e15834b8941f453f8efbf910dd3cbf9fef7506a3b65be040f40d81282a",
+        "light": "ae81a533ada0b1bc5654d305559e490f19cdec3285a126052a13f95903c8f21b"
+      },
+      "pt": {
+        "dark": "6a3a2af9d40e3e8b27057fbec287df83238a781d1364509797b05c7b45368616",
+        "light": "dff2780e76fbdbf9f51daaf227107dfdcbc111b712763c676e5229cc3ad4978d"
+      }
+    },
+    "homepage-dashboard-mobile": {
+      "de": {
+        "dark": "3592720b79bbb3a0f7cdba4b9f1a2911115ebcce00029f8bef803444470a4e1b",
+        "light": "9e4ebf10b2843217dc6631c4bebc8976dec69ee6ad46406d496e76d0ba9ab45c"
+      },
+      "en": {
+        "dark": "dc8fe1d56dacbacacfdb1e1ee31f74e52ead36bc88f0959e1bc35022246614cf",
+        "light": "23046a0b9cf539e4f828b953ed59e7d28d29982617b40524b00fbae60508ba79"
+      },
+      "es": {
+        "dark": "56783176fb3aaa9e786ac2c2cef46eb5edc9363768681aa5180cbf65ef0dd409",
+        "light": "698e5cb8387eaa5da9789fd1b4504e6668110d1c86faf97463c1c83975c3f655"
+      },
+      "nl": {
+        "dark": "24a514b1a712d6bc03a8c9fffab2e53d0789e7337b5b9eee74bd5eff3c8399ce",
+        "light": "7cda3162dad8a32b8f7cff7bec9997cd54eebb495e3b638a9d193c71000878a0"
+      },
+      "pl": {
+        "dark": "e3fa7cab4195cb9fdf841af2302468e93108597e66a611c0b86755697aa7afbc",
+        "light": "4aea12868a12542df4103b3209f8991f30061089299a6d406394b96d95a72892"
+      },
+      "pt": {
+        "dark": "ad7338bfc5d8c0daf65e274ac607f9d3db8775c6323039eef554e5edbdbe7fb5",
+        "light": "b4dd0135cdafbd74209be4a6a11abc109e0cdb5f13a6dbadf74e8a64f17c693c"
+      }
+    },
+    "homepage-draft": {
+      "de": {
+        "dark": "da7e0a3620a5af9f609658cd17037e1dcbceda86202e0ca8bfc687f794458430",
+        "light": "694020ade58e7f3eea75ace8d658f48795f19ee4f11d4ae2fedfd554959ccfbd"
+      },
+      "en": {
+        "dark": "d75673c261700b853253864da2d1b7f638b077321713a7e6f46aa109cb88d9bc",
+        "light": "95461ef2a442ff91ac18106bfc052f41d9194d4434fa8b03a0f97e0f28ebec7f"
+      },
+      "es": {
+        "dark": "b3f95e133444e49d6b31ca8209dcfe9cc89e79dad2f830586974f97ae67cfe62",
+        "light": "8c66f5519eeaa47c9b6b4a2bf9267cce733460d89685494bd187b015031c26e7"
+      },
+      "nl": {
+        "dark": "e501a04d5940d346bc135c48a049c0af194f69e2b145f7702fdcd6f49e6b3161",
+        "light": "c92f39851d956a7b07bfcccea06dc5fd65b1c9fd29ee5d1c2603ccaaab7f52f8"
+      },
+      "pl": {
+        "dark": "f60859375aacc7756f7386fa8814e869eb57dfa48e8b33fb4236a1694721b88e",
+        "light": "ea7e2174b73194110b25da507456c0ad172dd3309c1d7f879cf60006a249157d"
+      },
+      "pt": {
+        "dark": "4c27e79c4d2b1b61c63ccb9eb65233e37e29b599a2a0adaebd2b2f5458d66cd4",
+        "light": "253bceddbea99cc2997459e014a10222fc98950a08d078095d25ed5a44934265"
+      }
+    },
+    "homepage-inbox": {
+      "de": {
+        "dark": "bdad09a11869bf200debac769a06028f2999bd73f7e11a538eaaf15b54b18866",
+        "light": "dfa166bc670326c70f9626a13b029ed6c48916fb556db658144295a88d7d8dfd"
+      },
+      "en": {
+        "dark": "1fe2c618874a8fef29c8126441be5088858e6c517c0717876c6b3e4cb36f294a",
+        "light": "752005b4dd95f14cf91ef5121dd9ee0ca94e38f3ce82fb25ede2c7c821509009"
+      },
+      "es": {
+        "dark": "ba741dcf51977bdacff821a6be1bafa186e07633d9ccdf3ef5e611c865be90e5",
+        "light": "9d912452cb76e416ec9396507ecaaca1e8d53337d2f8ecbc8f0273522dda63d9"
+      },
+      "nl": {
+        "dark": "a94b2ec1e0c03dfba94bb5c42e3239c9bc5f4019e04203249905f18a81676c68",
+        "light": "941480d4f4e6b46d888ea46473f4a8e492abccf45528b6be0d45c05501bf4081"
+      },
+      "pl": {
+        "dark": "7f7f3fc29070fb5e93ae08ebe3c22dfee7c85945d653a178215878a9655b28c2",
+        "light": "4d1b59acb9f17fd7cd5f2c0a0d1e4e67084b6266604872712957f0df12542909"
+      },
+      "pt": {
+        "dark": "f14bdf9f336ef1f7fd23454950246c6367db75ca328a49d882ad2d7ce5e51db8",
+        "light": "e29b31fd1acb485044ca3f08eca65573b6cd9c48292c9fbe488f00495bba2a18"
+      }
+    },
+    "homepage-inbox-mobile": {
+      "de": {
+        "dark": "1b07a9e7b48b5657a205ff493e30417f273859024714d67dcb5914000db5be3e",
+        "light": "4e44a5d3c23fef79764e10b54418bfc2c34b1f9591313ca23f0d9f80c883e9f5"
+      },
+      "en": {
+        "dark": "0136345c661ce41d1de3a6e06ee8687fbb6b07c9d7fb5c257043fb2691c4df15",
+        "light": "791b6565df717c6aa97fdb44a4d6751b1aad29ccc2609eb73fd5a8d0cb9997ee"
+      },
+      "es": {
+        "dark": "ff0181530271f2e23ffa2d98242fc0b5285353908b72ef843ee0e4efb5efd435",
+        "light": "0d626ec7f571d1e21d2098c832c5c2abfca49ad9cff2699ea57e6580280c9ff8"
+      },
+      "nl": {
+        "dark": "5659e170eb8bf64326329609d5640c87154de3c5976e96ba68c6461a3e993571",
+        "light": "ae15f9ebdc3f46627155c6e59f8f2ce4cd06051a0fa0436db8d294c2adb7548d"
+      },
+      "pl": {
+        "dark": "6d4e9ea791267c5fca01f071101faf675bdd0ef2d51c99c1c2bc324f3eea8020",
+        "light": "51f99f2ef20f4ab8a352a64e4556efa5da91190ec78fcdc7d25733332fc0b029"
+      },
+      "pt": {
+        "dark": "47a1b7ec8324bc7556cb8002cfc9fe840f8fab791004ea9baa411aee110ea09c",
+        "light": "7203708645474f67da6bf44895b8d9b4dc227a2e59b7c269162fcc141a221025"
+      }
+    },
+    "homepage-pipeline": {
+      "de": {
+        "dark": "e8cbc8702cbdd6693859ff46054c8c96f73f967d46b25d735b3238e4daa4475e",
+        "light": "4ca3b0c86ad672c9cc82387a3bd7038e9c6c4b9089bc39325bbba865a3d0a66a"
+      },
+      "en": {
+        "dark": "5af1682eeb7e5388e8a272263d495dd4db2e02e25f8f9c5bf45160b8498d12d1",
+        "light": "e10de6e09c666e02c4174505c5d0818084176ce0a97f0dcc0af4659157dffdb7"
+      },
+      "es": {
+        "dark": "6e1b5e616917b3f670e65105dc374d32decda05485b9528d8cb0cc24c4d71d7a",
+        "light": "833ad983cf0958e604d8ce6f265e15be794d824ab155e8f889c4c00e2d2134dc"
+      },
+      "nl": {
+        "dark": "45b1b596f367c3a1dcb415f2124f0a0e4206031124c8deda1178f24899cb23af",
+        "light": "fc379460b87dddf8c25da61e5c596e93168bf027bc9d4432069e276351ea60e6"
+      },
+      "pl": {
+        "dark": "e7784a1d8785c9a8937f220fb6b8fcc0cc4ca4dc43492a67c489ee9beb0fb4bb",
+        "light": "a7086454a23116559fa9f02394ddb9971d699f0f6df73dd9d4174ab3fb7a5dea"
+      },
+      "pt": {
+        "dark": "7deecf9e574493d72e0dc0c80a21288dac33ec1792116a13a50b63319c8b6216",
+        "light": "a55649c8a6185c62b18a22b707496635e2ac66a5cc1f1319c3fc0bf8055b67d9"
+      }
+    },
+    "homepage-pipeline-board": {
+      "de": {
+        "dark": "7cd5e08e836f90f2e182270255c09ecbbe7dd7ca5ee9778df4ba0db01d9d58db",
+        "light": "791e9c5cf47ba4d8f963c893b2da18a3b607e79efc9285439d4d4ab9994465e0"
+      },
+      "en": {
+        "dark": "49f2e4f48869ee79c95ae7ec514844b3f9b67f9ddbd744c6e246194b099270b9",
+        "light": "c524ece2ba7acab132f5563573f0d17e09aeb3a00182ec4b129d1e0fddad11fd"
+      },
+      "es": {
+        "dark": "510c2b96dab5e00b3843f1b5e2d9bf67d009c9f443676d0f47ec5f87e68b5067",
+        "light": "9d7bb0064a1f23798cf3426bfb6965ac28a5828666f97afa4b9f1b66072e84c8"
+      },
+      "nl": {
+        "dark": "a9211131678b583db42b0bdd7b0ab6b0b601ff8596054c6a5d608a0f03911edb",
+        "light": "e12b0003e4a66844172a4db0e16772fe5d09dcf2e037bff1e97da9e155a15bf5"
+      },
+      "pl": {
+        "dark": "e6cea7f16a9701d536f2b80508c70a1cb3b9e92dec95ae2e8dd8e0f4211ef6eb",
+        "light": "89a90eb0b6e83cb0157fa6102896fe3f43c749ac3a3718f5efb924e15c5d3bc9"
+      },
+      "pt": {
+        "dark": "fada8c21008dc5e259ab10c2dbde83527bda2fe7630e3e37045f75dc81bf7f8a",
+        "light": "c5423d37a111fd401cb9ee787a1942f796530686b59f16ed49a5598d9e8270d8"
+      }
+    },
+    "homepage-pipeline-mobile": {
+      "de": {
+        "dark": "1638d4b6b4386396debf64d3d3413a399fc33cf3d6391411fc67ef68a08d6dbc",
+        "light": "29c344d0a34efeb3b3e51283633739aba8d20c937092831c5c9c05e047ad9f06"
+      },
+      "en": {
+        "dark": "1cf9effe65f7f5e62c3992100eac4f213c22648f27a1d17d2fd8eff314ecf3cf",
+        "light": "3a9deabe46ac9c062895fc41febf1c33815d407d67ced2f5c46dcd80729b3b65"
+      },
+      "es": {
+        "dark": "b96cd04a27a59737de2b93f4be6c10ba911a7fc629b01f07ac8e2c234eb158e9",
+        "light": "b0b9c752db840af51b4a12b6056735c1b0555123fd7317468b4dcf8c892850e7"
+      },
+      "nl": {
+        "dark": "4a1a396114b011176e044c6f8e987200e4f5ce8572f7b42c07eadd0d68236efc",
+        "light": "ff894a0071dbec4ea6f902a020d6d0e63e4b7f0f6e06e0f492225bc82db7dc5d"
+      },
+      "pl": {
+        "dark": "6cf9f0b4bdb6d6e68a9125f926593fd2cba1214d50a1c11065fed6c4a6579a9a",
+        "light": "489e28bf47d0ef10166001d5972a5501d9859ce33c9048cf166536e1cc75de78"
+      },
+      "pt": {
+        "dark": "868e220f1e7c38f36f094fa9a7584f8c71096b26d7b14137313e6122399b908e",
+        "light": "60841482feca787de500976063f7489a2ae9bcfc9bd945a85785bd387d24aca1"
+      }
+    },
+    "homepage-record": {
+      "de": {
+        "dark": "1d4588656f7dfc7b3b91f77b61ea62d41d5328caee38534af973b82895ffbc17",
+        "light": "f5cdd7a9ae28a2b42c824a0707992e4dce80dc0f10c8f3ffdcf742fb94ff3eb7"
+      },
+      "en": {
+        "dark": "24e015e7bc386bd0cc22737911c51874625968906247db2043fc3c89c59ef4d7",
+        "light": "e262e71aa423cddb2ffa0d3585685cab302ee593b8ee4b02e83a40a231bbd40e"
+      },
+      "es": {
+        "dark": "1ba9a5644d7ca1c54996f51ab29eb49220382dfa48354577447448173d6048f4",
+        "light": "4ebdc86fd12146ee411f2d1dfe83d694d6e035032c697919399096573db24b52"
+      },
+      "nl": {
+        "dark": "0b00b96ea26eda45521904024b805cb0121a4ec43b0a0d20458cb100478afe8c",
+        "light": "ba404fe669b88c0b78a4dc77ebab2fd44e398488e221b3495365a989965cdb2d"
+      },
+      "pl": {
+        "dark": "1fc9306594956b1a23fa12698bb64948cc5eeb829997c23959a4fae68044fc06",
+        "light": "3505c7c6c84ccb77ff9516695bee834b7132dd9fdf04e45fe32993332255c507"
+      },
+      "pt": {
+        "dark": "47c230f55e3e583ad7986d8a1de4fb9c1f11368e6fe9c73118cdc1c385fb7a94",
+        "light": "aa0a4de0d7598655623ae2df462ec418fee14dc9626713ba7a9ee42ec440dea8"
+      }
+    },
+    "homepage-record-mobile": {
+      "de": {
+        "dark": "bb546dc23f10dbbad14ca1059222eb60890d329f10558c1f5618de319a68c337",
+        "light": "47806dd38a90c37c617cff86a2a2fd4257636e87885fb2be844aeb8578e8b2f3"
+      },
+      "en": {
+        "dark": "5d333b2e0655636fcce82922c0f7873fda0239e18dd09f977d631cdc040bfcb8",
+        "light": "f1a1623cb714dee948ec4306159464a9cd4d002829cea84c310e30bd1a097be8"
+      },
+      "es": {
+        "dark": "fe5eae56135abe22ad2807fa3d9efbc4f64d3c9bcb2623869f46d4f891038159",
+        "light": "f17ed7118452d070f73a0da81cd8458df532016498d629b3566ca6aa810dfe98"
+      },
+      "nl": {
+        "dark": "80dbfa086ac5ba069e13b64fe633485f25185b3142548fdc3808bbaf68614839",
+        "light": "41197990acbc82a61b0eaae1fab5262329ee15cc97eab926051e6a2540ea655f"
+      },
+      "pl": {
+        "dark": "be35ca361c2337128694df38f0a74dbe45c2abc78969560576388c7b659db457",
+        "light": "97aa45b19646d3c5ab5b703949200eb6bf668dbb49d2802cbcd334ee906cb8d8"
+      },
+      "pt": {
+        "dark": "b4d0949aece3de9b7b6ee13820f7b398b110ea780abbcefe9df429f2241d7d44",
+        "light": "561597f369520b2491ad4790d0b997c3fa6237b30ec1ff652f9873bad723303f"
+      }
+    },
+    "homepage-routines": {
+      "de": {
+        "dark": "892b383ddf9b99c5d41336a20ddb5a12f7c63f227bbf6c23101e495f7fd02d9b",
+        "light": "ef1d8dd642090b968d51fd5f274df5a3e2e10cb53cb12d17d64f5a28e8e92dd2"
+      },
+      "en": {
+        "dark": "9d08a1a61d9d3f99b00f5517e4436e038a1763101025b68c3f154666744c664a",
+        "light": "218bceaa8ad390de29ddbdd71a6213f612b90ce328cd7154ea05007bd4b9efc0"
+      },
+      "es": {
+        "dark": "69ea583b9a8f88914b966761a6f3eee00e5177825d72b1684925427277946e9d",
+        "light": "84293342143bce4e7ba5c71428f7d58b0a64a15dc4d18656884d43f3618e4134"
+      },
+      "nl": {
+        "dark": "9e9f6aadb59f81ccac466ff590581dad97c17c42d1d87dfae96be0184f45d433",
+        "light": "c87938aa59953e1034c40876f0e9ec3fab07a956fda2563aea0ac9e8e588bbfd"
+      },
+      "pl": {
+        "dark": "1957cdee31547b04a4863796faa2d52a84d804310cbc237a91cf4dee1f485db5",
+        "light": "5a29321209dd10b3ab7901ef9d0d64ff95bbea1fcf8912105e0c5c672e2f351f"
+      },
+      "pt": {
+        "dark": "41fc2c084219d13c28e67d76eacc0106b757517d6620a3725cf44e51b9634104",
+        "light": "a2af197ab338c20f8cf2223ab6ba620715a097af3cf8019a00397b1c2ae2bc89"
+      }
+    },
+    "homepage-routines-mobile": {
+      "de": {
+        "dark": "45bce5006a5dacb315d9e45e8daceae71eab478ee1d08459e918e60114ee126a",
+        "light": "e71280a0f37f5a2f6ddaba1b80e34acb148ddb87e6d8b25e2e6f168c7ef08110"
+      },
+      "en": {
+        "dark": "b3170dcc7f5eeb68977c5e1b896f3c385ea0d59fbb23162ab89ee8f004673daf",
+        "light": "b0354e9c67eeeaf4a61dd9de0b2b85e68dc5116020c16c4a49082c2d71baeff0"
+      },
+      "es": {
+        "dark": "20ac0d741755620ccaf6d3fcf937d5ce954106b9f899caa7de0024666f10c29a",
+        "light": "87cc9480420ef9ff8425e4384a661a1a36c42c20019d166a02e5030cd27eb2dd"
+      },
+      "nl": {
+        "dark": "bd668a9b7050d26c03de12b8a40c84aab56881eeb1d131d66fb4170417d056f2",
+        "light": "ddcb542153690cfb201ae642bdf10d1f2187dae3555f786288d134a918a8bd26"
+      },
+      "pl": {
+        "dark": "42e1df5e3c3f43c2f490d5ca2f50f6d68a8c9f910bdfd3bf3c1c4d5d9bbfc8b0",
+        "light": "359981cdde80b66f5b705535d87d4352a05628d3839608382775dbcbbd8d9cb2"
+      },
+      "pt": {
+        "dark": "88da2fe280448a16c579b7354727c29f104de3e6885628a781e61caa6dc77e72",
+        "light": "f34990d28e4355d292caee719df2fbaff2c53a56d6b0e871c083b2e785df917e"
+      }
+    },
+    "homepage-thread-linkedin": {
+      "de": {
+        "dark": "dddc672749f25a62898972d51d51c20544e4c5e7779c0427502938d347754178",
+        "light": "e5eb3fc3f184aab27f740bbea58819b73e73fd856074296d9cd74a66dfd1dff2"
+      },
+      "en": {
+        "dark": "06d759c608bb222d52a895f75e22c2e954e61f15f70f963bf29df2f8b45363dd",
+        "light": "9274315ebd00acdca237d5fd6fe5f116d0ccb5526599a21042281923652be1e8"
+      },
+      "es": {
+        "dark": "19da3ce3a2594b8c0529595b5dd2a58514fef2bd6f210282b37ef1cbeb2695bf",
+        "light": "4c25564ac0a7c6b449b4b94a85a7ed2ac05bce73dc8d733eea0cac56edd1eaaa"
+      },
+      "nl": {
+        "dark": "116313b933bb317c007fbc0658daafafe4bc02c609a3f752cc7a4d492e849ec2",
+        "light": "8cad39e797185b154c7b7644eb32248139ece51c35e4e18226c316725710789b"
+      },
+      "pl": {
+        "dark": "049d90e554c8f382e9c04d17fc079f283b31d01e20d9a460843b101afe6958bd",
+        "light": "a7217a8284fc0db06f5c1dfcd69f0089ad479c490f1ca71f7008e91c1408fbbf"
+      },
+      "pt": {
+        "dark": "681ccb859731f6139eeea0266c3217bc80b7a2de73a22c0023a0ec8f49e3fbf2",
+        "light": "15db302dc9e03a860be8f61908dbc81d06738b8ff6c34a04df783a33e30760f5"
+      }
+    },
+    "homepage-usecase-calendar": {
+      "de": {
+        "dark": "658b6b4ea1446c7a0ca92aa7ea1f2bb17e08f40120e39d642fe5c9adc111de2e",
+        "light": "cd44905186924767667f690fc9d91d17968c34d8fc7a956e828025a2dc5d79da"
+      },
+      "en": {
+        "dark": "8ddd9075e143697922a2ed904b094560fee7a995ac80065218117dd4a46f22df",
+        "light": "015b01f5cc6891bd7a609892a3affb9324073867c8e1683657fee44ba5283111"
+      },
+      "es": {
+        "dark": "14f61573aa41b5768ac7d2abc02df0efa1a11d327b32870c719638c223e597b4",
+        "light": "a47f2217eeccbfd77865ea13a627b1380e23560a766cbd7b4c4bf471063a7108"
+      },
+      "nl": {
+        "dark": "f2d0fc4c0c30f0632fb1e7ae78bc5376812e1e2f17099c24fe25c635aa17d97b",
+        "light": "3b5775557bba502065da896d8512888114f7a29a1b5f799a1f3c989bb60d6495"
+      },
+      "pl": {
+        "dark": "50af1101a2367133c55b1ffa39bee653e004a453f6f217d2f24e00263ba8a252",
+        "light": "1bd776ae491a49f519ce045f0f7767a954dc4b97b96d2081293f6b04bed691e3"
+      },
+      "pt": {
+        "dark": "e311329718388c4c29aeb048c23e252ba2cbb60d4af4498bf5257dba65c44d2f",
+        "light": "ef20931bc5447e1765a4121c8feb30b2704301d9fcd9d27260cda9803016a753"
+      }
+    },
+    "homepage-usecase-connect": {
+      "de": {
+        "dark": "8db5c7761cd45b33126201c9947a41284acc2586e6c8b6d7716760e41691fa22",
+        "light": "d1edc5e7bbd762deec7b75762d01b6ecd5bf5a07ca768ffd5dfe8b869b6f6250"
+      },
+      "en": {
+        "dark": "a33c4d99ba466d9d50a16331f7d6b6f683af8b0b45469ed433e557c4a39e47fe",
+        "light": "89379418620bb2dda973fe7586eacc2e441f219f5e31ddbcb3fddc83266bc62b"
+      },
+      "es": {
+        "dark": "b4683f9fca09d3ba8221e7a90a8630270d210a25b0ccb2d0ecc74e76fb19396c",
+        "light": "c884d5a297c88e208de9f069ce3b81da1533dd55508fb481d05e8fcf501ea286"
+      },
+      "nl": {
+        "dark": "e44d4ed38b296b5ee62db797915bb44e1e49ec563be9b54c98e697b40ec234ba",
+        "light": "98a685ab791215080b56d80420a4f0e47258294bd03f69870c0eddb3fd595e30"
+      },
+      "pl": {
+        "dark": "bafe6289c59b99edd76664926e7c7776dfe94b8547e3a766648b28c567c1180b",
+        "light": "c11314a41685ba536b375258860892992b338fa06ceda55023ce5f688bcfe51d"
+      },
+      "pt": {
+        "dark": "91c7c581423df0a730619726ea532c5a583a2c077024f4b9413e145971b6ed8d",
+        "light": "1eceb8f536afe340ca2f2b071b48f7231ca5e5287f87cbc9fad04b446967b09c"
+      }
+    },
+    "homepage-usecase-contacts": {
+      "de": {
+        "dark": "d03a3930f797202f6bb34ae5d842985d6012aa33ebade6b3819bdca028adf499",
+        "light": "2edff034b35593bfadd4fcba0087473410b6fbfc2da171bd2fb2e16b0bdf8722"
+      },
+      "en": {
+        "dark": "814c6900bb8c143e5c975edb41f4101021ec41a7d2d23f179ac13c64b44bcf4c",
+        "light": "fbe6d1eb14bedab2969bee9899f1b732b247e6885bc64ff552737cf81804b682"
+      },
+      "es": {
+        "dark": "0df8d8234d197e7aa30d982a20eb57c572822eb09302e15c0618e2c6c7b91ff1",
+        "light": "c7ae82da81988df7e9257bb3dec6e8cc36626ed103889c022e550af0cbeddeb4"
+      },
+      "nl": {
+        "dark": "0a035281676e6ae6a8135174c0d3eb577fdcd3520ac0898417bc92bb130777b9",
+        "light": "06599c7d0da8750de9edcdc2e716d17cd53335699a9bdde6a3a2f9d782a41375"
+      },
+      "pl": {
+        "dark": "e1cfc0a53d62513ae9a2035cd3c9954edf7a36cddee8d8d8e85664cb88b1dc9f",
+        "light": "1cb4a32ff16fe9f18211e73a49433ae28fa71dc5d0a1245fd5cf8012e9d13ac9"
+      },
+      "pt": {
+        "dark": "ad85d31ba570daec000c9ac01bcff0bdba4e32db1840b929cab95e5cf59a0035",
+        "light": "f688d05216477f599379682e7a06f3865379d48c3a1402e7bea0534aa6e4c494"
+      }
+    },
+    "homepage-usecase-draft": {
+      "de": {
+        "dark": "41213b1ae4d9b809a0d2718f558d6ebdba6318c5b137bb31a33bd3bf1e75d6ea",
+        "light": "5aba49fa082863fbf3c544c6cfcb97e7c48e016786c534fb4f36e9b0f921a749"
+      },
+      "en": {
+        "dark": "aaf0459800673a8b7036aa6044cfe9c03ae4cb6ce1eb2e22c15024145b0c985c",
+        "light": "3829e1f8284b99499b60e62f41a61eb14fc004f9388631ed18f0414c42d2acc7"
+      },
+      "es": {
+        "dark": "03e4915063343f9530e28ad5798eb049456e549379b058d54951e31d556282a7",
+        "light": "13cc31f2c70398e8b1947ae38111a6eb67a49d811a10c2498f28649aae8f10d9"
+      },
+      "nl": {
+        "dark": "b9080cc3eacaca92f73eb6864a9d4bf4b6655c89130735ecef8dc845280d4731",
+        "light": "a5dccfdb8529de0b20fda756324aae04ad2170e4708c03c5ad9362f1fc7eed29"
+      },
+      "pl": {
+        "dark": "ed8b5d629bf753c9befe598fdf23d829b67443cd84dc844e5fdd209717e2c184",
+        "light": "1ee35339f2bf4a937f5c6abeb0ccddfc59c6773463bca2c6ea87ac53b369023c"
+      },
+      "pt": {
+        "dark": "a6c1670ab8bdfa2007de88220cee35561747f4ced4888ee189b2dc6d81da2b29",
+        "light": "64bf027849fae19013a27c41dc0404992f5c24729bc8e4691f17427bc46635b5"
+      }
+    },
+    "homepage-usecase-import": {
+      "de": {
+        "dark": "c2f16295a915acbcc816a68d0c6ec9ed6b9d19aefe95cc1507c93fd7ae3fc67c",
+        "light": "fbab11376c913e818d5109b38413cec273c285fb3051e2127f2a4090f9a346de"
+      },
+      "en": {
+        "dark": "d1740bd0473aff19ecf001918e04c2600b4a5c0473e941eab7f8906813cc156a",
+        "light": "10fbdeac3a645699a2db7f92f94c265fb6985b7bb2f2725542dae79555677bd0"
+      },
+      "es": {
+        "dark": "e79a8f99774b4ef1c75b85b04d60e2d3f3aad043efde4f7fc0fa4069bbdcdfcf",
+        "light": "c1b5336abec5d63bc99b348fb48e445ccb60bc147851814693a9261f674bf303"
+      },
+      "nl": {
+        "dark": "3ef8472904602e43b061ed281de2cde08ed672ef2604cea631bc28a5803dc11b",
+        "light": "47c677a25b70b24480a3a1e62742d7cad8d6800b7c18bcb8b2c2105d4210cc68"
+      },
+      "pl": {
+        "dark": "ce8105a53f23f4dd8d415e1ed30d60a7b14fb5e5084fbf37c05868f6424db68d",
+        "light": "aa616d985d77f82e9a41d6baa7a73e202c4343b2b52187ae8a8057fcce21b3d2"
+      },
+      "pt": {
+        "dark": "5c917d6e6a263ee771f31e666fc0ddb41d98ac6c9b17fcd3335397942bacd3b5",
+        "light": "f697440b40d245f52bb6897b0bd47b2591ce5e2258387b3819741ce0c13ffbea"
+      }
+    },
+    "homepage-usecase-playbook": {
+      "de": {
+        "dark": "9a0d7e199ee2fe46c01655d91c1c8da496bc60a5dcf9c4da46daeb5551e5a376",
+        "light": "844a3c86c77415a52353789c739349af745eef47292578504ddeb4f5c1243774"
+      },
+      "en": {
+        "dark": "e586b009458034af655a550cf6111eb339b0fe6ae054693e56b9a0ebeda91b89",
+        "light": "60aea00a6305d3e278a624cf12d4abb405ba95069e60c4ef314638b9cc3fe1ab"
+      },
+      "es": {
+        "dark": "9c4431f82412237adb1a9c23cd1210704d3e19525f89a1c23734c9b2ab9e756a",
+        "light": "c05a9b4d9d8118f7c942268fe78adc99c69b348222a28b85d4048de16f76dabb"
+      },
+      "nl": {
+        "dark": "08c746af303b8d3fa0f2b9fc9db034aa7a390a7d394f484f54bd4d662075e38c",
+        "light": "79d75412d5a3e29514d5f0079682a077419087927730943404bd70e1c29e9254"
+      },
+      "pl": {
+        "dark": "8c8e43ad78f78916959f3f70cdd581809c8ea6e7e524f5e8eb0fb9c492a03d91",
+        "light": "dfc866a0ed80c39c0417cd45c0c26e77666de513159c0497b3fb36204e3da344"
+      },
+      "pt": {
+        "dark": "8c486c142605b1230033c759bd1a21e4677cff5729ce0a358d2c99e268f1b5cf",
+        "light": "f9902dca855973193a162af99efcf0ff4297c74e5cef790edd38fcf01bf9fc83"
+      }
+    },
+    "homepage-usecase-search": {
+      "de": {
+        "dark": "27d985fa3a86663df6586ffbf202be32c366b22220530e75cfb52e18d9eb87b7",
+        "light": "7221a9675264437d74aec0d222374c6d94e376698515715cb11c43bc9de7fe8e"
+      },
+      "en": {
+        "dark": "73bb3fd91127ccff2e7b36fe291f9043a360ceeeaf3cf6158076ce70659b6a5f",
+        "light": "a5773207c84af5aee8e3c629e7ad9fc8e36afb7a9fae492a93c90839175af77a"
+      },
+      "es": {
+        "dark": "a08da97714a308626d21dd8f04ebf3577f914347e143dae2e5e74a77bc4b84ca",
+        "light": "baea2d75d15f424a6df08e2c3b062c897c76f200773eb4d7a90467929f8fef43"
+      },
+      "nl": {
+        "dark": "0568e728b4842aba77f618ed0df9a708f8d4b2e97698817049c792073ab85914",
+        "light": "c8c64013fd582d8317c7d348f1bdc75397b41c281b8d9be9552b1076c6892684"
+      },
+      "pl": {
+        "dark": "c323d7eb26a4facbcb8b0b71474d1351900178007005e8f1db4df304ffdd514a",
+        "light": "e3e306df3e4c4b8cae84ee9037128f6b20a98d673c77d29d2f4369d2e625efff"
+      },
+      "pt": {
+        "dark": "a53b81587b1b0e3e22c6298f767eecc2b56df63eae148a0f2d27ab3cab64699a",
+        "light": "0bc5ddcd5e40a2fbba4048eb9ac1f2eb39d42b4ce4625ca4a5655e2e8f04c740"
+      }
+    },
+    "homepage-usecase-team": {
+      "de": {
+        "dark": "45adbe89835466f2f11027bf59096f908b5ede4f75181305be53f62da9ce4e3a",
+        "light": "7049f6f8b6f66c3a458a7fa89bbe91a9bebd1abb30fe424ad0e8c3d31ee07d38"
+      },
+      "en": {
+        "dark": "558a0ace0592a671ec7a0a6e67513b39a6c49db3a2953091324d0622b787bf27",
+        "light": "c02af633e4898fdede0063b8e5be26f81e3392b29190abc71a5cb789bf172394"
+      },
+      "es": {
+        "dark": "bf982f4fabe81b7515b53f190ffcddfed67e65f153aed4b0d007a2cdff75b0fc",
+        "light": "3ae0a126fba3bbd76fb606189304034b5a3d5b582628430d554ff921bb5dde9d"
+      },
+      "nl": {
+        "dark": "a06a24106ed6fc7ae1cf2481d770b98c1355ffc7b744ab3ae795b308a616a1d2",
+        "light": "39f29e1065df3664f084071d1a1f3d58b415add3745bc126a6b5eaec965b86f2"
+      },
+      "pl": {
+        "dark": "92387cf2d329b907a727ddd38071e019dbefdfd3d2d7c00fac3da451a8ac3584",
+        "light": "6ea604be9a510016aa6d5c92c2ec178cb80d694955b669fb290389a463e78f79"
+      },
+      "pt": {
+        "dark": "8dc68cce96130dafd0235850b01d1cc4beee05d5a3b8700f8be67137433862fc",
+        "light": "7a82cc101dc6defd147b31532478127437e9649c2e78671d04fe9000f777fa2c"
+      }
+    },
+    "homepage-usecase-whatsapp": {
+      "de": {
+        "dark": "29ec2d96c666a882e7d906d5999f7edfc0d5a3037786f328275dc4b320c31199",
+        "light": "45b7c0c369901b4ac934de6525fe52331789bb383f16c8e47ce5cd6649a562d6"
+      },
+      "en": {
+        "dark": "f31b89a1fabd250c33d0b30f08354423e4db490bc76ad83d7771f2d8a9595a97",
+        "light": "764bfa08f2413a6581499e1fd79d74ea4981c7528267648d709828652214b4c0"
+      },
+      "es": {
+        "dark": "98d4e8856346e4d31c1e5a39be2668d46a96997bfa1ad6ca2c13edf92aa2cb7f",
+        "light": "9cad654c8c566bddeeeb2860709975070b8786aecb005ef9298b12e926d26e43"
+      },
+      "nl": {
+        "dark": "1147f3b337fd816c4ae40918d7b7dd161f0856e8cf9a8fda04bef19c6c5fa1e0",
+        "light": "b0c458480c538cf966f569937b1c895b674126280eed870b69ecf850daf62d7e"
+      },
+      "pl": {
+        "dark": "23b7e3bcad7e00033ed441e53549d0c1494048ce8a1ef0159ff2bf19d19ca66f",
+        "light": "c85da9e529b9b9665c8ca6aa648d065f1d1a1627209cbc47add1286110bb3c6b"
+      },
+      "pt": {
+        "dark": "e0c28ee06bbf120c6de7037b50b3d9a81559ec8b1ea9aa4eb605e1b7f5422bc9",
+        "light": "2971f4835a42659c69756bb10725544dcdb2212b196c6d7dd3253ef1ffeab996"
+      }
+    }
+  }
+}

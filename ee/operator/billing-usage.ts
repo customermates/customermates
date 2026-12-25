@@ -31,6 +31,8 @@ export type BillingUsageWorkspaceRow = {
   companyId: string;
   workspaceLabel: string;
   ownerEmail: string | null;
+  ownerFirstName: string | null;
+  ownerLanguage: string | null;
   createdAt: Date;
   deletedAt: Date | null;
   seatsRecordedFrom: Date | null;
@@ -222,6 +224,8 @@ export function workspaceBillingUsage(args: {
     companyId: workspace.companyId,
     workspaceLabel: workspace.workspaceLabel,
     ownerEmail: workspace.ownerEmail,
+    ownerFirstName: workspace.ownerFirstName,
+    ownerLanguage: workspace.ownerLanguage,
     createdAt: workspace.createdAt,
     deletedAt: workspace.deletedAt,
     seats: {

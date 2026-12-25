@@ -1,0 +1,2 @@
+export const FOCUS_PARTS_CLASS =
+  "focus-part:ring-[3px] focus-part:ring-inset focus-part:ring-ring/50 focus-part:outline-solid focus-part:outline-1 focus-part:-outline-offset-1 focus-part:outline-ring forced-colors:focus-part:outline-2 forced-colors:focus-part:-outline-offset-2 focus-part-filled:ring-0 focus-part-filled:outline-solid focus-part-filled:outline-2 focus-part-filled:outline-offset-2 focus-part-filled:outline-ring [&_[role=tabpanel]]:outline-none";

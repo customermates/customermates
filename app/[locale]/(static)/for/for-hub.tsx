@@ -131,15 +131,14 @@ export async function renderForHub(rawLocale: string, pageNumber: number) {
             ? forHubSolutionGroups(locale, { team: t("ForHub.byTeam"), workflow: t("ForHub.byWorkflow") })
             : []
         }
-        hero={{
-          ...page.data.hero,
-          title:
-            pageNumber > 1
-              ? `${page.data.hero.title} - ${t("Common.pageNumber", { page: pageNumber })}`
-              : page.data.hero.title,
-        }}
+        hero={page.data.hero}
         items={items}
         resultsTitle={paginated.page === 1 ? t("ForHub.allGuides") : undefined}
+        shortTitle={
+          pageNumber > 1
+            ? t("Common.pageTitle", { page: pageNumber, title: t("StructuredData.breadcrumb.industries") })
+            : undefined
+        }
       />
 
       <HubPagination

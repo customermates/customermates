@@ -490,7 +490,7 @@ const en = {
     nextSteps: "Next steps",
     closed: "Won and lost",
     accounts: "Accounts",
-    contacts: "All contacts",
+    contacts: "Who's who",
     dueSoon: "Tasks due soon",
     products: "Price list",
     siteVisits: "Site visits",
@@ -893,7 +893,7 @@ const en = {
       "Jenna compares a competitor's quote with ours in it and drafts the reply, which then goes through the Inbox like any other draft.",
     codex: "Marcus runs scripts through it, for example cleaning the trade show visitor list before it is imported.",
     followUp:
-      'The routine "Every morning, draft follow-ups for opportunities due today" runs on weekday mornings at 8. It finds open opportunities whose next step date is today or earlier, reads the linked conversation and saves one short follow-up draft per opportunity. The drafts wait in the Inbox: Max or the account owner reads them, changes them and sends them. The routine never sends anything and never changes the stage, the value or a date.',
+      'The automation "Every morning, draft follow-ups for opportunities due today" runs on weekday mornings at 8. It finds open opportunities whose next step date is today or earlier, reads the linked conversation and saves one short follow-up draft per opportunity. The drafts wait in the Inbox: Max or the account owner reads them, changes them and sends them. The automation never sends anything and never changes the stage, the value or a date.',
   } satisfies AgentsPageText,
   mateChatLog: {
     title: "Log the Northgate call and update the opportunity",
@@ -1225,7 +1225,7 @@ const de: Strings = {
     nextSteps: "Nächste Schritte",
     closed: "Gewonnen und verloren",
     accounts: "Firmenkunden",
-    contacts: "Alle Kontakte",
+    contacts: "Wer ist wer",
     dueSoon: "Bald fällige Aufgaben",
     products: "Preisliste",
     siteVisits: "Termine vor Ort",
@@ -1630,7 +1630,7 @@ const de: Strings = {
     codex:
       "Jonas lässt damit Skripte laufen, zum Beispiel um die Besucherliste von der Messe vor dem Import zu bereinigen.",
     followUp:
-      "Die Routine „Jeden Morgen Nachfass-Entwürfe für fällige Verkaufschancen“ läuft werktags um 8 Uhr. Sie sucht offene Verkaufschancen, deren Datum nächster Schritt heute oder früher liegt, liest die verknüpfte Unterhaltung und speichert pro Verkaufschance einen kurzen Nachfass-Entwurf. Die Entwürfe warten im Posteingang: Max oder die betreuende Person liest sie, ändert sie und sendet sie ab. Die Routine sendet nie etwas und ändert weder Phase, Wert noch Termine.",
+      "Die Automatisierung „Jeden Morgen Nachfass-Entwürfe für fällige Verkaufschancen“ läuft werktags um 8 Uhr. Sie sucht offene Verkaufschancen, deren Datum nächster Schritt heute oder früher liegt, liest die verknüpfte Unterhaltung und speichert pro Verkaufschance einen kurzen Nachfass-Entwurf. Die Entwürfe warten im Posteingang: Max oder die betreuende Person liest sie, ändert sie und sendet sie ab. Die Automatisierung sendet nie etwas und ändert weder Phase, Wert noch Termine.",
   },
   mateChatLog: {
     title: "Anruf bei Nordtor erfassen und Verkaufschance aktualisieren",

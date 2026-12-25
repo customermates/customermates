@@ -342,7 +342,7 @@ export const nl: Strings = {
     nextSteps: "Volgende stappen",
     closed: "Gewonnen en verloren",
     accounts: "Bedrijven",
-    contacts: "Alle contactpersonen",
+    contacts: "Wie is wie",
     dueSoon: "Binnenkort vervallende taken",
     products: "Prijslijst",
     siteVisits: "Locatiebezoeken",
@@ -746,7 +746,7 @@ export const nl: Strings = {
     codex:
       "Joost laat er scripts mee draaien, bijvoorbeeld om de bezoekerslijst van de beurs op te schonen voordat die wordt geïmporteerd.",
     followUp:
-      "De routine “Dagelijkse opvolgconcepten voor verkoopkansen van vandaag” draait op werkdagen om 8 uur. Ze zoekt open verkoopkansen waarvan de datum van de volgende stap vandaag of eerder is, leest het gekoppelde gesprek en slaat per verkoopkans één kort opvolgconcept op. De concepten wachten in de Inbox: Max of de eigenaar van de verkoopkans leest ze, past ze aan en verstuurt ze. De routine verstuurt nooit iets en wijzigt nooit de fase, de waarde of een datum.",
+      "De automatisering “Dagelijkse opvolgconcepten voor verkoopkansen van vandaag” draait op werkdagen om 8 uur. Ze zoekt open verkoopkansen waarvan de datum van de volgende stap vandaag of eerder is, leest het gekoppelde gesprek en slaat per verkoopkans één kort opvolgconcept op. De concepten wachten in de Inbox: Max of de eigenaar van de verkoopkans leest ze, past ze aan en verstuurt ze. De automatisering verstuurt nooit iets en wijzigt nooit de fase, de waarde of een datum.",
   },
   mateChatLog: {
     title: "Gesprek met Noordpoort vastleggen en de verkoopkans bijwerken",

@@ -148,7 +148,7 @@ const HostUserIdsSchema = z
   .array(z.uuid())
   .max(BOOKING_HOST_LIMIT - 1)
   .describe(
-    "Further members who host a roundRobin page besides its owner. Each needs a connected calendar that can be written; meetings go to their first such calendar. Only an administrator may name other members.",
+    "Further members who host a roundRobin page besides its owner. Each needs a connected calendar that can be written; meetings go to their first such calendar. Only an admin may name other members.",
   );
 
 export const BookingHostSchema = z.object({
@@ -233,7 +233,7 @@ export const WorkspaceBookingLinkListSchema = z.object({
   hostCandidates: z
     .array(z.object({ userId: z.uuid(), name: z.string() }))
     .describe(
-      "The other members who can host a roundRobin page: each has a connected calendar. Empty unless the caller is an administrator.",
+      "The other members who can host a roundRobin page: each has a connected calendar. Empty unless the caller is an admin.",
     ),
   busyTimeIncomplete: z
     .boolean()
@@ -243,7 +243,7 @@ export const WorkspaceBookingLinkListSchema = z.object({
   calendarChoices: z
     .array(BookingConflictCalendarSchema.omit({ checked: true }))
     .describe(
-      "The synced calendars of the caller and, for an administrator, of the host candidates, which a page can check for conflicts.",
+      "The synced calendars of the caller and, for an admin, of the host candidates, which a page can check for conflicts.",
     ),
 });
 export type WorkspaceBookingLinkList = z.infer<typeof WorkspaceBookingLinkListSchema>;

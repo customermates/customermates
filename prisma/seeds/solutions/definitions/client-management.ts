@@ -484,7 +484,7 @@ const en = {
     upcomingReviews: "Upcoming reviews",
     noRecentContact: "No recent contact",
     pipeline: "Opportunities by stage",
-    allContacts: "All contacts",
+    allContacts: "Who's who",
     dueSoon: "Due soon",
     reviewCalendar: "Review calendar",
   },
@@ -762,7 +762,7 @@ const en = {
     codex:
       "It cleans up exports and imports by script, for example merging duplicate contacts such as Tom Okafor, and writes a note about what it changed.",
     followUp:
-      'Every weekday at 8 am the routine "Every morning, draft follow-ups for opportunities due today" looks at the opportunities whose next step date is today or earlier and saves one short follow-up draft per opportunity in the Inbox. Max reads each draft, edits it and sends it himself. The routine never sends a message and never deletes anything.',
+      'Every weekday at 8 am the automation "Every morning, draft follow-ups for opportunities due today" looks at the opportunities whose next step date is today or earlier and saves one short follow-up draft per opportunity in the Inbox. Max reads each draft, edits it and sends it himself. The automation never sends a message and never deletes anything.',
   } satisfies AgentsPageText,
   notes: {
     halversonRenewal:
@@ -1169,7 +1169,7 @@ const de: Strings = {
     upcomingReviews: "Anstehende Prüfungen",
     noRecentContact: "Lange kein Kontakt",
     pipeline: "Verkaufschancen nach Phase",
-    allContacts: "Alle Kontakte",
+    allContacts: "Wer ist wer",
     dueSoon: "Bald fällig",
     reviewCalendar: "Prüfkalender",
   },
@@ -1448,7 +1448,7 @@ const de: Strings = {
     codex:
       "Es bereinigt Exporte und Importe per Skript, zum Beispiel doppelte Kontakte wie Thomas Ostermann, und schreibt eine Notiz dazu, was geändert wurde.",
     followUp:
-      "Jeden Werktag um 8 Uhr schaut die Routine „Jeden Morgen Nachfass-Entwürfe für fällige Verkaufschancen“ auf die Verkaufschancen, deren Datum des nächsten Schritts heute oder früher ist, und speichert pro Verkaufschance einen kurzen Nachfass-Entwurf im Posteingang. Max liest jeden Entwurf, überarbeitet ihn und schickt ihn selbst ab. Die Routine sendet nie eine Nachricht und löscht nichts.",
+      "Jeden Werktag um 8 Uhr schaut die Automatisierung „Jeden Morgen Nachfass-Entwürfe für fällige Verkaufschancen“ auf die Verkaufschancen, deren Datum des nächsten Schritts heute oder früher ist, und speichert pro Verkaufschance einen kurzen Nachfass-Entwurf im Posteingang. Max liest jeden Entwurf, überarbeitet ihn und schickt ihn selbst ab. Die Automatisierung sendet nie eine Nachricht und löscht nichts.",
   } satisfies AgentsPageText,
   notes: {
     halversonRenewal:

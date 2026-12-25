@@ -289,7 +289,7 @@ export const es: Strings = {
     pipeline: "Pipeline",
     nextSteps: "Próximos pasos",
     customers: "Clientes",
-    allContacts: "Todos los contactos",
+    allContacts: "Quién es quién",
     dueSoon: "Vencen pronto",
     priceList: "Lista de precios",
     siteVisits: "Visitas a clientes",
@@ -407,7 +407,7 @@ export const es: Strings = {
       whenToUse:
         "Cuando es viernes por la tarde y hay que echar un último vistazo a las oportunidades y tareas de la semana.",
       markdown: [
-        "Quince minutos el viernes mantienen el pipeline honesto. La rutina del cierre de semana redacta las notas; esta página dice qué comprueba una persona antes de cerrar la semana.",
+        "Quince minutos el viernes mantienen el pipeline honesto. La automatización del cierre de semana redacta las notas; esta página dice qué comprueba una persona antes de cerrar la semana.",
         "",
         "## Pasos",
         "1. Abre el pipeline y lee el cierre de semana de Mate en las notas de las oportunidades. Corrige lo que esté mal.",
@@ -463,7 +463,7 @@ export const es: Strings = {
         "## Reglas de trabajo",
         "- Toda oportunidad abierta tiene un próximo paso con su fecha.",
         "- Los precios salen de la lista de Servicios. Consulta con Max antes de ofrecer un descuento; las reglas están en la página Lista de precios y descuentos.",
-        "- Cinco rutinas ayudan a Mate a preparar el día: un resumen matinal del pipeline, una revisión de oportunidades estancadas, borradores de respuesta para los correos nuevos, borradores de seguimiento para las oportunidades que vencen hoy y un cierre de semana el viernes en las notas de las oportunidades. Preparan borradores, tareas y notas y nunca envían nada.",
+        "- Cinco automatizaciones ayudan a Mate a preparar el día: un resumen matinal del pipeline, una revisión de oportunidades estancadas, borradores de respuesta para los correos nuevos, borradores de seguimiento para las oportunidades que vencen hoy y un cierre de semana el viernes en las notas de las oportunidades. Preparan borradores, tareas y notas y nunca envían nada.",
         "- La contabilidad, las reservas y los pedidos de hardware se quedan en sus propias herramientas.",
       ],
     },
@@ -807,7 +807,7 @@ export const es: Strings = {
     willowSetup:
       "Opciones redactadas por ChatGPT a partir del mensaje de Marina:\nOpción A: configuración de la red más dos jornadas en las instalaciones (4.700 €), tienda y oficina de una vez antes de la apertura.\nOpción B: configuración de la red más una jornada en las instalaciones (3.950 €), el portátil de la oficina va después de la apertura.\nLos datáfonos los facilita su proveedor de pagos; nosotros solo los conectamos.\nAmbas opciones necesitan las llaves de la tienda a finales de marzo.",
     james:
-      "Fusionado por Codex (ejecución de un script sobre la exportación CSV de la antigua libreta de direcciones):\nEl contacto duplicado Jaime Ferrer (duplicado) se movió a la papelera.\nEl correo y el número de móvil eran idénticos, así que no se sobrescribió nada.\nLas oportunidades y las conversaciones siguen vinculadas a este registro.",
+      "Socio del despacho, firma la propuesta de red.\nQuiere un segundo punto de acceso para la sala de reuniones: la señal allí era débil durante la visita.\nLa instalación lleva un día, mejor un viernes para no interrumpir la actividad del despacho. Gloria coordina la fecha.\nFusionado por Codex: el contacto duplicado tenía el mismo correo y número de móvil.",
     invoiceQuestion:
       "Creada por Claude a partir del correo de Daniel sobre la última factura:\nNo sabe a qué corresponde la jornada en las instalaciones del día 3.\nBloqueada hasta que Laura confirme en la herramienta de facturación para qué fue esa jornada.\nHay un borrador de respuesta esperando en la Bandeja de entrada.",
   },
@@ -822,7 +822,7 @@ export const es: Strings = {
     codex:
       "Ejecuta scripts sobre exportaciones de nuestros sistemas antiguos, por ejemplo para fusionar contactos duplicados, y anota en las notas lo que cambió.",
     followUp:
-      "La rutina «Borradores diarios para oportunidades que vencen hoy» se ejecuta de lunes a viernes a las 8:00 y pertenece a Max. Para cada oportunidad abierta cuya fecha del próximo paso es hoy o anterior, guarda un borrador de respuesta al último correo del cliente o, cuando la conversación transcurre por WhatsApp, Instagram o Telegram, una tarea de seguimiento. Los borradores esperan en la Bandeja de entrada hasta que una persona los lee; la rutina nunca envía nada.",
+      "La automatización «Borradores diarios para oportunidades que vencen hoy» se ejecuta de lunes a viernes a las 8:00 y pertenece a Max. Para cada oportunidad abierta cuya fecha del próximo paso es hoy o anterior, guarda un borrador de respuesta al último correo del cliente o, cuando la conversación transcurre por WhatsApp, Instagram o Telegram, una tarea de seguimiento. Los borradores esperan en la Bandeja de entrada hasta que una persona los lee; la automatización nunca envía nada.",
   },
   mateChatWalkthrough: {
     title: "Visita al Hotel Mirador Sierra",

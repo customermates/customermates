@@ -133,7 +133,7 @@ test("keeps separate widget sets per dashboard view and targets a view through t
     .click();
   const confirm = page.getByRole("alertdialog");
   await expect(confirm).toContainText(
-    'Delete "Site Berlin"? Its 2 widgets move to Trash with it:',
+    "Delete “Site Berlin”? Its 2 widgets move to Trash with it:",
   );
   await expect
     .poll(async () =>
@@ -235,7 +235,7 @@ test("names the widgets of a view that is not shown and renames it from its chip
     .click();
   const confirm = page.getByRole("alertdialog");
   await expect(confirm).toContainText(
-    'Delete "Site Hamburg"? Its widget moves to Trash with it:',
+    "Delete “Site Hamburg”? Its widget moves to Trash with it:",
   );
   await expect(
     confirm.locator("[data-delete-confirmation-details] li"),

@@ -5,9 +5,9 @@ description: "Le impostazioni personali di Customermates: nome, lingua, formati,
 
 ## Che cosa appartiene a me e non allo spazio di lavoro? [#what-lives-on-the-profile-screen]
 
-La parte Account delle Impostazioni contiene quattro pagine: [Profilo e preferenze](app:settings/profile) (nome, avatar, lingua, formati, tema, e-mail di notifica), [Spazi di lavoro](app:settings/workspaces) (gli spazi di lavoro a cui si appartiene), [Canali e calendari](app:settings/channels) (gli account che alimentano la [Posta in arrivo](/docs/app-inbox)) e [Chiavi API e connettori](app:settings/api-keys) (chiavi per client MCP e REST). Si fa clic sull’avatar in basso nella barra laterale e si sceglie **Profilo e preferenze**, oppure si sceglie **Impostazioni** nel menu dello spazio di lavoro (il nome dello spazio di lavoro in alto nella barra laterale) o si preme G poi S; ciascuno apre Profilo e preferenze, e la navigazione delle impostazioni elenca le altre pagine. **Indietro** in alto in quella navigazione riporta dove si era. Le modifiche qui riguardano solo te, tranne un canale condiviso con lo spazio di lavoro. Il profilo è lo stesso in ogni spazio di lavoro a cui si appartiene, mentre canali e chiavi API appartengono allo spazio di lavoro in cui sono stati collegati o creati; vedere [Spazi di lavoro](/docs/app-workspaces#what-is-the-same-in-every-workspace).
+La parte Account delle Impostazioni contiene tre pagine: [Profilo e preferenze](app:settings/profile) (nome, avatar, lingua, formati, tema, e-mail di notifica), [Spazi di lavoro](app:settings/workspaces) (gli spazi di lavoro a cui si appartiene) e [Connessioni](app:settings/channels) (gli account che alimentano la [Posta in arrivo](/docs/app-inbox), le proprie app di IA e le [chiavi API](app:settings/api-keys) per i client MCP e REST). Si fa clic sull’avatar in basso nella barra laterale e si sceglie **Profilo e preferenze**, oppure si sceglie **Impostazioni** nel menu dello spazio di lavoro (il nome dello spazio di lavoro in alto nella barra laterale) o si preme G poi S; ciascuno apre Profilo e preferenze, e la navigazione delle impostazioni elenca le altre pagine. **Indietro** in alto in quella navigazione riporta dove si era. Le modifiche qui riguardano solo te, tranne un canale condiviso con lo spazio di lavoro. Il profilo è lo stesso in ogni spazio di lavoro a cui si appartiene, mentre canali e chiavi API appartengono allo spazio di lavoro in cui sono stati collegati o creati; vedere [Spazi di lavoro](/docs/app-workspaces#what-is-the-same-in-every-workspace).
 
-Ogni membro vede Profilo e preferenze. Canali e calendari richiede **Accesso in lettura** **Tutti** sulla riga **Messaggi della posta in arrivo** del ruolo ed esiste solo su Customermates Cloud. Chiavi API e connettori richiede **Accesso in lettura** **Tutti** su **API e webhook**. Un nuovo ruolo personalizzato parte con **Nessuno** su entrambe le righe; i ruoli si modificano in [Ruoli](app:settings/roles), vedere [Guida all’app, Azienda](/docs/app-company).
+Ogni membro vede Profilo e preferenze. Nella pagina Connessioni, **Posta in arrivo e calendario** richiede **Accesso in lettura** **Tutti** sulla riga **Messaggi della posta in arrivo** del ruolo ed esiste solo su Customermates Cloud. **App di IA** e **Chiavi API** richiedono **Accesso in lettura** **Tutti** su **API e webhook**. Un nuovo ruolo personalizzato parte con **Nessuno** su entrambe le righe; i ruoli si modificano in [Ruoli](app:settings/roles), vedere [Guida all’app, Azienda](/docs/app-company).
 
 ## Profilo e preferenze [#settings-tab]
 
@@ -19,11 +19,11 @@ Si modifica un campo qualsiasi in [Profilo e preferenze](app:settings/profile) e
 |---|---|
 | **Nome**, **Cognome** | Obbligatori, fino a 255 caratteri; il proprio nome in ogni spazio di lavoro a cui si appartiene |
 | **URL dell'avatar** | Link facoltativo a un’immagine pubblica (nessun caricamento; viene aggiunto `https://`); se vuoto si vedono le iniziali |
-| [Lingua dell'interfaccia](app:settings/profile?focus=display-language) | **Inglese**, **Tedesco**, **Francese**, **Italiano**, **Spagnolo**, **Portoghese**, **Polacco**, **Olandese** o **Sistema** (lingua del browser, altrimenti inglese). L’interfaccia e Mate la usano, e la usano anche le e-mail di notifica (inglese con **Sistema**). Salvando si ricarica l’app |
+| [Lingua dell'interfaccia](app:settings/profile?focus=display-language) | **English**, **Deutsch**, **Français**, **Italiano**, **Español**, **Português**, **Polski**, **Nederlands** o **Sistema** (lingua del browser, altrimenti inglese). L’interfaccia e Mate la usano, e la usano anche le e-mail di notifica (inglese con **Sistema**). Salvando si ricarica l’app |
 | [Formato regionale](app:settings/profile?focus=formatting-locale) | Le stesse scelte; come vengono scritti numeri, date e importi, indipendentemente dalla lingua dell’interfaccia. **Sistema** segue la lingua dell’interfaccia |
 | [Tema](app:settings/profile?focus=theme) | **Sistema**, **Scuro** o **Chiaro** |
 
-**Tema** e **Lingua** si possono cambiare anche nel menu personale. L’intestazione sopra il modulo mostra l’e-mail, lo stato di verifica, lo stato di membro e il ruolo; qui sono di sola lettura. Ruolo e stato, e anche nome e avatar, possono essere impostati anche da un membro con **Modifica** su **Utenti e ruoli** in [Membri](app:settings/members); una simile modifica vale solo in quello spazio di lavoro.
+**Tema** e **Lingua** si possono cambiare anche nel menu personale. L’intestazione sopra il modulo mostra l’e-mail e indica se è confermata, oltre allo stato di membro e al ruolo; qui sono di sola lettura. Ruolo e stato, e anche nome e avatar, possono essere impostati anche da un membro con **Modifica** su **Membri e ruoli** in [Membri](app:settings/members); una simile modifica vale solo in quello spazio di lavoro.
 
 ### Come disattivo le scorciatoie a tasto singolo? [#keyboard-shortcut-preferences]
 
@@ -31,7 +31,7 @@ Si disattiva **Scorciatoie a tasto singolo** nella finestra **Scorciatoie da tas
 
 ### Come verifico l’indirizzo e-mail o invio di nuovo l’e-mail di verifica? [#how-do-i-verify-my-email-address]
 
-Finché l’indirizzo non è verificato, l’avatar nella barra laterale e la voce **Profilo e preferenze** nel menu personale mostrano **E-mail non verificata**; Profilo e preferenze offre allora [Verifica indirizzo e-mail](app:settings/profile?focus=verify-email), che ti invia per e-mail un codice a 6 cifre e apre un campo in cui inserirlo. Il codice è valido per 15 minuti e **Invia un nuovo codice** ne invia un altro. Un nuovo account funziona per 24 ore senza verifica; dopo, ogni pagina porta alla schermata di verifica finché non vi si inserisce un codice.
+Finché l’indirizzo non è confermato, l’avatar nella barra laterale e la voce **Profilo e preferenze** nel menu personale mostrano **E-mail non confermata**; Profilo e preferenze offre allora [Conferma indirizzo e-mail](app:settings/profile?focus=verify-email), che ti invia per e-mail un codice a 6 cifre e apre un campo in cui inserirlo. Il codice è valido per 15 minuti e **Invia un nuovo codice** ne invia un altro. Un nuovo account funziona per 24 ore senza verifica; dopo, ogni pagina porta alla schermata di verifica finché non vi si inserisce un codice.
 
 ### Che cosa non posso cambiare qui, per esempio la password? [#what-can-i-not-change-here]
 
@@ -39,54 +39,54 @@ Non esiste un’impostazione per password, indirizzo e-mail, fuso orario o elimi
 
 ## E-mail di notifica [#notification-emails]
 
-La scheda **E-mail di notifica** di [Profilo e preferenze](app:settings/profile) è una tabella con una riga per tipo di notifica: **In scadenza oggi**, **Risposte ricevute** e **Avvisi di automazione**. Ogni riga offre tre scelte, **E-mail immediata**, **Riepilogo giornaliero** e **Nessuna e-mail**, e una modifica si salva subito. **Sospendi le e-mail di questo spazio di lavoro fino al** trattiene tutte le e-mail di notifica di questo spazio di lavoro fino al giorno scelto. La sospensione vale su ogni dispositivo, le scelte qui sopra restano come sono e le e-mail ripartono quando quel giorno inizia nel tuo fuso orario. Le scelte e la sospensione valgono per questo spazio di lavoro; gli altri spazi di lavoro di cui fai parte mantengono le proprie. Ogni e-mail di notifica termina con il motivo per cui la si riceve e due link, **Disattiva questo tipo** e **Gestisci le notifiche**; vedere [Come funzionano le notifiche e le preferenze e-mail?](/docs/app-automations#how-do-notifications-work).
+La scheda **E-mail di notifica** di [Profilo e preferenze](app:settings/profile) è una tabella con una riga per tipo di notifica: **In scadenza oggi**, **Risposte ricevute** e **Avvisi di automazione**. Ogni riga offre tre scelte, **E-mail immediata**, **Riepilogo giornaliero** e **Nessuna e-mail**, e una modifica si salva subito. **Metti in pausa le e-mail di questo spazio di lavoro fino al** trattiene tutte le e-mail di notifica di questo spazio di lavoro fino al giorno scelto. La pausa vale su ogni dispositivo, le scelte qui sopra restano come sono e le e-mail ripartono quando quel giorno inizia nel tuo fuso orario. Le scelte e la pausa valgono per questo spazio di lavoro; gli altri spazi di lavoro di cui fai parte mantengono le proprie. Ogni e-mail di notifica termina con il motivo per cui la si riceve e due link, **Disattiva questo tipo** e **Gestisci le notifiche**; vedere [Come funzionano le notifiche e le preferenze e-mail?](/docs/app-automations#how-do-notifications-work).
 
-## Chiavi API e connettori [#api--connectors-tab]
+## Chiavi API [#api--connectors-tab]
 
-[Chiavi API e connettori](app:settings/api-keys) elenca solo le proprie chiavi dello spazio di lavoro corrente, e ogni chiave agisce solo nello spazio di lavoro in cui è stata creata. Si fa clic su [Nuova chiave API](app:settings/api-keys?focus=generate) (serve **Crea** su **API e webhook**) e si sceglie una delle due strade:
+[Chiavi API](app:settings/api-keys), nella pagina Connessioni, elenca solo le proprie chiavi dello spazio di lavoro corrente, e ogni chiave agisce solo nello spazio di lavoro in cui è stata creata. Si fa clic su [Nuova chiave API](app:settings/api-keys?focus=generate) (serve **Crea** su **API e webhook**) e si sceglie una delle due strade:
 
 - **Chiave API standard**: un **Nome** e una data facoltativa **Scade tra** da 1 a 365 giorni (predefinito **Non scade mai**). La chiave viene mostrata una sola volta, quindi va copiata subito.
 - **Connessioni rapide**: riquadri per **Claude**, **ChatGPT & Codex**, **Cursor** e **Gemini**. Le configurazioni locali (Claude Code o Desktop, Codex, Cursor, Gemini) creano una chiave con il nome del client che scade dopo 365 giorni e mostrano lo snippet di configurazione con la chiave già inserita. I metodi Account Claude e App ChatGPT usano il connettore ospitato e non creano alcuna chiave.
 
 La scheda di una chiave mostra **Creato il**, **Scade il** e **Ultimo utilizzo**; la si apre e si sceglie **Elimina** per cancellare la chiave (serve **Elimina**), il che la blocca subito. Per ruotare una chiave, se ne crea una nuova, si aggiorna il client, poi si elimina la vecchia. Togliere **Accesso in lettura** **Tutti** su **API e webhook** da un ruolo blocca le chiavi dei suoi membri sia per MCP sia per REST; impostare un membro su **Inattivo** in [Membri](app:settings/members) blocca anch’esso ogni chiave. Regole complete: [Chiavi API](/docs/api-keys).
 
-## Canali e calendari [#channels-tab]
+## Posta in arrivo e calendario [#channels-tab]
 
 Collegare un canale qui, per esempio WhatsApp, porta le sue conversazioni nella [Posta in arrivo](app:inbox).
 
-[Canali e calendari](app:settings/channels) elenca prima i propri account e-mail, LinkedIn, WhatsApp, Instagram, Telegram e Messenger, poi ogni canale condiviso da un collega. Quando dei canali mostrano **Ricollegamento necessario**, **Problema di autorizzazioni** o **Errore**, la voce Canali e calendari ne mostra il numero. Un clic su una scheda apre la finestra del canale con le schede **Dettagli** (provider, stato, **Visibilità**, proprietario, cartelle, collegamento e ultima sincronizzazione), **E-mail** e **Cartelle**. Qualunque sia il ruolo, si possono modificare solo i canali di cui si è proprietari. Ogni canale appartiene allo spazio di lavoro in cui è stato collegato.
+[Posta in arrivo e calendario](app:settings/channels), nella pagina Connessioni, elenca prima i propri account e-mail, LinkedIn, WhatsApp, Instagram, Telegram e Messenger, poi ogni canale condiviso da un collega. Quando dei canali mostrano **Ricollegamento necessario**, **Problema di permessi** o **Errore**, la voce Connessioni ne mostra il numero. Un clic su una scheda apre la finestra del canale con le schede **Dettagli** (fornitore, stato, **Visibilità**, proprietario, cartelle, collegamento e ultima sincronizzazione), **E-mail** e **Cartelle**. Qualunque sia il ruolo, si possono modificare solo i canali di cui si è proprietari. Ogni canale appartiene allo spazio di lavoro in cui è stato collegato.
 
-### Chi può usare Canali e calendari? [#who-can-use-channels]
+### Chi può collegare account? [#who-can-use-channels]
 
-Per vedere la pagina serve **Accesso in lettura** **Tutti** su **Messaggi della posta in arrivo**; per collegare serve **Crea**, per modificare, riattivare o risincronizzare **Modifica**, per scollegare **Elimina**. Il piano deve includere la messaggistica (Pro, Business, Max, Enterprise o una prova); su Starter la pagina mostra **Passa a un piano superiore**, che apre [Fatturazione](app:settings/billing). Ogni azione tranne lo scollegamento richiede inoltre un abbonamento attivo o una prova in corso. Le installazioni self-hosted non hanno la pagina Canali e calendari.
+Per vedere **Posta in arrivo e calendario** serve **Accesso in lettura** **Tutti** su **Messaggi della posta in arrivo**; per collegare serve **Crea**, per modificare, riattivare o risincronizzare **Modifica**, per scollegare **Elimina**. Il piano deve includere la messaggistica (Pro, Business, Max, Enterprise o una prova); su Starter la pagina mostra **Passa a un piano superiore**, che apre [Fatturazione](app:settings/billing). Ogni azione tranne lo scollegamento richiede inoltre un abbonamento attivo o una prova in corso. Le installazioni self-hosted non hanno **Posta in arrivo e calendario**.
 
 ### Come collego un canale? [#how-do-i-connect-a-channel]
 
-Si fa clic su [Collega un canale](app:settings/channels?focus=connect) e si sceglie una voce:
+Si fa clic su [Collega un account](app:settings/channels?focus=connect) e si sceglie una voce:
 
 | Voce | Collega |
 |---|---|
-| **Gmail**, **Outlook** | E-mail, calendario o entrambi; il **Provider** della scheda indica quale |
+| **Gmail**, **Outlook** | E-mail, calendario o entrambi; il **Fornitore** della scheda indica quale |
 | **IMAP** | Qualsiasi altro account e-mail tramite IMAP e SMTP |
 | **WhatsApp** | L’account WhatsApp, con un codice QR |
 | **LinkedIn (Classic)**, **LinkedIn (Classic e Sales Navigator)**, **LinkedIn (Classic e Recruiter)** | L’account LinkedIn, facoltativamente con Sales Navigator o Recruiter |
 | **Instagram**, **Telegram** | L’account Instagram o Telegram |
 | **Messenger** | L’account Facebook Messenger, con le caselle di posta delle pagine Facebook che si amministrano |
 
-La scheda corrente passa a una pagina di connessione sicura (30 minuti per completare) e poi torna a Canali e calendari con il risultato. **Canale collegato** avvia in background l’importazione della cronologia (**Sincronizzazione in background**, di solito qualche minuto, fino a un’ora per account grandi). **Account già collegato** significa che un membro dello spazio di lavoro lo ha già collegato; gli si chiede di condividerlo. Per qualsiasi altro errore, si ricomincia da **Collega un canale**.
+La scheda corrente passa a una pagina di connessione sicura (30 minuti per completare) e poi torna a Connessioni con il risultato. **Account collegato** avvia in background l’importazione della cronologia (**Sincronizzazione in background**, di solito qualche minuto, fino a un’ora per account grandi). **Account già collegato** significa che un membro dello spazio di lavoro lo ha già collegato; gli si chiede di condividerlo. Per qualsiasi altro errore, si ricomincia da **Collega un account**.
 
 ### Quanti canali posso collegare? [#how-many-channels-can-i-connect]
 
-Per membro: Starter [[commercial.entitlement.starter.includedAccountsPerUser]], Pro [[commercial.entitlement.pro.includedAccountsPerUser]], Business [[commercial.entitlement.business.includedAccountsPerUser]], Max [[commercial.entitlement.max.includedAccountsPerUser]], Enterprise [[commercial.entitlement.enterprise.includedAccountsPerUser]]; una prova conta come Pro. Ogni canale proprio conta finché non lo si scollega, tranne quelli **Eliminato**; i canali condivisi dei colleghi non contano mai. Al limite su Pro, **Collega un canale** offre **Vedi i piani**, che apre [Fatturazione](app:settings/billing). Dopo un downgrade, i canali più recenti di ogni membro oltre la quota diventano **Eliminato** e i membri con il ruolo **Amministratore** ricevono un’e-mail.
+Per membro: Starter [[commercial.entitlement.starter.includedAccountsPerUser]], Pro [[commercial.entitlement.pro.includedAccountsPerUser]], Business [[commercial.entitlement.business.includedAccountsPerUser]], Max [[commercial.entitlement.max.includedAccountsPerUser]], Enterprise [[commercial.entitlement.enterprise.includedAccountsPerUser]]; una prova conta come Pro. Ogni canale proprio conta finché non lo si scollega, tranne quelli **Eliminato**; i canali condivisi dei colleghi non contano mai. Al limite su Pro, **Collega un account** offre **Vedi i piani**, che apre [Fatturazione](app:settings/billing). Dopo un downgrade, i canali più recenti di ogni membro oltre la quota diventano **Eliminato** e i membri con il ruolo **Amministratore** ricevono un’e-mail.
 
 ### Che cosa significa ogni stato di un canale? [#what-does-each-status-mean]
 
 | Stato | Significato e azione |
 |---|---|
 | **Collegato** | Funziona; **Risincronizza** importa di nuovo la cronologia |
-| **Collegamento in corso** | Ancora in configurazione; **Risincronizza** è disponibile |
-| **Ricollegamento necessario**, **Problema di autorizzazioni**, **Errore**, **Interrotto** | Il provider segnala un problema di accesso, di autorizzazioni o di altro tipo, oppure ha messo in pausa l’account; il proprietario fa clic su **Riattiva** |
-| **Eliminato** | Rimosso presso il provider o automaticamente (dopo un downgrade, un giorno dopo la fine di una prova, tre giorni dopo che un abbonamento a pagamento è diventato **Non pagato** o **Scaduto**, oppure quando il proprietario è stato impostato su **Inattivo**); resta solo **Scollega** |
+| **Connessione in corso** | Ancora in configurazione; **Risincronizza** è disponibile |
+| **Ricollegamento necessario**, **Problema di permessi**, **Errore**, **Interrotto** | Il fornitore segnala un problema di accesso, di autorizzazioni o di altro tipo, oppure ha messo in pausa l’account; il proprietario fa clic su **Riattiva** |
+| **Eliminato** | Rimosso presso il fornitore o automaticamente (dopo un downgrade, un giorno dopo la fine di una prova, tre giorni dopo che un abbonamento a pagamento è diventato **Non pagato** o **Scaduto**, oppure quando il proprietario è stato impostato su **Inattivo**); resta solo **Scollega** |
 
 ### Come condivido un canale con i colleghi o lo tengo privato? [#private-or-shared]
 
@@ -113,8 +113,8 @@ L’aspetto si applica alle e-mail in testo semplice e Markdown, il che comprend
 
 Si apre un canale di cui si è proprietari:
 
-- **Riattiva** (per **Ricollegamento necessario**, **Problema di autorizzazioni**, **Errore**, **Interrotto**): porta alla pagina di connessione dello stesso account e torna indietro.
-- **Risincronizza** (per **Collegato**, **Collegamento in corso**): importa di nuovo la cronologia, di solito da 1 a 3 minuti.
+- **Riattiva** (per **Ricollegamento necessario**, **Problema di permessi**, **Errore**, **Interrotto**): porta alla pagina di connessione dello stesso account e torna indietro.
+- **Risincronizza** (per **Collegato**, **Connessione in corso**): importa di nuovo la cronologia, di solito da 1 a 3 minuti.
 - **Scollega**: dopo conferma, rimuove l’account ed elimina definitivamente le conversazioni, i messaggi, i calendari e gli eventi importati da esso, anche per i colleghi se era condiviso.
 
 **Riattiva** e **Risincronizza** richiedono **Modifica** su **Messaggi della posta in arrivo**, **Scollega** richiede **Elimina**.

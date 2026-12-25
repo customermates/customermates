@@ -14,7 +14,6 @@ hero:
 
 blogPost:
   author: Benjamin Wagner
-  backToBlog: Back to Blog
   by: by Benjamin Wagner
   date: 2026-11-13
   updated: 2026-12-24
@@ -182,13 +181,13 @@ The steps follow the [connector guide](/docs/connect-custom-connector), the [rol
     Note what Claude should do, for example match call notes to the right contact, and which lists and fields it needs for that. This is the purpose from step 1 of the checklist.
   </Step>
   <Step title="Create a role with narrow access">
-    Open **Settings › Roles** and click **New role**. On the **Record types** tab, grant only the lists the task needs, with **Read access** **All** (or **Assigned**, which limits it to records assigned to the user) and without **Create**, **Edit** and **Delete**. New roles start without record access. On the **Workspace** tab the role needs **Read access** **All** on the **API & Webhooks** row, otherwise the MCP server refuses the connection; set **Inbox messages** and **Users & Roles** to **None**. There are no field-level permissions: a role applies to every field of a list. Put sensitive data in a separate list the role may not read.
+    Open **Settings › Roles** and click **New role**. On the **Lists** tab, grant only the lists the task needs, with **Read access** **All** (or **Assigned**, which limits it to records assigned to the user) and without **Create**, **Edit** and **Delete**. New roles start without record access. On the **Workspace** tab the role needs **Read access** **All** on the **API & Webhooks** row, otherwise the MCP server refuses the connection; set **Inbox messages** and **Members & Roles** to **None**. There are no field-level permissions: a role applies to every field of a list. Put sensitive data in a separate list the role may not read.
   </Step>
   <Step title="Create a separate user for Claude">
     Under **Settings › Members**, invite a user with that role; it takes a seat. A connection carries the permissions of the user who approved it, with no scope per key: with your own user, Claude would see everything you see. Setting a member to **Inactive** also blocks their MCP connections.
   </Step>
   <Step title="Copy the URL and set toolsets">
-    Open **Settings › API keys & connectors**, click **New API key**, choose **Claude** under **Quick connections** and then **Claude account**. Copy the URL and append `?toolsets=records`. The server then offers only the record tools (plus Trash and operation status): messaging, role and member administration, webhooks and routines are gone. `search` and `fetch` always stay on. If Claude should also read the Knowledge Base, add `wiki`: `?toolsets=records,wiki`. The [MCP reference](/docs/mcp#narrowing-with-toolsets) lists all toolsets.
+    Open **Settings › Connections**, click **New API key**, choose **Claude** under **Quick connections** and then **Claude account**. Copy the URL and append `?toolsets=records`. The server then offers only the record tools (plus Trash and operation status): messaging, role and member administration, webhooks and routines are gone. `search` and `fetch` always stay on. If Claude should also read the Knowledge Base, add `wiki`: `?toolsets=records,wiki`. The [MCP reference](/docs/mcp#narrowing-with-toolsets) lists all toolsets.
   </Step>
   <Step title="Add the connector in Claude">
     In Claude, open **Customize › Connectors**, click **+ Add**, choose **Add custom connector**, name it and paste the URL. Leave authentication on OAuth. In the Customermates window, sign in as the Claude user (in a private browser window if you are otherwise signed in as yourself), check the host under **Connection destination** and click **Approve**. On Team and Enterprise an Owner adds the connector once, and each member then connects individually.
@@ -214,7 +213,7 @@ To try it on your own Claude account, [start your [[commercial.trial.days]]-day 
 | What Claude reads sits at Anthropic | If you delete a record in the CRM, the chat stays at Anthropic until it is deleted there; Customermates cannot delete it | Delete chats according to your plan's retention; on Enterprise set your own period |
 | No field-level permissions | Read access means every field of a list | Put sensitive data in a separate list |
 | The server does not enforce a confirmation before deleting or sending | An allowed call runs, and emails go out immediately | Use a role without write permissions, set Needs approval, have Claude save drafts |
-| The Activity log documents changes | Reads are not among the events its documentation lists | Review the calls in the Claude chat |
+| The Audit log documents changes | Reads are not among the events its documentation lists | Review the calls in the Claude chat |
 | Self-hosting only moves the database | What Claude reads still goes to Anthropic; per Anthropic the server must be reachable from its IP ranges over the internet | Choose [self-hosting](/features/self-hosted) only if it fits your infrastructure |
 | Mate is a different route | The assistant inside Customermates Cloud sends requests through Vercel AI Gateway to Claude models on Google Cloud Vertex AI and to other providers, not directly to Anthropic; the subprocessor list names providers and locations | Read it before using Mate with customer data |
 | Free plan | REST and MCP share [[commercial.limit.free.apiRequestsPerMinute]] requests per minute and [[commercial.limit.free.apiRequestsPerDay]] per day per workspace | Use a paid plan for daily work |

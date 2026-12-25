@@ -14,7 +14,6 @@ hero:
 
 blogPost:
   author: Benjamin Wagner
-  backToBlog: Terug naar de blog
   by: door Benjamin Wagner
   date: 2026-01-03
   updated: 2026-12-24
@@ -151,7 +150,7 @@ Dit is de inrichting in Customermates voor de eerste flow hierboven. Ze gebruikt
 
 **De omgekeerde richting.** Verstuurt je ERP webhooks, wijs ze dan naar dezelfde ontvanger, zoek de deal op via "ERP-ordernr." en zet "ERP-status". Doet hij dat niet, poll de ERP dan volgens een schema. De [n8n-gids](/docs/n8n) noemt de REST-aanroepen die een n8n-workflow nodig heeft; er bestaat ook een community-node.
 
-In Customermates Cloud kan Mate ook met deze velden werken, bijvoorbeeld "toon gewonnen deals van deze maand zonder ERP-ordernummer". Mate gebruikt gehoste AI-tegoeden. Een eigen AI-client kan hetzelfde via [MCP](/docs/mcp).
+In Customermates Cloud kan Mate ook met deze velden werken, bijvoorbeeld "toon gewonnen deals van deze maand zonder ERP-ordernummer". Mate gebruikt gehoste AI-credits. Een eigen AI-client kan hetzelfde via [MCP](/docs/mcp).
 
 <AcquisitionCallout title="Wat Customermates hier niet doet" variant="boundary">
   Customermates heeft geen ERP-functies: geen offertes, facturen, orders, betalingen, voorraad of inkoop. Er is geen native ERP-connector en geen ingebouwde n8n; n8n draait apart. Records worden uit Excel-, CSV- of JSON-bestanden geïmporteerd en als XLSX- of JSON-bestanden geëxporteerd, per lijst, zonder geplande synchronisatie. Wil je CRM en ERP in één database, kijk dan naar een suite die beide bevat.

@@ -128,7 +128,7 @@ As tarefas não têm prazo nativo. Uma automação em um campo de data já pode 
 
 <Steps>
   <Step title="Adicione o campo de data">Em **Modelo de dados**, adicione a **Negócios** um campo do tipo **Data** chamado "Próximo contato" e preencha-o nos negócios que você quer acompanhar.</Step>
-  <Step title="Adicione a rotina">Abra **Rotinas**, clique em **Nova automação** e dê a ela o nome "Lembretes de follow-up".</Step>
+  <Step title="Adicione a rotina">Abra **Automações**, clique em **Nova automação** e dê a ela o nome "Lembretes de follow-up".</Step>
   <Step title="Defina o gatilho">Escolha **Em uma programação** e depois **Repetição**: **Todos os dias**, 08:00. Para só dias úteis, peça ao Mate que defina uma programação personalizada.</Step>
   <Step title="Cole a instrução">Use o texto abaixo com os nomes das suas próprias etapas e salve.</Step>
   <Step title="Teste uma vez">Clique em **Testar gatilho**. É uma execução real e cria tarefas reais, então confira a lista de tarefas depois. **Detalhes da execução** mostra como quem a execução agiu e a parte da cota mensal que ela usou; o dono também pode abrir a transcrição completa.</Step>
@@ -147,7 +147,7 @@ Uso de créditos: uma programação diária são 30 ou 31 execuções por mês e
 Isso exige a [caixa de entrada unificada](/features/unified-inbox), que começa no Pro.
 
 <Steps>
-  <Step title="Conecte uma caixa de e-mail">Conecte o Gmail, o Outlook ou o IMAP em **Configurações › Canais e calendários**.</Step>
+  <Step title="Conecte uma caixa de e-mail">Conecte o Gmail, o Outlook ou o IMAP em **Configurações › Conexões**.</Step>
   <Step title="Adicione a rotina">Escolha **Quando algo muda** e o evento **E-mail recebido**. Para WhatsApp ou LinkedIn, escolha **Mensagem recebida**.</Step>
   <Step title="Cole a instrução">Use o texto abaixo e salve.</Step>
   <Step title="Revise os rascunhos">Na caixa de entrada, defina o filtro **Rascunho** como **tem pelo menos um**. Edite um rascunho e clique em **Enviar rascunho**, ou descarte-o.</Step>
@@ -165,9 +165,9 @@ O Customermates envia um POST em JSON para cada um dos [[derived.webhooks.events
 
 <Steps>
   <Step title="Adicione o gatilho no n8n">Adicione um nó Webhook e copie a URL dele. Com o nó da comunidade, na versão 2 ou posterior, um nó Customermates Trigger cria a assinatura para você quando o fluxo é ativado, e você pode pular a próxima etapa.</Step>
-  <Step title="Assine no Customermates">Em **Configurações › Webhooks**, clique em **Novo webhook**, cole a URL, escolha **Registro criado**, selecione **Negócios** em **Registros de** e defina um **Segredo**.</Step>
+  <Step title="Assine no Customermates">Em **Configurações › Webhooks**, clique em **Novo webhook**, cole a URL, escolha **Registro criado**, selecione **Negócios** em **Registros de** e defina um **Segredo de assinatura**.</Step>
   <Step title="Verifique e remova duplicatas">Confira o cabeçalho `X-Webhook-Signature`, um HMAC-SHA256 do corpo bruto. As entregas podem chegar fora de ordem ou duas vezes, então remova duplicatas pelo `id` do evento.</Step>
-  <Step title="Leia o negócio">Crie uma chave de API em **Configurações › Chaves de API e conectores** e guarde-a no n8n como uma credencial Header Auth chamada `x-api-key`. Um nó HTTP Request chama então `POST /api/v1/records/read` com o `typeId` e o `recordId` de `data.record.ref`.</Step>
+  <Step title="Leia o negócio">Crie uma chave de API em **Configurações › Conexões** e guarde-a no n8n como uma credencial Header Auth chamada `x-api-key`. Um nó HTTP Request chama então `POST /api/v1/records/read` com o `typeId` e o `recordId` de `data.record.ref`.</Step>
   <Step title="Publique no canal">Use o nó Slack do n8n ou um nó HTTP Request para a URL do webhook de entrada do canal, com o nome, o valor e o responsável do negócio. O Customermates não tem integração nativa com o Slack, então o n8n é o caminho.</Step>
   <Step title="Ative o fluxo">Esperas, programações, logs e limites de execução pertencem ao n8n. O Customermates guarda os registros e o log de entregas.</Step>
 </Steps>
@@ -183,7 +183,7 @@ As entregas são repetidas automaticamente em caso de timeout e de erros do serv
 O servidor MCP dá a clientes de IA como o Claude ou o ChatGPT até [[derived.mcp.tools.total]] ferramentas sobre os mesmos dados, em todos os planos e também na hospedagem própria. O seu próprio provedor de IA cobra pelo uso do modelo. Este é o caminho para atualizações que você pede em linguagem simples, como registrar uma ligação.
 
 <Steps>
-  <Step title="Conecte o cliente">O Claude e o ChatGPT se conectam por um conector personalizado com OAuth, então não há chave para gerenciar. Clientes de CLI e de editor usam uma chave de API de **Configurações › Chaves de API e conectores**. A configuração de cada cliente está na [referência do MCP](/docs/mcp).</Step>
+  <Step title="Conecte o cliente">O Claude e o ChatGPT se conectam por um conector personalizado com OAuth, então não há chave para gerenciar. Clientes de CLI e de editor usam uma chave de API de **Configurações › Conexões**. A configuração de cada cliente está na [referência do MCP](/docs/mcp).</Step>
   <Step title="Restrinja as ferramentas">Se quiser, acrescente `?toolsets=records` à URL do endpoint para que o cliente veja apenas as ferramentas de registros, mais `search` e `fetch`.</Step>
   <Step title="Peça a atualização">Conte ao cliente o que aconteceu, por exemplo com o prompt abaixo. Ele procura os IDs da lista e dos campos, encontra o negócio, lê a versão atual dele e grava a mudança com `mutate_crm_record`.</Step>
   <Step title="Confira o resultado">Abra o histórico de atividades do negócio. As mudanças por MCP contam como as mudanças feitas no app: um webhook assinado recebe um evento `record.updated`, e as rotinas de evento podem disparar com ele.</Step>

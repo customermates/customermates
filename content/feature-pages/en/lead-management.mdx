@@ -78,7 +78,7 @@ For a consultancy, an agency or a founder who gets a few dozen enquiries a month
 ## How leads get into Customermates
 
 - **By hand.** **New Contact** on the contacts list, a few fields, done.
-- **From a conversation (Pro and higher).** When an unknown address writes to your connected inbox, open **Thread settings**, click **Link** next to the person and choose **Create "…"**. Every later message from that address shows on the new contact. See the [unified inbox](/features/unified-inbox).
+- **From a conversation (Pro and higher).** When an unknown address writes to your connected inbox, open **Conversation settings**, click **Link** next to the person and choose **Create "…"**. Every later message from that address shows on the new contact. See the [unified inbox](/features/unified-inbox).
 - **From a spreadsheet.** Save your list as an .xlsx workbook and use **More actions › Add from file**. Import organizations first, then contacts. A lead list bought from or built by an outside lead generation agency comes in the same way.
 - **From a website form you already run.** Your form tool or a separate [n8n workflow](/features/workflow-automation) calls the REST API and creates the contact with its source value. Customermates also has its own public forms, with a link or an embed snippet, that create the record directly.
 - **From your AI client.** Claude, ChatGPT or another MCP client can create contacts from a pasted email signature or event list, with [[derived.mcp.tools.total]] tools available.
@@ -110,7 +110,7 @@ Give each deal stage a weight, for example 10, 20, 40, 60 and 80 percent for Pro
 
 On the dashboard, a chart widget over contacts grouped by **Source** shows how many leads each channel brought. The same chart over deals, with a Source field on deals and summing **Value**, shows which channels bring money. A **Funnel** chart shows the current records per stage with step-to-step conversion; conversion over time is not tracked, so export the list to Excel if you want it.
 
-To track leads in other systems as changes happen, webhooks fire on `record.created` and `record.updated` for the Contacts and Deals lists, among [[derived.webhooks.events.total]] events. A Slack message about a new lead runs through n8n or your own endpoint; there is no native Slack integration. Every change to a lead lands in its history, which roles with **Activity log** read access can see.
+To track leads in other systems as changes happen, webhooks fire on `record.created` and `record.updated` for the Contacts and Deals lists, among [[derived.webhooks.events.total]] events. A Slack message about a new lead runs through n8n or your own endpoint; there is no native Slack integration. Every change to a lead lands in its history, which roles with **Audit log** read access can see.
 
 ## Mate and routines on new leads (Customermates Cloud)
 

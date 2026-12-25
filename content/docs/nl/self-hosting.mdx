@@ -99,7 +99,7 @@ Stel `BASE_URL` in op precies het adres dat mensen in de browser typen: schema, 
 Customermates bouwt deze adressen op uit `BASE_URL`:
 
 - redirects bij het inloggen, de links in uitnodigingen en andere e-mails, en het MCP-OAuth-adres;
-- op een documentatiepagina het MCP-adres in de installatiefragmenten en achter **MCP-configuratie kopiëren**, **MCP-opdracht kopiëren**, **Verbinden met Cursor** en **Verbinden met VS Code**, en het paginaadres dat **Openen in ChatGPT** en **Openen in Claude** doorgeven;
+- op een documentatiepagina het MCP-adres in de installatiefragmenten en achter **MCP-configuratie kopiëren**, **MCP-opdracht kopiëren**, **Koppelen met Cursor** en **Koppelen met VS Code**, en het paginaadres dat **Openen in ChatGPT** en **Openen in Claude** doorgeven;
 - in de REST API-referentie de **Server URL**, de codevoorbeelden en het adres dat **Send** aanroept;
 - de links in `llms.txt` en `llms-full.txt` (ruwe markdownpagina's) en de canonieke links van de openbare pagina's; een zelf gehoste instantie levert geen `sitemap.xml`, en haar `robots.txt` blokkeert elk pad zonder een adres te noemen;
 - de `url` die `search_docs`, `get_docs_page`, `search` en `fetch` teruggeven, waarvan agents de origin voor een app-route zetten om een volledige link te bouwen.
@@ -159,7 +159,7 @@ Iedereen die je `BASE_URL` kan bereiken, kan zich registreren; registratie kan n
 
 Als de instantie maar één team moet bedienen, beperk dan wie erbij kan, bijvoorbeeld met een VPN, een IP-allowlist of authenticatie op de reverse proxy; MCP- en REST-clients hebben dan dezelfde toegang nodig.
 
-Teamgenoten voegen zich toe via een uitnodiging: [Leden uitnodigen](app:settings/members?focus=add) op [Leden](app:settings/members) opent een dialoogvenster met een tabblad **Link delen** en een tabblad **E-mails versturen**. Nieuwe leden wachten met de status **Wacht op goedkeuring** tot een lid met **Bewerken** op **Gebruikers & rollen** hen opent, een **Rol** geeft en de **Status** op **Actief** zet.
+Teamgenoten voegen zich toe via een uitnodiging: [Leden uitnodigen](app:settings/members?focus=add) op [Leden](app:settings/members) opent een dialoogvenster met een tabblad **Link delen** en een tabblad **E-mails versturen**. Nieuwe leden wachten met de status **Wacht op goedkeuring** tot een lid met **Bewerken** op **Leden & rollen** hen opent, een **Rol** geeft en de **Status** op **Actief** zet.
 
 ## Kunnen gebruikers inloggen met Google of Microsoft? [#can-users-sign-in-with-google-or-microsoft]
 
@@ -325,4 +325,4 @@ docker compose up -d
 
 - [Architectuur en beveiliging](/docs/architecture-security): wat je draait.
 - [API-sleutels](/docs/api-keys): omgang met sleutels.
-- [Verbind je AI](/docs/connect-custom-connector): wijs een MCP-client naar je instantie.
+- [Koppel je AI](/docs/connect-custom-connector): wijs een MCP-client naar je instantie.

@@ -9,6 +9,7 @@ import { WorkspaceAvatar } from "@/app/components/workspaces/workspace-avatar";
 import { AppImage } from "@/components/shared/app-image";
 import { MateOrb } from "@/components/mate/mate-orb";
 import { NavBadge } from "@/app/components/navigation/nav-main";
+import { ShortcutTooltip } from "@/components/keyboard/shortcut-keys";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
 
@@ -191,15 +192,5 @@ export function NavHeader({
         </SidebarMenu>
       )}
     </SidebarHeader>
-  );
-}
-
-function ShortcutTooltip({ label, shortcut }: { label: string; shortcut: ReactNode }) {
-  return (
-    <span className="flex items-center gap-2">
-      {label}
-
-      {shortcut}
-    </span>
   );
 }

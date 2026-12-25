@@ -38,6 +38,8 @@ export type WorkspaceMeasurementRow = OnboardingFacts & {
   firstConnectedAccountAt: Date | null;
   firstModelChangeAt: Date | null;
   firstRecordCreatedAt: Date | null;
+  lastImportAt: Date | null;
+  lastUnrecordedImportAt: Date | null;
   changeInSecondWeekAt: Date | null;
 };
 
@@ -97,6 +99,7 @@ export function workspaceActivation(args: {
       firstModelChangeAt: row.firstModelChangeAt,
       firstRecordCreatedAt: row.firstRecordCreatedAt,
     },
+    imports: { lastAt: row.lastImportAt, lastUnrecordedAt: row.lastUnrecordedImportAt },
     agentLastCallAt: row.agentLastCallAt,
     ...active,
   };

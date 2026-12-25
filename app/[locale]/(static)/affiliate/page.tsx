@@ -6,7 +6,7 @@ import { Footer } from "@/app/components/footer/footer";
 import { ComparisonTable } from "@/components/marketing/comparison-table";
 import { FAQSection } from "@/components/marketing/faq-section";
 import { CTASection } from "@/components/marketing/cta-section";
-import { PageHero } from "@/components/marketing/page-hero";
+import { LandingHero } from "@/components/marketing/landing-hero";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { affiliateSource } from "@/core/fumadocs/source";
 import { enableStaticLocale, type StaticLocaleProps } from "@/i18n/static-locale";
@@ -24,7 +24,7 @@ export default async function AffiliatePage({ params }: StaticLocaleProps) {
 
   return (
     <div className="flex flex-col items-center justify-center">
-      <PageHero {...page.data.hero} showOpenSourceBadge={false} />
+      <LandingHero hero={{ ...page.data.hero, showOpenSourceBadge: false }} />
 
       <ComparisonTable
         competitorName={page.data.comparison.competitorName}

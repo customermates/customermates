@@ -554,7 +554,7 @@ const en = {
       "Customermates has an MCP endpoint, so an AI client we already use can read and update this workspace. Max works from Claude Desktop; everyone else can connect their own client the same way.",
       "",
       "## How Max connected Claude Desktop",
-      "- Max added Customermates to Claude Desktop as a custom connector and signed in with OAuth, without a key; the connection shows under connected AI apps. Tools that cannot sign in get a personal API key under Settings, API keys & connectors.",
+      "- Max added Customermates to Claude Desktop as a custom connector and signed in with OAuth, without a key; the connection shows under connected AI apps. Tools that cannot sign in get a personal API key under Settings, Connections.",
       "- The key acts as Max in this workspace only. It can see and change exactly what his role allows, nothing more.",
       "- The client uses our own AI provider, which bills the model use.",
       "",
@@ -908,7 +908,7 @@ const en = {
     codex:
       "Codex handles the scripted jobs: importing trade fair lead lists, merging duplicates and exporting the monthly usage numbers for customers.",
     followUp:
-      'Every weekday at 08:00 the routine "Every morning, draft follow-ups for opportunities due today" reads the opportunities whose next step date is today or earlier and saves one short follow-up draft per opportunity in its linked conversation; where no conversation is linked, it creates a task. The drafts wait in the Inbox, Max reads, edits and sends them himself, and the routine never sends anything.',
+      'Every weekday at 08:00 the automation "Every morning, draft follow-ups for opportunities due today" reads the opportunities whose next step date is today or earlier and saves one short follow-up draft per opportunity in its linked conversation; where no conversation is linked, it creates a task. The drafts wait in the Inbox, Max reads, edits and sends them himself, and the automation never sends anything.',
   } satisfies AgentsPageText,
   mateChatPlant: {
     title: "Create the second Brennan plant",
@@ -1363,7 +1363,7 @@ const de: Strings = {
       "Customermates hat einen MCP-Endpunkt, damit ein KI-Client, den wir ohnehin nutzen, diesen Arbeitsbereich lesen und ändern kann. Max arbeitet mit Claude Desktop; alle anderen können ihren eigenen Client genauso verbinden.",
       "",
       "## So hat Max Claude Desktop verbunden",
-      "- Max hat Customermates in Claude Desktop als eigenen Connector hinzugefügt und sich per OAuth angemeldet, ganz ohne Schlüssel; die Verbindung steht unter den verbundenen KI-Apps. Tools, die sich nicht anmelden können, bekommen unter Einstellungen, API-Schlüssel einen persönlichen Schlüssel.",
+      "- Max hat Customermates in Claude Desktop als eigenen Connector hinzugefügt und sich per OAuth angemeldet, ganz ohne Schlüssel; die Verbindung steht unter den verbundenen KI-Apps. Tools, die sich nicht anmelden können, bekommen unter Einstellungen, Verbindungen einen persönlichen Schlüssel.",
       "- Der Schlüssel handelt als Max und nur in diesem Arbeitsbereich. Er sieht und ändert genau das, was Max' Rolle erlaubt, nicht mehr.",
       "- Der Client nutzt unseren eigenen KI-Anbieter, der die Modellnutzung abrechnet.",
       "",
@@ -1725,7 +1725,7 @@ const de: Strings = {
     codex:
       "Codex übernimmt die Skriptarbeit: Messe-Leadlisten importieren, Dubletten zusammenführen und die monatlichen Nutzungszahlen für Kunden exportieren.",
     followUp:
-      "Jeden Werktag um 8 Uhr liest die Routine „Jeden Morgen Nachfass-Entwürfe für fällige Verkaufschancen“ die Verkaufschancen, deren Datum für den nächsten Schritt heute oder früher liegt, und speichert pro Verkaufschance einen kurzen Nachfass-Entwurf im verknüpften Gespräch; wo keines verknüpft ist, legt sie eine Aufgabe an. Die Entwürfe warten im Posteingang, Max liest, ändert und sendet sie selbst, und die Routine sendet nie etwas.",
+      "Jeden Werktag um 8 Uhr liest die Automatisierung „Jeden Morgen Nachfass-Entwürfe für fällige Verkaufschancen“ die Verkaufschancen, deren Datum für den nächsten Schritt heute oder früher liegt, und speichert pro Verkaufschance einen kurzen Nachfass-Entwurf im verknüpften Gespräch; wo keines verknüpft ist, legt sie eine Aufgabe an. Die Entwürfe warten im Posteingang, Max liest, ändert und sendet sie selbst, und die Automatisierung sendet nie etwas.",
   },
   mateChatPlant: {
     title: "Zweites Werk bei Brenner anlegen",

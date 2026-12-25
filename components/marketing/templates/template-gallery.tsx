@@ -3,17 +3,19 @@
 import type { TemplateCardData } from "./template-card";
 
 import { Search } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { MarketingCardGrid } from "@/components/marketing/marketing-card-grid";
+import { FOCUS_FRAME_CLASS, FOCUS_IN_FRAME_CLASS } from "@/components/ui/focus-line";
+import { cn } from "@/core/utils/cn";
 
 import { TemplateCard } from "./template-card";
 
 export type TemplateGalleryLabels = {
   all: string;
-  copyPrompt: string;
   filterLabel: string;
   noResults: string;
+  open: string;
   searchLabel: string;
   searchPlaceholder: string;
   worksWith: string;
@@ -33,9 +35,24 @@ function matches(item: TemplateCardData, query: string): boolean {
   return [item.name, item.summary, item.familyLabel].some((text) => text.toLocaleLowerCase().includes(needle));
 }
 
+function keepInAddress(name: "area" | "search", value: string) {
+  const address = new URL(window.location.href);
+  if (value) address.searchParams.set(name, value);
+  else address.searchParams.delete(name);
+  window.history.replaceState(null, "", address);
+}
+
 export function TemplateGallery({ families, items, labels }: Props) {
   const [family, setFamily] = useState<string>(ALL);
   const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    const address = new URLSearchParams(window.location.search);
+    const area = address.get("area") ?? ALL;
+    if (families.some(({ id }) => id === area)) setFamily(area);
+    setQuery(address.get("search") ?? "");
+  }, []);
+
   const shown = items.filter((item) => (family === ALL || item.family === family) && matches(item, query));
   const filters = [{ id: ALL, label: labels.all }, ...families];
 
@@ -49,24 +66,38 @@ export function TemplateGallery({ families, items, labels }: Props) {
               aria-pressed={family === filter.id}
               className="mk-chip cursor-pointer"
               type="button"
-              onClick={() => setFamily(filter.id)}
+              onClick={() => {
+                setFamily(filter.id);
+                keepInAddress("area", filter.id === ALL ? "" : filter.id);
+              }}
             >
               {filter.label}
             </button>
           ))}
         </div>
 
-        <label className="flex h-10 w-full items-center gap-2 rounded-lg border border-border bg-card px-3 text-sm focus-within:ring-2 focus-within:ring-ring/50 lg:max-w-xs">
+        <label
+          className={cn(
+            "flex h-10 w-full items-center gap-2 rounded-lg border border-border bg-card px-3 text-base md:text-sm lg:max-w-xs",
+            FOCUS_FRAME_CLASS,
+          )}
+        >
           <span className="sr-only">{labels.searchLabel}</span>
 
           <Search aria-hidden className="pointer-events-none size-4 shrink-0 text-subdued" />
 
           <input
-            className="h-full min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-subdued"
+            className={cn(
+              "h-full min-w-0 flex-1 bg-transparent text-foreground placeholder:text-subdued",
+              FOCUS_IN_FRAME_CLASS,
+            )}
             placeholder={labels.searchPlaceholder}
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              keepInAddress("search", event.target.value);
+            }}
           />
         </label>
       </div>
@@ -74,7 +105,7 @@ export function TemplateGallery({ families, items, labels }: Props) {
       {shown.length > 0 ? (
         <MarketingCardGrid data-template-results="">
           {shown.map((item) => (
-            <TemplateCard key={item.slug} copyLabel={labels.copyPrompt} data={item} worksWith={labels.worksWith} />
+            <TemplateCard key={item.slug} data={item} openLabel={labels.open} worksWith={labels.worksWith} />
           ))}
         </MarketingCardGrid>
       ) : (

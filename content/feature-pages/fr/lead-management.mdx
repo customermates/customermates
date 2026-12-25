@@ -21,7 +21,7 @@ sections:
       - title: "Ajoutez deux champs sur les contacts"
         description: "Source (Choix unique : Recommandation, Site web, LinkedIn, Évènement, Partenaire) et Adéquation (Choix unique : Forte, Incertaine, Faible). Gardez peu d’options pour que les filtres restent utiles."
       - title: "Enregistrez deux vues"
-        description: "« Nouveaux et non assignés » : Pipeline commercial est Nouveau et Attribué à est vide. « Mes leads ouverts » : Attribué à est vous et Pipeline commercial est Contact, Qualifié ou En cours, trié par Mis à jour le, du plus ancien au plus récent."
+        description: "« Nouveaux et non assignés » : Pipeline commercial est Nouveau et Assigné à est vide. « Mes leads ouverts » : Assigné à est vous et Pipeline commercial est Contact, Qualifié ou En cours, trié par Mis à jour le, du plus ancien au plus récent."
       - title: "Travaillez sur le board"
         description: "Passez « Mes leads ouverts » en board, regroupé par Pipeline commercial, et faites glisser une carte quand la conversation avance."
       - title: "Ouvrez une affaire quand cela devient sérieux"
@@ -97,7 +97,7 @@ Donnez un poids à chaque étape d’affaire, par exemple 10, 20, 40, 60 et 80 p
 
 Sur le tableau de bord, un widget graphique sur les contacts regroupés par **Source** montre combien de leads chaque canal a apportés. Le même graphique sur les affaires, avec un champ Source sur les affaires et en additionnant **Valeur**, montre quels canaux rapportent de l’argent. Un graphique **Entonnoir** montre les enregistrements actuels par étape avec la conversion d’une étape à l’autre ; la conversion dans le temps n’est pas suivie : exportez donc la liste vers Excel si vous la voulez.
 
-Pour suivre les leads dans d’autres systèmes au fil des changements, des webhooks se déclenchent sur `record.created` et `record.updated` pour les listes Contacts et Affaires, parmi [[derived.webhooks.events.total]] évènements. Un message Slack sur un nouveau lead passe par n8n ou votre propre point de terminaison ; il n’y a pas d’intégration Slack native. Chaque modification d’un lead se retrouve dans son historique, que peuvent voir les rôles disposant de l’accès en lecture au **Journal d’activité**.
+Pour suivre les leads dans d’autres systèmes au fil des changements, des webhooks se déclenchent sur `record.created` et `record.updated` pour les listes Contacts et Affaires, parmi [[derived.webhooks.events.total]] évènements. Un message Slack sur un nouveau lead passe par n8n ou votre propre point de terminaison ; il n’y a pas d’intégration Slack native. Chaque modification d’un lead se retrouve dans son historique, que peuvent voir les rôles disposant de l’accès en lecture au **Journal d’audit**.
 
 ## Mate et les routines sur les nouveaux leads (Customermates Cloud)
 
@@ -106,7 +106,7 @@ Dans Customermates Cloud, Mate, l’assistant hébergé, utilise des crédits IA
 Une [routine](/docs/app-routines) exécute une consigne enregistrée de façon autonome. Réglez le déclencheur sur **Quand quelque chose change** avec l’évènement **Enregistrement créé** pour Contacts, et donnez-lui une consigne comme :
 
 ```text
-Un nouveau lead vient d’être créé. Lire le contact et toute conversation liée. Si Source est vide et que la conversation montre d’où vient la personne, renseigner Source. Régler Adéquation sur Incertaine si le champ est vide. Rédiger une réponse dans la conversation mais ne pas l’envoyer. Ne pas modifier Attribué à.
+Un nouveau lead vient d’être créé. Lire le contact et toute conversation liée. Si Source est vide et que la conversation montre d’où vient la personne, renseigner Source. Régler Adéquation sur Incertaine si le champ est vide. Rédiger une réponse dans la conversation mais ne pas l’envoyer. Ne pas modifier Assigné à.
 ```
 
 La routine s’exécute au nom de son propriétaire et voit ce que cette personne voit. Mate envoie des messages sans demander de validation lorsqu’une consigne le lui demande : une routine qui ne doit que rédiger des brouillons doit donc le préciser, comme celle-ci. Starter inclut [[commercial.entitlement.starter.includedRoutinesPerUser]] routine par utilisateur, Pro [[commercial.entitlement.pro.includedRoutinesPerUser]].

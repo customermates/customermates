@@ -3,6 +3,7 @@ import type { Hero } from "@/core/fumadocs/schemas/homepage";
 import { ArrowRight, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { CONSENT_KEEP_CLEAR } from "@/components/acquisition/consent-keep-clear";
 import { AgentStartPill } from "@/components/agent-start/agent-start-pill";
 import { CONNECT_AGENT_PATH } from "@/core/agent-start/connect-agent-path";
 
@@ -38,6 +39,7 @@ export function HomepageHero({ heroSection }: Props) {
         <div
           className="mk-enter relative z-10 mx-auto flex max-w-[50rem] flex-col items-center text-center"
           data-homepage-hero-column=""
+          {...CONSENT_KEEP_CLEAR}
         >
           <p data-plain className="homepage-hero-badge">
             {badge}

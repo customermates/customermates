@@ -66,7 +66,7 @@ test("settings live in one area reached from the workspace menu, with Back to th
       "nav-settings-incoming-webhooks",
       "nav-settings-webhook-deliveries",
     ]);
-    // Channels & calendars and API keys & connectors are one page, Connections, in both editions.
+    // The channels and the API keys are on one page, Connections, in both editions.
     for (const merged of ["#nav-settings-channels", "#nav-settings-api-keys"])
       await expect(page.locator(merged)).toHaveCount(0);
     const accountItems = await page
@@ -120,7 +120,7 @@ test("the personal menu holds profile, theme, language, docs, feedback and custo
   await page.waitForLoadState("networkidle");
 
   let menu = await openMenu(page, "#nav-personal-menu");
-  for (const item of ["Profile & preferences", "Documentation", "Send feedback", "Customize sidebar", "Sign Out"])
+  for (const item of ["Profile & preferences", "Documentation", "Send feedback", "Customize sidebar", "Sign out"])
     await expect(menu.getByRole("menuitem", { name: item, exact: true })).toBeVisible();
   await menu.getByRole("menuitem", { name: /^Keyboard shortcuts/ }).click();
   await expect(page.getByRole("dialog", { name: "Keyboard shortcuts" })).toBeVisible();
@@ -144,7 +144,7 @@ test("the personal menu holds profile, theme, language, docs, feedback and custo
 
   menu = await openMenu(page, "#nav-personal-menu");
   await menu.getByRole("menuitem", { name: "Send feedback", exact: true }).click();
-  const feedback = page.getByRole("dialog", { name: "Share Your Feedback" });
+  const feedback = page.getByRole("dialog", { name: "Share your feedback" });
   await expect(feedback).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(feedback).toHaveCount(0);
@@ -162,7 +162,7 @@ test("the personal menu holds profile, theme, language, docs, feedback and custo
 
   menu = await openMenu(page, "#nav-personal-menu");
   await menu.getByRole("menuitem", { name: /^Language/ }).click();
-  await page.getByRole("menuitemradio", { name: "German", exact: true }).click();
+  await page.getByRole("menuitemradio", { name: "Deutsch", exact: true }).click();
   await expect(page).toHaveURL(appUrlPattern(workspace.slug, "/settings/profile$", "de"));
   await expect
     .poll(
@@ -216,7 +216,7 @@ test("profile settings show the unsaved-changes bar only while edits are pending
   expect(errors).toEqual([]);
 });
 
-test("a member whose role has no Users & Roles access opens and saves Profile & preferences", async ({
+test("a member whose role has no Members & Roles access opens and saves Profile & preferences", async ({
   page,
   browser,
   database,
@@ -226,8 +226,8 @@ test("a member whose role has no Users & Roles access opens and saves Profile & 
   const { revision } = (await model.json()) as { revision: number };
   const saved = await page.request.post("/api/v1/roles/save", {
     data: {
-      name: `No Users & Roles ${randomUUID().slice(0, 6)}`,
-      description: "Users & Roles read access None",
+      name: `No Members & Roles ${randomUUID().slice(0, 6)}`,
+      description: "Members & Roles read access None",
       permissions: [{ resource: "users", actions: [] }],
       recordGrants: [],
       expectedRevision: revision,

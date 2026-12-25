@@ -335,10 +335,10 @@ export const es: Strings = {
         "- Una conversación solo pertenece a una oportunidad o a una empresa cuando alguien la vincula. Nada se vincula automáticamente; la conversación de Carmen Moreno aún no está vinculada.",
         "- Cada mensaje lo escribe una persona, conversación a conversación. No importamos listas de contactos ni escribimos a mucha gente a la vez.",
         "",
-        "## Rutinas",
+        "## Automatizaciones",
         "- **Investigar nuevas conexiones de LinkedIn:** cuando se acepta una solicitud, Mate busca a la persona, rellena los campos vacíos que puede verificar y crea una tarea de seguimiento si hace falta.",
         "- **Encontrar prospectos similares en LinkedIn:** cada lunes Mate busca en Sales Navigator empresas parecidas a las que hemos ganado y las enumera en una tarea de revisión.",
-        "- Las rutinas solo escriben notas, tareas y borradores; nunca envían. Más en la página «Cómo trabajan nuestros agentes con este CRM».",
+        "- Las automatizaciones solo escriben notas, tareas y borradores; nunca envían. Más en la página «Cómo trabajan nuestros agentes con este CRM».",
       ],
     },
     stages: {
@@ -670,7 +670,7 @@ export const es: Strings = {
     codex:
       "Ejecuta scripts sobre exportaciones, por ejemplo para comprobar el archivo de resultados de un ejercicio de phishing con los totales por departamento del registro de la empresa.",
     followUp:
-      "La rutina «Borradores diarios para oportunidades que vencen hoy» se ejecuta por las mañanas de lunes a viernes. Lee las oportunidades cuya fecha del siguiente paso es hoy o anterior, mira la conversación vinculada a cada una y guarda un borrador de respuesta breve cuando el último mensaje es del prospecto. Los borradores esperan en la Bandeja de entrada hasta que Max los haya leído y enviado. La rutina nunca envía un mensaje y nunca vincula una conversación.",
+      "La automatización «Borradores diarios para oportunidades que vencen hoy» se ejecuta por las mañanas de lunes a viernes. Lee las oportunidades cuya fecha del siguiente paso es hoy o anterior, mira la conversación vinculada a cada una y guarda un borrador de respuesta breve cuando el último mensaje es del prospecto. Los borradores esperan en la Bandeja de entrada hasta que Max los haya leído y enviado. La automatización nunca envía un mensaje y nunca vincula una conversación.",
   },
   events: [
     "Llamada con Clara Fernández y José Herrera (Montalbán Correduría)",

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
+import postcss from "postcss";
 import { describe, expect, it } from "vitest";
 
 import { REPO_ROOT, walkFiles } from "./walk";
@@ -16,10 +17,13 @@ const ISOLATED_MARKETING_COMPONENTS = [
   "components/marketing/marketing-container.tsx",
   "components/marketing/marketing-section.tsx",
   "components/marketing/browser-frame.tsx",
+  "components/marketing/live-demo-frame.tsx",
+  "components/marketing/live-demo-link.tsx",
   "components/marketing/process-steps.tsx",
 ].map((path) => join(REPO_ROOT, path));
 
 const GLOBALS_CSS = join(REPO_ROOT, "styles", "globals.css");
+const MARKETING_CSS = join(REPO_ROOT, "styles", "marketing.css");
 
 const RULES = [
   {
@@ -44,7 +48,7 @@ const RULES = [
     id: "bespoke-radius",
     pattern: /\brounded-\[[^\]]+\]/g,
     reason:
-      "radius comes from the --radius scale. Marketing chrome takes rounded-card and rounded-panel.",
+      "radius comes from the --mk-radius scale, as in rounded-(--mk-radius-lg), or from the --radius scale.",
   },
   {
     id: "bespoke-breakpoint",
@@ -56,7 +60,7 @@ const RULES = [
     id: "bespoke-display-size",
     pattern: /\btext-\[clamp\(/g,
     reason:
-      "display sizes come from .text-hero, .text-display and .text-display-sm.",
+      "display sizes come from .mk-hero, .mk-display and .mk-heading.",
   },
 ];
 
@@ -126,6 +130,34 @@ describe("marketing navigation breakpoint", () => {
   });
 });
 
+describe("tokens of the public pages", () => {
+  const declaredFor = (theme: string) => {
+    const tokens = new Map<string, string>();
+    for (const sheet of [GLOBALS_CSS, MARKETING_CSS])
+      postcss.parse(readFileSync(sheet, "utf8")).walkRules((rule) => {
+        if (!rule.selectors.includes(theme)) return;
+        rule.walkDecls(/^--/u, ({ prop, value }) => {
+          tokens.set(prop, value);
+        });
+      });
+
+    return tokens;
+  };
+
+  it("are worked out again in a part of a page that shows the other theme", () => {
+    const root = declaredFor(":root");
+    const light = declaredFor(".light");
+    const dark = declaredFor(".dark");
+    const stale = [...root]
+      .filter(([name]) => name.startsWith("--mk-") && !(light.has(name) && dark.has(name)))
+      .filter(([, value]) => [...value.matchAll(/var\((--[\w-]+)/gu)].some(([, used]) => dark.has(used)))
+      .map(([name]) => name);
+
+    expect(root.get("--mk-ink")).toBe("var(--foreground)");
+    expect(stale).toEqual([]);
+  });
+});
+
 describe("style-guide CSS isolation", () => {
   it("keeps current public radii and the approved dark ladder", () => {
     const css = readFileSync(GLOBALS_CSS, "utf8");
@@ -134,7 +166,7 @@ describe("style-guide CSS isolation", () => {
     expect(css).toContain("--radius-md: calc(var(--radius) - 2px);");
     expect(css).toContain("--radius-xl: calc(var(--radius) + 4px);");
     expect(css).toContain("--container-marketing: 80rem;");
-    expect(css).toMatch(
+    expect(readFileSync(MARKETING_CSS, "utf8")).toMatch(
       /\.marketing-container-wide\s*\{\s*max-width:\s*96rem;/u,
     );
     expect(css).toMatch(/\.dark \{[\s\S]*?--background:\s*#0d0d10;/u);
@@ -147,16 +179,11 @@ describe("style-guide CSS isolation", () => {
     expect(css).not.toMatch(/inverse/u);
   });
 
-  it("declares the approved neutral hero role and continuous-flow divider ownership", () => {
-    const css = readFileSync(GLOBALS_CSS, "utf8");
+  it("declares the two display sizes of the public pages once", () => {
+    const marketing = readFileSync(MARKETING_CSS, "utf8");
 
-    const marketing = readFileSync(join(REPO_ROOT, "styles", "marketing.css"), "utf8");
-
-    expect(css).toContain('@import "./marketing.css";');
     expect(marketing).toMatch(/\.mk-hero\s*\{[\s\S]*?font-size:\s*clamp\(2\.5rem, 1\.55rem \+ 3\.8vw, 4\.5rem\);/u);
     expect(marketing).toMatch(/\.mk-display\s*\{[\s\S]*?font-size:\s*clamp\(2rem, 1\.55rem \+ 1\.8vw, 3rem\);/u);
-    expect(css).toMatch(/\.text-hero\s*\{[\s\S]*?font-size:\s*clamp\(2\.5rem, 1\.55rem \+ 3\.8vw, 4\.5rem\);/u);
-    expect(css).toMatch(/\.text-display-sm\s*\{[\s\S]*?font-size:\s*clamp\(2rem, 1\.55rem \+ 1\.8vw, 3rem\);/u);
-    expect(css).not.toMatch(/\.text-display,\s*\.text-display-sm,\s*\.text-hero,\s*\.text-display-gradient\s*\{\s*background-image/u);
+    expect(readFileSync(GLOBALS_CSS, "utf8")).not.toMatch(/font-size:\s*clamp\(2rem, 1\.55rem \+ 1\.8vw, 3rem\);/u);
   });
 });

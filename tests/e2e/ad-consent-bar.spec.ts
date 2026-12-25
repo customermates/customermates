@@ -270,6 +270,39 @@ test.describe("ad consent bar", () => {
     });
   }
 
+  test("the bar waits below the title and text of the home page on a small phone and on a phone held sideways", async ({
+    browser,
+  }, testInfo) => {
+    for (const viewport of [
+      { width: 320, height: 568 },
+      { width: 844, height: 390 },
+    ]) {
+      const size = `${viewport.width}x${viewport.height}`;
+      const context = await openVisitor(browser, viewport);
+      const page = await context.newPage();
+      const errors = collectPageErrors(page);
+      try {
+        await page.goto(`/pl?utm_source=google&utm_medium=cpc&gclid=Cj0Home_${randomUUID().replaceAll("-", "")}`);
+        await expect(page.getByTestId("ad-attribution-consent-card"), size).toBeAttached();
+        const first = await settledBar(page);
+        expect(first.visible, `${size}: first screen`).toBe(false);
+        expect(first.catchesTaps, `${size}: a hidden bar lets taps through`).toBe(false);
+        await attach(page, testInfo, `home-${size}`);
+
+        await revealConsentBar(page);
+        const scrolled = await settledBar(page);
+        expect(scrolled.visible, `${size}: bar shown below the hero`).toBe(true);
+        expect(scrolled.covers, `${size}: below the hero`).toEqual([]);
+
+        await page.emulateMedia({ media: "print" });
+        await expect(page.getByTestId("ad-attribution-consent-card"), `${size}: on paper`).toHaveCSS("display", "none");
+        expect(errors, size).toEqual([]);
+      } finally {
+        await context.close();
+      }
+    }
+  });
+
   test("a click on the main button that is under way when the bar opens still reaches the sign-up", async ({
     browser,
   }) => {

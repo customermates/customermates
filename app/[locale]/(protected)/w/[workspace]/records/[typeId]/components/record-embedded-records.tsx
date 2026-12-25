@@ -15,6 +15,7 @@ import { DataViewPagination } from "@/components/data-view/header/pagination";
 import { ItemCount } from "@/components/data-view/item-count";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { focusLost } from "@/components/ui/late-focus";
 import { SelectionOptionsSkeleton } from "@/components/forms/selection-loading";
 import { recordDisplayName } from "@/features/records/record-display-name";
 import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
@@ -41,8 +42,13 @@ const EmbeddedAddLine = observer(function EmbeddedAddLine({
   onOpenEditor: (name?: string) => void;
 }) {
   const t = useTranslations();
-  const [draft, setDraft] = useState<string | null>(null);
+  const { newChildName: draft, setNewChildName: setDraft } = list;
   const settled = useRef(false);
+  const opening = useRef(false);
+  const takeFocus = useCallback((input: HTMLInputElement | null) => {
+    if (input && (opening.current || focusLost(input))) input.focus();
+    opening.current = false;
+  }, []);
   const label = t("RecordModel.addEmbedded", { type: type.label });
   const primary = list.fields.find((field) => field.id === type.primaryFieldId);
   const inline = primary && primary.valueType === "text" && isRecordFieldWritable(primary);
@@ -57,6 +63,7 @@ const EmbeddedAddLine = observer(function EmbeddedAddLine({
         onClick={() => {
           if (!inline) return onOpenEditor();
           settled.current = false;
+          opening.current = true;
           setDraft("");
         }}
       >
@@ -78,7 +85,7 @@ const EmbeddedAddLine = observer(function EmbeddedAddLine({
     });
   return (
     <Input
-      autoFocus
+      ref={takeFocus}
       aria-label={label}
       className="h-8"
       data-embedded-draft=""
@@ -147,8 +154,8 @@ export const RecordEmbeddedRecords = observer(function RecordEmbeddedRecords({
       await list.refresh();
     },
     onPending: store.setPendingOperation,
-    captureSession: store.captureSession,
-    sessionKey: store.sessionKey,
+    captureSession: store.captureRecord,
+    sessionKey: store.record?.ref.recordId,
     onInvalidated: store.rootStore.recordWorkspaceStore.invalidate,
   });
   const parent = store.record;
@@ -177,20 +184,19 @@ export const RecordEmbeddedRecords = observer(function RecordEmbeddedRecords({
     if (fresh) list.hydrate(firstPage);
     else void list.load().catch(reportApplicationError);
   }, [key, list, store.presentation, type.id, firstPage]);
-  const parentType = store.presentation.model.types.find((candidate) => candidate.id === parent?.ref.typeId);
-  const editable = parentEditable() && !store.isReadOnly;
+  const editable = parentEditable();
   const canDelete = editable && list.presentation.permittedActions.includes("delete");
   const canCreate = editable && list.presentation.permittedActions.includes("create");
   const canOpen = !store.hasUnsavedChanges && !store.isLoading;
   const open = (record?: RecordDto, name?: string) =>
     runUserAction(async () => {
       if (!parent || !type.parentRelationshipId || (!record && !editable)) return;
-      const isCurrent = store.captureSession();
+      const isCurrentRecord = store.captureRecord();
       const context = await getRecordEditorAction({
         typeId: type.id,
         ...(record ? { recordId: record.ref.recordId } : {}),
       });
-      if (!isCurrent()) return;
+      if (!isCurrentRecord()) return;
       if (!context.ok) {
         toastZodErrorTree(context.error);
         return;
@@ -198,14 +204,18 @@ export const RecordEmbeddedRecords = observer(function RecordEmbeddedRecords({
       child.edit(context.data, context.data.record, {
         relationId: type.parentRelationshipId,
         record: { typeId: parent.ref.typeId, recordId: parent.ref.recordId },
-        title: parent.fields.find((field) => field.fieldId === parentType?.primaryFieldId)?.result ?? {
-          state: "missing",
-        },
+        title: store.titleResult ?? { state: "missing" },
       });
       if (name && type.primaryFieldId) child.onChange(`values.${type.primaryFieldId}`, name);
     });
   const recordName = (record: RecordRow) =>
     recordDisplayName(record.fields.find((field) => field.fieldId === type.primaryFieldId)?.result, type.label, t);
+  const remove = (record: RecordRow) =>
+    deletion.requestDeletion(
+      { ...record, version: list.versionAfterOwnChanges(record) },
+      store.presentation.model.revision,
+      recordName(record),
+    );
   const openRelated = useCallback((ref: RecordRef) => store.rootStore.recordWorkspaceStore.open(ref), [store]);
   const columns = useRecordTableColumns(list, openRelated, { markCalculated: true });
   const renderCard = useRecordCardRenderer(list, openRelated);
@@ -272,11 +282,7 @@ export const RecordEmbeddedRecords = observer(function RecordEmbeddedRecords({
               rowActions={(record) => (
                 <RowActions
                   name={recordName(record)}
-                  onDelete={
-                    canDelete && !deletion.isPreviewing
-                      ? () => deletion.requestDeletion(record, store.presentation.model.revision, recordName(record))
-                      : undefined
-                  }
+                  onDelete={canDelete && !deletion.isPreviewing ? () => remove(record) : undefined}
                   onOpen={canOpen ? () => open(record) : undefined}
                 />
               )}

@@ -107,10 +107,10 @@ test("inbox threads are listed and linked to the records they were explicitly li
   for (const threadId of [...new Set(links.map((link) => link.threadId))]) {
     await page.goto(appPath(DEMO_SLUG, `/inbox?threadId=${threadId}`));
     const settings = page
-      .getByRole("button", { name: "Thread settings", exact: true })
+      .getByRole("button", { name: "Conversation settings", exact: true })
       .and(page.locator('[data-slot="badge"]'));
     await expect(settings).toBeVisible();
-    const dialog = page.getByRole("dialog", { name: "Thread settings", exact: true });
+    const dialog = page.getByRole("dialog", { name: "Conversation settings", exact: true });
     await expect(async () => {
       if (!(await dialog.isVisible())) await settings.click();
       await expect(dialog).toBeVisible({ timeout: 1000 });
@@ -297,12 +297,15 @@ test("self-hosted keeps the seeded Inbox and routines out of reach and sends the
   await expect(page).toHaveURL(appUrlPattern(DEMO_SLUG, "/dashboard$"));
   await page.goto(appPath(DEMO_SLUG, "/routines"));
   await expect(page).toHaveURL(appUrlPattern(DEMO_SLUG, "/automations\\?filters=automationKind%3Ain%3Aroutine$"));
+  // The empty list proves that it has loaded; only then does the absence of the seeded routines say something.
+  await expect(page.getByText("No matches", { exact: true })).toBeVisible();
+  for (const name of ROUTINES) await expect(recordRows(page).filter({ hasText: name })).toHaveCount(0);
   // The phone sidebar is a closed sheet; the desktop sidebar shows the navigation without either entry.
   if (!testInfo.project.use.isMobile) {
     const navigation = page.locator('[data-sidebar="sidebar"]');
     await expect(navigation.getByRole("link", { name: "Dashboard", exact: true })).toBeVisible();
     await expect(navigation.getByRole("link", { name: "Inbox", exact: true })).toHaveCount(0);
-    await expect(navigation.getByRole("link", { name: "Routines", exact: true })).toHaveCount(0);
+    await expect(navigation.locator('a[href*="routine"]')).toHaveCount(0);
   }
   expect(errors).toEqual([]);
 });

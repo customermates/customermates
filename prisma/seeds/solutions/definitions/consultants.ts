@@ -459,7 +459,7 @@ const en = {
         "Mate prepares drafts so replies go out quickly, and Max decides what is sent. This page lists what to check in a draft and what is always Max's decision.",
         "",
         "## Steps",
-        "1. Open the draft in its conversation and read it against the whole thread. The routine picks engagements due today and conversations where the client wrote last, as [How our agents work with this CRM](wiki:agents) explains.",
+        "1. Open the draft in its conversation and read it against the whole thread. The automation picks engagements due today and conversations where the client wrote last, as [How our agents work with this CRM](wiki:agents) explains.",
         "2. Check names, dates and numbers against the engagement: the fee must match the option on the engagement and the days must match [Day rates and fee options](wiki:rates).",
         "3. Edit the wording to our [tone of voice](wiki:voice) and delete anything we have not promised.",
         "4. Send it yourself. An unsent draft is not a reply, so set the next step date to tomorrow if you need more time.",
@@ -820,7 +820,7 @@ const en = {
     codex:
       "It cleans up exports and imports from the terminal, for example a margin spreadsheet a client sent, and writes the result as a note.",
     followUp:
-      'The routine "Every morning, draft follow-ups for engagements due today" runs every weekday morning. It looks for engagements whose next step date is today or earlier and for email conversations where the client wrote last, and saves at most three reply drafts in those conversations. The drafts wait in the Inbox until Max has read, edited and sent them; the routine never sends anything and skips a conversation that already ends in a draft.',
+      'The automation "Every morning, draft follow-ups for engagements due today" runs every weekday morning. It looks for engagements whose next step date is today or earlier and for email conversations where the client wrote last, and saves at most three reply drafts in those conversations. The drafts wait in the Inbox until Max has read, edited and sent them; the automation never sends anything and skips a conversation that already ends in a draft.',
   },
   mateReferences: {
     title: "Merger references for Marlow",
@@ -1289,7 +1289,7 @@ const de: Strings = {
         "Mate bereitet Entwürfe vor, damit Antworten schnell rausgehen, und Max entscheidet, was gesendet wird. Diese Seite nennt, was in einem Entwurf zu prüfen ist und was immer Max entscheidet.",
         "",
         "## Schritte",
-        "1. Den Entwurf in seinem Gespräch öffnen und gegen den ganzen Verlauf lesen. Die Routine wählt Mandate, die heute fällig sind, und Gespräche, in denen zuletzt der Kunde geschrieben hat, wie [So arbeiten unsere Agenten mit diesem CRM](wiki:agents) erklärt.",
+        "1. Den Entwurf in seinem Gespräch öffnen und gegen den ganzen Verlauf lesen. Die Automatisierung wählt Mandate, die heute fällig sind, und Gespräche, in denen zuletzt der Kunde geschrieben hat, wie [So arbeiten unsere Agenten mit diesem CRM](wiki:agents) erklärt.",
         "2. Namen, Daten und Zahlen mit dem Mandat abgleichen: Das Honorar muss zur Variante im Mandat passen und die Tage zu den [Tagessätzen und Honorarvarianten](wiki:rates).",
         "3. Die Formulierung an unsere [Tonalität](wiki:voice) anpassen und alles streichen, was wir nicht zugesagt haben.",
         "4. Selbst senden. Ein nicht gesendeter Entwurf ist keine Antwort; wer mehr Zeit braucht, setzt das Datum des nächsten Schritts auf morgen.",
@@ -1650,7 +1650,7 @@ const de: Strings = {
     codex:
       "Es bereinigt Exporte und Importe im Terminal, zum Beispiel eine Margentabelle, die ein Kunde geschickt hat, und schreibt das Ergebnis als Notiz.",
     followUp:
-      "Die Routine „Jeden Morgen Nachfass-Entwürfe für fällige Mandate“ läuft an jedem Werktag am Morgen. Sie sucht Mandate, deren Datum für den nächsten Schritt heute oder früher liegt, und E-Mail-Gespräche, in denen zuletzt der Kunde geschrieben hat, und speichert höchstens drei Antwortentwürfe in diesen Gesprächen. Die Entwürfe warten im Posteingang, bis Max sie gelesen, angepasst und gesendet hat; die Routine sendet nie etwas und überspringt Gespräche, die schon mit einem Entwurf enden.",
+      "Die Automatisierung „Jeden Morgen Nachfass-Entwürfe für fällige Mandate“ läuft an jedem Werktag am Morgen. Sie sucht Mandate, deren Datum für den nächsten Schritt heute oder früher liegt, und E-Mail-Gespräche, in denen zuletzt der Kunde geschrieben hat, und speichert höchstens drei Antwortentwürfe in diesen Gesprächen. Die Entwürfe warten im Posteingang, bis Max sie gelesen, angepasst und gesendet hat; die Automatisierung sendet nie etwas und überspringt Gespräche, die schon mit einem Entwurf enden.",
   },
   mateReferences: {
     title: "Fusionsreferenzen für Marbach",
