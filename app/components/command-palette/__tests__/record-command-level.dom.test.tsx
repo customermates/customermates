@@ -14,8 +14,8 @@ vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions", () => ({
   getActiveUsersAction: actions.users,
 }));
-vi.mock("@/app/[locale]/(protected)/w/[workspace]/records/actions", () => ({
-  getRecordChoicesAction: actions.choices,
+vi.mock("@/core/stores/root-store.provider", () => ({
+  useRootStore: () => ({ recordActions: { getRecordChoicesAction: actions.choices } }),
 }));
 
 import { Command, CommandInput, CommandList } from "@/components/ui/command";

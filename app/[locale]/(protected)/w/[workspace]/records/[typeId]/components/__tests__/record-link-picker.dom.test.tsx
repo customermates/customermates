@@ -9,11 +9,12 @@ const actions = vi.hoisted(() => ({ choices: vi.fn() }));
 
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("@/components/modal/use-navigation-guard", () => ({ useNavigationGuard: () => undefined }));
-vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({}) }));
+vi.mock("@/core/stores/root-store.provider", () => ({
+  useRootStore: () => ({ recordActions: { getRecordChoicesAction: actions.choices } }),
+}));
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions", () => ({
   getActiveUsersAction: vi.fn(),
 }));
-vi.mock("../../../actions", () => ({ getRecordChoicesAction: actions.choices }));
 
 import { SEARCH_DEBOUNCE_MS } from "@/core/utils/debounce";
 import { RecordLinkPicker } from "../record-inline-field";
