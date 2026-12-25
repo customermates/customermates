@@ -1298,7 +1298,7 @@
       "when": "Wenn"
     },
     "canvas": {
-      "addAfter": "Schritt nach „{step}“ einfügen",
+      "addAfter": "Schritt nach „{step}“ hinzufügen",
       "addStep": "Schritt hinzufügen",
       "agentPlaceholder": "Schreib, was der Agent tun soll",
       "agentStep": "Agent fragen",

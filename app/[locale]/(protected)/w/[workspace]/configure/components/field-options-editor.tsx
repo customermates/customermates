@@ -398,7 +398,7 @@ export const FieldOptionsEditor = observer(function FieldOptionsEditor({ store }
       store.form.choices.options.find((option) => option.id === id)?.label.trim() || t("RecordModel.option"),
   );
   const [adding, setAdding] = useState(false);
-  const editor =useRef<HTMLDivElement>(null);
+  const editor = useRef<HTMLDivElement>(null);
   const focusAfterRemoval = useFocusAfterRemoval();
   const refocus = (selector: string, index: number) =>
     focusAfterRemoval({
