@@ -30,6 +30,14 @@ export function useTextFieldLock({ disabled, readOnly }: { disabled?: boolean; r
   return { isDisabled, isLocked, isReadOnly: !isDisabled && (isLocked || isSaving) };
 }
 
+export function useChoiceFieldLock({ disabled, readOnly }: { disabled?: boolean; readOnly?: boolean }) {
+  const store = useAppForm();
+  const isDisabled = Boolean(disabled);
+  const isSaving = !isDisabled && Boolean(store?.isLoading);
+  const isReadOnly = !isDisabled && !isSaving && Boolean(readOnly || store?.isReadOnly);
+  return { isDisabled, isSaving, isReadOnly, canEdit: !isDisabled && !isSaving && !isReadOnly };
+}
+
 export function useResolvedFieldLabel(id: string, label: string | null | undefined) {
   const t = useTranslations();
 
