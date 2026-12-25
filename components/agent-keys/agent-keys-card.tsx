@@ -79,13 +79,13 @@ export const AgentKeysCard = observer(({ planAllowed }: Props) => {
         </SettingsPanelMessage>
       ) : (
         agentKeysStore.items.map((key) => (
-          <SettingsPanelRow key={key.id} className="flex-wrap sm:flex-nowrap" data-agent-key={key.provider}>
+          <SettingsPanelRow key={key.id} className="flex-wrap" data-agent-key={key.provider}>
             <SettingsPanelLogo>
               <AiClientLogo provider={PROVIDER_LOGOS[key.provider]} />
             </SettingsPanelLogo>
 
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="flex min-w-0 items-center gap-2">
+            <span className="flex min-w-0 flex-1 basis-48 flex-col gap-0.5">
+              <span className="flex min-w-0 flex-wrap items-center gap-x-2">
                 <span className="truncate text-sm font-medium">{key.label}</span>
 
                 <span className="shrink-0 text-xs text-muted-foreground">{agentProviderLabel(t, key.provider)}</span>

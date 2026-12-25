@@ -77,7 +77,7 @@ function ConfigureGroup({
   children: ReactNode;
 }) {
   return (
-    <section aria-label={title} className="flex flex-col gap-3">
+    <section aria-label={title} className="@container/group flex flex-col gap-3">
       {description && <p className="text-sm text-muted-foreground">{description}</p>}
 
       {framed ? <div className="overflow-hidden rounded-lg border border-border">{children}</div> : children}
@@ -87,14 +87,14 @@ function ConfigureGroup({
 
 function RowContent({ label, detail, status }: { label: string; detail?: string; status?: string | null }) {
   return (
-    <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-4">
-      <span className="flex min-w-0 items-center gap-2 sm:w-2/5 sm:shrink-0">
+    <span className="flex min-w-0 flex-1 flex-col gap-0.5 @lg/group:flex-row @lg/group:items-center @lg/group:gap-4">
+      <span className="flex min-w-0 flex-wrap items-center gap-x-2 @lg/group:w-2/5 @lg/group:shrink-0">
         <span className="truncate text-sm font-medium">{label}</span>
 
         {status && <span className="shrink-0 text-xs text-muted-foreground">{status}</span>}
       </span>
 
-      {detail && <span className="min-w-0 truncate text-xs text-muted-foreground sm:text-sm">{detail}</span>}
+      {detail && <span className="min-w-0 truncate text-xs text-muted-foreground @lg/group:text-sm">{detail}</span>}
     </span>
   );
 }
@@ -190,8 +190,8 @@ const GeneralSummary = observer(function GeneralSummary({ type }: { type: Record
   return (
     <dl className="divide-y divide-border">
       {rows.map(([label, value]) => (
-        <div key={label} className="flex flex-col gap-0.5 px-4 py-2.5 sm:flex-row sm:gap-4">
-          <dt className="text-sm text-muted-foreground sm:w-2/5 sm:shrink-0">{label}</dt>
+        <div key={label} className="flex flex-col gap-0.5 px-4 py-2.5 @lg/group:flex-row @lg/group:gap-4">
+          <dt className="text-sm text-muted-foreground @lg/group:w-2/5 @lg/group:shrink-0">{label}</dt>
 
           <dd className="min-w-0 text-sm break-words">{value}</dd>
         </div>
