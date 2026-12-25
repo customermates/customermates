@@ -148,7 +148,7 @@ export class MessagingThreadDetailStore extends BaseStore {
       const matchesColdThread = coldTarget
         ? !composer.form.threadId &&
           isDraftThreadId(thread.unipileThreadId) &&
-          (!coldTarget.draftThreadId || coldTarget.draftThreadId === thread.id)
+          (!coldTarget.draftThreadId || coldTarget.draftThreadId === thread.id || composer.belongsTo(thread.id))
         : false;
       return (
         (composer.form.threadId === thread.id || matchesColdThread) &&

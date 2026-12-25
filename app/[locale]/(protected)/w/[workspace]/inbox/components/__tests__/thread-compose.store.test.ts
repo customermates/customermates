@@ -1810,16 +1810,96 @@ describe("ThreadComposeStore message field", () => {
       );
     });
 
-    it("saves the next email in a conversation of its own", async () => {
-      actions.sendEmailAction.mockResolvedValue({ ok: true, data: { ...sentResult(null), threadId: OTHER_THREAD_ID } });
-      const { store } = openDraftConversation(MessagingProvider.google, false);
-      store.onChange("subject", "First subject");
-      await typeAndSend(store, "First email");
+    it("changes the draft it shows also after another message was sent", async () => {
+      actions.startChatAction.mockResolvedValue(outcomeUnknown);
+      const { detail, store } = openDraftConversation(MessagingProvider.linkedin);
+      await typeAndSend(store, "First message");
+      await typeAndSave(store, "For later");
+      await typeAndSend(store, "For now");
 
-      store.onChange("subject", "Second subject");
-      await typeAndSave(store, "Second email");
+      store.loadDraft(detail.messages[1]);
+      await typeAndSave(store, "Said better");
 
-      expect(savedInto()).toEqual([[ACCOUNT_ID, "Second email"]]);
+      expect(savedInto()).toEqual([
+        [ACCOUNT_ID, "For later"],
+        [OWN_DRAFT_THREAD_ID, "Said better"],
+      ]);
+    });
+
+    it("shows a message that was not sent beside the draft it saved before", async () => {
+      actions.startChatAction.mockResolvedValue(outcomeUnknown);
+      const { detail, store } = openDraftConversation(MessagingProvider.linkedin);
+      await typeAndSend(store, "First message");
+      await typeAndSave(store, "For later");
+
+      await typeAndSend(store, "For now");
+
+      expect(detail.messages.map(({ id, bodyText }) => [bodyText, detail.messageStatus[id]])).toEqual([
+        ["First message", "failed"],
+        ["For later", undefined],
+        ["For now", "failed"],
+      ]);
+    });
+
+    describe("by email", () => {
+      const firstEmailSent = async () => {
+        actions.sendEmailAction.mockResolvedValueOnce({
+          ok: true,
+          data: { ...sentResult(null), threadId: OTHER_THREAD_ID },
+        });
+        const harness = openDraftConversation(MessagingProvider.google, false);
+        harness.store.onChange("subject", "First subject");
+        await typeAndSend(harness.store, "First email");
+        return harness;
+      };
+
+      it("saves every next one in a conversation of its own and leaves the page as it is", async () => {
+        const { detail, store } = await firstEmailSent();
+        const shown = detail.messages;
+
+        for (const body of ["Second email", "Third email"]) {
+          store.onChange("subject", "Next subject");
+          await typeAndSave(store, body);
+        }
+
+        expect(savedInto()).toEqual([
+          [ACCOUNT_ID, "Second email"],
+          [ACCOUNT_ID, "Third email"],
+        ]);
+        expect(detail.messages).toEqual(shown);
+      });
+
+      it("lets go of a draft that was changed while it was saved as soon as it is saved again", async () => {
+        const { store } = await firstEmailSent();
+        store.onChange("subject", "Next subject");
+        const saving = typeAndSave(store, "Second email");
+        store.onChange("body", "Second email, said better");
+        await saving;
+        await store.saveDraft();
+
+        store.onChange("subject", "Next subject");
+        await typeAndSave(store, "Third email");
+
+        expect(savedInto()).toEqual([
+          [ACCOUNT_ID, "Second email"],
+          [OWN_DRAFT_THREAD_ID, "Second email, said better"],
+          [ACCOUNT_ID, "Third email"],
+        ]);
+      });
+
+      it("keeps a refused one on the page on which it was written", async () => {
+        const { detail, store } = await firstEmailSent();
+        actions.sendEmailAction.mockResolvedValueOnce(failure);
+        store.onChange("subject", "Next subject");
+        const saving = typeAndSave(store, "Second email");
+        store.onChange("body", "Second email, said better");
+        await saving;
+
+        await store.send();
+
+        expect(detail.messages.at(-1)).toMatchObject({ id: DRAFT_ID, bodyText: "Second email, said better" });
+        expect(detail.messageStatus[DRAFT_ID]).toBe("failed");
+      });
     });
   });
 });

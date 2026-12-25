@@ -54,6 +54,7 @@ function setup() {
       hasComposedContent: false,
       hasUnsavedChanges: false,
       newThreadTarget: null,
+      belongsTo: () => false,
       getPendingMessages: vi.fn(() => []),
       getDeliveryStatus: vi.fn(),
     },
@@ -331,6 +332,24 @@ describe("inbox reconciliation", () => {
     expect(actions.getMessagingThreadAction).toHaveBeenCalledOnce();
     expect(store.thread).toBeNull();
     expect(store.unavailableThreadId).toBe("thread");
+  });
+  it("keeps what is typed on a page whose last draft was saved in a conversation of its own", async () => {
+    const { store } = setup();
+    const cached = detail();
+    cached.thread.unipileThreadId = "draft_synthetic";
+    store.hydrate(cached);
+    Object.assign(store.rootStore.threadComposeStore, {
+      belongsTo: (threadId: string) => threadId === cached.thread.id,
+      hasUnsavedChanges: true,
+      hasComposedContent: true,
+      newThreadTarget: { connectedAccountId: "account", recipients: [], draftThreadId: "own-draft" },
+    });
+    actions.getMessagingThreadAction.mockResolvedValue(null);
+
+    await store.refresh(true);
+
+    expect(store.thread?.id).toBe("thread");
+    expect(store.unavailableThreadId).toBeNull();
   });
   it("does not overwrite a completed mark-read with an older background read", async () => {
     const { store } = setup();

@@ -96,6 +96,7 @@ type ComposedMessage = {
   generation: number;
   authorId: string | null;
   threadId: string;
+  pageThreadId: string | null;
   target: NewThreadTarget | null;
   snapshot: ComposedSnapshot;
   files: File[];
@@ -120,6 +121,11 @@ const DRAFT_BINDING_LOST = new Set<string>([
 
 function isDraftRefusal(code: string | undefined): code is CustomErrorCode {
   return Boolean(code && DRAFT_REFUSAL_CODES.has(code));
+}
+
+function isKeptIn(threadId: string | undefined, { composed, message }: PendingDelivery): boolean {
+  if (threadId === message.messagingThreadId) return true;
+  return Boolean(threadId && message.messagingThreadId) && threadId === composed?.pageThreadId;
 }
 
 function wasNotSent(code: string | undefined): boolean {
@@ -597,7 +603,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
 
   getPendingMessages = (threadId: string): MessagingMessageDto[] =>
     [...this.pendingDeliveries.values()]
-      .filter((delivery) => delivery.message.messagingThreadId === threadId)
+      .filter((delivery) => isKeptIn(threadId, delivery))
       .map((delivery) => delivery.message);
 
   getDeliveryStatus = (messageId: string): "sending" | "failed" | undefined =>
@@ -607,10 +613,10 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     this.rootStore.messagingThreadDetailStore.messages.some((message) => message.id === id);
 
   private displayDelivery = (delivery: PendingDelivery) => {
-    const { id, messagingThreadId } = delivery.message;
+    const { id } = delivery.message;
     const detail = this.rootStore.messagingThreadDetailStore;
     if (this.isShown(id)) detail.replaceMessageById(id, delivery.message);
-    else if (detail.thread?.id === messagingThreadId) detail.appendMessage(delivery.message);
+    else if (isKeptIn(detail.thread?.id, delivery)) detail.appendMessage(delivery.message);
     else return;
     detail.setMessageStatus(id, delivery.status);
   };
@@ -904,6 +910,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     generation: this.composeGeneration,
     authorId: this.rootStore.userStore?.user?.id ?? null,
     threadId: this.form.threadId,
+    pageThreadId: this.replyThreadId,
     target: this.newThreadTarget,
     sourceContextKey: this.sourceContextKey,
     reopen: this.onNewThreadRestore,
@@ -1340,16 +1347,18 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
         sameValues(this.form.cc, snapshot.cc) &&
         sameValues(this.form.bcc, snapshot.bcc) &&
         sameValues(fileIdsOf(this.draftFiles), snapshot.fileIds);
+      const isDone = snapshot.isEmail && draftUnchanged && draft.messagingThreadId !== this.replyThreadId;
       runInAction(() => {
         this.draftConflict = false;
-        if (target && !threadId) this.newThreadTarget = { ...target, draftThreadId: draft.messagingThreadId };
+        if (target && !threadId)
+          this.newThreadTarget = { ...target, draftThreadId: isDone ? undefined : draft.messagingThreadId };
         if (!draftUnchanged) {
           detail.removeMessageById(draft.id);
           this.editingDraftId = draft.id;
           this.editingDraftRevision = draft.draftRevision;
           return;
         }
-        if (draftThreadId || this.replyThreadId) {
+        if (draftThreadId || (this.replyThreadId && !snapshot.isEmail)) {
           if (this.isShown(draft.id)) detail.replaceMessageById(draft.id, draft);
           else detail.appendMessage(draft);
         }
@@ -1402,6 +1411,8 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
       this.draftFiles = draftFilesOf(draft);
       this.editingDraftId = draft.id;
       this.editingDraftRevision = draft.draftRevision;
+      if (this.newThreadTarget && this.isNewThread)
+        this.newThreadTarget = { ...this.newThreadTarget, draftThreadId: draft.messagingThreadId };
       this.draftConflict = false;
       this.cursorVersion += 1;
       this.rootStore.messagingThreadDetailStore.removeMessageById(draft.id);
