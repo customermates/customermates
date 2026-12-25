@@ -3210,7 +3210,7 @@
       "failed": "{count, plural, one {# riga non riuscita} other {# righe non riuscite}}",
       "fields": "Campi",
       "fileHint": "Scegli una cartella di lavoro Excel (.xlsx), un file CSV o un’esportazione JSON di Customermates per questa lista.",
-      "foreignRecordIds": "Nessun record che puoi vedere in questo elenco ha uno degli ID record del file, quindi quella colonna non viene usata.",
+      "foreignRecordIds": "Nessun record che puoi vedere in questa lista ha uno degli ID record del file, quindi quella colonna non viene usata.",
       "importing": "{processed} di {total} record elaborati",
       "importProgress": "Record elaborati",
       "issues": {

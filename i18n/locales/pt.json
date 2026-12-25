@@ -550,7 +550,7 @@
     },
     "errors": {
       "approvalFailed": "Não foi possível entregar a aprovação.",
-      "demo": "O Mate não responde nesta demo compartilhada. Os chats que você vê são exemplos. Crie seu próprio workspace para fazer uma pergunta.",
+      "demo": "O Mate não responde nesta demo compartilhada. Os chats que você vê são exemplos. Crie seu próprio espaço de trabalho para fazer uma pergunta.",
       "limitReached": "Não há créditos de IA suficientes para iniciar outra solicitação.",
       "sendFailed": "O Mate não conseguiu processar sua mensagem.",
       "stopFailed": "Não foi possível interromper o Mate. Ele está se reconectando para que você possa tentar novamente.",
@@ -3563,7 +3563,7 @@
     "errors": {
       "expired": "Esse código expirou. Envie um novo.",
       "invalid": "Esse código não está correto. Confira o e-mail mais recente e tente novamente.",
-      "invalidServerLog": "Esse código não está correto. Use o código mais recente do log do aplicativo.",
+      "invalidServerLog": "Esse código não está correto. Use o código mais recente do log do app.",
       "signedOut": "Sua sessão terminou. Faça login novamente para confirmar seu endereço de e-mail.",
       "tooManyAttempts": "Tentativas erradas demais. Envie um novo código."
     },
@@ -3573,7 +3573,7 @@
     "resend": "Enviar novo código",
     "resendIn": "Novo código em {seconds} s",
     "sent": "Enviamos um novo código para {email}.",
-    "sentToServerLog": "Há um novo código no log do aplicativo.",
+    "sentToServerLog": "Há um novo código no log do app.",
     "submit": "Confirmar"
   },
   "EmailLayout": {
@@ -7139,7 +7139,7 @@
   },
   "VerifyEmailCard": {
     "body": "Digite o código de 6 dígitos que enviamos para <strong>{email}</strong>. Não tem um código válido? Envie um novo.",
-    "bodyServerLog": "Este servidor não tem envio de e-mail configurado. O código de 6 dígitos para <strong>{email}</strong> está no log do aplicativo, onde quem administra o servidor pode lê-lo:",
+    "bodyServerLog": "Este servidor não tem envio de e-mail configurado. O código de 6 dígitos para <strong>{email}</strong> está no log do app, onde quem administra o servidor pode lê-lo:",
     "existingAccountNote": "Se este endereço já tiver uma conta, enviamos um link de login em vez de um código.",
     "existingAccountNoteServerLog": "Se este endereço já tiver uma conta, o log não mostra nenhum código novo. Nesse caso, faça login.",
     "invitationFrom": "Convite de {inviterName}",

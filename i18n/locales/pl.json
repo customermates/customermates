@@ -550,7 +550,7 @@
     },
     "errors": {
       "approvalFailed": "Nie udało się dostarczyć zatwierdzenia.",
-      "demo": "Mate nie odpowiada w tym wspólnym demo. Widoczne czaty to przykłady. Załóż własny workspace, aby zadać pytanie.",
+      "demo": "Mate nie odpowiada w tym wspólnym demo. Widoczne czaty to przykłady. Załóż własną przestrzeń roboczą, aby zadać pytanie.",
       "limitReached": "Zostało za mało kredytów AI, aby rozpocząć kolejną prośbę.",
       "sendFailed": "Nie udało się przetworzyć Twojej wiadomości.",
       "stopFailed": "Nie udało się zatrzymać Mate. Trwa ponowne łączenie, aby można było spróbować ponownie.",
