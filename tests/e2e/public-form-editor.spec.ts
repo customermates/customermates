@@ -8,7 +8,7 @@ import { presetId } from "../../features/records/crm-preset";
 import { postOk, readModel } from "./api";
 import { companyPath } from "./app-paths";
 import { collectPageErrors, expect, test } from "./fixtures";
-import { isRefreshOf } from "./page-refreshes";
+import { isRefreshOf, requestEnd } from "./page-refreshes";
 import { switchTabAndReturn } from "./tabs";
 import { openShareMenu } from "./top-bar";
 import { anonymous } from "./view-sharing-helpers";
@@ -447,7 +447,7 @@ test("keeps what a visitor typed into the form when they come back from another 
   const input = visitor.page.locator("#public-form [data-field-id] input").first();
   await visitor.page.goto(pathname);
   await expectHydrated(input);
-  const refreshed = visitor.page.waitForEvent("requestfinished", (request) => isRefreshOf(visitor.page, request));
+  const refreshed = requestEnd(visitor.page, (request) => isRefreshOf(visitor.page, request));
   await switchTabAndReturn(visitor.page);
   await refreshed;
 
