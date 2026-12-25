@@ -382,6 +382,13 @@ describe("PublicFormView answers", () => {
 
     expect(container.querySelector<HTMLInputElement>(`#public-form-field-${NAME_FIELD}`)?.value).toBe("");
     expect(container.querySelector("#public-form-submit")).not.toBeNull();
+
+    fill();
+    await submit();
+    const [first, second] = onSubmit.mock.calls.map(([input]) => (input as { fillId?: string }).fillId);
+    expect(first).toMatch(/^[0-9a-f-]{36}$/u);
+    expect(second).toMatch(/^[0-9a-f-]{36}$/u);
+    expect(second).not.toBe(first);
   });
 
   it.each([
