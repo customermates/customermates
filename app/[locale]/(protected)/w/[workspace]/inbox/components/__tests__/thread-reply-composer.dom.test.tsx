@@ -612,6 +612,103 @@ describe("the reply to an email", () => {
   });
 });
 
+describe("the message field of a record", () => {
+  const TEXT = "Not sent yet";
+
+  function write(provider: MessagingProvider, body: string) {
+    act(() => {
+      store.initializeNewThread({
+        sourceContextKey: "record:1",
+        provider,
+        connectedAccountId: ACCOUNT_ID,
+        recipients: [{ identifier: RECIPIENT, displayName: null }],
+      });
+      store.onChange("body", body);
+    });
+  }
+
+  function openWindow(provider: MessagingProvider, state = "open") {
+    act(() =>
+      root.render(
+        <>
+          <input id="elsewhere" />
+
+          <button id="opener" type="button" />
+
+          <div data-state={state}>
+            <ThreadReplyComposer bare provider={provider} />
+          </div>
+        </>,
+      ),
+    );
+  }
+
+  it.each([
+    { provider: MessagingProvider.linkedin, shown: field },
+    { provider: MessagingProvider.google, shown: emailField },
+  ])("opens with the cursor behind a $provider text that came back", ({ provider, shown }) => {
+    write(provider, TEXT);
+
+    openWindow(provider);
+
+    expect(shown().value).toBe(TEXT);
+    expect(document.activeElement).toBe(shown());
+    if (provider === MessagingProvider.linkedin) expect(field().selectionStart).toBe(TEXT.length);
+  });
+
+  it("leaves the focus where it is when it opens empty", () => {
+    write(MessagingProvider.linkedin, "");
+
+    openWindow(MessagingProvider.linkedin);
+
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it("does not open the keyboard of a phone for a text that came back", () => {
+    onPhone();
+    write(MessagingProvider.linkedin, TEXT);
+
+    openWindow(MessagingProvider.linkedin);
+
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it("gives the cursor back once a draft could not be saved", async () => {
+    write(MessagingProvider.linkedin, TEXT);
+    openWindow(MessagingProvider.linkedin);
+    actions.saveDraftAction.mockResolvedValueOnce({ ok: false, error: { errors: ["Synthetic refusal"] } });
+    act(() => field().blur());
+
+    await act(() => store.saveDraft());
+
+    expect(document.activeElement).toBe(field());
+  });
+
+  it("does not pull the cursor into a window that is closing", () => {
+    write(MessagingProvider.linkedin, TEXT);
+    openWindow(MessagingProvider.linkedin);
+    act(() => field().blur());
+    openWindow(MessagingProvider.linkedin, "closed");
+
+    act(() => void store.send());
+
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it("does not take the cursor from somebody who writes elsewhere", () => {
+    openWindow(MessagingProvider.linkedin);
+    write(MessagingProvider.linkedin, "");
+    element("elsewhere").focus();
+
+    write(MessagingProvider.linkedin, TEXT);
+    act(() => {
+      store.cursorVersion++;
+    });
+
+    expect(document.activeElement).toBe(element("elsewhere"));
+  });
+});
+
 describe("the reply while a record is open over its conversation", () => {
   const OTHER = "To another person";
 

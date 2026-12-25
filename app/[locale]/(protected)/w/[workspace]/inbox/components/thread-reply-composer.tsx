@@ -39,7 +39,7 @@ import {
   FOCUS_IN_FRAME_CLASS,
   FOCUS_OPENER_CLASS,
 } from "@/components/ui/focus-line";
-import { focusLost } from "@/components/ui/late-focus";
+import { focusLost, writesElsewhere } from "@/components/ui/late-focus";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/core/utils/cn";
 import { useRootStore } from "@/core/stores/root-store.provider";
@@ -136,10 +136,11 @@ export const ThreadReplyComposer = observer(
     const [emojiOpen, setEmojiOpen] = useState(false);
     const isEmail = isEmailProvider(provider);
     const { cursorVersion } = threadComposeStore;
-    const isOwn = threadComposeStore.belongsTo(threadId);
-    const isOpen = isOwn && threadComposeStore.isOpen;
+    const isOwn = bare || threadComposeStore.belongsTo(threadId);
+    const isOpen = isOwn && (bare || threadComposeStore.isOpen);
     const isLent = !isOwn && (threadComposeStore.isDetachedNewThread || Boolean(recordWorkspaceStore.editor?.isOpen));
-    const shown = useRef({ isOpen: isOpen && threadComposeStore.form.threadId === threadId, cursorVersion });
+    const wasOpen = bare ? !threadComposeStore.hasComposedContent : threadComposeStore.form.threadId === threadId;
+    const shown = useRef({ isOpen: isOpen && wasOpen, cursorVersion });
 
     useEffect(() => {
       mounted.current = true;
@@ -231,12 +232,14 @@ export const ThreadReplyComposer = observer(
       shown.current = { isOpen, cursorVersion };
       if (!isOwn || (!opened && !asked)) return;
       const composer = composerRef.current;
-      if (!focusLost(composer) && !composer?.contains(document.activeElement)) return;
+      const mayMove = bare && opened ? !writesElsewhere(composer) : focusLost(composer);
+      if (!mayMove && !composer?.contains(document.activeElement)) return;
+      if (composer?.closest('[data-state="closed"]')) return;
       if (!isOpen) {
         replyButtonRef.current?.focus();
         return;
       }
-      if (touchInput && (isEmail || !opened)) return;
+      if (touchInput && (bare || isEmail || !opened)) return;
       if (isEmail) {
         emailEditorRef.current?.focus();
         return;
@@ -244,9 +247,9 @@ export const ThreadReplyComposer = observer(
       const field = composer?.querySelector("textarea");
       field?.focus();
       if (opened) field?.setSelectionRange(field.value.length, field.value.length);
-    }, [isOwn, isOpen, cursorVersion, touchInput, isEmail]);
+    }, [bare, isOwn, isOpen, cursorVersion, touchInput, isEmail]);
 
-    useBottomBarClearance(composerRef, isOpen && !isEmail);
+    useBottomBarClearance(composerRef, isOpen && !bare && !isEmail);
 
     function handleKeyDown(event: React.KeyboardEvent<HTMLTextAreaElement>) {
       if (isShortcutPress(event.nativeEvent, "save")) {
@@ -643,7 +646,7 @@ export const ThreadReplyComposer = observer(
       </AppForm>
     );
 
-    if (bare) return form;
+    if (bare) return <div ref={composerRef}>{form}</div>;
 
     return (
       <div ref={composerRef} className="bg-background shrink-0 px-4 pt-2 pb-4">
