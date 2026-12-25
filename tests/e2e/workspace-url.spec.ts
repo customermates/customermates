@@ -207,6 +207,7 @@ test("an address that does not exist stays in the workspace, names the page and 
     const response = await page.goto(appPath(workspace.slug, path));
     expect(response?.status(), path).toBe(404);
     await expect(page.getByRole("heading", { name: NOT_FOUND, exact: true })).toBeVisible();
+    await expect(page, path).toHaveTitle(englishMessages.NotFoundPage.documentTitle);
     await expect(breadcrumb.getByText(NOT_FOUND, { exact: true })).toBeVisible();
     await expect(breadcrumb.locator("[data-entity-crumb-loading]")).toHaveCount(0);
   }
