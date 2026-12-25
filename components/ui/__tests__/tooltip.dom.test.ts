@@ -19,6 +19,9 @@ afterEach(() => {
 });
 
 const nextFrame = () => act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
+const pageAtRest = async () => {
+  for (let frame = 0; frame < 3; frame += 1) await nextFrame();
+};
 const shownTexts = () =>
   [...document.querySelectorAll('[data-slot="tooltip-content"]')].map((content) => content.firstChild?.textContent);
 
@@ -46,7 +49,7 @@ describe("TooltipContent", () => {
     vi.spyOn(control, "matches").mockReturnValue(keyboardFocus);
     vi.spyOn(control.parentElement, "matches").mockReturnValue(false);
     act(() => control.focus());
-    await nextFrame();
+    await pageAtRest();
     expect(document.querySelector('[data-slot="tooltip-content"]') !== null).toBe(keyboardFocus);
     act(() => root.unmount());
   });
@@ -82,7 +85,7 @@ describe("TooltipContent", () => {
     if (!control) throw new Error("Nested tooltip fixture is missing");
     vi.spyOn(control, "matches").mockReturnValue(true);
     act(() => control.focus());
-    await nextFrame();
+    await pageAtRest();
     const contents = shownTexts();
     act(() => root.unmount());
     expect(contents).toEqual([innerHasContent ? "Inner name" : "Outer name"]);
@@ -113,18 +116,50 @@ describe("TooltipContent", () => {
       });
       return { controls, unmount: () => act(() => root.unmount()) };
     }
-    const scroll = () => act(() => void document.dispatchEvent(new Event("scroll")));
+    const scroll = (target: Node = document) => act(() => void target.dispatchEvent(new Event("scroll")));
 
-    it("shows although the page scrolls to the control that took the focus, and closes on the next scroll", async () => {
-      const { controls, unmount } = renderControls("below the fold");
+    it.each([0, 1, 2])(
+      "shows although the page scrolls to the control %i frames after the focus, and closes on the next scroll",
+      async (late) => {
+        const { controls, unmount } = renderControls("below the fold");
+
+        act(() => controls[0].focus());
+        for (let frame = 0; frame < late; frame += 1) await nextFrame();
+        scroll();
+        await pageAtRest();
+        expect(shownTexts()).toEqual(["below the fold"]);
+
+        scroll();
+        expect(shownTexts()).toEqual([]);
+        unmount();
+      },
+    );
+
+    it("waits until a longer way to the control has come to its end", async () => {
+      const { controls, unmount } = renderControls("far below the fold");
 
       act(() => controls[0].focus());
-      scroll();
-      await nextFrame();
-      expect(shownTexts()).toEqual(["below the fold"]);
-
-      scroll();
+      for (let frame = 0; frame < 10; frame += 1) {
+        scroll();
+        await nextFrame();
+      }
       expect(shownTexts()).toEqual([]);
+
+      await pageAtRest();
+      expect(shownTexts()).toEqual(["far below the fold"]);
+      unmount();
+    });
+
+    it("does not wait for something else that scrolls", async () => {
+      const { controls, unmount } = renderControls("in view");
+      const elsewhere = document.body.appendChild(document.createElement("div"));
+
+      act(() => controls[0].focus());
+      for (let frame = 0; frame < 3; frame += 1) {
+        scroll(elsewhere);
+        await nextFrame();
+      }
+      expect(shownTexts()).toEqual(["in view"]);
       unmount();
     });
 
@@ -134,7 +169,7 @@ describe("TooltipContent", () => {
       act(() => {
         for (const control of controls) control.focus();
       });
-      await nextFrame();
+      await pageAtRest();
       expect(shownTexts()).toEqual(["reached"]);
       unmount();
     });

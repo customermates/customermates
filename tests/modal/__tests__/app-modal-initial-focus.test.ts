@@ -41,7 +41,8 @@ function renderModal(actions: AppModalActions | undefined, body: ReactNode) {
 
 async function focusUntilTooltip(control: HTMLElement) {
   act(() => control.focus());
-  await act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
+  for (let frame = 0; frame < 3; frame += 1)
+    await act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
 }
 
 function dialog() {
