@@ -116,6 +116,96 @@ describe("Editor", () => {
   });
 });
 
+describe("Tab in a text", () => {
+  beforeEach(() => {
+    const rects = { getClientRects: () => [], getBoundingClientRect: () => new DOMRect() };
+    Object.assign(Range.prototype, rects);
+    Object.assign(Text.prototype, rects);
+  });
+
+  const paragraph = (text: string) => ({ type: "paragraph", content: [{ type: "text", text }] });
+  const list = {
+    type: "bulletList",
+    content: ["One", "Two"].map((text) => ({ type: "listItem", content: [paragraph(text)] })),
+  };
+  const table = {
+    type: "table",
+    content: [{ type: "tableRow", content: ["A", "B"].map((c) => ({ type: "tableCell", content: [paragraph(c)] })) }],
+  };
+
+  async function open(block: object) {
+    const container = document.createElement("div");
+    document.body.append(container);
+    const root = createRoot(container);
+    roots.add(root);
+    const onChange = vi.fn();
+    await renderEditor(root, { type: "doc", content: [block, paragraph("The end")] }, onChange);
+    const text = container.querySelector<HTMLElement & { editor: TiptapEditor }>(".ProseMirror");
+    if (!text) throw new Error("Missing Notes editor");
+    text.tabIndex = 0;
+    act(() => text.focus());
+    const place = (word: string) =>
+      act(() => {
+        text.editor.state.doc.descendants((node, position) => {
+          if (node.text === word) text.editor.commands.setTextSelection(position);
+        });
+      });
+    const press = (key: string, shiftKey = false) => {
+      const event = new KeyboardEvent("keydown", { key, shiftKey, bubbles: true, cancelable: true });
+      act(() => void text.dispatchEvent(event));
+      return event;
+    };
+    return { onChange, place, press, text };
+  }
+
+  it.each([
+    ["a list", list, "Two"],
+    ["a table", table, "A"],
+  ])("leaves %s until somebody writes in it, and again after Escape", async (_name, block, word) => {
+    const { onChange, place, press, text } = await open(block);
+    const overlay = vi.fn();
+    document.addEventListener("keydown", overlay);
+    place(word);
+    const before = text.innerHTML;
+
+    expect(press("Tab").defaultPrevented).toBe(false);
+    expect(press("Tab", true).defaultPrevented).toBe(false);
+    expect(text.innerHTML).toBe(before);
+    expect(text.hasAttribute("data-local-escape")).toBe(false);
+
+    press("ArrowRight");
+    expect(text.hasAttribute("data-local-escape")).toBe(true);
+    overlay.mockClear();
+    expect(press("Escape").defaultPrevented).toBe(true);
+    expect(overlay).not.toHaveBeenCalled();
+    expect(press("Tab").defaultPrevented).toBe(false);
+    expect(onChange).not.toHaveBeenCalled();
+
+    press("ArrowRight");
+    const written = text.editor.state.toJSON();
+    expect(press("Tab").defaultPrevented).toBe(true);
+    expect(text.editor.state.toJSON()).not.toEqual(written);
+
+    act(() => text.blur());
+    act(() => text.focus());
+    expect(press("Tab").defaultPrevented).toBe(false);
+    document.removeEventListener("keydown", overlay);
+  });
+
+  it("moves on inside a table that was just put in from a menu", async () => {
+    const { press, text } = await open(paragraph("Start"));
+    act(() => void text.editor.chain().focus().insertTable({ rows: 2, cols: 2 }).run());
+    expect(press("Tab").defaultPrevented).toBe(true);
+  });
+
+  it("leaves Escape to the window outside of lists and tables", async () => {
+    const { place, press } = await open(list);
+    place("The end");
+    press("ArrowRight");
+    expect(press("Escape").defaultPrevented).toBe(false);
+  });
+});
+
 describe("Editor images", () => {
   afterEach(() => forgetLoadedRemoteImages());
 

@@ -23,6 +23,7 @@ import { BubbleMenu } from "./bubble-menu";
 import { FormattingToolbar } from "./formatting-toolbar";
 import { type EditorAnchorRect } from "./use-editor-anchor";
 import { SlashMenu } from "./slash-menu";
+import { TabKey } from "./tab-key-extension";
 import { TableMenu } from "./table-menu";
 
 import { cn } from "@/core/utils/cn";
@@ -109,6 +110,7 @@ export function Editor({
     extensions: [
       ...editorExtensions((host) => t("Editor.loadRemoteImage", { host })),
       ...(headingIdPrefix ? [headingAnchors(headingIdPrefix)] : []),
+      TabKey,
       Placeholder.configure({
         placeholder: t("Editor.placeholder"),
       }),
