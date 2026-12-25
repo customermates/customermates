@@ -121,6 +121,18 @@ describe("EntityDetailPanels resizable layout", () => {
     expect(grid(element).style.getPropertyValue("--panel-grid-template")).not.toBe(STORED_TEMPLATE);
   });
 
+  it("scrolls the control with the keyboard clear of the bar with Cancel and Save", () => {
+    const element = container();
+    const root = createRoot(element);
+    roots.push(root);
+    act(() => root.render(view({ initial: STORED, p13nId: undefined, persistenceScope: "user-bar" })));
+
+    const room = "scroll-pb-[var(--unsaved-changes-bar-space,0px)]";
+    const panel = element.querySelector('[data-detail-panel="details"]');
+    expect(panel?.classList.contains(room)).toBe(true);
+    expect(grid(element).parentElement?.classList.contains(room)).toBe(true);
+  });
+
   it("keeps demo resizing local without a personalization write", async () => {
     const element = container();
     const root = createRoot(element);

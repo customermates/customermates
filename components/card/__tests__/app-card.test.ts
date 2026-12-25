@@ -29,6 +29,12 @@ describe("AppCard", () => {
     expect(markup).not.toMatch(/data-slot="card-(?:header|footer)"[^>]*\bborder-[tb]\b/);
   });
 
+  it("scrolls the control with the keyboard clear of the bar with Cancel and Save", () => {
+    const markup = renderToStaticMarkup(createElement(AppCardBody, null, "Body"));
+
+    expect(markup).toContain("scroll-pb-[var(--unsaved-changes-bar-space,0px)]");
+  });
+
   it("still allows an intentional caller background override", () => {
     const markup = renderToStaticMarkup(createElement(AppCard, { className: "bg-transparent" }, "Content"));
     const root = markup.match(/^<div[^>]+>/)?.[0] ?? "";
