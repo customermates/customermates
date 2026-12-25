@@ -70,7 +70,6 @@
   "components/forms/form-input-chips.tsx": 2,
   "components/forms/form-textarea.tsx": 1,
   "components/map/map-marker-layer.tsx": 2,
-  "components/marketing/live-demo-link.tsx": 1,
   "components/marketing/templates/template-copy-prompt.tsx": 1,
   "components/marketing/templates/template-gallery.tsx": 2,
   "components/modal/app-modal-action.tsx": 1,

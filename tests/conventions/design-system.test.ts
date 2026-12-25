@@ -444,7 +444,7 @@ const TITLE_PROP_COMPONENTS = new Set([
 const TITLE_EXEMPT_TAGS = new Set(["iframe", "title", "svg"]);
 const TITLE_READERS = new Set([...TITLE_PROP_COMPONENTS, ...TITLE_EXEMPT_TAGS]);
 /** Parts that hand every attribute on to the element they draw. */
-const ATTRIBUTES_HANDED_ON = new Set(["AppImage", "AppLink", "Button", "IntlLink"]);
+const ATTRIBUTES_HANDED_ON = new Set(["AppLink", "Button", "IntlLink", "ThemedImage"]);
 
 /** The public pages have many parts with a heading they call `title`, so there only these tags count. */
 const drawsItsTitleAsHint = (tag: string) =>

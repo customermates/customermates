@@ -6,7 +6,7 @@ import { FOCUS_GROUP_CLASS } from "@/components/ui/focus-line";
 import { ButtonSpinner } from "@/components/ui/spinner";
 import { cn } from "@/core/utils/cn";
 
-const AREA_CLASS = "group absolute inset-0 z-10 flex items-end justify-center p-4 outline-none";
+const AREA_CLASS = "group z-10 flex items-end justify-center p-4 outline-none";
 
 function LiveDemoPill({ icon, label }: { icon: ReactNode; label: string }) {
   return (
@@ -35,7 +35,7 @@ export function LiveDemoLink({ embed, href, label }: LinkProps) {
       data-live-demo-link
       className={cn(
         AREA_CLASS,
-        "no-underline max-sm:bg-[linear-gradient(to_top,color-mix(in_oklab,var(--background)_88%,transparent),transparent_30%)]",
+        "absolute inset-0 no-underline max-sm:bg-[linear-gradient(to_top,color-mix(in_oklab,var(--background)_88%,transparent),transparent_30%)]",
         embed && "lg:hidden lg:noscript:flex",
       )}
       href={href}
@@ -60,7 +60,7 @@ export function LiveDemoButton({ isLoading, label, ref, onClick }: ButtonProps) 
       ref={ref}
       data-live-demo-button
       aria-busy={isLoading || undefined}
-      className={cn(AREA_CLASS, "cursor-pointer max-lg:hidden noscript:hidden")}
+      className={cn(AREA_CLASS, "absolute inset-0 cursor-pointer max-lg:hidden noscript:hidden")}
       type="button"
       onClick={onClick}
     >
