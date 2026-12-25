@@ -701,8 +701,10 @@ describe("StartRoutineRunInteractor", () => {
     expect(text).not.toContain("Confidential margin");
   });
 
-  it("starts the turn in a routine-origin conversation", async () => {
-    const { repo, conversations, sendAgentMessage, filterMatcher } = startFixtures();
+  it("starts the turn in a routine-origin conversation, in the routine's time zone", async () => {
+    const { repo, conversations, sendAgentMessage, filterMatcher } = startFixtures({
+      routine: { timezone: "Europe/Berlin" },
+    });
     const interactor = new StartRoutineRunInteractor(
       repo as never,
       conversations as never,
@@ -720,9 +722,10 @@ describe("StartRoutineRunInteractor", () => {
         creditCeilingMicrocents: 10_000_000,
       }),
     );
-    expect(sendAgentMessage.invokeRoutine).toHaveBeenCalledWith(expect.objectContaining({ clientRequestId: RUN_ID }), {
-      untrustedOrigin: false,
-    });
+    expect(sendAgentMessage.invokeRoutine).toHaveBeenCalledWith(
+      expect.objectContaining({ clientRequestId: RUN_ID, timeZone: "Europe/Berlin" }),
+      { untrustedOrigin: false },
+    );
     expect(conversations.createAndLinkRoutineConversationForRun).toHaveBeenCalledBefore(sendAgentMessage.invokeRoutine);
   });
 

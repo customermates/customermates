@@ -1,6 +1,25 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { callRoute, dueCalls } from "../self-hosted-scheduler.mjs";
+import { callRoute, dueCalls, readyLines } from "../self-hosted-scheduler.mjs";
+
+describe("end of the self-hosted start log", () => {
+  it("names the version and the public address to open, not the one inside the container", () => {
+    expect(readyLines({ version: "1.10.1", baseUrl: "https://crm.example.com/", mailKey: "re_synthetic" })).toEqual([
+      "[customermates] ready: version 1.10.1 at https://crm.example.com, new accounts register at https://crm.example.com/auth/signup",
+    ]);
+    expect(readyLines({ version: "1.10.1", mailKey: "re_synthetic" })[0]).toContain(" at http://localhost:4000,");
+  });
+
+  it("says where the confirmation codes are while no mail key is set", () => {
+    for (const mailKey of [undefined, "", "  ", "XXX"]) {
+      const lines = readyLines({ version: "1.10.1", baseUrl: "http://localhost:4000", mailKey });
+
+      expect(lines).toHaveLength(2);
+      expect(lines[1]).toContain("RESEND_API_KEY is not set");
+      expect(lines[1]).toContain("confirmation codes appear in this log");
+    }
+  });
+});
 
 describe("self-hosted scheduler", () => {
   it("calls record deliveries on every tick and the lifecycle once per UTC day from 03:00", () => {

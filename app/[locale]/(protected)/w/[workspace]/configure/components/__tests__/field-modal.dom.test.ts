@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { RootStore } from "@/core/stores/root.store";
 import { RootStoreContext } from "@/core/stores/root-store.provider";
+import { parseLocalizedNumberToCanonical } from "@/core/utils/localized-number";
 import { createCrmPreset, presetId } from "@/features/records/crm-preset";
 
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
@@ -59,9 +60,9 @@ afterEach(() => {
   host.remove();
 });
 
-function show(store: FieldModalStore) {
+function show(store: FieldModalStore, stores = rootStore) {
   const modal = createElement(FieldModal, { store, onDeleted: vi.fn() });
-  act(() => root.render(createElement(RootStoreContext.Provider, { value: rootStore }, modal)));
+  act(() => root.render(createElement(RootStoreContext.Provider, { value: stores }, modal)));
 }
 
 function sectionTitle(title: string) {
@@ -103,6 +104,30 @@ describe("a field with choices", () => {
 
     expect(store.error).toBeUndefined();
     expect(section("RecordModel.options")?.getAttribute("data-state")).toBe("open");
+  });
+
+  it("reads the number of a choice in the notation of the person", () => {
+    const german = {
+      ...rootStore,
+      intlStore: {
+        ...rootStore.intlStore,
+        parseNumberToCanonical: (value: string) => parseLocalizedNumberToCanonical(value, "de-DE"),
+      },
+    } as unknown as RootStore;
+    const store = new FieldModalStore(german, createCrmPreset(company), vi.fn());
+    store.edit(store.model, id("service"), null, { valueType: "select", label: "Kind" });
+    store.addAttributeColumn("price", "number");
+    store.addOption();
+    const column = store.form.choices.columns[0].id;
+    show(store, german);
+
+    const input = host.querySelector<HTMLInputElement>(`[id="choices.options.0.cells.${column}"]`);
+    act(() => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, "1.500");
+      input?.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    expect(store.form.choices.options[0].cells[column]).toBe("1500");
   });
 });
 

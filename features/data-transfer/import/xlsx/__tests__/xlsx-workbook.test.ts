@@ -6,6 +6,7 @@ import ExcelJS from "exceljs";
 import * as XLSX from "xlsx";
 import { describe, expect, it } from "vitest";
 
+import { neutralizeFormula } from "@/features/data-transfer/export/record-workbook";
 import macFixtures from "@/tests/fixtures/spreadsheet-import/mac-2026-11-02/manifest.json";
 
 import { isSpreadsheetFileName, readSpreadsheetWorkbook, readXlsxWorkbook, xlsxCellValue } from "../xlsx-workbook";
@@ -46,6 +47,18 @@ describe("xlsx workbook reading", () => {
     expect(projects.rows.map((row) => row.sheetRow)).toEqual([2, 4]);
     expect(projects.rows[0].cells).toEqual(["Atlas", new Date(Date.UTC(2026, 0, 2)), 1200.5, "Site", 2401]);
     expect(projects.rows[1].cells).toEqual(["=SUM(1)", null, null, null, null]);
+  });
+
+  it("reads every text back as the Excel export was given it", async () => {
+    const texts = ["=1+1", "+49 621 123456", "- called\n- wants an offer", "@ada", "'quoted'", "plain"];
+    const result = await readXlsxWorkbook(
+      await buffer((workbook) => {
+        const list = workbook.addWorksheet("List");
+        list.addRow(["Note"]);
+        for (const text of texts) list.addRow([neutralizeFormula(text)]);
+      }),
+    );
+    expect(result.ok && result.workbook.sheets[0].rows.map((row) => row.cells[0])).toEqual(texts);
   });
 
   it("rejects unreadable and empty workbooks", async () => {

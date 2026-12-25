@@ -30,7 +30,7 @@ Customermates is source-available (fair-code), geen open source. Code buiten `ee
 
 Elke zelf gehoste installatie gebruikt de functieset van Starter. Deze functies die alleen in de cloud bestaan, blijven uit, ook als je daarnaast voor een cloudabonnement betaalt: gekoppelde berichtenaccounts (e-mail, LinkedIn, WhatsApp, Instagram, Telegram, Messenger), de gedeelde Inbox, gekoppelde agenda's en hun afspraken, afspraken plannen en boekingspagina's, de gehoste assistent Mate met zijn gehoste AI-credits, Routines, die Mate uitvoert, en de AI-setup in de onboarding, zodat een nieuwe werkruimte zonder lijsten begint. Externe AI-clients werken nog steeds via MCP met je eigen AI-provider. Enterprise-SSO (SAML) en white-labeling zijn in geen van beide implementatiemodellen geïmplementeerd.
 
-De app verbergt wat niet van toepassing is: de zijbalk toont geen Inbox of Routines, maar wel Automatiseringen, Instellingen heeft geen pagina Facturering of Kanalen & agenda's, en de roleditor verbergt de rij **Inboxberichten** en noemt de rij voor routines **Automatiseringen**. Als je een van die pagina's via de URL opent, kom je terug op het Dashboard.
+De app verbergt wat niet van toepassing is: de zijbalk toont geen Inbox, Automatiseringen biedt geen routines aan, Instellingen heeft geen pagina Facturering, **Koppelingen** heeft geen onderdeel **Inbox & agenda**, en de roleditor verbergt de rij **Inboxberichten**. Als je de Inbox of de pagina Facturering via de URL opent, kom je terug op het Dashboard.
 
 Al het andere werkt zoals in de cloud: lijsten en weergaven, Excel-import en -export, Datamodel, dashboardwidgets, leden en rollen, het Activiteitenlog, REST, webhooks en MCP.
 
@@ -38,7 +38,7 @@ Een zelf gehoste instantie blijft buiten zoekmachines: haar `robots.txt` blokkee
 
 ## Hoe installeer ik Customermates en host ik het zelf met Docker Compose? [#how-do-i-install-customermates-with-docker-compose]
 
-Je hebt Docker met Docker Compose v2 nodig; de image is gebouwd voor `linux/amd64` en `linux/arm64`. Een domeinnaam is alleen nodig voor HTTPS.
+Je hebt Docker met Docker Compose v2 nodig, 2 GB geheugen voor de appcontainer en 15 GB vrije schijfruimte. De image is gebouwd voor `linux/amd64` en `linux/arm64`; de download is ongeveer 1 GB en op schijf neemt de image ongeveer 5 GB in. Een domeinnaam is alleen nodig voor HTTPS.
 
 <Steps>
 <Step title="Haal de twee bestanden op">
@@ -49,17 +49,24 @@ curl -fsSL https://raw.githubusercontent.com/customermates/customermates/main/.e
 ```
 </Step>
 <Step title="Vul .env in">
-Vervang vóór de eerste start de plaatshouderwaarden in `.env`: minimaal `POSTGRES_PASSWORD`, `BETTER_AUTH_SECRET` (bijvoorbeeld uit `openssl rand -hex 32`), `BASE_URL`, `RESEND_API_KEY` en `RESEND_OPERATOR_EMAIL`. `POSTGRES_PASSWORD` en `BETTER_AUTH_SECRET` zijn leeg in het sjabloon: Docker Compose start pas als beide zijn ingesteld, en de app start niet met een `BETTER_AUTH_SECRET` van minder dan 32 tekens. Voor een eerste test mag `RESEND_API_KEY` leeg blijven: dan gaat er geen e-mail uit, en het applog toont in plaats daarvan de bevestigingscode van elk nieuw account.
+`POSTGRES_PASSWORD` en `BETTER_AUTH_SECRET` zijn leeg in het sjabloon. Deze opdracht vult in beide een willekeurige waarde in en maakt het bestand alleen voor jou leesbaar:
+
+```bash
+sed -i.bak -e "s/^POSTGRES_PASSWORD=$/&$(openssl rand -hex 32)/" -e "s/^BETTER_AUTH_SECRET=$/&$(openssl rand -hex 32)/" .env && rm .env.bak
+chmod 600 .env
+```
+
+Docker Compose start pas als beide zijn ingesteld, en de app start niet met een `BETTER_AUTH_SECRET` van minder dan 32 tekens. Voor een eerste test op dezelfde machine is verder niets nodig: het sjabloon zet `BASE_URL` op `http://localhost:4000`, en zolang `RESEND_API_KEY` leeg is, gaat er geen e-mail uit en toont het applog in plaats daarvan de bevestigingscode van elk nieuw account. Stel vóór echt gebruik `BASE_URL`, `RESEND_API_KEY` en `RESEND_OPERATOR_EMAIL` in.
 </Step>
 <Step title="Start">
 ```bash
 docker compose up -d
 docker compose logs -f app
 ```
-De eerste start duurt ongeveer een minuut terwijl de migraties lopen. Open daarna `<BASE_URL>/auth/signup`, standaard `http://localhost:4000/auth/signup`.
+De eerste start duurt één tot twee minuten: hij downloadt de image en voert de migraties uit. Daarna toont het log `[customermates] ready` met de versie en het adres. Open `<BASE_URL>/auth/signup`, standaard `http://localhost:4000/auth/signup`. Docker publiceert de poort alleen op `127.0.0.1`: draait Docker op een andere machine, voer dan eerst `ssh -L 4000:localhost:4000 <server>` uit op je eigen computer. Is poort 4000 bezet, zet dan een andere in `APP_PORT` en in `BASE_URL`.
 </Step>
 <Step title="Registreer">
-Registreer, kies **Een nieuwe werkruimte aanmaken** en doorloop de wizard; je account wordt **Beheerder**. Zie [Hoe maak ik het eerste account op mijn instantie aan?](#how-do-i-create-the-first-account-on-my-instance).
+Registreer, vul de bevestigingscode in (zonder e-mailsleutel vind je die met `docker compose logs app | grep "Confirmation code"`), kies **Een nieuwe werkruimte aanmaken** en doorloop de wizard; je account wordt **Beheerder**. Zie [Hoe maak ik het eerste account op mijn instantie aan?](#how-do-i-create-the-first-account-on-my-instance).
 </Step>
 </Steps>
 
@@ -74,12 +81,14 @@ Registreer, kies **Een nieuwe werkruimte aanmaken** en doorloop de wizard; je ac
 - `RESEND_API_KEY`, `RESEND_OPERATOR_EMAIL`: e-mailbezorging. Zolang `RESEND_API_KEY` leeg is, gaat er geen e-mail uit en toont het applog in plaats daarvan elke bevestigingscode. Zie [Hoe stel ik e-mail in met Resend, en kan ik SMTP gebruiken?](#how-do-i-set-up-email-with-resend-and-can-i-use-smtp).
 - `APP_MODE`: laat hem op `self-hosted` staan; het Compose-bestand stelt deze waarde voor de app zelf in.
 - `WEBHOOK_BLOCK_PRIVATE_DESTINATIONS`: optioneel; stel `true` in om webhookverzoeken naar privé-, loopback- en link-local-adressen te blokkeren. Privébestemmingen zijn standaard toegestaan, zodat webhooks diensten in je netwerk kunnen bereiken. Accepteert alleen `true` of `false`.
-- `CRON_SECRET`: optioneel, in het sjabloon uitgecommentarieerd; de secret die de geplande onderhoudsaanroepen meesturen. Zonder deze maakt de app-container een eigen willekeurige; stel hem alleen in om die routes ook van buitenaf aan te roepen, zie [Welke geplande taken moet ik draaien?](#scheduled-jobs).
+- `CRON_SECRET`: optioneel, in het sjabloon uitgecommentarieerd; de secret die de geplande onderhoudsaanroepen meesturen. Zonder deze maakt de app-container een eigen willekeurige; stel hem alleen in om die routes ook van buitenaf aan te roepen, op een willekeurige waarde van minstens 32 tekens (met een kortere start de app niet), zie [Welke geplande taken moet ik draaien?](#scheduled-jobs).
 - `SELF_HOSTED_SCHEDULER`: optioneel, in het sjabloon uitgecommentarieerd; `off` laat de planner in de app-container weg als je eigen planner de routes aanroept, zie [Welke geplande taken moet ik draaien?](#scheduled-jobs).
 - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `AZURE_AD_CLIENT_ID`, `AZURE_AD_CLIENT_SECRET`: optioneel, in het sjabloon uitgecommentarieerd, zie [Kunnen gebruikers inloggen met Google of Microsoft?](#can-users-sign-in-with-google-or-microsoft).
 - `ADDRESS_LOOKUP_URL`: optioneel, in het sjabloon uitgecommentarieerd; voegt adreszoeken toe via een Photon-service die je zelf draait, zie [Hoe worden adressen gecontroleerd, en hoe voeg ik adreszoeken toe?](#address-lookup).
 - `POSTAL_CODE_DATA_URL`: optioneel, in het sjabloon uitgecommentarieerd; de bron van de postcodes voor suggesties van plaats en regio: GeoNames als hij niet is ingesteld, de URL van een mirror, of `off`, zie [Hoe worden adressen gecontroleerd, en hoe voeg ik adreszoeken toe?](#address-lookup).
 - `FILE_STORAGE_DRIVER`, `FILE_MAX_UPLOAD_BYTES` en de `S3_`-variabelen: optioneel, in het sjabloon uitgecommentarieerd; waar bestandsvelden hun bestanden bewaren en hoe groot één bestand mag zijn, zie [Waar worden bestanden opgeslagen als ik zelf host?](#file-storage).
+- `TRUSTED_PROXY_HOPS`: optioneel, in het sjabloon uitgecommentarieerd; hoeveel reverse proxy's er voor de app staan, standaard `1`, zie [Hoe zet ik Customermates achter een reverse proxy met HTTPS?](#how-do-i-put-customermates-behind-a-reverse-proxy-with-https).
+- `NODE_HEAP_MB`, `WORKFLOW_POSTGRES_WORKER_CONCURRENCY`, `WORKFLOW_POSTGRES_MAX_POOL_SIZE`: optioneel, in het sjabloon uitgecommentarieerd; de JavaScript-heap in MB (standaard drie kwart van de geheugenlimiet van de container, of zonder limiet de eigen standaard van Node), hoeveel achtergrondstappen tegelijk draaien (`8`) en de grootte van hun databasepool (`10`). Verhoog de laatste twee alleen met meer geheugen.
 
 Houd `.env` buiten versiebeheer. Pas wijzigingen toe met `docker compose up -d`.
 
@@ -97,7 +106,7 @@ Customermates bouwt deze adressen op uit `BASE_URL`:
 
 Een verzoek dat onder een andere hostnaam, een ander IP-adres of een andere poort binnenkomt, krijgt nog steeds adressen die naar `BASE_URL` wijzen: na het inloggen kunnen gebruikers op het verkeerde adres terechtkomen, en **Send** in de REST API-referentie mislukt, omdat de browser niet toestaat dat een pagina die onder een ander adres is geopend de API op `BASE_URL` aanroept.
 
-Drie adressen die de app je laat kopiëren, gebruiken in plaats daarvan het adres waarmee de browser de app opende: de **Uitnodigingslink** op het tabblad **Link delen** van **Leden uitnodigen** en van de uitnodigingsstap in de onboarding, het MCP-adres onder **Snelle koppelingen** en in de onboardingstap **Koppel de AI die je al gebruikt**, en de links van **Link kopiëren** bij een opgeslagen weergave. Kopieer ze vanuit een browser die het openbare adres gebruikt.
+Drie adressen die de app je laat kopiëren, gebruiken in plaats daarvan het adres waarmee de browser de app opende: de **Uitnodigingslink** op het tabblad **Link delen** van **Leden uitnodigen**, het MCP-adres onder **Snelle koppelingen** en de links van **Link kopiëren** bij een opgeslagen weergave. Kopieer ze vanuit een browser die het openbare adres gebruikt.
 
 Als je het domein of `APP_PORT` wijzigt, werk dan ook `BASE_URL` bij en voer `docker compose up -d` uit. Bij een `https://`-adres worden inlogcookies als Secure gemarkeerd, dus de app moet dan via HTTPS worden geopend.
 
@@ -129,7 +138,7 @@ Customermates verstuurt e-mail alleen via [Resend](https://resend.com); er is ge
 - `RESEND_API_KEY`: de Resend-API-sleutel.
 - `RESEND_OPERATOR_EMAIL`: het afzenderadres, op een domein dat in Resend is geverifieerd. Elke e-mail gaat uit als `Customermates <RESEND_OPERATOR_EMAIL>`. Hetzelfde adres ontvangt een e-mail "New User Registration" wanneer iemand de profielstap van de wizard opslaat (zie [Wie kan zich aanmelden?](#who-can-sign-up-on-my-instance)) en de berichten die via **Feedback sturen** in het persoonlijke menu worden verstuurd.
 
-De app mailt bevestigingscodes, wachtwoordresets en uitnodigingen. Een account dat met e-mail en wachtwoord is geregistreerd, meldt zich pas aan nadat het adres met de code is bevestigd. Als een e-mail niet kan worden verstuurd: **Wachtwoord vergeten?** verstuurt niets, **Feedback sturen** mislukt, en het tabblad **Link delen** van **Leden uitnodigen** blijft werken.
+De app mailt bevestigingscodes, wachtwoordresets en uitnodigingen. Een account dat met e-mail en wachtwoord is geregistreerd, meldt zich pas aan nadat het adres met de code is bevestigd. Als een e-mail niet kan worden verstuurd: **Wachtwoord vergeten?** verstuurt niets, **Magic link** en **Feedback sturen** mislukken, en het tabblad **Link delen** van **Leden uitnodigen** blijft werken.
 
 - Zonder `RESEND_API_KEY` toont het applog de bevestigingscode van elk nieuw account, in een regel `[EmailService] No RESEND_API_KEY is set, so no email goes out. Confirmation code for <address>: <code>`. Vind hem met `docker compose logs app | grep "Confirmation code"` en voer hem binnen 15 minuten in bij de bevestigingsstap. Elke andere verzending mislukt met `RESEND_API_KEY is not configured` in het applog, en e-mailuitnodigingen mislukken met een fout. Meldingsmails worden helemaal niet geprobeerd: meldingen verschijnen alleen op de pagina Meldingen, en de kaart **E-mails over meldingen** meldt dat er geen e-mailverzending is ingesteld.
 - Als Resend een e-mail weigert, of de server Resend helemaal niet kan bereiken, bijvoorbeeld achter een firewall die uitgaand verkeer blokkeert of zonder internettoegang, geeft de verzending na maximaal 10 seconden op en toont het applog `[EmailService] Email not sent` met het onderwerp, het domein van de ontvanger en de reden van Resend. **Uitnodigingen versturen** meldt dan de uitnodigingen die niet konden worden verstuurd en houdt alleen hun adressen in het formulier, en de REST- en MCP-uitnodigingsaanroepen geven hun aantal terug als `failed` en de adressen als `failedEmails`. Een uitnodiging opnieuw versturen, bijvoorbeeld na een time-out, mailt een adres niet twee keer binnen 24 uur. Zonder verbinding met Resend kosten registreren en **Wachtwoord vergeten?** die 10 seconden.
@@ -138,7 +147,7 @@ Als e-mails niet aankomen, controleer dan het applog, controleer of het afzender
 
 ## Hoe maak ik het eerste account op mijn instantie aan? [#how-do-i-create-the-first-account-on-my-instance]
 
-Open `<BASE_URL>/auth/signup` en registreer je met e-mail en wachtwoord onder **Account aanmaken**, of met Google of Microsoft als je die hebt geconfigureerd. Kies op het volgende scherm **Een nieuwe werkruimte aanmaken**. De eerste stap van de wizard vraagt je voornaam, achternaam en weergavetaal en maakt de werkruimte aan; je kunt de overige stappen overslaan en de wizard sluiten met **Afronden**. Het account dat de werkruimte aanmaakt, krijgt de ingebouwde rol **Beheerder**, die alle rechten heeft. De nieuwe werkruimte heeft nog geen lijsten: maak de lijsten die je nodig hebt aan in het [Datamodel](app:configure), of met **Nieuwe lijst** op het lege Dashboard; zie [Kernconcepten](/docs/concepts#which-five-record-types-exist).
+Open `<BASE_URL>/auth/signup` en registreer je met e-mail en wachtwoord onder **Account aanmaken**, of met Google of Microsoft als je die hebt geconfigureerd. Kies op het volgende scherm **Een nieuwe werkruimte aanmaken**. De wizard vraagt je voornaam, je achternaam en, als je wilt, een naam voor de werkruimte, en neemt de weergavetaal over uit je browser; **Doorgaan** maakt de werkruimte aan en opent die. Het account dat de werkruimte aanmaakt, krijgt de ingebouwde rol **Beheerder**, die alle rechten heeft. De nieuwe werkruimte heeft nog geen lijsten: maak de lijsten die je nodig hebt aan in het [Datamodel](app:configure), of met **Nieuwe lijst** op het lege Dashboard; zie [Kernconcepten](/docs/concepts#which-five-record-types-exist). Een AI-client die via MCP is gekoppeld, kan de werkruimte ook inrichten vanuit een Customermates-sjabloon, met de [prompt `setup-from-template`](/docs/mcp#server-instructions-prompts-and-toolsets).
 
 Voordat de wizard opent, voer je de 6-cijferige code uit de bevestigingsmail in, in de browser waarin je je hebt geregistreerd. De code is 15 minuten geldig, en **Nieuwe code sturen** stuurt een nieuwe. Zonder `RESEND_API_KEY` komt er geen e-mail aan; waar je de code dan vindt, staat in [Hoe stel ik e-mail in met Resend, en kan ik SMTP gebruiken?](#how-do-i-set-up-email-with-resend-and-can-i-use-smtp). Zolang het adres niet is bevestigd, kan het account niet met zijn wachtwoord inloggen.
 
@@ -146,7 +155,7 @@ Open daarna [Leden](app:settings/members), nodig teamgenoten uit met [Leden uitn
 
 ## Wie kan zich aanmelden op mijn instantie? [#who-can-sign-up-on-my-instance]
 
-Iedereen die je `BASE_URL` kan bereiken, kan zich registreren; registratie kan niet worden uitgeschakeld. Een nieuwe gebruiker die **Een nieuwe werkruimte aanmaken** kiest, krijgt een aparte werkruimte met een eigen **Beheerder**, gescheiden van de jouwe maar opgeslagen in jouw database; alleen een **Beheerder** van een werkruimte kan haar verwijderen, zie [Hoe verwijder ik een werkruimte?](/docs/app-workspaces#how-do-i-delete-a-workspace). Elke ingelogde gebruiker kan ook op elk moment werkruimtes toevoegen met **Nieuwe werkruimte** in het werkruimtemenu. Een e-mail "New User Registration" gaat naar `RESEND_OPERATOR_EMAIL` wanneer iemand de profielstap van de wizard opslaat, en bij inloggen met Google of Microsoft ook wanneer iemand inlogt voordat hij die stap heeft opgeslagen. Wie zich met e-mail en wachtwoord registreert maar die stap nooit opslaat, stuurt er geen, en de melding komt alleen aan als Resend haar accepteert, dus het is geen volledig overzicht van aanmeldingen.
+Iedereen die je `BASE_URL` kan bereiken, kan zich registreren; registratie kan niet worden uitgeschakeld. Een nieuwe gebruiker die **Een nieuwe werkruimte aanmaken** kiest, krijgt een aparte werkruimte met een eigen **Beheerder**, gescheiden van de jouwe maar opgeslagen in jouw database; alleen een **Beheerder** van een werkruimte kan haar verwijderen, zie [Hoe verwijder ik een werkruimte?](/docs/app-workspaces#how-do-i-delete-a-workspace). Elke ingelogde gebruiker kan ook op elk moment werkruimtes toevoegen met **Nieuwe werkruimte** in het werkruimtemenu. Een e-mail "New User Registration" gaat naar `RESEND_OPERATOR_EMAIL` wanneer iemand de profielstap van de wizard opslaat. Wie zich registreert of inlogt maar die stap nooit opslaat, stuurt er geen, en de melding komt alleen aan als Resend haar accepteert, dus het is geen volledig overzicht van aanmeldingen.
 
 Als de instantie maar één team moet bedienen, beperk dan wie erbij kan, bijvoorbeeld met een VPN, een IP-allowlist of authenticatie op de reverse proxy; MCP- en REST-clients hebben dan dezelfde toegang nodig.
 
@@ -162,8 +171,8 @@ Haal in `.env` de `#` weg voor de regels van de providers die je gebruikt, vul `
 
 Het MCP-endpoint is `<BASE_URL>/api/v1/mcp`, bijvoorbeeld `https://crm.example.com/api/v1/mcp`. Er zijn twee manieren om te authenticeren:
 
-- **API-sleutel** in de header `x-api-key`, voor clients die op je eigen machine draaien: Claude Code, Claude Desktop, Codex, Cursor en Gemini CLI. Maak de sleutel aan met [Nieuwe API-sleutel](app:settings/api-keys?focus=generate) op [API-sleutels & connectoren](app:settings/api-keys); **Snelle koppelingen** daar toont het installatiefragment met het adres waaronder je de app opende. De client hoeft de URL alleen te kunnen bereiken, dus een adres in het lokale netwerk werkt. Zie [CLI- en editorclients koppelen](/docs/connect-cli).
-- **OAuth-login**, voor clients die vanuit de cloud van hun provider koppelen, zoals een eigen connector van Claude. Die vragen een `BASE_URL` die via HTTPS vanaf internet bereikbaar is. Zie [Claude en ChatGPT koppelen](/docs/connect-custom-connector).
+- **API-sleutel** in de header `x-api-key`, voor clients die op je eigen machine draaien: Claude Code, Claude Desktop, Codex, Cursor en Gemini CLI. Maak de sleutel aan met [Nieuwe API-sleutel](app:settings/api-keys?focus=generate) op de pagina [Koppelingen](app:settings/connections); **Snelle koppelingen** daar toont het installatiefragment met het adres waaronder je de app opende. De client hoeft de URL alleen te kunnen bereiken, dus een adres in het lokale netwerk werkt. Zie [CLI- en editorclients koppelen](/docs/connect-cli).
+- **OAuth-login**, voor clients die vanuit de cloud van hun provider koppelen, zoals een eigen connector van Claude. Die vragen een `BASE_URL` die via HTTPS vanaf internet bereikbaar is; Claude accepteert alleen de standaardpoort 443. Zie [Claude en ChatGPT koppelen](/docs/connect-custom-connector).
 
 De gehoste Assistent in de app bestaat alleen in de cloud: Mate is niet beschikbaar op zelf gehoste instanties. Externe MCP gebruikt je eigen AI-provider. Enterprise-SSO en white-labeling zijn in geen van beide implementatiemodellen geïmplementeerd.
 
@@ -203,9 +212,13 @@ docker compose up -d
 docker compose ps
 ```
 
+Daarna noemt het applog de nieuwe versie in de regel `[customermates] ready`; `docker compose exec app node -p "require('./package.json').version"` toont op elk moment de draaiende versie. Een update laat de oude image op schijf staan, telkens ongeveer 5 GB: `docker image prune` verwijdert die, en een image die je op nummer hebt vastgezet, verwijder je met `docker image rm`.
+
 De tag `latest` wordt vanuit de hoofdtak opnieuw gebouwd zodra hij verandert, dus elke pull kan nieuwe functies en databasemigraties brengen. Migraties lopen bij elke start en gaan alleen vooruit: een oudere image starten na een migratie is geen veilige rollback. Om terug te draaien, herstel je de back-up van vóór de update en start je de vorige image met zijn versienummer of `sha-`-tag. `docker compose pull` ververst ook `postgres:16-alpine` binnen PostgreSQL 16.
 
 Om te bepalen wanneer updates plaatsvinden, pin je de image in `docker-compose.yml` op een versienummer in plaats van op `latest`: `ghcr.io/customermates/customermates:<version>`, met een nummer van de [pagina met releases](https://github.com/customermates/customermates/releases) zonder de `v` ervoor, bijvoorbeeld `1.8.0` voor `v1.8.0`. Een vastgepinde image krijgt vanzelf geen fixes. Houd daarom de [beveiligingsadviezen](https://github.com/customermates/customermates/security/advisories) in de gaten: elk advies noemt de versie die het probleem oplost. Elke image is ook getagd met `sha-` gevolgd door de korte commit-id.
+
+Als je het huidige `docker-compose.yml` opnieuw downloadt, krijgen de containers de naam van de map waarin het staat: `customermates-app` en `customermates-postgres` in een map met de naam `customermates`, `crm-app` en `crm-postgres` in een map met de naam `crm`. Gebruikt een reverse proxy of een back-uptaak de oude containernamen, pas die dan aan. De servicenamen `app` en `postgres` in de opdrachten op deze pagina blijven hetzelfde.
 
 **Updaten vanaf een release van vóór 14 oktober 2026:** de release die lijsten, velden en berekeningen configureerbaar maakte, zet de CRM-gegevens van elke werkruimte om wanneer de nieuwe image voor het eerst start. Records, waarden, koppelingen, toegewezen personen, Kennisbank-pagina's, leden, rollen en API-sleutels blijven behouden. Elke dashboardwidget, de opgeslagen weergaven en persoonlijke instellingen van de recordlijsten, de terminologie die voor de lijsten is gekozen en de auditlog worden verwijderd, zodat de geschiedenis opnieuw begint bij de update, en elke webhook wordt uitgezet totdat je hem weer aanzet met de recordgebeurtenissen die hij moet versturen. Maak vóór deze update de back-up en voer de alleen-lezen inventarisatie uit de [migratienotities](https://github.com/customermates/customermates/blob/main/prisma/migrations/20261010000000_dynamic_record_model/README.md#before-deploying) uit, bijvoorbeeld in `docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" "$POSTGRES_DB"'`, om de webhooks te tonen die hij uitzet. Als de omzetting gegevens weigert die ze niet kan omzetten, verandert ze niets, start de app niet en noemt het log de velden en het aantal waarden dat ze weigerde: herstel de back-up, start de vorige image, corrigeer die records en update opnieuw.
 
@@ -217,7 +230,14 @@ docker compose pull
 docker compose up -d --remove-orphans
 ```
 
-Vanuit een kloon van de repository voert `scripts/selfhost-update.sh` deze update voor je uit: het schrijft een back-up naar `backups/` en haalt daarna de images op en maakt de containers opnieuw aan. Ernaast maakt `scripts/selfhost-setup.sh` `.env` aan uit het sjabloon, controleert de vereiste waarden en start de instantie, maakt `scripts/selfhost-restart.sh` de appcontainer opnieuw aan zodat hij wijzigingen in `.env` oppikt, en verwijdert `scripts/selfhost-reset.sh` alle gegevens zoals `docker compose down -v` zodra je `RESET` typt.
+**Updaten vanaf v1.7.0 of ouder:** sinds v1.7.1 voert de app-container zijn [geplande taken](#scheduled-jobs) zelf uit. Als niets ze tot nu toe op je server heeft aangeroepen, haalt de eerste start ze binnen een paar minuten in, en wat hij verwijdert komt alleen met de back-up terug:
+
+- Hij verwijdert definitief items die langer dan 30 dagen in de [Prullenbak](/docs/app-trash) staan, bestanden die meer dan 30 dagen geleden uit records zijn verwijderd, uploads die nooit zijn opgeslagen, ontvangen webhookaanroepen van meer dan 30 dagen oud, en meldingen en uitvoeringen van automatiseringen van meer dan 90 dagen oud. Herstel vóór de update wat je wilt houden.
+- Hij voert datumautomatiseringen van de laatste 7 dagen uit, verstuurt webhookaanroepen die nog wachtten en, als e-mail is ingesteld, e-mails over recente ongelezen meldingen.
+
+Wil je eerst kijken en de taken later laten draaien, download dan het huidige `docker-compose.yml` zoals hierboven, zet `SELF_HOSTED_SCHEDULER=off` in `.env` en voer de update uit; als je zover bent, verwijder je de regel en voer je `docker compose up -d` uit. Roept een crontab op je server `/api/cron/...` aan, verwijder die regels dan. Staat er in `.env` nog `RESEND_API_KEY="XXX"` en heb je geen sleutel, maak er dan `RESEND_API_KEY=` van. De app start niet met een `BETTER_AUTH_SECRET` van minder dan 32 tekens; een nieuwe meldt iedereen af, en opgeslagen sleutels van AI-aanbieders moeten opnieuw worden ingevoerd.
+
+Vanuit een kloon van de repository voert `scripts/selfhost-update.sh` deze update voor je uit: het schrijft een back-up naar `backups/` en haalt daarna de images op en maakt de containers opnieuw aan. Ernaast maakt `scripts/selfhost-setup.sh` `.env` aan uit het sjabloon, vult willekeurige waarden in voor `POSTGRES_PASSWORD` en `BETTER_AUTH_SECRET`, controleert de vereiste waarden en start de instantie, maakt `scripts/selfhost-restart.sh` de appcontainer opnieuw aan zodat hij wijzigingen in `.env` oppikt, en verwijdert `scripts/selfhost-reset.sh` alle gegevens zoals `docker compose down -v` zodra je `RESET` typt.
 
 ## Hoe pas ik wijzigingen in .env toe? [#apply-env-changes]
 
@@ -271,18 +291,18 @@ gunzip -c backups/customermates-20260923.sql.gz \
 docker compose up -d
 ```
 
-Test het herstel regelmatig op een aparte machine. Overstappen naar een nieuwe hoofdversie van PostgreSQL, die het Compose-bestand op 16 vastzet, vraagt ook een dump en een herstel in de nieuwe versie.
+Test het herstel regelmatig op een aparte machine. De kopie doet wat het origineel doet: met dezelfde `.env` voert ze automatiseringen uit en roept ze je webhooks aan. Zet daar dus `SELF_HOSTED_SCHEDULER=off` en laat `RESEND_API_KEY` leeg. Overstappen naar een nieuwe hoofdversie van PostgreSQL, die het Compose-bestand op 16 vastzet, vraagt ook een dump en een herstel in de nieuwe versie.
 
 ## Welke geplande taken moet ik draaien? [#scheduled-jobs]
 
-Geen met de hand: de app-container voert ze zelf uit. De cloud roept op schema twee onderhoudsendpoints aan, en de zelf gehoste image roept dezelfde twee aan vanuit een kleine planner die naast de app start: zodra de app antwoordt, `/api/cron/record-deliveries` elke 5 minuten en `/api/cron/lifecycle` eenmaal per dag vanaf 03:00 UTC (meteen als de container later op de dag start). Beide aanroepen zijn nodig: die van elke 5 minuten voor datumregels en automatiseringen volgens schema, en de dagelijkse voor de e-mails met de dagelijkse samenvatting en het opruimen van oude gegevens. Zonder de dagelijkse worden items in de [Prullenbak](/docs/app-trash) na hun 30 dagen nooit definitief verwijderd.
+Geen met de hand: de app-container voert ze zelf uit. Een kleine planner die naast de app start, roept twee onderhoudsendpoints aan: zodra de app antwoordt, `/api/cron/record-deliveries` elke 5 minuten en `/api/cron/lifecycle` eenmaal per dag vanaf 03:00 UTC (meteen als de container later op de dag start). Beide aanroepen zijn nodig: die van elke 5 minuten voor datumregels en automatiseringen volgens schema, en de dagelijkse voor de e-mails met de dagelijkse samenvatting en het opruimen van oude gegevens. Zonder de dagelijkse worden items in de [Prullenbak](/docs/app-trash) na hun 30 dagen nooit definitief verwijderd.
 
 - `/api/cron/lifecycle`, één keer per dag: verwijdert items in de Prullenbak waarvan de 30 dagen voorbij zijn, bestanden die 30 dagen geleden van records zijn verwijderd en uploads die nooit zijn opgeslagen, verstuurt de e-mails met de dagelijkse samenvatting van meldingen, verwijdert oude ingevulde formulieren, binnenkomende webhookleveringen en boekingen en voert het andere dagelijkse onderhoud uit. Op een zelf gehoste instantie slaat hij cloudtaken voor proefperiodes, abonnementen en gekoppelde accounts over.
 - `/api/cron/record-deliveries`, elke 5 minuten (vereist voor datumregels en automatiseringen volgens schema): laat bereikte datumregels en regels volgens schema die aan de beurt zijn afgaan, start bezorgingen van webhooks die aan de beurt zijn, verwerking van gebeurtenissen, tekstuitlezing van gekoppelde bestanden en ander achtergrondwerk aan records dat geen draaiende taak heeft opgepakt, bijvoorbeeld na een herstart van een container. Het start ook agentuitvoeringen die nooit zijn gestart, beëindigt agentuitvoeringen die na hun start werden afgebroken als verlopen, en beëindigt agentuitvoeringen die langer dan 15 minuten op hun start wachtten (bij een runnertaak langer, zolang een van de runners van de eigenaar een tijdslimiet van meer dan 10 minuten heeft). Het verstuurt ook e-mails over meldingen die niet meteen konden worden verstuurd.
 
 Het log van de app toont `[scheduler] started` zodra de planner draait, daarna het antwoord op elke dagelijkse lifecycle-aanroep en op elke mislukte aanroep. Verschijnt die regel nooit, dan is je image ouder dan de planner: werk bij met `docker compose pull && docker compose up -d`. De planner stuurt de `CRON_SECRET` uit `.env` mee; is er geen ingesteld, dan maakt de container bij elke start een eigen willekeurige secret, dus je hoeft niets in te stellen. Beide routes antwoorden met HTTP `401` tenzij het verzoek de secret meestuurt als `Authorization: Bearer <secret>`.
 
-Roep je de routes al vanaf de host aan, verwijder die aanroepen dan of zet de planner uit, zodat elke taak maar één keer draait. Wil je in plaats daarvan je eigen planner gebruiken, zet dan in `.env` `SELF_HOSTED_SCHEDULER=off` en een lange willekeurige `CRON_SECRET`, bijvoorbeeld uit `openssl rand -hex 32`; als je `docker-compose.yml` `SELF_HOSTED_SCHEDULER` nog niet vermeldt, download hem dan opnieuw met de `curl`-opdracht uit de installatiestappen. Voer `docker compose up -d` uit en plan de aanroepen op de host, bijvoorbeeld met `crontab -e`:
+Roep je de routes al vanaf de host aan, verwijder die aanroepen dan of zet de planner uit, zodat elke taak maar één keer draait. Wil je in plaats daarvan je eigen planner gebruiken, zet dan in `.env` `SELF_HOSTED_SCHEDULER=off` en een willekeurige `CRON_SECRET` van minstens 32 tekens, bijvoorbeeld uit `openssl rand -hex 32`; als je `docker-compose.yml` `SELF_HOSTED_SCHEDULER` nog niet vermeldt, download hem dan opnieuw met de `curl`-opdracht uit de installatiestappen. Voer `docker compose up -d` uit en plan de aanroepen op de host, bijvoorbeeld met `crontab -e`:
 
 ```bash
 0 3 * * * curl -fsS -H "Authorization: Bearer YOUR_CRON_SECRET" http://localhost:4000/api/cron/lifecycle

@@ -25,12 +25,18 @@ export function DemoSignupButton() {
   if (!href) return null;
 
   return (
-    <Button asChild className="w-full" size="sm" variant="ink">
-      <a data-demo-signup="" href={href}>
-        {t("DemoSignup.cta")}
+    <div className="flex flex-col gap-1.5">
+      <p className="px-2 text-center text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">
+        {t("DemoSignup.note")}
+      </p>
 
-        <ArrowRight aria-hidden />
-      </a>
-    </Button>
+      <Button asChild className="w-full" size="sm" variant="ink">
+        <a data-demo-signup="" href={href}>
+          {t("DemoSignup.cta")}
+
+          <ArrowRight aria-hidden />
+        </a>
+      </Button>
+    </div>
   );
 }

@@ -593,8 +593,16 @@ export class AuthService {
     return forgetPendingSignup();
   }
 
+  writesCodesToTheLog(): boolean {
+    return this.isSelfHostedWithoutEmail();
+  }
+
+  private isSelfHostedWithoutEmail(): boolean {
+    return env.APP_MODE === "self-hosted" && !this.emailService.isConfigured();
+  }
+
   async sendVerificationCodeEmail(args: { to: string; code: string }): Promise<void> {
-    if (env.APP_MODE === "self-hosted" && !this.emailService.isConfigured()) {
+    if (this.writesCodesToTheLog()) {
       this.emailService.logUnsentConfirmationCode({ ...args, minutes: EMAIL_CODE_EXPIRES_IN_MINUTES });
       return;
     }
@@ -717,6 +725,8 @@ export class AuthService {
     provider?: string;
     signup?: NewWorkspaceSignup;
   }): Promise<void> {
+    if (this.isSelfHostedWithoutEmail()) return;
+
     const { email, name, provider, signup } = args;
     const company = signup ? isCompanySignup(signup) : false;
     const subject = company ? "New Company Signup" : "New User Registration";

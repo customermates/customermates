@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { FilterOperatorKey } from "@/core/base/base-query-builder";
 import { FilterSchema } from "@/core/base/base-get.schema";
+import { TimeZoneSchema } from "@/core/utils/time-zone";
 
 const COMMAND_RESOLVE_QUERY_LIMIT = 300;
 
@@ -11,6 +12,7 @@ export const ResolveCommandInputSchema = z
   .object({
     query: z.string().trim().min(3).max(COMMAND_RESOLVE_QUERY_LIMIT),
     locale: z.string().trim().min(2).max(16),
+    timeZone: TimeZoneSchema.optional(),
   })
   .strict();
 export type ResolveCommandInput = z.infer<typeof ResolveCommandInputSchema>;

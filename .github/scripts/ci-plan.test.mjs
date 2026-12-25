@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
@@ -157,6 +157,32 @@ test("every public-page test and the entire convention suite are included withou
     "tests/conventions/review-base.ts",
     "features/record/__tests__/save.test.ts",
     "tests/e2e/records.spec.ts",
+  ])
+    assert.equal(isMarketingTest(path), false, path);
+});
+
+test("a pure text change also runs the tests beside the product code that read the texts, without a database", () => {
+  for (const path of [
+    "app/[locale]/(protected)/w/[workspace]/automations/__tests__/automation-docs.test.ts",
+    "app/[locale]/(public)/raw/[source]/[slug].md/__tests__/route.test.ts",
+    "app/llms-full.txt/__tests__/route.test.ts",
+    "ee/agent-chat/__tests__/docs-rank-evidence.test.ts",
+    "ee/agent-chat/__tests__/docs-rerank.test.ts",
+    "features/agent-runners/__tests__/runner-docs.test.ts",
+    "features/mcp-tools/__tests__/docs-mcp-tools.test.ts",
+    "features/mcp-tools/__tests__/docs-page-serving.test.ts",
+    "features/mcp-tools/__tests__/docs-search-output.test.ts",
+    "features/mcp-tools/__tests__/docs-unified-search.test.ts",
+    "features/mcp-tools/__tests__/page-size-and-filter-syntax.test.ts",
+  ]) {
+    assert.equal(isMarketingTest(path), true, path);
+    // A renamed file would drop out of the selection without a word.
+    assert.ok(existsSync(new URL(`../../${encodeURI(path)}`, import.meta.url)), `${path} is gone`);
+  }
+  for (const path of [
+    "features/mcp-tools/__tests__/docs-retrieval-quality.database.test.ts",
+    "features/mcp-tools/__tests__/docs-retrieval-regression.database.test.ts",
+    "features/mcp-tools/__tests__/form.mcp-tools.test.ts",
   ])
     assert.equal(isMarketingTest(path), false, path);
 });

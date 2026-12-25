@@ -40,6 +40,18 @@ export class BackgroundTaskService {
     return status === "completed" || status === "failed" || status === "cancelled";
   }
 
+  async firstStartedAt(id: WorkflowId): Promise<Date | null> {
+    const { getWorld } = await import("workflow/runtime");
+    const { workflowId } = WORKFLOW_REGISTRY[id] as unknown as { workflowId: string };
+    const world = await getWorld();
+    const { data } = await world.runs.list({
+      workflowName: workflowId,
+      pagination: { limit: 1, sortOrder: "asc" },
+      resolveData: "none",
+    });
+    return data[0]?.createdAt ?? null;
+  }
+
   async resume(token: string, payload: Record<string, unknown>): Promise<boolean> {
     try {
       await resumeHook(token, payload);

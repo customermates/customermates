@@ -73,6 +73,13 @@ describe("command resolve request", () => {
     expect(ResolveCommandInputSchema.safeParse({ query: "ab", locale: "en" }).success).toBe(false);
     expect(ResolveCommandInputSchema.safeParse({ query: "x".repeat(301), locale: "en" }).success).toBe(false);
   });
+
+  it("takes the reader's time zone and refuses one that does not exist", () => {
+    const input = { query: "deals closing this month", locale: "en" };
+    expect(ResolveCommandInputSchema.safeParse(input).success).toBe(true);
+    expect(ResolveCommandInputSchema.safeParse({ ...input, timeZone: "Pacific/Auckland" }).success).toBe(true);
+    expect(ResolveCommandInputSchema.safeParse({ ...input, timeZone: "Mars/Olympus" }).success).toBe(false);
+  });
 });
 
 describe("command resolution parsing", () => {

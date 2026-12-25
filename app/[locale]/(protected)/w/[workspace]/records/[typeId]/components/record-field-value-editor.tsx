@@ -10,11 +10,12 @@ import type {
 
 import { observer } from "mobx-react-lite";
 import { toJS } from "mobx";
-import { useId } from "react";
+import { useEffect, useId } from "react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/core/utils/cn";
 
 import { BaseFormStore } from "@/core/base/base-form.store";
+import { RecordFileUploadQueue } from "@/components/records/record-file-upload-queue";
 import { AppForm } from "@/components/forms/form-context";
 import { Button } from "@/components/ui/button";
 import { FormFooterActions } from "@/components/forms/form-footer-actions";
@@ -26,6 +27,8 @@ import { recordValueIssueMessage } from "./record-value-issue-message";
 export type RecordFieldSaveOutcome = { saved: boolean; invalid?: string[] };
 
 export class RecordFieldValueStore extends BaseFormStore<{ value: unknown }> {
+  override readonly uploads = new RecordFileUploadQueue();
+
   constructor(
     rootStore: RootStore,
     readonly field: RecordFieldView,
@@ -37,7 +40,12 @@ export class RecordFieldValueStore extends BaseFormStore<{ value: unknown }> {
   }
   onSubmit = async () => this.apply(false);
   apply = async (clear: boolean) => {
-    if (this.isReadOnly || this.isLoading) return;
+    if (this.isReadOnly || this.isLoading || (this.waitsForUploads && !clear)) return;
+    if (clear) this.uploads.clear();
+    else if (this.uploads.unsaved) {
+      if (!(await this.uploadsFinished())) return;
+      if (!this.hasUnsavedChanges) return this.done();
+    }
     const value = clear ? null : recordInputValue(toJS(this.form.value), this.field);
     const invalid = value && recordValueIssueMessage(this.rootStore, value, this.field);
     if (invalid) {
@@ -96,6 +104,7 @@ export const RecordFieldValueEditor = observer(function RecordFieldValueEditor({
   const inputId = useId();
   const flush = label === null && editsFlush(store.field);
   const multilineText = store.field.valueType === "text";
+  useEffect(() => () => store.uploads.clear(), [store]);
   return (
     <AppForm store={store}>
       <div
@@ -140,7 +149,7 @@ export const RecordFieldValueEditor = observer(function RecordFieldValueEditor({
           <div className="grow" />
 
           <FormFooterActions
-            dirty={store.hasUnsavedChanges && value !== undefined && value !== ""}
+            dirty={Boolean(store.uploads.unsaved) || (store.hasUnsavedChanges && value !== undefined && value !== "")}
             placement="overlay"
             saving={store.isLoading || busy}
             store={store}

@@ -550,6 +550,7 @@
     },
     "errors": {
       "approvalFailed": "Nie udało się dostarczyć zatwierdzenia.",
+      "demo": "Mate nie odpowiada w tym wspólnym demo. Widoczne czaty to przykłady. Załóż własny workspace, aby zadać pytanie.",
       "limitReached": "Zostało za mało kredytów AI, aby rozpocząć kolejną prośbę.",
       "sendFailed": "Nie udało się przetworzyć Twojej wiadomości.",
       "stopFailed": "Nie udało się zatrzymać Mate. Trwa ponowne łączenie, aby można było spróbować ponownie.",
@@ -1993,6 +1994,7 @@
       "bookingHostsNotAllowed": "Tylko administrator może dodawać innych członków jako gospodarzy.",
       "bookingHostWithoutCalendar": "Ten członek nie ma połączonego kalendarza i nie może być gospodarzem strony rezerwacji.",
       "bookingHoursInvalid": "Koniec musi przypadać po początku.",
+      "bookingHoursOverlap": "Godziny jednego dnia nie mogą się pokrywać.",
       "bookingImageRequired": "Prześlij obraz albo wybierz inną opcję w polu „Obraz”.",
       "bookingLinkHasUpcomingBookings": "Ta strona rezerwacji ma jeszcze nadchodzące rezerwacje ({count}). Wstrzymaj ją przełącznikiem albo najpierw anuluj te rezerwacje.",
       "bookingLinkLimitReached": "Limit stron rezerwacji to {limit}. Usuń jedną, aby utworzyć kolejną.",
@@ -3201,17 +3203,21 @@
       "column": "Kolumna {name}",
       "create": "Nowe rekordy",
       "created": "{count, plural, one {Utworzono # rekord} few {Utworzono # rekordy} many {Utworzono # rekordów} other {Utworzono # rekordu}}",
+      "createdIn": "{count, plural, one {Utworzono # rekord} few {Utworzono # rekordy} many {Utworzono # rekordów} other {Utworzono # rekordu}} na liście {list}",
       "createHint": "Każdy prawidłowy wiersz staje się nowym rekordem.",
+      "createIn": "Utwórz {count, plural, one {# nowy rekord} few {# nowe rekordy} many {# nowych rekordów} other {# nowego rekordu}} na liście {list}",
       "duplicate": "Inna kolumna już wypełnia to pole.",
       "failed": "{count, plural, one {# wiersz z błędem} few {# wiersze z błędem} many {# wierszy z błędem} other {# wiersza z błędem}}",
       "fields": "Pola",
       "fileHint": "Wybierz skoroszyt Excela (.xlsx), plik CSV lub eksport JSON z Customermates dla tej listy.",
-      "importing": "Przetworzono {processed} z {total} wierszy",
-      "importProgress": "Przetworzone wiersze",
+      "foreignRecordIds": "Żaden rekord widoczny dla ciebie na tej liście nie ma ID rekordu z pliku, dlatego ta kolumna nie jest używana.",
+      "importing": "Przetworzono {processed} z {total} rekordów",
+      "importProgress": "Przetworzone rekordy",
       "issues": {
+        "alreadyLinked": "Ten rekord jest już powiązany z innym, dlatego nie powiązano go z „{value}”.",
         "ambiguousMatch": "Z tym wierszem pasuje kilka istniejących rekordów.",
         "ambiguousMember": "Do „{value}” pasuje kilku członków.",
-        "ambiguousRecord": "Kilka rekordów nosi nazwę „{value}”.",
+        "ambiguousRecord": "Kilka rekordów nosi nazwę „{value}”, dlatego to powiązanie pozostaje puste.",
         "currencyMismatch": "„{value}” używa innej waluty niż to pole.",
         "duplicateMatch": "Inny wiersz już aktualizuje ten sam rekord.",
         "fileNotImportable": "Plików nie można importować z arkusza kalkulacyjnego. Prześlij je w rekordzie.",
@@ -3219,29 +3225,39 @@
         "invalidChannel": "„{value}” nie jest adresem e-mail, numerem telefonu ani linkiem do profilu.",
         "invalidDate": "„{value}” nie jest datą.",
         "invalidNumber": "„{value}” nie jest liczbą.",
+        "invalidPhone": "„{value}” nie jest prawidłowym numerem telefonu, dlatego zostaje pominięte.",
+        "invalidPhoneIn": "„{value}” nie jest prawidłowym numerem telefonu (kraj: {country}), dlatego zostaje pominięte.",
         "invalidRecordId": "„{value}” nie jest ID rekordu.",
         "invalidUrl": "„{value}” nie jest adresem internetowym zaczynającym się od http:// lub https://.",
         "invalidValue": "„{value}” nie jest prawidłową wartością.",
         "lookupUnavailable": "Nie udało się sprawdzić „{value}”, ponieważ wyszukiwanie nie powiodło się.",
         "missingMatchValue": "Kolumna użyta do dopasowania jest pusta.",
         "noMatch": "Żaden istniejący rekord nie pasuje do tego wiersza.",
-        "required": "Wymagane: {value}.",
+        "recordNotCreated": "Nie udało się utworzyć „{value}”, dlatego to powiązanie pozostaje puste. {reason}",
+        "required": "Wymagane w nowych rekordach: {value}.",
         "restricted": "Nie możesz odczytać wszystkich pól pasującego rekordu.",
+        "singleRecord": "Można tu powiązać tylko jeden rekord, dlatego „{value}” zostaje pominięte.",
         "tooManyValues": "Komórka może zawierać maksymalnie 100 wartości.",
         "unknownCountry": "„{value}” nie jest krajem.",
         "unknownMember": "Żaden członek nie pasuje do „{value}”.",
         "unknownOption": "„{value}” nie jest opcją tego pola.",
-        "unknownRecord": "Żaden powiązany rekord nie nazywa się „{value}”."
+        "unknownRecord": "Żaden powiązany rekord nie nazywa się „{value}”, dlatego to powiązanie pozostaje puste."
       },
+      "leftOut": "{count, plural, one {# kolumna nie jest importowana} few {# kolumny nie są importowane} many {# kolumn nie jest importowanych} other {# kolumny nie jest importowane}}: {columns}.",
+      "linksStayEmpty": "Te powiązania pozostają puste.",
       "lookupFailed": "Nie udało się wczytać istniejących rekordów. Zamknij okno i spróbuj ponownie.",
       "mappingHint": "Wybierz pole, które wypełnia każda kolumna. Pominięte kolumny nie są importowane.",
       "matchBy": "Dopasuj istniejące rekordy według",
       "matchHint": "Wiersze bez pasującego rekordu są pomijane. Puste komórki zachowują obecną wartość.",
+      "missingFields": "Nowe rekordy wymagają danych: {fields}, ale żadna kolumna nie wypełnia {count, plural, one {tego pola} few {tych pól} many {tych pól} other {tego pola}}. Przypisz kolumnę albo dodaj ją do pliku.",
+      "more": "+{count} więcej",
       "moreFailures": "{count, plural, one {Nie wyświetlono # kolejnego wiersza z błędem} few {Nie wyświetlono # kolejnych wierszy z błędem} many {Nie wyświetlono # kolejnych wierszy z błędem} other {Nie wyświetlono # kolejnego wiersza z błędem}}.",
-      "moreWarnings": "{count, plural, one {Nie wyświetlono # kolejnego wiersza z ostrzeżeniem o adresie} few {Nie wyświetlono # kolejnych wierszy z ostrzeżeniami o adresie} many {Nie wyświetlono # kolejnych wierszy z ostrzeżeniami o adresie} other {Nie wyświetlono # kolejnego wiersza z ostrzeżeniem o adresie}}.",
+      "moreWarnings": "{count, plural, one {Nie wyświetlono # kolejnego wiersza z ostrzeżeniem} few {Nie wyświetlono # kolejnych wierszy z ostrzeżeniami} many {Nie wyświetlono # kolejnych wierszy z ostrzeżeniami} other {Nie wyświetlono # kolejnego wiersza z ostrzeżeniem}}.",
       "next": "Dalej",
       "noMatchColumn": "Przypisz ID rekordu albo pole tekstowe, URL lub liczbowe, aby dopasować istniejące rekordy.",
+      "notInList": "{count, plural, one {# nazwy z twojego pliku nie ma} few {# nazw z twojego pliku nie ma} many {# nazw z twojego pliku nie ma} other {# nazwy z twojego pliku nie ma}} jeszcze na liście {list}: {names}.",
       "other": "Więcej",
+      "phoneCountry": "Kraj {count, plural, one {# numeru telefonu} few {# numerów telefonu} many {# numerów telefonu} other {# numeru telefonu}} bez numeru kierunkowego kraju",
       "previewHint": "{count, plural, =0 {W pierwszych {rows} wierszach nie ma problemów.} one {# z pierwszych {rows} wierszy ma problem.} few {# z pierwszych {rows} wierszy ma problemy.} many {# z pierwszych {rows} wierszy ma problemy.} other {# z pierwszych {rows} wierszy ma problemy.}} Wiersze z problemami nie są importowane.",
       "problems": {
         "empty": "Skoroszyt nie zawiera arkusza z wierszem nagłówka i danymi.",
@@ -3266,9 +3282,11 @@
         "result": "Zaimportuj wiersze"
       },
       "stepsLabel": "Kroki importu",
+      "timeZone": "{columns}: godziny są odczytywane w strefie czasowej {timeZone}.",
+      "timeZoneShown": "Podgląd pokazuje je w Twojej strefie czasowej, {timeZone}.",
       "update": "Istniejące rekordy",
       "updated": "{count, plural, one {Zaktualizowano # rekord} few {Zaktualizowano # rekordy} many {Zaktualizowano # rekordów} other {Zaktualizowano # rekordu}}",
-      "warned": "{count, plural, one {Zaimportowano # wiersz z ostrzeżeniem o adresie} few {Zaimportowano # wiersze z ostrzeżeniami o adresie} many {Zaimportowano # wierszy z ostrzeżeniami o adresie} other {Zaimportowano # wiersza z ostrzeżeniem o adresie}}"
+      "warned": "{count, plural, one {Zaimportowano # wiersz z ostrzeżeniem} few {Zaimportowano # wiersze z ostrzeżeniami} many {Zaimportowano # wierszy z ostrzeżeniami} other {Zaimportowano # wiersza z ostrzeżeniem}}"
     }
   },
   "DataView": {
@@ -3427,7 +3445,9 @@
     }
   },
   "DemoSignup": {
-    "cta": "Załóż własną przestrzeń roboczą"
+    "cta": "Załóż własną przestrzeń roboczą",
+    "metaTitle": "Demo na żywo, bez rejestracji",
+    "note": "Wspólne demo, nic nie jest zapisywane."
   },
   "Diagrams": {
     "noData": "Brak danych",
@@ -3543,6 +3563,7 @@
     "errors": {
       "expired": "Ten kod wygasł. Wyślij nowy.",
       "invalid": "Ten kod jest nieprawidłowy. Sprawdź najnowszą wiadomość i spróbuj ponownie.",
+      "invalidServerLog": "Ten kod jest nieprawidłowy. Użyj najnowszego kodu z logu aplikacji.",
       "signedOut": "Twoja sesja wygasła. Zaloguj się ponownie, aby potwierdzić adres e-mail.",
       "tooManyAttempts": "Zbyt wiele błędnych prób. Wyślij nowy kod."
     },
@@ -3552,6 +3573,7 @@
     "resend": "Wyślij nowy kod",
     "resendIn": "Nowy kod za {seconds} s",
     "sent": "Wysłaliśmy nowy kod na {email}.",
+    "sentToServerLog": "Nowy kod znajduje się w logu aplikacji.",
     "submit": "Potwierdź"
   },
   "EmailLayout": {
@@ -3694,6 +3716,7 @@
   },
   "ForgotPasswordForm": {
     "backToSignIn": "Pamiętasz hasło? <backToSignInLink>Zaloguj się</backToSignInLink>",
+    "emailNotConfigured": "Na tym serwerze nie skonfigurowano wysyłki e-maili, dlatego nie może on wysłać Ci linku do resetowania hasła. Osoba prowadząca serwer może skonfigurować wysyłkę e-maili.",
     "resetLinkInvalid": "Link do resetowania wygasł. Poproś o nowy link.",
     "sendCta": "Wyślij link do resetowania",
     "sentBody": "Wysłaliśmy link do resetowania hasła na adres {email}. Otwórz go, aby ustawić nowe hasło.",
@@ -7116,7 +7139,9 @@
   },
   "VerifyEmailCard": {
     "body": "Wpisz 6-cyfrowy kod, który wysłaliśmy na <strong>{email}</strong>. Nie masz ważnego kodu? Wyślij nowy.",
+    "bodyServerLog": "Na tym serwerze nie skonfigurowano wysyłki e-maili. 6-cyfrowy kod dla adresu <strong>{email}</strong> znajduje się w logu aplikacji, gdzie może go odczytać osoba zarządzająca serwerem:",
     "existingAccountNote": "Jeśli ten adres ma już konto, zamiast kodu wysłaliśmy link do logowania.",
+    "existingAccountNoteServerLog": "Jeśli ten adres ma już konto, w logu nie ma nowego kodu. W takim razie zaloguj się.",
     "invitationFrom": "Zaproszenie od: {inviterName}",
     "retiredLink": "Adresy e-mail potwierdza się teraz kodem zamiast linkiem. Wyślij nowy kod i wpisz go tutaj.",
     "retiredLinkSignedOut": "Adresy e-mail potwierdza się teraz kodem zamiast linkiem. Zaloguj się, a potem wpisz kod, który Ci wyślemy.",

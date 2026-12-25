@@ -12,6 +12,7 @@ import { AccountSignatureStore } from "./account-signature.store";
 
 export class ConnectedAccountModalStore extends BaseModalStore<ConnectedAccountDto> {
   public readonly signatureStore: AccountSignatureStore;
+  private readonly folderChoices = new Map<string, { running: number; storedIds: string[] }>();
 
   constructor(rootStore: RootStore) {
     super(
@@ -60,6 +61,11 @@ export class ConnectedAccountModalStore extends BaseModalStore<ConnectedAccountD
   };
 
   toggleFolder = async (folderId: string, on: boolean): Promise<void> => {
+    const accountId = this.form.id;
+    const choices = this.folderChoices.get(accountId) ?? { running: 0, storedIds: this.form.selectedFolderIds };
+    this.folderChoices.set(accountId, choices);
+    choices.running += 1;
+
     const next = new Set(this.form.selectedFolderIds);
     if (on) next.add(folderId);
     else next.delete(folderId);
@@ -67,8 +73,18 @@ export class ConnectedAccountModalStore extends BaseModalStore<ConnectedAccountD
     const selectedFolderIds = [...next];
     this.onInitOrRefresh({ ...this.form, selectedFolderIds });
 
-    const updated = await this.rootStore.connectedAccountsStore.setSelectedFolders(this.form.id, selectedFolderIds);
-    if (updated) this.onInitOrRefresh(updated);
+    let updated: ConnectedAccountDto | null = null;
+    try {
+      updated = await this.rootStore.connectedAccountsStore.setSelectedFolders(accountId, selectedFolderIds);
+      if (updated) choices.storedIds = updated.selectedFolderIds;
+    } finally {
+      choices.running -= 1;
+      if (choices.running === 0) {
+        this.folderChoices.delete(accountId);
+        if (this.form.id === accountId)
+          this.onInitOrRefresh({ ...(updated ?? this.form), selectedFolderIds: choices.storedIds });
+      }
+    }
   };
 
   protected override prepareToClose(): boolean {

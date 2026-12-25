@@ -116,7 +116,7 @@ describe("source-available licence boundary", () => {
 
   it("states the licence in the README in the four-line shape", () => {
     const readme = source("README.md");
-    const section = readme.slice(readme.indexOf("## 📄 License"));
+    const section = readme.slice(readme.indexOf("\n## License\n"));
 
     expect(section).toContain("source-available and fair-code");
     expect(section).toContain("[Sustainable Use License](./LICENSE.md)");

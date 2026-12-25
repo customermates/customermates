@@ -31,6 +31,7 @@ import {
   parseCommandResolution,
   ResolveCommandInputSchema,
 } from "@/features/command-palette/command-resolve";
+import { zonedDate } from "@/features/record-calendar/zoned-time";
 import { liveRecordModel } from "@/features/records/record-model-snapshot";
 import { recordFilterableFields } from "@/features/records/record-presentation";
 import { getTranslator } from "@/i18n/get-translator";
@@ -123,7 +124,7 @@ export class ResolveCommandInteractor extends AuthenticatedInteractor<ResolveCom
     const now = new Date();
     const request = commandResolveRequest({
       query: input.query,
-      today: now.toISOString().slice(0, 10),
+      today: zonedDate(now, input.timeZone ?? "UTC"),
       lists: resolvableLists(model, scope.lists, scope.views, {
         "system:createdAt": t("Common.table.columns.createdAt"),
         "system:updatedAt": t("Common.table.columns.updatedAt"),

@@ -29,6 +29,7 @@ import { BOOKING_TOUCH_TARGET } from "./booking-touch-target";
 
 import { AppCard } from "@/components/card/app-card";
 import { focusFirstInvalidField } from "@/components/forms/focus-first-invalid-field";
+import { useRouteRefreshHold } from "@/components/modal/use-route-refresh-hold";
 import { MadeWithBadge } from "@/components/public-form/made-with-badge";
 import { PublicFormFieldInput } from "@/components/public-form/public-form-field-input";
 import {
@@ -240,6 +241,7 @@ export function PublicBookingView({
   const [problem, setProblem] = useState<"slotTaken" | "unavailable" | "rateLimited" | null>(null);
   const [confirmed, setConfirmed] = useState<Confirmed | null>(null);
   const when = useBookingWhen(timeZone);
+  useRouteRefreshHold(!readOnly && (slot !== null || name !== "" || email !== "" || confirmed !== null));
 
   useEffect(() => {
     if (!readOnly) setTimeZone(browserTimeZone());

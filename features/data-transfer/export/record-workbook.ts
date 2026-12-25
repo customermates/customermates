@@ -10,6 +10,7 @@ import type {
 
 import { PassThrough } from "node:stream";
 
+import { zonedOffsetMinutes } from "@/features/record-calendar/zoned-time";
 import { addressDisplayText } from "@/features/records/record-address-value";
 
 export const SPREADSHEET_CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
@@ -52,6 +53,7 @@ export type RecordWorkbookLabels = {
   rangeEnd: string;
   recordId: string;
   locale?: string;
+  timeZone?: string;
 };
 
 type ColumnSpec = RecordWorkbookColumn & {
@@ -81,6 +83,16 @@ function memberName(member: Pick<RecordMember, "firstName" | "lastName">): strin
 function utcDate(value: string): Date | null {
   const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00.000Z` : value);
   return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function wallClockDate(value: string, timeZone = "UTC"): Date | null {
+  const date = utcDate(value);
+  if (!date || !value.includes("T")) return date;
+  return new Date(date.getTime() + zonedOffsetMinutes(date, timeZone) * 60_000);
+}
+
+function zonedHeader(header: string, { timeZone }: RecordWorkbookLabels): string {
+  return timeZone ? `${header} (${timeZone})` : header;
 }
 
 function decimalFormat(field: RecordField, currency: string | null): string | undefined {
@@ -133,7 +145,7 @@ function scalarCell(
   field: RecordField,
   record: RecordDto,
   part?: "start" | "end",
-  locale = "en",
+  { locale = "en", timeZone }: Pick<RecordWorkbookLabels, "locale" | "timeZone"> = {},
 ): RecordWorkbookCell {
   switch (value.kind) {
     case "text":
@@ -150,7 +162,7 @@ function scalarCell(
       return value.value;
     case "date":
     case "dateTime": {
-      const date = utcDate(value.value);
+      const date = value.kind === "date" ? utcDate(value.value) : wallClockDate(value.value, timeZone);
       if (!date) return text(value.value);
       return value.kind === "date" || /^\d{4}-\d{2}-\d{2}$/.test(value.value)
         ? { value: date, numFmt: DATE_NUMBER_FORMAT }
@@ -159,7 +171,7 @@ function scalarCell(
     case "range": {
       const bound = part === "end" ? value.end : value.start;
       if (!bound) return null;
-      const date = utcDate(bound);
+      const date = field.valueType === "dateRange" ? utcDate(bound) : wallClockDate(bound, timeZone);
       if (!date) return text(bound);
       return {
         value: date,
@@ -188,9 +200,9 @@ function resultCell(
   field: RecordField,
   record: RecordDto,
   part?: "start" | "end",
-  locale?: string,
+  labels?: RecordWorkbookLabels,
 ): RecordWorkbookCell {
-  return result?.state === "value" ? scalarCell(result.value, field, record, part, locale) : null;
+  return result?.state === "value" ? scalarCell(result.value, field, record, part, labels) : null;
 }
 
 function columnFormat(field: RecordField): string | undefined {
@@ -219,21 +231,25 @@ function fieldColumns(field: RecordField, labels: RecordWorkbookLabels): ColumnS
     ];
   }
   if (field.valueType === "dateRange" || field.valueType === "dateTimeRange") {
-    const numFmt = field.valueType === "dateRange" ? DATE_NUMBER_FORMAT : DATE_TIME_NUMBER_FORMAT;
-    return (["start", "end"] as const).map((part) => ({
-      header: `${field.label} (${part === "start" ? labels.rangeStart : labels.rangeEnd})`,
-      numFmt,
-      restricted,
-      cell: (record: RecordDto) => resultCell(result(record), field, record, part),
-    }));
+    const dayOnly = field.valueType === "dateRange";
+    return (["start", "end"] as const).map((part) => {
+      const header = `${field.label} (${part === "start" ? labels.rangeStart : labels.rangeEnd})`;
+      return {
+        header: dayOnly ? header : zonedHeader(header, labels),
+        numFmt: dayOnly ? DATE_NUMBER_FORMAT : DATE_TIME_NUMBER_FORMAT,
+        restricted,
+        cell: (record: RecordDto) => resultCell(result(record), field, record, part, labels),
+      };
+    });
   }
   const currency = field.valueType === "currency" ? field.format?.currency : null;
+  const header = currency ? `${field.label} (${currency})` : field.label;
   return [
     {
-      header: currency ? `${field.label} (${currency})` : field.label,
+      header: field.valueType === "dateTime" ? zonedHeader(header, labels) : header,
       numFmt: columnFormat(field),
       restricted,
-      cell: (record) => resultCell(result(record), field, record, undefined, labels.locale),
+      cell: (record) => resultCell(result(record), field, record, undefined, labels),
     },
   ];
 }
@@ -302,14 +318,14 @@ export function recordWorkbookSheets(
         cell: (record) => joined(record.assignedUsers.map(memberName)),
       },
       {
-        header: labels.createdAt,
+        header: zonedHeader(labels.createdAt, labels),
         numFmt: DATE_TIME_NUMBER_FORMAT,
-        cell: (record) => utcDate(record.createdAt),
+        cell: (record) => wallClockDate(record.createdAt, labels.timeZone),
       },
       {
-        header: labels.updatedAt,
+        header: zonedHeader(labels.updatedAt, labels),
         numFmt: DATE_TIME_NUMBER_FORMAT,
-        cell: (record) => utcDate(record.updatedAt),
+        cell: (record) => wallClockDate(record.updatedAt, labels.timeZone),
       },
       { header: labels.recordId, hidden: true, cell: (record) => record.ref.recordId },
     ];

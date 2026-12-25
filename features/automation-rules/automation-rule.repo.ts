@@ -157,6 +157,7 @@ export abstract class AutomationRuleRepo {
   }): Promise<AutomationDateCandidate[]>;
   abstract findReadableRecordIdsUnscoped(args: AutomationReadableRecords): Promise<Set<string>>;
   abstract findOccurrencesCompanyWide(companyId: string, ruleId: string, keys: string[]): Promise<Set<string>>;
+  abstract hasTimedRunBeforeUnscoped(before: Date): Promise<boolean>;
   abstract deleteRunsBeforeUnscoped(before: Date, limit: number): Promise<number>;
   abstract disableRuleUnscoped(companyId: string, ruleId: string, reason: string): Promise<void>;
   abstract disableOwnerRulesUnscoped(companyId: string, ownerUserId: string, reason: string): Promise<number>;

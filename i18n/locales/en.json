@@ -550,6 +550,7 @@
     },
     "errors": {
       "approvalFailed": "The approval could not be delivered.",
+      "demo": "Mate does not answer in this shared demo. The chats you see are examples. Start your own workspace to ask it.",
       "limitReached": "Not enough AI credits remain to start another request.",
       "sendFailed": "Mate could not process your message.",
       "stopFailed": "Mate could not be stopped. It is reconnecting so you can try again.",
@@ -1993,6 +1994,7 @@
       "bookingHostsNotAllowed": "Only an admin can add other members as hosts.",
       "bookingHostWithoutCalendar": "This member has no connected calendar and cannot host a booking page.",
       "bookingHoursInvalid": "The end must be after the start.",
+      "bookingHoursOverlap": "The hours of one day must not overlap.",
       "bookingImageRequired": "Upload an image, or choose another option for Image.",
       "bookingLinkHasUpcomingBookings": "This booking page still has upcoming bookings ({count}). Pause it with the switch instead, or cancel those bookings first.",
       "bookingLinkLimitReached": "You can have at most {limit} booking pages. Delete one to create another.",
@@ -3201,17 +3203,21 @@
       "column": "Column {name}",
       "create": "New records",
       "created": "{count, plural, one {# record created} other {# records created}}",
+      "createdIn": "{count, plural, one {# record} other {# records}} created in {list}",
       "createHint": "Every valid row becomes a new record.",
+      "createIn": "Create {count, plural, one {# new record} other {# new records}} in {list}",
       "duplicate": "Another column already fills this field.",
       "failed": "{count, plural, one {# row failed} other {# rows failed}}",
       "fields": "Fields",
       "fileHint": "Choose an Excel workbook (.xlsx), a CSV file or a Customermates JSON export for this list.",
-      "importing": "{processed} of {total} rows processed",
-      "importProgress": "Rows processed",
+      "foreignRecordIds": "No record you can see in this list has one of the record IDs in the file, so that column is not used.",
+      "importing": "{processed} of {total} records processed",
+      "importProgress": "Records processed",
       "issues": {
+        "alreadyLinked": "Already linked to another record, so “{value}” was not linked.",
         "ambiguousMatch": "Several existing records match this row.",
         "ambiguousMember": "Several members match “{value}”.",
-        "ambiguousRecord": "Several records are named “{value}”.",
+        "ambiguousRecord": "Several records are named “{value}”, so this link stays empty.",
         "currencyMismatch": "“{value}” uses a different currency than this field.",
         "duplicateMatch": "Another row already updates the same record.",
         "fileNotImportable": "Files can't be imported from a spreadsheet. Upload them on the record instead.",
@@ -3219,29 +3225,39 @@
         "invalidChannel": "“{value}” is not an email address, phone number or profile link.",
         "invalidDate": "“{value}” is not a date.",
         "invalidNumber": "“{value}” is not a number.",
+        "invalidPhone": "“{value}” is not a valid phone number, so it is left out.",
+        "invalidPhoneIn": "“{value}” is not a valid phone number (country: {country}), so it is left out.",
         "invalidRecordId": "“{value}” is not a record ID.",
         "invalidUrl": "“{value}” is not a web address starting with http:// or https://.",
         "invalidValue": "“{value}” is not a valid value.",
         "lookupUnavailable": "“{value}” could not be checked because the lookup failed.",
         "missingMatchValue": "The column used for matching is empty.",
         "noMatch": "No existing record matches this row.",
-        "required": "{value} is required.",
+        "recordNotCreated": "“{value}” could not be created, so this link stays empty. {reason}",
+        "required": "{value} is required for new records.",
         "restricted": "You cannot read every field of the matching record.",
+        "singleRecord": "Only one record can be linked here, so “{value}” is left out.",
         "tooManyValues": "A cell can hold at most 100 values.",
         "unknownCountry": "“{value}” is not a country.",
         "unknownMember": "No member matches “{value}”.",
         "unknownOption": "“{value}” is not an option of this field.",
-        "unknownRecord": "No linked record is named “{value}”."
+        "unknownRecord": "No linked record is named “{value}”, so this link stays empty."
       },
+      "leftOut": "{count, plural, one {# column is} other {# columns are}} left out: {columns}.",
+      "linksStayEmpty": "Those links stay empty.",
       "lookupFailed": "The existing records could not be loaded. Close the dialog and try again.",
       "mappingHint": "Pick the field each column fills. Columns you skip are not imported.",
       "matchBy": "Match existing records by",
       "matchHint": "Rows without a matching record are skipped. Empty cells keep the current value.",
+      "missingFields": "New records need {fields}, but no column fills {count, plural, one {it} other {them}}. Map a column or add one to your file.",
+      "more": "+{count} more",
       "moreFailures": "{count, plural, one {# more failed row is} other {# more failed rows are}} not shown.",
-      "moreWarnings": "{count, plural, one {# more row with an address warning is} other {# more rows with address warnings are}} not shown.",
+      "moreWarnings": "{count, plural, one {# more row with a warning is} other {# more rows with warnings are}} not shown.",
       "next": "Next",
       "noMatchColumn": "Map the record ID or a text, URL or number field to match existing records.",
+      "notInList": "{count, plural, one {# name from your file is} other {# names from your file are}} not in {list} yet: {names}.",
       "other": "More",
+      "phoneCountry": "Country of {count, plural, one {# phone number} other {# phone numbers}} without a country code",
       "previewHint": "{count, plural, =0 {The first {rows} rows have no problems.} one {# of the first {rows} rows has a problem.} other {# of the first {rows} rows have problems.}} Rows with problems are not imported.",
       "problems": {
         "empty": "The workbook has no sheet with a header row and data.",
@@ -3266,9 +3282,11 @@
         "result": "Import the rows"
       },
       "stepsLabel": "Import steps",
+      "timeZone": "Times in {columns} are read in the time zone {timeZone}.",
+      "timeZoneShown": "The preview shows them in your time zone, {timeZone}.",
       "update": "Existing records",
       "updated": "{count, plural, one {# record updated} other {# records updated}}",
-      "warned": "{count, plural, one {# row imported with an address warning} other {# rows imported with address warnings}}"
+      "warned": "{count, plural, one {# row imported with a warning} other {# rows imported with warnings}}"
     }
   },
   "DataView": {
@@ -3427,7 +3445,9 @@
     }
   },
   "DemoSignup": {
-    "cta": "Start your own workspace"
+    "cta": "Start your own workspace",
+    "metaTitle": "Live demo, no sign-up",
+    "note": "Shared demo, nothing is saved."
   },
   "Diagrams": {
     "noData": "No data available",
@@ -3543,6 +3563,7 @@
     "errors": {
       "expired": "That code has expired. Send a new one.",
       "invalid": "That code is not correct. Check the latest email and try again.",
+      "invalidServerLog": "That code is not correct. Use the newest code in the app log.",
       "signedOut": "Your session has ended. Sign in again to confirm your email address.",
       "tooManyAttempts": "Too many wrong tries. Send a new code."
     },
@@ -3552,6 +3573,7 @@
     "resend": "Send a new code",
     "resendIn": "New code in {seconds} s",
     "sent": "We sent a new code to {email}.",
+    "sentToServerLog": "A new code is in the app log.",
     "submit": "Confirm"
   },
   "EmailLayout": {
@@ -3694,6 +3716,7 @@
   },
   "ForgotPasswordForm": {
     "backToSignIn": "Remember your password? <backToSignInLink>Sign in</backToSignInLink>",
+    "emailNotConfigured": "Email is not configured on this server, so it cannot send you a link to reset your password. The person who runs the server can set up email delivery.",
     "resetLinkInvalid": "The reset link has expired. Please request a new link.",
     "sendCta": "Send reset link",
     "sentBody": "We sent a link to reset your password to {email}. Open it to choose a new one.",
@@ -7116,7 +7139,9 @@
   },
   "VerifyEmailCard": {
     "body": "Enter the 6-digit code we emailed to <strong>{email}</strong>. No valid code at hand? Send a new one.",
+    "bodyServerLog": "This server has no email set up. The 6-digit code for <strong>{email}</strong> is in the app log, where the person who runs the server can read it:",
     "existingAccountNote": "If this address already has an account, we emailed a sign-in link instead of a code.",
+    "existingAccountNoteServerLog": "If this address already has an account, the log shows no new code. Sign in instead.",
     "invitationFrom": "Invitation from {inviterName}",
     "retiredLink": "Email addresses are now confirmed with a code instead of a link. Send a new code and enter it here.",
     "retiredLinkSignedOut": "Email addresses are now confirmed with a code instead of a link. Sign in, then enter the code we email you.",

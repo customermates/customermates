@@ -158,14 +158,16 @@ export class EmbeddedRecordsStore extends RecordsStore {
     this.applyColumnChoice(columns);
     const needsRows = [...fetched()].some((id) => !before.has(id));
     const saved = this.choiceSaving.then(async () => {
-      const result = await upsertP13nAction({
-        p13nId: this.columnChoiceP13nId,
-        settings: columns ? { columns, version: 2 } : null,
-      });
-      if (!result.ok) {
-        this.applyColumnChoice(previous);
-        toastZodErrorTree(result.error);
-        return;
+      if (this.rootStore.appMode !== "demo") {
+        const result = await upsertP13nAction({
+          p13nId: this.columnChoiceP13nId,
+          settings: columns ? { columns, version: 2 } : null,
+        });
+        if (!result.ok) {
+          this.applyColumnChoice(previous);
+          toastZodErrorTree(result.error);
+          return;
+        }
       }
       if (needsRows && this.parent) await this.refresh();
     });

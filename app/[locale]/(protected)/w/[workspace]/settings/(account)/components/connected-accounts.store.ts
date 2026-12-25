@@ -207,17 +207,14 @@ export class ConnectedAccountsStore extends BaseDataViewStore<ConnectedAccountDt
   };
 
   setSelectedFolders = async (id: string, selectedFolderIds: string[]): Promise<ConnectedAccountDto | null> => {
-    const existing = this.items.find((account) => account.id === id);
-    if (existing) this.upsertItemLocal({ ...existing, selectedFolderIds });
-
     const res = await setSelectedFoldersAction(id, selectedFolderIds);
 
     if (!res.ok) {
-      if (existing) this.upsertItemLocal(existing);
       if (!notifyIfWorkspaceChanged(res)) this.toastError("ConnectedAccountsCard.foldersUpdateFailed");
       return null;
     }
 
+    const existing = this.items.find((account) => account.id === id);
     const merged = { ...existing, ...res.data };
     await this.upsertItem(merged);
 

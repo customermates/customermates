@@ -9,10 +9,7 @@ import { SHARED_VIEW_PARAM, decodeSharedView } from "@/core/data-view/shared-vie
 
 const OWNED_KEYS = new Set<string>(GET_PARAM_KEYS);
 
-type DataViewUrlSyncWindow = Pick<
-  Window,
-  "addEventListener" | "clearTimeout" | "history" | "location" | "removeEventListener" | "setTimeout"
->;
+type DataViewUrlSyncWindow = Pick<Window, "addEventListener" | "history" | "location" | "removeEventListener">;
 
 function withForeignParams(currentSearch: string, owned: URLSearchParams): string {
   const merged = new URLSearchParams();
@@ -68,23 +65,11 @@ export function connectDataViewUrlSync<E extends HasId>(
   browser: DataViewUrlSyncWindow = window,
 ): () => void {
   const boundPathname = browser.location.pathname;
-  let updateTimer: number | undefined;
   let isRestoringFromHistory = false;
   let isNavigatingAway = false;
 
-  const clearPendingUpdate = () => {
-    if (updateTimer === undefined) return;
-    browser.clearTimeout(updateTimer);
-    updateTimer = undefined;
-  };
-
   const syncUrlToState = () => {
-    updateTimer = undefined;
-    if (isRestoringFromHistory) {
-      isRestoringFromHistory = false;
-      return;
-    }
-    if (isNavigatingAway || browser.location.pathname !== boundPathname) return;
+    if (isRestoringFromHistory || isNavigatingAway || browser.location.pathname !== boundPathname) return;
 
     const currentSearch = browser.location.search.slice(1);
     if (!needsUrlUpdate(store, currentSearch)) return;
@@ -101,7 +86,6 @@ export function connectDataViewUrlSync<E extends HasId>(
     const destination = new URL(anchor.href, browser.location.href);
     if (destination.origin !== browser.location.origin || destination.pathname === boundPathname) return;
     isNavigatingAway = true;
-    clearPendingUpdate();
   };
 
   const restoreFromHistory = () => {
@@ -115,7 +99,7 @@ export function connectDataViewUrlSync<E extends HasId>(
     try {
       store.applyView(restored);
     } finally {
-      if (updateTimer === undefined) isRestoringFromHistory = false;
+      isRestoringFromHistory = false;
     }
   };
 
@@ -132,9 +116,7 @@ export function connectDataViewUrlSync<E extends HasId>(
       viewMode: store.viewMode,
     }),
     () => {
-      if (isNavigatingAway || store.isRefreshing) return;
-      clearPendingUpdate();
-      updateTimer = browser.setTimeout(syncUrlToState, 100);
+      if (!store.isRefreshing) syncUrlToState();
     },
   );
 
@@ -149,6 +131,5 @@ export function connectDataViewUrlSync<E extends HasId>(
     browser.removeEventListener("click", pauseForNavigation);
     browser.removeEventListener("popstate", restoreFromHistory);
     disposeReaction();
-    clearPendingUpdate();
   };
 }

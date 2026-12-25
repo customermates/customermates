@@ -14,6 +14,7 @@ on:
       - .github/workflows/docker-publish.yml
       - package.json
       - scripts/licenses/**
+      - scripts/self-hosted-scheduler.mjs
       - scripts/verify/image-smoke.mjs
       - scripts/verify/lib/process.mjs
       - yarn.lock

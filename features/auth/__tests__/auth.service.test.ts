@@ -70,7 +70,7 @@ import { CustomErrorCode } from "@/core/validation/validation.types";
 import { env } from "@/env";
 
 describe("AuthService", () => {
-  const service = new AuthService({ send: mocks.send } as never);
+  const service = new AuthService({ send: mocks.send, isConfigured: () => true } as never);
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -218,6 +218,7 @@ describe("AuthService", () => {
 
       expect(mocks.send).not.toHaveBeenCalled();
       expect(logUnsentConfirmationCode).toHaveBeenCalledWith({ to: "max@example.com", code: "482913", minutes: 15 });
+      expect(unconfigured.writesCodesToTheLog()).toBe(true);
     });
 
     it("never logs a code in the cloud, even without a mail provider", async () => {
@@ -228,6 +229,7 @@ describe("AuthService", () => {
         "The verification email was rejected by the mail provider",
       );
       expect(logUnsentConfirmationCode).not.toHaveBeenCalled();
+      expect(unconfigured.writesCodesToTheLog()).toBe(false);
     });
 
     it("emails the code on a self-hosted instance with a mail provider", async () => {
@@ -238,6 +240,18 @@ describe("AuthService", () => {
 
       expect(mocks.send).toHaveBeenCalledTimes(1);
       expect(logUnsentConfirmationCode).not.toHaveBeenCalled();
+      expect(unconfigured.writesCodesToTheLog()).toBe(false);
+    });
+
+    it.each([
+      ["self-hosted", 0],
+      ["cloud", 1],
+    ])("tries the notice about a new account on %s %i times", async (mode, sends) => {
+      mutableEnv.APP_MODE = mode;
+
+      await unconfigured.sendNewUserNotificationEmail({ email: "max@example.com", name: "Max Example" });
+
+      expect(mocks.send).toHaveBeenCalledTimes(sends);
     });
   });
 

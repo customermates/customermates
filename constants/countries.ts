@@ -203,6 +203,16 @@ export const COUNTRY_CODES: readonly CountryCode[] = [
   "zw",
 ];
 
+export function browserCountry(languages: readonly string[]): CountryCode | null {
+  const [preferred, ...others] = languages.map((tag) => tag.toLowerCase().split("-"));
+  if (!preferred) return null;
+  for (const [language, ...subtags] of [preferred, ...others]) {
+    const country = COUNTRY_CODES.find((code) => subtags.includes(code));
+    if (country && language === preferred[0]) return country;
+  }
+  return null;
+}
+
 export function countryLabelForLocale(countryCode: string, locale: AppLocale): string {
   const displayNames = new Intl.DisplayNames([formattingTagFor(locale)], { type: "region" });
   return displayNames.of(countryCode.toUpperCase()) ?? countryCode.toUpperCase();

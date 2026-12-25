@@ -13,6 +13,7 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
+import { TimeZoneSchema } from "@/core/utils/time-zone";
 import { fail, failAuthorization, failNotFound } from "@/core/validation/interactor-failure-server";
 import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { CustomErrorCode } from "@/core/validation/validation.types";
@@ -54,6 +55,9 @@ export const ExportRecordsSchema = RecordQuerySchema.pick({
     .max(500)
     .optional()
     .describe(`JSON only: top-level records per page (default ${PAGE_SIZE} when page is set).`),
+  timeZone: TimeZoneSchema.optional().describe(
+    "xlsx only: the IANA time zone the times are written in, such as Europe/Berlin; the headings of columns with times then name it. Without it, times are in UTC.",
+  ),
 });
 export type ExportRecordsInput = z.infer<typeof ExportRecordsSchema>;
 

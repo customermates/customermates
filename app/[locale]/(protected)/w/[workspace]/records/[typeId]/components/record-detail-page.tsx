@@ -50,6 +50,7 @@ const RecordDetailPageContent = observer(function RecordDetailPage({
     return { store: editor, handoff: handoff.queued };
   });
   useNavigationGuard(store);
+  useEffect(() => () => store.uploads.clear(), [store]);
   useEffect(() => root.recordWorkspaceStore.acknowledgeDraftHandoff(handoff), [root, handoff]);
   useEffect(
     () => root.recordWorkspaceStore.registerPageEditor(store),

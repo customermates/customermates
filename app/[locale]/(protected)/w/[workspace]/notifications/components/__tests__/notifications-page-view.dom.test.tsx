@@ -5,6 +5,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { RootStore } from "@/core/stores/root.store";
 import type { NotificationDto, NotificationInbox } from "@/features/notifications/notification.schema";
 
 const harness = vi.hoisted(() => ({
@@ -111,7 +112,7 @@ let root: Root;
 let barRoot: Root;
 
 function render(initialInbox: NotificationInbox) {
-  harness.rootStore = { notificationsStore: new NotificationsStore() };
+  harness.rootStore = { notificationsStore: new NotificationsStore({ appMode: "self-hosted" } as RootStore) };
   act(() => root.render(<NotificationsPageView initialInbox={initialInbox} />));
   act(() => barRoot.render(<>{harness.topBar as ReactNode}</>));
 }

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import type { RecordFieldView } from "@/features/records/record-model.schema";
+import type { RecordFieldView, RecordRef } from "@/features/records/record-model.schema";
 import type { SpreadsheetLocale } from "@/features/data-transfer/spreadsheet/spreadsheet.schema";
-import type { XlsxMember, XlsxRecordIndex } from "../xlsx-values";
+import type { XlsxLeftOutLink, XlsxMember, XlsxRecordIndex } from "../xlsx-values";
 import type { XlsxCell } from "../xlsx-workbook";
 
 import {
@@ -22,11 +22,15 @@ import { COMPANY, fields } from "./xlsx-fixture";
 
 const COMMA_LOCALES = FORMATTING_LOCALES.filter((locale) => locale !== "en");
 
-const parseXlsxFieldCell = (cell: XlsxCell, field: RecordFieldView, listed: XlsxMember[] | null) =>
-  parseCellInNotation(cell, field, listed, xlsxColumnNotation([cell], field, "en"));
+const parseXlsxFieldCell = (
+  cell: XlsxCell,
+  field: RecordFieldView,
+  listed: XlsxMember[] | null = null,
+  timeZone = "UTC",
+) => parseCellInNotation(cell, field, listed, { ...xlsxColumnNotation([cell], field, "en"), timeZone });
 
 function column(cells: XlsxCell[], field: RecordFieldView, locale: SpreadsheetLocale) {
-  const notation = xlsxColumnNotation(cells, field, locale);
+  const notation = { ...xlsxColumnNotation(cells, field, locale), timeZone: "UTC" };
   return cells.map((cell) => {
     const parsed = parseCellInNotation(cell, field, null, notation);
     if (!parsed.ok) return `${parsed.code}: ${parsed.value}`;
@@ -47,7 +51,7 @@ const globex = { typeId: COMPANY, recordId: "40000000-0000-4000-8000-00000000000
 const twin = { typeId: COMPANY, recordId: "40000000-0000-4000-8000-000000000003" };
 const index: XlsxRecordIndex = {
   byTitle: new Map([
-    ["acmegmbh", [acme]],
+    ["acme gmbh", [acme]],
     ["globex", [globex, twin]],
   ]),
   byId: new Map([acme, globex, twin].map((ref) => [ref.recordId, ref])),
@@ -92,6 +96,39 @@ describe("xlsx value parsing", () => {
       ok: true,
       value: { kind: "range", start: "2026-01-01", end: "2026-01-31" },
     });
+  });
+
+  it.each<[XlsxCell, string]>([
+    [new Date("2026-07-01T14:30:00.000Z"), "2026-07-01T12:30:00.000Z"],
+    [46204.604166666664, "2026-07-01T12:30:00.000Z"],
+    ["2026-07-01 14:30", "2026-07-01T12:30:00.000Z"],
+    ["01.12.2026 14:30", "2026-12-01T13:30:00.000Z"],
+    [new Date("2026-07-01T00:00:00.000Z"), "2026-06-30T22:00:00.000Z"],
+    ["2026-12-01", "2026-11-30T23:00:00.000Z"],
+    ["2026-07-01T14:30:00Z", "2026-07-01T14:30:00.000Z"],
+    ["2026-07-01 14:30 UTC", "2026-07-01T14:30:00.000Z"],
+    ["2026-07-01T14:30:00-04:00", "2026-07-01T18:30:00.000Z"],
+  ])("reads the time %j in the time zone of its column unless it names its own", (cell, value) => {
+    expect(parseXlsxFieldCell(cell, fields.kickoff, null, "Europe/Berlin")).toEqual({
+      ok: true,
+      value: { kind: "dateTime", value },
+    });
+  });
+
+  it.each<XlsxCell>([
+    new Date("2026-10-12T00:00:00.000Z"),
+    new Date("2026-10-12T23:59:00.000Z"),
+    "2026-10-12",
+    "2026-10-12 00:30 UTC",
+    "2026-10-12T00:30:00+02:00",
+    "2026-10-12 23:30:00.000-0500",
+  ])("takes the day that %j shows, in every time zone", (cell) => {
+    for (const timeZone of ["America/New_York", "UTC", "Pacific/Kiritimati"]) {
+      expect(parseXlsxFieldCell(cell, fields.start, null, timeZone)).toEqual({
+        ok: true,
+        value: { kind: "date", value: "2026-10-12" },
+      });
+    }
   });
 
   it("reads numbers and money with either decimal convention and checks the currency", () => {
@@ -190,13 +227,25 @@ describe("xlsx value parsing", () => {
     ).toEqual(["2026-01-05T09:30:15.000Z", "2026-01-05T09:30:15.123Z", "2026-01-05T09:30:15.000Z"]);
   });
 
-  it("reads a year of two digits in this century", () => {
-    expect(column(["05.01.35", "31.12.26", "05.01.26 09:30"], fields.start, "en")).toEqual([
-      "2035-01-05",
-      "2026-12-31",
+  it("reads a year of two digits as Excel does, from 1930 to 2029", () => {
+    expect(column(["05.01.29", "31.12.30", "15.03.65", "05.01.26 09:30"], fields.start, "en")).toEqual([
+      "2029-01-05",
+      "1930-12-31",
+      "1965-03-15",
       "2026-01-05",
     ]);
-    expect(column(["12/31/35"], fields.start, "de")).toEqual(["2035-12-31"]);
+    expect(column(["12/31/29", "12/31/99"], fields.start, "de")).toEqual(["2029-12-31", "1999-12-31"]);
+  });
+
+  it("refuses a year alone instead of reading it as an Excel day number", () => {
+    expect(column([1998, "2026", 45658, "45658", 1899], fields.start, "en")).toEqual([
+      "invalidDate: 1998",
+      "invalidDate: 2026",
+      "2025-01-01",
+      "2025-01-01",
+      "1905-03-13",
+    ]);
+    expect(column([new Date(Date.UTC(1905, 5, 20))], fields.start, "en")).toEqual(["1905-06-20"]);
   });
 
   it("reports every cell with a separator when the cells of a column contradict each other", () => {
@@ -232,11 +281,15 @@ describe("xlsx value parsing", () => {
     ]);
   });
 
-  it("reads multiple choice by label regardless of case and accents", () => {
-    expect(parseXlsxFieldCell("in bearbeitung", fields.status, null)).toEqual({
+  it("reads multiple choice only by the label as it is written, upper and lower case aside", () => {
+    expect(parseXlsxFieldCell(" in bearbeitung ", fields.status, null)).toEqual({
       ok: true,
       value: { kind: "select", value: "in-progress" },
     });
+    const languages = { ...fields.status, options: [{ id: "c", label: "C", color: null, attributes: [] }] };
+    expect(parseXlsxFieldCell("c", languages, null)).toEqual({ ok: true, value: { kind: "select", value: "c" } });
+    for (const text of ["C++", "C#", "Ç"])
+      expect(parseXlsxFieldCell(text, languages, null)).toEqual({ ok: false, code: "unknownOption", value: text });
     expect(parseXlsxFieldCell("Alpha; beta, ALPHA", fields.tags, null)).toEqual({
       ok: true,
       value: { kind: "selectList", value: ["a", "b"] },
@@ -265,27 +318,61 @@ describe("xlsx value parsing", () => {
     expect(parseXlsxFieldCell("example.test", fields.website, null)).toMatchObject({ ok: false, code: "invalidUrl" });
   });
 
-  it("reads phone numbers, emails and profile links of a Channels column with the importer's country", () => {
+  it("reads phone numbers, emails and profile links of a Channels column with the chosen country", () => {
     expect(parseXlsxChannelsCell("0621 123456; 0049 (170) 123-4567\nada@example.test, +49 621 123456", "de")).toEqual({
       ok: true,
-      value: [
-        { provider: "phone", value: "+49621123456" },
-        { provider: "phone", value: "+491701234567" },
-        { provider: "mail", value: "ada@example.test" },
-      ],
+      value: {
+        identities: [
+          { provider: "phone", value: "+49621123456" },
+          { provider: "phone", value: "+491701234567" },
+          { provider: "mail", value: "ada@example.test" },
+        ],
+        shown: "+49621123456, +491701234567, ada@example.test, +49621123456",
+        leftOut: [],
+        phonesWithoutCountry: 1,
+      },
     });
-    expect(parseXlsxChannelsCell("https://www.linkedin.com/in/ada", null)).toEqual({
+    const link = "https://www.linkedin.com/in/ada";
+    const nothing = { identities: [], shown: "", leftOut: [], phonesWithoutCountry: 0 };
+    expect(parseXlsxChannelsCell(link, null)).toEqual({
       ok: true,
-      value: [{ provider: "linkedin", value: "ada" }],
+      value: { ...nothing, identities: [{ provider: "linkedin", value: "ada" }], shown: link },
     });
-    expect(parseXlsxChannelsCell(null, "de")).toEqual({ ok: true, value: [] });
-    expect(parseXlsxChannelsCell("0621 123456", null)).toEqual({
-      ok: false,
-      code: "invalidChannel",
-      value: "0621 123456",
-    });
-    expect(parseXlsxChannelsCell("+49 621 123456 ext. 7", "de")).toMatchObject({ ok: false, code: "invalidChannel" });
+    expect(parseXlsxChannelsCell(null, "de")).toEqual({ ok: true, value: nothing });
     expect(parseXlsxChannelsCell("@ada", "de")).toEqual({ ok: false, code: "invalidChannel", value: "@ada" });
+  });
+
+  it.each([
+    ["0621 123456", "de", "+49621123456"],
+    ["020 7946 0000", "gb", "+442079460000"],
+    ["(415) 555-0132", "us", "+14155550132"],
+    [491711234567, "de", "+491711234567"],
+    ["49 171 1234567", "de", "+491711234567"],
+    ["04912 34567", "de", "+49491234567"],
+    ["+49 171 1234567", "us", "+491711234567"],
+    ["(+49) 171 1234567", "us", "+491711234567"],
+    ["0049 171 1234567", null, "+491711234567"],
+  ])("reads the phone number %s for the country %s", (cell, country, value) => {
+    expect(parseXlsxChannelsCell(cell, country)).toMatchObject({
+      value: { identities: [{ provider: "phone", value }], shown: value, leftOut: [] },
+    });
+  });
+
+  it.each([
+    ["0621 123456", null, [{ value: "0621 123456" }], 1],
+    ["0621 123456", "us", [{ value: "0621 123456", country: "us" }], 1],
+    ["0621 123456 ext. 7", "de", [{ value: "0621 123456 ext. 7", country: "de" }], 1],
+    ["+49 621 123456 ext. 7", "de", [{ value: "+49 621 123456 ext. 7" }], 0],
+  ])("leaves the phone number %s out for the country %s and names it", (cell, country, leftOut, count) => {
+    expect(parseXlsxChannelsCell(`${cell}; ada@example.test`, country)).toEqual({
+      ok: true,
+      value: {
+        identities: [{ provider: "mail", value: "ada@example.test" }],
+        shown: "ada@example.test",
+        leftOut,
+        phonesWithoutCountry: count,
+      },
+    });
   });
 
   it("imports formatted text as plain paragraphs", () => {
@@ -306,7 +393,8 @@ describe("xlsx value parsing", () => {
     });
     expect(parseXlsxFieldCell("ada lovelace", fields.lead, members)).toMatchObject({ ok: true });
     expect(parseXlsxFieldCell("Bob Stone", fields.lead, members)).toMatchObject({ ok: false, code: "ambiguousMember" });
-    expect(parseXlsxFieldCell("Eve", fields.lead, members)).toMatchObject({ ok: false, code: "unknownMember" });
+    for (const text of ["Eve", "Ada-Lovelace", "Adá Lovelace"])
+      expect(parseXlsxFieldCell(text, fields.lead, members)).toMatchObject({ ok: false, code: "unknownMember" });
     expect(parseXlsxFieldCell("Eve", fields.lead, null)).toMatchObject({ ok: false, code: "lookupUnavailable" });
     expect(parseXlsxMembersCell("ada@example.test, bob2@example.test", members)).toEqual({
       ok: true,
@@ -314,15 +402,31 @@ describe("xlsx value parsing", () => {
     });
   });
 
-  it("resolves linked records by name or ID and reports missing or ambiguous names", () => {
-    expect(parseXlsxRelationshipCell("ACME GmbH", index)).toEqual({ ok: true, value: [acme] });
-    expect(parseXlsxRelationshipCell(`acme gmbh; ${globex.recordId}`, index)).toEqual({
+  it.each<[string, boolean, RecordRef[], XlsxLeftOutLink[]]>([
+    ["", false, [], []],
+    ["ACME GmbH", false, [acme], []],
+    [`acme gmbh; ${globex.recordId}`, false, [acme, globex], []],
+    ["Globex", false, [], [{ code: "ambiguousRecord", value: "Globex" }]],
+    ["Initech", false, [], [{ code: "unknownRecord", value: "Initech", newName: true }]],
+    ["Acme-GmbH", false, [], [{ code: "unknownRecord", value: "Acme-GmbH", newName: true }]],
+    ["Ac.me GmbH", false, [], [{ code: "unknownRecord", value: "Ac.me GmbH", newName: true }]],
+    ["Initech, Inc.", false, [], [{ code: "unknownRecord", value: "Initech, Inc.", newName: true }]],
+    ["Acme GmbH, Initech", false, [acme], [{ code: "unknownRecord", value: "Initech" }]],
+    ["Initech; INITECH", false, [], [{ code: "unknownRecord", value: "Initech", newName: true }]],
+    [members[0].id, false, [], [{ code: "unknownRecord", value: members[0].id }]],
+    ["Acme GmbH; ACME GmbH", true, [acme], []],
+    ["Initech, Inc.", true, [], [{ code: "unknownRecord", value: "Initech, Inc.", newName: true }]],
+    ["Acme GmbH; Initech", true, [acme], [{ code: "singleRecord", value: "Initech" }]],
+  ])("reads the linked records of %j (only one of them: %s)", (text, single, targets, leftOut) => {
+    expect(parseXlsxRelationshipCell(text, index, single)).toEqual({ ok: true, value: { targets, leftOut } });
+  });
+
+  it("does not call a linked record new when it could not see all of them", () => {
+    expect(parseXlsxRelationshipCell("Initech", { ...index, complete: false }, false)).toEqual({
       ok: true,
-      value: [acme, globex],
+      value: { targets: [], leftOut: [{ code: "lookupUnavailable", value: "Initech" }] },
     });
-    expect(parseXlsxRelationshipCell("Globex", index)).toEqual({ ok: false, code: "ambiguousRecord", value: "Globex" });
-    expect(parseXlsxRelationshipCell("Initech", index)).toEqual({ ok: false, code: "unknownRecord", value: "Initech" });
-    expect(parseXlsxRelationshipCell("", index)).toEqual({ ok: true, value: [] });
+    expect(parseXlsxRelationshipCell("Initech", null, false)).toMatchObject({ ok: false, code: "lookupUnavailable" });
   });
 
   it("accepts only record IDs in the record ID column", () => {

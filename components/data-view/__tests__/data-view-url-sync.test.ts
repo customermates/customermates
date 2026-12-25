@@ -39,13 +39,11 @@ function createStore() {
 
 describe("data-view URL synchronization", () => {
   beforeEach(() => {
-    vi.useFakeTimers();
     window.history.replaceState(null, "", "/en/contacts");
   });
 
   afterEach(() => {
     vi.restoreAllMocks();
-    vi.useRealTimers();
   });
 
   it("synchronizes an initial active query and accepts an equivalent URL in another parameter order", () => {
@@ -67,7 +65,7 @@ describe("data-view URL synchronization", () => {
     equivalentCleanup();
   });
 
-  it("debounces settled changes and skips an equivalent URL", () => {
+  it("names a settled change in the URL at once, so a reload right after it keeps the change", () => {
     const { state, store } = createStore();
     const replaceState = vi.spyOn(window.history, "replaceState");
     const cleanup = connectDataViewUrlSync(store);
@@ -76,17 +74,12 @@ describe("data-view URL synchronization", () => {
       state.searchTerm = "first";
       state.searchTerm = "second";
     });
-    vi.advanceTimersByTime(99);
-    expect(replaceState).not.toHaveBeenCalled();
-
-    vi.advanceTimersByTime(1);
     expect(replaceState).toHaveBeenCalledOnce();
     expect(window.location.search).toBe("?searchTerm=second");
 
     runInAction(() => {
       state.searchTerm = "second";
     });
-    vi.advanceTimersByTime(100);
     expect(replaceState).toHaveBeenCalledOnce();
     cleanup();
   });
@@ -100,42 +93,38 @@ describe("data-view URL synchronization", () => {
       state.isRefreshing = true;
       state.searchTerm = "pending";
     });
-    vi.advanceTimersByTime(200);
     expect(replaceState).not.toHaveBeenCalled();
 
     runInAction(() => {
       state.isRefreshing = false;
     });
-    vi.advanceTimersByTime(100);
     expect(replaceState).toHaveBeenCalledOnce();
     expect(window.location.search).toBe("?searchTerm=pending");
     cleanup();
   });
 
-  it("cancels pending writes on cleanup or pathname changes", () => {
+  it("writes nothing after cleanup or once the pathname changed", () => {
     const { state, store } = createStore();
     const replaceState = vi.spyOn(window.history, "replaceState");
     const cleanup = connectDataViewUrlSync(store);
 
+    cleanup();
     runInAction(() => {
       state.searchTerm = "cancelled";
     });
-    cleanup();
-    vi.advanceTimersByTime(100);
     expect(replaceState).not.toHaveBeenCalled();
 
     const cleanupNext = connectDataViewUrlSync(store);
     replaceState.mockClear();
+    window.history.pushState(null, "", "/en/organizations");
     runInAction(() => {
       state.searchTerm = "stale-route";
     });
-    window.history.pushState(null, "", "/en/organizations");
-    vi.advanceTimersByTime(100);
     expect(replaceState).not.toHaveBeenCalled();
     cleanupNext();
   });
 
-  it("cancels old-route URL writes as soon as an internal link begins navigation", () => {
+  it("stops old-route URL writes as soon as an internal link begins navigation", () => {
     const { state, store } = createStore();
     const replaceState = vi.spyOn(window.history, "replaceState");
     const cleanup = connectDataViewUrlSync(store);
@@ -143,22 +132,19 @@ describe("data-view URL synchronization", () => {
     anchor.href = "/en/organizations";
     anchor.addEventListener("click", (event) => event.preventDefault());
     document.body.append(anchor);
+    anchor.click();
     runInAction(() => {
       state.grouping = { field: A_GROUPING_COLUMN_ID };
     });
-    anchor.click();
-    vi.advanceTimersByTime(100);
     expect(replaceState).not.toHaveBeenCalled();
     runInAction(() => {
       state.searchTerm = "late old-route refresh";
     });
-    vi.advanceTimersByTime(100);
     expect(replaceState).not.toHaveBeenCalled();
     window.dispatchEvent(new PopStateEvent("popstate"));
     runInAction(() => {
       state.searchTerm = "returned";
     });
-    vi.advanceTimersByTime(100);
     expect(window.location.search).toContain("searchTerm=returned");
     cleanup();
     anchor.remove();
@@ -183,7 +169,6 @@ describe("data-view URL synchronization", () => {
       runInAction(() => {
         state.searchTerm = "still here";
       });
-      vi.advanceTimersByTime(100);
       expect(window.location.search).toBe("?searchTerm=still+here");
       cleanup();
       anchor.remove();
@@ -200,7 +185,6 @@ describe("data-view URL synchronization", () => {
       state.viewMode = ViewMode.card;
       state.grouping = { field: A_GROUPING_COLUMN_ID };
     });
-    vi.advanceTimersByTime(100);
 
     expect(replaceState).toHaveBeenCalledOnce();
     expect(window.location.search).toBe(`?view=${A_VIEW_ID}&viewMode=card&groupBy=${A_GROUPING_COLUMN_ID}`);
@@ -210,7 +194,6 @@ describe("data-view URL synchronization", () => {
       state.viewMode = ViewMode.table;
       state.grouping = null;
     });
-    vi.advanceTimersByTime(100);
 
     expect(window.location.search).toBe("");
     cleanup();
@@ -224,7 +207,6 @@ describe("data-view URL synchronization", () => {
       state.searchTerm = "acme";
       state.grouping = { field: "createdAt", bucket: "month" };
     });
-    vi.advanceTimersByTime(100);
 
     expect(window.location.search).toBe("?searchTerm=acme&groupBy=createdAt%3Amonth");
     cleanup();
@@ -242,9 +224,6 @@ describe("data-view URL synchronization", () => {
     expect(window.location.search).toBe("?searchTerm=acme");
     expect(store.searchTerm).toBe("acme");
     expect(store.activeViewKey).toBe(ALL_VIEW_KEY);
-
-    vi.advanceTimersByTime(200);
-    expect(replaceState).toHaveBeenCalledOnce();
     cleanup();
   });
 
@@ -271,7 +250,6 @@ describe("data-view URL synchronization", () => {
       state.sortDescriptor = { direction: "asc", field: "name" };
       state.activeViewKey = A_VIEW_ID;
     });
-    vi.advanceTimersByTime(100);
 
     expect(window.location.search).toBe(`?sort=name%3Aasc&view=${A_VIEW_ID}&filters=name%3Acontains%3Aacme`);
     cleanup();
@@ -286,7 +264,6 @@ describe("data-view URL synchronization", () => {
     runInAction(() => {
       state.activeViewKey = ALL_VIEW_KEY;
     });
-    vi.advanceTimersByTime(100);
 
     expect(window.location.search).toBe("");
     cleanup();
@@ -306,7 +283,6 @@ describe("data-view URL synchronization", () => {
       state.isRefreshing = true;
       state.isRefreshing = false;
     });
-    vi.advanceTimersByTime(100);
 
     expect(replaceState).not.toHaveBeenCalled();
     expect(window.location.search).toBe(`?searchTerm=acme&view=${A_VIEW_ID}`);
@@ -328,8 +304,6 @@ describe("data-view URL synchronization", () => {
     expect(applyView).toHaveBeenCalledExactlyOnceWith(ALL_VIEW_KEY);
     expect(store.activeViewKey).toBe(ALL_VIEW_KEY);
     expect(pushState).not.toHaveBeenCalled();
-
-    vi.advanceTimersByTime(100);
     expect(replaceState).not.toHaveBeenCalled();
 
     window.dispatchEvent(new PopStateEvent("popstate"));
@@ -354,7 +328,6 @@ describe("data-view URL synchronization", () => {
     runInAction(() => {
       state.searchTerm = "acme";
     });
-    vi.advanceTimersByTime(100);
 
     expect(window.location.search).toBe(`?threadId=abc&searchTerm=acme&view=${A_VIEW_ID}`);
     cleanup();
@@ -369,7 +342,6 @@ describe("data-view URL synchronization", () => {
     runInAction(() => {
       state.searchTerm = undefined;
     });
-    vi.advanceTimersByTime(100);
 
     expect(window.location.search).toBe("?threadId=abc");
     cleanup();
@@ -385,7 +357,6 @@ describe("data-view URL synchronization", () => {
     runInAction(() => {
       state.searchTerm = "mounted";
     });
-    vi.advanceTimersByTime(100);
 
     expect(replaceState).toHaveBeenCalledOnce();
     secondCleanup();
@@ -406,13 +377,8 @@ describe("shared view links", () => {
     return { applySharedView, store };
   }
 
-  beforeEach(() => {
-    vi.useFakeTimers();
-  });
-
   afterEach(() => {
     vi.restoreAllMocks();
-    vi.useRealTimers();
   });
 
   it("opens a colleague's setup as unsaved changes and drops the foreign view from the URL", () => {

@@ -71,7 +71,7 @@ Pages also carry `core/config/page-headers.ts`: `Referrer-Policy: strict-origin-
 
 | Environment | PostgreSQL | Data and access | Reset policy |
 | --- | --- | --- | --- |
-| Local product worktree | 17 (`pgvector/pgvector:0.8.1-pg17-bookworm`) | Synthetic fixtures; a Production copy only for a human-led incident investigation | `yarn db:reset` or `--recreate` only after verifying both URLs name that worktree's loopback database |
+| Local product worktree | 17 (`pgvector/pgvector:0.8.1-pg17-bookworm`) | Synthetic fixtures | `yarn db:reset` or `--recreate` only after verifying both URLs name that worktree's loopback database |
 | Full test CI | 17 (same image) | Synthetic, `RUN_DATABASE_TESTS=true` | Destroyed after the run |
 | Self-host compatibility CI | 16 | Migrations and seed only | Destroyed after the run |
 | Preview | Branch of the Preview Neon project | Synthetic; the preview deployment and the change branch's author | Created and removed with the change branch; a build resets it only after a P3009 failed migration |
@@ -90,12 +90,6 @@ The command sequence for a new worktree is in [Making a product change](./making
 - `yarn db:provision --recreate` deletes and recreates the worktree's container and volume. `--destroy` removes them when the worktree is retired.
 - `yarn db:reset` resets Prisma, migrates, installs the synthetic seed and resets and bootstraps the workflow schemas. It is destructive and first checks that the database URL is local. Prisma refuses it for an AI agent: an agent runs it only after the user consents to that exact command and its data loss, passing their wording as `PRISMA_USER_CONSENT_FOR_DANGEROUS_AI_ACTION`.
 - `yarn dev:become <email>` mints a signed local session for any account in the local database (localhost only, refused under `APP_MODE=demo`); it only creates the `AuthSession` row. Sign out before switching users in one browser.
-
-### Production copy for incident reproduction
-
-`yarn db:use-live-data` is run by a maintainer, because it prompts (hidden input) for the Production direct URL. Automation and agents never receive the Production URL or connect to Production. The command replaces the local database named by `DIRECT_URL` or `DATABASE_URL`, disables webhook endpoints, rewrites every `ConnectedAccount.unipileAccountId` to `disabled-<id>`, sanitizes other stored credentials and fails unless none remain usable. `--apply-migrations` also runs pending migrations. It requires PostgreSQL 17 on both sides, client tools at least as new as the source, a non-pooled source and a loopback destination without query parameters or ambient libpq routing variables; a mismatch aborts before anything is dropped.
-
-The operator first proves the destination is an isolated local database and destroys the copy when the investigation ends. Never target Production, a shared Preview or any hosted database. With a maintainer's explicit approval for a task, an agent may test against such a sanitized copy: only on a local database, with outbound requests blocked (the browser-test network guard), and deleted when the task ends.
 
 ### Schema changes
 
@@ -156,7 +150,7 @@ Protect customers first, preserve evidence, restore safely, then turn the lesson
 
 1. **Declare and scope.** State impact, start time, affected environment and journey, owner and next checkpoint. Freeze unrelated releases if further deploys could add harm.
 2. **Contain.** Name the smallest reversible control immediately: disable a feature path, stop a workflow trigger, restrict traffic, or return to the previous good deployment. For a leaked credential the control is rotation: name the credential, its store and every consumer, and let the maintainer who holds the store rotate it (history rewrite is not the remedy). Applying any control to production is a manual step: prepare it to one click, state the expected effect, and wait. If nobody is reachable, record the prepared control and keep diagnosing; there is no unattended containment. Record each control and who applied it.
-3. **Diagnose.** Build a timeline from deployments, error reports, runtime logs, database health, workflow evidence and local reproduction (a maintainer may provide a Production copy via `yarn db:use-live-data`). Separate cause from correlated noise.
+3. **Diagnose.** Build a timeline from deployments, error reports, runtime logs, database health, workflow evidence and local reproduction. Separate cause from correlated noise.
 4. **Recover.** Apply the approved rollback or forward fix. Verify the customer journey, data integrity, background processing and error rate, not one endpoint.
 5. **Close.** Record impact, cause, containment, recovery, evidence and residual risk in the fix pull request. Add a test or platform guard. Update the owning page if a recurring rule changed; no dated postmortem pages.
 

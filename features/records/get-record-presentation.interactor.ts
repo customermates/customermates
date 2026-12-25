@@ -16,6 +16,7 @@ import type { RecordLinkColors, RecordLinkIcons, RecordLinkLabels, RecordRow } f
 import type { Validated } from "@/core/validation/validation.utils";
 import type { Action } from "@/generated/prisma";
 
+import { env } from "@/env";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { liveRecordModel } from "./record-model-snapshot";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
@@ -280,7 +281,7 @@ export class GetRecordPresentationInteractor extends AuthenticatedInteractor<
               views,
               activeViewKey: viewKey,
               allState,
-              viewPersistable: true,
+              viewPersistable: env.APP_MODE !== "demo",
               ...(calendarRange ? { calendarRange } : {}),
             },
           },

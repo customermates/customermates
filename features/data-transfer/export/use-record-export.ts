@@ -7,6 +7,7 @@ import { useCallback, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { workspaceApiUrl } from "@/core/navigation/workspace-api-url";
+import { browserTimeZone } from "@/core/utils/time-zone";
 
 const FILENAME_PATTERN = /filename="([^"]+)"/;
 
@@ -22,7 +23,16 @@ export function useRecordExport(presentation: RecordPresentationResult, format: 
       const response = await fetch(workspaceApiUrl("/api/v1/records/export"), {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ typeId, search, filters, relatedFilters, relationships, sort, format }),
+        body: JSON.stringify({
+          typeId,
+          search,
+          filters,
+          relatedFilters,
+          relationships,
+          sort,
+          format,
+          timeZone: format === "xlsx" ? browserTimeZone() : undefined,
+        }),
       });
       if (!response.ok) throw new Error(`Record export failed (${response.status})`);
       const blob = await response.blob();

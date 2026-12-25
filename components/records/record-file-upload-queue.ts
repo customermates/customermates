@@ -1,11 +1,14 @@
+import type { FormUploads } from "@/core/base/base-form.store";
+import type { PreviewFile } from "./record-file-preview";
 import type { RecordFileRequest, RecordFileTransfer, RecordFileUploadStart } from "./record-file-upload";
 
-import { action, computed, makeObservable, observable, runInAction } from "mobx";
+import { action, computed, makeObservable, observable, runInAction, when } from "mobx";
 
 import { sendRecordFileBytes } from "./record-file-upload";
 
 export type RecordFileUpload = {
   key: string;
+  fieldId?: string;
   name: string;
   size: number;
   mimeType: string;
@@ -16,6 +19,7 @@ export type RecordFileUpload = {
 };
 
 type RecordFileUploadRequest<Result> = {
+  fieldId?: string;
   room: number;
   refusal: string;
   failure: string;
@@ -24,23 +28,57 @@ type RecordFileUploadRequest<Result> = {
   completed: (result: Result) => void;
 };
 
-export class RecordFileUploadQueue {
+function runningUploads(uploads: readonly RecordFileUpload[]) {
+  return uploads.filter((upload) => upload.phase !== "failed");
+}
+
+export class RecordFileUploadQueue implements FormUploads {
   uploads: RecordFileUpload[] = [];
+  uploaded: PreviewFile[] = [];
   private readonly transfers = new Map<string, RecordFileTransfer>();
   private generation = 0;
 
   constructor() {
     makeObservable(this, {
       uploads: observable.ref,
+      uploaded: observable.ref,
       pending: computed,
+      unsaved: computed,
+      failures: computed,
       add: action,
+      keep: action,
       remove: action,
       clear: action,
     });
   }
 
   get pending() {
-    return this.uploads.filter((upload) => upload.phase !== "failed").length;
+    return runningUploads(this.uploads).length;
+  }
+
+  get unsaved() {
+    return this.uploads.length;
+  }
+
+  get failures(): Record<string, string[]> {
+    const failures: Record<string, string[]> = {};
+    for (const { fieldId, failure } of this.uploads) if (fieldId && failure) (failures[fieldId] ??= []).push(failure);
+    return failures;
+  }
+
+  ofField(fieldId: string) {
+    const uploads = this.uploads.filter((upload) => upload.fieldId === fieldId);
+    return { uploads, pending: runningUploads(uploads).length };
+  }
+
+  async settled(): Promise<boolean> {
+    const { generation } = this;
+    await when(() => this.pending === 0 || this.pending < this.unsaved);
+    return generation === this.generation && !this.unsaved;
+  }
+
+  keep(file: PreviewFile) {
+    this.uploaded = [...this.uploaded, file];
   }
 
   add<Result>(files: readonly File[], request: RecordFileUploadRequest<Result>) {
@@ -49,6 +87,7 @@ export class RecordFileUploadQueue {
       const accepted = index < request.room;
       const upload: RecordFileUpload = {
         key: globalThis.crypto.randomUUID(),
+        fieldId: request.fieldId,
         name: file.name,
         size: file.size,
         mimeType: file.type || "application/octet-stream",

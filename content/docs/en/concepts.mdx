@@ -21,13 +21,13 @@ The names follow your business, so your deals list may be called Opportunities o
 
 ## How is a deal's total value calculated? [#how-is-a-deals-total-value-calculated]
 
-When you sell products or services, the AI workspace setup gives your deals list **Line items**, a sub-list: each line belongs to one deal, is edited inside it, shares its access and is removed with it. Each line has an offering, a quantity, a unit price and an amount. **Line amount = quantity × unit price**. The deal value is the sum of the line amounts; without line items it is a plain money value. The same offering can appear on several lines. The unit price is always the offering's current price and cannot be typed over: when the offering's price changes, every line with that offering changes too, also in won deals, see [Before you raise a price](#keep-the-prices-of-won-deals). In workspaces created before the AI setup, lines can have a **Pricing** field: **Live price** follows the offering, **Saved price** keeps the price captured when you chose it. Every money field carries its own currency, and amounts in different currencies are never silently added.
+When you sell products or services, the AI workspace setup gives your deals list **Line items**, a sub-list: each line belongs to one deal, is edited inside it, shares its access and is removed with it. Each line has an offering, a quantity, a unit price and an amount. **Line amount = quantity × unit price**. The deal value is the sum of the line amounts; without line items it is a plain money value. The same offering can appear on several lines. The unit price is always the offering's current price and cannot be typed over, see [Before you raise a price](#keep-the-prices-of-won-deals). Every money field carries its own currency, and amounts in different currencies are never silently added.
 
 The total is a configured calculation, so a schema manager can change it or turn it into a manual value after previewing the affected records and widgets. A missing input, a value you may not see, zero and a calculation error are different states. See [weighted pipeline](#how-does-a-weighted-pipeline-work).
 
 ## Before you raise a price: keep the prices of won deals [#keep-the-prices-of-won-deals]
 
-When you change the price of an offering, the lines of all deals with that offering change too, also in deals you have already won. To raise a price without changing existing deals, leave the old offering as it is and add a second one:
+When you change the price of an offering, the lines of all deals with that offering change too, also in deals you have already won. In workspaces created before the AI setup, lines can have a **Pricing** field: **Live price** follows the offering, **Saved price** keeps the price captured when you chose it. To raise a price without changing existing deals, leave the old offering as it is and add a second one:
 
 1. In your offerings list, add a record with the new price, for example **Consulting 2027**.
 2. In new deals, choose the new offering on the lines. Lines with the old offering keep their unit price, and their deals keep their value.

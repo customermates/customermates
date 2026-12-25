@@ -2,6 +2,7 @@ import { APP_LOCALES } from "@/i18n/locale-registry";
 
 import { z } from "zod";
 
+import { TimeZoneSchema } from "@/core/utils/time-zone";
 import { type Data } from "@/core/validation/validation.utils";
 
 import type { AgentActivityDescriptor } from "./agent-activity";
@@ -33,6 +34,7 @@ const SendAgentMessageObjectSchema = z.object({
   pageContext: AgentPageContextSchema.optional(),
   modelKey: z.string().min(1).max(50).optional(),
   locale: AgentAppLocaleSchema.optional(),
+  timeZone: TimeZoneSchema.optional(),
   retry: z.boolean().default(false),
 });
 

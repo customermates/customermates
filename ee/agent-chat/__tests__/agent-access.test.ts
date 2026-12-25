@@ -244,6 +244,7 @@ describe("agent access", () => {
           "/en/records/10000000-0000-4000-8000-000000000101?view=11111111-1111-4111-8111-111111111111&viewSurface=records:10000000-0000-4000-8000-000000000101&viewAction=update",
       },
       locale: "de",
+      timeZone: "Pacific/Auckland",
       retry: false,
     });
 
@@ -285,7 +286,7 @@ describe("agent access", () => {
     expect(MOCK_PRISMA_DB_MODULE.prisma.$transaction).toHaveBeenCalledTimes(2);
     expect(background.dispatchTracked).toHaveBeenCalledWith(
       "agent-turn",
-      expect.objectContaining({ appBaseUrl: "http://127.0.0.1:4016" }),
+      expect.objectContaining({ appBaseUrl: "http://127.0.0.1:4016", timeZone: "Pacific/Auckland" }),
     );
   });
 

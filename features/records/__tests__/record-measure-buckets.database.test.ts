@@ -8,6 +8,7 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { ALL_VIEW_KEY, SURFACE } from "@/core/data-view/data-view-keys";
+import { zonedDate } from "@/features/record-calendar/zoned-time";
 import { DisplayType } from "@/features/widget/widget-display.schema";
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 import { createMockUser } from "@/tests/helpers/mock-user";
@@ -487,21 +488,17 @@ describeDatabase("time-bucketed record measures", () => {
     ]);
     const year = (timeZone: string) =>
       f.buckets({ groupBy: { path: [], fieldId: "system:createdAt", dateInterval: "year", timeZone } });
-    const currentYear = `${now.getUTCFullYear()}-01-01`;
-    expect(series(await year("UTC"))).toEqual(
-      currentYear === "2025-01-01"
-        ? [["2025-01-01", 3, "3"]]
-        : [
-            ["2025-01-01", 1, "1"],
-            [currentYear, 2, "2"],
-          ],
-    );
+    const currentYear = (timeZone: string) => `${zonedDate(now, timeZone).slice(0, 4)}-01-01`;
+    expect(series(await year("UTC"))).toEqual([
+      ["2025-01-01", 1, "1"],
+      [currentYear("UTC"), 2, "2"],
+    ]);
     expect(series(await year("Europe/Berlin"))).toEqual(
-      currentYear === "2026-01-01"
+      currentYear("Europe/Berlin") === "2026-01-01"
         ? [["2026-01-01", 3, "3"]]
         : [
             ["2026-01-01", 1, "1"],
-            [currentYear, 2, "2"],
+            [currentYear("Europe/Berlin"), 2, "2"],
           ],
     );
     const updated = await f.buckets({ groupBy: { path: [], fieldId: "system:updatedAt", dateInterval: "day" } });

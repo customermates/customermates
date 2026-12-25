@@ -550,6 +550,7 @@
     },
     "errors": {
       "approvalFailed": "Die Freigabe konnte nicht übermittelt werden.",
+      "demo": "Mate antwortet in dieser gemeinsamen Demo nicht. Die Chats hier sind Beispiele. Starte deinen eigenen Workspace, um Mate zu fragen.",
       "limitReached": "Es sind nicht genügend KI-Credits übrig, um eine weitere Anfrage zu starten.",
       "sendFailed": "Mate konnte deine Nachricht nicht verarbeiten.",
       "stopFailed": "Mate konnte nicht gestoppt werden. Die Verbindung wird wiederhergestellt, damit du es erneut versuchen kannst.",
@@ -1993,6 +1994,7 @@
       "bookingHostsNotAllowed": "Nur ein Admin kann andere Mitglieder als Gastgeber hinzufügen.",
       "bookingHostWithoutCalendar": "Dieses Mitglied hat keinen verbundenen Kalender und kann nicht Gastgeber einer Buchungsseite sein.",
       "bookingHoursInvalid": "Das Ende muss nach dem Beginn liegen.",
+      "bookingHoursOverlap": "Die Zeiten eines Tages dürfen sich nicht überschneiden.",
       "bookingImageRequired": "Lade ein Bild hoch oder wähle bei „Bild“ eine andere Option.",
       "bookingLinkHasUpcomingBookings": "Diese Buchungsseite hat noch anstehende Buchungen ({count}). Pausiere sie stattdessen mit dem Schalter oder storniere diese Buchungen zuerst.",
       "bookingLinkLimitReached": "Du kannst höchstens {limit} Buchungsseiten haben. Lösche eine, um eine neue zu erstellen.",
@@ -3201,17 +3203,21 @@
       "column": "Spalte {name}",
       "create": "Neue Datensätze",
       "created": "{count, plural, one {# Datensatz erstellt} other {# Datensätze erstellt}}",
+      "createdIn": "{count, plural, one {# Datensatz} other {# Datensätze}} in {list} erstellt",
       "createHint": "Jede gültige Zeile wird ein neuer Datensatz.",
+      "createIn": "{count, plural, one {# neuen Datensatz} other {# neue Datensätze}} in {list} erstellen",
       "duplicate": "Eine andere Spalte füllt dieses Feld bereits.",
       "failed": "{count, plural, one {# Zeile fehlgeschlagen} other {# Zeilen fehlgeschlagen}}",
       "fields": "Felder",
       "fileHint": "Wähle eine Excel-Arbeitsmappe (.xlsx), eine CSV-Datei oder einen Customermates-JSON-Export für diese Liste.",
-      "importing": "{processed} von {total} Zeilen verarbeitet",
-      "importProgress": "Verarbeitete Zeilen",
+      "foreignRecordIds": "Kein Datensatz, den du in dieser Liste siehst, hat eine der Datensatz-IDs aus der Datei. Die Spalte wird deshalb nicht verwendet.",
+      "importing": "{processed} von {total} Datensätzen verarbeitet",
+      "importProgress": "Verarbeitete Datensätze",
       "issues": {
+        "alreadyLinked": "Bereits mit einem anderen Datensatz verknüpft, deshalb wurde „{value}“ nicht verknüpft.",
         "ambiguousMatch": "Mehrere vorhandene Datensätze passen zu dieser Zeile.",
         "ambiguousMember": "Mehrere Mitglieder passen zu „{value}“.",
-        "ambiguousRecord": "Mehrere Datensätze heißen „{value}“.",
+        "ambiguousRecord": "Mehrere Datensätze heißen „{value}“, deshalb bleibt die Verknüpfung leer.",
         "currencyMismatch": "„{value}“ nutzt eine andere Währung als dieses Feld.",
         "duplicateMatch": "Eine andere Zeile aktualisiert bereits denselben Datensatz.",
         "fileNotImportable": "Dateien lassen sich nicht aus einer Tabelle importieren. Lade sie stattdessen im Datensatz hoch.",
@@ -3219,29 +3225,39 @@
         "invalidChannel": "„{value}“ ist keine E-Mail-Adresse, keine Telefonnummer und kein Profil-Link.",
         "invalidDate": "„{value}“ ist kein Datum.",
         "invalidNumber": "„{value}“ ist keine Zahl.",
+        "invalidPhone": "„{value}“ ist keine gültige Telefonnummer und wird ausgelassen.",
+        "invalidPhoneIn": "„{value}“ ist keine gültige Telefonnummer (Land: {country}) und wird ausgelassen.",
         "invalidRecordId": "„{value}“ ist keine Datensatz-ID.",
         "invalidUrl": "„{value}“ ist keine Webadresse mit http:// oder https://.",
         "invalidValue": "„{value}“ ist kein gültiger Wert.",
         "lookupUnavailable": "„{value}“ konnte nicht geprüft werden, weil die Suche fehlgeschlagen ist.",
         "missingMatchValue": "Die Spalte für den Abgleich ist leer.",
         "noMatch": "Kein vorhandener Datensatz passt zu dieser Zeile.",
-        "required": "{value} ist ein Pflichtfeld.",
+        "recordNotCreated": "„{value}“ konnte nicht erstellt werden, deshalb bleibt die Verknüpfung leer. {reason}",
+        "required": "{value} ist für neue Datensätze ein Pflichtfeld.",
         "restricted": "Du kannst nicht alle Felder des passenden Datensatzes lesen.",
+        "singleRecord": "Hier lässt sich nur ein Datensatz verknüpfen, deshalb wird „{value}“ ausgelassen.",
         "tooManyValues": "Eine Zelle kann höchstens 100 Werte enthalten.",
         "unknownCountry": "„{value}“ ist kein Land.",
         "unknownMember": "Kein Mitglied passt zu „{value}“.",
         "unknownOption": "„{value}“ ist keine Option dieses Felds.",
-        "unknownRecord": "Kein verknüpfbarer Datensatz heißt „{value}“."
+        "unknownRecord": "Kein verknüpfbarer Datensatz heißt „{value}“, deshalb bleibt die Verknüpfung leer."
       },
+      "leftOut": "{count, plural, one {# Spalte wird} other {# Spalten werden}} ausgelassen: {columns}.",
+      "linksStayEmpty": "Diese Verknüpfungen bleiben leer.",
       "lookupFailed": "Die vorhandenen Datensätze konnten nicht geladen werden. Schließe den Dialog und versuche es erneut.",
       "mappingHint": "Wähle das Feld, das jede Spalte füllt. Übersprungene Spalten werden nicht importiert.",
       "matchBy": "Vorhandene Datensätze abgleichen über",
       "matchHint": "Zeilen ohne passenden Datensatz werden übersprungen. Leere Zellen behalten den aktuellen Wert.",
+      "missingFields": "Neue Datensätze brauchen {fields}, aber keine Spalte füllt {count, plural, one {dieses Feld} other {diese Felder}}. Ordne eine Spalte zu oder ergänze eine in deiner Datei.",
+      "more": "+{count} weitere",
       "moreFailures": "{count, plural, one {# weitere fehlgeschlagene Zeile wird} other {# weitere fehlgeschlagene Zeilen werden}} nicht angezeigt.",
-      "moreWarnings": "{count, plural, one {# weitere Zeile mit Adresshinweis wird} other {# weitere Zeilen mit Adresshinweisen werden}} nicht angezeigt.",
+      "moreWarnings": "{count, plural, one {# weitere Zeile mit Hinweis wird} other {# weitere Zeilen mit Hinweisen werden}} nicht angezeigt.",
       "next": "Weiter",
       "noMatchColumn": "Ordne die Datensatz-ID oder ein Text-, URL- oder Zahlenfeld zu, um vorhandene Datensätze abzugleichen.",
+      "notInList": "{count, plural, one {# Name aus deiner Datei fehlt} other {# Namen aus deiner Datei fehlen}} noch in {list}: {names}.",
       "other": "Weitere",
+      "phoneCountry": "Land von {count, plural, one {# Telefonnummer} other {# Telefonnummern}} ohne Ländervorwahl",
       "previewHint": "{count, plural, =0 {Die ersten {rows} Zeilen haben keine Probleme.} one {# der ersten {rows} Zeilen hat ein Problem.} other {# der ersten {rows} Zeilen haben Probleme.}} Zeilen mit Problemen werden nicht importiert.",
       "problems": {
         "empty": "Die Arbeitsmappe hat kein Tabellenblatt mit Kopfzeile und Daten.",
@@ -3266,9 +3282,11 @@
         "result": "Zeilen importieren"
       },
       "stepsLabel": "Importschritte",
+      "timeZone": "Uhrzeiten in {columns} werden in der Zeitzone {timeZone} gelesen.",
+      "timeZoneShown": "Die Vorschau zeigt sie in deiner Zeitzone, {timeZone}.",
       "update": "Vorhandene Datensätze",
       "updated": "{count, plural, one {# Datensatz aktualisiert} other {# Datensätze aktualisiert}}",
-      "warned": "{count, plural, one {# Zeile mit Adresshinweis importiert} other {# Zeilen mit Adresshinweisen importiert}}"
+      "warned": "{count, plural, one {# Zeile mit Hinweis importiert} other {# Zeilen mit Hinweisen importiert}}"
     }
   },
   "DataView": {
@@ -3427,7 +3445,9 @@
     }
   },
   "DemoSignup": {
-    "cta": "Eigenen Workspace starten"
+    "cta": "Eigenen Workspace starten",
+    "metaTitle": "Live-Demo ohne Registrierung",
+    "note": "Gemeinsame Demo, nichts wird gespeichert."
   },
   "Diagrams": {
     "noData": "Keine Daten verfügbar",
@@ -3543,6 +3563,7 @@
     "errors": {
       "expired": "Dieser Code ist abgelaufen. Fordere einen neuen an.",
       "invalid": "Dieser Code stimmt nicht. Prüfe die neueste E-Mail und versuche es erneut.",
+      "invalidServerLog": "Dieser Code stimmt nicht. Nimm den neuesten Code aus dem Log der App.",
       "signedOut": "Deine Sitzung ist abgelaufen. Melde dich erneut an, um deine E-Mail-Adresse zu bestätigen.",
       "tooManyAttempts": "Zu viele falsche Versuche. Fordere einen neuen Code an."
     },
@@ -3552,6 +3573,7 @@
     "resend": "Neuen Code senden",
     "resendIn": "Neuer Code in {seconds} s",
     "sent": "Wir haben einen neuen Code an {email} geschickt.",
+    "sentToServerLog": "Ein neuer Code steht im Log der App.",
     "submit": "Bestätigen"
   },
   "EmailLayout": {
@@ -3694,6 +3716,7 @@
   },
   "ForgotPasswordForm": {
     "backToSignIn": "Passwort wieder eingefallen? <backToSignInLink>Anmelden</backToSignInLink>",
+    "emailNotConfigured": "Auf diesem Server ist kein E-Mail-Versand eingerichtet, deshalb kann er dir keinen Link zum Zurücksetzen schicken. Wer den Server betreibt, kann den E-Mail-Versand einrichten.",
     "resetLinkInvalid": "Der Link zum Zurücksetzen ist abgelaufen. Bitte fordere einen neuen Link an.",
     "sendCta": "Link zum Zurücksetzen senden",
     "sentBody": "Wir haben einen Link zum Zurücksetzen deines Passworts an {email} gesendet. Öffne ihn, um ein neues Passwort festzulegen.",
@@ -7116,7 +7139,9 @@
   },
   "VerifyEmailCard": {
     "body": "Gib den 6-stelligen Code ein, den wir an <strong>{email}</strong> geschickt haben. Kein gültiger Code zur Hand? Fordere einen neuen an.",
+    "bodyServerLog": "Auf diesem Server ist kein E-Mail-Versand eingerichtet. Der 6-stellige Code für <strong>{email}</strong> steht im Log der App, wo ihn die Person lesen kann, die den Server betreibt:",
     "existingAccountNote": "Hat diese Adresse schon ein Konto, haben wir statt eines Codes einen Anmeldelink geschickt.",
+    "existingAccountNoteServerLog": "Hat diese Adresse schon ein Konto, steht im Log kein neuer Code. Melde dich dann an.",
     "invitationFrom": "Einladung von {inviterName}",
     "retiredLink": "E-Mail-Adressen werden jetzt mit einem Code statt mit einem Link bestätigt. Fordere einen neuen Code an und gib ihn hier ein.",
     "retiredLinkSignedOut": "E-Mail-Adressen werden jetzt mit einem Code statt mit einem Link bestätigt. Melde dich an und gib dann den Code ein, den wir dir schicken.",

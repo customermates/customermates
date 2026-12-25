@@ -481,6 +481,7 @@ export const GlobalSearchModal = observer(() => {
 
       <div className="shrink-0" id="global-search-input">
         <CommandInput
+          pendingLabel={recordsPending && isLoading ? t("GlobalSearch.loading") : undefined}
           placeholder={t("GlobalSearch.placeholder")}
           value={searchTerm}
           onKeyDown={(event) => {
@@ -497,14 +498,6 @@ export const GlobalSearchModal = observer(() => {
           onValueChange={(next) => globalSearchModalStore.onChange("searchTerm", next)}
         />
       </div>
-
-      {recordsPending && isLoading && (
-        <div className="flex items-center gap-2 border-b border-border px-4 py-2 text-xs text-muted-foreground">
-          <Loader2 className="size-3.5 shrink-0 animate-spin" />
-
-          <span>{t("GlobalSearch.loading")}</span>
-        </div>
-      )}
 
       {globalSearchModalStore.resolveNotice && (
         <div className="border-b border-border px-4 py-2 text-xs text-muted-foreground" role="status">

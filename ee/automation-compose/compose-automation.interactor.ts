@@ -14,6 +14,7 @@ import { env } from "@/env";
 import * as ErrorReporter from "@/core/observability/server";
 import { automationModelIssues } from "@/features/automation-rules/automation-model-validation";
 import { automationRuleFinalStateIssues } from "@/features/automation-rules/automation-rule.schema";
+import { zonedDate } from "@/features/record-calendar/zoned-time";
 
 import { composeSystemPrompt } from "./compose-automation.prompt";
 import { composeRateLimitKey, composeRateLimiter } from "./compose-rate-limit";
@@ -61,7 +62,7 @@ export class ComposeAutomationInteractor extends AuthenticatedInteractor<
     const model = await this.records.model();
     const outcome = await this.caller
       .call({
-        system: composeSystemPrompt(model, this.clock().toISOString().slice(0, 10)),
+        system: composeSystemPrompt(model, zonedDate(this.clock(), data.timezone ?? "UTC")),
         prompt: `Sentence:\n"""${data.sentence}"""`,
         schema: ComposeModelOutputSchema,
       })

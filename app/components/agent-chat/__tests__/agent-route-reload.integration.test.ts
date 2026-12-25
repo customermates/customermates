@@ -93,6 +93,89 @@ describe("agent route reload integration", () => {
     testContext.rootStore = null;
   });
 
+  it.each([
+    {
+      state: "typed",
+      keep: (store: AgentChatStore) => store.setComposerDraft("Do not lose this message"),
+      release: (store: AgentChatStore) => store.setComposerDraft(""),
+    },
+    {
+      state: "queued behind a running answer",
+      keep: (store: AgentChatStore) => (store.queuedPrompt = "Do not lose this message"),
+      release: (store: AgentChatStore) => store.removeQueuedPrompt(),
+    },
+  ])("holds a refresh of the page while a message is $state", ({ keep, release }) => {
+    const navigationGuard = new NavigationGuardController();
+    const { agentChatStore: store, rootStore } = createStore(navigationGuard);
+    const refresh = vi.fn();
+    testContext.rootStore = rootStore;
+    act(() => reactRoot.render(createElement(AgentRouteReloadBridge)));
+
+    act(() => runInAction(() => void keep(store)));
+    act(() => navigationGuard.requestRouteRefreshWhenSafe(refresh));
+    expect(refresh).not.toHaveBeenCalled();
+
+    act(() => release(store));
+    expect(refresh).toHaveBeenCalledOnce();
+  });
+
+  it("holds a refresh of the page until a message that could not be sent has arrived", async () => {
+    const navigationGuard = new NavigationGuardController();
+    const { agentChatStore: store, rootStore } = createStore(navigationGuard);
+    const refresh = vi.fn();
+    let arrive!: (response: Response) => void;
+    const send = vi
+      .spyOn(globalThis, "fetch")
+      .mockRejectedValueOnce(new Error("temporary transport failure"))
+      .mockImplementationOnce(() => new Promise((resolve) => (arrive = resolve)));
+    testContext.rootStore = rootStore;
+    act(() => reactRoot.render(createElement(AgentRouteReloadBridge)));
+    act(() => store.setComposerDraft("Do not lose this message"));
+    act(() => navigationGuard.requestRouteRefreshWhenSafe(refresh));
+
+    act(() => store.submitDraft());
+    await act(() => vi.waitFor(() => expect(store.isWorking).toBe(false)));
+    const failed = store.items.at(-1);
+    if (failed?.kind !== "turn_error") throw new Error("Expected a message that can be sent again");
+    expect(failed.text).toBe("Do not lose this message");
+    expect(refresh).not.toHaveBeenCalled();
+
+    act(() => store.retryFailedTurn(failed));
+    await act(() => vi.waitFor(() => expect(send).toHaveBeenCalledTimes(2)));
+    expect(refresh).not.toHaveBeenCalled();
+
+    await act(async () => {
+      arrive(
+        new Response(
+          'data: {"seq":0,"type":"turn_done","isError":false,"terminalCode":"completed","affectedResources":[]}\n\n',
+          { headers: { "content-type": "text/event-stream" } },
+        ),
+      );
+      await vi.waitFor(() => expect(store.isWorking).toBe(false));
+    });
+    expect(refresh).toHaveBeenCalledOnce();
+    send.mockRestore();
+  });
+
+  it("lets the page refresh when only the answer to a message was lost", async () => {
+    const navigationGuard = new NavigationGuardController();
+    const { agentChatStore: store, rootStore } = createStore(navigationGuard);
+    const refresh = vi.fn();
+    const send = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response('data: {"seq":1,"type":"delta","text":"Partial"}\n\n', {
+        headers: { "content-type": "text/event-stream" },
+      }),
+    );
+    testContext.rootStore = rootStore;
+    act(() => reactRoot.render(createElement(AgentRouteReloadBridge)));
+
+    await act(() => store.sendMessage("The server has this message"));
+    expect(store.items.at(-1)).toMatchObject({ kind: "turn_error", retry: false });
+    act(() => navigationGuard.requestRouteRefreshWhenSafe(refresh));
+    expect(refresh).toHaveBeenCalledOnce();
+    send.mockRestore();
+  });
+
   it("reloads once after a closed assistant, modal work, a draft, and agent guidance all become safe", async () => {
     const navigationGuard = new NavigationGuardController();
     const { agentChatStore: store, agentUiControlStore, rootStore } = createStore(navigationGuard);
@@ -175,7 +258,7 @@ describe("agent route reload integration", () => {
         modalStore.isLoading = false;
       });
     });
-    expect(navigationGuard.isRouteRefreshBlocked).toBe(false);
+    expect(navigationGuard.isRouteRefreshBlocked).toBe(true);
     expect(store.hasPendingRouteReload).toBe(true);
     expect(reload).not.toHaveBeenCalled();
 

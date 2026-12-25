@@ -550,6 +550,7 @@
     },
     "errors": {
       "approvalFailed": "Non è stato possibile inviare l’approvazione.",
+      "demo": "Mate non risponde in questa demo condivisa. Le chat che vedi sono esempi. Crea il tuo spazio di lavoro per fargli una domanda.",
       "limitReached": "Non restano abbastanza crediti IA per avviare un’altra richiesta.",
       "sendFailed": "Mate non è riuscito a elaborare il messaggio.",
       "stopFailed": "Non è stato possibile fermare Mate. La connessione viene ripristinata per consentirti di riprovare.",
@@ -1993,6 +1994,7 @@
       "bookingHostsNotAllowed": "Solo un amministratore può aggiungere altri membri come organizzatori.",
       "bookingHostWithoutCalendar": "Questo membro non ha un calendario collegato e non può essere organizzatore di una pagina di prenotazione.",
       "bookingHoursInvalid": "La fine deve essere successiva all’inizio.",
+      "bookingHoursOverlap": "Gli orari di uno stesso giorno non possono sovrapporsi.",
       "bookingImageRequired": "Carica un’immagine o scegli un’altra opzione per «Immagine».",
       "bookingLinkHasUpcomingBookings": "Questa pagina di prenotazione ha ancora prenotazioni in arrivo ({count}). Mettila in pausa con l’interruttore oppure annulla prima queste prenotazioni.",
       "bookingLinkLimitReached": "Puoi avere al massimo {limit} pagine di prenotazione. Eliminane una per crearne un’altra.",
@@ -3201,17 +3203,21 @@
       "column": "Colonna {name}",
       "create": "Nuovi record",
       "created": "{count, plural, one {# record creato} other {# record creati}}",
+      "createdIn": "{count, plural, one {# record creato} other {# record creati}} in {list}",
       "createHint": "Ogni riga valida diventa un nuovo record.",
+      "createIn": "Crea {count, plural, one {# nuovo record} other {# nuovi record}} in {list}",
       "duplicate": "Un’altra colonna compila già questo campo.",
       "failed": "{count, plural, one {# riga non riuscita} other {# righe non riuscite}}",
       "fields": "Campi",
       "fileHint": "Scegli una cartella di lavoro Excel (.xlsx), un file CSV o un’esportazione JSON di Customermates per questa lista.",
-      "importing": "{processed} di {total} righe elaborate",
-      "importProgress": "Righe elaborate",
+      "foreignRecordIds": "Nessun record che puoi vedere in questo elenco ha uno degli ID record del file, quindi quella colonna non viene usata.",
+      "importing": "{processed} di {total} record elaborati",
+      "importProgress": "Record elaborati",
       "issues": {
+        "alreadyLinked": "Già collegato a un altro record, quindi «{value}» non è stato collegato.",
         "ambiguousMatch": "Più record esistenti corrispondono a questa riga.",
         "ambiguousMember": "Più membri corrispondono a «{value}».",
-        "ambiguousRecord": "Più record si chiamano «{value}».",
+        "ambiguousRecord": "Più record si chiamano «{value}», quindi questo collegamento resta vuoto.",
         "currencyMismatch": "«{value}» usa una valuta diversa da quella del campo.",
         "duplicateMatch": "Un’altra riga aggiorna già lo stesso record.",
         "fileNotImportable": "I file non si possono importare da un foglio di calcolo. Caricali invece nel record.",
@@ -3219,29 +3225,39 @@
         "invalidChannel": "«{value}» non è un indirizzo e-mail, un numero di telefono né un link a un profilo.",
         "invalidDate": "«{value}» non è una data.",
         "invalidNumber": "«{value}» non è un numero.",
+        "invalidPhone": "«{value}» non è un numero di telefono valido, quindi viene tralasciato.",
+        "invalidPhoneIn": "«{value}» non è un numero di telefono valido (paese: {country}), quindi viene tralasciato.",
         "invalidRecordId": "«{value}» non è un ID record.",
         "invalidUrl": "«{value}» non è un indirizzo web che inizia con http:// o https://.",
         "invalidValue": "«{value}» non è un valore valido.",
         "lookupUnavailable": "Impossibile verificare «{value}» perché la ricerca non è riuscita.",
         "missingMatchValue": "La colonna usata per l’abbinamento è vuota.",
         "noMatch": "Nessun record esistente corrisponde a questa riga.",
-        "required": "{value} è obbligatorio.",
+        "recordNotCreated": "Impossibile creare «{value}», quindi questo collegamento resta vuoto. {reason}",
+        "required": "{value} è obbligatorio per i nuovi record.",
         "restricted": "Non puoi leggere tutti i campi del record corrispondente.",
+        "singleRecord": "Qui si può collegare un solo record, quindi «{value}» viene tralasciato.",
         "tooManyValues": "Una cella può contenere al massimo 100 valori.",
         "unknownCountry": "«{value}» non è un paese.",
         "unknownMember": "Nessun membro corrisponde a «{value}».",
         "unknownOption": "«{value}» non è un’opzione di questo campo.",
-        "unknownRecord": "Nessun record collegato si chiama «{value}»."
+        "unknownRecord": "Nessun record collegato si chiama «{value}», quindi questo collegamento resta vuoto."
       },
+      "leftOut": "{count, plural, one {# colonna non viene importata} other {# colonne non vengono importate}}: {columns}.",
+      "linksStayEmpty": "Questi collegamenti restano vuoti.",
       "lookupFailed": "Impossibile caricare i record esistenti. Chiudi la finestra e riprova.",
       "mappingHint": "Scegli il campo che ogni colonna compila. Le colonne saltate non vengono importate.",
       "matchBy": "Abbina i record esistenti per",
       "matchHint": "Le righe senza record corrispondente vengono saltate. Le celle vuote mantengono il valore attuale.",
+      "missingFields": "I nuovi record richiedono {fields}, ma nessuna colonna compila {count, plural, one {questo campo} other {questi campi}}. Abbina una colonna o aggiungine una al file.",
+      "more": "+{count} altri",
       "moreFailures": "{count, plural, one {# altra riga non riuscita non è mostrata} other {Altre # righe non riuscite non sono mostrate}}.",
-      "moreWarnings": "{count, plural, one {# altra riga con un avviso sull’indirizzo non è mostrata} other {Altre # righe con avvisi sull’indirizzo non sono mostrate}}.",
+      "moreWarnings": "{count, plural, one {# altra riga con un avviso non è mostrata} other {Altre # righe con avvisi non sono mostrate}}.",
       "next": "Avanti",
       "noMatchColumn": "Abbina l’ID record o un campo di testo, URL o numero per trovare i record esistenti.",
+      "notInList": "{count, plural, one {# nome del tuo file non è ancora} other {# nomi del tuo file non sono ancora}} in {list}: {names}.",
       "other": "Altro",
+      "phoneCountry": "Paese di {count, plural, one {# numero di telefono} other {# numeri di telefono}} senza prefisso internazionale",
       "previewHint": "{count, plural, =0 {Le prime {rows} righe non hanno problemi.} one {# delle prime {rows} righe ha un problema.} other {# delle prime {rows} righe hanno problemi.}} Le righe con problemi non vengono importate.",
       "problems": {
         "empty": "La cartella di lavoro non ha fogli con riga di intestazione e dati.",
@@ -3266,9 +3282,11 @@
         "result": "Importa le righe"
       },
       "stepsLabel": "Passaggi dell’importazione",
+      "timeZone": "Gli orari in {columns} vengono letti nel fuso orario {timeZone}.",
+      "timeZoneShown": "L'anteprima li mostra nel tuo fuso orario, {timeZone}.",
       "update": "Record esistenti",
       "updated": "{count, plural, one {# record aggiornato} other {# record aggiornati}}",
-      "warned": "{count, plural, one {# riga importata con un avviso sull’indirizzo} other {# righe importate con avvisi sull’indirizzo}}"
+      "warned": "{count, plural, one {# riga importata con un avviso} other {# righe importate con avvisi}}"
     }
   },
   "DataView": {
@@ -3427,7 +3445,9 @@
     }
   },
   "DemoSignup": {
-    "cta": "Crea il tuo spazio di lavoro"
+    "cta": "Crea il tuo spazio di lavoro",
+    "metaTitle": "Demo dal vivo, senza registrazione",
+    "note": "Demo condivisa, non viene salvato nulla."
   },
   "Diagrams": {
     "noData": "Nessun dato disponibile",
@@ -3543,6 +3563,7 @@
     "errors": {
       "expired": "Il codice è scaduto. Richiedine uno nuovo.",
       "invalid": "Il codice non è corretto. Controlla l’e-mail più recente e riprova.",
+      "invalidServerLog": "Il codice non è corretto. Usa il codice più recente nel log dell'app.",
       "signedOut": "La tua sessione è terminata. Accedi di nuovo per confermare il tuo indirizzo e-mail.",
       "tooManyAttempts": "Troppi tentativi errati. Richiedi un nuovo codice."
     },
@@ -3552,6 +3573,7 @@
     "resend": "Invia un nuovo codice",
     "resendIn": "Nuovo codice tra {seconds} s",
     "sent": "Abbiamo inviato un nuovo codice a {email}.",
+    "sentToServerLog": "Un nuovo codice si trova nel log dell'app.",
     "submit": "Conferma"
   },
   "EmailLayout": {
@@ -3694,6 +3716,7 @@
   },
   "ForgotPasswordForm": {
     "backToSignIn": "Ti ricordi la password? <backToSignInLink>Accedi</backToSignInLink>",
+    "emailNotConfigured": "Su questo server l’invio di e-mail non è configurato, quindi non può inviarti un link per reimpostare la password. Chi gestisce il server può configurare l’invio di e-mail.",
     "resetLinkInvalid": "Il link di reimpostazione è scaduto. Richiedine uno nuovo.",
     "sendCta": "Invia il link di reimpostazione",
     "sentBody": "Abbiamo inviato un link per reimpostare la password a {email}. Aprilo per sceglierne una nuova.",
@@ -7116,7 +7139,9 @@
   },
   "VerifyEmailCard": {
     "body": "Inserisci il codice a 6 cifre che abbiamo inviato a <strong>{email}</strong>. Non hai un codice valido? Richiedine uno nuovo.",
+    "bodyServerLog": "Su questo server l'invio di e-mail non è configurato. Il codice a 6 cifre per <strong>{email}</strong> si trova nel log dell'app, dove può leggerlo chi gestisce il server:",
     "existingAccountNote": "Se questo indirizzo ha già un account, abbiamo inviato un link di accesso invece di un codice.",
+    "existingAccountNoteServerLog": "Se questo indirizzo ha già un account, il log non mostra alcun nuovo codice. In tal caso, accedi.",
     "invitationFrom": "Invito da {inviterName}",
     "retiredLink": "Ora gli indirizzi e-mail si confermano con un codice invece che con un link. Richiedi un nuovo codice e inseriscilo qui.",
     "retiredLinkSignedOut": "Ora gli indirizzi e-mail si confermano con un codice invece che con un link. Accedi e poi inserisci il codice che ti inviamo.",

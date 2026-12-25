@@ -7,6 +7,7 @@ const sweepAgentJobs = vi.hoisted(() => vi.fn());
 const notifyRunnerOffline = vi.hoisted(() => vi.fn());
 const sendInstantFallback = vi.hoisted(() => vi.fn());
 const sendBookingReminders = vi.hoisted(() => vi.fn());
+const beginScheduledJobs = vi.hoisted(() => vi.fn());
 const mockEnv = vi.hoisted(() => ({
   APP_MODE: "cloud" as "cloud" | "demo" | "self-hosted",
   CRON_SECRET: "test-cron-secret" as string | undefined,
@@ -14,6 +15,7 @@ const mockEnv = vi.hoisted(() => ({
 }));
 vi.mock("@/env", () => ({ env: mockEnv }));
 vi.mock("@/core/di", () => ({
+  getBeginScheduledJobsInteractor: () => ({ invoke: beginScheduledJobs }),
   getSweepRecordDeliveriesInteractor: () => ({ invoke }),
   getSweepRecordFileIndexInteractor: () => ({ invoke: sweepFiles }),
   getSweepAutomationRulesInteractor: () => ({ invoke: sweepRules }),
@@ -44,6 +46,7 @@ describe("record delivery recovery cron", () => {
     notifyRunnerOffline.mockResolvedValue({ runnerOfflineNotified: 2 });
     sendInstantFallback.mockResolvedValue({ instantNotificationFallbacks: 5 });
     sendBookingReminders.mockResolvedValue({ bookingReminders: 6 });
+    beginScheduledJobs.mockResolvedValue({ keepRemovedFiles: false, datesFrom: null });
   });
 
   it("requires the configured cron secret", async () => {
@@ -119,6 +122,40 @@ describe("record delivery recovery cron", () => {
       automationRulesAdmitted: 4,
     });
     expect(sweepRules).toHaveBeenCalledTimes(1);
+  });
+
+  it("asks a self-hosted instance since when its jobs run before any sweep starts, and never the cloud", async () => {
+    await GET(request("Bearer test-cron-secret"));
+    expect(beginScheduledJobs).not.toHaveBeenCalled();
+    expect(sweepRules).toHaveBeenLastCalledWith(undefined, null);
+
+    vi.clearAllMocks();
+    mockEnv.APP_MODE = "self-hosted";
+    const datesFrom = new Date("2026-12-24T10:00:00.000Z");
+    let answer: (start: { keepRemovedFiles: boolean; datesFrom: Date }) => void = () => undefined;
+    beginScheduledJobs.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+
+    const pending = GET(request("Bearer test-cron-secret"));
+    await vi.waitFor(() => expect(beginScheduledJobs).toHaveBeenCalledTimes(1));
+    expect(invoke).not.toHaveBeenCalled();
+    expect(sweepRules).not.toHaveBeenCalled();
+    answer({ keepRemovedFiles: true, datesFrom });
+    await pending;
+
+    expect(sweepRules).toHaveBeenCalledExactlyOnceWith(undefined, datesFrom);
+  });
+
+  it("leaves out only the date-reached rules when a self-hosted instance cannot say since when its jobs run", async () => {
+    mockEnv.APP_MODE = "self-hosted";
+    beginScheduledJobs.mockRejectedValueOnce(new Error("the database is away"));
+
+    await expect(GET(request("Bearer test-cron-secret"))).rejects.toThrow(
+      "Sweeps failed: automationRules (the database is away)",
+    );
+    expect(sweepRules).not.toHaveBeenCalled();
+    expect(invoke).toHaveBeenCalledTimes(1);
+    expect(sweepFiles).toHaveBeenCalledTimes(1);
+    expect(sweepAgentJobs).toHaveBeenCalledTimes(1);
   });
 
   it("restarts stalled file indexing on self-hosted instances too", async () => {

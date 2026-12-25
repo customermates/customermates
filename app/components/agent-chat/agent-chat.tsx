@@ -157,8 +157,8 @@ const AgentChatPanel = observer(function AgentChatPanel({
   const copy = chatUiCopy(t);
   const surface = assistantSurfaceProps({
     right: "max(1rem, var(--safe-right))",
-    bottom: "max(1rem, var(--safe-bottom))",
-    maxHeight: "var(--overlay-block-budget)",
+    bottom: "calc(max(1rem, var(--safe-bottom)) + var(--unsaved-changes-bar-clearance, 0px))",
+    maxHeight: "calc(var(--overlay-block-budget) - var(--unsaved-changes-bar-clearance, 0px))",
   });
 
   function handleFocus(event: FocusEvent<HTMLDivElement>) {

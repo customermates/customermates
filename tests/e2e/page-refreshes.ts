@@ -3,7 +3,7 @@ import type { Page, Request, Response } from "@playwright/test";
 import { expect } from "./fixtures";
 import { invokesServerAction } from "./server-actions";
 
-function isRefreshOf(page: Page, request: Request) {
+export function isRefreshOf(page: Page, request: Request) {
   const headers = request.headers();
   return (
     request.method() === "GET" &&

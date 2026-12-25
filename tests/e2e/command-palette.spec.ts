@@ -308,6 +308,50 @@ test.describe("Ask Mate fallback", () => {
   });
 });
 
+test("keeps an entry in its place while the records are still being searched", async ({ page }) => {
+  const searchIds = serverActionIds(
+    "app/components/global-search/actions.ts",
+    "commandSearchAction",
+  );
+  let answerSearch = () => {};
+  const held = new Promise<void>((resolve) => {
+    answerSearch = resolve;
+  });
+  await page.route("**/*", async (route) => {
+    if (invokesServerAction(route.request(), searchIds)) await held;
+    await route.fallback();
+  });
+
+  const errors = collectPageErrors(page);
+  await page.goto(pagePath(page, "/dashboard"));
+  const input = await openPalette(page);
+  const dialog = page.getByRole("dialog");
+  const places = await page.evaluateHandle(() => {
+    const seen = new Set<number>();
+    const look = () => {
+      const entry = document.querySelector('[data-value="cmd:settings.general"]');
+      if (entry) seen.add(entry.getBoundingClientRect().top);
+      requestAnimationFrame(look);
+    };
+    look();
+    return seen;
+  });
+  const searching = page.waitForRequest((request) => invokesServerAction(request, searchIds));
+  await input.fill("general");
+  await searching;
+  await page.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+  );
+  expect(await places.evaluate((seen) => [...seen])).toHaveLength(1);
+
+  const waiting = dialog.getByRole("status", { name: "Searching..." });
+  await expect(waiting).toBeVisible();
+  answerSearch();
+  await expect(waiting).toHaveCount(0);
+  expect(await places.evaluate((seen) => [...seen])).toHaveLength(1);
+  expect(errors).toEqual([]);
+});
+
 test("opens a record on Enter for a two-word partial name without calling the resolver", async ({
   page,
   companyId,

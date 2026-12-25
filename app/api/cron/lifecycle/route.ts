@@ -1,6 +1,7 @@
 import * as ErrorReporter from "@/core/observability/server";
 
 import {
+  getBeginScheduledJobsInteractor,
   getDeactivateUsersAfterSubscriptionGracePeriodInteractor,
   getSendTrialExtensionOfferInteractor,
   getSendWelcomeAndDemoInteractor,
@@ -35,7 +36,7 @@ export const maxDuration = 300;
 
 type LifecycleStep = [name: string, run: () => Promise<unknown>];
 
-function concurrentSteps(): LifecycleStep[] {
+function concurrentSteps(keepRemovedFiles: Promise<boolean>): LifecycleStep[] {
   const retention: LifecycleStep[] = [
     ["expireAdAttribution", () => getExpireAdAttributionInteractor().invoke()],
     ["pruneRoutineRuns", () => getPruneRoutineRunsInteractor().invoke()],
@@ -48,8 +49,11 @@ function concurrentSteps(): LifecycleStep[] {
     ["sendNotificationDigest", () => getSendNotificationDigestInteractor().invoke()],
     ["pruneDraftSends", () => getPruneDraftSendsInteractor().invoke()],
     ["pruneInboundEvents", () => getPruneInboundEventsInteractor().invoke()],
-    ["purgeExpiredTrash", () => getPurgeExpiredTrashInteractor().invoke()],
-    ["purgeExpiredRecordFiles", () => getPurgeExpiredRecordFilesInteractor().invoke()],
+    ["purgeExpiredTrash", () => keepRemovedFiles.then(() => getPurgeExpiredTrashInteractor().invoke())],
+    [
+      "purgeExpiredRecordFiles",
+      () => keepRemovedFiles.then((keep) => (keep ? undefined : getPurgeExpiredRecordFilesInteractor().invoke())),
+    ],
     ["normalizePhoneIdentities", () => getNormalizePhoneIdentitiesInteractor().invoke()],
     ["pruneWikiKnowledgeGaps", () => getPruneWikiKnowledgeGapsInteractor().invoke()],
     [
@@ -116,7 +120,14 @@ export async function GET(req: Request) {
   if (env.APP_MODE === "demo") return Response.json({ skipped: "demo-mode" });
   if (env.VERCEL_ENV === "preview") return Response.json({ skipped: "preview-environment" });
 
-  const failures = await failedSteps(concurrentSteps());
+  const keepRemovedFiles =
+    env.APP_MODE === "cloud"
+      ? Promise.resolve(false)
+      : getBeginScheduledJobsInteractor()
+          .invoke()
+          .then((start) => start.keepRemovedFiles);
+  await Promise.allSettled([keepRemovedFiles]);
+  const failures = await failedSteps(concurrentSteps(keepRemovedFiles));
   if (env.APP_MODE === "cloud") {
     const sequential: LifecycleStep[] = [
       ["uploadAdConversions", () => getUploadAdConversionsSystemInteractor().invoke()],

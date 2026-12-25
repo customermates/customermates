@@ -124,9 +124,22 @@ export function planForEvent(
   }
 }
 
+// These read the pages in content/ but live beside the product code they test. Without them a pure text change can break
+// what an assistant finds in the docs, and only the next change of code shows it.
+const TESTS_THAT_READ_CONTENT = new Set([
+  "app/[locale]/(protected)/w/[workspace]/automations/__tests__/automation-docs.test.ts",
+  "app/[locale]/(public)/raw/[source]/[slug].md/__tests__/route.test.ts",
+  "app/llms-full.txt/__tests__/route.test.ts",
+  "features/agent-runners/__tests__/runner-docs.test.ts",
+  "features/mcp-tools/__tests__/page-size-and-filter-syntax.test.ts",
+]);
+
 export function isMarketingTest(path) {
   if (!/\.test\.tsx?$/.test(path)) return false;
   return (
+    TESTS_THAT_READ_CONTENT.has(path) ||
+    // The docs search. The marketing job has no database, so docs-*.database.test.ts stays out.
+    /^(?:ee\/agent-chat|features\/mcp-tools)\/__tests__\/docs-[^/.]+\.test\.ts$/.test(path) ||
     /^(?:tests\/conventions\/|core\/(?:seo|fumadocs)\/|components\/(?:marketing|seo)\/|app\/\[locale\]\/\(static\)\/)/.test(
       path,
     ) ||

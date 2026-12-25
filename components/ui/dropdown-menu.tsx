@@ -15,7 +15,7 @@ function useMenuParts() {
     : DropdownMenuPrimitive;
 }
 
-const ToggleMenuContext = React.createContext<() => void>(() => {});
+const MenuOpenContext = React.createContext({ open: false, changeOpen: (_open: boolean) => {} });
 
 function DropdownMenu({ ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
   const [ownOpen, setOwnOpen] = React.useState(props.defaultOpen ?? false);
@@ -25,9 +25,9 @@ function DropdownMenu({ ...props }: React.ComponentProps<typeof DropdownMenuPrim
     props.onOpenChange?.(next);
   };
   return (
-    <ToggleMenuContext.Provider value={() => changeOpen(!open)}>
+    <MenuOpenContext.Provider value={{ open, changeOpen }}>
       <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props} open={open} onOpenChange={changeOpen} />
-    </ToggleMenuContext.Provider>
+    </MenuOpenContext.Provider>
   );
 }
 
@@ -37,24 +37,25 @@ function DropdownMenuTrigger({
   onPointerDown,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
-  const toggleMenu = React.useContext(ToggleMenuContext);
-  const touched = React.useRef(false);
+  const { open, changeOpen } = React.useContext(MenuOpenContext);
+  const openAfterTap = React.useRef<boolean | null>(null);
   return (
     <DropdownMenuPrimitive.Trigger
       data-slot="dropdown-menu-trigger"
       onClick={(event) => {
         onClick?.(event);
-        if (touched.current && !event.defaultPrevented) toggleMenu();
-        touched.current = false;
+        if (openAfterTap.current !== null && !event.defaultPrevented) changeOpen(openAfterTap.current);
+        openAfterTap.current = null;
       }}
       onPointerCancel={(event) => {
         onPointerCancel?.(event);
-        touched.current = false;
+        openAfterTap.current = null;
       }}
       onPointerDown={(event) => {
         onPointerDown?.(event);
-        touched.current = ["touch", "pen"].includes(event.pointerType) && !event.defaultPrevented;
-        if (touched.current) event.preventDefault();
+        const tapped = ["touch", "pen"].includes(event.pointerType) && !event.defaultPrevented;
+        openAfterTap.current = tapped ? !open : null;
+        if (tapped) event.preventDefault();
       }}
       {...props}
     />

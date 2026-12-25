@@ -120,6 +120,10 @@ const nextConfig: NextConfig = {
     webpackBuildWorker: true,
     webpackMemoryOptimizations: true,
     globalNotFound: true,
+    // Loading every page module at the start holds about 1 GB on an instance that nobody has opened yet, and a container
+    // limited to 1 GB was killed four times before it ran (2026-12-24). On demand it starts there in 5 seconds with less
+    // than 0.5 GB, and only the first view of each page takes longer.
+    preloadEntriesOnStart: env.APP_MODE !== "self-hosted",
     serverSourceMaps: false,
     serverMinification: false,
     turbopackSourceMaps: false,

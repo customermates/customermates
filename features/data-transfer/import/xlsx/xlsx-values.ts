@@ -6,6 +6,7 @@ import type { XlsxCell } from "./xlsx-workbook";
 import {
   columnDateOrder,
   columnNumberLocale,
+  matchOptionKey,
   parseDateTimeText,
   parseSpreadsheetCurrency,
 } from "@/features/data-transfer/spreadsheet/spreadsheet-values";
@@ -22,6 +23,7 @@ import { countryCodeFromText } from "@/features/addresses/address-country-name";
 import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
 
 import { normalizeXlsxHeader } from "./xlsx-mapping";
+import { sameClockTime } from "./xlsx-time-zone";
 import { xlsxCellText } from "./xlsx-workbook";
 
 export type XlsxIssueCode =
@@ -32,12 +34,16 @@ export type XlsxIssueCode =
   | "invalidBoolean"
   | "invalidUrl"
   | "invalidChannel"
+  | "invalidPhone"
   | "invalidValue"
   | "unknownOption"
   | "unknownMember"
   | "ambiguousMember"
   | "unknownRecord"
   | "ambiguousRecord"
+  | "singleRecord"
+  | "alreadyLinked"
+  | "recordNotCreated"
   | "tooManyValues"
   | "invalidRecordId"
   | "noMatch"
@@ -51,7 +57,11 @@ export type XlsxIssueCode =
 
 type XlsxParsed<T> = { ok: true; value: T } | { ok: false; code: XlsxIssueCode; value?: string };
 
-export type XlsxNotation = { numbers: SpreadsheetLocale | null; dates: SpreadsheetDateOrder | null };
+export type XlsxNotation = {
+  numbers: SpreadsheetLocale | null;
+  dates: SpreadsheetDateOrder | null;
+  timeZone: string;
+};
 
 export type XlsxMember = { id: string; email: string; name: string };
 
@@ -59,6 +69,7 @@ export type XlsxRecordIndex = {
   byTitle: Map<string, RecordRef[]>;
   byId: Map<string, RecordRef>;
   complete: boolean;
+  notCreated?: Map<string, string>;
 };
 
 const DAY_MS = 86_400_000;
@@ -67,7 +78,15 @@ const EXCEL_EPOCH_MS = Date.UTC(1899, 11, 30);
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+const ISO_TIME_WITH_OFFSET = /^\d{4}-\d{2}-\d{2}[T ].*(?:Z|[+-]\d{2}:?\d{2})$/i;
+
 const NUMBER_CELL_DECIMALS = 10;
+
+const PHONE_NUMBER = /^\(?\+?[\d\s\-–().\/]{6,}(?:(?:ext|x|#)[\s.]*\d+)?$/i;
+
+const PHONE_COUNTRY_CODE = /^\(?(?:\+|00)/;
+
+const PHONE_WITHOUT_PLUS = new Map([["de", /^49(?:[\s\-–.\/]*\d){9,}$/]]);
 
 const TRUE_WORDS = ["true", "yes", "y", "1", "x", "ja", "j", "oui", "si", "wahr", "vrai", "vero", "verdadero"];
 
@@ -90,7 +109,8 @@ function utcDate(date: Date): string {
 }
 
 export function excelSerialDate(serial: number): Date | null {
-  if (!Number.isFinite(serial) || serial < 1 || serial >= 2_958_466) return null;
+  const yearAlone = Number.isInteger(serial) && serial >= 1900 && serial <= 2100;
+  if (yearAlone || !Number.isFinite(serial) || serial < 1 || serial >= 2_958_466) return null;
   return new Date(EXCEL_EPOCH_MS + Math.round(serial * DAY_MS));
 }
 
@@ -98,7 +118,7 @@ export function xlsxColumnNotation(
   cells: readonly XlsxCell[],
   field: RecordFieldView,
   locale: SpreadsheetLocale,
-): XlsxNotation {
+): Omit<XlsxNotation, "timeZone"> {
   const texts = cells.filter((cell) => typeof cell === "string");
   switch (field.valueType) {
     case "number":
@@ -121,7 +141,6 @@ export function parseXlsxDate(cell: XlsxCell, order: XlsxNotation["dates"]): Dat
   const text = xlsxCellText(cell)
     .replace(/ UTC$/, "")
     .replace(/(\.\d{6})\d+/, "$1")
-    .replace(/^(\d{1,2}([./-])\d{1,2}\2)(?=\d{2}(?!\d))/, (dayAndMonth) => `${dayAndMonth}20`)
     .replace(/^(\d{4}-\d{2}-\d{2}) (?=.*(?:Z|[+-]\d{2}:?\d{2})$)/, "$1T");
   if (/^\d+(?:\.\d+)?$/.test(text)) return excelSerialDate(Number(text));
   const dayFirst = /^\d{1,2}\./.test(text);
@@ -175,17 +194,25 @@ function textScalar(text: string, field: RecordFieldView): XlsxParsed<string> {
 }
 
 function optionId(text: string, field: RecordFieldView): string | null {
-  const normalized = normalizeXlsxHeader(text);
+  const key = matchOptionKey(text);
   const match =
     field.options.find((option) => option.label === text || option.id === text) ??
-    field.options.find((option) => normalizeXlsxHeader(option.label) === normalized);
+    field.options.find((option) => matchOptionKey(option.label) === key);
   return match?.id ?? null;
 }
 
-function dateScalar(cell: XlsxCell, kind: "date" | "dateTime", order: SpreadsheetDateOrder | null): XlsxParsed<string> {
-  const parsed = parseXlsxDate(cell, order);
+function dateScalar(
+  cell: XlsxCell,
+  kind: "date" | "dateTime",
+  { dates, timeZone }: Pick<XlsxNotation, "dates" | "timeZone">,
+): XlsxParsed<string> {
+  const parsed = parseXlsxDate(cell, dates);
   if (!parsed) return issue("invalidDate", xlsxCellText(cell));
-  return ok(kind === "date" ? utcDate(parsed) : parsed.toISOString());
+  const text = typeof cell === "string" ? cell.trim() : "";
+  const namesOffset = ISO_TIME_WITH_OFFSET.test(text);
+  if (kind === "date") return ok(namesOffset ? text.slice(0, 10) : utcDate(parsed));
+  const isInstant = namesOffset || text.endsWith(" UTC");
+  return ok((isInstant ? parsed : sameClockTime(parsed, "UTC", timeZone)).toISOString());
 }
 
 export function parseRecordAddressPart(cell: XlsxCell, part: RecordAddressPart): XlsxParsed<string | null> {
@@ -202,18 +229,14 @@ export function parseXlsxRangePart(
   notation: XlsxNotation,
 ): XlsxParsed<string | null> {
   if (!xlsxCellText(cell)) return ok(null);
-  return dateScalar(cell, field.valueType === "dateRange" ? "date" : "dateTime", notation.dates);
+  return dateScalar(cell, field.valueType === "dateRange" ? "date" : "dateTime", notation);
 }
 
-function rangeScalar(
-  cell: XlsxCell,
-  kind: "date" | "dateTime",
-  order: SpreadsheetDateOrder | null,
-): XlsxParsed<RecordScalar> {
+function rangeScalar(cell: XlsxCell, kind: "date" | "dateTime", notation: XlsxNotation): XlsxParsed<RecordScalar> {
   const text = xlsxCellText(cell);
   const parts = text.split(/\s+(?:\/|–|-|to|bis)\s+|\s*\/\s*(?=\d{4}-)/).map((part) => part.trim());
   if (parts.length !== 2) return issue("invalidDate", text);
-  const [start, end] = parts.map((part) => (part ? dateScalar(part, kind, order) : ok("")));
+  const [start, end] = parts.map((part) => (part ? dateScalar(part, kind, notation) : ok("")));
   if (!start.ok || !end.ok) return issue("invalidDate", text);
   return ok({ kind: "range", start: start.value || null, end: end.value || null });
 }
@@ -222,8 +245,8 @@ function parseXlsxMember(text: string, members: XlsxMember[]): XlsxParsed<string
   const lower = text.trim().toLocaleLowerCase("en");
   const byEmail = members.filter((member) => member.email.toLocaleLowerCase("en") === lower);
   if (byEmail.length === 1) return ok(byEmail[0].id);
-  const normalized = normalizeXlsxHeader(text);
-  const byName = members.filter((member) => normalizeXlsxHeader(member.name) === normalized || member.id === text);
+  const key = matchOptionKey(text);
+  const byName = members.filter((member) => matchOptionKey(member.name) === key || member.id === text);
   if (byName.length === 1) return ok(byName[0].id);
   return issue(byName.length > 1 ? "ambiguousMember" : "unknownMember", text);
 }
@@ -253,12 +276,12 @@ export function parseXlsxFieldCell(
     }
     case "date":
     case "dateTime": {
-      const parsed = dateScalar(cell, field.valueType, notation.dates);
+      const parsed = dateScalar(cell, field.valueType, notation);
       return parsed.ok ? ok({ kind: field.valueType, value: parsed.value }) : parsed;
     }
     case "dateRange":
     case "dateTimeRange":
-      return rangeScalar(cell, field.valueType === "dateRange" ? "date" : "dateTime", notation.dates);
+      return rangeScalar(cell, field.valueType === "dateRange" ? "date" : "dateTime", notation);
     case "select": {
       if (!field.multiple) {
         const id = optionId(text, field);
@@ -308,15 +331,36 @@ export function parseXlsxFieldCell(
   }
 }
 
-export function parseXlsxChannelsCell(cell: XlsxCell, region: string | null): XlsxParsed<RecordIdentityInput[]> {
+type XlsxLeftOutPhone = { value: string; country?: string };
+
+type XlsxChannels = {
+  identities: RecordIdentityInput[];
+  shown: string;
+  leftOut: XlsxLeftOutPhone[];
+  phonesWithoutCountry: number;
+};
+
+export function parseXlsxChannelsCell(cell: XlsxCell, region: string | null): XlsxParsed<XlsxChannels> {
   const text = xlsxCellText(cell);
-  if (!text) return ok([]);
   const identities: RecordIdentityInput[] = [];
+  const shown: string[] = [];
+  const leftOut: XlsxLeftOutPhone[] = [];
+  let phonesWithoutCountry = 0;
   for (const part of splitXlsxList(text)) {
-    const providers = inferChannelProviders(part, region);
-    const value = providers.length === 1 ? normalizeChannelValue(providers[0], part, region) : null;
-    if (!value) return issue("invalidChannel", part);
+    const isPhone = PHONE_NUMBER.test(part);
+    const needsCountry = isPhone && !PHONE_COUNTRY_CODE.test(part);
+    if (needsCountry) phonesWithoutCountry += 1;
+    const providers = isPhone ? (["phone"] as const) : inferChannelProviders(part, region);
+    const lostPlus = PHONE_WITHOUT_PLUS.get(region ?? "")?.test(part);
+    const written = lostPlus ? `+${part}` : part.replace(/^\(\+/, "+(");
+    const value = providers.length === 1 ? normalizeChannelValue(providers[0], written, region) : null;
+    if (!value) {
+      if (!isPhone) return issue("invalidChannel", part);
+      leftOut.push({ value: part, ...(needsCountry && region ? { country: region } : {}) });
+      continue;
+    }
     const provider = providers[0];
+    shown.push(isPhone ? value : part);
     if (
       !identities.some(
         (identity) => identity.value === value && channelClass(identity.provider) === channelClass(provider),
@@ -324,24 +368,54 @@ export function parseXlsxChannelsCell(cell: XlsxCell, region: string | null): Xl
     )
       identities.push({ provider, value });
   }
-  return identities.length > 100 ? issue("tooManyValues", text) : ok(identities);
+  return identities.length > 100
+    ? issue("tooManyValues", text)
+    : ok({ identities, shown: shown.join(", "), leftOut, phonesWithoutCountry });
 }
 
-export function parseXlsxRelationshipCell(cell: XlsxCell, index: XlsxRecordIndex | null): XlsxParsed<RecordRef[]> {
-  const text = xlsxCellText(cell);
-  if (!text) return ok([]);
-  if (!index) return issue("lookupUnavailable", text);
-  const refs: RecordRef[] = [];
-  for (const part of splitXlsxList(text, /[\n;]/).flatMap((value) =>
-    index.byTitle.has(normalizeXlsxHeader(value)) ? [value] : splitXlsxList(value, /,/),
-  )) {
-    const byId = UUID.test(part) ? index.byId.get(part.toLowerCase()) : undefined;
-    const matches = byId ? [byId] : (index.byTitle.get(normalizeXlsxHeader(part)) ?? []);
-    if (matches.length === 0) return issue("unknownRecord", part);
-    if (matches.length > 1) return issue("ambiguousRecord", part);
-    if (!refs.some((ref) => ref.recordId === matches[0].recordId)) refs.push(matches[0]);
+export type XlsxLeftOutLink = { code: XlsxIssueCode; value: string; reason?: string; newName?: true };
+
+export function distinctXlsxNames(names: string[]): string[] {
+  const distinct = new Map<string, string>();
+  for (const name of names) {
+    const key = matchOptionKey(name);
+    if (!distinct.has(key)) distinct.set(key, name);
   }
-  return ok(refs);
+  return [...distinct.values()];
+}
+
+export function parseXlsxRelationshipCell(
+  cell: XlsxCell,
+  index: XlsxRecordIndex | null,
+  single: boolean,
+): XlsxParsed<{ targets: RecordRef[]; leftOut: XlsxLeftOutLink[] }> {
+  const text = xlsxCellText(cell);
+  if (!text) return ok({ targets: [], leftOut: [] });
+  if (!index) return issue("lookupUnavailable", text);
+  const targets: RecordRef[] = [];
+  const leftOut: XlsxLeftOutLink[] = [];
+  const recordsOf = (name: string): RecordRef[] => {
+    const byId = UUID.test(name) ? index.byId.get(name.toLowerCase()) : undefined;
+    return byId ? [byId] : (index.byTitle.get(matchOptionKey(name)) ?? []);
+  };
+  const link = (name: string, newName: boolean) => {
+    const records = recordsOf(name);
+    const reason = index.notCreated?.get(matchOptionKey(name));
+    if (records.length === 1) {
+      if (!targets.some((target) => target.recordId === records[0].recordId)) targets.push(records[0]);
+    } else if (records.length > 1) leftOut.push({ code: "ambiguousRecord", value: name });
+    else if (reason !== undefined) leftOut.push({ code: "recordNotCreated", value: name, reason });
+    else if (!index.complete) leftOut.push({ code: "lookupUnavailable", value: name });
+    else leftOut.push({ code: "unknownRecord", value: name, ...(newName && !UUID.test(name) ? { newName } : {}) });
+  };
+  const names = distinctXlsxNames(splitXlsxList(text, /[\n;]/));
+  for (const name of single ? names.slice(0, 1) : names) {
+    const parts = single || recordsOf(name).length ? [] : distinctXlsxNames(splitXlsxList(name, /,/));
+    if (parts.some((part) => recordsOf(part).length)) for (const part of parts) link(part, false);
+    else link(name, true);
+  }
+  if (single) leftOut.push(...names.slice(1).map((value) => ({ code: "singleRecord" as const, value })));
+  return ok({ targets, leftOut });
 }
 
 export function parseXlsxMembersCell(cell: XlsxCell, members: XlsxMember[] | null): XlsxParsed<string[]> {

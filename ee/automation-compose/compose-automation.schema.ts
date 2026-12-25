@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { TimeZoneSchema } from "@/core/utils/time-zone";
 import { zx } from "@/core/validation/validation.utils";
 import {
   AutomationConditionSchema,
@@ -22,7 +23,9 @@ export const COMPOSE_REFUSAL_REASONS = [
 ] as const;
 export type ComposeRefusalReason = (typeof COMPOSE_REFUSAL_REASONS)[number];
 
-export const ComposeAutomationSchema = z.object({ sentence: zx.nonBlankText(COMPOSE_SENTENCE_MAX_CHARS) }).strict();
+export const ComposeAutomationSchema = z
+  .object({ sentence: zx.nonBlankText(COMPOSE_SENTENCE_MAX_CHARS), timezone: TimeZoneSchema.optional() })
+  .strict();
 export type ComposeAutomationData = z.output<typeof ComposeAutomationSchema>;
 
 export const ComposedDraftSchema = z.object({

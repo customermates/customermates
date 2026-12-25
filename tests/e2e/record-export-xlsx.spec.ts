@@ -10,6 +10,10 @@ import { presetId } from "../../features/records/crm-preset";
 const SPREADSHEET =
   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
+const TIME_ZONE = "America/New_York";
+
+test.use({ timezoneId: TIME_ZONE });
+
 async function servicesSheet(buffer: Buffer) {
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.load(buffer as unknown as ArrayBuffer);
@@ -56,13 +60,18 @@ test("downloads a list as an Excel workbook from the menu and the record API", a
   expect(fromMenu.headers[0]).toBe("Name");
   expect(fromMenu.headers).toContain("Price (EUR)");
   expect(fromMenu.headers).toEqual(
-    expect.arrayContaining(["Assigned to", "Created at", "Updated at"]),
+    expect.arrayContaining([
+      "Assigned to",
+      `Created at (${TIME_ZONE})`,
+      `Updated at (${TIME_ZONE})`,
+    ]),
   );
   expect(fromMenu.values).toHaveLength(1);
   const row = fromMenu.values[0];
   expect(row[0]).toBe("Workbook service");
   expect(row[fromMenu.headers.indexOf("Price (EUR)")]).toBe(1250);
-  expect(row[fromMenu.headers.indexOf("Created at")]).toBeInstanceOf(Date);
+  const createdAt = row[fromMenu.headers.indexOf(`Created at (${TIME_ZONE})`)];
+  expect(createdAt).toBeInstanceOf(Date);
 
   const response = await page.request.post("/api/v1/records/export", {
     data: { typeId, filters: [], relationships: [], sort: [], format: "xlsx" },
@@ -71,9 +80,16 @@ test("downloads a list as an Excel workbook from the menu and the record API", a
   expect(response.headers()["content-type"]).toBe(SPREADSHEET);
   expect(response.headers()["x-export-row-count"]).toBe("1");
   const fromApi = await servicesSheet(await response.body());
-  expect(fromApi.headers).toEqual(fromMenu.headers);
+  expect(fromApi.headers).toEqual(
+    fromMenu.headers.map((header) => header.replace(` (${TIME_ZONE})`, "")),
+  );
   expect(fromApi.values[0][0]).toBe("Workbook service");
   expect(fromApi.values[0][fromApi.headers.indexOf("Price (EUR)")]).toBe(1250);
+  const createdAtUtc =
+    fromApi.values[0][fromApi.headers.indexOf("Created at")];
+  expect([4, 5]).toContain(
+    Math.round((Number(createdAtUtc) - Number(createdAt)) / 60_000) / 60,
+  );
 
   const json = await page.request.post("/api/v1/records/export", {
     data: { typeId, filters: [], relationships: [], sort: [] },

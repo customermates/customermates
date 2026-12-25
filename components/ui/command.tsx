@@ -13,6 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Spinner } from "@/components/ui/spinner";
 import { useOverlayFocusReturn } from "@/components/ui/use-overlay-focus-return";
 
 const CommandDialogCloseContext = React.createContext(false);
@@ -107,14 +108,22 @@ function useCommandInputAria(containerRef: React.RefObject<HTMLElement | null>, 
   });
 }
 
-function CommandInput({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Input>) {
+function CommandInput({
+  className,
+  pendingLabel,
+  ...props
+}: React.ComponentProps<typeof CommandPrimitive.Input> & { pendingLabel?: string }) {
   const wrapperRef = React.useRef<HTMLDivElement>(null);
   const showCloseButton = React.useContext(CommandDialogCloseContext);
   useCommandInputAria(wrapperRef);
 
   return (
     <div ref={wrapperRef} className="flex h-9 items-center gap-2 border-b px-3" data-slot="command-input-wrapper">
-      <SearchIcon className="size-4 shrink-0 opacity-50" />
+      {pendingLabel ? (
+        <Spinner aria-label={pendingLabel} className="shrink-0 opacity-50" size="sm" />
+      ) : (
+        <SearchIcon className="size-4 shrink-0 opacity-50" />
+      )}
 
       <CommandPrimitive.Input
         className={cn(

@@ -31,6 +31,7 @@ import {
   AGENT_JOB_TRANSCRIPT_TEXT_MAX_CHARS,
 } from "@/features/agent-jobs/agent-job.schema";
 import { clipText } from "@/features/agent-jobs/agent-job-text";
+import { AutomationTriggerSchema, automationTimeZone } from "@/features/automation-rules/automation-rule.schema";
 import { getTranslator } from "@/i18n/get-translator";
 import { resolveUserLocale } from "@/i18n/user-locale";
 
@@ -237,7 +238,7 @@ export class RunAgentJobInteractor extends AuthenticatedInteractor<RunAgentJobDa
 
   private async execute(run: JobRun, prepared: Extract<Prepared, { ok: true }>): Promise<AgentJobLoopOutcome> {
     const { job, recorder } = run;
-    const ruleName = await this.ruleName(job);
+    const rule = await this.rule(job);
     const locale = resolveUserLocale(this.user);
     const kit = this.toolkit({
       locale,
@@ -254,7 +255,8 @@ export class RunAgentJobInteractor extends AuthenticatedInteractor<RunAgentJobDa
         userName: `${this.user.firstName} ${this.user.lastName}`.trim(),
         locale,
         workspaceName: this.user.company?.slug ?? null,
-        ruleName,
+        ruleName: rule?.name ?? null,
+        timeZone: rule?.timeZone,
         promptUntrusted: job.promptUntrusted,
         maxToolCalls: AGENT_JOB_MAX_TOOL_CALLS,
         maxMinutes: AGENT_JOB_MAX_WALL_MS / 60_000,
@@ -271,10 +273,12 @@ export class RunAgentJobInteractor extends AuthenticatedInteractor<RunAgentJobDa
     });
   }
 
-  private async ruleName(job: StoredAgentJob): Promise<string | null> {
+  private async rule(job: StoredAgentJob): Promise<{ name: string; timeZone?: string } | null> {
     if (job.sourceKind !== "automation" || !job.sourceId) return null;
-    const found = await this.rules.findRunUnscoped(job.companyId, job.sourceId);
-    return found?.rule?.name ?? null;
+    const rule = (await this.rules.findRunUnscoped(job.companyId, job.sourceId))?.rule;
+    if (!rule) return null;
+    const trigger = AutomationTriggerSchema.safeParse(rule.trigger);
+    return { name: rule.name, timeZone: trigger.success ? automationTimeZone(trigger.data) : undefined };
   }
 
   private async complete(
