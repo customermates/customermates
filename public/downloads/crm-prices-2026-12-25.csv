@@ -1,0 +1,35 @@
+crm,price_page,read_on,currency,lowest_paid_plan,priced_per,paid_monthly_per_month,paid_yearly_per_month,smallest_number_of_people_paid_for,hosted_free_plan,free_plan_limit,three_people_first_year,connects_to_claude_or_chatgpt_in_this_plan_read_on_2026-12-23,note
+Affinity,https://www.affinity.co/product/affinity-pricing,2026-12-25,USD,Essential,person,,166.67,1,no,,6000.00,higher plan,"Shown as $2,000 per user per year; all plans require a contract minimum that the page does not name"
+Attio,https://attio.com/pricing,2026-12-25,EUR,Plus,person,45.00,35.00,1,yes,up to 3 seats,1164.00,yes,"First seat 35, every further seat 31 (yearly payment)"
+Bitrix24,https://www.bitrix24.com/prices/,2026-12-25,USD,Basic,organisation,69.00,49.00,1,yes,1 to 2 users,588.00,higher plan,5 users included
+Breakcold,https://www.breakcold.com/pricing,2026-12-25,USD,X1,person,49.00,39.20,1,no,,1411.20,yes,Yearly payment shown as $470.40 per seat
+Capsule,https://capsulecrm.com/pricing/,2026-12-25,EUR,Starter,person,19.00,15.00,1,yes,up to 2 users,540.00,higher plan,
+CentralStationCRM,https://centralstationcrm.com/,2026-12-25,EUR,Team,organisation,25.00,,1,yes,3 users and 200 contacts,300.00,none found,3 users included
+Clarify,https://www.clarify.ai/pricing,2026-12-25,USD,Starter,organisation,50.00,40.00,1,yes,"unlimited seats, 1,000 credits a month",480.00,yes,Any number of seats; the price follows AI credits
+Close,https://www.close.com/pricing,2026-12-25,USD,Solo,person,19.00,9.00,1,no,,1260.00,yes,Solo is for one user only; three people need Essentials at 35 (yearly payment)
+Copper,https://www.copper.com/pricing,2026-12-25,USD,Basic,person,29.00,23.00,1,no,,828.00,none found,
+Customermates (publisher of this table),https://customermates.com/en/pricing,2026-12-25,EUR,Starter,person,12.00,,1,yes,1 person,432.00,yes,Billed monthly only
+Day.ai,https://day.ai/pricing,2026-12-25,USD,Professional,AI agent,75.00,60.00,1,no,,720.00,yes,Priced per AI agent; colleagues join a paid workspace free of charge
+Dex,https://getdex.com/pricing/,2026-12-25,USD,Premium,person,20.00,12.00,1,no,,1404.00,yes,Premium is for one person; three people need Team at 39 per seat (yearly payment)
+EspoCRM,https://www.espocrm.com/cloud/,2026-12-25,EUR,Basic (cloud),person,,12.90,3,no,,464.40,yes,Billed for 6 months or 1 year; at least 3 users
+Fluid CRM,https://fluidcrm.io/,2026-12-25,EUR,One plan,person,16.00,12.00,1,no,,432.00,yes,Yearly payment shown as 3 months free
+folk,https://www.folk.app/pricing,2026-12-25,USD,Standard,person,30.00,24.00,1,no,,864.00,yes,
+Freshsales,https://www.freshworks.com/crm/pricing/,2026-12-25,EUR,Growth,person,11.00,9.00,1,no,,324.00,none found,
+HubSpot,https://www.hubspot.com/pricing/sales,2026-12-25,EUR,Starter,person,10.00,7.00,1,yes,up to 2 users,252.00,yes,"Limited-time offer, shown as 50% (monthly) and 65% (yearly) off"
+Kommo,https://www.kommo.com/buy/tariff/,2026-12-25,EUR,Base,person,,19.00,1,no,,684.00,not stated,No monthly payment; 23 per month when paid for 6 months
+Less Annoying CRM,https://www.lessannoyingcrm.com/pricing,2026-12-25,USD,One plan,person,15.00,,1,no,,540.00,none found,Billed monthly only
+Lightfield,https://lightfield.com/pricing,2026-12-25,,,,,,,no,,,yes,No price published; both plans lead to the sales team
+Microsoft Dynamics 365 Sales,https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing,2026-12-25,USD,Sales Professional,person,,65.00,1,no,,2340.00,not stated,Paid yearly
+monday CRM,https://mondaycrm.ai/pricing,2026-12-25,EUR,Basic,person,18.00,12.00,3,no,,432.00,yes,Plans start from 3 users
+NetHunt,https://nethunt.com/pricing,2026-12-25,USD,Basic,person,30.00,24.00,1,no,,864.00,yes,
+noCRM,https://www.nocrm.io/en/pricing,2026-12-25,EUR,Starter,person,19.00,11.00,1,no,,396.00,yes,Starter is for new customers only
+Nutshell,https://www.nutshell.com/pricing,2026-12-25,USD,Foundation,person,19.00,13.00,1,no,,468.00,yes,
+OnePageCRM,https://www.onepagecrm.com/crm-pricing/,2026-12-25,EUR,Professional,person,13.50,8.95,1,no,,322.20,yes,
+Relaticle,https://relaticle.com/pricing,2026-12-25,USD,Cloud Pro,organisation,24.00,19.00,1,no,,228.00,yes,Any number of users; self-hosting costs no licence fee
+Salesflare,https://salesflare.com/pricing,2026-12-25,USD,Growth,person,39.00,29.00,1,no,,1044.00,yes,
+Salesmate,https://www.salesmate.io/pricing/,2026-12-25,USD,Basic,person,29.00,23.00,1,no,,828.00,not stated,
+Streak,https://www.streak.com/pricing,2026-12-25,USD,Pro,person,59.00,49.00,1,no,,1764.00,yes,The free plan holds email tools and no CRM pipelines
+SuiteCRM,https://suitecrm.com/pricing/,2026-12-25,GBP,Managed hosting with Standard Support,organisation,,130.00,1,no,,1560.00,none found,"Any number of users; hosting 600 and the required support 960 a year, set-up not included; self-hosting costs no licence fee"
+Teamleader Focus,https://www.teamleader.eu/pricing,2026-12-25,EUR,Smart,person,,18.75,2,no,,675.00,not stated,"First-year price, 25% discount on the first invoice included; yearly or quarterly payment; the calculator starts at 2 users"
+Twenty,https://twenty.com/pricing,2026-12-25,USD,Pro,person,12.00,9.00,1,no,,324.00,yes,
+Zoho CRM,https://www.zoho.com/crm/zohocrm-pricing.html,2026-12-25,EUR,Standard,person,20.00,14.00,1,yes,up to 3 users,504.00,not stated,
