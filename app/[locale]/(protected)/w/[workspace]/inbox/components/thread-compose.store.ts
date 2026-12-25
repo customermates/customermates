@@ -71,6 +71,7 @@ type PendingDelivery = {
   onSent?: (threadId: string | null) => void;
   onRefused?: (code: CustomErrorCode) => boolean;
   restore?: () => boolean;
+  putDraftBack?: () => void;
   refused?: boolean;
 };
 
@@ -702,7 +703,14 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
         }
         const { options, finalOptions } = resultToast();
         const toastOptions = retryable ? options : finalOptions;
-        failed(retryable);
+        const { putDraftBack } = delivery;
+        if (putDraftBack && wasNotSent(code) && !retryable) {
+          runInAction(() => {
+            this.pendingDeliveries.delete(id);
+            putDraftBack();
+            detail.announce("");
+          });
+        } else failed(retryable);
         if (!toastZodErrorTree(result.error, toastOptions))
           toast.error(this.t("ErrorCard.unexpectedError"), toastOptions);
         return;
@@ -1191,7 +1199,8 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
           ? [...this.form.recipients]
           : [];
     let chat: NewChat = { threadId: null };
-    if (newThread && this.newThreadTarget?.draftThreadId === draft.messagingThreadId) {
+    const isBound = newThread && this.newThreadTarget?.draftThreadId === draft.messagingThreadId;
+    if (this.newThreadTarget && isBound) {
       this.newThreadTarget = { ...this.newThreadTarget, draftThreadId: undefined };
       chat = this.newChat;
     }
@@ -1202,6 +1211,16 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
       onRefused: () => {
         if (detail.thread?.id === draft.messagingThreadId) void detail.refresh();
         return true;
+      },
+      putDraftBack: () => {
+        if (this.isShown(draft.id)) {
+          detail.replaceMessageById(draft.id, draft);
+          detail.clearMessageStatus(draft.id);
+        }
+        const target = this.newThreadTarget;
+        if (!isBound || generation !== this.composeGeneration || !target || target.draftThreadId) return;
+        if (target.connectedAccountId !== draft.connectedAccountId) return;
+        this.newThreadTarget = { ...target, draftThreadId: draft.messagingThreadId };
       },
       send: (attachments) => sendSavedDraft(saved, { newThread, recipients, attachments }),
       onSent: newThread
