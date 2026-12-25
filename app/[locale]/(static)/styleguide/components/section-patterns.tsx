@@ -453,7 +453,10 @@ export function SectionPatterns() {
 
       <PatternBlock columns="stacked, measure capped" id="S-11" name="Closing panel" when="The last thing on the page">
         <MarketingSection>
-          <div data-reveal className="mk-card-raised mx-auto max-w-(--mk-panel) px-6 py-14 text-center sm:px-12 sm:py-20">
+          <div
+            data-reveal
+            className="mk-card-raised mx-auto max-w-(--mk-panel) px-6 py-14 text-center sm:px-12 sm:py-20"
+          >
             <p className="mk-eyebrow">Closing panel</p>
 
             <h3 className="mk-display mx-auto mt-3 max-w-160">One panel ends every page</h3>

@@ -134,7 +134,7 @@ describe("the templates hub", () => {
   it("says on a card what a click does: it opens the template and copies nothing", async () => {
     state.index = publish("client-tracker", "en", "indexed");
 
-    const html = await renderAsync(await TemplatesHub({ locale: "en" }));
+    const html = await renderAsync(await TemplateHub({ locale: "en" }));
 
     expect(/<li data-slug="client-tracker">.*?<\/li>/su.exec(html)?.[0]).toContain("Open template");
   });

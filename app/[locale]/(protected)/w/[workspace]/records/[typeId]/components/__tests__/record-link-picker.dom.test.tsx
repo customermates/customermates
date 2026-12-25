@@ -15,6 +15,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions", () => ({
   getActiveUsersAction: vi.fn(),
 }));
+vi.mock("../../../actions", () => ({ checkAddressAction: vi.fn() }));
 
 import { SEARCH_DEBOUNCE_MS } from "@/core/utils/debounce";
 import { RecordLinkPicker } from "../record-inline-field";

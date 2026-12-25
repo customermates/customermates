@@ -105,7 +105,7 @@ export class PrismaWorkspaceSetupRepo
       where: { companyId: this.companyId },
       select: { created: true },
     });
-    return row ? StoredSetupCreatedSchema.parse(objectOf(row.created)).sampleRecords : [];
+    return row ? StoredSetupCreatedSchema.parse(jsonObjectOrEmpty(row.created)).sampleRecords : [];
   }
 
   get(id: string) {
