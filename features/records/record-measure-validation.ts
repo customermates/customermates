@@ -3,7 +3,8 @@ import type { RecordMeasure } from "./record-measure.schema";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { RecordQuerySchema } from "./record-query.schema";
-import { invalidRecordQueryPart, keepValidQueryParts } from "./record-query-validation";
+import { invalidRecordQueryPart } from "./record-query-validation";
+import { keepValidQueryParts } from "./record-query-base-validation";
 
 type RecordMeasureIssue = { code: CustomErrorCode; path: string[] };
 
