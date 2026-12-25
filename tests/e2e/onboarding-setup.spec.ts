@@ -43,6 +43,12 @@ async function openWorkspaceWithTeam(
   teamSize: string,
 ) {
   const companyId = await openQuestionsOfNewWorkspace(page, database, workspace, name);
+  // A reload before the setup exists lets the next page record the job again, which opens a finished setup step again.
+  await expect
+    .poll(
+      async () => (await database.query('SELECT 1 FROM "WorkspaceSetup" WHERE "companyId"=$1', [companyId])).rowCount,
+    )
+    .toBe(1);
   await database.query('UPDATE "Company" SET "teamSize"=$1 WHERE id=$2', [teamSize, companyId]);
   await page.reload();
   await expect(heading(page, setup.questions.workWith.label)).toBeVisible();
