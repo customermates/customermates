@@ -2826,6 +2826,87 @@ describe("ThreadComposeStore text of a chat message that was not sent", () => {
     });
   });
 
+  describe("in a conversation that is gone because its only draft was sent", () => {
+    function openDraft(provider: MessagingProvider) {
+      const draft = message({ provider, messagingThreadId: DRAFT_THREAD_ID });
+      const harness = makeHarness([draft]);
+      Object.assign(harness.detail.thread, { id: DRAFT_THREAD_ID, unipileThreadId: "draft_synthetic" });
+      harness.store.initializeNewThread({ ...DRAFT_CONVERSATION, provider, onSent: () => true });
+      return { ...harness, draft };
+    }
+
+    function expectOfferedInSheet(store: ThreadComposeStore, form: Record<string, unknown>) {
+      expect(store.getPendingMessages(DRAFT_THREAD_ID)).toEqual([]);
+      pressEdit();
+      expect(store.isDetachedNewThread).toBe(true);
+      expect(store.form).toMatchObject({ ...form, recipients: [RECIPIENT] });
+      expect(store.newThreadTarget).toMatchObject({ connectedAccountId: ACCOUNT_ID, draftThreadId: undefined });
+    }
+
+    it("offers an InMail that is refused after that in a sheet", async () => {
+      const answer = deferred<ReturnType<typeof refusal>>();
+      actions.startChatAction
+        .mockResolvedValueOnce({ ok: true, data: chatStarted(OTHER_THREAD_ID) })
+        .mockReturnValueOnce(answer.promise);
+      const { draft, store } = openDraft(MessagingProvider.linkedin);
+      const first = store.sendDraft(draft);
+      const inmail = { body: "Second message", linkedinProduct: "sales_navigator", subject: "Second subject" };
+      for (const [field, value] of Object.entries(inmail)) store.onChange(field, value);
+      const second = store.send();
+      await first;
+      store.initialize({ provider: MessagingProvider.linkedin, threadId: OTHER_THREAD_ID });
+      answer.resolve(refusal("unipileProviderRejected"));
+      await second;
+
+      expect(store.form.body).toBe("");
+      expectOfferedInSheet(store, inmail);
+    });
+
+    it.each([
+      { label: "as it was saved", edit: false },
+      { label: "with changes", edit: true },
+    ])("offers an email that was refused before that in a sheet when the draft went out $label", async ({ edit }) => {
+      actions.sendEmailAction
+        .mockResolvedValueOnce(refusal("unipileProviderRejected"))
+        .mockResolvedValueOnce({ ok: true, data: { ...sentResult(null), threadId: OTHER_THREAD_ID } });
+      const { detail, draft, store } = openDraft(MessagingProvider.google);
+      const email = { body: "Second email", subject: "Second subject" };
+      for (const [field, value] of Object.entries(email)) store.onChange(field, value);
+      await store.send();
+      const [kept] = store.getPendingMessages(DRAFT_THREAD_ID);
+      const notice = lastNoticeId();
+
+      if (edit) store.loadDraft(draft);
+      await (edit ? store.send() : store.sendDraft(draft));
+
+      expect(detail.messages.map((entry) => entry.id)).not.toContain(kept.id);
+      expect(toast.dismiss).toHaveBeenCalledWith(notice);
+      expectOfferedInSheet(store, email);
+    });
+  });
+
+  it("waits in the started conversation also after the draft that lay there was sent", async () => {
+    const answer = deferred<ReturnType<typeof refusal>>();
+    actions.startChatAction.mockResolvedValueOnce({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+    actions.sendChatMessageAction
+      .mockResolvedValueOnce({ ok: true, data: sentResult(null) })
+      .mockReturnValueOnce(answer.promise);
+    const { store } = makeHarness();
+    store.initializeNewThread(DRAFT_CONVERSATION);
+    store.onChange("body", "First message");
+    await store.send();
+    store.loadDraft(message({ provider: MessagingProvider.linkedin, messagingThreadId: OTHER_THREAD_ID }));
+    await store.send();
+
+    store.onChange("body", "Third message");
+    const sending = store.send();
+    store.onChange("body", "Fourth message");
+    answer.resolve(refusal("unipileProviderRejected"));
+    await sending;
+
+    expect(store.getPendingMessages(OTHER_THREAD_ID)).toEqual([expect.objectContaining({ bodyText: "Third message" })]);
+  });
+
   it.each([
     {
       label: "with the files of its draft",
