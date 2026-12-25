@@ -85,7 +85,7 @@ export function automationItemShape(
   return {
     start: {
       icon: TRIGGER_ICONS[draft.trigger.kind],
-      text: triggerSentence(draft.trigger, model, t),
+      text: triggerSentence(draft.trigger, model, t, (date) => intlStore.formatTime(date)),
       schedule: draft.trigger.kind === "schedule",
     },
     steps: [...conditions, ...effects],

@@ -1,8 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { currentTimeZoneName, timeZoneLabel, timeZoneMatches, timeZoneOptions } from "../booking-time-zones";
+import { currentTimeZoneName, timeZoneLabel, timeZoneMatches, timeZoneNames, timeZoneOptions } from "../time-zone";
 
-describe("booking time zones", () => {
+describe("the list of time zones", () => {
+  it("holds UTC and a saved zone the browser does not list, and nothing for a zone that is not chosen", () => {
+    expect(timeZoneNames("Etc/GMT+5")).toContainEqual({ value: "Etc/GMT+5", label: "Etc/GMT+5" });
+    expect(timeZoneNames("")[0]).toEqual({ value: "UTC", label: "UTC" });
+    expect(timeZoneNames("").every((zone) => zone.value && zone.label)).toBe(true);
+  });
+
   it("maps legacy zone names to their current names and leaves current names alone", () => {
     expect(currentTimeZoneName("Asia/Calcutta")).toBe("Asia/Kolkata");
     expect(currentTimeZoneName("Europe/Kiev")).toBe("Europe/Kyiv");

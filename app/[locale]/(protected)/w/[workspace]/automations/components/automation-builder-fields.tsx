@@ -1,18 +1,21 @@
 "use client";
 
-import { cloneElement, createContext, isValidElement, useContext, useId } from "react";
+import { cloneElement, createContext, isValidElement, useContext, useId, useMemo } from "react";
 import { useTranslations } from "next-intl";
 
 import type { AutomationBuilderField } from "./automation-builder-model";
 import type { DraftUnavailableKind } from "./automation-draft";
 
 import { DecimalInput } from "@/components/forms/decimal-input";
+import { FormAutocomplete } from "@/components/forms/form-autocomplete";
+import { FormAutocompleteItem } from "@/components/forms/form-autocomplete-item";
 import { FormFieldError } from "@/components/forms/form-field-error";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/core/utils/cn";
+import { currentTimeZoneName, timeZoneNames } from "@/core/utils/time-zone";
 
 const BOOLEAN_OPTIONS = ["true", "false"] as const;
 
@@ -207,12 +210,6 @@ export function ValueInput({
   );
 }
 
-function timeZoneIds(current: string): { id: string; label: string }[] {
-  const supported = typeof Intl.supportedValuesOf === "function" ? Intl.supportedValuesOf("timeZone") : [];
-  const ids = supported.includes(current) || !current ? supported : [current, ...supported];
-  return (ids.length ? ids : ["UTC"]).map((id) => ({ id, label: id }));
-}
-
 export function TimeZonePicker({
   id,
   value,
@@ -225,14 +222,22 @@ export function TimeZonePicker({
   onChange: (value: string) => void;
 }) {
   const t = useTranslations();
+  const ownId = useId();
+  const timeZones = useMemo(() => timeZoneNames(value), [value]);
   return (
-    <Choose
-      id={id}
-      items={timeZoneIds(value)}
-      label={label}
+    <FormAutocomplete
+      ariaLabel={label}
+      id={id ?? ownId}
+      items={timeZones}
+      label={null}
       placeholder={t("AutomationRules.builder.choose")}
-      value={value}
-      onChange={onChange}
-    />
+      renderValue={(items) => items.map((item) => item.data?.label ?? item.key).join("")}
+      value={currentTimeZoneName(value)}
+      onValueChange={(next) => {
+        if (typeof next === "string" && next) onChange(next);
+      }}
+    >
+      {(item) => <FormAutocompleteItem textValue={item.label}>{item.label}</FormAutocompleteItem>}
+    </FormAutocomplete>
   );
 }

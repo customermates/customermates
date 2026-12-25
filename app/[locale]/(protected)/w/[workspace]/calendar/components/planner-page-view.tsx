@@ -60,7 +60,7 @@ import { encodeGetParams } from "@/core/utils/get-params";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { ViewMode } from "@/core/base/base-query-builder";
 import { ALL_VIEW_KEY } from "@/core/data-view/data-view-keys";
-import { browserTimeZone } from "@/core/utils/time-zone";
+import { browserTimeZone, currentTimeZoneName, timeZoneNames } from "@/core/utils/time-zone";
 import { getProviderIcon } from "@/ee/messaging/provider-icon";
 import { useClientReady } from "@/core/utils/use-client-ready";
 import { useIsWiderThan } from "@/hooks/use-media-query";
@@ -135,12 +135,9 @@ const PlannerPageViewContent = observer(function PlannerPageView({
   };
   const wide = useIsWiderThan("sm");
   const clientReady = useClientReady();
-  const timeZones = useMemo(
-    () => [UTC, ...Intl.supportedValuesOf("timeZone")].map((value) => ({ value, label: value.replace(/_/gu, " ") })),
-    [],
-  );
   const [settings] = useState(() => new PlannerSettingsStore(options.config));
   const config = settings.config;
+  const timeZones = useMemo(() => timeZoneNames(config.timeZone), [config.timeZone]);
   const setConfig = settings.setConfig;
   const [anchor, setAnchor] = useState(() => zonedDate(new Date(), options.config.timeZone));
   const { data, refreshing, failed } = settings;
@@ -769,7 +766,7 @@ const PlannerPageViewContent = observer(function PlannerPageView({
             items={timeZones}
             label={t("Planner.timeZone")}
             renderValue={(items) => items.map((item) => item.data?.label ?? item.key).join("")}
-            value={config.timeZone}
+            value={currentTimeZoneName(config.timeZone)}
             onValueChange={(value) => {
               if (typeof value === "string" && value) setConfig((current) => ({ ...current, timeZone: value }));
             }}

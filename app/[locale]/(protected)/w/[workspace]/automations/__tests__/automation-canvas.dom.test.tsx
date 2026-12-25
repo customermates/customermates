@@ -104,7 +104,7 @@ function makeStore({ canManage = true, webhooks = [] as [] | null } = {}) {
 
 const Harness = observer(function Harness({ store }: { store: AutomationBuilderStore }) {
   const t = useTranslations();
-  const view = ruleCanvasView(store, t);
+  const view = ruleCanvasView(store, t, String);
   if (!view) return null;
   return <AutomationCanvas actions={view.actions} steps={view.steps} />;
 });

@@ -1,4 +1,5 @@
 import type { useTranslations } from "next-intl";
+import type { IntlStore } from "@/core/stores/intl.store";
 import type { RoutineDto } from "@/ee/routines/routine.schema";
 import type { AutomationCondition, AutomationEffect } from "@/features/automation-rules/automation-rule.schema";
 import type { AutomationBuilderField, AutomationBuilderModel } from "./automation-builder-model";
@@ -13,10 +14,6 @@ type Translate = ReturnType<typeof useTranslations>;
 
 const PROMPT_PREVIEW_CHARS = 80;
 
-function clockTime(date: Date): string {
-  return `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
-}
-
 export function truncatePrompt(prompt: string): string {
   const text = prompt.replace(/\s+/g, " ").trim();
   return text.length > PROMPT_PREVIEW_CHARS ? `${text.slice(0, PROMPT_PREVIEW_CHARS - 1).trimEnd()}…` : text;
@@ -30,7 +27,12 @@ export function joinSentenceParts(parts: string[], locale: string): string {
   }
 }
 
-export function triggerSentence(trigger: DraftTrigger, model: AutomationBuilderModel, t: Translate): string {
+export function triggerSentence(
+  trigger: DraftTrigger,
+  model: AutomationBuilderModel,
+  t: Translate,
+  formatTime: (date: Date) => string,
+): string {
   const list = listOf(model, trigger.typeId)?.label ?? t("Automations.sentence.aList");
   const field = fieldOfList(model, trigger.typeId, trigger.fieldId)?.label ?? t("Automations.sentence.aField");
   switch (trigger.kind) {
@@ -57,7 +59,7 @@ export function triggerSentence(trigger: DraftTrigger, model: AutomationBuilderM
       return t("AutomationRules.summary.bookingChanged", { change: trigger.change });
     case "schedule":
       return t("AutomationRules.summary.schedule", {
-        schedule: describeRoutineSchedule(trigger.cronExpression, t, clockTime),
+        schedule: describeRoutineSchedule(trigger.cronExpression, t, formatTime),
         timezone: trigger.timezone || "UTC",
       });
     default:
@@ -221,13 +223,19 @@ export function unavailableMessage(
   return t("Automations.unavailable.blockedStep", { step });
 }
 
-export function draftSentence(draft: AutomationDraft, model: AutomationBuilderModel, t: Translate, locale: string) {
+export function draftSentence(
+  draft: AutomationDraft,
+  model: AutomationBuilderModel,
+  t: Translate,
+  intlStore: Pick<IntlStore, "formatTime" | "resolvedFormattingLanguageTag">,
+) {
+  const trigger = triggerSentence(draft.trigger, model, t, (date) => intlStore.formatTime(date));
   const conditions = draft.conditions.map((condition) => conditionSentence(condition, draft.trigger, model, t));
   const effects = joinSentenceParts(
     draft.effects.map((effect) => effectSentence(effect, model, draft.trigger, t)),
-    locale,
+    intlStore.resolvedFormattingLanguageTag,
   );
-  return [triggerSentence(draft.trigger, model, t), ...conditions, effects].filter(Boolean).join(", ");
+  return [trigger, ...conditions, effects].filter(Boolean).join(", ");
 }
 
 export function routineSentence(routine: RoutineDto, t: Translate, formatTime: (date: Date) => string): string {
