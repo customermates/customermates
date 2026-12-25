@@ -799,12 +799,14 @@ describe("a cell that is open while its list is read again", () => {
 
 describe("a cell that is open while somebody else changes its record", () => {
   const question = () => document.querySelector('[role="alertdialog"]');
-  const reply = (choice: "keepMine" | "takeCurrent" | "cancel") =>
-    settle(() =>
+  const reply = async (choice: "keepMine" | "takeCurrent" | "cancel") => {
+    await settle(() =>
       [...(question()?.querySelectorAll("button") ?? [])]
         .find(({ textContent }) => textContent?.endsWith(choice))
         ?.click(),
     );
+    await settle();
+  };
   function somebodyElseWrites(id: string, value: string) {
     const record = stored.get(ADA);
     stored.set(ADA, { version: (record?.version ?? 0) + 1, values: { ...record?.values, [id]: value } });
