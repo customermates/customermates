@@ -135,6 +135,7 @@ export const DataTable = observer(function DataTable<E extends HasId>({
     data: store.items,
     columns: allColumns,
     state: { sorting, columnVisibility },
+    getRowId: (item) => item.id,
     getCoreRowModel: getCoreRowModel(),
     manualSorting: true,
     manualPagination: true,

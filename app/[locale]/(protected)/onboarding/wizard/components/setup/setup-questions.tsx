@@ -16,7 +16,7 @@ import { ButtonSpinner } from "@/components/ui/spinner";
 import { Label } from "@/components/ui/label";
 import { RadioGroup } from "@/components/ui/radio-group";
 import { Switch } from "@/components/ui/switch";
-import { runUserAction } from "@/core/errors/report-application-error";
+import { captureApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { cn } from "@/core/utils/cn";
 
@@ -254,8 +254,13 @@ function advancesOnPick(parts: SetupQuestionPart[]): boolean {
 export const SetupQuestions = observer(function SetupQuestions() {
   const { workspaceSetupStore: store } = useRootStore();
   const advance = useContinue();
+  const questionId = store.currentQuestion.id;
   const parts = store.currentQuestion.parts.filter((part) => partVisible(part, store.answers));
   const numbered = advancesOnPick(parts);
+
+  useEffect(() => {
+    void store.recordQuestion().catch(captureApplicationError);
+  }, [questionId, store]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -270,10 +275,10 @@ export const SetupQuestions = observer(function SetupQuestions() {
 
   return (
     <section
-      key={store.currentQuestion.id}
+      key={questionId}
       aria-busy={store.isBusy}
       className="flex animate-page-result-in flex-col gap-4 motion-reduce:animate-none"
-      id={`setup-question-${store.currentQuestion.id}`}
+      id={`setup-question-${questionId}`}
     >
       {parts.map((part) => (
         <QuestionPart key={part.id} numbered={numbered} part={part} />

@@ -158,4 +158,32 @@ describe("a calculated field", () => {
     expect(store.getError(field)).toBeUndefined();
     expect(moreOptions()?.getAttribute("data-state")).toBe("open");
   });
+
+  it("asks for a linked record when the value is to be saved with one and the calculation reads none", async () => {
+    const store = new FieldModalStore(rootStore, createCrmPreset(company), vi.fn());
+    store.edit(store.model, id("lineItem"), null);
+    store.onChange("label", "Agreed price");
+    store.chooseSource("formula");
+    store.onChange("expression", { kind: "field", fieldId: id("lineItem.quantity") });
+    store.onChange("updates", "whenLinked");
+    show(store);
+
+    await act(() => store.onSubmit());
+
+    expect(store.getError("updates")).toEqual(["RecordModel.calculationFlow.missing.linked"]);
+    expect(moreOptions()?.getAttribute("data-state")).toBe("open");
+
+    act(() =>
+      store.onChange("expression", {
+        kind: "related",
+        relationId: id("lineItem.service"),
+        direction: "outgoing",
+        reducer: "one",
+        expression: { kind: "field", fieldId: id("service.amount") },
+      }),
+    );
+    expect(store.usesOwnLink).toBe(true);
+    act(() => store.onChange("updates", "create"));
+    expect(store.getError("updates")).toBeUndefined();
+  });
 });

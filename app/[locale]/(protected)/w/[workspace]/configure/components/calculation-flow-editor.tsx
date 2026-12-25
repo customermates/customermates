@@ -616,6 +616,7 @@ export const CalculationFlow = observer(function CalculationFlow({ store }: { st
   const saved = [
     ...(savedClause?.kind === "create" ? [t("RecordModel.calculationFlow.sentence.savedOnCreate")] : []),
     ...(savedClause?.kind === "explicit" ? [t("RecordModel.calculationFlow.sentence.savedOnRequest")] : []),
+    ...(savedClause?.kind === "whenLinked" ? [t("RecordModel.calculationFlow.sentence.savedWhenLinked")] : []),
     ...(savedClause?.kind === "whenChanged" && savedClause.field
       ? [
           savedClause.value

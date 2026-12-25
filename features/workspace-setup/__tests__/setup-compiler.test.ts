@@ -252,7 +252,7 @@ describe("workspace setup compiler", () => {
     ).toMatchObject({
       targetTypeId: reference("$list.service"),
       sourceLabel: "Service",
-      onTargetDelete: "cascade",
+      onTargetDelete: "unlink",
     });
     const lineFields = prepared.model.fields
       .filter((field) => field.typeId === lineItem?.id)
@@ -261,9 +261,14 @@ describe("workspace setup compiler", () => {
     expect(lineFields).toEqual([
       ["Line item", "text", "input"],
       ["Quantity", "number", "input"],
-      ["Unit price", "currency", "formula"],
+      ["Unit price", "currency", "snapshot"],
       ["Amount", "currency", "formula"],
     ]);
+    expect(prepared.model.fields.find((field) => field.label === "Unit price")?.behavior).toMatchObject({
+      capture: "whenLinked",
+      allowManualOverride: true,
+      expression: { kind: "related", relationId: reference("$rel.lineItemOffering"), direction: "outgoing" },
+    });
     expect(prepared.model.fields.find((field) => field.id === reference("$field.deal.value"))).toMatchObject({
       label: "Value",
       valueType: "currency",
@@ -280,11 +285,8 @@ describe("workspace setup compiler", () => {
     expect(prepared.model.fields.find((field) => field.id === reference("$field.service.price"))).toMatchObject({
       label: "Price",
       valueType: "currency",
-      required: true,
-      behavior: {
-        kind: "input",
-        defaultValue: { kind: "decimal", value: "0", currency: "EUR" },
-      },
+      required: false,
+      behavior: { kind: "input" },
     });
     const deal = prepared.model.types.find((type) => type.id === reference("$list.deal"));
     const service = prepared.model.types.find((type) => type.id === reference("$list.service"));

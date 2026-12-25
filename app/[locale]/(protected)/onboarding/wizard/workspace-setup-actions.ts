@@ -2,6 +2,7 @@
 
 import type {
   ConfirmWorkspaceSetupData,
+  RecordWorkspaceSetupQuestionData,
   RetryWorkspaceSetupPhaseData,
   SaveWorkspaceSetupAnswersData,
   StartWorkspaceSetupData,
@@ -13,6 +14,7 @@ import {
   getConfirmWorkspaceSetupInteractor,
   getGetWorkspaceSetupStatusInteractor,
   getPlanWorkspaceSetupInteractor,
+  getRecordWorkspaceSetupQuestionInteractor,
   getRetryWorkspaceSetupPhaseInteractor,
   getSaveWorkspaceSetupAnswersInteractor,
   getStartWorkspaceSetupInteractor,
@@ -29,6 +31,10 @@ export async function getWorkspaceSetupStatusAction() {
 
 export async function saveWorkspaceSetupAnswersAction(data: SaveWorkspaceSetupAnswersData) {
   return serializeTypedResult(getSaveWorkspaceSetupAnswersInteractor().invoke(data));
+}
+
+export async function recordWorkspaceSetupQuestionAction(data: RecordWorkspaceSetupQuestionData) {
+  return serializeTypedResult(getRecordWorkspaceSetupQuestionInteractor().invoke(data));
 }
 
 export async function planWorkspaceSetupAction(data: WorkspaceSetupIdData) {

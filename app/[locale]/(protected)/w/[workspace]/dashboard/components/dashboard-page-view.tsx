@@ -91,6 +91,7 @@ const DashboardPageViewContent = observer(function DashboardPageView({ dashboard
       setData((current) => ({ selection, open: true, opening: (current?.opening ?? 0) + 1 })),
     [],
   );
+  const closeData = useCallback(() => setData((current) => current && { ...current, open: false }), []);
   const inspectWidget = useCallback(
     (id: string, group: RecordContributionGroup | null = null, label: string | null = null) => {
       const widget = widgetsStore.items.find((item) => item.id === id);
@@ -342,7 +343,7 @@ const DashboardPageViewContent = observer(function DashboardPageView({ dashboard
           open={data.open}
           readOnly={readOnlyView}
           selection={data.selection}
-          onClose={() => setData((current) => current && { ...current, open: false })}
+          onClose={closeData}
           onSelect={(group, label) =>
             setData((current) =>
               current?.selection.kind === "measure"

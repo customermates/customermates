@@ -22,10 +22,25 @@ vi.mock("@/i18n/navigation", () => ({
 const store = vi.hoisted(() => ({
   apps: { isReady: false, items: [] as unknown[] },
   accounts: { isReady: false, items: [] as unknown[] },
+  recordListeners: new Set<() => Promise<void>>(),
+  getContactsStep: vi.fn(),
 }));
-vi.mock("@/core/stores/root-store.provider", () => ({
-  useRootStore: () => ({ connectedAppsStore: store.apps, connectedAccountsStore: store.accounts }),
-}));
+vi.mock("@/core/stores/root-store.provider", () => {
+  const recordWorkspaceStore = {
+    subscribe: (listener: () => Promise<void>) => {
+      store.recordListeners.add(listener);
+      return () => store.recordListeners.delete(listener);
+    },
+  };
+  return {
+    useRootStore: () => ({
+      connectedAppsStore: store.apps,
+      connectedAccountsStore: store.accounts,
+      recordWorkspaceStore,
+    }),
+  };
+});
+vi.mock("../actions", () => ({ getContactsStepAction: store.getContactsStep }));
 
 import { GetStartedSidebarCard } from "../get-started-sidebar-card";
 
@@ -33,7 +48,8 @@ import { GetStartedSidebarCard } from "../get-started-sidebar-card";
 
 const DISMISS_KEY = "customermates:get-started-dismissed:company-a";
 const DISMISS_COOKIE = "get_started_dismissed_company-a";
-const NOTHING_DONE: SetupProgress = { agentConnected: false, inboxConnected: false };
+const NOTHING_DONE: SetupProgress = { contacts: null, agentConnected: false, inboxConnected: false };
+const CONTACTS_OPEN: SetupProgress = { ...NOTHING_DONE, contacts: { typeId: "contacts", added: false } };
 
 let container: HTMLDivElement;
 let root: Root;
@@ -61,6 +77,8 @@ beforeEach(() => {
   document.cookie = `${DISMISS_COOKIE}=; path=/; max-age=0`;
   Object.assign(store.apps, { isReady: false, items: [] });
   Object.assign(store.accounts, { isReady: false, items: [] });
+  store.recordListeners.clear();
+  store.getContactsStep.mockReset();
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
@@ -96,6 +114,40 @@ describe("get started sidebar card", () => {
     expect(checklist()?.querySelector("button[data-agent-start-pill]")).toBeNull();
   });
 
+  it("starts with the contacts and opens their import", () => {
+    render(3, CONTACTS_OPEN);
+
+    const first = checklist()?.querySelector("a");
+    expect(first?.textContent).toContain("AgentStart.stepContacts");
+    expect(first?.getAttribute("href")).toBe("/records/contacts?import=true");
+    expect(checklist()?.textContent).toContain("AgentStart.progress(0|3)");
+  });
+
+  it("ticks the contacts off as soon as the first own one is there", async () => {
+    render(3, CONTACTS_OPEN);
+    const recordsChanged = () => act(() => Promise.all([...store.recordListeners].map((listener) => listener())));
+
+    store.getContactsStep.mockResolvedValue({ ok: true, data: { typeId: "contacts", added: false } });
+    await recordsChanged();
+    expect(checklist()?.textContent).toContain("AgentStart.progress(0|3)");
+
+    store.getContactsStep.mockResolvedValue({ ok: true, data: { typeId: "contacts", added: true } });
+    await recordsChanged();
+    expect(checklist()?.textContent).toContain("AgentStart.progress(1|3)");
+    expect(checklist()?.querySelector("a")?.getAttribute("href")).toBe("/records/contacts");
+    expect(store.recordListeners.size).toBe(0);
+  });
+
+  it("asks for nothing after a change of records when the contacts are no open step", () => {
+    render(3);
+    expect(store.recordListeners.size).toBe(0);
+
+    render(3, CONTACTS_OPEN);
+    expect(store.recordListeners.size).toBe(1);
+    act(() => checklist()?.querySelector("button")?.click());
+    expect(store.recordListeners.size).toBe(0);
+  });
+
   it("leaves the plan step to the trial card in the last days of the trial", () => {
     render(3);
 
@@ -104,13 +156,13 @@ describe("get started sidebar card", () => {
   });
 
   it("counts what the page says is connected", () => {
-    render(3, { agentConnected: true, inboxConnected: false });
+    render(3, { ...NOTHING_DONE, agentConnected: true });
 
     expect(checklist()?.textContent).toContain("AgentStart.progress(1|2)");
   });
 
   it("leaves out a step that the member does not have", () => {
-    render(3, { agentConnected: null, inboxConnected: false });
+    render(3, { ...NOTHING_DONE, agentConnected: null });
 
     expect(checklist()?.textContent).not.toContain("AgentStart.stepAgent");
     expect(checklist()?.textContent).toContain("AgentStart.stepInbox");
@@ -119,7 +171,7 @@ describe("get started sidebar card", () => {
 
   it("stays away from a member without a step, also after Settings has loaded its lists", () => {
     Object.assign(store.accounts, { isReady: true, items: [] });
-    render(3, { agentConnected: null, inboxConnected: null });
+    render(3, { contacts: null, agentConnected: null, inboxConnected: null });
 
     expect(container.innerHTML).toBe("");
   });
@@ -130,7 +182,7 @@ describe("get started sidebar card", () => {
     expect(checklist()?.textContent).toContain("AgentStart.progress(1|2)");
 
     Object.assign(store.apps, { isReady: true, items: [] });
-    render(3, { agentConnected: true, inboxConnected: true });
+    render(3, { contacts: null, agentConnected: true, inboxConnected: true });
     expect(checklist()?.textContent).toContain("AgentStart.progress(1|2)");
   });
 
@@ -162,7 +214,7 @@ describe("get started sidebar card", () => {
   });
 
   it("keeps the reminder once every setup step is done", () => {
-    render(12, { agentConnected: true, inboxConnected: true });
+    render(12, { contacts: { typeId: "contacts", added: true }, agentConnected: true, inboxConnected: true });
 
     expect(checklist()).toBeNull();
     expect(reminder()).not.toBeNull();

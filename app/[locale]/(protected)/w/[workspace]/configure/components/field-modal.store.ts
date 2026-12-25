@@ -39,6 +39,7 @@ import {
   CLICK_ACTION_VALUE_TYPES,
   MULTIPLE_VALUE_TYPES,
   calculationResultType,
+  expressionOwnLinks,
   expressionRelationshipDependencies,
 } from "@/features/records/record-model-validation";
 import { recordChannelsField } from "@/features/records/record-channels";
@@ -340,6 +341,7 @@ export class FieldModalStore extends ModelChangeStore<ReturnType<typeof initial>
     const issue = this.calculationIssues[0];
     const value = this.form.triggerValue;
     const changes = this.isCalculated && this.form.updates === "whenChanged";
+    const missingLink = this.isCalculated && this.form.updates === "whenLinked" && !this.usesOwnLink;
     const missingTrigger = changes && !this.triggerField;
     const missingValue =
       changes && Boolean(this.triggerField) && (value === undefined || value === null || value === "");
@@ -347,6 +349,7 @@ export class FieldModalStore extends ModelChangeStore<ReturnType<typeof initial>
       ...(issue ? [{ path: ["expression"], message: this.issueMessage(issue) }] : []),
       ...(missingTrigger ? [{ path: ["triggerFieldId"], message: this.triggerMessages.field }] : []),
       ...(missingValue ? [{ path: ["triggerValue"], message: this.triggerMessages.value }] : []),
+      ...(missingLink ? [{ path: ["updates"], message: this.t("RecordModel.calculationFlow.missing.linked") }] : []),
       ...this.valueIssues(changes),
     ];
   }
@@ -405,6 +408,9 @@ export class FieldModalStore extends ModelChangeStore<ReturnType<typeof initial>
       triggerFieldId: this.form.triggerFieldId,
       triggerValue: trigger ? recordInputValue(this.form.triggerValue, trigger) : null,
     });
+  }
+  get usesOwnLink() {
+    return expressionOwnLinks(this.form.expression).length > 0;
   }
   get triggerField() {
     return this.triggerFields.find((field) => field.id === this.form.triggerFieldId);

@@ -30,6 +30,8 @@ export function recordValueSource({
     }
     if (saved.kind === "explicit")
       return { kind: "saved", segments: [t("RecordModel.valueSource.savedOnRequest")], lookup: null };
+    if (saved.kind === "whenLinked")
+      return { kind: "saved", segments: [t("RecordModel.valueSource.savedWhenLinked")], lookup: null };
     const trigger = saved.field ? [saved.field] : [];
     return {
       kind: "saved",

@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { lateFocus } from "@/components/ui/late-focus";
 import { captureApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
 import { brandStyle } from "@/features/workspace-brand/brand-color";
@@ -216,6 +217,22 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
                   }}
                 >
                   {t("PublicForm.sendAnother")}
+                </Button>
+              ) : null}
+
+              {shown.kind === "blocked" ? (
+                <Button
+                  className="mt-1"
+                  id="public-form-back"
+                  type="button"
+                  variant="secondary"
+                  onClick={() => {
+                    const moveFocus = lateFocus();
+                    setPhase({ kind: "editing" });
+                    moveFocus(() => document.getElementById("public-form-submit"));
+                  }}
+                >
+                  {t("PublicForm.backToAnswers")}
                 </Button>
               ) : null}
             </div>

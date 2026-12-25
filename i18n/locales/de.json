@@ -999,6 +999,7 @@
     "prompt": "Lies {url}, verbinde Customermates unter {mcp} und richte es für meine Firma ein. Nutze meinen bestehenden Workspace, falls ich einen habe.",
     "sidebarDismiss": "Ausblenden",
     "stepAgent": "KI-Agenten verbinden",
+    "stepContacts": "Kontakte hinzufügen",
     "stepInbox": "Postfach verbinden",
     "stepPlan": "Tarif wählen"
   },
@@ -4579,10 +4580,10 @@
     "channel": {
       "addAnother": "Füge einen weiteren Kanal hinzu, wenn deine Kunden dir auch woanders schreiben.",
       "captions": {
-        "google": "Dein Google-Postfach",
-        "imap": "Jedes andere Postfach",
+        "google": "Dein Google-Postfach, standardmäßig nur für dich sichtbar",
+        "imap": "Jedes andere Postfach, standardmäßig nur für dich sichtbar",
         "linkedin": "Nachrichten und Kontakte, standardmäßig nur für dich sichtbar",
-        "outlook": "Microsoft 365 oder Outlook.com"
+        "outlook": "Microsoft 365 oder Outlook.com, standardmäßig nur für dich sichtbar"
       },
       "connect": "Verbinden",
       "connected": "Verbunden",
@@ -4636,7 +4637,7 @@
       },
       "emailCount": "{current} von {max} E-Mails · mit Komma oder Enter trennen",
       "emailPlaceholder": "kollegin@beispiel.de",
-      "linkDescription": "Jede Person mit diesem Link kann den Beitritt zu deinem Workspace anfragen. Ein Admin muss sie freigeben. Der Link ist 7 Tage gültig.",
+      "linkDescription": "Jede Person mit diesem Link kann den Beitritt zu deinem Workspace anfragen. Der Link ist 7 Tage gültig.",
       "linkFailed": "Einladungslink konnte nicht erstellt werden.",
       "loadingLink": "Link wird generiert…",
       "send": "Einladungen senden",
@@ -4694,7 +4695,7 @@
         "title": "Dein Workspace wird geöffnet"
       },
       "invite": {
-        "subtitle": "Teile den Link oder lade per E-Mail ein. Das geht auch später.",
+        "subtitle": "Teile den Link oder lade per E-Mail ein, jetzt oder später. Du gibst jede Person frei, bevor sie Zugriff bekommt.",
         "title": "Hol dein Team dazu"
       },
       "playbook": {
@@ -5186,6 +5187,7 @@
       "rules": "{count, plural, one {# Automatisierung reagiert auf dieses Formular:} other {# Automatisierungen reagieren auf dieses Formular:}}",
       "title": "Nach dem Absenden"
     },
+    "backToAnswers": "Zurück zu deinen Antworten",
     "badge": "Erstellt mit Customermates",
     "blockedBody": "Deine Nachricht konnte nicht gesendet werden. Versuche es später noch einmal.",
     "builder": {
@@ -5531,6 +5533,7 @@
       "missing": {
         "average": "Wähle, aus welchem Wert der Durchschnitt gebildet wird.",
         "input": "Wähle einen Startwert.",
+        "linked": "Verwende einen Wert aus einem verknüpften Datensatz oder wähle eine andere Art der Aktualisierung.",
         "max": "Wähle, von welchem Wert der größte genommen wird.",
         "min": "Wähle, von welchem Wert der kleinste genommen wird.",
         "mismatch": "Diese Werte passen nicht zusammen.",
@@ -5575,6 +5578,7 @@
         "savedOnRequest": "Der Wert wird auf Anfrage gespeichert.",
         "savedWhenChanged": "Der Wert wird gespeichert, wenn sich {field} ändert.",
         "savedWhenChangedTo": "Der Wert wird gespeichert, wenn sich {field} zu {value} ändert.",
+        "savedWhenLinked": "Der Wert wird gespeichert, wenn ein verknüpfter Datensatz gewählt wird, und bleibt, bis ein anderer gewählt wird.",
         "sum": "{field} summiert {value} aller verknüpften {list}.",
         "throughList": "{list} von {via}",
         "typeOver": "Er kann überschrieben werden."
@@ -5618,7 +5622,8 @@
         "create": "Beim Anlegen des Datensatzes gespeichert",
         "explicit": "Auf Anfrage gespeichert",
         "live": "Immer aktuell",
-        "whenChanged": "Gespeichert, wenn sich ein Feld ändert"
+        "whenChanged": "Gespeichert, wenn sich ein Feld ändert",
+        "whenLinked": "Gespeichert, wenn ein verknüpfter Datensatz gewählt wird"
       },
       "updates": "Aktualisierung"
     },
@@ -6164,7 +6169,8 @@
       "savedOnCreate": "Gespeichert, wenn {list} angelegt wird",
       "savedOnRequest": "Auf Anfrage gespeichert",
       "savedWhenChanged": "Gespeichert, wenn sich {field} ändert",
-      "savedWhenChangedTo": "Gespeichert, wenn sich {field} zu {value} ändert"
+      "savedWhenChangedTo": "Gespeichert, wenn sich {field} zu {value} ändert",
+      "savedWhenLinked": "Gespeichert, wenn ein verknüpfter Datensatz gewählt wird"
     },
     "valueType": "Werttyp",
     "yes": "Ja"

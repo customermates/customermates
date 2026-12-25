@@ -454,6 +454,11 @@ export function planXlsxImport(
   const nameFields = separateNameFields(input);
   const missingValues = xlsxRequiredIssues(input);
   const timeZones = xlsxTimeZones(input);
+  const savedFieldIds = new Set(
+    input.model.fields.filter((field) => field.behavior.kind === "snapshot").map((field) => field.id),
+  );
+  const isEmptySavedValue = ({ fieldId, result }: RecordDto["fields"][number]) =>
+    result.state === "missing" && savedFieldIds.has(fieldId);
   const matchFieldId = matchKey?.startsWith("field:") ? matchKey.slice("field:".length) : null;
   const matchColumn = matchKey ? xlsxTargetColumn(input.mapping, matchKey) : -1;
   const matchHeader = matchColumn >= 0 ? input.headers[matchColumn] : null;
@@ -500,8 +505,8 @@ export function planXlsxImport(
         createdAt: now,
         updatedAt: now,
         fields: fields
-          .filter((field) => field.behavior.kind === "input" || row.values.has(field.id))
-          .map((field) => ({ fieldId: field.id, result: valueResult(newRecordValue(row, field, nameFields)) })),
+          .map((field) => ({ fieldId: field.id, result: valueResult(newRecordValue(row, field, nameFields)) }))
+          .filter((value) => !isEmptySavedValue(value)),
         assignedUserIds: row.assignedUserIds ?? [],
         assignedUsers: [],
         memberUsers: [],
@@ -536,15 +541,17 @@ export function planXlsxImport(
     }
     const record: RecordDto = {
       ...match,
-      fields: match.fields.map((field) => {
-        const value = row.values.get(field.fieldId);
-        return value &&
-          !row.halfNames.has(field.fieldId) &&
-          !repeatsStoredAddress(value, field.result) &&
-          !repeatsStoredTime(value, field, timeZones)
-          ? { fieldId: field.fieldId, result: valueResult(value) }
-          : field;
-      }),
+      fields: match.fields
+        .map((field) => {
+          const value = row.values.get(field.fieldId);
+          return value &&
+            !row.halfNames.has(field.fieldId) &&
+            !repeatsStoredAddress(value, field.result) &&
+            !repeatsStoredTime(value, field, timeZones)
+            ? { fieldId: field.fieldId, result: valueResult(value) }
+            : field;
+        })
+        .filter((value) => !isEmptySavedValue(value)),
       assignedUserIds: row.assignedUserIds ?? match.assignedUserIds,
       relationships: [],
       ...(row.identities.length

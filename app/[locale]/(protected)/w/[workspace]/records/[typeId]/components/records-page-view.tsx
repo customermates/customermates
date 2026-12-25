@@ -35,6 +35,7 @@ import type { DataTableColumnStyle } from "@/components/data-view/data-table";
 import type { RecordFieldView } from "@/features/records/record-model.schema";
 import { RowActions } from "@/components/data-view/row-actions";
 import { recordDisplayName } from "@/features/records/record-display-name";
+import { useImportRequest } from "./use-import-request";
 import { useRecordDeletion } from "./use-record-deletion";
 import { useRecordRouteReady } from "@/components/records/use-record-route-ready";
 import { RecordOperationProgress } from "@/components/records/record-operation-progress";
@@ -172,6 +173,8 @@ const RecordsPageViewContent = observer(function RecordsPageView({
   const handleExport = useRecordExport(store.presentation);
   const handleExportWorkbook = useRecordExport(store.presentation, "xlsx");
   const handleImport = useCallback(() => setImportOpen(true), []);
+  const canImport = store.canCreate && store.canExport;
+  useImportRequest(canImport, handleImport);
   const addLabel = t("RecordModel.newRecord", { type: store.type?.label ?? t("RecordModel.record") });
   const configureLabel = t("RecordModel.configureList", { list: store.type?.pluralLabel ?? t("RecordModel.records") });
   const modelFields = store.presentation.model.fields;
@@ -272,6 +275,19 @@ const RecordsPageViewContent = observer(function RecordsPageView({
     case "true-empty":
       body = (
         <DataViewEmpty
+          action={
+            canImport ? (
+              <div className="flex flex-wrap justify-center gap-2">
+                <Button size="sm" variant="secondary" onClick={handleAdd}>
+                  {addLabel}
+                </Button>
+
+                <Button size="sm" variant="secondary" onClick={handleImport}>
+                  {t("DataTransfer.import.action")}
+                </Button>
+              </div>
+            ) : undefined
+          }
           addLabel={addLabel}
           background={<RecordsPageSkeleton animated={false} view={view} />}
           descriptor={{

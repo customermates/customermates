@@ -38,6 +38,7 @@ type Props = {
   anchorScope?: string;
   placement?: "card" | "topbar" | "overlay";
   reset?: FormFooterReset;
+  cancellable?: boolean;
   onCancel?: () => void;
   onRevert?: () => void;
   saveLabel?: string;
@@ -55,6 +56,7 @@ export const FormFooterActions = observer(
     anchorScope,
     placement = "card",
     reset: resetProp,
+    cancellable = true,
     onCancel: onCancelProp,
     onRevert,
     saveLabel,
@@ -74,7 +76,8 @@ export const FormFooterActions = observer(
     const saving = savingProp ?? store?.isLoading ?? false;
     const waiting = saving || Boolean(store?.waitsForUploads);
     const isTopBar = placement === "topbar";
-    const cancel = onRevert ?? onCancelProp ?? (isTopBar ? undefined : modalClose?.requestClose);
+    const cancelAction = onRevert ?? onCancelProp ?? (isTopBar ? undefined : modalClose?.requestClose);
+    const cancel = cancellable ? cancelAction : undefined;
     const dismiss = onCancelProp ?? (onRevert ? undefined : cancel);
     const cancelIsGuarded = !onRevert && !onCancelProp && Boolean(modalClose?.guardsUnsavedChanges);
     const confirmsLocally = Boolean(dismiss) && !cancelIsGuarded && !store;

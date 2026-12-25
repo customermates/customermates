@@ -44,6 +44,7 @@ export const FieldModal = observer(function FieldModal({
   const updateLabels: Record<CalculationUpdates, string> = {
     live: t("RecordModel.calculationFlow.updateModes.live"),
     create: t("RecordModel.calculationFlow.updateModes.create"),
+    whenLinked: t("RecordModel.calculationFlow.updateModes.whenLinked"),
     whenChanged: t("RecordModel.calculationFlow.updateModes.whenChanged"),
     explicit: t("RecordModel.calculationFlow.updateModes.explicit"),
   };
@@ -234,7 +235,7 @@ export const FieldModal = observer(function FieldModal({
 
           {store.isCalculated && (
             <CollapsibleSection
-              open={store.getError("triggerFieldId") || store.getError("triggerValue") ? true : undefined}
+              open={["updates", "triggerFieldId", "triggerValue"].some((id) => store.getError(id)) ? true : undefined}
               summary={[
                 updateLabels[store.form.updates],
                 ...(linkedList
@@ -249,7 +250,9 @@ export const FieldModal = observer(function FieldModal({
             >
               <FormSelect
                 id="updates"
-                items={CALCULATION_UPDATES.map((value) => ({ value, label: updateLabels[value] }))}
+                items={CALCULATION_UPDATES.filter(
+                  (value) => value !== "whenLinked" || store.usesOwnLink || store.form.updates === value,
+                ).map((value) => ({ value, label: updateLabels[value] }))}
                 label={t("RecordModel.calculationFlow.updates")}
               />
 

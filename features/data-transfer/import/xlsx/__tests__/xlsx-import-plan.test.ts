@@ -425,6 +425,89 @@ describe("xlsx import planning", () => {
     expect(plan[2].issues.map((issue) => issue.code)).toEqual(["duplicateMatch"]);
   });
 
+  it("leaves an empty saved value out of a row, so that a new link can fill it", () => {
+    const price: RecordFieldView = {
+      ...fields.budget,
+      id: "20000000-0000-4000-8000-000000000999",
+      label: "Agreed price",
+      behavior: {
+        kind: "snapshot",
+        capture: "whenLinked",
+        allowManualOverride: true,
+        expression: { kind: "literal", value: null },
+      },
+    };
+    const priced: RecordModelView = { ...model, fields: [...model.fields, price] };
+    const euros = (value: string): RecordDto["fields"][number]["result"] => ({
+      state: "value",
+      value: { kind: "decimal", value, currency: "EUR" },
+    });
+    const stored = (name: string, index: number, result: RecordDto["fields"][number]["result"]): RecordDto => ({
+      ref: { typeId: PROJECT, recordId: `60000000-0000-4000-8000-00000000010${index}` },
+      version: 1,
+      schemaRevision: priced.revision,
+      createdAt: now,
+      updatedAt: now,
+      fields: [
+        { fieldId: fields.name.id, result: { state: "value", value: { kind: "text", value: name } } },
+        { fieldId: price.id, result },
+      ],
+      assignedUserIds: [],
+      assignedUsers: [],
+      memberUsers: [],
+      relationships: [],
+    });
+    const prices = (mode: "create" | "update", cells: string[][], records: RecordDto[] = []) =>
+      planXlsxImport(
+        {
+          ...input(
+            ["Name", "Company", "Agreed price"],
+            [`field:${fields.name.id}`, `relationship:${PROJECT_COMPANY}`, `field:${price.id}`],
+            cells.map((row, index) => ({ sheetRow: index + 2, cells: row })),
+          ),
+          model: priced,
+          options: xlsxTargetOptions(priced, PROJECT, labels),
+        },
+        mode,
+        mode === "update" ? `field:${fields.name.id}` : null,
+        mode === "update" ? { records } : null,
+        newId,
+        now,
+      ).map(({ record, links }) => ({
+        links: links.length,
+        price: record?.fields.find(({ fieldId }) => fieldId === price.id)?.result,
+      }));
+
+    expect(
+      prices("create", [
+        ["Atlas", "Acme", ""],
+        ["Zephyr", "Acme", "80"],
+      ]),
+    ).toEqual([
+      { links: 1, price: undefined },
+      { links: 1, price: euros("80") },
+    ]);
+    expect(
+      prices(
+        "update",
+        [
+          ["Atlas", "Acme", ""],
+          ["Zephyr", "Acme", ""],
+          ["Orion", "Acme", "90"],
+        ],
+        [
+          stored("Atlas", 1, { state: "missing" }),
+          stored("Zephyr", 2, euros("70")),
+          stored("Orion", 3, { state: "missing" }),
+        ],
+      ),
+    ).toEqual([
+      { links: 1, price: undefined },
+      { links: 1, price: euros("70") },
+      { links: 1, price: euros("90") },
+    ]);
+  });
+
   it("tells values apart that differ in their punctuation or accents when it matches records", () => {
     const existing = ["RE 1-12", "RE 11-2", "Phase 11", "C", "Muller GmbH"].map(
       (name, index): RecordDto => ({

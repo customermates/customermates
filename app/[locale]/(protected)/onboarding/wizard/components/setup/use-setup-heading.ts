@@ -7,6 +7,7 @@ export type SetupHeading = {
   title: string;
   subtitle: string | null;
   question: { current: number; total: number } | null;
+  arrivesByItself?: boolean;
 };
 
 export function useSetupHeading(): SetupHeading {
@@ -45,13 +46,25 @@ export function useSetupHeading(): SetupHeading {
         title: t("WorkspaceSetup.interview.followUpsTitle"),
         subtitle: t("WorkspaceSetup.interview.followUpsSubtitle"),
         question: null,
+        arrivesByItself: true,
       };
     case "build":
       return { title: t("WorkspaceSetup.build.title"), subtitle: null, question: null };
     case "planning":
+      return {
+        title: t("WorkspaceSetup.plan.planningTitle"),
+        subtitle: t("WorkspaceSetup.plan.subtitle"),
+        question: null,
+      };
     case "planFailed":
+      return { title: t("WorkspaceSetup.plan.failedTitle"), subtitle: null, question: null, arrivesByItself: true };
     case "plan":
-      return { title: t("WorkspaceSetup.plan.title"), subtitle: t("WorkspaceSetup.plan.subtitle"), question: null };
+      return {
+        title: t("WorkspaceSetup.plan.title"),
+        subtitle: t("WorkspaceSetup.plan.subtitle"),
+        question: null,
+        arrivesByItself: true,
+      };
     case "start":
     case "unavailable":
       return { title: t("WorkspaceSetup.questions.workWith.label"), subtitle: null, question: null };

@@ -2,8 +2,7 @@
 
 import type { GetQueryParams } from "@/core/base/base-get.schema";
 import type { ConfigurationChange } from "@/features/records/configuration.schema";
-import type { MutateRecordInput, RecordQuery } from "@/features/records/record-query.schema";
-import type { RecordRef } from "@/features/records/record-model.schema";
+import type { MutateRecordInput, RecordQuery, RecordRead } from "@/features/records/record-query.schema";
 import type { RecordChoicesInput } from "@/features/records/get-record-choices.interactor";
 import type { ResetDataViewStateInput } from "@/features/data-view/reset-data-view-state.schema";
 import type { PreviewRecordDeletionInput } from "@/features/records/preview-record-deletion.interactor";
@@ -128,8 +127,8 @@ export async function mutateRecordAction(input: MutateRecordInput) {
 export async function previewRecordDeletionAction(input: PreviewRecordDeletionInput) {
   return serializeResult(getPreviewRecordDeletionInteractor().invoke(input));
 }
-export async function getRecordAction(ref: RecordRef) {
-  return serializeResult(getGetRecordInteractor().invoke(ref));
+export async function getRecordAction(input: RecordRead) {
+  return serializeResultWithFailure(getGetRecordInteractor().invoke(input));
 }
 export async function getRecordEditorAction(input: { typeId: string; recordId?: string }) {
   return serializeResult(getGetRecordEditorInteractor().invoke(input));

@@ -292,6 +292,10 @@ test("keeps every row when the new companies are left out and names those compan
 
   const dialog = await openPreview(page, companyId, lists, language, exportedList(language, 6));
   await dialog.locator("#xlsx-import-create-companies").uncheck();
+  const { unknownRecord } = LANGUAGES[language].messages.DataTransfer.xlsxImport.issues;
+  const company = dialog.getByRole("cell").filter({ hasText: unknownRecord.replace("{value}", "Atelier 1") }).first();
+  await expect(company).toBeVisible();
+  await expect.poll(() => company.evaluate((cell) => cell.scrollWidth <= cell.clientWidth)).toBe(true);
   await importRows(dialog, language, 6);
   for (const name of ["Atelier 1", "Atelier 2"]) await expect(dialog).toContainText(name);
 

@@ -1,5 +1,6 @@
 import type { FormEvent } from "react";
 import type { RootStore } from "@/core/stores/root.store";
+import type { AiConnectionProvider } from "@/components/ai-connection/ai-connection.store";
 import type { CreateApiKeyData } from "@/features/api-key/create-api-key.interactor";
 import type { ApiKey } from "@/features/api-key/get-api-keys.interactor";
 
@@ -13,12 +14,14 @@ import { BaseModalStore } from "@/core/base/base-modal.store";
 import { getApiKeyExpirationSeconds } from "@/features/api-key/api-key-expiration";
 
 type ApiKeyModalMode = "create" | "view";
+type ApiKeyModalPurpose = "app" | "key";
 type ApiKeyCreationPath = "wizard" | "plain";
 
 export class ApiKeyModalStore extends BaseModalStore<CreateApiKeyData> {
   public createdKey: string | null = null;
   public creationPath: ApiKeyCreationPath = "wizard";
   public mode: ApiKeyModalMode = "create";
+  public purpose: ApiKeyModalPurpose = "key";
   public viewingKey: ApiKey | null = null;
   public expiresAt: Date | null = null;
   public readonly aiConnectionStore: AiConnectionStore;
@@ -31,27 +34,37 @@ export class ApiKeyModalStore extends BaseModalStore<CreateApiKeyData> {
       createdKey: observable,
       creationPath: observable,
       mode: observable,
+      purpose: observable,
       viewingKey: observable,
       expiresAt: observable,
 
       add: action,
       backToOptions: action,
       choosePlain: action,
+      connectApp: action,
       view: action,
       setExpiresAt: action,
       onSubmit: action,
     });
   }
 
-  add = () => {
+  add = () => this.startCreating("key");
+
+  connectApp = (provider?: AiConnectionProvider) => {
+    this.startCreating("app");
+    if (provider) this.aiConnectionStore.selectProvider(provider);
+  };
+
+  private startCreating(purpose: ApiKeyModalPurpose) {
     this.createdKey = null;
     this.creationPath = "wizard";
     this.mode = "create";
+    this.purpose = purpose;
     this.viewingKey = null;
     this.expiresAt = null;
     this.aiConnectionStore.reset();
     this.openWith({ name: "", expiresIn: undefined });
-  };
+  }
 
   choosePlain = () => {
     if (this.aiConnectionStore.isCreating) return;

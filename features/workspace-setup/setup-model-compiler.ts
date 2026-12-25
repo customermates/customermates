@@ -303,9 +303,9 @@ export function compileSetupRecordModel(
     });
   });
   if (lineItems) {
-    for (const [reference, target] of [
-      [lineItemDeal, lineItems.deals],
-      [lineItemOffering, lineItems.offerings],
+    for (const [reference, target, onTargetDelete] of [
+      [lineItemDeal, lineItems.deals, "cascade"],
+      [lineItemOffering, lineItems.offerings, "unlink"],
     ] as const) {
       operations.push({
         operation: "putRelationship",
@@ -318,7 +318,7 @@ export function compileSetupRecordModel(
           sourceCardinality: "one",
           targetCardinality: "many",
           onSourceDelete: "unlink",
-          onTargetDelete: "cascade",
+          onTargetDelete,
         },
       });
     }
@@ -388,8 +388,8 @@ export function compileSetupRecordModel(
       typeId: setupListReference(offerings),
       label: labels.price,
       valueType: "currency",
-      behavior: { kind: "input", defaultValue: { kind: "decimal", value: "0", currency } },
-      required: true,
+      behavior: { kind: "input" },
+      required: false,
       format: { currency },
       options: [],
     });
@@ -465,7 +465,7 @@ export function compileSetupRecordModel(
         label: labels.effectivePrice,
         valueType: "currency",
         behavior: {
-          kind: "formula",
+          kind: "snapshot",
           expression: {
             kind: "related",
             relationId: lineItemOffering,
@@ -473,6 +473,8 @@ export function compileSetupRecordModel(
             expression: { kind: "field", fieldId: priceRef },
             reducer: "one",
           },
+          capture: "whenLinked",
+          allowManualOverride: true,
         },
         required: false,
         format: { currency },

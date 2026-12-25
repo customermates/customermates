@@ -999,6 +999,7 @@
     "prompt": "Lee {url}, conecta Customermates en {mcp} y configúralo para mi negocio. Usa mi espacio de trabajo existente si ya tengo uno.",
     "sidebarDismiss": "Ocultar",
     "stepAgent": "Conecta tu agente de IA",
+    "stepContacts": "Añade tus contactos",
     "stepInbox": "Conecta tu bandeja de entrada",
     "stepPlan": "Elige un plan"
   },
@@ -4579,10 +4580,10 @@
     "channel": {
       "addAnother": "Añade otro canal si tus clientes también te escriben por otro medio.",
       "captions": {
-        "google": "Tu buzón de Google",
-        "imap": "Cualquier otro buzón",
+        "google": "Tu buzón de Google, privado para ti por defecto",
+        "imap": "Cualquier otro buzón, privado para ti por defecto",
         "linkedin": "Mensajes y contactos, privados para ti por defecto",
-        "outlook": "Microsoft 365 u Outlook.com"
+        "outlook": "Microsoft 365 u Outlook.com, privado para ti por defecto"
       },
       "connect": "Conectar",
       "connected": "Conectado",
@@ -4636,7 +4637,7 @@
       },
       "emailCount": "{current} de {max} correos · sepáralos con una coma o pulsa Intro",
       "emailPlaceholder": "companero@ejemplo.com",
-      "linkDescription": "Cualquiera que tenga este enlace puede solicitar unirse a tu espacio de trabajo. Un administrador debe aprobarlo. El enlace es válido durante 7 días.",
+      "linkDescription": "Cualquiera que tenga este enlace puede solicitar unirse a tu espacio de trabajo. El enlace es válido durante 7 días.",
       "linkFailed": "No se pudo crear el enlace de invitación.",
       "loadingLink": "Generando el enlace…",
       "send": "Enviar las invitaciones",
@@ -4694,7 +4695,7 @@
         "title": "Abriendo tu espacio de trabajo"
       },
       "invite": {
-        "subtitle": "Comparte el enlace o invita por correo. También puedes hacerlo más tarde.",
+        "subtitle": "Comparte el enlace o invita por correo, ahora o más tarde. Tú apruebas a cada persona antes de que obtenga acceso.",
         "title": "Suma a tu equipo"
       },
       "playbook": {
@@ -5186,6 +5187,7 @@
       "rules": "{count, plural, one {# automatización reacciona a este formulario:} other {# automatizaciones reaccionan a este formulario:}}",
       "title": "Una vez enviado el formulario"
     },
+    "backToAnswers": "Volver a tus respuestas",
     "badge": "Hecho con Customermates",
     "blockedBody": "No se pudo enviar tu mensaje. Inténtalo de nuevo más tarde.",
     "builder": {
@@ -5531,6 +5533,7 @@
       "missing": {
         "average": "Elige qué valor promediar.",
         "input": "Elige un valor para empezar.",
+        "linked": "Usa un valor de un registro vinculado o elige otra forma de actualizar.",
         "max": "Elige de qué valor tomar el mayor.",
         "min": "Elige de qué valor tomar el menor.",
         "mismatch": "Estos valores no encajan.",
@@ -5575,6 +5578,7 @@
         "savedOnRequest": "Se guarda cuando alguien lo pide.",
         "savedWhenChanged": "Se guarda cuando cambia {field}.",
         "savedWhenChangedTo": "Se guarda cuando {field} cambia a {value}.",
+        "savedWhenLinked": "Se guarda al elegir un registro vinculado y se mantiene hasta que se elige otro.",
         "sum": "{field} suma {value} de todos los {list} vinculados.",
         "throughList": "{list} de {via}",
         "typeOver": "Se puede escribir encima."
@@ -5618,7 +5622,8 @@
         "create": "Se guarda al crear el registro",
         "explicit": "Se guarda bajo petición",
         "live": "Siempre actualizado",
-        "whenChanged": "Se guarda cuando cambia un campo"
+        "whenChanged": "Se guarda cuando cambia un campo",
+        "whenLinked": "Se guarda al elegir un registro vinculado"
       },
       "updates": "Actualización"
     },
@@ -6164,7 +6169,8 @@
       "savedOnCreate": "Se guarda al crear {list}",
       "savedOnRequest": "Se guarda bajo petición",
       "savedWhenChanged": "Se guarda cuando cambia {field}",
-      "savedWhenChangedTo": "Se guarda cuando {field} cambia a {value}"
+      "savedWhenChangedTo": "Se guarda cuando {field} cambia a {value}",
+      "savedWhenLinked": "Se guarda al elegir un registro vinculado"
     },
     "valueType": "Tipo de valor",
     "yes": "Sí"

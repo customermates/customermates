@@ -999,6 +999,7 @@
     "prompt": "Leia {url}, conecte o Customermates em {mcp} e configure-o para o meu negócio. Use o meu espaço de trabalho existente, se eu já tiver um.",
     "sidebarDismiss": "Ocultar",
     "stepAgent": "Conecte seu agente de IA",
+    "stepContacts": "Adicione seus contatos",
     "stepInbox": "Conecte sua caixa de entrada",
     "stepPlan": "Escolha um plano"
   },
@@ -4579,10 +4580,10 @@
     "channel": {
       "addAnother": "Adicione outro canal se seus clientes também escrevem para você em outro lugar.",
       "captions": {
-        "google": "Sua caixa de e-mail do Google",
-        "imap": "Qualquer outra caixa de e-mail",
+        "google": "Sua caixa de e-mail do Google, privada por padrão",
+        "imap": "Qualquer outra caixa de e-mail, privada por padrão",
         "linkedin": "Mensagens e contatos, privados por padrão",
-        "outlook": "Microsoft 365 ou Outlook.com"
+        "outlook": "Microsoft 365 ou Outlook.com, privado por padrão"
       },
       "connect": "Conectar",
       "connected": "Conectado",
@@ -4636,7 +4637,7 @@
       },
       "emailCount": "{current} de {max} e-mails · separe com vírgula ou pressione Enter",
       "emailPlaceholder": "colega@exemplo.com",
-      "linkDescription": "Qualquer pessoa com este link pode pedir para entrar no seu espaço de trabalho. Um administrador precisa aprovar. O link é válido por 7 dias.",
+      "linkDescription": "Qualquer pessoa com este link pode pedir para entrar no seu espaço de trabalho. O link é válido por 7 dias.",
       "linkFailed": "Não foi possível criar o link de convite.",
       "loadingLink": "Gerando link…",
       "send": "Enviar convites",
@@ -4694,7 +4695,7 @@
         "title": "Abrindo seu espaço de trabalho"
       },
       "invite": {
-        "subtitle": "Compartilhe o link ou convide por e-mail. Você também pode fazer isso depois.",
+        "subtitle": "Compartilhe o link ou convide por e-mail, agora ou depois. Você aprova cada pessoa antes de ela ter acesso.",
         "title": "Traga sua equipe"
       },
       "playbook": {
@@ -5186,6 +5187,7 @@
       "rules": "{count, plural, one {# automação reage a este formulário:} other {# automações reagem a este formulário:}}",
       "title": "Quando o formulário é enviado"
     },
+    "backToAnswers": "Voltar às suas respostas",
     "badge": "Feito com Customermates",
     "blockedBody": "Não foi possível enviar sua mensagem. Tente novamente mais tarde.",
     "builder": {
@@ -5531,6 +5533,7 @@
       "missing": {
         "average": "Escolha qual valor usar na média.",
         "input": "Escolha um valor para começar.",
+        "linked": "Use um valor de um registro vinculado ou escolha outra forma de atualizar.",
         "max": "Escolha de qual valor encontrar o maior.",
         "min": "Escolha de qual valor encontrar o menor.",
         "mismatch": "Estes valores não são compatíveis entre si.",
@@ -5575,6 +5578,7 @@
         "savedOnRequest": "É salvo quando alguém solicita.",
         "savedWhenChanged": "É salvo quando {field} muda.",
         "savedWhenChangedTo": "É salvo quando {field} muda para {value}.",
+        "savedWhenLinked": "É salvo quando um registro vinculado é escolhido e permanece até que outro seja escolhido.",
         "sum": "{field} soma {value} de todos os {list} vinculados.",
         "throughList": "{list} de {via}",
         "typeOver": "As pessoas podem sobrescrevê-lo."
@@ -5618,7 +5622,8 @@
         "create": "Salvo quando o registro é criado",
         "explicit": "Salvo sob solicitação",
         "live": "Sempre atualizado",
-        "whenChanged": "Salvo quando um campo muda"
+        "whenChanged": "Salvo quando um campo muda",
+        "whenLinked": "Salvo quando um registro vinculado é escolhido"
       },
       "updates": "Atualizações"
     },
@@ -6164,7 +6169,8 @@
       "savedOnCreate": "Salvo quando {list} é criado",
       "savedOnRequest": "Salvo sob solicitação",
       "savedWhenChanged": "Salvo quando {field} muda",
-      "savedWhenChangedTo": "Salvo quando {field} muda para {value}"
+      "savedWhenChangedTo": "Salvo quando {field} muda para {value}",
+      "savedWhenLinked": "Salvo quando um registro vinculado é escolhido"
     },
     "valueType": "Tipo de valor",
     "yes": "Sim"

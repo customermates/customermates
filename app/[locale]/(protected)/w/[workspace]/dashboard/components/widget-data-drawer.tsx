@@ -8,6 +8,7 @@ import type { RecordContributionGroup } from "@/features/records/record-contribu
 import type { RecordExplorationStore } from "../../records/[typeId]/components/record-exploration.store";
 
 import { useEffect, useMemo, useState } from "react";
+import equal from "fast-deep-equal/es6";
 import { useTranslations } from "next-intl";
 import { Pencil } from "lucide-react";
 
@@ -189,7 +190,9 @@ function MeasureDataDrawer({
             setChartFailed(true);
             return;
           }
-          setWidget(updated);
+          setWidget((current) =>
+            equal(updated.measure, current.measure) ? { ...updated, measure: current.measure } : updated,
+          );
           setChartFailed(false);
         } catch (cause) {
           setChartFailed(true);

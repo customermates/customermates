@@ -35,6 +35,7 @@ const deT = translatorFor("de");
 
 const EMPTY_COUNTS = {
   records: false,
+  ownRecords: false,
   routines: false,
   wiki: false,
   widgets: false,
@@ -61,6 +62,18 @@ describe("agent experience contract", () => {
         expect(new Set(agentPageActions(page, state, enT).map((action) => action.id)).size).toBe(3);
       }
     }
+  });
+
+  it("offers the import instead of a question about records while a workspace holds only the examples", () => {
+    for (const page of ["default", "dashboard"] as const) {
+      const own = agentPageActions(page, "data", enT).map((action) => action.id);
+      const examples = agentPageActions(page, "data", enT, { onlyExamples: true }).map((action) => action.id);
+      expect(own).not.toContain("default-import");
+      expect(examples).toEqual([own[0], "default-import", own[2]]);
+    }
+    expect(agentPageActions("wiki", "data", enT, { onlyExamples: true })).toEqual(
+      agentPageActions("wiki", "data", enT),
+    );
   });
 
   it("substitutes exactly three permission-safe actions and resolves the current page path", () => {

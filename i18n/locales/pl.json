@@ -999,6 +999,7 @@
     "prompt": "Przeczytaj {url}, połącz Customermates pod adresem {mcp} i skonfiguruj go dla mojej firmy. Użyj mojej istniejącej przestrzeni roboczej, jeśli już ją mam.",
     "sidebarDismiss": "Ukryj",
     "stepAgent": "Połącz agenta AI",
+    "stepContacts": "Dodaj kontakty",
     "stepInbox": "Połącz skrzynkę odbiorczą",
     "stepPlan": "Wybierz plan"
   },
@@ -4579,10 +4580,10 @@
     "channel": {
       "addAnother": "Dodaj kolejny kanał, jeśli klienci piszą do Ciebie także gdzie indziej.",
       "captions": {
-        "google": "Twoja skrzynka Google",
-        "imap": "Dowolna inna skrzynka",
+        "google": "Twoja skrzynka Google, domyślnie prywatna",
+        "imap": "Dowolna inna skrzynka, domyślnie prywatna",
         "linkedin": "Wiadomości i kontakty, domyślnie prywatne",
-        "outlook": "Microsoft 365 lub Outlook.com"
+        "outlook": "Microsoft 365 lub Outlook.com, domyślnie prywatne"
       },
       "connect": "Połącz",
       "connected": "Połączono",
@@ -4694,7 +4695,7 @@
         "title": "Otwieramy Twoją przestrzeń roboczą"
       },
       "invite": {
-        "subtitle": "Udostępnij link lub zaproś przez e-mail. Możesz to zrobić także później.",
+        "subtitle": "Udostępnij link lub zaproś przez e-mail, teraz lub później. Zatwierdzasz każdą osobę, zanim uzyska dostęp.",
         "title": "Zaproś swój zespół"
       },
       "playbook": {
@@ -5186,6 +5187,7 @@
       "rules": "{count, plural, one {# automatyzacja reaguje na ten formularz:} few {# automatyzacje reagują na ten formularz:} many {# automatyzacji reaguje na ten formularz:} other {# automatyzacji reaguje na ten formularz:}}",
       "title": "Po przesłaniu formularza"
     },
+    "backToAnswers": "Wróć do swoich odpowiedzi",
     "badge": "Stworzone w Customermates",
     "blockedBody": "Nie udało się wysłać wiadomości. Spróbuj ponownie później.",
     "builder": {
@@ -5531,6 +5533,7 @@
       "missing": {
         "average": "Wybierz wartość do uśrednienia.",
         "input": "Wybierz wartość początkową.",
+        "linked": "Użyj wartości z powiązanego rekordu albo wybierz inny sposób aktualizacji.",
         "max": "Wybierz wartość, z której ma zostać wybrana największa.",
         "min": "Wybierz wartość, z której ma zostać wybrana najmniejsza.",
         "mismatch": "Te wartości do siebie nie pasują.",
@@ -5575,6 +5578,7 @@
         "savedOnRequest": "Wartość jest zapisywana, gdy ktoś o to poprosi.",
         "savedWhenChanged": "Wartość jest zapisywana, gdy zmieni się pole {field}.",
         "savedWhenChangedTo": "Wartość jest zapisywana, gdy pole {field} zmieni się na {value}.",
+        "savedWhenLinked": "Wartość jest zapisywana po wybraniu powiązanego rekordu i pozostaje do wybrania innego.",
         "sum": "Pole {field} sumuje wartości pola {value} we wszystkich rekordach powiązanej listy {list}.",
         "throughList": "{list} przez {via}",
         "typeOver": "Wartość można nadpisać ręcznie."
@@ -5618,7 +5622,8 @@
         "create": "Zapisywane przy tworzeniu rekordu",
         "explicit": "Zapisywane na żądanie",
         "live": "Zawsze aktualne",
-        "whenChanged": "Zapisywane przy zmianie pola"
+        "whenChanged": "Zapisywane przy zmianie pola",
+        "whenLinked": "Zapisywane po wybraniu powiązanego rekordu"
       },
       "updates": "Aktualizacje"
     },
@@ -6164,7 +6169,8 @@
       "savedOnCreate": "Zapisywane przy tworzeniu rekordu ({list})",
       "savedOnRequest": "Zapisywane na żądanie",
       "savedWhenChanged": "Zapisywane, gdy zmieni się pole {field}",
-      "savedWhenChangedTo": "Zapisywane, gdy pole {field} zmieni się na {value}"
+      "savedWhenChangedTo": "Zapisywane, gdy pole {field} zmieni się na {value}",
+      "savedWhenLinked": "Zapisywane po wybraniu powiązanego rekordu"
     },
     "valueType": "Typ wartości",
     "yes": "Tak"

@@ -3,7 +3,7 @@
 import type { ConnectChannel } from "@/ee/messaging/connect/connect-channels";
 import type { MessagingProvider } from "@/generated/prisma";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
@@ -11,17 +11,21 @@ import { ArrowRight, CircleCheck } from "lucide-react";
 
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { SelectableCard } from "@/components/forms/selectable-card";
+import { Alert } from "@/components/shared/alert";
 import { LogoStack } from "@/components/shared/logo-stack";
 import { SettingsPanelLogo } from "@/components/shared/settings-panel";
 import { RadioGroup } from "@/components/ui/radio-group";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { focusLost } from "@/components/ui/late-focus";
 import { ButtonSpinner } from "@/components/ui/spinner";
 import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { cn } from "@/core/utils/cn";
 import { getProviderIcon } from "@/ee/messaging/provider-icon";
 import { CONNECT_CHANNEL_KEYS, ONBOARDING_CHANNEL_RETURN_PARAM } from "@/ee/messaging/connect/connect-channels";
+import { CONNECT_FAILED, connectFailure } from "@/ee/messaging/connect/connect-failure";
+import { SYNC_POLL_GRACE_MS } from "@/app/[locale]/(protected)/w/[workspace]/settings/(account)/components/connected-accounts.store";
 
 import { orderedEmailChannels } from "./channel-suggestions";
 import { WIZARD_FOOTER_CLASS, WIZARD_FOOTER_GROUP_CLASS } from "./wizard-footer";
@@ -170,18 +174,39 @@ export const StepChannel = observer(({ email }: { email: string }) => {
   const emailChannels: ChannelRow[] = orderedEmailChannels(email).map((key) => labels[key]);
   const connect = (channel: ConnectChannel) => runUserAction(() => store.connectChannel(channel));
 
-  const returnedFrom = parseConnectReturn(useSearchParams().get(ONBOARDING_CHANNEL_RETURN_PARAM));
-  const finishing = returnedFrom !== null && connected.length === 0;
+  const searchParams = useSearchParams();
+  const [timedOut, setTimedOut] = useState(false);
+  const returnedFrom = parseConnectReturn(searchParams.get(ONBOARDING_CHANNEL_RETURN_PARAM));
+  const refused = connectFailure(searchParams);
+  const awaitsAccount = returnedFrom !== null && refused === null && connected.length === 0;
+  const failure = refused ?? (awaitsAccount && timedOut ? CONNECT_FAILED : null);
+  const arrivedLate = timedOut && connected.length > 0;
+  const connectedRef = useRef<HTMLUListElement>(null);
+  const accountName = (account: (typeof connected)[number]) =>
+    account.displayName ?? account.emailAddress ?? t("OnboardingWizard.channel.connected");
 
   useEffect(() => {
     void connectedAccountsStore.ensureLoaded().catch(reportApplicationError);
   }, [connectedAccountsStore]);
 
   useEffect(() => {
-    if (!returnedFrom) return;
+    if (!returnedFrom || refused) return;
     connectedAccountsStore.startSyncPolling();
     return () => connectedAccountsStore.stopSyncPolling();
-  }, [connectedAccountsStore, returnedFrom]);
+  }, [connectedAccountsStore, refused, returnedFrom]);
+
+  useEffect(() => {
+    if (!awaitsAccount) return;
+    const timeout = window.setTimeout(() => {
+      setTimedOut(true);
+      connectedAccountsStore.startSyncPolling();
+    }, SYNC_POLL_GRACE_MS);
+    return () => window.clearTimeout(timeout);
+  }, [awaitsAccount, connectedAccountsStore]);
+
+  useEffect(() => {
+    if (arrivedLate && focusLost()) connectedRef.current?.focus({ preventScroll: true });
+  }, [arrivedLate]);
 
   const rows: ChannelRow[] = [...emailChannels];
   const linkedinRow: ChannelRow = {
@@ -194,7 +219,7 @@ export const StepChannel = observer(({ email }: { email: string }) => {
 
   return (
     <div className="flex flex-col gap-3">
-      {finishing ? (
+      {awaitsAccount && !timedOut ? (
         <p
           className="flex items-center gap-2 rounded-lg border border-dashed border-border bg-muted/30 p-3 text-sm text-muted-foreground"
           id="onboarding-channel-finishing"
@@ -206,11 +231,40 @@ export const StepChannel = observer(({ email }: { email: string }) => {
         </p>
       ) : null}
 
+      {failure && returnedFrom ? (
+        <Alert
+          action={
+            <Button
+              disabled={disabled}
+              id="onboarding-channel-retry"
+              size="sm"
+              type="button"
+              variant="secondary"
+              onClick={() => connect(returnedFrom)}
+            >
+              {t("ErrorCard.retry")}
+            </Button>
+          }
+          description={t(failure.descriptionKey)}
+          id="onboarding-channel-failed"
+          title={t(failure.titleKey)}
+          variant="destructive"
+        />
+      ) : null}
+
+      <span aria-live="polite" className="sr-only" id="onboarding-channel-arrived" role="status">
+        {returnedFrom && connected.length > 0
+          ? `${t("OnboardingWizard.channel.connectedLabel")}: ${connected.map(accountName).join(", ")}`
+          : ""}
+      </span>
+
       {connected.length > 0 ? (
         <ul
+          ref={connectedRef}
           aria-label={t("OnboardingWizard.channel.connectedLabel")}
           className="flex flex-col gap-2"
           id="onboarding-channel-connected"
+          tabIndex={-1}
         >
           {connected.map((account) => {
             const AccountIcon = getProviderIcon(account.provider);
@@ -223,9 +277,7 @@ export const StepChannel = observer(({ email }: { email: string }) => {
 
                 <AccountIcon aria-hidden="true" className="size-4 shrink-0" />
 
-                <span className="min-w-0 truncate font-medium">
-                  {account.displayName ?? account.emailAddress ?? t("OnboardingWizard.channel.connected")}
-                </span>
+                <span className="min-w-0 truncate font-medium">{accountName(account)}</span>
 
                 <span className="ml-auto shrink-0 text-xs text-muted-foreground">
                   {t("OnboardingWizard.channel.connected")}
