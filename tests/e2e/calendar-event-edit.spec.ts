@@ -467,8 +467,13 @@ test("an occurrence of a repeating meeting changes alone or with the whole serie
       .poll(async () => (await calendar.row(secondId)).startsAt.toISOString())
       .toBe(`${shiftDate(day, 7)}T08:00:00.000Z`);
 
-    await page.locator(`[data-planner-schedule-entry^="event:${seriesId}:"]`).first().click();
+    const monthly = page.locator(`[data-planner-schedule-entry^="event:${seriesId}:"]`).first();
     const detail = page.getByRole("dialog", { name: "Monthly board sync" });
+    // For a moment after a drag the calendar takes a click as the end of that drag.
+    await expect(async () => {
+      if (!(await detail.isVisible())) await monthly.click({ timeout: 1000 });
+      await expect(detail).toBeVisible({ timeout: 1000 });
+    }).toPass();
     await expect(detail.getByText("synced as a series without its single occurrences", { exact: false })).toBeVisible();
     await settled(page);
     await page.screenshot({ path: testInfo.outputPath("3-series-read-only.png") });
