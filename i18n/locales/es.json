@@ -3659,13 +3659,13 @@
     "invalidInviteLink": "El enlace de invitación que has usado no es válido o puede haber sido alterado. Pide a un administrador del espacio de trabajo un enlace de invitación nuevo para continuar con tu registro.",
     "invalidOnboardingIntent": "Este enlace de incorporación no es válido. Vuelve a la incorporación o abre de nuevo el enlace de invitación original.",
     "inviteLinkExpired": "El enlace de invitación que has intentado usar ha caducado y ya no se puede utilizar. Pide a un administrador del espacio de trabajo un enlace de invitación nuevo para completar la configuración de tu cuenta.",
-    "newVersion": "Hay una nueva versión de Customermates disponible. Recarga la página e inténtalo de nuevo.",
+    "newVersion": "No se pudo cargar una parte de la página. Puede que se haya cortado la conexión o que haya una nueva versión de Customermates. Recarga la página.",
     "onboardingSessionExpired": "Esta sesión de incorporación ha caducado. Abre de nuevo el enlace de invitación original o vuelve a elegir cómo quieres empezar.",
     "reload": "Recargar",
     "retry": "Reintentar",
-    "subtitle": "¡Vaya! Algo ha fallado",
-    "title": "Qué incómodo",
-    "transportInterrupted": "La conexión se ha interrumpido. Es posible que el cambio ya se haya aplicado. Comprueba el estado actual antes de intentarlo de nuevo.",
+    "subtitle": "No se pudo abrir la página.",
+    "title": "Algo ha fallado",
+    "transportInterrupted": "La conexión se ha interrumpido. Si acababas de cambiar o enviar algo, comprueba que haya llegado antes de intentarlo de nuevo.",
     "unexpectedError": "Se ha producido un error inesperado. Inténtalo de nuevo."
   },
   "FAQSection": {
