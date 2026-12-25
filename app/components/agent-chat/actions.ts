@@ -35,15 +35,15 @@ export async function listAgentConversationsAction(data: ListAgentConversationsD
 }
 
 export async function deleteAgentConversationAction(data: DeleteAgentConversationData) {
-  return serializeResult(getDeleteAgentConversationInteractor().invoke(data));
+  return serializeTypedResult(getDeleteAgentConversationInteractor().invoke(data));
 }
 
 export async function archiveAgentConversationAction(data: ArchiveAgentConversationData) {
-  return serializeResult(getArchiveAgentConversationInteractor().invoke(data));
+  return serializeTypedResult(getArchiveAgentConversationInteractor().invoke(data));
 }
 
 export async function restoreAgentConversationAction(data: ArchiveAgentConversationData) {
-  return serializeResult(getRestoreAgentConversationInteractor().invoke(data));
+  return serializeTypedResult(getRestoreAgentConversationInteractor().invoke(data));
 }
 
 export async function respondToApprovalAction(data: RespondToApprovalData) {
