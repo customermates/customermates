@@ -4,9 +4,10 @@ import type { PlannerConfig, PlannerQuery } from "@/features/planner/planner.sch
 import type { SubscriptionList } from "@/features/planner/calendar-subscription.schema";
 import type { TypedActionResult } from "@/core/utils/action-result";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Download, Link, Trash2 } from "lucide-react";
+import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 import { Alert } from "@/components/shared/alert";
 import { useRecordValueFormat } from "@/components/records/record-value";
 import { Button } from "@/components/ui/button";
@@ -50,6 +51,9 @@ export function PlannerSubscriptionsPanel({
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const { showConfirmation } = useDeleteConfirmation();
+  const createButton = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let active = true;
     setFailed(false);
@@ -67,10 +71,10 @@ export function PlannerSubscriptionsPanel({
       active = false;
     };
   }, [attempt]);
-  async function perform(action: () => Promise<void>) {
+  async function perform<T>(action: () => Promise<T>) {
     setBusy(true);
     try {
-      await action();
+      return await action();
     } finally {
       setBusy(false);
     }
@@ -87,7 +91,27 @@ export function PlannerSubscriptionsPanel({
   }
   async function manage(input: Parameters<typeof calendarSubscriptionsAction>[0]) {
     const result = await calendarSubscriptionsAction(input);
-    if (!refused(result)) setState(result.data);
+    if (refused(result)) return false;
+    setState(result.data);
+    return true;
+  }
+  function createdAt(subscription: SubscriptionList["subscriptions"][number]) {
+    return format.date(new Date(subscription.createdAt), { dateStyle: "medium", timeStyle: "short" });
+  }
+  function askToRevoke(subscription: SubscriptionList["subscriptions"][number], index: number) {
+    showConfirmation({
+      title: t("Planner.revokeConfirmTitle"),
+      message: t("Planner.revokeConfirmDescription", { date: createdAt(subscription) }),
+      confirmLabel: t("Planner.revokeSubscription"),
+      successKey: "Planner.subscriptionRevoked",
+      focusAfterConfirm: () => {
+        const left = Array.from(list.current?.querySelectorAll("button") ?? []);
+        const next = left[Math.min(index, left.length - 1)] ?? createButton.current;
+        next?.focus({ preventScroll: true });
+        return next !== null && next === document.activeElement;
+      },
+      onConfirm: () => perform(() => manage({ action: "revoke", id: subscription.id })),
+    });
   }
   return (
     <PlannerSidePanel
@@ -152,6 +176,7 @@ export function PlannerSubscriptionsPanel({
         ) : (
           <>
             <Button
+              ref={createButton}
               disabled={busy || truncated || state.subscriptions.length >= CALENDAR_SUBSCRIPTION_LIMIT}
               variant="secondary"
               onClick={() =>
@@ -163,23 +188,17 @@ export function PlannerSubscriptionsPanel({
               {t("Planner.createSubscription")}
             </Button>
 
-            <SectionRows>
-              {state.subscriptions.map((subscription) => (
+            <SectionRows ref={list}>
+              {state.subscriptions.map((subscription, index) => (
                 <div key={subscription.id} className="flex items-center justify-between gap-2 py-2">
-                  <span className="text-sm">
-                    {t("Planner.subscriptionCreated", {
-                      date: format.date(new Date(subscription.createdAt), { dateStyle: "medium", timeStyle: "short" }),
-                    })}
-                  </span>
+                  <span className="text-sm">{t("Planner.subscriptionCreated", { date: createdAt(subscription) })}</span>
 
                   <Button
                     aria-label={t("Planner.revokeSubscription")}
                     disabled={busy}
                     size="icon-sm"
                     variant="ghostDestructive"
-                    onClick={() =>
-                      runUserAction(() => perform(() => manage({ action: "revoke", id: subscription.id })))
-                    }
+                    onClick={() => askToRevoke(subscription, index)}
                   >
                     <Trash2 aria-hidden className="size-4" />
                   </Button>

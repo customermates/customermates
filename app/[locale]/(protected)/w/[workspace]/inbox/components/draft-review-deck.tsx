@@ -4,7 +4,7 @@ import type { ReviewDraft } from "@/ee/messaging/outbound/list-review-drafts.int
 import type { PanInfo } from "framer-motion";
 import type { ReactNode } from "react";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
@@ -18,6 +18,7 @@ import { FormFooterActions } from "@/components/forms/form-footer-actions";
 import { ShortcutKeys, ShortcutTooltip, useKeyboardPlatform } from "@/components/keyboard/shortcut-keys";
 import { shortcutKeyLabels } from "@/components/keyboard/shortcut-registry";
 import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
+import { ConfirmDialog } from "@/components/modal/confirm-dialog";
 import { useRouteRefreshHold } from "@/components/modal/use-route-refresh-hold";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -60,10 +61,9 @@ function useRecipient(item: ReviewDraft) {
   const t = useTranslations();
   const view = deriveThreadDisplay(item.thread, t);
   const email = isEmailProvider(item.thread.provider);
-  const name = (email && !view.isGroup && view.displayNameSecondary) || view.displayName;
   const subject = email ? item.draft.subject?.trim() || item.thread.subject?.trim() || null : null;
 
-  return { name, subject, avatarUrl: view.avatarUrl };
+  return { name: view.recipientName, subject, avatarUrl: view.avatarUrl };
 }
 
 function ProviderMark({ item, className }: { item: ReviewDraft; className?: string }) {
@@ -391,7 +391,7 @@ function RoundAction({
   );
 }
 
-const DecisionButtons = observer(function DecisionButtons() {
+const DecisionButtons = observer(function DecisionButtons({ onDiscard }: { onDiscard: () => void }) {
   const t = useTranslations();
   const { draftReviewStore: store } = useRootStore();
 
@@ -402,7 +402,7 @@ const DecisionButtons = observer(function DecisionButtons() {
         label={t("Inbox.draftReview.discard")}
         size="sm"
         variant="ghostDestructive"
-        onClick={() => runUserAction(() => store.discard())}
+        onClick={onDiscard}
       >
         <Trash2 aria-hidden className="size-4" />
       </RoundAction>
@@ -502,6 +502,8 @@ export const DraftReviewDeck = observer(function DraftReviewDeck() {
   const { draftReviewStore: store } = useRootStore();
   const item = store.current;
   const isOpen = store.isOpen;
+  const [discarding, setDiscarding] = useState({ open: false, name: "" });
+  const closeButton = useRef<HTMLButtonElement>(null);
   useRouteRefreshHold(store.editDirty);
 
   useEffect(() => {
@@ -518,6 +520,10 @@ export const DraftReviewDeck = observer(function DraftReviewDeck() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen, store]);
+
+  function closeQuestion() {
+    setDiscarding((asked) => ({ ...asked, open: false }));
+  }
 
   const reviewed = store.sentCount + store.keptCount;
   const reviewing = store.status === "ready" && item !== null;
@@ -565,7 +571,11 @@ export const DraftReviewDeck = observer(function DraftReviewDeck() {
 
                 {!store.editing && (
                   <div className="flex shrink-0 flex-col items-center gap-2 pb-1" data-draft-review-actions="">
-                    <DecisionButtons />
+                    <DecisionButtons
+                      onDiscard={() =>
+                        setDiscarding({ open: true, name: deriveThreadDisplay(item.thread, t).recipientName })
+                      }
+                    />
 
                     <p className="text-muted-foreground text-center text-xs max-sm:hidden short:hidden">
                       {t("Inbox.draftReview.hint", { sendKeys: shortcutKeyLabels("save", platform).join(" ") })}
@@ -599,12 +609,30 @@ export const DraftReviewDeck = observer(function DraftReviewDeck() {
           />
         ) : reviewing ? null : (
           <AppCardFooter>
-            <Button variant="secondary" onClick={store.close}>
+            <Button ref={closeButton} variant="secondary" onClick={store.close}>
               {t("Common.actions.close")}
             </Button>
           </AppCardFooter>
         )}
       </AppCard>
+
+      <ConfirmDialog
+        anchorScope="discard-draft"
+        confirmLabel={t("Inbox.draftReview.discard")}
+        description={t("Inbox.draftReview.discardConfirmDescription", { name: discarding.name })}
+        open={discarding.open}
+        title={t("Inbox.draftReview.discardConfirmTitle")}
+        onCancel={closeQuestion}
+        onCloseAutoFocus={(event) => {
+          if (!closeButton.current) return;
+          event.preventDefault();
+          closeButton.current.focus({ preventScroll: true });
+        }}
+        onConfirm={async () => {
+          await store.discard();
+          closeQuestion();
+        }}
+      />
     </AppModal>
   );
 });

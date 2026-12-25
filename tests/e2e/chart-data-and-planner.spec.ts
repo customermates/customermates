@@ -247,6 +247,7 @@ test("combined calendar adds two lists, toggles sources, opens records, exports 
       ]);
     }
     await sync.getByRole("button", { name: "Revoke subscription", exact: true }).first().click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "Revoke subscription", exact: true }).click();
     await expect(sync.locator("#planner-subscription-url")).toHaveCount(0);
     expect((await page.request.get(url, { timeout: 90000 })).status()).toBe(410);
     expect(errors).toEqual([]);
