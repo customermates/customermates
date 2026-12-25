@@ -11,6 +11,17 @@ function isDefaultVercelEnvironment(target: string | undefined): boolean {
   return !target || target === "production" || target === "preview" || target === "development";
 }
 
+export const BILLING_PROVIDERS = ["lemonsqueezy", "stripe"] as const;
+export type BillingProvider = (typeof BILLING_PROVIDERS)[number];
+
+export function resolveBillingProvider(value: string | undefined): BillingProvider {
+  const normalized = value?.trim();
+  if (!normalized) return "lemonsqueezy";
+  if ((BILLING_PROVIDERS as readonly string[]).includes(normalized)) return normalized as BillingProvider;
+
+  throw new Error(`BILLING_PROVIDER must be configured as ${BILLING_PROVIDERS.map((p) => `"${p}"`).join(" or ")}`);
+}
+
 const SWITCH_ON = new Set(["true", "1", "yes", "on"]);
 const SWITCH_OFF = new Set(["false", "0", "no", "off"]);
 

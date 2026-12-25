@@ -1696,6 +1696,7 @@
     "checking": "Verifica del pagamento",
     "contactSupport": "Contatta l’assistenza",
     "description": "Lemon Squeezy sta confermando il pagamento di questo spazio di lavoro. Questa pagina prosegue da sola appena arriva.",
+    "descriptionStripe": "Stripe sta confermando il pagamento di questo spazio di lavoro. Questa pagina prosegue da sola appena arriva.",
     "overdue": "Pagamento non ancora ricevuto?",
     "supportEmailSubject": "Pagamento non ricevuto",
     "title": "Pagamento in elaborazione"
@@ -6684,6 +6685,16 @@
       "title": "Passa a {plan} in Lemon Squeezy",
       "where": "Il piano si cambia sulla pagina di fatturazione di Lemon Squeezy. Si apre con l’accesso già effettuato, a prescindere da quale indirizzo e-mail abbia pagato. Lì servono tre passaggi."
     },
+    "changeStripe": {
+      "billingNote": "I pulsanti «Passa a» e «Scendi a» mostrano i passaggi e aprono la pagina di fatturazione di Stripe per questo abbonamento, dove cambi il piano. «{billing}» apre la stessa pagina per gestire carta, fatture e disdetta. Ogni amministratore di questa area di lavoro può usare entrambi, a prescindere da quale indirizzo e-mail abbia pagato.",
+      "charge": "Stripe applica la modifica subito. Per un piano superiore addebita la differenza per il resto del periodo di fatturazione sul metodo di pagamento registrato; per un piano inferiore la scala dalle prossime fatture. Fatturazione mostra il nuovo piano quando torni.",
+      "open": "Apri Stripe",
+      "stepConfirm": "Prosegui, controlla l’importo e conferma la modifica.",
+      "stepPlan": "Accanto al piano attuale scegli di aggiornare l’abbonamento.",
+      "stepSelect": "Seleziona {plan}. La quantità segue il numero di membri attivi e resta invariata.",
+      "title": "Passa a {plan} in Stripe",
+      "where": "Il piano si cambia sulla pagina di fatturazione di Stripe. Si apre con l’accesso già effettuato, a prescindere da quale indirizzo e-mail abbia pagato. Lì servono tre passaggi."
+    },
     "currentPeriodEnd": "Il periodo attuale termina il",
     "currentPlan": "Piano attuale",
     "fieldHelp": {
@@ -6701,6 +6712,7 @@
     },
     "fileStorage": "Spazio per i file",
     "fileStorageUsage": "{used} di {limit}",
+    "manageBilling": "Gestisci fatturazione",
     "managedExternallyNote": "Questa area di lavoro usa un piano Enterprise con pagamento tramite fattura. Contatta il tuo account manager per apportare modifiche.",
     "manageWithLemonSqueezy": "Gestisci con Lemon Squeezy",
     "picker": {

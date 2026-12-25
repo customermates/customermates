@@ -17,7 +17,9 @@ import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import type { GetSubscriptionRepo } from "./get-subscription.repo";
 import { CHECKOUT_STATES, checkoutStateOf, type CheckoutState } from "./checkout-state";
 import { isOnFreePlan } from "./entitlements";
+import { billingProviderOf } from "./stripe-subscription";
 import { env } from "@/env";
+import { BILLING_PROVIDERS, type BillingProvider } from "@/core/config/environment";
 
 const OutputSchema = z.object({
   status: z.enum(SubscriptionStatusEnum),
@@ -31,6 +33,7 @@ const OutputSchema = z.object({
   checkout: z.enum(CHECKOUT_STATES),
   onFreePlan: z.boolean(),
   pausedMembers: z.number(),
+  billingProvider: z.enum(BILLING_PROVIDERS).optional(),
 });
 
 export type SubscriptionDto = {
@@ -45,6 +48,7 @@ export type SubscriptionDto = {
   checkout: CheckoutState;
   onFreePlan: boolean;
   pausedMembers: number;
+  billingProvider?: BillingProvider;
 };
 
 @AllowInDemoMode
@@ -82,6 +86,7 @@ export class GetSubscriptionInteractor extends AuthenticatedInteractor<void, Sub
         checkout: checkoutStateOf(subscription.checkoutStartedAt),
         onFreePlan,
         pausedMembers,
+        billingProvider: billingProviderOf(subscription.lemonSqueezyId, env.BILLING_PROVIDER),
       },
     };
   }

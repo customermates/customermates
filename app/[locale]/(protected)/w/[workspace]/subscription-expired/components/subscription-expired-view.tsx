@@ -2,6 +2,7 @@
 
 import type { SubscriptionRecoveryPath } from "@/features/auth/subscription-recovery";
 import type { CheckoutState } from "@/ee/subscription/checkout-state";
+import type { BillingProvider } from "@/core/config/environment";
 import type { WorkspaceLeaveRefusal } from "@/features/workspace/member-removal-refusal";
 import type { WorkspaceDeleteRefusal } from "@/features/workspace/workspace-deletion-refusal";
 
@@ -38,6 +39,7 @@ type Props = {
   recoveryPath: SubscriptionRecoveryPath;
   firstPlan: boolean;
   checkout: CheckoutState;
+  billingProvider?: BillingProvider;
   deleteRefusal?: WorkspaceDeleteRefusal | null;
   leaveRefusal: WorkspaceLeaveRefusal | null;
 };
@@ -100,6 +102,7 @@ const SubscriptionExpiredViewContent = observer((props: Props) => {
           <PlanSelection
             checkout={checkoutState}
             isLoading={loadingOverlayStore.isLoading}
+            provider={props.billingProvider}
             onAbandon={() => runUserAction(() => subscriptionExpiredStore.handleAbandon())}
             onSelect={(plan) => runUserAction(() => subscriptionExpiredStore.handleSubscribe(plan))}
           />

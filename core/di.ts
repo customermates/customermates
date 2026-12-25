@@ -499,6 +499,10 @@ import { CreateCheckoutSessionInteractor } from "@/ee/subscription/create-checko
 import { GetBillingPortalUrlInteractor } from "@/ee/subscription/get-billing-portal-url.interactor";
 import { GetSubscriptionInteractor } from "@/ee/subscription/get-subscription.interactor";
 import { ProcessLemonSqueezyWebhookInteractor } from "@/ee/subscription/process-lemon-squeezy-webhook.interactor";
+import { ProcessStripeWebhookInteractor } from "@/ee/subscription/process-stripe-webhook.interactor";
+import { StripeBillingService } from "@/ee/subscription/stripe-billing.service";
+import { createStripeClient } from "@/ee/subscription/stripe-client";
+import { runtimeStripeBindings } from "@/ee/subscription/stripe-bindings";
 import { RefreshSubscriptionInteractor } from "@/ee/subscription/refresh-subscription.interactor";
 import { DeactivateUsersAfterSubscriptionGracePeriodInteractor } from "@/ee/lifecycle/deactivate-users-after-subscription-grace-period.interactor";
 import { DeleteConnectedAccountsForExpiredTrialsInteractor } from "@/ee/lifecycle/delete-connected-accounts-for-expired-trials.interactor";
@@ -1290,7 +1294,23 @@ export const getEventService = () => {
 
   return new EventService(listeners, getEventLogRepo());
 };
-export const getSubscriptionService = () => new SubscriptionService(getCompanyRepo());
+export const getStripeBillingService = () =>
+  new StripeBillingService(
+    getCompanyRepo(),
+    createStripeClient(env.STRIPE_SECRET_KEY),
+    {
+      managedPayments: env.STRIPE_MANAGED_PAYMENTS,
+      automaticTax: env.STRIPE_AUTOMATIC_TAX,
+      portalConfigurationId: env.STRIPE_PORTAL_CONFIGURATION_ID,
+    },
+    runtimeStripeBindings,
+  );
+const getConfiguredStripeBillingService = () => {
+  const stripe = getStripeBillingService();
+  return stripe.isConfigured ? stripe : null;
+};
+export const getSubscriptionService = () =>
+  new SubscriptionService(getCompanyRepo(), getConfiguredStripeBillingService());
 export const getEntitlementService = () => new EntitlementService(getCompanyRepo());
 export const getPlanLimitsService = () => new PlanLimitsService(new PrismaPlanUsageRepo(), env.APP_MODE);
 export const getGetPlanUsageInteractor = () => new GetPlanUsageInteractor(getPlanLimitsService());
@@ -1503,7 +1523,12 @@ export const getDeleteWorkspaceInteractor = () =>
   );
 
 export const getUnrecordedSubscriptionCheck = () =>
-  new UnrecordedSubscriptionCheck(getSubscriptionService(), getCompanyRepo(), getEmailService());
+  new UnrecordedSubscriptionCheck(
+    getSubscriptionService(),
+    getCompanyRepo(),
+    getEmailService(),
+    getConfiguredStripeBillingService(),
+  );
 
 export const getGetWorkspaceDeletionInteractor = () =>
   new GetWorkspaceDeletionInteractor(getAuthService(), getCompanyRepo());
@@ -2511,6 +2536,17 @@ export const getProcessLemonSqueezyWebhookInteractor = () =>
   new ProcessLemonSqueezyWebhookInteractor(
     getCompanyRepo(),
     getSubscriptionService(),
+    getDeleteAccountsForPlanInteractor(),
+    getEmailService(),
+    getFreePlanPauseService(),
+    getOnboardingFunnelRepo(),
+    getConfiguredStripeBillingService(),
+  );
+
+export const getProcessStripeWebhookInteractor = () =>
+  new ProcessStripeWebhookInteractor(
+    getCompanyRepo(),
+    getStripeBillingService(),
     getDeleteAccountsForPlanInteractor(),
     getEmailService(),
     getFreePlanPauseService(),

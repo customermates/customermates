@@ -2,6 +2,7 @@
 
 import type { CheckoutState } from "@/ee/subscription/checkout-state";
 import type { PurchasablePlanId } from "@/core/commercial/plan-catalog";
+import type { BillingProvider } from "@/core/config/environment";
 
 import { useTranslations } from "next-intl";
 
@@ -21,6 +22,7 @@ type Props = {
   recommendedPlan?: PurchasablePlanId | null;
   checkoutSeats?: number;
   pausedSeats?: number;
+  provider?: BillingProvider;
 };
 
 export function PlanSelection({
@@ -33,10 +35,12 @@ export function PlanSelection({
   recommendedPlan = null,
   checkoutSeats,
   pausedSeats = 0,
+  provider,
 }: Props) {
   const t = useTranslations();
 
-  if (checkout === "pending") return <PaymentPendingNotice isLoading={isLoading} onAbandon={onAbandon} />;
+  if (checkout === "pending")
+    return <PaymentPendingNotice isLoading={isLoading} provider={provider} onAbandon={onAbandon} />;
 
   const supportHref = supportMailHref(t("CheckoutPending.supportEmailSubject"));
 

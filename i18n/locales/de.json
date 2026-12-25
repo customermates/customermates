@@ -1696,6 +1696,7 @@
     "checking": "Zahlung wird geprüft",
     "contactSupport": "Support kontaktieren",
     "description": "Lemon Squeezy bestätigt gerade die Zahlung für diesen Workspace. Die Seite geht von selbst weiter, sobald die Zahlung bestätigt ist.",
+    "descriptionStripe": "Stripe bestätigt gerade die Zahlung für diesen Workspace. Die Seite geht von selbst weiter, sobald die Zahlung bestätigt ist.",
     "overdue": "Zahlung noch nicht angekommen?",
     "supportEmailSubject": "Zahlung nicht angekommen",
     "title": "Zahlung wird verarbeitet"
@@ -6684,6 +6685,16 @@
       "title": "In Lemon Squeezy zu {plan} wechseln",
       "where": "Den Tarif wechselst du auf der Abrechnungsseite von Lemon Squeezy. Sie öffnet sich angemeldet, egal mit welcher E-Mail-Adresse bezahlt wurde. Dort sind es drei Schritte."
     },
+    "changeStripe": {
+      "billingNote": "Upgrade und Downgrade zeigen die Schritte und öffnen die Abrechnungsseite von Stripe für dieses Abo, auf der du den Tarif wechselst. „{billing}“ öffnet dieselbe Seite für Karte, Rechnungen und Kündigung. Jeder Admin dieses Workspace kann beides nutzen, egal mit welcher E-Mail-Adresse bezahlt wurde.",
+      "charge": "Stripe wendet den Wechsel sofort an. Bei einem höheren Tarif wird die Differenz für den Rest des Abrechnungszeitraums über die hinterlegte Zahlungsmethode berechnet, bei einem niedrigeren mit den nächsten Rechnungen verrechnet. Wenn du zurückkommst, zeigt Abrechnung den neuen Tarif.",
+      "open": "Stripe öffnen",
+      "stepConfirm": "Fahre fort, prüfe den Betrag und bestätige den Wechsel.",
+      "stepPlan": "Wähle beim aktuellen Tarif, dass du das Abo aktualisieren möchtest.",
+      "stepSelect": "Wähle {plan}. Die Anzahl richtet sich nach den aktiven Mitgliedern und bleibt unverändert.",
+      "title": "In Stripe zu {plan} wechseln",
+      "where": "Den Tarif wechselst du auf der Abrechnungsseite von Stripe. Sie öffnet sich angemeldet, egal mit welcher E-Mail-Adresse bezahlt wurde. Dort sind es drei Schritte."
+    },
     "currentPeriodEnd": "Ende des aktuellen Abrechnungszeitraums",
     "currentPlan": "Aktueller Tarif",
     "fieldHelp": {
@@ -6701,6 +6712,7 @@
     },
     "fileStorage": "Dateispeicher",
     "fileStorageUsage": "{used} von {limit}",
+    "manageBilling": "Abrechnung verwalten",
     "managedExternallyNote": "Dieser Workspace nutzt einen Enterprise-Tarif mit Rechnungsstellung. Wende dich an deinen Ansprechpartner, um Änderungen vorzunehmen.",
     "manageWithLemonSqueezy": "Verwalten mit Lemon Squeezy",
     "picker": {

@@ -1,4 +1,5 @@
 import type { LemonSqueezySubscription, SubscriptionService } from "./subscription.service";
+import type { StripeBillingService } from "./stripe-billing.service";
 import type { FreePlanPauseService } from "./free-plan-pause.service";
 import type { ProcessLemonSqueezyWebhookRepo, WorkspaceBilling } from "./process-lemon-squeezy-webhook.repo";
 import type { DeleteAccountsForPlanInteractor } from "@/ee/messaging/connect/delete-accounts-for-plan.interactor";
@@ -11,8 +12,11 @@ import * as ErrorReporter from "@/core/observability/server";
 import BillingWebhookAlert from "@/components/emails/billing-webhook-alert";
 import {
   BILLING_WEBHOOK_ALERT_COPY,
+  billingWebhookAlertCopy,
   type BillingWebhookAlertReason,
 } from "@/components/emails/billing-webhook-alert-copy";
+
+export type { BillingWebhookAlertReason };
 import { DEFAULT_EMAIL_LAYOUT_COPY } from "@/components/emails/base/email-layout-copy";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { env } from "@/env";
@@ -22,6 +26,8 @@ import { isCheckoutWorkspaceSignature } from "./checkout-workspace-signature";
 import { hasLiveSubscription } from "./entitlements";
 import { acceptsUnsignedCheckoutClaim } from "./unsigned-checkout-claims";
 import { subscriptionCreatedAt } from "./unrecorded-subscription-check";
+import { isStripeSubscriptionId } from "./stripe-subscription";
+import { MIGRATED_EVENT, type LemonSqueezyMigrationEvent } from "./lemon-squeezy-migration";
 import { isWorkspaceDeleting } from "@/features/workspace/workspace-deletion-marker";
 
 type WorkspaceClaim = { companyId: string; signature: string | null };
@@ -58,6 +64,7 @@ export class ProcessLemonSqueezyWebhookInteractor {
     private emailService: EmailService,
     private freePlan: Pick<FreePlanPauseService, "syncUnscoped">,
     private funnel: Pick<OnboardingFunnelRepo, "recordFunnelEventUnscoped">,
+    private stripe: Pick<StripeBillingService, "getSubscriptionOrThrowUnscoped" | "syncSubscription"> | null = null,
   ) {}
 
   async invoke(event: LemonSqueezyWebhookEvent): Promise<LemonSqueezyWebhookOutcome> {
@@ -71,6 +78,7 @@ export class ProcessLemonSqueezyWebhookInteractor {
     const workspace = await this.repo.findWorkspaceBillingUnscoped(claim.companyId);
     if (workspace?.lemonSqueezyId === event.subscriptionId)
       return this.apply(event, workspace, () => this.provider(event.subscriptionId));
+    if (isStripeSubscriptionId(workspace?.lemonSqueezyId)) return "ignored";
     if (isForged(claim)) return this.refuse("forged", event, workspace);
     if (!workspace) return this.acknowledgeMissingWorkspace(event, claim);
     if (isWorkspaceDeleting(workspace.deletingAt)) return "deferred";
@@ -98,6 +106,54 @@ export class ProcessLemonSqueezyWebhookInteractor {
 
     const keepsLiveSubscription = newer || (current !== null && isLive(current));
     return this.refuse(keepsLiveSubscription ? "duplicate" : "olderLive", event, workspace, workspace.lemonSqueezyId);
+  }
+
+  async migrate(event: LemonSqueezyMigrationEvent): Promise<LemonSqueezyWebhookOutcome> {
+    const bound = await this.repo.findWorkspaceBillingBySubscriptionIdUnscoped(event.subscriptionId);
+    const notice = {
+      kind: "subscription" as const,
+      eventName: MIGRATED_EVENT,
+      subscriptionCreatedAt: null,
+      claim: null,
+    };
+
+    if (!bound) {
+      if (event.stripeSubscriptionId) {
+        const moved = await this.repo.findWorkspaceBillingBySubscriptionIdUnscoped(event.stripeSubscriptionId);
+        if (moved) return "ignored";
+      }
+      ErrorReporter.captureMessage("Lemon Squeezy reported a moved subscription that no workspace holds", {
+        level: "info",
+        tags: { subscriptionId: event.subscriptionId },
+      });
+      return "ignored";
+    }
+    if (!event.stripeSubscriptionId || !this.stripe) {
+      return this.refuse(
+        "migrationUnbound",
+        { ...notice, subscriptionId: event.subscriptionId },
+        bound,
+        event.stripeSubscriptionId,
+      );
+    }
+    if (isWorkspaceDeleting(bound.deletingAt)) return "deferred";
+
+    const stripe = this.stripe;
+    const moved = await stripe.getSubscriptionOrThrowUnscoped(event.stripeSubscriptionId);
+    const synced = await stripe.syncSubscription(bound, moved);
+    if (!synced) {
+      const current = await this.repo.findWorkspaceBillingUnscoped(bound.companyId);
+      if (current && isWorkspaceDeleting(current.deletingAt)) return "deferred";
+      if (!current || current.lemonSqueezyId === event.stripeSubscriptionId) return "ignored";
+      throw new Error("The workspace's billing binding changed while the moved subscription was bound");
+    }
+
+    if (synced.changedPlan)
+      await this.deleteAccountsForPlan.invoke({ companyId: synced.companyId, plan: synced.changedPlan });
+    await this.freePlan.syncUnscoped(synced.companyId).catch((error: unknown) => {
+      ErrorReporter.captureException(error, { tags: { kind: "free-plan-pause-sync", companyId: synced.companyId } });
+    });
+    return "applied";
   }
 
   private provider(subscriptionId: string) {
@@ -191,6 +247,26 @@ export class ProcessLemonSqueezyWebhookInteractor {
     } catch (error) {
       ErrorReporter.captureException(error, context);
     }
+  }
+
+  static operatorAlert(input: {
+    reason: BillingWebhookAlertReason;
+    provider: "Lemon Squeezy" | "Stripe";
+    eventName: string;
+    subscriptionId: string;
+    workspaceId: string | null;
+    workspaceName: string | null;
+    otherSubscriptionId: string | null;
+  }) {
+    return {
+      to: env.RESEND_OPERATOR_EMAIL,
+      subject: billingWebhookAlertCopy(input.reason, input.provider).subject,
+      react: React.createElement(BillingWebhookAlert, {
+        ...input,
+        layoutCopy: DEFAULT_EMAIL_LAYOUT_COPY,
+        locale: DEFAULT_LOCALE,
+      }),
+    };
   }
 
   private async alert(
