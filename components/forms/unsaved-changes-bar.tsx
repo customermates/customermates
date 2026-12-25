@@ -86,56 +86,62 @@ export const UnsavedChangesBar = observer(function UnsavedChangesBar({
 
   useBottomBarClearance(containerRef, visible);
 
-  if (!visible) return null;
-
   return (
-    <div
-      ref={containerRef}
-      className={cn(
-        "z-20 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border bg-popover p-2 ps-3 text-popover-foreground shadow-lg",
-        "animate-in fade-in-0 slide-in-from-bottom-2 motion-reduce:animate-none",
-        compact && "w-full",
-        placement === "overlay"
-          ? "absolute inset-x-2.5 bottom-[calc(0.625rem+var(--safe-bottom))]"
-          : "sticky bottom-[calc(0.625rem+var(--safe-bottom))]",
-      )}
-      data-slot="unsaved-changes-bar"
-    >
-      {dirty ? (
-        <span className={cn("flex min-w-0 items-center gap-2 text-sm font-medium", compact ? "w-full" : "flex-1")}>
-          <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-primary" />
-
-          <span aria-live="polite" className="truncate" role="status">
-            {t("Common.unsavedChanges")}
-          </span>
-
-          <ShortcutKeys className="ms-1" id="save" />
-        </span>
-      ) : (
-        <ShortcutKeys className="me-auto" id="save" />
-      )}
-
-      <span
-        className={cn(
-          "flex items-center gap-2",
-          compact ? "w-full [&_button]:flex-1" : "max-sm:w-full max-sm:[&_button]:flex-1",
-        )}
-      >
-        <FormFooterActions
-          anchorScope={anchorScope}
-          creating={creating}
-          dirty={dirty}
-          editable={editable}
-          formId={formId}
-          placement="overlay"
-          saveLabel={saveLabel}
-          saving={saving}
-          store={store ?? null}
-          onCancel={creating ? onCancel : onDismiss}
-          onRevert={creating ? undefined : (onCancel ?? store?.resetForm)}
-          onSave={onSave}
-        />
+    <>
+      <span aria-live="polite" className="sr-only" role="status">
+        {visible && dirty && t("Common.unsavedChanges")}
       </span>
-    </div>
+
+      {visible && (
+        <div
+          ref={containerRef}
+          className={cn(
+            "z-20 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border bg-popover p-2 ps-3 text-popover-foreground shadow-lg",
+            "animate-in fade-in-0 slide-in-from-bottom-2 motion-reduce:animate-none",
+            compact && "w-full",
+            placement === "overlay"
+              ? "absolute inset-x-2.5 bottom-[calc(0.625rem+var(--safe-bottom))]"
+              : "sticky bottom-[calc(0.625rem+var(--safe-bottom))]",
+          )}
+          data-slot="unsaved-changes-bar"
+        >
+          {dirty ? (
+            <span className={cn("flex min-w-0 items-center gap-2 text-sm font-medium", compact ? "w-full" : "flex-1")}>
+              <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-primary" />
+
+              <span aria-hidden="true" className="truncate">
+                {t("Common.unsavedChanges")}
+              </span>
+
+              <ShortcutKeys className="ms-1" id="save" />
+            </span>
+          ) : (
+            <ShortcutKeys className="me-auto" id="save" />
+          )}
+
+          <span
+            className={cn(
+              "flex items-center gap-2",
+              compact ? "w-full [&_button]:flex-1" : "max-sm:w-full max-sm:[&_button]:flex-1",
+            )}
+          >
+            <FormFooterActions
+              anchorScope={anchorScope}
+              creating={creating}
+              dirty={dirty}
+              editable={editable}
+              formId={formId}
+              placement="overlay"
+              saveLabel={saveLabel}
+              saving={saving}
+              store={store ?? null}
+              onCancel={creating ? onCancel : onDismiss}
+              onRevert={creating ? undefined : (onCancel ?? store?.resetForm)}
+              onSave={onSave}
+            />
+          </span>
+        </div>
+      )}
+    </>
   );
 });
