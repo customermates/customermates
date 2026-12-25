@@ -44,7 +44,8 @@ The Community Edition is the self-hosted version without an enterprise licence: 
 | An agency uses Customermates to manage its own clients, deals and tasks | Allowed. This is an internal business purpose, and there is no limit on the number of clients. |
 | An agency deploys an instance for a client and charges the client for the instance | Needs an enterprise licence. |
 | A company hosts Customermates for third parties who sign in to it | Not allowed. |
-| A product embeds Customermates, or a company white-labels it | By agreement. Branding stays visible. |
+| A product embeds Customermates | By agreement. Branding stays visible. |
+| A company white-labels Customermates | Not allowed. |
 | A consultant runs a workshop, trains a team or sets up a data model and charges for the work | Allowed, as long as the client receives the result and your own instance stays an internal tool. |
 | A company runs the official image for its own team and adds its own n8n workflows | Allowed. |
 | A company changes the code in `ee/` and runs it in production | Needs an enterprise licence. |
@@ -53,7 +54,7 @@ The test is who administers the CRM workspace and whose customers pay for the CR
 
 ## Is Customermates open source?
 
-The code base is licensed under the Sustainable Use License, version 1.0, and the folder `ee/` under the Customermates Enterprise License. The source code is public. You can read it, host it yourself, keep your data in your own infrastructure, change it for your own use and share it free of charge for non-commercial purposes. The licence does not allow selling Customermates, hosting it for others or white-labelling it; for those you need an agreement with Customermates.
+The code base is licensed under the Sustainable Use License, version 1.0, and the folder `ee/` under the Customermates Enterprise License. The source code is public. You can read it, host it yourself, keep your data in your own infrastructure, change it for your own use and share it free of charge for non-commercial purposes. The licence does not allow selling Customermates, hosting it for others or white-labelling it; for selling it or hosting it for others you need an agreement with Customermates.
 
 Fair-code is a model described at [faircode.io](https://faircode.io), not a licence: the software is free to use and distribute by anybody, has its source code openly available, can be extended in public and private communities, and is commercially restricted by its authors. There is no affiliation between fair-code and Customermates.
 
@@ -63,4 +64,4 @@ Every contributor agrees to the [Contributor License Agreement](./.github/CLA.md
 
 ## Where do I ask?
 
-Questions about the licence, enterprise licences, embedding, white-labelling and multi-client setups go through the [contact page](https://customermates.com/contact). Plans and prices are on the [pricing page](https://customermates.com/pricing). The licence pages in the documentation are [Licence](https://customermates.com/docs/licence), [Licence FAQ](https://customermates.com/docs/licence-faq) and [Compare editions](https://customermates.com/docs/compare-editions).
+Questions about the licence, enterprise licences, embedding and multi-client setups go through the [contact page](https://customermates.com/contact). Plans and prices are on the [pricing page](https://customermates.com/pricing). The licence pages in the documentation are [Licence](https://customermates.com/docs/licence), [Licence FAQ](https://customermates.com/docs/licence-faq) and [Compare editions](https://customermates.com/docs/compare-editions).
