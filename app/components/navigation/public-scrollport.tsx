@@ -59,7 +59,7 @@ export function PublicScrollport({
       </header>
 
       <main className="relative flex min-w-0 flex-1 flex-col [&_:focus-visible]:scroll-mt-19 xl:[&_:focus-visible]:scroll-mt-17">
-        <div className="flex flex-col flex-1 overflow-x-clip">{children}</div>
+        <div className="flex flex-col flex-1 overflow-x-clip print:overflow-visible">{children}</div>
       </main>
     </div>
   );

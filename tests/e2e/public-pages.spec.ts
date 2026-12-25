@@ -829,25 +829,36 @@ test.describe("a printed page", () => {
     const visitor = await anonymous(browser, testInfo);
     try {
       const { page } = visitor;
+      const sheet = { width: 718, height: 1047 };
+      await page.setViewportSize(sheet);
       await page.emulateMedia({ media: "print" });
-      for (const path of ["/privacy", "/blog/ai-crm", "/docs/app-records"]) {
-        await page.goto(publicPath(path));
+      const paths = ["/privacy", "/subprocessors", "/blog/ai-crm", "/docs/app-records", "/docs/mcp"].map((path) =>
+        publicPath(path),
+      );
+      for (const path of [...paths, publicPath("/blog/crm-comparison", "pl")]) {
+        await page.goto(path);
         await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
         const paper = await page.evaluate(() => {
-          const named = (element: Element) => `${element.localName} ${element.getAttribute("data-slot") ?? element.id}`;
-          const cut = [];
-          for (let box = document.querySelector("h1")!.parentElement!; box.parentElement; box = box.parentElement)
-            if (/auto|scroll/.test(getComputedStyle(box).overflowY) && box.scrollHeight > box.clientHeight + 1)
-              cut.push(named(box));
-          const over = [...document.body.querySelectorAll("*")]
-            .filter((element) => getComputedStyle(element).position === "fixed")
-            .filter((element) => element.checkVisibility() && element.clientHeight > 1)
-            .map(named);
-          return { cut, over, screens: document.documentElement.scrollHeight / window.innerHeight };
+          const named = (element: Element) =>
+            `${element.localName} ${element.getAttribute("data-slot") ?? element.id}: ${element.textContent!.trim().slice(0, 40)}`;
+          const shown = [...document.body.querySelectorAll("*")].filter(
+            (element) => element.checkVisibility() && element.clientHeight > 1,
+          );
+          const cuts = (box: Element) => {
+            const { overflow } = getComputedStyle(box);
+            return /auto|scroll/.test(overflow) || (overflow !== "visible" && box.querySelector("table, pre") !== null);
+          };
+          const holdsMore = (box: Element) =>
+            box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1;
+          return {
+            cut: shown.filter((box) => cuts(box) && holdsMore(box)).map(named),
+            over: shown.filter((element) => getComputedStyle(element).position === "fixed").map(named),
+            height: document.documentElement.scrollHeight,
+          };
         });
         expect.soft(paper.cut, path).toEqual([]);
         expect.soft(paper.over, path).toEqual([]);
-        expect.soft(paper.screens, path).toBeGreaterThan(5);
+        expect.soft(paper.height, path).toBeGreaterThan(2 * sheet.height);
       }
       expect(visitor.errors).toEqual([]);
     } finally {
