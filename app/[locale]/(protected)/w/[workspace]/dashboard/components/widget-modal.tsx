@@ -2,7 +2,7 @@
 
 import type { WidgetModalStore } from "./widget-modal.store";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { RecordActivityWidgetEditor } from "./record-activity-widget-editor";
 
 import { WidgetKind } from "@/generated/prisma";
@@ -28,6 +28,7 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { lateFocus } from "@/components/ui/late-focus";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getChartColors, getChartTextColors } from "@/constants/chart-colors";
 import { useRecordAiAction } from "@/app/components/agent-chat/record-ai-action";
@@ -128,15 +129,35 @@ export const WidgetModal = observer(({ store }: Props) => {
     ...(deleteAction ? [deleteAction] : []),
   ];
 
+  const moveFocusOnceLoaded = useRef<ReturnType<typeof lateFocus> | null>(null);
+
   useEffect(() => {
-    if (!store.isOpen || store.isHydrating || isChooseStep || store.expandedSection === "config") return;
+    if (!store.isOpen || !store.isHydrating) return;
+    moveFocusOnceLoaded.current = null;
     const frame = requestAnimationFrame(() => {
-      const id = store.expandedSection === "display" ? "widget-config-appearance" : "widget-config-filters";
-      const section = document.getElementById(id);
-      section?.scrollIntoView({ block: "start" });
-      section?.querySelector<HTMLElement>("input, button, [tabindex='0']")?.focus({ preventScroll: true });
+      moveFocusOnceLoaded.current = lateFocus();
     });
     return () => cancelAnimationFrame(frame);
+  }, [store.isOpen, store.isHydrating]);
+
+  useEffect(() => {
+    if (!store.isOpen || store.isHydrating || isChooseStep || store.expandedSection === "config") return;
+    let stopped = false;
+    const moveFocus = moveFocusOnceLoaded.current ?? lateFocus();
+    moveFocusOnceLoaded.current = null;
+    moveFocus(
+      () => {
+        if (stopped) return null;
+        const id = store.expandedSection === "display" ? "widget-config-appearance" : "widget-config-filters";
+        const section = document.getElementById(id);
+        section?.scrollIntoView({ block: "start" });
+        return section?.querySelector<HTMLElement>("input, button, [tabindex='0']");
+      },
+      { preventScroll: true },
+    );
+    return () => {
+      stopped = true;
+    };
   }, [store, store.isOpen, store.isHydrating, store.expandedSection, isChooseStep]);
 
   function goBackToKindStep() {
@@ -145,8 +166,9 @@ export const WidgetModal = observer(({ store }: Props) => {
       : isRecordCalendarWidgetForm(form)
         ? `widget-kind-calendar-${form.calendarQuery.layout}`
         : `widget-kind-${form.kind}`;
+    const moveFocus = lateFocus();
     store.setCreationStep("choose");
-    requestAnimationFrame(() => document.getElementById(selectedCard)?.focus());
+    moveFocus(() => document.getElementById(selectedCard));
   }
   function renderDataSettings() {
     const appearance = (model?: RecordModelView | null) => (

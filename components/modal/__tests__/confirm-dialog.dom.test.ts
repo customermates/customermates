@@ -117,6 +117,16 @@ describe("ConfirmDialog", () => {
     expect(confirmButton()?.disabled).toBe(false);
   });
 
+  it("keeps the cursor in the typed name while the confirmation runs", async () => {
+    render({ onConfirm: () => new Promise(() => {}), confirmationText: "Deals" });
+    const input = document.querySelector<HTMLInputElement>("[data-slot='confirm-dialog-confirmation']");
+    typeInto(input, "Deals");
+    act(() => confirmButton()?.click());
+    await vi.waitFor(() => expect(confirmButton()?.disabled).toBe(true));
+    expect(input?.disabled).toBe(false);
+    expect(input?.readOnly).toBe(true);
+  });
+
   it("blocks the page without a way to dismiss it when there is no cancel action", () => {
     const onConfirm = vi.fn();
     render({ onCancel: undefined, onConfirm, confirmLabel: "Reload" });

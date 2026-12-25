@@ -15,6 +15,7 @@ import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { AppCardHeader } from "@/components/card/app-card-header";
 import { FormFooterActions } from "@/components/forms/form-footer-actions";
+import { useSavingLock } from "@/components/forms/use-saving-lock";
 import { ShortcutKeys, ShortcutTooltip, useKeyboardPlatform } from "@/components/keyboard/shortcut-keys";
 import { shortcutKeyLabels } from "@/components/keyboard/shortcut-registry";
 import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
@@ -174,6 +175,7 @@ const HistoryBubble = observer(function HistoryBubble({
 const DraftBubble = observer(function DraftBubble({ item }: { item: ReviewDraft }) {
   const t = useTranslations();
   const { draftReviewStore: store } = useRootStore();
+  const savingLock = useSavingLock(store.busy);
   const { subject } = useRecipient(item);
   const attachmentCount = item.draft.attachmentsMeta.length;
 
@@ -192,9 +194,9 @@ const DraftBubble = observer(function DraftBubble({ item }: { item: ReviewDraft 
           {store.editing ? (
             <Textarea
               autoFocus
+              {...savingLock}
               aria-label={t("Inbox.draftReview.editLabel")}
               className="max-h-64 min-h-32"
-              disabled={store.busy}
               value={store.editBody}
               onChange={(event) => store.setEditBody(event.target.value)}
             />

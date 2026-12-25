@@ -9,6 +9,7 @@ import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { AppCardHeader } from "@/components/card/app-card-header";
+import { useSavingLock } from "@/components/forms/use-saving-lock";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -71,6 +72,7 @@ export function ConfirmDialog({
   if (typed.open !== open) setTyped({ open, value: "" });
   const typedValue = typed.open === open ? typed.value : "";
   const busy = busyProp || pending;
+  const savingLock = useSavingLock(busy);
   const confirmationMissing = confirmationText !== undefined && typedValue.trim() !== confirmationText.trim();
 
   function run(action: (() => unknown) | undefined) {
@@ -133,9 +135,9 @@ export function ConfirmDialog({
                 </Label>
 
                 <Input
+                  {...savingLock}
                   autoComplete="off"
                   data-slot="confirm-dialog-confirmation"
-                  disabled={busy}
                   id={confirmationId}
                   value={typedValue}
                   onChange={(event) => setTyped({ open, value: event.target.value })}

@@ -43,6 +43,7 @@ import {
   ItemActionsTrigger,
 } from "@/components/ui/item-actions";
 import { Card, CardContent } from "@/components/ui/card";
+import { lateFocus } from "@/components/ui/late-focus";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { ChipColor } from "@/constants/chip-colors";
 import { NO_VALUE_GROUP_KEY } from "@/core/base/grouping/grouping.schema";
@@ -590,6 +591,7 @@ export const DataKanbanView = observer(function DataKanbanView<E extends HasCust
   }
 
   async function handleDragEnd(event: DragEndEvent) {
+    const moveFocus = event.activatorEvent instanceof KeyboardEvent ? lateFocus() : null;
     const resolved = event.active ? resolveTarget(event.active, event.over) : null;
     clicks.dropped(String(event.active.id));
     setDrag(null);
@@ -618,14 +620,10 @@ export const DataKanbanView = observer(function DataKanbanView<E extends HasCust
       value: nextValue,
       ...(manualOrder ? { afterId: ids[beforeIndex - 1] ?? null, beforeId: resolved.beforeId } : {}),
     });
-    if (event.activatorEvent instanceof KeyboardEvent) {
-      requestAnimationFrame(() => {
-        const focused = document.activeElement;
-        if (focused && focused !== document.body && focused.getAttribute("data-item-id") !== itemId) return;
-        const card = boardRef.current?.querySelector<HTMLElement>(`[data-item-id="${CSS.escape(itemId)}"]`);
-        (card ?? boardRef.current)?.focus({ preventScroll: true });
-      });
-    }
+    moveFocus?.(
+      () => boardRef.current?.querySelector<HTMLElement>(`[data-item-id="${CSS.escape(itemId)}"]`) ?? boardRef.current,
+      { preventScroll: true },
+    );
   }
 
   const placement =

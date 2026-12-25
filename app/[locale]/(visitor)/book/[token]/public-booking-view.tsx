@@ -442,9 +442,10 @@ export function PublicBookingView({
           {page.questions.map((question) => (
             <PublicFormFieldInput
               key={question.fieldId}
-              disabled={submitting || readOnly}
+              disabled={readOnly}
               error={errors[question.fieldId]}
               field={question}
+              sending={submitting}
               value={answers[question.fieldId]}
               onChange={(value) => setAnswers((current) => ({ ...current, [question.fieldId]: value }))}
             />

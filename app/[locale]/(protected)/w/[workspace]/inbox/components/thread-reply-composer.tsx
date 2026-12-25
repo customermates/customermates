@@ -39,8 +39,9 @@ import {
   FOCUS_IN_FRAME_CLASS,
   FOCUS_OPENER_CLASS,
 } from "@/components/ui/focus-line";
-import { focusLost, writesElsewhere } from "@/components/ui/late-focus";
+import { focusLost, lateFocus, writesElsewhere } from "@/components/ui/late-focus";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { useAfterOverlayClose } from "@/components/ui/use-after-overlay-close";
 import { cn } from "@/core/utils/cn";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useTouchInput } from "@/hooks/use-touch-input";
@@ -134,6 +135,7 @@ export const ThreadReplyComposer = observer(
     const initializedThreadId = useRef<string | null>(null);
     const mounted = useRef(false);
     const [emojiOpen, setEmojiOpen] = useState(false);
+    const { defer: keepFocusInMessage, onCloseAutoFocus: onEmojiCloseAutoFocus } = useAfterOverlayClose();
     const isEmail = isEmailProvider(provider);
     const { cursorVersion } = threadComposeStore;
     const isOwn = bare || threadComposeStore.belongsTo(threadId);
@@ -151,6 +153,7 @@ export const ThreadReplyComposer = observer(
     }, [threadComposeStore]);
 
     function insertEmoji(emoji: string) {
+      keepFocusInMessage(() => undefined);
       if (threadComposeStore.isEmail) {
         emailEditorRef.current?.insertText(emoji);
         setEmojiOpen(false);
@@ -162,16 +165,15 @@ export const ThreadReplyComposer = observer(
       const start = el?.selectionStart ?? current.length;
       const end = el?.selectionEnd ?? current.length;
 
+      const moveFocus = lateFocus();
       threadComposeStore.onChange("body", current.slice(0, start) + emoji + current.slice(end));
       setEmojiOpen(false);
 
-      requestAnimationFrame(() => {
+      moveFocus(() => {
         const node = document.getElementById("inbox-reply-input") as HTMLTextAreaElement | null;
-        if (!node) return;
-
-        node.focus();
         const caret = start + emoji.length;
-        node.setSelectionRange(caret, caret);
+        node?.setSelectionRange(caret, caret);
+        return node;
       });
     }
 
@@ -570,7 +572,12 @@ export const ThreadReplyComposer = observer(
                 </Button>
               </PopoverTrigger>
 
-              <PopoverContent align="start" aria-label={t("Inbox.compose.emojiPicker")} className="w-auto p-1.5">
+              <PopoverContent
+                align="start"
+                aria-label={t("Inbox.compose.emojiPicker")}
+                className="w-auto p-1.5"
+                onCloseAutoFocus={onEmojiCloseAutoFocus}
+              >
                 <div className="grid grid-cols-8 gap-0.5">
                   {COMPOSER_EMOJIS.map((emoji) => (
                     <button
