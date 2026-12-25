@@ -298,6 +298,12 @@ export function FooterContent({
                   {t("Footer.dpa")}
                 </AppLink>
               </li>
+
+              <li>
+                <AppLink appearance="unstyled" className={FOOTER_LINK_CLASS} href="/business-contacts">
+                  {t("Footer.businessContacts")}
+                </AppLink>
+              </li>
             </ul>
           </div>
         </div>
