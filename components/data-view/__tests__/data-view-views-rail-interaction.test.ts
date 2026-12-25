@@ -31,6 +31,7 @@ const harness = vi.hoisted(() => ({
   notices: [] as { message: string; details: string[] }[],
   deleteDataViewAction: vi.fn(),
   menuOpen: false,
+  menuOpenChange: { current: undefined as ((open: boolean) => void) | undefined },
   menuCloseAutoFocus: { current: undefined as ((event: Event) => void) | undefined },
   overlayCloseAutoFocus: { current: undefined as ((event: Event) => void) | undefined },
   routerPush: vi.fn(),
@@ -114,8 +115,17 @@ vi.mock("@/components/modal/responsive-overlay", () => ({
   },
 }));
 vi.mock("@/components/ui/dropdown-menu", () => ({
-  DropdownMenu: ({ children, open }: { children: ReactNode; open: boolean }) => {
+  DropdownMenu: ({
+    children,
+    open,
+    onOpenChange,
+  }: {
+    children: ReactNode;
+    open: boolean;
+    onOpenChange: (open: boolean) => void;
+  }) => {
     harness.menuOpen = open;
+    harness.menuOpenChange.current = onOpenChange;
     return createElement("div", null, children);
   },
   DropdownMenuContent: ({
@@ -928,6 +938,24 @@ describe("data view rail interaction", () => {
 
     act(() => byText(host, "DataView.views.resetChanges").click());
     expect(value.resetViewChanges).toHaveBeenCalledOnce();
+  });
+
+  it("keeps the entries of an open menu in place when the assistant's availability arrives late", () => {
+    harness.agent.enabled = false;
+    const value = store();
+    const host = render(value);
+    const withoutAi = ["DataView.views.duplicate", "DataView.views.copyLink"];
+
+    act(() => harness.menuOpenChange.current?.(true));
+    expect(harness.menuOpen).toBe(true);
+    harness.agent.enabled = true;
+    act(() => root?.render(createElement(DataViewViewsRail<Item>, { store: value })));
+    expect(menuLabels(host)).toEqual(withoutAi);
+
+    act(() => harness.menuOpenChange.current?.(false));
+    expect(harness.menuOpen).toBe(false);
+    act(() => harness.menuOpenChange.current?.(true));
+    expect(menuLabels(host)).toEqual(["DataView.views.askAi", ...withoutAi]);
   });
 
   it("keeps the view menu for the All tab's link when hosted chat is disabled", () => {
