@@ -53,7 +53,7 @@ export default async function OpenApiDocPage({ params }: { params: Promise<{ loc
     <>
       <PageContainer className="relative">
         <div className="flex flex-row items-start">
-          <aside className="hidden lg:flex w-72 shrink-0 self-start sticky top-0 h-full md:h-[calc(100dvh-8.125rem)] flex-col mr-6">
+          <aside className="hidden lg:flex w-72 shrink-0 self-start sticky top-0 h-full md:h-[calc(100dvh-8.125rem)] flex-col mr-6 print:hidden">
             <nav className="space-y-2 min-h-0 overflow-y-auto">
               <AppLink
                 className={cn(
@@ -96,14 +96,14 @@ export default async function OpenApiDocPage({ params }: { params: Promise<{ loc
             </nav>
           </aside>
 
-          <div className="-mx-1 min-w-0 flex-1 flex flex-col overflow-x-hidden px-1">
+          <div className="-mx-1 min-w-0 flex-1 flex flex-col overflow-x-hidden px-1 print:overflow-visible print:[&_.fd-scroll-container]:max-h-none">
             <header>
               <h1 className="text-x-3xl mb-4">{page.data.title}</h1>
             </header>
 
             <div
               className={cn(
-                "prose prose-sm prose-neutral dark:prose-invert max-w-none [&_.fd-codeblock]:mx-0 [&_.fd-codeblock]:w-full [&_pre]:mx-0 [&_pre]:w-full",
+                "prose prose-sm prose-neutral dark:prose-invert max-w-none [&_.fd-codeblock]:mx-0 [&_.fd-codeblock]:w-full [&_pre]:mx-0 [&_pre]:w-full print:[&_pre]:w-auto print:[&_pre]:whitespace-pre-wrap print:[&_pre]:wrap-anywhere",
                 FOCUS_PARTS_CLASS,
               )}
             >

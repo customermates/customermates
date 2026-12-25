@@ -34,17 +34,19 @@ export function TemplateCopyPrompt({ labels, prompt }: Props) {
   }
 
   return (
-    <div className="mk-card w-full overflow-hidden" data-template-prompt="">
+    <div className="mk-card w-full overflow-hidden print:overflow-visible" data-template-prompt="">
       <div className="p-4">
         <textarea
           readOnly
           aria-label={labels.promptLabel}
           className={cn(
-            "block h-112 w-full resize-none rounded-lg border border-border bg-muted p-4 text-left font-mono text-xs leading-relaxed text-foreground",
+            "block h-112 w-full resize-none rounded-lg border border-border bg-muted p-4 text-left font-mono text-xs leading-relaxed text-foreground print:hidden",
             FOCUS_EDGE_CLASS,
           )}
           value={prompt}
         />
+
+        <p className="hidden whitespace-pre-wrap font-mono text-xs leading-relaxed print:block">{prompt}</p>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3">

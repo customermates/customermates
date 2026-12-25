@@ -839,6 +839,16 @@
   }
 }
 
+/* nothing moves on paper: whatever enters or grows while the page scrolls stands where it ends, and a scene that would
+   look wrong without its animation has its resting state in "@media print, (prefers-reduced-motion: reduce)" */
+@media print {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+  }
+}
+
 @layer base {
   :root {
     --fd-layout-width: 1600px;
@@ -1151,7 +1161,7 @@ path:focus {
 }
 
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media screen and (prefers-reduced-motion: no-preference) {
     [data-step-progress]::after {
       position: absolute;
       z-index: 0;
@@ -1408,16 +1418,18 @@ path:focus {
   opacity: 1;
 }
 
-[data-in-view="playing"] .desk-intent-done {
-  opacity: 0;
-}
+@media screen {
+  [data-in-view="playing"] .desk-intent-done {
+    opacity: 0;
+  }
 
-[data-in-view="waiting"] .desk-reveal {
-  opacity: 0;
-}
+  [data-in-view="waiting"] .desk-reveal {
+    opacity: 0;
+  }
 
-[data-in-view="waiting"] .desk-intent-done {
-  opacity: 0;
+  [data-in-view="waiting"] .desk-intent-done {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1440,7 +1452,7 @@ path:focus {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media print, (prefers-reduced-motion: reduce) {
   .desk-intent-working {
     opacity: 0;
   }
@@ -2625,7 +2637,7 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media print, (prefers-reduced-motion: reduce) {
   .homepage-marquee {
     justify-content: center;
     -webkit-mask-image: none;
