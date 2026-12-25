@@ -31,7 +31,7 @@ export function isLoopbackBaseUrl(value: string): boolean {
 
 export function valueAfter(args: readonly string[], index: number, flag: string): string {
   const value = args[index + 1];
-  if (value === undefined || value.startsWith("--")) throw new Error(`${flag} needs a value`);
+  if (!value || value.startsWith("--")) throw new Error(`${flag} needs a value`);
   return value;
 }
 
