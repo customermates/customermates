@@ -107,7 +107,7 @@ describe("source-available licence boundary", () => {
   it("names the licence in the package manifests", () => {
     const manifest = JSON.parse(source("package.json")) as { license?: string };
 
-    expect(manifest.license).toBe("SEE LICENSE IN LICENSE.md");
+    expect(manifest.license).toBe("(SUL-1.0 AND LicenseRef-customermates-commercial)");
     for (const path of walkFiles(join(REPO_ROOT, "ee"), (file) => file.endsWith("package.json")))
       expect((JSON.parse(readFileSync(path, "utf8")) as { license?: string }).license).toBe(
         "LicenseRef-customermates-commercial",

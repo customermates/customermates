@@ -39,12 +39,9 @@ describe("the customermates-runner package", () => {
       files: string[];
       dependencies?: unknown;
     };
-    const rootManifest = JSON.parse(readFileSync(join(PACKAGE_ROOT, "..", "..", "package.json"), "utf8")) as {
-      license: string;
-    };
 
     expect(manifest.name).toBe("customermates-runner");
-    expect(manifest.license).toBe(rootManifest.license);
+    expect(manifest.license).toBe("SEE LICENSE IN LICENSE.md");
     expect(manifest.bin).toEqual({ "customermates-runner": "dist/cli.js" });
     expect(manifest.engines.node).toBe(">=24");
     expect(manifest.files).toContain("LICENSE.md");
