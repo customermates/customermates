@@ -1,5 +1,7 @@
 "use client";
 
+import type { AgentRunnerModalStore } from "./agent-runner-modal.store";
+
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
@@ -14,13 +16,15 @@ import { AppModal } from "@/components/modal/app-modal";
 import { Alert } from "@/components/shared/alert";
 import { CopyableCode } from "@/components/shared/copyable-code";
 import { AGENT_RUNNER_JOB_MINUTES, AGENT_RUNNER_LIMITS } from "@/features/agent-runners/agent-runner.schema";
-import { useRootStore } from "@/core/stores/root-store.provider";
 
 import { AgentRunnerCommandsView } from "./agent-runner-commands-view";
 
-export const AgentRunnerModal = observer(() => {
+type Props = {
+  store: AgentRunnerModalStore;
+};
+
+export const AgentRunnerModal = observer(({ store }: Props) => {
   const t = useTranslations();
-  const { agentRunnerModalStore: store } = useRootStore();
   const { createdToken, serverUrl } = store;
   const title = createdToken ? t("Runners.title") : t("Runners.addTitle");
   const jobMinuteItems = AGENT_RUNNER_JOB_MINUTES.choices.map((minutes) => ({

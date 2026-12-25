@@ -137,9 +137,8 @@ export class WorkspaceSetupStore {
 
   answerMissing = (id: string): boolean => this.missingShown && this.missingAnswers.includes(id);
 
-  showMissingAnswers = (message: string): boolean => {
+  showMissingAnswers = (): boolean => {
     this.missingShown = this.currentMissing.length > 0;
-    if (this.missingShown) toastZodErrorTree({ errors: [message] });
     return this.missingShown;
   };
 
@@ -176,8 +175,8 @@ export class WorkspaceSetupStore {
     this.followUpDrafts = { ...this.followUpDrafts, [id]: value };
   };
 
-  nextQuestion = (message: string, suggestedSteps: readonly string[] = []): boolean => {
-    if (this.isBusy || this.showMissingAnswers(message)) return false;
+  nextQuestion = (suggestedSteps: readonly string[] = []): boolean => {
+    if (this.isBusy || this.showMissingAnswers()) return false;
     if (this.currentQuestion.id === "mainSteps" && !this.answers.mainSteps && suggestedSteps.length)
       this.setAnswer("mainSteps", { format: "orderedList", items: suggestedSteps.map((label) => ({ label })) });
     this.missingShown = false;

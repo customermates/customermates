@@ -13,6 +13,7 @@ import { Plus } from "lucide-react";
 import { DataViewContent } from "@/components/data-view/data-view-content";
 import { DataViewPagination } from "@/components/data-view/header/data-view-pagination";
 import { ItemCount } from "@/components/data-view/item-count";
+import { useModalRegistration } from "@/components/modal/use-modal-registration";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { focusLost } from "@/components/ui/late-focus";
@@ -171,10 +172,7 @@ export const RecordEmbeddedRecords = observer(function RecordEmbeddedRecords({
     list.setParent(parent?.ref ?? null);
     list.hydrate(firstPage);
   }
-  useEffect(() => {
-    store.rootStore.registerModalStore(child);
-    return () => store.rootStore.unregisterModalStore(child);
-  }, [store, child]);
+  useModalRegistration(child);
   useEffect(() => {
     list.setPresentation(listPresentation());
     list.setParent(key ? (JSON.parse(key)[0] as RecordRef) : null);

@@ -16,6 +16,7 @@ import { MateIcon } from "@/components/mate/mate-icon";
 import { AutomationCanvas } from "@/components/automations/canvas/automation-canvas";
 import { AutomationDrawerShell } from "@/components/automations/canvas/automation-drawer-shell";
 import { AutomationReplayBanner } from "@/components/automations/canvas/automation-replay-summary";
+import { FormFieldError } from "@/components/forms/form-field-error";
 import { FormFooterActions } from "@/components/forms/form-footer-actions";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 import { Alert } from "@/components/shared/alert";
@@ -119,9 +120,7 @@ export const AutomationBuilderModal = observer(function AutomationBuilderModal({
       )}
 
       {form.effects.length === 0 && store.isFlagged("effects") && (
-        <p className="text-xs text-destructive" role="alert">
-          {t("Automations.builder.needsStep")}
-        </p>
+        <FormFieldError>{t("Automations.builder.needsStep")}</FormFieldError>
       )}
     </>
   );

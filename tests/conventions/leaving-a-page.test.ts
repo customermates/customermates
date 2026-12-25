@@ -4,7 +4,7 @@ import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
 import type { ModuleGraph } from "./module-graph";
-import { fixtureGraph, isTestFile, repositoryGraph, runtimeSpecifiers } from "./module-graph";
+import { fixtureGraph, isTestFile, repositoryGraph, runtimeTargets } from "./module-graph";
 import { UI_DIRECTORIES } from "./scan-directories";
 import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, readSourceText, walkFiles } from "./walk";
 
@@ -45,10 +45,7 @@ function holdsServerActions(source: ts.SourceFile): boolean {
 }
 
 function callsTheServer(graph: ModuleGraph, file: string): boolean {
-  return runtimeSpecifiers(graph.source(file)).some((specifier) => {
-    const target = graph.resolve(file, specifier);
-    return target !== undefined && /\.tsx?$/.test(target) && holdsServerActions(graph.source(target));
-  });
+  return runtimeTargets(graph, file).some((target) => holdsServerActions(graph.source(target)));
 }
 
 function directWaysOut(graph: ModuleGraph, file: string): string[] {

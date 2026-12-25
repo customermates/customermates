@@ -100,6 +100,8 @@ let root: Root;
 
 function rootStore(keys: AgentProviderKeyDto[], runners: ListedAgentRunner[]) {
   return {
+    registerModalStore: vi.fn(),
+    unregisterModalStore: vi.fn(),
     agentKeysStore: { items: keys, setItems: vi.fn(), canManage: true, busyId: null },
     agentKeyModalStore: { add: vi.fn() },
     agentRunnersStore: {
@@ -111,7 +113,6 @@ function rootStore(keys: AgentProviderKeyDto[], runners: ListedAgentRunner[]) {
       canChangeSettings: () => false,
       refresh: vi.fn(),
     },
-    agentRunnerModalStore: { add: vi.fn() },
     agentRunsStore: {
       items: [RUN],
       setPage: vi.fn(),

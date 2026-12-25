@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { relative } from "node:path";
 
-import { type ModuleGraph, fixtureGraph, repositoryGraph, runtimeSpecifiers } from "./module-graph";
+import { type ModuleGraph, fixtureGraph, repositoryGraph, runtimeTargets } from "./module-graph";
 import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, readSourceText, walkFiles } from "./walk";
 
 const TEST_FILE = /\.test\.tsx?$/;
@@ -12,9 +12,7 @@ const DATABASE_GATE = "tests/helpers/database-test.ts";
 const NOT_DATABASE_SUITES = new Set(["tests/helpers/__tests__/database-test.test.ts"]);
 
 function readsDatabaseGate(graph: ModuleGraph, file: string): boolean {
-  return runtimeSpecifiers(graph.source(file)).some(
-    (specifier) => specifier.includes("database-test") && graph.resolve(file, specifier) === DATABASE_GATE,
-  );
+  return runtimeTargets(graph, file).includes(DATABASE_GATE);
 }
 
 describe("database test suffix resolves the gate import from the syntax tree", () => {

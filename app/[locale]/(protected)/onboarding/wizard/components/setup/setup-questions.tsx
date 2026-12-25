@@ -10,6 +10,8 @@ import { useTranslations } from "next-intl";
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { ConfirmDialog } from "@/components/modal/confirm-dialog";
 import { Kbd } from "@/components/keyboard/shortcut-keys";
+import { fieldDescribedBy } from "@/components/forms/field-ids";
+import { FormFieldNotes } from "@/components/forms/form-field-notes";
 import { SelectableCard } from "@/components/forms/selectable-card";
 import { Button } from "@/components/ui/button";
 import { ButtonSpinner } from "@/components/ui/spinner";
@@ -50,11 +52,10 @@ function isTyping(target: EventTarget | null): boolean {
 }
 
 function useContinue() {
-  const t = useTranslations();
   const { workspaceSetupStore: store } = useRootStore();
   const steps = useSuggestedSteps();
   return () => {
-    if (store.nextQuestion(t("Common.errors.mustNotBeBlank"), steps)) runUserAction(store.showPlan);
+    if (store.nextQuestion(steps)) runUserAction(store.showPlan);
   };
 }
 
@@ -71,6 +72,8 @@ const ChoiceRows = observer(function ChoiceRows({
   const descriptor = partDescriptor(part, t, store.answers);
   const value = displayedAnswerValue(part, store.answers);
   const options = descriptor.format === "singleChoice" ? descriptor.options : [];
+  const domId = `setup-${part.id}`;
+  const error = store.answerMissing(part.id) ? t("Common.errors.mustNotBeBlank") : undefined;
   const pick = (id: string) => {
     store.setAnswer(part.id, { format: "singleChoice", value: id });
     if (numbered) advance();
@@ -90,28 +93,33 @@ const ChoiceRows = observer(function ChoiceRows({
   });
 
   return (
-    <RadioGroup
-      aria-invalid={store.answerMissing(part.id) || undefined}
-      aria-label={descriptor.label}
-      className="grid grid-cols-1 gap-2"
-      disabled={store.isBusy}
-      value={value?.format === "singleChoice" ? value.value : ""}
-      onValueChange={pick}
-    >
-      {options.map((option, index) => (
-        <SelectableCard
-          key={option.id}
-          centeredControl
-          disabled={store.isBusy}
-          id={`setup-${part.id}-${option.id}`}
-          label={option.label}
-          labelClassName={ROW_CLASS}
-          selectionMode="single"
-          value={option.id}
-          visual={numbered && index < 9 ? <KeyHint index={index} /> : undefined}
-        />
-      ))}
-    </RadioGroup>
+    <div className="space-y-1.5">
+      <RadioGroup
+        aria-describedby={fieldDescribedBy(domId, error)}
+        aria-invalid={Boolean(error)}
+        aria-label={descriptor.label}
+        className="grid grid-cols-1 gap-2"
+        disabled={store.isBusy}
+        value={value?.format === "singleChoice" ? value.value : ""}
+        onValueChange={pick}
+      >
+        {options.map((option, index) => (
+          <SelectableCard
+            key={option.id}
+            centeredControl
+            disabled={store.isBusy}
+            id={`${domId}-${option.id}`}
+            label={option.label}
+            labelClassName={ROW_CLASS}
+            selectionMode="single"
+            value={option.id}
+            visual={numbered && index < 9 ? <KeyHint index={index} /> : undefined}
+          />
+        ))}
+      </RadioGroup>
+
+      <FormFieldNotes domId={domId} error={error} />
+    </div>
   );
 });
 
@@ -132,58 +140,69 @@ const CheckRows = observer(function CheckRows({
     ? options
     : options.filter((option, index) => index < VISIBLE_CHOICES || values.includes(option.id));
   const hidden = options.length - shown.length;
+  const domId = `setup-${part.id}`;
+  const error = store.answerMissing(part.id) ? t("Common.errors.mustNotBeBlank") : undefined;
   const answer = multipleChoiceAnswer(values, custom, (next) => store.setAnswer(part.id, next));
 
   return (
-    <div aria-label={descriptor.label} className="flex flex-col gap-2" role="group">
-      {shown.map((option) => (
-        <SelectableCard
-          key={option.id}
-          centeredControl
-          checked={values.includes(option.id)}
-          disabled={store.isBusy}
-          id={`setup-${part.id}-${option.id}`}
-          label={option.label}
-          labelClassName={ROW_CLASS}
-          selectionMode="multiple"
-          onCheckedChange={(checked) => answer.toggle(option.id, checked)}
-        />
-      ))}
-
-      {custom.map((entry, index) => (
-        <SelectableCard
-          key={entry}
-          centeredControl
-          checked
-          disabled={store.isBusy}
-          id={`setup-${part.id}-custom-${index}`}
-          label={entry}
-          labelClassName={ROW_CLASS}
-          selectionMode="multiple"
-          onCheckedChange={(checked) => {
-            if (!checked) answer.removeCustom(entry);
-          }}
-        />
-      ))}
-
-      <div className="flex flex-wrap items-center gap-2">
-        {hidden > 0 ? (
-          <Button
+    <div className="space-y-1.5">
+      <div
+        aria-describedby={fieldDescribedBy(domId, error)}
+        aria-label={descriptor.label}
+        className="flex flex-col gap-2"
+        role="group"
+      >
+        {shown.map((option) => (
+          <SelectableCard
+            key={option.id}
+            centeredControl
+            checked={values.includes(option.id)}
             disabled={store.isBusy}
-            id={`setup-${part.id}-more`}
-            size="sm"
-            type="button"
-            variant="link"
-            onClick={() => setExpanded(true)}
-          >
-            {t("WorkspaceSetup.interview.showMore", { count: hidden })}
-          </Button>
-        ) : null}
+            id={`${domId}-${option.id}`}
+            label={option.label}
+            labelClassName={ROW_CLASS}
+            selectionMode="multiple"
+            onCheckedChange={(checked) => answer.toggle(option.id, checked)}
+          />
+        ))}
 
-        {part.allowCustom && answer.canAddCustom ? (
-          <SetupCustomEntry disabled={store.isBusy} onAdd={answer.addCustom} />
-        ) : null}
+        {custom.map((entry, index) => (
+          <SelectableCard
+            key={entry}
+            centeredControl
+            checked
+            disabled={store.isBusy}
+            id={`${domId}-custom-${index}`}
+            label={entry}
+            labelClassName={ROW_CLASS}
+            selectionMode="multiple"
+            onCheckedChange={(checked) => {
+              if (!checked) answer.removeCustom(entry);
+            }}
+          />
+        ))}
+
+        <div className="flex flex-wrap items-center gap-2">
+          {hidden > 0 ? (
+            <Button
+              disabled={store.isBusy}
+              id={`${domId}-more`}
+              size="sm"
+              type="button"
+              variant="link"
+              onClick={() => setExpanded(true)}
+            >
+              {t("WorkspaceSetup.interview.showMore", { count: hidden })}
+            </Button>
+          ) : null}
+
+          {part.allowCustom && answer.canAddCustom ? (
+            <SetupCustomEntry disabled={store.isBusy} onAdd={answer.addCustom} />
+          ) : null}
+        </div>
       </div>
+
+      <FormFieldNotes domId={domId} error={error} />
     </div>
   );
 });

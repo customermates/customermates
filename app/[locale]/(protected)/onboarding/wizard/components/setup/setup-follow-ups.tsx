@@ -54,8 +54,7 @@ export const SetupFollowUpsFooter = observer(function SetupFollowUpsFooter() {
         id="setup-follow-ups-continue"
         type="button"
         onClick={() => {
-          if (store.showMissingAnswers(t("Common.errors.mustNotBeBlank")))
-            focusFirstInvalidField(document.getElementById("setup-follow-ups"));
+          if (store.showMissingAnswers()) focusFirstInvalidField(document.getElementById("setup-follow-ups"));
           else runUserAction(store.confirmFollowUps);
         }}
       >

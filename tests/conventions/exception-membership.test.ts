@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   REGISTRY_FILES,
+  longerPlaceLists,
   membershipAdditions,
   registrySourceAdditions,
   reviewedAdditionsWithoutFollowUp,
@@ -14,7 +15,7 @@ import {
   unreviewedExceptionAdditions,
 } from "./exception-membership";
 import { exceptionNamedConstants, registryMembers } from "./exception-registry";
-import { REVIEW_BASE_SHA, readBaseSource, reviewBaseSha } from "./review-base";
+import { REVIEW_BASE_SHA, readBaseSource, readMergeBaseSource, reviewBaseSha } from "./review-base";
 import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS } from "./walk";
 
 const gitRuns = vi.hoisted(() => [] as string[][]);
@@ -113,7 +114,7 @@ describe("exception registries are read from their syntax, never executed", () =
   });
 });
 
-describe("exception membership compares the head against the review base", () => {
+describe("exception membership compares the head against the review base", { timeout: REPO_SCAN_TIMEOUT_MS }, () => {
   const registry = { name: "KEYED_FIXTURE" };
 
   it("reports added members, including a replacement that keeps the size", () => {
@@ -193,6 +194,11 @@ describe("the review base must be available", () => {
     expect(readBaseSource("tests/conventions/no-such-file.test.ts")).toBeUndefined();
   });
 
+  it("reads a file as it was where this change started, and nothing for a new one", () => {
+    expect(readMergeBaseSource("tests/conventions/review-base.ts")).toContain("export function mergeBaseSha()");
+    expect(readMergeBaseSource("tests/conventions/no-such-file.test.ts")).toBeUndefined();
+  });
+
   it("fails clearly when the base commit is missing or malformed", () => {
     process.env.CONVENTION_REVIEW_BASE = "0123456789abcdef0123456789abcdef01234567";
     expect(() => reviewBaseSha()).toThrow(/is not available in this clone/);
@@ -228,7 +234,11 @@ describe("exception membership may only shrink (owner 2026-10-08)", () => {
     REPO_SCAN_TIMEOUT_MS,
   );
 
-  it("names the follow-up item or the unresolved policy reason of every reviewed addition", () => {
+  it("lets the lists of open places get shorter only", () => {
+    expect(longerPlaceLists()).toEqual([]);
+  });
+
+  it("names the follow-up item, the open question or the reason that stays of every reviewed addition", () => {
     expect(reviewedAdditionsWithoutFollowUp()).toEqual([]);
   });
 

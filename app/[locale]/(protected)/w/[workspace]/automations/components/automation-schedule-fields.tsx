@@ -19,7 +19,7 @@ import { Choose, FieldRow, Labeled, TimeZonePicker } from "./automation-builder-
 
 type Props = {
   trigger: AutomationDraft["trigger"];
-  invalid: boolean;
+  errorId?: string;
   onChange: (patch: Partial<AutomationDraft["trigger"]>) => void;
 };
 
@@ -35,7 +35,7 @@ function clockTime(date: Date): string {
   return `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
 }
 
-export function AutomationScheduleFields({ trigger, invalid, onChange }: Props) {
+export function AutomationScheduleFields({ trigger, errorId, onChange }: Props) {
   const t = useTranslations();
   const choose = t("AutomationRules.builder.choose");
   const schedule = scheduleFromCron(trigger.cronExpression);
@@ -122,7 +122,8 @@ export function AutomationScheduleFields({ trigger, invalid, onChange }: Props) 
         {preset === "custom" && (
           <Labeled label={t("AutomationRules.builder.cronExpression")}>
             <Input
-              aria-invalid={invalid || undefined}
+              aria-describedby={errorId}
+              aria-invalid={errorId ? true : undefined}
               placeholder="0 9 * * 1-5"
               value={trigger.cronExpression}
               onChange={(event) => onChange({ cronExpression: event.target.value })}

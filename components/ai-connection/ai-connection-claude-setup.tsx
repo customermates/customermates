@@ -90,7 +90,6 @@ export const AiConnectionClaudeSetup = observer(function AiConnectionClaudeSetup
 
       {method === "local" ? (
         <div
-          aria-invalid={store.hasError || undefined}
           className={cn(
             "flex flex-col gap-3 rounded-xl border bg-muted p-4",
             store.hasError && "border-destructive bg-destructive/5",

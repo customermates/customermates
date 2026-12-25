@@ -1,9 +1,7 @@
-import { join, relative } from "node:path";
-
-import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
-import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, parseSource, readSourceText, walkFiles } from "./walk";
+import { WHOLE_MODULE, fixtureGraph, referencesTo, repositoryGraph } from "./module-graph";
+import { REPO_SCAN_TIMEOUT_MS, isTestPath, repoFiles } from "./walk";
 
 const TENANT_CONTEXT_MODULE = /(^|\/)tenant-context$/;
 const BACKGROUND_TENANT_MODULE = /(^|\/)background-tenant$/;
@@ -30,8 +28,6 @@ const AUTHENTICATED_TENANT_ENTRYPOINTS = [
   "features/workspace/withdraw-workspace-request.interactor.ts",
 ];
 
-const TENANT_ENTRYPOINTS = AUTHENTICATED_TENANT_ENTRYPOINTS;
-
 const UNAUTHENTICATED_TENANT_EXCEPTIONS = new Map([
   [
     "scripts/record-scale-engine-local.ts",
@@ -48,145 +44,58 @@ const TOKEN_VERIFIED_STORED_USER_ENTRYPOINTS = [
   "features/record-files/record-file-grant-tenant.ts",
 ];
 
-function isTestPath(path: string) {
-  return path.includes("__tests__") || path.startsWith("tests/");
+const sourceFiles = repoFiles(
+  ["app", "components", "features", "ee", "core", "workflows", "scripts"],
+  /\.tsx?$/,
+).filter((file) => !isTestPath(file));
+
+/** The files that take a function of a module at run time, by its name or together with everything else in there. */
+function importersOf(module: RegExp, name: string, files = sourceFiles, graph = repositoryGraph()): string[] {
+  const found = referencesTo(module, files, graph).filter(({ names }) =>
+    names.some((taken) => taken.name === name || taken.name === WHOLE_MODULE),
+  );
+  return [...new Set(found.map(({ file }) => file))].sort();
 }
 
-function sourceFiles() {
-  return walkFiles(REPO_ROOT, (path) => /\.(ts|tsx)$/.test(path))
-    .map((path) => relative(REPO_ROOT, path))
-    .filter((file) => /^(app|components|features|ee|core|workflows|scripts)\//.test(file))
-    .filter((file) => !isTestPath(file));
-}
-
-const WHOLE_MODULE = "*";
-
-function dynamicImportNames(call: ts.CallExpression) {
-  const awaited = ts.isAwaitExpression(call.parent) ? call.parent : undefined;
-  const declaration = awaited && ts.isVariableDeclaration(awaited.parent) ? awaited.parent : undefined;
-  if (!declaration || !ts.isObjectBindingPattern(declaration.name)) return [WHOLE_MODULE];
-  return declaration.name.elements.map((element) => (element.propertyName ?? element.name).getText());
-}
-
-function valueImportsOf(file: string) {
-  const path = join(REPO_ROOT, file);
-  const source = parseSource(path, readSourceText(path), ts.ScriptKind.TS);
-  const found: { specifier: string; name: string; line: number }[] = [];
-  const lineOf = (node: ts.Node) => ts.getLineAndCharacterOfPosition(source, node.getStart(source)).line + 1;
-
-  for (const statement of source.statements) {
-    if (ts.isExportDeclaration(statement) && statement.moduleSpecifier && ts.isStringLiteral(statement.moduleSpecifier)) {
-      if (statement.isTypeOnly) continue;
-      const specifier = statement.moduleSpecifier.text;
-      const clause = statement.exportClause;
-      const names =
-        clause && ts.isNamedExports(clause)
-          ? clause.elements.filter((element) => !element.isTypeOnly).map((element) => (element.propertyName ?? element.name).text)
-          : [WHOLE_MODULE];
-      for (const name of names) found.push({ specifier, name, line: lineOf(statement.moduleSpecifier) });
-      continue;
-    }
-
-    if (!ts.isImportDeclaration(statement)) continue;
-
-    const clause = statement.importClause;
-    if (!clause || clause.isTypeOnly) continue;
-    if (!clause.namedBindings || !ts.isStringLiteral(statement.moduleSpecifier)) continue;
-
-    const specifier = statement.moduleSpecifier.text;
-    const line = lineOf(statement.moduleSpecifier);
-
-    if (ts.isNamespaceImport(clause.namedBindings)) {
-      found.push({ specifier, name: WHOLE_MODULE, line });
-      continue;
-    }
-
-    for (const element of clause.namedBindings.elements) {
-      if (element.isTypeOnly) continue;
-      found.push({ specifier, name: (element.propertyName ?? element.name).text, line });
-    }
-  }
-
-  const visit = (node: ts.Node) => {
-    if (
-      ts.isCallExpression(node) &&
-      node.expression.kind === ts.SyntaxKind.ImportKeyword &&
-      node.arguments[0] &&
-      ts.isStringLiteral(node.arguments[0])
-    )
-      for (const name of dynamicImportNames(node))
-        found.push({ specifier: node.arguments[0].text, name, line: lineOf(node) });
-    ts.forEachChild(node, visit);
-  };
-  visit(source);
-
-  return found;
-}
-
-function importersOf(modulePattern: RegExp, symbol: string) {
-  return sourceFiles().filter((file) =>
-    valueImportsOf(file).some(
-      (entry) => modulePattern.test(entry.specifier) && (entry.name === symbol || entry.name === WHOLE_MODULE),
-    ),
-  );
-}
-
-describe("background tenant boundary", () => {
-  it(
-    "only authenticated entrypoints assume a tenant identity",
-    () => {
-      const violations = importersOf(TENANT_CONTEXT_MODULE, "runWithTenant")
-        .filter((file) => !TENANT_ENTRYPOINTS.includes(file) && !UNAUTHENTICATED_TENANT_EXCEPTIONS.has(file))
-        .map(
-          (file) =>
-            `${file} value-imports runWithTenant. Assuming a tenant identity is limited to entrypoints that derive the user from an authenticated source; load a user by id only through runAsBackgroundTenant.`,
-        );
-
-      expect(violations, violations.join("\n")).toEqual([]);
-    },
-    REPO_SCAN_TIMEOUT_MS,
-  );
-
-  it(
-    "only workflows act as a background tenant",
-    () => {
-      const violations = importersOf(BACKGROUND_TENANT_MODULE, "runAsBackgroundTenant")
-        .filter((file) => file !== BACKGROUND_TENANT_DEFINITION)
-        .filter((file) => !file.startsWith(BACKGROUND_TENANT_CALLER_PREFIX))
-        .map((file) => `${file} value-imports runAsBackgroundTenant outside ${BACKGROUND_TENANT_CALLER_PREFIX}`);
-
-      expect(violations, violations.join("\n")).toEqual([]);
-    },
-    REPO_SCAN_TIMEOUT_MS,
-  );
-
-  it(
-    "runs as a stored user only behind a verified link or subscription token",
-    () => {
-      expect(importersOf(BACKGROUND_TENANT_MODULE, "runAsStoredUser").sort()).toEqual(
-        TOKEN_VERIFIED_STORED_USER_ENTRYPOINTS,
-      );
-    },
-    REPO_SCAN_TIMEOUT_MS,
-  );
-
-  it(
-    "sees the identity-assuming surface it is meant to guard",
-    () => {
-      expect(sourceFiles().length).toBeGreaterThan(100);
-      expect(importersOf(TENANT_CONTEXT_MODULE, "runWithTenant").sort()).toEqual(
-        [...TENANT_ENTRYPOINTS, ...UNAUTHENTICATED_TENANT_EXCEPTIONS.keys()].sort(),
-      );
-      expect(valueImportsOf(BACKGROUND_TENANT_DEFINITION).some((entry) => entry.name === "runWithTenant")).toBe(true);
-    },
-    REPO_SCAN_TIMEOUT_MS,
-  );
-
-  it("sees a dynamic import of a tenant module", () => {
+describe("background tenant boundary", { timeout: REPO_SCAN_TIMEOUT_MS }, () => {
+  it("only authenticated entrypoints assume a tenant identity", () => {
     expect(
-      valueImportsOf("scripts/record-scale-engine-local.ts").some(
-        (entry) => TENANT_CONTEXT_MODULE.test(entry.specifier) && entry.name === WHOLE_MODULE,
-      ),
-    ).toBe(true);
+      importersOf(TENANT_CONTEXT_MODULE, "runWithTenant"),
+      "Assuming a tenant identity is limited to entrypoints that derive the user from an authenticated source; load a user by id only through runAsBackgroundTenant.",
+    ).toEqual([...AUTHENTICATED_TENANT_ENTRYPOINTS, ...UNAUTHENTICATED_TENANT_EXCEPTIONS.keys()].sort());
+  });
+
+  it("only workflows act as a background tenant", () => {
+    const callers = importersOf(BACKGROUND_TENANT_MODULE, "runAsBackgroundTenant");
+    const others = callers.filter(
+      (file) => file !== BACKGROUND_TENANT_DEFINITION && !file.startsWith(BACKGROUND_TENANT_CALLER_PREFIX),
+    );
+
+    expect(callers).not.toEqual([]);
+    expect(others, `these files call runAsBackgroundTenant outside ${BACKGROUND_TENANT_CALLER_PREFIX}`).toEqual([]);
+  });
+
+  it("runs as a stored user only behind a verified link or subscription token", () => {
+    expect(importersOf(BACKGROUND_TENANT_MODULE, "runAsStoredUser")).toEqual(TOKEN_VERIFIED_STORED_USER_ENTRYPOINTS);
+  });
+
+  it("sees every way to take the function and lets types and other functions pass", () => {
+    const files = {
+      "features/by-name.ts": 'import { runWithTenant as run } from "@/core/decorators/tenant-context";\n',
+      "features/later.ts": 'const { runWithTenant } = await import("@/core/decorators/tenant-context");\n',
+      "features/later-whole.ts": 'const tenant = await import("./tenant-context");\n',
+      "features/other.ts": 'import { getTenantUser } from "@/core/decorators/tenant-context";\n',
+      "features/passed-on.ts": 'export { runWithTenant } from "../core/decorators/tenant-context";\n',
+      "features/type.ts": 'import type { runWithTenant } from "@/core/decorators/tenant-context";\n',
+      "features/whole.ts": 'import * as tenant from "@/core/decorators/tenant-context";\n',
+    };
+
+    expect(importersOf(TENANT_CONTEXT_MODULE, "runWithTenant", Object.keys(files), fixtureGraph(files))).toEqual([
+      "features/by-name.ts",
+      "features/later-whole.ts",
+      "features/later.ts",
+      "features/passed-on.ts",
+      "features/whole.ts",
+    ]);
   });
 });

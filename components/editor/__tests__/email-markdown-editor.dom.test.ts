@@ -5,9 +5,11 @@ import { act, createElement, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { focusFirstInvalidField } from "@/components/forms/focus-first-invalid-field";
 import { defaultEmailSettings } from "@/ee/messaging/email-settings";
 import { EMAIL_STYLES } from "@/ee/messaging/email-styles";
 import { renderEmailMarkdown } from "@/ee/messaging/outbound/render-signature";
+import { reasonsOfInvalidControls } from "@/tests/helpers/invalid-controls";
 
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string) => key,
@@ -42,7 +44,13 @@ afterEach(async () => {
   document.body.innerHTML = "";
 });
 
-async function renderEditor(root: Root, value: string, onChange: (value: string) => void, disabled = false) {
+async function renderEditor(
+  root: Root,
+  value: string,
+  onChange: (value: string) => void,
+  disabled = false,
+  wrong?: { ariaDescribedBy: string; invalid: true },
+) {
   await act(async () => {
     root.render(
       createElement(EmailMarkdownEditor, {
@@ -52,6 +60,7 @@ async function renderEditor(root: Root, value: string, onChange: (value: string)
         placeholder: "Write",
         value,
         onChange,
+        ...wrong,
       }),
     );
     await Promise.resolve();
@@ -195,5 +204,73 @@ describe("EmailMarkdownEditor", () => {
 
     expect(container.querySelector(".ProseMirror")?.textContent).toBe("");
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("marks the text as wrong with its reason, so that the cursor goes there and not into the toolbar", async () => {
+    HTMLElement.prototype.scrollIntoView = vi.fn();
+    const container = document.createElement("div");
+    document.body.append(container);
+    const root = createRoot(container);
+    roots.add(root);
+
+    await renderEditor(root, "Plain", vi.fn(), false, { ariaDescribedBy: "body-error", invalid: true });
+    const text = container.querySelector(".ProseMirror");
+    expect([...container.querySelectorAll('[aria-invalid="true"]')]).toEqual([text]);
+    expect(text?.getAttribute("aria-describedby")).toBe("body-error");
+
+    focusFirstInvalidField(container);
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    expect(document.activeElement).toBe(text);
+
+    await renderEditor(root, "Plain", vi.fn());
+    expect(container.querySelector('[aria-invalid="true"], [aria-describedby]')).toBeNull();
+  });
+
+  it("says below the address of a link why it cannot be used", async () => {
+    const container = document.createElement("div");
+    document.body.append(container);
+    const root = createRoot(container);
+    roots.add(root);
+    await renderEditor(root, "Plain", vi.fn());
+
+    await act(async () => {
+      container.querySelector<HTMLButtonElement>("button[aria-label='Editor.link']")?.click();
+      await Promise.resolve();
+    });
+    const address = document.querySelector<HTMLInputElement>("input[type='url']");
+    if (!address) throw new Error("Missing address field");
+    const type = (value: string) =>
+      act(() => {
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(address, value);
+        address.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+
+    const expectTheReason = () => {
+      expect(reasonsOfInvalidControls(document)).toEqual(["Common.errors.invalidUrl"]);
+      expect(document.querySelector('[role="alert"]')?.textContent).toBe("Common.errors.invalidUrl");
+    };
+    const expectNoReason = () => {
+      expect(reasonsOfInvalidControls(document)).toEqual([]);
+      expect(address.hasAttribute("aria-describedby")).toBe(false);
+    };
+
+    type("exam");
+    expectNoReason();
+
+    act(() => {
+      address.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, key: "Enter" }));
+    });
+    expectTheReason();
+
+    type("example.com");
+    expectNoReason();
+
+    type("javascript:alert(1)");
+    expectNoReason();
+
+    act(() => {
+      address.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+    });
+    expectTheReason();
   });
 });
