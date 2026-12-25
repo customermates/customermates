@@ -1,6 +1,8 @@
 import { TZDate } from "@date-fns/tz";
 import { addDays } from "date-fns";
 
+import { MINUTE_MS } from "@/core/utils/date";
+
 export const MIN_ROUTINE_INTERVAL_MINUTES = 15;
 export const DEFAULT_ROUTINE_TIMEZONE = "UTC";
 
@@ -149,7 +151,7 @@ export function smallestIntervalMinutes(cron: ParsedCron, from: Date, timeZone: 
     const next = nextCronOccurrence(cron, previous, timeZone);
     if (!next) break;
 
-    smallest = Math.min(smallest, (next.getTime() - previous.getTime()) / 60_000);
+    smallest = Math.min(smallest, (next.getTime() - previous.getTime()) / MINUTE_MS);
     previous = next;
   }
 

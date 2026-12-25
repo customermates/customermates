@@ -1,6 +1,6 @@
 import type { CompleteOnboardingSetupStepRepo } from "./complete-onboarding-setup-step.repo";
 import type { RouteGuardService } from "@/features/auth/route-guard.service";
-import type { Redirect } from "@/core/auth/auth-outcome";
+import type { ActionOutcome } from "@/core/auth/auth-outcome";
 import type { OnboardingFunnelRepo } from "@/features/onboarding-funnel/onboarding-funnel.repo";
 
 import { runWithTenant } from "@/core/decorators/tenant-context";
@@ -16,7 +16,7 @@ export class CompleteOnboardingSetupStepInteractor {
     private funnel?: Pick<OnboardingFunnelRepo, "recordFunnelEvent">,
   ) {}
 
-  async invoke(): Promise<{ ok: true; data: { completed: true } } | Redirect> {
+  async invoke(): ActionOutcome<{ completed: true }> {
     const resolution = await this.routeGuardService.resolveAccountState();
     if (resolution.state !== "onboarding") return redirectTo(accountStateRedirect(resolution.state) ?? "/");
     const user = resolution.user;

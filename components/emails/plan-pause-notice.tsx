@@ -1,9 +1,7 @@
+import type { EmailLayoutSharedProps } from "@/components/emails/base/email-layout";
+
 import enMessages from "@/i18n/locales/en.json";
-import { EmailButton } from "@/components/emails/base/email-button";
-import { EmailLayout, type EmailLayoutSharedProps } from "@/components/emails/base/email-layout";
-import { EmailLink } from "@/components/emails/base/email-link";
-import { EmailSection } from "@/components/emails/base/email-section";
-import { EmailText } from "@/components/emails/base/email-text";
+import { NoticeEmail } from "@/components/emails/base/notice-email";
 import { PREVIEW_EMAIL_LAYOUT_PROPS } from "@/components/emails/preview-layout-props";
 import { env } from "@/env";
 
@@ -21,40 +19,14 @@ type Props = EmailLayoutSharedProps & {
   href?: string;
 };
 
-export default function PlanPauseNotice({
-  greeting,
-  body,
-  kept,
-  cta,
-  scheduleFallback,
-  signoff,
-  subject,
-  title,
-  href,
-  ...layoutProps
-}: Props) {
-  const resolvedHref = href ?? SIGN_IN_HREF;
-
+export default function PlanPauseNotice({ greeting, body, kept, cta, scheduleFallback, href, ...notice }: Props) {
   return (
-    <EmailLayout {...layoutProps} preview={subject} title={title}>
-      <EmailText>{greeting}</EmailText>
-
-      <EmailText>{body}</EmailText>
-
-      <EmailText>{kept}</EmailText>
-
-      <EmailSection>
-        <EmailButton href={resolvedHref}>{cta}</EmailButton>
-      </EmailSection>
-
-      <EmailText muted>
-        {scheduleFallback}
-
-        <EmailLink href={resolvedHref}>{resolvedHref}</EmailLink>
-      </EmailText>
-
-      <EmailText preLine>{signoff}</EmailText>
-    </EmailLayout>
+    <NoticeEmail
+      {...notice}
+      button={{ label: cta, href: href ?? SIGN_IN_HREF }}
+      linkIntro={scheduleFallback}
+      paragraphs={[greeting, body, kept]}
+    />
   );
 }
 

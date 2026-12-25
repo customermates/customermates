@@ -241,7 +241,7 @@ function dataViewStores(): string[] {
     (path) =>
       /\.store\.tsx?$/.test(path) &&
       !path.includes("/__tests__/") &&
-      readFileSync(path, "utf8").includes("extends BaseDataViewStore"),
+      /\bextends (?:BaseDataViewStore|OperatorListStore)\b/.test(readFileSync(path, "utf8")),
   ).map((path) => relative(REPO_ROOT, path));
 }
 

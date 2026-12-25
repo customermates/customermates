@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { SWITCH_KIT_CHECKED_ON, SWITCH_KIT_TOOLS } from "@/components/marketing/templates/switch-kit-tools";
-import { TEMPLATE_FAMILIES } from "@/core/templates/template-spec.schema";
+import { TEMPLATE_FAMILIES } from "@/features/templates/template-spec.schema";
 import { MARKETING_LOCALES } from "@/i18n/locale-registry";
 
 const ROOT = process.cwd();

@@ -1,8 +1,7 @@
+import type { EmailLayoutSharedProps } from "@/components/emails/base/email-layout";
+
 import enMessages from "@/i18n/locales/en.json";
-import { EmailButton } from "@/components/emails/base/email-button";
-import { EmailLayout, type EmailLayoutSharedProps } from "@/components/emails/base/email-layout";
-import { EmailSection } from "@/components/emails/base/email-section";
-import { EmailText } from "@/components/emails/base/email-text";
+import { NoticeEmail } from "@/components/emails/base/notice-email";
 import { PREVIEW_EMAIL_LAYOUT_PROPS } from "@/components/emails/preview-layout-props";
 import { env } from "@/env";
 
@@ -18,28 +17,14 @@ type Props = EmailLayoutSharedProps & {
   href?: string;
 };
 
-export default function AccountAccessRevoked({
-  greeting,
-  body,
-  cta,
-  signoff,
-  subject,
-  title,
-  href,
-  ...layoutProps
-}: Props) {
+export default function AccountAccessRevoked({ greeting, body, cta, signoff, href, ...notice }: Props) {
   return (
-    <EmailLayout {...layoutProps} preview={subject} title={title}>
-      <EmailText>{greeting}</EmailText>
-
-      <EmailText>{body}</EmailText>
-
-      <EmailSection>
-        <EmailButton href={href ?? FORGOT_PASSWORD_HREF}>{cta}</EmailButton>
-      </EmailSection>
-
-      <EmailText muted>{signoff}</EmailText>
-    </EmailLayout>
+    <NoticeEmail
+      {...notice}
+      button={{ label: cta, href: href ?? FORGOT_PASSWORD_HREF }}
+      note={signoff}
+      paragraphs={[greeting, body]}
+    />
   );
 }
 

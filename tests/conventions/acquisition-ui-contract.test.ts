@@ -15,10 +15,10 @@ describe("public acquisition UI contract", () => {
     const staticLayout = source("app/[locale]/(static)/layout.tsx");
     const contactPage = source("app/[locale]/(static)/contact/page.tsx");
 
-    expect(localeLayout).toContain("<PublicAdAttributionConsentCard />");
+    expect(localeLayout).toContain("<PublicAdAttributionConsent />");
     expect(localeLayout).toContain('env.APP_MODE === "cloud" && isContentLocale(locale)');
-    expect(staticLayout).not.toContain("PublicAdAttributionConsentCard");
-    expect(contactPage).not.toContain("PublicAdAttributionConsentCard");
+    expect(staticLayout).not.toContain("PublicAdAttributionConsent");
+    expect(contactPage).not.toContain("PublicAdAttributionConsent");
   });
 
   it("uses the current marketing system for shared heroes and closing panels", () => {
@@ -108,7 +108,7 @@ describe("public acquisition UI contract", () => {
   it("keeps the contact form personal without adding another contact card", () => {
     const form = source("app/[locale]/(static)/contact/contact-form.tsx");
 
-    expect(form).toContain("<AppImage");
+    expect(form).toContain("<ThemedImage");
     expect(form).toContain('src="benjamin-wagner.png"');
     expect(form).toContain('sizes="48px"');
     expect(form).toContain("ContactPage.form.founderName");
@@ -284,7 +284,7 @@ describe("public acquisition UI contract", () => {
   it("shows hubs, posts, templates and related pages in one link card without a picture", () => {
     const card = source("components/marketing/link-card.tsx");
     expect(card).toContain("mk-card mk-card-interactive");
-    expect(card).not.toContain("AppImage");
+    expect(card).not.toContain("ThemedImage");
     expect(card).not.toContain("placeholderLabel");
 
     for (const user of [
@@ -307,7 +307,7 @@ describe("public acquisition UI contract", () => {
 
   it("keeps the blog header text-led and delegates social imagery to the generated OG schema", () => {
     const blog = source("app/[locale]/(static)/blog/[slug]/page.tsx");
-    const heading = blog.indexOf('<h1 className="mk-display m-0 max-w-[48rem]">');
+    const heading = blog.indexOf('<h1 className="mk-display m-0 max-w-3xl">');
     const timestamp = blog.indexOf("<time", heading);
 
     expect(heading).toBeGreaterThan(-1);

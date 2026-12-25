@@ -11,6 +11,7 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { failRateLimit, failUnavailable } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { HOUR_MS, MINUTE_MS } from "@/core/utils/date";
 import type { Data, Validated } from "@/core/validation/validation.utils";
 import ContactInquiry from "@/components/emails/contact-inquiry";
 import { DEFAULT_EMAIL_LAYOUT_COPY } from "@/components/emails/base/email-layout-copy";
@@ -18,8 +19,8 @@ import { env } from "@/env";
 import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
 
 export const CONTACT_INQUIRY_LIMITS = {
-  perVisitor: { capacity: 3, windowMs: 10 * 60 * 1000 },
-  overall: { capacity: 30, windowMs: 60 * 60 * 1000 },
+  perVisitor: { capacity: 3, windowMs: 10 * MINUTE_MS },
+  overall: { capacity: 30, windowMs: HOUR_MS },
 } as const;
 
 const OVERALL_KEY = "contact-inquiries";

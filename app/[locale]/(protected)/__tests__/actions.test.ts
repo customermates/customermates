@@ -3,8 +3,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createZodError } from "@/core/validation/validation.utils";
 
 const invokes = vi.hoisted(() => ({
-  activities: vi.fn(),
-  activityThreadOptions: vi.fn(),
   connectedAccounts: vi.fn(),
 }));
 
@@ -16,8 +14,6 @@ vi.mock("next-intl/server", () => ({
 }));
 
 vi.mock("@/core/di", () => ({
-  getGetActivitiesInteractor: () => ({ invoke: invokes.activities }),
-  getGetActivityThreadOptionsInteractor: () => ({ invoke: invokes.activityThreadOptions }),
   getGetMyConnectedAccountsInteractor: () => ({ invoke: invokes.connectedAccounts }),
 }));
 

@@ -50,7 +50,7 @@ vi.mock("@/components/data-view/use-data-view-sync", () => ({
   useDataViewSync: harness.sync,
 }));
 
-vi.mock("@/components/data-view/header/display-options", () => ({
+vi.mock("@/components/data-view/header/data-view-display-options", () => ({
   DataViewDisplayOptions: () => null,
   displayOptionsInUse: () => false,
 }));
@@ -88,15 +88,6 @@ vi.mock("@/components/data-view/data-view-content", () => ({
   },
 }));
 
-vi.mock("@/app/[locale]/(protected)/deals/components/use-deal-columns", () => ({
-  useDealColumns: () => [],
-}));
-vi.mock("@/app/[locale]/(protected)/services/components/use-service-columns", () => ({
-  useServiceColumns: () => [],
-}));
-vi.mock("@/app/[locale]/(protected)/tasks/components/use-task-columns", () => ({
-  useTaskColumns: () => [],
-}));
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/user/use-member-columns", () => ({
   useMemberColumns: () => [],
 }));
@@ -126,10 +117,37 @@ vi.mock("@/app/[locale]/(protected)/w/[workspace]/automations/components/automat
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/automations/components/automation-builder-modal", () => ({
   AutomationBuilderModal: () => null,
 }));
+vi.mock("@/app/[locale]/(protected)/w/[workspace]/automations/components/automation-builder.store", () => ({
+  AutomationBuilderStore: vi.fn(function automationBuilderStore() {
+    return { openForCreate: harness.builderCreate, openForRule: harness.builderRule };
+  }),
+}));
 
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/role/role-modal", () => ({
   RoleModal: () => createElement("div", { "data-role-modal": true }),
 }));
+vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/role/role-modal.store", () => ({
+  RoleModalStore: vi.fn(function roleModalStore() {
+    return { add: harness.roleAdd, allows: () => false, editRole: harness.roleEdit };
+  }),
+}));
+vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhook-modal", () => ({
+  WebhookModal: () => null,
+}));
+vi.mock(
+  "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhook-delivery-modal",
+  () => ({
+    WebhookDeliveryModal: () => null,
+  }),
+);
+vi.mock(
+  "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhook-delivery-modal.store",
+  () => ({
+    WebhookDeliveryModalStore: vi.fn(function webhookDeliveryModalStore() {
+      return { onInitOrRefresh: harness.webhookDeliveryInit, open: harness.webhookDeliveryOpen };
+    }),
+  }),
+);
 
 import { RolesPageView } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/role/roles-page-view";
 import { MembersPageView } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/user/members-page-view";
@@ -213,22 +231,12 @@ function setRoot(key: string, value: Store, extras: Record<string, unknown> = {}
       generateInviteLink: harness.generateInvite,
       open: harness.inviteOpen,
     },
-    roleModalStore: { add: harness.roleAdd, allows: () => false, editRole: harness.roleEdit },
     userModalStore: { loadById: harness.userLoad },
     subscriptionStore: { subscription: null },
     userStore: { user: null },
-    webhookDeliveryModalStore: {
-      onInitOrRefresh: harness.webhookDeliveryInit,
-      open: harness.webhookDeliveryOpen,
-    },
     routineModalStore: {
       openForCreate: harness.routineCreate,
       openForEdit: harness.routineEdit,
-    },
-    automationBuilderStore: {
-      openForCreate: harness.builderCreate,
-      openForRule: harness.builderRule,
-      close: vi.fn(),
     },
     webhookModalStore: { allows: () => false, openWith: harness.webhookOpen, add: harness.webhookAdd },
     [key]: value,

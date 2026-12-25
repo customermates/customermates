@@ -5,7 +5,7 @@ import type { Validated } from "@/core/validation/validation.utils";
 import { failConflict, failNotFound, failUnavailable } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { OperatorInteractor } from "@/core/decorators/operator-interactor.decorator";
-import { Enforce } from "@/core/decorators/enforce.decorator";
+import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { HostedAiOperatorCompanyDtoSchema, UpdateHostedAiEnterpriseAllowanceSchema } from "./operator.schema";
 
@@ -13,7 +13,7 @@ import { HostedAiOperatorCompanyDtoSchema, UpdateHostedAiEnterpriseAllowanceSche
 export class UpdateHostedAiEnterpriseAllowanceInteractor {
   constructor(private readonly repo: OperatorRepo) {}
 
-  @Enforce(UpdateHostedAiEnterpriseAllowanceSchema)
+  @Validate(UpdateHostedAiEnterpriseAllowanceSchema)
   @ValidateOutput(HostedAiOperatorCompanyDtoSchema)
   async invoke(data: UpdateHostedAiEnterpriseAllowanceData): Validated<HostedAiOperatorCompanyDto> {
     const result = await this.repo.updateEnterpriseAllowanceUnscoped(data);

@@ -19,6 +19,7 @@ import { API_KEY_MAX_EXPIRATION_SECONDS } from "@/features/api-key/api-key-expir
 
 const refresh = vi.fn();
 const rootStore = {
+  apiKeyActions: profileActions,
   apiKeysStore: { refresh },
   registerModalStore: vi.fn(),
 } as unknown as RootStore;

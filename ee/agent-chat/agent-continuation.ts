@@ -1,5 +1,7 @@
 import type { FinishReason, ModelMessage } from "ai";
 
+import { jsonObject } from "@/core/utils/json-object";
+
 import {
   describeAgentTool,
   type AgentActivityConsequence,
@@ -9,7 +11,6 @@ import {
 } from "./agent-activity";
 import type { AgentSurface } from "./agent-surface-policy";
 import { internalToolIdentity } from "./tool-identity";
-import { jsonObject } from "./agent-json";
 
 export const AGENT_CONTINUATION_RETAINED_RESPONSE_STEPS = 2;
 export const AGENT_CONTINUATION_CHECKPOINT_MAX_BYTES = 4 * 1024;
@@ -45,8 +46,7 @@ export const AGENT_CONTINUATION_DIGEST_CHECKPOINT_MAX_BYTES = 8 * 1024;
 const DIGEST_SCALARS = ["total", "page", "pageSize", "requested", "found", "failed", "updated", "deleted"] as const;
 
 export function digestAgentToolResult(output: unknown): string | null {
-  const record =
-    output && typeof output === "object" && !Array.isArray(output) ? (output as Record<string, unknown>) : null;
+  const record = jsonObject(output);
   if (!record || record.ok !== true || typeof record.result !== "string") return null;
   const lines = record.result.split("\n");
   const facts: string[] = [];

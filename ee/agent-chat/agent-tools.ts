@@ -71,6 +71,7 @@ import { localizeAppLinks } from "@/features/docs/app-links";
 import { mcpWorkspaceSlug } from "@/features/mcp-tools/mcp-workspace-slug";
 import { hostedSectionRankers } from "./docs-rerank";
 import { DataViewProposalSchema } from "@/core/data-view/data-view-proposal.schema";
+import { jsonObject, jsonObjectOrEmpty } from "@/core/utils/json-object";
 import { proposingManageDataViewsTool } from "@/features/mcp-tools/data-view.mcp-tools";
 import { verifyAgentRecordUpdate } from "./agent-write-verification";
 import { routineManageWikiPagesTool } from "./agent-wiki-proposals";
@@ -206,20 +207,10 @@ export function agentToolResult(
     workspaceSlug?: string | null;
   } = {},
 ) {
-  const input =
-    context.input && typeof context.input === "object" && !Array.isArray(context.input)
-      ? (context.input as Record<string, unknown>)
-      : {};
-  const mutation =
-    input.mutation && typeof input.mutation === "object" && !Array.isArray(input.mutation)
-      ? (input.mutation as Record<string, unknown>)
-      : {};
+  const input = jsonObjectOrEmpty(context.input);
+  const mutation = jsonObjectOrEmpty(input.mutation);
   const content = outcome.ok ? outcome.structuredContent : undefined;
-  const operation = content?.result;
-  const operationResult =
-    operation && typeof operation === "object" && !Array.isArray(operation)
-      ? (operation as Record<string, unknown>)
-      : null;
+  const operationResult = jsonObject(content?.result);
   if (
     outcome.ok &&
     context.toolName === "configure_record_model" &&
@@ -431,10 +422,8 @@ function providerSafeSchema<TSchema extends z.ZodType>(inputSchema: TSchema) {
 }
 
 async function completedConfigurationOutcome(outcome: McpToolExecutionResult): Promise<McpToolExecutionResult> {
-  const result = outcome.ok ? outcome.structuredContent?.result : null;
-  if (!result || typeof result !== "object" || Array.isArray(result)) return outcome;
-  const operation = result as Record<string, unknown>;
-  if (operation.status !== "pending" || typeof operation.operationId !== "string") return outcome;
+  const operation = outcome.ok ? jsonObject(outcome.structuredContent?.result) : null;
+  if (operation?.status !== "pending" || typeof operation.operationId !== "string") return outcome;
   for (let attempt = 0; attempt < 5; attempt += 1) {
     const read = await getGetRecordOperationInteractor().invoke({
       operationId: operation.operationId,
@@ -931,8 +920,7 @@ const DOCS_TOOL_NAMES = new Set(["search_docs", "get_docs_page"]);
 
 export function withTurnLocale(toolName: string, input: unknown, locale: string | undefined): unknown {
   if (!DOCS_TOOL_NAMES.has(toolName) || !isContentLocale(locale)) return input;
-  const record =
-    input && typeof input === "object" && !Array.isArray(input) ? (input as Record<string, unknown>) : null;
+  const record = jsonObject(input);
   if (!record || record.locale !== undefined) return input;
   return { ...record, locale };
 }

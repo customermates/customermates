@@ -9,8 +9,6 @@ import { usePathname } from "next/navigation";
 import { FeedbackModal } from "./settings/(workspace)/components/feedback/feedback-modal";
 import { CompanyUserModal } from "./settings/(workspace)/components/user/user-modal";
 import { CompanyInviteModal } from "./settings/(workspace)/components/company-invite/company-invite-modal";
-import { WebhookDeliveryModal } from "./settings/(workspace)/components/webhook/webhook-delivery-modal";
-import { WebhookModal } from "./settings/(workspace)/components/webhook/webhook-modal";
 import { RoutineModal } from "./routines/components/routine-modal";
 import { ApiKeyModal } from "./settings/(account)/components/api-key-modal";
 import { ConnectUpsellModal } from "./settings/(account)/components/connect-upsell-modal";
@@ -46,7 +44,7 @@ const RecordComposeRecovery = dynamic(
   { ssr: false },
 );
 const TimelineDetailModal = dynamic(
-  () => import("@/features/messaging/activities/activities-detail-modal").then((mod) => mod.TimelineDetailModal),
+  () => import("@/components/activities/timeline-detail-modal").then((mod) => mod.TimelineDetailModal),
   { ssr: false },
 );
 
@@ -114,11 +112,7 @@ export function ProtectedShell({ children }: { children: React.ReactNode }) {
 
           <TimelineDetailModal />
 
-          <WebhookDeliveryModal />
-
           <RoutineModal />
-
-          <WebhookModal />
 
           {rootStore.agentChatEnabled && <AgentChat />}
         </>

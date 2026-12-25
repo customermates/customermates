@@ -3,7 +3,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const copy = vi.hoisted(() => vi.fn());
-vi.mock("@/core/utils/use-copy-to-clipboard", () => ({ useCopyToClipboard: () => copy }));
+vi.mock("@/hooks/use-copy-to-clipboard", () => ({ useCopyToClipboard: () => copy }));
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("@/components/ui/tooltip", () => ({
   Tooltip: ({ children }: { children: ReactNode }) => children,

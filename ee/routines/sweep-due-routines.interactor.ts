@@ -2,10 +2,11 @@ import type { BackgroundTaskService } from "@/core/utils/background-task.service
 import type { SweepDueRoutinesRepo } from "./sweep-due-routines.repo";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
+import { MINUTE_MS } from "@/core/utils/date";
 
 const DUE_BATCH_LIMIT = 200;
 const STALE_QUEUED_BATCH_LIMIT = 100;
-const STALE_QUEUED_MIN_AGE_MS = 2 * 60 * 1000;
+const STALE_QUEUED_MIN_AGE_MS = 2 * MINUTE_MS;
 
 @SystemInteractor
 export class SweepDueRoutinesInteractor {

@@ -190,8 +190,8 @@ const AgentChatPanel = observer(function AgentChatPanel({
         OVERLAY_RAISED_PANEL_LAYER_CLASS,
         "shadow-2xl shadow-scrim/25 dark:shadow-scrim/80 dark:ring-1 dark:ring-border",
         store.isExpanded
-          ? "h-[85dvh] w-[720px] max-w-[calc(100dvw-2rem)]"
-          : "h-[560px] max-h-[calc(100dvh-2rem)] w-[400px] max-w-[calc(100dvw-2rem)]",
+          ? "h-[85dvh] w-180 max-w-[calc(100dvw-2rem)]"
+          : "h-140 max-h-[calc(100dvh-2rem)] w-100 max-w-[calc(100dvw-2rem)]",
       )}
       data-dragging={fileDrop.dragging || undefined}
       data-testid="agent-panel"

@@ -92,6 +92,6 @@ export function isTestPath(file: string): boolean {
   return file.includes("__tests__/") || file.startsWith("tests/") || /\.test\.tsx?$/.test(file);
 }
 
-export function hasDirective(file: string, name: "use client" | "use server"): boolean {
-  return new RegExp(`^\\s*["']${name}["']`, "mu").test(readSourceText(file).slice(0, 400));
+export function hasDirective(file: string, name: "use client" | "use server", text = readSourceText(file)): boolean {
+  return new RegExp(`^\\s*["']${name}["']`, "mu").test(text.slice(0, 400));
 }

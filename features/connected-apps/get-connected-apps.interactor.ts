@@ -1,3 +1,4 @@
+import type { Validated } from "@/core/validation/validation.utils";
 import type { AuthService } from "@/features/auth/auth.service";
 import type { ConnectedAppRepo } from "./connected-app.repo";
 import type { ConnectedApp } from "./connected-app.schema";
@@ -26,7 +27,7 @@ export class GetConnectedAppsInteractor extends AuthenticatedInteractor<void, Co
   }
 
   @ValidateOutput(ConnectedAppDtoSchema)
-  async invoke(): Promise<{ ok: true; data: ConnectedApp[] }> {
+  async invoke(): Validated<ConnectedApp[]> {
     const session = await this.authService.getInteractiveSession();
     if (!session || session.user.email !== this.user.email) return { ok: true, data: [] };
 

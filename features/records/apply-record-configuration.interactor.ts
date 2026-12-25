@@ -16,7 +16,7 @@ import { failAuthorization, failConflict } from "@/core/validation/interactor-fa
 import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { PublicConfigurationChangeSchema } from "./configuration.schema";
-import { canConfigureRecords, type RecordConfigurationService } from "./configuration.service";
+import { canConfigureRecords, type RecordConfigurationService } from "./record-configuration.service";
 import { RecordOperationResultSchema } from "./record-query.schema";
 import { recordRequestHash } from "./record-request-hash";
 import { RecordJournal } from "./record-journal";

@@ -2,8 +2,9 @@ import type { AgentSurface } from "./agent-surface-policy";
 
 import { gateway } from "ai";
 
+import { jsonObject } from "@/core/utils/json-object";
+
 import { isUnattendedSurface } from "./agent-surface-policy";
-import { jsonObject } from "./agent-json";
 
 export const AGENT_WEB_SEARCH_TOOL_NAME = "web_search";
 export const AGENT_WEB_SEARCH_DEFAULT_RESULTS = 3;

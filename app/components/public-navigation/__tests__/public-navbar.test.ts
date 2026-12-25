@@ -31,7 +31,7 @@ vi.mock("@/components/shared/app-link", () => ({
     prefetch?: boolean;
   }) => createElement("a", props, children),
 }));
-vi.mock("@/components/shared/app-image", () => ({ AppImage: () => createElement("img") }));
+vi.mock("@/components/shared/themed-image", () => ({ ThemedImage: () => createElement("img") }));
 vi.mock("@/components/shared/locale-menu", () => ({
   LocaleMenu: () => createElement("span", { "data-locale-menu": "" }),
 }));

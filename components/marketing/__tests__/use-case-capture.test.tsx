@@ -14,7 +14,7 @@ vi.mock("@/components/shared/app-link", () => ({
   AppLink: ({ children, href }: { children: React.ReactNode; href: string }) => <a href={href}>{children}</a>,
 }));
 
-import { HOMEPAGE_CAPTURES } from "@/app/[locale]/(static)/components/homepage-captures";
+import { HOMEPAGE_CAPTURES } from "@/components/marketing/homepage-captures";
 import { USE_CASE_VISUALS, type UseCaseVisual } from "@/core/fumadocs/schemas/use-cases";
 import { ASSET_LOCALES } from "@/i18n/locale-registry";
 

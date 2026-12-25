@@ -6,12 +6,12 @@ import type { AttachmentMeta } from "../messaging.schema";
 import type { DraftFileRepo, EmailFile, EmailFileScope } from "./draft-file.repo";
 
 import { getLocale } from "next-intl/server";
-import { createHash } from "node:crypto";
 
 import { fail, failConflict } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { readCappedStream } from "@/core/storage/read-capped-stream";
 import { fileSizeLabel } from "@/core/utils/format-bytes";
+import { sha256Hex } from "@/core/utils/hmac";
 
 export const EMAIL_FILE_ATTACHMENTS_MAX_BYTES = 25 * 1024 * 1024;
 export const EMAIL_FILE_ATTACHMENTS_MAX_COUNT = 20;
@@ -52,7 +52,7 @@ export class EmailFileAttachments {
         type: "file",
         mime: file.mimeType,
         size: file.size,
-        sha256: createHash("sha256").update(read.data).digest("hex"),
+        sha256: sha256Hex(read.data),
       });
     }
     return {
@@ -78,7 +78,7 @@ export class EmailFileAttachments {
       const snapshot = expected.find((attachment) => attachment.fileId === file.id);
       if (
         snapshot?.sha256 &&
-        (snapshot.sha256 !== createHash("sha256").update(read.data).digest("hex") ||
+        (snapshot.sha256 !== sha256Hex(read.data) ||
           snapshot.fileName !== file.name ||
           snapshot.mime !== file.mimeType ||
           snapshot.size !== file.size)

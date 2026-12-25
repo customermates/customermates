@@ -4,6 +4,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { OverlappingStack } from "@/components/shared/overlapping-stack";
 import { StackDropdownItem } from "@/components/shared/stack-dropdown-item";
 import { useNavigateToHref } from "@/components/shared/use-navigate-to-href";
+import { memberName } from "@/core/utils/member-name";
 
 type AvatarStackItem = {
   id: string;
@@ -42,7 +43,7 @@ export function AvatarStack<T extends AvatarStackItem>({
       renderBadge={(item) => <Avatar name={[item.firstName, item.lastName]} size={size} src={item.avatarUrl} />}
       renderOverflow={(count) => <Avatar fallback={`+${count}`} size={size} />}
       renderRow={(item, close) => {
-        const name = `${item.firstName} ${item.lastName}`.trim();
+        const name = memberName(item);
         const href = avatarHref?.(item);
         return (
           <StackDropdownItem
@@ -65,7 +66,7 @@ export function AvatarStack<T extends AvatarStackItem>({
       }}
       rowKey={opensItems ? (item) => item.id : undefined}
       rows={opensItems ? items : undefined}
-      triggerLabel={items.map((item) => `${item.firstName} ${item.lastName}`.trim()).join(", ")}
+      triggerLabel={items.map((item) => memberName(item)).join(", ")}
     />
   );
 }

@@ -1,5 +1,7 @@
 import type { AgentToolIdentity } from "./tool-identity";
 
+import { jsonObjectOrEmpty } from "@/core/utils/json-object";
+
 import { isInternalToolIdentity } from "./tool-identity";
 import { isUnattendedSurface, type AgentSurface } from "./agent-surface-policy";
 
@@ -14,7 +16,6 @@ export function isWikiProposalAction(action: unknown): boolean {
 export function isWikiProposalWrite(identity: AgentToolIdentity, input: unknown, surface: AgentSurface | undefined) {
   if (!surface || !isUnattendedSurface(surface)) return false;
   if (!isInternalToolIdentity(identity) || identity.name !== WIKI_PROPOSAL_TOOL_NAME) return false;
-  const action =
-    input && typeof input === "object" && !Array.isArray(input) ? (input as { action?: unknown }).action : undefined;
+  const { action } = jsonObjectOrEmpty(input);
   return isWikiProposalAction(action);
 }

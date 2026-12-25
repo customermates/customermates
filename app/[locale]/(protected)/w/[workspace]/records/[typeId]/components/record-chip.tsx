@@ -11,7 +11,7 @@ import { CalendarClock, Plus } from "lucide-react";
 
 import { AppChip } from "@/components/chip/app-chip";
 import { AppChipStack } from "@/components/chip/app-chip-stack";
-import { MemberAvatar, memberName } from "@/components/chip/member-chip";
+import { MemberAvatar } from "@/components/chip/member-chip";
 import { RecordChipIcon } from "@/components/records/record-chip-icon";
 import { RecordValueTypeIcon } from "@/components/records/record-value-type-icon";
 import { ContactValue } from "@/components/records/contact-value";
@@ -21,6 +21,7 @@ import { HIT_HEIGHT_CLASS } from "@/components/ui/hit-area";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { toChipColor } from "@/constants/chip-colors";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
+import { memberName } from "@/core/utils/member-name";
 import { byChannelGroup } from "@/features/records/record-identity-provider";
 import { getChannelIcon } from "@/ee/messaging/provider-icon";
 import { channelContact, channelDisplayLabel } from "@/ee/messaging/thread-display";

@@ -1,4 +1,5 @@
 import { ForbiddenError } from "./app-errors";
+import { hasBrand } from "./error-brand";
 import { WORKSPACE_CHANGED_DIGEST } from "./workspace-changed";
 
 const WORKSPACE_CHANGED_BRAND = Symbol.for("customermates.workspaceChanged");
@@ -15,10 +16,6 @@ export class WorkspaceChangedError extends ForbiddenError {
   }
 
   static [Symbol.hasInstance](value: unknown): value is WorkspaceChangedError {
-    return (
-      typeof value === "object" &&
-      value !== null &&
-      (value as Record<symbol, unknown>)[WORKSPACE_CHANGED_BRAND] === true
-    );
+    return hasBrand(value, WORKSPACE_CHANGED_BRAND);
   }
 }

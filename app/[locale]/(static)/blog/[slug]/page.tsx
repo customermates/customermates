@@ -22,11 +22,11 @@ import { ProductFilm } from "@/components/marketing/product-film";
 import { Icon } from "@/components/shared/icon";
 import { Badge } from "@/components/ui/badge";
 import { JsonLd } from "@/components/seo/json-ld";
-import { markdownBaseComponents } from "@/core/fumadocs/markdown-base-components";
+import { markdownBaseComponents } from "@/components/docs/markdown-base-components";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { getMDXComponents } from "@/core/fumadocs/mdx-components";
 import { ringOrder, selectRelatedSlugs } from "@/core/seo/related-selection";
-import { AppImage } from "@/components/shared/app-image";
+import { ThemedImage } from "@/components/shared/themed-image";
 import { articleSchema } from "@/core/seo/schemas";
 import { formattingTagFor } from "@/i18n/locale-registry";
 import { enableStaticLocale } from "@/i18n/static-locale";
@@ -133,7 +133,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
 
               <div className="mt-8 max-w-5xl">
                 <div>
-                  <h1 className="mk-display m-0 max-w-[48rem]">
+                  <h1 className="mk-display m-0 max-w-3xl">
                     <HeadingText text={hero.title} />
                   </h1>
 
@@ -166,7 +166,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                     </span>
 
                     <span className="flex items-center gap-2">
-                      <AppImage
+                      <ThemedImage
                         alt={t("ContactPage.form.founderName")}
                         className="size-4.5 min-h-4.5 min-w-4.5 shrink-0 rounded-full"
                         height={800}
@@ -182,7 +182,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                   {tags.length > 0 ? (
                     <div className="mt-5 flex flex-wrap gap-2">
                       {tags.map((tag: string) => (
-                        <Badge key={tag} className="h-[22px] rounded-md px-1.5 py-0.5 text-[11px]" variant="secondary">
+                        <Badge key={tag} className="h-5.5 rounded-md px-1.5 py-0.5 text-micro" variant="secondary">
                           {tag}
                         </Badge>
                       ))}

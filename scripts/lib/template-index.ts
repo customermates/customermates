@@ -1,5 +1,5 @@
-import type { TemplateIndex, TemplateIndexEntry } from "@/core/templates/template-index.types";
-import type { TemplateBundle } from "@/core/templates/template-spec.schema";
+import type { TemplateIndex, TemplateIndexEntry } from "@/features/templates/template-index.types";
+import type { TemplateBundle } from "@/features/templates/template-spec.schema";
 
 function entryOf({ spec, text }: TemplateBundle): TemplateIndexEntry {
   const locales: TemplateIndexEntry["locales"] = {};

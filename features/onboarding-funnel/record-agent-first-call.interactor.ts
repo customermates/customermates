@@ -3,9 +3,10 @@ import type { RecordAgentFirstCallRepo } from "./record-agent-first-call.repo";
 
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
+import { HOUR_MS } from "@/core/utils/date";
 
 const MAX_REMEMBERED_WORKSPACES = 10_000;
-export const AGENT_LAST_CALL_RESOLUTION_MS = 60 * 60 * 1_000;
+export const AGENT_LAST_CALL_RESOLUTION_MS = HOUR_MS;
 const recordedWorkspaces = new Set<string>();
 const lastCallStamps = new Map<string, number>();
 

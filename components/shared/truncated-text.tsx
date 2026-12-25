@@ -3,7 +3,7 @@
 import { useRef } from "react";
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useIsTruncated } from "@/core/utils/use-is-truncated";
+import { useIsTruncated } from "@/hooks/use-is-truncated";
 import { cn } from "@/core/utils/cn";
 
 type Props = {

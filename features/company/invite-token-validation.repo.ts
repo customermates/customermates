@@ -1,4 +1,4 @@
-export abstract class InviteTokenRepo {
+export abstract class InviteTokenValidationRepo {
   abstract findTokenUnscoped(token: string): Promise<{
     companyId: string;
     company: { name: string | null };

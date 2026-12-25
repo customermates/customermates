@@ -7,7 +7,7 @@ vi.mock("next-intl", () => ({
 }));
 vi.mock("@/core/utils/clipboard", () => ({ copyToClipboard: vi.fn() }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: vi.fn() }));
-vi.mock("../ui-control.store", () => ({ findAgentTargetElement: vi.fn() }));
+vi.mock("../agent-ui-control.store", () => ({ findAgentTargetElement: vi.fn() }));
 vi.mock("sonner", () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 import { AgentTourNote } from "../agent-tour-overlay";

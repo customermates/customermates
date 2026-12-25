@@ -20,12 +20,8 @@ import {
   textSearchConfigFor,
   typoCandidates,
 } from "@/core/retrieval/full-text-query";
-import {
-  rankedSectionsSql,
-  sectionEmbeddingAvailableSql,
-  sectionTypoCorrectionsSql,
-  semanticSectionsSql,
-} from "@/core/retrieval/section-search-sql";
+import { rankedSectionsSql, sectionTypoCorrectionsSql, semanticSectionsSql } from "@/core/retrieval/section-search-sql";
+import { semanticIndexAvailable } from "@/core/retrieval/semantic-index-available";
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { Transaction } from "@/core/decorators/transaction.decorator";
@@ -43,8 +39,6 @@ const WIKI_IDENTIFIER_MAX_PAGES = 3;
 const WIKI_SECTION_SYNC_LIMIT = 100;
 const WIKI_SECTION_SEARCH_LOCK_WAIT_MS = 100;
 const WIKI_SEMANTIC_INTRO_MARGIN = 0.03;
-
-let sectionEmbeddingColumn: Promise<boolean> | undefined;
 
 type RankedRow = {
   id: string | null;
@@ -85,14 +79,7 @@ export class PrismaWikiSectionRepo
   }
 
   async semanticIndexAvailable() {
-    sectionEmbeddingColumn ??= this.prisma
-      .$queryRaw<Array<{ available: boolean }>>(sectionEmbeddingAvailableSql("WikiPageSection"))
-      .then((rows) => rows[0]?.available === true)
-      .catch((error: unknown) => {
-        sectionEmbeddingColumn = undefined;
-        throw error;
-      });
-    return sectionEmbeddingColumn;
+    return semanticIndexAvailable(this.prisma, "WikiPageSection");
   }
 
   async syncStaleSections(limit = WIKI_SECTION_SYNC_LIMIT): Promise<WikiSectionSync> {

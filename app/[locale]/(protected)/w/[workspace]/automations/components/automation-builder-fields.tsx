@@ -7,6 +7,7 @@ import type { AutomationBuilderField } from "./automation-builder-model";
 import type { DraftUnavailableKind } from "./automation-draft";
 
 import { DecimalInput } from "@/components/forms/decimal-input";
+import { FormFieldError } from "@/components/forms/form-field-error";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,16 +17,6 @@ import { cn } from "@/core/utils/cn";
 const BOOLEAN_OPTIONS = ["true", "false"] as const;
 
 export const DATE_FIELD_TYPES = new Set(["date", "dateTime"]);
-
-export function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="flex flex-col gap-3 rounded-lg border border-border p-4">
-      <h3 className="text-sm font-semibold">{title}</h3>
-
-      {children}
-    </section>
-  );
-}
 
 const FieldRowContext = createContext(false);
 
@@ -136,13 +127,13 @@ export function PickMany({
   );
 }
 
-export function UnavailableNote({ what }: { what: DraftUnavailableKind | undefined }) {
+export function UnavailableNote({ id, what }: { id: string; what: DraftUnavailableKind | undefined }) {
   const t = useTranslations();
   if (!what) return null;
   return (
-    <p className="text-xs text-destructive" data-automation-unavailable={what} role="alert">
-      {unavailableText(t, what)}
-    </p>
+    <div data-automation-unavailable={what}>
+      <FormFieldError id={id}>{unavailableText(t, what)}</FormFieldError>
+    </div>
   );
 }
 

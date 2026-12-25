@@ -6,6 +6,7 @@ import { Client } from "pg";
 import { createTranslator } from "next-intl";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { unwrapValidated } from "@/core/validation/validation.utils";
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 import { createMockUser } from "@/tests/helpers/mock-user";
 import messages from "@/i18n/locales/en.json";
@@ -42,7 +43,7 @@ describeDatabase("personal sidebar layout in P13n settings", () => {
   const upsert = (userId: string, data: unknown) =>
     runWithTenant(tenant(userId), () => new UpsertP13nInteractor(repo).invoke(data as never));
   const read = (userId: string, p13nId = "sidebar") =>
-    runWithTenant(tenant(userId), async () => (await new GetP13nInteractor(repo).invoke({ p13nId })).data);
+    runWithTenant(tenant(userId), () => unwrapValidated(new GetP13nInteractor(repo).invoke({ p13nId })));
   const layout = {
     entries: [
       { item: "trash" },

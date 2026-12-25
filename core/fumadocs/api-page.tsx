@@ -4,7 +4,7 @@ import { compile } from "@fumari/json-schema-ts";
 import { createAPIPage } from "fumadocs-openapi/ui/base";
 
 import { docsOpenApi } from "./openapi-document";
-import { APIHighlightingProvider } from "./api-client";
+import { APIHighlightingProvider } from "./api-highlighting-provider";
 import { highlighting } from "./highlighting";
 
 const Page = createAPIPage(docsOpenApi, {

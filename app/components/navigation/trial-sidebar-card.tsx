@@ -1,7 +1,5 @@
 "use client";
 
-import type { AppMode } from "@/core/config/environment";
-import type { SubscriptionDto } from "@/ee/subscription/get-subscription.interactor";
 import type { PlanUsageDto } from "@/ee/subscription/get-plan-usage.interactor";
 import type { FreeLoss, PlanFitUsage } from "@/core/commercial/plan-fit";
 import type { ReactNode } from "react";
@@ -22,58 +20,25 @@ import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
 import { billingHref } from "@/core/navigation/settings-routes";
 
+import { planCardDismissedCookieName } from "./plan-card";
+
 const DISMISS_EVENT = "customermates:trial-card-dismissed";
-const DISMISS_KEY_PREFIX = "customermates:trial-card-dismissed:";
-const FREE_DISMISS_KEY_PREFIX = "customermates:free-card-dismissed:";
-const dismissedInMemory = new Set<string>();
+const DISMISSED_FOR_SECONDS = 60 * 60 * 24;
+const dismissedUntil = new Map<string, number>();
 
 function subscribe(onChange: () => void) {
   window.addEventListener(DISMISS_EVENT, onChange);
   return () => window.removeEventListener(DISMISS_EVENT, onChange);
 }
 
-function isDismissed(key: string): boolean {
-  if (dismissedInMemory.has(key)) return true;
-  try {
-    return window.sessionStorage.getItem(key) === "1";
-  } catch {
-    return false;
-  }
+function isDismissed(cookieName: string): boolean {
+  return (dismissedUntil.get(cookieName) ?? 0) > Date.now();
 }
 
-function rememberForSession(key: string) {
-  try {
-    window.sessionStorage.setItem(key, "1");
-  } catch {
-    return;
-  }
-}
-
-function dismiss(key: string) {
-  dismissedInMemory.add(key);
-  rememberForSession(key);
+function dismiss(cookieName: string) {
+  dismissedUntil.set(cookieName, Date.now() + DISMISSED_FOR_SECONDS * 1000);
+  document.cookie = `${cookieName}=true; path=/; max-age=${DISMISSED_FOR_SECONDS}`;
   window.dispatchEvent(new Event(DISMISS_EVENT));
-}
-
-export function trialCardVisible(input: {
-  appMode: AppMode;
-  restricted: boolean;
-  subscription: Pick<SubscriptionDto, "status" | "hasActiveSubscription" | "checkout" | "onFreePlan"> | null;
-  trialDaysLeft: number | null;
-  onBillingPage: boolean;
-  canOpenBilling: boolean;
-}): boolean {
-  return (
-    input.appMode === "cloud" &&
-    !input.restricted &&
-    input.subscription?.status === "trial" &&
-    !input.subscription.onFreePlan &&
-    !input.subscription.hasActiveSubscription &&
-    input.subscription.checkout !== "pending" &&
-    input.trialDaysLeft !== null &&
-    !input.onBillingPage &&
-    input.canOpenBilling
-  );
 }
 
 export function trialProgressPercent(daysLeft: number, trialDays: number = CLOUD_TRIAL.days): number {
@@ -90,7 +55,7 @@ type Props = {
 };
 
 type CardProps = {
-  dismissKey: string;
+  dismissedCookieName: string;
   href: string;
   title: string;
   description?: string;
@@ -103,7 +68,7 @@ type CardProps = {
 };
 
 function PlanSidebarCard({
-  dismissKey,
+  dismissedCookieName,
   href,
   title,
   description,
@@ -117,8 +82,8 @@ function PlanSidebarCard({
   const t = useTranslations();
   const dismissed = useSyncExternalStore(
     subscribe,
-    () => isDismissed(dismissKey),
-    () => true,
+    () => isDismissed(dismissedCookieName),
+    () => false,
   );
 
   if (dismissed) return null;
@@ -140,7 +105,7 @@ function PlanSidebarCard({
             size="icon-xs"
             type="button"
             variant="ghost"
-            onClick={() => dismiss(dismissKey)}
+            onClick={() => dismiss(dismissedCookieName)}
           >
             <X />
           </Button>
@@ -157,11 +122,11 @@ function PlanSidebarCard({
 
       {details}
 
-      {description ? <span className="text-[11px] leading-4 text-muted-foreground">{description}</span> : null}
+      {description ? <span className="text-micro leading-4 text-muted-foreground">{description}</span> : null}
 
-      {price ? <span className="text-[11px] leading-4 text-muted-foreground">{price}</span> : null}
+      {price ? <span className="text-micro leading-4 text-muted-foreground">{price}</span> : null}
 
-      <Button asChild className="mt-1 w-full" size="sm" variant="ink">
+      <Button asChild className="mt-1 w-full" size="sm">
         <IntlLink href={href} onClick={onNavigate}>
           {ctaLabel}
         </IntlLink>
@@ -195,6 +160,7 @@ export function TrialSidebarCard({ daysLeft, planName, workspaceKey, onNavigate,
   const t = useTranslations();
   const keepPlan = daysLeft <= TRIAL_END_WINDOW_DAYS && fit ? planThatKeepsItRunning(fit) : null;
   const losses = keepPlan && fit ? lostOnFree(fit) : [];
+  const dismissedCookieName = planCardDismissedCookieName({ kind: "trial", daysLeft, fit }, workspaceKey);
 
   if (keepPlan && losses.length > 0) {
     const keepPlanName = t(`Subscription.planNames.${keepPlan}`);
@@ -205,13 +171,13 @@ export function TrialSidebarCard({ daysLeft, planName, workspaceKey, onNavigate,
         dataAttribute="data-trial-card"
         details={
           <div className="flex flex-col gap-1" data-trial-end-losses="">
-            <span className="text-[11px] leading-4 text-muted-foreground">{t("Upsell.trialEnd.lead")}</span>
+            <span className="text-micro leading-4 text-muted-foreground">{t("Upsell.trialEnd.lead")}</span>
 
             <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
               {losses.map((loss) => (
                 <li
                   key={loss.kind}
-                  className="flex items-baseline gap-1.5 text-[11px] leading-4 text-foreground"
+                  className="flex items-baseline gap-1.5 text-micro leading-4 text-foreground"
                   data-trial-end-loss={loss.kind}
                 >
                   <span aria-hidden className="mt-1.5 block size-1 shrink-0 self-start rounded-full bg-foreground/50" />
@@ -222,7 +188,7 @@ export function TrialSidebarCard({ daysLeft, planName, workspaceKey, onNavigate,
             </ul>
           </div>
         }
-        dismissKey={`${DISMISS_KEY_PREFIX}${workspaceKey}${daysLeft <= 1 ? ":last-day" : ""}`}
+        dismissedCookieName={dismissedCookieName}
         href={billingHref(keepPlan)}
         meterPercent={trialProgressPercent(daysLeft)}
         price={<UpsellPlanPrice plan={keepPlan} />}
@@ -237,7 +203,7 @@ export function TrialSidebarCard({ daysLeft, planName, workspaceKey, onNavigate,
       ctaLabel={t("Upsell.trial.cta")}
       dataAttribute="data-trial-card"
       description={t("Upsell.trial.description")}
-      dismissKey={`${DISMISS_KEY_PREFIX}${workspaceKey}`}
+      dismissedCookieName={dismissedCookieName}
       href={billingHref()}
       meterPercent={trialProgressPercent(daysLeft)}
       title={t("Upsell.trial.title", { days: daysLeft, plan: planName })}
@@ -310,7 +276,7 @@ export function FreePlanSidebarCard({
           </div>
         ) : null
       }
-      dismissKey={`${FREE_DISMISS_KEY_PREFIX}${workspaceKey}`}
+      dismissedCookieName={planCardDismissedCookieName({ kind: "free", usage }, workspaceKey)}
       href={billingHref(plan)}
       price={<UpsellPlanPrice plan={plan} />}
       title={t("Upsell.free.title")}

@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import type { TemplateIndex } from "@/core/templates/template-index.types";
+import type { TemplateIndex } from "@/features/templates/template-index.types";
 
-import { getTemplateIndex } from "@/core/templates/template-index";
-import { listOfferedTemplates } from "@/core/templates/template-registry";
+import { getTemplateIndex } from "@/features/templates/template-index";
+import { listOfferedTemplates } from "@/features/templates/template-registry";
 
 import { offeredTemplateCards } from "../onboarding-template-offer";
 

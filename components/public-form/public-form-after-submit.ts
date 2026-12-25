@@ -1,5 +1,7 @@
 import type { AutomationRuleDto } from "@/features/automation-rules/automation-rule.schema";
 
+import { memberName } from "@/core/utils/member-name";
+
 export const AUTOMATION_OPEN_PARAM = "open";
 
 export type AfterSubmitRule = {
@@ -43,7 +45,7 @@ export function listensToForm(rule: Pick<AutomationRuleDto, "trigger">, form: Fo
 
 function ownerName(rule: AutomationRuleDto): string | null {
   if (!rule.owner) return null;
-  const name = `${rule.owner.firstName} ${rule.owner.lastName}`.trim();
+  const name = memberName(rule.owner);
   return name.length > 0 ? name : null;
 }
 

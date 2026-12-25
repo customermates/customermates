@@ -5,8 +5,6 @@ import type { GetQueryParams } from "@/core/base/base-get.schema";
 
 import { Resource } from "@/generated/prisma";
 
-import { getIncomingWebhooksAction } from "./incoming-webhook-actions";
-
 import { BaseDataViewStore } from "@/core/base/base-data-view.store";
 import { actionData } from "@/core/utils/action-data";
 
@@ -27,6 +25,6 @@ export class IncomingWebhooksStore extends BaseDataViewStore<IncomingWebhookDto>
   }
 
   protected async refreshAction(params?: GetQueryParams) {
-    return actionData(getIncomingWebhooksAction(params));
+    return actionData(this.rootStore.incomingWebhookActions.getIncomingWebhooksAction(params));
   }
 }

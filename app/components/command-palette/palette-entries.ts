@@ -1,23 +1,33 @@
 import type { ShortcutId } from "@/components/keyboard/shortcut-registry";
-import type { CommandActionId, CommandEnvironment, CommandIcon } from "@/components/keyboard/command-registry";
+import type { CommandActionId, CommandEnvironment, StaticCommandId } from "@/core/navigation/command-registry";
 import type { RecordNavigation } from "@/features/records/record-navigation.schema";
 import type { CommandCatalog } from "@/features/command-palette/command-catalog.schema";
 import type { RecordFieldView, RecordRelationship } from "@/features/records/record-model.schema";
 import type { PaletteLevel } from "@/app/components/command-palette/global-search-modal.store";
+import type { CommandIcon } from "./command-icons";
 import type { PaletteCandidate } from "./command-palette-search";
 
 import { ArrowLeftRight, Layers, Link2, ListChecks, Plus, SquarePen, Trash2, UserRoundCheck } from "lucide-react";
 
-import {
-  commandAvailable,
-  commandSynonyms,
-  STATIC_COMMANDS,
-  staticCommand,
-} from "@/components/keyboard/command-registry";
+import { commandAvailable, commandSynonyms, STATIC_COMMANDS, staticCommand } from "@/core/navigation/command-registry";
 import { recordTypeIcon } from "@/components/records/record-type-icon";
-import { CONNECT_INTENT_PARAM } from "@/components/keyboard/connect-intent";
+import { CONNECT_INTENT_PARAM } from "@/core/navigation/connect-intent";
 import { focusHref } from "@/components/focus/focus-href";
 import { isRecordFieldWritable } from "@/features/records/record-input-value";
+import { COMMAND_ICONS } from "./command-icons";
+
+const COMMAND_SHORTCUTS: Partial<Record<StaticCommandId, ShortcutId>> = {
+  "page.dashboard": "goDashboard",
+  "page.inbox": "goInbox",
+  "page.knowledgeBase": "goKnowledgeBase",
+  "page.automations": "goRoutines",
+  "page.configure": "goConfigure",
+  "page.settings": "goSettings",
+  "action.add": "add",
+  "action.switchView": "switchView",
+  "action.shortcuts": "shortcuts",
+  "action.switchWorkspace": "goWorkspaces",
+};
 
 type PaletteRun =
   | { kind: "href"; href: string }
@@ -56,9 +66,9 @@ export function staticEntries(t: PaletteTranslator, environment: CommandEnvironm
       kind: entry.kind,
       label,
       keywords: commandSynonyms(t, entry.id),
-      icon: entry.icon,
+      icon: COMMAND_ICONS[entry.id],
       subtitle: parent ? t(parent.labelKey) : undefined,
-      shortcut: entry.shortcut,
+      shortcut: COMMAND_SHORTCUTS[entry.id],
       run: staticRun(entry.target, label),
     };
   });

@@ -7,8 +7,8 @@ import type { CompleteOnboardingSetupStepRepo } from "@/features/onboarding-wiza
 import type { DeactivateUsersAfterSubscriptionGracePeriodRepo } from "@/ee/lifecycle/deactivate-users-after-subscription-grace-period.repo";
 import type { ExpireAdAttributionRepo } from "@/ee/lifecycle/expire-ad-attribution.repo";
 import type { SendLegalDocumentNoticesRepo } from "@/ee/lifecycle/send-legal-document-notices.repo";
-import type { SendTrialExtensionOfferActionRepo } from "@/ee/lifecycle/send-trial-extension-offer.repo";
-import type { SendWelcomeAndDemoActionRepo } from "@/ee/lifecycle/send-welcome-and-demo.repo";
+import type { SendTrialExtensionOfferRepo } from "@/ee/lifecycle/send-trial-extension-offer.repo";
+import type { SendWelcomeAndDemoRepo } from "@/ee/lifecycle/send-welcome-and-demo.repo";
 import type { DeleteAccountsForPlanUserRepo } from "@/ee/messaging/connect/delete-accounts-for-plan-user.repo";
 import type { WebhookUserRepo } from "@/ee/messaging/webhooks/account/webhook-user.repo";
 import type { WithdrawAdAttributionRepo } from "@/features/acquisition/withdraw-ad-attribution.repo";
@@ -44,6 +44,9 @@ import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { Transaction } from "@/core/decorators/transaction.decorator";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operators";
+import { DAY_MS } from "@/core/utils/date";
+import { jsonObject } from "@/core/utils/json-object";
+import { memberNameOrEmail } from "@/core/utils/member-name";
 import { AUTOMATION_DISABLED_REASON_PLAN_PAUSED } from "@/features/automation-rules/automation-disabled-reason";
 import { seatChange } from "@/features/billing-usage/billing-usage-changes";
 import { strandsLastPlatformOperator } from "@/features/user/platform-operator-logins";
@@ -80,8 +83,8 @@ export class PrismaUserRepo
     RegisterUserRepo,
     UpdateUserDetailsRepo,
     AdminUpdateUserDetailsRepo,
-    SendWelcomeAndDemoActionRepo,
-    SendTrialExtensionOfferActionRepo,
+    SendWelcomeAndDemoRepo,
+    SendTrialExtensionOfferRepo,
     DeactivateUsersAfterSubscriptionGracePeriodRepo,
     DeleteAccountsForPlanUserRepo,
     CountActiveUsersRepo,
@@ -784,10 +787,7 @@ export class PrismaUserRepo
   @BypassTenantGuard
   async findAccountLegalVersionsUnscoped(authUserId: string): Promise<Partial<LegalDocumentVersions> | null> {
     const login = await this.prisma.authUser.findUnique({ where: { id: authUserId }, select: { legalVersions: true } });
-    const versions = login?.legalVersions;
-    return versions && typeof versions === "object" && !Array.isArray(versions)
-      ? (versions as Partial<LegalDocumentVersions>)
-      : null;
+    return jsonObject(login?.legalVersions) as Partial<LegalDocumentVersions> | null;
   }
 
   @BypassTenantGuard
@@ -924,7 +924,7 @@ export class PrismaUserRepo
 
   async findProspectUsers() {
     const now = Date.now();
-    const from = new Date(now - 24 * 60 * 60 * 1000);
+    const from = new Date(now - DAY_MS);
     const to = new Date(now);
 
     return await this.prisma.user.findMany({
@@ -942,14 +942,14 @@ export class PrismaUserRepo
 
   async findUsersWithTrialEndedLast24Hours() {
     const now = Date.now();
-    const from = new Date(now - 24 * 60 * 60 * 1000);
+    const from = new Date(now - DAY_MS);
     const to = new Date(now);
 
     return await this.findUsersWithTrialEndDateBetween(from, to);
   }
 
   async findUsersPastSubscriptionGracePeriod() {
-    const before = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000);
+    const before = new Date(Date.now() - 3 * DAY_MS);
 
     return await this.prisma.user.findMany({
       where: {
@@ -1413,6 +1413,6 @@ export class PrismaUserRepo
       });
     const keeper = (await find(true)) ?? (await find(false));
     if (!keeper) return null;
-    return `${keeper.firstName} ${keeper.lastName}`.trim() || keeper.email;
+    return memberNameOrEmail(keeper);
   }
 }

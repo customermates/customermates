@@ -16,7 +16,7 @@ import type { AdConversionExportRow } from "../get/get-ad-conversion-export.repo
 import type { DataManagerUploadSettings } from "../data-manager/data-manager-config";
 import type { DataManagerAccessTokenOutcome, DataManagerIngestOutcome } from "../data-manager/data-manager-transport";
 import type { AdConversionUploadAuditRepo } from "../ad-conversion-upload-audit.repo";
-import type { AdConversionUploadBatch, AdConversionUploadRepo } from "../upload-ad-conversions.repo";
+import type { AdConversionUploadBatch, AdConversionUploadRepo } from "../ad-conversion-upload.repo";
 
 import { AD_ATTRIBUTION_NOTICE_VERSION } from "@/constants/legal-documents";
 import { unwrapValidated } from "@/core/validation/validation.utils";
@@ -32,7 +32,7 @@ import {
 import { GoogleDataManagerTransport } from "../data-manager/google-data-manager-transport";
 import { AdConversionUploader } from "../ad-conversion-uploader";
 import { UploadAdConversionsInteractor } from "../upload-ad-conversions.interactor";
-import { UploadAdConversionsSystemInteractor } from "@/ee/lifecycle/upload-ad-conversions.interactor";
+import { UploadAdConversionsSystemInteractor } from "@/ee/lifecycle/upload-ad-conversions-system.interactor";
 import { GetAdConversionExportInteractor } from "../get/get-ad-conversion-export.interactor";
 
 const NOW = new Date("2026-10-29T12:00:00.000Z");

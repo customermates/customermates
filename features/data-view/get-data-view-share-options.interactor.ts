@@ -1,3 +1,4 @@
+import type { Validated } from "@/core/validation/validation.utils";
 import type { GetDataViewShareOptionsRepo } from "./get-data-view-share-options.repo";
 import type { DataViewShareOptions } from "./data-view.schema";
 
@@ -14,7 +15,7 @@ export class GetDataViewShareOptionsInteractor extends AuthenticatedInteractor<v
   }
 
   @ValidateOutput(DataViewShareOptionsSchema)
-  async invoke(): Promise<{ ok: true; data: DataViewShareOptions }> {
+  async invoke(): Validated<DataViewShareOptions> {
     return { ok: true as const, data: { roles: await this.repo.listShareableRoles() } };
   }
 }

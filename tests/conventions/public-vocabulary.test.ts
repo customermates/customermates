@@ -7,9 +7,11 @@ import { readSourceText, REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./wa
 
 const PUBLIC_PLACES = [
   "app/[locale]/(static)",
+  "app/components/acquisition",
   "app/components/footer",
   "app/components/public-navigation",
   "components/acquisition",
+  "components/docs",
   "components/marketing",
   "components/shared/not-found-page-view.tsx",
   "content",
@@ -48,7 +50,7 @@ const APP_TYPE_EXEMPT_PLACES = [
   },
   {
     classes: ["text-x-2xl", "text-x-lg", "text-x-md", "text-x-sm", "text-x-xl"],
-    place: "core/fumadocs/markdown-base-components.tsx",
+    place: "components/docs/markdown-base-components.tsx",
     reason: "headings and paragraphs of the documentation and of long texts",
   },
 ];

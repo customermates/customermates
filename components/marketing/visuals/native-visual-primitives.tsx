@@ -6,20 +6,16 @@ import { AiClientLogo } from "@/components/ai-connection/ai-client-logo";
 import { cn } from "@/core/utils/cn";
 import type { MarketingLocale } from "@/i18n/locale-registry";
 
-import { assetLocaleFor, contentLocaleOrDefault } from "@/i18n/locale-registry";
-
 import {
   VISUAL_AGENT_PROVIDER_FIXTURES,
   VISUAL_AUTOMATION_PROVIDER_FIXTURES,
   VISUAL_PERSON_FIXTURES,
   VISUAL_PROVIDER_FIXTURES,
-  VISUAL_RECORD_FIXTURES,
   VISUAL_STATUS_FIXTURES,
   type VisualAgentProviderFixtureId,
   type VisualAutomationProviderFixtureId,
   type VisualPersonFixtureId,
   type VisualProviderFixtureId,
-  type VisualRecordFixtureId,
   type VisualStatusFixtureId,
 } from "./native-fixtures";
 
@@ -176,29 +172,6 @@ export function ProviderMark({
   );
 }
 
-export function ProviderIdentity({
-  className,
-  iconSize = 18,
-  provider,
-}: {
-  className?: string;
-  iconSize?: number;
-  provider: VisualProviderFixtureId;
-}) {
-  const fixture = VISUAL_PROVIDER_FIXTURES[provider];
-
-  return (
-    <span
-      className={cn("inline-flex shrink-0 items-center gap-1.5", className)}
-      data-native-provider-identity={provider}
-    >
-      <ProviderMark decorative provider={provider} size={iconSize} />
-
-      <span className="whitespace-nowrap font-medium">{fixture.name}</span>
-    </span>
-  );
-}
-
 export function PersonAvatar({
   className,
   decorative = false,
@@ -273,7 +246,7 @@ export function NativeStatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex h-5 w-fit shrink-0 items-center justify-center whitespace-nowrap rounded-md border border-transparent px-2 py-0.5 text-[11px] font-medium",
+        "inline-flex h-5 w-fit shrink-0 items-center justify-center whitespace-nowrap rounded-md border border-transparent px-2 py-0.5 text-micro font-medium",
         STATUS_CLASSES[status],
         className,
       )}
@@ -281,32 +254,6 @@ export function NativeStatusBadge({
       data-variant={fixture.variant}
     >
       {STATUS_LABELS[locale][status]}
-    </span>
-  );
-}
-
-export function NativeRecordIdentity({
-  locale = "en",
-  record,
-  statusLabel,
-}: {
-  locale?: MarketingLocale;
-  record: VisualRecordFixtureId;
-  statusLabel?: string;
-}) {
-  const fixture = VISUAL_RECORD_FIXTURES[record];
-
-  return (
-    <span className="flex min-w-0 flex-col items-start gap-2" data-native-record={record}>
-      <span className="text-xs leading-snug font-medium">
-        {fixture.localizedName[assetLocaleFor(contentLocaleOrDefault(locale))]}
-      </span>
-
-      <span className="flex flex-wrap items-center gap-2">
-        {statusLabel ? <span className="text-[10px] text-muted-foreground">{statusLabel}</span> : null}
-
-        <NativeStatusBadge locale={locale} status={fixture.status} />
-      </span>
     </span>
   );
 }

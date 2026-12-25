@@ -3264,6 +3264,7 @@
       "problems": {
         "empty": "The workbook has no sheet with a header row and data.",
         "tooLarge": "The workbook is larger than 10 MB.",
+        "tooManyColumns": "A sheet can hold at most 200 columns.",
         "tooManyRows": "A sheet can hold at most 5000 rows.",
         "unreadable": "That workbook could not be read."
       },

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 
-import { generateForHubMetadata, renderForHub, forHubPageCount, forHubPageFromSegment } from "../../for-hub";
+import { renderForHub, forHubPageCount, forHubPageFromSegment } from "../../for-hub";
 
+import { generateHubMetadata } from "@/core/seo/hub-metadata";
 import { hubPageStaticParams } from "@/core/seo/hub-pagination";
 import { isContentLocale } from "@/i18n/locale-registry";
 import { enableStaticLocale } from "@/i18n/static-locale";
@@ -16,7 +17,7 @@ export function generateStaticParams({ params }: { params: { locale: string } })
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, page } = await params;
-  return generateForHubMetadata(locale, forHubPageFromSegment(page));
+  return generateHubMetadata("/for", locale, forHubPageFromSegment(page));
 }
 
 export default async function ForHubPaginatedPage({ params }: Props) {

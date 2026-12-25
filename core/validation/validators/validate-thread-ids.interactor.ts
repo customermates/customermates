@@ -8,7 +8,7 @@ import { checkIds } from "./check-ids";
 
 export class ValidateThreadIdsInteractor {
   constructor(private repo: FindThreadsByIdsRepo) {}
-  invoke(entries: IdEntry[], ctx: z.RefinementCtx) {
+  invoke(entries: IdEntry[], ctx: z.RefinementCtx): Promise<void> {
     return checkIds(entries, ctx, (ids) => this.repo.findThreadIds(ids), CustomErrorCode.threadNotFound);
   }
 }

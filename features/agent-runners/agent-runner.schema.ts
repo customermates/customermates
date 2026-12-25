@@ -3,6 +3,7 @@ import type { Data } from "@/core/validation/validation.utils";
 import { z } from "zod";
 
 import { zx } from "@/core/validation/validation.utils";
+import { MINUTE_MS } from "@/core/utils/date";
 import {
   AGENT_JOB_FINISH_REASONS,
   AGENT_JOB_MAX_WALL_MS,
@@ -10,8 +11,6 @@ import {
   AGENT_JOB_TRANSCRIPT_TEXT_MAX_CHARS,
 } from "@/features/agent-jobs/agent-job.schema";
 import { hasLoneSurrogate } from "@/features/agent-jobs/agent-job-text";
-
-const MINUTE_MS = 60_000;
 
 export const AGENT_RUNNER_JOB_MINUTES = {
   default: AGENT_JOB_MAX_WALL_MS / MINUTE_MS,
@@ -53,13 +52,13 @@ export const AGENT_RUNNER_LIMITS = {
   claimMaxWaitSeconds: 25,
   claimPollMs: 1_500,
   claimCandidates: 5,
-  claimConfirmMs: 60_000,
+  claimConfirmMs: MINUTE_MS,
   reportMarginMs: 20_000,
-  onlineWithinMs: 2 * 60_000,
-  offlineAfterMs: 10 * 60_000,
-  queuedExpiryMs: 15 * 60_000,
-  mcpTokenGraceMs: 5 * 60_000,
-  requestBucket: { capacity: 240, windowMs: 60_000 },
+  onlineWithinMs: 2 * MINUTE_MS,
+  offlineAfterMs: 10 * MINUTE_MS,
+  queuedExpiryMs: 15 * MINUTE_MS,
+  mcpTokenGraceMs: 5 * MINUTE_MS,
+  requestBucket: { capacity: 240, windowMs: MINUTE_MS },
 } as const;
 
 export const AGENT_RUNNER_OUTCOME_STATUSES = ["succeeded", "failed", "timedOut"] as const;

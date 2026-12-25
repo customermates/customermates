@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 
-import { generateBlogHubMetadata, renderBlogHub } from "./blog-hub";
+import { renderBlogHub } from "./blog-hub";
 
+import { generateHubMetadata } from "@/core/seo/hub-metadata";
 import { enableStaticLocale, type StaticLocaleProps } from "@/i18n/static-locale";
 
 export async function generateMetadata({ params }: StaticLocaleProps): Promise<Metadata> {
   const { locale } = await params;
-  return generateBlogHubMetadata(locale, 1);
+  return generateHubMetadata("/blog", locale, 1);
 }
 
 export default async function BlogHubPage({ params }: StaticLocaleProps) {

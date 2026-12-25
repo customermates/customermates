@@ -10,10 +10,6 @@ const harness = vi.hoisted(() => ({
 }));
 
 vi.mock("sonner", () => ({ toast: { error: harness.toastError, success: vi.fn() } }));
-vi.mock("@/components/agent-keys/agent-key-actions", () => ({
-  getAgentJobsAction: harness.getAgentJobsAction,
-  getAgentJobAction: harness.getAgentJobAction,
-}));
 
 import { AgentRunsStore } from "../agent-runs.store";
 
@@ -44,7 +40,10 @@ function detail(id: string): AgentJobDetail {
 }
 
 function store() {
-  return new AgentRunsStore({ localeStore: { getTranslation: (key: string) => key } } as unknown as RootStore);
+  return new AgentRunsStore({
+    agentJobActions: harness,
+    localeStore: { getTranslation: (key: string) => key },
+  } as unknown as RootStore);
 }
 
 beforeEach(() => {

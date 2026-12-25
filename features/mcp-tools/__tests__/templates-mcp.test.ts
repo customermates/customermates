@@ -3,7 +3,7 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { templatePromptText } from "@/core/templates/template-prompt-text";
+import { templatePromptText } from "@/features/templates/template-prompt-text";
 
 const state = vi.hoisted(() => ({
   locale: "de",

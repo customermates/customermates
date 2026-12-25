@@ -7,11 +7,11 @@ import { z } from "zod";
 
 import { getGetSubscriptionInteractor, getUserService } from "@/core/di";
 import { resolveActiveTenantUser } from "@/core/decorators/resolve-tenant-user";
-import { compileTemplate } from "@/core/templates/compile-template";
-import { compileTemplateAutomation } from "@/core/templates/compile-template-automation";
-import { templateDeployment } from "@/core/templates/template-deployment";
-import { renderTemplatePrompt } from "@/core/templates/template-prompt";
-import { listOfferedTemplates, loadTemplate } from "@/core/templates/template-registry";
+import { compileTemplate } from "@/features/templates/compile-template";
+import { compileTemplateAutomation } from "@/features/templates/compile-template-automation";
+import { templateDeployment } from "@/features/templates/template-deployment";
+import { renderTemplatePrompt } from "@/features/templates/template-prompt";
+import { listOfferedTemplates, loadTemplate } from "@/features/templates/template-registry";
 import { type TemplateSlug, isTemplateSlug } from "@/core/templates/template-slugs";
 import { routineAllowanceOf } from "@/ee/subscription/entitlements";
 import { DEFAULT_LOCALE, isAppLocale } from "@/i18n/locale-registry";

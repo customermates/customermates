@@ -1,6 +1,5 @@
-import { createHash } from "node:crypto";
+import { sha256Hex } from "@/core/utils/hmac";
 
 import { canonicalRecordJson } from "./record-json";
 
-export const recordRequestHash = (request: unknown) =>
-  createHash("sha256").update(canonicalRecordJson(request)).digest("hex");
+export const recordRequestHash = (request: unknown) => sha256Hex(canonicalRecordJson(request));

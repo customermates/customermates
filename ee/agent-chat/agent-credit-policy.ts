@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { AppMode } from "@/core/config/environment";
 import { SubscriptionStatus, type SubscriptionPlan } from "@/generated/prisma";
 import type { Data } from "@/core/validation/validation.utils";
-import { assertValidDate } from "@/core/utils/date";
+import { MINUTE_MS, assertValidDate } from "@/core/utils/date";
 
 import { agentCreditsToMicrocents } from "@/core/commercial/agent-credits";
 import {
@@ -18,7 +18,7 @@ export {
   agentMicrocentsToCredits,
 } from "@/core/commercial/agent-credits";
 
-export const AGENT_RETRIEVAL_RESERVATION_TTL_MS = 15 * 60 * 1000;
+export const AGENT_RETRIEVAL_RESERVATION_TTL_MS = 15 * MINUTE_MS;
 export const AGENT_RETRIEVAL_PLATFORM_PURPOSE = "wikiQueryEmbeddingUnused";
 
 export function workspaceIndexingShareMicrocents(args: {

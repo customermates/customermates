@@ -38,7 +38,7 @@ vi.mock("@/core/errors/report-application-error", () => ({
 }));
 vi.mock("@/core/utils/toast-zod-error-tree", () => ({ toastZodErrorTree: harness.toastZodErrorTree }));
 vi.mock("@/components/modal/use-navigation-guard", () => ({ useNavigationGuard: vi.fn() }));
-vi.mock("@/components/shared/app-image", () => ({ AppImage: () => null }));
+vi.mock("@/components/shared/themed-image", () => ({ ThemedImage: () => null }));
 vi.mock("@/components/shared/app-link", () => ({
   AppLink: ({ href, children }: { href: string; children?: ReactNode }) => createElement("a", { href }, children),
 }));

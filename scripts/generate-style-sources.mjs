@@ -106,7 +106,7 @@ export function generateStyleSources(root, development) {
           specifier &&
           ts.isTemplateExpression(specifier) &&
           specifier.head.text === "./bundles/" &&
-          path.dirname(file) === path.join(root, "core/templates")
+          path.dirname(file) === path.join(root, "features/templates")
         ) {
           // Template bundles are JSON data without component imports.
         } else if (specifier && ts.isTemplateExpression(specifier) && !/^(?:[.@]|\/)/.test(specifier.head.text)) {

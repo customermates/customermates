@@ -25,8 +25,8 @@ import { recordActivityFilterCount } from "@/features/activities/record-activity
 import { CollapsibleSection } from "@/components/ui/collapsible-section";
 import { WidgetPreviewFrame } from "./widget-preview-frame";
 import { RecordActivityWidgetCard } from "./record-activity-widget-card";
-import { ActivityTimelineSkeleton } from "@/features/messaging/activities/activity-timeline-skeleton";
-import { useDebouncedValue } from "@/core/utils/use-debounced-value";
+import { ActivityTimelineSkeleton } from "@/components/activities/activity-timeline-skeleton";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { RecordActivityFilters, useActivitySourceChoices } from "@/components/records/record-activity-filters";
 import { actionData } from "@/core/utils/action-data";

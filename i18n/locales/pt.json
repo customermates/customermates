@@ -3264,6 +3264,7 @@
       "problems": {
         "empty": "A pasta de trabalho não tem nenhuma planilha com linha de cabeçalho e dados.",
         "tooLarge": "A pasta de trabalho é maior que 10 MB.",
+        "tooManyColumns": "Uma planilha pode ter no máximo 200 colunas.",
         "tooManyRows": "Uma planilha pode ter no máximo 5000 linhas.",
         "unreadable": "Não foi possível ler essa pasta de trabalho."
       },

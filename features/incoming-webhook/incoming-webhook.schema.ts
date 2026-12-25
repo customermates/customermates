@@ -1,11 +1,13 @@
 import { z } from "zod";
 
+import { MINUTE_MS } from "@/core/utils/date";
+
 export const INCOMING_WEBHOOK_LIMITS = {
   maxBodyBytes: 256 * 1024,
   storedPayloadBytes: 16 * 1024,
   maxFields: 40,
-  webhookBucket: { capacity: 120, windowMs: 60_000 },
-  visitorBucket: { capacity: 300, windowMs: 60_000 },
+  webhookBucket: { capacity: 120, windowMs: MINUTE_MS },
+  visitorBucket: { capacity: 300, windowMs: MINUTE_MS },
   retentionDays: 30,
   maxDeliveriesListed: 100,
 } as const;

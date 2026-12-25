@@ -8,8 +8,6 @@ import { Resource } from "@/generated/prisma";
 import { BaseModalStore } from "@/core/base/base-modal.store";
 import { AGENT_RUNNER_JOB_MINUTES } from "@/features/agent-runners/agent-runner.schema";
 
-import { createAgentRunnerAction } from "./actions";
-
 const BLANK_RUNNER: CreateAgentRunnerData = { name: "", maxJobMinutes: AGENT_RUNNER_JOB_MINUTES.default };
 
 export class AgentRunnerModalStore extends BaseModalStore<CreateAgentRunnerData> {
@@ -17,7 +15,7 @@ export class AgentRunnerModalStore extends BaseModalStore<CreateAgentRunnerData>
   public serverUrl: string | null = null;
 
   constructor(rootStore: RootStore) {
-    super(rootStore, BLANK_RUNNER, Resource.api);
+    super(rootStore, BLANK_RUNNER, Resource.api, { register: false });
 
     makeObservable(this, {
       createdToken: observable,
@@ -39,7 +37,7 @@ export class AgentRunnerModalStore extends BaseModalStore<CreateAgentRunnerData>
     this.setIsLoading(true);
 
     try {
-      const result = await createAgentRunnerAction(toJS(this.form));
+      const result = await this.rootStore.agentRunnerActions.createAgentRunnerAction(toJS(this.form));
 
       if (result.ok) {
         runInAction(() => {

@@ -139,7 +139,7 @@ export const KeyboardShortcutsDialog = observer(() => {
 
                           {alternativesOf(entry).map((alternative) => (
                             <Fragment key={alternative.id}>
-                              <span className="text-[11px] text-muted-foreground">{t("KeyboardShortcuts.or")}</span>
+                              <span className="text-micro text-muted-foreground">{t("KeyboardShortcuts.or")}</span>
 
                               <ShortcutKeys id={alternative.id} />
                             </Fragment>

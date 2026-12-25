@@ -79,7 +79,7 @@ export class ClaimAgentJobInteractor {
     runner: AuthenticatedAgentRunner,
     claim: ClaimedAgentJob,
     keyIssued: boolean,
-  ): Promise<{ ok: true; data: null }> {
+  ): Validated<null> {
     await this.jobs.releaseClaim(claim.id, runner, claim.attempt);
     if (keyIssued) {
       await this.credentials

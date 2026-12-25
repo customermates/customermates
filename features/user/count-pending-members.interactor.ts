@@ -1,3 +1,4 @@
+import type { Validated } from "@/core/validation/validation.utils";
 import type { CountPendingMembersRepo } from "./count-pending-members.repo";
 
 import { z } from "zod";
@@ -16,7 +17,7 @@ export class CountPendingMembersInteractor extends AuthenticatedInteractor<void,
   }
 
   @ValidateOutput(z.number())
-  async invoke(): Promise<{ ok: true; data: number }> {
+  async invoke(): Validated<number> {
     return { ok: true as const, data: await this.repo.countPendingMembers() };
   }
 }

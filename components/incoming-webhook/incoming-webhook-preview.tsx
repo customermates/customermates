@@ -1,10 +1,10 @@
 "use client";
 
-import type { IncomingWebhookPreview } from "@/features/incoming-webhook/incoming-webhook.schema";
+import type { IncomingWebhookPreview as IncomingWebhookPreviewResult } from "@/features/incoming-webhook/incoming-webhook.schema";
 
 import { useTranslations } from "next-intl";
 
-export function IncomingWebhookPreviewTable({ preview }: { preview: IncomingWebhookPreview }) {
+export function IncomingWebhookPreview({ preview }: { preview: IncomingWebhookPreviewResult }) {
   const t = useTranslations();
   const headline = !preview.ok
     ? t("IncomingWebhooks.previewRefused")

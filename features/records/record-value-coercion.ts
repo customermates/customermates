@@ -4,6 +4,7 @@ import type { RecordIdentityInput } from "./record-identity.schema";
 import { z } from "zod";
 
 import { commaAsDecimalPoint } from "@/core/utils/localized-number";
+import { isCalendarDate } from "@/features/record-calendar/calendar-date";
 
 import { normalizeChannelValue } from "./channel-value";
 
@@ -63,7 +64,6 @@ type CoercedAnswers = {
 };
 
 const DECIMAL = /^-?(?:0|[1-9]\d*)(?:\.\d+)?$/u;
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/u;
 
 export function isAnswerableValueType(value: string): value is AnswerableValueType {
   return (ANSWERABLE_VALUE_TYPES as readonly string[]).includes(value);
@@ -96,12 +96,6 @@ export function answerQuestion(
     options: field.options.map((option) => ({ id: option.id, label: option.label })),
     currency: field.valueType === "currency" ? (field.format?.currency ?? null) : null,
   };
-}
-
-function validDate(value: string): boolean {
-  if (!ISO_DATE.test(value)) return false;
-  const parsed = new Date(`${value}T00:00:00.000Z`);
-  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(value);
 }
 
 function richTextDocument(text: string): string {
@@ -176,7 +170,7 @@ export function convertField(
     case "date": {
       const text = textOf(raw);
       if (!text) return { kind: "skip" };
-      return validDate(text)
+      return isCalendarDate(text)
         ? { kind: "value", value: { kind: "date", value: text }, display: text }
         : { kind: "error", error: "invalid" };
     }

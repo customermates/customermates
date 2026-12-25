@@ -23,7 +23,6 @@ import { DisplayType } from "@/features/widget/widget-display.schema";
 import { isRecordWidget } from "@/features/widget/widget.schema";
 import { calendarWidgetDayMeasure } from "@/features/widget/record-calendar-widget-window";
 import { getWidgetByIdAction } from "../actions";
-import { openWidgetEditor } from "./widget-interaction";
 import { RecordWidgetChart } from "./record-widget-chart";
 import { CalendarWidgetMonth } from "./calendar-widget-month";
 import { readCalendarWindow } from "./widget-card";
@@ -53,6 +52,7 @@ export function WidgetDataDrawer({
   selection,
   readOnly = false,
   onClose,
+  onEdit,
   onSelect,
   onSelectDay,
 }: {
@@ -60,6 +60,7 @@ export function WidgetDataDrawer({
   selection: WidgetDataSelection;
   readOnly?: boolean;
   onClose: () => void;
+  onEdit: () => void;
   onSelect: (group: RecordContributionGroup | null, label: string | null) => void;
   onSelectDay: (date: CalendarDate, label: string) => void;
 }) {
@@ -69,15 +70,22 @@ export function WidgetDataDrawer({
       readOnly={readOnly}
       selection={selection}
       onClose={onClose}
+      onEdit={onEdit}
       onSelectDay={onSelectDay}
     />
   ) : (
-    <MeasureDataDrawer open={open} readOnly={readOnly} selection={selection} onClose={onClose} onSelect={onSelect} />
+    <MeasureDataDrawer
+      open={open}
+      readOnly={readOnly}
+      selection={selection}
+      onClose={onClose}
+      onEdit={onEdit}
+      onSelect={onSelect}
+    />
   );
 }
 
-function useEditWidgetAction(widgetId: string, name: string, onClose: () => void): AppModalActionProps {
-  const root = useRootStore();
+function useEditWidgetAction(name: string, onClose: () => void, onEdit: () => void): AppModalActionProps {
   const t = useTranslations();
   return {
     id: "edit-widget",
@@ -85,7 +93,7 @@ function useEditWidgetAction(widgetId: string, name: string, onClose: () => void
     icon: Pencil,
     onClick: () => {
       onClose();
-      return openWidgetEditor(root.widgetModalStore, widgetId);
+      onEdit();
     },
   };
 }
@@ -101,18 +109,20 @@ function CalendarDayDataDrawer({
   readOnly,
   selection,
   onClose,
+  onEdit,
   onSelectDay,
 }: {
   open: boolean;
   readOnly: boolean;
   selection: Extract<WidgetDataSelection, { kind: "calendarDay" }>;
   onClose: () => void;
+  onEdit: () => void;
   onSelectDay: (date: CalendarDate, label: string) => void;
 }) {
   const t = useTranslations();
   const count = useRecordCount();
   const { widget, date, label } = selection;
-  const editAction = useEditWidgetAction(widget.id, widget.name, onClose);
+  const editAction = useEditWidgetAction(widget.name, onClose, onEdit);
   const query = widget.calendarQuery;
   const dateField = widget.fields.find((field) => field.id === query.dateFieldId);
   const filter = useMemo(() => {
@@ -166,12 +176,14 @@ function MeasureDataDrawer({
   readOnly,
   selection,
   onClose,
+  onEdit,
   onSelect,
 }: {
   open: boolean;
   readOnly: boolean;
   selection: Extract<WidgetDataSelection, { kind: "measure" }>;
   onClose: () => void;
+  onEdit: () => void;
   onSelect: (group: RecordContributionGroup | null, label: string | null) => void;
 }) {
   const root = useRootStore();
@@ -180,7 +192,7 @@ function MeasureDataDrawer({
   const { group, label } = selection;
   const [widget, setWidget] = useState(selection.widget);
   const [chartFailed, setChartFailed] = useState(false);
-  const editAction = useEditWidgetAction(widget.id, widget.name, onClose);
+  const editAction = useEditWidgetAction(widget.name, onClose, onEdit);
   useEffect(
     () =>
       root.recordWorkspaceStore.subscribe(async () => {

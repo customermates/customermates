@@ -21,8 +21,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({
 }));
 vi.mock("../data-kanban-view", () => ({ DataKanbanView: harness.kanban }));
 vi.mock("../data-table", () => ({ DataTable: harness.table }));
-vi.mock("../header/pagination", () => ({ DataViewPagination: harness.pagination }));
-vi.mock("../mass-actions-bar", () => ({ MassActionsBar: () => null }));
+vi.mock("../header/data-view-pagination", () => ({ DataViewPagination: harness.pagination }));
 vi.mock("../views/data-view-views-rail", () => ({ DataViewViewsRail: () => "views-rail" }));
 
 import { DataViewContent } from "../data-view-content";

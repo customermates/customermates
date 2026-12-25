@@ -56,7 +56,6 @@ export const NotifyMembersSchema = z
   })
   .strict();
 export type NotifyMembersInput = z.input<typeof NotifyMembersSchema>;
-export type NotifyMembersData = z.output<typeof NotifyMembersSchema>;
 
 export const NotificationDtoSchema = z.object({
   id: z.uuid(),
@@ -97,7 +96,6 @@ export const NotificationPreferenceSchema = z.object({
   kind: NotificationKindSchema,
   emailMode: NotificationEmailModeSchema,
 });
-export type NotificationPreferenceDto = z.infer<typeof NotificationPreferenceSchema>;
 
 export const NotificationPreferencesSchema = z.object({
   preferences: z.array(NotificationPreferenceSchema),

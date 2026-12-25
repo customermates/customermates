@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { TemplateDetail } from "@/components/marketing/templates/template-detail";
-import { generateTemplatePageMetadata } from "@/core/templates/template-metadata";
-import { pagePublicationOptions } from "@/core/templates/template-deployment";
-import { pageTemplates, templateVisibilityBySlug } from "@/core/templates/template-publication";
+import { generateTemplatePageMetadata } from "@/features/templates/template-metadata";
+import { pagePublicationOptions } from "@/features/templates/template-deployment";
+import { pageTemplates, templateVisibilityBySlug } from "@/features/templates/template-publication";
 import { isMarketingLocale } from "@/i18n/locale-registry";
 import { enableMarketingLocale } from "@/i18n/static-locale";
 

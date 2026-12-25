@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { DeferredWebhookError } from "@/core/errors/deferred-webhook-error";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
+import { MINUTE_MS } from "@/core/utils/date";
 import type { BackgroundTaskService } from "@/core/utils/background-task.service";
 import { channelClass } from "./record-identity-provider";
 import { identityLookupValue } from "./identity-lookup";
@@ -247,7 +248,7 @@ export class ProviderAvatarService {
         await this.flush(journal, model, operationId);
         await this.publish(operationId, model);
       },
-      { companyId: this.companyId, timeout: 60000 },
+      { companyId: this.companyId, timeout: MINUTE_MS },
     );
   }
 
@@ -282,7 +283,7 @@ export class ProviderAvatarService {
           const cursor = CursorSchema.parse(operation.cursor);
           await this.records.updateOperationUnscoped(this.companyId, operationId, {
             state: "staging",
-            leaseUntil: new Date(Date.now() + 60000),
+            leaseUntil: new Date(Date.now() + MINUTE_MS),
           });
           const journal = new RecordJournal(
             createRecordStagingRepo(this.records, operationId, this.companyId),
@@ -416,7 +417,7 @@ export class ProviderAvatarService {
           await this.publish(operationId, model);
           return { done: true };
         },
-        { companyId: this.companyId, timeout: 60000 },
+        { companyId: this.companyId, timeout: MINUTE_MS },
       );
     } catch (error) {
       if (isCalculationBudgetExceeded(error)) {

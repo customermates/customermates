@@ -1,7 +1,7 @@
 import type { IngestMessage, MessageReactionEntry, MessagingMessage, MessagingThread } from "../messaging.schema";
 import type { MessagingThreadType } from "@/generated/prisma";
 import type { InboundSender } from "./inbound-avatar";
-import type { EmailSighting } from "./backfill/backfill.repo";
+import type { EmailSighting } from "./backfill/backfill-connected-account.repo";
 
 export abstract class MessagingIngestRepo {
   abstract ingestMessageUnscoped(args: {

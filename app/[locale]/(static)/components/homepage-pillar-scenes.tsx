@@ -35,7 +35,7 @@ export function AgentsScene({ scene }: { scene: HomepagePillarScenes["agents"] }
             <span className="homepage-pa-step-icon">{AGENT_STEP_ICONS[index]}</span>
 
             <span className="min-w-0">
-              <span className="block text-[0.6875rem] text-muted-foreground">{item.kind}</span>
+              <span className="block text-micro text-muted-foreground">{item.kind}</span>
 
               <span className="block truncate text-xs font-medium text-foreground">{item.text}</span>
             </span>
@@ -72,7 +72,7 @@ export function InboxScene({ scene }: { scene: HomepagePillarScenes["inbox"] }) 
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-xs font-medium text-foreground">{name}</span>
 
-                <span className="block truncate text-[0.6875rem] text-muted-foreground">{text}</span>
+                <span className="block truncate text-micro text-muted-foreground">{text}</span>
               </span>
 
               <span className="mk-badge shrink-0 pa-in" style={step(index + 1)}>

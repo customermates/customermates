@@ -6,8 +6,8 @@ import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { Status, SubscriptionPlan, SubscriptionStatus } from "@/generated/prisma";
 
-import { SUBSCRIPTION_STATUS_COLOR_MAP } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/subscription-panel";
 import { USER_STATUS_COLORS_MAP } from "@/constants/user-statuses";
+import { SUBSCRIPTION_STATUS_COLOR_MAP } from "@/constants/subscription-statuses";
 
 export type OperatorChipOption = { value: string; label: string; color: ChipColor };
 

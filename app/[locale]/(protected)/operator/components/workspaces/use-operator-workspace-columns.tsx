@@ -8,10 +8,9 @@ import { useTranslations } from "next-intl";
 
 import { SubscriptionPlan, SubscriptionStatus } from "@/generated/prisma";
 
-import { AppChip } from "@/components/chip/app-chip";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { OperatorPlanCell, OperatorSubscriptionStatusCell } from "../operator-subscription-cells";
 import { OperatorTagsCell } from "../tags/operator-tags-cell";
-import { SUBSCRIPTION_STATUS_COLOR_MAP } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/subscription-panel";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
 import { adProviderDisplayName, isAdProvider } from "@/core/acquisition/ad-provider-registry";
@@ -53,26 +52,12 @@ export function useOperatorWorkspaceColumns(): ColumnDef<OperatorWorkspaceRowDto
       {
         id: "plan",
         header: t("Common.table.columns.plan"),
-        cell: ({ row }) =>
-          row.original.plan ? (
-            <AppChip size="sm" variant="secondary">
-              {t(`Subscription.planNames.${row.original.plan}`)}
-            </AppChip>
-          ) : (
-            <span className="text-sm text-muted-foreground">{t("OperatorUsers.values.noSubscription")}</span>
-          ),
+        cell: ({ row }) => <OperatorPlanCell plan={row.original.plan} />,
       },
       {
         id: "subscription",
         header: t("Common.table.columns.subscription"),
-        cell: ({ row }) =>
-          row.original.subscriptionStatus ? (
-            <AppChip size="sm" variant={SUBSCRIPTION_STATUS_COLOR_MAP[row.original.subscriptionStatus]}>
-              {t(`Subscription.status.${row.original.subscriptionStatus}`)}
-            </AppChip>
-          ) : (
-            <span className="text-sm text-muted-foreground">{t("OperatorUsers.values.noSubscription")}</span>
-          ),
+        cell: ({ row }) => <OperatorSubscriptionStatusCell status={row.original.subscriptionStatus} />,
       },
       {
         id: "tags",

@@ -51,7 +51,7 @@ const PlanLimitNoticeContent = observer(function PlanLimitNoticeContent({
   const planName = t(`Subscription.planNames.${plan}`);
 
   const action = canChangePlan ? (
-    <Button asChild size="sm" variant="ink">
+    <Button asChild size="sm">
       <IntlLink href={billingHref(plan)}>{t("Upsell.upgradeTo", { plan: planName })}</IntlLink>
     </Button>
   ) : undefined;

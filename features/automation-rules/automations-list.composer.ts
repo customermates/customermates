@@ -12,9 +12,9 @@ import { BaseGetRepo } from "@/core/base/base-get.repo";
 import { compareSortValues, defaultValidateFilters, FilterOperatorKey } from "@/core/base/base-query-builder";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operators";
+import { DAY_MS } from "@/core/utils/date";
 import { resolveUserFormattingTag, resolveUserLocale } from "@/i18n/user-locale";
 
-import { DAY_MS } from "./automation-date";
 import { toAutomationRuleDto } from "./automation-rule-dto";
 import {
   AUTOMATION_LIST_RULE_CAP,

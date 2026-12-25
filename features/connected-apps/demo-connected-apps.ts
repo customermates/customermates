@@ -1,6 +1,8 @@
+import { DAY_MS } from "@/core/utils/date";
+
 export const DEMO_EXAMPLE_VISITOR = "demo-example";
 
-export const DEMO_GRANT_TTL_MS = 24 * 60 * 60 * 1000;
+export const DEMO_GRANT_TTL_MS = DAY_MS;
 
 export function demoGrantVisitors(sessionId: string): string[] {
   return [sessionId, DEMO_EXAMPLE_VISITOR];

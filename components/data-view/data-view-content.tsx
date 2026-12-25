@@ -6,7 +6,7 @@ import type { BaseDataViewStore, HasId } from "@/core/base/base-data-view.store"
 import type { RecordGroupSummaryResult } from "@/features/records/record-grouping.schema";
 
 import { observer } from "mobx-react-lite";
-import { useClientReady } from "@/hooks/use-client-ready";
+import { useClientReady } from "@/core/utils/use-client-ready";
 
 import type { DataViewView } from "./data-view-state";
 

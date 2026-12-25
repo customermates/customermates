@@ -39,7 +39,6 @@ export function DemoSignupButton() {
             asChild
             className="h-auto min-h-8 w-full py-1.5 text-center text-balance whitespace-normal has-[>svg]:px-2"
             size="sm"
-            variant="ink"
           >
             <a data-demo-signup="" href={href}>
               <span className="group-data-[collapsible=icon]:sr-only">{t("DemoSignup.cta")}</span>

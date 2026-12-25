@@ -9,6 +9,7 @@ import {
   getSetAutomationRuleEnabledInteractor,
   getUpsertAutomationRuleInteractor,
 } from "@/core/di";
+import { memberName } from "@/core/utils/member-name";
 import {
   AUTOMATION_RULE_NAME_MAX_CHARS,
   AutomationConditionSchema,
@@ -119,7 +120,7 @@ export const manageRulesTool = {
               name: rule.name,
               enabled: rule.enabled,
               disabledReason: rule.disabledReason,
-              owner: rule.owner ? `${rule.owner.firstName} ${rule.owner.lastName}`.trim() : null,
+              owner: rule.owner ? memberName(rule.owner) : null,
               trigger: rule.trigger,
               effects: rule.effects.map((effect) => effect.kind),
               lastRunAt: rule.lastRunAt,

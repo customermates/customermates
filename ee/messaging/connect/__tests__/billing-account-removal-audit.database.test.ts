@@ -28,11 +28,6 @@ vi.mock("@/ee/messaging/messaging.service", () => ({
     }
   },
 }));
-vi.mock("@/core/email/email.service", () => ({
-  EmailService: vi.fn(function () {
-    return { send: () => Promise.resolve(true) };
-  }),
-}));
 
 const { getDeleteAccountsForPlanInteractor } = await import("@/core/di");
 const { prisma } = await import("@/prisma/db");

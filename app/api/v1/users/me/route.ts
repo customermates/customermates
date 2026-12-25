@@ -9,7 +9,7 @@ import { mapRequestJsonError } from "@/core/api/request-json-error";
 export async function GET() {
   try {
     const result = await getGetUserDetailsInteractor().invoke();
-
+    if (!result.ok) return interactorFailureResponse(result.error);
     return NextResponse.json(result.data, { status: 200 });
   } catch (error) {
     return handleError(error);

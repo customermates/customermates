@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Status } from "@/generated/prisma";
 
 import { LeaveInactiveWorkspaceDialog } from "@/app/components/workspaces/leave-inactive-workspace-dialog";
-import { workspaceDisplayName, workspaceListName } from "@/app/components/workspaces/workspace-identity";
+import { workspaceListName } from "@/app/components/workspaces/workspace-identity";
 import { WorkspaceAvatar } from "@/app/components/workspaces/workspace-avatar";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { FREE_PLAN_UPGRADE_PLAN } from "@/core/commercial/plan-catalog";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
+import { workspaceDisplayName } from "@/features/workspace/workspace-display-name";
 
 type Props = {
   ownerName: string | null;
@@ -73,7 +74,7 @@ const PlanPausedCardContent = observer(function PlanPausedCard({ ownerName }: Pr
       </AppCardBody>
 
       <AppCardFooter className="flex-col gap-2">
-        <Button className="w-full" variant="ink" onClick={() => window.location.reload()}>
+        <Button className="w-full" onClick={() => window.location.reload()}>
           {t("Common.actions.refresh")}
         </Button>
 

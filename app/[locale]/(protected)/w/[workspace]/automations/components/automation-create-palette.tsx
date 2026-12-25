@@ -67,7 +67,7 @@ export const AutomationCreatePalette = observer(function AutomationCreatePalette
       keywords: text.effects,
       icon: TRIGGER_ICONS[recipe.trigger.kind],
       badge: recipe.usesAgent
-        ? { label: t("CreatePalette.automation.agent"), tone: "ink" }
+        ? { label: t("CreatePalette.automation.agent"), tone: "default" }
         : { label: t("CreatePalette.automation.exact"), tone: "outline" },
     };
   });

@@ -6,7 +6,9 @@ import { SystemInteractor } from "@/core/decorators/system-interactor.decorator"
 export class ReconcileRetrievalReservationsInteractor {
   constructor(private usage: AgentUsageService) {}
 
-  async invoke(now = new Date()) {
+  async invoke(
+    now = new Date(),
+  ): Promise<{ releasedRetrievalReservations: number; settledPlatformReservations: number }> {
     const releasedRetrievalReservations = await this.usage.releaseStaleRetrievalReservations(now);
     const settledPlatformReservations = await this.usage.settleStalePlatformReservations(now);
     return { releasedRetrievalReservations, settledPlatformReservations };

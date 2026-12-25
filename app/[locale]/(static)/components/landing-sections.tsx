@@ -1,4 +1,4 @@
-import type { HomepageCaptureName } from "./homepage-captures";
+import type { HomepageCaptureName } from "@/components/marketing/homepage-captures";
 import type {
   CompareSections,
   LandingCapture,
@@ -11,6 +11,7 @@ import type { UseCases } from "@/core/fumadocs/schemas/use-cases";
 import { Check } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
+import { HOMEPAGE_CAPTURES } from "@/components/marketing/homepage-captures";
 import { MarketingSection } from "@/components/marketing/marketing-section";
 import { ProductFilm } from "@/components/marketing/product-film";
 import { ProductWindow } from "@/components/marketing/product-window";
@@ -20,7 +21,6 @@ import { homepageSource } from "@/core/fumadocs/source";
 import { cn } from "@/core/utils/cn";
 import { assetLocaleFor, contentLocaleOrDefault } from "@/i18n/locale-registry";
 
-import { HOMEPAGE_CAPTURES } from "./homepage-captures";
 import { HomepageCaptureImage } from "./homepage-capture-image";
 import { HomepageFollowUp } from "./homepage-follow-up";
 import { HomepagePillars } from "./homepage-pillars";
@@ -66,13 +66,7 @@ function LandingCaptureWindow({ alt, capture, locale }: { alt: string; capture: 
   const mobileName = MOBILE_CAPTURES[capture];
 
   return (
-    <div
-      className={cn(
-        "mx-auto w-full",
-        isPortrait(capture, locale) && "max-w-[26rem]",
-        mobileName && "max-sm:max-w-[19rem]",
-      )}
-    >
+    <div className={cn("mx-auto w-full", isPortrait(capture, locale) && "max-w-104", mobileName && "max-sm:max-w-76")}>
       <ProductWindow phoneShaped={Boolean(mobileName)}>
         <HomepageCaptureImage
           alt={alt}
@@ -129,7 +123,7 @@ export async function LandingVisual({
           />
 
           {visual.caption ? (
-            <p className="mk-caption mx-auto mt-5 max-w-[40rem] text-center">{visual.caption}</p>
+            <p className="mk-caption mx-auto mt-5 max-w-(--mk-measure) text-center">{visual.caption}</p>
           ) : null}
         </MarketingSection>
       );
@@ -171,7 +165,7 @@ export function LandingSteps({
     <MarketingSection className="mk-section w-full" id={id}>
       <SectionHeader description={steps.description} eyebrow={eyebrow} title={title} />
 
-      <ol className={cn("mx-auto grid max-w-[68rem] gap-4", columns)} data-landing-steps="">
+      <ol className={cn("mx-auto grid max-w-272 gap-4", columns)} data-landing-steps="">
         {steps.items.map((step, index) => (
           <li key={step.title} data-reveal className="mk-card p-6 sm:p-7">
             <span className="text-sm font-medium text-muted-foreground tabular-nums">
@@ -262,7 +256,7 @@ export async function CompareReasons({ reasons }: { reasons: CompareSections["re
     <MarketingSection className="mk-section w-full" id="why-switch">
       <SectionHeader eyebrow={t("reasonsEyebrow")} title={t("reasonsTitle")} />
 
-      <ul className="mx-auto grid max-w-[68rem] gap-4 md:grid-cols-3" data-compare-reasons="">
+      <ul className="mx-auto grid max-w-272 gap-4 md:grid-cols-3" data-compare-reasons="">
         {reasons.map((reason) => (
           <li key={reason.title} data-reveal className="mk-card p-6 sm:p-7">
             <h3 className="text-lg font-semibold tracking-tight text-balance text-foreground">{reason.title}</h3>

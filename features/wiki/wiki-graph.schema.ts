@@ -34,7 +34,6 @@ export const WikiGraphNodeSchema = z.object({
 export type WikiGraphNode = Data<typeof WikiGraphNodeSchema>;
 
 export const WikiGraphLinkSchema = z.object({ source: z.uuid(), target: z.uuid() });
-export type WikiGraphLink = Data<typeof WikiGraphLinkSchema>;
 
 export const WikiGraphSchema = z.object({
   nodes: z.array(WikiGraphNodeSchema),
@@ -49,13 +48,11 @@ export const GetWikiGraphSchema = z.object({}).strict();
 export type GetWikiGraphData = Data<typeof GetWikiGraphSchema>;
 
 export const WikiLinkedPageSchema = z.object({ id: z.uuid(), title: z.string(), kind: WikiPageKindSchema });
-export type WikiLinkedPage = Data<typeof WikiLinkedPageSchema>;
 
 export const WikiPageRecordLinksSchema = WikiGraphRecordTypeSchema.extend({
   count: z.number().int().min(0).describe("How many single records of this list the page links to."),
   list: z.boolean().describe("Whether the page links to the list itself."),
 });
-export type WikiPageRecordLinks = Data<typeof WikiPageRecordLinksSchema>;
 
 export const WikiPageLinksSchema = z.object({
   id: z.uuid(),

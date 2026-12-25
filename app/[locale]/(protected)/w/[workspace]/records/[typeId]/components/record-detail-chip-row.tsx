@@ -12,7 +12,7 @@ import { useTranslations } from "next-intl";
 
 import { AppChip } from "@/components/chip/app-chip";
 import { AppChipStack } from "@/components/chip/app-chip-stack";
-import { MemberAvatar, memberName } from "@/components/chip/member-chip";
+import { MemberAvatar } from "@/components/chip/member-chip";
 import { FormAutocompleteAvatar } from "@/components/forms/form-autocomplete-avatar";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
@@ -55,6 +55,7 @@ import { editsFlush } from "./record-field-value-editor";
 import { RecordInputField } from "./record-input-field";
 import { useRecordChoices } from "@/components/records/use-record-choices";
 import { actionData } from "@/core/utils/action-data";
+import { memberName } from "@/core/utils/member-name";
 
 type LinkColumn = Extract<RecordChipColumn, { kind: "relationship" | "relationshipPath" }>;
 

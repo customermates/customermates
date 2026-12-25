@@ -36,6 +36,7 @@ vi.mock("@/components/ui/select", () => ({
 
 import { UpsertAutomationRuleSchema } from "@/features/automation-rules/automation-rule.schema";
 import { AutomationPalette } from "@/components/automations/automation-palette";
+import { reasonsOfInvalidControls } from "@/tests/helpers/invalid-controls";
 
 import { AutomationAgentFields } from "../components/automation-agent-fields";
 import { toAutomationBuilderModel } from "../components/automation-builder-model";
@@ -105,10 +106,10 @@ function runtimes(overrides: Partial<AgentRuntimeAvailability> = {}): AgentRunti
 let container: HTMLDivElement;
 let root: Root;
 
-function render(effect: DraftAgent, availability: AgentRuntimeAvailability, onChange = vi.fn(), flagged = false) {
+function render(effect: DraftAgent, availability: AgentRuntimeAvailability, onChange = vi.fn(), errorId?: string) {
   act(() =>
     root.render(
-      <AutomationAgentFields effect={effect} flagged={flagged} runtimes={availability} onChange={onChange} />,
+      <AutomationAgentFields effect={effect} errorId={errorId} runtimes={availability} onChange={onChange} />,
     ),
   );
   return onChange;
@@ -154,7 +155,6 @@ describe("the Ask an agent card", () => {
       <AutomationAgentFields
         canOpenSettings={false}
         effect={blankAgentEffect("ownKey")}
-        flagged={false}
         runtimes={runtimes()}
         onChange={vi.fn()}
       />,
@@ -188,15 +188,7 @@ describe("the Ask an agent card", () => {
       runners: [{ id: "99999999-9999-4999-8999-999999999999", name: "Mine", online: true }],
     };
     const show = (ownRule: boolean, availability: AgentRuntimeAvailability) =>
-      mount(
-        <AutomationAgentFields
-          effect={effect}
-          flagged={false}
-          ownRule={ownRule}
-          runtimes={availability}
-          onChange={vi.fn()}
-        />,
-      );
+      mount(<AutomationAgentFields effect={effect} ownRule={ownRule} runtimes={availability} onChange={vi.fn()} />);
 
     show(false, runtimes());
     expect(container.querySelector("[data-agent-owner-runner]")?.textContent).toBe("Automations.agent.ownerRunner");
@@ -286,8 +278,9 @@ describe("the Ask an agent card", () => {
     expect(prompt?.getAttribute("maxlength")).toBe("4000");
     expect(prompt?.getAttribute("aria-invalid")).toBeNull();
 
-    render(effect, runtimes({ mate: AVAILABLE }), onChange, true);
+    render(effect, runtimes({ mate: AVAILABLE }), onChange, "step-error");
     expect(container.querySelector("textarea")?.getAttribute("aria-invalid")).toBe("true");
+    expect(container.querySelector("textarea")?.getAttribute("aria-describedby")).toBe("step-error");
   });
 
   it("names the prompt field for assistive technology", () => {
@@ -380,6 +373,25 @@ describe("a condition card", () => {
     expect(onChange).toHaveBeenLastCalledWith({ values: ["won", "archived", "lost"] });
     act(() => checkboxes()[2]?.click());
     expect(onChange).toHaveBeenLastCalledWith({ values: ["won"] });
+  });
+
+  it.each([
+    ["is not complete", true, undefined, "AutomationRules.builder.fixConditions"],
+    ["names something that is gone", false, "option", "Automations.unavailable.option"],
+  ] as const)("names the reason on the whole condition when it %s", (_, flagged, unavailable, reason) => {
+    mount(
+      <AutomationConditionFields
+        condition={blankCondition(STAGE, "in")}
+        flagged={flagged}
+        model={MODEL}
+        typeId={DEALS}
+        unavailable={unavailable}
+        onChange={vi.fn()}
+      />,
+    );
+
+    const id = container.querySelector('[role="group"]')?.getAttribute("aria-describedby");
+    expect(id && document.getElementById(id)?.textContent).toBe(reason);
   });
 
   it("offers a member or a date and time field only comparisons that can be saved", () => {
@@ -514,6 +526,32 @@ describe("the trigger card", () => {
     );
     expect(toValue()).toBe(true);
   });
+
+  it.each([
+    ["the days of a date", { kind: "dateReached" as const, fieldId: MEETING, days: "soon" }],
+    ["the expression of a schedule", { kind: "schedule" as const, cronExpression: "every now and then" }],
+  ])("names on the field it marks what the card says is wrong: %s", (_name, trigger) => {
+    const show = (extra: Partial<Parameters<typeof AutomationTriggerEditor>[0]>) =>
+      mount(
+        <AutomationTriggerEditor
+          flagged={() => true}
+          model={MODEL}
+          trigger={{ ...TRIGGER, ...trigger }}
+          onChange={vi.fn()}
+          {...extra}
+        />,
+      );
+
+    show({ flagged: () => false });
+    expect(reasonsOfInvalidControls(container)).toEqual([]);
+
+    show({});
+    expect(container.querySelector('[role="alert"]')?.textContent).toBe("AutomationRules.builder.fixTrigger");
+    expect(reasonsOfInvalidControls(container)).toEqual(["AutomationRules.builder.fixTrigger"]);
+
+    show({ unavailable: "field" });
+    expect(reasonsOfInvalidControls(container)).toEqual(["Automations.unavailable.field"]);
+  });
 });
 
 describe("the step palette and the keyboard", () => {
@@ -569,6 +607,33 @@ describe("a step card", () => {
 
     expect(container.querySelector('[role="alert"]')?.textContent).toBe("Automations.unavailable.webhook");
     expect(container.textContent).not.toContain("AutomationRules.builder.fixEffect");
+  });
+
+  it("names on the prompt it marks what the step says is missing", () => {
+    const agent = blankAgentEffect("mate");
+
+    mount(step(agent));
+    expect(container.querySelector("textarea")?.hasAttribute("aria-describedby")).toBe(false);
+
+    mount(step(agent, { flagged: true }));
+    expect(container.querySelector('[role="alert"]')?.textContent).toBe("AutomationRules.builder.fixEffect");
+    expect(reasonsOfInvalidControls(container)).toEqual(["AutomationRules.builder.fixEffect"]);
+
+    mount(step(agent, { flagged: true, unavailable: "runner" }));
+    expect(reasonsOfInvalidControls(container)).toEqual(["Automations.unavailable.runner"]);
+    expect(container.querySelector('[role="group"]')?.hasAttribute("aria-describedby")).toBe(false);
+  });
+
+  it.each([
+    ["is not complete", true, undefined, "AutomationRules.builder.fixEffect"],
+    ["names something that is gone", false, "webhook", "Automations.unavailable.webhook"],
+  ] as const)("names the reason on the whole step when it %s", (_, flagged, unavailable, reason) => {
+    mount(step({ kind: "callWebhook", webhookId: "gone" }, { flagged, unavailable }));
+
+    const group = container.querySelector('[role="group"]');
+    const id = group?.getAttribute("aria-describedby");
+    expect(group?.getAttribute("aria-label")).toBe("AutomationRules.effect.callWebhook");
+    expect(id && document.getElementById(id)?.textContent).toBe(reason);
   });
 
   it("offers only webhooks that selected the automation event and says so on a step whose webhook has not", () => {

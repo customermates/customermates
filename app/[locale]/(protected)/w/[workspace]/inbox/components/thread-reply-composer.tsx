@@ -18,7 +18,7 @@ import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { attachmentSubtitle, describeFile, downloadLocalFile } from "./attachment-classify";
 import { AttachmentRow } from "./attachment-row";
 import { AppChip } from "@/components/chip/app-chip";
-import { useBottomBarClearance } from "@/components/forms/bottom-bar-clearance";
+import { useBottomBarClearance } from "@/components/forms/use-bottom-bar-clearance";
 import { fieldDescribedBy } from "@/components/forms/field-ids";
 import { AppForm } from "@/components/forms/form-context";
 import { FormFieldNotes } from "@/components/forms/form-field-notes";
@@ -460,7 +460,7 @@ export const ThreadReplyComposer = observer(
               ariaLabel={t("Inbox.compose.writeReply")}
               className={cn(
                 "rounded-none border-0 bg-transparent shadow-none [&_.ProseMirror]:max-h-[calc(0.4*var(--viewport-block))] [&_.ProseMirror]:overflow-y-auto",
-                emailAccount?.signatureHtml ? "[&_.ProseMirror]:min-h-0" : "[&_.ProseMirror]:min-h-[72px]",
+                emailAccount?.signatureHtml ? "[&_.ProseMirror]:min-h-0" : "[&_.ProseMirror]:min-h-18",
                 FOCUS_IN_FRAME_CLASS,
               )}
               disabled={isLoading}
@@ -478,7 +478,7 @@ export const ThreadReplyComposer = observer(
         ) : (
           <FormTextarea
             flush
-            className="max-h-[calc(0.4*var(--viewport-block))] min-h-[56px] resize-none pt-2.5 text-sm"
+            className="max-h-[calc(0.4*var(--viewport-block))] min-h-14 resize-none pt-2.5 text-sm"
             containerClassName="w-full"
             id="body"
             inputId="inbox-reply-input"

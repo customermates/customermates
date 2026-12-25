@@ -1,7 +1,5 @@
 import type { PUBLIC_ROUTES_SEO } from "@/i18n/routing";
 
-import { templatePagesSource, templatesHubSource } from "@/core/templates/templates-source";
-
 import {
   aboutSource,
   affiliateSource,
@@ -25,6 +23,12 @@ import {
   legalSource,
   pricingSource,
 } from "./source";
+
+type ContentRoute =
+  | Exclude<(typeof PUBLIC_ROUTES_SEO)[number], "/templates" | "/templates/:slug">
+  | "/contact"
+  | "/docs/openapi"
+  | "/docs/openapi/:slug";
 
 export const ROUTE_SOURCE_MAP = {
   "/": {
@@ -115,14 +119,6 @@ export const ROUTE_SOURCE_MAP = {
     source: forPagesSource,
     path: [":industry"],
   },
-  "/templates": {
-    source: templatesHubSource,
-    path: ["templates"],
-  },
-  "/templates/:slug": {
-    source: templatePagesSource,
-    path: [":slug"],
-  },
   "/features/:slug": {
     source: featurePagesSource,
     path: [":slug"],
@@ -151,7 +147,4 @@ export const ROUTE_SOURCE_MAP = {
     source: apiDocsSource,
     path: [":slug"],
   },
-} satisfies Record<
-  (typeof PUBLIC_ROUTES_SEO)[number] | "/contact" | "/docs/openapi" | "/docs/openapi/:slug",
-  { source: unknown; path: string[] }
->;
+} satisfies Record<ContentRoute, { source: unknown; path: string[] }>;

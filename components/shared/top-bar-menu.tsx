@@ -35,7 +35,7 @@ export function TopBarCount({ count, className }: { count: number; className?: s
   return (
     <span
       className={cn(
-        "inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-md bg-warning/25 px-1.5 text-[11px] font-medium text-warning-soft-foreground tabular-nums",
+        "inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-md bg-warning/25 px-1.5 text-micro font-medium text-warning-soft-foreground tabular-nums",
         className,
       )}
     >

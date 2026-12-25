@@ -1,7 +1,7 @@
 import type { EmailService } from "@/features/email/email.service";
 
 import type { User } from "@/generated/prisma";
-import type { SendWelcomeAndDemoActionRepo } from "./send-welcome-and-demo.repo";
+import type { SendWelcomeAndDemoRepo } from "./send-welcome-and-demo.repo";
 
 import { sendClaimedEmail } from "./claimed-email";
 
@@ -15,7 +15,7 @@ import { resolveUserLocale } from "@/i18n/user-locale";
 @SystemInteractor
 export class SendWelcomeAndDemoInteractor {
   constructor(
-    private repo: SendWelcomeAndDemoActionRepo,
+    private repo: SendWelcomeAndDemoRepo,
     private emailService: EmailService,
   ) {}
 

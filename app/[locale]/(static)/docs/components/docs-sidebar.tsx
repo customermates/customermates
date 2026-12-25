@@ -8,7 +8,7 @@ import { observer } from "mobx-react-lite";
 import { ArrowLeft } from "lucide-react";
 
 import { DOC_NAV_GROUPS } from "@/features/docs/docs-nav";
-import { AppImage } from "@/components/shared/app-image";
+import { ThemedImage } from "@/components/shared/themed-image";
 import { Icon } from "@/components/shared/icon";
 import {
   Sidebar,
@@ -108,7 +108,7 @@ export const DocsSidebar = observer(() => {
           <SidebarMenuItem>
             <SidebarMenuButton asChild size="lg">
               <IntlLink href="/" onClick={closeMobileSidebar}>
-                <AppImage
+                <ThemedImage
                   alt={logoAlt}
                   className="size-8 shrink-0 rounded-lg"
                   height={32}

@@ -13,8 +13,6 @@ import type {
   CommandSearchScope,
 } from "./command-search.schema";
 
-import { createHash } from "node:crypto";
-
 import * as ErrorReporter from "@/core/observability/server";
 
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
@@ -27,7 +25,8 @@ import { QueryEmbeddingWait } from "@/core/retrieval/query-embedding-wait";
 import { RETRIEVAL_RELEVANCE_FLOOR, withinDeadline } from "@/core/retrieval/retrieval-pipeline";
 import { failAuthorization } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { commandAvailable, STATIC_COMMANDS } from "@/components/keyboard/command-registry";
+import { sha256Hex } from "@/core/utils/hmac";
+import { commandAvailable, STATIC_COMMANDS } from "@/core/navigation/command-registry";
 import { appLinkHrefs, appLinkPath, parseAppLink } from "@/features/docs/app-links";
 import { docsCorpus, docsCorpusSection } from "@/features/mcp-tools/docs-corpus";
 import { DEFAULT_LOCALE, isContentLocale } from "@/i18n/locale-registry";
@@ -62,9 +61,7 @@ export function docsHref(slug: string, anchor: string, text: string): string {
 }
 
 function catalogFingerprint(revision: number, views: ReadonlyArray<{ id: string; name: string }>): string {
-  return createHash("sha256")
-    .update(JSON.stringify([revision, views.map((view) => [view.id, view.name])]))
-    .digest("hex");
+  return sha256Hex(JSON.stringify([revision, views.map((view) => [view.id, view.name])]));
 }
 
 @AllowInDemoMode

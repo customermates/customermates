@@ -1,6 +1,6 @@
 "use client";
 
-import type { PreviewFile } from "./record-file-preview";
+import type { PreviewFile } from "./use-record-file-preview";
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";

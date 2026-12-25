@@ -1,4 +1,4 @@
-import type { TemplateLocale, TemplateSpec } from "@/core/templates/template-spec.schema";
+import type { TemplateLocale, TemplateSpec } from "@/features/templates/template-spec.schema";
 
 import { ChevronRight } from "lucide-react";
 

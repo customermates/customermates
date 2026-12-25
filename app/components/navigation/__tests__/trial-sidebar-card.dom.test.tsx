@@ -3,6 +3,7 @@ import type { Root } from "react-dom/client";
 
 import { act } from "react";
 import { createRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next-intl", () => ({
@@ -38,8 +39,9 @@ vi.mock("@/components/ui/tooltip", () => ({
 
 import { CLOUD_TRIAL, FREE_PLAN_USAGE_LIMITS } from "@/core/commercial/plan-catalog";
 import { EMPTY_PLAN_FIT_USAGE, type PlanFitUsage } from "@/core/commercial/plan-fit";
+import { DAY_MS } from "@/core/utils/date";
 
-import { FreePlanSidebarCard, TrialSidebarCard, trialCardVisible, trialProgressPercent } from "../trial-sidebar-card";
+import { FreePlanSidebarCard, TrialSidebarCard, trialProgressPercent } from "../trial-sidebar-card";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -55,18 +57,26 @@ function card() {
 }
 
 beforeEach(() => {
-  window.sessionStorage.clear();
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
 });
 
 afterEach(() => {
+  vi.restoreAllMocks();
   act(() => root.unmount());
   container.remove();
 });
 
 describe("trial sidebar card", () => {
+  it("arrives with the page, so that it never moves the links above it afterwards", () => {
+    const html = renderToString(
+      <TrialSidebarCard daysLeft={3} planName="Pro" workspaceKey="company-a" onNavigate={vi.fn()} />,
+    );
+
+    expect(html).toContain("data-trial-card");
+  });
+
   it("shows the days left, a progress bar and a billing action", () => {
     const onNavigate = vi.fn();
     render(<TrialSidebarCard daysLeft={7} planName="Pro" workspaceKey="company-a" onNavigate={onNavigate} />);
@@ -84,7 +94,8 @@ describe("trial sidebar card", () => {
     expect(onNavigate).toHaveBeenCalledOnce();
   });
 
-  it("stays hidden for the rest of the session once dismissed in that workspace", () => {
+  it("stays hidden for a day once dismissed in that workspace", () => {
+    const writeCookie = vi.spyOn(Document.prototype, "cookie", "set");
     render(<TrialSidebarCard daysLeft={3} planName="Pro" workspaceKey="company-a" onNavigate={vi.fn()} />);
 
     const dismiss = container.querySelector<HTMLButtonElement>('button[aria-label="Upsell.trial.dismiss"]');
@@ -93,12 +104,16 @@ describe("trial sidebar card", () => {
     });
 
     expect(card()).toBeNull();
-    expect(window.sessionStorage.getItem("customermates:trial-card-dismissed:company-a")).toBe("1");
+    expect(writeCookie.mock.calls).toEqual([["trial_card_dismissed_company-a=true; path=/; max-age=86400"]]);
 
     render(<TrialSidebarCard daysLeft={3} planName="Pro" workspaceKey="company-a" onNavigate={vi.fn()} />);
     expect(card()).toBeNull();
 
     render(<TrialSidebarCard daysLeft={3} planName="Pro" workspaceKey="company-b" onNavigate={vi.fn()} />);
+    expect(card()).not.toBeNull();
+
+    vi.spyOn(Date, "now").mockReturnValue(Date.now() + DAY_MS);
+    render(<TrialSidebarCard daysLeft={2} planName="Pro" workspaceKey="company-a" onNavigate={vi.fn()} />);
     expect(card()).not.toBeNull();
   });
 });
@@ -109,45 +124,6 @@ describe("trial progress", () => {
     expect(trialProgressPercent(0)).toBe(0);
     expect(trialProgressPercent(CLOUD_TRIAL.days * 2)).toBe(100);
     expect(trialProgressPercent(-1)).toBe(0);
-  });
-});
-
-describe("trial card visibility", () => {
-  const visible = {
-    appMode: "cloud" as const,
-    restricted: false,
-    subscription: {
-      status: "trial" as const,
-      hasActiveSubscription: false,
-      checkout: "none" as const,
-      onFreePlan: false,
-    },
-    trialDaysLeft: 5,
-    onBillingPage: false,
-    canOpenBilling: true,
-  };
-
-  it("shows during an in-app cloud trial to members who can open billing", () => {
-    expect(trialCardVisible(visible)).toBe(true);
-  });
-
-  it.each([
-    ["self-hosted", { appMode: "self-hosted" as const }],
-    ["the demo", { appMode: "demo" as const }],
-    ["a restricted account", { restricted: true }],
-    ["a paid workspace", { subscription: { ...visible.subscription, status: "active" as const } }],
-    ["a live provider subscription", { subscription: { ...visible.subscription, hasActiveSubscription: true } }],
-    [
-      "an ended trial, which shows the Free card instead",
-      { subscription: { ...visible.subscription, onFreePlan: true } },
-    ],
-    ["a pending checkout", { subscription: { ...visible.subscription, checkout: "pending" as const } }],
-    ["an unknown trial end", { trialDaysLeft: null }],
-    ["the billing page", { onBillingPage: true }],
-    ["members without billing access", { canOpenBilling: false }],
-    ["a missing subscription", { subscription: null }],
-  ])("stays hidden for %s", (_, override) => {
-    expect(trialCardVisible({ ...visible, ...override })).toBe(false);
   });
 });
 
@@ -175,7 +151,8 @@ describe("free plan sidebar card", () => {
     expect(onNavigate).toHaveBeenCalledOnce();
   });
 
-  it("can be hidden for the session per workspace", () => {
+  it("can be hidden for a day per workspace", () => {
+    const writeCookie = vi.spyOn(Document.prototype, "cookie", "set");
     render(<FreePlanSidebarCard workspaceKey="company-a" onNavigate={vi.fn()} />);
     act(() => {
       freeCard()
@@ -184,6 +161,7 @@ describe("free plan sidebar card", () => {
     });
 
     expect(freeCard()).toBeNull();
+    expect(writeCookie.mock.calls).toEqual([["free_card_dismissed_company-a=true; path=/; max-age=86400"]]);
   });
 });
 
@@ -253,7 +231,7 @@ describe("trial end card", () => {
     expect(card()?.querySelector("a")?.getAttribute("href")).toBe("/settings/billing");
   });
 
-  it("shows the plain countdown when nothing would stop or the usage is not known yet", () => {
+  it("shows the plain countdown when nothing would stop or the usage could not be read", () => {
     render(
       <TrialSidebarCard
         daysLeft={2}
@@ -272,16 +250,24 @@ describe("trial end card", () => {
     expect(card()?.textContent).toContain("Upsell.trial.description");
   });
 
-  it("comes back on the last day after being hidden earlier in the session", () => {
+  it("comes back on the last day after being hidden shortly before", () => {
+    const writeCookie = vi.spyOn(Document.prototype, "cookie", "set");
+    const hide = () =>
+      act(() => container.querySelector<HTMLButtonElement>('button[aria-label="Upsell.trial.dismiss"]')?.click());
     render(<TrialSidebarCard daysLeft={3} fit={usage} planName="Pro" workspaceKey="end-last" onNavigate={vi.fn()} />);
-    act(() => {
-      container.querySelector<HTMLButtonElement>('button[aria-label="Upsell.trial.dismiss"]')?.click();
-    });
+    hide();
     expect(card()).toBeNull();
 
     render(<TrialSidebarCard daysLeft={1} fit={usage} planName="Pro" workspaceKey="end-last" onNavigate={vi.fn()} />);
     expect(card()).not.toBeNull();
     expect(lossKinds()).toHaveLength(6);
+
+    hide();
+    expect(card()).toBeNull();
+    expect(writeCookie.mock.calls).toEqual([
+      ["trial_card_dismissed_end-last=true; path=/; max-age=86400"],
+      ["trial_card_dismissed_end-last_last_day=true; path=/; max-age=86400"],
+    ]);
   });
 });
 
@@ -297,6 +283,15 @@ describe("free plan sidebar card usage", () => {
   function meter(id: string) {
     return container.querySelector<HTMLElement>(`[data-free-plan-card] [data-plan-usage='${id}']`);
   }
+
+  it("arrives with the page, its bars included", () => {
+    const html = renderToString(
+      <FreePlanSidebarCard usage={usageOf()} workspaceKey="company-a" onNavigate={vi.fn()} />,
+    );
+
+    expect(html).toContain("data-free-plan-card");
+    expect(html).toContain("data-free-plan-usage");
+  });
 
   it("shows compact bars for records, people and today's API calls against the Free limits", () => {
     render(<FreePlanSidebarCard usage={usageOf()} workspaceKey="usage-9" onNavigate={vi.fn()} />);
@@ -319,7 +314,7 @@ describe("free plan sidebar card usage", () => {
     expect(container.querySelectorAll("[data-free-plan-card] a")).toHaveLength(1);
   });
 
-  it("leaves out the bars until the usage has loaded", () => {
+  it("leaves out the bars when the usage could not be read", () => {
     render(<FreePlanSidebarCard usage={null} workspaceKey="usage-11" onNavigate={vi.fn()} />);
 
     expect(container.querySelector("[data-free-plan-usage]")).toBeNull();

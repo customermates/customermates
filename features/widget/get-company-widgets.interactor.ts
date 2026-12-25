@@ -1,3 +1,4 @@
+import type { Validated } from "@/core/validation/validation.utils";
 import type { GetCompanyWidgetsRepo } from "./get-company-widgets.repo";
 import type { CompanyWidget } from "./widget.schema";
 
@@ -16,7 +17,7 @@ export class GetCompanyWidgetsInteractor extends AuthenticatedInteractor<void, {
   }
 
   @ValidateOutput(CompanyWidgetsResultSchema)
-  async invoke(): Promise<{ ok: true; data: { widgets: CompanyWidget[] } }> {
+  async invoke(): Validated<{ widgets: CompanyWidget[] }> {
     return { ok: true as const, data: { widgets: await this.repo.getCompanyWidgets() } };
   }
 }

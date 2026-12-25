@@ -57,7 +57,7 @@ export const PlanPicker = observer(function PlanPicker({
   const focusedPlan = focusPlan ?? recommendedPlan ?? undefined;
   const highlightedPlan = currentPlan ?? focusedPlan ?? CLOUD_TRIAL.plan;
   const focusedCard = useRef<HTMLDivElement | null>(null);
-  const fit = usePlanFit(true);
+  const fit = usePlanFit();
   const connectedPerUser = fit?.maxAccountsPerUser ?? 0;
 
   useEffect(() => {
@@ -137,7 +137,7 @@ export const PlanPicker = observer(function PlanPicker({
           >
             {recommended ? (
               <span
-                className="absolute -top-2.5 left-4 inline-flex h-5 items-center rounded-full bg-foreground px-2 text-[11px] font-medium text-background"
+                className="absolute -top-2.5 left-4 inline-flex h-5 items-center rounded-full bg-foreground px-2 text-micro font-medium text-background"
                 data-recommended-badge=""
               >
                 {t("Subscription.picker.recommendedForYou")}
@@ -186,7 +186,7 @@ export const PlanPicker = observer(function PlanPicker({
               data-direction={direction ?? undefined}
               disabled={isLoading || isCurrent}
               type="button"
-              variant={featured && !isCurrent ? "ink" : direction === "upgrade" ? "ink" : "secondary"}
+              variant={(featured && !isCurrent) || direction === "upgrade" ? "default" : "secondary"}
               onClick={() => handleSelect(selection, planName)}
             >
               {direction === "current"

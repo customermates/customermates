@@ -47,6 +47,7 @@ import { resolveWikiPageState, resolveWikiSheetState } from "./wiki-page-state";
 import { WikiProposals } from "./wiki-proposals";
 import { WikiProposalsEntry } from "./wiki-proposals-entry";
 import { WikiProposalsStore } from "./wiki-proposals.store";
+import { useWikiPageStore } from "./wiki-route-scope";
 import { WikiSearchStore } from "./wiki-search.store";
 
 type Props = {
@@ -70,13 +71,13 @@ const WikiPageViewContent = observer(function WikiPageView({
 }: Props) {
   const t = useTranslations();
   const rootStore = useRootStore();
+  const wikiPageStore = useWikiPageStore();
   const router = useRouter();
   const [isNavigating, startNavigation] = useTransition();
   const [pending, setPending] = useState<{ id: string | null } | null>(null);
   const [store] = useState(() => {
-    const cached = rootStore.wikiPageStore;
-    cached.initializeServerPage(initialPage, requestedPageId);
-    return cached;
+    wikiPageStore.initializeServerPage(initialPage, requestedPageId);
+    return wikiPageStore;
   });
   useNavigationGuard(store);
   const [search] = useState(() => new WikiSearchStore());

@@ -14,7 +14,7 @@ export function HomepagePlans({ plans }: { plans: HomepagePlansContent }) {
     <MarketingSection className="mk-section" id="pricing">
       <SectionHeader description={plans.description} eyebrow={plans.eyebrow} title={plans.title} />
 
-      <ul className="mx-auto grid max-w-[34rem] gap-4 lg:max-w-[68rem] lg:grid-cols-3">
+      <ul className="mx-auto grid max-w-136 gap-4 lg:max-w-272 lg:grid-cols-3">
         {plans.items.map((plan) => (
           <li
             key={plan.name}

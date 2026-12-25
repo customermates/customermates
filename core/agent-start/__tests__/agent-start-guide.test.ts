@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { templateDeployment } from "@/core/templates/template-deployment";
-import { listOfferedTemplates } from "@/core/templates/template-registry";
+import { templateDeployment } from "@/features/templates/template-deployment";
+import { listOfferedTemplates } from "@/features/templates/template-registry";
 
 import { agentStartGuide, agentStartUrl } from "../agent-start-guide";
 

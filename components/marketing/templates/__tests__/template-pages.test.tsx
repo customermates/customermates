@@ -4,8 +4,8 @@ import { createTranslator } from "next-intl";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import en from "@/i18n/locales/en.json";
-import rawIndex from "@/core/templates/bundles/index.json";
-import type { TemplateIndex } from "@/core/templates/template-index.types";
+import rawIndex from "@/features/templates/bundles/index.json";
+import type { TemplateIndex } from "@/features/templates/template-index.types";
 
 const BASELINE: TemplateIndex = (rawIndex as unknown as TemplateIndex).map((entry) => ({
   ...entry,
@@ -34,11 +34,13 @@ vi.mock("next-intl/server", () => ({
       } as never),
     ),
 }));
-vi.mock("@/core/templates/template-index", () => ({
+vi.mock("@/features/templates/template-index", () => ({
   getTemplateIndex: () => state.index,
   getTemplateIndexEntry: (slug: string) => (state.index as { slug: string }[]).find((entry) => entry.slug === slug),
 }));
-vi.mock("@/core/templates/template-deployment", () => ({ pagePublicationOptions: () => ({ deployment: "cloud" }) }));
+vi.mock("@/features/templates/template-deployment", () => ({
+  pagePublicationOptions: () => ({ deployment: "cloud" }),
+}));
 vi.mock("@/app/components/footer/footer", () => ({ Footer: () => null }));
 vi.mock("@/components/shared/app-link", () => ({
   AppLink: ({ children, href }: { children: ReactNode; href: string }) => <a href={href}>{children}</a>,
@@ -89,7 +91,7 @@ vi.mock("../template-gallery", () => ({
 import { SwitchKit } from "../switch-kit";
 import { TemplateDetail } from "../template-detail";
 import { TemplateProofBlock } from "../template-proof-block";
-import { TemplatesHub } from "../template-hub";
+import { TemplateHub } from "../template-hub";
 
 function publish(
   slug: string,
@@ -110,13 +112,13 @@ beforeEach(() => {
 
 describe("the templates hub", () => {
   it("answers 404 while no template has a page", async () => {
-    await expect(TemplatesHub({ locale: "en" })).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+    await expect(TemplateHub({ locale: "en" })).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
   });
 
   it("lists indexed and noindex pages, with the headline, the trial hint and the structured data", async () => {
     state.index = publish("sales-pipeline", "en", "noindex", publish("client-tracker", "en", "indexed"));
 
-    const html = await renderAsync(await TemplatesHub({ locale: "en" }));
+    const html = await renderAsync(await TemplateHub({ locale: "en" }));
 
     expect(html).toContain("Paste a template.");
     expect(html).toContain("Your AI agent builds the CRM.");
@@ -132,7 +134,7 @@ describe("the templates hub", () => {
   it("says on a card what a click does: it opens the template and copies nothing", async () => {
     state.index = publish("client-tracker", "en", "indexed");
 
-    const html = await renderAsync(await TemplatesHub({ locale: "en" }));
+    const html = await renderAsync(await TemplateHub({ locale: "en" }));
 
     expect(/<li data-slug="client-tracker">.*?<\/li>/su.exec(html)?.[0]).toContain("Open template");
   });

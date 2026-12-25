@@ -19,6 +19,8 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { Validate } from "@/core/decorators/validate.decorator";
 import * as ErrorReporter from "@/core/observability/server";
 import { openSecret } from "@/core/security/secret-box";
+import { MINUTE_MS } from "@/core/utils/date";
+import { memberName } from "@/core/utils/member-name";
 import { agentProviderKeyBinding } from "@/ee/agent-keys/agent-provider-key-binding";
 import { agentStepProvider, chooseAgentProviderModel } from "@/ee/agent-keys/agent-provider-models";
 import { getAgentProviderOptions } from "@/ee/agent-chat/agent-provider-options";
@@ -47,7 +49,7 @@ type RunAgentJobData = z.infer<typeof RunAgentJobSchema>;
 
 export type RunAgentJobOutcome = { status: AgentJobFinishedStatus | "skipped" };
 
-const CLAIM_GRACE_MS = 60_000;
+const CLAIM_GRACE_MS = MINUTE_MS;
 const FINISH_STATUS: Record<AgentJobFinishReason, AgentJobFinishedStatus> = {
   stop: "succeeded",
   toolLimit: "failed",
@@ -252,14 +254,14 @@ export class RunAgentJobInteractor extends AuthenticatedInteractor<RunAgentJobDa
       model: prepared.model,
       ...(prepared.providerOptions ? { providerOptions: prepared.providerOptions } : {}),
       system: buildAgentJobSystemPrompt({
-        userName: `${this.user.firstName} ${this.user.lastName}`.trim(),
+        userName: memberName(this.user),
         locale,
         workspaceName: this.user.company?.slug ?? null,
         ruleName: rule?.name ?? null,
         timeZone: rule?.timeZone,
         promptUntrusted: job.promptUntrusted,
         maxToolCalls: AGENT_JOB_MAX_TOOL_CALLS,
-        maxMinutes: AGENT_JOB_MAX_WALL_MS / 60_000,
+        maxMinutes: AGENT_JOB_MAX_WALL_MS / MINUTE_MS,
       }),
       prompt: job.prompt,
       tools: kit.tools,

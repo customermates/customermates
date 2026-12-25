@@ -14,14 +14,15 @@ import type { ReconnectConnectedAccountRepo } from "../connect/reconnect-connect
 import type { SetConnectedAccountVisibilityRepo } from "../connect/set-connected-account-visibility.repo";
 import type { SetConnectedAccountSignatureRepo } from "../connect/set-connected-account-signature.repo";
 import type { AccountWebhookRepo } from "../webhooks/account/account-webhook.repo";
-import type { WebhookActivityRepo } from "../webhooks/relation/relation-webhook.repo";
+import type { ListAccountIdsByUnipileIdUnscopedRepo } from "../webhooks/list-account-ids-by-unipile-id-unscoped.repo";
+import type { RelationWebhookRepo } from "../webhooks/relation/relation-webhook.repo";
 import type { ConnectedAccountRecord } from "../messaging.schema";
 import { parseAccountConnectionDetails } from "../account-connection.schema";
 import type { EmailSettings } from "../email-settings";
 import { resolveStoredEmailSettings } from "../email-settings";
 
 import { EmailFolderSchema } from "../email-folders";
-import type { BackfillConnectedAccountRepo } from "../ingest/backfill/backfill.repo";
+import type { BackfillConnectedAccountRepo } from "../ingest/backfill/backfill-connected-account.repo";
 import type { UnusableProviderItemRepo } from "../ingest/unusable-provider-item.repo";
 import type { ClaimBackfillRepo } from "../ingest/claim-backfill.repo";
 import type { DispatchEmailPresenceSweepsRepo } from "../ingest/dispatch-email-presence-sweeps.repo";
@@ -55,13 +56,15 @@ import {
 
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
+import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
+import { memberName } from "@/core/utils/member-name";
 import { accessibleConnectedAccountWhere, messageVisibilityWhere, threadAccessWhere } from "../messaging-access";
 import { accountNeedsAction } from "../provider";
 import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { emailFolderFilterValue } from "../inbox/messaging-filter-options.schema";
 import { channelChange } from "@/features/billing-usage/billing-usage-changes";
 
-const BACKFILL_CLAIM_STALE_MS = 15 * 60 * 1000;
+const BACKFILL_CLAIM_STALE_MS = 15 * MINUTE_MS;
 const EMAIL_PRESENCE_PREFIX = "presence:";
 
 export class PrismaConnectedAccountRepo
@@ -83,9 +86,10 @@ export class PrismaConnectedAccountRepo
     ReleaseBackfillClaimRepo,
     FindUsableAccountRepo,
     FindAccountByUnipileIdUnscopedRepo,
+    ListAccountIdsByUnipileIdUnscopedRepo,
     ThreadAccountOwnersRepo,
     MoveEmailThreadAccountRepo,
-    WebhookActivityRepo,
+    RelationWebhookRepo,
     DeleteAccountForBillingRepo,
     DeleteAccountsForPlanConnectedAccountRepo,
     DeleteConnectedAccountsForExpiredTrialsRepo,
@@ -173,7 +177,7 @@ export class PrismaConnectedAccountRepo
 
   @BypassTenantGuard
   async recordLinkedinConnectionAcceptedUnscoped(
-    args: RepoArgs<WebhookActivityRepo, "recordLinkedinConnectionAcceptedUnscoped">,
+    args: RepoArgs<RelationWebhookRepo, "recordLinkedinConnectionAcceptedUnscoped">,
   ) {
     const payload = {
       fullName: args.fullName,
@@ -552,7 +556,7 @@ export class PrismaConnectedAccountRepo
 
   @BypassTenantGuard
   async findConnectedAccountIdsForExpiredTrialsUnscoped() {
-    const before = new Date(Date.now() - 24 * 60 * 60 * 1000);
+    const before = new Date(Date.now() - DAY_MS);
     const rows = await this.prisma.connectedAccount.findMany({
       where: {
         status: { not: ConnectedAccountStatus.deleted },
@@ -594,7 +598,7 @@ export class PrismaConnectedAccountRepo
 
   @BypassTenantGuard
   async findConnectedAccountIdsForLapsedSubscriptionsUnscoped() {
-    const before = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000);
+    const before = new Date(Date.now() - 3 * DAY_MS);
     const rows = await this.prisma.connectedAccount.findMany({
       where: {
         status: { not: ConnectedAccountStatus.deleted },
@@ -629,7 +633,7 @@ export class PrismaConnectedAccountRepo
 
     return Object.fromEntries(
       rows.map((row) => {
-        const userName = `${row.user.firstName} ${row.user.lastName}`.trim();
+        const userName = memberName(row.user);
 
         return [
           row.id,
@@ -818,9 +822,7 @@ export class PrismaConnectedAccountRepo
       if (!fullAccountAccess && !sharedPlacementsByAccount.has(row.id)) continue;
       const label = row.displayName || row.emailAddress || null;
       const groupLabel =
-        row.emailAddress && row.emailAddress !== label
-          ? row.emailAddress
-          : `${row.user.firstName} ${row.user.lastName}`.trim() || null;
+        row.emailAddress && row.emailAddress !== label ? row.emailAddress : memberName(row.user) || null;
       accounts.push({ value: row.id, label, groupLabel, provider: row.provider });
       if (!isEmailProvider(row.provider)) continue;
 

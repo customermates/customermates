@@ -1,11 +1,12 @@
 import type { AgentToolIdentity } from "./tool-identity";
 import type { AgentSurface } from "./agent-surface-policy";
 
+import { jsonObjectOrEmpty } from "@/core/utils/json-object";
+
 import { LOAD_TOOLSET_TOOL_NAME } from "./agent-toolset-routing";
 import { agentToolIdentityKey, internalToolIdentity, isInternalToolIdentity } from "./tool-identity";
 import { recordToolRisk } from "./record-tool-risk";
 import { isWikiProposalWrite } from "./agent-wiki-proposal-policy";
-import { jsonObjectOrEmpty } from "./agent-json";
 
 export function isReadOnlyTool(tool: { annotations?: Record<string, boolean> }) {
   return tool.annotations?.readOnlyHint === true;
@@ -146,8 +147,7 @@ export function isReadOnlyAgentToolCall(name: string, tool: { annotations?: Reco
     return true;
   const policy = policyFor(internalToolIdentity(name));
   if (policy && "inputRisk" in policy) return policy.inputRisk(input) === "read";
-  const action =
-    input && typeof input === "object" && !Array.isArray(input) ? (input as { action?: unknown }).action : undefined;
+  const { action } = jsonObjectOrEmpty(input);
   return typeof action === "string" && Boolean(readOnlyActionsForTool(internalToolIdentity(name))?.includes(action));
 }
 

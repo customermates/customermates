@@ -1,5 +1,7 @@
 import type { AgentModelEntry } from "./agent-model";
 
+import { MINUTE_MS } from "@/core/utils/date";
+
 import { assertServableEntry } from "./agent-model";
 
 export {
@@ -37,7 +39,7 @@ export const AGENT_MODELS = {
   },
   wikiSummary: { ...HAIKU, maxOutputTokens: 512, reasoningEffort: "none" },
   setupDrafting: { ...HAIKU, reasoningEffort: "none" },
-  setupPlanning: { ...SONNET, maxOutputTokens: 16_384, reasoningEffort: "none", timeoutMs: 180_000 },
+  setupPlanning: { ...SONNET, maxOutputTokens: 16_384, reasoningEffort: "none", timeoutMs: 3 * MINUTE_MS },
 } as const satisfies Record<string, AgentModelEntry>;
 
 type AgentModelPurpose = keyof typeof AGENT_MODELS;

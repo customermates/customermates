@@ -10,7 +10,7 @@ import type { EntitlementService } from "@/ee/subscription/entitlement.service";
 import { env } from "@/env";
 import { AgentConversationOrigin } from "@/generated/prisma";
 
-import type { PrismaAgentChatRepo } from "./prisma-agent-chat.repository";
+import type { AgentConversationRepo } from "./agent-conversation.repo";
 import { clientSafeAgentMessageParts } from "./agent-chat.schema";
 import { sanitizeAgentConversationTitle } from "./agent-output-safety";
 import { AgentMessagePageSchema, AgentMessageTurnSchema, type AgentMessagePageData } from "./agent-history";
@@ -47,7 +47,7 @@ export class GetAgentConversationInteractor extends AuthenticatedInteractor<
   AgentConversationDetail
 > {
   constructor(
-    private repo: PrismaAgentChatRepo,
+    private repo: Pick<AgentConversationRepo, "findConversation" | "hasRunningTurn" | "listMessagePage">,
     private entitlements: EntitlementService,
   ) {
     super();

@@ -6,8 +6,8 @@ import { Resource } from "@/generated/prisma";
 import { z } from "zod";
 
 import { ROUTINE_RUN_PAGE_SIZE, RoutineRunPageSchema } from "./routine-history";
-import { decodeRoutineRunCursor } from "./routine-run-cursor";
 
+import { decodeDateIdCursor } from "@/core/utils/date-id-cursor";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
@@ -35,7 +35,7 @@ export class GetRoutineRunsInteractor extends AuthenticatedInteractor<GetRoutine
   @ValidateOutput(RoutineRunPageSchema)
   async invoke(data: GetRoutineRunsData): Validated<RoutineRunPage> {
     await this.repo.assertReadableRoutineOrThrow(data.id);
-    const decoded = decodeRoutineRunCursor(data.cursor);
+    const decoded = decodeDateIdCursor(data.cursor);
     if (!decoded.valid) return fail(CustomErrorCode.routineRunCursorInvalid, ["cursor"]);
 
     return {

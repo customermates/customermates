@@ -7,7 +7,7 @@ import { cn } from "@/core/utils/cn";
 function Table({ className, footer, ...props }: React.ComponentProps<"table"> & { footer?: React.ReactNode }) {
   return (
     <div className="relative w-full scroll-pt-8 scroll-pr-12 scroll-pl-3 overflow-x-auto" data-slot="table-container">
-      <table className={cn("w-max min-w-full caption-bottom text-[13px]", className)} data-slot="table" {...props} />
+      <table className={cn("w-max min-w-full caption-bottom text-table", className)} data-slot="table" {...props} />
 
       {footer ? (
         <div className="sticky left-0" data-slot="table-container-footer">
@@ -55,7 +55,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   return (
     <th
       className={cn(
-        "h-8 px-3 text-left align-middle text-[11px] font-medium uppercase tracking-wide text-muted-foreground whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-0.5",
+        "h-8 px-3 text-left align-middle text-micro font-medium uppercase tracking-wide text-muted-foreground whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-0.5",
         className,
       )}
       data-slot="table-head"

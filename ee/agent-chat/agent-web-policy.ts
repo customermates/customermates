@@ -1,5 +1,6 @@
+import { jsonObject } from "@/core/utils/json-object";
+
 import { AGENT_WEB_SEARCH_TOOL_NAME } from "./agent-web-search";
-import { jsonObject } from "./agent-json";
 
 export function isAgentWebTool(name: string) {
   return name === AGENT_WEB_SEARCH_TOOL_NAME;

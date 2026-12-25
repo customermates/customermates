@@ -3264,6 +3264,7 @@
       "problems": {
         "empty": "Le classeur n’a aucune feuille avec une ligne d’en-tête et des données.",
         "tooLarge": "Le classeur dépasse 10 Mo.",
+        "tooManyColumns": "Une feuille peut contenir au plus 200 colonnes.",
         "tooManyRows": "Une feuille peut contenir au plus 5000 lignes.",
         "unreadable": "Ce classeur n’a pas pu être lu."
       },

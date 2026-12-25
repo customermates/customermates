@@ -4,6 +4,8 @@ import type { SetStateAction } from "react";
 
 import { useCallback, useRef, useState } from "react";
 
+import { useRootStore } from "@/core/stores/root-store.provider";
+
 import { latestP13nSnapshot, scheduleP13nPersistence } from "./p13n-persistence-channel";
 
 type ColumnWidthsSnapshot = {
@@ -20,6 +22,7 @@ export function useP13nColumnWidths({
   p13nId?: string;
   persistenceScope: string;
 }) {
+  const { p13nActions } = useRootStore();
   const channelKey = p13nId ? `${persistenceScope}:${p13nId}:column-widths` : undefined;
   const latest = channelKey ? latestP13nSnapshot<ColumnWidthsSnapshot>(channelKey)?.columnWidths : undefined;
   const [columnWidths, setColumnWidthsState] = useState<Record<string, number>>(() => ({
@@ -32,9 +35,10 @@ export function useP13nColumnWidths({
       const next = typeof value === "function" ? value(currentRef.current) : value;
       currentRef.current = next;
       setColumnWidthsState(next);
-      if (channelKey && p13nId) scheduleP13nPersistence(channelKey, { p13nId, columnWidths: next });
+      if (channelKey && p13nId)
+        scheduleP13nPersistence(channelKey, { p13nId, columnWidths: next }, p13nActions.upsertP13nAction);
     },
-    [channelKey, p13nId],
+    [channelKey, p13nActions, p13nId],
   );
 
   return { columnWidths, commitColumnWidths };

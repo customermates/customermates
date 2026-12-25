@@ -276,9 +276,7 @@ describeDatabase("outgoing webhooks need read access to the data their events se
     const kept = await createAs(inboxUser, "https://hooks.example.com/still-owned");
     await client.query(`UPDATE "User" SET "status" = 'inactive'::"Status" WHERE "id" = $1`, [reviewedUserId]);
 
-    const released = await runWithoutTenant(() =>
-      getReleaseOwnerRoutinesInteractor().invoke({ companyId, ownerUserId: reviewedUserId }),
-    );
+    const released = await getReleaseOwnerRoutinesInteractor().invoke({ companyId, ownerUserId: reviewedUserId });
 
     expect(released.webhooksPaused).toBe(1);
     expect(await storedWebhook(webhook.id)).toMatchObject({ enabled: false, pausedReason: "ownerInactive" });

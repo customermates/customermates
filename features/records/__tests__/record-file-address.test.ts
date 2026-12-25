@@ -22,7 +22,7 @@ import { RecordQuerySchema } from "../record-query.schema";
 import { configurationInputValue } from "../record-configuration-values";
 import { recordDraftValue, recordInputValue } from "../record-input-value";
 import { encodeRecordValue } from "../record-storage";
-import { recordValueDescriptor } from "@/features/messaging/activities/change-value-descriptor";
+import { recordValueDescriptor } from "@/components/activities/change-value-descriptor";
 import { parseXlsxFieldCell } from "@/features/data-transfer/import/xlsx/xlsx-values";
 import { xlsxImportFields, xlsxTargetOptions } from "@/features/data-transfer/import/xlsx/xlsx-mapping";
 import { planXlsxImport } from "@/features/data-transfer/import/xlsx/xlsx-import-plan";

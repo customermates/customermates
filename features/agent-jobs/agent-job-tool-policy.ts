@@ -1,3 +1,5 @@
+import { jsonObjectOrEmpty } from "@/core/utils/json-object";
+
 export type AgentJobToolContext = {
   untrusted: boolean;
   outwardToolsOff?: boolean;
@@ -28,12 +30,8 @@ const OUTWARD_ACTIONS: Readonly<Record<string, readonly string[]>> = {
   manage_social_relations: ["invite"],
 };
 
-function fieldsOf(input: unknown): Record<string, unknown> {
-  return input && typeof input === "object" && !Array.isArray(input) ? (input as Record<string, unknown>) : {};
-}
-
 function actionOf(input: unknown): string | null {
-  const { action } = fieldsOf(input);
+  const { action } = jsonObjectOrEmpty(input);
   return typeof action === "string" ? action : null;
 }
 
@@ -55,7 +53,7 @@ export function isAgentJobRoutineLoopCall(name: string, input: unknown): boolean
   const action = actionOf(input);
   if (action === "run_now") return true;
   if (action !== "create" && action !== "update") return false;
-  const fields = fieldsOf(input);
+  const fields = jsonObjectOrEmpty(input);
   if (fields.triggerKind === "event" || EVENT_ROUTINE_FIELDS.some((field) => isSet(fields[field]))) return true;
   return action === "update" && fields.triggerKind !== "schedule";
 }

@@ -72,7 +72,7 @@ export const AiConnectionOpenAiSetup = observer(function AiConnectionOpenAiSetup
                 {t(`OnboardingWizard.ai.openai.methods.${candidate}.description`)}
               </span>
 
-              <span className="mt-auto pt-2 text-[11px] font-normal leading-relaxed text-muted-foreground">
+              <span className="mt-auto pt-2 text-micro font-normal leading-relaxed text-muted-foreground">
                 {t(`OnboardingWizard.ai.openai.methods.${candidate}.note`)}
               </span>
             </Button>

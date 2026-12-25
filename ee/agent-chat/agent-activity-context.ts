@@ -1,8 +1,9 @@
 import { z } from "zod";
 
+import { jsonObjectOrEmpty } from "@/core/utils/json-object";
+
 import { sanitizeAgentPlainText } from "./agent-output-safety";
 import { WIKI_WEBSITE_IMPORT_TOOL_NAME } from "./tool-identity";
-import { jsonObjectOrEmpty } from "./agent-json";
 
 function websiteLabel(value: unknown) {
   if (typeof value !== "string") return undefined;

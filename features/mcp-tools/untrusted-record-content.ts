@@ -2,7 +2,7 @@ import type { WikiCatalog } from "@/features/wiki/wiki.schema";
 
 import { z } from "zod";
 
-import { serializeJSONToMarkdown } from "@/components/editor/editor.utils";
+import { serializeJSONToMarkdown } from "@/core/rich-text/markdown";
 import {
   CalculatedValueSchema,
   RecordDtoSchema,

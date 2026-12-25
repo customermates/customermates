@@ -8,7 +8,8 @@ import { Action, Resource } from "@/generated/prisma";
 import { getStartedDismissedCookieName } from "./get-started-dismissal";
 import { NavigationSwitch } from "./navigation-switch";
 import { loadNavigationData, type SetupProgress } from "./navigation-data";
-import { toSidebarUser } from "./sidebar-user";
+import { isOnLastTrialDay, type PlanCard, planCardDismissedCookieName, planCardFor } from "./plan-card";
+import { sidebarUserCanAccess, toSidebarUser } from "./sidebar-user";
 
 import * as ErrorReporter from "@/core/observability/server";
 import {
@@ -17,6 +18,8 @@ import {
   getGetMyConnectedAccountsInteractor,
   getGetRecordNavigationInteractor,
   getGetP13nInteractor,
+  getGetPlanFitInteractor,
+  getGetPlanUsageInteractor,
   getCountPendingMembersInteractor,
   getGetSubscriptionInteractor,
   getGetUnreadThreadCountInteractor,
@@ -73,13 +76,29 @@ async function loadSetupProgress(role: PermissionRole | null): Promise<SetupProg
   try {
     const [contacts, agentConnected, inboxConnected] = await Promise.all([
       unwrapValidated(getGetContactsStepInteractor().invoke()).catch(reportSetupProgress),
-      isConnected(Resource.api, async () => (await getGetConnectedAppsInteractor().invoke()).data),
+      isConnected(Resource.api, () => unwrapValidated(getGetConnectedAppsInteractor().invoke())),
       isConnected(Resource.inboxMessages, () => unwrapValidated(getGetMyConnectedAccountsInteractor().invoke())),
     ]);
     return { contacts, agentConnected, inboxConnected };
   } catch (error) {
     return reportSetupProgress(error);
   }
+}
+
+async function withFigures(card: PlanCard): Promise<PlanCard> {
+  try {
+    if (card.kind === "free") return { ...card, usage: await unwrapValidated(getGetPlanUsageInteractor().invoke()) };
+    return { ...card, fit: await unwrapValidated(getGetPlanFitInteractor().invoke()) };
+  } catch (error) {
+    ErrorReporter.captureException(error, { tags: { kind: "plan-card" } });
+    return card;
+  }
+}
+
+async function loadPlanCard(card: PlanCard, isClosed: (card: PlanCard) => boolean): Promise<PlanCard | null> {
+  if (isClosed(card) && !isOnLastTrialDay(card)) return null;
+  const complete = await withFigures(card);
+  return isClosed(complete) ? null : complete;
 }
 
 export async function AppShell({ children, displayLanguage }: Props) {
@@ -89,31 +108,39 @@ export async function AppShell({ children, displayLanguage }: Props) {
     getGetOperatorConsoleVisibilityInteractor().invoke(),
     getMessages(),
   ]);
+  const sidebarUser = toSidebarUser(account.user);
   const navigation = await loadNavigationData(account.state, {
     records: () => unwrapValidated(getGetRecordNavigationInteractor().invoke()),
     sidebarLayout: async () =>
       readP13nSettings(
         SIDEBAR_P13N_ID,
-        (await getGetP13nInteractor().invoke({ p13nId: SIDEBAR_P13N_ID })).data?.settings,
+        (await unwrapValidated(getGetP13nInteractor().invoke({ p13nId: SIDEBAR_P13N_ID })))?.settings,
       ),
     keyboardPreferences: async () =>
       readP13nSettings(
         KEYBOARD_P13N_ID,
-        (await getGetP13nInteractor().invoke({ p13nId: KEYBOARD_P13N_ID })).data?.settings,
+        (await unwrapValidated(getGetP13nInteractor().invoke({ p13nId: KEYBOARD_P13N_ID })))?.settings,
       ),
-    subscription: async () => (await getGetSubscriptionInteractor().invoke()).data,
+    subscription: () => unwrapValidated(getGetSubscriptionInteractor().invoke()),
     setupProgress: async () => {
       const { user } = account;
       if (env.APP_MODE === "demo" || !user) return null;
       return cookiesStore.has(getStartedDismissedCookieName(user.companyId)) ? null : loadSetupProgress(user.role);
     },
-    pendingMemberCount: () => unlessForbidden(async () => (await getCountPendingMembersInteractor().invoke()).data, 0),
+    planCard: async (subscription, trialDaysLeft) => {
+      const { user } = account;
+      const canOpenBilling = sidebarUserCanAccess(sidebarUser, Resource.company);
+      const card = planCardFor({ appMode: env.APP_MODE, subscription, trialDaysLeft, canOpenBilling });
+      if (!user || !card) return null;
+      return loadPlanCard(card, (shown) => cookiesStore.has(planCardDismissedCookieName(shown, user.companyId)));
+    },
+    pendingMemberCount: () => unlessForbidden(() => unwrapValidated(getCountPendingMembersInteractor().invoke()), 0),
     unreadThreadCount: () =>
       unlessForbidden(async () => {
         const result = await getGetUnreadThreadCountInteractor().invoke();
         return result.ok ? result.data : 0;
       }, 0),
-    channelsNeedingActionCount: async () => (await getCountChannelsNeedingActionInteractor().invoke()).data,
+    channelsNeedingActionCount: () => unwrapValidated(getCountChannelsNeedingActionInteractor().invoke()),
     workspaces: async () => {
       const workspaces = (await getListMyWorkspacesInteractor().invoke()).data;
       return env.APP_MODE === "demo" ? demoWorkspacesForUiLocale(workspaces, displayLanguage) : workspaces;
@@ -151,10 +178,11 @@ export async function AppShell({ children, displayLanguage }: Props) {
           legalStatus={accountAllowed ? account.legalStatus : null}
           operatorConsoleVisible={operatorConsoleVisible}
           pendingMemberCount={navigation.pendingMemberCount}
+          planCard={navigation.planCard}
           recordNavigation={navigation.records}
           setupProgress={navigation.setupProgress}
           sidebarLayout={navigation.sidebarLayout}
-          sidebarUser={toSidebarUser(account.user)}
+          sidebarUser={sidebarUser}
           subscription={navigation.subscription}
           trialDaysLeft={navigation.trialDaysLeft}
           unreadThreadCount={navigation.unreadThreadCount}

@@ -8,7 +8,7 @@ import { checkIds } from "./check-ids";
 
 export class ValidateWidgetIdsInteractor {
   constructor(private repo: FindWidgetsByIdsRepo) {}
-  invoke(entries: IdEntry[], ctx: z.RefinementCtx) {
+  invoke(entries: IdEntry[], ctx: z.RefinementCtx): Promise<void> {
     return checkIds(entries, ctx, (ids) => this.repo.findIds(ids), CustomErrorCode.widgetNotFound);
   }
 }

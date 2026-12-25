@@ -22,7 +22,7 @@ import { CustomErrorCode } from "@/core/validation/validation.types";
 import { env } from "@/env";
 import { AGENT_MODELS } from "@/ee/agent-chat/model-catalog";
 import { generateStructuredObject, structuredCallWorstCaseMicrocents } from "@/ee/agent-chat/structured-model-call";
-import { commandAvailable, STATIC_COMMANDS, staticCommand } from "@/components/keyboard/command-registry";
+import { commandAvailable, STATIC_COMMANDS, staticCommand } from "@/core/navigation/command-registry";
 import { commandCatalogScope } from "@/features/command-palette/command-catalog-scope";
 import {
   CommandResolutionOutputSchema,
