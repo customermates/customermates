@@ -130,6 +130,13 @@ test("opens the Knowledge Base as a map and a page in the side sheet records ope
     await expect(map.getByRole("button", { name: /^Refund policy/ })).toHaveAttribute("tabindex", "-1");
     await filters.getByRole("tab", { name: new RegExp(`^${englishMessages.Wiki.graph.filter.all}`) }).click();
 
+    // The keyboard draws a ring around the page it is on.
+    const guideNode = map.locator(`[data-wiki-graph-node="${guide.id}"]`);
+    const ring = guideNode.locator("[data-wiki-graph-keyboard-ring]");
+    await expect(ring).toHaveCSS("visibility", "hidden");
+    await guideNode.evaluate((node: SVGElement) => node.focus({ focusVisible: true } as FocusOptions));
+    await expect(ring).toHaveCSS("visibility", "visible");
+
     // A click opens the page in the side sheet, at its own address, with the map still behind it.
     await map.getByRole("button", { name: /^Refund policy/ }).click();
     const sheet = page.getByRole("dialog", { name: "Refund policy", exact: true });

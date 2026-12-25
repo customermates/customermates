@@ -221,11 +221,23 @@ describe("WikiGraphView", () => {
 
     await render({ selectedId: REFUNDS });
     expect(nodeButton("Refunds")?.getAttribute("aria-pressed")).toBe("true");
-    expect(nodeButton("Refunds")?.querySelectorAll("circle")).toHaveLength(3);
-    expect(nodeButton("Pricing")?.querySelectorAll("circle")).toHaveLength(2);
+    const circles = "circle:not([data-wiki-graph-keyboard-ring])";
+    expect(nodeButton("Refunds")?.querySelectorAll(circles)).toHaveLength(3);
+    expect(nodeButton("Pricing")?.querySelectorAll(circles)).toHaveLength(2);
     expect(nodeButton("Pricing")?.getAttribute("aria-pressed")).toBe("false");
     expect(dimmed("Archive")).toBe(true);
     expect(dimmed("Pricing")).toBe(false);
+  });
+
+  it("comes after the filter and the button above it when somebody goes through with the keyboard", async () => {
+    await render();
+    const stops = [...container.querySelectorAll('button:not([tabindex="-1"]), [data-wiki-graph-node]')];
+    const firstPage = stops.findIndex((stop) => stop.matches("[data-wiki-graph-node]"));
+    expect(stops.slice(0, firstPage).map((stop) => stop.getAttribute("aria-label") ?? stop.textContent)).toEqual([
+      "Wiki.graph.filter.all4",
+      "Wiki.graph.fit",
+    ]);
+    expect(stops.slice(firstPage)).toHaveLength(4);
   });
 
   it("brings a page and the pages it links with forward while it has the focus", async () => {
