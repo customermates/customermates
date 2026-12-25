@@ -176,7 +176,7 @@ describe("running an agent job on the workspace's own key", () => {
       vi.useRealTimers();
     }
 
-    expect(loop.mock.calls[0][0].system).toContain("Today is 2027-01-01.");
+    expect(loop.mock.calls[0][0].system).toContain("Today is 2027-01-01 in the time zone Europe/Berlin.");
   });
 
   it("leaves a job queued while five hosted jobs of the workspace run, and runs it once one of them is done", async () => {
