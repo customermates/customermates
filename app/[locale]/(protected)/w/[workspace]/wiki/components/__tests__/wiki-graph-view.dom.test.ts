@@ -231,10 +231,10 @@ describe("WikiGraphView", () => {
 
   it("comes after the filter and the button above it when somebody goes through with the keyboard", async () => {
     await render();
-    const stops = [...container.querySelectorAll('button:not([tabindex="-1"]), [data-wiki-graph-node]')];
+    const stops = [...container.querySelectorAll('[tabindex="0"], button:not([tabindex])')];
     const firstPage = stops.findIndex((stop) => stop.matches("[data-wiki-graph-node]"));
-    expect(stops.slice(0, firstPage).map((stop) => stop.getAttribute("aria-label") ?? stop.textContent)).toEqual([
-      "Wiki.graph.filter.all4",
+    expect(stops.slice(0, firstPage).map((stop) => stop.getAttribute("aria-label"))).toEqual([
+      "Wiki.graph.filter.label",
       "Wiki.graph.fit",
     ]);
     expect(stops.slice(firstPage)).toHaveLength(4);
@@ -257,7 +257,7 @@ describe("WikiGraphView", () => {
 
   it("pins a dragged page, reverts a cancelled drag and restores the place when the pin fails", async () => {
     await render();
-    const svg = container.querySelector("svg");
+    const svg = nodeButton("Refunds")?.closest("svg");
     const before = nodeButton("Refunds")?.getAttribute("transform");
     const drag = (end: "pointerup" | "pointercancel", to = 40) =>
       act(async () => {
@@ -290,7 +290,7 @@ describe("WikiGraphView", () => {
 
   it("lets readers open pages but not move them", async () => {
     await render({ canPin: false });
-    const svg = container.querySelector("svg");
+    const svg = nodeButton("Refunds")?.closest("svg");
     const before = nodeButton("Refunds")?.getAttribute("transform");
     await act(async () => {
       nodeButton("Refunds")?.dispatchEvent(new MouseEvent("pointerdown", { bubbles: true, button: 0 }));
@@ -328,7 +328,7 @@ describe("WikiGraphView", () => {
 
   it("keeps a dragged page where it was dropped until the map from the server shows the pin", async () => {
     await render();
-    const svg = container.querySelector("svg");
+    const svg = nodeButton("Refunds")?.closest("svg");
     const start = nodeButton("Refunds")?.getAttribute("transform");
     await act(async () => {
       nodeButton("Refunds")?.dispatchEvent(new MouseEvent("pointerdown", { bubbles: true, button: 0 }));
