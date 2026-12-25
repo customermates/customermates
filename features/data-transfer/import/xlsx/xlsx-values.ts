@@ -131,8 +131,13 @@ export function xlsxColumnNotation(
   }
 }
 
+function inCalendar(date: Date): Date | null {
+  const year = date.getUTCFullYear();
+  return year >= 100 && year <= 9999 ? date : null;
+}
+
 export function parseXlsxDate(cell: XlsxCell, order: XlsxNotation["dates"]): Date | null {
-  if (cell instanceof Date) return cell;
+  if (cell instanceof Date) return inCalendar(cell);
   if (typeof cell === "number") return excelSerialDate(cell);
   const text = xlsxCellText(cell)
     .replace(/ UTC$/, "")
@@ -142,8 +147,7 @@ export function parseXlsxDate(cell: XlsxCell, order: XlsxNotation["dates"]): Dat
   const dayFirst = /^\d{1,2}\./.test(text);
   if (!order && !dayFirst && !/^\d{4}/.test(text)) return null;
   const parsed = parseDateTimeText(text, DEFAULT_LOCALE, "UTC", dayFirst ? "dmy" : (order ?? undefined));
-  const date = parsed === null ? null : new Date(parsed);
-  return date && date.getUTCFullYear() >= 100 ? date : null;
+  return parsed === null ? null : inCalendar(new Date(parsed));
 }
 
 export function parseXlsxDecimal(
@@ -205,7 +209,8 @@ function dateScalar(
   const namesOffset = ISO_TIME_WITH_OFFSET.test(text);
   if (kind === "date") return ok(namesOffset ? text.slice(0, 10) : utcDate(parsed));
   const isInstant = namesOffset || text.endsWith(" UTC");
-  return ok((isInstant ? parsed : sameClockTime(parsed, "UTC", timeZone)).toISOString());
+  const instant = inCalendar(isInstant ? parsed : sameClockTime(parsed, "UTC", timeZone));
+  return instant ? ok(instant.toISOString()) : issue("invalidDate", xlsxCellText(cell));
 }
 
 export function parseRecordAddressPart(cell: XlsxCell, part: RecordAddressPart): XlsxParsed<string | null> {

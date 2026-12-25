@@ -227,6 +227,33 @@ describe("xlsx value parsing", () => {
     ).toEqual(["2026-01-05T09:30:15.000Z", "2026-01-05T09:30:15.123Z", "2026-01-05T09:30:15.000Z"]);
   });
 
+  it("refuses a date cell whose year has no four digits and goes on with the others", () => {
+    const late = new Date(Date.UTC(12000, 1, 3));
+    const early = new Date("0001-01-01T00:00:00Z");
+    const last = new Date(Date.UTC(9999, 11, 31));
+    for (const field of [fields.start, fields.kickoff]) {
+      expect(column([late, early], field, "en"), field.label).toEqual([
+        `invalidDate: ${late.toISOString()}`,
+        `invalidDate: ${early.toISOString()}`,
+      ]);
+    }
+    expect(column([last], fields.start, "en")).toEqual(["9999-12-31"]);
+    expect(column([last], fields.kickoff, "en")).toEqual(["9999-12-31T00:00:00.000Z"]);
+  });
+
+  it("refuses the last hours of the year 9999 where they fall into the next year", () => {
+    const lastMinute = new Date(Date.UTC(9999, 11, 31, 23, 59));
+    expect(parseXlsxFieldCell(lastMinute, fields.kickoff, null, "Europe/Berlin")).toEqual({
+      ok: true,
+      value: { kind: "dateTime", value: "9999-12-31T22:59:00.000Z" },
+    });
+    expect(parseXlsxFieldCell(lastMinute, fields.kickoff, null, "America/New_York")).toEqual({
+      ok: false,
+      code: "invalidDate",
+      value: lastMinute.toISOString(),
+    });
+  });
+
   it("reads a year of two digits as Excel does, from 1930 to 2029", () => {
     expect(column(["05.01.29", "31.12.30", "15.03.65", "05.01.26 09:30"], fields.start, "en")).toEqual([
       "2029-01-05",

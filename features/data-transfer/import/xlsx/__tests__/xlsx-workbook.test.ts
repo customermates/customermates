@@ -18,6 +18,15 @@ async function buffer(build: (workbook: ExcelJS.Workbook) => void): Promise<Arra
   return new Uint8Array(written as ArrayBuffer).slice().buffer;
 }
 
+type WrittenSheet = { name: string; rows: unknown[][]; hidden?: 0 | 1 | 2 };
+
+function written(sheets: WrittenSheet[], bookType: "csv" | "xlsx" | "biff8"): ArrayBuffer {
+  const book = XLSX.utils.book_new();
+  for (const { name, rows } of sheets) XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet(rows), name);
+  book.Workbook = { Sheets: sheets.map(({ hidden = 0 }) => ({ Hidden: hidden })) };
+  return new Uint8Array(XLSX.write(book, { bookType, type: "array" }) as ArrayBuffer).slice().buffer;
+}
+
 describe("xlsx workbook reading", () => {
   it("reads every sheet with a header row and skips empty rows", async () => {
     const result = await readXlsxWorkbook(
@@ -247,6 +256,37 @@ describe("xlsx workbook reading", () => {
       expect(await read([row(201), row(1)])).toEqual({ ok: false, problem: "tooManyColumns" });
       expect(await read([row(3), row(3), row(201)])).toEqual({ ok: false, problem: "tooManyColumns" });
     }
+  });
+
+  it.each([
+    ["list.csv", "csv"],
+    ["list.xlsx", "xlsx"],
+    ["list.xls", "biff8"],
+  ] as const)("takes the first row of %s that is not blank as the headings", async (file, bookType) => {
+    const result = await readSpreadsheetWorkbook(
+      file,
+      written([{ name: "list", rows: [[], [null, " "], ["Name", "City"], [], ["Atlas", "Köln"]] }], bookType),
+    );
+    expect(result.ok && result.workbook.sheets).toEqual([
+      { name: "list", headers: ["Name", "City"], rows: [{ sheetRow: 5, cells: ["Atlas", "Köln"] }] },
+    ]);
+  });
+
+  it.each([
+    ["list.xlsx", "xlsx"],
+    ["list.xls", "biff8"],
+  ] as const)("offers the sheets of %s that can be seen before the hidden ones", async (file, bookType) => {
+    const sheet = (name: string, hidden: 0 | 1 | 2) => ({ name, hidden, rows: [["Name"], [name]] });
+    const result = await readSpreadsheetWorkbook(
+      file,
+      written([sheet("Lists", 1), sheet("Contacts", 0), sheet("Settings", 2), sheet("Companies", 0)], bookType),
+    );
+    expect(result.ok && result.workbook.sheets.map((read) => read.name)).toEqual([
+      "Contacts",
+      "Companies",
+      "Lists",
+      "Settings",
+    ]);
   });
 
   it("names a CSV sheet after its file and rejects an empty one", async () => {
