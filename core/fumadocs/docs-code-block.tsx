@@ -52,11 +52,15 @@ const CUT_CODE_FADE_CLASS = "max-md:mask-r-from-[calc(100%-var(--padding-right))
 const PLAIN_TEXT_CLASS =
   "max-md:w-auto max-md:whitespace-pre-wrap max-md:[--padding-right:calc(var(--spacing)*10)] max-md:*:text-sm!";
 
+const PAPER_FRAME_CLASS = "print:max-h-none print:mask-none";
+
+const PAPER_CODE_CLASS = "print:w-auto print:whitespace-pre-wrap print:wrap-anywhere";
+
 type Props = ComponentProps<"pre"> & { "data-language"?: string };
 
 export function DocsCodeBlock(props: Props) {
   const renderActions = ({ className }: { className?: string; children?: ReactNode }) => (
-    <CodeCopyButton className={className} />
+    <CodeCopyButton className={cn(className, "print:hidden")} />
   );
 
   return (
@@ -64,9 +68,11 @@ export function DocsCodeBlock(props: Props) {
       {...props}
       Actions={renderActions}
       allowCopy={false}
-      viewportProps={{ className: cn("rounded-[inherit]", CUT_CODE_FADE_CLASS, FOCUS_EDGE_CLASS) }}
+      viewportProps={{ className: cn("rounded-[inherit]", CUT_CODE_FADE_CLASS, PAPER_FRAME_CLASS, FOCUS_EDGE_CLASS) }}
     >
-      <Pre className={props["data-language"] === "text" ? PLAIN_TEXT_CLASS : undefined}>{props.children}</Pre>
+      <Pre className={cn(props["data-language"] === "text" && PLAIN_TEXT_CLASS, PAPER_CODE_CLASS)}>
+        {props.children}
+      </Pre>
     </CodeBlock>
   );
 }

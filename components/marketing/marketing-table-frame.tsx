@@ -45,7 +45,13 @@ export function MarketingTableFrame({ className, children }: Props) {
   }
 
   return (
-    <div className={cn("relative overflow-clip rounded-xl border border-border bg-card", FOCUS_FRAME_CLASS, className)}>
+    <div
+      className={cn(
+        "relative overflow-clip rounded-xl border border-border bg-card print:w-fit print:min-w-full",
+        FOCUS_FRAME_CLASS,
+        className,
+      )}
+    >
       <div
         ref={scrollRef}
         className={cn(
@@ -63,7 +69,7 @@ export function MarketingTableFrame({ className, children }: Props) {
         <div
           aria-hidden
           data-table-scroll-hint
-          className="pointer-events-none absolute inset-y-0 right-0 z-20 w-10 bg-gradient-to-l from-card to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 z-20 w-10 bg-gradient-to-l from-card to-transparent print:hidden"
         />
       ) : null}
     </div>
