@@ -13,7 +13,7 @@ export function useClickAfterDrag(clickComesWithinMs: number) {
     };
 
     const cancelled = (id: string) => {
-      const drag = { id, until: Infinity };
+      const drag = { id, until: 0 };
       last = drag;
       const released = () => {
         drag.until = Date.now() + clickComesWithinMs;
