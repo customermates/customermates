@@ -358,4 +358,21 @@ describe("a card that was just dropped", () => {
 
     expect(onCardClick).toHaveBeenCalledExactlyOnceWith(ITEMS[0]);
   });
+
+  it("stays closed when its move is cancelled with Escape, however long the button is held", async () => {
+    await mouse(card("e-won"), "mousedown");
+    await mouse(document, "mousemove", 20);
+    act(() => {
+      document.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, code: "Escape", key: "Escape" }));
+    });
+    vi.advanceTimersByTime(2000);
+    await mouse(card("e-won"), "pointerup");
+    await mouse(card("e-won"), "click");
+    expect(onCardClick).not.toHaveBeenCalled();
+
+    await mouse(card("e-won"), "pointerdown");
+    await mouse(card("e-won"), "pointerup");
+    await mouse(card("e-won"), "click");
+    expect(onCardClick).toHaveBeenCalledExactlyOnceWith(ITEMS[0]);
+  });
 });
