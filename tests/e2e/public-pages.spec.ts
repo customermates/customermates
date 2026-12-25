@@ -836,10 +836,12 @@ test.describe("a printed page", () => {
       const { page } = visitor;
       const upright = { width: 718, height: 1047 };
       const lengthwise = { width: 1047, height: 718 };
+      // A self-hosted root opens the sign-in page instead of the home page.
+      const home = e2eAppMode() === "self-hosted" ? [] : ["/"];
       await page.emulateMedia({ media: "print", reducedMotion: "no-preference" });
       for (const { path, sheet } of [
         ...[
-          "/",
+          ...home,
           "/privacy",
           "/subprocessors",
           "/features",
@@ -852,7 +854,7 @@ test.describe("a printed page", () => {
           "/docs/openapi/queryRecords",
         ].map((path) => ({ path: publicPath(path), sheet: upright })),
         { path: publicPath("/blog/crm-comparison", "pl"), sheet: upright },
-        ...["/", "/docs/mcp", "/docs/openapi/queryRecords"].map((path) => ({
+        ...[...home, "/docs/mcp", "/docs/openapi/queryRecords"].map((path) => ({
           path: publicPath(path),
           sheet: lengthwise,
         })),
