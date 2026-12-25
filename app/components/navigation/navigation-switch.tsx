@@ -28,6 +28,7 @@ import { AppLocalePreferenceSync } from "@/components/shared/app-locale-preferen
 
 import { ProtectedEnhancementsProvider } from "./protected-enhancements-context";
 import { accountStateForPath } from "./account-state-for-path";
+import { BarePage } from "./bare-page";
 import { resolveNavigationShell } from "./navigation-shell";
 import { PublicScrollport } from "./public-scrollport";
 import { ControlFocus } from "@/components/focus/control-focus";
@@ -151,7 +152,7 @@ export function NavigationSwitch({
   ]);
 
   let shell: React.ReactNode;
-  if (shellMode === "bare") shell = <div className="flex h-dvh min-h-0 flex-col overflow-y-auto">{children}</div>;
+  if (shellMode === "bare") shell = <BarePage>{children}</BarePage>;
   else if (shellMode === "public") {
     shell = (
       <PublicScrollport
