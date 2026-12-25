@@ -12,7 +12,11 @@ import { expectHydrated } from "./workspace-switching";
 
 const { Common, Planner } = englishMessages;
 
-/** Presses Tab until the keyboard leaves the area or reaches the bar, and names every control that lay under the bar. */
+/**
+ * Presses Tab until the keyboard leaves the area or reaches the bar, and names every control that lay under the bar.
+ * The panel of a tab and, in Firefox, a frame that scrolls take the keyboard too. They are higher than the window and
+ * always reach below the bar, so only the controls in them count.
+ */
 async function walkAboveBar(page: Page, area: string, bar: Locator) {
   const covered = new Set<string>();
   let reached = 0;
@@ -20,9 +24,10 @@ async function walkAboveBar(page: Page, area: string, bar: Locator) {
     await page.keyboard.press("Tab");
     const stop = await bar.evaluate((element, within) => {
       const focused = document.activeElement;
-      if (!focused?.closest(within) || element.contains(focused)) return null;
+      if (!(focused instanceof HTMLElement) || !focused.closest(within) || element.contains(focused)) return null;
+      const surroundsControls = focused.getAttribute("role") === "tabpanel" || focused.tabIndex < 0;
       return {
-        covered: focused.getBoundingClientRect().bottom > element.getBoundingClientRect().top + 1,
+        covered: !surroundsControls && focused.getBoundingClientRect().bottom > element.getBoundingClientRect().top + 1,
         name: focused.getAttribute("aria-label") ?? focused.textContent ?? "",
       };
     }, area);
