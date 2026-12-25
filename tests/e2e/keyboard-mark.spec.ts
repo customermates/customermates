@@ -85,6 +85,34 @@ test("the boxes, buttons and rows of a list show where the keyboard is", async (
   expect(errors).toEqual([]);
 });
 
+test("a list that is sorted or turned over keeps the keyboard and says what it shows", async ({ page, companyId }) => {
+  desktopOnly("A phone shows rows without a head and has no tab key");
+  test.setTimeout(180_000);
+  const errors = collectPageErrors(page);
+  const list = companyPath(companyId, `/records/${presetId(companyId, "service")}?viewMode=table`);
+  await page.goto(list);
+  for (let index = 1; index <= 26; index++)
+    await createRecord(page, companyId, "service", { name: `Service ${String(index).padStart(2, "0")}` });
+  await page.goto(list);
+  const status = page.locator("main [data-list-refresh-status]");
+  const sort = page.getByRole("columnheader").getByRole("button", { name: "Name", exact: true });
+  await expectHydrated(sort);
+  await reachWithKeyboard(sort);
+  for (const direction of ["ascending", "descending"]) {
+    await page.keyboard.press("Enter");
+    await expect(status).toHaveText(`Sorted by Name, ${direction}`);
+    await expect(sort).toBeFocused();
+  }
+
+  const next = page.getByRole("button", { name: "Next page", exact: true });
+  await reachWithKeyboard(next);
+  await page.keyboard.press("Enter");
+  await expect(status).toHaveText(/^26\D+26\D+26$/u);
+  await expect(page.getByRole("row").filter({ hasText: "Service 01" })).toBeVisible();
+  await expect(next).toBeFocused();
+  expect(errors).toEqual([]);
+});
+
 test("every control of a list and of a record shows one whole mark when the keyboard reaches it", async ({
   page,
   companyId,
