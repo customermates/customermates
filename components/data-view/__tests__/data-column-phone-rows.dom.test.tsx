@@ -76,7 +76,10 @@ type ListStore = ReturnType<typeof listStore>;
 
 let root: Root | undefined;
 
-function show(store: ListStore, props: { onRowClick?: (item: Item) => void } = {}) {
+function show(
+  store: ListStore,
+  props: { onRowClick?: (item: Item) => void; phoneRow?: typeof phoneRow & { stacked?: boolean } } = {},
+) {
   const host = document.createElement("div");
   document.body.append(host);
   root = createRoot(host);
@@ -134,6 +137,14 @@ describe("a list on a phone", () => {
     expect([...first.querySelectorAll("dt")].map((label) => label.textContent)).toEqual(["Starts", "Last run"]);
     expect(visibleText(first)).not.toContain("Starts");
     expect(visibleText(first)).toContain("Last runDecember 21");
+  });
+
+  it("gives every value a line of its own where the layout asks for it, so that all rows look alike", () => {
+    const lines = (host: HTMLElement) => host.querySelectorAll("[data-row-id='a'] dl > .w-full").length;
+
+    expect(lines(show(listStore()))).toBe(0);
+    act(() => root?.unmount());
+    expect(lines(show(listStore(), { phoneRow: { ...phoneRow, stacked: true } }))).toBe(2);
   });
 
   it("leaves out what the person has hidden and what the list is grouped by", () => {
