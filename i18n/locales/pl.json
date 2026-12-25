@@ -3665,6 +3665,13 @@
     "transportInterrupted": "Połączenie zostało przerwane. Zmiana mogła już zostać zastosowana, więc sprawdź aktualny stan, zanim spróbujesz ponownie.",
     "unexpectedError": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie."
   },
+  "ExampleRecords": {
+    "confirmMessage": "{count, plural, one {# przykładowy rekord trafi do Kosza. Możesz go tam przywrócić w ciągu 30 dni.} few {# przykładowe rekordy trafią do Kosza. Możesz je tam przywrócić w ciągu 30 dni.} many {# przykładowych rekordów trafi do Kosza. Możesz je tam przywrócić w ciągu 30 dni.} other {# przykładowego rekordu trafi do Kosza. Możesz je tam przywrócić w ciągu 30 dni.}} Twoje własne rekordy zostaną, a przykłady zmienione przez Ciebie też.",
+    "confirmTitle": "Usunąć przykłady?",
+    "notice": "{count, plural, one {Nadal jest tu # przykładowy rekord z konfiguracji.} few {Nadal są tu # przykładowe rekordy z konfiguracji.} many {Nadal jest tu # przykładowych rekordów z konfiguracji.} other {Nadal jest tu # przykładowego rekordu z konfiguracji.}}",
+    "remove": "Usuń przykłady",
+    "removed": "{count, plural, one {Usunięto # przykład} few {Usunięto # przykłady} many {Usunięto # przykładów} other {Usunięto # przykładu}}"
+  },
   "FAQSection": {
     "contactCta": "Skontaktuj się z nami →",
     "contactIntro": "Nie możesz znaleźć tego, czego szukasz?",
