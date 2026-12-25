@@ -885,7 +885,7 @@ test.describe("a printed page", () => {
             const { overflow } = getComputedStyle(box);
             return (
               /auto|scroll/.test(overflow) ||
-              (overflow !== "visible" && box.matches(".homepage-marquee, :has(table, pre)"))
+              (overflow !== "visible" && box.matches(".homepage-marquee, .footer-badges-mask, :has(table, pre)"))
             );
           };
           const holdsMore = (box: Element) =>

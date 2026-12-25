@@ -112,10 +112,10 @@ const MARQUEE_STYLES = `
   animation: none !important;
   transform: translateX(0) !important;
 }
-@media (prefers-reduced-motion: reduce) {
+@media print, (prefers-reduced-motion: reduce) {
   .footer-badges-track { animation: none !important; }
 }
-@media (prefers-reduced-motion: reduce) and (width < 64rem) {
+@media print, (prefers-reduced-motion: reduce) and (width < 64rem) {
   .footer-badges-mask {
     -webkit-mask-image: none;
     mask-image: none;

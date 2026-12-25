@@ -1722,9 +1722,9 @@ path:focus {
   max-width: 43rem;
 }
 
-/* the footer ends in a large, faint wordmark that the bottom edge cuts off */
+/* the footer ends in a large, faint wordmark that the bottom edge cuts through the middle of its small letters */
 .footer-wordmark-frame {
-  aspect-ratio: 229 / 16;
+  aspect-ratio: 229 / 13.5;
   overflow: hidden;
   padding-inline: clamp(1rem, 2.5vw, 2.5rem);
   pointer-events: none;
