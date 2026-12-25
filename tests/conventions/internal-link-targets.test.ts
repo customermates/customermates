@@ -12,7 +12,7 @@ import {
   footerPostLabel,
   selectFooterSlugs,
 } from "@/app/components/footer/footer-selection";
-import { ROUTE_SOURCE_MAP } from "@/core/fumadocs/route-source-map";
+import { PUBLIC_ROUTE_SOURCES } from "@/app/public-route-sources";
 import { HUB_PAGE_PARAM, hubPageCount, resolveHubPageSegment } from "@/core/seo/hub-pagination";
 import { HUB_PAGE_SEGMENT } from "@/core/seo/hub-pagination.config";
 import { LANDING_HUBS } from "@/core/seo/landing-hubs";
@@ -228,7 +228,7 @@ function contentBackedTargets(locale: MarketingLocale): Set<string> {
     ),
   );
 
-  for (const [route, routeMapping] of Object.entries(ROUTE_SOURCE_MAP)) {
+  for (const [route, routeMapping] of Object.entries(PUBLIC_ROUTE_SOURCES)) {
     const { path, source } = routeMapping as {
       path: string[];
       source: ContentSource;
@@ -316,7 +316,7 @@ function collectionSlugs(collection: string, locale: MarketingLocale): string[] 
 
 describe("internal link targets", () => {
   it("accounts for every public route at one explicit content-or-code contract", () => {
-    const mapped = Object.keys(ROUTE_SOURCE_MAP);
+    const mapped = Object.keys(PUBLIC_ROUTE_SOURCES);
     const codeBacked = Object.keys(CODE_BACKED_ROUTE_FILES);
 
     expect([...mapped, ...codeBacked].sort()).toEqual([...PUBLIC_ROUTES].sort());

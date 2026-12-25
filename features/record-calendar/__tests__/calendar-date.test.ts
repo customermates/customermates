@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   addCalendarDays,
   addCalendarMonths,
+  calendarDateOrNull,
   calendarDatesBetween,
   calendarDayDifference,
   calendarMonthWeeks,
@@ -19,6 +20,24 @@ describe("calendar dates", () => {
     expect(isCalendarDate("2026-02-29")).toBe(false);
     expect(isCalendarDate("2028-02-29")).toBe(true);
     expect(isCalendarDate("2026-10-16T00:00:00Z")).toBe(false);
+    expect(isCalendarDate("2026-13-01")).toBe(false);
+    expect(isCalendarDate("0000-01-01")).toBe(false);
+  });
+
+  it("builds a day from its parts, or none when it does not exist", () => {
+    expect(calendarDateOrNull(2026, 2, 28)).toBe("2026-02-28");
+    expect(calendarDateOrNull(2026, 2, 29)).toBeNull();
+    expect(calendarDateOrNull(2028, 2, 29)).toBe("2028-02-29");
+    expect(calendarDateOrNull(2026, 0, 1)).toBeNull();
+    expect(calendarDateOrNull(2026, 1, 0)).toBeNull();
+    expect(calendarDateOrNull(10_000, 1, 1)).toBeNull();
+  });
+
+  it("takes a year before 100 as it is written", () => {
+    expect(isCalendarDate("0050-01-31")).toBe(true);
+    expect(calendarDateOrNull(50, 1, 31)).toBe("0050-01-31");
+    expect(addCalendarDays("0050-01-31", 1)).toBe("0050-02-01");
+    expect(addCalendarMonths("0050-01-31", 1)).toBe("0050-02-28");
   });
 
   it("adds days across months, years and DST changes without drifting", () => {

@@ -3,13 +3,14 @@ import type { RecordFileParsed, RecordFileParserLimits, RecordFileSheet } from "
 
 import { xlsxCellText, xlsxCellValue } from "@/features/data-transfer/import/xlsx/xlsx-workbook";
 import { codePointBoundary } from "@/core/retrieval/retrieval-sections";
+import { MINUTE_MS } from "@/core/utils/date";
 
 import { parseRecordFile } from "./record-file-parser";
 import { checkRecordFileZip } from "./record-file-zip";
 
 export const RECORD_FILE_TEXT_MAX_BYTES = 25 * 1024 * 1024;
 export const RECORD_FILE_TEXT_MAX_CHARS = 500_000;
-export const RECORD_FILE_TEXT_TIMEOUT_MS = 60_000;
+export const RECORD_FILE_TEXT_TIMEOUT_MS = MINUTE_MS;
 export const RECORD_FILE_PDF_MAX_PAGES = 1_000;
 export const RECORD_FILE_ZIP_MAX_ENTRIES = 10_000;
 export const RECORD_FILE_ZIP_MAX_UNPACKED_BYTES = 128 * 1024 * 1024;

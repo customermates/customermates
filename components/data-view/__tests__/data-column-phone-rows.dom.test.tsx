@@ -12,7 +12,7 @@ const screen = vi.hoisted(() => ({ wide: false }));
 vi.mock("mobx-react-lite", () => ({ observer: <T,>(component: T) => component }));
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("@/hooks/use-media-query", () => ({ useIsWiderThan: () => screen.wide }));
-vi.mock("@/hooks/use-client-ready", () => ({ useClientReady: () => true }));
+vi.mock("@/core/utils/use-client-ready", () => ({ useClientReady: () => true }));
 vi.mock("@/components/shared/use-navigate-to-href", () => ({ useNavigateToHref: () => vi.fn() }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({ useHydratedIntlStore: () => ({}) }));
 

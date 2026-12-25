@@ -8,7 +8,7 @@ import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
 import { AppCard } from "@/components/card/app-card";
-import { DataViewDisplayOptions } from "@/components/data-view/header/display-options";
+import { DataViewDisplayOptions } from "@/components/data-view/header/data-view-display-options";
 import { FilterPopover } from "@/components/data-view/header/filter-popover";
 import { ScopedRecordsTable } from "@/components/records/scoped-records-sheet";
 import { useRootStore } from "@/core/stores/root-store.provider";

@@ -9,7 +9,8 @@ import { isRetiredRoutePath } from "@/core/seo/route-aliases";
 import { MARKETING_LOCALES, isMarketingPathPublished, isPartialMarketingLocale } from "@/i18n/locale-registry";
 import { stripLocalePrefix } from "@/i18n/locale-paths";
 import { SITEMAP_CONTENT_ROUTES, SITEMAP_EXTRA_CONTENT_ROUTES } from "@/i18n/routing";
-import { ROUTE_SOURCE_MAP } from "@/core/fumadocs/route-source-map";
+
+import { PUBLIC_ROUTE_SOURCES } from "./public-route-sources";
 
 export const dynamic = "force-dynamic";
 
@@ -27,7 +28,7 @@ function collectLocalizedRoutes(): LocalizedRoute[] {
 
   for (const locale of MARKETING_LOCALES) {
     for (const route of SITEMAP_CONTENT_ROUTES) {
-      const routeMapping = ROUTE_SOURCE_MAP[route];
+      const routeMapping = PUBLIC_ROUTE_SOURCES[route];
 
       if (route.includes(":")) {
         for (const page of routeMapping.source.getPages(locale)) {
@@ -48,7 +49,7 @@ function collectLocalizedRoutes(): LocalizedRoute[] {
       const page = routeMapping.source.getPage(routeMapping.path, locale);
       if (!page) continue;
 
-      const listedPosts = route === "/blog" ? ROUTE_SOURCE_MAP["/blog/:slug"].source.getPages(locale) : [];
+      const listedPosts = route === "/blog" ? PUBLIC_ROUTE_SOURCES["/blog/:slug"].source.getPages(locale) : [];
       push({
         locale,
         routePath: route,
@@ -60,7 +61,7 @@ function collectLocalizedRoutes(): LocalizedRoute[] {
     }
 
     for (const route of SITEMAP_EXTRA_CONTENT_ROUTES) {
-      const routeMapping = ROUTE_SOURCE_MAP[route];
+      const routeMapping = PUBLIC_ROUTE_SOURCES[route];
       const page = routeMapping.source.getPage(routeMapping.path, locale);
       if (!page) continue;
 

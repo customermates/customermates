@@ -12,10 +12,10 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { PublicFormDialog } from "@/components/public-form/public-form-dialog";
-import { publicFormTabActions } from "@/components/public-form/public-form-actions-adapter";
 import { useAfterTopBarMenu } from "@/components/shared/top-bar-menu";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { reportApplicationError } from "@/core/errors/report-application-error";
+import { useRootStore } from "@/core/stores/root-store.provider";
 import { copyToClipboard } from "@/core/utils/clipboard";
 
 import { ShareViewDialog } from "./share-view-dialog";
@@ -42,11 +42,12 @@ function MenuRow({ title, description }: { title: string; description: string })
 
 const PublicFormItems = observer(function PublicFormItems({ typeId, onOpen }: { typeId: string; onOpen: () => void }) {
   const t = useTranslations();
+  const { publicFormActions } = useRootStore();
   const [summary, setSummary] = useState<PublicFormSummary>({ status: "loading" });
 
   useEffect(() => {
     let active = true;
-    publicFormTabActions
+    publicFormActions
       .loadEditor(typeId)
       .then((result) => {
         if (!active) return;
@@ -59,7 +60,7 @@ const PublicFormItems = observer(function PublicFormItems({ typeId, onOpen }: { 
     return () => {
       active = false;
     };
-  }, [typeId]);
+  }, [publicFormActions, typeId]);
 
   const form = summary.status === "ready" ? summary.form : null;
   const description =

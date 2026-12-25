@@ -2,7 +2,7 @@ import type { AdConversionUploadAudit, AdConversionUploadAuditRepo } from "./ad-
 import type { AdConversionUploadDto } from "./ad-conversion-upload.schema";
 import type { DataManagerTransport } from "./data-manager/data-manager-transport";
 import type { GetAdConversionExportRepo } from "./get/get-ad-conversion-export.repo";
-import type { AdConversionUploadRepo } from "./upload-ad-conversions.repo";
+import type { AdConversionUploadRepo } from "./ad-conversion-upload.repo";
 import type { AdConversionUploadMode } from "@/generated/prisma";
 import type { Validated } from "@/core/validation/validation.utils";
 

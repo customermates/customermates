@@ -33,7 +33,7 @@ import { reportApplicationError, runUserAction } from "@/core/errors/report-appl
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { actionData } from "@/core/utils/action-data";
 import { cn } from "@/core/utils/cn";
-import { useCopyToClipboard } from "@/core/utils/use-copy-to-clipboard";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { wikiPageUrl } from "@/features/wiki/wiki-links";
 import { Action } from "@/generated/prisma";
 import { useTouchInput } from "@/hooks/use-touch-input";
@@ -68,7 +68,7 @@ type LinkedPage = WikiPageLinks["linkedFrom"][number];
 
 const OUTLINE_MINIMUM = 3;
 const PAGE_COLUMN_CLASS = "mx-auto w-full max-w-5xl";
-const PAGE_BODY_COLUMN_CLASS = "*:mx-auto *:w-full *:max-w-[61rem]";
+const PAGE_BODY_COLUMN_CLASS = "*:mx-auto *:w-full *:max-w-244";
 const VISIBLE_MENU_TRIGGER_CLASS = "opacity-100 touch-input:not-focus-visible:not-data-[state=open]:not-sr-only";
 
 function SheetSkeleton({ label, className }: { label: string; className?: string }) {

@@ -30,8 +30,8 @@ async function loadAccounts(): Promise<ConfigureGraphAccounts> {
 }
 
 async function loadSavedLayout() {
-  const entry = await getGetP13nInteractor().invoke({ p13nId: CONFIGURE_GRAPH_P13N_ID });
-  return readP13nSettings(CONFIGURE_GRAPH_P13N_ID, entry.data?.settings);
+  const entry = await unwrapPage(getGetP13nInteractor().invoke({ p13nId: CONFIGURE_GRAPH_P13N_ID }));
+  return readP13nSettings(CONFIGURE_GRAPH_P13N_ID, entry?.settings);
 }
 
 export default async function ConfigurePage() {

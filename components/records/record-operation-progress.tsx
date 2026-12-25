@@ -7,11 +7,7 @@ import type { RecordOperationStatusSchema } from "@/features/records/record-oper
 import { Button } from "@/components/ui/button";
 import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
-import {
-  cancelRecordOperationAction,
-  getRecordOperationAction,
-  resumeRecordOperationAction,
-} from "@/app/[locale]/(protected)/w/[workspace]/records/actions";
+import { useRootStore } from "@/core/stores/root-store.provider";
 
 export function RecordOperationProgress({
   operationId,
@@ -23,6 +19,7 @@ export function RecordOperationProgress({
   onStopped: () => void;
 }) {
   const t = useTranslations();
+  const { recordActions } = useRootStore();
   const [status, setStatus] = useState<z.infer<typeof RecordOperationStatusSchema> | null>(null);
   const [failed, setFailed] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -37,7 +34,7 @@ export function RecordOperationProgress({
     };
     const poll = async () => {
       try {
-        const result = await getRecordOperationAction(operationId);
+        const result = await recordActions.getRecordOperationAction(operationId);
         if (cancelled) return;
         if (!result.ok) {
           if (!notifyIfWorkspaceChanged(result)) setFailed(true);
@@ -63,13 +60,13 @@ export function RecordOperationProgress({
       cancelled = true;
       if (timer) clearTimeout(timer);
     };
-  }, [operationId, onCompleted, retry]);
+  }, [operationId, onCompleted, recordActions, retry]);
   const perform = async (action: "cancel" | "resume") => {
     setBusy(true);
     try {
       const result = await (action === "cancel"
-        ? cancelRecordOperationAction(operationId)
-        : resumeRecordOperationAction(operationId));
+        ? recordActions.cancelRecordOperationAction(operationId)
+        : recordActions.resumeRecordOperationAction(operationId));
       if (!result.ok) {
         if (!notifyIfWorkspaceChanged(result)) setFailed(true);
         return;

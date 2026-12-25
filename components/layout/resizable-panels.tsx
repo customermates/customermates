@@ -83,7 +83,7 @@ function measuredPanelSizes(group: HTMLDivElement | null): number[] | null {
   return sizes.length >= 2 && sizes.every((size) => Number.isFinite(size) && size > 0) ? sizes : null;
 }
 
-export function ResizablePanelGroup({
+export function ResizablePanels({
   className,
   defaultTemplate,
   handleClassName,

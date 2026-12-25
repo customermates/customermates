@@ -22,7 +22,6 @@ import { reportApplicationError, runUserAction } from "@/core/errors/report-appl
 import { startBackgroundPoll } from "@/core/utils/background-poll";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 import { CHECKOUT_POLL_INTERVAL_MS } from "@/ee/subscription/checkout-state";
-import { workspaceDisplayName } from "@/app/components/workspaces/workspace-identity";
 import {
   DeleteWorkspaceButton,
   DeleteWorkspaceDialog,
@@ -33,6 +32,7 @@ import {
   LeaveWorkspaceDialog,
   LeaveWorkspaceReason,
 } from "@/app/components/workspaces/leave-workspace-dialog";
+import { workspaceDisplayName } from "@/features/workspace/workspace-display-name";
 
 type Props = {
   recoveryPath: SubscriptionRecoveryPath;

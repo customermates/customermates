@@ -1,20 +1,18 @@
-type SchemaNode = Record<string, unknown>;
+import { isJsonObject } from "@/core/utils/json-object";
 
-function isSchemaNode(value: unknown): value is SchemaNode {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
+type SchemaNode = Record<string, unknown>;
 
 const SHARED_SUBSCHEMA_MIN_CHARS = 1_000;
 const SHARED_DEFINITION_PREFIX = "#/definitions/";
 
 export function shareRepeatedSubschemas<T>(document: T): T {
-  if (!isSchemaNode(document) || "definitions" in document || "$defs" in document) return document;
+  if (!isJsonObject(document) || "definitions" in document || "$defs" in document) return document;
   const counts = new Map<string, number>();
   const visit = (schema: unknown, onSchema: (node: SchemaNode, children: () => void) => void) => {
-    if (!isSchemaNode(schema)) return;
+    if (!isJsonObject(schema)) return;
     onSchema(schema, () => {
       for (const [key, value] of Object.entries(schema)) {
-        if (SCHEMA_MAP_KEYWORDS.has(key) && isSchemaNode(value))
+        if (SCHEMA_MAP_KEYWORDS.has(key) && isJsonObject(value))
           Object.values(value).forEach((child) => visit(child, onSchema));
         else if (SCHEMA_LIST_KEYWORDS.has(key) && Array.isArray(value))
           value.forEach((child) => visit(child, onSchema));
@@ -32,7 +30,7 @@ export function shareRepeatedSubschemas<T>(document: T): T {
   const definitions: Record<string, unknown> = {};
   const names = new Map<string, string>();
   const rewrite = (schema: unknown, shareable: boolean): unknown => {
-    if (!isSchemaNode(schema)) return schema;
+    if (!isJsonObject(schema)) return schema;
     const text = JSON.stringify(schema);
     if (shareable && (counts.get(text) ?? 0) > 1) {
       let name = names.get(text);
@@ -45,7 +43,7 @@ export function shareRepeatedSubschemas<T>(document: T): T {
     }
     return Object.fromEntries(
       Object.entries(schema).map(([key, value]) => {
-        if (SCHEMA_MAP_KEYWORDS.has(key) && isSchemaNode(value))
+        if (SCHEMA_MAP_KEYWORDS.has(key) && isJsonObject(value))
           return [key, Object.fromEntries(Object.entries(value).map(([name, child]) => [name, rewrite(child, true)]))];
         if (SCHEMA_LIST_KEYWORDS.has(key) && Array.isArray(value))
           return [key, value.map((child) => rewrite(child, true))];
@@ -64,7 +62,7 @@ const SCHEMA_KEYWORDS = new Set(["items", "additionalProperties", "not", "contai
 
 function schemaChildren(schema: SchemaNode): unknown[] {
   return Object.entries(schema).flatMap(([key, value]) => {
-    if (SCHEMA_MAP_KEYWORDS.has(key) && isSchemaNode(value)) return Object.values(value);
+    if (SCHEMA_MAP_KEYWORDS.has(key) && isJsonObject(value)) return Object.values(value);
     if (SCHEMA_LIST_KEYWORDS.has(key) && Array.isArray(value)) return value;
     if (SCHEMA_KEYWORDS.has(key)) return [value];
     return [];

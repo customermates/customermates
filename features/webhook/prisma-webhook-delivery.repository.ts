@@ -18,10 +18,11 @@ import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { type GetQueryParams } from "@/core/base/base-get.schema";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operators";
+import { MINUTE_MS } from "@/core/utils/date";
 import { eventEnvelope, type EventEnvelope } from "@/features/event/event-envelope";
 import { canReceiveNonRecordWebhookEvent } from "./webhook-event-access";
 
-const LEASE_MS = 60_000;
+const LEASE_MS = MINUTE_MS;
 
 export class PrismaWebhookDeliveryRepo
   extends QueryRepository<Prisma.WebhookDeliveryWhereInput>

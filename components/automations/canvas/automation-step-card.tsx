@@ -69,11 +69,7 @@ export function AutomationStepCard({
 
           <span className="text-xs font-medium text-muted-foreground">{step.label}</span>
 
-          {step.badge && (
-            <Badge className="ms-auto" variant="ink">
-              {step.badge}
-            </Badge>
-          )}
+          {step.badge && <Badge className="ms-auto">{step.badge}</Badge>}
         </span>
 
         <span className="text-sm leading-snug break-words">{step.sentence}</span>

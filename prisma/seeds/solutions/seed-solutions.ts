@@ -2,6 +2,9 @@ import type { PrismaClient } from "@/generated/prisma";
 import type { RecordModel } from "@/features/records/record-model.schema";
 
 import type { SeedContext } from "../context";
+
+import { MINUTE_MS } from "@/core/utils/date";
+
 import { resetOutdatedSyntheticWorkspace } from "../records";
 import { solutionContent, type SolutionContent } from "./define-solution";
 import { SOLUTION_DEFINITIONS } from "./definitions";
@@ -13,7 +16,7 @@ import { SOLUTION_WORKSPACES, type SolutionWorkspace } from "./solution-workspac
 export const SOLUTION_SEED_CONCURRENCY = 5;
 
 /** Upper bound for seeding every demo workspace; a slower run means the seed grew past what a deploy should wait for. */
-export const SOLUTION_SEED_BUDGET_MS = 1_200_000;
+export const SOLUTION_SEED_BUDGET_MS = 20 * MINUTE_MS;
 
 export type SolutionWorkspacePlan = { workspace: SolutionWorkspace; content: SolutionContent; model: RecordModel };
 

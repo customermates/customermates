@@ -81,10 +81,10 @@ const DoughnutChart = dynamic(() => import("./doughnut-chart").then((mod) => ({ 
   ssr: false,
   loading: ChartLoading,
 });
-const RadarChartComponent = dynamic(
+const RadarChart = dynamic(
   () =>
     import("./radar-chart").then((mod) => ({
-      default: mod.RadarChartComponent,
+      default: mod.RadarChart,
     })),
   { ssr: false, loading: ChartLoading },
 );
@@ -176,7 +176,7 @@ export const WidgetChart = observer(
       case DisplayType.doughnutChart:
         return <DoughnutChart {...commonProps} showLegend={displayOptions?.showLegend !== false} />;
       case DisplayType.radarChart:
-        return <RadarChartComponent {...commonProps} />;
+        return <RadarChart {...commonProps} />;
       default:
         return <VerticalBarChart {...commonProps} />;
     }

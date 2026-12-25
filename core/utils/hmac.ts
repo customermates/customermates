@@ -1,4 +1,10 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
+
+import { constantTimeEqual } from "@/core/security/constant-time-equal";
+
+export function sha256Hex(data: string | Uint8Array): string {
+  return createHash("sha256").update(data).digest("hex");
+}
 
 export function purposeSigningSecret(purpose: string, secret: string | undefined): string | null {
   const trimmed = secret?.trim();
@@ -10,11 +16,5 @@ export function hmacSha256Hex(secret: string, data: string): string {
 }
 
 export function verifyHmacSha256Hex(secret: string, data: string, signatureHex: string): boolean {
-  const expected = hmacSha256Hex(secret, data);
-  if (expected.length === 0 || signatureHex.length !== expected.length) return false;
-
-  return timingSafeEqual(
-    new Uint8Array(Buffer.from(signatureHex, "utf8")),
-    new Uint8Array(Buffer.from(expected, "utf8")),
-  );
+  return constantTimeEqual(signatureHex, hmacSha256Hex(secret, data));
 }

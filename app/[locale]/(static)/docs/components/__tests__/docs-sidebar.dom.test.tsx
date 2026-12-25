@@ -9,8 +9,8 @@ const state = vi.hoisted(() => ({ mobile: true }));
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/en/docs/quickstart" }));
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
-vi.mock("@/hooks/use-mobile", () => ({ useIsMobile: () => state.mobile }));
-vi.mock("@/components/shared/app-image", () => ({ AppImage: () => null }));
+vi.mock("@/hooks/use-is-mobile", () => ({ useIsMobile: () => state.mobile }));
+vi.mock("@/components/shared/themed-image", () => ({ ThemedImage: () => null }));
 vi.mock("@/i18n/navigation", () => ({
   IntlLink: ({ children, href, onClick, ...props }: ComponentProps<"a">) => (
     <a

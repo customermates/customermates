@@ -21,7 +21,6 @@ export const COMPOSE_REFUSAL_REASONS = [
   "credits",
   "rateLimited",
 ] as const;
-export type ComposeRefusalReason = (typeof COMPOSE_REFUSAL_REASONS)[number];
 
 export const ComposeAutomationSchema = z
   .object({ sentence: zx.nonBlankText(COMPOSE_SENTENCE_MAX_CHARS), timezone: TimeZoneSchema.optional() })
@@ -40,7 +39,6 @@ export const ComposeModelOutputSchema = z.discriminatedUnion("status", [
   z.object({ status: z.literal("draft"), draft: ComposedDraftSchema }),
   z.object({ status: z.literal("refused"), reason: z.enum(["unclear", "unsupported"]) }),
 ]);
-export type ComposeModelOutput = z.output<typeof ComposeModelOutputSchema>;
 
 export const ComposeAutomationResultSchema = z.discriminatedUnion("status", [
   z.object({

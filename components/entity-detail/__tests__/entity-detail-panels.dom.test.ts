@@ -6,9 +6,10 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const upsertP13nAction = vi.hoisted(() => vi.fn());
+const p13nActions = vi.hoisted(() => ({ upsertP13nAction: vi.fn() }));
+const { upsertP13nAction } = p13nActions;
 
-vi.mock("@/app/actions", () => ({ upsertP13nAction }));
+vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({ p13nActions }) }));
 vi.mock("@/core/errors/report-application-error", () => ({ reportApplicationError: vi.fn() }));
 vi.mock("@/core/utils/toast-zod-error-tree", () => ({ toastZodErrorTree: vi.fn() }));
 vi.mock("next-intl", () => ({

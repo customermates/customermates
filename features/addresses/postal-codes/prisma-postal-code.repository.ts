@@ -5,11 +5,12 @@ import { Prisma } from "@/generated/prisma";
 
 import { currentDatabase } from "@/core/decorators/transaction-core";
 import { runWithoutTenant } from "@/core/decorators/tenant-context";
+import { MINUTE_MS } from "@/core/utils/date";
 import { prisma } from "@/prisma/db";
 import { PostalCodeRepo } from "./postal-code.repo";
 
 const INSERT_BATCH = 5_000;
-const LOAD_TIMEOUT_MS = 300_000;
+const LOAD_TIMEOUT_MS = 5 * MINUTE_MS;
 
 type CountryRow = {
   countryCode: string;

@@ -10,7 +10,7 @@ import { failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import type { EntitlementService } from "@/ee/subscription/entitlement.service";
 
-import type { PrismaAgentChatRepo } from "./prisma-agent-chat.repository";
+import type { AgentConversationRepo } from "./agent-conversation.repo";
 
 const Schema = z.object({ conversationId: z.uuid() }).strict();
 
@@ -24,7 +24,7 @@ type AgentRunStream = Data<typeof OutputSchema>;
 @TenantInteractor()
 export class GetAgentRunStreamInteractor extends AuthenticatedInteractor<GetAgentRunStreamData, AgentRunStream> {
   constructor(
-    private repo: PrismaAgentChatRepo,
+    private repo: Pick<AgentConversationRepo, "findAgentTurnExternalRun" | "findAgentTurnSurface" | "findConversation">,
     private entitlements: EntitlementService,
   ) {
     super();

@@ -17,7 +17,7 @@ const harness = vi.hoisted(() => ({
 }));
 
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
-vi.mock("@/hooks/use-mobile", () => ({ useIsMobile: () => harness.mobile }));
+vi.mock("@/hooks/use-is-mobile", () => ({ useIsMobile: () => harness.mobile }));
 vi.mock("@/core/stores/root-store.provider", () => ({
   useRootStore: () => ({
     userStore: { can: () => harness.canUpdate },

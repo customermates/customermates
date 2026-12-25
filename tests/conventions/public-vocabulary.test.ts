@@ -48,7 +48,7 @@ const APP_TYPE_EXEMPT_PLACES = [
   },
   {
     classes: ["text-x-2xl", "text-x-lg", "text-x-md", "text-x-sm", "text-x-xl"],
-    place: "core/fumadocs/markdown-base-components.tsx",
+    place: "components/docs/markdown-base-components.tsx",
     reason: "headings and paragraphs of the documentation and of long texts",
   },
 ];

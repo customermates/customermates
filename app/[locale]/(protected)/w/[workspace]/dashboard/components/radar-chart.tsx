@@ -4,7 +4,7 @@ import { chartPointAction } from "./chart-point-action";
 
 import type { ChartDataPoint } from "./chart.types";
 
-import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from "recharts";
+import { PolarAngleAxis, PolarGrid, Radar, RadarChart as RadarChartPrimitive } from "recharts";
 import { useState } from "react";
 import { observer } from "mobx-react-lite";
 import { useReducedMotion } from "framer-motion";
@@ -20,13 +20,13 @@ type Props = {
   colors: string[];
 };
 
-export const RadarChartComponent = observer(({ currency, chartData, colors }: Props) => {
+export const RadarChart = observer(({ currency, chartData, colors }: Props) => {
   const reducedMotion = useReducedMotion();
   const [width, setWidth] = useState(0);
   const labelWidth = Math.round(Math.min(88, Math.max(40, width * 0.16)));
   return (
     <DashboardChartContainer onResize={(next: number) => setWidth((current) => (current === next ? current : next))}>
-      <RadarChart data={chartData} outerRadius={width > 0 && width < 420 ? "62%" : "75%"}>
+      <RadarChartPrimitive data={chartData} outerRadius={width > 0 && width < 420 ? "62%" : "75%"}>
         <ChartTooltip currency={currency} />
 
         <PolarAngleAxis dataKey="label" tick={<TruncatedTick polar maxWidth={labelWidth} />} />
@@ -59,7 +59,7 @@ export const RadarChartComponent = observer(({ currency, chartData, colors }: Pr
           stroke={chartData[0]?.strokeColor || colors[0]}
           strokeWidth={2}
         />
-      </RadarChart>
+      </RadarChartPrimitive>
     </DashboardChartContainer>
   );
 });

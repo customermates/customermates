@@ -48,7 +48,7 @@ vi.mock("@/components/forms/form-context", () => ({
 import { Command } from "@/components/ui/command";
 import { ACTIVITY_FILTER_VALUE_MAX } from "@/features/activities/activities.schema";
 import { TIMELINE_KIND_VIEW_VALUES } from "@/core/types/filter-field-value-kind";
-import { ActivityQueryProvider } from "@/features/messaging/activities/activity-query-context";
+import { ActivityQueryProvider } from "@/components/activities/activity-query-context";
 import { FilterPalette } from "../filter-palette";
 import { FilterPaletteStore } from "../filter-palette.store";
 import { PaletteValueSelect } from "../palette-value-select";
@@ -535,9 +535,9 @@ describe("filter palette pages", () => {
     const markup = render(table);
 
     expect(occurrences(markup, "**:[[cmdk-group-heading]]:uppercase")).toBe(1);
-    expect(occurrences(markup, "**:[[cmdk-group-heading]]:text-[11px]")).toBe(1);
+    expect(occurrences(markup, "**:[[cmdk-group-heading]]:text-micro")).toBe(1);
     expect(openingTag(markup, "data-palette-active-filters")).not.toBe("");
-    expect(between(markup, "data-palette-active-filters", "flex flex-wrap")).toContain("text-[11px]");
+    expect(between(markup, "data-palette-active-filters", "flex flex-wrap")).toContain("text-micro");
     expect(between(markup, "data-palette-active-filters", "flex flex-wrap")).toContain("uppercase");
     expect(markup).not.toContain("**:[[cmdk-group-heading]]:text-xs");
   });

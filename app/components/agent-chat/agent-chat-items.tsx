@@ -11,7 +11,7 @@ import { agentActivityCopy, agentActivityGroupSummary } from "@/ee/agent-chat/ag
 import { useActivityGroupState } from "@/components/shared/use-activity-group-state";
 import { useSteadyLabel } from "./use-steady-label";
 import { useAgentChatStore, useAgentChatUiTargets } from "./agent-chat-store-context";
-import { useCopyToClipboard } from "@/core/utils/use-copy-to-clipboard";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { Alert } from "@/components/shared/alert";
 import { Button } from "@/components/ui/button";

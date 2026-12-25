@@ -15,6 +15,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { USER_STATUS_COLORS_MAP } from "@/constants/user-statuses";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
+import { memberName } from "@/core/utils/member-name";
 import { ROUTINE_RUN_STATUS_CHIP_COLOR } from "@/ee/routines/routine-run-chip-colors";
 
 import { automationItemSentence } from "./automation-item-sentence";
@@ -169,7 +170,7 @@ export function useAutomationColumns({ model, store, canToggle }: Options): Colu
             <div className="flex min-w-0 items-center gap-2">
               <Avatar name={[owner.firstName, owner.lastName]} size="sm" src={owner.avatarUrl} />
 
-              <span className="truncate text-sm">{`${owner.firstName} ${owner.lastName}`.trim()}</span>
+              <span className="truncate text-sm">{memberName(owner)}</span>
 
               {owner.status !== "active" && (
                 <AppChip size="sm" variant={USER_STATUS_COLORS_MAP[owner.status]}>

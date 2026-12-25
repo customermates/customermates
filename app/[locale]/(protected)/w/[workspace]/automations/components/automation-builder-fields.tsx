@@ -17,16 +17,6 @@ const BOOLEAN_OPTIONS = ["true", "false"] as const;
 
 export const DATE_FIELD_TYPES = new Set(["date", "dateTime"]);
 
-export function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="flex flex-col gap-3 rounded-lg border border-border p-4">
-      <h3 className="text-sm font-semibold">{title}</h3>
-
-      {children}
-    </section>
-  );
-}
-
 const FieldRowContext = createContext(false);
 
 export function FieldRow({ children }: { children: React.ReactNode }) {

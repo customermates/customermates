@@ -32,12 +32,12 @@ import { SOLUTION_DEFINITIONS } from "@/prisma/seeds/solutions/definitions";
 // Usage: tsx scripts/capture-homepage.ts [--base-url http://127.0.0.1:3000] [--only name,name] [--locales es,pt]
 //   [--workers 4] [--revision <commit of an exported copy>] [--allow-dirty]
 // Writes public/captures/<theme>/<name>-<locale>.png. A run over all stills also writes their sizes
-// (homepage-captures.json) and the run with every sha256 (homepage-capture-run.json) next to the homepage components;
+// (homepage-captures.json) and the run with every sha256 (homepage-capture-run.json) into components/marketing;
 // a run over some of them is for trying out a scene.
 
 type Theme = "dark" | "light";
 
-const COMPONENT_ROOT = join(process.cwd(), "app", "[locale]", "(static)", "components");
+const MARKETING_ROOT = join(process.cwd(), "components", "marketing");
 
 const SOLUTION = findSolution("smb");
 const LINKEDIN = findSolution("linkedin-crm");
@@ -745,8 +745,8 @@ function writeLists(captured: Map<string, Captured>, revision: string): void {
   const checksums = listed(({ dark, light }) => ({ dark: dark.sha256, light: light.sha256 }));
   const run = { capturedOn: new Date().toISOString().slice(0, 10), productRef: revision, sha256: checksums };
 
-  writeFileSync(join(COMPONENT_ROOT, "homepage-captures.json"), `${JSON.stringify(sizes, null, 2)}\n`);
-  writeFileSync(join(COMPONENT_ROOT, "homepage-capture-run.json"), `${JSON.stringify(run, null, 2)}\n`);
+  writeFileSync(join(MARKETING_ROOT, "homepage-captures.json"), `${JSON.stringify(sizes, null, 2)}\n`);
+  writeFileSync(join(MARKETING_ROOT, "homepage-capture-run.json"), `${JSON.stringify(run, null, 2)}\n`);
 }
 
 function narrowed<T extends string>(kind: string, known: readonly T[], wanted: readonly string[]): T[] {

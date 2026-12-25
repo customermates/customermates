@@ -1,8 +1,8 @@
 import type { RuntimeIdentity } from "@/components/layout/layout.store";
 
-import { OPERATOR_SUBROUTES } from "./navigation/operator-sections";
-import { SETTINGS_SECTIONS, settingsSectionOf } from "./navigation/settings-sections";
+import { SETTINGS_SECTIONS, settingsSectionOf } from "@/core/navigation/settings-sections";
 import { SETTINGS_ENTRY_HREF } from "@/core/navigation/settings-routes";
+import { OPERATOR_SUBROUTES } from "./navigation/operator-sections";
 
 type AppTopbarCrumb = {
   label: string;

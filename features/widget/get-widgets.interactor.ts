@@ -1,5 +1,5 @@
 import type { GetWidgetsRepo } from "./get-widgets.repo";
-import type { Data } from "@/core/validation/validation.utils";
+import type { Data, Validated } from "@/core/validation/validation.utils";
 import type { DataViewStateRepo } from "@/core/data-view/data-view-state.repo";
 import { WIDGET_READ_CONCURRENCY, type WidgetDtoReader } from "./widget-dto-reader";
 
@@ -50,7 +50,7 @@ export class GetWidgetsInteractor extends AuthenticatedInteractor<GetWidgetsData
 
   @Validate(GetWidgetsSchema)
   @ValidateOutput(DashboardWidgetsSchema)
-  async invoke(data?: GetWidgetsData): Promise<{ ok: true; data: DashboardWidgets }> {
+  async invoke(data?: GetWidgetsData): Validated<DashboardWidgets> {
     const surface = await this.views.loadSurfaceState(SURFACE.dashboard);
     const readable = new Map(surface.views.map((view) => [view.id, view]));
     const activeViewKey = selectActiveViewKey(data?.viewId, surface.activeViewKey, readable);

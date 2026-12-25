@@ -15,7 +15,7 @@ import { Sigma } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { recordDisplayName } from "@/features/records/record-display-name";
 import { RecordCell } from "./record-cell";
-import { RecordCardContent } from "./record-chip-row";
+import { RecordCardContent } from "./record-card-content";
 import { DataViewItemLayout } from "@/components/data-view/data-view-item-layout";
 import { UNTITLED_COLUMN_ID } from "./records.store";
 import {

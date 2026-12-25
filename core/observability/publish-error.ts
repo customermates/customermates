@@ -1,8 +1,7 @@
 import "server-only";
 
-import { createHash } from "node:crypto";
-
 import { logRuntimeEvent } from "@/core/utils/audit-log";
+import { sha256Hex } from "@/core/utils/hmac";
 
 import type { ErrorReport } from "./error-report";
 
@@ -17,12 +16,9 @@ function normalizedMessage(message: string): string {
 
 export function errorFingerprint(report: Pick<ErrorReport, "source" | "name" | "message" | "frames">): string {
   const frame = report.frames.findLast((candidate) => !candidate.file.includes("node_modules")) ?? report.frames.at(-1);
-  return createHash("sha256")
-    .update(
-      JSON.stringify([report.source, report.name, normalizedMessage(report.message), frame?.file, frame?.function]),
-    )
-    .digest("hex")
-    .slice(0, 32);
+  return sha256Hex(
+    JSON.stringify([report.source, report.name, normalizedMessage(report.message), frame?.file, frame?.function]),
+  ).slice(0, 32);
 }
 
 export function publishServerError(report: ErrorReport): void {

@@ -1,9 +1,9 @@
-import type { TemplateIndex, TemplateIndexEntry } from "@/core/templates/template-index.types";
-import type { TemplateDeployment } from "@/core/templates/template-publication";
+import type { TemplateIndex, TemplateIndexEntry } from "@/features/templates/template-index.types";
+import type { TemplateDeployment } from "@/features/templates/template-publication";
 import type { TemplateSlug } from "@/core/templates/template-slugs";
 
-import { getTemplateIndex } from "@/core/templates/template-index";
-import { isTemplateOffered } from "@/core/templates/template-publication";
+import { getTemplateIndex } from "@/features/templates/template-index";
+import { isTemplateOffered } from "@/features/templates/template-publication";
 import { isTemplateSlug } from "@/core/templates/template-slugs";
 import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
 

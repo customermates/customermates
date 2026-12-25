@@ -51,7 +51,7 @@ vi.mock("@/core/errors/workspace-changed-notice", async () => {
 });
 
 import { AgentChatStore, type AgentChatItem } from "../agent-chat.store";
-import { AgentUiControlStore } from "../ui-control.store";
+import { AgentUiControlStore } from "../agent-ui-control.store";
 
 const CONFIG = {
   enabled: true as const,

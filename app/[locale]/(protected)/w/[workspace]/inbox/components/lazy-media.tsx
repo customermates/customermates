@@ -111,7 +111,7 @@ export function LazyMedia({ src, className, children }: Props) {
         >
           <RotateCw className="text-muted-foreground size-5" />
 
-          <span className="text-muted-foreground text-[11px]">{t("Inbox.loadMedia")}</span>
+          <span className="text-muted-foreground text-micro">{t("Inbox.loadMedia")}</span>
         </button>
       )}
 
@@ -119,7 +119,7 @@ export function LazyMedia({ src, className, children }: Props) {
         <div className="bg-placeholder absolute inset-0 flex flex-col items-center justify-center gap-1.5">
           <Ban className="text-muted-foreground size-5" />
 
-          <span className="text-muted-foreground text-[11px]">{t("Inbox.mediaUnavailable")}</span>
+          <span className="text-muted-foreground text-micro">{t("Inbox.mediaUnavailable")}</span>
         </div>
       )}
     </div>

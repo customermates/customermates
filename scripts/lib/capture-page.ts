@@ -8,11 +8,12 @@ import { captureNavigationUrl } from "./capture-solutions-options";
 import { isPathInside } from "./path-boundary";
 
 import { solutionDataLocaleForUiLocale, type SolutionId } from "@/core/solutions/solution-catalog";
+import { MINUTE_MS } from "@/core/utils/date";
 import { formattingTagFor, isLocaleCode } from "@/i18n/locale-registry";
 import { SYNTHETIC_AVATAR_ORIGIN } from "@/prisma/seeds/avatars";
 import { SOLUTION_DEFINITIONS } from "@/prisma/seeds/solutions/definitions";
 
-const READY_TIMEOUT_MS = 60_000;
+const READY_TIMEOUT_MS = MINUTE_MS;
 const STABLE_SAMPLES = 3;
 const STABLE_SAMPLE_INTERVAL_MS = 400;
 const NAVIGATION_TIMEOUT_MS = 90_000;

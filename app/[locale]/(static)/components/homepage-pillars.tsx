@@ -44,7 +44,7 @@ function StackCard({ bubble, children, description, icon, id, index, plan, title
 
         <h3 className="mk-fan-title mt-5">{title}</h3>
 
-        <p className="mk-body mt-3 max-w-[30rem]">{description}</p>
+        <p className="mk-body mt-3 max-w-120">{description}</p>
       </div>
 
       <div

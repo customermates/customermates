@@ -40,8 +40,6 @@ export type VisualPathway = (typeof VISUAL_PATHWAYS)[number];
 export type VisualPlacement = (typeof VISUAL_PLACEMENTS)[number];
 export type VisualLocale = AssetLocale;
 
-export type VisualBriefLocale = MarketingLocale;
-
 const VisualLocaleSchema = z.custom<MarketingLocale>(isMarketingLocale, {
   message: "locale must publish content",
 });

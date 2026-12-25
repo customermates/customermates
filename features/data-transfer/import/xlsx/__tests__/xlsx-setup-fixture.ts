@@ -1,9 +1,9 @@
-import type { TemplateSlug } from "@/core/templates/template-registry";
+import type { TemplateSlug } from "@/features/templates/template-registry";
 import type { AppLocale } from "@/i18n/locale-registry";
 import type { XlsxRow } from "../xlsx-workbook";
 
-import { getTemplate, getTemplateText } from "@/core/templates/__tests__/template-fixtures";
-import { compileTemplate } from "@/core/templates/compile-template";
+import { getTemplate, getTemplateText } from "@/features/templates/__tests__/template-fixtures";
+import { compileTemplate } from "@/features/templates/compile-template";
 import {
   emptyWorkspaceModel,
   prepareConfiguration,

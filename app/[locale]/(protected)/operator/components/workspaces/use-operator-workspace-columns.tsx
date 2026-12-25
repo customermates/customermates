@@ -11,10 +11,10 @@ import { SubscriptionPlan, SubscriptionStatus } from "@/generated/prisma";
 import { AppChip } from "@/components/chip/app-chip";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { OperatorTagsCell } from "../tags/operator-tags-cell";
-import { SUBSCRIPTION_STATUS_COLOR_MAP } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/subscription-panel";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
 import { adProviderDisplayName, isAdProvider } from "@/core/acquisition/ad-provider-registry";
+import { SUBSCRIPTION_STATUS_COLOR_MAP } from "@/constants/subscription-statuses";
 
 export function useOperatorWorkspaceColumns(): ColumnDef<OperatorWorkspaceRowDto>[] {
   const intlStore = useHydratedIntlStore();

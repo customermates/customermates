@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
+import { memberName } from "@/core/utils/member-name";
 import { lastFullBillingUsageMonth } from "@/ee/operator/billing-usage";
 
 import { getOperatorBillingUsageAction } from "../../workspaces/actions";
@@ -137,7 +138,7 @@ export function OperatorWorkspaceUsageSection({ companyId, createdAt }: Props) {
                     <TableRow key={user.userId}>
                       <TableCell>
                         <div className="flex flex-col">
-                          <span>{[user.firstName, user.lastName].filter(Boolean).join(" ") || "-"}</span>
+                          <span>{memberName(user) || "-"}</span>
 
                           <span className="text-xs text-muted-foreground">{user.email ?? "-"}</span>
                         </div>

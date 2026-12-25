@@ -1,12 +1,14 @@
 import { action, makeObservable, observable } from "mobx";
 
+import { MINUTE_MS } from "@/core/utils/date";
+
 export const AUTH_METHODS = ["password", "sso", "magicLink"] as const;
 
 export type AuthMethod = (typeof AUTH_METHODS)[number];
 
 export const AUTH_METHOD_STORAGE_KEY = "customermates:auth:method:v1";
 
-export const MAGIC_LINK_RESEND_COOLDOWN_MS = 60_000;
+export const MAGIC_LINK_RESEND_COOLDOWN_MS = MINUTE_MS;
 
 function isAuthMethod(value: unknown): value is AuthMethod {
   return typeof value === "string" && (AUTH_METHODS as readonly string[]).includes(value);

@@ -23,7 +23,7 @@ import type { GetQueryParams } from "@/core/base/base-get.schema";
 import type { RepoArgs } from "@/core/utils/types";
 import type { RecordIdentityReference } from "@/features/records/record-identity-reference.schema";
 import type { FindThreadsByIdsRepo } from "@/core/validation/validators/find-threads-by-ids.repo";
-import type { GetMessageAttachmentMetaRepo } from "../inbox/get-message-attachment.repo";
+import type { GetMessageAttachmentRepo } from "../inbox/get-message-attachment.repo";
 import type { DraftFileRepo } from "../outbound/draft-file.repo";
 import { draftFileIds } from "../outbound/email-file-attachments";
 import type { GetMessagingThreadRepo } from "../inbox/get-messaging-thread.repo";
@@ -50,6 +50,7 @@ import type { RecordIdentityReader } from "@/features/records/record-identity-re
 import type { MessagingFilterOptionsRepo } from "../inbox/messaging-filter-options.repo";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operators";
+import { MINUTE_MS } from "@/core/utils/date";
 import type { PreviewKind } from "../attachment-kind";
 
 import { identifierKey } from "@/features/records/record-identity";
@@ -148,7 +149,7 @@ export class PrismaMessagingRepo
     ListReviewDraftsRepo,
     PruneDraftSendsRepo,
     SearchChannelCandidatesRepo,
-    GetMessageAttachmentMetaRepo,
+    GetMessageAttachmentRepo,
     FindThreadsByIdsRepo,
     DraftFileRepo
 {
@@ -2112,7 +2113,7 @@ export class PrismaMessagingRepo
   }) {
     if (!args.bodyText) return false;
 
-    const windowMs = 2 * 60 * 1000;
+    const windowMs = 2 * MINUTE_MS;
     const candidate = await this.prisma.messagingMessage.findFirst({
       where: {
         messagingThreadId: args.messagingThreadId,
@@ -2141,9 +2142,7 @@ export class PrismaMessagingRepo
     return true;
   }
 
-  async findAttachmentForMessageOrThrow(
-    args: RepoArgs<GetMessageAttachmentMetaRepo, "findAttachmentForMessageOrThrow">,
-  ) {
+  async findAttachmentForMessageOrThrow(args: RepoArgs<GetMessageAttachmentRepo, "findAttachmentForMessageOrThrow">) {
     const row = await this.prisma.messagingMessage.findFirstOrThrow({
       where: {
         id: args.messageId,

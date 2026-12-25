@@ -9,7 +9,7 @@ import { AppChip } from "@/components/chip/app-chip";
 import { FileTypeBadge } from "@/components/files/file-type-badge";
 import { useRecordFileSize } from "@/components/records/record-file-meta";
 import { recordFileContentUrl } from "@/components/records/record-file-links";
-import { useRecordFilePreview } from "@/components/records/record-file-preview";
+import { useRecordFilePreview } from "@/components/records/use-record-file-preview";
 import { OVERLAY_TOPMOST_LAYER_CLASS } from "@/components/ui/overlay-contract";
 
 import { AGENT_COMPOSER_CHIP_CLASS } from "./agent-composer-chip";

@@ -9,7 +9,7 @@ export async function EntityDetailRouteLoading() {
   return (
     <PageState
       background={<EntityDetailPageSkeleton showActivityPanel />}
-      className="h-[calc(100svh-4rem)] md:h-[calc(100svh-5rem)]"
+      className="h-(--app-body-block)"
       label={t("loading")}
       state="loading"
     />

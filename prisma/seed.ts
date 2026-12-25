@@ -4,13 +4,14 @@ import { PrismaPg } from "@prisma/adapter-pg";
 
 import { PrismaClient } from "@/generated/prisma";
 import { SYNTHETIC_SEED_USER } from "@/core/config/synthetic-seed-user";
+import { MINUTE_MS } from "@/core/utils/date";
 import { createSeedContext } from "./seeds/context";
 import { runSyntheticSeed } from "./seeds/run";
 import { acquireSeedLock } from "./seeds/seed-lock";
 import { SOLUTION_SEED_BUDGET_MS } from "./seeds/solutions/seed-solutions";
 import { databaseUrlFromEnvironment, shouldIncludeOperatorSeedAccess } from "@/scripts/local-database-safety";
 
-const SEED_HARD_LIMIT_MS = SOLUTION_SEED_BUDGET_MS + 300_000;
+const SEED_HARD_LIMIT_MS = SOLUTION_SEED_BUDGET_MS + 5 * MINUTE_MS;
 const SHUTDOWN_GRACE_MS = 10_000;
 const WAIT_NOTICE_MS = 30_000;
 

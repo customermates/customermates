@@ -5,11 +5,10 @@ import type { Prisma } from "@/generated/prisma";
 import { agentCreditPeriodForAnchor } from "@/ee/agent-chat/agent-credit-policy";
 import { AGENT_MODELS } from "@/ee/agent-chat/model-catalog";
 import { fixtureWorkspaceSlug } from "@/core/config/synthetic-seed-user";
+import { HOUR_MS } from "@/core/utils/date";
 
 import type { SeedContext } from "./context";
 import { fixtureId, reconcileAuthUserId, reconcileDomainUserId } from "./helpers";
-
-const HOUR = 60 * 60_000;
 
 const FIXTURE_CREATED_AT = new Date("2026-08-02T08:00:00.000Z");
 const FIXTURE_COMPANY_CREATED_AT = new Date("2026-08-01T08:00:00.000Z");
@@ -74,7 +73,7 @@ const operatorTableSubscriptionScenarios: Array<Readonly<{
 
 export const SYNTHETIC_HOSTED_AI_OPERATOR_USER_DEFINITIONS: readonly SyntheticHostedAiOperatorUserDefinition[] =
   operatorTableSubscriptionScenarios.map((scenario, index) => {
-    const createdAt = new Date(OPERATOR_TABLE_CREATED_AT.getTime() + Math.floor(index / 2) * HOUR);
+    const createdAt = new Date(OPERATOR_TABLE_CREATED_AT.getTime() + Math.floor(index / 2) * HOUR_MS);
     const status = OPERATOR_TABLE_USER_STATUSES[index % OPERATOR_TABLE_USER_STATUSES.length];
     const companyId = fixtureId("c1260000", index + 1);
     const number = String(index + 1).padStart(2, "0");
@@ -269,16 +268,16 @@ export async function seedHostedAiOperatorFixtures(context: SeedContext, now = n
       ...commonUsage,
       ...SYNTHETIC_HOSTED_AI_USAGE.settled,
       costSource: "measured" as const,
-      createdAt: new Date(periodStart.getTime() + HOUR),
-      providerStartedAt: new Date(periodStart.getTime() + 2 * HOUR),
-      settledAt: new Date(periodStart.getTime() + 3 * HOUR),
+      createdAt: new Date(periodStart.getTime() + HOUR_MS),
+      providerStartedAt: new Date(periodStart.getTime() + 2 * HOUR_MS),
+      settledAt: new Date(periodStart.getTime() + 3 * HOUR_MS),
     },
     {
       id: ids.hostedAiReservedUsage,
       ...commonUsage,
       ...SYNTHETIC_HOSTED_AI_USAGE.reserved,
       costSource: "estimated" as const,
-      createdAt: new Date(periodStart.getTime() + 4 * HOUR),
+      createdAt: new Date(periodStart.getTime() + 4 * HOUR_MS),
       providerStartedAt: null,
       settledAt: null,
     },
@@ -287,9 +286,9 @@ export async function seedHostedAiOperatorFixtures(context: SeedContext, now = n
       ...commonUsage,
       ...SYNTHETIC_HOSTED_AI_USAGE.released,
       costSource: "estimated" as const,
-      createdAt: new Date(periodStart.getTime() + 5 * HOUR),
+      createdAt: new Date(periodStart.getTime() + 5 * HOUR_MS),
       providerStartedAt: null,
-      settledAt: new Date(periodStart.getTime() + 6 * HOUR),
+      settledAt: new Date(periodStart.getTime() + 6 * HOUR_MS),
     },
   ] satisfies Prisma.AgentUsageEventUncheckedCreateInput[];
 
@@ -322,7 +321,7 @@ export async function seedHostedAiOperatorUserTableFixtures(
   for (const definition of SYNTHETIC_HOSTED_AI_OPERATOR_USER_DEFINITIONS) {
     const company = {
       slug: fixtureWorkspaceSlug(definition.companyId),
-      createdAt: new Date(definition.createdAt.getTime() - HOUR),
+      createdAt: new Date(definition.createdAt.getTime() - HOUR_MS),
       updatedAt: definition.createdAt,
     };
     await prisma.company.upsert({

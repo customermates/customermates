@@ -1,0 +1,117 @@
+import type { ComponentType } from "react";
+import type { AiConnectionProvider } from "@/components/ai-connection/ai-connection.store";
+import type { StaticCommandId } from "@/core/navigation/command-registry";
+
+import {
+  ArrowLeftRight,
+  Bell,
+  BookOpen,
+  Building2,
+  CalendarDays,
+  Contrast,
+  Hash,
+  Image as ImageIcon,
+  Inbox,
+  Keyboard,
+  KeyRound,
+  Languages,
+  Layers,
+  LayoutGrid,
+  LogIn,
+  MessageCircle,
+  Moon,
+  Plus,
+  Repeat,
+  Settings,
+  Settings2,
+  Shield,
+  Sun,
+  SunMoon,
+  Trash2,
+  User,
+  UserPlus,
+  Webhook,
+  Workflow,
+} from "lucide-react";
+
+import { SETTINGS_ICONS } from "@/app/components/navigation/settings-icons";
+import { AiClientLogo } from "@/components/ai-connection/ai-client-logo";
+import {
+  Google,
+  Instagram,
+  Linkedin,
+  Mail,
+  Messenger,
+  Outlook,
+  Telegram,
+  Whatsapp,
+} from "@/components/icons/channel-icon";
+
+export type CommandIcon = ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
+
+function aiLogo(provider: AiConnectionProvider): CommandIcon {
+  const Logo = ({ className }: { className?: string }) => <AiClientLogo className={className} provider={provider} />;
+  Logo.displayName = `AiClientLogo(${provider})`;
+  return Logo;
+}
+
+export const COMMAND_ICONS: Record<StaticCommandId, CommandIcon> = {
+  "page.dashboard": LayoutGrid,
+  "page.inbox": Inbox,
+  "page.notifications": Bell,
+  "page.knowledgeBase": BookOpen,
+  "page.calendar": CalendarDays,
+  "page.routines": Repeat,
+  "page.automations": Workflow,
+  "page.trash": Trash2,
+  "page.configure": Settings2,
+  "page.settings": Settings,
+  "page.documentation": BookOpen,
+  "settings.profile": SETTINGS_ICONS.profile,
+  "settings.workspaces": SETTINGS_ICONS.workspaces,
+  "settings.connections": SETTINGS_ICONS.connections,
+  "settings.general": SETTINGS_ICONS.general,
+  "settings.members": SETTINGS_ICONS.members,
+  "settings.roles": SETTINGS_ICONS.roles,
+  "settings.billing": SETTINGS_ICONS.billing,
+  "settings.activity": SETTINGS_ICONS.activity,
+  "settings.agents": SETTINGS_ICONS.agents,
+  "settings.webhooks": SETTINGS_ICONS.webhooks,
+  "settings.incoming-webhooks": SETTINGS_ICONS["incoming-webhooks"],
+  "settings.webhook-deliveries": SETTINGS_ICONS["webhook-deliveries"],
+  "setting.profile.firstName": User,
+  "setting.profile.lastName": User,
+  "setting.profile.avatarUrl": ImageIcon,
+  "setting.profile.displayLanguage": Languages,
+  "setting.profile.formattingLocale": Hash,
+  "setting.profile.theme": SunMoon,
+  "setting.apiKeys.create": KeyRound,
+  "setting.webhooks.create": Webhook,
+  "setting.roles.create": Shield,
+  "setting.channels.connect": Inbox,
+  "setting.channels.google": Google,
+  "setting.channels.outlook": Outlook,
+  "setting.channels.imap": Mail,
+  "setting.channels.whatsapp": Whatsapp,
+  "setting.channels.linkedin": Linkedin,
+  "setting.channels.linkedinSalesNavigator": Linkedin,
+  "setting.channels.linkedinRecruiter": Linkedin,
+  "setting.channels.instagram": Instagram,
+  "setting.channels.telegram": Telegram,
+  "setting.channels.facebook": Messenger,
+  "setting.apiKeys.claude": aiLogo("claude"),
+  "setting.apiKeys.openai": aiLogo("openai"),
+  "setting.apiKeys.cursor": aiLogo("cursor"),
+  "setting.apiKeys.gemini": aiLogo("gemini"),
+  "action.add": Plus,
+  "action.switchView": Layers,
+  "action.shortcuts": Keyboard,
+  "action.themeLight": Sun,
+  "action.themeDark": Moon,
+  "action.themeSystem": Contrast,
+  "action.inviteMembers": UserPlus,
+  "action.switchWorkspace": ArrowLeftRight,
+  "action.createWorkspace": Building2,
+  "action.sendFeedback": MessageCircle,
+  "action.signOut": LogIn,
+};

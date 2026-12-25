@@ -138,7 +138,7 @@ export const GetStartedSidebarCard = observer(
             {t("AgentStart.getStarted")}
           </h2>
 
-          <span className="ml-auto text-[11px] text-muted-foreground">
+          <span className="ml-auto text-micro text-muted-foreground">
             {t("AgentStart.progress", { done: setupDone, total })}
           </span>
 
@@ -181,7 +181,7 @@ export const GetStartedSidebarCard = observer(
             done={false}
             href={billingHref()}
             trailing={
-              <span className="shrink-0 text-[11px] text-muted-foreground">
+              <span className="shrink-0 text-micro text-muted-foreground">
                 {t("AgentStart.daysLeft", { count: trialDaysLeft })}
               </span>
             }

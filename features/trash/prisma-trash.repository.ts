@@ -12,6 +12,8 @@ import type { RecordTrashItemRepo, TrashItemFilter } from "./record-trash-item.r
 import { Prisma } from "@/generated/prisma";
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
+import { DAY_MS } from "@/core/utils/date";
+import { isJsonObject, jsonObjectOrEmpty } from "@/core/utils/json-object";
 import { TRASH_RETENTION_DAYS } from "./trash-retention";
 import { TRASH_ITEM_ALIAS } from "./trash-item-alias";
 import { DroppedViewReferencesSchema, type DroppedViewReferences } from "./trash.schema";
@@ -57,7 +59,7 @@ export class PrismaTrashRepo extends TenantRepository implements TrashRepo, Expi
   async addItemsCompanyWide(companyId: string, items: TrashItemInput[]): Promise<void> {
     if (!items.length) return;
     const deletedAt = new Date();
-    const expiresAt = new Date(deletedAt.getTime() + TRASH_RETENTION_DAYS * 24 * 60 * 60 * 1000);
+    const expiresAt = new Date(deletedAt.getTime() + TRASH_RETENTION_DAYS * DAY_MS);
     await this.prisma.trashItem.createMany({
       data: items.map((item) => ({ ...item, companyId, deletedAt, expiresAt })),
     });
@@ -74,8 +76,7 @@ export class PrismaTrashRepo extends TenantRepository implements TrashRepo, Expi
     for (const { id, count } of dropped) {
       const item = await this.prisma.trashItem.findFirst({ where: { companyId, id }, select: { payload: true } });
       if (!item) continue;
-      const payload =
-        item.payload && typeof item.payload === "object" && !Array.isArray(item.payload) ? item.payload : {};
+      const payload = isJsonObject(item.payload) ? item.payload : {};
       const previous = typeof payload.droppedLinks === "number" ? payload.droppedLinks : 0;
       await this.prisma.trashItem.updateMany({
         where: { companyId, id },
@@ -201,8 +202,7 @@ export class PrismaTrashRepo extends TenantRepository implements TrashRepo, Expi
       select: { payload: true },
     });
     if (!item) return;
-    const payload =
-      item.payload && typeof item.payload === "object" && !Array.isArray(item.payload) ? item.payload : {};
+    const payload = isJsonObject(item.payload) ? item.payload : {};
     await this.prisma.trashItem.updateMany({
       where: { companyId: this.companyId, id },
       data: { payload: { ...payload, purgeOperationId: operationId } },
@@ -235,10 +235,9 @@ export class PrismaTrashRepo extends TenantRepository implements TrashRepo, Expi
     const wanted = new Set(viewIds);
     const dropped = new Map<string, DroppedViewReferences>();
     for (const row of rows) {
-      if (!row.payload || typeof row.payload !== "object" || Array.isArray(row.payload)) continue;
-      const payload = row.payload as Record<string, unknown>;
-      if (!Array.isArray(payload.droppedViewReferences)) continue;
-      for (const candidate of payload.droppedViewReferences) {
+      const { droppedViewReferences } = jsonObjectOrEmpty(row.payload);
+      if (!Array.isArray(droppedViewReferences)) continue;
+      for (const candidate of droppedViewReferences) {
         const parsed = DroppedViewReferencesSchema.safeParse(candidate);
         if (!parsed.success || !wanted.has(parsed.data.viewId)) continue;
         const previous = dropped.get(parsed.data.viewId);

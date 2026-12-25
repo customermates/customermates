@@ -79,7 +79,7 @@ export const NotificationBell = observer(function NotificationBell() {
       <PopoverContent
         align="start"
         aria-label={t("NavigationBar.notifications")}
-        className="w-[380px] overflow-hidden p-0"
+        className="w-95 overflow-hidden p-0"
         side="bottom"
         sideOffset={6}
       >

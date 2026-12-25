@@ -14,7 +14,7 @@ vi.mock("next-intl", () => ({
 vi.mock("@/components/shared/use-navigate-to-href", () => ({
   useNavigateToHref: () => vi.fn(),
 }));
-vi.mock("../header/display-options", () => ({
+vi.mock("../header/data-view-display-options", () => ({
   DataViewDisplayOptions: () => null,
 }));
 vi.mock("../group-label", () => ({

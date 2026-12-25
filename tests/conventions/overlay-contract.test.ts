@@ -143,7 +143,7 @@ const DOCUMENTED_OVERLAY_TYPES = [
   "CommandDialog",
 ];
 
-const OVERLAY_FOOTER_COMPONENTS = ["DialogFooter", "DrawerFooter", "SheetFooter", "AlertDialogFooter", "PopoverFooter"];
+const OVERLAY_FOOTER_COMPONENTS = ["DialogFooter", "DrawerFooter", "SheetFooter", "PopoverFooter"];
 
 const OVERLAY_FOOTER_DIVIDER = new RegExp(
   `<(?:${OVERLAY_FOOTER_COMPONENTS.join("|")})\\b(?:(?!>).)*\\bborder-(?:t|b)\\b(?:(?!>).)*>`,
@@ -155,7 +155,6 @@ const SHARED_OVERLAY_FOOTERS = [
   ["components/ui/dialog.tsx", "DialogFooter"],
   ["components/ui/drawer.tsx", "DrawerFooter"],
   ["components/ui/sheet.tsx", "SheetFooter"],
-  ["components/ui/alert-dialog.tsx", "AlertDialogFooter"],
   ["components/ui/popover.tsx", "PopoverFooter"],
 ] as const;
 

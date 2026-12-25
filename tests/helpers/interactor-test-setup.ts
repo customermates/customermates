@@ -23,6 +23,7 @@
  */
 import { vi } from "vitest";
 
+import type * as container from "@/core/di";
 import type { Action, Resource } from "@/generated/prisma";
 import type { TenantUser } from "@/features/user/user.schema";
 
@@ -44,12 +45,14 @@ export const MOCK_ENV_MODULE = {
 // @/core/di -- accepts a mock user reference, read lazily inside getters
 // ---------------------------------------------------------------------------
 const makeFindIds = () => vi.fn().mockImplementation((ids: Set<string>) => Promise.resolve(new Set(ids)));
-const makeFindIdsMap = () =>
-  vi
-    .fn()
-    .mockImplementation((ids: Set<string>) =>
-      Promise.resolve(new Map([...ids].map((id): [string, string] => [id, id]))),
-    );
+
+// Only what the container really has can be replaced, so a removed getter also has to leave the mock.
+type Container = typeof container;
+type ContainerStandIns = {
+  [Name in keyof Container]?: Container[Name] extends (...args: never[]) => infer Service
+    ? () => Partial<Service>
+    : never;
+};
 
 /**
  * Returns the mock DI module. Accepts a getter function `() => mockUser`
@@ -70,12 +73,6 @@ export function createMockDiModule(getMockUser: () => TenantUser) {
     getUserService: () => ({
       getActiveUserOrThrow: vi.fn().mockResolvedValue(getMockUser()),
       getActiveTenantUserOrThrow: vi.fn().mockResolvedValue(getMockUser()),
-      getUser: vi.fn().mockResolvedValue(getMockUser()),
-      hasPermissionForUser: vi.fn().mockImplementation((user: TenantUser, resource: Resource, action: Action) => {
-        if (!user.role) return false;
-        if (user.role.isSystemRole) return true;
-        return user.role.permissions.some((p) => p.resource === resource && p.action === action);
-      }),
       hasPermission: vi.fn().mockImplementation((resource: Resource, action: Action) => {
         const user = getMockUser();
         if (!user.role) return false;
@@ -83,26 +80,9 @@ export function createMockDiModule(getMockUser: () => TenantUser) {
         return user.role.permissions.some((p) => p.resource === resource && p.action === action);
       }),
     }),
-    getContactRepo: () => ({
-      findIds: makeFindIdsMap(),
-      findIdentifierOwnersCompanyWide: vi.fn().mockResolvedValue(new Map()),
-    }),
-    getOrganizationRepo: () => ({ findIds: makeFindIds() }),
-    getDealRepo: () => ({ findIds: makeFindIds() }),
-    getCompanyRepo: () => ({ findIds: makeFindIds() }),
-    getUserRepo: () => ({ findIds: makeFindIds() }),
-    getCustomColumnRepo: () => ({ findByEntityType: vi.fn().mockResolvedValue([]), findIds: makeFindIds() }),
-    getServiceRepo: () => ({ findIds: makeFindIds() }),
-    getTaskRepo: () => ({
-      findIds: makeFindIds(),
-    }),
-    getWidgetRepo: () => ({ findIds: makeFindIds() }),
     getWebhookRepo: () => ({ findIds: makeFindIds() }),
-    getWebhookDeliveryRepo: () => ({ findIds: makeFindIds() }),
-    getRoleRepo: () => ({ findIds: makeFindIds() }),
     getMessagingRepo: () => ({ findThreadIds: makeFindIds() }),
-    getConnectedAccountRepo: () => ({ findIds: makeFindIds() }),
-  };
+  } satisfies ContainerStandIns;
 }
 
 // ---------------------------------------------------------------------------

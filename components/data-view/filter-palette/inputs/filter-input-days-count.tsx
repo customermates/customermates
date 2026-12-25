@@ -64,7 +64,7 @@ export const FilterInputDaysCount = observer(({ id, isValidFilter }: Props) => {
           <button
             key={days}
             className={cn(
-              "rounded-md border px-2 py-0.5 text-[11px] transition-colors",
+              "rounded-md border px-2 py-0.5 text-micro transition-colors",
               value === days
                 ? "border-primary bg-primary/10 text-primary"
                 : "border-input bg-input-background text-muted-foreground hover:text-foreground",

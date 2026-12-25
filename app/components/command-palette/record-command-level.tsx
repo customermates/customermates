@@ -11,17 +11,18 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { AppChip } from "@/components/chip/app-chip";
-import { MemberAvatar, memberName } from "@/components/chip/member-chip";
+import { MemberAvatar } from "@/components/chip/member-chip";
 import { CommandEmpty, CommandGroup, CommandItem } from "@/components/ui/command";
 import { recordDisplayName } from "@/features/records/record-display-name";
 import { toChipColor } from "@/constants/chip-colors";
-import { useDebouncedValue } from "@/core/utils/use-debounced-value";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { getActiveUsersAction } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions";
 import { useRecordChoices } from "@/components/records/use-record-choices";
 import { foldText } from "./command-palette-search";
 import { actionData } from "@/core/utils/action-data";
+import { memberName } from "@/core/utils/member-name";
 
 type Props = {
   level: PaletteLevel;

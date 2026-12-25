@@ -14,6 +14,7 @@ import {
 import { composeRoutinePrompt } from "@/ee/routines/routine-prompt";
 import { nextCronOccurrence, parseCronExpression } from "@/ee/routines/routine-schedule";
 import { agentCreditsToMicrocents } from "@/core/commercial/agent-credits";
+import { DAY_MS, HOUR_MS } from "@/core/utils/date";
 
 import { upsertFixturesById, workspaceFixtureId } from "./helpers";
 import { SYNTHETIC_COMPANY_MEMBER_DEFINITIONS } from "./members";
@@ -24,9 +25,6 @@ import { solutionMemberId, type SolutionRecordData } from "./solutions/solution-
 import { SOLUTION_WORKSPACES, TEAM_SOLUTION_WORKSPACE, type SolutionWorkspace } from "./solutions/solution-workspaces";
 import { TEAM_SOLUTION_CONTENT } from "./solutions/team-workspace";
 import { TEAM_MEMBER_IDS } from "./team";
-
-const MINUTE = 60_000;
-const HOUR = 60 * MINUTE;
 
 export const ROUTINE_TIMEZONE = "Europe/Berlin";
 
@@ -340,18 +338,18 @@ export async function seedSolutionRoutines(
         triggerFilters: undefined,
         debounceSeconds: event?.debounceSeconds ?? 300,
         nextRunAt: schedule && routine.enabled ? nextScheduledRun(schedule.cron) : null,
-        lastRunAt: lastRun ? new Date(now - lastRun.startedHoursAgo * HOUR) : null,
+        lastRunAt: lastRun ? new Date(now - lastRun.startedHoursAgo * HOUR_MS) : null,
         lastRunStatus: lastRun?.status ?? null,
         disabledReason: null,
-        createdAt: new Date(now - (120 - routine.index * 17) * 24 * HOUR),
-        updatedAt: new Date(now - (100 - routine.index * 17) * 24 * HOUR),
+        createdAt: new Date(now - (120 - routine.index * 17) * DAY_MS),
+        updatedAt: new Date(now - (100 - routine.index * 17) * DAY_MS),
       };
       await prisma.routine.upsert({ where: { id }, create: { id, ...row }, update: row });
 
       await upsertFixturesById(
         routine.runs.map((run, runIndex) => ({ id: runId(routine.index, runIndex), run, runIndex })),
         async ({ id: routineRunId, run, runIndex }) => {
-          const startedAt = new Date(now - run.startedHoursAgo * HOUR);
+          const startedAt = new Date(now - run.startedHoursAgo * HOUR_MS);
           const finishedAt = new Date(startedAt.getTime() + run.durationSeconds * 1000);
           const conversation = conversationId(routine.index, runIndex);
           const conversationRow = {

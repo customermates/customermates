@@ -1,9 +1,9 @@
 import type { Prisma } from "@/generated/prisma";
 import type { SeedContext } from "./context";
 
-import { fixtureId } from "./helpers";
+import { MINUTE_MS } from "@/core/utils/date";
 
-const MINUTE = 60_000;
+import { fixtureId } from "./helpers";
 
 type SeedMessage = { role: "user" | "assistant"; text: string };
 
@@ -87,8 +87,8 @@ export async function seedAgentConversations(context: SeedContext): Promise<void
 
   for (const conversation of CONVERSATIONS) {
     const conversationId = fixtureId("27000000", conversation.index);
-    const endedAt = new Date(now - conversation.endedMinutesAgo * MINUTE);
-    const startedAt = new Date(endedAt.getTime() - 2 * MINUTE);
+    const endedAt = new Date(now - conversation.endedMinutesAgo * MINUTE_MS);
+    const startedAt = new Date(endedAt.getTime() - 2 * MINUTE_MS);
     const row = {
       companyId: ids.company,
       userId: ids.user,
@@ -113,7 +113,7 @@ export async function seedAgentConversations(context: SeedContext): Promise<void
         role: message.role,
         parts: [{ type: "text", text: message.text }] as Prisma.InputJsonValue,
         sequence: BigInt(conversation.index * 100 + messageIndex + 1),
-        createdAt: new Date(startedAt.getTime() + messageIndex * MINUTE),
+        createdAt: new Date(startedAt.getTime() + messageIndex * MINUTE_MS),
       };
 
       await prisma.agentMessage.upsert({

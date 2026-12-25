@@ -9,7 +9,7 @@ import { Action, Resource } from "@/generated/prisma";
 import { BaseFormStore } from "@/core/base/base-form.store";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { serializedFailureErrorTree } from "@/core/validation/validation.utils";
-import { parseMarkdownToJSON, sameApartFromBlanks, serializeJSONToMarkdown } from "@/components/editor/editor.utils";
+import { parseMarkdownToJSON, sameApartFromBlanks, serializeJSONToMarkdown } from "@/core/rich-text/markdown";
 
 import { createWikiPagesAction, deleteWikiPageAction, getWikiPageAction, updateWikiPageAction } from "../actions";
 

@@ -6,7 +6,7 @@ import type { Validated } from "@/core/validation/validation.utils";
 import { failConflict, failNotFound, failUnavailable } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { OperatorInteractor } from "@/core/decorators/operator-interactor.decorator";
-import { Enforce } from "@/core/decorators/enforce.decorator";
+import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { GetOperatorUserDetailSchema, OPERATOR_AUDIT_ACTION, OperatorUserDetailDtoSchema } from "../operator.schema";
 
@@ -17,7 +17,7 @@ export class GetOperatorUserDetailInteractor {
     private readonly audit: OperatorReadAuditRepo,
   ) {}
 
-  @Enforce(GetOperatorUserDetailSchema)
+  @Validate(GetOperatorUserDetailSchema)
   @ValidateOutput(OperatorUserDetailDtoSchema)
   async invoke(data: GetOperatorUserDetailData): Validated<OperatorUserDetailDto> {
     const result = await this.repo.getUserDetailUnscoped(data.userId);

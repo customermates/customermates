@@ -4,7 +4,6 @@ import type { McpTool } from "@/features/docs/mcp-install-snippet";
 
 import { makeAutoObservable, runInAction } from "mobx";
 
-import { createApiKeyAction } from "@/app/[locale]/(protected)/w/[workspace]/settings/(account)/actions";
 import { captureApplicationError } from "@/core/errors/report-application-error";
 import { API_KEY_MAX_EXPIRATION_SECONDS } from "@/features/api-key/api-key-expiration";
 
@@ -190,7 +189,7 @@ export class AiConnectionStore {
     const generation = this.credentialGeneration;
 
     try {
-      const res = await createApiKeyAction({
+      const res = await this.rootStore.apiKeyActions.createApiKeyAction({
         name: TOOL_LABELS[tool],
         expiresIn: API_KEY_MAX_EXPIRATION_SECONDS,
       });

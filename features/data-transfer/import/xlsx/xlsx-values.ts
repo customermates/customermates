@@ -21,6 +21,7 @@ import {
 } from "@/features/records/record-address-value";
 import { countryCodeFromText } from "@/features/addresses/address-country-name";
 import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
+import { DAY_MS } from "@/core/utils/date";
 
 import { normalizeXlsxHeader } from "./xlsx-mapping";
 import { sameClockTime } from "./xlsx-time-zone";
@@ -71,8 +72,6 @@ export type XlsxRecordIndex = {
   complete: boolean;
   notCreated?: Map<string, string>;
 };
-
-const DAY_MS = 86_400_000;
 
 const EXCEL_EPOCH_MS = Date.UTC(1899, 11, 30);
 

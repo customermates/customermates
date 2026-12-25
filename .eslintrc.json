@@ -113,8 +113,9 @@
                 "target": "./features"
               },
               {
+                "except": ["./emails"],
                 "from": "./components",
-                "message": "features/ must not import from components/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "message": "features/ must not import from components/, except the mail templates in components/emails. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
                 "target": "./features"
               }
             ]
@@ -136,8 +137,9 @@
                 "target": "./ee"
               },
               {
+                "except": ["./emails"],
                 "from": "./components",
-                "message": "ee/ must not import from components/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "message": "ee/ must not import from components/, except the mail templates in components/emails. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
                 "target": "./ee"
               }
             ]
@@ -203,70 +205,21 @@
     },
     {
       "files": [
-        "components/acquisition/public-ad-attribution-consent.tsx",
-        "components/ai-connection/ai-connection.store.ts",
-        "components/data-view/filter-palette/inputs/use-filter-select-items.tsx",
-        "components/data-view/views/share-view-dialog.tsx",
         "components/data-view/views/use-view-ai.ts",
-        "components/data-view/views/view-actions.ts",
         "components/incoming-webhook/incoming-webhooks-page-view.tsx",
-        "components/keyboard/command-registry.ts",
-        "components/marketing/ad-landing-page.tsx",
-        "components/marketing/hero-particle-field.tsx",
-        "components/marketing/product-film.tsx",
         "components/marketing/templates/template-detail.tsx",
         "components/marketing/templates/template-hub.tsx",
-        "components/marketing/use-case-capture.tsx",
-        "components/public-form/public-form-actions-adapter.ts",
         "components/records/record-activity-filters.tsx",
-        "components/records/record-choices.store.ts",
         "components/records/record-compose-recovery.tsx",
-        "components/records/record-operation-progress.tsx",
         "components/records/scoped-records-sheet.tsx",
-        "components/records/workspace-record-editor.tsx",
-        "components/shared/p13n-persistence-channel.ts",
-        "components/wiki/wiki-homepage-setup.tsx"
+        "components/records/workspace-record-editor.tsx"
       ],
       "rules": {
         "import/no-restricted-paths": "off"
       }
     },
     {
-      "files": ["features/workspace/remove-workspace-member.interactor.ts"],
-      "rules": {
-        "import/no-restricted-paths": "off"
-      }
-    },
-    {
-      "files": [
-        "features/auth/auth.service.ts",
-        "features/command-palette/search-catalog-corpus.ts",
-        "features/command-palette/search-command-catalog.interactor.ts",
-        "features/company/invite-users-by-email.interactor.ts",
-        "features/contact/send-contact-inquiry.interactor.ts",
-        "features/data-transfer/spreadsheet/spreadsheet-conversion.ts",
-        "features/docs/app-links.ts",
-        "features/feedback/feedback.creator.ts",
-        "features/mcp-tools/untrusted-record-content.ts",
-        "features/messaging/activities/activities-detail-modal.tsx",
-        "features/messaging/activities/activities-list.tsx",
-        "features/messaging/activities/activities-row.tsx",
-        "features/messaging/activities/activity-record-chips.tsx",
-        "features/messaging/activities/activity-timeline-skeleton.tsx",
-        "features/messaging/activities/audit-detail.tsx",
-        "features/messaging/activities/change-value-descriptor.ts",
-        "features/messaging/activities/change-value.tsx",
-        "features/messaging/activities/notes-diff.tsx",
-        "features/messaging/activities/record-activities-panel.tsx",
-        "features/messaging/activities/record-audit-detail.tsx",
-        "features/messaging/message-body.tsx",
-        "features/notifications/email-notification-mailer.ts",
-        "features/records/record-write.service.ts",
-        "features/wiki/wiki-content.ts",
-        "features/wiki/wiki-link-targets.ts",
-        "features/wiki/wiki-markdown-links.ts",
-        "features/wiki/wiki.schema.ts"
-      ],
+      "files": ["features/docs/app-links.ts", "features/messaging/message-body.tsx"],
       "rules": {
         "import/no-restricted-paths": [
           "error",
@@ -283,37 +236,7 @@
       }
     },
     {
-      "files": ["ee/agent-chat/ui-anchors.ts", "ee/agent-chat/ui-targets.ts"],
-      "rules": {
-        "import/no-restricted-paths": [
-          "error",
-          {
-            "zones": [
-              {
-                "from": "./components",
-                "message": "ee/ must not import from components/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
-                "target": "./ee"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "files": [
-        "ee/calendar/booking-mailer.ts",
-        "ee/command-resolver/resolve-command.interactor.ts",
-        "ee/lifecycle/deactivate-users-after-subscription-grace-period.interactor.ts",
-        "ee/lifecycle/send-legal-document-notices.interactor.ts",
-        "ee/lifecycle/send-trial-extension-offer.interactor.ts",
-        "ee/lifecycle/send-welcome-and-demo.interactor.ts",
-        "ee/messaging/connect/delete-accounts-for-plan.interactor.ts",
-        "ee/messaging/provider-icon.ts",
-        "ee/subscription/process-lemon-squeezy-webhook.interactor.ts",
-        "ee/subscription/sync-free-plan-pauses.interactor.ts",
-        "ee/subscription/unrecorded-subscription-check.ts",
-        "ee/workspace-setup/workspace-setup-wire.ts"
-      ],
+      "files": ["ee/messaging/provider-icon.ts", "ee/workspace-setup/workspace-setup-wire.ts"],
       "rules": {
         "import/no-restricted-paths": [
           "error",
@@ -330,13 +253,7 @@
       }
     },
     {
-      "files": [
-        "core/fumadocs/docs-code-block.tsx",
-        "core/fumadocs/markdown-base-components.tsx",
-        "core/fumadocs/schemas/common.ts",
-        "core/fumadocs/status-icon.tsx",
-        "core/validation/rich-text-document.ts"
-      ],
+      "files": ["core/fumadocs/schemas/common.ts"],
       "rules": {
         "import/no-restricted-paths": [
           "error",
@@ -411,16 +328,7 @@
         "core/base/grouping/grouping.schema.ts",
         "core/base/query-params-precheck.interactor.ts",
         "core/content/derived-tokens.ts",
-        "core/data-view/column-presentation.schema.ts",
-        "core/fumadocs/mcp-install-snippet.tsx",
-        "core/templates/compile-template-support.ts",
-        "core/templates/compile-template.ts",
-        "core/templates/template-fields.ts",
-        "core/templates/template-prompt.ts",
-        "core/templates/template-rule-inputs.ts",
-        "core/templates/template-setup-plan.ts",
-        "core/templates/template-spec.schema.ts",
-        "core/templates/template-validation.ts"
+        "core/data-view/column-presentation.schema.ts"
       ],
       "rules": {
         "import/no-restricted-paths": [
@@ -443,6 +351,32 @@
                 "target": "./core"
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "**/__tests__/**",
+        "core/utils/date.ts",
+        "features/auth/auth.service.ts",
+        "features/auth/email-code.ts",
+        "features/auth/email-verification-grace.ts",
+        "features/auth/magic-link-limit.ts",
+        "features/auth/sign-in-attempt-limit.ts",
+        "packages/runner/**",
+        "playwright.config.ts"
+      ],
+      "rules": {
+        "no-restricted-syntax": [
+          "error",
+          {
+            "message": "Call useTranslations() without a namespace and pass the full translation key. This keeps translation access consistent across shared components.",
+            "selector": "CallExpression[callee.name='useTranslations'][arguments.length>0]"
+          },
+          {
+            "message": "Avoid 'window.location.href = ...' \u2014 it bypasses the unsaved-changes guard. Either use the router from '@/i18n/navigation' or wrap the assignment in 'navigationGuard.tryNavigate(...)' (see components/shared/locale-menu.tsx for an example).",
+            "selector": "AssignmentExpression[left.object.object.name='window'][left.object.property.name='location'][left.property.name='href']"
           }
         ]
       }
@@ -540,6 +474,14 @@
       {
         "message": "Avoid 'window.location.href = ...' \u2014 it bypasses the unsaved-changes guard. Either use the router from '@/i18n/navigation' or wrap the assignment in 'navigationGuard.tryNavigate(...)' (see components/shared/locale-menu.tsx for an example).",
         "selector": "AssignmentExpression[left.object.object.name='window'][left.object.property.name='location'][left.property.name='href']"
+      },
+      {
+        "message": "Take MINUTE_MS, HOUR_MS or DAY_MS from '@/core/utils/date' instead of writing the milliseconds by hand.",
+        "selector": ":matches(BinaryExpression[operator='*'][right.value=1000]:matches([left.raw=/^(60|3_?600|86_?400)$/], [left.operator='*']:matches([left.left.raw=/^(60|3_?600|86_?400)$/], [left.right.raw=/^(60|3_?600|86_?400)$/], [left.left.operator='*'][left.left.right.raw=60], [left.left.operator='*'][left.left.left.operator='*'][left.left.left.right.raw=60])), BinaryExpression[operator='*'][right.raw=/^(60|3_?600|86_?400)$/]:matches([left.value=1000], [left.operator='*']:matches([left.left.value=1000], [left.right.value=1000])), BinaryExpression[operator='/'][left.operator='/']:matches([left.right.value=1000][right.raw=/^(60|3_?600|86_?400)$/], [left.right.raw=/^(60|3_?600|86_?400)$/][right.value=1000]))"
+      },
+      {
+        "message": "Take MINUTE_MS, HOUR_MS or DAY_MS from '@/core/utils/date' instead of writing the milliseconds by hand.",
+        "selector": ":matches(Literal[value=3600000], Literal[value=86400000], Literal[value=604800000], Literal[value=2592000000], BinaryExpression:matches([operator='*'], [operator='/'], [operator='%']) > Literal[value=60000], :matches(VariableDeclarator[id.name=/(_MS|Ms|Timeout|^timeout)$/] Literal, PropertyDefinition[key.name=/(_MS|Ms|Timeout|^timeout)$/] Literal, Property[key.name=/(_MS|Ms|Timeout|^timeout|^maxWait)$/] Literal, AssignmentPattern[left.name=/(Ms|Timeout|^timeout)$/] Literal, AssignmentExpression[left.property.name=/(Ms|Timeout|^timeout)$/] Literal, BinaryExpression[left.name=/(_MS|Ms)$/] > Literal, BinaryExpression[left.callee.property.name=/^(now|getTime)$/] > Literal, CallExpression[callee.name=/^set(Timeout|Interval)$/] > Literal, CallExpression[callee.property.name=/^(setTimeout|setInterval|timeout)$/] > Literal, NewExpression[callee.name='TokenBucketRateLimiter'] > Literal:nth-child(2))[raw=/^(60|120|180|240|300|360|420|480|540|600|660|720|780|840|900|960|1_?200|1_?500|1_?800|2_?700|5_?400|7_?200|10_?800|14_?400|21_?600|28_?800|43_?200|172_?800|259_?200)_?000$/])"
       }
     ],
     "no-unused-vars": "off",

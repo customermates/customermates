@@ -8,6 +8,8 @@ import type { Fixture } from "./fixture";
 import type { CaseRow } from "./report";
 import type { ApprovalResponder } from "./turn";
 
+import { MINUTE_MS } from "@/core/utils/date";
+
 import { AGENT_E2E_CASES } from "./cases";
 import { requireAgentE2eEnvironment, serverEnvironment } from "./env";
 import { seedAgentE2eFixture } from "./fixture";
@@ -15,7 +17,7 @@ import { admitsNextCase, microcentsToUsd, renderSummary, renderTable, usdToMicro
 import { runBuild, SERVER_LOG, startServer, stopServer } from "./server";
 import { runCaseTurn } from "./turn";
 
-const SETTLE_TIMEOUT_MS = 60_000;
+const SETTLE_TIMEOUT_MS = MINUTE_MS;
 const RESPOND_RETRY_DELAYS_MS = [0, 500, 1_500, 4_000] as const;
 
 type Environment = Record<string, string | undefined>;

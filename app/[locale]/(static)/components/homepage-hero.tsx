@@ -7,12 +7,12 @@ import { CONSENT_KEEP_CLEAR } from "@/components/acquisition/consent-keep-clear"
 import { AgentStartPill } from "@/components/agent-start/agent-start-pill";
 import { CONNECT_AGENT_PATH } from "@/core/agent-start/connect-agent-path";
 
+import { HomepageHeroParticles } from "@/components/marketing/homepage-hero-particles";
 import { marketingButtonClassName } from "@/components/marketing/marketing-button";
 import { MarketingContainer } from "@/components/marketing/marketing-container";
 import { AppLink } from "@/components/shared/app-link";
 
 import { HomepageHeroDrift } from "./homepage-hero-drift";
-import { HomepageHeroParticles } from "./homepage-hero-particles";
 import { HomepageHeroPicker } from "./homepage-hero-picker";
 import { homepageHeroSignupHref } from "./homepage-hero-signup";
 
@@ -37,7 +37,7 @@ export function HomepageHero({ heroSection }: Props) {
 
       <MarketingContainer className="relative pt-14 pb-12 sm:pt-20 sm:pb-14 lg:pt-24 lg:pb-16">
         <div
-          className="mk-enter relative z-10 mx-auto flex max-w-[50rem] flex-col items-center text-center"
+          className="mk-enter relative z-10 mx-auto flex max-w-200 flex-col items-center text-center"
           data-homepage-hero-column=""
           {...CONSENT_KEEP_CLEAR}
         >

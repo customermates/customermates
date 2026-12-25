@@ -11,6 +11,7 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { fail } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { MINUTE_MS } from "@/core/utils/date";
 import { RecordQuerySchema } from "@/features/records/record-query.schema";
 import { ImportSpreadsheetSchema, SPREADSHEET_MAX_ROW_ERRORS } from "./spreadsheet.schema";
 import { convertSpreadsheet, spreadsheetMappingIssues, spreadsheetRelatedNames } from "./spreadsheet-conversion";
@@ -106,7 +107,7 @@ export class ImportSpreadsheetInteractor extends AuthenticatedInteractor<
           },
         };
       },
-      { timeout: 300_000 },
+      { timeout: 5 * MINUTE_MS },
     );
   }
 }

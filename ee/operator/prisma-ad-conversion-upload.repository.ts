@@ -3,7 +3,7 @@ import type {
   AdConversionUploadRepo,
   AdConversionUploadRow,
   AdConversionUploadSettlement,
-} from "./upload-ad-conversions.repo";
+} from "./ad-conversion-upload.repo";
 
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { runInTransaction } from "@/core/decorators/transaction-runner";

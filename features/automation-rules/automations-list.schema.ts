@@ -12,7 +12,6 @@ import { AutomationOwnerDtoSchema, AutomationRuleDtoSchema } from "./automation-
 export { AUTOMATION_LIST_KINDS, AUTOMATION_LIST_STATUSES, AUTOMATION_RUNS_ON };
 export type AutomationListKind = (typeof AUTOMATION_LIST_KINDS)[number];
 export type AutomationRunsOn = (typeof AUTOMATION_RUNS_ON)[number];
-export type AutomationListStatus = (typeof AUTOMATION_LIST_STATUSES)[number];
 
 export const AUTOMATION_LIST_WINDOW_DAYS = 30;
 export const AUTOMATION_LIST_RULE_CAP = 200;

@@ -32,7 +32,7 @@ export async function FAQSection({ faqs, showHeader = true, title }: Props) {
     >
       {showHeader ? <SectionHeader eyebrow={t("FAQSection.label")} title={title ?? t("FAQSection.title")} /> : null}
 
-      <div className="mx-auto max-w-[48rem]">
+      <div className="mx-auto max-w-3xl">
         <Faq>
           {faqs.map((faq) => (
             <FaqItem key={faq.id} question={faq.title}>

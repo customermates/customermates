@@ -16,12 +16,7 @@ import { REPO_ROOT, walkFiles } from "./walk";
  * **Mate:** blocks, DOM ids and UI target strings have no place in the prose, and every app
  * link must resolve in features/docs/app-links.ts. Each workspace defines its own lists, so
  * app links name fixed pages only, never a list.
- *
- * NOT_YET_CONVERTED lists pages still written the old way. It may only shrink: a listed page
- * that no longer violates the convention fails until it is removed from the list.
  */
-const NOT_YET_CONVERTED = new Set<string>([]);
-
 const LINK_BLOCK = /\*\*(?:Link|Mate):\*\*/;
 const DOM_ID = /(?<![\w/(\[#])#[a-z][a-z0-9]*(?:-[a-z0-9]+)+/;
 const UI_TARGET_PATTERN = /`(?:nav-[A-Za-z0-9:<>{}-]+|records:[^`\s]+)`/;
@@ -76,21 +71,12 @@ describe("docs app links", () => {
       expect(pages.filter((page) => page.key.startsWith(`${locale}/`)).length).toBeGreaterThan(20);
   });
 
-  it("writes converted pages with inline app links only", () => {
-    const violations = pages
-      .filter((page) => !NOT_YET_CONVERTED.has(page.key))
-      .flatMap((page) => appLinkViolations(page.text).map((violation) => `${page.key}:${violation}`));
+  it("names places in the app with inline app links only", () => {
+    const violations = pages.flatMap((page) =>
+      appLinkViolations(page.text).map((violation) => `${page.key}:${violation}`),
+    );
 
     expect(violations).toEqual([]);
-  });
-
-  it("only shrinks the list of pages not yet converted", () => {
-    const converted = [...NOT_YET_CONVERTED].filter((key) => {
-      const page = pages.find((candidate) => candidate.key === key);
-      return !page || appLinkViolations(page.text).length === 0;
-    });
-
-    expect(converted, "Remove these pages from NOT_YET_CONVERTED").toEqual([]);
   });
 
   it("resolves every app link on every page", () => {

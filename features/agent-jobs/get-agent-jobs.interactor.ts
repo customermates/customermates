@@ -9,10 +9,10 @@ import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator"
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
+import { decodeDateIdCursor, encodeDateIdCursor } from "@/core/utils/date-id-cursor";
 import { fail } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
-import { decodeAgentJobCursor, encodeAgentJobCursor } from "./agent-job-cursor";
 import { mayReadAgentJobContent, toAgentJobSummary } from "./agent-job-dto";
 import { readableRulesOfJobs } from "./agent-job-rule";
 import { AGENT_JOB_PAGE_SIZE, AgentJobPageSchema, GetAgentJobsSchema } from "./agent-job.schema";
@@ -27,7 +27,7 @@ export class GetAgentJobsInteractor extends AuthenticatedInteractor<GetAgentJobs
   @Validate(GetAgentJobsSchema)
   @ValidateOutput(AgentJobPageSchema)
   async invoke(data: GetAgentJobsData): Validated<AgentJobPage> {
-    const decoded = decodeAgentJobCursor(data.cursor);
+    const decoded = decodeDateIdCursor(data.cursor);
     if (!decoded.valid) return fail(CustomErrorCode.agentJobCursorInvalid, ["cursor"]);
     const rows = await this.repo.findPage({
       ...(roleReadScope(this.user.role, Resource.routines) === "all" ? {} : { ownerUserId: this.user.id }),
@@ -46,7 +46,7 @@ export class GetAgentJobsInteractor extends AuthenticatedInteractor<GetAgentJobs
         jobs: page.map((job) => toAgentJobSummary(job, mayReadAgentJobContent(this.user, job), ruleOf(job))),
         nextCursor:
           rows.length > AGENT_JOB_PAGE_SIZE && last
-            ? encodeAgentJobCursor({ createdAt: last.createdAt, id: last.id })
+            ? encodeDateIdCursor({ createdAt: last.createdAt, id: last.id })
             : null,
       },
     };

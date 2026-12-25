@@ -1,20 +1,20 @@
 import type { GetAutomationRulesInteractor } from "@/features/automation-rules/get-automation-rules.interactor";
 import type { RecordRepo } from "@/features/records/record.repo";
 import type { WorkspaceSetupRepo } from "@/ee/workspace-setup/workspace-setup.repo";
-import type { TemplateRuleInputs, TemplateRuleSkip } from "@/core/templates/template-rule-inputs";
+import type { TemplateRuleInputs, TemplateRuleSkip } from "@/features/templates/template-rule-inputs";
 import type { EntitlementSubscriptionRepo } from "@/ee/subscription/entitlement-subscription.repo";
 
 import { routineAllowanceOf } from "@/ee/subscription/entitlements";
-import { compileTemplate } from "@/core/templates/compile-template";
-import { compileTemplateAutomation } from "@/core/templates/compile-template-automation";
-import { loadTemplate } from "@/core/templates/template-registry";
+import { compileTemplate } from "@/features/templates/compile-template";
+import { compileTemplateAutomation } from "@/features/templates/compile-template-automation";
+import { loadTemplate } from "@/features/templates/template-registry";
 import { isTemplateSlug } from "@/core/templates/template-slugs";
-import { templateRuleInputs } from "@/core/templates/template-rule-inputs";
+import { templateRuleInputs } from "@/features/templates/template-rule-inputs";
+import { DAY_MS } from "@/core/utils/date";
 import { appLocaleOrDefault } from "@/i18n/locale-registry";
 import { createSetupResolver } from "@/features/workspace-setup/setup-references";
 
 export const TEMPLATE_RULES_WINDOW_DAYS = 14;
-const DAY_MS = 24 * 60 * 60 * 1000;
 const RULE_LIST_PAGE_SIZE = 100;
 const DEFAULT_TIMEZONE = "UTC";
 const DEFAULT_HOUR = 8;

@@ -6,7 +6,7 @@ import { SystemInteractor } from "@/core/decorators/system-interactor.decorator"
 import { Enforce } from "@/core/decorators/enforce.decorator";
 
 import type { FindAccountByUnipileIdUnscopedRepo } from "../../persistence/find-account-by-unipile-id-unscoped.repo";
-import type { WebhookActivityRepo } from "./relation-webhook.repo";
+import type { RelationWebhookRepo } from "./relation-webhook.repo";
 import type { EventService } from "@/features/event/event.service";
 
 import { DomainEvent } from "@/features/event/domain-events";
@@ -24,7 +24,7 @@ type Payload = z.infer<typeof Schema>;
 export class ProcessRelationWebhookInteractor {
   constructor(
     private accountRepo: FindAccountByUnipileIdUnscopedRepo,
-    private activityRepo: WebhookActivityRepo,
+    private activityRepo: RelationWebhookRepo,
     private eventService: EventService,
   ) {}
 

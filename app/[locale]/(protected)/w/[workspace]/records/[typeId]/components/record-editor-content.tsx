@@ -26,7 +26,7 @@ import { RecordDetailChipRow } from "./record-detail-chip-row";
 import { RecordEditorActions, RecordHeaderActions, RecordPageActions } from "./record-editor-actions";
 import { EntityDetailPanels, type EntityDetailPanelLayout } from "@/components/entity-detail/entity-detail-panels";
 import { useRecordEditorDeletion } from "./use-record-deletion";
-import { RecordActivitiesPanel } from "@/features/messaging/activities/record-activities-panel";
+import { RecordActivitiesPanel } from "@/components/activities/record-activities-panel";
 import { recordDisplayName } from "@/features/records/record-display-name";
 
 const RecordEditorRecovery = observer(function RecordEditorRecovery({ store }: { store: RecordEditorStore }) {
@@ -200,11 +200,11 @@ const RecordEditorBody = observer(function RecordEditorBody({
           </AppCardHeader>
 
           {detailLayout && (
-            <RecordDetailLayoutStatus {...detailLayout} className="mt-[1.375rem] mr-2 min-h-8 min-w-0 justify-end" />
+            <RecordDetailLayoutStatus {...detailLayout} className="mt-5.5 mr-2 min-h-8 min-w-0 justify-end" />
           )}
 
           <RecordHeaderActions
-            className="mt-[1.375rem]"
+            className="mt-5.5"
             deletion={deletion}
             layout={detailLayout}
             name={name}

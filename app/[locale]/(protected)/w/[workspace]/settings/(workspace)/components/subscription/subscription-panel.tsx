@@ -2,7 +2,6 @@
 
 import type { SubscriptionDto } from "@/ee/subscription/get-subscription.interactor";
 import type { FileStorageUsageDto } from "@/features/record-files/record-file.schema";
-import type { ChipColor } from "@/constants/chip-colors";
 import type { PlanUsageDto } from "@/ee/subscription/get-plan-usage.interactor";
 import type { PurchasablePlanId } from "@/core/commercial/plan-catalog";
 
@@ -17,6 +16,7 @@ import { FormOutputField } from "@/components/forms/form-output-field";
 import { AppChip } from "@/components/chip/app-chip";
 import { useRecordFileSize } from "@/components/records/record-file-meta";
 import { Alert } from "@/components/shared/alert";
+import { SUBSCRIPTION_STATUS_COLOR_MAP } from "@/constants/subscription-statuses";
 import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { startBackgroundPoll } from "@/core/utils/background-poll";
 import { CHECKOUT_POLL_INTERVAL_MS } from "@/ee/subscription/checkout-state";
@@ -34,15 +34,6 @@ type Props = {
   usage?: PlanUsageDto | null;
   focusPlan?: PurchasablePlanId;
   recommendedPlan?: PurchasablePlanId | null;
-};
-
-export const SUBSCRIPTION_STATUS_COLOR_MAP: Record<SubscriptionStatus, ChipColor> = {
-  [SubscriptionStatus.active]: "success",
-  [SubscriptionStatus.trial]: "warning",
-  [SubscriptionStatus.expired]: "destructive",
-  [SubscriptionStatus.pastDue]: "destructive",
-  [SubscriptionStatus.unPaid]: "destructive",
-  [SubscriptionStatus.cancelled]: "secondary",
 };
 
 const PAUSED_BILLING: ReadonlySet<SubscriptionStatus> = new Set([

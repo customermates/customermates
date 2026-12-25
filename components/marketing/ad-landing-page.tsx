@@ -1,11 +1,6 @@
 import { ArrowRight, Check } from "lucide-react";
 import { getImageProps } from "next/image";
 
-import {
-  HOMEPAGE_CAPTURES,
-  type HomepageCaptureName,
-  homepageCaptureSrc,
-} from "@/app/[locale]/(static)/components/homepage-captures";
 import { CONSENT_KEEP_CLEAR } from "@/components/acquisition/consent-keep-clear";
 import { resolveCommercialTokens, resolveCommercialTokensDeep } from "@/core/commercial/commercial-tokens";
 import {
@@ -31,6 +26,7 @@ import {
 import { cn } from "@/core/utils/cn";
 
 import { FAQSection } from "./faq-section";
+import { HOMEPAGE_CAPTURES, type HomepageCaptureName, homepageCaptureSrc } from "./homepage-captures";
 import { marketingButtonClassName } from "./marketing-button";
 import { MarketingSection } from "./marketing-section";
 import { ProductWindow } from "./product-window";
@@ -78,7 +74,7 @@ function LandingCapture({ alt, capture, slug }: { alt: string; capture: AdLandin
         <img
           {...phone}
           alt={alt}
-          className="block h-auto w-full max-sm:max-h-[26rem] max-sm:object-cover max-sm:object-top"
+          className="block h-auto w-full max-sm:max-h-104 max-sm:object-cover max-sm:object-top"
           data-ad-landing-capture={`${slug}:${capture}`}
           decoding="async"
           fetchPriority="high"
@@ -129,7 +125,7 @@ function PriceStrip({ locale, order }: { locale: string; order?: readonly AdLand
 
             <dd className="mt-0.5 text-xl font-semibold tracking-tight text-foreground tabular-nums">{plan.price}</dd>
 
-            <dd className="mt-1 text-[0.6875rem] leading-4 text-muted-foreground">{plan.note}</dd>
+            <dd className="mt-1 text-micro leading-4 text-muted-foreground">{plan.note}</dd>
           </div>
         ))}
       </dl>
@@ -192,7 +188,7 @@ export function AdLandingPageView({ locale, slug }: Props) {
 
           <figure className="min-w-0">
             <ProductWindow
-              className={cn("mx-auto max-sm:max-w-[22rem]", PORTRAIT_CAPTURES.has(page.capture) && "max-w-[26rem]")}
+              className={cn("mx-auto max-sm:max-w-88", PORTRAIT_CAPTURES.has(page.capture) && "max-w-104")}
             >
               <LandingCapture alt={page.captureAlt} capture={page.capture} slug={slug} />
             </ProductWindow>
@@ -205,7 +201,7 @@ export function AdLandingPageView({ locale, slug }: Props) {
       </MarketingSection>
 
       <MarketingSection className="mk-section" title={page.proofTitle}>
-        <ul className="mx-auto grid max-w-[60rem] gap-3 sm:grid-cols-2 sm:gap-4" data-ad-landing-proof="">
+        <ul className="mx-auto grid max-w-(--mk-panel) gap-3 sm:grid-cols-2 sm:gap-4" data-ad-landing-proof="">
           {page.proof.map((item) => (
             <li key={item.title} className="mk-card flex gap-3 p-5">
               <Check aria-hidden className="mt-1 size-4 shrink-0 text-foreground" />
@@ -213,7 +209,7 @@ export function AdLandingPageView({ locale, slug }: Props) {
               <div className="min-w-0">
                 <h3 className="text-base font-semibold text-foreground">{item.title}</h3>
 
-                <p className="mt-1.5 text-[0.9375rem] leading-6 text-muted-foreground">{item.text}</p>
+                <p className="mk-body mt-1.5">{item.text}</p>
               </div>
             </li>
           ))}
@@ -227,10 +223,10 @@ export function AdLandingPageView({ locale, slug }: Props) {
 
       <MarketingSection className="relative isolate overflow-hidden border-b-0">
         <div
-          className="mk-card-raised relative mx-auto max-w-[48rem] px-6 py-12 text-center sm:px-12 sm:py-16"
+          className="mk-card-raised relative mx-auto max-w-3xl px-6 py-12 text-center sm:px-12 sm:py-16"
           data-ad-landing-cta=""
         >
-          <h2 className="mk-display mx-auto max-w-[36rem]">{page.ctaTitle}</h2>
+          <h2 className="mk-display mx-auto max-w-xl">{page.ctaTitle}</h2>
 
           <p className="mk-lede mx-auto mt-4">{AD_LANDING_CTA_DESCRIPTION}</p>
 

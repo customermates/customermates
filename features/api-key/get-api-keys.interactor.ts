@@ -1,3 +1,4 @@
+import type { Validated } from "@/core/validation/validation.utils";
 import type { AuthService } from "@/features/auth/auth.service";
 
 import { z } from "zod";
@@ -27,7 +28,7 @@ export class GetApiKeysInteractor extends AuthenticatedInteractor<void, ApiKey[]
   }
 
   @ValidateOutput(ApiKeyDtoSchema)
-  async invoke(): Promise<{ ok: true; data: ApiKey[] }> {
+  async invoke(): Validated<ApiKey[]> {
     const keys = await this.authService.listApiKeys(this.companyId);
 
     return {

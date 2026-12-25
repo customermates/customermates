@@ -52,7 +52,7 @@ export function EntityDetailPageSkeleton({
       key={index}
       animated={animated}
       breathe={index === 0}
-      className={cn("h-[22px] rounded-md", SUMMARY_WIDTHS[index % SUMMARY_WIDTHS.length])}
+      className={cn("h-5.5 rounded-md", SUMMARY_WIDTHS[index % SUMMARY_WIDTHS.length])}
       motionPhase={MOTION_PHASES[index % MOTION_PHASES.length] ?? 0}
     />
   );

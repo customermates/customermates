@@ -2,6 +2,7 @@ import { presetId } from "@/features/records/crm-preset";
 import { encodeRecordValue } from "@/features/records/record-storage";
 import { TRASH_RETENTION_DAYS } from "@/features/trash/trash-retention";
 import { Prisma } from "@/generated/prisma";
+import { DAY_MS } from "@/core/utils/date";
 
 import type { SeedContext } from "./context";
 import { SEED_TRANSACTION_OPTIONS, fixtureId } from "./helpers";
@@ -9,7 +10,6 @@ import { teamRecord } from "./solutions/team-workspace";
 import { TEAM_MEMBER_IDS } from "./team";
 import { storyMoment } from "./timeline";
 
-const DAY = 86_400_000;
 const RECORD_PREFIX = "4d000000";
 const VIEW_PREFIX = "4d100000";
 const ITEM_PREFIX = "4d200000";
@@ -26,7 +26,7 @@ export async function seedTrash(context: SeedContext): Promise<void> {
   const id = (key: string) => presetId(companyId, key);
   const duplicateOf = String(teamRecord("organization", "kessler").values.name);
   const deletedAt = (daysAgo: number) => storyMoment(daysAgo);
-  const expiresAt = (date: Date) => new Date(date.getTime() + TRASH_RETENTION_DAYS * DAY);
+  const expiresAt = (date: Date) => new Date(date.getTime() + TRASH_RETENTION_DAYS * DAY_MS);
   const records = [
     {
       typeKey: "organization",
@@ -65,7 +65,7 @@ export async function seedTrash(context: SeedContext): Promise<void> {
 
     for (const record of records) {
       const typeId = id(record.typeKey);
-      const createdAt = new Date(record.deletedAt.getTime() - 20 * DAY);
+      const createdAt = new Date(record.deletedAt.getTime() - 20 * DAY_MS);
       await tx.crmRecord.create({
         data: {
           companyId,
@@ -109,7 +109,7 @@ export async function seedTrash(context: SeedContext): Promise<void> {
         name: view.name,
         position: 99,
         viewMode: "table",
-        createdAt: new Date(view.deletedAt.getTime() - 120 * DAY),
+        createdAt: new Date(view.deletedAt.getTime() - 120 * DAY_MS),
         updatedAt: view.deletedAt,
         deletedAt: view.deletedAt,
       },

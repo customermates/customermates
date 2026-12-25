@@ -21,7 +21,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({
   }),
 }));
 
-vi.mock("@/core/utils/use-copy-to-clipboard", () => ({
+vi.mock("@/hooks/use-copy-to-clipboard", () => ({
   useCopyToClipboard: () => harness.copy,
 }));
 

@@ -110,14 +110,11 @@ export const VISUAL_PROVIDER_PERSON_PAIRINGS: Partial<
 };
 
 export type VisualProviderFixtureId = keyof typeof VISUAL_PROVIDER_FIXTURES;
-export type VisualProviderSetFixtureId = keyof typeof VISUAL_PROVIDER_SET_FIXTURES;
 export type VisualAgentProviderFixtureId = keyof typeof VISUAL_AGENT_PROVIDER_FIXTURES;
 export type VisualAutomationProviderFixtureId = keyof typeof VISUAL_AUTOMATION_PROVIDER_FIXTURES;
 export type VisualPersonFixtureId = keyof typeof VISUAL_PERSON_FIXTURES;
-export type VisualConversationFixtureId = keyof typeof VISUAL_CONVERSATION_FIXTURES;
 export type VisualStatusFixtureId = keyof typeof VISUAL_STATUS_FIXTURES;
 export type VisualRecordFixtureId = keyof typeof VISUAL_RECORD_FIXTURES;
-export type VisualDealBoardFixtureId = keyof typeof VISUAL_DEAL_BOARD_FIXTURES;
 export type VisualPersonRole = DemoVisualPersonRole;
 
 type FixtureEntry<T extends Record<string, object>> = {

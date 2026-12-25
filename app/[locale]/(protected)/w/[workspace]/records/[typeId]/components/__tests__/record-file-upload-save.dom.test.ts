@@ -44,7 +44,7 @@ vi.mock("@/components/ui/item-actions", async () => {
     ITEM_ACTIONS_TRIGGER_CLASS: "",
   };
 });
-vi.mock("@/components/records/record-file-preview", () => ({
+vi.mock("@/components/records/use-record-file-preview", () => ({
   useRecordFilePreview: () => ({ openFiles: vi.fn(), preview: null }),
 }));
 vi.mock("@/components/records/record-file-upload", () => ({

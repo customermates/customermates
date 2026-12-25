@@ -2,9 +2,12 @@ import { type LocaleCode, assetLocaleFor } from "@/i18n/locale-registry";
 
 import { getImageProps } from "next/image";
 
+import {
+  HOMEPAGE_CAPTURES,
+  type HomepageCaptureName,
+  homepageCaptureSrc,
+} from "@/components/marketing/homepage-captures";
 import { cn } from "@/core/utils/cn";
-
-import { HOMEPAGE_CAPTURES, type HomepageCaptureName, homepageCaptureSrc } from "./homepage-captures";
 
 type Props = {
   alt: string;

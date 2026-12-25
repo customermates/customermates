@@ -8,7 +8,7 @@ vi.mock("next-intl", () => ({
   useTranslations: () => (key: string, values?: Record<string, string | number>) =>
     values ? `${key} ${JSON.stringify(values)}` : key,
 }));
-vi.mock("@/components/shared/app-image", () => ({ AppImage: () => null }));
+vi.mock("@/components/shared/themed-image", () => ({ ThemedImage: () => null }));
 vi.mock("@/components/forms/form-input", () => ({
   FormInput: ({ id }: { id: string }) => <input data-field={id} />,
 }));

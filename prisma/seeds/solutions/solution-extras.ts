@@ -1,7 +1,7 @@
-import { createHash } from "node:crypto";
-
 import { FilterOperatorKey } from "@/core/base/base-query-builder";
 import { SURFACE } from "@/core/data-view/data-view-keys";
+import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
+import { sha256Hex } from "@/core/utils/hmac";
 import { PLANNER_P13N_ID, PlannerConfigSchema } from "@/features/planner/planner.schema";
 import { presetId } from "@/features/records/crm-preset";
 import { encodeRecordValue } from "@/features/records/record-storage";
@@ -12,9 +12,6 @@ import { SEED_TRANSACTION_OPTIONS, workspaceFixtureId } from "../helpers";
 import { storyMoment } from "../timeline";
 import type { SolutionContent } from "./define-solution";
 import type { SolutionWorkspace } from "./solution-workspaces";
-
-const DAY = 86_400_000;
-const MINUTE = 60_000;
 
 const AUTOMATION_LIST_GROUP = "4e100000";
 const PLANNER_GROUP = "4e200000";
@@ -85,7 +82,7 @@ export async function seedSolutionPlanner(
     const feed = {
       companyId,
       userId,
-      tokenHash: createHash("sha256").update(`demo-calendar-feed:${workspace.tag}`).digest("hex"),
+      tokenHash: sha256Hex(`demo-calendar-feed:${workspace.tag}`),
       config: settings as Prisma.InputJsonValue,
       includePersonalEvents: false,
       createdAt: storyMoment(21),
@@ -143,7 +140,7 @@ export async function seedSolutionTrash(
           companyId,
           typeId,
           id: item.recordId,
-          createdAt: new Date(item.deletedAt.getTime() - 20 * DAY),
+          createdAt: new Date(item.deletedAt.getTime() - 20 * DAY_MS),
           updatedAt: item.deletedAt,
           deletedAt: item.deletedAt,
           trashItemId: item.itemId,
@@ -184,7 +181,7 @@ export async function seedSolutionTrash(
         label: item.name,
         deletedById: workspace.memberId,
         deletedAt: item.deletedAt,
-        expiresAt: new Date(item.deletedAt.getTime() + TRASH_RETENTION_DAYS * DAY),
+        expiresAt: new Date(item.deletedAt.getTime() + TRASH_RETENTION_DAYS * DAY_MS),
         batchId: item.batchId,
       })),
     });
@@ -210,7 +207,7 @@ export async function seedSolutionMateChats(
   for (const [index, chat] of chats.entries()) {
     const conversationId = conversationIds[index];
     const endedAt = storyMoment(0, chat.endedHoursAgo * 60);
-    const startedAt = new Date(endedAt.getTime() - chat.messages.length * MINUTE);
+    const startedAt = new Date(endedAt.getTime() - chat.messages.length * MINUTE_MS);
     const row = {
       companyId,
       userId: workspace.memberId,
@@ -236,7 +233,7 @@ export async function seedSolutionMateChats(
         role: message.role,
         parts: [{ type: "text", text: message.text }] as Prisma.InputJsonValue,
         sequence: BigInt(messageIndex + 1),
-        createdAt: new Date(startedAt.getTime() + messageIndex * MINUTE),
+        createdAt: new Date(startedAt.getTime() + messageIndex * MINUTE_MS),
       })),
     });
   }

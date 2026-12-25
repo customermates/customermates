@@ -40,11 +40,11 @@ import {
   planAgentAttachments,
   type AgentAttachmentPlan,
 } from "./agent-attachments";
-import type { AgentChatFileService } from "./agent-chat-files.service";
+import type { AgentChatFileService } from "./agent-chat-file.service";
 import type { AgentTurnFile } from "./agent-native-files";
 import type { AgentRunContext } from "./agent-run-context";
 import type { AgentUsageService } from "./agent-usage.service";
-import type { PrismaAgentChatRepo } from "./prisma-agent-chat.repository";
+import type { AgentConversationRepo } from "./agent-conversation.repo";
 import { AGENT_RUN_LEASE_MS, decideAgentTurnAdmission, type AgentTurnRequestSnapshot } from "./agent-turn-request";
 import type { AgentTemplateRules } from "./agent-template-rules";
 import { agentSystemPromptParts, routineTriggerEventOf } from "./system-prompt";
@@ -69,6 +69,7 @@ import { CustomErrorCode } from "@/core/validation/validation.types";
 import type { GetWikiCatalogInteractor } from "@/features/wiki/get-wiki-catalog.interactor";
 import type { UserService } from "@/features/user/user.service";
 import { AppErrorCode, appErrorDetails } from "@/core/errors/app-errors";
+import { memberName } from "@/core/utils/member-name";
 import { agentContextTokensToBytes, agentWebSearchReserveMicrocents } from "./agent-budget-policy";
 import { agentMicrocentsFromStorage } from "./agent-credit-policy";
 import { agentWebSearchCallLimit } from "./agent-web-search";
@@ -144,7 +145,19 @@ function activitiesInMessages(messages: readonly { parts: unknown }[]): AgentAct
 @TenantInteractor()
 export class SendAgentMessageInteractor extends AuthenticatedInteractor<SendAgentMessageData, SendAgentMessageResult> {
   constructor(
-    private repo: PrismaAgentChatRepo,
+    private repo: Pick<
+      AgentConversationRepo,
+      | "admitAgentTurnOrThrow"
+      | "claimAgentRunLease"
+      | "createAgentConversationForRun"
+      | "deleteUnusedAgentConversation"
+      | "findAgentTurnRequestForAdmission"
+      | "findConversation"
+      | "findInteractiveConversation"
+      | "normalizeExpiredAgentRunLease"
+      | "recordAgentTurnExternalRun"
+      | "releasePreProviderAdmissionOrThrowUnscoped"
+    >,
     private usageService: AgentUsageService,
     private entitlements: EntitlementService,
     private backgroundTaskService: BackgroundTaskService,
@@ -424,7 +437,7 @@ export class SendAgentMessageInteractor extends AuthenticatedInteractor<SendAgen
       webSearchEnabled: true,
     };
 
-    const userName = `${user.firstName} ${user.lastName}`.trim();
+    const userName = memberName(user);
     const requestedToolsets = toolsetsForRequest({ text: data.text, pageRoute, contexts, surface });
     const turnToolDefinitions = agentToolDefinitionsForTurn(toolOptions);
     const initialContext = {

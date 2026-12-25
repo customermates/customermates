@@ -10,7 +10,6 @@ const comparisonFeatureSchema = z.object({
   competitor: z.union([z.boolean(), z.string()]),
   competitor2: z.union([z.boolean(), z.string()]).optional(),
 });
-export type ComparisonFeature = z.infer<typeof comparisonFeatureSchema>;
 
 const comparisonItemSchema = z.object({
   title: z.string(),
@@ -23,7 +22,6 @@ export const comparisonTableSchema = z.object({
   sections: z.array(comparisonItemSchema),
   title: z.string(),
 });
-export type ComparisonTable = z.infer<typeof comparisonTableSchema>;
 
 export const compareSchema = frontmatterSchema.extend({
   comparison: comparisonTableSchema,

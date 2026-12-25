@@ -4,8 +4,8 @@ import { createTranslator } from "next-intl";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import en from "@/i18n/locales/en.json";
-import rawIndex from "@/core/templates/bundles/index.json";
-import type { TemplateIndex } from "@/core/templates/template-index.types";
+import rawIndex from "@/features/templates/bundles/index.json";
+import type { TemplateIndex } from "@/features/templates/template-index.types";
 
 import { renderAsync } from "./render-async";
 
@@ -22,11 +22,13 @@ vi.mock("next-intl/server", () => ({
   getTranslations: (namespace?: string) =>
     Promise.resolve(createTranslator({ locale: "en", messages: en, namespace } as never)),
 }));
-vi.mock("@/core/templates/template-index", () => ({
+vi.mock("@/features/templates/template-index", () => ({
   getTemplateIndex: () => state.index,
   getTemplateIndexEntry: (slug: string) => (state.index as { slug: string }[]).find((entry) => entry.slug === slug),
 }));
-vi.mock("@/core/templates/template-deployment", () => ({ pagePublicationOptions: () => ({ deployment: "cloud" }) }));
+vi.mock("@/features/templates/template-deployment", () => ({
+  pagePublicationOptions: () => ({ deployment: "cloud" }),
+}));
 vi.mock("@/components/shared/app-link", () => ({
   AppLink: ({ children, href }: { children: ReactNode; href: string }) => <a href={href}>{children}</a>,
 }));

@@ -10,6 +10,7 @@ import { DATA_VIEW_PAGE_SIZES, DATA_VIEW_STATE_FIELDS } from "@/core/data-view/d
 import { groupingShadowColumnId, readStoredGrouping } from "@/core/base/grouping/stored-grouping";
 import { normalizeFilterInput } from "@/core/base/filter-value";
 import { CalendarViewConfigSchema } from "@/core/data-view/calendar-view-config.schema";
+import { isJsonObject } from "@/core/utils/json-object";
 
 type NullableJson = Prisma.InputJsonValue | typeof Prisma.DbNull;
 
@@ -83,16 +84,12 @@ export function readPersonalizationState(state: PersonalizationStateWrite): Data
   };
 }
 
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
 function isClearedSortDescriptor(value: unknown): boolean {
-  return isPlainObject(value) && Object.keys(value).length === 0;
+  return isJsonObject(value) && Object.keys(value).length === 0;
 }
 
 function storedPageSize(pagination: unknown): number | null {
-  if (!isPlainObject(pagination)) return null;
+  if (!isJsonObject(pagination)) return null;
   const pageSize = pagination.pageSize;
 
   return typeof pageSize === "number" && (DATA_VIEW_PAGE_SIZES as readonly number[]).includes(pageSize)
@@ -117,7 +114,7 @@ export function readStoredState(row: StoredStateRow): DataViewState {
   const grouping = readStoredGrouping(row.grouping);
   if (grouping !== undefined) state.grouping = grouping;
   if (Array.isArray(row.columnOrder)) state.columnOrder = row.columnOrder as string[];
-  if (isPlainObject(row.columnWidths)) state.columnWidths = row.columnWidths as Record<string, number>;
+  if (isJsonObject(row.columnWidths)) state.columnWidths = row.columnWidths as Record<string, number>;
   if (Array.isArray(row.hiddenColumns)) state.hiddenColumns = row.hiddenColumns as string[];
   const calendar = readStoredCalendar(row.calendar);
   if (calendar !== undefined) state.calendar = calendar;

@@ -2,7 +2,11 @@ import type { MessagingService } from "../../messaging.service";
 import type { MessagingIngestRepo } from "../messaging-ingest.repo";
 import type { MoveThreadRecordLinksRepo } from "../../thread-records/move-thread-record-links.repo";
 import type { ConnectedAccount } from "@/generated/prisma";
-import type { BackfillConnectedAccountRepo, EmailPresenceAccount, EmailSighting } from "./backfill.repo";
+import type {
+  BackfillConnectedAccountRepo,
+  EmailPresenceAccount,
+  EmailSighting,
+} from "./backfill-connected-account.repo";
 import type { PageResult } from "./paginate";
 
 import { z } from "zod";
@@ -11,6 +15,7 @@ import { ConnectedAccountStatus, MessagingProvider } from "@/generated/prisma";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { Enforce } from "@/core/decorators/enforce.decorator";
+import { DAY_MS } from "@/core/utils/date";
 
 import {
   BACKFILL_EMAIL_PAGE_BUDGET,
@@ -23,7 +28,7 @@ import { stopWhenAccountGone } from "./account-gone";
 import { mergeSplitEmailThreads } from "./merge-split-email-threads";
 
 const EMAIL_PRESENCE_MAX_PAGES = 2_000;
-const EMAIL_PRESENCE_MARGIN_MS = 24 * 60 * 60 * 1000;
+const EMAIL_PRESENCE_MARGIN_MS = DAY_MS;
 const FOLDER_LIST_MAX_PAGES = 20;
 
 const Schema = z.object({

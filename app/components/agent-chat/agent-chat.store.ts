@@ -68,6 +68,7 @@ import { actionData, actionDataOrNull } from "@/core/utils/action-data";
 import { actorScope, readStoredJson, writeStoredJson } from "@/core/utils/browser-storage";
 import { browserTimeZone } from "@/core/utils/time-zone";
 import { workspaceApiUrl } from "@/core/navigation/workspace-api-url";
+import { MINUTE_MS } from "@/core/utils/date";
 import { BREAKPOINT_QUERY } from "@/hooks/use-media-query";
 
 type AgentConversationSnapshot = Extract<Awaited<ReturnType<typeof getAgentConversationAction>>, { ok: true }>["data"];
@@ -153,7 +154,7 @@ const AGENT_TERMINAL_RECONCILE_TIMEOUT_MS = 5000;
 const AGENT_CANCEL_ATTEMPT_TIMEOUT_MS = 5000;
 const AGENT_APPROVAL_ATTEMPT_TIMEOUT_MS = 5000;
 const AGENT_UI_COMMAND_ATTEMPT_TIMEOUT_MS = 3000;
-const AGENT_STREAM_INACTIVITY_TIMEOUT_MS = 60000;
+const AGENT_STREAM_INACTIVITY_TIMEOUT_MS = MINUTE_MS;
 const AGENT_RECONNECT_SNAPSHOT_FAILURE_LIMIT = 2;
 const AGENT_STREAM_RECONNECT_DELAYS_MS = [250, 500, 1000, 2000, 5000] as const;
 const AGENT_CANCEL_RETRY_DELAYS_MS = [0, 500, 1500, 4000] as const;

@@ -62,7 +62,7 @@ const { PrismaRecordFileSearchRepo } = await import(
 const { RecordFileIndexService } = await import("@/features/record-file-index/record-file-index.service");
 const { CreateAgentChatFileUploadInteractor } = await import("../create-agent-chat-file-upload.interactor");
 const { CompleteAgentChatFileUploadInteractor } = await import("../complete-agent-chat-file-upload.interactor");
-const { AgentChatFileService } = await import("../agent-chat-files.service");
+const { AgentChatFileService } = await import("../agent-chat-file.service");
 
 const describeDatabase = getLocalDatabaseTestUrl() ? describe : describe.skip;
 const companies: string[] = [];

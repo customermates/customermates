@@ -17,7 +17,7 @@ import {
   findAgentNavigationTarget,
   findAgentUiTarget,
 } from "../ui-targets";
-import { SETTINGS_SECTIONS } from "@/app/components/navigation/settings-sections";
+import { SETTINGS_SECTIONS } from "@/core/navigation/settings-sections";
 
 function componentSource(): string {
   return [

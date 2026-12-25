@@ -27,6 +27,7 @@ import { publicTokenPathWithoutTrailingPunctuation } from "./core/navigation/pub
 import { legacyHubPageRedirect } from "./core/seo/hub-pagination";
 import { LANDING_HUBS } from "./core/seo/landing-hubs";
 import { NOT_FOUND_PAGE_PATH, isMissingContentPage, type ContentSlugManifest } from "./core/seo/missing-content-page";
+import { MINUTE_MS } from "./core/utils/date";
 import contentSlugs from "./generated/content-slugs.json";
 import { SESSION_HINT_COOKIE_NAME, expiredSessionHintCookie, sessionHintCookie } from "./features/auth/session-hint";
 import {
@@ -142,7 +143,7 @@ function hasSessionCookie(req: NextRequest): boolean {
 // returns with a recent marker and still has no session is not signed in again, so the chain ends.
 // An older marker can only come from a copied link, so that visit signs in like a fresh one.
 const DEMO_SIGN_IN_ATTEMPT_PARAM = "cm_demo_auth";
-const DEMO_SIGN_IN_ATTEMPT_WINDOW_MS = 2 * 60_000;
+const DEMO_SIGN_IN_ATTEMPT_WINDOW_MS = 2 * MINUTE_MS;
 
 function isEmbeddedRequest(req: NextRequest): boolean {
   return req.headers.get("sec-fetch-dest") === "iframe";

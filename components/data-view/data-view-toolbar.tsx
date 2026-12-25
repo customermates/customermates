@@ -12,11 +12,11 @@ import { DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { useAskAiAction } from "@/components/mate/ask-ai-action";
 import { TopBarActionButton, TopBarMoreButton, TopBarPrimaryButton } from "@/components/shared/top-bar-action-buttons";
 import { TopBarMenuRows, type TopBarMenuAction } from "@/components/shared/top-bar-menu";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useIsMobile } from "@/hooks/use-is-mobile";
 
 import type { PhoneRowLayout } from "./data-column-phone-rows";
 import type { DataViewAdd } from "./data-view-add";
-import { DataViewDisplayOptions, displayOptionsInUse } from "./header/display-options";
+import { DataViewDisplayOptions, displayOptionsInUse } from "./header/data-view-display-options";
 import { FilterPopover } from "./header/filter-popover";
 import { useViewAi } from "./views/use-view-ai";
 

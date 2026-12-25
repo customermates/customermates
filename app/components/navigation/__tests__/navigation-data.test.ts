@@ -22,6 +22,17 @@ const WORKSPACE: WorkspaceSummary = {
   createdAt: new Date("2026-01-01T00:00:00Z"),
 };
 
+const SUBSCRIPTION = {
+  status: "active",
+  plan: "pro",
+  quantity: 1,
+  activeUsers: 1,
+  trialEndDate: null as Date | null,
+  currentPeriodEnd: null,
+  hasBillingPortal: false,
+  hasActiveSubscription: true,
+};
+
 const MEMBERSHIP_STATES: AccountState[] = ["inactive", "pending", "onboarding", "legal", "subscription"];
 const NON_MEMBER_STATES = ACCOUNT_STATES.filter((state) => state !== "allowed" && !MEMBERSHIP_STATES.includes(state));
 
@@ -31,16 +42,8 @@ function loaders(): NavigationDataLoaders {
     sidebarLayout: vi.fn().mockResolvedValue(null),
     keyboardPreferences: vi.fn().mockResolvedValue({ singleKeyShortcuts: false }),
     setupProgress: vi.fn().mockResolvedValue({ agentConnected: true, inboxConnected: false }),
-    subscription: vi.fn().mockResolvedValue({
-      status: "active",
-      plan: "pro",
-      quantity: 1,
-      activeUsers: 1,
-      trialEndDate: null,
-      currentPeriodEnd: null,
-      hasBillingPortal: false,
-      hasActiveSubscription: true,
-    }),
+    subscription: vi.fn().mockResolvedValue(SUBSCRIPTION),
+    planCard: vi.fn().mockResolvedValue({ kind: "free", usage: null }),
     pendingMemberCount: vi.fn().mockResolvedValue(2),
     unreadThreadCount: vi.fn().mockResolvedValue(3),
     channelsNeedingActionCount: vi.fn().mockResolvedValue(4),
@@ -55,6 +58,7 @@ const EMPTY_SHELL = {
   setupProgress: null,
   subscription: null,
   trialDaysLeft: null,
+  planCard: null,
   pendingMemberCount: 0,
   unreadThreadCount: 0,
   channelsNeedingActionCount: 0,
@@ -89,11 +93,23 @@ describe("loadNavigationData", () => {
       subscription: { status: "active", plan: "pro" },
       keyboardPreferences: { singleKeyShortcuts: false },
       setupProgress: { agentConnected: true, inboxConnected: false },
+      planCard: { kind: "free", usage: null },
       pendingMemberCount: 2,
       unreadThreadCount: 3,
       channelsNeedingActionCount: 4,
       workspaces: [WORKSPACE],
     });
     expect(Object.values(deps).every((loader) => vi.mocked(loader).mock.calls.length === 1)).toBe(true);
+  });
+
+  it("asks for the plan card with the subscription and the days left that the page shows", async () => {
+    const deps = loaders();
+    const trial = { ...SUBSCRIPTION, status: "trial", trialEndDate: new Date(Date.now() + 2.5 * 24 * 60 * 60 * 1000) };
+    vi.mocked(deps.subscription).mockResolvedValue(trial as never);
+
+    const result = await loadNavigationData("allowed", deps);
+
+    expect(result.trialDaysLeft).toBe(3);
+    expect(deps.planCard).toHaveBeenCalledWith(trial, 3);
   });
 });

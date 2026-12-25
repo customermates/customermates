@@ -6,6 +6,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { USER_STATUS_COLORS_MAP } from "@/constants/user-statuses";
 import { AppChip } from "@/components/chip/app-chip";
 import { roleDisplayName } from "@/features/role/role-display-name";
+import { memberName } from "@/core/utils/member-name";
 
 type Props = {
   email: string;
@@ -29,7 +30,7 @@ export function UserDetailsAvatar({
   emailVerified,
 }: Props) {
   const t = useTranslations();
-  const displayName = `${firstName} ${lastName}`.trim();
+  const displayName = memberName({ firstName, lastName });
 
   return (
     <div className="flex items-center gap-3 min-w-0">

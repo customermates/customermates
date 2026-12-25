@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { RecordFieldView, RecordRelationship } from "@/features/records/record-model.schema";
-import type { CommandEnvironment } from "@/components/keyboard/command-registry";
+import type { CommandEnvironment } from "@/core/navigation/command-registry";
 import type { PaletteTranslator } from "../palette-entries";
 import { recordEntries, staticEntries, workspaceEntries, workspaceSwitchEntries } from "../palette-entries";
 import { rankCandidates } from "../command-palette-search";

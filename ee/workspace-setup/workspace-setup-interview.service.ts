@@ -11,6 +11,7 @@ import type {
 } from "./workspace-setup-planner";
 
 import { UserAccessor } from "@/core/base/user-accessor";
+import { MINUTE_MS } from "@/core/utils/date";
 import { untrustedText } from "@/features/mcp-tools/untrusted-record-content";
 
 import {
@@ -29,8 +30,8 @@ import {
 } from "./workspace-setup-prompts";
 import { answersForPrompt, setupCurrency, setupLanguage } from "./workspace-setup-inputs";
 
-export const SETUP_GENERATION_STALE_MS = 15 * 60 * 1_000;
-export const SETUP_PLAN_QUEUE_STALE_MS = 5 * 60 * 1_000;
+export const SETUP_GENERATION_STALE_MS = 15 * MINUTE_MS;
+export const SETUP_PLAN_QUEUE_STALE_MS = 5 * MINUTE_MS;
 
 export type PlanClaim = { status: "claimed"; revision: number } | { status: "planned" | "busy" | "skip" };
 

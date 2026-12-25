@@ -47,7 +47,7 @@ vi.mock("@/components/ui/dropdown-menu", () => ({
   DropdownMenuItem: ({ children }: { children: ReactNode }) => createElement("div", null, children),
 }));
 vi.mock("@/hooks/use-apply-on-change", () => ({ useApplyOnChange: vi.fn() }));
-vi.mock("@/hooks/use-client-ready", () => ({ useClientReady: () => false }));
+vi.mock("@/core/utils/use-client-ready", () => ({ useClientReady: () => false }));
 vi.mock("@/components/data-view/use-data-view-sync", () => ({ useDataViewSync: vi.fn() }));
 vi.mock("@/components/data-view/data-view-state", () => ({
   resolveDataViewPageState: () => "loading",

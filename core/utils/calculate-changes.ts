@@ -1,5 +1,7 @@
 import deepEqual from "fast-deep-equal/es6";
 
+import { isJsonObject } from "./json-object";
+
 export type ChangeRecord = Record<string, { previous: unknown; current: unknown }>;
 
 const IGNORED_CHANGE_KEYS = new Set(["updatedAt", "createdAt"]);
@@ -33,7 +35,7 @@ function findKeyProperty(arr: unknown[]): string | null {
   if (arr.length === 0) return null;
 
   const firstItem = arr[0];
-  if (typeof firstItem !== "object" || firstItem === null || Array.isArray(firstItem)) return null;
+  if (!isJsonObject(firstItem)) return null;
 
   const commonKeys = ["id", "columnId", "key"];
   for (const key of commonKeys) {

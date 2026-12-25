@@ -13,7 +13,6 @@ import * as ErrorReporter from "@/core/observability/server";
 import { z } from "zod";
 import { Resource, Status } from "@/generated/prisma";
 
-import { workspaceDisplayName } from "@/app/components/workspaces/workspace-identity";
 import { getEmailLayoutCopy } from "@/components/emails/base/email-layout-copy";
 import WorkspaceRemovalNotice from "@/components/emails/workspace-removal-notice";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
@@ -28,6 +27,7 @@ import { CustomErrorCode } from "@/core/validation/validation.types";
 import { getTranslator } from "@/i18n/get-translator";
 import { resolveUserLocale } from "@/i18n/user-locale";
 import { MEMBER_REMOVAL_REFUSAL_CODES, memberRemovalRefusal } from "./member-removal-refusal";
+import { workspaceDisplayName } from "./workspace-display-name";
 
 export const RemoveWorkspaceMemberSchema = z.object({
   userId: z.uuid().optional(),

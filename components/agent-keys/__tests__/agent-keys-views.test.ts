@@ -17,14 +17,6 @@ vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
 vi.mock("@/components/modal/hooks/use-delete-confirmation", () => ({
   useDeleteConfirmation: () => ({ showDeleteConfirmation: vi.fn() }),
 }));
-vi.mock("../agent-key-actions", () => ({
-  deleteAgentProviderKeyAction: vi.fn(),
-  getAgentJobAction: vi.fn(),
-  getAgentJobsAction: vi.fn(),
-  refreshAgentProviderKeysAction: vi.fn(),
-  saveAgentProviderKeyAction: vi.fn(),
-  testAgentProviderKeyAction: vi.fn(),
-}));
 vi.mock("next-intl", () => ({
   useLocale: () => "en",
   useTranslations: () =>

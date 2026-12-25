@@ -23,6 +23,7 @@ import { UnipileRequestError } from "../unipile-request-error";
 import { env } from "@/env";
 import type { ReconnectConnectedAccountRepo } from "./reconnect-connected-account.repo";
 import { settingsHref } from "@/core/navigation/settings-routes";
+import { MINUTE_MS } from "@/core/utils/date";
 import { workspaceReturnUrl } from "@/features/workspace/workspace-return-url";
 
 const HOSTED_AUTH_EXPIRY_MINUTES = 30;
@@ -51,7 +52,7 @@ export class ReconnectConnectedAccountInteractor extends UserAccessor {
     const requestOrigin = (await headers()).get("origin") ?? env.BASE_URL;
     const baseUrl = resolveRequestOrigin(requestOrigin, env.AUTH_ALLOWED_HOSTS, env.BASE_URL);
     const state = signHostedAuthState(this.userId);
-    const expiresOn = new Date(Date.now() + HOSTED_AUTH_EXPIRY_MINUTES * 60_000).toISOString();
+    const expiresOn = new Date(Date.now() + HOSTED_AUTH_EXPIRY_MINUTES * MINUTE_MS).toISOString();
 
     let link: string;
     try {

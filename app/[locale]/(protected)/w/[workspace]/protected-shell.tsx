@@ -46,7 +46,7 @@ const RecordComposeRecovery = dynamic(
   { ssr: false },
 );
 const TimelineDetailModal = dynamic(
-  () => import("@/features/messaging/activities/activities-detail-modal").then((mod) => mod.TimelineDetailModal),
+  () => import("@/components/activities/timeline-detail-modal").then((mod) => mod.TimelineDetailModal),
   { ssr: false },
 );
 

@@ -2,11 +2,11 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { AppLink } from "@/components/shared/app-link";
 import { resolveCommercialTokens } from "@/core/commercial/commercial-tokens";
-import { pagePublicationOptions } from "@/core/templates/template-deployment";
-import { templateSignupPath } from "@/core/templates/template-page-model";
-import { templateVisibilityBySlug } from "@/core/templates/template-publication";
+import { pagePublicationOptions } from "@/features/templates/template-deployment";
+import { templateSignupPath } from "@/features/templates/template-page-model";
+import { templateVisibilityBySlug } from "@/features/templates/template-publication";
 import { isTemplateSlug } from "@/core/templates/template-slugs";
-import { templatePagePath } from "@/core/templates/templates-source";
+import { templatePagePath } from "@/features/templates/templates-source";
 import { SIGNUP_PATH } from "@/core/acquisition/signup-link";
 import { formattingTagFor, marketingLocaleOrDefault } from "@/i18n/locale-registry";
 
@@ -22,7 +22,7 @@ type ToolCopy = { export: string; moves: string; name: string; replaces: string;
 
 type BlockProps = { heading?: "h2" | "h3"; locale: string; tool: SwitchKitTool };
 
-export async function SwitchKitBlock({ heading = "h2", locale, tool }: BlockProps) {
+async function SwitchKitBlock({ heading = "h2", locale, tool }: BlockProps) {
   const t = await getTranslations("TemplatePages.switchKit");
   const Heading = heading;
   const copy = (t.raw("tools") as Record<SwitchKitTool, ToolCopy>)[tool];

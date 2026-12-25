@@ -6,12 +6,13 @@ import {
   cspViolations,
 } from "@/core/observability/csp-violation-report";
 import { logRuntimeEvent } from "@/core/utils/audit-log";
+import { HOUR_MS, MINUTE_MS } from "@/core/utils/date";
 
 export const runtime = "nodejs";
 
-const ADMISSION_WINDOW_MS = 60_000;
+const ADMISSION_WINDOW_MS = MINUTE_MS;
 const ADMISSIONS_PER_WINDOW = 30;
-const REPEAT_WINDOW_MS = 60 * 60_000;
+const REPEAT_WINDOW_MS = HOUR_MS;
 const TRACKED_ENTRIES = 1_000;
 const UNKNOWN_ADDRESS = "unknown";
 

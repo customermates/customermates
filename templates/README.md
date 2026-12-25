@@ -7,8 +7,8 @@ The templates are first-party files of this repository and are licensed under th
 - `<slug>/template.json`: the structure, language-neutral, with snake_case keys.
 - `<slug>/locales/<code>.json`: only the text of one app locale.
 - `_modules/*.json`: blocks shared by several templates (structure and text).
-- `core/templates/bundles/<slug>.json`: the validated bundle the app reads.
-- `core/templates/bundles/index.json`: the light index (publication state, names and summaries per locale) that the sitemap, the navigation and the public pages read without loading the bundles.
+- `features/templates/bundles/<slug>.json`: the validated bundle the app reads.
+- `features/templates/bundles/index.json`: the light index (publication state, names and summaries per locale) that the sitemap, the navigation and the public pages read without loading the bundles.
 
 | Template | Family | Kind | Lists | Fields | Widgets | Rules | Needs | Locales |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |

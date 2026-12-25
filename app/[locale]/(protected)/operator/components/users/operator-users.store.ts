@@ -22,6 +22,7 @@ import {
 } from "../../users/actions";
 
 import { BaseDataViewStore } from "@/core/base/base-data-view.store";
+import { actionData } from "@/core/utils/action-data";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 
 export class OperatorUsersStore extends BaseDataViewStore<OperatorUserRowDto> {
@@ -120,6 +121,6 @@ export class OperatorUsersStore extends BaseDataViewStore<OperatorUserRowDto> {
   };
 
   protected async refreshAction(params?: GetQueryParams) {
-    return getOperatorUsersAction(params);
+    return actionData(getOperatorUsersAction(params));
   }
 }

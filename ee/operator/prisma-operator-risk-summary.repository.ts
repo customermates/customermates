@@ -5,13 +5,14 @@ import { ConversionEventType, SubscriptionStatus as SubscriptionStatusEnum } fro
 
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
+import { DAY_MS } from "@/core/utils/date";
 
 export class PrismaOperatorRiskSummaryRepo extends TenantRepository implements GetOperatorRiskSummaryRepo {
   @BypassTenantGuard
   async getRiskSummaryUnscoped(now = new Date()): Promise<OperatorRiskSummaryDto> {
-    const sevenDaysAhead = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
-    const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-    const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+    const sevenDaysAhead = new Date(now.getTime() + 7 * DAY_MS);
+    const sevenDaysAgo = new Date(now.getTime() - 7 * DAY_MS);
+    const thirtyDaysAgo = new Date(now.getTime() - 30 * DAY_MS);
 
     const [
       pastDue,

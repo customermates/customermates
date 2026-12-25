@@ -1,12 +1,11 @@
 import type { DocsSection } from "./docs-sections";
 
-import { createHash } from "node:crypto";
-
 import {
   retrievalEmbeddingText,
   retrievalSectionLabel,
   retrievalSectionParts,
 } from "@/core/retrieval/retrieval-sections";
+import { sha256Hex } from "@/core/utils/hmac";
 import { CONTENT_LOCALES } from "@/i18n/locale-registry";
 import { DOCS_EMBEDDING_FORMAT, docsEmbeddingBody, docsEmbeddingText } from "./docs-embedding-input";
 
@@ -43,10 +42,6 @@ export function docsSectionKey(section: { source: string; slug: string; order: n
   return `${section.source}:${section.slug}:${section.order}`;
 }
 
-function sha256(value: string): string {
-  return createHash("sha256").update(value).digest("hex");
-}
-
 function docsSectionLabel(section: DocsSection): string {
   return retrievalSectionLabel(section.pageTitle, section.headingPath);
 }
@@ -71,13 +66,13 @@ export function docsSectionParts(locale: DocsLocale, section: DocsSection): Docs
       label,
       text,
       embeddingBody,
-      contentHash: sha256(docsEmbeddingText({ label, embeddingBody })),
+      contentHash: sha256Hex(docsEmbeddingText({ label, embeddingBody })),
     };
   });
 }
 
 export function docsCorpusBuildHash(parts: readonly DocsSectionPart[]): string {
-  return sha256(
+  return sha256Hex(
     [
       DOCS_CORPUS_SCHEMA,
       DOCS_EMBEDDING_FORMAT,
@@ -90,7 +85,7 @@ export function docsCorpusBuildHash(parts: readonly DocsSectionPart[]): string {
           part.partOrdinal,
           part.anchor,
           part.contentHash,
-          sha256(retrievalEmbeddingText(part.label, part.text)),
+          sha256Hex(retrievalEmbeddingText(part.label, part.text)),
         ].join("\u0000"),
       ),
     ].join("\n"),
