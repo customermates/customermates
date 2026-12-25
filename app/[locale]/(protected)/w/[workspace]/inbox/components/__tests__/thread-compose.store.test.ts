@@ -2749,30 +2749,98 @@ describe("ThreadComposeStore sent notices", () => {
 });
 
 describe("ThreadComposeStore send failures that retrying cannot fix", () => {
-  it.each([
-    ["a permanent provider rejection", "unipileProviderRejected"],
-    ["a timeout whose outcome is unknown", "unipileRequestTimeout"],
-  ])("offers no retry after %s", async (_label, code) => {
-    const failure = { ok: false as const, error: { errors: ["Synthetic failure"] }, code };
-    actions.sendEmailAction.mockResolvedValueOnce(failure);
-    const callsBefore = actions.sendEmailAction.mock.calls.length;
+  beforeEach(() => vi.clearAllMocks());
+
+  function openSavedDraft() {
     const draft = message({ provider: MessagingProvider.google, messagingThreadId: DRAFT_THREAD_ID });
-    const { detail, store } = makeHarness([draft]);
-    detail.thread.id = DRAFT_THREAD_ID;
-    detail.thread.unipileThreadId = "draft_synthetic";
-    store.initializeNewThread({
+    const harness = makeHarness([draft]);
+    harness.detail.thread.id = DRAFT_THREAD_ID;
+    harness.detail.thread.unipileThreadId = "draft_synthetic";
+    harness.store.initializeNewThread({
       provider: MessagingProvider.google,
       connectedAccountId: ACCOUNT_ID,
       recipients: [{ identifier: RECIPIENT, displayName: null }],
       draftThreadId: DRAFT_THREAD_ID,
     });
+    return { ...harness, draft };
+  }
+
+  const failedWith = (code: string) => ({ ok: false as const, error: { errors: ["Synthetic failure"] }, code });
+
+  it("offers nothing but the notice after a timeout whose outcome is unknown", async () => {
+    const timeout = failedWith("unipileRequestTimeout");
+    actions.sendEmailAction.mockResolvedValueOnce(timeout);
+    const { draft, store } = openSavedDraft();
 
     await store.sendDraft(draft);
 
-    expect(toastZodErrorTree).toHaveBeenCalledWith(failure.error, expect.objectContaining({ action: undefined }));
+    expect(toastZodErrorTree).toHaveBeenCalledWith(timeout.error, expect.objectContaining({ action: undefined }));
     expect(store.getDeliveryStatus(DRAFT_ID)).toBe("failed");
     expect(store.canRetry(DRAFT_ID)).toBe(false);
-    expect(actions.sendEmailAction.mock.calls.length - callsBefore).toBe(1);
+    expect(actions.sendEmailAction).toHaveBeenCalledOnce();
+  });
+
+  it("shows a draft that was refused for good as a draft again, to be edited in its conversation", async () => {
+    const rejected = failedWith("unipileProviderRejected");
+    actions.sendEmailAction.mockResolvedValueOnce(rejected);
+    const { detail, draft, store } = openSavedDraft();
+
+    await store.sendDraft(draft);
+
+    expect(toastZodErrorTree).toHaveBeenCalledExactlyOnceWith(
+      rejected.error,
+      expect.objectContaining({ action: undefined, duration: Infinity }),
+    );
+    expect(detail.messages).toEqual([draft]);
+    expect(detail.messageStatus).toEqual({});
+    expect(store.getPendingMessages(DRAFT_THREAD_ID)).toEqual([]);
+    expect(actions.sendEmailAction).toHaveBeenCalledOnce();
+
+    store.loadDraft(draft);
+    store.onChange("body", "Edited reply");
+    actions.saveDraftAction.mockResolvedValueOnce({ ok: true, data: { ...draft, bodyText: "Edited reply" } });
+    await store.saveDraft();
+    expect(actions.saveDraftAction).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ threadId: DRAFT_THREAD_ID, body: "Edited reply" }),
+    );
+  });
+
+  it("leaves the other conversation alone when a draft is refused for good after somebody went on", async () => {
+    const pending = deferred<ReturnType<typeof failedWith>>();
+    actions.sendEmailAction.mockReturnValueOnce(pending.promise);
+    const { detail, draft, store } = openSavedDraft();
+    const sending = store.sendDraft(draft);
+    detail.thread.id = OTHER_THREAD_ID;
+    detail.messages = [];
+    store.initializeNewThread({
+      provider: MessagingProvider.google,
+      connectedAccountId: ACCOUNT_ID,
+      recipients: [{ identifier: "next@example.com", displayName: null }],
+    });
+
+    pending.resolve(failedWith("unipileProviderRejected"));
+    await sending;
+
+    expect(detail.messages).toEqual([]);
+    expect(store.newThreadTarget?.draftThreadId).toBeUndefined();
+    expect(store.getPendingMessages(DRAFT_THREAD_ID)).toEqual([]);
+    expect(toastZodErrorTree).toHaveBeenCalledOnce();
+  });
+
+  it("takes the notice away once the refused draft is sent again", async () => {
+    vi.mocked(toastZodErrorTree).mockReturnValueOnce(true);
+    actions.sendEmailAction
+      .mockResolvedValueOnce(failedWith("unipileProviderRejected"))
+      .mockResolvedValueOnce({ ok: true, data: sentResult(null) });
+    const { draft, store } = openSavedDraft();
+    await store.sendDraft(draft);
+    const notice = vi.mocked(toastZodErrorTree).mock.lastCall?.[1]?.id;
+
+    await store.sendDraft(draft);
+
+    expect(actions.sendEmailAction).toHaveBeenCalledTimes(2);
+    expect(notice).toBeDefined();
+    expect(toast.dismiss).toHaveBeenCalledWith(notice);
   });
 });
 
