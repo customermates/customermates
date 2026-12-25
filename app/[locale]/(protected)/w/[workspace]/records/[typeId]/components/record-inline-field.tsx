@@ -41,6 +41,7 @@ import { AppForm, AppFormProvider } from "@/components/forms/form-context";
 import { FormAutocompleteAvatar } from "@/components/forms/form-autocomplete-avatar";
 import { FormFooterActions } from "@/components/forms/form-footer-actions";
 import { SelectionOptionsSkeleton } from "@/components/forms/selection-loading";
+import { detectKeyboardPlatform, writesCharacter } from "@/components/keyboard/key-matching";
 import { toChipColor } from "@/constants/chip-colors";
 import { isInteractiveClick } from "@/components/data-view/is-interactive-click";
 import { useDataViewItemLayout } from "@/components/data-view/data-view-item-layout";
@@ -194,21 +195,24 @@ function selectInput(editor: HTMLElement | null) {
 }
 
 function startEditing(target: HTMLElement) {
-  const place = target.closest("td") ?? target;
+  const tableCell = target.closest("td");
   if (target.hasAttribute("data-edit-in-place")) flushSync(() => target.click());
   else if (target.matches(IN_PLACE_EDITOR_SELECTOR)) selectInput(target);
   else target.focus({ preventScroll: true });
-  place.scrollIntoView({ block: "nearest", inline: "nearest" });
+  (tableCell ?? document.activeElement)?.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
 
-function openOnLetter(records: RecordsStore, open: () => void) {
+function openOnLetter(records: RecordsStore, open: () => void, busy = false) {
   return (event: KeyboardEvent<HTMLElement>) => {
-    const { key, ctrlKey, metaKey, altKey, nativeEvent } = event;
-    if (key.length !== 1 || key === " " || ctrlKey || metaKey || altKey || nativeEvent.isComposing) return;
+    if (!writesCharacter(event.nativeEvent, detectKeyboardPlatform(navigator))) return;
     if (records.selectedIds.size > 0) return;
+    if (busy) {
+      event.preventDefault();
+      return;
+    }
     flushSync(open);
     const menu = document.activeElement?.closest('[role="menu"]');
-    menu?.dispatchEvent(new window.KeyboardEvent("keydown", { key, bubbles: true }));
+    menu?.dispatchEvent(new window.KeyboardEvent("keydown", { key: event.key, bubbles: true }));
   };
 }
 
@@ -521,7 +525,7 @@ const InlineSelect = observer(function InlineSelect({
           data-inline-edit={field.id}
           type="button"
           {...selectionHandlers(records, record)}
-          onKeyDown={busy ? undefined : openOnLetter(records, () => setOpen(true))}
+          onKeyDown={openOnLetter(records, () => setOpen(true), busy)}
         >
           {current === null ? <EmptyValueTarget /> : children}
         </button>

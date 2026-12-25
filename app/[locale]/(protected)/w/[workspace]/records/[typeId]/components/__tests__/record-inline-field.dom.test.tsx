@@ -49,7 +49,7 @@ let answerSave: (outcome: RecordFieldSaveOutcome) => void;
 const updateRecordField = vi.fn();
 const scrollIntoView = vi.fn();
 
-function List({ fields, rows }: { fields: RecordFieldView[]; rows: string[] }) {
+function List({ fields, rows, board = false }: { fields: RecordFieldView[]; rows: string[]; board?: boolean }) {
   const items = rows.map(
     (id) =>
       ({
@@ -71,6 +71,19 @@ function List({ fields, rows }: { fields: RecordFieldView[]; rows: string[] }) {
     rowChangedByOthers: () => null,
     updateRecordField,
   } as unknown as RecordsStore;
+  if (board) {
+    return (
+      <div data-slot="kanban-root">
+        {items.map((record) =>
+          fields.map((field) => (
+            <RecordInlineField key={record.id + field.id} field={field} record={record} records={records}>
+              {field.label}
+            </RecordInlineField>
+          )),
+        )}
+      </div>
+    );
+  }
   return (
     <table data-slot="table">
       <tbody>
@@ -105,11 +118,11 @@ function writeRemarks() {
 }
 
 function press(key: string, init: KeyboardEventInit = {}) {
+  const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init });
   act(() => {
-    document.activeElement?.dispatchEvent(
-      new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init }),
-    );
+    document.activeElement?.dispatchEvent(event);
   });
+  return event;
 }
 
 async function finishSaving() {
@@ -167,6 +180,18 @@ describe("a list cell that is being edited", () => {
     const [revealed] = scrollIntoView.mock.contexts;
     expect(revealed).toBe(document.activeElement?.closest("td"));
     expect(document.activeElement).toBe(cell(REFERENCE) ?? edit(REFERENCE));
+  });
+
+  it("brings the next field of a card into view with Tab", () => {
+    const fields = [textField(REMARKS, "Remarks"), textField(REFERENCE, "Reference")];
+    act(() => root.render(<List board fields={fields} rows={[RECORD]} />));
+    writeRemarks();
+    scrollIntoView.mockClear();
+    press("Tab");
+
+    expect(document.activeElement).toBe(cell(REFERENCE));
+    expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: "nearest", inline: "nearest" });
+    expect(scrollIntoView.mock.contexts).toEqual([cell(REFERENCE)]);
   });
 
   it("goes on to the next cell with Tab while the value is being saved", async () => {
@@ -265,9 +290,12 @@ describe("a list cell that is being edited", () => {
       expect(document.activeElement).toBe(edit(REFERENCE));
     };
 
-    it("puts the cursor into the field of the window as soon as a letter is typed", async () => {
+    it.each([
+      ["a letter is typed", "a", {}],
+      ["a letter is typed with AltGr", "ł", { ctrlKey: true, altKey: true, modifierAltGraph: true }],
+    ])("puts the cursor into the field of the window as soon as %s", async (_title, key, modifiers) => {
       goOnTo(names);
-      press("a");
+      press(key, modifiers);
 
       const field = document.activeElement;
       expect(field?.matches("input, textarea")).toBe(true);
@@ -285,7 +313,7 @@ describe("a list cell that is being edited", () => {
       expect(document.activeElement?.textContent).toBe("Gamma");
     });
 
-    it("keeps the cursor on the cell while the chosen option is saved and opens nothing until then", async () => {
+    it("keeps cursor and letters on the cell while the chosen option is saved and opens nothing until then", async () => {
       goOnTo(choice);
       await finishSaving();
       press("g");
@@ -300,7 +328,8 @@ describe("a list cell that is being edited", () => {
       expect(document.activeElement).toBe(edit(REFERENCE));
       expect(edit(REFERENCE)?.getAttribute("aria-busy")).toBe("true");
       press("Enter");
-      press("a");
+      expect(press("a").defaultPrevented).toBe(true);
+      expect(press("k", { ctrlKey: true }).defaultPrevented).toBe(false);
       expect(document.querySelector('[role="menu"]')).toBeNull();
 
       await finishSaving();
