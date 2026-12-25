@@ -255,7 +255,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
       if (!row) throw new Error("A selected record must be reloaded before it can be changed.");
       return {
         ref: { typeId: row.ref.typeId, recordId: row.ref.recordId },
-        expectedVersion: row.version,
+        expectedVersion: this.versionAfterOwnChanges(row),
       };
     });
   }

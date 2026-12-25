@@ -161,7 +161,14 @@ const RecordsPageViewContent = observer(function RecordsPageView({
         <RowActions
           name={name}
           onDelete={
-            canDelete ? () => deletion.requestDeletion(record, store.presentation.model.revision, name) : undefined
+            canDelete
+              ? () =>
+                  deletion.requestDeletion(
+                    { ...record, version: store.versionAfterOwnChanges(record) },
+                    store.presentation.model.revision,
+                    name,
+                  )
+              : undefined
           }
           onOpen={(returnFocusTo) => openRecord(record, returnFocusTo)}
         />

@@ -525,6 +525,48 @@ test("keeps what is typed into four cells of two rows with the keyboard while th
   expect(errors).toEqual([]);
 });
 
+test("offers to delete a row right after its cell was changed, alone and as a selection, while the list is still read again", async ({
+  page,
+  companyId,
+}) => {
+  desktopOnly("Cells are edited in the desktop table; phone rows render no table cells");
+  const typeId = presetId(companyId, "service");
+  await createRecord(page, companyId, "service", { name: "Setup" });
+  await page.goto(companyPath(companyId, `/records/${typeId}`));
+  await expect(page.locator("#records-add")).toBeEnabled();
+  await page.waitForLoadState("networkidle");
+  const errors = collectPageErrors(page);
+  const question = page.getByRole("alertdialog");
+  const changeName = async (value: string) => {
+    const saved = page.waitForResponse((response) =>
+      invokesServerAction(response.request(), serverActionIds(RECORD_ACTIONS, "mutateRecordAction")),
+    );
+    await openFirstCell(page.locator("tbody [data-row-id]"));
+    await typeOverCell(page, value);
+    const releaseList = await holdServerActions(page, serverActionIds(RECORD_ACTIONS, "getRecordPresentationAction"));
+    await page.keyboard.press("Enter");
+    await (await saved).finished();
+    return releaseList;
+  };
+
+  const releaseFirst = await changeName("Setup on site");
+  await runRowAction(page, recordItem(page, "Setup"), "Setup", "Delete");
+  releaseFirst();
+  await expect(question).toContainText("Services: 1");
+  await question.getByRole("button", { name: "Cancel", exact: true }).click();
+  await expect(question).toHaveCount(0);
+  await expect(recordItem(page, "Setup on site")).toBeVisible();
+
+  const releaseSecond = await changeName("Setup and training");
+  await recordItem(page, "Setup on site").getByRole("checkbox").click();
+  await page.locator("#mass-delete").click();
+  releaseSecond();
+  await question.getByRole("button", { name: "Delete", exact: true }).click();
+
+  await expect(page.locator("tbody [data-row-id]")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test("keeps what is typed into the list inside a record while the record around it is read again", async ({
   page,
   database,
