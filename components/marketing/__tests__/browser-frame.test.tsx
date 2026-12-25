@@ -15,6 +15,7 @@ vi.mock("next-intl", () => ({
   useTranslations: () => (key: string) => key,
 }));
 
+import { HIT_HEIGHT_CLASS } from "@/components/ui/hit-area";
 import { DEMO_READY_MESSAGE } from "@/core/marketing/demo-ready-message";
 
 import { LIVE_DEMO_PATIENCE_MS } from "../live-demo-frame";
@@ -222,6 +223,7 @@ describe("BrowserFrame", () => {
     expect(offer?.textContent).toContain("slow");
     expect(offer?.querySelector("a")?.href).toBe(DASHBOARD);
     expect(offer?.querySelector("a")?.rel).toBe("nofollow noopener noreferrer");
+    expect(offer?.querySelector("a")?.className).toContain(HIT_HEIGHT_CLASS);
     expect(host.querySelector("iframe")?.classList).toContain("opacity-0");
     expect(picture(host).getAttribute("aria-hidden")).toBeNull();
 
