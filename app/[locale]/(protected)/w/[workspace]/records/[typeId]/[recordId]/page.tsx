@@ -1,11 +1,16 @@
-import { Suspense } from "react";
+import type { Metadata } from "next";
+
+import { cache, Suspense } from "react";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import { isPrefetch, openedTitle } from "@/core/navigation/next/page-title";
 import { interactorFailureKind, type InteractorOutcome } from "@/core/validation/validation.utils";
 import type { RecordEditorResult } from "@/features/records/get-record-editor.interactor";
 import type { RecordRef } from "@/features/records/record-model.schema";
 import type { TrashedRecordInfo } from "@/features/trash/trash.schema";
 import { RecordRefSchema } from "@/features/records/record-model.schema";
-import { getGetRecordEditorInteractor, getGetRecordInteractor, getGetTrashedRecordInteractor } from "@/core/di";
+import { recordDisplayName } from "@/features/records/record-display-name";
+import { getGetRecordEditorInteractor, getGetRecordHeadingInteractor, getGetTrashedRecordInteractor } from "@/core/di";
 import { requireAccess } from "@/features/auth/next/require";
 import { PageContainer } from "@/components/shared/page-container";
 import { EntityDetailRouteLoading } from "@/components/entity-detail/entity-detail-route-loading";
@@ -14,6 +19,8 @@ import { getOptionalP13n } from "@/features/p13n/next/get-optional-p13n";
 import { RecordDetailPage } from "../components/record-detail-page";
 import { recordDetailKey } from "@/features/records/record-detail-layout.schema";
 import { recordPanelsP13nId, recordPanelWidths } from "../components/record-panels-personalization";
+
+type Props = { params: Promise<{ typeId: string; recordId: string }> };
 
 async function recordOrTrashed(
   editor: InteractorOutcome<RecordEditorResult>,
@@ -28,14 +35,31 @@ async function recordOrTrashed(
   throw editor.error;
 }
 
+const readHeading = cache((typeId: string, recordId: string) =>
+  getGetRecordHeadingInteractor().invoke({ typeId, recordId }),
+);
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const t = await getTranslations();
+  const page = { title: t("RecordModel.records") };
+  const { typeId, recordId } = await params;
+  const parsed = RecordRefSchema.safeParse({ typeId, recordId });
+  if (!parsed.success || (await isPrefetch())) return page;
+  await requireAccess();
+  const heading = await readHeading(parsed.data.typeId, parsed.data.recordId);
+  if (!heading.ok) return page;
+  const { title, label, pluralLabel } = heading.data;
+  return { title: openedTitle(recordDisplayName(title, label, t), pluralLabel) };
+}
+
 async function recordExists(ref: RecordRef): Promise<boolean> {
-  const found = await getGetRecordInteractor().invoke(ref);
+  const found = await readHeading(ref.typeId, ref.recordId);
   if (found.ok || interactorFailureKind(found.error) !== "not_found") return true;
   const trashed = await getGetTrashedRecordInteractor().invoke(ref);
   return trashed.ok || interactorFailureKind(trashed.error) !== "not_found";
 }
 
-export default async function RecordPage({ params }: { params: Promise<{ typeId: string; recordId: string }> }) {
+export default async function RecordPage({ params }: Props) {
   await requireAccess();
   const { typeId, recordId } = await params;
   const parsed = RecordRefSchema.safeParse({ typeId, recordId });

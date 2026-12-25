@@ -173,6 +173,7 @@ import { GetTrashedRecordInteractor } from "@/features/trash/get-trashed-record.
 import { QueryRecordMeasureInteractor } from "@/features/records/query-record-measure.interactor";
 import { QueryRecordsInteractor } from "@/features/records/query-records.interactor";
 import { GetRecordInteractor } from "@/features/records/get-record.interactor";
+import { GetRecordHeadingInteractor } from "@/features/records/get-record-heading.interactor";
 import { RecordAccessPolicy } from "@/features/records/record-access";
 import { PermissionService } from "@/core/base/permission.service";
 import { RecordCalculationService } from "@/features/records/record-calculation.service";
@@ -826,6 +827,8 @@ export const getImportRecordsInteractor = () =>
 export const getImportSpreadsheetInteractor = () =>
   new ImportSpreadsheetInteractor(getRecordRepo(), getQueryRecordsInteractor(), getImportRecordsInteractor());
 export const getGetRecordInteractor = () => new GetRecordInteractor(getRecordRepo(), getRecordAccessPolicy());
+export const getGetRecordHeadingInteractor = () =>
+  new GetRecordHeadingInteractor(getRecordRepo(), getRecordAccessPolicy());
 export const getEmbeddedSublistReader = () => new EmbeddedSublistReader(getQueryRecordsInteractor(), getP13nRepo());
 export const getGetRecordEditorInteractor = () =>
   new GetRecordEditorInteractor(

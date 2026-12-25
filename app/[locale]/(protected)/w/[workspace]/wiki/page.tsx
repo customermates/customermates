@@ -6,6 +6,7 @@ import { PageContainer } from "@/components/shared/page-container";
 import * as ErrorReporter from "@/core/observability/server";
 import { getGetWikiGraphInteractor, getGetWikiHomepageSetupStateInteractor, getGetWikiPageInteractor } from "@/core/di";
 import { unwrapPage } from "@/core/validation/next/unwrap-page";
+import { pageTitle } from "@/core/navigation/next/page-title";
 import { requireAccess } from "@/features/auth/next/require";
 import { getOptionalP13n } from "@/features/p13n/next/get-optional-p13n";
 import { readP13nSettings, WIKI_LAYOUT_P13N_ID } from "@/features/p13n/p13n-settings.schema";
@@ -29,6 +30,8 @@ async function loadGraph(): Promise<WikiGraph | null> {
     return null;
   }
 }
+
+export const generateMetadata = pageTitle("NavigationBar.wiki");
 
 export default async function WikiPage({ searchParams }: Props) {
   await requireAccess({ resource: Resource.wiki });

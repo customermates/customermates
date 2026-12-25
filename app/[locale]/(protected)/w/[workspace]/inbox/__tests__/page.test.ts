@@ -39,7 +39,7 @@ vi.mock("../components/inbox-list", () => ({ InboxList: "inbox-list" }));
 vi.mock("../components/inbox-surface", () => ({ InboxSurface: "inbox-surface" }));
 vi.mock("../components/thread-panel", () => ({ ThreadPanel: "thread-panel" }));
 
-import InboxPage from "../page";
+import InboxPage, { generateMetadata } from "../page";
 
 const threadId = "17000000-0000-4000-8000-000000000015";
 
@@ -50,6 +50,34 @@ async function renderPage() {
     children: ReactElement<Record<string, unknown>>;
   }>;
 }
+
+describe("the title of the browser tab", () => {
+  const title = (params: Record<string, string>) => generateMetadata({ searchParams: Promise.resolve(params) });
+
+  it("names the open conversation and the page", async () => {
+    mocks.getThread.mockResolvedValue(
+      state({
+        thread: {
+          type: "single",
+          name: null,
+          subject: "Offer for spring",
+          provider: "google",
+          participants: [],
+          isOwner: true,
+        },
+      }),
+    );
+
+    expect(await title({ threadId })).toEqual({ title: "Offer for spring · NavigationBar.inbox" });
+  });
+
+  it("names the page while no conversation is open or it cannot be read", async () => {
+    mocks.getThread.mockResolvedValue({ ok: false, error: createZodError("threadNotFound") });
+
+    expect(await title({})).toEqual({ title: "NavigationBar.inbox" });
+    expect(await title({ threadId })).toEqual({ title: "NavigationBar.inbox" });
+  });
+});
 
 describe("InboxPage subscription lock", () => {
   beforeEach(() => {
