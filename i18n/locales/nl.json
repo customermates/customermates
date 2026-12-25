@@ -4637,7 +4637,7 @@
       },
       "emailCount": "{current} van {max} e-mailadressen · scheid ze met een komma of druk op Enter",
       "emailPlaceholder": "collega@voorbeeld.nl",
-      "linkDescription": "Iedereen met deze link kan vragen om lid te worden van je werkruimte. Een beheerder moet het verzoek goedkeuren. De link is 7 dagen geldig.",
+      "linkDescription": "Iedereen met deze link kan vragen om lid te worden van je werkruimte. De link is 7 dagen geldig.",
       "linkFailed": "De uitnodigingslink kon niet worden aangemaakt.",
       "loadingLink": "Link wordt gegenereerd…",
       "send": "Uitnodigingen versturen",

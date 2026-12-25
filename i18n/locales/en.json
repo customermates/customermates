@@ -4637,7 +4637,7 @@
       },
       "emailCount": "{current} of {max} emails · separate with a comma or press Enter",
       "emailPlaceholder": "colleague@example.com",
-      "linkDescription": "Anyone with this link can ask to join your workspace. An admin has to approve them. The link is valid for 7 days.",
+      "linkDescription": "Anyone with this link can ask to join your workspace. The link is valid for 7 days.",
       "linkFailed": "Could not create the invitation link.",
       "loadingLink": "Generating link…",
       "send": "Send invitations",

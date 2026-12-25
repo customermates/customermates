@@ -4637,7 +4637,7 @@
       },
       "emailCount": "{current} sur {max} adresses · séparez-les par une virgule ou appuyez sur Entrée",
       "emailPlaceholder": "collegue@example.com",
-      "linkDescription": "Toute personne disposant de ce lien peut demander à rejoindre votre espace de travail. Un administrateur doit l’approuver. Le lien est valable pendant 7 jours.",
+      "linkDescription": "Toute personne disposant de ce lien peut demander à rejoindre votre espace de travail. Le lien est valable pendant 7 jours.",
       "linkFailed": "Impossible de créer le lien d’invitation.",
       "loadingLink": "Génération du lien…",
       "send": "Envoyer les invitations",

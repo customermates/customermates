@@ -4637,7 +4637,7 @@
       },
       "emailCount": "{current} z {max} adresów e-mail · oddziel przecinkiem lub naciśnij Enter",
       "emailPlaceholder": "kolega@example.com",
-      "linkDescription": "Każdy, kto ma ten link, może poprosić o dołączenie do Twojej przestrzeni roboczej. Administrator musi zatwierdzić prośbę. Link jest ważny przez 7 dni.",
+      "linkDescription": "Każdy, kto ma ten link, może poprosić o dołączenie do Twojej przestrzeni roboczej. Link jest ważny przez 7 dni.",
       "linkFailed": "Nie udało się utworzyć linku zaproszenia.",
       "loadingLink": "Generowanie linku…",
       "send": "Wyślij zaproszenia",
