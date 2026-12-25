@@ -7598,10 +7598,18 @@
       "showMore": "Pokaż jeszcze {count}",
       "showPlan": "Pokaż mój plan"
     },
+    "optionHints": {
+      "existingData": {
+        "empty": "Twoje listy pozostaną puste.",
+        "ownList": "Import otworzy się, gdy tylko Twoja przestrzeń robocza będzie gotowa.",
+        "sampleData": "Aby od razu wszystko wypróbować."
+      }
+    },
     "options": {
       "existingData": {
-        "empty": "Nie, zacznij bez rekordów",
-        "sampleData": "Tak, dodaj przykłady"
+        "empty": "Na razie nic",
+        "ownList": "Moja własna lista (Excel lub CSV)",
+        "sampleData": "Przykładowe rekordy"
       },
       "pricing": {
         "fixedPrice": "Stała cena za zlecenie",
@@ -7648,12 +7656,10 @@
         "underMinute": "Zostało mniej niż minuta"
       },
       "rows": {
-        "examples": "Przykładowe rekordy",
-        "no": "Nie",
         "pricing": "Sposób rozliczania",
+        "start": "Na początek",
         "steps": "{count, plural, one {# etap} few {# etapy} many {# etapów} other {# etapu}}",
-        "workWith": "Pracujesz z",
-        "yes": "Tak"
+        "workWith": "Pracujesz z"
       },
       "subtitle": "Nic nie powstanie, dopóki nie potwierdzisz.",
       "title": "Twoja przestrzeń robocza, gotowa do zbudowania",
@@ -7670,9 +7676,7 @@
         "label": "Waluta"
       },
       "existingData": {
-        "description": "Aby od razu wszystko wypróbować.",
-        "label": "Dodaj przykładowe rekordy",
-        "title": "Czy Mate ma dodać przykładowe rekordy?"
+        "label": "Od czego ma zacząć się Twoja przestrzeń robocza?"
       },
       "language": {
         "label": "Język"

@@ -7598,10 +7598,18 @@
       "showMore": "Show {count} more",
       "showPlan": "Show my plan"
     },
+    "optionHints": {
+      "existingData": {
+        "empty": "Your lists stay empty.",
+        "ownList": "The import opens as soon as your workspace is ready.",
+        "sampleData": "So you can click around right away."
+      }
+    },
     "options": {
       "existingData": {
-        "empty": "No, start without records",
-        "sampleData": "Yes, add examples"
+        "empty": "Nothing yet",
+        "ownList": "My own list (Excel or CSV)",
+        "sampleData": "Example records"
       },
       "pricing": {
         "fixedPrice": "A fixed price per job",
@@ -7648,12 +7656,10 @@
         "underMinute": "Less than a minute left"
       },
       "rows": {
-        "examples": "Example records",
-        "no": "No",
         "pricing": "How you charge",
+        "start": "Starts with",
         "steps": "{count, plural, one {# step} other {# steps}}",
-        "workWith": "You work with",
-        "yes": "Yes"
+        "workWith": "You work with"
       },
       "subtitle": "Nothing is built until you confirm.",
       "title": "Your workspace, ready to build",
@@ -7670,9 +7676,7 @@
         "label": "Currency"
       },
       "existingData": {
-        "description": "So you can click around right away.",
-        "label": "Add example records",
-        "title": "Should Mate add example records?"
+        "label": "What should your workspace start with?"
       },
       "language": {
         "label": "Language"

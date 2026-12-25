@@ -4,6 +4,7 @@ import type { Page } from "@playwright/test";
 import type { Client } from "pg";
 import type { BrowserWorkspace } from "./workspace";
 
+import { presetId } from "../../features/records/crm-preset";
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { moveWithKeyboard } from "./keyboard-drag";
@@ -135,8 +136,12 @@ test("the Mate path asks four questions one per screen and shows a short plan be
 
   await expect(heading(page, setup.questions.pricing.label)).toBeVisible();
   await clickHydrated(page.locator("#setup-pricing-timeBased"));
-  const examples = page.locator("#setup-existingData");
-  await expect(examples).toBeChecked();
+  const start = page.getByRole("radiogroup", { name: setup.questions.existingData.label, exact: true });
+  await expect(start.getByRole("radio")).toHaveCount(3);
+  await expect(page.locator("#setup-existingData-sampleData")).toBeChecked();
+  await clickHydrated(page.locator("#setup-existingData-ownList"));
+  await expect(page.locator("#setup-existingData-ownList")).toBeChecked();
+  await page.screenshot({ path: testInfo.outputPath("setup-question-start.png"), fullPage: true });
   await expect(page.locator("#setup-question-continue")).toHaveText(setup.interview.showPlan);
   await clickHydrated(page.locator("#setup-question-continue"));
 
@@ -148,7 +153,7 @@ test("the Mate path asks four questions one per screen and shows a short plan be
   await expect(review).toContainText(setup.options.workWith.clients);
   await expect(review).toContainText("5 steps");
   await expect(review).toContainText(setup.options.pricing.timeBased);
-  await expect(review).toContainText(setup.plan.rows.yes);
+  await expect(review).toContainText(setup.options.existingData.ownList);
   await expect(page.locator("#setup-plan-change-pipeline")).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("setup-plan-summary.png"), fullPage: true });
 
@@ -160,7 +165,7 @@ test("the Mate path asks four questions one per screen and shows a short plan be
        FROM "WorkspaceSetup" WHERE "companyId"=$1`,
     [companyId],
   );
-  expect(rows).toEqual([{ workWith: "clients", mainSteps: 5, language: "en", existingData: "sampleData" }]);
+  expect(rows).toEqual([{ workWith: "clients", mainSteps: 5, language: "en", existingData: "ownList" }]);
   expect(await onboardingState(database, companyId)).toEqual([{ wizard: null, setup: null }]);
   const lists = await database.query('SELECT 1 FROM "RecordTypeDefinition" WHERE "companyId"=$1', [companyId]);
   expect(lists.rowCount).toBe(0);
@@ -279,6 +284,56 @@ test("after the build a team is asked to invite, then to connect the inbox, and 
   await clickHydrated(page.locator("#onboarding-channel-skip"));
   await expect(page).toHaveURL(appUrlPattern(await workspaceSlugOf(database, companyId), "/dashboard$"));
   await dashboardLoaded(page);
+  expect(await onboardingState(database, companyId)).toEqual([{ wizard: expect.any(Date), setup: expect.any(Date) }]);
+  expect(errors).toEqual([]);
+});
+
+test("an owner who starts with an own list lands in the import of the contacts once the lists are there", async ({
+  page,
+  database,
+  workspace,
+}, testInfo) => {
+  const errors = collectPageErrors(page);
+  const companyId = await openWorkspaceWithTeam(page, database, workspace, uniqueWorkspaceName("Own List"), "solo");
+  await completeSetupStepInDatabase(page);
+  const phases = (dataModel: string) =>
+    JSON.stringify(
+      Object.fromEntries(
+        ["knowledgeBase", "dataModel", "views", "records", "dashboard"].map((key) => {
+          const status = key === "dataModel" ? dataModel : "completed";
+          const now = new Date().toISOString();
+          return [
+            key,
+            { status, error: null, attempts: 1, retryFrom: 0, claimedAt: now, startedAt: now, finishedAt: null },
+          ];
+        }),
+      ),
+    );
+  await database.query(
+    `UPDATE "WorkspaceSetup" SET status='building', "confirmedAt"=NOW(), phases=$2::jsonb,
+       answers=jsonb_set(answers,'{existingData}','{"source":"user","confidence":1,"value":{"format":"singleChoice","value":"ownList"}}')
+     WHERE "companyId"=$1`,
+    [companyId, phases("running")],
+  );
+  await page.reload();
+  await expect(heading(page, steps.channel.title)).toBeVisible();
+  await clickHydrated(page.locator("#onboarding-channel-skip"));
+
+  await expect(heading(page, steps.finish.title)).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath("setup-own-list-waiting.png"), fullPage: true });
+  expect(await onboardingState(database, companyId)).toEqual([{ wizard: null, setup: expect.any(Date) }]);
+
+  await database.query('UPDATE "WorkspaceSetup" SET phases=$2::jsonb WHERE "companyId"=$1', [
+    companyId,
+    phases("completed"),
+  ]);
+  const contacts = presetId(companyId, "contact");
+  await expect(page).toHaveURL(
+    appUrlPattern(await workspaceSlugOf(database, companyId), `/records/${contacts}(?:\\?.*)?$`),
+    { timeout: 30_000 },
+  );
+  await expect(page.getByRole("dialog").locator('input[type="file"]')).toBeAttached();
+  await page.screenshot({ path: testInfo.outputPath("setup-own-list-import.png"), fullPage: true });
   expect(await onboardingState(database, companyId)).toEqual([{ wizard: expect.any(Date), setup: expect.any(Date) }]);
   expect(errors).toEqual([]);
 });

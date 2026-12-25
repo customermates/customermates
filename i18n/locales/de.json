@@ -7598,10 +7598,18 @@
       "showMore": "{count} weitere anzeigen",
       "showPlan": "Meinen Plan zeigen"
     },
+    "optionHints": {
+      "existingData": {
+        "empty": "Deine Listen bleiben leer.",
+        "ownList": "Der Import öffnet sich, sobald dein Workspace fertig ist.",
+        "sampleData": "Damit du sofort alles ausprobieren kannst."
+      }
+    },
     "options": {
       "existingData": {
-        "empty": "Nein, ohne Datensätze starten",
-        "sampleData": "Ja, Beispiele anlegen"
+        "empty": "Noch nichts",
+        "ownList": "Meine eigene Liste (Excel oder CSV)",
+        "sampleData": "Beispieldatensätze"
       },
       "pricing": {
         "fixedPrice": "Ein Festpreis pro Auftrag",
@@ -7648,12 +7656,10 @@
         "underMinute": "Noch weniger als eine Minute"
       },
       "rows": {
-        "examples": "Beispieldatensätze",
-        "no": "Nein",
         "pricing": "Abrechnung",
+        "start": "Startet mit",
         "steps": "{count, plural, one {# Schritt} other {# Schritte}}",
-        "workWith": "Du arbeitest mit",
-        "yes": "Ja"
+        "workWith": "Du arbeitest mit"
       },
       "subtitle": "Es wird nichts angelegt, bevor du bestätigst.",
       "title": "Dein Workspace, bereit zum Aufbau",
@@ -7670,9 +7676,7 @@
         "label": "Währung"
       },
       "existingData": {
-        "description": "Damit du sofort alles ausprobieren kannst.",
-        "label": "Beispieldatensätze anlegen",
-        "title": "Soll Mate Beispieldatensätze anlegen?"
+        "label": "Womit soll dein Workspace starten?"
       },
       "language": {
         "label": "Sprache"

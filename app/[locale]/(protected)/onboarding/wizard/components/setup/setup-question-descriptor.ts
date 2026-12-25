@@ -4,7 +4,7 @@ import type { SetupOption, SetupOptionSource, SetupQuestionPart } from "@/featur
 
 import { setupOptionVisible } from "@/features/workspace-setup/setup-interview";
 
-export type SetupChoice = { id: string; label: string };
+export type SetupChoice = { id: string; label: string; hint?: string };
 
 type DescriptorBase = { id: string; label: string; optional: boolean };
 
@@ -27,7 +27,11 @@ export function partDescriptor(
   const choices = (options: SetupOption[]) =>
     options
       .filter((option) => setupOptionVisible(option, answers))
-      .map((option) => ({ id: option.id, label: t(option.labelKey) }));
+      .map((option) => ({
+        id: option.id,
+        label: t(option.labelKey),
+        ...(option.descriptionKey ? { hint: t(option.descriptionKey) } : {}),
+      }));
   switch (part.format) {
     case "singleChoice":
       return {

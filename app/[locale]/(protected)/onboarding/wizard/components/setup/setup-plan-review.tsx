@@ -116,8 +116,6 @@ export const SetupPlanReview = observer(function SetupPlanReview() {
   const label = useChoiceLabel();
   const plan = store.setup?.plan.plan ?? null;
   const steps = store.answers.mainSteps?.value;
-  const examples = store.answers.existingData?.value;
-  const withExamples = examples?.format !== "singleChoice" || examples.value === "sampleData";
   const rows: Row[] = [
     {
       key: "workWith",
@@ -158,9 +156,9 @@ export const SetupPlanReview = observer(function SetupPlanReview() {
         ]
       : []),
     {
-      key: "examples",
-      label: t("WorkspaceSetup.plan.rows.examples"),
-      value: withExamples ? t("WorkspaceSetup.plan.rows.yes") : t("WorkspaceSetup.plan.rows.no"),
+      key: "start",
+      label: t("WorkspaceSetup.plan.rows.start"),
+      value: label("existingData") ?? "",
       question: "charge",
     },
   ];

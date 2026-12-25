@@ -7598,10 +7598,18 @@
       "showMore": "Mostra altri {count}",
       "showPlan": "Mostra il mio piano"
     },
+    "optionHints": {
+      "existingData": {
+        "empty": "Le tue liste restano vuote.",
+        "ownList": "L’importazione si apre non appena il tuo spazio di lavoro è pronto.",
+        "sampleData": "Così puoi provare tutto subito."
+      }
+    },
     "options": {
       "existingData": {
-        "empty": "No, inizia senza record",
-        "sampleData": "Sì, aggiungi esempi"
+        "empty": "Ancora niente",
+        "ownList": "La mia lista (Excel o CSV)",
+        "sampleData": "Record di esempio"
       },
       "pricing": {
         "fixedPrice": "Un prezzo fisso per lavoro",
@@ -7648,12 +7656,10 @@
         "underMinute": "Manca meno di un minuto"
       },
       "rows": {
-        "examples": "Record di esempio",
-        "no": "No",
         "pricing": "Come fatturi",
+        "start": "Inizia con",
         "steps": "{count, plural, one {# fase} other {# fasi}}",
-        "workWith": "Lavori con",
-        "yes": "Sì"
+        "workWith": "Lavori con"
       },
       "subtitle": "Non viene costruito nulla finché non confermi.",
       "title": "Il tuo spazio di lavoro, pronto da costruire",
@@ -7670,9 +7676,7 @@
         "label": "Valuta"
       },
       "existingData": {
-        "description": "Così puoi provare tutto subito.",
-        "label": "Aggiungi record di esempio",
-        "title": "Mate deve aggiungere record di esempio?"
+        "label": "Con cosa deve iniziare il tuo spazio di lavoro?"
       },
       "language": {
         "label": "Lingua"

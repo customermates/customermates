@@ -760,8 +760,7 @@ export class WorkspaceSetupBuildService extends UserAccessor {
   }
 
   private async recordsPhase(setup: WorkspaceSetupRecord, plan: SetupPlan, giveUp: boolean): Promise<PhaseOutcome> {
-    const choice = setupDataChoice(setup.answers);
-    if (choice === "empty") return { status: "skipped" };
+    if (setupDataChoice(setup.answers) !== "sampleData") return { status: "skipped" };
     return this.sampleRecords(setup, plan, giveUp);
   }
 

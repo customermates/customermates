@@ -1381,7 +1381,11 @@ export const getUpdateUserDetailsInteractor = () =>
   new UpdateUserDetailsInteractor(getUserRepo(), getEventService(), getAuthService());
 
 export const getCompleteOnboardingWizardInteractor = () =>
-  new CompleteOnboardingWizardInteractor(getUserRepo(), getRouteGuardService());
+  new CompleteOnboardingWizardInteractor(
+    getUserRepo(),
+    getRouteGuardService(),
+    new OwnListImport(getWorkspaceSetupRepo(), getRecordSuggestionSignals()),
+  );
 export const getCompleteOnboardingSetupStepInteractor = () =>
   new CompleteOnboardingSetupStepInteractor(getUserRepo(), getRouteGuardService(), getOnboardingFunnelRepo());
 
@@ -2932,6 +2936,7 @@ export const getPostalCodeService = () =>
 const getAddressCheckService = () => new AddressCheckService(getPostalCodeService());
 export const getCheckAddressInteractor = () => new CheckAddressInteractor(getAddressCheckService());
 
+import { OwnListImport } from "@/ee/workspace-setup/own-list-import";
 import { PrismaWorkspaceSetupRepo } from "@/ee/workspace-setup/prisma-workspace-setup.repository";
 import { WorkspaceSetupModelService } from "@/ee/workspace-setup/workspace-setup-model.service";
 import { WORKSPACE_SETUP_BUDGETS, type WorkspaceSetupBudgetKind } from "@/ee/workspace-setup/workspace-setup-spend";

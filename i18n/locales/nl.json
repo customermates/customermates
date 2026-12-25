@@ -7598,10 +7598,18 @@
       "showMore": "Nog {count} tonen",
       "showPlan": "Mijn plan tonen"
     },
+    "optionHints": {
+      "existingData": {
+        "empty": "Je lijsten blijven leeg.",
+        "ownList": "De import opent zodra je werkruimte klaar is.",
+        "sampleData": "Zo kun je meteen alles uitproberen."
+      }
+    },
     "options": {
       "existingData": {
-        "empty": "Nee, beginnen zonder records",
-        "sampleData": "Ja, voorbeelden toevoegen"
+        "empty": "Nog niets",
+        "ownList": "Mijn eigen lijst (Excel of CSV)",
+        "sampleData": "Voorbeeldrecords"
       },
       "pricing": {
         "fixedPrice": "Een vaste prijs per opdracht",
@@ -7648,12 +7656,10 @@
         "underMinute": "Nog minder dan een minuut"
       },
       "rows": {
-        "examples": "Voorbeeldrecords",
-        "no": "Nee",
         "pricing": "Hoe je rekent",
+        "start": "Begint met",
         "steps": "{count, plural, one {# stap} other {# stappen}}",
-        "workWith": "Je werkt met",
-        "yes": "Ja"
+        "workWith": "Je werkt met"
       },
       "subtitle": "Er wordt niets gebouwd voordat je bevestigt.",
       "title": "Je werkruimte, klaar om te bouwen",
@@ -7670,9 +7676,7 @@
         "label": "Valuta"
       },
       "existingData": {
-        "description": "Zo kun je meteen alles uitproberen.",
-        "label": "Voorbeeldrecords toevoegen",
-        "title": "Moet Mate voorbeeldrecords toevoegen?"
+        "label": "Waarmee moet je werkruimte beginnen?"
       },
       "language": {
         "label": "Taal"

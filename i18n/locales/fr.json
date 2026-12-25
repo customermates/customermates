@@ -7598,10 +7598,18 @@
       "showMore": "Afficher {count} de plus",
       "showPlan": "Voir mon plan"
     },
+    "optionHints": {
+      "existingData": {
+        "empty": "Vos listes restent vides.",
+        "ownList": "L’import s’ouvre dès que votre espace de travail est prêt.",
+        "sampleData": "Pour pouvoir tout essayer tout de suite."
+      }
+    },
     "options": {
       "existingData": {
-        "empty": "Non, commencer sans données",
-        "sampleData": "Oui, ajouter des exemples"
+        "empty": "Rien pour l’instant",
+        "ownList": "Ma propre liste (Excel ou CSV)",
+        "sampleData": "Des exemples"
       },
       "pricing": {
         "fixedPrice": "Un prix fixe par mission",
@@ -7648,12 +7656,10 @@
         "underMinute": "Moins d’une minute restante"
       },
       "rows": {
-        "examples": "Exemples",
-        "no": "Non",
         "pricing": "Votre facturation",
+        "start": "Démarre avec",
         "steps": "{count, plural, one {# étape} other {# étapes}}",
-        "workWith": "Vous travaillez avec",
-        "yes": "Oui"
+        "workWith": "Vous travaillez avec"
       },
       "subtitle": "Rien n’est construit avant votre confirmation.",
       "title": "Votre espace de travail, prêt à être construit",
@@ -7670,9 +7676,7 @@
         "label": "Devise"
       },
       "existingData": {
-        "description": "Pour pouvoir tout essayer tout de suite.",
-        "label": "Ajouter des exemples",
-        "title": "Mate doit-il ajouter des exemples\u00a0?"
+        "label": "Avec quoi votre espace de travail doit-il démarrer\u00a0?"
       },
       "language": {
         "label": "Langue"
