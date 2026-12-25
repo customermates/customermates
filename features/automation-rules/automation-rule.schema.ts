@@ -5,7 +5,6 @@ import { z } from "zod";
 import { AutomationRunStatus, AutomationTriggerKind, Status } from "@/generated/prisma";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { NOTIFICATION_KINDS } from "@/features/notifications/notification.schema";
-import { TimeZoneSchema } from "@/core/utils/time-zone";
 import { AGENT_RUNTIMES } from "@/core/types/automation-values";
 import {
   MIN_ROUTINE_INTERVAL_MINUTES,
@@ -13,6 +12,7 @@ import {
   smallestIntervalMinutes,
 } from "@/ee/routines/routine-schedule";
 import { zx } from "@/core/validation/validation.utils";
+import { TimeZoneSchema } from "@/core/validation/time-zone.schema";
 import { RecordFieldAssignmentSchema, RecordScalarSchema } from "@/features/records/record-model.schema";
 
 export const AUTOMATION_RULE_NAME_MAX_CHARS = 120;
