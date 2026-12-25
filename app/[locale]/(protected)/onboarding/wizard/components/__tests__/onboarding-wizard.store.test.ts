@@ -236,6 +236,25 @@ describe("finishing", () => {
     expect(assign).toHaveBeenCalledWith("/de/dashboard");
   });
 
+  it.each([
+    [true, 1],
+    [false, 0],
+  ])("completes the wizard for an AI app and opens its page, channel skipped: %s", async (skipped, records) => {
+    const store = makeStore();
+    store.initialize(2, "owner-a", { step: "channel", inviteTab: "link" }, true, WORKSPACE, SOLO);
+    await store.connectAgent(skipped);
+    expect(channelActions.recordChannelSkippedAction).toHaveBeenCalledTimes(records);
+    expect(actions.completeOnboardingWizardAction).toHaveBeenCalledTimes(1);
+    expect(assign).toHaveBeenCalledExactlyOnceWith("/de/connect-agent");
+  });
+
+  it("opens the page for an AI app only from the inbox step", async () => {
+    const store = makeStore();
+    store.initialize(1, "owner-a", undefined, true, WORKSPACE, SOLO);
+    await store.connectAgent(true);
+    expect(actions.completeOnboardingWizardAction).not.toHaveBeenCalled();
+  });
+
   it("stays when completing fails", async () => {
     actions.completeOnboardingWizardAction.mockResolvedValueOnce({ ok: false, failure: { kind: "validation" } });
     const store = makeStore();

@@ -4581,6 +4581,7 @@
     "change": "Ändern",
     "channel": {
       "addAnother": "Füge einen weiteren Kanal hinzu, wenn deine Kunden dir auch woanders schreiben.",
+      "agent": "Arbeitest du mit Claude oder ChatGPT? <connect>Jetzt verbinden</connect>",
       "captions": {
         "google": "Dein Google-Postfach, standardmäßig nur für dich sichtbar",
         "imap": "Jedes andere Postfach, standardmäßig nur für dich sichtbar",

@@ -312,6 +312,23 @@ export const StepChannel = observer(({ email }: { email: string }) => {
 
         <p className="text-xs text-muted-foreground">{t("OnboardingWizard.channel.later")}</p>
       </div>
+
+      <p className="text-xs text-muted-foreground">
+        {t.rich("OnboardingWizard.channel.agent", {
+          connect: (chunks) => (
+            <Button
+              className="h-auto p-0 text-xs"
+              disabled={disabled}
+              id="onboarding-connect-agent"
+              type="button"
+              variant="link"
+              onClick={() => runUserAction(() => store.connectAgent(connected.length === 0))}
+            >
+              {chunks}
+            </Button>
+          ),
+        })}
+      </p>
     </div>
   );
 });

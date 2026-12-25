@@ -366,6 +366,28 @@ test("starting empty as a solo owner skips the invitations and finishes after th
   expect(errors).toEqual([]);
 });
 
+test("someone who works with Claude or ChatGPT goes from the last step straight to connecting it", async ({
+  page,
+  database,
+  workspace,
+}, testInfo) => {
+  const errors = collectPageErrors(page);
+  const companyId = await openWorkspaceWithTeam(page, database, workspace, uniqueWorkspaceName("Agent Studio"), "solo");
+  await startEmpty(page);
+  await expect(heading(page, steps.channel.title)).toBeVisible();
+  const connect = page.locator("#onboarding-connect-agent");
+  await expect(connect).toHaveText("Connect it now");
+  await page.screenshot({ path: testInfo.outputPath("setup-channel-agent-line.png"), fullPage: true });
+  await clickHydrated(connect);
+
+  await expect(page).toHaveURL(/\/en\/connect-agent$/);
+  await dashboardLoaded(page);
+  await expect(page.locator("[data-connect-agent]")).toContainText(englishMessages.AgentStart.connect.title);
+  expect(await onboardingState(database, companyId)).toEqual([{ wizard: expect.any(Date), setup: expect.any(Date) }]);
+  expect((await funnelEvents(database, companyId)).map((event) => event.type)).toContain("channelSkipped");
+  expect(errors).toEqual([]);
+});
+
 test("starting empty as a team shows the invitations first", async ({ page, database, workspace }) => {
   const errors = collectPageErrors(page);
   const companyId = await openWorkspaceWithTeam(page, database, workspace, uniqueWorkspaceName("Empty Team"), "medium");

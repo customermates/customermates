@@ -4581,6 +4581,7 @@
     "change": "Modifier",
     "channel": {
       "addAnother": "Ajoutez un autre canal si vos clients vous écrivent aussi ailleurs.",
+      "agent": "Vous travaillez avec Claude ou ChatGPT\u00a0? <connect>Connecter maintenant</connect>",
       "captions": {
         "google": "Votre boîte Google, privée par défaut",
         "imap": "Toute autre boîte mail, privée par défaut",

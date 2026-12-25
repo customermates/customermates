@@ -4581,6 +4581,7 @@
     "change": "Change",
     "channel": {
       "addAnother": "Add another channel if your clients also write to you elsewhere.",
+      "agent": "Do you work with Claude or ChatGPT? <connect>Connect it now</connect>",
       "captions": {
         "google": "Your Google mailbox, private to you by default",
         "imap": "Any other mailbox, private to you by default",

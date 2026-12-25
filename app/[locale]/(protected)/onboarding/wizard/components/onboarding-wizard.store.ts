@@ -14,6 +14,7 @@ import {
   selectOnboardingJobAction,
 } from "../actions";
 import { recordChannelSkippedAction, startOnboardingChannelConnectAction } from "../onboarding-channel-actions";
+import { CONNECT_AGENT_PATH } from "@/core/agent-start/connect-agent-path";
 import { leavePage } from "@/core/browser/leaving-page";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { serializedFailureErrorTree } from "@/core/validation/validation.utils";
@@ -272,7 +273,15 @@ export class OnboardingWizardStore {
     });
   };
 
-  complete = async (): Promise<void> => {
+  complete = () => this.completeAndOpen();
+
+  connectAgent = async (channelSkipped: boolean): Promise<void> => {
+    if (this.isSubmitting || this.currentStep !== "channel") return;
+    if (channelSkipped) await recordChannelSkippedAction().catch(reportApplicationError);
+    await this.completeAndOpen(CONNECT_AGENT_PATH);
+  };
+
+  private async completeAndOpen(path?: string): Promise<void> {
     if (this.isSubmitting) return;
     this.setIsSubmitting(true);
     try {
@@ -282,11 +291,11 @@ export class OnboardingWizardStore {
         toastZodErrorTree(serializedFailureErrorTree(res.failure));
         return;
       }
-      this.leaveWizard(res.data.redirectTo);
+      this.leaveWizard(path ?? res.data.redirectTo);
     } finally {
       this.setIsSubmitting(false);
     }
-  };
+  }
 
   private leaveWizard(redirectTo: string) {
     leavePage(buildLocalePath(this.rootStore.localeStore.locale, redirectTo));

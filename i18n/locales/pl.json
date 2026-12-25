@@ -4581,6 +4581,7 @@
     "change": "Zmień",
     "channel": {
       "addAnother": "Dodaj kolejny kanał, jeśli klienci piszą do Ciebie także gdzie indziej.",
+      "agent": "Pracujesz z Claude lub ChatGPT? <connect>Połącz teraz</connect>",
       "captions": {
         "google": "Twoja skrzynka Google, domyślnie prywatna",
         "imap": "Dowolna inna skrzynka, domyślnie prywatna",

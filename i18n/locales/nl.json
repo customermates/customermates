@@ -4581,6 +4581,7 @@
     "change": "Wijzigen",
     "channel": {
       "addAnother": "Voeg nog een kanaal toe als je klanten je ook ergens anders schrijven.",
+      "agent": "Werk je met Claude of ChatGPT? <connect>Nu koppelen</connect>",
       "captions": {
         "google": "Je Google-mailbox, standaard alleen voor jou",
         "imap": "Elke andere mailbox, standaard alleen voor jou",

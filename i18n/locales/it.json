@@ -4581,6 +4581,7 @@
     "change": "Modifica",
     "channel": {
       "addAnother": "Aggiungi un altro canale se i clienti ti scrivono anche altrove.",
+      "agent": "Lavori con Claude o ChatGPT? <connect>Collega ora</connect>",
       "captions": {
         "google": "La tua casella Google, privata per impostazione predefinita",
         "imap": "Qualsiasi altra casella, privata per impostazione predefinita",
