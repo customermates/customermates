@@ -621,12 +621,19 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
       if (delivery.files.length) this.pendingAttachments = { ...this.pendingAttachments, [id]: delivery.files };
       this.displayDelivery({ ...delivery, status: "sending" });
     });
-    toast.info(this.t("Inbox.compose.sendStarted"), {
-      id: this.nextSendToastId(id),
-      duration: 4000,
-      action: undefined,
-      description: this.t("Inbox.compose.sendInBackground"),
-    });
+    const detail = this.rootStore.messagingThreadDetailStore;
+    const sendStarted = this.t("Inbox.compose.sendStarted");
+    if (detail.showsMessage(id)) {
+      this.dismissSendToast(id);
+      detail.announce(sendStarted);
+    } else {
+      toast.info(sendStarted, {
+        id: this.nextSendToastId(id),
+        duration: 4000,
+        action: undefined,
+        description: this.t("Inbox.compose.sendInBackground"),
+      });
+    }
     const resultToast = () => {
       const options = {
         id: this.nextSendToastId(id),
@@ -645,6 +652,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
         const next = { ...delivery, status: "failed" as const, retryable };
         this.pendingDeliveries.set(id, next);
         this.displayDelivery(next);
+        detail.announce("");
       });
 
     const textRestored = this.t("Inbox.compose.textRestored");
@@ -710,18 +718,28 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
       });
       delivered = true;
       this.rootStore.messagingThreadsStore.refreshInBackground();
+      const recorded = sent || result.data.messageId || !isEmailProvider(delivery.message.provider);
       const sentNotice = repeated
         ? this.t("Inbox.compose.draftSentEarlier")
-        : sent || result.data.messageId || !isEmailProvider(delivery.message.provider)
+        : recorded
           ? this.t("Inbox.compose.messageSent")
           : this.t("Inbox.compose.messageSentPendingSync");
-      toast.success(sentNotice, {
-        id: this.nextSendToastId(id),
-        duration: 4000,
-        action: undefined,
-        description: undefined,
-      });
-      this.sendToastIds.delete(id);
+      const staysInView =
+        detail.showsMessage(sent?.id ?? id) &&
+        (sentThreadId !== null || !detail.thread || !isDraftThreadId(detail.thread.unipileThreadId));
+      if (!repeated && recorded && staysInView) {
+        this.dismissSendToast(id);
+        detail.announce(sentNotice);
+      } else {
+        detail.announce("");
+        toast.success(sentNotice, {
+          id: this.nextSendToastId(id),
+          duration: 4000,
+          action: undefined,
+          description: undefined,
+        });
+        this.sendToastIds.delete(id);
+      }
       runUserAction(() => runInAction(() => delivery.onSent?.(sentThreadId)));
     } catch (error) {
       if (delivered) {
@@ -751,6 +769,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     runInAction(() => {
       this.pendingDeliveries.delete(id);
       if (this.isShown(id)) this.rootStore.messagingThreadDetailStore.removeMessageById(id);
+      this.rootStore.messagingThreadDetailStore.announce("");
     });
     this.dismissSendToast(id);
   };

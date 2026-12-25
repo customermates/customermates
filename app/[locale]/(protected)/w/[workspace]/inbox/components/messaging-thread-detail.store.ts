@@ -32,6 +32,8 @@ export class MessagingThreadDetailStore extends BaseStore {
   loadingOlder = false;
   movingThreadIds = new Set<string>();
   unavailableThreadId: string | null = null;
+  announcement = "";
+  private threadOnScreen: string | null = null;
   private refreshGeneration = 0;
   private sharingPending = false;
   private olderSyncAttempted = new Set<string>();
@@ -47,6 +49,8 @@ export class MessagingThreadDetailStore extends BaseStore {
       loadingOlder: observable,
       movingThreadIds: observable,
       unavailableThreadId: observable,
+      announcement: observable,
+      announce: action,
       hydrate: action,
       refresh: action,
       setState: action,
@@ -89,8 +93,25 @@ export class MessagingThreadDetailStore extends BaseStore {
     this.messageStatus = Object.fromEntries(Object.entries(this.messageStatus).filter(([key]) => key !== id));
   };
 
+  enterScreen = (threadId: string) => {
+    this.threadOnScreen = threadId;
+    return () => {
+      if (this.threadOnScreen === threadId) this.threadOnScreen = null;
+    };
+  };
+
+  showsMessage = (id: string): boolean =>
+    this.threadOnScreen !== null &&
+    this.threadOnScreen === this.thread?.id &&
+    this.messages.some((message) => message.id === id);
+
+  announce = (text: string) => {
+    this.announcement = text;
+  };
+
   hydrate = (detail: ThreadDetail | null) => {
     this.refreshGeneration += 1;
+    if (this.thread?.id !== detail?.thread.id) this.announcement = "";
     this.unavailableThreadId = null;
     this.thread = detail?.thread ?? null;
     const pending = detail ? this.rootStore.threadComposeStore.getPendingMessages(detail.thread.id) : [];

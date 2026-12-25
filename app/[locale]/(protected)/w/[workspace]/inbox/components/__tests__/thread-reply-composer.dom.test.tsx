@@ -198,6 +198,8 @@ beforeEach(() => {
       removeMessageById: vi.fn(),
       setMessageStatus: vi.fn(),
       clearMessageStatus: vi.fn(),
+      showsMessage: () => false,
+      announce: vi.fn(),
       refresh: vi.fn(() => Promise.resolve()),
     },
     messagingThreadsStore: { refreshInBackground: vi.fn() },

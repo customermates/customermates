@@ -48,6 +48,7 @@ const THREAD_ID = "00000000-0000-4000-8000-000000000003";
 const OTHER_THREAD_ID = "00000000-0000-4000-8000-000000000006";
 const DRAFT_ID = "00000000-0000-4000-8000-000000000004";
 const DRAFT_THREAD_ID = "00000000-0000-4000-8000-000000000005";
+const SENT_ID = "00000000-0000-4000-8000-000000000008";
 const RECIPIENT = "recipient@example.com";
 const DRAFT_REVISION = "2026-09-04T10:00:00.000Z";
 const DRAFT_FILE = {
@@ -124,6 +125,9 @@ function makeHarness(initialMessages: MessagingMessageDto[] = []) {
       detail.messageStatus = Object.fromEntries(Object.entries(detail.messageStatus).filter(([key]) => key !== id));
     }),
     refresh: vi.fn(() => Promise.resolve()),
+    onScreen: false,
+    showsMessage: (id: string) => detail.onScreen && detail.messages.some((entry) => entry.id === id),
+    announce: vi.fn(),
   };
   const threads = { refreshInBackground: vi.fn() };
   const guard = new NavigationGuardController();
@@ -2615,6 +2619,132 @@ describe("ThreadComposeStore sent notices", () => {
     await store.send();
 
     expect(toast.success).toHaveBeenCalledWith(notice, expect.anything());
+  });
+
+  const sentCopy = (provider: MessagingProvider, messagingThreadId = THREAD_ID) =>
+    sentResult(message({ id: SENT_ID, provider, isDraft: false, messagingThreadId }));
+
+  function openOnScreen(initialMessages: MessagingMessageDto[] = []) {
+    const harness = makeHarness(initialMessages);
+    harness.detail.onScreen = true;
+    return harness;
+  }
+
+  function openNewChatOnScreen() {
+    const harness = openOnScreen();
+    harness.detail.thread.id = DRAFT_THREAD_ID;
+    harness.detail.thread.unipileThreadId = "draft_synthetic";
+    harness.store.initializeNewThread({
+      provider: MessagingProvider.linkedin,
+      connectedAccountId: ACCOUNT_ID,
+      recipients: [{ identifier: RECIPIENT, displayName: null }],
+      draftThreadId: DRAFT_THREAD_ID,
+    });
+    harness.store.onChange("body", "First words");
+    return harness;
+  }
+
+  it.each([
+    { provider: MessagingProvider.google, action: actions.sendEmailAction },
+    { provider: MessagingProvider.linkedin, action: actions.sendChatMessageAction },
+  ])("leaves the $provider reply in the open conversation to say that it is sent", async ({ provider, action }) => {
+    const pending = deferred<{ ok: true; data: SentResult }>();
+    action.mockReturnValueOnce(pending.promise);
+    const { detail, store } = openOnScreen();
+    store.initialize({ provider, threadId: THREAD_ID, defaultRecipients: [RECIPIENT] });
+    store.onChange("body", "Reply");
+
+    const sending = store.send();
+    expect(Object.values(detail.messageStatus)).toEqual(["sending"]);
+    expect(detail.announce).toHaveBeenLastCalledWith("Inbox.compose.sendStarted");
+    pending.resolve({ ok: true, data: sentCopy(provider) });
+    await sending;
+
+    expect(detail.messages.map((entry) => entry.id)).toEqual([SENT_ID]);
+    expect(detail.messageStatus).toEqual({});
+    expect(detail.announce).toHaveBeenLastCalledWith("Inbox.compose.messageSent");
+    expect(toast.info).not.toHaveBeenCalled();
+    expect(toast.success).not.toHaveBeenCalled();
+  });
+
+  it("leaves a saved draft that is sent from its open conversation without notices", async () => {
+    const draft = message({ provider: MessagingProvider.google });
+    actions.sendEmailAction.mockResolvedValueOnce({ ok: true, data: sentCopy(MessagingProvider.google) });
+    const { detail, store } = openOnScreen([draft]);
+    store.initialize({ provider: MessagingProvider.google, threadId: THREAD_ID, defaultRecipients: [RECIPIENT] });
+
+    await store.sendDraft(draft);
+
+    expect(detail.messages.map((entry) => entry.id)).toEqual([SENT_ID]);
+    expect(toast.info).not.toHaveBeenCalled();
+    expect(toast.success).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { started: OTHER_THREAD_ID, notices: [] },
+    { started: null, notices: [["Inbox.compose.messageSent", expect.anything()]] },
+  ])("says that a new chat is sent only when no conversation shows it ($started)", async ({ started, notices }) => {
+    actions.startChatAction.mockResolvedValueOnce({ ok: true, data: chatStarted(started) });
+    const { store } = openNewChatOnScreen();
+
+    await store.send();
+
+    expect(toast.info).not.toHaveBeenCalled();
+    expect(vi.mocked(toast.success).mock.calls).toEqual(notices);
+  });
+
+  it("says that the message is sent when its conversation was left meanwhile", async () => {
+    const pending = deferred<{ ok: true; data: SentResult }>();
+    actions.sendChatMessageAction.mockReturnValueOnce(pending.promise);
+    const { detail, store } = openOnScreen();
+    store.initialize({ provider: MessagingProvider.linkedin, threadId: THREAD_ID, defaultRecipients: [RECIPIENT] });
+    store.onChange("body", "Reply");
+
+    const sending = store.send();
+    detail.onScreen = false;
+    pending.resolve({ ok: true, data: sentCopy(MessagingProvider.linkedin) });
+    await sending;
+
+    expect(toast.info).not.toHaveBeenCalled();
+    expect(toast.success).toHaveBeenCalledExactlyOnceWith("Inbox.compose.messageSent", expect.anything());
+  });
+
+  it.each([
+    {
+      label: "was sent earlier",
+      data: { ...sentCopy(MessagingProvider.google), repeated: true },
+      notice: "draftSentEarlier",
+    },
+    { label: "has no copy yet", data: sentResult(null), notice: "messageSentPendingSync" },
+  ])("still says in an open conversation that a message $label", async ({ data, notice }) => {
+    const draft = message({ provider: MessagingProvider.google });
+    actions.sendEmailAction.mockResolvedValueOnce({ ok: true, data });
+    const { store } = openOnScreen([draft]);
+    store.initialize({ provider: MessagingProvider.google, threadId: THREAD_ID, defaultRecipients: [RECIPIENT] });
+
+    await store.sendDraft(draft);
+
+    expect(toast.success).toHaveBeenCalledExactlyOnceWith(`Inbox.compose.${notice}`, expect.anything());
+  });
+
+  it("takes the notice of a failure away when the message is sent again", async () => {
+    vi.mocked(toastZodErrorTree).mockReturnValueOnce(true);
+    actions.sendEmailAction
+      .mockResolvedValueOnce({ ...failure, retryable: true })
+      .mockResolvedValueOnce({ ok: true, data: sentCopy(MessagingProvider.google) });
+    const { detail, store } = openOnScreen();
+    store.initialize({ provider: MessagingProvider.google, threadId: THREAD_ID, defaultRecipients: [RECIPIENT] });
+    store.onChange("body", "Reply");
+    await store.send();
+    expect(detail.announce).toHaveBeenLastCalledWith("");
+    const shown = vi.mocked(toastZodErrorTree).mock.lastCall?.[1]?.id;
+
+    await store.retrySend(detail.messages[0].id);
+
+    expect(shown).toBeDefined();
+    expect(toast.dismiss).toHaveBeenLastCalledWith(shown);
+    expect(toast.info).not.toHaveBeenCalled();
+    expect(toast.success).not.toHaveBeenCalled();
   });
 });
 

@@ -453,7 +453,12 @@ describe("record channels and the one message they share", () => {
         usableSendersFor: () => [{ id: "account" }],
       },
       localeStore: { getTranslation: (key: string) => key },
-      messagingThreadDetailStore: { messages: [], removeMessageById: vi.fn() },
+      messagingThreadDetailStore: {
+        messages: [],
+        removeMessageById: vi.fn(),
+        showsMessage: () => false,
+        announce: vi.fn(),
+      },
       messagingThreadsStore: { refreshInBackground: vi.fn() },
       navigationGuard: guard,
     } as unknown as RootStore;

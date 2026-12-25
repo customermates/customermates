@@ -137,6 +137,34 @@ describe("inbox reconciliation", () => {
     expect(store.messageStatus).toEqual({ draft: status });
   });
 
+  it("knows whether a message stands in the conversation on the screen", () => {
+    const { store } = setup();
+    expect(store.showsMessage("message")).toBe(false);
+
+    const leave = store.enterScreen("thread");
+    expect(store.showsMessage("message")).toBe(true);
+    expect(store.showsMessage("another-message")).toBe(false);
+
+    const leaveNext = store.enterScreen("next");
+    leave();
+    expect(store.showsMessage("message")).toBe(false);
+    store.hydrate(detail("next"));
+    expect(store.showsMessage("message")).toBe(true);
+    leaveNext();
+    expect(store.showsMessage("message")).toBe(false);
+  });
+
+  it("forgets what it announced when another conversation opens", () => {
+    const { store } = setup();
+    store.announce("Message sent.");
+    store.hydrate(detail());
+    expect(store.announcement).toBe("Message sent.");
+
+    store.hydrate(detail("other"));
+
+    expect(store.announcement).toBe("");
+  });
+
   it("closes an email conversation when no visible messages remain", async () => {
     const { store } = setup();
     actions.getMessagingThreadAction.mockResolvedValue(detail("thread", []));

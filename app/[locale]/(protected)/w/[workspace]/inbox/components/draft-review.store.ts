@@ -257,14 +257,17 @@ export class DraftReviewStore extends BaseStore {
         return;
       }
       const recorded = Boolean(result.data.message || result.data.messageId) || !isEmailProvider(draft.provider);
-      toast.success(
-        result.data.repeated
-          ? this.t("Inbox.compose.draftSentEarlier")
-          : recorded
-            ? this.t("Inbox.compose.messageSent")
-            : this.t("Inbox.compose.messageSentPendingSync"),
-        { duration: 4000 },
-      );
+      const lastPageTellsIt = generation === this.generation && this.queue.length === 1;
+      if (result.data.repeated || !recorded || !lastPageTellsIt) {
+        toast.success(
+          result.data.repeated
+            ? this.t("Inbox.compose.draftSentEarlier")
+            : recorded
+              ? this.t("Inbox.compose.messageSent")
+              : this.t("Inbox.compose.messageSentPendingSync"),
+          { duration: 4000 },
+        );
+      }
       this.rootStore.messagingThreadsStore.refreshInBackground();
       if (this.rootStore.messagingThreadDetailStore.thread?.id === item.thread.id)
         void this.rootStore.messagingThreadDetailStore.refresh(true);
