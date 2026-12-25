@@ -16,7 +16,7 @@ vi.mock("next-intl", () => ({
     values ? `${key}:${JSON.stringify(values)}` : key,
   useLocale: () => "en",
 }));
-vi.mock("@/app/[locale]/(public)/book/[token]/actions", () => ({
+vi.mock("@/app/[locale]/(visitor)/book/[token]/actions", () => ({
   readPublicBookingManageSlotsAction: harness.readSlots,
   reschedulePublicBookingAction: harness.reschedule,
   cancelPublicBookingAction: harness.cancel,

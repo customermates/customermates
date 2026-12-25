@@ -5,7 +5,7 @@
   "app/[locale]/(protected)/w/[workspace]/dashboard/components/calendar-widget-upcoming.tsx": 1,
   "app/[locale]/(protected)/w/[workspace]/inbox/components/message-item.tsx": 2,
   "app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/role/role-modal.tsx": 2,
-  "app/[locale]/(public)/book/[token]/public-booking-view.tsx": 1,
+  "app/[locale]/(visitor)/book/[token]/public-booking-view.tsx": 1,
   "app/[locale]/(static)/components/homepage-follow-up-desk.tsx": 3,
   "app/[locale]/(static)/components/homepage-follow-up.tsx": 4,
   "app/[locale]/(static)/components/homepage-hero-picker.tsx": 1,

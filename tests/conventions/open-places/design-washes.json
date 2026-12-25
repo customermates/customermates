@@ -22,7 +22,7 @@
   "app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-editor-content.tsx": 1,
   "app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-inline-field.tsx": 1,
   "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/api-keys-section.tsx": 1,
-  "app/[locale]/(public)/book/[token]/public-booking-view.tsx": 1,
+  "app/[locale]/(visitor)/book/[token]/public-booking-view.tsx": 1,
   "app/components/agent-chat/agent-chat-items.tsx": 1,
   "app/components/agent-chat/conversation-history.tsx": 2,
   "app/components/agent-chat/queued-prompt.tsx": 1,
