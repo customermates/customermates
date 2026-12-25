@@ -7013,12 +7013,14 @@
   },
   "TrialWelcome": {
     "body": "Fijn dat je er bent. Ik ben Ben, oprichter van Customermates, en ik help je graag om snel van start te gaan en je eerste stappen makkelijk te maken.",
+    "cta": "Mijn werkruimte openen",
     "dismiss": "Heb je vragen of wil je een persoonlijke rondleiding? Beantwoord dan gewoon deze e-mail. Je antwoord komt direct in mijn inbox terecht.",
     "greeting": "Hoi {firstName},",
     "planNote": "Je proefperiode bevat alles uit het Pro-abonnement, dus je kunt meteen de volledige berichtenervaring uitproberen.",
     "signoff": "Met vriendelijke groet,\nBen",
     "subject": "Welkom bij Customermates",
-    "title": "Welkom bij je proefperiode"
+    "title": "Welkom bij je proefperiode",
+    "workspaceReady": "Je werkruimte staat hier voor je klaar:"
   },
   "Upsell": {
     "askAdmin": "Alleen beheerders van de werkruimte kunnen het abonnement wijzigen. Vraag een beheerder om {plan} te kiezen.",

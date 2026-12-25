@@ -11,10 +11,12 @@ import polishMessages from "../../i18n/locales/pl.json" with { type: "json" };
 import { appPath, appUrlPattern, companyPath, publicPath, publicUrlPattern, recordRedirects } from "./app-paths";
 import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
+import { openOnboardingAsNewLogin } from "./onboarding-login";
 import { leaveOnASlowLine } from "./slow-line";
 import { switchTabAndReturn } from "./tabs";
-import { emailLinks, sentEmailsTo } from "./transactional-mail";
+import { emailLinks, emailText, sentEmailsTo } from "./transactional-mail";
 import { anonymous } from "./view-sharing-helpers";
+import { uniqueWorkspaceName } from "./workspace-names";
 import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
 
 const PHONE = { width: 390, height: 844 };
@@ -190,6 +192,69 @@ test("signing in from a link to a protected page returns to that page", async ({
   } finally {
     await visitor.close();
   }
+});
+
+test("the welcome mail arrives right after the profile, and signed out its button leads into the workspace", async ({
+  browser,
+  database,
+}, testInfo) => {
+  cloudOnly("Only the cloud server of the browser tests keeps the mails it sends");
+  const { subject, cta } = englishMessages.TrialWelcome;
+  const owner = await openOnboardingAsNewLogin(browser, database, { emailVerified: true, name: "Welcome Owner" });
+  await expectHydrated(owner.page.locator("#firstName"));
+  await owner.page.locator("#firstName").fill("Ada");
+  await owner.page.locator("#lastName").fill("Owner");
+  await owner.page.locator("#workspaceName").fill(uniqueWorkspaceName("Welcome Studio"));
+  await owner.page.locator("#onboarding-team-size-solo").click();
+  await owner.page.locator("#agreeToTerms").click();
+  expect(sentEmailsTo(owner.email)).toEqual([]);
+  await clickHydrated(owner.page.locator("#onboarding-profile-continue"));
+  const firstQuestion = englishMessages.WorkspaceSetup.questions.workWith.label;
+  await expect(owner.page.getByRole("heading", { level: 1, name: firstQuestion, exact: true })).toBeVisible({
+    timeout: 30_000,
+  });
+  await owner.context.close();
+
+  await expect.poll(() => sentEmailsTo(owner.email).length, { timeout: 30_000 }).toBe(1);
+  const [mail] = sentEmailsTo(owner.email);
+  expect(mail.subject).toBe(subject);
+  expect(emailText(mail)).toContain(cta);
+  const { rows } = await database.query<{ slug: string }>('SELECT slug FROM "Company" WHERE "createdByAuthUserId"=$1', [
+    owner.authUserId,
+  ]);
+  const { slug } = rows[0];
+  const link = `${localE2eEnvironment().baseUrl}${appPath(slug, "/dashboard")}`;
+  expect(emailLinks(mail)).toContain(link);
+
+  const password = await seedPassword(database, owner.authUserId);
+  const unfinished = await anonymous(browser, testInfo);
+  try {
+    const { page } = unfinished;
+    await page.goto(link);
+    await submitPassword(page, owner.email, password, englishMessages.SignInForm.signInCta);
+    await expect(page).toHaveURL(appUrlPattern(slug, "/onboarding/wizard"));
+    await expect(page.getByRole("heading", { level: 1, name: firstQuestion, exact: true })).toBeVisible();
+    expect(unfinished.errors).toEqual([]);
+  } finally {
+    await unfinished.close();
+  }
+
+  await database.query(
+    'UPDATE "User" SET "onboardingWizardCompletedAt"=NOW(),"onboardingWikiStepCompletedAt"=NOW() WHERE email=$1',
+    [owner.email],
+  );
+  const finished = await anonymous(browser, testInfo);
+  try {
+    const { page } = finished;
+    await page.goto(link);
+    await submitPassword(page, owner.email, password, englishMessages.SignInForm.signInCta);
+    await expect(page).toHaveURL(appUrlPattern(slug, "/dashboard$"));
+    await expect(page.locator("#dashboard-add-widget")).toBeVisible();
+    expect(finished.errors).toEqual([]);
+  } finally {
+    await finished.close();
+  }
+  expect(sentEmailsTo(owner.email)).toHaveLength(1);
 });
 
 test("after signing in on a slow line the sign-in page stays until the app is there", async ({
