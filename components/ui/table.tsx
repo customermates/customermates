@@ -3,10 +3,15 @@
 import * as React from "react";
 
 import { cn } from "@/core/utils/cn";
+import { revealFocusedSideways } from "./reveal-focused";
 
 function Table({ className, footer, ...props }: React.ComponentProps<"table"> & { footer?: React.ReactNode }) {
   return (
-    <div className="relative w-full scroll-pt-8 scroll-pr-12 scroll-pl-3 overflow-x-auto" data-slot="table-container">
+    <div
+      className="relative w-full scroll-pt-8 scroll-pr-12 scroll-pl-3 overflow-x-auto"
+      data-slot="table-container"
+      onFocus={revealFocusedSideways}
+    >
       <table className={cn("w-max min-w-full caption-bottom text-table", className)} data-slot="table" {...props} />
 
       {footer ? (
