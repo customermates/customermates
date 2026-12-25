@@ -74,6 +74,9 @@ export function useOverlayFocusReturn(
   const onCloseAutoFocus = useCallback(
     (event: Event) => {
       event.preventDefault();
+      const removedWhileOpen = !mountedRef.current && openRef.current === true;
+      if (removedWhileOpen && !usableOverlayFocusTarget(document.activeElement))
+        focusOverlayTarget(openerRef.current, fallbackRef.current);
       if (!mountedRef.current || openRef.current === true) return;
 
       focusOpener();
