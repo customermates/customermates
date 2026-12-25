@@ -10,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import german from "@/i18n/locales/de.json";
 
 vi.mock("next-intl", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("next-intl")>()),
+  ...(await importOriginal<Record<string, unknown>>()),
   useTranslations: () => createTranslator({ locale: "de", messages: german }),
 }));
 
@@ -41,8 +41,10 @@ function Probe({ group }: { group?: string }) {
 }
 
 const entry = (id: string, items = COLUMNS) =>
-  ({ id, data: { current: { sortable: { containerId: "list", index: items.indexOf(id), items } } } }) as unknown as Active &
-    Over;
+  ({
+    id,
+    data: { current: { sortable: { containerId: "list", index: items.indexOf(id), items } } },
+  }) as unknown as Active & Over;
 
 function spoken() {
   const announcements = accessibility?.announcements;

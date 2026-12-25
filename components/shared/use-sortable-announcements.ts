@@ -43,9 +43,7 @@ export function useSortableAnnouncements(
           : t("DataView.sortMoved", { name: name(active), place, total });
       },
       onDragEnd: ({ active, over }) =>
-        over
-          ? t("DataView.sortDropped", { name: name(active) })
-          : t("DataView.sortCancelled", { name: name(active) }),
+        over ? t("DataView.sortDropped", { name: name(active) }) : t("DataView.sortCancelled", { name: name(active) }),
       onDragCancel: ({ active }) => t("DataView.sortCancelled", { name: name(active) }),
     },
   };

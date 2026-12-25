@@ -394,8 +394,7 @@ export const FieldOptionsEditor = observer(function FieldOptionsEditor({ store }
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
   const accessibility = useSortableAnnouncements(
-    (id) =>
-      store.form.choices.options.find((option) => option.id === id)?.label.trim() || t("RecordModel.option"),
+    (id) => store.form.choices.options.find((option) => option.id === id)?.label.trim() || t("RecordModel.option"),
   );
   const [adding, setAdding] = useState(false);
   const editor = useRef<HTMLDivElement>(null);
