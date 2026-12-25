@@ -11,6 +11,7 @@ import { useScrollReturn } from "@/components/scroll/use-scroll-return";
 
 import { DATA_VIEW_PAGE_CLASS_NAME } from "./data-view-geometry";
 
+import { DataViewRefreshStatus } from "./data-view-refresh-status";
 import { DataViewPagination } from "./header/data-view-pagination";
 import { DataViewViewsRail } from "./views/data-view-views-rail";
 
@@ -39,6 +40,8 @@ export function DataViewLayout<E extends HasId>({ children, showPagination, stor
   return (
     <div className={DATA_VIEW_PAGE_CLASS_NAME}>
       <DataViewViewsRail joinsTopBar store={store} />
+
+      <DataViewRefreshStatus getScrollElement={getScrollElement} store={store} />
 
       <div
         ref={scrollHostRef}

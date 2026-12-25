@@ -116,7 +116,16 @@ export const DataPhoneRows = observer(function DataPhoneRows<E extends HasId>({
     );
   };
   return (
-    <ul className={cn("divide-y divide-border border-b border-border", className)} data-phone-rows="" data-slot="table">
+    <ul
+      aria-busy={store.isRefreshing || undefined}
+      className={cn(
+        "divide-y divide-border border-b border-border transition-opacity",
+        store.isRefreshing && "opacity-60 delay-200",
+        className,
+      )}
+      data-phone-rows=""
+      data-slot="table"
+    >
       {header && <li className="px-4 py-2 text-xs text-muted-foreground">{header}</li>}
 
       {!store.isGrouped
