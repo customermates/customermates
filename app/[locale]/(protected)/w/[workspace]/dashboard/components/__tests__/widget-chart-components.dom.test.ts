@@ -11,6 +11,7 @@ vi.mock("framer-motion", () => ({ useReducedMotion: () => true }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   useHydratedIntlStore: () => ({ formattingLocale: "en-US", formatNumber: (value: number) => String(value) }),
 }));
+vi.mock("@/components/shared/truncated-text", () => ({ TruncatedText: () => null }));
 vi.mock("../dashboard-chart-container", () => ({
   DashboardChartContainer: ({ children }: { children: ReactElement }) =>
     cloneElement(children as ReactElement<{ width: number; height: number }>, { width: 480, height: 240 }),
