@@ -753,7 +753,8 @@ const PopoverField = observer(function PopoverField({
                 className={cn(
                   "flex min-h-6 min-w-0 items-center",
                   EDIT_SPACE_FOCUS_CLASS,
-                  opensOnClick && cn(EDIT_SURFACE_CLASS, files ? "inline-flex cursor-pointer text-left" : "cursor-text"),
+                  opensOnClick &&
+                    cn(EDIT_SURFACE_CLASS, files ? "inline-flex cursor-pointer text-left" : "cursor-text"),
                 )}
                 data-edit-surface=""
                 data-inline-edit-space={opensOnClick ? field.id : undefined}

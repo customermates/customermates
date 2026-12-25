@@ -32,7 +32,9 @@ export const DataViewRefreshStatus = observer(function DataViewRefreshStatus<E e
     if (!sortDescriptor) return "";
     const { field, direction } = sortDescriptor;
     const column = store.columnsDefinition.find((entry) => entry.uid === field)?.label ?? columnLabel(field);
-    return t(direction === "desc" ? "Common.table.sortedDescending" : "Common.table.sortedAscending", { column });
+    return direction === "desc"
+      ? t("Common.table.sortedDescending", { column })
+      : t("Common.table.sortedAscending", { column });
   }
 
   useEffect(() => {

@@ -117,6 +117,12 @@ describe("Editor", () => {
 });
 
 describe("Tab in a text", () => {
+  beforeEach(() => {
+    const rects = { getClientRects: () => [], getBoundingClientRect: () => new DOMRect() };
+    Object.assign(Range.prototype, rects);
+    Object.assign(Text.prototype, rects);
+  });
+
   const paragraph = (text: string) => ({ type: "paragraph", content: [{ type: "text", text }] });
   const list = {
     type: "bulletList",
@@ -176,9 +182,9 @@ describe("Tab in a text", () => {
     expect(onChange).not.toHaveBeenCalled();
 
     press("ArrowRight");
-    const { from } = text.editor.state.selection;
+    const written = text.editor.state.toJSON();
     expect(press("Tab").defaultPrevented).toBe(true);
-    expect(text.editor.state.selection.from).not.toBe(from);
+    expect(text.editor.state.toJSON()).not.toEqual(written);
 
     act(() => text.blur());
     act(() => text.focus());

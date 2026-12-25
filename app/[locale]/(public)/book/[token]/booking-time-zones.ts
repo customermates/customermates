@@ -1,6 +1,6 @@
 import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
 
-export type TimeZoneOption ={ value: string; label: string; offset: string };
+export type TimeZoneOption = { value: string; label: string; offset: string };
 
 const CURRENT_NAMES: Record<string, string> = {
   "Asia/Calcutta": "Asia/Kolkata",

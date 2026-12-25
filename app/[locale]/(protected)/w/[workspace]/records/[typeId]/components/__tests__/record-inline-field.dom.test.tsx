@@ -24,7 +24,7 @@ vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   }),
 }));
 vi.mock("@/hooks/use-media-query", async (original) => ({
-  ...(await original<typeof import("@/hooks/use-media-query")>()),
+  ...(await original<object>()),
   useIsWiderThan: () => screen.wide,
 }));
 vi.mock("@/components/forms/form-footer-actions", () => ({ FormFooterActions: () => null }));
@@ -271,7 +271,8 @@ const ADDRESS = {
   verification: { status: "unverified" },
 };
 
-const overlay = () => document.querySelector<HTMLElement>('[data-slot="popover-content"], [data-slot="drawer-content"]');
+const overlay = () =>
+  document.querySelector<HTMLElement>('[data-slot="popover-content"], [data-slot="drawer-content"]');
 
 async function settle(run: () => void) {
   await act(async () => {
@@ -292,6 +293,7 @@ describe.each([
 ])("a value that opens $name", ({ wide }) => {
   beforeEach(() => {
     screen.wide = wide;
+    document.head.replaceChildren();
     vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
     vi.stubGlobal(
       "ResizeObserver",
@@ -311,8 +313,8 @@ describe.each([
 
   async function expectFocusBackOnEscape() {
     await settle(() => press("Escape"));
-    await act(() => vi.waitFor(() => expect(overlay()).toBeNull()));
-    expect(document.activeElement).toBe(edit(FIELD));
+    expect(overlay()).toBeNull();
+    await vi.waitFor(() => expect(document.activeElement).toBe(edit(FIELD)));
   }
 
   it.each([

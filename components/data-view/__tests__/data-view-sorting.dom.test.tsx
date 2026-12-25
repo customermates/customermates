@@ -16,6 +16,7 @@ vi.mock("next-intl", () => ({
 vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
 vi.mock("@/app/actions", () => ({}));
 vi.mock("@/components/shared/use-navigate-to-href", () => ({ useNavigateToHref: () => vi.fn() }));
+vi.mock("@/core/stores/use-hydrated-intl-store", () => ({ useHydratedIntlStore: () => ({}) }));
 vi.mock("../views/data-view-views-rail", () => ({ DataViewViewsRail: () => null }));
 
 import { BaseDataViewStore } from "@/core/base/base-data-view.store";
