@@ -45,8 +45,8 @@ vi.mock("../widget-card", () => ({
 }));
 vi.mock("../widget-modal", () => ({ WidgetModal: () => null }));
 vi.mock("../widget-modal.store", () => ({
-  WidgetModalStore: vi.fn(function widgetModalStore() {
-    return { availableKinds: [], connect: () => () => undefined };
+  WidgetModalStore: vi.fn(function widgetModalStore(rootStore: unknown) {
+    return { rootStore, availableKinds: [], connect: () => () => undefined };
   }),
 }));
 
