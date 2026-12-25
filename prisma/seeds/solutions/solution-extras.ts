@@ -94,7 +94,7 @@ export async function seedSolutionPlanner(
   } else await prisma.calendarSubscription.deleteMany({ where: { companyId, id: feedId } });
 }
 
-/** Max's list of automations leaves out three columns, so that the names and what starts them can be read whole. */
+/** Max's list of automations leaves out four columns and gives the names their room, the starts take what is left. */
 export async function seedSolutionAutomationList(prisma: PrismaClient, workspace: SolutionWorkspace): Promise<void> {
   const { companyId, memberId: userId } = workspace;
   const p13nId = SURFACE.routines;
@@ -102,8 +102,8 @@ export async function seedSolutionAutomationList(prisma: PrismaClient, workspace
     companyId,
     userId,
     p13nId,
-    columnWidths: { name: 400, starts: 220 },
-    hiddenColumns: ["steps", "runs30d", "createdAt"],
+    columnWidths: { name: 444 },
+    hiddenColumns: ["steps", "runs30d", "createdAt", "owner"],
   };
   await prisma.p13n.upsert({
     where: { companyId_userId_p13nId: { companyId, userId, p13nId } },
