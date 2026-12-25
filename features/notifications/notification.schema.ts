@@ -3,7 +3,7 @@ import type { AppLocale } from "@/i18n/locale-registry";
 
 import { z } from "zod";
 
-import { TimeZoneSchema } from "@/core/utils/time-zone";
+import { TimeZoneSchema } from "@/core/validation/time-zone.schema";
 import { NotificationEmailMode, NotificationKind } from "@/generated/prisma";
 
 import { NOTIFICATION_PAUSE_DEFAULT_TIME_ZONE } from "./notification-pause";

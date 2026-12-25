@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { TimeZoneSchema } from "@/core/utils/time-zone";
+import { TimeZoneSchema } from "@/core/validation/time-zone.schema";
 
 export const CALENDAR_VIEW_MODES = ["month", "week", "agenda"] as const;
 export type CalendarViewMode = (typeof CALENDAR_VIEW_MODES)[number];

@@ -13,14 +13,10 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { Transaction } from "@/core/decorators/transaction.decorator";
 import { DomainEvent } from "@/features/event/domain-events";
+import { StoredDisplayLanguageSchema, StoredFormattingLocaleSchema } from "@/features/user/user.schema";
 import { calculateChanges } from "@/core/utils/calculate-changes";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
-import {
-  StoredDisplayLanguageSchema,
-  StoredFormattingLocaleSchema,
-  normalizeStoredDisplayLanguage,
-  normalizeStoredFormattingLocale,
-} from "@/i18n/user-locale";
+import { normalizeStoredDisplayLanguage, normalizeStoredFormattingLocale } from "@/i18n/user-locale";
 
 export const UpdateUserDetailsSchema = z.object({
   firstName: z.string().min(1).max(255).optional(),

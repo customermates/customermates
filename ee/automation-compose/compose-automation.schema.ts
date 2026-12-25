@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { TimeZoneSchema } from "@/core/utils/time-zone";
 import { zx } from "@/core/validation/validation.utils";
+import { TimeZoneSchema } from "@/core/validation/time-zone.schema";
 import {
   AutomationConditionSchema,
   AutomationEffectSchema,
