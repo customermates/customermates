@@ -54,7 +54,8 @@ function useMembers(query: string, enabled: boolean) {
       active = false;
     };
   }, [key]);
-  return { members: state?.key === key ? state.members : [], loading: key !== null && state?.key !== key };
+  const answered = query === debounced && state?.key === key;
+  return { members: answered ? state.members : [], loading: key !== null && !answered };
 }
 
 export const RecordCommandLevel = observer(function RecordCommandLevel({ level, editor, query, onApplied }: Props) {
@@ -217,11 +218,13 @@ export const RecordCommandLevel = observer(function RecordCommandLevel({ level, 
           record.pictureUrl,
         );
       });
+    const loading = choices.loading || query !== debounced;
+    const records = loading ? [] : (choices.data?.records ?? []);
     return (
       <CommandGroup>
-        {choices.loading && <LoadingRow label={t("GlobalSearch.loading")} />}
+        {loading && <LoadingRow label={t("GlobalSearch.loading")} />}
 
-        {(choices.data?.records ?? []).map((record) => (
+        {records.map((record) => (
           <CommandItem
             key={record.ref.recordId}
             disabled={waitingForLinks || linkedIds.has(record.ref.recordId)}
@@ -234,9 +237,7 @@ export const RecordCommandLevel = observer(function RecordCommandLevel({ level, 
           </CommandItem>
         ))}
 
-        {!choices.loading && (choices.data?.records.length ?? 0) === 0 && (
-          <CommandEmpty persistent>{t("GlobalSearch.noResults")}</CommandEmpty>
-        )}
+        {!loading && records.length === 0 && <CommandEmpty persistent>{t("GlobalSearch.noResults")}</CommandEmpty>}
       </CommandGroup>
     );
   }

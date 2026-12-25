@@ -98,6 +98,8 @@ export const DataViewViewsRail = observer(function DataViewViewsRail<E extends H
   const owningRail = useRef<{ element: HTMLElement; store: BaseDataViewStore<E> } | null>(null);
   const summaryParts = useRef(new Map<number, string>());
   const ai = useViewAi(store);
+  const menuOffersAi = useRef(ai.available);
+  if (!menuOpen) menuOffersAi.current = ai.available;
   const offersViews = Boolean(store.p13nId);
   useFocusTarget(VIEW_FOCUS_KINDS, () => true, store.isReady);
 
@@ -440,7 +442,7 @@ export const DataViewViewsRail = observer(function DataViewViewsRail<E extends H
             aria-labelledby="global-data-views-menu"
             onCloseAutoFocus={openPendingOverlay}
           >
-            {ai.available && (
+            {menuOffersAi.current && (
               <DropdownMenuItem
                 aria-label={t("DataView.views.aiLabel", { name: activeName })}
                 id="global-data-views-ai"
