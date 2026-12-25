@@ -68,7 +68,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | A card of a public page that leads to another page is `LinkCard`. Its heading holds the only link, and the link covers the whole card. | `components/marketing/link-card.tsx` | `acquisition-ui-contract` |
 | A public page that shows its path does so with `Breadcrumbs`. The structured data come from the same list, so both name the same pages. | `app/[locale]/(static)/blog/[slug]/page.tsx` | review |
 | A long text (article, legal page, docs) gets its size, line height and width from its paragraphs and lists, never from the frame around them. | `components/docs/markdown-base-components.tsx` | `acquisition-ui-contract` |
-| The sign-in page, the sign-up page and the page for the code share a small store and get only their own texts. | `app/stores/entry.store.ts` | `entry-client-graph`, `message-scopes` |
+| A page that shows one form or one booking to somebody without an account (sign-in, sign-up, public form, booking page) stands on a small store and gets only its own texts. | `app/stores/visitor.store.ts` | `entry-client-graph`, `message-scopes` |
 | A page that mounts neither the app shell nor a shell of the public pages hands out its own texts in its layout. | `app/[locale]/(protected)/connect-agent/layout.tsx` | `message-scopes` |
 | Work that can wait until a page is loaded and quiet goes through `whenPageRests`. The function it returns calls the work off when the component leaves. | `core/utils/when-page-rests.ts` | review |
 | Loading, empty, filtered empty and error are one switch over a named page state. The skeleton has the shape of the page. | `components/page-state/page-state.tsx` | `page-state-contract` |

@@ -6,12 +6,39 @@ import { describe, expect, it } from "vitest";
 import { clientGraph, reachedBy, routeSources } from "./client-graph";
 import { parseSource, readSourceText, REPO_ROOT, REPO_SCAN_TIMEOUT_MS } from "./walk";
 
-// The sign-in page, the sign-up page and the page for the code show one form each, and the first two are often the first
-// page of a visit, so they share a small store. The store of the signed-in app would bring every dialog, list and chart
-// store with it, and shared code is typed against that store: a read of something only the big one has compiles and
-// fails in the browser.
-const ENTRY_STORE = join("app", "stores", "entry.store.ts");
+// The pages for a login show one form each and are often the first page of a visit; a public form and a booking page
+// also stand inside the website of a customer. So each of the two groups has a small store. The store of the signed-in
+// app would bring every dialog, list and chart store with it, and shared code is typed against that store: a read of
+// something only the big one has compiles and fails in the browser.
 const SHARED_STORE = join("app", "stores", "signed-out.store.ts");
+
+const LOGIN = {
+  pages: "the sign-in page, the sign-up page and the page for the code",
+  folder: "app/[locale]/(entry)",
+  store: join("app", "stores", "entry.store.ts"),
+  shows: [
+    join("app", "[locale]", "(entry)", "auth", "signin", "sign-in-form.tsx"),
+    join("app", "[locale]", "(entry)", "auth", "signup", "sign-up-form.tsx"),
+    join("app", "[locale]", "(entry)", "auth", "verify-email", "verify-email-card.tsx"),
+  ],
+  // Asked only by a form that belongs to a resource with permissions; a signed-out form has none.
+  neverRead: [`${join("core", "base", "base-form.store.ts")}: userStore`],
+};
+
+const GROUPS = [
+  LOGIN,
+  {
+    pages: "a public form, a booking page and the page of a booking",
+    folder: "app/[locale]/(visitor)",
+    store: join("app", "stores", "visitor.store.ts"),
+    shows: [
+      join("components", "public-form", "public-form-view.tsx"),
+      join("app", "[locale]", "(visitor)", "book", "[token]", "public-booking-view.tsx"),
+      join("app", "[locale]", "(visitor)", "book", "manage", "[token]", "public-booking-manage-view.tsx"),
+    ],
+    neverRead: [],
+  },
+];
 
 const FORBIDDEN = [
   { id: join("app", "stores", "root.store.ts"), reason: "it imports every store of the signed-in app" },
@@ -19,14 +46,10 @@ const FORBIDDEN = [
   { id: "zod", reason: "schemas validate on the server" },
 ];
 
-// Asked only by a form that belongs to a resource with permissions; a signed-out form has none.
-const NOT_READ_WHEN_SIGNED_OUT = [`${join("core", "base", "base-form.store.ts")}: userStore`];
-
 // What `prefetchOnIntent` may say on a link that waits: itself, or what a form knows about its page.
 const WAITING = [undefined, "{true}", "{linksWait}"];
 
-const entries = [...routeSources("app", { deep: false }), ...routeSources("app/[locale]/(entry)")];
-const graph = clientGraph(entries);
+const entriesOf = (folder: string) => [...routeSources("app", { deep: false }), ...routeSources(folder)];
 
 function sourceOf(file: string): ts.SourceFile {
   return parseSource(file, readSourceText(join(REPO_ROOT, file)));
@@ -63,14 +86,14 @@ function rootStoreReads(source: ts.SourceFile): string[] {
   return reads;
 }
 
-function membersOfEntryStore(): Set<string> {
+function membersOf(store: string): Set<string> {
   const members = new Set<string>();
   const visit = (node: ts.Node) => {
     if (ts.isClassElement(node) && node.name) members.add(node.name.getText());
     if (ts.isParameterPropertyDeclaration(node, node.parent)) members.add(node.name.getText());
     ts.forEachChild(node, visit);
   };
-  for (const file of [SHARED_STORE, ENTRY_STORE]) visit(sourceOf(file));
+  for (const file of [SHARED_STORE, store]) visit(sourceOf(file));
   return members;
 }
 
@@ -84,7 +107,7 @@ function fetchesInView(element: ts.JsxOpeningLikeElement, source: ts.SourceFile)
   return element.tagName.getText(source) !== "a" && !waits && attributes.get("prefetch") !== "{false}";
 }
 
-// The pages for a login outside this group that a link names in its `href`, itself or through the variables of its
+// The pages for a login outside `(entry)` that a link names in its `href`, itself or through the variables of its
 // file, and that Next fetches as soon as the link is in view. An address in an object is reported too, because nothing
 // says there which link will use it.
 function authPagesFetchedInView(source: ts.SourceFile): string[] {
@@ -116,12 +139,12 @@ function authPagesFetchedInView(source: ts.SourceFile): string[] {
   return [...found];
 }
 
-describe("client graph of the sign-in page, the sign-up page and the page for the code", () => {
-  it("walks the three pages and their store", () => {
-    expect(graph.files).toContain(ENTRY_STORE);
-    expect(graph.files).toContain(join("app", "[locale]", "(entry)", "auth", "signin", "sign-in-form.tsx"));
-    expect(graph.files).toContain(join("app", "[locale]", "(entry)", "auth", "signup", "sign-up-form.tsx"));
-    expect(graph.files).toContain(join("app", "[locale]", "(entry)", "auth", "verify-email", "verify-email-card.tsx"));
+describe.each(GROUPS)("client graph of $pages", ({ folder, store, shows, neverRead }) => {
+  const entries = entriesOf(folder);
+  const graph = clientGraph(entries);
+
+  it("walks the pages and their store", () => {
+    for (const file of [store, SHARED_STORE, ...shows]) expect(graph.files).toContain(file);
   });
 
   it.each(FORBIDDEN)("keeps $id out of the browser bundle", ({ id, reason }) => {
@@ -132,6 +155,24 @@ describe("client graph of the sign-in page, the sign-up page and the page for th
     );
   });
 
+  it(
+    "has every store that its files read, those loaded later included",
+    () => {
+      const members = membersOf(store);
+      const missing = [...clientGraph(entries, { followLazy: true }).files].flatMap((file) =>
+        rootStoreReads(sourceOf(file))
+          .filter((name) => !members.has(name))
+          .map((name) => `${file}: ${name}`),
+      );
+
+      expect([...members]).toContain("localeStore");
+      expect([...new Set(missing)], `add the store to ${store}, or do not read it on these pages`).toEqual(neverRead);
+    },
+    REPO_SCAN_TIMEOUT_MS,
+  );
+});
+
+describe("rootStoreReads", () => {
   it.each([
     ["the hook", "useRootStore().userStore;"],
     ["the hook, taken apart", "const { userStore } = useRootStore();"],
@@ -143,29 +184,13 @@ describe("client graph of the sign-in page, the sign-up page and the page for th
   ])("sees what a file reads through %s", (_, text) => {
     expect(rootStoreReads(probe(text))).toEqual(["userStore"]);
   });
+});
 
-  it(
-    "has every store that its files read, those loaded later included",
-    () => {
-      const members = membersOfEntryStore();
-      const missing = [...clientGraph(entries, { followLazy: true }).files].flatMap((file) =>
-        rootStoreReads(sourceOf(file))
-          .filter((name) => !members.has(name))
-          .map((name) => `${file}: ${name}`),
-      );
-
-      expect([...members]).toContain("signInStore");
-      expect([...new Set(missing)], "add the store to EntryStore, or do not read it on these pages").toEqual(
-        NOT_READ_WHEN_SIGNED_OUT,
-      );
-    },
-    REPO_SCAN_TIMEOUT_MS,
-  );
-
+describe("links to the other pages for a login", () => {
   // Next fetches the scripts of every link in view. The other pages for a login mount the big store, so one such
   // link brings all that the small store leaves out while the form itself is still loading.
-  it("fetches the other pages for a login when somebody reaches for their link or the page has come to rest", () => {
-    const fetched = [...graph.files].flatMap((file) =>
+  it("are fetched when somebody reaches for them or the page has come to rest", () => {
+    const fetched = [...clientGraph(entriesOf(LOGIN.folder)).files].flatMap((file) =>
       authPagesFetchedInView(sourceOf(file)).map((page) => `${file}: ${page}`),
     );
 
