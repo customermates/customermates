@@ -7013,12 +7013,14 @@
   },
   "TrialWelcome": {
     "body": "Schön, dass du da bist. Ich bin Ben, Gründer von Customermates, und helfe dir gerne dabei, schnell loszulegen und die ersten Schritte so einfach wie möglich zu machen.",
+    "cta": "Workspace öffnen",
     "dismiss": "Wenn du Fragen oder Interesse an einem persönlichen Gespräch hast, antworte einfach auf diese E-Mail. Deine Antwort landet direkt in meinem Postfach.",
     "greeting": "Hallo {firstName},",
     "planNote": "Deine Testphase umfasst alle Funktionen des Pro-Tarifs, sodass du die komplette Messaging-Erfahrung von Anfang an testen kannst.",
     "signoff": "Viele Grüße\nBen",
     "subject": "Willkommen bei Customermates",
-    "title": "Willkommen in deiner Testphase"
+    "title": "Willkommen in deiner Testphase",
+    "workspaceReady": "Dein Workspace steht hier für dich bereit:"
   },
   "Upsell": {
     "askAdmin": "Nur Admins des Workspace können den Tarif wechseln. Bitte einen Admin, {plan} zu wählen.",

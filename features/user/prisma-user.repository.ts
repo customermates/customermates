@@ -49,6 +49,7 @@ import { jsonObject } from "@/core/utils/json-object";
 import { memberNameOrEmail } from "@/core/utils/member-name";
 import { AUTOMATION_DISABLED_REASON_PLAN_PAUSED } from "@/features/automation-rules/automation-disabled-reason";
 import { seatChange } from "@/features/billing-usage/billing-usage-changes";
+import { withConfirmedLogin } from "@/features/user/confirmed-logins";
 import { strandsLastPlatformOperator } from "@/features/user/platform-operator-logins";
 
 const NO_PLAN_PAUSE = { pausedByPlanAt: null, planPauseNoticeSentAt: null } as const;
@@ -922,13 +923,16 @@ export class PrismaUserRepo
     });
   }
 
-  async findProspectUsers() {
+  async findProspectUsers(scope: { userId?: string } = {}) {
     const now = Date.now();
     const from = new Date(now - DAY_MS);
     const to = new Date(now);
 
-    return await this.prisma.user.findMany({
+    const users = await this.prisma.user.findMany({
       where: {
+        id: scope.userId,
+        status: Status.active,
+        leftAt: null,
         OR: [{ createdAt: { gt: from, lte: to } }, { welcomeEmailSentAt: null }],
         company: {
           subscription: {
@@ -937,7 +941,11 @@ export class PrismaUserRepo
           },
         },
       },
+      include: { company: { select: { slug: true } } },
+      orderBy: [{ createdAt: "asc" }, { id: "asc" }],
     });
+
+    return await withConfirmedLogin(this.prisma, users);
   }
 
   async findUsersWithTrialEndedLast24Hours() {

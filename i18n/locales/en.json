@@ -7013,12 +7013,14 @@
   },
   "TrialWelcome": {
     "body": "Great to have you here. I'm Ben, founder of Customermates, and I'd love to help you get started quickly and make your first setup steps easy.",
+    "cta": "Open my workspace",
     "dismiss": "If you have any questions or would like a personal walkthrough, just reply to this email. It lands directly in my inbox.",
     "greeting": "Hi {firstName},",
     "planNote": "Your trial includes everything in the Pro plan, so you can try the full messaging experience right away.",
     "signoff": "Best regards,\nBen",
     "subject": "Welcome to Customermates",
-    "title": "Welcome to your trial"
+    "title": "Welcome to your trial",
+    "workspaceReady": "Your workspace is ready for you here:"
   },
   "Upsell": {
     "askAdmin": "Only workspace admins can change the plan. Ask an admin to choose {plan}.",

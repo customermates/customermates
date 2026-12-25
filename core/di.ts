@@ -508,6 +508,8 @@ import { ExpireAdAttributionInteractor } from "@/ee/lifecycle/expire-ad-attribut
 import { SendLegalDocumentNoticesInteractor } from "@/ee/lifecycle/send-legal-document-notices.interactor";
 import { SendTrialExtensionOfferInteractor } from "@/ee/lifecycle/send-trial-extension-offer.interactor";
 import { SendWelcomeAndDemoInteractor } from "@/ee/lifecycle/send-welcome-and-demo.interactor";
+import { WelcomeEmailDispatcher } from "@/ee/lifecycle/welcome-email-dispatcher";
+import { WelcomeEmailListener } from "@/ee/lifecycle/welcome-email.listener";
 import { AcceptLegalDocumentsInteractor } from "@/features/legal/accept-legal-documents.interactor";
 import { GetLegalStatusInteractor } from "@/features/legal/get-legal-status.interactor";
 import { DeliverWebhookInteractor } from "@/features/webhook/deliver-webhook.interactor";
@@ -1263,6 +1265,10 @@ export const getSearchRecordFilesInteractor = () =>
 export const getReadRecordFileContentInteractor = () =>
   new ReadRecordFileContentInteractor(getRecordFileAccessService(), getRecordFileSearchRepo());
 
+export const getSendWelcomeAndDemoInteractor = () => new SendWelcomeAndDemoInteractor(getUserRepo(), getEmailService());
+export const getWelcomeEmailDispatcher = () => new WelcomeEmailDispatcher(getSendWelcomeAndDemoInteractor());
+export const getWelcomeEmailListener = () => new WelcomeEmailListener(getWelcomeEmailDispatcher());
+
 const EXPECTED_EVENT_LISTENERS = [
   {
     factory: getWikiSemanticIndexListener,
@@ -1271,6 +1277,10 @@ const EXPECTED_EVENT_LISTENERS = [
   {
     factory: getWebhookOwnerAccessListener,
     events: [DomainEvent.USER_UPDATED, DomainEvent.ROLE_UPDATED, DomainEvent.ROLE_DELETED],
+  },
+  {
+    factory: getWelcomeEmailListener,
+    events: [DomainEvent.USER_REGISTERED, DomainEvent.USER_UPDATED],
   },
 ] as const;
 
@@ -2531,8 +2541,6 @@ export const getRefreshSubscriptionInteractor = () =>
     getFreePlanPauseService(),
   );
 
-export const getSendWelcomeAndDemoInteractor = () => new SendWelcomeAndDemoInteractor(getUserRepo(), getEmailService());
-
 export const getSendTrialExtensionOfferInteractor = () =>
   new SendTrialExtensionOfferInteractor(getUserRepo(), getEmailService());
 
@@ -2730,7 +2738,11 @@ export const getGetOperatorUserDetailInteractor = () =>
   new GetOperatorUserDetailInteractor(getOperatorRepo(), getOperatorRepo());
 
 export const getUpdateOperatorUserStatusInteractor = () =>
-  new UpdateOperatorUserStatusInteractor(getOperatorRepo(), getReleaseOwnerRoutinesInteractor());
+  new UpdateOperatorUserStatusInteractor(
+    getOperatorRepo(),
+    getReleaseOwnerRoutinesInteractor(),
+    getWelcomeEmailDispatcher(),
+  );
 
 export const getOperatorUsersRepo = () => new PrismaOperatorUsersRepo(getAgentChatRepo());
 

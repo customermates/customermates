@@ -1,11 +1,17 @@
 import enMessages from "@/i18n/locales/en.json";
+import { EmailButton } from "@/components/emails/base/email-button";
 import { EmailLayout, type EmailLayoutSharedProps } from "@/components/emails/base/email-layout";
+import { EmailSection } from "@/components/emails/base/email-section";
 import { EmailText } from "@/components/emails/base/email-text";
 import { PREVIEW_EMAIL_LAYOUT_PROPS } from "@/components/emails/preview-layout-props";
+import { env } from "@/env";
 
 type Props = EmailLayoutSharedProps & {
   greeting: string;
   body: string;
+  workspaceReady: string;
+  cta: string;
+  href: string;
   planNote: string;
   dismiss: string;
   signoff: string;
@@ -16,6 +22,9 @@ type Props = EmailLayoutSharedProps & {
 export default function TrialWelcome({
   greeting,
   body,
+  workspaceReady,
+  cta,
+  href,
   planNote,
   dismiss,
   signoff,
@@ -28,6 +37,12 @@ export default function TrialWelcome({
       <EmailText>{greeting}</EmailText>
 
       <EmailText>{body}</EmailText>
+
+      <EmailText>{workspaceReady}</EmailText>
+
+      <EmailSection>
+        <EmailButton href={href}>{cta}</EmailButton>
+      </EmailSection>
 
       <EmailText>{planNote}</EmailText>
 
@@ -45,6 +60,9 @@ TrialWelcome.PreviewProps = {
   ...PREVIEW_EMAIL_LAYOUT_PROPS,
   greeting: t.greeting.replace("{firstName}", previewFirstName),
   body: t.body,
+  workspaceReady: t.workspaceReady,
+  cta: t.cta,
+  href: `${env.BASE_URL}/en/w/bergmann/dashboard`,
   planNote: t.planNote,
   dismiss: t.dismiss,
   signoff: t.signoff,
