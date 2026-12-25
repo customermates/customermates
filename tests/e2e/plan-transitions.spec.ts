@@ -166,17 +166,18 @@ async function lockCard(page: Page, slug: string, path: string) {
   return page.locator("[data-locked-feature]");
 }
 
-async function billingControls(page: Page, slug: string) {
+async function expectBillingControls(
+  page: Page,
+  slug: string,
+  controls: { plan: string; manage: number; refresh: number; picker: number },
+) {
   await page.goto(appPath(slug, "/settings/billing"));
   await page.waitForLoadState("networkidle");
   const plan = page.getByRole("textbox", { name: englishMessages.Subscription.plan, exact: true });
-  await expect(plan).toBeVisible();
-  return {
-    plan: (await plan.innerText()).replace(/\s+/g, " ").trim(),
-    manage: await page.locator("#settings-billing-manage").count(),
-    refresh: await page.locator("#settings-billing-refresh").count(),
-    picker: await page.locator("#settings-billing-plan-picker").count(),
-  };
+  await expect(plan).toHaveText(controls.plan, { useInnerText: true });
+  await expect(page.locator("#settings-billing-manage")).toHaveCount(controls.manage);
+  await expect(page.locator("#settings-billing-refresh")).toHaveCount(controls.refresh);
+  await expect(page.locator("#settings-billing-plan-picker")).toHaveCount(controls.picker);
 }
 
 function channelCard(page: Page, address: string) {
@@ -892,7 +893,7 @@ test.describe("plans on Customermates Cloud", () => {
       await expect(upgrade).toHaveAttribute("data-upsell-plan-target", "pro");
       await expect(upgrade).toHaveAttribute("href", /\/settings\/billing\?plan=pro$/);
       await expect(adminLock.locator("[data-upsell-ask-admin]")).toHaveCount(0);
-      expect(await billingControls(page, slug)).toEqual({ plan: "Starter Active", manage: 1, refresh: 1, picker: 0 });
+      await expectBillingControls(page, slug, { plan: "Starter Active", manage: 1, refresh: 1, picker: 0 });
 
       for (const reader of [member, outsider]) {
         const lock = await lockCard(reader.page, slug, "/inbox");
@@ -900,12 +901,7 @@ test.describe("plans on Customermates Cloud", () => {
         await expect(lock.locator("[data-upsell-ask-admin]")).toHaveText(ASK_ADMIN("Pro"));
         await expect(lock.getByRole("link", { name: "Upgrade to Pro" })).toHaveCount(0);
       }
-      expect(await billingControls(member.page, slug)).toEqual({
-        plan: "Starter Active",
-        manage: 0,
-        refresh: 0,
-        picker: 0,
-      });
+      await expectBillingControls(member.page, slug, { plan: "Starter Active", manage: 0, refresh: 0, picker: 0 });
       await outsider.page.goto(appPath(slug, "/settings/billing"));
       await expect(outsider.page).toHaveURL(appUrlPattern(slug, "/dashboard$"));
 
