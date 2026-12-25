@@ -60,8 +60,13 @@ export const IsoDateRangePicker = observer(function IsoDateRangePicker({
   }
 
   function pick(first: Date, last: Date) {
-    if (dateOnly) commit({ from: first, to: last });
-    else commit({ from: from ? withTimeOf(first, from) : first, to: to ? withTimeOf(last, to) : last });
+    if (dateOnly) {
+      commit({ from: first, to: last });
+      return;
+    }
+    const start = from ? withTimeOf(first, from) : first;
+    const end = to ? withTimeOf(last, to) : last;
+    commit(start <= end ? { from: start, to: end } : { from: end, to: start });
   }
 
   function handleSelect(next: DateRange | undefined) {
@@ -103,7 +108,7 @@ export const IsoDateRangePicker = observer(function IsoDateRangePicker({
               id={`${id}-time-from`}
               label={t("Common.datePresets.startTime")}
               value={from}
-              onChange={(start) => range && commit({ ...range, from: start })}
+              onChange={(start) => range && commit({ from: start, to: start > range.to ? start : range.to })}
             />
 
             <IsoDateTimeField
@@ -111,7 +116,7 @@ export const IsoDateRangePicker = observer(function IsoDateRangePicker({
               id={`${id}-time-to`}
               label={t("Common.datePresets.endTime")}
               value={to}
-              onChange={(end) => range && commit({ ...range, to: end })}
+              onChange={(end) => range && commit({ from: end < range.from ? end : range.from, to: end })}
             />
           </div>
         </>
