@@ -9,6 +9,9 @@ const companyActions = vi.hoisted(() => ({
   getWebhookEventOptionsAction: vi.fn(),
 }));
 
+const captureApplicationError = vi.hoisted(() => vi.fn());
+
+vi.mock("@/core/errors/report-application-error", () => ({ captureApplicationError, reportApplicationError: vi.fn() }));
 vi.mock("../../../actions", () => companyActions);
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/records/actions", () => companyActions);
 
@@ -217,6 +220,29 @@ describe("WebhookModalStore event choices", () => {
     companyActions.getWebhookEventOptionsAction.mockRejectedValue(new Error("offline"));
     await store.loadEventOptions();
     expect(store.eventItems.map((item) => item.key)).toEqual(["messaging.message.received"]);
+  });
+
+  it("says that the events could not be loaded, logs it, and loads them on the next try", async () => {
+    const store = makeStore();
+    const failure = new Error("offline");
+    companyActions.getWebhookEventOptionsAction.mockRejectedValueOnce(failure);
+    await store.loadEventOptions();
+    expect(store.eventsLoadFailed).toBe(true);
+    expect(captureApplicationError).toHaveBeenCalledExactlyOnceWith(failure);
+
+    companyActions.getWebhookEventOptionsAction.mockResolvedValue({ ok: true, data: ["record.created"] });
+    await store.loadEventOptions();
+    expect(store.eventsLoadFailed).toBe(false);
+    expect(store.eventItems.map((item) => item.key)).toEqual(["record.created"]);
+  });
+
+  it("logs why the lists and fields could not be loaded", async () => {
+    const store = makeStore();
+    const failure = new Error("offline");
+    companyActions.getRecordModelAction.mockRejectedValueOnce(failure);
+    await store.loadRecordModel();
+    expect(store.modelLoadFailed).toBe(true);
+    expect(captureApplicationError).toHaveBeenCalledExactlyOnceWith(failure);
   });
 });
 

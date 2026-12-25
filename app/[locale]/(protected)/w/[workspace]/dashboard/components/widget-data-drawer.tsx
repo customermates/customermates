@@ -7,20 +7,21 @@ import type { RecordCalendarWidgetDto } from "@/features/widget/record-calendar-
 import type { RecordContributionGroup } from "@/features/records/record-contribution.schema";
 import type { RecordExplorationStore } from "../../records/[typeId]/components/record-exploration.store";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import equal from "fast-deep-equal/es6";
 import { useTranslations } from "next-intl";
 import { Pencil } from "lucide-react";
 
 import { PageState } from "@/components/page-state/page-state";
 import { ScopedRecordsSheet } from "@/components/records/scoped-records-sheet";
+import { Button } from "@/components/ui/button";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { actionData } from "@/core/utils/action-data";
-import { reportApplicationError } from "@/core/errors/report-application-error";
+import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
 import { recordContributionFilter } from "@/features/records/record-contribution-link";
 import { DisplayType } from "@/features/widget/widget-display.schema";
-import { isRecordWidget } from "@/features/widget/widget.schema";
+import { isRecordCalendarWidget, isRecordWidget } from "@/features/widget/widget.schema";
 import { calendarWidgetDayMeasure } from "@/features/widget/record-calendar-widget-window";
 import { getWidgetByIdAction } from "../actions";
 import { RecordWidgetChart } from "./record-widget-chart";
@@ -98,6 +99,22 @@ function useEditWidgetAction(name: string, onClose: () => void, onEdit: () => vo
   };
 }
 
+function ChartUnavailable({ message, onRetry }: { message: string; onRetry: () => Promise<void> }) {
+  const t = useTranslations();
+  return (
+    <PageState
+      action={
+        <Button size="sm" variant="secondary" onClick={() => runUserAction(onRetry)}>
+          {t("ErrorCard.retry")}
+        </Button>
+      }
+      className="min-h-0"
+      state="error"
+      title={message}
+    />
+  );
+}
+
 function useRecordCount() {
   const t = useTranslations();
   return (store: RecordExplorationStore | null) =>
@@ -121,8 +138,14 @@ function CalendarDayDataDrawer({
 }) {
   const t = useTranslations();
   const count = useRecordCount();
-  const { widget, date, label } = selection;
+  const { date, label } = selection;
+  const [reread, setReread] = useState<RecordCalendarWidgetDto | null>(null);
+  const widget = reread ?? selection.widget;
   const editAction = useEditWidgetAction(widget.name, onClose, onEdit);
+  const readMonth = async () => {
+    const updated = await actionData(getWidgetByIdAction({ id: widget.id }));
+    if (updated && isRecordCalendarWidget(updated)) setReread(updated);
+  };
   const query = widget.calendarQuery;
   const dateField = widget.fields.find((field) => field.id === query.dateFieldId);
   const filter = useMemo(() => {
@@ -156,7 +179,7 @@ function CalendarDayDataDrawer({
                 onSelectDay={(day, dayLabel) => onSelectDay(day, dayLabel)}
               />
             ) : (
-              <PageState state="error" title={t("RecordCalendarWidgets.unavailable")} />
+              <ChartUnavailable message={t("RecordCalendarWidgets.unavailable")} onRetry={readMonth} />
             )}
           </div>
         ) : undefined
@@ -193,26 +216,23 @@ function MeasureDataDrawer({
   const [widget, setWidget] = useState(selection.widget);
   const [chartFailed, setChartFailed] = useState(false);
   const editAction = useEditWidgetAction(widget.name, onClose, onEdit);
-  useEffect(
-    () =>
-      root.recordWorkspaceStore.subscribe(async () => {
-        try {
-          const updated = await actionData(getWidgetByIdAction({ id: selection.widget.id }));
-          if (!updated || !isRecordWidget(updated)) {
-            setChartFailed(true);
-            return;
-          }
-          setWidget((current) =>
-            equal(updated.measure, current.measure) ? { ...updated, measure: current.measure } : updated,
-          );
-          setChartFailed(false);
-        } catch (cause) {
-          setChartFailed(true);
-          reportApplicationError(cause);
-        }
-      }),
-    [root, selection.widget.id],
-  );
+  const readChart = useCallback(async () => {
+    try {
+      const updated = await actionData(getWidgetByIdAction({ id: selection.widget.id }));
+      if (!updated || !isRecordWidget(updated)) {
+        setChartFailed(true);
+        return;
+      }
+      setWidget((current) =>
+        equal(updated.measure, current.measure) ? { ...updated, measure: current.measure } : updated,
+      );
+      setChartFailed(false);
+    } catch (cause) {
+      setChartFailed(true);
+      reportApplicationError(cause);
+    }
+  }, [selection.widget.id]);
+  useEffect(() => root.recordWorkspaceStore.subscribe(readChart), [root, readChart]);
   const filter = useMemo(() => {
     try {
       return recordContributionFilter({ measure: widget.measure, group, title: widget.name, groupLabel: label });
@@ -234,7 +254,7 @@ function MeasureDataDrawer({
             data-widget-detail-chart=""
           >
             {chartFailed ? (
-              <PageState state="error" title={t("RecordWidgets.unavailable")} />
+              <ChartUnavailable message={t("RecordWidgets.unavailable")} onRetry={readChart} />
             ) : (
               <RecordWidgetChart {...widget} embedded onInspectGroup={onSelect} />
             )}

@@ -11,9 +11,9 @@ import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardHeader } from "@/components/card/app-card-header";
 import { AppCardBody } from "@/components/card/app-card-body";
+import { RetryNotice } from "@/components/shared/retry-notice";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { FormSelect } from "@/components/forms/form-select";
-import { Button } from "@/components/ui/button";
 import { CollapsibleSection } from "@/components/ui/collapsible-section";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FilterPaletteInline } from "@/components/data-view/filter-palette/filter-palette-inline";
@@ -180,9 +180,7 @@ export const PlannerSourceModal = observer(function PlannerSourceModal({
             title={t("Planner.filters")}
           >
             {failed ? (
-              <Button variant="secondary" onClick={() => setAttempt((value) => value + 1)}>
-                {t("ErrorCard.retry")}
-              </Button>
+              <RetryNotice message={t("Planner.filtersLoadFailed")} onRetry={() => setAttempt((value) => value + 1)} />
             ) : filterStore ? (
               <FilterPaletteInline id="planner-source-filter-palette" store={filterStore} />
             ) : (
