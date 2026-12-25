@@ -36,7 +36,18 @@ describe("record row actions (H9 item menu pattern)", () => {
     expect(markup).toContain("data-item-actions-trigger");
   });
 
-  it("hides the trigger with the shared input-capability rule, not a width or pointer variant of its own", () => {
+  it("shows the trigger on touch in a place of its own, in a row, on a card and in a table", () => {
+    for (const layout of ["row", "card", "table"] as const) {
+      const markup = render({}, layout);
+      expect(markup).toContain("touch-input:opacity-100");
+      expect(markup).not.toContain("sr-only");
+      expect(markup.includes("data-row-actions-space")).toBe(layout === "table");
+    }
+    expect(render()).toMatch(/class="[^"]*touch-input:static[^"]*"[^>]*data-record-row-actions/);
+    expect(render({}, "table")).toMatch(/class="touch-input:w-10"[^>]*data-row-actions-space/);
+  });
+
+  it("decides about the trigger with the shared input-capability rule, not a width or pointer variant of its own", () => {
     const markup = render();
 
     for (const token of ITEM_ACTIONS_TRIGGER_CLASS.split(" ")) expect(markup).toContain(token);

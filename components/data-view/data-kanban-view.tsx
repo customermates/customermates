@@ -396,7 +396,7 @@ const KanbanColumn = observer(function KanbanColumn({
 
           <span className="ml-auto" />
 
-          <div className="flex shrink-0 items-center">
+          <div className="flex shrink-0 items-center touch-input:gap-2">
             {onCreate && addLabel && (
               <Tooltip>
                 <TooltipTrigger asChild>

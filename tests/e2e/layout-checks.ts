@@ -111,6 +111,34 @@ export async function spilledRowText(scope: Locator): Promise<string[]> {
   });
 }
 
+/** Text and controls of the row or card around a button that stand under that button. */
+export async function coveredBy(button: Locator): Promise<string[]> {
+  return button.evaluate((element) => {
+    const area = element.closest("[data-item-actions]");
+    if (!area) throw new Error("The button belongs to no row and no card");
+    const box = element.getBoundingClientRect();
+    const meets = (other: DOMRect) =>
+      Math.min(box.right, other.right) - Math.max(box.left, other.left) > 1 &&
+      Math.min(box.bottom, other.bottom) - Math.max(box.top, other.top) > 1;
+    const covered: string[] = [];
+    const texts = document.createTreeWalker(area, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) {
+      const text = texts.currentNode as Text;
+      if (!text.data.trim() || element.contains(text) || text.parentElement!.closest(".sr-only")) continue;
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      if ([...range.getClientRects()].some(meets)) covered.push(text.data.slice(0, 60));
+    }
+    for (const control of area.querySelectorAll('button, input, select, textarea, [role="switch"], img, svg')) {
+      const opensTheRow = control.parentElement === area && !control.textContent?.trim();
+      if (opensTheRow || element.contains(control) || control.contains(element)) continue;
+      if (meets(control.getBoundingClientRect()))
+        covered.push(control.getAttribute("aria-label") ?? control.outerHTML.slice(0, 120));
+    }
+    return covered;
+  });
+}
+
 /** The words in these parts of the page that go on in the next line, with a hyphen or without one. */
 export async function brokenWords(parts: Locator): Promise<string[]> {
   return parts.evaluateAll((elements) =>

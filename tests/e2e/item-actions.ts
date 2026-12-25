@@ -2,10 +2,11 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 
 /*
  * Item menus follow one pattern (components/ui/item-actions.tsx): on a fine pointer the "···" trigger appears on
- * hover and right-click opens the same items at the pointer; on touch there is no visible trigger and a long press
- * opens the menu. Playwright cannot long-press on WebKit touch emulation (neither `click({ delay })` nor `tap()`
- * holds a touch), so on touch projects the helpers dispatch the `contextmenu` event the long press would end in.
- * The shared component handles that event exactly like a right-click, so both paths open the identical menu.
+ * hover and right-click opens the same items at the pointer; on touch the trigger is always visible and a tap opens the
+ * menu, as a long press does. In the sidebar and on e-mails (`hiddenOnTouch`) touch shows no trigger and the long press
+ * is the way. Playwright cannot long-press on WebKit touch emulation (neither `click({ delay })` nor `tap()` holds a
+ * touch), so there the helpers dispatch the `contextmenu` event the long press would end in. The shared component
+ * handles that event exactly like a right-click, so both paths open the identical menu.
  */
 export const FINE_HOVER = "(hover: hover) and (pointer: fine)";
 
@@ -26,8 +27,10 @@ export async function openItemMenu(page: Page, trigger: Locator) {
   await expect(menu).toHaveCount(0);
   await expect(async () => {
     if (!(await menu.isVisible())) {
-      if (usesTouch()) await area.dispatchEvent("contextmenu");
-      else {
+      if (usesTouch()) {
+        if (await trigger.evaluate((element: HTMLElement) => element.offsetHeight > 1)) await trigger.tap();
+        else await area.dispatchEvent("contextmenu");
+      } else {
         await area.hover({ position: { x: 4, y: 4 } });
         await trigger.click();
       }

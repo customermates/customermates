@@ -204,7 +204,7 @@ export const AgentRunnersCard = observer(({ runners }: Props) => {
                 </span>
 
                 {canChange ? (
-                  <span className="flex basis-full items-center justify-between gap-2 sm:shrink-0 sm:basis-auto sm:justify-start">
+                  <span className="flex basis-full items-center justify-between gap-2 max-sm:order-1 sm:shrink-0 sm:basis-auto sm:justify-start">
                     <Label
                       className="text-xs font-normal text-muted-foreground"
                       htmlFor={`agent-runner-sending-${runner.id}`}
@@ -224,7 +224,7 @@ export const AgentRunnersCard = observer(({ runners }: Props) => {
                 {canChange ? (
                   <FormSelect
                     ariaLabel={t("Runners.jobMinutesFor", { name: runner.name })}
-                    containerClassName="w-28 shrink-0"
+                    containerClassName="w-28 shrink-0 max-sm:order-1"
                     id={`agent-runner-job-minutes-${runner.id}`}
                     items={jobMinuteItems(runner.maxJobMinutes)}
                     label={null}
@@ -234,7 +234,12 @@ export const AgentRunnersCard = observer(({ runners }: Props) => {
                 ) : null}
 
                 {status === "revoked" ? null : (
-                  <Button size="sm" variant="secondary" onClick={() => runUserAction(copyStartCommand)}>
+                  <Button
+                    className={cn(canChange && "max-sm:order-1")}
+                    size="sm"
+                    variant="secondary"
+                    onClick={() => runUserAction(copyStartCommand)}
+                  >
                     <Copy aria-hidden />
 
                     {t("Runners.startCommand")}

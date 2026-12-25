@@ -72,7 +72,10 @@ type ListStore = ReturnType<typeof listStore>;
 
 let root: Root | undefined;
 
-function show(store: ListStore, props: { onRowClick?: (item: Item) => void } = {}) {
+function show(
+  store: ListStore,
+  props: { onRowClick?: (item: Item) => void; rowActions?: (item: Item) => ReactNode } = {},
+) {
   const host = document.createElement("div");
   document.body.append(host);
   root = createRoot(host);
@@ -140,6 +143,15 @@ describe("a list on a phone", () => {
 
     const grouped = rowsOf(show(listStore({ groupedBy: "enabled" })))[0];
     expect(grouped.querySelector("[data-phone-row-status]")).toBeNull();
+  });
+
+  it("keeps the end of the first line free for the menu of an entry, and only where it has one", () => {
+    const rowActions = (item: Item) => (item.id === "a" ? createElement("button", { type: "button" }, "Menu") : null);
+    const [withMenu, without] = rowsOf(show(listStore(), { rowActions }));
+
+    const firstLine = (row: HTMLElement) => row.querySelector("[data-phone-row-first-line]")?.classList;
+    expect(firstLine(withMenu)?.contains("touch-input:pr-7")).toBe(true);
+    expect(firstLine(without)?.contains("touch-input:pr-7")).toBe(false);
   });
 
   it("opens an entry by its name", () => {

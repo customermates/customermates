@@ -72,7 +72,10 @@ export const DataColumnPhoneRows = observer(function DataColumnPhoneRows<E exten
         )}
 
         <div className="min-w-0 flex-1 space-y-1">
-          <div className="flex items-start justify-between gap-3">
+          <div
+            className={cn("flex items-start justify-between gap-3", rowActions?.(item) && "touch-input:pr-7")}
+            data-phone-row-first-line=""
+          >
             <div className="min-w-0 text-sm font-medium" data-phone-row-title="">
               {value(store.primaryColumnId)}
             </div>
