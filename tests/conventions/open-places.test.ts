@@ -78,7 +78,7 @@ describe("the list of a rule", () => {
   });
 
   it("has no room for the app, when only public pages still break the rule", () => {
-    const rule = "focus-marks";
+    const rule = "raw-overlays";
     const listed = JSON.parse(readSourceText(`${OPEN_PLACES_FOLDER}/${rule}.json`)) as OpenPlaces;
     const onPublicPages = Object.keys(listed).flatMap((file) =>
       Array.from({ length: listed[file] }, () => place(file)),

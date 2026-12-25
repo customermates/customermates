@@ -161,7 +161,7 @@ describe("Docker runner stage", () => {
       createRequire(join(REPO_ROOT, "package.json")).resolve("@workflow/world-postgres"),
     );
 
-    expect(readFileSync(requireFromSetup.resolve("dotenv"), "utf8")).toContain("DOTENV_CONFIG_QUIET");
+    expect(source(requireFromSetup.resolve("dotenv"))).toContain("DOTENV_CONFIG_QUIET");
     expect(stage).toMatch(/^ENV\s+DOTENV_CONFIG_QUIET=true\s*$/mu);
   });
 
