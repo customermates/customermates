@@ -301,6 +301,20 @@ describe("xlsx value parsing", () => {
     });
   });
 
+  it("finds a choice whose own label holds a comma, alone and among others", () => {
+    const option = (id: string, label: string) => ({ id, label, color: null, attributes: [] });
+    const regions = {
+      ...fields.tags,
+      options: [option("sweden", "Sweden"), option("dach", "Germany, Austria; Switzerland"), option("de", "Germany")],
+    };
+    const read = (text: string) => parseXlsxFieldCell(text, regions, null);
+    const chosen = (...ids: string[]) => ({ ok: true, value: { kind: "selectList", value: ids } });
+    expect(read("Germany, Austria; Switzerland")).toEqual(chosen("dach"));
+    expect(read("Sweden, germany,austria; switzerland; Germany")).toEqual(chosen("sweden", "dach", "de"));
+    expect(read("Germany, Sweden,")).toEqual(chosen("de", "sweden"));
+    expect(read("Germany, Austria")).toEqual({ ok: false, code: "unknownOption", value: "Austria" });
+  });
+
   it("reads booleans in several languages", () => {
     expect(parseXlsxBoolean(true)).toBe(true);
     expect(parseXlsxBoolean("Ja")).toBe(true);
