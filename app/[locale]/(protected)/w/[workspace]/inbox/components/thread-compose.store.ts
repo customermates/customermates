@@ -426,13 +426,14 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     defaultRecipients?: string[];
     defaultCc?: string[];
   }) => {
-    this.composeGeneration += 1;
     const continued = init.threadId === this.continuedThreadId;
     const typed = continued ? { body: this.form.body, attachments: this.attachments } : { body: "", attachments: [] };
     const subject = init.defaultSubject?.startsWith("Re:")
       ? init.defaultSubject
       : `Re: ${init.defaultSubject ?? ""}`.trim();
     if (!continued) this.leaveReturnedText();
+    this.onNewThreadDone?.();
+    this.composeGeneration += 1;
     this.showCcBcc = (init.defaultCc?.length ?? 0) > 0;
     this.editingDraftId = null;
     this.editingDraftRevision = null;
@@ -483,8 +484,9 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     onSent?: (threadId: string | null) => boolean;
     onRestore?: () => boolean;
   }) => {
-    this.composeGeneration += 1;
     this.leaveReturnedText();
+    this.onNewThreadDone?.();
+    this.composeGeneration += 1;
     this.showCcBcc = false;
     this.editingDraftId = null;
     this.editingDraftRevision = null;
@@ -1025,7 +1027,6 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
 
   private openInSheet = ({ id, provider }: MessagingMessageDto, { sourceContextKey, target }: ComposedMessage) => {
     if (!target) return;
-    this.onNewThreadDone?.();
     this.initializeNewThread({
       sourceContextKey: sourceContextKey ?? id,
       provider,

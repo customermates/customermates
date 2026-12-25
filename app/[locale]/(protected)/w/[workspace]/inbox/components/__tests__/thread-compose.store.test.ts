@@ -634,6 +634,8 @@ describe("ThreadComposeStore draft lifecycle", () => {
       recipients: [{ identifier: "second@example.com", displayName: null }],
       onDone: secondDone,
     });
+    expect(firstDone).toHaveBeenCalled();
+    firstDone.mockClear();
     store.onChange("subject", "Second subject");
     store.onChange("body", "Second message");
     const secondSending = store.send();
@@ -649,7 +651,7 @@ describe("ThreadComposeStore draft lifecycle", () => {
       body: "Next message",
     });
     expect(store.newThreadTarget?.connectedAccountId).toBe(OTHER_ACCOUNT_ID);
-    expect(firstDone).toHaveBeenCalledOnce();
+    expect(firstDone).not.toHaveBeenCalled();
     expect(secondDone).toHaveBeenCalledOnce();
 
     secondSend.resolve({ ok: true, data: sentResult(null) });
