@@ -694,9 +694,13 @@ test.describe("the cards of the home page that lie on top of each other", () => 
     cards(page).evaluateAll((elements) => elements.map((element) => getComputedStyle(element).position));
 
   const widthsAtTheEnd = (page: Page) =>
-    cards(page).evaluateAll((elements) => {
+    cards(page).evaluateAll(async (elements) => {
       const { height, top } = elements[0].parentElement!.getBoundingClientRect();
-      elements[0].closest("[data-public-scrollport]")!.scrollBy({ behavior: "instant", top: top + 0.8 * height });
+      const column = elements[0].closest("[data-public-scrollport]")!;
+      for (const scrolls of [column, document.documentElement])
+        scrolls.scrollBy({ behavior: "instant", top: top + 0.8 * height });
+      // An animation that follows the scroll takes its new place with the next frame.
+      for (let frame = 0; frame < 2; frame += 1) await new Promise((resolve) => requestAnimationFrame(resolve));
       const widths = elements.map((element) => element.getBoundingClientRect().width);
       return widths.map((width) => Number((width / widths.at(-1)!).toFixed(2)));
     });
