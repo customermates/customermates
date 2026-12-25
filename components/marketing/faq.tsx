@@ -30,7 +30,10 @@ function faqItemsOf(children: ReactNode): ReactElement<FaqItemProps>[] {
 
 export function FaqItem({ children, defaultOpen = false, question }: FaqItemProps) {
   return (
-    <details className="group rounded-xl border border-border bg-card" open={defaultOpen}>
+    <details
+      className="group rounded-xl border border-border bg-card print:details-content:[content-visibility:visible]"
+      open={defaultOpen}
+    >
       <summary
         className={cn(
           "flex cursor-pointer list-none items-center justify-between gap-4 rounded-[inherit] p-4 text-left text-sm font-medium [&::-webkit-details-marker]:hidden",

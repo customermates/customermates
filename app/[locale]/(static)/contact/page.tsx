@@ -51,7 +51,7 @@ export default async function ContactPage({ params }: StaticLocaleProps) {
         />
 
         <MarketingSection className="mk-section-tight" spaceTop="none">
-          <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             {highlights.map(({ icon: Icon, title, body }) => (
               <li key={title} data-reveal className="mk-card flex gap-4 p-6">
                 <span aria-hidden className="mk-icon-tile">

@@ -390,22 +390,26 @@ test.describe("public pages on a narrow phone", () => {
     }
   });
 
-  test("open a mail with a tap on the support address, which breaks nowhere but after its @ sign", async ({
+  test("open a mail with a tap on the support address, which breaks nowhere but after its @ sign, on a tablet too", async ({
     browser,
   }, testInfo) => {
     const visitor = await anonymous(browser, testInfo);
     try {
       const { page } = visitor;
-      await page.setViewportSize({ width: 320, height: 568 });
-      for (const path of ["/contact", "/affiliate"]) {
+      for (const { path, reach, size } of [
+        { path: "/contact", reach: 21, size: { width: 320, height: 568 } },
+        { path: "/affiliate", reach: 21, size: { width: 320, height: 568 } },
+        { path: "/contact", reach: 11, size: { width: 768, height: 1024 } },
+      ]) {
+        await page.setViewportSize(size);
         await page.goto(publicPath(path));
         const address = page
           .locator(`main a[href="mailto:${SUPPORT_EMAIL}"]`, { hasText: SUPPORT_EMAIL })
           .filter({ visible: true })
           .first();
         await address.scrollIntoViewIfNeeded();
-        const shown = await address.evaluate((link) => {
-          const { left, top, width, height } = link.getBoundingClientRect();
+        const shown = await address.evaluate((link, reach) => {
+          const { left, right, top, width, height } = link.getBoundingClientRect();
           const [x, y] = [left + width / 2, top + height / 2];
           const linesOf = (part: ChildNode) => {
             const text = document.createRange();
@@ -413,11 +417,12 @@ test.describe("public pages on a narrow phone", () => {
             return text.getClientRects().length;
           };
           return {
+            fits: right <= link.parentElement!.getBoundingClientRect().right + 1,
             lines: [...link.childNodes].filter((part) => part.nodeType === Node.TEXT_NODE).map(linesOf),
-            takesTap: [-21, 0, 21].every((offset) => link.contains(document.elementFromPoint(x, y + offset))),
+            takesTap: [-reach, 0, reach].every((offset) => link.contains(document.elementFromPoint(x, y + offset))),
           };
-        });
-        expect(shown, path).toEqual({ lines: [1, 1], takesTap: true });
+        }, reach);
+        expect(shown, `${path} at ${size.width} px`).toEqual({ fits: true, lines: [1, 1], takesTap: true });
       }
       expect(visitor.errors).toEqual([]);
     } finally {
@@ -829,13 +834,26 @@ test.describe("a printed page", () => {
     const visitor = await anonymous(browser, testInfo);
     try {
       const { page } = visitor;
-      const sheet = { width: 718, height: 1047 };
-      await page.setViewportSize(sheet);
-      await page.emulateMedia({ media: "print" });
-      const paths = ["/privacy", "/subprocessors", "/blog/ai-crm", "/docs/app-records", "/docs/mcp"].map((path) =>
-        publicPath(path),
-      );
-      for (const path of [...paths, publicPath("/blog/crm-comparison", "pl")]) {
+      const upright = { width: 718, height: 1047 };
+      const lengthwise = { width: 1047, height: 718 };
+      await page.emulateMedia({ media: "print", reducedMotion: "no-preference" });
+      for (const { path, sheet } of [
+        ...[
+          "/",
+          "/privacy",
+          "/subprocessors",
+          "/features",
+          "/templates/client-tracker",
+          "/blog/ai-crm",
+          "/docs/app-company",
+          "/docs/app-records",
+          "/docs/mcp",
+          "/docs/openapi/queryRecords",
+        ].map((path) => ({ path: publicPath(path), sheet: upright })),
+        { path: publicPath("/blog/crm-comparison", "pl"), sheet: upright },
+        { path: publicPath("/docs/mcp"), sheet: lengthwise },
+      ]) {
+        await page.setViewportSize(sheet);
         await page.goto(path);
         await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
         const paper = await page.evaluate(() => {
@@ -850,13 +868,21 @@ test.describe("a printed page", () => {
           };
           const holdsMore = (box: Element) =>
             box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1;
+          const waiting = [...document.querySelectorAll("main :is([data-reveal], details > :not(summary, nav))")];
+          const text = document.querySelector("main")!.innerText;
+          const fields = [...document.querySelectorAll("textarea")];
           return {
             cut: shown.filter((box) => cuts(box) && holdsMore(box)).map(named),
+            missing: [
+              ...waiting.filter((block) => !block.checkVisibility({ opacityProperty: true })),
+              ...fields.filter((field) => !text.includes(field.value.trim().split("\n").at(-1)!)),
+            ].map(named),
             over: shown.filter((element) => getComputedStyle(element).position === "fixed").map(named),
             height: document.documentElement.scrollHeight,
           };
         });
         expect.soft(paper.cut, path).toEqual([]);
+        expect.soft(paper.missing, path).toEqual([]);
         expect.soft(paper.over, path).toEqual([]);
         expect.soft(paper.height, path).toBeGreaterThan(2 * sheet.height);
       }
