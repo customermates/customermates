@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Command as CommandPrimitive, defaultFilter as commandScore, useCommandState } from "cmdk";
 import { SearchIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/core/utils/cn";
 import {
@@ -152,6 +153,7 @@ function CommandInput({
 }
 
 function CommandList({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.List>) {
+  const t = useTranslations();
   return (
     <CommandPrimitive.List
       className={cn(
@@ -159,6 +161,7 @@ function CommandList({ className, ...props }: React.ComponentProps<typeof Comman
         className,
       )}
       data-slot="command-list"
+      label={t("Common.ariaLabels.suggestions")}
       {...props}
     />
   );
