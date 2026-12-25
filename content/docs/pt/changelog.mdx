@@ -5,6 +5,22 @@ description: "Lista datada do que o Customermates lançou: compartilhar visualiz
 
 Esta página lista mudanças já lançadas, com data e link para a fonte, da mais recente para a mais antiga; o histórico completo está no [repositório do GitHub](https://github.com/customermates/customermates).
 
+## 25 de dezembro de 2026: importação, exportação, alterações rápidas e pastas de e-mail [#2026-12-25-import-export]
+
+- Uma lista com nome, empresa, e-mail e telefone pode ser importada na primeira tentativa, também em um novo espaço de trabalho. A importação reconhece a coluna do nome, seja qual for o nome do seu campo, junta nome e sobrenome e informa antes de começar se falta um campo obrigatório. Nas listas criadas pela configuração desde 19 de outubro, até agora todas as linhas podiam falhar. As colunas para as quais sua lista não tem campo ficam de fora; a janela mostra quais.
+- Uma empresa desconhecida não impede mais nenhuma linha de uma importação. A pré-visualização informa quantas são novas e as cria se você quiser, desde que você possa criar registros nessa lista e só o nome seja obrigatório nela. Números de telefone sem código do país são lidos para o país mostrado na pré-visualização, onde você pode trocá-lo; desde 27 de outubro, a linha deles falhava. Um ID de registro de outro CRM não é mais confundido com os nossos.
+- Ao importar com **Registros existentes**, o campo de comparação agora precisa ser exatamente igual; só maiúsculas, minúsculas e espaços a mais não fazem diferença. O mesmo vale para registros vinculados, opções de um campo de escolha e membros. Desde 14 de outubro, o número 12-3 podia sobrescrever o registro 1-23. O registro de auditoria mostra o que uma importação alterou, com o valor antigo e o novo.
+- Anos de dois dígitos são lidos como no Excel: de 00 a 29 como 2000 a 2029, de 30 a 99 como 1930 a 1999. Desde 14 de outubro, 65 virava 2065. Um campo de data recusa um ano sozinho; até agora ele virava um dia de 1905.
+- Os horários são importados e exportados no seu fuso horário. A pré-visualização informa o fuso, e um arquivo exportado o informa no cabeçalho da coluna. Desde 2 de setembro, um horário de um arquivo do Excel era lido como UTC e, desde 2 de novembro, também o de um arquivo CSV: 14:00 virava 11:00 em São Paulo e 9:00 em Nova York (10:00 no verão). Para corrigir, importe o mesmo arquivo novamente com **Registros existentes** e mapeie só um campo único e o horário. Desde 14 de outubro, os arquivos exportados traziam os horários em UTC sem dizer isso. Pela API, os horários continuam em UTC.
+- Textos que começam com `+`, `-` ou `@`, como números de telefone, não recebem mais um apóstrofo quando uma lista é exportada para o Excel e importada de novo. Isso afetou exportações desde 14 de dezembro. Você encontra esses textos com o filtro **Começa com** e um apóstrofo.
+- Se a conexão cair durante uma importação, o assistente envia a mesma parte de novo sem criar registros em dobro. Se desde 14 de outubro você importou novamente depois de uma interrupção assim, ordene a lista por **Criado em** para encontrar as duplicatas.
+- Duas alterações rápidas na mesma linha, por exemplo primeiro o status e depois a prioridade, são salvas as duas. Desde 14 de outubro, a segunda se perdia sem aviso se a primeira ainda estivesse sendo salva.
+- **Salvar** espera os arquivos que ainda estão sendo enviados. Desde 25 de outubro, um registro salvo nesse momento era salvo sem o arquivo.
+- Um convidado que você ainda está digitando em uma reunião também é convidado com Ctrl+Enter ou Cmd+Enter. Desde 20 de novembro, ele ficava de fora.
+- Se você desativar várias pastas de uma conta de e-mail rapidamente, uma depois da outra, agora todas ficam desativadas. Desde 3 de julho, uma delas podia continuar ativada; as mensagens dela continuavam visíveis, em uma conta compartilhada também para a sua equipe. Confira uma vez: a aba **Pastas** da conta em [Canais e calendários](app:settings/channels) mostra o que está realmente salvo.
+
+Lançado no [pull request 478](https://github.com/customermates/customermates/pull/478).
+
 ## 24 de dezembro de 2026: novos modelos da OpenAI para agentes com a sua própria chave [#2026-12-24-own-key-models]
 
 Uma etapa de agente com a sua própria chave da OpenAI roda no GPT-6.1 Terra (o padrão), no GPT-6.2 Sol ou no GPT-6 Luna, e você paga o preço que a OpenAI cobra pelo modelo. Eles substituem o GPT-5, o GPT-5 mini e o GPT-5 nano, que a OpenAI desativou em 11 de dezembro de 2026, e o GPT-4.1 e o GPT-4.1 mini, que terminam em 14 de janeiro de 2027. Com uma chave da Anthropic, o Claude Sonnet 5.5 substitui o Claude Sonnet 4.5. Uma etapa que ainda indica um modelo antigo roda no sucessor dele, e a transcrição da execução informa isso. Veja [quais modelos você pode usar](/docs/app-agents#which-models-can-i-use).
@@ -16,6 +32,14 @@ Lançado no [pull request 461](https://github.com/customermates/customermates/pu
 Nos fusos horários a oeste do UTC, por exemplo em Nova York ou São Paulo, os intervalos de datas e os filtros de data agora mostram e salvam o dia que você escolheu, e não mais o dia anterior.
 
 Lançado no [pull request 461](https://github.com/customermates/customermates/pull/461).
+
+## 23 de dezembro de 2026: valores importados estavam pequenos demais [#2026-12-23-import-amounts]
+
+Desde 2 de setembro, uma importação podia salvar um valor escrito com separador de milhares e sem centavos mil vezes menor: `12.500` virava 12,5. Confira as colunas de números e valores que você importou de um arquivo CSV ou como texto do Excel e, desde 20 de novembro, também os valores de formulários públicos, páginas de agendamento, regras de automação e webhooks recebidos; um valor errado é sempre menor que 1.000. Desde 14 de outubro, datas importadas com barras, como `03/04/2026`, eram lidas com o mês primeiro; se você escreve o dia primeiro, confira as datas importadas até o dia 12 de cada mês.
+
+O erro foi corrigido, mas os valores já salvos não mudam sozinhos. Para corrigir uma importação de uma vez, importe o mesmo arquivo novamente, escolha **Registros existentes**, encontre os registros por um campo único, como o nome, e mapeie só esse campo e a coluna do valor ou da data; a pré-visualização agora mostra cada valor como ele será salvo. Se o dia e o mês ainda estiverem invertidos ali, mude seu [Formato regional](app:settings/profile?focus=formatting-locale) antes de importar. Veja [como importar registros](/docs/app-records#how-do-i-import-or-export-records).
+
+Lançado no [pull request 451](https://github.com/customermates/customermates/pull/451).
 
 ## 20 de dezembro de 2026: páginas de agendamento com aparência e disponibilidade próprias [#2026-12-20-booking-pages]
 
