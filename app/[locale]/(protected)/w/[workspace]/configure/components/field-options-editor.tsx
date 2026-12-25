@@ -28,6 +28,7 @@ import { FormInput } from "@/components/forms/form-input";
 import { FormSelect } from "@/components/forms/form-select";
 import { AppModalCloseContext } from "@/components/modal/app-modal-close-context";
 import { DragHandle } from "@/components/shared/drag-handle";
+import { useSortableAnnouncements } from "@/components/shared/use-sortable-announcements";
 import { Button } from "@/components/ui/button";
 import { CollapsibleSection } from "@/components/ui/collapsible-section";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
@@ -392,6 +393,9 @@ export const FieldOptionsEditor = observer(function FieldOptionsEditor({ store }
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
+  const accessibility = useSortableAnnouncements(
+    (id) => store.form.choices.options.find((option) => option.id === id)?.label.trim() || t("RecordModel.option"),
+  );
   const [adding, setAdding] = useState(false);
   const editor = useRef<HTMLDivElement>(null);
   const focusAfterRemoval = useFocusAfterRemoval();
@@ -474,7 +478,13 @@ export const FieldOptionsEditor = observer(function FieldOptionsEditor({ store }
           <p className="text-sm text-muted-foreground">{t("RecordModel.noOptions")}</p>
         )}
 
-        <DndContext collisionDetection={closestCenter} id={dndId} sensors={sensors} onDragEnd={handleDragEnd}>
+        <DndContext
+          accessibility={accessibility}
+          collisionDetection={closestCenter}
+          id={dndId}
+          sensors={sensors}
+          onDragEnd={handleDragEnd}
+        >
           <SortableContext
             items={store.form.choices.options.map((option) => option.id)}
             strategy={verticalListSortingStrategy}

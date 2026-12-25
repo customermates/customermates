@@ -24,6 +24,7 @@ import { FormAutocompleteCurrency } from "@/components/forms/form-autocomplete-c
 import { FormFieldNotes } from "@/components/forms/form-field-notes";
 import { FormLabel } from "@/components/forms/form-label";
 import { DragHandle } from "@/components/shared/drag-handle";
+import { useSortableAnnouncements } from "@/components/shared/use-sortable-announcements";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
 import { Input } from "@/components/ui/input";
@@ -243,6 +244,10 @@ function OrderedListField({ descriptor, value, onChange, disabled, errorId }: Fi
   const keys =
     rowKeys.length === items.length ? rowKeys : items.map((_, index) => rowKeys[index] ?? nextOrderedRowKey());
   if (keys !== rowKeys) setRowKeys(keys);
+  const accessibility = useSortableAnnouncements((id) => {
+    const index = keys.indexOf(id);
+    return items[index]?.label.trim() || t("WorkspaceSetup.interview.entryLabel", { index: index + 1 });
+  });
   const update = (next: OrderedItem[], nextKeys: string[]) => {
     setRowKeys(nextKeys);
     onChange({ format: "orderedList", items: next });
@@ -258,7 +263,13 @@ function OrderedListField({ descriptor, value, onChange, disabled, errorId }: Fi
   return (
     <div className="flex flex-col gap-2">
       <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2">
-        <DndContext collisionDetection={closestCenter} id={dndId} sensors={sensors} onDragEnd={handleDragEnd}>
+        <DndContext
+          accessibility={accessibility}
+          collisionDetection={closestCenter}
+          id={dndId}
+          sensors={sensors}
+          onDragEnd={handleDragEnd}
+        >
           <SortableContext items={keys} strategy={verticalListSortingStrategy}>
             <ol aria-label={descriptor.label} className="col-span-full grid grid-cols-subgrid gap-y-2">
               {items.map((item, index) => (

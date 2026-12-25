@@ -7,6 +7,7 @@ const liveRegionText = (page: Page) =>
     .locator('[id^="DndLiveRegion"]')
     .evaluateAll((regions) => regions.map((region) => region.textContent ?? "").join("\n"));
 
+/** Picks an entry up with the keyboard, moves it by one key and drops it. Returns what a screen reader said about the move. */
 export async function moveWithKeyboard(
   page: Page,
   handle: Locator,
@@ -24,6 +25,8 @@ export async function moveWithKeyboard(
   await expect
     .poll(() => liveRegionText(page), { message: "the keyboard move is announced before the drop" })
     .not.toBe(pickedUp);
+  const moved = await liveRegionText(page);
   await page.keyboard.press("Space");
   await expect(handle).not.toHaveAttribute("aria-pressed", "true");
+  return moved;
 }

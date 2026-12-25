@@ -32,6 +32,7 @@ import { RecordOperationProgress } from "@/components/records/record-operation-p
 import { recordTypeIcon } from "@/components/records/record-type-icon";
 import { Button } from "@/components/ui/button";
 import { DragHandle } from "@/components/shared/drag-handle";
+import { useSortableAnnouncements } from "@/components/shared/use-sortable-announcements";
 import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { ITEM_REVEAL_GROUP_CLASS } from "@/components/ui/item-actions";
 import { cn } from "@/core/utils/cn";
@@ -233,6 +234,7 @@ export const ConfigureListPane = observer(function ConfigureListPane({
     : model.fields.filter((field) => field.typeId === selected.id).map((field) => field.id);
   const fields = order.flatMap((id) => model.fields.filter((field) => field.id === id && field.typeId === selected.id));
   const reorderEnabled = editingGeneral && interactive && !general.isDisabled;
+  const accessibility = useSortableAnnouncements((id) => fields.find((field) => field.id === id)?.label);
   usePreviewBlockers(editingGeneral && general.hasUnsavedChanges ? general.preview : null, general.model);
   const relations = model.relationships.filter(
     (relation) => relation.sourceTypeId === selected.id || relation.targetTypeId === selected.id,
@@ -297,7 +299,13 @@ export const ConfigureListPane = observer(function ConfigureListPane({
       content: (
         <ConfigureGroup title={t("RecordModel.fields")}>
           {fields.length ? (
-            <DndContext collisionDetection={closestCenter} id={dndId} sensors={sensors} onDragEnd={handleDragEnd}>
+            <DndContext
+              accessibility={accessibility}
+              collisionDetection={closestCenter}
+              id={dndId}
+              sensors={sensors}
+              onDragEnd={handleDragEnd}
+            >
               <SortableContext items={fields.map((field) => field.id)} strategy={verticalListSortingStrategy}>
                 <ul className="divide-y divide-border">
                   {fields.map((field) => (
