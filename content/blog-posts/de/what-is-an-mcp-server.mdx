@@ -74,7 +74,7 @@ Die [MCP-Spezifikation](https://modelcontextprotocol.io/specification/latest) ke
 | --- | --- | --- | --- |
 | Tools | Funktionen, die das KI-Modell aufruft, um zu handeln oder nachzuschlagen | Das Modell entscheidet, wann | Datensätze suchen, Aufgabe anlegen, E-Mail senden |
 | Ressourcen | Daten, die der Client als Kontext liest | Nutzer oder Anwendung wählen sie aus | Dateiinhalt, Datenbankschema, Seitenkatalog |
-| Prompts | Vorbereitete Vorlagen für wiederkehrende Aufgaben | Der Nutzer startet sie, oft aus einem Menü | „Arbeitsbereich zusammenfassen“, „Pull Request prüfen“ |
+| Prompts | Vorbereitete Vorlagen für wiederkehrende Aufgaben | Der Nutzer startet sie, oft aus einem Menü | „Workspace zusammenfassen“, „Pull Request prüfen“ |
 
 Alle drei sind auffindbar: Der Client ruft `tools/list`, `resources/list` oder `prompts/list` auf und erhält Namen, Beschreibungen und bei Tools ein JSON-Schema der Eingaben. Deshalb braucht ein MCP-Client keinen eigenen Integrationscode pro Server. Die meisten Server setzen vor allem auf Tools; Ressourcen und Prompts sind optional, und nicht jeder Client zeigt sie an.
 
@@ -131,15 +131,15 @@ Bevor Sie den Server eines Anbieters verbinden, prüfen Sie drei Dinge: ob es de
 
 Die meisten Erklärungen enden bei einem Wetter-Tool. So sieht ein produktiver Server für Kundendaten aus, am Beispiel Customermates. Alle Angaben stammen aus der öffentlichen [MCP-Referenz](/docs/mcp); was dieser CRM-MCP-Server für ein Vertriebsteam leistet, zeigt die Seite [CRM für Claude](/features/claude-crm).
 
-**Der Endpunkt.** Customermates betreibt einen Remote-Server unter `/api/v1/mcp` auf der Adresse, unter der Sie die App öffnen. Eine URL deckt Ihr ganzes Konto ab, und jedes Tool nimmt ein optionales Argument `workspace` entgegen, sodass eine Verbindung alle Ihre Arbeitsbereiche bedient. Er spricht Streamable HTTP. Der Endpunkt gehört zu jedem Cloud-Tarif und zu selbst gehosteten Installationen; wenn Sie die Community Edition selbst betreiben, bleibt es ein Remote-Server, nur auf Ihrer eigenen Infrastruktur.
+**Der Endpunkt.** Customermates betreibt einen Remote-Server unter `/api/v1/mcp` auf der Adresse, unter der Sie die App öffnen. Eine URL deckt Ihr ganzes Konto ab, und jedes Tool nimmt ein optionales Argument `workspace` entgegen, sodass eine Verbindung alle Ihre Workspaces bedient. Er spricht Streamable HTTP. Der Endpunkt gehört zu jedem Cloud-Tarif und zu selbst gehosteten Installationen; wenn Sie die Community Edition selbst betreiben, bleibt es ein Remote-Server, nur auf Ihrer eigenen Infrastruktur.
 
-**Verbinden.** In Claude und ChatGPT fügen Sie die URL als benutzerdefinierten Connector hinzu, melden sich an und bestätigen ([Einrichtung als Connector](/docs/connect-custom-connector)). Claude Code, Codex, Cursor und Gemini CLI verbinden sich mit einem API-Schlüssel im Header `x-api-key` ([Einrichtung für CLI-Clients](/docs/connect-cli)). In beiden Fällen handelt der Client als genau ein Nutzer: ein API-Schlüssel in dem Arbeitsbereich, in dem er erstellt wurde, eine OAuth-Verbindung in dem Arbeitsbereich, den jeder Aufruf nennt, und die Rolle dieses Nutzers braucht Lesezugriff auf API & Webhooks.
+**Verbinden.** In Claude und ChatGPT fügen Sie die URL als benutzerdefinierten Connector hinzu, melden sich an und bestätigen ([Einrichtung als Connector](/docs/connect-custom-connector)). Claude Code, Codex, Cursor und Gemini CLI verbinden sich mit einem API-Schlüssel im Header `x-api-key` ([Einrichtung für CLI-Clients](/docs/connect-cli)). In beiden Fällen handelt der Client als genau ein Nutzer: ein API-Schlüssel in dem Workspace, in dem er erstellt wurde, eine OAuth-Verbindung in dem Workspace, den jeder Aufruf nennt, und die Rolle dieses Nutzers braucht Lesezugriff auf API & Webhooks.
 
 **Was er bereitstellt.** Alle drei Bausteine:
 
 - **Tools:** bis zu [[derived.mcp.tools.total]] Tools für Datensätze, das Datenmodell, gespeicherte Ansichten, die Wissensdatenbank, Dashboards, Routinen, Webhooks, Verwaltung, Nachrichten und Social-Media-Beiträge. Die Tools für Nachrichten, Kalender und Social Media funktionieren ab Pro in Customermates Cloud. Der URL-Parameter `?toolsets=` schränkt die Liste auf die Gruppen ein, die ein Client braucht.
 - **Ressourcen:** ein Katalog der Wissensdatenbank, den Clients mit Ressourcen-Unterstützung auflisten und lesen.
-- **Prompts:** ein Prompt `get-started`, der den Arbeitsbereich für den Einstieg zusammenfasst.
+- **Prompts:** ein Prompt `get-started`, der den Workspace für den Einstieg zusammenfasst.
 
 **Eine typische Anfrage.** Sie schreiben: „Finde Acme und lege eine Aufgabe an, ihnen das überarbeitete Angebot zu schicken.“ Der Client ruft zuerst `get_workspace_context` auf, um Nutzer, Rollen und die Vorgaben des Unternehmens zu kennen, dann `search_crm_records`, um Acme zu finden, `get_record_model`, um die Felder der Aufgabenliste zu sehen, und schließlich `mutate_crm_record`, um die Aufgabe anzulegen und mit Acme zu verknüpfen. Jeder Aufruf läuft mit Ihren Berechtigungen: Eine Liste, die Sie in der App nicht bearbeiten dürfen, bearbeiten Sie auch über MCP nicht.
 
