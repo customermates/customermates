@@ -537,15 +537,15 @@ test("offers to delete a row right after its cell was changed, alone and as a se
   await page.waitForLoadState("networkidle");
   const errors = collectPageErrors(page);
   const question = page.getByRole("alertdialog");
+  const reads = serverActionIds(RECORD_ACTIONS, "getRecordPresentationAction");
   const changeName = async (value: string) => {
-    const saved = page.waitForResponse((response) =>
-      invokesServerAction(response.request(), serverActionIds(RECORD_ACTIONS, "mutateRecordAction")),
-    );
     await openFirstCell(page.locator("tbody [data-row-id]"));
     await typeOverCell(page, value);
-    const releaseList = await holdServerActions(page, serverActionIds(RECORD_ACTIONS, "getRecordPresentationAction"));
+    const releaseList = await holdServerActions(page, reads);
+    // The page reads the list again as soon as the change is saved.
+    const listAskedFor = page.waitForRequest((request) => invokesServerAction(request, reads));
     await page.keyboard.press("Enter");
-    await (await saved).finished();
+    await listAskedFor;
     return releaseList;
   };
 
