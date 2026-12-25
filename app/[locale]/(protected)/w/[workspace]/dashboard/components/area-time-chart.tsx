@@ -46,7 +46,7 @@ export const AreaTimeChart = observer(
 
     return (
       <DashboardChartContainer>
-        <AreaChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
+        <AreaChart accessibilityLayer={false} data={data}margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
           <defs>
             <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
               <stop offset="0%" stopColor={colors[0]} stopOpacity={0.35} />
