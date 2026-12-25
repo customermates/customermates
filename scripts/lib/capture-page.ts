@@ -17,7 +17,9 @@ const STABLE_SAMPLES = 3;
 const STABLE_SAMPLE_INTERVAL_MS = 400;
 const NAVIGATION_TIMEOUT_MS = 90_000;
 const CAPTURE_ATTEMPTS = 3;
-const HIDE_DEV_OVERLAY_CSS = "nextjs-portal { display: none !important; }";
+// The overlay of the development server, and the demo's invitation at the foot of the side menu: the live demo that opens
+// over a still runs in a frame, where the invitation is not shown.
+const HIDE_CSS = "nextjs-portal, div:has(> [data-demo-signup]) { display: none !important; }";
 const PUBLIC_ROOT = join(process.cwd(), "public");
 const AVATAR_ROOT = join(PUBLIC_ROOT, "demo", "avatars");
 
@@ -99,7 +101,7 @@ export async function openReadyPage(
   const landed = new URL(page.url()).pathname;
   if (landed !== expected) throw new Error(`${key}: landed on ${landed}, expected ${expected}`);
 
-  await page.addStyleTag({ content: HIDE_DEV_OVERLAY_CSS });
+  await page.addStyleTag({ content: HIDE_CSS });
   await page.waitForFunction(
     (visible) =>
       document.fonts.status === "loaded" &&
