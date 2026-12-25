@@ -22,6 +22,7 @@ import { Check, ChevronsUpDown, Pencil } from "lucide-react";
 import { AppChip } from "@/components/chip/app-chip";
 import { EmptyValue } from "@/components/shared/empty-value";
 import { Button } from "@/components/ui/button";
+import { focusCalendarDay } from "@/components/ui/calendar";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import {
   DropdownMenu,
@@ -33,6 +34,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { FOCUS_EDGE_CLASS, FOCUS_OPENER_CLASS } from "@/components/ui/focus-line";
 import { ResponsiveOverlay } from "@/components/modal/responsive-overlay";
+import { focusOverlayContent } from "@/components/ui/overlay-focus-target";
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Switch } from "@/components/ui/switch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -116,10 +118,12 @@ export const RecordOpenLink = observer(function RecordOpenLink({
 });
 
 export function focusFirstControl(event: Event) {
-  if (!(event.currentTarget instanceof HTMLElement)) return;
-  event.currentTarget
-    .querySelector<HTMLElement>('input:not([type="hidden"]):not([aria-hidden="true"]), textarea, [role="combobox"]')
-    ?.focus({ preventScroll: true });
+  if (!(event.currentTarget instanceof HTMLElement) || focusCalendarDay(event, { preventScroll: true })) return;
+  const control = event.currentTarget.querySelector<HTMLElement>(
+    'input:not([type="hidden"]):not([aria-hidden="true"]), textarea, [role="combobox"]',
+  );
+  if (control) control.focus({ preventScroll: true });
+  else focusOverlayContent(event);
 }
 
 export function canEditInline(store: RecordsStore, record: RecordRow, field: RecordFieldView) {
