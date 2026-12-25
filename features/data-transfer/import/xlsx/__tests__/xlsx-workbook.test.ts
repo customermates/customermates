@@ -316,6 +316,53 @@ describe("xlsx workbook reading", () => {
     ]);
   });
 
+  it("offers a list with headings in the first row before a cover that begins with a blank row", async () => {
+    const cover = { name: "Cover", rows: [[], ["Export of our contacts"], ["Made on 4 March"]] };
+    const list = {
+      name: "Contacts",
+      rows: [
+        ["Name", "City"],
+        ["Atlas", "Köln"],
+      ],
+    };
+    const result = await readSpreadsheetWorkbook("list.xlsx", written([cover, list], "xlsx"));
+    expect(result.ok && result.workbook.sheets.map((read) => read.name)).toEqual(["Contacts", "Cover"]);
+  });
+
+  it("reads a written date with a space or an hour alone, and leaves as text what is no plain date", async () => {
+    const texts = [
+      "2026-03-04 09:30:00",
+      "2026-03-04T09",
+      "2026-03-04Z",
+      "2026-02-30",
+      "2026-03-04T23:30:00-05:00",
+      "2026-03-04 at nine",
+      "09:30 or later",
+    ];
+    const zip = XLSX.CFB.read(
+      new Uint8Array(written([{ name: "List", rows: [["Start"], ...texts.map(() => [0])] }], "xlsx")),
+      {
+        type: "buffer",
+      },
+    );
+    const sheet = XLSX.CFB.find(zip, "/xl/worksheets/sheet1.xml");
+    if (!sheet) throw new Error("the file holds no sheet");
+    const cells = texts.map(
+      (text, index) => `<row r="${index + 2}"><c r="A${index + 2}" t="d"><v>${text}</v></c></row>`,
+    );
+    const xml = new TextDecoder().decode(Uint8Array.from(sheet.content));
+    sheet.content = Buffer.from(xml.replace(/<row r="2".*<\/row>/s, cells.join("")));
+    const bytes = XLSX.CFB.write(zip, { type: "buffer", fileType: "zip" }) as Uint8Array;
+
+    const result = await readSpreadsheetWorkbook("list.xlsx", new Uint8Array(bytes).slice().buffer);
+    expect(result.ok && result.workbook.sheets[0].rows.map((row) => row.cells[0])).toEqual([
+      new Date("2026-03-04T09:30:00Z"),
+      new Date("2026-03-04T09:00:00Z"),
+      new Date("2026-03-04T00:00:00Z"),
+      ...texts.slice(3),
+    ]);
+  });
+
   it("names a CSV sheet after its file and rejects an empty one", async () => {
     const csv = new TextEncoder().encode("Name;Notes\nAtlas;\n").buffer;
     const result = await readSpreadsheetWorkbook("Leads.csv", csv);

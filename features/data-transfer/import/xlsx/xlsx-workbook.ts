@@ -90,13 +90,15 @@ function readSheet(sheet: ReadableSheet): XlsxSheet | "tooManyColumns" | "tooMan
 type WorkbookResult = { ok: true; workbook: XlsxWorkbook } | { ok: false; problem: XlsxFileProblem };
 
 function collectSheets(readable: ReadableSheet[]): WorkbookResult {
-  const sheets: XlsxSheet[] = [];
-  const isVisible = (sheet: ReadableSheet) => sheet.state === "visible";
-  for (const sheet of [...readable.filter(isVisible), ...readable.filter((sheet) => !isVisible(sheet))]) {
+  const ranked: { sheet: XlsxSheet; rank: number }[] = [];
+  for (const sheet of readable) {
     const read = readSheet(sheet);
     if (typeof read === "string") return { ok: false, problem: read };
-    if (read.headers.some(Boolean) && read.rows.length > 0) sheets.push(read);
+    if (!read.headers.some(Boolean) || read.rows.length === 0) continue;
+    const startsBlank = rowCells(sheet, 1).blank;
+    ranked.push({ sheet: read, rank: (sheet.state === "visible" ? 0 : 2) + (startsBlank ? 1 : 0) });
   }
+  const sheets = ranked.sort((one, other) => one.rank - other.rank).map(({ sheet }) => sheet);
   return sheets.length ? { ok: true, workbook: { sheets } } : { ok: false, problem: "empty" };
 }
 
