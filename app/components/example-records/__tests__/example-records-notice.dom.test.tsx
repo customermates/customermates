@@ -47,7 +47,7 @@ const render = (initial: Notice | null) =>
   act(async () => {
     root.render(
       <div id="scroll-container">
-        <a href="/next">next</a>
+        <a href="#next">next</a>
 
         <ExampleRecordsNotice initial={initial} onChanged={onChanged} />
       </div>,

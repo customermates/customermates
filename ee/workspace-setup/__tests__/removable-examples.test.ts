@@ -103,10 +103,7 @@ describe("removableExamples", () => {
   });
 
   it("keeps an example without a trace of the setup", () => {
-    expect(remaining({ history: [], examples: [deal, company], removable: [deal, company, own] })).toEqual([
-      "deal",
-      "company",
-    ]);
+    expect(remaining({ examples: [deal, company, own], removable: [deal, company, own] })).toEqual(["deal", "company"]);
   });
 
   it("keeps an example with a live link to an own record or a line somebody added", () => {

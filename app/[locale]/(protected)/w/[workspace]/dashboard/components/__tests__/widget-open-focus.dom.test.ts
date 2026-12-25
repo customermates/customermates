@@ -26,6 +26,7 @@ vi.mock("next/dynamic", () => ({
 }));
 vi.mock("@/app/components/topbar-actions-context", () => ({ useSetTopBarActions: vi.fn() }));
 vi.mock("@/app/components/agent-chat/suggested-questions", () => ({ AgentStarterActions: () => null }));
+vi.mock("@/app/components/example-records/example-records-notice", () => ({ ExampleRecordsNotice: () => null }));
 vi.mock("@/hooks/use-touch-input", () => ({ useTouchInput: () => false }));
 vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/dashboard/components/record-widget-card", () => ({
