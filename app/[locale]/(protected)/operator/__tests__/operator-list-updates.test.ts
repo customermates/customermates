@@ -67,7 +67,7 @@ describe.each([
     for (const [name, action] of Object.entries(actions)) {
       action.mockImplementation(() => {
         record(name);
-        return Promise.resolve(name.startsWith("getOperator") ? { items: [] } : { ok: true, data: null });
+        return Promise.resolve({ ok: true, data: name.startsWith("getOperator") ? { items: [] } : null });
       });
     }
     toastZodErrorTree.mockImplementation(() => record("error shown"));
