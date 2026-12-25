@@ -4307,6 +4307,7 @@
   "NotFoundPage": {
     "body": "Deze pagina bestaat niet of is verplaatst.",
     "ctaLabel": "Terug naar home",
+    "dashboardLabel": "Dashboard openen",
     "documentTitle": "Pagina niet gevonden | Customermates",
     "title": "Pagina niet gevonden"
   },
