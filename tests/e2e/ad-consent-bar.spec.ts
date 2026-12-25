@@ -295,7 +295,7 @@ test.describe("ad consent bar", () => {
         expect(scrolled.covers, `${size}: below the hero`).toEqual([]);
 
         await page.emulateMedia({ media: "print" });
-        await expect(page.getByTestId("ad-attribution-consent-card"), `${size}: on paper`).toBeHidden();
+        await expect(page.getByTestId("ad-attribution-consent-card"), `${size}: on paper`).toHaveCSS("display", "none");
         expect(errors, size).toEqual([]);
       } finally {
         await context.close();

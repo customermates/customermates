@@ -113,7 +113,7 @@ ${DECK}
   .hfu-at, .hfu-loop, .hfu-pulse { animation: none; }
   .hfu-stamp, .hfu-transient, .hfu-swipes { display: none; }
 }
-@media (prefers-reduced-motion: reduce) {
+@media print, (prefers-reduced-motion: reduce) {
   .hfu-at, .hfu-loop, .hfu-pulse, .hfu-swipe svg { animation: none !important; }
   .hfu-stamp, .hfu-transient, .hfu-swipes { display: none !important; }
 }
