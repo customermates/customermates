@@ -8,6 +8,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const harness = vi.hoisted(() => ({
   browserTimeZone: vi.fn(),
+  calculated: vi.fn(),
+  calculating: null as string | null,
   read: vi.fn(),
   rootStore: { appMode: "cloud", recordWorkspaceStore: { subscribe: () => () => undefined } },
 }));
@@ -35,7 +37,18 @@ vi.mock("@/components/ui/popover", () => ({
 vi.mock("../../actions", () => ({ readPlannerAction: harness.read, savePlannerAction: vi.fn() }));
 vi.mock("../../schedule-actions", () => ({ moveMeetingAction: vi.fn() }));
 vi.mock("../../../records/[typeId]/components/record-calendar-view", () => ({ RecordCalendarView: () => null }));
-vi.mock("../../../records/[typeId]/components/record-exploration.store", () => ({ RecordExplorationStore: vi.fn() }));
+vi.mock("../../../records/[typeId]/components/record-exploration.store", () => ({
+  RecordExplorationStore: class {
+    pendingBoardOperation = harness.calculating;
+    boardOperationCompleted = harness.calculated;
+    boardOperationStopped = () => undefined;
+    setCalendarTimeZone = () => undefined;
+  },
+}));
+vi.mock("@/components/records/record-operation-progress", () => ({
+  RecordOperationProgress: ({ operationId, onCompleted }: { operationId: string; onCompleted: () => void }) =>
+    createElement("button", { "data-operation": String(operationId), type: "button", onClick: onCompleted }),
+}));
 vi.mock("../booking/booking-panel", () => ({ BookingPanel: () => null }));
 vi.mock("../planner-event-modal", () => ({ PlannerEventModal: () => null }));
 vi.mock("../planner-move-dialog", () => ({ PlannerMoveDialog: () => null }));
@@ -101,5 +114,25 @@ describe("PlannerPageView", () => {
     harness.browserTimeZone.mockReturnValue(browser);
 
     expect(await openedMonth(saved)).toBe(month);
+  });
+
+  it.each([
+    ["follows the calculation that a moved entry has started", "operation-1"],
+    ["shows no calculation when none is running", null],
+  ])("%s", async (_title, calculating) => {
+    harness.calculating = calculating;
+    harness.calculated.mockReset();
+    const source = { id: "source-1", typeId: "type-1", calendar: { startFieldId: "field-1" } };
+    const presentation = { model: { types: [], fields: [] }, result: { items: [], calendarRange: null } };
+    harness.read.mockResolvedValue({
+      ok: true,
+      data: { sources: [{ status: "ready", source, presentation }], events: [], personalTruncated: false },
+    });
+    await openedMonth("Europe/Berlin");
+
+    const progress = host.querySelector<HTMLElement>("[data-operation]");
+    expect(progress?.dataset.operation).toBe(calculating ?? undefined);
+    act(() => progress?.click());
+    expect(harness.calculated).toHaveBeenCalledTimes(calculating ? 1 : 0);
   });
 });
