@@ -813,7 +813,8 @@
   }
 }
 
-/* nothing moves on paper: whatever enters or grows while the page scrolls stands where it ends */
+/* nothing moves on paper: whatever enters or grows while the page scrolls stands where it ends, and a scene that would
+   look wrong without its animation has its resting state in "@media print, (prefers-reduced-motion: reduce)" */
 @media print {
   *,
   ::before,
@@ -2610,7 +2611,7 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media print, (prefers-reduced-motion: reduce) {
   .homepage-marquee {
     justify-content: center;
     -webkit-mask-image: none;

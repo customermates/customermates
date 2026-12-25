@@ -103,7 +103,7 @@ export default async function OpenApiDocPage({ params }: { params: Promise<{ loc
 
             <div
               className={cn(
-                "prose prose-sm prose-neutral dark:prose-invert max-w-none [&_.fd-codeblock]:mx-0 [&_.fd-codeblock]:w-full [&_pre]:mx-0 [&_pre]:w-full",
+                "prose prose-sm prose-neutral dark:prose-invert max-w-none [&_.fd-codeblock]:mx-0 [&_.fd-codeblock]:w-full [&_pre]:mx-0 [&_pre]:w-full print:[&_pre]:w-auto print:[&_pre]:whitespace-pre-wrap print:[&_pre]:wrap-anywhere",
                 FOCUS_PARTS_CLASS,
               )}
             >

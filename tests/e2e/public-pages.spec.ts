@@ -843,6 +843,7 @@ test.describe("a printed page", () => {
           "/privacy",
           "/subprocessors",
           "/features",
+          "/for/consultants",
           "/templates/client-tracker",
           "/blog/ai-crm",
           "/docs/app-company",
@@ -851,40 +852,67 @@ test.describe("a printed page", () => {
           "/docs/openapi/queryRecords",
         ].map((path) => ({ path: publicPath(path), sheet: upright })),
         { path: publicPath("/blog/crm-comparison", "pl"), sheet: upright },
-        { path: publicPath("/docs/mcp"), sheet: lengthwise },
+        ...["/", "/docs/mcp", "/docs/openapi/queryRecords"].map((path) => ({
+          path: publicPath(path),
+          sheet: lengthwise,
+        })),
       ]) {
+        const where = `${path} at ${sheet.width}`;
         await page.setViewportSize(sheet);
         await page.goto(path);
         await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
         const paper = await page.evaluate(() => {
           const named = (element: Element) =>
             `${element.localName} ${element.getAttribute("data-slot") ?? element.id}: ${element.textContent!.trim().slice(0, 40)}`;
-          const shown = [...document.body.querySelectorAll("*")].filter(
+          const inked = (element: Element) =>
+            element.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+          const shown = [...document.body.querySelectorAll<HTMLElement>(":not(svg, svg *)")].filter(
             (element) => element.checkVisibility() && element.clientHeight > 1,
           );
+          const blocks = shown
+            .filter(
+              (element) =>
+                inked(element) && !getComputedStyle(element).display.startsWith("inline") && element.innerText.trim(),
+            )
+            .map((element) => ({ element, box: element.getBoundingClientRect() }));
+          const besideEachOther = Map.groupBy(blocks, ({ element }) => element.parentElement);
+          const overlaps = (one: DOMRect, other: DOMRect) =>
+            Math.min(one.right, other.right) - Math.max(one.left, other.left) > 2 &&
+            Math.min(one.bottom, other.bottom) - Math.max(one.top, other.top) > 2;
           const cuts = (box: Element) => {
             const { overflow } = getComputedStyle(box);
             return /auto|scroll/.test(overflow) || (overflow !== "visible" && box.querySelector("table, pre") !== null);
           };
           const holdsMore = (box: Element) =>
             box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1;
-          const waiting = [...document.querySelectorAll("main :is([data-reveal], details > :not(summary, nav))")];
+          const waiting = [
+            ...document.querySelectorAll(
+              "main :is([data-reveal], .desk-reveal, .desk-intent-done, [data-composer-state] > :first-child, details > :not(summary, nav))",
+            ),
+          ];
           const text = document.querySelector("main")!.innerText;
           const fields = [...document.querySelectorAll("textarea")];
           return {
             cut: shown.filter((box) => cuts(box) && holdsMore(box)).map(named),
             missing: [
-              ...waiting.filter((block) => !block.checkVisibility({ opacityProperty: true })),
+              ...waiting.filter((block) => !inked(block)),
               ...fields.filter((field) => !text.includes(field.value.trim().split("\n").at(-1)!)),
             ].map(named),
-            over: shown.filter((element) => getComputedStyle(element).position === "fixed").map(named),
+            over: [
+              ...shown.filter((element) => getComputedStyle(element).position === "fixed"),
+              ...[...besideEachOther.values()].flatMap((siblings) =>
+                siblings
+                  .filter(({ box }, index) => siblings.slice(0, index).some((other) => overlaps(box, other.box)))
+                  .map(({ element }) => element),
+              ),
+            ].map(named),
             height: document.documentElement.scrollHeight,
           };
         });
-        expect.soft(paper.cut, path).toEqual([]);
-        expect.soft(paper.missing, path).toEqual([]);
-        expect.soft(paper.over, path).toEqual([]);
-        expect.soft(paper.height, path).toBeGreaterThan(2 * sheet.height);
+        expect.soft(paper.cut, where).toEqual([]);
+        expect.soft(paper.missing, where).toEqual([]);
+        expect.soft(paper.over, where).toEqual([]);
+        expect.soft(paper.height, where).toBeGreaterThan(2 * sheet.height);
       }
       expect(visitor.errors).toEqual([]);
     } finally {
