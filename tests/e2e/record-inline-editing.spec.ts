@@ -419,6 +419,7 @@ test("edits every field type inline in rows and on board cards, with validation,
 
   const times = await row.locator("time").count();
   const date = await openEditor("Date");
+  await expect(date.getByRole("grid").locator("button:focus")).toHaveCount(1);
   await date.getByRole("button", { name: "Today", exact: true }).click();
   await date.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.locator('[data-slot="popover-content"][data-state="open"]')).toHaveCount(0);

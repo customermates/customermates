@@ -7,9 +7,27 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+const screen = vi.hoisted(() => ({ wide: false }));
+
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("@/components/modal/use-navigation-guard", () => ({ useNavigationGuard: () => undefined }));
-vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({}) }));
+vi.mock("@/core/stores/root-store.provider", () => ({
+  useRootStore: () => ({ localeStore: { locale: "en" }, userStore: { user: null } }),
+}));
+vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
+  useHydratedIntlStore: () => ({
+    dateFormatMap: { descriptiveLong: String },
+    dateTimeFormatMap: { descriptiveLong: String },
+    formattingLocale: "en-US",
+    resolvedFormattingLanguageTag: "en-US",
+    use12Hour: false,
+  }),
+}));
+vi.mock("@/hooks/use-media-query", async (original) => ({
+  ...(await original<typeof import("@/hooks/use-media-query")>()),
+  useIsWiderThan: () => screen.wide,
+}));
+vi.mock("@/components/forms/form-footer-actions", () => ({ FormFooterActions: () => null }));
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions", () => ({
   getActiveUsersAction: vi.fn(),
 }));
@@ -44,15 +62,25 @@ let elsewhere: HTMLInputElement;
 let answerSave: (outcome: RecordFieldSaveOutcome) => void;
 const updateRecordField = vi.fn();
 
-function List({ fields, rows }: { fields: RecordFieldView[]; rows: string[] }) {
+function List({
+  fields,
+  rows,
+  values = [],
+  files = [],
+}: {
+  fields: RecordFieldView[];
+  rows: string[];
+  values?: RecordRow["fields"];
+  files?: RecordRow["files"];
+}) {
   const items = rows.map(
     (id) =>
       ({
         id,
         ref: { typeId: TYPE, recordId: id },
         version: 1,
-        fields: [],
-        files: [],
+        fields: values,
+        files,
         memberUsers: [],
       }) as unknown as RecordRow,
   );
@@ -231,5 +259,88 @@ describe("a list cell that is being edited", () => {
     expect(updateRecordField).toHaveBeenCalledOnce();
     expect(cell(REMARKS)).toBeNull();
     expect(document.activeElement).toBe(edit(REFERENCE));
+  });
+});
+
+const FIELD = "10000000-0000-4000-8000-000000000006";
+const ADDRESS = {
+  street: "Harbour Road 5",
+  city: "Harbourview",
+  postalCode: "68259",
+  countryCode: "DE",
+  verification: { status: "unverified" },
+};
+
+const overlay = () =>
+  document.querySelector<HTMLElement>('[data-slot="popover-content"], [data-slot="drawer-content"]');
+
+async function settle(run: () => void) {
+  await act(async () => {
+    run();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  });
+}
+
+async function showField(valueType: RecordFieldView["valueType"], value?: unknown, files?: RecordRow["files"]) {
+  const field = { ...textField(FIELD, "Shown field"), valueType } as RecordFieldView;
+  const values = (value ? [{ fieldId: FIELD, result: { state: "value", value } }] : []) as RecordRow["fields"];
+  await settle(() => root.render(<List fields={[field]} files={files} rows={[RECORD]} values={values} />));
+}
+
+describe.each([
+  { name: "beside its cell", wide: true },
+  { name: "in the drawer of a phone", wide: false },
+])("a value that opens $name", ({ wide }) => {
+  beforeEach(() => {
+    screen.wide = wide;
+    vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    );
+  });
+
+  async function openWithKeyboard() {
+    act(() => edit(FIELD)?.focus());
+    await settle(() => edit(FIELD)?.click());
+    expect(overlay()).not.toBeNull();
+  }
+
+  async function expectFocusBackOnEscape() {
+    await settle(() => press("Escape"));
+    await act(() => vi.waitFor(() => expect(overlay()).toBeNull()));
+    expect(document.activeElement).toBe(edit(FIELD));
+  }
+
+  it.each([
+    { valueType: "date", value: { kind: "date", value: "2026-03-05" } },
+    { valueType: "dateTime", value: { kind: "dateTime", value: "2026-03-05T12:00:00Z" } },
+    { valueType: "dateRange", value: { kind: "range", start: "2026-03-05", end: "2026-03-10" } },
+  ] as const)("starts on the chosen day of a $valueType", async ({ valueType, value }) => {
+    await showField(valueType, value);
+    await openWithKeyboard();
+    expect(document.activeElement?.getAttribute("data-day")).toBe("2026-03-05");
+    await expectFocusBackOnEscape();
+  });
+
+  it("starts on today while no day is chosen", async () => {
+    await showField("date");
+    await openWithKeyboard();
+    expect(document.activeElement?.closest('[data-today="true"]')).not.toBeNull();
+    await expectFocusBackOnEscape();
+  });
+
+  it.each([
+    { valueType: "file", value: undefined },
+    { valueType: "address", value: { kind: "address", value: ADDRESS } },
+  ] as const)("takes the keyboard for a $valueType, which has no field to write in", async ({ valueType, value }) => {
+    await showField(valueType, value);
+    await openWithKeyboard();
+    expect(document.activeElement).toBe(overlay());
+    await expectFocusBackOnEscape();
   });
 });
