@@ -216,9 +216,20 @@ describe("locale registry", () => {
     }
   });
 
+  it("has a sort order in the database for every formatting language", () => {
+    const folder = join(REPO_ROOT, "prisma", "migrations");
+    const statements = readdirSync(folder, { recursive: true, encoding: "utf8" })
+      .filter((file) => file.endsWith("migration.sql"))
+      .map((file) => readFileSync(join(folder, file), "utf8"))
+      .join("\n");
+    const created = [...statements.matchAll(/CREATE COLLATION (?:IF NOT EXISTS )?"crm_([a-z]+)"/g)].map(
+      (match) => match[1],
+    );
+    expect([...new Set(created)].sort()).toEqual([...FORMATTING_LOCALES].sort());
+  });
+
   it("knows the one language of the ad landing pages", () => {
     for (const slug of AD_LANDING_SLUGS)
       expect(marketingLocalesForPath(`${AD_LANDING_ROUTE}/${slug}`), slug).toEqual([AD_LANDING_LOCALE]);
   });
 });
-
