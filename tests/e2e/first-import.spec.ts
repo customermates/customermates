@@ -47,7 +47,7 @@ const LANGUAGES = {
   de: {
     browserLocale: "de-DE",
     messages: germanMessages,
-    created: "Datensätze erstellt",
+    created: "Datensätze angelegt",
     ordinaryHeaders: ["Name", "Firma", "E-Mail", "Telefon", "Ort", "Letzter Kontakt", "Notizen"],
     exportName: "kontakte.csv",
     exportSeparator: ";",

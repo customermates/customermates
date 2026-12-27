@@ -114,7 +114,7 @@ Esta es la prueba de cualquier configuración de CRM: alguien escribe «quiero s
   <Step title="Registra la solicitud y confirma quién la hace">Anota la fecha en que la recibes: el plazo de un mes del art. 12.3 empieza entonces. Confirma la identidad en proporción a los datos, sin recoger más de lo que necesitas para ello.</Step>
   <Step title="Encuentra todos los registros">Pulsa Cmd+K o Ctrl+K. La búsqueda global recorre todas las listas que puedes leer y encuentra a un contacto por cualquier dirección de correo o teléfono de sus Datos de contacto; busca también el nombre, y abre las organizaciones y oportunidades vinculadas. Las conversaciones no forman parte de esta búsqueda: la Bandeja de entrada, disponible desde Pro con una cuenta conectada, tiene su propia búsqueda.</Step>
   <Step title="Reúne los datos">Filtra cada lista por la persona y elige Exportar como Excel (.xlsx) o Exportar como JSON en Más acciones. La exportación contiene lo que muestra la lista con tus filtros, hasta 5.000 registros, y solo los campos que tu rol puede leer. Customermates no tiene exportación de toda la cuenta, así que repite esto en cada lista que contenga a la persona, y añade lo que haya en tu correo, tus hojas de cálculo y otras herramientas.</Step>
-  <Step title="Corrige lo que esté mal">Edita el valor en el propio sitio. Eso responde a una solicitud de rectificación del art. 16; el Registro de actividad guarda el cambio con el valor anterior, quién lo hizo y cuándo.</Step>
+  <Step title="Corrige lo que esté mal">Edita el valor en el propio sitio. Eso responde a una solicitud de rectificación del art. 16; el Registro de auditoría guarda el cambio con el valor anterior, quién lo hizo y cuándo.</Step>
   <Step title="Suprime y revisa después las copias">Eliminar mueve el registro a la Papelera y lo saca de las listas, de la búsqueda, de los widgets y de las exportaciones. Abre la Papelera y elige Eliminar definitivamente para suprimirlo ahora, lo que también quita de su historial los valores de campo del registro; si no, desaparece solo a los 30 días. Los mensajes de una bandeja de entrada conectada son copias de mensajes de tu cuenta de correo o de mensajería, así que el original necesita la misma decisión. Pregunta cómo trata tu fabricante las copias de seguridad: el DPA de Customermates indica como máximo 90 días para las supresiones que cubre (sección 11).</Step>
   <Step title="Responde y deja constancia de lo que hiciste">Responde dentro del mes y guarda una nota de la solicitud, de la decisión y de la fecha, para poder demostrarlo después (art. 5.2). Para una oposición al marketing (art. 21.3), añade un campo de Sí o no como «Se opuso al marketing» y deja esos registros fuera de cualquier lista de envío.</Step>
 </Steps>
@@ -148,14 +148,14 @@ Lo que ofrece, según la documentación del producto y las páginas legales:
 - el [DPA](/dpa) y la [lista de subencargados](/subprocessors) de la nube gestionada, con el proceso de cambios descrito arriba;
 - roles por lista, la opción de desactivar miembros y la separación entre inquilinos por cuenta de empresa;
 - búsqueda global por dirección de correo o teléfono, corrección en el propio sitio, exportación a Excel y JSON por lista, y Papelera con supresión definitiva;
-- un Registro de actividad de los cambios en los registros del CRM y en la configuración del espacio de trabajo, legible por los roles que tienen acceso; y
+- un Registro de auditoría de los cambios en los registros del CRM y en la configuración del espacio de trabajo, legible por los roles que tienen acceso; y
 - una edición Community, con el código fuente disponible bajo la Sustainable Use License, que puedes [alojar tú](/features/self-hosted) para uso interno.
 
 Lo que no ofrece, así que pídelo en otro sitio si lo necesitas:
 
 - Customermates no tiene ninguna certificación de cumplimiento ni garantía contractual de que todos los datos permanezcan en una sola región;
 - no tiene permisos a nivel de campo ni exportación de toda una cuenta en un solo paso;
-- su Registro de actividad no cubre los inicios de sesión, las claves de API ni el contenido de la bandeja de entrada, y no tiene botón de exportación.
+- su Registro de auditoría no cubre los inicios de sesión, las claves de API ni el contenido de la bandeja de entrada, y no tiene botón de exportación.
 
 El autoalojamiento cambia quién es responsable. La edición Community se ejecuta con Docker y PostgreSQL en tu infraestructura, y el DPA cubre solo el servicio gestionado: tú eliges el alojamiento y los proveedores y tienes tus propios contratos del art. 28 y tus propias garantías de transferencia. TLS y el cifrado en reposo los configuras tú. El autoalojamiento usa el conjunto de funciones de Starter, sin la bandeja de entrada y sin Mate, y no está aislado de la red: al introducir por primera vez una dirección de un país se descarga de GeoNames el archivo público de códigos postales de ese país, salvo que pongas `POSTAL_CODE_DATA_URL` en `off` o en un espejo. La [guía de autoalojamiento](/docs/self-hosting) tiene los detalles, y la [página del CRM de código abierto](/features/self-hosted) explica el límite de la licencia.
 

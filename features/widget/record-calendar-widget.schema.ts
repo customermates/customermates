@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { TimeZoneSchema } from "@/core/utils/time-zone";
+import { TimeZoneSchema } from "@/core/validation/time-zone.schema";
 import { calendarDayDifference } from "@/features/record-calendar/calendar-date";
 import { CalculatedValueSchema, RecordRefSchema } from "@/features/records/record-model.schema";
 

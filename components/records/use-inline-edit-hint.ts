@@ -14,17 +14,14 @@ function readCount(): number {
 }
 
 export function useInlineEditHint(enabled: boolean): boolean {
-  const [show, setShow] = useState(false);
+  const [show] = useState(() => enabled && readCount() < INLINE_EDIT_HINT_LIMIT);
   useEffect(() => {
-    if (!enabled) return;
-    const count = readCount();
-    if (count >= INLINE_EDIT_HINT_LIMIT) return;
-    setShow(true);
+    if (!show) return;
     try {
-      window.localStorage.setItem(STORAGE_KEY, String(count + 1));
+      window.localStorage.setItem(STORAGE_KEY, String(readCount() + 1));
     } catch {
       return;
     }
-  }, [enabled]);
+  }, [show]);
   return show;
 }

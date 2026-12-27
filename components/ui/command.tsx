@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Command as CommandPrimitive, defaultFilter as commandScore, useCommandState } from "cmdk";
 import { SearchIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/core/utils/cn";
 import {
@@ -93,6 +94,9 @@ function useCommandInputAria(containerRef: React.RefObject<HTMLElement | null>, 
     const input = containerRef.current?.querySelector<HTMLInputElement>("[cmdk-input]");
     if (!input) return;
 
+    const label = document.getElementById(input.getAttribute("aria-labelledby") ?? "");
+    if (label && !label.textContent) input.removeAttribute("aria-labelledby");
+
     listIdRef.current ??= input.getAttribute("aria-controls");
     const listId = listIdRef.current;
     if (expanded !== undefined) {
@@ -126,6 +130,7 @@ function CommandInput({
       )}
 
       <CommandPrimitive.Input
+        aria-label={props.placeholder}
         className={cn(
           "flex h-10 w-full rounded-md bg-transparent py-3 text-base outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
           className,
@@ -148,6 +153,7 @@ function CommandInput({
 }
 
 function CommandList({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.List>) {
+  const t = useTranslations();
   return (
     <CommandPrimitive.List
       className={cn(
@@ -155,6 +161,7 @@ function CommandList({ className, ...props }: React.ComponentProps<typeof Comman
         className,
       )}
       data-slot="command-list"
+      label={t("Common.ariaLabels.suggestions")}
       {...props}
     />
   );

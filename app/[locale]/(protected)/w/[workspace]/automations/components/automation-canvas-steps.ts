@@ -27,18 +27,7 @@ export function effectKindOf(effect: DraftEffect): EffectKind {
 }
 
 export function effectLabel(kind: EffectKind, t: Translate): string {
-  switch (kind) {
-    case "setField":
-      return t("AutomationRules.effect.setField");
-    case "createRecord":
-      return t("AutomationRules.effect.createRecord");
-    case "notify":
-      return t("AutomationRules.effect.notify");
-    case "callWebhook":
-      return t("AutomationRules.effect.callWebhook");
-    case "agent":
-      return t("Automations.canvas.agentStep");
-  }
+  return t(`AutomationRules.effect.${kind}`);
 }
 
 export function agentRuntimeLabel(runtime: string, t: Translate): string {
@@ -61,6 +50,7 @@ export type RuleCanvasInput = {
   canAddEffect: boolean;
   invalid: (card: string) => boolean;
   marks: Readonly<Record<string, AutomationRunMark>> | null;
+  formatTime: (date: Date) => string;
   t: Translate;
 };
 
@@ -71,6 +61,7 @@ export function ruleCanvasSteps({
   canAddEffect,
   invalid,
   marks,
+  formatTime,
   t,
 }: RuleCanvasInput): AutomationCanvasStep[] {
   const trigger: AutomationCanvasStep = {
@@ -78,7 +69,7 @@ export function ruleCanvasSteps({
     tone: "trigger",
     icon: Zap,
     label: t("Automations.builder.when"),
-    sentence: triggerSentence(draft.trigger, model, t),
+    sentence: triggerSentence(draft.trigger, model, t, formatTime),
     fixed: true,
     invalid: invalid("trigger"),
     mark: marks?.trigger ?? null,

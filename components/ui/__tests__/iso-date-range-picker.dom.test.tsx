@@ -100,6 +100,31 @@ describe("a range picker", () => {
     ]);
   });
 
+  it("lets the two ends change places when the times it keeps would end a day before it starts", () => {
+    render({ dateOnly: false, from: march(5, 17, 30), to: march(10, 9, 15) });
+
+    act(() =>
+      required(
+        [...container.querySelectorAll("button")].find((button) => button.textContent === "Common.datePresets.today"),
+      ).click(),
+    );
+
+    expect(onChange).toHaveBeenCalledExactlyOnceWith([march(9, 9, 15).toISOString(), march(9, 17, 30).toISOString()]);
+  });
+
+  it.each([
+    { name: "takes the end along when the start is set after it", field: 0, key: "ArrowUp", both: march(5, 17, 45) },
+    { name: "takes the start along when the end is set before it", field: 1, key: "ArrowDown", both: march(5, 17, 15) },
+  ])("$name", ({ field, key, both }) => {
+    render({ dateOnly: false, from: march(5, 17, 30), to: march(5, 17, 30) });
+
+    act(() => {
+      timeFields()[field].dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, cancelable: true, key }));
+    });
+
+    expect(onChange).toHaveBeenCalledExactlyOnceWith([both.toISOString(), both.toISOString()]);
+  });
+
   it("shows both days on its button only when it has both", () => {
     render({ from: march(5), inline: false, placeholder: "Any time" });
     expect(container.textContent).toBe("Any time");

@@ -13,6 +13,7 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { MateIcon } from "@/components/mate/mate-icon";
+import { automationPausedReason } from "@/components/automations/automation-paused-reason";
 import { AutomationCanvas } from "@/components/automations/canvas/automation-canvas";
 import { AutomationDrawerShell } from "@/components/automations/canvas/automation-drawer-shell";
 import { AutomationReplayBanner } from "@/components/automations/canvas/automation-replay-summary";
@@ -53,7 +54,7 @@ export const AutomationBuilderModal = observer(function AutomationBuilderModal({
   };
 
   const readOnly = store.isReadOnly;
-  const view = ruleCanvasView(store, t);
+  const view = ruleCanvasView(store, t, (date) => intlStore.formatTime(date));
   if (!view) return null;
   const { steps, replay } = view;
 
@@ -80,11 +81,14 @@ export const AutomationBuilderModal = observer(function AutomationBuilderModal({
     runtime,
     lastRun: store.rule?.lastRunAt
       ? t("AutomationRules.lastRun", { time: intlStore.formatRelativeTime(new Date(store.rule.lastRunAt)) })
-      : t("AutomationRules.neverRun"),
+      : t("Automations.neverRun"),
   };
 
   const ownerName = store.rule?.owner ? memberName(store.rule.owner) : "";
-  const disabledReason = store.rule?.disabledReason;
+  const disabledReason = automationPausedReason({
+    enabled: form.enabled,
+    disabledReason: store.rule?.disabledReason,
+  });
   const notices = (
     <>
       {readOnly && (
@@ -105,7 +109,7 @@ export const AutomationBuilderModal = observer(function AutomationBuilderModal({
         />
       )}
 
-      {!form.enabled && disabledReason && (
+      {disabledReason && (
         <p className="text-xs text-warning-soft-foreground" data-automation-paused-reason={disabledReason}>
           {t(`AutomationRules.disabledReason.${disabledReason}`)}
         </p>
@@ -126,7 +130,7 @@ export const AutomationBuilderModal = observer(function AutomationBuilderModal({
   );
   const hasNotices =
     readOnly ||
-    Boolean(!form.enabled && disabledReason) ||
+    disabledReason !== null ||
     store.composedByMate ||
     (form.effects.length === 0 && store.isFlagged("effects"));
 

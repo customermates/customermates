@@ -11,6 +11,7 @@ import {
   type OverlayIconControlVariant,
 } from "@/components/ui/overlay-contract";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { SPIN_CLASS } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";
 
 export type AppModalActionVariant = OverlayIconControlVariant;
@@ -71,7 +72,7 @@ export function AppModalAction(props: AppModalActionProps) {
   const isBusy = "busy" in props && props.busy === true;
   const isDisabled = !isLinkAction(props) && (props.disabled === true || isBusy);
   const className = overlayIconControlClass(variant);
-  const content = <Icon aria-hidden className={cn("size-4", isBusy && "animate-spin")} />;
+  const content = <Icon aria-hidden className={cn("size-4", isBusy && SPIN_CLASS)} />;
 
   const control = isLinkAction(props) ? (
     props.external ? (

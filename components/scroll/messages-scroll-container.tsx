@@ -6,7 +6,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 
 import { Button } from "@/components/ui/button";
 import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
-import { focusLost } from "@/components/ui/late-focus";
+import { focusLost, lateFocus } from "@/components/ui/late-focus";
 import { cn } from "@/core/utils/cn";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 
@@ -155,10 +155,11 @@ export function MessagesScrollContainer({
     const el = getScrollElement();
     if (!el) return;
 
+    const moveFocus = lateFocus();
     stickToBottom.current = true;
     setIsAwayFromLatest(false);
     scrollToAnchor(el, "bottom");
-    requestAnimationFrame(() => el.focus({ preventScroll: true }));
+    moveFocus(() => el, { preventScroll: true });
   }, [getScrollElement]);
 
   return (

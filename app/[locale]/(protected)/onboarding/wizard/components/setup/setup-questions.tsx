@@ -15,9 +15,7 @@ import { FormFieldNotes } from "@/components/forms/form-field-notes";
 import { SelectableCard } from "@/components/forms/selectable-card";
 import { Button } from "@/components/ui/button";
 import { ButtonSpinner } from "@/components/ui/spinner";
-import { Label } from "@/components/ui/label";
 import { RadioGroup } from "@/components/ui/radio-group";
-import { Switch } from "@/components/ui/switch";
 import { captureApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { cn } from "@/core/utils/cn";
@@ -62,9 +60,11 @@ function useContinue() {
 const ChoiceRows = observer(function ChoiceRows({
   part,
   numbered,
+  titled,
 }: {
   part: Extract<SetupQuestionPart, { format: "singleChoice" }>;
   numbered: boolean;
+  titled: boolean;
 }) {
   const t = useTranslations();
   const { workspaceSetupStore: store } = useRootStore();
@@ -92,7 +92,7 @@ const ChoiceRows = observer(function ChoiceRows({
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  return (
+  const rows = (
     <div className="space-y-1.5">
       <RadioGroup
         aria-describedby={fieldDescribedBy(domId, error)}
@@ -107,10 +107,11 @@ const ChoiceRows = observer(function ChoiceRows({
           <SelectableCard
             key={option.id}
             centeredControl
+            description={option.hint}
             disabled={store.isBusy}
             id={`${domId}-${option.id}`}
             label={option.label}
-            labelClassName={ROW_CLASS}
+            labelClassName={option.hint ? undefined : ROW_CLASS}
             selectionMode="single"
             value={option.id}
             visual={numbered && index < 9 ? <KeyHint index={index} /> : undefined}
@@ -119,6 +120,15 @@ const ChoiceRows = observer(function ChoiceRows({
       </RadioGroup>
 
       <FormFieldNotes domId={domId} error={error} />
+    </div>
+  );
+
+  if (!titled) return rows;
+  return (
+    <div className="flex flex-col gap-2">
+      <h2 className="text-base font-semibold text-balance">{descriptor.label}</h2>
+
+      {rows}
     </div>
   );
 });
@@ -207,46 +217,20 @@ const CheckRows = observer(function CheckRows({
   );
 });
 
-const ExampleRecordsToggle = observer(function ExampleRecordsToggle({ part }: { part: SetupQuestionPart }) {
-  const t = useTranslations();
-  const { workspaceSetupStore: store } = useRootStore();
-  const value = displayedAnswerValue(part, store.answers);
-  const checked = value?.format === "singleChoice" && value.value === "sampleData";
-
-  return (
-    <div className="flex min-h-14 items-center justify-between gap-4 rounded-md border border-input bg-input-background p-3 shadow-xs">
-      <Label className="flex min-w-0 cursor-pointer flex-col items-start gap-0.5" htmlFor="setup-existingData">
-        <span className="text-sm font-medium">{t("WorkspaceSetup.questions.existingData.label")}</span>
-
-        <span className="text-xs font-normal text-muted-foreground">
-          {t("WorkspaceSetup.questions.existingData.description")}
-        </span>
-      </Label>
-
-      <Switch
-        checked={checked}
-        disabled={store.isBusy}
-        id="setup-existingData"
-        onCheckedChange={(next) =>
-          store.setAnswer(part.id, { format: "singleChoice", value: next ? "sampleData" : "empty" })
-        }
-      />
-    </div>
-  );
-});
-
 const QuestionPart = observer(function QuestionPart({
   part,
   numbered,
+  titled,
 }: {
   part: SetupQuestionPart;
   numbered: boolean;
+  titled: boolean;
 }) {
   const t = useTranslations();
   const { workspaceSetupStore: store } = useRootStore();
   const steps = useSuggestedSteps();
-  if (part.id === "existingData") return <ExampleRecordsToggle part={part} />;
-  if (part.format === "singleChoice" && !part.optionSource) return <ChoiceRows numbered={numbered} part={part} />;
+  if (part.format === "singleChoice" && !part.optionSource)
+    return <ChoiceRows numbered={numbered} part={part} titled={titled} />;
   if (part.format === "multipleChoice") return <CheckRows part={part} />;
   const answered = store.answers[part.id]?.value;
   return (
@@ -267,7 +251,9 @@ const QuestionPart = observer(function QuestionPart({
 });
 
 function advancesOnPick(parts: SetupQuestionPart[]): boolean {
-  return parts.length === 1 && parts[0].format === "singleChoice" && !parts[0].optionSource;
+  const [part, ...others] = parts;
+  if (others.length > 0 || part?.format !== "singleChoice" || part.optionSource) return false;
+  return !part.options.some((option) => option.preselected);
 }
 
 export const SetupQuestions = observer(function SetupQuestions() {
@@ -299,8 +285,8 @@ export const SetupQuestions = observer(function SetupQuestions() {
       className="flex animate-page-result-in flex-col gap-4 motion-reduce:animate-none"
       id={`setup-question-${questionId}`}
     >
-      {parts.map((part) => (
-        <QuestionPart key={part.id} numbered={numbered} part={part} />
+      {parts.map((part, index) => (
+        <QuestionPart key={part.id} numbered={numbered} part={part} titled={index > 0} />
       ))}
     </section>
   );

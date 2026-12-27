@@ -418,6 +418,8 @@ describe("choosing the provider and model of an agent step", () => {
     ["openai", "gpt-5-nano", "gpt-6-luna"],
     ["openai", "gpt-4.1", "gpt-6-luna"],
     ["openai", "gpt-4.1-mini", "gpt-6-luna"],
+    ["google", "gemini-2.5-pro", "gemini-3.8-flash"],
+    ["google", "gemini-2.5-flash", "gemini-3.5-flash-lite"],
   ] as const)("moves a %s step or key from the ended %s to %s", (provider, ended, successor) => {
     const offered = agentProviderModels(provider).map(({ id }) => id);
     expect(offered).not.toContain(ended);

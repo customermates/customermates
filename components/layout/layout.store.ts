@@ -3,7 +3,7 @@ import { action, makeObservable, observable } from "mobx";
 type RuntimeAvatarKind = "contact" | "organization" | "messaging";
 
 export type RuntimeIdentity = {
-  scope: "entity" | "inbox";
+  scope: "entity" | "inbox" | "missing";
   key: string;
   title: string;
   pictureUrl: string | null;

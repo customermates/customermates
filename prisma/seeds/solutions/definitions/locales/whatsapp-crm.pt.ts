@@ -3,7 +3,7 @@ import type { Strings } from "../whatsapp-crm";
 export const pt: Strings = {
   company: "Marcenaria Bétula",
   website: "https://marcenaria-betula.example",
-  phones: { mobile: { templates: ["+55 11 90000-0###"], start: 100 } },
+  phones: { mobile: { templates: ["+49 30 23125 ###"], start: 110 } },
   selfTitle: "Proprietário e marceneiro",
   lists: {
     organization: [
@@ -499,18 +499,18 @@ export const pt: Strings = {
   },
   countryCode: "br",
   addresses: {
-    copper: ["Rua Harmonia, 380", "05435-000", "SP", -23.5537, -46.6905],
-    marlowe: ["Rua Fradique Coutinho, 289", "05416-010", "SP", -23.5649, -46.684],
-    ninebean: ["Rua Manoel Coelho, 312", "09510-100", "SP", -23.6199, -46.5535],
-    riverbend: ["Rua Butantã, 360", "05424-000", "SP", -23.568, -46.696],
-    lantern: ["Rua Ruy Barbosa, 120", "06018-000", "SP", -23.533, -46.7905],
-    greyline: ["Rua Joaquim Floriano, 466", "04534-002", "SP", -23.5848, -46.6768],
-    saltpine: ["Rua Aspicuelta, 250", "05433-010", "SP", -23.5562, -46.6908],
-    brightwell: ["Rua das Figueiras, 480", "09080-300", "SP", -23.647, -46.5411],
-    fieldstone: ["Avenida Paulista, 1294", "01310-100", "SP", -23.564, -46.6535],
-    linden: ["Rua João Pessoa, 145", "09520-010", "SP", -23.6215, -46.554],
-    hearth: ["Rua da Mooca, 1117", "03103-001", "SP", -23.5585, -46.5985],
-    oakleaf: ["Avenida Salgado Filho, 590", "07115-000", "SP", -23.4635, -46.533],
+    copper: ["05435-000", "SP", -23.5537, -46.6905],
+    marlowe: ["05416-010", "SP", -23.5649, -46.684],
+    ninebean: ["09510-100", "SP", -23.6199, -46.5535],
+    riverbend: ["05424-000", "SP", -23.568, -46.696],
+    lantern: ["06018-000", "SP", -23.533, -46.7905],
+    greyline: ["04534-002", "SP", -23.5848, -46.6768],
+    saltpine: ["05433-010", "SP", -23.5562, -46.6908],
+    brightwell: ["09080-300", "SP", -23.647, -46.5411],
+    fieldstone: ["01310-100", "SP", -23.564, -46.6535],
+    linden: ["09520-010", "SP", -23.6215, -46.554],
+    hearth: ["03103-001", "SP", -23.5585, -46.5985],
+    oakleaf: ["07115-000", "SP", -23.4635, -46.533],
   },
   files: {
     copperDrawing: {

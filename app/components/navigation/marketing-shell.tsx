@@ -28,13 +28,17 @@ export function MarketingShell({ account: knownAccount, appMode, children, githu
   const isDocs = pathname === "/docs" || pathname.startsWith("/docs/");
   const { accountState, markSignedOut, profile } = useMarketingAccountState(knownAccount, !isDocs, pathname);
   const onboardingIntent = useOnboardingIntentFromLocation(pathname);
+  const headerAccountState =
+    pathname === "/auth/verify-email"
+      ? accountStateForPath({ accountState, pathname, isRegistered: false, isInactiveError: false })
+      : accountState;
   useSectionLinkHistory(pathname);
 
   if (isDocs) return <DocsShell appMode={appMode}>{children}</DocsShell>;
 
   return (
     <PublicScrollport
-      accountState={accountStateForPath({ accountState, pathname, isRegistered: false, isInactiveError: false })}
+      accountState={headerAccountState}
       appMode={appMode}
       githubStars={githubStars}
       hasValidSession={accountState !== "unauthenticated"}

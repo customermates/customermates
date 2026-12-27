@@ -15,6 +15,7 @@ const route = vi.hoisted(() => ({
   pathname: "/en/w/acme/dashboard",
   search: "",
   layoutStore: null as LayoutStore | null,
+  registerRoute: vi.fn(() => () => undefined),
 }));
 
 vi.mock("next/navigation", () => ({
@@ -24,7 +25,7 @@ vi.mock("next/navigation", () => ({
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("@/core/stores/root-store.provider", () => ({
   useRootStore: () => ({
-    recordWorkspaceStore: { routeReady: () => true },
+    recordWorkspaceStore: { registerRoute: route.registerRoute, routeReady: () => true },
     layoutStore: route.layoutStore,
   }),
 }));
@@ -36,6 +37,7 @@ vi.mock("@/i18n/navigation", () => ({
       {children}
     </a>
   ),
+  usePathname: () => route.pathname.replace("/en/w/acme", ""),
 }));
 vi.mock("../topbar-actions-context", () => ({ useTopBarActions: () => ({ actions: null, override: null }) }));
 vi.mock("../shell-header", () => ({
@@ -187,6 +189,28 @@ describe("page heading in the top bar", () => {
     show("/settings/general", { page: <RecordUnavailableBreadcrumb kind="missing" /> });
     expect(pathInTopBar()).toEqual(["NavigationBar.settings", "SettingsNav.general"]);
     expect(pageHeadings()).toEqual([]);
+  });
+
+  it.each([
+    ["", ["NotFoundPage.title"]],
+    ["/reports", ["NotFoundPage.title"]],
+    ["/reports/2026", ["NotFoundPage.title"]],
+    ["/records", ["NotFoundPage.title"]],
+    ["/settings/colours", ["NavigationBar.settings", "NotFoundPage.title"]],
+    ["/wiki/old-page", ["NavigationBar.wiki", "NotFoundPage.title"]],
+    [`/records/deal/${RECORD_ID}/files`, ["RecordModel.records", "NotFoundPage.title"]],
+  ])("names the page of an address that does not exist, %s", (path, names) => {
+    show(path, { page: <RecordUnavailableBreadcrumb kind="missing" /> });
+
+    expect(pathInTopBar()).toEqual(names);
+    expect(container.querySelector("[data-entity-crumb-loading]")).toBeNull();
+    expect(pageHeadings()).toEqual([]);
+  });
+
+  it("lets search, Mate and New work on a page that cannot be shown", () => {
+    show("/records/deal", { page: <RecordUnavailableBreadcrumb kind="missing" /> });
+
+    expect(route.registerRoute).toHaveBeenCalledWith("/records/deal");
   });
 
   it("takes the heading back as soon as the page can be shown", () => {

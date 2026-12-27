@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
-import { Info, Loader2, Plug, RefreshCw, Trash2 } from "lucide-react";
+import { Info, Plug, RefreshCw, Trash2 } from "lucide-react";
 import { Action, Resource } from "@/generated/prisma";
 
 import { AppChip } from "@/components/chip/app-chip";
@@ -11,6 +11,7 @@ import { AvatarStack } from "@/components/shared/avatar-stack";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { SegmentedControl, SegmentedControlPanel } from "@/components/ui/segmented-control";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { AppModal, type AppModalActions } from "@/components/modal/app-modal";
 import type { AppModalActionProps } from "@/components/modal/app-modal-action";
 import { AppCard } from "@/components/card/app-card";
@@ -146,7 +147,7 @@ export const ConnectedAccountModal = observer(() => {
                   {account.syncing ? (
                     <AppChip
                       endContent={<Info />}
-                      startContent={<Loader2 className="animate-spin" />}
+                      startContent={<ButtonSpinner />}
                       tooltip={t("ConnectedAccountsCard.syncingTooltip")}
                       variant="info"
                     >

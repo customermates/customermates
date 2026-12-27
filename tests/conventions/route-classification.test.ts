@@ -5,8 +5,15 @@ import { pageRoutes, routeFindings } from "./rules/route-classification";
 
 import { PROTECTED_ROUTES, PUBLIC_ROUTES } from "@/i18n/routing";
 
+const PAGE_OF_MISSING_ADDRESSES = "app/[locale]/(protected)/w/[workspace]/[[...missing]]/page.tsx";
+
 describe("route classification", () => {
-  const routes = pageRoutes();
+  const pages = pageRoutes();
+  const routes = pages.filter(({ file }) => file !== PAGE_OF_MISSING_ADDRESSES);
+
+  it("leaves out only the page that answers every other address of a workspace", () => {
+    expect(pages.length - routes.length).toBe(1);
+  });
 
   it("finds the route tree it classifies", () => {
     expect(routes.length).toBeGreaterThan(50);

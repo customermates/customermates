@@ -84,8 +84,12 @@ vi.mock("@/app/components/shell-header", () => ({ ShellHeader: () => null }));
 vi.mock("@/app/components/topbar-actions-context", () => ({
   TopBarActionsProvider: ({ children }: { children: ReactNode }) => children,
 }));
+vi.mock("@/components/layout/skip-link", () => ({
+  MAIN_CONTENT_ID: "main-content",
+  SkipLink: () => jsx("a", { href: "#main-content" }),
+}));
 vi.mock("@/components/ui/sidebar", () => ({
-  SidebarInset: ({ children }: { children: ReactNode }) => children,
+  SidebarInset: ({ children, id }: { children: ReactNode; id?: string }) => jsx("main", { id, children }),
   SidebarProvider: ({ children }: { children: ReactNode }) => children,
 }));
 vi.mock("@/components/shared/app-locale-preference-sync", () => ({
@@ -302,6 +306,17 @@ describe("NavigationSwitch account-state refresh", () => {
     expect(container.querySelector("[data-operator-content]")).not.toBeNull();
     expect(container.querySelector("[data-app-sidebar]")?.getAttribute("data-operator-console-visible")).toBe("true");
     expect(container.querySelector("[data-app-topbar]")?.getAttribute("data-operator-console-visible")).toBe("true");
+  });
+
+  it("begins the app with a way past the sidebar", () => {
+    act(() => {
+      root.render(jsx(NavigationSwitch, { ...allowedProps(), children: "page" }));
+    });
+
+    const [first, second] = container.querySelectorAll("a, aside");
+    expect(first.getAttribute("href")).toBe("#main-content");
+    expect(second.hasAttribute("data-app-sidebar")).toBe(true);
+    expect(container.querySelector("main#main-content")?.textContent).toContain("page");
   });
 
   it.each([

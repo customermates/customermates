@@ -26,7 +26,11 @@ export const RadarChart = observer(({ currency, chartData, colors }: Props) => {
   const labelWidth = Math.round(Math.min(88, Math.max(40, width * 0.16)));
   return (
     <DashboardChartContainer onResize={(next: number) => setWidth((current) => (current === next ? current : next))}>
-      <RadarChartPrimitive data={chartData} outerRadius={width > 0 && width < 420 ? "62%" : "75%"}>
+      <RadarChartPrimitive
+        accessibilityLayer={false}
+        data={chartData}
+        outerRadius={width > 0 && width < 420 ? "62%" : "75%"}
+      >
         <ChartTooltip currency={currency} />
 
         <PolarAngleAxis dataKey="label" tick={<TruncatedTick polar maxWidth={labelWidth} />} />

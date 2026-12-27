@@ -14,6 +14,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
+import { Action } from "@/generated/prisma";
 import { resolveResourcePageState } from "@/components/page-state/resource-page-state";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
@@ -26,7 +27,8 @@ import {
   SettingsPanelRow,
 } from "@/components/shared/settings-panel";
 
-const API_KEY_GRID = "grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_10rem_8rem_8rem_2rem]";
+const API_KEY_GRID =
+  "grid grid-cols-[minmax(0,1fr)_auto] @[44rem]/panel:grid-cols-[minmax(0,1fr)_10rem_8rem_8rem_2rem]";
 
 const MASK = "••••••••";
 
@@ -49,7 +51,7 @@ const ApiKeyRow = observer(({ apiKey }: { apiKey: ApiKey }) => {
         {t("RecordModel.openDetails")}
       </DropdownMenuItem>
 
-      {apiKeysStore.canManage ? (
+      {apiKeyModalStore.allows(Action.delete) ? (
         <DropdownMenuItem
           variant="destructive"
           onSelect={() => showDeleteConfirmation(() => apiKeysStore.delete(apiKey.id), name)}
@@ -83,15 +85,18 @@ const ApiKeyRow = observer(({ apiKey }: { apiKey: ApiKey }) => {
           </span>
         </button>
 
-        <span className="hidden truncate font-mono text-xs text-muted-foreground sm:block" data-api-key-prefix="">
+        <span
+          className="hidden truncate font-mono text-xs text-muted-foreground @[44rem]/panel:block"
+          data-api-key-prefix=""
+        >
           {apiKey.start ? `${apiKey.start}${MASK}` : MASK}
         </span>
 
-        <span className={cn("hidden truncate sm:block", !apiKey.lastRequest && "text-muted-foreground")}>
+        <span className={cn("hidden truncate @[44rem]/panel:block", !apiKey.lastRequest && "text-muted-foreground")}>
           {lastUsed}
         </span>
 
-        <span className="hidden truncate text-muted-foreground sm:block">{expires}</span>
+        <span className="hidden truncate text-muted-foreground @[44rem]/panel:block">{expires}</span>
 
         <ItemActionsTrigger />
       </SettingsPanelRow>
@@ -148,7 +153,7 @@ export const ApiKeysSection = observer(() => {
             aria-hidden
             className={cn(
               API_KEY_GRID,
-              "hidden gap-3 border-b bg-muted/40 px-4 py-2 text-xs text-muted-foreground sm:grid",
+              "hidden gap-3 border-b bg-muted/40 px-4 py-2 text-xs text-muted-foreground @[44rem]/panel:grid",
             )}
           >
             <span>{t("Connections.keys.columns.name")}</span>

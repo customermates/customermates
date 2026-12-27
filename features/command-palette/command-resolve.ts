@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import { FilterOperatorKey } from "@/core/base/base-query-builder";
 import { FilterSchema } from "@/core/base/base-get.schema";
-import { TimeZoneSchema } from "@/core/utils/time-zone";
+import { TimeZoneSchema } from "@/core/validation/time-zone.schema";
 
 const COMMAND_RESOLVE_QUERY_LIMIT = 300;
 

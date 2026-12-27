@@ -91,7 +91,15 @@ export const AiAppsSection = observer(() => {
               </span>
             </span>
 
-            <Button data-disconnect-app={app.id} size="sm" variant="secondary" onClick={() => disconnect(app)}>
+            <Button
+              aria-label={t("ConnectedApps.disconnectNamed", {
+                name: app.device ? `${app.name}, ${app.device}` : app.name,
+              })}
+              data-disconnect-app={app.id}
+              size="sm"
+              variant="secondary"
+              onClick={() => disconnect(app)}
+            >
               {t("ConnectedAccountsCard.disconnect")}
             </Button>
           </SettingsPanelRow>

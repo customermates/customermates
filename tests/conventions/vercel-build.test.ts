@@ -98,7 +98,7 @@ describe("Vercel build safety", () => {
     expect(fetches[0]).toMatch(/\|\| true$/u);
     // The content history the lastmod resolver diffs comes in one batched blob fetch after a proven deepen; a failure
     // only warns.
-    expect(fetches[1]).toContain("--filter=blob:none --stdin \"$repo_url\"");
+    expect(fetches[1]).toContain('--filter=blob:none --stdin "$repo_url"');
     expect(fetches[1]).toMatch(/\|\|$/u);
     expect(script.indexOf("--stdin")).toBeGreaterThan(script.indexOf("Deepened the Git clone"));
     expect(script).toContain("could not fetch the history of content/");
@@ -125,16 +125,19 @@ describe("Vercel build safety", () => {
       { url: "postgresql://direct" },
     ],
     ["empty addresses", { DATABASE_URL: " ", DIRECT_URL: "" }, undefined],
-  ])("gives Prisma a database only when there is one, so the client is generated without: %s", async (_, set, datasource) => {
-    vi.resetModules();
-    vi.stubEnv("DATABASE_URL", undefined);
-    vi.stubEnv("DIRECT_URL", undefined);
-    for (const [name, value] of Object.entries(set)) vi.stubEnv(name, value);
+  ])(
+    "gives Prisma a database only when there is one, so the client is generated without: %s",
+    async (_, set, datasource) => {
+      vi.resetModules();
+      vi.stubEnv("DATABASE_URL", undefined);
+      vi.stubEnv("DIRECT_URL", undefined);
+      for (const [name, value] of Object.entries(set)) vi.stubEnv(name, value);
 
-    const { default: config } = await import("../../prisma.config");
+      const { default: config } = await import("../../prisma.config");
 
-    expect(config.datasource).toEqual(datasource);
-  });
+      expect(config.datasource).toEqual(datasource);
+    },
+  );
 
   it("uses the same safe build command for every Vercel deployment", () => {
     const packageJson = JSON.parse(readFileSync(join(REPO_ROOT, "package.json"), "utf8"));
@@ -150,18 +153,14 @@ describe("Vercel build safety", () => {
     const vercelJson = JSON.parse(readFileSync(join(REPO_ROOT, "vercel.json"), "utf8"));
     const patched = readdirSync(join(REPO_ROOT, "patches"))
       .filter((file) => file.endsWith(".patch"))
-      .map((file) => {
-        const parts = file.replace(/\.patch$/, "").split("+");
-        parts.pop();
-        return parts.join("/");
-      });
+      .map((file) => file.replace(/\+\d+\.\d+\.\d+.*$/, "").replaceAll("+", "/"));
     const [removal, install] = String(vercelJson.installCommand).split(" && ");
     const removed = (removal ?? "").split(" ");
 
     expect(patched.length).toBeGreaterThan(0);
     expect(install).toBe("yarn install --frozen-lockfile --check-files");
     expect(removed.slice(0, 2)).toEqual(["rm", "-rf"]);
-    expect(removed.slice(2).sort()).toEqual(patched.map((name) => `node_modules/${name}`).sort());
+    expect(removed.slice(2).sort()).toEqual([...new Set(patched)].map((name) => `node_modules/${name}`).sort());
   });
 
   it("pins functions to the region that holds workflow run state", () => {

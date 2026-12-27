@@ -5,13 +5,9 @@ import { useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
-import type {
-  CalculatedValue,
-  RecordFieldView,
-  RecordFileSummary,
-  RecordMember,
-} from "@/features/records/record-model.schema";
+import type { CalculatedValue, RecordFieldView, RecordMember } from "@/features/records/record-model.schema";
 import type { RecordIdentity } from "@/features/records/record-identity.schema";
+import type { PreviewFile } from "./use-record-file-preview";
 
 import { AppChip } from "@/components/chip/app-chip";
 import { MemberChip } from "@/components/chip/member-chip";
@@ -73,7 +69,7 @@ export const RecordValue = observer(function RecordValue({
     options: ReadonlyArray<Pick<RecordFieldView["options"][number], "id" | "label" | "color">>;
   };
   members?: RecordMember[];
-  files?: RecordFileSummary[];
+  files?: PreviewFile[];
   identities?: Array<Pick<RecordIdentity, "id" | "provider" | "value" | "displayName" | "profileUrl">>;
   wrap?: boolean;
   overflowMenu?: boolean;

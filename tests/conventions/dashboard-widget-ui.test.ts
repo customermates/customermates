@@ -24,10 +24,10 @@ describe("generic dashboard widget UI", () => {
     const card = component("record-activity-widget-card.tsx");
     const header = card.slice(card.indexOf("<AppCardHeader"), card.indexOf("</AppCardHeader>"));
     expect(header).toContain(
-      '<WidgetSubtitle text={t("Dashboard.activityWidget.activityCount", { count: timeline.items.length })} />',
+      'text={showFilters ? t("Dashboard.activityWidget.activityCount", { count: timeline.items.length }) : null}',
     );
     expect(header).toContain("<WidgetTitle");
-    expect(header).toContain('widget.displayOptions.showFilters ? [t("Dashboard.widgetEditor.tabs.filtersLabel", { count })]');
+    expect(header).toContain('showFilters ? [t("Dashboard.widgetEditor.tabs.filtersLabel", { count })]');
     expect(card).toContain("recordActivityFilterCount(query)");
   });
   it("keeps the widget header's top-right corner free for the hover edit button", () => {

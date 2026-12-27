@@ -13,6 +13,7 @@ import { useTranslations } from "next-intl";
 
 import { focusFirstInvalidField } from "@/components/forms/focus-first-invalid-field";
 import { FormFieldError } from "@/components/forms/form-field-error";
+import { useSavingLock } from "@/components/forms/use-saving-lock";
 import { useRouteRefreshHold } from "@/components/modal/use-route-refresh-hold";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { CenteredCardPage } from "@/components/shared/centered-card-page";
@@ -117,9 +118,13 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
   const [errors, setErrors] = useState<FormErrors>({});
   const [phase, setPhase] = useState<Phase>({ kind: "editing" });
   const [sending, setSending] = useState(false);
+  const [fillId, setFillId] = useState(() => crypto.randomUUID());
   useRouteRefreshHold(values !== emptyValues || email !== "" || name !== "" || phase.kind !== "editing");
 
-  const locked = sending || (!onSubmit && !demo);
+  const shownOnly = !onSubmit && !demo;
+  const locked = sending || shownOnly;
+  const savingLock = useSavingLock(sending);
+  const textLock = shownOnly ? { disabled: true, readOnly: false } : savingLock;
 
   const submit = async (answers: HTMLFormElement) => {
     if (locked) return;
@@ -139,6 +144,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
       const result = await onSubmit({
         token,
         renderToken: form.renderToken,
+        fillId,
         locale,
         website,
         consent,
@@ -211,6 +217,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
                   type="button"
                   variant="secondary"
                   onClick={() => {
+                    setFillId(crypto.randomUUID());
                     setValues(initialFormValues(form.fields));
                     setConsent(false);
                     setErrors({});
@@ -333,11 +340,11 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
                   </Label>
 
                   <Input
+                    {...textLock}
                     aria-required
                     aria-describedby={errors.email ? "public-form-email-error" : undefined}
                     aria-invalid={Boolean(errors.email)}
                     autoComplete="email"
-                    disabled={locked}
                     id="public-form-email"
                     inputMode="email"
                     maxLength={320}
@@ -359,8 +366,8 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
                     <Label htmlFor="public-form-name">{form.person.nameLabel}</Label>
 
                     <Input
+                      {...textLock}
                       autoComplete="name"
-                      disabled={locked}
                       id="public-form-name"
                       maxLength={200}
                       name="name"
@@ -376,9 +383,10 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
             {form.fields.map((field) => (
               <PublicFormFieldInput
                 key={field.fieldId}
-                disabled={locked}
+                disabled={shownOnly}
                 error={errors[field.fieldId]}
                 field={field}
+                sending={sending}
                 value={values[field.fieldId]}
                 onChange={(value) => setValues((current) => ({ ...current, [field.fieldId]: value }))}
               />

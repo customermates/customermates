@@ -23,7 +23,7 @@ De lijst per aanbieder wordt bijgehouden door Customermates en toont de modellen
 
 - **Anthropic:** Claude Sonnet 5.5 (de standaard), Claude Opus 5.5, Claude Haiku 5.5 en Claude Haiku 4.5.
 - **OpenAI:** GPT-6.1 Terra (de standaard), GPT-6.2 Sol en GPT-6 Luna.
-- **Google:** Gemini 2.5 Flash (de standaard), Gemini 2.5 Pro en Gemini 2.5 Flash-Lite.
+- **Google:** Gemini 3.5 Flash-Lite (de standaard), Gemini 3.8 Flash en Gemini 2.5 Flash-Lite.
 
 Een stap die zonder model wordt opgeslagen, houdt vanaf dat moment het standaardmodel van de enige sleutel van een aanbieder in de werkruimte. Met meerdere sleutels heeft de stap een model nodig, zodat het verwijderen van een sleutel nooit een stap naar een andere aanbieder verplaatst. Als het model van een stap of een sleutel niet meer wordt aangeboden, gebruikt de uitvoering de opvolger en meldt ze dat in het transcript. Customermates vraagt nooit om een Claude Pro- of Max-login: de runtime met eigen sleutel werkt alleen met een API-sleutel uit de console van de aanbieder.
 
@@ -37,7 +37,7 @@ Een uitvoering heeft twee grenzen: hooguit 25 toolaanroepen en 10 minuten, of op
 
 **Recente agentuitvoeringen** op de pagina **Agents** toont de 25 nieuwste uitvoeringen. Elke rij toont de status als een gekleurde stip, de naam van de automatisering, het resultaat of de reden waarom de uitvoering mislukte, waar ze draaide en, op een computer, de datum en tijd. Klik op een uitvoering om het transcript te lezen: de opdracht, elke aangeroepen tool met een korte samenvatting van de argumenten, een korte samenvatting van elk resultaat en het eindrapport.
 
-Voor oudere uitvoeringen klik je op **Alle uitvoeringen in Automatiseringen**, open je de automatisering en kies je **Uitvoeringen**. In een uitvoering daar opent **Uitvoering van de agent tonen** de status en het transcript van de agentstap. De status is **In de wachtrij**, **Wordt gestart**, **Bezig**, **Afgerond**, **Mislukt**, **Time-out** of **Geannuleerd**.
+Voor oudere uitvoeringen klik je op **Alle uitvoeringen in Automatiseringen**, open je de automatisering en kies je **Uitvoeringen**. In een uitvoering daar opent **Uitvoering van de agent tonen** de status en het transcript van de agentstap. De status is **In de wachtrij**, **Wordt gestart**, **Bezig**, **Geslaagd**, **Mislukt**, **Time-out** of **Geannuleerd**.
 
 Uitvoeringen worden 90 dagen bewaard. Wie alle automatiseringen ziet, ziet alle uitvoeringen, de anderen zien de uitvoeringen van hun eigen automatiseringen. De opdracht, het transcript en het eindrapport van een uitvoering worden alleen getoond aan de eigenaar van de automatisering en aan beheerders; de anderen die de uitvoering zien, zien de status, waar ze draaide en wanneer.
 

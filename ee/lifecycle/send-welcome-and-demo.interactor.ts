@@ -1,7 +1,6 @@
 import type { EmailService } from "@/features/email/email.service";
 
-import type { User } from "@/generated/prisma";
-import type { SendWelcomeAndDemoRepo } from "./send-welcome-and-demo.repo";
+import type { SendWelcomeAndDemoRepo, WelcomeRecipient } from "./send-welcome-and-demo.repo";
 
 import { sendClaimedEmail } from "./claimed-email";
 
@@ -9,6 +8,8 @@ import { SystemInteractor } from "@/core/decorators/system-interactor.decorator"
 
 import TrialWelcome from "@/components/emails/trial-welcome";
 import { getEmailLayoutCopy } from "@/components/emails/base/email-layout-copy";
+import { WORKSPACE_LANDING_PATH, absoluteWorkspaceUrl } from "@/core/navigation/workspace-paths";
+import { env } from "@/env";
 import { getTranslator } from "@/i18n/get-translator";
 import { resolveUserLocale } from "@/i18n/user-locale";
 
@@ -19,9 +20,9 @@ export class SendWelcomeAndDemoInteractor {
     private emailService: EmailService,
   ) {}
 
-  async invoke(): Promise<void> {
-    const users = await this.repo.findProspectUsers();
-    const membershipsByLogin = new Map<string, User[]>();
+  async invoke(scope?: { userId: string }): Promise<void> {
+    const users = await this.repo.findProspectUsers(scope);
+    const membershipsByLogin = new Map<string, WelcomeRecipient[]>();
     for (const user of users.filter((item) => !item.welcomeEmailSentAt)) {
       const login = user.email.toLowerCase();
       membershipsByLogin.set(login, [...(membershipsByLogin.get(login) ?? []), user]);
@@ -29,19 +30,22 @@ export class SendWelcomeAndDemoInteractor {
 
     for (const [user, ...otherMemberships] of membershipsByLogin.values()) {
       const userIds = [user.id, ...otherMemberships.map((membership) => membership.id)];
-      const sentAt = new Date();
-      const claimed = await this.repo.claimWelcomeEmailForLoginUnscoped({ email: user.email, userIds, sentAt });
+      const claimed = await this.repo.claimWelcomeEmailForLoginUnscoped({
+        email: user.email,
+        userIds,
+        sentAt: new Date(),
+      });
       if (!claimed) continue;
 
       await sendClaimedEmail({
         kind: "trial-welcome",
         send: () => this.send(user),
-        release: () => this.repo.releaseWelcomeEmailClaimUnscoped({ userIds, sentAt }),
+        release: () => this.repo.releaseWelcomeEmailClaimForLoginUnscoped(user.email),
       });
     }
   }
 
-  private async send(user: User): Promise<boolean> {
+  private async send(user: WelcomeRecipient): Promise<boolean> {
     const locale = resolveUserLocale(user);
     const t = await getTranslator(locale, "TrialWelcome");
     const layoutCopy = await getEmailLayoutCopy(locale);
@@ -55,6 +59,9 @@ export class SendWelcomeAndDemoInteractor {
         layoutCopy,
         greeting: t("greeting", { firstName: user.firstName }),
         body: t("body"),
+        workspaceReady: t("workspaceReady"),
+        cta: t("cta"),
+        href: absoluteWorkspaceUrl(env.BASE_URL, locale, user.company.slug, WORKSPACE_LANDING_PATH),
         planNote: t("planNote"),
         dismiss: t("dismiss"),
         signoff: t("signoff"),

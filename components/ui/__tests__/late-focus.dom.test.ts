@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { focusLost, lateFocus } from "../late-focus";
+import { focusLost, lateFocus, writesElsewhere } from "../late-focus";
 
 function field() {
   const element = document.createElement("input");
@@ -75,5 +75,56 @@ describe("late focus", () => {
     await nextFrame();
 
     expect(document.activeElement).toBe(start);
+  });
+});
+
+describe("a focus on the window around the target", () => {
+  it.each([
+    ["a sheet", (element: HTMLElement) => (element.dataset.overlaySurface = "sheet")],
+    ["a popover", (element: HTMLElement) => (element.dataset.slot = "popover-content")],
+  ])("counts as lost in %s", (_label, mark) => {
+    const around = document.createElement("div");
+    around.tabIndex = -1;
+    mark(around);
+    const target = document.createElement("input");
+    around.append(target);
+    document.body.append(around);
+    around.focus();
+
+    expect(focusLost(target)).toBe(true);
+    expect(focusLost(field())).toBe(false);
+  });
+});
+
+describe("writing elsewhere", () => {
+  it("is a field with the cursor outside the container", () => {
+    const form = document.createElement("form");
+    const inside = document.createElement("input");
+    form.append(inside);
+    document.body.append(form);
+    expect(writesElsewhere(form)).toBe(false);
+
+    field().focus();
+    expect(writesElsewhere(form)).toBe(true);
+    expect(writesElsewhere()).toBe(true);
+
+    inside.focus();
+    expect(writesElsewhere(form)).toBe(false);
+    expect(writesElsewhere()).toBe(true);
+  });
+
+  it("is no button and no field of a window that is closing", () => {
+    const button = document.createElement("button");
+    document.body.append(button);
+    button.focus();
+    expect(writesElsewhere()).toBe(false);
+
+    const closing = document.createElement("div");
+    closing.dataset.state = "closed";
+    const target = document.createElement("input");
+    closing.append(target);
+    document.body.append(closing);
+    target.focus();
+    expect(writesElsewhere()).toBe(false);
   });
 });

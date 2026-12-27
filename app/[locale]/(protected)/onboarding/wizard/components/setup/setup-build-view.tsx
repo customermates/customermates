@@ -11,18 +11,22 @@ import { useTranslations } from "next-intl";
 import { MateOrb } from "@/components/mate/mate-orb";
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { Button } from "@/components/ui/button";
-import { ButtonSpinner } from "@/components/ui/spinner";
+import { ButtonSpinner, SPIN_CLASS } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { cn } from "@/core/utils/cn";
+import {
+  SetupSupportButton,
+  useSetupFailureMessage,
+  useSetupPhaseLabels,
+} from "@/app/components/workspace-setup/setup-phase-text";
 
 import { buildOutcome, buildPhaseState, buildRecordCount, canRetryPhase } from "./setup-build-state";
-import { SetupSupportButton, useSetupFailureMessage } from "./setup-plan-review";
 
 function PhaseIcon({ state }: { state: BuildPhaseState }) {
   const className = "size-4 shrink-0";
   if (state === "done") return <CircleCheck aria-hidden="true" className={cn(className, "text-success")} />;
-  const spinning = cn(className, "animate-spin text-primary motion-reduce:animate-none");
+  const spinning = cn(className, SPIN_CLASS, "text-primary");
   if (state === "active") return <Loader2 aria-hidden="true" className={spinning} />;
   if (state === "failed") return <CircleAlert aria-hidden="true" className={cn(className, "text-destructive")} />;
   if (state === "skipped") return <CircleSlash aria-hidden="true" className={cn(className, "text-muted-foreground")} />;
@@ -33,18 +37,12 @@ export const SetupBuildView = observer(function SetupBuildView() {
   const t = useTranslations();
   const { workspaceSetupStore: store } = useRootStore();
   const failureMessage = useSetupFailureMessage();
+  const labels = useSetupPhaseLabels();
   const [retrying, setRetrying] = useState<WorkspaceSetupPhase | null>(null);
   const setup = store.setup;
   if (!setup) return null;
 
   const outcome = buildOutcome(setup);
-  const labels: Record<WorkspaceSetupPhase, string> = {
-    dataModel: t("WorkspaceSetup.build.phases.dataModel"),
-    views: t("WorkspaceSetup.build.phases.views"),
-    records: t("WorkspaceSetup.build.phases.records"),
-    dashboard: t("WorkspaceSetup.build.phases.dashboard"),
-    knowledgeBase: t("WorkspaceSetup.build.phases.knowledgeBase"),
-  };
   const summaries: Record<WorkspaceSetupPhase, string> = {
     knowledgeBase: t("WorkspaceSetup.build.summaries.knowledgeBase", {
       count: setup.results.pages.length || setup.knowledgeBase.pagesWritten,

@@ -4,8 +4,8 @@ import type { RecordModel } from "./record-model.schema";
 import type { RecordAccessMap } from "./record-query.schema";
 import type { RecordRelationshipSelection } from "./record-column.schema";
 
-import { fieldReadPredicate, recordReadPredicate } from "./record-query";
 import { recordPictureSql } from "./record-picture";
+import { fieldReadPredicate, recordReadPredicate } from "./record-read-predicate";
 
 export type RecordRelationshipRow = {
   ownerId: string;

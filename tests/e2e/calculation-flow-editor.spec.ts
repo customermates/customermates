@@ -98,14 +98,14 @@ test("names what is missing and refuses to save an incomplete flow", async ({ pa
   await dialog.getByRole("textbox", { name: "Name", exact: false }).fill("Open total");
   await chooseValueSource(page, "Counted or totalled from linked records");
   const flow = calculationFlow(page);
-  await expect(flow.locator("[data-calculation-sentence]")).toHaveText("Pick which linked records to use.");
+  await expect(flow.locator("[data-calculation-sentence]")).toHaveText("Choose which linked records to use.");
   await pickOption(page, calculationChip(page, "pick-relationship"), "Line items · One to many");
-  await expect(flow.locator("[data-calculation-sentence]")).toHaveText("Pick which value to add up.");
+  await expect(flow.locator("[data-calculation-sentence]")).toHaveText("Choose which value to add up.");
   await dialog.getByRole("button", { name: "Save", exact: true }).first().click();
   const linked = flow.locator('[data-calculation-node="linked"]');
   await expect(linked).toHaveAttribute("data-calculation-invalid", "true");
   await expect(calculationChip(page, "pick-field")).toBeFocused();
-  await expect(page.getByText("Pick which value to add up.", { exact: true })).toHaveCount(1);
+  await expect(page.getByText("Choose which value to add up.", { exact: true })).toHaveCount(1);
   await expect(flow.locator("[data-calculation-sentence]")).toHaveCount(0);
   await expect(page.locator("[data-sonner-toast]")).toHaveCount(0);
   await expect(dialog.getByRole("status").filter({ hasText: "Ready to apply" })).toHaveCount(0);
@@ -126,7 +126,7 @@ test("names what is missing and refuses to save an incomplete flow", async ({ pa
   const trigger = dialog.getByRole("combobox", { name: /^When this field changes/ });
   await expect(trigger).toHaveAttribute("aria-invalid", "true");
   await expect(trigger).toBeFocused();
-  await expect(dialog.getByText("Pick the field that triggers saving.", { exact: true })).toBeVisible();
+  await expect(dialog.getByText("Choose the field that triggers saving.", { exact: true })).toBeVisible();
   await expect(page.locator("[data-sonner-toast]")).toHaveCount(0);
   expect((await readModel(database, companyId)).fields.some((field) => field.label === "Open total")).toBe(false);
   expect(errors).toEqual([]);
@@ -205,7 +205,7 @@ test("reads each step as one line and inserts steps from the connectors", async 
   await flow.locator('[data-calculation-insert-step="1"]').click();
   await expect(steps).toHaveCount(3);
   await expect(line(0)).toHaveText(["Value", "×", /probability/i]);
-  await expect(line(1)).toHaveText(["Step 1", "+", "Pick a value"]);
+  await expect(line(1)).toHaveText(["Step 1", "+", "Choose a value"]);
   await expect(line(2)).toHaveText(["Step 2", "÷", "100"]);
   await expect(flow.locator("[data-calculation-insert-step]")).toHaveCount(4);
 

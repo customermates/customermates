@@ -6,9 +6,9 @@ import type { PlannerQuery, PlannerSource } from "@/features/planner/planner.sch
 import type { PlannerResult } from "@/features/planner/read-planner.interactor";
 import type { PlannerEntry } from "@/features/planner/planner-entries";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { observer } from "mobx-react-lite";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
   ArrowUpRight,
@@ -39,6 +39,7 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { ItemActions, ItemActionsTrigger } from "@/components/ui/item-actions";
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { Calendar, focusCalendarDay } from "@/components/ui/calendar";
+import { lateFocus } from "@/components/ui/late-focus";
 import { usableOverlayFocusTarget } from "@/components/ui/overlay-focus-target";
 import {
   Popover,
@@ -52,6 +53,7 @@ import { useOverlayFocusReturn } from "@/components/ui/use-overlay-focus-return"
 import { PageState } from "@/components/page-state/page-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
+import { RecordOperationProgress } from "@/components/records/record-operation-progress";
 import { useRecordValueFormat } from "@/components/records/record-value";
 import { recordDisplayName } from "@/features/records/record-display-name";
 import { useRootStore } from "@/core/stores/root-store.provider";
@@ -60,7 +62,13 @@ import { encodeGetParams } from "@/core/utils/get-params";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { ViewMode } from "@/core/base/base-query-builder";
 import { ALL_VIEW_KEY } from "@/core/data-view/data-view-keys";
-import { browserTimeZone } from "@/core/utils/time-zone";
+import {
+  browserTimeZone,
+  currentTimeZoneName,
+  sameTimeZone,
+  timeZoneNames,
+  timeZonePlace,
+} from "@/core/utils/time-zone";
 import { getProviderIcon } from "@/ee/messaging/provider-icon";
 import { useClientReady } from "@/core/utils/use-client-ready";
 import { useIsWiderThan } from "@/hooks/use-media-query";
@@ -101,6 +109,7 @@ type PlannerPanel = "booking" | "sources" | "subscriptions";
 
 const EMPTY_RESULT: PlannerResult = { sources: [], events: [], personalTruncated: false };
 const UTC = "UTC";
+const TIME_ZONE_FIELD_ID = "planner-time-zone";
 
 function sourceHref(source: PlannerSource) {
   const params = encodeGetParams({
@@ -124,6 +133,7 @@ const PlannerPageViewContent = observer(function PlannerPageView({
   bookingRequested,
 }: PlannerPageViewProps) {
   const t = useTranslations();
+  const locale = useLocale();
   const root = useRootStore();
   const format = useRecordValueFormat();
   const modeLabels = {
@@ -135,16 +145,17 @@ const PlannerPageViewContent = observer(function PlannerPageView({
   };
   const wide = useIsWiderThan("sm");
   const clientReady = useClientReady();
-  const timeZones = useMemo(
-    () => [UTC, ...Intl.supportedValuesOf("timeZone")].map((value) => ({ value, label: value.replace(/_/gu, " ") })),
-    [],
-  );
-  const [settings] = useState(() => new PlannerSettingsStore(options.config));
+  const [settings] = useState(() => {
+    const timeZone = clientReady && !options.saved ? browserTimeZone() : options.config.timeZone;
+    return new PlannerSettingsStore({ ...options.config, timeZone });
+  });
   const config = settings.config;
+  const timeZones = useMemo(() => timeZoneNames(config.timeZone), [config.timeZone]);
   const setConfig = settings.setConfig;
-  const [anchor, setAnchor] = useState(() => zonedDate(new Date(), options.config.timeZone));
+  const [anchor, setAnchor] = useState(() => zonedDate(new Date(), config.timeZone));
   const { data, refreshing, failed } = settings;
   const [sourceEditor, setSourceEditor] = useState<{ source: PlannerSource; creating: boolean } | null>(null);
+  const headingId = useId();
   const [jumping, setJumping] = useState(false);
   const [panel, setPanel] = useState<PlannerPanel | null>(bookingRequested ? "booking" : null);
   useEffect(() => {
@@ -152,6 +163,12 @@ const PlannerPageViewContent = observer(function PlannerPageView({
   }, [bookingRequested]);
   const togglePanel = useCallback((next: PlannerPanel) => setPanel((open) => (open === next ? null : next)), []);
   const closePanel = useCallback(() => setPanel(null), []);
+  const foreignTimeZone = clientReady && !sameTimeZone(config.timeZone, browserTimeZone());
+  const changeTimeZone = () => {
+    const focus = lateFocus();
+    setPanel("sources");
+    focus(() => document.getElementById(TIME_ZONE_FIELD_ID));
+  };
   const [eventDetail, setEventDetail] = useState<PlannerEntry | null>(null);
   const [creating, setCreating] = useState<{
     date: CalendarDate;
@@ -485,7 +502,7 @@ const PlannerPageViewContent = observer(function PlannerPageView({
           />
 
           <Popover open={jumping} onOpenChange={setJumping}>
-            <h2 aria-live="polite" className="min-w-0">
+            <h2 aria-live="polite" className="min-w-0" id={headingId}>
               <PopoverTrigger asChild>
                 <Button className="text-sm font-semibold" data-planner-jump="" size="sm" variant="ghost">
                   {title}
@@ -505,6 +522,18 @@ const PlannerPageViewContent = observer(function PlannerPageView({
               />
             </PopoverContent>
           </Popover>
+
+          {foreignTimeZone && (
+            <Button
+              className="font-normal text-muted-foreground"
+              data-planner-time-zone=""
+              size="sm"
+              variant="ghost"
+              onClick={changeTimeZone}
+            >
+              {t("Planner.zoneNote", { zone: timeZonePlace(config.timeZone, locale, calendarDateInstant(anchor)) })}
+            </Button>
+          )}
 
           {refreshing && <Spinner aria-label={t("Loading.text")} className="size-4" />}
 
@@ -541,6 +570,19 @@ const PlannerPageViewContent = observer(function PlannerPageView({
             role="status"
             variant="warning"
           />
+        )}
+
+        {[...stores].map(
+          ([sourceId, store]) =>
+            store.pendingBoardOperation && (
+              <div key={sourceId} className="px-3 py-2">
+                <RecordOperationProgress
+                  operationId={store.pendingBoardOperation}
+                  onCompleted={store.boardOperationCompleted}
+                  onStopped={store.boardOperationStopped}
+                />
+              </div>
+            ),
         )}
 
         {failed && !data ? (
@@ -590,7 +632,7 @@ const PlannerPageViewContent = observer(function PlannerPageView({
           <div className="flex min-h-0 flex-1 flex-col" data-planner-week="">
             <div className="max-h-[40dvh] shrink-0 overflow-auto pl-12" data-planner-all-day="">
               <RecordCalendarView
-                hideToolbar
+                headingId={headingId}
                 recordName={recordName}
                 store={{
                   ...adapter,
@@ -613,11 +655,11 @@ const PlannerPageViewContent = observer(function PlannerPageView({
             />
           </div>
         ) : (
-          <RecordCalendarView hideToolbar recordName={recordName} store={adapter} onOpenRecord={openRow} />
+          <RecordCalendarView headingId={headingId} recordName={recordName} store={adapter} onOpenRecord={openRow} />
         )}
       </div>
 
-      {panel === "booking" && <BookingPanel state={booking} onClose={closePanel} />}
+      {panel === "booking" && <BookingPanel state={booking} timeZone={config.timeZone} onClose={closePanel} />}
 
       {panel === "sources" && (
         <PlannerSidePanel
@@ -640,7 +682,7 @@ const PlannerPageViewContent = observer(function PlannerPageView({
                     <IntlLink href={sourceHref(source)}>
                       <ArrowUpRight aria-hidden className="size-4" />
 
-                      {t("Planner.openList")}
+                      {t("RecordModel.openList")}
                     </IntlLink>
                   </DropdownMenuItem>
 
@@ -765,11 +807,11 @@ const PlannerPageViewContent = observer(function PlannerPageView({
           )}
 
           <FormAutocomplete
-            id="planner-time-zone"
+            id={TIME_ZONE_FIELD_ID}
             items={timeZones}
             label={t("Planner.timeZone")}
             renderValue={(items) => items.map((item) => item.data?.label ?? item.key).join("")}
-            value={config.timeZone}
+            value={currentTimeZoneName(config.timeZone)}
             onValueChange={(value) => {
               if (typeof value === "string" && value) setConfig((current) => ({ ...current, timeZone: value }));
             }}

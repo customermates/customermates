@@ -8,6 +8,7 @@ import {
   CONNECT_AGENT_PAGE_MESSAGES,
   ENTRY_PAGE_MESSAGES,
   PUBLIC_PAGE_MESSAGES,
+  VISITOR_PAGE_MESSAGES,
   pickMessages,
 } from "@/i18n/message-scopes";
 
@@ -25,6 +26,7 @@ const SCOPES: Record<string, readonly string[]> = {
   CONNECT_AGENT_PAGE_MESSAGES,
   ENTRY_PAGE_MESSAGES,
   PUBLIC_PAGE_MESSAGES,
+  VISITOR_PAGE_MESSAGES,
 };
 
 // A route file has the texts of the nearest layout above it that provides some, else those of the document.
@@ -112,6 +114,7 @@ describe("scopeOf", () => {
   it.each([
     [join(LOCALE_ROOT, "(static)", "pricing", "page.tsx"), "PUBLIC_PAGE_MESSAGES"],
     [join(LOCALE_ROOT, "(entry)", "auth", "signin", "page.tsx"), "ENTRY_PAGE_MESSAGES"],
+    [join(LOCALE_ROOT, "(visitor)", "f", "[token]", "page.tsx"), "VISITOR_PAGE_MESSAGES"],
     [join(protectedPages, "connect-agent", "page.tsx"), "CONNECT_AGENT_PAGE_MESSAGES"],
     [join(protectedPages, "error.tsx"), "PUBLIC_PAGE_MESSAGES"],
     [join(protectedPages, "w", "[workspace]", "calendar", "page.tsx"), null],

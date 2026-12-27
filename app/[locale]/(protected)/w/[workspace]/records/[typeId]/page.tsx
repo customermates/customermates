@@ -1,16 +1,20 @@
+import type { Metadata } from "next";
 import type { TrashedRecordInfo } from "@/features/trash/trash.schema";
 
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { appRedirectHref } from "@/features/auth/next/app-redirect";
 import { RecordRefSchema } from "@/features/records/record-model.schema";
 
 import {
+  getGetExampleRecordsNoticeInteractor,
   getGetPlanUsageInteractor,
   getGetRecordModelInteractor,
   getGetRecordPresentationInteractor,
   getQueryTrashInteractor,
 } from "@/core/di";
+import { ExampleRecordsNotice } from "@/app/components/example-records/example-records-notice";
 import { PlanLimitNotice } from "@/app/components/upsell/plan-limit-notice";
 import { requireAccess } from "@/features/auth/next/require";
 import { readSurfaceParams } from "@/core/data-view/next/read-surface-params";
@@ -23,6 +27,7 @@ import { RecordListTrashView } from "./components/record-list-trash-view";
 import { RecordsRouteLoading } from "./components/records-route-loading";
 
 type SearchParams = Record<string, string | string[] | undefined>;
+type Props = { params: Promise<{ typeId: string }>; searchParams: Promise<SearchParams> };
 
 function withoutView(searchParams: SearchParams): string {
   const query = new URLSearchParams();
@@ -61,17 +66,23 @@ function TrashedList({ typeId, trashed }: { typeId: string; trashed: TrashedList
   );
 }
 
-export default async function RecordsPage({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ typeId: string }>;
-  searchParams: Promise<SearchParams>;
-}) {
+const readList = cache((typeId: string) => getGetRecordModelInteractor().invoke({ typeIds: [typeId] }));
+
+export async function generateMetadata({ params }: Pick<Props, "params">): Promise<Metadata> {
+  const { typeId } = await params;
+  const page = (await getTranslations())("RecordModel.records");
+  if (!RecordRefSchema.shape.typeId.safeParse(typeId).success) return { title: page };
+  await requireAccess();
+  const listed = await readList(typeId);
+  const type = listed.ok ? listed.data.types.find((candidate) => candidate.id === typeId) : undefined;
+  return { title: type?.pluralLabel ?? page };
+}
+
+export default async function RecordsPage({ params, searchParams }: Props) {
   await requireAccess();
   const { typeId } = await params;
   if (!RecordRefSchema.shape.typeId.safeParse(typeId).success) notFound();
-  const listed = await getGetRecordModelInteractor().invoke({ typeIds: [typeId] });
+  const listed = await readList(typeId);
   if (!listed.ok && interactorFailureKind(listed.error) === "not_found") {
     const trashed = await trashedList(typeId);
     if (!trashed) notFound();
@@ -94,7 +105,10 @@ async function RecordsPageContent({ typeId, searchParams }: { typeId: string; se
   const presentation = await unwrapPage(Promise.resolve(outcome));
   if (query.viewId !== undefined && presentation.result.activeViewKey !== query.viewId)
     redirect(await appRedirectHref(`/records/${typeId}${withoutView(raw)}`));
-  const usage = await unwrapPage(getGetPlanUsageInteractor().invoke());
+  const [usage, examples] = await Promise.all([
+    unwrapPage(getGetPlanUsageInteractor().invoke()),
+    unwrapPage(getGetExampleRecordsNoticeInteractor().invoke()),
+  ]);
   return (
     <PageContainer padded={false}>
       {usage.limits ? (
@@ -105,6 +119,8 @@ async function RecordsPageContent({ typeId, searchParams }: { typeId: string; se
           used={usage.usage.records}
         />
       ) : null}
+
+      <ExampleRecordsNotice className="mx-4 mt-3 w-auto md:mx-6" initial={examples} />
 
       <RecordsPageView key={typeId} presentation={presentation} />
     </PageContainer>

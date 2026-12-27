@@ -51,7 +51,6 @@ export const REGISTRY_FILES: Readonly<Record<string, readonly Registry[]>> = {
   "native-controls.test.ts": registries("CLICK_AREA_EXCEPTIONS", "HANDLE_EXCEPTIONS"),
   "page-state-contract.test.ts": registries("PAGE_VIEW_SWITCH_EXCEPTIONS"),
   "prisma-tenant-fk.test.ts": registries("TENANT_FK_ALLOWLIST", "TENANT_KEY_EXCEPTIONS"),
-  "radix-id-references.test.ts": registries("PANELLESS_SEGMENT_ALLOWLIST"),
   "rest-openapi-coverage.test.ts": registries("SPEC_EXEMPT_PATHS"),
   "runtime-console.test.ts": registries("ALLOWED_CALLS"),
   "tenant-write-scoping.test.ts": registries("GUARD_EXEMPT_MODELS"),
@@ -82,8 +81,6 @@ const DETACHED_PANEL_REASON =
   "unresolved C01: a label or decoration placed outside its anchor, not a dropdown panel; the class-order-free check of 2026-12-14 found it";
 const SHARED_TIMESTAMP_REASON =
   "unresolved C06: two applied migrations share a timestamp; the rule of 2026-12-14 stops new pairs, renaming applied ones is not safe";
-const PANELLESS_SEGMENT_FOLLOW_UP =
-  "unresolved C01: setting controls: false removes an aria-controls that screen readers announce, a visible change for its own pull request";
 
 const REVIEWED_EXCEPTION_ALLOWLIST: Readonly<Record<string, string>> = {
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: fr:NavigationBar.notifications":
@@ -132,8 +129,6 @@ const REVIEWED_EXCEPTION_ALLOWLIST: Readonly<Record<string, string>> = {
     "unresolved C09: product or brand name, URL or person name identical in every language (locale launch)",
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:NavigationBar.public.whatsappCrm":
     "unresolved C09: product or brand name, URL or person name identical in every language (locale launch)",
-  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:OnboardingPlaybooks.pages.toneOfVoice":
-    "unresolved C09: Dutch uses the English loanword or unit (record, filter, tone of voice)",
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:OnboardingWizard.ai.choices.claudeDesktop":
     "unresolved C09: product or brand name, URL or person name identical in every language (locale launch)",
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:OnboardingWizard.ai.choices.openai":
@@ -261,14 +256,6 @@ const REVIEWED_EXCEPTION_ALLOWLIST: Readonly<Record<string, string>> = {
     RAW_SQL_REASON_IN_TEST,
   "prisma-tenant-fk.test.ts#TENANT_FK_ALLOWLIST: DocsSection":
     "unresolved C06: DocsSection replaces the reviewed DocsChunk table, the platform-wide docs corpus without companyId",
-  "radix-id-references.test.ts#PANELLESS_SEGMENT_ALLOWLIST: app/[locale]/(protected)/w/[workspace]/notifications/components/notifications-page-view.tsx":
-    PANELLESS_SEGMENT_FOLLOW_UP,
-  "radix-id-references.test.ts#PANELLESS_SEGMENT_ALLOWLIST: app/[locale]/(protected)/w/[workspace]/settings/(account)/components/notification-preferences-card.tsx":
-    PANELLESS_SEGMENT_FOLLOW_UP,
-  "radix-id-references.test.ts#PANELLESS_SEGMENT_ALLOWLIST: app/components/notifications/notifications-panel.tsx":
-    PANELLESS_SEGMENT_FOLLOW_UP,
-  "radix-id-references.test.ts#PANELLESS_SEGMENT_ALLOWLIST: app/[locale]/(protected)/w/[workspace]/wiki/components/wiki-graph-view.tsx":
-    PANELLESS_SEGMENT_FOLLOW_UP,
   "overlay-contract.test.ts#DETACHED_PANEL_EXEMPTIONS: app/[locale]/(protected)/w/[workspace]/calendar/components/planner-timeline.tsx":
     DETACHED_PANEL_REASON,
   "overlay-contract.test.ts#DETACHED_PANEL_EXEMPTIONS: app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-calendar-drag.tsx":

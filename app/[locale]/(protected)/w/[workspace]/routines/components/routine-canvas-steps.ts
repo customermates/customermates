@@ -71,7 +71,7 @@ export function routineCanvasSteps({
       id: "agent",
       tone: "agent",
       icon: MateIcon,
-      label: t("Automations.canvas.agentStep"),
+      label: t("AutomationRules.effect.agent"),
       sentence: truncatePrompt(prompt) || t("Automations.canvas.agentPlaceholder"),
       badge: t("Automations.runsOn.mate"),
       fixed: true,

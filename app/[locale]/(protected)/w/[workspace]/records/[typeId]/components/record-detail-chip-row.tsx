@@ -30,7 +30,6 @@ import {
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { recordColumns } from "@/features/records/record-columns";
 import { isRecordFieldWritable } from "@/features/records/record-input-value";
-import { CLICK_ACTION_VALUE_TYPES } from "@/features/records/record-model-validation";
 import { getActiveUsersAction } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions";
 import { type RecordChipColumn, type RecordChipEntry, recordChipRowModel } from "./record-chip-row-model";
 import {
@@ -49,7 +48,9 @@ import {
   EDIT_SPACE_FOCUS_CLASS,
   focusFirstControl,
   inlineEditorPopoverClass,
+  isClickBesideLinks,
   RecordLinkPicker,
+  showsLinks,
 } from "./record-inline-field";
 import { editsFlush } from "./record-field-value-editor";
 import { RecordInputField } from "./record-input-field";
@@ -159,7 +160,8 @@ function ChipPopover({
   label,
   chip,
   wide = false,
-  contact = false,
+  holdsLinks = false,
+  opensOnClick = false,
   popoverClassName,
   open,
   onOpenChange,
@@ -168,7 +170,8 @@ function ChipPopover({
   label: string;
   chip: ReactNode;
   wide?: boolean;
-  contact?: boolean;
+  holdsLinks?: boolean;
+  opensOnClick?: boolean;
   popoverClassName?: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -177,14 +180,19 @@ function ChipPopover({
   const t = useTranslations();
   return (
     <Popover modal open={open} onOpenChange={onOpenChange}>
-      {contact ? (
+      {holdsLinks ? (
         <PopoverAnchor asChild>
           <span
             className={cn(
               ITEM_REVEAL_GROUP_CLASS,
               EDIT_SPACE_FOCUS_CLASS,
               "inline-flex min-w-0 max-w-full items-center gap-1",
+              opensOnClick && "cursor-pointer",
             )}
+            role="presentation"
+            onClick={(event) => {
+              if (opensOnClick && isClickBesideLinks(event)) onOpenChange(true);
+            }}
           >
             {chip}
 
@@ -391,9 +399,10 @@ const DetailChip = observer(function DetailChip({
   return (
     <ChipPopover
       chip={chip}
-      contact={!entry.empty && CLICK_ACTION_VALUE_TYPES.includes(column.field.valueType)}
+      holdsLinks={!entry.empty && showsLinks(column.field)}
       label={column.label}
       open={open}
+      opensOnClick={column.field.valueType === "file"}
       popoverClassName={inlineEditorPopoverClass(column.field)}
       onOpenChange={setOpen}
     >

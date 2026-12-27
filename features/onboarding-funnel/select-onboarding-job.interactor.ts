@@ -16,10 +16,7 @@ import { OnboardingJobSchema } from "./onboarding-job";
 const Schema = z.strictObject({ job: OnboardingJobSchema });
 export type SelectOnboardingJobData = z.infer<typeof Schema>;
 
-export type SelectOnboardingJobResult =
-  | { job: "workspace"; next: "setup" }
-  | { job: "agent"; next: "ai" }
-  | { job: "followup"; next: "playbook" };
+export type SelectOnboardingJobResult = { job: "workspace" | "followup"; next: "setup" } | { job: "agent"; next: "ai" };
 
 @SystemInteractor
 export class SelectOnboardingJobInteractor {
@@ -40,9 +37,10 @@ export class SelectOnboardingJobInteractor {
 
     return runWithTenant(user, async () => {
       await this.funnel.recordFunnelEvent({ type: "jobSelected", occurredAt: new Date(), job });
-      if (job !== "agent") await this.setupStep.reopenOnboardingSetupStep({ userId: user.id });
-      if (job === "workspace") return { ok: true as const, data: { job, next: "setup" as const } };
-      if (job === "followup") return { ok: true as const, data: { job, next: "playbook" as const } };
+      if (job !== "agent") {
+        await this.setupStep.reopenOnboardingSetupStep({ userId: user.id });
+        return { ok: true as const, data: { job, next: "setup" as const } };
+      }
 
       await this.setupStep.markOnboardingSetupStepCompleted({ userId: user.id });
       return { ok: true as const, data: { job, next: "ai" as const } };

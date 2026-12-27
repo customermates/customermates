@@ -282,6 +282,7 @@ const EMAIL_PREVIEW_CASES = [
         ...previewLayoutProps(locale),
         ...copy,
         greeting: withFirstName(copy.greeting),
+        href: `${PREVIEW_BASE_URL}/${locale}/w/bergmann/dashboard`,
       });
     },
   },

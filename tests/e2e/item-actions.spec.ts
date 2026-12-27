@@ -1,8 +1,11 @@
 import type { Page } from "@playwright/test";
+import type { Client } from "pg";
+import type { BrowserWorkspace } from "./workspace";
 
 import { randomUUID } from "node:crypto";
 
 import { presetId } from "../../features/records/crm-preset";
+import { postOk, readModel } from "./api";
 import { companyUrlPattern, pagePath } from "./app-paths";
 import { collectPageErrors, expect, test } from "./fixtures";
 import {
@@ -13,6 +16,7 @@ import {
   openItemMenu,
   usesTouch,
 } from "./item-actions";
+import { coveredBy } from "./layout-checks";
 import { recordItem } from "./record-rows";
 import { openSidebar, sidebarItem } from "./sidebar";
 
@@ -90,9 +94,9 @@ test.describe("item menus on a fine pointer", () => {
 });
 
 test.describe("item menus on touch", () => {
-  test.skip(() => !usesTouch(), "Touch long press replaces the visible trigger only on touch devices");
+  test.skip(() => !usesTouch(), "The long press belongs to touch devices");
 
-  test("sidebar items, record rows and view chips show no trigger and still open their menu", async ({
+  test("a long press opens the menu of record rows, and of sidebar items and view chips that show no trigger", async ({
     page,
     companyId,
     database,
@@ -113,7 +117,12 @@ test.describe("item menus on touch", () => {
 
     const name = await createRecord(page, companyId);
     const row = recordItem(page, name);
-    await expectTriggerVisuallyHidden(row.getByRole("button", { name: `More actions for ${name}`, exact: true }));
+    const more = row.getByRole("button", { name: `More actions for ${name}`, exact: true });
+    expect(await itemMenuLabels(page, await openItemMenu(page, more))).toEqual([
+      "Open in new tab",
+      "Open details",
+      "Delete",
+    ]);
     const rowMenu = await openItemContextMenu(page, row);
     expect(await itemMenuLabels(page, rowMenu)).toEqual(["Open in new tab", "Open details", "Delete"]);
 
@@ -142,3 +151,117 @@ test.describe("item menus on touch", () => {
     expect(errors).toEqual([]);
   });
 });
+
+/** One entry in each list that offers a menu per entry; the automation was paused by the plan, so its status is wide. */
+async function fillLists(database: Client, { companyId, userId }: BrowserWorkspace) {
+  const long = "for existing customers whose maintenance contracts run out at the end of the quarter";
+  await database.query(
+    `INSERT INTO "AutomationRule" (id,"companyId","ownerUserId",name,enabled,"disabledReason","triggerKind",trigger,effects,"updatedAt")
+     VALUES ($1,$2,$3,$4,false,'planPaused','messageReceived',$5::jsonb,$6::jsonb,NOW())`,
+    [
+      randomUUID(),
+      companyId,
+      userId,
+      `Touch automation ${long}`,
+      JSON.stringify({ kind: "messageReceived", channel: "any" }),
+      JSON.stringify([
+        {
+          kind: "notify",
+          recipients: { ruleOwner: true, assignees: false, userIds: [] },
+          notificationKind: "ruleAlert",
+          title: "Touch",
+        },
+      ]),
+    ],
+  );
+  await database.query(`INSERT INTO "UserRole" (id,"companyId",name,"updatedAt") VALUES ($1,$2,$3,NOW())`, [
+    randomUUID(),
+    companyId,
+    `Touch role ${long}`,
+  ]);
+  await database.query(
+    `INSERT INTO "Webhook" (id,"companyId",url,events,enabled,"updatedAt")
+     VALUES ($1,$2,$3,ARRAY['record.created'],false,NOW())`,
+    [randomUUID(), companyId, `https://hooks.example.test/touch/${long.replaceAll(" ", "-")}`],
+  );
+  await database.query(
+    `INSERT INTO "TrashItem" ("companyId",id,kind,"targetId",label,"expiresAt","batchId")
+     VALUES ($1,$2,'wikiPage',$3,$4,NOW()+interval '30 days',$5)`,
+    [companyId, randomUUID(), randomUUID(), `Touch page ${long}`, randomUUID()],
+  );
+}
+
+for (const screen of [
+  { width: 390, height: 844 },
+  { width: 768, height: 1024 },
+])
+  test.describe(`item menus on touch, ${screen.width} px wide`, () => {
+    test.skip(({ browserName }) => browserName !== "chromium", "Only Chromium turns any project into a touch device");
+    test.use({ viewport: screen, hasTouch: true, isMobile: true });
+
+    test("a tap opens the menu of an entry, and its button covers nothing", async ({ page, database, workspace }) => {
+      test.setTimeout(180000);
+      const errors = collectPageErrors(page);
+      const { companyId } = workspace;
+      const name = await createRecord(page, companyId);
+      await fillLists(database, workspace);
+      const id = (key: string) => presetId(companyId, key);
+      await postOk(page, "/api/v1/records/mutate", {
+        expectedRevision: (await readModel(database, companyId)).revision,
+        idempotencyKey: randomUUID(),
+        mutation: {
+          action: "create",
+          typeId: id("deal"),
+          fields: [
+            { fieldId: id("deal.name"), value: { kind: "text", value: "Touch deal" } },
+            { fieldId: id("deal.stage"), value: { kind: "select", value: id("deal.stage.new") } },
+          ],
+        },
+      });
+      const entries = "tr[data-row-id], [data-phone-rows] [data-row-id]";
+      const lists = [
+        { path: `/records/${id("organization")}`, rows: entries, text: name },
+        {
+          path: `/records/${id("deal")}?viewMode=card&groupBy=${id("deal.stage")}`,
+          rows: "[data-item-id]",
+          text: "Touch deal",
+        },
+        { path: "/automations", rows: entries, text: "Touch automation" },
+        { path: "/settings/roles", rows: entries, text: "Touch role" },
+        { path: "/settings/webhooks", rows: entries, text: "hooks.example.test" },
+        { path: "/trash", rows: entries, text: "Touch page" },
+      ];
+      for (const list of lists)
+        await test.step(list.path, async () => {
+          await page.goto(pagePath(page, list.path));
+          const row = page.locator(list.rows).filter({ hasText: list.text }).first();
+          await expect(row).toBeVisible();
+          await page.waitForLoadState("networkidle");
+          const trigger = row.locator("[data-item-actions-trigger]");
+          // The button stays at the edge of a table that is wider than the screen; its own column is the last one.
+          await row.evaluate((element) => element.closest('[data-slot="table-container"]')?.scrollTo({ left: 1e4 }));
+          await expect(trigger).toHaveCSS("opacity", "1");
+          await expect(trigger).toBeInViewport({ ratio: 1 });
+          expect.soft(await coveredBy(trigger), `${list.path}: under the button`).toEqual([]);
+          const height = await row.evaluate((element) => element.getBoundingClientRect().height);
+          const without = await row.evaluate((element) => {
+            const actions = element.querySelectorAll<HTMLElement>("[data-record-row-actions], [data-row-actions-space]");
+            for (const part of actions) part.style.display = "none";
+            const { height } = element.getBoundingClientRect();
+            for (const part of actions) part.style.display = "";
+            return height;
+          });
+          expect.soft(height, `${list.path}: the button makes the row no higher`).toBeCloseTo(without, 0);
+          await page.screenshot({
+            path: test.info().outputPath(`touch-${screen.width}-${lists.indexOf(list)}.png`),
+            animations: "disabled",
+          });
+          await trigger.tap();
+          const menu = page.getByRole("menu");
+          await expect(menu.getByRole("menuitem").first()).toBeVisible();
+          await page.keyboard.press("Escape");
+          await expect(menu).toHaveCount(0);
+        });
+      expect(errors).toEqual([]);
+    });
+  });

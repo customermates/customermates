@@ -42,6 +42,7 @@ import { Prisma, WidgetKind } from "@/generated/prisma";
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { Transaction } from "@/core/decorators/transaction.decorator";
 import { LIVE_WIDGET } from "./live-widget";
+import { withSourceTimeZone } from "./widget-source-time-zone";
 
 type OwnedWidgetWrite = {
   id: string;
@@ -61,9 +62,19 @@ type OwnedWidgetWrite = {
 };
 
 const STORED_RECORD_WIDGET = {
-  chart: RecordWidgetDtoSchema.omit({ data: true, status: true, groupOptions: true, decimalPlaces: true }).strip(),
+  chart: RecordWidgetDtoSchema.omit({ data: true, status: true, groupOptions: true, decimalPlaces: true })
+    .strip()
+    .transform(({ measure, ...widget }) => ({
+      ...widget,
+      measure: withSourceTimeZone(measure, measure.source.timeZone ?? measure.groupBy?.timeZone),
+    })),
   activityTimeline: RecordActivityWidgetDtoSchema.omit({ schemaRevision: true, data: true, status: true }).strip(),
-  calendar: RecordCalendarWidgetDtoSchema.omit({ data: true, status: true, fields: true }).strip(),
+  calendar: RecordCalendarWidgetDtoSchema.omit({ data: true, status: true, fields: true })
+    .strip()
+    .transform(({ calendarQuery, ...widget }) => ({
+      ...widget,
+      calendarQuery: withSourceTimeZone(calendarQuery, calendarQuery.source.timeZone ?? calendarQuery.timeZone),
+    })),
   map: RecordMapWidgetDtoSchema.omit({ data: true, status: true, fields: true }).strip(),
 };
 

@@ -134,14 +134,19 @@ test("each person customizes their own sidebar and others keep the default", asy
   expect(errors).toEqual([]);
 });
 
-test("the setup checklist arrives with the page and stays away once it was hidden", async ({ page, companyId }) => {
+test("the setup checklist arrives with the page and stays away once it was hidden", async ({
+  page,
+  companyId,
+  isMobile,
+}) => {
   const errors = collectPageErrors(page);
   const address = companyPath(companyId, "/dashboard");
   const checklist = page.locator("[data-get-started-card]");
   const arrivesWithThePage = async () =>
     (await (await page.request.get(address)).text()).includes("data-get-started-card");
 
-  expect(await arrivesWithThePage()).toBe(true);
+  // The sidebar of a phone is drawn once somebody opens it.
+  expect(await arrivesWithThePage()).toBe(!isMobile);
   await page.goto(address);
   await page.waitForLoadState("networkidle");
   await openSidebar(page);

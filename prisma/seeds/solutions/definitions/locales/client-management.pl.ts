@@ -5,8 +5,8 @@ export const pl: Strings = {
   company: "Ziarno Serwis Biurowy",
   website: "https://ziarno-serwis-biurowy.example",
   phones: {
-    mobile: { templates: ["+48 500 000 ###"], start: 0 },
-    office: { templates: ["+48 22 000 0###"], start: 0 },
+    mobile: { templates: ["+49 30 23125 0##"], start: 0 },
+    office: { templates: ["+49 30 23125 4##"], start: 0 },
   },
   selfTitle: "Właściciel i opiekun klientów",
   money: (amount: number) => `${groupDigits(amount, " ", ",")} zł`,
@@ -107,7 +107,6 @@ export const pl: Strings = {
   },
   addresses: {
     halverson: address({
-      street: "ul. Domaniewska 39",
       postalCode: "02-672",
       city: "Warszawa",
       countryCode: "pl",
@@ -115,7 +114,6 @@ export const pl: Strings = {
       lon: 21.0061,
     }),
     meridian: address({
-      street: "ul. Konstruktorska 12",
       postalCode: "02-673",
       city: "Warszawa",
       countryCode: "pl",
@@ -123,7 +121,6 @@ export const pl: Strings = {
       lon: 20.9937,
     }),
     oakfield: address({
-      street: "ul. Piłsudskiego 25",
       postalCode: "05-120",
       city: "Legionowo",
       countryCode: "pl",
@@ -131,7 +128,6 @@ export const pl: Strings = {
       lon: 20.9288,
     }),
     brightside: address({
-      street: "ul. Chłodna 51",
       postalCode: "00-867",
       city: "Warszawa",
       countryCode: "pl",
@@ -139,7 +135,6 @@ export const pl: Strings = {
       lon: 20.988,
     }),
     larkspur: address({
-      street: "ul. Mazowiecka 12",
       postalCode: "00-048",
       city: "Warszawa",
       countryCode: "pl",
@@ -147,7 +142,6 @@ export const pl: Strings = {
       lon: 21.0133,
     }),
     riverbend: address({
-      street: "ul. Warszawska 14",
       postalCode: "05-400",
       city: "Otwock",
       countryCode: "pl",
@@ -155,7 +149,6 @@ export const pl: Strings = {
       lon: 21.2743,
     }),
     tallis: address({
-      street: "ul. Postępu 14",
       postalCode: "02-676",
       city: "Warszawa",
       countryCode: "pl",
@@ -163,7 +156,6 @@ export const pl: Strings = {
       lon: 20.9942,
     }),
     greystone: address({
-      street: "ul. Grójecka 5",
       postalCode: "02-019",
       city: "Warszawa",
       countryCode: "pl",
@@ -171,7 +163,6 @@ export const pl: Strings = {
       lon: 20.9876,
     }),
     juniper: address({
-      street: "ul. Warszawska 78",
       postalCode: "05-300",
       city: "Mińsk Mazowiecki",
       countryCode: "pl",
@@ -179,7 +170,6 @@ export const pl: Strings = {
       lon: 21.5619,
     }),
     westmoor: address({
-      street: "Al. Katowicka 62",
       postalCode: "05-090",
       city: "Raszyn",
       countryCode: "pl",
@@ -187,7 +177,6 @@ export const pl: Strings = {
       lon: 20.9226,
     }),
     ashcombe: address({
-      street: "ul. Zakroczymska 10",
       postalCode: "05-100",
       city: "Nowy Dwór Mazowiecki",
       countryCode: "pl",
@@ -195,7 +184,6 @@ export const pl: Strings = {
       lon: 20.7262,
     }),
     kingsley: address({
-      street: "ul. Legionowa 22",
       postalCode: "05-200",
       city: "Wołomin",
       countryCode: "pl",
@@ -205,7 +193,6 @@ export const pl: Strings = {
   },
   extraSites: {
     workshop: address({
-      street: "ul. Warszawska 12",
       postalCode: "05-800",
       city: "Pruszków",
       countryCode: "pl",
@@ -213,7 +200,6 @@ export const pl: Strings = {
       lon: 20.8075,
     }),
     cincinnati: address({
-      street: "ul. Piotrkowska 148",
       postalCode: "90-063",
       city: "Łódź",
       countryCode: "pl",
@@ -221,7 +207,6 @@ export const pl: Strings = {
       lon: 19.4588,
     }),
     downtown: address({
-      street: "ul. Złota 59",
       postalCode: "00-120",
       city: "Warszawa",
       countryCode: "pl",
@@ -229,7 +214,6 @@ export const pl: Strings = {
       lon: 21.002,
     }),
     south: address({
-      street: "ul. Puławska 23",
       postalCode: "05-500",
       city: "Piaseczno",
       countryCode: "pl",

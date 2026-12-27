@@ -16,5 +16,5 @@ export function automationItemSentence(
 ): string {
   if (item.routine) return routineSentence(item.routine, t, (date) => intlStore.formatTime(date));
   if (!item.rule) return "";
-  return draftSentence(ruleToDraft(item.rule, model, "UTC"), model, t, intlStore.resolvedFormattingLanguageTag);
+  return draftSentence(ruleToDraft(item.rule, model, "UTC"), model, t, intlStore);
 }

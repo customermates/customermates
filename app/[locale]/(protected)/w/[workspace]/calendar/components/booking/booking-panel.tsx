@@ -24,13 +24,13 @@ import { canCreateBookingPage } from "./booking-panel-model";
 import { BookingPanelStore } from "./booking-panel.store";
 import { BookingUpcomingList } from "./booking-upcoming-list";
 
-type Props = { state: BookingPanelState; onClose: () => void };
+type Props = { state: BookingPanelState; timeZone: string; onClose: () => void };
 
 const NO_LINKS: WorkspaceBookingLinkDto[] = [];
 
 const NO_BOOKINGS: UpcomingBookingDto[] = [];
 
-export const BookingPanel = observer(function BookingPanel({ state, onClose }: Props) {
+export const BookingPanel = observer(function BookingPanel({ state, timeZone, onClose }: Props) {
   const t = useTranslations();
   const router = useRouter();
   const modal = useRootStore().bookingLinkModalStore;
@@ -189,6 +189,7 @@ export const BookingPanel = observer(function BookingPanel({ state, onClose }: P
           links={store.links}
           now={now}
           readOnly={readOnly}
+          timeZone={timeZone}
           onChanged={actions.refresh}
         />
       ) : null}

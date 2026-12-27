@@ -1,5 +1,6 @@
 import { PageContainer } from "@/components/shared/page-container";
 import { getGetPlannerOptionsInteractor } from "@/core/di";
+import { pageTitle } from "@/core/navigation/next/page-title";
 import { requireAccess } from "@/features/auth/next/require";
 import { unwrapPage } from "@/core/validation/next/unwrap-page";
 import { loadBookingPanel } from "./booking-panel-data";
@@ -9,6 +10,8 @@ import { PlannerPageView } from "./components/planner-page-view";
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
+
+export const generateMetadata = pageTitle("Planner.title");
 
 export default async function CalendarPage({ searchParams }: Props) {
   await requireAccess();

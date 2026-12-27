@@ -7,7 +7,7 @@ import { leavePage } from "@/core/browser/leaving-page";
 import { appLocaleCookieUpdate, appLocaleReconciliationTarget, browserAppLocale } from "@/i18n/locale-preference";
 import { usePathname, useWorkspaceSlug } from "@/i18n/navigation";
 import { withWorkspaceHref } from "@/core/navigation/workspace-paths";
-import { isContentPathname } from "@/i18n/routing";
+import { isContentPathname, isPublicTokenPathname } from "@/i18n/routing";
 
 type Props = {
   displayLanguage: unknown;
@@ -18,7 +18,7 @@ export function AppLocalePreferenceSync({ displayLanguage }: Props) {
   const pathname = withWorkspaceHref(usePathname(), useWorkspaceSlug());
 
   useEffect(() => {
-    if (isContentPathname(pathname)) return;
+    if (isContentPathname(pathname) || isPublicTokenPathname(pathname)) return;
 
     const update = appLocaleCookieUpdate(displayLanguage, document.cookie);
     if (update) document.cookie = update;

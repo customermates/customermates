@@ -204,6 +204,31 @@ export const ScheduleMeetingModal = observer(() => {
                   placeholder={t("ScheduleMeeting.attendeesPlaceholder")}
                 />
 
+                {options?.attendees.length ? (
+                  <div className="space-y-1.5" data-schedule-meeting-suggestions="">
+                    <p className="text-xs text-muted-foreground">{t("ScheduleMeeting.suggestedAttendees")}</p>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {options.attendees.map(({ email, name }) => {
+                        const chosen = form.attendees.includes(email);
+                        return (
+                          <Button
+                            key={email}
+                            aria-pressed={chosen}
+                            className="max-w-full"
+                            size="sm"
+                            type="button"
+                            variant={chosen ? "default" : "secondary"}
+                            onClick={() => store.toggleAttendee(email)}
+                          >
+                            <span className="truncate">{name ? `${name} (${email})` : email}</span>
+                          </Button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : null}
+
                 <FormInput id="location" label={t("ScheduleMeeting.fields.location")} />
 
                 <FormTextarea id="description" label={t("ScheduleMeeting.fields.description")} rows={3} />

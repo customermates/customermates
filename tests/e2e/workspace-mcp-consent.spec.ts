@@ -210,7 +210,7 @@ test("the API keys page lists the member's connected AI app once and disconnecti
 
     const disconnect = card
       .locator(`[data-connected-app="${accountClient}"]`)
-      .getByRole("button", { name: "Disconnect", exact: true });
+      .getByRole("button", { name: /^Disconnect ChatGPT/ });
     await expect(disconnect).toHaveAttribute("data-variant", "secondary");
     await clickHydrated(disconnect);
     const confirm = page.getByRole("alertdialog");
@@ -221,7 +221,7 @@ test("the API keys page lists the member's connected AI app once and disconnecti
     await expect(apps).toHaveCount(1);
     expect(await tokensOf(accountClient, workspace.authUserId)).toBe("0");
 
-    await clickHydrated(claude.getByRole("button", { name: "Disconnect", exact: true }));
+    await clickHydrated(claude.getByRole("button", { name: /^Disconnect Claude/ }));
     await expect(confirm).toContainText(messages.disconnectDescription.replace("{name}", "Claude"));
     await confirm.locator("#confirm-delete").click();
 

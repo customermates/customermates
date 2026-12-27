@@ -29,7 +29,7 @@ import {
 } from "@/core/retrieval/full-text-typo";
 import { RETRIEVAL_SEMANTIC_MIN_SIMILARITY } from "@/core/retrieval/retrieval-pipeline";
 import { semanticIndexAvailable } from "@/core/retrieval/semantic-index-available";
-import { fieldReadPredicate, recordReadPredicate } from "@/features/records/record-query";
+import { fieldReadPredicate, recordReadPredicate } from "@/features/records/record-read-predicate";
 
 import { RECORD_FILE_FULL_TEXT_CONFIGS } from "./record-file-content-query";
 

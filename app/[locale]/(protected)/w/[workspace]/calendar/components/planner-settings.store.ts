@@ -62,6 +62,9 @@ export class PlannerSettingsStore {
     this.saver.cancel();
     if (!this.unsaved) return;
     this.unsaved = false;
-    void actionData(savePlannerAction(this.config)).catch(reportApplicationError);
+    void actionData(savePlannerAction(this.config)).catch((error: unknown) => {
+      this.unsaved = true;
+      reportApplicationError(error);
+    });
   };
 }

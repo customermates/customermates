@@ -5,7 +5,7 @@ import type { TeamSize } from "@/features/onboarding-funnel/team-size";
 
 import { isFormattingLocale, appLocaleOrDefault } from "@/i18n/locale-registry";
 
-type SetupDataChoice = "sampleData" | "empty";
+type SetupDataChoice = "sampleData" | "ownList" | "empty";
 
 export function setupLanguage(answers: SetupAnswers, fallback: string | null = null): AppLocale {
   const value = answers.language?.value;
@@ -33,7 +33,8 @@ export function setupTeamSize(teamSize: TeamSize | null): "solo" | "small" | "la
 
 export function setupDataChoice(answers: SetupAnswers): SetupDataChoice {
   const value = answers.existingData?.value;
-  return value?.format === "singleChoice" && value.value === "empty" ? "empty" : "sampleData";
+  if (value?.format !== "singleChoice") return "sampleData";
+  return value.value === "empty" || value.value === "ownList" ? value.value : "sampleData";
 }
 
 export function answersForPrompt(answers: SetupAnswers) {

@@ -5,9 +5,9 @@ import type { WorkspaceBrand } from "@/features/workspace-brand/workspace-brand.
 
 import { z } from "zod";
 
-import { TimeZoneSchema } from "@/core/utils/time-zone";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { DAY_MS } from "@/core/utils/date";
+import { TimeZoneSchema } from "@/core/validation/time-zone.schema";
 import { isBrandColor } from "@/features/workspace-brand/brand-color";
 import { BRAND_LOGO_BASE64_MAX_CHARS } from "@/features/workspace-brand/workspace-brand.schema";
 

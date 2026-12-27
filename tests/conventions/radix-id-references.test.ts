@@ -190,7 +190,15 @@ function itemsText(control: JsxNode, source: ts.SourceFile): string {
   if (!initializer || !ts.isJsxExpression(initializer) || !initializer.expression) return "";
   const expression = unwrap(initializer.expression);
   if (ts.isIdentifier(expression)) return declaredText(expression.text, source) ?? "";
-  return expression.getText(source);
+
+  const parts = [expression.getText(source)];
+  const visit = (node: ts.Node) => {
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression))
+      parts.push(declaredText(node.expression.text, source) ?? "");
+    ts.forEachChild(node, visit);
+  };
+  visit(expression);
+  return parts.join("\n");
 }
 
 function panellessSegmentViolations(sources: { file: string; text: string }[]): string[] {
@@ -278,42 +286,28 @@ describe("custom ids on Radix parts", () => {
   });
 });
 
-const PANELLESS_SEGMENT_ALLOWLIST: Record<string, string> = {
-  "app/[locale]/(protected)/w/[workspace]/notifications/components/notifications-page-view.tsx":
-    "the notification filter segments render no panel and still announce aria-controls",
-  "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/notification-preferences-card.tsx":
-    "the email mode segments render no panel and still announce aria-controls",
-  "app/[locale]/(protected)/w/[workspace]/wiki/components/wiki-graph-view.tsx":
-    "the graph kind filter segments render no panel and still announce aria-controls",
-  "app/components/notifications/notifications-panel.tsx":
-    "the unread and all segments render no panel and still announce aria-controls",
-};
-
 describe("segmented controls without a panel", () => {
   it("never points aria-controls at a segment panel that is not rendered", () => {
     const violations = panellessSegmentViolations(sourceFiles());
-    const current = violations.filter((violation) => !(violation.split(":")[0] in PANELLESS_SEGMENT_ALLOWLIST));
-    const stale = Object.keys(PANELLESS_SEGMENT_ALLOWLIST).filter(
-      (file) => !violations.some((violation) => violation.split(":")[0] === file),
-    );
 
     expect(
-      current,
-      `Radix sets aria-controls on every segment to the generated id of its panel. Items without a SegmentedControlPanel must set controls (false when nothing is controlled):\n${current.join("\n")}`,
+      violations,
+      `Radix sets aria-controls on every segment to the generated id of its panel. Items without a SegmentedControlPanel must set controls (false when nothing is controlled):\n${violations.join("\n")}`,
     ).toEqual([]);
-    expect(stale, "The allowlist only shrinks: remove entries that now render a panel or set controls").toEqual([]);
   }, REPO_SCAN_TIMEOUT_MS);
 
   it("flags a panelless control and accepts a rendered panel or items that set controls", () => {
     const bad = [
       '<SegmentedControl items={[{ value: "a", label: "A" }]} value="a" />',
       'const items = [{ value: "a", label: "A" }];\nconst C = () => <SegmentedControl items={items} value="a" />;',
+      'const item = (value: string) => ({ value, label: value });\nconst C = () => <SegmentedControl items={[item("a")]} value="a" />;',
     ];
     const good = [
       '<SegmentedControl items={[{ value: "a", label: "A" }]} value="a"><SegmentedControlPanel value="a" /></SegmentedControl>',
       '<SegmentedControl items={[{ value: "a", label: "A", controls: false }]} value="a" />',
       "<SegmentedControl items={modes.map((mode) => ({ value: mode, label: mode, controls: `${id}-panel` }))} value={mode} />",
       'const items = [{ value: "a", label: "A", controls: false as const }];\nconst C = () => <SegmentedControl items={items} value="a" />;',
+      'const item = (value: string) => ({ value, label: value, controls: false as const });\nconst C = () => <SegmentedControl items={[item("a"), ...more.map((value) => item(value))]} value="a" />;',
     ];
 
     for (const text of bad) expect(panellessSegmentViolations([{ file: "bad.tsx", text }]), text).toHaveLength(1);

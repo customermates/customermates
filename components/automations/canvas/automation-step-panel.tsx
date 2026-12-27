@@ -45,7 +45,11 @@ export function AutomationStepPanel({
           size="icon-sm"
           type="button"
           variant="ghost"
-          onClick={onClose}
+          onClick={(event) => {
+            const card = document.querySelector<HTMLElement>(`[data-automation-step="${step.id}"]`);
+            card?.focus({ preventScroll: event.detail > 0 });
+            onClose();
+          }}
         >
           <X aria-hidden="true" className="size-4" />
         </Button>

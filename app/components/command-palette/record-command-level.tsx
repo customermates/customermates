@@ -5,7 +5,7 @@ import type { RecordEditorStore } from "@/app/[locale]/(protected)/w/[workspace]
 import type { RecordMember } from "@/features/records/record-model.schema";
 import type { RecordChoice } from "@/features/records/get-record-choices.interactor";
 
-import { Check, Loader2 } from "lucide-react";
+import { Check } from "lucide-react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -13,6 +13,7 @@ import { useEffect, useState } from "react";
 import { AppChip } from "@/components/chip/app-chip";
 import { MemberAvatar } from "@/components/chip/member-chip";
 import { CommandEmpty, CommandGroup, CommandItem } from "@/components/ui/command";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { recordDisplayName } from "@/features/records/record-display-name";
 import { toChipColor } from "@/constants/chip-colors";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
@@ -249,7 +250,7 @@ export const RecordCommandLevel = observer(function RecordCommandLevel({ level, 
 function LoadingRow({ label }: { label: string }) {
   return (
     <div className="flex items-center gap-2 px-2 py-1.5 text-xs text-muted-foreground">
-      <Loader2 aria-hidden className="size-3.5 animate-spin" />
+      <ButtonSpinner className="size-3.5" />
 
       <span>{label}</span>
     </div>

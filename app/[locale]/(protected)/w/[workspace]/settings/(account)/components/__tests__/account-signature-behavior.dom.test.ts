@@ -618,10 +618,14 @@ describe("AccountSignature shared form", () => {
     await click(saveButton(container));
     expect(store.isLoading).toBe(true);
     const controls = container.querySelectorAll<HTMLInputElement>(
-      "fieldset input, fieldset textarea, fieldset select, fieldset button",
+      "fieldset input, fieldset textarea, fieldset select:not([aria-hidden]), fieldset button",
     );
     expect(controls.length).toBeGreaterThan(8);
-    expect([...controls].filter((control) => !control.disabled && !control.readOnly)).toEqual([]);
+    expect(
+      [...controls].filter(
+        (control) => !control.disabled && !control.readOnly && control.getAttribute("aria-disabled") !== "true",
+      ),
+    ).toEqual([]);
     expect(fontSize.readOnly).toBe(true);
     expect(fontSize.closest("fieldset")?.disabled).toBe(false);
     expect(saveButton(container).disabled).toBe(true);

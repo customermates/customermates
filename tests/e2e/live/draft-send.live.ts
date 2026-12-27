@@ -130,7 +130,7 @@ test("sends a saved draft once to the receiver test inbox", async ({ page, datab
   await page.goto(`/en/inbox?threadId=${draft.messagingThreadId}`);
   const actions = page.locator("[data-message-actions]");
   await actions.getByRole("button", { name: "Send draft", exact: true }).click();
-  await expect(page.getByText(/^Message sent\./)).toBeVisible({ timeout: 120000 });
+  await expect(page).not.toHaveURL(new RegExp(draft.messagingThreadId), { timeout: 120000 });
   expect(forwardedSends(startedAt)).toBe(1);
   await expectDeliveredOnce(marker);
 });
@@ -146,7 +146,7 @@ test("edits a draft in the inbox and sends the edited text once", async ({ page,
   await expect(editor).toContainText("first version");
   await editor.fill(`${marker} edited version`);
   await page.locator("#inbox-reply-send").click();
-  await expect(page.getByText(/^Message sent\./)).toBeVisible({ timeout: 120000 });
+  await expect(page).not.toHaveURL(new RegExp(draft.messagingThreadId), { timeout: 120000 });
   expect(forwardedSends(startedAt)).toBe(1);
   await expectDeliveredOnce(marker);
   const stored = await database.query(
@@ -230,7 +230,7 @@ test("sends a PDF draft prepared over MCP with the file intact", async ({ page, 
   expect(Buffer.from(await preview.body()).toString("latin1"), "the inbox serves the stored PDF bytes").toBe(pdf);
 
   await page.locator("[data-message-actions]").getByRole("button", { name: "Send draft", exact: true }).click();
-  await expect(page.getByText(/^Message sent\./)).toBeVisible({ timeout: 120000 });
+  await expect(page).not.toHaveURL(new RegExp(draft.threadId), { timeout: 120000 });
   expect(forwardedSends(startedAt)).toBe(1);
   await expectDeliveredOnce(marker);
   const received = receivedAttachments(marker).filter((item) => item.filename === fileName);

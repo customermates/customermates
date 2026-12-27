@@ -4,20 +4,22 @@ import type { ReviewDraft } from "@/ee/messaging/outbound/list-review-drafts.int
 import type { PanInfo } from "framer-motion";
 import type { ReactNode } from "react";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
-import { Clock, LoaderCircle, Paperclip, Pencil, Send, Trash2 } from "lucide-react";
+import { Clock, Paperclip, Pencil, Send, Trash2 } from "lucide-react";
 
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { AppCardHeader } from "@/components/card/app-card-header";
 import { FormFooterActions } from "@/components/forms/form-footer-actions";
+import { useSavingLock } from "@/components/forms/use-saving-lock";
 import { ShortcutKeys, ShortcutTooltip, useKeyboardPlatform } from "@/components/keyboard/shortcut-keys";
 import { shortcutKeyLabels } from "@/components/keyboard/shortcut-registry";
 import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
+import { ConfirmDialog } from "@/components/modal/confirm-dialog";
 import { useRouteRefreshHold } from "@/components/modal/use-route-refresh-hold";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -25,6 +27,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
@@ -60,10 +63,9 @@ function useRecipient(item: ReviewDraft) {
   const t = useTranslations();
   const view = deriveThreadDisplay(item.thread, t);
   const email = isEmailProvider(item.thread.provider);
-  const name = (email && !view.isGroup && view.displayNameSecondary) || view.displayName;
   const subject = email ? item.draft.subject?.trim() || item.thread.subject?.trim() || null : null;
 
-  return { name, subject, avatarUrl: view.avatarUrl };
+  return { name: view.recipientName, subject, avatarUrl: view.avatarUrl };
 }
 
 function ProviderMark({ item, className }: { item: ReviewDraft; className?: string }) {
@@ -174,6 +176,7 @@ const HistoryBubble = observer(function HistoryBubble({
 const DraftBubble = observer(function DraftBubble({ item }: { item: ReviewDraft }) {
   const t = useTranslations();
   const { draftReviewStore: store } = useRootStore();
+  const savingLock = useSavingLock(store.busy);
   const { subject } = useRecipient(item);
   const attachmentCount = item.draft.attachmentsMeta.length;
 
@@ -192,9 +195,9 @@ const DraftBubble = observer(function DraftBubble({ item }: { item: ReviewDraft 
           {store.editing ? (
             <Textarea
               autoFocus
+              {...savingLock}
               aria-label={t("Inbox.draftReview.editLabel")}
               className="max-h-64 min-h-32"
-              disabled={store.busy}
               value={store.editBody}
               onChange={(event) => store.setEditBody(event.target.value)}
             />
@@ -391,7 +394,7 @@ function RoundAction({
   );
 }
 
-const DecisionButtons = observer(function DecisionButtons() {
+const DecisionButtons = observer(function DecisionButtons({ onDiscard }: { onDiscard: () => void }) {
   const t = useTranslations();
   const { draftReviewStore: store } = useRootStore();
 
@@ -402,7 +405,7 @@ const DecisionButtons = observer(function DecisionButtons() {
         label={t("Inbox.draftReview.discard")}
         size="sm"
         variant="ghostDestructive"
-        onClick={() => runUserAction(() => store.discard())}
+        onClick={onDiscard}
       >
         <Trash2 aria-hidden className="size-4" />
       </RoundAction>
@@ -418,11 +421,7 @@ const DecisionButtons = observer(function DecisionButtons() {
         variant="default"
         onClick={() => runUserAction(() => store.send())}
       >
-        {store.busy ? (
-          <LoaderCircle aria-hidden className="size-5 animate-spin" />
-        ) : (
-          <Send aria-hidden className="size-5" />
-        )}
+        {store.busy ? <ButtonSpinner className="size-5" /> : <Send aria-hidden className="size-5" />}
       </RoundAction>
 
       <RoundAction disabled={store.busy} label={t("Inbox.compose.draftEdit")} size="sm" onClick={store.startEdit}>
@@ -502,6 +501,11 @@ export const DraftReviewDeck = observer(function DraftReviewDeck() {
   const { draftReviewStore: store } = useRootStore();
   const item = store.current;
   const isOpen = store.isOpen;
+  const [discarding, setDiscarding] = useState<{ open: boolean; asked: ReviewDraft | null }>({
+    open: false,
+    asked: null,
+  });
+  const closeButton = useRef<HTMLButtonElement>(null);
   useRouteRefreshHold(store.editDirty);
 
   useEffect(() => {
@@ -518,6 +522,10 @@ export const DraftReviewDeck = observer(function DraftReviewDeck() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen, store]);
+
+  function closeQuestion() {
+    setDiscarding((question) => ({ ...question, open: false }));
+  }
 
   const reviewed = store.sentCount + store.keptCount;
   const reviewing = store.status === "ready" && item !== null;
@@ -565,7 +573,7 @@ export const DraftReviewDeck = observer(function DraftReviewDeck() {
 
                 {!store.editing && (
                   <div className="flex shrink-0 flex-col items-center gap-2 pb-1" data-draft-review-actions="">
-                    <DecisionButtons />
+                    <DecisionButtons onDiscard={() => setDiscarding({ open: true, asked: item })} />
 
                     <p className="text-muted-foreground text-center text-xs max-sm:hidden short:hidden">
                       {t("Inbox.draftReview.hint", { sendKeys: shortcutKeyLabels("save", platform).join(" ") })}
@@ -599,12 +607,32 @@ export const DraftReviewDeck = observer(function DraftReviewDeck() {
           />
         ) : reviewing ? null : (
           <AppCardFooter>
-            <Button variant="secondary" onClick={store.close}>
+            <Button ref={closeButton} variant="secondary" onClick={store.close}>
               {t("Common.actions.close")}
             </Button>
           </AppCardFooter>
         )}
       </AppCard>
+
+      <ConfirmDialog
+        anchorScope="discard-draft"
+        confirmLabel={t("Inbox.draftReview.discard")}
+        description={t("Inbox.draftReview.discardConfirmDescription", {
+          name: discarding.asked ? deriveThreadDisplay(discarding.asked.thread, t).recipientName : "",
+        })}
+        open={discarding.open}
+        title={t("Inbox.draftReview.discardConfirmTitle")}
+        onCancel={closeQuestion}
+        onCloseAutoFocus={(event) => {
+          if (!closeButton.current) return;
+          event.preventDefault();
+          closeButton.current.focus({ preventScroll: true });
+        }}
+        onConfirm={async () => {
+          if (discarding.asked) await store.discard(discarding.asked);
+          closeQuestion();
+        }}
+      />
     </AppModal>
   );
 });

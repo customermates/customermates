@@ -33,8 +33,14 @@ export function setupPathReference(key: string): string {
   return `$path.${key}`;
 }
 
+const SETUP_WRITE_PREFIX = "workspace-setup:";
+
 export function setupIdempotencyKey(setupId: string, part: string): string {
-  return `workspace-setup:${setupId}:${part}`;
+  return `${SETUP_WRITE_PREFIX}${setupId}:${part}`;
+}
+
+export function isSetupWrite(causeId: string | null): boolean {
+  return causeId?.startsWith(SETUP_WRITE_PREFIX) === true;
 }
 
 function isSetupSystemColumn(ref: string): ref is (typeof SETUP_SYSTEM_COLUMNS)[number] {

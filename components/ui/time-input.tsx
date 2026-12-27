@@ -40,7 +40,7 @@ export function TimeInput({ id, value, onChange, use12Hour, disabled, className 
   }
 
   function step(direction: 1 | -1) {
-    const [h, m] = (parseTime(text) ?? value ?? PLACEHOLDER_TIME).split(":").map(Number);
+    const [h, m] = (parseTime(text) ?? (value || PLACEHOLDER_TIME)).split(":").map(Number);
     const minutes = h * 60 + m;
     const snapped =
       direction > 0

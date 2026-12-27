@@ -1,5 +1,7 @@
 import type { WorkspaceSetupPhaseView, WorkspaceSetupView } from "@/ee/workspace-setup/workspace-setup-status";
-import type { WorkspaceSetupPhaseStatus } from "@/ee/workspace-setup/workspace-setup.schema";
+import type { WorkspaceSetupPhase, WorkspaceSetupPhaseStatus } from "@/ee/workspace-setup/workspace-setup.schema";
+
+import { setupDataChoice } from "@/ee/workspace-setup/workspace-setup-inputs";
 
 type BuildOutcome = "running" | "completed" | "failed";
 
@@ -17,6 +19,7 @@ const PHASE_STATES: Record<WorkspaceSetupPhaseStatus, BuildPhaseState> = {
 const OPEN_PHASE_STATUSES: ReadonlySet<WorkspaceSetupPhaseStatus> = new Set(["pending", "running"]);
 const UNFINISHED_PHASE_STATUSES: ReadonlySet<WorkspaceSetupPhaseStatus> = new Set(["failed", "stopped"]);
 const BUILT_STATUSES: ReadonlySet<WorkspaceSetupView["status"]> = new Set(["completed", "failed"]);
+const LIST_PHASES: ReadonlySet<WorkspaceSetupPhase> = new Set(["dataModel", "views"]);
 
 export function buildPhaseStillRunning(setup: WorkspaceSetupView): boolean {
   return BUILT_STATUSES.has(setup.status) && setup.phases.some((phase) => OPEN_PHASE_STATUSES.has(phase.status));
@@ -26,6 +29,11 @@ export function buildOutcome(setup: WorkspaceSetupView): BuildOutcome {
   if (setup.status === "failed") return "failed";
   if (setup.status !== "completed" || buildPhaseStillRunning(setup)) return "running";
   return setup.phases.some((phase) => UNFINISHED_PHASE_STATUSES.has(phase.status)) ? "failed" : "completed";
+}
+
+export function importWaitsForLists(setup: WorkspaceSetupView | null): boolean {
+  if (setup?.status !== "building" || setupDataChoice(setup.interview.answers) !== "ownList") return false;
+  return setup.phases.some((phase) => LIST_PHASES.has(phase.key) && OPEN_PHASE_STATUSES.has(phase.status));
 }
 
 export function buildPhaseState(phase: WorkspaceSetupPhaseView): BuildPhaseState {

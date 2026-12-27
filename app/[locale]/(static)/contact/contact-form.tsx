@@ -16,6 +16,7 @@ import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { fieldDescribedBy } from "@/components/forms/field-ids";
 import { FormFieldNotes } from "@/components/forms/form-field-notes";
+import { useSavingLock } from "@/components/forms/use-saving-lock";
 import { marketingButtonClassName } from "@/components/marketing/marketing-button";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -55,6 +56,7 @@ export function ContactForm() {
   const [form, setForm] = useState<ContactFormValues>(EMPTY_CONTACT_FORM);
   const [errors, setErrors] = useState<ContactFormErrors>();
   const [isLoading, setIsLoading] = useState(false);
+  const savingLock = useSavingLock(isLoading);
   const [isSent, setIsSent] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const isDirty = isContactFormDirty(form);
@@ -184,11 +186,11 @@ export function ContactForm() {
 
                   <Input
                     required
+                    {...savingLock}
                     aria-describedby={describedBy("name")}
                     aria-invalid={invalid("name")}
                     autoComplete="name"
                     className={INPUT_CLASS}
-                    disabled={isLoading}
                     id="name"
                     value={form.name}
                     onChange={(event) => change("name", event.target.value)}
@@ -204,11 +206,11 @@ export function ContactForm() {
 
                   <Input
                     required
+                    {...savingLock}
                     aria-describedby={describedBy("email")}
                     aria-invalid={invalid("email")}
                     autoComplete="email"
                     className={INPUT_CLASS}
-                    disabled={isLoading}
                     id="email"
                     type="email"
                     value={form.email}
@@ -225,11 +227,11 @@ export function ContactForm() {
                 </FieldLabel>
 
                 <Input
+                  {...savingLock}
                   aria-describedby={describedBy("company")}
                   aria-invalid={invalid("company")}
                   autoComplete="organization"
                   className={INPUT_CLASS}
-                  disabled={isLoading}
                   id="company"
                   value={form.company}
                   onChange={(event) => change("company", event.target.value)}
@@ -245,10 +247,10 @@ export function ContactForm() {
 
                 <Textarea
                   required
+                  {...savingLock}
                   aria-describedby={describedBy("message")}
                   aria-invalid={invalid("message")}
                   className="min-h-36 md:text-base"
-                  disabled={isLoading}
                   id="message"
                   placeholder={t("ContactPage.form.messagePlaceholder")}
                   rows={6}

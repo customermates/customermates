@@ -1,7 +1,8 @@
 import type { RecordModel } from "./record-model.schema";
 import type { RecordEventSubscriptionDefinition } from "./record-event-subscription.schema";
 import { RecordQuerySchema } from "./record-query.schema";
-import { invalidRecordQueryPart, keepValidQueryParts } from "./record-query-validation";
+import { invalidRecordQueryPart } from "./record-query-validation";
+import { keepValidQueryParts } from "./record-query-base-validation";
 
 export function recordEventSubscriptionIsValid(
   subscription: RecordEventSubscriptionDefinition,

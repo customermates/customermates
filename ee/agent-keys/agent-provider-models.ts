@@ -28,8 +28,13 @@ export const AGENT_PROVIDER_MODELS: Record<AgentProviderId, readonly AgentProvid
     },
   ],
   google: [
-    { id: "gemini-2.5-pro", label: "Gemini 2.5 Pro", contextWindow: 1_048_576 },
-    { id: "gemini-2.5-flash", label: "Gemini 2.5 Flash", contextWindow: 1_048_576 },
+    { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash", contextWindow: 1_048_576, replaces: ["gemini-2.5-pro"] },
+    {
+      id: "gemini-3.5-flash-lite",
+      label: "Gemini 3.5 Flash-Lite",
+      contextWindow: 1_048_576,
+      replaces: ["gemini-2.5-flash"],
+    },
     { id: "gemini-2.5-flash-lite", label: "Gemini 2.5 Flash-Lite", contextWindow: 1_048_576 },
   ],
 };
@@ -37,7 +42,7 @@ export const AGENT_PROVIDER_MODELS: Record<AgentProviderId, readonly AgentProvid
 export const AGENT_PROVIDER_DEFAULT_MODEL: Record<AgentProviderId, string> = {
   anthropic: "claude-sonnet-5-5",
   openai: "gpt-6.1-terra",
-  google: "gemini-2.5-flash",
+  google: "gemini-3.5-flash-lite",
 };
 
 export function isAgentProvider(value: string): value is AgentProviderId {

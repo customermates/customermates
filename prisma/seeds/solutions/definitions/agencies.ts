@@ -240,19 +240,19 @@ const en = {
     greenmile: ["Green Mile Cycles", "Chicago", "greenmile-cycles.example"],
   } satisfies Record<OrganizationKey, readonly [string, string, string]>,
   addresses: {
-    harlow: ["1550 W Carroll Ave", "60607", "IL", 41.87561, -87.66417],
-    bramble: ["912 Davis St", "60201", "IL", 42.05176, -87.69263],
-    meridian: ["2240 N Clark St", "60614", "IL", 41.92228, -87.64897],
-    quarry: ["2120 S 1st St", "53207", "WI", 42.97543, -87.89912],
-    tidewell: ["200 W Monroe St", "60606", "IL", 41.88232, -87.63736],
-    orchard: ["1018 Lake St", "60301", "IL", 41.88834, -87.79952],
-    copperleaf: ["540 N Michigan Ave", "60611", "IL", 41.89451, -87.62218],
-    lumen: ["1755 Park St", "60563", "IL", 41.79855, -88.16947],
-    wexford: ["1001 Monroe Ave NW", "49503", "MI", 42.96513, -85.67306],
-    northshore: ["3300 N Lake Shore Dr", "60657", "IL", 41.93977, -87.64425],
-    pinewood: ["1800 Sherman Ave", "60201", "IL", 42.05176, -87.69263],
-    greenmile: ["2453 N Milwaukee Ave", "60647", "IL", 41.92076, -87.70135],
-  } satisfies Record<OrganizationKey, readonly [string, string, string, number, number]>,
+    harlow: ["60607", "IL", 41.87561, -87.66417],
+    bramble: ["60201", "IL", 42.05176, -87.69263],
+    meridian: ["60614", "IL", 41.92228, -87.64897],
+    quarry: ["53207", "WI", 42.97543, -87.89912],
+    tidewell: ["60606", "IL", 41.88232, -87.63736],
+    orchard: ["60301", "IL", 41.88834, -87.79952],
+    copperleaf: ["60611", "IL", 41.89451, -87.62218],
+    lumen: ["60563", "IL", 41.79855, -88.16947],
+    wexford: ["49503", "MI", 42.96513, -85.67306],
+    northshore: ["60657", "IL", 41.93977, -87.64425],
+    pinewood: ["60201", "IL", 42.05176, -87.69263],
+    greenmile: ["60647", "IL", 41.92076, -87.70135],
+  } satisfies Record<OrganizationKey, readonly [string, string, number, number]>,
   contacts: {
     rachel: ["Rachel", "Donovan", "Marketing director"],
     tom: ["Tom", "Whitaker", "Brand manager"],
@@ -1058,18 +1058,18 @@ const de: Strings = {
     greenmile: ["Grünweg Fahrräder", "Leipzig", "gruenweg-fahrraeder.example"],
   },
   addresses: {
-    harlow: ["Karl-Heine-Straße 82", "04229", "", 51.32562, 12.32941],
-    bramble: ["Karl-Liebknecht-Straße 47", "04275", "", 51.31911, 12.37503],
-    meridian: ["Leipziger Straße 61", "06108", "", 51.48367, 11.97134],
-    quarry: ["Zwickauer Straße 140", "09116", "", 50.81873, 12.88654],
-    tidewell: ["Wiener Platz 4", "01069", "", 51.03991, 13.73452],
-    orchard: ["Rathausstraße 12", "04416", "", 51.27843, 12.37712],
-    copperleaf: ["Neumarkt 9", "01067", "", 51.05341, 13.73112],
-    lumen: ["Carl-Zeiss-Promenade 10", "07745", "", 50.90786, 11.57233],
-    wexford: ["Am Kalkreiß 2", "99085", "", 50.99283, 11.05514],
-    northshore: ["Otto-von-Guericke-Straße 68", "39104", "", 52.12405, 11.63221],
-    pinewood: ["Gohliser Straße 22", "04155", "", 51.36301, 12.36623],
-    greenmile: ["Eisenbahnstraße 101", "04315", "", 51.34651, 12.41236],
+    harlow: ["04229", "", 51.32562, 12.32941],
+    bramble: ["04275", "", 51.31911, 12.37503],
+    meridian: ["06108", "", 51.48367, 11.97134],
+    quarry: ["09116", "", 50.81873, 12.88654],
+    tidewell: ["01069", "", 51.03991, 13.73452],
+    orchard: ["04416", "", 51.27843, 12.37712],
+    copperleaf: ["01067", "", 51.05341, 13.73112],
+    lumen: ["07745", "", 50.90786, 11.57233],
+    wexford: ["99085", "", 50.99283, 11.05514],
+    northshore: ["39104", "", 52.12405, 11.63221],
+    pinewood: ["04155", "", 51.36301, 12.36623],
+    greenmile: ["04315", "", 51.34651, 12.41236],
   },
   contacts: {
     rachel: ["Katrin", "Vogt", "Marketingleiterin"],
@@ -2577,7 +2577,7 @@ export default defineSolution<Strings>({
     const organization: RecordSpec[] = ORGANIZATIONS.map((key) => {
       const facts = ORGANIZATION_FACTS[key];
       const [name, city, domain] = t.organizations[key];
-      const [street, postalCode, region, lat, lon] = t.addresses[key];
+      const [postalCode, region, lat, lon] = t.addresses[key];
       return {
         key,
         values: {
@@ -2585,7 +2585,6 @@ export default defineSolution<Strings>({
           industry: facts.industry,
           relationship: facts.relationship,
           address: address({
-            street,
             postalCode,
             city,
             ...(region ? { region } : {}),

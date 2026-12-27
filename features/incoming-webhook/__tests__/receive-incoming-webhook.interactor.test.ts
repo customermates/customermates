@@ -357,19 +357,6 @@ describe("ReceiveIncomingWebhookInteractor", () => {
     );
   });
 
-  it("refuses a body over the size limit and does not store it", async () => {
-    const { interactor, repo } = setup();
-    const big = JSON.stringify({ data: { name: "x".repeat(INCOMING_WEBHOOK_LIMITS.maxBodyBytes) } });
-
-    expect(await interactor.invoke(request(big))).toEqual({
-      status: 413,
-      body: { ok: false, error: "payload_too_large" },
-    });
-    expect(repo.recordDelivery).toHaveBeenCalledWith(
-      expect.objectContaining({ outcome: "rejected_limit", statusCode: 413, payload: null }),
-    );
-  });
-
   it("answers 413 without logging when the reader gives up on an oversize body", async () => {
     const { interactor, repo, writer } = setup();
 

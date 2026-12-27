@@ -167,9 +167,11 @@ function CalendarDayButton({ className, day, modifiers, ...props }: React.Compon
   );
 }
 
-function focusCalendarDay(event: Event) {
+function focusCalendarDay(event: Event, options?: FocusOptions) {
   const content = event.currentTarget as HTMLElement | null;
-  content?.querySelector<HTMLElement>('[role="grid"] button[tabindex="0"]')?.focus();
+  const day = content?.querySelector<HTMLElement>('[role="grid"] button[tabindex="0"]');
+  day?.focus(options);
+  return Boolean(day);
 }
 
 export { Calendar, focusCalendarDay };

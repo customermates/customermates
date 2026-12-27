@@ -9,10 +9,13 @@ import {
   getGetWorkspaceLeaveInteractor,
   getListMyWorkspacesInteractor,
 } from "@/core/di";
+import { pageTitle } from "@/core/navigation/next/page-title";
 import { requireAccess } from "@/features/auth/next/require";
 import { PageContainer } from "@/components/shared/page-container";
 import { SettingsPage } from "@/components/shared/settings-page";
 import { unwrapPage } from "@/core/validation/next/unwrap-page";
+
+export const generateMetadata = pageTitle("SettingsNav.general");
 
 export default async function WorkspaceGeneralPage() {
   await requireAccess();

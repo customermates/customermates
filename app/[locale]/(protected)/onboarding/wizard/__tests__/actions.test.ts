@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
-  applyPlaybook: vi.fn(),
   clearRegisteredClick: vi.fn(),
   complete: vi.fn(),
   readAttribution: vi.fn(),
@@ -23,7 +22,6 @@ vi.mock("next/cache", () => ({ refresh: mocks.refresh }));
 vi.mock("next/navigation", () => ({ redirect: mocks.redirect }));
 vi.mock("next-intl/server", () => ({ getLocale: () => Promise.resolve("en") }));
 vi.mock("@/core/di", () => ({
-  getApplyOnboardingPlaybookInteractor: () => ({ invoke: mocks.applyPlaybook }),
   getCompleteOnboardingWizardInteractor: () => ({ invoke: mocks.complete }),
   getRegisterOnboardingProfileInteractor: () => ({ invoke: mocks.register }),
   getRecordDiscoveryAnswerInteractor: () => ({ invoke: mocks.recordDiscovery }),
@@ -45,7 +43,7 @@ vi.mock("@/features/acquisition/next/signup-journey-cookie", () => ({
   readRegistrationSignupTemplate: mocks.readSignupTemplate,
 }));
 
-import { applyOnboardingPlaybookAction, completeOnboardingWizardAction, registerProfileAction } from "../actions";
+import { completeOnboardingWizardAction, registerProfileAction } from "../actions";
 
 const registration = {
   agreeToTerms: true,
@@ -183,28 +181,6 @@ describe("onboarding wizard completion action", () => {
     mocks.complete.mockResolvedValue({ redirect: "/auth/pending" });
 
     await expect(completeOnboardingWizardAction()).rejects.toThrow("REDIRECT:/en/auth/pending");
-    expect(mocks.refresh).not.toHaveBeenCalled();
-  });
-});
-
-describe("onboarding playbook action", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  it("writes the playbook in the current language and refreshes once onboarding is finished", async () => {
-    const data = { playbook: "consultants", pagesWritten: 4, redirectTo: "/w/atlas/settings/channels?from=onboarding" };
-    mocks.applyPlaybook.mockResolvedValue({ ok: true, data });
-
-    await expect(applyOnboardingPlaybookAction({ playbook: "consultants" })).resolves.toEqual({ ok: true, data });
-    expect(mocks.applyPlaybook).toHaveBeenCalledExactlyOnceWith({ playbook: "consultants", locale: "en" });
-    expect(mocks.refresh).toHaveBeenCalledOnce();
-  });
-
-  it("keeps the page as it is when the playbook could not be written", async () => {
-    mocks.applyPlaybook.mockResolvedValue({ ok: false, failure: { kind: "validation", issues: [] } });
-
-    await expect(applyOnboardingPlaybookAction({ playbook: null })).resolves.toMatchObject({ ok: false });
     expect(mocks.refresh).not.toHaveBeenCalled();
   });
 });

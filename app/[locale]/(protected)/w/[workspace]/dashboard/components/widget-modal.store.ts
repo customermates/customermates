@@ -63,9 +63,10 @@ import { deleteWidgetAction, getCompanyWidgetsAction, getWidgetByIdAction } from
 import { ALL_VIEW_KEY } from "@/core/data-view/data-view-keys";
 import { GRID_COLS } from "./grid.constants";
 import { type WidgetLayoutGeometry, widgetDefaultSize, widgetLayoutGeometry } from "@/features/widget/widget-grid";
+import { withSourceTimeZone } from "@/features/widget/widget-source-time-zone";
 
 import { BaseModalStore } from "@/core/base/base-modal.store";
-import { reportApplicationError } from "@/core/errors/report-application-error";
+import { captureApplicationError, reportApplicationError } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { browserTimeZone } from "@/core/utils/time-zone";
@@ -98,6 +99,10 @@ function chartDisplayDefaults(): NonNullable<RecordWidgetForm["displayOptions"]>
     showWholePeriod: true,
     showFilters: true,
   };
+}
+
+function newSource(typeId: string) {
+  return { typeId, filters: [], relationships: [], timeZone: browserTimeZone() };
 }
 
 export class WidgetModalStore extends BaseModalStore<WidgetModalForm> {
@@ -198,7 +203,7 @@ export class WidgetModalStore extends BaseModalStore<WidgetModalForm> {
             if (!isRecordWidgetForm(this.form)) return;
             this.form.measure = {
               ...this.form.measure,
-              source: { typeId, filters: [], relationships: [] },
+              source: newSource(typeId),
               aggregation: "count",
               valueFieldId: null,
               groupBy: null,
@@ -287,7 +292,7 @@ export class WidgetModalStore extends BaseModalStore<WidgetModalForm> {
       });
     } catch (error) {
       if (notifyIfWorkspaceChanged(error) || request !== this.recordModelRequest) return;
-      reportApplicationError(error);
+      captureApplicationError(error);
       runInAction(() => {
         this.recordModel = null;
       });
@@ -694,11 +699,11 @@ export class WidgetModalStore extends BaseModalStore<WidgetModalForm> {
 
   private resetSourceFields = (typeId: string) => {
     const form = this.form;
-    const source = { typeId, filters: [], relationships: [] };
+    const source = newSource(typeId);
     if (isRecordCalendarWidgetForm(form)) {
       form.calendarQuery = {
         ...form.calendarQuery,
-        source,
+        source: { ...source, timeZone: form.calendarQuery.timeZone },
         dateFieldId: calendarDateFieldsOf(this.recordModel, typeId)[0]?.id ?? "",
         amountFieldId: null,
         aggregation: "count",
@@ -780,7 +785,7 @@ export class WidgetModalStore extends BaseModalStore<WidgetModalForm> {
     if (kind === WidgetKind.calendar || kind === WidgetKind.map) {
       const typeId = this.readableTypeIds()[0] ?? type?.id ?? "";
       this.automaticSourceTypeId = typeId;
-      const source = { typeId, filters: [], relationships: [] };
+      const source = newSource(typeId);
       const fieldsOf = kind === WidgetKind.calendar ? calendarDateFieldsOf : mapAddressFieldsOf;
       const fieldId = fieldsOf(this.recordModel, typeId)[0]?.id ?? "";
       return kind === WidgetKind.calendar
@@ -811,7 +816,7 @@ export class WidgetModalStore extends BaseModalStore<WidgetModalForm> {
       kind: "chart",
       displayOptions: chartDisplayDefaults(),
       measure: {
-        source: { typeId: type?.id ?? "", filters: [], relationships: [] },
+        source: newSource(type?.id ?? ""),
         aggregation: "count",
         valueFieldId: null,
         groupBy: null,
@@ -842,7 +847,9 @@ export class WidgetModalStore extends BaseModalStore<WidgetModalForm> {
         },
       };
     }
+    const ownTimeZone = browserTimeZone();
     if (isRecordCalendarWidget(widget)) {
+      const timeZone = asTemplate ? ownTimeZone : widget.calendarQuery.timeZone;
       return {
         form: {
           kind: "calendar",
@@ -852,14 +859,13 @@ export class WidgetModalStore extends BaseModalStore<WidgetModalForm> {
           expectedVersion: asTemplate ? undefined : widget.version,
           expectedRevision: widget.data?.schemaRevision ?? this.recordTypes?.schemaRevision ?? 0,
           idempotencyKey: crypto.randomUUID(),
-          calendarQuery: asTemplate
-            ? { ...cloneDeep(widget.calendarQuery), timeZone: browserTimeZone() }
-            : cloneDeep(widget.calendarQuery),
+          calendarQuery: { ...withSourceTimeZone(cloneDeep(widget.calendarQuery), timeZone), timeZone },
           displayOptions: cloneDeep(widget.displayOptions),
         },
       };
     }
     if (isRecordMapWidget(widget)) {
+      const timeZone = (asTemplate ? null : widget.mapQuery.source.timeZone) ?? ownTimeZone;
       return {
         form: {
           kind: "map",
@@ -869,12 +875,16 @@ export class WidgetModalStore extends BaseModalStore<WidgetModalForm> {
           expectedVersion: asTemplate ? undefined : widget.version,
           expectedRevision: widget.data?.schemaRevision ?? this.recordTypes?.schemaRevision ?? 0,
           idempotencyKey: crypto.randomUUID(),
-          mapQuery: cloneDeep(widget.mapQuery),
+          mapQuery: withSourceTimeZone(cloneDeep(widget.mapQuery), timeZone),
           displayOptions: cloneDeep(widget.displayOptions),
         },
       };
     }
     if (isRecordWidget(widget)) {
+      const timeZone = (asTemplate ? null : widget.measure.source.timeZone) ?? ownTimeZone;
+      const measure = withSourceTimeZone(cloneDeep(widget.measure), timeZone);
+      const { groupBy } = measure;
+      if (groupBy?.dateInterval && (asTemplate || !groupBy.timeZone)) groupBy.timeZone = timeZone;
       return {
         form: {
           kind: "chart",
@@ -884,7 +894,7 @@ export class WidgetModalStore extends BaseModalStore<WidgetModalForm> {
           expectedVersion: asTemplate ? undefined : widget.version,
           expectedRevision: widget.data?.schemaRevision ?? this.recordTypes?.schemaRevision ?? 0,
           idempotencyKey: crypto.randomUUID(),
-          measure: cloneDeep(widget.measure),
+          measure,
           displayOptions: {
             ...cloneDeep(widget.displayOptions),
             useGroupColors: widgetUsesGroupColors(widget.displayOptions),

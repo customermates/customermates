@@ -1,5 +1,6 @@
 import { TrashPageView } from "./components/trash-page-view";
 
+import { pageTitle } from "@/core/navigation/next/page-title";
 import { requireAccess } from "@/features/auth/next/require";
 import { decodeGetParams } from "@/core/utils/get-params";
 import { PageContainer } from "@/components/shared/page-container";
@@ -12,6 +13,8 @@ import { toTrashQuery, toTrashResult } from "./components/trash-page-model";
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
+
+export const generateMetadata = pageTitle("NavigationBar.trash");
 
 export default async function TrashPage({ searchParams }: Props) {
   await requireAccess();

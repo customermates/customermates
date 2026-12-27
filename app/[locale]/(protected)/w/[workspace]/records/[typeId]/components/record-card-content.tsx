@@ -313,7 +313,7 @@ export const RecordCardContent = observer(function RecordCardContent({
     return hasExcerpt || editingExcerpt === column.id ? [{ field: column.field, result }] : [];
   });
   return (
-    <div className="space-y-2">
+    <div className={cn("space-y-2", !title && "pr-6")}>
       {title && (
         <div className="pr-6 text-sm font-medium [&_.truncate]:line-clamp-3 [&_.truncate]:whitespace-normal">
           {title}

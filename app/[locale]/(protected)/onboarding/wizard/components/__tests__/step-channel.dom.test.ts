@@ -7,7 +7,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const harness = vi.hoisted(() => ({ rootStore: null as unknown, search: "" }));
 
-vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
+vi.mock("next-intl", () => {
+  const t = (key: string) => key;
+  t.rich = (key: string, values: { connect: (chunks: string) => unknown }) => values.connect(key);
+  return { useTranslations: () => t };
+});
 vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams(harness.search) }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => harness.rootStore }));
 vi.mock("@/core/errors/report-application-error", () => ({
@@ -32,6 +36,7 @@ const ACCOUNT = {
 
 let container: HTMLDivElement;
 let root: Root;
+const connectAgent = vi.fn();
 const connectChannel = vi.fn();
 const startSyncPolling = vi.fn();
 const stopSyncPolling = vi.fn();
@@ -41,7 +46,13 @@ const textOf = (id: string) => container.querySelector(`#${id}`)?.textContent ??
 function returnWith(search: string, items: object[] = []) {
   harness.search = search;
   harness.rootStore = {
-    onboardingWizardStore: { connectChannel, isInitializing: false, isSaving: false, isSubmitting: false },
+    onboardingWizardStore: {
+      connectAgent,
+      connectChannel,
+      isInitializing: false,
+      isSaving: false,
+      isSubmitting: false,
+    },
     connectedAccountsStore: {
       ensureLoaded: vi.fn().mockResolvedValue(undefined),
       items,
@@ -70,6 +81,18 @@ afterEach(() => {
   act(() => root.unmount());
   container.remove();
   vi.useRealTimers();
+});
+
+describe("StepChannel for people who work with an AI app", () => {
+  it.each([
+    ["without a connected account", [], true],
+    ["with a connected account", [ACCOUNT], false],
+  ])("leads to the page for the app %s", (_name, items, skipped) => {
+    returnWith("", items);
+    act(() => container.querySelector<HTMLButtonElement>("#onboarding-connect-agent")?.click());
+
+    expect(connectAgent).toHaveBeenCalledExactlyOnceWith(skipped);
+  });
 });
 
 describe("StepChannel after the provider's sign-in", () => {

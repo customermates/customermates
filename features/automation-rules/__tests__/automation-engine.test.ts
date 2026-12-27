@@ -283,6 +283,7 @@ describe("date reached timing", () => {
     expect(localDay(new Date("2026-11-12T23:30:00.000Z"), "America/New_York")).toBe("2026-11-12");
     expect(shiftDay("2026-12-31", 1)).toBe("2027-01-01");
     expect(shiftDay("2026-03-01", -1)).toBe("2026-02-28");
+    expect(shiftDay("0024-12-31", 1)).toBe("0025-01-01");
     expect(dayOf({ kind: "date", value: "2026-11-12" }, "Europe/Berlin")).toBe("2026-11-12");
     expect(dayOf({ kind: "dateTime", value: "2026-11-12T23:30:00.000Z" }, "Europe/Berlin")).toBe("2026-11-13");
   });

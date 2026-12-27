@@ -231,7 +231,7 @@ describe("contact form", () => {
     expect(query("#privacyAcknowledged").getAttribute("aria-checked")).toBe("false");
   });
 
-  it("disables the form while the inquiry is in flight", async () => {
+  it("takes no change while the inquiry is in flight and keeps the cursor in its fields", async () => {
     let resolve: (value: unknown) => void = () => {};
     harness.sendContactInquiryAction.mockReturnValue(new Promise((settle) => (resolve = settle)));
 
@@ -241,7 +241,10 @@ describe("contact form", () => {
     });
 
     expect(query<HTMLButtonElement>("button[type=submit]").disabled).toBe(true);
-    expect(query<HTMLInputElement>("#name").disabled).toBe(true);
+    for (const id of ["name", "email", "company", "message"]) {
+      const field = query<HTMLInputElement>(`#${id}`);
+      expect([field.disabled, field.readOnly], id).toEqual([false, true]);
+    }
 
     await act(async () => {
       resolve({ ok: false, error: { errors: [] } });

@@ -6,7 +6,7 @@ import type { AgentChatStore } from "./agent-chat.store";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Archive, History, Loader2, Plus, RotateCcw, Trash2 } from "lucide-react";
+import { Archive, History, Plus, RotateCcw, Trash2 } from "lucide-react";
 
 import { type AgentConversationSummary } from "@/ee/agent-chat/agent-chat.schema";
 
@@ -19,6 +19,7 @@ import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { ItemActions, ItemActionsTrigger } from "@/components/ui/item-actions";
 import { lateFocus } from "@/components/ui/late-focus";
 import { OVERLAY_SCROLL_REGION, OVERLAY_TOPMOST_LAYER_CLASS } from "@/components/ui/overlay-contract";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { cn } from "@/core/utils/cn";
 
 import { useAgentChatStore } from "./agent-chat-store-context";
@@ -194,7 +195,7 @@ export const ConversationHistory = observer(function ConversationHistory() {
           variant="ghost"
           onClick={() => runUserAction(loadMoreActive)}
         >
-          {store.historyLoadMorePending === "active" && <Loader2 className="size-3.5 animate-spin" />}
+          {store.historyLoadMorePending === "active" && <ButtonSpinner className="size-3.5" />}
 
           {copy.loadMoreChats}
         </Button>
@@ -214,7 +215,7 @@ const ConversationHistoryStatus = observer(function ConversationHistoryStatus() 
         className="mb-2 flex items-center gap-2 rounded-lg bg-muted/50 px-3 py-2 text-xs text-muted-foreground"
         role="status"
       >
-        <Loader2 className="size-3.5 animate-spin" />
+        <ButtonSpinner className="size-3.5" />
 
         {copy.loadingChat}
       </div>
@@ -353,7 +354,7 @@ const ArchivedConversationList = observer(function ArchivedConversationList() {
             variant="ghost"
             onClick={() => runUserAction(loadMoreArchived)}
           >
-            {store.historyLoadMorePending === "archived" && <Loader2 className="size-3.5 animate-spin" />}
+            {store.historyLoadMorePending === "archived" && <ButtonSpinner className="size-3.5" />}
 
             {copy.loadMoreChats}
           </Button>

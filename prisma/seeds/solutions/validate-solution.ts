@@ -33,10 +33,9 @@ export const UNSUPPORTED_CLAIM_PATTERN =
   /\b(invoic|reminder|forecast|commission|sequence|campaign|enrich|chatbot|template|bulk|automat|rechnung|erinnerung|prognose|provision|sequenz|kampagne|anreicherung|vorlage|massen)/i;
 
 const RESERVED_HOST = /(^|\.)example(\.(com|org|net))?$/;
-/** Reserved or unallocated blocks: US 555-01xx, Berlin 030 23125, Ofcom drama range, and for es/pt/pl/nl blocks the
- * national plans do not hand out (subscriber numbers starting with 0, mobile 06-0 and 9 0000). */
-const FICTIONAL_PHONE =
-  /^\+(1 \d{3} 555 01\d\d|49 30 23125 \d{3}|44 20 7946 0\d{3}|34 (91 000 0|600 000 )\d{3}|55 11 (3000|90000)-0\d{3}|48 (22 000 0|500 000 )\d{3}|31 (20 000 0|6 0000 0)\d{3})$/;
+/** Blocks kept for fiction: US 555-01xx, Berlin 030 23125, Ofcom drama range. Spain, the Netherlands, Poland and Brazil
+ * publish none, so their stories take the German one. */
+const FICTIONAL_PHONE = /^\+(1 \d{3} 555 01\d\d|49 30 23125 \d{3}|44 20 7946 0\d{3})$/;
 
 export const SOLUTION_RECORD_BOUNDS = { min: 30, max: 160 } as const;
 

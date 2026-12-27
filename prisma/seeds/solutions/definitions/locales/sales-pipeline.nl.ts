@@ -4,12 +4,7 @@ import type { Strings } from "../sales-pipeline";
 export const nl: Strings = {
   company: "Maaslucht Persluchttechniek",
   website: "https://maaslucht.example",
-  phones: {
-    office: {
-      templates: ["+31 20 000 0###"],
-      start: 20,
-    },
-  },
+  phones: { office: { templates: ["+49 30 23125 5##"], start: 0 } },
   selfTitle: "Hoofd verkoop",
   money: (amount: number) => `€ ${groupDigits(amount, ".", ",")}`,
   lists: {
@@ -115,7 +110,6 @@ export const nl: Strings = {
   },
   addresses: {
     halden: address({
-      street: "Edisonstraat 1",
       postalCode: "5928 PG",
       city: "Venlo",
       countryCode: "nl",
@@ -123,7 +117,6 @@ export const nl: Strings = {
       lon: 6.135,
     }),
     corwin: address({
-      street: "Kanaaldijk N.O. 20",
       postalCode: "5701 SB",
       city: "Helmond",
       countryCode: "nl",
@@ -131,7 +124,6 @@ export const nl: Strings = {
       lon: 5.654,
     }),
     ashby: address({
-      street: "Eerdsebaan 7",
       postalCode: "5466 RR",
       city: "Veghel",
       countryCode: "nl",
@@ -139,7 +131,6 @@ export const nl: Strings = {
       lon: 5.505,
     }),
     lakemont: address({
-      street: "Bornsestraat 100",
       postalCode: "7607 KT",
       city: "Almelo",
       countryCode: "nl",
@@ -147,7 +138,6 @@ export const nl: Strings = {
       lon: 6.672,
     }),
     pemberton: address({
-      street: "Laan van Westenenk 100",
       postalCode: "7336 AZ",
       city: "Apeldoorn",
       countryCode: "nl",
@@ -155,7 +145,6 @@ export const nl: Strings = {
       lon: 5.942,
     }),
     redfern: address({
-      street: "Voltastraat 10",
       postalCode: "8013 PM",
       city: "Zwolle",
       countryCode: "nl",
@@ -163,7 +152,6 @@ export const nl: Strings = {
       lon: 6.131,
     }),
     stoneleigh: address({
-      street: "Pettelaarseweg 10",
       postalCode: "5216 BR",
       city: "'s-Hertogenbosch",
       countryCode: "nl",
@@ -171,7 +159,6 @@ export const nl: Strings = {
       lon: 5.312,
     }),
     whitcombe: address({
-      street: "Marssteden 50",
       postalCode: "7547 TC",
       city: "Enschede",
       countryCode: "nl",
@@ -179,7 +166,6 @@ export const nl: Strings = {
       lon: 6.82,
     }),
     marlow: address({
-      street: "Heliconweg 10",
       postalCode: "8914 AS",
       city: "Leeuwarden",
       countryCode: "nl",
@@ -187,7 +173,6 @@ export const nl: Strings = {
       lon: 5.776,
     }),
     castleford: address({
-      street: "Kruisdonk 64",
       postalCode: "6222 PH",
       city: "Maastricht",
       countryCode: "nl",
@@ -195,7 +180,6 @@ export const nl: Strings = {
       lon: 5.731,
     }),
     eastbrook: address({
-      street: "Flight Forum 3000",
       postalCode: "5657 EW",
       city: "Eindhoven",
       countryCode: "nl",
@@ -203,7 +187,6 @@ export const nl: Strings = {
       lon: 5.404,
     }),
     fairhaven: address({
-      street: "Kapitein Hatterasstraat 10",
       postalCode: "5015 BB",
       city: "Tilburg",
       countryCode: "nl",
@@ -211,7 +194,6 @@ export const nl: Strings = {
       lon: 5.113,
     }),
     northgate: address({
-      street: "Computerweg 16",
       postalCode: "3821 AB",
       city: "Amersfoort",
       countryCode: "nl",
@@ -219,7 +201,6 @@ export const nl: Strings = {
       lon: 5.414,
     }),
     brookfield: address({
-      street: "Vorstengrafdonk 4",
       postalCode: "5342 LT",
       city: "Oss",
       countryCode: "nl",

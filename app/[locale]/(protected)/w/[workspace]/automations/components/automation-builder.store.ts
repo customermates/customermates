@@ -2,6 +2,7 @@ import type { RootStore } from "@/core/stores/root.store";
 import type { AgentRuntimeAvailability } from "@/features/automation-rules/agent-runtime-availability";
 import type { AutomationPaletteKind } from "@/components/automations/automation-palette";
 import type {
+  AgentRuntimeKind,
   AutomationRuleDto,
   AutomationRulePreview,
   AutomationRuleRunDto,
@@ -235,10 +236,8 @@ export class AutomationBuilderStore extends BaseModalStore<AutomationDraft> {
     return this.isExisting && !this.isOwner && this.isAdmin && this.form.enabled && this.allows(Action.update);
   }
 
-  get canOpenAgentSettings(): boolean {
-    const { userStore } = this.rootStore;
-    return userStore.can(Resource.company, Action.readOwn) || userStore.can(Resource.company, Action.readAll);
-  }
+  canSetUpRuntime = (runtime: AgentRuntimeKind): boolean =>
+    runtime === "runner" || this.rootStore.userStore.can(Resource.company, Action.update);
 
   get canDelete(): boolean {
     return (

@@ -1,6 +1,5 @@
 import type { GridRect } from "@/features/widget/widget-grid";
-import type { SetupAnswers } from "@/features/workspace-setup/setup-answers.schema";
-import type { WorkspaceSetupRepo } from "./workspace-setup.repo";
+import type { WorkspaceSetupRepo, WorkspaceSetupStart } from "./workspace-setup.repo";
 import type { WorkspaceSetupPatch, WorkspaceSetupRecord } from "./workspace-setup.schema";
 import type { GetSetupKnowledgeProgressRepo } from "@/features/wiki/get-setup-knowledge-progress.repo";
 import type { WikiSynthesisTopicProgress } from "@/features/wiki/wiki-crawl-progress.schema";
@@ -112,14 +111,14 @@ export class PrismaWorkspaceSetupRepo
     return this.load({ id });
   }
 
-  async create(data: { answers: SetupAnswers; templateSlug: string | null }) {
+  async create(data: WorkspaceSetupStart) {
     try {
       const row = await this.prisma.workspaceSetup.create({
         data: {
           companyId: this.companyId,
           userId: this.userId,
           answers: json(data.answers),
-          interview: json(data.templateSlug ? { templateSlug: data.templateSlug } : {}),
+          interview: json({ templateSlug: data.templateSlug, timeZone: data.timeZone }),
         },
         select: SETUP_SELECT,
       });
@@ -130,14 +129,14 @@ export class PrismaWorkspaceSetupRepo
     }
   }
 
-  async restart(id: string, data: { answers: SetupAnswers; templateSlug: string | null }) {
+  async restart(id: string, data: WorkspaceSetupStart) {
     const { count } = await this.prisma.workspaceSetup.updateMany({
       where: { id, companyId: this.companyId, status: { in: ["interview", "planned", "failed"] } },
       data: {
         userId: this.userId,
         status: "interview",
         answers: json(data.answers),
-        interview: json(data.templateSlug ? { templateSlug: data.templateSlug } : {}),
+        interview: json({ templateSlug: data.templateSlug, timeZone: data.timeZone }),
         plan: Prisma.DbNull,
         planRevision: 0,
         phases: json({}),

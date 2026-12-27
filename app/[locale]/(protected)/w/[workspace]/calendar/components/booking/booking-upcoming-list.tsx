@@ -9,6 +9,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { ItemActions } from "@/components/ui/item-actions";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
+import { calendarDateInstant } from "@/features/record-calendar/calendar-date";
 
 import { BookingHostActions } from "./booking-host-actions";
 import { bookingLinkHorizonEnd, groupUpcomingByDay } from "./booking-panel-model";
@@ -17,16 +18,17 @@ type Props = {
   bookings: readonly UpcomingBookingDto[];
   links: readonly WorkspaceBookingLinkDto[];
   now: Date;
+  timeZone: string;
   readOnly: boolean;
   onChanged: () => void;
 };
 
-export function BookingUpcomingList({ bookings, links, now, readOnly, onChanged }: Props) {
+export function BookingUpcomingList({ bookings, links, now, timeZone, readOnly, onChanged }: Props) {
   const t = useTranslations();
   const intlStore = useHydratedIntlStore();
-  const days = useMemo(() => groupUpcomingByDay(bookings, now), [bookings, now]);
+  const days = useMemo(() => groupUpcomingByDay(bookings, now, timeZone), [bookings, now, timeZone]);
   const linkOf = useMemo(() => new Map(links.map((link) => [link.id, link])), [links]);
-  const time = (iso: string) => intlStore.formatTime(new Date(iso));
+  const time = (iso: string) => intlStore.formatTime(new Date(iso), { timeZone });
 
   return (
     <section className="flex flex-col border-t bg-muted/30 pb-2" data-booking-upcoming="">
@@ -41,13 +43,13 @@ export function BookingUpcomingList({ bookings, links, now, readOnly, onChanged 
       ) : null}
 
       {days.map((day) => (
-        <div key={day.key} className="flex flex-col" data-booking-upcoming-day={day.key}>
+        <div key={day.day} className="flex flex-col" data-booking-upcoming-day={day.day}>
           <h4 className="px-6 pt-3 pb-1.5 text-xs font-medium text-muted-foreground">
             {day.relative === "today"
               ? t("Booking.today")
               : day.relative === "tomorrow"
                 ? t("Booking.tomorrow")
-                : intlStore.formatDayMonth(day.day)}
+                : intlStore.formatDayMonth(calendarDateInstant(day.day), { timeZone: "UTC" })}
           </h4>
 
           <ul className="flex flex-col">
@@ -78,6 +80,7 @@ export function BookingUpcomingList({ bookings, links, now, readOnly, onChanged 
                       booking={booking}
                       disabled={readOnly}
                       horizonEndsAt={bookingLinkHorizonEnd(link, now)}
+                      timeZone={timeZone}
                       onChanged={onChanged}
                     />
                   </li>

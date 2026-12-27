@@ -80,7 +80,8 @@ export function NotificationRow({ item, time, onMarkRead, onOpen }: Props) {
             className="size-6 rounded-md opacity-0 group-hover:opacity-100 hover:bg-background focus-visible:opacity-100 pointer-coarse:opacity-100"
             icon={Check}
             iconClassName="size-3.5"
-            label={t("Notifications.markRead")}
+            label={t("Notifications.markReadNamed", { title: item.title })}
+            tooltip={t("Notifications.markRead")}
             onClick={markRead}
           />
         )}

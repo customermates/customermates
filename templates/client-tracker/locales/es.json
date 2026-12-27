@@ -180,7 +180,7 @@
     "clients_default_view": "La lista de clientes se abre ordenada por fecha de próxima acción.",
     "overdue_widget": "El panel muestra cuántas tareas están vencidas.",
     "chase_rule": "Un cliente que pasa a A la espera del cliente recibe una tarea de recordatorio.",
-    "playbook_page": "La base de conocimiento contiene la guía de la ficha de clientes."
+    "playbook_page": "La base de conocimientos contiene la guía de la ficha de clientes."
   },
   "page": {
     "metaTitle": "Ficha de cliente: plantilla para no perder seguimientos",

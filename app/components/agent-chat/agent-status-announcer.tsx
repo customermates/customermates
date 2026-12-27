@@ -2,7 +2,6 @@
 
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
-import { Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import type { AgentChatItem } from "./agent-chat.store";
@@ -11,6 +10,7 @@ import { agentActivityCopy } from "@/ee/agent-chat/agent-activity";
 
 import { useAgentChatStore } from "./agent-chat-store-context";
 import { agentProgressLabel, chatUiCopy, TypingDots } from "./chat-ui";
+import { ButtonSpinner } from "@/components/ui/spinner";
 
 export const AgentStatusAnnouncer = observer(function AgentStatusAnnouncer() {
   const store = useAgentChatStore();
@@ -112,7 +112,7 @@ export const AgentProgressStatus = observer(function AgentProgressStatus() {
 
   return (
     <div className="flex items-center gap-2 px-4 py-1 text-xs text-muted-foreground">
-      <Loader2 aria-hidden="true" className="size-3.5 animate-spin motion-reduce:animate-none" />
+      <ButtonSpinner className="size-3.5" />
 
       <span>{label}</span>
     </div>

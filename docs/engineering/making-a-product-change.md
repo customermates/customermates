@@ -103,7 +103,7 @@ Shared routing, layouts, i18n, dependencies, API definitions and all unknown pat
 - `demo-reseed.yml` builds `main` into the Demo environment nightly (a merge does not deploy Demo); run it by hand for an extra rebuild. `preview-deploy.yml`, `preview-domain.yml` and `production-deploy-check.yml` are described in [Hosting, database and error monitoring](./hosting-and-deployment.md).
 - Vitest discovers `**/__tests__/**/*.test.ts(x)` and `tests/conventions/*.test.ts`. A test that needs a browser document ends in `.dom.test.ts(x)` and runs in the jsdom project, every other one in the node project. No list names single files and no test names its environment itself (`tests/conventions/dom-test-suffix.test.ts`).
 - `yarn test:e2e` runs Playwright directly against one server for manual debugging. For verification use the matrix or the verify tiers.
-- A new `package.json` script is named `area:verb` (`templates:generate`, `captures:homepage`, `test:durations:refresh`), and every script under `scripts/` that people run by hand gets one.
+- A new `package.json` script is named `area:verb` (`templates:generate`, `mcp:generate-card`, `test:durations:refresh`), and every script under `scripts/` that people run by hand gets one.
 
 ### Focused checks while iterating
 

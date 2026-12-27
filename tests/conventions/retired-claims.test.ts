@@ -190,7 +190,7 @@ const RETIRED_CLAIMS: readonly RetiredClaim[] = [
     pattern: /(?:\bOR\b|\bODER\b)[ -]?(?:filters?|operators?|logic|conditions?|Filter|Operator|Logik|Bedingungen?)/u,
     permittedContext: [...NO_OR_EXTERNAL, /\bAND[- ]only\b|\bnur UND\b/iu],
     why: "The user-facing filter builder combines conditions with AND",
-    authority: "features/records/record-query.ts",
+    authority: "features/records/record-query-base.ts",
   },
   {
     id: "shipped-white-label-or-sso",

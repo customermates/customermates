@@ -25,7 +25,6 @@ import { useHeadingFocus } from "./use-heading-focus";
 import { WIZARD_FOOTER_CLASS } from "./wizard-footer";
 
 import { StepProfile } from "./step-profile";
-import { StepPlaybook } from "./step-playbook";
 import { StepInvite } from "./step-invite";
 import { StepChannel, StepChannelFooter } from "./step-channel";
 import { StepFinish } from "./step-finish";
@@ -55,12 +54,11 @@ type Props = {
 const UNAVAILABLE_SETUP: WorkspaceSetupStatusView = { available: false, reason: "selfHosted", setup: null };
 
 export function wizardJobChoice(
-  view: Pick<OnboardingJobChoiceView, "selectedJob" | "signupJob" | "suggestedPlaybook"> | undefined,
+  view: Pick<OnboardingJobChoiceView, "selectedJob" | "signupJob"> | undefined,
 ): WizardJobChoice {
   return {
     job: view ? wizardJob(view) : "workspace",
     jobRecorded: !view || view.selectedJob !== null,
-    suggestedPlaybook: view?.suggestedPlaybook ?? null,
   };
 }
 
@@ -83,11 +81,6 @@ function useStepHeading(step: WizardStep, context: { isInvited: boolean; workspa
             ? t("OnboardingWizard.steps.profile.invitedSubtitleNamed", { workspace: context.workspace })
             : t("OnboardingWizard.steps.profile.invitedSubtitle")
           : null,
-      };
-    case "playbook":
-      return {
-        title: t("OnboardingWizard.steps.playbook.title"),
-        subtitle: t("OnboardingWizard.steps.playbook.subtitle"),
       };
     case "setup":
       return setup;
@@ -164,33 +157,18 @@ const OnboardingWizardContent = observer(
     const { ready: setupReady } = useHydratedSetupStore(setupStatus ?? UNAVAILABLE_SETUP);
     const selectedJob = jobChoice?.selectedJob;
     const signupJob = jobChoice?.signupJob;
-    const suggestedPlaybook = jobChoice?.suggestedPlaybook;
     const initialJobChoice = useMemo(
-      () =>
-        wizardJobChoice(
-          selectedJob === undefined
-            ? undefined
-            : { selectedJob, signupJob: signupJob ?? null, suggestedPlaybook: suggestedPlaybook ?? null },
-        ),
-      [selectedJob, signupJob, suggestedPlaybook],
+      () => wizardJobChoice(selectedJob === undefined ? undefined : { selectedJob, signupJob: signupJob ?? null }),
+      [selectedJob, signupJob],
     );
-    const { steps, resumeStepIndex, flow } = resolveWizardResume({
+    const { steps, resumeStepIndex } = resolveWizardResume({
       ...flowContext,
       profileCompleted,
       isInvited,
       setupStepCompleted,
-      job: initialJobChoice.job,
       savedStep: savedProgress?.step,
     });
-    const emptyChosen = flow === "empty";
-    const initializationKey = JSON.stringify([
-      resumeStepIndex,
-      userId,
-      savedProgress,
-      flowContext,
-      initialJobChoice,
-      emptyChosen,
-    ]);
+    const initializationKey = JSON.stringify([resumeStepIndex, userId, savedProgress, flowContext, initialJobChoice]);
     const [initializedKey, setInitializedKey] = useState<string | null>(null);
     const isStepSynchronized = initializedKey === initializationKey;
     const currentStep: WizardStep = isStepSynchronized ? onboardingWizardStore.currentStep : steps[resumeStepIndex];
@@ -210,10 +188,7 @@ const OnboardingWizardContent = observer(
 
     useEffect(() => {
       const { setupAvailable, ...flags } = flowContext;
-      onboardingWizardStore.initialize(resumeStepIndex, userId, savedProgress, setupAvailable, initialJobChoice, {
-        ...flags,
-        emptyChosen,
-      });
+      onboardingWizardStore.initialize(resumeStepIndex, userId, savedProgress, setupAvailable, initialJobChoice, flags);
       setInitializedKey(initializationKey);
       if (resumeStepIndex > 0) void onboardingWizardStore.recordJob().catch(reportApplicationError);
       return reaction(
@@ -224,7 +199,6 @@ const OnboardingWizardContent = observer(
         { equals: comparer.structural },
       );
     }, [
-      emptyChosen,
       flowContext,
       initialJobChoice,
       initializationKey,
@@ -252,8 +226,6 @@ const OnboardingWizardContent = observer(
       if (currentStep === "invite") return <StepInvite />;
       if (!isStepSynchronized) return pending;
       switch (currentStep) {
-        case "playbook":
-          return <StepPlaybook />;
         case "setup":
           return setupReady ? <StepSetup /> : pending;
         case "channel":
@@ -273,7 +245,6 @@ const OnboardingWizardContent = observer(
         case "channel":
           return <StepChannelFooter />;
         case "profile":
-        case "playbook":
         case "finish":
           return null;
       }

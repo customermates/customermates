@@ -6,7 +6,7 @@ import type { Root } from "react-dom/client";
 
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("mobx-react-lite", () => ({ observer: <T,>(component: T) => component }));
@@ -48,6 +48,7 @@ vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
 vi.mock("@/components/data-view/use-column-label", () => ({ useColumnLabel: () => (uid: string) => uid }));
 
 import { DataKanbanView } from "../data-kanban-view";
+import { RowActions } from "../row-actions";
 
 type Item = { id: string; name: string };
 
@@ -129,7 +130,11 @@ const roots = new Set<Root>();
 
 export function renderBoard(
   value: BaseDataViewStore<Item>,
-  options: { onCardClick?: (item: Item) => void; cardHref?: (item: Item) => string | undefined } = {},
+  options: {
+    onCardClick?: (item: Item) => void;
+    cardHref?: (item: Item) => string | undefined;
+    cardActions?: (item: Item) => ReactNode;
+  } = {},
 ): HTMLElement {
   const host = document.createElement("div");
   document.body.append(host);
@@ -296,5 +301,91 @@ describe("board column order and labels", () => {
     expect(host.textContent).toContain("DataView.board.promptTitle");
     expect(host.textContent).toContain("DataView.board.createField");
     expect(host.querySelector('[data-slot="kanban-root"] [data-slot="select"]')).toBeNull();
+  });
+});
+
+describe("a card that was just dropped", () => {
+  const CLICKS_STOPPED_BY_DND_KIT_MS = 50;
+  const onCardClick = vi.fn();
+  const onDelete = vi.fn();
+  let host: HTMLElement;
+
+  const card = (id: string) => host.querySelector<HTMLElement>(`[data-item-id="${id}"]`);
+  const mouse = (target: EventTarget | null | undefined, type: string, at = 0) =>
+    act(async () => {
+      target?.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, clientX: at, clientY: at }));
+      await Promise.resolve();
+    });
+
+  beforeEach(async () => {
+    vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
+    onCardClick.mockReset();
+    onDelete.mockReset();
+    host = renderBoard(boardStore(), {
+      onCardClick,
+      cardActions: (item) => createElement(RowActions, { name: item.name, onDelete: () => onDelete(item.id) }),
+    });
+
+    await mouse(card("e-new"), "mousedown");
+    await mouse(document, "mousemove", 20);
+    await mouse(document, "mouseup", 20);
+    vi.advanceTimersByTime(CLICKS_STOPPED_BY_DND_KIT_MS);
+  });
+
+  afterEach(() => vi.useRealTimers());
+
+  it("is not opened by the click that ends the drag", async () => {
+    await mouse(card("e-new"), "click");
+    expect(onCardClick).not.toHaveBeenCalled();
+
+    vi.advanceTimersByTime(400);
+    await mouse(card("e-new"), "click");
+    expect(onCardClick).toHaveBeenCalledExactlyOnceWith(ITEMS[1]);
+  });
+
+  it("answers a click in its menu at once", async () => {
+    await mouse(card("e-new")?.querySelector('[data-slot="dropdown-menu-trigger"]'), "pointerdown");
+    const entry = document.querySelector('[role="menuitem"]');
+    expect(entry?.textContent).toBe("Common.actions.delete");
+    await mouse(entry, "click");
+    await act(() => vi.advanceTimersByTimeAsync(400));
+
+    expect(onDelete).toHaveBeenCalledExactlyOnceWith("e-new");
+  });
+
+  it("does not keep another card from opening", async () => {
+    await mouse(card("e-won"), "click");
+
+    expect(onCardClick).toHaveBeenCalledExactlyOnceWith(ITEMS[0]);
+  });
+
+  const cancelMove = async () => {
+    await mouse(card("e-won"), "mousedown");
+    await mouse(document, "mousemove", 20);
+    act(() => {
+      document.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, code: "Escape", key: "Escape" }));
+    });
+  };
+
+  it("opens by keyboard when the browser ends the touch of a cancelled move itself", async () => {
+    await cancelMove();
+    await mouse(card("e-won"), "pointercancel");
+    vi.advanceTimersByTime(CLICKS_STOPPED_BY_DND_KIT_MS);
+    await mouse(card("e-won"), "click");
+
+    expect(onCardClick).toHaveBeenCalledExactlyOnceWith(ITEMS[0]);
+  });
+
+  it("stays closed when its move is cancelled with Escape, however long the button is held", async () => {
+    await cancelMove();
+    vi.advanceTimersByTime(2000);
+    await mouse(card("e-won"), "pointerup");
+    await mouse(card("e-won"), "click");
+    expect(onCardClick).not.toHaveBeenCalled();
+
+    await mouse(card("e-won"), "pointerdown");
+    await mouse(card("e-won"), "pointerup");
+    await mouse(card("e-won"), "click");
+    expect(onCardClick).toHaveBeenCalledExactlyOnceWith(ITEMS[0]);
   });
 });

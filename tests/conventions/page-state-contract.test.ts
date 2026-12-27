@@ -41,7 +41,10 @@ const inPageLoadingPages = [
     loader: "components/entity-detail/entity-detail-route-loading.tsx",
   },
 ] as const;
+// It answers every address that no other page has, always with 404. A loader would answer with 200 first.
+const missingPage = "w/[workspace]/[[...missing]]/page.tsx";
 const protectedLoaders = protectedPages
+  .filter((page) => page !== missingPage)
   .filter((page) => !(redirectOnlyPages as readonly string[]).includes(page))
   .filter((page) => !inPageLoadingPages.some((entry) => entry.page === page))
   .map((page) => join(protectedRoot, dirname(page), "loading.tsx"));
@@ -134,6 +137,12 @@ describe("page-state ownership", () => {
         segment = dirname(segment);
       }
     }
+  });
+
+  it("answers every other address of a workspace with a real 404 inside the app", () => {
+    const source = read(join(protectedRoot, missingPage));
+    expect(source).toMatch(/await requireAccess\(\);\s+notFound\(\);/);
+    expect(existsSync(resolve(root, protectedRoot, dirname(missingPage), "loading.tsx"))).toBe(false);
   });
 
   it("lets redirect-only entry pages answer with a real redirect", () => {
@@ -250,10 +259,10 @@ describe("page-state ownership", () => {
 
     // An unknown or disabled form, shared link or booking token answers 404, so no loader may sit above those pages.
     for (const page of [
-      "app/[locale]/(public)/f/[token]/page.tsx",
+      "app/[locale]/(visitor)/f/[token]/page.tsx",
       "app/[locale]/(public)/p/[token]/page.tsx",
-      "app/[locale]/(public)/book/[token]/page.tsx",
-      "app/[locale]/(public)/book/manage/[token]/page.tsx",
+      "app/[locale]/(visitor)/book/[token]/page.tsx",
+      "app/[locale]/(visitor)/book/manage/[token]/page.tsx",
     ]) {
       expect(read(page), page).toMatch(/\bnotFound\(\)/);
       let segment = dirname(page);

@@ -25,6 +25,8 @@ vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(account)/workspaces/
 }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => harness.rootStore }));
 
+import { NO_BRAND } from "@/features/workspace-brand/workspace-brand.schema";
+
 import { WorkspaceGeneralStore } from "../workspace-general.store";
 import { WorkspaceGeneralView } from "../workspace-general-view";
 
@@ -124,24 +126,61 @@ describe("WorkspaceGeneralView", () => {
     expect(container.querySelector("#settings-general-leave")).not.toBeNull();
   });
 
-  it("puts leaving into the shared danger alert with its secondary action, like the app's other alert actions", () => {
+  it("puts every section into a panel of its own, leaving and deleting last", () => {
+    freshRootStore(true);
+    container = document.createElement("div");
+    container.innerHTML = renderToString(
+      createElement(WorkspaceGeneralView, {
+        brand: NO_BRAND,
+        deleteRefusal: null,
+        leaveRefusal: null,
+        publicLinks: { activeLinkCount: 0, allowPublicLinks: true },
+        workspace,
+      }),
+    );
+
+    expect([...container.querySelectorAll("[data-settings-panel] h2")].map((title) => title.textContent)).toEqual([
+      "SettingsNav.workspace",
+      "RoleModal.resources.publicLinks",
+      "Workspaces.branding.title",
+      "Workspaces.leaveOrDelete.title",
+    ]);
+  });
+
+  it("offers leaving in a row of the last panel, with a red outline on the button", () => {
     freshRootStore(true);
     container = document.createElement("div");
     container.innerHTML = renderToString(
       createElement(WorkspaceGeneralView, { deleteRefusal: null, leaveRefusal: null, workspace }),
     );
 
-    const zone = container.querySelector("section[aria-labelledby='settings-general-danger-zone']");
-    const alert = zone?.querySelector<HTMLElement>("[data-slot='alert']");
-    const leave = alert?.querySelector<HTMLButtonElement>("#settings-general-leave");
+    const panel = container.querySelector<HTMLElement>("#settings-general-leave-or-delete");
+    const leave = panel?.querySelector<HTMLButtonElement>("#settings-general-leave");
 
-    expect(alert?.getAttribute("role")).toBe("note");
-    expect(alert?.className).toContain("border-destructive/30");
-    expect(alert?.querySelector("[data-slot='alert-title']")?.textContent).toBe("Workspaces.leave");
-    expect(alert?.querySelector("[data-slot='alert-description']")?.textContent).toBe("Workspaces.leaveDescription");
-    expect(leave?.dataset.variant).toBe("secondary");
+    expect(panel?.textContent).toContain("Workspaces.leaveDescription");
+    expect(leave?.dataset.variant).toBe("destructiveOutline");
     expect(leave?.dataset.size).toBe("sm");
   });
+
+  it.each([
+    { isAdmin: true, button: "#settings-general-leave", explanation: "Workspaces.leaveDescription" },
+    { isAdmin: true, button: "#settings-general-delete", explanation: "Workspaces.deleteDescription" },
+    { isAdmin: false, button: "#settings-general-leave", explanation: "Workspaces.leaveDescription" },
+  ])("reads out $explanation with $button, isAdmin $isAdmin", ({ isAdmin, button, explanation }) => {
+    freshRootStore(true);
+    container = document.createElement("div");
+    container.innerHTML = renderToString(
+      createElement(WorkspaceGeneralView, {
+        deleteRefusal: null,
+        leaveRefusal: null,
+        workspace: { ...workspace, isAdmin },
+      }),
+    );
+
+    const describedBy = container.querySelector(button)?.getAttribute("aria-describedby");
+    expect(container.querySelector(`[id="${describedBy}"]`)?.textContent).toBe(explanation);
+  });
+
   it("blocks leaving up front for the only admin and names the reason, like removing the last admin", () => {
     freshRootStore(true);
     container = document.createElement("div");
@@ -167,14 +206,13 @@ describe("WorkspaceGeneralView", () => {
       createElement(WorkspaceGeneralView, { deleteRefusal: null, leaveRefusal: "lastAdmin", workspace }),
     );
 
-    const alert = container.querySelector<HTMLElement>("[data-slot='alert']");
     const trigger = container.querySelector<HTMLElement>("[data-slot='leave-workspace-blocked']");
     const reason = container.querySelector<HTMLElement>("[data-slot='leave-workspace-reason']");
 
     expect(reason?.textContent).toBe("Common.errors.workspaceLastAdmin");
-    expect(alert?.contains(reason ?? null)).toBe(true);
+    expect(trigger?.parentElement?.contains(reason ?? null)).toBe(true);
     expect(reason?.id).toBe("settings-general-leave-reason");
-    expect(trigger?.getAttribute("aria-describedby")).toBe(reason?.id);
+    expect(trigger?.getAttribute("aria-describedby")).toBe(`settings-general-leave-hint ${reason?.id}`);
     expect(reason?.classList).toContain("hidden");
     expect(reason?.classList).toContain("max-sm:block");
     expect(reason?.classList).toContain("pointer-coarse:block");
@@ -199,14 +237,17 @@ describe("WorkspaceGeneralView", () => {
       createElement(WorkspaceGeneralView, { deleteRefusal: null, leaveRefusal: null, workspace }),
     );
 
-    const zone = container.querySelector("section[aria-labelledby='settings-general-danger-zone']");
-    const alerts = zone?.querySelectorAll<HTMLElement>("[data-slot='alert']");
-    const remove = zone?.querySelector<HTMLButtonElement>("#settings-general-delete");
+    const panel = container.querySelector<HTMLElement>("#settings-general-leave-or-delete");
+    const remove = panel?.querySelector<HTMLButtonElement>("#settings-general-delete");
 
-    expect(alerts?.length).toBe(2);
-    expect(alerts?.[1]?.querySelector("[data-slot='alert-title']")?.textContent).toBe("Workspaces.delete");
+    expect([...(panel?.querySelectorAll("button") ?? [])].map((button) => button.id)).toEqual([
+      "settings-general-leave",
+      "settings-general-delete",
+    ]);
+    expect(panel?.textContent).toContain("Workspaces.deleteDescription");
+    expect(remove?.dataset.variant).toBe("destructiveOutline");
     expect(remove?.disabled).toBe(false);
-    expect(zone?.querySelector("[data-slot='delete-workspace-blocked']")).toBeNull();
+    expect(panel?.querySelector("[data-slot='delete-workspace-blocked']")).toBeNull();
   });
 
   it("disables deleting with the reason as a tooltip trigger and as text on touch screens", () => {
@@ -223,7 +264,9 @@ describe("WorkspaceGeneralView", () => {
 
     expect(remove?.disabled).toBe(true);
     expect(trigger?.getAttribute("aria-label")).toBe("Workspaces.delete");
-    expect(trigger?.getAttribute("aria-describedby")).toBe("settings-general-delete-reason");
+    expect(trigger?.getAttribute("aria-describedby")).toBe(
+      "settings-general-delete-hint settings-general-delete-reason",
+    );
     expect(reason?.textContent).toBe("Workspaces.deleteBlocked.billingActive");
     expect(reason?.classList).toContain("max-sm:block");
     expect(reason?.classList).toContain("pointer-coarse:block");
@@ -242,6 +285,7 @@ describe("WorkspaceGeneralView", () => {
 
     expect(container.querySelector("#settings-general-delete")).toBeNull();
     expect(container.querySelector("#settings-general-leave")).not.toBeNull();
+    expect(container.querySelector("#settings-general-leave-or-delete h2")?.textContent).toBe("Workspaces.leave");
   });
 
   it("asks admins to name an unnamed workspace, and only them", () => {

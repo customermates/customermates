@@ -222,6 +222,11 @@ describe("starting a Mate setup with a template", () => {
     expect(StartWorkspaceSetupSchema.safeParse({ websiteUrl: "https://studio.example" }).success).toBe(false);
   });
 
+  it("accepts the time zone of the person and rejects an unknown one", () => {
+    expect(StartWorkspaceSetupSchema.safeParse({ timeZone: "Europe/Berlin" }).success).toBe(true);
+    expect(StartWorkspaceSetupSchema.safeParse({ timeZone: "Mars/Base" }).success).toBe(false);
+  });
+
   it("compiles the plan with the currency of the setup and refuses an unknown slug", async () => {
     expect((await templateSetupPlan("client-tracker", { language: "en", currency: "USD" }))?.workspace.currency).toBe(
       "USD",

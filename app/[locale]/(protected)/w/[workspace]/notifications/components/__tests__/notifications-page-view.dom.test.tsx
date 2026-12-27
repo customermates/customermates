@@ -126,7 +126,7 @@ function opener(row: HTMLElement) {
 }
 
 function markReadButton(row: HTMLElement) {
-  return row.querySelector<HTMLButtonElement>("button[aria-label='Notifications.markRead']");
+  return row.querySelector<HTMLButtonElement>("button[aria-label='Notifications.markReadNamed']");
 }
 
 function headings() {
@@ -288,6 +288,7 @@ describe("NotificationsPageView", () => {
   it("filters by unread and by kind in one segmented control and explains an empty filter", async () => {
     render(inbox({ nextBefore: null }));
     expect(segment("Notifications.pageFilters.all")?.dataset.state).toBe("active");
+    expect(segment("Notifications.pageFilters.all")?.hasAttribute("aria-controls")).toBe(false);
 
     await choose("Notifications.pageFilters.ruleAlert");
     expect(rows().map((row) => row.textContent)).toEqual([expect.stringContaining("Title 3")]);

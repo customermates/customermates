@@ -20,6 +20,7 @@ import {
 } from "@/components/shared/top-bar-menu";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { SPIN_CLASS } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
 import { useIsMobile } from "@/hooks/use-is-mobile";
@@ -59,7 +60,7 @@ export function TopBarActionButton({ action }: { action: AppModalActionProps }) 
   const busy = action.busy === true;
   const Icon = busy ? LoaderCircle : action.icon;
   const variant = action.variant === "destructive" ? "destructiveOutline" : "secondary";
-  const content = <Icon aria-hidden className={busy ? "size-4 animate-spin" : "size-4"} />;
+  const content = <Icon aria-hidden className={cn("size-4", busy && SPIN_CLASS)} />;
   const disabled = !action.href && (action.disabled === true || busy);
   const control = action.href ? (
     action.external ? (
@@ -261,7 +262,7 @@ export function TopBarMenuButton({
           variant={primary ? "default" : "secondary"}
           {...props}
         >
-          <ActiveIcon aria-hidden className={busy ? "size-4 animate-spin" : primary ? "size-3.5" : "size-4"} />
+          <ActiveIcon aria-hidden className={cn(primary && !busy ? "size-3.5" : "size-4", busy && SPIN_CLASS)} />
 
           {primary && <span className={TOP_BAR_LABEL_CLASS}>{label}</span>}
 

@@ -50,10 +50,10 @@ test("webhooks show the healthy accounting bridge with successful deliveries and
   const healthy = recordRows(page).filter({ hasText: HEALTHY_URL });
   const paused = recordRows(page).filter({ hasText: PAUSED_URL });
   await expect(healthy).toContainText(HEALTHY_DESCRIPTION);
-  await expect(healthy).toContainText("Enabled");
+  await expect(healthy).toContainText("Active");
   // The pause reason is part of the description: the receiver is down, so the hook is switched off.
   await expect(paused).toContainText(PAUSED_DESCRIPTION);
-  await expect(paused).toContainText(/Disabled|Paused/);
+  await expect(paused).toContainText(/Switched off|Paused/);
 
   await page.goto(appPath(DEMO_SLUG, "/settings/webhook-deliveries"));
   const rows = recordRows(page);

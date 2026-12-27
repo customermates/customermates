@@ -232,6 +232,19 @@ function nestedOverlayFooterViolations(sources: { file: string; text: string }[]
   return found;
 }
 
+/** The arrow of a function in an attribute does not end the tag. */
+const APP_MODAL_TAG = /<AppModal\b((?:=>|[^>])*)>/g;
+
+function sideWindowsWithMovingActions(file: string, text: string) {
+  if (!text.includes("<AppCard") && !text.includes("<UnsavedChangesBar")) return [];
+
+  return [...text.matchAll(APP_MODAL_TAG)].flatMap(([, attributes]) => {
+    if (!/\ssheet\b/.test(attributes)) return [];
+    const body = /bodyClassName="([^"]*)"/.exec(attributes)?.[1].split(/\s+/) ?? [];
+    return ["flex", "flex-col", "overflow-hidden"].every((name) => body.includes(name)) ? [] : [file];
+  });
+}
+
 const APP_MODAL_HEADER = /<AppCardHeader\b[^>]*>[\s\S]*?<\/AppCardHeader>/g;
 const INTERACTIVE_HEADER_DESCENDANT =
   /<(?:AppModalAction|Button|button|a|Link|IntlLink|Checkbox|Switch|Form[A-Z][A-Za-z]+|[A-Z][A-Za-z]+Trigger)\b/;
@@ -498,6 +511,27 @@ describe("overlay contract", () => {
     expect(
       violations,
       `An element between the overlay card and its scrolling body must carry the flex bound:\n${violations.join("\n")}`,
+    ).toEqual([]);
+  });
+
+  it("keeps the action bar of a side window at the bottom of the window", () => {
+    // The bar stands at the lower edge of its card. Only a body that is a flex column hands the card the whole
+    // height; otherwise the card is as high as its content, and a message that appears moves the buttons.
+    const violations = sourceFiles().flatMap((file) =>
+      sideWindowsWithMovingActions(relative(REPO_ROOT, file), readFileSync(file, "utf8")),
+    );
+
+    expect(
+      violations,
+      `A side window with a card needs bodyClassName="flex flex-col overflow-hidden px-0":\n${violations.join("\n")}`,
+    ).toEqual([]);
+
+    const sideWindow = (attributes: string) =>
+      `<AppModal\n  open\n  sheet\n  onClose={() => close()}\n  ${attributes}\n>\n  <AppCard>`;
+    expect(sideWindowsWithMovingActions("bad.tsx", sideWindow('bodyClassName="px-0"'))).toEqual(["bad.tsx"]);
+    expect(sideWindowsWithMovingActions("bad.tsx", sideWindow("title={title}"))).toEqual(["bad.tsx"]);
+    expect(
+      sideWindowsWithMovingActions("good.tsx", sideWindow('bodyClassName="flex flex-col overflow-hidden px-0"')),
     ).toEqual([]);
   });
 

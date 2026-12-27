@@ -8,9 +8,14 @@ import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Trash2 } from "lucide-react";
+import { z } from "zod";
 
 import { SubscriptionPlan as SubscriptionPlanEnum } from "@/generated/prisma";
-import { MAX_ENTERPRISE_FILE_STORAGE_GB_PER_USER } from "@/ee/operator/operator.schema";
+import {
+  MAX_ENTERPRISE_FILE_STORAGE_GB_PER_USER,
+  UpdateEnterpriseFileStorageSchema,
+  UpdateHostedAiEnterpriseAllowanceSchema,
+} from "@/ee/operator/operator.schema";
 import { ENTERPRISE_DEFAULT_FILE_STORAGE_BYTES_PER_USER, GIB } from "@/core/commercial/plan-catalog";
 
 import { AppModal } from "@/components/modal/app-modal";
@@ -22,6 +27,7 @@ import { AppCardHeader } from "@/components/card/app-card-header";
 import { AppChip } from "@/components/chip/app-chip";
 import { ClickableChip } from "@/components/chip/clickable-chip";
 import { InfoRow } from "@/components/shared/info-row";
+import { focusFirstInvalidField } from "@/components/forms/focus-first-invalid-field";
 import { FormInputChips } from "@/components/forms/form-input-chips";
 import { FormIsoDatePicker } from "@/components/forms/form-iso-date-picker";
 import { FormLabel } from "@/components/forms/form-label";
@@ -33,6 +39,8 @@ import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confi
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
+import { reportApplicationError } from "@/core/errors/report-application-error";
+import { parseInWords } from "@/core/validation/parse-in-words";
 
 import { OperatorChipSelect } from "../operator-chip-select";
 import { useOperatorChipOptions } from "../use-operator-chip-options";
@@ -70,6 +78,8 @@ export const OperatorWorkspaceModal = observer(function OperatorWorkspaceModal({
   const [knownTags, setKnownTags] = useState<string[]>([]);
   const [deleting, setDeleting] = useState(false);
   const [reason, setReason] = useState("");
+  const [saveRefused, setSaveRefused] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
 
   const companyId = workspace?.id ?? null;
 
@@ -88,6 +98,7 @@ export const OperatorWorkspaceModal = observer(function OperatorWorkspaceModal({
     setTags(workspace.tags);
     setDeleting(false);
     setReason("");
+    setSaveRefused(false);
 
     let cancelled = false;
 
@@ -95,9 +106,7 @@ export const OperatorWorkspaceModal = observer(function OperatorWorkspaceModal({
       .then((available) => {
         if (!cancelled) setKnownTags(available);
       })
-      .catch(() => {
-        if (!cancelled) setKnownTags([]);
-      });
+      .catch(reportApplicationError);
 
     setIsLoadingStats(true);
     void getOperatorWorkspaceStatsAction({ companyId: workspace.id })
@@ -109,9 +118,7 @@ export const OperatorWorkspaceModal = observer(function OperatorWorkspaceModal({
       .finally(() => {
         if (!cancelled) setIsLoadingStats(false);
       })
-      .catch(() => {
-        if (!cancelled) setStats(null);
-      });
+      .catch(reportApplicationError);
 
     return () => {
       cancelled = true;
@@ -131,23 +138,29 @@ export const OperatorWorkspaceModal = observer(function OperatorWorkspaceModal({
     (tag) => !tags.some((applied) => applied.toLowerCase() === tag.toLowerCase()),
   );
 
+  const nextTrialEnd = trialEnd ? new Date(`${trialEnd}T23:59:59.999`) : null;
+  const refusal = (schema: z.ZodType, value: unknown) => parseInWords(schema, value, t).error?.issues[0]?.message;
+  const errors = {
+    trialEnd: refusal(z.date().nullable(), nextTrialEnd),
+    allowance: allowanceDirty
+      ? refusal(UpdateHostedAiEnterpriseAllowanceSchema.shape.creditsPerUser, allowance)
+      : undefined,
+    fileStorage: fileStorageDirty
+      ? refusal(UpdateEnterpriseFileStorageSchema.shape.gigabytesPerUser, fileStorage)
+      : undefined,
+  };
+  const shownErrors: Partial<typeof errors> = saveRefused ? errors : {};
+
   const save = () => {
-    const creditsPerUser = allowance;
-    const nextTrialEnd = trialEnd ? new Date(`${trialEnd}T23:59:59.999`) : null;
-    const trimmedId = billingId.trim();
-    const allowanceValid = creditsPerUser !== undefined && Number.isInteger(creditsPerUser) && creditsPerUser >= 1;
-    const gigabytesPerUser = fileStorage;
-    const fileStorageValid =
-      gigabytesPerUser !== undefined &&
-      Number.isInteger(gigabytesPerUser) &&
-      gigabytesPerUser >= 1 &&
-      gigabytesPerUser <= MAX_ENTERPRISE_FILE_STORAGE_GB_PER_USER;
-    if (
-      (allowanceDirty && !allowanceValid) ||
-      (fileStorageDirty && !fileStorageValid) ||
-      (nextTrialEnd && !Number.isFinite(nextTrialEnd.getTime()))
-    )
+    const refused = Object.values(errors).some(Boolean);
+    setSaveRefused(refused);
+    if (refused) {
+      focusFirstInvalidField(cardRef.current);
       return;
+    }
+    const creditsPerUser = allowance;
+    const trimmedId = billingId.trim();
+    const gigabytesPerUser = fileStorage;
 
     const details = [
       ...(tagsDirty
@@ -245,7 +258,7 @@ export const OperatorWorkspaceModal = observer(function OperatorWorkspaceModal({
       title={workspace.workspaceLabel}
       onClose={onClose}
     >
-      <AppCard className="relative">
+      <AppCard ref={cardRef} className="relative">
         <AppCardHeader>
           <div className="flex min-w-0 items-center gap-2">
             <h2 className="min-w-0 grow break-all text-x-lg">{workspace.workspaceLabel}</h2>
@@ -364,6 +377,7 @@ export const OperatorWorkspaceModal = observer(function OperatorWorkspaceModal({
                 <FormIsoDatePicker
                   clearable={false}
                   containerClassName="flex-1"
+                  error={shownErrors.trialEnd}
                   id="operator-modal-trial"
                   label={t("OperatorWorkspaces.terms.trialEnd")}
                   value={trialEnd}
@@ -405,6 +419,7 @@ export const OperatorWorkspaceModal = observer(function OperatorWorkspaceModal({
                 <div className="flex items-end gap-2">
                   <FormNumberInput
                     containerClassName="flex-1"
+                    error={shownErrors.allowance}
                     id="operator-modal-allowance"
                     label={t("OperatorWorkspaces.allowance.label")}
                     min={1}
@@ -428,6 +443,7 @@ export const OperatorWorkspaceModal = observer(function OperatorWorkspaceModal({
                 <div className="flex items-end gap-2">
                   <FormNumberInput
                     containerClassName="flex-1"
+                    error={shownErrors.fileStorage}
                     id="operator-modal-file-storage"
                     label={t("OperatorWorkspaces.fileStorage.label")}
                     max={MAX_ENTERPRISE_FILE_STORAGE_GB_PER_USER}
@@ -498,6 +514,7 @@ export const OperatorWorkspaceModal = observer(function OperatorWorkspaceModal({
               setTrialEnd(toDateInput(workspace.trialEndDate));
               setBillingId(workspace.lemonSqueezyId ?? "");
               setTags(workspace.tags);
+              setSaveRefused(false);
             }}
             onDismiss={onClose}
             onSave={save}

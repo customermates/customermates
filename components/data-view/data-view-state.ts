@@ -26,7 +26,8 @@ export function resolveDataViewPageState({
   hasRequiredData = true,
 }: ResolveDataViewPageStateInput): DataViewPageState {
   if (request.status === "refresh-error" && (itemCount === 0 || !hasRequiredData)) return "error";
-  if (request.status === "uninitialized" || request.status === "refreshing" || !hasRequiredData) return "loading";
+  const replacesRows = request.status === "refreshing" && !(request.keepsRows && itemCount > 0);
+  if (request.status === "uninitialized" || replacesRows || !hasRequiredData) return "loading";
   if (itemCount > 0) return "content";
   if (isGrouped && (total ?? 0) > 0) return "content";
   if (hasActiveQuery) return "filtered-empty";

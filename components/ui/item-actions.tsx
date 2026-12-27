@@ -36,15 +36,19 @@ const KEYBOARD_ECHO_MS = 500;
 
 const LONG_PRESS_CLICK_MS = 1000;
 
-export const ITEM_ACTIONS_TRIGGER_CLASS =
-  "opacity-0 transition-opacity focus-visible:opacity-100 data-[state=open]:opacity-100 fine-hover:group-hover/item-actions:opacity-100 fine-hover:group-focus-within/item-actions:opacity-100 touch-input:not-focus-visible:not-data-[state=open]:sr-only";
+const TRIGGER_REVEAL_CLASS =
+  "opacity-0 transition-opacity focus-visible:opacity-100 data-[state=open]:opacity-100 fine-hover:group-hover/item-actions:opacity-100 fine-hover:group-focus-within/item-actions:opacity-100";
+
+export const ITEM_ACTIONS_TRIGGER_CLASS = `${TRIGGER_REVEAL_CLASS} touch-input:relative touch-input:text-muted-foreground touch-input:opacity-100 touch-input:disabled:opacity-50 touch-input:before:absolute touch-input:before:top-1/2 touch-input:before:left-1/2 touch-input:before:size-10 touch-input:before:-translate-1/2`;
+
+const LONG_PRESS_TRIGGER_CLASS = `${TRIGGER_REVEAL_CLASS} touch-input:not-focus-visible:not-data-[state=open]:sr-only`;
 
 export const ITEM_REVEAL_GROUP_CLASS = "group/reveal";
 
 export const ITEM_REVEAL_CLASS =
   "fine-hover:opacity-0 fine-hover:transition-opacity fine-hover:group-hover/reveal:opacity-100 fine-hover:group-focus-within/reveal:opacity-100 fine-hover:focus-visible:opacity-100 touch-input:opacity-100";
 
-const DEFAULT_TRIGGER_CLASS = `inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-accent [&_svg]:size-4 ${FOCUS_EDGE_CLASS}`;
+const DEFAULT_TRIGGER_CLASS = `inline-flex size-7 shrink-0 touch-input:-my-1.5 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-accent [&_svg]:size-4 ${FOCUS_EDGE_CLASS}`;
 
 function isEditable(target: EventTarget | null) {
   if (!(target instanceof HTMLElement)) return false;
@@ -248,6 +252,7 @@ type ItemActionsTriggerProps = {
   contentClassName?: string;
   contentLabelledBy?: string;
   modal?: boolean;
+  hiddenOnTouch?: boolean;
   onCloseAutoFocus?: CloseAutoFocus;
 };
 
@@ -265,6 +270,7 @@ export function ItemActionsTrigger({
   contentClassName,
   contentLabelledBy,
   modal,
+  hiddenOnTouch = false,
   onCloseAutoFocus,
 }: ItemActionsTriggerProps) {
   const register = useContext(RegisterContext);
@@ -290,7 +296,11 @@ export function ItemActionsTrigger({
           id,
           disabled,
           "aria-label": shownLabel,
-          className: cn(element.props.className, ITEM_ACTIONS_TRIGGER_CLASS, className),
+          className: cn(
+            element.props.className,
+            hiddenOnTouch ? LONG_PRESS_TRIGGER_CLASS : ITEM_ACTIONS_TRIGGER_CLASS,
+            className,
+          ),
           "data-item-actions-trigger": "",
         } as Partial<{ className?: string }>,
         <Ellipsis aria-hidden />,

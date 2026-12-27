@@ -94,13 +94,23 @@ describe("SetupQuestions", () => {
     expect(store.currentQuestion.id).toBe("purpose");
   });
 
-  it("records which page the owner reached, without the answers", () => {
+  it("saves the answers with the next page and records which page the owner reached", async () => {
     render();
     expect(harness.recordQuestion).toHaveBeenCalledExactlyOnceWith({ setupId: SETUP_ID, question: "workWith" });
+    expect(harness.save).not.toHaveBeenCalled();
 
-    act(() => container.querySelector<HTMLButtonElement>("#setup-workWith-clients")?.click());
+    await act(async () => {
+      container.querySelector<HTMLButtonElement>("#setup-workWith-clients")?.click();
+      await Promise.resolve();
+    });
     act(() => container.querySelector<HTMLButtonElement>("#setup-purpose-deals")?.click());
 
+    expect(harness.save).toHaveBeenCalledExactlyOnceWith({
+      setupId: SETUP_ID,
+      answers: { workWith: { format: "singleChoice", value: "clients" } },
+      followUpAnswers: [],
+      draft: true,
+    });
     expect(harness.recordQuestion).toHaveBeenCalledTimes(2);
     expect(harness.recordQuestion).toHaveBeenLastCalledWith({ setupId: SETUP_ID, question: "purpose" });
   });
@@ -219,30 +229,78 @@ describe("SetupQuestions", () => {
     expect(store.currentQuestion.id).toBe("charge");
   });
 
-  it("switches example records off and shows the plan from the last question", async () => {
-    store.setAnswer("workWith", { format: "singleChoice", value: "ownWork" });
+  function openLastQuestion(workWith: "clients" | "ownWork") {
+    store.setAnswer("workWith", { format: "singleChoice", value: workWith });
     store.setAnswer("purpose", { format: "multipleChoice", values: ["finances"], custom: [] });
     store.nextQuestion();
     store.nextQuestion();
     render();
     expect(store.currentQuestion.id).toBe("charge");
-    expect(container.querySelector("#setup-pricing-fixedPrice")).toBeNull();
+  }
 
-    const toggle = container.querySelector<HTMLButtonElement>('[role="switch"]');
-    expect(toggle?.getAttribute("aria-checked")).toBe("true");
-    act(() => toggle?.click());
-    expect(store.answers.existingData?.value).toEqual({ format: "singleChoice", value: "empty" });
+  function startOptions() {
+    return [...container.querySelectorAll('[id^="setup-existingData-"]')].map((option) => [
+      option.id.replace("setup-existingData-", ""),
+      option.getAttribute("aria-checked"),
+      option.parentElement?.querySelector("label")?.textContent,
+    ]);
+  }
 
+  async function showPlan() {
     await act(() => {
       button("WorkspaceSetup.interview.showPlan")?.click();
       return Promise.resolve();
     });
+  }
+
+  it("asks below the prices what the workspace starts with, example records chosen", () => {
+    openLastQuestion("clients");
+
+    expect(container.querySelector("#setup-pricing-fixedPrice")).not.toBeNull();
+    expect([...container.querySelectorAll("h2")].map((title) => title.textContent)).toEqual([
+      "WorkspaceSetup.questions.existingData.label",
+    ]);
+    expect(startOptions()).toEqual(
+      [
+        ["sampleData", "true"],
+        ["ownList", "false"],
+        ["empty", "false"],
+      ].map(([id, checked]) => [
+        id,
+        checked,
+        `WorkspaceSetup.options.existingData.${id}WorkspaceSetup.optionHints.existingData.${id}`,
+      ]),
+    );
+  });
+
+  it.each(["ownList", "empty"])("saves %s and shows the plan from the last question", async (choice) => {
+    openLastQuestion("ownWork");
+    expect(container.querySelector("#setup-pricing-fixedPrice")).toBeNull();
+
+    harness.save.mockClear();
+    act(() => container.querySelector<HTMLButtonElement>(`#setup-existingData-${choice}`)?.click());
+    expect(harness.save).not.toHaveBeenCalled();
+    await showPlan();
 
     expect(harness.save).toHaveBeenCalledWith(
       expect.objectContaining({
-        answers: expect.objectContaining({ existingData: { format: "singleChoice", value: "empty" } }),
+        answers: expect.objectContaining({ existingData: { format: "singleChoice", value: choice } }),
       }),
     );
     expect(harness.plan).toHaveBeenCalled();
+  });
+
+  it("goes on with the example records when they are the only question and nothing was clicked", async () => {
+    openLastQuestion("ownWork");
+
+    expect(container.querySelectorAll("h2")).toHaveLength(0);
+    expect(container.querySelector("#setup-question-pick-hint")).toBeNull();
+    await showPlan();
+
+    expect(harness.save).toHaveBeenCalledWith(
+      expect.objectContaining({
+        answers: expect.objectContaining({ existingData: { format: "singleChoice", value: "sampleData" } }),
+      }),
+    );
   });
 });

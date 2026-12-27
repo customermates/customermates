@@ -4,10 +4,11 @@ import type { Ref } from "react";
 import type { McpTool } from "@/features/docs/mcp-install-snippet";
 
 import { useTranslations } from "next-intl";
-import { ArrowRight, KeyRound, Loader2 } from "lucide-react";
+import { ArrowRight, KeyRound } from "lucide-react";
 
 import { FormFieldError } from "@/components/forms/form-field-error";
 import { Button } from "@/components/ui/button";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { AppLink } from "@/components/shared/app-link";
 import { CopyableCode } from "@/components/shared/copyable-code";
 import { cn } from "@/core/utils/cn";
@@ -89,7 +90,7 @@ export function AiConnectionApiKeySetup({
           </span>
 
           {isCreating ? (
-            <Loader2 aria-hidden className="size-4 shrink-0 animate-spin text-muted-foreground" />
+            <ButtonSpinner className="size-4 shrink-0 text-muted-foreground" />
           ) : (
             <ArrowRight aria-hidden className="size-4 shrink-0 text-muted-foreground" />
           )}

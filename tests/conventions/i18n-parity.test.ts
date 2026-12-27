@@ -116,7 +116,6 @@ const ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS = new Set([
   "nl:NavigationBar.public.linkedinCrm",
   "nl:NavigationBar.public.providerSlack",
   "nl:NavigationBar.public.whatsappCrm",
-  "nl:OnboardingPlaybooks.pages.toneOfVoice",
   "nl:OnboardingWizard.ai.choices.claudeDesktop",
   "nl:OnboardingWizard.ai.choices.openai",
   "nl:Planner.filterCount",

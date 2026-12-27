@@ -2,9 +2,10 @@
 
 import type { ReactNode } from "react";
 
-import { Check, ChevronDown, Loader2, Square, X } from "lucide-react";
+import { Check, ChevronDown, Square, X } from "lucide-react";
 
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { cn } from "@/core/utils/cn";
 
 export type ActivityTimelineStatus = "running" | "done" | "error" | "cancelled";
@@ -15,8 +16,7 @@ export const ACTIVITY_TIMELINE_LINE_CLASS = cn(
 );
 
 function ActivityStatusIcon({ className, status }: { className?: string; status: ActivityTimelineStatus }) {
-  if (status === "running")
-    return <Loader2 aria-hidden="true" className={cn("size-3.5 animate-spin motion-reduce:animate-none", className)} />;
+  if (status === "running") return <ButtonSpinner className={cn("size-3.5", className)} />;
   if (status === "error") return <X aria-hidden="true" className={cn("size-3.5", className)} />;
   if (status === "cancelled") return <Square aria-hidden="true" className={cn("size-3.5", className)} />;
   return <Check aria-hidden="true" className={cn("size-3.5", className)} />;

@@ -23,6 +23,7 @@ type Props = Omit<
   id: string;
   label?: string | null;
   required?: boolean;
+  error?: string;
   value?: number;
   onValueChange?: (value: number | undefined) => void;
   className?: string;
@@ -39,6 +40,7 @@ export const FormNumberInput = observer(
     id,
     label,
     required,
+    error,
     value: controlledValue,
     onValueChange,
     className,
@@ -58,7 +60,7 @@ export const FormNumberInput = observer(
     const intlStore = useHydratedIntlStore();
     const controlled = onValueChange !== undefined;
 
-    const { hasError, message } = useFormFieldErrors(id);
+    const { hasError, message } = useFormFieldErrors(id, error);
     const { isDisabled, isLocked, isReadOnly } = useTextFieldLock({ disabled, readOnly });
 
     const storeNumber = store?.getValue(id) as number | undefined;

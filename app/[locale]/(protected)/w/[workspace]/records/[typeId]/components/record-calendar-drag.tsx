@@ -39,6 +39,7 @@ import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { addCalendarDays, calendarDateInstant, calendarDayDifference } from "@/features/record-calendar/calendar-date";
 import { editCalendarEntry } from "@/features/record-calendar/calendar-entries";
 import { CALENDAR_KEY_STEPS } from "@/features/record-calendar/calendar-window";
+import { useClickAfterDrag } from "@/hooks/use-click-after-drag";
 
 export type CalendarDragStore = Pick<
   RecordsStore,
@@ -210,7 +211,7 @@ export function CalendarDrag({
   const [active, setActive] = useState<DragData | null>(null);
   const grabDay = useRef<CalendarDate | null>(null);
   const keyboardDay = useRef<CalendarDate | null>(null);
-  const lastDrop = useRef<{ recordId: string; at: number } | null>(null);
+  const clicks = useClickAfterDrag(CLICK_AFTER_DRAG_MS);
   const pointerDrag = useRef(false);
   const dragged = useRef<DragData | null>(null);
   const [collisions] = useState(() => collisionDetection(keyboardDay));
@@ -223,11 +224,8 @@ export function CalendarDrag({
   const byId = new Map(items.map((item) => [item.record.id, item]));
   const fullDate = (date: string) => format.date(calendarDateInstant(date), { dateStyle: "full", timeZone: "UTC" });
 
-  const dataOf = (event: DragMoveEvent | DragEndEvent) =>
-    dragged.current ?? (event.active.data.current as DragData | undefined) ?? null;
-
   const editOf = (event: DragMoveEvent | DragEndEvent): CalendarEdit | null => {
-    const data = dataOf(event);
+    const data = dragged.current;
     const reached = event.collisions?.[0];
     if (!data || !reached) return null;
     const days = calendarDayDifference(grabDay.current ?? data.day, String(reached.id));
@@ -263,24 +261,21 @@ export function CalendarDrag({
   function finish() {
     grabDay.current = null;
     keyboardDay.current = null;
-    if (pointerDrag.current && dragged.current)
-      lastDrop.current = { recordId: dragged.current.recordId, at: Date.now() };
     pointerDrag.current = false;
     dragged.current = null;
     setActive(null);
   }
 
-  const wasDragged = (recordId: string) =>
-    lastDrop.current?.recordId === recordId && Date.now() - lastDrop.current.at < CLICK_AFTER_DRAG_MS;
-
   function cancel() {
     if (active) show(active.recordId, null);
+    if (pointerDrag.current && dragged.current) clicks.cancelled(dragged.current.recordId);
     finish();
   }
 
   async function drop(event: DragEndEvent) {
-    const data = dataOf(event);
+    const data = dragged.current;
     const edit = editOf(event);
+    if (pointerDrag.current && data) clicks.dropped(data.recordId);
     finish();
     const item = data && byId.get(data.recordId);
     if (!data || !item || !edit || (edit.days === 0 && edit.minutes === 0)) {
@@ -302,7 +297,7 @@ export function CalendarDrag({
   const activeItem = active && byId.get(active.recordId);
   const preview = activeItem && editCalendarEntry(activeItem.entry, pending.get(activeItem.record.id), timeZone);
   return (
-    <CalendarDragContext.Provider value={{ pending, wasDragged }}>
+    <CalendarDragContext.Provider value={{ pending, wasDragged: clicks.endsDrag }}>
       <DndContext
         accessibility={{
           screenReaderInstructions: { draggable: t("DataView.calendar.keyboardInstructions") },

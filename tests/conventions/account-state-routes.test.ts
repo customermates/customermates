@@ -49,9 +49,8 @@ describe("guarded account-state route contract", () => {
     expect(registrationBoundary).toContain('target = { type: "createCompany" }');
     expect(actions).toContain("getCompleteOnboardingWizardInteractor().invoke()");
     expect(actions.match(/serializeResult\(/g)).toHaveLength(1);
-    expect(actions.match(/serializeTypedResult\(/g)).toHaveLength(5);
+    expect(actions.match(/serializeTypedResult\(/g)).toHaveLength(4);
     expect(actions).toContain("getRecordDiscoveryAnswerInteractor().invoke(discovery)");
-    expect(actions).toContain("getApplyOnboardingPlaybookInteractor().invoke({ playbook: data.playbook, locale })");
     expect(actions).toContain("getCompleteOnboardingSetupStepInteractor().invoke()");
     expect(actions).toContain("getSaveOnboardingWizardProgressInteractor().invoke(data)");
     expect(page).toContain("getGetOnboardingWizardProgressInteractor().invoke()");
@@ -63,7 +62,7 @@ describe("guarded account-state route contract", () => {
     expect(registerInteractor).toContain('resolution.state !== "unregistered"');
     expect(registerInteractor).toContain("email: resolution.sessionUser.email");
     expect(completeInteractor).toContain('resolution.state !== "onboarding"');
-    expect(completeInteractor).toContain('data: { redirectTo: "/" as const }');
+    expect(completeInteractor).toContain('redirectTo: importPath ? withWorkspaceHref(importPath, user.company?.slug) : "/"');
     expect(completeWikiStepInteractor).toContain('resolution.state !== "onboarding"');
     expect(completeWikiStepInteractor).toContain("user.role?.isSystemRole");
   });

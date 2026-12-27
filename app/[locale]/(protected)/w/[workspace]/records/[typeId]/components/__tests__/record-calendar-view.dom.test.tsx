@@ -285,28 +285,16 @@ describe("record calendar view", () => {
 
   it("moves a record to the day it is dropped on through the store", async () => {
     const store = fakeStore();
-    render(store);
+    const { host } = render(store);
     expect(spy.droppables.every((droppable) => !droppable.disabled)).toBe(true);
-    await act(async () => {
-      await Promise.resolve();
-      spy.onDragEnd?.({
-        active: { id: "a:2026-10-16:move", data: { current: { recordId: "a", edge: "move", day: "2026-10-16" } } },
-        ...reached("2026-10-22"),
-      } as unknown as DragEndEvent);
-    });
+    await drag(grabAt(host, "2026-10-16", "a"), "2026-10-16", "2026-10-22", "move", "a");
     expect(store.moveCalendarRecord).toHaveBeenCalledWith(expect.objectContaining({ id: "a" }), move(6));
   });
 
   it("ignores a drop on the same day and keeps read-only records out of drag and drop", async () => {
     const store = fakeStore();
     const { host, onOpenRecord } = render(store);
-    await act(async () => {
-      await Promise.resolve();
-      spy.onDragEnd?.({
-        active: { id: "a:2026-10-16:move", data: { current: { recordId: "a", edge: "move", day: "2026-10-16" } } },
-        ...reached("2026-10-16"),
-      } as unknown as DragEndEvent);
-    });
+    await drag(grabAt(host, "2026-10-16", "a"), "2026-10-16", "2026-10-16", "move", "a");
     expect(store.moveCalendarRecord).not.toHaveBeenCalled();
     expect(spy.draggables.find((draggable) => draggable.id.startsWith("e:"))?.disabled).toBe(true);
     const readOnly = must(host.querySelector<HTMLElement>('[data-calendar-entry="e"]'));
@@ -335,16 +323,22 @@ describe("record calendar view", () => {
     expect(openedRecords(onOpenRecord)).toEqual(["b", "a"]);
   });
 
-  it("keeps an entry closed right after its move was cancelled", () => {
+  it("keeps an entry closed when its move is cancelled, however long the button is held", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
     const { host, onOpenRecord } = render(fakeStore());
     const active = { id: "a:2026-10-16:move", data: { current: { recordId: "a", edge: "move", day: "2026-10-16" } } };
     const activatorEvent = grabAt(host, "2026-10-16", "a");
 
     act(() => spy.onDragStart?.({ active, activatorEvent } as unknown as DragStartEvent));
     act(() => spy.onDragCancel?.());
+    vi.advanceTimersByTime(2000);
+    window.dispatchEvent(new MouseEvent("pointerup"));
     clickEntry(host, "a");
-
     expect(onOpenRecord).not.toHaveBeenCalled();
+
+    window.dispatchEvent(new MouseEvent("pointerdown"));
+    clickEntry(host, "a");
+    expect(openedRecords(onOpenRecord)).toEqual(["a"]);
   });
 
   it("opens an entry right after it was moved with the keyboard", async () => {
@@ -573,6 +567,31 @@ describe("record calendar view", () => {
     const store = fakeStore({ calendarRange: null });
     render(store);
     expect(store.refreshQuery).toHaveBeenCalledOnce();
+  });
+
+  it("says the day of a cell, which only a cell with a role does", () => {
+    const { host } = render(fakeStore());
+
+    const day = must(host.querySelector<HTMLElement>('[data-calendar-day="2026-10-21"]'));
+    expect(day.getAttribute("role")).toBe("group");
+    expect(day.getAttribute("aria-label")).toContain("21");
+  });
+
+  it("writes the span once: in its own header, or in the heading of the page around it", () => {
+    const own = render(fakeStore()).host;
+    expect(own.querySelectorAll("h2")).toHaveLength(1);
+    expect(must(own.querySelector("section")).getAttribute("aria-labelledby")).toBe(own.querySelector("h2")?.id);
+
+    const inPage = mount(
+      createElement(RecordCalendarView, {
+        headingId: "span-of-the-page",
+        store: fakeStore() as unknown as RecordsStore,
+        recordName: (record: RecordRow) => record.id,
+        onOpenRecord: vi.fn(),
+      }),
+    );
+    expect(inPage.querySelectorAll("h2")).toHaveLength(0);
+    expect(must(inPage.querySelector("section")).getAttribute("aria-labelledby")).toBe("span-of-the-page");
   });
 
   it("steps by month and returns to today", () => {

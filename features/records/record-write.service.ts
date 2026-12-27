@@ -26,7 +26,7 @@ import { unwindFailure } from "@/core/validation/failure-unwind";
 import { MAX_RICH_TEXT_JSON_SIZE } from "@/core/validation/rich-text-document";
 import { sha256Hex } from "@/core/utils/hmac";
 import { parseMarkdownToJSON, serializeJSONToMarkdown } from "@/core/rich-text/markdown";
-import { normalizeRecordScalar, sameRecordResult } from "./record-value-normalization";
+import { normalizeRecordScalar } from "./record-value-normalization";
 import { valueResult } from "./calculation";
 import { decodeRecordValue } from "./record-storage";
 import { expressionOwnLinks } from "./record-model-validation";
@@ -42,6 +42,7 @@ import { sameAddressParts, unverifiedRecordAddress } from "./record-address";
 import { AddressCheckService } from "@/features/addresses/address-check.service";
 import { isBlockingAddressIssue } from "@/features/addresses/address-check";
 import { addressWarnings, mergeRecordWriteWarnings, type FieldAddressIssues } from "./record-address-warnings";
+import { sameRecordResult } from "./record-value-equality";
 
 export type RecordCreationGate = {
   admitRecords(adding: number): Promise<Record<string, string | number> | null>;

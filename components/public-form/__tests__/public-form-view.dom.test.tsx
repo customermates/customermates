@@ -130,6 +130,47 @@ describe("a refresh of the page while a visitor fills in the form", () => {
   });
 });
 
+describe("the text fields of a public form", () => {
+  const texts: PublicFormModel = {
+    ...FORM,
+    person: { emailLabel: "Email", nameLabel: "Your name" },
+    consent: null,
+    fields: [
+      { ...FORM.fields[0], required: false },
+      { ...FORM.fields[0], fieldId: NOTE_FIELD, required: false, valueType: "richText" },
+    ],
+  };
+  const locks = () =>
+    ["public-form-email", "public-form-name", ...[NAME_FIELD, NOTE_FIELD].map((id) => `public-form-field-${id}`)].map(
+      (id) => {
+        const field = container.querySelector<HTMLInputElement>(`#${id}`);
+        return [field?.disabled, field?.readOnly];
+      },
+    );
+
+  it("keep the cursor while the answers are sent", async () => {
+    await renderView({ form: texts, onSubmit: () => new Promise(() => {}) });
+    await act(async () => {
+      const email = container.querySelector<HTMLInputElement>("#public-form-email");
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(email, "vera@example.com");
+      email?.dispatchEvent(new Event("input", { bubbles: true }));
+      await Promise.resolve();
+    });
+    await act(async () => {
+      container.querySelector("form")?.requestSubmit();
+      await Promise.resolve();
+    });
+
+    expect(container.querySelector("#public-form-submit")?.textContent).toBe("PublicForm.sending");
+    expect(locks()).toEqual(Array(4).fill([false, true]));
+  });
+
+  it("are switched off where a form is only shown", async () => {
+    await renderView({ form: texts });
+    expect(locks()).toEqual(Array(4).fill([true, false]));
+  });
+});
+
 describe("PublicFormView page", () => {
   it("puts the workspace, the title, the questions, the visible consent text and the button into one card", async () => {
     await renderView();
@@ -341,6 +382,13 @@ describe("PublicFormView answers", () => {
 
     expect(container.querySelector<HTMLInputElement>(`#public-form-field-${NAME_FIELD}`)?.value).toBe("");
     expect(container.querySelector("#public-form-submit")).not.toBeNull();
+
+    fill();
+    await submit();
+    const [first, second] = onSubmit.mock.calls.map(([input]) => (input as { fillId?: string }).fillId);
+    expect(first).toMatch(/^[0-9a-f-]{36}$/u);
+    expect(second).toMatch(/^[0-9a-f-]{36}$/u);
+    expect(second).not.toBe(first);
   });
 
   it.each([

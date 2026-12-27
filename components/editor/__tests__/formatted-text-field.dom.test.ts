@@ -193,6 +193,21 @@ describe("FormattedTextField", () => {
     expect(field.querySelector("[data-formatting-toolbar]")).not.toBeNull();
   });
 
+  it("leaves the keyboard on the button that started the editing, so its window stays open", async () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    const field = await renderField(host);
+    const link = field.querySelector<HTMLElement>("button[aria-label='Editor.link']");
+    if (!link) throw new Error("Missing link button");
+    act(() => link.focus());
+
+    await dispatch(link, new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+    await act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
+
+    expect(field.dataset.state).toBe("editing");
+    expect(document.activeElement).toBe(link);
+  });
+
   it("measures overflow only while collapsed, so typing queues no overflow updates", async () => {
     const observers: FakeResizeObserver[] = [];
     class FakeResizeObserver {

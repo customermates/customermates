@@ -14,7 +14,7 @@ import { fieldDescribedBy } from "./field-ids";
 import { useAppForm } from "./form-context";
 import { FormFieldNotes } from "./form-field-notes";
 import { FormLabel } from "./form-label";
-import { useFormFieldErrors } from "./use-form-field";
+import { useFormFieldErrors, useTextFieldLock } from "./use-form-field";
 
 type Props = {
   id: string;
@@ -50,6 +50,7 @@ export const FormAccentColor = observer(function FormAccentColor({
   const normalized = value.trim().toLowerCase();
   const valid = normalized === "" || isBrandColor(normalized);
   const { hasError, message } = useFormFieldErrors(id, valid ? undefined : t("Common.errors.emailLinkColourInvalid"));
+  const { isDisabled, isReadOnly } = useTextFieldLock({ readOnly: !editable });
   const isLoading = Boolean(store?.isLoading);
 
   return (
@@ -65,11 +66,11 @@ export const FormAccentColor = observer(function FormAccentColor({
             aria-invalid={hasError}
             autoComplete="off"
             className="pr-10 font-mono"
-            disabled={isLoading}
+            disabled={isDisabled}
             id={idPrefix}
             maxLength={7}
             placeholder={placeholder}
-            readOnly={!editable || Boolean(store?.isReadOnly)}
+            readOnly={isReadOnly}
             spellCheck={false}
             value={value}
             onChange={(event) => store?.onChange(id, event.target.value)}

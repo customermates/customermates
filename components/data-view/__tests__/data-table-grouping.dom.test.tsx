@@ -106,6 +106,7 @@ function store(overrides: Partial<BaseDataViewStore<Item>> = {}): BaseDataViewSt
     isGroupCollapsed: () => false,
     canCreateInGroup: () => false,
     isItemSelectable: () => true,
+    itemName: () => null,
     isRefreshing: false,
     items: ITEMS,
     groupingResult: groupingResult(),

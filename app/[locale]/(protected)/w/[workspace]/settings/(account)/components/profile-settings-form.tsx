@@ -14,6 +14,7 @@ import { AppForm } from "@/components/forms/form-context";
 import { FormInput } from "@/components/forms/form-input";
 import { FormSelect } from "@/components/forms/form-select";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
+import { SettingsPanel, SettingsPanelField } from "@/components/shared/settings-panel";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useSetTopBarActions } from "@/app/components/topbar-actions-context";
 import { usePathname } from "@/i18n/navigation";
@@ -117,27 +118,41 @@ const ProfileSettingsFormContent = observer(({ codeInServerLog, userDetails, ema
         });
       }}
     >
-      <div className="flex flex-col gap-6">
-        <UserDetailsAvatar
-          avatarUrl={savedState.avatarUrl ?? userDetails.avatarUrl ?? undefined}
-          email={userStore.user?.email ?? userDetails.email}
-          emailVerified={emailVerified}
-          firstName={savedState.firstName || userDetails.firstName}
-          lastName={savedState.lastName || userDetails.lastName}
-          roleIsSystemRole={userStore.user?.role?.isSystemRole ?? userDetails.roleIsSystemRole}
-          roleName={userStore.user?.role?.name ?? userDetails.roleName ?? ""}
-          status={userStore.user?.status ?? userDetails.status}
-        />
+      <SettingsPanel
+        description={t("UserSettingsForm.profile.description")}
+        id="settings-profile-details"
+        title={t("UserSettingsForm.profile.title")}
+      >
+        <SettingsPanelField>
+          <UserDetailsAvatar
+            avatarUrl={savedState.avatarUrl ?? userDetails.avatarUrl ?? undefined}
+            email={userStore.user?.email ?? userDetails.email}
+            emailVerified={emailVerified}
+            firstName={savedState.firstName || userDetails.firstName}
+            lastName={savedState.lastName || userDetails.lastName}
+            roleIsSystemRole={userStore.user?.role?.isSystemRole ?? userDetails.roleIsSystemRole}
+            roleName={userStore.user?.role?.name ?? userDetails.roleName ?? ""}
+            status={userStore.user?.status ?? userDetails.status}
+          />
+        </SettingsPanelField>
 
-        <div className="flex flex-col gap-4">
-          <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
-            <FormInput required id="firstName" inputId="settings-profile-first-name" />
+        <SettingsPanelField className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <FormInput required id="firstName" inputId="settings-profile-first-name" />
 
-            <FormInput required id="lastName" inputId="settings-profile-last-name" />
-          </div>
+          <FormInput required id="lastName" inputId="settings-profile-last-name" />
+        </SettingsPanelField>
 
+        <SettingsPanelField>
           <FormInput id="avatarUrl" inputId="settings-profile-avatar-url" />
+        </SettingsPanelField>
+      </SettingsPanel>
 
+      <SettingsPanel
+        description={t("UserSettingsForm.preferences.description")}
+        id="settings-profile-preferences"
+        title={t("UserSettingsForm.preferences.title")}
+      >
+        <SettingsPanelField>
           <FormSelect
             required
             description={t("UserSettingsForm.displayLanguageHint")}
@@ -146,7 +161,9 @@ const ProfileSettingsFormContent = observer(({ codeInServerLog, userDetails, ema
             items={displayLanguageItems}
             label={t("Common.inputs.displayLanguage")}
           />
+        </SettingsPanelField>
 
+        <SettingsPanelField>
           <FormSelect
             required
             description={t("UserSettingsForm.formattingLocaleHint")}
@@ -155,7 +172,9 @@ const ProfileSettingsFormContent = observer(({ codeInServerLog, userDetails, ema
             items={formattingLocaleItems}
             label={t("Common.inputs.formattingLocale")}
           />
+        </SettingsPanelField>
 
+        <SettingsPanelField>
           <FormSelect
             required
             id="theme"
@@ -163,10 +182,10 @@ const ProfileSettingsFormContent = observer(({ codeInServerLog, userDetails, ema
             items={themeItems}
             label={t("Common.inputs.theme")}
           />
-        </div>
+        </SettingsPanelField>
+      </SettingsPanel>
 
-        <UnsavedChangesBar anchorScope="settings-profile" placement="sticky" store={store} />
-      </div>
+      <UnsavedChangesBar anchorScope="settings-profile" placement="sticky" store={store} />
     </AppForm>
   );
 });

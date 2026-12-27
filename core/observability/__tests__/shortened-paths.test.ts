@@ -23,7 +23,7 @@ describe("our addresses in an error report", () => {
   });
 
   it.each([
-    "https://app.test/_next/static/chunks/app/[locale]/(public)/f/[token]/page-1a2b.js",
+    "https://app.test/_next/static/chunks/app/[locale]/(visitor)/f/[token]/page-1a2b.js",
     "https://app.test/_next/static/chunks/app/[locale]/(public)/auth/reset-password/page-1a2b.js",
     "/var/task/.next/server/app/[locale]/(public)/auth/reset-password/page.js",
     "webpack-internal:///(ssr)/./app/hooks/use-mobile.ts",

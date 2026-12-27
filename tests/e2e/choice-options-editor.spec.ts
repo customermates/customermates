@@ -170,7 +170,13 @@ test("reorders choice options by drag and keyboard and edits attribute columns",
   await openDrawerTab(page, "Options");
   const editor = drawer.locator("[data-option-editor]");
   await expect(editor).toBeVisible();
-  expect(await editor.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+  const pushedSideways = await editor.evaluate((element) => {
+    let frame = element.parentElement;
+    while (frame && !/auto|scroll/u.test(getComputedStyle(frame).overflowY)) frame = frame.parentElement;
+    if (!frame) throw new Error("The editor lies in no frame that scrolls");
+    return frame.scrollWidth - frame.clientWidth;
+  });
+  expect(pushedSideways).toBe(0);
   const name = await drawer.locator('[id="choices.options.0.label"]').boundingBox();
   const cell = await drawer.getByRole("textbox", { name: "Short code", exact: true }).first().boundingBox();
   if (!name || !cell) throw new Error("Missing option row controls");

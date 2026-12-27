@@ -8,10 +8,10 @@ import { FilterOperatorKey } from "@/core/base/base-query-builder";
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operators";
 import type { RecordModel, RecordRef } from "@/features/records/record-model.schema";
 import type { RecordAccessMap } from "@/features/records/record-query.schema";
-import { recordReadPredicate } from "@/features/records/record-query";
 import { recordChannelsTypeIds } from "@/features/records/record-channels";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { parseRecordReferenceKey } from "@/features/records/record-reference-key";
+import { recordReadPredicate } from "@/features/records/record-read-predicate";
 import { parseEmailFolderFilterValue } from "../inbox/messaging-filter-options.schema";
 
 const SUPPORTED_FIELDS = [

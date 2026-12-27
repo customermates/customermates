@@ -508,6 +508,19 @@ describe("workspace setup compiler", () => {
     });
   });
 
+  it("starts the days, weeks and months of a chart at midnight where the person is", async () => {
+    const { plan, prepared, resolver } = await build(saasPlan);
+    const widgets = compileSetupDashboard(plan, resolver, prepared.model, {
+      setupId: SETUP_ID,
+      expectedRevision: prepared.model.revision,
+      timeZone: "Europe/Berlin",
+    });
+    if (!widgets.ok) throw new Error(JSON.stringify(widgets.issues));
+    const groupings = (widgets.data as RecordWidgetInput[]).flatMap(({ measure }) => measure?.groupBy ?? []);
+    expect(groupings.some((groupBy) => groupBy.dateInterval)).toBe(true);
+    for (const { dateInterval, timeZone } of groupings) expect(timeZone).toBe(dateInterval && "Europe/Berlin");
+  });
+
   it("builds calendar, map and activity widgets in the seeded four, three, three shape", async () => {
     const { plan, prepared, resolver } = await build(agencyDashboardPlan);
     const widgets = compileSetupDashboard(plan, resolver, prepared.model, {
