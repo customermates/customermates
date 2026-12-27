@@ -16,6 +16,7 @@ import { useAfterTopBarMenu } from "@/components/shared/top-bar-menu";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
+import { cn } from "@/core/utils/cn";
 import { copyToClipboard } from "@/core/utils/clipboard";
 
 import { ShareViewDialog } from "./share-view-dialog";
@@ -28,12 +29,12 @@ export function shareableView(views: readonly DataViewChipDto[], activeViewKey: 
 
 type PublicFormSummary = { status: "loading" } | { status: "none" } | { status: "ready"; form: PublicFormDto };
 
-function MenuRow({ title, description }: { title: string; description: string }) {
+function MenuRow({ title, description, address }: { title: string; description: string; address?: boolean }) {
   return (
     <span className="flex min-w-0 flex-1 flex-col">
-      <span className="truncate">{title}</span>
+      <span>{title}</span>
 
-      <span className="truncate text-xs text-muted-foreground" data-share-menu-description="">
+      <span className={cn("text-xs text-muted-foreground", address && "truncate")} data-share-menu-description="">
         {description}
       </span>
     </span>
@@ -94,7 +95,7 @@ const PublicFormItems = observer(function PublicFormItems({ typeId, onOpen }: { 
         >
           <Link2 className="size-4" />
 
-          <MenuRow description={form.url} title={t("PublicForm.dialog.copyLink")} />
+          <MenuRow address description={form.url} title={t("PublicForm.dialog.copyLink")} />
         </DropdownMenuItem>
       ) : null}
     </>

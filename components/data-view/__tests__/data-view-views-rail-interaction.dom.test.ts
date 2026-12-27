@@ -148,7 +148,7 @@ vi.mock("@/components/ui/dropdown-menu", () => ({
 
 vi.mock("@/app/components/agent-chat/chat-ui", () => ({ focusAgentComposer: vi.fn() }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
-  useHydratedIntlStore: () => ({ formatNumericalShortDate: () => "date" }),
+  useHydratedIntlStore: () => ({ formatDescriptiveShortDate: () => "date" }),
 }));
 vi.mock("@/components/data-view/filter-palette/inputs/use-filter-select-items", () => ({
   useFilterSelectItems: () => ({

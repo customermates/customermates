@@ -192,7 +192,7 @@ const ConnectedAccountRow = observer(({ account }: { account: ConnectedAccountDt
             <span className="flex min-w-0 items-center gap-1 text-xs text-muted-foreground">
               {account.syncing ? <ButtonSpinner className="size-3 shrink-0" /> : null}
 
-              <span className="truncate">{details.join(" · ")}</span>
+              <span className="min-w-0 wrap-anywhere">{details.join(" · ")}</span>
             </span>
           </span>
         </button>

@@ -538,7 +538,7 @@ function GraphEdgeView({ data, source, target }: EdgeProps<GraphEdge>) {
   );
 }
 
-const FIT_VIEW = { padding: 0.08, maxZoom: 1 };
+const FIT_VIEW = { padding: 0.16, maxZoom: 1 };
 
 const focusView = () => ({
   padding: 0.4,
@@ -632,7 +632,7 @@ function ConfigureGraphCanvas({
   const flow = useReactFlow<Node, GraphEdge>();
   const [ready, setReady] = useState(false);
   const [measured, setMeasured] = useState<ReadonlyMap<string, { width: number; height: number }>>(new Map());
-  const { nodes, edges, positions, sublists } = useMemo(() => {
+  const { nodes, edges, labels, positions, sublists } = useMemo(() => {
     const sources = accounts.state === "available" ? accounts.accounts : [];
     const data = configureGraphData(model, catalog, sources, connectPrompt);
     const layout = configureGraphLayout(data, canManage, connectPrompt, measured, direction ?? "TB");
@@ -676,7 +676,13 @@ function ConfigureGraphCanvas({
       if (list.parentId && placement.has(list.parentId))
         sublists.set(list.parentId, [...(sublists.get(list.parentId) ?? []), list.type.id]);
     }
-    return { nodes, edges, positions: placement, sublists };
+    const boxes = [...placement.values()];
+    const labels = routed.flatMap(({ id, source, target, route, anchors }) => {
+      const from = placement.get(source);
+      const to = placement.get(target);
+      return from && to ? [configureEdgeGeometry(route, anchors, from, to, lanes.get(id) ?? 0, boxes).label] : [];
+    });
+    return { nodes, edges, labels, positions: placement, sublists };
   }, [model, catalog, accounts, connectPrompt, canManage, measured, direction, saved]);
   const [flowNodes, setFlowNodes] = useState<Node[]>(nodes);
   useEffect(
@@ -709,9 +715,9 @@ function ConfigureGraphCanvas({
     if (!direction || placed.current === direction || !element) return;
     placed.current = direction;
     void flow
-      .setViewport(configureGraphViewport(positions, element.clientWidth, element.clientHeight))
+      .setViewport(configureGraphViewport(positions, element.clientWidth, element.clientHeight, labels))
       .catch(reportApplicationError);
-  }, [ready, flow, measured, flowNodes, positions, direction]);
+  }, [ready, flow, measured, flowNodes, positions, labels, direction]);
   useEffect(() => {
     if (!ready || !focusedListId || !placed.current) return;
     void flow.fitView({ nodes: [{ id: focusedListId }], ...focusView() }).catch(reportApplicationError);

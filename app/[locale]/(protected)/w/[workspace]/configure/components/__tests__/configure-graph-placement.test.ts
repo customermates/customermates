@@ -146,6 +146,22 @@ describe("configureGraphViewport", () => {
     }
   });
 
+  it("leaves room for the words on a connection that runs beside every list", () => {
+    const positions = new Map([
+      ["a", box(0, 0)],
+      ["b", box(0, 900)],
+    ]);
+    const labels = [
+      { x: -80, y: 500 },
+      { x: 400, y: 500 },
+    ];
+    for (const width of [390, 500]) {
+      const { x, zoom } = configureGraphViewport(positions, width, 700, labels);
+      expect(x + (labels[0].x - 60) * zoom).toBeGreaterThanOrEqual(0);
+      expect(x + (labels[1].x + 60) * zoom).toBeLessThanOrEqual(width);
+    }
+  });
+
   it("fits every list into the canvas on open", () => {
     const positions = new Map([
       ["a", { x: 0, y: 0, width: 300, height: 400 }],

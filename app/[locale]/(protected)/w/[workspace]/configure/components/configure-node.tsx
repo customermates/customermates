@@ -123,7 +123,7 @@ function ConfigureNodeRowContent({ marker, name, detail, kind }: RowContent) {
         {marker}
       </span>
 
-      <span className="min-w-0 flex-1 truncate">
+      <span className="min-w-0 flex-auto truncate">
         <span className="font-medium" data-configure-node-row-name="">
           {name}
         </span>
@@ -131,7 +131,7 @@ function ConfigureNodeRowContent({ marker, name, detail, kind }: RowContent) {
         {detail && <span className="text-muted-foreground"> {detail}</span>}
       </span>
 
-      <span className="shrink-0 text-muted-foreground">{kind}</span>
+      <span className={cn("truncate text-muted-foreground", detail ? "shrink-0" : "min-w-0 shrink-[99]")}>{kind}</span>
     </>
   );
 }

@@ -87,9 +87,9 @@ function RowIcon({ icon: Icon, accent = false }: { icon: LucideIcon; accent?: bo
 function RowText({ title, description }: { title: string; description?: string }) {
   return (
     <span className="flex min-w-0 flex-1 flex-col">
-      <span className="truncate text-sm text-foreground">{title}</span>
+      <span className="line-clamp-2 text-sm text-foreground">{title}</span>
 
-      {description ? <span className="truncate text-xs text-muted-foreground">{description}</span> : null}
+      {description ? <span className="line-clamp-2 text-xs text-muted-foreground">{description}</span> : null}
     </span>
   );
 }

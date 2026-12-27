@@ -289,9 +289,21 @@ const CONFIGURE_GRAPH_MIN_ZOOM = 0.1;
 export const configureGraphMinimumZoom = (nodeCount: number) =>
   nodeCount > 100 ? 0.001 : nodeCount > 10 ? 0.01 : CONFIGURE_GRAPH_MIN_ZOOM;
 
-export function configureGraphViewport(positions: Map<string, ConfigureGraphPosition>, width: number, height: number) {
-  const boxes = [...positions.values()];
-  if (!boxes.length) return { x: 0, y: 0, zoom: 1 };
+export function configureGraphViewport(
+  positions: Map<string, ConfigureGraphPosition>,
+  width: number,
+  height: number,
+  labels: readonly ConfigureGraphPoint[] = [],
+) {
+  const boxes = [
+    ...positions.values(),
+    ...labels.map((label) => ({
+      x: label.x - RELATIONSHIP_CHIP.width / 2,
+      y: label.y - RELATIONSHIP_CHIP.height / 2,
+      ...RELATIONSHIP_CHIP,
+    })),
+  ];
+  if (!positions.size) return { x: 0, y: 0, zoom: 1 };
   const minX = Math.min(...boxes.map((box) => box.x));
   const minY = Math.min(...boxes.map((box) => box.y));
   const graphWidth = Math.max(...boxes.map((box) => box.x + box.width)) - minX;

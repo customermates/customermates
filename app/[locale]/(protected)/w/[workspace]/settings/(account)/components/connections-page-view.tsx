@@ -87,7 +87,6 @@ const ConnectionsPageViewContent = observer(({ inbox, api }: Props) => {
           idPrefix="connections"
           items={items.map((item) => ({ ...item, controls: false as const }))}
           label={t("Connections.filterLabel")}
-          listClassName="max-sm:flex max-sm:overflow-x-auto max-sm:[scrollbar-width:none] max-sm:[&>*]:flex-[1_0_auto]"
           value={section}
           onValueChange={setSection}
         />
