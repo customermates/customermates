@@ -41,7 +41,10 @@ export function ShellHeader({ children, actions, navigationDisabled = false }: P
 
         {children && (
           <>
-            <Separator className="bg-border sm:mr-2 data-[orientation=vertical]:h-4" orientation="vertical" />
+            <Separator
+              className="bg-border has-[+[data-narrow-hidden]]:max-[22.5rem]:hidden sm:mr-2 data-[orientation=vertical]:h-4"
+              orientation="vertical"
+            />
 
             {children}
           </>

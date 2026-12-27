@@ -79,4 +79,15 @@ describe("DocsTopBar", () => {
     render();
     expect(docsRoot()?.className).not.toContain("max-lg:hidden");
   });
+
+  it("leaves a page's own name out on the narrowest phones, but never the name of the start page", () => {
+    render();
+    expect(container.querySelector("nav")?.hasAttribute("data-narrow-hidden")).toBe(true);
+
+    state.pathname = "/en/docs";
+    act(() => root.unmount());
+    root = createRoot(container);
+    render();
+    expect(container.querySelector("nav")?.hasAttribute("data-narrow-hidden")).toBe(false);
+  });
 });

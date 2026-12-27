@@ -23,6 +23,7 @@ export function HubPagination({ basePath, label, nextLabel, page, pageCount, pre
   if (pageCount < 2) return null;
 
   const model = hubPagerModel(page, pageCount);
+  const roomForNumbers = !model.previousPage || !model.nextPage;
 
   return (
     <nav aria-label={label} className="w-full">
@@ -45,12 +46,12 @@ export function HubPagination({ basePath, label, nextLabel, page, pageCount, pre
           return (
             <Fragment key={number}>
               {previousNumber !== undefined && number - previousNumber > 1 ? (
-                <li aria-hidden="true" className="px-1 text-subdued max-sm:hidden">
+                <li aria-hidden="true" className={cn("px-1 text-subdued", !roomForNumbers && "max-sm:hidden")}>
                   …
                 </li>
               ) : null}
 
-              <li className={cn(number !== page && pageCount > 2 && "max-sm:hidden")}>
+              <li className={cn(number !== page && !roomForNumbers && "max-sm:hidden")}>
                 {number === page ? (
                   <span
                     aria-current="page"

@@ -58,7 +58,11 @@ export function DocsTopBar({ appMode }: { appMode: AppMode }) {
         </div>
       }
     >
-      <Breadcrumb aria-label={t("Common.ariaLabels.breadcrumb")} className="min-w-0">
+      <Breadcrumb
+        aria-label={t("Common.ariaLabels.breadcrumb")}
+        className={cn("min-w-0", hasPageTitle && "max-[22.5rem]:hidden")}
+        data-narrow-hidden={hasPageTitle ? "" : undefined}
+      >
         <BreadcrumbList className="flex-nowrap">
           <BreadcrumbItem className={cn("shrink-0", hasPageTitle && "max-lg:hidden")}>
             {activeTitle ? (
@@ -74,7 +78,7 @@ export function DocsTopBar({ appMode }: { appMode: AppMode }) {
             <>
               <BreadcrumbSeparator className="shrink-0 max-lg:hidden" />
 
-              <BreadcrumbItem className="min-w-0 max-[22.5rem]:hidden">
+              <BreadcrumbItem className="min-w-0">
                 <BreadcrumbPage className="truncate">{activeTitle}</BreadcrumbPage>
               </BreadcrumbItem>
             </>
