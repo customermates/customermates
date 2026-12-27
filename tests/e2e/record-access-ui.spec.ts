@@ -346,10 +346,7 @@ test("admits an assigned-record writer and separately delegates schema configura
     await assignmentField
       .locator('[data-slot="badge"]')
       .filter({ hasText: "Secondary Browser User" })
-      .getByRole("button", {
-        name: englishMessages.Common.actions.remove,
-        exact: true,
-      })
+      .locator("[data-remove-selection]")
       .click();
     await administratorEditor
       .getByRole("button", { name: "Save", exact: true })

@@ -21,7 +21,7 @@ vi.mock("@/i18n/navigation", () => ({
   IntlLink: ({ children, ...props }: { children: ReactNode; href: string }) => createElement("a", props, children),
 }));
 
-import { AppModal } from "@/components/modal/app-modal";
+import { AppModal, AppModalName } from "@/components/modal/app-modal";
 
 type TestAppModalProps = Omit<ComponentProps<typeof AppModal>, "children"> & { children?: ReactNode };
 const TestAppModal = AppModal as ComponentType<TestAppModalProps>;
@@ -74,6 +74,30 @@ afterEach(() => {
   document.body.replaceChildren();
   document.body.style.pointerEvents = "";
   vi.unstubAllGlobals();
+});
+
+describe("AppModalName", () => {
+  it.each([
+    ["sheet", true, true],
+    ["dialog", false, true],
+    ["drawer", false, false],
+  ])("names the %s and leaves the only heading to the content", (_surface, sheet, isWide) => {
+    surface.isWide = isWide;
+    act(() => {
+      reactRoot.render(
+        createElement(
+          TestAppModal,
+          { open: true, sheet, title: "Deal", titleInContent: true, onClose: vi.fn() },
+          createElement(AppModalName, null, "Deal"),
+          createElement("h2", null, "Deal"),
+        ),
+      );
+    });
+
+    const name = document.getElementById(dialog().getAttribute("aria-labelledby") ?? "");
+    expect(name?.textContent).toBe("Deal");
+    expect(dialog().querySelectorAll("h1, h2, h3, [role='heading']")).toHaveLength(1);
+  });
 });
 
 describe("AppModal initial focus with a header action rail", () => {

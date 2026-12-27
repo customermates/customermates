@@ -124,12 +124,11 @@ describe("the resize handle of the last column", () => {
 });
 
 describe("the name of a column head", () => {
-  it("is the column alone, with the help for its width on the handle", () => {
+  it("is the column alone, without the words of the resize handle", () => {
     const head = render().querySelector("thead th");
     expect(head?.getAttribute("aria-label")).toBe("Name");
+    expect(head?.textContent).toBe("Name");
     const handle = head?.querySelector('[data-slot="column-resize-handle"]');
     expect(handle?.getAttribute("aria-label")).toBe("DataView.resizeColumn");
-    const help = head?.querySelector(`[id="${handle?.getAttribute("aria-describedby")}"]`);
-    expect(help?.textContent).toBe("DataView.resizeColumnHelp");
   });
 });

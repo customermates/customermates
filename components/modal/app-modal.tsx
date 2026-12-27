@@ -42,6 +42,16 @@ export function AppModalTitle({ className, children }: { className?: string; chi
   return <Title className={className}>{children}</Title>;
 }
 
+export function AppModalName({ children }: { children: ReactNode }) {
+  const surface = useContext(AppModalSurfaceContext);
+  const Title = surface === "sheet" ? SheetTitle : surface === "drawer" ? DrawerTitle : DialogTitle;
+  return (
+    <Title asChild>
+      <span className="sr-only">{children}</span>
+    </Title>
+  );
+}
+
 export type ModalSize = "sm" | "md" | "lg" | "xl" | "3xl" | "5xl";
 
 const sizeClassMap: Record<ModalSize, string> = {

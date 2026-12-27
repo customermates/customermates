@@ -153,7 +153,7 @@ test("operator labels stay consistent through lists, modals, filters, exports, a
       for (const section of ["workspaces", "users", "audit"]) {
         await page.goto(publicPath(`/operator/${section}`));
         await expect(page.getByText(firstLabel, { exact: true }).first()).toBeVisible();
-        const resize = page.getByRole("button", { name: /^Resize Workspace column\./ });
+        const resize = page.getByRole("button", { name: "Resize Workspace column", exact: true });
         await expectHydrated(resize);
         await resize.focus();
         await expect(resize).toBeFocused();

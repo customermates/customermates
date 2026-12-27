@@ -3,7 +3,7 @@
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import type { RecordEditorStore } from "./record-editor.store";
-import { AppModal } from "@/components/modal/app-modal";
+import { AppModal, AppModalName } from "@/components/modal/app-modal";
 import { DiscardChangesDialog } from "@/components/modal/confirm-dialog";
 import { RecordEditorContent } from "./record-editor-content";
 import { useRootStore } from "@/core/stores/root-store.provider";
@@ -18,6 +18,9 @@ export const RecordEditor = observer(function RecordEditorDrawer({ store }: { st
   const root = useRootStore();
   useNavigationGuard(store, store.isOpen);
   const typeLabel = store.type?.label ?? t("RecordModel.record");
+  const title = store.record
+    ? recordDisplayName(store.titleResult, typeLabel, t)
+    : t("RecordModel.newRecord", { type: typeLabel });
   function requestClose() {
     const compose = root.threadComposeStore;
     if (compose.sourceContextKey === store.channelComposeKey && compose.isLoading) return;
@@ -49,13 +52,12 @@ export const RecordEditor = observer(function RecordEditorDrawer({ store }: { st
         focusReturnTarget={store.focusReturnTarget}
         initialFocus={store.record ? undefined : FIRST_FIELD}
         open={store.isOpen}
-        title={
-          store.record
-            ? recordDisplayName(store.titleResult, typeLabel, t)
-            : t("RecordModel.newRecord", { type: typeLabel })
-        }
+        title={title}
+        titleInContent={Boolean(store.record)}
         onClose={requestClose}
       >
+        {store.record && <AppModalName>{title}</AppModalName>}
+
         <RecordEditorContent renderEditor={(child) => <RecordEditor store={child} />} store={store} />
       </AppModal>
 

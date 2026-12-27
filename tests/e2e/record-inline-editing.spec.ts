@@ -287,15 +287,22 @@ test("record drawer shows an unsaved-changes bar only while edits are pending an
   expect(errors).toEqual([]);
 });
 
-test("record drawer takes focus without a browser outline while controls keep the focus ring", async ({
+test("a new record starts in its name, an open one on its window without a browser outline, and controls keep the focus ring", async ({
   page,
   companyId,
 }) => {
   const typeId = presetId(companyId, "organization");
+  const name = `Focus ${randomUUID().slice(0, 8)}`;
   await page.goto(companyPath(companyId, `/records/${typeId}`));
   await page.locator("#records-add").click();
   const drawer = page.locator('[role="dialog"][data-state="open"]');
-  await expect(drawer).toBeVisible();
+  const nameInput = drawer.getByRole("textbox", { name: "Name", exact: false });
+  await expect(nameInput).toBeFocused();
+  await nameInput.fill(name);
+  await drawer.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(drawer).not.toBeVisible();
+  await openRecordDetails(page, name);
+  await expect(drawer).toHaveAccessibleName(name);
   await expect(drawer).toBeFocused();
   await expect
     .poll(() =>
@@ -1494,7 +1501,7 @@ test("short chips stay readable and long chips truncate across table, card and p
       }
       const target = page.locator(`[data-inline-edit="${choice.id}"]:visible`).filter({ hasText: longLabel }).first();
       if (mode === "row" && width >= 820) {
-        const resize = page.getByRole("button", { name: /^Resize Choice column\./ });
+        const resize = page.getByRole("button", { name: "Resize Choice column", exact: true });
         await resize.press("Home");
         for (let step = 0; step < 3; step++) await resize.press("Shift+ArrowRight");
         await expect
