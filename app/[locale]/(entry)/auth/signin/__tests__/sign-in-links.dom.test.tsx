@@ -114,4 +114,21 @@ describe("the pages behind the links of the sign-in form", () => {
     expect(fetchedInView).toContain("/auth/signup?utm_source=google");
     expect(fetchedInView).not.toContain("/auth/signup");
   });
+
+  it("take the way back to the app that asked for the sign-in along, and no other page", async () => {
+    const authorize = "/api/auth/mcp/authorize?client_id=abc&prompt=consent";
+    await openSignIn("/en/auth/signin");
+    await answer({ callbackURL: authorize });
+    letPageRest();
+    expect(fetchedInView).toContain(`/auth/signup?callbackURL=${encodeURIComponent(authorize)}`);
+
+    fetchedInView.length = 0;
+    await openSignIn("/en/auth/signin");
+    act(() => root.unmount());
+    root = createRoot(container);
+    await openSignIn("/en/auth/signin");
+    await answer({ callbackURL: "/en/w/studio/dashboard" });
+    letPageRest();
+    expect(fetchedInView).toContain("/auth/signup");
+  });
 });

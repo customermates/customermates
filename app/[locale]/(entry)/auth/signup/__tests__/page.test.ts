@@ -68,4 +68,15 @@ describe("SignUpPage invitation", () => {
     expect(result.props.children.props.inviterName).toBeUndefined();
     expect(result.props.children.props.workspaceName).toBeUndefined();
   });
+
+  it("passes on only a way back it knows, and none beside an invitation", async () => {
+    const formFor = async (callbackURL: string) =>
+      (await SignUpPage({ searchParams: Promise.resolve({ callbackURL }) })).props.children.props;
+
+    expect((await formFor("/connect-agent")).callbackURL).toBeUndefined();
+
+    mocks.resolveOnboardingIntent.mockResolvedValue({ status: "absent" });
+    expect((await formFor("/connect-agent")).callbackURL).toBe("/connect-agent");
+    expect((await formFor("https://example.com/connect-agent")).callbackURL).toBeUndefined();
+  });
 });

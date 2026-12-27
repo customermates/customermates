@@ -60,6 +60,15 @@ describe("VerifyEmailCodeInteractor", () => {
     expect(forgetPendingSignup).toHaveBeenCalledOnce();
   });
 
+  it("names the way back to the app that started the sign-up, and no other address", async () => {
+    const authorize = "/api/auth/mcp/authorize?client_id=abc&prompt=consent";
+    const back = buildInteractor(null, { ...newSignup, callbackURL: authorize });
+    const elsewhere = buildInteractor(null, { ...newSignup, callbackURL: "/auth/invitation?intent=signed.intent" });
+
+    await expect(back.interactor.invoke({ code: "123456" })).resolves.toEqual({ ok: true, next: authorize });
+    await expect(elsewhere.interactor.invoke({ code: "123456" })).resolves.toEqual({ ok: true });
+  });
+
   it("checks no code for an address whose sign-up is not a fresh one, so older unconfirmed accounts cannot be guessed into", async () => {
     const { interactor, verifyEmailCode, isFreshPendingSignup } = buildInteractor(null, newSignup);
     isFreshPendingSignup.mockResolvedValue(false);

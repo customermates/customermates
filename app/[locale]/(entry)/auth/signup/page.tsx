@@ -10,6 +10,7 @@ import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { requireUnauthenticated } from "@/features/auth/next/require";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
 import { enabledSocialProviders } from "@/features/auth/better-auth";
+import { signUpWayBack } from "@/features/auth/sign-up-way-back";
 import { CenteredCardPage } from "@/components/shared/centered-card-page";
 import { ONBOARDING_INTENT_QUERY_PARAM, pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
 import { resolveOnboardingIntent } from "@/features/company/next/onboarding-intent";
@@ -53,6 +54,7 @@ export default async function SignUpPage({ searchParams }: Props) {
   return (
     <CenteredCardPage>
       <SignUpForm
+        callbackURL={invitation ? undefined : signUpWayBack(params.callbackURL)}
         invitationIntent={invitation?.intent}
         inviterName={invitation?.inviterName}
         signupJourney={signupJourney}

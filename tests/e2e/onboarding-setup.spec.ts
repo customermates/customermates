@@ -378,6 +378,40 @@ test("after the build a team is asked to invite, then to connect the inbox, and 
   expect(errors).toEqual([]);
 });
 
+function buildPhases(dataModel: string) {
+  return JSON.stringify(
+    Object.fromEntries(
+      ["knowledgeBase", "dataModel", "views", "records", "dashboard"].map((key) => {
+        const status = key === "dataModel" ? dataModel : "completed";
+        const now = new Date().toISOString();
+        return [
+          key,
+          { status, error: null, attempts: 1, retryFrom: 0, claimedAt: now, startedAt: now, finishedAt: null },
+        ];
+      }),
+    ),
+  );
+}
+
+async function finishBuildingLists(database: Client, companyId: string) {
+  await database.query('UPDATE "WorkspaceSetup" SET phases=$2::jsonb WHERE "companyId"=$1', [
+    companyId,
+    buildPhases("completed"),
+  ]);
+}
+
+async function openLastStepWithOwnList(page: Page, database: Client, companyId: string) {
+  await completeSetupStepInDatabase(page);
+  await database.query(
+    `UPDATE "WorkspaceSetup" SET status='building', "confirmedAt"=NOW(), phases=$2::jsonb,
+       answers=jsonb_set(answers,'{existingData}','{"source":"user","confidence":1,"value":{"format":"singleChoice","value":"ownList"}}')
+     WHERE "companyId"=$1`,
+    [companyId, buildPhases("running")],
+  );
+  await page.reload();
+  await expect(heading(page, steps.channel.title)).toBeVisible();
+}
+
 test("an owner who starts with an own list lands in the import of the contacts once the lists are there", async ({
   page,
   database,
@@ -385,38 +419,14 @@ test("an owner who starts with an own list lands in the import of the contacts o
 }, testInfo) => {
   const errors = collectPageErrors(page);
   const companyId = await openWorkspaceWithTeam(page, database, workspace, uniqueWorkspaceName("Own List"), "solo");
-  await completeSetupStepInDatabase(page);
-  const phases = (dataModel: string) =>
-    JSON.stringify(
-      Object.fromEntries(
-        ["knowledgeBase", "dataModel", "views", "records", "dashboard"].map((key) => {
-          const status = key === "dataModel" ? dataModel : "completed";
-          const now = new Date().toISOString();
-          return [
-            key,
-            { status, error: null, attempts: 1, retryFrom: 0, claimedAt: now, startedAt: now, finishedAt: null },
-          ];
-        }),
-      ),
-    );
-  await database.query(
-    `UPDATE "WorkspaceSetup" SET status='building', "confirmedAt"=NOW(), phases=$2::jsonb,
-       answers=jsonb_set(answers,'{existingData}','{"source":"user","confidence":1,"value":{"format":"singleChoice","value":"ownList"}}')
-     WHERE "companyId"=$1`,
-    [companyId, phases("running")],
-  );
-  await page.reload();
-  await expect(heading(page, steps.channel.title)).toBeVisible();
+  await openLastStepWithOwnList(page, database, companyId);
   await clickHydrated(page.locator("#onboarding-channel-skip"));
 
   await expect(heading(page, steps.finish.title)).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("setup-own-list-waiting.png"), fullPage: true });
   expect(await onboardingState(database, companyId)).toEqual([{ wizard: null, setup: expect.any(Date) }]);
 
-  await database.query('UPDATE "WorkspaceSetup" SET phases=$2::jsonb WHERE "companyId"=$1', [
-    companyId,
-    phases("completed"),
-  ]);
+  await finishBuildingLists(database, companyId);
   const contacts = presetId(companyId, "contact");
   await expect(page).toHaveURL(
     appUrlPattern(await workspaceSlugOf(database, companyId), `/records/${contacts}(?:\\?.*)?$`),
@@ -425,6 +435,32 @@ test("an owner who starts with an own list lands in the import of the contacts o
   await expect(page.getByRole("dialog").locator('input[type="file"]')).toBeAttached();
   await page.screenshot({ path: testInfo.outputPath("setup-own-list-import.png"), fullPage: true });
   expect(await onboardingState(database, companyId)).toEqual([{ wizard: expect.any(Date), setup: expect.any(Date) }]);
+  expect(errors).toEqual([]);
+});
+
+test("an owner who connects an AI assistant first gets from there into the import of the own list", async ({
+  page,
+  database,
+  workspace,
+}) => {
+  const errors = collectPageErrors(page);
+  const companyId = await openWorkspaceWithTeam(page, database, workspace, uniqueWorkspaceName("Agent List"), "solo");
+  await openLastStepWithOwnList(page, database, companyId);
+  await clickHydrated(page.locator("#onboarding-connect-agent"));
+  await expect(page).toHaveURL(/\/en\/connect-agent$/);
+  const openApp = page.locator("[data-connect-agent-app]");
+  await expect(openApp).toHaveAttribute("href", "/en/dashboard");
+
+  await finishBuildingLists(database, companyId);
+  await page.reload();
+  await expect(openApp).toHaveAttribute("href", /\/records\/[\w-]+\?import=true$/);
+  await clickHydrated(openApp);
+
+  const contacts = presetId(companyId, "contact");
+  await expect(page).toHaveURL(
+    appUrlPattern(await workspaceSlugOf(database, companyId), `/records/${contacts}(?:\\?.*)?$`),
+  );
+  await expect(page.getByRole("dialog").locator('input[type="file"]')).toBeAttached();
   expect(errors).toEqual([]);
 });
 

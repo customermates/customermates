@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({
   requireAccountState: vi.fn(),
   resolveRequestAccountState: vi.fn(),
   resolveOnboardingIntent: vi.fn(),
-  pendingSignupEmail: vi.fn(),
+  pendingSignup: vi.fn(),
   writesCodesToTheLog: vi.fn(),
 }));
 
@@ -25,7 +25,7 @@ vi.mock("@/features/company/next/onboarding-intent", () => ({
   resolveOnboardingIntent: mocks.resolveOnboardingIntent,
 }));
 vi.mock("@/components/shared/centered-card-page", () => ({ CenteredCardPage: "centered-card-page" }));
-vi.mock("@/features/auth/pending-signup", () => ({ pendingSignupEmail: mocks.pendingSignupEmail }));
+vi.mock("@/features/auth/pending-signup", () => ({ pendingSignup: mocks.pendingSignup }));
 vi.mock("../verify-email-card", () => ({ VerifyEmailCard: "verify-email-card" }));
 
 import VerifyEmailPage from "../page";
@@ -33,7 +33,7 @@ import VerifyEmailPage from "../page";
 describe("VerifyEmailPage onboarding intent", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.pendingSignupEmail.mockResolvedValue(null);
+    mocks.pendingSignup.mockResolvedValue(null);
     mocks.writesCodesToTheLog.mockReturnValue(false);
     mocks.resolveRequestAccountState.mockResolvedValue({ sessionUser: null, emailVerified: null });
   });
@@ -84,7 +84,7 @@ describe("VerifyEmailPage onboarding intent", () => {
   });
 
   it("offers the code field to the signed-out browser that just signed up, with or without an invitation", async () => {
-    mocks.pendingSignupEmail.mockResolvedValue("new@example.com");
+    mocks.pendingSignup.mockResolvedValue({ email: "new@example.com", authUserId: "new-user" });
     mocks.resolveOnboardingIntent.mockResolvedValue({
       companyId: "company-a",
       expiresAt: new Date("2099-01-01T00:00:00.000Z"),
@@ -109,13 +109,21 @@ describe("VerifyEmailPage onboarding intent", () => {
 
   it("sends the visitor to the app log for the code on a server that sends no email", async () => {
     mocks.writesCodesToTheLog.mockReturnValue(true);
-    mocks.pendingSignupEmail.mockResolvedValue("first@example.com");
+    mocks.pendingSignup.mockResolvedValue({
+      email: "first@example.com",
+      authUserId: "first-user",
+      callbackURL: "/connect-agent",
+    });
     mocks.resolveOnboardingIntent.mockResolvedValue({ source: "absent", status: "absent" });
     mocks.requireAccountState.mockResolvedValue({ sessionUser: null, state: "unauthenticated" });
 
     const page = await VerifyEmailPage({ searchParams: Promise.resolve({}) });
 
-    expect(page.props.children.props).toMatchObject({ codeInServerLog: true, email: "first@example.com" });
+    expect(page.props.children.props).toMatchObject({
+      codeInServerLog: true,
+      email: "first@example.com",
+      wayBack: "/connect-agent",
+    });
   });
 
   it("preserves an invitation when the session expires before the page loads", async () => {

@@ -25,7 +25,7 @@ type Props = {
   codeInServerLog?: boolean;
   sendOnMount?: boolean;
   startWithCooldown?: boolean;
-  onVerified: () => void;
+  onVerified: (next?: string) => void;
 };
 
 export function EmailCodeForm({
@@ -97,7 +97,7 @@ export function EmailCodeForm({
       const result = await verifyEmailCodeAction({ code: value });
       if (result.ok) {
         setVerified(true);
-        onVerified();
+        onVerified(result.next);
         return;
       }
       setError(result.error);

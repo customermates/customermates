@@ -21,36 +21,41 @@ import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { CardHeroHeader } from "@/components/card/card-hero-header";
-import { Reveal } from "@/components/shared/reveal";
+import { pathWithWayBack } from "@/features/auth/sign-up-way-back";
 import { pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 import type { SignupRequest } from "@/features/acquisition/signup-source";
 
 type Props = {
+  callbackURL?: string;
   invitationIntent?: string;
   inviterName?: string;
   socialProviders: { google: boolean; microsoft: boolean };
   workspaceName?: string | null;
 };
 
-const SignUpFormContent = observer(({ invitationIntent, inviterName, socialProviders, workspaceName }: Props) => {
+const SignUpFormContent = observer((props: Props) => {
+  const { callbackURL, invitationIntent, inviterName, socialProviders, workspaceName } = props;
   const t = useTranslations();
   const { signUpStore, appMode } = useEntryStore();
   useState(() => {
-    signUpStore.onInitOrRefresh({ onboardingIntent: invitationIntent });
+    signUpStore.onInitOrRefresh({ callbackURL, onboardingIntent: invitationIntent });
     signUpStore.setWithUnsavedChangesGuard(false);
   });
-  const { isLoading, form } = signUpStore;
+  const { isLoading } = signUpStore;
   const isInvited = Boolean(invitationIntent && inviterName);
   const workspace = workspaceName?.trim() ?? "";
   const signInPath = usePathWithVisitCampaign(
-    invitationIntent ? pathWithOnboardingIntent("/auth/signin", invitationIntent) : "/auth/signin",
+    invitationIntent
+      ? pathWithOnboardingIntent("/auth/signin", invitationIntent)
+      : pathWithWayBack("/auth/signin", callbackURL),
   );
 
   useEffect(() => {
-    if (signUpStore.form.onboardingIntent !== invitationIntent)
-      signUpStore.onInitOrRefresh({ onboardingIntent: invitationIntent });
-  }, [invitationIntent, signUpStore]);
+    const { form } = signUpStore;
+    if (form.onboardingIntent !== invitationIntent || form.callbackURL !== callbackURL)
+      signUpStore.onInitOrRefresh({ callbackURL, onboardingIntent: invitationIntent });
+  }, [callbackURL, invitationIntent, signUpStore]);
 
   useMoveOnWhenSignedIn(signUpStore);
 
@@ -91,18 +96,12 @@ const SignUpFormContent = observer(({ invitationIntent, inviterName, socialProvi
               <>
                 <FormInput required id="email" type="email" />
 
-                <Reveal show={Boolean(form.email?.trim())}>
-                  <FormInput required id="confirmEmail" type="email" />
-                </Reveal>
-
                 <PasswordInput
                   required
                   id="password"
                   showPassword={signUpStore.showPassword}
                   onToggleVisibility={signUpStore.toggleShowPassword}
                 />
-
-                <FormInput required id="confirmPassword" type={signUpStore.showPassword ? "text" : "password"} />
               </>
             }
             providerLabel={(provider) => t("SignUpForm.buttonLabel", { provider })}

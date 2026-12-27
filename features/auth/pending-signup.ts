@@ -24,10 +24,6 @@ export async function pendingSignup(): Promise<PendingSignup | null> {
   return value ? decodePendingSignup(value) : null;
 }
 
-export async function pendingSignupEmail(): Promise<string | null> {
-  return (await pendingSignup())?.email ?? null;
-}
-
 export async function forgetPendingSignup(): Promise<void> {
   (await cookies()).delete(PENDING_SIGNUP_COOKIE_NAME);
 }

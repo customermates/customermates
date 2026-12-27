@@ -144,6 +144,7 @@ vi.mock("next-intl/middleware", async () => {
 });
 
 import proxy from "@/proxy";
+import { CONNECT_AGENT_PATH } from "@/core/agent-start/connect-agent-path";
 import { PROTECTED_ROUTES, appRouting, contentRouting, routing } from "@/i18n/routing";
 
 function request(pathname: string, acceptLanguage?: string): NextRequest {
@@ -395,13 +396,20 @@ describe("proxy locale routing", () => {
   });
 
   it("keeps every declared protected route behind sign-in, detail pages and their queries included", async () => {
-    for (const route of PROTECTED_ROUTES) {
+    for (const route of PROTECTED_ROUTES.filter((declared) => declared !== CONNECT_AGENT_PATH)) {
       const path = `/de${route.replace(":id", "40000000-0000-4000-8000-000000000001")}?tab=x`;
       const { status, location } = await call(path);
       expect(status, `${path} should redirect an anonymous visitor to sign-in`).toBe(307);
       expect(location, path).toContain("/de/auth/signin?callbackURL=");
       expect(decodeURIComponent(location ?? ""), path).toContain(path);
     }
+  });
+
+  it("shows the page that connects an AI assistant to a visitor without an account", async () => {
+    const { status, location } = await call(`/de${CONNECT_AGENT_PATH}`);
+    expect(location).toBeNull();
+    expect(status).toBe(200);
+    expect((await call(`/de${CONNECT_AGENT_PATH}/other`)).status).toBe(200);
   });
 
   it("matches a percent-encoded protected path on its decoded form and fails closed on broken encoding", async () => {

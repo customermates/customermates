@@ -161,9 +161,7 @@ async function signUpIn(
   inBrowser(browser);
   return new SignUpWithEmailInteractor(await service(), invitations as never, logins).invoke({
     email,
-    confirmEmail: email,
     password,
-    confirmPassword: password,
     ...(onboardingIntent ? { onboardingIntent } : {}),
   });
 }

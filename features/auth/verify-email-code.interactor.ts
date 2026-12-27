@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { EMAIL_CODE_PATTERN, emailCodeDigits, type VerifyEmailCodeResult } from "./email-code";
+import { signUpWayBack } from "./sign-up-way-back";
 
 const Schema = z.object({ code: z.string().max(64) });
 
@@ -26,7 +27,9 @@ export class VerifyEmailCodeInteractor {
     if (signup && !(await this.authService.isFreshPendingSignup(signup))) return { ok: false, error: "invalid" };
 
     const result = await this.authService.verifyEmailCode(email, code);
-    if (result.ok && signup) await this.authService.forgetPendingSignup();
-    return result;
+    if (!result.ok || !signup) return result;
+    await this.authService.forgetPendingSignup();
+    const next = signUpWayBack(signup.callbackURL);
+    return next ? { ok: true, next } : result;
   }
 }

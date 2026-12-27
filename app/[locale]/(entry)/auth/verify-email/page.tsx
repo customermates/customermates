@@ -16,7 +16,8 @@ import {
 import { resolveOnboardingIntent } from "@/features/company/next/onboarding-intent";
 import { buildLocalePath } from "@/i18n/locale-paths";
 import { RETIRED_VERIFICATION_LINK_PARAM, RETIRED_VERIFICATION_LINK_VALUE } from "@/features/auth/email-code";
-import { pendingSignupEmail } from "@/features/auth/pending-signup";
+import { pendingSignup } from "@/features/auth/pending-signup";
+import { signUpWayBack } from "@/features/auth/sign-up-way-back";
 
 export const dynamic = "force-dynamic";
 export const metadata = NOINDEX_NOFOLLOW_METADATA;
@@ -52,7 +53,8 @@ export default async function VerifyEmailPage({ searchParams }: Props) {
       );
     }
   }
-  const pendingEmail = await pendingSignupEmail();
+  const signup = await pendingSignup();
+  const pendingEmail = signup?.email;
   const resolution = await requireAccountState(
     activeIntent && !pendingEmail
       ? ["overdueVerification", "unregistered"]
@@ -75,17 +77,18 @@ export default async function VerifyEmailPage({ searchParams }: Props) {
   }
 
   const retiredLink = params[RETIRED_VERIFICATION_LINK_PARAM] === RETIRED_VERIFICATION_LINK_VALUE;
-  const pendingSignup = resolution.state === "unauthenticated" && pendingEmail !== null;
+  const awaitsCode = resolution.state === "unauthenticated" && signup !== null;
 
   return (
     <CenteredCardPage>
       <VerifyEmailCard
         codeInServerLog={codeInServerLog}
-        email={resolution.sessionUser?.email ?? (pendingSignup ? (pendingEmail ?? undefined) : undefined)}
+        email={resolution.sessionUser?.email ?? (awaitsCode ? pendingEmail : undefined)}
         inviterName={invitation?.inviterName}
         onboardingIntent={activeIntent?.intent}
-        pendingSignup={pendingSignup}
+        pendingSignup={awaitsCode}
         retiredLink={retiredLink}
+        wayBack={signUpWayBack(signup?.callbackURL)}
       />
     </CenteredCardPage>
   );

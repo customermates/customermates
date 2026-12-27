@@ -59,9 +59,7 @@ function buildInteractor(args: { error?: string; existing?: boolean } = {}) {
 
 const signUpData = {
   email: "stuck.user@gmail.com",
-  confirmEmail: "stuck.user@gmail.com",
   password: "CorrectHorse123!",
-  confirmPassword: "CorrectHorse123!",
 };
 
 beforeEach(() => {
@@ -104,11 +102,7 @@ describe("SignUpWithEmailInteractor for a new account", () => {
     appMode.value = "cloud";
     const { interactor, registerWithEmail } = buildInteractor();
 
-    const result = await interactor.invoke({
-      ...signUpData,
-      email: "trial@mailinator.com",
-      confirmEmail: "trial@mailinator.com",
-    });
+    const result = await interactor.invoke({ ...signUpData, email: "trial@mailinator.com" });
 
     expect(result).toMatchObject({ ok: false });
     expect((result as { error: { issues: { path: string[]; message: string }[] } }).error.issues).toEqual([
@@ -120,7 +114,7 @@ describe("SignUpWithEmailInteractor for a new account", () => {
   it("keeps self-hosted sign-ups open to any address", async () => {
     const { interactor, registerWithEmail } = buildInteractor();
 
-    await interactor.invoke({ ...signUpData, email: "trial@mailinator.com", confirmEmail: "trial@mailinator.com" });
+    await interactor.invoke({ ...signUpData, email: "trial@mailinator.com" });
 
     expect(registerWithEmail).toHaveBeenCalledOnce();
   });
@@ -128,11 +122,7 @@ describe("SignUpWithEmailInteractor for a new account", () => {
   it("refuses a password that contains the address", async () => {
     const { interactor, registerWithEmail } = buildInteractor();
 
-    const result = await interactor.invoke({
-      ...signUpData,
-      password: "Stuck.User@gmail.com1",
-      confirmPassword: "Stuck.User@gmail.com1",
-    });
+    const result = await interactor.invoke({ ...signUpData, password: "Stuck.User@gmail.com1" });
 
     expect(result).toMatchObject({ ok: false });
     expect(registerWithEmail).not.toHaveBeenCalled();

@@ -135,6 +135,7 @@ type ActionsProps = {
   isLoading: boolean;
   passwordCta: string;
   magicLinkCta: string;
+  onMagicLinkInstead?: () => Promise<void>;
   onResendMagicLink: () => Promise<void>;
 };
 
@@ -156,7 +157,15 @@ function useSecondsUntil(timestamp: number): number {
 }
 
 export const AuthMethodActions = observer(
-  ({ state, socialProviders, isLoading, passwordCta, magicLinkCta, onResendMagicLink }: ActionsProps) => {
+  ({
+    state,
+    socialProviders,
+    isLoading,
+    passwordCta,
+    magicLinkCta,
+    onMagicLinkInstead,
+    onResendMagicLink,
+  }: ActionsProps) => {
     const t = useTranslations();
     const active = activeAuthMethod(state, socialProviders);
     const secondsLeft = useSecondsUntil(state.resendAvailableAt);
@@ -165,9 +174,24 @@ export const AuthMethodActions = observer(
 
     if (active === "password") {
       return (
-        <Button className="w-full" disabled={isLoading} type="submit">
-          {passwordCta}
-        </Button>
+        <div className="flex w-full flex-col gap-2">
+          <Button className="w-full" disabled={isLoading} type="submit">
+            {passwordCta}
+          </Button>
+
+          {onMagicLinkInstead ? (
+            <Button
+              className="w-full"
+              disabled={isLoading}
+              id="sign-in-link-instead"
+              type="button"
+              variant="secondary"
+              onClick={() => runUserAction(onMagicLinkInstead)}
+            >
+              {magicLinkCta}
+            </Button>
+          ) : null}
+        </div>
       );
     }
 
