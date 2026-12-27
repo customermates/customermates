@@ -1038,8 +1038,7 @@
     "tabs": {
       "magicLink": "Magic link",
       "password": "Wachtwoord",
-      "sso": "Inloggen met SSO",
-      "ssoShort": "SSO"
+      "sso": "Google of Microsoft"
     },
     "tabsLabel": "Inlogmethode"
   },
@@ -7130,12 +7129,13 @@
   "VerifyEmailCard": {
     "body": "Voer de 6-cijferige code in die we naar <strong>{email}</strong> hebben gestuurd. Geen geldige code bij de hand? Vraag een nieuwe aan.",
     "bodyServerLog": "Op deze server is geen e-mail ingesteld. De 6-cijferige code voor <strong>{email}</strong> staat in het applog, waar degene die de server beheert hem kan lezen:",
+    "changeAddress": "Verkeerd adres? Wijzigen",
     "existingAccountNote": "Heeft dit adres al een account, dan hebben we in plaats van een code een inloglink gestuurd.",
     "existingAccountNoteServerLog": "Heeft dit adres al een account, dan staat er geen nieuwe code in het log. Log dan in.",
     "invitationFrom": "Uitnodiging van {inviterName}",
     "retiredLink": "E-mailadressen worden nu bevestigd met een code in plaats van een link. Vraag een nieuwe code aan en voer hem hier in.",
     "retiredLinkSignedOut": "E-mailadressen worden nu bevestigd met een code in plaats van een link. Log in en voer daarna de code in die we je sturen.",
-    "signedOutBody": "Log in op je account om een nieuwe bevestigingscode te ontvangen.",
+    "signedOutBody": "Deze pagina is verlopen. Log in met je e-mailadres en wachtwoord om een nieuwe code te ontvangen.",
     "subtitle": "Bevestig je e-mailadres om verder te gaan.",
     "title": "E-mailadres bevestigen"
   },

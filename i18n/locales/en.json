@@ -1038,8 +1038,7 @@
     "tabs": {
       "magicLink": "Magic link",
       "password": "Password",
-      "sso": "Single sign-on",
-      "ssoShort": "SSO"
+      "sso": "Google or Microsoft"
     },
     "tabsLabel": "Sign-in method"
   },
@@ -7130,12 +7129,13 @@
   "VerifyEmailCard": {
     "body": "Enter the 6-digit code we emailed to <strong>{email}</strong>. No valid code at hand? Send a new one.",
     "bodyServerLog": "This server has no email set up. The 6-digit code for <strong>{email}</strong> is in the app log, where the person who runs the server can read it:",
+    "changeAddress": "Wrong address? Change it",
     "existingAccountNote": "If this address already has an account, we emailed a sign-in link instead of a code.",
     "existingAccountNoteServerLog": "If this address already has an account, the log shows no new code. Sign in instead.",
     "invitationFrom": "Invitation from {inviterName}",
     "retiredLink": "Email addresses are now confirmed with a code instead of a link. Send a new code and enter it here.",
     "retiredLinkSignedOut": "Email addresses are now confirmed with a code instead of a link. Sign in, then enter the code we email you.",
-    "signedOutBody": "Sign in to your account to get a new confirmation code.",
+    "signedOutBody": "This page has expired. Sign in with your email address and password to get a new code.",
     "subtitle": "Confirm your email address to continue.",
     "title": "Email confirmation"
   },

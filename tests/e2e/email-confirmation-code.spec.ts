@@ -228,7 +228,7 @@ test("going back from the page for the code shows the sign-up form as it was typ
     const { signUpCta } = englishMessages.SignUpForm;
     const typed = { email, password: PASSWORD };
 
-    await page.getByRole("link", { name: englishMessages.AuthMethods.magicLink.useAnotherEmail, exact: true }).click();
+    await page.getByRole("link", { name: englishMessages.VerifyEmailCard.changeAddress, exact: true }).click();
     await expect(page).toHaveURL(/\/en\/auth\/signup$/);
     await expect(page.locator("#email")).toHaveValue(email);
     await page.goBack();

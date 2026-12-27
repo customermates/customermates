@@ -1038,8 +1038,7 @@
     "tabs": {
       "magicLink": "Magic Link",
       "password": "Passwort",
-      "sso": "Single Sign-on",
-      "ssoShort": "SSO"
+      "sso": "Google oder Microsoft"
     },
     "tabsLabel": "Anmeldemethode"
   },
@@ -7130,12 +7129,13 @@
   "VerifyEmailCard": {
     "body": "Gib den 6-stelligen Code ein, den wir an <strong>{email}</strong> geschickt haben. Kein gültiger Code zur Hand? Fordere einen neuen an.",
     "bodyServerLog": "Auf diesem Server ist kein E-Mail-Versand eingerichtet. Der 6-stellige Code für <strong>{email}</strong> steht im Log der App, wo ihn die Person lesen kann, die den Server betreibt:",
+    "changeAddress": "Falsche Adresse? Ändern",
     "existingAccountNote": "Hat diese Adresse schon ein Konto, haben wir statt eines Codes einen Anmeldelink geschickt.",
     "existingAccountNoteServerLog": "Hat diese Adresse schon ein Konto, steht im Log kein neuer Code. Melde dich dann an.",
     "invitationFrom": "Einladung von {inviterName}",
     "retiredLink": "E-Mail-Adressen werden jetzt mit einem Code statt mit einem Link bestätigt. Fordere einen neuen Code an und gib ihn hier ein.",
     "retiredLinkSignedOut": "E-Mail-Adressen werden jetzt mit einem Code statt mit einem Link bestätigt. Melde dich an und gib dann den Code ein, den wir dir schicken.",
-    "signedOutBody": "Melde dich in deinem Konto an, um einen neuen Bestätigungscode zu erhalten.",
+    "signedOutBody": "Diese Seite ist abgelaufen. Melde dich mit E-Mail-Adresse und Passwort an, um einen neuen Code zu erhalten.",
     "subtitle": "Bestätige deine E-Mail-Adresse, um fortzufahren.",
     "title": "E-Mail-Bestätigung"
   },

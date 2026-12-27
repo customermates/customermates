@@ -5,6 +5,7 @@ import type { AppLocale } from "../../i18n/locale-registry";
 import { randomBytes, randomUUID } from "node:crypto";
 import { hashPassword } from "better-auth/crypto";
 
+import { APP_LOCALES } from "../../i18n/locale-registry";
 import germanMessages from "../../i18n/locales/de.json" with { type: "json" };
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import polishMessages from "../../i18n/locales/pl.json" with { type: "json" };
@@ -142,6 +143,36 @@ test("the sign-in page loads first, and then the sign-up page behind its link", 
     await expect(page).toHaveURL(publicUrlPattern("/auth/signup$"));
     await expect(page.locator("#email")).toBeVisible();
     expect(visitor.errors).toEqual([]);
+  } finally {
+    await visitor.close();
+  }
+});
+
+test("every way to sign in can be read in full on its tab, in each language and down to a small phone", async ({
+  browser,
+}, testInfo) => {
+  test.skip(e2eAppMode() !== "cloud", "Only the cloud has all three tabs");
+  test.setTimeout(120_000);
+  const visitor = await anonymous(browser, testInfo);
+  try {
+    const { page } = visitor;
+    const cutOff: string[] = [];
+    for (const locale of APP_LOCALES) {
+      await page.goto(publicPath("/auth/signin", locale));
+      const tabs = page.getByRole("tab");
+      await expect(tabs).toHaveCount(3);
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      for (const width of [320, PHONE.width, 1280]) {
+        await page.setViewportSize({ width, height: PHONE.height });
+        const labels = await page
+          .locator('[role="tab"] > span')
+          .evaluateAll((all) =>
+            all.filter((label) => label.scrollWidth > label.clientWidth).map((label) => label.textContent),
+          );
+        cutOff.push(...labels.map((label) => `${locale} ${width}: ${label}`));
+      }
+    }
+    expect(cutOff).toEqual([]);
   } finally {
     await visitor.close();
   }
