@@ -138,6 +138,7 @@ describe("form popovers inside a modal dialog", () => {
     await openWithKeyboardFocus("webhook-modal-events");
 
     expect(document.activeElement?.hasAttribute("cmdk-input")).toBe(true);
+    expect(document.querySelector("[data-slot='popover-content']")?.getAttribute("aria-label")).toBe("Events");
 
     await press("ArrowDown");
     await press("Enter");
@@ -145,18 +146,55 @@ describe("form popovers inside a modal dialog", () => {
     expect(form.onChange).toHaveBeenCalledWith("events", ["record.updated"]);
   });
 
+  it("keeps the remove mark of a chosen value for the pointer and out of the button around it", () => {
+    form.value = ["record.created"];
+    const Chip = ({ endContent, label }: { endContent?: ReactNode; label?: string }) =>
+      createElement("span", null, label, endContent);
+    renderInDialog(
+      createElement(FormAutocomplete<EventItem>, {
+        ...EVENTS_FIELD,
+        renderValue: (items) => items.map((item) => createElement(Chip, { key: item.key, label: item.data?.label })),
+      }),
+    );
+    const trigger = document.getElementById("webhook-modal-events");
+    const remove = trigger?.querySelector<HTMLElement>("[data-remove-selection]");
+
+    expect(remove?.getAttribute("aria-hidden")).toBe("true");
+    expect(trigger?.querySelector("button, [role='button'], [tabindex]")).toBeNull();
+
+    act(() => remove?.click());
+    expect(form.onChange).toHaveBeenCalledWith("events", []);
+  });
+
   it.each([
-    ["single date", () => createElement(FormIsoDatePicker, { dateOnly: true, id: "dueDate", label: "Due date" })],
-    ["date range", () => createElement(FormIsoDateRangePicker, { dateOnly: true, id: "dueDate", label: "Due date" })],
-    ["filter date", () => createElement(FilterInputIsoDate, { id: "dueDate", isValidFilter: true })],
-    ["filter date range", () => createElement(FilterInputIsoDateRange, { id: "dueDate", isValidFilter: true })],
-  ] as const)("moves focus into the %s calendar", async (_name, field) => {
+    [
+      "single date",
+      () => createElement(FormIsoDatePicker, { dateOnly: true, id: "dueDate", label: "Due date" }),
+      "Due date",
+    ],
+    [
+      "date range",
+      () => createElement(FormIsoDateRangePicker, { dateOnly: true, id: "dueDate", label: "Due date" }),
+      "Due date",
+    ],
+    [
+      "filter date",
+      () => createElement(FilterInputIsoDate, { id: "dueDate", isValidFilter: true }),
+      "Common.inputs.datePlaceholder",
+    ],
+    [
+      "filter date range",
+      () => createElement(FilterInputIsoDateRange, { id: "dueDate", isValidFilter: true }),
+      "Common.inputs.dateRangePlaceholder",
+    ],
+  ] as const)("moves focus into the %s calendar, which has a name", async (_name, field, panel) => {
     renderInDialog(field());
 
     await openWithKeyboardFocus("dueDate");
 
     const active = document.activeElement;
     expect(active?.closest("[data-slot='popover-content']")).not.toBeNull();
+    expect(active?.closest("[data-slot='popover-content']")?.getAttribute("aria-label")).toBe(panel);
     expect(active?.closest("[role='grid']")).not.toBeNull();
 
     await press("ArrowRight");

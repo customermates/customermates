@@ -5,7 +5,7 @@ import * as XLSX from "xlsx";
 
 import { companyPath } from "./app-paths";
 import { test, expect, collectPageErrors } from "./fixtures";
-import { openRecordDetails } from "./record-rows";
+import { openRecordDetails, recordWindow } from "./record-rows";
 import { presetId } from "../../features/records/crm-preset";
 import macFixtures from "../fixtures/spreadsheet-import/mac-2026-11-02/manifest.json" with { type: "json" };
 
@@ -169,7 +169,7 @@ async function importNamespaceContacts(
   await page.reload();
   for (let index = 0; index < names.length; index += 1) {
     await openRecordDetails(page, names[index]);
-    const contact = page.getByRole("dialog", { name: "Contact", exact: true });
+    const contact = recordWindow(page);
     await expect(contact).toContainText(names[index]);
     await expect(
       contact.locator('[data-record-channel-group="email"]').getByRole("link", { name: emails[index] }),

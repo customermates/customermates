@@ -137,6 +137,10 @@ function render(value: BaseDataViewStore<Item>): HTMLElement {
   return host;
 }
 
+function markupWithoutIds(host: HTMLElement): string {
+  return host.innerHTML.replace(/ (id|aria-describedby)="[^"]*"/gu, " $1");
+}
+
 afterEach(() => {
   for (const root of roots) act(() => root.unmount());
   roots.clear();
@@ -150,7 +154,7 @@ describe("grouped table rows", () => {
 
     expect(baseline.querySelectorAll('[data-slot="group-header-row"]')).toHaveLength(0);
     expect(baseline.querySelectorAll("tbody tr")).toHaveLength(3);
-    expect(flatWithAnAxisAlreadyLoaded.innerHTML).toBe(baseline.innerHTML);
+    expect(markupWithoutIds(flatWithAnAxisAlreadyLoaded)).toBe(markupWithoutIds(baseline));
   });
 
   it("renders one header per group in the server's order and hides an empty no-value group", () => {

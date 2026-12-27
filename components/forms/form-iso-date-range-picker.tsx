@@ -20,6 +20,7 @@ type Props = {
   id: string;
   inputId?: string;
   label?: string | null;
+  ariaLabel?: string;
   placeholder?: string;
   required?: boolean;
   displayFormat?: DateDisplayFormat;
@@ -35,6 +36,7 @@ export const FormIsoDateRangePicker = observer(
     id,
     inputId,
     label,
+    ariaLabel,
     placeholder,
     required,
     displayFormat,
@@ -68,6 +70,7 @@ export const FormIsoDateRangePicker = observer(
         inline={inline}
         invalid={hasError}
         open={canEdit && open}
+        panelLabel={label ?? ariaLabel}
         placeholder={placeholder ?? t("Common.inputs.dateRangePlaceholder")}
         readOnly={isReadOnly}
         to={range?.to}
@@ -81,6 +84,7 @@ export const FormIsoDateRangePicker = observer(
       return (
         <div
           aria-describedby={fieldDescribedBy(domId, message)}
+          aria-label={label ?? ariaLabel}
           data-inline-date-picker=""
           data-invalid={hasError || undefined}
           role="group"

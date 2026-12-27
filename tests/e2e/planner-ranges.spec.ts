@@ -10,6 +10,7 @@ import { presetId } from "../../features/records/crm-preset";
 import { postOk, readModel } from "./api";
 import { companyPath } from "./app-paths";
 import { collectPageErrors, expect, test } from "./fixtures";
+import { recordWindow } from "./record-rows";
 import { expectHydrated } from "./workspace-switching";
 
 test("calendar ranges span weeks and months, keep midnight exclusive, reveal full titles and move by the dragged distance", async ({
@@ -117,7 +118,7 @@ test("calendar ranges span weeks and months, keep midnight exclusive, reveal ful
   if (isMobile) {
     await expect(calendar.locator('[data-calendar-mode="agenda"]')).toBeVisible();
     await entry.click();
-    const record = page.getByRole("dialog", { name: "Organization", exact: true });
+    const record = recordWindow(page);
     await expect(record.getByRole("textbox", { name: "Name", exact: true })).toHaveValue(title);
   } else {
     await expectHydrated(entry);

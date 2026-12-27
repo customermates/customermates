@@ -6,7 +6,7 @@ import { geonamesLine, zipFixture } from "../../features/addresses/postal-codes/
 import { addFromConfigure, openConfigure, saveDrawer } from "./configure";
 import { companyPath } from "./app-paths";
 import { test, expect, collectPageErrors, desktopOnly } from "./fixtures";
-import { openRecordDetails } from "./record-rows";
+import { openRecordDetails, recordWindow } from "./record-rows";
 
 const lookupUrl = process.env.ADDRESS_LOOKUP_URL ? new URL(process.env.ADDRESS_LOOKUP_URL) : null;
 if (lookupUrl && (!["127.0.0.1", "localhost"].includes(lookupUrl.hostname) || !lookupUrl.port))
@@ -136,7 +136,7 @@ async function addAddressField(page: Page, companyId: string) {
 async function newContact(page: Page, companyId: string, firstName: string) {
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "contact")}`));
   await page.locator("#records-add").click();
-  const drawer = page.getByRole("dialog", { name: "Contact", exact: true });
+  const drawer = recordWindow(page);
   await drawer.getByRole("textbox", { name: "First name", exact: false }).fill(firstName);
   await drawer.getByRole("textbox", { name: "Last name", exact: false }).fill("Lovelace");
   return drawer;
@@ -350,7 +350,7 @@ test("checks an address entered by hand and turns an edited one unverified", asy
     .toEqual(["verified"]);
 
   await openRecordDetails(page, "Grace Lovelace");
-  const details = page.getByRole("dialog", { name: "Contact", exact: true });
+  const details = recordWindow(page);
   const edited = await openAddress(page, details);
   await addressPart(edited, "Street and number").fill("Hauptstraße 7");
   await expect(edited.locator('[data-address-status="unverified"]')).toBeVisible();

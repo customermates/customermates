@@ -8,6 +8,7 @@ import { test, expect, collectPageErrors } from "./fixtures";
 import { postOk } from "./api";
 import { e2eAppMode } from "./workspace-switching";
 import { companyPath } from "./app-paths";
+import { recordWindow } from "./record-rows";
 
 test("shares an indexed identifier across lists, unlinks one association and links only one conversation", async ({
   page, database, companyId, workspace,
@@ -89,7 +90,7 @@ test("shares an indexed identifier across lists, unlinks one association and lin
     expect((await database.query('SELECT "threadId","typeId","recordId" FROM "MessagingThreadRecordLink" WHERE "companyId"=$1', [companyId])).rows).toEqual([{ threadId: threadIds[0], typeId: deal.typeId, recordId: deal.recordId }]);
     expect((await resolve()).matches[0].records).toHaveLength(2);
     await conversation.getByRole("button", { name: "Open record: Conversation project", exact: true }).click();
-    const drawer = page.getByRole("dialog", { name: "Deal", exact: true });
+    const drawer = recordWindow(page);
     await drawer.getByRole("tab", { name: "Activities", exact: true }).click();
     await expect(drawer.getByText("Linked conversation message", { exact: true })).toBeVisible();
     await expect(drawer.getByText("Other conversation message", { exact: true })).not.toBeVisible();

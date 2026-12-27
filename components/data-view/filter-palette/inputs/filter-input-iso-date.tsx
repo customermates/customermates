@@ -28,6 +28,7 @@ export const FilterInputIsoDate = observer(({ id, isValidFilter, granularity = "
       dateOnly={dateOnly}
       disabled={store?.isDisabled}
       id={id}
+      panelLabel={t("Common.inputs.datePlaceholder")}
       selected={fromLocalIso(typeof raw === "string" ? raw : undefined, dateOnly)}
       timeLabel={t("Common.datePresets.startTime")}
       onChange={(value) => {

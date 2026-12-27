@@ -58,6 +58,7 @@ vi.mock("next/dynamic", () => ({
   },
 }));
 
+import { CalendarWidgetMonth } from "../calendar-widget-month";
 import { RecordCalendarWidgetCard } from "../record-calendar-widget-card";
 import { RecordMapWidgetCard } from "../record-map-widget-card";
 
@@ -358,6 +359,38 @@ describe("month overview widget", () => {
     expect(day.tagName).toBe("DIV");
     expect(day.getAttribute("aria-label")).toBe("RecordCalendarWidgets.dayLabel:Monday, 12 October 2026,1");
     expect(host.querySelector("[data-calendar-day] button, button[data-calendar-day]")).toBeNull();
+  });
+
+  it("opens on the month of the day it was opened for and marks that day", async () => {
+    const loadWindow = vi.fn(({ from, to }: { from: string; to: string }) =>
+      Promise.resolve({ data: data({ window: { from, to }, items: [], days: [] }), fields }),
+    );
+    const show = async (selectedDate: string) => {
+      const host = render(
+        createElement(CalendarWidgetMonth, {
+          data: month,
+          loadWindow,
+          onSelectDay: vi.fn(),
+          query: query({ layout: "month" }),
+          selectedDate,
+        }),
+      );
+      await act(async () => {
+        await Promise.resolve();
+      });
+      return host;
+    };
+
+    const later = await show("2026-12-04");
+    expect(loadWindow).toHaveBeenCalledExactlyOnceWith({ from: "2026-12-01", to: "2026-12-31" });
+    expect(later.querySelector("[data-calendar-month]")?.getAttribute("data-calendar-month")).toBe("2026-12-01");
+    const chosen = later.querySelectorAll('[role="gridcell"][aria-selected="true"]');
+    expect(chosen).toHaveLength(1);
+    expect(chosen[0].querySelector('[data-calendar-day="2026-12-04"]')?.getAttribute("tabindex")).toBe("0");
+
+    const same = await show("2026-10-12");
+    expect(loadWindow).toHaveBeenCalledOnce();
+    expect(same.querySelector('[aria-selected="true"] [data-calendar-day="2026-10-12"]')).not.toBeNull();
   });
 });
 

@@ -267,7 +267,7 @@ describe("FormAutocomplete command behavior", () => {
     const accessibleLabels = Array.from(container.querySelectorAll<HTMLElement>("[aria-label]"), (element) =>
       element.getAttribute("aria-label"),
     );
-    expect(accessibleLabels).toContain("Remove");
+    expect(accessibleLabels).not.toContain("Remove");
     expect(accessibleLabels.some((label) => label?.includes(rawId))).toBe(false);
   });
 

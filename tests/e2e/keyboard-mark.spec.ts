@@ -6,6 +6,7 @@ import { companyPath } from "./app-paths";
 import { addFromConfigure, openConfigure } from "./configure";
 import { collectPageErrors, desktopOnly, expect, test } from "./fixtures";
 import { unclearKeyboardMarks } from "./layout-checks";
+import { recordWindow } from "./record-rows";
 import { openMenu } from "./sidebar";
 import { expectHydrated } from "./workspace-switching";
 
@@ -57,7 +58,7 @@ test("the boxes, buttons and rows of a list show where the keyboard is", async (
   await expectHydrated(add);
   await expectKeyboardLine(add);
   await page.keyboard.press("Enter");
-  const drawer = page.getByRole("dialog", { name: "Service", exact: true });
+  const drawer = recordWindow(page);
   await drawer.getByRole("textbox", { name: "Name", exact: false }).fill("Marked service");
   await drawer.getByRole("button", { name: "Save", exact: true }).click();
   await expect(drawer).not.toBeVisible();

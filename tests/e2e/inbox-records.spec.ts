@@ -3,6 +3,7 @@ import { presetId } from "../../features/records/crm-preset";
 import { expect, test, collectPageErrors } from "./fixtures";
 import { e2eAppMode } from "./workspace-switching";
 import { companyPath } from "./app-paths";
+import { recordWindow } from "./record-rows";
 
 test.skip(e2eAppMode() === "self-hosted", "The Inbox, where conversation records are linked, is available on Customermates Cloud only");
 
@@ -60,12 +61,14 @@ test("creates, unlinks and relinks a generic person from the inbox", async ({
   expect(stored.rows[0]).toMatchObject({ typeId: presetId(companyId, "contact"), value: email });
   expect((await database.query("SELECT to_regclass('\"Contact\"') AS table")).rows[0].table).toBeNull();
   await settings.getByRole("button", { name: "Open record: Inbox Person", exact: true }).click();
-  const drawer = page.getByRole("dialog", { name: "Contact", exact: true });
+  const drawer = recordWindow(page);
   await expect(drawer.getByText(email, { exact: true })).toBeVisible();
   await drawer.getByRole("tab", { name: "Activities", exact: true }).click();
   await expect(drawer.getByText("Local identity integration", { exact: true })).toBeVisible();
   await drawer.getByText("Local identity integration", { exact: true }).click();
-  const messageDetail = page.getByRole("dialog", { name: "Inbox Person", exact: true });
+  const messageDetail = page
+    .getByRole("dialog", { name: "Inbox Person", exact: true })
+    .filter({ hasNot: page.locator("[data-record-window]") });
   await expect(messageDetail.getByText("Local identity integration", { exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(messageDetail).not.toBeVisible();

@@ -9,6 +9,7 @@ import { postOk, readModel } from "./api";
 import { companyPath } from "./app-paths";
 import { collectPageErrors, desktopOnly, expect, test } from "./fixtures";
 import { canBeScrolledTo, smallTargets, unclearKeyboardMarks } from "./layout-checks";
+import { recordWindow } from "./record-rows";
 
 test.use({ timezoneId: "UTC" });
 
@@ -212,7 +213,7 @@ test("double-clicking an hour creates a record with that time in the date-time p
   await page.getByRole("tab", { name: "Week", exact: true }).click();
   const day = calendar.locator(`[data-planner-schedule-day="${today}"]`);
   await day.dblclick({ position: { x: 20, y: HOUR_HEIGHT * 14 + 6 } });
-  const drawer = page.getByRole("dialog", { name: "Organization", exact: true });
+  const drawer = recordWindow(page);
   await expect(drawer).toBeVisible();
   const picker = drawer.getByRole("button", { name: /Visit window/u }).first();
   await expect(picker).toContainText(/2:00\sPM/u);

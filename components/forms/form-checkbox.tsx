@@ -17,6 +17,7 @@ type Props = {
   id: string;
   inputId?: string;
   label?: ReactNode;
+  ariaLabel?: string;
   required?: boolean;
   disabled?: boolean;
   className?: string;
@@ -24,7 +25,7 @@ type Props = {
 };
 
 export const FormCheckbox = observer(
-  ({ id, inputId, label, required, disabled, className, containerClassName }: Props) => {
+  ({ id, inputId, label, ariaLabel, required, disabled, className, containerClassName }: Props) => {
     const store = useAppForm();
     const checked = Boolean(store?.getValue(id));
     const { hasError, message } = useFormFieldErrors(id);
@@ -38,6 +39,7 @@ export const FormCheckbox = observer(
           <Checkbox
             aria-describedby={fieldDescribedBy(domId, message)}
             aria-invalid={hasError}
+            aria-label={ariaLabel}
             aria-readonly={isReadOnly || undefined}
             aria-required={required}
             checked={checked}

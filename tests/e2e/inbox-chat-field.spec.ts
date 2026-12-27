@@ -11,6 +11,7 @@ import { expectBlockedEmailScripts } from "./browser-diagnostics";
 import { collectPageErrors, desktopOnly, expect, phoneOnly, test } from "./fixtures";
 import { chatMessageRefused, readAcceptedChatMessages, responseLostAfterAcceptance } from "./local-email-provider.mjs";
 import { localE2eEnvironment } from "./local-environment";
+import { recordWindow } from "./record-rows";
 import { holdServerActions, serverActionIds } from "./server-actions";
 import { e2eAppMode } from "./workspace-switching";
 
@@ -400,7 +401,7 @@ test("sends a reply to its own conversation after a message was written from a r
     .press("Enter");
   const settings = page.getByRole("dialog", { name: "Conversation settings", exact: true });
   await settings.getByRole("button", { name: `Open record: ${ROBIN.name}`, exact: true }).click();
-  const record = page.getByRole("dialog", { name: "Contact", exact: true });
+  const record = recordWindow(page);
   await record
     .locator(`[data-record-channel-key="whatsapp:${ROBINS_OTHER_NUMBER}"]`)
     .getByRole("button", { name: "Compose WhatsApp message", exact: true })

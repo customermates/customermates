@@ -8,7 +8,7 @@ import { applyConfigurableRecordsMigration, createLegacyMigrationDatabase } from
 import { legacyRecordFixture } from "../helpers/legacy-record-fixture";
 import { addFromConfigure, configureDrawer, openConfigure } from "./configure";
 import { test, expect, collectPageErrors } from "./fixtures";
-import { openRecordDetails } from "./record-rows";
+import { openRecordDetails, recordWindow } from "./record-rows";
 import { invokesServerAction, serverActionIds } from "./server-actions";
 import { removeBrowserWorkspace } from "./workspace";
 import { e2eAppMode } from "./workspace-switching";
@@ -63,7 +63,7 @@ test("keeps an email address, a phone number and a social profile in contact det
   const contact = presetId(companyId, "contact");
   await page.goto(companyPath(companyId, `/records/${contact}`));
   await page.locator("#records-add").click();
-  const drawer = page.getByRole("dialog", { name: "Contact", exact: true });
+  const drawer = recordWindow(page);
   await drawer.getByRole("textbox", { name: "First name", exact: false }).fill("Ada");
   await drawer.getByRole("textbox", { name: "Last name", exact: false }).fill("Details");
   const add = drawer.getByRole("combobox", { name: "Add phone, email or profile", exact: true });
@@ -183,7 +183,7 @@ test.describe("on a phone", () => {
 
     await page.goto(companyPath(companyId, `/records/${presetId(companyId, "contact")}`));
     await page.locator("#records-add").click();
-    const drawer = page.getByRole("dialog", { name: "Contact", exact: true });
+    const drawer = recordWindow(page);
     const add = drawer.getByRole("combobox", { name: "Add phone, email or profile", exact: true });
     await add.fill("crew");
     const options = page.getByRole("option");
@@ -317,7 +317,7 @@ upgraded("shows the values of former phone and email fields in contact details",
   await page.goto(appPath(workspace.slug, `/records/${contact}`));
   await expect(page.locator("header")).toContainText("Contacts");
   await openRecordDetails(page, "Synthetic Person");
-  const drawer = page.getByRole("dialog", { name: "Contact", exact: true });
+  const drawer = recordWindow(page);
   await expect(
     drawer.locator('[data-record-channel-group="phone"]').getByRole("link", { name: "+4930123456" }),
   ).toHaveAttribute("href", "tel:+4930123456");

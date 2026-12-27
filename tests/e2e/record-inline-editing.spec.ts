@@ -16,6 +16,7 @@ import {
   openRecordDetails,
   openRecordLink,
   recordItem,
+  recordWindow,
   rowActionFocusTarget,
   rowActionLabels,
   runRowAction,
@@ -1043,7 +1044,7 @@ test("grouped tables show a quiet group band that adds into the group and hide t
   await expect(page.getByRole("columnheader", { name: "Choice", exact: false })).toHaveCount(0);
   await expect(page.locator('td[data-align="end"]').first()).toBeVisible();
   await band.getByRole("button", { name: `Add to ${choice.options[0].label}`, exact: true }).click();
-  const drawer = page.getByRole("dialog", { name: "Lab item", exact: true });
+  const drawer = recordWindow(page);
   await expect(drawer.getByRole("combobox", { name: "Choice", exact: true })).toContainText(choice.options[0].label);
   await drawer.getByRole("textbox", { name: "Lab item", exact: false }).fill("Added in group");
   await drawer.getByRole("button", { name: "Save", exact: true }).click();
@@ -1270,7 +1271,7 @@ test("edits built-in assignees across table, card, phone and pinned detail contr
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(pagePath(page, `/records/${typeId}`));
   await openRecordDetails(page, "Lab one");
-  const drawer = page.getByRole("dialog", { name: "Lab item", exact: true });
+  const drawer = recordWindow(page);
   await drawer.getByRole("button", { name: "Pin or unpin fields", exact: true }).click();
   const pin = page.getByRole("menuitemcheckbox", { name: "Assigned to", exact: true });
   if ((await pin.getAttribute("aria-checked")) !== "true") await pin.click();

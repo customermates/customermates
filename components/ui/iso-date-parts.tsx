@@ -24,6 +24,7 @@ export type IsoDateButtonProps = {
   disabled?: boolean;
   invalid?: boolean;
   open?: boolean;
+  panelLabel?: string;
   placeholder?: string;
   readOnly?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -58,6 +59,7 @@ export function IsoDatePopover({
   disabled,
   invalid,
   open,
+  panelLabel,
   placeholder,
   readOnly,
   text,
@@ -92,6 +94,7 @@ export function IsoDatePopover({
 
       <PopoverContent
         align="start"
+        aria-label={panelLabel ?? placeholder}
         className="w-auto max-h-(--radix-popover-content-available-height) overflow-y-auto p-0"
         onOpenAutoFocus={focusCalendarDay}
       >

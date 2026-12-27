@@ -12,7 +12,7 @@ import {
   saveGeneral,
 } from "./configure";
 import { expect, test, collectPageErrors } from "./fixtures";
-import { openRecordDetails } from "./record-rows";
+import { openRecordDetails, recordWindow } from "./record-rows";
 import type { Client } from "pg";
 import { pagePath } from "./app-paths";
 
@@ -107,7 +107,7 @@ test("edits contact details inline on a record, pins it and copies on click", as
   const channelsId = id("capability.identity");
   await page.goto(pagePath(page, `/records/${id("contact")}`));
   await page.locator("#records-add").click();
-  const drawer = page.getByRole("dialog", { name: "Contact", exact: true });
+  const drawer = recordWindow(page);
   await drawer.getByRole("textbox", { name: "First name", exact: false }).fill("Inline");
   await drawer.getByRole("textbox", { name: "Last name", exact: false }).fill("Channels");
   const channel = drawer.getByRole("combobox", { name: "Add phone, email or profile", exact: true });

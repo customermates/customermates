@@ -2,7 +2,7 @@
 
 import type { KeyboardEvent, PointerEvent } from "react";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useId, useRef } from "react";
 import { useTranslations } from "next-intl";
 
 import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
@@ -43,6 +43,7 @@ export function ColumnResizeHandle({
   onReset,
 }: Props) {
   const t = useTranslations();
+  const helpId = useId();
   const activeRef = useRef<{ handle: HTMLButtonElement; session: ColumnResizeSession }>(undefined);
   const lastTouchTapRef = useRef<number>(undefined);
   const detachRef = useRef<() => void>(undefined);
@@ -155,6 +156,7 @@ export function ColumnResizeHandle({
     <Tooltip delayDuration={500}>
       <TooltipTrigger asChild>
         <button
+          aria-describedby={helpId}
           aria-keyshortcuts="ArrowLeft ArrowRight Home End Enter Space"
           aria-label={label}
           className={cn(
@@ -186,6 +188,10 @@ export function ColumnResizeHandle({
             className="w-0.5 rounded-full bg-foreground/45 transition-colors group-hover/resize-handle:bg-foreground/70 group-focus-visible/resize-handle:bg-foreground/70 group-data-[state=resizing]/resize-handle:bg-foreground/70"
             data-slot="column-resize-indicator"
           />
+
+          <span hidden id={helpId}>
+            {t("DataView.resizeColumnHelp")}
+          </span>
         </button>
       </TooltipTrigger>
 

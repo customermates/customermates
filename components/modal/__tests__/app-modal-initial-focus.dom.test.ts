@@ -100,6 +100,24 @@ describe("AppModal initial focus with a header action rail", () => {
     expect(document.activeElement?.id).toBe("body-action");
   });
 
+  it.each([
+    ["the named field", "#record-name", "record-name"],
+    ["the window itself while the named field is missing", "#not-there", null],
+  ])("starts on %s when the window begins with its own bar", (_, initialFocus, expected) => {
+    act(() => {
+      reactRoot.render(
+        createElement(
+          TestAppModal,
+          { focusContentOnOpen: true, initialFocus, open: true, title: "Deal", onClose: vi.fn() },
+          createElement("button", { type: "button" }, "Open"),
+          createElement("input", { "aria-label": "Name", id: "record-name" }),
+        ),
+      );
+    });
+
+    expect(document.activeElement).toBe(expected ? document.getElementById(expected) : dialog());
+  });
+
   it("skips a field help tooltip trigger before the first field, so one Escape closes the dialog", () => {
     const onClose = vi.fn();
     act(() => {

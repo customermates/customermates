@@ -6,7 +6,7 @@ import { pdfFixture } from "../helpers/record-file-fixtures";
 import { postOk } from "./api";
 import { companyPath } from "./app-paths";
 import { collectPageErrors, expect, test } from "./fixtures";
-import { openRecordDetails } from "./record-rows";
+import { openRecordDetails, recordWindow } from "./record-rows";
 import { e2eAppMode } from "./workspace-switching";
 
 const OFFER = Buffer.from(
@@ -157,7 +157,7 @@ test("gives Mate files by button, drop and paste, sends them with the message an
 
   await page.goto(companyPath(companyId, `/records/${typeId}`));
   await openRecordDetails(page, "Example organization");
-  const drawer = page.getByRole("dialog", { name: "Organization", exact: true });
+  const drawer = recordWindow(page);
   await expect(drawer.getByText("Offer.pdf", { exact: true }).first()).toBeVisible();
   expect(errors).toEqual([]);
 });

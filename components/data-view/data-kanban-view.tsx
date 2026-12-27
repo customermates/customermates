@@ -98,6 +98,7 @@ function patchCustomFieldValue<E extends HasCustomFieldValues>(item: E, columnId
 
 function KanbanCard({
   itemId,
+  label,
   groupKey,
   draggable,
   dropTarget,
@@ -110,6 +111,7 @@ function KanbanCard({
   className,
 }: {
   itemId: string;
+  label?: string;
   groupKey: string;
   draggable: boolean;
   dropTarget: boolean;
@@ -190,7 +192,11 @@ function KanbanCard({
         onTouchStart={(event) => {
           if (startsDrag(event.currentTarget, event.target)) dragTouchStart?.(event);
         }}
-        {...(draggable ? attributes : onClick || href ? { role: "button", tabIndex: 0 } : {})}
+        {...(draggable
+          ? { ...attributes, "aria-label": label, "aria-roledescription": t("DataView.calendar.movableEntry") }
+          : onClick || href
+            ? { "aria-label": label, role: "button", tabIndex: 0 }
+            : {})}
       >
         {href && !isDragging && (
           <a
@@ -643,6 +649,10 @@ export const DataKanbanView = observer(function DataKanbanView<E extends HasCust
     const group = groups.find((group) => group.key === dropTargetGroupKey(over));
     return group ? groupLabel(group) : t("Common.inputs.unavailableSelection");
   };
+  const cardLabel = (item: E, group: (typeof groups)[number]) => {
+    const name = store.itemName(item);
+    return name ? `${name}, ${groupLabel(group)}` : undefined;
+  };
 
   return (
     <DndContext
@@ -760,6 +770,7 @@ export const DataKanbanView = observer(function DataKanbanView<E extends HasCust
                         groupKey={group.key}
                         href={cardHref?.(item)}
                         itemId={itemId}
+                        label={cardLabel(item, group)}
                         onClick={onCardClick ? () => onCardClick(item) : undefined}
                       >
                         <CardContent className="px-3">{renderCard(item)}</CardContent>

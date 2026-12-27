@@ -112,6 +112,7 @@ export function boardStore(overrides: Partial<BaseDataViewStore<Item>> = {}): Ba
     isGrouped: true,
     isRefreshing: false,
     items: ITEMS,
+    itemName: (item: Item) => item.name,
     groupingResult: groupingResult(),
     loadMoreInGroup: vi.fn(),
     isBoardStrip: () => false,
@@ -229,6 +230,18 @@ describe("board column order and labels", () => {
     expect(card?.getAttribute("tabindex")).toBe("0");
     expect(card?.getAttribute("aria-describedby")).toBeTruthy();
     expect(card?.getAttribute("aria-disabled")).not.toBe("true");
+  });
+
+  it("names a card by its record and its column instead of everything written on it", () => {
+    const movable = renderBoard(boardStore(), { onCardClick: vi.fn() }).querySelector('[data-item-id="e-new"]');
+    expect(movable?.getAttribute("aria-label")).toBe("New deal, NEW");
+    expect(movable?.getAttribute("aria-roledescription")).toBe("DataView.calendar.movableEntry");
+
+    const readable = renderBoard(boardStore({ canMoveItemBetweenGroups: () => false }), {
+      onCardClick: vi.fn(),
+    }).querySelector('[data-item-id="e-won"]');
+    expect(readable?.getAttribute("aria-label")).toBe("Won deal, WON");
+    expect(readable?.hasAttribute("aria-roledescription")).toBe(false);
   });
 
   it("insets a collapsed column from the top and the bottom edge by the expanded column header's padding", () => {

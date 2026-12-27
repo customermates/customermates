@@ -35,11 +35,16 @@ vi.mock("@/components/channels/connect-channel-menu", () => ({ ConnectChannelBut
 vi.mock("@/components/page-state/page-state", () => ({ PageState: () => null }));
 vi.mock("@/components/ui/icon-button", () => ({ IconButton: () => null }));
 vi.mock("@/components/ui/segmented-control", () => ({ SegmentedControl: () => null }));
-vi.mock("@/components/ui/calendar", () => ({ Calendar: () => null, focusCalendarDay: () => undefined }));
+vi.mock("@/components/ui/calendar", () => ({
+  Calendar: ({ ISOWeek }: { ISOWeek?: boolean }) =>
+    createElement("table", { "data-first-day": ISOWeek ? "monday" : "locale" }),
+  focusCalendarDay: () => undefined,
+}));
 vi.mock("@/components/ui/popover", () => ({
   Popover: ({ children }: { children: ReactNode }) => createElement(Fragment, null, children),
   PopoverTrigger: ({ children }: { children: ReactNode }) => createElement(Fragment, null, children),
-  PopoverContent: () => null,
+  PopoverContent: ({ children, "aria-label": label }: { children: ReactNode; "aria-label"?: string }) =>
+    createElement("div", { "aria-label": label, role: "dialog" }, children),
 }));
 vi.mock("../../actions", () => ({ readPlannerAction: harness.read, savePlannerAction: vi.fn() }));
 vi.mock("../../schedule-actions", () => ({ moveMeetingAction: vi.fn() }));
@@ -215,6 +220,15 @@ describe("PlannerPageView", () => {
     const heading = document.getElementById(calendar.getAttribute("aria-labelledby") ?? "");
     expect(heading?.tagName).toBe("H2");
     expect(heading?.textContent).toBe("January 2027");
+  });
+
+  it("names the choice of a date and begins its week on the day the calendar begins with", async () => {
+    harness.browserTimeZone.mockReturnValue("Europe/Berlin");
+    await openedMonth("Europe/Berlin");
+
+    const choice = host.querySelector('[role="dialog"]:has([data-first-day])');
+    expect(choice?.getAttribute("aria-label")).toBe("Common.inputs.datePlaceholder");
+    expect(choice?.querySelector("[data-first-day]")?.getAttribute("data-first-day")).toBe("monday");
   });
 
   it.each([

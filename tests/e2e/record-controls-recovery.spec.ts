@@ -13,7 +13,7 @@ import {
 import { BrowserDiagnostics, type ExpectedDiagnostic } from "./browser-diagnostics";
 import { test, expect, collectPageErrors } from "./fixtures";
 import { postOk } from "./api";
-import { recordItem, openRecordDetails, recordRows } from "./record-rows";
+import { recordItem, openRecordDetails, recordRows, recordWindow } from "./record-rows";
 import { invokesServerAction, serverActionIds } from "./server-actions";
 import { e2eAppMode } from "./workspace-switching";
 import { presetId } from "../../features/records/crm-preset";
@@ -245,7 +245,7 @@ test("paginates and retries record and widget history, restores a personal timel
   await expect(linkedHistory.getByText(english.Common.emptyState.genericFilteredBody, { exact: true })).toBeVisible();
   await expect(linkedHistory.locator("ol > li")).toHaveCount(0);
   await openRecordDetails(page, name);
-  const drawer = page.getByRole("dialog", { name: "Service", exact: true });
+  const drawer = recordWindow(page);
   await expect(drawer).toBeVisible();
   const parentUrl = page.url();
   const parentPresentation = async () =>
@@ -1104,10 +1104,7 @@ test("retries failed participant and conversation searches and deletes a real re
       exact: true,
     })
     .click();
-  const openedDeal = page.getByRole("dialog", {
-    name: current.types.find((type) => type.id === deal.typeId)?.label,
-    exact: true,
-  });
+  const openedDeal = page.getByRole("dialog", { name: "Retry conversation deal", exact: true });
   await expect(openedDeal.getByRole("textbox", { name: "Name", exact: false })).toHaveValue("Retry conversation deal");
   await page.screenshot({
     path: testInfo.outputPath("related-record-projection.png"),

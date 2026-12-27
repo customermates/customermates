@@ -90,6 +90,7 @@ export const RoleModal = observer(({ store }: Props) => {
             row.access.manage.includes(action) ? (
               <FormCheckbox
                 key={action}
+                ariaLabel={`${row.label} — ${manageLabels[action]}`}
                 disabled={isSystemRole}
                 id={`${row.path}.${action}`}
                 label={<span className="sm:sr-only">{manageLabels[action]}</span>}

@@ -24,6 +24,7 @@ import { useRouteRefreshHold } from "@/components/modal/use-route-refresh-hold";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -442,6 +443,7 @@ function QueueRow({ item, active, onSelect }: { item: ReviewDraft; active: boole
         className={cn(
           "flex w-full items-center gap-3 rounded-lg p-2.5 text-left transition-colors motion-reduce:transition-none",
           active ? "bg-selected" : "hover:bg-accent",
+          FOCUS_EDGE_CLASS,
         )}
         type="button"
         onClick={onSelect}

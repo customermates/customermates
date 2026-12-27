@@ -39,7 +39,7 @@ export type Shortcut = {
 
 export const GO_PREFIX: KeyChord = { key: "g", codes: ["KeyG"] };
 
-export const SHORTCUT_SEQUENCE_TIMEOUT_MS = 1000;
+export const SHORTCUT_SEQUENCE_TIMEOUT_MS = 5000;
 
 const LIST_POSITION_CHORDS: readonly KeyChord[] = Array.from({ length: 9 }, (_, index) => ({
   key: String(index + 1),

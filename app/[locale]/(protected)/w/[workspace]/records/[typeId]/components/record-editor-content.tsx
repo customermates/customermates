@@ -193,7 +193,10 @@ const RecordEditorBody = observer(function RecordEditorBody({
   }
   return (
     <AppForm id={id} store={store}>
-      <AppCard className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-none border-0 bg-transparent shadow-none">
+      <AppCard
+        className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-none border-0 bg-transparent shadow-none"
+        data-record-window=""
+      >
         <div className="flex shrink-0 items-start pr-12">
           <AppCardHeader className="min-w-0 flex-1 pr-4! pb-4">
             <RecordNameHeading name={name} placeholder={newName} store={store} />

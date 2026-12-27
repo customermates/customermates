@@ -173,7 +173,7 @@ test("imports the email and phone columns of an Excel file into contact details"
   await openRecordDetails(page, "Grace Imported");
   await expect(
     page
-      .getByRole("dialog", { name: "Contact", exact: true })
+      .getByRole("dialog", { name: "Grace Imported", exact: true })
       .locator('[data-record-channel-group="email"]')
       .getByRole("link", { name: "grace@example.test" }),
   ).toHaveAttribute("href", "mailto:grace@example.test");

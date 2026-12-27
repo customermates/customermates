@@ -161,6 +161,7 @@ const CalendarEntry = observer(function CalendarEntry({
           segment?.continuesAfter && "rounded-r-none",
           movable && "touch-manipulation",
           drag.pending.has(item.record.id) && "z-20 shadow-md ring-1 ring-ring/40",
+          FOCUS_EDGE_CLASS,
           className,
         )}
         data-calendar-entry={item.record.id}

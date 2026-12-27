@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { test, expect, collectPageErrors, desktopOnly } from "./fixtures";
 import { postOk, readModel } from "./api";
 import { presetId } from "../../features/records/crm-preset";
-import { linkedRecordNames, linkedRecordOpeners, openRecordDetails } from "./record-rows";
+import { linkedRecordNames, linkedRecordOpeners, openRecordDetails, recordWindow } from "./record-rows";
 import { secondUser } from "./second-user";
 import { expectHydrated } from "./workspace-switching";
 import { pagePath } from "./app-paths";
@@ -202,7 +202,7 @@ test("keeps 100 linked deals within three chip rows, pages and opens them in the
   const [opened] = await linkedRecordNames(drawer);
   await rows.first().click();
   await expect(drawer).toHaveCount(0);
-  const nested = page.getByRole("dialog", { name: "Deal", exact: true });
+  const nested = recordWindow(page);
   await expect.poll(async () => (await nested.getByRole("textbox", { name: "Name", exact: true }).inputValue()).trim()).toBe(opened);
   await nested.getByRole("button", { name: "Close", exact: true }).click();
   await expect(nested).not.toBeVisible();
@@ -399,7 +399,7 @@ test("wraps and expands plain text, edits it directly, and preserves the saved v
   expect(stored.rows[0].textValue).toBe(updated);
   await page.goto(pagePath(page, `/records/${typeId}`));
   await openRecordDetails(page, "Overflow text organization");
-  const drawer = page.getByRole("dialog", { name: "Organization", exact: true });
+  const drawer = recordWindow(page);
   await drawer
     .locator(`[data-entity-field="${fieldId}"]`)
     .getByRole("button", { name: "Show more", exact: true })

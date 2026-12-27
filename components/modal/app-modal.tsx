@@ -67,6 +67,7 @@ type SharedProps = {
   sheet?: boolean;
   bodyClassName?: string;
   focusContentOnOpen?: boolean;
+  initialFocus?: string;
   titleInContent?: boolean;
   visibleTitle?: boolean;
   guardsUnsavedChanges?: boolean;
@@ -128,9 +129,12 @@ export const AppModal = observer((props: Props) => {
 
   function handleOpenAutoFocus(event: Event) {
     focusReturn.onOpenAutoFocus();
-    if (props.focusContentOnOpen) {
+    if (props.focusContentOnOpen || props.initialFocus) {
       event.preventDefault();
-      if (event.currentTarget instanceof HTMLElement) event.currentTarget.focus({ preventScroll: true });
+      const content = event.currentTarget;
+      if (!(content instanceof HTMLElement)) return;
+      const first = props.initialFocus ? content.querySelector<HTMLElement>(props.initialFocus) : null;
+      (first ?? content).focus({ preventScroll: true });
       return;
     }
     if (hasActions) focusFirstContentControl(event);

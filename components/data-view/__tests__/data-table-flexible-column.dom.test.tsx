@@ -122,3 +122,14 @@ describe("the resize handle of the last column", () => {
     expect(handles[2].className).not.toContain("translate-x-1/2");
   });
 });
+
+describe("the name of a column head", () => {
+  it("is the column alone, with the help for its width on the handle", () => {
+    const head = render().querySelector("thead th");
+    expect(head?.getAttribute("aria-label")).toBe("Name");
+    const handle = head?.querySelector('[data-slot="column-resize-handle"]');
+    expect(handle?.getAttribute("aria-label")).toBe("DataView.resizeColumn");
+    const help = head?.querySelector(`[id="${handle?.getAttribute("aria-describedby")}"]`);
+    expect(help?.textContent).toBe("DataView.resizeColumnHelp");
+  });
+});

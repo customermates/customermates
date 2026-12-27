@@ -519,8 +519,14 @@ const PlannerPageViewContent = observer(function PlannerPageView({
               </PopoverTrigger>
             </h2>
 
-            <PopoverContent align="start" className="w-auto p-0" onOpenAutoFocus={focusCalendarDay}>
+            <PopoverContent
+              align="start"
+              aria-label={t("Common.inputs.datePlaceholder")}
+              className="w-auto p-0"
+              onOpenAutoFocus={focusCalendarDay}
+            >
               <Calendar
+                ISOWeek
                 defaultMonth={new Date(anchorParts.year, anchorParts.month - 1, 1)}
                 mode="single"
                 selected={new Date(anchorParts.year, anchorParts.month - 1, anchorParts.day)}

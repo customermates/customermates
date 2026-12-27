@@ -670,6 +670,7 @@ function ConfigureGraphCanvas({
       sourceHandle: "bottom",
       targetHandle: "top",
       data: { edge, route, anchors, lane: lanes.get(id) ?? 0 },
+      domAttributes: { "aria-hidden": true },
     }));
     const sublists = new Map<string, string[]>();
     for (const list of data.lists) {
