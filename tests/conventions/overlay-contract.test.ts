@@ -262,7 +262,7 @@ function windowsWithTwoHeadings(sources: { file: string; text: string }[]) {
 function windowsWithoutTitle(sources: { file: string; text: string }[]) {
   return sources.flatMap(({ file, text }) => {
     const promised = [...text.matchAll(APP_MODAL_TAG)].some(([, attributes]) => /\btitleInContent\b/.test(attributes));
-    return promised && !/\bAppModal(?:Title|Heading)\b/.test(text) ? [file] : [];
+    return promised && !/<AppModal(?:Title|Heading)\b|=\{AppModalTitle\}/.test(text) ? [file] : [];
   });
 }
 
@@ -522,7 +522,12 @@ describe("overlay contract", () => {
         { file: "none.tsx", text: "<AppModal title={title}><AppCard /></AppModal>" },
       ]),
     ).toEqual(["twice.tsx"]);
-    expect(windowsWithoutTitle([{ file: "nameless.tsx", text: "<AppModal titleInContent />" }])).toEqual(["nameless.tsx"]);
+    expect(
+      windowsWithoutTitle([
+        { file: "nameless.tsx", text: 'import { AppModal, AppModalTitle } from "../modal";<AppModal titleInContent />' },
+        { file: "named.tsx", text: "<AppModal titleInContent><UpsellCard heading={AppModalTitle} /></AppModal>" },
+      ]),
+    ).toEqual(["nameless.tsx"]);
   });
 
   it("keeps the scroll chain unbroken between an overlay card and its body", () => {

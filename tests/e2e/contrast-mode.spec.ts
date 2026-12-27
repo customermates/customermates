@@ -8,7 +8,11 @@ import { openMenu } from "./sidebar";
 const colour = (part: Locator, property: "backgroundColor" | "borderBottomColor") =>
   part.evaluate((element, name) => getComputedStyle(element)[name], property);
 
-test("the contrast mode of the system keeps what only a colour said before", async ({ page, companyId }) => {
+test("the contrast mode of the system keeps what only a colour said before", async ({
+  page,
+  companyId,
+  browserName,
+}) => {
   desktopOnly("The contrast themes belong to a computer");
   const errors = collectPageErrors(page);
   await page.emulateMedia({ forcedColors: "active" });
@@ -44,7 +48,9 @@ test("the contrast mode of the system keeps what only a colour said before", asy
 
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "contact")}`));
   await expect(page.locator("#records-add"), "a filled button has a frame").toHaveCSS("border-top-width", "1px");
-  await expect(page.locator("[data-mate-orb]:visible").first()).toHaveCSS("forced-color-adjust", "none");
+  // Safari does not know the property and leaves the colours of a page alone.
+  if (browserName !== "webkit")
+    await expect(page.locator("[data-mate-orb]:visible").first()).toHaveCSS("forced-color-adjust", "none");
   await page.screenshot({ path: test.info().outputPath("contrast-list.png"), animations: "disabled" });
   expect(errors).toEqual([]);
 });

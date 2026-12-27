@@ -167,6 +167,7 @@ export const ScheduleMeetingModal = observer(() => {
                           {slots.map((slot) => (
                             <Button
                               key={slot.startsAt}
+                              aria-pressed={store.startsAt === slot.startsAt}
                               size="sm"
                               type="button"
                               variant={store.startsAt === slot.startsAt ? "default" : "secondary"}

@@ -838,7 +838,17 @@
     --ring: Highlight;
   }
 
-  /* What is chosen or open is shown by a shade alone, which this mode removes. */
+  :is(a, button):not([data-slot="dropdown-menu-item"]):is(
+      [data-variant="default"],
+      [data-variant="destructive"],
+      [data-variant="softPrimary"],
+      [data-variant="softDestructive"]
+    ) {
+    border: 1px solid;
+  }
+
+  /* What is chosen or open is shown by a shade alone, which this mode removes. Stands after the frame of a filled
+     button, because a chosen time slot is one. */
   :is(a, button):is([aria-current]:not([aria-current="false"]), [aria-pressed="true"]),
   button:is([role="tab"][aria-selected="true"], [role="radio"][aria-checked="true"]:not([data-slot])),
   [data-slot="segmented-control-item"][data-state="active"],
@@ -851,15 +861,6 @@
       [data-range-end="true"]
     ) {
     border-bottom: 4px solid Highlight;
-  }
-
-  :is(a, button):not([data-slot="dropdown-menu-item"]):is(
-      [data-variant="default"],
-      [data-variant="destructive"],
-      [data-variant="softPrimary"],
-      [data-variant="softDestructive"]
-    ) {
-    border: 1px solid;
   }
 
   [data-slot="switch"] {
@@ -880,8 +881,13 @@
     background-color: HighlightText;
   }
 
-  :is([data-slot="switch"], [data-slot="switch-thumb"])[data-disabled] {
+  [data-slot="switch"]:is([data-disabled], [aria-disabled="true"]) {
     border-color: GrayText;
+  }
+
+  [data-slot="switch"][data-state="checked"]:is([data-disabled], [aria-disabled="true"]),
+  [data-slot="switch"][data-state="unchecked"]:is([data-disabled], [aria-disabled="true"]) [data-slot="switch-thumb"] {
+    background-color: GrayText;
   }
 
   /* Here the colour is the message: dots of a state, the legend of a map or a graph, the heat of a day, Mate. */

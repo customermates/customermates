@@ -221,6 +221,10 @@ test("a meeting from a record invites only the people chosen from its suggestion
     await expect(block.getByRole("button", { pressed: true })).toHaveCount(0);
     await suggestions.first().click();
     await expect(suggestions.first()).toHaveAttribute("aria-pressed", "true");
+    await page.emulateMedia({ forcedColors: "active" });
+    await expect(suggestions.first(), "chosen in the contrast mode").toHaveCSS("border-bottom-width", "4px");
+    await expect(suggestions.nth(1)).not.toHaveCSS("border-bottom-width", "4px");
+    await page.emulateMedia({ forcedColors: "none" });
     const chosen = /\(([^)]+)\)$/u.exec((await suggestions.first().textContent()) ?? "")?.[1];
     if (!chosen) throw new Error("A suggestion names the address it adds");
     await settled(page);
