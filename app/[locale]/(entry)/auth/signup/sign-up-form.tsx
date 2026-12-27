@@ -30,17 +30,19 @@ type Props = {
   callbackURL?: string;
   invitationIntent?: string;
   inviterName?: string;
+  passwordShownAtFirst?: boolean;
   socialProviders: { google: boolean; microsoft: boolean };
   workspaceName?: string | null;
 };
 
 const SignUpFormContent = observer((props: Props) => {
-  const { callbackURL, invitationIntent, inviterName, socialProviders, workspaceName } = props;
+  const { callbackURL, invitationIntent, inviterName, passwordShownAtFirst, socialProviders, workspaceName } = props;
   const t = useTranslations();
   const { signUpStore, appMode } = useEntryStore();
   useState(() => {
     signUpStore.onInitOrRefresh({ callbackURL, onboardingIntent: invitationIntent });
     signUpStore.setWithUnsavedChangesGuard(false);
+    if (passwordShownAtFirst) signUpStore.setShowPassword(true);
   });
   const { isLoading } = signUpStore;
   const isInvited = Boolean(invitationIntent && inviterName);

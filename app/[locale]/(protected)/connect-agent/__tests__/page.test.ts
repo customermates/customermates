@@ -55,7 +55,7 @@ describe("ConnectAgentPage", () => {
     expect(mocks.ownListImport).not.toHaveBeenCalled();
   });
 
-  it.each(["pending", "inactive", "overdueVerification", "legal", "onboarding"])(
+  it.each(["pending", "inactive", "overdueVerification", "legal", "onboarding", "subscription"])(
     "keeps the guard for the account state %s",
     async (state) => {
       mocks.resolveRequestAccountState.mockResolvedValue({ state, sessionUser: { email: "anna@example.com" } });

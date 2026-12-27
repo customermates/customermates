@@ -410,6 +410,7 @@ test("on a phone in German the sign-in page names a mistake, and the link from t
     await send.click();
     await expect(methods).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("[data-email-sent]")).toContainText(magicLink.sentBody.replace("{email}", email));
+    await expect(methods).toBeFocused();
 
     const link = await linkFromMail(email, germanMessages.MagicLinkEmail.subject);
     await page.goto(link);
