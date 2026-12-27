@@ -131,27 +131,27 @@
   },
   "homepage-draft": {
     "de": {
-      "height": 1252,
+      "height": 1164,
       "width": 1588
     },
     "en": {
-      "height": 1208,
+      "height": 1120,
       "width": 1588
     },
     "es": {
-      "height": 1208,
+      "height": 1120,
       "width": 1588
     },
     "nl": {
-      "height": 1208,
+      "height": 1120,
       "width": 1588
     },
     "pl": {
-      "height": 1208,
+      "height": 1120,
       "width": 1588
     },
     "pt": {
-      "height": 1252,
+      "height": 1164,
       "width": 1588
     }
   },
@@ -417,27 +417,27 @@
   },
   "homepage-usecase-calendar": {
     "de": {
-      "height": 654,
+      "height": 604,
       "width": 1000
     },
     "en": {
-      "height": 654,
+      "height": 604,
       "width": 1000
     },
     "es": {
-      "height": 654,
+      "height": 604,
       "width": 1000
     },
     "nl": {
-      "height": 654,
+      "height": 604,
       "width": 1000
     },
     "pl": {
-      "height": 654,
+      "height": 604,
       "width": 1000
     },
     "pt": {
-      "height": 654,
+      "height": 604,
       "width": 1000
     }
   },

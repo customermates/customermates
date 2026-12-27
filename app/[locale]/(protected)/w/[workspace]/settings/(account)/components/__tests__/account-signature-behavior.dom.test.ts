@@ -123,6 +123,7 @@ vi.mock("@/components/ui/switch", () => ({
 vi.mock("@/components/modal/app-modal", () => ({
   AppModal: ({ children, size }: { children: ReactNode; size: string }) =>
     createElement("div", { "data-modal-size": size }, children),
+  AppModalTitle: ({ children }: { children: ReactNode }) => createElement("h2", null, children),
 }));
 
 vi.mock("@/components/card/app-card", () => ({

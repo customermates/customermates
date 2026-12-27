@@ -28,7 +28,8 @@ import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { createPortal } from "react-dom";
 
-import { AppModal } from "@/components/modal/app-modal";
+import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
+import { APP_MODAL_TITLE_CLASS } from "@/components/modal/app-modal-heading";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
@@ -228,6 +229,7 @@ export const SidebarCustomize = observer(({ groups, open, onOpenChange }: Props)
 
   return (
     <AppModal
+      titleInContent
       actions={[
         {
           id: "sidebar-customize-new-section",
@@ -246,7 +248,7 @@ export const SidebarCustomize = observer(({ groups, open, onOpenChange }: Props)
     >
       <AppCard>
         <AppCardHeader className="flex-col items-start gap-1">
-          <h2 className="text-x-lg">{t("SidebarCustomize.title")}</h2>
+          <AppModalTitle className={APP_MODAL_TITLE_CLASS}>{t("SidebarCustomize.title")}</AppModalTitle>
 
           <p className="text-sm text-muted-foreground">{t("SidebarCustomize.hint")}</p>
         </AppCardHeader>

@@ -9,7 +9,7 @@ import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { AppCardHeader } from "@/components/card/app-card-header";
-import { AppModal, type ModalSize } from "@/components/modal/app-modal";
+import { AppModal, AppModalTitle, type ModalSize } from "@/components/modal/app-modal";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -121,7 +121,7 @@ export function OverlayGallery() {
   const cardChrome = (
     <AppCard>
       <AppCardHeader>
-        <h2 className="min-w-0 truncate text-base font-semibold">{title}</h2>
+        <AppModalTitle className="min-w-0 truncate text-base leading-6 font-semibold">{title}</AppModalTitle>
       </AppCardHeader>
 
       <AppCardBody>
@@ -165,7 +165,13 @@ export function OverlayGallery() {
         <>
           {trigger}
 
-          <AppModal open={open} size={MODAL_SIZE[caseId] ?? "md"} title={title} onClose={() => setOpen(false)}>
+          <AppModal
+            titleInContent
+            open={open}
+            size={MODAL_SIZE[caseId] ?? "md"}
+            title={title}
+            onClose={() => setOpen(false)}
+          >
             {cardChrome}
           </AppModal>
         </>

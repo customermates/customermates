@@ -36,8 +36,8 @@ describe("record row actions (H9 item menu pattern)", () => {
     expect(markup).toContain("data-item-actions-trigger");
   });
 
-  it("holds a place for the trigger in a table, where it lies over the row", () => {
-    expect(render({}, "table")).toContain("data-row-actions-space");
+  it("holds a place for the trigger in a table, as wide as the surface that lies over the row", () => {
+    expect(render({}, "table")).toMatch(/<div aria-hidden="true" class="w-10" data-row-actions-space/);
     expect(render({}, "row")).not.toContain("data-row-actions-space");
     expect(render({}, "card")).not.toContain("data-row-actions-space");
   });
@@ -60,7 +60,14 @@ describe("record row actions (H9 item menu pattern)", () => {
     const trigger = /<button[^>]*class="([^"]*)"[^>]*data-item-actions-trigger/.exec(markup)?.[1].split(" ") ?? [];
 
     expect(surface).toEqual(
-      expect.arrayContaining(["absolute", "inset-y-0", "right-0", "p-1", "bg-[var(--row-surface,var(--background))]"]),
+      expect.arrayContaining([
+        "absolute",
+        "inset-y-0",
+        "right-0",
+        "w-10",
+        "p-1",
+        "bg-[var(--row-surface,var(--background))]",
+      ]),
     );
     expect(surface).not.toContain("right-2");
     expect(surface.some((token) => token.startsWith("bg-[image:") && token.includes("--row-tint"))).toBe(true);

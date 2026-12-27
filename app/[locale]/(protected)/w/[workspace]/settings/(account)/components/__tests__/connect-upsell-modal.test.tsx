@@ -36,6 +36,7 @@ vi.mock("@/components/modal/app-modal", () => ({
         {children}
       </div>
     ) : null,
+  AppModalTitle: ({ children }: { children: ReactNode }) => <h2>{children}</h2>,
 }));
 vi.mock("@/components/shared/app-link", () => ({
   AppLink: ({ children, ...props }: { href: string; children: ReactNode }) => <a {...props}>{children}</a>,

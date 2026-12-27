@@ -10,11 +10,11 @@ import { UserPlus, Users } from "lucide-react";
 
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
-import { AppCardHeader } from "@/components/card/app-card-header";
 import { ClickableChip } from "@/components/chip/clickable-chip";
 import { OverlappingStack } from "@/components/shared/overlapping-stack";
 import { TOP_BAR_LABEL_CLASS } from "@/components/shared/top-bar-label";
 import { AppModal } from "@/components/modal/app-modal";
+import { AppModalHeading } from "@/components/modal/app-modal-heading";
 import { Avatar } from "@/components/ui/avatar";
 import { Switch } from "@/components/ui/switch";
 import { useRootStore } from "@/core/stores/root-store.provider";
@@ -103,14 +103,13 @@ export const ThreadSettings = observer(
         </ClickableChip>
 
         <AppModal
+          titleInContent
           open={threadParticipantsStore.isOpen}
           title={t("Inbox.settings.title")}
           onClose={() => threadParticipantsStore.setOpen(false)}
         >
           <AppCard>
-            <AppCardHeader>
-              <h2 className="text-x-lg">{t("Inbox.settings.title")}</h2>
-            </AppCardHeader>
+            <AppModalHeading title={t("Inbox.settings.title")} />
 
             <AppCardBody className="gap-6">
               <div className="flex items-start gap-3">

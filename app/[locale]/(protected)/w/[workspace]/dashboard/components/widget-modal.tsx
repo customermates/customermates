@@ -18,7 +18,7 @@ import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { FormLabel } from "@/components/forms/form-label";
 import { FormInput } from "@/components/forms/form-input";
 import { FormSwitch } from "@/components/forms/form-switch";
-import { AppModal } from "@/components/modal/app-modal";
+import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
 import type { AppModalActionProps } from "@/components/modal/app-modal-action";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 import { Button } from "@/components/ui/button";
@@ -381,6 +381,7 @@ export const WidgetModal = observer(({ store }: Props) => {
 
   return (
     <AppModal
+      titleInContent
       actions={modalActions}
       description={
         isCreate && store.creationStep === "choose"
@@ -394,7 +395,9 @@ export const WidgetModal = observer(({ store }: Props) => {
       <AppForm store={store} onSubmit={saveWidget}>
         <AppCard className="relative">
           <AppCardHeader>
-            <h2 className="min-w-0 break-words text-base font-semibold">{dialogTitle}</h2>
+            <AppModalTitle className="min-w-0 break-words text-base leading-6 font-semibold">
+              {dialogTitle}
+            </AppModalTitle>
           </AppCardHeader>
 
           <AppCardBody

@@ -43,7 +43,7 @@ test("operator labels stay consistent through lists, modals, filters, exports, a
       await page.getByText(firstLabel, { exact: true }).first().click();
       const modal = page.getByRole("dialog");
       await expect(modal).toContainText(owner.companyId);
-      const title = modal.getByRole("heading", { name: firstLabel }).last();
+      const title = modal.getByRole("heading", { name: firstLabel });
       await expect(title).toBeVisible();
       await expect.poll(() => title.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
       await testInfo.attach("operator-workspace-modal", {
@@ -264,7 +264,7 @@ test("operator deletes an unnamed workspace whose owner email makes its label lo
     await page.goto(publicPath("/operator/workspaces"));
     await expectHydrated(page.locator("#operator-workspaces-filter"));
     await page.getByText(label, { exact: true }).first().click();
-    const title = page.getByRole("dialog").getByRole("heading", { name: label }).last();
+    const title = page.getByRole("dialog").getByRole("heading", { name: label });
     await expect(title).toBeVisible();
     await expect.poll(() => title.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
     await page.locator("#operator-modal-delete").click();

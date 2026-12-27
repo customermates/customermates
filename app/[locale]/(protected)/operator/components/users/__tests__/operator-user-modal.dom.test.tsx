@@ -29,7 +29,10 @@ vi.mock("../../use-operator-chip-options", () => ({
 }));
 vi.mock("../../operator-chip-select", () => ({ OperatorChipSelect: () => null }));
 vi.mock("../../../users/actions", () => ({ getOperatorUserDetailAction: harness.readDetail }));
-vi.mock("@/components/modal/app-modal", () => ({ AppModal: harness.passThrough }));
+vi.mock("@/components/modal/app-modal", () => ({
+  AppModal: harness.passThrough,
+  AppModalTitle: harness.passThrough,
+}));
 vi.mock("@/components/forms/form-footer-actions", () => ({ FormFooterActions: () => null }));
 vi.mock("@/components/forms/form-number-input", () => ({ FormNumberInput: () => null }));
 vi.mock("@/components/shared/info-row", () => ({ InfoRow: harness.passThrough }));

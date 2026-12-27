@@ -16,10 +16,10 @@ import { useDataViewItemLayout } from "@/components/data-view/data-view-item-lay
 import { cn } from "@/core/utils/cn";
 
 const TABLE_ROW_ACTIONS_SURFACE_CLASS =
-  "absolute inset-y-0 right-0 p-1 bg-[var(--row-surface,var(--background))] bg-[image:linear-gradient(var(--row-tint,transparent),var(--row-tint,transparent))] opacity-0 transition-opacity before:pointer-events-none before:absolute before:inset-y-0 before:right-full before:w-4 before:[background:inherit] before:[mask-image:linear-gradient(to_right,transparent,black)] fine-hover:group-hover/item-actions:opacity-100 fine-hover:group-focus-within/item-actions:opacity-100 has-focus-visible:opacity-100 has-data-[state=open]:opacity-100 touch-input:w-10 touch-input:justify-center touch-input:opacity-100 touch-input:before:w-3";
+  "absolute inset-y-0 right-0 w-10 justify-center p-1 bg-[var(--row-surface,var(--background))] bg-[image:linear-gradient(var(--row-tint,transparent),var(--row-tint,transparent))] opacity-0 transition-opacity before:pointer-events-none before:absolute before:inset-y-0 before:right-full before:w-3 before:[background:inherit] before:[mask-image:linear-gradient(to_right,transparent,black)] fine-hover:group-hover/item-actions:opacity-100 fine-hover:group-focus-within/item-actions:opacity-100 has-focus-visible:opacity-100 has-data-[state=open]:opacity-100 touch-input:opacity-100";
 
 const TABLE_ROW_ACTIONS_TRIGGER_CLASS =
-  "aspect-square h-full w-auto rounded-md bg-[var(--row-surface,var(--background))] bg-[image:linear-gradient(var(--row-tint,transparent),var(--row-tint,transparent))] text-muted-foreground touch-input:h-7 touch-input:border-transparent touch-input:bg-transparent touch-input:bg-none touch-input:shadow-none";
+  "aspect-square h-full max-h-8 w-auto rounded-md bg-[var(--row-surface,var(--background))] bg-[image:linear-gradient(var(--row-tint,transparent),var(--row-tint,transparent))] text-muted-foreground touch-input:h-7 touch-input:border-transparent touch-input:bg-transparent touch-input:bg-none touch-input:shadow-none";
 
 export const RowActions = observer(function RowActions({
   name,
@@ -106,7 +106,7 @@ export const RowActions = observer(function RowActions({
   if (layout !== "table") return actions;
   return (
     <>
-      <div aria-hidden className="touch-input:w-10" data-row-actions-space="" />
+      <div aria-hidden className="w-10" data-row-actions-space="" />
 
       {actions}
     </>

@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { Button } from "@/components/ui/button";
-import { AppModal } from "@/components/modal/app-modal";
+import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
 import { AppLink } from "@/components/shared/app-link";
 import { UpsellCardBody, UpsellCardHeader } from "@/components/shared/upsell-card";
 import { useRootStore } from "@/core/stores/root-store.provider";
@@ -27,10 +27,11 @@ export const ConnectUpsellModal = observer(() => {
   const planName = t(`Subscription.planNames.${form.plan}`);
 
   return (
-    <AppModal open={isOpen} size="md" title={title} onClose={close}>
+    <AppModal titleInContent open={isOpen} size="md" title={title} onClose={close}>
       <AppCard data-connect-upsell="">
         <UpsellCardHeader
           eyebrow={<UpsellPlanPrice plan={form.plan} />}
+          heading={AppModalTitle}
           preview={<UpsellInboxPreview />}
           title={title}
         />

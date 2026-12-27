@@ -5,12 +5,12 @@ import { useTranslations } from "next-intl";
 
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
-import { AppCardHeader } from "@/components/card/app-card-header";
 import { AppForm } from "@/components/forms/form-context";
 import { FormInput } from "@/components/forms/form-input";
 import { FormSelect } from "@/components/forms/form-select";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { AppModal } from "@/components/modal/app-modal";
+import { AppModalHeading } from "@/components/modal/app-modal-heading";
 import { Alert } from "@/components/shared/alert";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import {
@@ -33,12 +33,10 @@ export const AgentKeyModal = observer(() => {
   const title = t("AgentKeys.modalTitle");
 
   return (
-    <AppModal size="xl" store={store} title={title}>
+    <AppModal titleInContent size="xl" store={store} title={title}>
       <AppForm store={store}>
         <AppCard className="relative">
-          <AppCardHeader>
-            <h2 className="truncate text-x-lg">{title}</h2>
-          </AppCardHeader>
+          <AppModalHeading title={title} />
 
           <AppCardBody className="pb-[calc(1.5rem+var(--unsaved-changes-bar-space,var(--safe-bottom)))]">
             <Alert description={t("AgentKeys.replaceNote")} variant="neutral" />
