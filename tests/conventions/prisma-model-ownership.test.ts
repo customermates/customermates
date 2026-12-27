@@ -58,6 +58,8 @@ const OWNERS: ModelOwners = {
   DataView: "features/data-view/prisma-data-view.repository.ts",
   DataViewHidden: "features/data-view/prisma-data-view.repository.ts",
   DataViewRoleShare: "features/data-view/prisma-data-view.repository.ts",
+  DeletedRecordList: "features/records/prisma-deleted-record-source.repository.ts",
+  DeletedRecordReader: "features/records/prisma-deleted-record-source.repository.ts",
   DocsChunk: [],
   DocsSection: "features/mcp-tools/prisma-docs-section.repository.ts",
   EventLog: "features/event/prisma-event-log.repository.ts",

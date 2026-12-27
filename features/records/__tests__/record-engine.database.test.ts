@@ -14551,17 +14551,19 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
         });
       }
       expect((await f.run(() => f.repo.getModel())).revision).toBe(3);
-      expect(
-        await f.run(
+      const archiveSource = (as: typeof f.admin) =>
+        f.run(
           () =>
             f.configure.invoke({
               expectedRevision: 3,
               idempotencyKey: randomUUID(),
               operations: [{ operation: "delete", target: { kind: "type", id: sourceType.id } }],
             }),
-          manager,
-        ),
-      ).toMatchObject({ ok: true, data: { status: "completed" } });
+          as,
+        );
+      expect(await archiveSource(manager)).toMatchObject(deniedPublication);
+      expect((await f.run(() => f.repo.getModel())).revision).toBe(3);
+      expect(await archiveSource(f.admin)).toMatchObject({ ok: true, data: { status: "completed" } });
       const accepted = await f.run(() => f.repo.getModel());
       expect(accepted.revision).toBe(4);
       expect(accepted.types.find((type) => type.id === sourceType.id)?.archived).toBe(true);
@@ -14578,16 +14580,24 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
       expect(stored.values.find((value) => value.fieldId === total.id)?.decimalValue?.toString()).toBe("37");
       expect(stored.values.find((value) => value.fieldId === memo.id)?.textValue).toBe(canary);
       await assertRestricted();
-      const history = await f.run(
-        async () =>
-          new RecordHistoryReader(f.repo).redact(originalPayload, await f.repo.getModel(), await f.policy.load()),
-        retainedReader,
-      );
-      expect(history).not.toBeNull();
-      for (const field of [total, memo]) {
-        expect(history?.fields.find((entry) => entry.fieldId === field.id)?.after?.value).toEqual({
-          state: "restricted",
-        });
+      const retained = [
+        { field: total, value: { state: "value", value: decimal("37") } },
+        { field: memo, value: { state: "value", value: textValue(canary) } },
+      ];
+      const restricted = [total, memo].map((field) => ({ field, value: { state: "restricted" } }));
+      const readers = [
+        { reader: retainedReader, expected: retained, matches: 1 },
+        { reader: f.member, expected: restricted, matches: 0 },
+      ];
+      for (const { reader, expected } of readers) {
+        const history = await f.run(
+          async () =>
+            new RecordHistoryReader(f.repo).redact(originalPayload, await f.repo.getModel(), await f.policy.load()),
+          reader,
+        );
+        expect(history).not.toBeNull();
+        for (const { field, value } of expected)
+          expect(history?.fields.find((entry) => entry.fieldId === field.id)?.after?.value).toEqual(value);
       }
       const recipient = createTestRecordRecipientReader();
       const retainedPolicy = await f.run(() => f.policy.load(), retainedReader);
@@ -14608,39 +14618,27 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
           }),
         ),
       ).toBeNull();
-      const envelope = await runWithoutTenant(() =>
-        recipient.readEvent({
-          companyId: f.company.id,
-          userId: retainedReader.id,
-          eventId: originalEvent.id,
-        }),
-      );
-      expect(envelope).not.toBeNull();
-      for (const field of [total, memo]) {
-        expect(envelope?.data.record.fields.find((entry) => entry.fieldId === field.id)?.after?.value).toEqual({
-          state: "restricted",
-        });
-      }
       const query = RecordQuerySchema.parse({
         typeId: summaryType.id,
         filters: [{ fieldId: total.id, operator: "eq", value: decimal("37") }],
       });
-      expect(
-        await runWithoutTenant(() =>
-          recipient.readEvent({
-            companyId: f.company.id,
-            userId: retainedReader.id,
-            eventId: originalEvent.id,
-            query,
-          }),
-        ),
-      ).toBeNull();
-      const subscription = await subscribeRecordEvents(f, {
-        ownerUserId: retainedReader.id,
-        typeId: summaryType.id,
-        events: ["record.updated"],
-        query: { typeId: summaryType.id, filters: query.filters, relationships: [], relatedFilters: [] },
-      });
+      const subscriptions: Array<{ id: string; matches: number }> = [];
+      for (const { reader, expected, matches } of readers) {
+        const event = { companyId: f.company.id, userId: reader.id, eventId: originalEvent.id };
+        const envelope = await runWithoutTenant(() => recipient.readEvent(event));
+        expect(envelope).not.toBeNull();
+        for (const { field, value } of expected)
+          expect(envelope?.data.record.fields.find((entry) => entry.fieldId === field.id)?.after?.value).toEqual(value);
+        const matched = await runWithoutTenant(() => recipient.readEvent({ ...event, query }));
+        expect(matched !== null).toBe(matches > 0);
+        const subscription = await subscribeRecordEvents(f, {
+          ownerUserId: reader.id,
+          typeId: summaryType.id,
+          events: ["record.updated"],
+          query: { typeId: summaryType.id, filters: query.filters, relationships: [], relatedFilters: [] },
+        });
+        subscriptions.push({ id: subscription.id, matches });
+      }
       expect(
         await f.mutation(
           {
@@ -14656,11 +14654,11 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
           4,
         ),
       ).toMatchObject({ ok: true, data: { status: "completed" } });
-      expect(
-        await f.run(() =>
-          prisma.recordEventMatch.count({ where: { companyId: f.company.id, subscriptionId: subscription.id } }),
-        ),
-      ).toBe(0);
+      for (const { id, matches } of subscriptions) {
+        expect(
+          await f.run(() => prisma.recordEventMatch.count({ where: { companyId: f.company.id, subscriptionId: id } })),
+        ).toBe(matches);
+      }
       const adminHistory = await f.run(async () =>
         new RecordHistoryReader(f.repo).redact(originalPayload, await f.repo.getModel(), await f.policy.load()),
       );

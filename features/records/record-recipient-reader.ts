@@ -33,13 +33,14 @@ export class RecordRecipientReader {
     return runInTransaction(
       async () => {
         const records = this.recordsForCompany(companyId);
-        const [actor, model, grants] = await Promise.all([
+        const [actor, model, grants, deletedLists] = await Promise.all([
           this.recipients.findRecipientActorUnscoped(companyId, userId),
           records.getModel(),
           records.getGrants(),
+          records.getDeletedLists(),
         ]);
         if (!actor) return null;
-        const policy = recordAccessForActor({ actor, model, grants, records, companyId, userId });
+        const policy = recordAccessForActor({ actor, model, grants, deletedLists, records, companyId, userId });
         if (!policy.actor) return null;
         const liveTypes = model.types.filter((type) => !type.archived);
         return {
@@ -73,11 +74,12 @@ export class RecordRecipientReader {
       async () => {
         const { companyId, userId, eventId } = input;
         const records = this.recordsForCompany(companyId);
-        const [actor, event, model, grants] = await Promise.all([
+        const [actor, event, model, grants, deletedLists] = await Promise.all([
           this.recipients.findRecipientActorUnscoped(companyId, userId),
           this.recipients.findRecordEventUnscoped(companyId, eventId),
           records.getModel(),
           records.getGrants(),
+          records.getDeletedLists(),
         ]);
         if (!actor || !event) return null;
         let subscription: RecordEventSubscriptionDefinition | null = null;
@@ -96,7 +98,7 @@ export class RecordRecipientReader {
         }
         const payload = RecordEventPayloadSchema.parse(event.payload);
         if (payload.ref.typeId !== event.subjectTypeId || payload.ref.recordId !== event.subjectId) return null;
-        const policy = recordAccessForActor({ actor, model, grants, records, companyId, userId });
+        const policy = recordAccessForActor({ actor, model, grants, deletedLists, records, companyId, userId });
         const record = await new RecordHistoryReader(records).redact(payload, model, policy, "delivery");
         if (!record) return null;
         if (event.kind !== "record.deleted" && event.kind !== "record.deletedPermanently") {

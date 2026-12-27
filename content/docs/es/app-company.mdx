@@ -65,7 +65,7 @@ Cada fila tiene las casillas **Crear**, **Editar** y **Eliminar** (bajo **Gestio
 | Fila del espacio de trabajo | Qué controla |
 |---|---|
 | **API y webhooks** | **Crear** crea claves de API y webhooks, añade [runners](/docs/app-runners) y reenvía entregas; **Editar** edita webhooks y muestra su secreto; **Eliminar** elimina claves y webhooks y revoca runners; **Todos** muestra claves, webhooks, runners y entregas. Si un webhook tiene eventos de registros y en **Miembro cuyos permisos se usan** figura otra persona, solo ese miembro o un administrador puede cambiarlo o eliminarlo. |
-| **Miembros y roles** | **Crear** invita a miembros y crea roles (con su acceso inicial a registros); **Editar** edita y aprueba miembros y edita roles, incluidos el acceso a registros y los accesos predefinidos; **Eliminar** elimina roles. **Todos** muestra a todos los miembros, **Asignados** solo tu propia fila de miembro, **Ninguno** oculta ambas páginas. La lista de todos los roles requiere **Editar**. |
+| **Miembros y roles** | **Crear** invita a miembros y crea roles (con su acceso inicial a registros); **Editar** edita y aprueba miembros y edita roles, incluido el acceso a registros; **Eliminar** elimina roles. **Todos** muestra a todos los miembros, **Asignados** solo tu propia fila de miembro, **Ninguno** oculta ambas páginas. La lista de todos los roles requiere **Editar**. |
 | **Empresa** | Solo **Editar**: cambia el nombre y la URL del espacio de trabajo, la imagen de marca y **Permitir enlaces públicos** en [General](app:settings/general), las claves de proveedor en [Agentes](app:settings/agents) y el plan en [Facturación](app:settings/billing). |
 | **Modelo de datos** | Solo **Editar**: configura listas, campos, relaciones y cálculos, sin acceso a registros ni administración de roles. |
 | **Base de conocimientos** | **Crear**, **Editar** (y mover), **Eliminar** páginas; marcar cualquiera de ellos fuerza **Todos**. |
@@ -74,7 +74,7 @@ Cada fila tiene las casillas **Crear**, **Editar** y **Eliminar** (bajo **Gestio
 | **Automatizaciones** | **Crear**, **Editar** (y ejecutar o probar ahora), **Eliminar**. Eliminar una automatización programada, y pausar, desactivar o eliminar la automatización de otra persona, requiere además el rol **Administrador**. **Todos** o **Asignados** (solo tus propias automatizaciones). |
 | **Enlaces públicos** | **Crear**: publica tus propias vistas del panel y de listas mediante un enlace público ([Panel](/docs/app-dashboard#public-links)) y configura formularios públicos. |
 
-Guardar un rol, un webhook o una automatización nuevos requiere **Crear**, y uno existente **Editar**. Los accesos predefinidos los definen los miembros con **Miembros y roles** **Editar**; quien gestiona el modelo de datos solo puede aplicar uno al crear una lista, y ampliar los permisos de las listas existentes requiere **Miembros y roles** **Editar**. La fila **Mensajes de la bandeja de entrada** está oculta en las instalaciones autoalojadas.
+Guardar un rol, un webhook o una automatización nuevos requiere **Crear**, y uno existente **Editar**. Los accesos predefinidos los definen los miembros con el rol **Administrador**; quien gestiona el modelo de datos solo puede aplicar uno al crear una lista, y ampliar los permisos de las listas existentes requiere **Miembros y roles** **Editar**. La fila **Mensajes de la bandeja de entrada** está oculta en las instalaciones autoalojadas.
 
 ### ¿Qué es el rol Administrador? [#what-is-the-admin-role]
 
@@ -210,7 +210,7 @@ En [Modelo de datos](app:configure), abre tu lista de oportunidades, abre su cam
 
 ### ¿Cómo cambio el nombre de una lista como Oportunidades? [#how-do-i-rename-record-types-in-the-data-model]
 
-Abre la lista en [Modelo de datos](app:configure), cambia **Nombre** y **Nombre en plural** en **General** y haz clic en **Guardar**. Cualquier lista se puede renombrar; los registros, los vínculos, las vistas, los widgets y las referencias de la API siguen conectados. Los nombres de lista deben ser únicos, sin distinguir mayúsculas ni acentos. Eliminar una lista la mueve a la **Papelera**, donde durante 30 días puedes usar **Restaurar** o **Eliminar definitivamente**.
+Abre la lista en [Modelo de datos](app:configure), cambia **Nombre** y **Nombre en plural** en **General** y haz clic en **Guardar**. Cualquier lista se puede renombrar; los registros, los vínculos, las vistas, los widgets y las referencias de la API siguen conectados. Los nombres de lista deben ser únicos, sin distinguir mayúsculas ni acentos. Eliminar una lista la mueve a la **Papelera**, donde durante 30 días puedes usar **Restaurar** o **Eliminar definitivamente**. Además de **Modelo de datos** **Editar**, mover una lista a la Papelera requiere el rol **Administrador** o **Todos** y **Eliminar** en esa lista, porque sus registros van con ella. Si tiene sublistas, también requiere **Editar** en la lista.
 
 ## Para agentes [#tips-for-agents]
 

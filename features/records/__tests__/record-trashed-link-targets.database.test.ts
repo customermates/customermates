@@ -113,7 +113,15 @@ describeDatabase("trashed relationship targets", () => {
 
     const actor = { id: seed.user.id, status: seed.user.status, role: { ...seed.role, permissions: [] } };
     const grants = await runWithTenant(admin, () => repo.getGrants());
-    const policy = recordAccessForActor({ actor, grants, model, records: repo, companyId, userId: seed.user.id });
+    const policy = recordAccessForActor({
+      actor,
+      grants,
+      model,
+      deletedLists: [],
+      records: repo,
+      companyId,
+      userId: seed.user.id,
+    });
     const access = policy.access(model.types.map((type) => type.id));
     const run = <T>(sql: ReturnType<typeof compileRecordGroups>) => runWithoutTenant(() => prisma.$queryRaw<T[]>(sql));
     const matching = async (query: Record<string, unknown>) =>
@@ -244,7 +252,15 @@ describeDatabase("trashed relationship targets", () => {
     });
     const actor = { id: seed.user.id, status: seed.user.status, role: { ...seed.role, permissions: [] } };
     const grants = await runWithTenant(admin, () => repo.getGrants());
-    const policy = recordAccessForActor({ actor, grants, model, records: repo, companyId, userId: seed.user.id });
+    const policy = recordAccessForActor({
+      actor,
+      grants,
+      model,
+      deletedLists: [],
+      records: repo,
+      companyId,
+      userId: seed.user.id,
+    });
     const sql = compileRecordQuery(
       companyId,
       RecordQuerySchema.parse({

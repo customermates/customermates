@@ -68,6 +68,7 @@ export async function purgeTrashOfDeletedLists(
   userId: string | null,
 ) {
   if (!prepared.deletion?.typeIds.length) return;
+  await records.keepReadersOfDeletedRecords(prepared.deletion.typeIds);
   const items = await records.getRecordTrashItemsCompanyWide({ typeIds: prepared.deletion.typeIds });
   await purgeRecordTrashItems(
     records,

@@ -10,6 +10,7 @@ const lead = {
     resource === "users" && ["create", "update", "readAll"].includes(action),
   allowed: (typeId: string, action: Action) => ["deals", "lineItems"].includes(typeId) && action === "readAll",
   grantedOnList: (typeId: string, action: Action) => ["deals", "former"].includes(typeId) && action === "readAll",
+  coversDeletedLists: (roleId: string) => roleId !== "readerOfDeletedList",
 };
 const admin = { ...lead, isAdmin: true };
 
@@ -29,6 +30,13 @@ describe("roleExceedsCaller", () => {
   it("refuses grants on a list the caller reaches only through its parent, or no longer because of it", () => {
     for (const typeId of ["lineItems", "former"])
       expect(roleExceedsCaller(lead, { permissions: [], recordGrants: [{ typeId, actions: ["readAll"] }] })).toBe(true);
+  });
+
+  it("refuses a role that could read a deleted list the caller could not read", () => {
+    const role = { id: "readerOfDeletedList", permissions: [] };
+    expect(roleExceedsCaller(lead, role)).toBe(true);
+    expect(roleExceedsCaller(admin, role)).toBe(false);
+    expect(roleExceedsCaller(lead, { ...role, id: "other" })).toBe(false);
   });
 
   it("allows reading own records of a sublist when the caller reads all through the parent and own on the list", () => {

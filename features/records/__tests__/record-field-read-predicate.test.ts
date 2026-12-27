@@ -42,6 +42,31 @@ describe("fieldReadPredicate", () => {
     expect(fieldReadPredicate(companyId, field, model, access(model)).sql).not.toBe("TRUE");
   });
 
+  it("keeps the dependency check for a reader of every live list while a deleted list was not readable", () => {
+    const model = createCrmPreset(companyId);
+    const field = model.fields.find((candidate) => candidate.typeId === id("deal"));
+    if (!field) throw new Error("The preset has no deal field");
+    const live = access(model);
+    const saved = (deleted: "all" | "none") =>
+      Object.assign(new Map(live), {
+        savedValues: {
+          everything: false,
+          lists: live,
+          deletedLists: new Map([[randomUUID(), { userId, access: deleted }]]),
+        },
+      });
+    expect(fieldReadPredicate(companyId, field, model, saved("none")).sql).not.toBe("TRUE");
+    expect(fieldReadPredicate(companyId, field, model, saved("all")).sql).toBe("TRUE");
+  });
+
+  it("asks for the assigned people of a deleted record only where a list is read by assignment", () => {
+    const model = trashedModel();
+    const field = model.fields.find((candidate) => candidate.typeId === id("deal"));
+    if (!field) throw new Error("The preset has no deal field");
+    expect(fieldReadPredicate(companyId, field, model, access(model)).sql).not.toContain("DeletedRecordReader");
+    expect(fieldReadPredicate(companyId, field, model, access(model, "own")).sql).toContain("DeletedRecordReader");
+  });
+
   it("keeps the dependency check when a live list is only partly readable", () => {
     const model = trashedModel();
     const formula = model.fields.find((candidate) => candidate.behavior.kind !== "input");

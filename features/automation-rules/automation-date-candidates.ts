@@ -105,12 +105,13 @@ export class ReadableDateCandidates implements AutomationDateCandidateReader, Au
 
   private async actorAccess(companyId: string, userId: string): Promise<ActorAccess | null> {
     const records = this.recordsForCompany(companyId);
-    const [actor, model, grants] = await Promise.all([
+    const [actor, model, grants, deletedLists] = await Promise.all([
       this.recipients.findRecipientActorUnscoped(companyId, userId),
       records.getModel(),
       records.getGrants(),
+      records.getDeletedLists(),
     ]);
-    const policy = recordAccessForActor({ actor, model, grants, records, companyId, userId });
+    const policy = recordAccessForActor({ actor, model, grants, deletedLists, records, companyId, userId });
     if (!policy.actor) return null;
     return { model, access: policy.access(model.types.map((type) => type.id)) };
   }

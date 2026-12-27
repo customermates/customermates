@@ -285,4 +285,9 @@ export type RecordReadScope = {
   access: "all" | "own" | "none";
   parent?: { relationId: string; typeId: string; scope: RecordReadScope };
 };
-export type RecordAccessMap = Map<string, RecordReadScope>;
+export type SavedValueAccess = {
+  everything: boolean;
+  lists: ReadonlyMap<string, RecordReadScope>;
+  deletedLists: ReadonlyMap<string, RecordReadScope>;
+};
+export type RecordAccessMap = Map<string, RecordReadScope> & { savedValues?: SavedValueAccess };

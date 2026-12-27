@@ -59,8 +59,7 @@ export function canConfigureRecords(input: ConfigurationChange, policy: RecordAc
   return Boolean(
     policy.actor &&
       (policy.canManageSchema ||
-        (policy.canManageRoles &&
-          input.operations.every((operation) => ["setTypeGrants", "putAccessPreset"].includes(operation.operation)))),
+        (policy.canManageRoles && input.operations.every((operation) => operation.operation === "setTypeGrants"))),
   );
 }
 
@@ -95,6 +94,12 @@ export class RecordConfigurationService extends UserAccessor {
       previousGrants,
       validRoles: (roleIds) => this.records.validRecordRolesCompanyWide(roleIds),
     });
+    const addedTypes = model.types.filter((type) => !current.types.some((candidate) => candidate.id === type.id));
+    if (addedTypes.length) {
+      const deletedLists = await this.records.getDeletedLists();
+      if (addedTypes.some((type) => deletedLists.some((list) => list.typeId === type.id)))
+        throw unwindFailure(CustomErrorCode.recordConfigurationInvalid);
+    }
     const deletionTargets = [
       ...input.operations.flatMap((operation) => (isLifecycleOperation(operation) ? [operation.target] : [])),
       ...model.fields
@@ -119,6 +124,11 @@ export class RecordConfigurationService extends UserAccessor {
             : undefined,
         )
       : null;
+    const trashedTypeIds = (lifecycle?.deletions ?? [])
+      .flatMap(({ target, cascade }) => [target, ...cascade])
+      .flatMap((target) => (target.kind === "type" ? [target.id] : []));
+    if (trashedTypeIds.some((typeId) => policy.readScope(typeId) !== "all" || !policy.allowed(typeId, "delete")))
+      throw unwindFailure(CustomErrorCode.permissionDenied, "authorization");
     if (lifecycle?.removed?.typeIds.length && !policy.canManageRoles)
       throw unwindFailure(CustomErrorCode.permissionDenied, "authorization");
     if (lifecycle?.removed?.channelTypeIds.some((typeId) => !policy.isAdmin && !policy.allowed(typeId, "readAll")))
@@ -155,10 +165,8 @@ export class RecordConfigurationService extends UserAccessor {
     const readsFully = (typeId: string) =>
       policy.isAdmin || !current.types.some((type) => type.id === typeId) || policy.readScope(typeId) === "all";
     if (removed) {
-      for (const typeId of removed.deletion.typeIds) {
-        if (!readsFully(typeId) && (await this.records.countRecordsCompanyWide([typeId])) > 0)
-          validation.issues.push({ code: "deletion_requires_read_all", typeId });
-      }
+      for (const typeId of removed.deletion.typeIds)
+        if (!readsFully(typeId)) validation.issues.push({ code: "deletion_requires_read_all", typeId });
       for (const fieldId of removed.deletion.fieldIds) {
         const field = current.fields.find((candidate) => candidate.id === fieldId);
         if (!field || removed.deletion.typeIds.includes(field.typeId) || readsFully(field.typeId)) continue;

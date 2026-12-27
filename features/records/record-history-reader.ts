@@ -32,11 +32,17 @@ export class RecordHistoryReader {
       owner ? !(await policy.canRead(owner)) : !policy.allowed(payload.ref.typeId, "readAll") && !removedAssignedRecord
     )
       return null;
-    const refs = new Map<string, RecordRef>();
+    const sources = new Map<string, RecordRef>();
     for (const field of payload.fields) {
       for (const value of [field.before, field.after])
-        for (const source of value?.sources ?? []) refs.set(recordReferenceKey(source), source);
+        for (const source of value?.sources ?? []) sources.set(recordReferenceKey(source), source);
     }
+    const readableSources = new Set(
+      policy.isAdmin
+        ? []
+        : (await this.records.getReadableSources([...sources.values()], policy.savedValues)).map(recordReferenceKey),
+    );
+    const refs = new Map<string, RecordRef>();
     for (const link of payload.links)
       for (const ref of [link.source, link.target]) refs.set(recordReferenceKey(ref), ref);
     const accessible = new Set<string>();
@@ -55,7 +61,7 @@ export class RecordHistoryReader {
       const readable =
         policy.isAdmin ||
         (value.publishedSummary && publicationValid(value.fieldId, value.dependencyHash)) ||
-        (value.sources.every((ref) => accessible.has(recordReferenceKey(ref))) &&
+        (value.sources.every((ref) => readableSources.has(recordReferenceKey(ref))) &&
           value.publications.every((publication) => publicationValid(publication.fieldId, publication.dependencyHash)));
       return {
         fieldId: value.fieldId,

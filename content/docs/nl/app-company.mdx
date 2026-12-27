@@ -65,7 +65,7 @@ Elke rij heeft de selectievakjes **Aanmaken**, **Bewerken** en **Verwijderen** (
 | Werkruimterij | Wat het bepaalt |
 |---|---|
 | **API en webhooks** | **Aanmaken** maakt API-sleutels en webhooks aan, voegt [runners](/docs/app-runners) toe en verstuurt bezorgingen opnieuw; **Bewerken** bewerkt webhooks en toont hun ondertekeningsgeheim; **Verwijderen** verwijdert sleutels en webhooks en trekt runners in; **Alle** toont sleutels, webhooks, runners en bezorgingen. Een webhook met recordgebeurtenissen waarvan iemand anders de **Eigenaar van recordtoegang** is, kan alleen door dat lid of een beheerder worden gewijzigd of verwijderd. |
-| **Leden & rollen** | **Aanmaken** nodigt leden uit en maakt rollen aan (met hun beginrecordtoegang); **Bewerken** bewerkt en keurt leden goed en bewerkt rollen, inclusief recordtoegang en toegangspresets; **Verwijderen** verwijdert rollen. **Alle** toont elk lid, **Toegewezen** alleen je eigen ledenrij, **Geen** verbergt beide pagina's. De lijst met alle rollen vraagt **Bewerken**. |
+| **Leden & rollen** | **Aanmaken** nodigt leden uit en maakt rollen aan (met hun beginrecordtoegang); **Bewerken** bewerkt en keurt leden goed en bewerkt rollen, inclusief recordtoegang; **Verwijderen** verwijdert rollen. **Alle** toont elk lid, **Toegewezen** alleen je eigen ledenrij, **Geen** verbergt beide pagina's. De lijst met alle rollen vraagt **Bewerken**. |
 | **Bedrijf** | Alleen **Bewerken**: wijzigt de naam en de URL van de werkruimte, de huisstijl en **Openbare links toestaan** bij [Algemeen](app:settings/general), sleutels van aanbieders bij [Agents](app:settings/agents) en het abonnement bij [Facturering](app:settings/billing). |
 | **Datamodel** | Alleen **Bewerken**: configureert lijsten, velden, relaties en berekeningen, zonder recordtoegang of rollenbeheer. |
 | **Kennisbank** | Pagina's **Aanmaken**, **Bewerken** (en verplaatsen), **Verwijderen**; als je een van deze aanvinkt, wordt **Alle** afgedwongen. |
@@ -74,7 +74,7 @@ Elke rij heeft de selectievakjes **Aanmaken**, **Bewerken** en **Verwijderen** (
 | **Automatiseringen** | **Aanmaken**, **Bewerken** (en nu uitvoeren of testen), **Verwijderen**. Een geplande automatisering verwijderen, of de automatisering van een ander pauzeren, uitschakelen of verwijderen, vraagt ook de rol **Beheerder**. **Alle** of **Toegewezen** (alleen je eigen automatiseringen). |
 | **Openbare links** | **Aanmaken**: publiceer je eigen dashboard- en lijstweergaven via een openbare link ([Dashboard](/docs/app-dashboard#public-links)) en stel openbare formulieren in. |
 
-Een nieuwe rol, webhook of automatisering opslaan vraagt **Aanmaken**, een bestaande **Bewerken**. Toegangspresets worden gedefinieerd door leden met **Leden & rollen** **Bewerken**; een beheerder van het datamodel kan er alleen een toepassen bij het aanmaken van een lijst, en het uitbreiden van rechten op bestaande lijsten vraagt **Leden & rollen** **Bewerken**. De rij **Inboxberichten** is verborgen bij zelf gehoste installaties.
+Een nieuwe rol, webhook of automatisering opslaan vraagt **Aanmaken**, een bestaande **Bewerken**. Toegangspresets worden gedefinieerd door leden met de rol **Beheerder**; een beheerder van het datamodel kan er alleen een toepassen bij het aanmaken van een lijst, en het uitbreiden van rechten op bestaande lijsten vraagt **Leden & rollen** **Bewerken**. De rij **Inboxberichten** is verborgen bij zelf gehoste installaties.
 
 ### Wat is de rol Beheerder? [#what-is-the-admin-role]
 
@@ -210,7 +210,7 @@ Open in het [Datamodel](app:configure) je dealslijst, open het faseveld en stel 
 
 ### Hoe hernoem ik een lijst zoals Deals? [#how-do-i-rename-record-types-in-the-data-model]
 
-Open de lijst in het [Datamodel](app:configure), wijzig **Naam** en **Meervoudsnaam** onder **Algemeen** en klik op **Opslaan**. Elke lijst kan worden hernoemd; records, koppelingen, weergaven, widgets en API-verwijzingen blijven verbonden. Lijstnamen moeten uniek zijn, zonder onderscheid tussen hoofdletters en accenten. Een lijst verwijderen verplaatst hem naar de **Prullenbak**, waar je hem 30 dagen kunt **Herstellen** of **Definitief verwijderen**.
+Open de lijst in het [Datamodel](app:configure), wijzig **Naam** en **Meervoudsnaam** onder **Algemeen** en klik op **Opslaan**. Elke lijst kan worden hernoemd; records, koppelingen, weergaven, widgets en API-verwijzingen blijven verbonden. Lijstnamen moeten uniek zijn, zonder onderscheid tussen hoofdletters en accenten. Een lijst verwijderen verplaatst hem naar de **Prullenbak**, waar je hem 30 dagen kunt **Herstellen** of **Definitief verwijderen**. Naast **Datamodel** **Bewerken** vraagt het verplaatsen van een lijst naar de prullenbak de rol **Beheerder** of **Alle** en **Verwijderen** op die lijst, omdat de records meegaan. Heeft de lijst sublijsten, dan is ook **Bewerken** op de lijst nodig.
 
 ## Voor agents [#tips-for-agents]
 

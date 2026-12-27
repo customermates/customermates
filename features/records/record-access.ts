@@ -1,7 +1,8 @@
 import type { Action, RecordTypeGrant } from "@/generated/prisma";
 import type { RecordActor, RecordRepo, StoredRecord } from "./record.repo";
 import type { RecordActorRepo } from "./record-actor.repo";
-import type { RecordAccessMap, RecordReadScope } from "./record-query.schema";
+import type { DeletedRecordList } from "./deleted-record-source.repo";
+import type { RecordAccessMap, RecordReadScope, SavedValueAccess } from "./record-query.schema";
 
 import type { RecordModel } from "./record-model.schema";
 import type { ReadScope } from "@/core/base/permission.service";
@@ -24,15 +25,17 @@ export class RecordAccessPolicy extends UserAccessor {
   }
 
   private async loadUncached() {
-    const [actor, grants, model] = await Promise.all([
+    const [actor, grants, model, deletedLists] = await Promise.all([
       this.actors.getCurrentRecordActorCompanyWide(),
       this.records.getGrants(),
       this.records.getModel(),
+      this.records.getDeletedLists(),
     ]);
     return recordAccessForActor({
       actor,
       grants,
       model,
+      deletedLists,
       records: this.records,
       companyId: this.companyId,
       userId: this.userId,
@@ -56,6 +59,7 @@ export function recordAccessForActor({
   actor,
   grants,
   model,
+  deletedLists,
   records,
   companyId,
   userId,
@@ -63,6 +67,7 @@ export function recordAccessForActor({
   actor: RecordActor | null;
   grants: RecordTypeGrant[];
   model: RecordModel;
+  deletedLists: DeletedRecordList[];
   records: Pick<RecordRepo, "linkedRecordsCompanyWide" | "getRecordCompanyWide" | "getTrashedParentCompanyWide">;
   companyId: string;
   userId: string;
@@ -80,8 +85,8 @@ export function recordAccessForActor({
   const readScope = (typeId: string): ReadScope =>
     allowed(typeId, "readAll") ? "all" : allowed(typeId, "readOwn") ? "own" : "none";
   const canReadType = (typeId: string) => readScope(typeId) !== "none";
-  const scopeFor = (typeId: string, depth = 0): RecordReadScope => {
-    if (depth > 12 || !activeTypeIds.has(typeId)) return { userId: userId, access: "none" };
+  const scopeFor = (typeId: string, includeTrash = false, depth = 0): RecordReadScope => {
+    if (depth > 12 || (!includeTrash && !activeTypeIds.has(typeId))) return { userId: userId, access: "none" };
     const access = readScope(typeId);
     const parent = !isAdmin && parentOf(typeId);
     return {
@@ -92,12 +97,35 @@ export function recordAccessForActor({
             parent: {
               relationId: parent.id,
               typeId: parent.targetTypeId,
-              scope: scopeFor(parent.targetTypeId, depth + 1),
+              scope: scopeFor(parent.targetTypeId, includeTrash, depth + 1),
             },
           }
         : {}),
     };
   };
+  const deletedListAccess = (list: DeletedRecordList, roleId: string | undefined): ReadScope => {
+    const readBy = (roleIds: string[]) => roleId !== undefined && roleIds.includes(roleId);
+    return readBy(list.readAllRoleIds) ? "all" : readBy(list.readOwnRoleIds) ? "own" : "none";
+  };
+  const deletedTypeIds = new Set(deletedLists.map((list) => list.typeId));
+  const savedValues: SavedValueAccess = {
+    everything: isAdmin,
+    lists: new Map(
+      model.types
+        .filter((type) => !deletedTypeIds.has(type.id))
+        .map((type) => [type.id, scopeFor(type.id, true)] as const),
+    ),
+    deletedLists: new Map(
+      deletedLists.map((list) => [list.typeId, { userId, access: deletedListAccess(list, role?.id) }] as const),
+    ),
+  };
+  const coversDeletedLists = (roleId: string): boolean =>
+    isAdmin ||
+    deletedLists.every((list) => {
+      const theirs = deletedListAccess(list, roleId);
+      const held = deletedListAccess(list, role?.id);
+      return theirs === "none" || held === "all" || held === theirs;
+    });
   const canRead = async (record: StoredRecord, depth = 0): Promise<boolean> => {
     if (depth > 12 || !valid || record.companyId !== companyId || !activeTypeIds.has(record.typeId)) return false;
     if (isAdmin) return true;
@@ -123,13 +151,16 @@ export function recordAccessForActor({
     isAdmin,
     allowed,
     grantedOnList,
+    coversDeletedLists,
+    savedValues,
     allowedSystem: resourceAllowed,
     canReadSystem: (resource: string) => roleCanRead(role, resource),
     canManageSchema: resourceAllowed("dataModel", "update"),
     canAssignOthers: resourceAllowed("users", "readAll"),
     memberScope: { userId: userId, access: roleReadScope(role, "users") } as RecordReadScope,
     canManageRoles: rolePermits(role, "users", "update"),
-    access: (typeIds: string[]): RecordAccessMap => new Map(typeIds.map((typeId) => [typeId, scopeFor(typeId)])),
+    access: (typeIds: string[]): RecordAccessMap =>
+      Object.assign(new Map(typeIds.map((typeId) => [typeId, scopeFor(typeId)] as const)), { savedValues }),
     readScope,
     canReadType,
     canRead,

@@ -22,7 +22,11 @@ export class RecordRecipientAccess implements AutomationRecipientAccessPort {
     return runInTransaction(
       async () => {
         const records = this.recordsForCompany(companyId);
-        const [model, grants] = await Promise.all([records.getModel(), records.getGrants()]);
+        const [model, grants, deletedLists] = await Promise.all([
+          records.getModel(),
+          records.getGrants(),
+          records.getDeletedLists(),
+        ]);
         const typeIds = model.types.map((type) => type.id);
         const primaryFieldId = model.types.find((type) => type.id === ref.typeId)?.primaryFieldId ?? null;
         const readable = RecordQuerySchema.parse({ typeId: ref.typeId });
@@ -35,7 +39,7 @@ export class RecordRecipientAccess implements AutomationRecipientAccessPort {
         const result = new Map<string, AutomationRecipientAccess>();
         for (const userId of new Set(input.userIds)) {
           const actor = await this.recipients.findRecipientActorUnscoped(companyId, userId);
-          const policy = recordAccessForActor({ actor, model, grants, records, companyId, userId });
+          const policy = recordAccessForActor({ actor, model, grants, deletedLists, records, companyId, userId });
           const access = policy.access(typeIds);
           const matches = (query: typeof readable) =>
             this.recipients.matchesRecordQueryUnscoped({ companyId, query, model, access, subjectId: ref.recordId });

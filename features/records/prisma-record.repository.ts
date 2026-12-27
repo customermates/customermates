@@ -56,7 +56,7 @@ import type { RecordPathRow } from "./record-path-query";
 import { compileRecordPathSummaries } from "./record-path-query";
 import type { RecordRelationshipRow } from "./record-relationship-query";
 import { compileRecordRelationshipSummaries } from "./record-relationship-query";
-import type { RecordAccessMap, RecordQuery, RecordReadScope } from "./record-query.schema";
+import type { RecordAccessMap, RecordQuery, RecordReadScope, SavedValueAccess } from "./record-query.schema";
 import type { RecordGroupRow } from "./record-group-query";
 import { compileRecordGroups } from "./record-group-query";
 import { resolveRecordGrouping } from "./record-grouping";
@@ -86,7 +86,7 @@ import { RecordQuerySchema } from "./record-query.schema";
 import { RecordDetailLayoutSchema, recordDetailKey } from "./record-detail-layout.schema";
 import { EntityDetailOptionsSchema } from "@/features/p13n/p13n.schema";
 import { configurationTrashBatchId } from "./configuration-trash-batch";
-import { fieldReadPredicate, recordReadPredicate } from "./record-read-predicate";
+import { fieldReadPredicate, recordReadPredicate, savedSourcePredicate } from "./record-read-predicate";
 import type { ProviderAvatarRecordRepo, RecordOperationUpdate } from "./provider-avatar-record.repo";
 import type { DueRecordOperation, RecordOperationQueueRepo } from "./record-operation-queue.repo";
 import type {
@@ -852,6 +852,23 @@ export class PrismaRecordRepo
     });
   }
 
+  async getDeletedLists() {
+    return this.owners.deletedSources.getDeletedListsCompanyWide(this.companyId);
+  }
+
+  async getReadableSources(refs: RecordRef[], access: SavedValueAccess): Promise<RecordRef[]> {
+    if (!refs.length) return [];
+    const source = Prisma.raw('"source"');
+    return this.prisma.$queryRaw<RecordRef[]>(Prisma.sql`
+      SELECT ${source}."sourceTypeId" AS "typeId", ${source}."sourceId" AS "recordId"
+      FROM unnest(${refs.map((ref) => ref.typeId)}::text[], ${refs.map((ref) => ref.recordId)}::text[]) AS ${source}("sourceTypeId", "sourceId")
+      WHERE ${savedSourcePredicate(this.companyId, access, source)}`);
+  }
+
+  async keepReadersOfDeletedRecords(typeIds: string[]): Promise<void> {
+    await this.owners.deletedSources.keepRecordReadersCompanyWide(this.companyId, { typeIds });
+  }
+
   async countRecordsCompanyWide(typeIds: string[]) {
     return this.prisma.crmRecord.count({
       where: { companyId: this.companyId, typeId: { in: typeIds } },
@@ -921,7 +938,7 @@ export class PrismaRecordRepo
       ...surfaces,
       ...typeIds.map(recordDetailKey),
     ]);
-    await this.prisma.recordValueDependency.deleteMany({ where: { companyId, sourceTypeId: { in: typeIds } } });
+    await this.owners.deletedSources.keepListReadersCompanyWide(companyId, typeIds);
     const identities = await this.prisma.recordIdentityLink.findMany({
       where: { companyId, typeId: { in: [...typeIds, ...channelTypeIds] } },
       select: { identityId: true },
@@ -1499,9 +1516,7 @@ export class PrismaRecordRepo
   }
 
   async delete(ref: RecordRef): Promise<void> {
-    await this.prisma.recordValueDependency.deleteMany({
-      where: { companyId: this.companyId, sourceTypeId: ref.typeId, sourceId: ref.recordId },
-    });
+    await this.owners.deletedSources.keepRecordReadersCompanyWide(this.companyId, { ref });
     const identities = await this.prisma.recordIdentityLink.findMany({
       where: { companyId: this.companyId, typeId: ref.typeId, recordId: ref.recordId },
       select: { identityId: true },
@@ -1778,11 +1793,7 @@ export class PrismaRecordRepo
         where: { companyId, record: { is: { companyId, trashItemId: { in: ids }, deletedAt: { not: null } } } },
         select: { identityId: true },
       });
-      await this.prisma.$executeRaw(Prisma.sql`DELETE FROM "RecordValueDependency" dependency
-        USING "CrmRecord" purged
-        WHERE purged."companyId" = ${companyId} AND purged."deletedAt" IS NOT NULL
-          AND purged."trashItemId" IN (${Prisma.join(ids)}) AND dependency."companyId" = purged."companyId"
-          AND dependency."sourceTypeId" = purged."typeId" AND dependency."sourceId" = purged.id`);
+      await this.owners.deletedSources.keepRecordReadersCompanyWide(companyId, { trashItemIds: ids });
       await this.prisma.crmRecord.deleteMany({
         where: { companyId, trashItemId: { in: ids }, deletedAt: { not: null } },
       });
@@ -2854,15 +2865,24 @@ export class PrismaRecordRepo
           WHERE stage."companyId" = ${companyId} AND stage."operationId" = ${selection.operationId}
             AND stage.kind = 'event' AND stage.payload->>'id' = event.id
             AND COALESCE((stage.payload->>'publish')::boolean, TRUE))`;
-    const [model, grants, types] = await Promise.all([
+    const [model, grants, deletedLists, types] = await Promise.all([
       this.getModel(),
       this.getGrants(),
+      this.getDeletedLists(),
       this.capturedEventTypes(companyId, selection),
     ]);
     for (const { owner, companyId: rowCompanyId, ...stored } of rows) {
       if (rowCompanyId !== companyId) throw new Error("Foreign record event subscription");
       const subscription = RecordEventSubscriptionSchema.parse(stored);
-      const policy = recordAccessForActor({ actor: owner, model, grants, records: this, companyId, userId: owner.id });
+      const policy = recordAccessForActor({
+        actor: owner,
+        model,
+        grants,
+        deletedLists,
+        records: this,
+        companyId,
+        userId: owner.id,
+      });
       const access = policy.access(model.types.map((item) => item.id));
       for (const { typeId } of types) {
         if (!subscription.sources?.length && subscription.typeId && subscription.typeId !== typeId) continue;
