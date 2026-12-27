@@ -153,7 +153,7 @@ function TooltipText({ children }: { children: React.ReactNode }) {
   React.useLayoutEffect(() => {
     const text = textRef.current;
     const content = text?.parentElement;
-    if (!text || !content) return;
+    if (!text || !content || content.role === "tooltip") return;
     const observer = new ResizeObserver(() => fitWrappedTooltip(content, text));
     observer.observe(content);
     return () => observer.disconnect();

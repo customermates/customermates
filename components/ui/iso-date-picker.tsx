@@ -62,6 +62,7 @@ export const IsoDatePicker = observer(function IsoDatePicker({
   const panel = (
     <>
       <Calendar
+        className="mx-auto"
         disabled={disabled || (min ? { before: min } : false)}
         mode="single"
         month={month}

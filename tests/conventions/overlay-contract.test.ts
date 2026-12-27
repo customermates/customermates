@@ -3,6 +3,8 @@ import { join, relative } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { OVERLAY_DRAWER_HANDLE_CLOSE_CLASS } from "@/components/ui/overlay-contract";
+
 import { REPO_ROOT, walkFiles } from "./walk";
 
 const SCANNED_DIRECTORIES = ["app", "components", "features", "ee", "core", "workflows"];
@@ -295,6 +297,13 @@ describe("overlay contract", () => {
     expect(guide).toContain("../../tests/conventions/overlay-contract.test.ts");
     expect(guide).toContain("Preferred patterns:");
     expect(guide).toContain("Prohibited patterns:");
+  });
+
+  it("places the close button of a drawer beside its title, and at the top beside actions", () => {
+    const classes = OVERLAY_DRAWER_HANDLE_CLOSE_CLASS.split(" ");
+
+    expect(classes).toContain("group-data-[vaul-drawer-direction=bottom]/drawer-content:top-9");
+    expect(classes).toContain("group-data-[overlay-actions]/drawer-content:top-[1.375rem]!");
   });
 
   it("uses no legacy viewport units", () => {

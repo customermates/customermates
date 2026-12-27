@@ -34,6 +34,6 @@
   "components/shared/channel-icon-stack.tsx": 1,
   "components/ui/avatar.tsx": 1,
   "components/ui/calendar.tsx": 2,
-  "components/ui/overlay-contract.ts": 5,
+  "components/ui/overlay-contract.ts": 4,
   "components/ui/switch.tsx": 1
 }

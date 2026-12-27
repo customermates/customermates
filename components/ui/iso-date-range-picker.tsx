@@ -89,6 +89,7 @@ export const IsoDateRangePicker = observer(function IsoDateRangePicker({
   const panel = (
     <>
       <Calendar
+        className="mx-auto"
         disabled={disabled}
         mode="range"
         month={month}
