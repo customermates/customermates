@@ -133,13 +133,22 @@ function setup(options: Setup = {}) {
     }),
   };
   const events = { publish: vi.fn(() => Promise.resolve()) };
+  const stored = new Set<string>();
   const forms = {
     countSubmissionsSince: vi.fn(() => Promise.resolve(options.monthCount ?? 0)),
     countFormSubmissionsSince: vi.fn((_formId: string, _since: Date, ipHash?: string) =>
       Promise.resolve(ipHash ? (options.hourIpCount ?? 0) : (options.hourFormCount ?? 0)),
     ),
-    recordSubmission: vi.fn(() => Promise.resolve({ id: "submission" })),
-    recordFailedSubmission: vi.fn(() => Promise.resolve()),
+    hasSubmission: vi.fn((_formId: string, id: string) => Promise.resolve(stored.has(id))),
+    recordSubmission: vi.fn(({ id }: { id: string }) => {
+      const isNew = !stored.has(id);
+      stored.add(id);
+      return Promise.resolve(isNew);
+    }),
+    recordFailedSubmission: vi.fn(({ id }: { id: string }) => {
+      stored.add(id);
+      return Promise.resolve();
+    }),
   };
   const quota = {
     limits: () =>
@@ -225,6 +234,65 @@ describe("SubmitPublicFormInteractor", () => {
       }),
       { systemCompanyId: COMPANY_ID },
     );
+  });
+
+  describe("a filled form that is sent again because the answer got lost", () => {
+    const fillId = "00000000-0000-4000-8000-0000000000aa";
+    const other = "00000000-0000-4000-8000-0000000000ab";
+
+    it("is accepted again without a second record, count or event, also when a limit is reached meanwhile", async () => {
+      const { submit, writer, forms, events } = setup();
+      const first = await submit.invoke(submission({ fillId }));
+      forms.countFormSubmissionsSince.mockResolvedValue(10_000);
+
+      expect(await submit.invoke(submission({ fillId }))).toEqual(first);
+      expect(first.status).toBe("submitted");
+      expect(writer.invoke).toHaveBeenCalledTimes(1);
+      expect(forms.recordSubmission).toHaveBeenCalledTimes(1);
+      expect(events.publish).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([
+      { name: "other answers", again: { fillId, answers: { [NAME_FIELD]: "Grace Hopper", [NOTES_FIELD]: "Hello" } } },
+      { name: "a form that was filled anew", again: { fillId: other } },
+      { name: "a page that names no filled form", again: {} },
+    ])("counts $name as a submission of its own", async ({ again }) => {
+      const { submit, writer, events } = setup();
+      await submit.invoke(submission({ fillId }));
+
+      expect((await submit.invoke(submission(again))).status).toBe("submitted");
+      expect(writer.invoke).toHaveBeenCalledTimes(2);
+      expect(events.publish).toHaveBeenCalledTimes(2);
+    });
+
+    it("is written with the same key as before when the record was saved and the submission was not", async () => {
+      const { submit, writer, forms } = setup();
+      forms.recordSubmission.mockRejectedValueOnce(new Error("connection lost"));
+      await expect(submit.invoke(submission({ fillId }))).rejects.toThrow("connection lost");
+      await submit.invoke(submission({ fillId }));
+
+      const keys = writer.invoke.mock.calls.map(([call]) => (call as { idempotencyKey?: string }).idempotencyKey);
+      expect(keys).toHaveLength(2);
+      expect(new Set(keys).size).toBe(1);
+    });
+
+    it("tells nobody a second time when both arrive at once", async () => {
+      const { submit, forms, events } = setup();
+      forms.hasSubmission.mockResolvedValue(false);
+      await submit.invoke(submission({ fillId }));
+      await submit.invoke(submission({ fillId }));
+
+      expect(events.publish).toHaveBeenCalledTimes(1);
+    });
+
+    it("is tried again after a failure that was kept for the owner", async () => {
+      const { submit, writer, forms } = setup();
+      writer.invoke.mockResolvedValueOnce(failure(CustomErrorCode.recordWritePaused) as never);
+      expect(await submit.invoke(submission({ fillId }))).toEqual({ status: "unavailable" });
+
+      expect((await submit.invoke(submission({ fillId }))).status).toBe("submitted");
+      expect(forms.recordSubmission).toHaveBeenCalledTimes(1);
+    });
   });
 
   it("never stores the raw address of the visitor", async () => {

@@ -57,8 +57,9 @@ export const ThreadRow = observer(({ thread, selected, onClick }: Props) => {
 
   return (
     <button
+      aria-current={selected ? "true" : undefined}
       className={cn(
-        "flex w-full items-center gap-3 border-b border-border p-3 text-left transition last:border-b-0",
+        "flex w-full items-center gap-3 border-b border-border p-3 text-left transition group-last/thread:border-b-0",
         "hover:bg-accent active:scale-[0.97] motion-reduce:transition-none",
         FOCUS_EDGE_CLASS,
         selected && "bg-selected",

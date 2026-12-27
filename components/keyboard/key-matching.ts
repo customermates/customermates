@@ -66,6 +66,12 @@ function isComposingKeyPress(event: KeyPress): boolean {
   return event.isComposing === true || event.keyCode === IME_PROCESS_KEY_CODE || event.key === "Process";
 }
 
+export function writesCharacter(event: KeyboardEvent, platform: KeyboardPlatform): boolean {
+  if (event.key.length !== 1 || event.key === " " || event.metaKey || isComposingKeyPress(event)) return false;
+  if (event.getModifierState("AltGraph")) return true;
+  return !event.ctrlKey && (!event.altKey || platform === "mac");
+}
+
 function modifiersMatch(event: KeyPress, chord: KeyChord, platform: KeyboardPlatform): boolean {
   if (event.altKey) return false;
   if (!chord.mod) return !event.metaKey && !event.ctrlKey;

@@ -4,16 +4,18 @@ import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/core/utils/cn";
 
+export type WorkspaceButtonVariant = "destructiveOutline" | "ghostDestructive";
+
 type ButtonProps = {
   ariaLabel?: string;
   blocker: string | null;
-  className?: string;
+  describedBy?: string;
   fullWidth?: boolean;
   id: string;
   label: string;
   size?: "sm" | "default";
   slot: string;
-  variant?: "secondary" | "ghostDestructive";
+  variant: WorkspaceButtonVariant;
   onClick: () => void;
 };
 
@@ -45,19 +47,20 @@ export function BlockableWorkspaceReason({ blocker, className, id, slot }: Reaso
 export function BlockableWorkspaceButton({
   ariaLabel,
   blocker,
-  className,
+  describedBy,
   fullWidth = false,
   id,
   label,
   size = "sm",
   slot,
-  variant = "secondary",
+  variant,
   onClick,
 }: ButtonProps) {
   const button = (
     <Button
+      aria-describedby={describedBy}
       aria-label={ariaLabel}
-      className={cn(fullWidth && "w-full", className)}
+      className={fullWidth ? "w-full" : undefined}
       disabled={blocker !== null}
       id={id}
       size={size}
@@ -74,7 +77,7 @@ export function BlockableWorkspaceButton({
     <Tooltip>
       <TooltipTrigger asChild>
         <span
-          aria-describedby={blockedReasonId(id)}
+          aria-describedby={[describedBy, blockedReasonId(id)].filter(Boolean).join(" ")}
           aria-disabled="true"
           aria-label={ariaLabel ?? label}
           className={cn("rounded-md", fullWidth ? "flex w-full" : "inline-flex w-fit")}

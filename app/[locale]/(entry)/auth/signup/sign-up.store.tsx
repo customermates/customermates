@@ -14,9 +14,18 @@ import {
   requestMagicLinkAction,
   signUpWithEmailAction,
 } from "@/app/[locale]/(public)/auth/actions";
+import { SIGNUP_PATH } from "@/core/acquisition/signup-link";
 import { BaseFormStore } from "@/core/base/base-form.store";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
+import { stripLocalePrefix } from "@/i18n/locale-paths";
+
+const SIGN_UP_PAGES = new Set([SIGNUP_PATH, "/auth/verify-email"]);
+
+function cameFromSignUp(journey: SignupRequest | null): boolean {
+  const pathname = journey?.lastPage?.split("?")[0] ?? "";
+  return SIGN_UP_PAGES.has(stripLocalePrefix(pathname));
+}
 
 export class SignUpStore extends BaseFormStore<EmailSignUpData> {
   showPassword = false;
@@ -39,6 +48,7 @@ export class SignUpStore extends BaseFormStore<EmailSignUpData> {
   }
 
   setSignupJourney = (journey: SignupRequest | null) => {
+    if (this.signupJourney && cameFromSignUp(journey)) return;
     this.signupJourney = journey;
   };
 

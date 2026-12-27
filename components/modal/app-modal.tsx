@@ -83,7 +83,7 @@ function hasStore(props: Props): props is SharedProps & StoreProps {
 const INITIAL_FOCUS_CANDIDATES =
   "input:not([type='hidden']), select, textarea, button, [contenteditable='true'], [tabindex]";
 const INITIAL_FOCUS_EXCLUDED =
-  '[data-slot="app-modal-actions"], [data-slot="dialog-close"], [data-slot="drawer-close"], [data-slot="tooltip-trigger"]';
+  '[data-slot="app-modal-actions"], [data-slot="dialog-close"], [data-slot="drawer-close"], [data-slot="sheet-close"], [data-slot="tooltip-trigger"]';
 
 function focusFirstContentControl(event: Event) {
   const content = event.currentTarget;

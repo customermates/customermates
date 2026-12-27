@@ -538,10 +538,15 @@ test("refuses to save a postal code that does not fit the country", async ({ pag
   await addAddressField(page, companyId);
   const drawer = await newContact(page, companyId, "Ada");
   const address = await openAddress(page, drawer);
+  const confirm = page
+    .getByRole("dialog", { name: "Edit Address", exact: true })
+    .getByRole("button", { name: "Confirm", exact: true });
+  const confirmTop = (await confirm.boundingBox())?.y;
   await chooseOption(page, address, "Country", "Germany");
   await addressPart(address, "Postal code").fill("682591");
   await addressPart(address, "City").fill("Mannheim");
   await expect(address.locator('[data-address-issue="postalCodeInvalid"]')).toBeVisible();
+  expect((await confirm.boundingBox())?.y, "a message moves the buttons of the window").toBe(confirmTop);
   await applyAddress(page);
   await drawer.getByRole("button", { name: "Save", exact: true }).click();
   await expect(

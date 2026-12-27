@@ -7211,7 +7211,7 @@
     {
       "name": "manage_calendar",
       "title": "Manage the personal Calendar page",
-      "description": "Reads, changes or resets the caller's personal Calendar page, which combines dated records of several lists with the caller's connected calendars. options returns the lists with date fields, their select colorFields and, when the plan and role allow it, the caller's own connected calendars, all by stable ID. read returns the configuration; while saved is false the caller sees a default with the first single date field of each list (else its first date range), up to twelve lists. update changes only the config keys it receives: sources and calendarIds each replace the whole list, so a submitted list carries the current entries, including the id of every source that is kept. Source filters use the same filter fields as the saved views of the surface records:<typeId>. The default timeZone is UTC; update returns the resulting configuration. reset removes the personal configuration, so the default applies again. These actions leave records, calendar events and other users' Calendar pages unchanged. subscriptions lists the caller's calendar subscription URLs; revoke permanently disables one and calendar apps subscribed to it stop updating.",
+      "description": "Reads, changes or resets the caller's personal Calendar page, which combines dated records of several lists with the caller's connected calendars. options returns the lists with date fields, their select colorFields and, when the plan and role allow it, the caller's own connected calendars, all by stable ID. read returns the configuration; while saved is false the caller sees a default with the first single date field of each list (else its first date range), up to twelve lists. update changes only the config keys it receives: sources and calendarIds each replace the whole list, so a submitted list carries the current entries, including the id of every source that is kept. Source filters use the same filter fields as the saved views of the surface records:<typeId>. The default timeZone is UTC; update returns the resulting configuration. reset removes the personal configuration, so the default applies again. These actions leave records, calendar events and other users' Calendar pages unchanged. subscriptions lists the caller's calendar subscriptions, each with its id and createdAt and without its URL, which the app shows once when the subscription is created; revoke permanently disables one and calendar apps subscribed to it stop updating.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -7226,7 +7226,7 @@
               "subscriptions",
               "revoke"
             ],
-            "description": "options lists the lists with date fields and the caller's connected calendars; read returns the current configuration; update: config; reset removes the personal configuration; subscriptions lists calendar subscription URLs; revoke: id."
+            "description": "options lists the lists with date fields and the caller's connected calendars; read returns the current configuration; update: config; reset removes the personal configuration; subscriptions lists the calendar subscriptions with id and createdAt, without their URLs; revoke: id."
           },
           "config": {
             "description": "update only: the keys to change; sources and calendarIds replace the current lists.",
@@ -7569,7 +7569,7 @@
             "additionalProperties": false
           },
           "id": {
-            "description": "revoke only: the calendar subscription URL to revoke, from subscriptions.",
+            "description": "revoke only: the id of the calendar subscription to revoke, from subscriptions.",
             "type": "string",
             "format": "uuid"
           },

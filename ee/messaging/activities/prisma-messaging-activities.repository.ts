@@ -1,4 +1,4 @@
-import { recordReadPredicate } from "@/features/records/record-query";
+import { recordReadPredicate } from "@/features/records/record-read-predicate";
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { Prisma } from "@/generated/prisma";
 import type { RecordModel } from "@/features/records/record-model.schema";

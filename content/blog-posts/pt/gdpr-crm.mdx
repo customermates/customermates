@@ -137,7 +137,7 @@ Este é o teste de qualquer configuração de CRM: alguém escreve "o que vocês
   <Step title="Registre o pedido e confirme quem está pedindo">Anote a data em que o recebeu: o prazo de um mês do Art. 12(3) começa ali. Confirme a identidade na medida dos dados, sem coletar mais do que o necessário para isso.</Step>
   <Step title="Encontre todos os registros">Pressione Cmd ou Ctrl e K. A busca global pesquisa todas as listas que você pode ler e encontra um contato por qualquer endereço de e-mail ou telefone em Dados de contato; pesquise também o nome e abra as organizações e os negócios vinculados. As conversas não fazem parte dessa busca: a Caixa de entrada, disponível a partir do Pro com uma conta conectada, tem busca própria.</Step>
   <Step title="Reúna os dados">Filtre cada lista pela pessoa e escolha Exportar como Excel (.xlsx) ou Exportar como JSON em Mais ações. A exportação contém o que a lista mostra com os seus filtros, até 5.000 registros, e apenas os campos que a sua função pode ler. O Customermates não tem exportação da conta inteira, então repita isso em cada lista que guarda a pessoa e acrescente o que está no seu e-mail, em planilhas e em outras ferramentas.</Step>
-  <Step title="Corrija o que está errado">Edite o valor no próprio lugar. Isso atende a um pedido de retificação do Art. 16; o Registro de atividades guarda a mudança com o valor anterior, quem a fez e quando.</Step>
+  <Step title="Corrija o que está errado">Edite o valor no próprio lugar. Isso atende a um pedido de retificação do Art. 16; o Registro de auditoria guarda a mudança com o valor anterior, quem a fez e quando.</Step>
   <Step title="Exclua e depois confira as cópias">Excluir move o registro para a Lixeira e o tira das listas, da busca, dos widgets e das exportações. Abra a Lixeira e escolha Excluir permanentemente para apagá-lo agora, o que também remove do histórico os valores de campo do registro; caso contrário, ele sai sozinho depois de 30 dias. As mensagens em uma caixa de entrada conectada são cópias de mensagens da sua conta de e-mail ou de mensagens, então o original precisa da mesma decisão. Pergunte como o seu fornecedor trata os backups: o DPA do Customermates indica no máximo 90 dias para as exclusões que cobre (Seção 11).</Step>
   <Step title="Responda e registre o que você fez">Responda dentro do mês e guarde uma nota do pedido, da decisão e da data, para poder mostrá-la depois (Art. 5(2)). Para uma oposição ao marketing (Art. 21(3)), adicione um campo Sim ou não, como Opôs-se ao marketing, e deixe esses registros fora de toda lista de envio.</Step>
 </Steps>
@@ -171,14 +171,14 @@ Oferecido, segundo a documentação do produto e as páginas legais:
 - o [DPA](/dpa) e a [lista de suboperadores](/subprocessors) para a nuvem gerenciada, com o processo de mudança descrito acima;
 - funções por lista, um interruptor de desativação para membros e separação entre clientes por conta da empresa;
 - busca global por endereço de e-mail ou telefone, correção no próprio lugar, exportação em Excel e JSON por lista e a Lixeira com exclusão permanente;
-- um Registro de atividades para mudanças nos registros do CRM e na configuração do espaço de trabalho, legível pelas funções que têm acesso; e
+- um Registro de auditoria para mudanças nos registros do CRM e na configuração do espaço de trabalho, legível pelas funções que têm acesso; e
 - uma edição Community, com o código-fonte disponível sob a Sustainable Use License, que você pode [hospedar por conta própria](/features/self-hosted).
 
 Não oferecido, então peça em outro lugar se precisar:
 
 - o Customermates não tem certificação de conformidade nem garantia contratual de que todos os dados fiquem em uma única região;
 - ele não tem permissões por campo nem exportação de uma conta inteira em um só passo;
-- o Registro de atividades dele não cobre logins, chaves de API nem o conteúdo da caixa de entrada, e não tem botão de exportação.
+- o Registro de auditoria dele não cobre logins, chaves de API nem o conteúdo da caixa de entrada, e não tem botão de exportação.
 
 A hospedagem própria muda quem é responsável. A edição Community roda com Docker e PostgreSQL na sua infraestrutura, e o DPA cobre só o serviço gerenciado: você escolhe a hospedagem e os provedores e mantém os seus próprios contratos do Art. 28 e as garantias de transferência. TLS e criptografia em repouso ficam por sua conta. A hospedagem própria usa o conjunto de recursos do Starter, sem a caixa de entrada e sem o Mate, e não é isolada da internet: o primeiro cadastro de endereço de um país baixa o arquivo público de códigos postais desse país do GeoNames, a menos que você defina `POSTAL_CODE_DATA_URL` como `off` ou como um espelho. O [guia de hospedagem própria](/docs/self-hosting) traz os detalhes, e a [página de CRM com hospedagem própria](/features/self-hosted) explica o limite da licença.
 

@@ -444,6 +444,62 @@ const heading = (...content: object[]) => ({ type: "heading", attrs: { level: 2 
 const written = (...content: object[]) => ({ type: "doc", content });
 const stored = (document: object) => parseMarkdownToJSON(serializeJSONToMarkdown(document));
 
+const bullets = (...items: string[]) => ({
+  type: "bulletList",
+  content: items.map((item) => ({ type: "listItem", content: [paragraph(text(item))] })),
+});
+const numbers = (start: number, ...items: string[]) => ({
+  type: "orderedList",
+  attrs: { start, type: null },
+  content: items.map((item) => ({ type: "listItem", content: [paragraph(text(item))] })),
+});
+const checks = (...items: Array<[string, boolean]>) => ({
+  type: "taskList",
+  content: items.map(([item, checked]) => ({ type: "taskItem", attrs: { checked }, content: [paragraph(text(item))] })),
+});
+
+describe("two lists in a row", () => {
+  const pairs: Array<[string, object, object]> = [
+    ["a check list after bullets", bullets("One"), checks(["Two", true], ["Three", false])],
+    ["bullets after a check list", checks(["One", true], ["Two", false]), bullets("Three")],
+    ["bullets after bullets", bullets("One"), bullets("Two")],
+    ["a check list after a check list", checks(["One", true]), checks(["Two", false])],
+    ["numbers after numbers", numbers(1, "One", "Two"), numbers(1, "Three")],
+    ["a check list after numbers", numbers(1, "One"), checks(["Two", true])],
+  ];
+
+  it.each(pairs)("stay two lists: %s", (_case, first, second) => {
+    expect(stored(written(first, second))).toEqual(written(first, second));
+  });
+
+  it.each(pairs)("stay two lists with an empty line between them: %s", (_case, first, second) => {
+    expect(stored(written(first, { type: "paragraph" }, second))).toEqual(written(first, second));
+  });
+
+  it("stay two lists inside a list and inside a quote", () => {
+    const lists = [bullets("One"), checks(["Two", true])];
+    const nested = written(
+      { type: "bulletList", content: [{ type: "listItem", content: [paragraph(text("Outer")), ...lists] }] },
+      { type: "blockquote", content: lists },
+    );
+
+    expect(stored(nested)).toEqual(nested);
+  });
+
+  it("stay as they are when there are three, and a list on its own keeps its sign", () => {
+    const document = written(
+      bullets("One"),
+      checks(["Two", true]),
+      bullets("Three"),
+      paragraph(text("Four")),
+      bullets("Five"),
+    );
+
+    expect(stored(document)).toEqual(document);
+    expect(serializeJSONToMarkdown(document)).toMatch(/^- One\n+\* \[x\] Two\n+- Three\n+Four\n+- Five$/);
+  });
+});
+
 describe("line break markdown", () => {
   it.each([
     ["at the end of a paragraph", paragraph(text("One"), lineBreak()), "One"],
@@ -460,6 +516,64 @@ describe("line break markdown", () => {
     expect(stored(document)).toEqual(document);
   });
 
+  const looksLikeMarkdown = [
+    "- two",
+    "-",
+    "+ two",
+    "+",
+    "* two",
+    "1. two",
+    "1) two",
+    "1986.",
+    "# two",
+    "#",
+    "> two",
+    "===",
+    "---",
+    "--",
+    "- - -",
+    "```",
+    "| two |",
+    ":--|--:",
+  ];
+
+  it.each(looksLikeMarkdown)("keeps %j a line of its paragraph after a break", (line) => {
+    const bold = { type: "bold" };
+    const document = written(
+      paragraph(text("One | two"), lineBreak(), text(line)),
+      paragraph(text("One"), lineBreak(), text(line), lineBreak(), text("three")),
+      paragraph(text("One", bold), lineBreak(bold), text(line, bold)),
+      numbers(1, "One"),
+      { type: "blockquote", content: [paragraph(text("One"), lineBreak(), text(line))] },
+    );
+
+    expect(stored(document)).toEqual(document);
+    expect(stored(stored(document))).toEqual(document);
+  });
+
+  it.each(looksLikeMarkdown)("keeps %j a paragraph when nothing else stands in it", (line) => {
+    const document = written(paragraph(text(line)), bullets(line), checks([line, true]));
+
+    expect(stored(document)).toEqual(document);
+  });
+
+  it.each(["- two", "1. two", "# two"])("keeps an underlined %j a line, though Markdown has no underline", (line) => {
+    const underline = { type: "underline" };
+
+    expect(
+      stored(written(paragraph(text(line, underline)), paragraph(text("One"), lineBreak(), text(line, underline)))),
+    ).toEqual(written(paragraph(text(line)), paragraph(text("One"), lineBreak(), text(line))));
+  });
+
+  it.each(["    ", "\t", " "])(
+    "leaves out blanks at the start of a line instead of making it a code block: %j",
+    (blanks) => {
+      expect(
+        stored(written(paragraph(text(`${blanks}One`)), paragraph(text("Two"), lineBreak(), text(`${blanks}- three`)))),
+      ).toEqual(written(paragraph(text("One")), paragraph(text("Two"), lineBreak(), text("- three"))));
+    },
+  );
+
   it("ends bold text before a break that ends it", () => {
     const bold = { type: "bold" };
 
@@ -470,6 +584,145 @@ describe("line break markdown", () => {
 
   it("writes a heading with a break in one line, because Markdown ends a heading with its line", () => {
     expect(stored(written(heading(text("One"), lineBreak(), text("Two"))))).toEqual(written(heading(text("One Two"))));
+  });
+});
+
+const link = {
+  type: "link",
+  attrs: {
+    href: "https://example.com/a",
+    target: null,
+    rel: "noopener noreferrer nofollow",
+    class: null,
+    title: null,
+  },
+};
+
+describe("bold, italic, crossed out and linked text", () => {
+  const marks: Array<[string, { type: string; attrs?: object }]> = [
+    ["bold", { type: "bold" }],
+    ["italic", { type: "italic" }],
+    ["crossed out", { type: "strike" }],
+    ["linked", link],
+  ];
+
+  it.each(marks)(
+    "ends %s text before the breaks at its end and starts it after the ones at its start",
+    (_name, mark) => {
+      for (const breaks of [1, 2, 3]) {
+        const plain = Array.from({ length: breaks }, () => lineBreak());
+        const marked = Array.from({ length: breaks }, () => lineBreak(mark));
+
+        expect(stored(written(paragraph(text("One", mark), ...marked, text("two"))))).toEqual(
+          written(paragraph(text("One", mark), ...plain, text("two"))),
+        );
+        expect(stored(written(paragraph(text("One"), ...marked, text("two", mark))))).toEqual(
+          written(paragraph(text("One"), ...plain, text("two", mark))),
+        );
+        expect(stored(written(paragraph(text("One"), ...marked, text("two"))))).toEqual(
+          written(paragraph(text("One"), ...plain, text("two"))),
+        );
+      }
+    },
+  );
+
+  it.each(marks)("keeps %s text one piece when breaks stand inside it", (_name, mark) => {
+    const document = written(paragraph(text("One", mark), lineBreak(mark), lineBreak(mark), text("two", mark)));
+
+    expect(stored(document)).toEqual(document);
+  });
+
+  it.each(marks.slice(0, 3))("keeps a link inside %s text", (_name, mark) => {
+    const document = written(paragraph(text("See ", mark), text("the page", link, mark), text(" today", mark)));
+    const atTheEdges = written(paragraph(text("One", link, mark), text(" two ", mark), text("three", link, mark)));
+
+    expect(sameApartFromBlanks(document, stored(document))).toBe(true);
+    expect(sameApartFromBlanks(atTheEdges, stored(atTheEdges))).toBe(true);
+  });
+
+  it("closes the mark that ends first inside the one that goes on", () => {
+    const [bold, italic] = [{ type: "bold" }, { type: "italic" }];
+    const document = written(paragraph(text("One", bold, italic), text(" two", italic)));
+
+    expect(serializeJSONToMarkdown(document)).toBe("***One** two*");
+    expect(stored(document)).toEqual(document);
+  });
+
+  it.each([
+    ["at its end", [text("Note:", { type: "bold" }), text("two")], "**Note**:two"],
+    ["at its start", [text("two"), text("(new)", { type: "bold" }), text(" three")], "two(**new)** three"],
+    ["and nothing else", [text("two"), text("!", { type: "bold" }), text("three")], "two!three"],
+  ])("shows no asterisks where a word touches bold text with a sign %s", (_place, content, markdown) => {
+    const document = written(paragraph(...content));
+
+    expect(serializeJSONToMarkdown(document)).toBe(markdown);
+    expect(roundTrip(markdown)).toBe(markdown);
+  });
+});
+
+describe("signs Markdown reads in its own way", () => {
+  const code = (value: string) => ({ type: "codeBlock", attrs: { language: null }, content: [text(value)] });
+
+  it("keeps the second paragraph and the inner list of a point with two or more digits inside its point", () => {
+    const document = written({
+      type: "orderedList",
+      attrs: { start: 9, type: null },
+      content: ["Nine", "Ten", "Eleven"].map((item) => ({
+        type: "listItem",
+        content: [paragraph(text(item)), paragraph(text("More")), bullets("Inside")],
+      })),
+    });
+
+    expect(stored(document)).toEqual(document);
+  });
+
+  it.each(["a\n```\nb", "````\na\n````", "```ts"])("keeps a code block whole that shows a fence: %j", (value) => {
+    const document = written(code(value), paragraph(text("After")));
+
+    expect(stored(document)).toEqual(document);
+  });
+
+  it.each(["a`b", "`a`", "`", "``a`b", " a ", " `a` "])(
+    "keeps the backticks and blanks of code in a line: %j",
+    (value) => {
+      const document = written(paragraph(text("See "), text(value, { type: "code" }), text(" here")));
+
+      expect(stored(document)).toEqual(document);
+    },
+  );
+
+  it.each([
+    "Ada <ada@example.com>",
+    "<https://example.com>",
+    "&amp; and &copy; and &#35;",
+    "a < b > c & d",
+    "AT&T; R&D",
+  ])("keeps %j as it was typed", (value) => {
+    const document = written(paragraph(text(value)), heading(text(value)), bullets(value));
+
+    expect(stored(document)).toEqual(document);
+  });
+
+  it.each(["C #", "Plan ##"])("keeps the sign at the end of the heading %j", (value) => {
+    const document = written(heading(text(value)));
+
+    expect(stored(document)).toEqual(document);
+  });
+
+  it.each([
+    ["https://example.com/a b", "https://example.com/a%20b"],
+    ["https://example.com/a)", "https://example.com/a)"],
+    ["https://example.com/(a", "https://example.com/(a"],
+    ["https://example.com/a_(b)", "https://example.com/a_(b)"],
+  ])("keeps the link to %s a link", (href, read) => {
+    const linked = (target: string) =>
+      written(paragraph(text("One", { ...link, attrs: { ...link.attrs, href: target } }), text(" two")));
+
+    expect(stored(linked(href))).toEqual(linked(read));
+  });
+
+  it("writes a link with a pair of brackets as before", () => {
+    expect(roundTrip("[One](https://example.com/a_(b))")).toBe("[One](https://example.com/a_(b))");
   });
 });
 

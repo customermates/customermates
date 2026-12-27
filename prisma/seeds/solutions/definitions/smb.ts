@@ -202,7 +202,6 @@ const en = {
   } satisfies Record<OrganizationKey, readonly [string, string]>,
   addresses: {
     kessler: address({
-      street: "1215 SW Alder St",
       postalCode: "97205",
       city: "Portland",
       region: "OR",
@@ -211,7 +210,6 @@ const en = {
       lon: -122.688,
     }),
     brookfield: address({
-      street: "1030 NW Johnson St",
       postalCode: "97209",
       city: "Portland",
       region: "OR",
@@ -220,7 +218,6 @@ const en = {
       lon: -122.684,
     }),
     maple: address({
-      street: "455 Court St NE",
       postalCode: "97301",
       city: "Salem",
       region: "OR",
@@ -229,7 +226,6 @@ const en = {
       lon: -123.0351,
     }),
     northgate: address({
-      street: "5200 E Fourth Plain Blvd",
       postalCode: "98661",
       city: "Vancouver",
       region: "WA",
@@ -238,7 +234,6 @@ const en = {
       lon: -122.625,
     }),
     riverside: address({
-      street: "2330 SE Belmont St",
       postalCode: "97214",
       city: "Portland",
       region: "OR",
@@ -247,7 +242,6 @@ const en = {
       lon: -122.642,
     }),
     alder: address({
-      street: "4550 SW Hall Blvd",
       postalCode: "97005",
       city: "Beaverton",
       region: "OR",
@@ -256,7 +250,6 @@ const en = {
       lon: -122.804,
     }),
     harbourview: address({
-      street: "100 Marine Dr",
       postalCode: "97103",
       city: "Astoria",
       region: "OR",
@@ -265,7 +258,6 @@ const en = {
       lon: -123.831,
     }),
     summit: address({
-      street: "2200 NE Cornell Rd",
       postalCode: "97124",
       city: "Hillsboro",
       region: "OR",
@@ -274,7 +266,6 @@ const en = {
       lon: -122.928,
     }),
     willow: address({
-      street: "1530 NE Alberta St",
       postalCode: "97211",
       city: "Portland",
       region: "OR",
@@ -283,7 +274,6 @@ const en = {
       lon: -122.643,
     }),
     cobalt: address({
-      street: "1800 NE Broadway",
       postalCode: "97232",
       city: "Portland",
       region: "OR",
@@ -292,7 +282,6 @@ const en = {
       lon: -122.644,
     }),
     pinecrest: address({
-      street: "350 NE Burnside Rd",
       postalCode: "97030",
       city: "Gresham",
       region: "OR",
@@ -301,7 +290,6 @@ const en = {
       lon: -122.43,
     }),
     oakridge: address({
-      street: "300 B Ave",
       postalCode: "97034",
       city: "Lake Oswego",
       region: "OR",
@@ -1012,7 +1000,6 @@ const de: Strings = {
   },
   addresses: {
     kessler: address({
-      street: "Georgstraße 12",
       postalCode: "30159",
       city: "Hannover",
       countryCode: "de",
@@ -1020,7 +1007,6 @@ const de: Strings = {
       lon: 9.738,
     }),
     brookfield: address({
-      street: "Lister Meile 40",
       postalCode: "30161",
       city: "Hannover",
       countryCode: "de",
@@ -1028,7 +1014,6 @@ const de: Strings = {
       lon: 9.75,
     }),
     maple: address({
-      street: "Almsstraße 20",
       postalCode: "31134",
       city: "Hildesheim",
       countryCode: "de",
@@ -1036,7 +1021,6 @@ const de: Strings = {
       lon: 9.951,
     }),
     northgate: address({
-      street: "Walsroder Straße 120",
       postalCode: "30855",
       city: "Langenhagen",
       countryCode: "de",
@@ -1044,7 +1028,6 @@ const de: Strings = {
       lon: 9.736,
     }),
     riverside: address({
-      street: "Ihmeplatz 3",
       postalCode: "30449",
       city: "Hannover",
       countryCode: "de",
@@ -1052,7 +1035,6 @@ const de: Strings = {
       lon: 9.713,
     }),
     alder: address({
-      street: "Marktplatz 4",
       postalCode: "30880",
       city: "Laatzen",
       countryCode: "de",
@@ -1060,7 +1042,6 @@ const de: Strings = {
       lon: 9.798,
     }),
     harbourview: address({
-      street: "Meerstraße 10",
       postalCode: "31515",
       city: "Wunstorf",
       countryCode: "de",
@@ -1068,7 +1049,6 @@ const de: Strings = {
       lon: 9.358,
     }),
     summit: address({
-      street: "Planetenring 6",
       postalCode: "30823",
       city: "Garbsen",
       countryCode: "de",
@@ -1076,7 +1056,6 @@ const de: Strings = {
       lon: 9.598,
     }),
     willow: address({
-      street: "Engelbosteler Damm 30",
       postalCode: "30165",
       city: "Hannover",
       countryCode: "de",
@@ -1084,7 +1063,6 @@ const de: Strings = {
       lon: 9.738,
     }),
     cobalt: address({
-      street: "Königstraße 50",
       postalCode: "30175",
       city: "Hannover",
       countryCode: "de",
@@ -1092,7 +1070,6 @@ const de: Strings = {
       lon: 9.757,
     }),
     pinecrest: address({
-      street: "Marktstraße 18",
       postalCode: "31303",
       city: "Burgdorf",
       countryCode: "de",
@@ -1100,7 +1077,6 @@ const de: Strings = {
       lon: 10.008,
     }),
     oakridge: address({
-      street: "Hauptstraße 30",
       postalCode: "30916",
       city: "Isernhagen",
       countryCode: "de",

@@ -54,6 +54,7 @@ function setup() {
       hasComposedContent: false,
       hasUnsavedChanges: false,
       newThreadTarget: null,
+      belongsTo: () => false,
       getPendingMessages: vi.fn(() => []),
       getDeliveryStatus: vi.fn(),
     },
@@ -135,6 +136,34 @@ describe("inbox reconciliation", () => {
     store.hydrate(detail("thread", [{ id: "draft" }, { id: "message" }]));
     expect(store.messages).toEqual([{ id: "message" }, outgoing]);
     expect(store.messageStatus).toEqual({ draft: status });
+  });
+
+  it("knows whether a message stands in the conversation on the screen", () => {
+    const { store } = setup();
+    expect(store.showsMessage("message")).toBe(false);
+
+    const leave = store.enterScreen("thread");
+    expect(store.showsMessage("message")).toBe(true);
+    expect(store.showsMessage("another-message")).toBe(false);
+
+    const leaveNext = store.enterScreen("next");
+    leave();
+    expect(store.showsMessage("message")).toBe(false);
+    store.hydrate(detail("next"));
+    expect(store.showsMessage("message")).toBe(true);
+    leaveNext();
+    expect(store.showsMessage("message")).toBe(false);
+  });
+
+  it("forgets what it announced when another conversation opens", () => {
+    const { store } = setup();
+    store.announce("Message sent.");
+    store.hydrate(detail());
+    expect(store.announcement).toBe("Message sent.");
+
+    store.hydrate(detail("other"));
+
+    expect(store.announcement).toBe("");
   });
 
   it("closes an email conversation when no visible messages remain", async () => {
@@ -303,6 +332,24 @@ describe("inbox reconciliation", () => {
     expect(actions.getMessagingThreadAction).toHaveBeenCalledOnce();
     expect(store.thread).toBeNull();
     expect(store.unavailableThreadId).toBe("thread");
+  });
+  it("keeps what is typed on a page whose last draft was saved in a conversation of its own", async () => {
+    const { store } = setup();
+    const cached = detail();
+    cached.thread.unipileThreadId = "draft_synthetic";
+    store.hydrate(cached);
+    Object.assign(store.rootStore.threadComposeStore, {
+      belongsTo: (threadId: string) => threadId === cached.thread.id,
+      hasUnsavedChanges: true,
+      hasComposedContent: true,
+      newThreadTarget: { connectedAccountId: "account", recipients: [], draftThreadId: "own-draft" },
+    });
+    actions.getMessagingThreadAction.mockResolvedValue(null);
+
+    await store.refresh(true);
+
+    expect(store.thread?.id).toBe("thread");
+    expect(store.unavailableThreadId).toBeNull();
   });
   it("does not overwrite a completed mark-read with an older background read", async () => {
     const { store } = setup();

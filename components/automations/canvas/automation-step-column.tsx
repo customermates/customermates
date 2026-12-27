@@ -10,10 +10,12 @@ import { AutomationStepToolbar } from "./automation-step-toolbar";
 
 function Connector({
   index,
+  after,
   actions,
   mark,
 }: {
   index: number;
+  after: string;
   actions: AutomationCanvasActions;
   mark: AutomationCanvasStep["mark"];
 }) {
@@ -29,7 +31,7 @@ function Connector({
       />
 
       <span className="relative z-10">
-        <AutomationAddStep actions={actions} index={index} variant="edge" />
+        <AutomationAddStep actions={actions} after={after} index={index} variant="edge" />
       </span>
     </div>
   );
@@ -49,7 +51,9 @@ export function AutomationStepColumn({
     <ol className="flex flex-col items-center px-4 py-6" data-automation-canvas="column">
       {steps.map((step, index) => (
         <li key={step.id} className="flex w-full flex-col items-center">
-          {index > 0 && <Connector actions={actions} index={index} mark={step.mark} />}
+          {index > 0 && (
+            <Connector actions={actions} after={steps[index - 1].sentence} index={index} mark={step.mark} />
+          )}
 
           <AutomationStepCard
             markLabel={markLabel(step)}

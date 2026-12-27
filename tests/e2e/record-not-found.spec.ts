@@ -34,8 +34,9 @@ async function createView(
 }
 
 async function expectNotFoundPage(page: Page) {
-  const { title } = englishMessages.NotFoundPage;
+  const { documentTitle, title } = englishMessages.NotFoundPage;
   await expect(page.locator("h1")).toHaveText([title]);
+  await expect(page).toHaveTitle(documentTitle);
   await expect(page.getByText(englishMessages.ErrorCard.title)).toHaveCount(0);
   const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb" });
   await expect(breadcrumb.getByText(title, { exact: true })).toBeVisible();
@@ -192,6 +193,7 @@ test("shows a trashed list as In Trash with restore for schema managers, as not 
         exact: true,
       }),
     ).toBeVisible();
+    await expect(member.page).toHaveTitle(englishMessages.AccessDeniedPage.documentTitle);
     const breadcrumb = member.page.getByRole("navigation", { name: "Breadcrumb" });
     await expect(breadcrumb.getByText(englishMessages.AccessDeniedPage.title, { exact: true })).toBeVisible();
     await expect(breadcrumb.locator("[data-entity-crumb-loading]")).toHaveCount(0);

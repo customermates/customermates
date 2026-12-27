@@ -285,7 +285,7 @@ test("lets the user load the agent's latest version or send their own after the 
   await expect(conflict).toBeVisible();
   await conflict.getByRole("button", { name: "Send mine", exact: true }).click();
 
-  await expect(page.getByText(/^Message sent\./)).toBeVisible();
+  await expect(page).not.toHaveURL(new RegExp(draft.messagingThreadId));
   await expect.poll(() => acceptedSends(subject)).toBe(1);
   const [accepted] = acceptedEmails(subject);
   expect(JSON.stringify(accepted.email)).toContain("My final version");
@@ -356,7 +356,7 @@ test("keeps a draft's PDF while editing and removes it as a new revision before 
 
   const actions = await openDraftConversation(page, draft);
   await actions.getByRole("button", { name: "Send draft", exact: true }).click();
-  await expect(page.getByText(/^Message sent\./)).toBeVisible();
+  await expect(page).not.toHaveURL(new RegExp(draft.messagingThreadId));
   expect(acceptedSends(subject)).toBe(1);
   expect(errors).toEqual([]);
 });

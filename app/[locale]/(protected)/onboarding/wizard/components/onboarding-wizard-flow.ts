@@ -4,11 +4,10 @@ import type { OnboardingWizardProgress } from "@/features/onboarding-wizard/onbo
 
 import { isTeam } from "@/features/onboarding-funnel/team-size";
 
-export const WIZARD_STEPS = ["profile", "playbook", "setup", "invite", "channel", "finish"] as const;
+export const WIZARD_STEPS = ["profile", "setup", "invite", "channel", "finish"] as const;
 export type WizardStep = (typeof WIZARD_STEPS)[number];
 
 export type WizardJob = "workspace" | "followup";
-export type WizardFlowKey = WizardJob | "empty";
 
 export type WizardFlowContext = {
   setupAvailable: boolean;
@@ -43,16 +42,15 @@ export function buildWizardFlowContext(input: {
   };
 }
 
-export function wizardSteps(context: WizardFlowContext, flow: WizardFlowKey = "workspace"): WizardStep[] {
+export function wizardSteps(context: WizardFlowContext, emptyChosen = false): WizardStep[] {
   if (!(context.ownerFlow ?? false)) return ["profile", "finish"];
-  const tail: WizardStep[] = [
+  return [
+    "profile",
+    ...(context.setupAvailable && !emptyChosen ? (["setup"] as const) : []),
     ...(context.teamInvite ? (["invite"] as const) : []),
     ...(context.channelAvailable ? (["channel"] as const) : []),
     "finish",
   ];
-  if (context.setupAvailable && flow === "followup") return ["profile", "playbook"];
-  if (context.setupAvailable && flow === "workspace") return ["profile", "setup", ...tail];
-  return ["profile", ...tail];
 }
 
 type PersistedStep = OnboardingWizardProgress["step"];
@@ -72,11 +70,10 @@ export type WizardResumeInput = WizardFlowContext & {
   profileCompleted: boolean;
   isInvited: boolean;
   setupStepCompleted: boolean;
-  job?: WizardJob;
   savedStep?: PersistedStep;
 };
 
-export type WizardResume = { steps: WizardStep[]; resumeStepIndex: number; flow: WizardFlowKey };
+export type WizardResume = { steps: WizardStep[]; resumeStepIndex: number };
 
 function firstAfterSetup(steps: readonly WizardStep[], savedStep?: PersistedStep): WizardStep {
   if (savedStep !== undefined && steps.includes(savedStep)) return savedStep;
@@ -86,18 +83,10 @@ function firstAfterSetup(steps: readonly WizardStep[], savedStep?: PersistedStep
 export function resolveWizardResume(input: WizardResumeInput): WizardResume {
   const owner = !input.isInvited && (input.ownerFlow ?? false);
   const context: WizardFlowContext = input.isInvited ? { setupAvailable: false } : input;
-  const flow: WizardFlowKey = input.job ?? "workspace";
-  const steps = wizardSteps(context, flow);
-  if (!input.profileCompleted) return { steps, resumeStepIndex: 0, flow };
-  if (!owner) return { steps, resumeStepIndex: steps.indexOf("finish"), flow };
+  const steps = wizardSteps(context);
+  if (!input.profileCompleted) return { steps, resumeStepIndex: 0 };
+  if (!owner) return { steps, resumeStepIndex: steps.indexOf("finish") };
 
-  const open = !input.setupStepCompleted;
-  const resumeStep: WizardStep =
-    open && steps.includes("playbook")
-      ? "playbook"
-      : open && steps.includes("setup")
-        ? "setup"
-        : firstAfterSetup(steps, input.savedStep);
-  const index = steps.indexOf(resumeStep);
-  return { steps, resumeStepIndex: index === -1 ? steps.length - 1 : index, flow };
+  const setupOpen = !input.setupStepCompleted && steps.includes("setup");
+  return { steps, resumeStepIndex: steps.indexOf(setupOpen ? "setup" : firstAfterSetup(steps, input.savedStep)) };
 }

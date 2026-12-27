@@ -23,7 +23,14 @@ const harness = vi.hoisted(() => ({
   hasUnsavedChanges: false,
   tryNavigate: vi.fn((navigate: () => void) => navigate()),
   messageStatus: {} as Record<string, string>,
-  thread: { isOwner: true, accountShared: false } as { isOwner: boolean; accountShared: boolean } | null,
+  askToConfirm: vi.fn((_question: { message: string; onConfirm: () => unknown }) => undefined),
+  thread: null as {
+    isOwner: boolean;
+    accountShared: boolean;
+    type?: string;
+    provider?: string;
+    participants?: unknown[];
+  } | null,
   timelineEntry: null as ActivityEntryDto | null,
   accounts: [] as Array<{
     id: string;
@@ -52,6 +59,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({
     connectedAccountsStore: { items: harness.accounts },
     userStore: { can: () => true },
     navigationGuard: { tryNavigate: harness.tryNavigate },
+    deleteConfirmationModalStore: { onInitOrRefresh: harness.askToConfirm, open: vi.fn() },
     timelineDetailModalStore: {
       isOpen: true,
       form: { entry: harness.timelineEntry, customColumns: [] },
@@ -174,7 +182,7 @@ beforeEach(() => {
   harness.canEditRefused.mockReset();
   harness.hasUnsavedChanges = false;
   harness.messageStatus = {};
-  harness.thread = { isOwner: true, accountShared: false };
+  harness.thread = { isOwner: true, accountShared: false, type: "single", provider: "google", participants: [] };
   harness.timelineEntry = null;
   harness.accounts = [];
   vi.stubGlobal(
@@ -528,6 +536,10 @@ describe("Inbox and activity consumers", () => {
     expect(harness.loadDraft).toHaveBeenCalledOnce();
     expect(harness.send).not.toHaveBeenCalled();
     act(() => button("Common.actions.discard").click());
+    expect(harness.discardDraft).not.toHaveBeenCalled();
+    const asked = harness.askToConfirm.mock.lastCall?.[0];
+    expect(asked?.message).toContain("Inbox.draftReview.discardConfirmDescription:");
+    void asked?.onConfirm();
     expect(harness.discardDraft).toHaveBeenCalledWith(message.id, message.draftRevision);
   });
 

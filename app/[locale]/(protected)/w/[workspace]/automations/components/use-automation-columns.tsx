@@ -9,6 +9,7 @@ import { ChevronRight } from "lucide-react";
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 
+import { automationPausedReason } from "@/components/automations/automation-paused-reason";
 import { AppChip } from "@/components/chip/app-chip";
 import { EmptyValue } from "@/components/shared/empty-value";
 import { Avatar } from "@/components/ui/avatar";
@@ -106,13 +107,8 @@ export function useAutomationColumns({ model, store, canToggle }: Options): Colu
         header: t("Common.table.columns.lastRunAt"),
         cell: ({ row }) => {
           const { lastRunAt, lastRunStatus } = row.original;
-          if (!lastRunAt || !lastRunStatus) {
-            return (
-              <span className="text-subdued text-sm">
-                {row.original.kind === "routine" ? t("RoutineDetail.never") : t("Automations.neverRun")}
-              </span>
-            );
-          }
+          if (!lastRunAt || !lastRunStatus)
+            return <span className="text-subdued text-sm">{t("Automations.neverRun")}</span>;
           return (
             <span className="flex items-center gap-2">
               <AppChip size="sm" variant={ROUTINE_RUN_STATUS_CHIP_COLOR[lastRunStatus]}>
@@ -137,6 +133,7 @@ export function useAutomationColumns({ model, store, canToggle }: Options): Colu
         header: t("Automations.columns.enabled"),
         cell: ({ row }) => {
           const item = row.original;
+          const pausedReason = automationPausedReason(item);
           return (
             <span
               className="flex flex-col gap-0.5"
@@ -153,8 +150,15 @@ export function useAutomationColumns({ model, store, canToggle }: Options): Colu
                 </span>
               </span>
 
-              {!item.enabled && item.disabledReason === "planPaused" && (
-                <span className="text-xs text-warning-soft-foreground">{t("RoutineModal.planPaused")}</span>
+              {pausedReason && pausedReason !== "disabledByUser" && (
+                <span
+                  className="max-w-40 text-xs text-wrap text-warning-soft-foreground"
+                  data-automation-paused-reason={pausedReason}
+                >
+                  {item.kind === "routine" && pausedReason === "planPaused"
+                    ? t("RoutineModal.planPaused")
+                    : t(`Automations.pausedReason.${pausedReason}`)}
+                </span>
               )}
             </span>
           );

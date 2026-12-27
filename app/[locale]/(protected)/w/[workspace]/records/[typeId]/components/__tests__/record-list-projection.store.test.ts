@@ -98,6 +98,21 @@ function deferred<T>() {
 }
 beforeEach(() => vi.resetAllMocks());
 
+describe("name of a row", () => {
+  it("is the value of the first field, and nothing while that value is missing or empty", () => {
+    const store = fixture();
+    const [row] = store.items;
+    const titled = (value: string): RecordRow => ({
+      ...row,
+      fields: [{ fieldId: name, result: { state: "value", value: { kind: "text", value } } }],
+    });
+
+    expect(store.itemName(titled(" Renewal 2027 "))).toBe("Renewal 2027");
+    expect(store.itemName(titled(" "))).toBeNull();
+    expect(store.itemName(row)).toBeNull();
+  });
+});
+
 describe("projected list lifecycle", () => {
   it.each([notes, relation])(
     "loads a revealed column %s before rendering it, without waiting for saved preferences",

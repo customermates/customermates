@@ -48,6 +48,8 @@ function makeStore() {
     removeMessageById: vi.fn(),
     setMessageStatus: vi.fn(),
     clearMessageStatus: vi.fn(),
+    showsMessage: () => false,
+    announce: vi.fn(),
     refresh: vi.fn(() => Promise.resolve()),
   };
   const rootStore = {

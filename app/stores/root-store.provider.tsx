@@ -8,13 +8,11 @@ import type { RecordNavigation } from "@/features/records/record-navigation.sche
 import type { SidebarLayout } from "@/features/p13n/sidebar-layout.schema";
 import type { WorkspaceSummary } from "@/features/workspace/workspace.schema";
 
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { RootStore } from "@/app/stores/root.store";
-import { RootStoreContext } from "@/core/stores/root-store.provider";
-import { NavigationGuardProvider } from "@/core/stores/navigation-guard.context";
+import { StoreContexts } from "@/app/stores/store-contexts";
 import type { AppMode } from "@/core/config/environment";
-import { initializeNavigationHistoryGuard } from "@/components/modal/navigation-history-guard";
 
 type Props = {
   agentChatEnabled: boolean;
@@ -46,17 +44,10 @@ function createRootStore(agentChatEnabled: boolean, appMode: AppMode, initialSta
 
 export function RootStoreProvider({ agentChatEnabled, appMode, children, initialState }: Props) {
   const [rootStore] = useState(() => createRootStore(agentChatEnabled, appMode, initialState));
-  useLayoutEffect(() => {
-    initializeNavigationHistoryGuard();
-  }, []);
 
   useEffect(() => {
     rootStore.intlStore.markClientHydrated();
   }, [rootStore]);
 
-  return (
-    <RootStoreContext.Provider value={rootStore}>
-      <NavigationGuardProvider guard={rootStore.navigationGuard}>{children}</NavigationGuardProvider>
-    </RootStoreContext.Provider>
-  );
+  return <StoreContexts rootStore={rootStore}>{children}</StoreContexts>;
 }

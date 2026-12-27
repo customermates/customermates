@@ -12,6 +12,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { cn } from "@/core/utils/cn";
 import { DATA_VIEW_PAGE_SIZES, DEFAULT_DATA_VIEW_PAGE_SIZE } from "@/core/data-view/data-view-state.schema";
 import { DATA_VIEW_PAGINATION_RAIL_CLASS_NAME } from "../data-view-geometry";
+import { usePageRange } from "../use-page-range";
+
+const PAGE_BUTTON_CLASS =
+  "text-muted-foreground hover:text-foreground aria-disabled:cursor-default aria-disabled:opacity-50 aria-disabled:hover:bg-transparent aria-disabled:hover:text-muted-foreground aria-disabled:active:scale-100";
 
 type Props<E extends HasId> = {
   store: BaseDataViewStore<E>;
@@ -26,20 +30,7 @@ export const DataViewPagination = observer(function DataViewPagination<E extends
   const page = store.pagination?.page ?? 1;
   const pageSize = store.pagination?.pageSize ?? DEFAULT_DATA_VIEW_PAGE_SIZE;
   const totalPages = store.pagination?.totalPages ?? 1;
-  const total = store.pagination?.total;
-
-  const rangeStart = total ? (page - 1) * pageSize + 1 : 0;
-  const rangeEnd = total !== undefined ? Math.min(page * pageSize, total) : 0;
-  const summary =
-    total === undefined
-      ? ""
-      : total === 0
-        ? t("Common.table.paginationEmpty")
-        : t("Common.table.paginationRange", {
-            from: rangeStart,
-            to: rangeEnd,
-            total,
-          });
+  const summary = usePageRange(store);
 
   function setPage(next: number) {
     if (next < 1 || next > totalPages) return;
@@ -76,9 +67,9 @@ export const DataViewPagination = observer(function DataViewPagination<E extends
         </Select>
 
         <Button
+          aria-disabled={page <= 1 || undefined}
           aria-label={t("Common.table.previousPage")}
-          className="text-muted-foreground hover:text-foreground"
-          disabled={page <= 1}
+          className={PAGE_BUTTON_CLASS}
           size="icon-sm"
           variant="ghost"
           onClick={() => setPage(page - 1)}
@@ -87,9 +78,9 @@ export const DataViewPagination = observer(function DataViewPagination<E extends
         </Button>
 
         <Button
+          aria-disabled={page >= totalPages || undefined}
           aria-label={t("Common.table.nextPage")}
-          className="text-muted-foreground hover:text-foreground"
-          disabled={page >= totalPages}
+          className={PAGE_BUTTON_CLASS}
           size="icon-sm"
           variant="ghost"
           onClick={() => setPage(page + 1)}

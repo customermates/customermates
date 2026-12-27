@@ -51,6 +51,17 @@ export const ENTRY_PAGE_MESSAGES = [
   "VerifyEmailCard",
 ] as const;
 
+export const VISITOR_PAGE_MESSAGES = [
+  "Common.actions",
+  "Common.ariaLabels",
+  "Common.creditsBelowMinimum",
+  "ErrorCard",
+  "Loading",
+  "PublicBooking",
+  "PublicForm",
+  "PublicLink.upsell",
+] as const;
+
 export const CONNECT_AGENT_PAGE_MESSAGES = ["AgentStart", "Common.actions"] as const;
 
 function partsOf(group: unknown): Messages {

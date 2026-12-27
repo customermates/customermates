@@ -33,11 +33,13 @@ const QUICK_ITEM_CLASS = cn(
 
 export function AutomationAddStep({
   index,
+  after,
   actions,
   variant,
   quick = false,
 }: {
   index: number;
+  after?: string;
   actions: AutomationCanvasActions;
   variant: "edge" | "node";
   quick?: boolean;
@@ -53,7 +55,7 @@ export function AutomationAddStep({
     opener = (
       <PopoverTrigger asChild>
         <Button
-          aria-label={t("Automations.canvas.addHere")}
+          aria-label={after ? t("Automations.canvas.addAfter", { step: after }) : t("Automations.canvas.addStep")}
           className={cn(
             "nodrag nopan rounded-full bg-background shadow-xs hover:bg-background-hover",
             !open && "opacity-80 hover:opacity-100",

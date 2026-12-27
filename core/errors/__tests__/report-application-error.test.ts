@@ -110,14 +110,23 @@ describe("captureApplicationError", () => {
     expect(toast).not.toHaveBeenCalled();
   });
 
-  it("captures nothing on a demo host", async () => {
+  it.each([
+    { name: "captures nothing in the demo, whatever its address is", appMode: "demo", host: "example.com", times: 0 },
+    {
+      name: "captures an error on a server of one's own that has demo in its address",
+      appMode: "self-hosted",
+      host: "demo.example.com",
+      times: 1,
+    },
+  ])("$name", async ({ appMode, host, times }) => {
     const { errors, toast } = await freshModule();
-    vi.stubGlobal("window", { location: { hostname: "demo.example.com" } });
+    vi.stubGlobal("window", { location: { hostname: host } });
+    vi.stubGlobal("document", { documentElement: { dataset: { appMode } } });
 
     errors.captureApplicationError(new Error("boom"));
 
     vi.unstubAllGlobals();
-    expect(harness.captureError).not.toHaveBeenCalled();
+    expect(harness.captureError).toHaveBeenCalledTimes(times);
     expect(toast).not.toHaveBeenCalled();
   });
 });

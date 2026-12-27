@@ -245,7 +245,6 @@ const en = {
   } satisfies Record<OrganizationKey, readonly [string, string]>,
   addresses: {
     halverson: address({
-      street: "175 S Third St",
       postalCode: "43215",
       city: "Columbus",
       region: "OH",
@@ -254,7 +253,6 @@ const en = {
       lon: -82.9988,
     }),
     meridian: address({
-      street: "5500 Frantz Rd",
       postalCode: "43017",
       city: "Dublin",
       region: "OH",
@@ -263,7 +261,6 @@ const en = {
       lon: -83.114,
     }),
     oakfield: address({
-      street: "6600 N High St",
       postalCode: "43085",
       city: "Worthington",
       region: "OH",
@@ -272,7 +269,6 @@ const en = {
       lon: -83.017,
     }),
     brightside: address({
-      street: "1150 N High St",
       postalCode: "43201",
       city: "Columbus",
       region: "OH",
@@ -281,7 +277,6 @@ const en = {
       lon: -83.006,
     }),
     larkspur: address({
-      street: "41 S High St",
       postalCode: "43215",
       city: "Columbus",
       region: "OH",
@@ -290,7 +285,6 @@ const en = {
       lon: -82.9988,
     }),
     riverbend: address({
-      street: "600 N State St",
       postalCode: "43081",
       city: "Westerville",
       region: "OH",
@@ -299,7 +293,6 @@ const en = {
       lon: -82.929,
     }),
     tallis: address({
-      street: "1275 Kinnear Rd",
       postalCode: "43212",
       city: "Columbus",
       region: "OH",
@@ -308,7 +301,6 @@ const en = {
       lon: -83.045,
     }),
     greystone: address({
-      street: "1500 W Third Ave",
       postalCode: "43212",
       city: "Grandview Heights",
       region: "OH",
@@ -317,7 +309,6 @@ const en = {
       lon: -83.045,
     }),
     juniper: address({
-      street: "35 N Park Pl",
       postalCode: "43055",
       city: "Newark",
       region: "OH",
@@ -326,7 +317,6 @@ const en = {
       lon: -82.401,
     }),
     westmoor: address({
-      street: "3700 Southpark Pl",
       postalCode: "43123",
       city: "Grove City",
       region: "OH",
@@ -335,7 +325,6 @@ const en = {
       lon: -83.093,
     }),
     ashcombe: address({
-      street: "125 N Main St",
       postalCode: "43040",
       city: "Marysville",
       region: "OH",
@@ -344,7 +333,6 @@ const en = {
       lon: -83.367,
     }),
     kingsley: address({
-      street: "564 W Central Ave",
       postalCode: "43015",
       city: "Delaware",
       region: "OH",
@@ -355,7 +343,6 @@ const en = {
   } satisfies Record<OrganizationKey, AddressInput>,
   extraSites: {
     workshop: address({
-      street: "3800 Southwest Blvd",
       postalCode: "43123",
       city: "Grove City",
       region: "OH",
@@ -364,7 +351,6 @@ const en = {
       lon: -83.093,
     }),
     cincinnati: address({
-      street: "312 Walnut St",
       postalCode: "45202",
       city: "Cincinnati",
       region: "OH",
@@ -373,7 +359,6 @@ const en = {
       lon: -84.505,
     }),
     downtown: address({
-      street: "88 E Broad St",
       postalCode: "43215",
       city: "Columbus",
       region: "OH",
@@ -382,7 +367,6 @@ const en = {
       lon: -82.9988,
     }),
     south: address({
-      street: "1110 E Main St",
       postalCode: "43130",
       city: "Lancaster",
       region: "OH",
@@ -943,7 +927,6 @@ const de: Strings = {
   },
   addresses: {
     halverson: address({
-      street: "Katharinenstraße 14",
       postalCode: "04109",
       city: "Leipzig",
       countryCode: "de",
@@ -951,7 +934,6 @@ const de: Strings = {
       lon: 12.373,
     }),
     meridian: address({
-      street: "Gerichtsweg 28",
       postalCode: "04103",
       city: "Leipzig",
       countryCode: "de",
@@ -959,7 +941,6 @@ const de: Strings = {
       lon: 12.39,
     }),
     oakfield: address({
-      street: "Rathausstraße 22",
       postalCode: "04416",
       city: "Markkleeberg",
       countryCode: "de",
@@ -967,7 +948,6 @@ const de: Strings = {
       lon: 12.37,
     }),
     brightside: address({
-      street: "Karl-Heine-Straße 93",
       postalCode: "04229",
       city: "Leipzig",
       countryCode: "de",
@@ -975,7 +955,6 @@ const de: Strings = {
       lon: 12.335,
     }),
     larkspur: address({
-      street: "Funkenburgstraße 4",
       postalCode: "04105",
       city: "Leipzig",
       countryCode: "de",
@@ -983,7 +962,6 @@ const de: Strings = {
       lon: 12.365,
     }),
     riverbend: address({
-      street: "Leipziger Straße 60",
       postalCode: "04425",
       city: "Taucha",
       countryCode: "de",
@@ -991,7 +969,6 @@ const de: Strings = {
       lon: 12.49,
     }),
     tallis: address({
-      street: "Karl-Liebknecht-Straße 120",
       postalCode: "04275",
       city: "Leipzig",
       countryCode: "de",
@@ -999,7 +976,6 @@ const de: Strings = {
       lon: 12.375,
     }),
     greystone: address({
-      street: "Georg-Schumann-Straße 20",
       postalCode: "04155",
       city: "Leipzig",
       countryCode: "de",
@@ -1007,7 +983,6 @@ const de: Strings = {
       lon: 12.37,
     }),
     juniper: address({
-      street: "Dübener Straße 12",
       postalCode: "04509",
       city: "Delitzsch",
       countryCode: "de",
@@ -1015,7 +990,6 @@ const de: Strings = {
       lon: 12.342,
     }),
     westmoor: address({
-      street: "Radefelder Allee 5",
       postalCode: "04435",
       city: "Schkeuditz",
       countryCode: "de",
@@ -1023,7 +997,6 @@ const de: Strings = {
       lon: 12.222,
     }),
     ashcombe: address({
-      street: "Große Ulrichstraße 30",
       postalCode: "06108",
       city: "Halle (Saale)",
       countryCode: "de",
@@ -1031,7 +1004,6 @@ const de: Strings = {
       lon: 11.97,
     }),
     kingsley: address({
-      street: "Ernst-Grube-Straße 40",
       postalCode: "06120",
       city: "Halle (Saale)",
       countryCode: "de",
@@ -1041,7 +1013,6 @@ const de: Strings = {
   },
   extraSites: {
     workshop: address({
-      street: "Fritz-Haber-Straße 9",
       postalCode: "06217",
       city: "Merseburg",
       countryCode: "de",
@@ -1049,7 +1020,6 @@ const de: Strings = {
       lon: 11.993,
     }),
     cincinnati: address({
-      street: "Ostra-Allee 9",
       postalCode: "01067",
       city: "Dresden",
       countryCode: "de",
@@ -1057,7 +1027,6 @@ const de: Strings = {
       lon: 13.735,
     }),
     downtown: address({
-      street: "Petersstraße 36",
       postalCode: "04109",
       city: "Leipzig",
       countryCode: "de",
@@ -1065,7 +1034,6 @@ const de: Strings = {
       lon: 12.373,
     }),
     south: address({
-      street: "Leipziger Straße 25",
       postalCode: "04442",
       city: "Zwenkau",
       countryCode: "de",
@@ -2972,7 +2940,7 @@ export default defineSolution<Strings>({
               `${a.between} ${client}.`,
               `## ${a.scope}`,
               `| ${a.columns.join(" | ")} |`,
-              `| ${t.options.service[facts.service]} | ${place.street}, ${place.postalCode} ${place.city} | ${t.money(facts.fee)} | ${t.money(facts.fee * 12)} |`,
+              `| ${t.options.service[facts.service]} | ${place.postalCode} ${place.city} | ${t.money(facts.fee)} | ${t.money(facts.fee * 12)} |`,
               `## ${a.care}`,
               a.clauses[facts.service],
               `## ${a.term}`,

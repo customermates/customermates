@@ -47,6 +47,13 @@ describe("data-view page state", () => {
     },
   );
 
+  it("keeps the rows that are shown while they are sorted or paged, and loads when there are none", () => {
+    const request = { status: "refreshing", keepsRows: true } as const;
+
+    expect(resolveDataViewPageState({ ...READY, itemCount: 2, request })).toBe("content");
+    expect(resolveDataViewPageState({ ...READY, request })).toBe("loading");
+  });
+
   it("keeps a failed refresh on usable prior content", () => {
     expect(
       resolveDataViewPageState({

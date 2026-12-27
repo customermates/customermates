@@ -66,7 +66,7 @@ test("the demo switches between the seeded workspaces but cannot create, rename 
     const name = page.locator("#settings-general-name");
     await expect(name).toHaveValue(other.name);
     await expect(name).toHaveAttribute("readonly", "");
-    await expect(page.getByRole("heading", { name: englishMessages.Workspaces.dangerZone })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: englishMessages.Workspaces.leaveOrDelete.title })).toHaveCount(0);
     await expect(page.locator("#settings-general-leave")).toHaveCount(0);
 
     await page.goto(companyPath(other.companyId, "/settings/workspaces"));

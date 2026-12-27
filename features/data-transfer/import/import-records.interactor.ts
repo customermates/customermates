@@ -32,8 +32,8 @@ import { recordRequestHash } from "@/features/records/record-request-hash";
 import { RecordJournal } from "@/features/records/record-journal";
 import { recordCauseBy } from "@/features/records/record-event-cause";
 import { decodeRecordValue } from "@/features/records/record-storage";
-import { sameRecordResult } from "@/features/records/record-value-normalization";
 import { mergeRecordWriteWarnings } from "@/features/records/record-address-warnings";
+import { sameRecordResult } from "@/features/records/record-value-equality";
 
 type ImportRow = ImportRecordsInput["document"]["records"][number];
 type MarkedImportRow = ImportMarkedRecordsInput["document"]["records"][number];

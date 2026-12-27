@@ -892,7 +892,7 @@
       "failed": "Mislukt",
       "queued": "In de wachtrij",
       "running": "Bezig",
-      "succeeded": "Afgerond",
+      "succeeded": "Geslaagd",
       "timedOut": "Time-out"
     },
     "title": "Recente agentuitvoeringen",
@@ -1111,11 +1111,11 @@
       "event": "Gebeurtenis",
       "field": "Veld",
       "fixConditions": "Vul elke voorwaarde in of verwijder die.",
-      "fixEffect": "Vul deze actie in.",
+      "fixEffect": "Vul deze stap in.",
       "fixTrigger": "Vul de trigger in: kies een veld en een geldige waarde.",
       "incomplete": "Deze automatisering is nog niet compleet.",
       "keptCondition": "Deze voorwaarde is buiten de editor ingesteld, kan hier niet worden bewerkt en blijft ongewijzigd.",
-      "keptEffect": "Deze actie ({kind}) is buiten de editor ingesteld, kan hier niet worden bewerkt en blijft ongewijzigd.",
+      "keptEffect": "Deze stap ({kind}) is buiten de editor ingesteld, kan hier niet worden bewerkt en blijft ongewijzigd.",
       "keptTrigger": "Deze trigger is buiten de editor ingesteld. Hij kan hier niet worden bewerkt en blijft zoals hij is.",
       "keptTriggerReplace": "Een andere trigger kiezen",
       "linkTo": "Koppelen aan het startende record als",
@@ -1158,10 +1158,12 @@
       "webhookNotSubscribed": "De webhook heeft de gebeurtenis voor automatiseringen niet geselecteerd."
     },
     "disabledReason": {
+      "adminPaused": "Uitgeschakeld door een beheerder. Alleen de eigenaar kan de automatisering weer inschakelen.",
       "disabledByUser": "Uitgeschakeld.",
       "ownerInactive": "Uitgeschakeld omdat de eigenaar geen actief lid meer is.",
       "ownerMissing": "Uitgeschakeld omdat de automatisering geen eigenaar heeft.",
-      "planPaused": "Uitgeschakeld omdat het abonnement minder actieve automatiseringen toestaat. De automatisering wordt weer ingeschakeld zodra het abonnement dat toelaat."
+      "planPaused": "Uitgeschakeld omdat het abonnement deze automatisering niet toestaat. De automatisering wordt weer ingeschakeld zodra het abonnement dat toelaat.",
+      "repeatedFailures": "Uitgeschakeld omdat de laatste uitvoeringen allemaal zijn mislukt. Bekijk de uitvoeringen, verhelp de oorzaak en schakel de automatisering weer in."
     },
     "effect": {
       "agent": "Een agent vragen",
@@ -1180,7 +1182,6 @@
       "title": "Uitvoeringen van “{name}”"
     },
     "lastRun": "Laatst uitgevoerd {time}",
-    "neverRun": "Nog niet uitgevoerd",
     "new": "Nieuwe automatisering",
     "notificationKind": {
       "dueToday": "Deadline vandaag",
@@ -1217,7 +1218,7 @@
     },
     "remindBefore": "Herinner me aan {field}",
     "status": {
-      "applied": "Voltooid",
+      "applied": "Geslaagd",
       "failed": "Mislukt",
       "queued": "In de wachtrij",
       "running": "Bezig",
@@ -1298,10 +1299,9 @@
       "when": "Wanneer"
     },
     "canvas": {
-      "addHere": "Hier een stap toevoegen",
+      "addAfter": "Stap toevoegen na “{step}”",
       "addStep": "Stap toevoegen",
       "agentPlaceholder": "Schrijf wat de agent moet doen",
-      "agentStep": "Vraag de agent",
       "chooseEvents": "Kies de gebeurtenissen die de automatisering starten",
       "closeStep": "Stap sluiten",
       "copyName": "{name} (kopie)",
@@ -1385,6 +1385,13 @@
         "title": "Een veld instellen"
       },
       "title": "Een stap toevoegen"
+    },
+    "pausedReason": {
+      "adminPaused": "Gepauzeerd door een beheerder",
+      "ownerInactive": "Eigenaar niet meer actief",
+      "ownerMissing": "Geen eigenaar",
+      "planPaused": "Abonnement staat dit niet toe",
+      "repeatedFailures": "Laatste uitvoeringen mislukt"
     },
     "preview": {
       "alreadyFired": "{count, plural, one {# record is al uitgevoerd} other {# records zijn al uitgevoerd}}",
@@ -1860,6 +1867,7 @@
       "hidePassword": "Wachtwoord verbergen",
       "selectOption": "Selecteer een optie",
       "showPassword": "Wachtwoord tonen",
+      "suggestions": "Suggesties",
       "switchToBoardViewDisabled": "Deze lijst heeft geen veld om op te groeperen",
       "switchToCalendarViewDisabled": "Deze lijst heeft geen datumveld voor een agenda",
       "themeSwitcher": "Thema wisselen",
@@ -2163,7 +2171,7 @@
       "routineAdminRequired": "Alleen een beheerder kan geplande automatiseringen pauzeren of verwijderen.",
       "routineAiWorkPaused": "AI-werk is gepauzeerd door Customermates. Beheerders kunnen het niet hervatten; probeer het opnieuw nadat Customermates de dienst hervat.",
       "routineDeleteHasRunningRun": "Wacht tot de actieve uitvoering klaar is voordat je deze automatisering verwijdert.",
-      "routineEditNotOwner": "Alleen de eigenaar van de automatisering kan de instelling of activering wijzigen.",
+      "routineEditNotOwner": "Alleen de eigenaar van een automatisering kan deze wijzigen of inschakelen.",
       "routineLimitReached": "Je abonnement bevat {limit} geplande automatiseringen per gebruiker. Upgrade je abonnement voor een hogere limiet.",
       "routineNotFound": "Automatiserings-ID niet gevonden of niet toegankelijk.",
       "routineOwnerIneligible": "De eigenaar van de automatisering moet een actief lid van dit bedrijf zijn.",
@@ -2171,7 +2179,7 @@
       "routineRunNotOwner": "Alleen de eigenaar van deze automatisering kan die uitvoeren, omdat daarvoor de AI-credits van de eigenaar worden gebruikt.",
       "routineRunNowRequiresSchedule": "Alleen geplande automatiseringen kunnen handmatig worden getest.",
       "routineScheduleInvalid": "Dat schema is geen geldige cron-expressie.",
-      "routineScheduleRequired": "Kies een schema of een eenmalige datum voor deze automatisering.",
+      "routineScheduleRequired": "Kies een schema voor deze automatisering.",
       "routineScheduleTooFrequent": "Dit schema wordt te vaak uitgevoerd. Geplande automatiseringen kunnen maximaal eenmaal per 15 minuten draaien.",
       "routinesCloudOnly": "Geplande automatiseringen zijn alleen beschikbaar in Customermates Cloud. Gebruik op een zelf gehoste instantie andere automatiseringen of koppel een AI-client via de MCP-server.",
       "routinesRequireCloud": "Geplande automatiseringen draaien op Customermates Cloud. Een zelf gehoste instantie kan ze niet uitvoeren.",
@@ -2345,7 +2353,7 @@
         "allowed": "Openbare links toegestaan",
         "blocked": "Openbare links uitgeschakeld",
         "created": "Openbare link aangemaakt",
-        "revoked": "Openbare link ingetrokken"
+        "revoked": "Openbare link uitgeschakeld"
       },
       "record": {
         "created": "Record aangemaakt",
@@ -2494,7 +2502,7 @@
         "routines": "Naam",
         "trash": "Naam",
         "webhookDeliveries": "URL of gebeurtenis",
-        "webhooks": "URL"
+        "webhooks": "URL of beschrijving"
       },
       "selectionLimit": "Je kunt maximaal {count} waarden selecteren.",
       "selectOperator": "Kies een voorwaarde…",
@@ -2628,6 +2636,7 @@
     "sidebar": {
       "description": "Toont de mobiele zijbalk.",
       "resize": "Formaat van zijbalk wijzigen. Sleep of gebruik de pijltoetsen om het formaat te wijzigen; dubbelklik of druk op Enter om te resetten.",
+      "skip": "Naar de inhoud",
       "title": "Zijbalk",
       "toggle": "Zijbalk in- of uitklappen"
     },
@@ -2653,7 +2662,7 @@
         "displayName": "Weergavenaam",
         "email": "E-mail",
         "emailAddress": "E-mailadres",
-        "enabled": "Ingeschakeld",
+        "enabled": "Actief",
         "entity": "Record",
         "event": "Gebeurtenis",
         "events": "Gebeurtenissen",
@@ -2706,7 +2715,9 @@
       "paginationRange": "{from}-{to} van {total}",
       "previousPage": "Vorige pagina",
       "rowsPerPage": "Rijen per pagina",
-      "search": "Zoeken…"
+      "search": "Zoeken…",
+      "sortedAscending": "Gesorteerd op {column}, oplopend",
+      "sortedDescending": "Gesorteerd op {column}, aflopend"
     },
     "themes": {
       "dark": "Donker",
@@ -2888,6 +2899,7 @@
   "ConnectedApps": {
     "disconnectAccountDescription": "{name} verliest direct de toegang tot je hele account, in elke werkruimte. Koppel de app opnieuw en keur de toegang goed om hem weer te gebruiken.",
     "disconnectDescription": "{name} verliest direct de toegang tot deze werkruimte. Koppel de app opnieuw en keur de toegang goed om hem weer te gebruiken.",
+    "disconnectNamed": "{name} ontkoppelen",
     "disconnectTitle": "Deze app ontkoppelen?",
     "empty": "Er is nog geen AI-app gekoppeld. Koppel Claude, ChatGPT of een andere AI-app om van daaruit met deze werkruimte te werken.",
     "toastDisconnected": "App ontkoppeld"
@@ -3172,6 +3184,7 @@
       "action": "Exporteren als JSON",
       "failed": "De records konden niet worden geëxporteerd. Controleer je filters en rechten.",
       "success": "{count, plural, one {# record geëxporteerd} other {# records geëxporteerd}}.",
+      "tooLarge": "Een export kan hoogstens {records, number} records en {links, number} koppelingen bevatten. Filter de lijst en exporteer hem in delen.",
       "xlsxAction": "Exporteren als Excel (.xlsx)"
     },
     "import": {
@@ -3347,6 +3360,7 @@
     "rowActions": "Rijacties",
     "selectAllRows": "Alle rijen selecteren",
     "selectGroup": "Groep {group} selecteren",
+    "selectNamed": "{name} selecteren",
     "selectRow": "Rij {id} selecteren",
     "share": {
       "descriptionDashboard": "Teamgenoten zien dezelfde widgets en dezelfde lay-out. Elk getal wordt berekend met hun eigen toegang, zodat niemand records ziet die hun rol verbergt.",
@@ -3399,6 +3413,12 @@
       "workspace": "Iedereen in deze werkruimte",
       "workspaceDescription": "Alle leden zien hem naast hun eigen weergaven."
     },
+    "sortCancelled": "Verplaatsen van {name} geannuleerd.",
+    "sortDropped": "{name} neergezet.",
+    "sortInstructions": "Druk op de spatiebalk of Enter om een item op te pakken. Verplaats het met de pijltoetsen, zet het neer met de spatiebalk of Enter en annuleer met Escape.",
+    "sortMoved": "{name} staat nu op plaats {place} van {total}.",
+    "sortMovedInGroup": "{name}: {group}, plaats {place} van {total}.",
+    "sortPickedUp": "{name} opgepakt.",
     "summaries": "Samenvattingen",
     "views": {
       "activityCount": "{count, plural, one {# activiteit} other {# activiteiten}}",
@@ -3621,17 +3641,12 @@
     "configureField": "Veld {field} bewerken",
     "donePersonalizing": "Klaar",
     "editInConfigure": "Bewerken in het datamodel",
-    "fieldCancelled": "Verplaatsen van {field} geannuleerd.",
-    "fieldDropped": "{field} neergezet.",
-    "fieldMoved": "{field} verplaatst naar {target}.",
-    "fieldPickedUp": "{field} opgepakt.",
     "hideField": "{field} verbergen in de details",
     "overview": "Overzicht",
     "panelSwitcher": "Detailpanelen",
     "personalize": "Aanpassen",
     "pinField": "{field} vastzetten in het overzicht",
     "pinMore": "Velden vastzetten of losmaken",
-    "reorderInstructions": "Druk op de spatiebalk of Enter om een veld op te pakken. Verplaats het met de pijltoetsen, zet het neer met de spatiebalk of Enter en annuleer met Escape.",
     "showField": "{field} tonen in de details",
     "unpinField": "{field} losmaken van het overzicht"
   },
@@ -3657,14 +3672,21 @@
     "invalidInviteLink": "De uitnodigingslink die je hebt gebruikt is ongeldig of mogelijk aangepast. Vraag een beheerder om een nieuwe uitnodigingslink, zodat je je registratie kunt voortzetten.",
     "invalidOnboardingIntent": "Deze onboardinglink is ongeldig. Ga terug naar de onboarding of open de oorspronkelijke uitnodigingslink opnieuw.",
     "inviteLinkExpired": "De uitnodigingslink die je wilde gebruiken is verlopen en kan niet meer worden gebruikt. Vraag een beheerder om een nieuwe uitnodigingslink, zodat je de inrichting van je account kunt afronden.",
-    "newVersion": "Er is een nieuwe versie van Customermates beschikbaar. Laad de pagina opnieuw en probeer het dan nog een keer.",
+    "newVersion": "Een deel van de pagina kon niet worden geladen. Misschien viel de verbinding weg, of er is een nieuwe versie van Customermates. Laad de pagina opnieuw.",
     "onboardingSessionExpired": "Deze onboardingsessie is verlopen. Open de oorspronkelijke uitnodigingslink opnieuw of kies opnieuw hoe je wilt beginnen.",
     "reload": "Opnieuw laden",
     "retry": "Opnieuw proberen",
-    "subtitle": "Oeps! Er is iets misgegaan",
-    "title": "Nou, dit is gênant",
-    "transportInterrupted": "De verbinding is onderbroken. De wijziging is mogelijk al doorgevoerd, controleer dus de huidige stand voordat je het opnieuw probeert.",
+    "subtitle": "De pagina kon niet worden geopend.",
+    "title": "Er is iets misgegaan",
+    "transportInterrupted": "De verbinding is onderbroken. Had je net iets gewijzigd of verstuurd, controleer dan of het is aangekomen voordat je het opnieuw probeert.",
     "unexpectedError": "Er is een onverwachte fout opgetreden. Probeer het opnieuw."
+  },
+  "ExampleRecords": {
+    "confirmMessage": "{count, plural, one {# voorbeeldrecord gaat} other {# voorbeeldrecords gaan}} naar de prullenbak. Je kunt {count, plural, one {het} other {ze}} daar 30 dagen herstellen. Je eigen records blijven, en voorbeelden die je hebt gewijzigd ook.",
+    "confirmTitle": "Voorbeelden verwijderen?",
+    "notice": "{count, plural, one {Er is nog # voorbeeldrecord uit de inrichting.} other {Er zijn nog # voorbeeldrecords uit de inrichting.}}",
+    "remove": "Voorbeelden verwijderen",
+    "removed": "{count, plural, one {# voorbeeld verwijderd} other {# voorbeelden verwijderd}}"
   },
   "FAQSection": {
     "contactCta": "Neem contact met ons op →",
@@ -3731,7 +3753,7 @@
     "byWorkflow": "Per workflow"
   },
   "GlobalSearch": {
-    "askMateWith": "Vraag Mate: {question}",
+    "askMateWith": "Vraag het aan Mate: {question}",
     "emptyDescription": "Vind records in de lijsten waartoe je toegang hebt.",
     "emptyTitle": "Vind alles in je werkruimte",
     "groupRecent": "Onlangs geopend",
@@ -3827,6 +3849,9 @@
     "draftReview": {
       "attachments": "{count, plural, one {# bijlage} other {# bijlagen}}",
       "discard": "Concept weggooien",
+      "discardConfirmDescription": "Het concept voor {name} wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
+      "discardConfirmTitle": "Dit concept weggooien?",
+      "discarded": "Concept weggegooid",
       "doneBody": "Verstuurd: {sent}. Bewaard voor later: {kept}.",
       "doneTitle": "Alle concepten bekeken",
       "draftBadge": "Concept",
@@ -3941,7 +3966,7 @@
     "deleted": "Inkomende webhook verwijderd",
     "deliveries": "Bezorgingen",
     "deliveriesTitle": "Bezorgingen van {name}",
-    "emptyBody": "Maak een eindpunt voor een lijst, wijs de velden van de JSON-body toe en plak het adres in het andere systeem.",
+    "emptyBody": "Maak een inkomende webhook voor een lijst, wijs de velden van de JSON-body toe en plak het adres in het andere systeem.",
     "emptyTitle": "Nog geen inkomende webhooks",
     "enabled": "Accepteert verzoeken",
     "field": "Veld",
@@ -3956,7 +3981,7 @@
     "neverReceived": "Nog geen verzoek",
     "newTitle": "Nieuwe inkomende webhook",
     "noDeliveries": "Nog geen verzoeken ontvangen.",
-    "noLists": "Maak eerst een lijst. Elk eindpunt vult één lijst.",
+    "noLists": "Maak eerst een lijst. Elke inkomende webhook vult één lijst.",
     "outcomes": {
       "created": "Record aangemaakt",
       "failed": "Mislukt",
@@ -4305,6 +4330,7 @@
   "NotFoundPage": {
     "body": "Deze pagina bestaat niet of is verplaatst.",
     "ctaLabel": "Terug naar home",
+    "dashboardLabel": "Dashboard openen",
     "documentTitle": "Pagina niet gevonden | Customermates",
     "title": "Pagina niet gevonden"
   },
@@ -4350,6 +4376,7 @@
     },
     "markAllRead": "Alles als gelezen markeren",
     "markRead": "Markeren als gelezen",
+    "markReadNamed": "“{title}” markeren als gelezen",
     "pageFilters": {
       "all": "Alle",
       "dueToday": "Deadline vandaag",
@@ -4361,7 +4388,6 @@
     "preferences": {
       "description": "De pagina Meldingen toont altijd alles. Kies hier hoe vaak elke soort uit deze werkruimte je ook per e-mail bereikt.",
       "emailNotConfigured": "Op deze server is geen e-mailverzending ingesteld, dus meldingen bereiken je alleen op de pagina Meldingen. Wie de server beheert, kan e-mailverzending instellen.",
-      "kind": "Soort",
       "kindOffNotice": "E-mails over “{kind}” zijn uitgeschakeld.",
       "modeLabel": "E-mail voor {kind}",
       "pause": "E-mails uit deze werkruimte pauzeren tot",
@@ -4407,46 +4433,6 @@
     "agreeToTerms": "Ik ben bevoegd om namens de zakelijke klant te handelen en accepteer de <termsOfServiceLink>Voorwaarden</termsOfServiceLink> en de <dpaLink>DPA</dpaLink>. Ik heb het <dataPrivacyLink>Privacybeleid</dataPrivacyLink> gelezen.",
     "invitationFrom": "Uitnodiging van {inviterName}",
     "invitedAgreeToTerms": "Ik stem ermee in me aan de <termsOfServiceLink>Voorwaarden</termsOfServiceLink> te houden en heb de <dpaLink>DPA</dpaLink> en het <dataPrivacyLink>Privacybeleid</dataPrivacyLink> gelezen."
-  },
-  "OnboardingPlaybooks": {
-    "agencies": {
-      "description": "Briefings, pitches en retainers met meerdere personen aan de kant van de klant.",
-      "followUps": "Briefs en pitches koelen snel af. Elk open gesprek heeft een eigenaar, een volgende stap en een datum.\n\n## Stappen\n1. Reageer binnen 1 werkdag op een nieuwe brief of aanvraag.\n2. Stuur na een gesprek nog dezelfde dag een samenvatting met beslissingen, open vragen en de volgende stap.\n3. Vraag na het versturen van een voorstel na 3 werkdagen hoe het ervoor staat en bied aan het samen door te nemen.\n4. Is er geen antwoord, volg dan na 7 werkdagen op met één nuttige toevoeging, bijvoorbeeld een planning of een voorbeeld van vergelijkbaar werk.\n5. Vraag na een derde bericht zonder antwoord of je het onderwerp voorlopig mag afsluiten en noteer een volgende stap voor 30 dagen later.\n6. Bedank bij een verloren pitch, vraag naar de reden en noteer die bij het gesprek.",
-      "label": "Bureaus",
-      "salesPlaybook": "## Hoe we opdrachten binnenhalen\nNieuwe projecten komen voort uit briefs, doorverwijzingen en bestaande klanten die meer vragen. Klanten kiezen een team waarvan ze vertrouwen dat het op tijd levert.\n\n## Een brief of scopeverzoek beantwoorden\n1. Bevestig dat we het hebben ontvangen en laat weten wanneer ze van ons horen.\n2. Vraag wat we nodig hebben om de scope te bepalen: doel, deadline, budgetbereik, wie akkoord geeft en hoe succes eruitziet.\n3. Stel een kort gesprek voor om de brief door te nemen, met twee concrete tijdsloten.\n4. Noem geen vaste prijs voordat de scope duidelijk is. Als ernaar gevraagd wordt, geef dan een bereik en de aannames erachter.\n\n## Na een pitch of voorstel\n- Stuur het voorstel naar elke beslisser die we kennen, met een korte samenvatting en de volgende stap.\n- Spreek tijdens het gesprek zo mogelijk een beslisdatum af.\n- Als de klant niets meer laat horen, volg dan de opvolgregels.\n\n## Bestaande klanten\n- Beantwoord een wijzigingsverzoek door te bevestigen wat er verandert in scope, planning en kosten voordat het werk begint.\n- Beloof nooit een opleverdatum die de projectleider niet heeft bevestigd.",
-      "toneOfVoice": "## Hoe we klinken\nVriendelijk, zelfverzekerd en georganiseerd. We schrijven als één team: wij, niet ik.\n\n## Regels\n- Begin met wat de klant moet weten of beslissen.\n- Gebruik opsommingstekens voor scope, data en open vragen.\n- Houd LinkedIn-berichten tot een paar regels en verplaats details naar e-mail of een gesprek.\n- Begin formeel bij nieuwe contacten en pas je daarna aan de klant aan.\n- Geen jargon dat de klant niet eerst zelf gebruikte, geen emoji's in een eerste bericht.\n- Sluit elk bericht af met een duidelijke volgende stap."
-    },
-    "consultants": {
-      "description": "Kennismakingsgesprekken, voorstellen en opdrachten die voortkomen uit relaties.",
-      "followUps": "Opvolging houdt gesprekken in beweging zonder te pushen. Elk open gesprek heeft een volgende stap en een datum.\n\n## Stappen\n1. Reageer binnen 1 werkdag op elk nieuw bericht van een klant of prospect, al is het alleen om te laten weten wanneer het volledige antwoord komt.\n2. Stuur na een kennismakingsgesprek nog dezelfde dag een samenvatting met de afgesproken volgende stap.\n3. Vraag na het versturen van een voorstel na 3 werkdagen met één korte vraag hoe het ervoor staat, bijvoorbeeld of de scope past.\n4. Is er nog steeds geen antwoord, volg dan na 7 werkdagen nog één keer op en bied aan de scope of de timing aan te passen.\n5. Stop na een derde bericht zonder antwoord en noteer een volgende stap voor 30 dagen later, tenzij de klant een andere datum noemde.\n6. Bedank een klant die nee zegt, vraag wat de doorslag gaf en sluit het gesprek af.",
-      "label": "Consultants",
-      "salesPlaybook": "## Hoe we opdrachten binnenhalen\nHet meeste werk komt via introducties en mensen die ons al kennen. Een eerste gesprek gaat over het probleem van de klant, niet over onze diensten.\n\n## Een scopeverzoek beantwoorden\n1. Bedank en herhaal het probleem in één zin, in hun eigen woorden.\n2. Stel de vragen die we nodig hebben om de scope te bepalen: doel, planning en wie beslist.\n3. Bied een kort gesprek aan met twee concrete tijdsloten in plaats van meteen een prijs te sturen.\n4. Vragen ze om een globaal bedrag, geef dan een bereik en zeg waar het van afhangt. Gebruik alleen tarieven die de eigenaar heeft bevestigd.\n\n## Na een voorstel\n- Stuur het voorstel met een samenvatting van één alinea over de aanbevolen optie.\n- Noem de volgende stap en de datum waarop we terugkomen.\n- Als de klant niets meer laat horen, volg dan de opvolgregels.\n\n## Wat we nooit doen\n- Resultaten, data of prijzen beloven die de eigenaar niet heeft bevestigd.\n- Met een klant praten over het werk voor een andere klant.",
-      "toneOfVoice": "## Hoe we klinken\nRustig, helder en specifiek, als een vertrouwde adviseur: korte alinea's, gewone woorden, geen buzzwoorden.\n\n## Regels\n- Begin met de naam van de persoon en kom in de eerste zin ter zake.\n- Stel waar mogelijk één vraag per bericht, zodat antwoorden makkelijk is.\n- Gebruik de eigen woorden van de klant voor hun probleem.\n- Blijf formeel tot de klant op voornaam overgaat.\n- Onderteken met je voornaam en houd lange handtekeningen uit LinkedIn-berichten.\n- Geen uitroeptekens in een eerste bericht, geen emoji's tenzij de klant ze gebruikt."
-    },
-    "followUpsWhenToUse": "Wanneer een klantgesprek een antwoord of opvolging nodig heeft, of een voorstel of offerte op antwoord wacht.",
-    "freelancers": {
-      "description": "Projectaanvragen, offertes en klanten die je zelfstandig begeleidt.",
-      "followUps": "Een gemiste opvolging is vaak een gemist project. Elke open aanvraag heeft een volgende stap en een datum.\n\n## Stappen\n1. Reageer binnen 1 werkdag op een nieuwe aanvraag, al is het alleen om te zeggen wanneer de offerte komt.\n2. Stuur de offerte op het moment dat ik heb beloofd.\n3. Vraag 3 werkdagen na de offerte met één korte vraag hoe het ervoor staat.\n4. Volg na 7 werkdagen nog één keer op en bied een gesprek of een kleinere eerste stap aan.\n5. Stop na een derde bericht zonder antwoord en noteer een volgende stap voor 30 dagen later.\n6. Vraag aan het einde van een project om feedback en plan een check-in voor toekomstig werk.",
-      "label": "Freelancers",
-      "salesPlaybook": "## Hoe ik opdrachten binnenhaal\nWerk komt via doorverwijzingen, eerdere klanten, platforms en LinkedIn. Klanten willen snel weten of ik de klus kan doen, wanneer en ongeveer voor hoeveel.\n\n## Een projectaanvraag beantwoorden\n1. Reageer snel en persoonlijk en noem één detail uit hun bericht.\n2. Vraag wat ik nodig heb voor een offerte: scope, deadline, budgetbereik en hoe ze willen samenwerken.\n3. Zeg wanneer ik beschikbaar ben en stel een kort gesprek voor als de scope onduidelijk is.\n4. Stuur alleen een offerte bij een duidelijke scope. Bij een globale vraag geef ik mijn dagtarief of een bereik en zeg ik waar het van afhangt, met uitsluitend tarieven die ik heb bevestigd.\n\n## Na een offerte\n- Herhaal wat inbegrepen is en wat niet.\n- Noem de volgende stap: een gesprek, een handtekening of een startdatum.\n- Als de klant niets meer laat horen, volg dan de opvolgregels.\n\n## Grenzen\n- Geen onbetaald werk buiten een kort gesprek.\n- Geen toezegging over data voordat het project is bevestigd.",
-      "toneOfVoice": "## Hoe ik klink\nPersoonlijk, direct en betrouwbaar. Ik schrijf als mezelf, in de ik-vorm.\n\n## Regels\n- Korte berichten, elk over één onderwerp.\n- Blijf formeel tot de klant voornamen gebruikt en doe dan hetzelfde.\n- Wees concreet over beschikbaarheid, prijs en volgende stappen.\n- Vriendelijk, maar geen alinea's small talk voordat ik ter zake kom.\n- Geen emoji's in een eerste bericht; spiegel daarna de klant."
-    },
-    "guide": {
-      "intro": "Deze werkruimte is gestart vanuit het playbook {playbook}. Mate leest deze pagina's voordat Mate een antwoord opstelt of een volgende stap voorstelt. Pas ze aan tot ze klinken als jij: jouw diensten, jouw prijzen en jouw manier van schrijven."
-    },
-    "pages": {
-      "followUps": "Opvolgregels",
-      "guide": "Werkhandleiding",
-      "salesPlaybook": "Salesplaybook",
-      "toneOfVoice": "Tone of voice"
-    },
-    "smb": {
-      "description": "Klantaanvragen, offertes en terugkerende klanten via e-mail en chat.",
-      "followUps": "Een snel antwoord bepaalt vaak wie de opdracht krijgt. Elke open aanvraag heeft een volgende stap en een datum.\n\n## Stappen\n1. Reageer binnen 1 werkdag op elke aanvraag.\n2. Stuur binnen 2 werkdagen een offerte, of laat weten wanneer die komt.\n3. Vraag 3 werkdagen nadat je een offerte hebt gestuurd of er iets onduidelijk is.\n4. Schrijf voordat een offerte verloopt nog één keer en noem tot wanneer die geldig is.\n5. Is er nog steeds geen antwoord, sluit de aanvraag dan af en noteer de reden.\n6. Bedank de klant nadat een opdracht is afgerond en vraag of ze ons zouden aanbevelen.",
-      "label": "Kleine bedrijven",
-      "salesPlaybook": "## Hoe we klanten winnen\nKlanten vinden ons via onze website, aanbevelingen en berichten. Ze verwachten een snel, duidelijk antwoord en een eerlijke offerte.\n\n## Een aanvraag of offerteverzoek beantwoorden\n1. Bedank en beantwoord eerst de vraag die ze stelden.\n2. Vraag alleen wat we nodig hebben om een offerte te maken: wat, hoeveel, waar en tegen wanneer.\n3. Stuur de offerte met wat erin zit, de prijs uit onze prijslijst en hoe lang die geldig is.\n4. Kunnen we niet helpen, zeg dat dan beleefd en geef waar mogelijk aan wie wel kan helpen.\n\n## Na een offerte\n- Bied aan vragen telefonisch of per bericht te beantwoorden.\n- Noem de volgende stap, bijvoorbeeld de opdracht bevestigen of een datum inplannen.\n- Als de klant niets meer laat horen, volg dan de opvolgregels.\n\n## Wat we nooit doen\n- Prijzen noemen die niet in onze prijslijst staan of niet door de eigenaar zijn bevestigd.\n- Opleverdata beloven die we niet hebben gecontroleerd.",
-      "toneOfVoice": "## Hoe we klinken\nVriendelijk, behulpzaam en nuchter. We schrijven zoals we in persoon met klanten praten.\n\n## Regels\n- Begroet met naam en geef antwoord in de eerste zin.\n- Gebruik gewone woorden en leg technische zaken kort uit.\n- Korte alinea's, met lijstjes voor prijzen, data en opties.\n- Blijf formeel, tenzij de klant informeel schrijft.\n- Bedank klanten voor hun opdracht, en voor hun geduld als iets langer duurt.\n- Emoji's alleen in chat-apps, en alleen als de klant ze gebruikt."
-    }
   },
   "OnboardingWizard": {
     "ai": {
@@ -4581,6 +4567,7 @@
     "change": "Wijzigen",
     "channel": {
       "addAnother": "Voeg nog een kanaal toe als je klanten je ook ergens anders schrijven.",
+      "agent": "Werk je met Claude of ChatGPT? <connect>Nu koppelen</connect>",
       "captions": {
         "google": "Je Google-mailbox, standaard alleen voor jou",
         "imap": "Elke andere mailbox, standaard alleen voor jou",
@@ -4593,6 +4580,7 @@
       "connectNamed": "{channel} koppelen",
       "finishing": "De koppeling wordt afgerond. Je account verschijnt hier binnen enkele seconden.",
       "later": "WhatsApp, Telegram en meer kanalen vind je na de inrichting in de instellingen.",
+      "linkedin": "LinkedIn",
       "linkedinPlan": {
         "hint": {
           "linkedin": "Berichten, contacten en uitnodigingen.",
@@ -4602,6 +4590,8 @@
         "label": "Welke LinkedIn gebruik je?"
       },
       "optionsLabel": "Kanalen om te koppelen",
+      "otherEmail": "Andere e-mail (IMAP)",
+      "recommended": "Aanbevolen",
       "skip": "Voorlopig overslaan"
     },
     "confirmEmail": {
@@ -4612,26 +4602,6 @@
     },
     "continue": "Doorgaan",
     "finish": "Werkruimte openen",
-    "goal": {
-      "channelsHint": {
-        "action": "Dashboard openen",
-        "connectedDescription": "Mate schrijft conceptantwoorden in je inbox zodra er gesprekken binnenkomen. De volgende stappen verschijnen op je dashboard.",
-        "connectedEmailTitle": "E-mail gekoppeld",
-        "connectedLinkedinTitle": "LinkedIn gekoppeld",
-        "description": "Mate leest je klantgesprekken, schrijft conceptantwoorden op basis van je playbook en zet de volgende stappen op je dashboard.",
-        "emailTitle": "Of begin met e-mail",
-        "inboxAction": "Inbox openen",
-        "later": "Je kunt op elk moment op deze pagina meer kanalen koppelen.",
-        "linkedinAction": "LinkedIn koppelen",
-        "linkedinDescription": "De meeste klantgesprekken beginnen hier. Je berichten en contactpersonen komen binnen, standaard privé voor jou.",
-        "linkedinTitle": "LinkedIn",
-        "otherEmail": "Andere e-mail (IMAP)",
-        "recommended": "Aanbevolen",
-        "salesNavigator": "Gebruik je Sales Navigator? Koppel LinkedIn dan met Sales Navigator",
-        "title": "Koppel eerst LinkedIn"
-      },
-      "suggested": "Voorgesteld"
-    },
     "invite": {
       "captions": {
         "email": "Eén uitnodiging per persoon",
@@ -4651,13 +4621,6 @@
         "email": "E-mails versturen",
         "link": "Link delen"
       }
-    },
-    "playbook": {
-      "continue": "Dit playbook gebruiken",
-      "optionsLabel": "Playbooks",
-      "skip": "Voorlopig overslaan",
-      "writesDescription": "{pages}. Mate leest deze pagina's en stelt pas daarna een antwoord op of een volgende stap voor.",
-      "writesTitle": "Drie Kennisbankpagina's, klaar om te bewerken"
     },
     "profile": {
       "discovery": "Hoe heb je ons gevonden? (optioneel)",
@@ -4699,10 +4662,6 @@
       "invite": {
         "subtitle": "Deel de link of nodig uit per e-mail, nu of later. Je keurt elke persoon goed voordat die toegang krijgt.",
         "title": "Haal je team erbij"
-      },
-      "playbook": {
-        "subtitle": "Mate schrijft je antwoorden op basis hiervan. Wij zetten het in je Kennisbank en je kunt het op elk moment bewerken.",
-        "title": "Kies het playbook voor jouw werk"
       },
       "profile": {
         "invitedSubtitle": "Vul je profiel aan om toegang te vragen tot de werkruimte waarvoor je bent uitgenodigd.",
@@ -5025,6 +4984,7 @@
     "eventMovedQuiet": "De deelnemers hebben geen melding gekregen.",
     "filterCount": "{count, plural, one {# filter} other {# filters}}",
     "filters": "Filters",
+    "filtersLoadFailed": "De filters van deze lijst konden niet worden geladen.",
     "includePersonal": "Neem ook geselecteerde gekoppelde afspraken op (kan een bestaande agenda dupliceren).",
     "list": "Lijst",
     "modes": {
@@ -5045,7 +5005,6 @@
     "next": "Volgende periode",
     "noEndDate": "Enkele datum",
     "noSources": "Kies datums uit je lijsten om je agenda samen te stellen.",
-    "openList": "Openen in lijst",
     "openProvider": "Gekoppelde agenda openen",
     "personalCalendars": "Mijn gekoppelde agenda's",
     "previous": "Vorige periode",
@@ -5055,6 +5014,8 @@
     "readOnlyEvent": "Deze afspraak komt uit een gekoppelde agenda. Bewerk hem in de oorspronkelijke agenda.",
     "readOnlySeries": "Deze terugkerende afspraak is als reeks zonder losse exemplaren gesynchroniseerd en kan daarom alleen in Google Agenda of Outlook worden gewijzigd.",
     "removeSource": "Datumbron verwijderen",
+    "revokeConfirmDescription": "Agenda-apps die het adres gebruiken dat op {date} is aangemaakt, krijgen geen updates meer. Om opnieuw te abonneren, heeft elke app een nieuwe abonnements-URL nodig.",
+    "revokeConfirmTitle": "Dit abonnement intrekken?",
     "revokeSubscription": "Abonnement intrekken",
     "snapshot": "Momentopname downloaden",
     "snapshotDescription": "Download de momenteel getoonde periode en de ingeschakelde bronnen. Dit bestand wordt niet automatisch bijgewerkt.",
@@ -5067,12 +5028,15 @@
     "subscription": "Abonneren op updates",
     "subscriptionCreated": "Aangemaakt op {date}",
     "subscriptionDescription": "Maak een privé-URL voor de ingeschakelde bronnen en filters. Die omvat de afgelopen 30 dagen en de komende 335 dagen. Je agenda-app bepaalt hoe vaak hij vernieuwt. Latere wijzigingen aan deze agenda vereisen een nieuwe abonnements-URL.",
+    "subscriptionRevoked": "Abonnement ingetrokken",
+    "subscriptionsLoadFailed": "Je abonnementen konden niet worden geladen.",
     "syncDescription": "Gebruik deze agenda in Apple Agenda, Outlook, Google Agenda of een andere agenda-app. Updates gaan van Customermates naar je app; bewerk records in Customermates.",
     "timeZone": "Tijdzone",
     "title": "Agenda",
     "truncated": "Sommige afspraken vallen buiten de weergavelimiet. Kies een kortere periode of filter een datumbron. Voor exports is een volledig resultaat nodig.",
     "unavailableSource": "Datumbron niet beschikbaar",
-    "undoMove": "Ongedaan maken"
+    "undoMove": "Ongedaan maken",
+    "zoneNote": "Tijden in {zone}"
   },
   "PlanPause": {
     "banner": "{count, plural, one {# persoon is gepauzeerd} other {# personen zijn gepauzeerd}}. Kies {plan} om ze terug te halen.",
@@ -5178,7 +5142,6 @@
   },
   "PublicForm": {
     "afterSubmit": {
-      "add": "Automatisering toevoegen",
       "createRecord": "Een record aanmaken in {list}",
       "noRules": "Nog geen automatisering reageert op dit formulier.",
       "notify": "{who} een melding sturen",
@@ -5641,6 +5604,14 @@
       "oneToOne": "Een-op-een"
     },
     "changeBlocked": "Deze wijziging kan nog niet worden doorgevoerd",
+    "changedValue": {
+      "current": "Huidige waarde",
+      "description": "Het record bevat nu een andere waarde dan toen je dit veld opende. Kies welke je wilt behouden.",
+      "keepMine": "Mijn waarde behouden",
+      "mine": "Jouw waarde",
+      "takeCurrent": "Huidige waarde overnemen",
+      "title": "Het veld “{field}” is intussen gewijzigd"
+    },
     "channelsHelp": "Telefoonnummers, e-mailadressen en socialemediaprofielen die berichten aan dit record koppelen. Een telefoonnummer komt ook overeen met WhatsApp-chats vanaf hetzelfde nummer. Elk daarvan kan bij meerdere records horen.",
     "chooseOption": "Kies een van de opties van het veld.",
     "clickAction": "Bij klikken",
@@ -5975,7 +5946,7 @@
     "onSourceDelete": "Wanneer dit record wordt verwijderd",
     "onTargetDelete": "Wanneer het gekoppelde record wordt verwijderd",
     "openDetails": "Details openen",
-    "openList": "Lijst openen",
+    "openList": "Openen in lijst",
     "openPage": "Pagina openen",
     "openRecord": "{name} openen",
     "operation": "Berekening",
@@ -6222,6 +6193,7 @@
     },
     "relatedAny": "Minstens één toegankelijk gekoppeld record komt overeen",
     "relatedNone": "Geen enkel toegankelijk gekoppeld record komt overeen",
+    "schemaLoadFailed": "De lijsten en velden konden niet worden geladen.",
     "search": "Records zoeken",
     "signedChart": "Negatieve waarden worden als lijst getoond. Kies een staafdiagram om ze weer te geven.",
     "source": "Records uit",
@@ -6331,7 +6303,6 @@
       },
       "title": "Nog geen uitvoeringen"
     },
-    "never": "Nooit",
     "owner": "Eigenaar",
     "ownerOnlyEdit": "Deze automatisering is voor jou alleen-lezen en wordt alleen uitgevoerd als {owner}. Die persoon kan de automatisering bewerken of pauzeren. Beheerders kunnen de automatisering alleen pauzeren of verwijderen.",
     "ownerPermissionReadOnly": "Met je rol kun je deze automatisering en de uitvoeringen bekijken, maar niet wijzigen of testen.",
@@ -6549,6 +6520,7 @@
       "occurrence": "Deze afspraak",
       "series": "Alle afspraken"
     },
+    "suggestedAttendees": "Suggesties uit dit record. Kies wie je uitnodigt.",
     "title": "Afspraak plannen",
     "unavailable": {
       "demo": "Afspraken plannen vereist een gekoppelde agenda en is niet beschikbaar in de demowerkruimte.",
@@ -6585,7 +6557,7 @@
     "dragSection": "Sectie {section} verplaatsen",
     "emptySection": "Sleep items hierheen of gebruik Verplaatsen naar sectie",
     "hide": "Verbergen in zijbalk",
-    "hint": "Sleep de handgrepen om items en secties te herordenen, of gebruik de menu's met de drie puntjes. Items kunnen op het hoogste niveau of in een sectie staan. Klik op de naam van een sectie om die te hernoemen.",
+    "hint": "Sleep de handgrepen om items en secties te herordenen, of gebruik de menu's met de drie puntjes; houd op een aanraakscherm een item ingedrukt om het menu te openen. Items kunnen op het hoogste niveau of in een sectie staan. Klik op de naam van een sectie om die te hernoemen.",
     "itemActions": "Opties voor {item}",
     "moveDown": "Omlaag verplaatsen",
     "moveToSection": "Verplaatsen naar sectie",
@@ -7013,12 +6985,14 @@
   },
   "TrialWelcome": {
     "body": "Fijn dat je er bent. Ik ben Ben, oprichter van Customermates, en ik help je graag om snel van start te gaan en je eerste stappen makkelijk te maken.",
+    "cta": "Mijn werkruimte openen",
     "dismiss": "Heb je vragen of wil je een persoonlijke rondleiding? Beantwoord dan gewoon deze e-mail. Je antwoord komt direct in mijn inbox terecht.",
     "greeting": "Hoi {firstName},",
     "planNote": "Je proefperiode bevat alles uit het Pro-abonnement, dus je kunt meteen de volledige berichtenervaring uitproberen.",
     "signoff": "Met vriendelijke groet,\nBen",
     "subject": "Welkom bij Customermates",
-    "title": "Welkom bij je proefperiode"
+    "title": "Welkom bij je proefperiode",
+    "workspaceReady": "Je werkruimte staat hier voor je klaar:"
   },
   "Upsell": {
     "askAdmin": "Alleen beheerders van de werkruimte kunnen het abonnement wijzigen. Vraag een beheerder om {plan} te kiezen.",
@@ -7124,7 +7098,15 @@
   },
   "UserSettingsForm": {
     "displayLanguageHint": "Bepaalt de taal van de interface: labels, knoppen, enzovoort.",
-    "formattingLocaleHint": "Bepaalt hoe getallen, datums en valuta worden opgemaakt."
+    "formattingLocaleHint": "Bepaalt hoe getallen, datums en valuta worden opgemaakt.",
+    "preferences": {
+      "description": "Taal, opmaak en thema, alleen voor jou.",
+      "title": "Voorkeuren"
+    },
+    "profile": {
+      "description": "Je naam en je foto, zoals je team ze ziet.",
+      "title": "Profiel"
+    }
   },
   "Validation": {
     "numberNotAbove": "Voer een getal groter dan {min, number} in.",
@@ -7183,14 +7165,18 @@
     "bodyTemplateDescription": "Optionele JSON-sjabloon voor de body van het verzoek, voor ontvangers die een vaste structuur verwachten. Laat leeg om de standaardenvelop van de gebeurtenis te versturen.",
     "currentUser": "Jij",
     "disabled": "Uitgeschakeld",
-    "enabled": "Ingeschakeld",
+    "enabled": "Actief",
+    "eventsLoadFailed": "De gebeurtenissen konden niet worden geladen.",
     "headersDescription": "Optionele headers die met elke bezorging worden meegestuurd, één per regel als Naam: waarde. Gebruik ze voor ontvangers die hun eigen authenticatie vereisen. Content-Type en de handtekeningheader kunnen niet worden overschreven.",
     "newTitle": "Nieuwe webhook",
     "ownerHelp": "Elke webhook heeft een eigenaar, in het begin het lid dat hem heeft aangemaakt. Elke bezorging volgt de huidige toegang van de eigenaar, en de webhook pauzeert wanneer de eigenaar de werkruimte verlaat of de toegang verliest.",
     "paused": "Gepauzeerd",
-    "pausedOwnerAccessLost": "Deze webhook is gepauzeerd omdat de eigenaar de gegevens van een van de gebeurtenissen niet meer kan lezen. Schakel hem weer in om hem over te nemen: bezorgingen volgen dan jouw toegang.",
-    "pausedOwnerInactive": "Deze webhook is gepauzeerd omdat de eigenaar geen actief lid van deze werkruimte meer is. Schakel hem weer in om hem over te nemen: bezorgingen volgen dan jouw toegang.",
-    "pausedTriggerFieldDeleted": "Deze webhook is gepauzeerd omdat het veld dat hem activeerde is verwijderd. Kies een nieuwe trigger en schakel hem daarna weer in.",
+    "pausedAskAdmin": "Een beheerder kan hem weer inschakelen.",
+    "pausedChooseTrigger": "Kies een nieuwe trigger en schakel hem daarna weer in.",
+    "pausedOwnerAccessLost": "Deze webhook is gepauzeerd omdat de eigenaar de gegevens van een van de gebeurtenissen niet meer kan lezen.",
+    "pausedOwnerInactive": "Deze webhook is gepauzeerd omdat de eigenaar geen actief lid van deze werkruimte meer is.",
+    "pausedTakeOver": "Als je alle gebeurtenissen kunt lezen, schakel hem dan weer in om hem over te nemen: bezorgingen volgen dan jouw toegang.",
+    "pausedTriggerFieldDeleted": "Deze webhook is gepauzeerd omdat het veld dat hem activeerde is verwijderd.",
     "recordOwner": "Eigenaar van recordtoegang",
     "recordOwnerHelp": "Bezorgingen van records gebruiken de huidige rechten van dit lid. Alleen een beheerder kan een andere eigenaar kiezen. Filters gelden op het moment dat een record wijzigt; verwijderde records passen geen filters toe.",
     "secretDescription": "Optioneel geheim waarmee een HMAC-SHA256-handtekening wordt gegenereerd die in de X-Webhook-Signature-header wordt meegestuurd. Controleer door de body van het verzoek met dit geheim te hashen met HMAC-SHA256 en het resultaat te vergelijken met de waarde in de header.",
@@ -7471,7 +7457,6 @@
     "create": "Werkruimte aanmaken",
     "createDescription": "Een nieuwe werkruimte begint leeg, met eigen records, Kennisbank, leden en koppelingen.",
     "current": "Huidig",
-    "dangerZone": "Gevarenzone",
     "delete": "Werkruimte verwijderen",
     "deleteBlocked": {
       "billingActive": "Deze werkruimte heeft nog een abonnement dat kan worden gefactureerd of hervat. Zeg het op en wacht tot het afloopt, of neem contact op met support.",
@@ -7490,6 +7475,7 @@
       "subtitle": "Elke werkruimte heeft een eigen abonnement",
       "title": "Kies een abonnement voor {name}"
     },
+    "generalDescription": "De naam en het adres die je team ziet.",
     "leave": "Werkruimte verlaten",
     "leaveConfirmDescription": "Je verliest de toegang tot de records, de Kennisbank en de koppelingen, en je API-sleutels en MCP-verbindingen voor deze werkruimte werken niet meer. Om terug te komen kun je met een uitnodigingslink opnieuw vragen om lid te worden, en een beheerder moet je verzoek goedkeuren.",
     "leaveConfirmTitle": "{name} verlaten?",
@@ -7497,6 +7483,10 @@
     "leaveInactiveConfirmDescription": "Je toegang tot deze werkruimte is gedeactiveerd, en een beheerder van deze werkruimte kan die opnieuw activeren. Verlaten is definitief: een latere heractivering brengt je niet terug. Je API-sleutels en MCP-verbindingen voor deze werkruimte worden verwijderd. Om terug te komen kun je met een uitnodigingslink opnieuw vragen om lid te worden, en een beheerder moet je verzoek goedkeuren.",
     "leaveNamed": "{name} verlaten",
     "leaveNoAdminConfirmDescription": "Het abonnement van deze werkruimte is beëindigd en de toegang van alle leden is gedeactiveerd. Alleen ons supportteam kan die herstellen. Verlaten is definitief: herstelde toegang brengt je niet terug. Je API-sleutels en MCP-verbindingen voor deze werkruimte worden verwijderd. Om terug te komen heb je een uitnodigingslink nodig en een beheerder die je verzoek goedkeurt, en deze werkruimte heeft op dit moment geen actieve beheerder.",
+    "leaveOrDelete": {
+      "description": "Verlaat zelf deze werkruimte of verwijder die voor iedereen.",
+      "title": "Verlaten of verwijderen"
+    },
     "leavePausedConfirmDescription": "Je toegang is alleen gepauzeerd en komt terug zodra deze werkruimte een betaald abonnement kiest. Verlaten is definitief: een latere upgrade brengt je niet terug. Je API-sleutels en MCP-verbindingen voor deze werkruimte worden verwijderd. Om terug te komen kun je met een uitnodigingslink opnieuw vragen om lid te worden, en een beheerder moet je verzoek goedkeuren.",
     "leaveShort": "Verlaten",
     "listDescription": "Elke werkruimte waar je lid van bent. Elke werkruimte heeft eigen records, leden, API-sleutels en koppelingen.",
@@ -7598,10 +7588,18 @@
       "showMore": "Nog {count} tonen",
       "showPlan": "Mijn plan tonen"
     },
+    "optionHints": {
+      "existingData": {
+        "empty": "Je lijsten blijven leeg.",
+        "ownList": "De import opent zodra je werkruimte klaar is.",
+        "sampleData": "Zo kun je meteen alles uitproberen."
+      }
+    },
     "options": {
       "existingData": {
-        "empty": "Nee, beginnen zonder records",
-        "sampleData": "Ja, voorbeelden toevoegen"
+        "empty": "Nog niets",
+        "ownList": "Mijn eigen lijst (Excel of CSV)",
+        "sampleData": "Voorbeeldrecords"
       },
       "pricing": {
         "fixedPrice": "Een vaste prijs per opdracht",
@@ -7648,12 +7646,10 @@
         "underMinute": "Nog minder dan een minuut"
       },
       "rows": {
-        "examples": "Voorbeeldrecords",
-        "no": "Nee",
         "pricing": "Hoe je rekent",
+        "start": "Begint met",
         "steps": "{count, plural, one {# stap} other {# stappen}}",
-        "workWith": "Je werkt met",
-        "yes": "Ja"
+        "workWith": "Je werkt met"
       },
       "subtitle": "Er wordt niets gebouwd voordat je bevestigt.",
       "title": "Je werkruimte, klaar om te bouwen",
@@ -7670,9 +7666,7 @@
         "label": "Valuta"
       },
       "existingData": {
-        "description": "Zo kun je meteen alles uitproberen.",
-        "label": "Voorbeeldrecords toevoegen",
-        "title": "Moet Mate voorbeeldrecords toevoegen?"
+        "label": "Waarmee moet je werkruimte beginnen?"
       },
       "language": {
         "label": "Taal"

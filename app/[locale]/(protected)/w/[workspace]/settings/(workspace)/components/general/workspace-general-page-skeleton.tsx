@@ -1,28 +1,45 @@
-import { SettingsFieldSkeleton, SettingsFormSkeleton } from "@/components/forms/settings-form-skeleton";
-import { SkeletonShape as Shape } from "@/components/page-state/skeleton-shape";
+import {
+  SettingsFieldSkeleton,
+  SettingsFormSkeleton,
+  SettingsPanelSkeleton,
+  SettingsRowSkeleton,
+} from "@/components/forms/settings-form-skeleton";
+import { SettingsPanelField } from "@/components/shared/settings-panel";
 
 export function WorkspaceGeneralPageSkeleton({ animated = true }: { animated?: boolean }) {
   return (
     <SettingsFormSkeleton data-workspace-general-page-skeleton animated={animated}>
-      <div className="flex flex-col gap-6">
-        <div className="flex min-w-0 items-center gap-3">
-          <Shape animated={animated} className="size-16 shrink-0 rounded-lg" />
+      <SettingsPanelSkeleton animated={animated}>
+        <SettingsRowSkeleton animated={animated} pictureClassName="size-16 rounded-lg" />
 
-          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-            <Shape breathe animated={animated} className="h-4 w-40 max-w-full" />
+        <SettingsPanelField>
+          <SettingsFieldSkeleton description animated={animated} />
+        </SettingsPanelField>
 
-            <Shape animated={animated} className="h-3 w-24 max-w-full" motionPhase={1} />
-          </div>
-        </div>
+        <SettingsPanelField>
+          <SettingsFieldSkeleton description animated={animated} />
+        </SettingsPanelField>
+      </SettingsPanelSkeleton>
 
-        <SettingsFieldSkeleton description animated={animated} />
-      </div>
+      <SettingsPanelSkeleton animated={animated}>
+        <SettingsRowSkeleton action animated={animated} motionPhase={2} />
+      </SettingsPanelSkeleton>
 
-      <div className="flex flex-col gap-3" data-skeleton-group="1">
-        <Shape animated={animated} className="h-3 w-24" motionPhase={2} />
+      <SettingsPanelSkeleton animated={animated}>
+        <SettingsPanelField>
+          <SettingsFieldSkeleton description animated={animated} />
+        </SettingsPanelField>
 
-        <Shape animated={animated} className="h-20 w-full rounded-lg" motionPhase={3} />
-      </div>
+        <SettingsPanelField>
+          <SettingsFieldSkeleton short animated={animated} />
+        </SettingsPanelField>
+      </SettingsPanelSkeleton>
+
+      <SettingsPanelSkeleton animated={animated}>
+        <SettingsRowSkeleton action animated={animated} motionPhase={3} />
+
+        <SettingsRowSkeleton action animated={animated} motionPhase={3} />
+      </SettingsPanelSkeleton>
     </SettingsFormSkeleton>
   );
 }

@@ -4,12 +4,7 @@ import type { Strings } from "../sales-pipeline";
 export const pt: Strings = {
   company: "Clarar Sistemas de Ar Comprimido",
   website: "https://clarar.example",
-  phones: {
-    office: {
-      templates: ["+55 11 90000-0###", "+55 11 3000-0###"],
-      start: 20,
-    },
-  },
+  phones: { office: { templates: ["+49 30 23125 5##"], start: 0 } },
   selfTitle: "Gerente comercial",
   money: (amount: number) => `R$ ${groupDigits(amount, ".", ",")}`,
   lists: {
@@ -115,7 +110,6 @@ export const pt: Strings = {
   },
   addresses: {
     halden: address({
-      street: "Avenida John Boyd Dunlop, 3900",
       postalCode: "13058-326",
       city: "Campinas",
       region: "SP",
@@ -124,7 +118,6 @@ export const pt: Strings = {
       lon: -47.061,
     }),
     corwin: address({
-      street: "Avenida Itavuvu, 4800",
       postalCode: "18076-005",
       city: "Sorocaba",
       region: "SP",
@@ -133,7 +126,6 @@ export const pt: Strings = {
       lon: -47.458,
     }),
     ashby: address({
-      street: "Avenida Nações Unidas, 1500",
       postalCode: "17012-202",
       city: "Bauru",
       region: "SP",
@@ -142,7 +134,6 @@ export const pt: Strings = {
       lon: -49.061,
     }),
     lakemont: address({
-      street: "Avenida Cassiano Ricardo, 601",
       postalCode: "12240-540",
       city: "São José dos Campos",
       region: "SP",
@@ -151,7 +142,6 @@ export const pt: Strings = {
       lon: -45.887,
     }),
     pemberton: address({
-      street: "Avenida Antônio Frederico Ozanan, 5400",
       postalCode: "13213-030",
       city: "Jundiaí",
       region: "SP",
@@ -160,7 +150,6 @@ export const pt: Strings = {
       lon: -46.884,
     }),
     redfern: address({
-      street: "Avenida Bento de Abreu, 1200",
       postalCode: "14802-386",
       city: "Araraquara",
       region: "SP",
@@ -169,7 +158,6 @@ export const pt: Strings = {
       lon: -48.176,
     }),
     stoneleigh: address({
-      street: "Avenida Limeira, 700",
       postalCode: "13414-018",
       city: "Piracicaba",
       region: "SP",
@@ -178,7 +166,6 @@ export const pt: Strings = {
       lon: -47.649,
     }),
     whitcombe: address({
-      street: "Avenida Piraporinha, 1100",
       postalCode: "09891-000",
       city: "São Bernardo do Campo",
       region: "SP",
@@ -187,7 +174,6 @@ export const pt: Strings = {
       lon: -46.565,
     }),
     marlow: address({
-      street: "Avenida Brasil, 650",
       postalCode: "13806-303",
       city: "Mogi Mirim",
       region: "SP",
@@ -196,7 +182,6 @@ export const pt: Strings = {
       lon: -46.958,
     }),
     castleford: address({
-      street: "Avenida Piracicaba, 1500",
       postalCode: "13480-743",
       city: "Limeira",
       region: "SP",
@@ -205,7 +190,6 @@ export const pt: Strings = {
       lon: -47.402,
     }),
     eastbrook: address({
-      street: "Avenida Thomaz Alberto Whately, 2200",
       postalCode: "14075-380",
       city: "Ribeirão Preto",
       region: "SP",
@@ -214,7 +198,6 @@ export const pt: Strings = {
       lon: -47.81,
     }),
     fairhaven: address({
-      street: "Avenida Brasil, 2500",
       postalCode: "13465-249",
       city: "Americana",
       region: "SP",
@@ -223,7 +206,6 @@ export const pt: Strings = {
       lon: -47.331,
     }),
     northgate: address({
-      street: "Avenida Brasil, 2300",
       postalCode: "13505-600",
       city: "Rio Claro",
       region: "SP",
@@ -232,7 +214,6 @@ export const pt: Strings = {
       lon: -47.561,
     }),
     brookfield: address({
-      street: "Avenida Engenheiro Fábio Roberto Barnabé, 3100",
       postalCode: "13331-005",
       city: "Indaiatuba",
       region: "SP",

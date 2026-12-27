@@ -5,7 +5,8 @@ import type { RecordAccessMap } from "./record-query.schema";
 import type { RecordSearch } from "./record-search.schema";
 import { RecordQuerySchema } from "./record-query.schema";
 import { recordPictureSql } from "./record-picture";
-import { compileRecordQuery, fieldReadPredicate, recordReadPredicate } from "./record-query";
+import { compileRecordQuery } from "./record-query";
+import { fieldReadPredicate, recordReadPredicate } from "./record-read-predicate";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
 export type RecordSearchRow = {

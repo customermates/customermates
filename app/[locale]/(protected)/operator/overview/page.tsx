@@ -14,11 +14,14 @@ import {
 import { appErrorDetails } from "@/core/errors/app-errors";
 import { formatLocalizedNumber } from "@/core/utils/localized-number";
 import { appLocaleOrDefault, formattingTagFor } from "@/i18n/locale-registry";
+import { pageTitle } from "@/core/navigation/next/page-title";
 import { unwrapPage } from "@/core/validation/next/unwrap-page";
 
 function microcentsAsDollars(value: string): number {
   return Number(BigInt(value)) / 100_000_000;
 }
+
+export const generateMetadata = pageTitle("OperatorOverview.navigation");
 
 export default async function OperatorOverviewPage() {
   const t = await getTranslations();

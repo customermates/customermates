@@ -9,13 +9,16 @@ import { ButtonSpinner } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
 
+import { importWaitsForLists } from "./setup/setup-build-state";
+
 export const StepFinish = observer(() => {
   const t = useTranslations();
-  const { onboardingWizardStore: store } = useRootStore();
+  const { onboardingWizardStore: store, workspaceSetupStore } = useRootStore();
+  const waiting = importWaitsForLists(workspaceSetupStore.setup);
 
   useEffect(() => {
-    runUserAction(store.complete);
-  }, [store]);
+    if (!waiting) runUserAction(store.complete);
+  }, [store, waiting]);
 
   return (
     <div className="flex min-h-24 flex-col items-center justify-center gap-3" id="onboarding-finish" role="status">

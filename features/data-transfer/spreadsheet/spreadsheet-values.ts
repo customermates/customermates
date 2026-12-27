@@ -373,15 +373,58 @@ export function normalizeUrl(input: string): string | null {
   }
 }
 
+const LIST_SEPARATORS = /[\n;,]/;
+const LIST_PIECES = /([\n;,])/;
+
 export function matchOptionKey(input: string): string {
   return input.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
 }
 
-export function splitListValues(input: string, separators: RegExp): string[] {
+export function matchOptionId(options: RecordField["options"], text: string): string | null {
+  const key = matchOptionKey(text);
+  const option =
+    options.find((candidate) => candidate.label === text || candidate.id === text) ??
+    options.find((candidate) => matchOptionKey(candidate.label) === key);
+  return option?.id ?? null;
+}
+
+export function splitListValues(input: string, separators = LIST_SEPARATORS): string[] {
   return input
     .split(separators)
     .map((value) => value.trim())
     .filter(Boolean);
+}
+
+export function matchOptionIds(
+  options: RecordField["options"],
+  text: string,
+): { ok: true; ids: string[] } | { ok: false; unknown: string } {
+  const singles = splitListValues(text).map((piece) => matchOptionId(options, piece));
+  if (singles.every((id) => id !== null)) return { ok: true, ids: [...new Set(singles)] };
+
+  const pieces = text.split(LIST_PIECES);
+  const keyOf = (parts: string[]) => parts.map(matchOptionKey).join(" ");
+  const labels = options.map(({ id, label }) => ({ id, pieces: label.split(LIST_PIECES) }));
+  const longest = Math.max(1, ...labels.map((label) => label.pieces.length));
+  const idAt = (start: number, length: number) => {
+    const part = pieces.slice(start, start + length);
+    if (length === 1) return matchOptionId(options, part[0].trim());
+    const exact = part.join("").trim();
+    return (
+      options.find((option) => option.label === exact) ?? labels.find((label) => keyOf(label.pieces) === keyOf(part))
+    )?.id;
+  };
+  const ids = new Set<string>();
+  for (let start = 0; start < pieces.length; ) {
+    let length = Math.min(longest, pieces.length - start);
+    while (length > 1 && !idAt(start, length)) length -= 2;
+    const id = idAt(start, length);
+    const piece = pieces[start].trim();
+    if (id) ids.add(id);
+    else if (piece) return { ok: false, unknown: piece };
+    start += length + 1;
+  }
+  return { ok: true, ids: [...ids] };
 }
 
 function nameWordKey(word: string): string {

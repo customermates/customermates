@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
-import { Send, Loader2, Check, ChevronDown, Paperclip, Smile } from "lucide-react";
+import { Send, Check, ChevronDown, Paperclip, Smile } from "lucide-react";
 import { Action, Resource } from "@/generated/prisma";
 
 import type { MessagingProvider } from "@/generated/prisma";
@@ -39,8 +39,11 @@ import {
   FOCUS_IN_FRAME_CLASS,
   FOCUS_OPENER_CLASS,
 } from "@/components/ui/focus-line";
-import { focusLost } from "@/components/ui/late-focus";
+import { focusLost, lateFocus, writesElsewhere } from "@/components/ui/late-focus";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { useAfterOverlayClose } from "@/components/ui/use-after-overlay-close";
+import { ButtonSpinner } from "@/components/ui/spinner";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/core/utils/cn";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useTouchInput } from "@/hooks/use-touch-input";
@@ -134,12 +137,14 @@ export const ThreadReplyComposer = observer(
     const initializedThreadId = useRef<string | null>(null);
     const mounted = useRef(false);
     const [emojiOpen, setEmojiOpen] = useState(false);
+    const { defer: keepFocusInMessage, onCloseAutoFocus: onEmojiCloseAutoFocus } = useAfterOverlayClose();
     const isEmail = isEmailProvider(provider);
     const { cursorVersion } = threadComposeStore;
-    const isOwn = threadComposeStore.belongsTo(threadId);
-    const isOpen = isOwn && threadComposeStore.isOpen;
+    const isOwn = bare || threadComposeStore.belongsTo(threadId);
+    const isOpen = isOwn && (bare || threadComposeStore.isOpen);
     const isLent = !isOwn && (threadComposeStore.isDetachedNewThread || Boolean(recordWorkspaceStore.editor?.isOpen));
-    const shown = useRef({ isOpen: isOpen && threadComposeStore.form.threadId === threadId, cursorVersion });
+    const wasOpen = bare ? !threadComposeStore.hasComposedContent : threadComposeStore.form.threadId === threadId;
+    const shown = useRef({ isOpen: isOpen && wasOpen, cursorVersion });
 
     useEffect(() => {
       mounted.current = true;
@@ -150,6 +155,7 @@ export const ThreadReplyComposer = observer(
     }, [threadComposeStore]);
 
     function insertEmoji(emoji: string) {
+      keepFocusInMessage(() => undefined);
       if (threadComposeStore.isEmail) {
         emailEditorRef.current?.insertText(emoji);
         setEmojiOpen(false);
@@ -161,16 +167,15 @@ export const ThreadReplyComposer = observer(
       const start = el?.selectionStart ?? current.length;
       const end = el?.selectionEnd ?? current.length;
 
+      const moveFocus = lateFocus();
       threadComposeStore.onChange("body", current.slice(0, start) + emoji + current.slice(end));
       setEmojiOpen(false);
 
-      requestAnimationFrame(() => {
+      moveFocus(() => {
         const node = document.getElementById("inbox-reply-input") as HTMLTextAreaElement | null;
-        if (!node) return;
-
-        node.focus();
         const caret = start + emoji.length;
-        node.setSelectionRange(caret, caret);
+        node?.setSelectionRange(caret, caret);
+        return node;
       });
     }
 
@@ -231,12 +236,14 @@ export const ThreadReplyComposer = observer(
       shown.current = { isOpen, cursorVersion };
       if (!isOwn || (!opened && !asked)) return;
       const composer = composerRef.current;
-      if (!focusLost(composer) && !composer?.contains(document.activeElement)) return;
+      const mayMove = bare && opened ? !writesElsewhere(composer) : focusLost(composer);
+      if (!mayMove && !composer?.contains(document.activeElement)) return;
+      if (composer?.closest('[data-state="closed"]')) return;
       if (!isOpen) {
         replyButtonRef.current?.focus();
         return;
       }
-      if (touchInput && (isEmail || !opened)) return;
+      if (touchInput && (bare || isEmail || !opened)) return;
       if (isEmail) {
         emailEditorRef.current?.focus();
         return;
@@ -244,9 +251,9 @@ export const ThreadReplyComposer = observer(
       const field = composer?.querySelector("textarea");
       field?.focus();
       if (opened) field?.setSelectionRange(field.value.length, field.value.length);
-    }, [isOwn, isOpen, cursorVersion, touchInput, isEmail]);
+    }, [bare, isOwn, isOpen, cursorVersion, touchInput, isEmail]);
 
-    useBottomBarClearance(composerRef, isOpen && !isEmail);
+    useBottomBarClearance(composerRef, isOpen && !bare && !isEmail);
 
     function handleKeyDown(event: React.KeyboardEvent<HTMLTextAreaElement>) {
       if (isShortcutPress(event.nativeEvent, "save")) {
@@ -543,31 +550,48 @@ export const ThreadReplyComposer = observer(
               }}
             />
 
-            <Button
-              aria-label={t("Inbox.compose.attachFiles")}
-              disabled={isLoading}
-              size="icon-sm"
-              type="button"
-              variant="secondary"
-              onClick={() => fileInputRef.current?.click()}
-            >
-              <Paperclip className="size-4" />
-            </Button>
-
-            <Popover open={emojiOpen && !isLoading} onOpenChange={setEmojiOpen}>
-              <PopoverTrigger asChild>
+            <Tooltip>
+              <TooltipTrigger asChild>
                 <Button
-                  aria-label={t("Inbox.compose.emojiPicker")}
+                  aria-label={t("Inbox.compose.attachFiles")}
                   disabled={isLoading}
                   size="icon-sm"
                   type="button"
                   variant="secondary"
+                  onClick={() => fileInputRef.current?.click()}
                 >
-                  <Smile className="size-4" />
+                  <Paperclip className="size-4" />
                 </Button>
-              </PopoverTrigger>
+              </TooltipTrigger>
 
-              <PopoverContent align="start" aria-label={t("Inbox.compose.emojiPicker")} className="w-auto p-1.5">
+              <TooltipContent>{t("Inbox.compose.attachFiles")}</TooltipContent>
+            </Tooltip>
+
+            <Popover open={emojiOpen && !isLoading} onOpenChange={setEmojiOpen}>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <PopoverTrigger asChild>
+                    <Button
+                      aria-label={t("Inbox.compose.emojiPicker")}
+                      disabled={isLoading}
+                      size="icon-sm"
+                      type="button"
+                      variant="secondary"
+                    >
+                      <Smile className="size-4" />
+                    </Button>
+                  </PopoverTrigger>
+                </TooltipTrigger>
+
+                <TooltipContent>{t("Inbox.compose.emojiPicker")}</TooltipContent>
+              </Tooltip>
+
+              <PopoverContent
+                align="start"
+                aria-label={t("Inbox.compose.emojiPicker")}
+                className="w-auto p-1.5"
+                onCloseAutoFocus={onEmojiCloseAutoFocus}
+              >
                 <div className="grid grid-cols-8 gap-0.5">
                   {COMPOSER_EMOJIS.map((emoji) => (
                     <button
@@ -607,24 +631,30 @@ export const ThreadReplyComposer = observer(
               type="submit"
               onMouseDown={isEmail ? undefined : (event) => event.preventDefault()}
             >
-              {isLoading ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
+              {isLoading ? <ButtonSpinner className="size-4" /> : <Send className="size-4" />}
 
               <span>{t("Inbox.compose.send")}</span>
             </Button>
 
             {(!isLinkedin || !isNewThread || linkedinProduct === "classic") && (
               <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    aria-label={t("Inbox.compose.moreSendOptions")}
-                    className="border-primary-foreground/20 rounded-l-none border-l px-1.5"
-                    disabled={isLoading || senderUnavailable}
-                    size="sm"
-                    type="button"
-                  >
-                    <ChevronDown className="size-4" />
-                  </Button>
-                </DropdownMenuTrigger>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        aria-label={t("Inbox.compose.moreSendOptions")}
+                        className="border-primary-foreground/20 rounded-l-none border-l px-1.5"
+                        disabled={isLoading || senderUnavailable}
+                        size="sm"
+                        type="button"
+                      >
+                        <ChevronDown className="size-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                  </TooltipTrigger>
+
+                  <TooltipContent>{t("Inbox.compose.moreSendOptions")}</TooltipContent>
+                </Tooltip>
 
                 <DropdownMenuContent align="end" className="min-w-40">
                   <DropdownMenuItem
@@ -643,7 +673,7 @@ export const ThreadReplyComposer = observer(
       </AppForm>
     );
 
-    if (bare) return form;
+    if (bare) return <div ref={composerRef}>{form}</div>;
 
     return (
       <div ref={composerRef} className="bg-background shrink-0 px-4 pt-2 pb-4">

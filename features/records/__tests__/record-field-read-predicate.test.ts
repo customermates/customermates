@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
 
 import { createCrmPreset, presetId } from "../crm-preset";
-import { fieldReadPredicate } from "../record-query";
+import { fieldReadPredicate } from "../record-read-predicate";
 
 const companyId = randomUUID();
 const userId = randomUUID();

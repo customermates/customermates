@@ -92,6 +92,16 @@ describe("solution demo workspaces", { timeout: 60_000 }, () => {
     },
   );
 
+  it("puts no invented company at a street where somebody may live or work", () => {
+    for (const [index, { workspace }] of plans.entries()) {
+      const streets = [...JSON.stringify(built(index).data).matchAll(/"street":("[^"]*"|null)/g)].map(
+        (match) => match[1],
+      );
+      expect(streets.length, workspace.slug).toBeGreaterThan(0);
+      expect(new Set(streets), workspace.slug).toEqual(new Set(["null"]));
+    }
+  });
+
   it("replaces the former demo names in every workspace", () => {
     for (const { workspace, content } of plans) {
       const text = JSON.stringify(content);

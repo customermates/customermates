@@ -8,6 +8,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const harness = vi.hoisted(() => ({
   showConfirmation: vi.fn(),
+  report: vi.fn(),
+  readStats: vi.fn((): Promise<unknown> => new Promise(() => {})),
+  readTags: vi.fn((): Promise<unknown> => new Promise(() => {})),
   updateEnterpriseFileStorage: vi.fn(() => Promise.resolve(true)),
   passThrough: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
 }));
@@ -41,10 +44,14 @@ vi.mock("../../use-operator-chip-options", () => ({
 }));
 vi.mock("../../operator-chip-select", () => ({ OperatorChipSelect: () => null }));
 vi.mock("../../../workspaces/actions", () => ({
-  getOperatorWorkspaceStatsAction: () => new Promise(() => {}),
+  getOperatorWorkspaceStatsAction: harness.readStats,
   getOperatorBillingUsageAction: () => new Promise(() => {}),
 }));
-vi.mock("../../../actions", () => ({ getOperatorWorkspaceTagsAction: () => new Promise(() => {}) }));
+vi.mock("../../../actions", () => ({ getOperatorWorkspaceTagsAction: harness.readTags }));
+vi.mock("@/core/errors/report-application-error", () => ({
+  reportApplicationError: harness.report,
+  runUserAction: (action: () => unknown) => void action(),
+}));
 vi.mock("@/components/modal/app-modal", () => ({ AppModal: harness.passThrough }));
 vi.mock("@/components/modal/confirm-dialog", () => ({ ConfirmDialog: () => null }));
 vi.mock("@/components/forms/unsaved-changes-bar", () => ({
@@ -67,17 +74,24 @@ vi.mock("@/components/forms/form-number-input", () => ({
   FormNumberInput: ({
     id,
     value,
+    error,
     onValueChange,
   }: {
     id: string;
     value?: number;
+    error?: string;
     onValueChange: (value: number | undefined) => void;
   }) => (
-    <input
-      id={id}
-      value={value ?? ""}
-      onChange={(event) => onValueChange(event.target.value ? Number(event.target.value) : undefined)}
-    />
+    <>
+      <input
+        aria-invalid={Boolean(error)}
+        id={id}
+        value={value ?? ""}
+        onChange={(event) => onValueChange(event.target.value ? Number(event.target.value) : undefined)}
+      />
+
+      <p data-error-of={id}>{error}</p>
+    </>
   ),
 }));
 vi.mock("@/components/ui/input", () => ({ Input: () => null }));
@@ -93,6 +107,7 @@ vi.mock("@/components/ui/skeleton", () => ({ Skeleton: () => null }));
 
 import { OperatorWorkspaceModal } from "../operator-workspace-modal";
 
+const OTHER_ID = "00000000-0000-4000-8000-000000000003";
 const GIB = 1024 ** 3;
 const WORKSPACE: OperatorWorkspaceRowDto = {
   id: "00000000-0000-4000-8000-000000000001",
@@ -144,6 +159,7 @@ function save(): HTMLButtonElement {
 beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   harness.showConfirmation.mockReset();
+  harness.report.mockClear();
   harness.updateEnterpriseFileStorage.mockClear();
   container = document.createElement("div");
   document.body.append(container);
@@ -176,4 +192,36 @@ describe("OperatorWorkspaceModal", () => {
     type("operator-modal-file-storage", "5");
     expect(container.querySelector("#operator-modal-save")).toBeNull();
   });
+
+  it.each([
+    ["operator-modal-allowance", "0", "Validation.numberTooSmall"],
+    ["operator-modal-allowance", "", "Common.errors.mustNotBeBlank"],
+    ["operator-modal-file-storage", "0.5", "Validation.wholeNumberExpected"],
+  ])("says at the field why %s cannot be %s, and lets go once it is right", (id, wrong, reason) => {
+    const said = () => container.querySelector(`[data-error-of="${id}"]`)?.textContent;
+    type(id, wrong);
+    expect(said()).toBe("");
+
+    act(() => save().click());
+    expect(harness.showConfirmation).not.toHaveBeenCalled();
+    expect(said()).toContain(reason);
+    expect(input(id).getAttribute("aria-invalid")).toBe("true");
+
+    type(id, "8");
+    expect(said()).toBe("");
+    act(() => save().click());
+    expect(harness.showConfirmation).toHaveBeenCalledTimes(1);
+  });
+});
+
+it("reports that the tags and the figures of the workspace could not be read", async () => {
+  const failures = [new Error("tags"), new Error("figures")];
+  harness.readTags.mockRejectedValueOnce(failures[0]);
+  harness.readStats.mockRejectedValueOnce(failures[1]);
+  await act(async () => {
+    root.render(<OperatorWorkspaceModal workspace={{ ...WORKSPACE, id: OTHER_ID }} onClose={() => {}} />);
+    await Promise.resolve();
+  });
+  expect(harness.report.mock.calls.flat()).toEqual(expect.arrayContaining(failures));
+  expect(harness.report).toHaveBeenCalledTimes(2);
 });

@@ -67,7 +67,7 @@ export const AutomationRuleStepEditor = observer(function AutomationRuleStepEdit
   if (kind !== "effect" || !effect) return null;
   return (
     <AutomationEffectFields
-      canOpenAgentSettings={store.canOpenAgentSettings}
+      canSetUpRuntime={store.canSetUpRuntime}
       effect={effect}
       flagged={store.isFlagged(`effects.${index}`)}
       model={model}

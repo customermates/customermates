@@ -73,6 +73,40 @@ describe("record channel suggestions", () => {
     expect(store.mergedCandidates).toEqual([]);
     expect(store.open).toBe(false);
   });
+  it("shows what it finds while the record is being saved, and searches again when asked", async () => {
+    const conversations = deferred<unknown>(),
+      profile = deferred<unknown>();
+    mocks.search.mockReturnValue(conversations.promise);
+    mocks.resolve.mockReturnValue(profile.promise);
+    const { store, editor } = fixture();
+    store.setOpen(true);
+    store.setQuery("https://www.linkedin.com/in/person");
+    await vi.advanceTimersByTimeAsync(600);
+    editor.isDisabled = true;
+    conversations.resolve({ ok: true, data: [candidate] });
+    profile.resolve({ ok: false });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(store).toMatchObject({ isSearching: false, isResolving: false, searchError: true });
+    expect(store.mergedCandidates).toEqual([{ candidate, source: "conversation" }]);
+    mocks.search.mockClear();
+    await store.retrySearch();
+    await vi.advanceTimersByTimeAsync(600);
+    expect(mocks.search).toHaveBeenCalledOnce();
+    expect(store.mergedCandidates).toHaveLength(1);
+  });
+  it("adds nothing when the record is being saved before the channel is checked", async () => {
+    const { store, editor, changed } = fixture();
+    const pending = deferred<unknown>();
+    mocks.check.mockReturnValueOnce(pending.promise);
+    store.setOpen(true);
+    store.setQuery(candidate.value);
+    const adding = store.selectCandidate(candidate);
+    editor.isDisabled = true;
+    pending.resolve({ ok: true, data: { available: true } });
+    await adding;
+    expect(changed).not.toHaveBeenCalled();
+    expect(store.query).toBe(candidate.value);
+  });
   it("keeps a manually entered channel available without inbox access or provider calls", async () => {
     const { store, changed } = fixture(false);
     store.setOpen(true);

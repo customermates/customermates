@@ -91,7 +91,7 @@ export function EntityDetailPanels({
         aria-label={hasTabs && isSplit ? panel.label : undefined}
         aria-labelledby={hasTabs && !isSplit ? `${id}-tab-${panel.key}` : undefined}
         className={cn(
-          "min-w-0 flex-col bg-background",
+          "min-w-0 scroll-pb-[var(--unsaved-changes-bar-space,0px)] flex-col bg-background",
           FOCUS_EDGE_CLASS,
           selectedPanel === panel.key ? "flex" : "hidden",
           "@6xl/detail:flex @6xl/detail:min-h-0 @6xl/detail:overflow-x-hidden @6xl/detail:overflow-y-auto",
@@ -109,7 +109,7 @@ export function EntityDetailPanels({
     <div className="@container/detail flex min-h-0 w-full flex-1 flex-col">
       {summary}
 
-      <div className="animate-page-result-in flex min-h-0 w-full flex-1 scroll-pt-12 flex-col overflow-y-auto motion-reduce:animate-none @6xl/detail:overflow-y-visible">
+      <div className="animate-page-result-in flex min-h-0 w-full flex-1 scroll-pt-12 scroll-pb-[var(--unsaved-changes-bar-space,0px)] flex-col overflow-y-auto motion-reduce:animate-none @6xl/detail:overflow-y-visible">
         {hasTabs && (
           <div
             ref={switcherRef}

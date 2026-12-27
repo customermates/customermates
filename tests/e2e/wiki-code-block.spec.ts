@@ -211,6 +211,57 @@ test("guards a draft in the page sheet and saves a new page through the shared b
   }
 });
 
+test("Tab passes through a page without changing it, and indents a list once somebody writes in it", async ({
+  page,
+  playwright,
+  database,
+  workspace,
+}) => {
+  desktopOnly("A phone has no tab key");
+  const { baseUrl } = localE2eEnvironment();
+  const { key } = await mintApiKey(database, workspace, "Wiki keyboard verification");
+  const api = await playwright.request.newContext({ baseURL: baseUrl, extraHTTPHeaders: { "x-api-key": key } });
+  try {
+    const created = await api.post("/api/v1/wiki/create", {
+      data: { pages: [{ title: "Shopping", markdown: "- Bread\n- Milk\n\nThank you." }] },
+    });
+    expect(created.ok()).toBe(true);
+    const [wikiPage] = z.array(Page.pick({ id: true })).parse(await created.json());
+    await page.goto(appPath(workspace.slug, `/wiki?page=${wikiPage.id}`));
+    const text = page.locator(".tiptap");
+    const bar = page.locator('[data-slot="unsaved-changes-bar"]');
+    const title = page.getByRole("textbox", { name: englishMessages.Wiki.pageTitle, exact: true });
+    await expect(text).toContainText("Milk");
+    const goThrough = async (tab: "Shift+Tab" | "Tab") => {
+      for (let stop = 0; stop < 20; stop++) {
+        await page.keyboard.press(tab);
+        if (await text.evaluate((element) => element === document.activeElement)) break;
+      }
+      await expect(text).toBeFocused();
+      await page.keyboard.press(tab);
+      await expect(text).not.toBeFocused();
+    };
+    await title.focus();
+    await goThrough("Tab");
+    await goThrough("Shift+Tab");
+    await expect(bar).toHaveCount(0);
+
+    await caretToEnd(text.getByText("Milk"));
+    await page.keyboard.press("Escape");
+    await expect(title).toBeVisible();
+    await page.keyboard.press("Tab");
+    await expect(text).not.toBeFocused();
+    await expect(bar).toHaveCount(0);
+
+    await caretToEnd(text.getByText("Milk"));
+    await page.keyboard.press("Tab");
+    await expect(text.locator("li li")).toHaveText("Milk");
+    await expect(bar).toBeVisible();
+  } finally {
+    await api.dispose();
+  }
+});
+
 test("takes text at the cursor while a page is being saved and after it", async ({ page, database, workspace }) => {
   desktopOnly("A touch device locks the text while a page is being saved, so that its keyboard closes.");
   const actions = "app/[locale]/(protected)/w/[workspace]/wiki/actions.ts";

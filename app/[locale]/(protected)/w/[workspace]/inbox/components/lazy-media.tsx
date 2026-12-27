@@ -5,12 +5,13 @@ import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Ban, Loader2, RotateCw } from "lucide-react";
+import { Ban, RotateCw } from "lucide-react";
 
 import { formatRetryAfter } from "@/ee/messaging/retry-after";
 import { cn } from "@/core/utils/cn";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { localizedContentHref } from "@/components/shared/app-link";
+import { ButtonSpinner } from "@/components/ui/spinner";
 
 export const MESSAGING_RATE_LIMITS_DOCS_PATH = "/docs/messaging-rate-limits";
 
@@ -96,7 +97,7 @@ export function LazyMedia({ src, className, children }: Props) {
 
       {state === "loading" && (
         <div className="bg-placeholder absolute inset-0 flex items-center justify-center">
-          <Loader2 className="text-muted-foreground size-5 animate-spin" />
+          <ButtonSpinner className="text-muted-foreground size-5" />
         </div>
       )}
 

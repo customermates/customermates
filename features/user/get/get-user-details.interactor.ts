@@ -6,12 +6,8 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
-import {
-  StoredDisplayLanguageSchema,
-  StoredFormattingLocaleSchema,
-  normalizeStoredDisplayLanguage,
-  normalizeStoredFormattingLocale,
-} from "@/i18n/user-locale";
+import { normalizeStoredDisplayLanguage, normalizeStoredFormattingLocale } from "@/i18n/user-locale";
+import { StoredDisplayLanguageSchema, StoredFormattingLocaleSchema } from "@/features/user/user.schema";
 
 export const UserDetailsDtoSchema = z.object({
   id: z.string(),

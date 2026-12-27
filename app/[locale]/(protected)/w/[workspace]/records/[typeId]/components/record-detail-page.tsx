@@ -17,6 +17,7 @@ import { recordDisplayName } from "@/features/records/record-display-name";
 import { recordPanelsP13nId } from "./record-panels-personalization";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 import { useApplyOnChange } from "@/hooks/use-apply-on-change";
+import { useOpenedTitle } from "@/hooks/use-opened-title";
 import { useNavigationGuard } from "@/components/modal/use-navigation-guard";
 
 const RecordDetailPageContent = observer(function RecordDetailPage({
@@ -63,6 +64,7 @@ const RecordDetailPageContent = observer(function RecordDetailPage({
   const name = store.record
     ? recordDisplayName(store.titleResult, type?.label, t)
     : (type?.label ?? t("RecordModel.record"));
+  useOpenedTitle(name, type?.pluralLabel ?? t("RecordModel.records"));
   const avatar = store.presentation.model.capabilities.find(
     (binding) => binding.kind === "avatar" && binding.typeId === type?.id,
   );

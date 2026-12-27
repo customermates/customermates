@@ -3,11 +3,12 @@
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
-import { Link2, Loader2, Send } from "lucide-react";
+import { Link2, Send } from "lucide-react";
 
 import { FOCUS_CARD_CLASS } from "@/components/ui/focus-line";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { cn } from "@/core/utils/cn";
 import { CopyableCode } from "@/components/shared/copyable-code";
 import { useRootStore } from "@/core/stores/root-store.provider";
@@ -32,7 +33,7 @@ const InviteLink = observer(() => {
 
       {isLoadingToken ? (
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Loader2 className="size-4 animate-spin" />
+          <ButtonSpinner className="size-4" />
 
           {t("OnboardingWizard.invite.loadingLink")}
         </div>

@@ -620,13 +620,12 @@ export class PrismaRoutineRepo
           triggerFilters: [],
           debounceSeconds: input.debounceSeconds,
           nextRunAt: enabled && scheduled ? resolveNextRunAt({ cronExpression, timezone }, now) : null,
-          disabledReason:
-            input.enabled === true
-              ? null
-              : input.enabled === false
-                ? ROUTINE_DISABLED_REASON_OWNER_PAUSED
-                : existing.disabledReason,
-          ...(input.enabled === undefined ? {} : { pausedByPlanAt: null }),
+          disabledReason: enabled
+            ? null
+            : existing.enabled
+              ? ROUTINE_DISABLED_REASON_OWNER_PAUSED
+              : existing.disabledReason,
+          ...(enabled || existing.enabled ? { pausedByPlanAt: null } : {}),
         },
       });
 

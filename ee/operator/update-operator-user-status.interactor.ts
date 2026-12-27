@@ -2,6 +2,7 @@ import type { OperatorRepo } from "./operator.repo";
 import type { OperatorUserDetailDto, UpdateOperatorUserStatusData } from "./operator.schema";
 import type { Validated } from "@/core/validation/validation.utils";
 import type { ReleaseOwnerRoutinesInteractor } from "@/ee/routines/release-owner-routines.interactor";
+import type { WelcomeEmailDispatcher } from "@/ee/lifecycle/welcome-email-dispatcher";
 
 import { Status } from "@/generated/prisma";
 
@@ -17,6 +18,7 @@ export class UpdateOperatorUserStatusInteractor {
   constructor(
     private readonly repo: OperatorRepo,
     private readonly releaseOwnerRoutines: ReleaseOwnerRoutinesInteractor,
+    private readonly welcomeEmail: Pick<WelcomeEmailDispatcher, "dispatch">,
   ) {}
 
   @Validate(UpdateOperatorUserStatusSchema)
@@ -31,8 +33,8 @@ export class UpdateOperatorUserStatusInteractor {
     if (result === "notFound") return failNotFound(CustomErrorCode.userNotFound);
     if (result === "unavailable") return failUnavailable(CustomErrorCode.operatorUnavailable);
 
-    if (result.status !== Status.active)
-      await this.releaseOwnerRoutines.invoke({ companyId: result.companyId, ownerUserId: data.userId });
+    if (result.status === Status.active) this.welcomeEmail.dispatch(data.userId);
+    else await this.releaseOwnerRoutines.invoke({ companyId: result.companyId, ownerUserId: data.userId });
 
     return { ok: true, data: result };
   }

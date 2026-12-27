@@ -46,6 +46,7 @@ test("a person withdraws a pending request from the waiting screen and the admin
     const admin = await signInLogin(browser, database, inviter, testInfo);
     try {
       await admin.page.goto(appPath(inviter.slug, "/dashboard"));
+      await openSidebar(admin.page);
       await expect(workspaceMenu(admin.page)).toHaveAttribute("aria-label", /1 member waiting for approval/);
       await admin.page.goto(appPath(inviter.slug, "/settings/members"));
       await expect(memberItem(admin.page, "Jonas Keller")).toContainText(

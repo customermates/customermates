@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
+
 import { notFound } from "next/navigation";
 
 import { ProtectedFrame } from "./protected-frame";
 
+import { APP_TITLE } from "@/core/navigation/next/page-title";
 import { isWorkspaceSlugSegment } from "@/core/navigation/workspace-paths";
 import { rememberRequestedWorkspace } from "@/features/workspace/next/workspace-visit";
+
+export const metadata: Metadata = { title: APP_TITLE };
 
 type Props = {
   children: React.ReactNode;

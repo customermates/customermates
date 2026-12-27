@@ -6,6 +6,7 @@ import { isObservable } from "mobx";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { noAgentRuntimes } from "@/features/automation-rules/agent-runtime-availability";
+import { AGENT_RUNTIMES } from "@/features/automation-rules/automation-rule.schema";
 import { Action, Resource } from "@/generated/prisma";
 
 const actions = vi.hoisted(() => ({
@@ -243,8 +244,12 @@ describe("AutomationBuilderStore", () => {
     expect(member.isReadOnly).toBe(false);
   });
 
-  it("knows whether the member can open Settings, Agents, which needs workspace settings", () => {
-    const granted = new Set<string>([`${Resource.routines}:${Action.create}`]);
+  it("knows which way of running an agent the member can set up, not only look at", () => {
+    const granted = new Set<string>([
+      `${Resource.routines}:${Action.create}`,
+      `${Resource.company}:${Action.readOwn}`,
+      `${Resource.company}:${Action.readAll}`,
+    ]);
     const store = new AutomationBuilderStore({
       userStore: {
         user: { id: "u", role: { isSystemRole: false } },
@@ -253,9 +258,10 @@ describe("AutomationBuilderStore", () => {
       localeStore: { getTranslation: (key: string) => key },
     } as unknown as RootStore);
 
-    expect(store.canOpenAgentSettings).toBe(false);
-    granted.add(`${Resource.company}:${Action.readAll}`);
-    expect(store.canOpenAgentSettings).toBe(true);
+    const settable = () => AGENT_RUNTIMES.filter(store.canSetUpRuntime);
+    expect(settable()).toEqual(["runner"]);
+    granted.add(`${Resource.company}:${Action.update}`);
+    expect(settable()).toEqual(["mate", "ownKey", "runner"]);
   });
 
   it("lets an admin pause someone else's rule through the enable action, and only pause it", async () => {

@@ -23,7 +23,7 @@ A lista por provedor é mantida pelo Customermates e mostra os modelos dos prove
 
 - **Anthropic:** Claude Sonnet 5.5 (o padrão), Claude Opus 5.5, Claude Haiku 5.5 e Claude Haiku 4.5.
 - **OpenAI:** GPT-6.1 Terra (o padrão), GPT-6.2 Sol e GPT-6 Luna.
-- **Google:** Gemini 2.5 Flash (o padrão), Gemini 2.5 Pro e Gemini 2.5 Flash-Lite.
+- **Google:** Gemini 3.5 Flash-Lite (o padrão), Gemini 3.8 Flash e Gemini 2.5 Flash-Lite.
 
 Uma etapa salva sem modelo mantém a partir de então o modelo padrão da única chave de provedor do espaço de trabalho. Com várias chaves a etapa precisa de um modelo, para que remover uma chave nunca mova uma etapa para outro provedor. Quando o modelo de uma etapa ou de uma chave não é mais oferecido, a execução usa o sucessor e informa isso na transcrição. O Customermates nunca pede um login do Claude Pro ou Max: o runtime com chave própria funciona apenas com uma chave de API do console do provedor.
 
@@ -37,7 +37,7 @@ Uma execução tem dois limites: no máximo 25 chamadas de ferramentas e 10 minu
 
 **Execuções recentes dos agentes** na página **Agentes** lista as 25 execuções mais recentes. Cada linha mostra o status como um ponto colorido, o nome da automação, o resultado ou o motivo da falha, onde a execução aconteceu e, no computador, a data e a hora. Clique em uma execução para ler a transcrição: a instrução, cada ferramenta chamada com um breve resumo dos argumentos, um breve resumo de cada resultado e o relatório final.
 
-Para ver execuções mais antigas, clique em **Todas as execuções em Automações**, abra a automação e escolha **Execuções**. Em uma execução dessa lista, **Mostrar a execução do agente** abre o status e a transcrição da etapa de agente. O status é **Na fila**, **Iniciando**, **Em andamento**, **Concluída**, **Falhou**, **Tempo esgotado** ou **Cancelada**.
+Para ver execuções mais antigas, clique em **Todas as execuções em Automações**, abra a automação e escolha **Execuções**. Em uma execução dessa lista, **Mostrar a execução do agente** abre o status e a transcrição da etapa de agente. O status é **Na fila**, **Iniciando**, **Em andamento**, **Bem-sucedida**, **Falhou**, **Tempo esgotado** ou **Cancelada**.
 
 As execuções são guardadas por 90 dias. Quem vê todas as automações vê todas as execuções, os demais veem as das próprias automações. A instrução, a transcrição e o relatório final de uma execução são mostrados apenas ao proprietário da automação e aos administradores; as demais pessoas que veem a execução veem o status, onde ela aconteceu e quando.
 

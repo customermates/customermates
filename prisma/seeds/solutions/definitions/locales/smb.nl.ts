@@ -5,8 +5,8 @@ export const nl: Strings = {
   company: "Havenlaan IT",
   website: "https://havenlaan-it.example",
   phones: {
-    mobile: { templates: ["+31 6 0000 0###"], start: 0 },
-    office: { templates: ["+31 20 000 0###"], start: 0 },
+    mobile: { templates: ["+49 30 23125 0##"], start: 0 },
+    office: { templates: ["+49 30 23125 4##"], start: 0 },
   },
   accounts: ["google", "linkedin", "whatsapp", "instagram", "telegram", "outlook"],
   threadAccounts: {
@@ -98,7 +98,6 @@ export const nl: Strings = {
   },
   addresses: {
     kessler: address({
-      street: "Maliebaan 22",
       postalCode: "3581 CP",
       city: "Utrecht",
       countryCode: "nl",
@@ -106,7 +105,6 @@ export const nl: Strings = {
       lon: 5.131,
     }),
     brookfield: address({
-      street: "Nobelstraat 14",
       postalCode: "3512 EP",
       city: "Utrecht",
       countryCode: "nl",
@@ -114,7 +112,6 @@ export const nl: Strings = {
       lon: 5.121,
     }),
     maple: address({
-      street: "Langegracht 22",
       postalCode: "3811 BT",
       city: "Amersfoort",
       countryCode: "nl",
@@ -122,7 +119,6 @@ export const nl: Strings = {
       lon: 5.389,
     }),
     northgate: address({
-      street: "Newtonbaan 10",
       postalCode: "3439 NK",
       city: "Nieuwegein",
       countryCode: "nl",
@@ -130,7 +126,6 @@ export const nl: Strings = {
       lon: 5.085,
     }),
     riverside: address({
-      street: "Kanaalstraat 76",
       postalCode: "3531 CG",
       city: "Utrecht",
       countryCode: "nl",
@@ -138,7 +133,6 @@ export const nl: Strings = {
       lon: 5.101,
     }),
     alder: address({
-      street: "Slotlaan 30",
       postalCode: "3701 CH",
       city: "Zeist",
       countryCode: "nl",
@@ -146,7 +140,6 @@ export const nl: Strings = {
       lon: 5.232,
     }),
     harbourview: address({
-      street: "Herengracht 27",
       postalCode: "1398 AM",
       city: "Muiden",
       countryCode: "nl",
@@ -154,7 +147,6 @@ export const nl: Strings = {
       lon: 5.07,
     }),
     summit: address({
-      street: "Meidoornkade 14",
       postalCode: "3992 AG",
       city: "Houten",
       countryCode: "nl",
@@ -162,7 +154,6 @@ export const nl: Strings = {
       lon: 5.166,
     }),
     willow: address({
-      street: "Twijnstraat 18",
       postalCode: "3511 ZH",
       city: "Utrecht",
       countryCode: "nl",
@@ -170,7 +161,6 @@ export const nl: Strings = {
       lon: 5.122,
     }),
     cobalt: address({
-      street: "Oudkerkhof 12",
       postalCode: "3512 GH",
       city: "Utrecht",
       countryCode: "nl",
@@ -178,7 +168,6 @@ export const nl: Strings = {
       lon: 5.122,
     }),
     pinecrest: address({
-      street: "Van Weedestraat 18",
       postalCode: "3761 EA",
       city: "Soest",
       countryCode: "nl",
@@ -186,7 +175,6 @@ export const nl: Strings = {
       lon: 5.292,
     }),
     oakridge: address({
-      street: "Julianalaan 30",
       postalCode: "3722 AB",
       city: "Bilthoven",
       countryCode: "nl",

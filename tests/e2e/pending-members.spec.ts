@@ -26,6 +26,7 @@ test("counts a member waiting for approval on the workspace menu and Members, an
   const recordsBefore = await records();
 
   await page.goto(appPath(workspace.slug, "/dashboard"));
+  await openSidebar(page);
   await expect(workspaceMenu(page)).toHaveAttribute("aria-label", /, 1 member waiting for approval$/);
   const menu = await openMenu(page, "#nav-workspace-menu");
   const members = menu.getByRole("menuitem", { name: /^Members/ });
@@ -53,6 +54,7 @@ test("counts a member waiting for approval on the workspace menu and Members, an
     .toBe("active");
 
   await page.goto(appPath(workspace.slug, "/dashboard"));
+  await openSidebar(page);
   await expect(workspaceMenu(page)).not.toHaveAttribute("aria-label", /waiting for approval/);
   expect(await records()).toBe(recordsBefore);
   expect(errors).toEqual([]);

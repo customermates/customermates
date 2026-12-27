@@ -227,6 +227,33 @@ describe("xlsx value parsing", () => {
     ).toEqual(["2026-01-05T09:30:15.000Z", "2026-01-05T09:30:15.123Z", "2026-01-05T09:30:15.000Z"]);
   });
 
+  it("refuses a date cell whose year has no four digits and goes on with the others", () => {
+    const late = new Date(Date.UTC(12000, 1, 3));
+    const early = new Date("0001-01-01T00:00:00Z");
+    const last = new Date(Date.UTC(9999, 11, 31));
+    for (const field of [fields.start, fields.kickoff]) {
+      expect(column([late, early], field, "en"), field.label).toEqual([
+        `invalidDate: ${late.toISOString()}`,
+        `invalidDate: ${early.toISOString()}`,
+      ]);
+    }
+    expect(column([last], fields.start, "en")).toEqual(["9999-12-31"]);
+    expect(column([last], fields.kickoff, "en")).toEqual(["9999-12-31T00:00:00.000Z"]);
+  });
+
+  it("refuses the last hours of the year 9999 where they fall into the next year", () => {
+    const lastMinute = new Date(Date.UTC(9999, 11, 31, 23, 59));
+    expect(parseXlsxFieldCell(lastMinute, fields.kickoff, null, "Europe/Berlin")).toEqual({
+      ok: true,
+      value: { kind: "dateTime", value: "9999-12-31T22:59:00.000Z" },
+    });
+    expect(parseXlsxFieldCell(lastMinute, fields.kickoff, null, "America/New_York")).toEqual({
+      ok: false,
+      code: "invalidDate",
+      value: lastMinute.toISOString(),
+    });
+  });
+
   it("reads a year of two digits as Excel does, from 1930 to 2029", () => {
     expect(column(["05.01.29", "31.12.30", "15.03.65", "05.01.26 09:30"], fields.start, "en")).toEqual([
       "2029-01-05",
@@ -299,6 +326,30 @@ describe("xlsx value parsing", () => {
       code: "unknownOption",
       value: "Gamma",
     });
+  });
+
+  it("finds a choice whose own label holds a comma, alone and among others", () => {
+    const option = (id: string, label: string) => ({ id, label, color: null, attributes: [] });
+    const regions = {
+      ...fields.tags,
+      options: [option("sweden", "Sweden"), option("dach", "Germany, Austria; Switzerland"), option("de", "Germany")],
+    };
+    const read = (text: string) => parseXlsxFieldCell(text, regions, null);
+    const chosen = (...ids: string[]) => ({ ok: true, value: { kind: "selectList", value: ids } });
+    expect(read("Germany, Austria; Switzerland")).toEqual(chosen("dach"));
+    expect(read("Sweden, germany,austria; switzerland; Germany")).toEqual(chosen("sweden", "dach", "de"));
+    expect(read("Germany, Sweden,")).toEqual(chosen("de", "sweden"));
+    expect(read("Germany, Austria")).toEqual({ ok: false, code: "unknownOption", value: "Austria" });
+  });
+
+  it("reads two choices where the cell could also name one, and takes the exact text of two that differ in case", () => {
+    const option = (id: string, label: string) => ({ id, label, color: null, attributes: [] });
+    const read = (text: string, ...labels: string[]) =>
+      parseXlsxFieldCell(text, { ...fields.tags, options: labels.map((label) => option(label, label)) }, null);
+    const chosen = (...ids: string[]) => ({ ok: true, value: { kind: "selectList", value: ids } });
+    expect(read("Germany, Austria", "Germany", "Austria", "Germany, Austria")).toEqual(chosen("Germany", "Austria"));
+    expect(read("Sales, EU", "Sales, EU", "sales, eu")).toEqual(chosen("Sales, EU"));
+    expect(read("sales, eu", "Sales, EU", "sales, eu")).toEqual(chosen("sales, eu"));
   });
 
   it("reads booleans in several languages", () => {

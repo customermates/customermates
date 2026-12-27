@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import type { SVGProps } from "react";
 
 import { Icon } from "@/components/shared/icon";
+import { SPIN_CLASS } from "@/components/ui/spinner";
 
 type Props = {
   icon: React.FC<SVGProps<SVGSVGElement>>;
@@ -32,10 +33,7 @@ export function NavLinkPendingIcon({ icon }: Props) {
       className="inline-flex shrink-0 items-center justify-center"
       data-navigation-pending={pending ? "true" : "false"}
     >
-      <Icon
-        className={pending ? "animate-spin motion-reduce:animate-none" : undefined}
-        icon={pending ? LoaderCircle : icon}
-      />
+      <Icon className={pending ? SPIN_CLASS : undefined} icon={pending ? LoaderCircle : icon} />
     </span>
   );
 }

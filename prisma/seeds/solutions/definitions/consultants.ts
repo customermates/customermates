@@ -216,19 +216,19 @@ const en = {
     wexford: ["Wexford Industrial Coatings", "Huddersfield", "wexford-coatings.example"],
   } satisfies Record<OrganizationKey, readonly [string, string, string]>,
   addresses: {
-    fairhaven: ["Attercliffe Road 214", "S4 7WZ", "South Yorkshire", 53.39542, -1.44021],
-    northwold: ["Pepper Road 9", "LS10 2RU", "West Yorkshire", 53.76398, -1.53125],
-    brightwater: ["Hulme Street 41", "M15 6AZ", "Greater Manchester", 53.47104, -2.24987],
-    calder: ["Bowling Back Lane 77", "BD4 8SX", "West Yorkshire", 53.78131, -1.73215],
-    ellison: ["Lenton Lane 18", "NG7 2PS", "Nottinghamshire", 52.93655, -1.17643],
-    greyfriars: ["Aston Hall Road 120", "B6 7FE", "West Midlands", 52.50751, -1.87298],
-    kestrel: ["Coldharbour Lane 6", "BS16 1EJ", "Bristol", 51.50021, -2.54912],
-    marlow: ["Troon Way 23", "LE4 9HA", "Leicestershire", 52.66274, -1.10311],
-    oakham: ["Ascot Drive 55", "DE24 8GW", "Derbyshire", 52.89993, -1.46121],
-    riverton: ["Hospital Fields Road 4", "YO10 4DZ", "North Yorkshire", 53.94471, -1.07335],
-    stanmore: ["King Street 88", "M2 4WQ", "Greater Manchester", 53.48127, -2.24534],
-    wexford: ["Leeds Road 310", "HD2 1YY", "West Yorkshire", 53.66512, -1.76303],
-  } satisfies Record<OrganizationKey, readonly [string, string, string, number, number]>,
+    fairhaven: ["S4 7WZ", "South Yorkshire", 53.39542, -1.44021],
+    northwold: ["LS10 2RU", "West Yorkshire", 53.76398, -1.53125],
+    brightwater: ["M15 6AZ", "Greater Manchester", 53.47104, -2.24987],
+    calder: ["BD4 8SX", "West Yorkshire", 53.78131, -1.73215],
+    ellison: ["NG7 2PS", "Nottinghamshire", 52.93655, -1.17643],
+    greyfriars: ["B6 7FE", "West Midlands", 52.50751, -1.87298],
+    kestrel: ["BS16 1EJ", "Bristol", 51.50021, -2.54912],
+    marlow: ["LE4 9HA", "Leicestershire", 52.66274, -1.10311],
+    oakham: ["DE24 8GW", "Derbyshire", 52.89993, -1.46121],
+    riverton: ["YO10 4DZ", "North Yorkshire", 53.94471, -1.07335],
+    stanmore: ["M2 4WQ", "Greater Manchester", 53.48127, -2.24534],
+    wexford: ["HD2 1YY", "West Yorkshire", 53.66512, -1.76303],
+  } satisfies Record<OrganizationKey, readonly [string, string, number, number]>,
   contacts: {
     helen: ["Helen", "Ashworth", "Chief executive"],
     martin: ["Martin", "Pryce", "Operations director"],
@@ -1021,18 +1021,18 @@ const de: Strings = {
     wexford: ["Weißach Industrielacke GmbH", "Göppingen", "weissach-lacke.example"],
   },
   addresses: {
-    fairhaven: ["Gutenbergstraße 14", "72770", "", 48.47321, 9.16354],
-    northwold: ["Wannenäckerstraße 41", "74078", "", 49.16523, 9.18412],
-    brightwater: ["Haid-und-Neu-Straße 7", "76131", "", 49.01437, 8.43126],
-    calder: ["Hohwiesenweg 9", "75175", "", 48.88234, 8.71655],
-    ellison: ["Fabrikstraße 22", "73728", "", 48.74098, 9.30772],
-    greyfriars: ["Daimlerstraße 30", "89079", "", 48.36412, 9.95321],
-    kestrel: ["Paul-Ehrlich-Straße 11", "72076", "", 48.53451, 9.03873],
-    marlow: ["Schwieberdinger Straße 60", "71636", "", 48.88792, 9.17204],
-    oakham: ["Ulmer Straße 124", "73431", "", 48.82955, 10.10943],
-    riverton: ["Max-Eyth-Straße 5", "74523", "", 49.12014, 9.75542],
-    stanmore: ["Königstraße 26", "70173", "", 48.77781, 9.17953],
-    wexford: ["Robert-Bosch-Straße 18", "73037", "", 48.69425, 9.66381],
+    fairhaven: ["72770", "", 48.47321, 9.16354],
+    northwold: ["74078", "", 49.16523, 9.18412],
+    brightwater: ["76131", "", 49.01437, 8.43126],
+    calder: ["75175", "", 48.88234, 8.71655],
+    ellison: ["73728", "", 48.74098, 9.30772],
+    greyfriars: ["89079", "", 48.36412, 9.95321],
+    kestrel: ["72076", "", 48.53451, 9.03873],
+    marlow: ["71636", "", 48.88792, 9.17204],
+    oakham: ["73431", "", 48.82955, 10.10943],
+    riverton: ["74523", "", 49.12014, 9.75542],
+    stanmore: ["70173", "", 48.77781, 9.17953],
+    wexford: ["73037", "", 48.69425, 9.66381],
   },
   contacts: {
     helen: ["Heike", "Albrecht", "Geschäftsführerin"],
@@ -2435,7 +2435,7 @@ export default defineSolution<Strings>({
     const organization: RecordSpec[] = ORGANIZATIONS.map((key) => {
       const facts = ORGANIZATION_FACTS[key];
       const [name, city] = t.organizations[key];
-      const [street, postalCode, region, lat, lon] = t.addresses[key];
+      const [postalCode, region, lat, lon] = t.addresses[key];
       return {
         key,
         values: {
@@ -2443,7 +2443,6 @@ export default defineSolution<Strings>({
           industry: facts.industry,
           relationship: facts.relationship,
           address: address({
-            street,
             postalCode,
             city,
             ...(region ? { region } : {}),

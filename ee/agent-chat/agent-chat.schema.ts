@@ -2,8 +2,8 @@ import { APP_LOCALES } from "@/i18n/locale-registry";
 
 import { z } from "zod";
 
-import { TimeZoneSchema } from "@/core/utils/time-zone";
 import { type Data } from "@/core/validation/validation.utils";
+import { TimeZoneSchema } from "@/core/validation/time-zone.schema";
 
 import type { AgentActivityDescriptor } from "./agent-activity";
 import { AgentActivityDescriptorSchema, describeAgentTool } from "./agent-activity";

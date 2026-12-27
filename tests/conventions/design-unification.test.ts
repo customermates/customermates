@@ -439,6 +439,29 @@ describe("rule 19: one reveal-on-hover utility", () => {
   });
 });
 
+const SPINNER_OWNER = "components/ui/spinner.tsx";
+
+function handBuiltSpinnerFindings(sources: SourceFile[]) {
+  return patternFindings(
+    sources.filter(({ file }) => file !== SPINNER_OWNER),
+    /\banimate-spin\b/,
+  );
+}
+
+describe("one turning circle", () => {
+  it("turns only through Spinner, ButtonSpinner and SPIN_CLASS, which stand still for less motion", () => {
+    expectNoFindings(handBuiltSpinnerFindings(PAGE_SOURCES));
+  });
+
+  it("recognizes a circle that is turned by hand", () => {
+    const source = sourceFromText(
+      "components/data-view/cell.tsx",
+      'const a = <ButtonSpinner className="size-4" />;\nconst b = <Loader2 className="size-4 animate-spin" />;',
+    );
+    expect(handBuiltSpinnerFindings([source]).map(({ line }) => line)).toEqual([2]);
+  });
+});
+
 describe("exception membership against the review base", () => {
   it(
     "adds no exception members beyond the review base and the reviewed additions",

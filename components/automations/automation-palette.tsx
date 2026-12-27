@@ -1,9 +1,10 @@
 "use client";
 
 import type { LucideIcon } from "lucide-react";
+import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 
 import { Bell, Filter, ListPlus, Pencil, Search, Webhook, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { MateIcon } from "@/components/mate/mate-icon";
@@ -81,7 +82,9 @@ type Props = {
 export function AutomationPalette({ disabled, reasons, onPick, onClose }: Props) {
   const t = useTranslations();
   const rootRef = useRef<HTMLDivElement>(null);
+  const id = useId();
   const [query, setQuery] = useState("");
+  const [reached, setReached] = useState<AutomationPaletteKind | null>(null);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -109,6 +112,31 @@ export function AutomationPalette({ disabled, reasons, onPick, onClose }: Props)
     })).filter((entry) => entry.kinds.length > 0);
   }, [query, t]);
 
+  const choices = groups.flatMap(({ kinds }) => kinds).filter((kind) => !disabled.has(kind));
+  const active = reached && choices.includes(reached) ? reached : query.trim() ? choices[0] : undefined;
+  const optionId = (kind: AutomationPaletteKind) => `${id}-${kind}`;
+
+  function moveInList(event: ReactKeyboardEvent<HTMLInputElement>) {
+    if (event.nativeEvent.isComposing) return;
+    const at = active ? choices.indexOf(active) : -1;
+    if (event.key === "Enter") {
+      event.preventDefault();
+      if (active) onPick(active);
+      return;
+    }
+    const targets: Partial<Record<string, number>> = {
+      ArrowDown: Math.min(at + 1, choices.length - 1),
+      ArrowUp: Math.max(at - 1, 0),
+      End: choices.length - 1,
+      Home: 0,
+    };
+    const next = targets[event.key];
+    if (next === undefined || !choices[next]) return;
+    event.preventDefault();
+    setReached(choices[next]);
+    document.getElementById(optionId(choices[next]))?.scrollIntoView({ block: "nearest" });
+  }
+
   return (
     <div
       ref={rootRef}
@@ -122,10 +150,20 @@ export function AutomationPalette({ disabled, reasons, onPick, onClose }: Props)
         <Search aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
 
         <Input
+          aria-activedescendant={active && optionId(active)}
+          aria-autocomplete="list"
+          aria-controls={`${id}-list`}
+          aria-expanded="true"
           aria-label={t("Automations.palette.search")}
+          autoComplete="off"
           placeholder={t("Automations.palette.search")}
+          role="combobox"
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setReached(null);
+          }}
+          onKeyDown={moveInList}
         />
 
         <Button
@@ -142,10 +180,21 @@ export function AutomationPalette({ disabled, reasons, onPick, onClose }: Props)
 
       {groups.length === 0 && <p className="text-sm text-muted-foreground">{t("Automations.palette.empty")}</p>}
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div
+        aria-label={t("Automations.palette.title")}
+        className="grid gap-3 sm:grid-cols-2"
+        id={`${id}-list`}
+        role="listbox"
+      >
         {groups.map(({ group, kinds }) => (
-          <div key={group} className="flex flex-col gap-1">
-            <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{groupLabel(t, group)}</p>
+          <div key={group} aria-labelledby={`${id}-${group}-group`} className="flex flex-col gap-1" role="group">
+            <p
+              className="text-xs font-medium tracking-wide text-muted-foreground uppercase"
+              id={`${id}-${group}-group`}
+              role="presentation"
+            >
+              {groupLabel(t, group)}
+            </p>
 
             {kinds.map((kind) => {
               const Icon = AUTOMATION_PALETTE_ITEMS[kind].icon;
@@ -154,12 +203,16 @@ export function AutomationPalette({ disabled, reasons, onPick, onClose }: Props)
               return (
                 <button
                   key={kind}
+                  aria-selected={kind === active}
                   className={cn(
                     "flex items-start gap-2 rounded-md p-2 text-left text-sm transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50",
+                    kind === active && "bg-selected forced-colors:outline-1 forced-colors:-outline-offset-1",
                     FOCUS_EDGE_CLASS,
                   )}
                   data-automation-palette-item={kind}
                   disabled={disabled.has(kind)}
+                  id={optionId(kind)}
+                  role="option"
                   type="button"
                   onClick={() => onPick(kind)}
                 >

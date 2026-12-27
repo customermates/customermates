@@ -15,6 +15,7 @@ import {
 type BaseProps = {
   icon: LucideIcon;
   label: string;
+  tooltip?: string;
   className?: string;
   iconClassName?: string;
   fieldAction?: boolean;
@@ -35,6 +36,7 @@ type Props = BaseProps &
 export function IconButton({
   icon: IconComponent,
   label,
+  tooltip = label,
   className,
   iconClassName,
   fieldAction = false,
@@ -77,7 +79,7 @@ export function IconButton({
     <Tooltip>
       <TooltipTrigger asChild>{control}</TooltipTrigger>
 
-      <TooltipContent>{label}</TooltipContent>
+      <TooltipContent>{tooltip}</TooltipContent>
     </Tooltip>
   );
 }

@@ -5,8 +5,8 @@ import type { RecordAccessMap } from "./record-query.schema";
 import type { RecordPathStep, RecordPathSelection } from "./record-relationship-path.schema";
 
 import { resolveRecordPath } from "./record-relationship-path";
-import { fieldReadPredicate, recordReadPredicate } from "./record-query";
 import { recordPictureSql } from "./record-picture";
+import { fieldReadPredicate, recordReadPredicate } from "./record-read-predicate";
 
 export function liveLinkJoin(join: {
   companyId: string;

@@ -23,7 +23,8 @@ import {
   cellIsEmpty,
   cellText,
   loneNameParts,
-  matchOptionKey,
+  matchOptionId,
+  matchOptionIds,
   normalizeEmail,
   normalizeUrl,
   parseDateText,
@@ -37,8 +38,6 @@ import {
 
 const SPREADSHEET_DOCUMENT_TIME = "1970-01-01T00:00:00.000Z";
 const MAX_LIST_VALUES = 100;
-const CONTACT_SEPARATORS = /[\n;,]/;
-const OPTION_SEPARATORS = /[\n;,]/;
 const RELATED_SEPARATORS = /[\n;]/;
 const UNSUPPORTED_VALUE_TYPES = new Set<RecordField["valueType"]>(["member", "dateRange", "dateTimeRange"]);
 
@@ -169,14 +168,6 @@ function invalidCode(field: RecordField): SpreadsheetRowErrorCode {
   }
 }
 
-function optionId(field: RecordField, text: string): string | null {
-  const key = matchOptionKey(text);
-  const option =
-    field.options.find((candidate) => matchOptionKey(candidate.label) === key) ??
-    field.options.find((candidate) => matchOptionKey(candidate.id) === key);
-  return option?.id ?? null;
-}
-
 function contactValue(field: RecordField, text: string): string | null {
   if (field.valueType === "url") return normalizeUrl(text);
   return text;
@@ -185,14 +176,12 @@ function contactValue(field: RecordField, text: string): string | null {
 function listValue(field: RecordField, cell: SpreadsheetCell): Converted {
   const text = cellText(cell);
   if (field.valueType === "select") {
-    const whole = optionId(field, text);
-    const ids = whole ? [whole] : splitListValues(text, OPTION_SEPARATORS).map((part) => optionId(field, part));
-    if (ids.some((id) => id === null)) return { error: "unknownOption" };
-    const unique = [...new Set(ids as string[])];
-    if (unique.length > MAX_LIST_VALUES) return { error: "tooManyValues" };
-    return { value: { kind: "selectList", value: unique } };
+    const chosen = matchOptionIds(field.options, text);
+    if (!chosen.ok) return { error: "unknownOption" };
+    if (chosen.ids.length > MAX_LIST_VALUES) return { error: "tooManyValues" };
+    return { value: { kind: "selectList", value: chosen.ids } };
   }
-  const parts = splitListValues(text, field.valueType === "text" ? /\n/ : CONTACT_SEPARATORS);
+  const parts = splitListValues(text, field.valueType === "text" ? /\n/ : undefined);
   if (parts.length > MAX_LIST_VALUES) return { error: "tooManyValues" };
   const values = parts.map((part) => contactValue(field, part));
   if (values.some((value) => value === null)) return { error: invalidCode(field) };
@@ -240,7 +229,7 @@ function singleValue(
       return value === null ? invalid : { value: { kind: "dateTime", value } };
     }
     case "select": {
-      const id = optionId(field, text);
+      const id = matchOptionId(field.options, text);
       return id === null ? invalid : { value: { kind: "select", value: id } };
     }
     case "url": {
@@ -274,7 +263,7 @@ function convertCell(
 }
 
 export function spreadsheetChannelParts(cell: SpreadsheetCell): string[] {
-  return cellIsEmpty(cell) ? [] : splitListValues(cellText(cell), CONTACT_SEPARATORS);
+  return cellIsEmpty(cell) ? [] : splitListValues(cellText(cell));
 }
 
 function spreadsheetChannelIdentity(

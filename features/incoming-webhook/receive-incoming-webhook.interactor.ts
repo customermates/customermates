@@ -154,8 +154,6 @@ export class ReceiveIncomingWebhookInteractor {
     const bytes = raw.byteLength;
     if (!(await this.plans.deliversWebhooks(webhook.companyId)))
       return this.rejected(webhook, "rejected_plan", 403, "plan", bytes);
-    if (bytes > INCOMING_WEBHOOK_LIMITS.maxBodyBytes)
-      return this.rejected(webhook, "rejected_limit", 413, "payload_too_large", bytes);
     if (webhook.signingSecret) {
       const header = request.header(webhook.signatureHeader);
       const signature = checkIncomingWebhookSignature(webhook.signingSecret, raw, header, this.now());

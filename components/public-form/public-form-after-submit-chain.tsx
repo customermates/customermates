@@ -88,7 +88,7 @@ export function PublicFormAfterSubmitChain({ chain, listLabel, formId, typeId }:
           <IntlLink href={newAutomationHref({ id: formId, typeId })}>
             <Plus aria-hidden className="size-4" />
 
-            {t("PublicForm.afterSubmit.add")}
+            {t("AutomationRules.new")}
           </IntlLink>
         </Button>
       </div>

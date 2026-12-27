@@ -4,7 +4,8 @@ import type { MapWidgetQuery } from "./record-map-widget.schema";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { RecordQuerySchema } from "@/features/records/record-query.schema";
-import { invalidRecordQueryPart, keepValidQueryParts } from "@/features/records/record-query-validation";
+import { invalidRecordQueryPart } from "@/features/records/record-query-validation";
+import { keepValidQueryParts } from "@/features/records/record-query-base-validation";
 
 type WidgetQueryIssue = { code: CustomErrorCode; path: string[] };
 type WidgetSource = CalendarWidgetQuery["source"];

@@ -4,7 +4,7 @@ import { RecordScalarSchema, RecordGroupSummaryDefinitionSchema } from "./record
 import { RecordFieldKeySchema, RecordRelationshipSelectionSchema, RecordSortKeySchema } from "./record-column.schema";
 import { RecordPathSelectionSchema } from "./record-relationship-path.schema";
 import { GroupingSchema, GroupPageRequestSchema } from "@/core/base/grouping/grouping.schema";
-import { TimeZoneSchema } from "@/core/utils/time-zone";
+import { TimeZoneSchema } from "@/core/validation/time-zone.schema";
 
 const RecordFilterSchema = z
   .object({
@@ -132,3 +132,4 @@ export const RecordQueryBaseSchema = z
       ),
   })
   .strict();
+export type RecordQueryBase = z.infer<typeof RecordQueryBaseSchema> & { contribution?: never };

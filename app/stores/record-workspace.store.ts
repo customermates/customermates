@@ -38,6 +38,7 @@ export class RecordWorkspaceStore {
   linkedRecords: LinkedRecordsSelection | null = null;
   isOpening = false;
   accessDenied = false;
+  hasInvalidated = false;
   private opening = 0;
   private navigationRequest = 0;
   private listeners = new Set<() => Promise<void>>();
@@ -266,6 +267,7 @@ export class RecordWorkspaceStore {
   };
 
   invalidate = async () => {
+    this.hasInvalidated = true;
     await Promise.all([...this.detailLayouts.values()].map((layout) => layout.refresh()));
     const results = await Promise.allSettled([...this.listeners].map((listener) => listener()));
     for (const result of results) if (result.status === "rejected") reportApplicationError(result.reason);

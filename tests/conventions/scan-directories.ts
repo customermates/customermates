@@ -20,6 +20,7 @@ const PUBLIC_PREFIXES = [
   "app/[locale]/(static)/",
   "app/[locale]/(public)/",
   "app/[locale]/(entry)/",
+  "app/[locale]/(visitor)/",
   "components/docs/",
   "components/marketing/",
   "components/acquisition/",

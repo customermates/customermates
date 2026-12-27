@@ -23,7 +23,7 @@ Listę dla każdego dostawcy prowadzi Customermates i pokazuje modele dostawców
 
 - **Anthropic:** Claude Sonnet 5.5 (domyślny), Claude Opus 5.5, Claude Haiku 5.5 i Claude Haiku 4.5.
 - **OpenAI:** GPT-6.1 Terra (domyślny), GPT-6.2 Sol i GPT-6 Luna.
-- **Google:** Gemini 2.5 Flash (domyślny), Gemini 2.5 Pro i Gemini 2.5 Flash-Lite.
+- **Google:** Gemini 3.5 Flash-Lite (domyślny), Gemini 3.8 Flash i Gemini 2.5 Flash-Lite.
 
 Krok zapisany bez modelu zachowuje od tej chwili model domyślny jedynego klucza dostawcy w przestrzeni roboczej. Przy kilku kluczach krok potrzebuje modelu, dzięki czemu usunięcie klucza nigdy nie przenosi kroku do innego dostawcy. Gdy model kroku lub klucza nie jest już oferowany, uruchomienie używa jego następcy i odnotowuje to w zapisie. Customermates nigdy nie prosi o login Claude Pro ani Max: środowisko z własnym kluczem działa tylko z kluczem API z konsoli dostawcy.
 
@@ -37,7 +37,7 @@ Uruchomienie ma dwa limity: najwyżej 25 wywołań narzędzi i 10 minut, a na Tw
 
 **Ostatnie uruchomienia agentów** na stronie **Agenci** wyświetla 25 najnowszych uruchomień. Każdy wiersz pokazuje status jako kolorową kropkę, nazwę automatyzacji, wynik lub przyczynę niepowodzenia, miejsce, w którym działał agent, a na komputerze także datę i godzinę. Kliknij uruchomienie, aby przeczytać jego zapis: polecenie, każde wywołane narzędzie z krótkim podsumowaniem argumentów, krótkie podsumowanie każdego wyniku i raport końcowy.
 
-Aby zobaczyć starsze uruchomienia, kliknij **Wszystkie uruchomienia w Automatyzacjach**, otwórz automatyzację i wybierz **Uruchomienia**. W uruchomieniu na tej liście **Pokaż uruchomienie agenta** otwiera status i zapis kroku agenta. Status to **W kolejce**, **Uruchamianie**, **W toku**, **Zakończono**, **Niepowodzenie**, **Przekroczono czas** lub **Anulowano**.
+Aby zobaczyć starsze uruchomienia, kliknij **Wszystkie uruchomienia w Automatyzacjach**, otwórz automatyzację i wybierz **Uruchomienia**. W uruchomieniu na tej liście **Pokaż uruchomienie agenta** otwiera status i zapis kroku agenta. Status to **W kolejce**, **Uruchamianie**, **W toku**, **Zakończone sukcesem**, **Niepowodzenie**, **Przekroczono czas** lub **Anulowano**.
 
 Uruchomienia są przechowywane 90 dni. Osoby widzące wszystkie automatyzacje widzą wszystkie uruchomienia, pozostałe widzą uruchomienia własnych automatyzacji. Polecenie, zapis i raport końcowy uruchomienia są pokazywane tylko właścicielowi automatyzacji i administratorom; pozostałe osoby, które widzą uruchomienie, widzą jego status oraz to, gdzie i kiedy działało.
 

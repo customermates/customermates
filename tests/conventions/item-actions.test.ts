@@ -52,10 +52,22 @@ describe("item action menus (H9: one pattern decided by input capability)", () =
     expect(shared).toContain("fine-hover:group-hover/item-actions:opacity-100");
     expect(shared).toContain("fine-hover:group-focus-within/item-actions:opacity-100");
     expect(shared).toContain("focus-visible:opacity-100");
-    expect(shared).toContain("touch-input:not-focus-visible:not-data-[state=open]:sr-only");
+    expect(shared).toMatch(/ITEM_ACTIONS_TRIGGER_CLASS = `[^`]*\btouch-input:opacity-100\b/);
+    expect(shared).not.toMatch(/ITEM_ACTIONS_TRIGGER_CLASS = `[^`]*\bsr-only\b/);
     expect(shared).toContain("ContextMenuTrigger");
     expect(shared).toMatch(/event\.key === "ContextMenu"/);
     expect(shared).toMatch(/event\.shiftKey && event\.key === "F10"/);
+  });
+
+  it("leaves the menu to a long press only where a button on every entry would be noise", () => {
+    const hidden = sources
+      .filter(({ file, text }) => file !== SHARED_COMPONENT && /\bhiddenOnTouch\b/.test(text))
+      .map(({ file }) => file);
+
+    expect(hidden.sort()).toEqual([
+      "app/[locale]/(protected)/w/[workspace]/inbox/components/email-message-header.tsx",
+      "app/components/navigation/nav-sections.tsx",
+    ]);
   });
 
   it("leaves no hover-only switch on the sidebar primitives", () => {

@@ -64,6 +64,47 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+describe("CommandInput name", () => {
+  const field = (props: Record<string, string>, label?: string) =>
+    render(createElement(Command, { label }, createElement(CommandInput, props), createElement(CommandList)));
+
+  it("is the placeholder instead of the empty label of the search", () => {
+    field({ placeholder: "Search records" });
+
+    expect(input().hasAttribute("aria-labelledby")).toBe(false);
+    expect(input().getAttribute("aria-label")).toBe("Search records");
+  });
+
+  it("is the name the field is given rather than its placeholder", () => {
+    field({ "aria-label": "Link record", placeholder: "Search" });
+
+    expect(input().getAttribute("aria-label")).toBe("Link record");
+  });
+
+  it("is the label of the search when it has one", () => {
+    field({ placeholder: "Search" }, "Calculation");
+
+    const label = document.getElementById(input().getAttribute("aria-labelledby") ?? "");
+    expect(label?.textContent).toBe("Calculation");
+  });
+});
+
+describe("CommandList name", () => {
+  const list = () => document.querySelector("[cmdk-list]");
+
+  it("comes from the messages of the app", () => {
+    render(createElement(Command, null, createElement(CommandList)));
+
+    expect(list()?.getAttribute("aria-label")).toBe("Common.ariaLabels.suggestions");
+  });
+
+  it("is the name the list is given when it has one", () => {
+    render(createElement(Command, null, createElement(CommandList, { label: "Records" })));
+
+    expect(list()?.getAttribute("aria-label")).toBe("Records");
+  });
+});
+
 describe("CommandInput active option", () => {
   function results(values: string[]) {
     return createElement(

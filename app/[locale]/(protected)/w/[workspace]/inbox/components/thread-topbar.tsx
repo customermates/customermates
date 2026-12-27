@@ -11,6 +11,7 @@ import type { MessagingThread } from "@/ee/messaging/messaging.schema";
 import { deriveThreadDisplay } from "@/ee/messaging/thread-display";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useSetTopBarActionsOverride } from "@/app/components/topbar-actions-context";
+import { useOpenedTitle } from "@/hooks/use-opened-title";
 
 import { ThreadFolderMenu } from "./thread-folder-menu";
 import { ThreadSettings } from "./thread-settings";
@@ -28,6 +29,7 @@ export const ThreadTopBar = observer(({ thread }: Props) => {
   const view = deriveThreadDisplay(thread, t);
   const title = view.displayName;
   const pictureUrl = view.avatarUrl ?? null;
+  useOpenedTitle(title, t("NavigationBar.inbox"));
 
   useEffect(() => {
     layoutStore.setRuntimeIdentity({

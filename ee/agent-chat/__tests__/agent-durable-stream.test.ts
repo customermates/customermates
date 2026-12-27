@@ -4,8 +4,8 @@ import {
   AGENT_TRANSCRIPT_FORWARDED_EVENTS,
   AgentDurableStreamReader,
   agentToolOutcomeStatus,
-  unwrapToolOutput,
 } from "../agent-durable-stream";
+import { unwrapToolOutput } from "../agent-tool-output";
 
 function read(chunks: unknown[]) {
   const reader = new AgentDurableStreamReader();

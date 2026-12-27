@@ -64,7 +64,7 @@ export async function NotFoundPageView({ locale, variant = "card" }: Props = {})
 
         <AppCardFooter>
           <Button asChild className="w-full">
-            <AppLink href="/">{t("NotFoundPage.ctaLabel")}</AppLink>
+            <AppLink href="/dashboard">{t("NotFoundPage.dashboardLabel")}</AppLink>
           </Button>
         </AppCardFooter>
       </AppCard>

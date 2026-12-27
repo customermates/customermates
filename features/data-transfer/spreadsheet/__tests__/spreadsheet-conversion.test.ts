@@ -198,6 +198,23 @@ describe("convertSpreadsheet", () => {
     ).toEqual([true, false, true, false].map((value) => ({ state: "value", value: { kind: "boolean", value } })));
   });
 
+  it("finds a choice whose own label holds a comma among other choices", () => {
+    const current = model();
+    const tags = current.fields.find((entry) => entry.id === id("organization.tags"));
+    tags?.options.push({ id: "wholesale", label: "Wholesale, retail", color: null, attributes: [] });
+    const table = tableOf('Firma;Tags\nAlpha;"B2B, Wholesale, retail"\nBeta;"Wholesale, B2B"\n');
+    const mapping = organizationMapping([
+      ["Firma", "organization.name"],
+      ["Tags", "organization.tags"],
+    ]);
+    const result = convertSpreadsheet(table, mapping, current, { idempotencyKey: "comma-1", related: new Map() });
+    expect(values(result.documents[0], 0)[id("organization.tags")]).toEqual({
+      state: "value",
+      value: { kind: "selectList", value: ["b2b", "wholesale"] },
+    });
+    expect(result.errors).toEqual([{ rowNumber: 3, column: "Tags", code: "unknownOption" }]);
+  });
+
   it("imports an address column as an unverified address", () => {
     const table = tableOf("Firma;Adresse\nAlpha GmbH;Hauptstr. 1, 10115 Berlin\nBeta AG;\n");
     const mapping = organizationMapping([

@@ -108,6 +108,7 @@ const NotificationsPageViewContent = observer(function NotificationsPageView({ i
           items={NOTIFICATION_PAGE_FILTERS.map((option) => ({
             value: option,
             label: t(`Notifications.pageFilters.${option}`),
+            controls: false as const,
           }))}
           label={t("Notifications.filtersLabel")}
           listClassName="[&>button]:px-1.5 [&>button]:text-xs sm:[&>button]:px-3 sm:[&>button]:text-sm"

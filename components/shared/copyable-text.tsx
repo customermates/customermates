@@ -24,10 +24,11 @@ type Props = {
   inChip?: boolean;
 };
 
-const containerClass = "group/copyable-text relative inline-flex min-w-0 max-w-full items-center align-baseline";
+const containerClass =
+  "group/copyable-text relative inline-flex min-w-0 max-w-full items-center align-baseline touch-input:pr-[1.25em]";
 const controlClass = "cursor-pointer rounded-xs p-0 text-left hover:bg-accent active:bg-accent";
 const labelClass =
-  "min-w-0 max-w-full group-hover/copyable-text:max-w-[calc(100%_-_1.25em)] group-focus-within/copyable-text:max-w-[calc(100%_-_1.25em)]";
+  "min-w-0 max-w-full fine-hover:group-hover/copyable-text:max-w-[calc(100%_-_1.25em)] fine-hover:group-focus-within/copyable-text:max-w-[calc(100%_-_1.25em)]";
 const actionClass =
   "absolute top-1/2 right-0 -translate-y-1/2 opacity-0 transition-[opacity,scale] duration-150 group-hover/copyable-text:opacity-60 group-focus-within/copyable-text:opacity-60 motion-safe:group-active/copyable-text:scale-90 motion-reduce:transition-none";
 
@@ -91,7 +92,7 @@ export function CopyableText({
 
   if (!link) return copyButton;
 
-  const linkedTextClass = cn(labelClass, textClass, "touch-input:max-w-[calc(100%_-_1.25em)]");
+  const linkedTextClass = cn(labelClass, textClass);
   return (
     <span className={cn(containerClass, className)} data-slot="copyable-text">
       <Tooltip>

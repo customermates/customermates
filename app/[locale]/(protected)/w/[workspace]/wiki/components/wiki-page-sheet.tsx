@@ -69,7 +69,6 @@ type LinkedPage = WikiPageLinks["linkedFrom"][number];
 const OUTLINE_MINIMUM = 3;
 const PAGE_COLUMN_CLASS = "mx-auto w-full max-w-5xl";
 const PAGE_BODY_COLUMN_CLASS = "*:mx-auto *:w-full *:max-w-244";
-const VISIBLE_MENU_TRIGGER_CLASS = "opacity-100 touch-input:not-focus-visible:not-data-[state=open]:not-sr-only";
 
 function SheetSkeleton({ label, className }: { label: string; className?: string }) {
   return (
@@ -206,7 +205,7 @@ function WikiPageControls({
 
       {menu && (
         <ItemActionsTrigger
-          className={VISIBLE_MENU_TRIGGER_CLASS}
+          className="opacity-100"
           label={t("Common.actions.moreActions")}
           menu={menu}
           tooltip={false}

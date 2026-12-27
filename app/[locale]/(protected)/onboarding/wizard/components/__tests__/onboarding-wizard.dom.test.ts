@@ -36,7 +36,6 @@ vi.mock("../../actions", () => ({
   completeOnboardingWizardAction: vi.fn(),
   saveOnboardingWizardProgressAction: vi.fn(),
   selectOnboardingJobAction: vi.fn(),
-  applyOnboardingPlaybookAction: vi.fn(),
 }));
 vi.mock("../../onboarding-channel-actions", () => ({
   recordChannelSkippedAction: vi.fn(),
@@ -44,7 +43,6 @@ vi.mock("../../onboarding-channel-actions", () => ({
 }));
 vi.mock("../step-profile", () => ({ StepProfile: () => createElement("div", { "data-step": "profile" }) }));
 vi.mock("../step-invite", () => ({ StepInvite: () => createElement("div", { "data-step": "invite" }) }));
-vi.mock("../step-playbook", () => ({ StepPlaybook: () => createElement("div", { "data-step": "playbook" }) }));
 vi.mock("../step-channel", () => ({
   StepChannel: () => createElement("div", { "data-step": "channel" }),
   StepChannelFooter: () => createElement("div", { "data-step-footer": "channel" }),
@@ -73,7 +71,6 @@ const choice = (
   selectedJob,
   signupJob: null,
   preselectedJob: selectedJob ?? "workspace",
-  suggestedPlaybook: null,
   discoveryResolved: true,
   teamSize: null,
   ...over,
@@ -135,17 +132,15 @@ beforeEach(() => {
 });
 
 describe("the job taken from the signup", () => {
-  it("builds with Mate unless the owner signed up for following up", () => {
-    expect(wizardJobChoice(undefined)).toEqual({ job: "workspace", jobRecorded: true, suggestedPlaybook: null });
-    expect(wizardJobChoice({ selectedJob: null, signupJob: "followup", suggestedPlaybook: "smb" })).toEqual({
+  it("is the workspace unless the owner signed up for following up", () => {
+    expect(wizardJobChoice(undefined)).toEqual({ job: "workspace", jobRecorded: true });
+    expect(wizardJobChoice({ selectedJob: null, signupJob: "followup" })).toEqual({
       job: "followup",
       jobRecorded: false,
-      suggestedPlaybook: "smb",
     });
-    expect(wizardJobChoice({ selectedJob: "workspace", signupJob: "agent", suggestedPlaybook: null })).toEqual({
+    expect(wizardJobChoice({ selectedJob: "workspace", signupJob: "agent" })).toEqual({
       job: "workspace",
       jobRecorded: true,
-      suggestedPlaybook: null,
     });
   });
 });
@@ -206,15 +201,15 @@ describe("OnboardingWizard", () => {
     expect(html).not.toContain("OnboardingWizard.steps.goal");
   });
 
-  it("opens the playbook for an owner who signed up to follow up", () => {
+  it("asks an owner who signed up to follow up the same questions", () => {
     const html = renderWizard({
       profileCompleted: true,
       setupStatus: AVAILABLE,
       jobChoice: choice(null, { signupJob: "followup" }),
     });
 
-    expect(html).toContain('data-onboarding-step="playbook"');
-    expect(html).toContain("OnboardingWizard.steps.playbook.title");
+    expect(html).toContain('data-onboarding-step="setup"');
+    expect(html).toContain("WorkspaceSetup.questions.workWith.label");
   });
 
   it("opens the empty workspace for a self-hosted owner once the profile exists", () => {

@@ -5,7 +5,7 @@ import { CHIP_COLORS } from "@/constants/chip-colors";
 
 import { FilterSchema } from "@/core/base/base-get.schema";
 import { CalendarViewConfigSchema } from "@/core/data-view/calendar-view-config.schema";
-import { TimeZoneSchema } from "@/core/utils/time-zone";
+import { TimeZoneSchema } from "@/core/validation/time-zone.schema";
 import { calendarDayDifference } from "@/features/record-calendar/calendar-date";
 import { isCalendarDateField, isCalendarRangeField } from "@/features/record-calendar/record-calendar-query";
 

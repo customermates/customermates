@@ -8,6 +8,7 @@ import {
 } from "@/core/di";
 import { AgentsPageView } from "@/components/agent-keys/agents-page-view";
 import { AppErrorCode, ForbiddenError } from "@/core/errors/app-errors";
+import { pageTitle } from "@/core/navigation/next/page-title";
 import { requireAccess } from "@/features/auth/next/require";
 import { PageContainer } from "@/components/shared/page-container";
 import { SettingsPage } from "@/components/shared/settings-page";
@@ -21,6 +22,8 @@ async function unlessDenied<T>(load: () => Promise<T>): Promise<T | null> {
     throw error;
   }
 }
+
+export const generateMetadata = pageTitle("SettingsNav.agents");
 
 export default async function CompanyAgentsPage() {
   await requireAccess({ resource: Resource.company });

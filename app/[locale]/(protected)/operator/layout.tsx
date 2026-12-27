@@ -5,8 +5,10 @@ import { notFound } from "next/navigation";
 import { ProtectedFrame } from "../w/[workspace]/protected-frame";
 
 import { getGetOperatorConsoleVisibilityInteractor } from "@/core/di";
+import { APP_TITLE } from "@/core/navigation/next/page-title";
 
 export const metadata: Metadata = {
+  title: APP_TITLE,
   robots: {
     follow: false,
     index: false,

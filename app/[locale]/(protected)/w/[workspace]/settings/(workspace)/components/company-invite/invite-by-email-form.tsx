@@ -2,9 +2,9 @@
 
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
-import { Loader2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { AppForm } from "@/components/forms/form-context";
 import { FormInputChips } from "@/components/forms/form-input-chips";
 import { useRootStore } from "@/core/stores/root-store.provider";
@@ -34,7 +34,7 @@ export const InviteByEmailForm = observer(() => {
 
       <div className="flex justify-end">
         <Button disabled={isLoading} id="invite-modal-send" size="sm" type="submit">
-          {isLoading && <Loader2 className="size-4 animate-spin" />}
+          {isLoading && <ButtonSpinner className="size-4" />}
 
           {t("OnboardingWizard.invite.send")}
         </Button>

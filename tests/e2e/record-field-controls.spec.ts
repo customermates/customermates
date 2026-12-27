@@ -250,7 +250,7 @@ test("configures and persists every field type, multiple values and calendar con
   await page.keyboard.press("Escape");
   await expect(page.locator('[data-slot="popover-content"]')).toHaveCount(0);
   await expect(row("Calendar range").locator(`[id^="values.${field("Calendar range").id}-"]`)).not.toContainText(
-    "Pick a range",
+    "Choose a range",
   );
   await editFormattedText(dialog, "Notes");
   await dialog.getByRole("textbox", { name: "Notes", exact: true }).fill("Formatted notes survive typed storage");

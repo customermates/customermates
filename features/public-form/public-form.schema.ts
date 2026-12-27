@@ -244,6 +244,7 @@ export const SubmitPublicFormSchema = z
   .object({
     token: z.string().regex(/^[0-9a-f]{64}$/u),
     renderToken: z.string().max(200),
+    fillId: z.uuid().optional(),
     website: z.string().max(200).optional(),
     locale: z.string().max(12).optional(),
     consent: z.boolean().optional(),

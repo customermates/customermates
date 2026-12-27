@@ -5,8 +5,8 @@ export const nl: Strings = {
   company: "Bonenhuis Kantoorservice",
   website: "https://bonenhuis-kantoorservice.example",
   phones: {
-    mobile: { templates: ["+31 6 0000 0###"], start: 0 },
-    office: { templates: ["+31 20 000 0###"], start: 0 },
+    mobile: { templates: ["+49 30 23125 0##"], start: 0 },
+    office: { templates: ["+49 30 23125 4##"], start: 0 },
   },
   selfTitle: "Eigenaar en accountmanager",
   money: (amount: number) => `€ ${groupDigits(amount, ".", ",")}`,
@@ -111,7 +111,6 @@ export const nl: Strings = {
   },
   addresses: {
     halverson: address({
-      street: "Lange Viestraat 24",
       postalCode: "3511 BK",
       city: "Utrecht",
       countryCode: "nl",
@@ -119,7 +118,6 @@ export const nl: Strings = {
       lon: 5.111,
     }),
     meridian: address({
-      street: "Slotlaan 42",
       postalCode: "3701 CH",
       city: "Zeist",
       countryCode: "nl",
@@ -127,7 +125,6 @@ export const nl: Strings = {
       lon: 5.233,
     }),
     oakfield: address({
-      street: "Julianalaan 66",
       postalCode: "3722 GM",
       city: "Bilthoven",
       countryCode: "nl",
@@ -135,7 +132,6 @@ export const nl: Strings = {
       lon: 5.2,
     }),
     brightside: address({
-      street: "Kanaalstraat 120",
       postalCode: "3531 CD",
       city: "Utrecht",
       countryCode: "nl",
@@ -143,7 +139,6 @@ export const nl: Strings = {
       lon: 5.099,
     }),
     larkspur: address({
-      street: "Maliebaan 36",
       postalCode: "3581 CP",
       city: "Utrecht",
       countryCode: "nl",
@@ -151,7 +146,6 @@ export const nl: Strings = {
       lon: 5.136,
     }),
     riverbend: address({
-      street: "Rijnstraat 18",
       postalCode: "3441 EE",
       city: "Woerden",
       countryCode: "nl",
@@ -159,7 +153,6 @@ export const nl: Strings = {
       lon: 4.8836,
     }),
     tallis: address({
-      street: "Croeselaan 87",
       postalCode: "3521 CB",
       city: "Utrecht",
       countryCode: "nl",
@@ -167,7 +160,6 @@ export const nl: Strings = {
       lon: 5.109,
     }),
     greystone: address({
-      street: "Straatweg 56",
       postalCode: "3603 CA",
       city: "Maarssen",
       countryCode: "nl",
@@ -175,7 +167,6 @@ export const nl: Strings = {
       lon: 5.0405,
     }),
     juniper: address({
-      street: "Hoofdstraat 52",
       postalCode: "3901 KG",
       city: "Veenendaal",
       countryCode: "nl",
@@ -183,7 +174,6 @@ export const nl: Strings = {
       lon: 5.5583,
     }),
     westmoor: address({
-      street: "Handelsweg 12",
       postalCode: "3433 PL",
       city: "Nieuwegein",
       countryCode: "nl",
@@ -191,7 +181,6 @@ export const nl: Strings = {
       lon: 5.087,
     }),
     ashcombe: address({
-      street: "Kerkbrink 4",
       postalCode: "1211 BX",
       city: "Hilversum",
       countryCode: "nl",
@@ -199,7 +188,6 @@ export const nl: Strings = {
       lon: 5.1759,
     }),
     kingsley: address({
-      street: "Utrechtseweg 114",
       postalCode: "3818 EL",
       city: "Amersfoort",
       countryCode: "nl",
@@ -209,7 +197,6 @@ export const nl: Strings = {
   },
   extraSites: {
     workshop: address({
-      street: "Fokkerstraat 11",
       postalCode: "3401 MT",
       city: "IJsselstein",
       countryCode: "nl",
@@ -217,7 +204,6 @@ export const nl: Strings = {
       lon: 5.0433,
     }),
     cincinnati: address({
-      street: "Torenallee 24",
       postalCode: "5617 BC",
       city: "Eindhoven",
       countryCode: "nl",
@@ -225,7 +211,6 @@ export const nl: Strings = {
       lon: 5.453,
     }),
     downtown: address({
-      street: "Oudegracht 168",
       postalCode: "3511 AP",
       city: "Utrecht",
       countryCode: "nl",
@@ -233,7 +218,6 @@ export const nl: Strings = {
       lon: 5.12,
     }),
     south: address({
-      street: "Het Rond 12",
       postalCode: "3991 BR",
       city: "Houten",
       countryCode: "nl",

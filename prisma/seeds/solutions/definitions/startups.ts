@@ -668,19 +668,19 @@ const en = {
   },
   countryCode: "us",
   addresses: {
-    precision: ["2150 Superior Avenue", "44114", "OH", 41.5098, -81.6829],
-    castings: ["1400 South 1st Street", "53204", "WI", 43.0186, -87.9265],
-    plastics: ["620 Monroe Avenue NW", "49503", "MI", 42.9634, -85.6681],
-    valves: ["455 Summit Street", "43604", "OH", 41.6528, -83.5379],
-    packaging: ["880 Cleveland Avenue", "43215", "OH", 39.9667, -83.0042],
-    springs: ["300 East Monument Avenue", "45402", "OH", 39.7621, -84.1878],
-    pumps: ["1150 East Washington Street", "46204", "IN", 39.7713, -86.1572],
-    optics: ["90 Mill Street", "14604", "NY", 43.1583, -77.6078],
-    furniture: ["410 Columbia Avenue", "49423", "MI", 42.7764, -86.1037],
-    coatings: ["725 East Exchange Street", "44308", "OH", 41.0814, -81.5126],
-    gears: ["1520 East 12th Street", "16501", "PA", 42.1283, -80.0866],
-    molds: ["2210 North Pitcher Street", "49007", "MI", 42.3015, -85.5853],
-  } satisfies Record<OrganizationKey, readonly [string, string, string, number, number]>,
+    precision: ["44114", "OH", 41.5098, -81.6829],
+    castings: ["53204", "WI", 43.0186, -87.9265],
+    plastics: ["49503", "MI", 42.9634, -85.6681],
+    valves: ["43604", "OH", 41.6528, -83.5379],
+    packaging: ["43215", "OH", 39.9667, -83.0042],
+    springs: ["45402", "OH", 39.7621, -84.1878],
+    pumps: ["46204", "IN", 39.7713, -86.1572],
+    optics: ["14604", "NY", 43.1583, -77.6078],
+    furniture: ["49423", "MI", 42.7764, -86.1037],
+    coatings: ["44308", "OH", 41.0814, -81.5126],
+    gears: ["16501", "PA", 42.1283, -80.0866],
+    molds: ["49007", "MI", 42.3015, -85.5853],
+  } satisfies Record<OrganizationKey, readonly [string, string, number, number]>,
   files: {
     questionnaire: {
       name: "IT security questionnaire.xlsx",
@@ -1477,18 +1477,18 @@ const de: Strings = {
   },
   countryCode: "de",
   addresses: {
-    precision: ["Habermehlstraße 12", "75172", "Baden-Württemberg", 48.8916, 8.6986],
-    castings: ["Salzstraße 88", "74072", "Baden-Württemberg", 49.1427, 9.2109],
-    plastics: ["Wiesentalstraße 21", "79539", "Baden-Württemberg", 47.6141, 7.6637],
-    valves: ["Sandstraße 140", "57072", "Nordrhein-Westfalen", 50.8748, 8.0243],
-    packaging: ["Rottachstraße 9", "87435", "Bayern", 47.7286, 10.3158],
-    springs: ["Baarstraße 54", "58636", "Nordrhein-Westfalen", 51.3747, 7.6964],
-    pumps: ["Nürnberger Straße 77", "97070", "Bayern", 49.7913, 9.9373],
-    optics: ["Göschwitzer Straße 30", "07743", "Thüringen", 50.9374, 11.5843],
-    furniture: ["Eckendorfer Straße 18", "33602", "Nordrhein-Westfalen", 52.0254, 8.5371],
-    coatings: ["Merscheider Straße 105", "42651", "Nordrhein-Westfalen", 51.1735, 7.0846],
-    gears: ["Allmandstraße 6", "88045", "Baden-Württemberg", 47.6533, 9.4783],
-    molds: ["Heedfelder Straße 41", "58507", "Nordrhein-Westfalen", 51.2193, 7.6311],
+    precision: ["75172", "Baden-Württemberg", 48.8916, 8.6986],
+    castings: ["74072", "Baden-Württemberg", 49.1427, 9.2109],
+    plastics: ["79539", "Baden-Württemberg", 47.6141, 7.6637],
+    valves: ["57072", "Nordrhein-Westfalen", 50.8748, 8.0243],
+    packaging: ["87435", "Bayern", 47.7286, 10.3158],
+    springs: ["58636", "Nordrhein-Westfalen", 51.3747, 7.6964],
+    pumps: ["97070", "Bayern", 49.7913, 9.9373],
+    optics: ["07743", "Thüringen", 50.9374, 11.5843],
+    furniture: ["33602", "Nordrhein-Westfalen", 52.0254, 8.5371],
+    coatings: ["42651", "Nordrhein-Westfalen", 51.1735, 7.0846],
+    gears: ["88045", "Baden-Württemberg", 47.6533, 9.4783],
+    molds: ["58507", "Nordrhein-Westfalen", 51.2193, 7.6311],
   },
   files: {
     questionnaire: {
@@ -2374,14 +2374,14 @@ export default defineSolution<Strings>({
     const organization: RecordSpec[] = ORGANIZATIONS.map((key) => {
       const facts = ORGANIZATION_FACTS[key];
       const [name, city, domain] = t.organizations[key];
-      const [street, postalCode, region, lat, lon] = t.addresses[key];
+      const [postalCode, region, lat, lon] = t.addresses[key];
       return {
         key,
         values: {
           name,
           industry: facts.industry,
           fit: facts.fit,
-          address: address({ street, postalCode, city, region, countryCode: t.countryCode, lat, lon }),
+          address: address({ postalCode, city, region, countryCode: t.countryCode, lat, lon }),
           website: `https://${domain}`,
           employees: facts.employees,
         },

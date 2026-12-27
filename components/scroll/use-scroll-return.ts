@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 
+import { lateFocus } from "@/components/ui/late-focus";
+
 export type ScrollReturnDirection = "top" | "bottom";
 
 export const SCROLL_RETURN_THRESHOLD = 120;
@@ -75,9 +77,10 @@ export function useScrollReturn(args: {
     const element = getScrollElement();
     if (!element) return;
 
+    const moveFocus = lateFocus();
     scrollToAnchor(element, direction);
     setIsAway(false);
-    requestAnimationFrame(() => element.focus({ preventScroll: true }));
+    moveFocus(() => element, { preventScroll: true });
   }, [direction, getScrollElement]);
 
   return { isAway, returnToAnchor };

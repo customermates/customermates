@@ -52,7 +52,12 @@ const mouse = (target: EventTarget | null | undefined, type: string, at = 0) =>
     await Promise.resolve();
   });
 
-beforeEach(async () => {
+async function dragContacts() {
+  await mouse(inContacts("a"), "mousedown");
+  await mouse(document, "mousemove", 20);
+}
+
+beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
   vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
@@ -72,11 +77,6 @@ beforeEach(async () => {
       </SidebarProvider>,
     ),
   );
-
-  await mouse(inContacts("a"), "mousedown");
-  await mouse(document, "mousemove", 20);
-  await mouse(document, "mouseup", 20);
-  vi.advanceTimersByTime(CLICKS_STOPPED_BY_DND_KIT_MS);
 });
 
 afterEach(() => {
@@ -86,7 +86,29 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+describe("an entry of the sidebar whose drag was cancelled", () => {
+  it("is not opened when the mouse button is released long after Escape, and opens with the next click", async () => {
+    await dragContacts();
+    act(() => void document.dispatchEvent(new KeyboardEvent("keydown", { code: "Escape", bubbles: true })));
+    vi.advanceTimersByTime(1000);
+
+    await mouse(inContacts("a"), "pointerup");
+    await mouse(inContacts("a"), "click");
+    expect(onNavigate).not.toHaveBeenCalled();
+
+    await mouse(inContacts("a"), "pointerdown");
+    await mouse(inContacts("a"), "click");
+    expect(onNavigate).toHaveBeenCalledExactlyOnceWith("contacts");
+  });
+});
+
 describe("an entry of the sidebar that was just dropped", () => {
+  beforeEach(async () => {
+    await dragContacts();
+    await mouse(document, "mouseup", 20);
+    vi.advanceTimersByTime(CLICKS_STOPPED_BY_DND_KIT_MS);
+  });
+
   it("is not opened by the click that ends the drag", async () => {
     await mouse(inContacts("a"), "click");
     expect(onNavigate).not.toHaveBeenCalled();

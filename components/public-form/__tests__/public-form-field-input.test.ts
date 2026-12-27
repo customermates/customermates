@@ -31,6 +31,7 @@ const shown = (overrides: Partial<Field>, error?: "required") =>
       value: undefined,
       error,
       disabled: false,
+      sending: false,
       onChange: vi.fn(),
     }),
   );

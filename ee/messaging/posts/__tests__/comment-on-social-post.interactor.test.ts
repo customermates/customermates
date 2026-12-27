@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createMockUser } from "@/tests/helpers/mock-user";
 import { MOCK_ENV_MODULE, createMockDiModule, MOCK_ZOD_MODULE } from "@/tests/helpers/interactor-test-setup";
+import { interactorFailureKind } from "@/core/validation/interactor-outcome";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
 const mockUser = createMockUser();
@@ -137,6 +138,7 @@ describe("comment_on_social_post", () => {
     });
 
     expect(errorCode(result)).toBe(CustomErrorCode.recordIdempotencyConflict);
+    expect(!result.ok && interactorFailureKind(result.error)).toBe("conflict");
     expect(messagingService.addPostComment).not.toHaveBeenCalled();
   });
 

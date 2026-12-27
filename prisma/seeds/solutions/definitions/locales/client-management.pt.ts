@@ -5,8 +5,8 @@ export const pt: Strings = {
   company: "Grão Certo Serviços para Escritórios",
   website: "https://graocerto.example",
   phones: {
-    mobile: { templates: ["+55 11 90000-0###"], start: 0 },
-    office: { templates: ["+55 11 3000-0###"], start: 0 },
+    mobile: { templates: ["+49 30 23125 0##"], start: 0 },
+    office: { templates: ["+49 30 23125 4##"], start: 0 },
   },
   selfTitle: "Proprietário e gerente de contas",
   money: (amount: number) => `R$ ${groupDigits(amount, ".", ",")}`,
@@ -107,7 +107,6 @@ export const pt: Strings = {
   },
   addresses: {
     halverson: address({
-      street: "Rua Barão de Jaguara, 1200",
       postalCode: "13015-002",
       city: "Campinas",
       region: "SP",
@@ -116,7 +115,6 @@ export const pt: Strings = {
       lon: -47.059,
     }),
     meridian: address({
-      street: "Avenida Invernada, 520",
       postalCode: "13271-450",
       city: "Valinhos",
       region: "SP",
@@ -125,7 +123,6 @@ export const pt: Strings = {
       lon: -47.007,
     }),
     oakfield: address({
-      street: "Avenida José Paulino, 1250",
       postalCode: "13140-280",
       city: "Paulínia",
       region: "SP",
@@ -134,7 +131,6 @@ export const pt: Strings = {
       lon: -47.137,
     }),
     brightside: address({
-      street: "Rua Coronel Quirino, 1000",
       postalCode: "13025-001",
       city: "Campinas",
       region: "SP",
@@ -143,7 +139,6 @@ export const pt: Strings = {
       lon: -47.055,
     }),
     larkspur: address({
-      street: "Avenida Anchieta, 250",
       postalCode: "13015-100",
       city: "Campinas",
       region: "SP",
@@ -152,7 +147,6 @@ export const pt: Strings = {
       lon: -47.059,
     }),
     riverbend: address({
-      street: "Avenida Nove de Julho, 1201",
       postalCode: "13201-020",
       city: "Jundiaí",
       region: "SP",
@@ -161,7 +155,6 @@ export const pt: Strings = {
       lon: -46.89,
     }),
     tallis: address({
-      street: "Avenida Albino José Barbosa de Oliveira, 1300",
       postalCode: "13084-008",
       city: "Campinas",
       region: "SP",
@@ -170,7 +163,6 @@ export const pt: Strings = {
       lon: -47.075,
     }),
     greystone: address({
-      street: "Avenida Benedito Storani, 1240",
       postalCode: "13280-017",
       city: "Vinhedo",
       region: "SP",
@@ -179,7 +171,6 @@ export const pt: Strings = {
       lon: -46.985,
     }),
     juniper: address({
-      street: "Avenida Brasil, 405",
       postalCode: "13465-249",
       city: "Americana",
       region: "SP",
@@ -188,7 +179,6 @@ export const pt: Strings = {
       lon: -47.333,
     }),
     westmoor: address({
-      street: "Avenida Thereza Ana Cecon Breda, 780",
       postalCode: "13183-250",
       city: "Hortolândia",
       region: "SP",
@@ -197,7 +187,6 @@ export const pt: Strings = {
       lon: -47.219,
     }),
     ashcombe: address({
-      street: "Avenida Jerônimo de Camargo, 1500",
       postalCode: "12945-206",
       city: "Atibaia",
       region: "SP",
@@ -206,7 +195,6 @@ export const pt: Strings = {
       lon: -46.565,
     }),
     kingsley: address({
-      street: "Avenida Rebouças, 2401",
       postalCode: "13170-023",
       city: "Sumaré",
       region: "SP",
@@ -217,7 +205,6 @@ export const pt: Strings = {
   },
   extraSites: {
     workshop: address({
-      street: "Avenida Thereza Ana Cecon Breda, 2900",
       postalCode: "13183-255",
       city: "Hortolândia",
       region: "SP",
@@ -226,7 +213,6 @@ export const pt: Strings = {
       lon: -47.226,
     }),
     cincinnati: address({
-      street: "Avenida Paulista, 1337",
       postalCode: "01311-200",
       city: "São Paulo",
       region: "SP",
@@ -235,7 +221,6 @@ export const pt: Strings = {
       lon: -46.6527,
     }),
     downtown: address({
-      street: "Avenida Francisco Glicério, 1255",
       postalCode: "13012-000",
       city: "Campinas",
       region: "SP",
@@ -244,7 +229,6 @@ export const pt: Strings = {
       lon: -47.0575,
     }),
     south: address({
-      street: "Avenida Engenheiro Fábio Roberto Barnabé, 5600",
       postalCode: "13346-443",
       city: "Indaiatuba",
       region: "SP",

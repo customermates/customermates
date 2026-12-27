@@ -5,13 +5,12 @@ import type { RoutineModalStore } from "./routine-modal.store";
 
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
-import { Loader2 } from "lucide-react";
 
 import { AppChip } from "@/components/chip/app-chip";
 import { Alert } from "@/components/shared/alert";
 import { Button } from "@/components/ui/button";
 import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
-import { Spinner } from "@/components/ui/spinner";
+import { ButtonSpinner, Spinner } from "@/components/ui/spinner";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
@@ -162,7 +161,7 @@ export const RoutineRunsPane = observer(({ store }: { store: RoutineModalStore }
               variant="ghost"
               onClick={() => runUserAction(store.loadMoreRuns)}
             >
-              {store.isLoadingMoreRuns && <Loader2 className="size-3.5 animate-spin" />}
+              {store.isLoadingMoreRuns && <ButtonSpinner className="size-3.5" />}
 
               {t("Common.actions.loadMore")}
             </Button>

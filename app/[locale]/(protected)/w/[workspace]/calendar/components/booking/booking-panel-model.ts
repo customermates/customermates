@@ -6,6 +6,8 @@ import type {
 import type { BookingSetup } from "@/ee/calendar/booking-setup";
 
 import { DAY_MS } from "@/core/utils/date";
+import { addCalendarDays, type CalendarDate } from "@/features/record-calendar/calendar-date";
+import { zonedDate } from "@/features/record-calendar/zoned-time";
 
 export const BOOKING_PANEL_PARAM = "panel";
 export const BOOKING_PANEL_VALUE = "booking";
@@ -65,32 +67,29 @@ export function canCreateBookingPage(state: BookingPanelState): boolean {
 }
 
 export type UpcomingBookingDay = {
-  key: string;
-  day: Date;
+  day: CalendarDate;
   relative: "today" | "tomorrow" | null;
   bookings: UpcomingBookingDto[];
 };
 
-function localDayKey(date: Date): string {
-  return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
-}
-
-export function groupUpcomingByDay(bookings: readonly UpcomingBookingDto[], now: Date): UpcomingBookingDay[] {
-  const today = localDayKey(now);
-  const tomorrow = localDayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
-  const days = new Map<string, UpcomingBookingDay>();
+export function groupUpcomingByDay(
+  bookings: readonly UpcomingBookingDto[],
+  now: Date,
+  timeZone: string,
+): UpcomingBookingDay[] {
+  const today = zonedDate(now, timeZone);
+  const tomorrow = addCalendarDays(today, 1);
+  const days = new Map<CalendarDate, UpcomingBookingDay>();
   const sorted = [...bookings].sort((left, right) => Date.parse(left.startsAt) - Date.parse(right.startsAt));
   for (const booking of sorted) {
-    const day = new Date(booking.startsAt);
-    const key = localDayKey(day);
-    const entry: UpcomingBookingDay = days.get(key) ?? {
-      key,
+    const day = zonedDate(booking.startsAt, timeZone);
+    const entry: UpcomingBookingDay = days.get(day) ?? {
       day,
-      relative: key === today ? "today" : key === tomorrow ? "tomorrow" : null,
+      relative: day === today ? "today" : day === tomorrow ? "tomorrow" : null,
       bookings: [],
     };
     entry.bookings.push(booking);
-    days.set(key, entry);
+    days.set(day, entry);
   }
   return [...days.values()];
 }

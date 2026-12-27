@@ -65,7 +65,7 @@ describe("AgentKeyModalStore", () => {
     expect(store.form.defaultModel).toBe("gpt-6.1-terra");
 
     store.selectProvider("google");
-    expect(store.form.defaultModel).toBe("gemini-2.5-flash");
+    expect(store.form.defaultModel).toBe("gemini-3.5-flash-lite");
   });
 
   it("saves the key, refreshes the list, clears the secret and closes", async () => {

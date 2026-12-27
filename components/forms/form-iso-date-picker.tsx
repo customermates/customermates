@@ -24,6 +24,7 @@ type Props = {
   description?: ReactNode;
   placeholder?: string;
   required?: boolean;
+  error?: string;
   displayFormat?: DateDisplayFormat;
   dateOnly?: boolean;
   clearable?: boolean;
@@ -45,6 +46,7 @@ export const FormIsoDatePicker = observer(
     description,
     placeholder,
     required,
+    error,
     displayFormat,
     dateOnly = true,
     clearable = true,
@@ -65,7 +67,7 @@ export const FormIsoDatePicker = observer(
     const domId = inputId ?? id;
     const isoValue = typeof raw === "string" && raw !== "" ? raw : undefined;
     const parsed = fromLocalIso(isoValue, dateOnly);
-    const { hasError, message } = useFormFieldErrors(id);
+    const { hasError, message } = useFormFieldErrors(id, error);
     const isLoading = store?.isLoading ?? false;
     const isReadOnly = !isLoading && (store?.isReadOnly ?? false);
     const canEdit = !isReadOnly && !isLoading;

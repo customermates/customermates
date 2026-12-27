@@ -70,6 +70,7 @@ type StepData = {
 type AddData = { index: number; actions: AutomationCanvasActions; quick: boolean };
 type PlusData = {
   index: number;
+  after: string;
   actions: AutomationCanvasActions;
   mark: AutomationCanvasStep["mark"];
 };
@@ -136,7 +137,7 @@ function PlusEdge({ id, sourceX, sourceY, targetX, targetY, data }: EdgeProps<Ed
               pointerEvents: "all",
             }}
           >
-            <AutomationAddStep actions={data.actions} index={data.index} variant="edge" />
+            <AutomationAddStep actions={data.actions} after={data.after} index={data.index} variant="edge" />
           </div>
         </EdgeLabelRenderer>
       )}
@@ -250,6 +251,7 @@ function FlowCanvas({
       type: "plus",
       data: {
         index: offset + 1,
+        after: steps[offset].sentence,
         actions,
         mark: step.mark ?? null,
       } satisfies PlusData,

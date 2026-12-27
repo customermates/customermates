@@ -6,10 +6,13 @@ import type { XlsxCell } from "./xlsx-workbook";
 import {
   columnDateOrder,
   columnNumberLocale,
+  matchOptionId,
+  matchOptionIds,
   matchOptionKey,
   parseDateTimeText,
   parseSpreadsheetBoolean,
   parseSpreadsheetCurrency,
+  splitListValues,
 } from "@/features/data-transfer/spreadsheet/spreadsheet-values";
 import { channelClass } from "@/features/records/record-identity-provider";
 import { inferChannelProviders, normalizeChannelValue } from "@/features/records/channel-value";
@@ -131,8 +134,13 @@ export function xlsxColumnNotation(
   }
 }
 
+function inCalendar(date: Date): Date | null {
+  const year = date.getUTCFullYear();
+  return year >= 100 && year <= 9999 ? date : null;
+}
+
 export function parseXlsxDate(cell: XlsxCell, order: XlsxNotation["dates"]): Date | null {
-  if (cell instanceof Date) return cell;
+  if (cell instanceof Date) return inCalendar(cell);
   if (typeof cell === "number") return excelSerialDate(cell);
   const text = xlsxCellText(cell)
     .replace(/ UTC$/, "")
@@ -142,8 +150,7 @@ export function parseXlsxDate(cell: XlsxCell, order: XlsxNotation["dates"]): Dat
   const dayFirst = /^\d{1,2}\./.test(text);
   if (!order && !dayFirst && !/^\d{4}/.test(text)) return null;
   const parsed = parseDateTimeText(text, DEFAULT_LOCALE, "UTC", dayFirst ? "dmy" : (order ?? undefined));
-  const date = parsed === null ? null : new Date(parsed);
-  return date && date.getUTCFullYear() >= 100 ? date : null;
+  return parsed === null ? null : inCalendar(new Date(parsed));
 }
 
 export function parseXlsxDecimal(
@@ -163,13 +170,6 @@ export function parseXlsxBoolean(cell: XlsxCell): boolean | null {
   return parseSpreadsheetBoolean(cell) ?? parseSpreadsheetBoolean(normalizeXlsxHeader(cell));
 }
 
-function splitXlsxList(text: string, separators: RegExp = /[\n;,]/): string[] {
-  return text
-    .split(separators)
-    .map((part) => part.trim())
-    .filter(Boolean);
-}
-
 export function plainTextDocument(text: string): string {
   const paragraphs = text.replace(/\r\n?/g, "\n").split("\n");
   return JSON.stringify({
@@ -186,14 +186,6 @@ function textScalar(text: string, field: RecordFieldView): XlsxParsed<string> {
   return issue("invalidValue", text);
 }
 
-function optionId(text: string, field: RecordFieldView): string | null {
-  const key = matchOptionKey(text);
-  const match =
-    field.options.find((option) => option.label === text || option.id === text) ??
-    field.options.find((option) => matchOptionKey(option.label) === key);
-  return match?.id ?? null;
-}
-
 function dateScalar(
   cell: XlsxCell,
   kind: "date" | "dateTime",
@@ -205,7 +197,8 @@ function dateScalar(
   const namesOffset = ISO_TIME_WITH_OFFSET.test(text);
   if (kind === "date") return ok(namesOffset ? text.slice(0, 10) : utcDate(parsed));
   const isInstant = namesOffset || text.endsWith(" UTC");
-  return ok((isInstant ? parsed : sameClockTime(parsed, "UTC", timeZone)).toISOString());
+  const instant = inCalendar(isInstant ? parsed : sameClockTime(parsed, "UTC", timeZone));
+  return instant ? ok(instant.toISOString()) : issue("invalidDate", xlsxCellText(cell));
 }
 
 export function parseRecordAddressPart(cell: XlsxCell, part: RecordAddressPart): XlsxParsed<string | null> {
@@ -277,18 +270,14 @@ export function parseXlsxFieldCell(
       return rangeScalar(cell, field.valueType === "dateRange" ? "date" : "dateTime", notation);
     case "select": {
       if (!field.multiple) {
-        const id = optionId(text, field);
+        const id = matchOptionId(field.options, text);
         return id ? ok({ kind: "select", value: id }) : issue("unknownOption", text);
       }
-      const ids: string[] = [];
-      for (const part of splitXlsxList(text)) {
-        const id = optionId(part, field);
-        if (!id) return issue("unknownOption", part);
-        if (!ids.includes(id)) ids.push(id);
-      }
-      return ids.length > 100
+      const chosen = matchOptionIds(field.options, text);
+      if (!chosen.ok) return issue("unknownOption", chosen.unknown);
+      return chosen.ids.length > 100
         ? issue("tooManyValues", text)
-        : ok(ids.length ? { kind: "selectList", value: ids } : null);
+        : ok(chosen.ids.length ? { kind: "selectList", value: chosen.ids } : null);
     }
     case "member": {
       if (!members) return issue("lookupUnavailable", text);
@@ -310,7 +299,7 @@ export function parseXlsxFieldCell(
         return parsed.ok ? ok({ kind: "text", value: parsed.value }) : parsed;
       }
       const values: string[] = [];
-      for (const part of splitXlsxList(text, field.valueType === "text" ? /\n|,\s/ : /[\n;,]/)) {
+      for (const part of splitListValues(text, field.valueType === "text" ? /\n|,\s/ : undefined)) {
         const parsed = textScalar(part, field);
         if (!parsed.ok) return parsed;
         values.push(parsed.value);
@@ -339,7 +328,7 @@ export function parseXlsxChannelsCell(cell: XlsxCell, region: string | null): Xl
   const shown: string[] = [];
   const leftOut: XlsxLeftOutPhone[] = [];
   let phonesWithoutCountry = 0;
-  for (const part of splitXlsxList(text)) {
+  for (const part of splitListValues(text)) {
     const isPhone = PHONE_NUMBER.test(part);
     const needsCountry = isPhone && !PHONE_COUNTRY_CODE.test(part);
     if (needsCountry) phonesWithoutCountry += 1;
@@ -401,9 +390,9 @@ export function parseXlsxRelationshipCell(
     else if (!index.complete) leftOut.push({ code: "lookupUnavailable", value: name });
     else leftOut.push({ code: "unknownRecord", value: name, ...(newName && !UUID.test(name) ? { newName } : {}) });
   };
-  const names = distinctXlsxNames(splitXlsxList(text, /[\n;]/));
+  const names = distinctXlsxNames(splitListValues(text, /[\n;]/));
   for (const name of single ? names.slice(0, 1) : names) {
-    const parts = single || recordsOf(name).length ? [] : distinctXlsxNames(splitXlsxList(name, /,/));
+    const parts = single || recordsOf(name).length ? [] : distinctXlsxNames(splitListValues(name, /,/));
     if (parts.some((part) => recordsOf(part).length)) for (const part of parts) link(part, false);
     else link(name, true);
   }
@@ -416,7 +405,7 @@ export function parseXlsxMembersCell(cell: XlsxCell, members: XlsxMember[] | nul
   if (!text) return ok([]);
   if (!members) return issue("lookupUnavailable", text);
   const ids: string[] = [];
-  for (const part of splitXlsxList(text)) {
+  for (const part of splitListValues(text)) {
     const parsed = parseXlsxMember(part, members);
     if (!parsed.ok) return parsed;
     if (!ids.includes(parsed.value)) ids.push(parsed.value);

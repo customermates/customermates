@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useAfterOverlayClose } from "@/components/ui/use-after-overlay-close";
+import { SPIN_CLASS } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
 import { IntlLink } from "@/i18n/navigation";
@@ -54,7 +55,7 @@ function TopBarMenuRow({ action }: { action: TopBarMenuAction }) {
   const variant = action.variant === "destructive" ? "destructive" : "default";
   const content = (
     <>
-      <Icon aria-hidden className={action.busy ? "size-4 animate-spin" : "size-4"} />
+      <Icon aria-hidden className={cn("size-4", action.busy && SPIN_CLASS)} />
 
       {action.label}
 

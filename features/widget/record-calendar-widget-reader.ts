@@ -124,9 +124,10 @@ export class RecordCalendarWidgetReader {
     const ranged = isCalendarWidgetRangeField(dateField);
     const windowFilters = calendarWidgetWindowFilters(dateField, range, query.timeZone);
     const fields = [type.primaryFieldId, dateField.id, amountField?.id].filter((id): id is string => Boolean(id));
+    const source = { ...query.source, timeZone: query.source.timeZone ?? query.timeZone };
     const listQuery = (filters: RecordFilter[], pageSize: number, page = 1) => ({
-      ...query.source,
-      filters: [...query.source.filters, ...filters],
+      ...source,
+      filters: [...source.filters, ...filters],
       fields,
       sort: [{ fieldId: ranged ? "system:createdAt" : dateField.id, direction: "asc" as const }],
       page,
@@ -162,7 +163,7 @@ export class RecordCalendarWidgetReader {
     if (overdue && !overdue.ok) return overdue;
     const sums = query.aggregation === "sum" && amountField;
     const measured = await this.measures.invoke({
-      source: { ...query.source, filters: [...query.source.filters, ...windowFilters] },
+      source: { ...source, filters: [...source.filters, ...windowFilters] },
       aggregation: sums ? "sum" : "count",
       valueFieldId: sums ? amountField.id : null,
       groupBy: ranged ? null : { path: [], fieldId: dateField.id, dateInterval: "day", timeZone: query.timeZone },

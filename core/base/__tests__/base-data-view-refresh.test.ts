@@ -114,6 +114,23 @@ describe("BaseDataViewStore query refresh", () => {
     expect(store.items).toEqual([{ id: "next" }]);
   });
 
+  it.each([
+    ["the sorting", { sortDescriptor: { field: "name", direction: "asc" } }, true],
+    ["the page", { pagination: { page: 2, pageSize: 25 } }, true],
+    ["the page size", { pagination: { page: 1, pageSize: 10 } }, true],
+    ["the search", { searchTerm: "harbour" }, undefined],
+    ["the search and the sorting", { searchTerm: "a", sortDescriptor: { field: "name", direction: "asc" } }, undefined],
+    ["nothing but asks again", { forceRefresh: true }, undefined],
+  ] as const)("says whether the rows stay when somebody changes %s", (_name, update, keepsRows) => {
+    const store = new TestStore(rootStore().root);
+    store.setItems({ ...initialResult(), pagination: { page: 1, pageSize: 25, total: 60, totalPages: 3 } });
+    store.nextRefresh = () => deferred<GetResult<Item>>().promise;
+
+    store.setQueryOptions(update);
+
+    expect(store.dataRequest).toEqual({ status: "refreshing", keepsRows });
+  });
+
   it("retains usable content and records a rejected refresh", async () => {
     const { root, loadingOverlayStore } = rootStore();
     const store = new TestStore(root);

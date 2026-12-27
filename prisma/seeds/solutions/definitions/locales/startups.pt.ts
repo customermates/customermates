@@ -3,12 +3,7 @@ import type { Strings } from "../startups";
 export const pt: Strings = {
   company: "Gabarito",
   website: "https://gabarito-software.example",
-  phones: {
-    mobile: {
-      templates: ["+55 11 90000-0###"],
-      start: 100,
-    },
-  },
+  phones: { mobile: { templates: ["+49 30 23125 ###"], start: 300 } },
   selfTitle: "Cofundador e CEO",
   lists: {
     organization: ["Empresa", "Empresas", "Indústrias para as quais vendemos ou com as quais conversamos."],
@@ -560,18 +555,18 @@ export const pt: Strings = {
   },
   countryCode: "br",
   addresses: {
-    precision: ["Rua Dona Francisca, 480", "89201-250", "Santa Catarina", -26.3044, -48.8456],
-    castings: ["Rua Pinheiro Machado, 1180", "95020-171", "Rio Grande do Sul", -29.1681, -51.1794],
-    plastics: ["Rua 15 de Novembro, 640", "89010-000", "Santa Catarina", -26.9194, -49.0661],
-    valves: ["Rua do Rosário, 320", "13201-014", "São Paulo", -23.1858, -46.897],
-    packaging: ["Rua Marechal Deodoro, 690", "80010-010", "Paraná", -25.4304, -49.2665],
-    springs: ["Rua Doutor Álvaro Soares, 188", "18010-190", "São Paulo", -23.5017, -47.4581],
-    pumps: ["Avenida Afonso Pena, 501", "30130-000", "Minas Gerais", -19.9208, -43.9378],
-    optics: ["Rua Episcopal, 1850", "13560-049", "São Paulo", -22.0175, -47.8908],
-    furniture: ["Avenida Arapongas, 780", "86700-050", "Paraná", -23.4194, -51.4244],
-    coatings: ["Rua Jurubatuba, 880", "09725-220", "São Paulo", -23.6939, -46.565],
-    gears: ["Avenida Guilherme Schell, 6500", "92310-564", "Rio Grande do Sul", -29.9178, -51.1836],
-    molds: ["Avenida Piraporinha, 1450", "09950-000", "São Paulo", -23.6861, -46.6228],
+    precision: ["89201-250", "Santa Catarina", -26.3044, -48.8456],
+    castings: ["95020-171", "Rio Grande do Sul", -29.1681, -51.1794],
+    plastics: ["89010-000", "Santa Catarina", -26.9194, -49.0661],
+    valves: ["13201-014", "São Paulo", -23.1858, -46.897],
+    packaging: ["80010-010", "Paraná", -25.4304, -49.2665],
+    springs: ["18010-190", "São Paulo", -23.5017, -47.4581],
+    pumps: ["30130-000", "Minas Gerais", -19.9208, -43.9378],
+    optics: ["13560-049", "São Paulo", -22.0175, -47.8908],
+    furniture: ["86700-050", "Paraná", -23.4194, -51.4244],
+    coatings: ["09725-220", "São Paulo", -23.6939, -46.565],
+    gears: ["92310-564", "Rio Grande do Sul", -29.9178, -51.1836],
+    molds: ["09950-000", "São Paulo", -23.6861, -46.6228],
   },
   files: {
     questionnaire: {

@@ -45,6 +45,7 @@ test("a workspace whose trial ended continues on Free with usage, upgrade prompt
   request,
   database,
   workspace,
+  isMobile,
 }) => {
   test.setTimeout(180_000);
   const errors = collectPageErrors(page);
@@ -57,7 +58,8 @@ test("a workspace whose trial ended continues on Free with usage, upgrade prompt
 
   const dashboard = await page.goto(pagePath(page, "/dashboard"));
   await expect(page).toHaveURL(/\/dashboard$/);
-  expect(await dashboard?.text(), "the card arrives with the page").toContain("data-free-plan-usage");
+  // The sidebar of a phone is drawn once somebody opens it.
+  if (!isMobile) expect(await dashboard?.text(), "the card arrives with the page").toContain("data-free-plan-usage");
   await openSidebar(page);
   const card = page.locator("[data-free-plan-card]");
   await expect(card).toContainText("This workspace is on Free");

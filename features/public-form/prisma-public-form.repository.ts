@@ -144,30 +144,38 @@ export class PrismaPublicFormRepo extends TenantRepository implements PublicForm
     });
   }
 
+  async hasSubmission(formId: string, id: string): Promise<boolean> {
+    const found = await this.prisma.publicFormSubmission.count({ where: { id, companyId: this.companyId, formId } });
+    return found > 0;
+  }
+
   @Transaction
-  async recordSubmission(submission: NewPublicFormSubmission): Promise<{ id: string }> {
-    const created = await this.prisma.publicFormSubmission.create({
-      data: {
-        id: submission.id,
-        companyId: this.companyId,
-        formId: submission.formId,
-        outcome: submission.outcome,
-        recordId: submission.recordId,
-        personRecordId: submission.personRecordId,
-        ipHash: submission.ipHash,
-        locale: submission.locale,
-        ...(submission.answers ? { answers: submission.answers } : {}),
-        consentText: submission.consent?.text ?? null,
-        consentVersion: submission.consent?.version ?? null,
-        consentedAt: submission.consent?.at ?? null,
-      },
-      select: { id: true },
+  async recordSubmission(submission: NewPublicFormSubmission): Promise<boolean> {
+    const { count } = await this.prisma.publicFormSubmission.createMany({
+      data: [
+        {
+          id: submission.id,
+          companyId: this.companyId,
+          formId: submission.formId,
+          outcome: submission.outcome,
+          recordId: submission.recordId,
+          personRecordId: submission.personRecordId,
+          ipHash: submission.ipHash,
+          locale: submission.locale,
+          ...(submission.answers ? { answers: submission.answers } : {}),
+          consentText: submission.consent?.text ?? null,
+          consentVersion: submission.consent?.version ?? null,
+          consentedAt: submission.consent?.at ?? null,
+        },
+      ],
+      skipDuplicates: true,
     });
+    if (count === 0) return false;
     await this.prisma.publicForm.update({
       where: { id: submission.formId, companyId: this.companyId },
       data: { submissionCount: { increment: 1 }, lastSubmittedAt: new Date() },
     });
-    return created;
+    return true;
   }
 
   @BypassTenantGuard

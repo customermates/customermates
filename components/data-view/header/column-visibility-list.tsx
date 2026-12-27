@@ -14,6 +14,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { useTranslations } from "next-intl";
 
 import { DragHandle } from "@/components/shared/drag-handle";
+import { useSortableAnnouncements } from "@/components/shared/use-sortable-announcements";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/core/utils/cn";
@@ -89,6 +90,8 @@ export function ColumnVisibilityList({ items, idPrefix = "field", onToggle, onRe
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
 
+  const accessibility = useSortableAnnouncements((id) => items.find((item) => item.uid === id)?.label);
+
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event;
     if (!over || active.id === over.id) return;
@@ -100,7 +103,12 @@ export function ColumnVisibilityList({ items, idPrefix = "field", onToggle, onRe
   }
 
   return (
-    <DndContext collisionDetection={closestCenter} sensors={sensors} onDragEnd={handleDragEnd}>
+    <DndContext
+      accessibility={accessibility}
+      collisionDetection={closestCenter}
+      sensors={sensors}
+      onDragEnd={handleDragEnd}
+    >
       <SortableContext items={items.map((item) => item.uid)} strategy={verticalListSortingStrategy}>
         <div className="flex flex-col gap-0.5">
           {items.map((item) => (

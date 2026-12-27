@@ -49,6 +49,7 @@ export const VerticalBarChart = observer(
     return (
       <DashboardChartContainer onResize={axis.onResize}>
         <BarChart
+          accessibilityLayer={false}
           barCategoryGap="24%"
           data={chartData}
           margin={{ top: 8, right: axis.angled ? 8 : 4, bottom: 0, left: Math.max(0, axis.overhang - valueAxisWidth) }}

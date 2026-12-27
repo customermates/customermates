@@ -7,13 +7,35 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+const screen = vi.hoisted(() => ({ wide: false }));
+
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("@/components/modal/use-navigation-guard", () => ({ useNavigationGuard: () => undefined }));
-vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({}) }));
+vi.mock("@/core/stores/root-store.provider", () => ({
+  useRootStore: () => ({ localeStore: { locale: "en" }, userStore: { user: null } }),
+}));
+vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
+  useHydratedIntlStore: () => ({
+    dateFormatMap: { descriptiveLong: String },
+    dateTimeFormatMap: { descriptiveLong: String },
+    formattingLocale: "en-US",
+    resolvedFormattingLanguageTag: "en-US",
+    use12Hour: false,
+  }),
+}));
+vi.mock("@/hooks/use-media-query", async (original) => ({
+  ...(await original<object>()),
+  useIsWiderThan: () => screen.wide,
+}));
+vi.mock("@/components/forms/form-footer-actions", () => ({ FormFooterActions: () => null }));
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions", () => ({
   getActiveUsersAction: vi.fn(),
 }));
 vi.mock("../../../actions", () => ({ checkAddressAction: vi.fn() }));
+vi.mock("@/hooks/use-media-query", async (original) => ({
+  ...(await original<object>()),
+  useIsWiderThan: () => true,
+}));
 
 import { RecordInlineField } from "../record-inline-field";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
@@ -43,16 +65,29 @@ let root: Root;
 let elsewhere: HTMLInputElement;
 let answerSave: (outcome: RecordFieldSaveOutcome) => void;
 const updateRecordField = vi.fn();
+const scrollIntoView = vi.fn();
 
-function List({ fields, rows }: { fields: RecordFieldView[]; rows: string[] }) {
+function List({
+  fields,
+  rows,
+  board = false,
+  values = [],
+  files = [],
+}: {
+  fields: RecordFieldView[];
+  rows: string[];
+  board?: boolean;
+  values?: RecordRow["fields"];
+  files?: RecordRow["files"];
+}) {
   const items = rows.map(
     (id) =>
       ({
         id,
         ref: { typeId: TYPE, recordId: id },
         version: 1,
-        fields: [],
-        files: [],
+        fields: values,
+        files,
         memberUsers: [],
       }) as unknown as RecordRow,
   );
@@ -63,8 +98,22 @@ function List({ fields, rows }: { fields: RecordFieldView[]; rows: string[] }) {
     type: { primaryFieldId: TYPE },
     rootStore: { localeStore: { getTranslation: (key: string) => key } },
     keepRow: () => () => undefined,
+    rowChangedByOthers: () => null,
     updateRecordField,
   } as unknown as RecordsStore;
+  if (board) {
+    return (
+      <div data-slot="kanban-root">
+        {items.map((record) =>
+          fields.map((field) => (
+            <RecordInlineField key={record.id + field.id} field={field} record={record} records={records}>
+              {field.label}
+            </RecordInlineField>
+          )),
+        )}
+      </div>
+    );
+  }
   return (
     <table data-slot="table">
       <tbody>
@@ -98,10 +147,12 @@ function writeRemarks() {
   act(() => type(cell(REMARKS), "Call back on Monday"));
 }
 
-function press(key: string) {
+function press(key: string, init: KeyboardEventInit = {}) {
+  const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init });
   act(() => {
-    document.activeElement?.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+    document.activeElement?.dispatchEvent(event);
   });
+  return event;
 }
 
 async function finishSaving() {
@@ -115,6 +166,15 @@ async function finishSaving() {
 beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   vi.stubGlobal("CSS", { escape: (value: string) => value });
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
+  Object.defineProperty(Element.prototype, "scrollIntoView", { configurable: true, value: scrollIntoView });
   updateRecordField.mockReset().mockImplementation(
     () =>
       new Promise<RecordFieldSaveOutcome>((resolve) => {
@@ -138,6 +198,32 @@ afterEach(() => {
 });
 
 describe("a list cell that is being edited", () => {
+  it.each([
+    ["is written into", textField(REFERENCE, "Reference")],
+    ["opens a list", { ...textField(REFERENCE, "Reference"), valueType: "select" as const }],
+  ])("brings the next cell into view with Tab when it %s", (_title, next) => {
+    act(() => root.render(<List fields={[textField(REMARKS, "Remarks"), next]} rows={[RECORD]} />));
+    scrollIntoView.mockClear();
+    press("Tab");
+
+    expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: "nearest", inline: "nearest" });
+    const [revealed] = scrollIntoView.mock.contexts;
+    expect(revealed).toBe(document.activeElement?.closest("td"));
+    expect(document.activeElement).toBe(cell(REFERENCE) ?? edit(REFERENCE));
+  });
+
+  it("brings the next field of a card into view with Tab", () => {
+    const fields = [textField(REMARKS, "Remarks"), textField(REFERENCE, "Reference")];
+    act(() => root.render(<List board fields={fields} rows={[RECORD]} />));
+    writeRemarks();
+    scrollIntoView.mockClear();
+    press("Tab");
+
+    expect(document.activeElement).toBe(cell(REFERENCE));
+    expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: "nearest", inline: "nearest" });
+    expect(scrollIntoView.mock.contexts).toEqual([cell(REFERENCE)]);
+  });
+
   it("goes on to the next cell with Tab while the value is being saved", async () => {
     press("Tab");
     expect(updateRecordField).toHaveBeenCalledExactlyOnceWith(
@@ -219,6 +305,82 @@ describe("a list cell that is being edited", () => {
     expect(document.activeElement).toBe(edit(REMARKS));
   });
 
+  describe("and the next one opens a window", () => {
+    const options = ["Alpha", "Beta", "Gamma"].map((label) => ({
+      id: label,
+      label,
+      color: "secondary" as const,
+      attributes: [],
+    }));
+    const choice = { ...textField(REFERENCE, "Reference"), valueType: "select" as const, options };
+    const names = { ...textField(REFERENCE, "Reference"), multiple: true };
+    const goOnTo = (next: RecordFieldView) => {
+      act(() => root.render(<List fields={[textField(REMARKS, "Remarks"), next]} rows={[RECORD]} />));
+      press("Tab");
+      expect(document.activeElement).toBe(edit(REFERENCE));
+    };
+
+    it.each([
+      ["a letter is typed", "a", {}],
+      ["a letter is typed with AltGr", "ł", { ctrlKey: true, altKey: true, modifierAltGraph: true }],
+    ])("puts the cursor into the field of the window as soon as %s", async (_title, key, modifiers) => {
+      goOnTo(names);
+      press(key, modifiers);
+
+      const field = document.activeElement;
+      expect(field?.matches("input, textarea")).toBe(true);
+      expect(field?.closest('[role="dialog"]')).not.toBeNull();
+      await finishSaving();
+      expect(document.activeElement).toBe(field);
+    });
+
+    it("goes to the option that begins with the letters", async () => {
+      goOnTo(choice);
+      press("g");
+      await nextFrame();
+
+      expect(document.activeElement?.getAttribute("role")).toBe("menuitemradio");
+      expect(document.activeElement?.textContent).toBe("Gamma");
+    });
+
+    it("keeps cursor and letters on the cell while the chosen option is saved and opens nothing until then", async () => {
+      goOnTo(choice);
+      await finishSaving();
+      press("g");
+      await nextFrame();
+      press("Enter");
+      await nextFrame();
+
+      expect(updateRecordField).toHaveBeenLastCalledWith(expect.objectContaining({ id: RECORD }), REFERENCE, {
+        kind: "select",
+        value: "Gamma",
+      });
+      expect(document.activeElement).toBe(edit(REFERENCE));
+      expect(edit(REFERENCE)?.getAttribute("aria-busy")).toBe("true");
+      press("Enter");
+      expect(press("a").defaultPrevented).toBe(true);
+      expect(press("k", { ctrlKey: true }).defaultPrevented).toBe(false);
+      expect(document.querySelector('[role="menu"]')).toBeNull();
+
+      await finishSaving();
+      expect(document.activeElement).toBe(edit(REFERENCE));
+      expect(edit(REFERENCE)?.hasAttribute("aria-busy")).toBe(false);
+      press("a");
+      expect(document.querySelector('[role="menu"]')).not.toBeNull();
+    });
+
+    it.each([
+      ["a key that writes nothing", "F2", {}],
+      ["a shortcut", "k", { ctrlKey: true }],
+    ])("stays closed for %s", (_title, key, modifiers) => {
+      goOnTo(names);
+      press(key, modifiers);
+
+      expect(document.activeElement).toBe(edit(REFERENCE));
+      expect(document.querySelector('[role="dialog"]')).toBeNull();
+    });
+  });
+
   it.each(["Enter", "Escape"])("closes only the next cell when %s follows Tab during the save", async (key) => {
     press("Tab");
     press(key);
@@ -231,5 +393,96 @@ describe("a list cell that is being edited", () => {
     expect(updateRecordField).toHaveBeenCalledOnce();
     expect(cell(REMARKS)).toBeNull();
     expect(document.activeElement).toBe(edit(REFERENCE));
+  });
+});
+
+const FIELD = "10000000-0000-4000-8000-000000000006";
+const ADDRESS = {
+  street: "Harbour Road 5",
+  city: "Harbourview",
+  postalCode: "68259",
+  countryCode: "DE",
+  verification: { status: "unverified" },
+};
+
+const overlay = () =>
+  document.querySelector<HTMLElement>('[data-slot="popover-content"], [data-slot="drawer-content"]');
+
+async function settle(run: () => void) {
+  await act(async () => {
+    run();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  });
+}
+
+async function showField(valueType: RecordFieldView["valueType"], value?: unknown, files?: RecordRow["files"]) {
+  const field = { ...textField(FIELD, "Shown field"), valueType } as RecordFieldView;
+  const values = (value ? [{ fieldId: FIELD, result: { state: "value", value } }] : []) as RecordRow["fields"];
+  await settle(() => root.render(<List fields={[field]} files={files} rows={[RECORD]} values={values} />));
+}
+
+describe.each([
+  { name: "beside its cell", wide: true },
+  { name: "in the drawer of a phone", wide: false },
+])("a value that opens $name", ({ wide }) => {
+  beforeEach(() => {
+    screen.wide = wide;
+    document.head.replaceChildren();
+    vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+  });
+
+  async function openWithKeyboard() {
+    act(() => edit(FIELD)?.focus());
+    await settle(() => edit(FIELD)?.click());
+    expect(overlay()).not.toBeNull();
+  }
+
+  async function expectFocusBackOnEscape() {
+    await settle(() => press("Escape"));
+    expect(overlay()).toBeNull();
+    await vi.waitFor(() => expect(document.activeElement).toBe(edit(FIELD)));
+  }
+
+  it.each([
+    { valueType: "date", value: { kind: "date", value: "2026-03-05" } },
+    { valueType: "dateTime", value: { kind: "dateTime", value: "2026-03-05T12:00:00Z" } },
+    { valueType: "dateRange", value: { kind: "range", start: "2026-03-05", end: "2026-03-10" } },
+  ] as const)("starts on the chosen day of a $valueType", async ({ valueType, value }) => {
+    await showField(valueType, value);
+    await openWithKeyboard();
+    expect(document.activeElement?.getAttribute("data-day")).toBe("2026-03-05");
+    await expectFocusBackOnEscape();
+  });
+
+  it("starts on today while no day is chosen", async () => {
+    await showField("date");
+    await openWithKeyboard();
+    expect(document.activeElement?.closest('[data-today="true"]')).not.toBeNull();
+    await expectFocusBackOnEscape();
+  });
+
+  it.each([
+    { valueType: "file", value: undefined },
+    { valueType: "address", value: { kind: "address", value: ADDRESS } },
+  ] as const)("takes the keyboard for a $valueType, which has no field to write in", async ({ valueType, value }) => {
+    await showField(valueType, value);
+    await openWithKeyboard();
+    expect(document.activeElement).toBe(overlay());
+    await expectFocusBackOnEscape();
+  });
+
+  it("keeps the links to its files beside the button that edits them", async () => {
+    await showField("file", { kind: "file", value: [RECORD] });
+    const link = document.createElement("a");
+    link.href = "#file";
+    const surface = document.querySelector<HTMLElement>("[data-edit-surface]");
+    surface?.firstElementChild?.append(link);
+
+    expect(edit(FIELD)?.contains(link)).toBe(false);
+    await settle(() => link.click());
+    expect(overlay()).toBeNull();
+    await settle(() => surface?.click());
+    expect(overlay()).not.toBeNull();
+    await expectFocusBackOnEscape();
   });
 });

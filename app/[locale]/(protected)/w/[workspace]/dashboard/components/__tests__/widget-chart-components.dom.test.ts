@@ -11,6 +11,7 @@ vi.mock("framer-motion", () => ({ useReducedMotion: () => true }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   useHydratedIntlStore: () => ({ formattingLocale: "en-US", formatNumber: (value: number) => String(value) }),
 }));
+vi.mock("@/components/shared/truncated-text", () => ({ TruncatedText: () => null }));
 vi.mock("../dashboard-chart-container", () => ({
   DashboardChartContainer: ({ children }: { children: ReactElement }) =>
     cloneElement(children as ReactElement<{ width: number; height: number }>, { width: 480, height: 240 }),
@@ -18,7 +19,10 @@ vi.mock("../dashboard-chart-container", () => ({
 
 import { AreaTimeChart } from "../area-time-chart";
 import { HorizontalBarChart } from "../horizontal-bar-chart";
+import { DoughnutChart } from "../doughnut-chart";
 import { FunnelChart } from "../funnel-chart";
+import { RadarChart } from "../radar-chart";
+import { VerticalBarChart } from "../vertical-bar-chart";
 import { VerticalBarChartWithLabels } from "../vertical-bar-chart-with-labels";
 import { TruncatedTick, categoryXAxisLayout } from "../chart-theme";
 
@@ -149,6 +153,30 @@ describe("time series and funnel charts", () => {
       await Promise.resolve();
     });
     expect(container.querySelector(".recharts-area-curve")?.getAttribute("d")).toContain("C");
+  });
+
+  it.each([
+    ["area", AreaTimeChart],
+    ["bars", VerticalBarChart],
+    ["bars with labels", VerticalBarChartWithLabels],
+    ["bars lying down", HorizontalBarChart],
+    ["doughnut", DoughnutChart],
+    ["radar", RadarChart],
+  ] as const)("stops the keyboard at the values of a chart, not at the drawing (%s)", async (_name, chart) => {
+    const onSelect = vi.fn();
+    await act(async () => {
+      root.render(
+        createElement(chart as typeof AreaTimeChart, {
+          currency: null,
+          chartData: [point("Ada", 3, { onSelect }), point("Bo", 2, { onSelect }), point("Cy", 1, { onSelect })],
+          colors: ["#336699"],
+          strokeColors: ["#224466"],
+        }),
+      );
+      await Promise.resolve();
+    });
+    const stops = [...container.querySelectorAll('[tabindex="0"]')].map((stop) => stop.getAttribute("aria-label"));
+    expect(stops).toEqual(["Ada: 3", "Bo: 2", "Cy: 1"]);
   });
 
   it("shortens bar value labels that do not fit and keeps the full value as a title", async () => {

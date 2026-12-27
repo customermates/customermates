@@ -34,6 +34,8 @@ import {
   useRecordTableColumns,
 } from "@/app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-table-columns";
 
+import { RecordOperationProgress } from "./record-operation-progress";
+
 export const ScopedRecordsTable = observer(function ScopedRecordsTable({
   store,
   emptyTitle,
@@ -64,6 +66,16 @@ export const ScopedRecordsTable = observer(function ScopedRecordsTable({
     );
   return (
     <div className="flex min-h-0 flex-1 flex-col border-t" data-linked-records="">
+      {store.pendingBoardOperation && (
+        <div className="px-6 py-3">
+          <RecordOperationProgress
+            operationId={store.pendingBoardOperation}
+            onCompleted={store.boardOperationCompleted}
+            onStopped={store.boardOperationStopped}
+          />
+        </div>
+      )}
+
       <div
         className="relative min-h-44 flex-1 overflow-auto sm:overflow-hidden *:data-[slot=table-container]:h-full *:data-[slot=table-container]:overflow-auto [&_:is(th,td):first-child]:pl-6 [&_:is(th,td):last-child]:pr-6 [&_li[data-row-id]]:px-6"
         data-linked-records-table=""

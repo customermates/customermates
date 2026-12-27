@@ -91,6 +91,7 @@ export const NotificationsPanel = observer(function NotificationsPanel({ store, 
           items={[
             {
               value: "unread",
+              controls: false,
               label: (
                 <>
                   {t("Notifications.pageFilters.unread")}
@@ -99,7 +100,7 @@ export const NotificationsPanel = observer(function NotificationsPanel({ store, 
                 </>
               ),
             },
-            { value: "all", label: t("Notifications.pageFilters.all") },
+            { value: "all", controls: false, label: t("Notifications.pageFilters.all") },
           ]}
           label={t("Notifications.panelFilterLabel")}
           value={filter}

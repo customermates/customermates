@@ -9,6 +9,7 @@ import { toast } from "sonner";
 
 import { FormAccentColor } from "@/components/forms/form-accent-color";
 import { BrandImageField } from "@/components/forms/brand-image-field";
+import { SettingsPanel, SettingsPanelField } from "@/components/shared/settings-panel";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
@@ -41,20 +42,12 @@ export const BrandingSetting = observer(function BrandingSetting({ editable, ini
     });
 
   return (
-    <section
-      aria-labelledby="settings-general-branding-title"
-      className="flex flex-col gap-2"
+    <SettingsPanel
+      description={t("Workspaces.branding.description")}
       id="settings-general-branding"
+      title={t("Workspaces.branding.title")}
     >
-      <div className="flex flex-col gap-4 rounded-md border border-border p-4">
-        <div className="flex min-w-0 flex-col gap-1">
-          <h2 className="text-sm font-medium" id="settings-general-branding-title">
-            {t("Workspaces.branding.title")}
-          </h2>
-
-          <span className="text-sm text-subdued">{t("Workspaces.branding.description")}</span>
-        </div>
-
+      <SettingsPanelField>
         <BrandImageField
           disabled={!editable || saving}
           emptyLabel={t("Workspaces.branding.logoEmpty")}
@@ -66,14 +59,16 @@ export const BrandingSetting = observer(function BrandingSetting({ editable, ini
           onPick={(logo) => saveLogo({ logo })}
           onRemove={() => saveLogo({ logo: null })}
         />
+      </SettingsPanelField>
 
+      <SettingsPanelField>
         <FormAccentColor
           editable={editable}
           id="accentColor"
           idPrefix="settings-general-branding-accent"
           label={t("Workspaces.branding.accentLabel")}
         />
-      </div>
-    </section>
+      </SettingsPanelField>
+    </SettingsPanel>
   );
 });

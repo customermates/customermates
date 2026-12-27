@@ -59,7 +59,6 @@ vi.mock("next-intl", () => ({
 }));
 vi.mock("sonner", () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 vi.mock("@/core/errors/report-application-error", () => ({
-  isDemoEnvironment: () => false,
   reportApplicationError: vi.fn(),
   runUserAction: (run: () => unknown) => run(),
 }));

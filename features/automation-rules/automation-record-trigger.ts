@@ -4,7 +4,7 @@ import type { RecordModelView } from "@/features/records/record-model.schema";
 import type { RecordQuery } from "@/features/records/record-query.schema";
 import type { AutomationCondition, AutomationTrigger } from "./automation-rule.schema";
 
-import { recordFieldFilterIsValid } from "@/features/records/record-query-validation";
+import { recordFieldFilterIsValid } from "@/features/records/record-query-base-validation";
 
 type RecordFilter = RecordQuery["filters"][number];
 

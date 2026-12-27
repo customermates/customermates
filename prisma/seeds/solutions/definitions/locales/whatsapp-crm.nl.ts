@@ -3,7 +3,7 @@ import type { Strings } from "../whatsapp-crm";
 export const nl: Strings = {
   company: "Timmerwerkplaats Berkenhout",
   website: "https://timmerwerkplaats-berkenhout.example",
-  phones: { mobile: { templates: ["+31 6 0000 0###"], start: 10 } },
+  phones: { mobile: { templates: ["+49 30 23125 ###"], start: 110 } },
   selfTitle: "Eigenaar en meubelmaker",
   lists: {
     organization: [
@@ -496,18 +496,18 @@ export const nl: Strings = {
   },
   countryCode: "nl",
   addresses: {
-    copper: ["Westerstraat 92", "1015 MK", "Noord-Holland", 52.3795, 4.8832],
-    marlowe: ["Utrechtsestraat 41", "1017 VH", "Noord-Holland", 52.3629, 4.8977],
-    ninebean: ["Zijlstraat 38", "2011 TK", "Noord-Holland", 52.381, 4.6339],
-    riverbend: ["Weesperzijde 112", "1091 EL", "Noord-Holland", 52.3524, 4.9161],
-    lantern: ["Van der Hooplaan 215", "1182 GP", "Noord-Holland", 52.3003, 4.8605],
-    greyline: ["Keizersgracht 303", "1016 ED", "Noord-Holland", 52.3706, 4.885],
-    saltpine: ["Czaar Peterstraat 88", "1018 PR", "Noord-Holland", 52.3724, 4.9178],
-    brightwell: ["Kruisweg 565", "2131 CB", "Noord-Holland", 52.3052, 4.689],
-    fieldstone: ["Herengracht 480", "1017 CB", "Noord-Holland", 52.3653, 4.8922],
-    linden: ["Grote Houtstraat 116", "2011 SW", "Noord-Holland", 52.3772, 4.6318],
-    hearth: ["Ferdinand Bolstraat 39", "1072 LA", "Noord-Holland", 52.354, 4.8958],
-    oakleaf: ["Gedempte Gracht 72", "1506 CK", "Noord-Holland", 52.4388, 4.8279],
+    copper: ["1015 MK", "Noord-Holland", 52.3795, 4.8832],
+    marlowe: ["1017 VH", "Noord-Holland", 52.3629, 4.8977],
+    ninebean: ["2011 TK", "Noord-Holland", 52.381, 4.6339],
+    riverbend: ["1091 EL", "Noord-Holland", 52.3524, 4.9161],
+    lantern: ["1182 GP", "Noord-Holland", 52.3003, 4.8605],
+    greyline: ["1016 ED", "Noord-Holland", 52.3706, 4.885],
+    saltpine: ["1018 PR", "Noord-Holland", 52.3724, 4.9178],
+    brightwell: ["2131 CB", "Noord-Holland", 52.3052, 4.689],
+    fieldstone: ["1017 CB", "Noord-Holland", 52.3653, 4.8922],
+    linden: ["2011 SW", "Noord-Holland", 52.3772, 4.6318],
+    hearth: ["1072 LA", "Noord-Holland", 52.354, 4.8958],
+    oakleaf: ["1506 CK", "Noord-Holland", 52.4388, 4.8279],
   },
   files: {
     copperDrawing: {

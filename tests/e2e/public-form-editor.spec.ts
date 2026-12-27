@@ -479,3 +479,32 @@ test("keeps what a visitor typed into the form when they come back from another 
   expect(visitor.errors).toEqual([]);
   expect(errors).toEqual([]);
 });
+
+test("shows a form in its own language to its owner, whose app speaks another one", async ({ page, companyId }) => {
+  test.setTimeout(180000);
+  const errors = collectPageErrors(page);
+  await page.goto(companyPath(companyId, `/records/${presetId(companyId, "organization")}`));
+  const dialog = await openPublicForm(page);
+  await openSetting(dialog, "page");
+  await dialog.locator("#public-form-language").click();
+  await page.getByRole("option", { name: englishMessages.Common.locales.de, exact: true }).click();
+  await dialog.locator("#public-form-save").click();
+  const link = dialog.locator("#public-form-link");
+  await expect(link).toHaveAttribute("data-value", /\/de\/f\/[0-9a-f]{64}$/u);
+  const { pathname } = new URL((await link.getAttribute("data-value")) ?? "");
+
+  let pageLoads = 0;
+  page.on("request", (request) => {
+    if (request.isNavigationRequest()) pageLoads += 1;
+  });
+  await page.goto(pathname);
+  const input = page.locator("#public-form [data-field-id] input").first();
+  await expectHydrated(input);
+  await input.fill("Acme");
+  await input.press("Enter");
+  await expect(page.locator("#public-form [data-public-form-phase]")).toHaveAttribute("data-public-form-phase", "sent");
+  await expect(page).toHaveURL(new RegExp(`${pathname}$`, "u"));
+  expect(pageLoads).toBe(1);
+
+  expect(errors).toEqual([]);
+});

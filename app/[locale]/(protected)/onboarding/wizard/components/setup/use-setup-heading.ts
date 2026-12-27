@@ -35,7 +35,7 @@ export function useSetupHeading(): SetupHeading {
           return {
             title: setupPartVisible("pricing", store.answers)
               ? t("WorkspaceSetup.questions.pricing.label")
-              : t("WorkspaceSetup.questions.existingData.title"),
+              : t("WorkspaceSetup.questions.existingData.label"),
             subtitle: null,
             question,
           };

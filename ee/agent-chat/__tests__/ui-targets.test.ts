@@ -4,6 +4,7 @@ import { Resource } from "@/generated/prisma";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import messages from "@/i18n/locales/en.json";
 import { REPO_ROOT, walkFiles } from "@/tests/conventions/walk";
 
 import { CONTROL_PAGES, FORM_PAGES } from "../ui-anchors";
@@ -184,6 +185,13 @@ describe("agent interface targets", () => {
     expect(findAgentUiTarget("widget-modal-reset")).toBeNull();
     expect(findAgentUiTarget("widget-modal-cancel")?.description).toContain("reverts edits in place");
     expect(findAgentUiTarget("widget-modal-save")?.description).toContain("enabled immediately for new forms");
+  });
+
+  it("tells Mate about every kind of widget card and only about labels people see", () => {
+    const cards = findAgentUiTarget("widget-modal-kind")?.description;
+    for (const word of ["number", "ranked table", "charts", "calendar", "map", "activity timeline"])
+      expect(cards, word).toContain(word);
+    for (const form of FORM_PAGES) expect(form.label).not.toContain(messages.Automations.startsOn.label);
   });
 
   it("names the row or card that opens dialogs no target opens", () => {

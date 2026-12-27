@@ -5,8 +5,8 @@ export const pt: Strings = {
   company: "Âncora TI",
   website: "https://ancora-ti.example",
   phones: {
-    mobile: { templates: ["+55 11 90000-0###"], start: 0 },
-    office: { templates: ["+55 11 3000-0###"], start: 40 },
+    mobile: { templates: ["+49 30 23125 0##"], start: 0 },
+    office: { templates: ["+49 30 23125 4##"], start: 0 },
   },
   accounts: ["google", "linkedin", "whatsapp", "instagram", "telegram", "outlook"],
   threadAccounts: { harbourview: "outlook", willow: "instagram", cobalt: "telegram" },
@@ -86,7 +86,6 @@ export const pt: Strings = {
   },
   addresses: {
     kessler: address({
-      street: "Avenida Paulista, 1032",
       postalCode: "01310-100",
       city: "São Paulo",
       region: "SP",
@@ -95,7 +94,6 @@ export const pt: Strings = {
       lon: -46.6545,
     }),
     brookfield: address({
-      street: "Rua Fradique Coutinho, 1045",
       postalCode: "05416-011",
       city: "São Paulo",
       region: "SP",
@@ -104,7 +102,6 @@ export const pt: Strings = {
       lon: -46.6865,
     }),
     maple: address({
-      street: "Rua Barão de Jaguara, 1100",
       postalCode: "13015-002",
       city: "Campinas",
       region: "SP",
@@ -113,7 +110,6 @@ export const pt: Strings = {
       lon: -47.06,
     }),
     northgate: address({
-      street: "Rua Dom Pedro II, 460",
       postalCode: "07011-003",
       city: "Guarulhos",
       region: "SP",
@@ -122,7 +118,6 @@ export const pt: Strings = {
       lon: -46.5333,
     }),
     riverside: address({
-      street: "Rua Domingos de Morais, 2100",
       postalCode: "04036-000",
       city: "São Paulo",
       region: "SP",
@@ -131,7 +126,6 @@ export const pt: Strings = {
       lon: -46.6375,
     }),
     alder: address({
-      street: "Avenida dos Autonomistas, 1500",
       postalCode: "06020-010",
       city: "Osasco",
       region: "SP",
@@ -140,7 +134,6 @@ export const pt: Strings = {
       lon: -46.785,
     }),
     harbourview: address({
-      street: "Avenida Ana Costa, 451",
       postalCode: "11060-003",
       city: "Santos",
       region: "SP",
@@ -149,7 +142,6 @@ export const pt: Strings = {
       lon: -46.3315,
     }),
     summit: address({
-      street: "Rua Marechal Deodoro, 1200",
       postalCode: "09710-002",
       city: "São Bernardo do Campo",
       region: "SP",
@@ -158,7 +150,6 @@ export const pt: Strings = {
       lon: -46.56,
     }),
     willow: address({
-      street: "Rua Aspicuelta, 250",
       postalCode: "05433-010",
       city: "São Paulo",
       region: "SP",
@@ -167,7 +158,6 @@ export const pt: Strings = {
       lon: -46.6875,
     }),
     cobalt: address({
-      street: "Rua Funchal, 375",
       postalCode: "04551-060",
       city: "São Paulo",
       region: "SP",
@@ -176,7 +166,6 @@ export const pt: Strings = {
       lon: -46.687,
     }),
     pinecrest: address({
-      street: "Avenida Portugal, 500",
       postalCode: "09040-010",
       city: "Santo André",
       region: "SP",
@@ -185,7 +174,6 @@ export const pt: Strings = {
       lon: -46.537,
     }),
     oakridge: address({
-      street: "Alameda Rio Negro, 1084",
       postalCode: "06454-000",
       city: "Barueri",
       region: "SP",

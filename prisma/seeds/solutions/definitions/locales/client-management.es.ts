@@ -5,8 +5,8 @@ export const es: Strings = {
   company: "Casagrano Servicios de Oficina",
   website: "https://casagrano-oficinas.example",
   phones: {
-    mobile: { templates: ["+34 600 000 ###"], start: 0 },
-    office: { templates: ["+34 91 000 0###"], start: 0 },
+    mobile: { templates: ["+49 30 23125 0##"], start: 0 },
+    office: { templates: ["+49 30 23125 4##"], start: 0 },
   },
   selfTitle: "Propietario y responsable de cuentas",
   money: (amount: number) => `${groupDigits(amount, ".", ",")} €`,
@@ -107,7 +107,6 @@ export const es: Strings = {
   },
   addresses: {
     halverson: address({
-      street: "Calle Colón 30",
       postalCode: "46004",
       city: "Valencia",
       region: "V",
@@ -116,7 +115,6 @@ export const es: Strings = {
       lon: -0.37,
     }),
     meridian: address({
-      street: "Calle Charles Robert Darwin 14",
       postalCode: "46980",
       city: "Paterna",
       region: "V",
@@ -125,7 +123,6 @@ export const es: Strings = {
       lon: -0.4615,
     }),
     oakfield: address({
-      street: "Calle Mayor 22",
       postalCode: "46120",
       city: "Alboraya",
       region: "V",
@@ -134,7 +131,6 @@ export const es: Strings = {
       lon: -0.349,
     }),
     brightside: address({
-      street: "Calle Caballeros 18",
       postalCode: "46001",
       city: "Valencia",
       region: "V",
@@ -143,7 +139,6 @@ export const es: Strings = {
       lon: -0.377,
     }),
     larkspur: address({
-      street: "Calle de la Paz 21",
       postalCode: "46003",
       city: "Valencia",
       region: "V",
@@ -152,7 +147,6 @@ export const es: Strings = {
       lon: -0.375,
     }),
     riverbend: address({
-      street: "Avenida al Vedat 44",
       postalCode: "46900",
       city: "Torrent",
       region: "V",
@@ -161,7 +155,6 @@ export const es: Strings = {
       lon: -0.46,
     }),
     tallis: address({
-      street: "Avenida de Aragón 30",
       postalCode: "46021",
       city: "Valencia",
       region: "V",
@@ -170,7 +163,6 @@ export const es: Strings = {
       lon: -0.3565,
     }),
     greystone: address({
-      street: "Avenida Gregorio Gea 24",
       postalCode: "46920",
       city: "Mislata",
       region: "V",
@@ -179,7 +171,6 @@ export const es: Strings = {
       lon: -0.416,
     }),
     juniper: address({
-      street: "Alameda Jaime I 14",
       postalCode: "46800",
       city: "Xàtiva",
       region: "V",
@@ -188,7 +179,6 @@ export const es: Strings = {
       lon: -0.5185,
     }),
     westmoor: address({
-      street: "Calle Mayor 15",
       postalCode: "46190",
       city: "Riba-roja de Túria",
       region: "V",
@@ -197,7 +187,6 @@ export const es: Strings = {
       lon: -0.56771,
     }),
     ashcombe: address({
-      street: "Avenida Sants de la Pedra 24",
       postalCode: "46500",
       city: "Sagunto",
       region: "V",
@@ -206,7 +195,6 @@ export const es: Strings = {
       lon: -0.278,
     }),
     kingsley: address({
-      street: "Calle San Vicente 12",
       postalCode: "46160",
       city: "Llíria",
       region: "V",
@@ -217,7 +205,6 @@ export const es: Strings = {
   },
   extraSites: {
     workshop: address({
-      street: "Calle Isaac Peral 18",
       postalCode: "46460",
       city: "Silla",
       region: "V",
@@ -226,7 +213,6 @@ export const es: Strings = {
       lon: -0.412,
     }),
     cincinnati: address({
-      street: "Avenida de la Estación 12",
       postalCode: "03003",
       city: "Alicante",
       region: "A",
@@ -235,7 +221,6 @@ export const es: Strings = {
       lon: -0.4915,
     }),
     downtown: address({
-      street: "Calle de las Barcas 10",
       postalCode: "46002",
       city: "Valencia",
       region: "V",
@@ -244,7 +229,6 @@ export const es: Strings = {
       lon: -0.377,
     }),
     south: address({
-      street: "Avenida Luis Suñer 18",
       postalCode: "46600",
       city: "Alzira",
       region: "V",

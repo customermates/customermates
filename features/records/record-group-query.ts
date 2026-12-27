@@ -13,11 +13,12 @@ import {
   NO_VALUE_GROUP_KEY,
 } from "@/core/base/grouping/grouping.schema";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { compileRecordQuery, fieldReadPredicate, recordReadPredicate } from "./record-query";
+import { compileRecordQuery } from "./record-query";
 import { resolveRecordGrouping } from "./record-grouping";
 import { recordCollation } from "./record-collation";
 import { recordGroupSummaryCtes } from "./record-group-summary";
 import { liveLinkJoin, recordPathJoins } from "./record-path-query";
+import { fieldReadPredicate, recordReadPredicate } from "./record-read-predicate";
 
 export type RecordGroupRow = {
   key: string;

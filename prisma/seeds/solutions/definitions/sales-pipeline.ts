@@ -264,7 +264,6 @@ const en = {
   } satisfies Record<OrganizationKey, readonly [string, string]>,
   addresses: {
     halden: address({
-      street: "2600 Lockbourne Rd",
       postalCode: "43207",
       city: "Columbus",
       region: "OH",
@@ -273,7 +272,6 @@ const en = {
       lon: -82.969,
     }),
     corwin: address({
-      street: "4800 Wadsworth Rd",
       postalCode: "45414",
       city: "Dayton",
       region: "OH",
@@ -282,7 +280,6 @@ const en = {
       lon: -84.202,
     }),
     ashby: address({
-      street: "2100 State Ave",
       postalCode: "45204",
       city: "Cincinnati",
       region: "OH",
@@ -291,7 +288,6 @@ const en = {
       lon: -84.569,
     }),
     lakemont: address({
-      street: "1600 Hill Ave",
       postalCode: "43607",
       city: "Toledo",
       region: "OH",
@@ -300,7 +296,6 @@ const en = {
       lon: -83.603,
     }),
     pemberton: address({
-      street: "640 S Main St",
       postalCode: "44311",
       city: "Akron",
       region: "OH",
@@ -309,7 +304,6 @@ const en = {
       lon: -81.52,
     }),
     redfern: address({
-      street: "1800 Harrisburg Rd NE",
       postalCode: "44705",
       city: "Canton",
       region: "OH",
@@ -318,7 +312,6 @@ const en = {
       lon: -81.34,
     }),
     stoneleigh: address({
-      street: "400 W Rich St",
       postalCode: "43215",
       city: "Columbus",
       region: "OH",
@@ -327,7 +320,6 @@ const en = {
       lon: -82.9988,
     }),
     whitcombe: address({
-      street: "3100 Hamilton Ave",
       postalCode: "44114",
       city: "Cleveland",
       region: "OH",
@@ -336,7 +328,6 @@ const en = {
       lon: -81.675,
     }),
     marlow: address({
-      street: "1500 Mill Park Dr",
       postalCode: "43130",
       city: "Lancaster",
       region: "OH",
@@ -345,7 +336,6 @@ const en = {
       lon: -82.6,
     }),
     castleford: address({
-      street: "900 Poland Ave",
       postalCode: "44502",
       city: "Youngstown",
       region: "OH",
@@ -354,7 +344,6 @@ const en = {
       lon: -80.643,
     }),
     eastbrook: address({
-      street: "3800 Stelzer Rd",
       postalCode: "43219",
       city: "Columbus",
       region: "OH",
@@ -363,7 +352,6 @@ const en = {
       lon: -82.93,
     }),
     fairhaven: address({
-      street: "2200 E High St",
       postalCode: "45505",
       city: "Springfield",
       region: "OH",
@@ -372,7 +360,6 @@ const en = {
       lon: -83.765,
     }),
     northgate: address({
-      street: "1250 Ashland Rd",
       postalCode: "44903",
       city: "Mansfield",
       region: "OH",
@@ -381,7 +368,6 @@ const en = {
       lon: -82.52,
     }),
     brookfield: address({
-      street: "2000 Valley St",
       postalCode: "45404",
       city: "Dayton",
       region: "OH",
@@ -1001,7 +987,6 @@ const de: Strings = {
   },
   addresses: {
     halden: address({
-      street: "Sandershäuser Straße 34",
       postalCode: "34123",
       city: "Kassel",
       countryCode: "de",
@@ -1009,7 +994,6 @@ const de: Strings = {
       lon: 9.53,
     }),
     corwin: address({
-      street: "Robert-Bosch-Breite 10",
       postalCode: "37079",
       city: "Göttingen",
       countryCode: "de",
@@ -1017,7 +1001,6 @@ const de: Strings = {
       lon: 9.905,
     }),
     ashby: address({
-      street: "Frankfurter Straße 120",
       postalCode: "36043",
       city: "Fulda",
       countryCode: "de",
@@ -1025,7 +1008,6 @@ const de: Strings = {
       lon: 9.69,
     }),
     lakemont: address({
-      street: "Barkhauser Straße 6",
       postalCode: "33106",
       city: "Paderborn",
       countryCode: "de",
@@ -1033,7 +1015,6 @@ const de: Strings = {
       lon: 8.715,
     }),
     pemberton: address({
-      street: "Eckendorfer Straße 40",
       postalCode: "33609",
       city: "Bielefeld",
       countryCode: "de",
@@ -1041,7 +1022,6 @@ const de: Strings = {
       lon: 8.57,
     }),
     redfern: address({
-      street: "Ohmstraße 7",
       postalCode: "32758",
       city: "Detmold",
       countryCode: "de",
@@ -1049,7 +1029,6 @@ const de: Strings = {
       lon: 8.89,
     }),
     stoneleigh: address({
-      street: "Wolfsschlucht 12",
       postalCode: "34117",
       city: "Kassel",
       countryCode: "de",
@@ -1057,7 +1036,6 @@ const de: Strings = {
       lon: 9.495,
     }),
     whitcombe: address({
-      street: "Herzebrocker Straße 80",
       postalCode: "33334",
       city: "Gütersloh",
       countryCode: "de",
@@ -1065,7 +1043,6 @@ const de: Strings = {
       lon: 8.39,
     }),
     marlow: address({
-      street: "Lütmarser Straße 30",
       postalCode: "37671",
       city: "Höxter",
       countryCode: "de",
@@ -1073,7 +1050,6 @@ const de: Strings = {
       lon: 9.38,
     }),
     castleford: address({
-      street: "Paderborner Tor 140",
       postalCode: "34414",
       city: "Warburg",
       countryCode: "de",
@@ -1081,7 +1057,6 @@ const de: Strings = {
       lon: 9.145,
     }),
     eastbrook: address({
-      street: "Ernst-Giller-Straße 20",
       postalCode: "35039",
       city: "Marburg",
       countryCode: "de",
@@ -1089,7 +1064,6 @@ const de: Strings = {
       lon: 8.77,
     }),
     fairhaven: address({
-      street: "Mindener Straße 80",
       postalCode: "32049",
       city: "Herford",
       countryCode: "de",
@@ -1097,7 +1071,6 @@ const de: Strings = {
       lon: 8.66,
     }),
     northgate: address({
-      street: "Ringstraße 40",
       postalCode: "32427",
       city: "Minden",
       countryCode: "de",
@@ -1105,7 +1078,6 @@ const de: Strings = {
       lon: 8.92,
     }),
     brookfield: address({
-      street: "Erwitter Straße 105",
       postalCode: "59557",
       city: "Lippstadt",
       countryCode: "de",

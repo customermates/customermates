@@ -157,7 +157,7 @@ Customermates sendet für jeden von [[derived.webhooks.events.total]] Ereignisty
 
 <Steps>
   <Step title="Auslöser in n8n anlegen">Fügen Sie einen Webhook-Node hinzu und kopieren Sie seine URL. Mit dem Community-Node ab Version 2 legt ein Customermates-Trigger-Node das Abonnement beim Aktivieren des Workflows selbst an; dann entfällt der nächste Schritt.</Step>
-  <Step title="In Customermates abonnieren">Klicken Sie unter **Einstellungen › Webhooks** auf **Neuer Webhook**, fügen Sie die URL ein, wählen Sie **Datensatz erstellt**, unter **Datensätze aus** die Liste **Deals** und setzen Sie ein **Signaturgeheimnis**.</Step>
+  <Step title="In Customermates abonnieren">Klicken Sie unter **Einstellungen › Webhooks** auf **Neuer Webhook**, fügen Sie die URL ein, wählen Sie **Datensatz angelegt**, unter **Datensätze aus** die Liste **Deals** und setzen Sie ein **Signaturgeheimnis**.</Step>
   <Step title="Prüfen und Dubletten vermeiden">Prüfen Sie den Header `X-Webhook-Signature`, eine HMAC-SHA256-Signatur über den Rohtext der Anfrage. Zustellungen können in anderer Reihenfolge oder doppelt eintreffen; deduplizieren Sie deshalb über die Ereignis-`id`.</Step>
   <Step title="Deal lesen">Legen Sie unter **Einstellungen › Verbindungen** einen API-Key an und hinterlegen Sie ihn in n8n als Header-Auth-Credential mit dem Namen `x-api-key`. Ein HTTP-Request-Node ruft dann `POST /api/v1/records/read` mit `typeId` und `recordId` aus `data.record.ref` auf.</Step>
   <Step title="In den Kanal posten">Nehmen Sie den Slack-Node von n8n oder einen HTTP-Request-Node an die Incoming-Webhook-URL des Kanals, mit Name, Wert und Eigentümer des Deals. Customermates hat keine native Slack-Integration; der Weg führt über n8n.</Step>

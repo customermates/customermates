@@ -3,7 +3,6 @@
 import type { RegisterOnboardingProfileData } from "@/features/user/register/register-onboarding-profile.interactor";
 import type { SaveOnboardingWizardProgressData } from "@/features/onboarding-wizard/save-onboarding-wizard-progress.interactor";
 import type { SelectOnboardingJobData } from "@/features/onboarding-funnel/select-onboarding-job.interactor";
-import type { ApplyOnboardingPlaybookData } from "@/features/onboarding-funnel/apply-onboarding-playbook.interactor";
 import type { RecordDiscoveryAnswerData } from "@/features/onboarding-funnel/record-discovery-answer.interactor";
 
 import { refresh } from "next/cache";
@@ -12,7 +11,6 @@ import { appRedirectHref } from "@/features/auth/next/app-redirect";
 import { getLocale } from "next-intl/server";
 
 import {
-  getApplyOnboardingPlaybookInteractor,
   getCompleteOnboardingSetupStepInteractor,
   getCompleteOnboardingWizardInteractor,
   getRecordDiscoveryAnswerInteractor,
@@ -87,13 +85,4 @@ export async function completeOnboardingSetupStepAction() {
 
 export async function selectOnboardingJobAction(data: SelectOnboardingJobData) {
   return serializeTypedResult(await settleInLocale(getSelectOnboardingJobInteractor().invoke(data)));
-}
-
-export async function applyOnboardingPlaybookAction(data: Pick<ApplyOnboardingPlaybookData, "playbook">) {
-  const locale = appLocaleOrDefault(await getLocale());
-  const result = await serializeTypedResult(
-    await settleInLocale(getApplyOnboardingPlaybookInteractor().invoke({ playbook: data.playbook, locale })),
-  );
-  if (result.ok) refresh();
-  return result;
 }

@@ -23,7 +23,7 @@ import { IconButton } from "@/components/ui/icon-button";
 import { Switch } from "@/components/ui/switch";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useIsWiderThan } from "@/hooks/use-media-query";
-import { timeZoneLabel } from "@/app/[locale]/(public)/book/[token]/booking-time-zones";
+import { currentTimeZoneName, timeZoneNames } from "@/core/utils/time-zone";
 import { BookingPreview } from "../../../calendar/components/booking/booking-preview";
 import { BookingAppearanceFields } from "./booking-appearance-fields";
 import { BookingAvailabilityFields } from "./booking-availability-fields";
@@ -42,10 +42,7 @@ export const BookingLinkModal = observer(() => {
   const wide = useIsWiderThan("lg");
   const { form, savedState, setup } = store;
   const title = form.id ? savedState.title : t("Booking.newTitle");
-  const timeZones = useMemo(
-    () => ["UTC", ...Intl.supportedValuesOf("timeZone")].map((value) => ({ value, label: timeZoneLabel(value) })),
-    [],
-  );
+  const timeZones = useMemo(() => timeZoneNames(form.timeZone), [form.timeZone]);
   const recordList = store.selectedRecordList;
   const locked = store.isReadOnly;
   const noneItem = { value: NONE, label: t("Booking.fields.none") };
@@ -194,7 +191,7 @@ export const BookingLinkModal = observer(() => {
                   items={timeZones}
                   label={t("Booking.fields.timeZone")}
                   renderValue={(items) => items.map((item) => item.data?.label ?? item.key).join("")}
-                  value={form.timeZone}
+                  value={currentTimeZoneName(form.timeZone)}
                   onValueChange={(value) => {
                     if (typeof value === "string" && value) store.onChange("timeZone", value);
                   }}

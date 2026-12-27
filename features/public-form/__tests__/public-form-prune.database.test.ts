@@ -99,19 +99,25 @@ describeDatabase("failed public form submissions", { timeout: 60_000 }, () => {
     const since = new Date(Date.now() - DAY_MS);
     const failed = { id: randomUUID(), formId: form.id, personRecordId: null, ipHash: "hash", locale: "de" };
 
-    await w.as(w.admin, () =>
-      repo.recordSubmission({
-        id: randomUUID(),
-        formId: form.id,
-        outcome: "created",
-        recordId: null,
-        personRecordId: null,
-        ipHash: "hash",
-        locale: null,
-        consent: null,
-        answers: null,
-      }),
-    );
+    const id = randomUUID();
+    const send = () =>
+      w.as(w.admin, () =>
+        repo.recordSubmission({
+          id,
+          formId: form.id,
+          outcome: "created",
+          recordId: null,
+          personRecordId: null,
+          ipHash: "hash",
+          locale: null,
+          consent: null,
+          answers: null,
+        }),
+      );
+    expect(await w.as(w.admin, () => repo.hasSubmission(form.id, id))).toBe(false);
+    expect([await send(), await send()], "the same submission counts once").toEqual([true, false]);
+    expect(await w.as(w.admin, () => repo.hasSubmission(form.id, id))).toBe(true);
+    expect(await w.as(w.admin, () => repo.hasSubmission(randomUUID(), id))).toBe(false);
     await w.as(w.admin, () => repo.recordFailedSubmission(failed));
     await w.as(w.admin, () => repo.recordFailedSubmission(failed));
 
