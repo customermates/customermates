@@ -7,16 +7,12 @@ import { contentLocaleOrDefault, formattingTagFor } from "@/i18n/locale-registry
 import { GITHUB_REPOSITORY_URL } from "./github-repository";
 import { getGithubStarCount } from "./github-stars";
 
-type Props = {
-  className?: string;
-};
-
-export async function SourceBadge({ className }: Props) {
+export async function SourceBadge() {
   const [t, starCount, locale] = await Promise.all([getTranslations(), getGithubStarCount(), getLocale()]);
   const formattingTag = formattingTagFor(contentLocaleOrDefault(locale));
 
   return (
-    <div className={`homepage-hero-badge mb-6 ${className ?? ""}`} data-source-badge="">
+    <div className="homepage-hero-badge" data-source-badge="">
       <AppLink
         external
         appearance="unstyled"

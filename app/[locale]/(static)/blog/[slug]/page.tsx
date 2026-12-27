@@ -157,7 +157,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                           •
                         </span>
 
-                        <PageUpdatedAt date={updated} locale={locale} />
+                        <span className="max-sm:ps-6">
+                          <PageUpdatedAt date={updated} locale={locale} />
+                        </span>
                       </>
                     ) : null}
 
@@ -168,9 +170,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                     <span className="flex items-center gap-2">
                       <ThemedImage
                         alt={t("ContactPage.form.founderName")}
-                        className="size-4.5 min-h-4.5 min-w-4.5 shrink-0 rounded-full"
+                        className="size-4 shrink-0 rounded-full"
                         height={800}
-                        sizes="18px"
+                        sizes="16px"
                         src="benjamin-wagner.png"
                         width={800}
                       />

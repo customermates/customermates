@@ -45,12 +45,12 @@ export function HubPagination({ basePath, label, nextLabel, page, pageCount, pre
           return (
             <Fragment key={number}>
               {previousNumber !== undefined && number - previousNumber > 1 ? (
-                <li aria-hidden="true" className="px-1 text-subdued">
+                <li aria-hidden="true" className="px-1 text-subdued max-sm:hidden">
                   …
                 </li>
               ) : null}
 
-              <li>
+              <li className={cn(number !== page && pageCount > 2 && "max-sm:hidden")}>
                 {number === page ? (
                   <span
                     aria-current="page"

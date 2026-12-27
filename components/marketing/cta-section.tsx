@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 
 import { BRAND_NAME } from "@/core/config/brand";
 
+import { FactLine } from "./fact-line";
+import { HeadingText } from "./heading-text";
 import { MarketingButton } from "./marketing-button";
 import { MarketingSection } from "./marketing-section";
 
@@ -52,7 +54,9 @@ export function CTASection({
 
           <p className="mk-eyebrow">{eyebrow ?? BRAND_NAME}</p>
 
-          <h2 className="mk-display mx-auto mt-3 max-w-(--mk-measure)">{action}</h2>
+          <h2 className="mk-display mx-auto mt-3 max-w-(--mk-measure)">
+            <HeadingText text={action} />
+          </h2>
 
           <p className="mk-lede mx-auto mt-5">{description}</p>
 
@@ -66,7 +70,7 @@ export function CTASection({
             </MarketingButton>
           </div>
 
-          <p className="mk-caption mt-5">{hint}</p>
+          <FactLine className="mk-caption mt-5" text={hint} />
         </div>
       </div>
     </MarketingSection>

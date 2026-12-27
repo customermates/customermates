@@ -9,6 +9,10 @@ vi.mock("@/components/shared/app-link", () => ({
   AppLink: ({ children, href }: { children: ReactNode; href: string }) => <a href={href}>{children}</a>,
 }));
 
+const route = vi.hoisted(() => ({ params: new URLSearchParams() }));
+
+vi.mock("next/navigation", () => ({ useSearchParams: () => route.params }));
+
 import { TemplateGallery } from "../template-gallery";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -35,11 +39,15 @@ const ITEMS = [
 let container: HTMLDivElement;
 let root: Root;
 
+function showGallery() {
+  act(() => root.render(<TemplateGallery families={FAMILIES} items={ITEMS} labels={LABELS} />));
+}
+
 function openGallery() {
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
-  act(() => root.render(<TemplateGallery families={FAMILIES} items={ITEMS} labels={LABELS} />));
+  showGallery();
 }
 
 function leaveGallery() {
@@ -93,6 +101,19 @@ describe("the list of templates", () => {
     choose("All");
     search("");
     expect(window.location.search).toBe("?utm_source=example");
+  });
+
+  it("shows every template again when a link in the menu opens the page without a choice", () => {
+    openGallery();
+    choose("Sales");
+    search("fair");
+
+    window.history.pushState(null, "", "/en/templates");
+    route.params = new URLSearchParams(window.location.search);
+    showGallery();
+
+    expect([chosenArea(), field().value]).toEqual(["All", ""]);
+    expect(shown()).toHaveLength(ITEMS.length);
   });
 
   it("shows every template for an area that does not exist", () => {

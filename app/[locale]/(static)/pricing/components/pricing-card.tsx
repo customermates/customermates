@@ -54,8 +54,8 @@ export function PricingCard({ card, compact = false, displayPrice, priceSubtext 
   return (
     <article
       className={cn(
-        "mk-card flex flex-col p-6 sm:p-7 md:row-span-5 md:grid md:grid-rows-subgrid",
-        featured && "mk-card-featured pricing-card-featured max-md:order-first",
+        "mk-card flex flex-col p-6 sm:p-7 lg:row-span-5 lg:grid lg:grid-rows-subgrid",
+        featured && "mk-card-featured pricing-card-featured max-lg:order-first",
       )}
       data-pricing-featured={featured ? "true" : undefined}
       data-pricing-plan={card.plan}
@@ -66,7 +66,7 @@ export function PricingCard({ card, compact = false, displayPrice, priceSubtext 
         {card.badge && <span className={cn("mk-badge", featured && "mk-badge-strong")}>{card.badge}</span>}
       </div>
 
-      <p className="m-0 mt-2 min-h-10 text-[13px] leading-relaxed text-muted-foreground">{card.description}</p>
+      <p className="m-0 mt-2 text-[13px] leading-relaxed text-muted-foreground">{card.description}</p>
 
       <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 py-4">
         <span className="text-[2.5rem] font-semibold tracking-[-0.04em] tabular-nums">{displayPrice}</span>

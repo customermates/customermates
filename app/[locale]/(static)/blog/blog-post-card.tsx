@@ -20,7 +20,7 @@ export function BlogPostCard({ author, date, description, featured, locale, tags
       heading="h2"
       href={url}
       meta={
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-2">
           <span className="truncate">{author}</span>
 
           <PostCardDate date={String(date)} locale={locale} />

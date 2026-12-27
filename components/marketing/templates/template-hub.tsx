@@ -51,10 +51,10 @@ export async function TemplateHub({ locale }: { locale: string }) {
         description={t("hubLede")}
         eyebrow={t("hubEyebrow")}
         footnotes={
-          <ol className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+          <ol className="mx-auto grid w-fit gap-x-6 gap-y-2 text-left text-sm text-muted-foreground sm:flex sm:flex-wrap sm:items-center sm:justify-center">
             {steps.map((step, index) => (
               <li key={step} className="flex items-center gap-2">
-                <span className="mk-icon-tile size-6 text-xs">{index + 1}</span>
+                <span className="mk-icon-tile size-6 shrink-0 text-xs">{index + 1}</span>
 
                 {step}
               </li>

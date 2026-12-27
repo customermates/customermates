@@ -17,15 +17,16 @@ function FounderIdentity({ subtitle }: { subtitle: string }) {
         aria-hidden
         alt=""
         className="size-9 shrink-0 rounded-lg"
-        height={40}
+        height={800}
+        sizes="36px"
         src="benjamin-wagner.png"
-        width={40}
+        width={800}
       />
 
       <div className="min-w-0">
         <p className="truncate text-sm font-medium">Benjamin Wagner</p>
 
-        <p className="mt-0.5 text-micro leading-4 text-muted-foreground">{subtitle}</p>
+        <p className="mt-0.5 text-xs text-muted-foreground">{subtitle}</p>
       </div>
     </div>
   );
@@ -46,7 +47,7 @@ export function FounderContactCard({ className }: Props) {
 
       <p className="mt-3 text-xs leading-5 text-muted-foreground">{t("ContactPage.highlights.personal.body")}</p>
 
-      <Button asChild className="mt-2 h-auto justify-start px-0 py-1 text-xs" size="xs" variant="link">
+      <Button asChild className="mt-2 h-auto justify-start px-0 py-1 text-xs has-[>svg]:px-0" size="xs" variant="link">
         <AppLink appearance="unstyled" href="/contact" prefetch={false}>
           {t("Common.actions.contact")}
 

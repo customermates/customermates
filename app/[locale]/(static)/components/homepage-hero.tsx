@@ -7,6 +7,7 @@ import { CONSENT_KEEP_CLEAR } from "@/components/acquisition/consent-keep-clear"
 import { AgentStartPill } from "@/components/agent-start/agent-start-pill";
 import { CONNECT_AGENT_PATH } from "@/core/agent-start/connect-agent-path";
 
+import { HeadingText } from "@/components/marketing/heading-text";
 import { HomepageHeroParticles } from "@/components/marketing/homepage-hero-particles";
 import { marketingButtonClassName } from "@/components/marketing/marketing-button";
 import { MarketingContainer } from "@/components/marketing/marketing-container";
@@ -45,7 +46,9 @@ export function HomepageHero({ heroSection }: Props) {
             {badge}
           </p>
 
-          <h1 className="mk-hero mt-6">{title}</h1>
+          <h1 className="mk-hero mt-6">
+            <HeadingText text={title} />
+          </h1>
 
           <p className="mk-lede homepage-hero-lede mt-5">{subtitle}</p>
 

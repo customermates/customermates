@@ -74,7 +74,7 @@ export function DocsTopBar({ appMode }: { appMode: AppMode }) {
             <>
               <BreadcrumbSeparator className="shrink-0 max-lg:hidden" />
 
-              <BreadcrumbItem className="min-w-0">
+              <BreadcrumbItem className="min-w-0 max-[22.5rem]:hidden">
                 <BreadcrumbPage className="truncate">{activeTitle}</BreadcrumbPage>
               </BreadcrumbItem>
             </>

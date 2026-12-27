@@ -158,7 +158,7 @@ export function ContactForm() {
         >
           <AppCard className={CARD_CLASS}>
             <AppCardBody className="gap-5">
-              <div className="flex items-center gap-4">
+              <div className="flex items-start gap-4">
                 <ThemedImage
                   alt={t("ContactPage.form.founderName")}
                   aria-hidden="true"

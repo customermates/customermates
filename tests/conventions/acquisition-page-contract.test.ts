@@ -268,7 +268,7 @@ describe("approved acquisition page contract", () => {
     const hero = readFileSync(join(REPO_ROOT, "components/marketing/marketing-hero.tsx"), "utf8");
     expect(landingHero).toContain("showOpenSourceBadge={hero.showOpenSourceBadge ?? true}");
     expect(hero).toContain("showOpenSourceBadge = true");
-    expect(hero).toContain('<AiBadge className="mk-hero-chip" />');
+    expect(hero).toContain("<AiBadge />");
   });
 
   it("binds the unified-inbox conversation and contact identities in every locale", () => {

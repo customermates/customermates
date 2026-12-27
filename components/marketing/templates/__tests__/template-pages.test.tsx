@@ -106,6 +106,8 @@ function publish(
   );
 }
 
+const textOf = (html: string) => html.replace(/<[^>]+>/gu, "");
+
 beforeEach(() => {
   state.index = [...BASELINE];
 });
@@ -198,7 +200,7 @@ describe("a template page", () => {
 
     expect(html).toContain('data-template-list="clients"');
     expect(html).toContain('data-template-stage="clients.status"');
-    expect(html).toContain("The weekly 15-minute client review");
+    expect(textOf(html)).toContain("The weekly 15-minute client review");
     expect(html).toContain("Client tracker playbook");
     expect(html).toContain('data-template-rules=""');
     expect(html).toContain("Tell the owner that an Action is overdue");
@@ -260,7 +262,7 @@ describe("the proof block", () => {
 
     const html = await renderAsync(await TemplateProofBlock({ locale: "en", path: "/features/contact-management" }));
 
-    expect(html).toContain("Start from a ready-made template");
+    expect(textOf(html)).toContain("Start from a ready-made template");
     expect(html).toContain("Client tracker");
     expect(html).toContain("Sets up");
     expect(html).toContain("Clients, Contacts, Actions");

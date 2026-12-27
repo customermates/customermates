@@ -5,6 +5,8 @@ import { ArrowRight } from "lucide-react";
 import { AppLink } from "@/components/shared/app-link";
 import { cn } from "@/core/utils/cn";
 
+import { HeadingText } from "./heading-text";
+
 type Props = {
   foot?: ReactNode;
   heading: "h2" | "h3";
@@ -41,7 +43,7 @@ export function LinkCard({
           className="min-w-0 wrap-break-word after:absolute after:inset-0 after:z-10"
           href={href}
         >
-          {title}
+          <HeadingText text={title} />
         </AppLink>
 
         {meta ? null : (

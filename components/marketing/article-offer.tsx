@@ -1,5 +1,6 @@
 import { BRAND_NAME } from "@/core/config/brand";
 
+import { FactLine } from "./fact-line";
 import { MarketingButton } from "./marketing-button";
 
 type Props = {
@@ -43,7 +44,7 @@ export function ArticleOffer({
         </MarketingButton>
       </div>
 
-      <p className="mk-caption mt-3">{hint}</p>
+      <FactLine className="mk-caption mt-3" text={hint} />
     </aside>
   );
 }

@@ -49,12 +49,12 @@ export function TemplateCopyPrompt({ labels, prompt }: Props) {
         <p className="hidden whitespace-pre-wrap font-mono text-xs leading-relaxed print:block">{prompt}</p>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3">
-        <p aria-live="polite" className="text-sm text-muted-foreground" role="status">
+      <div className="flex items-start gap-3 border-t border-border px-4 py-3">
+        <p aria-live="polite" className="min-w-0 flex-1 self-center text-sm text-muted-foreground" role="status">
           {status === "copied" ? labels.copied : status === "failed" ? labels.failed : " "}
         </p>
 
-        <Button type="button" onClick={() => runUserAction(handleCopy)}>
+        <Button className="shrink-0" type="button" onClick={() => runUserAction(handleCopy)}>
           <Icon icon={status === "copied" ? Check : Clipboard} />
 
           {labels.copy}
