@@ -97,5 +97,7 @@ fi
 # container killed at 8 GB (SIGKILL, 856efdcb8, 2026-12-22), although scripts/measure-build-memory.sh finished under
 # an 8G cap: its peak sat at the cap, so the scope was reclaiming page cache, and Vercel's container has less to give.
 # 5 GiB is the most this machine holds; the content keeps growing, so the lasting fix is the Enhanced machine.
-export NEXT_BUILD_HEAP_MB="${NEXT_BUILD_HEAP_MB:-5120}"
+# 2026-12-27: the compile of 8c50e8c57 ran out of the 5 GiB heap again. The project is on the Enhanced machine (8 cores,
+# 16 GB) since that day, so the heap is the 9 GiB of a build anywhere else (package.json).
+export NEXT_BUILD_HEAP_MB="${NEXT_BUILD_HEAP_MB:-9216}"
 yarn build
