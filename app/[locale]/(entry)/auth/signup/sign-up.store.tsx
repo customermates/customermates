@@ -17,7 +17,7 @@ import {
 import { SIGNUP_PATH } from "@/core/acquisition/signup-link";
 import { BaseFormStore } from "@/core/base/base-form.store";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
-import { pathWithWayBack } from "@/features/auth/sign-up-way-back";
+import { CALLBACK_URL_MAX_LENGTH, pathWithWayBack } from "@/features/auth/sign-up-way-back";
 import { pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
 import { stripLocalePrefix } from "@/i18n/locale-paths";
 
@@ -66,6 +66,11 @@ export class SignUpStore extends BaseFormStore<EmailSignUpData> {
     return onboardingIntent
       ? pathWithOnboardingIntent("/auth/invitation", onboardingIntent)
       : (callbackURL ?? "/onboarding");
+  }
+
+  private get signUpPath(): string {
+    const path = pathWithWayBack(SIGNUP_PATH, this.form.callbackURL);
+    return path.length > CALLBACK_URL_MAX_LENGTH ? SIGNUP_PATH : path;
   }
 
   requestMagicLink = async () => {
@@ -119,7 +124,7 @@ export class SignUpStore extends BaseFormStore<EmailSignUpData> {
       const callbackURL = this.destination;
       const errorCallbackURL = this.form.onboardingIntent
         ? pathWithOnboardingIntent("/auth/signup", this.form.onboardingIntent)
-        : pathWithWayBack("/auth/signup", this.form.callbackURL);
+        : this.signUpPath;
       const journey = this.journeyForAction;
       const res = journey
         ? await action(callbackURL, errorCallbackURL, journey)

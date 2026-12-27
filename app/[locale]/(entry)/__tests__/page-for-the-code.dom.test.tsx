@@ -181,11 +181,13 @@ describe("the page for the code of somebody who is signed out", () => {
   });
 
   it("opens the sign-in page on the tab for a link by mail", async () => {
-    await open(<VerifyEmailCard />);
+    await open(<VerifyEmailCard codeInServerLog />);
+    expect(container.querySelector("#verify-email-sign-in-link"), "a server that sends no mail").toBeNull();
+    await open(<VerifyEmailCard wayBack="/connect-agent" />);
 
     act(() => element<HTMLButtonElement>("#verify-email-sign-in-link").click());
 
-    expect(router.push).toHaveBeenCalledExactlyOnceWith("/auth/signin");
+    expect(router.push).toHaveBeenCalledExactlyOnceWith("/auth/signin?callbackURL=%2Fconnect-agent");
     expect(readRememberedAuthMethod()).toBe("magicLink");
     window.localStorage.clear();
   });

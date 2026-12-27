@@ -111,6 +111,11 @@ describe("SignUpStore social continuation", () => {
       `/auth/signup?callbackURL=${encodeURIComponent(wayBack)}`,
     );
 
+    const long = `${wayBack}&state=${"%2F".repeat(500)}`;
+    store.onInitOrRefresh({ callbackURL: long });
+    await store.continueWithProvider("google");
+    expect(authActions.continueWithGoogleAction).toHaveBeenLastCalledWith(long, "/auth/signup");
+
     store.onInitOrRefresh({ onboardingIntent: "signed.intent" });
     expect(store.destination).toBe("/auth/invitation?intent=signed.intent");
   });

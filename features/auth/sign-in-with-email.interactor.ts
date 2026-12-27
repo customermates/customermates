@@ -12,6 +12,7 @@ import { SystemInteractor } from "@/core/decorators/system-interactor.decorator"
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { createZodError, PASSWORD_MIN_LENGTH } from "@/core/validation/validation.utils";
 import { onboardingIntentFromPath, pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
+import { pathWithWayBack, signUpWayBack } from "./sign-up-way-back";
 
 const Schema = z.object({
   email: z.email(),
@@ -46,7 +47,7 @@ export class SignInWithEmailInteractor {
         return redirectTo(
           onboardingIntent.status === "valid"
             ? pathWithOnboardingIntent("/auth/verify-email", onboardingIntent.intent)
-            : "/auth/verify-email",
+            : pathWithWayBack("/auth/verify-email", signUpWayBack(data.callbackURL)),
         );
       }
       const t = await getTranslations();

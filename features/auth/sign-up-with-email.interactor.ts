@@ -17,6 +17,7 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { redirectTo } from "@/core/auth/auth-outcome";
 import { callbackUrlSchema } from "./callback-url.schema";
 import { refusesDisposableEmail } from "./disposable-email";
+import { pathWithWayBack, signUpWayBack } from "./sign-up-way-back";
 import { onboardingIntentFromPath, pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
 
 const Schema = z
@@ -106,7 +107,7 @@ export class SignUpWithEmailInteractor {
     return redirectTo(
       onboardingIntent.status === "valid"
         ? pathWithOnboardingIntent("/auth/verify-email", onboardingIntent.intent)
-        : "/auth/verify-email",
+        : pathWithWayBack("/auth/verify-email", signUpWayBack(data.callbackURL)),
     );
   }
 

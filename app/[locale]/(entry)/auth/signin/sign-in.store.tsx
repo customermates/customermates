@@ -3,7 +3,7 @@ import type { EmailSignInData } from "@/features/auth/sign-in-with-email.interac
 import type { RootStore } from "@/core/stores/root.store";
 import type { SignInEntry } from "./sign-in-entry";
 
-import { action, computed, makeObservable, observable, runInAction, toJS } from "mobx";
+import { action, makeObservable, observable, runInAction, toJS } from "mobx";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 
 import { resolveSignInEntryAction } from "./actions";
@@ -28,6 +28,7 @@ function isOwnAddress(href: string): boolean {
 
 export class SignInStore extends BaseFormStore<EmailSignInData> {
   showPassword = false;
+  passwordRefused = false;
   readonly methods = new AuthMethodState();
   entry: SignInEntry | null = null;
   entrySettled = false;
@@ -40,10 +41,11 @@ export class SignInStore extends BaseFormStore<EmailSignInData> {
       showPassword: observable,
       entry: observable.ref,
       entrySettled: observable,
-      passwordRefused: computed,
+      passwordRefused: observable,
 
       onSubmit: action,
       requestMagicLink: action,
+      requestMagicLinkInstead: action,
       continueWithProvider: action,
       toggleShowPassword: action,
       resolveEntry: action,
@@ -57,6 +59,7 @@ export class SignInStore extends BaseFormStore<EmailSignInData> {
   resolveEntry = (search: string) => {
     this.entry = null;
     this.entrySettled = false;
+    this.passwordRefused = false;
     const request = resolveSignInEntryAction(search).then(
       (entry) => {
         if (this.entryRequest !== request) return;
@@ -100,11 +103,8 @@ export class SignInStore extends BaseFormStore<EmailSignInData> {
     }
   };
 
-  get passwordRefused(): boolean {
-    return Boolean(this.error?.errors.length);
-  }
-
   requestMagicLinkInstead = () => {
+    this.passwordRefused = false;
     this.methods.setMethod("magicLink");
     return this.requestMagicLink();
   };
@@ -124,7 +124,12 @@ export class SignInStore extends BaseFormStore<EmailSignInData> {
       if (res.ok) {
         leavePage(res.data.url);
         isNavigating = true;
-      } else this.setError(res.error);
+      } else {
+        this.setError(res.error);
+        runInAction(() => {
+          this.passwordRefused = Boolean(res.error.errors.length || this.getError("password")?.length);
+        });
+      }
     } finally {
       if (!isNavigating) this.setIsLoading(false);
     }

@@ -85,6 +85,15 @@ describe("SignUpWithEmailInteractor for a new account", () => {
     expect(requestMagicLink).not.toHaveBeenCalled();
   });
 
+  it("takes the way back along to the page for the code and into the pending sign-up", async () => {
+    const { interactor, rememberPendingSignup } = buildInteractor();
+
+    await expect(interactor.invoke({ ...signUpData, callbackURL: "/connect-agent" })).resolves.toEqual({
+      redirect: "/auth/verify-email?callbackURL=%2Fconnect-agent",
+    });
+    expect(rememberPendingSignup).toHaveBeenCalledWith(expect.objectContaining({ callbackURL: "/connect-agent" }));
+  });
+
   it("clears an unconfirmed login first only where codes are written to the log", async () => {
     const mailed = buildInteractor();
     const logged = buildInteractor();

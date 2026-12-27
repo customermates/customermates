@@ -16,6 +16,7 @@ describe("signUpWayBack", () => {
     "/connect-agent/other",
     "/api/auth/mcp/authorize/../../sign-out",
     "/api/auth/mcp/token",
+    "/de/api/auth/mcp/authorize",
     "//example.com/connect-agent",
     "/\\example.com/connect-agent",
     "https://example.com/connect-agent",

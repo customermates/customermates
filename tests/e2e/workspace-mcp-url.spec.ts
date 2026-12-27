@@ -205,7 +205,7 @@ test("a new person who comes from the connector gets from the new account back t
       password: "SignupHorse123!",
       cta: englishMessages.SignUpForm.signUpCta,
     });
-    await expect(page).toHaveURL(publicUrlPattern("/auth/verify-email$"), { timeout: 30_000 });
+    await expect(page).toHaveURL(publicUrlPattern("/auth/verify-email\\?callbackURL="), { timeout: 30_000 });
 
     await expect.poll(() => sentEmailsTo(email).length, { timeout: 30_000 }).toBeGreaterThan(0);
     const code = /^\d{6}/.exec(sentEmailsTo(email).at(-1)?.subject ?? "")?.[0] ?? "";
@@ -216,6 +216,7 @@ test("a new person who comes from the connector gets from the new account back t
     await expect(page).toHaveURL(publicUrlPattern("/auth/mcp-consent\\?"), { timeout: 30_000 });
     await expect(page.getByText("Allow Claude to use your Customermates account", { exact: true })).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath("connector-new-account-consent.png"), fullPage: true });
+    await clickHydrated(page.locator("#mcp-consent-terms"));
     await clickHydrated(page.getByRole("button", { name: "Approve", exact: true }));
     await expect(page).toHaveURL(/^https:\/\/connector\.example\.test\/callback\?code=/);
     expect(visitor.errors).toEqual([]);

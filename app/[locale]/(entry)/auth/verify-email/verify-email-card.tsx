@@ -51,10 +51,9 @@ function VerifyEmailCardContent({
   const router = useRouter();
   const { signInStore } = useEntryStore();
   const linksWait = !usePageRests();
-  const signInHref = onboardingIntent ? pathWithOnboardingIntent("/auth/signin", onboardingIntent) : "/auth/signin";
-  const signUpHref = onboardingIntent
-    ? pathWithOnboardingIntent("/auth/signup", onboardingIntent)
-    : pathWithWayBack("/auth/signup", wayBack);
+  const hrefTo = (path: string) =>
+    onboardingIntent ? pathWithOnboardingIntent(path, onboardingIntent) : pathWithWayBack(path, wayBack);
+  const signInHref = hrefTo("/auth/signin");
 
   useRefreshOnTabReturn();
 
@@ -116,7 +115,7 @@ function VerifyEmailCardContent({
 
             {pendingSignup ? (
               <div className="flex w-full justify-center">
-                <AppLink href={signUpHref} id="verify-email-other-address" prefetchOnIntent={linksWait}>
+                <AppLink href={hrefTo("/auth/signup")} id="verify-email-other-address" prefetchOnIntent={linksWait}>
                   {t("AuthMethods.magicLink.useAnotherEmail")}
                 </AppLink>
               </div>
@@ -132,17 +131,20 @@ function VerifyEmailCardContent({
               {t("SignInForm.signInCta")}
             </Button>
 
-            <Button
-              className="w-full"
-              id="verify-email-sign-in-link"
-              variant="secondary"
-              onClick={() => {
-                signInStore.methods.setMethod("magicLink");
-                router.push(signInHref);
-              }}
-            >
-              {t("AuthMethods.magicLink.signInCta")}
-            </Button>
+            {codeInServerLog ? null : (
+              <Button
+                className="w-full"
+                id="verify-email-sign-in-link"
+                variant="secondary"
+                onClick={() => {
+                  signInStore.methods.clearMagicLink();
+                  signInStore.methods.setMethod("magicLink");
+                  router.push(signInHref);
+                }}
+              >
+                {t("AuthMethods.magicLink.signInCta")}
+              </Button>
+            )}
           </div>
         </AppCardFooter>
       ) : null}

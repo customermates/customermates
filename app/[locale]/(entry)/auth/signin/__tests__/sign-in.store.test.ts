@@ -155,9 +155,16 @@ describe("SignInStore", () => {
   it("offers a link by mail after a refused password, not after an empty field, and sends it to the typed address", async () => {
     const refused = { ok: false, error: { errors: ["Invalid credentials"] } };
     const empty = { ok: false, error: { errors: [], properties: { email: { errors: ["Invalid email"] } } } };
-    authActions.signInWithEmailAction.mockResolvedValueOnce(empty).mockResolvedValueOnce(refused);
+    const short = { ok: false, error: { errors: [], properties: { password: { errors: ["Invalid credentials"] } } } };
+    authActions.signInWithEmailAction
+      .mockResolvedValueOnce(short)
+      .mockResolvedValueOnce(empty)
+      .mockResolvedValueOnce(refused);
     authActions.requestMagicLinkAction.mockResolvedValue({ ok: true, data: { email: "new@example.com" } });
     const store = new SignInStore(rootStore);
+
+    await store.onSubmit();
+    expect(store.passwordRefused).toBe(true);
 
     await store.onSubmit();
     expect(store.passwordRefused).toBe(false);
