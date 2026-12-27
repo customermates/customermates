@@ -4,6 +4,7 @@ import { presetId } from "../../features/records/crm-preset";
 import { companyPath } from "./app-paths";
 import { collectPageErrors, desktopOnly, expect, test } from "./fixtures";
 import { openMenu } from "./sidebar";
+import { e2eAppMode } from "./workspace-switching";
 
 const colour = (part: Locator, property: "backgroundColor" | "borderBottomColor") =>
   part.evaluate((element, name) => getComputedStyle(element)[name], property);
@@ -37,7 +38,9 @@ test("the contrast mode of the system keeps what only a colour said before", asy
   const before = await seen();
   expect(before.thumb, "the thumb stands out from its track").not.toBe(before.track);
   await control.click();
-  await expect.poll(async () => (await seen()).track, "on and off differ in more than the place").not.toBe(before.track);
+  await expect
+    .poll(async () => (await seen()).track, "on and off differ in more than the place")
+    .not.toBe(before.track);
   const after = await seen();
   expect(after.thumb).not.toBe(after.track);
   await page.screenshot({ path: test.info().outputPath("contrast-switch.png"), animations: "disabled" });
@@ -48,8 +51,8 @@ test("the contrast mode of the system keeps what only a colour said before", asy
 
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "contact")}`));
   await expect(page.locator("#records-add"), "a filled button has a frame").toHaveCSS("border-top-width", "1px");
-  // Safari does not know the property and leaves the colours of a page alone.
-  if (browserName !== "webkit")
+  // Mate runs in the cloud only. Safari does not know the property and leaves the colours of a page alone.
+  if (e2eAppMode() !== "self-hosted" && browserName !== "webkit")
     await expect(page.locator("[data-mate-orb]:visible").first()).toHaveCSS("forced-color-adjust", "none");
   await page.screenshot({ path: test.info().outputPath("contrast-list.png"), animations: "disabled" });
   expect(errors).toEqual([]);
