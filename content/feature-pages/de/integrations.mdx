@@ -34,7 +34,7 @@ hero:
 
 cta:
   action: "Schicken Sie das erste Kundenereignis an ein anderes Tool"
-  description: "Legen Sie im Testzeitraum einen API-Key oder Webhook an und schicken Sie ein echtes CRM-Ereignis, etwa eine neue Nachricht oder einen geänderten Deal, an das System, das es braucht."
+  description: "Legen Sie im Testzeitraum einen API-Schlüssel oder Webhook an und schicken Sie ein echtes CRM-Ereignis, etwa eine neue Nachricht oder einen geänderten Deal, an das System, das es braucht."
   buttonLeftText: "[[commercial.trial.days]] Tage kostenlos testen"
   buttonLeftHref: /auth/signup?job=agent
   buttonRightText: Live-Demo ansehen
@@ -89,11 +89,11 @@ Zustellungen kommen nicht streng geordnet an. Behandeln Sie sie als idempotente 
 
 Die API ist unter `/api/v1` versioniert, wird per Header `x-api-key` authentifiziert und durch ein OpenAPI-Dokument beschrieben. Dieselben Aktions-Endpunkte bedienen jede Liste, die Ihr Workspace anlegt, und adressieren einen Datensatz über `typeId` und `recordId`: `POST /api/v1/records/query` und `/records/search` lesen, `POST /api/v1/records/mutate` legt an, ändert, löscht, verknüpft und löst Verknüpfungen, und seine Aktionen `updateMany` und `deleteMany` ändern bis zu 100 Datensätze pro Anfrage. `POST /api/v1/model/read` liefert Ihre Felder und deren Options-IDs. Das brauchen Sie, weil die Deal-**Phase** ein konfigurierbares Einzelauswahl-Feld ist und kein fester Wert.
 
-Ein API-Key erbt die Rechte des Nutzers, der ihn angelegt hat. Eine Einschränkung pro Key gibt es nicht. Legen Sie Keys deshalb mit einem Nutzer an, dessen Rolle zur Integration passt. Mehr dazu auf der [Seite zur API](/features/api).
+Ein API-Schlüssel erbt die Rechte des Nutzers, der ihn angelegt hat. Eine Einschränkung pro API-Schlüssel gibt es nicht. Legen Sie API-Schlüssel deshalb mit einem Nutzer an, dessen Rolle zur Integration passt. Mehr dazu auf der [Seite zur API](/features/api).
 
 ## MCP für KI-Clients
 
-MCP (Model Context Protocol) ist ein [offener Standard, um KI-Anwendungen mit externen Systemen zu verbinden](https://modelcontextprotocol.io/docs/getting-started/intro). Customermates betreibt einen MCP-Endpunkt unter `/api/v1/mcp` mit [[derived.mcp.tools.total]] Tools. Claude und ChatGPT verbinden sich als benutzerdefinierter Connector mit OAuth-Anmeldung, wie in der [Anleitung für Claude und ChatGPT](/docs/connect-custom-connector) beschrieben. Claude Code, Codex, Cursor und Gemini CLI verbinden sich per API-Key.
+MCP (Model Context Protocol) ist ein [offener Standard, um KI-Anwendungen mit externen Systemen zu verbinden](https://modelcontextprotocol.io/docs/getting-started/intro). Customermates betreibt einen MCP-Endpunkt unter `/api/v1/mcp` mit [[derived.mcp.tools.total]] Tools. Claude und ChatGPT verbinden sich als benutzerdefinierter Connector mit OAuth-Anmeldung, wie in der [Anleitung für Claude und ChatGPT](/docs/connect-custom-connector) beschrieben. Claude Code, Codex, Cursor und Gemini CLI verbinden sich per API-Schlüssel.
 
 Client und Modell gehören Ihnen. Ihr KI-Anbieter rechnet seine Modellnutzung selbst ab. Semantische Suchen über MCP können in der Cloud trotzdem zur Mate-Nutzung zählen; gewöhnliche CRM-Datensatzaufrufe führen das Modell Ihres Clients nicht auf dem Customermates-Server aus. Messaging-, Kalender- und Social-Tools setzen einen Cloud-Tarif mit Posteingang voraus. Die [MCP-Referenz](/docs/mcp) listet alle Tools.
 

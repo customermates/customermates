@@ -6,7 +6,7 @@ description: "Customermates bietet einen MCP-Endpoint unter /api/v1/mcp, über d
 
 Customermates bietet einen MCP-Endpoint unter `<BASE_URL>/api/v1/mcp`, wobei `<BASE_URL>` die Adresse ist, unter der Sie Customermates öffnen. Eine Verbindung deckt Ihr ganzes Konto ab: Jedes Tool nimmt ein optionales Argument `workspace` entgegen, sodass dieselbe URL jeden Workspace bedient, dem Sie angehören ([den Workspace wählen](#choosing-the-workspace)). Ein verbundener Client entdeckt die CRM-Tools automatisch. Zwei Wege zu verbinden:
 
-- **Custom Connector (OAuth):** für Claude (Web, Desktop, Mobile) und ChatGPT. URL einfügen, anmelden, freigeben; kein Schlüssel zu verwalten. Siehe [Mit einem Custom Connector verbinden](/docs/connect-custom-connector).
+- **Benutzerdefinierter Connector (OAuth):** für Claude (Web, Desktop, Mobile) und ChatGPT. URL einfügen, anmelden, freigeben; kein Schlüssel zu verwalten. Siehe [Mit einem benutzerdefinierten Connector verbinden](/docs/connect-custom-connector).
 - **API-Schlüssel:** für CLI- und Editor-Clients (Claude Code, Codex, Cursor, Gemini CLI) und rohe HTTP-Aufrufe. Den Schlüssel mit 64 Zeichen im Header `x-api-key` oder in einer Konfigurationsdatei senden.
 
 Schritt-für-Schritt-Setup je Client: [Claude Desktop](/docs/connect-custom-connector#claude), [ChatGPT](/docs/connect-custom-connector#chatgpt), [Claude Code](/docs/connect-cli#claude-code), [Codex](/docs/connect-cli#codex), [Cursor](/docs/connect-cli#cursor), [Gemini](/docs/connect-cli#gemini-cli). Diese Seite ist die Protokoll-Referenz; eine Einführung in die Begriffe gibt [Was ist ein MCP-Server?](/blog/what-is-an-mcp-server). Was dieser CRM-MCP-Server für ein Team leistet, ohne Protokolldetails, zeigt die Seite [CRM für Claude](/features/claude-crm). Wie er neben den Servern anderer CRMs abschneidet, steht im [Vergleich von 33 CRMs mit MCP-Server](/blog/crm-mcp-servers).
@@ -26,7 +26,7 @@ x-api-key: <ihr-64-zeichen-key>
 
 Der Endpoint spricht Model Context Protocol (Streamable-HTTP-Variante). `tools/list` liefert jedes Tool mit JSON Schema, `tools/call` ruft ein Tool per Name auf. Jede Anfrage muss `Accept: application/json, text/event-stream` senden, sonst liefert der Endpoint `406 Not Acceptable`. Die Client-Anleitungen richten das ein; rohe HTTP-Aufrufe mit curl oder Skripten ergänzen den Header selbst.
 
-Ein API-Schlüssel besteht aus 64 Buchstaben (a-z, A-Z) und trägt die Rechte des Users, der ihn erstellt hat; ein Scoping pro Schlüssel gibt es nicht. Custom-Connector-Clients (Claude, ChatGPT) nutzen stattdessen OAuth und holen und erneuern ein Bearer-Token für Sie, siehe [Mit einem Custom Connector verbinden](/docs/connect-custom-connector). Ein Schlüssel handelt in dem Workspace, in dem er erstellt wurde. Eine OAuth-Verbindung handelt für Ihr ganzes Konto, in dem Workspace, den jeder Aufruf nennt ([den Workspace wählen](#choosing-the-workspace), [welchen Workspace eine Verbindung nutzt](/docs/app-workspaces#which-workspace-do-api-keys-and-connections-use)).
+Ein API-Schlüssel besteht aus 64 Buchstaben (a-z, A-Z) und trägt die Rechte des Users, der ihn erstellt hat; ein Scoping pro Schlüssel gibt es nicht. Clients mit benutzerdefiniertem Connector (Claude, ChatGPT) nutzen stattdessen OAuth und holen und erneuern ein Bearer-Token für Sie, siehe [Mit einem benutzerdefinierten Connector verbinden](/docs/connect-custom-connector). Ein Schlüssel handelt in dem Workspace, in dem er erstellt wurde. Eine OAuth-Verbindung handelt für Ihr ganzes Konto, in dem Workspace, den jeder Aufruf nennt ([den Workspace wählen](#choosing-the-workspace), [welchen Workspace eine Verbindung nutzt](/docs/app-workspaces#which-workspace-do-api-keys-and-connections-use)).
 
 Connectoren, die früher mit der eigenen URL eines Workspace, `<BASE_URL>/api/v1/mcp/w/<WORKSPACE_ID>`, hinzugefügt wurden, funktionieren weiter und bleiben auf diesen Workspace beschränkt: Ein OAuth-Token eines anderen Workspace erhält HTTP `401` mit `error="invalid_token"`, und ein API-Schlüssel eines anderen Workspace erhält `403` mit `error: workspace_mismatch`. Verbindungen, die Sie vor den kontoweiten Verbindungen freigegeben haben, bleiben ebenfalls auf den damals gewählten Workspace beschränkt. Damit eine solche Verbindung unter allen Ihren Workspaces wählen kann, entfernen Sie den Connector und verbinden ihn neu.
 
@@ -66,7 +66,7 @@ Den Client nach seinen Tools fragen; `get_workspace_context` sollte darunter sei
 
 | Client | Methode | Guide |
 | --- | --- | --- |
-| Claude Web & Mobile | Custom Connector (OAuth) | [Mit einem Custom Connector verbinden](/docs/connect-custom-connector) |
+| Claude Web & Mobile | Benutzerdefinierter Connector (OAuth) | [Mit einem benutzerdefinierten Connector verbinden](/docs/connect-custom-connector) |
 | Claude Desktop | Connector (OAuth) oder Schlüssel in der Konfiguration | [Claude Desktop verbinden](/docs/connect-custom-connector#claude) |
 | ChatGPT | Connector (OAuth) oder Schlüssel im Header | [ChatGPT verbinden](/docs/connect-custom-connector#chatgpt) |
 | Claude Code | API-Schlüssel | [Claude Code verbinden](/docs/connect-cli#claude-code) |
@@ -896,6 +896,6 @@ Beides existiert nebeneinander: MCP für AI-Clients, die Tools selbst entdecken 
 
 ## Weiter [#next]
 
-- [Custom Connector](/docs/connect-custom-connector): End-to-End-Setup auf einer Seite.
+- [Benutzerdefinierter Connector](/docs/connect-custom-connector): End-to-End-Setup auf einer Seite.
 - [Filter-Syntax](/docs/filter-syntax): jeder Operator mit Beispielen.
 - [Webhooks](/docs/webhooks): die andere Hälfte des agentischen Loops.

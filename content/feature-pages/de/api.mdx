@@ -14,14 +14,14 @@ sections:
     kind: os
   steps:
     items:
-      - title: "Key anlegen"
-        description: "Öffnen Sie Einstellungen → Verbindungen, klicken Sie auf Neuer API-Schlüssel, wählen Sie Standard-API-Schlüssel, vergeben Sie einen Namen wie ERP-Sync, Produktion und kopieren Sie den Key. Er wird nur einmal angezeigt."
+      - title: "API-Schlüssel anlegen"
+        description: "Öffnen Sie Einstellungen → Verbindungen, klicken Sie auf Neuer API-Schlüssel, wählen Sie Standard-API-Schlüssel, vergeben Sie einen Namen wie ERP-Sync, Produktion und kopieren Sie den API-Schlüssel. Er wird nur einmal angezeigt."
       - title: "Schema laden"
         description: "Rufen Sie /api/v1/openapi unter Ihrer Workspace-Adresse ab und importieren Sie das Dokument in Postman, Insomnia oder einen Client-Generator."
       - title: "Abfragen"
         description: "Senden Sie POST /api/v1/records/query mit dem Header x-api-key. Die Antwort enthält alle Deals, die in den letzten sieben Tagen geändert wurden."
       - title: "Schreiben"
-        description: "Setzen Sie einen Deal mit POST /api/v1/records/mutate in eine andere Phase. Was Ihr Nutzer in der App darf, darf der Key auch über die API."
+        description: "Setzen Sie einen Deal mit POST /api/v1/records/mutate in eine andere Phase. Was Ihr Nutzer in der App darf, darf der API-Schlüssel auch über die API."
       - title: "Abonnieren"
         description: "Legen Sie einen Webhook für Datensatz aktualisiert auf der Liste Deals mit Secret an, richten Sie ihn auf Ihren Endpunkt und prüfen Sie die erste Zustellung unter Zustellungen."
   highlights:
@@ -33,9 +33,9 @@ sections:
       - title: "Tarife"
         description: "REST und MCP in jedem Cloud-Tarif, Webhooks in jedem bezahlten Tarif, alle drei beim Self-Hosting. Inbox-Endpunkte brauchen ein verbundenes Konto, das in Customermates Cloud ab Pro verfügbar ist."
       - title: "Authentifizierung"
-        description: "Ein API-Key pro Client im Header x-api-key. Ein Key hat genau die Rechte der Rolle seines Besitzers."
+        description: "Ein API-Schlüssel pro Client im Header x-api-key. Ein API-Schlüssel hat genau die Rechte der Rolle seines Besitzers."
       - title: "Grenzen"
-        description: "Bulk-Schreibvorgänge nehmen bis zu 100 Datensätze pro Anfrage. Kein ODER zwischen Filterregeln, keine Scopes pro Key."
+        description: "Bulk-Schreibvorgänge nehmen bis zu 100 Datensätze pro Anfrage. Kein ODER zwischen Filterregeln, keine Scopes pro API-Schlüssel."
 
 hero:
   title: "CRM mit API: Ihr KI-Agent und Ihre Tools fassen mit denselben Kundendaten nach"
@@ -48,7 +48,7 @@ hero:
 
 cta:
   action: "Verbinden Sie Ihren eigenen Agenten mit Ihren Kundendatensätzen"
-  description: "Legen Sie in der Testphase einen API-Key an oder fügen Sie den Claude- oder ChatGPT-Connector hinzu und fragen Sie Ihren Agenten nach einem Kundendatensatz und dem nächsten Schritt. Oder lesen Sie die OpenAPI-Spezifikation und schicken Sie eine Suchanfrage."
+  description: "Legen Sie in der Testphase einen API-Schlüssel an oder fügen Sie den Claude- oder ChatGPT-Connector hinzu und fragen Sie Ihren Agenten nach einem Kundendatensatz und dem nächsten Schritt. Oder lesen Sie die OpenAPI-Spezifikation und schicken Sie eine Suchanfrage."
   buttonLeftText: "[[commercial.trial.days]] Tage kostenlos testen"
   buttonLeftHref: /auth/signup?job=agent
   buttonRightText: Live-Demo ansehen
@@ -56,7 +56,7 @@ cta:
   hint: "✓ Keine Kreditkarte benötigt ✓ Erste [[commercial.trial.days]] Tage kostenlos"
 ---
 
-Customermates ist ein CRM mit offener REST-Schnittstelle in jedem Tarif, auch im Free-Tarif für eine Person, und in der kostenlosen selbst gehosteten Version. Sie authentifizieren sich mit einem API-Key im Header `x-api-key`, das vollständige Schema liegt als OpenAPI-3.1-Dokument unter `/api/v1/openapi`, und in bezahlten Tarifen und selbst gehostet melden [[derived.webhooks.events.total]] Webhook-Events Ihren Systemen jede Änderung. Einen eigenen Entwicklertarif oder ein kostenpflichtiges API-Add-on gibt es nicht.
+Customermates ist ein CRM mit offener REST-Schnittstelle in jedem Tarif, auch im Free-Tarif für eine Person, und in der kostenlosen selbst gehosteten Version. Sie authentifizieren sich mit einem API-Schlüssel im Header `x-api-key`, das vollständige Schema liegt als OpenAPI-3.1-Dokument unter `/api/v1/openapi`, und in bezahlten Tarifen und selbst gehostet melden [[derived.webhooks.events.total]] Webhook-Events Ihren Systemen jede Änderung. Einen eigenen Entwicklertarif oder ein kostenpflichtiges API-Add-on gibt es nicht.
 
 Customermates ist ein KI-CRM mit einsehbarem Quellcode aus Deutschland für kleine Teams mit viel Kundenkontakt. Die API ist für zwei Gruppen interessant: Entwickler, die das CRM mit ERP, Buchhaltung oder Data-Warehouse verbinden wollen, und Teams, die einen KI-Client wie Claude oder ChatGPT Datensätze pflegen lassen wollen. Die erste Gruppe nutzt REST und Webhooks, die zweite den MCP-Endpunkt. Beide laufen über dieselben Berechtigungen. Was Claude mit dem [CRM-MCP-Server](/features/claude-crm) erledigt, zeigt dessen eigene Seite.
 
@@ -105,26 +105,26 @@ Zustellungen kommen nicht garantiert in Reihenfolge an. Zwei Änderungen am selb
 ## So senden Sie den ersten API-Aufruf
 
 <Steps>
-  <Step title="Key anlegen">Öffnen Sie **Einstellungen → Verbindungen**, klicken Sie auf **Neuer API-Schlüssel**, wählen Sie **Standard-API-Schlüssel**, vergeben Sie einen Namen wie `ERP-Sync, Produktion` und kopieren Sie den Key. Er wird nur einmal angezeigt. Ablauf und Rotation erklärt die [Anleitung zu API-Keys](/docs/api-keys).</Step>
+  <Step title="API-Schlüssel anlegen">Öffnen Sie **Einstellungen → Verbindungen**, klicken Sie auf **Neuer API-Schlüssel**, wählen Sie **Standard-API-Schlüssel**, vergeben Sie einen Namen wie `ERP-Sync, Produktion` und kopieren Sie den API-Schlüssel. Er wird nur einmal angezeigt. Ablauf und Rotation erklärt die [Anleitung zu API-Schlüsseln](/docs/api-keys).</Step>
   <Step title="Schema laden">Rufen Sie `/api/v1/openapi` unter Ihrer Workspace-Adresse ab und importieren Sie das Dokument in Postman, Insomnia oder einen Client-Generator. Senden Sie danach `POST /api/v1/model/discover` mit `{"search":"deal"}`, um die `typeId` Ihrer Deals zu erhalten, und `POST /api/v1/model/read` mit `{"typeIds":["<deal-type-id>"]}`, um Felder, Phasen-Optionen und Schema-`revision` zu sehen.</Step>
   <Step title="Abfragen">Senden Sie `POST /api/v1/records/query` mit dem Header `x-api-key` und einem Body wie `{"typeId":"<deal-type-id>","filters":[{"fieldId":"system:updatedAt","operator":"inLastDays","value":{"kind":"decimal","value":"7","currency":null}}],"page":1,"pageSize":25}`. Die Antwort enthält alle Deals, die in den letzten sieben Tagen geändert wurden.</Step>
-  <Step title="Schreiben">Setzen Sie einen Deal mit `POST /api/v1/records/mutate` in eine andere Phase: `{"expectedRevision":<revision>,"idempotencyKey":"move-acme-to-demo","mutation":{"action":"update","ref":{"typeId":"<deal-type-id>","recordId":"<deal-id>"},"expectedVersion":<version>,"fields":[{"fieldId":"<stage-field-id>","value":{"kind":"select","value":"<option-id>"}}]}}`. Was Ihr Nutzer in der App darf, darf der Key auch über die API.</Step>
+  <Step title="Schreiben">Setzen Sie einen Deal mit `POST /api/v1/records/mutate` in eine andere Phase: `{"expectedRevision":<revision>,"idempotencyKey":"move-acme-to-demo","mutation":{"action":"update","ref":{"typeId":"<deal-type-id>","recordId":"<deal-id>"},"expectedVersion":<version>,"fields":[{"fieldId":"<stage-field-id>","value":{"kind":"select","value":"<option-id>"}}]}}`. Was Ihr Nutzer in der App darf, darf der API-Schlüssel auch über die API.</Step>
   <Step title="Abonnieren">Legen Sie einen Webhook für **Datensatz aktualisiert** auf der Liste Deals mit Secret an, richten Sie ihn auf Ihren Endpunkt und prüfen Sie die erste Zustellung unter **Webhook-Protokoll**.</Step>
 </Steps>
 
-Ein falscher, abgelaufener oder gelöschter Key erhält HTTP `401`. Ein Key, dessen Besitzer auf **Inaktiv** steht, erhält `403`.
+Ein falscher, abgelaufener oder gelöschter API-Schlüssel erhält HTTP `401`. Ein API-Schlüssel, dessen Besitzer auf **Inaktiv** steht, erhält `403`.
 
 ## API-Keys und Berechtigungen
 
-Keys gehören dem Nutzer, der sie angelegt hat, und handeln mit dessen aktueller Rolle. Eigene API-Nutzer oder Scopes pro Key gibt es nicht, ein Key lässt sich also nicht auf Lesezugriff beschränken. Soll eine Integration nur Deals lesen, legen Sie ihren Key unter einem Mitglied an, dessen Rolle genau das erlaubt. In Customermates Cloud wird dieses Mitglied wie jeder andere Nutzer abgerechnet.
+API-Schlüssel gehören dem Nutzer, der sie angelegt hat, und handeln mit dessen aktueller Rolle. Eigene API-Nutzer oder Scopes pro API-Schlüssel gibt es nicht, ein API-Schlüssel lässt sich also nicht auf Lesezugriff beschränken. Soll eine Integration nur Deals lesen, legen Sie ihren API-Schlüssel unter einem Mitglied an, dessen Rolle genau das erlaubt. In Customermates Cloud wird dieses Mitglied wie jeder andere Nutzer abgerechnet.
 
-Zum Anlegen von Keys braucht eine Rolle in der Zeile **API & Webhooks** **Lesen** **Alle** und **Erstellen**. Eine neue eigene Rolle hat das nicht, standardmäßig legen also nur Admins Keys an. Dieselbe Berechtigung öffnet auch alle Webhooks des Workspace, was Sie vor der Vergabe wissen sollten. Verlässt jemand das Team, setzen Sie das Mitglied auf **Inaktiv**. Auch der Entzug von **Lesen** **Alle** auf **API & Webhooks** stoppt seine Keys.
+Zum Anlegen von API-Schlüsseln braucht eine Rolle in der Zeile **API & Webhooks** **Lesen** **Alle** und **Erstellen**. Eine neue eigene Rolle hat das nicht, standardmäßig legen also nur Admins API-Schlüssel an. Dieselbe Berechtigung öffnet auch alle Webhooks des Workspace, was Sie vor der Vergabe wissen sollten. Verlässt jemand das Team, setzen Sie das Mitglied auf **Inaktiv**. Auch der Entzug von **Lesen** **Alle** auf **API & Webhooks** stoppt seine API-Schlüssel.
 
 ## MCP: die Schnittstelle für KI-Clients
 
-Der MCP-Endpunkt unter `/api/v1/mcp` gibt einem externen KI-Client [[derived.mcp.tools.total]] Tools für dieselben Datensätze, die Inbox und die Webhooks. Claude und ChatGPT verbinden sich per OAuth als benutzerdefinierter Konnektor, Claude Code, Codex, Cursor und Gemini nutzen einen API-Key. Client, Modell und Abonnement wählen Sie selbst. Semantische Suche kann in Customermates Cloud trotzdem das Mate-Kontingent beanspruchen. Alle Tools stehen im [MCP-Leitfaden](/docs/mcp).
+Der MCP-Endpunkt unter `/api/v1/mcp` gibt einem externen KI-Client [[derived.mcp.tools.total]] Tools für dieselben Datensätze, die Inbox und die Webhooks. Claude und ChatGPT verbinden sich per OAuth als benutzerdefinierter Konnektor, Claude Code, Codex, Cursor und Gemini nutzen einen API-Schlüssel. Client, Modell und Abonnement wählen Sie selbst. Semantische Suche kann in Customermates Cloud trotzdem das Mate-Kontingent beanspruchen. Alle Tools stehen im [MCP-Leitfaden](/docs/mcp).
 
-Mate, der Assistent in Customermates Cloud, ist eine eigene Funktion. Er nutzt gehostete KI-Credits und braucht keinen API-Key. Selbst gehostete Installationen haben MCP, aber kein Mate.
+Mate, der Assistent in Customermates Cloud, ist eine eigene Funktion. Er nutzt gehostete KI-Credits und braucht keinen API-Schlüssel. Selbst gehostete Installationen haben MCP, aber kein Mate.
 
 ## Lässt sich Customermates als Headless CRM nutzen?
 
@@ -138,7 +138,7 @@ Ein Headless CRM ist ein CRM, mit dem Ihre eigene App, ein Skript oder ein KI-Ag
 | Ihre App erfährt von Änderungen | Webhooks mit dem Wert vorher und nachher, in bezahlten Tarifen und selbst gehostet |
 | Die Datenbank bleibt bei Ihnen | Die selbst gehostete Community Edition mit PostgreSQL |
 
-Zwei Grenzen sollten Sie einplanen: Jeder API-Key handelt als Mitglied des Workspace, ein Dienstkonto außerhalb der Mitgliederliste gibt es also nicht, und Keys haben keine eigenen Scopes. Brauchen Sie gar keine Oberfläche, ist eine Datenbank mit eigenem Backend einfacher. Ein Headless CRM lohnt sich, wenn manche klicken, andere Claude fragen und ein Skript den Rest schreibt, alle auf denselben Datensätzen.
+Zwei Grenzen sollten Sie einplanen: Jeder API-Schlüssel handelt als Mitglied des Workspace, ein Dienstkonto außerhalb der Mitgliederliste gibt es also nicht, und API-Schlüssel haben keine eigenen Scopes. Brauchen Sie gar keine Oberfläche, ist eine Datenbank mit eigenem Backend einfacher. Ein Headless CRM lohnt sich, wenn manche klicken, andere Claude fragen und ein Skript den Rest schreibt, alle auf denselben Datensätzen.
 
 ## Was die API nicht kann
 
@@ -162,7 +162,7 @@ Diese Seite wird von Customermates veröffentlicht. Die Angaben stammen aus der 
 | [EspoCRM](https://docs.espocrm.com/development/api/) | Ja, auch in der [kostenlosen selbst gehosteten Version](https://www.espocrm.com/) | API-Key oder HMAC für eigene API-Nutzer, deren Rollen die Rechte festlegen; OAuth 2.0 für normale Nutzer und Administratoren seit Version 10.1 |
 | Customermates | Jeder Tarif, auch Free, und Self-Hosting | Free: [[commercial.limit.free.apiRequestsPerMinute]] Anfragen pro Minute und [[commercial.limit.free.apiRequestsPerDay]] pro Tag je Workspace; in bezahlten Tarifen keine veröffentlichte Quote; Bulk-Routen nehmen 100 Datensätze pro Anfrage |
 
-HubSpot oder Zoho CRM passen, wenn Sie einen kostenlosen Cloud-Tarif mit API-Zugang suchen und Ihre Integration mit den veröffentlichten Aufruflimits auskommt. Pipedrive passt, wenn ein Tagesbudget, das mit Tarif und Nutzerzahl wächst, zu Ihrem Volumen passt. EspoCRM passt, wenn Sie ein selbst gehostetes Open-Source-CRM mit getrennten API-Nutzern und eigenen Rollen wollen. Customermates passt zu einem kleinen Team, das Datensatz-API, Webhooks und einen MCP-Endpunkt für KI-Clients zum Preis des CRM selbst haben möchte, mit einer Community Edition, die es selbst hosten kann. Es passt nicht, wenn Sie Scopes pro Key brauchen oder, in Customermates Cloud, einen API-Nutzer ohne kostenpflichtige Lizenz.
+HubSpot oder Zoho CRM passen, wenn Sie einen kostenlosen Cloud-Tarif mit API-Zugang suchen und Ihre Integration mit den veröffentlichten Aufruflimits auskommt. Pipedrive passt, wenn ein Tagesbudget, das mit Tarif und Nutzerzahl wächst, zu Ihrem Volumen passt. EspoCRM passt, wenn Sie ein selbst gehostetes Open-Source-CRM mit getrennten API-Nutzern und eigenen Rollen wollen. Customermates passt zu einem kleinen Team, das Datensatz-API, Webhooks und einen MCP-Endpunkt für KI-Clients zum Preis des CRM selbst haben möchte, mit einer Community Edition, die es selbst hosten kann. Es passt nicht, wenn Sie Scopes pro API-Schlüssel brauchen oder, in Customermates Cloud, einen API-Nutzer ohne kostenpflichtige Lizenz.
 
 ## Was es kostet
 
@@ -178,8 +178,8 @@ In Customermates ist sie in jedem Tarif ohne Aufpreis enthalten und in der selbs
 <FaqItem question="Welches CRM hat die beste API?">
 Das hängt vom Projekt ab. Prüfen Sie vier Punkte: ob die API im Tarif enthalten ist, den Sie tatsächlich kaufen, wie Aufrufe gezählt werden, ob Webhooks die Änderungen mitliefern und ob es eine maschinenlesbare Spezifikation gibt. Für ein kleines Team zählen API im Einstiegstarif, OpenAPI-Dokument und signierte Webhooks meist mehr als die Länge des Endpunktkatalogs.
 </FaqItem>
-<FaqItem question="Kann ich einen API-Key auf Lesezugriff beschränken?">
-Nein. Ein Key hat genau die Rechte des Nutzers, dem er gehört. Soll eine Integration nur lesen, legen Sie den Key unter einem Mitglied mit eingeschränkter Rolle an.
+<FaqItem question="Kann ich einen API-Schlüssel auf Lesezugriff beschränken?">
+Nein. Ein API-Schlüssel hat genau die Rechte des Nutzers, dem er gehört. Soll eine Integration nur lesen, legen Sie den API-Schlüssel unter einem Mitglied mit eingeschränkter Rolle an.
 </FaqItem>
 <FaqItem question="Deckt die API auch die Inbox ab?">
 Ja, in Customermates Cloud ab Pro, wenn Nutzer E-Mail, LinkedIn, WhatsApp, Instagram oder Telegram verbunden haben. Die Routen umfassen Threads, Entwürfe, den Versand von E-Mails und Chatnachrichten sowie Aktivitäten. Jede Anfrage sendet eine Nachricht, einen Massenversand gibt es nicht.

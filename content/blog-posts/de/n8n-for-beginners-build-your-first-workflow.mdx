@@ -143,11 +143,11 @@ Vergeben Sie bei der Gelegenheit klare Namen. „Anfrage: Website-Formular ins C
 Sinnvoll wird der erste Workflow, wenn die Anfrage dort landet, wo Ihr Team mit Kunden arbeitet. Das Muster ist für jedes CRM mit REST-API gleich: per API-Key anmelden, die Formularfelder den Feldnamen des CRM zuordnen, eine HTTP-Anfrage senden. Das Beispiel nutzt Customermates, das CRM, das diese Anleitung veröffentlicht, weil dessen API-Details öffentlich dokumentiert sind.
 
 <Steps>
-  <Step title="API-Key anlegen">
-    Öffnen Sie in Customermates **Einstellungen → Verbindungen**, klicken Sie auf **Neuer API-Schlüssel** und wählen Sie **Standard-API-Schlüssel**. Der Key hat dieselben Berechtigungen wie der Nutzer, der ihn angelegt hat. Legen Sie ihn also mit einem Nutzer an, der Kontakte erstellen darf. Details stehen unter [API-Keys](/docs/api-keys).
+  <Step title="API-Schlüssel anlegen">
+    Öffnen Sie in Customermates **Einstellungen → Verbindungen**, klicken Sie auf **Neuer API-Schlüssel** und wählen Sie **Standard-API-Schlüssel**. Der API-Schlüssel hat dieselben Berechtigungen wie der Nutzer, der ihn angelegt hat. Legen Sie ihn also mit einem Nutzer an, der Kontakte erstellen darf. Details stehen unter [API-Schlüssel](/docs/api-keys).
   </Step>
   <Step title="Als n8n-Credential speichern">
-    Legen Sie in n8n ein **Header Auth**-Credential mit dem Header-Namen `x-api-key` und dem Key als Wert an. Alle Nodes, die mit dem CRM kommunizieren, nutzen es, sodass Sie einen neuen Key nur an einer Stelle eintragen.
+    Legen Sie in n8n ein **Header Auth**-Credential mit dem Header-Namen `x-api-key` und dem API-Schlüssel als Wert an. Alle Nodes, die mit dem CRM kommunizieren, nutzen es, sodass Sie einen neuen Schlüssel nur an einer Stelle eintragen.
   </Step>
   <Step title="E-Mail-Node durch einen HTTP-Request-Node ersetzen">
     Ermitteln Sie zuerst einmalig die IDs: `POST <ihre-customermates-adresse>/api/v1/model/discover` mit `{}` liefert die Typ-ID der Kontakte, und `POST /api/v1/model/read` mit dieser ID in `typeIds` liefert die Feld-IDs und die aktuelle Schema-Revision. Hängen Sie dann an den true-Zweig des If-Nodes einen **HTTP Request**-Node: Methode `POST`, URL `<ihre-customermates-adresse>/api/v1/records/mutate`, Authentifizierung über das Header-Auth-Credential und dieser JSON-Body:

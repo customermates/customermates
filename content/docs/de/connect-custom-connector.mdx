@@ -3,11 +3,11 @@ title: Claude & ChatGPT verbinden (Custom Connector)
 description: "Customermates als MCP-Connector in Claude (Web, Desktop, Mobile) oder ChatGPT einrichten: URL einfügen, per OAuth anmelden, freigeben. Ohne API-Schlüssel."
 ---
 
-Customermates ist ein quellverfügbares CRM, nativ für KI gebaut, und Ihre KI bedient es direkt über MCP. Der Custom Connector ist der einfachste Weg zu verbinden: eine URL einfügen, bei Customermates anmelden, Zugriff freigeben. Es gibt keinen API-Schlüssel zum Kopieren, keine Konfigurationsdatei zum Bearbeiten und kein Shim zum Installieren. Sie autorisieren einmal, und die Verbindung bleibt bestehen. Was Claude nach dem Verbinden in Ihrem CRM erledigen kann, zeigt die Seite [CRM für Claude](/features/claude-crm); Ihre LinkedIn-Gespräche in Claude beschreibt [LinkedIn mit Claude verbinden](/features/claude-linkedin).
+Customermates ist ein quellverfügbares CRM, nativ für KI gebaut, und Ihre KI bedient es direkt über MCP. Der benutzerdefinierte Connector ist der einfachste Weg zu verbinden: eine URL einfügen, bei Customermates anmelden, Zugriff freigeben. Es gibt keinen API-Schlüssel zum Kopieren, keine Konfigurationsdatei zum Bearbeiten und kein Shim zum Installieren. Sie autorisieren einmal, und die Verbindung bleibt bestehen. Was Claude nach dem Verbinden in Ihrem CRM erledigen kann, zeigt die Seite [CRM für Claude](/features/claude-crm); Ihre LinkedIn-Gespräche in Claude beschreibt [LinkedIn mit Claude verbinden](/features/claude-linkedin).
 
 Das ist der empfohlene Weg für **Claude** (Web, Desktop und Mobile) und **ChatGPT**. Auf einem CLI oder Editor (Claude Code, Codex, Cursor, Gemini CLI) nutzen Sie stattdessen [die Methode mit API-Schlüssel](/docs/connect-cli).
 
-> Claude bietet Custom Connectors in jedem Plan an (Free, Pro, Max, Ultra, Team, Enterprise); im Free-Plan ist ein Custom Connector möglich (Anthropic-Hilfe, geprüft am 3. November 2026). Bei ChatGPT nennt OpenAI für eigene MCP-Server die Tarife Business, Enterprise und Edu; dazu gelten die Richtlinien von Konto und Workspace (OpenAI-Hilfe, geprüft am 23. Dezember 2026).
+> Claude bietet benutzerdefinierte Connectors in jedem Plan an (Free, Pro, Max, Ultra, Team, Enterprise); im Free-Plan ist ein benutzerdefinierter Connector möglich (Anthropic-Hilfe, geprüft am 3. November 2026). Bei ChatGPT nennt OpenAI für eigene MCP-Server die Tarife Business, Enterprise und Edu; dazu gelten die Richtlinien von Konto und Workspace (OpenAI-Hilfe, geprüft am 23. Dezember 2026).
 
 ## Welche URL füge ich ein? [#the-url]
 
@@ -25,7 +25,7 @@ Der Connector funktioniert in jedem Customermates-Tarif und auf selbst gehostete
 
 ## Wie verbinde ich Claude mit dem Customermates-CRM? [#claude]
 
-Um Claude mit Ihrem CRM zu verbinden, fügen Sie Customermates in Claude als Custom Connector hinzu:
+Um Claude mit Ihrem CRM zu verbinden, fügen Sie Customermates in Claude als benutzerdefinierten Connector hinzu:
 
 <Steps>
 <Step title="Connector-Formular öffnen">
@@ -136,7 +136,7 @@ Lassen Sie jedes Tool, das nicht read-only ist, auf *Ask*. Die vollständige Lis
 | Ein API-Schlüssel wird für einen anderen `workspace` abgelehnt | Ein API-Schlüssel bleibt an den Workspace gebunden, in dem er erstellt wurde | Legen Sie in dem Workspace, in dem Sie arbeiten möchten, einen Schlüssel an; ein Schlüssel erreicht nie zwei Workspaces |
 | Der Connector listet keine Tools, und der Server antwortet mit HTTP `401` (ChatGPT mit Header) | Der Wert von `x-api-key` ist falsch, abgeschnitten, abgelaufen oder gelöscht | Unter [Verbindungen](app:settings/api-keys) einen neuen Schlüssel anlegen und die vollständigen 64 Zeichen einfügen |
 | Jeder Aufruf, der Workspace-Daten liest oder ändert, meldet „… cannot be used through MCP: your access to it is deactivated.“ oder scheitert mit HTTP `403` und `error: inactive_user` | Ihr Customermates-Nutzer steht auf **Inaktiv** | Ein Mitglied mit **Bearbeiten** auf **Mitglieder & Rollen** setzt Sie unter [Mitglieder](app:settings/members) wieder auf **Aktiv** |
-| Kein "Add custom connector"-Eintrag | Tarif oder Richtlinie | Claude Free erlaubt einen Custom Connector, entfernen Sie also zuerst einen anderen. Bei ChatGPT nennt OpenAI die Tarife Business, Enterprise und Edu. Siehe [die CLI-Methode](/docs/connect-cli) |
+| Kein "Add custom connector"-Eintrag | Tarif oder Richtlinie | Claude Free erlaubt einen benutzerdefinierten Connector, entfernen Sie also zuerst einen anderen. Bei ChatGPT nennt OpenAI die Tarife Business, Enterprise und Edu. Siehe [die CLI-Methode](/docs/connect-cli) |
 | Freigegeben, aber nichts verbindet | Sie haben aus einem anderen Konto freigegeben | Ins richtige Customermates-Konto anmelden, dann erneut versuchen |
 | "Tool not found" | Connector-Cache veraltet | Connector entfernen und neu hinzufügen |
 | Server lehnt Verknüpfung ab | Die Beziehungs-ID oder ein Endpunkt fehlt oder ist nicht zugänglich | Den Agenten bitten, `get_record_model` zu lesen und dann `mutate_crm_record` mit `link` oder `unlink` zu verwenden |

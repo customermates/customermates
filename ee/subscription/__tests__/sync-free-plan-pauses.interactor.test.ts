@@ -63,7 +63,7 @@ describe("syncing Free plan pauses", () => {
     expect(send).toHaveBeenCalledOnce();
     expect(send.mock.calls[0]?.[0]).toMatchObject({
       to: "u-1@example.test",
-      subject: "Dein Zugang zu „Northwind Studio“ ist pausiert",
+      subject: "Dein Zugriff auf „Northwind Studio“ ist pausiert",
     });
     expect(template.mock.calls[0]?.[0]).toMatchObject({
       locale: "de",
