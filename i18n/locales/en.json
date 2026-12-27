@@ -1487,7 +1487,7 @@
       "effect": {
         "agent": "ask your agent to {prompt}",
         "callWebhook": "call a webhook",
-        "createRecord": "create a {list}",
+        "createRecord": "create a record in {list}",
         "notifyAssignees": "notify the assignees",
         "notifyBoth": "notify the owner and the assignees",
         "notifyMembers": "notify the chosen members",
@@ -6420,6 +6420,15 @@
     "schedule": "On a schedule"
   },
   "RoutineWeekday": {
+    "friday": "Friday",
+    "monday": "Monday",
+    "saturday": "Saturday",
+    "sunday": "Sunday",
+    "thursday": "Thursday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday"
+  },
+  "RoutineWeekdayInSentence": {
     "friday": "Friday",
     "monday": "Monday",
     "saturday": "Saturday",

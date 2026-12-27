@@ -6428,6 +6428,15 @@
     "tuesday": "Terça-feira",
     "wednesday": "Quarta-feira"
   },
+  "RoutineWeekdayInSentence": {
+    "friday": "sexta-feira",
+    "monday": "segunda-feira",
+    "saturday": "sábado",
+    "sunday": "domingo",
+    "thursday": "quinta-feira",
+    "tuesday": "terça-feira",
+    "wednesday": "quarta-feira"
+  },
   "Runners": {
     "actions": "Opções de {name}",
     "add": "Adicionar runner",

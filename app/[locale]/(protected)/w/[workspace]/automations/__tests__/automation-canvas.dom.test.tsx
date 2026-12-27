@@ -13,12 +13,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string, values?: { step?: string }) => (values?.step ? `${key}(${values.step})` : key),
 }));
-vi.mock("@/i18n/navigation", () => ({ IntlLink: "a" }));
+vi.mock("@/i18n/navigation", () => ({ IntlLink: "a", useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("@/hooks/use-media-query", () => ({
   useIsWiderThan: () => false,
 }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
-  useHydratedIntlStore: () => ({ formatRelativeTime: String }),
+  useHydratedIntlStore: () => ({ formatRelativeTime: String, formatTime: String }),
 }));
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/agent-job-actions", () => ({
   getAgentJobAction: vi.fn(),
@@ -45,6 +45,7 @@ import { toAutomationBuilderModel } from "../components/automation-builder-model
 import { AutomationBuilderStore } from "../components/automation-builder.store";
 import { ruleCanvasView } from "../components/automation-rule-canvas";
 import { AutomationRulePanel } from "../components/automation-rule-panel";
+import { AutomationRuleStepEditor } from "../components/automation-rule-step-editor";
 
 const DEALS = "11111111-1111-4111-8111-111111111111";
 const NAME = "22222222-2222-4222-8222-111111111111";
@@ -52,7 +53,17 @@ const STAGE = "22222222-2222-4222-8222-222222222222";
 
 const MODEL = toAutomationBuilderModel({
   revision: 1,
-  types: [{ id: DEALS, label: "Deal", archived: false, embedded: false, position: 0, primaryFieldId: NAME }],
+  types: [
+    {
+      id: DEALS,
+      label: "Deal",
+      pluralLabel: "Deals",
+      archived: false,
+      embedded: false,
+      position: 0,
+      primaryFieldId: NAME,
+    },
+  ],
   fields: [
     {
       id: NAME,
@@ -407,6 +418,36 @@ describe("the automation canvas", () => {
     act(() => store.closeRun());
     expect(mark("effect-1")).toBeUndefined();
     expect(add(1)).not.toBeNull();
+  });
+});
+
+describe("the words on the canvas", () => {
+  it("begins what a step says with a capital letter", () => {
+    const store = makeStore();
+    act(() => {
+      store.addCondition(0);
+      store.addEffect("notify", 0);
+    });
+    const words = (key: string) =>
+      key === "Automations.sentence.if"
+        ? "if Stage is Won"
+        : key.startsWith("Automations.sentence.effect")
+          ? "ask"
+          : key;
+    const steps = ruleCanvasView(store, words as unknown as ReturnType<typeof useTranslations>, String)?.steps;
+
+    expect(steps?.slice(1).map((item) => item.sentence)).toEqual(["If Stage is Won", "Ask"]);
+  });
+
+  it("previews what starts on an event, and nothing for a schedule", () => {
+    const store = makeStore();
+    const preview = () => container.querySelector("[data-automation-preview]");
+    act(() => root.render(<AutomationRuleStepEditor stepId="trigger" store={store} />));
+    expect(preview()).not.toBeNull();
+
+    act(() => store.setStart("schedule"));
+    expect(store.startsOnSchedule).toBe(true);
+    expect(preview()).toBeNull();
   });
 });
 

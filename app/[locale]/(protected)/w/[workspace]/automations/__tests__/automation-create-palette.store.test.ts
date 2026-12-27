@@ -24,7 +24,17 @@ const NAME = "22222222-2222-4222-8222-111111111111";
 
 const MODEL = toAutomationBuilderModel({
   revision: 1,
-  types: [{ id: DEALS, label: "Deal", archived: false, embedded: false, position: 0, primaryFieldId: NAME }],
+  types: [
+    {
+      id: DEALS,
+      label: "Deal",
+      pluralLabel: "Deals",
+      archived: false,
+      embedded: false,
+      position: 0,
+      primaryFieldId: NAME,
+    },
+  ],
   fields: [
     {
       id: NAME,

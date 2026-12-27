@@ -43,6 +43,10 @@ function agentBadge(effect: DraftEffect, t: Translate): string | undefined {
   return runtime === "runner" ? t("Automations.runsOn.runner") : t("Automations.runsOn.mate");
 }
 
+function withCapital(sentence: string): string {
+  return sentence.charAt(0).toUpperCase() + sentence.slice(1);
+}
+
 export type RuleCanvasInput = {
   draft: AutomationDraft;
   model: AutomationBuilderModel;
@@ -82,7 +86,7 @@ export function ruleCanvasSteps({
       tone: "condition",
       icon: Filter,
       label: t("Automations.builder.if"),
-      sentence: conditionSentence(condition, draft.trigger, model, t),
+      sentence: withCapital(conditionSentence(condition, draft.trigger, model, t)),
       invalid: invalid(`conditions.${index}`),
       canMoveUp: index > 0,
       canMoveDown: index < conditionCount - 1,
@@ -98,7 +102,7 @@ export function ruleCanvasSteps({
       tone: kind === "agent" ? "agent" : "action",
       icon: EFFECT_ICONS[kind],
       label: effectLabel(kind, t),
-      sentence: effectSentence(effect, model, draft.trigger, t),
+      sentence: withCapital(effectSentence(effect, model, draft.trigger, t)),
       badge: agentBadge(effect, t),
       invalid: invalid(`effects.${index}`),
       canMoveUp: index > 0,

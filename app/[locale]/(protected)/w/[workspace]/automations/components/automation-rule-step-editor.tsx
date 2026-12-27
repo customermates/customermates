@@ -7,6 +7,7 @@ import { observer } from "mobx-react-lite";
 import { AutomationStartSwitch } from "@/components/automations/automation-start-switch";
 
 import { AutomationConditionFields } from "./automation-condition-fields";
+import { shownTriggerKind } from "./automation-draft-sentence";
 import { AutomationEffectFields } from "./automation-effect-fields";
 import { AutomationPreviewPane } from "./automation-preview-pane";
 import { AutomationTriggerEditor } from "./automation-trigger-editor";
@@ -38,9 +39,11 @@ export const AutomationRuleStepEditor = observer(function AutomationRuleStepEdit
           onChange={store.patchTrigger}
         />
 
-        <div className="rounded-lg border bg-muted/30 p-3">
-          <AutomationPreviewPane store={store} />
-        </div>
+        {shownTriggerKind(form.trigger) !== "schedule" && (
+          <div className="rounded-lg border bg-muted/30 p-3">
+            <AutomationPreviewPane store={store} />
+          </div>
+        )}
       </>
     );
   }

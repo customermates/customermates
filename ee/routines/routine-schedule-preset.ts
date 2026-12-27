@@ -90,7 +90,7 @@ export function scheduleFromCron(expression: string | null): RoutineScheduleForm
 type ScheduleTranslator = (key: string, values?: Record<string, string | number>) => string;
 
 function weekdayLabel(t: ScheduleTranslator, day: number): string {
-  return t(`RoutineWeekday.${ROUTINE_WEEKDAY_KEYS[day]}`);
+  return t(`RoutineWeekdayInSentence.${ROUTINE_WEEKDAY_KEYS[day]}`);
 }
 
 export function scheduleHasClockTime(expression: string | null): boolean {

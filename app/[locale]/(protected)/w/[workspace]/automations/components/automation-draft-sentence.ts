@@ -3,9 +3,21 @@ import type { IntlStore } from "@/core/stores/intl.store";
 import type { RoutineDto } from "@/ee/routines/routine.schema";
 import type { AutomationCondition, AutomationEffect } from "@/features/automation-rules/automation-rule.schema";
 import type { AutomationBuilderField, AutomationBuilderModel } from "./automation-builder-model";
-import type { AutomationDraft, DraftCondition, DraftEffect, DraftTrigger, DraftUnavailable } from "./automation-draft";
+import type {
+  AutomationDraft,
+  DraftCondition,
+  DraftEffect,
+  DraftTrigger,
+  DraftTriggerKind,
+  DraftUnavailable,
+} from "./automation-draft";
 
-import { describeRoutineSchedule } from "@/ee/routines/routine-schedule-preset";
+import { browserTimeZone, sameTimeZone, timeZoneLabel } from "@/core/utils/time-zone";
+import {
+  describeRoutineSchedule,
+  routineDisplayTimeZone,
+  scheduleHasClockTime,
+} from "@/ee/routines/routine-schedule-preset";
 import { eventLabel } from "@/features/event/event-label";
 
 import { fieldOfList, listOf } from "./automation-draft";
@@ -27,6 +39,22 @@ export function joinSentenceParts(parts: string[], locale: string): string {
   }
 }
 
+export function scheduleSentence(
+  { cronExpression, timezone }: { cronExpression: string | null; timezone: string | null },
+  t: Translate,
+  formatTime: (date: Date) => string,
+): string {
+  const schedule = describeRoutineSchedule(cronExpression, t, formatTime);
+  const zone = routineDisplayTimeZone(timezone);
+  const clockIsReady = formatTime(new Date()).trim() !== "";
+  if (!clockIsReady || !scheduleHasClockTime(cronExpression) || sameTimeZone(zone, browserTimeZone())) return schedule;
+  return t("AutomationRules.summary.schedule", { schedule, timezone: timeZoneLabel(zone) });
+}
+
+export function shownTriggerKind(trigger: DraftTrigger): DraftTriggerKind {
+  return trigger.kind === "other" && trigger.kept ? trigger.kept.kind : trigger.kind;
+}
+
 export function triggerSentence(
   trigger: DraftTrigger,
   model: AutomationBuilderModel,
@@ -35,7 +63,7 @@ export function triggerSentence(
 ): string {
   const list = listOf(model, trigger.typeId)?.label ?? t("Automations.sentence.aList");
   const field = fieldOfList(model, trigger.typeId, trigger.fieldId)?.label ?? t("Automations.sentence.aField");
-  switch (trigger.kind) {
+  switch (shownTriggerKind(trigger)) {
     case "recordCreated":
       return t("AutomationRules.summary.recordCreated", { list });
     case "recordUpdated":
@@ -58,10 +86,7 @@ export function triggerSentence(
     case "bookingChanged":
       return t("AutomationRules.summary.bookingChanged", { change: trigger.change });
     case "schedule":
-      return t("AutomationRules.summary.schedule", {
-        schedule: describeRoutineSchedule(trigger.cronExpression, t, formatTime),
-        timezone: trigger.timezone || "UTC",
-      });
+      return scheduleSentence(trigger, t, formatTime);
     default:
       return t("Automations.sentence.otherTrigger");
   }
@@ -242,7 +267,7 @@ export function routineSentence(routine: RoutineDto, t: Translate, formatTime: (
   const prompt = truncatePrompt(routine.prompt);
   if (routine.triggerKind === "schedule") {
     return t("Automations.sentence.routineSchedule", {
-      schedule: describeRoutineSchedule(routine.cronExpression, t, formatTime),
+      schedule: scheduleSentence(routine, t, formatTime),
       prompt,
     });
   }

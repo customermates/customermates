@@ -7,10 +7,9 @@ import { Clock, Zap } from "lucide-react";
 import { RoutineRunStatus, RoutineTriggerKind } from "@/generated/prisma";
 
 import { MateIcon } from "@/components/mate/mate-icon";
-import { describeRoutineSchedule } from "@/ee/routines/routine-schedule-preset";
 import { eventLabel } from "@/features/event/event-label";
 
-import { truncatePrompt } from "../../automations/components/automation-draft-sentence";
+import { scheduleSentence, truncatePrompt } from "../../automations/components/automation-draft-sentence";
 
 type Translate = ReturnType<typeof useTranslations>;
 
@@ -54,7 +53,7 @@ export function routineCanvasSteps({
   const scheduled = triggerKind === RoutineTriggerKind.schedule;
   const events = triggerEvents.map((event) => eventLabel(t, event)).join(", ");
   const triggerSentence = scheduled
-    ? `${describeRoutineSchedule(cron, t, formatTime)} · ${timezone}`
+    ? scheduleSentence({ cronExpression: cron, timezone }, t, formatTime)
     : events || t("Automations.canvas.chooseEvents");
   return [
     {

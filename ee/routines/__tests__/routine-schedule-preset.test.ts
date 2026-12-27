@@ -59,7 +59,7 @@ describe("schedule descriptions", () => {
     ["*/30 * * * *", "RoutineSchedulePreset.every30Minutes"],
     ["5 * * * *", "RoutineSchedule.hourly(minute=05)"],
     ["0 9 * * *", "RoutineSchedule.daily(time=09:00)"],
-    ["15 8 * * 1", "RoutineSchedule.weekly(weekday=RoutineWeekday.monday,time=08:15)"],
+    ["15 8 * * 1", "RoutineSchedule.weekly(weekday=RoutineWeekdayInSentence.monday,time=08:15)"],
     ["0 7 3 * *", "RoutineSchedule.monthly(day=3,time=07:00)"],
   ])("describes %s in words", (expression, expected) => {
     expect(describeRoutineSchedule(expression, t, formatTime)).toBe(expected);
@@ -77,9 +77,9 @@ describe("schedule descriptions", () => {
     ["0 10 * * 0,6", "RoutineSchedule.weekends(time=10:00)"],
     [
       "0 9 * * 1,3,5",
-      "RoutineSchedule.days(weekdays=RoutineWeekday.monday, RoutineWeekday.wednesday, RoutineWeekday.friday,time=09:00)",
+      "RoutineSchedule.days(weekdays=RoutineWeekdayInSentence.monday, RoutineWeekdayInSentence.wednesday, RoutineWeekdayInSentence.friday,time=09:00)",
     ],
-    ["0 9 * * 7", "RoutineSchedule.weekly(weekday=RoutineWeekday.sunday,time=09:00)"],
+    ["0 9 * * 7", "RoutineSchedule.weekly(weekday=RoutineWeekdayInSentence.sunday,time=09:00)"],
     ["*/20 * * * *", "RoutineSchedule.everyMinutes(count=20)"],
     ["15 */4 * * *", "RoutineSchedule.everyHours(count=4,minute=15)"],
   ])("describes the custom expression %s in words", (expression, expected) => {

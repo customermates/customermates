@@ -1,10 +1,19 @@
 import type { useTranslations } from "next-intl";
+import type { RoutineDto } from "@/ee/routines/routine.schema";
 import type { AutomationBuilderField, AutomationBuilderModel } from "../components/automation-builder-model";
 
 import { describe, expect, it } from "vitest";
 
+import { browserTimeZone, sameTimeZone, timeZoneLabel } from "@/core/utils/time-zone";
+
 import { blankCondition, emptyDraft } from "../components/automation-draft";
-import { conditionSentence, effectSentence } from "../components/automation-draft-sentence";
+import {
+  conditionSentence,
+  effectSentence,
+  routineSentence,
+  scheduleSentence,
+  triggerSentence,
+} from "../components/automation-draft-sentence";
 
 const DEALS = "11111111-1111-4111-8111-111111111111";
 const DONE = "22222222-2222-4222-8222-111111111111";
@@ -18,7 +27,7 @@ const MODEL: AutomationBuilderModel = {
   lists: [
     {
       id: DEALS,
-      label: "Deal",
+      label: "Deals",
       primaryFieldId: null,
       unsupportedFieldIds: [],
       fields: [field(DONE, "Done", "boolean"), field(STAGE, "Stage", "select", [{ id: "won", label: "Won" }])],
@@ -65,10 +74,56 @@ describe("the sentence of a condition card", () => {
   });
 });
 
-describe("the sentence of a step kept as it is", () => {
-  const keyed = ((key: string, values?: Record<string, string>) =>
-    values ? `${key}:${Object.values(values).join("|")}` : key) as unknown as ReturnType<typeof useTranslations>;
+const keyed = ((key: string, values?: Record<string, string>) =>
+  values ? `${key}:${Object.values(values).join("|")}` : key) as unknown as ReturnType<typeof useTranslations>;
 
+describe("the sentence of a trigger", () => {
+  const formatTime = (date: Date) => `${date.getHours()}:00`;
+
+  it("says what starts a rule that the builder only keeps", () => {
+    const kept = { kind: "formSubmitted" as const, typeId: DEALS, sourceId: "77777777-7777-4777-8777-777777777777" };
+
+    expect(triggerSentence({ ...TRIGGER, kind: "other", kept }, MODEL, keyed, formatTime)).toBe(
+      "AutomationRules.summary.formSubmitted",
+    );
+    expect(triggerSentence({ ...TRIGGER, kind: "other", kept: null }, MODEL, keyed, formatTime)).toBe(
+      "Automations.sentence.otherTrigger",
+    );
+  });
+
+  it("names the time zone of a schedule only where it is another one than the reader's", () => {
+    const here = browserTimeZone();
+    const elsewhere = sameTimeZone(here, "America/New_York") ? "Asia/Tokyo" : "America/New_York";
+    const daily = { cronExpression: "0 9 * * *" };
+    const everyDay = "RoutineSchedule.daily:9:00";
+
+    expect(scheduleSentence({ ...daily, timezone: here }, keyed, formatTime)).toBe(everyDay);
+    expect(scheduleSentence({ ...daily, timezone: elsewhere }, keyed, formatTime)).toBe(
+      `AutomationRules.summary.schedule:${everyDay}|${timeZoneLabel(elsewhere)}`,
+    );
+    expect(scheduleSentence({ cronExpression: "*/15 * * * *", timezone: elsewhere }, keyed, formatTime)).toBe(
+      "RoutineSchedulePreset.every15Minutes",
+    );
+    const placeKeptBeforeHydration = "\u2007".repeat(7);
+    expect(scheduleSentence({ ...daily, timezone: elsewhere }, keyed, () => placeKeptBeforeHydration)).toBe(
+      `RoutineSchedule.daily:${placeKeptBeforeHydration}`,
+    );
+  });
+
+  it("says the same for a rule and for a scheduled run of Mate", () => {
+    const elsewhere = sameTimeZone(browserTimeZone(), "America/New_York") ? "Asia/Tokyo" : "America/New_York";
+    const schedule = { cronExpression: "0 9 * * *", timezone: elsewhere };
+    const rule = triggerSentence({ ...TRIGGER, ...schedule, kind: "schedule" }, MODEL, keyed, formatTime);
+    const routine = { ...schedule, triggerKind: "schedule", prompt: "sum up the week" } as unknown as RoutineDto;
+
+    expect(rule).toBe(scheduleSentence(schedule, keyed, formatTime));
+    expect(routineSentence(routine, keyed, formatTime)).toBe(
+      `Automations.sentence.routineSchedule:${rule}|sum up the week`,
+    );
+  });
+});
+
+describe("the sentence of a step kept as it is", () => {
   it("names what the step does instead of saying it is kept", () => {
     const setStage = {
       kind: "kept" as const,

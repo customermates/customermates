@@ -56,8 +56,24 @@ function field(id: string, typeId: string, valueType: string, extra: Record<stri
 const MODEL = toAutomationBuilderModel({
   revision: 1,
   types: [
-    { id: DEALS, label: "Deal", archived: false, embedded: false, position: 0, primaryFieldId: NAME },
-    { id: TASKS, label: "Action", archived: false, embedded: false, position: 1, primaryFieldId: TITLE },
+    {
+      id: DEALS,
+      label: "Deal",
+      pluralLabel: "Deals",
+      archived: false,
+      embedded: false,
+      position: 0,
+      primaryFieldId: NAME,
+    },
+    {
+      id: TASKS,
+      label: "Action",
+      pluralLabel: "Actions",
+      archived: false,
+      embedded: false,
+      position: 1,
+      primaryFieldId: TITLE,
+    },
   ],
   fields: [
     field(NAME, DEALS, "text"),

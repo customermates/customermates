@@ -6428,6 +6428,15 @@
     "tuesday": "Dinsdag",
     "wednesday": "Woensdag"
   },
+  "RoutineWeekdayInSentence": {
+    "friday": "vrijdag",
+    "monday": "maandag",
+    "saturday": "zaterdag",
+    "sunday": "zondag",
+    "thursday": "donderdag",
+    "tuesday": "dinsdag",
+    "wednesday": "woensdag"
+  },
   "Runners": {
     "actions": "Opties voor {name}",
     "add": "Runner toevoegen",

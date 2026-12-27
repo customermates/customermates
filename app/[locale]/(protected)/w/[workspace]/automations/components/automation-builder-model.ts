@@ -39,7 +39,7 @@ export function toAutomationBuilderModel(model: RecordModelView): AutomationBuil
     .sort((left, right) => left.position - right.position)
     .map((type) => ({
       id: type.id,
-      label: type.label,
+      label: type.pluralLabel,
       primaryFieldId: type.primaryFieldId,
       fields: model.fields
         .filter((field) => field.typeId === type.id && !field.archived && !SKIPPED_TYPES.has(field.valueType))
