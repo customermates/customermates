@@ -43,6 +43,7 @@ import { AppForm, AppFormProvider } from "@/components/forms/form-context";
 import { FormAutocompleteAvatar } from "@/components/forms/form-autocomplete-avatar";
 import { FormFooterActions } from "@/components/forms/form-footer-actions";
 import { SelectionOptionsSkeleton } from "@/components/forms/selection-loading";
+import { useWorkspaceSlug, workspaceHref } from "@/i18n/navigation";
 import { detectKeyboardPlatform, writesCharacter } from "@/components/keyboard/key-matching";
 import { toChipColor } from "@/constants/chip-colors";
 import { isInteractiveClick } from "@/components/data-view/is-interactive-click";
@@ -114,11 +115,12 @@ export const RecordOpenLink = observer(function RecordOpenLink({
   opener: RecordOpener;
   children: ReactNode;
 }) {
+  const workspace = useWorkspaceSlug();
   return (
     <a
       className="block w-fit max-w-full min-w-0 truncate rounded-sm text-inherit"
       data-slot="data-row-open"
-      href={opener.href}
+      href={workspaceHref(opener.href, workspace)}
       {...selectionHandlers(records, record, (event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;
         event.preventDefault();
@@ -1194,7 +1196,7 @@ export const RecordInlineRelationship = observer(function RecordInlineRelationsh
         </PopoverAnchor>
       )}
 
-      <PopoverContent align="start" className="w-72 p-0" onOpenAutoFocus={focusFirstControl}>
+      <PopoverContent align="start" aria-label={label} className="w-72 p-0" onOpenAutoFocus={focusFirstControl}>
         {open && (
           <InlineRelationshipPicker
             direction={direction}

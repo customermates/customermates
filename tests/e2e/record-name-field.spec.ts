@@ -62,7 +62,7 @@ test("opens the record from its name and renames it in place, on cards and in th
     await page.waitForLoadState("networkidle");
     await item.click({ position: { x: 2, y: 2 } });
   } else {
-    await expect(item.locator('a[data-slot="data-row-open"]')).toHaveAttribute("href", `/records/${typeId}/${recordId}`);
+    await expect(item.locator('a[data-slot="data-row-open"]')).toHaveAttribute("href", new RegExp(`^/w/[^/]+/records/${typeId}/${recordId}$`));
     await rename(page, item);
     const input = item.locator("[data-in-place-editor] input");
     await expect(input).toHaveValue("Original organization");
