@@ -1,16 +1,16 @@
 import { cookies } from "next/headers";
-import { z } from "zod";
 
 import { env } from "@/env";
 
 import { EMAIL_CODE_EXPIRES_IN_SECONDS } from "./email-code";
+import { decodePendingSignup, encodePendingSignup, type PendingSignup } from "./pending-signup-codec";
 
 export const PENDING_SIGNUP_COOKIE_NAME = "app.pending_signup";
 
 export const PENDING_SIGNUP_MAX_AGE_SECONDS = EMAIL_CODE_EXPIRES_IN_SECONDS * 4;
 
-export async function rememberPendingSignup(email: string): Promise<void> {
-  (await cookies()).set(PENDING_SIGNUP_COOKIE_NAME, email.trim().toLowerCase(), {
+export async function rememberPendingSignup(signup: PendingSignup): Promise<void> {
+  (await cookies()).set(PENDING_SIGNUP_COOKIE_NAME, encodePendingSignup(signup), {
     httpOnly: true,
     sameSite: "lax",
     secure: new URL(env.BASE_URL).protocol === "https:",
@@ -19,10 +19,13 @@ export async function rememberPendingSignup(email: string): Promise<void> {
   });
 }
 
-export async function pendingSignupEmail(): Promise<string | null> {
+export async function pendingSignup(): Promise<PendingSignup | null> {
   const value = (await cookies()).get(PENDING_SIGNUP_COOKIE_NAME)?.value;
-  const parsed = z.email().safeParse(value);
-  return parsed.success ? parsed.data : null;
+  return value ? decodePendingSignup(value) : null;
+}
+
+export async function pendingSignupEmail(): Promise<string | null> {
+  return (await pendingSignup())?.email ?? null;
 }
 
 export async function forgetPendingSignup(): Promise<void> {

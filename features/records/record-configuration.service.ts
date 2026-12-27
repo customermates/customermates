@@ -18,6 +18,7 @@ import { UserAccessor } from "@/core/base/user-accessor";
 import { configurationReferences } from "./configuration-references";
 import {
   applyConfigurationOperations,
+  grantsAfter,
   reorderConfiguredFields,
   type ConfigurationGrants,
 } from "./configuration-operations";
@@ -40,6 +41,7 @@ import {
 } from "./record-configuration-values";
 import { duplicateNameIssues } from "./record-names";
 import { nestedSublistIssues } from "./record-sublist-nesting";
+import { widensAccessBeyondRole } from "./list-access";
 
 const CONFIGURATION_SYNCHRONOUS_RECORD_LIMIT = 50;
 
@@ -79,11 +81,13 @@ export class RecordConfigurationService extends UserAccessor {
     const references = configurationReferences(input, () => this.companyId);
     const model = structuredClone(current);
     model.revision++;
-    const previousGrants = input.operations.some(
-      (operation) => operation.operation === "setTypeGrants" || operation.operation === "createType",
-    )
-      ? await this.records.getGrants()
-      : [];
+    const previousGrants =
+      !policy.isAdmin ||
+      input.operations.some(
+        (operation) => operation.operation === "setTypeGrants" || operation.operation === "createType",
+      )
+        ? await this.records.getGrants()
+        : [];
     const { grants, reorderedTypes } = await applyConfigurationOperations(model, current, input, {
       companyId: () => this.companyId,
       policy,
@@ -129,6 +133,15 @@ export class RecordConfigurationService extends UserAccessor {
     reorderConfiguredFields(model, reorderedTypes);
     assignMissingNameFields(model);
     if (!RecordModelSchema.safeParse(model).success) throw unwindFailure(CustomErrorCode.recordConfigurationInvalid);
+    if (
+      !policy.isAdmin &&
+      widensAccessBeyondRole(
+        { model: current, grants: previousGrants },
+        { model, grants: grantsAfter(previousGrants, grants) },
+        policy.actor?.role?.id ?? "",
+      )
+    )
+      throw unwindFailure(CustomErrorCode.roleExceedsOwnPermissions, "authorization");
     const validation = validateRecordModel(model);
     const accepted = stagedModel?.revision === model.revision ? stagedModel : current;
     const droppedBindings = [...lifecycleRecords.values()].flatMap((record) => record.bindings ?? []);

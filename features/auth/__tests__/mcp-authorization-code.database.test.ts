@@ -234,8 +234,7 @@ describeDatabase("MCP authorization codes against the database", { timeout: 120_
     expect(await prisma.oauthAccessToken.count({ where: { userId, clientId, companyId: workspaceId } })).toBe(1);
   });
 
-  async function issueTokens(userId: string, clientId: string) {
-    const verifier = randomUUID() + randomUUID();
+  async function approveConnection(userId: string, clientId: string, verifier: string) {
     const consentCode = await seedAuthorizationCode({ userId, clientId, verifier, requireConsent: true });
     const service = await serviceSignedInAs(userId);
     const decision = await service.decideMcpConsent({
@@ -244,7 +243,70 @@ describeDatabase("MCP authorization codes against the database", { timeout: 120_
       companyId: workspaceId,
       accountWide: false,
     });
-    const code = new URL(decision?.redirectURI ?? "").searchParams.get("code") ?? "";
+    return new URL(decision?.redirectURI ?? "").searchParams.get("code") ?? "";
+  }
+
+  async function resetPasswordOf(userId: string) {
+    const prisma = await db();
+    const { auth } = await import("@/features/auth/better-auth");
+    const token = randomUUID();
+    await prisma.authVerification.create({
+      data: {
+        id: randomUUID(),
+        identifier: `reset-password:${token}`,
+        value: userId,
+        expiresAt: new Date(Date.now() + 60 * 60 * 1000),
+      },
+    });
+    await auth.api.resetPassword({ body: { newPassword: "ReplacementHorse123!", token } });
+  }
+
+  it.each([
+    ["confirmed", true],
+    ["unconfirmed", false],
+  ])("forgets an approved code when the password of a login with a %s address is reset", async (_, emailVerified) => {
+    const prisma = await db();
+    const userId = await seedUser();
+    await prisma.authUser.update({ where: { id: userId }, data: { emailVerified } });
+    const clientId = await seedClient();
+    const verifier = randomUUID() + randomUUID();
+    const code = await approveConnection(userId, clientId, verifier);
+    expect(await codeExists(code)).toBe(true);
+
+    await resetPasswordOf(userId);
+
+    expect(await codeExists(code)).toBe(false);
+    expect((await exchange({ code, clientId, verifier })).status).toBe(401);
+    expect(await prisma.oauthAccessToken.count({ where: { userId } })).toBe(0);
+  });
+
+  it("keeps no token when the password is reset while an approved code is being exchanged", async () => {
+    const prisma = await db();
+    const { auth } = await import("@/features/auth/better-auth");
+    const { adapter } = await auth.$context;
+    const userId = await seedUser();
+    const clientId = await seedClient();
+    const verifier = randomUUID() + randomUUID();
+    const code = await approveConnection(userId, clientId, verifier);
+    const create = adapter.create;
+    const writing = vi.spyOn(adapter, "create").mockImplementationOnce((async (data: never) => {
+      await resetPasswordOf(userId);
+      return create(data);
+    }) as never);
+
+    try {
+      expect((await exchange({ code, clientId, verifier })).status).toBe(401);
+      expect(writing).toHaveBeenCalled();
+    } finally {
+      writing.mockRestore();
+    }
+
+    expect(await prisma.oauthAccessToken.count({ where: { userId } })).toBe(0);
+  });
+
+  async function issueTokens(userId: string, clientId: string) {
+    const verifier = randomUUID() + randomUUID();
+    const code = await approveConnection(userId, clientId, verifier);
     const issued = await exchange({ code, clientId, verifier });
     expect(issued.status).toBe(200);
     return (await issued.json()) as { access_token: string; refresh_token: string };

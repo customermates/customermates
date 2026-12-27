@@ -336,6 +336,7 @@ describeDatabase("joining another workspace by invitation with an existing login
     expect(JSON.parse(binding.rows[0]?.value ?? "null")).toEqual({
       companyId: fixture.companies.own,
       accountWide: true,
+      userId: fixture.authUserId,
     });
   });
 

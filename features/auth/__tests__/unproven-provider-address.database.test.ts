@@ -1,5 +1,6 @@
 import { randomInt, randomUUID } from "node:crypto";
 
+import { exportJWK, generateKeyPair, SignJWT } from "jose";
 import { Client } from "pg";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
@@ -29,8 +30,17 @@ const databaseUrl = getLocalDatabaseTestUrl();
 const describeDatabase = databaseUrl ? describe : describe.skip;
 
 const BASE_URL = "http://localhost:4000";
+const MICROSOFT_KEYS_URL = "https://login.microsoftonline.com/common/discovery/v2.0/keys";
+const MICROSOFT_TENANT = "9188040d-6c67-4c5b-b112-36a304b66dad";
+const SIGNING_KEY = { alg: "RS256", kid: "local-signing-key" };
 
-type Identity = { sub: string; email: string; name: string; emailVerified?: boolean };
+type Identity = {
+  sub: string;
+  email: string;
+  name: string;
+  emailVerified?: boolean;
+  claims?: Record<string, unknown>;
+};
 
 describeDatabase("sign-in with an address Microsoft does not vouch for, on PostgreSQL", { timeout: 120_000 }, () => {
   const client = new Client({ connectionString: databaseUrl ?? undefined });
@@ -38,21 +48,50 @@ describeDatabase("sign-in with an address Microsoft does not vouch for, on Postg
   const role = randomUUID();
   const admin = randomUUID();
   const colleague = { userId: randomUUID(), email: `colleague-${randomUUID()}@example.invalid` };
+  const passwordColleague = { userId: randomUUID(), email: `password-${randomUUID()}@example.invalid` };
   const existing = { authUserId: randomUUID(), email: `existing-${randomUUID()}@example.invalid` };
   const newcomer = `newcomer-${randomUUID()}@example.invalid`;
-  const emails = [colleague.email, existing.email, newcomer];
+  const claimed = `claimed-${randomUUID()}@example.invalid`;
+  const emails = [colleague.email, passwordColleague.email, existing.email, newcomer, claimed];
+  const signingKeys = generateKeyPair(SIGNING_KEY.alg);
   let intent = "";
+
+  async function post(path: string, body: unknown) {
+    const { auth } = await import("@/features/auth/better-auth");
+    return auth.handler(
+      new Request(`${BASE_URL}${path}`, {
+        method: "POST",
+        headers: { "content-type": "application/json", origin: BASE_URL },
+        body: JSON.stringify(body),
+      }),
+    );
+  }
+
+  async function microsoftToken({ sub, email, name }: Identity) {
+    const { privateKey } = await signingKeys;
+    return new SignJWT({ email, name, tid: MICROSOFT_TENANT })
+      .setProtectedHeader(SIGNING_KEY)
+      .setIssuer(`https://login.microsoftonline.com/${MICROSOFT_TENANT}/v2.0`)
+      .setAudience(localOAuthClients.microsoft.id)
+      .setSubject(sub)
+      .setIssuedAt()
+      .setExpirationTime("1h")
+      .sign(privateKey);
+  }
+
+  async function microsoftKeys() {
+    const { publicKey } = await signingKeys;
+    return Response.json({ keys: [{ ...(await exportJWK(publicKey)), ...SIGNING_KEY }] });
+  }
 
   async function microsoftSignIn(identity: Identity) {
     const { auth } = await import("@/features/auth/better-auth");
     const callbackURL = `/auth/invitation?intent=${encodeURIComponent(intent)}`;
-    const started = await auth.handler(
-      new Request(`${BASE_URL}/api/auth/sign-in/social`, {
-        method: "POST",
-        headers: { "content-type": "application/json", origin: BASE_URL },
-        body: JSON.stringify({ provider: "microsoft", callbackURL, errorCallbackURL: "/auth/signin" }),
-      }),
-    );
+    const started = await post("/api/auth/sign-in/social", {
+      provider: "microsoft",
+      callbackURL,
+      errorCallbackURL: "/auth/signin",
+    });
     expect(started.status).toBe(200);
     const authorization = new URL(((await started.json()) as { url: string }).url);
     expect(authorization.searchParams.get("client_id")).toBe(localOAuthClients.microsoft.id);
@@ -103,9 +142,11 @@ describeDatabase("sign-in with an address Microsoft does not vouch for, on Postg
   beforeAll(async () => {
     expect(process.env.AZURE_AD_CLIENT_ID).toBe(localOAuthClients.microsoft.id);
     vi.stubGlobal("fetch", (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input instanceof Request ? input.url : input);
+      if (url === MICROSOFT_KEYS_URL) return microsoftKeys();
       const local = localOAuthRequest(input, init);
       if (local) return local;
-      throw new Error(`Unexpected outgoing request to ${String(input instanceof Request ? input.url : input)}`);
+      throw new Error(`Unexpected outgoing request to ${url}`);
     });
     await client.connect();
     await client.query('INSERT INTO "Company" ("id","name","updatedAt") VALUES ($1,$2,CURRENT_TIMESTAMP)', [
@@ -123,6 +164,7 @@ describeDatabase("sign-in with an address Microsoft does not vouch for, on Postg
     for (const [userId, email] of [
       [admin, `admin-${randomUUID()}@example.invalid`],
       [colleague.userId, colleague.email],
+      [passwordColleague.userId, passwordColleague.email],
     ]) {
       await client.query(
         'INSERT INTO "User" ("id","email","firstName","lastName","companyId","roleId","status","lastActiveAt","onboardingWizardCompletedAt","updatedAt") VALUES ($1,$2,\'Ben\',\'Keller\',$3,$4,\'active\',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)',
@@ -168,8 +210,35 @@ describeDatabase("sign-in with an address Microsoft does not vouch for, on Postg
     expect(await logins(colleague.email)).toEqual([]);
   });
 
-  it("does not link an unproven address to an existing login", async () => {
-    const signedIn = await microsoftSignIn(identity(existing.email, false));
+  it("answers a posted Microsoft token for that address like the redirect", async () => {
+    const response = await post("/api/auth/sign-in/social", {
+      provider: "microsoft",
+      idToken: { token: await microsoftToken(identity(colleague.email, false)) },
+    });
+
+    expect(response.status).toBe(401);
+    expect(await response.json()).toMatchObject({ message: "address not confirmed" });
+    expect(cookiePairs(response)).toEqual([]);
+    expect(await logins(colleague.email)).toEqual([]);
+  });
+
+  it("lets the holder of a membership sign up with a password, signed in only once the address is confirmed", async () => {
+    const response = await post("/api/auth/sign-up/email", {
+      email: passwordColleague.email,
+      name: "Ben Keller",
+      password: "CorrectHorseBattery123!",
+    });
+
+    expect(response.status).toBe(200);
+    expect(cookiePairs(response)).toEqual([]);
+    expect(await logins(passwordColleague.email)).toEqual([{ id: expect.any(String), emailVerified: false }]);
+  });
+
+  it.each([
+    ["without a word about it", {}],
+    ["with a claim that is not one of Microsoft's own lists", { email_verified: true }],
+  ])("does not link an unproven address to an existing login, %s", async (_, claims) => {
+    const signedIn = await microsoftSignIn({ ...identity(existing.email, false), claims });
 
     expect(signedIn.location).toContain("error=account_not_linked");
     expect(signedIn.cookie).toBeNull();
@@ -213,6 +282,33 @@ describeDatabase("sign-in with an address Microsoft does not vouch for, on Postg
       }),
     ).toMatchObject({ ok: true, data: { redirectTo: "/auth/pending" } });
     expect(await membershipsIn(newcomer)).toEqual([{ status: "pendingAuthorization" }]);
+  });
+
+  it("closes a login made with an unproven address to that Microsoft account once a sign-in link proves the address", async () => {
+    const { auth } = await import("@/features/auth/better-auth");
+    const { AuthService } = await import("@/features/auth/auth.service");
+    const links: string[] = [];
+    const send = vi.spyOn(AuthService.prototype, "sendMagicLinkEmail").mockImplementation(({ url }) => {
+      links.push(url);
+      return Promise.resolve();
+    });
+    const signedInWith = (cookie: string | null) =>
+      auth.api.getSession({ headers: new Headers({ cookie: cookie ?? "" }) });
+    const unproven = identity(claimed, false);
+    const first = await microsoftSignIn(unproven);
+    expect(await signedInWith(first.cookie)).toMatchObject({ user: { email: claimed, emailVerified: false } });
+
+    await auth.api.signInMagicLink({ body: { email: claimed, name: claimed }, headers: new Headers() });
+    const opened = await auth.handler(new Request(links[0] ?? ""));
+    send.mockRestore();
+    const ownerCookie = cookiePairs(opened).find((pair) => pair.startsWith("app.session_token=")) ?? null;
+
+    expect(await signedInWith(ownerCookie)).toMatchObject({ user: { email: claimed, emailVerified: true } });
+    expect(await signedInWith(first.cookie)).toBeNull();
+    expect(await microsoftSignIn(unproven)).toMatchObject({
+      location: expect.stringContaining("error=account_not_linked"),
+      cookie: null,
+    });
   });
 
   it("still creates the login when Microsoft vouches for the address of an existing membership", async () => {

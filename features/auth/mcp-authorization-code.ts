@@ -82,6 +82,10 @@ export function mcpAuthorizationCodeWorkspaceIdentifier(code: string): string {
   return `mcp-code-workspace:${code}`;
 }
 
+export function mcpAuthorizationCodeOwnerField(userId: string): string {
+  return `"userId":${JSON.stringify(userId)}`;
+}
+
 export type McpCodeBinding = { companyId: string | null; accountWide: boolean; visitorSessionId: string | null };
 
 function visitorOf(parsed: object): string | null {

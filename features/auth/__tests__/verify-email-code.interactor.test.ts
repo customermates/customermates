@@ -1,12 +1,15 @@
 import type { AuthService } from "../auth.service";
+import type { PendingSignup } from "../pending-signup-codec";
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { VerifyEmailCodeInteractor } from "../verify-email-code.interactor";
 
+const newSignup: PendingSignup = { email: "new@example.com", authUserId: "new-user" };
+
 function buildInteractor(
   session: { email: string; emailVerified?: boolean } | null,
-  pendingEmail: string | null = null,
+  signup: PendingSignup | null = null,
 ) {
   const verifyEmailCode = vi.fn().mockResolvedValue({ ok: true });
   const forgetPendingSignup = vi.fn().mockResolvedValue(undefined);
@@ -20,7 +23,7 @@ function buildInteractor(
     getInteractiveSession,
     verifyEmailCode,
     forgetPendingSignup,
-    pendingSignupEmail: vi.fn().mockResolvedValue(pendingEmail),
+    pendingSignup: vi.fn().mockResolvedValue(signup),
     isFreshPendingSignup,
   } as unknown as AuthService);
 
@@ -49,15 +52,16 @@ describe("VerifyEmailCodeInteractor", () => {
   });
 
   it("confirms the address this browser signed up with and then forgets the pending sign-up", async () => {
-    const { interactor, verifyEmailCode, forgetPendingSignup } = buildInteractor(null, "new@example.com");
+    const { interactor, verifyEmailCode, forgetPendingSignup, isFreshPendingSignup } = buildInteractor(null, newSignup);
 
     await expect(interactor.invoke({ code: "123456" })).resolves.toEqual({ ok: true });
+    expect(isFreshPendingSignup).toHaveBeenCalledExactlyOnceWith(newSignup);
     expect(verifyEmailCode).toHaveBeenCalledExactlyOnceWith("new@example.com", "123456");
     expect(forgetPendingSignup).toHaveBeenCalledOnce();
   });
 
   it("checks no code for an address whose sign-up is not a fresh one, so older unconfirmed accounts cannot be guessed into", async () => {
-    const { interactor, verifyEmailCode, isFreshPendingSignup } = buildInteractor(null, "older@example.com");
+    const { interactor, verifyEmailCode, isFreshPendingSignup } = buildInteractor(null, newSignup);
     isFreshPendingSignup.mockResolvedValue(false);
 
     await expect(interactor.invoke({ code: "123456" })).resolves.toEqual({ ok: false, error: "invalid" });
@@ -65,7 +69,7 @@ describe("VerifyEmailCodeInteractor", () => {
   });
 
   it("keeps the pending sign-up when its code is wrong", async () => {
-    const { interactor, verifyEmailCode, forgetPendingSignup } = buildInteractor(null, "new@example.com");
+    const { interactor, verifyEmailCode, forgetPendingSignup } = buildInteractor(null, newSignup);
     verifyEmailCode.mockResolvedValue({ ok: false, error: "invalid" });
 
     await expect(interactor.invoke({ code: "123456" })).resolves.toEqual({ ok: false, error: "invalid" });

@@ -35,16 +35,26 @@ function authServiceMock(args: { error?: string; existing?: boolean } = {}) {
     requestMagicLink: vi.fn().mockResolvedValue({ ok: true }),
     rememberPendingSignup: vi.fn().mockResolvedValue(undefined),
     isEmailPendingVerification: vi.fn(),
+    writesCodesToTheLog: vi.fn().mockReturnValue(false),
+  };
+}
+
+function loginsMock() {
+  return {
+    deleteUnconfirmedPasswordLoginUnscoped: vi.fn().mockResolvedValue(undefined),
+    recordSignupAttributionUnscoped: vi.fn().mockResolvedValue(undefined),
   };
 }
 
 function buildInteractor(args: { error?: string; existing?: boolean } = {}) {
   const authService = authServiceMock(args);
+  const logins = loginsMock();
   const interactor = new SignUpWithEmailInteractor(
     authService as unknown as AuthService,
     onboardingIntentService as never,
+    logins,
   );
-  return { interactor, ...authService };
+  return { interactor, ...authService, ...logins };
 }
 
 const signUpData = {
@@ -70,8 +80,24 @@ describe("SignUpWithEmailInteractor for a new account", () => {
       password: signUpData.password,
       callbackURL: undefined,
     });
-    expect(rememberPendingSignup).toHaveBeenCalledExactlyOnceWith(signUpData.email);
+    expect(rememberPendingSignup).toHaveBeenCalledExactlyOnceWith({
+      email: signUpData.email,
+      authUserId: "signed-up-user",
+    });
     expect(requestMagicLink).not.toHaveBeenCalled();
+  });
+
+  it("clears an unconfirmed login first only where codes are written to the log", async () => {
+    const mailed = buildInteractor();
+    const logged = buildInteractor();
+    logged.writesCodesToTheLog.mockReturnValue(true);
+
+    await mailed.interactor.invoke(signUpData);
+    await logged.interactor.invoke(signUpData);
+
+    expect(mailed.deleteUnconfirmedPasswordLoginUnscoped).not.toHaveBeenCalled();
+    expect(logged.deleteUnconfirmedPasswordLoginUnscoped).toHaveBeenCalledExactlyOnceWith(signUpData.email);
+    expect(logged.deleteUnconfirmedPasswordLoginUnscoped).toHaveBeenCalledBefore(logged.registerWithEmail);
   });
 
   it("refuses a temporary email address in the cloud before an account exists", async () => {
@@ -122,20 +148,25 @@ describe("SignUpWithEmailInteractor when the address already has an account", ()
     const forTaken = await taken.interactor.invoke(signUpData);
 
     expect(forTaken).toEqual(forNew);
-    expect(taken.rememberPendingSignup).toHaveBeenCalledExactlyOnceWith(signUpData.email);
+    expect(taken.rememberPendingSignup.mock.calls).toEqual(created.rememberPendingSignup.mock.calls);
     expect(taken.requestMagicLink).toHaveBeenCalledExactlyOnceWith({ email: signUpData.email, callbackURL: undefined });
     expect(taken.isEmailPendingVerification).not.toHaveBeenCalled();
   });
 
   it("carries an invitation along to the code page and into the sign-in link", async () => {
     onboardingIntentService.resolve.mockResolvedValue({ intent: "signed.intent", status: "valid", type: "invitation" });
-    const { interactor, requestMagicLink } = buildInteractor({ existing: true });
+    const { interactor, requestMagicLink, rememberPendingSignup } = buildInteractor({ existing: true });
 
     await expect(interactor.invoke({ ...signUpData, onboardingIntent: "signed.intent" })).resolves.toEqual({
       redirect: "/auth/verify-email?intent=signed.intent",
     });
     expect(requestMagicLink).toHaveBeenCalledExactlyOnceWith({
       email: signUpData.email,
+      callbackURL: "/auth/invitation?intent=signed.intent",
+    });
+    expect(rememberPendingSignup).toHaveBeenCalledExactlyOnceWith({
+      email: signUpData.email,
+      authUserId: "signed-up-user",
       callbackURL: "/auth/invitation?intent=signed.intent",
     });
   });
@@ -166,7 +197,7 @@ describe("SignUpWithEmailInteractor and the last page before signup", () => {
     const interactor = new SignUpWithEmailInteractor(
       authService as unknown as AuthService,
       onboardingIntentService as never,
-      { recordSignupAttributionUnscoped },
+      { ...loginsMock(), recordSignupAttributionUnscoped },
     );
     return { interactor, recordSignupAttributionUnscoped, registerWithEmail: authService.registerWithEmail };
   }

@@ -70,6 +70,12 @@ const MAGIC_LINK_VERIFY_PATH = "/magic-link/verify";
 
 const VERIFICATION_LINK_PATH = "/verify-email";
 
+const PASSWORD_SIGN_UP_PATH = "/sign-up/email";
+
+const PROVIDER_CALLBACK_PATH = "/callback/:id";
+
+const PROVIDER_TOKEN_SIGN_IN_PATH = "/sign-in/social";
+
 const EMAIL_CODE_HTTP_PATHS = [
   "/send-verification-email",
   "/email-otp/send-verification-otp",
@@ -106,6 +112,17 @@ async function refuseUnprovenMemberAddress(email: string): Promise<void> {
   throw new APIError("FORBIDDEN", { message: "address not confirmed" });
 }
 
+type MicrosoftAddressClaims = {
+  email?: string;
+  verified_primary_email?: string[];
+  verified_secondary_email?: string[];
+};
+
+function microsoftVouchesFor(profile: MicrosoftAddressClaims): boolean {
+  const provenAddresses = [profile.verified_primary_email ?? [], profile.verified_secondary_email ?? []].flat();
+  return profile.email !== undefined && provenAddresses.includes(profile.email);
+}
+
 const socialProviders = {
   ...(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
     ? {
@@ -121,6 +138,7 @@ const socialProviders = {
           clientId: env.AZURE_AD_CLIENT_ID,
           clientSecret: env.AZURE_AD_CLIENT_SECRET,
           tenantId: "common",
+          mapProfileToUser: (profile: MicrosoftAddressClaims) => ({ emailVerified: microsoftVouchesFor(profile) }),
         },
       }
     : {}),
@@ -430,7 +448,8 @@ export const auth = betterAuth({
         before: async (user, context) => {
           const state = await getOAuthState();
           if (!state) refuseDisposableEmail(user.email);
-          if (state && !user.emailVerified) await refuseUnprovenMemberAddress(user.email);
+          if (!user.emailVerified && context?.path !== PASSWORD_SIGN_UP_PATH)
+            await refuseUnprovenMemberAddress(user.email);
           const signup =
             context?.path === MAGIC_LINK_VERIFY_PATH ? signupOfMagicLink(context.request?.url, user.email) : state;
           const lastPage = SignupLastPageSchema.safeParse(signup?.signupLastPage);
@@ -448,13 +467,16 @@ export const auth = betterAuth({
       update: {
         after: async (user, context) => {
           if (context?.path !== MAGIC_LINK_VERIFY_PATH || !user.emailVerified) return;
-          await revokeUnprovenIntegrations(user.id);
+          await handOverToProvenOwner(user, context.context.newSession?.session.id);
         },
       },
     },
     session: {
       create: {
-        after: async (session) => {
+        after: async (session, context) => {
+          const providerId = context ? providerOfSignIn(context) : null;
+          if (providerId && !(await keepSessionOfStandingAccount(session, providerId))) return;
+
           try {
             const authUser = await prisma.authUser.findUnique({ where: { id: session.userId } });
             if (authUser?.companyId) {
@@ -477,16 +499,7 @@ export const auth = betterAuth({
             select: { email: true, emailVerified: true },
           });
           if (!authUser || authUser.emailVerified) return;
-
-          const removed = await revokeUnprovenAccess(account.userId, { removeAccounts: true });
-          if (removed === 0) return;
-
-          try {
-            const { getAuthService } = await import("@/core/di");
-            await getAuthService().sendAccountAccessRevokedEmail({ to: authUser.email });
-          } catch (error) {
-            ErrorReporter.captureException(error);
-          }
+          await handOverToProvenOwner({ id: account.userId, email: authUser.email });
         },
       },
     },
@@ -639,6 +652,10 @@ export async function bindApiKeyToCompany(keyId: string, authUserId: string, com
   return bound.count === 1;
 }
 
+export async function deleteApiKeyUnscoped(keyId: string): Promise<void> {
+  await prisma.apikey.deleteMany({ where: { id: keyId } });
+}
+
 export async function issueExpiringApiKey(args: {
   authUserId: string;
   companyId: string;
@@ -658,7 +675,7 @@ export async function issueExpiringApiKey(args: {
     },
   });
   if (bound.count !== 1) {
-    await prisma.apikey.deleteMany({ where: { id: created.id } });
+    await deleteApiKeyUnscoped(created.id);
     throw new Error("API key could not be bound to its workspace");
   }
   return { id: created.id, key: created.key };
@@ -706,8 +723,11 @@ export async function deleteApiKeysForIdentities(identityIds: string[]): Promise
   });
 }
 
-async function revokeOauthTokens(userId: string): Promise<void> {
-  await prisma.oauthAccessToken.deleteMany({ where: { userId } });
+async function revokeOauthTokens(userId: string): Promise<number> {
+  const { getAuthService } = await import("@/core/di");
+  await getAuthService().revokeMcpAuthorizationCodes(userId);
+  const tokens = await prisma.oauthAccessToken.deleteMany({ where: { userId } });
+  return tokens.count;
 }
 
 async function revokeMcpTokenFamily(userId: string, clientId: string): Promise<void> {
@@ -721,18 +741,60 @@ function changedPasswordUserId(returned: unknown): string | null {
   return result.success ? result.data.user.id : null;
 }
 
-async function revokeUnprovenAccess(userId: string, options: { removeAccounts: boolean }): Promise<number> {
+async function revokeUnprovenAccess(
+  userId: string,
+  options: { removeAccounts: boolean; keepSessionId?: string },
+): Promise<number> {
   const accounts = options.removeAccounts ? await prisma.authAccount.deleteMany({ where: { userId } }) : { count: 0 };
-  const sessions = await prisma.authSession.deleteMany({ where: { userId } });
+  const sessions = await prisma.authSession.deleteMany({
+    where: { userId, ...(options.keepSessionId ? { id: { not: options.keepSessionId } } : {}) },
+  });
 
   return accounts.count + sessions.count + (await revokeUnprovenIntegrations(userId));
 }
 
 async function revokeUnprovenIntegrations(userId: string): Promise<number> {
   const apiKeys = await prisma.apikey.deleteMany({ where: { referenceId: userId } });
-  const tokens = await prisma.oauthAccessToken.deleteMany({ where: { userId } });
+  const tokens = await revokeOauthTokens(userId);
   const { getAuthService } = await import("@/core/di");
   const consents = await getAuthService().revokeOauthConsents(userId);
 
-  return apiKeys.count + tokens.count + consents;
+  return apiKeys.count + tokens + consents;
+}
+
+const ProviderOfTokenSignInSchema = z.object({ provider: z.string() });
+
+function providerOfSignIn(context: { path: string; params?: unknown; body?: unknown }): string | null {
+  if (context.path === SIGN_IN_EMAIL_PATH) return "credential";
+  if (context.path === PROVIDER_CALLBACK_PATH)
+    return z.object({ id: z.string() }).safeParse(context.params).data?.id ?? null;
+  if (context.path === PROVIDER_TOKEN_SIGN_IN_PATH)
+    return ProviderOfTokenSignInSchema.safeParse(context.body).data?.provider ?? null;
+  return null;
+}
+
+async function keepSessionOfStandingAccount(
+  session: { id: string; userId: string },
+  providerId: string,
+): Promise<boolean> {
+  const account = await prisma.authAccount.findFirst({
+    where: { userId: session.userId, providerId },
+    select: { id: true },
+  });
+  if (account) return true;
+
+  await prisma.authSession.deleteMany({ where: { id: session.id } });
+  return false;
+}
+
+async function handOverToProvenOwner(owner: { id: string; email: string }, ownSessionId?: string): Promise<void> {
+  const removed = await revokeUnprovenAccess(owner.id, { removeAccounts: true, keepSessionId: ownSessionId });
+  if (removed === 0) return;
+
+  try {
+    const { getAuthService } = await import("@/core/di");
+    await getAuthService().sendAccountAccessRevokedEmail({ to: owner.email });
+  } catch (error) {
+    ErrorReporter.captureException(error);
+  }
 }

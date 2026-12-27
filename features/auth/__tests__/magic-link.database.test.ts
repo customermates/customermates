@@ -19,6 +19,7 @@ vi.mock("@/core/di", async () => {
       clearSignInFailures: (email: string) => service.clearSignInFailures(email),
       recordMagicLinkIssued: (email: string) => service.recordMagicLinkIssued(email),
       revokeOauthConsents: (userId: string) => service.revokeOauthConsents(userId),
+      revokeMcpAuthorizationCodes: (userId: string) => service.revokeMcpAuthorizationCodes(userId),
       sendVerificationCodeEmail: () => Promise.resolve(),
       sendMagicLinkEmail: (args: { to: string; url: string }) => {
         sent.links.push(args);

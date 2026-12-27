@@ -58,7 +58,7 @@ describe("onboarding authentication detours", () => {
       resetPassword: vi.fn(),
     };
     const interactors = [
-      new SignUpWithEmailInteractor(auth as never, onboardingIntentService as never),
+      new SignUpWithEmailInteractor(auth as never, onboardingIntentService as never, {} as never),
       new RequestPasswordResetInteractor(auth as never, onboardingIntentService as never),
       new ResetPasswordInteractor(auth as never, onboardingIntentService as never),
     ];
@@ -109,8 +109,10 @@ describe("onboarding authentication detours", () => {
         registerWithEmail,
         authUserExists: vi.fn().mockResolvedValue(true),
         rememberPendingSignup: vi.fn().mockResolvedValue(undefined),
+        writesCodesToTheLog: vi.fn().mockReturnValue(false),
       } as unknown as AuthService,
       onboardingIntentService as never,
+      {} as never,
     );
     const data = {
       confirmEmail: "invited@example.com",

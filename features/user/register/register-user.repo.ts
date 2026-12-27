@@ -19,6 +19,7 @@ export abstract class RegisterUserRepo {
   abstract hasCreatedWorkspaceUnscoped(authUserId: string): Promise<boolean>;
   abstract hasConsumedTrialUnscoped(authUserId: string): Promise<boolean>;
   abstract markTrialConsumedUnscoped(authUserId: string): Promise<void>;
+  abstract deleteUnconfirmedPasswordLoginUnscoped(email: string): Promise<void>;
   abstract recordSignupAttributionUnscoped(authUserId: string, attribution: Partial<SignupAttribution>): Promise<void>;
   abstract takeSignupAttributionUnscoped(authUserId: string): Promise<SignupAttribution>;
   abstract countCreatedWorkspacesUnscoped(authUserId: string): Promise<number>;

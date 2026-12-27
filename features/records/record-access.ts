@@ -9,6 +9,7 @@ import type { ReadScope } from "@/core/base/permission.service";
 import { roleCanRead, rolePermits, roleReadScope } from "@/core/base/permission.service";
 import { UserAccessor } from "@/core/base/user-accessor";
 import { readOnceInTransaction } from "@/core/decorators/read-once-in-transaction";
+import { listAccess } from "./list-access";
 
 export class RecordAccessPolicy extends UserAccessor {
   constructor(
@@ -70,33 +71,12 @@ export function recordAccessForActor({
   const role = valid ? actor.role : null;
   const isAdmin = role?.isSystemRole === true;
   const activeTypeIds = new Set(model.types.filter((type) => !type.archived).map((type) => type.id));
-  const parentOf = (typeId: string) =>
-    model.relationships.find(
-      (relation) =>
-        relation.id === model.types.find((type) => type.id === typeId)?.parentRelationshipId && !relation.archived,
-    );
-  const allowed = (typeId: string, action: Action, depth = 0): boolean => {
-    if (isAdmin) return true;
-    if (depth > 12) return false;
-    const parent = parentOf(typeId);
-    if (parent) {
-      return allowed(
-        parent.targetTypeId,
-        ["create", "update", "delete"].includes(action) ? "update" : action,
-        depth + 1,
-      );
-    }
-    return Boolean(
-      role &&
-        grants.some(
-          (grant) =>
-            grant.companyId === companyId &&
-            grant.typeId === typeId &&
-            grant.roleId === role.id &&
-            grant.actions.includes(action),
-        ),
-    );
-  };
+  const lists = listAccess({ model, grants: grants.filter((grant) => grant.companyId === companyId) });
+  const { parentOf } = lists;
+  const allowed = (typeId: string, action: Action): boolean =>
+    isAdmin || (role ? lists.allows(role.id, typeId, action) : false);
+  const grantedOnList = (typeId: string, action: Action): boolean =>
+    isAdmin || (role ? lists.grantedOnList(role.id, typeId, action) : false);
   const readScope = (typeId: string): ReadScope =>
     allowed(typeId, "readAll") ? "all" : allowed(typeId, "readOwn") ? "own" : "none";
   const canReadType = (typeId: string) => readScope(typeId) !== "none";
@@ -142,6 +122,7 @@ export function recordAccessForActor({
     actor: valid ? actor : null,
     isAdmin,
     allowed,
+    grantedOnList,
     allowedSystem: resourceAllowed,
     canReadSystem: (resource: string) => roleCanRead(role, resource),
     canManageSchema: resourceAllowed("dataModel", "update"),

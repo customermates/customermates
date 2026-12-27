@@ -8,6 +8,11 @@ vi.mock("next/headers", () => ({
   headers: () => Promise.resolve(new Headers({ host: "localhost:4000", origin: "http://localhost:4000" })),
   cookies: () => Promise.resolve({ get: () => undefined, set: () => undefined, delete: () => undefined }),
 }));
+vi.mock("@/core/di", async () => {
+  const { AuthService } = await import("../auth.service");
+  const service = new AuthService({} as never);
+  return { getAuthService: () => service };
+});
 vi.mock("next-intl/server", () => ({
   getLocale: () => Promise.resolve("en"),
   getTranslations: () => Promise.resolve(Object.assign((key: string) => key, { raw: (key: string) => key })),

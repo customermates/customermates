@@ -139,6 +139,25 @@ async function verifyByLink(email: string) {
   return auth.api.verifyEmail({ query: { token } });
 }
 
+async function signInByLink(email: string) {
+  const { auth } = await import("@/features/auth/better-auth");
+  const { AuthService } = await import("@/features/auth/auth.service");
+  let link = "";
+  const send = vi.spyOn(AuthService.prototype, "sendMagicLinkEmail").mockImplementation((args) => {
+    link = args.url;
+    return Promise.resolve();
+  });
+  const tell = vi.spyOn(AuthService.prototype, "sendAccountAccessRevokedEmail").mockResolvedValue(undefined);
+  try {
+    await auth.api.signInMagicLink({ body: { email, name: email }, headers: new Headers() });
+    await auth.handler(new Request(link));
+    return tell.mock.calls.map(([args]) => args.to);
+  } finally {
+    send.mockRestore();
+    tell.mockRestore();
+  }
+}
+
 async function resetPassword(userId: string) {
   const prisma = await db();
   const { auth } = await import("@/features/auth/better-auth");
@@ -299,28 +318,84 @@ describeDatabase("unverified account access against the database", { timeout: 12
     });
   });
 
-  it("drops a password set before the address was proven and every session once a sign-in link proves it", async () => {
+  it("gives no session to a password sign-in whose login is handed over while the password is checked", async () => {
+    const prisma = await db();
     const { auth } = await import("@/features/auth/better-auth");
-    const { AuthService } = await import("@/features/auth/auth.service");
-    let link = "";
-    const send = vi.spyOn(AuthService.prototype, "sendMagicLinkEmail").mockImplementation((args) => {
-      link = args.url;
-      return Promise.resolve();
+    const context = await auth.$context;
+    const seeded = await seedUser({ emailVerified: true });
+    const password = "CorrectHorse123!";
+    await prisma.authAccount.updateMany({
+      where: { userId: seeded.id, providerId: "credential" },
+      data: { password: await context.password.hash(password) },
     });
-    const seeded = await seedUser({ emailVerified: false });
+    const createSession = context.internalAdapter.createSession.bind(context.internalAdapter);
+    const signingIn = vi.spyOn(context.internalAdapter, "createSession").mockImplementationOnce(async (...args) => {
+      await prisma.authAccount.deleteMany({ where: { userId: seeded.id } });
+      await prisma.authSession.deleteMany({ where: { userId: seeded.id } });
+      return createSession(...args);
+    });
+
     try {
-      await auth.api.signInMagicLink({ body: { email: seeded.email, name: seeded.email }, headers: new Headers() });
-      const token = new URL(link).searchParams.get("token") ?? "";
-
-      await auth.api.magicLinkVerify({ query: { token }, headers: new Headers() }).catch(() => undefined);
-
-      const after = await snapshot(seeded.id);
-      expect(after.emailVerified).toBe(true);
-      expect(after.providers).toEqual(["microsoft"]);
-      expect(after.sessionIds).not.toContain(seeded.sessionId);
-      expect(after).toMatchObject({ apiKeys: 0, tokens: 0, consents: 0 });
+      await auth.api.signInEmail({ body: { email: seeded.email, password } });
+      expect(signingIn).toHaveBeenCalledOnce();
     } finally {
-      send.mockRestore();
+      signingIn.mockRestore();
     }
+
+    expect((await snapshot(seeded.id)).sessionIds).toEqual([]);
+  });
+
+  it("drops every way in from before the address was proven once a sign-in link proves it, and tells the owner", async () => {
+    const seeded = await seedUser({ emailVerified: false });
+
+    const told = await signInByLink(seeded.email);
+
+    const after = await snapshot(seeded.id);
+    expect(after).toMatchObject({ emailVerified: true, providers: [], apiKeys: 0, tokens: 0, consents: 0 });
+    expect(after.sessionIds).toEqual([expect.not.stringMatching(seeded.sessionId)]);
+    expect(told).toEqual([seeded.email]);
+  });
+
+  it("ends a session that comes about while the proving link is being opened", async () => {
+    const prisma = await db();
+    const { auth } = await import("@/features/auth/better-auth");
+    const { internalAdapter } = await auth.$context;
+    const seeded = await seedUser({ emailVerified: false });
+    const lateSession = randomUUID();
+    const createSession = internalAdapter.createSession.bind(internalAdapter);
+    const opening = vi.spyOn(internalAdapter, "createSession").mockImplementationOnce(async (...args) => {
+      await prisma.authSession.create({
+        data: {
+          id: lateSession,
+          userId: seeded.id,
+          token: randomUUID(),
+          expiresAt: new Date(Date.now() + 60 * 60 * 1000),
+        },
+      });
+      return createSession(...args);
+    });
+
+    try {
+      await signInByLink(seeded.email);
+      expect(opening).toHaveBeenCalledOnce();
+    } finally {
+      opening.mockRestore();
+    }
+
+    const after = await snapshot(seeded.id);
+    expect(after.sessionIds).toHaveLength(1);
+    expect(after.sessionIds).not.toContain(lateSession);
+  });
+
+  it("keeps everything a login with a proven address holds when it signs in by link", async () => {
+    const seeded = await seedUser({ emailVerified: true });
+
+    const told = await signInByLink(seeded.email);
+
+    const after = await snapshot(seeded.id);
+    expect(after).toMatchObject({ providers: ["credential", "microsoft"], apiKeys: 1, tokens: 1, consents: 1 });
+    expect(after.sessionIds).toHaveLength(2);
+    expect(after.sessionIds).toContain(seeded.sessionId);
+    expect(told).toEqual([]);
   });
 });
