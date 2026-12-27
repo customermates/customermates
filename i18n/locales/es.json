@@ -1038,8 +1038,7 @@
     "tabs": {
       "magicLink": "Enlace mágico",
       "password": "Contraseña",
-      "sso": "Acceso SSO",
-      "ssoShort": "SSO"
+      "sso": "Google o Microsoft"
     },
     "tabsLabel": "Método de inicio de sesión"
   },
@@ -7130,12 +7129,13 @@
   "VerifyEmailCard": {
     "body": "Introduce el código de 6 dígitos que enviamos a <strong>{email}</strong>. ¿No tienes un código válido? Envía uno nuevo.",
     "bodyServerLog": "Este servidor no tiene configurado el envío de correo. El código de 6 dígitos para <strong>{email}</strong> está en el registro de la aplicación, donde puede leerlo quien administra el servidor:",
+    "changeAddress": "¿Dirección incorrecta? Cámbiala",
     "existingAccountNote": "Si esta dirección ya tiene una cuenta, te enviamos un enlace de inicio de sesión en lugar de un código.",
     "existingAccountNoteServerLog": "Si esta dirección ya tiene una cuenta, el registro no muestra ningún código nuevo. En ese caso, inicia sesión.",
     "invitationFrom": "Invitación de {inviterName}",
     "retiredLink": "Las direcciones de correo ahora se confirman con un código en lugar de un enlace. Envía un código nuevo e introdúcelo aquí.",
     "retiredLinkSignedOut": "Las direcciones de correo ahora se confirman con un código en lugar de un enlace. Inicia sesión e introduce el código que te enviamos.",
-    "signedOutBody": "Inicia sesión en tu cuenta para recibir un nuevo código de confirmación.",
+    "signedOutBody": "Esta página ha caducado. Inicia sesión con tu correo y tu contraseña para recibir un código nuevo.",
     "subtitle": "Confirma tu dirección de correo para continuar.",
     "title": "Confirmación del correo"
   },

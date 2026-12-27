@@ -114,12 +114,7 @@ describe("onboarding authentication detours", () => {
       onboardingIntentService as never,
       {} as never,
     );
-    const data = {
-      confirmEmail: "invited@example.com",
-      confirmPassword: "ValidPass1!",
-      email: "invited@example.com",
-      password: "ValidPass1!",
-    };
+    const data = { email: "invited@example.com", password: "ValidPass1!" };
 
     await expect(interactor.invoke({ ...data, onboardingIntent: invitation.intent })).resolves.toEqual({
       redirect: "/auth/verify-email?intent=signed.intent",

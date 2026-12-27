@@ -255,12 +255,8 @@ test.describe("ad consent bar", () => {
           await clickHydrated(heroSignup(page));
           await expect(page).toHaveURL(/\/auth\/signup\?/);
           await expect(card, `${path}: no choice made yet`).toBeAttached();
-          const email = page.locator("#email");
-          await expectHydrated(email);
+          await expectHydrated(page.locator("#email"));
           expect((await settledBar(page)).covers, `${path}: sign-up page`).toEqual([]);
-          await email.fill("visitor@example.test");
-          await expect(page.locator("#confirmEmail")).toBeVisible();
-          expect((await settledBar(page)).covers, `${path}: sign-up page with a longer form`).toEqual([]);
           expect(errors, path).toEqual([]);
           await page.close();
         }

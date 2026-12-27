@@ -62,7 +62,7 @@ export const VISITOR_PAGE_MESSAGES = [
   "PublicLink.upsell",
 ] as const;
 
-export const CONNECT_AGENT_PAGE_MESSAGES = ["AgentStart", "Common.actions"] as const;
+export const CONNECT_AGENT_PAGE_MESSAGES = ["AgentStart", "Common.actions", "Common.creditsBelowMinimum"] as const;
 
 function partsOf(group: unknown): Messages {
   return group && typeof group === "object" ? (group as Messages) : {};

@@ -87,7 +87,9 @@ describe("guarded account-state route contract", () => {
     expect(navigation).toContain("router.refresh()");
     expect(navigation).toContain('searchParams.getAll("type")');
     expect(source("app/[locale]/(public)/auth/pending/pending-card.tsx")).toContain("window.location.reload()");
-    expect(source("app/[locale]/(entry)/auth/verify-email/verify-email-card.tsx")).toContain("onVerified={reloadPage}");
+    expect(source("app/[locale]/(entry)/auth/verify-email/verify-email-card.tsx")).toContain(
+      "return next && !onboardingIntent ? leavePage(next) : reloadPage();",
+    );
     expect(source("app/[locale]/(protected)/onboarding/wizard/actions.ts")).toContain("refresh()");
     expect(source("app/[locale]/(protected)/legal-update/actions.ts")).toContain("refresh()");
   });

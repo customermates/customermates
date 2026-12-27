@@ -17,6 +17,7 @@ const code = englishMessages.EmailCode;
 
 async function submitPasswordSignUp(page: Page, email: string) {
   await page.goto("/en/auth/signup");
+  await expect(page.locator("#confirmEmail, #confirmPassword")).toHaveCount(0);
   await submitSignUpForm(page, { email, password: PASSWORD, cta: englishMessages.SignUpForm.signUpCta });
   await expect(page).toHaveURL(/\/en\/auth\/verify-email$/, { timeout: 30_000 });
   await expect(page.locator("#verify-email-code")).toBeVisible();
@@ -225,7 +226,13 @@ test("going back from the page for the code shows the sign-up form as it was typ
   try {
     const { page, email } = visitor;
     const { signUpCta } = englishMessages.SignUpForm;
-    const typed = { email, confirmEmail: email, password: PASSWORD, confirmPassword: PASSWORD };
+    const typed = { email, password: PASSWORD };
+
+    await page.getByRole("link", { name: englishMessages.VerifyEmailCard.changeAddress, exact: true }).click();
+    await expect(page).toHaveURL(/\/en\/auth\/signup$/);
+    await expect(page.locator("#email")).toHaveValue(email);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/en\/auth\/verify-email$/);
 
     await page.goBack();
     await expect(page).toHaveURL(/\/en\/auth\/signup$/);
@@ -260,6 +267,12 @@ test("an old confirmation link lands on the email verification page, which asks 
     await expect(page).toHaveURL(/\/en\/auth\/verify-email\?link=retired$/);
     await expect(page.getByText(englishMessages.VerifyEmailCard.retiredLinkSignedOut, { exact: true })).toBeVisible();
     await expect(page.getByText(englishMessages.VerifyEmailCard.signedOutBody, { exact: true })).toBeVisible();
+
+    const { signInCta } = englishMessages.AuthMethods.magicLink;
+    await clickHydrated(page.getByRole("button", { name: signInCta, exact: true }));
+    await expect(page).toHaveURL(/\/en\/auth\/signin$/);
+    await expect(page.getByRole("button", { name: signInCta, exact: true })).toBeVisible();
+    await expect(page.locator("#password")).toHaveCount(0);
     expect(visitor.errors).toEqual([]);
   } finally {
     await visitor.close();

@@ -17,6 +17,7 @@ import {
 import { SIGNUP_PATH } from "@/core/acquisition/signup-link";
 import { BaseFormStore } from "@/core/base/base-form.store";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
+import { CALLBACK_URL_MAX_LENGTH, pathWithWayBack } from "@/features/auth/sign-up-way-back";
 import { pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
 import { stripLocalePrefix } from "@/i18n/locale-paths";
 
@@ -33,7 +34,7 @@ export class SignUpStore extends BaseFormStore<EmailSignUpData> {
   signupJourney: SignupRequest | null = null;
 
   constructor(rootStore: RootStore) {
-    super(rootStore, { email: "", confirmEmail: "", password: "", confirmPassword: "", onboardingIntent: undefined });
+    super(rootStore, { email: "", password: "", callbackURL: undefined, onboardingIntent: undefined });
 
     makeObservable(this, {
       showPassword: observable,
@@ -42,6 +43,7 @@ export class SignUpStore extends BaseFormStore<EmailSignUpData> {
       onSubmit: action,
       requestMagicLink: action,
       continueWithProvider: action,
+      setShowPassword: action,
       toggleShowPassword: action,
       setSignupJourney: action,
     });
@@ -56,14 +58,24 @@ export class SignUpStore extends BaseFormStore<EmailSignUpData> {
     return this.form.onboardingIntent || !this.signupJourney ? undefined : toJS(this.signupJourney);
   }
 
+  setShowPassword = (showPassword: boolean) => {
+    this.showPassword = showPassword;
+  };
+
   toggleShowPassword = () => {
     this.showPassword = !this.showPassword;
   };
 
   get destination(): string {
-    return this.form.onboardingIntent
-      ? pathWithOnboardingIntent("/auth/invitation", this.form.onboardingIntent)
-      : "/onboarding";
+    const { callbackURL, onboardingIntent } = this.form;
+    return onboardingIntent
+      ? pathWithOnboardingIntent("/auth/invitation", onboardingIntent)
+      : (callbackURL ?? "/onboarding");
+  }
+
+  private get signUpPath(): string {
+    const path = pathWithWayBack(SIGNUP_PATH, this.form.callbackURL);
+    return path.length > CALLBACK_URL_MAX_LENGTH ? SIGNUP_PATH : path;
   }
 
   requestMagicLink = async () => {
@@ -117,7 +129,7 @@ export class SignUpStore extends BaseFormStore<EmailSignUpData> {
       const callbackURL = this.destination;
       const errorCallbackURL = this.form.onboardingIntent
         ? pathWithOnboardingIntent("/auth/signup", this.form.onboardingIntent)
-        : "/auth/signup";
+        : this.signUpPath;
       const journey = this.journeyForAction;
       const res = journey
         ? await action(callbackURL, errorCallbackURL, journey)

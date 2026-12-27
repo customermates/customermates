@@ -18,6 +18,7 @@ import { APP_LOCALE_COOKIE_NAME, CONTENT_LOCALE_COOKIE_NAME } from "./i18n/local
 import { appRouting, contentRouting, isContentPage, isProtectedPage, isPublicPage } from "./i18n/routing";
 import { env } from "./env";
 import { auth } from "./features/auth/better-auth";
+import { CONNECT_AGENT_PATH } from "./core/agent-start/connect-agent-path";
 import { resolveRequestOrigin } from "./core/config/request-origin";
 import { malformedRequestPathResponse } from "./core/api/request-path-error";
 import { sessionWriteRefusal } from "./core/api/session-write-origin";
@@ -406,7 +407,7 @@ async function routePageRequest(
   if (env.APP_MODE !== "demo" && isAuthenticated && preferredLocale && preferredLocale !== currentLocale)
     return localeRedirect(preferredLocale, stripLocalePrefix(pathname), base, req.nextUrl.search);
 
-  if (!isAuthenticated && isProtectedPage(req)) {
+  if (!isAuthenticated && isProtectedPage(req) && stripLocalePrefix(pathname) !== CONNECT_AGENT_PATH) {
     const signInPath = buildLocalePath(currentLocale, "/auth/signin");
     const signInUrl = new URL(signInPath, base);
     signInUrl.searchParams.set("callbackURL", new URL(req.nextUrl.pathname + req.nextUrl.search, base).toString());

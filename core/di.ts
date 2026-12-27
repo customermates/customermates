@@ -1392,12 +1392,11 @@ export const getWithdrawAdAttributionInteractor = () =>
 export const getUpdateUserDetailsInteractor = () =>
   new UpdateUserDetailsInteractor(getUserRepo(), getEventService(), getAuthService());
 
+const getOwnListImport = () => new OwnListImport(getWorkspaceSetupRepo(), getRecordSuggestionSignals());
+
 export const getCompleteOnboardingWizardInteractor = () =>
-  new CompleteOnboardingWizardInteractor(
-    getUserRepo(),
-    getRouteGuardService(),
-    new OwnListImport(getWorkspaceSetupRepo(), getRecordSuggestionSignals()),
-  );
+  new CompleteOnboardingWizardInteractor(getUserRepo(), getRouteGuardService(), getOwnListImport());
+export const getGetOwnListImportInteractor = () => new GetOwnListImportInteractor(getOwnListImport());
 export const getCompleteOnboardingSetupStepInteractor = () =>
   new CompleteOnboardingSetupStepInteractor(getUserRepo(), getRouteGuardService(), getOnboardingFunnelRepo());
 
@@ -2942,6 +2941,7 @@ export const getPostalCodeService = () =>
 const getAddressCheckService = () => new AddressCheckService(getPostalCodeService());
 export const getCheckAddressInteractor = () => new CheckAddressInteractor(getAddressCheckService());
 
+import { GetOwnListImportInteractor } from "@/ee/workspace-setup/get-own-list-import.interactor";
 import { OwnListImport } from "@/ee/workspace-setup/own-list-import";
 import { PrismaWorkspaceSetupRepo } from "@/ee/workspace-setup/prisma-workspace-setup.repository";
 import { WorkspaceSetupModelService } from "@/ee/workspace-setup/workspace-setup-model.service";

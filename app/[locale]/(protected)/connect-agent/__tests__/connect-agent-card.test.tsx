@@ -9,17 +9,18 @@ vi.mock("next-intl", () => ({
           .join("|")})`
       : key,
 }));
+vi.mock("@/hooks/use-refresh-on-tab-return", () => ({ useRefreshOnTabReturn: vi.fn() }));
 
 import { ConnectAgentCard } from "../connect-agent-card";
 
 const GUIDE = "https://customermates.com/start.md";
 const MCP = "https://customermates.com/api/v1/mcp";
 
-function markup(workspaceCount = 2) {
+function markup(workspaceCount = 2, email: string | undefined = "anna@example.com") {
   return renderToStaticMarkup(
     <ConnectAgentCard
       appHref="/en/dashboard"
-      email="anna@example.com"
+      email={email}
       guideUrl={GUIDE}
       mcpUrl={MCP}
       workspaceCount={workspaceCount}
@@ -45,6 +46,13 @@ describe("ConnectAgentCard", () => {
 
   it("names the signed-in account and how many workspaces the connection reaches", () => {
     expect(markup()).toContain("AgentStart.connect.account(email=anna@example.com|count=2)");
+  });
+
+  it("names no account to a visitor without one", () => {
+    const html = markup(0, "");
+
+    expect(html).toContain("AgentStart.prompt(");
+    expect(html).not.toContain("AgentStart.connect.account");
   });
 
   it("offers the way into the app only when the account has a workspace", () => {

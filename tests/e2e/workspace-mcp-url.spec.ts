@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 import type { Page } from "@playwright/test";
 import type { OAuthClientProvider } from "@modelcontextprotocol/sdk/client/auth.js";
 import type {
@@ -16,9 +18,18 @@ import { appPath, publicPath, publicUrlPattern } from "./app-paths";
 import { mintApiKey } from "./api-key";
 import { collectPageErrors, expect, test } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
+import { submitSignUpForm } from "./sign-up-form";
+import { sentEmailsTo } from "./transactional-mail";
+import { anonymous } from "./view-sharing-helpers";
 import { addBrowserWorkspace } from "./workspace";
 import { mcpWorkspaceName } from "./workspace-credentials";
-import { clickHydrated, e2eAppMode, setActiveWorkspace, setMembershipStatus } from "./workspace-switching";
+import {
+  clickHydrated,
+  e2eAppMode,
+  expectHydrated,
+  setActiveWorkspace,
+  setMembershipStatus,
+} from "./workspace-switching";
 
 test.skip(e2eAppMode() === "demo", "Demo mode signs every visitor in as the shared demo account");
 
@@ -163,6 +174,72 @@ test("Connect an app leads through Claude to the one account-wide MCP URL", asyn
   expect(connectorLink.searchParams.get("connectorUrl")).toBe(mcpUrl);
   expect(connectorLink.searchParams.get("connectorName")).toBe("Customermates");
   expect(errors).toEqual([]);
+});
+
+test("a new person who comes from the connector gets from the new account back to the connection", async ({
+  browser,
+  database,
+}, testInfo) => {
+  test.skip(e2eAppMode() !== "cloud", "Only the cloud server of the browser tests keeps the mails it sends");
+  test.setTimeout(120_000);
+  const visitor = await anonymous(browser, testInfo);
+  const client: { information?: OAuthClientInformationMixed } = {};
+  const provider = new ConnectorProvider(client);
+  const email = `from-connector-${randomUUID()}@onboarding.test`;
+
+  try {
+    const { page } = visitor;
+    await page.route(`${REDIRECT_URI}**`, (route) =>
+      route.fulfill({ contentType: "text/html", body: "<!doctype html><title>Connector callback</title>" }),
+    );
+    const mcpUrl = `${localE2eEnvironment().baseUrl}/api/v1/mcp`;
+    expect(await auth(provider, { serverUrl: mcpUrl })).toBe("REDIRECT");
+    await page.goto(provider.authorizationUrl?.toString() ?? "about:blank");
+    await expect(page).toHaveURL(publicUrlPattern("/auth/signin\\?callbackURL="));
+
+    const signUpLink = page.locator('a[href*="/auth/signup?callbackURL="]');
+    await clickHydrated(signUpLink);
+    await expect(page).toHaveURL(publicUrlPattern("/auth/signup\\?callbackURL="));
+    await submitSignUpForm(page, {
+      email,
+      password: "SignupHorse123!",
+      cta: englishMessages.SignUpForm.signUpCta,
+    });
+    await expect(page).toHaveURL(publicUrlPattern("/auth/verify-email\\?callbackURL="), { timeout: 30_000 });
+
+    await expect.poll(() => sentEmailsTo(email).length, { timeout: 30_000 }).toBeGreaterThan(0);
+    const code = /^\d{6}/.exec(sentEmailsTo(email).at(-1)?.subject ?? "")?.[0] ?? "";
+    const field = page.locator("#verify-email-code");
+    await expectHydrated(field);
+    await field.fill(code);
+
+    await expect(page).toHaveURL(publicUrlPattern("/auth/mcp-consent\\?"), { timeout: 30_000 });
+    await expect(page.getByText("Allow Claude to use your Customermates account", { exact: true })).toBeVisible();
+    await page.screenshot({ path: testInfo.outputPath("connector-new-account-consent.png"), fullPage: true });
+    await clickHydrated(page.locator("#mcp-consent-terms"));
+    await clickHydrated(page.getByRole("button", { name: "Approve", exact: true }));
+    await expect(page).toHaveURL(/^https:\/\/connector\.example\.test\/callback\?code=/);
+    expect(visitor.errors).toEqual([]);
+  } finally {
+    await database.query('DELETE FROM "OauthApplication" WHERE "clientId"=$1', [client.information?.client_id ?? ""]);
+    await visitor.close();
+  }
+});
+
+test("the page that connects an agent opens without an account", async ({ browser }, testInfo) => {
+  const visitor = await anonymous(browser, testInfo);
+  try {
+    const { page } = visitor;
+    await page.goto(publicPath("/connect-agent"));
+    await expect(page).toHaveURL(publicUrlPattern("/connect-agent$"));
+    await expect(page.locator("[data-agent-start-copy]")).toBeVisible();
+    await expect(page.locator("[data-connect-agent-account]")).toHaveCount(0);
+    await expect(page.locator("[data-connect-agent-app]")).toHaveCount(0);
+    await page.screenshot({ path: testInfo.outputPath("connect-agent-signed-out.png"), fullPage: true });
+    expect(visitor.errors).toEqual([]);
+  } finally {
+    await visitor.close();
+  }
 });
 
 test("the page that connects an agent hands out the prompt in words", async ({ page }) => {

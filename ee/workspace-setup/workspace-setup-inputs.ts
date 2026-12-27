@@ -5,6 +5,8 @@ import type { TeamSize } from "@/features/onboarding-funnel/team-size";
 
 import { isFormattingLocale, appLocaleOrDefault } from "@/i18n/locale-registry";
 
+export const LIST_SETUP_PHASES = ["dataModel", "views"] as const;
+
 type SetupDataChoice = "sampleData" | "ownList" | "empty";
 
 export function setupLanguage(answers: SetupAnswers, fallback: string | null = null): AppLocale {

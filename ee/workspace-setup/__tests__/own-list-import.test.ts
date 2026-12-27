@@ -8,12 +8,12 @@ import { OwnListImport } from "../own-list-import";
 
 const CONTACTS: ContactsStep = { typeId: "70000000-0000-4000-8000-000000000006", added: false };
 
-function ownListImport(start: string | null, contacts: ContactsStep | null = CONTACTS) {
+function ownListImport(start: string | null, contacts: ContactsStep | null = CONTACTS, setup: object = {}) {
   const answers = start
     ? { existingData: { source: "user", confidence: 1, value: { format: "singleChoice", value: start } } }
     : {};
   const contactsStep = vi.fn().mockResolvedValue(contacts);
-  const findCurrent = vi.fn().mockResolvedValue({ answers });
+  const findCurrent = vi.fn().mockResolvedValue({ answers, phases: {}, status: "completed", ...setup });
   return { target: new OwnListImport({ findCurrent }, { contactsStep }), contactsStep, findCurrent };
 }
 
@@ -35,5 +35,20 @@ describe("OwnListImport", () => {
 
     await expect(target.path()).resolves.toBeNull();
     await expect(ownListImport("ownList", null).target.path()).resolves.toBeNull();
+  });
+
+  it("opens nothing once a contact of the person's own is there", async () => {
+    await expect(ownListImport("ownList", { ...CONTACTS, added: true }).target.path()).resolves.toBeNull();
+  });
+
+  it("waits until the lists and views are built, not for the rest of the build", async () => {
+    const building = (views: string) => ({
+      status: "building",
+      phases: { dataModel: { status: "completed" }, views: { status: views }, dashboard: { status: "running" } },
+    });
+
+    await expect(ownListImport("ownList", CONTACTS, building("running")).target.path()).resolves.toBeNull();
+    await expect(ownListImport("ownList", CONTACTS, { status: "building" }).target.path()).resolves.toBeNull();
+    await expect(ownListImport("ownList", CONTACTS, building("completed")).target.path()).resolves.not.toBeNull();
   });
 });

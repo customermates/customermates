@@ -152,6 +152,34 @@ describe("SignInStore", () => {
     expect(store.isLoading).toBe(false);
   });
 
+  it("offers a link by mail after a refused password, not after an empty field, and sends it to the typed address", async () => {
+    const refused = { ok: false, error: { errors: ["Invalid credentials"] } };
+    const empty = { ok: false, error: { errors: [], properties: { email: { errors: ["Invalid email"] } } } };
+    const short = { ok: false, error: { errors: [], properties: { password: { errors: ["Invalid credentials"] } } } };
+    authActions.signInWithEmailAction
+      .mockResolvedValueOnce(short)
+      .mockResolvedValueOnce(empty)
+      .mockResolvedValueOnce(refused);
+    authActions.requestMagicLinkAction.mockResolvedValue({ ok: true, data: { email: "new@example.com" } });
+    const store = new SignInStore(rootStore);
+
+    await store.onSubmit();
+    expect(store.passwordRefused).toBe(true);
+
+    await store.onSubmit();
+    expect(store.passwordRefused).toBe(false);
+
+    store.onChange("email", "new@example.com");
+    await store.onSubmit();
+    expect(store.passwordRefused).toBe(true);
+
+    await store.requestMagicLinkInstead();
+    expect(authActions.requestMagicLinkAction).toHaveBeenCalledExactlyOnceWith({ email: "new@example.com" });
+    expect(store.methods.method).toBe("magicLink");
+    expect(store.methods.magicLinkSentTo).toBe("new@example.com");
+    expect(store.passwordRefused).toBe(false);
+  });
+
   it("keeps both providers locked while Next handles the server redirect", async () => {
     let signal: unknown;
     try {

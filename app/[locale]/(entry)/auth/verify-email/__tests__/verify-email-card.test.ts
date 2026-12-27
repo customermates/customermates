@@ -17,7 +17,8 @@ vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("@/components/shared/app-link", () => ({
   AppLink: ({ children }: { children: ReactNode }) => createElement("a", null, children),
 }));
-vi.mock("@/core/browser/leaving-page", () => ({ reloadPage: vi.fn() }));
+vi.mock("@/app/stores/entry-store.provider", () => ({ useEntryStore: () => ({ signInStore: {} }) }));
+vi.mock("@/core/browser/leaving-page", () => ({ leavePage: vi.fn(), reloadPage: vi.fn() }));
 vi.mock("@/hooks/use-refresh-on-tab-return", () => ({ useRefreshOnTabReturn: vi.fn() }));
 vi.mock("@/app/[locale]/(public)/auth/actions", () => ({
   resendVerificationEmailFromAuthAction: vi.fn(),

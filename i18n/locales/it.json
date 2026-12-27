@@ -1038,8 +1038,7 @@
     "tabs": {
       "magicLink": "Magic link",
       "password": "Password",
-      "sso": "Accesso SSO",
-      "ssoShort": "SSO"
+      "sso": "Google o Microsoft"
     },
     "tabsLabel": "Metodo di accesso"
   },
@@ -7130,12 +7129,13 @@
   "VerifyEmailCard": {
     "body": "Inserisci il codice a 6 cifre che abbiamo inviato a <strong>{email}</strong>. Non hai un codice valido? Richiedine uno nuovo.",
     "bodyServerLog": "Su questo server l’invio di e-mail non è configurato. Il codice a 6 cifre per <strong>{email}</strong> si trova nel log dell’app, dove può leggerlo chi gestisce il server:",
+    "changeAddress": "Indirizzo sbagliato? Cambialo",
     "existingAccountNote": "Se questo indirizzo ha già un account, abbiamo inviato un link di accesso invece di un codice.",
     "existingAccountNoteServerLog": "Se questo indirizzo ha già un account, il log non mostra alcun nuovo codice. In tal caso, accedi.",
     "invitationFrom": "Invito da {inviterName}",
     "retiredLink": "Ora gli indirizzi e-mail si confermano con un codice invece che con un link. Richiedi un nuovo codice e inseriscilo qui.",
     "retiredLinkSignedOut": "Ora gli indirizzi e-mail si confermano con un codice invece che con un link. Accedi e poi inserisci il codice che ti inviamo.",
-    "signedOutBody": "Accedi al tuo account per ricevere un nuovo codice di conferma.",
+    "signedOutBody": "Questa pagina è scaduta. Accedi con il tuo indirizzo e-mail e la password per ricevere un nuovo codice.",
     "subtitle": "Conferma il tuo indirizzo e-mail per continuare.",
     "title": "Conferma dell’e-mail"
   },

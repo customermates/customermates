@@ -4,6 +4,8 @@ import { resolveRequestOrigin } from "@/core/config/request-origin";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { env } from "@/env";
 
+import { CALLBACK_URL_MAX_LENGTH } from "./sign-up-way-back";
+
 function addInvalidCallbackUrlIssue(ctx: z.RefinementCtx): void {
   ctx.addIssue({ code: "custom", params: { error: CustomErrorCode.invalidCallbackUrl } });
 }
@@ -11,7 +13,7 @@ function addInvalidCallbackUrlIssue(ctx: z.RefinementCtx): void {
 export const callbackUrlSchema = z
   .string()
   .min(1)
-  .max(2048)
+  .max(CALLBACK_URL_MAX_LENGTH)
   .superRefine((value, ctx) => {
     try {
       const url = new URL(value, env.BASE_URL);

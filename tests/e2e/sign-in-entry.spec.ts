@@ -5,6 +5,7 @@ import type { AppLocale } from "../../i18n/locale-registry";
 import { randomBytes, randomUUID } from "node:crypto";
 import { hashPassword } from "better-auth/crypto";
 
+import { APP_LOCALES } from "../../i18n/locale-registry";
 import germanMessages from "../../i18n/locales/de.json" with { type: "json" };
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import polishMessages from "../../i18n/locales/pl.json" with { type: "json" };
@@ -142,6 +143,36 @@ test("the sign-in page loads first, and then the sign-up page behind its link", 
     await expect(page).toHaveURL(publicUrlPattern("/auth/signup$"));
     await expect(page.locator("#email")).toBeVisible();
     expect(visitor.errors).toEqual([]);
+  } finally {
+    await visitor.close();
+  }
+});
+
+test("every way to sign in can be read in full on its tab, in each language and down to a small phone", async ({
+  browser,
+}, testInfo) => {
+  test.skip(e2eAppMode() !== "cloud", "Only the cloud has all three tabs");
+  test.setTimeout(120_000);
+  const visitor = await anonymous(browser, testInfo);
+  try {
+    const { page } = visitor;
+    const cutOff: string[] = [];
+    for (const locale of APP_LOCALES) {
+      await page.goto(publicPath("/auth/signin", locale));
+      const tabs = page.getByRole("tab");
+      await expect(tabs).toHaveCount(3);
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      for (const width of [320, PHONE.width, 1280]) {
+        await page.setViewportSize({ width, height: PHONE.height });
+        const labels = await page
+          .locator('[role="tab"] > span')
+          .evaluateAll((all) =>
+            all.filter((label) => label.scrollWidth > label.clientWidth).map((label) => label.textContent),
+          );
+        cutOff.push(...labels.map((label) => `${locale} ${width}: ${label}`));
+      }
+    }
+    expect(cutOff).toEqual([]);
   } finally {
     await visitor.close();
   }
@@ -391,7 +422,8 @@ test("on a phone in German the sign-in page names a mistake, and the link from t
   const visitor = await openSignInOnPhone(browser, testInfo, database, { userId: workspace.userId, locale: "de" });
   try {
     const { page } = visitor;
-    await clickHydrated(page.getByRole("tab", { name: tabs.magicLink, exact: true }));
+    const methods = page.getByRole("tab", { name: tabs.magicLink, exact: true });
+    await clickHydrated(methods);
     const address = page.locator("#email");
     const send = page.getByRole("button", { name: magicLink.signInCta, exact: true });
     await send.click();
@@ -400,9 +432,16 @@ test("on a phone in German the sign-in page names a mistake, and the link from t
     await expect(page.locator("#email-error")).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath("sign-in-mistake-de.png") });
 
-    await address.fill(email);
+    await page.getByRole("tab", { name: tabs.password, exact: true }).click();
+    await expect(send).toHaveCount(0);
+    await submitPassword(page, email, strongPassword(), germanMessages.SignInForm.signInCta);
+    await expect(page.getByText(germanMessages.Common.errors.invalidCredentials, { exact: true })).toBeVisible();
+    await expect(send).toBeVisible();
+    await page.screenshot({ path: testInfo.outputPath("sign-in-link-instead-de.png") });
     await send.click();
+    await expect(methods).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("[data-email-sent]")).toContainText(magicLink.sentBody.replace("{email}", email));
+    await expect(methods).toBeFocused();
 
     const link = await linkFromMail(email, germanMessages.MagicLinkEmail.subject);
     await page.goto(link);

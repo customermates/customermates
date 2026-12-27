@@ -22,6 +22,7 @@ import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { CardHeroHeader } from "@/components/card/card-hero-header";
 import { Alert } from "@/components/shared/alert";
+import { pathWithWayBack, signUpWayBack } from "@/features/auth/sign-up-way-back";
 import { pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 
@@ -29,12 +30,13 @@ type Props = {
   callbackURL?: string;
   inviterName?: string;
   onboardingIntent?: string;
+  sendsEmail?: boolean;
   socialProviders: { google: boolean; microsoft: boolean };
   workspaceName?: string | null;
 };
 
 const SignInFormContent = observer((props: Props) => {
-  const { callbackURL, inviterName, onboardingIntent, socialProviders, workspaceName } = props;
+  const { callbackURL, inviterName, onboardingIntent, sendsEmail, socialProviders, workspaceName } = props;
 
   const t = useTranslations();
 
@@ -49,7 +51,9 @@ const SignInFormContent = observer((props: Props) => {
   const isInvited = Boolean(onboardingIntent && inviterName);
   const workspace = workspaceName?.trim() ?? "";
   const signUpPath = usePathWithVisitCampaign(
-    isInvited && onboardingIntent ? pathWithOnboardingIntent("/auth/signup", onboardingIntent) : "/auth/signup",
+    isInvited && onboardingIntent
+      ? pathWithOnboardingIntent("/auth/signup", onboardingIntent)
+      : pathWithWayBack("/auth/signup", signUpWayBack(callbackURL)),
   );
 
   useEffect(() => {
@@ -131,6 +135,9 @@ const SignInFormContent = observer((props: Props) => {
               passwordCta={t("SignInForm.signInCta")}
               socialProviders={socialProviders}
               state={signInStore.methods}
+              onMagicLinkInstead={
+                sendsEmail && signInStore.passwordRefused ? signInStore.requestMagicLinkInstead : undefined
+              }
               onResendMagicLink={signInStore.requestMagicLink}
             />
 

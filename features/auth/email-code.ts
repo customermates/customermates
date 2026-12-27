@@ -20,7 +20,7 @@ export const RETIRED_VERIFICATION_LINK_VALUE = "retired";
 
 export type EmailCodeFailure = "invalid" | "expired" | "tooManyAttempts" | "signedOut";
 
-export type VerifyEmailCodeResult = { ok: true } | { ok: false; error: EmailCodeFailure };
+export type VerifyEmailCodeResult = { ok: true; next?: string } | { ok: false; error: EmailCodeFailure };
 
 export type SendEmailCodeFailure = "signedOut" | "rateLimited" | "failed";
 
