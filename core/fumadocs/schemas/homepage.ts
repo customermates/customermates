@@ -10,33 +10,6 @@ import { ctaSchema, faqSchema } from "./common";
 import { pricingDataSchema } from "./pricing";
 import { useCasesSchema } from "./use-cases";
 
-const automationExplanationSchema = z.string();
-
-const benefitItemSchema = z.object({
-  description: z.string(),
-  icon: z.string(),
-  title: z.string(),
-});
-
-const benefitGroupSchema = z.object({
-  description: z.string(),
-  title: z.string(),
-});
-
-const homepageMetricSchema = z.object({
-  figure: z.string(),
-  label: z.string(),
-});
-
-export const benefitsSchema = z.object({
-  badge: z.string(),
-  benefits: z.array(benefitItemSchema),
-  groups: z.array(benefitGroupSchema).length(6),
-  metrics: z.array(homepageMetricSchema).length(5),
-  subtitle: z.string(),
-  title: z.string(),
-});
-
 export type HomepageStageCapture = Extract<
   LandingCapture,
   | "homepage-inbox"
@@ -134,63 +107,6 @@ export const heroSchema = z
     message: "A homepage hero sets exactly one of picker or primaryCta.",
   });
 export type Hero = z.infer<typeof heroSchema>;
-
-const howItWorksStepSchema = z.object({
-  n: z.string(),
-  title: z.string(),
-  description: z.string(),
-});
-
-const howItWorksSchema = z.object({
-  eyebrow: z.string(),
-  handoff: z.object({
-    alt: z.string(),
-    description: z.string(),
-    eyebrow: z.string(),
-    title: z.string(),
-  }),
-  title: z.string(),
-  steps: z.array(howItWorksStepSchema),
-});
-
-const walkthroughBulletSchema = z.object({
-  title: z.string(),
-  description: z.string(),
-});
-
-const walkthroughSchema = z.object({
-  badge: z.string(),
-  bullets: z.array(walkthroughBulletSchema),
-  alt: z.string(),
-  title: z.string(),
-  titleAccent: z.string(),
-});
-
-const homepageFlowSchema = z.object({
-  eyebrow: z.string(),
-  steps: z.array(z.object({ description: z.string(), title: z.string() })).length(3),
-  title: z.string(),
-});
-
-const homepageStorySchema = z.object({
-  capture: z.object({
-    alt: z.string(),
-    caption: z.string().optional(),
-    title: z.string(),
-  }),
-  description: z.string(),
-  eyebrow: z.string(),
-  points: z.array(z.string()).length(3),
-  title: z.string(),
-});
-
-const homepageRoutinesSchema = z.object({
-  alt: z.string(),
-  description: z.string(),
-  eyebrow: z.string(),
-  points: z.array(z.string()).length(3),
-  title: z.string(),
-});
 
 const pricingTitleSchema = z.object({
   subtitle: z.string(),
@@ -380,25 +296,18 @@ const homepagePlansSchema = z.object({
 export type HomepagePlans = z.infer<typeof homepagePlansSchema>;
 
 export const homepageSchema = frontmatterSchema.extend({
-  automationExplanation: automationExplanationSchema,
-  benefits: benefitsSchema,
   closingEyebrow: z.string(),
   cta: ctaSchema,
   description: z.string(),
   faq: faqSchema,
-  flow: homepageFlowSchema,
   hero: heroSchema,
   followUp: homepageFollowUpSchema,
   generator: homepageGeneratorSchema,
   pillars: homepagePillarsSchema,
   plansTeaser: homepagePlansSchema,
   proofAndPartners: homepageProofSchema,
-  howItWorks: howItWorksSchema.optional(),
   pricing: pricingDataSchema.optional(),
   pricingTitle: pricingTitleSchema.optional(),
-  pipelineStory: homepageStorySchema,
-  routines: homepageRoutinesSchema,
-  walkthrough: walkthroughSchema.optional(),
   rootMetadata: rootMetadataSchema,
   title: z.string(),
   useCases: useCasesSchema,
