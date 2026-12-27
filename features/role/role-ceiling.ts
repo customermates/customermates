@@ -1,7 +1,10 @@
 import type { Action } from "@/generated/prisma";
 import type { RecordAccessPolicy } from "@/features/records/record-access";
 
-type Policy = Pick<Awaited<ReturnType<RecordAccessPolicy["load"]>>, "isAdmin" | "allowed" | "allowedSystem">;
+type Policy = Pick<
+  Awaited<ReturnType<RecordAccessPolicy["load"]>>,
+  "isAdmin" | "allowed" | "allowedSystem" | "grantedOnList"
+>;
 
 export type CeilingRole = {
   isSystemRole?: boolean;
@@ -29,13 +32,16 @@ export function roleExceedsCaller(policy: Policy, role: CeilingRole, previous?: 
         previous?.recordGrants?.some((grant) => grant.typeId === typeId && grant.actions.includes(next)) ?? false,
       action,
     );
+  const callerHolds = (typeId: string, action: Action) =>
+    covered((next) => policy.allowed(typeId, next), action) &&
+    covered((next) => policy.grantedOnList(typeId, next), action);
   return (
     role.permissions.some(
       ({ resource, action }) =>
         !permissionHeld(resource, action) && !covered((next) => policy.allowedSystem(resource, next), action),
     ) ||
     (role.recordGrants ?? []).some(({ typeId, actions }) =>
-      actions.some((action) => !grantHeld(typeId, action) && !covered((next) => policy.allowed(typeId, next), action)),
+      actions.some((action) => !grantHeld(typeId, action) && !callerHolds(typeId, action)),
     )
   );
 }

@@ -5,10 +5,9 @@ import { CustomErrorCode } from "@/core/validation/validation.types";
 
 import type { ConfigurationChange } from "./configuration.schema";
 import type { ConfigurationReferences } from "./configuration-references";
+import type { ListGrant } from "./list-access";
 import type { RecordAccess } from "./record-access";
 import type { RecordField, RecordModel } from "./record-model.schema";
-
-import { roleExceedsCaller } from "@/features/role/role-ceiling";
 
 import { deterministicId } from "./deterministic-id";
 
@@ -172,20 +171,6 @@ export async function applyConfigurationOperations(
         if ([...previous].sort().join() !== [...next].sort().join())
           throw unwindFailure(CustomErrorCode.roleSelfEditForbidden, "authorization");
       }
-      if (
-        current.types.some((type) => type.id === typeId) &&
-        operation.grants.some((grant) =>
-          roleExceedsCaller(
-            policy,
-            { permissions: [], recordGrants: [{ typeId, actions: grant.actions }] },
-            {
-              permissions: [],
-              recordGrants: previousGrants.filter((entry) => entry.typeId === typeId && entry.roleId === grant.roleId),
-            },
-          ),
-        )
-      )
-        throw unwindFailure(CustomErrorCode.roleExceedsOwnPermissions, "authorization");
       grants.push({ typeId, grants: operation.grants });
     }
     if (operation.operation === "putCapability") {
@@ -198,6 +183,14 @@ export async function applyConfigurationOperations(
     }
   }
   return { grants, reorderedTypes };
+}
+
+export function grantsAfter(previous: RecordTypeGrant[], changed: ConfigurationGrants): ListGrant[] {
+  const replaced = new Set(changed.map((entry) => entry.typeId));
+  return [
+    ...previous.filter((grant) => !replaced.has(grant.typeId)),
+    ...changed.flatMap(({ typeId, grants }) => grants.map((grant) => ({ typeId, ...grant }))),
+  ];
 }
 
 export function reorderConfiguredFields(model: RecordModel, reorderedTypes: Set<string>) {

@@ -8,7 +8,8 @@ const lead = {
   isAdmin: false,
   allowedSystem: (resource: string, action: Action) =>
     resource === "users" && ["create", "update", "readAll"].includes(action),
-  allowed: (typeId: string, action: Action) => typeId === "deals" && action === "readAll",
+  allowed: (typeId: string, action: Action) => ["deals", "lineItems"].includes(typeId) && action === "readAll",
+  grantedOnList: (typeId: string, action: Action) => ["deals", "former"].includes(typeId) && action === "readAll",
 };
 const admin = { ...lead, isAdmin: true };
 
@@ -23,6 +24,22 @@ describe("roleExceedsCaller", () => {
     expect(
       roleExceedsCaller(lead, { permissions: [], recordGrants: [{ typeId: "tasks", actions: ["readAll"] }] }),
     ).toBe(true);
+  });
+
+  it("refuses grants on a list the caller reaches only through its parent, or no longer because of it", () => {
+    for (const typeId of ["lineItems", "former"])
+      expect(roleExceedsCaller(lead, { permissions: [], recordGrants: [{ typeId, actions: ["readAll"] }] })).toBe(true);
+  });
+
+  it("allows reading own records of a sublist when the caller reads all through the parent and own on the list", () => {
+    const caller = {
+      ...lead,
+      grantedOnList: (typeId: string, action: Action) => typeId === "lineItems" && action === "readOwn",
+    };
+    const exceeds = (actions: Action[]) =>
+      roleExceedsCaller(caller, { permissions: [], recordGrants: [{ typeId: "lineItems", actions }] });
+    expect(exceeds(["readOwn"])).toBe(false);
+    expect(exceeds(["readAll"])).toBe(true);
   });
 
   it("allows a role within the caller's permissions, reading own records when the caller reads all", () => {
