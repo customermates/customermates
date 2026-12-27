@@ -5669,6 +5669,7 @@
       "deleteColumnTitle": "Spalte {name} löschen?",
       "deleteField": "Feld löschen",
       "deleteList": "Liste löschen",
+      "deleteListDenied": "Deine Rolle darf nicht alle Datensätze dieser Liste und ihrer Unterlisten sehen und löschen. Frag einen Admin.",
       "deleteMessage": "{name} wird in den Papierkorb verschoben. Dort kannst du es 30 Tage lang wiederherstellen.",
       "deleteRelationship": "Beziehung löschen",
       "deleteTitle": "{name} löschen?",

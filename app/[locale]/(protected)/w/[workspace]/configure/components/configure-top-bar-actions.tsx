@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import type { RecordModelView, RecordType } from "@/features/records/record-model.schema";
 
+import { useId } from "react";
 import { observer } from "mobx-react-lite";
 import { List, MoreHorizontal, Plus, Trash2 } from "lucide-react";
 
@@ -12,7 +13,7 @@ import { useTranslations } from "next-intl";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { TopBarMenuButton, TopBarPrimaryButton } from "@/components/shared/top-bar-action-buttons";
 import { IntlLink } from "@/i18n/navigation";
-import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
+import { DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 
 import { recordChannelsField } from "@/features/records/record-channels";
 import { useConfigurationDeletion } from "./use-configuration-deletion";
@@ -22,6 +23,7 @@ export type ConfigureAddKind = "list" | ConfigureListAddKind;
 
 type Props = {
   ai: ReactNode;
+  canDelete: boolean;
   canManage: boolean;
   disabled: boolean;
   selected?: RecordType;
@@ -33,6 +35,7 @@ type Props = {
 
 export const ConfigureTopBarActions = observer(function ConfigureTopBarActions({
   ai,
+  canDelete,
   canManage,
   disabled,
   selected,
@@ -42,6 +45,7 @@ export const ConfigureTopBarActions = observer(function ConfigureTopBarActions({
   onDeleted,
 }: Props) {
   const t = useTranslations();
+  const deniedId = useId();
   const deletion = useConfigurationDeletion(onDeleted);
   if (!canManage) return <div className="flex shrink-0 items-center gap-1">{ai}</div>;
   return (
@@ -75,7 +79,8 @@ export const ConfigureTopBarActions = observer(function ConfigureTopBarActions({
           </DropdownMenuItem>
 
           <DropdownMenuItem
-            disabled={deletion.isBusy}
+            aria-describedby={canDelete ? undefined : deniedId}
+            disabled={!canDelete || deletion.isBusy}
             variant="destructive"
             onSelect={() =>
               runUserAction(() =>
@@ -87,6 +92,12 @@ export const ConfigureTopBarActions = observer(function ConfigureTopBarActions({
 
             {t("RecordModel.configurationDeletion.deleteList")}
           </DropdownMenuItem>
+
+          {!canDelete && (
+            <DropdownMenuLabel className="max-w-64 text-xs font-normal text-muted-foreground" id={deniedId}>
+              {t("RecordModel.configurationDeletion.deleteListDenied")}
+            </DropdownMenuLabel>
+          )}
         </TopBarMenuButton>
       )}
 

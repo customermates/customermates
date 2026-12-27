@@ -9,6 +9,7 @@ import type {
   RecordType,
 } from "@/features/records/record-model.schema";
 import type { ConfigurationChange } from "@/features/records/configuration.schema";
+import type { DiscoveredRecordTypes } from "@/features/records/discover-record-types.interactor";
 import { compareRecordKey } from "@/features/records/record-json";
 
 type ConfigureFieldSource =
@@ -44,6 +45,19 @@ export function configureLists(model: RecordModelView): RecordType[] {
   for (const root of roots) visit(root);
   for (const type of [...model.types].sort(byPosition)) visit(type);
   return lists;
+}
+
+export function canTrashConfigureList(
+  model: RecordModelView,
+  catalog: ReadonlyArray<Pick<DiscoveredRecordTypes["types"][number], "id" | "permittedActions">>,
+  typeId: string,
+): boolean {
+  const trashed = new Set([typeId]);
+  for (const id of trashed)
+    for (const type of model.types) if (type.embedded && configureParentId(model, type) === id) trashed.add(type.id);
+  return catalog
+    .filter((type) => trashed.has(type.id))
+    .every((type) => type.permittedActions.includes("readAll") && type.permittedActions.includes("delete"));
 }
 
 export function configureCounts(model: RecordModelView, typeId: string) {
