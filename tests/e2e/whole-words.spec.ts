@@ -18,15 +18,20 @@ const isWhole = (word: Locator) =>
 
 test("the name of a settings page stands whole in the top bar of a phone, in English and in German", async ({
   page,
+  database,
   companyId,
+  workspace,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const [locale, messages] of [
     ["en", englishMessages],
     ["de", germanMessages],
   ] as const) {
+    await database.query('UPDATE "User" SET "displayLanguage"=$1 WHERE id=$2', [locale, workspace.userId]);
     for (const [path, name] of [
       ["/settings/incoming-webhooks", messages.SettingsNav.incomingWebhooks],
+      ["/settings/members", messages.SettingsNav.members],
+      ["/settings/webhook-deliveries", messages.SettingsNav.deliveries],
       ["/settings/activity", messages.SettingsNav.activity],
       ["/wiki", messages.NavigationBar.wiki],
     ]) {
@@ -38,13 +43,27 @@ test("the name of a settings page stands whole in the top bar of a phone, in Eng
   }
 });
 
-test("tabs show their whole words on a phone, and the row scrolls to the chosen one", async ({ page, companyId }) => {
+test("tabs show their whole words on a phone, and the row scrolls to the chosen one", async ({
+  page,
+  database,
+  companyId,
+  workspace,
+}) => {
   const errors = collectPageErrors(page);
   await page.setViewportSize({ width: 390, height: 844 });
+  await database.query('INSERT INTO "Notification" (id,"companyId","userId",kind,title) VALUES ($1,$2,$3,$4,$5)', [
+    randomUUID(),
+    companyId,
+    workspace.userId,
+    "replyReceived",
+    "New reply",
+  ]);
+  await database.query('UPDATE "User" SET "displayLanguage"=$1 WHERE id=$2', ["de", workspace.userId]);
   await page.goto(companyPath(companyId, "/notifications", "de"));
   const row = page.getByRole("main").getByRole("tablist").first();
   const tabs = row.getByRole("tab");
   await expect(tabs.first()).toBeVisible();
+  await expect(tabs.first()).toHaveText(germanMessages.Notifications.pageFilters.all);
   for (const word of await tabs.locator("> span:first-child").all())
     expect(await isWhole(word), (await word.textContent()) ?? "").toBe(true);
 

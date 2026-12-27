@@ -89,7 +89,9 @@ function RowText({ title, description }: { title: string; description?: string }
     <span className="flex min-w-0 flex-1 flex-col">
       <span className="line-clamp-2 text-sm text-foreground">{title}</span>
 
-      {description ? <span className="line-clamp-2 text-xs text-muted-foreground">{description}</span> : null}
+      {description ? (
+        <span className="line-clamp-2 text-xs text-muted-foreground max-sm:line-clamp-3">{description}</span>
+      ) : null}
     </span>
   );
 }

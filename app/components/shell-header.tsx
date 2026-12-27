@@ -8,6 +8,7 @@ import { ShortcutKeys } from "@/components/keyboard/shortcut-keys";
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { cn } from "@/core/utils/cn";
 
 type Props = {
   children?: ReactNode;
@@ -20,7 +21,12 @@ export function ShellHeader({ children, actions, navigationDisabled = false }: P
 
   return (
     <header className="@container/topbar sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b border-border bg-background md:rounded-t-xl">
-      <div className="flex flex-1 min-w-0 items-center gap-2 px-4 ps-[calc(1rem+var(--safe-left,0px))]">
+      <div
+        className={cn(
+          "flex flex-1 min-w-0 items-center gap-2 ps-[calc(1rem+var(--safe-left,0px))]",
+          !actions && "pe-[calc(1rem+var(--safe-right,0px))]",
+        )}
+      >
         <Tooltip>
           <TooltipTrigger asChild>
             <SidebarTrigger aria-disabled={navigationDisabled} className="-ml-1" id="sidebar-trigger" />
@@ -35,7 +41,7 @@ export function ShellHeader({ children, actions, navigationDisabled = false }: P
 
         {children && (
           <>
-            <Separator className="mr-2 bg-border data-[orientation=vertical]:h-4" orientation="vertical" />
+            <Separator className="bg-border sm:mr-2 data-[orientation=vertical]:h-4" orientation="vertical" />
 
             {children}
           </>
@@ -43,7 +49,7 @@ export function ShellHeader({ children, actions, navigationDisabled = false }: P
       </div>
 
       {actions && (
-        <div className="flex shrink-0 items-center gap-2 px-4 pe-[calc(1rem+var(--safe-right,0px))]">{actions}</div>
+        <div className="flex shrink-0 items-center gap-2 pe-[calc(1rem+var(--safe-right,0px))]">{actions}</div>
       )}
     </header>
   );
