@@ -81,7 +81,8 @@ vi.mock("@/components/ui/select", () => ({
     createElement("div", { "data-value": value }, children),
   SelectTrigger: ({ children, "aria-label": label }: { children: ReactNode; "aria-label"?: string }) =>
     createElement("div", { "aria-label": label, role: "combobox" }, children),
-  SelectValue: () => null,
+  SelectValue: ({ placeholder }: { placeholder?: string }) =>
+    placeholder ? createElement("span", { "data-placeholder": placeholder }) : null,
 }));
 
 import { DataViewDisplayOptions } from "../data-view-display-options";
@@ -195,6 +196,12 @@ describe("display options", () => {
     expect(html).toContain("Account");
     expect(html).not.toContain("Common.filters.fields.organizationIds");
     expect(html).toContain("Common.filters.fields.createdAt \u00b7 Common.dateBuckets.month");
+  });
+
+  it("says that a list without a sort has none, instead of leaving the field empty", () => {
+    const html = render(store({ columnsDefinition: [{ uid: "name", label: "Name", sortable: true }] }));
+
+    expect(html).toMatch(/aria-label="Common\.sort\.field"[^>]*><span data-placeholder="Common\.none">/);
   });
 
   it("orders the sections layout, group by, sort by, fields and draws no rule between them", () => {

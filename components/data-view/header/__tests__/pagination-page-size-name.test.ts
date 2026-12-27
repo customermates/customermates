@@ -22,5 +22,6 @@ describe("DataViewPagination page size", () => {
     const combobox = markup.split("<button").find((button) => button.includes('role="combobox"'));
 
     expect(combobox).toContain('aria-label="Common.table.rowsPerPage"');
+    expect(combobox).toContain(">25<");
   });
 });
