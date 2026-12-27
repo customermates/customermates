@@ -34,7 +34,7 @@ Konektory dodane wcześniej z własnym adresem przestrzeni roboczej, `<BASE_URL>
 
 Endpoint i klucze API są dostępne w każdym planie i w instancjach hostowanych samodzielnie. Tylko narzędzia wiadomości, kalendarza i social media wymagają planu z wiadomościami (Pro lub wyższy, tylko Cloud); zobacz [Wiadomości](/docs/mcp#messaging).
 
-Katalogi mogą wykryć serwer bez połączenia z CRM pod adresem `<BASE_URL>/.well-known/mcp/server-card.json`. Ten publiczny, generowany plik zawiera tożsamość serwera, wymagania uwierzytelniania, definicje narzędzi i metadane promptów. Nie zawiera rekordów przestrzeni roboczej, poświadczeń ani wyników narzędzi. Narzędzia nadal wymagają uwierzytelniania i uprawnień opisanych powyżej. Wpis w katalogu nie daje dostępu do Twojego CRM. Utrzymujący projekt generują plik ponownie poleceniem `yarn mcp:generate-card` po zmianie definicji narzędzi; tworzenie, buildy i CI generują go automatycznie.
+Katalogi mogą wykryć serwer bez połączenia z CRM pod adresem `<BASE_URL>/.well-known/mcp/server-card.json`. Ten publiczny, generowany plik zawiera tożsamość serwera, wymagania uwierzytelniania, definicje narzędzi i metadane promptów. Nie zawiera rekordów przestrzeni roboczej, poświadczeń ani wyników narzędzi. Narzędzia nadal wymagają uwierzytelniania i uprawnień opisanych powyżej. W katalogu [Glama](https://glama.ai/mcp/connectors/io.github.benjiwagner/customermates) można na przykład przejrzeć narzędzia Customermates Cloud bez konta. Wpis w katalogu nie daje dostępu do Twojego CRM. Utrzymujący projekt generują plik ponownie poleceniem `yarn mcp:generate-card` po zmianie definicji narzędzi; tworzenie, buildy i CI generują go automatycznie.
 
 ## Edycja dla katalogów [#directory-edition]
 
