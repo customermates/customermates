@@ -17,6 +17,7 @@ import {
   type CaptureViewport,
 } from "./lib/capture-page";
 import { captureRevision } from "./lib/capture-revision";
+import { captureNavigationUrl } from "./lib/capture-solutions-options";
 
 import { DEMO_DEFAULT_RECORD_TYPE_IDS } from "@/components/marketing/product-demo-src";
 import { findSolution, solutionDataLocaleForUiLocale } from "@/core/solutions/solution-catalog";
@@ -46,6 +47,7 @@ const CONSULTANTS = findSolution("consultants");
 // the authored conversations of the small-business and agencies stories; the inbox list orders them by the hour the seed ran
 const THREAD = { draft: 0, linkedin: 2, whatsapp: 3 } as const;
 const AGENCY_HANDOVER_THREAD = 5;
+const LINKEDIN_DRAFT_THREAD = 0;
 const AGENDA_DAYS = 5;
 const CONTACT_ROWS = 8;
 const IMPORT_CONTACTS = [
@@ -201,19 +203,6 @@ async function openThread(page: Page, solution: typeof SOLUTION, locale: AssetLo
   await settle(page);
 }
 
-// the first thread of the list that ends in a saved reply draft; the LinkedIn sales story has one, in a LinkedIn conversation
-async function openThreadWithDraft(page: Page): Promise<void> {
-  const threads = page.locator("#inbox-thread-list button[data-thread-id]");
-  const draft = page.locator("main button").filter({ hasText: label("sendDraft") });
-  for (let position = 0; position < (await threads.count()); position++) {
-    await threads.nth(position).click();
-    await page.waitForURL(/threadId=/u, { timeout: 20_000 });
-    await settle(page);
-    if ((await draft.count()) > 0) return;
-  }
-  throw new Error(`${page.url()}: no thread ends in a reply draft`);
-}
-
 async function isolateDialog(page: Page, width = NARROW_DIALOG_WIDTH): Promise<void> {
   await page.locator('[data-slot="dialog-content"]').waitFor({ state: "visible", timeout: 20_000 });
   await page.setViewportSize({ height: page.viewportSize()!.height, width });
@@ -349,8 +338,9 @@ async function openRow(page: Page, position: number): Promise<void> {
   const href = await page.locator("main tbody tr").nth(position).locator("a[href]").first().getAttribute("href");
   await page.setViewportSize(phone);
   if (!href) throw new Error(`${page.url()}: row ${position} has no record link`);
-  const workspace = page.url().replace(/\/records\/.*$/u, "");
-  await page.goto(`${workspace}${href}`, { waitUntil: "networkidle" });
+  const { origin, pathname } = new URL(page.url());
+  const workspace = pathname.replace(/\/records\/.*$/u, "");
+  await page.goto(captureNavigationUrl(origin, `${workspace}${href}`), { waitUntil: "networkidle" });
   await page.addStyleTag({ content: HIDE_CSS });
   await settle(page);
 }
@@ -542,8 +532,8 @@ const SHOTS: Shot[] = [
     clipWidth: 500,
     gutter: 0,
     name: "homepage-usecase-draft",
-    prepare: async (page) => {
-      await openThreadWithDraft(page);
+    prepare: async (page, locale) => {
+      await openThread(page, LINKEDIN, locale, LINKEDIN_DRAFT_THREAD);
       await scrollThreadTo(page, "bottom");
     },
     route: linkedinRoute("inbox"),
