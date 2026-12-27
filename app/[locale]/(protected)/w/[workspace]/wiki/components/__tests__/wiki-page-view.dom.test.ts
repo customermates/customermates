@@ -346,6 +346,24 @@ describe("Knowledge Base view", () => {
       expect(sheet().canPin).toBe(false);
     });
 
+    it("searches the pages above the list on a narrow screen and in the top bar on a wide one", async () => {
+      const searchField = (container: HTMLElement) => container.querySelector<HTMLInputElement>('input[type="search"]');
+      const wide = await mount();
+      expect(searchField(wide.container)).toBeNull();
+      expect(topBar().search).not.toBeNull();
+
+      harness.wide = false;
+      const { container } = await mount();
+      expect(topBar().search).toBeNull();
+      const field = searchField(container);
+      if (!field) throw new Error("The page list has no search.");
+      await during(() => {
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(field, "pric");
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      expect([...list().visible]).toEqual([PRICING]);
+    });
+
     it("says that the pages could not be read and retries on request", async () => {
       const { container } = await mount({ graph: null });
 
