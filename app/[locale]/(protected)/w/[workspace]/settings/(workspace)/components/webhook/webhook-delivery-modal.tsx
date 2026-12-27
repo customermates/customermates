@@ -8,7 +8,7 @@ import { RefreshCw } from "lucide-react";
 import { Action, WebhookDeliveryStatus } from "@/generated/prisma";
 
 import { WEBHOOK_DELIVERY_QUEUE_STATUS_CHIP_COLOR } from "@/features/webhook/webhook-delivery-chip-colors";
-import { AppModal } from "@/components/modal/app-modal";
+import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardHeader } from "@/components/card/app-card-header";
@@ -29,6 +29,7 @@ export const WebhookDeliveryModal = observer(({ store }: Props) => {
 
   return (
     <AppModal
+      titleInContent
       actions={
         store.allows(Action.create) &&
         delivery.event.startsWith("record.") &&
@@ -54,7 +55,9 @@ export const WebhookDeliveryModal = observer(({ store }: Props) => {
       <AppCard>
         <AppCardHeader>
           <div className="flex min-w-0 items-center gap-2">
-            <h2 className="grow truncate text-x-lg">{t("WebhookDeliveryModal.title")}</h2>
+            <AppModalTitle className="grow truncate text-lg leading-7 font-medium tracking-tight">
+              {t("WebhookDeliveryModal.title")}
+            </AppModalTitle>
 
             <AppChip size="sm" variant={WEBHOOK_DELIVERY_QUEUE_STATUS_CHIP_COLOR[delivery.status]}>
               {t(`WebhookDeliveryModal.deliveryStatus.${delivery.status}`)}

@@ -29,7 +29,7 @@ import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { AppCardHeader } from "@/components/card/app-card-header";
-import { AppModal } from "@/components/modal/app-modal";
+import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
 import { AppLink } from "@/components/shared/app-link";
 import { Button } from "@/components/ui/button";
 import { OVERLAY_TOPMOST_LAYER_CLASS } from "@/components/ui/overlay-contract";
@@ -256,6 +256,7 @@ function MessageExternalLink({ children, className, url }: { children: ReactNode
       </AppLink>
 
       <AppModal
+        titleInContent
         layerClassName={OVERLAY_TOPMOST_LAYER_CLASS}
         open={promptOpen}
         size="sm"
@@ -264,7 +265,9 @@ function MessageExternalLink({ children, className, url }: { children: ReactNode
       >
         <AppCard>
           <AppCardHeader>
-            <h2 className="text-base font-semibold">{t("AgentChat.ui.externalLinkTitle")}</h2>
+            <AppModalTitle className="text-base leading-6 font-semibold">
+              {t("AgentChat.ui.externalLinkTitle")}
+            </AppModalTitle>
           </AppCardHeader>
 
           <AppCardBody>

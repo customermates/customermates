@@ -6,8 +6,8 @@ import { MailWarning } from "lucide-react";
 
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
-import { AppCardHeader } from "@/components/card/app-card-header";
 import { AppModal } from "@/components/modal/app-modal";
+import { AppModalHeading } from "@/components/modal/app-modal-heading";
 import { CopyableCode } from "@/components/shared/copyable-code";
 import { TopBarActionButtons } from "@/components/shared/top-bar-action-buttons";
 import { CONFIRMATION_CODE_LOG_COMMAND } from "@/features/auth/email-code";
@@ -36,11 +36,9 @@ export function VerifyEmailAction({ codeInServerLog, email }: Props) {
         ]}
       />
 
-      <AppModal open={open} size="sm" title={title} onClose={() => setOpen(false)}>
+      <AppModal titleInContent open={open} size="sm" title={title} onClose={() => setOpen(false)}>
         <AppCard>
-          <AppCardHeader>
-            <h2 className="text-x-lg grow">{title}</h2>
-          </AppCardHeader>
+          <AppModalHeading title={title} />
 
           <AppCardBody className="gap-4">
             <p className="text-sm text-muted-foreground">

@@ -10,7 +10,6 @@ import { MESSAGING_UPSELL_PLAN } from "@/app/components/upsell/plan-upsell-highl
 import { PlanUpsellNotice } from "@/app/components/upsell/plan-upsell-notice";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
-import { AppCardHeader } from "@/components/card/app-card-header";
 import { FormInput } from "@/components/forms/form-input";
 import { FormInputChips } from "@/components/forms/form-input-chips";
 import { FormIsoDatePicker } from "@/components/forms/form-iso-date-picker";
@@ -20,6 +19,7 @@ import { FormTextarea } from "@/components/forms/form-textarea";
 import { AppForm } from "@/components/forms/form-context";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { AppModal, type AppModalActions } from "@/components/modal/app-modal";
+import { AppModalHeading } from "@/components/modal/app-modal-heading";
 import { MeetingScopeChoice } from "./meeting-scope-choice";
 import { ConfirmDialog } from "@/components/modal/confirm-dialog";
 import { Alert } from "@/components/shared/alert";
@@ -98,12 +98,10 @@ export const ScheduleMeetingModal = observer(() => {
   ) : null;
 
   return (
-    <AppModal actions={modalActions} store={store} title={title}>
+    <AppModal titleInContent actions={modalActions} store={store} title={title}>
       <AppForm store={store}>
         <AppCard className="relative">
-          <AppCardHeader>
-            <h2 className="text-x-lg">{title}</h2>
-          </AppCardHeader>
+          <AppModalHeading title={title} />
 
           <AppCardBody className="pb-[calc(1.5rem+var(--unsaved-changes-bar-space,var(--safe-bottom)))]">
             {notice}

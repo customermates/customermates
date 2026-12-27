@@ -81,6 +81,7 @@ vi.mock("@/core/errors/report-application-error", () => ({
 vi.mock("@/components/modal/app-modal", () => ({
   AppModal: ({ children, title }: { children: ReactNode; title: string }) =>
     createElement("section", { "data-modal-title": title }, children),
+  AppModalTitle: ({ children }: { children: ReactNode }) => createElement("h2", null, children),
 }));
 vi.mock("@/components/ui/avatar", () => ({
   Avatar: () => createElement("span", { "data-avatar": true }),

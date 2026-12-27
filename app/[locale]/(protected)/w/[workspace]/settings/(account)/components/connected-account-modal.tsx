@@ -12,7 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { SegmentedControl, SegmentedControlPanel } from "@/components/ui/segmented-control";
 import { ButtonSpinner } from "@/components/ui/spinner";
-import { AppModal, type AppModalActions } from "@/components/modal/app-modal";
+import { AppModal, AppModalTitle, type AppModalActions } from "@/components/modal/app-modal";
 import type { AppModalActionProps } from "@/components/modal/app-modal-action";
 import { AppCard } from "@/components/card/app-card";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
@@ -112,6 +112,7 @@ export const ConnectedAccountModal = observer(() => {
 
   return (
     <AppModal
+      titleInContent
       actions={modalActions}
       size={showEmailTab && activeTab === "email" ? "5xl" : "xl"}
       store={connectedAccountModalStore}
@@ -122,7 +123,7 @@ export const ConnectedAccountModal = observer(() => {
           <div className="flex min-w-0 items-center gap-2">
             <ProviderIcon className="size-4 shrink-0" />
 
-            <h2 className="text-x-lg truncate">{title}</h2>
+            <AppModalTitle className="truncate text-lg leading-7 font-medium tracking-tight">{title}</AppModalTitle>
           </div>
         </AppCardHeader>
 

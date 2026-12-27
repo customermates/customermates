@@ -8,9 +8,9 @@ import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
 import { AppModal } from "@/components/modal/app-modal";
+import { AppModalHeading } from "@/components/modal/app-modal-heading";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
-import { AppCardHeader } from "@/components/card/app-card-header";
 import { ShortcutKeys, useKeyboardPlatform } from "@/components/keyboard/shortcut-keys";
 import {
   SHORTCUTS,
@@ -95,11 +95,9 @@ export const KeyboardShortcutsDialog = observer(() => {
   })).filter(({ entries }) => entries.length > 0);
 
   return (
-    <AppModal size="lg" store={store} title={t("KeyboardShortcuts.title")}>
+    <AppModal titleInContent size="lg" store={store} title={t("KeyboardShortcuts.title")}>
       <AppCard>
-        <AppCardHeader>
-          <h2 className="text-x-lg grow">{t("KeyboardShortcuts.title")}</h2>
-        </AppCardHeader>
+        <AppModalHeading title={t("KeyboardShortcuts.title")} />
 
         <AppCardBody className="gap-5">
           <Input

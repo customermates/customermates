@@ -12,7 +12,10 @@ const harness = vi.hoisted(() => ({
 }));
 
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
-vi.mock("@/components/modal/app-modal", () => ({ AppModal: harness.passThrough }));
+vi.mock("@/components/modal/app-modal", () => ({
+  AppModal: harness.passThrough,
+  AppModalTitle: harness.passThrough,
+}));
 vi.mock("@/components/forms/form-context", () => ({ AppForm: harness.passThrough }));
 vi.mock("@/components/forms/form-input", () => ({ FormInput: () => null }));
 vi.mock("@/components/forms/form-switch", () => ({ FormSwitch: () => null }));

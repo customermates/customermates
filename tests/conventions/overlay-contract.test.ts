@@ -245,6 +245,22 @@ function sideWindowsWithMovingActions(file: string, text: string) {
   });
 }
 
+/** Windows whose hidden title says something else than the heading that is seen. */
+const HEADING_BESIDE_TITLE = new Set([
+  "app/[locale]/(protected)/operator/components/users/operator-user-modal.tsx",
+  "components/automations/canvas/automation-drawer-shell.tsx",
+]);
+
+function windowsWithTwoHeadings(sources: { file: string; text: string }[]) {
+  return sources.flatMap(({ file, text }) => {
+    if (HEADING_BESIDE_TITLE.has(file) || !/<h2\b/.test(text)) return [];
+    const hidden = [...text.matchAll(APP_MODAL_TAG)].some(
+      ([, attributes]) => !/\b(?:titleInContent|visibleTitle)\b/.test(attributes),
+    );
+    return hidden ? [file] : [];
+  });
+}
+
 const APP_MODAL_HEADER = /<AppCardHeader\b[^>]*>[\s\S]*?<\/AppCardHeader>/g;
 const INTERACTIVE_HEADER_DESCENDANT =
   /<(?:AppModalAction|Button|button|a|Link|IntlLink|Checkbox|Switch|Form[A-Z][A-Za-z]+|[A-Z][A-Za-z]+Trigger)\b/;
@@ -481,6 +497,25 @@ describe("overlay contract", () => {
         },
       ]),
     ).toEqual([]);
+  });
+
+  it("reads the title of a window out once", () => {
+    const found = windowsWithTwoHeadings(
+      sourceFiles().map((file) => ({ file: relative(REPO_ROOT, file), text: readFileSync(file, "utf8") })),
+    );
+    expect(
+      found,
+      `Use AppModalHeading or AppModalTitle with titleInContent instead of a second heading:\n${found.join("\n")}`,
+    ).toEqual([]);
+
+    const card = "<AppCard><h2>{title}</h2></AppCard></AppModal>";
+    expect(
+      windowsWithTwoHeadings([
+        { file: "twice.tsx", text: `<AppModal onClose={() => close()} title={title}>${card}` },
+        { file: "once.tsx", text: `<AppModal titleInContent onClose={() => close()} title={title}>${card}` },
+        { file: "none.tsx", text: "<AppModal title={title}><AppCard /></AppModal>" },
+      ]),
+    ).toEqual(["twice.tsx"]);
   });
 
   it("keeps the scroll chain unbroken between an overlay card and its body", () => {

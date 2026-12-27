@@ -18,7 +18,7 @@ import {
 } from "@/ee/operator/operator.schema";
 import { ENTERPRISE_DEFAULT_FILE_STORAGE_BYTES_PER_USER, GIB } from "@/core/commercial/plan-catalog";
 
-import { AppModal } from "@/components/modal/app-modal";
+import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
 import { ConfirmDialog } from "@/components/modal/confirm-dialog";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { AppCard } from "@/components/card/app-card";
@@ -240,6 +240,7 @@ export const OperatorWorkspaceModal = observer(function OperatorWorkspaceModal({
 
   return (
     <AppModal
+      titleInContent
       actions={[
         {
           id: "delete-workspace",
@@ -261,7 +262,9 @@ export const OperatorWorkspaceModal = observer(function OperatorWorkspaceModal({
       <AppCard ref={cardRef} className="relative">
         <AppCardHeader>
           <div className="flex min-w-0 items-center gap-2">
-            <h2 className="min-w-0 grow break-all text-x-lg">{workspace.workspaceLabel}</h2>
+            <AppModalTitle className="min-w-0 grow break-all text-lg leading-7 font-medium tracking-tight">
+              {workspace.workspaceLabel}
+            </AppModalTitle>
 
             {workspace.plan ? (
               <AppChip size="sm" variant="secondary">

@@ -343,10 +343,23 @@ test("record tables edit cells in place, open linked chips and offer row actions
       return moreSurface.evaluate((element) => getComputedStyle(element).opacity);
     })
     .toBe("0");
-  const trailing = await row.locator("td").last().boundingBox();
-  expect(trailing!.width).toBeLessThan(2);
   await row.hover();
   await expect(moreSurface).toHaveCSS("opacity", "1");
+  await test.step("the menu button covers nothing of the last column at the right end of a wide table", async () => {
+    const size = page.viewportSize()!;
+    await page.setViewportSize({ width: 800, height: size.height });
+    const table = page.locator('[data-slot="table-container"]').filter({ has: row });
+    await table.evaluate((element) => element.scrollTo({ left: element.scrollWidth }));
+    expect(await table.evaluate((element) => element.scrollLeft), "the table is wider than the page").toBeGreaterThan(0);
+    await row.locator("td").nth(-2).hover();
+    await expect(moreSurface).toHaveCSS("opacity", "1");
+    const [last, menu] = await Promise.all([row.locator("td").nth(-2).boundingBox(), moreSurface.boundingBox()]);
+    expect(last!.x + last!.width).toBeLessThanOrEqual(menu!.x + 1);
+    expect((await row.boundingBox())!.x + (await row.boundingBox())!.width).toBeCloseTo(menu!.x + menu!.width, 0);
+    await page.setViewportSize(size);
+    await row.hover();
+    await expect(moreSurface).toHaveCSS("opacity", "1");
+  });
   expect(await rowActionLabels(page, row, name)).toEqual(["Open in new tab", "Open details", "Delete"]);
   await page.mouse.move(0, 0);
   await more.focus();

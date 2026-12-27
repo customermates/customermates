@@ -837,6 +837,65 @@
   .dark {
     --ring: Highlight;
   }
+
+  /* What is chosen or open is shown by a shade alone, which this mode removes. */
+  :is(a, button):is([aria-current]:not([aria-current="false"]), [aria-pressed="true"]),
+  [data-slot="segmented-control-item"][data-state="active"],
+  [data-slot="toggle"][data-state="on"],
+  [data-slot="calendar"]
+    button:is(
+      [data-selected-single="true"],
+      [data-range-start="true"],
+      [data-range-middle="true"],
+      [data-range-end="true"]
+    ) {
+    border-bottom: 4px solid Highlight;
+  }
+
+  :is(a, button):is(
+      [data-variant="default"],
+      [data-variant="destructive"],
+      [data-variant="softPrimary"],
+      [data-variant="softDestructive"]
+    ) {
+    border: 1px solid;
+  }
+
+  [data-slot="switch"] {
+    border-color: ButtonText;
+  }
+
+  [data-slot="switch-thumb"] {
+    forced-color-adjust: none;
+    background-color: ButtonText;
+  }
+
+  [data-slot="switch"][data-state="checked"] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+
+  [data-slot="switch-thumb"][data-state="checked"] {
+    background-color: HighlightText;
+  }
+
+  :is([data-slot="switch"], [data-slot="switch-thumb"])[data-disabled] {
+    border-color: GrayText;
+  }
+
+  /* Here the colour is the message: dots of a state, the legend of a map or a graph, the heat of a day, Mate. */
+  [class~="rounded-full"]:is([class~="size-1.5"], [class~="size-2"], [class~="size-2.5"]),
+  [data-calendar-scale] > span,
+  [data-calendar-day]:not([data-heat="0"]),
+  [data-map-root],
+  [data-mate-orb] {
+    forced-color-adjust: none;
+  }
+
+  /* The ring around today is a shadow, which this mode removes. */
+  [data-calendar-day][data-today] {
+    border: 2px solid;
+  }
 }
 
 /* nothing moves on paper: whatever enters or grows while the page scrolls stands where it ends, and a scene that would

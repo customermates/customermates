@@ -52,7 +52,10 @@ vi.mock("@/core/errors/report-application-error", () => ({
   reportApplicationError: harness.report,
   runUserAction: (action: () => unknown) => void action(),
 }));
-vi.mock("@/components/modal/app-modal", () => ({ AppModal: harness.passThrough }));
+vi.mock("@/components/modal/app-modal", () => ({
+  AppModal: harness.passThrough,
+  AppModalTitle: harness.passThrough,
+}));
 vi.mock("@/components/modal/confirm-dialog", () => ({ ConfirmDialog: () => null }));
 vi.mock("@/components/forms/unsaved-changes-bar", () => ({
   UnsavedChangesBar: ({ dirty = true, onSave }: { dirty?: boolean; onSave: () => void }) => (

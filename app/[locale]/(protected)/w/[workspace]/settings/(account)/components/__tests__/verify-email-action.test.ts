@@ -8,7 +8,10 @@ vi.mock("next-intl", () => ({
   useTranslations: () => Object.assign((key: string) => key, { rich: (key: string) => key }),
 }));
 vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
-vi.mock("@/components/modal/app-modal", () => ({ AppModal: ({ children }: { children: ReactNode }) => children }));
+vi.mock("@/components/modal/app-modal", () => ({
+  AppModal: ({ children }: { children: ReactNode }) => children,
+  AppModalTitle: ({ children }: { children: ReactNode }) => createElement("h2", null, children),
+}));
 vi.mock("@/components/shared/copyable-code", () => ({
   CopyableCode: ({ id }: { id: string }) => createElement("code", { id }),
 }));
