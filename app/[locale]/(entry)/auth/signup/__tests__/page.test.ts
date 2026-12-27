@@ -4,8 +4,12 @@ const mocks = vi.hoisted(() => ({
   requireUnauthenticated: vi.fn(),
   resolveAccountState: vi.fn(),
   resolveOnboardingIntent: vi.fn(),
+  writesCodesToTheLog: vi.fn(),
 }));
 
+vi.mock("@/core/di", () => ({
+  getAuthService: () => ({ writesCodesToTheLog: mocks.writesCodesToTheLog }),
+}));
 vi.mock("next/navigation", () => ({
   redirect: (url: string) => {
     throw new Error(`REDIRECT:${url}`);
@@ -67,6 +71,15 @@ describe("SignUpPage invitation", () => {
 
     expect(result.props.children.props.inviterName).toBeUndefined();
     expect(result.props.children.props.workspaceName).toBeUndefined();
+  });
+
+  it.each([true, false])("shows the password at first only where no mail could reset it (%s)", async (withoutMail) => {
+    mocks.resolveOnboardingIntent.mockResolvedValue({ status: "absent" });
+    mocks.writesCodesToTheLog.mockReturnValue(withoutMail);
+
+    const result = await SignUpPage({ searchParams: Promise.resolve({}) });
+
+    expect(result.props.children.props.passwordShownAtFirst).toBe(withoutMail);
   });
 
   it("passes on only a way back it knows, and none beside an invitation", async () => {

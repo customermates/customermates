@@ -43,6 +43,7 @@ export class SignUpStore extends BaseFormStore<EmailSignUpData> {
       onSubmit: action,
       requestMagicLink: action,
       continueWithProvider: action,
+      setShowPassword: action,
       toggleShowPassword: action,
       setSignupJourney: action,
     });
@@ -56,6 +57,10 @@ export class SignUpStore extends BaseFormStore<EmailSignUpData> {
   private get journeyForAction(): SignupRequest | undefined {
     return this.form.onboardingIntent || !this.signupJourney ? undefined : toJS(this.signupJourney);
   }
+
+  setShowPassword = (showPassword: boolean) => {
+    this.showPassword = showPassword;
+  };
 
   toggleShowPassword = () => {
     this.showPassword = !this.showPassword;

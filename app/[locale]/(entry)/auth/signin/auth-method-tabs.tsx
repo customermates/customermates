@@ -14,6 +14,7 @@ import SignInProviderButton from "./sign-in-provider-button";
 import { FormInput } from "@/components/forms/form-input";
 import { EmailSentNotice } from "@/components/shared/email-sent-notice";
 import { Button } from "@/components/ui/button";
+import { lateFocus } from "@/components/ui/late-focus";
 import { SegmentedControl, SegmentedControlPanel } from "@/components/ui/segmented-control";
 import { runUserAction } from "@/core/errors/report-application-error";
 
@@ -170,6 +171,19 @@ export const AuthMethodActions = observer(
     const active = activeAuthMethod(state, socialProviders);
     const secondsLeft = useSecondsUntil(state.resendAvailableAt);
 
+    const sendLinkInstead = async (form: HTMLFormElement | null) => {
+      const moveFocus = lateFocus();
+      try {
+        await onMagicLinkInstead?.();
+      } finally {
+        moveFocus(
+          () =>
+            form?.querySelector<HTMLElement>('[aria-invalid="true"]') ??
+            form?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]'),
+        );
+      }
+    };
+
     if (active === "sso") return null;
 
     if (active === "password") {
@@ -186,7 +200,7 @@ export const AuthMethodActions = observer(
               id="sign-in-link-instead"
               type="button"
               variant="secondary"
-              onClick={() => runUserAction(onMagicLinkInstead)}
+              onClick={({ currentTarget }) => runUserAction(() => sendLinkInstead(currentTarget.form))}
             >
               {magicLinkCta}
             </Button>

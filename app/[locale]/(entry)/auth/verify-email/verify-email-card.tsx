@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 
 import { usePageRests } from "../signin/use-page-rests";
 
@@ -40,13 +41,14 @@ function strong(chunks: ReactNode) {
 
 function VerifyEmailCardContent({
   codeInServerLog,
-  email,
   inviterName,
   onboardingIntent,
   retiredLink,
-  pendingSignup,
   wayBack,
+  ...now
 }: Props) {
+  const [accepted, setAccepted] = useState<Pick<Props, "email" | "pendingSignup"> | null>(null);
+  const { email, pendingSignup } = accepted ?? now;
   const t = useTranslations();
   const router = useRouter();
   const { signInStore } = useEntryStore();
@@ -110,7 +112,10 @@ function VerifyEmailCardContent({
               codeInServerLog={codeInServerLog}
               email={email}
               idPrefix="verify-email"
-              onVerified={(next) => (next ? leavePage(next) : reloadPage())}
+              onVerified={(next) => {
+                setAccepted({ email, pendingSignup });
+                return next && !onboardingIntent ? leavePage(next) : reloadPage();
+              }}
             />
 
             {pendingSignup ? (
