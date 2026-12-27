@@ -12,7 +12,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { USER_STATUS_COLORS_MAP } from "@/constants/user-statuses";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
-import { memberName } from "@/core/utils/member-name";
+import { memberNameOrEmail } from "@/core/utils/member-name";
 import { roleDisplayName } from "@/features/role/role-display-name";
 
 export function useMemberColumns(): ColumnDef<MemberDto>[] {
@@ -33,11 +33,7 @@ export function useMemberColumns(): ColumnDef<MemberDto>[] {
             <div className="flex min-w-0 items-center gap-2">
               <Avatar name={[item.firstName, item.lastName]} src={item.avatarUrl} />
 
-              <div className="max-w-full overflow-hidden">
-                <div className="truncate text-sm">{memberName(item)}</div>
-
-                <div className="truncate text-xs font-normal text-muted-foreground">{item.email}</div>
-              </div>
+              <span className="truncate text-sm">{memberNameOrEmail(item)}</span>
             </div>
           );
         },
@@ -76,7 +72,7 @@ export function useMemberColumns(): ColumnDef<MemberDto>[] {
         id: "updatedAt",
         header: t("Common.table.columns.updatedAt"),
         cell: ({ row }) => (
-          <span className="text-sm">{intlStore.formatNumericalShortDateTime(row.original.updatedAt)}</span>
+          <span className="text-sm">{intlStore.formatDescriptiveShortDateTime(row.original.updatedAt)}</span>
         ),
       },
       {
@@ -84,7 +80,7 @@ export function useMemberColumns(): ColumnDef<MemberDto>[] {
         id: "createdAt",
         header: t("Common.table.columns.createdAt"),
         cell: ({ row }) => (
-          <span className="text-sm">{intlStore.formatNumericalShortDateTime(row.original.createdAt)}</span>
+          <span className="text-sm">{intlStore.formatDescriptiveShortDateTime(row.original.createdAt)}</span>
         ),
       },
     ],
